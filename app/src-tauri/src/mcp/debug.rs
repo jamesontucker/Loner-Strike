@@ -359,7 +359,7 @@ fn more_specs() -> Vec<Spec> {
             description: "The nav fixer's reach check: area ids bots can never reach from a spawn, traps they can't leave, and areas reached only by falling in." },
         Spec { name: "docs_read", title: "Read the docs", kind: Read,
             schema: || obj(json!({"doc": {"type": "string", "enum": DOCS.iter().map(|d| d.0).collect::<Vec<_>>()}, "offset": {"type": "integer", "minimum": 0}}), &["doc"]),
-            description: "Loner-Strike's docs for agents in pages: components, loner-inc (the AMX Mod X include), creatures, bot-people, mcp (this connector), gamemodes-plan, studio-nodes." },
+            description: "Loner-Strike's docs for agents in pages: components, loner-inc (the AMX Mod X include), creatures, bot-people, ai-specs (what each AI feature needs), mcp (this connector), gamemodes-plan, studio-nodes." },
     ]
 }
 
@@ -368,7 +368,8 @@ pub const DOCS: &[(&str, &str, &str)] = &[
     ("components", "Game mode components: every component's keys, events, natives, what bots do", include_str!("../../../../docs/COMPONENTS.md")),
     ("loner-inc", "loner.inc: the AMX Mod X include for modes and plugins", include_str!("../../../../docs/LONER-INC.md")),
     ("creatures", "Creatures: the brain's monsters, commands and cvars", include_str!("../../../../docs/CREATURES.md")),
-    ("bot-people", "Bot people: archetypes, traits, names", include_str!("../../../../docs/bot-people.md")),
+    ("bot-people", "Bot people: archetypes, traits, names, named bots, BotProfile.db import", include_str!("../../../../docs/bot-people.md")),
+    ("ai-specs", "What each AI feature needs: minimum and recommended computers, fallbacks, the measurements", include_str!("../../../../docs/AI-SPECS.md")),
     ("mcp", "This connector: tools, safety, debugging walkthrough", include_str!("../../../../docs/MCP.md")),
     ("gamemodes-plan", "The game modes plan (long: read in pages)", include_str!("../../../../docs/GAMEMODES-PLAN.md")),
     ("studio-nodes", "Game Mode Studio node catalog (JSON)", super::more::STUDIO_NODES),

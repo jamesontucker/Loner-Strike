@@ -9,6 +9,7 @@
 //   is. A pick that isn't downloaded downloads when voice is in use (its progress shows in the
 //   block's model line).
 
+import { AiSpecs } from "./AiSpecs";
 import { useEffect } from "react";
 import { ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { Info, OptionsInfo, useToast } from "../ui";
@@ -105,6 +106,7 @@ export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoi
           </p>
         )}
         {!saving && cur?.size === "small" && cur.slow && <p className="sc-status warn">{tv("smallSlow")}</p>}
+        <AiSpecs k={choice.size === "small" ? "speech_small" : "speech_base"} />
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 // commands or AI Conversation, in the size for this computer. One line in the folded model section
 // (its size, Remove; small or big, once there are both), and one question for someone who had either before it came with them.
 
+import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
@@ -63,6 +64,7 @@ export function OrderFiles({ at }: { at: "voice" | "ai" }) {
           <BusyButton className="btn small" busy={busy} label={tr("bots:smartChat.downloadSize", { size: size(d.size) })} busyLabel={tr("bots:smartChat.starting")} onClick={() => post("/api/orders/get", { yes: true }, tr("bots:smartChat.starting"))} />
         )}
       </div>
+      <AiSpecs k={d.current === "big" ? "orders_big" : "orders_small"} />
       {d.sizes.length > 1 && !d.local && (
         <div className="sc-choice">
           <div className="sc-choice-head">

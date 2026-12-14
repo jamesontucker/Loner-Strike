@@ -148,6 +148,75 @@ pub struct People {
     pub archetypes: Vec<Arch>,
     pub weights: Vec<Weight>,
     pub conflicts: Vec<Conflict>,
+    /// named bots ([people]): the same person in every game, whatever the name would roll
+    #[serde(default)]
+    pub fixed: Vec<Fixed>,
+}
+
+/// A [people] line: "name|archetype|trait=value ... aim= reflexes= aggression= teamwork=". The
+/// kind ("-": rolled from the name) and every trait named are theirs in every lobby; aim and
+/// reflexes (0-100) are how gm_humanbots aims and reacts with them, aggression and teamwork what
+/// the bot brain is told. None: worked out as for anyone else.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Fixed {
+    pub name: String,
+    /// a kind of person's name, or "-"
+    pub arch: String,
+    pub traits: Vec<Pair>,
+    pub aim: Option<u8>,
+    pub reflexes: Option<u8>,
+    pub aggression: Option<u8>,
+    pub teamwork: Option<u8>,
+    /// words on the line we don't know, kept as they were
+    pub other: Vec<String>,
+}
+
+/// How many [people] lines people.ini may hold: gm_people reads MAX_FIXED (512) in all, and bot
+/// friends (32) and a Career night's players share them.
+pub const MAX_PEOPLE: usize = 440;
+
+fn fixed_line(f: &Fixed) -> String {
+    let mut words: Vec<String> = f.traits.iter().map(|p| format!("{}={}", p.key, p.value)).collect();
+    for (k, v) in [("aim", f.aim), ("reflexes", f.reflexes), ("aggression", f.aggression), ("teamwork", f.teamwork)] {
+        if let Some(v) = v {
+            words.push(format!("{k}={}", v.min(100)));
+        }
+    }
+    words.extend(f.other.iter().cloned());
+    format!("{}|{}|{}", f.name, if f.arch.trim().is_empty() { "-" } else { f.arch.trim() }, words.join(" "))
+}
+
+/// gm_people's read_fixed: with more than two bars the name is everything before the last two
+/// fields ("bH|Leek|-|..." is bH|Leek).
+fn parse_fixed(t: &str) -> Option<Fixed> {
+    let parts: Vec<&str> = t.split('|').collect();
+    let (name, arch, rest) = match parts.len() {
+        0 => return None,
+        1 => (parts[0].to_string(), "", ""),
+        2 => (parts[0].to_string(), parts[1], ""),
+        n => (parts[..n - 2].join("|"), parts[n - 2], parts[n - 1]),
+    };
+    let name = name.trim().to_string();
+    if name.is_empty() {
+        return None;
+    }
+    let arch = arch.trim();
+    let mut f = Fixed { name, arch: if arch.is_empty() { "-".into() } else { arch.to_string() }, ..Default::default() };
+    for w in rest.split_whitespace() {
+        let num = |v: &str| v.trim().parse::<i64>().ok().map(|n| n.clamp(0, 100) as u8);
+        match w.split_once('=') {
+            Some(("aim", v)) => f.aim = num(v),
+            Some(("reflexes", v)) => f.reflexes = num(v),
+            Some(("aggression", v)) => f.aggression = num(v),
+            Some(("teamwork", v)) => f.teamwork = num(v),
+            _ => match Pair::parse(w) {
+                Some(p) => f.traits.push(p),
+                None => f.other.push(w.to_string()),
+            },
+        }
+    }
+    Some(f)
 }
 
 /// people.ini as read: the model, plus what we keep as it was.
@@ -203,7 +272,7 @@ pub fn parse(text: &str) -> Doc {
             d.head.push(line.to_string());
             continue;
         };
-        let known = KNOWN.contains(&s.name.as_str());
+        let known = KNOWN.contains(&s.name.as_str()) || s.name == "people";
         if !known {
             s.raw.push(line.to_string());
             continue;
@@ -236,6 +305,7 @@ pub fn parse(text: &str) -> Doc {
                     d.people.conflicts.push(Conflict { a, b });
                 }
             }
+            "people" => d.people.fixed.extend(parse_fixed(t)),
             _ => {
                 let f: Vec<&str> = t.splitn(5, '|').collect();
                 let get = |i: usize| f.get(i).map(|s| field(s)).unwrap_or_default();
@@ -271,12 +341,21 @@ impl Doc {
                 sections.push(Section { name: k.into(), ..Default::default() });
             }
         }
+        // (named bots only when there are some: a file without them keeps having no [people])
+        if !people.fixed.is_empty() && !sections.iter().any(|s| s.name == "people") {
+            if let Some(last) = sections.last_mut() {
+                last.gap = last.gap.max(1);
+            }
+            let notes = vec!["; Named bots: the same person in every game (Bot people > Named bots). name|kind|traits".to_string()];
+            sections.push(Section { name: "people".into(), notes, ..Default::default() });
+        }
         for s in &sections {
             out.push(format!("[{}]", s.name));
             out.extend(s.notes.iter().cloned());
             match s.name.as_str() {
                 "weights" => out.extend(people.weights.iter().map(|w| format!("{}|{}", w.key, w.weights.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(" ")))),
                 "conflicts" => out.extend(people.conflicts.iter().map(|c| format!("{}={} {}={}", c.a.key, c.a.value, c.b.key, c.b.value))),
+                "people" => out.extend(people.fixed.iter().map(fixed_line)),
                 "archetypes" => {
                     let mut group: Option<&str> = None;
                     for (i, a) in people.archetypes.iter().enumerate() {
@@ -418,6 +497,33 @@ pub fn check(p: &People) -> Vec<Problem> {
         }
         if c.a.key == c.b.key && c.a.key != "hobby" {
             out.push(problem(&at, format!("{0} can only have one value, so {0}={1} and {0}={2} are never together anyway.", c.a.key, c.a.value, c.b.value), false));
+        }
+    }
+    if p.fixed.len() > MAX_PEOPLE {
+        out.push(problem("", format!("The game reads {MAX_PEOPLE} named bots here at most; there are {}.", p.fixed.len()), true));
+    }
+    let mut seen = std::collections::HashMap::new();
+    for (i, f) in p.fixed.iter().enumerate() {
+        let at = format!("fixed:{i}");
+        let label = if f.name.is_empty() { format!("Named bot {}", i + 1) } else { f.name.clone() };
+        if f.name.trim().is_empty() {
+            out.push(problem(&at, "Give it a name.", true));
+        } else if f.name.len() >= 32 || f.name.contains('"') || f.name.chars().any(char::is_control) {
+            out.push(problem(&at, format!("{label}: a name is under 32 characters, with no quotes."), true));
+        }
+        if let Some(j) = seen.insert(bare_name(&f.name).to_ascii_lowercase(), i) {
+            out.push(problem(&at, format!("{label}: named twice (also line {}); the game goes by the later one.", j + 1), false));
+        }
+        if f.arch != "-" && !f.arch.is_empty() && !p.archetypes.iter().any(|a| a.name.eq_ignore_ascii_case(&f.arch)) {
+            out.push(problem(&at, format!("{label}: there's no kind of person called {}, so the game rolls one from the name.", f.arch), false));
+        }
+        for t in &f.traits {
+            if let Some(e) = pair_problem(t) {
+                out.push(problem(&at, format!("{label}: {e}"), true));
+            }
+        }
+        if fixed_line(f).len() > MAX_LINE {
+            out.push(problem(&at, format!("{label}: too much on one line for the game to read. Take some traits out."), true));
         }
     }
     out
@@ -692,7 +798,11 @@ pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
     }
     let seed = name_seed(&bare);
     let mut rnd = seed;
-    let a = r.roll_arch(&mut rnd);
+    // someone named in [people] (the last line for the name wins, as in the game)
+    let fix = p.fixed.iter().rev().find(|f| bare_name(&f.name).eq_ignore_ascii_case(&bare));
+    let fix_arch = fix.and_then(|f| p.archetypes.iter().take(MAX_ARCH).position(|a| a.name.eq_ignore_ascii_case(&f.arch)));
+    let rolled = r.roll_arch(&mut rnd);
+    let a = fix_arch.unwrap_or(rolled);
     let mut rnd = seed ^ 0x2545F491;
     let mut traits = [0usize; 10];
     for t in 0..10 {
@@ -734,6 +844,26 @@ pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
             traits[7] = 3;
         } else if !tagged && traits[7] == 3 {
             traits[7] = 0;
+        }
+    }
+    if let Some(f) = fix {
+        // (gm_people's align_skill: known by their aim; a skill= of their own still wins)
+        if let Some(aim) = f.aim {
+            traits[6] = if aim < 50 { 0 } else if aim < 65 { 1 } else if aim < 78 { 2 } else { 3 };
+        }
+        let mut hobbies = 0;
+        for t in &f.traits {
+            match t.index() {
+                Some((Some(i), v)) => traits[i] = v,
+                Some((None, v)) if hobbies < 2 => {
+                    hob[hobbies] = v as i32;
+                    hobbies += 1;
+                }
+                _ => {}
+            }
+        }
+        if hob[0] == hob[1] && hobbies < 2 {
+            hob[1] = (hob[1] + 1) % hc;
         }
     }
     Some((a, traits, [hob[0] as usize, hob[1] as usize]))
@@ -799,7 +929,9 @@ fn who_json(p: &People, name: &str) -> Value {
             let (lvl, kit) = hacker_kit(name, &t);
             let level = ["closet", "mixed", "rage"][lvl];
             let hacker = json!({"level": level, "cheats": kit});
-            json!({"name": name, "arch": p.archetypes[a].name, "archIndex": a, "traits": traits, "hobbies": [HOBBIES[h[0]], HOBBIES[h[1]]], "hacker": hacker})
+            let bare = bare_name(name);
+            let named = p.fixed.iter().any(|f| bare_name(&f.name).eq_ignore_ascii_case(&bare));
+            json!({"name": name, "arch": p.archetypes[a].name, "archIndex": a, "traits": traits, "hobbies": [HOBBIES[h[0]], HOBBIES[h[1]]], "hacker": hacker, "named": named})
         }
     }
 }
@@ -1115,6 +1247,240 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap) -> Response {
     .await
 }
 
+// ---- a BotProfile.db as named bots ------------------------------------------------------
+
+/// How a BotProfile.db's bot stands against who's here already
+fn bp_status(name: &str, people: &People, friends: &crate::botfriends::Store) -> (&'static str, Option<String>) {
+    let bare = bare_name(name);
+    if bare.is_empty() {
+        return ("bad", Some("It has no name the game can use.".into()));
+    }
+    if let Some(why) = name_problem(name) {
+        return ("bad", Some(why.en()));
+    }
+    if name.contains('|') && name.matches('|').count() > 1 {
+        return ("bad", Some(format!("{name:?} has more than one | in it, which the game reads as the end of the name.")));
+    }
+    if friends.friends.iter().any(|f| bare_name(&f.card.name).eq_ignore_ascii_case(&bare)) {
+        return ("friend", Some(format!("Your bot friend {bare} has this name, and a friend stays who they are.")));
+    }
+    if people.fixed.iter().any(|f| bare_name(&f.name).eq_ignore_ascii_case(&bare)) {
+        return ("named", None);
+    }
+    ("new", None)
+}
+
+fn attrs_words(a: &super::botprofile_db::Attrs) -> String {
+    let mut w = vec![];
+    let n = |v: f32| if v.fract() == 0.0 { format!("{v:.0}") } else { format!("{v}") };
+    if let Some(v) = a.skill {
+        w.push(format!("Skill {}", n(v)));
+    }
+    if let Some(v) = a.aggression {
+        w.push(format!("Aggression {}", n(v)));
+    }
+    if let Some(v) = a.reaction {
+        w.push(format!("ReactionTime {}", n(v)));
+    }
+    if let Some(v) = a.attack_delay {
+        w.push(format!("AttackDelay {}", n(v)));
+    }
+    if let Some(v) = a.teamwork {
+        w.push(format!("Teamwork {}", n(v)));
+    }
+    if let Some(v) = &a.weapons {
+        w.push(if v.is_empty() { "no guns".into() } else { v.join(", ") });
+    }
+    if let Some(v) = &a.difficulty {
+        w.push(v.join("+"));
+    }
+    w.join(" · ")
+}
+
+/// What importing `text` would do: every bot with the game's values, the named bot it becomes
+/// and how it stands (new, already a named bot, a friend's name, a name the game can't use).
+pub fn bp_preview(text: &str, people: &People, names: &[String], friends: &crate::botfriends::Store) -> Value {
+    use super::botprofile_db as bp;
+    let f = bp::parse(text);
+    let known: std::collections::HashSet<String> = names.iter().map(|n| n.to_ascii_lowercase()).collect();
+    let mut counts = std::collections::BTreeMap::from([("new", 0), ("named", 0), ("friend", 0), ("bad", 0)]);
+    let bots: Vec<Value> = f
+        .bots
+        .iter()
+        .map(|b| {
+            let r = bp::resolve(&f, b);
+            let fixed = bp::map_bot(&b.name, &r);
+            let (status, why) = bp_status(&b.name, people, friends);
+            *counts.entry(status).or_default() += 1;
+            let was = (status == "named").then(|| people.fixed.iter().rev().find(|x| bare_name(&x.name).eq_ignore_ascii_case(&bare_name(&b.name))).cloned()).flatten();
+            json!({
+                "name": b.name, "line": b.line, "templates": b.templates, "game": r,
+                "fixed": fixed, "level": bp::level(fixed.aim.unwrap_or(50)),
+                "status": status, "why": why, "was": was,
+                "inNames": known.contains(&b.name.to_ascii_lowercase()),
+            })
+        })
+        .collect();
+    json!({
+        "bots": bots,
+        "templates": f.templates.iter().map(|t| json!({"name": t.name, "sets": attrs_words(&t.attrs)})).collect::<Vec<_>>(),
+        "default": attrs_words(&f.default),
+        "notes": f.notes,
+        "unused": bp::UNUSED.iter().map(|(k, v)| json!({"field": k, "why": v})).collect::<Vec<_>>(),
+        "counts": counts,
+        "room": MAX_PEOPLE.saturating_sub(people.fixed.len()),
+        "named": people.fixed.len(),
+        "names": names.len(),
+    })
+}
+
+/// Which bots to bring in and what to do with the names
+#[derive(Debug, Deserialize, Default)]
+#[serde(default, rename_all = "camelCase")]
+pub struct BpImportReq {
+    pub text: String,
+    /// the bots to bring in by name (empty: every new one)
+    pub only: Vec<String>,
+    /// already named bots to replace with the file's (never without being named here)
+    pub replace: Vec<String>,
+    /// "add" (the default): their names join the regulars' names; "only": the regulars get only
+    /// these names (needs replaceNames); "none": named bots only
+    pub names: String,
+    pub replace_names: bool,
+}
+
+/// The import into `people` (the named bots) and the names edits. Returns what was done.
+pub fn bp_apply(people: &mut People, names: &[String], req: &BpImportReq, friends: &crate::botfriends::Store) -> Result<(NameEdits, Value), String> {
+    use super::botprofile_db as bp;
+    let f = bp::parse(&req.text);
+    if f.bots.is_empty() {
+        return Err(f.notes.last().map(|n| n.text.clone()).unwrap_or_else(|| "There are no bots in that file.".into()));
+    }
+    let mode = if req.names.is_empty() { "add" } else { req.names.as_str() };
+    if !["add", "only", "none"].contains(&mode) {
+        return Err(format!("names is add, only or none, not {mode:?}."));
+    }
+    if mode == "only" && !req.replace_names {
+        return Err("Giving the regulars only these names takes the other names out of the list: send replaceNames: true to say so.".into());
+    }
+    let wanted = |n: &str| req.only.is_empty() || req.only.iter().any(|o| o.eq_ignore_ascii_case(n));
+    let (mut added, mut replaced, mut skipped) = (vec![], vec![], vec![]);
+    let mut brought: Vec<String> = vec![];
+    for b in &f.bots {
+        if !wanted(&b.name) {
+            continue;
+        }
+        let entry = bp::map_bot(&b.name, &bp::resolve(&f, b));
+        match bp_status(&b.name, people, friends) {
+            ("new", _) => {
+                if people.fixed.len() >= MAX_PEOPLE {
+                    return Err(format!("There's room for {MAX_PEOPLE} named bots and that's reached: bring in fewer, or take some out first."));
+                }
+                people.fixed.push(entry);
+                added.push(b.name.clone());
+                brought.push(b.name.clone());
+            }
+            ("named", _) if req.replace.iter().any(|r| bare_name(r).eq_ignore_ascii_case(&bare_name(&b.name))) => {
+                let bare = bare_name(&b.name);
+                people.fixed.retain(|x| !bare_name(&x.name).eq_ignore_ascii_case(&bare));
+                people.fixed.push(entry);
+                replaced.push(b.name.clone());
+                brought.push(b.name.clone());
+            }
+            ("named", _) => skipped.push(json!({"name": b.name, "why": "already a named bot (not replaced)"})),
+            (_, why) => skipped.push(json!({"name": b.name, "why": why})),
+        }
+    }
+    let mut edits = NameEdits::default();
+    let lower: std::collections::HashSet<String> = names.iter().map(|n| n.to_ascii_lowercase()).collect();
+    match mode {
+        "add" => edits.added = brought.iter().filter(|n| !lower.contains(&n.to_ascii_lowercase())).cloned().collect(),
+        "only" => {
+            let keep: std::collections::HashSet<String> = brought.iter().map(|n| n.to_ascii_lowercase()).collect();
+            edits.removed = names.iter().filter(|n| !keep.contains(&n.to_ascii_lowercase())).cloned().collect();
+            edits.added = brought.iter().filter(|n| !lower.contains(&n.to_ascii_lowercase())).cloned().collect();
+        }
+        _ => {}
+    }
+    let summary = json!({"added": added, "replaced": replaced, "skipped": skipped, "namesAdded": edits.added.len(), "namesRemoved": edits.removed.len()});
+    Ok((edits, summary))
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct BpPreviewReq {
+    /// the file's text (agents send it); without it the app asks the person to pick the file
+    text: Option<String>,
+    /// the editor's unsaved model and names, to compare with (else the saved files)
+    people: Option<People>,
+    names: Option<Vec<String>>,
+}
+
+/// A BotProfile.db, read and compared: nothing is changed.
+async fn api_bp_preview(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BpPreviewReq>) -> Response {
+    use tauri_plugin_dialog::DialogExt;
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let files = target(&st).map(|(_, f)| f);
+    let app = st.app.get().cloned();
+    blocking(move || {
+        let (text, file) = match r.text {
+            Some(t) if t.len() > super::botprofile_db::MAX_TEXT => return Err("That's over 1 MB: not a bot profile.".into()),
+            Some(t) => (t, String::new()),
+            None => {
+                let Some(app) = app else { return Err(INTERNAL.into()) };
+                let Some(path) = app.dialog().file().set_title("Open a BotProfile.db").add_filter("Bot profile", &["db", "txt"]).blocking_pick_file() else {
+                    return Ok(json!({"cancelled": true}));
+                };
+                let path = path.into_path().map_err(|e| e.to_string())?;
+                let text = read_text(&path)?.ok_or_else(|| crate::i18n::Msg::new("tools.people.couldntOpenFile", "Couldn't open that file.").en())?;
+                (text, path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())
+            }
+        };
+        let (people, names) = match (r.people, r.names) {
+            (Some(p), Some(n)) => (p, n),
+            (p, n) => {
+                let f = files?;
+                let people = p.unwrap_or_else(|| read_text(&f.people()).ok().flatten().map(|t| parse(&t).people).unwrap_or_default());
+                let names_v = n.unwrap_or_else(|| names(&read_text(&f.names()).ok().flatten().unwrap_or_default()));
+                (people, names_v)
+            }
+        };
+        let friends = crate::botfriends::load(&crate::botfriends::store_path());
+        let mut v = bp_preview(&text, &people, &names, &friends);
+        v["file"] = json!(file);
+        v["text"] = json!(text);
+        Ok(v)
+    })
+    .await
+}
+
+/// Brings a BotProfile.db's bots in as named bots (and their names into the regulars' names),
+/// saved like the page's Save (backups first; the game reads them again if it runs).
+async fn api_bp_import(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BpImportReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let (g, f) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || {
+        let Some(text) = read_text(&f.people())? else { return Err(NOT_SET_UP.into()) };
+        let mut people = parse(&text).people;
+        let names_now = names(&read_text(&f.names())?.unwrap_or_default());
+        let friends = crate::botfriends::load(&crate::botfriends::store_path());
+        let (edits, summary) = bp_apply(&mut people, &names_now, &r, &friends)?;
+        let wrote = save(&f, &SaveReq { people: Some(people), names: edits, forget: vec![] })?;
+        let live = wrote.contains(&"people") && reload(&g);
+        let n = summary["added"].as_array().map_or(0, Vec::len) + summary["replaced"].as_array().map_or(0, Vec::len);
+        let message = if n == 0 { "Nothing new to bring in.".to_string() } else if live { format!("Brought in {n} named bots. The game knows them now; their names show from the next map.") } else { format!("Brought in {n} named bots. They're used from the next game.") };
+        Ok(json!({"ok": true, "message": message, "done": summary, "live": live, "status": status(&f)?}))
+    })
+    .await
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/people", get(api_status))
@@ -1124,6 +1490,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/people/shipped", post(api_shipped))
         .route("/api/tools/people/export", post(api_export))
         .route("/api/tools/people/import", post(api_import))
+        .route("/api/tools/people/botprofile/preview", post(api_bp_preview))
+        .route("/api/tools/people/botprofile/import", post(api_bp_import))
 }
 
 #[cfg(test)]
@@ -1307,5 +1675,128 @@ mod tests {
         assert_eq!(std::fs::read_to_string(f.people()).unwrap(), text);
         assert!(restore(&f).is_err());
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn named_bots_round_trip_and_are_who_the_game_says() {
+        let text = real("people.ini");
+        // no [people] in the shipped file, and none added on a save without named bots
+        let doc = parse(&text);
+        assert!(doc.people.fixed.is_empty());
+        assert!(!doc.write(&doc.people).contains("[people]"));
+        let mut p = doc.people.clone();
+        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, other: vec![] });
+        p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
+        let out = doc.write(&p);
+        assert!(out.contains("[people]\n; Named bots"), "{out}");
+        assert!(out.contains("Cliffe|-|style=awper aim=85 reflexes=75 aggression=100\n"));
+        assert!(out.contains("bH|Leek|just_plays|humor=dry hobby=wow aim=40\n"));
+        let back = parse(&out);
+        assert_eq!(back.people.fixed, p.fixed);
+        assert_eq!(back.write(&back.people), out);
+        assert!(check(&p).iter().all(|x| !x.error), "{:?}", check(&p));
+        // who: the kind, the traits and the skill the aim means (a name with a bar is matched whole)
+        let (a, t, h) = who(&p, "bH|Leek").unwrap();
+        assert_eq!(p.archetypes[a].name, "just_plays");
+        assert_eq!((TRAITS[4].1[t[4]], TRAITS[6].1[t[6]]), ("dry", "newbie"));
+        assert_eq!(HOBBIES[h[0]], "wow");
+        let (_, t, _) = who(&p, "[XyZ] Cliffe").unwrap();
+        assert_eq!((TRAITS[9].1[t[9]], TRAITS[6].1[t[6]]), ("awper", "pro"));
+        assert_eq!(who_json(&p, "Cliffe")["named"], true);
+        assert_eq!(who_json(&p, "Somebody")["named"], false);
+        // checks: an unknown kind is a note, a bad trait an error, too many an error
+        let mut q = p.clone();
+        q.fixed[0].arch = "nobody_kind".into();
+        assert!(check(&q).iter().any(|x| !x.error && x.text.contains("nobody_kind")));
+        q.fixed[0].traits.push(Pair { key: "humor".into(), value: "loud".into() });
+        assert!(check(&q).iter().any(|x| x.error && x.at == "fixed:0"));
+        q.fixed = (0..=MAX_PEOPLE).map(|i| Fixed { name: format!("n{i}"), arch: "-".into(), ..Default::default() }).collect();
+        assert!(check(&q).iter().any(|x| x.error && x.text.contains("at most")));
+    }
+
+    const BP: &str = "Default\n\tSkill = 50\n\tAggression = 50\n\tReactionTime = 0.3\n\tTeamwork = 75\nEnd\nTemplate Elite\n\tSkill = 100\n\tAggression = 100\n\tReactionTime = 0.2\nEnd\nTemplate Sniper\n\tWeaponPreference = awp\nEnd\nElite+Sniper Cliffe\nEnd\nElite Minh\nEnd\nElite Dave2004\nEnd\nElite Pal\nEnd\n";
+
+    #[test]
+    fn a_botprofile_comes_in_without_overwriting_anyone() {
+        let mut p = parse(&real("people.ini")).people;
+        p.fixed.push(Fixed { name: "Minh".into(), arch: "-".into(), aim: Some(10), ..Default::default() });
+        let mut friends = crate::botfriends::Store::default();
+        friends.friends.push(crate::botfriends::Friend { id: "f1".into(), card: crate::career::rosters::PlayerFile { name: "Pal".into(), ..Default::default() }, ..Default::default() });
+        let names = vec!["Alpha".to_string(), "Cliffe".to_string()];
+        let v = bp_preview(BP, &p, &names, &friends);
+        let st = |n: &str| v["bots"].as_array().unwrap().iter().find(|b| b["name"] == n).unwrap().clone();
+        assert_eq!(st("Cliffe")["status"], "new");
+        assert_eq!(st("Cliffe")["inNames"], true);
+        assert_eq!(st("Cliffe")["fixed"]["aim"], 85);
+        assert_eq!(st("Cliffe")["level"], "pro");
+        assert_eq!(st("Minh")["status"], "named");
+        assert_eq!(st("Minh")["was"]["aim"], 10);
+        assert_eq!(st("Pal")["status"], "friend");
+        assert_eq!(st("Dave2004")["status"], "bad");
+        assert_eq!(v["counts"]["new"], 1);
+        assert_eq!(v["unused"].as_array().unwrap().len(), 9);
+        // everything new, names added: Minh stays as he was, the friend and the bad name are skipped
+        let mut q = p.clone();
+        let (e, done) = bp_apply(&mut q, &names, &BpImportReq { text: BP.into(), ..Default::default() }, &friends).unwrap();
+        assert_eq!(done["added"], json!(["Cliffe"]));
+        assert_eq!(done["skipped"].as_array().unwrap().len(), 3);
+        assert!(e.added.is_empty(), "Cliffe is in the names already");
+        assert_eq!(q.fixed.iter().find(|f| f.name == "Minh").unwrap().aim, Some(10));
+        assert_eq!(q.fixed.iter().find(|f| f.name == "Cliffe").unwrap().traits[0].value, "awper");
+        // replacing needs the name; only these names needs replaceNames
+        let mut q = p.clone();
+        let req = BpImportReq { text: BP.into(), replace: vec!["minh".into()], names: "only".into(), ..Default::default() };
+        assert!(bp_apply(&mut q.clone(), &names, &req, &friends).is_err());
+        let (e, done) = bp_apply(&mut q, &names, &BpImportReq { replace_names: true, ..req }, &friends).unwrap();
+        assert_eq!(done["replaced"], json!(["Minh"]));
+        assert_eq!(q.fixed.iter().filter(|f| f.name == "Minh").count(), 1);
+        assert_eq!(q.fixed.iter().find(|f| f.name == "Minh").unwrap().aim, Some(85));
+        assert_eq!((e.removed, e.added), (vec!["Alpha".to_string()], vec!["Minh".to_string()]));
+        // only some
+        let mut q = p.clone();
+        let (_, done) = bp_apply(&mut q, &names, &BpImportReq { text: BP.into(), only: vec!["Minh".into()], names: "none".into(), ..Default::default() }, &friends).unwrap();
+        assert_eq!(done["added"], json!([]));
+        assert!(bp_apply(&mut q, &names, &BpImportReq { text: "Default\nEnd\n".into(), ..Default::default() }, &friends).is_err());
+    }
+
+    /// The UI's fixtures (tests/fixtures/people/botprofile-*.json) are what the app answers for
+    /// Loner-Strike's own CS 1.6 BotProfile.db and a shared-looking one (shared-BotProfile.db),
+    /// against the shipped people with one named bot, one friend and a few names.
+    /// LS_WRITE_FIXTURES=1 writes them again.
+    #[test]
+    fn the_ui_preview_fixtures_are_what_the_app_answers() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/tests/fixtures/people");
+        let mut p = parse(&real("people.ini")).people;
+        p.fixed.push(Fixed { name: "Ash".into(), arch: "-".into(), aim: Some(60), reflexes: Some(50), ..Default::default() });
+        p.fixed.push(Fixed { name: "Minh".into(), arch: "-".into(), aim: Some(62), ..Default::default() });
+        let mut friends = crate::botfriends::Store::default();
+        friends.friends.push(crate::botfriends::Friend { id: "f1".into(), card: crate::career::rosters::PlayerFile { name: "Bolt".into(), ..Default::default() }, ..Default::default() });
+        let names: Vec<String> = ["Alpha", "Blaze", "Crackle"].iter().map(|s| s.to_string()).collect();
+        let shared = std::fs::read_to_string(dir.join("shared-BotProfile.db")).unwrap();
+        for (name, text, file) in [("own", crate::setup::botprofile::generate(), "BotProfile.db"), ("shared", shared, "shared-BotProfile.db")] {
+            let mut v = bp_preview(&text, &p, &names, &friends);
+            v["file"] = json!(file);
+            v["text"] = json!("");
+            let path = dir.join(format!("botprofile-{name}.json"));
+            if std::env::var_os("LS_WRITE_FIXTURES").is_some() {
+                std::fs::write(&path, serde_json::to_string_pretty(&v).unwrap() + "\n").unwrap();
+            }
+            let fx: Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+            assert_eq!(fx, v, "botprofile-{name}.json: run with LS_WRITE_FIXTURES=1 to write it again");
+        }
+    }
+
+    /// A real BotProfile.db's preview as the page gets it (LS_BOTPROFILE_FILE in, LS_PREVIEW_OUT
+    /// out): for screenshots with the stock Condition Zero file, which isn't in the repository.
+    #[test]
+    #[ignore]
+    fn write_a_real_preview() {
+        let (Ok(inp), Ok(out)) = (std::env::var("LS_BOTPROFILE_FILE"), std::env::var("LS_PREVIEW_OUT")) else { return };
+        let text = crate::sys::read_latin1(Path::new(&inp)).unwrap();
+        let p = parse(&real("people.ini")).people;
+        let mut v = bp_preview(&text, &p, &names(&real("regular_names.ini")), &crate::botfriends::Store::default());
+        v["file"] = json!(Path::new(&inp).file_name().unwrap().to_string_lossy());
+        v["text"] = json!("");
+        std::fs::write(out, serde_json::to_string_pretty(&v).unwrap()).unwrap();
     }
 }

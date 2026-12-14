@@ -183,6 +183,8 @@ pub fn page(hl: Option<&str>) -> Value {
         "voices": live,
         "wanted": s.downloads_wanted,
         "downloads": downloads::status(),
+        // (what each AI feature needs and what this computer gets: aispecs.rs)
+        "specs": crate::aispecs::json_for(&crate::aispecs::facts()),
     })
 }
 

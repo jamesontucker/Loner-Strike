@@ -167,6 +167,14 @@ fn big_fits(small_ms: Option<u32>, apple: bool, ram: u64) -> bool {
     }
 }
 
+/// What the hardware notes (aispecs.rs) need: the small one's time here (None: not run yet), where
+/// it runs ("gpu" / "cpu"), the big one's size when it's offered, and whether it fits here.
+pub(crate) fn spec_facts() -> (Option<u32>, &'static str, Option<u64>, bool) {
+    let ms = small_ms_now();
+    let m = crate::smartchat::machine();
+    (ms, place_now(), BIG.offered().then_some(BIG.bytes), big_fits(ms, cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram))
+}
+
 fn recommended() -> &'static Size {
     let m = crate::smartchat::machine();
     let fits = big_fits(small_ms_now(), cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram);

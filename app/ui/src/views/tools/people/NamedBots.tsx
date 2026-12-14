@@ -1,0 +1,330 @@
+// Bot people › Named bots: bots who are the same person in every game (people.ini [people], gm_people):
+// their kind of person, skill, reflexes, how pushy they are and how they play stay theirs, whatever
+// their name would roll. Added by hand or brought in from a Counter-Strike / Condition Zero
+// BotProfile.db (a preview first: every bot, what it becomes, what doesn't carry over and why; an
+// existing named bot is only replaced when the person ticks it; a bot friend's name is never touched).
+// Changes go into the editor like the other tabs: Save writes them.
+
+import { useMemo, useState } from "react";
+import { BusyButton, Info, useConfirm, useToast } from "../../../ui";
+import { Empty } from "../common";
+import { serverText, tr, type Vars } from "../../../i18n";
+import { previewBotProfile, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
+import { archLabel, word } from "./words";
+
+const tx = (k: string, v?: Vars) => tr(`named.${k}`, v, "people");
+const NUMS = ["aim", "reflexes", "aggression", "teamwork"] as const;
+type Num = (typeof NUMS)[number];
+const LIST_PAGE = 100;
+
+/** How people know a bot by its aim (gm_people align_skill) */
+export const levelOf = (aim: number) => (aim < 50 ? "newbie" : aim < 65 ? "average" : aim < 78 ? "good" : "pro");
+const bare = (n: string) => n.replace(/^\s*[[({<|][^\])}>|]*[\])}>|]\s*/, "").trim().toLowerCase();
+const styleOf = (f: Fixed) => f.traits.find((t) => t.key === "style")?.value ?? "";
+const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0$/, ""));
+
+function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
+  const styles = catalog.traits.find((t) => t.key === "style")?.values ?? [];
+  const setStyle = (v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== "style"), ...(v ? [{ key: "style", value: v }] : [])] });
+  return (
+    <div className="pp-form pp-named-form">
+      {problems.length > 0 && (
+        <ul className="pp-problems">
+          {problems.map((p, i) => (
+            <li key={i} className={p.error ? "pp-error" : "pp-warning"}>{p.text}</li>
+          ))}
+        </ul>
+      )}
+      <label className="pp-named-field">
+        <span>{tx("kind")} <Info text={tx("kindInfo")} /></span>
+        <select value={f.arch === "-" ? "-" : f.arch} aria-label={tx("kind")} onChange={(e) => onChange({ ...f, arch: e.target.value })}>
+          <option value="-">{tx("kindFromName")}</option>
+          {!archetypes.includes(f.arch) && f.arch !== "-" && <option value={f.arch}>{f.arch}</option>}
+          {archetypes.map((a) => (
+            <option key={a} value={a}>{archLabel(a)}</option>
+          ))}
+        </select>
+      </label>
+      <label className="pp-named-field">
+        <span>{tx("style")}</span>
+        <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setStyle(e.target.value)}>
+          <option value="">{tx("styleFromName")}</option>
+          {styles.map((v) => (
+            <option key={v} value={v}>{word(v)}</option>
+          ))}
+        </select>
+      </label>
+      {NUMS.map((k) => {
+        const v = f[k];
+        return (
+          <div key={k} className="pp-named-field">
+            <span>{tx(`num.${k}`)} <Info text={tx(`numInfo.${k}`)} /></span>
+            <span className="pp-num">
+              <input type="checkbox" checked={v != null} aria-label={tx("setIt", { what: tx(`num.${k}`) })} onChange={(e) => onChange({ ...f, [k]: e.target.checked ? 50 : null })} />
+              {v != null ? (
+                <>
+                  <input type="range" min={0} max={100} value={v} aria-label={tx(`num.${k}`)} onChange={(e) => onChange({ ...f, [k]: Number(e.target.value) })} />
+                  <span className="pp-named-val">{v}{k === "aim" ? ` · ${word(levelOf(v))}` : ""}</span>
+                </>
+              ) : (
+                <span className="muted">{tx("fromWhoTheyAre")}</span>
+              )}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** One bot in the preview: the file's numbers and what it becomes */
+function PreviewRow({ b, on, onToggle }: { b: BpBot; on: boolean; onToggle: () => void }) {
+  const g = b.game;
+  const f = b.fixed;
+  const can = b.status === "new" || b.status === "named";
+  const style = styleOf(f);
+  return (
+    <tr className={`pp-bp-${b.status}`}>
+      <td>
+        <input type="checkbox" checked={on} disabled={!can} aria-label={tx("pick", { name: b.name })} onChange={onToggle} />
+      </td>
+      <td>
+        <strong>{b.name}</strong>
+        {b.templates.length > 0 && <span className="muted pp-bp-tpl">{b.templates.join("+")}</span>}
+      </td>
+      <td className="muted">{tx("gameLine", { skill: num(g.skill), reaction: num(g.reaction), aggression: num(g.aggression) })}{g.weapons[0] ? ` · ${g.weapons[0]}` : ""}</td>
+      <td>
+        {tx("becomes", { level: word(b.level), aim: f.aim ?? 0, reflexes: f.reflexes ?? 0 })}
+        {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
+        {f.teamwork != null && ` · ${tx("team", { n: f.teamwork })}`}
+        {style && ` · ${word(style)}`}
+      </td>
+      <td>
+        {b.status === "new" && <span className="tag ok">{tx("status.new")}</span>}
+        {b.status === "named" && <span className="tag">{on ? tx("status.replace") : tx("status.named")}</span>}
+        {b.status === "friend" && <span className="tag dim" title={b.why ?? ""}>{tx("status.friend")}</span>}
+        {b.status === "bad" && <span className="tag bad" title={b.why ?? ""}>{tx("status.bad")}</span>}
+        {b.status === "named" && b.was && <div className="muted pp-bp-was">{tx("was", { aim: b.was.aim ?? "-", reflexes: b.was.reflexes ?? "-" })}</div>}
+        {(b.status === "bad" || b.status === "friend") && b.why && <div className="muted pp-bp-was">{b.why}</div>}
+      </td>
+    </tr>
+  );
+}
+
+function Preview({ p, onCancel, onBring, nameCount }: { p: BpPreview; onCancel: () => void; onBring: (bots: BpBot[], names: "add" | "only" | "none") => void; nameCount: number }) {
+  const [picked, setPicked] = useState<Set<string>>(() => new Set(p.bots.filter((b) => b.status === "new").map((b) => b.name)));
+  const [names, setNames] = useState<"add" | "only" | "none">("add");
+  const [q, setQ] = useState("");
+  const toggle = (n: string) => setPicked((s) => {
+    const x = new Set(s);
+    if (x.has(n)) x.delete(n);
+    else x.add(n);
+    return x;
+  });
+  const chosen = p.bots.filter((b) => picked.has(b.name));
+  const adding = chosen.filter((b) => b.status === "new").length;
+  const replacing = chosen.filter((b) => b.status === "named").length;
+  const tooMany = adding > p.room;
+  const shown = p.bots.filter((b) => !q.trim() || b.name.toLowerCase().includes(q.trim().toLowerCase()));
+  const strict = p.notes.filter((n) => n.strict).length;
+  const allNew = p.bots.filter((b) => b.status === "new").map((b) => b.name);
+  return (
+    <div className="panel pp-bp">
+      <h3>{tx("previewTitle", { file: p.file || "BotProfile.db", n: p.bots.length })}</h3>
+      <p className="muted pp-hint">{tx("previewIntro")}</p>
+      <div className="row pp-bp-counts">
+        <span className="tag ok">{tx("count.new", { n: p.counts.new })}</span>
+        {p.counts.named > 0 && <span className="tag">{tx("count.named", { n: p.counts.named })}</span>}
+        {p.counts.friend > 0 && <span className="tag dim">{tx("count.friend", { n: p.counts.friend })}</span>}
+        {p.counts.bad > 0 && <span className="tag bad">{tx("count.bad", { n: p.counts.bad })}</span>}
+      </div>
+      <details className="pp-bp-more">
+        <summary>{tx("howTheyCarryOver")}</summary>
+        <ul className="pp-bp-map">
+          <li>{tx("map.skill")}</li>
+          <li>{tx("map.reaction")}</li>
+          <li>{tx("map.aggression")}</li>
+          <li>{tx("map.gun")}</li>
+          <li>{tx("map.person")}</li>
+        </ul>
+        <h4>{tx("notUsed")}</h4>
+        <ul className="pp-bp-map">
+          {p.unused.map((u) => (
+            <li key={u.field}><b>{u.field}</b>: {u.why}</li>
+          ))}
+        </ul>
+        {p.templates.length > 0 && (
+          <>
+            <h4>{tx("templates", { n: p.templates.length })}</h4>
+            <ul className="pp-bp-map">
+              {p.templates.map((t) => (
+                <li key={t.name}><b>{t.name}</b>{t.sets ? `: ${t.sets}` : ""}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </details>
+      {p.notes.length > 0 && (
+        <details className="pp-bp-more">
+          <summary>{tx("notes", { n: p.notes.length })}{strict > 0 && ` · ${tx("notesStrict", { n: strict })}`}</summary>
+          <ul className="pp-bp-map">
+            {p.notes.map((n, i) => (
+              <li key={i}>
+                {n.line > 0 && <span className="muted">{tx("line", { n: n.line })} </span>}
+                {n.text}
+                {n.strict && <span className="muted"> {tx("strict")}</span>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {p.bots.length > 0 && (
+        <>
+          <div className="row pp-bp-tools">
+            <input className="search" type="search" placeholder={tx("searchBots")} aria-label={tx("searchBots")} value={q} onChange={(e) => setQ(e.target.value)} />
+            <button type="button" className="btn small" onClick={() => setPicked(new Set(allNew))}>{tx("pickAllNew")}</button>
+            <button type="button" className="btn small" onClick={() => setPicked(new Set())}>{tx("pickNone")}</button>
+          </div>
+          <div className="pp-bp-table">
+            <table>
+              <thead>
+                <tr>
+                  <th />
+                  <th>{tx("col.bot")}</th>
+                  <th>{tx("col.file")}</th>
+                  <th>{tx("col.becomes")}</th>
+                  <th>{tx("col.here")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.slice(0, 400).map((b) => (
+                  <PreviewRow key={b.name} b={b} on={picked.has(b.name)} onToggle={() => toggle(b.name)} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <fieldset className="pp-bp-names">
+            <legend>{tx("namesTitle")}</legend>
+            <label><input type="radio" name="bp-names" checked={names === "add"} onChange={() => setNames("add")} /> {tx("namesAdd", { n: nameCount })}</label>
+            <label><input type="radio" name="bp-names" checked={names === "only"} onChange={() => setNames("only")} /> {tx("namesOnly", { n: nameCount })}</label>
+            <label><input type="radio" name="bp-names" checked={names === "none"} onChange={() => setNames("none")} /> {tx("namesNone")}</label>
+          </fieldset>
+        </>
+      )}
+      {tooMany && <p className="pp-warning">{tx("tooMany", { room: p.room, n: adding })}</p>}
+      <div className="row pp-bp-actions">
+        <button type="button" className="btn primary" disabled={chosen.length === 0 || tooMany} onClick={() => onBring(chosen, names)}>
+          {replacing > 0 ? tx("bringReplace", { n: adding, r: replacing }) : tx("bring", { n: adding })}
+        </button>
+        <button type="button" className="btn" onClick={onCancel}>{tx("cancel")}</button>
+        <span className="muted">{tx("bringNote")}</span>
+      </div>
+    </div>
+  );
+}
+
+export function NamedBots({ people, catalog, names, problems, onChange, onNames }: {
+  people: People;
+  catalog: Catalog;
+  names: string[];
+  problems: Problem[];
+  onChange: (p: People) => void;
+  /** add these names to the regulars' names, or (only) make them the only ones */
+  onNames: (list: string[], only: boolean) => void;
+}) {
+  const toast = useToast();
+  const ask = useConfirm();
+  const [preview, setPreview] = useState<BpPreview | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [sel, setSel] = useState<number | null>(null);
+  const [q, setQ] = useState("");
+  const [newName, setNewName] = useState("");
+  const fixed = people.fixed ?? [];
+  const archetypes = people.archetypes.map((a) => a.name);
+  const setFixed = (list: Fixed[]) => onChange({ ...people, fixed: list });
+  const list = useMemo(() => fixed.map((f, i) => ({ f, i })).filter(({ f }) => !q.trim() || f.name.toLowerCase().includes(q.trim().toLowerCase())), [fixed, q]);
+  const open = async () => {
+    setOpening(true);
+    try {
+      const r = await previewBotProfile(people, names);
+      if (r.cancelled) return;
+      if (r.error) return toast(serverText(r), true);
+      setPreview(r);
+    } finally {
+      setOpening(false);
+    }
+  };
+  const bring = async (bots: BpBot[], mode: "add" | "only" | "none") => {
+    if (mode === "only" && !(await ask(tx("onlyAsk", { n: names.length, m: bots.length }), { ok: tx("onlyOk"), danger: true }))) return;
+    const replaced = new Set(bots.filter((b) => b.status === "named").map((b) => bare(b.name)));
+    const kept = fixed.filter((f) => !replaced.has(bare(f.name)));
+    setFixed([...kept, ...bots.map((b) => b.fixed)]);
+    if (mode !== "none") onNames(bots.map((b) => b.name), mode === "only");
+    setPreview(null);
+    toast(tx("brought", { n: bots.length }));
+  };
+  const add = () => {
+    const n = newName.trim();
+    if (!n || fixed.some((f) => bare(f.name) === bare(n))) return;
+    setFixed([...fixed, { name: n, arch: "-", traits: [], aim: null, reflexes: null, aggression: null, teamwork: null, other: [] }]);
+    setSel(fixed.length);
+    setNewName("");
+  };
+  const remove = (i: number) => {
+    setFixed(fixed.filter((_, j) => j !== i));
+    setSel(null);
+  };
+  const ofLine = (i: number) => problems.filter((p) => p.where === `fixed:${i}`);
+  return (
+    <div className="pp-named">
+      <div className="panel">
+        <h3>{tx("title")} <span className="muted pp-count">{fixed.length}</span></h3>
+        <p className="muted pp-hint">{tx("intro")}</p>
+        <div className="row pp-add">
+          <BusyButton className="btn primary" busy={opening} label={tx("open")} busyLabel={tx("opening")} onClick={open} />
+          <span className="muted">{tx("openNote")}</span>
+        </div>
+        <div className="row pp-add">
+          <input className="search pp-newname" value={newName} placeholder={tx("addByHand")} aria-label={tx("addByHand")} maxLength={31} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+          <button type="button" className="btn" disabled={!newName.trim() || fixed.some((f) => bare(f.name) === bare(newName))} onClick={add}>{tx("add")}</button>
+        </div>
+      </div>
+      {preview && <Preview p={preview} nameCount={names.length} onCancel={() => setPreview(null)} onBring={bring} />}
+      <div className="panel">
+        {fixed.length === 0 ? (
+          <Empty plain title={tx("none")} text={tx("noneText")} />
+        ) : (
+          <>
+            <input className="search" type="search" placeholder={tx("search")} aria-label={tx("search")} value={q} onChange={(e) => setQ(e.target.value)} />
+            <ul className="pp-names pp-named-list">
+              {list.slice(0, LIST_PAGE).map(({ f, i }) => {
+                const style = styleOf(f);
+                const errs = ofLine(i);
+                return (
+                  <li key={i} className="pp-name-row">
+                    <strong className="pp-name-text">{f.name}</strong>
+                    <span className="muted pp-who">
+                      {f.arch !== "-" ? archLabel(f.arch) : tx("kindFromNameShort")}
+                      {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: word(levelOf(f.aim)) })}`}
+                      {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
+                      {style && ` · ${word(style)}`}
+                      {errs.some((p) => p.error) && <span className="pp-dot err" title={errs[0].text} />}
+                    </span>
+                    <span className="pp-name-actions">
+                      <button type="button" className="btn small" aria-expanded={sel === i} onClick={() => setSel(sel === i ? null : i)}>{sel === i ? tx("close") : tx("edit")}</button>
+                      <button type="button" className="btn small" aria-label={tx("removeIt", { name: f.name })} onClick={() => remove(i)}>{tx("remove")}</button>
+                    </span>
+                    {sel === i && <NamedForm f={f} archetypes={archetypes} catalog={catalog} problems={errs} onChange={(x) => setFixed(fixed.map((y, j) => (j === i ? x : y)))} />}
+                  </li>
+                );
+              })}
+            </ul>
+            {list.length > LIST_PAGE && <p className="muted">{tx("showingFirst", { n: LIST_PAGE })}</p>}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export type { Num };

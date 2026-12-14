@@ -281,7 +281,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         // (the strongest of them)
         others.iter().max_by_key(|id| (super::quick::strength(&season::five(c, id)) * 10.0) as i64).cloned().unwrap_or_default()
     };
-    // a fresh calendar: the preseason scrim, then the season's weeks
+    // a fresh calendar: the preseason scrim, then the season's weeks (the season's matches kept
+    // for the stats export first)
+    super::statsexport::keep_season(c);
     c.nights.clear();
     let scrim = &world::NIGHTS[0];
     let scrim_map = super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string());

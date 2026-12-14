@@ -462,3 +462,11 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
   .career-irc-main { grid-column: 1; }
   .career-irc-chans { flex-wrap: wrap; }
 }
+
+/* Career stats export (StatsExport.tsx): on the League and Team tabs */
+.career-stats-export { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.career-stats-export h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; font-size: 16px; }
+.career-stats-export p { margin: 0; max-width: 70ch; }
+.career-stats-export .cse-text { flex: 1 1 320px; min-width: 0; }
+.career-stats-export .cse-actions { gap: 8px; flex-wrap: wrap; }
+.career-stats-export.compact { margin-top: 16px; }

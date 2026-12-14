@@ -20,6 +20,7 @@ import "../botfriends/botfriends.css";
 import type { Heads, StagePerson } from "./Lineup3D";
 import "./team.css";
 import MoreLinks from "./more/Links";
+import { StatsExport } from "./StatsExport";
 
 const YOU = "you";
 /** left to right on the stage, as the mockup stands them: the anchor in the middle */
@@ -568,6 +569,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
           <RolePanel view={view} setView={setView} />
         </div>
       )}
+
+      <StatsExport c={c} compact />
 
       {kicking && by(kicking) && <KickDialog c={c} p={by(kicking)!} five={five} setView={setView} onClose={() => setKicking(null)} onKicked={() => (setKicking(null), setSel(null))} />}
     </div>

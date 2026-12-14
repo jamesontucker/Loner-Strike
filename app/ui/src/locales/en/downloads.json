@@ -88,5 +88,92 @@
     "no-card": "Needs a graphics card it can use"
   },
   "linkGetMore": "AI features and other downloads: Downloads & features",
-  "linkBots": "Downloads, sizes and Remove: Settings › Downloads & features"
+  "linkBots": "Downloads, sizes and Remove: Settings › Downloads & features",
+  "specs": {
+    "needs": "What it needs:",
+    "here": {
+      "rec": "This computer: recommended",
+      "ok": "This computer: works",
+      "slow": "This computer: slow here",
+      "no": "This computer can't run it"
+    },
+    "why": {
+      "measured": "measured here: {{ms}} ms an order",
+      "card": "it runs on the graphics card ({{gpu}})",
+      "cpu": "it runs on the processor ({{cores}} threads)",
+      "few-threads": "this computer has {{cores}} threads, so it's a little slower",
+      "apple": "an Apple chip with 16 GB runs it quickly",
+      "not-measured": "picked once the small one has run here and shown it's quick enough",
+      "fits": "{{cores}} threads and {{ram}} of memory",
+      "full-fits": "it runs Full too, which talks better",
+      "below-min": "{{cores}} threads and {{ram}} of memory is below what it needs",
+      "near-min": "{{cores}} threads and {{ram}}: enough, a little under what's recommended",
+      "any": "nothing to run",
+      "no-avx2": "the processor doesn't have AVX2 (Intel before 2013, AMD before 2015)"
+    },
+    "more": "Minimum, recommended and slower computers",
+    "min": "Minimum:",
+    "rec": "Recommended:",
+    "weaker": "On a slower computer:",
+    "measured": "Measured on:",
+    "estimated": "(estimated from the measurements)",
+    "feature": {
+      "orders_small": {
+        "name": "Order understanding (small)",
+        "short": "Works on most PCs. A graphics card makes it quicker but isn't needed.",
+        "min": "2 free processor threads and 4 GB of memory; 0.4 GB of disk. No graphics card needed.",
+        "rec": "4 threads and 8 GB, or any graphics card with 1 GB free: orders are understood in well under half a second.",
+        "weaker": "An order that isn't understood within 1.5 s goes to the game's own phrase matcher, so simple orders like \"hold B\" or \"rush A\" still work."
+      },
+      "orders_big": {
+        "name": "Order understanding (big)",
+        "short": "Understands more. Best with a graphics card with 2 GB free, or an Apple chip with 16 GB.",
+        "min": "4 threads and 8 GB of memory; 1.3 GB of disk.",
+        "rec": "A graphics card with 2 GB free (about 40 ms an order), or an Apple chip with 16 GB. On a processor alone it takes 0.6 to 1.3 s.",
+        "weaker": "It's picked only where it answers in about a second; elsewhere the small one is used, and an order not understood in 1.5 s goes to the phrase matcher."
+      },
+      "ai_light": {
+        "name": "AI Conversation (Light)",
+        "short": "Works on most PCs from the last ten years: 4 threads and 8 GB of memory.",
+        "min": "4 processor threads and 8 GB of memory (it uses about 1.6 GB while it runs); 0.55 GB of disk. No graphics card needed.",
+        "rec": "8 threads: a reply in about 1 to 2.5 s. An Apple chip answers in about a tenth of a second.",
+        "weaker": "A reply that isn't ready in time becomes a written line, so bots always answer; on a slower computer more of them are written lines."
+      },
+      "ai_full": {
+        "name": "AI Conversation (Full)",
+        "short": "Needs a strong processor: 12 threads and 16 GB of memory (16 threads recommended).",
+        "min": "6 cores / 12 threads and 16 GB of memory (it uses about 2.7 GB while it runs); 1.3 GB of disk. No graphics card needed.",
+        "rec": "8 cores / 16 threads and 16 GB or more: a reply in about 1.5 to 3 s. An Apple chip answers in about 0.2 s.",
+        "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
+      },
+      "voices_pack": {
+        "name": "Bot voices (the voice pack)",
+        "short": "Works on any computer: the lines are made ahead.",
+        "min": "Any computer; 53 MB of disk.",
+        "rec": "Any computer.",
+        "weaker": "Nothing to run: the lines are played as they are."
+      },
+      "voices_live": {
+        "name": "Live voice lines",
+        "short": "Needs a graphics card with 4 GB (6 GB recommended), or an Apple chip with 16 GB.",
+        "min": "A graphics card with 4 GB of its own memory (NVIDIA, AMD or Intel, through Vulkan), or an Apple M chip with 16 GB; 2.3 GB of disk.",
+        "rec": "A graphics card with 6 GB or more: a line in about half a second (0.7 s in a match on an RTX 2080 Ti). An Apple M chip with 16 GB or more: about 0.5 s.",
+        "weaker": "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. If a line here takes over 3 s, live lines turn back off by themselves."
+      },
+      "speech_base": {
+        "name": "Talk to the bots (Base)",
+        "short": "Works on most PCs: a processor from 2015 on (with AVX2).",
+        "min": "A processor with AVX2 (Intel from 2013, AMD from 2015) and 4 threads; 0.15 GB of disk. No graphics card needed.",
+        "rec": "8 threads or more: a short line is heard in about 0.25 to 0.4 s.",
+        "weaker": "With fewer threads what you said takes longer to show up (about 0.7 s on 2). Without AVX2 it can't run: type your orders instead."
+      },
+      "speech_small": {
+        "name": "Talk to the bots (Small)",
+        "short": "Hears more words right. Needs 16 threads (24 recommended).",
+        "min": "16 processor threads with AVX2; 0.2 GB of disk.",
+        "rec": "24 threads or more: a short line in about 0.7 s.",
+        "weaker": "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there."
+      }
+    }
+  }
 }

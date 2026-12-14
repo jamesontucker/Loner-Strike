@@ -4,6 +4,7 @@
 // the one recommended for this PC), the model (with its download and progress right there), the
 // status, and Try it. Nothing sends you to another page.
 
+import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
@@ -89,6 +90,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
       )}
       {dl && waiting && <Progress percent={dl.percent} text={tr("bots:smartChat.switchesAfter", { name: tierName(waiting.tier), pct: dl.percent, size: size(waiting.size) })} />}
       {!busy && cur?.tier === "full" && cur.slow && <p className="sc-status warn">{machine ? tr("bots:smartChat.fullSlowServer") : tr("bots:smartChat.fullSlow")}</p>}
+      {!machine && <AiSpecs k={selected === "full" ? "ai_full" : "ai_light"} />}
     </div>
   );
 }

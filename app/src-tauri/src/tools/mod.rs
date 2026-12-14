@@ -37,6 +37,7 @@ pub mod communitylib;
 pub mod credits;
 pub mod playercfg;
 pub mod people;
+pub mod botprofile_db; // Bot people: importing a CS / CZ BotProfile.db as named bots
 pub mod studio;
 pub mod requirements; // MCP: what a Studio mode plays on and needs
 pub mod playshots; // MCP: playtest screenshots for publishing a mode

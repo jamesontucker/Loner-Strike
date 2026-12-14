@@ -5040,5 +5040,21 @@
     "clearAll": "Clear all",
     "clearAsk": "Clear everything the bots remember from the Locker room? This can't be undone.",
     "clearOk": "Clear all"
+  },
+  "stats": {
+    "title": "Your stats",
+    "info": "Every number this career keeps: each player's totals, every match's scoreboard, every round (who won it, how, the buys and plans), each season's finish and the league table. Spreadsheet files are one table each, for Excel, LibreOffice Calc, Google Sheets or Numbers, with a file that says what every column is. JSON is one file with all of it, for your own tools.",
+    "nothingYet": "No matches played yet: the files will have your clan, the seasons and the league table.",
+    "summary_one": "{{count}} match so far · you: {{k}} kills, {{d}} deaths.",
+    "summary_other": "{{count}} matches so far · you: {{k}} kills, {{d}} deaths.",
+    "summaryNoYou_one": "{{count}} match so far.",
+    "summaryNoYou_other": "{{count}} matches so far.",
+    "what": "Save them to open in a spreadsheet: players, matches, scoreboards, rounds, seasons and the league table.",
+    "csv": "Save for a spreadsheet (CSV)…",
+    "json": "Save as JSON…",
+    "saving": "Saving…",
+    "savedFolder": "Saved in the folder \"{{folder}}\": open players.csv or matches.csv to start.",
+    "savedFile": "Saved as {{file}}.",
+    "menu": "Save stats for a spreadsheet…"
   }
 }

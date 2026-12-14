@@ -1,0 +1,66 @@
+﻿//----------------------------------------------------------------------------
+// BotProfile.db
+//
+Default
+	Skill = 50
+	Aggression = 50
+	ReactionTime = 0.3
+	AttackDelay = 0
+	Teamwork = 75
+	WeaponPreference = none
+	Cost = 0
+	Difficulty = NORMAL
+	VoicePitch = 100
+	Skin = 0
+End
+
+// guns
+Template Rifle
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+End
+Template Sniper
+	WeaponPreference = awp		// long range
+	WeaponPreference = scout
+End
+Template Elite
+	Skill = 100
+	Aggression = 100
+	ReactionTime = 0.2
+	Cost = 4
+	Difficulty = EXPERT
+	VoicePitch = 85
+End
+Template Easy
+  Skill = 0
+  Aggression = 20
+  ReactionTime = 0.5
+  AttackDelay = 1.5
+  Difficulty = EASY
+End
+
+Elite+Rifle Cliffe
+	Skin = 1
+	VoicePitch = 95
+End
+
+Easy+Sniper   Yogi
+    VoicePitch=99
+End
+; a community note
+Elite "[Clan] Ace"
+	WeaponPreference = m3
+	Teamwork = 40
+End
+Rifle+Nope Ghost
+	Skill = 70
+	AimFocusInitial = 20
+	Rank = 1800
+End
+Bob
+	Skill = 30
+End
+Elite Cliffe
+End
+Easy Last
+	Skill = 10

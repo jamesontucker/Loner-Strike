@@ -1,0 +1,52 @@
+# What the AI features need
+
+Everything AI in Loner-Strike runs on your own computer. None of it is needed to play: each
+feature has a plain fallback, so a weaker computer gets a simpler version, never a broken one.
+The app shows this next to each switch (Settings › Downloads & features, the setup chooser,
+Bots › AI & voice) and says what your computer will get.
+
+| Feature | Minimum | Recommended | On a weaker computer | Disk |
+|---|---|---|---|---|
+| Order understanding (small) | 2 free threads, 4 GB memory (estimated); no graphics card | 4 threads and 8 GB, or any graphics card with 1 GB free | An order not understood in 1.5 s goes to the game's phrase matcher ("hold B" still works) | 0.4 GB |
+| Order understanding (big) | 4 threads, 8 GB (estimated) | A graphics card with 2 GB free, or an Apple chip with 16 GB | Only picked where it answers in about a second; else the small one | 1.3 GB |
+| AI Conversation, Light | 4 threads, 8 GB (uses ~1.6 GB) | 8 threads (estimated) | A reply not ready in time is a written line | 0.55 GB |
+| AI Conversation, Full | 6 cores / 12 threads, 16 GB (uses ~2.7 GB; estimated) | 8 cores / 16 threads, 16 GB+ | Slower replies, more written lines: pick Light | 1.3 GB |
+| Bot voices (voice pack) | Any computer | Any computer | Nothing to run | 53 MB |
+| Live voice lines | Graphics card with 4 GB (Vulkan), or Apple M chip with 16 GB (estimated) | Graphics card with 6 GB+, or Apple M chip with 16 GB+ | ~5 s a line on a processor: pack lines and typed chat instead; turns itself off if a line takes over 3 s | 2.3 GB |
+| Talk to the bots, Base | AVX2 processor (Intel 2013+, AMD 2015+), 4 threads (estimated) | 8 threads | Slower to show what you said; no AVX2: type instead | 0.15 GB |
+| Talk to the bots, Small | 16 threads with AVX2 | 24 threads | Below 16 threads ~2 s a line: pick Base | 0.2 GB |
+
+The Career coach doesn't use AI: its notes come from rules over what happened in the night.
+Typing to your players in the Locker room uses AI Conversation (written lines without it).
+
+## Where each one runs
+
+- **Order understanding**: on the graphics card when there's one it can use (Vulkan on Windows and
+  Linux, Metal on a Mac), else on two processor threads.
+- **AI Conversation**: on the processor on Windows and Linux; on an Apple chip's graphics on a Mac.
+  A graphics card doesn't speed it up on Windows today.
+- **Live voice lines**: on the graphics card (or Apple chip). The processor is too slow to use live.
+- **Talk to the bots**: on the processor only (a quarter of its threads, 2 to 8).
+
+## What the numbers come from
+
+Measured on one PC (Ryzen 9 3950X, 16 cores / 32 threads, 64 GB, RTX 2080 Ti 11 GB, Windows 10)
+and one Mac (M3 Max, 64 GB). "Estimated" means worked out from these, not measured on a machine at
+that level.
+
+- Order model, small: 35 ms median / 73 ms p95 on the RTX 2080 Ti (+0.6 GB of its memory);
+  0.3-0.5 s on 2 processor threads; 333 ms median in a real match. Big: 40 / 80 ms on the card
+  (+1.3 GB), 0.6-1.3 s on 2 threads. Mac timing not taken yet.
+- AI Conversation: Light 1.1 s a reply on the 3950X bench, 2.5 s median in a real match; Full
+  1.4 s bench, 2.7 s median in a match on 4/8 threads (on 2 threads two in three asks timed out).
+  M3 Max: Light ~0.1 s, Full ~0.2 s. Memory with 12 slots: Light ~1.6 GB, Full ~2.7 GB.
+- Live voice lines (Qwen3-TTS 1.7B): RTX 2080 Ti 0.5 s a line, 0.7 s in a match (p90 1 s);
+  M3 Max ~0.5 s; 3950X processor ~5 s; the 4-thread Linux bench 10-15 s. AMD and Intel cards
+  through Vulkan aren't measured yet.
+- Talk to the bots (Whisper): Base 0.25 / 0.4 / 0.7 s on 8 / 4 / 2 threads; Small 0.7 / 1.2 /
+  2.1 s. (docs/notes/VOICE-LANGUAGES.md)
+
+The app's own rules use the same lines: AI Conversation recommends Full from 16 threads and 16 GB
+and warns below 12 threads or 16 GB (Light: 4 threads, 8 GB); speech recommends Small from 24
+threads and warns below 16; live lines are recommended from a 6 GB card or a 16 GB Apple chip, and
+once a line has been made here, its measured time decides (3 s at most).

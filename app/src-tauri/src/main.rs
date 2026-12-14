@@ -30,6 +30,7 @@ mod procmatch; // MCP: a leftover process is ended only if it's still the one th
 mod diagnostics;
 mod downloads; // 2.0 onboarding: every model download, resumable and pausable, held while the disk is short
 mod features; // 2.0 onboarding: setup's chooser and Settings › Downloads & features
+mod aispecs; // C13: what each AI feature needs, and what this computer gets
 mod compat; // W2: format versions across 1.x (docs/notes/Compat.md)
 mod extras;
 mod fastdl; // W2: fast downloads from Loner-Strike's mirror (dl.lonerstrike.com/fastdl/<server>)

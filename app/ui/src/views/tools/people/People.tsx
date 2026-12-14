@@ -13,10 +13,11 @@ import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, s
 import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
+import { NamedBots } from "./NamedBots";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
-type Tab = "kinds" | "weights" | "never" | "names" | "friends";
+type Tab = "kinds" | "weights" | "never" | "names" | "named" | "friends";
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
 const PAGE = 200;
 
@@ -267,7 +268,7 @@ export default function People() {
     try {
       const want = sessionStorage.getItem("ls.people.tab");
       sessionStorage.removeItem("ls.people.tab");
-      return want === "friends" ? "friends" : "kinds";
+      return want === "friends" ? "friends" : want === "named" ? "named" : "kinds";
     } catch {
       return "kinds";
     }
@@ -366,6 +367,20 @@ export default function People() {
     setNames(names.filter((x) => x !== n));
     setEdits((e) => (e.added.includes(n) ? { ...e, added: e.added.filter((x) => x !== n) } : { ...e, removed: [...e.removed, n] }));
   };
+  // a BotProfile.db's names (Named bots): added to the regulars' names, or made the only ones
+  const takeNames = (list: string[], only: boolean) => {
+    const want = list.filter((n) => !nameProblem(n, []));
+    const lower = new Set(want.map((n) => n.toLowerCase()));
+    const gone = only ? names.filter((n) => !lower.has(n.toLowerCase())) : [];
+    const have = new Set(names.map((n) => n.toLowerCase()));
+    const fresh = want.filter((n, i) => !have.has(n.toLowerCase()) && want.findIndex((x) => x.toLowerCase() === n.toLowerCase()) === i);
+    setNames([...names.filter((n) => !gone.includes(n)), ...fresh]);
+    setEdits((e) => ({
+      ...e,
+      added: [...e.added.filter((n) => !gone.includes(n)), ...fresh.filter((n) => !e.removed.includes(n))],
+      removed: [...e.removed.filter((n) => !fresh.includes(n)), ...gone.filter((n) => !e.added.includes(n))],
+    }));
+  };
   const renameName = (from: string, to: string) => {
     setNames(names.map((x) => (x === from ? to : x)));
     setEdits((e) => {
@@ -417,7 +432,7 @@ export default function People() {
         <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights never names friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="kinds weights never names named friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames"), tx("tabNamed"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 
@@ -508,6 +523,7 @@ export default function People() {
                               {archLabel(w.arch)}
                             </button>
                           ) : null}
+                          {w?.named && <span className="tag pp-named-tag" title={tx("named.namedTagInfo")}>{tx("named.namedTag")}</span>}
                           {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style), talk: word(w.traits.talk), region: word(w.traits.region) })}
                           {w?.hacker && (
                             <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
@@ -560,6 +576,8 @@ export default function People() {
           </div>
         </div>
       )}
+
+      {tab === "named" && <NamedBots people={people} catalog={catalog} names={names} problems={problems} onChange={setPeople} onNames={takeNames} />}
 
       {tab === "friends" && <PeopleFriends archetypes={people.archetypes.map((a) => a.name)} catalog={catalog} />}
 

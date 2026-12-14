@@ -15,6 +15,7 @@ import { BusyButton, LoadError, SectionHead, Switch, useConfirm, useToast } from
 import { serverText, tr } from "../i18n";
 import { size } from "./SmarterChat";
 import { setBotsTab } from "./BotTalk";
+import { AiSpecs, type Specs } from "./AiSpecs";
 
 export type Wait = { kind: "paused" } | { kind: "retrying" } | { kind: "space"; need: number; free: number; place: string };
 export type DlItem = { id: string; label: string; got: number; total: number; percent: number | null; wait: Wait | null };
@@ -163,6 +164,8 @@ export type Features = {
     live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; error: string | null; fit: Fit; fit_why: string };
   };
   downloads: DlStatus;
+  /** what each AI feature needs and what this computer gets (aispecs.rs) */
+  specs?: Specs;
 };
 
 export const FEATURES_KEY = ["features"];
@@ -241,6 +244,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
             <div>
               <b>{td("page.ai")}</b> {state(!!tier.downloaded, aiPct)} {tier.recommended ? <FitTag fit="rec" /> : tier.slow ? <FitTag fit="slow" /> : null}
               <p className="muted">{td("page.aiNote")} {size(tier.size)}</p>
+              <AiSpecs k={tier.tier === "full" ? "ai_full" : "ai_light"} bare />
             </div>
             <div className="row nowrap">
               {sel("feat:ai", td("page.ai"), tier.tier, tiers.map((t) => ({ v: t.tier, l: td("page.size", { name: td(`page.${t.tier}`), size: size(t.size) }) })), (v) => post("feat:ai", "/api/features/get", { ai: v }, td("page.switching")), aiPct != null)}
@@ -257,6 +261,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
             <div>
               <b>{td("page.speech")}</b> {state(d.speech.installed, d.speech.installing ? Math.round(d.speech.progress * 100) : null)} {speech.recommended ? <FitTag fit="rec" /> : speech.slow ? <FitTag fit="slow" /> : null}
               <p className="muted">{td("page.speechNote")} {size(speech.bytes)}</p>
+              <AiSpecs k={speech.size === "small" ? "speech_small" : "speech_base"} bare />
               {d.speech.error && <p className="err-text">{d.speech.error}</p>}
             </div>
             <div className="row nowrap">
@@ -274,6 +279,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
             <div>
               <b>{td("page.orders")}</b> {state(d.orders.downloaded, d.orders.percent)} {order.recommended ? <FitTag fit="rec" /> : order.slow ? <FitTag fit="slow" /> : null}
               <p className="muted">{td("page.ordersNote")} {size(d.orders.size)}</p>
+              <AiSpecs k={order.size === "big" ? "orders_big" : "orders_small"} bare />
             </div>
             <div className="row nowrap">
               {d.orders.sizes.length > 1 && !d.orders.local && sel("feat:orders", td("page.orders"), order.size, d.orders.sizes.map((s) => ({ v: s.size, l: td("page.size", { name: td(`page.${s.size}`), size: size(s.bytes) }) })), (v) => post("feat:orders", "/api/orders/size", { size: v }, td("page.switching")), d.orders.percent != null)}
@@ -287,6 +293,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
           <div>
             <b>{td("page.pack")}</b> {state(d.voices.pack.here, d.voices.pack.percent, d.voices.pack.offered ? undefined : td("page.packNotYet"))}
             <p className="muted">{td("page.packNote")}{d.voices.pack.bytes > 0 ? ` ${size(d.voices.pack.bytes)}` : ""}</p>
+            <AiSpecs k="voices_pack" bare />
             {d.voices.pack.error && <p className="err-text">{d.voices.pack.error}</p>}
           </div>
           {!d.voices.pack.here && d.voices.pack.offered && d.voices.pack.percent == null && (
@@ -297,7 +304,8 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
           <div className="row between setting-line dl-row">
             <div>
               <b>{td("page.live")}</b> {state(live.downloaded, live.percent)} <FitTag fit={live.fit} />
-              <p className="muted">{td("page.liveNote")} {size(live.bytes)} · {td(`fitWhy.${live.fit_why}`)}</p>
+              <p className="muted">{td("page.liveNote")} {size(live.bytes)}</p>
+              <AiSpecs k="voices_live" bare />
               {live.error && <p className="err-text">{live.error}</p>}
             </div>
             {live.downloaded && !live.local ? (

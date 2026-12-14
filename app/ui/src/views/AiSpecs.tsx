@@ -1,0 +1,67 @@
+// What an AI feature needs (C13, aispecs.rs): in plain words next to where it's turned on, what
+// this computer gets, and (folded) the minimum, the recommended computer, what happens on a slower
+// one and what the numbers were measured on. The words are downloads.json `specs`; the verdict for
+// this computer and the measurements come from GET /api/features `specs`.
+
+import { tr } from "../i18n";
+import { useFeatures, FitTag, machineParts, type Features } from "./Downloads";
+
+export type SpecKey = "orders_small" | "orders_big" | "ai_light" | "ai_full" | "voices_pack" | "voices_live" | "speech_base" | "speech_small";
+type Need = { threads: number; ramGb: number; vramGb: number; gpu: "no" | "optional" | "needed"; estimated: boolean };
+export type SpecItem = { key: SpecKey; feature: string; model: string; disk: number; min: Need; rec: Need; weaker: string; measured: string[]; here: { verdict: "rec" | "ok" | "slow" | "no"; why: string } | null };
+export type Specs = { list: SpecItem[]; ordersMs: number | null; ordersOn: string; coach: string };
+
+const ts = (k: string, v?: Record<string, string | number>) => tr(`downloads:specs.${k}`, v);
+
+function whyText(item: SpecItem, f: Features, specs: Specs): string {
+  const why = item.here?.why ?? "";
+  // (live lines: the reasons the Downloads page already words)
+  if (item.key === "voices_live") return tr(`downloads:fitWhy.${why}`);
+  const m = machineParts(f.machine);
+  return ts(`why.${why}`, { ms: specs.ordersMs ?? 0, gpu: m.gpu, cores: m.cores, ram: m.ram });
+}
+
+/** One feature's needs: a line, this computer's verdict, and the folded details. `bare`: no box
+ *  (inside a row that has its own) */
+export function AiSpecs({ k, bare }: { k: SpecKey; bare?: boolean }) {
+  const q = useFeatures();
+  const f = q.data;
+  const specs = f?.specs;
+  const item = specs?.list.find((x) => x.key === k);
+  const name = ts(`feature.${k}.name`);
+  return (
+    <div className={`ai-specs${bare ? " bare" : ""}`} aria-label={ts("needs") + " " + name}>
+      <p className="ai-specs-line">
+        <b>{ts("needs")}</b> {ts(`feature.${k}.short`)}
+      </p>
+      {item?.here && f && specs && (
+        <p className="ai-specs-here">
+          <FitTag fit={item.here.verdict === "no" ? "slow" : item.here.verdict} /> <span>{ts(`here.${item.here.verdict}`)}: {whyText(item, f, specs)}.</span>
+        </p>
+      )}
+      <details className="ai-specs-more">
+        <summary>{ts("more")}</summary>
+        <dl>
+          <dt>{ts("min")}</dt>
+          <dd>{ts(`feature.${k}.min`)}{item?.min.estimated ? ` ${ts("estimated")}` : ""}</dd>
+          <dt>{ts("rec")}</dt>
+          <dd>{ts(`feature.${k}.rec`)}{item?.rec.estimated ? ` ${ts("estimated")}` : ""}</dd>
+          <dt>{ts("weaker")}</dt>
+          <dd>{ts(`feature.${k}.weaker`)}</dd>
+          {item && item.measured.length > 0 && (
+            <>
+              <dt>{ts("measured")}</dt>
+              <dd>
+                <ul>
+                  {item.measured.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </dd>
+            </>
+          )}
+        </dl>
+      </details>
+    </div>
+  );
+}

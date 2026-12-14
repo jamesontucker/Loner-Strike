@@ -149,6 +149,7 @@
   },
   "botfriends": {
     "already": "That one is your friend already.",
+    "badMic": "A mic habit is loves talking, sometimes, rarely, or automatic.",
     "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",

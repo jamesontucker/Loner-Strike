@@ -2,6 +2,7 @@
 // playoffs, World Finals), the world map and the table; then the World Finals LAN, the week's
 // matches, the seasons played, the league's settings and news. The era's finale and legacy sit
 // on top when they're due.
+import { StatsExport } from "./StatsExport";
 import { useState } from "react";
 import { postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
@@ -426,6 +427,7 @@ export function League({ view, setView, openTab }: TabProps) {
         </section>
       )}
       <PastChampions view={view} />
+      <StatsExport c={c} />
       {/* (careerux: scrim reputation lives with the league now, not on Home) */}
       {/* (once there's something to say: a scrim played, or a line about how you've treated other clans) */}
       {(view as View & { reputation?: Reputation }).reputation && (c.nights.some((n) => n.state === "done" && n.kind === "scrim") || ((view as View & { reputation?: Reputation }).reputation?.lines.length ?? 0) > 0) && (
