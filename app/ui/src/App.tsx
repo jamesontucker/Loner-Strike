@@ -30,7 +30,7 @@ import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
 import { HubNav, JumpPalette, useJump, type HubStatus } from "./HubNav";
-import { HUBS, hubOf, hubTarget, openPage, pageKey, pageOf, useCurrentPage, useHubLast, useOrigin, type PageDef } from "./hubs";
+import { HUBS, hubOf, hubTarget, MEMORY_PAGE, openPage, pageKey, pageOf, useCurrentPage, useHubLast, useOrigin, type PageDef } from "./hubs";
 import type { Summary as CareerSummary } from "./views/career/types";
 import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT, type T } from "./i18n";
@@ -53,7 +53,6 @@ const Tools = lazyPage(() => import("./views/tools/Tools"));
 const Career = lazyPage(() => import("./views/career/Career"));
 // 2.0.0: Play > Practice (drills, the lineup library, your sessions)
 const Practice = lazyPage(() => import("./views/practice/Practice"));
-const BotMemory = lazyPage(() => import("./views/botmemory/BotMemory"));
 // the overlay window's panel (views/overlay)
 const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 
@@ -324,7 +323,9 @@ function Shell() {
       } else if (what.startsWith("section:")) {
         // (1.1's id for Moderation)
         const id = what.slice(8) === "community" ? "moderation" : what.slice(8);
-        if (isSection(id)) void openPage(id === "tools" ? hubTarget("create") : id, ask);
+        // (Bots › Memory: a tab of the Bots page)
+        if (id === "memory") void openPage(MEMORY_PAGE.key, ask);
+        else if (isSection(id)) void openPage(id === "tools" ? hubTarget("create") : id, ask);
       } else if (what === "updates") {
         await nav("settings", "updates");
         // same key as Settings' Check now button, so it shows there too
@@ -631,7 +632,6 @@ function Shell() {
                 ))}
               {section === "career" && <Career />}
               {section === "practice" && <Practice />}
-              {section === "memory" && <BotMemory />}
               {section === "maps" && <Maps current={online?.state.map} live={!!online} maps={allMaps} loading={mapsQ.isLoading} reload={refreshMaps} refresh={refresh} getMore={() => go("more")} />}
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}

@@ -13,6 +13,7 @@ import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, s
 import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
+import { RemembersYou } from "../../botmemory/Detail";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
@@ -523,6 +524,8 @@ export default function People() {
                             {tx("remove")}
                           </button>
                         </span>
+                        {/* (a regular who remembers you: its memories, opened here) */}
+                        <RemembersYou name={n} />
                       </>
                     )}
                   </li>

@@ -10,8 +10,10 @@
 //! game's for Play, and each hosted server's own. A server's bots remember its players by Steam ID;
 //! its host can clear that here too.
 //!
-//! The page: "What bots remember" (views/botmemory). Routes (app window; MCP: reading is reading,
-//! the switch is a change, forgetting asks and says what it forgets):
+//! The page: Bots › Memory (views/botmemory: a compact list, a row opens a bot's memories); a hosted
+//! server's switch and clear are in its AI & voice tab (ServerMemory.tsx), and Bot people shows a
+//! bot friend's or regular's memories of you. Routes (app window; MCP: reading is reading, the
+//! switch is a change, forgetting asks and says what it forgets):
 //! - `GET /api/botmemory`: `{ok, game, on, you, bots: [{bot, nickname, numbers, moments: [{kind,
 //!   good, map, first, last, strength, detail, until, text}]}], servers: [{id, name, remote, on}]}`
 //!   (faded moments left out)

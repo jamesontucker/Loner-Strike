@@ -8,6 +8,7 @@ import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS
 import { TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
 import { MemoryLink } from "../botmemory/MemoryLink";
+import { RemembersYou } from "../botmemory/Detail";
 
 /** the traits the form offers (gm_people's names and values) */
 const FORM_TRAITS = ["warmth", "temper", "talk", "humor"];
@@ -64,6 +65,8 @@ function FriendCard({ f }: { f: BotFriend }) {
         {[...SKILLS, "aggression" as const].map((k) => <span key={k}>{t(`stats.${k}`)} <b>{f.card.stats[k]}</b></span>)}
       </div>
       <p className="muted">{h.games ? t("people.history", { games: h.games, when: when(h.last) }) : t("people.historyNone")}</p>
+      {/* (what this friend remembers about you, opened here: Bots › Memory has every bot's) */}
+      <RemembersYou name={f.card.name} />
       {f.micHabit && (
         <label className="muted bf-mic" data-mic>
           {t("people.mic")} <Info text={t("people.micInfo")} />{" "}

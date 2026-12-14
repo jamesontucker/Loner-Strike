@@ -149,14 +149,16 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
 
 ### What bots remember (2.0.0, memory step A2)
 
-- **The page** (Library › Yours › What bots remember; links from Bots › AI & voice, Settings ›
-  Privacy, the Bot people page's friends and Career settings' Locker room memory; Jump to finds it):
-  per bot, its moments in plain words grouped by kind (clutches, trades, promises, knife kills,
-  teamkills, rude words; good and bad marked, when, when it fades), the nickname, and its numbers
-  (how it feels about you, days together, kills each way, last day together). Forget one moment,
-  "Forget me" for one bot, Clear all; the switch (`gm_memory` of your game: live when it runs,
-  else for its next start); each hosted server's own switch and its own clear (every player's
-  memories there: its bots remember its players by Steam ID).
+- **The page** is Bots › Memory (a tab beside AI & voice; links from Bots › AI & voice, Settings ›
+  Privacy, Bot people and Career settings' Locker room memory; Jump to "Bot memory" and the Go
+  menu open it). The switch first (`gm_memory` of your game: live when it runs, else for its next
+  start), then one compact row per bot, newest first: name, its nickname for you, how it feels,
+  how many memories (how many bad), last played; a search, filters (likes you, doesn't like you,
+  has bad memories), 20 at a time with Show more (Play has hundreds of bots). A row opens inline:
+  its moments in plain words by kind (good and bad marked, when, when it fades) with Forget on
+  each, its numbers, and Forget me. Clear all at the foot. Bot people shows the same for a bot
+  friend or a regular who remembers you. Each hosted server has its own switch and clear in its AI
+  & voice tab (every player's memories there: its bots remember players by Steam ID).
 - **memories.txt** lines carry a 4th field, the numbers: `bot|nickname|moments|feeling:days:killed_you:you_killed:last_day`
   (feeling in tenths -50..50, last_day in days since 1970). A bot with a day together and nothing
   else is listed too.

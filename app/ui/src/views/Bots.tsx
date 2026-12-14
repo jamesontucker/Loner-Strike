@@ -1,5 +1,5 @@
 import { tr } from "../i18n";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { ON_THIS_COMPUTER, targetKey, useActions } from "../api";
 import { botsNote, botTarget, type Online, type Setting } from "../types";
 
@@ -17,6 +17,9 @@ import { openDownloadsPage } from "./Downloads";
 import { SAVED_NOTE, SettingsList, SettingsPage, usePending, WithSaved, type Saved, type SettingsGroup } from "./Settings";
 import { SmarterChat } from "./SmarterChat";
 import { MemoryLink } from "./botmemory/MemoryLink";
+import { useNav } from "../store";
+// Bots › Memory (what bots remember about you): its own chunk, loaded when the tab opens
+const MemoryTab = lazy(() => import("./botmemory/BotMemory"));
 
 /** The bot settings' sections, in this order, each setting in the order listed. Talking (how
  *  bots talk: spoken voice and radio callouts, then typed chat)
@@ -58,10 +61,17 @@ export function Bots({ data, refresh, talkExtra, waiting }: { data: Online | nul
 
 function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () => void; waiting?: ReactNode }) {
   const tab = useBotsTab();
-  const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")]];
+  const tabs: [BotsTab, string][] = [["bots", tr("servers:tabs.bots")], ["ai", tr("servers:tabs.aiVoice")], ["memory", tr("botmemory:tab")]];
+  // (opened on its Memory tab: links, Jump to, the Go menu)
+  const focus = useNav((s) => s.focus);
+  useEffect(() => {
+    if (focus !== "memory") return;
+    useNav.getState().clearFocus();
+    setBotsTab("memory", "local");
+  }, [focus]);
   return (
     <div>
-      <SectionHead docs={tab === "ai" ? "talking-to-bots" : "bot-settings"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
+      <SectionHead docs={tab === "bots" ? "bot-settings" : "talking-to-bots"} title={tr("bots:title")} see={<SeeAlso from="bots" />} />
       <div className="chips bots-tabs" role="tablist" aria-label={tr("bots:title")}>
         {tabs.map(([id, label]) => (
           <button key={id} type="button" role="tab" className="chip" aria-selected={tab === id} onClick={() => setBotsTab(id)}>
@@ -69,7 +79,11 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
           </button>
         ))}
       </div>
-      {tab === "ai" ? (
+      {tab === "memory" ? (
+        <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /></p>}>
+          <MemoryTab />
+        </Suspense>
+      ) : tab === "ai" ? (
         <div>
           {ON_THIS_COMPUTER && (
             <p className="muted small dl-link">
