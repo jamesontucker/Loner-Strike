@@ -825,7 +825,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   tools.editor.pickAModel / noCollisionBox / collisionBrushes_*; cvd.ts color words. **Needs a person:** NEEDS-A-PERSON.md
   "App polish (polish-120)". Screenshots: ~/loner-strike-bench/polish-shots/ (small/, cvd/ with "-as-seen" simulations,
   leftout/, c10/).
-- **graduate2-120 (beta graduation round 2, 2026-12-13): d229d3833** (off test-120 dfcbeaa6b, 4 commits, local; sparse
+- **graduate2-120 (beta graduation round 2, 2026-12-13): 05dc1e591** (off test-120 dfcbeaa6b, 5 commits, local; sparse
   worktree ~/loner-strike-grad2; PC tree S:\ls-agents\graduate2: repo (LF checkout: autocrlf false, else the studio snapshot
   tests fail on CRLF) + warm target, game copy hl\, appdata\, servers\grad2 (a LAN test server, -nomaster +sv_lan 1 +ip
   127.0.0.1), all mine, can go after the merge). The user's rule "no beta anywhere".
@@ -860,6 +860,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   1.0 sections, docs/notes/ReleaseNotes-1.0.0.md, dated dev logs (docs/TOOLS-NOTES, TOOLS-CREW, TOOLS-PLAN, TOOLS-EDITOR,
   notes/QA4-CORE, P4, P5, Site, EditorCoverage, StudioUXReview); CS lore in bot chat/career ("source beta", "beta 5").
   A stash entry "grad2-tmp-cap" (875f0e7e0) is mine and already applied; the safety hook blocked dropping it.
+  **Bots buying custom weapons (coordinator follow-up): brain branch ls-grad2-buy 7fb53a97** (off ls-120cut11 ac9887df, one
+  commit; sparse worktree ~/regamedll-grad2; Windows test build S:\ls-agents\graduate2\zz\brain-grad2buy.dll 3F2C735CE61B,
+  built in S:\ls-agents\graduate2\rg; no Linux build yet). **Fold it into the next brain cut** (cs_bot_ls_weapons.cpp buying,
+  cs_bot.h 3 declarations, cs_bot_ls_nades.cpp pistol round + LsBuyEco). Measured on the LAN server, Classic de_dust2, 15 bots
+  (mixed pub profiles), $800 start, 6 custom guns offered to buy (an AK-47-even rifle $2500, a burst SMG $1500 a bit better
+  than the MP5, a pump shotgun, an AWP-like sniper $4200, a weaker Deagle-base pistol $700, a weak $5000 plasma launcher);
+  primaries carried at round start (test plugin zz_lswcount, mine only):
+  | brain | rounds | custom rifle | stock rifles | custom SMG | other |
+  |---|---|---|---|---|---|
+  | pinned ls30 (the app's foundation.rs pin) | 4 | 0 | 13 | 0 | no custom-weapon code at all |
+  | c11 (brain-cut11b), old rule | 10 | 60 | 9 (no AK) | 14 | an even copy always won: own kind counted 1.35x vs a 0.85 bar |
+  | ls-grad2-buy | 13 | 40 (21 bought, rest kept/picked up) | 44 | 15 (13 bought) | plasma 0, pistol 1 (worse than the Deagle), shotgun/sniper 0 (few such fans) |
+  New rule: weighed against the stock gun of the bot's favorite kind, other kinds x0.8 (snipers x0.5), dearer than that stock
+  gun x sqrt(price ratio), bar 1.2 - 0.35 x the bot's own taste for new things (LsTrait 920); a kept primary isn't swapped;
+  custom pistols in the pistol round and a save round's Deagle spot. **Release blocker to know:** with the app's pinned ls30 brain
+  bots never buy (or fight properly with) custom weapons; the foundation.rs pin bump the c10 notes mention fixes it.
+  Class loadouts: a class with `weapons = lsw:marksman_carbine` hands it to bots at spawn (7 bots firing it within 10 s,
+  Deathmatch); the class check asks for the lsw: prefix (the Class Studio Weapons tab writes it).
 - **AI Conversation v5 (C14, the AI Conversation agent, 2026-12-13; moved from the c11 queue, the coordinator: c11 was already
   mid-way): chat5-120 7f775decb, 2a215c5d9, dde8a310a, 52a0c39ae, e87a2f2bc** (off
   test-120 dfcbeaa6b; worktree ~/loner-strike-chat5). Models (warm start from v4's SFT LoRAs on mix5 = every v5 row + no-[can]
