@@ -291,12 +291,12 @@ Studio") · Studio delle creature · Studio dei plugin · Menu delle modalità (
 Strumenti · Visualizzatore mappe · Creatore di radar · Creatore di spray · Correttore nav ·
 **Callout** (kept) · Mirino e config · **Replay** (kept) · **demo** (Italian word, f) ·
 **Timeline** (kept) · Evento personalizzato · **Community** (kept) · **Add-on** (kept) ·
-**Preset** (kept) · **kit** (Italian word) · **Badge** (kept) · Beta.
+**Preset** (kept) · **kit** (Italian word) · **Badge** (kept).
 
 Kept, and why: Italian CS players say "i callout" (or "le call"), "il replay", "la community",
 "gli add-on", "i preset", "i badge" (Steam IT says "medaglie" for its own, but Italian
 platforms and Discord say badge); "Timeline" is what Italian video-editing and Unreal users
-say ("sequenza temporale" reads like a manual); demo, kit, beta are Italian words.
+say ("sequenza temporale" reads like a manual); demo and kit are Italian words.
 
 ## Servers, sharing and moderation
 

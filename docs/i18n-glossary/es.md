@@ -667,11 +667,11 @@ nodes, in game): Estudio de modos · Estudio (short) · Estudio de criaturas · 
 plugins · Menú de modos (in game) · Herramientas · Visor de mapas · Creador de radar ·
 Creador de sprays · Reparador de nav · Calls · Mira y config · Repetición · demo / demos ·
 Línea de tiempo · Evento personalizado · Comunidad · Complementos · Preajustes · kit ·
-Insignias · Beta.
+Insignias.
 
 Kept in English, and why:
 - **Calls**: what Spanish-speaking CS players say ("dar las calls").
-- **demo / demos**, **kit**, **Beta**: Spanish words already (RAE); "la demo", "el kit".
+- **demo / demos** and **kit**: Spanish words already (RAE); "la demo", "el kit".
 - **Roll the Dice**: the add-on's well-known plugin name (RTD), like other plugin names.
 - **Tick, Update** (Studio pin/setting names), key names, cvars, commands, map files.
 

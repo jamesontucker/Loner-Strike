@@ -115,7 +115,7 @@ Latvian UI).
 | console / log | konsole / žurnāls | |
 | download / upload | lejupielādēt / augšupielādēt | |
 | folder / file | mape / fails | |
-| beta / preview | beta / priekšskatījums | |
+| preview | priekšskatījums | |
 | demo | demo (ieraksts) | the Demos tool: Demo ieraksti |
 | sound pack / texture pack | skaņu paka / tekstūru paka | |
 | favorite / hidden | izlase / paslēptās | |
@@ -666,7 +666,6 @@ Follows docs/i18n-glossary/feature-names.md. Replaces every older line that kept
 Kept English, and why:
 
 - **demo**: Latvian CS players say „demo” (the tool is still „Demo ieraksti”).
-- **Beta**: the word Latvian software and players use.
 - **Lerp** (Studio node): a math function name like Sin / Cos / Tan.
 - **rock the vote**, **AWP quick switch**, net graph, rate: what players type and see in the
   console (settled earlier).

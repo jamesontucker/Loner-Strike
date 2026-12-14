@@ -390,7 +390,7 @@ Follows docs/i18n-glossary/feature-names.md.
 | Timeline (Studio) | **Timeline** (kept) | |
 | Custom Event | Custom event | |
 | Community (tool) | Komunidad | |
-| Add-ons / Presets / Kit / Beta | **Add-ons / Preset / kit / Beta** (kept) | |
+| Add-ons / Presets / Kit | **Add-ons / Preset / kit** (kept) | |
 | Badges | Mga badge | |
 | Effects / Rotation / Overview / Mods / Skins | Effects / Rotation / Overview / Mods / Skins | |
 

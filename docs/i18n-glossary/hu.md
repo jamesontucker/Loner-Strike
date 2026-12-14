@@ -370,7 +370,6 @@ Follows docs/i18n-glossary/feature-names.md.
 | Add-ons / Presets | Kiegészítők / Presetek (kept: Hungarian gamers say preset) |
 | Kit | készlet (defuse kit: hatástalanító készlet) |
 | Badges | Jelvények |
-| Beta | Béta |
 | Effects, Rotation, Overview, Mods, Skins | Effektek, Rotáció, Áttekintés, Modok, Skinek |
 
 ## Community, creatures, spray, people

@@ -203,7 +203,7 @@ viewer Prohlížeč map · Radar maker Tvůrce radaru · Spray maker Tvůrce spr
 Callouts Callouty · Crosshair & config Zaměřovač a config · Replay Přehrávání (tool name; the
 watched thing is „záznam“) · Demo / Demos demo / dema (tool: Dema) · Timeline Časová osa ·
 Custom Event Vlastní událost · Community Komunita · Add-ons Doplňky · Presets Předvolby · Kit sada
-(defuse kit kept) · Badges Odznaky · Beta **Beta** (kept: Czech software and players say beta) ·
+(defuse kit kept) · Badges Odznaky ·
 config kept inside „Zaměřovač a config“ (players say config / cfg).
 
 ## Editor and Studio terms

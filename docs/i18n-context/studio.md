@@ -1,6 +1,6 @@
 # studio: Game Mode Studio
 
-The Game Mode Studio (Tools > Studios > Game Mode Studio, Beta) makes a game mode from nodes and
+The Game Mode Studio (Tools > Studios > Game Mode Studio) makes a game mode from nodes and
 wires on a canvas, in the style of Unreal Engine's Blueprints. It generates an AMX Mod X plugin
 (Pawn code), compiles it, test-runs it with bots on a hidden server, playtests it with a live
 debugger and installs it into the game's modes. Users are mode makers: players and server

@@ -428,11 +428,10 @@ Follows docs/i18n-glossary/feature-names.md.
 | Presets | **Preset** (kept) | |
 | Kit | **kit** (kept) | |
 | Badges | Lencana | |
-| Beta | **Beta** (kept) | |
 | Effects / Rotation / Overview / Mods / Skins | Kesan / Putaran / Ringkasan / Mod / Skin | |
 
 Why kept: Malaysian gamers write these in English on Facebook groups, Lowyat and YouTube
-(callout, crosshair, config, replay, demo, preset, addon, timeline, kit, beta); "main semula",
+(callout, crosshair, config, replay, demo, preset, addon, timeline, kit); "main semula",
 "pratetap", "tambahan" read like a Windows manual.
 
 ## Settled while translating (2026-12)

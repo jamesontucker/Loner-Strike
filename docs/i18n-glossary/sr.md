@@ -185,7 +185,7 @@ Nišan i config (config kept: players say "config"/"cfg") · Replay **Replay** (
 players say "replay"; in sentences with a noun: „u alatu Replay“) ·
 Demo / Demos demo / demoi (tool: Demo snimci) · Timeline Vremenska linija · Custom Event
 Sopstveni događaj · Community Zajednica · Add-ons Dodaci · Presets Preseti · Kit komplet (defuse
-kit = kit za defuz) · Badges Bedževi · Beta **Beta** (kept).
+kit = kit za defuz) · Badges Bedževi.
 
 ## Mode names
 

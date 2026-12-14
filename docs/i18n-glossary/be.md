@@ -199,7 +199,7 @@ the way ru/uk do).
 | Timeline / Custom Event / Event Graph | Таймлайн (m.) / Свая падзея / Граф падзей | |
 | Community / Add-ons / Presets | Супольнасць / Дапаўненні / Прэсэты | |
 | Kit | набор | defuse kit = набор сапёра |
-| Badges / Beta | Значкі / Бэта | |
+| Badges | Значкі | |
 | Effects, Rotation, Overview, Mods, Skins | Эфекты, Ратацыя, Агляд, Моды, Скіны | |
 | AI Conversation | «Размовы з ШІ» | declined in «»: уключэнне «Размоў з ШІ» |
 
@@ -235,7 +235,6 @@ the way ru/uk do).
 | console / log | кансоль / журнал | |
 | download / upload | спампаваць, спампоўка / запампаваць (адправіць) | |
 | folder / file | тэчка / файл | |
-| beta | бэта | |
 | preview | папярэдні прагляд / прагляд | |
 | favorite / hidden | абранае / схаваныя | |
 | token / port / router / firewall / relay | токен / порт / роўтар / брандмаўэр / рэтранслятар | |

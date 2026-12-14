@@ -9,7 +9,7 @@ technical users; it's about permissions and safety.
 - **AI agent / coding agent**: an AI program that can use tools, not a human agent.
 - **token**: a secret access key. **bridge / stdio bridge**: the small program agents start to talk to the app (stdio is a technical term; keep).
 - **port**: a network port number. **HTTP**: keep.
-- **nav**: the bots' navigation file for a map. **Tools (Beta)**: the app's map/mode tools section.
+- **nav**: the bots' navigation file for a map. **Tools**: the app's map/mode tools section.
 - Keep: Claude Code, Loner-Strike, HTTP, stdio, 1024, 65535.
 
 ## Keys

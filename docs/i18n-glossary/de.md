@@ -162,7 +162,7 @@ announcer lines (First blood, Headshot, Godlike), mode names players type.
 | Moderation | Moderation | |
 | backup / restore | Backup / wiederherstellen | |
 | defaults / original | Standard / Original | |
-| Tools | Werkzeuge | Werkzeuge (Beta); one tool: das Werkzeug |
+| Tools | Werkzeuge | Werkzeuge; one tool: das Werkzeug |
 | editor | Editor | |
 | Studio / Game Mode Studio | Studio / Spielmodus-Studio | des Spielmodus-Studios |
 | update | Update, aktualisieren | |
@@ -660,7 +660,7 @@ sentences, Studio node catalog, server.json and loner_de.txt.
 Kept in English, and why:
 - Replay, Demo/Demos, Callouts: what German players say (Duden has Replay and Demo; „Callouts“ on every German CS forum).
 - Crosshair & Config: German players never say „Fadenkreuz“ or „Konfiguration“ for their cfg.
-- Community, Add-ons, Presets, Kit, Beta: established German nouns in software and gaming.
+- Community, Add-ons, Presets, Kit: established German nouns in software and gaming.
 - Event Graph, Gate, Flip Flop: Blueprint terms Studio users know from Unreal.
 
 Mode names (GM_MODE_NAME_*): translated Klassisch, Jeder gegen jeden, Messer-Arena, Nur Pistolen,

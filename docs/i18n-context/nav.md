@@ -18,7 +18,6 @@ score, time left) and "waiting for a game" placeholders. Seen constantly; space 
 ## Keys
 
 - `section.*`: sidebar items; keep to 1-2 short words. `group.*`: small sidebar group headings.
-- `beta`: small tag next to a sidebar item.
 - `needsHostedGame`: tooltip; `needsGame`: small grey line under a sidebar item.
 - `mine.head`: small heading "My game" above the user's own pages while viewing a server; `{{server}}` is a server name or `mine.theServer`.
 - `serverState.*`: lowercase status words shown after a server name ("crashed", "not finished" = setup didn't finish).

@@ -196,7 +196,7 @@ gynyba“), Battle Royale: Duos / Squads „Battle Royale: poros / būriai“, K
 | template | ruošinys | (spray, creatures, Studio templates) |
 | kit (defuse kit, mode kit, turret kit) | rinkinys | |
 | badge | ženklelis | |
-| beta / preview | beta / peržiūra | |
+| preview | peržiūra | |
 | demo | demo (indeclinable) | the tool: Demo įrašai |
 | Tools | Įrankiai | |
 | editor / map editor | redaktorius / žemėlapių redaktorius | |
@@ -257,7 +257,7 @@ gynyba“), Battle Royale: Duos / Squads „Battle Royale: poros / būriai“, K
 | Callouts / Crosshair & config / Replay | Callout'ai / Taikiklis ir configas / Pakartojimas |
 | Demos (tool) | Demo įrašai |
 | Timeline / Custom Event | Laiko juosta / Savas įvykis |
-| Community / Add-ons / Presets / Kit / Badges / Beta | Bendruomenė / Priedai / Šablonai / rinkinys / Ženkleliai / Beta |
+| Community / Add-ons / Presets / Kit / Badges | Bendruomenė / Priedai / Šablonai / rinkinys / Ženkleliai |
 | Effects / Rotation / Overview / Mods / Skins | Efektai / Rotacija / Apžvalga / Modai / Skinai |
 
 Kept English, and why:
@@ -267,7 +267,6 @@ Kept English, and why:
 - **callout'ai**: Lithuanian CS players use the English word with a Lithuanian ending after an
   apostrophe, the normal Lithuanian way to write a foreign stem; "pozicijų pavadinimai" is how
   a manual would say it, used in explanations only.
-- **Beta**: what Lithuanian software and players say.
 - **pluginas, configas, skinas, sprayus, brushas, headshotas, respawnas, spawnas**: English
   stems with Lithuanian endings are what players and AMXX admins actually write; the purist
   words (įskiepis, konfigūracija, apvalkalas, purškalas) read like a manual.

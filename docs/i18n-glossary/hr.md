@@ -204,7 +204,7 @@ Popravak nava · Callouts **Callouti** (kept: Croatian players say callouti) · 
 config (config kept: players say config/cfg) · Replay **Replay** (kept: players say replay) · Demo /
 Demos demo / demo snimke (tool: Demo snimke) · Timeline Vremenska crta · Custom Event Vlastiti događaj ·
 Community Zajednica · Add-ons Dodaci · Presets **Preseti** (kept: „preset“ is what players and Croatian
-audio/graphics tools say) · Kit komplet · Badges Značke · Beta **Beta** (kept).
+audio/graphics tools say) · Kit komplet · Badges Značke.
 
 ## Mode names
 

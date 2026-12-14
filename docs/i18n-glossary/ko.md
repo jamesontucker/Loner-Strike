@@ -189,7 +189,7 @@ Plugin Studio 플러그인 스튜디오 · Game Mode Menu 게임 모드 메뉴 (
 Radar maker 레이더 제작기 · Spray maker 스프레이 제작기 · Nav fixer nav 수정기 · Callouts 콜아웃 ·
 Crosshair & config 크로스헤어 & 컨피그 · Replay 리플레이 · Demo(s) 데모 (record 데모 녹화; viewdemo/record kept) ·
 Timeline 타임라인 · Custom Event 커스텀 이벤트 · Community 커뮤니티 · Add-ons 애드온 · Presets 프리셋 ·
-Kit 키트 (defuse kit 해체 키트) · Badges 배지 · Beta 베타 · Map editor 맵 에디터 · Map doctor 맵 진단 ·
+Kit 키트 (defuse kit 해체 키트) · Badges 배지 · Map editor 맵 에디터 · Map doctor 맵 진단 ·
 Map simulator 맵 시뮬레이터 · Bot people 봇 인물 · Textures & models 텍스처와 모델 · Effects 효과 · Overview 개요 · Skins 스킨.
 Korean players write these loanwords in Hangul, so nothing but brand names stays in Latin letters.
 

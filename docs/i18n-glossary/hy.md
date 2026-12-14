@@ -204,7 +204,7 @@ Started 2026-12-05 (batch 2 prep); settled 2026-12-05 by the first translator.
 | Callouts / Crosshair & config | Քոլաութներ / Կրոսհեյր և կոնֆիգ |
 | Replay / Demos | Ռիփլեյ / Դեմոներ |
 | Timeline / Custom Event / Event Graph | Ժամանակագիծ / Սեփական իրադարձություն / Իրադարձությունների գրաֆ |
-| Community / Add-ons / Presets / Kit / Badges / Beta | Համայնք / Հավելումներ / Պրեսեթներ / Հավաքածու / Կրծքանշաններ / Բետա |
+| Community / Add-ons / Presets / Kit / Badges | Համայնք / Հավելումներ / Պրեսեթներ / Հավաքածու / Կրծքանշաններ |
 | Map doctor / Map simulator | Քարտեզի բժիշկ / Քարտեզի սիմուլյատոր |
 | Bot people | Բոտ-կերպարներ |
 | Textures & models | Տեքստուրաներ և մոդելներ |

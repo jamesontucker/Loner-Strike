@@ -493,11 +493,10 @@ sentences, Studio nodes, server.json and loner_he.txt.
 | Timeline / Custom Event | ציר זמן / אירוע מותאם |
 | Community / Add-ons / Presets / Badges | קהילה / תוספים / פריסטים / תגים |
 | Kit | ערכה (ערכת נטרול, ערכת מצב) |
-| Beta | בטא |
 | Effects, Rotation, Overview, Mods, Skins | אפקטים, סבב, סקירה, מודים, סקינים |
 
 Written in Hebrew letters as Israeli players say them (no Latin): קולאאוטים, קונפיג, ריפליי,
-דמו, בטא.
+דמו.
 
 Mode names: kept Deathmatch, Gun Game, Zombie Plague, Zombie Escape, Surf, Warcraft 3,
 Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale,

@@ -196,7 +196,7 @@ kuul salves“. In a sentence: "režiim „Peitus“" or "režiimis Deathrun".
 | start options | käivitusvalikud | |
 | mirror (FastDL) / fast downloads | peegel / kiired allalaadimised | |
 | demo / demos | demo / demod | |
-| beta / preview | beeta / eelvaade | |
+| preview | eelvaade | |
 
 ## UI verbs
 
@@ -318,7 +318,6 @@ Täielik fookus, Jumalad, Häkkerid.
 | Demos (tool) | Demod |
 | Timeline / Custom Event | Ajajoon / Oma sündmus |
 | Community / Add-ons / Presets / Kit / Badges | Kogukond / Lisad / Eelseaded / komplekt / Märgid |
-| Beta | Beeta |
 | Effects, Rotation, Overview, Mods, Skins | Efektid, Kaardiringlus, Ülevaade, Modid, Skinid |
 
 Kept English (with Estonian endings), and why: **demo / demod** (what Estonian players say),

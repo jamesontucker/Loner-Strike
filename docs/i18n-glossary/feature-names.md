@@ -37,25 +37,24 @@ Settled 2026-12-03 (branch i18n-names).
 | Presets | **Presets** (kept) | Preajustes | Sagataves | presety | Predefinições | Пресеты | Hazır ayarlar | Пресети | 预设 |
 | Kit (defuse kit, mode kit, turret kit) | **Kit** (kept) | **kit** (kept) | komplekts | zestaw | **kit** (kept) | набор | kit / set | набір | 套件 / 拆弹器 |
 | Badges | Abzeichen | Insignias | Nozīmītes | Odznaki | Selos | Значки | Rozetler | Значки | 徽章 |
-| Beta | **Beta** (kept) | **Beta** (kept) | **Beta** (kept) | **Beta** (kept) | **Beta** (kept) | Бета | **Beta** (kept) | Бета | 测试版 |
 | Effects, Rotation, Overview, Mods, Skins | native in every language (Effekte, Rotation, Übersicht...) | | | | | | | | |
 
 Why the kept ones are kept:
 
 - **de**: German players and German software use Replay, Demo, Callouts, Crosshair, Config,
-  Community, Add-on, Preset, Kit and Beta as German nouns (Duden has them); the German
+  Community, Add-on, Preset and Kit as German nouns (Duden has them); the German
   alternatives (Wiederholung, Fadenkreuz, Gemeinschaft, Voreinstellung) read like a manual.
   „Tools“ is not one of them: the editor's menu already says „Werkzeuge“, so the sidebar
   does too.
-- **es**: "demo", "kit" and "beta" are Spanish words (RAE); Spanish CS players say "calls".
+- **es**: "demo" and "kit" are Spanish words (RAE); Spanish CS players say "calls".
 - **lv**: Latvian CS players say "demo"; the glossary already wrote it so. The tool's name
   says what it holds: "Demo ieraksti".
 - **pt-BR**: Brazilian players say "replay", "demo", "kit" and "callouts" (guides: "callouts
   da Mirage"); "Rever" read like a verb.
-- **tr**: "demo", "callout" and "beta" are what Turkish players and Steam's Turkish use, with
+- **tr**: "demo" and "callout" are what Turkish players and Steam's Turkish use, with
   Turkish suffixes (Demolar, Callout'lar).
 - **ru / uk**: nothing kept in Latin letters; the players' own words are written in Cyrillic
-  (демка, реплей, таймлайн, коллауты, бета).
+  (демка, реплей, таймлайн, коллауты).
 - **zh-CN**: nothing kept; 录像 is what Chinese CS players and platforms call demos.
 
 Mode names: names players know worldwide stay (Deathmatch, Gun Game, Zombie Plague, Zombie

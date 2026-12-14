@@ -206,7 +206,7 @@ viewer Prehliadač máp · Radar maker Tvorca radaru · Spray maker Tvorca sprej
 navu · Callouts Callouty · Crosshair & config Zameriavač a config · Replay Prehrávanie (tool name;
 the watched thing is „záznam“) · Demo / Demos demo / demá (tool: Demá) · Timeline Časová os ·
 Custom Event Vlastná udalosť · Community Komunita · Add-ons Doplnky · Presets Predvoľby · Kit sada
-(defuse kit kept) · Badges Odznaky · Beta **Beta** (kept: Slovak software and players say beta) ·
+(defuse kit kept) · Badges Odznaky ·
 config kept inside „Zameriavač a config“ (players say config / cfg).
 
 Tools page: Editor máp · Doktor máp · Simulátor máp · Opravár navu · Callouty · Tvorca radaru ·

@@ -228,7 +228,7 @@ Studio प्लगइन स्टूडियो · Game Mode Menu गेम �
 maker रडार मेकर · Spray maker स्प्रे मेकर · Nav fixer nav फ़िक्सर · Callouts कॉलआउट्स · Crosshair &
 config क्रॉसहेयर और कॉन्फ़िग · Replay रीप्ले · Demo(s) डेमो · Timeline टाइमलाइन · Custom Event कस्टम
 इवेंट · Community कम्युनिटी · Add-ons ऐड-ऑन · Presets प्रीसेट · Kit किट (defuse kit डिफ़्यूज़ किट,
-turret kit टरेट किट) · Badges बैज · Beta बीटा. Indian players and software use these English words;
+turret kit टरेट किट) · Badges बैज. Indian players and software use these English words;
 they're written in Devanagari, nothing stays Latin except nav.
 Other tools: Map doctor मैप डॉक्टर · Map simulator मैप सिम्युलेटर · Bot people बॉट किरदार ·
 Textures & models टेक्सचर और मॉडल. Tools groups (renamed in 1.2, the new ones not translated yet):

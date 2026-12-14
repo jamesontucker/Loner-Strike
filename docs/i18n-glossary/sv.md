@@ -385,10 +385,10 @@ element (array) vs föremål/item (game)).
 | Demo / Demos | **demo / demos** (kept) |
 | Timeline / Custom Event | Tidslinje / Egen händelse |
 | Community | **Community** (kept) |
-| Add-ons / Presets / Kit / Badges / Beta | Tillägg / Förinställningar / **kit** (kept) / Märken / **Beta** (kept) |
+| Add-ons / Presets / Kit / Badges | Tillägg / Förinställningar / **kit** (kept) / Märken |
 
 Kept in English, and why: Swedish CS players say „callouts“, „crosshair“, „config“, „demo“
-(SAOL has demo, kit and beta); „community“ is the normal Swedish gaming word
+(SAOL has demo and kit); „community“ is the normal Swedish gaming word
 („gemenskap“ reads like a church). Repris is the Swedish everyday word for a replay (TV,
 sports).
 
