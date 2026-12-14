@@ -95,6 +95,57 @@ impl Limits {
     }
 }
 
+/// Where what runs inside may write, fenced by the kernel (remote's lsjail, which `of` puts on the
+/// machine first): a link a game left in a folder then leads nowhere outside it, not even through
+/// /proc/<pid>/root of a program of the same user that runs outside the sandbox (2.0 review)
+#[derive(Clone, Debug, PartialEq)]
+pub enum Fence {
+    /// one server's own folder (`loner-strike/servers/<id>`, from the home folder, or a whole path):
+    /// what the app does for a server never reaches another server's, or SteamCMD's
+    Folder(String),
+    /// a server's setup from SteamCMD on: its folder and SteamCMD's
+    Setup(String),
+    /// the servers' folder (work that isn't for one server)
+    Servers,
+}
+
+impl Fence {
+    pub fn server(id: &str) -> Fence {
+        Fence::Folder(crate::remote::server_dir(id))
+    }
+}
+
+impl Limits {
+    fn jail(&self, f: &Fence) -> String {
+        let h = &self.home;
+        let at = |p: &str| crate::remote::shell_quote(&if p.starts_with('/') { p.to_string() } else { format!("{h}/{p}") });
+        match f {
+            Fence::Folder(p) => format!("/usr/local/bin/lsjail --rw {}", at(p)),
+            Fence::Setup(p) => format!("/usr/local/bin/lsjail --rw {} --rw {h}/loner-strike/steamcmd --rw {h}/loner-strike/steam", at(p)),
+            Fence::Servers => format!("/usr/local/bin/lsjail --rw {h}/loner-strike/servers"),
+        }
+    }
+}
+
+/// Puts the fence on a machine as this version has it, unless it's there already (the app's own
+/// text, as root, outside the sandbox: before anything runs inside it). Ok only once it's there.
+fn ensure_fence(r: &RemoteInfo) -> Result<(), String> {
+    use sha2::{Digest, Sha256};
+    let sha = format!("{:x}", Sha256::digest(crate::remote::lsjail_py().as_bytes()));
+    let check = format!("[ \"$(sha256sum < /usr/local/bin/lsjail 2>/dev/null | cut -c1-64)\" = {sha} ]");
+    let sh = format!("set -eu\n[ \"$(id -u)\" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\nif ! {check}; then\n{}fi\n{check}\n", crate::remote::lsjail_install_sh());
+    let mut last = String::new();
+    let code = crate::remote::exec_stream(r, "bash -s", sh.as_bytes(), |l| {
+        if !l.trim().is_empty() {
+            last = l.trim().to_string();
+        }
+    })?;
+    if code != 0 {
+        return Err(crate::remote::problem(&last).unwrap_or_else(|| crate::i18n::Msg::new("gamelimits.fenceMissing", "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again.").arg("reason", &last).en()));
+    }
+    Ok(())
+}
+
 /// Limits for an account, as a machine would answer (tests that print what the app sends a machine;
 /// root is uid 0, anyone else 1000)
 #[cfg(test)]
@@ -104,14 +155,22 @@ pub fn test_limits(user: &str, home: &str) -> Option<Limits> {
 
 /// A shell with the limits, for a script on its input
 pub fn shell(l: Option<&Limits>) -> String {
+    shell_fenced(l, &Fence::Servers)
+}
+
+pub fn shell_fenced(l: Option<&Limits>, f: &Fence) -> String {
     match l {
-        Some(l) => format!("{} /bin/bash -s", l.start()),
+        Some(l) => format!("{} {} /bin/bash -s", l.start(), l.jail(f)),
         None => "/bin/bash -s".into(),
     }
 }
 
 /// A command with the limits, which needs no input
 pub fn command(l: Option<&Limits>, script: &str) -> String {
+    command_fenced(l, &Fence::Servers, script)
+}
+
+pub fn command_fenced(l: Option<&Limits>, f: &Fence, script: &str) -> String {
     let Some(l) = l else { return script.to_string() };
     // (an end no script has: made up each time)
     let end = loop {
@@ -121,21 +180,30 @@ pub fn command(l: Option<&Limits>, script: &str) -> String {
             break end;
         }
     };
-    format!("{{ {} 2>&1 <<'{end}'\n{script}\n{end}\n}}", shell(Some(l)))
+    format!("{{ {} 2>&1 <<'{end}'\n{script}\n{end}\n}}", shell_fenced(Some(l), f))
 }
 
 /// A command with the limits, which reads its input
 pub fn filter(l: Option<&Limits>, script: &str) -> String {
+    filter_fenced(l, &Fence::Servers, script)
+}
+
+pub fn filter_fenced(l: Option<&Limits>, f: &Fence, script: &str) -> String {
     use base64::Engine;
     let Some(l) = l else { return script.to_string() };
     // (as letters and digits: systemd reads some of a command's characters its own way)
     let text = base64::engine::general_purpose::STANDARD.encode(script);
-    format!("{} --setenv=LS_RUN={text} /bin/bash -c 'eval \"$(printf %s \"$LS_RUN\" | /usr/bin/base64 -d)\"'", l.start())
+    format!("{} --setenv=LS_RUN={text} {} /bin/bash -c 'eval \"$(printf %s \"$LS_RUN\" | /usr/bin/base64 -d)\"'", l.start(), l.jail(f))
 }
 
 /// A script the app runs on a machine, its parts in a server's folder (between a line `@IN` and a
 /// line `@OUT`) with the limits. Such a part sees nothing of the rest's variables.
 pub fn script(l: Option<&Limits>, text: &str) -> String {
+    script_fenced(l, &Fence::Servers, text)
+}
+
+/// script, its parts fenced to `f`
+pub fn script_fenced(l: Option<&Limits>, f: &Fence, text: &str) -> String {
     let mut out = String::new();
     let mut part: Option<String> = None;
     for line in text.lines() {
@@ -145,7 +213,7 @@ pub fn script(l: Option<&Limits>, text: &str) -> String {
                 let p = std::mem::take(p);
                 part = None;
                 out.push_str(&match l {
-                    Some(_) => command(l, &p),
+                    Some(_) => command_fenced(l, f, &p),
                     None => format!("(\n{p})"),
                 });
                 out.push('\n');
@@ -173,6 +241,9 @@ pub fn of(r: &RemoteInfo) -> Result<Option<Limits>, String> {
     }
     let (_, out) = crate::remote::exec_quick(r, ASK).or_else(|_| crate::remote::exec(r, ASK))?;
     let l = parse(&out)?;
+    if l.is_some() {
+        ensure_fence(r)?;
+    }
     if l.is_none() {
         crate::diagnostics::log_error("linux server", &format!("{}: this machine can't run the app's commands with the game's limits, so they run as before 1.2", r.host));
     }
@@ -260,6 +331,15 @@ mod tests {
         // the sockets that would run something outside, by path too (the 32-bit game passes
         // RestrictAddressFamilies)
         assert!(s.contains(" -/run/user ") && s.contains(" -/run/dbus ") && s.contains(" -/run/systemd/private "), "{s}");
+        // (2.0 review) and the kernel's fence in front of whatever runs inside
+        let l = cs();
+        assert_eq!(l.jail(&Fence::Servers), "/usr/local/bin/lsjail --rw /home/cs/loner-strike/servers");
+        assert_eq!(l.jail(&Fence::server("x")), "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/x'");
+        assert_eq!(l.jail(&Fence::Setup(crate::remote::server_dir("x"))), "/usr/local/bin/lsjail --rw '/home/cs/loner-strike/servers/x' --rw /home/cs/loner-strike/steamcmd --rw /home/cs/loner-strike/steam");
+        assert_eq!(l.jail(&Fence::Folder("/srv/a b".into())), "/usr/local/bin/lsjail --rw '/srv/a b'");
+        assert!(shell(Some(&l)).ends_with(&format!(" {} /bin/bash -s", l.jail(&Fence::Servers))) && filter(Some(&l), "x").contains(&format!(" {} /bin/bash -c ", l.jail(&Fence::Servers))));
+        let part = script_fenced(Some(&l), &Fence::server("x"), "@IN\necho\n@OUT\n");
+        assert!(part.contains(&l.jail(&Fence::server("x"))) && !part.contains("--rw /home/cs/loner-strike/servers "), "{part}");
     }
 
     /// Whatever is to be run only ever reaches the shell inside
@@ -269,7 +349,7 @@ mod tests {
         for hostile in ["rm -f 'a b'", "x' -p User=root '", "a\nLS_0\nb", "$(id) `id` ${HOME} %h", "'; exit 0 #", "\"", "\\", "é\u{1}"] {
             let c = command(Some(&l), hostile);
             let (first, rest) = c.split_once('\n').unwrap();
-            assert!(first.starts_with(&format!("{{ {} /bin/bash -s 2>&1 <<'LS_", l.start())), "{first}");
+            assert!(first.starts_with(&format!("{{ {} {} /bin/bash -s 2>&1 <<'LS_", l.start(), l.jail(&Fence::Servers))), "{first}");
             let end = first.rsplit("<<'").next().unwrap().trim_end_matches('\'');
             assert!(end.len() == 35 && end[3..].bytes().all(|b| b.is_ascii_hexdigit()));
             assert_eq!(rest, format!("{hostile}\n{end}\n}}"));
@@ -296,7 +376,7 @@ mod tests {
     fn they_run() {
         use std::io::Write;
         let l = cs();
-        let stand_in = |c: String| c.replace(&l.start(), "env");
+        let stand_in = |c: String| c.replace(&l.start(), "env").replace(&format!("{} ", l.jail(&Fence::Servers)), "");
         let sh = |c: &str, input: &str| {
             let mut p = std::process::Command::new("bash").arg("-c").arg(c).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();

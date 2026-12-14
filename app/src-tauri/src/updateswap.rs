@@ -488,8 +488,8 @@ fn machine_mark(dir: &Path) -> PathBuf {
     dir.join(WORK).join("machine")
 }
 
-/// A Linux server: its machine's part of a swapped update begins (its machine keeps a copy first,
-/// remote::update_keep). Until machine_end, the swap here isn't final either.
+/// A Linux server: its machine's part of a swapped update begins (the machine is marked first,
+/// remote::update_hold). Until machine_end, the swap here isn't final either.
 pub fn machine_begin(dir: &Path) -> Result<(), String> {
     put_bytes(&machine_mark(dir), b"1").map_err(|e| e.to_string())
 }
@@ -504,8 +504,8 @@ pub fn machine_end(dir: &Path) {
     let _ = remove(&machine_mark(dir));
 }
 
-/// The machine's part didn't go in (and was put back there, or will be at its next start): the swap
-/// here is put back too, so this copy is the machine's again. Files sent meanwhile are written back
+/// The machine's part didn't go in: the swap here is put back, so this copy is the last good version
+/// again, which is then sent to the machine (setup_api::send_back_owed). Files sent meanwhile are written back
 /// as they were, newly (the upload record sees them as changed, so the next sync checks them).
 pub fn machine_undo(dir: &Path) -> Result<(), String> {
     let files = read(dir)?.map(|j| j.files).unwrap_or_default();

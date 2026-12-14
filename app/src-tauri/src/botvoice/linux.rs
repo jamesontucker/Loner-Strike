@@ -623,7 +623,7 @@ fn apply(e: &Entry, w: Want) -> Result<Said, String> {
     }
     let mut last = String::new();
     let mut said = Said::default();
-    let code = remote::exec_script(r, &remote_sh(e, &w), |l| {
+    let code = remote::exec_script(r, &e.id, &remote_sh(e, &w), |l| {
         said.line(l);
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
@@ -1125,9 +1125,13 @@ mod tests {
         e.listen_ip = "127.0.0.1".into();
         let env = remote::setup_env(&e.id, &e.game);
         std::fs::write(dir.join("run-machine.sh"), format!("{env} {} bash -s <<'LSEOF'\n{}\nLSEOF\n", remote::ONE_AT_A_TIME, remote::setup_machine_sh())).unwrap();
-        std::fs::write(dir.join("run-server.sh"), format!("{} <<'LSEOF'\n{}\nLSEOF\n", crate::gamelimits::shell(l.as_ref()), remote::setup_server_sh(&e.id, &e.game))).unwrap();
+        // (as servers::machine_setup runs it: SteamCMD's part fenced to the server and SteamCMD, the rest to the server)
+        use crate::gamelimits::Fence;
+        let steam = format!("{} <<'LSEOF'\n{}\nLSEOF\n", crate::gamelimits::shell_fenced(l.as_ref(), &Fence::Setup(remote::server_dir(&e.id))), remote::setup_steam_sh(&e.id, &e.game));
+        let rest = format!("{} <<'LSEOF'\n{}\nLSEOF\n", crate::gamelimits::shell_fenced(l.as_ref(), &Fence::server(&e.id)), remote::setup_foundation_sh(&e.id, &e.game, &[]));
+        std::fs::write(dir.join("run-server.sh"), format!("{steam}{rest}")).unwrap();
         let args = servers::launch_args(&e);
-        std::fs::write(dir.join("service.sh"), crate::gamelimits::script(l.as_ref(), &remote::service_sh(&e.id, &e.game, &args, ""))).unwrap();
+        std::fs::write(dir.join("service.sh"), crate::gamelimits::script_fenced(l.as_ref(), &Fence::server(&e.id), &remote::service_sh(&e.id, &e.game, &args, ""))).unwrap();
         std::fs::write(dir.join("remove-server.sh"), format!("{}{}", crate::smartchat::linux::remove_sh("lvx"), remove_sh("lvx"))).unwrap();
     }
 }

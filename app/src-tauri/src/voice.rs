@@ -589,7 +589,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     }
     let mut last = String::new();
-    let code = remote::exec_script(r, &remote_sh(e, on, &p, orders), |l| {
+    let code = remote::exec_script(r, &e.id, &remote_sh(e, on, &p, orders), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {

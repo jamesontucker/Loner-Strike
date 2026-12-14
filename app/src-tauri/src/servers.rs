@@ -2068,7 +2068,11 @@ pub fn sync_loop() {
                         let first = CHECKED.lock().unwrap_or_else(|p| p.into_inner()).get_or_insert_with(Default::default).insert(e.id.clone());
                         let old = first && e.remote.as_ref().is_some_and(|r| !crate::remote::service_current(r, &e.id).unwrap_or(true));
                         if e.service_stale || old {
-                            let _ = write_service(&e);
+                            // (a game already running keeps the sandbox it started in, an older
+                            // version's: it gets this one's at its next start, so one is asked for)
+                            if write_service(&e).is_ok() && old && running(&e.id) {
+                                set_pending_restart(&e.id, Pending::Options);
+                            }
                         }
                     }
                     Err(_) => {
@@ -2111,7 +2115,7 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
     // (from the list as it is now: the start options may have changed since `e` was read)
     let now = get(&e.id).unwrap_or_else(|| e.clone());
     let mut said = String::new();
-    let ok = crate::remote::exec_script(r, &crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()), |l| {
+    let ok = crate::remote::exec_script(r, &now.id, &crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()), |l| {
         said.push_str(l);
         said.push('\n');
     });
@@ -2247,7 +2251,12 @@ pub(crate) fn machine_setup(job: &setup::Job, r: &crate::remote::RemoteInfo, id:
     };
     let mut code = crate::remote::exec_stream(r, &script, crate::remote::setup_machine_sh().as_bytes(), &mut each)?;
     if code == 0 {
-        code = crate::remote::script_in(r, &crate::remote::setup_server_sh(id, g), &mut each)?;
+        // (SteamCMD's folders writable for SteamCMD and Valve's download only; the rest, in the
+        // server's own folder)
+        code = crate::remote::script_in(r, &crate::gamelimits::Fence::Setup(crate::remote::server_dir(id)), &crate::remote::setup_steam_sh(id, g), &mut each)?;
+        if code == 0 {
+            code = crate::remote::script_in(r, &crate::gamelimits::Fence::server(id), &crate::remote::setup_foundation_sh(id, g, &[]), &mut each)?;
+        }
     }
     if code != 0 {
         if code == 75 {
@@ -2313,7 +2322,7 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
         job.run(&format!("{g}/srv-upload"), || upload(&entry).map(|n| setup::Progress::detail(job, &format!("{n} files uploaded"))))?;
         job.run(&format!("{g}/srv-service"), || {
             let mut failed = String::new();
-            let code = crate::remote::exec_script(&r, &crate::remote::service_sh(&entry.id, &entry.game, &launch_args(&entry), &entry.connect()), |line| {
+            let code = crate::remote::exec_script(&r, &entry.id, &crate::remote::service_sh(&entry.id, &entry.game, &launch_args(&entry), &entry.connect()), |line| {
                 if !line.starts_with("@@") && !line.trim().is_empty() {
                     failed = line.trim().to_string();
                 }
@@ -2343,6 +2352,74 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
         crate::webstatus::refresh(&entry.id);
         Ok(())
     })
+}
+
+/// A failed bot brain update put back on its Linux machine (setup_api::send_back_owed): the server's
+/// part of setup again from its foundation on, with the foundation the machine had
+/// (setup::foundation::LINUX_FOUNDATIONS), in the game's sandbox; then every Loner-Strike file sent
+/// again over it from this copy (put back already), as update_files does.
+pub(crate) fn foundation_again(e: &Entry, f: &crate::setup::foundation::LinuxFoundation) -> Result<(), String> {
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
+    let (mut failed, mut last) = (String::new(), String::new());
+    let code = crate::remote::script_in(r, &crate::gamelimits::Fence::server(&e.id), &crate::remote::setup_foundation_sh(&e.id, &e.game, &f.env()), |line| {
+        if let Some(why) = line.strip_prefix("@@FAIL ") {
+            failed = why.to_string();
+        } else if !line.starts_with("@@") && !line.trim().is_empty() {
+            last = line.trim().chars().take(160).collect();
+        }
+    })?;
+    if code != 0 {
+        if code == 75 {
+            return Err(crate::i18n::Msg::new("remote.setupBusy", "Another setup is still running on that machine. Try again in a few minutes.").en());
+        }
+        return Err(if !failed.is_empty() { failed } else if let Some(why) = crate::remote::problem(&last) { why } else { format!("Setup on the server stopped: {last}") });
+    }
+    sync_as(e, Send::AllButData, &|_, _| {}).map(|_| ())
+}
+
+/// Every Loner-Strike file sent to a Linux server's machine again from this copy, as after an engine
+/// update (the settings stay as the machine has them): a send-back whose record couldn't be read
+pub(crate) fn send_all_again(e: &Entry) -> Result<(), String> {
+    sync_as(e, Send::AllButData, &|_, _| {}).map(|_| ())
+}
+
+/// Files an update changed (`paths`, relative to the server's folder), sent to its Linux machine
+/// again as this copy has them (put back: the last good version), and the ones the update added
+/// removed there, through a sync's own uploads and removals (in the game's sandbox); the upload
+/// record follows them. Files the server keeps itself are never sent or removed.
+pub(crate) fn send_again(e: &Entry, paths: &[String]) -> Result<(), String> {
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
+    let _g = sync_guard();
+    let prefix = format!("{}/", e.game);
+    let keys: std::collections::BTreeSet<String> = paths.iter().filter_map(|p| p.strip_prefix(&prefix)).filter(|k| !server_owned(k)).map(str::to_string).collect();
+    let gdir = e.dir.join(&e.game);
+    let now = current_files(e);
+    let send: std::collections::HashSet<String> = keys.iter().filter(|k| now.contains_key(*k)).cloned().collect();
+    // (only one that isn't here at all: one here that isn't sent stays as the machine has it)
+    let gone: Vec<String> = keys.iter().filter(|k| !now.contains_key(*k) && std::fs::symlink_metadata(gdir.join(k)).is_err()).cloned().collect();
+    let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
+    if !send.is_empty() {
+        crate::remote::upload_dir_with(r, &gdir, &to, &|rel: &Path| send.contains(&rel.to_string_lossy().replace('\\', "/")), &|_, _| {})?;
+    }
+    for chunk in gone.chunks(80) {
+        crate::remote::remove_in(r, &chunk.iter().map(|g| format!("{to}/{g}")).collect::<Vec<_>>())?;
+    }
+    let mp = manifest_path(e);
+    if let Some(saved) = std::fs::read_to_string(&mp).ok().and_then(|t| serde_json::from_str::<Manifest>(&t).ok()) {
+        let mut m = saved.clone();
+        for k in &keys {
+            match now.get(k) {
+                Some(v) => {
+                    m.insert(k.clone(), *v);
+                }
+                None => {
+                    m.remove(k);
+                }
+            }
+        }
+        save_manifest(&mp, Some(&saved), &m);
+    }
+    Ok(())
 }
 
 /// Re-downloads Valve's files into the base copy and refreshes the server's engine files.
@@ -2658,7 +2735,7 @@ pub(crate) fn apply_own_copies(e: &Entry) -> Result<Vec<String>, String> {
     }
     let sh = crate::remote::setup_server_stage(&e.id, &e.game, "reunion", &format!("REU_OFF={}", if e.own_copies { 0 } else { 1 })).ok_or_else(|| crate::i18n::Msg::new("remote.appsSetupScriptMissing", "The app's setup script is missing a part.").en())?;
     let (mut failed, mut last) = (String::new(), String::new());
-    let code = crate::remote::script_in(r, &sh, |l| {
+    let code = crate::remote::script_in(r, &crate::gamelimits::Fence::server(&e.id), &sh, |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             failed = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -3269,6 +3346,7 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
     if !by_update {
         crate::setup_api::settle(&e)?;
     }
+    crate::setup_api::clear_stale_mark(&e);
     check_own_copies(&e)?;
     look_at_own_reunion(&e, true);
     // whoever runs Loner-Strike is Owner on their own server (their Steam account here, when
@@ -4794,6 +4872,9 @@ fn security_items(e: &Entry) -> Result<Value, String> {
             "An update (usually a new kernel) is waiting for the machine to restart. Restart it when nobody's playing; the server starts again by itself.", Some("reboot")),
         item("sandbox", "The game in its sandbox", get("sandbox") != "0",
             "The game's service is from an older Loner-Strike. It's updated at the server's next start.", None),
+        // (an answer without the line: a machine checked by an older version's script, said nothing)
+        item("fence", "The game fenced in by the machine's kernel", get("landlock") != "0",
+            "This machine's Linux kernel doesn't have Landlock switched on, so the game's sandbox can't fully keep a hacked game away from your account's other programs. Ubuntu 22.04 and newer have it: reinstall the machine with Ubuntu 24.04 at your provider, or turn Landlock on in the kernel's settings.", None),
     ];
     // the machine's health: disk, memory, CPU, and the logs kept in check
     let num = |k: &str| get(k).parse::<f64>().ok();

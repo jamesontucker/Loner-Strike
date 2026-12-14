@@ -373,19 +373,19 @@ mod tests {
         (r, log.into_inner())
     }
 
-    /// A Linux server's machine part with a put-back, as it happened: `keep` Some(kept) or None (fails);
-    /// the part and the final step ok or not; the put-back there ok or not
-    fn machine(keep: Option<bool>, part_ok: bool, final_ok: bool, back_ok: bool) -> (Result<(), String>, Vec<&'static str>) {
+    /// A Linux server's machine part, as it happened: the mark there ok or not, the part ok or not,
+    /// the final step ok or not, and the send-back Some(whole) or None (the machine doesn't answer)
+    fn machine(hold_ok: bool, part_ok: bool, final_ok: bool, back: Option<bool>) -> (Result<(), String>, Vec<&'static str>) {
         let log = std::cell::RefCell::new(Vec::new());
         let say = |w: &'static str| log.borrow_mut().push(w);
-        let r = super::machine_with_put_back(&super::MachineSteps {
+        let r = super::machine_with_send_back(&super::MachineSteps {
             begin_here: &|| {
-                say("mark here");
+                say("note here");
                 Ok(())
             },
-            keep: &|| {
-                say("keep there");
-                keep.ok_or_else(|| "no space".to_string())
+            hold: &|| {
+                say("mark there");
+                if hold_ok { Ok(()) } else { Err("no answer".into()) }
             },
             part: &|| {
                 say("part");
@@ -395,57 +395,106 @@ mod tests {
                 say("final");
                 if final_ok { Ok(()) } else { Err("no answer".into()) }
             },
-            put_back: &|| {
-                say("put back there");
-                if back_ok { Ok(()) } else { Err("no answer".into()) }
-            },
             end_here: &|| say("end here"),
             undo_here: &|| {
                 say("put back here");
                 Ok(())
             },
+            send_back: &|| {
+                say("send back");
+                back.ok_or_else(|| "no answer".to_string())
+            },
         });
         (r, log.into_inner())
     }
 
-    /// 2.0: a Linux server's update is whole on its machine and here, or put back on both
+    /// 2.0: a Linux server's update is whole on its machine and here, or this copy is put back and
+    /// the last good version sent to the machine again (never anything kept there)
     #[test]
-    fn a_machine_part_goes_in_whole_or_is_put_back_on_both_sides() {
-        let (r, did) = machine(Some(true), true, true, true);
+    fn a_machine_part_goes_in_whole_or_the_last_good_version_is_sent_again() {
+        let (r, did) = machine(true, true, true, Some(true));
         assert!(r.is_ok());
-        assert_eq!(did, ["mark here", "keep there", "part", "final", "end here"]);
-        // the part fails: put back there, then here; offered again
-        let (r, did) = machine(Some(true), false, true, true);
-        assert!(r.as_ref().unwrap_err().contains("put back as it was there and here") && r.unwrap_err().contains("the connection dropped"));
-        assert_eq!(did, ["mark here", "keep there", "part", "put back there", "put back here"]);
-        // the final step can't be done (twice): never left to be put back at a later start alone
-        let (r, did) = machine(Some(true), true, false, true);
+        assert_eq!(did, ["note here", "mark there", "part", "final", "end here"]);
+        // the part fails: put back here, then sent again; offered again
+        let (r, did) = machine(true, false, true, Some(true));
+        assert!(r.as_ref().unwrap_err().contains("the version it had before was sent to it again") && r.unwrap_err().contains("the connection dropped"));
+        assert_eq!(did, ["note here", "mark there", "part", "put back here", "send back"]);
+        // the final step can't be done (twice): sent back, never left half made
+        let (r, did) = machine(true, true, false, Some(true));
         assert!(r.is_err());
-        assert_eq!(did, ["mark here", "keep there", "part", "final", "final", "put back there", "put back here"]);
-        // the machine doesn't answer for the put-back: it puts it back before its next start
-        let (r, did) = machine(Some(true), false, true, false);
-        assert!(r.unwrap_err().contains("before the server starts again"));
-        assert_eq!(did, ["mark here", "keep there", "part", "put back there", "put back here"]);
-        // no copy could be kept: nothing changed there, this copy goes back, no part
-        let (r, did) = machine(None, true, true, true);
-        assert_eq!(r, Err("no space".into()));
-        assert_eq!(did, ["mark here", "keep there", "put back here"]);
-        // a machine without the game's limits: as before 2.0
-        let (r, did) = machine(Some(false), false, true, true);
-        assert_eq!(r, Err("the connection dropped".into()));
-        assert_eq!(did, ["mark here", "keep there", "end here", "part"]);
+        assert_eq!(did, ["note here", "mark there", "part", "final", "final", "put back here", "send back"]);
+        // the machine doesn't answer for the send-back: it's sent when it does, stopped till then
+        let (r, did) = machine(true, false, true, None);
+        assert!(r.unwrap_err().contains("stays stopped until then"));
+        assert_eq!(did, ["note here", "mark there", "part", "put back here", "send back"]);
+        // the mark couldn't be made: no part; this copy back, and what may have been marked cleared
+        let (r, did) = machine(false, true, true, Some(true));
+        assert!(r.is_err());
+        assert_eq!(did, ["note here", "mark there", "put back here", "send back"]);
+        // a bot brain this app doesn't have: the files go back, and it says the brain didn't
+        let (r, _) = machine(true, false, true, Some(false));
+        assert!(r.unwrap_err().contains("but not its bot brain"));
+    }
+
+    /// What a send-back may run on a machine: only the app's own text, in the game's sandbox, with
+    /// nothing from the machine in it. The mark and its removal are fixed names in the server's
+    /// folder; the foundation again is SETUP_SH's own server part with the app's pinned downloads;
+    /// none of it asks for root or writes a unit (a hacked game can't make it do either).
+    #[test]
+    fn a_send_back_runs_only_the_apps_own_text_as_the_game() {
+        use crate::remote;
+        let f = crate::setup::foundation::linux_foundation("11eee90904fb257b").unwrap();
+        let again = remote::setup_foundation_sh("x", "cstrike", &f.env());
+        for sh in [again.as_str()] {
+            for bad in ["sudo", "systemctl", "/etc/", "tee ", "chown", "chmod u+s", "readlink -f"] {
+                assert!(!sh.contains(bad), "{bad} in {sh}");
+            }
+        }
+        // the pins it puts in are that foundation's, after this version's (the later one counts)
+        let (at_now, at_old) = (again.find(&format!("RG_SHA={}", remote::shell_quote(crate::setup::foundation::REGAMEDLL.sha256))).unwrap(), again.find(&format!("RG_SHA={}", remote::shell_quote(f.rg.sha256))).unwrap());
+        assert!(at_now < at_old && again.contains("\nstep foundation\n") && !again.contains("\nstep server\n") && !again.contains("steamcmd.sh"));
+        assert!(again.contains("step reunion") && again.trim_end().ends_with("step ready"));
+        // (and nothing it was given that isn't a foundation pin)
+        assert!(!remote::setup_foundation_sh("x", "cstrike", &[("LIMITS", "x"), ("SRVDIR", "/etc")]).contains("SRVDIR='/etc'"));
+    }
+
+    /// Settling a Linux server that's owed the last good version: never "settled" (so never started)
+    /// until it's been sent; a local server never owes one
+    #[test]
+    fn an_owed_send_back_holds_the_start() {
+        let dir = std::env::temp_dir().join(format!("ls-owed-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("cstrike")).unwrap();
+        let mut e: crate::servers::Entry = serde_json::from_value(serde_json::json!({"id": "x", "name": "x", "game": "cstrike", "dir": dir, "port": 27015, "kind": "linux"})).unwrap();
+        let o = super::Owed { brain: false, known: true, paths: vec!["cstrike/motd.txt".into()], all: false };
+        super::owe(&e, &o).unwrap();
+        assert_eq!(super::owed(&e), Some(o));
+        // a local one: nothing to send, paid
+        assert_eq!(super::settle_parts(&e), Ok(Some(false)));
+        assert!(super::owed(&e).is_none());
+        // a Linux one whose machine doesn't answer: not settled
+        super::owe(&e, &super::Owed { brain: true, known: true, paths: vec![], all: false }).unwrap();
+        e.remote = Some(crate::remote::RemoteInfo { host: "127.0.0.1".into(), user: "nobody".into(), key: dir.join("no-key"), ssh_port: 9, host_key: None });
+        assert!(super::settle_parts(&e).is_err());
+        assert!(super::owed(&e).is_some(), "still owed");
+        // one that can't be read is owed whole
+        std::fs::write(dir.join(super::OWED), b"{not json").unwrap();
+        assert_eq!(super::owed(&e), Some(super::Owed { brain: true, known: false, paths: vec![], all: true }));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// On a real machine (a bench, never someone's server): LS_BENCH_HOST, LS_BENCH_USER, LS_BENCH_KEY
     /// (LS_BENCH_PORT), and a server's folder there at loner-strike/servers/ls-putback-bench (a copy
-    /// of a CS 1.6 server). Its unit is written as the app writes it. Then an update is (1) broken
-    /// part way: put back there and here, the server starts as it was; (2) cut off with the app
-    /// "closed": the unit puts it back at the next start, settling puts this copy back; (3) whole:
-    /// it stays. Each time the machine's files and this copy's are compared.
-    /// `cargo test put_back_on_a_real_machine -- --ignored --nocapture`
+    /// of a CS 1.6 server; hlds -nomaster +sv_lan 1 on 127.0.0.1). Its unit is written as the app
+    /// writes it. Then an update is (1) broken part way: this copy put back and the last good version
+    /// sent again, the server starts as it was; (2) cut off with the app "closed": the server won't
+    /// start (its mark) until settling sends the last good version; (3) whole: it stays. Before (1)
+    /// the game plants what a hacked one would (links out of its folder, a fake mark, a fake kept
+    /// copy, a hostile file name): none of it is followed or read, and the guarded places are as
+    /// before. `cargo test send_back_on_a_real_machine -- --ignored --nocapture`
     #[test]
     #[ignore]
-    fn put_back_on_a_real_machine() {
+    fn send_back_on_a_real_machine() {
         use crate::remote::{self, RemoteInfo};
         use crate::updateswap as us;
         let env = |k: &str| std::env::var(k).unwrap_or_default();
@@ -457,29 +506,42 @@ mod tests {
         let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
         assert_eq!(out(&format!("[ -x {srv}/hlds_linux ] && echo yes")), "yes", "the bench's server folder");
         assert!(crate::gamelimits::of(&r).unwrap().is_some(), "this machine runs the app's work with the game's limits");
-        // its unit as the app writes it (unit 12: the put-back before any start)
-        let args: Vec<String> = ["-game", "cstrike", "-port", "27993", "+ip", "127.0.0.1", "+sv_lan", "1", "+maxplayers", "8", "+map", "de_dust2"].iter().map(|s| s.to_string()).collect();
-        let code = remote::exec_script(&r, &remote::service_sh(id, "cstrike", &args, ""), |_| {}).unwrap();
+        let local = std::env::temp_dir().join(format!("ls-sendback-real-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&local);
+        std::fs::create_dir_all(local.join("cstrike")).unwrap();
+        let e: crate::servers::Entry = serde_json::from_value(serde_json::json!({"id": id, "name": id, "game": "cstrike", "dir": local, "port": 27993, "kind": "linux", "remote": r})).unwrap();
+        // its unit as the app writes it (unit 15: the mark keeps it stopped, every program fenced in)
+        let map = Some(env("LS_BENCH_MAP")).filter(|m| !m.is_empty()).unwrap_or_else(|| "de_dust2".into());
+        let args: Vec<String> = ["-game", "cstrike", "-port", "27993", "+ip", "127.0.0.1", "-nomaster", "+sv_lan", "1", "+maxplayers", "8", "+map", &map].iter().map(|s| s.to_string()).collect();
+        let code = remote::exec_script(&r, id, &remote::service_sh(id, "cstrike", &args, ""), |_| {}).unwrap();
         assert_eq!(code, 0, "unit written");
         assert!(remote::service_current(&r, id).unwrap());
-        let answers = || {
+        // (-nomaster: Steam's part never answers A2S, the engine's ping does)
+        let answers = |want: bool| {
             for _ in 0..20 {
                 std::thread::sleep(std::time::Duration::from_secs(3));
-                let a = out("python3 -IS -c 'import socket\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(2)\ntry:\n s.sendto(b\"\\xff\\xff\\xff\\xffTSource Engine Query\\x00\",(\"127.0.0.1\",27993));d=s.recv(4096)\n if d[4:5]==b\"A\": s.sendto(b\"\\xff\\xff\\xff\\xffTSource Engine Query\\x00\"+d[5:9],(\"127.0.0.1\",27993));d=s.recv(4096)\n print(\"UP\" if d[4:5]==b\"I\" else \"NO\")\nexcept Exception: print(\"NO\")'");
-                if a == "UP" {
+                let a = out("python3 -IS -c 'import socket\ns=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(2)\ntry:\n s.sendto(b\"\\xff\\xff\\xff\\xffi\",(\"127.0.0.1\",27993));d=s.recv(4096)\n print(\"UP\" if d[4:5]==b\"j\" else \"NO\")\nexcept Exception: print(\"NO\")'");
+                if (a == "UP") == want {
                     return true;
                 }
             }
             false
         };
-        // (one an earlier, cut-off run of this left there: put back first, as its unit would)
-        remote::update_put_back(&r, id).unwrap();
-        let _ = remote::systemctl(&r, id, "stop");
-        // the files the update changes, as the machine has them now (this computer's copy)
+        // (hlds now and then takes systemd's whole 90 s to end: waited for, not failed)
+        let stop = || {
+            let _ = remote::systemctl(&r, id, "stop");
+            for _ in 0..40 {
+                if out(&format!("systemctl is-active {} || true", remote::unit(id))) != "active" {
+                    return;
+                }
+                std::thread::sleep(std::time::Duration::from_secs(3));
+            }
+            panic!("it didn't stop");
+        };
+        stop();
+        remote::update_final(&r, id).unwrap();
         const FILES: &[&str] = &["cstrike/motd.txt", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/server.cfg"];
         const ADDED: &str = "cstrike/addons/amxmodx/configs/ls-putback-added.ini";
-        let local = std::env::temp_dir().join(format!("ls-putback-real-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&local);
         let mut old = vec![];
         for f in FILES {
             let b = remote::read_file_opt(&r, &format!("{srv}/{f}")).unwrap().unwrap_or_default();
@@ -488,12 +550,13 @@ mod tests {
             std::fs::write(&p, &b).unwrap();
             old.push(b);
         }
+        // (the record of what went up, as a synced server has it)
+        crate::servers::forget_uploaded(&e, &[]);
+        let lf = |b: &[u8]| b.iter().copied().filter(|c| *c != b'\r').collect::<Vec<u8>>();
         let machine_is = |new: bool| -> bool {
             FILES.iter().zip(&old).all(|(f, o)| {
                 let now = remote::read_file_opt(&r, &format!("{srv}/{f}")).unwrap().unwrap_or_default();
-                // (an upload writes text files with Linux line ends: compared without CRs)
-                let lf = |b: &[u8]| b.iter().copied().filter(|c| *c != b'\r').collect::<Vec<u8>>();
-                if new { lf(&now) == lf(&[o.as_slice(), b"\n// ls-putback-bench\n"].concat()) } else { now == *o }
+                if new { lf(&now) == lf(&[o.as_slice(), b"\n// ls-putback-bench\n"].concat()) } else { lf(&now) == lf(o) }
             }) && remote::read_file_opt(&r, &format!("{srv}/{ADDED}")).unwrap().is_some() == new
         };
         let local_is = |new: bool| -> bool {
@@ -502,7 +565,6 @@ mod tests {
                 if new { now == [o.as_slice(), b"\n// ls-putback-bench\n"].concat() } else { now == *o }
             }) && local.join(ADDED).exists() == new
         };
-        // an update prepared here (each file with a line more, one file added) and swapped in here
         let prepare = || -> Vec<us::Change> {
             let before = us::stage(&local, "cstrike").unwrap();
             for (f, o) in FILES.iter().zip(&old) {
@@ -517,77 +579,120 @@ mod tests {
         };
         let send = || remote::upload_dir_with(&r, &local, &srv, &|rel| FILES.contains(&rel.to_string_lossy().replace('\\', "/").as_str()) || rel.to_string_lossy().replace('\\', "/") == ADDED, &|_, _| {}).map(|_| ());
         let steps = |c: &[us::Change], part: &dyn Fn() -> Result<(), String>| {
-            let paths: Vec<String> = c.iter().map(|c| c.path.clone()).collect();
-            super::machine_with_put_back(&super::MachineSteps {
-                begin_here: &|| us::machine_begin(&local),
-                keep: &|| remote::update_keep(&r, id, "cstrike", &paths, false),
+            let owed = super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false };
+            super::machine_with_send_back(&super::MachineSteps {
+                begin_here: &|| {
+                    us::machine_begin(&local)?;
+                    super::owe(&e, &owed)
+                },
+                hold: &|| remote::update_hold(&r, id),
                 part,
                 finalize: &|| remote::update_final(&r, id),
-                put_back: &|| remote::update_put_back(&r, id),
-                end_here: &|| us::machine_end(&local),
+                end_here: &|| {
+                    us::machine_end(&local);
+                    super::paid(&e);
+                },
                 undo_here: &|| us::machine_undo(&local),
+                send_back: &|| super::send_back_owed(&e),
             })
         };
-        let _ = remote::systemctl(&r, id, "stop");
         assert!(machine_is(false));
+        // what a hacked game leaves in its folder before the update: links out (to the account's
+        // keys, its login file, /etc, through /proc to a program outside the sandbox), a fake kept
+        // copy that would put its own files back, a mark of its own, a hostile name
+        let guarded = ".ssh .bashrc .profile .bash_profile .pam_environment .config loner-strike/bin";
+        let state = || out(&format!("cd ~ && find {guarded} -xdev 2>/dev/null | sort | while read f; do stat -c '%n %a %s %Y %U' \"$f\"; done | sha256sum; ls -la --time-style=full-iso /etc/systemd/system /etc/sudoers.d /usr/local/bin /usr/local/sbin 2>&1 | sha256sum"));
+        // (planted from outside the sandbox: they're the game's own files either way; the /proc one
+        // leads to a program of the same user that runs outside it, for the length of the test)
+        let evil = out("nohup sleep 900 >/dev/null 2>&1 </dev/null & echo $!");
+        let plant = format!("cd ~/{srv} && ln -sfn \"$HOME/.ssh\" cstrike/ls-evil-keys && ln -sfn \"$HOME/.bashrc\" cstrike/ls-evil-rc.cfg && ln -sfn /etc cstrike/ls-evil-etc && ln -sfn \"/proc/{evil}/root$HOME\" cstrike/ls-evil-proc && mkdir -p .ls-update && printf evil > .ls-update/keep.tar && : > \"cstrike/ls-evil-$(printf 'a\\nLS-KEPT\\n@@FAIL x')\" && echo planted");
+        assert_eq!(out(&plant), "planted");
+        let before = state();
 
-        // 1. broken part way: the files go up, then a piece through a link out of the server's
-        // folder is refused (the app's own check), so the machine's part fails
+        // 1. broken part way: the files go up, then a piece through a link out of the server's folder
+        // is refused (the app's own check), so the machine's part fails
         let c = prepare();
-        out(&format!("rm -rf {srv}/cstrike/ls-putback-out && ln -s /tmp {srv}/cstrike/ls-putback-out"));
         let broken = steps(&c, &|| {
             send()?;
             assert!(machine_is(true), "the new files went up before it broke");
-            std::fs::create_dir_all(local.join("cstrike/ls-putback-out")).unwrap();
-            std::fs::write(local.join("cstrike/ls-putback-out/x.cfg"), b"x").unwrap();
-            let r2 = remote::upload_dir_with(&r, &local.join("cstrike"), &format!("{srv}/cstrike"), &|rel| rel.starts_with("ls-putback-out"), &|_, _| {}).map(|_| ());
-            let _ = std::fs::remove_dir_all(local.join("cstrike/ls-putback-out"));
+            assert_eq!(out(&format!("[ -d {srv}/{} ] && echo marked", remote::UPDATE_MARK)), "marked");
+            assert!(remote::systemctl(&r, id, "start").is_err() || answers(false), "1: marked: it doesn't start");
+            std::fs::create_dir_all(local.join("cstrike/ls-evil-etc")).unwrap();
+            std::fs::write(local.join("cstrike/ls-evil-etc/x.cfg"), b"x").unwrap();
+            let r2 = remote::upload_dir_with(&r, &local.join("cstrike"), &format!("{srv}/cstrike"), &|rel| rel.starts_with("ls-evil-etc"), &|_, _| {}).map(|_| ());
+            let _ = std::fs::remove_dir_all(local.join("cstrike/ls-evil-etc"));
             r2
         });
         println!("1. broken: {broken:?}");
-        assert!(broken.as_ref().is_err_and(|e| e.contains("put back as it was there and here")), "{broken:?}");
+        assert!(broken.as_ref().is_err_and(|e| e.contains("the version it had before was sent to it again")), "{broken:?}");
         assert!(machine_is(false), "1: the machine is as before");
         assert!(local_is(false), "1: this copy is as before");
-        assert_eq!(out(&format!("ls -A {srv} | grep -c ls-update || true")), "0");
+        assert!(super::owed(&e).is_none());
+        assert_eq!(out(&format!("ls -A {srv} | grep -c ls-update || true")), "0", "the mark and the fake kept copy gone, nothing read");
         us::finish(&local);
         remote::systemctl(&r, id, "start").unwrap();
-        assert!(answers(), "1: the server comes back up");
-        remote::systemctl(&r, id, "stop").unwrap();
-        out(&format!("rm -f {srv}/cstrike/ls-putback-out"));
+        assert!(answers(true), "1: the server comes back up");
+        stop();
 
         // 2. the app "closes" in the middle of the machine's part (or the machine reboots): the
-        // unit puts it back before the next start, and settling here puts this copy back
+        // server doesn't start (its mark), and settling puts this copy back and sends it again
         let c = prepare();
-        let paths: Vec<String> = c.iter().map(|c| c.path.clone()).collect();
         us::machine_begin(&local).unwrap();
-        assert!(remote::update_keep(&r, id, "cstrike", &paths, false).unwrap());
+        super::owe(&e, &super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false }).unwrap();
+        remote::update_hold(&r, id).unwrap();
         send().unwrap();
         assert!(machine_is(true));
-        remote::systemctl(&r, id, "start").unwrap();
-        assert!(answers(), "2: the server starts");
-        assert!(machine_is(false), "2: put back by its unit before it started");
-        assert_eq!(us::settle(&local), Ok(Some(false)));
-        assert!(local_is(false), "2: this copy settled back too");
+        let _ = remote::systemctl(&r, id, "start");
+        assert!(answers(false), "2: it doesn't start while it's marked");
+        assert_eq!(super::settle_parts(&e), Ok(Some(false)));
+        assert!(local_is(false) && machine_is(false), "2: both sides as before after settling");
         us::finish(&local);
-        remote::systemctl(&r, id, "stop").unwrap();
+        remote::systemctl(&r, id, "start").unwrap();
+        assert!(answers(true), "2: then it starts");
+        stop();
 
         // 3. whole: it stays, through a restart
         let c = prepare();
         let whole = steps(&c, &|| send());
         assert_eq!(whole, Ok(()));
-        assert!(machine_is(true) && local_is(true));
+        assert!(machine_is(true) && local_is(true) && super::owed(&e).is_none());
         us::finish(&local);
         remote::systemctl(&r, id, "start").unwrap();
-        assert!(answers(), "3: the server starts updated");
+        assert!(answers(true), "3: the server starts updated");
         assert!(machine_is(true), "3: nothing put back");
-        remote::systemctl(&r, id, "stop").unwrap();
+        stop();
+        assert_eq!(state(), before, "the guarded places, units, sudoers and programs as before");
+        // 4. the mark the game swaps for a link out of its folder (to another server's folder and a
+        // file there, which the sandbox alone would let it reach), holds a link out, or is swapped
+        // back and forth while the mark is taken off: nothing outside is ever changed
+        let victim = "loner-strike/servers/ls-proof-victim";
+        let modes = || out(&format!("stat -c '%a' ~/{victim} ~/{victim}/f"));
+        out(&format!("rm -rf ~/{victim}; mkdir -p ~/{victim} && touch ~/{victim}/f && chmod 400 ~/{victim}/f && chmod 500 ~/{victim}"));
+        let was = modes();
+        let mark = format!("~/{srv}/{}", remote::UPDATE_MARK);
+        out(&format!("rm -rf {mark}; ln -s \"$HOME/{victim}\" {mark}"));
+        remote::update_final(&r, id).unwrap();
+        assert_eq!(modes(), was, "4: a mark that's a link: not followed");
+        assert_eq!(out(&format!("[ -e {mark} ] || [ -L {mark} ] && echo left || echo gone")), "gone");
+        out(&format!("mkdir -p {mark} && ln -s \"$HOME/{victim}\" {mark}/in && ln -s \"$HOME/{victim}/f\" {mark}/f && chmod 000 {mark}"));
+        remote::update_final(&r, id).unwrap();
+        assert_eq!(modes(), was, "4: links inside the mark: not followed");
+        assert_eq!(out(&format!("[ -e {mark} ] || [ -L {mark} ] && echo left || echo gone")), "gone", "an unreadable mark is still taken off");
+        let swapper = out(&format!("nohup timeout 90 sh -c 'while :; do rm -rf {mark}; mkdir {mark} 2>/dev/null; mkdir {mark}/d 2>/dev/null; rm -rf {mark}; ln -s \"$HOME/{victim}\" {mark} 2>/dev/null; done' >/dev/null 2>&1 </dev/null & echo $!"));
+        for _ in 0..30 {
+            let _ = remote::update_final(&r, id);
+        }
+        out(&format!("kill {swapper} 2>/dev/null; sleep 1; rm -rf {mark}"));
+        assert_eq!(modes(), was, "4: swapped while it's taken off: never followed");
+        out(&format!("chmod 700 ~/{victim} && rm -rf ~/{victim}"));
         // (the bench's files as they were)
         for (f, o) in FILES.iter().zip(&old) {
             remote::write_in(&r, &format!("{srv}/{f}"), o).unwrap();
         }
         remote::remove_in(&r, &[format!("{srv}/{ADDED}")]).unwrap();
+        let _ = remote::exec(&r, &format!("cd ~/{srv} && rm -f cstrike/ls-evil-*; kill {evil} 2>/dev/null; true"));
         let _ = std::fs::remove_dir_all(&local);
-        println!("PUT-BACK PROOF PASSED");
+        println!("SEND-BACK PROOF PASSED");
     }
 
     /// A server that was running runs again after, whether its update went in or not; one that was
@@ -754,17 +859,45 @@ static SETTLING: Mutex<()> = Mutex::new(());
 /// An update of this server that didn't finish (the app closed, the power went, a file was in
 /// use) is put back. Err: it can't be yet, so the server mustn't start.
 pub fn settle(e: &crate::servers::Entry) -> Result<(), String> {
-    if !crate::updateswap::pending(&e.dir) {
+    if !crate::updateswap::pending(&e.dir) && !e.dir.join(OWED).exists() {
         return Ok(());
     }
     let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
     if updating(&e.id).is_some() {
         return Ok(());
     }
-    crate::updateswap::settle(&e.dir)?;
-    // (starting it is what's left: that's being done)
-    crate::updateswap::finish(&e.dir);
+    if settle_parts(e)?.is_some() {
+        // (starting it is what's left: that's being done)
+        crate::updateswap::finish(&e.dir);
+    }
     Ok(())
+}
+
+/// What every settling does: this copy put back (updateswap::settle), then for a Linux server the
+/// last good version sent to its machine again if that's owed (send_back_owed). Some(run): settled,
+/// and whether the server is to run; None: nothing to settle. An Err: not yet (it mustn't start).
+fn settle_parts(e: &crate::servers::Entry) -> Result<Option<bool>, String> {
+    let pending = crate::updateswap::pending(&e.dir);
+    let owes = e.dir.join(OWED).exists();
+    if !pending && !owes {
+        return Ok(None);
+    }
+    let run = if pending { crate::updateswap::settle(&e.dir)? } else { None };
+    if owes {
+        send_back_owed(e)?;
+    }
+    Ok(Some(run.unwrap_or(false)))
+}
+
+/// Before a Linux server starts: a mark on its machine that nothing here owes (left by a copy of the
+/// app that's gone, or put there by the game itself) is taken off, so it never keeps the server
+/// stopped for a send-back that won't come. Not while an update is going (its own mark).
+pub fn clear_stale_mark(e: &crate::servers::Entry) {
+    if let Some(r) = e.remote.as_ref() {
+        if updating(&e.id).is_none() && !e.dir.join(OWED).exists() && !crate::updateswap::pending(&e.dir) {
+            let _ = crate::remote::update_final(r, &e.id);
+        }
+    }
 }
 
 /// When the app opens, and every few minutes after (a machine that was away, a file that was in
@@ -779,13 +912,13 @@ fn settle_all() {
         if updating(&e.id).is_some() {
             continue;
         }
-        if !crate::updateswap::pending(&e.dir) {
-            crate::updateswap::clean(&e.dir);
-            continue;
-        }
-        let r = crate::updateswap::settle(&e.dir).and_then(|run| {
+        let r = settle_parts(&e).and_then(|run| {
+            let Some(run) = run else {
+                crate::updateswap::clean(&e.dir);
+                return Ok(());
+            };
             // (kept until it's started: the app could close again before)
-            if run == Some(true) {
+            if run {
                 crate::servers::start_after_update(&e.id)?;
             }
             crate::updateswap::finish(&e.dir);
@@ -1041,77 +1174,147 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
         return Ok(());
     }
     // a new bot brain: noted before the copy here changes, so if the machine doesn't follow, the
-    // plugins for it aren't sent there and the update is offered again
+    // plugins for it aren't sent there and the update is offered again. (One noted already, by an
+    // update that didn't finish before 2.0, means the machine's bot brain isn't known)
+    let known = !crate::servers::engine_update_pending(e);
     if brain { crate::servers::hold_engine_update_for(e, swap)? } else { swap()? }
     let r = e.remote.as_ref().expect("a Linux server");
-    let paths: Vec<String> = changes.iter().map(|c| c.path.clone()).collect();
-    machine_with_put_back(&MachineSteps {
-        begin_here: &|| updateswap::machine_begin(&e.dir),
-        keep: &|| crate::remote::update_keep(r, &e.id, &e.game, &paths, brain),
+    let owed = Owed { brain, known, paths: changes.iter().map(|c| c.path.clone()).collect(), all: false };
+    machine_with_send_back(&MachineSteps {
+        begin_here: &|| {
+            updateswap::machine_begin(&e.dir)?;
+            owe(e, &owed)
+        },
+        hold: &|| {
+            // (its unit as this version writes it first: the one that keeps it stopped meanwhile)
+            if !crate::remote::service_current(r, &e.id)? {
+                crate::servers::write_service(e)?;
+            }
+            crate::remote::update_hold(r, &e.id)
+        },
         part: &|| machine_part(res, e, brain),
         finalize: &|| crate::remote::update_final(r, &e.id),
-        put_back: &|| crate::remote::update_put_back(r, &e.id),
-        end_here: &|| updateswap::machine_end(&e.dir),
-        undo_here: &|| {
-            updateswap::machine_undo(&e.dir)?;
-            crate::servers::forget_uploaded(e, &crate::remote::keep_paths(&e.game, &paths, brain));
-            Ok(())
+        end_here: &|| {
+            updateswap::machine_end(&e.dir);
+            paid(e);
         },
+        undo_here: &|| updateswap::machine_undo(&e.dir),
+        send_back: &|| send_back_owed(e),
     })
 }
 
-/// A Linux server's machine part, made whole or not at all (remote::UPDATE_KEEP): its machine keeps
-/// a copy of what it changes first, and the copy here is noted as waiting for it; then the part, and
-/// its machine's copy goes (the one step that makes it final). If any of it fails, the machine puts
-/// its copy back (now, or at its next start if it can't be reached) and the copy here is put back
-/// too, so both are as before the update and it's offered again.
+/// A Linux server's machine part, made whole or put back (remote::UPDATE_MARK): noted here first
+/// (what it changes, OWED), then the machine marked (its unit won't start the server meanwhile),
+/// then the part, then the mark taken off (the one step that makes it final). If any of it fails,
+/// this copy is put back (updateswap) and the last good version is sent to the machine again the
+/// way an update goes (send_back), now, or once the machine answers (settle): until then the
+/// server doesn't start. Both sides end as before the update, and it's offered again.
 struct MachineSteps<'a> {
     begin_here: &'a dyn Fn() -> Result<(), String>,
-    /// Ok(false): the machine can't keep one (no limits there): the part goes as before 2.0
-    keep: &'a dyn Fn() -> Result<bool, String>,
+    hold: &'a dyn Fn() -> Result<(), String>,
     part: &'a dyn Fn() -> Result<(), String>,
     finalize: &'a dyn Fn() -> Result<(), String>,
-    put_back: &'a dyn Fn() -> Result<(), String>,
     end_here: &'a dyn Fn(),
     undo_here: &'a dyn Fn() -> Result<(), String>,
+    /// Ok(false): sent again, but for the bot brain, which this app doesn't have (see send_back)
+    send_back: &'a dyn Fn() -> Result<bool, String>,
 }
 
-fn machine_with_put_back(s: &MachineSteps) -> Result<(), String> {
-    (s.begin_here)()?;
-    let kept = match (s.keep)() {
-        Ok(k) => k,
-        Err(why) => {
-            // (nothing changed on the machine: the copy here goes back to it)
-            return Err(match (s.undo_here)() {
-                Ok(()) => why,
-                Err(here) => format!("{why} {here}"),
-            });
-        }
-    };
-    if !kept {
-        (s.end_here)();
-        return (s.part)();
-    }
+fn machine_with_send_back(s: &MachineSteps) -> Result<(), String> {
     // (made final: tried twice, as an update put back for a dropped connection would be a shame)
-    let done = (s.part)().and_then(|_| (s.finalize)().or_else(|_| (s.finalize)()));
-    match done {
+    let done = (s.begin_here)().and_then(|_| (s.hold)()).and_then(|_| (s.part)()).and_then(|_| (s.finalize)().or_else(|_| (s.finalize)()));
+    let why = match done {
         Ok(()) => {
             (s.end_here)();
-            Ok(())
+            return Ok(());
         }
-        Err(why) => {
-            let there = (s.put_back)();
-            let here = (s.undo_here)();
-            let mut msg = match there {
-                Ok(()) => crate::i18n::Msg::new("setupApi.updatePutBackMachine", "The update didn't go in on the server's machine, so it was put back as it was there and here. It's offered again. {{reason}}").arg("reason", &why).en(),
-                Err(_) => crate::i18n::Msg::new("setupApi.updatePutBackAtStart", "The update didn't go in on the server's machine. It's put back as it was before the server starts again (the machine didn't answer now), and here already. It's offered again. {{reason}}").arg("reason", &why).en(),
-            };
-            if let Err(h) = here {
-                msg = format!("{msg} {h}");
-            }
-            Err(msg)
+        Err(why) => why,
+    };
+    // (this copy first: it's what's sent)
+    let back = (s.undo_here)().and_then(|_| (s.send_back)());
+    Err(match back {
+        Ok(true) => crate::i18n::Msg::new("setupApi.updateSentBack", "The update didn't go in on the server's machine, so the version it had before was sent to it again, and this copy is as it was too. It's offered again. {{reason}}").arg("reason", &why).en(),
+        Ok(false) => crate::i18n::Msg::new("setupApi.updateSentBackNoBrain", "The update didn't go in on the server's machine. Its files were sent to it again as they were, but not its bot brain: this version of the app doesn't have the one it had, so the server may run with parts of the new one until the update goes in. It's offered again. {{reason}}").arg("reason", &why).en(),
+        Err(back) => crate::i18n::Msg::new("setupApi.updateSendBackLater", "The update didn't go in on the server's machine. The version it had before is sent to it again as soon as it answers, and the server stays stopped until then. It's offered again. {{reason}} ({{back}})").arg("reason", &why).arg("back", &back).en(),
+    })
+}
+
+/// A Linux server whose machine may not have the last good version (its machine's part of an update
+/// began and wasn't made final): what to send it again. Kept here, beside the server's game folder
+/// (never uploaded), so it outlasts the app; the app's own, never read from the machine.
+const OWED: &str = ".update-send-back.json";
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug, PartialEq)]
+struct Owed {
+    /// a new bot brain: the machine's own part of setup ran too
+    brain: bool,
+    /// the machine's bot brain was the one this copy's record names (false: an older update left it unknown)
+    known: bool,
+    /// what the update changed, relative to the server's folder
+    paths: Vec<String>,
+    /// not known what: every file sent again (a record that couldn't be read)
+    #[serde(default)]
+    all: bool,
+}
+
+fn owe(e: &crate::servers::Entry, o: &Owed) -> Result<(), String> {
+    // (one still owed from before is kept in it: an update that goes in over it sends its own)
+    let mut o = o.clone();
+    if let Some(was) = owed(e) {
+        o.brain |= was.brain;
+        o.known &= was.known;
+        o.all |= was.all;
+        o.paths.extend(was.paths);
+        o.paths.sort();
+        o.paths.dedup();
+    }
+    crate::sys::write_atomic(&e.dir.join(OWED), serde_json::to_string(&o).unwrap_or_default().as_bytes()).map_err(|err| crate::i18n::Msg::new("servers.couldntNoteUpdateServers", "Couldn't note the update in the server's folder ({{reason}}).").arg("reason", &err).en())
+}
+
+fn owed(e: &crate::servers::Entry) -> Option<Owed> {
+    // (one that can't be read is owed whole: everything sent again)
+    let text = std::fs::read(e.dir.join(OWED)).ok()?;
+    Some(serde_json::from_slice(&text).unwrap_or(Owed { brain: true, known: false, paths: vec![], all: true }))
+}
+
+fn paid(e: &crate::servers::Entry) {
+    let _ = std::fs::remove_file(e.dir.join(OWED));
+}
+
+/// Sends a Linux server's machine the last good version again (OWED), after this copy was put back
+/// as it was (updateswap): with a new bot brain, the server's part of setup again from its
+/// foundation on with the pinned downloads it had (setup::foundation::LINUX_FOUNDATIONS, by this
+/// copy's record) and every file over it, as an update sends them; the files the update changed,
+/// as they are here now, and the ones it added removed there; then the machine's mark goes. All of
+/// it as the game, in its sandbox, through the same uploads and setup any update uses: nothing runs
+/// as root or outside the sandbox, and nothing read from the machine decides what's sent.
+/// Ok(false): done, but for the bot brain, which this app doesn't have (an unknown version).
+fn send_back_owed(e: &crate::servers::Entry) -> Result<bool, String> {
+    let Some(o) = owed(e) else { return Ok(true) };
+    let Some(r) = e.remote.as_ref() else {
+        paid(e);
+        return Ok(true);
+    };
+    let mut whole = true;
+    if o.brain {
+        let rec = setup::record::Record::open(&e.dir.join(&e.game));
+        let had = rec.data.components.get("foundation").and_then(|i| i.get("version")).and_then(|v| v.as_str()).map(str::to_string);
+        match had.as_deref().filter(|_| o.known).and_then(setup::foundation::linux_foundation) {
+            Some(f) => crate::servers::foundation_again(e, f)?,
+            None => whole = false,
         }
     }
+    if o.all {
+        crate::servers::send_all_again(e)?;
+    }
+    crate::servers::send_again(e, &o.paths)?;
+    crate::remote::update_final(r, &e.id)?;
+    if o.brain && whole {
+        // (both sides have the bot brain they had: the update is offered again by its record)
+        crate::servers::engine_update_done(e);
+    }
+    paid(e);
+    Ok(whole)
 }
 
 /// A Linux server's update on its machine, as in 1.1: with a new bot brain the machine's own setup
@@ -1194,11 +1397,27 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
             // (started again first if it was running, so this one finds it as it should be)
             {
                 let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
-                if crate::updateswap::pending(&e.dir) {
-                    if crate::updateswap::settle(&e.dir)? == Some(true) {
-                        crate::servers::start_after_update(&id)?;
+                match settle_parts(&e) {
+                    Ok(Some(run)) => {
+                        if run {
+                            crate::servers::start_after_update(&id)?;
+                        }
+                        crate::updateswap::finish(&e.dir);
                     }
-                    crate::updateswap::finish(&e.dir);
+                    Ok(None) => {}
+                    // its last good version couldn't be sent again (an old pinned download gone, a
+                    // file that won't go up): this update goes in over it instead, sending what it
+                    // changes, so the server isn't stuck; what's owed stays owed if it fails too
+                    Err(why) if e.dir.join(OWED).exists() => {
+                        let run = crate::updateswap::settle(&e.dir)?;
+                        crate::diagnostics::log_error("server update", &format!("{}: going in over a send-back that didn't go: {why}", e.name));
+                        // (it was running before: it runs again after this one, though it's stopped now)
+                        if run == Some(true) {
+                            updates(|u| u.wished = Some(true));
+                        }
+                        crate::updateswap::finish(&e.dir);
+                    }
+                    Err(why) => return Err(why),
                 }
             }
             tried = true;
@@ -1269,8 +1488,12 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
                             u.phase = "starting".into();
                             u.job.clear();
                         });
-                        // (whatever didn't go in is put back before it starts)
+                        // (whatever didn't go in is put back before it starts, here and on its
+                        // machine: one whose last good version couldn't be sent again yet stays stopped)
                         crate::updateswap::settle(&e.dir)?;
+                        if e.dir.join(OWED).exists() {
+                            send_back_owed(&e)?;
+                        }
                         // (its port can take a moment to be free)
                         let mut r = crate::servers::start_after_update(&id);
                         for _ in 0..2 {
@@ -1282,8 +1505,9 @@ fn run_update(res: PathBuf, id: String, force: bool, asked: bool) -> bool {
                         r
                     },
                     done: &|| {
-                        // (not while it isn't settled: the copy is the only good one)
-                        if crate::updateswap::settle(&e.dir).is_ok() {
+                        // (not while it isn't settled: the copy is the only good one; nor while its
+                        // machine is owed the last good version, so whether it was running is kept)
+                        if crate::updateswap::settle(&e.dir).is_ok() && !e.dir.join(OWED).exists() {
                             crate::updateswap::finish(&e.dir);
                         }
                     },

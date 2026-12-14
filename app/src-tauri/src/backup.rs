@@ -1904,7 +1904,7 @@ impl Restore {
             if matches!(self.target, Target::NewRemote(_)) {
                 job.run(&step("srv-service"), || {
                     let mut failed = String::new();
-                    let code = crate::remote::exec_script(&r, &crate::remote::service_sh(&e.id, &e.game, &servers::launch_args(&e), &e.connect()), |line| {
+                    let code = crate::remote::exec_script(&r, &e.id, &crate::remote::service_sh(&e.id, &e.game, &servers::launch_args(&e), &e.connect()), |line| {
                         if !line.starts_with("@@") && !line.trim().is_empty() {
                             failed = line.trim().to_string();
                         }

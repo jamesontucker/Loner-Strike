@@ -149,6 +149,7 @@
   },
   "botfriends": {
     "already": "That one is your friend already.",
+    "badMic": "A mic habit is loves talking, sometimes, rarely, or automatic.",
     "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
@@ -936,6 +937,9 @@
     "installedFiles_one": "Installed {{name}} ({{count}} file).",
     "installedFiles_other": "Installed {{name}} ({{count}} files)."
   },
+  "gamelimits": {
+    "fenceMissing": "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again."
+  },
   "hamguard": {
     "couldntKeepCopyHam": "Couldn't keep a copy of the Ham Sandwich module that was there ({{reason}}).",
     "couldntPutFixedHam": "Couldn't put the fixed Ham Sandwich back ({{reason}}). Is the game running?",
@@ -1261,7 +1265,7 @@
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
     "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}}).",
-    "updateNotKept": "Couldn't keep a copy of what the update changes on the server, so nothing was changed ({{reason}}). Free some space on it, then try again."
+    "updateNotMarked": "Couldn't note the update on the server, so nothing was changed there ({{reason}}). Try again."
   },
   "roles": {
     "applicationIsntServerAny": "That application isn't for this server any more.",
@@ -1475,8 +1479,9 @@
     "thatGameFolderWasntFound": "That game folder wasn't found any more. Scan again.",
     "updateEdited": "{{file}} was changed while the update was being prepared, so it didn't go in and nothing else was changed. It's tried again by itself, or press Update now.",
     "updatePutBack": "The update didn't go in, so the server was put back as it was. {{reason}}",
-    "updatePutBackAtStart": "The update didn't go in on the server's machine. It's put back as it was before the server starts again (the machine didn't answer now), and here already. It's offered again. {{reason}}",
-    "updatePutBackMachine": "The update didn't go in on the server's machine, so it was put back as it was there and here. It's offered again. {{reason}}"
+    "updateSendBackLater": "The update didn't go in on the server's machine. The version it had before is sent to it again as soon as it answers, and the server stays stopped until then. It's offered again. {{reason}} ({{back}})",
+    "updateSentBack": "The update didn't go in on the server's machine, so the version it had before was sent to it again, and this copy is as it was too. It's offered again. {{reason}}",
+    "updateSentBackNoBrain": "The update didn't go in on the server's machine. Its files were sent to it again as they were, but not its bot brain: this version of the app doesn't have the one it had, so the server may run with parts of the new one until the update goes in. It's offered again. {{reason}}"
   },
   "sharing": {
     "setUpPlayitGg": "Set up playit.gg first.",

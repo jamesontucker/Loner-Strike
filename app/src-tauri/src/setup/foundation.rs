@@ -31,6 +31,74 @@ pub const AMXX_CSTRIKE: Pinned = Pinned {
     sha256: "47f358b4dd40c0259576bbde9790442dee4b642fe31bfed0421180b81429d4aa",
     what: "AMX Mod X's Counter-Strike module",
 };
+
+/// A Linux server machine's foundation as a version of the app installed it there (the server's
+/// part of setup, remote::SETUP_SH), so that a bot brain update that didn't go in on a machine is
+/// put back by installing the one it had again (setup_api: sending the last good version again).
+/// Found by the version the copy of the server here has in its record (setup::foundation_version()
+/// as that version wrote it), never by anything read from the machine. Reunion isn't in it: it's
+/// the server's own option, put in as this version has it.
+pub struct LinuxFoundation {
+    pub version: &'static str,
+    pub mm: Pinned,
+    pub amxx: Pinned,
+    pub amxxcs: Pinned,
+    pub rg: Pinned,
+    pub rh: Pinned,
+    pub reapi: Pinned,
+}
+
+const fn pin(url: &'static str, sha256: &'static str, what: &'static str) -> Pinned {
+    Pinned { url, sha256, what }
+}
+
+/// Every Linux foundation a version of the app put on machines, oldest first. **A pin above that
+/// changes needs a new entry here** (with the new version), and the old one stays: it's what a failed
+/// update of a server that has it is put back to (the_current_linux_foundation_is_known).
+pub const LINUX_FOUNDATIONS: &[LinuxFoundation] = &[
+    // 1.1.0 (11eee909 + 04fb257b: its version was ReGameDLL's and ReHLDS's). Its servers got Metamod-P
+    // 1.21p109's Ubuntu 24.04 build, which never started on Ubuntu 22.04 or Debian 12 (glibc 2.38):
+    // the same Metamod-P in its Ubuntu 18.04 build, as 2.0 installs it, goes back in its place.
+    LinuxFoundation {
+        version: "11eee90904fb257b",
+        mm: pin("https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu1804.tar.xz", "3b77d804cd5687ee18a8535ec02d085e42c9d0da1c12a0683c6aeb25e88d3e1e", "Metamod-P"),
+        amxx: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-base-linux.tar.gz", "d82d1d65c907f358c48bdebc07e20084e7e8c4f4d0e95af275e8b43f32815c7e", "AMX Mod X"),
+        amxxcs: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-cstrike-linux.tar.gz", "6a7541a213ef71c47c1348b3457722e95669c0135c60102d5cb5a876341aa808", "AMX Mod X's Counter-Strike module"),
+        rg: pin("https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls25/regamedll-bin-5.30.0.814-ls25.zip", "11eee909f5fe1afab7566218bba518c8625db67198d8b9e432314687de1daef8", "ReGameDLL"),
+        rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls9/rehlds-bin-3.15.0.896-ls9.zip", "04fb257b6b800e62b73b72c5210891a3a2c8ebe023bf91bb70bec5bcf1648d75", "ReHLDS"),
+        reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
+    },
+    // 2.0's test cuts c7 to c10 (ReGameDLL ls30, ReHLDS ls10, Reunion 0.2.0.34)
+    LinuxFoundation {
+        version: "741d8ce26f32eae729745559",
+        mm: pin("https://github.com/Bots-United/metamod-p/releases/download/v1.21p109/metamod-p-v1.21p109-linux_ubuntu1804.tar.xz", "3b77d804cd5687ee18a8535ec02d085e42c9d0da1c12a0683c6aeb25e88d3e1e", "Metamod-P"),
+        amxx: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-base-linux.tar.gz", "d82d1d65c907f358c48bdebc07e20084e7e8c4f4d0e95af275e8b43f32815c7e", "AMX Mod X"),
+        amxxcs: pin("https://www.amxmodx.org/amxxdrop/1.10/amxmodx-1.10.0-git5487-cstrike-linux.tar.gz", "6a7541a213ef71c47c1348b3457722e95669c0135c60102d5cb5a876341aa808", "AMX Mod X's Counter-Strike module"),
+        rg: pin("https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls30/regamedll-bin-5.30.0.814-ls30.zip", "741d8ce2636f922abd06c20e99b0cc3117828fecca326674a531c1409d8ad39f", "ReGameDLL"),
+        rh: pin("https://github.com/jamesontucker/ReHLDS/releases/download/3.15.0.896-ls10/rehlds-bin-3.15.0.896-ls10.zip", "6f32eae7ae26ebb4c25f74b36de454f16b0aa47d2d3cd56b0b1f38d93f48e7c5", "ReHLDS"),
+        reapi: pin("https://github.com/rehlds/ReAPI/releases/download/5.29.0.358/reapi-bin-5.29.0.358.zip", "f33a7435540bea8706db3fa948e51a85b511f5b18c383b97402a204dc5419195", "ReAPI"),
+    },
+];
+
+/// The Linux foundation a server's machine got from the version of the app whose foundation
+/// version this is (its record's), if this app knows it
+pub fn linux_foundation(version: &str) -> Option<&'static LinuxFoundation> {
+    LINUX_FOUNDATIONS.iter().find(|f| f.version == version)
+}
+
+impl LinuxFoundation {
+    /// The server's part of setup's settings for it (remote::FOUNDATION_ENV's names)
+    pub fn env(&self) -> Vec<(&'static str, &'static str)> {
+        vec![
+            ("MM_URL", self.mm.url), ("MM_SHA", self.mm.sha256),
+            ("AMXX_URL", self.amxx.url), ("AMXX_SHA", self.amxx.sha256),
+            ("AMXXCS_URL", self.amxxcs.url), ("AMXXCS_SHA", self.amxxcs.sha256),
+            ("RG_URL", self.rg.url), ("RG_SHA", self.rg.sha256),
+            ("RH_URL", self.rh.url), ("RH_SHA", self.rh.sha256),
+            ("REAPI_URL", self.reapi.url), ("REAPI_SHA", self.reapi.sha256),
+        ]
+    }
+}
 /// Loner-Strike's fork of ReGameDLL (github.com/jamesontucker/ReGameDLL_CS, branch loner-strike)
 pub const REGAMEDLL: Pinned = Pinned {
     url: "https://github.com/jamesontucker/ReGameDLL_CS/releases/download/5.30.0.814-ls30/regamedll-bin-5.30.0.814-ls30.zip",
@@ -371,6 +439,28 @@ pub fn no_liblist(game: &Path) -> String {
 
 #[cfg(test)]
 mod tests {
+    /// The foundation this version puts on Linux machines is in LINUX_FOUNDATIONS, under its own
+    /// version, with every pin the machine's setup gets (a pin bump without a new entry fails here),
+    /// and the 1.1.0 one is still there
+    #[test]
+    fn the_current_linux_foundation_is_known() {
+        let now = linux_foundation(&crate::setup::foundation_version()).expect("a new foundation pin needs an entry in LINUX_FOUNDATIONS (keep the old ones)");
+        let env = now.env();
+        for (k, v) in env.iter() {
+            assert_eq!(crate::remote::FOUNDATION_ENV.iter().find(|(n, _)| n == k).map(|(_, x)| *x), Some(*v), "{k}");
+        }
+        assert_eq!(env.len(), crate::remote::FOUNDATION_ENV.iter().filter(|(k, _)| !k.starts_with("REU") && *k != "MIRROR").count());
+        let old = linux_foundation("11eee90904fb257b").unwrap();
+        assert!(old.rg.url.contains("-ls25/") && old.rh.url.contains("-ls9/") && old.mm.url.ends_with("linux_ubuntu1804.tar.xz"));
+        let mut seen = std::collections::HashSet::new();
+        for f in LINUX_FOUNDATIONS {
+            assert!(seen.insert(f.version), "{} twice", f.version);
+            for p in [&f.mm, &f.amxx, &f.amxxcs, &f.rg, &f.rh, &f.reapi] {
+                assert!(p.url.starts_with("https://") && p.sha256.len() == 64 && p.sha256.chars().all(|c| c.is_ascii_hexdigit()));
+            }
+        }
+    }
+
     use super::*;
 
     #[test]

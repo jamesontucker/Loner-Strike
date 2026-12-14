@@ -265,7 +265,7 @@ pub(crate) fn remote_apply(e: &Entry, on: bool) -> Result<(), String> {
     if on {
         allow_proxies(e);
     }
-    let code = crate::remote::exec_script(r, &crate::remote::hltv_sh(&e.id, cfg.trim_end(), &admin, port_of(e), on), |_| {})?;
+    let code = crate::remote::exec_script(r, &e.id, &crate::remote::hltv_sh(&e.id, cfg.trim_end(), &admin, port_of(e), on), |_| {})?;
     match code {
         // the copy here only once the machine has it: refresh_remote compares with it, so
         // a write that didn't reach the machine is tried again

@@ -225,7 +225,7 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
     send_program(r, &sha, &bytes)?;
     write_config(r, e)?;
     let mut last = String::new();
-    let code = remote::exec_script(r, &install_sh(&e.id, &e.game, port(e)), |l| {
+    let code = remote::exec_script(r, &e.id, &install_sh(&e.id, &e.game, port(e)), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
