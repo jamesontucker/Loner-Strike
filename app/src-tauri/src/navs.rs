@@ -654,8 +654,9 @@ pub fn analysis_progress(text: &str) -> Option<(u8, u32)> {
 }
 
 /// Once the analysis has started, the run goes on while it moves: given up only after this long with no new line
-/// (its lines come every 10% of a step: ~5 minutes apart on the biggest maps on a busy computer)
-const ANALYSIS_QUIET_AT_MOST: Duration = Duration::from_secs(20 * 60);
+/// (its lines come every 10% of a step, unevenly: br_port walked anew (7170 areas) on a busy PC took 9 minutes a step
+/// to 30%, then over 20 minutes for the next one with the server at a full core the whole time)
+const ANALYSIS_QUIET_AT_MOST: Duration = Duration::from_secs(60 * 60);
 
 /// Parity A (QA4-F F8): how long the hidden server may go without answering RCON: before its
 /// first answer (starting, loading the map), and after one (a bot walking keeps it answering).
@@ -1024,7 +1025,7 @@ impl Learner for LocalLearner {
             // (the walk has its limit; an analysis that keeps moving is never cut off - it only shows how far it is)
             match analysis {
                 Some((_, moved)) if moved.elapsed() > ANALYSIS_QUIET_AT_MOST => {
-                    break Err(fail("the nav analysis stopped moving (no progress in 20 minutes).".into()));
+                    break Err(fail("the nav analysis stopped moving (no progress in an hour).".into()));
                 }
                 None if started.elapsed() > LEARN_LIMIT => {
                     break Err(fail("it took longer than 45 minutes.".into()));
