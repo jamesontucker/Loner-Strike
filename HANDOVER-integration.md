@@ -1414,6 +1414,38 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     S:\ls-agents\lstand2\out (pulled to the bench). PC harness S:\ls-agents\lstand2\{apply,run,batch}.ps1, server copies
     w1-w10 (from integration's quitsrv), scheduled tasks ls-lstand2* removed. In-game checks for a person: NEEDS-A-PERSON.md
     "Last Stand bots, lstand2".
+- **Bot hearing fairness, E6 (hearing agent, 2026-12-14): brain ls-hearing a15b8c72** (branch off ls-120cut11 ac9887df, 9
+  commits, worktree ~/regamedll-hearing; local only). Windows **S:\ls-agents\hearing\brain-hear8.dll 9FC36A8AE88E** (PC tree
+  S:\ls-agents\hearing\rg, build.cmd, 0 errors); Linux compile check testbench_ubuntu ~/hear-build/build/regamedll/cs.so
+  6775dedfd4aa (make rc 0). Net diff vs cut11: pm_shared.cpp (PM_PlayStepSound -> LsStepSound, after the mp_footsteps check),
+  cs_bot_ls_human.cpp, cs_bot.h, cs_bot_event.cpp (CCSBot::OnEvent footstep filter, range by volume), cs_bot_manager.cpp
+  (StartFrame dispatch, OnEvent stock note). No build-list change, no app/MCP change (nothing sets bot_ls_human).
+  **Finding:** walking (shift), crouch-walking and hopping on the spot were already silent to the bots, stock CZ and ours: the
+  stock footstep (CBasePlayer::SetAnimation) needs ACT_RUN and 2D speed > 150, the game's own step line. Scripted test
+  (ls_heartest.sma: a plain fake client the brain sees as a person, behind a wall 250-650 u from one CZ bot, 6 s trials,
+  bot_debug 4 "Heard noise" counted per trial, clean trials only): **heard walk 0%, crouch 0%, hop 0%, nobody 0%, run 100%,
+  run-and-jump 100%** on dust2 and inferno, before (cut11b) and after (shipped brain: dust2 walk 0/76, crouch 0/80, hop 0/70,
+  run 70/70; inferno 0/68, 0/79, 0/80, 89/89). Bots turned toward a hidden walker/croucher no more than toward nobody (dust2
+  shipped: 44% / 29% vs 47% nobody; run 81%). What the stock signal did get wrong: "steps" in the air and in the first ~0.4 s of a
+  run (the game plays the first step 0.4 s after passing 150 u/s), with mp_footsteps 0 or muted steps; and it missed real
+  sounds: running in the 4 s after firing (ACT_WALK then), running jumps, landings from a drop, fast ladders.
+  **Fix (bot_ls_human, classic only like the other human bits): 1024** = a stock footstep counts only if the game played a
+  step for that player in the last bot_ls_human_hwin (0.45) s; **2048** = played steps with no stock footstep (jumps, landings,
+  ladders, running after firing) go to the bots as footsteps, range by volume (ladder ~920, ducked ~650, jump/hard landing
+  ~1260, usual 1100). **Default bot_ls_human 3071** (was 1023). The doctrine/nadewar/Tactics "running at it" guesses stay on
+  speed > 150 (never counts a walker; on played steps they swung inferno +7 to T). Shots, reloads, zooms, doors, glass, defuse,
+  plant, damage landings unchanged. Tests-only cvars: bot_ls_human_htest 2 (gate off), bot_ls_human_log 2 (LS_STEPS counts).
+  **A/B (plain bots, ls_plan sim none/none, $800, mp_roundtime 2, fixed career.db roster, 4 x (15 + swap + 15) = 120 r/arm,
+  sys_timescale 3, PC native hlds below normal, -nomaster +sv_lan 1 127.0.0.1; abrun.py = the retake agent's rtrun.py on
+  S:\ls-agents\hearing\hN). Final, shipped brain side by side with its own control (bot_ls_human 1023), PC otherwise idle:
+  **dust2 T 67.5% vs 68.1% (-0.6), inferno 68.9% vs 70.8% (-1.9): PASS.** Earlier arms (PC at 85-90% CPU from other agents;
+  every arm ran ~10 points lower then, so only side-by-side pairs compare): before 58.3 / 61.3, 1024 alone +8 / +14, 3071 with
+  played-step guesses +4.7 and +2.0 (dust2, two runs) / +4.2 and +10.4 (inferno), guesses on speed -2.1 (inferno), window 0.8
+  +15 (dust2). The fair gate alone takes info the CTs were cheating on (T swing); the real sounds they were deaf to (2048) and
+  speed-based guesses bring it back.
+  **Needs a person:** NEEDS-A-PERSON.md "Bot hearing: walking and crouching behind a wall". Results: PC
+  S:\ls-agents\hearing\res (ht9_* final hearing, ht7_* before/after, hab_*_ship3/ctl3 final A/B); scripts in the Mac scratchpad
+  hear/ (ls_heartest.sma, tools/heard.py, htsum.py, navpts.py, abrun.py) and S:\ls-agents\hearing.
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
