@@ -90,7 +90,7 @@
     "waiting": "On. It starts when you play.",
     "off": "Off",
     "title": "AI Conversation",
-    "info": "When you talk to the bots, a small model on this computer writes their replies, and the short back-and-forths between them. Kills, round wins and other game events still use the written lines. Orders work as before: the game decides what a bot does, and the model only words the answer. Nothing leaves your computer. If the model is slow, isn't running or writes something odd, the bot uses a written line instead, and someone who sounds really down or shares bad news always gets a plain, kind one.",
+    "info": "When you talk to the bots, a small model on this computer writes their replies, and the short back-and-forths between them. Kills, round wins and other game events still use the written lines. Orders work as before: the game decides what a bot does, and the model only words the answer. Nothing leaves your computer. If the model is slow, isn't running or writes something odd, the bot uses a written line instead. Bad news gets an answer in the bot's own way, never a joke at the person, and someone who sounds really down always gets a plain, kind line.",
     "loadFailed": "Couldn't load AI Conversation. Try again in a moment.",
     "loading": "Loading…",
     "unsupported": "AI Conversation doesn't run on this kind of computer yet.",

@@ -292,11 +292,11 @@ bool:banter_overlap(const a[], const b[], const me[])
 // they said before (3), whatever [chat] doesn't show already. Nothing: no line
 banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const shown[HIST], ns, bool:asked, out[], len)
 {
-	new mine[2], nm, parts
+	new mine[2], nm, parts, bool:young = persona_minor(bot)
 	for (new k = first - 1; k >= 0 && nm < 2; k--)
 	{
 		new i = idx[k]
-		if (g_HistId[i] == bot && equal(g_HistWho[i], me) && equal(g_HistTo[i], hn) && !banter_gamey(g_HistText[i]))
+		if (g_HistId[i] == bot && equal(g_HistWho[i], me) && equal(g_HistTo[i], hn) && !banter_gamey(g_HistText[i]) && !(young && minor_unsafe(g_HistText[i])))
 			mine[nm++] = i
 	}
 	new line[400]
@@ -331,7 +331,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 				for (new s = 0; s < ns && !dup; s++)
 					if (equal(g_HistText[shown[s]], g_BtSaid[human][f]))
 						dup = true
-				if (dup || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f], me))))
+				if (dup || (young && minor_unsafe(g_BtSaid[human][f])) || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f], me))))
 					continue
 				pick[f] = true
 				nf++
@@ -354,7 +354,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 // and what other bots said to that already
 banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out[], len)
 {
-	new tmp[HIST], nt, post, low[128], first = asked
+	new tmp[HIST], nt, post, low[128], first = asked, bool:young = persona_minor(bot)
 	model_static(bot, out, len)
 	for (new k = asked - 1; k >= 0 && nt < BANTER_WIN; k--)
 	{
@@ -366,7 +366,9 @@ banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out
 		new bool:tothem = g_HistBot[i] && equal(g_HistTo[i], hn)
 		if (!theirs && !tothem)
 			continue
-		// (game talk before it would be what the answer's about)
+		// (game talk before it would be what the answer's about; nothing crude in front of a persona under 18)
+		if (young && minor_unsafe(g_HistText[i]))
+			continue
 		copy(low, charsmax(low), g_HistText[i])
 		normalize(low)
 		if (banter_game(low) || banter_gamey(g_HistText[i]))
@@ -387,7 +389,7 @@ banter_prompt(bot, human, const me[], const hn[], const idx[HIST], n, asked, out
 	else
 		add(out, len, "^n-")
 	for (new k = asked + 1; asked >= 0 && k < n && post < 2; k++)
-		if (g_HistBot[idx[k]] && g_HistId[idx[k]] != bot && !banter_gamey(g_HistText[idx[k]]))
+		if (g_HistBot[idx[k]] && g_HistId[idx[k]] != bot && !banter_gamey(g_HistText[idx[k]]) && !(young && minor_unsafe(g_HistText[idx[k]])))
 		{
 			banter_line(idx[k], out, len)
 			post++

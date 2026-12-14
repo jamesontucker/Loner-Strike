@@ -170,7 +170,7 @@ The app is built with these, among many smaller ones. Every Rust crate and npm p
 | [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org) (build only) | MIT; Apache-2.0 |
 
 ## AI Conversation
-AI Conversation (a local model writing bots' replies, experimental) downloads these only when you turn it on.
+AI Conversation (a local model writing bots' replies) downloads these only when you turn it on. It runs on the graphics card when there's one it can use, otherwise on the processor, which is slower.
 
 | Project | Authors | License |
 |---|---|---|
