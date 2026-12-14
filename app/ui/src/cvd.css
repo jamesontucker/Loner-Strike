@@ -114,7 +114,7 @@ html[data-cvd] .pr-pin.bad { border-radius: 50%; }
 /* the Week's timeline already has square (good) and round (bad) marks; neutral ones get a diamond */
 html[data-cvd] .wk-tl li:not(.ok):not(.bad)::before { transform: rotate(45deg) scale(.8); }
 html[data-cvd] .career .rooms-tl li:not(.good):not(.bad)::before { transform: rotate(45deg) scale(.8); }
-/* map plan spots: CT ones square */
+/* map plan spots: CT ones with a dashed white ring */
 html[data-cvd] .plan-spot.ct { fill: var(--ct); stroke: #f4f6f0; stroke-dasharray: 4 2; }
 /* row tints in tables of results: a bar at the row's start says which */
 html[data-cvd] .wk-rtab tr.nok td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
