@@ -1,6 +1,11 @@
 /* the Steam Deck's controls on Play (Deck.tsx) */
 .deck-controls { margin-top: 14px; padding: 10px 14px; }
 .deck-controls > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.deck-controls > summary::-webkit-details-marker { display: none; }
+.deck-controls > summary { list-style: none; }
+.deck-controls > summary b::before { content: "\25B8"; display: inline-block; width: 1em; color: var(--bone-dim); transition: transform .15s; }
+.deck-controls[open] > summary b::before { transform: rotate(90deg); }
+[dir="rtl"] .deck-controls:not([open]) > summary b::before { transform: scaleX(-1); }
 .deck-controls > summary .muted { font-size: 13px; }
 .deck-controls[open] > summary { margin-bottom: 10px; }
 .deck-controls p { margin: 8px 0; }
