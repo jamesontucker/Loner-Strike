@@ -670,6 +670,41 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   saved bases on servers, rcon (memfix-120)".
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **linuxsafe-120 c4818adf5** (off test-120 dfcbeaa6b, 1 commit, local; worktree ~/loner-strike-linuxsafe (sparse); PC tree
+  S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
+  **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
+  on the machine): owed record here (.update-send-back.json), mark there (.ls-update-pending, unit's ExecCondition/ExecStartPre
+  keep it stopped), on failure this copy put back + changed files re-sent / added ones removed (servers::send_again), a brain
+  update re-runs the server's part from its foundation with the old pins (setup::foundation::LINUX_FOUNDATIONS: 1.1.0 and the
+  c7-c10 set; **a foundation pin bump now needs a new entry there**, test the_current_linux_foundation_is_known). Settles retry it;
+  an update can go in over one that can't be sent. **C2** /usr/local/bin/lsjail (python3 -IS, Landlock) fences every program of
+  a server's units, the app's own sandboxed commands (gamelimits::Fence: per server; SteamCMD's folders only in setup's
+  SteamCMD step) and the log upkeep (logs unit 3); the unit's ReadWritePaths is the server's own folder only; LD_LIBRARY_PATH
+  only for the game. Found on the bench: under unit 13 a sandboxed game wrote ~/.pam_environment and ~/.bashrc through
+  /proc/<pid>/root of a same-user program outside the sandbox (the watchdog, the app's SSH commands); refused with the fence,
+  also at Landlock ABI 1 (Ubuntu 22.04's 5.15). lsrcon reads only a plain password file in its own server's folder. The security
+  check gains "The game fenced in by the machine's kernel" (landlock in /sys/kernel/security/lsm).
+  **SERVICE_REV unit 15.** **Merge after memfix-120 (unit 14, in c11): keep 15**, and the unit asserts in remote.rs tests say 15.
+  Conflicts to expect with memfix: lsrcon in remote.rs service_sh (memfix rewrote it for the challenge: keep memfix's protocol and
+  put this branch's password-file opening in front: realpath under servers/<own id>/, O_NOFOLLOW|O_NONBLOCK, S_ISREG, /proc/self/fd
+  check); servers.rs sync_loop (service refresh now asks for a restart of a running server); `remote::exec_script` and
+  `script_in` changed signature (an id / a Fence): any new caller on other branches needs it. After merging: `python3
+  scripts/i18n-rust.py` (new keys setupApi.updateSentBack*, remote.updateNotMarked, gamelimits.fenceMissing; old put-back keys gone).
+  **Gates:** remote 19, setup_api 9, gamelimits 5, servers 42, foundation 6, updateswap 8, botvoice 23 (PC slot); full suite
+  **1955 passed, the 5 known failed**; US English, i18n-rust --check. Bench (testbench_ubuntu, hlds -nomaster +sv_lan 1 on
+  127.0.0.1, removed after): send_back_on_a_real_machine PASSED (broken part way / cut off / whole, planted links + fake kept
+  copy + hostile name, mark swapped for a link to another server's folder, links in a mode-000 mark, 30 rounds against a swapper:
+  victim unchanged); gamelimits sandbox_proof FAILS 0; a from-scratch server setup (machine, SteamCMD fenced, foundation fenced,
+  unit) started and answered; weak spots tried as the game with the unit's exact limits: all refused (the same run on unit 13's
+  limits: .pam_environment/.bashrc written via /proc, own folder renamed/replaced, other servers written); real hlds under the
+  fence at kernel ABI 4 and capped to ABI 1: starts, map + Metamod + AMXX + ReGameDLL load. Seen: hlds sometimes takes systemd's
+  whole 90 s to stop (3 of ~14 stops, with and without ABI 1; 6/6 quick in a fence-vs-no-fence rerun): not tied to the fence so far.
+  **Reviews:** Fable audit x4 (findings fixed: app commands unfenced, SteamCMD writable by games, check-then-write races, transition,
+  stuck send-back, mark race (also flagged by the automated review), lsrcon leaks, new-server folder). **Left open (follow-ups):** a
+  manual "start anyway" when a send-back can't go either way; the security check reads the unit file, not the running game's
+  sandbox; ls-voice's password file and the roles unit's lslink path; Landlock ABI 6 scoping (signals, abstract sockets); servers can
+  still read each other's folders (writes are fenced); hlmodels/take_log/gamesecrets moves still on the all-servers fence; a kernel
+  without Landlock runs unfenced (told in the security check). Needs a person: NEEDS-A-PERSON.md "Linux hosting safety (linuxsafe-120)".
 - **memfix-120 fe466a5ee** (on 321554ca1, the tip c11 takes; worktree ~/loner-strike-memfix; PC tree S:\ls-agents\memfix):
   **Bot memory moves to Play > Bots > Memory** (the user's call: hundreds of bots in Play, nobody looks in Library). A tab beside
   AI & voice on your own game's Bots page: the switch first (+ one line that servers set theirs in each server), then a compact
