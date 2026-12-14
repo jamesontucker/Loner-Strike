@@ -8,6 +8,8 @@
 //! - bb_aztec: builders "West base" (the plan's base built in 35 of 35 rounds, builders 57% against 49%);
 //! - br_valley: squads "Spread drops" (squads land on the map's drops and follow their routes; neutral). Its 8 drops
 //!   are more groups than the Tactics editor makes: gm_battleroyale reads squads plans itself (16 groups at most).
+//! - br_port: squads "Spread drops" (the harbor map's own drops, maps-src/br_port/br_port.mode.lsp; the same squads
+//!   plan shape as br_valley's).
 //!
 //! Setup (core-configs) writes each one beside the maps as maps/<map>.mode.lsp, in the core's hash, so it comes with
 //! updates like the era playbooks. The brain plays it where bot_ls_plans_fallback is "mode" (gm_tactics sets that on a
@@ -17,6 +19,7 @@
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
     ("bb_aztec", include_str!("modebooks/bb_aztec.lsp")),
+    ("br_port", include_str!("modebooks/br_port.lsp")),
     ("br_valley", include_str!("modebooks/br_valley.lsp")),
     ("hns_2k12", include_str!("modebooks/hns_2k12.lsp")),
     ("hns_floppytown", include_str!("modebooks/hns_floppytown.lsp")),
@@ -44,7 +47,7 @@ mod tests {
 
     #[test]
     fn every_mode_book_is_a_good_tactics_file_for_its_mode() {
-        assert_eq!(BOOKS.len(), 5);
+        assert_eq!(BOOKS.len(), 6);
         for (map, text) in BOOKS {
             assert!(text.is_ascii(), "{map}");
             let (t, skipped) = format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
@@ -82,6 +85,7 @@ mod tests {
         assert_eq!(sides("jail_rehab"), ["prisoners"]);
         assert_eq!(sides("bb_aztec"), ["builders"]);
         assert_eq!(sides("br_valley"), ["squads"]);
+        assert_eq!(sides("br_port"), ["squads"]);
         assert_eq!(file_name("hns_2k12"), "maps/hns_2k12.mode.lsp");
         assert!(is_book_file("maps/hns_2k12.mode.lsp"));
         assert!(!is_book_file("maps/hns_2k12.lsp") && !is_book_file("maps/de_dust2.era.lsp") && !is_book_file("maps/.mode.lsp") && !is_book_file("addons/maps/x.mode.lsp"));
