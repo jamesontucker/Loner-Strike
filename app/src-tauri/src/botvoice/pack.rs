@@ -24,17 +24,17 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2b: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
-/// plus 28 lines bots type most that it had no line for, in every voice that said them right: 6,367 takes by
+/// The pack this version of the app uses. 2c: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
+/// plus 28 lines bots type most that it had no line for, in every voice that said them right: 6,794 takes by
 /// ls-tts, each heard right by two independent Whispers (a known mishearing, "Russia" for "rush a", only when
-/// both hear it; pack2.py + pack2b.py). A voice without a take says that line live, by a pack-1 line close
-/// to it, or types it. (2, its first build, had takes only one Whisper checked: superseded, still on the
-/// mirror for the apps that pin it.)
+/// both hear it; pack2.py, pack2b.py, pack2c.py). "ez" and "brb" are said as players say them on a mic ("E Z" or
+/// "ee-zee", "B R B" or "be right back"), one form per voice. A voice without a take says that line live, by a
+/// pack-1 line close to it, or types it. (2b, before it, lacked most voices' ez and brb.)
 pub const PACK: PackFile = PackFile {
-    version: "2b",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2b.zip",
-    sha256: "db2a2191c8d439ee59da349007d517a39d8c2a5ce2a64701c3fec2e990366627",
-    bytes: 75_619_980,
+    version: "2c",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip",
+    sha256: "dd4927d47e254a502d6b919360b5acbdd04a64f5617ce177c338d4d0911c8899",
+    bytes: 77_340_010,
     voices: 245,
 };
 
@@ -486,38 +486,48 @@ mod tests {
         }
     }
 
-    #[test]
-    fn an_install_on_pack_2_moves_to_2b() {
-        let (root, game) = (tmp("up2b-root"), tmp("up2b-game"));
-        let (zip2, zip2b) = (root.join("two.zip"), root.join("twob.zip"));
-        pack_zip(&zip2, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("dad", "rushb", "d2")]);
-        // (2b: a take the second check threw out is gone, a remade one is new)
-        pack_zip(&zip2b, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("mel", "rushb", "m2b")]);
-        unpack(&root, "2", &zip2).unwrap();
-        let (ver, src) = in_use_at(&root, "2b").expect("pack 2 in use until 2b is here");
-        assert_eq!(ver, "2");
+    /// An install on `from` keeps it while `to` breaks off, then moves to `to` once it's whole (the game once)
+    fn moves_on(from: &str, to: &str) {
+        let (root, game) = (tmp(&format!("up{to}-root")), tmp(&format!("up{to}-game")));
+        let (zf, zt) = (root.join("from.zip"), root.join("to.zip"));
+        pack_zip(&zf, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("dad", "rushb", "d2")]);
+        // (the newer build: a take the second check threw out is gone, a remade one is new)
+        pack_zip(&zt, LINES_2, &[("dad", "nice", "d1"), ("mel", "nice", "m1"), ("mel", "rushb", "m2")]);
+        unpack(&root, from, &zf).unwrap();
+        let (ver, src) = in_use_at(&root, to).expect("the older pack in use until the newer one is here");
+        assert_eq!(ver, from);
         install_from(&ver, &src, &game).unwrap();
         let g = in_game(&game);
         std::fs::write(g.join("assigned.ini"), "mel\tBrownie\n").unwrap();
-        // a 2b download that broke off: 2 stays in use
+        // a download that broke off: the older pack stays in use
         let broken = root.join("broken.zip");
         std::fs::write(&broken, b"PK\x03\x04 not all of it").unwrap();
-        assert!(unpack(&root, "2b", &broken).is_err());
-        assert_eq!(in_use_at(&root, "2b").unwrap().0, "2");
-        assert!(marked(&game, "2"));
-        // 2b comes: in use, 2 goes, the game gets it once
-        unpack(&root, "2b", &zip2b).unwrap();
-        let (ver, src) = in_use_at(&root, "2b").unwrap();
-        assert_eq!(ver, "2b");
-        assert!(!root.join("pack-2").exists());
+        assert!(unpack(&root, to, &broken).is_err());
+        assert_eq!(in_use_at(&root, to).unwrap().0, from);
+        assert!(marked(&game, from));
+        // the newer one comes: in use, the older goes, the game gets it once
+        unpack(&root, to, &zt).unwrap();
+        let (ver, src) = in_use_at(&root, to).unwrap();
+        assert_eq!(ver, to);
+        assert!(!root.join(format!("pack-{from}")).exists());
         assert!(install_from(&ver, &src, &game).unwrap());
         assert!(!install_from(&ver, &src, &game).unwrap());
-        assert_eq!(std::fs::read_to_string(g.join("pack.txt")).unwrap(), "2b");
-        assert_eq!(std::fs::read_to_string(g.join("mel").join("rushb.lsv")).unwrap(), "m2b");
+        assert_eq!(std::fs::read_to_string(g.join("pack.txt")).unwrap(), to);
+        assert_eq!(std::fs::read_to_string(g.join("mel").join("rushb.lsv")).unwrap(), "m2");
         assert_eq!(std::fs::read_to_string(g.join("assigned.ini")).unwrap(), "mel\tBrownie\n");
         for d in [root, game] {
             let _ = std::fs::remove_dir_all(d);
         }
+    }
+
+    #[test]
+    fn an_install_on_pack_2_moves_to_2b() {
+        moves_on("2", "2b");
+    }
+
+    #[test]
+    fn an_install_on_2b_moves_to_2c() {
+        moves_on("2b", "2c");
     }
 
     #[test]
@@ -528,13 +538,14 @@ mod tests {
         assert_eq!(rank("2B"), None);
         // the newest older pack is the one used while a newer one comes
         let root = tmp("rank-root");
-        for v in ["1", "2", "2b"] {
+        for v in ["1", "2", "2b", "2c"] {
             let f = folder_of(&root, v);
             std::fs::create_dir_all(&f).unwrap();
             std::fs::write(f.join("voices.ini"), "dad m 46 English 1\n").unwrap();
             std::fs::write(f.join("complete"), v).unwrap();
         }
-        assert_eq!(in_use_at(&root, "3").unwrap().0, "2b");
+        assert_eq!(in_use_at(&root, "3").unwrap().0, "2c");
+        assert_eq!(in_use_at(&root, "2d").unwrap().0, "2c");
         assert_eq!(in_use_at(&root, "2").unwrap().0, "2");
         let _ = std::fs::remove_dir_all(root);
     }
