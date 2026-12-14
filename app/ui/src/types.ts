@@ -186,6 +186,10 @@ export type ServerInfo = {
   /** a Linux server whose update didn't go in on its machine, its last good version not sent back
    *  yet: it stays stopped until that's done (put-back) or its files are reinstalled */
   send_back_owed?: boolean;
+  /** a Linux server: other folders on its machine its game may read (maps kept elsewhere) */
+  extra_folders?: string[];
+  /** folders found linked from its folder: offered, allowed only if the owner says so */
+  suggested_folders?: string[];
   /** why it couldn't be sent back yet, as last tried */
   send_back_why?: string;
   /** its files being reinstalled now (Reinstall this server's files) */

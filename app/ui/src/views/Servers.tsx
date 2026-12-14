@@ -1126,6 +1126,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
   const [listenIp, setListenIp] = useState(server.listen_ip ?? "");
   const [extra, setExtra] = useState(server.extra_args ?? "");
   const [tick, setTick] = useState(server.tick_rate ?? 300);
+  const [folders, setFolders] = useState((server.extra_folders ?? []).join("\n"));
   // (a sys_ticrate typed in the extra start options wins over the pick)
   const tickTyped = /(^|\s)[+-]?sys_ticrate\b/i.test(extra);
   // null: not picked, so it follows who can join (on for listed servers)
@@ -1144,7 +1145,7 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
   const portMax = server.host ? 27019 : 65000;
 
   // what was last saved, to tell whether anything changed since
-  const now = JSON.stringify([name, map, slots.text, port.text, listenIp, extra, tick, botsEmpty, keep, joins]);
+  const now = JSON.stringify([name, map, slots.text, port.text, listenIp, extra, tick, botsEmpty, keep, joins, folders]);
   const [base, setBase] = useState(now);
   const dirty = !ro && now !== base;
   useDirty("server-settings", dirty);
@@ -1166,7 +1167,9 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
       const body = sharedRole
         ? { name: name.trim(), map, maxplayers: slots.value, ...bots }
         : { name: name.trim(), map, maxplayers: slots.value, port: portLocked ? server.port : port.value, listen_ip: listenIp, ...(ON_THIS_COMPUTER ? { extra_args: extra } : {}), tick_rate: tick, // (the per-server switches only once changed here: until then they follow the app's setting)
-          ...(server.host || keep === !!server.keep_running ? {} : { keep_running: keep }), ...(joins === (server.notify_joins !== false) ? {} : { notify_joins: joins }), ...bots };
+          ...(server.host || keep === !!server.keep_running ? {} : { keep_running: keep }), ...(joins === (server.notify_joins !== false) ? {} : { notify_joins: joins }), ...bots,
+          // (the owner at the computer only: the phone's are dropped by the app anyway)
+          ...(server.host && ON_THIS_COMPUTER ? { extra_folders: folders.split("\n").map((f) => f.trim()).filter(Boolean) } : {}) };
       const r = await post(`/api/servers/${server.id}`, body);
       if (r.error) return toast(serverText({ ...r }), true);
       setBase(sent);
@@ -1271,6 +1274,20 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
               <input className="search" disabled={ro || !ON_THIS_COMPUTER} placeholder={ON_THIS_COMPUTER ? tr("servers:serverDetails.likePingboost2SysTicrate") : tr("servers:serverDetails.none")} value={extra} onChange={(e) => setExtra(e.target.value)} spellCheck={false} aria-describedby={ON_THIS_COMPUTER ? undefined : "serverExtraPhone"} />
               {!ON_THIS_COMPUTER && <small id="serverExtraPhone">{tr("servers:serverDetails.changeTheseOnTheComputer")}</small>}
             </label>
+            {server.host && (
+              <label className="field">
+                <span>{tr("servers:serverDetails.otherFolders")}<Info text={tr("servers:serverDetails.otherFoldersInfo")} /></span>
+                <textarea className="search" rows={2} disabled={ro || !ON_THIS_COMPUTER} placeholder="/mnt/maps" value={folders} onChange={(e) => setFolders(e.target.value)} spellCheck={false} />
+              </label>
+            )}
+            {server.host && !ro && ON_THIS_COMPUTER && !!server.suggested_folders?.length && (
+              <div className="banner" role="status">
+                <p>{tr("servers:serverDetails.foundLinked")}</p>
+                <ul>{server.suggested_folders.map((f) => <li key={f}><code>{f}</code> <button className="btn small" onClick={() => setFolders((t) => (t.split("\n").map((x) => x.trim()).includes(f) ? t : (t.trim() ? `${t.trim()}\n${f}` : f)))}>{tr("servers:serverDetails.allowFolder")}</button></li>)}</ul>
+                <p className="muted small-note">{tr("servers:serverDetails.foundLinkedHow")}</p>
+                <button className="btn small" onClick={() => void post(`/api/servers/${server.id}`, { dismiss_suggested: true }).then(() => onChanged())}>{tr("servers:serverDetails.notThese")}</button>
+              </div>
+            )}
             <ConsolePassword server={server} />
           </div>
         </details>}

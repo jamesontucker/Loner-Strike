@@ -169,6 +169,19 @@ pub struct Entry {
     /// its Loner-Strike files (where plugins are compiled), uploaded after changes
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remote: Option<crate::remote::RemoteInfo>,
+    /// A Linux server: folders on its machine its game may read besides its own (the owner's maps or
+    /// content kept elsewhere), whole paths, given to its fence as read-only (remote::GAME_JAIL). The
+    /// owner's choice, never read from the server's folder (a link the game makes there widens nothing)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra_folders: Vec<String>,
+    /// the server's folder looked at once (2.0) for links to folders elsewhere, which the fence used to
+    /// follow: offered as suggested_folders, never allowed by themselves
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub extra_folders_checked: bool,
+    /// folders found linked from the server's folder at that look: shown in its settings ("allow
+    /// them?"); they become extra_folders only when the owner says so (a hacked game could have made them)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub suggested_folders: Vec<String>,
     /// How it was set up (template and mods), so a setup that stopped can run again
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub setup_with: Option<SetupWith>,
@@ -1331,7 +1344,7 @@ pub fn create(req: NewServer, client: Install, res: PathBuf) -> Result<(String, 
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -2060,6 +2073,8 @@ pub fn sync_loop() {
                         if let Some(r) = &e.remote {
                             migrate_remote_secrets(r, &e.id, &e.game, false);
                         }
+                        // (the owner's own links to maps elsewhere: into the server's settings, once)
+                        move_owner_links(&e);
                         look_at_own_reunion(&e, false);
                         // start options saved while the machine couldn't be reached, or its
                         // service and helpers (lsrcon) from an older Loner-Strike: written
@@ -2208,7 +2223,7 @@ pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(S
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: true, suggested_folders: vec![],
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -2911,7 +2926,7 @@ pub fn import(dir: &Path) -> Result<Value, String> {
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
     };
     // name and password as the Friends tab keeps them (it writes friends.cfg only when
     // something changes there, so the server's own server.cfg keeps working meanwhile)
@@ -3811,7 +3826,7 @@ pub(crate) fn view(e: &Entry) -> Value {
            "host": e.remote.as_ref().map(|r| r.host.clone()), "address": e.address(),
            "public_address": e.public_address, "connect": e.connect(), "pending_restart": pending.view(),
            "listen_ip": e.listen_ip, "extra_args": e.extra_args, "tick_rate": e.tick_rate.unwrap_or(300), "password": join_password(e),
-           "bots_when_empty": bots_when_empty(e), "bots_when_empty_set": e.bots_when_empty.is_some(), "keep_running": e.remote.is_none() && keeps_running(e), "notify_joins": notifies_joins(e), "notify_helpers": notifies_helpers(e), "ls_listed": e.ls_listed,
+           "bots_when_empty": bots_when_empty(e), "bots_when_empty_set": e.bots_when_empty.is_some(), "keep_running": e.remote.is_none() && keeps_running(e), "extra_folders": e.extra_folders, "suggested_folders": e.suggested_folders, "notify_joins": notifies_joins(e), "notify_helpers": notifies_helpers(e), "ls_listed": e.ls_listed,
            "unreachable": e.remote.as_ref().and_then(|_| unreachable(&e.id)),
            // on another machine the daily restart is done by the app: only while it's open
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
@@ -4098,12 +4113,175 @@ struct Change {
     ls_listed: Option<bool>,
     /// "Allow players with their own copy of the game" (Reunion)
     own_copies: Option<bool>,
+    /// a Linux server: other folders on its machine its game may read (maps kept elsewhere)
+    extra_folders: Option<Vec<String>>,
+    /// the folders found linked from its folder, put aside without allowing them
+    dismiss_suggested: Option<bool>,
+}
+
+/// The folders a Linux server's game may read besides its own, as the owner gives them: whole plain
+/// paths (letters, digits, - _ . /), at most 8, never / or a system folder whole, never the home
+/// folder or anything in loner-strike or .ssh. The machine's fence checks them again where they are.
+pub(crate) fn extra_folders_ok(list: &[String]) -> Result<Vec<String>, String> {
+    let mut out: Vec<String> = Vec::new();
+    // (an empty line is nothing; "/" (all of it) is refused, not taken for nothing)
+    for p in list.iter().map(|p| p.trim()).filter(|p| !p.is_empty()).map(|p| if p.chars().all(|c| c == '/') { "/".to_string() } else { p.trim_end_matches('/').to_string() }) {
+        let plain = p.starts_with('/') && p.len() <= 200 && p.chars().all(|c| c.is_ascii_alphanumeric() || "-_./".contains(c)) && !p.split('/').skip(1).any(|c| c.is_empty() || c == "." || c == "..");
+        let parts: Vec<&str> = p.split('/').skip(1).collect();
+        let system = matches!(parts.first().copied(), Some("etc" | "boot" | "root" | "var" | "usr" | "bin" | "sbin" | "lib" | "lib32" | "lib64")) && parts.len() < 3;
+        // (where anyone, the game too, can make things: never at any depth)
+        let runtime = matches!(parts.first().copied(), Some("proc" | "sys" | "dev" | "run" | "tmp")) || parts.starts_with(&["var", "tmp"]);
+        // (nothing in a home folder: the machine refuses it there too)
+        let home_like = matches!(parts.first().copied(), Some("home" | "root"));
+        let ours = parts.iter().any(|c| *c == "loner-strike" || *c == ".ssh");
+        if !plain || parts.len() < 2 || system || runtime || home_like || ours {
+            return Err(crate::i18n::Msg::new("servers.extraFolderNotOk", "{{path}} can't be a folder the game reads: give the whole path of a folder you made for it outside the home folder, like /mnt/maps (not a system folder, a home folder or Loner-Strike's own).").arg("path", &p).en());
+        }
+        if !out.contains(&p) {
+            out.push(p);
+        }
+    }
+    if out.len() > 8 {
+        return Err(crate::i18n::Msg::new("servers.extraFoldersTooMany", "At most 8 folders.").en());
+    }
+    Ok(out)
+}
+
+/// What makes a folder unsafe for a game to read, on its machine, where it really is (links followed):
+/// /, the home folder, any server's folder, SteamCMD's, Steam's client folder, or a folder inside or
+/// above any of those. A python program (python3 -I -S): argv folders, prints LS-FOLDERS <json>:
+/// [[given, real, why or ""]]. Also lsjail's own rule for --ro-owner (remote.rs), at start.
+const FOLDER_CHECK_PY: &str = r#"import json, os, sys
+home = os.path.realpath(os.path.expanduser("~"))
+# (the servers first: one under the home folder is said as a server's)
+bad = []
+top = os.path.join(home, "loner-strike", "servers")
+try:
+    for n in os.listdir(top):
+        bad.append((os.path.realpath(os.path.join(top, n)), "server"))
+except OSError:
+    pass
+bad.append((os.path.realpath(top), "server"))
+for d in ("loner-strike/steamcmd", "loner-strike/steam", ".steam/sdk32"):
+    bad.append((os.path.realpath(os.path.join(home, d)), "unsafe"))
+bad += [("/", "unsafe"), (home, "unsafe")]
+def why(real, given):
+    # (a link as its last part: what it leads to can change; nor where anyone can make things)
+    if real != os.path.join(os.path.realpath(os.path.dirname(os.path.abspath(given))), os.path.basename(os.path.abspath(given))):
+        return "link"
+    if any(real == t or real.startswith(t + "/") for t in ("/proc", "/sys", "/dev", "/run", "/tmp", "/var/tmp")):
+        return "unsafe"
+    for b, kind in bad:
+        if b == "/":
+            if real == "/":
+                return kind
+            continue
+        if real == b or real.startswith(b + "/") or b.startswith(real.rstrip("/") + "/"):
+            return kind
+    return ""
+out = []
+for p in sys.argv[1:]:
+    try:
+        real = os.path.realpath(p)
+        os.stat(real)
+    except OSError:
+        out.append([p, "", "missing"])
+        continue
+    out.append([p, real, why(real, p)])
+print("LS-FOLDERS " + json.dumps(out))"#;
+
+/// The owner's other folders checked on the server's machine (FOLDER_CHECK_PY): Err with the first
+/// unsafe one, said plainly
+fn folders_ok_on_machine(e: &Entry, list: &[String]) -> Result<(), String> {
+    let Some(r) = e.remote.as_ref() else { return Ok(()) };
+    if list.is_empty() {
+        return Ok(());
+    }
+    let args: String = list.iter().map(|p| format!(" {}", crate::remote::shell_quote(p))).collect();
+    let (_, out) = crate::remote::exec_in_for(r, &e.id, &format!("/usr/bin/python3 -I -S -c {}{args}", crate::remote::shell_quote(FOLDER_CHECK_PY)))?;
+    let found: Vec<(String, String, String)> = out.lines().find_map(|l| l.strip_prefix("LS-FOLDERS ")).and_then(|j| serde_json::from_str(j).ok()).ok_or_else(|| crate::i18n::Msg::new("servers.extraFoldersNotChecked", "Couldn't check those folders on the server's machine, so nothing was changed. Try again.").en())?;
+    for (p, real, why) in found {
+        match why.as_str() {
+            "" => {}
+            "missing" => return Err(crate::i18n::Msg::new("servers.extraFolderMissing", "{{path}} isn't on the server's machine.").arg("path", &p).en()),
+            "link" => return Err(crate::i18n::Msg::new("servers.extraFolderLink", "{{path}} is a link (to {{real}}): give the folder itself.").arg("path", &p).arg("real", &real).en()),
+            "server" => return Err(crate::i18n::Msg::new("servers.extraFolderServer", "{{path}} is (or leads into) a server's own folder ({{real}}), so no game may read it.").arg("path", &p).arg("real", &real).en()),
+            _ => return Err(crate::i18n::Msg::new("servers.extraFolderUnsafe", "{{path}} is (or leads into or above) the home folder, SteamCMD's or the root ({{real}}), so no game may read it.").arg("path", &p).arg("real", &real).en()),
+        }
+    }
+    Ok(())
+}
+
+/// Once, at a Linux server's next sync (2.0): links in its folder to folders elsewhere that the fence
+/// used to follow (the account's own, on another disk: an owner's maps kept there) are offered in its
+/// settings as suggested folders. Never allowed by themselves: the game could have made them. Unsafe ones (FOLDER_CHECK_PY)
+/// aren't even offered.
+fn move_owner_links(e: &Entry) {
+    if e.extra_folders_checked {
+        return;
+    }
+    let Some(offered) = suggested_links(e) else { return };
+    let _ = edit(|l| {
+        l.iter_mut().filter(|x| x.id == e.id).for_each(|x| {
+            x.suggested_folders = offered.clone();
+            x.extra_folders_checked = true;
+        })
+    });
+}
+
+/// The folders linked from a Linux server's folder that may be offered (never allowed by this)
+fn suggested_links(e: &Entry) -> Option<Vec<String>> {
+    let r = e.remote.as_ref()?;
+    const FIND: &str = r#"import json, os, sys
+top = os.path.realpath(sys.argv[1])
+home = os.path.realpath(os.path.expanduser("~"))
+# (only what the old fence would have followed: the account's own, on a disk that's neither the
+# system's nor the home folder's)
+disks = {os.stat("/").st_dev, os.stat(home).st_dev}
+found = []
+def walk(d, n):
+    if n > 6 or len(found) >= 8:
+        return
+    try:
+        entries = list(os.scandir(d))
+    except OSError:
+        return
+    for e in entries:
+        try:
+            if e.is_symlink():
+                real = os.path.realpath(e.path)
+                st = os.stat(real)
+                if os.path.isdir(real) and not (real + "/").startswith(top + "/") and st.st_uid == os.getuid() and st.st_dev not in disks and real not in found:
+                    found.append(real)
+            elif e.is_dir(follow_symlinks=False):
+                walk(e.path, n + 1)
+        except OSError:
+            pass
+walk(top, 0)
+print("LS-LINKS " + json.dumps(found))"#;
+    let cmd = format!("/usr/bin/python3 -I -S -c {} \"$HOME\"/{}", crate::remote::shell_quote(FIND), crate::remote::shell_quote(&crate::remote::server_dir(&e.id)));
+    let Ok((0, out)) = crate::remote::exec_in_for(r, &e.id, &cmd) else { return None };
+    let found = out.lines().find_map(|l| l.strip_prefix("LS-LINKS ")).and_then(|j| serde_json::from_str::<Vec<String>>(j).ok())?;
+    Some(found.into_iter().filter(|f| extra_folders_ok(std::slice::from_ref(f)).is_ok() && folders_ok_on_machine(e, std::slice::from_ref(f)).is_ok() && !e.extra_folders.contains(f)).take(8).collect())
+}
+
+/// What only the owner at the computer changes (the app window, or an AI agent of theirs there, which
+/// asks first): which folders on the machine a server's game may read, and the offered ones put aside.
+/// Never from the phone, a co-host helping run the server, or anything else.
+fn owner_here_only(req: &mut Change, on_computer: bool, helper: bool) {
+    if !on_computer || helper {
+        req.extra_folders = None;
+        req.dismiss_suggested = None;
+    }
 }
 
 /// What the owner's phone doesn't change (its link travels over plain Wi-Fi): the extra
 /// start options, which can run anything on the machine. The rest of the request goes on.
 fn phone_change(req: &mut Change) {
     req.extra_args = None;
+    // (nor which folders the game may read)
+    req.extra_folders = None;
+    req.dismiss_suggested = None;
 }
 
 async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, helper: Option<axum::Extension<crate::control::Helper>>, Json(req): Json<Change>) -> (StatusCode, Json<Value>) {
@@ -4116,6 +4294,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
     if on.is_none() && phone.is_some() {
         phone_change(&mut req);
     }
+    owner_here_only(&mut req, on.is_some(), helper.is_some());
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
         if let Some(v) = &req.visibility {
@@ -4180,7 +4359,12 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
         if password.as_ref().is_some_and(|p| !crate::sharing::password_ok(p)) {
             return Err(crate::i18n::Msg::new("browser.passwordsCanUseLettersNumbers", "Passwords can use letters, numbers, - and _ (up to 24).").en().into());
         }
-        let restart_needed = |old: &Entry, new: &Entry| old.own_copies != new.own_copies || old.port != new.port || old.visibility != new.visibility || old.maxplayers != new.maxplayers || old.listen_ip != new.listen_ip || old.extra_args != new.extra_args || old.tick_rate.unwrap_or(300) != new.tick_rate.unwrap_or(300);
+        let folders = req.extra_folders.as_ref().map(|f| extra_folders_ok(f)).transpose()?;
+        // (and where they really are on its machine: never into a server's folder, home or SteamCMD's)
+        if let Some(f) = folders.as_ref().filter(|f| **f != e.extra_folders) {
+            folders_ok_on_machine(&e, f)?;
+        }
+        let restart_needed = |old: &Entry, new: &Entry| old.extra_folders != new.extra_folders || old.own_copies != new.own_copies || old.port != new.port || old.visibility != new.visibility || old.maxplayers != new.maxplayers || old.listen_ip != new.listen_ip || old.extra_args != new.extra_args || old.tick_rate.unwrap_or(300) != new.tick_rate.unwrap_or(300);
         let name = req.name.as_ref().map(|n| crate::sharing::clean_name(n));
         if name.as_ref().is_some_and(|n| n.is_empty()) {
             return Err(crate::i18n::Msg::new("servers.giveServerName", "Give the server a name.").en().into());
@@ -4234,6 +4418,15 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
                 }
                 if let Some(o) = req.own_copies {
                     e.own_copies = o;
+                }
+                if let Some(f) = &folders {
+                    e.extra_folders = f.clone();
+                    e.extra_folders_checked = true;
+                    // (a suggested one allowed or not: it's been answered)
+                    e.suggested_folders.retain(|x| !f.contains(x));
+                }
+                if req.dismiss_suggested == Some(true) {
+                    e.suggested_folders.clear();
                 }
             }
         })?;
@@ -4296,7 +4489,7 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
             sync(&e, false)?;
             write_service(&e)?;
             // HLTV's settings name the server's port and password: written again to match
-            if e.hltv.enabled && (old.port != e.port || old.visibility != e.visibility || password.is_some()) {
+            if e.hltv.enabled && (old.port != e.port || old.visibility != e.visibility || password.is_some() || old.extra_folders != e.extra_folders) {
                 crate::hltv::remote_apply(&e, true)?;
             }
             // the website status asks the game on its port
@@ -4917,6 +5110,13 @@ fn security_items(e: &Entry) -> Result<Value, String> {
             },
             None),
         // (the game that's running now: in the sandbox its service has, or still in the one it started in)
+        item("running-side", "Its HLTV, voice and shared control in the current sandbox", !out.lines().any(|l| l.starts_with("svc_old=")),
+            &{
+                let names: Vec<&str> = out.lines().filter_map(|l| l.strip_prefix("svc_old=")).map(|n| if n.ends_with("-hltv") { "HLTV" } else if n.ends_with("-voice") { "voice commands" } else if n.ends_with("-roles") { "community roles" } else { "shared control" }).collect();
+                let side = names.iter().any(|n| n.contains("shared") || n.contains("roles"));
+                format!("Still running in the older setup they started with: {}. {}", names.join(", "), if side { "Restart them (below): shared control doesn't restart with the server. HLTV and voice move over when the server restarts." } else { "They move over when the server restarts." })
+            },
+            out.lines().any(|l| l.starts_with("svc_old=") && (l.ends_with("-control") || l.ends_with("-roles"))).then_some("restart-side")),
         item("running", "The running game in the current sandbox", get("sandbox") == "0" || (get("game_sandbox") != "old" && get("game_nnp") != "0"),
             if get("game_nnp") == "0" {
                 "The game that's running isn't in a sandbox at all. Restart the server: it starts in its sandbox."
@@ -4945,6 +5145,21 @@ fn security_items(e: &Entry) -> Result<Value, String> {
         health.push(item("cpu", &format!("CPU (load {load:.1} on {cores:.0} core{})", if cores == 1.0 { "" } else { "s" }), load <= cores * 1.5,
             "The machine is busier than its processors keep up with, which players feel as lag. Fewer bots or servers on it help, or a plan with more CPU.", None));
     }
+    // its side services that their fence keeps from starting: in plain words, and what to do
+    // (only the kind of refusal comes from the machine, never its text: the sentences are the app's)
+    for (n, w) in out.lines().filter_map(|l| l.strip_prefix("side_error=")).filter_map(|v| v.split_once('|')) {
+        let (what, fix, todo) = if n.ends_with("-voice") {
+            ("Voice commands", None, "Turn voice commands off and on again in the server's AI & voice tab: that writes them again.")
+        } else {
+            ("Shared control", Some("control"), "Set it up again (below): Loner-Strike puts plain files back where they belong, then starts it.")
+        };
+        let why = match w {
+            "link" => "one of its files or folders in the server's folder was replaced with a link to somewhere else (the game can do that; it may be hacked), so its fence refused to start it",
+            "home" => "it was asked to use the home folder itself, which its fence never allows",
+            _ => "its fence refused to start it",
+        };
+        health.push(item(&format!("fence-{n}"), &format!("{what} running"), false, &format!("{what} isn't running: {why}. {todo}"), fix));
+    }
     health.push(item("logs", "Logs kept in check", get("logs_timer") == "enabled",
         "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day.", Some("security")));
     // what the app itself does in the server's folder (uploads, settings): with the game's limits
@@ -4972,7 +5187,7 @@ struct SecurityFix {
     item: String,
 }
 
-async fn api_security_fix(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SecurityFix>) -> (StatusCode, Json<Value>) {
+async fn api_security_fix(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, Json(req): Json<SecurityFix>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
@@ -5000,6 +5215,16 @@ async fn api_security_fix(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: 
                     let pre = "sudo -n rm -f /etc/lonerstrike/rcon-open; sudo -n mkdir -p /etc/lonerstrike; sudo -n touch /etc/lonerstrike/rcon-asked\n";
                     let stage = crate::remote::setup_stage("firewall").ok_or_else(|| crate::i18n::Msg::new("servers.isntSomethingAppCan", "That isn't something the app can fix.").en())?;
                     run(stage.replacen("sudo tee /usr/local/sbin/lonerstrike-firewall", &format!("{pre}sudo tee /usr/local/sbin/lonerstrike-firewall"), 1), &mut last)?
+                }
+                // shared control: set up again (its plain files put back) and started; or restarted
+                // into the current sandbox
+                "control" => crate::control::agent::install(&e, &crate::setup_api::resources_for(&st)?)?,
+                "restart-side" => {
+                    let u = crate::control::agent::unit(&e.id);
+                    let (code, out) = crate::remote::exec_quick_for(&r, &format!("sudo -n systemctl try-restart {u} {u}-roles"), 60)?;
+                    if code != 0 {
+                        return Err(crate::i18n::Msg::new("servers.didntWorkMachine", "It didn't work on the machine ({{last}}).").arg("last", out.trim()).en());
+                    }
                 }
                 "security" => run(crate::remote::setup_stage("security").ok_or_else(|| crate::i18n::Msg::new("servers.isntSomethingAppCan", "That isn't something the app can fix.").en())?, &mut last)?,
                 "reboot" => {
@@ -5450,6 +5675,68 @@ mod restart_tests {
 mod tests {
     use super::*;
 
+    /// The owner's other folders for a Linux server's game: whole plain paths of their own, never a
+    /// system folder whole, the home folder or Loner-Strike's own; at most 8
+    /// On a real machine (a bench): LS_BENCH_HOST/USER/KEY and a server folder there at
+    /// loner-strike/servers/ls-putback-bench with its unit written (setup_api's send-back proof
+    /// does that), plus loner-strike/servers/ls-proof-b. A link the game makes to a folder elsewhere
+    /// is only offered, never readable; a folder that leads into another server is refused when it's
+    /// saved and when the game starts. `cargo test owner_folders_on_a_real_machine -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn owner_folders_on_a_real_machine() {
+        use crate::remote::{self, RemoteInfo};
+        let env = |k: &str| std::env::var(k).unwrap_or_default();
+        let mut r = RemoteInfo { host: env("LS_BENCH_HOST"), user: env("LS_BENCH_USER"), key: env("LS_BENCH_KEY").into(), ssh_port: env("LS_BENCH_PORT").parse().unwrap_or(22), host_key: None };
+        let (fingerprint, _, _) = remote::probe(&r).unwrap();
+        r.host_key = Some(fingerprint);
+        let id = "ls-putback-bench";
+        let out = |cmd: &str| remote::exec(&r, cmd).unwrap().1.trim().to_string();
+        let e: Entry = serde_json::from_value(serde_json::json!({"id": id, "name": id, "game": "cstrike", "dir": std::env::temp_dir(), "port": 27993, "kind": "linux", "remote": r})).unwrap();
+        // the owner's maps folder elsewhere, and what a hacked game links to (a folder of the account's
+        // outside the home folder, as /opt/... here)
+        out("sudo -n mkdir -p /srv/ls-proof-maps /srv/ls-proof-other && sudo -n chown $(id -u):$(id -g) /srv/ls-proof-maps /srv/ls-proof-other && echo map > /srv/ls-proof-maps/m.txt && echo secret > /srv/ls-proof-other/s.txt && sudo -n ln -sfn ~/loner-strike/servers/ls-proof-b /srv/ls-proof-into-b");
+        out(&format!("cd ~/{} && ln -sfn /srv/ls-proof-other cstrike/ls-planted && echo planted", remote::server_dir(id)));
+        // 1. found at the look: on the system's disk, so not even offered (the old fence never followed
+        // those); one on another disk would only be offered, never allowed by this (unit tests)
+        let offered = suggested_links(&e).unwrap();
+        println!("offered: {offered:?}");
+        assert!(!offered.contains(&"/srv/ls-proof-other".to_string()) && e.extra_folders.is_empty());
+        // and the game, as its unit fences it (no folder allowed), can't read through the link
+        let unit = format!("/etc/systemd/system/{}.service", remote::unit(id));
+        let jail = out(&format!(r"grep '^ExecStart=' {unit} | sed 's/^ExecStart=//; s| [^ ]*/hlds_linux .*||'"));
+        let props = out(&format!(r#"sed -n '/^\[Service\]/,/^\[Install\]/p' {unit} | grep -E '^(NoNewPrivileges|CapabilityBoundingSet|AmbientCapabilities|PrivateTmp|PrivateDevices|Protect[A-Za-z]+|Restrict[A-Za-z]+|LockPersonality|InaccessiblePaths|ReadOnlyPaths|ReadWritePaths)=' | sed "s/^/-p '/; s/$/'/" | tr '\n' ' '"#));
+        let as_game = |extra: &str, what: &str| out(&format!("cd ~/{} && sudo -n systemd-run --quiet --pipe --wait --collect --uid=$(id -un) --working-directory=$PWD {props} {jail} {extra} /bin/sh -c {} 2>&1; echo rc=$?", remote::server_dir(id), remote::shell_quote(what)));
+        let read = as_game("", "cat cstrike/ls-planted/s.txt");
+        assert!(!read.contains("secret"), "the planted link gives nothing: {read}");
+        // 2. a folder the owner allows is readable; one that leads into another server isn't, at save...
+        assert!(folders_ok_on_machine(&e, &["/srv/ls-proof-maps".into()]).is_ok());
+        let into_b = folders_ok_on_machine(&e, &["/srv/ls-proof-into-b".into()]);
+        let b_itself = folders_ok_on_machine(&e, &[out("realpath ~/loner-strike/servers/ls-proof-b")]);
+        println!("save: {into_b:?} / {b_itself:?}");
+        assert!(into_b.is_err() && b_itself.as_ref().is_err_and(|w| w.contains("server's own folder")));
+        // ...and at the game's start (lsjail itself), with what's opened
+        let ok = as_game("--ro-owner /srv/ls-proof-maps", "cat /srv/ls-proof-maps/m.txt");
+        let no = as_game("--ro-owner /srv/ls-proof-into-b --ro-owner $HOME/loner-strike/servers/ls-proof-b", "cat ~/loner-strike/servers/ls-proof-b/cstrike/lsrcon.cfg");
+        println!("start: {ok} / {no}");
+        assert!(ok.contains("map") && !no.contains("secret-of-b") && no.contains("left out"));
+        out(&format!("rm -f ~/{}/cstrike/ls-planted; sudo -n rm -rf /srv/ls-proof-maps /srv/ls-proof-other /srv/ls-proof-into-b", remote::server_dir(id)));
+        println!("OWNER FOLDERS PROOF PASSED");
+    }
+
+    #[test]
+    fn extra_folders_are_the_owners_own() {
+        assert_eq!(extra_folders_ok(&["/mnt/maps/".into(), " /srv/cs/maps ".into(), "/mnt/maps".into(), "".into()]), Ok(vec!["/mnt/maps".to_string(), "/srv/cs/maps".to_string()]));
+        for bad in ["/", "mnt/maps", "/etc", "/usr", "/var", "/home", "/home/u", "/home/u/loner-strike/servers/other", "/home/u/.ssh", "/mnt/../etc", "/mnt//x", "/mnt/a b", "/mnt/$x", "/mnt/a'b", "/proc/1", "/run/user"] {
+            assert!(extra_folders_ok(&[bad.to_string()]).is_err(), "{bad}");
+        }
+        assert!(extra_folders_ok(&["/home/u/maps".into()]).is_err() && extra_folders_ok(&["/etc/cs/maps".into(), "/srv/a/b".into()]).is_ok());
+        assert!(extra_folders_ok(&(0..9).map(|i| format!("/mnt/m{i}")).collect::<Vec<_>>()).is_err());
+        let mut c: Change = serde_json::from_value(serde_json::json!({"extra_folders": ["/mnt/maps"], "extra_args": "+x"})).unwrap();
+        phone_change(&mut c);
+        assert!(c.extra_folders.is_none() && c.extra_args.is_none(), "never from the phone");
+    }
+
     /// 2.0: an update put back on a Linux server's machine leaves the upload record for what it
     /// changed (files and folders), so the next sync checks those again; the rest stays
     #[test]
@@ -5581,6 +5868,28 @@ mod tests {
         for line in ["exec x.cfg", "meta list", "amxx plugins", "sv_downloadurl http://x", "log on", "localinfo a b", "servercfgfile x.cfg", "motd_write x", "gm_ai_url http://x", "quit", "sv_password x"] {
             assert!(console_check(line, true).is_err(), "phone: {line}");
         }
+    }
+
+    /// Which folders a game may read: only the owner at the computer changes them (or puts the offered
+    /// ones aside); the phone and a co-host's request leave them as they are, the rest goes on
+    #[test]
+    fn only_the_owner_here_changes_what_a_game_may_read() {
+        let asked = || Change { name: Some("n".into()), extra_folders: Some(vec!["/mnt/maps".into()]), dismiss_suggested: Some(true), ..Default::default() };
+        // the owner at the computer (the app window, or their agent there)
+        let mut c = asked();
+        owner_here_only(&mut c, true, false);
+        assert_eq!((c.extra_folders.as_deref(), c.dismiss_suggested), (Some(&["/mnt/maps".to_string()][..]), Some(true)));
+        // a co-host (shared control), even through the computer's own listener
+        for (on_computer, helper) in [(true, true), (false, true)] {
+            let mut c = asked();
+            owner_here_only(&mut c, on_computer, helper);
+            assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.name.is_some(), "{on_computer} {helper}");
+        }
+        // the owner's phone
+        let mut c = asked();
+        phone_change(&mut c);
+        owner_here_only(&mut c, false, false);
+        assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.name.is_some());
     }
 
     #[test]
@@ -5720,7 +6029,7 @@ mod tests {
     fn slugs_are_unique() {
         let e = |id: &str| Entry {
             id: id.into(), name: String::new(), game: "cstrike".into(), port: 27015, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
         };
         assert_eq!(slug("Friday Night Frags!", &[]), "friday-night-frags");
         assert_eq!(slug("Friday Night Frags", &[e("friday-night-frags")]), "friday-night-frags-2");
@@ -5802,7 +6111,7 @@ mod tests {
     fn listing_flags() {
         let mut e = Entry {
             id: "x".into(), name: "x".into(), game: "cstrike".into(), port: 27016, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false,
+            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
         };
         let a = launch_args(&e).join(" ");
         assert!(a.contains("-nomaster") && a.contains("+sv_lan 1") && a.contains("+maxplayers 32") && a.contains("+map de_dust2") && !a.contains("quit"));

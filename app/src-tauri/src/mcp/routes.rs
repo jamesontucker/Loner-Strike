@@ -873,7 +873,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/navs/learn", &["maps", "relearn"]),
     ("/api/navs/send", &["map"]),
     ("/api/servers", &["name", "game", "template", "components", "visibility", "password"]),
-    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies", "tick_rate", "bots_when_empty", "keep_running", "notify_joins", "notify_helpers", "auto_update"]),
+    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies", "tick_rate", "bots_when_empty", "keep_running", "notify_joins", "notify_helpers", "auto_update", "extra_folders", "dismiss_suggested"]),
     ("/api/servers/:id/:action", &["mode", "force", "restart"]),
     ("/api/servers/:id/hltv/:action", &["name"]),
     ("/api/servers/:id/chatty", &["enabled", "model"]),
@@ -1465,6 +1465,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         }
         if given("own_copies") {
             asks.push("change whether players with their own copy of the game can join the server (installs or turns off Reunion)");
+        }
+        if given("extra_folders") {
+            asks.push("change which other folders on its machine the server's game may read (a hacked game could read what's in them)");
+        }
+        if given("dismiss_suggested") {
+            asks.push("put aside the folders found linked from the server's folder (offered to you to allow)");
         }
         let private = matches!(b("visibility").and_then(Value::as_str), Some("lan" | "unlisted"));
         if given("visibility") && !private || on("ls_listed") {

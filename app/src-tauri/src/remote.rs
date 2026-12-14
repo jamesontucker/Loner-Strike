@@ -1083,7 +1083,7 @@ macro_rules! lsjail_sh {
     () => {
         r#"sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'
 #!/usr/bin/python3 -IS
-# lsjail [--rw <folder>]... [--ro <folder>]... [--reads] [--lib <folder>] <program> [args]: runs one of a
+# lsjail [--rw <folder>]... [--ro <folder>]... [--ro-owner <folder>]... [--reads] [--lib <folder>] <program> [args]: runs one of a
 # Loner-Strike server's programs (the game, HLTV, their helpers, its voice and shared control, the log
 # upkeep; written by the app) fenced in by the kernel (Landlock): it may write only in the --rw folders,
 # its own /tmp, /var/tmp and /dev/shm, and devices and /proc entries that are already there, and it
@@ -1092,7 +1092,7 @@ macro_rules! lsjail_sh {
 # server's folder (its passwords) or the account's home, nor list what's in them. Where the kernel can (Landlock 6), it also can't signal a
 # program outside the fence or reach one's abstract socket. The kernel checks the file itself, never
 # the path that led to it, so no link, renamed folder or /proc/<pid>/root of a program outside the
-# sandbox gets it anywhere else. --lib: LD_LIBRARY_PATH for the program only (never for this one,
+# sandbox gets it anywhere else; nor does a link it makes in its own folder widen what it may read. --lib: LD_LIBRARY_PATH for the program only (never for this one,
 # which a library in the game's folder would otherwise run as). A kernel without Landlock (before
 # 5.13, or switched off) runs it without (the app's security check says so); any other failure
 # starts nothing.
@@ -1113,8 +1113,8 @@ if sys.argv[1:] == ["--abi"]:
         sys.exit(2)
     print(max(_v, 0))
     sys.exit(0)
-args, rw, ro, lib, reads = sys.argv[1:], [], [], None, False
-while args and args[0] in ("--rw", "--ro", "--lib", "--reads"):
+args, rw, ro, owner, lib, reads = sys.argv[1:], [], [], [], None, False
+while args and args[0] in ("--rw", "--ro", "--ro-owner", "--lib", "--reads"):
     if args[0] == "--reads":
         reads, args = True, args[1:]
         continue
@@ -1124,6 +1124,8 @@ while args and args[0] in ("--rw", "--ro", "--lib", "--reads"):
         rw.append(args[1])
     elif args[0] == "--ro":
         ro.append(args[1])
+    elif args[0] == "--ro-owner":
+        owner.append(args[1])
     else:
         lib = args[1]
     args = args[2:]
@@ -1233,16 +1235,13 @@ def where(path):
         cur = nxt
     return cur
 
-def allow(path, access, mine, expect=None):
+def allow(path, access, mine):
     try:
         fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
     except OSError:
         # (a folder that isn't there: nothing to use in it)
         return
     st = os.fstat(fd)
-    if expect is not None and os.readlink("/proc/self/fd/%d" % fd) != expect:
-        os.close(fd)
-        return
     if mine and (st.st_dev, st.st_ino) in above:
         die("%s is the home folder or above it" % path)
     # one that leads somewhere else (a link, a renamed folder) is refused: only a server's own folder
@@ -1262,64 +1261,40 @@ def allow(path, access, mine, expect=None):
         die("Landlock: %s: error %d" % (path, ctypes.get_errno()))
     os.close(fd)
 
-def servers_real():
-    # every server's folder where it really is (an owner's link to another disk followed): readlink
-    # and stat only, never their contents
-    out, top = [], os.path.join(real_home, "loner-strike", "servers")
-    try:
-        names = os.listdir(top)
-    except OSError:
-        return out
-    for n in names:
-        try:
-            out.append(os.path.realpath(os.path.join(top, n)))
-        except OSError:
-            pass
-    return out
-
-def owners_place(real, servers):
-    # the owner's own place for maps or the like on another disk: a folder or file this account
-    # owns, on a disk that's neither the system's nor the home folder's, and never another server's
-    # folder (or one inside or above one), the home folder or the root
-    if real in ("/", "") or real == real_home or real.startswith(real_home + "/") or real_home.startswith(real + "/"):
-        return False
-    for s in servers:
-        # (another server's folder, inside or above one; and above this server's own: what's beside it)
-        if real == s or real.startswith(s + "/") or s.startswith(real + "/"):
-            return False
-    return owners_disk(real)
-
-def owners_links(top, depth=6, most=64):
-    # links in a server's folder to the owner's own places on another disk (maps kept there): readable
-    # there too (owners_place). Never another server's, the home folder, or what's above it.
-    own = os.path.realpath(top)
-    found, servers = [], [s for s in servers_real() if s != own] + [own]
-    def walk(d, n):
-        if n > depth or len(found) >= most:
-            return
-        try:
-            entries = list(os.scandir(d))
-        except OSError:
-            return
-        for e in entries:
-            if len(found) >= most:
-                return
-            try:
-                if e.is_symlink():
-                    real = os.path.realpath(e.path)
-                    if owners_place(real, servers):
-                        found.append(real)
-                elif e.is_dir(follow_symlinks=False):
-                    walk(e.path, n + 1)
-            except OSError:
-                pass
-    walk(top, 0)
-    return found
-
 for d in rw:
     allow(d, ALL | LOOK, True)
 for d in ro:
     allow(d, LOOK, False)
+# the owner's own folders from the server's settings, read-only: opened once, and judged where that
+# really is (no check, then an open of a name): never /, the home folder, any server's folder,
+# SteamCMD's or Steam's client folder, nor a folder inside or above one of them; never through a link
+# as its last part (what that leads to can change), nor where anyone can make things (/tmp, /dev/shm...)
+unsafe = [real_home]
+for d in ("loner-strike/steamcmd", "loner-strike/steam", ".steam/sdk32", "loner-strike/servers"):
+    unsafe.append(os.path.realpath(os.path.join(real_home, d)))
+try:
+    for n in os.listdir(os.path.join(real_home, "loner-strike", "servers")):
+        unsafe.append(os.path.realpath(os.path.join(real_home, "loner-strike", "servers", n)))
+except OSError:
+    pass
+for d in owner if reads else []:
+    try:
+        fd = os.open(d, os.O_PATH | os.O_CLOEXEC | os.O_DIRECTORY)
+    except OSError:
+        continue
+    real = os.readlink("/proc/self/fd/%d" % fd)
+    st = os.fstat(fd)
+    given = os.path.abspath(d)
+    link = real != os.path.join(os.path.realpath(os.path.dirname(given)), os.path.basename(given))
+    runtime = any(real == t or real.startswith(t + "/") for t in ("/proc", "/sys", "/dev", "/run", "/tmp", "/var/tmp"))
+    if link or runtime or real == "/" or (st.st_dev, st.st_ino) in above or any(real == u or real.startswith(u + "/") or u.startswith(real + "/") for u in unsafe):
+        print("lsjail: %s (%s) isn't a folder the game may read: left out" % (d, real), file=sys.stderr, flush=True)
+        os.close(fd)
+        continue
+    rule = Beneath(LOOK, fd)
+    if libc.syscall(L(ADD), L(rs), L(1), ctypes.byref(rule), L(0)) != 0:
+        die("Landlock: %s: error %d" % (d, ctypes.get_errno()))
+    os.close(fd)
 for d in ("/tmp", "/var/tmp", "/dev/shm"):
     allow(d, ALL | LOOK, False)
 for d in ("/dev", "/proc"):
@@ -1331,24 +1306,24 @@ if reads:
     # other servers' folders stay unlistable)
     # the system's own: programs, libraries, settings, the kernel's views
     # (of /run only what finds names (DNS): never the journal or the account's own runtime folder)
-    for d in ("/usr", "/lib", "/lib32", "/lib64", "/libx32", "/bin", "/sbin", "/etc", "/opt", "/sys", "/run/systemd/resolve", "/run/resolvconf", "/run/nscd", "/var/lib/ca-certificates"):
+    # (not /opt: an owner's own things may be kept there; folders of theirs come as --ro-owner)
+    for d in ("/usr", "/lib", "/lib32", "/lib64", "/libx32", "/bin", "/sbin", "/etc", "/sys", "/run/systemd/resolve", "/run/resolvconf", "/run/nscd", "/var/lib/ca-certificates"):
         allow(d, LOOK, False)
     # (and wherever this machine keeps its name servers: NetworkManager's, connman's... its folder,
     # as they replace the file by renaming a new one over it; never /run itself)
     rc = os.path.dirname(os.path.realpath("/etc/resolv.conf"))
     if (rc.startswith("/run/") or rc.startswith("/usr/")) and not rc.startswith(real_home):
         allow(rc, LOOK, False)
-    for d in rw:
-        for t in owners_links(d):
-            # (opened where it was found: a link swapped in since leads nowhere)
-            allow(t, LOOK, False, expect=t)
+    # (never because of a link in a fenced folder: the program there could make one to anything. An
+    # owner's own folders for maps or the like come as --ro, from the server's settings)
 if libc.prctl(38, ctypes.c_ulong(1), ctypes.c_ulong(0), ctypes.c_ulong(0), ctypes.c_ulong(0)) != 0 or libc.syscall(L(RESTRICT), L(rs), L(0)) != 0:
     die("Landlock: error %d" % ctypes.get_errno())
 os.close(rs)
 os.execve(args[0], args, env)
 LSJAIL
 sudo chmod 755 /usr/local/bin/lsjail.new
-sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail
+# (only a changed one replaces it: its time is when programs started before it were last fenced)
+if cmp -s /usr/local/bin/lsjail.new /usr/local/bin/lsjail; then sudo rm -f /usr/local/bin/lsjail.new; else sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail; fi
 "#
     };
 }
@@ -1751,6 +1726,13 @@ const JAIL: &str = "/usr/local/bin/lsjail --rw $SRV --reads --ro $HOME/loner-str
 /// game's folder would run in every program the unit starts)
 const GAME_JAIL: &str = "/usr/local/bin/lsjail --rw $SRV --reads --ro $HOME/loner-strike/steamcmd --ro $HOME/loner-strike/steam --ro $HOME/.steam/sdk32 --lib $SRV";
 
+/// GAME_JAIL with the owner's own folders the server's game may read (Entry::extra_folders, from its
+/// settings: never anything found in its folder)
+fn game_jail(id: &str) -> String {
+    let extra: String = crate::servers::get(id).map(|e| e.extra_folders).unwrap_or_default().iter().map(|p| format!(" --ro-owner {}", shell_quote(p))).collect();
+    format!("{GAME_JAIL}{extra}")
+}
+
 /// The sandbox's extra lines when the machine's account is root (uid 0: a game that is root without
 /// capabilities still owns /etc, /usr/local/bin, root's crontab, /lib...): everything read-only but
 /// SANDBOX's ReadWritePaths. Measured on the bench: the game, its logs and plugin data, and SteamCMD's update run.
@@ -1817,6 +1799,7 @@ fn service_sh_for(id: &str, game: &str, args: &[String], list: &str, own_copies:
         (String::new(), String::new())
     };
     let unit = unit(id);
+    let game_jail = game_jail(id);
     let list_line = if list.is_empty() { String::new() } else { format!("ExecStartPost=-{JAIL} /usr/local/bin/lsregister {} $SRV/{game}\n", shell_quote(list)) };
     let dir = server_dir(id);
     // the game's port, for the watchdog to knock on
@@ -1884,7 +1867,7 @@ ExecStartPre=/bin/sh -c 'cd $SRV && {guard}'
 ExecStartPre=-{JAIL} /bin/sh -c 'f="$HOME/loner-strike/bin/hamsandwich_fixed_i386.so"; m="$SRV/{game}/addons/amxmodx/modules/hamsandwich_amxx_i386.so"; if [ -f "\$\$f" ] && [ -f "\$\$m" ] && ! cmp -s "\$\$f" "\$\$m"; then cp "\$\$f" "\$\$m.new" && mv -f "\$\$m.new" "\$\$m"; fi'
 ExecStartPre=-{JAIL} /usr/local/bin/lscrashinfo start $SRV {game} {unit}
 ExecStopPost=-{JAIL} /usr/local/bin/lscrashinfo stop $SRV {game} {unit}
-{list_line}{reunion_line}ExecStart={GAME_JAIL} $SRV/hlds_linux {args}
+{list_line}{reunion_line}ExecStart={game_jail} $SRV/hlds_linux {args}
 Restart=always
 RestartSec=5
 {sandbox}
@@ -2363,6 +2346,7 @@ fn remove_units_sh(id: &str) -> String {
 /// file of its own for lsrcon. With `on`, the service starts whenever the server does
 /// (and now, if the server is up); without, it's stopped and left off.
 pub fn hltv_sh(id: &str, cfg: &str, admin: &str, port: u16, on: bool) -> String {
+    let game_jail = game_jail(id);
     let main = unit(id);
     let u = hltv_unit(id);
     let dir = server_dir(id);
@@ -2397,7 +2381,7 @@ BindsTo={main}.service
 User=$(whoami)
 WorkingDirectory=$SRV
 ExecStartPre=/bin/sleep 5
-ExecStart={GAME_JAIL} $SRV/hltv -port {port} +exec loner-strike-hltv.cfg
+ExecStart={game_jail} $SRV/hltv -port {port} +exec loner-strike-hltv.cfg
 Restart=always
 RestartSec=10
 {sandbox}
@@ -2714,11 +2698,40 @@ if [ "${{pid:-0}}" != 0 ]; then
   # is the old one whenever the game started)
   t=$(TZ=UTC date -d "$(TZ=UTC systemctl show -p ExecMainStartTimestamp --value {unit} 2>/dev/null)" +%s 2>/dev/null || echo 0)
   u=$(stat -c %Y /etc/systemd/system/{unit}.service 2>/dev/null || echo 0)
+  # (and the fence program: one started before it changed runs with the old one)
+  j=$(stat -c %Y /usr/local/bin/lsjail 2>/dev/null || echo 0); [ "$j" -le "$u" ] || u=$j
   r=$(systemctl show -p NeedDaemonReload --value {unit} 2>/dev/null)
   if [ "${{t:-0}}" -ge "${{u:-0}}" ] && [ "$r" != yes ]; then echo "game_sandbox=current"; else echo "game_sandbox=old"; fi
 else
   echo "game_sandbox=stopped"
 fi
+# its HLTV, voice and shared control the same way: one still running in the setup it started with,
+# and one its fence keeps from starting (lsjail's own words from its journal)
+for n in {unit}-hltv {unit}-voice {unit}-control {unit}-control-roles; do
+  f=/etc/systemd/system/$n.service
+  [ -f "$f" ] || continue
+  if systemctl is-active --quiet "$n"; then
+    t=$(TZ=UTC date -d "$(TZ=UTC systemctl show -p ExecMainStartTimestamp --value "$n" 2>/dev/null)" +%s 2>/dev/null || echo 0)
+    u=$(stat -c %Y "$f" 2>/dev/null || echo 0)
+    j=$(stat -c %Y /usr/local/bin/lsjail 2>/dev/null || echo 0); [ "$j" -le "$u" ] || u=$j
+    r=$(systemctl show -p NeedDaemonReload --value "$n" 2>/dev/null)
+    if [ "${{t:-0}}" -lt "${{u:-0}}" ] || [ "$r" = yes ]; then echo "svc_old=$n"; fi
+  fi
+  # (its fence refused it: its last run failed, or systemd is starting it again after one. Only the
+  # side services, whose words are the app's; never the text itself, only what kind of refusal)
+  case "$n" in *-hltv) continue ;; esac
+  st=$(systemctl show -p ActiveState --value "$n" 2>/dev/null); sub=$(systemctl show -p SubState --value "$n" 2>/dev/null)
+  if [ "$st" = failed ] || [ "$sub" = auto-restart ]; then
+    inv=$(systemctl show -p InvocationID --value "$n" 2>/dev/null)
+    w=$(sudo -n journalctl -u "$n" ${{inv:+_SYSTEMD_INVOCATION_ID=$inv}} -n 30 --no-pager -o cat 2>/dev/null | grep '^lsjail: ' | grep -v 'left out\|running without\|fenced without' | tail -n 1)
+    case "$w" in
+      "") ;;
+      *"leads to"*) echo "side_error=$n|link" ;;
+      *"home folder"*) echo "side_error=$n|home" ;;
+      *) echo "side_error=$n|other" ;;
+    esac
+  fi
+done
 df -P / | awk 'NR==2{{gsub("%","",$5); print "disk_used="$5; print "disk_free_mb="int($4/1024)}}'
 awk '/^MemTotal:/{{t=$2}} /^MemAvailable:/{{a=$2}} END{{print "mem_total_mb="int(t/1024); print "mem_avail_mb="int(a/1024)}}' /proc/meminfo
 echo "cores=$(nproc)"
@@ -3003,7 +3016,7 @@ print("ok")
             assert!(!unit.contains("LD_LIBRARY_PATH") && !unit.contains(".ls-update/") && !unit.contains("tar "));
             // installed before the unit that runs it, from the app's own text (no expansion)
             let jail = svc.find("sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'\n#!/usr/bin/python3 -IS\n").unwrap();
-            assert!(jail < from && svc[jail..].contains("\nLSJAIL\nsudo chmod 755 /usr/local/bin/lsjail.new\nsudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail\n"));
+            assert!(jail < from && svc[jail..].contains("\nLSJAIL\nsudo chmod 755 /usr/local/bin/lsjail.new\n") && svc[jail..].contains("if cmp -s /usr/local/bin/lsjail.new /usr/local/bin/lsjail; then sudo rm -f /usr/local/bin/lsjail.new; else sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail; fi\n"));
             // the log upkeep's unit as setup writes it, fenced too
             let logs = "ExecStart=/usr/local/bin/lsjail --rw %s/loner-strike/servers /usr/local/sbin/lonerstrike-logs";
             assert!(svc.contains(logs) && SETUP_SH.contains(logs) && svc.contains("# loner-strike logs unit 3") && svc.find(logs).unwrap() < from);
@@ -3018,6 +3031,15 @@ print("ok")
         let fin = update_final_sh("x");
         assert!(fin.starts_with("cd \"$HOME\"/'loner-strike/servers/x' && if [ -x /usr/local/bin/lsjail ]; then /usr/local/bin/lsjail --rw \"$PWD\" /bin/sh -c "), "{fin}");
         assert!(fin.contains("O_NOFOLLOW") && fin.contains("O_PATH") && !fin.contains("chmod -R") && !fin.contains("[ -L") && fin.contains("rm -rf -- .ls-update-pending .ls-update .ls-update.new"), "{fin}");
+    }
+
+    /// The owner's other folders reach the game's fence as read-only, quoted; nothing else does
+    #[test]
+    fn the_owners_folders_reach_the_fence_only_from_its_settings() {
+        assert_eq!(game_jail("not-a-server"), GAME_JAIL);
+        let py = lsjail_py();
+        assert!(!py.contains("scandir") && !py.contains("islink(e") && py.contains("--ro-owner"), "nothing in a fenced folder decides what's readable");
+        assert!(py.contains("for d in owner if reads else []:") && py.contains("os.readlink(\"/proc/self/fd/%d\" % fd)"));
     }
 
     /// The side units' fence probe fails closed: only a kernel without Landlock or a systemd that
