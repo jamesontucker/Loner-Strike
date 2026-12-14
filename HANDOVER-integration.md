@@ -1009,6 +1009,46 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Screenshots: ~/loner-strike-bench/extras-shots/ (named bots, previews incl. the stock CZ file, career League/Team, Downloads
   pc/laptop, AI & voice, setup chooser; 1440/1024/390).
 
+- **skins2-120 b3c36a1dc (Skin Studio follow-ups, one commit off test-120 dfcbeaa6b; worktree ~/loner-strike-skins2, sparse;
+  PC tree S:\ls-agents\skins2: src, test game copy, cssrv/czsrv test servers, target F:\ls-dev\target-skins).** Details:
+  HANDOVER-skins.md "skins2-120". (1) **Player skins per class on servers:** servercontent items carry `class`; content.ini
+  `player <team> <model> <class>`, older items unchanged (team-wide); Skin Studio sends a class skin for its own class, a CZ
+  class to a 1.6 server is refused (`fits` in /api/tools/skins/servers); Get more's server Skins & models gets "One class only";
+  **gm_content.sma 1.1** (rebuild + ship with the app): class line beats team line, RegisterHamPlayer spawn hook (bots never got
+  server player models before: fixed), re-applied each new round (HLTV), own model back when nothing fits. Checked on real
+  servers with bots + a class log plugin: Windows hlds cstrike (gign skin on GIGN only, leet on Elite Crew only, the older
+  team-wide model on the other CTs, plugin team/class moves right after a round restart), Windows hlds czero (gign, spetsnaz,
+  militia each on their class only), Linux hlds_linux on testbench_ubuntu (same as cstrike; the files are what servers::sync
+  uploads: content.ini/.json, models/player/ls*/, plugins/gm_content.amxx; removed after). Precache: +1 model a class skin
+  (cstrike de_dust2 180 -> 183 of 512, czero de_dust2_cz 238 with 3; ten classes on CZ = +10 models, ~17 MB of downloads).
+  **Own game (Play):** client-side apply already changes only that class's model file (ignored test, cstrike gign and czero
+  spetsnaz/militia: every other class model byte-identical, revert puts it back); nothing to change. (2) **Community weapon
+  filter:** browse `weapon` param + `skinWeapons` facets, rows carry `skin`, search matches the weapon; Weapon select on Skins.
+  No index format change (index entries already carry skin.weapon). (3) **Career MVP trim:** tools/skintrim.rs + skintrim.json
+  (29 stock weapons x cstrike/czero x v/p/w trim islands, chosen by hand and looked at in the 3D view); looks.rs sync_skins makes
+  the gold trim, the MVP sticker stays for Weapon Studio guns and as fallback; careers that already made the sticker keep it.
+  **Gates:** cargo (PC slot) servercontent 5, community 41, skintrim 2 (+ ignored real: all 58 weapon/game trims build, own-game
+  class apply, per-class send to the test servers), career:: 255, gamebanana 12, mcp:: 73, mcp_route_coverage,
+  every_question_shows_what_its_route_acts_on, areas_cover 1, weaponskins 9; tsc 0; Playwright skins2-fake 6/6 (1440+1024) +
+  skin-studio-fake, skins2-trim (dev server, cstrike + czero); list service test_skins/test_community/test_caps/test_formats OK;
+  amxxpc clean; i18n-rust --check, US English OK. Screenshots ~/loner-strike-bench/skins2-shots (looked at). **Merge notes:**
+  weaponskins.rs (`load`, `Loaded`, `islands` now pub(super); facet_order; send/servers), community.rs (entry skin, merge search,
+  only_weapon/skin_weapons, BrowseQ weapon), mcp/routes.rs AREAS (/api/servercontent text, new /api/tools/community/browse) +
+  mcp/tests.rs, tools/mod.rs (skintrim), looks.rs mvp_trim + sync_skins, gamebanana.rs installed list, tests/bots.config.ts
+  testMatch, server.json regenerated (`python3 scripts/i18n-rust.py`). **Translation:** English only: skins.json servers.note/
+  czOnly/czOnlyWhy, getMore.json oneClass/classOnly, community.json weapon filter keys + searchNamesAuthorsModes (text changed),
+  servercontent.onlyPlayerModelsClass/czClassOnCs, the Rust "Weapon Studio weapons" facet label. Needs a person:
+  NEEDS-A-PERSON.md "skins2-120".
+  **List service deploy (NOT done; the coordinator deploys at release, with the user's OK):** services/serverlist/community.py +
+  formats_runner.py (+ test_skins.py) from skins2-120. Before: `cd services/serverlist && python3 -m unittest test_skins
+  test_community test_caps test_formats`. Deploy with the runbook's "Update the list/community service" (tar-over-ssh of
+  services/serverlist and scripts to /tmp/ls-new on the list box, then `sudo sh /tmp/ls-new/services/serverlist/install.sh`;
+  install keeps the env file and the database). It also carries skins-120's skin kind if that wasn't deployed yet (same files).
+  After: `python3 lsmod.py status` through the admin tunnel; a skin registration whose loner-strike.json names another weapon than
+  its skin file is refused with "...says the skin is for X, but its skin file is for Y". No index rebuild needed. Note: during
+  testing the skins2 agent killed one cmd.exe wrapper of the linuxsafe agent's cargo build by a too-wide pattern (~20:54; its
+  cargo kept running and its next step waited on the build lock) - worth a look if linuxsafe's log at that time looks odd.
+
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
