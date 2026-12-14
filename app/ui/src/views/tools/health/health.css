@@ -138,5 +138,5 @@
 .plan-result h4 { margin: 10px 0 4px; }
 .plan-sides ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
 .plan-map { display: flex; height: 420px; margin-top: 8px; box-shadow: var(--sunken); }
-.plan-spot { stroke: #1e2219; stroke-width: 2; fill: #e9c98e; pointer-events: auto; opacity: .9; }
+.plan-spot { stroke: #1e2219; stroke-width: 2; fill: var(--t, #e9c98e); pointer-events: auto; opacity: .9; }
 .plan-spot.ct { fill: #a9d3f0; }

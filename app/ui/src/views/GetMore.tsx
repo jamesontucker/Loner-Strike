@@ -9,6 +9,7 @@ import { BusyButton, LoadError, SectionHead, Segmented, Sheet, Skeleton, Switch,
 import { crossGo } from "../hubs";
 import { LicenseTerms, type Licence } from "./tools/community/Terms";
 import { fmtDate, hasText, serverText, tr, useT, fmtFixed } from "../i18n";
+import { LeftOutNotice } from "./LeftOut";
 /** (community) Get more sections → the Community browser's kinds */
 const COMMUNITY_KIND: Record<string, string> = { maps: "map", sprays: "spray", textures: "texture" };
 
@@ -582,6 +583,7 @@ export function ServerSkins() {
         </SectionHead>
         <SlotsBar />
         <p className="muted small-note">{t("modesKeepModels")}</p>
+        <LeftOutNotice />
       </div>
       <InstalledList
         key={seen}

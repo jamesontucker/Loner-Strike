@@ -73,7 +73,7 @@
 /* the visualizer (WeaponCharts.tsx): hit areas wear the validated categorical palette (blue,
    orange, aqua, yellow), each at least 3:1 on the chart surface #3e4637, with a direct label on every
    line and a table view */
-.ws-range { --ws-c1: #5ba8f5; --ws-c2: #f0803f; --ws-c3: #1fbf9e; --ws-c4: #e0a020; }
+.ws-range { --ws-c1: var(--cvd-s1, #5ba8f5); --ws-c2: var(--cvd-s2, #f0803f); --ws-c3: var(--cvd-s3, #1fbf9e); --ws-c4: var(--cvd-s4, #e0a020); }
 .ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
 .ws-chart-head h5 { margin: 0; font-size: 14px; font-weight: 600; }

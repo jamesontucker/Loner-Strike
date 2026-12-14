@@ -1,0 +1,138 @@
+/* Color vision modes (Settings › Accessibility, cvd.ts): <html data-cvd="deuteranopia|protanopia|tritanopia">.
+   1. The meaning colors change: good/bad, won/lost, warn and T/CT are far apart for that eye
+      (scripts/cvd-check.mjs checks every pair with Machado 2009 simulation, and that text tokens
+      keep 4.5:1 on --bg, --panel and --panel-2; fills 3:1 on --bg).
+   2. Where color alone said something, a shape or pattern is added (lost = hatched, warn = a
+      triangle, bad = round, good = square, "+"/"−" marks). Off (no data-cvd), nothing here applies.
+   Local tokens in the pages (--wk-bad, --st-bad, ...) read --cvd-* with their own color as the
+   fallback, so the normal look doesn't change. */
+
+/* red-green (deuteranopia, protanopia): blue means good, orange means bad, yellow means careful */
+html[data-cvd="deuteranopia"] {
+  --ok: #a9d4ff;
+  --warn: #f0e88a;
+  --weak: #ffc597;
+  --danger: #ffc6a8;
+  --t: #f5cb7a;
+  --ct: #b0d4f6;
+  --cvd-bad: #ffc296;
+  --cvd-good-fill: #6fb0f0;
+  --cvd-bad-fill: #d98a2b;
+  --cvd-loss: #d98a2b;
+  --cvd-win: #6fb0f0;
+  --cvd-good-dim: #4f7fae;
+  --cvd-bad-dim: #a8641c;
+  --cvd-st-ok: #56b4e9;
+  --cvd-st-bad: #e07b00;
+  --cvd-st-warn: #f0e442;
+  --cvd-st-run: #f0e442;
+  --cvd-s1: #56b4e9;
+  --cvd-s2: #e69f00;
+  --cvd-s3: #f0e442;
+  --cvd-s4: #cc79a7;
+  --nf-ok: #56b4e9; --nf-never: #e69f00; --nf-trap: #cc79a7; --nf-falls: #f0e442;
+}
+html[data-cvd="protanopia"] {
+  --ok: #a9d4ff;
+  --warn: #f0e88a;
+  --weak: #ffc792;
+  --danger: #ffc8a4;
+  --t: #f5cb7a;
+  --ct: #b0d4f6;
+  --cvd-bad: #ffc48e;
+  --cvd-good-fill: #6fb0f0;
+  --cvd-bad-fill: #d9962b;
+  --cvd-loss: #d9962b;
+  --cvd-win: #6fb0f0;
+  --cvd-good-dim: #4f7fae;
+  --cvd-bad-dim: #a8701c;
+  --cvd-st-ok: #56b4e9;
+  --cvd-st-bad: #e8a400;
+  --cvd-st-warn: #f0e442;
+  --cvd-st-run: #f0e442;
+  --cvd-s1: #56b4e9;
+  --cvd-s2: #e69f00;
+  --cvd-s3: #f0e442;
+  --cvd-s4: #cc79a7;
+  --nf-ok: #56b4e9; --nf-never: #e8a400; --nf-trap: #cc79a7; --nf-falls: #f0e442;
+}
+/* blue-yellow (tritanopia): teal means good, red means bad, pale means careful */
+html[data-cvd="tritanopia"] {
+  --ok: #8fe3d9;
+  --warn: #f2f0c0;
+  --weak: #ffbdbd;
+  --danger: #ffc2c2;
+  --t: #ffc2b4;
+  --ct: #8fd9e8;
+  --cvd-bad: #ffc0c0;
+  --cvd-good-fill: #3fbfb0;
+  --cvd-bad-fill: #f07068;
+  --cvd-loss: #f07068;
+  --cvd-win: #3fbfb0;
+  --cvd-good-dim: #2f8f86;
+  --cvd-bad-dim: #b04a44;
+  --cvd-st-ok: #2ec4b6;
+  --cvd-st-bad: #f06060;
+  --cvd-st-warn: #f2f0c0;
+  --cvd-st-run: #f2f0c0;
+  --cvd-s1: #2ec4b6;
+  --cvd-s2: #f06060;
+  --cvd-s3: #f2f0c0;
+  --cvd-s4: #c9a0ff;
+  --nf-ok: #2ec4b6; --nf-never: #f06060; --nf-trap: #c9a0ff; --nf-falls: #f2f0c0;
+}
+
+/* tokens some pages only fall back on (var(--bad, #e66), var(--st-ok, #5cb85c)): every mode's own */
+html[data-cvd] { --bad: var(--cvd-bad); }
+html[data-cvd] .st-page { --st-ok: var(--cvd-st-ok); }
+
+/* words and marks that only show in a mode (the page puts them in, hidden otherwise) */
+.cvd-only { display: none; }
+html[data-cvd] .cvd-only { display: inline; }
+
+/* ---- shapes where color alone said something ---------------------------------------- */
+/* hatching: lost rounds, the bad half of a pair of bars */
+html[data-cvd] :is(.career-round.them, .cv-r.lost, .wk-rstrip .l, .sim-round.w1, .perf-max.spike, .rg-bar:not(.rg-mine) i) {
+  background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, .34) 0 2px, transparent 2px 5px);
+}
+html[data-cvd] .career-round-legend .career-round.them { background-size: 6px 6px; }
+/* status dots: running = a filled circle, trouble = a triangle, stopped = a ring (as before) */
+html[data-cvd] .side-dot.warn { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 10px; height: 9px; }
+html[data-cvd] .live.off-line::before { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* Game Mode Studio's debugger: paused = two bars */
+html[data-cvd] .st-dot.paused { border-radius: 1px; background: linear-gradient(90deg, var(--st-run) 0 35%, transparent 35% 65%, var(--st-run) 65%); box-shadow: none; }
+/* Career memories and changes: + for good, − for bad, beside the text */
+html[data-cvd] :is(.career-memories:not(.rooms-tl), .career-changed) li:is(.good, .bad) { position: relative; padding-inline-start: 22px; }
+html[data-cvd] :is(.career-memories:not(.rooms-tl), .career-changed) li:is(.good, .bad)::after { position: absolute; inset-inline-start: 6px; top: 0; font-weight: 800; line-height: 1.35; }
+html[data-cvd] :is(.career-memories:not(.rooms-tl), .career-changed) li.good::after { content: "+"; color: var(--ok); }
+html[data-cvd] :is(.career-memories:not(.rooms-tl), .career-changed) li.bad::after { content: "\2212"; color: var(--weak); }
+/* practice pins: the number keeps its sign */
+html[data-cvd] .pr-pin.ok { border-radius: 0; }
+html[data-cvd] .pr-pin.bad { border-radius: 50%; }
+/* the Week's timeline already has square (good) and round (bad) marks; neutral ones get a diamond */
+html[data-cvd] .wk-tl li:not(.ok):not(.bad)::before { transform: rotate(45deg) scale(.8); }
+html[data-cvd] .career .rooms-tl li:not(.good):not(.bad)::before { transform: rotate(45deg) scale(.8); }
+/* map plan spots: CT ones square */
+html[data-cvd] .plan-spot.ct { fill: var(--ct); stroke: #f4f6f0; stroke-dasharray: 4 2; }
+/* row tints in tables of results: a bar at the row's start says which */
+html[data-cvd] .wk-rtab tr.nok td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
+html[data-cvd] .wk-rtab tr.nbad td:first-child { box-shadow: inset 3px 0 0 var(--cvd-bad); background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 5px); }
+/* match pills and verdict dots: the words are there; the round health dots get shapes */
+html[data-cvd] :is(.health-finding.warn .health-dot, .doc-dot.warn) { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+html[data-cvd] :is(.health-finding.bad .health-dot, .doc-dot.bad) { border-radius: 0; transform: rotate(45deg) scale(.85); }
+/* the clan website's server list: up/down get a mark (the page's own colors are the site's) */
+html[data-cvd] .ms-srv b::before { content: "\25B2 "; }
+html[data-cvd] .ms-srv b.off::before { content: "\25BC "; }
+
+/* ---- Settings › Accessibility › Color vision ------------------------------------------ */
+.color-vision { display: grid; gap: 10px; }
+.cv-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.cv-choice { display: grid; gap: 3px; text-align: start; padding: 10px 12px; min-height: 0; white-space: normal; }
+.cv-choice small { color: var(--bone-dim); font-size: 13px; line-height: 1.3; font-weight: 400; }
+.cv-choice.on { background: var(--panel-2); box-shadow: var(--sunken), inset 0 0 0 2px var(--signal); }
+.cv-choice.on b::before { content: "\2713  "; color: var(--signal); }
+.cv-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; }
+.cv-sample { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.cv-r { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 2px; font-size: 12px; font-weight: 700; font-style: normal; color: var(--signal-ink); box-shadow: var(--raised); }
+.cv-r.won { background: var(--ok); }
+.cv-r.lost { background: var(--weak); }

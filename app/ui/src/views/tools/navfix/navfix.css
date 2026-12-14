@@ -32,17 +32,17 @@
 .navfix-reach-row .push { margin-left: auto; font-variant-numeric: tabular-nums; }
 .navfix-page i.k-ok, .navfix-page i.k-never, .navfix-page i.k-trap, .navfix-page i.k-falls { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .navfix-page .navfix-bar i { height: 100%; width: auto; border-radius: 0; }
-.k-ok { background: #6fc2b0; }
-.k-never { background: #e2574c; }
-.k-trap { background: #e8a23c; }
-.k-falls { background: #d9c75a; }
+.k-ok { background: var(--nf-ok, #6fc2b0); }
+.k-never { background: var(--nf-never, #e2574c); }
+.k-trap { background: var(--nf-trap, #e8a23c); }
+.k-falls { background: var(--nf-falls, #d9c75a); }
 
 /* problems, grouped by kind */
 .navfix-clear { color: var(--ok); }
 .navfix-group { border-left: 3px solid var(--signal); background: var(--panel-2); border-radius: 2px; }
-.navfix-group.navfix-unreachable { border-left-color: #e2574c; }
-.navfix-group.navfix-trap { border-left-color: #e8a23c; }
-.navfix-group.navfix-falls { border-left-color: #d9c75a; }
+.navfix-group.navfix-unreachable { border-left-color: var(--nf-never, #e2574c); }
+.navfix-group.navfix-trap { border-left-color: var(--nf-trap, #e8a23c); }
+.navfix-group.navfix-falls { border-left-color: var(--nf-falls, #d9c75a); }
 .navfix-group-head { display: flex; align-items: center; gap: 6px; padding: 2px 6px 2px 0; }
 .navfix-group-btn { flex: 1; display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--bone); font: inherit; font-weight: 700; font-size: 14px; padding: 5px 8px; cursor: pointer; text-align: left; }
 .navfix-caret { width: 10px; color: var(--bone-faint); }

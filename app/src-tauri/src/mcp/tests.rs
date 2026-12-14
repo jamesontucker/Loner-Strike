@@ -2353,6 +2353,7 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/app/overlay/settings", "/api/app/overlay"),
         ("/api/app/notifications", "/api/app/notifications"),
         ("/api/app/notifications/test", "/api/app/notifications"),
+        ("/api/app/prefs", "/api/app/prefs"),
         ("/api/app/saved-settings", "/api/app/saved-settings"),
         ("/api/tools/skins/send", "/api/tools/skins"),
         ("/api/tools/community/publish-skin/:id", "/api/tools/community/publish-skin"),
@@ -2695,5 +2696,17 @@ fn tactics_read_names_every_built_in_mode_book() {
     assert!(d.contains("built-in mode book"), "{d}");
     for (map, _) in crate::tools::tactics::modebooks::BOOKS {
         assert!(d.contains(map), "tactics_read should name {map}'s mode book");
+    }
+}
+
+/// Settings › Accessibility's color vision mode is an agent's plain change, and its area says the
+/// modes (polish-120).
+#[test]
+fn color_vision_is_a_described_change() {
+    assert_eq!(routes::policy("POST", "/api/app/prefs", &json!({"color_vision": "tritanopia"})), routes::Policy::Change);
+    assert_eq!(routes::policy("GET", "/api/app/prefs", &json!({})), routes::Policy::Read);
+    let words = routes::area_of("/api/app/prefs");
+    for m in crate::prefs::COLOR_VISION {
+        assert!(words.contains(m), "{m}");
     }
 }

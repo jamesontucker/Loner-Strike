@@ -23,6 +23,7 @@ import { useFix, type LinkShow, type Mode, type ViewKind } from "./fixStore";
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
 import { tr, type Vars } from "../../../i18n";
+import { cvdColor, useCvd, type Cvd } from "../../../cvd";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 export type { Mode } from "./fixStore";
@@ -40,6 +41,13 @@ const C = {
   from: new THREE.Color("#7fd1ff"),
   problem: new THREE.Color("#ff5fd2"),
 };
+/** the reach colors in a color vision mode (navfix.css's legend has the same, --nf-*) */
+const reachColors = (cvd: Cvd) => ({
+  ok: new THREE.Color(cvdColor("good", "#6fc2b0", cvd)),
+  never: new THREE.Color(cvdColor("bad", "#e2574c", cvd)),
+  trap: new THREE.Color(cvdColor("trap", "#e8a23c", cvd)),
+  falls: new THREE.Color(cvdColor("warn", "#d9c75a", cvd)),
+});
 /** link colors (also in navfix.css for the legend) */
 export const LINK = { both: "#e9f0e4", out: "#ff9a3c", into: "#ff5fd2", band: "#7fd1ff" };
 
@@ -145,6 +153,7 @@ function outlineOf(a: Nav["areas"][number]): number[] {
 
 const EditNav = forwardRef<THREE.Mesh, Props>(function EditNav({ nav, reach, colourBy, links, selected, linkFrom, shown }, ref) {
   const invalidate = useThree((s) => s.invalidate);
+  const cvd = useCvd();
   const geo = useMemo(() => {
     const n = nav.areas.length;
     const pos = new Float32Array(n * 12);
@@ -191,10 +200,11 @@ const EditNav = forwardRef<THREE.Mesh, Props>(function EditNav({ nav, reach, col
   useEffect(() => () => Object.values(geo).forEach((g) => g.dispose()), [geo]);
 
   useEffect(() => {
-    const base = colourBy === "reach" ? null : areaColours(nav, colourBy, null, "off");
+    const base = colourBy === "reach" ? null : areaColours(nav, colourBy, null, "off", cvd);
+    const R = reachColors(cvd);
     const attr = geo.g.getAttribute("color") as THREE.BufferAttribute;
     nav.areas.forEach((a, i) => {
-      let col = base ? base[i] : reach[i] === REACH_NEVER ? C.never : reach[i] === REACH_TRAP ? C.trap : reach[i] === REACH_FALLS ? C.falls : C.ok;
+      let col = base ? base[i] : reach[i] === REACH_NEVER ? R.never : reach[i] === REACH_TRAP ? R.trap : reach[i] === REACH_FALLS ? R.falls : R.ok;
       if (shown.has(a.id)) col = C.problem;
       if (selected.has(a.id)) col = C.picked;
       if (a.id === linkFrom) col = C.from;
@@ -202,7 +212,7 @@ const EditNav = forwardRef<THREE.Mesh, Props>(function EditNav({ nav, reach, col
     });
     attr.needsUpdate = true;
     invalidate();
-  }, [nav, reach, colourBy, selected, linkFrom, shown, geo, invalidate]);
+  }, [nav, reach, colourBy, selected, linkFrom, shown, geo, invalidate, cvd]);
   useEffect(() => invalidate(), [links, invalidate]);
 
   return (

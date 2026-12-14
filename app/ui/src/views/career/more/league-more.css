@@ -1,7 +1,7 @@
 /* The league pages of the Career additions (mockups v6 05 forum + news, 06 thread, 07 rivals,
    08 cheating claim, 09 HLTV viewers, 11 rest nights on the week, 12 weekend cup): the mockup's
    styles on the app's tokens. The pages also use week.css (wk-page, wk-hdr, wk-box, buttons). */
-.lgm { --lg-deep: #262b20; --lg-ink: #1b1f15; --lg-line: #3b4435; --lg-bad: #f2b09a; --lg-red: #e0785a; --lg-mono: "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; --lg-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; }
+.lgm { --lg-deep: #262b20; --lg-ink: #1b1f15; --lg-line: #3b4435; --lg-bad: var(--cvd-bad, #f2b09a); --lg-red: var(--cvd-loss, #e0785a); --lg-mono: "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; --lg-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; }
 .lgm h3 { font-size: 16px; font-weight: 700; }
 .lgm .lg-mt { margin-top: 14px; }
 .lgm .lg-mt8 { margin-top: 8px; }
@@ -14,7 +14,7 @@
 .lgm .lg-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 .lgm .wk-box h2 { margin-bottom: 10px; }
 .lg-tag { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 1px 7px; background: #262b20; color: var(--signal); letter-spacing: .02em; vertical-align: 2px; white-space: nowrap; }
-.lg-tag.bad { color: #f2b09a; }
+.lg-tag.bad { color: var(--cvd-bad, #f2b09a); }
 .lg-tag.ok { color: var(--ok); }
 .lg-tag.ct { color: var(--ct); }
 .lgm .lg-tags { display: flex; gap: 6px; flex-wrap: wrap; align-self: flex-end; }
@@ -32,7 +32,7 @@
 .lgm .lg-deltas li.m u { background: var(--lg-bad); }
 .lgm .lg-deltas li.p u { background: var(--lg-bad); }
 .lgm .lg-deltas li.c u { background: #c3d49b; }
-.lgm .lg-meter { position: relative; height: 12px; background: linear-gradient(90deg, #f2b09a, #d9cf8d 45%, #c3d49b); margin: 10px 0 4px; }
+.lgm .lg-meter { position: relative; height: 12px; background: linear-gradient(90deg, var(--lg-bad), #d9cf8d 45%, var(--ok)); margin: 10px 0 4px; }
 .lgm .lg-meter.heat { background: linear-gradient(90deg, #8fb8e8, #d9cf8d 45%, #e0785a); }
 .lgm .lg-meter i { position: absolute; top: -4px; width: 4px; height: 20px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #14180f; }
 .lgm .lg-meter i.was { background: #86907b; opacity: .8; }

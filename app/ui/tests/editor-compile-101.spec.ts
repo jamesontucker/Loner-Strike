@@ -105,6 +105,9 @@ test("compile stages show their times, and that each can take minutes", async ({
   await expect(page.locator(".compile-panel")).toContainText("Each stage can take from a few seconds to several minutes");
   await expect(page.getByRole("progressbar")).toContainText("Working out what can be seen from where…");
   await expect(page.locator(".compile-panel").getByRole("button", { name: "Stop", exact: true })).toBeVisible();
+  // (C10) the running stage says what it does in plain words, and that VIS can be the long one
+  await expect(stages.locator("li").nth(2)).toContainText("several minutes on a big or open one");
+  await expect(stages.locator("li").nth(1)).not.toContainText("structure");
   await shot(page, "01-compile-stages", ".compile-stages-box");
   ctl.compileDone = true;
   // done: each stage's time stays, the note about minutes goes
@@ -196,6 +199,18 @@ test("a changed map with teaching off: offered to teach bots again (Play now, or
   ctl.learnDone = true;
   await expect(step(page, "Teach bots the map")).toContainText("Bots learned the map.", { timeout: 15_000 });
   await expect.poll(() => calls.some((c) => c.name === "launch"), { timeout: 15_000 }).toBe(true);
+});
+
+test("bots' knowledge from somewhere else, teaching off: offered to teach them again (C10)", async ({ page }) => {
+  const { calls, ctl } = await setUp(page, { nav: "unknown", hasNav: true, teach: false });
+  await playtest(page);
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("came from somewhere else", { timeout: 15_000 });
+  await ask.getByRole("button", { name: "Teach bots" }).click();
+  await expect(step(page, "Teach bots the map")).toContainText("Running");
+  expect(calls.some((c) => c.name === "learn")).toBe(true);
+  ctl.learnDone = true;
+  await expect(step(page, "Teach bots the map")).toContainText("Bots learned the map.", { timeout: 15_000 });
 });
 
 test("a changed map, Play now: the game starts on the old knowledge, and says so", async ({ page }) => {

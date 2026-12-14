@@ -4,6 +4,7 @@
 import { Info } from "../../../ui";
 import { fmtNumber, tr, type Vars } from "../../../i18n";
 import type { Perf } from "./healthApi";
+import { cvdKey, cvdWords, useCvd } from "../../../cvd";
 const tx = (k: string, v?: Vars) => tr(k, v, "health");
 
 /** a frame over this many ms is a hitch a player feels (perf.rs SPIKE_MS) */
@@ -20,11 +21,12 @@ export function perfLevel(p: Perf): "good" | "warn" | "bad" {
 
 export function PerfPanel({ p }: { p: Perf }) {
   const level = perfLevel(p);
+  const cvd = useCvd();
   const top = Math.max(SPIKE * 1.5, ...p.windows.map((w) => w.max));
   return (
     <div className="panel perf-panel">
       <h3>
-        {tx("perfTitle")} <Info text={tx("perfHelp")} />
+        {tx("perfTitle")} <Info text={tx(cvdKey("perfHelp", cvd), cvdWords(cvd))} />
       </h3>
       <p className={`perf-verdict ${level}`}>{tx(level === "good" ? "perfSmooth" : level === "warn" ? "perfSomeSpikes" : "perfHitches", { p99: ms(p.p99Typical), max: ms(p.max, 0) })}</p>
       <div className="health-stats">

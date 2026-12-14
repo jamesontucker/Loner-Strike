@@ -13,6 +13,7 @@ import { useNav, type Section } from "../store";
 import { SectionBar, type BarSection } from "../SectionBar";
 import type { Online } from "../types";
 import { PageBoundary, useConfirm } from "../ui";
+import { LeftOutNotice } from "./LeftOut";
 
 /** The pages that open as your game's page: its own, and the four people pages in its Players section. */
 export const YOUR_GAME_PAGES = ["yourgame", "moderation", "admins", "stats", "welcome"] as const;
@@ -143,6 +144,8 @@ export function YourGame({ section, online, gameName, reports, modsOutdated, pla
         <SectionBar label={t("yourGamePage.sections")} sections={bar} section={sec} tab={tab} onSection={onSection} onTab={(id) => go(id as YgTab)} />
       </div>
 
+      {/* E5: what the game left out on the last map, and what to do about it */}
+      {tab === "overview" && <LeftOutNotice />}
       {tab === "overview" && (
         <div className="yg-cards">
           <div className="panel yg-card">

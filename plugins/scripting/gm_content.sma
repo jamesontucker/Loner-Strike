@@ -17,7 +17,10 @@
 	The engine can load 512 models, 512 sounds and 512 other files a map (more stops the
 	server). Each map start this counts what was loaded, the map's own pieces included
 	(slots are numbered in order, so the highest number given out is the count), and
-	writes data/gamemodes/content_status.json for the app.
+	writes data/gamemodes/content_status.json for the app, with what other plugins left out
+	while the map loaded (left_out: a broken model, or no room under the 512 a kind; they write
+	data/gamemodes/content_left_out.txt through include/ls_fx.inc lsfx_left_out), so the app can
+	say what was left out, why and what to do.
 */
 
 #include <amxmodx>
@@ -151,8 +154,79 @@ public plugin_cfg()
 	new f = fopen(path, "wt")
 	if (!f)
 		return
-	fprintf(f, "{^"map^": ^"%s^", ^"models^": %d, ^"sounds^": %d, ^"generic^": %d, ^"time^": %d}^n", map, g_MaxModel, g_MaxSound, g_MaxGeneric, get_systime())
+	fprintf(f, "{^"map^": ^"%s^", ^"models^": %d, ^"sounds^": %d, ^"generic^": %d, ^"time^": %d, ^"left_out^": [", map, g_MaxModel, g_MaxSound, g_MaxGeneric, get_systime())
+	write_left_out(f, dir, map)
+	fprintf(f, "]}^n")
 	fclose(f)
+}
+
+// What the other plugins left out while this map loaded (include/ls_fx.inc lsfx_left_out: a
+// broken model, or no room left under the 512 a kind), as content_status.json's left_out, for
+// the app to show in plain words. The file starts empty for the next map.
+#define MAX_LEFT_OUT 32
+write_left_out(f, const dir[], const map[])
+{
+	new path[128]
+	formatex(path, charsmax(path), "%s/gamemodes/content_left_out.txt", dir)
+	new src = fopen(path, "rt")
+	if (!src)
+		return
+	new line[512], part[7][160], n, now = get_systime()
+	while (!feof(src) && n < MAX_LEFT_OUT)
+	{
+		line[0] = 0
+		fgets(src, line, charsmax(line))
+		trim(line)
+		if (!line[0])
+			continue
+		// map, time, whose, kind, file, why, the map's own models
+		new rest[512], k
+		copy(rest, charsmax(rest), line)
+		for (k = 0; k < 7; k++)
+		{
+			new tab = contain(rest, "^t")
+			if (tab < 0)
+			{
+				copy(part[k], charsmax(part[]), rest)
+				k++
+				break
+			}
+			rest[tab] = 0
+			copy(part[k], charsmax(part[]), rest)
+			copy(rest, charsmax(rest), rest[tab + 1])
+		}
+		// only this map's start (a line from an earlier map that nothing read is old news)
+		if (k < 7 || !equal(part[0], map) || now - str_to_num(part[1]) > 600)
+			continue
+		fprintf(f, "%s{^"for^": ", n ? ", " : "")
+		json_text(f, part[2])
+		fprintf(f, ", ^"kind^": ")
+		json_text(f, part[3])
+		fprintf(f, ", ^"file^": ")
+		json_text(f, part[4])
+		fprintf(f, ", ^"why^": ")
+		json_text(f, part[5])
+		fprintf(f, ", ^"map_models^": %d}", str_to_num(part[6]))
+		n++
+	}
+	fclose(src)
+	delete_file(path)
+}
+
+// a JSON string: quotes and backslashes escaped, control characters dropped
+json_text(f, const text[])
+{
+	new out[330], j
+	for (new i = 0; text[i] && j < charsmax(out) - 2; i++)
+	{
+		if (text[i] < 32)
+			continue
+		if (text[i] == '"' || text[i] == '\')
+			out[j++] = '\'
+		out[j++] = text[i]
+	}
+	out[j] = 0
+	fprintf(f, "^"%s^"", out)
 }
 
 public fw_PrecacheModel(const model[])

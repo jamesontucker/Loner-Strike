@@ -291,8 +291,9 @@ pub fn retry_reason_with(log: &str, closed: bool, waited: Duration, steam_retrie
     if log.contains("Unable to initialize Steam") {
         return (steam_retries < 2).then_some("steam");
     }
+    // (C10) HLDS can also close at the SDL3 line instead of hanging there: started again once too
     if closed {
-        return None;
+        return (hang_retries < 1 && log.contains("Failed to load \"SDL3.dll\"")).then_some("hang");
     }
     if hang_retries >= 1 {
         return None;
@@ -1695,7 +1696,16 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         if let Ok(Some(status)) = child.try_wait() {
             // a server that couldn't reach Steam's library as it came up (seen on the first
             // start of a freshly set up one under CrossOver) usually does on a second try
-            if playing.is_none() && retry_reason(&tail(&logs[2], 1 << 16), true, started.elapsed(), retries, hang_retries).is_some() {
+            let why = if playing.is_none() { retry_reason(&tail(&logs[2], 1 << 16), true, started.elapsed(), retries, hang_retries) } else { None };
+            if why == Some("hang") {
+                // (it closed at the SDL3 line under CrossOver: once more)
+                hang_retries += 1;
+                update(|r| r.detail = retry_detail("hang"));
+                restart(&mut child, format!("Starting the hidden server on {} again", p.asked.map))?;
+                started = Instant::now();
+                continue;
+            }
+            if why.is_some() {
                 retries += 1;
                 // (on Windows the firewall prompt is likely up: time to answer it)
                 let wait = if cfg!(windows) { 15 } else { 3 };
@@ -2737,6 +2747,10 @@ mod tests {
         assert_eq!(retry_reason_with("", false, D::from_secs(600), 0, 0, None), None);
         let sdl = "Assertion Failed: Failed to load \"SDL3.dll\"";
         assert_eq!(retry_reason_with(sdl, false, D::from_secs(31), 0, 0, None), Some("hang"));
+        // (C10) closed at the SDL3 line instead of hanging: started again once, not twice
+        assert_eq!(retry_reason(sdl, true, D::from_secs(2), 0, 0), Some("hang"));
+        assert_eq!(retry_reason(sdl, true, D::from_secs(2), 0, 1), None);
+        assert_eq!(retry_reason("Host_Error: y", true, D::from_secs(2), 0, 0), None);
         // the error a tool shows when it gives up
         let w = closed_why(&format!("x\n{steam}\n"), "the hidden server closed while loading it.");
         assert!(!w.contains("crashed") && w.contains("Steam"), "{w}");

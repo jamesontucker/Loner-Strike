@@ -49,6 +49,9 @@ pub struct Settings {
     /// no daily backups of servers on Linux machines (kept on this computer)
     #[serde(default)]
     pub no_auto_backups: bool,
+    /// Settings › Accessibility: colors for deuteranopia, protanopia or tritanopia (None: normal)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color_vision: Option<String>,
     /// where new dedicated servers go (None: Loner-Strike/Servers in the usual place)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub servers_dir: Option<String>,

@@ -1,6 +1,6 @@
 /* The Week tab and its pages (mockup v5 06 week, 10 match night, 11 match, 12 result, 13 coach
    after): the mockup's styles on the app's tokens. */
-.wk-page { --wk-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; --wk-deep: #262b20; --wk-bad: #f2b09a; --wk-red: #e0785a; --wk-mono: "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; display: grid; gap: 0; min-width: 0; }
+.wk-page { --wk-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; --wk-deep: #262b20; --wk-bad: var(--cvd-bad, #f2b09a); --wk-red: var(--cvd-loss, #e0785a); --wk-mono: "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; display: grid; gap: 0; min-width: 0; }
 .wk-page h1, .wk-page h2, .wk-page h3, .wk-page p, .wk-page dl, .wk-page dd, .wk-page ol, .wk-page ul { margin: 0; padding: 0; }
 .wk-page ol, .wk-page ul { list-style: none; }
 .wk-page h2 { font: 800 25px/1 var(--wk-head); letter-spacing: .02em; }
@@ -253,8 +253,8 @@
 .wk-rtab td.nw { white-space: nowrap; }
 .wk-rtab td.T { color: var(--t); }
 .wk-rtab td.CT { color: var(--ct); }
-.wk-rtab tr.nbad td { background: rgba(242, 176, 154, .08); }
-.wk-rtab tr.nok td { background: rgba(195, 212, 155, .07); }
+.wk-rtab tr.nbad td { background: color-mix(in srgb, var(--wk-bad) 8%, transparent); }
+.wk-rtab tr.nok td { background: color-mix(in srgb, var(--ok) 7%, transparent); }
 .wk-rtab td:last-child { text-align: right; width: 1%; }
 .wk-why-answer td { background: var(--wk-deep); }
 .wk-why-answer ul { margin: 4px 0 0 18px !important; list-style: disc !important; }

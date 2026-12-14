@@ -670,8 +670,8 @@ stock unstick_bots()
 			g_releaseAt[p] = 0.0;
 			server_cmd("ls_bot %d release", p);
 		}
-		/* (campers stand still on purpose) */
-		if (ls_dropping(p) || g_unstuckTries[p] >= 3 || g_trait[p] == TR_CAMPER)
+		/* (armed campers stand still on purpose; one with only a knife is out looting) */
+		if (ls_dropping(p) || g_unstuckTries[p] >= 3 || (g_trait[p] == TR_CAMPER && has_gun(p)))
 			continue;
 		pev(p, pev_origin, o);
 		if (g_startPos[p][0] == 0.0 && g_startPos[p][1] == 0.0)
@@ -1651,7 +1651,9 @@ stock bot_goals()
 		/* (a camper picks a spot each stage - also one whose squad plan's route ended mid-stage: it
 		   had none for this stage, stayed at the route's last stop, and a game's last two sat apart
 		   inside the final circle for 12 minutes) */
-		if (g_trait[p] == TR_CAMPER && (newStage || g_campStage[p] != stage) && r > 0.0 && stage > 0)
+		/* (C10: a camper with only a knife doesn't sit on a spot: it loots first, the brain's own
+		   looting, and picks its spot once it has a gun) */
+		if (g_trait[p] == TR_CAMPER && has_gun(p) && (newStage || g_campStage[p] != stage) && r > 0.0 && stage > 0)
 		{
 			g_campStage[p] = stage;
 			new Float:a = random_float(0.0, 360.0), Float:d = r * random_float(0.25, 0.65);

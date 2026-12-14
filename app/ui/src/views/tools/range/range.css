@@ -23,8 +23,8 @@
 .rg-bar { position: absolute; left: 0; top: 0; width: 60px; height: 13px; background: rgba(0, 0, 0, 0.65); border-radius: 2px; overflow: hidden; }
 .rg-bar.rg-extra { width: 38px; opacity: 0.85; }
 .rg-bar[hidden] { display: none; }
-.rg-bar i { position: absolute; inset: 1px auto 1px 1px; max-width: calc(100% - 2px); background: #c8452f; }
-.rg-bar.rg-mine i { background: #3f8f4c; }
+.rg-bar i { position: absolute; inset: 1px auto 1px 1px; max-width: calc(100% - 2px); background: var(--cvd-bad-fill, #c8452f); }
+.rg-bar.rg-mine i { background: var(--cvd-good-fill, #3f8f4c); }
 .rg-bar b { position: absolute; inset: 0; text-align: center; font-size: 10.5px; line-height: 13px; color: #fff; text-shadow: 0 0 2px #000; font-variant-numeric: tabular-nums; }
 .rg-flash { position: absolute; inset: 0; opacity: 0; }
 .rg-buttons { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }

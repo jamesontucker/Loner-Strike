@@ -19,7 +19,7 @@ import "./compile.css";
 import { useNav } from "../../../store";
 import { CordonPanel } from "./CordonPanel";
 import { cameraPos, cordonOf } from "./extras";
-import { fmtDate, fmtNumber, serverText, tr, Trans } from "../../../i18n";
+import { fmtDate, fmtNumber, hasText, serverText, tr, Trans } from "../../../i18n";
 import { madeForOf } from "./kits"; // P5: the modes the map is made for come first
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
@@ -124,7 +124,15 @@ export function CompilePanel() {
   // Parity A: a Community map's name refused, with the two ways on
   const [clash, setClash] = useState<api.CommunityClash | null>(null);
   // Parity A: "Teach bots and send to my servers": the step running, and the summary at the end
-  const [outStep, setOutStep] = useState<string | null>(null);
+  const [outStep, setOutStepText] = useState<string | null>(null);
+  // (C10) when the send-out's step began, and the app job's own detail for it ("step 2 of 3: ...")
+  const [outStarted, setOutStarted] = useState(0);
+  const [outDetail, setOutDetail] = useState("");
+  const setOutStep = (s: string | null) => {
+    setOutStepText(s);
+    setOutStarted(Date.now());
+    setOutDetail("");
+  };
   const [outSummary, setOutSummary] = useState<string[] | null>(null);
   const outStop = useRef(false);
   // 1.0.1: the playtest's steps (kept on screen after it ends, until the next one), Stop and Skip
@@ -237,7 +245,7 @@ export function CompilePanel() {
   }, [logName, refreshLast]);
 
   // the steps' times tick while something runs
-  const ticking = playing || !!job?.running;
+  const ticking = playing || !!job?.running || !!outStep;
   useEffect(() => {
     if (!ticking) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -427,11 +435,14 @@ export function CompilePanel() {
       if (teach && nav === "current") {
         doTeach = false;
         skipNote = tr("editor:compilePanel.botsAlreadyKnowThisVersion");
-      } else if (!teach && nav === "changed") {
+      } else if (!teach && (nav === "changed" || (nav === "unknown" && hadNav))) {
+        // (C10) "unknown": the bots' file came from elsewhere or the map was replaced, so what they
+        // know may not be this map: asked too
         setPhase(tr("editor:compilePanel.waitingForYourAnswer"));
+        const unknown = nav === "unknown";
         doTeach = await new Promise<boolean>((done) =>
           setChoice({
-            get text() { return tr("editor:compilePanel.youChangedTheMapsLayout"); },
+            get text() { return tr(unknown ? "editor:compilePanel.botsKnowAnotherVersion" : "editor:compilePanel.youChangedTheMapsLayout"); },
             yes: tr("editor:compilePanel.teachBots"),
             no: tr("editor:compilePanel.playNow"),
             done,
@@ -593,11 +604,14 @@ export function CompilePanel() {
       setOutSummary(said);
     }
   };
-  /** The app's setup job (nav learning, a copy) to its end; stops it when asked. */
+  /** The app's setup job (nav learning, a copy) to its end; stops it when asked. Big maps take
+   *  25 minutes or more to learn under Wine, so it follows a running job for up to 4 hours (it
+   *  ends sooner when the job stops answering). */
   const followJob = async (): Promise<api.SetupJob | null> => {
     let seen = false;
     let asked = -1;
-    for (let i = 0; i < 3600; i++) {
+    let misses = 0;
+    for (let i = 0; i < 18000; i++) {
       await new Promise((r) => setTimeout(r, 800));
       if (outStop.current && asked < 0) {
         asked = i;
@@ -607,7 +621,16 @@ export function CompilePanel() {
       // (stopped: a few seconds for the job to wind down, then on to the summary)
       if (asked >= 0 && i - asked > 12) return null;
       const j = await api.setupJob();
-      if (j.state === "running") seen = true;
+      if (!j.state) {
+        if (++misses >= 10) return null;
+        continue;
+      }
+      misses = 0;
+      if (j.state === "running") {
+        seen = true;
+        const d = j.steps?.find((x) => x.state === "running")?.detail;
+        if (d) setOutDetail(d.replace(/\s*\(\d+ min so far\)$/, ""));
+      }
       if (j.state === "done" || j.state === "error") return j;
       if (j.state === "idle" && (seen || i > 10)) return null;
     }
@@ -829,6 +852,8 @@ export function CompilePanel() {
                 </span>
                 <span className="compile-stage-state">{stepWord(r.state)}</span>
                 <span className="compile-stage-time">{r.seconds != null ? secs(r.seconds) : ""}</span>
+                {/* (C10) what the running stage is doing, in plain words; VIS says it can be the long one */}
+                {r.state === "running" && <span className="compile-stage-what small-note muted">{hasText(`editor:compilePanel.stageWhat.${r.id}`) ? tr(`editor:compilePanel.stageWhat.${r.id}`) : r.label}</span>}
               </li>
             ))}
           </ol>
@@ -922,6 +947,11 @@ export function CompilePanel() {
             <div className="editor-row wrap" aria-live="polite">
               <span className="small-note">
                 <span className="spinner" aria-hidden="true" /> {outStep}
+                {outStarted > 0 && <span className="muted"> {tr("editor:compilePanel.soFar", { time: secs(Math.max(0, Math.round((now - outStarted) / 1000))) })}</span>}
+                {outDetail && <span className="muted compile-step-note"> {outDetail}</span>}
+                {outStep === tr("editor:compilePanel.teachingBots") && (
+                  <span className="muted"> {brushCount >= BIG_MAP ? tr("editor:compilePanel.bigMapsLikeThisOne", { count: brushCount, brushes: fmtNumber(brushCount) }) : tr("editor:compilePanel.usuallyAFewMinutesBigger")}</span>
+                )}
               </span>
               <button type="button" className="btn small" onClick={() => (outStop.current = true)}>
                 {tr("editor:compilePanel.cancel")}

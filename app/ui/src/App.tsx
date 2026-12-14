@@ -1,5 +1,6 @@
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { applyCvd, cvdMode } from "./cvd";
 import { clock, getJsonAt, isSignedOut, ON_THIS_COMPUTER, postJson, postJsonAt, SETUP_ON_COMPUTER, SIGNED_OUT, withTarget, useActions, useActivity } from "./api";
 import { gameTitle } from "./games";
 import { Icon } from "./icons";
@@ -59,6 +60,11 @@ const LiveOverlay = lazyPage(() => import("./views/overlay/LiveOverlay"));
 // The sidebar's pages are in hubs.ts (2.0: six hubs; ⌘1-⌘6 open them).
 
 applyScale(savedScale());
+// color vision (Settings › Accessibility): the app's saved mode over this device's copy from last
+// time (main.tsx put that on before the first paint), so a change on the phone reaches the computer
+void getJsonAt<{ color_vision?: string }>("/api/app/prefs", null)
+  .then((p) => p?.color_vision && p.color_vision !== cvdMode() && applyCvd(p.color_vision))
+  .catch(() => {});
 
 /** The overlay (overlay.rs): this page in Loner-Strike's own always-on-top window over the game */
 export const OVERLAY = new URLSearchParams(location.search).has("overlay");

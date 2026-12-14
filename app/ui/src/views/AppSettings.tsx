@@ -17,11 +17,12 @@ import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
+import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
 
-type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean };
+type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean; color_vision?: Cvd };
 type Storage = { downloads: number; pictures: number; folder: string };
 const mb = (n: number) => (n < 1048576 ? tr("common:units.kb", { n: Math.max(0, Math.round(n / 1024)) }) : tr("common:units.mb", { n: fmtFixed(n / 1048576, n < 104857600 ? 1 : 0) }));
 
@@ -36,7 +37,7 @@ const TROUBLE: [string, Section, string | undefined, string][] = [
 // (the text sizes in ui.tsx's SCALES, in order)
 const SCALE_KEYS = ["small", "normal", "large", "larger"];
 /** "On this page" parts found by their section's id (settings-<part>) rather than a ref */
-const BY_ID = ["agents", "app", "backup", "storage", "help"];
+const BY_ID = ["agents", "accessibility", "app", "backup", "storage", "help"];
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -82,6 +83,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const setPhone = (p: PhoneInfo) => queryClient.setQueryData(PHONE, p);
   const loadStorage = () => queryClient.invalidateQueries({ queryKey: STORAGE });
   const [scale, setScale] = useState(savedScale);
+  const cvd = useCvd();
 
   // opened from the update dot or the menu (Updates), or a link elsewhere (Game, Setup):
   // that section comes into view, lit up for a moment
@@ -287,6 +289,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     ["overlay", t("overlay.title"), true],
     ["phone", t("phone.title")],
     ...(ON_THIS_COMPUTER ? [["agents", tr("agents:aiAgents")] as [string, string]] : []),
+    ["accessibility", t("access.title"), true],
     ["app", t("app.title")],
     ["notifications", t("notifications.title")],
     ["game", t("game.title")],
@@ -357,10 +360,10 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
       {ON_THIS_COMPUTER && <Suspense fallback={null}><AgentSettings lit={lit === "agents"} /></Suspense>}
 
-      <section id="settings-app" className={litClass("app")}>
-        <SectionHead title={t("app.title")} />
+      {/* Accessibility: text size (this device) and color vision (the app's preference) */}
+      <section id="settings-accessibility" className={litClass("accessibility")}>
+        <SectionHead title={t("access.title")} />
         <div className="panel settings-list">
-          {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
           <div className="row between setting-line">
             <div>
               <b>{t("app.textSize")}</b>
@@ -372,6 +375,25 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
               ))}
             </div>
           </div>
+          <ColorVision mode={cvd} saving={busy("app:pref:color_vision")} onPick={(m) => {
+            const was = cvd;
+            applyCvd(m);
+            void run("app:pref:color_vision", async () => {
+              const r = await post<Prefs & R>("/api/app/prefs", { color_vision: m });
+              if (r.error) {
+                applyCvd(was);
+                return toast(serverText(r), true);
+              }
+              queryClient.setQueryData(PREFS, r);
+            }, t("access.saving"));
+          }} />
+        </div>
+      </section>
+
+      <section id="settings-app" className={litClass("app")}>
+        <SectionHead title={t("app.title")} />
+        <div className="panel settings-list">
+          {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
           <div className="row between setting-line">
             <div>
               <b>{t("app.language")}</b> <DocsLink to="language" what={t("app.language")} />
@@ -761,6 +783,47 @@ function DailyBackups({ on, busy, disabled, onChange }: { on: boolean; busy: boo
       )}
       {info && info.servers.length === 0 && <p className="muted small-note">{t("backup.noServers")}</p>}
       {info && <p className="muted small-note"><Trans t={t} k="backup.where" vars={{ dir: info.dir }} components={{ code: <code className="mono" /> }} /></p>}
+    </div>
+  );
+}
+
+/** Settings › Accessibility › Color vision: the four modes, each with who it's for, and a
+ *  preview of what changes (won and lost, careful, the teams) in the mode picked. */
+function ColorVision({ mode, saving, onPick }: { mode: Cvd; saving: boolean; onPick: (m: Cvd) => void }) {
+  const { t } = useT("settings");
+  const name: Record<Cvd, [string, string]> = {
+    normal: [t("access.cvOff"), t("access.cvOffNote")],
+    deuteranopia: [t("access.cvDeut"), t("access.cvDeutNote")],
+    protanopia: [t("access.cvProt"), t("access.cvProtNote")],
+    tritanopia: [t("access.cvTrit"), t("access.cvTritNote")],
+  };
+  return (
+    <div className="setting-line color-vision">
+      <div className="row between">
+        <div>
+          <b id="cv-label">{t("access.colorVision")}</b>
+          <p className="muted">{t("access.colorVisionNote")}</p>
+        </div>
+        {saving && <span className="muted small-note row" role="status"><span className="spinner" aria-hidden="true" /> {t("access.saving")}</span>}
+      </div>
+      <div className="cv-choices" role="radiogroup" aria-labelledby="cv-label">
+        {CVD_MODES.map((m) => (
+          <button key={m} type="button" role="radio" aria-checked={mode === m} className={`btn cv-choice${mode === m ? " on" : ""}`} disabled={saving} onClick={() => mode !== m && onPick(m)}>
+            <b>{name[m][0]}</b>
+            <small>{name[m][1]}</small>
+          </button>
+        ))}
+      </div>
+      <div className="cv-preview" aria-label={t("access.preview")}>
+        <span className="muted">{t("access.preview")}</span>
+        <span className="cv-sample"><i className="cv-r won">1</i><i className="cv-r lost">2</i> {t("access.wonLost")}</span>
+        <span className="cv-sample"><span className="side-dot on" aria-hidden="true" /> {t("access.running")}</span>
+        <span className="cv-sample"><span className="side-dot warn" aria-hidden="true" /> {t("access.trouble")}</span>
+        <span className="cv-sample" style={{ color: "var(--ok)" }}>{t("access.good")}</span>
+        <span className="cv-sample" style={{ color: "var(--weak)" }}>{t("access.bad")}</span>
+        <span className="cv-sample" style={{ color: "var(--t)" }}>{t("access.terrorists")}</span>
+        <span className="cv-sample" style={{ color: "var(--ct)" }}>{t("access.cts")}</span>
+      </div>
     </div>
   );
 }

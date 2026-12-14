@@ -37,6 +37,7 @@ import "../creatures/creatures.css";
 import "../weapons/weapons.css";
 import "./classes.css";
 import { gameLanguage, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { LeftOutNotice } from "../../LeftOut";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 const kit = (k: string, v?: Vars) => tr(`kit.${k}`, v, "toolsCommon");
@@ -430,6 +431,8 @@ export default function Classes() {
   return (
     <div className="cs ws cl tl-page">
       <StudioPlayAction tool="classes" play={playAction} />
+      {/* E5: a class's model or sound the game left out on the last map */}
+      <LeftOutNotice own only="classes" open />
       <DraftBanner<{ game?: string; list?: Class[]; modes?: Record<string, ModeLists> }>
         tool="classes"
         hidden={dirty}

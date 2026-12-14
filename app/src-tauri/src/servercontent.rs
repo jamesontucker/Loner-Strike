@@ -188,7 +188,9 @@ pub fn remove(game_dir: &Path, section: &str, mod_id: i64) -> Result<Vec<String>
     Ok(files)
 }
 
-/// What the last map loaded, as gm_content.amxx counted it: {map, models, sounds, generic}.
+/// What the last map loaded, as gm_content.amxx counted it: {map, models, sounds, generic,
+/// left_out} (left_out: what plugins couldn't load, include/ls_fx.inc lsfx_left_out: [{for, kind,
+/// file, why, map_models}], shown by the app's LeftOut.tsx).
 fn slots(g: &Game) -> Value {
     let rel = format!("{DATA}/content_status.json");
     let bytes = match &g.remote {

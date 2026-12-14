@@ -3,12 +3,17 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { PageBoundary } from "./ui";
 import "./styles.css";
+import "./cvd.css";
+import { applySavedCvd } from "./cvd";
 import { installWindowsGuards } from "./windowsGuards"; // MCP: WebView2 acts like a browser on Windows
 import { initI18n, useLang } from "./i18n";
 
 // "Loner-Strike" never splits at its hyphen at the end of a line: an invisible word
 // joiner after the hyphen, added to the text wherever the name appears (toasts and
 // dialogs included, which live outside #root)
+// color vision mode (Settings › Accessibility) before the first paint
+applySavedCvd();
+
 const JOINED = "Loner-\u2060Strike";
 const join = (n: Node) => {
   if (n.nodeType === Node.TEXT_NODE) {

@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { useEditor } from "./store";
 import { InstancedMarkers } from "./EntityBatch"; // Parity A
 import type { Issue } from "./editorApi";
+import { cvdColor, useCvd, type Cvd } from "../../../cvd";
 
 type MarksState = {
   /** draw the findings in 3D (the panel's "Show in 3D") */
@@ -43,7 +44,9 @@ export const useCheckMarks = create<MarksState>((set) => ({
 /** Findings drawn as hotspots (a ball the size of a room) rather than a dot. */
 export const HOTSPOT_CODES = new Set(["heavy-view", "dark-room"]);
 
-const COLOR: Record<Issue["level"], string> = { error: "#ff5a3c", warning: "#ffc23a", info: "#7fb6ff" };
+const NORMAL: Record<Issue["level"], string> = { error: "#ff5a3c", warning: "#ffc23a", info: "#7fb6ff" };
+/** each level's color (a color vision mode's bad, careful and info, Settings › Accessibility) */
+const colorOf = (cvd: Cvd): Record<Issue["level"], string> => ({ error: cvdColor("bad", NORMAL.error, cvd), warning: cvdColor("warn", NORMAL.warning, cvd), info: cvdColor("good", NORMAL.info, cvd) });
 
 function marked(i: Issue) {
   return !!i.at && (i.level !== "info" || HOTSPOT_CODES.has(i.code));
@@ -53,7 +56,10 @@ export function CheckMarkers() {
   const checks = useEditor((s) => s.checks);
   const show = useCheckMarks((s) => s.show);
   const focus = useCheckMarks((s) => s.focus);
+  const cvd = useCvd();
   if (!checks) return null;
+  const COLOR = colorOf(cvd);
+  const dots = checks.issues.filter((i) => marked(i) && !HOTSPOT_CODES.has(i.code));
   const f = focus != null ? checks.issues[focus] : undefined;
   return (
     <group>
@@ -67,7 +73,10 @@ export function CheckMarkers() {
           ),
         )}
       {/* Parity A: the dots in one draw */}
-      {show && <InstancedMarkers items={checks.issues.filter((i) => marked(i) && !HOTSPOT_CODES.has(i.code)).map((i) => ({ at: i.at!, color: COLOR[i.level] }))} shape="sphere" size={5} renderOrder={4} />}
+      {show && cvd === "normal" && <InstancedMarkers items={dots.map((i) => ({ at: i.at!, color: COLOR[i.level] }))} shape="sphere" size={5} renderOrder={4} />}
+      {/* in a color vision mode errors are spiky (octahedrons), warnings round, besides their colors */}
+      {show && cvd !== "normal" && <InstancedMarkers items={dots.filter((i) => i.level === "error").map((i) => ({ at: i.at!, color: COLOR.error }))} shape="octahedron" size={7} renderOrder={4} />}
+      {show && cvd !== "normal" && <InstancedMarkers items={dots.filter((i) => i.level !== "error").map((i) => ({ at: i.at!, color: COLOR[i.level] }))} shape="sphere" size={5} renderOrder={4} />}
       {f?.at && (
         <mesh position={f.at} renderOrder={9} raycast={() => null}>
           <torusGeometry args={[HOTSPOT_CODES.has(f.code) ? 110 : 14, HOTSPOT_CODES.has(f.code) ? 4 : 2, 8, 32]} />

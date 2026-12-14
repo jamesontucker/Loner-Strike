@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
+import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
@@ -98,6 +99,7 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
 /** Someone next to your player in the same spot */
 function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: View) => void; p: Player; foe: string; openTab: TabProps["openTab"] }) {
   const { t } = useT("career");
+  const cvd = useCvd();
   const toast = useToast();
   const { run, busy } = useActions();
   const c = view.career;
@@ -203,8 +205,8 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
         })}
         <div className="sc-row">
           <div className="sc-sl"><b>{t("scout2.form")}</b><small className="lg-dim">{t("scout2.formNote")}</small></div>
-          {form(p, "#d9cf8d")}
-          {o && form(o, "#a9cbe8")}
+          {form(p, cvdColor("t", "#d9cf8d", cvd))}
+          {o && form(o, cvdColor("ct", "#a9cbe8", cvd))}
         </div>
       </div>
       {o && (

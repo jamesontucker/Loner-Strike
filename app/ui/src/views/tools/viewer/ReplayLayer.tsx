@@ -11,9 +11,18 @@ import { stateAt, traceRow, type Replay, type Trace } from "../overlays";
 import { notAPick } from "./Cameras";
 import { gsToThree, type Vec3 } from "./coords";
 import { tr, type Vars } from "../../../i18n";
+import { cvdColor, useCvd } from "../../../cvd";
 const tx = (k: string, v?: Vars) => tr(k, v, "viewer");
 
-export const TEAM_COLOUR: Record<number, string> = { 1: "#d9a441", 2: "#8fb4d6" };
+/** T and CT (a color vision mode's own, Settings › Accessibility) */
+export const TEAM_COLOUR: Record<number, string> = {
+  get 1() {
+    return cvdColor("t", "#d9a441");
+  },
+  get 2() {
+    return cvdColor("ct", "#8fb4d6");
+  },
+};
 const TRAIL = 15;
 const unit = new THREE.BoxGeometry(1, 1, 1);
 
@@ -26,6 +35,7 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
   const camera = useThree((s) => s.camera);
   const controls = useThree((s) => s.controls) as unknown as { target: THREE.Vector3; update: () => void } | null;
   const picked = sel?.kind === "bot" ? sel.id : null;
+  const cvd = useCvd();
 
   const boxes = useMemo(() => {
     const m = new THREE.InstancedMesh(unit, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.85 }), Math.max(1, replay.players.length));
@@ -87,7 +97,7 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
     trails.setAttribute("position", new THREE.Float32BufferAttribute(tr, 3));
     trails.setAttribute("color", new THREE.Float32BufferAttribute(trCol, 3));
     invalidate();
-  }, [now, picked, boxes, looks, trails, replay, time, invalidate]);
+  }, [now, picked, boxes, looks, trails, replay, time, invalidate, cvd]);
 
   // the camera keeps the followed player in the middle
   const followed = useRef<Vec3 | null>(null);
@@ -120,7 +130,7 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
     const c = new THREE.Color();
     for (const k of replay.kills) {
       const fell = !!k.fall || k.cause === "world" || k.cause === "trigger_hurt";
-      c.set(fell ? "#ff4fd8" : "#ff5a4a");
+      c.set(fell ? cvdColor("fall", "#ff4fd8", cvd) : cvdColor("kill", "#ff5a4a", cvd));
       const [x, y, z] = k.at, s = 14;
       pos.push(x - s, y - s, z, x + s, y + s, z, x - s, y + s, z, x + s, y - s, z, x, y, z - s, x, y, z + s);
       for (let i = 0; i < 6; i++) col.push(c.r, c.g, c.b);
@@ -133,7 +143,7 @@ export function ReplayLayer({ replay, trace, top }: { replay: Replay; trace: Tra
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
     return g;
-  }, [replay]);
+  }, [replay, cvd]);
   useEffect(() => () => marks.dispose(), [marks]);
 
   // heat map: one see-through square per 128-unit cell, laid over the map from above

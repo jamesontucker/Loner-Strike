@@ -3,12 +3,13 @@ import { Info, Switch } from "../../../ui";
 import type { Overlays } from "../MapViewer";
 import { LookChoice } from "../viewer/LookChoice";
 import { tr, Trans, type Vars } from "../../../i18n";
+import { cvdKey, cvdWords, useCvd } from "../../../cvd";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const ROWS = (): [keyof LayerSet, string, string][] => ([
   ["textures", tx("textures"), tx("mapsOwnPicturesSurface")],
   ["lighting", tx("lighting"), tx("lightShadowBakedMap")],
-  ["entities", tx("spawnsItems"), tx("spawnPointsTOrange")],
+  ["entities", tx("spawnsItems"), tx(cvdKey("spawnPointsTOrange"), cvdWords())],
   ["moving", tx("doorsBreakables"), tx("doorsBreakableGlassBoxes")],
   ["triggers", tx("triggersZones"), tx("invisibleAreasBuyZones")],
 ]);
@@ -23,7 +24,7 @@ const KNOW = (): [KnowMode, string][] => ([
 ]);
 const KNOW_HELP = (): Record<KnowMode, string> => ({
   off: "",
-  cover: tx("greenAreasShelteredRed"),
+  cover: tx(cvdKey("greenAreasShelteredRed"), cvdWords()),
   sight: tx("areasTintedMuchSee"),
   bangs: tx("wallsBotsLearnedShoot"),
   corners: tx("cornersBotsPeekAround"),
@@ -31,6 +32,8 @@ const KNOW_HELP = (): Record<KnowMode, string> => ({
 });
 
 export function Layers({ overlays }: { overlays: Overlays }) {
+  // (the legends name the color vision mode's colors: redrawn when it changes)
+  useCvd();
   const layers = useTools((s) => s.layers);
   const setLayer = useTools((s) => s.setLayer);
   const navColour = useTools((s) => s.navColour);
@@ -53,7 +56,7 @@ export function Layers({ overlays }: { overlays: Overlays }) {
       <div className="setting">
         <span className="name">
           {tx("botsNav")}
-          <Info text={tx("mapWalkableAreasBots")} />
+          <Info text={tx(cvdKey("mapWalkableAreasBots"), cvdWords())} />
         </span>
         <Switch on={layers.nav} label={tx("botsNav")} onChange={(v) => setLayer("nav", v)} />
       </div>

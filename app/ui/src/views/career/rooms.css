@@ -1,7 +1,7 @@
 /* The rooms agent's screens (mockup v5): Careers (01, 02), New career (03, 04), the clan fund
    (05), the Locker room (16) and Settings (22). Mockup --dim = --bone-dim, --deep = #262b20. */
 :root { --rooms-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif; }
-.rooms-start, .rooms-new, .rooms-settings { --deep: #262b20; --bad2: #f2b09a; }
+.rooms-start, .rooms-new, .rooms-settings { --deep: #262b20; --bad2: var(--cvd-bad, #f2b09a); }
 .rooms-dim { color: var(--bone-dim); }
 .rooms-small { font-size: 14px; }
 .rooms-ok { color: var(--ok); }
@@ -330,7 +330,7 @@
 .career .rooms-tl li { position: relative; line-height: 1.22; font-size: 15px; color: var(--bone); border: 0; padding: 0; display: block; }
 .career .rooms-tl li::before { content: ""; position: absolute; left: -22px; top: 3px; width: 12px; height: 12px; background: #9aa48c; box-shadow: 0 0 0 3px var(--panel); }
 .career .rooms-tl li.good::before { background: var(--ok); }
-.career .rooms-tl li.bad::before { background: #f2b09a; border-radius: 50%; }
+.career .rooms-tl li.bad::before { background: var(--cvd-bad, #f2b09a); border-radius: 50%; }
 .career .rooms-tl small { display: block; color: var(--bone-dim); font-size: 13px; }
 @media (max-width: 1180px) { .career .career-irc { grid-template-columns: 170px minmax(0, 1fr) 270px; } }
 @media (max-width: 760px) {

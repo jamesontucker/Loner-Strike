@@ -674,6 +674,14 @@ enum Cmd {
     MoveFace { brush: u64, face: usize, distance: f64, #[serde(default = "yes")] lock: bool, drag: Option<String> },
     Clip { brushes: Vec<u64>, points: [P3; 3], keep: KeepSide, texture: Option<String> },
     Hollow { brushes: Vec<u64>, thickness: f64 },
+    /// C10: these model entities' automatic collision box (Collision: Box, or Box players and
+    /// bullets) as real brushes you can edit (a CLIP brush, or a func_wall with NULL faces), and
+    /// their Collision set to Custom. `boxes` is each model's box, read before the command runs.
+    CollisionBrushes {
+        entities: Vec<u64>,
+        #[serde(skip)]
+        boxes: Option<Vec<(u64, [f32; 3], [f32; 3])>>,
+    },
     Carve { cutter: u64, targets: Vec<u64> },
     Merge { brushes: Vec<u64> },
     Snap { brushes: Vec<u64>, grid: f64 },
@@ -1178,6 +1186,43 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             }
             tx.commit(h);
         }
+        Cmd::CollisionBrushes { entities, boxes } => {
+            use crate::editor::collision::{world_box, KEY};
+            if entities.is_empty() {
+                return Err(crate::i18n::Msg::new("tools.editor.pickAModel", "Pick a model first.").en().into());
+            }
+            let mut tx = Tx::new(d, "Turn collision box into brushes");
+            let mut n = 0usize;
+            for (id, lo, hi) in boxes.unwrap_or_default() {
+                let eid = EntityId(id);
+                let Some(mut e) = tx.doc().entities.get(&eid).cloned() else { continue };
+                let bullets = match e.get(KEY).map(str::trim) {
+                    Some("box") => false,
+                    Some("box_bullets") => true,
+                    _ => continue,
+                };
+                let Some((a, b)) = world_box(&e, (lo, hi)) else { continue };
+                e.set(KEY, "custom");
+                tx.set_entity(eid, e);
+                if bullets {
+                    let mut w = Entity::new("func_wall");
+                    w.set("rendermode", "0");
+                    let wid = tx.add_entity(w);
+                    let mut br = ops::make_box(a, b, "NULL");
+                    br.entity = Some(wid);
+                    created.0.push(tx.add_brush(br).0);
+                    created.1.push(wid.0);
+                } else {
+                    created.0.push(tx.add_brush(ops::make_box(a, b, "CLIP")).0);
+                }
+                n += 1;
+            }
+            if n == 0 {
+                return Err(crate::i18n::Msg::new("tools.editor.noCollisionBox", "None of these has an automatic collision box (Collision: Box) with a model Loner-Strike could read.").en().into());
+            }
+            tx.commit(h);
+            note = Some(crate::i18n::Msg::plural("tools.editor.collisionBrushes", "Turned {{count}} collision box into brushes. Its Collision is now Custom: change the brushes as you like.", "Turned {{count}} collision boxes into brushes. Their Collision is now Custom: change the brushes as you like.").count(n).en());
+        }
         Cmd::Carve { cutter, targets } => {
             let ts = bids(&targets);
             need_brushes(d, &[BrushId(cutter)])?;
@@ -1380,7 +1425,19 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
 }
 
 /// A command against the open document, with what the page needs to catch up.
-fn apply(s: &mut Session, cmd: Cmd, dirs: &[PathBuf]) -> Value {
+fn apply(s: &mut Session, mut cmd: Cmd, dirs: &[PathBuf]) -> Value {
+    // (C10) the models' boxes for Turn into brushes, read from their files first
+    if let Cmd::CollisionBrushes { entities, boxes } = &mut cmd {
+        let found = entities
+            .iter()
+            .filter_map(|id| {
+                let model = s.doc.entities.get(&EntityId(*id))?.get("model")?.trim().to_string();
+                let b = read_model(s, dirs, &model).as_deref().and_then(crate::editor::collision::model_box)?;
+                Some((*id, b.0, b.1))
+            })
+            .collect();
+        *boxes = Some(found);
+    }
     // P5 (perf): no copies of the entities, groups and world per command: the change notes
     // say what changed (groups and world are small and compared as before)
     let before = (s.doc.revision, s.doc.groups.len(), s.doc.world.clone());
@@ -1468,16 +1525,19 @@ fn save_project(s: &mut Session, path: &Path, backups: Option<&Path>) -> Result<
 
 /// Writes the document as a .map in the game's code page (Western, or Cyrillic when its text
 /// needs it); the size, and a note when some characters couldn't be kept.
+/// A model file the map uses (a path relative to the game): from the map's folder, then the game's.
+fn read_model(s: &Session, dirs: &[PathBuf], rel: &str) -> Option<Vec<u8>> {
+    let rel = rel.replace('\\', "/");
+    if rel.contains("..") || rel.starts_with('/') {
+        return None;
+    }
+    s.folder.iter().chain(dirs.iter()).map(|d| d.join(&rel)).find(|f| f.is_file()).and_then(|f| std::fs::read(f).ok())
+}
+
 fn export_map(s: &Session, path: &Path, dirs: &[PathBuf]) -> Result<(usize, Option<String>), String> {
     // a model's Collision box as a real brush, so Hammer or J.A.C.K. compile it the same
     // (editor/collision.rs; the model's file from the map's folder, then the game's)
-    let read = |rel: &str| -> Option<Vec<u8>> {
-        let rel = rel.replace('\\', "/");
-        if rel.contains("..") || rel.starts_with('/') {
-            return None;
-        }
-        s.folder.iter().chain(dirs.iter()).map(|d| d.join(&rel)).find(|f| f.is_file()).and_then(|f| std::fs::read(f).ok())
-    };
+    let read = |rel: &str| read_model(s, dirs, rel);
     let (doc, _) = crate::editor::collision::for_export(&s.doc, &read);
     // groups and TrenchBroom layers kept, "omit from export" layers left out (EditorCoverage TB-2, TB-3)
     let text = mapfile::write_map(&doc, &mapfile::WriteOptions::export())?;

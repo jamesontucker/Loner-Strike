@@ -9,14 +9,15 @@ import { notAPick } from "./Cameras";
 import type { MapEntity } from "../toolsApi";
 import { HULL_STAND, type Vec3 } from "./coords";
 import type { ModelMesh } from "./World";
+import { cvdColor, useCvd } from "../../../cvd";
 
 type Look = { colour: string; size: Vec3; group: string };
 
 /** How a point entity is drawn, and the group it's listed under. */
 export function lookOf(e: MapEntity): Look {
   const c = e.classname;
-  if (c === "info_player_start") return { colour: "#8fb4d6", size: HULL_STAND, group: "CT spawns" };
-  if (c === "info_player_deathmatch") return { colour: "#d9a441", size: HULL_STAND, group: "T spawns" };
+  if (c === "info_player_start") return { colour: cvdColor("ct", "#8fb4d6"), size: HULL_STAND, group: "CT spawns" };
+  if (c === "info_player_deathmatch") return { colour: cvdColor("t", "#d9a441"), size: HULL_STAND, group: "T spawns" };
   if (c === "info_vip_start") return { colour: "#e6e6e6", size: HULL_STAND, group: "VIP spawn" };
   if (c === "hostage_entity" || c === "monster_scientist") return { colour: "#9fd18b", size: HULL_STAND, group: "Hostages" };
   if (c.startsWith("light")) return { colour: lightColour(e) ?? "#f2e38b", size: [10, 10, 10], group: "Lights" };
@@ -56,6 +57,7 @@ const unitBox = new THREE.BoxGeometry(1, 1, 1);
 export function Entities({ entities, meshes }: { entities: MapEntity[]; meshes: ModelMesh[] }) {
   const show = useTools((s) => s.layers.entities);
   const invalidate = useThree((s) => s.invalidate);
+  const cvd = useCvd();
   const points = useMemo(() => pointEntities(entities), [entities]);
 
   const mesh = useMemo(() => {
@@ -77,7 +79,8 @@ export function Entities({ entities, meshes }: { entities: MapEntity[]; meshes: 
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
     m.computeBoundingSphere();
     return m;
-  }, [points]);
+    // (cvd: the spawns' colors follow Settings › Accessibility)
+  }, [points, cvd]);
   useEffect(() => () => {
     (mesh.material as THREE.Material).dispose();
     mesh.dispose();

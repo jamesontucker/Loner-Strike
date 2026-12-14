@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER } from "../../api";
 import { tr, useT } from "../../i18n";
+import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Sheet } from "../../ui";
 import OverlayTab from "./OverlayTab";
 import { Crest } from "./art";
@@ -260,6 +261,8 @@ function useRounds(n: Night, view: View) {
 
 function MatchLive({ n, view, setView, openTab }: P) {
   const [looks, setLooks] = useState(false);
+  // color vision (Settings › Accessibility): its won/lost colors, and lost rounds hatched
+  const cvd = useCvd();
   const { t } = useT("career");
   const c = view.career;
   const a = useNightActions(c, n, setView);
@@ -369,8 +372,18 @@ function MatchLive({ n, view, setView, openTab }: P) {
               {lead.length > 1 && <polyline points={pts} fill="none" stroke="#d9cf8d" strokeWidth="3" />}
               {rounds.length > 0 && <rect x={Math.max(0, lastPt[0] - 5)} y={lastPt[1] - 5} width="10" height="10" fill="#fff6c4" />}
               {Array.from({ length: total }, (_, i) => (
-                <rect key={i} x={i * cw + 3} y="106" width={Math.max(1, cw - 6)} height="12" fill={i < rounds.length ? (rounds[i] === 0 ? "#c3d49b" : rounds[i] === 1 ? "#e0785a" : "#6a745d") : "#3b4435"} />
+                <rect key={i} x={i * cw + 3} y="106" width={Math.max(1, cw - 6)} height="12" fill={i < rounds.length ? (rounds[i] === 0 ? cvdColor("win", "#c3d49b", cvd) : rounds[i] === 1 ? cvdColor("loss", "#e0785a", cvd) : "#6a745d") : "#3b4435"} />
               ))}
+              {cvd !== "normal" && (
+                <>
+                  <defs>
+                    <pattern id="mn-lost" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="2.5" height="6" fill="rgba(0,0,0,.4)" />
+                    </pattern>
+                  </defs>
+                  {rounds.map((r, i) => r === 1 && <rect key={`h${i}`} x={i * cw + 3} y="106" width={Math.max(1, cw - 6)} height="12" fill="url(#mn-lost)" />)}
+                </>
+              )}
             </svg>
           </div>
           <div className="wk-say" aria-live="off">

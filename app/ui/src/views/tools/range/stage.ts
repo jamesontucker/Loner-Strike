@@ -11,6 +11,9 @@ import { FxLayer } from "./fx";
 import { Figure, type Kit } from "./kits";
 import { measure, meters, type Say } from "./measure";
 import { isOn, LAYERS, MEASURES, type Layer } from "./layers";
+import { cvdColor, cvdOn, type CvdKey } from "../../../cvd";
+/** a color for the 3D range in the color vision mode (Settings › Accessibility), as a number */
+const cvdHex = (k: CvdKey, normal: number) => parseInt(cvdColor(k, `#${normal.toString(16).padStart(6, "0")}`).slice(1), 16);
 import { add, AIR, DUCK_MID, len, MID, shotOf, sub, type Act, type Actor, type Event, type Proj, type RangeSim, type V3 } from "./sim";
 
 export type View = "fp" | "side";
@@ -904,7 +907,7 @@ export class RangeStage {
     const au = s.aura && s.aura.until > t && this.on("circles") ? s.aura : null;
     if (au && !this.auraGuide) {
       const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => new THREE.Vector3(Math.cos((i / 32) * Math.PI), Math.sin((i / 32) * Math.PI), 0)));
-      this.auraGuide = new THREE.Line(g, new THREE.LineDashedMaterial({ color: raw(au.hps >= 0 ? 0x7be08a : 0xff8060), dashSize: 0.06, gapSize: 0.04 }));
+      this.auraGuide = new THREE.Line(g, new THREE.LineDashedMaterial({ color: raw(au.hps >= 0 ? cvdHex("heal", 0x7be08a) : cvdHex("hurt", 0xff8060)), dashSize: au.hps >= 0 || !cvdOn() ? 0.06 : 0.025, gapSize: au.hps >= 0 || !cvdOn() ? 0.04 : 0.025 }));
       this.auraGuide.computeLineDistances();
       this.root.add(this.auraGuide);
     }

@@ -235,6 +235,12 @@
     "usesAllCores_one": "Uses its {{count}} core, at low priority.",
     "usesAllCores_other": "Uses all {{count}} cores, at low priority.",
     "soFar": "{{time}} so far",
+    "stageWhat": {
+      "csg": "Turning your brushes into solid shapes.",
+      "bsp": "Building the map's structure and checking it's sealed.",
+      "vis": "Working out what can be seen from where, so the game only draws what you can see. Usually the slowest step: seconds on a small map, several minutes on a big or open one.",
+      "rad": "Lighting the map: light and shadow from every light."
+    },
     "bigMapsLikeThisOne_one": "Big maps like this one ({{brushes}} brush) can take 20 minutes or more.",
     "bigMapsLikeThisOne_other": "Big maps like this one ({{brushes}} brushes) can take 20 minutes or more.",
     "cameFromCommunity": "{{map}} came from Community.",
@@ -244,6 +250,7 @@
     "botsAlreadyKnowThisVersion": "Bots already know this version of the map.",
     "waitingForYourAnswer": "Waiting for your answer…",
     "youChangedTheMapsLayout": "You changed the map's layout since bots last learned it, so they may get lost. Teach them again first? On big maps it can take 20 minutes or more.",
+    "botsKnowAnotherVersion": "The bots' knowledge of this map came from somewhere else (or the map file was replaced), so it may not match what you built. Teach them again first? On big maps it can take 20 minutes or more.",
     "skippedTeachBotsIsOff": "Skipped (Teach bots is off): bots will wander until they learn the map.",
     "teachingBotsTheMap": "Teaching bots the map…",
     "startingTheGame": "Starting the game…",
@@ -726,6 +733,8 @@
     "slideBy": "Slide {{du}}, {{dv}}"
   },
   "entityForm": {
+    "collisionBrushes": "Turn the box into brushes",
+    "collisionBrushesNote": "Makes the automatic collision box real brushes you can reshape (a clip brush, or a wall that also stops bullets) and sets Collision to Custom. Undo puts it back.",
     "facing": "Facing",
     "removeThisKey": "Remove this key",
     "brightness": "Brightness",

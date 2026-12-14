@@ -133,6 +133,28 @@ stock bool:g_lsfxModelsFull, bool:g_lsfxSoundsFull;
 /* whose files are being loaded, for the log: "weapon Plasma Rifle (plasma_rifle)" */
 stock g_lsfxFor[96] = "an effect";
 
+/* a file left out, for the app as well as the log: one line in data/gamemodes/content_left_out.txt
+   (map, time, whose, kind, file, why, the map's own models), which gm_content puts in
+   content_status.json once everything is loaded (Settings and the studios show it in plain words) */
+stock lsfx_left_out(const kind[], const p[], const why[])
+{
+	new path[128], map[32];
+	get_datadir(path, charsmax(path));
+	add(path, charsmax(path), "/gamemodes/content_left_out.txt");
+	/* (a few dozen lines a map at most; a server without gm_content stops adding at 32 KB) */
+	if (file_size(path, FSOPT_BYTES_COUNT) > 32768)
+		return;
+	new f = fopen(path, "at");
+	if (!f)
+		return;
+	get_mapname(map, charsmax(map));
+	new who[96];
+	copy(who, charsmax(who), g_lsfxFor);
+	replace_all(who, charsmax(who), "^t", " ");
+	fprintf(f, "%s^t%d^t%s^t%s^t%s^t%s^t%d^n", map, get_systime(), who, kind, p, why, lsfx_map_models());
+	fclose(f);
+}
+
 /* does this model (.mdl) or sprite (.spr) read as one? (the engine ends the server on one that doesn't) */
 stock bool:lsfx_file_good(const p[])
 {
@@ -189,11 +211,13 @@ stock lsfx_model(const p[])
 	if (!lsfx_file_good(p))
 	{
 		log_amx("[left out] %s: %s is broken (not a whole model or sprite file, or a model without its T or 01 file beside it), so the stock one is used. Import it again.", g_lsfxFor, p);
+		lsfx_left_out("model", p, "broken");
 		return 0;
 	}
 	if (g_lsfxModelsFull || lsfx_map_models() >= 510 - LSFX_MODEL_ROOM)
 	{
 		log_amx("[left out] %s: %s isn't loaded on this map, so the stock one is used. The game takes 512 models; this map has %d of its own, and too few are left.", g_lsfxFor, p, lsfx_map_models());
+		lsfx_left_out("model", p, "full");
 		return 0;
 	}
 	new i = precache_model(p);
@@ -209,6 +233,7 @@ stock lsfx_sound(const p[])
 	if (g_lsfxSoundsFull)
 	{
 		log_amx("[left out] %s: sound %s isn't loaded on this map: the game takes 512 sounds, and too few are left.", g_lsfxFor, p);
+		lsfx_left_out("sound", p, "full");
 		return 0;
 	}
 	if (precache_sound(p) >= 511 - LSFX_SOUND_ROOM)
