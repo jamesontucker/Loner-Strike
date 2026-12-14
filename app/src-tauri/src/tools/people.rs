@@ -176,15 +176,28 @@ pub struct Fixed {
 /// friends (32) and a Career night's players share them.
 pub const MAX_PEOPLE: usize = 440;
 
+/// What an unknown word on a named bot's line holds none of (besides spaces and control
+/// characters): it may be "key=value", but never a quote, a ";" or a bar (F7-03)
+const OTHER_WORD: &str = "\";|";
+
+/// A word we don't know, as it goes on the line: one word, nothing that splits a field or a line
+fn other_word(w: &str) -> String {
+    crate::datafile::field(w, OTHER_WORD).split_whitespace().collect()
+}
+
 fn fixed_line(f: &Fixed) -> String {
-    let mut words: Vec<String> = f.traits.iter().map(|p| format!("{}={}", p.key, p.value)).collect();
+    use crate::datafile::word;
+    // (every part one field on one line, whatever the request or the file had: F7-03; check()
+    // refuses what this would change, so a saved file is what the person sees)
+    let mut words: Vec<String> = f.traits.iter().map(|p| format!("{}={}", word(&p.key), word(&p.value))).collect();
     for (k, v) in [("aim", f.aim), ("reflexes", f.reflexes), ("aggression", f.aggression), ("teamwork", f.teamwork)] {
         if let Some(v) = v {
             words.push(format!("{k}={}", v.min(100)));
         }
     }
-    words.extend(f.other.iter().cloned());
-    format!("{}|{}|{}", f.name, if f.arch.trim().is_empty() { "-" } else { f.arch.trim() }, words.join(" "))
+    words.extend(f.other.iter().map(|w| other_word(w)).filter(|w| !w.is_empty()));
+    let arch = word(&f.arch);
+    format!("{}|{}|{}", crate::datafile::field(&f.name, "\""), if arch.is_empty() { "-" } else { &arch }, words.join(" "))
 }
 
 /// gm_people's read_fixed: with more than two bars the name is everything before the last two
@@ -514,8 +527,14 @@ pub fn check(p: &People) -> Vec<Problem> {
         if let Some(j) = seen.insert(bare_name(&f.name).to_ascii_lowercase(), i) {
             out.push(problem(&at, format!("{label}: named twice (also line {}); the game goes by the later one.", j + 1), false));
         }
-        if f.arch != "-" && !f.arch.is_empty() && !p.archetypes.iter().any(|a| a.name.eq_ignore_ascii_case(&f.arch)) {
+        // (a kind or a word that would split the line, or add one: F7-03)
+        if f.arch != "-" && !f.arch.is_empty() && (crate::datafile::word(&f.arch) != f.arch) {
+            out.push(problem(&at, format!("{label}: a kind of person's name is one word, with no spaces, bars, quotes, = or ;."), true));
+        } else if f.arch != "-" && !f.arch.is_empty() && !p.archetypes.iter().any(|a| a.name.eq_ignore_ascii_case(&f.arch)) {
             out.push(problem(&at, format!("{label}: there's no kind of person called {}, so the game rolls one from the name.", f.arch), false));
+        }
+        if let Some(w) = f.other.iter().find(|w| w.is_empty() || other_word(w) != **w) {
+            out.push(problem(&at, format!("{label}: {w:?} can't go on the line (each word is one word, with no bars, quotes or ;)."), true));
         }
         for t in &f.traits {
             if let Some(e) = pair_problem(t) {
@@ -1712,6 +1731,45 @@ mod tests {
         assert!(check(&q).iter().any(|x| x.error && x.at == "fixed:0"));
         q.fixed = (0..=MAX_PEOPLE).map(|i| Fixed { name: format!("n{i}"), arch: "-".into(), ..Default::default() }).collect();
         assert!(check(&q).iter().any(|x| x.error && x.text.contains("at most")));
+    }
+
+    /// F7-03: a named bot's kind and unknown words with a line break, a bar, a space or a quote are
+    /// refused on save, and even unchecked (export) they never add a line or a field
+    #[test]
+    fn hostile_named_bots_never_split_a_line() {
+        let doc = parse(&real("people.ini"));
+        let mut p = doc.people.clone();
+        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "just_plays".into(), other: vec!["mood=sunny".into()], ..Default::default() });
+        assert!(check(&p).iter().all(|x| !x.error), "{:?}", check(&p));
+        for (arch, other) in [
+            ("just_plays\n[archetypes]\nevil|1|f|-", "ok"),
+            ("just plays", "ok"),
+            ("just|plays", "ok"),
+            ("just\"plays", "ok"),
+            ("just=plays", "ok"),
+            ("just;plays", "ok"),
+            ("just_plays", "a\r\n[people]\r\nEvil|-|aim=100"),
+            ("just_plays", "two words"),
+            ("just_plays", "bar|word"),
+            ("just_plays", "quo\"te"),
+            ("just_plays", "semi;colon"),
+            ("just_plays", "esc\u{1b}"),
+            ("just_plays", ""),
+        ] {
+            let mut q = p.clone();
+            q.fixed[0].arch = arch.into();
+            q.fixed[0].other = vec![other.into()];
+            assert!(check(&q).iter().any(|x| x.error && x.at == "fixed:0"), "{arch:?} {other:?}");
+            // (what's written anyway, as an export would: still one line, three fields)
+            q.fixed[0].name = "Cl\riffe\"".into();
+            let line = fixed_line(&q.fixed[0]);
+            assert!(!line.contains(['\r', '\n', '"', ';']) && !line.chars().any(char::is_control), "{line:?}");
+            assert_eq!(line.matches('|').count(), 2, "{line:?}");
+            let out = doc.write(&q);
+            assert_eq!(out.lines().filter(|l| l.trim() == "[people]").count(), 1, "{out}");
+            assert_eq!(out.lines().filter(|l| l.trim() == "[archetypes]").count(), doc.write(&doc.people).lines().filter(|l| l.trim() == "[archetypes]").count(), "{out}");
+            assert!(!out.lines().any(|l| l.starts_with("Evil|")), "{out}");
+        }
     }
 
     const BP: &str = "Default\n\tSkill = 50\n\tAggression = 50\n\tReactionTime = 0.3\n\tTeamwork = 75\nEnd\nTemplate Elite\n\tSkill = 100\n\tAggression = 100\n\tReactionTime = 0.2\nEnd\nTemplate Sniper\n\tWeaponPreference = awp\nEnd\nElite+Sniper Cliffe\nEnd\nElite Minh\nEnd\nElite Dave2004\nEnd\nElite Pal\nEnd\n";

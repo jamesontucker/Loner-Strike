@@ -2,7 +2,7 @@
 // (a folder of CSV files, one table each, with "About these files.txt") or one JSON file, saved where
 // the person picks. On the League tab (with the results) and the Team tab (with the players).
 
-import { postJson, useActions } from "../../api";
+import { ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { BusyButton, Info, useToast } from "../../ui";
 import { failed, type Career, type Fail } from "./types";
@@ -41,6 +41,8 @@ export function StatsExport({ c, compact }: { c: Career; compact?: boolean }) {
       toast(r.folder ? t("stats.savedFolder", { folder: r.folder }) : t("stats.savedFile", { file: r.file ?? "" }));
     }, t("stats.saving"));
   const n = tally(c);
+  // (the files are saved where the person at the computer picks: not from the phone, F7-02)
+  if (!ON_THIS_COMPUTER) return null;
   return (
     <section className={`panel career-stats-export${compact ? " compact" : ""}`} aria-label={t("stats.title")}>
       <div className="cse-text">
