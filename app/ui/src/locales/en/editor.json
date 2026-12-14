@@ -238,7 +238,7 @@
     "stageWhat": {
       "csg": "Turning your brushes into solid shapes.",
       "bsp": "Building the map's structure and checking it's sealed.",
-      "vis": "Working out what can be seen from where, so the game only draws what you can see. Usually the slowest step: seconds on a small map, several minutes on a big or open one.",
+      "vis": "Working out what can be seen from where, so the game only draws what you can see. Seconds on a small map, several minutes on a big or open one.",
       "rad": "Lighting the map: light and shadow from every light."
     },
     "bigMapsLikeThisOne_one": "Big maps like this one ({{brushes}} brush) can take 20 minutes or more.",
