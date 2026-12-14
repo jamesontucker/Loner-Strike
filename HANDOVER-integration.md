@@ -669,6 +669,25 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   English only for now: botmemory.json, rules.json playBases, BBS_PLAY. Needs a person: NEEDS-A-PERSON.md "What bots remember,
   saved bases on servers, rcon (memfix-120)".
 
+## Queued for c12 (post-c11 items, nothing merged)
+- **memfix-120 fe466a5ee** (on 321554ca1, the tip c11 takes; worktree ~/loner-strike-memfix; PC tree S:\ls-agents\memfix):
+  **Bot memory moves to Play > Bots > Memory** (the user's call: hundreds of bots in Play, nobody looks in Library). A tab beside
+  AI & voice on your own game's Bots page: the switch first (+ one line that servers set theirs in each server), then a compact
+  list, one row per bot, newest first (name, nickname for you, feeling, memories / bad, last played), search, filters (likes you /
+  doesn't like you / has bad memories), 20 at a time + Show more; a row opens inline (numbers, memories by kind with Forget,
+  Forget me); Clear all. The Library row and the "memory" section are gone: Jump to "Bot memory" (page key bots:memory, a PageDef
+  with `tab: true`, not a sidebar row; openPage sends nav.go("bots", "memory") and Bots.tsx takes the focus), the Go menu's
+  section:memory (now in the Play group), Settings > Privacy, Bots > AI & voice, Career settings and Bot people open the tab.
+  A hosted server's own switch and Clear moved to its AI & voice tab (views/botmemory/ServerMemory.tsx, Servers.tsx). Bot people:
+  a regular's name or a bot friend who remembers you shows "Remembers you: N memories", opened in place (Detail.tsx, shared).
+  **Gates:** cargo botmemory 5, mcp:: 73, mcp_route_coverage (PC slot); tsc 0; Playwright botmemory (80 sample bots) + botfriends +
+  bots-tabs + nav-hubs + career-lockermem **100/100** on the PC; US English, i18n-check, i18n-rust --check, i18n-game-to-app --check.
+  Routes unchanged (descriptions only). **Merge notes:** store.ts SECTIONS loses "memory" (an app left on it opens Play);
+  hubs.ts (Play hub's bots:memory entry, MEMORY_PAGE, openPage branch), HubNav.tsx (`p.tab` skipped like inYourGame), App.tsx menu
+  handler, main.rs Go menu, Bots.tsx tabs, Servers.tsx AI tab, People.tsx names rows, nav.json (section.memory/desc.memory gone;
+  page.botMemory, desc.botMemory, jump.bots_memory new). **Translation:** new strings English only (botmemory.json, the nav.json
+  keys above). Screenshots (4 sizes): Mac scratchpad memfix/shots2 (list, open, empty, server, people-names, server-bases).
+
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
