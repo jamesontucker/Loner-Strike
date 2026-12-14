@@ -1334,6 +1334,87 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   car hill 20% of its infections), Army Escape's pile at (-680 -870) and first-hold door window, moon's spawn hall. Results:
   S:\ls-agents\zegrad\res\<label> (B0/B1 = c11, F6 = final); 17 server copies there (S:, ~37 GB) can be deleted.
 
+- **Last Stand bots: lstand2 (Last Stand agent, 2026-12-13/14): the c11 regression found and fixed (job 1), ls_lab's air
+  spawners and z-fighting fixed, and C20 (ZP-style defenders, smarter creatures) on top (job 2).** Brain **ls-lstand2
+  b10072ec** (off ls-120cut11 ac9887df; ~/regamedll-lstand2), app **lstand2-120 f67ee7062** (off cut11-120 6c80f43cd;
+  ~/loner-strike-lstand2). Merge both whole: they *replace* lstand-120 / ls-lstand (lstand-120's commits and ls-lstand's two
+  come back inside them).
+  - **Commits, app:** 17261ea14 lstand-120 back (revert of 2ed555b93) - 8fd82fe1a ls_lab glass z-fight + recompile -
+    9b84d5076 bot spending back to c11's (job 1 root cause) - 0ccad4b18 walkers never from ls_lab's air=1 spawners -
+    d36ca098e C20 lanes (gm_laststand `ls_mode lane`) + MCP - ccc0b23ef / f67ee7062 creature-style mix by difficulty -
+    3162771de lst_style_mix (host/test override, not in the menu). **Brain:** d19a0dd6 merge ls-lstand (bb3245e5) -
+    6b22a195 body-in-the-way restarts the stuck clock (LS only) - cc4f254f C20 defenders - 7c459d2d HE clear of own feet -
+    5728381e C20 creature styles - 7eceed7c close threat before lane/cover extras - b10072ec pistol->main gun sooner, mix 12/6/4.
+  - **Builds.** Job 1 brain (6b22a195): Linux bench ~/lstand2/cs-lst2a.so **a6573bb533fb**, Windows
+    S:\ls-agents\lstand2\brains\ls-lstand2.dll **F52EE31F90DB**. Final (b10072ec): Linux ~/lstand2/cs-lst2d.so
+    **d3525dfe97f8**, Windows S:\ls-agents\lstand2\brains\c20d.dll **8666DB702274** (MSBuild in S:\ls-agents\lstand2\rg,
+    b.cmd; Linux make in ~/lstand2/rgd-c20, bld2.sh). Build the cut's own from the merged branch as usual.
+  - **Job 1 - what cost waves.** Bisect (ls_outpost / ls_lab 8 bots, bench + native Windows hlds, arms side by side):
+    the c11 gate's first numbers were mostly run-to-run spread (ls_lab 8 is 1-10 in every build). Over 16 ls_outpost
+    8-bot runs each: **c11 9.2 waves, c11+lstand 8.3**; lstand brain only (c11 plugins) 9.3 (4 runs), lstand plugins only 10
+    (1), **lstand with the spending put back 9.0 (11 runs)**. Mechanism: lstand-120's one-perk-then-Mk-II rule and money held
+    back from armour/ammo/repair kits (d69fc229a, caf855846, a52c4ffe7) - ammo bought 0-2 times a stand instead of 13-20,
+    perks 15 -> 8 a run, the bench still 0-1. Fixed in 9b84d5076 (spending as c11; the Mk II after two perks from wave 6).
+    Kept from lstand: barricade blocks (-1 = shut), fall-back hysteresis (8-25 fall-backs -> 4-9), raised holds stay up,
+    repairs from the base side, the second-down fixes, LS mode bit 256 with stuck cuts + ladder queue.
+    **ls_lab 8 bots weak on c11 itself:** root cause found - gm_components shared every wave over all 8 spawners incl.
+    ls_lab's two **air=1 skylight spawners** (meant for fliers, flyers-120 unmerged): a quarter of each wave dropped into
+    the atrium at the wave's start (6 zombies in the base 4 s in) -> overrun on wave 2-4 with the defenders at the gates.
+    0ccad4b18: air=1 spawners get no walkers while ground ones exist. **Merge note for flyers-120:** keep that rule for
+    walkers; fliers should still use the air spawners.
+  - **ls_lab z-fighting:** the test chamber's glass panes ended flush with the breach's mullions (-976 / -880 852 88).
+    Panes now end 4 inside them (build_map.py); compiled on testbench_ubuntu (SDHLT 1.3.1 Linux, Final flags vis -full,
+    rad -extra, -low; no leak/warnings, clipnodes 18.1 %), navgen 379 areas, mapcheck all pass, analyzed in-game (379),
+    .lsv rebuilt; deep_tests KNOWN entry removed. **our_maps_pass passes** (cargo on the PC, below).
+  - **Job 2 (C20).** Defenders (bot_ls_lst_defend 7): back off a pushing creature while firing (clear-step checks, stays
+    in its post), lanes (eyes on its gate idle, glances back mid-fight; 190 glances a stand), staggered + covered reloads
+    (reloads in a gap / covered 800+, picks covering a mate's reload ~470 a stand), pistol when dry with one close and back
+    to the main gun; HE throws now land clear of the thrower (own-HE downs 4-16 -> 0.3-4 a run). Creatures
+    (ls_creature_styles 1): pushers (straight in, bunch up, rush), lurkers (out-of-sight spot 480-720 off, spring on a
+    reload / look-away / patience 6-15 s), flankers (wide). Scales with skill/personality (tunnel vision, late/clumsy
+    backing for newer bots; tiers lurk more). **Mix by difficulty** (gm_laststand at each stand): Easy 6/4/0, **Normal
+    12/6/4**, Hard 20/12/10, Nightmare 28/16/20 % pushers/lurkers/flankers. Tuning: 25/15/20 collapsed ls_lab 8 early;
+    18/10/6 gave 15-20 % more downs a wave; 12/6/4 is ~even with job 1 (below). Honest notes: the pistol share during
+    waves stayed ~23 % (c11 25-30 %) despite the return rule; creature spread (share through the busiest gate) unchanged
+    at ~30 % (ls_lab) / 55-60 % (ls_outpost) - the wave hunters already spread (c11's spread key).
+  - **Gate** (Normal; c11 = cs-c11b + c11 plugins; job 1 = 0ccad4b18 + 6b22a195; job 2 = f67ee7062 + b10072ec; all on the
+    fixed ls_lab; runs on testbench_ubuntu (-nomaster sv_lan 1, 127.0.0.1) and native Windows hlds on the PC (hidden, below
+    normal); waves held per run):
+    | map, bots | c11 | job 1 | job 2 final (12/6/4) | job 2 at 18/10/6 |
+    |---|---|---|---|---|
+    | ls_outpost 8 | 10, 9, 10 (9.7) | 10, 8, 8 (8.7) | 10, 8, 10 (9.3) | 9, 8, 10 (9.0) |
+    | ls_lab 8 | 3, 7, 3, 4, 7, 9 (5.5) | 2, 7, 7, 8, 7, 1 (5.3) | 1, 4, 7 (4.0) | 3, 7, 8 (6.0) |
+    | ls_outpost 12 | 8, 10, 8 (8.7) | 8, 9, 10 (9.0) | 10, 8, 10 (9.3) | 10, 8, 8 (8.7) |
+    | ls_lab 12 | 7, 7, 9, 6, 8, 7 (7.3) | 8, 7, 8, 3, 6, 8 (6.7) | 6, 8, 10 (8.0) | 7, 1, 8 (5.3) |
+    | ls_outpost 24 | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 |
+    | ls_lab 24 | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 |
+    | mean of the six | 8.53 | 8.28 | 8.44 | 8.17 |
+
+    | arm | hold-spot time (ls_lab) | upper shots ls_lab / outpost | fall-backs a stand | downs a wave at 8 / 12 / 24 | own-HE downs a run | frame p50/p95/p99, worst run |
+    |---|---|---|---|---|---|---|
+    | c11 | 4.4 % | 10.2 % / 0.7 % | 15.9 | 3.2 / 5.3 / 9.2 | 4.7 | 11/13/21 ms |
+    | job 1 | 9.7 % | 21.5 % / 0.9 % | 7.0 | 3.7 / 6.0 / 10.4 | 5.3 | 11/13/20 ms |
+    | job 2 final | 10.9 % | 19.5 % / 1.6 % | 6.3 | 3.9 / 6.2 / 10.1 | 3.2 | 11/18/40 ms (o24 on the bench at load 6.3, other agents' compiles; its two PC runs 10/11/12) |
+    (bench run _1 of each cell, PC runs _2/_3, extra ls_lab 8/12 c11 and job-1 runs _4-_6; outputs ~/lstand2/out/g{0,1,2,3}_*)
+    Typical frame p99 12-15 ms on both machines, AMXX errors 0 in every run. Downs by cause: zombies first everywhere.
+    Stuck-link cuts (LS bit 256, from ls-lstand) 5-80 a stand, no wave cost seen. **Verdict:** job 1 holds c11's waves
+    within the spread (mean of the six cells 8.28 vs 8.53; ls_lab 8/12 cells have a standard error of ~0.8 waves; ls_outpost
+    8 pooled over all runs: c11 9.3 (19), c11+lstand 8.3 (16), job-1 spending 8.9 (14)). Job 2 final holds job 1's waves
+    (8.44 vs 8.28; its ls_lab 8 cell 1, 4, 7 is low on 3 runs - early overruns happen in every arm there: c11 3, 3; job 1
+    2, 1). At 18/10/6 it was 8.17 with 15-20 % more downs a wave, hence 12/6/4 on Normal. Not a harder Normal; Hard and
+    Nightmare get the stronger mixes (not gated - a person should judge if they are fair).
+  - **Tests:** cargo (PC, own checkout S:\ls-agents\lstand2\app, build slot, -j 2): our_maps_pass, last_stand_switches_of_c20
+    (new), brain_switches_of_1_2_0, tactics_read_names_every_built_in_mode_book pass; mcp_route_coverage and the three MCP
+    question/area tests pass. All 35 of our plugins (and the measure plugin) compile in every bench and PC apply. No new user-facing strings (i18n untouched).
+  - **Merge notes:** take lstand2-120 instead of lstand-120 (same MapBuilder.md sections + mine); new key style= on
+    ls_creature, new brain cvars bot_ls_lst_defend / ls_creature_styles / ls_creature_style_mix / ls_creature_style_log
+    (in BRAIN_CVARS), new plugin cvar lst_style_mix (empty; not in laststand.cfg on purpose), new `ls_mode lane` and
+    `ls_mode lststats`. The ls_lab .bsp/.nav/.lsv change (the glass). Rerun MCP coverage.
+  - **Bench/PC:** outputs ~/lstand2/out (bench; parse.py, tab2.py, summ.py, gunstat.py, wstat.py there), PC
+    S:\ls-agents\lstand2\out (pulled to the bench). PC harness S:\ls-agents\lstand2\{apply,run,batch}.ps1, server copies
+    w1-w10 (from integration's quitsrv), scheduled tasks ls-lstand2* removed. In-game checks for a person: NEEDS-A-PERSON.md
+    "Last Stand bots, lstand2".
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
