@@ -132,7 +132,7 @@ test("playtest on a map bots don't know: teaching shows its time, Skip teaching 
   await expect(live.getByRole("button", { name: "Skip teaching, play now" })).toBeVisible();
   await expect(box).toContainText("Skip starts the game now. Bots will wander until they learn the map.");
   // the time ticks
-  await expect(teach.locator(".compile-step-time")).toHaveText(/^[1-9]\d* sec$/, { timeout: 4000 });
+  await expect(teach.locator(".compile-step-time")).toHaveText(/^[1-9]\d*\ssec$/, { timeout: 4000 });
   await shot(page, "03-teaching", ".compile-steps-box");
   await live.getByRole("button", { name: "Skip teaching, play now" }).click();
   await expect.poll(() => calls.some((c) => c.name === "learn-stop")).toBe(true);
