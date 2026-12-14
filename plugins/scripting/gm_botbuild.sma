@@ -139,6 +139,10 @@
 #define SPOT_TRIES 4
 #define POCKET_GOOD 12.0
 #define PLOT_SIZE  192.0                               // a plot's sides when the spot doesn't say
+// (a plot's walls along x run this much past each corner where they meet one of its walls along y. Each wall
+// stands outside its own line, so the square where two meet outside the corner was neither's: zombies crouched
+// in through it - aztec's plots, 0.65 builders a round knifed there before any breach, then the breaches)
+#define PLOT_CORNER 40.0                               // (what blocks are left beside it there are under a player wide)
 #define PLOT_TOP   g_WallTop                           // (its walls: higher than anyone jumps)
 #define WALL_TOP   g_WallTop                           // (a wall: higher than anyone gets over, a crouched jump is 63; more is
                                                        // blocks that a small-block map doesn't have time for)
@@ -279,6 +283,7 @@ new g_Sealer[MAX_ACT]                                  // the builder who stays 
 new g_InnerOf[MAX_ACT][MAX_OPEN]                       // an opening's inner layer (-1 none)
 new bool:g_Sealed[MAX_ACT][MAX_OPEN]                   // the last check found no way through (the door aside)
 new Float:g_BreachAt[MAX_ACT][3], Float:g_BreachUntil[MAX_ACT], Float:g_FrostAt[MAX_ACT]
+new bool:g_Breached[MAX_ACT]                          // (the debug log: a zombie got in this round)
 new Float:g_BuildEnd, Float:g_BuildAt
 new g_Left, Float:g_LeftAt                             // (the log) builders alive, last counted
 new g_NearN, g_NearOf, Float:g_NearAt                  // (the log) build and prep: looks at a human bot, how many by the barrier
@@ -377,6 +382,7 @@ public plugin_init()
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
 	g_pCrawl = register_cvar("gm_botbuild_crawl", "1")
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
+	register_event("DeathMsg", "ev_death", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("gm_botbuild_info", "cmd_info")
@@ -1626,9 +1632,10 @@ bool:edge_plot(a, const Float:lo[2], const Float:hi[2], mask)
 		g_OAxis[o] = ax == 0 ? 1 : 0
 		g_OLine[o] = (d & 1) ? hi[ax] : lo[ax]
 		g_OIn[o] = (d & 1) ? -1 : 1
-		// (into the map's wall at a side's end that meets it: the map's wall isn't quite where the box ends)
-		g_OA0[o] = lo[al] - ((mask & (1 << (al * 2))) ? 40.0 : 0.0)
-		g_OA1[o] = hi[al] + ((mask & (1 << (al * 2 + 1))) ? 40.0 : 0.0)
+		// (into the map's wall at a side's end that meets it: the map's wall isn't quite where the box ends; a wall
+		// along x on past the corner where it meets another of its own: plot_corner)
+		g_OA0[o] = lo[al] - ((mask & (1 << (al * 2))) ? 40.0 : g_OAxis[o] == 0 ? PLOT_CORNER : 0.0)
+		g_OA1[o] = hi[al] + ((mask & (1 << (al * 2 + 1))) ? 40.0 : g_OAxis[o] == 0 ? PLOT_CORNER : 0.0)
 		g_OZ[o] = g_Z[a]
 		g_OWall[o] = true
 		p[ax] = g_OLine[o]
@@ -1881,8 +1888,8 @@ corner_plots(a)
 		g_OAxis[1] = 0
 		g_OLine[1] = sy > 0 ? lo[1] : hi[1]
 		g_OIn[1] = sy > 0 ? 1 : -1
-		g_OA0[1] = lo[0]
-		g_OA1[1] = hi[0]
+		g_OA0[1] = lo[0] - (sx > 0 ? PLOT_CORNER : 0.0)
+		g_OA1[1] = hi[0] + (sx > 0 ? 0.0 : PLOT_CORNER)
 		for (new o = 0; o < 2; o++)
 		{
 			g_OZ[o] = g_Z[a]
@@ -2528,8 +2535,8 @@ bool:try_plot(i, why[], len)
 		g_OAxis[o] = ax == 0 ? 1 : 0
 		g_OIn[o] = (o & 1) ? -1 : 1
 		g_OLine[o] = (o & 1) ? hi[ax] : lo[ax]
-		g_OA0[o] = lo[1 - ax]
-		g_OA1[o] = hi[1 - ax]
+		g_OA0[o] = lo[1 - ax] - (g_OAxis[o] == 0 ? PLOT_CORNER : 0.0)
+		g_OA1[o] = hi[1 - ax] + (g_OAxis[o] == 0 ? PLOT_CORNER : 0.0)
 		g_OZ[o] = floor
 		g_OWall[o] = true
 		p[ax] = g_OLine[o]
@@ -2750,6 +2757,7 @@ public ev_newround()
 	remove_task(TASK_WATCH)
 	g_ActN = 0
 	arrayset(g_Act, -1, MAX_ACT)
+	arrayset(g_Breached, false, MAX_ACT)
 	g_Building = false
 	botnav_wall(-1, 0)
 	sb_newround()
@@ -6580,6 +6588,63 @@ class_level(id, cls)
 // frozen there by a holder who has one
 new Float:g_Trail[33][10][3], g_TrailAt[33]
 
+// (the debug log: a builder killed in or by its base before any zombie got in - where each stood, what's
+// between them, and which wall cell the line crosses)
+public ev_death()
+{
+	new attacker = read_data(1), victim = read_data(2)
+	// (Base Builder's death message comes as the builder dies, before it turns: by its killer's team)
+	if (!get_pcvar_num(g_pDebug) || !g_ActN || !bb_game() || attacker < 1 || attacker > MaxClients || victim < 1 || victim > MaxClients
+		|| attacker == victim || get_user_team(attacker) != USER_ZOMBIE || !is_user_connected(victim))
+		return
+	new Float:v[3], Float:a[3], Float:eye[3], Float:f, sl = -1
+	pev(victim, pev_origin, v)
+	pev(attacker, pev_origin, a)
+	for (new q = 0; q < g_ActN && sl < 0; q++)
+		if (get_distance_f(v, g_Center[g_Act[q]]) < 200.0 || base_has(g_Act[q], v))
+			sl = q
+	if (sl < 0 || g_Breached[sl])
+		return
+	new k = g_Act[sl], was = g_S
+	g_S = sl
+	vec_copy(a, eye)
+	eye[2] += (pev(attacker, pev_flags) & FL_DUCKING) ? 12.0 : 17.0
+	engfunc(EngFunc_TraceLine, eye, v, IGNORE_MONSTERS, attacker, 0)
+	get_tr2(0, TR_flFraction, f)
+	new hit = get_tr2(0, TR_pHit), Float:hlo[3], Float:hhi[3]
+	if (hit > 0)
+	{
+		pev(hit, pev_absmin, hlo)
+		pev(hit, pev_absmax, hhi)
+	}
+	new Float:fh
+	engfunc(EngFunc_TraceHull, a, v, IGNORE_MONSTERS, HULL_HEAD, attacker, 0)
+	get_tr2(0, TR_flFraction, fh)
+	log_amx("[botbuild] builder %d killed before any breach of base %d: at %.0f %.0f %.0f (%s%s), zombie %d at %.0f %.0f %.0f (%s), %.0f apart; eye line %.2f hit %d%s %.0f %.0f %.0f-%.0f %.0f %.0f; crouch hull %.2f",
+		victim, k, v[0], v[1], v[2], base_has(k, v) ? "in the base" : "OUT of the base", g_Plot[k] ? (in_plot(k, v, -16.0) ? ", 16+ inside the plot" : ", at the plot's edge") : "",
+		attacker, a[0], a[1], a[2], base_has(k, a) ? "in" : "out", get_distance_f(a, v), f, hit, hit > MaxClients && is_block(hit) ? " (a block)" : "",
+		hlo[0], hlo[1], hlo[2], hhi[0], hhi[1], hhi[2], fh)
+	// (the wall cell the zombie-victim line crosses)
+	for (new o = 0; o < g_OpN[k]; o++)
+	{
+		new ax = g_OpAxis[k][o] == 0 ? 1 : 0, al = 1 - ax
+		new Float:d = v[ax] - a[ax]
+		if (floatabs(d) < 0.5)
+			continue
+		new Float:t = (g_OpLine[k][o] - a[ax]) / d
+		if (t < -0.1 || t > 1.1)
+			continue
+		new Float:along = a[al] + (v[al] - a[al]) * t
+		if (along < g_OpA0[k][o] - 8.0 || along > g_OpA1[k][o] + 8.0)
+			continue
+		new c = clamp(floatround((along - g_OpA0[k][o]) / CELL, floatround_floor), 0, max(0, g_Cells[sl][o] - 1))
+		log_amx("[botbuild]   crosses opening %d (%s) at %.0f, cell %d of %d: built %.0f high, wall %.0f out; neighbours %.0f %.0f%s",
+			o, g_OpInner[k][o] ? "inner" : "wall", along, c, g_Cells[sl][o], g_H[sl][o][c], g_OutC[sl][o][c],
+			c > 0 ? g_H[sl][o][c - 1] : -9.0, c + 1 < g_Cells[sl][o] ? g_H[sl][o][c + 1] : -9.0, o == g_DoorOp[sl] ? ", the door's opening" : "")
+	}
+	g_S = was
+}
+
 breach_trail(k, only)
 {
 	new Float:p[3]
@@ -6597,6 +6662,9 @@ breach_trail(k, only)
 			n += formatex(t[n], charsmax(t) - n, " %.0f,%.0f,%.0f", g_Trail[z][w][0], g_Trail[z][w][1], g_Trail[z][w][2])
 		}
 		log_amx("[botbuild] zombie %d into base %d:%s", z, k, t)
+		for (new q = 0; q < g_ActN; q++)
+			if (g_Act[q] == k)
+				g_Breached[q] = true
 		// (where it crossed: the last point outside, and the door, and the blocks about it)
 		new Float:o[3], Float:d[3], Float:c[3], n2, Float:inn[3], Float:top = -9999.0
 		vec_copy(p, inn)
