@@ -13,7 +13,7 @@ import { LABEL_CHARS } from "./schema";
 import { Sheet } from "../../../ui";
 import { isMenuKey, useContextMenu, type MenuItem } from "./ContextMenu";
 import { deletePart, duplicatePart, partName, partOf, renamePart, usesOf, whereText, type PartRef } from "./parts";
-import { typeLabel } from "./pins";
+import { nodeById, typeLabel } from "./pins";
 import { shownVarName } from "./limits";
 import { saveSnippet, deleteSnippet } from "./snippets";
 import { afterSheetBack, useAskText, useConfirm } from "../../../ui";
@@ -426,7 +426,8 @@ export function MyBlueprint({ api, snippets, reloadSnippets, toast }: { api: Can
   const shown = snippets.filter((s) => !f || `${s.name} ${s.description}`.toLowerCase().includes(f));
 
   const label = (id: string) => {
-    const n = graph.nodes.find((x) => x.id === id)!;
+    // (by id: one find through 2000 nodes for each event and function listed made each key typed lag)
+    const n = nodeById(graph, id)!;
     const d = nodeDef(n.type);
     const extra = n.type === "func.define" ? String(n.params.name ?? "") : n.type === "event.chat_command" ? `!${String(n.params.command ?? "")}` : "";
     return extra ? `${d?.title ?? n.type}: ${extra}` : d?.title ?? n.type;

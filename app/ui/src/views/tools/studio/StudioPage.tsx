@@ -253,12 +253,16 @@ function Studio({ maps }: ToolProps) {
     void refreshList();
   }, [refreshList]);
 
-  // the app's checks, shortly after each change
+  // the app's checks, shortly after each change. Only the newest check's answer is shown: on a big
+  // graph (2000 nodes) a check can take longer than the pause between edits, and an older one that
+  // comes back last mustn't put back the problems of a graph that's already changed.
+  const checkSeq = useRef(0);
   useEffect(() => {
     if (!graph) return;
     const t = setTimeout(async () => {
+      const seq = ++checkSeq.current;
       const r = await api.validate(graph);
-      if (!r.error && r.problems) useStudio.getState().setProblems(r.problems);
+      if (seq === checkSeq.current && !r.error && r.problems) useStudio.getState().setProblems(r.problems);
     }, 300);
     return () => clearTimeout(t);
   }, [graph]);
