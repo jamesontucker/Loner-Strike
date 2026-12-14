@@ -31,7 +31,6 @@ from the Map simulator) and messages shared by the 3D views. Everyone sees this 
 ## Keys
 - `groups.*.label`: section headings; `groups.*.blurb`: one line under each.
 - `registry.*.blurb`: one line on each tool card; keep it to one line on a narrow card.
-- `beta`: badge on tools still in beta.
 - `computer` ("On the computer only"): badge; tools that only work on the computer running the app
   (not from the phone panel). `toolsWorkComputerRunning` explains it.
 - `show` ("and they show up here") and `put` (", or put them in"): pieces of one sentence around a

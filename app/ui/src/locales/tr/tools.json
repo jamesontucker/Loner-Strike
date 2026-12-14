@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Kayıt, simülatör çalışırken gm_simrec plugininin her maç için yazdığı bir .csv dosyasıdır. Birini \"Kayıt aç…\" düğmesiyle aç.",
   "recordingCsvFilePerFolder": "Kayıt, simülatör çalışırken gm_simrec plugininin her maç için yazdığı bir .csv dosyasıdır. Birini \"Kayıt aç…\" düğmesiyle aç ya da kayıtları <folder>{{folder}}</folder> klasörüne koy, burada görünürler.",
   "backRecordings": "Kayıtlara dön",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: izlemek için tıkla",
   "couldntListRecordings": "Kayıtlar listelenemedi.",

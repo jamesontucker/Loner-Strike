@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Snimka je .csv datoteka po meču koju piše plugin gm_simrec dok simulator radi. Otvori jednu gumbom „Otvori snimku…“.",
   "recordingCsvFilePerFolder": "Snimka je .csv datoteka po meču koju piše plugin gm_simrec dok simulator radi. Otvori jednu gumbom „Otvori snimku…“ ili ih stavi u <folder>{{folder}}</folder> i pojavit će se ovdje.",
   "backRecordings": "Natrag na snimke",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: klikni za gledanje",
   "couldntListRecordings": "Snimke se nisu mogle izlistati.",

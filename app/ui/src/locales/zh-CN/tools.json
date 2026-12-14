@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个。",
   "recordingCsvFilePerFolder": "每场比赛的录像是一个 .csv 文件，由模拟器运行时的 gm_simrec 插件写入。用“打开录像…”按钮打开一个，或把它们放进 <folder>{{folder}}</folder>，就会显示在这里。",
   "backRecordings": "返回录像列表",
-  "beta": "测试版",
   "camera": "镜头",
   "clickWatch": "{{file}}：点击观看",
   "couldntListRecordings": "无法列出录像。",

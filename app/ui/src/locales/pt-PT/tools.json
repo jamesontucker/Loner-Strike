@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Uma gravação é um ficheiro .csv por partida, escrito pelo plugin gm_simrec enquanto o simulador corre. Abre uma com o botão «Abrir uma gravação…».",
   "recordingCsvFilePerFolder": "Uma gravação é um ficheiro .csv por partida, escrito pelo plugin gm_simrec enquanto o simulador corre. Abre uma com o botão «Abrir uma gravação…», ou põe-nas em <folder>{{folder}}</folder> e aparecem aqui.",
   "backRecordings": "Voltar às gravações",
-  "beta": "Beta",
   "camera": "Câmara",
   "clickWatch": "{{file}}: clica para ver",
   "couldntListRecordings": "Não foi possível listar as gravações.",

@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Tallenne on .csv-tiedosto, jonka gm_simrec-plugin kirjoittaa jokaisesta ottelusta simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…”.",
   "recordingCsvFilePerFolder": "Tallenne on .csv-tiedosto, jonka gm_simrec-plugin kirjoittaa jokaisesta ottelusta simulaattorin pyöriessä. Avaa sellainen napilla ”Avaa tallenne…” tai laita tallenteet kansioon <folder>{{folder}}</folder>, niin ne näkyvät tässä.",
   "backRecordings": "Takaisin tallenteisiin",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: katso napsauttamalla",
   "couldntListRecordings": "Tallenteita ei voitu listata.",

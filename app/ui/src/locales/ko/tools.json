@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "녹화는 시뮬레이터가 돌아가는 동안 gm_simrec 플러그인이 경기마다 쓰는 .csv 파일이에요. ‘녹화 열기…’ 버튼으로 여세요.",
   "recordingCsvFilePerFolder": "녹화는 시뮬레이터가 돌아가는 동안 gm_simrec 플러그인이 경기마다 쓰는 .csv 파일이에요. ‘녹화 열기…’ 버튼으로 열거나, <folder>{{folder}}</folder>에 넣으면 여기 나타나요.",
   "backRecordings": "녹화 목록으로",
-  "beta": "베타",
   "camera": "카메라",
   "clickWatch": "{{file}}: 클릭해서 보기",
   "couldntListRecordings": "녹화 목록을 불러오지 못했어요.",

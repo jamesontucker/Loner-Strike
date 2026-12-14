@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "O înregistrare e un fișier .csv pe meci, scris de pluginul gm_simrec cât rulează simulatorul. Deschide una cu butonul „Deschide o înregistrare…”.",
   "recordingCsvFilePerFolder": "O înregistrare e un fișier .csv pe meci, scris de pluginul gm_simrec cât rulează simulatorul. Deschide una cu butonul „Deschide o înregistrare…” sau pune-le în <folder>{{folder}}</folder> și apar aici.",
   "backRecordings": "Înapoi la înregistrări",
-  "beta": "Beta",
   "camera": "Cameră",
   "clickWatch": "{{file}}: click ca să-l urmărești",
   "couldntListRecordings": "Nu s-au putut lista înregistrările.",

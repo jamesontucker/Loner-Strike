@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Salvestis on üks .csv-fail matši kohta, mille kirjutab plugin gm_simrec simulaatori töötamise ajal. Ava see nupuga „Ava salvestis…“.",
   "recordingCsvFilePerFolder": "Salvestis on üks .csv-fail matši kohta, mille kirjutab plugin gm_simrec simulaatori töötamise ajal. Ava see nupuga „Ava salvestis…“ või pane need kausta <folder>{{folder}}</folder> ja need ilmuvad siia.",
   "backRecordings": "Tagasi salvestiste juurde",
-  "beta": "Beeta",
   "camera": "Kaamera",
   "clickWatch": "{{file}}: klõpsa vaatamiseks",
   "couldntListRecordings": "Salvestiste loetlemine ebaõnnestus.",

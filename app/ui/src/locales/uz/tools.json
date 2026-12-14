@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Yozuv — har bir match uchun bitta .csv fayl, uni simulyator ishlayotganda gm_simrec plagini yozadi. Uni «Yozuvni ochish…» tugmasi bilan oching.",
   "recordingCsvFilePerFolder": "Yozuv — har bir match uchun bitta .csv fayl, uni simulyator ishlayotganda gm_simrec plagini yozadi. Uni «Yozuvni ochish…» tugmasi bilan oching yoki fayllarni <folder>{{folder}}</folder> jildiga qo‘ying, ular shu yerda chiqadi.",
   "backRecordings": "Yozuvlarga qaytish",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: ko‘rish uchun bosing",
   "couldntListRecordings": "Yozuvlar ro‘yxatini olib bo‘lmadi.",

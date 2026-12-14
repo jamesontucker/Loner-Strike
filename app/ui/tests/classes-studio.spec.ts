@@ -1,4 +1,4 @@
-// Class Studio (docs/CLASSES.md, docs/notes/CLASS-STUDIO.md, beta): make a class with a custom weapon
+// Class Studio (docs/CLASSES.md, docs/notes/CLASS-STUDIO.md): make a class with a custom weapon
 // and an ability and save it, the player-model check (missing hit groups are errors, missing
 // animations notes), the charts, a mode's class list, Send to servers, the publish page and Remix, and an uninstall the app
 // refuses because something still uses the class. Every route is faked (the shapes are

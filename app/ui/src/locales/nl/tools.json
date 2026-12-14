@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Een opname is één .csv-bestand per match, geschreven door de plugin gm_simrec terwijl de simulator draait. Open er een met de knop “Opname openen…”.",
   "recordingCsvFilePerFolder": "Een opname is één .csv-bestand per match, geschreven door de plugin gm_simrec terwijl de simulator draait. Open er een met de knop “Opname openen…”, of zet ze in <folder>{{folder}}</folder> en ze verschijnen hier.",
   "backRecordings": "Terug naar opnames",
-  "beta": "Bèta",
   "camera": "Camera",
   "clickWatch": "{{file}}: klik om te bekijken",
   "couldntListRecordings": "Kon de opnames niet ophalen.",

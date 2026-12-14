@@ -1,4 +1,4 @@
-// 1.2 (tools leave beta): Game Mode Studio at and below its size cap, 1000 and 2000 nodes on one
+// 2.0: Game Mode Studio at and below its size cap, 1000 and 2000 nodes on one
 // Event Graph (graph.rs MAX_NODES / schema.ts MAX_NODES). The final check's 400-node graph
 // (scripts/finalcheck/graphs/big.graph.json) is copied side by side until it has that many nodes.
 // Open, drag a node at zoom 1 and zoomed out, undo; frame times printed as CAP-PERF {...}.

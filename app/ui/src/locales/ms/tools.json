@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Rakaman ialah satu fail .csv bagi setiap perlawanan, ditulis oleh plugin gm_simrec semasa simulator berjalan. Buka satu dengan butang “Buka rakaman…”.",
   "recordingCsvFilePerFolder": "Rakaman ialah satu fail .csv bagi setiap perlawanan, ditulis oleh plugin gm_simrec semasa simulator berjalan. Buka satu dengan butang “Buka rakaman…”, atau letakkan dalam <folder>{{folder}}</folder> dan ia akan dipaparkan di sini.",
   "backRecordings": "Kembali ke rakaman",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: klik untuk menontonnya",
   "couldntListRecordings": "Gagal menyenaraikan rakaman.",

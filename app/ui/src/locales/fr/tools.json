@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Un enregistrement est un fichier .csv par match, écrit par le plugin gm_simrec pendant que le simulateur tourne. Ouvre-en un avec le bouton « Ouvrir un enregistrement… ».",
   "recordingCsvFilePerFolder": "Un enregistrement est un fichier .csv par match, écrit par le plugin gm_simrec pendant que le simulateur tourne. Ouvre-en un avec le bouton « Ouvrir un enregistrement… », ou mets-les dans <folder>{{folder}}</folder> et ils apparaîtront ici.",
   "backRecordings": "Retour aux enregistrements",
-  "beta": "Bêta",
   "camera": "Caméra",
   "clickWatch": "{{file}} : clique pour le regarder",
   "couldntListRecordings": "Impossible de lister les enregistrements.",

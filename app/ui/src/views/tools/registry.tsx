@@ -22,9 +22,8 @@ export const TOOL_GROUP_BLURBS: Record<ToolGroup, string> = {
   "Customize": "Make the game yours: your crosshair and keys, who the bots are, your spray.",
   "Share": "Find what others made with Loner-Strike and share your own.",
 };
-/** blurb: one line on the overview card and under the tool's title; icon: an icons.tsx name for the sidebar;
- *  beta: a Beta tag on its card and in the sidebar (no tool has one in 1.2; kept for tools that start out in beta) */
-export type ToolEntry = { id: string; label: string; group: ToolGroup; blurb: string; icon?: string; beta?: boolean; load: () => Promise<{ default: ComponentType<ToolProps> }> };
+/** blurb: one line on the overview card and under the tool's title; icon: an icons.tsx name for the sidebar */
+export type ToolEntry = { id: string; label: string; group: ToolGroup; blurb: string; icon?: string; load: () => Promise<{ default: ComponentType<ToolProps> }> };
 
 export const TOOLS: ToolEntry[] = [
   { id: "editor", label: "Map editor", group: "Studios", icon: "tool-editor", blurb: "Build your own maps with brushes, like Hammer, in one 3D view.", load: () => import("./editor/MapEditor") },

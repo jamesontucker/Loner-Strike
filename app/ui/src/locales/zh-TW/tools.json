@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "錄製檔是每場比賽一個 .csv 檔案，由 gm_simrec 插件在模擬器執行時寫入。用「開啟錄製檔…」按鈕開啟。",
   "recordingCsvFilePerFolder": "錄製檔是每場比賽一個 .csv 檔案，由 gm_simrec 插件在模擬器執行時寫入。用「開啟錄製檔…」按鈕開啟，或放進 <folder>{{folder}}</folder>，就會顯示在這裡。",
   "backRecordings": "返回錄製檔",
-  "beta": "測試版",
   "camera": "攝影機",
   "clickWatch": "{{file}}：點一下觀看",
   "couldntListRecordings": "無法列出錄製檔。",

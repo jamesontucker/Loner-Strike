@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Záznam je súbor .csv pre každý zápas, ktorý zapisuje plugin gm_simrec, kým beží simulátor. Otvoríš ho tlačidlom „Otvoriť záznam…“.",
   "recordingCsvFilePerFolder": "Záznam je súbor .csv pre každý zápas, ktorý zapisuje plugin gm_simrec, kým beží simulátor. Otvoríš ho tlačidlom „Otvoriť záznam…“ alebo ich daj do <folder>{{folder}}</folder> a ukážu sa tu.",
   "backRecordings": "Späť na záznamy",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: klikni a pozri si ho",
   "couldntListRecordings": "Záznamy sa nepodarilo vypísať.",

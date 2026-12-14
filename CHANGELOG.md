@@ -112,7 +112,8 @@ The full list:
 - Parachute add-on: hold jump while falling.
 
 ### Tools
-- Out of beta: the map editor, Game Mode Studio, Creature Studio and Plugin Studio, and Linux and the Steam Deck.
+- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are finished.
+- Out of beta: Linux and the Steam Deck.
 - Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once.
 - Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it.
 - Mode balance: bots play a mode several times, and you see which side wins more. It also tests a custom weapon against the game's.
@@ -316,7 +317,7 @@ The first full release:
 - Docs buttons on the main pages and tools open the right part of the docs, and Game Mode Studio and the map editor also have a Reference button.
 - New installs start with Quake sounds off and bot chat at Normal. Your settings, plugins, admins and edited config files are kept through updates.
 
-### Make and share (Beta)
+### Make and share
 - NPCs and interactables: characters people talk to and things they use with E (levers, terminals, notes, pickups), placed in the map editor. In Game Mode Studio, Say and Say and Choose give them lines and replies, Run Dialog plays a whole conversation from a table, and the example The Quest Giver shows a small quest.
 - Bots use interactables marked Bots may use, and Game Mode Studio warns when bots won't know about something your mode wants them to use.
 - New Game Mode Studio nodes: Status Icon, Objective Marker and Remove Marker, and Kill Feed Line.
