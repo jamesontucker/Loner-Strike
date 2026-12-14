@@ -35,7 +35,9 @@ export function areaColours(nav: Nav, mode: NavColour, know: Know | null, knowMo
     return nav.areas.map((_, i) => {
       let sum = 0;
       for (let d = 0; d < 16; d++) sum += Math.min(1024, know.coverHigh[i * 16 + d]);
-      return ramp(1 - sum / 16 / 1024);
+      // (open = red / the bad end, sheltered = green, as the legend says; this read 1 - open, the
+      // other way round)
+      return ramp(sum / 16 / 1024);
     });
   }
   if (usable && knowMode === "sight") {
