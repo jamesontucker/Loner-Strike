@@ -723,6 +723,55 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   page.botMemory, desc.botMemory, jump.bots_memory new). **Translation:** new strings English only (botmemory.json, the nav.json
   keys above). Screenshots (4 sizes): Mac scratchpad memfix/shots2 (list, open, empty, server, people-names, server-bases).
 
+- **polish-120 6664ac925** (7 commits) (off test-120 dfcbeaa6b; sparse worktree ~/loner-strike-polish: app/, plugins/scripting/, docs/, scripts/;
+  PC tree S:\ls-agents\polish; local only). The approved 2026-12-13 polish batch:
+  1. **C23 small screens:** small-screens.spec.ts now also runs 1024x680 and the phone (390x844) and opens every page's menus
+     and popovers (aria-haspopup / aria-expanded) checking they stay in the window. Fixed: Host > Your game / a server's header
+     pushed the phone page 30 px sideways (.server-top grid minmax(0,1fr), state line wraps on a phone); Career's glossary
+     popover (.gl-pop) ran off the right/bottom edge (glossary.tsx keeps it inside). 115/115 (23 pages x 5 sizes, fake app).
+  2. **Color vision modes** (Settings > **Accessibility**: Text size moved there from App, plus Color vision: Usual colors,
+     Red-green deuteranopia, Red-green protanopia, Blue-yellow tritanopia, each with who it's for and a live preview).
+     `<html data-cvd>`; src/cvd.css redefines --ok/--warn/--weak/--danger/--t/--ct and the pages' local tokens (--wk-bad,
+     --lg-bad, --bad, --bad2, --st-*, --ws-c*, navfix --nf-*) read --cvd-* with their own color as fallback (normal look
+     unchanged); shapes where color was the only cue (lost rounds hatched incl. MatchNight SVG and the Week strip, trouble dots
+     triangles, + / − on memories and What it changed, paused debugger = bars, check markers: errors octahedrons, CT plan spots
+     dashed, W/L marks on the season road). src/cvd.ts gives code-drawn pictures their colors (Team ties, Scouting form, Map
+     viewer nav islands + knowledge ramp + one-way links, Replay team colors + kills/falls, entity spawns, Nav fixer reach,
+     range aura). Legends that name colors get "_cvd" texts with the mode's words. Saved as /api/app/prefs **color_vision**
+     (Settings struct; phone and computer share it; localStorage copy for the first paint). `node app/ui/scripts/cvd-check.mjs`:
+     every text token 4.5:1 on --bg/--panel/--panel-2, fills 3:1, opposite meanings ΔE>=30 as each eye sees them (174 checks).
+     Also fixed: the Map viewer's Cover layer drew sheltered areas red (ramp(1 - open)); now open = red as its legend says.
+  3. **E5 left-out content:** include/ls_fx.inc lsfx_left_out writes each [left out] model/sound (whose, file, broken/full,
+     the map's own models) to data/gamemodes/content_left_out.txt; gm_content puts this map's lines in content_status.json
+     **left_out** and empties the file. The app (views/LeftOut.tsx) shows them in plain words with why and what to do on Host >
+     Your game > Overview and a server's Skins & models (folded, "What they were and what to do"), Weapon Studio and Class
+     Studio (their own, open), with Open Weapon/Class Studio. content_left_out.txt is runtime (servers.rs, backup.rs MORE,
+     prefs SETUP_SKIP). Plugins compile clean: gm_content, gm_battleroyale, gm_classes, gm_customweapons (PC amxxpc).
+  4. **C10 small items:** already there (25ea1cb50, 1.0.1): stage text + times, Teaching bots elapsed time, Stop/Skip teaching,
+     last compile/playtest logs, changed-map offer, SDL3 retry on a hang, server list dedupe (one name per ip:port, IP row wins).
+     Added: the running compile stage says what it does in plain words (VIS: seconds on a small map, minutes on a big one);
+     "Teach bots and send to my servers" shows elapsed time, the job's detail and the big-map hint, and follows up to 4 h (was
+     48 min); bots' knowledge from elsewhere ("unknown") is offered a re-teach like a changed layout; HLDS that *closes* at the
+     SDL3 line is started again once (health.rs retry_reason, health's closed branch); web status Install takes the port the
+     form showed while it's still free and says port_moved when it couldn't (webstatus.rs install_port); editor **Turn the box
+     into brushes** next to a model's Collision (Cmd collision_brushes, one undo step, MCP editor_command op); BR campers with
+     only a knife loot first, pick their spot once armed, and get unstuck (gm_battleroyale.sma).
+  5. **MCP:** /api/app/prefs area documents color_vision (plain change; test color_vision_is_a_described_change), the
+     servercontent area documents left_out, editor_command lists collision_brushes. No new routes.
+  **Gates:** cargo full suite on the PC (slot, LF checkout): **1955 passed, only the 5 known** (pyrandom x2, wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes); mcp_route_coverage ok; new tests color_vision_is_a_described_change,
+  color_vision_in_the_prefs, install_takes_the_port_the_form_showed, SDL3-closed asserts in the_shared_rules_for_every_hidden_server.
+  (A CRLF clone of memfix's repo first gave 18 extra snapshot/ini failures: line endings only, gone on LF.) Plugins clean
+  (amxxpc, repo includes first). tsc 0; i18n-check, i18n-rust --check, us-english-check pass; cvd-check 174/174. Playwright:
+  small-screens 115/115 + color-vision 1/1 (fake app, Mac); editor-compile-101 22/24 on the PC with this branch's tools dev
+  server (the 2 were the spec expecting "4 s": fixed to the app's no-break "sec", not re-run). **Merge notes:** AppSettings.tsx (new Accessibility section above App), styles.css
+  (appended E5 block), mcp/routes.rs AREAS (+/api/app/prefs), mcp/tests.rs (appended test), fake-api.ts (SERVER_CONTENT,
+  prefs color_vision), server.json (i18n-rust also added a missing badMic key from test-120). **Translation (English only
+  for now):** settings.json access.*, getMore.json leftOut.*, editor.json compilePanel.stageWhat.* / botsKnowAnotherVersion /
+  entityForm.collisionBrushes(Note), panels.json + health.json *_cvd, server.json prefs.unknownColorVision and
+  tools.editor.pickAModel / noCollisionBox / collisionBrushes_*; cvd.ts color words. **Needs a person:** NEEDS-A-PERSON.md
+  "App polish (polish-120)". Screenshots: ~/loner-strike-bench/polish-shots/ (small/, cvd/ with "-as-seen" simulations,
+  leftout/, c10/).
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
