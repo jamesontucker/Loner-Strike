@@ -60,9 +60,9 @@ pub const BIG: Size = Size {
     key: "big",
     file: "loner-orders-big-1-Q4_K_M.gguf",
     url: "https://dl.lonerstrike.com/models/loner-orders-big-1-Q4_K_M.gguf",
-    sha: "bac9ed49034fd483d15982f30399011c113d40ec19b7200f62c1aa688ea03ec8",
-    bytes: 1_107_408_736,
-    gate: "0.88",
+    sha: "0000000000000000000000000000000000000000000000000000000000000000",
+    bytes: 1_282_439_104,
+    gate: "0.8",
     veto: "0.95",
     wait: "1.5",
 };
