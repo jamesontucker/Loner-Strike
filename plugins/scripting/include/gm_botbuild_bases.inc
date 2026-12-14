@@ -2835,6 +2835,8 @@ public sb_prethink(id)
 	}
 	static Float:next[33]
 	new Float:now = get_gametime()
+	if (get_user_team(id) == USER_HUMAN && bb_game())
+		hd_off_sill(id, now, true)
 	if (get_user_team(id) == USER_ZOMBIE)
 	{
 		if (bb_game())
@@ -3532,7 +3534,11 @@ bool:hd_built(s)
 	return s >= 0 && s < g_ActN && g_SbBN[SB_MAX + s] > 0 && sb_idx(s) == SB_MAX + s && sb_placed(s, 0)
 }
 
-hd_off_sill(id, Float:now)
+// A bot on a built hard door's sill in the fight: a zombie with no try running is pushed back out (it can't
+// crouch-walk under the lid past the tries lever), a builder back in (on the sill it stood in the slot, head
+// and chest over the wall's line, and the zombies outside knifed it from below: castle's second camp lost
+// builders there 25 times in 48 rounds before any zombie got in)
+hd_off_sill(id, Float:now, bool:builder = false)
 {
 	if (g_RpBase[id] >= 0)
 		return
@@ -3558,7 +3564,7 @@ hd_off_sill(id, Float:now)
 			continue
 		new Float:o[2] = { 0.0, 0.0 }
 		for (new j = 0; j < 2; j++)
-			o[j] = v[j] / l * 250.0
+			o[j] = v[j] / l * (builder ? -250.0 : 250.0)
 		pev(id, pev_velocity, v)
 		v[0] = o[0]
 		v[1] = o[1]
@@ -3569,7 +3575,7 @@ hd_off_sill(id, Float:now)
 		if (now > said[id])
 		{
 			said[id] = now + 2.0
-			dbg("zombie %d off the sill of base %d's hard door (no try got it there)", id, g_Act[s])
+			dbg("%s %d off the sill of base %d's hard door%s", builder ? "builder" : "zombie", id, g_Act[s], builder ? ", back in" : " (no try got it there)")
 		}
 		return
 	}

@@ -553,14 +553,22 @@ stock bool:knifeWalled(attacker, victim){
 	if (d < 1.0) return false;
 	static const Float:UP[] = { 17.0, 0.0, -20.0 };
 	static const Float:SIDE[] = { 0.0, 10.0, -10.0 };
+	// (each look is two lines 6 apart, both clear: a single line slips through the seam between two blocks set
+	// side by side - aztec's plot walls let 0.8 knifings a round through that way - a real gap takes both)
+	new Float:at2[3], Float:f2, Float:e2[3];
 	for (new u = 0; u < sizeof UP; u++) {
 		for (new s = 0; s < sizeof SIDE; s++) {
 			at[0] = mid[0] - dy / d * SIDE[s];
 			at[1] = mid[1] + dx / d * SIDE[s];
 			at[2] = mid[2] + UP[u];
+			at2[0] = at[0] - dy / d * 6.0; at2[1] = at[1] + dx / d * 6.0; at2[2] = at[2];
+			e2[0] = eye[0] - dy / d * 6.0; e2[1] = eye[1] + dx / d * 6.0; e2[2] = eye[2];
 			engfunc(EngFunc_TraceLine, eye, at, IGNORE_MONSTERS, attacker, 0);
 			get_tr2(0, TR_flFraction, f);
-			if (f >= 1.0) return false;
+			if (f < 1.0) continue;
+			engfunc(EngFunc_TraceLine, e2, at2, IGNORE_MONSTERS, attacker, 0);
+			get_tr2(0, TR_flFraction, f2);
+			if (f2 >= 1.0) return false;
 		}
 	}
 	// (bot sims: counted in the log with gm_botbuild_debug on)
