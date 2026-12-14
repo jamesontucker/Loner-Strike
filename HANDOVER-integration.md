@@ -744,11 +744,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   fence at kernel ABI 4 and capped to ABI 1: starts, map + Metamod + AMXX + ReGameDLL load. Seen: hlds sometimes takes systemd's
   whole 90 s to stop (3 of ~14 stops, with and without ABI 1; 6/6 quick in a fence-vs-no-fence rerun): not tied to the fence so far.
   **Reviews:** Fable audit x4 (findings fixed: app commands unfenced, SteamCMD writable by games, check-then-write races, transition,
-  stuck send-back, mark race (also flagged by the automated review), lsrcon leaks, new-server folder). **Left open (follow-ups):** a
-  manual "start anyway" when a send-back can't go either way; the security check reads the unit file, not the running game's
-  sandbox; ls-voice's password file and the roles unit's lslink path; Landlock ABI 6 scoping (signals, abstract sockets); servers can
-  still read each other's folders (writes are fenced); hlmodels/take_log/gamesecrets moves still on the all-servers fence; a kernel
-  without Landlock runs unfenced (told in the security check). Needs a person: NEEDS-A-PERSON.md "Linux hosting safety (linuxsafe-120)".
+  stuck send-back, mark race (also flagged by the automated review), lsrcon leaks, new-server folder). **Left open after c4818adf5:** all
+  closed by d6f3c9828 below except hlmodels/take_log/gamesecrets moves still on the all-servers write fence (low). Needs a person: NEEDS-A-PERSON.md "Linux hosting safety (linuxsafe-120)".
   **d6f3c9828 (follow-ups closed, coordinator 2026-12-13):** lsjail --reads (Landlock read+list): a server's programs read/list only
   their own folder, SteamCMD's/Steam's client (ro), ~/loner-strike/bin, the system's (no / listing; resolver folder only under
   /run or /usr); owners' links to their own folder on another disk readable (never another server's/home/above, opened where
