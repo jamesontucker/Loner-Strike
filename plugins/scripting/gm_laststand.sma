@@ -962,7 +962,29 @@ stock weigh_defenders(bool:force = false)
 		else
 			formatex(line, charsmax(line), "goal %d %s %.0f %.0f %.0f 0 40 %d %d", p, g_holdHigh[best] ? "capture" : "defend", g_hold[best][0], g_hold[best][1], g_hold[best][2] + 1.0, secs + 5, g_holdHigh[best] ? 110 : 160);
 		ls_comp_bots_hint(line);
+		/* its lane: the gate this hold watches (the brain keeps its eyes there while nothing's in sight, looks back at
+		   it mid-fight now and then, and takes the creatures coming in by it first - bot_ls_lst_defend 2); a raised
+		   spot over the base watches the base's middle, a hold with no gate of its own none */
+		send_lane(p, best, secs + 5);
 	}
+}
+
+/* a holder's lane (ls_mode lane): its hold's gate, the base's middle from a raised spot that sees down into it */
+stock send_lane(p, hold, secs)
+{
+	new line[80];
+	new g = g_holdGate[hold];
+	if (g_holdSees[hold])
+	{
+		new Float:mid[3];
+		base_middle(mid);
+		formatex(line, charsmax(line), "lane %d %.0f %.0f %.0f %d", p, mid[0], mid[1], mid[2], secs);
+	}
+	else if (g >= 0)
+		formatex(line, charsmax(line), "lane %d %.0f %.0f %.0f %d", p, g_gateC[g][0], g_gateC[g][1], g_gateC[g][2], secs);
+	else
+		formatex(line, charsmax(line), "lane %d -", p);
+	ls_comp_bots_hint(line);
 }
 
 /* the base's middle: lst_base's spot, else the base the mode worked out */
@@ -1168,6 +1190,9 @@ stock fall_back(inside)
 		g_holdPick[p] = -1;
 		formatex(line, charsmax(line), "goal %d defend %.0f %.0f %.0f 0 70 12 150", p, spot[0], spot[1], spot[2] + 1.0);
 		ls_comp_bots_hint(line);
+		/* (back to back in the middle: no gate of its own to watch now) */
+		formatex(line, charsmax(line), "lane %d -", p);
+		ls_comp_bots_hint(line);
 	}
 	g_fallSpot = spot;
 	g_fallBacks++;
@@ -1199,6 +1224,7 @@ stock clear_defenders()
 {
 	ls_comp_bots_hint("goal_clear ct defend");
 	ls_comp_bots_hint("goal_clear ct capture");
+	ls_comp_bots_hint("lane ct -");
 	for (new p = 1; p <= MaxClients; p++)
 		g_holdPick[p] = -1;
 }
