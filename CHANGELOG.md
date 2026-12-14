@@ -67,8 +67,10 @@ The full list:
 ### AI Conversation
 - Bots can write their own replies with Loner-Strike's own model, in your game and on your servers. It runs on your computer or server.
 - Two models: Light (550 MB, English) is fast and fine on most PCs. Full (1.3 GB, eight languages) is better company and needs a strong PC. A tag shows which fits yours.
-- When the model is slow, stops or writes something odd (off topic, rude when bots can't be, or about things from after the 1.6 days, like CS2), bots say a written line. A model that stops starts again by itself.
-- Someone who shares bad news gets a plain, kind line from the bots, never a joke.
+- When the model is slow, stops or writes something odd (off topic, rude when bots can't be, or claiming things from after the 1.6 days), bots say a written line. A model that stops starts again by itself.
+- Bots live in the 1.6 days: ask about CS2 or Discord and they've never heard of it, each in their own way.
+- Someone who shares bad news gets an answer in that bot's own way, kind or rough, but never a joke at their expense. Someone who sounds really down always gets a plain, kind line.
+- In small talk, bots remember what you told them a while ago in the same conversation.
 
 ### Voice
 - Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.

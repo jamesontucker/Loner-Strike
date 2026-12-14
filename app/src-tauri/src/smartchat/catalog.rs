@@ -161,6 +161,45 @@ pub const MODELS: &[Model] = &[
         langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
+    // AI Conversation v5 (2026-12-13, banter/train build5.py, warm start from v4): bots have never heard of CS2,
+    // Discord and the like, answer sad news in their own way without mocking it, stay silent less (v4 60 of 422,
+    // v5 Full 28, Light 24), write no order tags without [can], and use small talk's new [memory] line (chat5-120's
+    // gm_botchat). Not on the mirror yet: offered only through the local test files until the user's OK to upload
+    // (banter/train/upload5.sh), then the URL goes in and they replace run 11 Light / run 12b Full.
+    Model {
+        id: "loner-chatty-light-v5",
+        name: "Loner-Strike Conversation Light",
+        size: 547_308_512,
+        speed: "Fast",
+        good_at: "Fast, works on most PCs.",
+        credit: "Loner-Strike's fine-tune (AI Conversation v5) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+        url: NOT_UPLOADED,
+        sha256: "d64c126eb2185924156c15e802c6aaec0fc2f11bbd0574b44e6ddb7949fec026",
+        mode: PromptMode::Trained,
+        tier: Tier::Light,
+        fmt: 9,
+        order_p: 0.8,
+        langs: &["en"],
+        local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
+    },
+    Model {
+        id: "loner-chatty-full-v5",
+        name: "Loner-Strike Conversation Full",
+        size: 1_322_976_224,
+        speed: "Medium",
+        good_at: "Better stories and conversation, needs a strong PC.",
+        credit: "Loner-Strike's fine-tune (AI Conversation v5) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
+        url: NOT_UPLOADED,
+        sha256: "69bdf08c4733d98a02280e8ced86b4c01e2e0f585f7a06ef874c2ebbcee09dcd",
+        mode: PromptMode::Trained,
+        tier: Tier::Full,
+        fmt: 10,
+        order_p: 0.8,
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
+        local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
+    },
 ];
 
 pub fn model(id: &str) -> Option<&'static Model> {
