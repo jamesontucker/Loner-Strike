@@ -244,7 +244,10 @@ public setZombieClass(id){
 	
 	if( task_exists(id+TASK_MODEL) )
 		remove_task(id+TASK_MODEL);
-	set_task(1.0,"refreshModel", id+TASK_MODEL);
+	// Loner-Strike: a moment apart by slot - everyone respawns in the same frame at a round's start, and every
+	// model change is a userinfo update sent reliably to every player: sixteen in one frame was 1.3-2.6 KB to
+	// each client at once, on top of the round start's own (a client's reliable buffer holds 3990 bytes)
+	set_task(1.0 + float(id % 8) * 0.05,"refreshModel", id+TASK_MODEL);
 	return PLUGIN_CONTINUE;
 }
 public refreshModel(id){

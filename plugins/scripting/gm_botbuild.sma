@@ -227,7 +227,7 @@ new g_SeedAt, g_SeedStep
 new g_SupAt, g_CandSupply[MAX_CAND], g_TripA[512], g_TripAt, Float:g_TripR[512], Float:g_TripH[512]   // (the blocks within SUPPLY_WALK of each place; each block's area)
 #define SUPPLY_WALK 700.0
 new Float:g_OutUntil[33]                                  // (step_aside: sent out of a block's place, till then)
-new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen                                  // (adapt's memory: rounds this map has had, its files' signature)
+new g_AdRounds, g_AdSig, g_AdRecent, g_AdSeen, Float:g_AdRate = 0.5, Float:g_AdGain = 1.0, g_AdSide                                  // (adapt's memory: rounds this map has had, its files' signature)
 new g_Mate[33], bool:g_NoTeam                           // (each bot builder's Base Builder teammate)
 new Float:g_WallTop = 112.0, g_pTop, g_pInstant          // (gm_botbuild_wall_top; gm_botbuild_test_instant: bench only)
 new bool:g_MeshPre, g_MeshStep, g_MeshAt, g_MeshOn, g_WallG, bool:g_WallOn                 // (the search's steps: the mesh's, the map walls' grid point)
@@ -3498,42 +3498,46 @@ adapt(bool:won)
 	// hard doors' tries up only once it's as low as it goes. The zombies win too easily: the tries down
 	// first, the damage up only once they're as low as they go (castle kept tries at 12 while it lost
 	// round after round - they only came down with the damage under 1.5)
-	// (smaller steps the more rounds this map has had: one round says little - street's damage went 2.16,
-	// 1.40, 1.96, 2.26, 1.80, 2.53, 2.91, 1.89 one round to the next, never settling. Full steps for a new
-	// map, a third of them after some 30 rounds)
-	// ...but bigger again the further the last twelve rounds are from even (a third of a step at six in
-	// twelve, all of it at nine or more, or three or fewer): the lifetime count alone assumed the right
-	// setting never moves, and it does - inferno at eight builder wins in twelve, visit after visit, moved
-	// its hard-door tries by a third of one a round)
+	// (every round one step, up for a zombie win, down for a builder win, however close it was: steps of
+	// different sizes settle where they balance, not at half - aztec held one win in four that way, street
+	// one in three)
+	// How big the step is: a gain that grows while the map stays on one side of even and halves when it
+	// crosses over. What it replaced - small steps once a map had played a lot, full ones while the last
+	// twelve rounds were lopsided - overshot: the window kept saying "lopsided" for rounds after the setting
+	// had crossed, castle's damage went 0.64 -> 1.42 in nine rounds and its builders won 33% of 48 rounds,
+	// then 60% of the next 48. "Which side": a smoothed rate (each round counting an eighth) outside 38-62%
 	g_AdRecent = ((g_AdRecent << 1) | (won ? 1 : 0)) & 4095
 	if (g_AdSeen < 12)
 		g_AdSeen++
-	new wins
-	for (new i = 0; i < g_AdSeen; i++)
-		wins += (g_AdRecent >> i) & 1
-	new Float:g = floatclamp(6.0 / (6.0 + float(g_AdRounds)), 0.3, 1.0)
-	if (g_AdSeen >= 6)
-		g = floatmax(g, floatclamp(floatabs(float(wins) / float(g_AdSeen) - 0.5) * 4.0, 0.3, 1.0))
+	g_AdRate += 0.125 * ((won ? 1.0 : 0.0) - g_AdRate)
+	new side = g_AdRate > 0.62 ? 1 : g_AdRate < 0.38 ? -1 : 0
+	if (side && side == g_AdSide)
+		g_AdGain = floatmin(1.0, g_AdGain * 1.25)
+	else if (side && g_AdSide && side != g_AdSide)
+		g_AdGain = floatmax(0.25, g_AdGain * 0.5)
+	else if (!side)
+		g_AdGain = floatmax(0.25, g_AdGain * 0.95)
+	if (side)
+		g_AdSide = side
+	new Float:g = g_AdGain
+	dbg("balance: smoothed builder wins %.2f, gain %.2f (side %d)", g_AdRate, g_AdGain, g_AdSide)
 	new Float:d = get_pcvar_float(pDmg), Float:to = d
 	new tries = get_pcvar_num(g_pZTry), was = tries
-	// (every round the same step, up for a zombie win, down for a builder win, however close it was: steps
-	// of different sizes settle where they balance, not at half. 0.65 down for a win against 1.15 up for a
-	// loss held aztec at about one win in four; then steps by how clear the round was held street at one
-	// in three - its builder wins were clear ones, 5+ left, its zombie wins mid-fight or late, and the
-	// big steps down cancelled the small ones up at 8 wins in 24)
+	// (the tries step goes by how many there are, as the damage's does: four more at four doubled how often
+	// zombies got over, the lever's biggest jump right where it takes over from the damage at its floor)
 	new Float:step = 1.15
-	new tstep = 4
+	new tstep = max(1, floatround(float(tries) * (floatpower(step, g) - 1.0)))
 	if (won)
 	{
 		if (d > 0.6)
 			to = d / floatpower(step, g)
 		else
-			tries = min(tries + max(1, floatround(float(tstep) * g)), 45)
+			tries = min(tries + tstep, 45)
 	}
 	else
 	{
 		if (tries > 4)
-			tries = max(tries - max(1, floatround(float(tstep) * g)), 4)
+			tries = max(tries - tstep, 4)
 		else
 			to = d * floatpower(step, g)
 	}
@@ -3645,6 +3649,9 @@ nohd_note(k, bool:built)
 		// where no hard door goes, inferno's damage at its floor and the tries at their cap)
 		g_AdRounds = 0
 		g_AdRecent = g_AdSeen = 0
+		g_AdRate = 0.5
+		g_AdGain = 1.0
+		g_AdSide = 0
 	}
 }
 
@@ -3655,12 +3662,14 @@ adapt_path(out[], len)
 
 adapt_load()
 {
-	g_AdRounds = g_AdRecent = g_AdSeen = 0
+	g_AdRounds = g_AdRecent = g_AdSeen = g_AdSide = 0
+	g_AdRate = 0.5
+	g_AdGain = 1.0
 	g_NhN = 0
 	g_AdSig = adapt_sig()
 	if (!g_SbMap[0] || !get_pcvar_num(g_pAdapt) || g_Plan != 2)
 		return
-	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds, recent, seen
+	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds, recent, seen, Float:rate = 0.5, Float:gain = -1.0, side
 	adapt_path(path, charsmax(path))
 	new f = fopen(path, "rt")
 	if (!f)
@@ -3696,6 +3705,15 @@ adapt_load()
 			g_NhFail[g_NhN] = max(0, str_to_num(a[4]))
 			g_NhN++
 		}
+		else if (equal(key, "smooth"))
+		{
+			// (smooth rate gain side: the balance's step, as it was)
+			new a[12], b[12], c[12]
+			parse(line, key, charsmax(key), a, charsmax(a), b, charsmax(b), c, charsmax(c))
+			rate = floatclamp(str_to_float(a), 0.0, 1.0)
+			gain = floatclamp(str_to_float(b), 0.25, 1.0)
+			side = clamp(str_to_num(c), -1, 1)
+		}
 		else if (equal(key, "recent"))
 		{
 			new a[12], b[12]
@@ -3717,6 +3735,19 @@ adapt_load()
 	g_AdRounds = rounds
 	g_AdRecent = recent
 	g_AdSeen = seen
+	// (a file from before the smoothed rate: it starts from the last rounds it kept, at half gain)
+	if (gain < 0.0)
+	{
+		new wins
+		for (new i = 0; i < seen; i++)
+			wins += (recent >> i) & 1
+		rate = seen ? float(wins) / float(seen) : 0.5
+		gain = 0.5
+		side = 0
+	}
+	g_AdRate = rate
+	g_AdGain = gain
+	g_AdSide = side
 	new pDmg = get_cvar_pointer("bb_bot_damage")
 	if (pDmg)
 		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
@@ -3742,8 +3773,8 @@ adapt_save(Float:dmg, tries)
 	if (!f)
 		return
 	g_AdRounds++
-	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^nrecent %d %d^n",
-		g_SbMap, g_AdSig, dmg, tries, g_AdRounds, g_AdRecent, g_AdSeen)
+	fprintf(f, "lsbots 1^n// Loner-Strike: what the Base Builder bots learned on %s (gm_botbuild)^nbases %d^ndamage %.3f^ntries %d^nrounds %d^nrecent %d %d^nsmooth %.3f %.3f %d^n",
+		g_SbMap, g_AdSig, dmg, tries, g_AdRounds, g_AdRecent, g_AdSeen, g_AdRate, g_AdGain, g_AdSide)
 	for (new e = 0; e < g_NhN; e++)
 		fprintf(f, "nohd %.0f %.0f %.0f %d %d^n", g_NhAt[e][0], g_NhAt[e][1], g_NhAt[e][2], g_NhBuilt[e], g_NhFail[e])
 	fclose(f)

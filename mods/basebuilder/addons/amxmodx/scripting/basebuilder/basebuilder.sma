@@ -333,6 +333,8 @@ public plugin_init(){
 	// CZ bots: specialbot=true so these also fire for bots
 	RegisterHam(Ham_Spawn, 		"player", 		"ham_Spawn",			true, true);
 	RegisterHam(Ham_TakeDamage, 	"player", 		"ham_TakeDamage",		false, true);
+	// Loner-Strike fix: a knife doesn't reach through a wall (ham_KnifeWall)
+	RegisterHam(Ham_TraceAttack, 	"player", 		"ham_KnifeWall",		false, true);
 	RegisterHam(Ham_Item_Deploy, 	"weapon_c4", 		"ham_ItemC4Deploy", 		true);
 	RegisterHam(Ham_TakeDamage, 	"info_target",		"ham_TakeDamageEnt",		false);
 	RegisterHam(Ham_Use, 		"func_button", 		"ham_UseButtonEnt",		false);
@@ -528,6 +530,46 @@ public return_botClone(ent){
 	return createClone(ent);
 }
 // Loner-Strike: saved bases (gm_botbuild_bases.inc): who may save them, and their menu
+// Loner-Strike fix: a knife doesn't reach through a wall. The game's knife falls back on a hull trace from the
+// eye, half a player wide either side: a zombie pressed against a 10-unit block panel already has it through
+// the panel, and a builder within ~70 behind the wall was knifed with no gap anywhere - people and bots alike
+// (bot sims: 0.3-0.8 builders a round on castle and aztec before any breach). Stopped at the trace, so no
+// blood or hit either
+public ham_KnifeWall(victim, attacker, Float:damage, Float:dir[3], tr, damagebits){
+	if (!isPlayer(attacker) || attacker == victim || !is_user_alive(attacker) || !is_user_alive(victim)) return HAM_IGNORED;
+	if (get_user_team(attacker) != USER_ZOMBIE || get_user_team(victim) == USER_ZOMBIE || get_user_weapon(attacker) != CSW_KNIFE) return HAM_IGNORED;
+	return knifeWalled(attacker, victim) ? HAM_SUPERCEDE : HAM_IGNORED;
+}
+
+// Whether a wall stands between a zombie's eye and every part of a builder it knifes (its eyes, middle, legs,
+// and a little either side): the knife's own line got there through nothing, its hull trace through a wall
+stock bool:knifeWalled(attacker, victim){
+	new Float:eye[3], Float:ofs[3], Float:at[3], Float:mid[3], Float:f;
+	pev(attacker, pev_origin, eye);
+	pev(attacker, pev_view_ofs, ofs);
+	eye[2] += ofs[2];
+	pev(victim, pev_origin, mid);
+	new Float:dx = mid[0] - eye[0], Float:dy = mid[1] - eye[1], Float:d = floatsqroot(dx * dx + dy * dy);
+	if (d < 1.0) return false;
+	static const Float:UP[] = { 17.0, 0.0, -20.0 };
+	static const Float:SIDE[] = { 0.0, 10.0, -10.0 };
+	for (new u = 0; u < sizeof UP; u++) {
+		for (new s = 0; s < sizeof SIDE; s++) {
+			at[0] = mid[0] - dy / d * SIDE[s];
+			at[1] = mid[1] + dx / d * SIDE[s];
+			at[2] = mid[2] + UP[u];
+			engfunc(EngFunc_TraceLine, eye, at, IGNORE_MONSTERS, attacker, 0);
+			get_tr2(0, TR_flFraction, f);
+			if (f >= 1.0) return false;
+		}
+	}
+	// (bot sims: counted in the log with gm_botbuild_debug on)
+	static pDbg;
+	if (!pDbg) pDbg = get_cvar_pointer("gm_botbuild_debug");
+	if (pDbg && get_pcvar_num(pDbg)) log_amx("[bb] a knife through a wall stopped: %n at %.0f %.0f %.0f on %n %.0f away", attacker, eye[0], eye[1], eye[2], victim, d);
+	return true;
+}
+
 stock bool:lsBases(id, const func[]){
 	if(callfunc_begin(func, "gm_botbuild.amxx") != 1) return false;
 	callfunc_push_int(id);
