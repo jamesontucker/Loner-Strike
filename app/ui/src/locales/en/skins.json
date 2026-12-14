@@ -201,8 +201,10 @@
     "removing": "Taking off…",
     "sent": "Sent to {{server}}. It loads from the next map.",
     "removed": "Taken off {{server}} from the next map.",
-    "note": "On a server the skin goes in under its own name. Players download it when they join (and from FastDL when it's set up). A weapon skin is for everyone; a player model is for its team.",
-    "menu": "Send to my server…"
+    "note": "On a server the skin goes in under its own name. Players download it when they join (and from FastDL when it's set up). A weapon skin is for everyone; a player model is worn only by its own class (a GIGN skin by GIGN players).",
+    "menu": "Send to my server…",
+    "czOnly": "Condition Zero class",
+    "czOnlyWhy": "This server runs Counter-Strike 1.6, where nobody plays this Condition Zero class."
   },
   "shareKind": "{{weapon}} skin",
   "shareFacts": {

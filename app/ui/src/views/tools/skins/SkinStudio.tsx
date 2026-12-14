@@ -991,8 +991,8 @@ function ServerList({ id }: { id: string }) {
     <ul className="sks-servers" aria-label={tx("servers.button")}>
       {all.map((v) => (
         <li key={v.id}>
-          <span>{v.name}</span>
-          <BusyButton className="btn small" busy={busy === v.id} disabled={!!busy} label={tx(v.on ? "servers.remove" : "servers.send")} busyLabel={tx(v.on ? "servers.removing" : "servers.sending")} onClick={() => void go(v.id, v.on, v.name)} />
+          <span>{v.name}{v.fits === false && !v.on && <small className="muted"> · {tx("servers.czOnly")}</small>}</span>
+          <BusyButton className="btn small" busy={busy === v.id} disabled={!!busy || (v.fits === false && !v.on)} title={v.fits === false && !v.on ? tx("servers.czOnlyWhy") : undefined} label={tx(v.on ? "servers.remove" : "servers.send")} busyLabel={tx(v.on ? "servers.removing" : "servers.sending")} onClick={() => void go(v.id, v.on, v.name)} />
         </li>
       ))}
       <li className="muted small-note">{tx("servers.note")}</li>

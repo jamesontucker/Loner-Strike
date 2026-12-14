@@ -7,9 +7,13 @@
 	and lists them in data/gamemodes/content.ini; this loads them, so players download
 	them when they join, and swaps them in:
 	    weapon <weapon_x> <who> <v model or -> <p model or -> <w model or ->
-	    player <who> <model name>
+	    player <who> <model name> [class]
 	who: all, ct, t or admin. A weapon's view and player models change when it's drawn;
-	its world model (on the ground) only for "all". Player models are set at each spawn.
+	its world model (on the ground) only for "all". Player models are set at each spawn and round.
+	A player model with a class (urban, gsg9, sas, gign, spetsnaz, terror, leet, arctic,
+	guerilla, militia) is worn only by players who picked that class (a skin made for GIGN shows
+	on GIGN only); one for that class wins over one for the whole team. A player whose model
+	this set gets his own back when no line fits him any more (another team or class).
 	Modes with their own models win: nothing is swapped in the zombie modes, Base Builder,
 	Paintball or Hide and Seek, and Superhero and Warcraft 3 keep their own player models
 	(heroes and races that change how you look) but still get the weapon skins.
@@ -27,20 +31,24 @@
 #include <hamsandwich>
 
 #define PLUGIN  "Server skins and models"
-#define VERSION "1.0"
+#define VERSION "1.1"
 #define AUTHOR  "Loner-Strike"
 
 #define MAX_ITEMS 64
 // m_pPlayer on a weapon (Linux needs 4 more)
 #define OFFSET_WEAPON_OWNER 41
 #define LINUX_DIFF_WEAPON 4
+#define TASK_MODEL 51200
+#define TASK_ROUND 51199
 
 enum { WHO_ALL, WHO_CT, WHO_T, WHO_ADMIN }
 
 new g_WeaponClass[MAX_ITEMS][32], g_WeaponWho[MAX_ITEMS], g_V[MAX_ITEMS][96], g_P[MAX_ITEMS][96], g_W[MAX_ITEMS][96], g_WOriginal[MAX_ITEMS][64]
 new g_Weapons
-new g_PlayerModel[MAX_ITEMS][32], g_PlayerWho[MAX_ITEMS]
+new g_PlayerModel[MAX_ITEMS][32], g_PlayerWho[MAX_ITEMS], CsInternalModel:g_PlayerClass[MAX_ITEMS]
 new g_Players
+// the model this set on each player ("" none): put back when no line fits him any more
+new g_Set[33][32]
 new bool:g_Off, bool:g_NoPlayers
 new g_MaxModel, g_MaxSound, g_MaxGeneric
 
@@ -100,9 +108,18 @@ public plugin_precache()
 			formatex(file, charsmax(file), "models/player/%s/%s.mdl", b, b)
 			if (!file_exists(file, true))
 				continue
+			// (a class the line names that isn't one: the line is skipped, never the whole team)
+			new CsInternalModel:cl = CS_DONTCHANGE
+			if (c[0])
+			{
+				cl = class_of(c)
+				if (cl == CS_DONTCHANGE)
+					continue
+			}
 			precache_model(file)
 			copy(g_PlayerModel[g_Players], charsmax(g_PlayerModel[]), b)
 			g_PlayerWho[g_Players] = who_of(a)
+			g_PlayerClass[g_Players] = cl
 			g_Players++
 		}
 	}
@@ -138,7 +155,12 @@ public plugin_init()
 		}
 	}
 	if (g_Players)
-		RegisterHam(Ham_Spawn, "player", "fw_Spawn", 1)
+	{
+		RegisterHamPlayer(Ham_Spawn, "fw_Spawn", 1) // (bots too: RegisterHam on "player" misses them)
+		// each new round too: the game respawns everyone without the spawn hook firing, and a team
+		// or class picked since then (a team swap, a plugin's move) shows from that round on
+		register_event("HLTV", "ev_NewRound", "a", "1=0", "2=0")
+	}
 }
 
 public plugin_cfg()
@@ -213,19 +235,96 @@ public fw_SetModel(ent, const model[])
 	return FMRES_IGNORED
 }
 
+public client_disconnected(id)
+{
+	g_Set[id][0] = 0
+	remove_task(TASK_MODEL + id)
+}
+
 public fw_Spawn(id)
 {
 	if (!is_user_alive(id))
 		return HAM_IGNORED
+	apply_model(id)
+	// (again a moment later: a plugin that moved him to another team or class this round, like a
+	// team swap, has the game set that class's model after the spawn)
+	remove_task(TASK_MODEL + id)
+	set_task(0.2, "task_model", TASK_MODEL + id)
+	return HAM_IGNORED
+}
+
+public ev_NewRound()
+{
+	remove_task(TASK_ROUND)
+	set_task(0.2, "task_round", TASK_ROUND)
+}
+
+public task_round()
+{
+	new players[32], n
+	get_players(players, n, "a")
+	for (new i = 0; i < n; i++)
+		apply_model(players[i])
+}
+
+public task_model(task)
+{
+	new id = task - TASK_MODEL
+	if (is_user_alive(id))
+		apply_model(id)
+}
+
+apply_model(id)
+{
+	// the class he picked (cs_set_user_model doesn't change it)
+	new CsInternalModel:cl = CS_DONTCHANGE
+	cs_get_user_team(id, cl)
+	new pick = -1
 	for (new i = 0; i < g_Players; i++)
 	{
-		if (who_fits(id, g_PlayerWho[i]))
+		if (!who_fits(id, g_PlayerWho[i]))
+			continue
+		if (g_PlayerClass[i] != CS_DONTCHANGE)
 		{
-			cs_set_user_model(id, g_PlayerModel[i])
-			break
+			if (g_PlayerClass[i] == cl)
+			{
+				pick = i
+				break
+			}
 		}
+		else if (pick == -1)
+			pick = i
 	}
-	return HAM_IGNORED
+	new now[32]
+	cs_get_user_model(id, now, charsmax(now))
+	if (pick >= 0)
+	{
+		if (!equal(now, g_PlayerModel[pick]))
+			cs_set_user_model(id, g_PlayerModel[pick])
+		copy(g_Set[id], charsmax(g_Set[]), g_PlayerModel[pick])
+	}
+	else if (g_Set[id][0])
+	{
+		// (only when he still wears ours: a model another plugin gave him stays)
+		if (equal(now, g_Set[id]))
+			cs_reset_user_model(id)
+		g_Set[id][0] = 0
+	}
+}
+
+CsInternalModel:class_of(const s[])
+{
+	if (equal(s, "urban")) return CS_CT_URBAN
+	if (equal(s, "gsg9")) return CS_CT_GSG9
+	if (equal(s, "sas")) return CS_CT_SAS
+	if (equal(s, "gign")) return CS_CT_GIGN
+	if (equal(s, "spetsnaz")) return CZ_CT_SPETSNAZ
+	if (equal(s, "terror")) return CS_T_TERROR
+	if (equal(s, "leet")) return CS_T_LEET
+	if (equal(s, "arctic")) return CS_T_ARCTIC
+	if (equal(s, "guerilla")) return CS_T_GUERILLA
+	if (equal(s, "militia")) return CZ_T_MILITIA
+	return CS_DONTCHANGE
 }
 
 who_of(const s[])

@@ -21,7 +21,7 @@ export type SkinLayer = {
   shape?: { shape: "stripe" | "stripes" | "circle" | "star" | "chevron" | "tag"; color: string; color2?: string | null };
 };
 export type DecalTexture = { index: number; x: number; y: number; w: number; h: number; png: string };
-export type SkinServer = { id: string; name: string; remote: boolean; game: string; on: boolean };
+export type SkinServer = { id: string; name: string; remote: boolean; game: string; on: boolean; /** false: a Condition Zero class's skin and a 1.6 server (nobody plays that class there) */ fits?: boolean };
 export type SkinTexture = { index: number; name: string; width: number; height: number; flags: number; masked: boolean; chrome: boolean; png: string; islands: string };
 export type ModelTextures = { path: string; name: string; textures: SkinTexture[] };
 export type SavedSkin = { id: string; name: string; weapon: string; created: number; applied: boolean; textures: number; stickers?: number; thumb?: string; earned?: { label?: string } | null };

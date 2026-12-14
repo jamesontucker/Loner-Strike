@@ -1332,6 +1332,18 @@ def build_item(model, gb, facts, sizes, manifest):
     return it
 
 
+def skin_weapon_matches(item):
+    """A skin entry's weapon (from loner-strike.json) must be the one its checked skin file is
+    for (checks.skinWeapons, from formats_runner): the app's weapon filter and search use it."""
+    if item.get("kind") != "skin":
+        return
+    said = (item.get("skin") or {}).get("weapon")
+    got = (item.get("checks") or {}).get("skinWeapons") or []
+    if len(got) != 1 or got[0] != said:
+        found = got[0] if got else "none"
+        raise Reject(422, f"The package's loner-strike.json says the skin is for {said}, but its skin file is for {found}. Make it again with Publish.")
+
+
 # ---- rate limits ----------------------------------------------------------------------------
 
 def visitor_key(ip):
@@ -2219,6 +2231,9 @@ class Community:
         item = build_item(model, gb, dict(facts, file=f), sizes, manifest)
         # the files themselves, one by one (kept with the entry; not part of the index)
         item["checks"] = self.check_files(model, gb, f, facts["kind"])
+        # a skin is listed for the weapon its skin file is for (Community's per-weapon filter
+        # trusts it): the package's loner-strike.json can't say another
+        skin_weapon_matches(item)
         # every creature the entry lists must be defined in the package's creatures.ini
         missing = [c["name"] for c in item.get("creatures", []) if c["name"] not in item["checks"].get("creatures", [])]
         if missing:
@@ -2285,6 +2300,8 @@ class Community:
             raise Reject(422, result.get("error") or "The package couldn't be checked.")
         log(f"checked {key_of(model, gb)}: {result['files']} files")
         out = {"files": result["files"], "kinds": result["kinds"], "bytes": f["size"], "at": now()}
+        if isinstance(result.get("skinWeapons"), list):
+            out["skinWeapons"] = [w for w in result["skinWeapons"] if isinstance(w, str)][:4]
         if isinstance(result.get("npcFiles"), list):
             out["npcFiles"] = [r for r in result["npcFiles"] if isinstance(r, str)][:64]
         if isinstance(result.get("creatures"), list):

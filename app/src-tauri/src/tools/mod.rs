@@ -49,6 +49,7 @@ pub mod weaponlayer;
 pub mod weaponassets;
 pub mod weaponviz;
 pub mod weaponskins; // 2.0: Skin Studio (new textures on weapon models, client-side)
+pub mod skintrim; // 2.0: Career's MVP gold trim (a recolor of each stock weapon's trim islands)
 pub mod playerskins; // 2.0: Skin Studio stickers' ready-made places, clan patches for Career, skins made by code
 pub mod classes; // Class Studio (docs/CLASSES.md): classes.ini, per-mode lists, model check
 pub mod classviz;

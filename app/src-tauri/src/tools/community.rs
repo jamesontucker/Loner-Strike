@@ -10,7 +10,8 @@
 //! which pages were pulled. When the index can't be reached, the last copy that could be read
 //! is used; with none, GameBanana's tag search alone (no badges).
 //!
-//! - `GET  /api/tools/community/browse?kind=&q=&sort=&refresh=1`  creations, newest index first
+//! - `GET  /api/tools/community/browse?kind=&q=&sort=&weapon=&refresh=1`  creations, newest index first
+//!   (weapon: weapon skins for one weapon; skinWeapons: the weapons the skins found are for)
 //! - `GET  /api/tools/community/item/:model/:id`                  one creation (`model`: mod|spray)
 //! - `POST /api/tools/community/try {model, id, file?}`           installs it with the app's own
 //!   installer (gamebanana.rs: only map content, nothing that runs code); the page follows the
@@ -1228,6 +1229,8 @@ pub fn entry(hit: Option<&Hit>, it: Option<&Item>, revoked: bool, have: &HashSet
         "creatures": it.map(|i| i.creatures.len()).unwrap_or(0),
         // Practice: a drill's kind, map and spots
         "drill": it.and_then(|i| i.drill.clone()),
+        // Skin Studio: the weapon (or player model, or hands) a skin is for, and its name
+        "skin": it.and_then(|i| i.skin.as_ref()).map(|k| json!({"weapon": k.weapon, "label": super::weaponskins::target_label(&k.weapon)})),
         "trust": tr,
         "canTry": tr.allowed && kind.can_install(),
         "url": model.url(id),
@@ -1259,7 +1262,7 @@ pub fn merge(idx: &Index, hits: &[Hit], have: &HashSet<String>, kind: Option<Kin
     let q = q.trim().to_lowercase();
     out.retain(|v| {
         kind.is_none_or(|k| v["kind"] == json!(k))
-            && (q.is_empty() || ["name", "author", "summary", "map"].iter().any(|f| v[f].as_str().is_some_and(|x| x.to_lowercase().contains(&q))) || v["modes"].as_array().is_some_and(|m| m.iter().any(|x| x.as_str() == Some(q.as_str()))))
+            && (q.is_empty() || ["name", "author", "summary", "map"].iter().any(|f| v[f].as_str().is_some_and(|x| x.to_lowercase().contains(&q))) || v["modes"].as_array().is_some_and(|m| m.iter().any(|x| x.as_str() == Some(q.as_str()))) || skin_matches(v, &q))
     });
     let num = |v: &Value, k: &str| v[k].as_i64().unwrap_or(0);
     match sort {
@@ -1270,6 +1273,48 @@ pub fn merge(idx: &Index, hits: &[Hit], have: &HashSet<String>, kind: Option<Kin
     // the team's picks first, then pages in the index, keeping the chosen order within each
     out.sort_by_key(|v| (!v["badges"].as_array().is_some_and(|b| b.contains(&json!("featured"))), !v["listed"].as_bool().unwrap_or(false)));
     out
+}
+
+/// Letters and digits only, lower case: "AK-47", "ak47" and "ak 47" are the same search.
+fn plain(s: &str) -> String {
+    s.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
+}
+
+/// A search that names the weapon a skin is for (its name, AK-47, or its id, ak47; deagle,
+/// desert eagle, gign...).
+fn skin_matches(v: &Value, q: &str) -> bool {
+    let q = plain(q);
+    !q.is_empty() && ["weapon", "label"].iter().any(|f| v["skin"][f].as_str().is_some_and(|x| plain(x.trim_start_matches("custom:").trim_start_matches("player:")).contains(&q)))
+}
+
+/// Weapon skins for one weapon only (`weapon`: a skin's weapon as Skin Studio names it, ak47,
+/// player:gign, hands; or "custom" for any Weapon Studio weapon). Other kinds are left out.
+pub fn only_weapon(items: Vec<Value>, weapon: &str) -> Vec<Value> {
+    let weapon = weapon.trim().to_ascii_lowercase();
+    if weapon.is_empty() {
+        return items;
+    }
+    items
+        .into_iter()
+        .filter(|v| v["kind"] == json!("skin") && v["skin"]["weapon"].as_str().is_some_and(|w| w == weapon || (weapon == "custom" && w.starts_with("custom:"))))
+        .collect()
+}
+
+/// The weapons the weapon skins in a list are for, each with how many: [{weapon, label, count}],
+/// stock weapons in Skin Studio's order, then player models, the hands, and Weapon Studio
+/// weapons together as "custom".
+pub fn skin_weapons(items: &[Value]) -> Vec<Value> {
+    let mut counts: Vec<(String, String, u32)> = Vec::new();
+    for v in items.iter().filter(|v| v["kind"] == json!("skin")) {
+        let Some(w) = v["skin"]["weapon"].as_str() else { continue };
+        let (key, label) = if w.starts_with("custom:") { ("custom".to_string(), "Weapon Studio weapons".to_string()) } else { (w.to_string(), super::weaponskins::target_label(w)) };
+        match counts.iter_mut().find(|c| c.0 == key) {
+            Some(c) => c.2 += 1,
+            None => counts.push((key, label, 1)),
+        }
+    }
+    counts.sort_by_key(|(k, _, _)| super::weaponskins::facet_order(k));
+    counts.into_iter().map(|(weapon, label, count)| json!({"weapon": weapon, "label": label, "count": count})).collect()
 }
 
 /// Lower-case names of the maps in the player's game (and cstrike, for Condition Zero).
@@ -1294,6 +1339,9 @@ struct BrowseQ {
     q: String,
     #[serde(default)]
     sort: String,
+    /// weapon skins for one weapon (skin_weapons' `weapon`); "" all
+    #[serde(default)]
+    weapon: String,
     #[serde(default)]
     refresh: Option<String>,
 }
@@ -1312,6 +1360,10 @@ async fn api_browse(State(st): State<Shared>, Query(q): Query<BrowseQ>) -> Respo
             let have = game.as_deref().map(maps_here).unwrap_or_default();
             let kind = Kind::parse(&q.kind);
             let mut items = merge(&idx, &hits, &have, kind, &q.q.chars().take(60).collect::<String>(), &q.sort);
+            // the weapons the skins found are for (before the weapon filter, so the choice can change)
+            let weapons = skin_weapons(&items);
+            let items_for = q.weapon.chars().take(40).collect::<String>();
+            items = only_weapon(items, &items_for);
             // a creation made for the other game only is marked (P5, QA4-G F5)
             if let Some(gid) = game.as_deref().map(game_id) {
                 for row in &mut items {
@@ -1319,7 +1371,7 @@ async fn api_browse(State(st): State<Shared>, Query(q): Query<BrowseQ>) -> Respo
                     row["otherGame"] = json!(other);
                 }
             }
-            Ok(json!({"game": game.as_deref().map(game_id), "items": items, "index": src, "gamebanana": gb, "indexUpdated": idx.updated, "tag": format!("{TAG_TITLE}: {TAG_VALUE}")}))
+            Ok(json!({"game": game.as_deref().map(game_id), "items": items, "skinWeapons": weapons, "index": src, "gamebanana": gb, "indexUpdated": idx.updated, "tag": format!("{TAG_TITLE}: {TAG_VALUE}")}))
         })
         .await,
     )
@@ -4400,6 +4452,44 @@ mod tests {
         assert_eq!(names, ["Floor is lava", "Jetpacks", "unknown mode"]);
         // offline: the index alone still lists
         assert_eq!(merge(&idx, &[], &have, None, "", "new").len(), 4);
+    }
+
+    #[test]
+    fn weapon_skins_by_weapon() {
+        let skin = |gb: i64, name: &str, weapon: &str| -> Item {
+            serde_json::from_value(json!({"kind": "skin", "model": "Mod", "gb": gb, "name": name, "author": "jam", "added": gb, "updated": gb, "status": "listed",
+                                          "skin": {"weapon": weapon, "textures": 2, "models": 3}})).unwrap()
+        };
+        let mut idx = parse_index(INDEX.as_bytes()).unwrap();
+        idx.items.extend([skin(501, "Pink rifle", "ak47"), skin(502, "Tiger", "awp"), skin(503, "Gold one", "ak47"), skin(504, "Blue vest", "player:gign"),
+                          skin(505, "Disc look", "custom:gb7_disc"), skin(506, "Gloves", "hands")]);
+        let have = HashSet::new();
+        let skins = merge(&idx, &[], &have, Some(Kind::Skin), "", "new");
+        assert_eq!(skins.len(), 6);
+        let ak = skins.iter().find(|v| v["id"] == 501).unwrap();
+        assert_eq!((ak["skin"]["weapon"].as_str(), ak["skin"]["label"].as_str()), (Some("ak47"), Some("AK-47")));
+        // the facets: each weapon once with its count, Skin Studio's order, Weapon Studio's together
+        let f = skin_weapons(&skins);
+        let got: Vec<(&str, u64)> = f.iter().map(|x| (x["weapon"].as_str().unwrap(), x["count"].as_u64().unwrap())).collect();
+        assert_eq!(got, [("ak47", 2), ("awp", 1), ("player:gign", 1), ("hands", 1), ("custom", 1)]);
+        assert_eq!(f[2]["label"], "GIGN");
+        // one weapon
+        let ids = |v: &[Value]| v.iter().map(|x| x["id"].as_i64().unwrap()).collect::<Vec<_>>();
+        let mut only = ids(&only_weapon(skins.clone(), "ak47"));
+        only.sort();
+        assert_eq!(only, [501, 503]);
+        assert_eq!(ids(&only_weapon(skins.clone(), "custom")), [505]);
+        assert_eq!(ids(&only_weapon(skins.clone(), "player:gign")), [504]);
+        assert_eq!(only_weapon(skins.clone(), "").len(), 6, "no filter");
+        assert!(only_weapon(merge(&idx, &[], &have, None, "", "new"), "ak47").iter().all(|v| v["kind"] == "skin"), "only skins under a weapon");
+        // a search names the weapon: its name or its id, any spelling
+        for q in ["AK-47", "ak47", "ak 47"] {
+            let mut got = ids(&merge(&idx, &[], &have, Some(Kind::Skin), q, "new"));
+            got.sort();
+            assert_eq!(got, [501, 503], "{q}");
+        }
+        assert_eq!(ids(&merge(&idx, &[], &have, None, "gign", "new")), [504]);
+        assert_eq!(ids(&merge(&idx, &[], &have, Some(Kind::Skin), "disc", "new")), [505]);
     }
 
     #[test]

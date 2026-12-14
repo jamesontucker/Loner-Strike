@@ -11,7 +11,8 @@ export type SkinPlan = {
   spot: string;
   size: number;
   opacity: number;
-  show: { text?: string; style?: string; crest?: boolean; star?: boolean };
+  /** trim: the app recolors the gun's trim gold (tools/skintrim.rs); the drawn MVP sticker is only its fallback */
+  show: { text?: string; style?: string; crest?: boolean; star?: boolean; trim?: boolean };
   skin?: string | null;
   gone?: boolean | null;
   earned?: { label?: string };

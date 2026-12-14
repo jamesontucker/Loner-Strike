@@ -410,7 +410,9 @@ impl MapStore {
             for it in crate::servercontent::load(&self.game_dir) {
                 out.push(json!({"mod": it["mod"], "section": it["section"], "name": it["name"], "author": it["author"], "url": it["url"],
                                 "date": it["date"], "local": false, "files": it["files"].as_array().map(|f| f.len()).unwrap_or(0),
-                                "who": it["who"], "on": it["on"], "server": true}));
+                                "who": it["who"], "on": it["on"], "server": true, "class": it["class"],
+                                // a player model can be for one class (the ones this server's game has)
+                                "classes": if it["player"].is_string() { json!(crate::servercontent::classes_for(&self.game_dir)) } else { Value::Null }}));
             }
         }
         out.sort_by_key(|v| std::cmp::Reverse(v["date"].as_i64().unwrap_or(0)));

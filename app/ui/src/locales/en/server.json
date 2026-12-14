@@ -149,6 +149,7 @@
   },
   "botfriends": {
     "already": "That one is your friend already.",
+    "badMic": "A mic habit is loves talking, sometimes, rarely, or automatic.",
     "badTeam": "A friend plays with you, against you, or on a random team.",
     "couldntSave": "Couldn't save your bot friends ({{reason}}).",
     "couldntWriteGame": "Saved, but couldn't write your friends into the game ({{reason}}).",
@@ -1312,7 +1313,9 @@
   "servercontent": {
     "couldntFindTheServer": "Couldn't find the server.",
     "couldntSaveContentIni": "Couldn't save content.ini ({{reason}}).",
+    "czClassOnCs": "Nobody plays {{class}} on this server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.",
     "isntServer": "That isn't on this server.",
+    "onlyPlayerModelsClass": "Only a player model can be for one class.",
     "onlyWeaponSkinsAndPlayer": "Only weapon skins and player models can be used on a server.",
     "thatDownloadHasNoPlayer": "That download has no player model (.mdl) in it.",
     "thatDownloadHasNoWeapon": "That download has no weapon models (v_, p_ or w_ files) to use on a server.",
