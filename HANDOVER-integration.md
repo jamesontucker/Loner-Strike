@@ -803,6 +803,20 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   `python3 scripts/i18n-rust.py` (then `--check`), and `python3 scripts/i18n-game-to-app.py --check`.
   English only for now: botmemory.json, rules.json playBases, BBS_PLAY. Needs a person: NEEDS-A-PERSON.md "What bots remember,
   saved bases on servers, rcon (memfix-120)".
+- **Era retakes and saves (retake agent, 2026-12-14): brain tac-retake 683d51df, 55e608bf, 9d9e3d5f, 3c093fc7, 978f1e26** (branch
+  tac-retake, worktree ~/regamedll-retake, off ls-120cut10 7dc42f1f; fast-forwards it, only cs_bot.h, cs_bot_ls_doctrine.cpp,
+  cs_bot_ls_team.cpp (LsRetakeApproach stands aside when LsRtSplitsHere()) and the new header cs_bot_ls_retake_data.h (included
+  by cs_bot_ls_doctrine.cpp only - no build-list change). **Doctrine default change: bot_ls_doctrine 12221 -> 192445** (+16384
+  real exit-kill save spots, +32768 retake vs eco: HEs from two angles then a wallbang, +131072 timed split by the real ways in /
+  one-lane smoke + one flash; the regroup 8192 and the compass split stand aside while it runs). Off behind their switches:
+  65536 fake-defuse gate, 262144 dust2 B call (window + B doors). The per-map table comes from 18k real demo rounds
+  (tactics-research tools/retake_mine.py -> notes/retake_mine.json -> tools/retake_table.py) for dust2, nuke, train, cbble,
+  tuscan (+ inferno ways/nades, not its save spots); other maps use the nav-derived fallbacks. A/B (plain bots, $800, 120 r/arm,
+  PC F:\ls-retake, CT side vs 12221 with pooled controls): each switch within 5 points on every map it applies to; together:
+  dust2 +4.8, inferno +6.2, nuke -2.6. New log lines LS_RT ... (behavior counts; old paths log too). No app or MCP change
+  (bot_ls_doctrine isn't exposed). Details: COVERAGE.md rows d2-rt-*, rt-*; NEEDS-A-PERSON.md has the in-game checks. Test
+  DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
+
 ## Queued for c12 (post-c11 items, nothing merged)
 - **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
   fdd64f03d; worktree ~/loner-strike-vpack2). PACK {version "2c", https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip, sha256
