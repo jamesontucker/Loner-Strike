@@ -1273,7 +1273,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   deck.couldntOpenTheKeyboard. **Needs a person:** NEEDS-A-PERSON.md "Steam Deck out of beta" (real Deck: keyboard, Game
   Mode app + Play from it, the controller table, Valve's own layout / show_osk, overlay). Screenshots:
   ~/loner-strike-bench/deck-shots/ (play-deck-*, settings-deck-keyboard, first-run-*-1024x576, wk-* = real WebKitGTK).
-- **Base Builder final pass + follow-ups (bases agent, 2026-12-14): bases-120 d25f53f93..20f9fd4a6, 11 commits** (c11 took up
+- **Base Builder final pass + follow-ups (bases agent, 2026-12-14): bases-120 d25f53f93..a33a91e2b, 13 commits** (c11 took up
   to d25f53f93). The final pass (89da154ab..08ffaa2be: fetches, bases whose hard door never goes, gm_botbuild_per_base +
   Rules row/MCP, stubborn zombies) is described under "Queued for c11" above. Follow-ups since 08ffaa2be: b239cd223
   (adapt: smoothed win rate + damped gain, tries step relative; basebuilder.sma ham_KnifeWall - a zombie's knife does
@@ -1290,6 +1290,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   stopped acking; fix for scripts/career-night-tests/standin.py: diff ~/bbase/standin-split.diff on testbench_ubuntu.
   Measured reliable bursts to a client stay under the 3990-byte buffer (16 players 2.7 KB/frame peak; 32 players 2.4 KB of
   the game's own model updates in one frame at round end and spawn).
+  + **aztec (3dd8aec5f, a33a91e2b):** its builders knifed before any breach were at the plots' corners (the square outside
+  a corner where two walls meet was neither wall's; zombies crouched in). Plot walls along x run PLOT_CORNER 40 past each
+  corner; gm_botbuild_debug logs every such death (positions, eye line, wall cell). 18 aztec rounds: 0.06 a round (was
+  0.65), builders won 14/18 from a start damage of 4.0 (the balance brings it down). No new cvars or strings.
 
 - **Zombie Escape out of beta (ze-grad2 agent, 2026-12-14).** Brain **ls-ze-grad 4cf6b429** (~/regamedll-zegrad2, off ls-120cut11 ac9887df,
   6 commits incl. one revert; ZE-only, every change behind LsZeOn()): 5bbfdcc8 Z9 gap code gets 3bc12458's "water under a gone floor is a way"
