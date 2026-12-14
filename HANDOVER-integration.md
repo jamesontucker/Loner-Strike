@@ -1125,6 +1125,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** NEEDS-A-PERSON.md "Named bots, BotProfile.db import, Career stats export, AI specs (extras-120)".
   Screenshots: ~/loner-strike-bench/extras-shots/ (named bots, previews incl. the stock CZ file, career League/Team, Downloads
   pc/laptop, AI & voice, setup chooser; 1440/1024/390).
+  **F7 additions (sec2 agent, 2026-12-13): extras-120 4f90d2779** (one commit on 447cbacdc): F7-02 api_stats_export takes
+  OnComputer (a signed-in phone gets 403; StatsExport.tsx hides the panel on the phone); F7-03 named bots: fixed_line writes
+  name/arch/traits/unknown words through datafile.rs (identical copy of sec2-120's file, so the merge adds it once), check() errors
+  on an arch or unknown word with a space, bar, quote, ; (arch also =) or control character. Tests the_phone_cant_open_the_stats_export_dialog,
+  hostile_named_bots_never_split_a_line; full suite 1964+2 passed (the 5 known failed), mcp_route_coverage ok. PC tree
+  S:\ls-agents\sec2\repo-x needs core.autocrlf=false (with true, 19 snapshot/people.ini tests fail on CRLF).
 
 - **skins2-120 b3c36a1dc (Skin Studio follow-ups, one commit off test-120 dfcbeaa6b; worktree ~/loner-strike-skins2, sparse;
   PC tree S:\ls-agents\skins2: src, test game copy, cssrv/czsrv test servers, target F:\ls-dev\target-skins).** Details:
@@ -1166,6 +1172,33 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   testing the skins2 agent killed one cmd.exe wrapper of the linuxsafe agent's cargo build by a too-wide pattern (~20:54; its
   cargo kept running and its next step waited on the build lock) - worth a look if linuxsafe's log at that time looks odd.
 
+- **sec2-120 16f75c443 (F7 security audit fixes, sec2 agent, 2026-12-13; one commit off cut11-120 a6b2f4a28; worktree
+  ~/loner-strike-sec2; PC trees S:\ls-agents\sec2\repo + repo-x, warm targets, hidden test server srv\)**. Audit:
+  ~/loner-strike-bench/F7-AUDIT-2026-12.md. Plus the extras-120 commit above (merge both; datafile.rs is the same file in both).
+  - **F7-01 (High)** save::import refuses a control character anywhere in the career (keys too; LF only under site.custom; a
+    night's note/stoplog engine text is made plain instead), a night kind outside save::NIGHT_KINDS and a non-plain map name
+    (archive::safe_map). match_ini: kind from a fixed list (night::ini_kind), every line via datafile::line + a final pass
+    (control chars dropped, 511-byte cap = gm_scrim's lsc_load buffer). **gm_scrim.sma**: lsc_plain_name strips " ; and control
+    chars from bots0/1, humans= and debugpeople names; lsc_cmd_safe guards every bot_add/bot_kick (lsc_bot_add). **Rebuild
+    gm_scrim.amxx** (amxxpc clean, no warnings). **Reproduced on the PC** (copy of the health-check hidden server, 127.0.0.1:27399,
+    -nomaster +sv_lan 1, session 0, stopped after): the audit's career_match.ini with cut11's gm_scrim ran `echo F7PWNED` 10 times;
+    the same file with the fixed gm_scrim: 0 (the name stays one quoted name); the fixed app's own ini for the hostile night
+    (ignored test f7_attack_files, LS_F7_OUT): kind=scrim, no injected line, 0. Results S:\ls-agents\sec2\repro-*.txt.
+  - **F7-02** /api/app/notifications/system-settings and /permission take OnComputer (phone 403; NotifySettings hides both hints
+    on the phone). MCP unaffected (in-process, OnComputer set).
+  - **F7-03** datafile.rs (field/word/line/clean): people_fixed.ini region/arch/trait words, career_talk.ini kind/act/state/map,
+    career_feel.ini every line + milestone kind, co-op humans= without "=".
+  - **F7-04** co-op friend GETs 60 a minute per friend (separate count from the 20 POSTs).
+  - **F7-05** phone: one code a request (a single t= wins over cookies, so a new QR works with an old cookie; several different
+    codes refused uncompared and each counted), same_secret compare, 10 different wrong codes in 10 min per device -> wait
+    60 s doubling to 1 h (a waiting device isn't even compared; a full table drops quiet devices oldest first), listener served
+    with connect info; cookie Max-Age 30 days renewed on every request; Settings line settings.json phone.ownNetwork (English only)
+    + firstVisit reworded. HTTPS left out: a self-signed cert warns on every phone and breaks home-screen use; the practical
+    route is a real certificate per install (plex.direct style DNS + ACME), a separate project.
+  - **Gates:** full suite 1986 passed, the 5 known failed; mcp_route_coverage ok; old_careers_load ok on F:\ls-dev\c9\oldc8\app8 and
+    F:\ls-dev\c10\oldc9\app10 careers (each also exported and imported: none refused); tsc clean; i18n-rust --check (new key
+    career.unsafeCareerFile); Settings screenshot checked (1024/1440). Review: Fable, two rounds, its findings fixed (test
+    player range, line cap, co-op "=", stop evidence, one code a request + table eviction from the coordinator's note).
 - **From the c11 cut (integration, 2026-12-13):**
   - **lstand-120 5290edb9e + brain ls-lstand bb3245e5 - left out of c11** (merge reverted, 2ed555b93): the native bench gate held fewer
     Last Stand waves (ls_outpost 8 bots c10 10,10 vs 4,8; 12 bots 10,10 vs 8,8; ls_lab 8 bots 8,9,6 vs 3,7,7,4; table in CUT c11). For the
@@ -1175,6 +1208,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - **ordersbig-120 c9d98e84b - left out** (86d6f0a2c): with the big model's sha set the app offers a size that isn't on the mirror;
     picking it 404s quietly back to small, no "not available yet" state (F:\ls-dev\c11\orders11.log). Comes back when the model is
     uploaded (user's OK) or the order page can show it isn't available.
+    **2026-12-13: big model UPLOADED** (models/loner-orders-big-1-Q4_K_M.gguf, sha bac9ed49...3ec8, public download checked) -> take
+    ordersbig-120 c9d98e84b in c12. Still worth an "isn't available / download failed" state on the order page for any 404.
   - Base Builder final pass (bases-120 d25f53f93..08ffaa2be) and AI Conversation v5 were queued after the cut began: c12.
   - Nav learning (nav agent): 5580701ca + 2a602b9e7 are in c11 (an analysis whose lines keep coming isn't cut by the RCON check; the
     no-line limit is an hour). The brain's step-1 cost is very uneven on a walked br_port (7170 areas: one 10% chunk 17-20+ min at a full
