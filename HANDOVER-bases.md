@@ -335,3 +335,45 @@ Stand-in (bench castle, scripts/career-night-tests/standin.py from test-120 with
 - NEEDS-A-PERSON.md: "Base Builder bots, final pass" section (6 items).
 Cleanup: PC srv1-8 and the cargo target deleted (S:\ls-agents\bases keeps srv0, win, cs.tgz, mp.dll, scripts, res: 2 GB);
 bench plugins = final gm_botbuild (d11), bbp.amxx out, the bench's brain still the old Dec-7 cs.so.
+
+## Follow-ups (2026-12-13/14) - for c12: castle overshoot, knifing through walls, reliable overflow
+Commits b239cd223, 43a1b742f, f2c261ae8, b6cb364cd (+ this handover commit). Files: gm_botbuild.sma,
+include/gm_botbuild_bases.inc, mods/basebuilder/.../basebuilder.sma, TURBObasebuilder/zombieSystem.inl. No new cvars or
+strings. <map>.bots gains a line "smooth <rate> <gain> <side>" (older files load at half gain).
+1. Balance (adapt): the step's gain grows x1.15 while a smoothed builder-win rate (each round an eighth) stays outside
+   38-62% on one side, comes down x0.7 when the rate turns back 0.06 from its furthest, halves when it crosses, decays
+   x0.95 inside; tries step by how many there are (+1 at 4). Replaces the lifetime-shrinking step + full steps while the
+   last 12 are lopsided, whose lag drove castle 0.64 -> 1.42 damage in nine rounds (33% then 60% pools). A model of the
+   loop (bench ~/bbase/adsim.py) doesn't reproduce castle's swings - the real game drifts more than the model - so the
+   gate below is the evidence.
+2. Knifing through walls: the game's knife falls back on a head-hull trace from the eye; pressed against a 10-unit
+   block panel it is already through and hits a builder up to ~70 behind. basebuilder.sma ham_KnifeWall (Ham_TraceAttack,
+   people and bots alike): a zombie's knife does nothing when no pair of parallel lines 6 apart from its eye reaches
+   the builder's eyes, middle or legs (and 10 either side) - one line slipped through the seam between two panels.
+   Castle's other cause: builders standing on its second camp's hard-door sill, in the slot, knifed from below;
+   hd_off_sill() now pushes a builder standing on a built sill back in (only when the sill is what it stands on).
+   Brain doesn't matter (plugin-side). Gm_botbuild_debug logs "[bb] a knife through a wall stopped".
+3. "Reliable channel overflowed": the stand-in's fault. ReHLDS splits a server packet over the MTU (header
+   0xFFFFFFFE) at busy round starts/ends; standin.py read it as sequence ~2^30, then dropped every later packet as old
+   and never acked again, so the server's reliable queue filled. Bench copy ~/bbase/standin.py reassembles split
+   packets (diff: ~/bbase/standin-split.diff; apply to scripts/career-night-tests/standin.py in test-120): 0 drops in
+   ~2 h at 16 and 32 players, after zombie rounds included (it dropped every 2-3 rounds before). Real 1.6 clients
+   reassemble split packets. Measured with a bench meter (~/bbase/bbn.sma: every reliable message, print and userinfo
+   update to the person), debug off: 16 players, round start up to 2.7 KB in one frame / 3.3 KB in 100 ms (ScoreInfo,
+   TeamInfo, AmmoX, HealthInfo, Account, ScoreAttrib, model userinfo); 32 players, the game's own team-model userinfo
+   updates 2.4 KB in one frame at round end and at the next spawn. A client's reliable buffer holds 3990 bytes between
+   packets, so a full 32-player Base Builder server has ~1.5 KB of margin there. BB's own model refresh (another
+   0.85-1.4 KB at +1 s) is now spread 0.05 s per slot. HUD, prints and gm_botbuild's debug add next to nothing.
+Gate (PC Windows hlds, brain cut10b, 16 bots; 2 servers a map; rounds after 12 warm-up + 24 on the earlier follow-up
+build; pool = 8 visits a server on the final build, f2c261ae8+b6cb364cd):
+| map     | final pool       | earlier follow-up pool (b239cd223) |
+| castle  | 26/48 54% +-7    | 29/48 60% +-7 |
+| aztec   | 30/48 62% +-7    | 24/48 50% +-7 |
+| street  | 28/48 58% +-7    | 28/48 58% +-7 |
+| inferno | 25/48 52% +-7    | 24/48 50% +-7 |
+Aztec's 62% is 0.4 SE over the bar. Builders knifed inside before any breach (fm.py), final pool: castle 0.10 a round
+(was 0.52-0.79), street 0.12 (0.31-0.33), inferno 0.08, aztec 0.65 (0.71-0.79): aztec's plot bases still lose
+builders across their south wall line (victim on the line, zombie 30-60 out, both on the floor) with a clear pair of
+lines between - a real opening at the plot wall the crouch-box check doesn't count, or victims a step outside the plot;
+not settled. Builder sill pushes ~11-13 a round on every map (bots keep stepping onto the sill). No new failure modes;
+out-of-reach 0.8-6 a round as before; no "no bot navigation".
