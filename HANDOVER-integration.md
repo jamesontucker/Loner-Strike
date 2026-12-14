@@ -1273,6 +1273,23 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   deck.couldntOpenTheKeyboard. **Needs a person:** NEEDS-A-PERSON.md "Steam Deck out of beta" (real Deck: keyboard, Game
   Mode app + Play from it, the controller table, Valve's own layout / show_osk, overlay). Screenshots:
   ~/loner-strike-bench/deck-shots/ (play-deck-*, settings-deck-keyboard, first-run-*-1024x576, wk-* = real WebKitGTK).
+- **Base Builder final pass + follow-ups (bases agent, 2026-12-14): bases-120 d25f53f93..20f9fd4a6, 11 commits** (c11 took up
+  to d25f53f93). The final pass (89da154ab..08ffaa2be: fetches, bases whose hard door never goes, gm_botbuild_per_base +
+  Rules row/MCP, stubborn zombies) is described under "Queued for c11" above. Follow-ups since 08ffaa2be: b239cd223
+  (adapt: smoothed win rate + damped gain, tries step relative; basebuilder.sma ham_KnifeWall - a zombie's knife does
+  nothing through a wall, people too; zombieSystem.inl refreshModel spread 0.05 s a slot), 43a1b742f (gain comes down
+  on the way back to even), f2c261ae8 (builders pushed off a hard door's sill; the knife check needs two parallel lines
+  6 apart clear - seams), b6cb364cd (only when the sill is what they stand on), 20f9fd4a6 (HANDOVER-bases.md). Files
+  added by the follow-ups: basebuilder.sma, TURBObasebuilder/zombieSystem.inl (+ gm_botbuild.sma, gm_botbuild_bases.inc).
+  New cvar (final pass): gm_botbuild_per_base; strings GMS_GM_BOTBUILD_PER_BASE(_V), rules.json gm_botbuild_per_base
+  (English only - translate). <map>.bots gains "smooth rate gain side" (old files load).
+  Gate (PC, cut10b brain, 16 bots, 48 rounds a map on the final build): castle 54%, aztec 62%, street 58%, inferno 52%,
+  all +-7. Builders knifed inside before a breach: castle 0.10/round (was 0.5-0.8), street 0.12, inferno 0.08; aztec
+  still 0.65 (plot walls, not settled - see ~/loner-strike-bases/HANDOVER-bases.md). **"Reliable channel overflowed" was
+  the stand-in, not the game:** standin.py didn't reassemble ReHLDS split packets (0xFFFFFFFE) at busy round starts and
+  stopped acking; fix for scripts/career-night-tests/standin.py: diff ~/bbase/standin-split.diff on testbench_ubuntu.
+  Measured reliable bursts to a client stay under the 3990-byte buffer (16 players 2.7 KB/frame peak; 32 players 2.4 KB of
+  the game's own model updates in one frame at round end and spawn).
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
