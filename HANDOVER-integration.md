@@ -879,16 +879,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Class loadouts: a class with `weapons = lsw:marksman_carbine` hands it to bots at spawn (7 bots firing it within 10 s,
   Deathmatch); the class check asks for the lsw: prefix (the Class Studio Weapons tab writes it).
 - **AI Conversation v5 (C14, the AI Conversation agent, 2026-12-13; moved from the c11 queue, the coordinator: c11 was already
-  mid-way): chat5-120 7f775decb, 2a215c5d9, dde8a310a, 52a0c39ae, e87a2f2bc** (off
+  mid-way): chat5-120 7f775decb, 2a215c5d9, dde8a310a, 52a0c39ae, e87a2f2bc, cce90ccb6** (off
   test-120 dfcbeaa6b; worktree ~/loner-strike-chat5). Models (warm start from v4's SFT LoRAs on mix5 = every v5 row + no-[can]
   order copies + a 30k replay; Light SFT only, Full SFT + DPO on pairs5): **Full v5** PC F:\ls-ai-full5\loner-chatty-full-v5.gguf
   (= S:\ls-agents\chat5\full5-dpo-Q4_K_M.gguf), 1,322,976,224 bytes, sha256 ae5eac95b5997c7e7aea281b062bf425ab41e08e937940fc25509eb4b3d9a93a;
   **Light v5** F:\ls-ai-light5\loner-chatty-light-v5.gguf (= light5-sft-Q4_K_M.gguf), 547,308,512 bytes, sha256
-  d64c126eb2185924156c15e802c6aaec0fc2f11bbd0574b44e6ddb7949fec026. **Not uploaded** (the user's OK first): upload script, not run,
-  ~/loner-strike-sim/banter/train/upload5.sh (names models/loner-chatty-{light,full}-v5-Q4_K_M.gguf, no overwrite, checks the
-  public sha256); after it, fill the two url fields in smartchat/catalog.rs. Until then the catalog's loner-chatty-light-v5 /
-  -full-v5 (url NOT_UPLOADED) are offered only through LONER_STRIKE_AI_LIGHT_DIR / LONER_STRIKE_AI_FULL_DIR (point the launcher at
-  F:\ls-ai-light5 / F:\ls-ai-full5); Linux servers keep run 11 / 12b.
+  d64c126eb2185924156c15e802c6aaec0fc2f11bbd0574b44e6ddb7949fec026. **Uploaded 2026-12-13 with the user's OK** (~/loner-strike-sim/banter/train/upload5.sh, no overwrite):
+  https://dl.lonerstrike.com/models/loner-chatty-light-v5-Q4_K_M.gguf and .../loner-chatty-full-v5-Q4_K_M.gguf; downloaded back
+  from the public address: bytes and sha256 match the pins. cce90ccb6 puts the URLs in catalog.rs, so v5 is the newest model of
+  both tiers for everyone, Linux servers too (they download it). Older AI Conversation files on the mirror, pinned by no release
+  (v1.0.x / v1.1.0 pin none): loner-chatty-run8-dpo (main + test-120 catalogs), run11-light-dpo150, run11-full-dpo150,
+  run12b-full-dpo150 (test-120 and chat5-120 still list all four as fallback entries, and the installed c10 uses them); to
+  drop them, take their MODELS entries out first (tests name loner-chatty-8 / light-11 / full-12b; saved picks of those ids then
+  map to a tier through tier_of only while the entry exists), then delete the files.
   **Plugin (gm_botchat.sma, include/gm_botchat_banter.inc, 34 style.ini):** small talk shows 6 earlier lines (was 4, 3 rounds back) and a
   [memory] line (the bot's older lines + 3 of the person's last 12 small-talk lines, the ones sharing a word with the asked line first;
   the training rows build it the same way, banter/train/mem5.py); HIST ring 12 -> 24. New cvar **gm_ai_model_sad 1**: [r_irl_sad] and
