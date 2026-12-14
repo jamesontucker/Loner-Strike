@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck controls",
+    "summary": "Set the back buttons for the Loner-Strike menus, voice and buying.",
+    "where": "In Game Mode, open Counter-Strike in your library, select the controller icon, then Edit Layout. If your layout has no keyboard keys yet, start from Steam's Keyboard (WASD) and Mouse template. Then set these buttons and keep the rest:",
+    "button": "Button",
+    "key": "Key",
+    "does": "What it does",
+    "rows": {
+      "l4": {
+        "button": "L4 (back, upper left)",
+        "key": "F3",
+        "does": "Loner-Strike menu: modes, maps, bots, match"
+      },
+      "r4": {
+        "button": "R4 (back, upper right)",
+        "key": "F4",
+        "does": "Quick menu"
+      },
+      "l5": {
+        "button": "L5 (back, lower left)",
+        "key": "K",
+        "does": "Hold to talk on voice"
+      },
+      "r5": {
+        "button": "R5 (back, lower right)",
+        "key": "B",
+        "does": "Buy menu"
+      },
+      "dpad": {
+        "button": "D-pad up, right, down, left",
+        "key": "1 2 3 4",
+        "does": "Weapons, and the first menu choices"
+      },
+      "lpad": {
+        "button": "Left trackpad as a Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "The other menu choices (8 back, 9 more, 0 close) and chat"
+      },
+      "view": {
+        "button": "View button (left of the screen)",
+        "key": "Tab",
+        "does": "Scores"
+      }
+    },
+    "chat": "Chat and /commands: press Y for chat, then Steam + X for the keyboard. Type, then press Enter on it.",
+    "rest": "The buy menu also takes a trackpad click. More in the docs."
+  },
+  "keyboard": {
+    "title": "Open Steam's keyboard when you tap a text box",
+    "note": "On the touchscreen. Steam + X opens it any time.",
+    "noteGameMode": "In Game Mode, also when you click one with the trackpad. Steam + X opens it any time."
+  }
+}

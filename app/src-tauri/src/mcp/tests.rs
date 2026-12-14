@@ -2710,3 +2710,17 @@ fn tactics_read_names_every_built_in_mode_book() {
         assert!(d.contains(map), "tactics_read should name {map}'s mode book");
     }
 }
+
+/// The Steam Deck routes (deck.rs): reading is plain, the keyboard-on-tap switch a plain change,
+/// opening the keyboard is the app page's own; the area says the fields.
+#[test]
+fn deck_routes_follow_the_policy() {
+    assert_eq!(routes::policy("GET", "/api/app/deck", &json!({})), routes::Policy::Read);
+    assert_eq!(routes::policy("POST", "/api/app/deck", &json!({"keyboard": false})), routes::Policy::Change);
+    assert!(matches!(routes::policy("POST", "/api/app/deck/keyboard", &json!({})), routes::Policy::UserOnly(_)));
+    assert_eq!(routes::area_key("/api/app/deck"), Some("/api/app/deck"));
+    let words = routes::area_of("/api/app/deck");
+    for w in ["deck", "game_mode", "keyboard"] {
+        assert!(words.contains(w), "{w}");
+    }
+}

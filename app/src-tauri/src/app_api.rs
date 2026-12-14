@@ -119,6 +119,9 @@ pub struct Settings {
     /// true-fullscreen note (overlay.rs)
     #[serde(default)]
     pub overlay: crate::overlay::Prefs,
+    /// Steam Deck: don't open Steam's on-screen keyboard when a text box is tapped (deck.rs)
+    #[serde(default)]
+    pub deck_keyboard_off: bool,
 }
 
 /// A new phone access key.

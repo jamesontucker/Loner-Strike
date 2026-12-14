@@ -131,7 +131,7 @@ jobs:
             }
             fixed '*_x64-setup.exe' download/Loner-Strike-windows-x64-setup.exe application/vnd.microsoft.portable-executable
             fixed '*_universal.dmg' download/Loner-Strike-mac.dmg application/x-apple-diskimage
-            # Linux (beta): only when the release has it (a release without one keeps the last)
+            # Linux: only when the release has it (a release without one keeps the last)
             for linux in '*_amd64.AppImage download/Loner-Strike-linux-x86_64.AppImage application/octet-stream' \
                          '*_amd64.deb download/Loner-Strike-linux-amd64.deb application/vnd.debian.binary-package' \
                          '*.x86_64.rpm download/Loner-Strike-linux-x86_64.rpm application/x-rpm'; do

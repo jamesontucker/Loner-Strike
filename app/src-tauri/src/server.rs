@@ -413,6 +413,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::community::routes())
         .merge(crate::deeplink::routes()) // P5: loner-strike:// links
         .merge(crate::prefs::routes())
+        .merge(crate::deck::routes())
         .merge(crate::plugins::routes())
         .merge(crate::sounds::routes())
         .merge(crate::saved::routes())
@@ -429,6 +430,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
             .merge(crate::tools::local_routes())
             .merge(crate::hltv::local_routes())
             .merge(crate::prefs::local_routes())
+            .merge(crate::deck::local_routes())
             .merge(crate::backup::local_routes())
             .merge(crate::plugins::local_routes())
             .merge(crate::sounds::local_routes())

@@ -37,6 +37,7 @@ import { serverText, tr, Trans, useT, type T } from "./i18n";
 import { modeName } from "./gameText";
 import { askBeforeQuit, QuitGuard } from "./QuitGuard"; // 1.2
 import { domKey, keyLabel, OVS, useOverlaySettings } from "./views/overlay/OverlaySettings";
+import { DeckKeyboard } from "./views/deck/Deck"; // 2.0: Steam's keyboard for text boxes on a Steam Deck
 
 // The bigger pages load the first time they're opened, so the app starts on a smaller bundle
 const Servers = lazyPage(() => import("./views/Servers").then((m) => ({ default: m.Servers })));
@@ -100,6 +101,7 @@ export default function App() {
           )}
           {/* 1.2: unsaved work in a tool is asked about before the app quits */}
           {ON_THIS_COMPUTER && <QuitGuard />}
+          {ON_THIS_COMPUTER && <DeckKeyboard />}
           {/* one radio for the whole app, setup included: what's playing carries on from
               setup into the panel (on this computer; phones control the game, not music) */}
           {ON_THIS_COMPUTER && !OVERLAY && <Radio />}

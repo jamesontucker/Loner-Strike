@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Puts a release's installers on Polar: the Mac .dmg and the Windows setup .exe are uploaded,
-and Linux's AppImage, .deb and .rpm when the release has them (beta), and the downloads benefit
+and Linux's AppImage, .deb and .rpm when the release has them, and the downloads benefit
 is changed to offer only those (the files it had before are taken off it and deleted).
 
   POLAR_ACCESS_TOKEN=... scripts/polar-release.py <folder with the release's files> <tag>

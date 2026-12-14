@@ -182,6 +182,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/app/notifications"),
     ("POST", "/api/app/notifications/permission"),
     ("POST", "/api/app/notifications/test"),
+    // the Steam Deck and Game Mode (deck.rs); its /keyboard is LEFT_OUT
+    ("GET", "/api/app/deck"),
+    ("POST", "/api/app/deck"),
     ("GET", "/api/career/world"),
     ("GET", "/api/career/hall"),
     // a league of your own (career/custom.rs): templates, the file checked, a career's league
@@ -765,6 +768,7 @@ pub const LEFT_OUT: &[(&str, &str, &str)] = &[
     ("POST", "/api/orders/size", "which order model the person has, a download of up to 1.3 GB"),
     ("POST", "/api/orders/remove", "deletes the order model the person downloaded"),
     ("POST", "/api/app/notifications/system-settings", "opens the system's own notification settings on the person's screen: their button, beside the permission hint"),
+    ("POST", "/api/app/deck/keyboard", "opens Steam's on-screen keyboard on the person's screen when they tap a text box: the app page's own"),
 ];
 
 /// The parts of a path, matched against a pattern's (":x" matches any one part, but never an
@@ -2006,6 +2010,8 @@ pub const CHANGES: &[&str] = &[
     "/api/app/notifications",
     "/api/app/notifications/permission",
     "/api/app/notifications/test",
+    // (the Steam Deck's keyboard-on-tap switch)
+    "/api/app/deck",
     "/api/career/new",
     // (a league file checked and made fair: nothing saved; a Custom world's league changed between
     // seasons, kept in the career's own copies like any edit)
@@ -2264,6 +2270,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/app/mode-settings", "a mode's saved settings"),
     ("/api/app/saved-settings", "saved settings for the next start: GET (?mode=) reads them; POST {cvar, value, mode?} saves one (e.g. gm_hostage_ai, gm_trail; settings_list and settings_set are the typed way), /bots, /addon; resetting asks"),
     ("/api/app/overlay", "the overlay, Loner-Strike's own window over the game: POST {on?} opens or closes it (no on: the other way round); /settings GET or POST {borderless, menu, key_on, key, told_fullscreen}: Play starts the game borderless, /overlay in the game opens the in-game menu instead, and the overlay key (key_on, on by default; key one of keys, F9 unless changed) that the app binds in the game's userconfig.cfg without taking a key the player uses (GET says conflict: the player's command on it) and that opens the overlay with the mouse free and closes it back to the game; GET also says fullscreen (the game looks to be in true fullscreen, where the overlay can't show) and told_fullscreen (that note shown once)"),
+    ("/api/app/deck", "the Steam Deck and Steam's Game Mode (deck.rs): GET {deck (a Steam Deck), game_mode (running in Game Mode, gamescope), keyboard (a tapped text box opens Steam's on-screen keyboard; in Game Mode a click with the trackpad does too)}; POST {keyboard} switches that (on by default)"),
     ("/api/app/notifications", "Career's desktop notifications on this computer. GET reads them: settings {on (the master switch), kinds (switched by hand), quietOn, quietFrom, quietTo (minutes after local midnight), backgroundOnly (only with Loner-Strike in the background), batch (several at once as one), idleNudge (own pace: a nudge after days without playing), tray (keep running in the tray / menu bar while a Real time career is on; never a login item)}, kinds [{id, on, preset, set}] as they stand for the last played career's Living world preset (night, sim, message, scrim, transfer, results, taunt, cup, worlds, milestone), permission (granted, denied, notAsked, unknown), recent moments, the next nights. POST {on?, kinds?: {kind: true|false|null (null: follow the preset)}, resetKinds?, quietOn?, quietFrom?, quietTo?, backgroundOnly?, batch?, idleNudge?, tray?} changes them; /permission asks macOS for permission; /test shows a sample notification"),
     ("/api/app", "the app: version, game, preferences, storage, LAN addresses"),
     ("/api/admins", "admins, VIPs, kicks and bans"),

@@ -19,6 +19,7 @@ import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
 import { MemorySwitch } from "./botmemory/MemorySwitch";
+import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -383,6 +384,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             </div>
             <LanguagePicker />
           </div>
+          {ON_THIS_COMPUTER && <DeckSetting />}
         </div>
       </section>
 
