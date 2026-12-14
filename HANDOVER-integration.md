@@ -670,6 +670,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   saved bases on servers, rcon (memfix-120)".
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
+  fdd64f03d; worktree ~/loner-strike-vpack2). PACK {version "2c", https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip, sha256
+  dd4927d47e254a502d6b919360b5acbdd04a64f5617ce177c338d4d0911c8899, 77,340,010 bytes, 245 voices}. **Uploaded and checked**
+  (~/loner-strike-sim/voices-upload/gm_botvoice-2c/upload.sh; downloaded back: bytes and sha256 match). 2c = 2b unchanged +
+  "ez" and "brb" said as players say them on a mic, the first form both Whispers hear, one per voice (ez: "E Z" 226, "ee-zee"
+  18, 1 kept from 2b; brb: "B R B" 174, "be right back" 9, 62 kept from 2b): ez 0% -> 100%, brb 25% -> 100%, 6,794/6,860 takes
+  (99.0%; 2b 92.8%). Made on the PC GPU 19:12-19:20 between the v5 trainer's runs (waited for the lock, never asked it to yield).
+  Only pack.rs changes (the pin, its comment; test an_install_on_2b_moves_to_2c with a moves_on helper shared with 2 -> 2b;
+  version order checks 2c/2d) + pack2c.py/ps1 in experiments/bot-voice/cast. Tests: cargo botvoice 28/28, the_built_pack_unpacks
+  on the real 2c zip, features 5/5. An install on 2b keeps it until 2c is whole, then the games get 2c once.
+  **Mirror (keep only the latest, user 2026-12-13):** 2b stays while c11 pins it; once c12 ships with 2c, delete
+  voices/gm_botvoice-2b.zip (s3api delete-object). The PC's installed app runs 2b (see the c11 entry); the c12 install moves it to 2c.
 - **linuxsafe-120 c4818adf5** (off test-120 dfcbeaa6b, 1 commit, local branch (its Mac worktree removed for disk space); PC tree
   S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
   **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
