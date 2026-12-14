@@ -4723,6 +4723,8 @@
     "getReady": "Get ready",
     "result": "Result",
     "why": "Why you lost",
+    "whyWon": "How you won",
+    "whyTied": "How it went",
     "tryouts": "Tryouts",
     "week": "week {{week}}",
     "inDiv": "in {{division}}",

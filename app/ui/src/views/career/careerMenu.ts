@@ -20,6 +20,8 @@ type CareerMenuState = {
   go: (id: string) => void;
   switchCareer: () => void;
   openFund?: () => void;
+  /** the result the "why" page shows (won, lost or tied): its breadcrumb says How you won / Why you lost */
+  whyOutcome?: "won" | "lost" | "tied";
   set: (s: Partial<CareerMenuState>) => void;
 };
 

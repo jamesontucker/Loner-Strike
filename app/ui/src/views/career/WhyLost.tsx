@@ -11,6 +11,7 @@ import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Night, type Outcome } from "./types";
 import { clanName, outcomeOf, picked, roundName, useReplay } from "./weekKit";
 import "./week.css";
+import { useCareerMenu } from "./careerMenu";
 
 type Why = { round: number; won: boolean; reasons: { key: string; args: Record<string, unknown> }[]; said: string | null };
 
@@ -22,6 +23,9 @@ export default function WhyLost({ view, openTab }: TabProps) {
   const n = done.find((d) => d.id === id) ?? [...done].reverse().find((d) => outcomeOf(d.result!) === "lost") ?? done[done.length - 1];
   const [filter, setFilter] = useState<"all" | "cost" | "calls">("all");
   const replay = useReplay();
+  // (the breadcrumb follows the result: How you won, Why you lost, How it went)
+  const shownOutcome = n?.result ? outcomeOf(n.result) : undefined;
+  useEffect(() => useCareerMenu.getState().set({ whyOutcome: shownOutcome }), [shownOutcome]);
   if (!n || !n.result) return <p className="panel muted">{t("result.none")}</p>;
   const r = n.result;
   const vs = clanName(c, n.vs);

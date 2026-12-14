@@ -452,7 +452,8 @@ function CareerHead({ view, tab, anchor = "", readyStep = -1, go, bare }: { view
   const { t } = useT("career");
   const fate = view.consequences;
   const inWindow = useBrowserPage();
-  const trail = crumbs(view, tab, buildMenu(view, t), t, inWindow, readyStep, anchor);
+  const whyOutcome = useCareerMenu((s) => s.whyOutcome);
+  const trail = crumbs(view, tab, buildMenu(view, t), t, inWindow, readyStep, anchor, whyOutcome);
   return (
     <header className="career-head">
       <button type="button" className="btn career-menu-btn" aria-label={t("menu.open")} onClick={() => useAppNav.getState().setMoreOpen(true)}>☰ {view.career.clan.name}</button>
