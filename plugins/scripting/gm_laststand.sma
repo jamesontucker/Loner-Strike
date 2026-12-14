@@ -2787,8 +2787,10 @@ stock bots_upgrades()
 		g_upNext[p] = get_gametime() + 4.0;
 		new money = cs_get_user_money(p);
 		new n = ls_perk_count(p);
-		/* from wave 4, with a perk: the gun's Mk II before more perks (stands: no bench ever) */
-		if (!g_hasBench && n >= 1 && g_wave >= 3 && ls_weapon_level(p) == 1)
+		/* from wave 6, with 2 perks: the gun's Mk II before more perks (stands: no bench ever). (lstand-120 moved it to one
+		   perk from wave 3 and held the money back from armour and ammo: the bench still came 0-1 times a stand, ammo
+		   was bought 0-2 times instead of 13-20, perks fell from 15 to 8 and ls_outpost's 8-bot stands lost a wave or two) */
+		if (!g_hasBench && n >= 2 && g_wave >= 6 && ls_weapon_level(p) == 1)
 		{
 			if (money >= MK2_PRICE + 300)
 				ls_bench_use(p, false);
@@ -3254,35 +3256,6 @@ public task_he_next(tid)
 }
 
 /* bots: some go to the armory at a break, stock up, and go back to playing */
-/* the money a bot keeps for its next upgrade between waves: the gun's Mk II once it has a perk (from
-   wave 4: the bench's turn, before more perks - gm_components offers it so), else its next perk; nothing
-   to keep in the last waves (spend it) or with everything bought */
-stock upgrade_reserve(p)
-{
-	new waves = get_pcvar_num(g_cWaves);
-	if (waves > 0 && g_wave >= waves - 1)
-		return 0;
-	new n = ls_perk_count(p), lv = ls_weapon_level(p);
-	if (n >= 1 && lv == 1 && g_wave >= 3)
-		return MK2_PRICE;
-	if (n < PERK_MAX)
-		return ls_perk_price(p);
-	return 0;
-}
-
-/* less than two magazines left in reserve for the main gun */
-stock bool:low_ammo(p)
-{
-	new primary[32];
-	bot_gun_rank(p, primary, charsmax(primary));
-	if (!primary[0])
-		return true;
-	new w = get_weaponid(primary);
-	new clip, bp;
-	get_user_ammo(p, w, clip, bp);
-	return bp < 60;
-}
-
 stock bots_to_shop(secs)
 {
 	new line[96];
@@ -3333,18 +3306,15 @@ stock bots_shop_tick()
 		g_useNext[p] = get_gametime() + 20.0;
 		new bool:rifle = bot_gun_rank(p) <= RIFLE_LAST;
 		new keep = rifle ? 0 : g_botGunCost[0];
-		/* (the next upgrade's money kept too - armour and ammo every 20 s at the armory, next to ls_lab's
-		   bench, left nobody the bench's price; armour that's nearly gone, and ammo with less than two
-		   magazines in reserve, still come first) */
-		new reserve = upgrade_reserve(p);
-		new CsArmorType:t, armor = cs_get_user_armor(p, t);
-		if (armor < 60 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "vesthelm") >= keep + (armor < 20 ? 0 : reserve))
+		/* (armour and ammo first, nothing held back for an upgrade: what keeps them standing through the wave) */
+		new CsArmorType:t;
+		if (cs_get_user_armor(p, t) < 60 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "vesthelm") >= keep)
 			ls_shop_buy(g_shopEnt, p, "vesthelm", false);
-		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep + (low_ammo(p) ? 0 : reserve))
+		if (cs_get_user_money(p) - ls_shop_price(g_shopEnt, "ammo") >= keep)
 			ls_shop_buy(g_shopEnt, p, "ammo", false);
 		if (random_num(0, 2) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@he3") >= keep)
 			ls_shop_buy(g_shopEnt, p, "@he3", false);
-		if (random_num(0, 3) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@repair") >= keep + upgrade_reserve(p))
+		if (random_num(0, 3) == 0 && cs_get_user_money(p) - ls_shop_price(g_shopEnt, "@repair") >= keep)
 			ls_shop_buy(g_shopEnt, p, "@repair", false);
 	}
 }
