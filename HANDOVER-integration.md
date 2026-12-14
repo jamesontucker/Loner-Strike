@@ -1446,25 +1446,41 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** NEEDS-A-PERSON.md "Bot hearing: walking and crouching behind a wall". Results: PC
   S:\ls-agents\hearing\res (ht9_* final hearing, ht7_* before/after, hab_*_ship3/ctl3 final A/B); scripts in the Mac scratchpad
   hear/ (ls_heartest.sma, tools/heard.py, htsum.py, navpts.py, abrun.py) and S:\ls-agents\hearing.
-- **Death Race brain for c12 (track B, 2026-12-14): branch ls-deathrace-c12, 1d95815e** (~/regamedll-drace-c12), from ls-120cut11 ac9887df.
-  It merges track A's ls-deathrace-a 14d9e2da (a183, merge ea732a14) and track B's ls-deathrace-b f92a642f (b167, merge 1d95815e).
-  Every change is gated to Death Race; cut11's deathrun-only rules are kept and gated off in Death Race. Track B's opt-in test bits
-  moved to bot_ls_drtest3 (all off by default). Details: ~/loner-strike-sim/HANDOVER-deathrace.md, "scope change and c12 merge".
-  **Builds:** Windows F:\ls-dev\brain-drace-c12a.dll **b6787d0fbbf7** (+pdb; F:\ls-dev\c12dr\rgc12a.cmd, own clone F:\ls-dev\c12dr\rg,
-  0 errors); Linux bench ~/drace-b/cs-c12a.so **1ad594139e5c** (0 undefined symbols).
+- **Death Race brain for c12 (tracks A + B, 2026-12-14): branch ls-deathrace-c12, final tip e02176d7** (fast-forwarded by track A from
+  1d95815e; worktree ~/regamedll-drace-c12). 1d95815e = ls-120cut11 ac9887df + track A ls-deathrace-a 14d9e2da (a183, merge ea732a14 -
+  that merge commit alone doesn't compile, 1d95815e adds a missing brace) + track B ls-deathrace-b f92a642f (b167). On top: track A
+  a184-a195 (seaside: hurts tested against their brush exactly, hop links over hurting floors at any angle with their own runtime jump,
+  mines = death crates, finish button walked to only along floor; door/press waits named; round-the-hole legs keep off death crates).
+  Every change is gated to Death Race; cut11's deathrun-only rules are kept and gated off in Death Race; track B's opt-in test bits are
+  in bot_ls_drtest3 (all off by default). Details: ~/loner-strike-sim/HANDOVER-deathrace.md (track A eighth agent, parts 1-2).
+  **Builds from e02176d7:** Windows F:\ls-dev\brain-drace-c12f.dll SHA256 **23936f64531c**852f0dac8b449464c46c3abb0ec199fe721571a49bc1ef58c7d6
+  (+pdb; F:\ls-dev\c12dr\rgc12f.cmd, clone F:\ls-dev\c12dr\rg, RGDONE 0); Linux bench ~/drace-a/cs-c12a-a195.so SHA256
+  **1c120bfe6c93**00f36637052cd11798cd79be5ab38c835bebbadff92cbe77b56e (0 undefined symbols).
+  (Superseded: 1d95815e's cs-c12a.so 1ad594139e5c / brain-drace-c12a.dll b6787d0fbbf7.)
   **Maps:** Death Race ships with three: deathrace_simple, deathrace_toronto, deathrace_seaside (the user, 2026-12-14). calle,
   badday and jailbreak_b2 are out. The app side still lists the old eight maps in deathrace-120
   (plugins/configs/gamemodes/maps/deathrace.txt and catalog/parts/mode-deathrace.json, with no toronto or seaside); the app owner has to change the
-  map list and the shipped maps/navs to the three before the cut.
-  **Regression on cs-c12a.so (bench, 10-12 bots):**
-  - simple: 6/6 rounds finished, stuck 0.8-1.0 a round, 0 crate deaths.
-  - toronto: 4/4 finished, stuck 1.3-4.3, crate deaths 0.3-0.7 (A-only merge 1.0-1.3 / 1.0-1.3).
-  - deathrun_death: 77% (33/43) vs cut11 cs-c11b.so 84% (27/32).
-  - crash_egypt: 41% (24/58) vs cut11 29% (19/65; the known "a hole ahead" stall).
-  - dust2 fixed-roster A/B, 4x10 min: 33 rounds / 183 kills / CT-T 4-22 vs cs-dr 33 / 193 / 5-21.
-  - AMXX errors 0 everywhere.
-  **Pending:** track A fast-forwards ls-deathrace-c12 to its ls-deathrace-c12a (a184-a195: seaside, toronto, hurts tested exactly)
-  once its own regression passes. Take whatever tip it names, and rebuild both brains from that tip.
+  map list and ship seaside (GameBanana 459237, CC BY-NC-ND - redistribution needs the author's OK) and its nav (learned by the map scout,
+  bench ~/drace-scout/keep/navs) before the cut.
+  **Per map on the final brain (bench, 10 bots, 9-min rounds, AMXX errors 0 everywhere):**
+
+  | map | run | rounds finished | real stuck / round | crate deaths / round (top/mid/low) | other deaths / round | good crates / bot (first 3 / rest) |
+  |---|---|---|---|---|---|---|
+  | simple | 600 s, random roster | 4/4 (99-157 s) | 1.2 | 0 | 0 | 2.1 (3.0 / 1.7) |
+  | toronto | 15 min, mixed roster (3 top/3 mid/4 low), c12+a184-a194 | 5/5 (155-214 s) | 0.0 | 0.4 (0/2/0) | 0.4 | 4.3 (7.9 / 2.8) |
+  | toronto | 15 min, mixed, e02176d7 | 2/2 (165, 250 s) | 0.0 | 0.5 (0/1/0) | 0 | 4.3 (6.8 / 3.3) |
+  | seaside | 15 min, mixed, e02176d7 | 6/6 (110-170 s) | 3.8 | 0.3 (0/0/2) | 1.7 | 5.2 (6.1 / 4.9) |
+
+  On the A line before c12: toronto 25 min (a192, mixed) 5/5, real stuck 0.0, crate deaths 0; seaside 25 min (a192, mixed) 10/10, real
+  stuck 3.7, crate deaths 0.2 (mid 1, low 1) vs other 1.0, good crates 4.9 (7.4 / 3.8).
+  **Regression (c12 + a184-a194, bench; a195 is Death Race build-only):** deathrun_death 3 runs 51/57 = 89%; crash_egypt 3 runs 28/85 = 33%
+  (the known "a hole ahead" stall; cut11 29%); dust2 fixed-roster x4: 33 rounds / 176 kills / CT-T 13-13 (baseline cs-dr 28 / 168 / 2-21;
+  track B's c12a arm 33 / 183 / 4-22 - CT/T per 10-min run swings 4-2, 2-5, 2-5, 5-1); AMXX errors 0. Track B's c12a regression (before
+  a184): simple 6/6, deathrun_death 77% vs cut11 84%, egypt 41% vs 29%, dust2 even.
+  **Open (track A's next):** seaside real stuck 3.8 a round (bar < 1): hop queues and refusals ("slow", "in something") in the mine field
+  (500..600, -900), at 1500 -1300 and on the finish dock, where a bad gap link 2354 -> 1223 (a 224 jump at pace 130) still sends runners
+  off the dock into the 100-damage water (the safe way is the shallow north lip along y -880..-900); crate deaths on toronto are few and
+  not yet clearly under other deaths in short screens.
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
