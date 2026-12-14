@@ -1129,8 +1129,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   OnComputer (a signed-in phone gets 403; StatsExport.tsx hides the panel on the phone); F7-03 named bots: fixed_line writes
   name/arch/traits/unknown words through datafile.rs (identical copy of sec2-120's file, so the merge adds it once), check() errors
   on an arch or unknown word with a space, bar, quote, ; (arch also =) or control character. Tests the_phone_cant_open_the_stats_export_dialog,
-  hostile_named_bots_never_split_a_line; full suite 1964+2 passed (the 5 known failed), mcp_route_coverage ok. PC tree
-  S:\ls-agents\sec2\repo-x needs core.autocrlf=false (with true, 19 snapshot/people.ini tests fail on CRLF).
+  hostile_named_bots_never_split_a_line; full suite 1967 passed (the 5 known failed), mcp_route_coverage ok. A PC tree checked
+  out with core.autocrlf=true fails 19 more (studio snapshots, people.ini round trips): check out with LF (S:\ls-agents\sec2 is).
 
 - **skins2-120 b3c36a1dc (Skin Studio follow-ups, one commit off test-120 dfcbeaa6b; worktree ~/loner-strike-skins2, sparse;
   PC tree S:\ls-agents\skins2: src, test game copy, cssrv/czsrv test servers, target F:\ls-dev\target-skins).** Details:
