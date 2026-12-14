@@ -176,10 +176,17 @@ any hand without asking. With that the brain:
   the burst, pump/bolt waits for the cycle; auto is sprayed with the brain's usual burst control
   scaled by spread. Projectiles: it leads moving targets by distance / `proj_speed` and aims at
   the feet for an `explode` effect, never when the target is inside the blast radius.
-- **Buys it.** In the buy state, a custom weapon offered to its team competes with the stock ones:
-  its value is damage per second at the bot's preferred range, times its profile's taste for the
-  class, against the price. To buy, the brain sends `lsw_botbuy <bot> <index>` (a server command
-  the plugin runs the normal buy rules for).
+- **Buys it.** In the buy state, a custom weapon offered to its team is weighed against the stock
+  gun of the bot's favorite kind (damage a second, or how fast it kills, at the range that kind
+  fights at); another kind counts for less (snipers half), and one dearer than that stock gun
+  must be better by the square root of the price ratio. Each bot has its own taste for something
+  new (`LsTrait(920)`): the bar is 1.2 - 0.35 x taste, so an even match for its favorite is bought
+  by about four bots in ten, one a fifth better by nearly all, a worse one hardly ever. A primary
+  kept from the last round isn't swapped. Custom pistols are bought where a pistol is (the pistol
+  round, a save round's Deagle), weighed against the Deagle. To buy, the brain sends
+  `lsw_botbuy <bot> <index>` (a server command the plugin runs the normal buy rules for). The
+  brain needs this code (branch `ls-weapons`, buy rule `ls-grad2-buy`): the 1.1 brain the app
+  pins (ls30) has none, and its bots never buy a custom weapon.
 - **Picks it up** like a stock gun of its class (the value above decides a swap).
 - **Talks about it:** gm_botchat and the AI Conversation card get the weapon's shown name.
 
