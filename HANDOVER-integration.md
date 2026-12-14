@@ -910,6 +910,64 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   models only with the user's OK. Needs a person: NEEDS-A-PERSON.md "AI Conversation v5 (chat5-120, for c11)". Data/eval trail:
   banter/train (sheets5.py, SPEC5.md, w5_*, build5.py, mkmix5.py, mkpairs5.py, mem5.py), PC S:\ls-agents\chat5 (startv5.ps1, logs).
 
+- **extras-120 447cbacdc** (2 commits, off test-120 dfcbeaa6b; Mac worktree removed for disk space, local branch kept; PC tree
+  S:\ls-agents\extras: repo + warm target, samples\ (real BotProfile.db files), kept). The three items the user approved 2026-12-13:
+  1. **Career stats export** (career/statsexport.rs): tables players (totals over every match kept, your clan first, your clan's
+     current card), matches, player_matches (each night's scoreboard), rounds (winner, your side, how it ended, clutch, both
+     sides' buy and plan), seasons (ladder history + the one running), league_table, cups. Plain spreadsheet headers ("Kills",
+     "ADR", "Opening kills", "Rating"...), every column described in "About these files.txt" and the JSON's `columns`. CSV:
+     UTF-8 BOM, CRLF, quoting, a text cell starting = + - @ gets a ' (no formulas from names). **A season's matches are now kept
+     past the season** (keep_season in ladder.rs next_season before nights.clear(): extra.statsSeasons, scoreboards + round log,
+     no kill list; the app cleared them before, so seasons ended before this build have only their finish: the export says so).
+     Routes GET /api/career/:id/stats (Read, the JSON) and POST /api/career/:id/stats/export {format: csv|json} (CHANGES, a
+     folder/save dialog: csv makes "<career> - Career stats" folder, (2) if taken). UI "Your stats" panel at the bottom of
+     League and on Team (StatsExport.tsx), and "Save stats for a spreadsheet…" in each career's More menu.
+  2. **BotProfile.db import into Bot people** (tools/botprofile_db.rs; people.rs): named bots = people.ini `[people]` lines
+     (gm_people already read them; now in the editor model `People.fixed`, round-tripped, checked (440 max, MAX_LINE, unknown
+     kind = note), and `who()` honors them). New tab Bot people > **Named bots**: list, edit (kind, plays like, aim / reflexes /
+     aggression / teamwork or "from who they are"), add by name, remove, and **Bring in a BotProfile.db…** (file dialog) ->
+     preview: every bot with the game's values (Default, then each template's non-Default values in order, then its own: the
+     ReGameDLL Inherit rules), what it becomes, status new (checked) / already named (replaced only when checked) / a bot
+     friend's name (never) / a name gm_pubserver can't use (year, quote, length), the file's notes ("strict": the game would
+     stop there: Skill=50 without spaces, ;/# lines, missing End, unknown template, CS:GO aim-focus fields, duplicates) and
+     what isn't used with why (Difficulty, Cost, AttackDelay, rest of the gun list, VoicePitch, Skin, Team, VoiceBank,
+     templates). Mapping: aim = 60 + (Skill - 60)/1.6 (inverse of Career's profile_skill), reflexes = 50 + (0.3 - RT) x 250
+     (5..95), Aggression/Teamwork when given beyond Default, first gun -> style awper/weirdgun/knifer. Their names: add to the
+     regulars' names / only these (asks; NameEdits removes the others) / none. Goes into the editor; Save writes (backups).
+     **gm_people MAX_FIXED 128 -> 512** (people.ini 440 + friends 32 + a Career night); compiles clean (PC amxxpc).
+     Routes POST /api/tools/people/botprofile/preview {text?, people?, names?} (no text: the dialog) and
+     /botprofile/import {text, only, replace, names: add|only|none, replaceNames} (both CHANGES; import saves like /save).
+     Real files read (S:\ls-agents\extras\samples, ignored test real_files_from_the_wild): the PC's CZ BotProfile.db (140 bots,
+     840 lines) and the Mac's (384 bots: a different, longer stock file), CZ BotCampaignProfile.db (69), two CS:GO community
+     files from GitHub gists (162/160 bots: aim-focus fields, duplicates, an unknown template told), a Loner-Strike style file
+     (384). Not committed (Valve's / other people's); the committed sample is our own shaped one + Loner-Strike's generate().
+  3. **C13 AI specs** (aispecs.rs, docs/AI-SPECS.md, MCP doc `ai-specs`): per feature (order model small/big, AI Conversation
+     Light/Full, voice pack, live lines, speech Base/Small; the coach uses no AI) min / recommended / weaker-computer fallback /
+     what it was measured on (PC 3950X + 2080 Ti, Mac M3 Max; "estimated" where not measured), and this computer's verdict
+     (rec / ok / slow / no + why) from the app's own rules (catalog slow_for/recommended, voice.rs, live_fit, orders' measured
+     ms). In GET /api/features `specs`. UI AiSpecs.tsx ("What it needs: …", "Runs well / Works / Slow / Can't run on this
+     computer: …", folded details) on Settings > Downloads & features rows, the setup chooser cards, Bots > AI & voice (by the
+     Talk to the bots and AI Conversation switches, live lines, the order model) and a hosted server's model choice. Machine
+     line: a chip's own graphics memory in MB (was "0 GB").
+  **MCP:** 4 routes in ROUTES (+CHANGES for the 3 POSTs), areas /api/tools/people (new) and /api/career (stats, stats/export),
+  /api/features (specs) described; docs_read gets ai-specs. mcp:: 73 passed, mcp_route_coverage ok.
+  **Gates:** cargo (PC slot, LF clone): botprofile_db 4 (+1 ignored real files), tools::people 11 (+1 ignored), statsexport 2, aispecs 3,
+  mcp:: 73, coverage ok; full suite **1964 passed, only the 5 known failed** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes). tsc 0. Playwright fake (PC, Vite only): extras.spec 16/16 (1440 + 1024 + phone shots);
+  onboarding 16/16; bots.config bots-tabs, bot-voices, small-screens, career-league, career-team, botfriends,
+  server-bot-voices: 225 passed, 11 failed = server-bot-voices [small] in that combined run only (alone: 22/22 on this branch
+  and 22/22 at base). us-english-check, i18n-rust --check pass (i18n-rust added the missing botfriends.badMic like polish-120).
+  **Merge notes:** People.tsx (tab list + Named bots), styles.css (appended AiSpecs block), career.css/people.css appended,
+  Downloads.tsx (Features.specs, AiSpecs in rows, machineParts MB), SmarterChat/VoiceChoice/PlayVoice/OrderFiles/BotVoices/
+  Setup.tsx (AiSpecs), LeagueTab/Team/Careers.tsx (StatsExport), mcp/routes.rs (ROUTES, CHANGES, AREAS), mcp/debug.rs (DOCS),
+  ladder.rs (keep_season), orders.rs (spec_facts), features.rs (specs), main.rs (mod aispecs), server.json (badMic, same as
+  polish). Rebuild the plugin gm_people.amxx.
+  **Translation (English only for now):** people.json tabNamed + named.*, career.json stats.*, downloads.json specs.*; Rust
+  English: botprofile_db.rs notes/UNUSED, people.rs bp_* messages, aispecs.rs measured lines, statsexport.rs CSV headers and
+  column descriptions (the export files are English).
+  **Needs a person:** NEEDS-A-PERSON.md "Named bots, BotProfile.db import, Career stats export, AI specs (extras-120)".
+  Screenshots: ~/loner-strike-bench/extras-shots/ (named bots, previews incl. the stock CZ file, career League/Team, Downloads
+  pc/laptop, AI & voice, setup chooser; 1440/1024/390).
+
 ## Installed on the PC now: **c10** (2026-12-12 12:17, the user's OK via the coordinator)
 - install-c10.ps1 (user's game not running; log F:\ls-dev\c10\install-c10.log): backup F:\ls-dev\backup-before-c10-20261212-121642;
   app F:\ls-dev\inst-c10\target\debug\loner-strike.exe **95997071944B** running (12:17:05); brain **818497F11600** in the tester and
