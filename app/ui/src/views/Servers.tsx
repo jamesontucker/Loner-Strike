@@ -163,6 +163,7 @@ const updatesReady = (s: ServerInfo) => !s.updating && !s.update_queued && !!s.o
 
 /** Loner-Strike's updates for a server: going in now, or waiting (what, and when they'll go in). */
 function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpdate: () => void }) {
+  if (s.send_back_owed) return <p className="err-text small-note" role="status">{tr("servers:sendBack.short")}</p>;
   if (s.updating) return <UpdateProgress restarts={s.restarts_after} phase={s.update_phase} job={s.update_job} />;
   if (s.update_queued) return <p className="muted small-note" role="status">{tr("servers:updateNote.updatesWaitingTheirTurnAnother")}</p>;
   if (!updatesReady(s)) return null;
@@ -173,6 +174,35 @@ function UpdateNote({ s, busy, onUpdate }: { s: ServerInfo; busy: boolean; onUpd
         <UpdateWhen s={s} />
       </span>
       <BusyButton className="btn small" busy={busy} label={tr("servers:updateNote.updateNow")} busyLabel={tr("servers:servers.updating")} onClick={onUpdate} />
+    </div>
+  );
+}
+
+/** A Linux server whose update didn't go in on its machine and whose last good version isn't back
+ *  there yet (the app keeps trying by itself): what happened in plain words, and the two ways out */
+function SendBack({ s }: { s: ServerInfo }) {
+  const [busy, setBusy] = useState<"" | "put-back" | "reinstall">("");
+  const [said, setSaid] = useState("");
+  const go = async (what: "put-back" | "reinstall") => {
+    setBusy(what);
+    setSaid("");
+    const r = await postJson<{ ok?: boolean; error?: string }>(`/api/servers/${s.id}/${what}`, {}).catch(() => ({ error: tr("servers:post.couldntReachTheApp") }));
+    setSaid(r.error ? serverText(r) : tr(what === "put-back" ? "servers:sendBack.putBackDone" : "servers:sendBack.reinstallGoing"));
+    setBusy("");
+    void reloadServers();
+  };
+  return (
+    <div className="banner server-notice" role="alert">
+      <div className="stack">
+        <p>{tr("servers:sendBack.what")}</p>
+        {s.send_back_why ? <p className="err-text">{serverText({ error: s.send_back_why })}</p> : s.update_error && <p className="err-text">{serverText(s.update_error)}</p>}
+        <div className="row gap">
+          <BusyButton className="btn small primary" busy={busy === "put-back"} disabled={!!busy || !!s.reinstalling || !!s.updating} label={tr("servers:sendBack.putBack")} busyLabel={tr("servers:sendBack.puttingBack")} onClick={() => void go("put-back")} />
+          <BusyButton className="btn small" busy={busy === "reinstall" || !!s.reinstalling} disabled={!!busy || !!s.updating} label={tr("servers:sendBack.reinstall")} busyLabel={tr("servers:sendBack.reinstalling")} onClick={() => void go("reinstall")} />
+        </div>
+        <p className="muted small-note">{tr("servers:sendBack.how")}</p>
+        {said && <p className="small-note" role="status">{said}</p>}
+      </div>
     </div>
   );
 }
@@ -787,6 +817,7 @@ export function ServerPage(props: {
     <div className="stack">
       {/* its one update notice (the app-wide Files bar and the top bar leave it to this; Health
           has the full Updates block instead) */}
+      {!role && s.send_back_owed && <SendBack s={s} />}
       {!role && tab !== "health" && <ServerUpdates s={s} scan={scan} busy={busy("apply-updates")} onUpdate={() => applyUpdates(s)} onHealth={() => void pick("health")} />}
       <div className="server-top">
         <button className="link back" onClick={back}>{tr("servers:serverPage.allServers")}</button>

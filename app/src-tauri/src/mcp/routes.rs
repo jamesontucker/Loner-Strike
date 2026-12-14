@@ -1826,6 +1826,8 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             "start" | "join" if !on("restart") => Policy::Change,
             "delete" => Policy::Ask("delete this server and its files".into()),
             "rebuild" | "retry" => Policy::Ask(format!("{action} this server from scratch")),
+            "put-back" => Policy::Ask("put this server back to its last good version (its files sent to its machine again; it stays stopped until that's done)".into()),
+            "reinstall" => Policy::Ask("reinstall this server's files (Valve's server checked, Loner-Strike's foundation and every file sent to its machine again; it's stopped meanwhile)".into()),
             "stop" | "restart" | "update" | "apply-updates" | "join" => Policy::Ask(format!("{action} this server (people playing on it would be dropped)")),
             other => Policy::Ask(format!("{other} this server")),
         };
@@ -2237,7 +2239,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/app", "the app: version, game, preferences, storage, LAN addresses"),
     ("/api/admins", "admins, VIPs, kicks and bans"),
     ("/api/lists", "lists shared between servers (bans, admins, maps)"),
-    ("/api/servers", "dedicated servers: list, make, settings, start/stop, console, HLTV, voice, security, crashes, modes, a new server's next steps (mode, maps, who can join, an admin: each done or not, with its tab)"),
+    ("/api/servers", "dedicated servers: list, make, settings, start/stop, console, HLTV, voice, security, crashes, modes, a new server's next steps (mode, maps, who can join, an admin: each done or not, with its tab); a Linux server with send_back_owed (an update that didn't go in, not put back yet: it stays stopped) has POST /api/servers/<id>/put-back (try the last good version again) and /reinstall (every file again, as this version has them), each asks"),
     ("/api/crashes", "crash counts of the player's servers (for badges)"),
     ("/api/extras", "server extras: map rotation, daily restart schedule, settings"),
     ("/api/modevote", "the mode vote"),

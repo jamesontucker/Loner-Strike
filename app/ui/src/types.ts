@@ -183,6 +183,13 @@ export type ServerInfo = {
   auto_update_stopped?: boolean;
   /** why its last update didn't go in */
   update_error?: { error: string } | null;
+  /** a Linux server whose update didn't go in on its machine, its last good version not sent back
+   *  yet: it stays stopped until that's done (put-back) or its files are reinstalled */
+  send_back_owed?: boolean;
+  /** why it couldn't be sent back yet, as last tried */
+  send_back_why?: string;
+  /** its files being reinstalled now (Reinstall this server's files) */
+  reinstalling?: boolean;
   /** on another machine, its bot brain update not in yet: uploads but settings wait for it */
   uploads_held?: boolean;
   /** on the Loner-Strike server list (Find servers) */

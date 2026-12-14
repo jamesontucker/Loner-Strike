@@ -2453,8 +2453,10 @@ pub fn update_files(e: Entry, res: Option<PathBuf>) -> Result<String, String> {
                 if let Err(why) = crate::control::agent::install(&e, &res) {
                     setup::Progress::note(job, &format!("Shared control on the server wasn't updated: {why}"));
                 }
-                // the machine and its files are this version's now: plugins go up again
+                // the machine and its files are this version's now: plugins go up again, and an
+                // update that didn't go in before is no longer owed there
                 engine_update_done(&e);
+                crate::setup_api::forgive(&e);
                 // the website status page as this version writes it (its routes, its status
                 // script), if it's on (nothing otherwise; a problem shows in its status)
                 crate::webstatus::refresh(&e.id);
@@ -3914,6 +3916,12 @@ async fn api_list(State(st): State<Shared>, on: Option<axum::Extension<crate::se
                 // (failed too often: tried again only with Update now)
                 // (why its last try didn't work)
                 v["update_error"] = json!(crate::setup_api::update_error(&e.id).map(|why| json!({"error": why})));
+                // (its machine is owed its last good version: the server's page offers the ways out)
+                v["send_back_owed"] = json!(crate::setup_api::owes(&e));
+                if crate::setup_api::owes(&e) {
+                    v["send_back_why"] = json!(crate::setup_api::owed_why(&e));
+                    v["reinstalling"] = json!(crate::setup_api::reinstalling(&e.id));
+                }
                 v["auto_update_stopped"] = json!(crate::setup_api::auto_update_stopped(e));
                 // on another machine, its bot brain update not in yet: uploads but settings wait
                 // for it (held_back)
@@ -4665,11 +4673,11 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
     if !action_allowed(&action, on.is_some(), phone.is_some()) {
         return answer(Err(crate::i18n::Msg::new("appApi.doThatFromTheComputer", "Do that from the computer running Loner-Strike.").en().into()));
     }
-    if matches!(action.as_str(), "delete" | "rebuild" | "retry") && crate::backup::restoring_server(&id) {
+    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "put-back" | "reinstall") && crate::backup::restoring_server(&id) {
         return answer(Err(crate::backup::RESTORING_SERVER_BUSY.into()));
     }
     // (nor one whose update is going in: it's on its files)
-    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "update") && crate::setup_api::updating(&id).is_some() {
+    if matches!(action.as_str(), "delete" | "rebuild" | "retry" | "update" | "put-back" | "reinstall") && crate::setup_api::updating(&id).is_some() {
         return answer(Err(UPDATING_BUSY.en()));
     }
     let st2 = st.clone();
@@ -4704,10 +4712,30 @@ async fn api_action(State(st): State<Shared>, UrlPath((id, action)): UrlPath<(St
             "apply-updates" => crate::setup_api::apply_updates(&st2, &id, body["force"].as_bool() == Some(true)),
             "update" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                // (its machine still owed its last good version: this is the reinstall that settles it)
+                if crate::setup_api::owes(&e) {
+                    let res = Some(crate::setup_api::resources_for(&st2)?);
+                    return crate::setup_api::reinstall(&e, res).map(|job| json!({"ok": true, "job": job}));
+                }
                 crate::setup_api::settle(&e)?;
                 // (a Linux server's shared control program comes from the app's resources)
                 let res = e.remote.as_ref().map(|_| crate::setup_api::resources_for(&st2)).transpose()?;
                 update_files(e, res).map(|job| json!({"ok": true, "job": job}))
+            }
+            // a Linux server whose update didn't go in and whose last good version couldn't be sent
+            // back by itself: tried again now ("Put this server back to its last good version"),
+            // or every file sent again as this version has them ("Reinstall this server's files")
+            "put-back" => {
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                crate::setup_api::put_back_now(&e).map(|done| json!({"ok": true, "put_back": done}))
+            }
+            "reinstall" => {
+                let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
+                if e.remote.is_none() {
+                    return Err(crate::i18n::Msg::new("servers.reinstallLinuxOnly", "Reinstalling a server's files is for a server on a Linux machine. For this one, use Update server files.").en());
+                }
+                let res = Some(crate::setup_api::resources_for(&st2)?);
+                crate::setup_api::reinstall(&e, res).map(|job| json!({"ok": true, "job": job}))
             }
             "join" => {
                 let e = get(&id).ok_or_else(|| crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en())?;
@@ -4872,6 +4900,30 @@ fn security_items(e: &Entry) -> Result<Value, String> {
             "An update (usually a new kernel) is waiting for the machine to restart. Restart it when nobody's playing; the server starts again by itself.", Some("reboot")),
         item("sandbox", "The game in its sandbox", get("sandbox") != "0",
             "The game's service is from an older Loner-Strike. It's updated at the server's next start.", None),
+        // (its shared control and voice: fenced too, or why not)
+        item("side", "Shared control and voice fenced in too", !out.lines().any(|l| l.starts_with("side_unfenced=")),
+            &{
+                let why: Vec<String> = out.lines().filter_map(|l| l.strip_prefix("side_unfenced=")).map(|v| {
+                    let (name, why) = v.split_once(':').unwrap_or((v, ""));
+                    let what = if name.ends_with("-voice") { "Voice commands" } else if name.ends_with("-roles") { "Community roles" } else { "Shared control" };
+                    match why {
+                        "filter" if get("landlock") == "0" => format!("{what}: the kernel has no Landlock."),
+                        "stale" => format!("{what}: its service was written before this machine could fence it in (a newer kernel or systemd since). It's written again with the fence when you next change it or invite someone."),
+                        "filter" => format!("{what}: this machine's systemd is too old to let the fence run under the service's system-call filter."),
+                        _ => format!("{what}: its service is from an older Loner-Strike; it's updated when you next change it or invite someone."),
+                    }
+                }).collect();
+                why.join(" ")
+            },
+            None),
+        // (the game that's running now: in the sandbox its service has, or still in the one it started in)
+        item("running", "The running game in the current sandbox", get("sandbox") == "0" || (get("game_sandbox") != "old" && get("game_nnp") != "0"),
+            if get("game_nnp") == "0" {
+                "The game that's running isn't in a sandbox at all. Restart the server: it starts in its sandbox."
+            } else {
+                "The game was started before its service was last updated, so it still runs in the older setup it started with (an older Loner-Strike's sandbox, or settings from before). Restart the server to move it into the current one."
+            },
+            None),
         // (an answer without the line: a machine checked by an older version's script, said nothing)
         item("fence", "The game fenced in by the machine's kernel", get("landlock") != "0",
             "This machine's Linux kernel doesn't have Landlock switched on, so the game's sandbox can't fully keep a hacked game away from your account's other programs. Ubuntu 22.04 and newer have it: reinstall the machine with Ubuntu 24.04 at your provider, or turn Landlock on in the kernel's settings.", None),

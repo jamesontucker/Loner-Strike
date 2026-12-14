@@ -413,6 +413,23 @@ pub fn exec_quick_for(r: &RemoteInfo, cmd: &str, secs: u32) -> Result<(i32, Stri
     })
 }
 
+/// exec_quick_for, with `input` on the command's stdin (what mustn't be in its arguments: every
+/// program of the account can read those in /proc)
+pub fn exec_quick_input(r: &RemoteInfo, cmd: &str, input: &[u8], secs: u32) -> Result<(i32, String), String> {
+    with_session_quick(r, |s, started| {
+        s.set_timeout(secs * 1000);
+        let mut ch = s.channel_session()?;
+        ch.exec(&format!("{cmd} 2>&1"))?;
+        started.set(true);
+        ch.write_all(input).map_err(|_| ssh2::Error::new(ssh2::ErrorCode::Session(-7), "the command's input couldn't be sent"))?;
+        ch.send_eof()?;
+        let mut out = Vec::new();
+        let _ = (&mut ch).take(MAX_OUTPUT).read_to_end(&mut out); // [Caps]
+        ch.wait_close()?;
+        Ok((ch.exit_status()?, crate::rcon::latin1(&out)))
+    })
+}
+
 // ---- in a server's folder: with the game's own limits (gamelimits.rs) -------------------------
 
 /// exec, in a server's folder
@@ -1066,30 +1083,54 @@ macro_rules! lsjail_sh {
     () => {
         r#"sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'
 #!/usr/bin/python3 -IS
-# lsjail [--rw <folder>]... [--lib <folder>] <program> [args]: runs one of a Loner-Strike server's
-# programs (the game, HLTV, their helpers, the log upkeep; written by the app) fenced in by the
-# kernel (Landlock): it may write only in the --rw folders, its own /tmp, /var/tmp and /dev/shm,
-# and devices and /proc entries that are already there, and it can't look into or trace any
-# program outside the fence. The kernel checks the file itself, never the path that led to it, so
-# no link, renamed folder or /proc/<pid>/root of a program outside the sandbox gets it anywhere
-# else. --lib: LD_LIBRARY_PATH for the program only (never for this one, which a library in the
-# game's folder would otherwise run as). A kernel without Landlock (before 5.13, or switched off)
-# runs it without (the app's security check says so); any other failure starts nothing.
-import ctypes, os, pwd, sys
+# lsjail [--rw <folder>]... [--ro <folder>]... [--reads] [--lib <folder>] <program> [args]: runs one of a
+# Loner-Strike server's programs (the game, HLTV, their helpers, its voice and shared control, the log
+# upkeep; written by the app) fenced in by the kernel (Landlock): it may write only in the --rw folders,
+# its own /tmp, /var/tmp and /dev/shm, and devices and /proc entries that are already there, and it
+# can't look into or trace any program outside the fence. With --reads it may also read only those,
+# the --ro folders and the system's own (programs, libraries, settings): never a file in another
+# server's folder (its passwords) or the account's home, nor list what's in them. Where the kernel can (Landlock 6), it also can't signal a
+# program outside the fence or reach one's abstract socket. The kernel checks the file itself, never
+# the path that led to it, so no link, renamed folder or /proc/<pid>/root of a program outside the
+# sandbox gets it anywhere else. --lib: LD_LIBRARY_PATH for the program only (never for this one,
+# which a library in the game's folder would otherwise run as). A kernel without Landlock (before
+# 5.13, or switched off) runs it without (the app's security check says so); any other failure
+# starts nothing.
+import ctypes, os, pwd, stat, sys
 
 def die(why):
     print("lsjail: " + why, file=sys.stderr, flush=True)
     sys.exit(1)
 
-args, rw, lib = sys.argv[1:], [], None
-while len(args) >= 2 and args[0] in ("--rw", "--lib"):
+if sys.argv[1:] == ["--abi"]:
+    # (the kernel asked directly: its Landlock version, 0 for none (ENOSYS, EOPNOTSUPP); anything
+    # else it says is no answer: exit 2)
+    import ctypes as _c
+    _l = _c.CDLL(None, use_errno=True)
+    _l.syscall.restype = _c.c_long
+    _v = _l.syscall(_c.c_long(444), None, _c.c_long(0), _c.c_long(1))
+    if _v < 0 and _c.get_errno() not in (38, 95):
+        sys.exit(2)
+    print(max(_v, 0))
+    sys.exit(0)
+args, rw, ro, lib, reads = sys.argv[1:], [], [], None, False
+while args and args[0] in ("--rw", "--ro", "--lib", "--reads"):
+    if args[0] == "--reads":
+        reads, args = True, args[1:]
+        continue
+    if len(args) < 2:
+        break
     if args[0] == "--rw":
         rw.append(args[1])
+    elif args[0] == "--ro":
+        ro.append(args[1])
     else:
         lib = args[1]
     args = args[2:]
+if args and args[0] == "--":
+    args = args[1:]
 if not args or not args[0].startswith("/"):
-    die("usage: lsjail [--rw <folder>]... [--lib <folder>] </path/to/program> [args]")
+    die("usage: lsjail [--rw <folder>]... [--ro <folder>]... [--reads] [--lib <folder>] </path/to/program> [args]")
 env = dict(os.environ)
 for k in ("LD_LIBRARY_PATH", "LD_PRELOAD", "LD_AUDIT"):
     env.pop(k, None)
@@ -1112,8 +1153,10 @@ cap = env.pop("LSJAIL_ABI", "")
 if cap.isdigit() and 0 < int(cap) < abi:
     abi = int(cap)
 
-# what's fenced: every way of writing (reading and running stay as the sandbox has them)
+# what's fenced: every way of writing, and with --reads reading and listing too (running a program
+# isn't: a program can't be read or changed by running it)
 WRITE, RMDIR, RMFILE, CHAR, DIR, REG, SOCK, FIFO, BLOCK, SYM = (1 << n for n in (1, 4, 5, 6, 7, 8, 9, 10, 11, 12))
+READ, LIST = 1 << 2, 1 << 3
 REFER, TRUNCATE = 1 << 13, 1 << 14
 ALL = WRITE | RMDIR | RMFILE | CHAR | DIR | REG | SOCK | FIFO | BLOCK | SYM
 if abi >= 2:
@@ -1121,22 +1164,37 @@ if abi >= 2:
 if abi >= 3:
     ALL |= TRUNCATE
 FILES = WRITE | (TRUNCATE if abi >= 3 else 0)
+LOOK = READ | LIST if reads else 0
+HANDLED = ALL | LOOK
 
 class Attr(ctypes.Structure):
     _fields_ = [("fs", ctypes.c_uint64)]
+
+class Attr6(ctypes.Structure):
+    # (Landlock 6: handled_access_fs, handled_access_net, scoped)
+    _fields_ = [("fs", ctypes.c_uint64), ("net", ctypes.c_uint64), ("scoped", ctypes.c_uint64)]
 
 class Beneath(ctypes.Structure):
     _pack_ = 1
     _fields_ = [("allowed", ctypes.c_uint64), ("fd", ctypes.c_int32)]
 
-attr = Attr(ALL)
-rs = libc.syscall(L(CREATE), ctypes.byref(attr), L(ctypes.sizeof(attr)), L(0))
+# abstract unix sockets (1) and signals (2) of programs outside the fence, where the kernel can
+rs = -1
+if abi >= 6:
+    attr = Attr6(HANDLED, 0, 3)
+    rs = libc.syscall(L(CREATE), ctypes.byref(attr), L(ctypes.sizeof(attr)), L(0))
+    if rs < 0:
+        # (a kernel that says 6 but won't take it: fenced as before, without the scopes)
+        print("lsjail: Landlock scopes refused (error %d): fenced without them" % ctypes.get_errno(), file=sys.stderr, flush=True)
+if rs < 0:
+    attr = Attr(HANDLED)
+    rs = libc.syscall(L(CREATE), ctypes.byref(attr), L(ctypes.sizeof(attr)), L(0))
 if rs < 0:
     die("Landlock: error %d" % ctypes.get_errno())
 
 # the home folder and every folder above it: never inside a writable one
 home = pwd.getpwuid(os.getuid()).pw_dir
-disks = {os.stat("/").st_dev, os.stat(os.path.realpath(home)).st_dev}
+real_home = os.path.realpath(home)
 above, p = set(), os.path.abspath(home)
 while True:
     try:
@@ -1147,34 +1205,143 @@ while True:
     if p == "/":
         break
     p = os.path.dirname(p)
+disks = {os.stat("/").st_dev, os.stat(real_home).st_dev}
 
-def allow(path, access, mine):
+def owners_disk(real):
     try:
-        fd = os.open(path, os.O_PATH | os.O_CLOEXEC | os.O_DIRECTORY)
+        st = os.stat(real)
     except OSError:
-        # (a folder that isn't there: nothing to write in)
+        return False
+    return st.st_uid == os.getuid() and st.st_dev not in disks
+
+def where(path):
+    # where a --rw path really is, or None when a link in it leads where it may not
+    path = os.path.abspath(path)
+    if not path.startswith(home.rstrip("/") + "/"):
+        # (outside the home folder: folders above it may be the machine's own links)
+        return os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
+    parts = path[len(home.rstrip("/")) + 1:].split("/")
+    cur = real_home
+    for i, part in enumerate(parts):
+        nxt = os.path.join(cur, part)
+        if os.path.islink(nxt):
+            tgt = os.path.realpath(nxt)
+            # (loner-strike/servers/<id>: the owner's server on another disk)
+            if not (i == 2 and parts[:2] == ["loner-strike", "servers"] and owners_disk(tgt)):
+                return None
+            nxt = tgt
+        cur = nxt
+    return cur
+
+def allow(path, access, mine, expect=None):
+    try:
+        fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
+    except OSError:
+        # (a folder that isn't there: nothing to use in it)
         return
     st = os.fstat(fd)
+    if expect is not None and os.readlink("/proc/self/fd/%d" % fd) != expect:
+        os.close(fd)
+        return
     if mine and (st.st_dev, st.st_ino) in above:
         die("%s is the home folder or above it" % path)
-    # one that leads somewhere else (a link, a renamed folder): only to the account's own folder
-    # on another disk, as an owner links a server there, never into the home folder or the system
+    # one that leads somewhere else (a link, a renamed folder) is refused: only a server's own folder
+    # may be the owner's link to their own folder on another disk, never into the home folder or the
+    # system. Every part below the home folder is looked at (the game owns those inside its folder),
+    # and what was opened must be where that leads (nothing swapped in meanwhile)
     real = os.readlink("/proc/self/fd/%d" % fd)
-    # (folders above it may be links the machine has, /home on another volume: only the last part counts)
-    want = os.path.join(os.path.realpath(os.path.dirname(os.path.abspath(path))), os.path.basename(os.path.abspath(path)))
-    if mine and real != want and (st.st_uid != os.getuid() or st.st_dev in disks):
-        die("%s leads to %s, which isn't this account's own folder on another disk" % (path, real))
+    if mine:
+        want = where(path)
+        if want is None or real != want:
+            die("%s leads to %s, which isn't where it should be" % (path, real))
+    if not stat.S_ISDIR(st.st_mode):
+        # (a file: only what a file can be given)
+        access &= WRITE | READ | (TRUNCATE if abi >= 3 else 0)
     rule = Beneath(access, fd)
     if libc.syscall(L(ADD), L(rs), L(1), ctypes.byref(rule), L(0)) != 0:
         die("Landlock: %s: error %d" % (path, ctypes.get_errno()))
     os.close(fd)
 
+def servers_real():
+    # every server's folder where it really is (an owner's link to another disk followed): readlink
+    # and stat only, never their contents
+    out, top = [], os.path.join(real_home, "loner-strike", "servers")
+    try:
+        names = os.listdir(top)
+    except OSError:
+        return out
+    for n in names:
+        try:
+            out.append(os.path.realpath(os.path.join(top, n)))
+        except OSError:
+            pass
+    return out
+
+def owners_place(real, servers):
+    # the owner's own place for maps or the like on another disk: a folder or file this account
+    # owns, on a disk that's neither the system's nor the home folder's, and never another server's
+    # folder (or one inside or above one), the home folder or the root
+    if real in ("/", "") or real == real_home or real.startswith(real_home + "/") or real_home.startswith(real + "/"):
+        return False
+    for s in servers:
+        # (another server's folder, inside or above one; and above this server's own: what's beside it)
+        if real == s or real.startswith(s + "/") or s.startswith(real + "/"):
+            return False
+    return owners_disk(real)
+
+def owners_links(top, depth=6, most=64):
+    # links in a server's folder to the owner's own places on another disk (maps kept there): readable
+    # there too (owners_place). Never another server's, the home folder, or what's above it.
+    own = os.path.realpath(top)
+    found, servers = [], [s for s in servers_real() if s != own] + [own]
+    def walk(d, n):
+        if n > depth or len(found) >= most:
+            return
+        try:
+            entries = list(os.scandir(d))
+        except OSError:
+            return
+        for e in entries:
+            if len(found) >= most:
+                return
+            try:
+                if e.is_symlink():
+                    real = os.path.realpath(e.path)
+                    if owners_place(real, servers):
+                        found.append(real)
+                elif e.is_dir(follow_symlinks=False):
+                    walk(e.path, n + 1)
+            except OSError:
+                pass
+    walk(top, 0)
+    return found
+
 for d in rw:
-    allow(d, ALL, True)
+    allow(d, ALL | LOOK, True)
+for d in ro:
+    allow(d, LOOK, False)
 for d in ("/tmp", "/var/tmp", "/dev/shm"):
-    allow(d, ALL, False)
+    allow(d, ALL | LOOK, False)
 for d in ("/dev", "/proc"):
-    allow(d, FILES, False)
+    allow(d, FILES | LOOK, False)
+if reads:
+    # (nothing above the allowed folders, not even / , may be listed: the engine tries to list each
+    # folder from / down to its own thousands of times a minute and does without it (bench: files and
+    # maps asked for in another case still found, rounds with bots played), so the home folder and
+    # other servers' folders stay unlistable)
+    # the system's own: programs, libraries, settings, the kernel's views
+    # (of /run only what finds names (DNS): never the journal or the account's own runtime folder)
+    for d in ("/usr", "/lib", "/lib32", "/lib64", "/libx32", "/bin", "/sbin", "/etc", "/opt", "/sys", "/run/systemd/resolve", "/run/resolvconf", "/run/nscd", "/var/lib/ca-certificates"):
+        allow(d, LOOK, False)
+    # (and wherever this machine keeps its name servers: NetworkManager's, connman's... its folder,
+    # as they replace the file by renaming a new one over it; never /run itself)
+    rc = os.path.dirname(os.path.realpath("/etc/resolv.conf"))
+    if (rc.startswith("/run/") or rc.startswith("/usr/")) and not rc.startswith(real_home):
+        allow(rc, LOOK, False)
+    for d in rw:
+        for t in owners_links(d):
+            # (opened where it was found: a link swapped in since leads nowhere)
+            allow(t, LOOK, False, expect=t)
 if libc.prctl(38, ctypes.c_ulong(1), ctypes.c_ulong(0), ctypes.c_ulong(0), ctypes.c_ulong(0)) != 0 or libc.syscall(L(RESTRICT), L(rs), L(0)) != 0:
     die("Landlock: error %d" % ctypes.get_errno())
 os.close(rs)
@@ -1190,6 +1357,27 @@ sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail
 pub fn lsjail_py() -> String {
     lsjail_sh!().split_once("<<'LSJAIL'\n").map(|(_, t)| t).and_then(|t| t.split_once("\nLSJAIL\n")).map(|(t, _)| format!("{t}\n")).unwrap_or_default()
 }
+
+/// For the side units that have a system-call filter (shared control, the bots' voice): the line that
+/// lets the fence (lsjail, always in front of their program) work under that filter. Fails closed:
+/// only two answers it knows leave a unit without the fence, each said in its journal by lsjail and in
+/// the security check (`$LSF` then makes the filter answer "no such call", which lsjail takes for a
+/// kernel without Landlock): the kernel has no Landlock, or this systemd doesn't know Landlock's calls.
+/// The kernel is asked directly (lsjail --abi: only its ENOSYS or EOPNOTSUPP is "no Landlock"), never
+/// a file that may just not be there. Anything else it can't tell stops the script before the unit is
+/// written (the old one stays).
+pub const FENCE_PROBE_SH: &str = r#"LSF=""
+LSV=$("${LS_LSJAIL:-/usr/local/bin/lsjail}" --abi 2>/dev/null) || { echo "@@FAIL Couldn't ask this machine's kernel whether it has Landlock, so its service wasn't changed. Try again."; exit 3; }
+case "$LSV" in
+  0) LSF="SystemCallErrorNumber=ENOSYS" ;;
+  [1-9]|[1-9][0-9])
+    LSA=$(systemd-analyze syscall-filter 2>/dev/null) || { echo "@@FAIL Couldn't ask systemd which system calls it knows, so its service wasn't changed. Try again."; exit 3; }
+    if printf '%s\n' "$LSA" | grep -qw landlock_create_ruleset; then LSF="SystemCallFilter=landlock_create_ruleset landlock_add_rule landlock_restrict_self"
+    elif printf '%s\n' "$LSA" | grep -qw read; then LSF="SystemCallErrorNumber=ENOSYS"
+    else echo "@@FAIL systemd's answer about system calls wasn't clear, so its service wasn't changed. Try again."; exit 3; fi ;;
+  *) echo "@@FAIL The kernel's answer about Landlock wasn't clear, so its service wasn't changed. Try again."; exit 3 ;;
+esac
+"#;
 
 /// What puts the fence on a machine (gamelimits, before the app's first command in a sandbox there)
 pub fn lsjail_install_sh() -> &'static str {
@@ -1536,7 +1724,7 @@ RestrictRealtime=yes
 LockPersonality=yes
 RestrictNamespaces=yes
 RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK
-InaccessiblePaths=$HOME/.ssh -/run/user -/run/dbus -/run/systemd/private -/run/systemd/userdb -/run/systemd/io.system.ManagedOOM -/run/snapd.socket -/run/snapd-snap.socket -/run/docker.sock -/run/containerd -/run/podman -/run/udev/control -/var/snap/lxd/common/lxd/unix.socket -/var/lib/lxd/unix.socket
+InaccessiblePaths=$HOME/.ssh -/run/user -/run/dbus -/run/systemd/private -/run/systemd/userdb -/run/systemd/io.system.ManagedOOM -/run/snapd.socket -/run/snapd-snap.socket -/run/docker.sock -/run/containerd -/run/podman -/run/udev/control -/var/snap/lxd/common/lxd/unix.socket -/var/lib/lxd/unix.socket -/var/log/journal -/run/log
 ReadOnlyPaths=$HOME
 ReadWritePaths=$HOME/loner-strike/servers -$HOME/loner-strike/steamcmd -$HOME/loner-strike/steam";
 
@@ -1553,12 +1741,15 @@ pub fn unit_sandbox() -> String {
 /// In front of every program a server's unit runs (lsjail, Landlock): only the server's own folder
 /// writable, nothing outside the sandbox reachable, not even through /proc/<pid>/root of a program
 /// of the same user that runs outside it (2.0 review: the read-only home folder alone didn't stop
-/// that). `$SRV` and `$HOME` are filled in where the unit is written.
-const JAIL: &str = "/usr/local/bin/lsjail --rw $SRV";
+/// that); and readable only its own folder, the app's fixed Ham Sandwich and the system's own, so a
+/// game can't read another server's passwords (--reads). `$SRV` and `$HOME` are filled in where the
+/// unit is written.
+const JAIL: &str = "/usr/local/bin/lsjail --rw $SRV --reads --ro $HOME/loner-strike/bin";
 
-/// The game and HLTV: the engine's libraries theirs (LD_LIBRARY_PATH, which the unit itself no longer sets: a library left in the
+/// The game and HLTV: SteamCMD's folders and Steam's client readable too (the Steam library the
+/// engine loads; Valve's files, no secret: an anonymous login), and the engine's libraries theirs (LD_LIBRARY_PATH, which the unit itself no longer sets: a library left in the
 /// game's folder would run in every program the unit starts)
-const GAME_JAIL: &str = "/usr/local/bin/lsjail --rw $SRV --lib $SRV";
+const GAME_JAIL: &str = "/usr/local/bin/lsjail --rw $SRV --reads --ro $HOME/loner-strike/steamcmd --ro $HOME/loner-strike/steam --ro $HOME/.steam/sdk32 --lib $SRV";
 
 /// The sandbox's extra lines when the machine's account is root (uid 0: a game that is root without
 /// capabilities still owns /etc, /usr/local/bin, root's crontab, /lib...): everything read-only but
@@ -1742,6 +1933,9 @@ except OSError:
 if not mine or not real.startswith(srv + "/" + mine + "/") or os.readlink("/proc/self/fd/%d" % fd) != real or not stat.S_ISREG(os.fstat(fd).st_mode):
     sys.exit(2)
 port, pw = int(sys.argv[1]), os.fdopen(fd, encoding="latin-1").readline(200).strip()
+# the command: "-" reads it from the input (the app's way: a command, a new password in it, never
+# in a program's arguments, which every program of this user can read in /proc)
+CMD = sys.stdin.buffer.read(65536).rstrip(b"\r\n") if sys.argv[3:] == ["-"] else " ".join(sys.argv[3:]).encode("latin-1")
 if not pw or not all("!" <= c <= "~" for c in pw):
     sys.exit(2)
 P = b"\xff\xff\xff\xff"
@@ -1750,7 +1944,7 @@ s.settimeout(1.5)
 try:
     s.sendto(P + b"challenge rcon\n", ("127.0.0.1", port))
     ch = s.recv(65535)[4:].split()[2]
-    s.sendto(P + b"rcon " + ch + b' "' + pw.encode() + b'" ' + " ".join(sys.argv[3:]).encode("latin-1") + b"\n", ("127.0.0.1", port))
+    s.sendto(P + b"rcon " + ch + b' "' + pw.encode() + b'" ' + CMD + b"\n", ("127.0.0.1", port))
 except (socket.timeout, OSError, IndexError):
     sys.exit(2)
 # the first packet may take a while; after it a short quiet spell ends the answer,
@@ -2029,7 +2223,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 15";
+pub const SERVICE_REV: &str = "loner-strike unit 16";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -2498,7 +2692,33 @@ echo "firewall_boot=$(systemctl is-enabled lonerstrike-firewall 2>/dev/null)"
 [ -e /etc/lonerstrike/rcon-open ] && echo "rcon_open_choice=yes" || echo "rcon_open_choice=no"
 echo "sandbox=$(grep -c -xF '# {rev}' /etc/systemd/system/{unit}.service 2>/dev/null)"
 echo "logs_timer=$(systemctl is-enabled lonerstrike-logs.timer 2>/dev/null)"
-echo "landlock=$(tr ',' '\n' < /sys/kernel/security/lsm 2>/dev/null | grep -cx landlock)"
+# (the kernel asked directly; a machine without the fence program yet: its list of security modules)
+LSV=$(/usr/local/bin/lsjail --abi 2>/dev/null) || LSV=$(tr ',' '\n' < /sys/kernel/security/lsm 2>/dev/null | grep -cx landlock)
+echo "landlock=$LSV"
+# the side services' fence as their units have it (FENCE_PROBE_SH): unfenced only for a reason it knows
+for f in /etc/systemd/system/lonerstrike-{id}-control.service /etc/systemd/system/lonerstrike-{id}-control-roles.service /etc/systemd/system/lonerstrike-{id}-voice.service; do
+  [ -f "$f" ] || continue
+  n=$(basename "$f" .service)
+  if ! grep -q '^ExecStart=/usr/local/bin/lsjail ' "$f"; then echo "side_unfenced=$n:old"
+  elif grep -qx 'SystemCallErrorNumber=ENOSYS' "$f"; then
+    # (written without the fence, but this machine could have it now: a newer kernel or systemd)
+    if [ "${{LSV:-0}}" != 0 ] && systemd-analyze syscall-filter 2>/dev/null | grep -qw landlock_create_ruleset; then echo "side_unfenced=$n:stale"; else echo "side_unfenced=$n:filter"; fi
+  else echo "side_fenced=$n"; fi
+done
+# the running game's own sandbox: started before its service was last written is the one it had then
+# (systemd's start time and the unit file's, never anything the game can change)
+pid=$(systemctl show -p MainPID --value {unit} 2>/dev/null || echo 0)
+if [ "${{pid:-0}}" != 0 ]; then
+  echo "game_nnp=$(awk '$1=="NoNewPrivs:"{{print $2}}' /proc/$pid/status 2>/dev/null)"
+  # (in UTC: a zone's short name is read as another's by date; and a unit written but not loaded yet
+  # is the old one whenever the game started)
+  t=$(TZ=UTC date -d "$(TZ=UTC systemctl show -p ExecMainStartTimestamp --value {unit} 2>/dev/null)" +%s 2>/dev/null || echo 0)
+  u=$(stat -c %Y /etc/systemd/system/{unit}.service 2>/dev/null || echo 0)
+  r=$(systemctl show -p NeedDaemonReload --value {unit} 2>/dev/null)
+  if [ "${{t:-0}}" -ge "${{u:-0}}" ] && [ "$r" != yes ]; then echo "game_sandbox=current"; else echo "game_sandbox=old"; fi
+else
+  echo "game_sandbox=stopped"
+fi
 df -P / | awk 'NR==2{{gsub("%","",$5); print "disk_used="$5; print "disk_free_mb="int($4/1024)}}'
 awk '/^MemTotal:/{{t=$2}} /^MemAvailable:/{{a=$2}} END{{print "mem_total_mb="int(t/1024); print "mem_avail_mb="int(a/1024)}}' /proc/meminfo
 echo "cores=$(nproc)"
@@ -2561,7 +2781,7 @@ mod tests {
         assert!(setup_env("my-server", "czero").contains("GAME='czero'"));
         let svc = service_sh("x", "cstrike", &["-game".into(), "cstrike".into(), "-port".into(), "27016".into()], "play.example.com:27016");
         // W2: back on the server list after every start (lsregister, when friends.cfg says so)
-        assert!(svc.contains("ExecStartPost=-/usr/local/bin/lsjail --rw $SRV /usr/local/bin/lsregister 'play.example.com:27016' $SRV/cstrike\nExecStart="), "{svc}");
+        assert!(svc.contains(&format!("ExecStartPost=-{JAIL} /usr/local/bin/lsregister 'play.example.com:27016' $SRV/cstrike\nExecStart=")), "{svc}");
         assert!(svc.contains("sudo tee /usr/local/bin/lsregister") && svc.contains("[\"ls_list\", \"1\"]") && svc.contains("os.fork()") && svc.contains("(\"User-Agent\", \"LonerStrike-lsregister/1\")"), "named, or Cloudflare refuses it");
         assert!(!service_sh("x", "cstrike", &["-game".into(), "cstrike".into()], "").contains("/usr/local/bin/lsregister '"), "no address: no line");
         assert!(svc.contains("ExecStart=/usr/local/bin/lswatchdog 27016 lonerstrike-x") && svc.contains("print(f\"{unit} hasn't"));
@@ -2572,7 +2792,7 @@ mod tests {
         // (2.0) the home folder read-only but for the servers', no local sockets, and signed in as
         // root the system read-only (the same lines in every unit with the game's limits)
         // (2.0 review) of the servers' folder only its own writable (unit_sandbox)
-        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$SRV\n") && !game.contains("steamcmd") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains(&format!("{}\n$LS_ROOT_LIMITS\n", unit_sandbox())));
+        assert!(game.contains("ReadOnlyPaths=$HOME\nReadWritePaths=$SRV\n") && !game.lines().any(|l| l.starts_with("ReadWritePaths") && l.contains("steamcmd")) && !game.contains("--rw $HOME/loner-strike/steamcmd") && game.contains("RestrictAddressFamilies=AF_INET AF_INET6 AF_NETLINK") && game.contains(&format!("{}\n$LS_ROOT_LIMITS\n", unit_sandbox())));
         assert_eq!(unit_sandbox().lines().count(), SANDBOX.lines().count());
         assert!(SANDBOX.contains("ReadWritePaths=$HOME/loner-strike/servers ") && !unit_sandbox().contains("loner-strike/servers"));
         assert!(SANDBOX_PATHS.ends_with(ROOT_SANDBOX_SH) && ROOT_SANDBOX_SH.ends_with(&format!("LS_ROOT_LIMITS='{ROOT_SANDBOX}'")) && svc.contains(SANDBOX_PATHS));
@@ -2765,7 +2985,7 @@ print("ok")
     /// with every service (so an older machine's gets it at its next sync)
     #[test]
     fn a_servers_unit_waits_for_its_update_and_fences_every_program() {
-        assert!(!START_GUARD_SH.contains(['$', '%', '\'', '`', '"']) && START_GUARD_SH.contains(UPDATE_MARK) && SERVICE_REV == "loner-strike unit 15");
+        assert!(!START_GUARD_SH.contains(['$', '%', '\'', '`', '"']) && START_GUARD_SH.contains(UPDATE_MARK) && SERVICE_REV == "loner-strike unit 16");
         for own in [false, true] {
             let svc = service_sh_for("x", "cstrike", &["-game".to_string(), "cstrike".to_string()], "play.example.com:27016", own);
             let from = svc.find("sudo tee /etc/systemd/system/lonerstrike-x.service").unwrap();
@@ -2798,6 +3018,50 @@ print("ok")
         let fin = update_final_sh("x");
         assert!(fin.starts_with("cd \"$HOME\"/'loner-strike/servers/x' && if [ -x /usr/local/bin/lsjail ]; then /usr/local/bin/lsjail --rw \"$PWD\" /bin/sh -c "), "{fin}");
         assert!(fin.contains("O_NOFOLLOW") && fin.contains("O_PATH") && !fin.contains("chmod -R") && !fin.contains("[ -L") && fin.contains("rm -rf -- .ls-update-pending .ls-update .ls-update.new"), "{fin}");
+    }
+
+    /// The side units' fence probe fails closed: only a kernel without Landlock or a systemd that
+    /// doesn't know its calls leaves a unit's program unfenced (and says so in the unit); any answer
+    /// it can't read stops the script before a unit is written
+    #[cfg(unix)]
+    #[test]
+    fn the_fence_probe_fails_closed() {
+        use std::os::unix::fs::PermissionsExt;
+        let d = std::env::temp_dir().join(format!("ls-probe-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("bin")).unwrap();
+        let script = |name: &str, body: &str| {
+            let p = d.join("bin").join(name);
+            std::fs::write(&p, format!("#!/bin/sh\n{body}\n")).unwrap();
+            std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o755)).unwrap();
+        };
+        let run = |abi: &str, analyze: &str| {
+            script("lsjail", abi);
+            script("systemd-analyze", analyze);
+            let sh = format!("set -eu\n{FENCE_PROBE_SH}echo \"LSF=$LSF\"\n");
+            let path = format!("{}:{}", d.join("bin").display(), std::env::var("PATH").unwrap_or_default());
+            // (no list of the kernel's security modules anywhere: it's never read)
+            let o = std::process::Command::new("bash").arg("-c").arg(&sh).env("PATH", path).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
+            (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string())
+        };
+        let known = "printf '@known\\n    read\\n    landlock_create_ruleset\\n    write\\n'";
+        let old = "printf '@known\\n    read\\n    write\\n'";
+        // Landlock and a systemd that knows it: the filter line, fenced
+        assert_eq!(run("echo 4", known), (0, "LSF=SystemCallFilter=landlock_create_ruleset landlock_add_rule landlock_restrict_self\n".into()));
+        // the two reasons it knows for no fence (the kernel says it has none; systemd doesn't know its calls)
+        assert_eq!(run("echo 0", known), (0, "LSF=SystemCallErrorNumber=ENOSYS\n".into()));
+        assert_eq!(run("echo 6", old), (0, "LSF=SystemCallErrorNumber=ENOSYS\n".into()));
+        // anything else: stopped before a unit is written
+        for (abi, analyze) in [("exit 2", known), ("echo maybe", known), ("echo", known), ("echo 4", "exit 1"), ("echo 4", "echo garbled"), ("echo 4", "kill -9 $$")] {
+            let (code, out) = run(abi, analyze);
+            assert!(code == 3 && out.contains("@@FAIL") && !out.contains("LSF="), "{abi} / {analyze}: {code} {out}");
+        }
+        // no fence program at all: stopped too
+        let _ = std::fs::remove_file(d.join("bin/lsjail"));
+        let sh = format!("set -eu\n{FENCE_PROBE_SH}echo \"LSF=$LSF\"\n");
+        let o = std::process::Command::new("bash").arg("-c").arg(&sh).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
+        assert!(o.status.code() == Some(3) && !String::from_utf8_lossy(&o.stdout).contains("LSF="));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     /// Taking an unreadable mark off opens it up through handles only: a mark that's a link, or one
@@ -2837,7 +3101,8 @@ print("ok")
             println!("no Landlock here: skipped");
             return;
         }
-        let d = std::env::temp_dir().join(format!("ls-jail-{}", std::process::id()));
+        // (not in /tmp, which every fenced program may use)
+        let d = std::path::PathBuf::from(std::env::var("HOME").unwrap()).join(format!(".ls-jail-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(d.join("rw/sub")).unwrap();
         std::fs::create_dir_all(d.join("out")).unwrap();
@@ -2846,11 +3111,12 @@ print("ok")
         assert!(py.starts_with("#!/usr/bin/python3 -IS\n") && py.ends_with("os.execve(args[0], args, env)\n"));
         std::fs::write(d.join("lsjail"), py).unwrap();
         let mut outside = std::process::Command::new("/bin/sleep").arg("30").spawn().unwrap();
-        let sh = format!("cd {rw} && echo a > sub/a && mv sub/a b && echo t > /tmp/ls-jail-t && rm /tmp/ls-jail-t && echo FENCE-OK; echo x > ../out/x 2>/dev/null && echo WROTE-BESIDE; echo x > link-out/y 2>/dev/null && echo WROTE-THROUGH-LINK; ls /proc/{pid}/root/ >/dev/null 2>&1 && echo SAW-OUTSIDE; true", rw = d.join("rw").display(), pid = outside.id());
-        let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(d.join("rw")).arg("/bin/sh").arg("-c").arg(&sh).output().unwrap();
+        std::fs::write(d.join("out/secret"), "s").unwrap();
+        let sh = format!("cd {rw} && echo a > sub/a && mv sub/a b && echo t > /tmp/ls-jail-t && rm /tmp/ls-jail-t && cat /etc/hostname >/dev/null && echo FENCE-OK; echo x > ../out/x 2>/dev/null && echo WROTE-BESIDE; echo x > link-out/y 2>/dev/null && echo WROTE-THROUGH-LINK; ls /proc/{pid}/root/ >/dev/null 2>&1 && echo SAW-OUTSIDE; cat ../out/secret 2>/dev/null && echo READ-BESIDE; cat link-out/secret 2>/dev/null && echo READ-THROUGH-LINK; true", rw = d.join("rw").display(), pid = outside.id());
+        let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(d.join("rw")).arg("--reads").arg("/bin/sh").arg("-c").arg(&sh).output().unwrap();
         let _ = outside.kill();
         let said = String::from_utf8_lossy(&o.stdout).to_string();
-        assert!(said.contains("FENCE-OK") && !said.contains("WROTE") && !said.contains("SAW-OUTSIDE"), "{said} {}", String::from_utf8_lossy(&o.stderr));
+        assert!(said.contains("FENCE-OK") && !said.contains("WROTE") && !said.contains("SAW-OUTSIDE") && !said.contains("READ-"), "{said} {}", String::from_utf8_lossy(&o.stderr));
         assert!(!d.join("out/x").exists() && !d.join("out/y").exists());
         // the home folder (or above it) is never a --rw folder
         let home = std::env::var("HOME").unwrap();

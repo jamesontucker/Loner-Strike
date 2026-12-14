@@ -799,5 +799,16 @@
     "joinNote": "A password, and whether it's on the server lists.",
     "admin": "Add an admin",
     "adminNote": "Players › Admins: who can run commands on it, you first."
+  },
+  "sendBack": {
+    "what": "An update of this server didn't go in on its machine, and the version it had before isn't back there yet. Loner-Strike keeps trying by itself every few minutes. The server stays stopped until it's back, so it never runs half updated.",
+    "putBack": "Put this server back to its last good version",
+    "puttingBack": "Putting it back…",
+    "reinstall": "Reinstall this server's files",
+    "reinstalling": "Reinstalling…",
+    "how": "Put back sends the files it had before the update to its machine again. If that keeps failing (the reason is above), Reinstall sends everything again as this version of Loner-Strike has it: Valve's server is checked, then the bot brain and every file. Its settings, stats and bans stay. The update is offered again after either.",
+    "putBackDone": "It's back to its last good version.",
+    "reinstallGoing": "Reinstalling its files. Start the server once that's done.",
+    "short": "An update didn't go in on its machine and its last good version isn't back yet, so it stays stopped. Open the server to put it back."
   }
 }

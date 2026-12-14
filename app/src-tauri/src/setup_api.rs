@@ -466,20 +466,20 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("cstrike")).unwrap();
         let mut e: crate::servers::Entry = serde_json::from_value(serde_json::json!({"id": "x", "name": "x", "game": "cstrike", "dir": dir, "port": 27015, "kind": "linux"})).unwrap();
-        let o = super::Owed { brain: false, known: true, paths: vec!["cstrike/motd.txt".into()], all: false };
+        let o = super::Owed { brain: false, known: true, paths: vec!["cstrike/motd.txt".into()], all: false, why: String::new() };
         super::owe(&e, &o).unwrap();
         assert_eq!(super::owed(&e), Some(o));
         // a local one: nothing to send, paid
         assert_eq!(super::settle_parts(&e), Ok(Some(false)));
         assert!(super::owed(&e).is_none());
         // a Linux one whose machine doesn't answer: not settled
-        super::owe(&e, &super::Owed { brain: true, known: true, paths: vec![], all: false }).unwrap();
+        super::owe(&e, &super::Owed { brain: true, known: true, paths: vec![], all: false, why: String::new() }).unwrap();
         e.remote = Some(crate::remote::RemoteInfo { host: "127.0.0.1".into(), user: "nobody".into(), key: dir.join("no-key"), ssh_port: 9, host_key: None });
         assert!(super::settle_parts(&e).is_err());
         assert!(super::owed(&e).is_some(), "still owed");
         // one that can't be read is owed whole
         std::fs::write(dir.join(super::OWED), b"{not json").unwrap();
-        assert_eq!(super::owed(&e), Some(super::Owed { brain: true, known: false, paths: vec![], all: true }));
+        assert_eq!(super::owed(&e), Some(super::Owed { brain: true, known: false, paths: vec![], all: true, why: String::new() }));
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -539,6 +539,13 @@ mod tests {
             panic!("it didn't stop");
         };
         stop();
+        // (a connection that drops while systemd starts it: asked again how it is)
+        let start = || {
+            if let Err(why) = remote::systemctl(&r, id, "start") {
+                std::thread::sleep(std::time::Duration::from_secs(3));
+                assert_eq!(out(&format!("systemctl is-active {} || true", remote::unit(id))), "active", "{why}");
+            }
+        };
         remote::update_final(&r, id).unwrap();
         const FILES: &[&str] = &["cstrike/motd.txt", "cstrike/addons/amxmodx/configs/plugins.ini", "cstrike/server.cfg"];
         const ADDED: &str = "cstrike/addons/amxmodx/configs/ls-putback-added.ini";
@@ -579,7 +586,7 @@ mod tests {
         };
         let send = || remote::upload_dir_with(&r, &local, &srv, &|rel| FILES.contains(&rel.to_string_lossy().replace('\\', "/").as_str()) || rel.to_string_lossy().replace('\\', "/") == ADDED, &|_, _| {}).map(|_| ());
         let steps = |c: &[us::Change], part: &dyn Fn() -> Result<(), String>| {
-            let owed = super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false };
+            let owed = super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false, why: String::new() };
             super::machine_with_send_back(&super::MachineSteps {
                 begin_here: &|| {
                     us::machine_begin(&local)?;
@@ -630,7 +637,7 @@ mod tests {
         assert!(super::owed(&e).is_none());
         assert_eq!(out(&format!("ls -A {srv} | grep -c ls-update || true")), "0", "the mark and the fake kept copy gone, nothing read");
         us::finish(&local);
-        remote::systemctl(&r, id, "start").unwrap();
+        start();
         assert!(answers(true), "1: the server comes back up");
         stop();
 
@@ -638,7 +645,7 @@ mod tests {
         // server doesn't start (its mark), and settling puts this copy back and sends it again
         let c = prepare();
         us::machine_begin(&local).unwrap();
-        super::owe(&e, &super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false }).unwrap();
+        super::owe(&e, &super::Owed { brain: false, known: true, paths: c.iter().map(|c| c.path.clone()).collect(), all: false, why: String::new() }).unwrap();
         remote::update_hold(&r, id).unwrap();
         send().unwrap();
         assert!(machine_is(true));
@@ -647,7 +654,7 @@ mod tests {
         assert_eq!(super::settle_parts(&e), Ok(Some(false)));
         assert!(local_is(false) && machine_is(false), "2: both sides as before after settling");
         us::finish(&local);
-        remote::systemctl(&r, id, "start").unwrap();
+        start();
         assert!(answers(true), "2: then it starts");
         stop();
 
@@ -657,7 +664,7 @@ mod tests {
         assert_eq!(whole, Ok(()));
         assert!(machine_is(true) && local_is(true) && super::owed(&e).is_none());
         us::finish(&local);
-        remote::systemctl(&r, id, "start").unwrap();
+        start();
         assert!(answers(true), "3: the server starts updated");
         assert!(machine_is(true), "3: nothing put back");
         stop();
@@ -877,6 +884,9 @@ pub fn settle(e: &crate::servers::Entry) -> Result<(), String> {
 /// last good version sent to its machine again if that's owed (send_back_owed). Some(run): settled,
 /// and whether the server is to run; None: nothing to settle. An Err: not yet (it mustn't start).
 fn settle_parts(e: &crate::servers::Entry) -> Result<Option<bool>, String> {
+    if reinstalling(&e.id) {
+        return Err(crate::servers::UPDATING_BUSY.en());
+    }
     let pending = crate::updateswap::pending(&e.dir);
     let owes = e.dir.join(OWED).exists();
     if !pending && !owes {
@@ -887,6 +897,84 @@ fn settle_parts(e: &crate::servers::Entry) -> Result<Option<bool>, String> {
         send_back_owed(e)?;
     }
     Ok(Some(run.unwrap_or(false)))
+}
+
+/// Whether a Linux server's machine is still owed its last good version (an update that didn't go
+/// in there, not sent back yet): the server stays stopped until it is (put_back_now, or reinstall)
+pub fn owes(e: &crate::servers::Entry) -> bool {
+    e.remote.is_some() && e.dir.join(OWED).exists()
+}
+
+/// "Put this server back to its last good version" (the person, or an agent they allow): the send-
+/// back now, as the app tries it by itself (settle), and the server started again if it was running.
+/// Ok(false): there was nothing to put back.
+pub fn put_back_now(e: &crate::servers::Entry) -> Result<bool, String> {
+    let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
+    if updating(&e.id).is_some() || reinstalling(&e.id) {
+        return Err(crate::servers::UPDATING_BUSY.en());
+    }
+    let run = match settle_parts(e) {
+        Ok(Some(run)) => run,
+        Ok(None) => return Ok(false),
+        Err(why) => {
+            note_why(e, &why);
+            return Err(why);
+        }
+    };
+    updates(|u| {
+        u.errors.remove(&e.id);
+    });
+    if run {
+        crate::servers::start_after_update(&e.id)?;
+    }
+    crate::updateswap::finish(&e.dir);
+    Ok(true)
+}
+
+/// "Reinstall this server's files": the way out when its last good version can't be sent (an old
+/// download gone, a file that won't go up). This copy is put back here, then the machine gets
+/// everything again as "Update server files" does it (Valve's server checked, this version's
+/// foundation, every Loner-Strike file of this copy); when that's whole, nothing is owed any more
+/// and the mark goes (forgive). Its bot brain is then this version's while this copy's record names
+/// the old one, so the update is offered again.
+pub fn reinstall(e: &crate::servers::Entry, res: Option<PathBuf>) -> Result<String, String> {
+    let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
+    if updating(&e.id).is_some() || reinstalling(&e.id) {
+        return Err(crate::servers::UPDATING_BUSY.en());
+    }
+    // (this copy whole first: it's what's sent; not while it can't be)
+    if crate::updateswap::pending(&e.dir) {
+        crate::updateswap::settle(&e.dir)?;
+        crate::updateswap::finish(&e.dir);
+    }
+    let job = crate::servers::update_files(e.clone(), res)?;
+    REINSTALLING.lock().unwrap_or_else(|p| p.into_inner()).get_or_insert_with(std::collections::HashMap::new).insert(e.id.clone(), job.clone());
+    Ok(job)
+}
+
+/// A server's files being reinstalled (its update_files job still going): nothing else sends to it
+/// or settles it meanwhile, not the send-back, the periodic settle or an update
+static REINSTALLING: Mutex<Option<std::collections::HashMap<String, String>>> = Mutex::new(None);
+
+pub fn reinstalling(id: &str) -> bool {
+    let job = REINSTALLING.lock().unwrap_or_else(|p| p.into_inner()).as_ref().and_then(|m| m.get(id).cloned());
+    job.is_some_and(|j| {
+        let now = setup::current();
+        now.id == j && now.state == "running"
+    })
+}
+
+/// update_files went in whole on a Linux machine: whatever was owed is paid, and its mark goes
+/// (only while this copy is whole: what was sent is the version it has)
+pub fn forgive(e: &crate::servers::Entry) {
+    if let Some(r) = e.remote.as_ref().filter(|_| e.dir.join(OWED).exists() && !crate::updateswap::pending(&e.dir)) {
+        if crate::remote::update_final(r, &e.id).is_ok() {
+            paid(e);
+            updates(|u| {
+                u.errors.remove(&e.id);
+            });
+        }
+    }
 }
 
 /// Before a Linux server starts: a mark on its machine that nothing here owes (left by a copy of the
@@ -909,7 +997,7 @@ pub fn settle_at_open() {
 fn settle_all() {
     for e in crate::servers::load().into_iter().filter(|e| e.ready) {
         let _l = SETTLING.lock().unwrap_or_else(|p| p.into_inner());
-        if updating(&e.id).is_some() {
+        if updating(&e.id).is_some() || reinstalling(&e.id) {
             continue;
         }
         let r = settle_parts(&e).and_then(|run| {
@@ -925,6 +1013,9 @@ fn settle_all() {
             Ok(())
         });
         if let Err(why) = r {
+            if owes(&e) {
+                note_why(&e, &why);
+            }
             crate::diagnostics::log_error("server update", &format!("{}: {why}", e.name));
             updates(|u| u.errors.insert(e.id.clone(), why));
         }
@@ -1179,8 +1270,8 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
     let known = !crate::servers::engine_update_pending(e);
     if brain { crate::servers::hold_engine_update_for(e, swap)? } else { swap()? }
     let r = e.remote.as_ref().expect("a Linux server");
-    let owed = Owed { brain, known, paths: changes.iter().map(|c| c.path.clone()).collect(), all: false };
-    machine_with_send_back(&MachineSteps {
+    let owed = Owed { brain, known, paths: changes.iter().map(|c| c.path.clone()).collect(), all: false, why: String::new() };
+    let done = machine_with_send_back(&MachineSteps {
         begin_here: &|| {
             updateswap::machine_begin(&e.dir)?;
             owe(e, &owed)
@@ -1200,7 +1291,13 @@ fn put_in(res: &Path, e: &crate::servers::Entry, outdated: &[String], changes: &
         },
         undo_here: &|| updateswap::machine_undo(&e.dir),
         send_back: &|| send_back_owed(e),
-    })
+    });
+    if let Err(why) = &done {
+        if owes(e) {
+            note_why(e, why);
+        }
+    }
+    done
 }
 
 /// A Linux server's machine part, made whole or put back (remote::UPDATE_MARK): noted here first
@@ -1255,9 +1352,31 @@ struct Owed {
     /// not known what: every file sent again (a record that couldn't be read)
     #[serde(default)]
     all: bool,
+    /// why it couldn't be sent yet, as last tried (shown with the server, also after the app restarts)
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    why: String,
 }
 
+/// The reason a send-back didn't go yet, kept with what's owed
+fn note_why(e: &crate::servers::Entry, why: &str) {
+    // (never a record brought back that was just paid)
+    let _l = OWED_LOCK.lock().unwrap_or_else(|p| p.into_inner());
+    if let Some(mut o) = owed(e) {
+        o.why = why.chars().take(600).collect();
+        let _ = crate::sys::write_atomic(&e.dir.join(OWED), serde_json::to_string(&o).unwrap_or_default().as_bytes());
+    }
+}
+
+/// Why its last good version isn't back on its machine yet ("" when nothing's owed or no reason kept)
+pub fn owed_why(e: &crate::servers::Entry) -> String {
+    owed(e).map(|o| o.why).unwrap_or_default()
+}
+
+/// One change at a time to a server's owed record (noted, its reason kept, paid)
+static OWED_LOCK: Mutex<()> = Mutex::new(());
+
 fn owe(e: &crate::servers::Entry, o: &Owed) -> Result<(), String> {
+    let _l = OWED_LOCK.lock().unwrap_or_else(|p| p.into_inner());
     // (one still owed from before is kept in it: an update that goes in over it sends its own)
     let mut o = o.clone();
     if let Some(was) = owed(e) {
@@ -1265,6 +1384,9 @@ fn owe(e: &crate::servers::Entry, o: &Owed) -> Result<(), String> {
         o.known &= was.known;
         o.all |= was.all;
         o.paths.extend(was.paths);
+        if o.why.is_empty() {
+            o.why = was.why;
+        }
         o.paths.sort();
         o.paths.dedup();
     }
@@ -1274,10 +1396,11 @@ fn owe(e: &crate::servers::Entry, o: &Owed) -> Result<(), String> {
 fn owed(e: &crate::servers::Entry) -> Option<Owed> {
     // (one that can't be read is owed whole: everything sent again)
     let text = std::fs::read(e.dir.join(OWED)).ok()?;
-    Some(serde_json::from_slice(&text).unwrap_or(Owed { brain: true, known: false, paths: vec![], all: true }))
+    Some(serde_json::from_slice(&text).unwrap_or(Owed { brain: true, known: false, paths: vec![], all: true, why: String::new() }))
 }
 
 fn paid(e: &crate::servers::Entry) {
+    let _l = OWED_LOCK.lock().unwrap_or_else(|p| p.into_inner());
     let _ = std::fs::remove_file(e.dir.join(OWED));
 }
 

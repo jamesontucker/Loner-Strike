@@ -1378,6 +1378,7 @@
     "portUsedHLTVPick": "Port {{port}} is used by HLTV. Pick another one.",
     "rebuildScratchServersAnother": "Rebuild from scratch is for servers on another machine.",
     "rehldsDownloadMissingEngine": "The ReHLDS download is missing its engine. Try again.",
+    "reinstallLinuxOnly": "Reinstalling a server's files is for a server on a Linux machine. For this one, use Update server files.",
     "reunionCfgUnsafe": "This server's own reunion.cfg isn't safe with \"Allow players with their own copy of the game\": a player could take someone else's ID. Keep that setting off, delete the file (Loner-Strike makes a safe one), or set these in it (SteamIdHashSalt: 32 letters and digits): {{settings}}",
     "savedHereButServers": "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.",
     "savedHereButServers2": "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.",
