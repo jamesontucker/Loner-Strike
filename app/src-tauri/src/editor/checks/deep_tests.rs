@@ -356,6 +356,9 @@ const KNOWN: &[(&str, &str, usize)] = &[
     // light inside its own ~SPOTRED block: both give no light
     ("ls_outpost", "light-in-solid", 2),
     // (br_valley v6, 71f7c21e: only notes left)
+    // ls_lab pass 2 (2c8e2f405): a func_wall's face on a world brush's at (-976 852 88) and (-880 852 88), 1408 sq units
+    // each (found by c11's gate; left for the map's builder)
+    ("ls_lab", "z-fighting", 2),
 ];
 
 /// Our own maps (and the last compile's VIS data when there is one): no warnings or problems
