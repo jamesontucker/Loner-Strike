@@ -394,6 +394,13 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     case "/api/app/saved-settings/bots":
       if (post && typeof body?.bots === "number") mutable.bots = body.bots;
       return { ok: true };
+    // the Steam Deck (deck.rs): http://127.0.0.1:5300/?deck (Desktop Mode) or ?deck&gamemode
+    case "/api/app/deck":
+      if (post && typeof body?.keyboard === "boolean") mutable.deckKeyboard = body.keyboard;
+      return { deck: !!o.deck, game_mode: !!o.gameMode, keyboard: mutable.deckKeyboard };
+    case "/api/app/deck/keyboard":
+      mutable.deckKeyboardOpened += 1;
+      return { ok: true };
     case "/api/app/overlay/settings":
       if (post) Object.assign(mutable.overlay, body ?? {});
       return mutable.overlay;
@@ -402,13 +409,6 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     case "/api/app/phone":
       if (post) mutable.phone.enabled = !!body?.enabled;
       return mutable.phone;
-    // the Steam Deck (deck.rs): http://127.0.0.1:5300/?deck (Desktop Mode) or ?deck&gamemode
-    case "/api/app/deck":
-      if (post && typeof body?.keyboard === "boolean") mutable.deckKeyboard = body.keyboard;
-      return { deck: !!o.deck, game_mode: !!o.gameMode, keyboard: mutable.deckKeyboard };
-    case "/api/app/deck/keyboard":
-      mutable.deckKeyboardOpened += 1;
-      return { ok: true };
     case "/api/app/prefs":
       return { auto_update: true, keep_servers: true, game_folders: ["/fake/Half-Life"], notify_joins: true, notify_helpers: true, auto_backups: true };
     case "/api/app/storage":
