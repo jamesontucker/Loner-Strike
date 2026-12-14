@@ -1291,6 +1291,45 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Measured reliable bursts to a client stay under the 3990-byte buffer (16 players 2.7 KB/frame peak; 32 players 2.4 KB of
   the game's own model updates in one frame at round end and spawn).
 
+- **Zombie Escape out of beta (ze-grad2 agent, 2026-12-14).** Brain **ls-ze-grad 4cf6b429** (~/regamedll-zegrad2, off ls-120cut11 ac9887df,
+  6 commits incl. one revert; ZE-only, every change behind LsZeOn()): 5bbfdcc8 Z9 gap code gets 3bc12458's "water under a gone floor is a way"
+  (c10 merged it into deathrun's copy only); 75388eff + 0364e358 + 4cf6b429 a drop through a hole in the floor gets its point over the hole
+  (hull traces, only where the stock push lands on floor; bot_ls_ze_off 512 = stock); 3d9b7821 trace notes (bot_ls_trace 2: ze pathdown /
+  pathdrop); 89d1102e ride-on-the-way pack wait **reverted in 7747abac** (no gain in 20+20 rounds). Builds: Windows
+  **F:\ls-dev\zegrad\brain-zegrad-4cf6b429.dll E8E8B3430A8D** (MSBuild in S:\ls-agents\zegrad\rg), Linux bench
+  **~/zegrad-rg/cs-zegrad-4cf6b429.so 95f0dff9b905** (~/zegrad-rg/bld.sh, rc 0). Merge: clean onto ls-120cut11 (cs_bot_ls_ze.cpp,
+  cs_bot_ls_deathrun_ze9.inl, cs_bot_pathfind.cpp).
+  Plugins/app **ze-grad2-120** (~/loner-strike-zegrad2, off cut11-120 6c80f43cd, 3 commits): a1777abc9 "(beta)" off the name (modes.ini,
+  ls_modenames.inc, GM_MODE_NAME_ZE in 45 loner_*.txt, modeNames.ze in 45 gameText.json); 4db324f18 translator glossaries/context "Beta"
+  rows out (Beta vet lore kept; tools.md keeps the unused tools.json badge key); 6e35e9a28 rotation maps/ze.txt = ze_glacial_facility_dp,
+  ze_glacial_facility_1_dp, ze_jurassicpark4, ze_dustwood_lb (played only when installed; is_map_valid skips it otherwise) - **moon_palace
+  out**; honest wording in CHANGELOG draft (ZE line; "first zombies go back" mark removed; Jurassic beams line notes the nav upload),
+  site/docs.html, site/llms-full.txt; docs/notes/ZE.md section with the tables. Checks: i18n-check, i18n-game-to-app --check,
+  i18n-rust --check, us-english-check pass. No plugin source changed, so no recompile beyond the usual.
+  **Bar** (16 bots, c11 plugins, native hlds on the PC, S:\ls-agents\zegrad, zr2.py): escapes >= 30% of 20 rounds, median escape 2+
+  humans out, no round without an end, clock wins <= 20%. Escapes / median out / clock wins:
+  | map (nav) | c11 brain F0F60977487A | final 4cf6b429 | |
+  |---|---|---|---|
+  | ze_glacial_facility_dp (live dc03166b) | 10/10, 11, 0 | 10/10, 11, 0 (w5 19/20) | rotation |
+  | ze_glacial_facility_1_dp (live b5d705e3) | 10/10, 10.5, 0 | 8/10, 9.5, 0 (w5 18/20) | rotation |
+  | ze_jurassicpark4 (37421df9) | 12/20, 3, 2 | 14/20, 1, 1 (40 pooled: 26, median 2) | rotation |
+  | ze_dustwood_lb (8c7476c4) | 10/20, 3, 0 | 11/20, 2, 1 | rotation if installed |
+  | ze_armyescape_b10_v2 (50e2408d) | 11/20, 2, 6 | 11/20, 2, 8 | out (clock) |
+  | ze_moon_palace_b3 live 400bc47f | 0/10, -, 9 | - | out |
+  | ze_moon_palace_b3 set-200 b3dd1021 | 3/10, 1, 4 | 6/10, 1, 2 | out (1 human out) |
+  No round without an end anywhere (Dustwood's "40%" was a 5-minute harness cap; its rounds run 287-455 s). **The c11 install's moon
+  nav (= the live pack's) gives 0 escapes in 10** - bots never leave its spawn hall.
+  **Navs for 2.0 (not uploaded; user's OK at the 2.0 release, the pack is shared with 1.1.0):** ~/loner-strike-sim/navpack/ze-grad-20261214
+  (src/, spec.json, mkze.py, NOTES.txt; tested against the live list.json: 143 entries): jurassicpark4 37421df9/cca645c1 replaces live
+  cf3babcb, moon_palace b3dd1021/53d82f76 replaces 400bc47f, new entries dustwood_lb 8c7476c4/b566de06 (bsp 1168252) and armyescape
+  50e2408d/bd35bb45 (bsp 2442668). Glacials keep the live navs (set-200 not better; Jurassic set-200 worse, 2/10).
+  **Army Escape license:** GameBanana 98011 (Virtu-Z-), CC BY-NC-ND 4.0, default checklist (install yes, redistribute ask, commercial
+  no) - same terms as the bundled ZE maps, so a catalog entry (file 426510, unchanged; its decals.wad is kept out by gamebanana.rs's
+  Half-Life-name rule) is allowed, but it isn't added: bots don't pass. Credit row ready in ZE.md if it ever is.
+  Left (not fixed): humans lost on the way (47% of infections just ran dry with one close, 65% with at most one mate near; Jurassic's
+  car hill 20% of its infections), Army Escape's pile at (-680 -870) and first-hold door window, moon's spawn hall. Results:
+  S:\ls-agents\zegrad\res\<label> (B0/B1 = c11, F6 = final); 17 server copies there (S:, ~37 GB) can be deleted.
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
