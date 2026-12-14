@@ -3553,6 +3553,17 @@ hd_off_sill(id, Float:now, bool:builder = false)
 		if (floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 16.0 || floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 16.0
 			|| me[2] < top + 8.0 || me[2] > top + 80.0 || !sb_placed(s, 0))
 			continue
+		// (a builder: only when it's the sill it stands on - a base whose floor inside is level with the sill's
+		// top had builders "on it" standing on their own floor)
+		if (builder)
+		{
+			new Float:dn[3], sill = g_SbB[s][0]
+			vec_copy(me, dn)
+			dn[2] -= 48.0
+			engfunc(EngFunc_TraceHull, me, dn, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+			if (sill < 0 || get_tr2(0, TR_pHit) != g_BEnt[sill])
+				continue
+		}
 		new Float:v[3], Float:l
 		for (new j = 0; j < 2; j++)
 		{
