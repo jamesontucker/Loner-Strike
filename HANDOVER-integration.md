@@ -109,7 +109,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   | ls_outpost 24 | 10 held, 10 held | 10 held, 10 held | 12, 6 / 7, 9 | 10-11/13-15/22-28 |
   AMXX/console errors 0 in every run; bench 0-1. ls_outpost runs the same Last Stand code as c10 in c11 (lslab's gm_laststand
   changes act only on lst_hold markers; brain = c10 + the nav-free reset; map knowledge loads the same): its three falls at wave 9
-  came at bench load 2.8-4.3. Two more ls_outpost 12 pairs (c10 and c11 side by side, same load) were running at commit time: ~/lstand/out/c11g_c10_o12_3|4, c11f_o12_3|4 (see the line below once in).
+  came at bench load 2.8-4.3. Two more ls_outpost 12 pairs, c10 and c11 side by side at the same load (load 1-2): **c10 8, 9 vs c11 10 held, 8** -
+  the falls were noise; no regression from c11 on ls_outpost (~/lstand/out/c11g_c10_o12_3|4, c11f_o12_3|4).
   ls_lab (new in c11, so no player had it on c10): lslab's raised-hold fall-back (39eda2515/b83195cca) is in; 8 bots is the weak
   spot (2, 7 vs 8, 9, 6 with c10's plugin on the same map) - for the Last Stand / ls_lab owner.
 - **Package F:\ls-dev\inst-c11** (src = git -c core.autocrlf=true archive of 62b73d005 + the files changed up to 2a602b9e7 and the 2c
