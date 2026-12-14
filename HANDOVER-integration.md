@@ -670,7 +670,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   saved bases on servers, rcon (memfix-120)".
 
 ## Queued for c12 (post-c11 items, nothing merged)
-- **linuxsafe-120 c4818adf5** (off test-120 dfcbeaa6b, 1 commit, local; worktree ~/loner-strike-linuxsafe (sparse); PC tree
+- **linuxsafe-120 c4818adf5** (off test-120 dfcbeaa6b, 1 commit, local branch (its Mac worktree removed for disk space); PC tree
   S:\ls-agents\linuxsafe: repo + warm target, kept): Linux hosting safety C1 + C2, user-approved 2026-12-13.
   **C1** remote update put back = the app sends the last good version again (replaces sec-120's keep.tar put-back: nothing kept
   on the machine): owed record here (.update-send-back.json), mark there (.ls-update-pending, unit's ExecCondition/ExecStartPre
