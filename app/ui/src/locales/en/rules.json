@@ -20,7 +20,7 @@
     "gm_hack_bhop": "Perfect chained bunnyhops",
     "gm_hack_backtrack": "The odd shot still lands just after you got behind cover. Only the most blatant hackers use it",
     "gm_hack_occasional": "Now and then one or two hackers slip into this lobby, about one map in twelve",
-    "gm_memory": "Bots remember moments with you from other days (a clutch together, a teamkill, a knife, a rude line) and the nickname they gave you, and now and then bring them up. Bad memories fade faster. Everything stays on this computer. Off: nothing new is remembered or brought up",
+    "gm_memory": "Bots remember moments with you from other days (a clutch together, a teamkill, a knife, a rude line, a drop you promised) and the nickname they gave you, and now and then bring them up. Bad memories fade faster. Everything stays on this computer. Off: nothing new is remembered or brought up",
     "gm_regulars": "The same regulars keep coming back, plus the odd newcomer",
     "gm_churn": "Now and then someone leaves and a new player takes the slot",
     "gm_hb_habits": "Each bot plays like its personality: favorite guns, warming up, getting tired, nervous reloads, a rival",
@@ -150,5 +150,18 @@
   "starting": "Starting…",
   "startingVote": "Starting a mode vote…",
   "resetThis": "Reset this mode's settings",
-  "resettingThis": "Resetting this mode's settings…"
+  "resettingThis": "Resetting this mode's settings…",
+  "playBases": {
+    "title": "Bring my saved bases",
+    "note": "The Base Builder bases you saved in Play (/savebase) go to this server too, and its bots build them. They stay in step with Play: a base you change or delete there changes here before the server's next start. The bases saved on this server stay as they are.",
+    "have_one": "You have {{count}} saved base in Play ({{maps}}).",
+    "have_other": "You have {{count}} saved bases in Play ({{maps}}).",
+    "none": "You haven't saved a base in Play yet.",
+    "onServer_one": "{{count}} is on this server now.",
+    "onServer_other": "{{count}} are on this server now.",
+    "saving": "Saving…",
+    "turnedOn_one": "Your saved bases come to this server: {{count}} there now.",
+    "turnedOn_other": "Your saved bases come to this server: {{count}} there now.",
+    "turnedOff": "Your saved bases were taken off this server. The server's own stay."
+  }
 }

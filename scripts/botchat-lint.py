@@ -37,7 +37,7 @@ TRAITS = {
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
 HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
-WORDS = {"mkind": "clutch trade knife tk knifed rude", "phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
+WORDS = {"mkind": "clutch trade knife kept tk knifed rude broke", "phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
          # a man or a woman (the Bots page's Men / Women slider): lines only one of them would say
          "sex": "man woman",
          "time": "night morning day evening",

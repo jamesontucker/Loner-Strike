@@ -1515,41 +1515,119 @@ sudo chmod 755 /usr/local/bin/lsctl
 sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
 #!/usr/bin/python3 -IS
 # lsrcon <port> <password file> <command>: a server command to a game on this machine,
-# for the Loner-Strike app (it sends commands over SSH, so the password stays here)
-import socket, sys
+# for the Loner-Strike app (it sends commands over SSH, so the password stays here).
+# One packet a command: the game's challenge is kept (~/.cache/lonerstrike/rcon-<port>) and used
+# again, as the app does. A kept one the game turns away (it restarted) is asked for again once and
+# the command sent again: only when the whole answer is the engine's refusal ("No challenge for your
+# address.", "Bad challenge." or "Bad rcon_password."), never an answer that just has those words in
+# it (a say or a plugin's text: it ran). No answer at all to a kept one: the game's gone (exit 2),
+# and the command is never sent twice. Only the game's own packets count: the socket is bound to
+# 127.0.0.1 and connected to the game's port, so the system drops anything from elsewhere.
+import os, socket, sys
 port, pw = int(sys.argv[1]), open(sys.argv[2], encoding="latin-1").readline(200).strip()
 if not pw or not all("!" <= c <= "~" for c in pw):
     sys.exit(2)
 P = b"\xff\xff\xff\xff"
+GAME = ("127.0.0.1", port)
+CMD = " ".join(sys.argv[3:]).encode("latin-1")
+KEEP = os.path.join(os.path.expanduser("~"), ".cache", "lonerstrike", "rcon-%d" % port)
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 s.settimeout(1.5)
 try:
-    s.sendto(P + b"challenge rcon\n", ("127.0.0.1", port))
-    ch = s.recv(65535)[4:].split()[2]
-    s.sendto(P + b"rcon " + ch + b' "' + pw.encode() + b'" ' + " ".join(sys.argv[3:]).encode("latin-1") + b"\n", ("127.0.0.1", port))
+    s.bind(("127.0.0.1", 0))
+    s.connect(GAME)
+except OSError:
+    sys.exit(2)
+
+def kept():
+    try:
+        with open(KEEP, "rb") as f:
+            c = f.read(16).strip()
+        return c if c and c.lstrip(b"-").isdigit() else None
+    except OSError:
+        return None
+
+def keep(c):
+    try:
+        os.makedirs(os.path.dirname(KEEP), mode=0o700, exist_ok=True)
+        with open(KEEP + ".new", "wb") as f:
+            f.write(c)
+        os.replace(KEEP + ".new", KEEP)
+    except OSError:
+        pass
+
+def forget():
+    try:
+        os.remove(KEEP)
+    except OSError:
+        pass
+
+def challenge():
+    s.settimeout(1.5)
+    s.send(P + b"challenge rcon\n")
+    c = s.recv(65535)[4:].split()[2]
+    if not c.lstrip(b"-").isdigit():
+        raise IndexError
+    return c
+
+# the answer: None for nothing at all. The first packet may take a while; after it a short quiet
+# spell ends the answer, unless a split one (byte 8: part number << 4 | parts) is still missing
+# parts; a long answer (cvarlist) mixes whole packets and split ones: kept in the order they came
+def exchange(c):
+    s.settimeout(1.5)
+    s.send(P + b"rcon " + c + b' "' + pw.encode() + b'" ' + CMD + b"\n")
+    got, open_ = [], {{}}
+    while True:
+        try:
+            d = s.recv(65535)
+        except (socket.timeout, OSError):
+            break
+        if len(d) > 9 and d[:4] == b"\xfe\xff\xff\xff":
+            k, n, t = d[4:8], d[8] >> 4, d[8] & 15
+            g = open_.get(k)
+            if g is None or len(g[1]) >= g[0]:
+                g = open_[k] = (t, {{}})
+                got.append(g)
+            g[1].setdefault(n, d[9:])
+        else:
+            got.append(d)
+        s.settimeout(0.4 if any(len(g[1]) < g[0] for g in open_.values()) else 0.05)
+    if not got:
+        return None
+    out = [d if isinstance(d, bytes) else b"".join(p for _, p in sorted(d[1].items())) for d in got]
+    return b"".join(d[5:] if d[:4] == P and len(d) > 5 else d for d in out).replace(b"\0", b"")
+
+# the engine's refusals, whole (each line trimmed): the answer is one of these and nothing else
+BAD_PW = (b"Bad rcon_password.", b"Bad rcon_password.\nNo password set for this server.")
+REFUSED = BAD_PW + (b"No challenge for your address.", b"Bad challenge.")
+
+def whole(out):
+    return b"\n".join(l.strip() for l in out.strip().splitlines())
+
+def turned_away(out):
+    return whole(out) in REFUSED
+
+c = kept()
+if c:
+    out = exchange(c)
+    if out is None:
+        forget()
+        sys.exit(2)
+    if not turned_away(out):
+        sys.stdout.buffer.write(out)
+        sys.exit(0)
+    forget()
+try:
+    c = challenge()
+    out = exchange(c)
 except (socket.timeout, OSError, IndexError):
     sys.exit(2)
-# the first packet may take a while; after it a short quiet spell ends the answer,
-# unless a split one (byte 8: part number << 4 | parts) is still missing parts
-# a long answer (cvarlist) mixes whole packets and split ones: kept in the order they came
-got, open_ = [], {{}}
-while True:
-    try:
-        d = s.recv(65535)
-    except socket.timeout:
-        break
-    if len(d) > 9 and d[:4] == b"\xfe\xff\xff\xff":
-        k, n, t = d[4:8], d[8] >> 4, d[8] & 15
-        g = open_.get(k)
-        if g is None or len(g[1]) >= g[0]:
-            g = open_[k] = (t, {{}})
-            got.append(g)
-        g[1].setdefault(n, d[9:])
-    else:
-        got.append(d)
-    s.settimeout(0.4 if any(len(g[1]) < g[0] for g in open_.values()) else 0.05)
-out = [d if isinstance(d, bytes) else b"".join(p for _, p in sorted(d[1].items())) for d in got]
-sys.stdout.buffer.write(b"".join(d[5:] if d[:4] == P and len(d) > 5 else d for d in out).replace(b"\0", b""))
+if out is not None and not turned_away(out):
+    keep(c)
+# (its challenge refused straight after it was given: as if it weren't there)
+if out is not None and turned_away(out) and whole(out) not in BAD_PW:
+    sys.exit(2)
+sys.stdout.buffer.write(out or b"")
 LSRCON
 sudo chmod 755 /usr/local/bin/lsrcon
 # a server that froze (still running, no longer answering) is ended, and systemd starts it
@@ -1802,7 +1880,7 @@ echo "@@STEP ready"
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
 /// before the server's next start (raise it whenever service_sh's unit changes)
-pub const SERVICE_REV: &str = "loner-strike unit 13";
+pub const SERVICE_REV: &str = "loner-strike unit 14";
 
 /// Whether the server's HLTV unit on the machine is the one this version writes (true when it
 /// has none).
@@ -2300,6 +2378,108 @@ pub fn setup_env(id: &str, game: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+
+    /// The machine's lsrcon (in service_sh): one packet a command once it has the game's challenge,
+    /// kept between runs; a challenge the game turns away is asked for again once and the command
+    /// sent again; no answer to a kept one is never a second send. Runs the script with Python
+    /// against a stand-in game on a local port (skipped where there's no Python 3).
+    #[test]
+    fn lsrcon_keeps_the_challenge() {
+        let py = ["python3", "python"].into_iter().find(|p| {
+            std::process::Command::new(p).arg("-c").arg("import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)").output().is_ok_and(|o| o.status.success())
+        });
+        let Some(py) = py else {
+            eprintln!("no Python 3 here: lsrcon_keeps_the_challenge skipped");
+            return;
+        };
+        let sh = service_sh_for("x", "cstrike", &["-game".to_string()], "", false);
+        let from = sh.find("<<'LSRCON'\n").unwrap() + "<<'LSRCON'\n".len();
+        let script = &sh[from..from + sh[from..].find("\nLSRCON\n").unwrap()];
+        let dir = std::env::temp_dir().join(format!("ls-lsrcon-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("lsrcon"), script).unwrap();
+        std::fs::write(dir.join("pw"), "secret\n").unwrap();
+        let game = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+        game.set_read_timeout(Some(std::time::Duration::from_millis(300))).unwrap();
+        let port = game.local_addr().unwrap().port();
+        // the stand-in: answers challenges with `ch`, runs a command sent with it ("ok"), turns
+        // any other away; `quiet` drops commands without a word (a game that's gone)
+        let counts = std::sync::Arc::new(std::sync::Mutex::new((0u32, 0u32)));
+        let ch = std::sync::Arc::new(std::sync::Mutex::new(("111".to_string(), false, false)));
+        let (c2, h2) = (counts.clone(), ch.clone());
+        let t = std::thread::spawn(move || {
+            let mut buf = [0u8; 2048];
+            loop {
+                let Ok((n, from)) = game.recv_from(&mut buf) else {
+                    if h2.lock().unwrap().2 {
+                        return;
+                    }
+                    continue;
+                };
+                let text: String = buf[4..n].iter().map(|&b| b as char).collect();
+                let (cur, quiet, _) = h2.lock().unwrap().clone();
+                if text.starts_with("challenge rcon") {
+                    c2.lock().unwrap().0 += 1;
+                    let mut d = b"\xff\xff\xff\xff".to_vec();
+                    d.extend(format!("challenge rcon {cur}\n").bytes());
+                    game.send_to(&d, from).unwrap();
+                } else if let Some(rest) = text.strip_prefix("rcon ") {
+                    c2.lock().unwrap().1 += 1;
+                    if quiet {
+                        continue;
+                    }
+                    // (a challenge it didn't give: what ReHLDS says after a restart)
+                    let reply = if rest.starts_with(&format!("{cur} \"secret\" say_refusals")) {
+                        "No challenge for your address.\nBad rcon_password.\nhello\n"
+                    } else if rest.starts_with(&format!("{cur} \"secret\" ")) {
+                        "ok\n"
+                    } else {
+                        "No challenge for your address.\n"
+                    };
+                    let mut d = b"\xff\xff\xff\xffl".to_vec();
+                    d.extend(reply.bytes());
+                    game.send_to(&d, from).unwrap();
+                }
+            }
+        });
+        let run_cmd = |cmd: &str| {
+            let o = std::process::Command::new(py)
+                .arg("-IS")
+                .arg(dir.join("lsrcon"))
+                .arg(port.to_string())
+                .arg(dir.join("pw"))
+                .arg(cmd)
+                .env("HOME", &dir)
+                .env("USERPROFILE", &dir)
+                .output()
+                .unwrap();
+            (o.status.code(), String::from_utf8_lossy(&o.stdout).to_string())
+        };
+        let run = || run_cmd("status");
+        // the first: a challenge, then the command; the next two: the command alone
+        for _ in 0..3 {
+            assert_eq!(run(), (Some(0), "ok\n".to_string()));
+        }
+        assert_eq!(*counts.lock().unwrap(), (1, 3));
+        assert!(dir.join(".cache").join("lonerstrike").join(format!("rcon-{port}")).is_file());
+        // the game restarted with a new challenge: turned away, asked again, sent again
+        ch.lock().unwrap().0 = "222".into();
+        assert_eq!(run(), (Some(0), "ok\n".to_string()));
+        assert_eq!(*counts.lock().unwrap(), (2, 5));
+        // an answer that only has the refusals' words in it ran: given back, never sent again
+        let (code, said) = run_cmd("say_refusals");
+        assert!(code == Some(0) && said.contains("No challenge for your address.") && said.contains("hello"), "{said}");
+        assert_eq!(*counts.lock().unwrap(), (2, 6));
+        // no answer to the kept one: gone (2), sent once, and the kept challenge goes
+        ch.lock().unwrap().1 = true;
+        assert_eq!(run().0, Some(2));
+        assert_eq!(*counts.lock().unwrap(), (2, 7));
+        assert!(!dir.join(".cache").join("lonerstrike").join(format!("rcon-{port}")).exists());
+        ch.lock().unwrap().2 = true;
+        t.join().unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
+    }
     use super::*;
 
     #[test]
@@ -2518,7 +2698,7 @@ print("ok")
         let line = format!("ExecStartPre=/bin/sh -c 'cd $SRV && {PUT_BACK_SH}'");
         assert!(unit.contains(&line), "{unit}");
         assert!(unit.find(&line).unwrap() < unit.find("ExecStartPre=-/usr/local/bin/lscrashinfo").unwrap());
-        assert!(!PUT_BACK_SH.contains(['$', '%', '\'', '`', '"']) && SERVICE_REV == "loner-strike unit 13");
+        assert!(!PUT_BACK_SH.contains(['$', '%', '\'', '`', '"']) && SERVICE_REV == "loner-strike unit 14");
         // the paths kept: the app's own, never absolute or with ..
         let p = keep_paths("cstrike", &["cstrike/motd.txt".into(), "/etc/passwd".into(), "cstrike/../../x".into(), "a//b".into(), "swds.dll".into(), "cstrike/motd.txt".into()], false);
         assert_eq!(p, ["cstrike/motd.txt", "swds.dll"]);

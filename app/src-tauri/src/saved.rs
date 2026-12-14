@@ -245,7 +245,7 @@ fn saved_view(g: &Game, mode: &str) -> Value {
 }
 
 /// Why the saved settings can't be changed from here now, if they can't.
-fn blocked(g: &Game) -> Option<&'static str> {
+pub(crate) fn blocked(g: &Game) -> Option<&'static str> {
     if g.remote.is_some() {
         return Some("Changing settings before a game isn't possible for a server on another machine yet. Start the server to change them.");
     }

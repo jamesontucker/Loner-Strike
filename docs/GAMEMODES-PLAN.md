@@ -570,6 +570,16 @@ registered. Creatures target bots as players (§6.2).
 
 Base Builder (TURBO) is no longer a steered mode: `gm_botbuild` builds, the brain plays the rest.
 
+**Saved bases on your servers (2.0, savedbases.rs).** A base saved in Play (/savebase, gm_botbuild's
+`data/gamemodes/bases/<map>.txt`) goes to each of your hosted servers as a copy in its
+`data/gamemodes/bases_play/<map>.txt`, loaded after the server's own saved bases and before ours,
+never written in game there (its /bases menu says "The host saved it in Play"). A mirror: changed
+or deleted in Play, it follows. Local servers get it before each start, a Linux server in its copy
+here before each sync (so it goes up, and removed files go there too), both at creation. The
+server's Base Builder rules have the switch, "Bring my saved bases" (on by default; off takes the
+copies out). The server's own bases and Base Builder's accounts (data/sqlite3, hashed passwords)
+are never touched. A copy of your game no longer makes your bases the server's own.
+
 - **The base**, once a map from the nav mesh (gm_botnav, new natives `botnav_area_box` and
   `botnav_area_link`): pockets grown from ~300 seed areas, each step taking the area that leaves
   the fewest ways out, never on the zombies' side of the barrier or over a huge open area. Each

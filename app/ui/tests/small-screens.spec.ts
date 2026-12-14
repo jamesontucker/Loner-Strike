@@ -10,7 +10,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
 
-const SECTIONS = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame"];
+const SECTIONS = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame", "memory"];
 /** pages app-fakes.ts has no answers for (they need tests/fake-app) */
 const NEEDS_FAKE_APP = ["moderation", "stats", "extras", "welcome", "sounds", "settings"];
 const SIZES = [

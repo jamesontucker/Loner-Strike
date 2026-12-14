@@ -121,6 +121,8 @@ test("Settings: how much the bots remember from the Locker room, and Clear all",
   await expect(box.locator("h2")).toHaveText("Locker room memory");
   await expect(box).toContainText("6 things remembered");
   await expect(box).toContainText("Bad ones fade faster");
+  // (Play's bots keep their own memories: the way to that page)
+  await expect(box.locator(".bm-link-line").getByRole("button", { name: "What bots remember" })).toBeVisible();
   await shot(page, "settings");
   await box.getByRole("button", { name: "Clear all" }).click();
   // (asked first)

@@ -17,6 +17,8 @@ import { DocsLink } from "./DocsLink";
 import { LanguagePicker } from "../i18n/LanguagePicker";
 import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
+import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
+import { MemorySwitch } from "./botmemory/MemorySwitch";
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -36,7 +38,7 @@ const TROUBLE: [string, Section, string | undefined, string][] = [
 // (the text sizes in ui.tsx's SCALES, in order)
 const SCALE_KEYS = ["small", "normal", "large", "larger"];
 /** "On this page" parts found by their section's id (settings-<part>) rather than a ref */
-const BY_ID = ["agents", "app", "backup", "storage", "help"];
+const BY_ID = ["agents", "app", "privacy", "backup", "storage", "help"];
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -289,6 +291,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     ...(ON_THIS_COMPUTER ? [["agents", tr("agents:aiAgents")] as [string, string]] : []),
     ["app", t("app.title")],
     ["notifications", t("notifications.title")],
+    ["privacy", tr("botmemory:privacy.title")],
     ["game", t("game.title")],
     ["setup", t("setup.title")],
     ["downloads", tr("downloads:page.title"), true],
@@ -397,6 +400,9 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         {/* Career's (2.0): its own part, so Settings' sections can show it alone */}
         <CareerNotifySettings />
       </section>
+
+      {/* 2.0: what bots remember about you (on by default, public servers too): the switch, and the page */}
+      <PrivacySection className={litClass("privacy")} />
 
       <section ref={gameRef} className={litClass("game")}>
         <SectionHead title={t("game.title")} />
@@ -762,5 +768,27 @@ function DailyBackups({ on, busy, disabled, onChange }: { on: boolean; busy: boo
       {info && info.servers.length === 0 && <p className="muted small-note">{t("backup.noServers")}</p>}
       {info && <p className="muted small-note"><Trans t={t} k="backup.where" vars={{ dir: info.dir }} components={{ code: <code className="mono" /> }} /></p>}
     </div>
+  );
+}
+
+/** Privacy: what bots remember about you (botmemory.rs): the switch for your game, and the page with
+ *  every bot's memories and the clears */
+function PrivacySection({ className }: { className?: string }) {
+  const q = useBotMemory();
+  const v = q.data;
+  return (
+    <section className={className} id="settings-privacy">
+      <SectionHead title={tr("botmemory:privacy.title")} />
+      <div className="panel settings-list">
+        <div className="row between setting-line">
+          <div>
+            <b>{tr("botmemory:privacy.memory")}</b>
+            <p className="muted">{tr("botmemory:privacy.memoryNote")}</p>
+          </div>
+          <button type="button" className="btn" onClick={() => useNav.getState().go("memory")}>{tr("botmemory:privacy.open")}</button>
+        </div>
+        {v && v.ok !== false && <MemorySwitch on={v.on} game={v.game} />}
+      </div>
+    </section>
   );
 }

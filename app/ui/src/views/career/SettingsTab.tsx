@@ -2,6 +2,7 @@
 // are kept and the size cap), the size of every career on disk, and this career's own settings
 // (Consequences, Pace, Rival skill, the world code). The overlay's settings are app-wide: a link.
 import { useEffect, useState } from "react";
+import { MemoryLink } from "../botmemory/MemoryLink";
 import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
@@ -137,6 +138,8 @@ function LockerMemory({ view, setView }: { view: View; setView: (v: View) => voi
         <span className="rooms-small">{count ? t("lockermem.count", { count }) : t("lockermem.none")}</span>
         {count > 0 && <BusyButton className="btn danger" busy={busy(key)} label={t("lockermem.clearAll")} busyLabel={t("lockermem.forgetting")} onClick={clear} />}
       </div>
+      {/* (Play's bots keep their own memories of you, apart from Career's) */}
+      <MemoryLink />
     </section>
   );
 }

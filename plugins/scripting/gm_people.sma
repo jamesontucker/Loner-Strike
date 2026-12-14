@@ -147,9 +147,10 @@ new Trie:g_Gone                      // who left this game: bare name -> their l
 
 // Moments and nicknames (memory step 1; the code is under "moments and nicknames" below)
 #define MOM_MAX 3
-enum { MK_NONE = 0, MK_CLUTCH, MK_TRADE, MK_KNIFE, MK_TK, MK_KNIFED, MK_RUDE, MK_COUNT }
-// (kind names as lines and files use them; good ones first: MK_TK and after are bad)
-new const MK_NAME[MK_COUNT][] = { "", "clutch", "trade", "knife", "tk", "knifed", "rude" }
+enum { MK_NONE = 0, MK_CLUTCH, MK_TRADE, MK_KNIFE, MK_KEPT, MK_TK, MK_KNIFED, MK_RUDE, MK_BROKE, MK_COUNT }
+// (kind names as lines and files use them; good ones first: MK_TK and after are bad. kept / broke:
+// a promise you made it in Play (gm_botchat: "ill drop u an awp"), kept or broken)
+new const MK_NAME[MK_COUNT][] = { "", "clutch", "trade", "knife", "kept", "tk", "knifed", "rude", "broke" }
 new g_MomKind[33][33][MOM_MAX], g_MomFirst[33][33][MOM_MAX], g_MomLast[33][33][MOM_MAX], g_MomStr[33][33][MOM_MAX], g_MomDetail[33][33][MOM_MAX]
 new g_MomMap[33][33][MOM_MAX][24]
 new g_Nick[33][33][24], g_NickKind[33][33], g_NickTime[33][33]
@@ -194,6 +195,8 @@ public plugin_init()
 	register_cvar("gm_memory_bench", "")
 	register_srvcmd("gm_memory_add", "cmd_memory_add")
 	register_srvcmd("gm_memory_show", "cmd_memory_show")
+	// (the app: memory_forget.txt was just written, forget now instead of at the next map)
+	register_srvcmd("gm_memory_forget", "cmd_memory_forget")
 	register_event("HLTV", "ev_round_start_mom", "a", "1=0", "2=0")
 	register_event("SendAudio", "ev_win_t", "a", "2&%!MRAD_terwin")
 	register_event("SendAudio", "ev_win_ct", "a", "2&%!MRAD_ctwin")
@@ -359,6 +362,7 @@ public plugin_natives()
 	register_native("people_moment", "n_moment")
 	register_native("people_nickname", "n_nickname")
 	register_native("people_memory_text", "n_memory_text")
+	register_native("people_moment_add", "n_moment_add")
 	set_native_filter("native_filter")
 }
 
@@ -1442,7 +1446,16 @@ bool:memory(a, b)
 	g_TogDay[a][b] = g_TogSecs[a][b] = 0
 	new key[80], val[80], ts
 	memory_key(a, b, key, charsmax(key))
-	if (!nvault_lookup(g_Vault, key, val, charsmax(val), ts))
+	// (what it knew of a person from before the app's forget me / clear all is gone too)
+	new bool:had = bool:nvault_lookup(g_Vault, key, val, charsmax(val), ts)
+	if (had && !mem_bot(b))
+	{
+		new na[32]
+		memory_name(a, na, charsmax(na))
+		if (ts <= mom_cleared(na))
+			had = false
+	}
+	if (!had)
 	{
 		friend_first(a, b)
 		return true
@@ -2090,7 +2103,9 @@ write_last_game()
 // stays until cleared). The app's switch: Bots > Bots remember you.
 // memories.txt (data/gamemodes, written here): what bots remember about you, for the app.
 // memory_forget.txt (the app writes it): "all|<unix>" or "bot|<name>|<unix>": forgotten here
-// (everything from before that time), at map start and before memories.txt is written.
+// (everything from before that time), at map start and before memories.txt is written;
+// "moment|<bot>|<kind>|<first>|<unix>": that one moment (the app's "What bots remember" page),
+// kept as "#mdel|<bot>|<kind>|<first>" in the vault so it never comes back.
 
 // A bot that only stands in for a person on a test bench (gm_memory_bench "<name>"), else a bot
 bool:mem_bot(id)
@@ -2146,6 +2161,17 @@ mom_cleared(const botName[])
 			t = max(t, str_to_num(val))
 	}
 	return t
+}
+
+// One moment the app's page deleted (memory_forget.txt "moment|...")
+bool:mom_deleted(const botName[], const kind[], first)
+{
+	if (g_Vault == INVALID_HANDLE)
+		return false
+	new val[8], ts, low[40]
+	copy(low, charsmax(low), botName)
+	strtolower(low)
+	return bool:nvault_lookup(g_Vault, fmt("#mdel|%s|%s|%d", low, kind, first), val, charsmax(val), ts)
 }
 
 mom_reset(a, b)
@@ -2216,8 +2242,8 @@ bool:moments(a, b)
 		g_MomLast[a][b][n] = str_to_num(f[3])
 		g_MomStr[a][b][n] = clamp(str_to_num(f[4]), 1, 5)
 		g_MomDetail[a][b][n] = str_to_num(f[5])
-		// (faded, or cleared since: forgotten)
-		if (mom_until(a, b, n) <= now || g_MomFirst[a][b][n] <= cleared)
+		// (faded, cleared since, or that one deleted on the app's page: forgotten)
+		if (mom_until(a, b, n) <= now || g_MomFirst[a][b][n] <= cleared || mom_deleted(na, f[0], g_MomFirst[a][b][n]))
 		{
 			g_MomKind[a][b][n] = MK_NONE
 			g_MomDirty[a][b] = true
@@ -2390,7 +2416,8 @@ nick_maybe(a, b)
 	if (g_Nick[a][b][0] && !(mom_good(kind) && g_MomStr[a][b][k] >= 3))
 		return
 	static const NK[MK_COUNT][] = { "", "clutch god|mr clutch|1v%d guy|%s hero", "bodyguard|my guy|wingman", "free kill|knife bait|snack",
-		"tk guy|teamkiller|friendly fire", "knife guy|stabby|ninja", "sunshine|mr nice guy|potty mouth" }
+		"reliable|good for it|trusty", "tk guy|teamkiller|friendly fire", "knife guy|stabby|ninja", "sunshine|mr nice guy|potty mouth",
+		"all talk|flake|mr promises" }
 	new na[32], nb[40]
 	memory_name(a, na, charsmax(na))
 	memory_name(b, nb, charsmax(nb))
@@ -2541,7 +2568,7 @@ public cmd_memory_add()
 	}
 	if (!you || !bot || k == MK_NONE)
 	{
-		server_print("gm_memory_add <bot> <clutch|trade|knife|tk|knifed|rude> [detail] [days ago] (you: %d, bot: %d)", you, bot)
+		server_print("gm_memory_add <bot> <clutch|trade|knife|kept|tk|knifed|rude|broke> [detail] [days ago] (you: %d, bot: %d)", you, bot)
 		return PLUGIN_HANDLED
 	}
 	g_MomAdded[bot][you] &= ~(1 << k)
@@ -2606,7 +2633,7 @@ apply_forget()
 	new f = fopen(path, "rt")
 	if (!f)
 		return
-	new line[96], what[8], name[40], when[16]
+	new line[128], what[8], name[40], when[16]
 	while (fgets(f, line, charsmax(line)))
 	{
 		trim(line)
@@ -2621,11 +2648,51 @@ apply_forget()
 				nvault_set(g_Vault, "#mclr", fmt("%d", g_ClearAll))
 			for (new a = 1; a <= MaxClients; a++)
 				for (new b = 1; b <= MaxClients; b++)
+				{
 					if (g_MomLoaded[a][b])
 					{
 						mom_reset(a, b)
 						g_MomDirty[a][b] = true
 					}
+					forget_numbers(a, b)
+				}
+		}
+		else if (equal(what, "moment"))
+		{
+			new kind[12], first[16]
+			field_n(line, 1, name, charsmax(name))
+			field_n(line, 2, kind, charsmax(kind))
+			field_n(line, 3, first, charsmax(first))
+			new k = mom_kind_index(kind), t = str_to_num(first)
+			if (!name[0] || k == MK_NONE || t <= 0 || g_Vault == INVALID_HANDLE)
+				continue
+			strtolower(name)
+			nvault_set(g_Vault, fmt("#mdel|%s|%s|%d", name, kind, t), "1")
+			for (new a = 1; a <= MaxClients; a++)
+			{
+				if (!is_user_connected(a) || !is_user_bot(a))
+					continue
+				new na[32]
+				memory_name(a, na, charsmax(na))
+				if (!equali(na, name))
+					continue
+				for (new b = 1; b <= MaxClients; b++)
+				{
+					if (!g_MomLoaded[a][b])
+						continue
+					for (new s = 0; s < MOM_MAX; s++)
+						if (g_MomKind[a][b][s] == k && g_MomFirst[a][b][s] == t)
+						{
+							g_MomKind[a][b][s] = MK_NONE
+							g_MomDirty[a][b] = true
+						}
+					if (g_Nick[a][b][0] && !nick_holds(a, b))
+					{
+						g_Nick[a][b][0] = 0
+						g_NickKind[a][b] = 0
+					}
+				}
+			}
 		}
 		else if (equal(what, "bot"))
 		{
@@ -2644,11 +2711,14 @@ apply_forget()
 				if (!equali(na, name))
 					continue
 				for (new b = 1; b <= MaxClients; b++)
+				{
 					if (g_MomLoaded[a][b])
 					{
 						mom_reset(a, b)
 						g_MomDirty[a][b] = true
 					}
+					forget_numbers(a, b)
+				}
 			}
 		}
 	}
@@ -2658,6 +2728,18 @@ apply_forget()
 		for (new b = 1; b <= MaxClients; b++)
 			save_moments(a, b)
 	log_amx("[people] forgot what the app asked (memory_forget.txt)")
+}
+
+// Forgot what bot a knew of person b (forget me, clear all): the numbers start over (saved as such)
+forget_numbers(a, b)
+{
+	if (!g_MemLoaded[a][b] || !is_user_connected(b) || mem_bot(b))
+		return
+	g_Aff[a][b] = g_Fam[a][b] = g_Last[a][b] = g_PrevLast[a][b] = g_KillsOn[a][b] = g_DeathsBy[a][b] = 0
+	g_TogDay[a][b] = g_TogSecs[a][b] = 0
+	g_NoteSum[a][b] = 0
+	g_MemDirty[a][b] = true
+	friend_first(a, b)
 }
 
 // memories.txt: what the bots in this game remember about you, merged into what the file says of
@@ -2708,14 +2790,16 @@ write_memories()
 		}
 	}
 	fprintf(f, "; Written by Loner-Strike (gm_people): what bots remember about you. The app reads it; don't edit.^n")
-	fprintf(f, "you=%s^n[bots]^n; bot|nickname|kind:map:first:last:strength:detail:until,...^n", who)
+	fprintf(f, "you=%s^n[bots]^n; bot|nickname|kind:map:first:last:strength:detail:until,...|feeling:days:killed_you:you_killed:last_seen^n", who)
 	for (new a = 1; a <= MaxClients && here_you; a++)
 	{
 		if (!is_user_connected(a) || !mem_bot(a) || !moments(a, you))
 			continue
 		memory_name(a, na, charsmax(na))
 		TrieSetCell(here, na, 1)
-		if (!g_Nick[a][you][0] && !mom_count(a, you))
+		// (a bot listed for a day together too, with nothing else: the numbers are a memory as well)
+		new bool:known = memory(a, you) && g_Fam[a][you] >= 1
+		if (!g_Nick[a][you][0] && !mom_count(a, you) && !known)
 			continue
 		formatex(line, charsmax(line), "%s|%s|", na, g_Nick[a][you])
 		new n
@@ -2726,6 +2810,8 @@ write_memories()
 			add(line, charsmax(line), fmt("%s%s:%s:%d:%d:%d:%d:%d", n++ ? "," : "", MK_NAME[g_MomKind[a][you][k]], g_MomMap[a][you][k],
 				g_MomFirst[a][you][k], g_MomLast[a][you][k], g_MomStr[a][you][k], g_MomDetail[a][you][k], mom_until(a, you, k)))
 		}
+		if (g_MemLoaded[a][you])
+			add(line, charsmax(line), fmt("|%d:%d:%d:%d:%d", g_Aff[a][you], g_Fam[a][you], g_KillsOn[a][you], g_DeathsBy[a][you], g_Last[a][you]))
 		fprintf(f, "%s^n", line)
 	}
 	// the others, from the file as it was (same "you" only)
@@ -2765,6 +2851,14 @@ line_first(const line[])
 	for (new i = 0; i < n; i++)
 		if (explode_string(parts[i], ":", f, sizeof f, charsmax(f[])) >= 3)
 			newest = max(newest, str_to_num(f[2]))
+	// (just the numbers: the day it last saw you)
+	if (!newest)
+	{
+		new nums[64]
+		field_n(line, 3, nums, charsmax(nums))
+		if (explode_string(nums, ":", f, sizeof f, charsmax(f[])) >= 5 && str_to_num(f[4]) > 0)
+			newest = str_to_num(f[4]) * 86400 + 86399
+	}
 	return newest ? newest : get_systime()
 }
 
@@ -2818,6 +2912,35 @@ public n_nickname(plugin, params)
 	return 1
 }
 
+// What a promise was about (a kept / broke moment's detail): 1 a drop
+promise_word(detail)
+{
+	new w[16]
+	copy(w, charsmax(w), detail == 1 ? "a drop" : "a promise")
+	return w
+}
+
+// gm_memory_forget: what the app asked to be forgotten (memory_forget.txt), now, and memories.txt
+// written again without it
+public cmd_memory_forget()
+{
+	write_memories()
+	return PLUGIN_HANDLED
+}
+
+// people_moment_add(bot, other, const kind[], detail): the bot remembers this about a person
+// (gm_botchat: a promise kept or broken). Its slot, -1 when nothing's kept (memory off, a bot,
+// once a map each kind)
+public n_moment_add(plugin, params)
+{
+	new a = get_param(1), b = get_param(2), kind[16]
+	get_string(3, kind, charsmax(kind))
+	new k = mom_kind_index(kind)
+	if (k == MK_NONE || !is_user_connected(a) || !mem_bot(a) || !is_user_connected(b) || mem_bot(b))
+		return -1
+	return mom_add(a, b, k, 2, get_param(4))
+}
+
 // people_memory_text(bot, other, out[], len): the 2 strongest moments in words for the chat model
 // ("Dave clutched a 1v3 with you on inferno, 3 days ago; ..."), "" for none
 public n_memory_text(plugin, params)
@@ -2849,6 +2972,8 @@ public n_memory_text(plugin, params)
 				case MK_KNIFE: formatex(what, charsmax(what), "you knifed %s on %s", who, map)
 				case MK_TK: formatex(what, charsmax(what), "%s teamkilled you on %s", who, map)
 				case MK_KNIFED: formatex(what, charsmax(what), "%s knifed you on %s", who, map)
+				case MK_KEPT: formatex(what, charsmax(what), "%s kept a promise to you on %s (%s)", who, map, promise_word(g_MomDetail[a][b][best]))
+				case MK_BROKE: formatex(what, charsmax(what), "%s broke a promise to you on %s (%s)", who, map, promise_word(g_MomDetail[a][b][best]))
 				default: formatex(what, charsmax(what), "%s was rude to you on %s", who, map)
 			}
 			new days = (get_systime() - g_MomFirst[a][b][best]) / 86400

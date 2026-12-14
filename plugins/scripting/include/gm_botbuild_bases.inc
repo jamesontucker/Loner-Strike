@@ -14,6 +14,9 @@
 	  data/gamemodes/bases/<map>.txt   the player's own (the app's backups take data/gamemodes,
 	                                   updates leave it alone)
 	  data/bases/<map>.txt             ours, installed with the app (can't be changed in game)
+	  data/gamemodes/bases_play/<map>.txt  on a hosted server: the bases its host saved in Play,
+	                                   copied there by the app ("Bring my saved bases"); changed
+	                                   in Play, not in game here
 
 	  lsbase 1
 	  base <name>
@@ -78,6 +81,7 @@ new bool:g_SbNoClone
 // ---- the saved bases
 new bool:g_SbGone[SB_ALL]                              // deleted: out of the list at the round's end (it may be being built)
 new g_SbN, g_SbName[SB_ALL][SB_NAME], bool:g_SbOurs[SB_ALL]
+new bool:g_SbPlay[SB_ALL]                              // (one of ours: the host's, from Play)
 new Float:g_SbIn[SB_ALL][3], Float:g_SbLo[SB_ALL][3], Float:g_SbHi[SB_ALL][3], bool:g_SbRoom[SB_ALL]
 new g_SbWayN[SB_ALL], Float:g_SbWay[SB_ALL][SB_WAY][3], bool:g_SbDuck[SB_ALL][SB_WAY]
 new g_SbOpN[SB_ALL], Float:g_SbOp[SB_ALL][SB_OPEN][3], g_SbAx[SB_ALL][SB_OPEN], g_SbDir[SB_ALL][SB_OPEN]
@@ -259,17 +263,21 @@ sb_load_all()
 	g_SbFull = false
 	if (!g_SbMap[0])
 		return
-	// (the player's own first: those are kept if there are more than fit)
+	// (the player's own first: those are kept if there are more than fit; then the host's from Play)
 	sb_load(false)
+	sb_load(true, true)
 	sb_load(true)
 	if (g_SbN)
 		log_amx("[botbuild] %d saved base(s) for %s", g_SbN, g_SbMap)
 }
 
-sb_load(bool:ours)
+sb_load(bool:ours, bool:play = false)
 {
 	new path[192]
-	sb_path(path, charsmax(path), ours)
+	if (play)
+		formatex(path, charsmax(path), "%s/gamemodes/bases_play/%s.txt", g_SbDir_, g_SbMap)
+	else
+		sb_path(path, charsmax(path), ours)
 	new f = fopen(path, "rt")
 	if (!f)
 		return
@@ -318,6 +326,7 @@ sb_load(bool:ours)
 			if (!g_SbName[g_SbN][0])
 				sb_new_name(g_SbName[g_SbN])
 			g_SbOurs[g_SbN] = ours
+			g_SbPlay[g_SbN] = play
 			g_SbGone[g_SbN] = false
 			g_SbWayN[g_SbN] = g_SbOpN[g_SbN] = g_SbBN[g_SbN] = g_SbPN[g_SbN] = 0
 			g_SbRoom[g_SbN] = false
@@ -599,6 +608,7 @@ sb_copy(from, to)
 {
 	copy(g_SbName[to], SB_NAME - 1, g_SbName[from])
 	g_SbOurs[to] = g_SbOurs[from]
+	g_SbPlay[to] = g_SbPlay[from]
 	g_SbGone[to] = g_SbGone[from]
 	g_SbRoom[to] = g_SbRoom[from]
 	g_SbWayN[to] = g_SbWayN[from]
@@ -778,7 +788,7 @@ sb_one(id, i)
 		menu_additem(menu, fmt("%L", id, "BBS_DELETE"), "d")
 	}
 	else
-		menu_addtext(menu, fmt("\d%L", id, "BBS_OURS"), 0)
+		menu_addtext(menu, fmt("\d%L", id, g_SbPlay[i] ? "BBS_PLAY" : "BBS_OURS"), 0)
 	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "BBS_EXIT"))
 	menu_display(id, menu)
 }
@@ -1047,7 +1057,7 @@ sb_saved(bool:closed)
 	new i = g_SbN
 	// (the player's own come first in the list, ours after: added at the end all the same)
 	copy(g_SbName[i], SB_NAME - 1, g_SvName)
-	g_SbOurs[i] = g_SbGone[i] = false
+	g_SbOurs[i] = g_SbGone[i] = g_SbPlay[i] = false
 	vec_copy(g_SfFrom, g_SbIn[i])
 	g_SbRoom[i] = closed
 	if (closed)

@@ -524,3 +524,32 @@ fn names_are_shown_plain() {
     assert_eq!(shown(&"x".repeat(500)).len(), 160);
     assert_eq!(pack_name(Path::new("/x/My pack 1.2.zip"), true), "My pack 1.2");
 }
+
+/// The app closed (or killed) in the middle of adding a pack: what it changed is put back from the
+/// journal before the next change to packs, and a finished one leaves nothing to put back
+#[test]
+fn a_change_cut_off_is_put_back() {
+    let (root, g) = game("cutoff");
+    let before = tree(&g);
+    let src = root.join("new.amxx");
+    std::fs::write(&src, "XXMA new").unwrap();
+    {
+        let mut txn = Txn::new(crate::sys::make_temp_dir(&packs_dir(&g), "undo-").unwrap()).unwrap();
+        txn.create(&src, &g.dir.join("addons/amxmodx/plugins/sub/new.amxx")).unwrap();
+        txn.replace(&src, &g.dir.join("addons/amxmodx/configs/plugins.ini")).unwrap();
+        // (killed here: nothing put back by the program itself)
+        std::mem::forget(txn);
+    }
+    assert_ne!(tree(&g), before);
+    assert_eq!(recover(&g), 1);
+    assert_eq!(tree(&g), before, "as it was");
+    assert!(!g.dir.join("addons/amxmodx/plugins/sub").exists(), "the folder it made went too");
+    assert_eq!(recover(&g), 0, "once");
+    // a finished change stands
+    let mut txn = Txn::new(crate::sys::make_temp_dir(&packs_dir(&g), "undo-").unwrap()).unwrap();
+    txn.replace(&src, &g.dir.join("addons/amxmodx/configs/plugins.ini")).unwrap();
+    txn.done();
+    assert_eq!(recover(&g), 0);
+    assert_eq!(text(&g, "addons/amxmodx/configs/plugins.ini").as_deref(), Some("XXMA new"));
+    let _ = std::fs::remove_dir_all(&root);
+}

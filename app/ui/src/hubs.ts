@@ -122,6 +122,7 @@ export const HUBS: HubDef[] = [
       tool("playercfg", "yours"),
       tool("spray", "yours"),
       tool("people", "yours"),
+      sec("memory", "memory", { group: "yours" }),
       tool("demos", "yours"),
     ]),
   },

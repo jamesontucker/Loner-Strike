@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { currentTarget, getJson, options, postJson, sameValue, targetKey, useActions } from "../api";
+import { currentTarget, getJson, isSharedId, options, postJson, sameValue, targetKey, useActions } from "../api";
+import { PlayBases } from "./PlayBases";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
 import { serverText, hasText, tr, useLang } from "../i18n";
 import { reloadAppInfo, useAppInfo } from "../queries";
@@ -529,10 +530,18 @@ export function SettingsPage({
           <SettingsList data={data} cat={cat} refresh={refresh} q={q} tab={tab} editing={editing} saved={saved} groups={groups} />
         )}
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
+        {/* a hosted server's Base Builder: the bases you saved in Play, there too (savedbases.rs) */}
+        {cat === 2 && !searching && tab === "mode" && (other ? other.id : saved ? saved.mode : playing) === "basebuilder" && hostedServer() && <PlayBases server={hostedServer()!} />}
       </div>
     </div>
   );
 }
+
+/** The open server when it's one of your own hosted ones (not your game, nor a friend's shared one) */
+const hostedServer = () => {
+  const t = currentTarget();
+  return t && !isSharedId(t) ? t : null;
+};
 
 /** Rules and Fun & effects with no game running: the next game's settings. */
 /** The filter box's examples: settings that are on that page (Bots, Rules, Fun & effects). */

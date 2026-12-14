@@ -144,6 +144,7 @@ native people_moment_pick(bot, other, const kind[])
 native people_moment(bot, other, kind[], klen, map[], mlen, &days, &detail)
 native people_nickname(bot, other, out[], len)
 native people_memory_text(bot, other, out[], len)
+native people_moment_add(bot, other, const kind[], detail)
 new bool:g_NoMoments                // (an older gm_people without them: no moments)
 new g_MemHiMap                      // memory lines said on joining this map (a few at most)
 
@@ -2734,6 +2735,7 @@ remember_all(human)
 
 public client_disconnected(id)
 {
+	promise_death(id)
 	orders_close(id)
 	// (a custom weapon on its way: stops, either end)
 	remove_task(TASK_BRING + id)
@@ -4930,8 +4932,8 @@ fill_memory(id, other, text[], len)
 		get_mapname(map, charsmax(map))
 	casual_map(map, word, charsmax(word))
 	replace_string(text, len, "{moment_map}", word)
-	static const KINDS[][] = { "clutch", "trade", "knife", "tk", "knifed", "rude" }
-	static const WORDS[][] = { "that clutch", "that trade", "that knife", "that tk", "that knife", "what u said" }
+	static const KINDS[][] = { "clutch", "trade", "knife", "tk", "knifed", "rude", "kept", "broke" }
+	static const WORDS[][] = { "that clutch", "that trade", "that knife", "that tk", "that knife", "what u said", "that drop", "that drop u never gave" }
 	copy(word, charsmax(word), "that round")
 	for (new i = 0; i < sizeof KINDS && has; i++)
 		if (equal(kind, KINDS[i]))
@@ -5254,6 +5256,7 @@ public ev_newround()
 		remove_task(TASK_SAY + i)
 	}
 	g_RoundNo++
+	promise_new_round()
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		req_clear(i)
@@ -5327,6 +5330,7 @@ public ev_death()
 {
 	casual_death()
 	new killer = read_data(1), victim = read_data(2), hs = read_data(3)
+	promise_death(victim)
 	new weapon[24]
 	read_data(4, weapon, charsmax(weapon))
 	if (victim < 1 || victim > MaxClients)
@@ -5771,6 +5775,7 @@ public ev_draw()
 
 round_end(winner)
 {
+	promise_round_end()
 	g_RoundOver = true
 	g_GameStamp++
 	// the round's over: threads with people end here, and answers still being written
@@ -18121,6 +18126,7 @@ heard_text(id, const said[], bool:team, bool:typed)
 	if (!typed && !g_Replaying && LibraryExists("gm_pubserver", LibType_Library))
 		pb_heard(id, said)
 	heard_line(id, said, team, typed)
+	promise_heard(id, said)
 	g_OrdersStrict = false
 	if (g_Tracing)
 		server_print("[bc] ^"%s^" -> intents=%s target=%s section=%s decision=%s reply=^"%s^"", said,
@@ -25158,3 +25164,117 @@ public task_friend_shadow(tid)
 
 // a Career night's Locker room talk: career_talk.ini, its lines, the promises it checks
 #include <gm_botchat_locker>
+
+// ---- promises in Play (memory: a promise kept or broken; BEYOND-CAREER.md section 2). A person
+// types a drop promise to a bot on their team ("ill drop u an awp", "Nap ill buy for u"): to it
+// by name, or "u"/"you" to the bot that was just talking to them. A gun the person drops reaching
+// that bot keeps it; the round ending with both still alive and nothing dropped breaks it.
+// gm_people remembers which (kinds kept / broke, the detail 1: a drop). Either of them dying first
+// lets it go. Not on a Career night: the Locker room checks its own promises.
+new g_PrBot[33], g_PrBotUser[33], g_PrRound[33]
+
+// A drop promise in what someone said (lowercase): "ill drop", "i will buy", "lemme drop"...
+bool:promise_drop_said(const low[])
+{
+	if (!word_in(low, "drop") && !word_in(low, "buy") && !word_in(low, "dropping") && !word_in(low, "buying"))
+		return false
+	// (the bomb isn't a promise to anyone; "dont drop" isn't one either)
+	if (word_in(low, "bomb") || word_in(low, "c4") || word_in(low, "dont") || word_in(low, "don't") || word_in(low, "wont") || word_in(low, "won't") || word_in(low, "cant"))
+		return false
+	return word_in(low, "ill") || contain(low, "i'll") != -1 || contain(low, "i will") != -1 || word_in(low, "gonna") || word_in(low, "lemme")
+		|| contain(low, "let me") != -1 || contain(low, "i got u") != -1 || contain(low, "i got you") != -1 || contain(low, "im dropping") != -1
+		|| contain(low, "i'm dropping") != -1
+}
+
+promise_heard(id, const said[])
+{
+	if (id < 1 || id > MaxClients || !is_user_connected(id) || !mem_person(id) || g_LkOn || !moments_ok() || teams_off())
+		return
+	new low[128]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	if (!promise_drop_said(low))
+		return
+	new to = addressed(low)
+	if (!to && (word_in(low, "u") || word_in(low, "you") || word_in(low, "ya") || word_in(low, "ur")))
+		to = you_bot(id, "you", true)
+	if (!to || to == id || !is_user_connected(to) || !is_user_bot(to) || get_user_team(to) != get_user_team(id))
+		return
+	g_PrBot[id] = to
+	g_PrBotUser[id] = get_user_userid(to)
+	// (said after the round ended: it's for the next one)
+	g_PrRound[id] = g_RoundOver ? g_RoundNo + 1 : g_RoundNo
+	new a[32], b[32]
+	get_user_name(id, a, charsmax(a))
+	get_user_name(to, b, charsmax(b))
+	log_amx("[botchat] %s promised %s a drop (round %d)", a, b, g_PrRound[id])
+}
+
+bool:promise_open(id)
+{
+	new b = g_PrBot[id]
+	return b && is_user_connected(id) && is_user_connected(b) && get_user_userid(b) == g_PrBotUser[id]
+}
+
+promise_settle(id, bool:kept)
+{
+	new b = g_PrBot[id]
+	g_PrBot[id] = 0
+	if (!moments_ok())
+		return
+	people_moment_add(b, id, kept ? "kept" : "broke", 1)
+	new a[32], n[32]
+	get_user_name(id, a, charsmax(a))
+	get_user_name(b, n, charsmax(n))
+	log_amx("[botchat] %s %s the drop promised to %s", a, kept ? "kept" : "broke", n)
+}
+
+// A gun the person dropped reaching the bot they promised it to
+promise_box_touch(box, toucher)
+{
+	if (toucher < 1 || toucher > MaxClients || !is_user_bot(toucher) || !is_user_alive(toucher))
+		return
+	new owner = pev(box, pev_owner)
+	if (owner < 1 || owner > MaxClients || owner == toucher || g_PrBot[owner] != toucher || !promise_open(owner))
+		return
+	new model[32]
+	pev(box, pev_model, model, charsmax(model))
+	// (the bomb isn't a gun for anyone)
+	if (equal(model, "models/w_backpack.mdl"))
+		return
+	promise_settle(owner, true)
+}
+
+// Either one dying lets the promise go: nobody broke it
+promise_death(victim)
+{
+	if (victim < 1 || victim > MaxClients)
+		return
+	g_PrBot[victim] = 0
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_PrBot[i] == victim)
+			g_PrBot[i] = 0
+}
+
+// The round's over: both still alive and nothing dropped is a broken promise
+promise_round_end()
+{
+	if (g_RoundOver)
+		return
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (!g_PrBot[i] || g_PrRound[i] != g_RoundNo)
+			continue
+		if (promise_open(i) && is_user_alive(i) && is_user_alive(g_PrBot[i]))
+			promise_settle(i, false)
+		else
+			g_PrBot[i] = 0
+	}
+}
+
+promise_new_round()
+{
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_PrBot[i] && g_PrRound[i] < g_RoundNo)
+			g_PrBot[i] = 0
+}

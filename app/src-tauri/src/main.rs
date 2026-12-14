@@ -6,7 +6,8 @@ mod admins;
 mod app_api;
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
 mod botvoice; // 2.0.0: bots talk on the game's voice chat in invented voices (the pack, live lines)
-mod botmemory; // 2.0.0: what bots remember about you (memory step 1)
+mod botmemory; // 2.0.0: what bots remember about you (memory step 1; the What bots remember page)
+mod savedbases; // 2.0: Base Builder bases saved in Play, on your hosted servers ("Bring my saved bases")
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;
 #[cfg(test)]
@@ -551,7 +552,7 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     let pages: [&[(&str, &str)]; 3] = [
         &[("play", "Quick play"), ("practice", "Practice"), ("bots", "Bots"), ("match", "Rules"), ("fun", "Effects"), ("addons", "Add-ons"), ("extras", "Rotation & extras"), ("players", "Players"), ("friends", "Play with friends"), ("browser", "Find servers")],
         &[("servers", "Servers"), ("yourgame", "Your game"), ("moderation", "Moderation"), ("stats", "Stats"), ("admins", "Admins"), ("welcome", "Welcome page")],
-        &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get maps & more")],
+        &[("maps", "Maps"), ("mods", "Mods"), ("skins", "Skins & models"), ("sounds", "Sounds"), ("more", "Get maps & more"), ("memory", "What bots remember")],
     ];
     for group in pages {
         view = view.separator();

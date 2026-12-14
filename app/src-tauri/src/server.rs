@@ -64,6 +64,8 @@ impl AppState {
             crate::gamesecrets::ready_game(&g.dir);
             // backups: this game's folder may be kept and written (safety.rs)
             crate::safety::use_game(g);
+            // a plugin pack change the app was closed in the middle of: put back (pluginpack.rs)
+            crate::pluginpack::recover_now(g);
         }
         *self.current.write().unwrap() = g;
     }
@@ -404,6 +406,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
         .merge(crate::career::routes())
         .merge(crate::botfriends::routes())
         .merge(crate::botmemory::routes())
+        .merge(crate::savedbases::routes())
         .merge(crate::overlay::routes())
         .merge(crate::careernotify::routes()) // Career's notifications: settings, recent, next nights
         .merge(crate::community::routes())
