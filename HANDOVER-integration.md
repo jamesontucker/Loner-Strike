@@ -735,7 +735,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   page.botMemory, desc.botMemory, jump.bots_memory new). **Translation:** new strings English only (botmemory.json, the nav.json
   keys above). Screenshots (4 sizes): Mac scratchpad memfix/shots2 (list, open, empty, server, people-names, server-bases).
 
-- **polish-120 6664ac925** (7 commits) (off test-120 dfcbeaa6b; sparse worktree ~/loner-strike-polish: app/, plugins/scripting/, docs/, scripts/;
+- **polish-120 86220ef9f** (8 commits) (off test-120 dfcbeaa6b; sparse worktree ~/loner-strike-polish: app/, plugins/scripting/, docs/, scripts/;
   PC tree S:\ls-agents\polish; local only). The approved 2026-12-13 polish batch:
   1. **C23 small screens:** small-screens.spec.ts now also runs 1024x680 and the phone (390x844) and opens every page's menus
      and popovers (aria-haspopup / aria-expanded) checking they stay in the window. Fixed: Host > Your game / a server's header
@@ -775,8 +775,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   color_vision_in_the_prefs, install_takes_the_port_the_form_showed, SDL3-closed asserts in the_shared_rules_for_every_hidden_server.
   (A CRLF clone of memfix's repo first gave 18 extra snapshot/ini failures: line endings only, gone on LF.) Plugins clean
   (amxxpc, repo includes first). tsc 0; i18n-check, i18n-rust --check, us-english-check pass; cvd-check 174/174. Playwright:
-  small-screens 115/115 + color-vision 1/1 (fake app, Mac); editor-compile-101 22/24 on the PC with this branch's tools dev
-  server (the 2 were the spec expecting "4 s": fixed to the app's no-break "sec", not re-run). **Merge notes:** AppSettings.tsx (new Accessibility section above App), styles.css
+  small-screens 115/115 + color-vision 1/1 (fake app, Mac); editor-compile-101 **24/24** on the PC with this branch's tools
+  dev server (the spec's stale "4 s" / last-compile texts fixed to the app's no-break "sec" and sentences). Coordinator's
+  follow-up: the Career breadcrumb follows the result ("How you won" / "Why you lost" / "How it went", menu.whyWon/whyTied;
+  WhyLost publishes its outcome via careerMenu.whyOutcome, crumbs() reads it); the Week strip's lost cells are hatched in
+  every mode (the earlier shot predates the .wk-page rule; re-shot at 1:1: polish-shots/cvd/round-strip-all-modes-1to1.png).
+  **Merge notes:** WhyLost.tsx: c11 (coach-120) moved its strip/notes into career/coachKit.tsx; keep c11's version and re-add
+  polish's two lines (shownOutcome + the useEffect setting useCareerMenu whyOutcome, before the early return). Play's Match
+  reviews (coach/Reviews.tsx) has no breadcrumb, and its RoundStrip uses the same .wk-page .wk-rstrip .career-round.l classes,
+  so the hatch applies there too (check after the merge). AppSettings.tsx (new Accessibility section above App), styles.css
   (appended E5 block), mcp/routes.rs AREAS (+/api/app/prefs), mcp/tests.rs (appended test), fake-api.ts (SERVER_CONTENT,
   prefs color_vision), server.json (i18n-rust also added a missing badMic key from test-120). **Translation (English only
   for now):** settings.json access.*, getMore.json leftOut.*, editor.json compilePanel.stageWhat.* / botsKnowAnotherVersion /
