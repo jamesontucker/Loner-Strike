@@ -377,3 +377,11 @@ builders across their south wall line (victim on the line, zombie 30-60 out, bot
 lines between - a real opening at the plot wall the crouch-box check doesn't count, or victims a step outside the plot;
 not settled. Builder sill pushes ~11-13 a round on every map (bots keep stepping onto the sill). No new failure modes;
 out-of-reach 0.8-6 a round as before; no "no bot navigation".
+Aztec follow-up (3dd8aec5f): its builders knifed inside before any breach were at the plots' corners - each wall stands
+outside its own line, so the square outside a corner where two walls meet was neither's; zombies crouched in there
+("crouched 1, along the ground 1.00" at the SE/SW corners; the prep cell check said shut). Plot walls along x now run
+PLOT_CORNER 40 past each corner (all plot kinds). gm_botbuild_debug logs every "builder N killed before any breach of base
+K" with both positions, in/out of the base, eye line, crouch hull and the wall cell crossed. 18 aztec rounds (PC, 2
+servers, start damage 4.0): fm.py's count 1 (0.06 a round, was 0.65); builders won 14/18 (the balance takes it down from
+there). The new log still shows a few at the east wall's south end (victims at x 296-316, zombies at ~350 inside the
+wall's 66-deep footprint, eye line clear though the cells read 126-132 built) - the next thing to look at if it matters.
