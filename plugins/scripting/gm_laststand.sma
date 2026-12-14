@@ -464,6 +464,13 @@ public round_setup()
 	ls_comp_bots_hint("set laststand");
 	if (g_creatures)
 		ls_comp_bots_hint("enemyclass ls_creature 1");
+	/* the wave hunters' styles by difficulty (the brain's ls_creature_style_mix, "pushers lurkers flankers" percent):
+	   a few on Easy, more each step up - flankers most of all, the ones that open a second gate */
+	if (g_creatures)
+	{
+		static const STYLE_MIX[4][] = { "10 6 2", "18 10 6", "24 14 14", "30 18 22" };
+		server_cmd("ls_creature_style_mix ^"%s^"", STYLE_MIX[clamp(get_pcvar_num(g_cDiff), 0, 3)]);
+	}
 	clear_defenders();
 	for (new p = 1; p <= MaxClients; p++)
 		g_role[p] = 0;
