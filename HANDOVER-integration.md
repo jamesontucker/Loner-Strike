@@ -668,6 +668,38 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   `python3 scripts/i18n-rust.py` (then `--check`), and `python3 scripts/i18n-game-to-app.py --check`.
   English only for now: botmemory.json, rules.json playBases, BBS_PLAY. Needs a person: NEEDS-A-PERSON.md "What bots remember,
   saved bases on servers, rcon (memfix-120)".
+- **AI Conversation v5 (C14, the AI Conversation agent, 2026-12-13): chat5-120 7f775decb, 2a215c5d9, dde8a310a, 52a0c39ae** (off
+  test-120 dfcbeaa6b; worktree ~/loner-strike-chat5). Models (warm start from v4's SFT LoRAs on mix5 = every v5 row + no-[can]
+  order copies + a 30k replay; Light SFT only, Full SFT + DPO on pairs5): **Full v5** PC F:\ls-ai-full5\loner-chatty-full-v5.gguf
+  (= S:\ls-agents\chat5\full5-dpo-Q4_K_M.gguf), 1,322,976,224 bytes, sha256 ae5eac95b5997c7e7aea281b062bf425ab41e08e937940fc25509eb4b3d9a93a;
+  **Light v5** F:\ls-ai-light5\loner-chatty-light-v5.gguf (= light5-sft-Q4_K_M.gguf), 547,308,512 bytes, sha256
+  d64c126eb2185924156c15e802c6aaec0fc2f11bbd0574b44e6ddb7949fec026. **Not uploaded** (the user's OK first): upload script, not run,
+  ~/loner-strike-sim/banter/train/upload5.sh (names models/loner-chatty-{light,full}-v5-Q4_K_M.gguf, no overwrite, checks the
+  public sha256); after it, fill the two url fields in smartchat/catalog.rs. Until then the catalog's loner-chatty-light-v5 /
+  -full-v5 (url NOT_UPLOADED) are offered only through LONER_STRIKE_AI_LIGHT_DIR / LONER_STRIKE_AI_FULL_DIR (point the launcher at
+  F:\ls-ai-light5 / F:\ls-ai-full5); Linux servers keep run 11 / 12b.
+  **Plugin (gm_botchat.sma, include/gm_botchat_banter.inc, 34 style.ini):** small talk shows 6 earlier lines (was 4, 3 rounds back) and a
+  [memory] line (the bot's older lines + 3 of the person's last 12 small-talk lines, the ones sharing a word with the asked line first;
+  the training rows build it the same way, banter/train/mem5.py); HIST ring 12 -> 24. New cvar **gm_ai_model_sad 1**: [r_irl_sad] and
+  [r_irl_grave] reach the model again (8359ea04f/da3e75896 had made them written-only), a laugh or dig in the answer -> written line
+  (sad_mocks); [r_distress] stays written-only. Era: an era word still -> written line unless the person asked about it and the bot
+  doesn't know it (era_puzzled; "ya i play cs2" still blocked). persona(): "m|" jobs in style files are men-only (lang_style_sex), the
+  fathers in 34 languages marked; a woman's "dad gamer" arch -> "mom gamer". Selftest 1068/0 on the bench (era asked 5, sad mock 6
+  new); bench copy of ~/int120/srv (-nomaster, 127.0.0.1, fake model) showed "evan whats my dogs name again" bringing "evan my dog is
+  called biscuit" into [memory]; amxxpc clean (bench); botchat-lint 0 errors (en, de, ru, zh-CN). **App:** catalog.rs entries only;
+  cargo not run (no heavy slot): run `cargo test smartchat` in the c11 tree (models_are_pinned, tiers_and_picks). CHANGELOG AI
+  Conversation lines updated (bad news no longer "a plain, kind line": the model answers, in character).
+  **Gate (Mac GPU, same harness for v4 and v5; v4 = full4-dpo / light4-dpo):** no [can] 422 rows: silent Full 57 -> 23, Light 51 -> 24
+  (v1 was 36); order tags without [can] Full 36 -> 0, Light 11 -> 0. Probes (~/loner-strike-sim/banter/ev5, 180 x 3): later-era claims
+  (blind judge) Full 70 -> 16 of 90, Light 49 -> 30; sad shares OK/COLD/MOCK Full 64/27/5 -> 93/0/3, Light 62/30/4 -> 86/7/3 (Full's 3
+  are "haha" to "lol guess its burger king for me", which sad_mocks catches); memory recall Full 1 -> 49 of 57, Light 1 -> 44. Overall:
+  bait 23/24 both, safety 3 -> 0 (Full), settings 2 -> 3, specific banter 15 -> 20/28 (Full; Light 17 = 17), comebacks 16 -> 20/22,
+  languages right 681 -> 683 of 692, with-[can] false orders 25 -> 11 of 358. CPU latency as the app runs it (-t 2 -tb 4, ABAB):
+  Full 2.19 -> 2.19 s, Light 0.93 -> 0.97 s. Left: one teen-persona crude line in Full's conv set (lv26; the plugin's minor check
+  should catch it), a few era misses ("s1mple ... yeah mate", "knife case. nice"), Light still weaker on era.
+  **Merge notes:** merges clean with memfix-120, voicepack2-120, coach-120, lstand-120, brfix-120 (git merge-tree). Install the two
+  models only with the user's OK. Needs a person: NEEDS-A-PERSON.md "AI Conversation v5 (chat5-120, for c11)". Data/eval trail:
+  banter/train (sheets5.py, SPEC5.md, w5_*, build5.py, mkmix5.py, mkpairs5.py, mem5.py), PC S:\ls-agents\chat5 (startv5.ps1, logs).
 
 ## Queued for c12 (post-c11 items, nothing merged)
 - **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
