@@ -719,8 +719,9 @@ pub fn watch(st: Shared) {
     });
 }
 
-/// Models no longer in the catalog (the outside test models, removed in 1.1.1) can't be picked
-/// or run: their files are deleted, and a pick of one becomes Loner-Strike's own model.
+/// Models no longer in the catalog (the outside test models, removed in 1.1.1; run 8, 11 and 12b, retired with v5) can't
+/// be picked or run: their files are deleted, a pick of a retired one becomes its tier (so Full stays Full, on v5), and
+/// a pick of anything else unknown becomes Light.
 fn drop_unlisted_models() {
     if let Ok(rd) = std::fs::read_dir(runtime::dir().join("models")) {
         for e in rd.flatten() {
@@ -732,8 +733,10 @@ fn drop_unlisted_models() {
             }
         }
     }
-    if load_settings().smart_chat_model.as_deref().is_some_and(|id| catalog::tier_of(Some(id)).is_none()) {
-        edit_settings(|s| s.smart_chat_model = Some(catalog::Tier::Light.key().to_string()));
+    let saved = load_settings().smart_chat_model;
+    if let Some(id) = saved.as_deref().filter(|id| catalog::model(id).is_none() && catalog::Tier::from_key(id).is_none()) {
+        let t = catalog::retired_tier(id).unwrap_or(catalog::Tier::Light);
+        edit_settings(|s| s.smart_chat_model = Some(t.key().to_string()));
     }
 }
 
@@ -1277,9 +1280,8 @@ mod sync_tests {
     #[test]
     fn fmt_comes_from_the_model() {
         if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
-            assert_eq!(fmt_for(catalog::model("loner-chatty-8").unwrap()), 8);
-            assert_eq!(fmt_for(catalog::model("loner-chatty-full-11").unwrap()), 9);
-            assert_eq!(fmt_for(catalog::model("loner-chatty-full-12b").unwrap()), 10);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-light-v5").unwrap()), 9);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-v5").unwrap()), 10);
         }
     }
 
@@ -1430,8 +1432,8 @@ mod tests {
                 serde_json::from_slice::<serde_json::Value>(&b).unwrap_or_default()
             }
         };
-        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-8"}"#).await);
-        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-12b"})
+        println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-light-v5"}"#).await);
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-v5"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

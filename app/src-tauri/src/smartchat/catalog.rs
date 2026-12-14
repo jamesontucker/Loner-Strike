@@ -84,88 +84,11 @@ pub struct Model {
 pub const NOT_UPLOADED: &str = "";
 
 pub const MODELS: &[Model] = &[
-    Model {
-        id: "loner-chatty-8",
-        name: "Loner-Strike Conversation",
-        size: 547_308_064,
-        speed: "Fast",
-        good_at: "Made for this game: knows each bot's facts and takes odd-worded orders.",
-        credit: "Loner-Strike's fine-tune (run 8) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
-        page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
-        url: "https://dl.lonerstrike.com/models/loner-chatty-run8-dpo-Q4_K_M.gguf",
-        sha256: "08d7a643d1499bfa5856c92cdd0ab3098b024d0ca0becae6c2664708c6a47f61",
-        mode: PromptMode::Trained,
-        tier: Tier::Light,
-        fmt: 8,
-        order_p: 0.7,
-        langs: &["en"],
-        local_env: None,
-    },
-    // Light (run 11, multilingual; English as run 9b). On the mirror, so it replaces run 8 as Light
-    // (the newest offered model of a tier is used). Only English is listed: its other languages
-    // aren't at the English bar yet (train-run11.md).
-    Model {
-        id: "loner-chatty-light-11",
-        name: "Loner-Strike Conversation Light",
-        size: 547_308_064,
-        speed: "Fast",
-        good_at: "Fast, works on most PCs.",
-        credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 0.8B by Alibaba Cloud, Apache 2.0.",
-        page: "https://huggingface.co/Qwen/Qwen3.5-0.8B",
-        url: "https://dl.lonerstrike.com/models/loner-chatty-run11-light-dpo150-Q4_K_M.gguf",
-        sha256: "6655d2b986627b20f07ff977d542b624f2d8330f08524bb4901533d663f7d703",
-        mode: PromptMode::Trained,
-        tier: Tier::Light,
-        fmt: 9,
-        order_p: 0.8,
-        langs: &["en"],
-        local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
-    },
-    // Full (run 11, multilingual).
-    Model {
-        id: "loner-chatty-full-11",
-        name: "Loner-Strike Conversation Full",
-        size: 1_322_975_776,
-        speed: "Medium",
-        good_at: "Better stories and conversation, needs a strong PC.",
-        credit: "Loner-Strike's fine-tune (run 11) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
-        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: "https://dl.lonerstrike.com/models/loner-chatty-run11-full-dpo150-Q4_K_M.gguf",
-        sha256: "f144b2edd5ec453d053a2c80ff31393643b6811b5a7302b7d4fa703b843b6c93",
-        mode: PromptMode::Trained,
-        tier: Tier::Full,
-        fmt: 9,
-        order_p: 0.8,
-        langs: &["en", "zh-CN", "es", "pt-BR"],
-        local_env: None,
-    },
-    // Full (run 12b: 1.3k native-written items per language, explicit " · lang en" = prompt fmt 10, mixed-
-    // language chats). Beats run 11 Full on naturalness and sense in every language, on language orders
-    // (76 vs 61 of 88) and on English in a chat full of other languages (7% wrong language vs 41%):
-    // train-run12.md. Light stays run 11 (run 12b Light lost English orders).
-    // On the mirror; as the newest Full it replaces run 11 Full.
-    Model {
-        id: "loner-chatty-full-12b",
-        name: "Loner-Strike Conversation Full",
-        size: 1_322_975_776,
-        speed: "Medium",
-        good_at: "Better stories and conversation, needs a strong PC.",
-        credit: "Loner-Strike's fine-tune (run 12b) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
-        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: "https://dl.lonerstrike.com/models/loner-chatty-run12b-full-dpo150-Q4_K_M.gguf",
-        sha256: "b0dbee2541de5dcc82588228010bfa524a50d2679e893d2b251553ca5c393755",
-        mode: PromptMode::Trained,
-        tier: Tier::Full,
-        fmt: 10,
-        order_p: 0.8,
-        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
-        local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
-    },
     // AI Conversation v5 (2026-12-13, banter/train build5.py, warm start from v4; Light SFT only, Full SFT + DPO): bots have never heard of CS2,
     // Discord and the like, answer sad news in their own way without mocking it, stay silent less (v4 57 of 422,
     // v5 Full 23, Light 24), write no order tags without [can], and use small talk's new [memory] line (chat5-120's
-    // gm_botchat). On the mirror (2026-12-13, banter/train/upload5.sh; downloaded back: bytes and sha256 match): as the
-    // newest of their tiers they replace run 11 Light / run 12b Full.
+    // gm_botchat). On the mirror (2026-12-13, banter/train/upload5.sh; downloaded back: bytes and sha256 match). The older
+    // models (run 8, run 11 Light/Full, run 12b Full) are gone from the catalog and the mirror: see RETIRED.
     Model {
         id: "loner-chatty-light-v5",
         name: "Loner-Strike Conversation Light",
@@ -204,6 +127,19 @@ pub const MODELS: &[Model] = &[
 
 pub fn model(id: &str) -> Option<&'static Model> {
     MODELS.iter().find(|m| m.id == id)
+}
+
+/// Models taken out of the catalog (and off the mirror) when v5 came: a pick saved as one of their ids means that
+/// tier, so it moves to v5 of the same tier (Full stays Full), never just to Light
+pub const RETIRED: &[(&str, Tier)] = &[
+    ("loner-chatty-8", Tier::Light),
+    ("loner-chatty-light-11", Tier::Light),
+    ("loner-chatty-full-11", Tier::Full),
+    ("loner-chatty-full-12b", Tier::Full),
+];
+
+pub fn retired_tier(id: &str) -> Option<Tier> {
+    RETIRED.iter().find(|(r, _)| *r == id).map(|(_, t)| *t)
 }
 
 impl Model {
@@ -267,7 +203,7 @@ pub fn trained() -> &'static Model {
 /// for nothing saved or something unknown.
 pub fn tier_of(saved: Option<&str>) -> Option<Tier> {
     let s = saved?;
-    Tier::from_key(s).or_else(|| model(s).map(|m| m.tier))
+    Tier::from_key(s).or_else(|| model(s).map(|m| m.tier)).or_else(|| retired_tier(s))
 }
 
 /// The model a saved pick means now (`fallback`: the tier when nothing is saved): the tier's
@@ -410,23 +346,36 @@ mod tests {
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
         assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
-        assert!(model("loner-chatty-8").is_some_and(|m| m.mode == PromptMode::Trained));
+        // v5 only: the older models are retired (off the mirror), never listed again
+        assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v5"]);
+        for (id, _) in RETIRED {
+            assert!(model(id).is_none(), "{id}");
+        }
+        assert!(MODELS.iter().all(|m| m.mode == PromptMode::Trained && m.uploaded()));
     }
 
     #[test]
     fn tiers_and_picks() {
-        // Light always has a model (run 11 now that it is on the mirror)
+        // Light always has a model (v5, on the mirror)
         let light = for_tier(Tier::Light, true).expect("an uploaded Light");
         assert!(light.uploaded() && light.tier == Tier::Light);
-        if !model("loner-chatty-light-11").unwrap().uploaded() && std::env::var_os("LONER_STRIKE_AI_LIGHT_DIR").is_none() {
-            assert_eq!(trained().id, "loner-chatty-8");
-        }
+        assert_eq!(trained().id, "loner-chatty-light-v5");
+        assert_eq!(for_tier(Tier::Full, true).map(|m| m.id), Some("loner-chatty-full-v5"));
         for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {
             assert!(m.size > 1_000_000_000 && [9, 10].contains(&m.fmt), "{}", m.id);
         }
         // saved picks: a tier key, an older model id (its tier), or nothing (the fallback)
         assert_eq!(tier_of(Some("full")), Some(Tier::Full));
+        assert_eq!(tier_of(Some("loner-chatty-light-v5")), Some(Tier::Light));
+        // a pick saved as a retired model keeps its tier: Full -> Full v5, Light -> Light v5
         assert_eq!(tier_of(Some("loner-chatty-8")), Some(Tier::Light));
+        assert_eq!(tier_of(Some("loner-chatty-light-11")), Some(Tier::Light));
+        assert_eq!(tier_of(Some("loner-chatty-full-11")), Some(Tier::Full));
+        assert_eq!(tier_of(Some("loner-chatty-full-12b")), Some(Tier::Full));
+        assert_eq!(picked(Some("loner-chatty-full-12b")).id, "loner-chatty-full-v5");
+        assert_eq!(picked(Some("loner-chatty-full-11")).id, "loner-chatty-full-v5");
+        assert_eq!(picked(Some("loner-chatty-8")).id, "loner-chatty-light-v5");
+        assert_eq!(picked(Some("loner-chatty-light-11")).id, "loner-chatty-light-v5");
         assert_eq!(tier_of(Some("llama32-1b")), None);
         assert_eq!(tier_of(None), None);
         assert_eq!(picked(Some("light")).tier, Tier::Light);
