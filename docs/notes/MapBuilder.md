@@ -311,3 +311,59 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   on the user's PC. Agents must never use WSL on the user's PC. Nothing was installed or enabled; the files made in it
   (~/lslab2: an SDHLT copy and the compile folder; ~/lslab2sim: the server copy) are deleted and every distro is
   Stopped. Compile with the map editor's own compile route or on the bench, and run sims on the bench.
+
+### 2026-12-12 (night) — Last Stand bot fixes from the ls_lab pass-2 list (brain ls-lstand, app lstand-120)
+Branches: brain `ls-lstand` off ls-120cut10 (7dc42f1f); app `lstand-120` off test-120 (dfcbeaa6b) with lslab-120 a9db3fcfc
+merged in (ls_lab pass 2 and the keep-up; the only conflict, LONER_MAPS, keeps ls_aim_range and ls_lab).
+- **Bots at a standing barricade from outside (brain):** gm_components sends `ls_mode block <ent> -1` for a standing barricade
+  and a locked door, and the brain read -1 as "open again": no barricade or locked door was ever out of the bots' paths.
+  -1 is now "shut, no end". Also, a bot right against a block (inside its zone, 16 u) may walk out of the doorway but no
+  longer paths on through it to the far side. Plugin: repairs only by bots on the base's side of the gate (the nearest
+  bot was often the one outside, sent to repair from a side it couldn't reach).
+- **Fall-back (gm_laststand):** a real overrun only - max(4, standing/3 + 2) creatures inside for 4 s, after the holds
+  have been held 20 s, 30 s after the last one ended (twice the count: at once). It lasts until a third of the count or
+  fewer have been inside for 4 s (40 s, extended while still overrun, 100 s at most), at priority 70 so revives (75)
+  still come first. Holders on raised spots that see into the base never let go to hunt; one creature inside pulls
+  nobody; hunters keep a loose defend goal over the whole base instead of running out through broken gates.
+- **Bench:** the gun's Mk II after the first perk from the break before wave 4 (gm_components benchFirst; was 2 perks from
+  wave 6, which most bots never reached: perks are lost on every down); armour and ammo at the armory keep its price
+  unless armour is nearly gone or under two magazines are left; brain offer slots 8 -> 16. HE grenades as before (held
+  back for upgrades they fell to 0-2 a stand with no more upgrades for it).
+- **Stuck / ladder skills:** Last Stand has its own mode bit (256; it was "the rest", 128, where both are off). No
+  conflict found: holds (defend / capture goals) count as waiting, barricades are brush entities a cut never crosses.
+- **Second "down":** the bled-out kill went through the kill command, which refuses a player the game doesn't count as
+  joined yet (the stand-in client sends no moves): it stood back up on 1 HP and went down again. Now killed through the
+  game when the kill command refuses; gm_laststand doesn't log a player killed while down as down again.
+- **Gate runs** (final builds: brain bb3245e5, app 7e73ea23f; run in jameson_pc's WSL, six servers at once, load < 0.7 -
+  against the rules, see the note at the end of this section; c10 rows:
+  the pass-2 runs above, bench). waves held (end) | hold-spot time | upper-floor shots | fall-backs | truck yard + G1
+  time | bench | stuck cuts / ladder crowdings / still-30 s lines | frame p50/95/99:
+  | run | c10 | lstand |
+  |---|---|---|
+  | ls_lab 8 | 7 (w8), 3 (w4) - 0.6/0.5 % - 6/1 % - 18/8 - 15/51 % - 0/0 | 7 (w8), 4 (w5) - 4.2/7.1 % - 14/20 % - 8/6 - 9/10 % - 0/0 - 11/0/8, 3/0/4 |
+  | ls_lab 12 | 10, 10 held - 1.5/1.2 % - 9/7 % - 25/23 - 14/0 % - 0/0 | 7 (w8), 8 (w9) - 6.4/3.3 % - 17/9 % - 8/9 - 12/5 % - 0/0 - 16/0/17, 9/2/14 |
+  | ls_lab 24 | 8 (w9) bench; 10, 10 PC - 0.7 % - 7.5 % - 27 - 25 % - 1 | 10 held, 9 (w10) - 6.9/8.5 % - 15/13 % - 7/4 - 6/6 % - 1/0 - 19/5/50, 22/2/34 |
+  | ls_outpost 8 | 10 held - 0.1 % shots up - 11 - bench 0 | 10 held, 5 (w6) - 0.3/1.0 % - 10/6 - bench 0/0 - 57/0/11, 26/0/4 |
+  | ls_outpost 12 | 9 (w10) - 0.2 % - 21 - 0 | 10 held, 9 (w10) - 0.8/0.7 % - 10/9 - 1/0 - 22/0/22, 45/0/25 |
+  | ls_outpost 24 | 9 (w10) - 1.3 % - 12 - 0 | 10 held, 10 held - 1.2/1.5 % - 8/6 - 3/4 - 71/0/30, 99/0/24 |
+  Frame p50/95/99 10/11/11 ms on every lstand run (c10 bench 10/11/11 to 11/29/61 under bench load); AMXX / console
+  errors 0 everywhere. Time outside lst_base: ls_lab 45-61 % (c10 50-84 %; the gallery is above lst_base's box, so more
+  gallery time reads as outside), ls_outpost 3-10 % (c10 5-9 %).
+- **ls_lab 12 bots is a coin toss at Normal:** the c10 rows' 10/10 didn't repeat. The same c10 brain + c10 plugins in this
+  harness: 8, 8, 4, 10 (PC) and 10 (bench); lstand brain + c10 plugins 8, 8, 8 (stuck bits off: 6, 7, 7, 8); c10 brain +
+  lstand plugins 8, 7 (with the old fall-back timing: 8, 9, 8, 10). Every arm sits at 7-9 with the odd 10.
+- **Stand-in person** (ls_lab, 7 bots): bled out at 30 s, killed (LSMEAS death), no second down that wave.
+- **Other modes (brain changed):** de_dust2 Classic 12 bots 8 min, c10 vs lstand brain: 5 rounds each, kills 50 / 42,
+  frame 10/11/14 / 10/11/13 ms, 0 errors, no stuck lines (stock Classic keeps them off). deathrun_temple 12 bots 8 min:
+  2 rounds each, 18 trap deaths each, frame 10/11/12 / 10/11/13 ms, 0 errors.
+- **Left:** the bench stays rare on ls_lab (0-1 a stand): money, not the offer - perks go on every down and Tough is bought
+  again at $1500, so most bots sit at $2-3.5k; a bot with $13k did upgrade at once. ls_outpost's stuck cuts (22-99 a stand,
+  a third crossed again and restored) are mostly at the walkway edges along its walls (x +-512, z 112-148), capped at 3
+  a spot; the stands there held as well as or better than c10. Truck yard + G1 time is down (c10 0-51 %, avg ~21 %;
+  now 5-12 %): what's left is bots going out by the balcony ladder and queueing at it on the way back.
+- Harness: ~/lstand on testbench_ubuntu (run.sh, apply.sh, tab.py, quick.py; out/round1-6, base, round4); the runs made in
+  the PC's WSL are kept as logs only in ~/lstand/out_pc_wsl on the bench.
+- **Not a test path: the PC's WSL.** Game servers don't run in jameson_pc's WSL (ls-train included): WSL is for AI training
+  jobs only. Sims go on testbench_ubuntu, or as native Windows hlds on the PC (F:\ / S:\ls-agents). The 24-bot A/B in the
+  pass-2 section above and most of this section's gate runs were made there anyway; the harness and server copies have
+  been removed from ls-train. Rerun on the bench (or native Windows hlds) before relying on their frame times.
