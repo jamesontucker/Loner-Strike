@@ -168,6 +168,20 @@ def main():
                     x['ack_voice'] = av[0]
                 if at and not av:
                     x['ack_typed'] = at[0]
+            # the first answer, any taker: the first bot line to the person typed from the ask on (one typed before it
+            # answers the order before, even when it's said after), said when gm_botvoice says those words; the
+            # named bot's own answer (above) is kept apart
+            name = x.get('asker', 'Jamie')
+            firsts = []
+            for r in ev:
+                if r[1] == 'amx' and ' CHAT ' in r[2] and ('>%s: ' % name) in r[2] and (' CHAT %s>' % name) not in r[2] and win(r, a0):
+                    words = r[2].split(': ', 2)[-1].strip()
+                    sv = next((v for v in ev if v[1] == 'amx' and " says '" in v[2] and ("'%s'" % words) in v[2] and r[0] - 1000 <= v[0] <= r[0] + 8000), None)
+                    firsts.append((sv[0], 'said') if sv else (r[0], 'typed'))
+            if firsts:
+                x['first_answer'], x['first_answer_how'] = min(firsts)
+                x['answers'] = len(firsts)
+                x['answers_said'] = sum(1 for f in firsts if f[1] == 'said')
             if ch:
                 x['first_chat'] = ch[0]
             # AI Conversation: the first ask (not a warm-up) after the line, its answer, its live line, its sound
@@ -223,6 +237,14 @@ def report(out, ev):
     print('acks (orders heard while the stand-in and a teammate were alive: %d; %d more with nobody to take them): said %d, typed %d, none %d' % (len(alive),
           sum(1 for r in orders if 'heard' in r and (r.get('asker_dead') or r.get('team_dead'))), sum('ack_voice' in r for r in alive),
           sum('ack_typed' in r and 'ack_voice' not in r for r in alive), sum('ack_voice' not in r and 'ack_typed' not in r for r in alive)))
+    fa = [r for r in alive if 'first_answer' in r]
+    print('first answer, any taker (the same %d orders): said %d, typed %d, none %d; answers to the person an order: median %s, most %s (said: median %s)' % (
+          len(alive), sum(r['first_answer_how'] == 'said' for r in fa), sum(r['first_answer_how'] == 'typed' for r in fa), len(alive) - len(fa),
+          pct([r['answers'] for r in fa], 0.5), max([r['answers'] for r in fa] or [0]), pct([r['answers_said'] for r in fa], 0.5)))
+    hop('TOTAL talk end -> first answer (any)', 'talk_end', 'first_answer', fa)
+    hop('  (said ones)', 'talk_end', 'first_answer', [r for r in fa if r['first_answer_how'] == 'said'])
+    hop('  (typed ones)', 'talk_end', 'first_answer', [r for r in fa if r['first_answer_how'] == 'typed'])
+    print('the named bot (the trace\'s target):')
     hop('TOTAL talk end -> ack heard (said)', 'talk_end', 'ack_voice', orders)
     hop('talk end -> ack typed (typed ones)', 'talk_end', 'ack_typed', orders)
     hop('talk end -> first bot chat', 'talk_end', 'first_chat', orders)

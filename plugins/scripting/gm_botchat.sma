@@ -7738,7 +7738,14 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
 	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
 	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
-	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
+	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
+	// they're asked for something; chat gets the usual moment to read it first)
+	new bool:ack = ok && ack_section(section)
+	// (an order a few take or turn down: the first answer is the one the person waits for - it may be the
+	// model's and said live; every later one is still given, a written line, said with a pack phrase or
+	// typed, so the voice and the model aren't kept busy while the first is on its way)
+	new bool:later = ack && ack_later(human)
+	if (ok && !later && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -7746,15 +7753,27 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	clear_state()
 	if (!ok)
 		return false
-	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
-	// they're asked for something; chat gets the usual moment to read it first)
-	new bool:ack = ack_section(section)
 	// (one the bot will say on the mic goes after a short pause, as people answer out loud: gm_botvoice
 	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
 	// what was planned; one it will type keeps its typing time)
-	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section) : 0
+	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section, later) : 0
 	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice)
 	return true
+}
+
+// This answer to an order from `human` comes after another bot's to the same line (the answers to one line
+// are given in the same moment; a pause of half a second starts the next line's)
+new g_AnsHuman, g_AnsN, Float:g_AnsAt = -10.0
+bool:ack_later(human)
+{
+	new Float:now = get_gametime()
+	if (human != g_AnsHuman || now - g_AnsAt > 0.5)
+	{
+		g_AnsHuman = human
+		g_AnsN = 0
+	}
+	g_AnsAt = now
+	return g_AnsN++ > 0
 }
 
 // An answer to an order: "ok", "omw", "1 sec", "cant", and the buy and drop orders' and the utility asks'
@@ -7777,7 +7796,7 @@ Float:speak_pause(bot)
 // An answer to an order, written: gm_botvoice settles now whether it's said (1) or typed (2); 0 when it
 // can't be asked (no gm_botvoice, or an older one). Said: text becomes the words filled in ("@" and
 // ">tag" kept), which task_say says as they are.
-ack_voice(bot, human, text[], len, bool:team, const section[])
+ack_voice(bot, human, text[], len, bool:team, const section[], bool:later = false)
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return 0
@@ -7805,7 +7824,7 @@ ack_voice(bot, human, text[], len, bool:team, const section[])
 	g_FillLang = lang
 	if (!body[0])
 		return 0
-	if (!voice_plan(bot, body, t, true))
+	if (!voice_plan(bot, body, t, true, later))
 		return 2
 	formatex(text, len, "%s%s%s%s", at ? "@" : "", body, tag[0] ? " >" : "", tag)
 	return 1
@@ -19775,9 +19794,14 @@ ai_finish(bot, const said[])
 		return
 	// the time already spent waiting counts as reading it. Said on the mic (gm_botvoice settles talk or type
 	// now): a moment to answer, as people answer out loud, not the time typing it would take
+	// (an answer to an order the model wrote: an ack as the written ones are - ahead in the voice queue, and
+	// typed quickly when it's typed)
 	new Float:spent = get_gametime() - g_AiStart[bot], Float:delay
-	if (raw && voice_plan(bot, text, g_AiTeam[bot]))
+	new bool:ack = ack_section(g_AiSection[bot])
+	if (raw && voice_plan(bot, text, g_AiTeam[bot], ack))
 		delay = floatmax(g_AiExtra[bot] + speak_pause(bot) - spent, 0.1)
+	else if (ack)
+		delay = floatmax(g_AiExtra[bot] + typing_time(text, 0.3, 0.8) - spent, 0.1)
 	else
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - spent, 0.3)
 	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw)
@@ -19813,13 +19837,14 @@ ai_finish(bot, const said[])
 // gm_botvoice will say this line on the mic (the choice made now and kept for it; an older gm_botvoice
 // without botvoice_plan: no, it's timed as typed)
 // (ack: an answer to an order - gm_botvoice lets it go ahead of other waiting lines)
-bool:voice_plan(bot, const text[], bool:team, bool:ack = false)
+// (later: a later taker's answer to the same order - a pack phrase or typed, never a live line)
+bool:voice_plan(bot, const text[], bool:team, bool:ack = false, bool:later = false)
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return false
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
-	return botvoice_plan(bot, t, team ? 1 : 0, ack ? 1 : 0) != 0
+	return botvoice_plan(bot, t, team ? 1 : 0, ack ? (later ? 2 : 1) : 0) != 0
 }
 
 // How many model asks are out right now (the bot-to-bot extras wait when it's busy)
@@ -23756,6 +23781,13 @@ public cmd_selftest()
 		ok = order_stays(I_JUMP) && !order_stays(I_GOTO) && !order_stays(I_FOLLOW) && !order_stays(I_CRAZY)
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the newest order ends the one before (a jump doesn't)", ok ? "PASS" : "FAIL")
+		// (the answers to one line: the first is the first, the rest later ones; another person's line starts anew)
+		new ah = g_AnsHuman, an = g_AnsN, Float:aa = g_AnsAt
+		g_AnsAt = -10.0
+		ok = !ack_later(31) && ack_later(31) && ack_later(31) && !ack_later(30) && ack_later(30)
+		g_AnsHuman = ah, g_AnsN = an, g_AnsAt = aa
+		ok ? pass++ : fail++
+		server_print("[selftest] %s an order's first answer, then the later takers'", ok ? "PASS" : "FAIL")
 	}
 	// gm_botchat_obey 3 and the Chatty level: everyone does it if it can, and a "no" is said
 	new lv = get_pcvar_num(g_pLevel), ob = get_pcvar_num(g_pObey)
