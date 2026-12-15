@@ -153,6 +153,17 @@ def main():
                     or (" types '" in r[2] and any(('[botvoice] %s (' % t) in r[2] for t in targets)))
                 av = next((r for r in ev if r[1] == 'amx' and " says '" in r[2] and by(r, 'v') and win(r, a0)), None)
                 at = next((r for r in ev if r[1] == 'amx' and (': CHAT ' in r[2] or " types '" in r[2]) and by(r, 't') and win(r, a0)), None)
+                # (an order to everyone: another bot that took it may be the one answering - the trace names the
+                # first; and the chat log shows the first word of a name. Any bot's line to the person counts then,
+                # said when gm_botvoice says those words)
+                name = x.get('asker', 'Jamie')
+                if not av and not at:
+                    to_me = next((r for r in ev if r[1] == 'amx' and (' CHAT ' in r[2]) and ('>%s: ' % name) in r[2] and win(r, a0)), None)
+                    if to_me:
+                        words = to_me[2].split(': ', 2)[-1].strip()
+                        av = next((r for r in ev if r[1] == 'amx' and " says '" in r[2] and ("'%s'" % words) in r[2] and to_me[0] - 3000 <= r[0] <= to_me[0] + 6000), None)
+                        if not av:
+                            at = to_me
                 if av:
                     x['ack_voice'] = av[0]
                 if at and not av:
