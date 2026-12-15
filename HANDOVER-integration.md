@@ -216,8 +216,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Bofix3 2.14 s (0), Bofix4 1.76 s (0); **final (gm_botchat 940D6873D29E) Bofix5 2.10 s (0), Bofix6 1.50 s (0)**; said first answers
   1.3-1.7 s, typed ones 2.1-2.8 s (the typing time of the line: "np, take ur time" ~2.5 s, by design). Live lines a run 13-17 (was
   13-27), ls-tts requests 13-17 (was 17-28). **Refusals (gm_botchat_obey 0, orders to everyone): Rno3 11 owed -> 9 said, 2 typed,
-  0 none, first answer 1.36 s**; per bot per order at most 1 except one "na im good" / "im good here" pair (two lines from the
-  model-order path, same meaning); up to 10 different bots answer one "everyone" order, staggered 0.6-9 s; **0 voice overlaps**
+  0 none, first answer 1.36 s**; per bot per order at most 1 except one "na im good" / "im good here" pair from one bot (cause
+  not traced yet); up to 10 different bots answer one "everyone" order, staggered 0.6-9 s; **0 voice overlaps**
   (one speaker at a time). Left as designed: a crazy order's line comes when the act starts (o_dance_jump 8.4 s once), a long typed
   answer takes its typing time (o_m4 "we save together, next round" 5.9 s).
 - **Package rebuilt** from **e4979c40a** (inst13.cmd now copies ls-tts/ls-tts-vk from F:\ls-dev\c13\va too): **exe 8232D1AB9840**;
