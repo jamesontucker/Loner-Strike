@@ -819,7 +819,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## Queued for c12 (post-c11 items, nothing merged)
 - **Map editor: Timings and Try it with bots (editor-insights agent, 2026-12-14; user-approved 2026-12-14): editor-insights-120
-  tip e2b334bfb** (4 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
+  tip 41b4b9e3a** (5 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
   **Timings** (Map > Timings): seconds from each team's spawns to each bomb site, hostage spot, rescue/VIP/escape zone and
   mid, knife 250 / AK-47 221 / M4A1 230 (ReGameDLL weapons.h; the brief's 221 for M4 was AK's), slowest spawn, T-minus-CT
   difference, where CTs can first meet the Ts; ZE/deathrun/Base Builder/climb time their own route; says plainly when it
@@ -830,6 +830,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   marked out of date after any edit. MCP: routes /api/tools/editor/insights/{timings, bots, bots/start (Ask), bots/cancel},
   typed tools editor_timings, editor_bot_test (Ask), editor_bot_test_status, editor_bot_test_cancel; AREAS entry; the
   security review's 2 findings (flood memory bound, quoted mode in the question) fixed with tests in c42dd9d00.
+  **c13 UX pass (41b4b9e3a, from the coordinator's screenshot review):** Timings labels each number (column subheads
+  "knife / AK-47", "knife / M4A1"; a knife or rifle tag on every value), the "CTs can meet them" line and notes get a
+  full-width row of their own, and both panels take the whole right column while open (DockPanel `tall`: the other half
+  folds to its tabs until clicked; dockState `lastArea`/`touch`, not saved; Dock.tsx DockArea and Stack, small hunks).
+  Playwright 4/4 again (hot spots in view at 1440 without scrolling; a click on Inspect gives the column back),
+  test-dock 6/6, tsc and us-english clean; fresh shots looked at in ~/loner-strike-bench/insights-shots/.
   **Merge notes:** new files: editor/walk.rs, tools/editor/{insights,bottest}.rs, ui/.../editor/{BotTestPanel,
   TimingsPanel,InsightsOverlay}.tsx, insightsApi.ts, insights.css, locales/en/insights.json (English only),
   tests/editor-insights.spec.ts. Small hunks in shared files: editor/mod.rs (+1), tools/editor.rs (+2 mod, +2 merge),
