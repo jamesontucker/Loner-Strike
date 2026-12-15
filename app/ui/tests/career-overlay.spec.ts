@@ -26,7 +26,13 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
     handle: (path: string, post: boolean, body: unknown) => {
       // (crest pictures are written as a career opens: crestFiles.ts, career-clan.spec.ts tests them)
       if (post && !path.endsWith("/crest")) posts.push([path, body]);
-      if (path === "/api/career") return fixture("list");
+      if (path === "/api/career") {
+        // (as the app: the career with a night on now says so, career/mod.rs summary)
+        const l = fixture("list") as { careers: { tonight?: boolean }[] };
+        const on = (view.career.nights as { state: string; how?: string }[]).some((n) => n.state === "playing" || (n.state === "simulating" && n.how === "coop"));
+        l.careers.forEach((c) => (c.tonight = on));
+        return l;
+      }
       if (path.startsWith("/api/career/")) return path.endsWith("/call") ? { ok: true } : view;
       if (path === "/api/app/overlay/settings") return post ? Object.assign(settings, body) : settings;
       if (path === "/api/app/phone") return post ? (phone = { enabled: (body as { enabled: boolean }).enabled }) : phone;
@@ -231,6 +237,22 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   await note.getByRole("button", { name: "Start the game borderless" }).click();
   await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay/settings" && (b as { told_fullscreen?: boolean }).told_fullscreen)?.[1]).toEqual({ borderless: true, told_fullscreen: true });
   await expect(note).toHaveCount(0);
+});
+
+test("the overlay window reads no career when none has a night on (R-064)", async ({ page }) => {
+  const f = fakes("fresh");
+  const reads: string[] = [];
+  page.on("request", (r) => {
+    const p = new URL(r.url()).pathname;
+    if (r.method() === "GET" && p.startsWith("/api/career/")) reads.push(p);
+  });
+  await page.setViewportSize({ width: 440, height: 720 });
+  await open(page, { section: "career", live: true, maps: MAPS, players: [ME, ...BOTS], state: { lsc: 1 }, handle: f.handle, query: "overlay=1" });
+  const panel = page.locator(".ovwin .ovp");
+  await expect(panel.getByRole("tab", { name: "Game" })).toBeVisible();
+  await page.waitForTimeout(3500);
+  await expect(panel.getByRole("tab", { name: "Career" })).toHaveCount(0);
+  expect(reads).toEqual([]);
 });
 
 test("the overlay window over a Career night: the Career tab first, the league's locks, a timeout", async ({ page }) => {

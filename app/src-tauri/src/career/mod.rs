@@ -290,6 +290,9 @@ fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
     let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
+        // (a night being played now, in your game or a co-op night on the hidden server: the
+        // overlay window reads only that career, R-064)
+        "tonight": c.nights.iter().any(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")),
         "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
@@ -3734,6 +3737,10 @@ mod tests {
         assert!(k["clans"].as_u64().unwrap() > 1);
         assert!(k["place"].as_u64().is_some());
         assert_eq!(k["next"].as_array().unwrap().len(), 2);
+        assert_eq!(v["tonight"], false);
+        let mut on = c.clone();
+        on.nights[0].state = "playing".into();
+        assert_eq!(summary(&on)["tonight"], true, "R-064: the overlay finds tonight's career by it");
         // (R-012: a rest night is never in Up next)
         let mut later = c.clone();
         assert!(later.nights.iter().any(|n| n.kind == rest::KIND));
