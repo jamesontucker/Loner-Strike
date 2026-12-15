@@ -764,16 +764,30 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         if failed {
             if let Some(f) = sm.fixtures.get_mut(i) {
                 f.tries += 1;
-                f.note = why;
+                f.note = why.clone();
                 if f.tries == 3 {
                     // (three failures going on from a stop: the whole match again, once)
                     f.so_far.clear();
-                } else if f.tries >= 4 {
-                    // (never guessed: the week waits for it, and the page says why)
-                    sm.queue.retain(|&q| q != i);
                 }
             }
+            if sm.fixtures.get(i).is_some_and(|f| f.tries >= season::MAX_TRIES) {
+                // (the hidden server can't play it: the league report settles it, so the season
+                // never waits for good on a match nobody will play; the fixture keeps its tries)
+                season::settle_quick(c, i);
+                save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "fixture": i, "match": mid, "settled": "quick", "why": why}));
+                season::advance(c);
+            }
         }
+        return true;
+    }
+    // (a save from before that: a fixture dropped after its failed tries is settled the same way)
+    let stuck = season::orphans(c, true);
+    if !stuck.is_empty() {
+        for i in &stuck {
+            season::settle_quick(c, *i);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "settled": "quick", "fixtures": stuck}));
+        season::advance(c);
         return true;
     }
     if s.queue.is_empty() || active || c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") || crate::sys::game_running() {
@@ -3489,14 +3503,12 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
         let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
         s.level = req.level.clone();
         // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
+        // (and any fixture of a week already played that nothing would play: R-004)
         if req.level == "quick" || req.level == "light" {
-            let waiting: Vec<usize> = s.queue.drain(..).collect();
+            let mut waiting: Vec<usize> = s.queue.clone();
+            waiting.extend(season::orphans(&c, false));
             for i in waiting {
-                let f = c.league.as_ref().unwrap().fixtures[i].clone();
-                let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), c.league.as_ref().map_or(30, season::rounds), true, season::seed(&c, i));
-                let s = c.league.as_mut().unwrap();
-                s.fixtures[i].score = Some(o.score);
-                s.fixtures[i].how = "quick".into();
+                season::settle_quick(&mut c, i);
             }
             season::advance(&mut c);
         }

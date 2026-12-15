@@ -264,6 +264,44 @@ pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
     advance(c);
 }
 
+/// Tries on the hidden server before a fixture between two other clans is settled by the quick
+/// model instead (tick_season): the season never waits on a match that can't be played (R-004)
+pub const MAX_TRIES: u32 = 4;
+
+/// A fixture between two other clans settled by the quick model (the league report): its score,
+/// out of the queue. The caller calls advance.
+pub fn settle_quick(c: &mut Career, i: usize) {
+    let Some(f) = c.league.as_ref().and_then(|s| s.fixtures.get(i)).cloned() else { return };
+    let o = quick::play(&five(c, &f.a), &five(c, &f.b), c.league.as_ref().map_or(30, rounds), true, seed(c, i));
+    let s = c.league.as_mut().expect("the season");
+    let fx = &mut s.fixtures[i];
+    fx.score = Some(o.score);
+    fx.how = "quick".into();
+    fx.so_far.clear();
+    fx.from = 0;
+    s.queue.retain(|&q| q != i);
+    if s.running.as_ref().is_some_and(|r| r.0 == i) {
+        s.running = None;
+    }
+}
+
+/// Fixtures between two other clans with no score that nothing will play: out of the queue and
+/// not running, in a week the season already reached (a week with a score in it). Before R-004,
+/// four failed tries on the hidden server dropped a fixture like that and the season could never
+/// end. `failed_only`: just the ones dropped that way (tries).
+pub fn orphans(c: &Career, failed_only: bool) -> Vec<usize> {
+    let Some(s) = c.league.as_ref() else { return vec![] };
+    let me = &c.clan.id;
+    let Some(reached) = s.fixtures.iter().filter(|f| f.score.is_some()).map(|f| f.week).max() else { return vec![] };
+    s.fixtures
+        .iter()
+        .enumerate()
+        .filter(|(i, f)| f.score.is_none() && &f.a != me && &f.b != me && f.week <= reached && !s.queue.contains(i) && s.running.as_ref().is_none_or(|r| r.0 != *i))
+        .filter(|(_, f)| !failed_only || f.tries >= MAX_TRIES)
+        .map(|(i, _)| i)
+        .collect()
+}
+
 /// A week (or stage) all played: the news, then what comes next (the positional week by the
 /// table, the semifinals, the final, the end)
 pub fn advance(c: &mut Career) {
@@ -638,6 +676,43 @@ mod tests {
         assert_eq!(fixture_match_id(&c, 3, 1), "c_bal_f3_1");
         assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":1,"score":[16,11],"rounds":27}"#, "c_bal_f3_1").is_some_and(|o| o.score == [16, 11]));
         assert!(parse_fixture_score(r#"{"id":"c_bal_f3_1","complete":0,"score":[6,1]}"#, "c_bal_f3_1").is_none());
+    }
+
+    /// R-004: a league match of the last week the hidden server failed four times used to leave
+    /// the queue unscored, and the season could never end. It's settled by the league report.
+    #[test]
+    fn a_league_match_the_bots_server_cant_play_is_settled() {
+        let mut c = new_career("c-stuck", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "full".into();
+        let rr = rr(c.league.as_ref().unwrap());
+        let mut dropped = None;
+        for _ in 0..rr {
+            play_mine(&mut c, 16, 10);
+            while let Some(i) = c.league.as_ref().unwrap().queue.first().copied() {
+                let s = c.league.as_mut().unwrap();
+                if dropped.is_none() && s.fixtures[i].week == rr {
+                    // (as a save from before the fix: four failures dropped it from the queue)
+                    s.fixtures[i].tries = MAX_TRIES;
+                    s.queue.retain(|&q| q != i);
+                    dropped = Some(i);
+                    continue;
+                }
+                real_done(&mut c, i, &Outcome { score: [16, 12], ..Default::default() });
+            }
+        }
+        let i = dropped.expect("a real match in the last league week");
+        let last_week = |c: &Career| c.league.as_ref().unwrap().fixtures.iter().map(|f| f.week).max().unwrap();
+        assert_eq!(last_week(&c), rr, "stuck: the positional week never comes");
+        assert_eq!(orphans(&c, true), vec![i]);
+        assert_eq!(orphans(&c, false), vec![i]);
+        settle_quick(&mut c, i);
+        advance(&mut c);
+        let f = &c.league.as_ref().unwrap().fixtures[i];
+        assert!(f.score.is_some() && f.how == "quick" && f.tries == MAX_TRIES, "{f:?}");
+        assert_eq!(last_week(&c), rr + 1, "the season goes on");
+        assert!(orphans(&c, false).is_empty());
+        // a fixture still waiting in the queue, or one of yours, is never an orphan
+        assert!(orphans(&new_career("c-fresh", "cstrike", 1), false).is_empty());
     }
 
     #[test]
