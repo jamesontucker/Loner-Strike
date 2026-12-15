@@ -432,7 +432,8 @@ new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
 new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
 new g_PendSerial[MAX_PENDING]                // the person's line it answers (g_LineSerial when it was queued)
-new bool:g_SameLine, g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33]   // the person's lines and the answers to the newest (ack_turn)
+new bool:g_SameLine, g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33], Float:g_AnsTime[33]   // the person's lines and the answers to the newest (ack_turn)
+new g_PendTurn[MAX_PENDING], g_NextTurn = -1  // an answer to an order: 0 the first to its line, 1 a later one (-1: not one, or the model's)
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
 new g_PendVoice[MAX_PENDING]        // gm_botvoice settled it when it was queued: 1 said (its words filled in then, no typos), 2 typed
 new bool:g_PendAlive[MAX_PENDING]   // alive when it started typing (dying cuts it off)
@@ -4569,6 +4570,8 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 	g_PendVoice[slot] = voice
 	g_PendWaited[slot] = 0
 	g_PendSerial[slot] = g_LineSerial
+	g_PendTurn[slot] = g_NextTurn
+	g_NextTurn = -1
 	if (delay < 0.0)
 		delay = typing_time(text)
 	new Float:now = get_gametime()
@@ -4709,8 +4712,16 @@ public task_say(task)
 		other = 0
 	// (an answer to an older order, still on its way, from a bot that has answered the person's newer one: the
 	// newer answer stands - "im good here" to "everybody come", 9 s on, after its "na im good" to "stack b")
-	if (ack_section(g_PendSec[slot]) && g_PendSerial[slot] != g_LineSerial && g_AnsSerial == g_LineSerial && g_AnsBy[id])
+	// (and a later bot's answer to an older order once the person has given a newer one: it would read as an
+	// answer to that; the older order had its first answer)
+	if (ack_section(g_PendSec[slot]) && g_PendSerial[slot] != g_LineSerial && ((g_AnsSerial == g_LineSerial && g_AnsBy[id]) || g_PendTurn[slot] > 0))
+	{
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] stale bot=%d line=%d now=%d %s", id, g_PendSerial[slot], g_LineSerial, g_PendSec[slot])
 		return
+	}
+	if (ack_section(g_PendSec[slot]) && get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] say bot=%d line=%d now=%d %s", id, g_PendSerial[slot], g_LineSerial, g_PendSec[slot])
 
 	new text[LANG_LINE], tag[24]
 	copy(text, charsmax(text), g_PendText[slot])
@@ -7779,6 +7790,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
 	// what was planned; one it will type keeps its typing time)
 	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section, later) : 0
+	g_NextTurn = ack ? turn : -1
 	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice)
 	return true
 }
@@ -7797,13 +7809,23 @@ ack_turn(bot, human, const section[] = "")
 		g_AnsN = 0
 		arrayset(g_AnsBy, false, sizeof g_AnsBy)
 	}
-	if (1 <= bot <= MaxClients)
+	new turn
+	// (news is news a moment on: the second part of the same line in the same breath - "no" to the come, "after
+	// the fight" to the hold - is a second answer)
+	if ((1 <= bot <= MaxClients) && g_AnsBy[bot])
+		turn = ack_news(section) && get_gametime() - g_AnsTime[bot] > 1.0 ? 1 : 2
+	else
 	{
-		if (g_AnsBy[bot])
-			return ack_news(section) ? 1 : 2
-		g_AnsBy[bot] = true
+		if (1 <= bot <= MaxClients)
+		{
+			g_AnsBy[bot] = true
+			g_AnsTime[bot] = get_gametime()
+		}
+		turn = g_AnsN++ > 0 ? 1 : 0
 	}
-	return g_AnsN++ > 0 ? 1 : 0
+	if (g_pAskTest && get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] ans bot=%d line=%d turn=%d %s", bot, g_LineSerial, turn, section)
+	return turn
 }
 
 // How long after the first answer the n-th one comes: the first few a moment apart each, the rest close behind
@@ -7828,7 +7850,7 @@ bool:ack_news(const section[])
 bool:ack_section(const section[])
 {
 	return equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
-		|| equal(section, "r_buy", 5) || equal(section, "drop_", 5) || equal(section, "r_util_", 7)
+		|| equal(section, "r_buy", 5) || (equal(section, "drop_", 5) && !equal(section, "drop_ask")) || equal(section, "r_util_", 7)
 		|| equal(section, "r_whohas_", 9) || equal(section, "r_nade_", 7) || equal(section, "r_money_", 8)
 		|| equal(section, "r_favor_", 8)
 }
@@ -23860,8 +23882,11 @@ public cmd_selftest()
 		new ah = g_AnsHuman, an = g_AnsN, as = g_AnsSerial, ls = g_LineSerial, bool:ab[33]
 		ab = g_AnsBy
 		g_LineSerial = 1000
-		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31, "r_req_later") == 2 && ack_turn(2, 31, "r_req_cant") == 1
-			&& ack_turn(4, 31) == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
+		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31, "r_req_later") == 2 && ack_turn(2, 31, "r_req_cant") == 2
+			&& ack_turn(4, 31) == 1
+		// (news a moment on is a later answer)
+		g_AnsTime[2] -= 2.0
+		ok = ok && ack_turn(2, 31, "r_req_cant") == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
 		g_LineSerial++
 		ok = ok && ack_turn(3, 30) == 0
 		g_AnsHuman = ah, g_AnsN = an, g_AnsSerial = as, g_LineSerial = ls
