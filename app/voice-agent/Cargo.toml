@@ -17,6 +17,11 @@ regex = "1"
 
 # Play voice (ls-voice --mic): the host's microphone, in the Windows and Mac apps only (a Linux
 # server has none, and its build has no sound libraries)
+[features]
+# Whisper on the graphics card (the ls-voice-vk build, scripts/build-voice-vk.ps1): LunarG's Vulkan SDK
+# to build; the card's driver gives the loader where it runs
+vulkan = ["whisper-rs/vulkan"]
+
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 cpal = "0.15"
 
