@@ -672,7 +672,7 @@ pub fn apply_new(c: &mut Career, file: &LeagueFile, takeover: Option<&str>, map_
         None => f.start,
     };
     // a fresh calendar: the preseason scrim on the pool's first map, then the season
-    c.nights.clear();
+    super::calendar::fresh(c);
     c.league = None;
     if takeover.is_some() {
         // (not the pre-made clan's channel: yours is the clan you took over)

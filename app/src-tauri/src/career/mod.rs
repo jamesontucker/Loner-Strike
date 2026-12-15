@@ -40,6 +40,7 @@ pub mod clan;
 pub mod coach;
 pub mod accuse;
 pub mod budget;
+pub mod calendar; // night uids unique across seasons, the scrapbook kept from past ones
 pub mod cups;
 pub mod more;
 pub mod pickup;

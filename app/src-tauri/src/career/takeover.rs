@@ -88,7 +88,7 @@ pub fn take_over(c: &mut Career, clan: &str, map_for: &dyn Fn(&str) -> String) -
     let rival = others.iter().max_by(|a, b| strength(c, a).total_cmp(&strength(c, b))).cloned().unwrap_or_default();
     // (a short season: five of them, the rival and Basement Heroes among them, length.rs)
     let others = super::ladder::fit(others, super::length::division_size(c) - 1, &[rival.as_str(), old.id.as_str()]);
-    c.nights.clear();
+    super::calendar::fresh(c);
     let scrim = &world::NIGHTS[0];
     c.nights.push(Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(scrim.map), maxrounds: scrim.maxrounds, playall: scrim.playall, knife: scrim.knife, overtime: scrim.overtime, state: "next".into(), ..Default::default() });
     c.league = None;

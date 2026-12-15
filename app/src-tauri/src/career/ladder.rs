@@ -237,6 +237,10 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     let me = table.iter().find(|r| r.clan == c.clan.id).cloned().unwrap_or_default();
     let won = prize(&div, &s.ended);
     // the history
+    // (the calendar's number written down before the history grows: an older save counts it from
+    // there; the season's scrapbook kept under this season and year, calendar.rs)
+    super::calendar::pin(c);
+    super::calendar::archive(c);
     let moments = super::consequences::moments(c);
     let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "clans": table.len(), "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan, "moments": moments});
     c.extra.remove("worlds");
@@ -284,7 +288,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     // a fresh calendar: the preseason scrim, then the season's weeks (the season's matches kept
     // for the stats export first)
     super::statsexport::keep_season(c);
-    c.nights.clear();
+    super::calendar::fresh(c);
     let scrim = &world::NIGHTS[0];
     let scrim_map = super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string());
     c.nights.push(super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(&scrim_map), maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
