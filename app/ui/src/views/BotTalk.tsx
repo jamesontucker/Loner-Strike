@@ -62,6 +62,7 @@ export function aiTalk(d: ScInfo): TalkStatus | null {
   if (waitsForDownload(d, "play")) return { text: tt("aiDownloading", { pct: d.download!.percent }), tone: "" };
   if (!d.enabled) return { text: tt("aiOff"), tone: "" };
   if (d.status.state === "failed") return { text: tt("aiProblem"), tone: "err" };
+  if (d.status.state === "missing") return { text: tt("aiNoModel"), tone: "err" };
   return { text: d.choice ? tt("aiModel", { model: tierName(d.choice.current) }) : tt("aiOn"), tone: "ok" };
 }
 

@@ -208,6 +208,7 @@ pub(crate) fn start_download(m: &'static Model, turn_on: Option<String>, choose:
                 }
                 if turn_on.iter().any(|t| t == "play") {
                     s.smart_chat = true;
+                    s.smart_chat_replaced = false;
                 }
             });
             let servers: Vec<String> = targets.into_iter().filter(|t| t != "play").collect();
@@ -726,15 +727,17 @@ pub fn watch(st: Shared) {
 
 /// Models no longer in the catalog (the outside test models, removed in 1.1.1; run 8, 11 and 12b, retired with v5) can't
 /// be picked or run: their files are deleted, a pick of a retired one becomes its tier (so Full stays Full, on v5), and
-/// a pick of anything else unknown becomes Light.
+/// a pick of anything else unknown becomes Light. AI Conversation that was on with one of them (an upgrade from 1.1) is
+/// turned off with a note on the Bots page: turning it on again asks to download the new model, never by itself.
 fn drop_unlisted_models() {
+    let mut dropped = false;
     if let Ok(rd) = std::fs::read_dir(runtime::dir().join("models")) {
         for e in rd.flatten() {
             let p = e.path();
             let listed = p.file_stem().and_then(|s| s.to_str()).is_some_and(|id| catalog::model(id).is_some());
             // (a download in progress has another extension: only finished .gguf files)
             if !listed && p.extension().is_some_and(|x| x == "gguf") {
-                let _ = std::fs::remove_file(&p);
+                dropped |= std::fs::remove_file(&p).is_ok();
             }
         }
     }
@@ -743,6 +746,24 @@ fn drop_unlisted_models() {
         let t = catalog::retired_tier(id).unwrap_or(catalog::Tier::Light);
         edit_settings(|s| s.smart_chat_model = Some(t.key().to_string()));
     }
+    if dropped {
+        // (1.1's llama.cpp build too: a new one comes with the new model)
+        if !downloading() {
+            runtime::tidy_old();
+        }
+        edit_settings(|s| {
+            if replaced_while_on(s.smart_chat, runtime::has_model(play_model_in(s)), downloading()) {
+                s.smart_chat = false;
+                s.smart_chat_replaced = true;
+            }
+        });
+    }
+}
+
+/// AI Conversation was on and its model is gone (deleted as replaced), with nothing downloading it:
+/// it's turned off and the page says why.
+fn replaced_while_on(on: bool, model_here: bool, downloading: bool) -> bool {
+    on && !model_here && !downloading
 }
 
 /// When the app quits: stop llama-server, and tell the game there's nothing to ask.
@@ -779,6 +800,9 @@ pub(crate) fn status_for(m: &'static Model, wanted: bool) -> Value {
             ("starting", None)
         } else if wanted && runtime::has_model(m) {
             ("waiting", None)
+        } else if wanted && m.local_file().is_none() {
+            // (on, but its model isn't downloaded: bots use their written lines)
+            ("missing", None)
         } else {
             ("off", None)
         };
@@ -914,6 +938,8 @@ pub(crate) fn page_json() -> Value {
     let m = play_model_in(&s);
     json!({
         "enabled": s.smart_chat,
+        // (turned off because 2.0 replaced its model: the page says so)
+        "replaced": s.smart_chat_replaced && !s.smart_chat,
         "servers": local_servers_on(),
         "model": m.id,
         "choice": tiers_json(m, machine(), false),
@@ -955,6 +981,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::
     edit_settings(|s| {
         if let Some(v) = req.enabled {
             s.smart_chat = v;
+            s.smart_chat_replaced = false;
         }
         if let Some(t) = &pick {
             s.smart_chat_model = Some(t.clone());
@@ -1346,6 +1373,25 @@ mod tests {
             app: OnceLock::new(),
             phone: Mutex::new(crate::app_api::Phone::default()),
         })
+    }
+
+    /// R-051: an upgrade that deleted the model AI Conversation was on with turns it off (with the
+    /// page's note) rather than leaving a switch on that does nothing; a download already going for
+    /// it, or a model still here, leaves it as it is
+    #[test]
+    fn a_replaced_model_turns_ai_conversation_off() {
+        assert!(super::replaced_while_on(true, false, false));
+        assert!(!super::replaced_while_on(false, false, false), "off stays off, without a note");
+        assert!(!super::replaced_while_on(true, true, false));
+        assert!(!super::replaced_while_on(true, false, true));
+    }
+
+    /// R-051: on without its model is its own state ("missing"), not "off" next to a switch that's on
+    #[test]
+    fn on_without_the_model_says_so() {
+        let m = super::MODELS.iter().find(|m| m.offered() && m.local_file().is_none() && !super::runtime::has_model(m)).expect("a model not downloaded in tests");
+        assert_eq!(super::status_for(m, true)["state"], "missing");
+        assert_eq!(super::status_for(m, false)["state"], "off");
     }
 
     async fn post(listener: Listener, host: &str, ctype: Option<&str>, body: &str) -> StatusCode {

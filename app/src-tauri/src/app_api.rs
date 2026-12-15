@@ -61,6 +61,10 @@ pub struct Settings {
     /// the AI Conversation model to use (catalog id)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_chat_model: Option<String>,
+    /// AI Conversation was on with a model this version replaced (1.1's): turned off, and the Bots
+    /// page says why until it's turned on or off again
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub smart_chat_replaced: bool,
     /// asked once about downloading the order model (orders.rs)
     #[serde(default)]
     pub orders_asked: bool,
