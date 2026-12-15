@@ -1146,6 +1146,42 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **Death Race brain for c13 (track A, tenth agent, 2026-12-15): branch ls-deathrace-c13, final tip 82312fc0** (for c13) (local only,
+  worktree ~/regamedll-drace-c13). ls-120cut12 53c71439 + a210-a219 (10 commits). Every change is gated by LsDraceOn / Death Race CT;
+  drtest3 512-32768 and drtest2 67108864 turn each off. Details: ~/loner-strike-sim/HANDOVER-deathrace.md, "Track A, tenth agent".
+  What changed:
+  - simple, 16 bots: two lanes sharing the first gap's mouth now queue together, and the lane hold-breaker fires only on a real knot.
+  - toronto big room wall: the time-outs came from a runner at the wall's mouth holding an HE it can't throw there, beside the pit. It
+    is no longer passed over for the sacrifice.
+  - toronto start walkway falls: drops beside death crates are taken in line (one-sided tolerance), and lips over death crates are held
+    at a run, after a refused hop, and against an HE blast.
+  - seaside: mines sunk in the sand no longer read as holes; area 860's unseen floor counts once a runner has stood on it; runners off
+    a jump's line repath.
+  - Slip curve is steeper (skill cubed, aggro 1:2.6).
+  Bench screens (25 min mixed roster, 9-min rounds, AMXX 0):
+  | map | bots | finished | real stuck / round | lane waits / round | crate deaths / round | other deaths / round |
+  |---|---|---|---|---|---|---|
+  | toronto | 10 | 7/7 | 0.3 | 5.3 | 0.1 | 0.3 |
+  | seaside | 10 | 12/12 | 0.6 | 0 | 0 | 0.8 |
+  | simple | 10 | 11/11 | 0.2 | 0.1 | 0 | 0 |
+  | toronto | 16 | 7/7 | 1.1 | 7.6 | 0 | 0.3 |
+  | seaside | 16 | 13/13 | 0.8 | 0 | 0.1 | 1.2 |
+  | simple | 16 | 9/9 | 0.0 (+0.3 never-ended) | 3.0 | 0.2 | 0 |
+  For comparison: c12's final at 10 bots had toronto crate deaths 0.8 against other deaths 0.2, and seaside stuck 1.3. The c13 base
+  at 16 bots on simple: 5/5, lane waits 4.8, real stuck 1.0. The PC gate's "0 rounds in 4 min" didn't reproduce on the bench.
+  Regression against the c12 brain (cs-a209.so):
+  - deathrun_death 81% vs 73%; crash_egypt 35% vs 36%.
+  - dust2 fixed roster 4x10: 29 rounds, 167 kills, CT/T 8/16, against track B's cs-dr baseline 33 / 193 / 5/21. Kills per round are
+    the same, and the arm carries cut12's classic fixes.
+  Builds:
+  - Linux: bench ~/drace-a/cs-a219.so, SHA256 **5d1de11cf19b**b7e27abb42ad6f6aad46a26ed286832eae8267403dd7643849a9, 0 undefined.
+  - Windows: F:\ls-dev\brain-drace-c13f.dll (+pdb), SHA256 **103165a1b506**054b0789a515dc409abdee327f3e644a712340649681b9a63a06
+    (F:\ls-dev\c13dr\rgc13.cmd f, clone F:\ls-dev\c13dr\rg, RGDONE 0).
+  Left:
+  - toronto at 16 bots: the column corner / crate-hole knot (7 real stucks in one round of seven).
+  - simple's pool exit (runner pushing into the wall at 425 -3280, 0.1-0.4 a round, also on c12).
+  - seaside's 416 ledge, about one a run.
+  - No crate deaths on simple or seaside at 10 bots.
 - **c13 Windows clean-install fixes (winfix agent, 2026-12-15): winfix-120 tip c633342f3** (for c13) (3 commits on cut13-120
   20fe8d605; worktree ~/loner-strike-winfix; PC S:\ls-agents\winfix). Bugs from ~/loner-strike-bench/windows-c13/README.md:
   **B-W2** new `ui/src/numInput.tsx` (NumInput: keeps what's typed, sends in-range numbers live, fits/reverts on Enter or blur)
