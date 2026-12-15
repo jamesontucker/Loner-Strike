@@ -135,6 +135,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   alignment"; not checked against c12). So **no failure from winfix**. A first broad sweep of every Studio/creature spec (06:18-07:23)
   was stopped: fixture-less specs time out at 90 s each (studio-cap-edit's 400-node test alone 15 min). **base13 has two junctions**
   (app\ui\node_modules -> the shared folder, app\ui\dist -> F:\ls-dev\wt-120\app\ui\dist): unlink them before removing it; never npm ci there.
+- **Playwright fake suites after winfix** (pw.c13fake + winbench-c13.spec.ts): 896 passed / 84 skipped / 14 failed = deck x12 (fake app, run
+  apart: **12/12**) + career-ux:87 x2 - its "no game installed ... a slow start" started a career with no game, which winfix's B-W3 now
+  stops on purpose (Career says it needs the game, no Start). **0d73313ae** rewrites that test to check the new page ("Career needs the
+  game", no "Start your first career"): **2/2**. So **898 passed, deck 12/12, walkthroughs 75/75, website 24/24**; winbench-c13 6/6 in it.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
