@@ -692,7 +692,7 @@ pub fn ini(c: &Career, n: &Night, id: &str, t: &Tonight, sprites: &art::Sprites)
         out.push(format!("contract={}|{}|{}|{}|{}|{}", k.kind, k.target, cl(&k.who_name), cl(&k.text), cl(&k.done), cl(&k.reward_text)));
     }
     for m in &t.milestones {
-        out.push(format!("milestone={}|{}|{}|{}|{}|{}", cl(&m.who_name), m.kind, m.before, m.mark, cl(&m.title), cl(&m.sub)));
+        out.push(format!("milestone={}|{}|{}|{}|{}|{}", cl(&m.who_name), cl(&m.kind), m.before, m.mark, cl(&m.title), cl(&m.sub)));
     }
     // what the bots type: the losers leave first, then the winners; dead chat for everyone
     let salt = lines::salt(ft("salty"));
@@ -729,7 +729,8 @@ pub fn ini(c: &Career, n: &Night, id: &str, t: &Tonight, sprites: &art::Sprites)
             }
         }
     }
-    out.join("\r\n") + "\r\n"
+    // (every line one line, whatever a career file held: F7-03)
+    out.iter().map(|l| crate::datafile::field(l, "")).collect::<Vec<_>>().join("\r\n") + "\r\n"
 }
 
 /// Works out tonight (pure: the same career and night give the same answer, but the token)

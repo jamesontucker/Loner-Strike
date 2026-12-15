@@ -400,14 +400,19 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     if text.len() > 32 << 20 {
         return Err(bad());
     }
-    let v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
+    let mut v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
     if v["format"] != "lscareer" {
         return Err(bad());
     }
     if v["version"].as_u64().unwrap_or(0) > VERSION as u64 {
         return Err(crate::i18n::Msg::new("career.newerFile", "That career was saved by a newer Loner-Strike. Update the app to open it.").en());
     }
+    // (only what the app itself would have written: F7-01. A stop's evidence is the engine's and
+    // the system's own words, line breaks and all: kept as plain text, never refused)
+    clean_machine_text(&mut v["career"]);
+    check_untrusted(&v["career"])?;
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
+    check_nights(&c)?;
     c.id = id.into();
     sanitize_clans(&mut c);
     // (skin ids are this computer's Skin Studio skins: never taken from a file)
@@ -432,6 +437,94 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
         s.running = None;
     }
     Ok((c, v["journal"].as_array().cloned().unwrap_or_default()))
+}
+
+/// The night kinds the app makes: the season's matches, scrims, tryouts, Map knowledge's dry
+/// runs, the World Finals, cups and the rest night ("pub", "pickup" and "practice" are read
+/// as kinds in feel.rs and rest.rs). A night in a career file is one of them, or none (F7-01).
+pub const NIGHT_KINDS: &[&str] = &["match", "scrim", "tryout", "dryrun", "lan", super::cups::KIND, "pub", "pickup", "practice", super::rest::KIND];
+
+/// Where a career keeps text with line breaks (the site's customizer: site.rs clean keeps them)
+const MULTILINE: &[&str] = &["site", "custom"];
+
+/// The first text in a career file (keys too) with a control character in it, as its place
+/// ("nights.3.kind"): None when there's none. Line breaks are only kept under MULTILINE.
+fn control_char_at(v: &Value, path: &mut Vec<String>) -> Option<String> {
+    let ok = |s: &str, path: &[String]| {
+        let multiline = path.len() >= MULTILINE.len() && path.iter().zip(MULTILINE).all(|(a, b)| a == b);
+        !s.chars().any(|ch| crate::datafile::forbidden(ch) && !(multiline && ch == '\n'))
+    };
+    match v {
+        Value::String(s) => (!ok(s, path)).then(|| path.join(".")),
+        Value::Array(a) => a.iter().enumerate().find_map(|(i, x)| {
+            path.push(i.to_string());
+            let r = control_char_at(x, path);
+            path.pop();
+            r
+        }),
+        Value::Object(m) => m.iter().find_map(|(k, x)| {
+            if !ok(k, &[]) {
+                return Some(format!("{}.(a key)", path.join(".")));
+            }
+            path.push(k.clone());
+            let r = control_char_at(x, path);
+            path.pop();
+            r
+        }),
+        _ => None,
+    }
+}
+
+/// A night's stop note and stop log (crash.rs: the engine's fatal error, a dialog's title, console
+/// lines, the hidden server's error) with each control character made a space. They're shown on
+/// the page and never go into the game's files.
+fn clean_machine_text(career: &mut Value) {
+    fn plain(v: &mut Value) {
+        match v {
+            Value::String(s) if s.chars().any(crate::datafile::forbidden) => *s = s.chars().map(|ch| if crate::datafile::forbidden(ch) { ' ' } else { ch }).collect(),
+            Value::Array(a) => a.iter_mut().for_each(plain),
+            Value::Object(m) => m.values_mut().for_each(plain),
+            _ => {}
+        }
+    }
+    for n in career.get_mut("nights").and_then(Value::as_array_mut).into_iter().flatten() {
+        for k in ["note", "stoplog"] {
+            if let Some(x) = n.get_mut(k) {
+                plain(x);
+            }
+        }
+    }
+}
+
+fn unsafe_file(what: &str) -> String {
+    crate::i18n::Msg::new("career.unsafeCareerFile", "That career file has something in it Loner-Strike never writes ({{what}}), so it wasn't imported. Ask for a new copy of it, straight from the app.").arg("what", what).en()
+}
+
+/// A career from a file someone shared holds no control character anywhere (a line break in a
+/// night's kind once ended up as extra lines of career_match.ini, and a plugin sent one as a
+/// console command): one pass over every text and key before it's read, so fields added later
+/// are covered too (F7-01)
+pub fn check_untrusted(career: &Value) -> Result<(), String> {
+    match control_char_at(career, &mut Vec::new()) {
+        Some(at) => Err(unsafe_file(&format!("a control character in {at}"))),
+        None => Ok(()),
+    }
+}
+
+/// Every night of a career file is a kind the app makes, on a plain map name (F7-01; a map name
+/// also goes into file names: mod.rs, the night's .lsp files)
+pub fn check_nights(c: &Career) -> Result<(), String> {
+    let map_ok = |m: &str| m.is_empty() || crate::archive::safe_map(m);
+    for n in &c.nights {
+        if !n.kind.is_empty() && !NIGHT_KINDS.contains(&n.kind.as_str()) {
+            return Err(unsafe_file(&format!("a night of the kind {:?}", n.kind)));
+        }
+        let maps = [Some(&n.map), n.result.as_ref().map(|o| &o.map), n.so_far.as_ref().map(|o| &o.map)];
+        if let Some(m) = maps.into_iter().flatten().find(|m| !map_ok(m)) {
+            return Err(unsafe_file(&format!("the map name {m:?}")));
+        }
+    }
+    Ok(())
 }
 
 /// Every clan's look cleaned (clan.rs sanitize): on loading a career file and on importing one
@@ -501,6 +594,10 @@ mod tests {
             assert_eq!((v["length"]["startYear"].as_u64(), v["length"]["length"].as_str()), (Some(2004), Some("normal")), "{}", d.display());
             let back = from_text(&to_text(&c).unwrap()).expect("reads back");
             assert_eq!(back, c, "{}: not the same after a save here", d.display());
+            // (and as a file moved to another computer: nothing the app wrote is refused, F7-01)
+            if let Err(e) = import(&export(&d, &c).to_string(), "c-oldcheck") {
+                panic!("{}: refused as a career file: {e}", d.display());
+            }
             println!("old career {}: {} ({}), week {} {} {}, {} nights done, fund {}", c.id, c.clan.name, c.game, c.week, c.season, c.year, c.nights.iter().filter(|n| n.state == "done").count(), c.fund);
             n += 1;
         }
@@ -531,6 +628,52 @@ mod tests {
         let (back, _) = import(&evil.to_string(), "c-evil").unwrap();
         assert!(back.nights[0].result.as_ref().unwrap().recording.is_none());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// F7-01: a career file someone shared can't carry a console command into the game. A night's
+    /// kind outside the app's own, a control character anywhere (a key too) and a map name that
+    /// isn't plain are refused; the site's texts keep their line breaks.
+    #[test]
+    fn a_shared_career_file_cant_hold_a_console_command() {
+        let mut c = super::super::new_career("c-f7", "cstrike", 1);
+        c.extra.insert("site".into(), serde_json::json!({"custom": {"welcome": "We play hard.\nWe play fair."}}));
+        // (every night a new career makes, the rest night and a cup night are kinds the file may hold)
+        c.nights.push(super::super::rest::night_for(3));
+        c.nights.push(Night { id: "cup_1".into(), kind: super::super::cups::KIND.into(), map: "de_nuke".into(), ..Default::default() });
+        assert!(c.nights.iter().all(|n| NIGHT_KINDS.contains(&n.kind.as_str())), "{:?}", c.nights.iter().map(|n| &n.kind).collect::<Vec<_>>());
+        let file = serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(&c).unwrap(), "journal": []});
+        let (back, _) = import(&file.to_string(), "c-f7b").expect("an app-made career imports");
+        assert_eq!(back.extra["site"]["custom"]["welcome"], "We play hard.\nWe play fair.");
+        let refused = |edit: &dyn Fn(&mut Value)| {
+            let mut f = file.clone();
+            edit(&mut f["career"]);
+            import(&f.to_string(), "c-f7x").err()
+        };
+        // the audit's attack: a line break and a quoted console command in the next night's kind
+        let e = refused(&|v| v["nights"][0]["kind"] = serde_json::json!("match\r\nbots1=x\";rcon_password evil;\"")).expect("refused");
+        assert!(e.contains("nights.0.kind"), "{e}");
+        for (what, edit) in [
+            ("an unknown kind", Box::new(|v: &mut Value| v["nights"][1]["kind"] = serde_json::json!("bots1=x")) as Box<dyn Fn(&mut Value)>),
+            ("a kind with a quote", Box::new(|v: &mut Value| v["nights"][1]["kind"] = serde_json::json!("match\";quit;\""))),
+            ("ESC in a player's name", Box::new(|v: &mut Value| v["players"][0]["name"] = serde_json::json!("Leek\u{1b}[2J"))),
+            ("a tab in a region", Box::new(|v: &mut Value| v["players"][0]["region"] = serde_json::json!("us\tx"))),
+            ("NUL in a clan name", Box::new(|v: &mut Value| v["clan"]["name"] = serde_json::json!("bH\u{0}"))),
+            ("a line break in a key", Box::new(|v: &mut Value| v["extra\nkey"] = serde_json::json!(1))),
+            ("CR in the site's welcome", Box::new(|v: &mut Value| v["site"]["custom"]["welcome"] = serde_json::json!("a\rb"))),
+            ("LF outside the customizer", Box::new(|v: &mut Value| v["site"]["posts"] = serde_json::json!(["a\nb"]))),
+            ("a path for a map", Box::new(|v: &mut Value| v["nights"][0]["map"] = serde_json::json!("../../cfg/x"))),
+            ("a path for a result's map", Box::new(|v: &mut Value| v["nights"][0]["result"] = serde_json::json!({"map": "..\\x y"}))),
+            ("a line separator in a bio", Box::new(|v: &mut Value| v["players"][1]["bio"] = serde_json::json!("hi\u{2028}there"))),
+        ] {
+            assert!(refused(&*edit).is_some(), "{what}");
+        }
+        // a stop's evidence in the engine's own words (line breaks, tabs) comes in as plain text
+        let mut f = file.clone();
+        f["career"]["nights"][0]["note"] = serde_json::json!("The hidden server crashed. (FATAL ERROR\r\nSys_Error: x\n)");
+        f["career"]["nights"][0]["stoplog"] = serde_json::json!([{"kind": "crash", "evidence": {"fatal": "Host_Error:\tbad\n", "errors": ["a\nb"]}}]);
+        let (back, _) = import(&f.to_string(), "c-f7c").expect("a stop's evidence doesn't refuse the file");
+        assert_eq!(back.nights[0].note, "The hidden server crashed. (FATAL ERROR  Sys_Error: x )");
+        assert!(!serde_json::to_string(&back.nights[0].extra["stoplog"]).unwrap().contains("\\n"));
     }
 
     #[test]

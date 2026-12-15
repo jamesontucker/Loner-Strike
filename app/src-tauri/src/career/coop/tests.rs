@@ -278,6 +278,29 @@ async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
     assert_eq!(send(&st, req("GET", "/api/coop/friend/view", Some(&key), v, "")).await.0, 401);
 }
 
+/// F7-04: a clanmate looping the view (it loads and renders the whole career) is told to slow
+/// down, like their changes are; their changes still go through
+#[tokio::test]
+async fn a_clanmate_looping_the_view_is_slowed_down() {
+    let st = state();
+    let v = crate::control::VERSION;
+    let c = career(&format!("c-coop-loop-{}", crate::control::random_hex(3)));
+    crate::career::save::save_to(&crate::career::save::dir(&c.id), &c).unwrap();
+    let (_, key) = link::test_add(&c.id, "Kev", "STEAM_0:0:98", "");
+    let mut answered = 0;
+    let mut slowed = 0;
+    for _ in 0..70 {
+        match send(&st, req("GET", "/api/coop/friend/view", Some(&key), v, "")).await.0 {
+            200 => answered += 1,
+            429 => slowed += 1,
+            s => panic!("{s}"),
+        }
+    }
+    assert_eq!((answered, slowed), (60, 10));
+    let (s, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, r#"{"text":"gl hf"}"#)).await;
+    assert_ne!(s, 429, "{r}");
+}
+
 /// The friend's own app (friend.rs) against the host's real sharing listener, over TLS pinned to the
 /// host's certificate, on this computer: join with an invite, read, act, a forged invite, removal
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

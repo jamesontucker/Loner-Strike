@@ -325,14 +325,21 @@ pub const FRIEND_PATHS: &[(&str, &str)] = &[
 
 /// Changes a clanmate's app may send a minute (each one loads and saves the career)
 const POSTS_PER_MINUTE: usize = 20;
+/// Looks a clanmate's app may take a minute (each one loads and renders the whole career: F7-04).
+/// Their app looks every 5 to 20 seconds while a co-op page is open (two pages: about 20 a
+/// minute), and once after each change; a loop of looks is held to one a second.
+const GETS_PER_MINUTE: usize = 60;
 
-fn may_post(mate: &str) -> bool {
-    static SENT: Mutex<Option<std::collections::HashMap<String, Vec<u64>>>> = Mutex::new(None);
+/// Whether a clanmate's request is within their limit for its method (a minute, sliding)
+fn may_send(mate: &str, method: &str) -> bool {
+    static SENT: Mutex<Option<std::collections::HashMap<(String, bool), Vec<u64>>>> = Mutex::new(None);
+    let post = method == "POST";
+    let most = if post { POSTS_PER_MINUTE } else { GETS_PER_MINUTE };
     let t = now();
     let mut g = SENT.lock().unwrap_or_else(|e| e.into_inner());
-    let v = g.get_or_insert_with(std::collections::HashMap::new).entry(mate.to_string()).or_default();
+    let v = g.get_or_insert_with(std::collections::HashMap::new).entry((mate.to_string(), post)).or_default();
     v.retain(|x| t < x + 60);
-    if v.len() >= POSTS_PER_MINUTE {
+    if v.len() >= most {
         return false;
     }
     v.push(t);
@@ -369,7 +376,7 @@ pub async fn guard(mut parts: axum::http::request::Parts, body: Body, next: Next
         Ok(Ok(None)) => return refuse(StatusCode::UNAUTHORIZED, "The host took you out of the clan, or this never worked. Ask them for a new invite."),
         _ => return refuse(StatusCode::SERVICE_UNAVAILABLE, "The host's Loner-Strike is busy. Try again in a moment."),
     };
-    if method == "POST" && !may_post(&m.id) {
+    if !may_send(&m.id, &method) {
         return refuse(StatusCode::TOO_MANY_REQUESTS, "Slow down a little. Try again in a moment.");
     }
     let theirs = parts.headers.get("x-ls-version").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
@@ -429,6 +436,22 @@ pub(crate) fn test_mate_for(key: &str) -> Option<Mate> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// F7-04: a clanmate's looks are limited as their changes are, each on its own count
+    #[test]
+    fn looks_and_changes_each_have_a_limit() {
+        let mate = format!("m-{}", crate::control::random_hex(6));
+        for i in 0..GETS_PER_MINUTE {
+            assert!(may_send(&mate, "GET"), "look {i}");
+        }
+        assert!(!may_send(&mate, "GET"), "a loop of looks stops");
+        for i in 0..POSTS_PER_MINUTE {
+            assert!(may_send(&mate, "POST"), "change {i}");
+        }
+        assert!(!may_send(&mate, "POST"));
+        // (someone else's count is their own)
+        assert!(may_send(&format!("{mate}x"), "GET"));
+    }
 
     fn text() -> InviteText {
         InviteText { a: vec!["203.0.113.40".into(), "host.example.com:27031".into()], p: 27030, f: "a".repeat(64), c: "b".repeat(32), n: "Basement Heroes".into(), g: "cstrike".into(), h: "Gizmo".into() }

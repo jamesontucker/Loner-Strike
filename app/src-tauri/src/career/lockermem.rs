@@ -763,7 +763,8 @@ pub fn ini(c: &Career, n: &Night, match_id: &str) -> Option<String> {
 /// ini for these people; `bench` (bench tests only): a bot's game name that stands in for "you"
 pub fn ini_with(c: &Career, n: &Night, match_id: &str, people: &[(String, String)], bench: Option<&str>) -> Option<String> {
     let [home, away] = super::night::lineup(c, n);
-    let clean = |s: &str| s.chars().map(|ch| if ch == '\t' || ch.is_control() { ' ' } else { ch }).collect::<String>();
+    // (every field one field on one line, the career file's ids and kinds too: F7-03)
+    let clean = |s: &str| s.chars().map(|ch| if crate::datafile::forbidden(ch) { ' ' } else { ch }).collect::<String>();
     let mut rows = vec![];
     for p in home.iter().chain(away.iter()) {
         for (pid, pname) in people {
@@ -772,7 +773,7 @@ pub fn ini_with(c: &Career, n: &Night, match_id: &str, people: &[(String, String
             }
             for t in relevant(c, n, &p.id, pid) {
                 let state = if t.state.is_empty() { "open" } else { t.state.as_str() };
-                rows.push(format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", t.id, clean(&super::clan::game_name(c, p)), clean(pname), t.kind, if t.act.is_empty() { "-" } else { &t.act }, if t.what.is_empty() { "-".into() } else { clean(&t.what) }, state, clean(&game_text(&t))));
+                rows.push(format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", t.id, clean(&super::clan::game_name(c, p)), clean(pname), crate::datafile::word(&t.kind), if t.act.is_empty() { "-".into() } else { crate::datafile::word(&t.act) }, if t.what.is_empty() { "-".into() } else { clean(&t.what) }, crate::datafile::word(state), clean(&game_text(&t))));
             }
         }
     }
@@ -781,8 +782,8 @@ pub fn ini_with(c: &Career, n: &Night, match_id: &str, people: &[(String, String
     }
     let mut out = vec![
         "; Written by Loner-Strike for a Career night: what was said in the Locker room (gm_botchat reads it on this night only).".to_string(),
-        format!("id={match_id}"),
-        format!("map={}", n.map),
+        crate::datafile::line("id", match_id, ""),
+        crate::datafile::line("map", &n.map, crate::datafile::WORD),
     ];
     // (tonight's friends by their game names: everyone else who's a person is "you")
     let friends: Vec<String> = people.iter().filter(|(id, _)| id != "you").map(|(_, name)| clean(name)).collect();
@@ -1179,6 +1180,34 @@ mod tests {
         let mut w = n.clone();
         w.how = "watch".into();
         assert!(ini(&c, &w, "m1").is_none());
+    }
+
+    /// F7-03: a memory's fields and the night's map from a career file never add a line or a field to
+    /// career_talk.ini
+    #[test]
+    fn hostile_memories_stay_one_row_each() {
+        let mut c = career();
+        let mut n = night_on(&mut c, "de_inferno");
+        from_typed(&mut c, "nap", "you", "ill hold b on inferno", None, None);
+        from_typed(&mut c, "leek", "you", "stop rushing", Some("ok"), None);
+        let mut v = list(&c);
+        assert!(!v.is_empty());
+        for t in v.iter_mut() {
+            t.kind = format!("{}\r\nbench=evil", t.kind);
+            t.act = format!("{}\tx\ty", t.act);
+            t.state = "open\n[talk]".into();
+            t.what = "b\r\nfriends=evil\u{2028}".into();
+        }
+        put(&mut c, &v);
+        n.map = "de_inferno\r\nbench=evil".into();
+        let text = ini(&c, &n, "m1").unwrap();
+        assert!(!text.replace("\r\n", "").contains(['\r', '\n']), "{text:?}");
+        let lines: Vec<&str> = text.split("\r\n").filter(|l| !l.is_empty()).collect();
+        assert_eq!(lines.iter().filter(|l| **l == "[talk]").count(), 1, "{text}");
+        assert!(!lines.iter().any(|l| l.starts_with("bench=") || l.starts_with("friends=")), "{text}");
+        assert!(lines.contains(&"map=de_infernobenchevil"), "{text}");
+        let rows: Vec<&&str> = lines.iter().filter(|l| l.contains('\t') && !l.starts_with(';')).collect();
+        assert!(!rows.is_empty() && rows.iter().all(|r| r.split('\t').count() == 8), "{rows:?}");
     }
 
     fn outcome(map: &str, us: u32, them: u32) -> Outcome {

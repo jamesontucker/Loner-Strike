@@ -105,7 +105,8 @@ export function CareerNotifySettings() {
     <div className="career-notify" id="settings-career-notify">
       <h3 className="notify-h">{t("careerNotify.title")}</h3>
       <p className="muted notify-lead">{t("careerNotify.note")}</p>
-      {info && isMac(platform) && info.permission === "denied" && (
+      {/* (both open something on the computer's screen: never from the phone, F7-02) */}
+      {info && ON_THIS_COMPUTER && isMac(platform) && info.permission === "denied" && (
         <div className="banner notify-perm warn" role="status">
           <div>
             <b>{t("careerNotify.permission.deniedTitle")}</b>
@@ -114,7 +115,7 @@ export function CareerNotifySettings() {
           <BusyButton className="btn" busy={busy("notify:system")} label={t("careerNotify.permission.openSettings")} busyLabel={t("careerNotify.permission.opening")} onClick={() => void systemSettings()} />
         </div>
       )}
-      {info && isMac(platform) && info.permission === "notAsked" && s?.on && (
+      {info && ON_THIS_COMPUTER && isMac(platform) && info.permission === "notAsked" && s?.on && (
         <div className="banner notify-perm" role="status">
           <div>
             <b>{t("careerNotify.permission.askTitle")}</b>

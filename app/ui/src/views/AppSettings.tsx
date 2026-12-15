@@ -329,6 +329,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
               <div>
                 <b>{t("phone.access")}</b>
                 <p className="muted">{t("phone.accessNote")}</p>
+                <p className="muted" data-phone-own-network>{t("phone.ownNetwork")}</p>
               </div>
               <Switch on={!!phone?.enabled} label={t("phone.access")} disabled={!phone || busy("app:phone")} onChange={setPhoneOn} />
             </div>

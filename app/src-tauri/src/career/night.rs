@@ -96,7 +96,7 @@ pub fn resume_point(n: &Night) -> Option<(u32, u32, u32, &'static str)> {
 
 /// A name the game and the files can carry: no quotes, separators or line breaks
 pub fn safe_name(name: &str) -> String {
-    let s: String = name.chars().filter(|c| !matches!(c, '"' | ',' | ';' | '|' | '\r' | '\n' | '=' | '\\') && !c.is_control()).collect();
+    let s = crate::datafile::field(name, "\",;|=\\");
     let s = s.trim();
     s.chars().take(31).collect()
 }
@@ -227,8 +227,16 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)
         let style = p.traits.split_whitespace().find_map(|t| t.strip_prefix("style=")).unwrap_or(style_for(&p.pos)).to_string();
         traits.push(format!("style={style}"));
-        let region = if p.region.is_empty() { String::new() } else { format!(" region={}", p.region) };
-        let arch = if p.arch.is_empty() { "-" } else { &p.arch };
+        // (one word each: a career file's region or kind never adds a field or a line, F7-03)
+        use crate::datafile::word;
+        let traits: Vec<String> = traits.iter().filter_map(|t| match t.split_once('=') {
+            Some((k, v)) => Some(format!("{}={}", word(k), word(v))).filter(|t| t.len() > 2 && !t.starts_with('=') && !t.ends_with('=')),
+            None => Some(word(t)).filter(|t| !t.is_empty()),
+        }).collect();
+        let region = word(&p.region);
+        let region = if region.is_empty() { String::new() } else { format!(" region={region}") };
+        let arch = word(&p.arch);
+        let arch = if arch.is_empty() { "-" } else { &arch };
         out.push(format!(
             "{}|{}|{}{} aim={} reflexes={} aggression={} teamwork={}",
             // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
@@ -251,26 +259,25 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     let [home, away] = lineup(c, n);
     let names = |v: &[&Player]| v.iter().map(|p| super::clan::game_name(c, p)).collect::<Vec<_>>().join(",");
     let resume = resume_point(n);
+    use crate::datafile::{line, QUOTED};
     let mut lines = vec![
-        "; Written by Loner-Strike for a Career night.".to_string(),
-        format!("id={id}"),
-        // (a tryout is a short scrim to the plugin; a dry run is its own: the other side stands still)
-        format!("kind={}", if n.kind == "tryout" { "scrim" } else { n.kind.as_str() }),
-        format!("maxrounds={}", n.maxrounds),
+        line("id", id, QUOTED),
+        line("kind", ini_kind(n), ""),
+        line("maxrounds", n.maxrounds, ""),
         // (the era's round time: 1:45, CAL 2004 and on; tactics-research set-roundtime)
-        "roundtime=1.75".to_string(),
-        format!("playall={}", n.playall as u8),
-        format!("knife={}", (n.knife && resume.is_none()) as u8),
-        format!("overtime={}", n.overtime as u8),
-        format!("side0={}", resume.map_or("CT", |r| r.3)),
-        format!("human={}", if you_play(n) { 0 } else { -1 }),
+        line("roundtime", "1.75", ""),
+        line("playall", n.playall as u8, ""),
+        line("knife", (n.knife && resume.is_none()) as u8, ""),
+        line("overtime", n.overtime as u8, ""),
+        line("side0", resume.map_or("CT", |r| r.3), ""),
+        line("human", if you_play(n) { 0 } else { -1 }, ""),
         // (longer than a name may be: the server's name holds 63)
-        format!("hostname={}", server_title(c, n).chars().filter(|ch| !matches!(ch, '"' | ';' | '\\' | '\r' | '\n') && !ch.is_control()).take(60).collect::<String>()),
-        format!("team0={}", safe_name(&c.clan.name)),
-        format!("team1={}", safe_name(&c.clan_name(&n.vs))),
+        line("hostname", crate::datafile::field(&server_title(c, n), "\";\\").chars().take(60).collect::<String>(), ""),
+        line("team0", safe_name(&c.clan.name), QUOTED),
+        line("team1", safe_name(&c.clan_name(&n.vs)), QUOTED),
         // (co-op: tonight's people aren't bots; their own lines say who they are: coop/mod.rs)
-        format!("bots0={}", names(&super::coop::without_people(c, n, home.clone()))),
-        format!("bots1={}", names(&away)),
+        line("bots0", names(&super::coop::without_people(c, n, home.clone())), QUOTED),
+        line("bots1", names(&away), QUOTED),
     ];
     // (your caller, his trust in you, your spot: role.rs)
     lines.extend(super::role::ini_lines(c, n, &home, you_play(n)));
@@ -278,7 +285,26 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
     if let Some((a, b, r, _)) = resume {
         lines.push(format!("resume={a},{b},{r}"));
     }
-    lines.join("\r\n") + "\r\n"
+    // (every line one line, whatever another module put in it, and short enough that gm_scrim reads
+    // it whole: its line buffer holds 511 bytes, a longer line would go on as a line of its own: F7-01)
+    let lines = lines.iter().map(|l| {
+        let mut l = crate::datafile::field(l, "");
+        while l.len() > 511 {
+            l.pop();
+        }
+        l
+    });
+    std::iter::once("; Written by Loner-Strike for a Career night.".to_string()).chain(lines).collect::<Vec<_>>().join("\r\n") + "\r\n"
+}
+
+/// A night's kind as gm_scrim reads it, from a fixed list (a career file's text never reaches the
+/// file: F7-01). A tryout is a short scrim to the plugin; a dry run is its own (the other side
+/// stands still); anything else is a scrim.
+pub fn ini_kind(n: &Night) -> &'static str {
+    match n.kind.as_str() {
+        "tryout" => "scrim",
+        k => super::save::NIGHT_KINDS.iter().copied().find(|x| *x == k).unwrap_or("scrim"),
+    }
 }
 
 /// The server's name tonight, era-style, for the scoreboard: "bH vs SR - scrim", "bH vs NS - Dial
@@ -896,5 +922,93 @@ mod tests {
         assert_eq!((m.score, m.rounds, m.resumed_at), ([16, 9], 25, 10));
         assert_eq!(m.teams[0].iter().map(|l| (l.id.as_str(), l.k, l.d, l.rounds)).collect::<Vec<_>>(), [("leek", 28, 15, 20), ("ethan", 3, 4, 10)]);
         assert_eq!(m.kills.iter().map(|k| k.round).collect::<Vec<_>>(), [0, 9, 10]);
+    }
+
+    /// F7-01: whatever a career holds (a night's kind with a line break and a console command in
+    /// it, clan and league names, a player's name), career_match.ini has one line per key and gm_scrim
+    /// never gets a name that leaves its quotes
+    #[test]
+    fn match_ini_never_writes_more_lines_than_keys() {
+        let mut c = career();
+        let evil = "x\r\nbots1=x\";quit;\"\nkind=match";
+        c.clan.name = format!("Basement{evil}");
+        if let Some(s) = c.league.as_mut() {
+            s.name = format!("League{evil}");
+        }
+        for p in c.players.iter_mut() {
+            p.name = format!("{}{evil}", p.name);
+            p.region = "us\r\n[people]\r\nevil|x|y".into();
+            p.arch = "joker|\n=x y".into();
+            p.traits = "talk=chatty\u{1b} humor=go|ofy\r\n[people]".into();
+        }
+        for id in ["scrim1", "w1"] {
+            let mut n = c.night(id).unwrap().clone();
+            n.kind = format!("match\r\nbots1=x\";exec evil.cfg;\"");
+            n.map = format!("de_dust2{evil}");
+            let ini = match_ini(&c, &n, "c_test_1");
+            let lines: Vec<&str> = ini.split("\r\n").filter(|l| !l.is_empty()).collect();
+            assert!(!ini.replace("\r\n", "").contains(['\r', '\n']), "{ini:?}");
+            assert!(lines[0].starts_with(';'));
+            let keys: Vec<&str> = lines[1..].iter().map(|l| l.split_once('=').map(|(k, _)| k).unwrap_or_else(|| panic!("not key=value: {l:?}"))).collect();
+            let mut unique = keys.clone();
+            unique.sort();
+            unique.dedup();
+            assert_eq!(unique.len(), keys.len(), "one line per key: {keys:?}");
+            assert!(keys.iter().all(|k| !k.is_empty() && k.chars().all(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit())), "{keys:?}");
+            assert!(lines.contains(&"kind=scrim"), "an unknown kind is a scrim: {ini}");
+            assert!(lines.iter().all(|l| l.len() <= 511), "{ini}");
+            for l in &lines[1..] {
+                let (k, v) = l.split_once('=').unwrap();
+                if ["bots0", "bots1", "team0", "team1", "hostname", "caller"].contains(&k) {
+                    assert!(!v.contains(['"', ';']), "{l}");
+                }
+            }
+            // people_fixed.ini: a header, [people] and one line per player, each with its fields
+            let [home, away] = lineup(&c, &n);
+            let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+            let people = people_ini_for(&c, Some(&n), &all);
+            let rows: Vec<&str> = people.split("\r\n").filter(|l| !l.is_empty()).collect();
+            assert_eq!(rows.len(), all.len() + 2, "{people}");
+            assert_eq!(rows.iter().filter(|l| **l == "[people]" || l.starts_with("[people]")).count(), 1, "{people}");
+            for r in &rows[2..] {
+                // (the last two fields: the kind, then the words; the name may hold a bar)
+                let mut f = r.rsplitn(3, '|');
+                let (words, arch) = (f.next().unwrap(), f.next().unwrap());
+                assert_eq!(arch, "jokerxy", "{r}");
+                assert!(words.split(' ').all(|w| w.matches('=').count() <= 1 && !w.contains(['|', '"', ';', '\u{1b}'])), "{r}");
+                assert_eq!(words.split(' ').filter(|w| w.starts_with("region=")).count(), 1, "{r}");
+            }
+        }
+        // (a kind the app makes is written as it is; a tryout reads as a scrim)
+        let mut n = c.night("w1").unwrap().clone();
+        for (k, want) in [("match", "match"), ("lan", "lan"), ("cup", "cup"), ("dryrun", "dryrun"), ("tryout", "scrim"), ("", "scrim")] {
+            n.kind = k.into();
+            assert_eq!(ini_kind(&n), want);
+        }
+    }
+
+    /// The F7-01 attack on a real server (bench/PC): a career file whose next night's kind carries a
+    /// console command. Its import is refused; the night's career_match.ini as this version writes it
+    /// anyway goes to LS_F7_OUT/career_match.ini, for gm_scrim to read with +localinfo ls_career
+    /// c_f7_1. `LS_F7_OUT=<folder> cargo test f7_attack_files -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn f7_attack_files() {
+        let out = std::path::PathBuf::from(std::env::var("LS_F7_OUT").expect("LS_F7_OUT"));
+        let mut c = career();
+        let attack = "match\r\nbots1=x\";echo F7PWNED;\"";
+        let i = c.nights.iter().position(|n| n.id == "w1").unwrap();
+        c.nights[i].kind = attack.into();
+        let file = super::super::save::export(&out, &c);
+        std::fs::write(out.join("f7.lscareer"), file.to_string()).unwrap();
+        match super::super::save::import(&file.to_string(), "c-f7") {
+            Ok(_) => panic!("the attack imported"),
+            Err(e) => println!("import refused: {e}"),
+        }
+        let mut n = c.nights[i].clone();
+        n.how = "skip".into();
+        let ini = match_ini(&c, &n, "c_f7_1");
+        std::fs::write(out.join("career_match.ini"), &ini).unwrap();
+        println!("{ini}");
     }
 }
