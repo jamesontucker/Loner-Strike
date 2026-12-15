@@ -2243,7 +2243,7 @@ fn status(st: &Shared) -> Value {
 
 /// A fast compile of the open map into the game, as Playtest's (its answer: {job, map}, or {error}).
 pub(crate) fn start_for_bots(st: &Shared) -> Result<Value, String> {
-    let req = StartReq { preset: Preset::Fast, name: None, cordon: None, cordons: Vec::new(), cordon_options: CordonOptions::default(), install: true, all_cores: false };
+    let req = StartReq { preset: Preset::Fast, name: None, cordon: None, cordons: Vec::new(), cordon_options: CordonOptions::default(), install: true, all_cores: false, profile: None };
     start_compile(st, req)
 }
 
