@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useAppInfo } from "../../queries";
 import { useConfirm, useToast } from "../../ui";
 import { failed, type Career as CareerData, type Clock, type Fixture, type Night, type Outcome, type View } from "./types";
+import type { GbJob } from "../../types";
 import type { Tab } from "./parts";
 
 // ---- is the game here to play a night ----------------------------------------------------
@@ -98,13 +99,14 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
       const until = Date.now() + 10 * 60_000;
       while (Date.now() < until) {
         await new Promise((ok) => setTimeout(ok, 500));
-        const jobs = await getJson<{ jobs?: { id: string; state: string; got: number; size: number; message: string }[] }>("/api/gb/jobs").catch(() => null);
-        const j = jobs?.jobs?.find((x) => x.id === g.job);
+        // (the route answers a bare list of jobs, as GetMore and Community read it: R-002)
+        const list = await getJson<GbJob[]>("/api/gb/jobs").catch(() => null);
+        const j = Array.isArray(list) ? list.find((x) => x.id === g.job) : undefined;
         if (!j) continue;
         if (j.state === "done") return toast(t("night.mapGot", { map: m.map })), true;
-        if (j.state === "error") return toast(t("night.mapGetFailed", { map: m.map, reason: j.message }), true), instead();
-        if (j.size > 0) {
-          const pct = Math.min(99, Math.round((100 * j.got) / j.size));
+        if (j.state === "error") return toast(t("night.mapGetFailed", { map: m.map, reason: j.message ?? "" }), true), instead();
+        if (j.size && j.size > 0) {
+          const pct = Math.min(99, Math.round((100 * (j.got ?? 0)) / j.size));
           say(t("night.mapGettingPct", { map: m.map, pct }), t("night.mapGettingShortPct", { pct }));
         }
       }
