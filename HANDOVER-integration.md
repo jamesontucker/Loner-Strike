@@ -1969,6 +1969,57 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   regenerated. editor-parity also adds a tool (decal) in the same Panels/Shortcuts/EditorScene spots: keep both. English
   only. Needs a person: NEEDS-A-PERSON.md "Surf ramps".
 
+- **linuxapp-120 3383a0fb9 (Linux app first-run fixes from ~/loner-strike-bench/linux-c12/README.md; for c13)**:
+  4 commits on cut12-120 d69adcb5d, local only:
+  - c8287d715 and b4bebbd6f are now 99d24db0e and faa7afdb1.
+  - e66da7569 is the build side, 3383a0fb9 the app side.
+  - Worktree ~/loner-strike-linuxapp. PC tree S:\ls-agents\linuxapp (repo, target seeded from fix4, scripts; all mine, can go after the merge).
+  - **B1 (high) is in every platform's code, and in 1.0.0/1.1.0 too.**
+    - Cause: local_setup never wrote panel_rcon.ini; only the first start did (ensure_panel_rcon). A server page opened before that start cached a Game with a made-up password.
+    - Mac: same as Linux.
+    - Windows: usually hidden, because spawn's pin_address forgets the Game on each server's first start in a session. It still happens when route_ip() is None (VPN carrying all traffic, CGNAT, offline).
+    - Fix: setup writes the file (gamesecrets::ensure_panel_password, shared with remote setup and restore). game_for swaps a kept server Game to the file's password when it changed (Game::with_current_password, Rcon::with_password; caches and map store kept).
+    - Test b1_... fails with either half of the fix taken out and passes with both.
+  - **B2:** faa7afdb1 proved by unit test.
+    - build.rs's gzip step is in src/shippedgz.rs now, included by build.rs.
+    - The test builds the bundle resources from tauri.conf + tauri.linux.conf (merge patch), rewrites every ELF like linuxdeploy, then calls voice::shipped and control::agent::shipped. All five programs pass, and the c12 config fails "ls-tts: ...checksum". No server program may ship raw.
+    - The real AppImage check is on ARCH-TESTS.md.
+  - **B3:** servers::refresh_local picks the app's game when a game folder is added or removed, and on a scan while there's no game. The UI refetches app info (App.tsx rescan, AppSettings). maps' local_games cache is forgotten.
+    - Tests: Rust b3_; Playwright play-page B3, which fails on the old App.tsx.
+  - **B4, on fix4's cancel (R-018):**
+    - downloads.rs: Part and fetch_part make a feature's files one download, with id "live", the label "the live lines voice model" and the whole 2.3 GB. A pause by key holds across files (whole_wait, whole_ended).
+    - The panel can cancel it: POST /api/downloads/cancel {id} runs the feature's cancel (live::cancel_download = remove_model). MCP: Ask plus a SHOWN line.
+    - botvoice/set live:false during the download cancels it (MCP Ask).
+    - UI: the panel names items by key and has a Cancel. The Settings row says "Paused at N%" with Pause/Resume and Cancel. On the Bots page, the paused state, Pause/Resume and Cancel show, and the switch turns off, which asks first, then cancels. modelName (en) and what.live are renamed.
+  - **B6:** Cargo.lock now has bitflags and block2 under objc2-user-notifications. release.yml has a "Cargo.lock is up to date" step (cargo metadata --locked).
+  - **B7:** -static-libstdc++ was a no-op (the sys crates emit -lstdc++ themselves).
+    - build-voice-agent.sh puts /tmp/static-cxx (only libstdc++.a) first in the link path, and a readelf check fails the build on libstdc++.so. release.yml checks all 5 Linux sidecars.
+    - **Not built here** (needs Docker / the bench), so it's on ARCH-TESTS.
+  - **B8:**
+    - The deb's depends are dropped (Tauri lists both itself).
+    - The deb and rpm desktopTemplate is linux/loner-strike.desktop: Exec={{exec}} %u, MimeType x-scheme-handler/loner-strike.
+    - The handler is unchanged; deeplink::open still checks every link. Test: linux_menu_entry_passes_links_to_the_app.
+  - **B10:** Steam store links on "No game found" (setup noGame.store).
+  - **B11:** app_api UPDATE_CHECKED is set by any answered check, the one at start too. /api/app has update_checked, and Settings says "up to date as of the last check". Test b11_.
+  - **B12:**
+    - AI Conversation: smartchat unsupported_on says "isn't in the Linux app yet" and why.
+    - gm_voice_heard is hidden from your game's respond settings where playvoice is unsupported.
+  - **B13:**
+    - A fresh server saves bot_quota 9 (START_BOTS). On a remote server, only at its first setup.
+    - CS 1.6 gets BotChatter.db on Linux too (setup/core.rs: no more "Cannot access bot phrase database", and nav place names kept).
+    - Linux servers' HLTV is `hltv`, run like hlds (servers::linux_program). hltv.exe was the only one looked for.
+    - The voice pack goes into a new server right after setup (botvoice::live::server_made).
+  - B5 and B9 are untouched: the build machine and the version bump are release calls.
+  - **Gates (PC slot2, -j 2, below normal, LF tree):**
+    - Full cargo suite: 2081 passed, 7 failed = the 5 known (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes) + 2 of mine, both fixed and rerun green: downloads 18/18, mcp 84/84, servers 69/69, setup (only pyrandom), deeplink 5/5, hltv 11/11.
+    - mcp_route_coverage --ignored ok. tsc 0. i18n-rust --check and us-english-check clean.
+    - Playwright: onboarding 18/18. bots.config: 820 passed, 82 skipped, 12 failed. All 12 are deck.spec, which needs `npm run fake:app` running and has nothing to do with these changes.
+  - **Merge notes:** shared files get small hunks.
+    - Rust: servers.rs (game_for, local_settings extracted from local_setup, ensure_bot_count, refresh_local, linux_program, srv-done), downloads.rs (Item.whole, Registry.cancels), live.rs, features.rs routes, mcp/routes.rs (ROUTES, SHOWN, policy, area text), main.rs (+mod shippedgz, update check), app_api.rs.
+    - UI: Downloads.tsx, BotVoices.tsx, Bots.tsx (useRespond), Setup.tsx, App.tsx.
+    - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
+  - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
