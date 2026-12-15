@@ -1076,12 +1076,136 @@ pub fn shell_quote(s: &str) -> String {
 
 // ---- what runs on the machine --------------------------------------------------------
 
+/// Where Loner-Strike's own folders really are, as the fence takes them (lsjail) and lsrcon finds
+/// a server's password file (Python, after `import os, pwd, stat, sys`): `where(path)`. An owner may
+/// have moved ~/loner-strike, its servers folder or a server's own folder with a link (1.1 followed
+/// any link: 2.0 review R-014..R-016); that link is followed only to a folder of the account's own
+/// that no game and no other account can make lead somewhere else. Every other link on the way
+/// (one in a server's folder: the game can make those) is refused.
+macro_rules! link_rule_py {
+    () => {
+        r#"# (link_rule) ~/loner-strike, its servers folder and a server's own folder may each be the owner's
+# link to a folder elsewhere, followed only when that folder is the account's own (the link too), is
+# not /, the home folder or above it, nor inside the home folder (unless on a disk of its own), a
+# system or runtime folder or another account's home folder (nor above one), and has no folder above
+# it that another account may change (rename it away, put another in its place); and only when what
+# it leads to reaches no other server's folder nor Loner-Strike's others (SteamCMD's, its programs,
+# shared control's), nor they it. Any other link on the way is refused.
+uid = os.getuid()
+home = pwd.getpwuid(uid).pw_dir
+real_home = os.path.realpath(home)
+above = set()
+for p in (os.path.abspath(home), real_home):
+    while True:
+        try:
+            st = os.stat(p)
+            above.add((st.st_dev, st.st_ino))
+        except OSError:
+            pass
+        if p == "/":
+            break
+        p = os.path.dirname(p)
+disks = {os.stat("/").st_dev, os.stat(real_home).st_dev}
+SYSTEM = ("/bin", "/boot", "/dev", "/etc", "/lib", "/lib32", "/lib64", "/libx32", "/proc", "/run", "/sbin", "/snap", "/sys", "/tmp", "/usr", "/var")
+OWN = ("loner-strike/steamcmd", "loner-strike/steam", "loner-strike/bin", "loner-strike/control", ".steam", ".ssh")
+
+def inside(p, top):
+    return p == top or p.startswith(top.rstrip("/") + "/")
+
+def own_group(gid):
+    # (a group only this account is in: its usual private group)
+    try:
+        import grp
+        me = pwd.getpwuid(uid).pw_name
+        return all(m == me for m in grp.getgrgid(gid).gr_mem) and all(a.pw_gid != gid or a.pw_uid == uid for a in pwd.getpwall())
+    except (ImportError, KeyError, OSError):
+        return False
+
+def owners_link(link, tgt):
+    # why the owner's link (at one of those three places) can't be followed to tgt, or ""
+    try:
+        if os.lstat(link).st_uid != uid:
+            return "theirs"
+        st = os.stat(tgt)
+    except OSError:
+        return "gone"
+    if not stat.S_ISDIR(st.st_mode):
+        return "gone"
+    if st.st_uid != uid:
+        return "theirs"
+    if tgt == "/" or (st.st_dev, st.st_ino) in above or (inside(tgt, real_home) and st.st_dev in disks):
+        return "home"
+    if any(inside(tgt, s) for s in SYSTEM):
+        return "system"
+    try:
+        homes = [os.path.realpath(a.pw_dir) for a in pwd.getpwall() if a.pw_dir.startswith("/")]
+    except OSError:
+        return "account"
+    if any(h not in ("/", real_home) and (inside(tgt, h) or inside(h, tgt)) for h in homes):
+        return "account"
+    p = tgt
+    while p != "/":
+        p = os.path.dirname(p)
+        try:
+            st = os.stat(p)
+        except OSError:
+            return "gone"
+        sticky = st.st_mode & stat.S_ISVTX
+        if st.st_uid not in (0, uid) or (st.st_mode & 0o002 and not sticky) or (st.st_mode & 0o020 and not sticky and not own_group(st.st_gid)):
+            return "open"
+    return ""
+
+def apart(parts, real):
+    # a moved folder reaches no other server's folder nor Loner-Strike's others, nor they it (its own,
+    # and those inside or above it by name, aside)
+    names = [o.split("/") for o in OWN]
+    try:
+        names += [["loner-strike", "servers", n] for n in os.listdir(os.path.join(real_home, "loner-strike", "servers"))]
+    except OSError:
+        pass
+    for n in names:
+        k = min(len(n), len(parts))
+        if n[:k] == parts[:k]:
+            continue
+        other = os.path.realpath(os.path.join(real_home, *n))
+        if inside(real, other) or inside(other, real):
+            return False
+    return True
+
+def where(path):
+    # where a path really is, and how: (real, "") through no link, (real, "moved") through the owner's
+    # moved folders, (None, why) when a link on the way leads where it may not ("inside": a link
+    # anywhere else; "moved:<why>": an owner's one refused)
+    path = os.path.abspath(path)
+    if not path.startswith(home.rstrip("/") + "/"):
+        # (outside the home folder: folders above it may be the machine's own links)
+        return os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path)), ""
+    parts = path[len(home.rstrip("/")) + 1:].split("/")
+    cur, how = real_home, ""
+    for i, part in enumerate(parts):
+        nxt = os.path.join(cur, part)
+        if os.path.islink(nxt):
+            if parts[:i + 1] not in (["loner-strike"], ["loner-strike", "servers"]) and not (i == 2 and parts[:2] == ["loner-strike", "servers"]):
+                return None, "inside"
+            tgt = os.path.realpath(nxt)
+            why = owners_link(nxt, tgt)
+            if why:
+                return None, "moved:" + why
+            nxt, how = tgt, "moved"
+        cur = nxt
+    if how and not apart(parts, cur):
+        return None, "moved:shared"
+    return cur, how
+"#
+    };
+}
+
 /// The game's fence (`/usr/local/bin/lsjail`: Landlock), installed with every unit that runs a
 /// server's programs (service_sh, hltv_sh, logs_sh). Its text is the app's own; it reads nothing
 /// from a server's folder.
 macro_rules! lsjail_sh {
     () => {
-        r#"sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'
+        concat!(r#"sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'
 #!/usr/bin/python3 -IS
 # lsjail [--rw <folder>]... [--ro <folder>]... [--ro-owner <folder>]... [--reads] [--lib <folder>] <program> [args]: runs one of a
 # Loner-Strike server's programs (the game, HLTV, their helpers, its voice and shared control, the log
@@ -1095,7 +1219,8 @@ macro_rules! lsjail_sh {
 # sandbox gets it anywhere else; nor does a link it makes in its own folder widen what it may read. --lib: LD_LIBRARY_PATH for the program only (never for this one,
 # which a library in the game's folder would otherwise run as). A kernel without Landlock (before
 # 5.13, or switched off) runs it without (the app's security check says so); any other failure
-# starts nothing.
+# starts nothing. `lsjail --check <folder>...`: whether each would be taken as a --rw folder (the
+# app asks before it writes a unit), nothing run.
 import ctypes, os, pwd, stat, sys
 
 def die(why):
@@ -1112,6 +1237,32 @@ if sys.argv[1:] == ["--abi"]:
     if _v < 0 and _c.get_errno() not in (38, 95):
         sys.exit(2)
     print(max(_v, 0))
+    sys.exit(0)
+"#, link_rule_py!(), r#"
+def judge(path, fd):
+    # why a --rw path (opened as fd) can't be one, or None: never the home folder or above it, and
+    # what was opened must be where the way there leads (link_rule: only the owner's moved folders
+    # followed), so nothing swapped in meanwhile
+    st = os.fstat(fd)
+    if (st.st_dev, st.st_ino) in above:
+        return "%s is the home folder or above it" % path
+    real = os.readlink("/proc/self/fd/%d" % fd)
+    want, how = where(path)
+    if want is None or real != want:
+        return "%s leads to %s, which isn't where it should be [%s]" % (path, real, how or "changed")
+    return None
+
+if sys.argv[1:2] == ["--check"]:
+    for d in sys.argv[2:]:
+        try:
+            fd = os.open(d, os.O_PATH | os.O_CLOEXEC)
+        except OSError:
+            # (a folder that isn't there: nothing to use in it)
+            continue
+        why = judge(d, fd)
+        os.close(fd)
+        if why:
+            die(why)
     sys.exit(0)
 args, rw, ro, owner, lib, reads = sys.argv[1:], [], [], [], None, False
 while args and args[0] in ("--rw", "--ro", "--ro-owner", "--lib", "--reads"):
@@ -1194,47 +1345,6 @@ if rs < 0:
 if rs < 0:
     die("Landlock: error %d" % ctypes.get_errno())
 
-# the home folder and every folder above it: never inside a writable one
-home = pwd.getpwuid(os.getuid()).pw_dir
-real_home = os.path.realpath(home)
-above, p = set(), os.path.abspath(home)
-while True:
-    try:
-        st = os.stat(p)
-        above.add((st.st_dev, st.st_ino))
-    except OSError:
-        pass
-    if p == "/":
-        break
-    p = os.path.dirname(p)
-disks = {os.stat("/").st_dev, os.stat(real_home).st_dev}
-
-def owners_disk(real):
-    try:
-        st = os.stat(real)
-    except OSError:
-        return False
-    return st.st_uid == os.getuid() and st.st_dev not in disks
-
-def where(path):
-    # where a --rw path really is, or None when a link in it leads where it may not
-    path = os.path.abspath(path)
-    if not path.startswith(home.rstrip("/") + "/"):
-        # (outside the home folder: folders above it may be the machine's own links)
-        return os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
-    parts = path[len(home.rstrip("/")) + 1:].split("/")
-    cur = real_home
-    for i, part in enumerate(parts):
-        nxt = os.path.join(cur, part)
-        if os.path.islink(nxt):
-            tgt = os.path.realpath(nxt)
-            # (loner-strike/servers/<id>: the owner's server on another disk)
-            if not (i == 2 and parts[:2] == ["loner-strike", "servers"] and owners_disk(tgt)):
-                return None
-            nxt = tgt
-        cur = nxt
-    return cur
-
 def allow(path, access, mine):
     try:
         fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
@@ -1242,17 +1352,13 @@ def allow(path, access, mine):
         # (a folder that isn't there: nothing to use in it)
         return
     st = os.fstat(fd)
-    if mine and (st.st_dev, st.st_ino) in above:
-        die("%s is the home folder or above it" % path)
-    # one that leads somewhere else (a link, a renamed folder) is refused: only a server's own folder
-    # may be the owner's link to their own folder on another disk, never into the home folder or the
-    # system. Every part below the home folder is looked at (the game owns those inside its folder),
-    # and what was opened must be where that leads (nothing swapped in meanwhile)
-    real = os.readlink("/proc/self/fd/%d" % fd)
+    # one that leads somewhere else (a link, a renamed folder) is refused, but for the owner's moved
+    # folders (link_rule). Every part below the home folder is looked at (the game owns those inside
+    # its folder)
     if mine:
-        want = where(path)
-        if want is None or real != want:
-            die("%s leads to %s, which isn't where it should be" % (path, real))
+        why = judge(path, fd)
+        if why:
+            die(why)
     if not stat.S_ISDIR(st.st_mode):
         # (a file: only what a file can be given)
         access &= WRITE | READ | (TRUNCATE if abi >= 3 else 0)
@@ -1324,7 +1430,7 @@ LSJAIL
 sudo chmod 755 /usr/local/bin/lsjail.new
 # (only a changed one replaces it: its time is when programs started before it were last fenced)
 if cmp -s /usr/local/bin/lsjail.new /usr/local/bin/lsjail; then sudo rm -f /usr/local/bin/lsjail.new; else sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail; fi
-"#
+"#)
     };
 }
 
@@ -1357,6 +1463,152 @@ esac
 /// What puts the fence on a machine (gamelimits, before the app's first command in a sandbox there)
 pub fn lsjail_install_sh() -> &'static str {
     lsjail_sh!()
+}
+
+/// The machine's lsrcon (`/usr/local/bin/lsrcon`, LSRCON_REV): how the app sends a server's
+/// commands to its game there. Installed with every server's service (service_sh), and on its own
+/// before the first command of a run to a machine an older Loner-Strike set up (helpers_sh): 1.1's
+/// read the command from its arguments, and took this version's "-" for the command itself
+/// (2.0 review R-013).
+macro_rules! lsrcon_sh {
+    () => {
+        concat!(r#"sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
+#!/usr/bin/python3 -IS
+# lsrcon rev 2
+# lsrcon <port> <password file> <command>: a server command to a game on this machine,
+# for the Loner-Strike app (it sends commands over SSH, so the password stays here).
+# One packet a command: the game's challenge is kept (~/.cache/lonerstrike/rcon-<port>) and used
+# again, as the app does. A kept one the game turns away (it restarted) is asked for again once and
+# the command sent again: only when the whole answer is the engine's refusal ("No challenge for your
+# address.", "Bad challenge." or "Bad rcon_password."), never an answer that just has those words in
+# it (a say or a plugin's text: it ran). No answer at all to a kept one: the game's gone (exit 2),
+# and the command is never sent twice. Only the game's own packets count: the socket is bound to
+# 127.0.0.1 and connected to the game's port, so the system drops anything from elsewhere.
+import os, pwd, socket, stat, sys
+"#, link_rule_py!(), r#"# (the password file only as a plain file in a server's folder, opened where it really is: never
+# through a link the game put there, so no other file's first line goes to the game's port)
+# (and only in the server's own folder, found as the game's fence finds it (link_rule: the owner's
+# link to it elsewhere too): lsrcon never hands a game another server's password)
+given = os.path.abspath(sys.argv[2])
+mine = given.split("/loner-strike/servers/", 1)[1].split("/", 1)[0] if "/loner-strike/servers/" in given else ""
+base = where(os.path.join(home, "loner-strike", "servers", mine))[0] if mine not in ("", ".", "..") else None
+real = os.path.realpath(given)
+try:
+    fd = os.open(real, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+except OSError:
+    sys.exit(2)
+if not base or not real.startswith(base + "/") or os.readlink("/proc/self/fd/%d" % fd) != real or not stat.S_ISREG(os.fstat(fd).st_mode):
+    sys.exit(2)
+port, pw = int(sys.argv[1]), os.fdopen(fd, encoding="latin-1").readline(200).strip()
+# the command: "-" reads it from the input (the app's way: a command, a new password in it, never
+# in a program's arguments, which every program of this user can read in /proc)
+CMD = sys.stdin.buffer.read(65536).rstrip(b"\r\n") if sys.argv[3:] == ["-"] else " ".join(sys.argv[3:]).encode("latin-1")
+if not pw or not all("!" <= c <= "~" for c in pw):
+    sys.exit(2)
+P = b"\xff\xff\xff\xff"
+GAME = ("127.0.0.1", port)
+KEEP = os.path.join(os.path.expanduser("~"), ".cache", "lonerstrike", "rcon-%d" % port)
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.settimeout(1.5)
+try:
+    s.bind(("127.0.0.1", 0))
+    s.connect(GAME)
+except OSError:
+    sys.exit(2)
+
+def kept():
+    try:
+        with open(KEEP, "rb") as f:
+            c = f.read(16).strip()
+        return c if c and c.lstrip(b"-").isdigit() else None
+    except OSError:
+        return None
+
+def keep(c):
+    try:
+        os.makedirs(os.path.dirname(KEEP), mode=0o700, exist_ok=True)
+        with open(KEEP + ".new", "wb") as f:
+            f.write(c)
+        os.replace(KEEP + ".new", KEEP)
+    except OSError:
+        pass
+
+def forget():
+    try:
+        os.remove(KEEP)
+    except OSError:
+        pass
+
+def challenge():
+    s.settimeout(1.5)
+    s.send(P + b"challenge rcon\n")
+    c = s.recv(65535)[4:].split()[2]
+    if not c.lstrip(b"-").isdigit():
+        raise IndexError
+    return c
+
+# the answer: None for nothing at all. The first packet may take a while; after it a short quiet
+# spell ends the answer, unless a split one (byte 8: part number << 4 | parts) is still missing
+# parts; a long answer (cvarlist) mixes whole packets and split ones: kept in the order they came
+def exchange(c):
+    s.settimeout(1.5)
+    s.send(P + b"rcon " + c + b' "' + pw.encode() + b'" ' + CMD + b"\n")
+    got, open_ = [], {}
+    while True:
+        try:
+            d = s.recv(65535)
+        except (socket.timeout, OSError):
+            break
+        if len(d) > 9 and d[:4] == b"\xfe\xff\xff\xff":
+            k, n, t = d[4:8], d[8] >> 4, d[8] & 15
+            g = open_.get(k)
+            if g is None or len(g[1]) >= g[0]:
+                g = open_[k] = (t, {})
+                got.append(g)
+            g[1].setdefault(n, d[9:])
+        else:
+            got.append(d)
+        s.settimeout(0.4 if any(len(g[1]) < g[0] for g in open_.values()) else 0.05)
+    if not got:
+        return None
+    out = [d if isinstance(d, bytes) else b"".join(p for _, p in sorted(d[1].items())) for d in got]
+    return b"".join(d[5:] if d[:4] == P and len(d) > 5 else d for d in out).replace(b"\0", b"")
+
+# the engine's refusals, whole (each line trimmed): the answer is one of these and nothing else
+BAD_PW = (b"Bad rcon_password.", b"Bad rcon_password.\nNo password set for this server.")
+REFUSED = BAD_PW + (b"No challenge for your address.", b"Bad challenge.")
+
+def whole(out):
+    return b"\n".join(l.strip() for l in out.strip().splitlines())
+
+def turned_away(out):
+    return whole(out) in REFUSED
+
+c = kept()
+if c:
+    out = exchange(c)
+    if out is None:
+        forget()
+        sys.exit(2)
+    if not turned_away(out):
+        sys.stdout.buffer.write(out)
+        sys.exit(0)
+    forget()
+try:
+    c = challenge()
+    out = exchange(c)
+except (socket.timeout, OSError, IndexError):
+    sys.exit(2)
+if out is not None and not turned_away(out):
+    keep(c)
+# (its challenge refused straight after it was given: as if it weren't there)
+if out is not None and turned_away(out) and whole(out) not in BAD_PW:
+    sys.exit(2)
+sys.stdout.buffer.write(out or b"")
+LSRCON
+sudo chmod 755 /usr/local/bin/lsrcon
+"#)
+    };
 }
 
 /// The servers' log upkeep (its script, unit and daily timer), the same in setup and whenever a
@@ -1843,7 +2095,10 @@ for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$
 {sandbox_paths}
 LIMITS={limits}
 LIMITS_ROOT={limits_root}
-{logs}{reunion_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
+{logs}{reunion_check}# the server's folders as its fence takes them: one an owner moved with a link the fence won't
+# follow (2.0 review R-014) keeps the unit from before, and the app says how to put it right
+/usr/local/bin/lsjail --check "$SRV" "$HOME/loner-strike/servers" 2>&1 || exit 3
+sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike server {id}
@@ -1896,141 +2151,7 @@ case "$cmd" in
 esac
 EOF
 sudo chmod 755 /usr/local/bin/lsctl
-sudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'
-#!/usr/bin/python3 -IS
-# lsrcon <port> <password file> <command>: a server command to a game on this machine,
-# for the Loner-Strike app (it sends commands over SSH, so the password stays here).
-# One packet a command: the game's challenge is kept (~/.cache/lonerstrike/rcon-<port>) and used
-# again, as the app does. A kept one the game turns away (it restarted) is asked for again once and
-# the command sent again: only when the whole answer is the engine's refusal ("No challenge for your
-# address.", "Bad challenge." or "Bad rcon_password."), never an answer that just has those words in
-# it (a say or a plugin's text: it ran). No answer at all to a kept one: the game's gone (exit 2),
-# and the command is never sent twice. Only the game's own packets count: the socket is bound to
-# 127.0.0.1 and connected to the game's port, so the system drops anything from elsewhere.
-import os, pwd, socket, sys
-# (the password file only as a plain file in a server's folder, opened where it really is: never
-# through a link the game put there, so no other file's first line goes to the game's port)
-# (and only in the server's own folder: lsrcon never hands a game another server's password)
-import stat
-srv = os.path.realpath(os.path.join(pwd.getpwuid(os.getuid()).pw_dir, "loner-strike", "servers"))
-given = os.path.abspath(sys.argv[2])
-mine = given.split("/loner-strike/servers/", 1)[-1].split("/", 1)[0]
-real = os.path.realpath(given)
-try:
-    fd = os.open(real, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-except OSError:
-    sys.exit(2)
-if not mine or not real.startswith(srv + "/" + mine + "/") or os.readlink("/proc/self/fd/%d" % fd) != real or not stat.S_ISREG(os.fstat(fd).st_mode):
-    sys.exit(2)
-port, pw = int(sys.argv[1]), os.fdopen(fd, encoding="latin-1").readline(200).strip()
-# the command: "-" reads it from the input (the app's way: a command, a new password in it, never
-# in a program's arguments, which every program of this user can read in /proc)
-CMD = sys.stdin.buffer.read(65536).rstrip(b"\r\n") if sys.argv[3:] == ["-"] else " ".join(sys.argv[3:]).encode("latin-1")
-if not pw or not all("!" <= c <= "~" for c in pw):
-    sys.exit(2)
-P = b"\xff\xff\xff\xff"
-GAME = ("127.0.0.1", port)
-KEEP = os.path.join(os.path.expanduser("~"), ".cache", "lonerstrike", "rcon-%d" % port)
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.settimeout(1.5)
-try:
-    s.bind(("127.0.0.1", 0))
-    s.connect(GAME)
-except OSError:
-    sys.exit(2)
-
-def kept():
-    try:
-        with open(KEEP, "rb") as f:
-            c = f.read(16).strip()
-        return c if c and c.lstrip(b"-").isdigit() else None
-    except OSError:
-        return None
-
-def keep(c):
-    try:
-        os.makedirs(os.path.dirname(KEEP), mode=0o700, exist_ok=True)
-        with open(KEEP + ".new", "wb") as f:
-            f.write(c)
-        os.replace(KEEP + ".new", KEEP)
-    except OSError:
-        pass
-
-def forget():
-    try:
-        os.remove(KEEP)
-    except OSError:
-        pass
-
-def challenge():
-    s.settimeout(1.5)
-    s.send(P + b"challenge rcon\n")
-    c = s.recv(65535)[4:].split()[2]
-    if not c.lstrip(b"-").isdigit():
-        raise IndexError
-    return c
-
-# the answer: None for nothing at all. The first packet may take a while; after it a short quiet
-# spell ends the answer, unless a split one (byte 8: part number << 4 | parts) is still missing
-# parts; a long answer (cvarlist) mixes whole packets and split ones: kept in the order they came
-def exchange(c):
-    s.settimeout(1.5)
-    s.send(P + b"rcon " + c + b' "' + pw.encode() + b'" ' + CMD + b"\n")
-    got, open_ = [], {{}}
-    while True:
-        try:
-            d = s.recv(65535)
-        except (socket.timeout, OSError):
-            break
-        if len(d) > 9 and d[:4] == b"\xfe\xff\xff\xff":
-            k, n, t = d[4:8], d[8] >> 4, d[8] & 15
-            g = open_.get(k)
-            if g is None or len(g[1]) >= g[0]:
-                g = open_[k] = (t, {{}})
-                got.append(g)
-            g[1].setdefault(n, d[9:])
-        else:
-            got.append(d)
-        s.settimeout(0.4 if any(len(g[1]) < g[0] for g in open_.values()) else 0.05)
-    if not got:
-        return None
-    out = [d if isinstance(d, bytes) else b"".join(p for _, p in sorted(d[1].items())) for d in got]
-    return b"".join(d[5:] if d[:4] == P and len(d) > 5 else d for d in out).replace(b"\0", b"")
-
-# the engine's refusals, whole (each line trimmed): the answer is one of these and nothing else
-BAD_PW = (b"Bad rcon_password.", b"Bad rcon_password.\nNo password set for this server.")
-REFUSED = BAD_PW + (b"No challenge for your address.", b"Bad challenge.")
-
-def whole(out):
-    return b"\n".join(l.strip() for l in out.strip().splitlines())
-
-def turned_away(out):
-    return whole(out) in REFUSED
-
-c = kept()
-if c:
-    out = exchange(c)
-    if out is None:
-        forget()
-        sys.exit(2)
-    if not turned_away(out):
-        sys.stdout.buffer.write(out)
-        sys.exit(0)
-    forget()
-try:
-    c = challenge()
-    out = exchange(c)
-except (socket.timeout, OSError, IndexError):
-    sys.exit(2)
-if out is not None and not turned_away(out):
-    keep(c)
-# (its challenge refused straight after it was given: as if it weren't there)
-if out is not None and turned_away(out) and whole(out) not in BAD_PW:
-    sys.exit(2)
-sys.stdout.buffer.write(out or b"")
-LSRCON
-sudo chmod 755 /usr/local/bin/lsrcon
-# a server that froze (still running, no longer answering) is ended, and systemd starts it
+{lsrcon}# a server that froze (still running, no longer answering) is ended, and systemd starts it
 # again like after a crash
 sudo tee /usr/local/bin/lswatchdog >/dev/null <<'LSWATCH'
 #!/usr/bin/python3 -IS
@@ -2276,9 +2397,60 @@ echo "@@STEP ready"
         limits = shell_quote(SANDBOX),
         limits_root = shell_quote(ROOT_SANDBOX),
         logs = logs_sh!(),
+        lsrcon = lsrcon_sh!(),
         rev = SERVICE_REV,
         ham_sha = HAM_LINUX_SHA
     )
+}
+
+/// The line lsrcon_sh!'s program has: one without it (1.1's, or an earlier 2.0's) is replaced
+pub const LSRCON_REV: &str = "# lsrcon rev 2";
+
+/// lsrcon on its own (the rest of a server's service untouched): put on a machine whose lsrcon
+/// isn't this version's, then checked. Fails (not 0) when it couldn't be.
+pub fn helpers_sh() -> String {
+    format!(
+        "set -eu\n[ \"$(id -u)\" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\nif ! grep -qxF '{LSRCON_REV}' /usr/local/bin/lsrcon 2>/dev/null; then\n{}fi\ngrep -qxF '{LSRCON_REV}' /usr/local/bin/lsrcon\n",
+        lsrcon_sh!()
+    )
+}
+
+/// Makes sure a machine's lsrcon takes commands as this version sends them (helpers_sh), once a run
+/// of the app per machine: 2.0 sends a command on lsrcon's input, which 1.1's took as the command
+/// "-" (2.0 review R-013). One that couldn't be put there is tried again after a minute; meanwhile
+/// Err, which the caller says.
+pub fn ensure_lsrcon(r: &RemoteInfo) -> Result<(), String> {
+    use std::collections::{HashMap, HashSet};
+    use std::time::{Duration, Instant};
+    static DONE: Mutex<Option<HashSet<String>>> = Mutex::new(None);
+    static TRIED: Mutex<Option<HashMap<String, (Instant, String)>>> = Mutex::new(None);
+    let key = format!("{}@{}:{}", r.user, r.host, r.ssh_port);
+    if DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).contains(&key) {
+        return Ok(());
+    }
+    if let Some((at, why)) = TRIED.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).get(&key) {
+        if at.elapsed() < Duration::from_secs(60) {
+            return Err(why.clone());
+        }
+    }
+    // (on the quick checks' connection: never behind an upload; a current one is only looked at)
+    match exec_quick_input(r, "bash -s", helpers_sh().as_bytes(), 30) {
+        Ok((0, _)) => {
+            DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(key);
+            Ok(())
+        }
+        done => {
+            let why = match done {
+                Err(e) => e,
+                Ok((_, out)) => {
+                    let last: String = out.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("").chars().take(160).collect();
+                    problem(&out).unwrap_or_else(|| crate::i18n::Msg::new("remote.lsrconNotUpdated", "Couldn't update Loner-Strike's console helper on the machine ({{reason}}), so the server's console can't take commands from here yet.").arg("reason", &last).en())
+                }
+            };
+            TRIED.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(key, (Instant::now(), why.clone()));
+            Err(why)
+        }
+    }
 }
 
 /// A line in the game's unit naming how it's written: a unit without it is written again
@@ -2375,9 +2547,19 @@ pub fn remove(r: &RemoteInfo, id: &str, for_good: bool) -> Result<(), String> {
     );
     let (mut code, mut out) = exec(r, &units)?;
     if code == 0 {
-        // its folder, then what only its owner can remove of it (the folder itself, not through a link)
-        let _ = exec_in(r, &format!("rm -rf \"$HOME/{dir}\""));
+        // its folder, then what only its owner can remove of it (the folder itself, not through a link).
+        // (A server's folder that's the owner's link: the link goes, what it leads to stays. Through
+        // ~/loner-strike or its servers folder moved with a link the fence follows (link_rule), the
+        // fenced part removes it there; one it won't follow says why.)
+        let fenced = exec_in(r, &format!("rm -rf \"$HOME/{dir}\""));
         (code, out) = exec(r, &format!("cd \"$HOME\" && if [ ! -L loner-strike ] && [ ! -L loner-strike/servers ]; then rm -rf {dir}; fi; [ ! -e {dir} ] && [ ! -L {dir} ]"))?;
+        if code != 0 {
+            if let Ok((_, said)) = fenced {
+                if let Some(l) = said.lines().map(str::trim).find(|l| l.starts_with("lsjail: ")) {
+                    out = l.to_string();
+                }
+            }
+        }
     }
     if code != 0 {
         return Err(crate::i18n::Msg::new("remote.couldntRemoveServer", "Couldn't remove it from the server ({{details}}).").arg("details", &out.trim()).en());
@@ -2803,12 +2985,27 @@ for n in {unit}-hltv {unit}-voice {unit}-control {unit}-control-roles; do
     w=$(sudo -n journalctl -u "$n" ${{inv:+_SYSTEMD_INVOCATION_ID=$inv}} -n 30 --no-pager -o cat 2>/dev/null | grep '^lsjail: ' | grep -v 'left out\|running without\|fenced without' | tail -n 1)
     case "$w" in
       "") ;;
+      *"leads to"*"[moved:"*) echo "side_error=$n|moved" ;;
       *"leads to"*) echo "side_error=$n|link" ;;
       *"home folder"*) echo "side_error=$n|home" ;;
       *) echo "side_error=$n|other" ;;
     esac
   fi
 done
+# the game itself kept from starting by its fence (2.0 review R-014: a folder the owner moved with a
+# link the fence won't follow): the kind of refusal only, from its last run
+st=$(systemctl show -p ActiveState --value {unit} 2>/dev/null); sub=$(systemctl show -p SubState --value {unit} 2>/dev/null)
+if [ "$st" = failed ] || [ "$sub" = auto-restart ]; then
+  inv=$(systemctl show -p InvocationID --value {unit} 2>/dev/null)
+  w=$(sudo -n journalctl -u {unit} ${{inv:+_SYSTEMD_INVOCATION_ID=$inv}} -n 30 --no-pager -o cat 2>/dev/null | grep '^lsjail: ' | grep -v 'left out\|running without\|fenced without' | tail -n 1)
+  case "$w" in
+    "") ;;
+    *"leads to"*"[moved:"*) echo "game_error=moved" ;;
+    *"leads to"*) echo "game_error=link" ;;
+    *"home folder"*) echo "game_error=home" ;;
+    *) echo "game_error=other" ;;
+  esac
+fi
 df -P / | awk 'NR==2{{gsub("%","",$5); print "disk_used="$5; print "disk_free_mb="int($4/1024)}}'
 awk '/^MemTotal:/{{t=$2}} /^MemAvailable:/{{a=$2}} END{{print "mem_total_mb="int(t/1024); print "mem_avail_mb="int(a/1024)}}' /proc/meminfo
 echo "cores=$(nproc)"
@@ -2879,11 +3076,13 @@ mod tests {
         let sh = service_sh_for("x", "cstrike", &["-game".to_string()], "", false);
         let from = sh.find("<<'LSRCON'\n").unwrap() + "<<'LSRCON'\n".len();
         let script = &sh[from..from + sh[from..].find("\nLSRCON\n").unwrap()];
-        let (fence, after) = (script.find("# (the password file only as a plain file").unwrap(), script.find("# the command: \"-\" reads it").unwrap());
-        assert!(fence < after && script[fence..after].contains("O_NOFOLLOW") && script.contains("import os, pwd, socket, sys\n"));
+        let (rule, fence, after) = (script.find("# (link_rule)").unwrap(), script.find("# (the password file only as a plain file").unwrap(), script.find("# the command: \"-\" reads it").unwrap());
+        assert!(rule < fence && fence < after && script[fence..after].contains("O_NOFOLLOW") && script[fence..after].contains("where(") && script.contains("import os, pwd, socket, stat, sys\n"));
+        // (the same program helpers_sh puts on a machine on its own)
+        assert!(helpers_sh().contains(&script[..after]) && script.contains(&format!("\n{LSRCON_REV}\n")));
         let script = format!(
             "{}port, pw = int(sys.argv[1]), open(sys.argv[2], encoding=\"latin-1\").readline(200).strip()\n{}",
-            &script[..fence].replace("import os, pwd, socket, sys\n", "import os, socket, sys\n"),
+            &script[..rule].replace("import os, pwd, socket, stat, sys\n", "import os, socket, sys\n"),
             &script[after..]
         );
         let dir = std::env::temp_dir().join(format!("ls-lsrcon-{}", std::process::id()));
@@ -3338,6 +3537,100 @@ print("ok")
         let home = std::env::var("HOME").unwrap();
         let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(&home).arg("/bin/true").output().unwrap();
         assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("home folder"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// (2.0 review R-013) lsrcon goes on a machine on its own, before a command, only when the one
+    /// there isn't this version's (1.1's took the "-" this version sends for the command itself), and
+    /// it's checked after; the unit's script puts the same one there
+    #[test]
+    fn an_older_lsrcon_is_replaced_on_its_own() {
+        let h = helpers_sh();
+        let one_one = "#!/usr/bin/env python3\n# lsrcon <port> <password file> <command>: a server command to a game on this machine,\nimport socket, sys\nport, pw = int(sys.argv[1]), open(sys.argv[2]).read().strip()\n";
+        assert!(!one_one.lines().any(|l| l == LSRCON_REV));
+        let check = format!("grep -qxF '{LSRCON_REV}' /usr/local/bin/lsrcon");
+        assert!(h.starts_with("set -eu\n") && h.contains(&format!("if ! {check} 2>/dev/null; then\nsudo tee /usr/local/bin/lsrcon >/dev/null <<'LSRCON'\n#!/usr/bin/python3 -IS\n{LSRCON_REV}\n")) && h.ends_with(&format!("fi\n{check}\n")), "{h}");
+        assert!(!h.contains("systemd/system") && !h.contains("daemon-reload"), "the server's service stays as it is");
+        assert!(service_sh("x", "cstrike", &[], "").contains(lsrcon_sh!()));
+    }
+
+    /// (2.0 review R-014, R-015) The owner's moved folders: ~/loner-strike, its servers folder or a
+    /// server's own folder as a link the fence follows to a folder of the account's own elsewhere, and
+    /// lsrcon finds the password file there; never into the home folder, a system folder, another
+    /// server's folder or one below a folder anyone may change, nor through a link inside a server's
+    /// folder. Run with a stand-in home (pwd's answers swapped in a wrapper); Linux only.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_owners_moved_folders_are_followed_only_where_safe() {
+        use std::os::unix::fs::{symlink, PermissionsExt};
+        if !std::path::Path::new("/usr/bin/python3").exists() {
+            return;
+        }
+        // (not in /tmp: a system folder to the rule)
+        let d = std::path::PathBuf::from(std::env::var("HOME").unwrap()).join(format!(".ls-linkrule-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let (h, el) = (d.join("home"), d.join("elsewhere"));
+        for f in ["home/.config", "home/loner-strike/servers/plain/cstrike", "elsewhere/a/cstrike", "elsewhere/ls/servers/m/cstrike", "elsewhere/open/e/cstrike", "elsewhere/b/cstrike"] {
+            std::fs::create_dir_all(d.join(f)).unwrap();
+        }
+        std::fs::set_permissions(el.join("open"), std::fs::Permissions::from_mode(0o777)).unwrap();
+        for (s, at) in [("a", "elsewhere/a"), ("b", "elsewhere/b"), ("e", "elsewhere/open/e")] {
+            std::fs::write(d.join(at).join("cstrike/pw.ini"), format!("pw-{s}\n")).unwrap();
+        }
+        std::fs::write(h.join("loner-strike/servers/plain/cstrike/pw.ini"), "pw-plain\n").unwrap();
+        std::fs::write(el.join("ls/servers/m/cstrike/pw.ini"), "pw-m\n").unwrap();
+        std::fs::write(h.join(".config/pw.ini"), "pw-home\n").unwrap();
+        let servers = h.join("loner-strike/servers");
+        symlink(el.join("a"), servers.join("a")).unwrap();
+        symlink(h.join(".config"), servers.join("into-home")).unwrap();
+        symlink("/etc", servers.join("system")).unwrap();
+        symlink(el.join("open/e"), servers.join("open")).unwrap();
+        // a game's link in its own folder, to another server's
+        symlink(el.join("b/cstrike"), el.join("a/game-made")).unwrap();
+        let wrap = d.join("wrap.py");
+        std::fs::write(&wrap, "import os, pwd, sys\nme = pwd.getpwuid(os.getuid())\nfake = pwd.struct_passwd((me.pw_name, me.pw_passwd, me.pw_uid, me.pw_gid, me.pw_gecos, sys.argv[1], me.pw_shell))\npwd.getpwuid = lambda u: fake\npwd.getpwall = lambda: [fake]\nprog = sys.argv[2]\nsys.argv = sys.argv[2:]\nexec(compile(open(prog).read(), prog, 'exec'))\n").unwrap();
+        std::fs::write(d.join("lsjail"), lsjail_py()).unwrap();
+        let rcon = lsrcon_sh!().split_once("<<'LSRCON'\n").unwrap().1;
+        let rcon = &rcon[..rcon.find("# the command: \"-\" reads it").unwrap()];
+        std::fs::write(d.join("lsrcon"), format!("{rcon}print('FOUND ' + pw)\n")).unwrap();
+        let run = |prog: &str, args: &[&std::path::Path]| {
+            let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(&wrap).arg(&h).arg(d.join(prog)).args(args).current_dir(&h).output().unwrap();
+            (o.status.code(), String::from_utf8_lossy(&o.stdout).to_string() + &String::from_utf8_lossy(&o.stderr))
+        };
+        let check = |p: &std::path::Path| run("lsjail", &[std::path::Path::new("--check"), p]);
+        // a server's own folder moved elsewhere, and all of ~/loner-strike moved: followed
+        assert_eq!(check(&servers.join("plain")).0, Some(0));
+        assert_eq!(check(&servers.join("a")), (Some(0), String::new()));
+        assert_eq!(check(&servers).0, Some(0));
+        // what the fence won't follow, and why
+        for (s, why) in [("into-home", "[moved:home]"), ("system", "[moved:"), ("open", "[moved:open]")] {
+            let (code, said) = check(&servers.join(s));
+            assert!(code == Some(1) && said.contains("leads to") && said.contains(why), "{s}: {said}");
+        }
+        let (code, said) = check(&servers.join("a/game-made"));
+        assert!(code == Some(1) && said.contains("[inside]"), "{said}");
+        // lsrcon: the password file in the server's own folder, moved or not
+        let pw = |s: &str, f: &str| run("lsrcon", &[std::path::Path::new("27015"), &std::path::Path::new("loner-strike/servers").join(s).join(f)]);
+        assert_eq!(pw("plain", "cstrike/pw.ini"), (Some(0), "FOUND pw-plain\n".into()));
+        assert_eq!(pw("a", "cstrike/pw.ini"), (Some(0), "FOUND pw-a\n".into()));
+        // never through a refused link, nor another server's through a link in its folder
+        for (s, f) in [("into-home", "pw.ini"), ("open", "cstrike/pw.ini"), ("a", "game-made/pw.ini")] {
+            assert_eq!(pw(s, f).0, Some(2), "{s}/{f}");
+        }
+        // two servers' folders that are one: neither is followed
+        symlink(el.join("a"), servers.join("twin")).unwrap();
+        for s in ["twin", "a"] {
+            let (code, said) = check(&servers.join(s));
+            assert!(code == Some(1) && said.contains("[moved:shared]"), "{s}: {said}");
+            assert_eq!(pw(s, "cstrike/pw.ini").0, Some(2), "{s}");
+        }
+        std::fs::remove_file(servers.join("twin")).unwrap();
+        // ~/loner-strike itself moved: the same
+        std::fs::rename(h.join("loner-strike"), d.join("old-ls")).unwrap();
+        symlink(el.join("ls"), h.join("loner-strike")).unwrap();
+        assert_eq!(check(&h.join("loner-strike/servers/m")).0, Some(0));
+        assert_eq!(pw("m", "cstrike/pw.ini"), (Some(0), "FOUND pw-m\n".into()));
+        std::fs::set_permissions(el.join("open"), std::fs::Permissions::from_mode(0o700)).unwrap();
         let _ = std::fs::remove_dir_all(&d);
     }
 

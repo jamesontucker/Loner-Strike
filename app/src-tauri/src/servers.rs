@@ -182,6 +182,15 @@ pub struct Entry {
     /// them?"); they become extra_folders only when the owner says so (a hacked game could have made them)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub suggested_folders: Vec<String>,
+    /// links found at that look the game can't follow any more and that can't be allowed (into the
+    /// home folder, a system folder, another server's...): said in its settings, so a map that no
+    /// longer opens has a reason (2.0 review R-016). Each "<link> -> <where it leads>"
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub blocked_links: Vec<String>,
+    /// why its service couldn't be written on its machine when that's for the owner to put right (a
+    /// folder of theirs linked where the fence won't follow: 2.0 review R-014); cleared once written
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub service_problem: String,
     /// How it was set up (template and mods), so a setup that stopped can run again
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub setup_with: Option<SetupWith>,
@@ -1355,7 +1364,7 @@ pub fn create(req: NewServer, client: Install, res: PathBuf) -> Result<(String, 
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -2138,13 +2147,23 @@ fn copy_navs(e: &Entry) {
 /// background sync, so a change made while the machine was away isn't lost.
 pub fn write_service(e: &Entry) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
-    let set = |stale: bool| {
-        if get(&e.id).is_some_and(|x| x.service_stale != stale) {
-            let _ = edit(|l| l.iter_mut().filter(|x| x.id == e.id).for_each(|x| x.service_stale = stale));
+    let set = |stale: bool, problem: &str| {
+        if get(&e.id).is_some_and(|x| x.service_stale != stale || x.service_problem != problem) {
+            let _ = edit(|l| {
+                l.iter_mut().filter(|x| x.id == e.id).for_each(|x| {
+                    x.service_stale = stale;
+                    x.service_problem = problem.to_string();
+                })
+            });
         }
     };
     // (from the list as it is now: the start options may have changed since `e` was read)
     let now = get(&e.id).unwrap_or_else(|| e.clone());
+    // (a unit from before 2.0's fence about to be replaced: the links in its folder the fence won't
+    // follow any more are looked at first, so its settings can say why a map no longer opens)
+    if !now.extra_folders_checked && !crate::remote::service_current(r, &now.id).unwrap_or(true) {
+        move_owner_links(&now);
+    }
     let mut said = String::new();
     let ok = crate::remote::exec_script(r, &now.id, &crate::remote::service_sh(&now.id, &now.game, &launch_args(&now), &now.connect()), |l| {
         said.push_str(l);
@@ -2152,18 +2171,51 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
     });
     match ok {
         Ok(0) => {
-            set(false);
+            set(false, "");
             Ok(())
         }
         Ok(_) => {
-            set(true);
+            // (a folder of the owner's linked where the fence won't follow: the unit from before stays,
+            // and it's said how to put it right, here and on the server's page)
+            if let Some(why) = moved_folder_refused(&said) {
+                set(true, &why);
+                return Err(why);
+            }
+            set(true, "");
             Err(crate::remote::problem(&said).unwrap_or_else(|| crate::i18n::Msg::new("servers.savedHereButServers", "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.").en()))
         }
         Err(err) => {
-            set(true);
+            set(true, "");
             Err(crate::i18n::Msg::new("servers.savedHereButServers2", "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.").arg("reason", &err).en())
         }
     }
+}
+
+/// The fence's refusal of a folder an owner moved with a link (lsjail's own line, from the unit's
+/// script: `lsjail: <path> leads to <real>, which isn't where it should be [moved:<why>]`), said
+/// plainly with what to do (2.0 review R-014). Only the kind of refusal and the two paths come from
+/// the machine; the words are the app's. None for anything else.
+fn moved_folder_refused(said: &str) -> Option<String> {
+    let line = said.lines().map(str::trim).find(|l| l.starts_with("lsjail: ") && l.contains(" leads to ") && l.contains("[moved:"))?;
+    let (path, rest) = line.strip_prefix("lsjail: ")?.split_once(" leads to ")?;
+    let (real, rest) = rest.split_once(", which isn't where it should be [moved:")?;
+    let why = match rest.trim_end_matches(']') {
+        "home" => crate::i18n::Msg::new("servers.movedHome", "that's the home folder, a folder above it, or a folder inside it on the same disk"),
+        "system" => crate::i18n::Msg::new("servers.movedSystem", "that's a system folder"),
+        "account" => crate::i18n::Msg::new("servers.movedAccount", "that's another account's home folder, or a folder that holds one"),
+        "open" => crate::i18n::Msg::new("servers.movedOpen", "another account can change a folder above it"),
+        "theirs" => crate::i18n::Msg::new("servers.movedTheirs", "that folder, or the link, isn't owned by the account Loner-Strike signs in as"),
+        "shared" => crate::i18n::Msg::new("servers.movedShared", "that's also another server's folder or one of Loner-Strike's own (or holds one)"),
+        _ => crate::i18n::Msg::new("servers.movedGone", "that folder isn't there"),
+    }
+    .en();
+    Some(
+        crate::i18n::Msg::new("servers.movedFolderRefused", "On the server's machine, {{path}} is a link to {{real}}, which the game's fence won't follow: {{why}}. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own, link it again, then start the server. Until then it keeps its service from the older Loner-Strike.")
+            .arg("path", path)
+            .arg("real", real)
+            .arg("why", &why)
+            .en(),
+    )
 }
 
 /// Puts this computer's copy of a server's files on its machine, all of it (setup).
@@ -2239,7 +2291,7 @@ pub fn create_remote(req: NewRemote, client: Install, res: PathBuf) -> Result<(S
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: true, suggested_folders: vec![],
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: true, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
     };
     make_server_dir(&entry)?;
     edit(|l| l.push(entry.clone()))?;
@@ -2945,7 +2997,7 @@ pub fn import(dir: &Path) -> Result<Value, String> {
         extra_args: String::new(), tick_rate: None,
         bots_when_empty: None,
         ls_listed: false,
-        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
+        public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
     };
     // name and password as the Friends tab keeps them (it writes friends.cfg only when
     // something changes there, so the server's own server.cfg keeps working meanwhile)
@@ -3854,7 +3906,7 @@ pub(crate) fn view(e: &Entry) -> Value {
            "unreachable": e.remote.as_ref().and_then(|_| unreachable(&e.id)),
            // on another machine the daily restart is done by the app: only while it's open
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
-           "service_stale": e.service_stale,
+           "service_stale": e.service_stale, "service_problem": e.service_problem, "blocked_links": e.blocked_links,
            // live bot voice lines paused by the game while it's busy (the frame time), as last asked
            "bot_voice_paused": e.remote.as_ref().filter(|_| e.botvoice.live).and_then(|_| crate::botvoice::linux::paused(&e.id)),
            "auto_update": e.auto_update != Some(false),
@@ -4141,6 +4193,8 @@ struct Change {
     extra_folders: Option<Vec<String>>,
     /// the folders found linked from its folder, put aside without allowing them
     dismiss_suggested: Option<bool>,
+    /// the note about links its game can't follow any more put aside (2.0 review R-016)
+    dismiss_blocked: Option<bool>,
 }
 
 /// The folders a Linux server's game may read besides its own, as the owner gives them: whole plain
@@ -4217,14 +4271,7 @@ print("LS-FOLDERS " + json.dumps(out))"#;
 /// The owner's other folders checked on the server's machine (FOLDER_CHECK_PY): Err with the first
 /// unsafe one, said plainly
 fn folders_ok_on_machine(e: &Entry, list: &[String]) -> Result<(), String> {
-    let Some(r) = e.remote.as_ref() else { return Ok(()) };
-    if list.is_empty() {
-        return Ok(());
-    }
-    let args: String = list.iter().map(|p| format!(" {}", crate::remote::shell_quote(p))).collect();
-    let (_, out) = crate::remote::exec_in_for(r, &e.id, &format!("/usr/bin/python3 -I -S -c {}{args}", crate::remote::shell_quote(FOLDER_CHECK_PY)))?;
-    let found: Vec<(String, String, String)> = out.lines().find_map(|l| l.strip_prefix("LS-FOLDERS ")).and_then(|j| serde_json::from_str(j).ok()).ok_or_else(|| crate::i18n::Msg::new("servers.extraFoldersNotChecked", "Couldn't check those folders on the server's machine, so nothing was changed. Try again.").en())?;
-    for (p, real, why) in found {
+    for (p, real, why) in folder_verdicts(e, list)? {
         match why.as_str() {
             "" => {}
             "missing" => return Err(crate::i18n::Msg::new("servers.extraFolderMissing", "{{path}} isn't on the server's machine.").arg("path", &p).en()),
@@ -4236,35 +4283,48 @@ fn folders_ok_on_machine(e: &Entry, list: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// Once, at a Linux server's next sync (2.0): links in its folder to folders elsewhere that the fence
-/// used to follow (the account's own, on another disk: an owner's maps kept there) are offered in its
-/// settings as suggested folders. Never allowed by themselves: the game could have made them. Unsafe ones (FOLDER_CHECK_PY)
-/// aren't even offered.
+/// FOLDER_CHECK_PY's answer for each folder, on the server's machine: (given, real, why or "")
+fn folder_verdicts(e: &Entry, list: &[String]) -> Result<Vec<(String, String, String)>, String> {
+    let Some(r) = e.remote.as_ref() else { return Ok(list.iter().map(|p| (p.clone(), p.clone(), String::new())).collect()) };
+    if list.is_empty() {
+        return Ok(vec![]);
+    }
+    let args: String = list.iter().map(|p| format!(" {}", crate::remote::shell_quote(p))).collect();
+    let (_, out) = crate::remote::exec_in_for(r, &e.id, &format!("/usr/bin/python3 -I -S -c {}{args}", crate::remote::shell_quote(FOLDER_CHECK_PY)))?;
+    out.lines().find_map(|l| l.strip_prefix("LS-FOLDERS ")).and_then(|j| serde_json::from_str(j).ok()).ok_or_else(|| crate::i18n::Msg::new("servers.extraFoldersNotChecked", "Couldn't check those folders on the server's machine, so nothing was changed. Try again.").en())
+}
+
+/// Once, at a Linux server's next sync or when its service from before 2.0's fence is first written
+/// again (2.0): links in its folder to anything elsewhere, which the fence no longer follows. Those
+/// to a folder that may be allowed (for a file, the folder it's in) are offered in its settings as
+/// suggested folders, never allowed by themselves (the game could have made them); the rest (into
+/// the home folder, a system folder, another server's...) are said there as links the game can't
+/// follow any more, so a map that no longer opens has a reason (2.0 review R-016).
 fn move_owner_links(e: &Entry) {
     if e.extra_folders_checked {
         return;
     }
-    let Some(offered) = suggested_links(e) else { return };
+    let Some((offered, blocked)) = suggested_links(e) else { return };
     let _ = edit(|l| {
         l.iter_mut().filter(|x| x.id == e.id).for_each(|x| {
             x.suggested_folders = offered.clone();
+            x.blocked_links = blocked.clone();
             x.extra_folders_checked = true;
         })
     });
 }
 
-/// The folders linked from a Linux server's folder that may be offered (never allowed by this)
-fn suggested_links(e: &Entry) -> Option<Vec<String>> {
-    let r = e.remote.as_ref()?;
-    const FIND: &str = r#"import json, os, sys
+/// The most links a look reports of each kind; past it, one line says how many more there are
+const LINKS_SAID: usize = 20;
+
+/// Every link in a Linux server's folder that leads out of it (a python program, python3 -I -S:
+/// argv the folder; prints LS-LINKS <json>: [[link from the folder, where it really leads, whether
+/// that's a folder]]). A link that leads nowhere is left out (it never worked).
+const LINKS_PY: &str = r#"import json, os, sys
 top = os.path.realpath(sys.argv[1])
-home = os.path.realpath(os.path.expanduser("~"))
-# (only what the old fence would have followed: the account's own, on a disk that's neither the
-# system's nor the home folder's)
-disks = {os.stat("/").st_dev, os.stat(home).st_dev}
 found = []
 def walk(d, n):
-    if n > 6 or len(found) >= 8:
+    if n > 8 or len(found) >= 500:
         return
     try:
         entries = list(os.scandir(d))
@@ -4274,19 +4334,67 @@ def walk(d, n):
         try:
             if e.is_symlink():
                 real = os.path.realpath(e.path)
-                st = os.stat(real)
-                if os.path.isdir(real) and not (real + "/").startswith(top + "/") and st.st_uid == os.getuid() and st.st_dev not in disks and real not in found:
-                    found.append(real)
+                if (real + "/").startswith(top + "/") or not os.path.exists(real):
+                    continue
+                found.append([os.path.relpath(e.path, sys.argv[1]), real, os.path.isdir(real)])
             elif e.is_dir(follow_symlinks=False):
                 walk(e.path, n + 1)
         except OSError:
             pass
-walk(top, 0)
+walk(sys.argv[1], 0)
 print("LS-LINKS " + json.dumps(found))"#;
-    let cmd = format!("/usr/bin/python3 -I -S -c {} \"$HOME\"/{}", crate::remote::shell_quote(FIND), crate::remote::shell_quote(&crate::remote::server_dir(&e.id)));
+
+/// The links out of a Linux server's folder (LINKS_PY), sorted: (folders that may be offered, "link ->
+/// where it leads" for the rest). None when the machine couldn't be asked.
+fn suggested_links(e: &Entry) -> Option<(Vec<String>, Vec<String>)> {
+    let r = e.remote.as_ref()?;
+    let cmd = format!("/usr/bin/python3 -I -S -c {} \"$HOME\"/{}", crate::remote::shell_quote(LINKS_PY), crate::remote::shell_quote(&crate::remote::server_dir(&e.id)));
     let Ok((0, out)) = crate::remote::exec_in_for(r, &e.id, &cmd) else { return None };
-    let found = out.lines().find_map(|l| l.strip_prefix("LS-LINKS ")).and_then(|j| serde_json::from_str::<Vec<String>>(j).ok())?;
-    Some(found.into_iter().filter(|f| extra_folders_ok(std::slice::from_ref(f)).is_ok() && folders_ok_on_machine(e, std::slice::from_ref(f)).is_ok() && !e.extra_folders.contains(f)).take(8).collect())
+    let found = out.lines().find_map(|l| l.strip_prefix("LS-LINKS ")).and_then(|j| serde_json::from_str::<Vec<(String, String, bool)>>(j).ok())?;
+    let mut candidates: Vec<String> = found.iter().map(|(_, real, dir)| link_folder(real, *dir)).filter(|f| extra_folders_ok(std::slice::from_ref(f)).is_ok()).collect();
+    candidates.sort();
+    candidates.dedup();
+    // (each one judged where it really is, on the machine, all in one go)
+    let safe: Vec<String> = folder_verdicts(e, &candidates).ok()?.into_iter().filter(|(_, _, why)| why.is_empty()).map(|(p, _, _)| p).collect();
+    Some(sort_links(&found, &safe, &e.extra_folders))
+}
+
+/// The folder a link's game would read: a file's link, the folder it's in
+fn link_folder(real: &str, dir: bool) -> String {
+    if dir {
+        return real.to_string();
+    }
+    real.rsplit_once('/').map(|(d, _)| if d.is_empty() { "/" } else { d }).unwrap_or(real).to_string()
+}
+
+/// The links found (link, where it leads, a folder?) sorted by the folders that may be allowed
+/// (`safe`): (those folders, offered once each and not already `allowed`; "link -> where" for the
+/// rest, the first LINKS_SAID and a line for more)
+fn sort_links(found: &[(String, String, bool)], safe: &[String], allowed: &[String]) -> (Vec<String>, Vec<String>) {
+    let (mut offered, mut blocked) = (Vec::new(), Vec::new());
+    for (link, real, dir) in found {
+        let f = link_folder(real, *dir);
+        if safe.contains(&f) {
+            if !allowed.contains(&f) && !offered.contains(&f) {
+                offered.push(f);
+            }
+        } else {
+            blocked.push(format!("{link} -> {real}"));
+        }
+    }
+    // (offered ones are buttons, each a folder: no line for more)
+    offered.truncate(LINKS_SAID);
+    (offered, said_up_to(blocked))
+}
+
+/// The first LINKS_SAID of a list, and a line for how many more there are
+fn said_up_to(mut list: Vec<String>) -> Vec<String> {
+    if list.len() > LINKS_SAID {
+        let more = list.len() - LINKS_SAID;
+        list.truncate(LINKS_SAID);
+        list.push(crate::i18n::Msg::new("servers.andMoreLinks", "and {{count}} more").arg("count", more).en());
+    }
+    list
 }
 
 /// What only the owner at the computer changes (the app window, or an AI agent of theirs there, which
@@ -4296,6 +4404,7 @@ fn owner_here_only(req: &mut Change, on_computer: bool, helper: bool) {
     if !on_computer || helper {
         req.extra_folders = None;
         req.dismiss_suggested = None;
+        req.dismiss_blocked = None;
     }
 }
 
@@ -4306,6 +4415,7 @@ fn phone_change(req: &mut Change) {
     // (nor which folders the game may read)
     req.extra_folders = None;
     req.dismiss_suggested = None;
+    req.dismiss_blocked = None;
 }
 
 async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, phone: Option<axum::Extension<crate::server::OnPhone>>, helper: Option<axum::Extension<crate::control::Helper>>, Json(req): Json<Change>) -> (StatusCode, Json<Value>) {
@@ -4451,6 +4561,9 @@ async fn api_change(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option
                 }
                 if req.dismiss_suggested == Some(true) {
                     e.suggested_folders.clear();
+                }
+                if req.dismiss_blocked == Some(true) {
+                    e.blocked_links.clear();
                 }
             }
         })?;
@@ -5088,6 +5201,15 @@ fn action_allowed(action: &str, on_computer: bool, on_phone: bool) -> bool {
 
 // ---- the security check (a server on a Linux machine) ------------------------------------
 
+/// A fence's refusal of a folder the owner moved with a link (~/loner-strike, its servers folder or
+/// a server's own folder) the fence won't follow (2.0 review R-014): the owner's doing, no hacking
+fn return_moved() -> &'static str {
+    "its folder on the machine (or Loner-Strike's) is a link to a place the game's fence won't follow (the home folder, a system folder, another server's, or one another account can change), so it refused to start it"
+}
+
+/// What to do about it
+const MOVED_TODO: &str = "Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own and link it again, or move it back. The server's settings say which link it is when it's next started.";
+
 /// What's checked on the machine, each with whether it's right and, if not, what the app can
 /// do about it ("fix": the item to send back) or what the person can.
 fn security_items(e: &Entry) -> Result<Value, String> {
@@ -5179,10 +5301,23 @@ fn security_items(e: &Entry) -> Result<Value, String> {
         };
         let why = match w {
             "link" => "one of its files or folders in the server's folder was replaced with a link to somewhere else (the game can do that; it may be hacked), so its fence refused to start it",
+            // (a folder the owner moved: no hacking in it)
+            "moved" => return_moved(),
             "home" => "it was asked to use the home folder itself, which its fence never allows",
             _ => "its fence refused to start it",
         };
+        let (todo, fix) = if w == "moved" { (MOVED_TODO, None) } else { (todo, fix) };
         health.push(item(&format!("fence-{n}"), &format!("{what} running"), false, &format!("{what} isn't running: {why}. {todo}"), fix));
+    }
+    // the game itself, the same way (only the kind of refusal comes from the machine)
+    if let Some(w) = kv.get("game_error").copied() {
+        let why = match w {
+            "moved" => format!("{} {}", return_moved(), MOVED_TODO),
+            "link" => "one of the folders it needs in the server's folder was replaced with a link to somewhere else (the game can do that; it may be hacked), so its fence won't start it. Reinstall the server's files (on the server's page) to put plain ones back.".to_string(),
+            "home" => "it was asked to use the home folder itself, which its fence never allows.".to_string(),
+            _ => "its fence won't start it.".to_string(),
+        };
+        health.push(item("fence-game", "The game running", false, &format!("The game isn't running: {why}"), None));
     }
     health.push(item("logs", "Logs kept in check", get("logs_timer") == "enabled",
         "Nothing trims the server's logs, so they grow until the disk is full. Loner-Strike can trim them once a day.", Some("security")));
@@ -5894,26 +6029,66 @@ mod tests {
         }
     }
 
+    /// (2.0 review R-016) Every link out of a server's folder is said after the upgrade: one to a
+    /// folder that may be allowed is offered (a file's: the folder it's in), the rest (into the home
+    /// folder, a system folder...) are listed as links the game can't follow, never dropped. As found
+    /// on the bench for a 1.1 server (the old look found none of these: same disk, home folder)
+    #[test]
+    fn every_link_out_is_offered_or_said() {
+        let found = [
+            ("cstrike/models_custom".to_string(), "/srv/fix3/content/models".to_string(), true),
+            ("cstrike/maps_custom".to_string(), "/home/fix3b/mymaps".to_string(), true),
+            ("cstrike/maps/fy_x.bsp".to_string(), "/home/fix3b/mymaps/fy_x.bsp".to_string(), false),
+            ("cstrike/sound/a.wav".to_string(), "/srv/fix3/content/sound/a.wav".to_string(), false),
+            ("cstrike/sound/b.wav".to_string(), "/srv/fix3/content/sound/b.wav".to_string(), false),
+        ];
+        // (what extra_folders_ok and the machine's check let through)
+        let candidates: Vec<String> = found.iter().map(|(_, r, d)| link_folder(r, *d)).filter(|f| extra_folders_ok(std::slice::from_ref(f)).is_ok()).collect();
+        assert_eq!(candidates, ["/srv/fix3/content/models", "/srv/fix3/content/sound", "/srv/fix3/content/sound"]);
+        let (offered, blocked) = sort_links(&found, &["/srv/fix3/content/models".into(), "/srv/fix3/content/sound".into()], &[]);
+        assert_eq!(offered, ["/srv/fix3/content/models", "/srv/fix3/content/sound"]);
+        assert_eq!(blocked, ["cstrike/maps_custom -> /home/fix3b/mymaps", "cstrike/maps/fy_x.bsp -> /home/fix3b/mymaps/fy_x.bsp"]);
+        // one allowed already isn't offered again
+        assert_eq!(sort_links(&found, &["/srv/fix3/content/models".into()], &["/srv/fix3/content/models".into()]).0, Vec::<String>::new());
+        // many: the first ones, and how many more
+        let many: Vec<(String, String, bool)> = (0..25).map(|i| (format!("cstrike/maps/m{i}.bsp"), format!("/home/u/m{i}.bsp"), false)).collect();
+        let (_, blocked) = sort_links(&many, &[], &[]);
+        assert_eq!((blocked.len(), blocked.last().map(String::as_str)), (LINKS_SAID + 1, Some("and 5 more")));
+        assert_eq!(link_folder("/x.bsp", false), "/");
+    }
+
+    /// (2.0 review R-014) The fence's refusal of a folder the owner moved, from the unit's script, said
+    /// with what to do (lsjail's line as it came on the bench); any other lsjail line isn't this
+    #[test]
+    fn a_moved_folder_the_fence_wont_follow_is_said_plainly() {
+        let said = "@@STEP x\nlsjail: /home/cs/loner-strike/servers/s1 leads to /home/cs/.config, which isn't where it should be [moved:home]\n";
+        let why = moved_folder_refused(said).unwrap();
+        assert!(why.contains("/home/cs/loner-strike/servers/s1 is a link to /home/cs/.config") && why.contains("inside it on the same disk") && why.contains("keeps its service from the older Loner-Strike") && !why.contains("hack"), "{why}");
+        assert!(moved_folder_refused("lsjail: /a leads to /b, which isn't where it should be [inside]\n").is_none());
+        assert!(moved_folder_refused("lsjail: /home/cs is the home folder or above it\n").is_none());
+        assert!(moved_folder_refused("").is_none());
+    }
+
     /// Which folders a game may read: only the owner at the computer changes them (or puts the offered
     /// ones aside); the phone and a co-host's request leave them as they are, the rest goes on
     #[test]
     fn only_the_owner_here_changes_what_a_game_may_read() {
-        let asked = || Change { name: Some("n".into()), extra_folders: Some(vec!["/mnt/maps".into()]), dismiss_suggested: Some(true), ..Default::default() };
+        let asked = || Change { name: Some("n".into()), extra_folders: Some(vec!["/mnt/maps".into()]), dismiss_suggested: Some(true), dismiss_blocked: Some(true), ..Default::default() };
         // the owner at the computer (the app window, or their agent there)
         let mut c = asked();
         owner_here_only(&mut c, true, false);
-        assert_eq!((c.extra_folders.as_deref(), c.dismiss_suggested), (Some(&["/mnt/maps".to_string()][..]), Some(true)));
+        assert_eq!((c.extra_folders.as_deref(), c.dismiss_suggested, c.dismiss_blocked), (Some(&["/mnt/maps".to_string()][..]), Some(true), Some(true)));
         // a co-host (shared control), even through the computer's own listener
         for (on_computer, helper) in [(true, true), (false, true)] {
             let mut c = asked();
             owner_here_only(&mut c, on_computer, helper);
-            assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.name.is_some(), "{on_computer} {helper}");
+            assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.dismiss_blocked.is_none() && c.name.is_some(), "{on_computer} {helper}");
         }
         // the owner's phone
         let mut c = asked();
         phone_change(&mut c);
         owner_here_only(&mut c, false, false);
-        assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.name.is_some());
+        assert!(c.extra_folders.is_none() && c.dismiss_suggested.is_none() && c.dismiss_blocked.is_none() && c.name.is_some());
     }
 
     #[test]
@@ -6053,7 +6228,7 @@ mod tests {
     fn slugs_are_unique() {
         let e = |id: &str| Entry {
             id: id.into(), name: String::new(), game: "cstrike".into(), port: 27015, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
+            bottle: None, visibility: default_visibility(), map: default_map(), maxplayers: 20, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
         };
         assert_eq!(slug("Friday Night Frags!", &[]), "friday-night-frags");
         assert_eq!(slug("Friday Night Frags", &[e("friday-night-frags")]), "friday-night-frags-2");
@@ -6135,7 +6310,7 @@ mod tests {
     fn listing_flags() {
         let mut e = Entry {
             id: "x".into(), name: "x".into(), game: "cstrike".into(), port: 27016, dir: PathBuf::new(), kind: String::new(),
-            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
+            bottle: None, visibility: "lan".into(), map: "de_dust2;quit".into(), maxplayers: 99, ready: true, imported: false, hltv: Default::default(), voice: Default::default(), chatty: Default::default(), botvoice: Default::default(), restart: None, remote: None, setup_with: None, listen_ip: String::new(), extra_args: String::new(), tick_rate: None, bots_when_empty: None, ls_listed: false, public_address: None, web_status: Default::default(), pending_restart: Default::default(), service_stale: false, keep_running: None, notify_joins: None, notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
         };
         let a = launch_args(&e).join(" ");
         assert!(a.contains("-nomaster") && a.contains("+sv_lan 1") && a.contains("+maxplayers 32") && a.contains("+map de_dust2") && !a.contains("quit"));

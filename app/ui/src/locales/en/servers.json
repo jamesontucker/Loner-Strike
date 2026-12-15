@@ -254,7 +254,10 @@
     "foundLinked": "These folders are linked from this server's folder. The game itself may have made those links.",
     "allowFolder": "Allow",
     "foundLinkedHow": "Allow only folders you made for this server yourself, like maps you keep on another disk. Allowed ones go in the list above; save to use them.",
-    "notThese": "Not these"
+    "notThese": "Not these",
+    "blockedLinks": "Its game can't follow these links in the server's folder any more: they lead into the home folder, a system folder or another server's folder, which its fence keeps it out of. Maps or models they lead to won't open.",
+    "blockedLinksHow": "Copy or move what they lead to into the server's folder, or into a folder of your own outside the home folder (like /mnt/maps) and allow that folder above.",
+    "gotIt": "Got it"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Saved, but {{server}} isn't on the server list yet: {{error}}",
