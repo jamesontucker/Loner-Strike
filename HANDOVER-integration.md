@@ -1892,7 +1892,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   reading, textures, save/export round trip by hand, walking the hills in the game).
 
 - **Map editor parity with Hammer 3.5 / J.A.C.K.: editor-parity-120** (editor parity agent, 2026-12-14; user approved all nine):
-  branch **editor-parity-120** (2 commits: 1f55403d2 code, f09a7b010 tests/docs) off **cut11-120 fd1d0847f**, worktree
+  branch **editor-parity-120** (3 commits: 1f55403d2 code, f09a7b010 tests/docs, c0c76f663 c13 follow-ups) off **cut11-120 fd1d0847f**, worktree
   ~/loner-strike-parity; PC tree S:\ls-agents\parity (repo, target, game copy hl, SDHLT in appdir; kept until merged).
   Report with evidence: ~/loner-strike-bench/EDITOR-PARITY-2.0.md items 1-9. All nine done:
   (1) compiler.fgd (14 SDHLT 1.3.1 entities, each found in the compiler's programs; cstrike.fgd's wrong SolidClass light_surface
@@ -1915,8 +1915,16 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   C:-path tests build paths with mixed slashes). tsc 0. Playwright editor-parity (10 tests) + the new coverage cases + both guard
   tests: 44/44 at 1440 and 1024; screenshots ~/loner-strike-bench/editor-parity-shots. Broader run (1440, the whole
   editor-coverage-commands/keys/panels, editor-stock-entities, editor-batch, editor-ux, editor-checks + parity): 299 passed, 2
-  failed, both not this branch's (editor-ux expects a "Playtest" bar button the base labels "Test in Play"; editor-checks'
-  WebKit case: no WebKit on the PC).
+  failed, both not this branch's (editor-ux's stale "Playtest" label, fixed in c0c76f663; editor-checks' WebKit case: no
+  WebKit on the PC).
+  **c13 follow-ups (c0c76f663, coordinator 2026-12-14):** compiler-only point entities SDHLT leaves in the map
+  (info_compile_parameters, info_overview_point, info_portal, info_minlights/smoothvalue/translucent/angularfade,
+  info_chopscale) are cut from the BSP entity lump after the last stage (in place, quote-aware); SDHLT itself deletes
+  info_hullshape and converts light_surface/shadow/bounce and info_sunlight; info_texlights goes to <map>.rad. Real compile
+  with all of them placed: none left in the lump; hidden hlds (-nomaster +sv_lan 1 +ip 127.0.0.1): 0 "Can't init" lines.
+  Found on the way: an info_compile_parameters without cliptype made CSG use "smallest" (a missing key is 0) over the
+  profile; cliptype/noclipeconomy/noskyclip/nocliphull are now filled from the profile. editor-ux "Test in Play" label fixed.
+  Rerun: real_compile_editor_parity + compileprofiles 9/9; Playwright editor-parity + editor-ux 28/28 at 1440 and 1024.
   **Merge notes (shared files, small hunks):** editor/fgd.rs (EXTRA_FGDS + helper fields), cstrike.fgd (1 line), history.rs (Tie),
   bulk.rs (duplicate link), tools/editor.rs (mod parity + route merge, Session::wads adds sdhlt.wad, api_wads/api_tex decals,
   api_textures `used`), compile.rs (StartReq.profile, Plan.recipe, run_stage flags, detail/params/texlights before map_text,
