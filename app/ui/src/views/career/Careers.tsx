@@ -250,8 +250,6 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
   );
 }
 
-/** A career's More menu: what the old career header's menu did (export, roster, easing the
- *  consequences, Real time to your own pace, the Hardcore transfer, the world code, delete) */
 /** A Hardcore career's transfer file, kept in the career's folder by the app (R-006): saved where
  *  the person picks through the computer's file dialog, or as a download on a phone. `save(file)`
  *  right after the transfer (the file it answered with), `again()` for a career that moved. */
@@ -290,6 +288,8 @@ export function MovedPanel({ s }: { s: Pick<Summary, "id" | "tag"> }) {
   );
 }
 
+/** A career's More menu: what the old career header's menu did (export, roster, easing the
+ *  consequences, Real time to your own pace, the Hardcore transfer, the world code, delete) */
 export function CareerMore({ s, view, current, reload, onDeleted, setView, openSettings }: { s: Summary; view?: View | null; current?: boolean; reload: () => void; onDeleted: (id: string) => void; setView?: (v: View) => void; /** opens this career on its Settings */ openSettings?: () => void }) {
   const { t } = useT("career");
   const ask = useConfirm();
