@@ -1062,7 +1062,8 @@
     "oldRival": "Remembers {{clan}} from before"
   },
   "errors": {
-    "unreachable": "Loner-Strike didn't answer. Is the app still running?"
+    "unreachable": "Loner-Strike didn't answer. Is the app still running?",
+    "fileTooBig": "That career file is too big to import."
   },
   "coach": {
     "keepOpenings": "{{name}} won {{won}} opening duels and lost {{lost}}. Let them go first.",
@@ -2063,8 +2064,12 @@
     "transferOk": "Make the transfer file",
     "transferring": "Making the file…",
     "transferred": "Transfer file saved. Import it on the other computer to go on there.",
+    "transferredTo": "Saved the transfer file as {{file}}. Import it on the other computer to go on there.",
+    "transferKept": "The transfer file is kept in this career's folder. Save it again from the career's page or its More menu.",
+    "saveAgain": "Save the transfer file again",
+    "savingFile": "Saving the file…",
     "movedTitle": "This career moved",
-    "movedText": "Its transfer file was made, so it's played on another computer now. You can delete it here from the menu.",
+    "movedText": "Its transfer file was made, so it's played on another computer now. If the file got lost, save it again here. You can delete the career from the menu.",
     "lastStop": "Hardcore: leaving this night counted once already. If you leave it again, it's a forfeit. A crash never counts.",
     "noStartOver": "Results stick on this level: it goes on from where it stopped.",
     "forfeited": "Forfeit: the night was left a second time, and the league gave it to the other clan.",

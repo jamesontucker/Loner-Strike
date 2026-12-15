@@ -1696,6 +1696,16 @@ fn career_talked_routes_follow_the_policy() {
     }
 }
 
+/// R-006: a moved Hardcore career's transfer file again: reading it is free, saving it where the
+/// person picks is a plain change (nothing in the career changes); making one still asks
+#[test]
+fn career_transfer_file_routes_follow_the_policy() {
+    let none = json!({});
+    assert_eq!(routes::policy("GET", "/api/career/c-1/transfer-file", &none), routes::Policy::Read);
+    assert_eq!(routes::policy("POST", "/api/career/c-1/transfer-file/save", &none), routes::Policy::Change);
+    assert!(matches!(routes::policy("POST", "/api/career/c-1/transfer", &none), routes::Policy::Ask(_)));
+}
+
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
 /// is a change, removing one asks, the whole-list save asks (a weapon left out is removed), and
 /// sending to servers and publishing ask; nothing about weapons is let through unlisted.

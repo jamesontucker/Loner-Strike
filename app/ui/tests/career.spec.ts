@@ -37,7 +37,8 @@ function career(views: Record<string, unknown>, start: string, posts: [string, u
         return (views[now] = v);
       }
       if (path.endsWith("/replay")) return (now = "after-scrim"), views[now];
-      if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" } };
+      if (path.endsWith("/transfer")) return { ok: true, file: { format: "lscareer", transfer: "ab12" }, name: "transfer-ab12.lscareer", path: "/fake/careers/c-20430-1/transfer-ab12.lscareer" };
+      if (path.endsWith("/transfer-file/save")) return { ok: true, file: "BH-transfer.lscareer", path: "/fake/BH-transfer.lscareer" };
       if (path.endsWith("/go-on")) return (now = "next-season"), views[now];
       if (path.endsWith("/league")) {
         const v = structuredClone(views[now]) as { career: { league: { paused?: boolean; running: unknown } } };
@@ -578,8 +579,10 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("the career stops on this computer");
   await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
-  await expect.poll(() => c.posts.length).toBe(1);
-  expect(c.posts[0][0]).toBe("/api/career/c-20430-1/transfer");
+  // (the app keeps the file in the career's folder, then the computer's save dialog: R-006)
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts.map((p) => p[0])).toEqual(["/api/career/c-20430-1/transfer", "/api/career/c-20430-1/transfer-file/save"]);
+  await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
   // easing it: More's "Settings…" opens the career's own Settings, where the consequences are
   await page.getByRole("button", { name: "More for Basement Heroes" }).click();
   await page.getByRole("menuitem", { name: "Settings…" }).click();
@@ -587,10 +590,41 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await page.locator(".rooms-this").getByRole("button", { name: "Make it Standard" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("The Hardcore badge goes for good");
   await page.getByRole("alertdialog").getByRole("button", { name: "Make it Standard" }).click();
-  await expect.poll(() => c.posts.length).toBe(2);
-  expect(c.posts[1]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
+  await expect.poll(() => c.posts.length).toBe(3);
+  expect(c.posts[2]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
   // (Standard, the default, has no badge inside the career)
   await expect(page.locator(".career-season-line .career-badge")).toHaveText("Was Hardcore");
+});
+
+test("Hardcore transfer: a cancelled save keeps the file, and a moved career saves it again", async ({ page }) => {
+  const views = VIEWS();
+  const c = career(views, "hardcore-warn");
+  let saves = 0;
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path.endsWith("/transfer")) {
+      // (as the app: the career is locked as moved once its file is written)
+      const v = structuredClone(views["hardcore-warn"]) as { consequences: Record<string, unknown> };
+      v.consequences.moved = { at: 5, tid: "ab12" };
+      views["hardcore-warn"] = v;
+    }
+    if (path.endsWith("/transfer-file/save")) {
+      c.posts.push([path, body]);
+      return ++saves === 1 ? { cancelled: true, kept: "/fake/careers/c-20430-1/transfer-ab12.lscareer" } : { ok: true, file: "BH-transfer.lscareer", path: "/fake/BH-transfer.lscareer" };
+    }
+    return c.handle(path, post, body);
+  };
+  await open(page, { section: "career", handle });
+  await page.locator(".career-menu-who").click();
+  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
+  await expect(page.getByText("The transfer file is kept in this career's folder.")).toBeVisible();
+  // the moved career's page: locked, with the file to save again
+  const moved = page.locator(".career-moved");
+  await expect(moved).toContainText("This career moved");
+  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
+  await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
+  expect(c.posts.filter((p) => p[0].endsWith("/transfer-file/save")).length).toBe(2);
 });
 
 test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standard", async ({ page }) => {

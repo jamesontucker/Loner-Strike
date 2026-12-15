@@ -223,9 +223,10 @@ fn mark_used(root: &Path, tid: &str) -> Result<(), String> {
     crate::sys::write_atomic(&used_file(root), serde_json::to_string(&all).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())
 }
 
-/// Hardcore's only copy: the transfer file's career (with a fresh one-time id), and the career
-/// here locked (moved). The id is remembered here, so this file can't come back to this computer.
-pub fn transfer(root: &Path, c: &mut Career) -> Result<String, String> {
+/// Hardcore's only copy, step one: a fresh one-time id in the career (for its transfer file),
+/// after checking it can move. Nothing is kept yet: commit_transfer remembers the id once the
+/// file is safely written, and lock_moved stops the career here (mod.rs api_transfer).
+pub fn begin_transfer(c: &mut Career) -> Result<String, String> {
     check_open(c)?;
     if !hardcore(c) {
         return Err(crate::i18n::Msg::new("career.transferHardcore", "Only a Hardcore career moves with a transfer file. Export this one instead.").en());
@@ -235,9 +236,20 @@ pub fn transfer(root: &Path, c: &mut Career) -> Result<String, String> {
     }
     use rand::Rng;
     let tid: String = (0..16).map(|_| format!("{:x}", rand::thread_rng().gen_range(0..16u8))).collect();
-    mark_used(root, &tid)?;
     c.extra.insert("transfer".into(), json!(tid));
     Ok(tid)
+}
+
+/// The transfer id remembered here, so its file can't come back to this computer
+pub fn commit_transfer(root: &Path, tid: &str) -> Result<(), String> {
+    mark_used(root, tid)
+}
+
+/// The transfer file a moved career keeps in its own folder (its tid: what lock_moved wrote), so
+/// a lost download or a cancelled save can be made again (R-006)
+pub fn moved_tid(c: &Career) -> Option<String> {
+    let t = c.extra.get("moved")?.get("tid")?.as_str()?;
+    (t.len() == 16 && t.bytes().all(|b| b.is_ascii_hexdigit())).then(|| t.to_string())
 }
 
 /// After the file is made: the career here stops
@@ -572,10 +584,13 @@ mod tests {
     fn a_transfer_goes_one_way() {
         let root = scratch("transfer");
         let mut c = career("hardcore");
-        let tid = transfer(&root, &mut c).unwrap();
+        let tid = begin_transfer(&mut c).unwrap();
+        commit_transfer(&root, &tid).unwrap();
         let file = json!({"format": "lscareer", "transfer": tid, "career": c.clone()});
+        assert_eq!(moved_tid(&c), None, "not moved before it's locked");
         lock_moved(&mut c, &tid, 5);
         assert!(check_open(&c).is_err(), "locked here");
+        assert_eq!(moved_tid(&c).as_deref(), Some(tid.as_str()));
         // the file can't come back to this computer
         let mut back: Career = serde_json::from_value(file["career"].clone()).unwrap();
         assert!(accept_import(&root, &mut back, &file).is_err());
@@ -591,7 +606,7 @@ mod tests {
         assert!(accept_import(&scratch("plain"), &mut plain, &json!({"format": "lscareer"})).is_err());
         // Standard careers move freely, and have no transfer
         let mut s = career("standard");
-        assert!(transfer(&root, &mut s).is_err());
+        assert!(begin_transfer(&mut s).is_err());
         assert!(accept_import(&root, &mut s, &json!({})).is_ok());
     }
 

@@ -603,9 +603,10 @@ export function FilePick({ label, accept, disabled, onText, link, children }: { 
   );
 }
 
-/** Saves text as a file the person keeps */
-export function saveFile(name: string, data: unknown) {
-  const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+/** Saves text as a file the person keeps. `compact`: no indenting (career and transfer files,
+ *  which grow with every season: indenting alone can double them, R-003) */
+export function saveFile(name: string, data: unknown, compact = false) {
+  const blob = new Blob([compact ? JSON.stringify(data) : JSON.stringify(data, null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;

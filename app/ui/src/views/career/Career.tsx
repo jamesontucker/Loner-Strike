@@ -13,7 +13,7 @@ import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from 
 import NewCareer from "./NewCareer";
 import Fund from "./Fund";
 import { syncCrests } from "./crestFiles";
-import Careers from "./Careers";
+import Careers, { MovedPanel } from "./Careers";
 import Week from "./Week";
 import MatchNightPage from "./MatchNight";
 import ResultPage from "./ResultPage";
@@ -42,6 +42,14 @@ import { divName } from "./league/names";
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
 /** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
 const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
+
+/** A career file to the app (Import a career). The reply's status is read first: a file past the
+ *  app's size limit comes back as a 413 with no JSON, which is "too big", not "unreachable" (R-003). */
+async function sendCareerFile(text: string, tooBig: string): Promise<View | Fail> {
+  const r = await fetch("/api/career/import", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify({ text }) });
+  if (r.status === 413) return { ok: false, error: tooBig };
+  return (await r.json()) as View | Fail;
+}
 
 function saved(key: string, fallback: string) {
   try {
@@ -268,7 +276,7 @@ export default function Career() {
   /** a career file (Export this career) back into the app */
   const importCareer = (text: string) =>
     run("career:new", async () => {
-      const r = await postJson<View | { ok: false; error: string }>("/api/career/import", { text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await sendCareerFile(text, t("errors.fileTooBig")).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.imported"));
       setCreating(false);
@@ -332,7 +340,7 @@ export default function Career() {
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
-  if (fate?.moved) return <div className="career">{bare}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
+  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} /></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);
