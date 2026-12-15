@@ -453,9 +453,12 @@ public task_lk_judge()
 		locker_write()
 }
 
-// A gun the person dropped reaching the bot it was promised to
+// A gun the person dropped reaching the bot it was promised to: taken, not just walked over (a
+// bot whose slot is full touches the box and leaves it; the game removes a box it takes from)
 public fw_lk_box_touch(box, toucher)
 {
+	if (!pev_valid(box) || !(pev(box, pev_flags) & FL_KILLME))
+		return HAM_IGNORED
 	// (a drop promised in Play, outside Career: gm_botchat.sma promise_*)
 	promise_box_touch(box, toucher)
 	if (!g_LkOn || toucher < 1 || toucher > MaxClients || !is_user_bot(toucher) || !is_user_alive(toucher))

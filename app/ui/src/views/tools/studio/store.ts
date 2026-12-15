@@ -2,7 +2,7 @@
 // what's selected, and the Playtest's debug state.
 
 import { create } from "zustand";
-import { emptyHistory, record, redo, undo, type History } from "./graphOps";
+import { emptyHistory, patchEverywhere, record, redo, undo, type History } from "./graphOps";
 import type { Graph } from "./schema";
 import type { Problem, TestRunState } from "./studioApi";
 import { applyEvents, emptyDebug, type DebugState } from "./debugState";
@@ -73,6 +73,10 @@ type Studio = {
   undo: () => void;
   redo: () => void;
   markSaved: () => void;
+  /** A change saved to the open graph's file from outside the Studio (Weapon or Class Studio's
+   *  Modes lists, R-026): put in the graph, what was saved and the undo steps alike, so it
+   *  neither makes the graph dirty nor comes undone, and a later Save keeps it. Only for `mode`. */
+  patchOutside: (mode: string, f: (g: Graph) => Graph) => void;
   setProblems: (p: Problem[]) => void;
   select: (ids: string[]) => void;
   startPlaying: (mode: string) => void;
@@ -199,6 +203,11 @@ export const useStudio = create<Studio>((set, get) => ({
     if (r) set({ graph: r.graph, history: r.history, ...keepTabs(r.graph, get().tab, get().tabs) });
   },
   markSaved: () => set({ saved: get().graph }),
+  patchOutside: (mode, f) => {
+    const { graph, saved, history } = get();
+    if (!graph || graph.mode.id !== mode) return;
+    set(patchEverywhere({ graph, saved, history }, f));
+  },
   setProblems: (problems) => set({ problems }),
   // (nothing picked: Details goes back to the mode itself, not the last My mode item)
   select: (selected) => set(selected.length ? { selected, selectedVar: null, funcFocus: null, modeShown: false } : { selected, part: null, selectedVar: null }),

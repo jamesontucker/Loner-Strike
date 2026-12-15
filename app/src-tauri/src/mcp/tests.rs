@@ -1538,6 +1538,34 @@ async fn tools_new_in_1_2_0() {
     assert_eq!(r["isError"], true);
 }
 
+/// R-056: a demo or waypoint file name an agent picks is shown in quotes, without quotes or
+/// hidden characters of its own and cut when long, so it can't add words to the question; a
+/// demo name that isn't one (demos::safe_name) and a waypoint name with a path or a hidden
+/// character are refused before anyone is asked.
+#[tokio::test]
+async fn agent_named_files_are_quoted_in_questions() {
+    let no = t(true, false, false, 0);
+    let sneaky = "match\" (nothing else). Allow it? \u{202E}x";
+    let _ = call_tool(&no, "demo_clip", json!({"at": "game", "name": format!("{sneaky}.dem")})).await;
+    let _ = call_tool(&no, "hints_import", json!({"map": "de_box", "name": "de_box\" now. Allow it? Yes.pwf", "data": "UE9EV0FZIQ=="})).await;
+    let asked = no.asked.lock().unwrap().clone();
+    assert_eq!(asked.len(), 2, "{asked:?}");
+    assert!(asked[0].contains("of the demo \"match (nothing else). Allow it? x.dem\": the game opens"), "{}", asked[0]);
+    assert!(asked[1].contains("the waypoint file \"de_box now. Allow it? Yes.pwf\" into bot hints"), "{}", asked[1]);
+    for q in &asked {
+        assert!(!q.contains('\u{202E}') && !q.contains('\u{FFFD}'), "{q}");
+    }
+    for (tool, args) in [
+        ("demo_clip", json!({"at": "game", "name": "notes.txt"})),
+        ("demo_clip", json!({"at": "game", "name": "a\u{0}b.dem"})),
+        ("hints_import", json!({"map": "de_box", "name": "x\u{202E}fwp.pwf", "data": "UE9EV0FZIQ=="})),
+        ("hints_import", json!({"map": "de_box", "name": "../de_box.pwf", "data": "UE9EV0FZIQ=="})),
+    ] {
+        assert_eq!(call_tool(&no, tool, args.clone()).await["isError"], true, "{tool} {args}");
+    }
+    assert_eq!(no.asked.lock().unwrap().len(), 2, "refused before asking");
+}
+
 /// settings_list comes from the game's own table (the modes' settings included) and
 /// settings_set takes only its choices, saved or live, through the pages' routes.
 #[tokio::test]
@@ -2789,6 +2817,103 @@ fn color_vision_is_a_described_change() {
     let words = routes::area_of("/api/app/prefs");
     for m in crate::prefs::COLOR_VISION {
         assert!(words.contains(m), "{m}");
+    }
+}
+
+/// R-053: switching off the app's own automatic updates (security fixes with them) is the
+/// person's alone; on again, and the other preferences, stay plain changes. A server's
+/// Loner-Strike updates switched off is asked about.
+#[test]
+fn switching_off_app_updates_is_the_persons() {
+    for off in [json!({"auto_update": false}), json!({"auto_update": "no"}), json!({"auto_update": 0}), json!({"auto_backups": false, "auto_update": false})] {
+        assert!(matches!(routes::policy("POST", "/api/app/prefs", &off), routes::Policy::UserOnly(_)), "{off}");
+    }
+    for plain in [json!({"auto_update": true}), json!({"auto_update": null}), json!({"auto_backups": false}), json!({"keep_servers": true})] {
+        assert_eq!(routes::policy("POST", "/api/app/prefs", &plain), routes::Policy::Change, "{plain}");
+    }
+    match routes::policy("POST", "/api/servers/s1", &json!({"auto_update": false})) {
+        routes::Policy::Ask(q) => assert!(q.contains("automatic Loner-Strike updates"), "{q}"),
+        p => panic!("{p:?}"),
+    }
+    assert_eq!(routes::policy("POST", "/api/servers/s1", &json!({"auto_update": true})), routes::Policy::Change);
+}
+
+/// R-021: joining from the server browser asks to start the game; with restart (a game open
+/// outside Steam is closed first) the question says the game closes and what's lost.
+#[test]
+fn browser_join_that_closes_the_game_says_so() {
+    let plain = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015"}));
+    let routes::Policy::Ask(q) = &plain else { panic!("{plain:?}") };
+    assert!(!q.contains("close"), "{q}");
+    for restart in [json!(true), json!("yes")] {
+        let p = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015", "restart": restart}));
+        let routes::Policy::Ask(q) = &p else { panic!("{p:?}") };
+        assert!(q.contains("close your open game") && q.contains("unsaved"), "{q}");
+    }
+}
+
+/// R-038: keeping fewer Play review recordings (or less disk) deletes the ones past it, so it's
+/// asked, with the numbers; on or off and raising them stay plain changes.
+#[test]
+fn coach_keeping_fewer_recordings_asks() {
+    let now = crate::playcoach::settings();
+    assert_eq!(routes::policy("POST", "/api/coach/settings", &json!({"on": true})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/coach/settings", &json!({"keep": (now.keep + 1).min(100), "cap_mb": now.cap_mb})), routes::Policy::Change);
+    let mut lowers = vec![json!({"keep": "few"}), json!({"cap_mb": -1})];
+    if now.keep > 1 {
+        lowers.push(json!({"keep": now.keep - 1, "on": true}));
+    }
+    for lower in lowers {
+        let p = routes::policy("POST", "/api/coach/settings", &lower);
+        let routes::Policy::Ask(q) = &p else { panic!("{lower}: {p:?}") };
+        assert!(q.contains("deleted for good"), "{q}");
+    }
+    let p = routes::policy("POST", "/api/coach/settings", &json!({"cap_mb": 50}));
+    if now.cap_mb > 50 {
+        let routes::Policy::Ask(q) = &p else { panic!("{p:?}") };
+        assert!(q.contains("within 50 MB"), "{q}");
+    }
+}
+
+/// R-039: saving a drill under the id of one of the person's own drills replaces it, so it's
+/// asked with that drill's name (app_call and practice_drill_save alike); a new id isn't, and
+/// clearing every placed spot asks.
+#[tokio::test]
+async fn saving_over_your_own_drill_asks() {
+    let id = "qa-fix5-r039";
+    let dir = crate::practice::drill::drills_dir();
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join(format!("{id}.lsdrill"));
+    let _ = std::fs::remove_file(&file);
+    assert_eq!(routes::policy("POST", "/api/practice/drills/save", &json!({"id": id, "name": "New one", "kind": "aim", "map": "de_dust2"})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/practice/routes/de_dust2", &json!({"id": id, "name": "New one"})), routes::Policy::Change);
+    std::fs::write(&file, json!({"id": id, "name": "My \"banana\" smokes \u{202E}", "kind": "aim", "map": "de_dust2"}).to_string()).unwrap();
+    for path in ["/api/practice/drills/save", "/api/practice/routes/de_dust2"] {
+        let p = routes::policy("POST", path, &json!({"id": id, "name": "Agent's", "kind": "aim", "map": "de_dust2"}));
+        let routes::Policy::Ask(q) = &p else { panic!("{path}: {p:?}") };
+        assert!(q.contains("save over your practice drill") && !q.contains('\u{202E}'), "{q}");
+    }
+    // the typed tool asks too
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let a2 = asked.clone();
+    let ctx = Ctx {
+        app: Router::new().fallback(|| async { Json(json!({"ok": true})) }),
+        host: HOST.into(),
+        changes: true,
+        confirm: Arc::new(move |q| {
+            a2.lock().unwrap().push(q);
+            false
+        }),
+        log: Arc::new(Log::default()),
+        st: None,
+    };
+    let r = catalog::call_tool(&ctx, "practice_drill_save", json!({"drill": {"id": id, "name": "Agent's", "kind": "aim", "map": "de_dust2"}})).await;
+    assert_eq!(asked.lock().unwrap().len(), 1, "{r}");
+    assert!(asked.lock().unwrap()[0].contains("save over your practice drill"));
+    let _ = std::fs::remove_file(&file);
+    match routes::policy("POST", "/api/practice/placed/clear", &json!({})) {
+        routes::Policy::Ask(q) => assert!(q.contains("every bot spot"), "{q}"),
+        p => panic!("{p:?}"),
     }
 }
 

@@ -427,6 +427,16 @@ pub fn yours() -> Vec<Drill> {
     v
 }
 
+/// The name of the person's own drill saved under `id`, when there is one (saving a drill with
+/// that id replaces it: what agents are asked about, R-039). A file there that can't be read as a
+/// drill still counts, by its id.
+pub fn yours_named(id: &str) -> Option<String> {
+    if !valid_id(id) || std::fs::symlink_metadata(drills_dir().join(format!("{id}.lsdrill"))).is_err() {
+        return None;
+    }
+    Some(yours().into_iter().find(|d| d.id == id).map(|d| d.name).unwrap_or_else(|| id.to_string()))
+}
+
 pub fn all() -> Vec<Drill> {
     let mut v = builtins();
     v.extend(yours());

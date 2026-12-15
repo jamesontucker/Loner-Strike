@@ -240,7 +240,7 @@ pub fn copy_new(from: &Path, to: &Path, files: &[String], only: Option<&dyn Fn(&
         if let Err(e) = done {
             let _ = std::fs::remove_file(&dest);
             undo(&wrote);
-            return Err(format!("Couldn't copy {rel} ({e})."));
+            return Err(crate::i18n::Msg::new("tools.classes.send.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en());
         }
         wrote.push(rel.clone());
     }

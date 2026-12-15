@@ -2,7 +2,7 @@
 //! (with the coach's answer to "why did we lose round N?"), and turning the coach on or off.
 //! "Why do I keep losing on dust2?" works with these alone: coach_reviews, then coach_review.
 
-use super::catalog::{err, get, obj, post, Done, Kind, Spec};
+use super::catalog::{ask, err, get, obj, post, Done, Kind, Spec};
 use super::Ctx;
 use serde_json::{json, Value};
 
@@ -25,13 +25,13 @@ pub fn specs() -> Vec<Spec> {
                 "round": {"type": "integer", "minimum": 1, "description": "Also the coach's answer to why this round (1 = the first) was won or lost"},
             }), &["id"]),
             description: "One match review in full: the score, both sides' players (kills, deaths, headshots, damage, opening duels, clutches, multi-kills), the coach's notes (keep doing this / this cost you / try next time, with their rounds), the biggest swing rounds, tips for the person, and every round: who won and how it ended, your side, each death (seconds in, who killed whom with what, where, traded or not), trades, grenades thrown and HE damage per side, each side's average gear value, money and buy (full, save, force), the plans the bots picked, and why it went that way. Text keys (coach.*, why.*, swing.*, tip.*) come with their values." },
-        Spec { name: "coach_set", title: "Coach: on or off", kind: Change,
+        Spec { name: "coach_set", title: "Coach: on or off", kind: Risky,
             schema: || obj(json!({
                 "on": {"type": "boolean", "description": "Record and review the person's next Classic Quick play games"},
                 "keep": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Recordings kept for Replay (the newest; reviews stay without them)"},
                 "cap_mb": {"type": "integer", "minimum": 50, "maximum": 5000, "description": "The most disk the recordings may use, in MB (the oldest go first)"},
             }), &[]),
-            description: "Turns the coach for Play games on or off and sets how many recordings it keeps. It takes effect from the next game started from Play." },
+            description: "Turns the coach for Play games on or off and sets how many recordings it keeps. It takes effect from the next game started from Play. Keeping fewer recordings or less disk than now deletes the older recordings past it (their reviews stay without Replay), so that asks the person first; on or off and raising them don't." },
     ]
 }
 
@@ -56,6 +56,10 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             }
             if body.is_empty() {
                 return Err(err("Say on, keep or cap_mb."));
+            }
+            // (R-038: keeping fewer deletes recordings, as app_call asks too)
+            if crate::playcoach::lowers_kept(body.get("keep"), body.get("cap_mb")) {
+                ask(ctx, format!("An AI agent wants to {}. Allow it?", crate::playcoach::lower_question(body.get("keep"), body.get("cap_mb")))).await?;
             }
             post(ctx, "/api/coach/settings", Value::Object(body)).await
         }

@@ -192,7 +192,8 @@
     "linuxPackNotWhole": "The voice pack didn't download whole.",
     "linuxPackUnpack": "The voice pack couldn't be unpacked.",
     "linuxServiceStays": "Its service couldn't be removed.",
-    "linuxSetUpFailed": "Couldn't set up bot voices on the server ({{reason}}). Try again."
+    "linuxSetUpFailed": "Couldn't set up bot voices on the server ({{reason}}). Try again.",
+    "modelStillStopping": "The voice model's download is still stopping. Try again in a minute."
   },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",
@@ -721,7 +722,8 @@
   },
   "downloads": {
     "couldntDownload": "Couldn't download {{what}} ({{reason}}). It tries again by itself while Loner-Strike is open.",
-    "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself."
+    "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself.",
+    "stillStopping": "The download of {{what}} is still stopping. Try again in a minute."
   },
   "editor": {
     "bulk": {
@@ -1115,6 +1117,7 @@
     "noPlugins": "There's no plugin in {{name}} that can be added. Maps, models and sounds on their own go in with Get maps & more, Add from a file.",
     "notInPack": "{{name}} isn't in this pack.",
     "onlyModule": "There's no plugin in {{name}} that can be added. It has an AMX Mod X module or Metamod plugin ({{modules}}), and those aren't supported.",
+    "otherPicked": "{{error}} Another pack was picked meanwhile, so add this one again to try again.",
     "packsOwn": "{{name}}.amxx is already there from {{pack}}. Remove {{pack}} first to use this one.",
     "pickAgain": "That pack isn't waiting any more. Add it again.",
     "pickOne": "Pick at least one plugin to load.",
@@ -1284,6 +1287,10 @@
     "couldntUnpackOnServer": "Couldn't put the files in place on the server ({{reason}}).",
     "diskFull": "The machine's disk is full. Free some space on it, then try again.",
     "keyFileIsnt": "The key file {{key}} isn't there.",
+    "lsrconNotUpdated": "Couldn't update Loner-Strike's console helper on the machine ({{reason}}), so the server's console can't take commands from here yet.",
+    "movedFolderRefused": "On the server's machine, {{path}} is a link to {{real}}, which the game's fence won't follow: {{why}}. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own and link it again, {{then}}",
+    "movedThenAgain": "then try again. Its service on the machine wasn't changed.",
+    "movedThenStart": "then start the server. Until then it keeps its service from the older Loner-Strike.",
     "needsSudo": "The user Loner-Strike signs in as can't use sudo without a password on the machine any more, which it could when the server was set up. Give it that back (or sign in as root), then try again.",
     "outsideServersFolder": "Not written: {{path}} is outside this server's folder.",
     "savingCutOff": "The connection to {{host}} dropped while saving {{path}} ({{reason}}), so it wasn't changed. Try again.",
@@ -1364,6 +1371,7 @@
     "unknownChoice": "Unknown choice."
   },
   "servers": {
+    "andMoreLinks": "and {{count}} more",
     "checkServerFirst": "Check the server first.",
     "closeGameComputerFirst": "Close the game on the computer first, then press Join.",
     "commandCanOnlySent": "That command can only be sent from the computer running Loner-Strike.",
@@ -1411,6 +1419,13 @@
     "macServersHaveInside": "On a Mac the servers have to be inside the same CrossOver bottle as the game (its drive_c folder).",
     "machineCounterStrikeServer": "That machine is {{arch}}. The Counter-Strike server only runs on x86 (AMD or Intel) machines.",
     "metamodPluginsIniMissing": "Metamod's plugins.ini is missing from the server ({{path}}). Repair the server and try again.",
+    "movedAccount": "that's another account's home folder, or a folder that holds one",
+    "movedGone": "that folder isn't there",
+    "movedHome": "that's the home folder, a folder above it, or a folder inside it on the same disk",
+    "movedOpen": "another account can change a folder above it",
+    "movedShared": "that's also another server's folder or one of Loner-Strike's own (or holds one)",
+    "movedSystem": "that's a system folder",
+    "movedTheirs": "that folder, or the link, isn't owned by the account Loner-Strike signs in as",
     "noCounterStrike1": "No Counter-Strike 1.6 or Condition Zero folder in there.",
     "onlyServerWhoseSetup": "Only a server whose setup didn't finish can be tried again.",
     "peopleArePlayingRestart": "People are playing on it. Restart the machine when they've left.",
@@ -1796,6 +1811,8 @@
       "texts": {
         "badLang": "{{code}} isn't a language the game can show.",
         "tooLong": "A translation is over {{max}} characters.",
+        "tooManyBytes_one": "The {{lang}} text for \"{{text}}\" is too long for the game to show: {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten it.",
+        "tooManyBytes_other": "{{count}} {{lang}} texts are too long for the game to show, the first for \"{{text}}\": {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten them.",
         "tooManyLangs": "At most {{max}} languages.",
         "tooManyTexts": "At most {{max}} texts per language."
       },
@@ -2157,7 +2174,6 @@
     },
     "community": {
       "atMostScreenshots": "At most {{max}} screenshots.",
-      "bringsSharedCreaturesThose": "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.",
       "communityListCouldntRead": "The community list couldn't be read.",
       "confirmFirst": "Confirm first.",
       "couldntFinishThePackage": "Couldn't finish the package ({{reason}}).",
@@ -2197,6 +2213,9 @@
       "prefabsMadeAddedPublished": "Only prefabs you made (or added) can be published, not the starter ones.",
       "remixFolderCouldntFound": "The remix folder couldn't be found.",
       "sayMadeGamebananaName": "Say who made it (your GameBanana name).",
+      "sharedNameClash": "{{a}} and {{b}} would both be shared as {{shared}}: shared names are cut to {{max}} characters with your GameBanana name in front. Give one of them a shorter name, or one that differs sooner.",
+      "sharedNameTaken": "{{a}} would be shared as {{shared}}, the name of the shared one it uses: shared names are cut to {{max}} characters with your GameBanana name in front. Give it a shorter name.",
+      "sharedOnlyFromList": "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.",
       "shotDamaged": "The screenshot is damaged.",
       "shotDamagedNamed": "The screenshot \"{{name}}\" is damaged.",
       "shotNotPicture": "The screenshot isn't a PNG or JPEG picture.",
@@ -2663,7 +2682,8 @@
       "savedHints_one": "Saved {{count}} hint for {{name}}.",
       "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",
-      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file."
+      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file.",
+      "waypointTooBig": "That file is too big to be a waypoint file (2 MB at most)."
     },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Couldn't make the remix folder ({{reason}}).",
@@ -2711,6 +2731,11 @@
       "putTheOldOverviewBack": "Put the old overview back."
     },
     "people": {
+      "bpBroughtInLive_one": "Brought in {{count}} named bot. The game knows it now; its name shows from the next map.",
+      "bpBroughtInLive_other": "Brought in {{count}} named bots. The game knows them now; their names show from the next map.",
+      "bpBroughtIn_one": "Brought in {{count}} named bot. It's used from the next game.",
+      "bpBroughtIn_other": "Brought in {{count}} named bots. They're used from the next game.",
+      "bpNothingNew": "Nothing new to bring in.",
       "couldntFindLonerStrikes": "Couldn't find Loner-Strike's own people.ini.",
       "couldntKeepCopyWhy": "Couldn't keep a copy of {{file}}: {{reason}}",
       "couldntOpenFile": "Couldn't open that file.",

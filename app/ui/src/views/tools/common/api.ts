@@ -119,7 +119,7 @@ export async function post<T>(path: string, body: unknown = {}): Promise<T & Err
     const undo = r.headers.get("x-ls-undo");
     if (undo) offerUndo(undo);
     if (v && typeof v === "object") return v as T & Err;
-    return { error: r.ok ? WENT_WRONG() : r.status === 404 ? tx("versionAppCantYet") : WENT_WRONG() } as T & Err;
+    return { error: r.ok ? WENT_WRONG() : r.status === 404 ? tx("versionAppCantYet") : r.status === 413 ? tx("tooBigToSend") : WENT_WRONG() } as T & Err;
   } catch {
     return { error: NOT_REACHED() } as T & Err;
   }

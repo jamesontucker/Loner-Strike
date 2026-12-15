@@ -39,7 +39,9 @@
     "latency": "Latency",
     "peopleOfSlots_one": "{{count}} person of {{slots}} slots",
     "peopleOfSlots_other": "{{count}} people of {{slots}} slots",
-    "joiningBusy": "Joining {{server}}…"
+    "joiningBusy": "Joining {{server}}…",
+    "restartToJoin": "Counter-Strike is open, and it wasn't started by Steam, so it can't switch servers. Close it and start it again on {{server}}? Anything unsaved in the game is lost, and anyone in a game you're hosting is dropped.",
+    "restartAndJoin": "Restart and join"
   },
   "filterBar": {
     "game": "Game",

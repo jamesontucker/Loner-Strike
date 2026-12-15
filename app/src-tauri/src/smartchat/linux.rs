@@ -85,9 +85,10 @@ pub fn remote_sh(e: &Entry, on: bool) -> String {
         return format!(
             "{head}{off}\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
-             # (the model and llama.cpp go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf \"$HOME/{DIR}\"\necho \"@@STEP off\"\n",
-            off = off_now_sh(&u, &cfg)
+             # (the model and llama.cpp go when no server on the machine uses them; a model only this one used, now)\n\
+             if ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1; then\n{prune}else\n  rm -rf \"$HOME/{DIR}\"\nfi\necho \"@@STEP off\"\n",
+            off = off_now_sh(&u, &cfg),
+            prune = prune_sh()
         );
     }
     let m = model_for(e);
@@ -169,7 +170,7 @@ WantedBy={server}.service
 EOF
 sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
-# (started now either way, to see that it answers; stopped again below if the server isn't running)
+{prune}# (started now either way, to see that it answers; stopped again below if the server isn't running)
 echo "@@STEP start"
 T0="$(date '+%Y-%m-%d %H:%M:%S')"
 sudo systemctl restart {u} || true
@@ -198,6 +199,7 @@ echo "@@STEP ready"
         dir = DIR,
         tag = catalog::LLAMA_CPP_TAG,
         libs = LIBS_SH,
+        prune = prune_sh(),
         threads = THREADS_SH,
         full_threads = if m.tier == catalog::Tier::Full { FULL_THREADS_SH } else { "" },
         fmt = m.fmt,
@@ -258,6 +260,11 @@ fn off_now_sh(u: &str, cfg: &str) -> String {
         "sudo -n systemctl disable --now {u} >/dev/null 2>&1 || true; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload || true\n@IN\n\
          [ -d \"$(dirname \"$HOME/{cfg}\")\" ] && printf 'gm_ai_model \"\"\\n' > \"$HOME/{cfg}\" || true\n@OUT\n"
     )
+}
+
+/// The models no server's unit on the machine names any more (the other tier's, an older one's)
+fn prune_sh() -> String {
+    crate::downloads::prune_unnamed_sh(&format!("$HOME/{DIR}"), &["*.gguf"])
 }
 
 /// What takes its service off the machine when the server is removed or rebuilt (in
@@ -555,6 +562,12 @@ mod tests {
         assert!(on.contains("loner-strike/servers/a/cstrike/addons/amxmodx/data/gamemodes/chatty.cfg"), "{on}");
         let off = remote_sh(&e, false);
         assert!(off.contains("systemctl disable --now lonerstrike-a-chatty") && off.contains("printf 'gm_ai_model \"\"\\n'") && off.contains("lonerstrike-*-chatty.service"), "{off}");
+        // R-052: a model no server's unit names any more goes (the other tier's), on and off; all of it
+        // once no server there has AI Conversation
+        let prune = prune_sh();
+        assert!(prune.contains("\"$HOME/loner-strike/chatty\"/*.gguf") && off.contains(&prune) && off.contains("else\n  rm -rf \"$HOME/loner-strike/chatty\"\nfi"), "{off}");
+        let at = |s: &str| on.find(s).unwrap_or_else(|| panic!("no {s:?}"));
+        assert!(at("sudo tee /etc/systemd/system/lonerstrike-a-chatty.service") < at(&prune) && at("sudo systemctl daemon-reload") < at(&prune));
         // a big server is capped; a tiny one still gets 4
         assert_eq!(slots(&server("b", 27015, 32)), 12);
         assert_eq!(slots(&server("c", 27015, 2)), 4);

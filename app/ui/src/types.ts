@@ -154,6 +154,9 @@ export type ServerInfo = {
   restart_needs_app?: boolean;
   /** on another machine: its service still has the old start options, written before the next start */
   service_stale?: boolean;
+  /** why its service couldn't be written on its machine, when that's for the owner to put right
+   *  (a folder of theirs linked where the game's fence won't follow) */
+  service_problem?: string;
   /** live bot voice lines paused by the game while it's busy: its frame time (ms) */
   bot_voice_paused?: number | null;
   pending_restart?: boolean | RestartReason[] | Partial<Record<RestartReason, unknown>>;
@@ -190,6 +193,8 @@ export type ServerInfo = {
   extra_folders?: string[];
   /** folders found linked from its folder: offered, allowed only if the owner says so */
   suggested_folders?: string[];
+  /** links in its folder its game can't follow any more and that can't be allowed ("link -> where") */
+  blocked_links?: string[];
   /** why it couldn't be sent back yet, as last tried */
   send_back_why?: string;
   /** its files being reinstalled now (Reinstall this server's files) */

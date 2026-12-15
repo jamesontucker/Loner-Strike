@@ -27,9 +27,9 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "practice_placed", title: "Practice: spots placed in game", kind: Read,
             schema: || obj(json!({"map": {"type": "string", "description": "Only this map's (optional)"}}), &[]),
             description: "Bot spots, spawns and bomb spots the person saved in game for the practice builder (F3 > Build a drill here, or .place_bot ct, .place_spawn t, .place_plant a): {bots [{map,x,y,z,yaw,pitch,stance,team}], spawns [{map,x,y,z,yaw,team}], plants [{map,x,y,z,site}]}. Put them into a drill with practice_drill_save." },
-        Spec { name: "practice_drill_save", title: "Practice: save a drill", kind: Change,
+        Spec { name: "practice_drill_save", title: "Practice: save a drill", kind: Risky,
             schema: || obj(json!({"drill": {"type": "object", "description": "A whole drill as practice_drills gives them (a new id makes a new one; the id of one of the person's drills replaces it; built-in ids can't be used). Spots belong to one map: set map first."}}), &["drill"]),
-            description: "Saves one of the person's own practice drills (a practice builder drill: map, bot spots and spawns, weapons and equipment, timers, scoring and the reset rule). It shows on the Practice page and can be started with practice_start." },
+            description: "Saves one of the person's own practice drills (a practice builder drill: map, bot spots and spawns, weapons and equipment, timers, scoring and the reset rule). It shows on the Practice page and can be started with practice_start. Saving under the id of one of the person's drills replaces it, so that asks the person first; a new id doesn't." },
         Spec { name: "practice_start", title: "Practice: start a drill", kind: Risky,
             schema: || obj(json!({
                 "drill": {"type": "string", "description": "The drill's id (practice_overview lists them)"},
@@ -88,6 +88,10 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         "practice_drill_save" => async {
             let d = a.get("drill").filter(|d| d.is_object()).cloned().ok_or_else(|| err("drill is a whole drill object (practice_drills shows them)."))?;
+            // (R-039: one of the person's own replaced, as app_call asks too)
+            if let Some(name) = d.get("id").and_then(Value::as_str).and_then(crate::practice::drill::yours_named) {
+                ask(ctx, format!("An AI agent wants to save over your practice drill {} (the drill you have with that id is replaced). Allow it?", super::prompt::quoted(&name))).await?;
+            }
             post(ctx, "/api/practice/drills/save", d).await
         }
         .await,

@@ -383,14 +383,24 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
     json_answer(r)
 }
 
+/// The biggest waypoint file read in (raw bytes; the page and agents check it before sending). The
+/// largest real ones (8192 nodes) are under 2 MB.
+pub const MAX_WAYPOINT_FILE: usize = 2 << 20;
+/// What the import route takes: the file as base64 in JSON (4/3 of it) and the rest of the body
+/// (R-060: axum's own limit is 2 MB, less than the file's base64).
+const IMPORT_BODY: usize = MAX_WAYPOINT_FILE / 3 * 4 + (1 << 20);
+
 async fn api_import(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap, body: axum::body::Bytes) -> Response {
     let r = match (find_map(&st, &name), panel(&h)) {
         (Err(f), _) | (_, Err(f)) => Err(f),
         (Ok(_), Ok(())) => {
             blocking(move || {
-                let b: ImportBody = serde_json::from_slice(&body[..body.len().min(24 << 20)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                let b: ImportBody = serde_json::from_slice(&body[..body.len().min(IMPORT_BODY)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
                 use base64::Engine;
                 let bytes = base64::engine::general_purpose::STANDARD.decode(b.data.as_bytes()).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                if bytes.len() > MAX_WAYPOINT_FILE {
+                    return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.hints.waypointTooBig", "That file is too big to be a waypoint file (2 MB at most).").en()));
+                }
                 let got = super::waypoints::import(&b.name, &bytes).map_err(|e| Fail::new(StatusCode::OK, e))?;
                 Ok(serde_json::to_value(got).unwrap_or_default())
             })
@@ -404,7 +414,7 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/hints/:name", get(api_open))
         .route("/api/tools/hints/:name/save", post(api_save))
-        .route("/api/tools/hints/:name/import", post(api_import))
+        .route("/api/tools/hints/:name/import", post(api_import).layer(axum::extract::DefaultBodyLimit::max(IMPORT_BODY)))
 }
 
 #[cfg(test)]
@@ -413,6 +423,49 @@ mod tests {
 
     fn h(kind: &str, pts: Vec<[f32; 3]>) -> Hint {
         Hint { kind: kind.into(), pts, r: None, yaw: None, team: None, w: None, l: None, ent: None, note: None }
+    }
+
+    /// R-060: a waypoint file up to 2 MB reaches the import as the page sends it (base64 in
+    /// JSON is over axum's own 2 MB limit), and a bigger one is refused by size, plainly.
+    #[tokio::test]
+    async fn big_waypoint_files_reach_the_import() {
+        use axum::body::Body;
+        use axum::http::Request;
+        use base64::Engine;
+        use tower::ServiceExt;
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "hints-big-").unwrap();
+        let hl = root.join("Half-Life");
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(hl.join("valve")).unwrap();
+        let g = std::sync::Arc::new(crate::game::Game::with_app_dir(&hl, "cstrike", &root.join("app")));
+        let st: Shared = std::sync::Arc::new(crate::server::AppState {
+            current: std::sync::RwLock::new(Some(g)),
+            hosts: std::sync::RwLock::new(vec!["127.0.0.1:8027".into()]),
+            lan_hosts: std::sync::RwLock::new(vec![]),
+            token: std::sync::RwLock::new("testtoken0123456789".into()),
+            app: std::sync::OnceLock::new(),
+            phone: std::sync::Mutex::new(crate::app_api::Phone::default()),
+        });
+        let send = |n: usize| {
+            let st = st.clone();
+            async move {
+                let data = base64::engine::general_purpose::STANDARD.encode(vec![7u8; n]);
+                let body = json!({"name": "de_big.pwf", "data": data}).to_string();
+                let req = Request::builder().method("POST").uri("/api/tools/hints/de_big/import").header("x-panel", "1").header("content-type", "application/json").body(Body::from(body)).unwrap();
+                let res = routes().with_state(st).oneshot(req).await.unwrap();
+                let status = res.status();
+                let b = axum::body::to_bytes(res.into_body(), 1 << 20).await.unwrap();
+                (status, String::from_utf8_lossy(&b).to_string())
+            }
+        };
+        // (2 MB of nonsense: read, and refused as not a waypoint file, not by the body's size)
+        let (status, text) = send(MAX_WAYPOINT_FILE).await;
+        assert_ne!(status, StatusCode::PAYLOAD_TOO_LARGE, "{text}");
+        assert!(!text.contains("too big"), "{text}");
+        let (status, text) = send(MAX_WAYPOINT_FILE + 1000).await;
+        assert_ne!(status, StatusCode::PAYLOAD_TOO_LARGE, "{text}");
+        assert!(text.contains("too big to be a waypoint file"), "{text}");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]

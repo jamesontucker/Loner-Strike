@@ -4,6 +4,9 @@ use axum::body::Body;
 use axum::http::Request;
 
 fn career(id: &str) -> Career {
+    // (a clean slate: the mates store is the app's, kept between runs, so a test run again would meet its own
+    // earlier mates - a second Kev with the SteamID it's about to send)
+    link::forget_career(id);
     let mut c = crate::career::new_career(id, "cstrike", 1);
     set_on(&mut c, true).unwrap();
     // (the host's name comes from this computer's Steam: a fixed one for the tests)

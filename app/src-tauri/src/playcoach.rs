@@ -1070,6 +1070,36 @@ async fn api_settings(State(st): State<Shared>, headers: HeaderMap, Json(req): J
     .await
 }
 
+/// What coach settings as sent (keep, cap_mb) would keep, as api_settings clamps them: None for
+/// a value that isn't a whole number (that counts as lowering).
+fn kept_as_sent(v: Option<&Value>, now: u64, lo: u64, hi: u64) -> Option<u64> {
+    match v.filter(|v| !v.is_null()) {
+        None => Some(now),
+        Some(v) => v.as_u64().map(|n| n.clamp(lo, hi)),
+    }
+}
+
+/// Whether coach settings as sent would keep fewer recordings or less disk than now, so
+/// recordings past it are deleted (what agents are asked about, R-038).
+pub fn lowers_kept(keep: Option<&Value>, cap_mb: Option<&Value>) -> bool {
+    let s = settings();
+    let lower = |v: Option<&Value>, now: u64, lo: u64, hi: u64| kept_as_sent(v, now, lo, hi).is_none_or(|n| n < now);
+    lower(keep, u64::from(s.keep), 1, 100) || lower(cap_mb, s.cap_mb, 50, 5000)
+}
+
+/// The question for lowering what the coach keeps (R-038).
+pub fn lower_question(keep: Option<&Value>, cap_mb: Option<&Value>) -> String {
+    let s = settings();
+    let shown = |v: Option<&Value>, now: u64, lo: u64, hi: u64| kept_as_sent(v, now, lo, hi).map(|n| n.to_string()).unwrap_or_else(|| "?".into());
+    format!(
+        "keep fewer Play review recordings (the newest {} within {} MB; now {} within {} MB): older recordings past it are deleted for good, and their reviews stay without Replay",
+        shown(keep, u64::from(s.keep), 1, 100),
+        shown(cap_mb, s.cap_mb, 50, 5000),
+        s.keep,
+        s.cap_mb
+    )
+}
+
 fn no_review() -> String {
     crate::i18n::Msg::new("coach.noReview", "That match review isn't here (it may have been removed).").en()
 }

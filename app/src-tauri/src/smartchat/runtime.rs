@@ -69,6 +69,24 @@ pub fn wanted_build_missing() -> bool {
     catalog::runtime().is_some_and(|r| exe_in(&runtime_dir(r.card)).is_none())
 }
 
+/// llama.cpp and its download, once no model is left to run (the models folder stays: another
+/// model's partial download in it carries on from there next time).
+pub fn remove_runtime() {
+    remove_runtime_in(&dir());
+}
+
+fn remove_runtime_in(d: &Path) {
+    if let Ok(rd) = std::fs::read_dir(d) {
+        for e in rd.flatten() {
+            let p = e.path();
+            if e.file_name() == "models" {
+                continue;
+            }
+            let _ = if p.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+        }
+    }
+}
+
 /// Older llama.cpp builds and leftover partial downloads (this release's two builds stay: one may be
 /// running while the other comes).
 pub fn tidy_old() {
@@ -415,6 +433,22 @@ pub fn warm(port: u16) {
 mod tests {
     use super::*;
     use catalog::PromptMode;
+
+    /// R-049: removing the last model takes llama.cpp and its download with it, never the models
+    /// folder: another model's partial download there (Full while Light is removed) carries on
+    #[test]
+    fn removing_the_runtime_keeps_the_models_folder() {
+        let d = std::env::temp_dir().join(format!("ls-runtime-rm-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        for f in ["models/loner-chatty-full-v5.gguf.part", "llama.cpp-b1/llama-server", "llama.cpp-b1.unpacking/x", "download/llama.zip.part"] {
+            std::fs::create_dir_all(d.join(f).parent().unwrap()).unwrap();
+            std::fs::write(d.join(f), b"x").unwrap();
+        }
+        remove_runtime_in(&d);
+        assert!(d.join("models/loner-chatty-full-v5.gguf.part").is_file());
+        assert!(!d.join("llama.cpp-b1").exists() && !d.join("llama.cpp-b1.unpacking").exists() && !d.join("download").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn trained_model_threads() {

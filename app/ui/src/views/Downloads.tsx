@@ -285,9 +285,12 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
             </div>
             <div className="row nowrap">
               {d.orders.sizes.length > 1 && !d.orders.local && sel("feat:orders", td("page.orders"), order.size, d.orders.sizes.map((s) => ({ v: s.size, l: td("page.size", { name: td(`page.${s.size}`), size: size(s.bytes) }) })), (v) => post("feat:orders", "/api/orders/size", { size: v }, td("page.switching")), d.orders.percent != null)}
-              {d.orders.downloaded && !d.orders.local && (
+              {d.orders.local ? null : d.orders.downloaded ? (
                 <BusyButton className="btn danger small" busy={busy("feat:orders:rm")} label={td("page.remove")} busyLabel={td("page.removing")} onClick={() => removeAsk("feat:orders:rm", td("page.ordersRemoveAsk", { size: size(d.orders.size) }), "/api/orders/remove")} />
-              )}
+              ) : d.orders.percent == null ? (
+                // (removed or turned down: it never comes back by itself, only from here or the AI & voice tab)
+                <BusyButton className="btn small" busy={busy("feat:orders")} label={td("page.downloadSize", { size: size(d.orders.size) })} busyLabel={td("page.starting")} onClick={() => post("feat:orders", "/api/orders/get", { yes: true }, td("page.starting"))} />
+              ) : null}
             </div>
           </div>
         )}

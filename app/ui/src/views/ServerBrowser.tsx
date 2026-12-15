@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
-import { BusyButton, SectionHead, Sheet, Skeleton, useToast } from "../ui";
+import { BusyButton, SectionHead, Sheet, Skeleton, useConfirm, useToast } from "../ui";
 import { DiscordButton } from "./DiscordButton";
 import { tr, serverText } from "../i18n";
 
@@ -34,6 +34,7 @@ const ago = (unix: number) => {
 
 export function ServerBrowser() {
   const toast = useToast();
+  const ask = useConfirm();
   const { run, busy } = useActions();
   const [tab, setTab] = useState<Tab>("internet");
   const [lists, setLists] = useState<Partial<Record<Tab, Row[]>>>({});
@@ -101,8 +102,14 @@ export function ServerBrowser() {
 
   const connect = (r: Row, password = "") =>
     run("browser:connect", async () => {
-      type Reply = { ok?: boolean; error?: string };
-      const res = await postJson<Reply>("/api/browser/connect", { address: r.address, password, game: r.info?.game ?? "cstrike" }).catch((): Reply => ({ error: tr("serverBrowser:serverInfo.couldntReachTheApp") }));
+      type Reply = { ok?: boolean; error?: string; need_restart_game?: boolean };
+      const send = (restart: boolean) => postJson<Reply>("/api/browser/connect", { address: r.address, password, game: r.info?.game ?? "cstrike", restart }).catch((): Reply => ({ error: tr("serverBrowser:serverInfo.couldntReachTheApp") }));
+      let res = await send(false);
+      // a game open outside Steam can't be told to join: it's closed only once the person says so
+      if (res.need_restart_game) {
+        if (!(await ask(tr("serverBrowser:serverBrowser.restartToJoin", { server: r.info?.name ?? r.address }), { ok: tr("serverBrowser:serverBrowser.restartAndJoin"), danger: true }))) return;
+        res = await send(true);
+      }
       if (res.error) return toast(serverText({ ...res }), true);
       toast(tr("serverBrowser:serverBrowser.joining", { server: r.info?.name ?? r.address }));
       setDetails(null);

@@ -818,6 +818,87 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **Map editor: Timings and Try it with bots (editor-insights agent, 2026-12-14; user-approved 2026-12-14): editor-insights-120
+  tip 41b4b9e3a** (5 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
+  **Timings** (Map > Timings): seconds from each team's spawns to each bomb site, hostage spot, rescue/VIP/escape zone and
+  mid, knife 250 / AK-47 221 / M4A1 230 (ReGameDLL weapons.h; the brief's 221 for M4 was AK's), slowest spawn, T-minus-CT
+  difference, where CTs can first meet the Ts; ZE/deathrun/Base Builder/climb time their own route; says plainly when it
+  can't. From a walkable-floor flood of the editor's brushes (new editor/walk.rs: no compile, no nav; right after edits).
+  **Try it with bots** (Map > Try it with bots…): compile (fast) into the game -> Teach bots when the layout changed ->
+  the map simulator's hidden server with quick rounds (health.rs start_quick) -> heat map in the 3D and flat views
+  (routes used, deaths, fights by team; stuck spots), rounds and side wins, hot spots that fly there; kept per map,
+  marked out of date after any edit. MCP: routes /api/tools/editor/insights/{timings, bots, bots/start (Ask), bots/cancel},
+  typed tools editor_timings, editor_bot_test (Ask), editor_bot_test_status, editor_bot_test_cancel; AREAS entry; the
+  security review's 2 findings (flood memory bound, quoted mode in the question) fixed with tests in c42dd9d00.
+  **c13 UX pass (41b4b9e3a, from the coordinator's screenshot review):** Timings labels each number (column subheads
+  "knife / AK-47", "knife / M4A1"; a knife or rifle tag on every value), the "CTs can meet them" line and notes get a
+  full-width row of their own, and both panels take the whole right column while open (DockPanel `tall`: the other half
+  folds to its tabs until clicked; dockState `lastArea`/`touch`, not saved; Dock.tsx DockArea and Stack, small hunks).
+  Playwright 4/4 again (hot spots in view at 1440 without scrolling; a click on Inspect gives the column back),
+  test-dock 6/6, tsc and us-english clean; fresh shots looked at in ~/loner-strike-bench/insights-shots/.
+  **Merge notes:** new files: editor/walk.rs, tools/editor/{insights,bottest}.rs, ui/.../editor/{BotTestPanel,
+  TimingsPanel,InsightsOverlay}.tsx, insightsApi.ts, insights.css, locales/en/insights.json (English only),
+  tests/editor-insights.spec.ts. Small hunks in shared files: editor/mod.rs (+1), tools/editor.rs (+2 mod, +2 merge),
+  EditorScene.tsx (+import, +1 line next to CheckMarkers), dockPanels.tsx (+3 imports, +2 panels "bots", "timings"),
+  commands.ts (+2 Map items after map.playtest), editor-coverage.cases.ts (+4 cases before Help), mcp/routes.rs
+  (ROUTES +4, SHOWN +1, overwrites +1, CHANGES +1, AREAS +1), mcp/editor_tools.rs (+4 specs, +4 arms), mcp/tests.rs
+  (+1 test). Hooks appended in blocks: compile.rs (start_for_bots, job_now, stop_job), navs.rs (stop_learning,
+  learn_result), health.rs (start -> start_with(quick), QUICK_CVARS into friends.cfg/health.cfg and the copy's saved
+  global.cfg, taken out again for plain runs; start_quick, run_now, stop_run, busy_now, options_for, report_by_id,
+  kept_recording). The terrain-120 and surframp-120 agents also touch EditorScene/dockPanels/commands/routes: expect
+  adjacent-line conflicts only.
+  **Gates (PC, build slots, -j 2, below normal):** cargo `editor::walk` 6/6, `tools::editor::` 55 passed (3 ignored),
+  `tools::health` 36/36, `mcp::` 74/74, `mcp_route_coverage --ignored` ok; tsc clean; test-dock 6/6;
+  us-english-check and i18n-rust --check clean. Playwright editor-insights.spec.ts 4/4 (1440 + 1024; tools dev server +
+  Vite on the PC), screenshots looked at: ~/loner-strike-bench/insights-shots/. **Real run** (`bots_try_a_real_map`,
+  ignored; ls_outpost.map opened in the editor, compiled as ls_outpost_bots, hidden native HLDS 127.0.0.1 -nomaster
+  sv_lan 1): compile 1 s, teach 9 s (skipped on the rerun), 4 min of Classic with 10 Hard bots: 5 rounds (T 3 / CT 2,
+  avg 43 s), 32 kills, 595 traffic cells, 2 stuck spots, 6 fight hot spots. Timings vs stopwatch: mid T 3.1 s knife
+  (771 u) vs the learned nav's 835 u (3.3 s); T spawn -> CT spawn 6.5 s (1,632 u) vs nav 1,777 u (7.1 s): flood 8-9%
+  shorter (pulled tight); fastest T bot at mid 5.0 s. Outputs: ~/loner-strike-bench/insights-e2e/. docs/notes:
+  EditorCoverage.md (rows + section), MapBuilder.md (the run). NEEDS-A-PERSON section added.
+  **Harness notes for c12 reruns:** the run needs LS_SERVERS_DIR/.base to be a Valve-like server (no addons; liblist
+  gamedll dlls\mp.dll), else the learner runs the game copy's Game Mode Menu (Last Stand on ls_, panel rcon) and never
+  answers; S:\ls-agents\insights\base.ps1 makes one. **Cleanup after merge:** S:\ls-agents\insights (target ~9 GB, game
+  copy 2.5 GB, servers).
+- **c13 review fixes: brain ls-120fix13** (fix13 agent, 2026-12-14): branch **ls-120fix13 tip 53c71439** off ls-120cut12 52bb7674,
+  worktree ~/regamedll-fix13 (5 commits, R-ids in the messages). REVIEW-2.0 batch 11: **all 8 fixed, none skipped**.
+  - **R-031** plans: ReadOwn reads maps/<map>.lsp alone; /savethrow and /delthrow work on it only (full, name-taken and delete count
+    the person's throws; the new id stays unique among all loaded). A file of the person's with only saved throws (no plan/book
+    lines) no longer turns off the fallback book: ReadFile plays the book's lines after their throws. **R-079** the no-way list is
+    cleared when g_lsNavLoads moves (NoWayFresh) and never gets duplicates. **R-080** LsBuyCustomWeapon stops only for a held
+    primary; the preference walk is skipped only for a custom primary, and a custom pistol passes over just the pistol favorites.
+  - **R-032** Setup sets m_headBone -2 (and m_dirResolved) for every creature (zeroed memory meant bone 0 = root for walkers).
+    **R-081** fire points + `info` need projectile and the kept index; the reload message says turning projectile on waits for the
+    next map. **R-082** a flier stuck 20 s that is the map's, persistent or respawning is sent home (Setup) instead of removed;
+    others removed as before. SpawnSpotFree (ComeBack's check, shared) waits for a flier only when somebody is in the spot: one
+    the world blocks goes ahead and FlySetup moves it into free air (otherwise it waited forever - found by the test).
+  - **R-077** LsAir remembers the links it put in the nav for this nav load (LsAirLongAdd made=true); LsAirLinksClear keeps them on
+    the same nav; RepairLinks takes the kept non-course ones out of s_out, Z9RepairLinks takes kept ones out of Z9s_out; linked
+    gaps aren't added twice; LsAirStep registers linked, separated gaps past 210 like deathrun. Same root cause, also fixed: deathrun's
+    crouch links (s_crouchLinks) were lost on a same-nav rebuild - now kept per nav load. **R-078** the DoorGap cache stores link
+    + room; a hit needs the same link and restores s_doorGapRoom. Deathrun/Death Race gating unchanged; hunks small.
+  - **Builds:** Windows S:\ls-agents\fix13\brain-fix13.dll sha256 **EF8B408A6CCCCD7C04DD3ED960D4A10220CB9C4B5F5141F5DDFA9A0A679A2BA4**
+    (MSBuild CL_MPCount=2, 0 errors; pdb beside it; base 52bb7674 for A/B: brain-base.dll D0DB5C30...). Linux testbench_ubuntu
+    ~/fix13/cs-fix13.so sha256 **0019eab39f4affa4e6b31c665ed6131cf4c46e9bce9ab3c01e0e03131853e4ae** (nice 12, -j2, rc 0; tar build,
+    so version 5.30.0.0-dev; sources/objects removed). No Linux sim (bench shared tonight).
+  - **Tests** (PC native hlds, hidden, below normal, -nomaster +sv_lan 1 on 127.0.0.1, S:\ls-agents\fix13\srv + fix13test.sma; base vs fix):
+    R-032 walker with the controller model, head_damage 2: 22 under the root bone base 20 / fix 10, 22 over the head bone base 10 / fix 20.
+    R-081 projectile=0 + reload: base 25 balls in 20 s, info projectile=1; fix 0 balls, projectile=0. R-082 flier held stuck: persist
+    base REMOVED at 23 s, fix SENT HOME (93 from its spot, the world-blocked spot case); non-persistent removed on both. R-031 dust2
+    with the era book: base wrote a 2385-line copy (104 plans) and kept it after delthrow; fix wrote 3 lines (1 throw), still 104 plans
+    played, delthrow leaves the header. R-080 custom pistol each round: offered custom rifle, base 0 lsw_botbuy / random stock guns,
+    fix 6/6 bots every round; not offered, base random each round, fix the same favorite every round. R-077: first build unchanged
+    on brio (5 strafe links, same LONG links); only jailbreak_b1/b2 of the 13 Death Race maps rebuild on the same nav, and they have
+    0 strafe links, so the dropped-link case isn't reachable on shipped maps (rebuild ran clean both brains). R-078/R-079 by code
+    and compile only (no deterministic repro).
+  - **Regression:** classic de_dust2, full plugin set, 10 bots 5 min: 23 kills, 6 rounds; Last Stand ls_outpost 8 bots 10 min:
+    wave 7, 234 creature kills, 0 stuck removals. **0 crashes, 0 AMXX errors** in every run (traumbox_extrem/underground didn't load
+    in my copy - missing map resources, same on base).
+  - **Follow-ups (app, not in this branch):** plugins ls_plans.inc ls_plans_file still treats a throws-only maps/<map>.lsp as the
+    plan file (gm_battleroyale/gm_botbuild would see no plans where the brain plays the book); creatures.rs reload message
+    (theGameReadYourCreature) could add "turning projectile on waits for the next map".
+
 - **Retake tactics (tac-retake, brain)**: the entry just above c12's header (line ~806, 'Era retakes and saves') landed in the c11 list after the c11 cut; it goes into **c12**. Branch off ls-120cut10, rebases/merges onto ls-120cut11 (nav-analyze fix only). Doctrine default 12221 -> 192445.
 - **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
   fdd64f03d; worktree ~/loner-strike-vpack2). PACK {version "2c", https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip, sha256
@@ -1552,8 +1633,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** a real Hardcore transfer in the app window (the save dialog opens, cancel keeps the file, "Save the transfer
   file again" on the moved career) and on a phone (download).
 
-- **c13 review fixes: fix6-120** (REVIEW-2.0 Batches 9 + 10, AMXX plugins, fix6 agent, 2026-12-14): **fix6-120 fd3f37cae**, 13 commits
-  on cut12-120 2d769c6f6 (local, never pushed; worktree ~/loner-strike-fix6; PC tree S:\ls-agents\fix6: amxxpc copy, both trees'
+- **c13 review fixes: fix6-120** (REVIEW-2.0 Batches 9 + 10, AMXX plugins, fix6 agent, 2026-12-14): **fix6-120 ea8976818**, 15 commits
+  on cut12-120 2d769c6f6 (fd3f37cae = the 13 review commits; the 2 after it are the brain batch's app-side follow-ups below) (local, never pushed; worktree ~/loner-strike-fix6; PC tree S:\ls-agents\fix6: amxxpc copy, both trees'
   builds, a throwaway server copy srv and the test helpers t\t_core.sma, t\t_r001.sma - never shipped).
   **R-001 (high, security; also in 1.1.0):** gm_components sends a class's bot_profile only when it's a known profile (br scav pmc
   hunter hunted defender guard innocent traitor; [A-Za-z0-9_-], made lowercase), else leaves it out and logs once per class; hint()
@@ -1591,9 +1672,23 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person / bench:** R-028 seeker win rates on hns_floppytown and hns_2k12 (bench sims); R-029 the bases menu with an
   installed base named like your own (rename/delete hit the right one); R-069 a real player joining into a slot a player just left;
   R-068 a promised drop walked over vs picked up in Play and a Career night; R-076 /save as host on a listen server still works.
+  **For c13, the brain fix batch's app-side follow-ups (ls-120fix13; plugins and app go with that brain):**
+  - **ea8976818 ls_plans.inc (R-031):** ls_plans_file names the file the brain takes its plans from now: the map's own .lsp when it
+    has a plan or book line, else the book (bot_ls_plans_fallback), else the own file; bot_ls_plans_file set: only that file (the
+    brain no longer falls back from it either). gm_battleroyale's squads, gm_botbuild's plan_maybe and Hide and Seek's climb= use it.
+    Compiled: same 7 old warnings, 0 added. Test (hidden server, maps/<map>.lsp with only a /savethrow throw, maps/<map>.mode.lsp
+    the book): BR squads on a dust2 copy, cut12 plugins: ls_plans_file = the throws-only file, game starts with no squads plan;
+    fixed: the book, "Battle Royale squads plan "Fix6 squads": 2=Long 3=Tunnels" (LS_PLAN squads ...). Base Builder on bb_aztec
+    with the app's bb_aztec book and the ls-120fix13 brain (S:\ls-agents\fix13 build, copied, test server only, put back after):
+    "West base" picked, "[botbuild] the plan's base: taken" on both builds (gm_botbuild only asks whether a plan may come, true
+    either way); the include names the book on the fixed one. gm_botbuild bb_game into a paused basebuilder.amxx at the first
+    load is in both builds (not from this branch).
+  - **7ba82db5d creatures.rs (R-081):** the reload message: "New models, new sounds and turning Projectile on wait for the next
+    map." (key tools.creatures.theGameReadYourCreature kept; en server.json regenerated by i18n-rust.py, --check and
+    us-english-check clean; other languages keep their text until translated again). No test reads the text, so no cargo run.
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
-  2026-12-14). Branch **fix3-120 6101a9747** off cut12-120 2d769c6f6 (9 commits, local; worktree ~/loner-strike-fix3; PC tree
+  2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
   S:\ls-agents\fix3). All six confirmed in the code and reproduced on testbench_ubuntu (a throwaway account fix3b set up the
   1.1 way, hlds -nomaster +sv_lan 1 on 127.0.0.1, port 27461; account, units and /srv/fix3 removed after; the machine's own
   /usr/local/bin/lsjail and lsrcon never touched: the programs ran from the throwaway's folder).
@@ -1625,14 +1720,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     tightened. remote::runs_as_signed_in asks outside; tighten_sh(owned); unpack_sh also keeps users.ini to the user then.
   - **R-048** systemd-run gets `--uid=<number>` (any account name; bench: runs as the account); home folders may have @ and +;
     one still refused (space, %) is gamelimits Answer::Odd: logged and its own security-check wording.
-  - **Not done (as before, noted):** the log upkeep still skips a server folder that's a link (`[ -L ] && continue` under
-    its `--rw servers` fence), so a moved server's logs aren't trimmed; voice/control/HLTV units have no pre-check of their
-    own (the game unit's --check covers the same folder). New i18n keys (server.json regenerated): servers.moved*,
-    servers.andMoreLinks, remote.lsrconNotUpdated; servers.json serverDetails.blockedLinks/blockedLinksHow/gotIt.
-  - **Tests/gates (PC slot, -j 2):** full suite **2029 passed, the 5 known failed** (pyrandom x2, compile wad x2, plugins
-    export); mcp_route_coverage ok; clippy: no finding on changed lines (the tree's baseline otherwise); i18n-rust --check ok. Linux-only test the_owners_moved_folders_are_followed_only_where_safe can't build on the
-    Windows PC; its exact scenario ran on the bench as a script against the extracted programs: all pass, cut12's fail 11.
-    tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2, pictures checked.
+  - **Gaps closed (coordinator, d197e22ab + 4a9540ce4):** (1) the log upkeep no longer skips a server folder that's a
+    link: each server's part runs in its own fence, which follows the owner's link by the link rule (a refused one is left
+    alone, lsjail's line in the journal); the logs unit has no fence around the script (it writes nothing itself; the outer
+    `--rw servers` fence kept moved folders out) and gets the moved folders the fence follows as an extra ReadWritePaths line
+    (plain paths only; the sandbox has home read-only, and root's system): **logs unit 4**. Bench: a 25 MB console log and a
+    40-day day log in a server folder linked to /srv: cut12 left both, now trimmed to 5 MB and removed; one linked into home
+    left alone with `[moved:home]`; a plain server trimmed either way. (2) HLTV's (when on), voice's and shared control's
+    units are written only after remote::link_check_sh (`lsjail --check` of the server's folder, the servers' folder, and
+    shared control's own folder), placed after this version's fence goes on and before each unit's `sudo tee`: a refused
+    moved folder exits 4, the unit stays as it was, and hltv/voice/control::agent return remote::moved_refusal ("... is a
+    link to ..., which the game's fence won't follow: <why>. Move that folder ... then try again. Its service on the machine
+    wasn't changed."); write_service uses the same function. Bench: the exact gate lines pass for a /srv link and stop
+    (exit 4, lsjail's line) for a link into home, shared control's form too; HLTV runs in its fence through the /srv link
+    (cut12's fence refuses it). New i18n keys remote.movedFolderRefused/movedThenStart/movedThenAgain (servers.movedFolderRefused gone).
+  - **Tests/gates (PC slot, -j 2):** full suite at d197e22ab **2028 passed, 7 failed** = the 5 known (pyrandom x2, compile
+    wad x2, plugins export) + 2 assertions of mine fixed in 4a9540ce4 (then remote 25, voice 47, control 31, hltv 10, servers
+    67, gamelimits 5, gamesecrets 5, rcon 20: all pass); mcp_route_coverage ok; clippy: the tree's baseline (1422, unchanged),
+    nothing on changed lines; i18n-rust --check ok; tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2,
+    pictures checked (both settings notes now laid out as the app's other banners). Linux-only test
+    the_owners_moved_folders_are_followed_only_where_safe can't build on the Windows PC; its scenario ran on the bench as a
+    script against the extracted programs: all pass, cut12's fail 11. Bench cleaned after both rounds (account, units,
+    /srv/fix3; the machine's own lsjail/lsrcon/lonerstrike-logs and the sims' files untouched).
 - **c13 review fixes: fix4-120** (review batch 4, AI Conversation / voice / downloads; fix4-120 agent, 2026-12-14): branch
   **fix4-120 075109c94** off cut12-120 2d769c6f6 (9 commits: one per finding, R-018+R-047 together, plus a test fix for R-052; worktree ~/loner-strike-fix4; PC tree S:\ls-agents\fix4 with a warm
   target). Findings from ~/loner-strike-bench/REVIEW-2.0.md, all 9 fixed, none skipped:
@@ -1669,9 +1778,146 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Gates (PC slot, -j 2):** new tests pass (downloads 17, orders 8, smartchat 43, voice/botvoice 50, talk 6, upgrade_tests 1); full suite
   **2039 passed + the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes) + one MCP
   test that read a stray macOS ._ file I had copied to the PC tree (removed; rerun: mcp 78 passed); **mcp_route_coverage passes**;
-  no new warnings; i18n-rust --check clean. Not run: tsc (UI edits are small: a Status state, a ScInfo field, a button), Linux
-  bench for R-050/R-052 scripts (bash -n and a bash run of the prune snippet only). Needs a person: a 1.1.0 -> 2.0 upgrade with
+  no new warnings; i18n-rust --check clean. **tsc 0** (PC slot, npm ci + tsc -b in my tree). **Bench (testbench_ubuntu, 22:43-22:47,
+  throwaway HOME ~/fx4bench + units lonerstrike-fx4*, nice 15, all removed after):** the app's own scripts (printed by a PC-only
+  test, never committed; no game limits), a stand-in ls-tts (python: --version, --measure, listens) and a `sleep` server unit;
+  the only edits to the scripts were the model shas (stand-in files, no 2.3 GB download) and, for the failing run, the memory
+  threshold. **R-050:** first setup passed (real unit enabled + active, botvoice.cfg `gm_botvoice_live "127.0.0.1:28390"`, wait
+  2.5); the re-test failing at the memory check after the stop printed @@STOPPING, @@RESTORED, @@FAIL: service started again
+  (new PID, active, enabled), cfg address and wait back; a re-test failing before the stop (pack missing) left the same PID
+  running and the cfg untouched. **R-052:** real root-only (0600) unit files naming some models; the real voice-off and chatty-off
+  scripts for a second server: removed ggml-base.en.bin and chatty light (only the removed server named them), the unnamed big
+  order model, and 1.1's gemma3 intent model (even with a 1.1-style unit naming it); kept the models still named, unnamed ones from
+  the last hour, .part, other files and llama-b1/. Logs: Mac scratchpad fix4/bench. Needs a person: a 1.1.0 -> 2.0 upgrade with
   English voice on a German UI, and AI Conversation on with 1.1's model (Bots page note), on a real install.
+
+- **c13 review fixes: fix5-120** (fix5 agent, 2026-12-14): branch **fix5-120 tip 92db8abb4** off cut12-120 2d769c6f6, worktree
+  ~/loner-strike-fix5. REVIEW-2.0 batches 5, 6 and 7: **all 19 fixed, none skipped** (one commit per finding or pair; messages cite R-ids).
+  - **R-021** browser.rs api_connect goes through servers::launch_join: a game open outside Steam answers need_restart_game (nothing
+    closes) until `restart` is sent, and only from the computer; Find servers asks (danger, "Restart and join"); MCP SHOWN gets
+    restart and its own Ask text. **R-053** POST /api/app/prefs with auto_update off is UserOnly (on again stays Change); also a
+    server's auto_update off on /api/servers/:id is asked. **R-038** /api/coach/settings asks when keep/cap_mb would keep fewer than
+    now (playcoach::lowers_kept / lower_question); coach_set asks the same and is Risky. **R-039** drills/save and routes/:map ask when
+    the id is one of the person's drills (drill::yours_named); practice_drill_save asks too (Risky); placed/clear has its own Ask
+    and left CHANGES. **R-054** zm_escape cache kept only with object files/hashes, writes via as_object_mut, poisoned lock recovered.
+    **R-055** pluginpack INSTALLING + Drop guard set in accept before PENDING lets go; stage's cleanup skips in-use folders; a newer
+    pick says so (pluginpack.otherPicked). **R-056** demo_clip takes only demos::safe_name names; demo_clip and hints_import show
+    the name with prompt::quoted (hints_import also refuses paths/hidden chars).
+  - **R-022** weaponkind::shared_name_clash (repeats, or a name cut to a shared one it uses) in build_package, weaponkind::bundle and
+    ClassBundle::pack_all (now -> Result; community.rs build_mode_package uses `?`); publish checks pack under the person's real
+    namespace when known (weaponkind::check_namespace, replaces gb0/gb1 in class/map/mode/creature readiness). **R-023**
+    uninstall_shared calls revert (hands too) without RECORDS held; refresh_view_models turns off a hands skin whose file is gone.
+    **R-057** clip frames keep .tga, encode(..., ext) reads %06d.<ext>. **R-058** classsend copy_files = weaponsend::copy_new
+    (copy_new's error is now Msg tools.classes.send.cantCopy). **R-059** install_namespace message neutral
+    (tools.community.sharedOnlyFromList), checked before download for weapon/class/creature kinds. **R-060** hints import route
+    DefaultBodyLimit for a 2 MB file as base64 (hints::MAX_WAYPOINT_FILE), refused by size past it; page/MCP check 2 MB; tools
+    post() maps 413 to "too big to send". **R-061** bp_message with Msg::plural.
+  - **R-024** restore_graph's Beside copy gets graph::new_uid() (restored twice still Same); backup restore checks a renamed copy as
+    that copy (studio::read_graph now pub(crate)). **R-025** Weapons.tsx one clamped index + effect (edit/remove/formKey); the same
+    fix in Creatures.tsx (its edits went nowhere). **R-026** keepInGraph patches the open Studio graph via store.patchOutside
+    (graphOps.patchEverywhere: graph, saved and undo steps, identity kept, not dirty). **R-062** texts.rs BYTES budgets (UTF-8) per
+    setting from the plugin buffers, problems() one error per language, dict_text cuts at a whole letter; translatable.ts BYTES
+    mirror (tested), cleanTranslation cuts by TextEncoder bytes, Translations.tsx marks one over. Optional HUD buffer growth not done.
+    **R-063** en plugins.json weaponTemplate + Blurb, and a test for every tx key in templates.ts.
+  **Merge notes:** mcp/routes.rs hunks are local (prefs guard after the update guard, servers asks, coach/drill/placed rules after
+  practice/start, browser restart before the outward lookup, SHOWN/NOT_SHOWN lines, CHANGES -placed/clear); fix2's rejoin route should
+  merge clean. mcp/tests.rs: new tests inserted mid-file (before the fliers test and after tools_new_in_1_2_0), not at the end. New
+  en keys: serverBrowser restartToJoin/restartAndJoin, toolsCommon tooBigToSend (+fileTooBigWaypoint text), studio
+  translations.tooLong, plugins weaponTemplate*, server.json via i18n-rust (--check clean). bots.config.ts testMatch +2 specs.
+  **Gates (PC slot2, -j 2, LF checkout):** full cargo suite **2036 passed, 7 failed = the 5 known** (pyrandom x2, wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes) **+ creatures files_round_trip_untouched / reads_like_the_fork** (my PC clone's
+  docs/ was still CRLF from autocrlf; include_str of docs/CREATURES.md; not touched here); every new test passes;
+  **mcp_route_coverage passes**; clippy: no finding on changed lines (the tree's --all-targets clippy has ~1400 old ones). tsc clean;
+  `npm run test:studio` 63/63; Playwright (bots.config, vite only) browser-join-restart 4/4 and weapons-undo-select 2/2, both **fail on
+  the old ServerBrowser.tsx/Weapons.tsx**; us-english-check clean. Not run: Playwright for Creatures (tsc only), a real non-Steam
+  join, a real TGA clip (real_clip got a TGA case; needs LS_CLIP_FFMPEG). The full suite ran at 0d9602e18; the tip 92db8abb4 only adds
+  two clippy tidies (expect_err in a test, a same-type .into() dropped): built at the tip, names_cut_to_the_same_shared_name passes.
+
+- **Map editor Terrain tool (terrain agent, 2026-12-14, user-approved for 2.0.0): terrain-120 cfe04dfdf** (6 commits on cut11-120 fd1d0847f, local only; worktree ~/loner-strike-terrain; PC tree S:\ls-agents\terrain: repo + warm target, can go after the
+  merge). Rolling ground as plain GoldSrc brushes: each grid cell two triangular prisms (Nem's way), alternating diagonals,
+  kept as one terrain **group** (`Group.terrain` meta + `Brush.terrain` cell tags; place/heights read back from the brushes,
+  so moved terrains stay terrains and undo needs nothing new). Tool **K** (Create / Sculpt / Paint): drag or type the area,
+  cell size, height; sculpt raise/lower/flatten/smooth/noise/walkable with radius/strength/falloff, ring on the ground, one
+  drag = one undo step (drag key + stroke state kept server-side); slope painting (default AzGrass/-0AzDirt from de_aztec.wad,
+  -0ikrocka from de_airstrip.wad: stock cstrike WADs, added to the map's list by the terrain; picked by eye, checked lit) + hand paint, tops aligned from above (seamless, one texinfo per texture); faces too steep to walk (normal z
+  < 0.7) red + Checks `terrain-steep` + "Make it all walkable"; settings (detail, side texture, cliffs, scale, bottom,
+  resample to another cell size, area, fill holes); grayscale PNG heightmaps; live engine-limit estimate (planes, clipnodes,
+  faces, marksurfaces, world leaves, brushes) fitted on 24 real SDHLT compiles, with a "use N-unit cells / smaller area"
+  suggestion. Detail by default: `func_detail` (zhlt_chopdown 1) over a 16-unit world floor that seals; VIS 0.01 s vs 167.5 s
+  as world on the test map. .map: exports write `_ls_terrain` on the group's func_group (read back = terrain again);
+  compiles write plain brushes. Help > Terrain; English only.
+  **Files:** editor/terrain.rs (+terrain/tests.rs), doc.rs (two serde-default fields), mapfile.rs (key read/write), history.rs
+  (copies drop the tag), vertex.rs/ops.rs (reshaped pieces keep the tag), checks.rs + checks/surfaces.rs (terrain pieces left
+  out of hidden faces: the compiler drops them itself), tools/editor.rs (Cmd::Terrain*, Drag.terrain, groups compared whole
+  for docChanged), tools/editor/terrain.rs (routes + MODEL), tools/compile_terrain.rs (opt-in real compiles), navs.rs (opt-in
+  learner test), mcp/{routes,editor_tools,tests}.rs, UI TerrainTool.tsx + terrainStore.ts (+ hooks in EditorScene, Panels,
+  Shortcuts, commands, P5Dialogs, p5store, store, editor.css), locales en editor.json + server.json, tests/editor-terrain.spec.ts,
+  coverage cases (tool.terrain, help.terrain, key K), docs/notes/Terrain.md (all numbers).
+  **MCP:** GET /api/tools/editor/terrain (+?group=&heights=1), GET /terrain/estimate (Read); POST /terrain/{create,sculpt,
+  paint,settings,import} (Change, in ROUTES + CHANGES); tools editor_terrain_{read,create,sculpt,paint,settings,import}.
+  Asserted in mcp_route_coverage and every_question_shows_what_its_route_acts_on (TERRAIN_ROUTES).
+  **Merge:** expect small conflicts only where other editor branches touch the same lists: mcp/routes.rs ROUTES/CHANGES,
+  tools/editor.rs Cmd enum + routes_with, Panels.tsx TOOLS, Shortcuts.ts LONER (K), coverage cases/keys lists, editor.css
+  end, en/editor.json (new "terrain" block). Then `python3 scripts/i18n-rust.py` (editor.terrain.*, tools.editor.terrain.*).
+  If another branch adds fields to `Brush`/`Group` struct literals, add `terrain: None` there.
+  **Gates:** cargo on the PC slot (-j 2): editor:: 192/193 + tools::editor 51/52 before the last commit's
+  model reweight, then `terrain` filter 17/17 after it (21 terrain tests incl. geometry validity/convexity/no cracks,
+  sculpt math, one-stroke-one-undo + exact undo/redo, .map and project round trips, regrid/holes, heightmaps, estimate
+  vs real compiles); mcp:: 73/73, mcp_route_coverage ok, navs:: 15/15, tools::compile only the 2 known (wad_list_tricks,
+  wads_beside_the_project). tsc 0; i18n-rust --check ok; us-english-check ok. Playwright (dev server from this build on the
+  PC, Vite on the Mac): editor-terrain.spec.ts 2/2 (1440 + 1024; 10 screenshots each, looked at), coverage commands
+  (tool.terrain, help.terrain, registry guard) + keys (K, key-set guard) 5/5. **Real compile** (the app's pipeline,
+  SDHLT 1.3.1 Normal, -low -threads 4): de_ls_hills (2,048-piece hills terrain, spawns, bomb site, buy zones; 2,060
+  brushes) no leak, no warnings, 15.1 s (CSG 0.74, BSP 3.24, VIS 0.01, RAD 10.58); planes 5,317 (16 %), clipnodes 6,505
+  (20 %), faces 2,381, worldleaves 1,096/8,192, marksurfaces 3,281; as world brushes VIS 167.5 s. Calibration: 24 compiles,
+  48 x 48 rough exceeded MAX_MAP_CLIPNODES (the budget says so). **Bots:** the app's learner 15 s, 1,219 areas; hidden
+  round (10 bots, 8 min): all moved 25k-49k units, feet -32..307 (every hill), 19 rounds, 108 kills, 0 ls_stuck_still.
+  (r1 had 5 bots stuck at spawns set into a slope: test-map bug, fixed.) Numbers: docs/notes/Terrain.md.
+  **Full suite** (cfe04dfdf, PC slot): 1,992 passed, only the 5 known (pyrandom x2, wad_list_tricks_are_refused,
+  wads_beside_the_project, export_carries_own_includes_and_import_never_overwrites). Default textures re-checked: de_ls_hills
+  recompiled (no missing textures) and rendered lit with render.py (~/loner-strike-bench/terrain-120-shots/ingame/).
+  **Rerun before merge:** the spec once against the c12 build.
+  **Person checks:** NEEDS-A-PERSON.md "Map editor: the Terrain tool" (feel of sculpting on a big terrain, red too-steep
+  reading, textures, save/export round trip by hand, walking the hills in the game).
+
+- **Map editor parity with Hammer 3.5 / J.A.C.K.: editor-parity-120** (editor parity agent, 2026-12-14; user approved all nine):
+  branch **editor-parity-120** (2 commits: 1f55403d2 code, f09a7b010 tests/docs) off **cut11-120 fd1d0847f**, worktree
+  ~/loner-strike-parity; PC tree S:\ls-agents\parity (repo, target, game copy hl, SDHLT in appdir; kept until merged).
+  Report with evidence: ~/loner-strike-bench/EDITOR-PARITY-2.0.md items 1-9. All nine done:
+  (1) compiler.fgd (14 SDHLT 1.3.1 entities, each found in the compiler's programs; cstrike.fgd's wrong SolidClass light_surface
+  removed), Tie/Brush > Make detail gives func_detail zhlt_detaillevel 1 (SDHLT reads none as 0 = world), compile fills it too;
+  sdhlt.wad's tool textures in the browser. (2) render modes in the shared brush buffers (pool per texture+render), real sprites
+  (EntityBatch hides box/glow once drawn). (3) Decal tool (Shift+D, Hammer key too), decals.wad browser and gradient decode, decals
+  drawn on faces, decals.wad addable. (4) compile profiles (tools/compileprofiles.rs: switch table vs SDHLT's usage text in
+  testdata, argument lists only), Compile + Playtest send `profile`; info_compile_parameters can't cancel a stage; -extra moved
+  before -bounce. (5) sky picker + sky on sky faces + 3D backdrop. (6) Used in this map filter. (7) FGD studio()/sprite()/
+  iconsprite(). (8) path add next / insert / reverse; single-corner Duplicate links the copy. (9) Texture lights dialog
+  (info_texlights) -> <map>.rad at compile, entity left out of the BSP.
+  **Proof on the PC** (app pipeline, SDHLT 1.3.1 x64, 2 threads, below normal): cargo `real_compile_editor_parity` (ignored):
+  func_detail portalleafs 52 -> 2 (BSP leaves 53 -> 39); profile switches echoed by the programs (clip hull precise, full vis on,
+  -extra on, bounces 2, smoothing 50, texchop 16); texture lights lightmap mean 0.0 -> 105.5; sky and decals in the entity lump.
+  Hidden hlds (-nomaster +sv_lan 1 +ip 127.0.0.1, port 27391, stopped by PID): sv_skyname "backalley" after load; "Can't find
+  decal" only for the deliberate {nosuchdecal; no "Can't init info_texlights". No game client was run.
+  **Tests:** cargo (built binary, -j 2 in slots) 219 pass in compileprofiles/paths/fgd/editor::parity/mcp::/compile/workspace/
+  bulk/history/checks; mcp_route_coverage, compiler_fgd_matches_the_compiler, switches_match_the_installed_compiler pass. Only
+  failures: tools::compile wad_list_tricks_are_refused + wads_beside_the_project, which fail on Windows on the base too (wine
+  C:-path tests build paths with mixed slashes). tsc 0. Playwright editor-parity (10 tests) + the new coverage cases + both guard
+  tests: 44/44 at 1440 and 1024; screenshots ~/loner-strike-bench/editor-parity-shots. Broader run (1440, the whole
+  editor-coverage-commands/keys/panels, editor-stock-entities, editor-batch, editor-ux, editor-checks + parity): 299 passed, 2
+  failed, both not this branch's (editor-ux expects a "Playtest" bar button the base labels "Test in Play"; editor-checks'
+  WebKit case: no WebKit on the PC).
+  **Merge notes (shared files, small hunks):** editor/fgd.rs (EXTRA_FGDS + helper fields), cstrike.fgd (1 line), history.rs (Tie),
+  bulk.rs (duplicate link), tools/editor.rs (mod parity + route merge, Session::wads adds sdhlt.wad, api_wads/api_tex decals,
+  api_textures `used`), compile.rs (StartReq.profile, Plan.recipe, run_stage flags, detail/params/texlights before map_text,
+  real test at the end), render.rs (sky_png pub(super)), tools/mod.rs, mcp/{mod,catalog,routes}.rs (ROUTES, SHOWN compile/start
+  +profile, profiles/delete; CHANGES), store.ts ToolId "decal" (terrain/surframp add their own ids: union both), Panels.tsx
+  TOOLS/ICONS/ToolOptions/BRUSH_CLASSES/texture browser, Shortcuts.ts tool.decal, commands.ts `...parityCommands()`,
+  EditorScene.tsx (render key per brush, decal tool branch, ParityLayers, SkyLoader, SkyBackdrop), brushBuffers.ts (pool key),
+  SharedBrushes.tsx, EntityBatch.tsx, EntityModels.tsx, EntityForm.tsx, Dialogs.tsx, MapEditor.tsx, CompilePanel.tsx,
+  viewer/materials.ts (applyRender, skyBox option), locales en editor.json (classes.func_detail) + new editorParity.json,
+  server.json regenerated (i18n-rust.py). New files: editor/{compiler.fgd,paths.rs}, tools/{compileprofiles.rs,editor/parity.rs},
+  mcp/parity_tools.rs, UI ParityScene/ParityPanels/CompileProfiles/parityApi/renderPreview/parity.css, tests editor-parity.*.
+  Needs a person: NEEDS-A-PERSON.md "Map editor parity" (mapper's eye; decals and texture lights in the real game).
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
