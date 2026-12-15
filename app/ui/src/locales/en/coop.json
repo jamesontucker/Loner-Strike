@@ -150,6 +150,8 @@
     "starting": "Starting the night server…",
     "startNote": "The night runs on the hidden server; your game joins it, and so do your friends who answered Ready. Anyone not ready plays as a bot.",
     "running": "The co-op night is on. Your game joins the night server; friends join from their apps.",
+    "rejoin": "Join the night",
+    "rejoinNote": "Your game crashed or didn't join? Join the night again. A bot plays your slot until you're back.",
     "said": "{{name}} said: {{answer}}"
   },
   "you": "You",
@@ -270,6 +272,11 @@
     "yes": "Yes",
     "maybe": "Maybe",
     "no": "No"
+  },
+  "steam": {
+    "note": "The host's app doesn't know your SteamID, so your player is a bot on co-op nights. Send it from this computer's Steam (Steam has to be running). It counts from the next night.",
+    "send": "Send my SteamID",
+    "sent": "Sent. Your player is yours from the next night."
   },
   "play": {
     "joining": "Starting the game and joining…",

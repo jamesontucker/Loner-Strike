@@ -195,6 +195,101 @@ fn offnights_are_capped_a_week() {
     assert!(apply_offnight(&mut c, &m, "aim", 40, vec![]).is_err());
 }
 
+/// R-037: grenade practice gives a point of utility only while their player is under the points
+/// budget (a Custom world has none)
+#[test]
+fn grenade_practice_stays_inside_the_budget() {
+    let mut c = career("c-coop-offutil");
+    let m = link::test_mate("mu", &c.id, "Kev", "");
+    let pid = kev(&mut c, "mu");
+    let cap = crate::career::budget::cap(&c);
+    let total = |c: &Career| crate::career::budget::total(c.player(&pid).unwrap());
+    // (made at the cap: 95s fitted down to it, leaving room under the utility's potential)
+    c.player_mut(&pid).unwrap().extra.insert("potential".into(), json!({"utility": 99}));
+    let mut p = c.player(&pid).unwrap().clone();
+    while crate::career::budget::total(&p) < cap {
+        p.stats.aim += 1;
+    }
+    *c.player_mut(&pid).unwrap() = p;
+    assert_eq!(total(&c), cap);
+    apply_offnight(&mut c, &m, "utility", 30, vec![]).unwrap();
+    assert_eq!(total(&c), cap, "no point past the budget");
+    // one under it: the point comes
+    c.player_mut(&pid).unwrap().stats.aim -= 1;
+    let u = c.player(&pid).unwrap().stats.utility;
+    apply_offnight(&mut c, &m, "utility", 30, vec![]).unwrap();
+    assert_eq!(c.player(&pid).unwrap().stats.utility, u + 1);
+    assert_eq!(total(&c), cap);
+    // a Custom world: no budget
+    c.extra.insert("customWorld".into(), json!(true));
+    let mut k = get(&c);
+    k.offnights.clear();
+    put(&mut c, &k);
+    apply_offnight(&mut c, &m, "utility", 30, vec![]).unwrap();
+    assert_eq!(c.player(&pid).unwrap().stats.utility, u + 2);
+}
+
+/// R-041: a friend whose app couldn't tell their SteamID at join sends it later (once, never the
+/// host's or another friend's), and is told the real reason they play as a bot meanwhile
+#[test]
+fn a_friend_without_a_steamid_can_send_it_once() {
+    let mut c = career("c-coop-steam");
+    let (m, _) = link::test_add(&c.id, "Kev", "", "");
+    link::test_add(&c.id, "Ann", "STEAM_0:1:5151", "");
+    let pid = kev(&mut c, &m.id);
+    c.player_mut(&pid).unwrap().bench = false;
+    assert_eq!(friend_view(&c, &m)["me"]["steam"], false);
+    assert!(nights::not_tonight(&c, &m).contains("SteamID"), "{}", nights::not_tonight(&c, &m));
+    assert!(link::fill_steam(&m.id, "nonsense", "").is_err());
+    assert!(link::fill_steam(&m.id, "STEAM_0:0:99", "STEAM_0:0:99").is_err(), "the host's");
+    assert!(link::fill_steam(&m.id, "STEAM_0:1:5151", "").is_err(), "another friend's");
+    link::fill_steam(&m.id, "STEAM_0:1:6262", "").unwrap();
+    let m = link::mate(&m.id).unwrap();
+    assert_eq!(m.steam, "STEAM_0:1:6262");
+    assert!(link::fill_steam(&m.id, "STEAM_0:1:7373", "").is_err(), "never changed once set");
+    link::fill_steam(&m.id, "STEAM_0:1:6262", "").unwrap();
+    assert_eq!(friend_view(&c, &m)["me"]["steam"], true);
+    assert!(nights::not_tonight(&c, &m).contains("Ready"));
+    c.player_mut(&pid).unwrap().bench = true;
+    assert!(nights::not_tonight(&c, &m).contains("five"));
+}
+
+/// R-008 / R-010: a co-op night's card is keyed by the night's uid: next season's week 1 is another
+/// card, and last season's stays in the friend's scrapbook with its own picture
+#[test]
+fn co_op_cards_of_two_seasons_are_two_cards() {
+    use base64::Engine;
+    let mut c = career("c-coop-cards");
+    let m = link::test_mate("mc", &c.id, "Kev", "STEAM_0:1:4343");
+    let pid = kev(&mut c, "mc");
+    let dir = crate::career::feel::art::scrapbook_dir(&crate::career::save::dir(&c.id));
+    std::fs::create_dir_all(&dir).unwrap();
+    let play = |c: &mut Career, png: &[u8]| -> String {
+        let uid = crate::career::calendar::uid(c, c.night("w1").unwrap());
+        let name = format!("{uid}.png");
+        std::fs::write(dir.join(&name), png).unwrap();
+        let n = c.night_mut("w1").unwrap();
+        n.state = "done".into();
+        n.result = Some(Outcome { score: [16, 4], map: "de_dust2".into(), teams: [vec![Line { id: pid.clone(), k: 20, d: 5, rounds: 20, ..Default::default() }], vec![]], ..Default::default() });
+        n.extra.insert("scrapbook".into(), json!([name.clone()]));
+        after_feel(c, "w1");
+        uid
+    };
+    let first = play(&mut c, b"season one");
+    crate::career::calendar::fresh(&mut c);
+    c.nights.push(Night { id: "w1".into(), kind: "match".into(), vs: c.others[0].id.clone(), ..Default::default() });
+    let second = play(&mut c, b"season two");
+    assert_eq!((first.as_str(), second.as_str()), ("w1", "w1_c2"));
+    let book = friend_view(&c, &m)["scrapbook"].clone();
+    let keys: Vec<&str> = book.as_array().unwrap().iter().map(|e| e["night"].as_str().unwrap()).collect();
+    assert_eq!(keys, ["w1_c2", "w1"]);
+    assert_eq!(book[1]["mine"]["k"], 20, "their own line kept with the past night");
+    let png = |key: &str| base64::engine::general_purpose::STANDARD.decode(card_for(&c, key).unwrap()["png"].as_str().unwrap()).unwrap();
+    assert_eq!(png("w1"), b"season one");
+    assert_eq!(png("w1_c2"), b"season two");
+    let _ = std::fs::remove_dir_all(crate::career::save::dir(&c.id));
+}
+
 #[test]
 fn turning_co_op_off_keeps_their_players_as_bots() {
     let mut c = career("c-coop-off2");

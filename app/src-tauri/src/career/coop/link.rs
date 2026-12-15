@@ -257,6 +257,34 @@ pub fn redeem(secret: &str, name: &str, steam: &str, version: &str, may_join: &d
     Ok((m, key))
 }
 
+/// A friend whose app couldn't tell their SteamID when they joined sends it later (their app
+/// reads it from their own Steam): only into an empty one, never the host's (`host`), never one
+/// another friend in the clan has. Without it their player can only ever be a bot on co-op nights
+/// (people(): the night's server knows people by SteamID).
+pub fn fill_steam(id: &str, steam: &str, host: &str) -> Result<(), String> {
+    let steam = clean_steam(steam);
+    if steam.is_empty() {
+        return Err(crate::i18n::Msg::new("coop.badSteam", "That isn't a SteamID.").en());
+    }
+    if !host.is_empty() && crate::control::common::same_steamid(&steam, host) {
+        return Err(crate::i18n::Msg::new("coop.steamIsHost", "That's the host's SteamID. Send it from your own computer, signed in to your own Steam.").en());
+    }
+    edit(|s| {
+        let m = s.mates.iter().find(|m| m.id == id).ok_or_else(|| crate::i18n::Msg::new("coop.notAMate", "That friend isn't in the clan any more.").en())?;
+        if !m.steam.is_empty() {
+            return if crate::control::common::same_steamid(&m.steam, &steam) { Ok(()) } else { Err(crate::i18n::Msg::new("coop.steamSet", "The host's app already has a SteamID for you. To change it, leave the clan and join again with a new invite.").en()) };
+        }
+        let career = m.career.clone();
+        if s.mates.iter().any(|x| x.id != id && x.career == career && crate::control::common::same_steamid(&x.steam, &steam)) {
+            return Err(crate::i18n::Msg::new("coop.steamTaken", "Someone else in the clan already plays with that SteamID.").en());
+        }
+        if let Some(m) = s.mates.iter_mut().find(|m| m.id == id) {
+            m.steam = steam.clone();
+        }
+        Ok(())
+    })
+}
+
 /// Takes a friend out: their key stops working at once. The removed entry comes back.
 pub fn remove(id: &str) -> Result<Mate, String> {
     let gone = edit(|s| {
@@ -321,6 +349,8 @@ pub const FRIEND_PATHS: &[(&str, &str)] = &[
     ("POST", "/api/coop/friend/card"),
     // what the bots remember from what this friend said (theirs alone: career/lockermem.rs)
     ("POST", "/api/coop/friend/forget"),
+    // their SteamID, when their app couldn't tell it at join (only into an empty one)
+    ("POST", "/api/coop/friend/steam"),
 ];
 
 /// Changes a clanmate's app may send a minute (each one loads and saves the career)

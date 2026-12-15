@@ -4,7 +4,7 @@ import { ON_THIS_COMPUTER } from "../../api";
 import { fmtDate, useT } from "../../i18n";
 import { useGameState } from "../../queries";
 import { BusyButton } from "../../ui";
-import { CoopTonight } from "./coop/CoopHost";
+import { CoopRejoin, CoopTonight } from "./coop/CoopHost";
 import { Crest } from "./art";
 import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
@@ -323,6 +323,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
             </div>
           )}
           <p className="wk-sm wk-dim">{t("night.simNote")}</p>
+          <CoopRejoin view={view} n={n} />
           <div className="wk-row wk-dact">
             <button type="button" className="wk-btn" onClick={() => goTo(openTab, "night", n.id)}>{t("week2.watchLive")}</button>
             <BusyButton className="wk-btn" busy={a.stopping} label={t("night.stop")} busyLabel={t("night.stopping")} onClick={a.stop} />

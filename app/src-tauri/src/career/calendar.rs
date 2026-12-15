@@ -72,6 +72,7 @@ fn entry(c: &Career, n: &Night) -> Option<Value> {
     });
     if let Some(card) = n.extra.get("coopCard") {
         e["coopCard"] = card.clone();
+        e["mine"] = super::coop::lines_of_people(c, o);
     }
     Some(e)
 }

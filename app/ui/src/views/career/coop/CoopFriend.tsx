@@ -128,13 +128,17 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
       await load();
     }, label);
   const b = (key: string) => busy(`coopf:${id}:${key}`);
-  const play = (restart = false): Promise<void> =>
+  const play = (): Promise<void> =>
     run(`coopf:${id}:play`, async () => {
-      const r: Res & { need_restart_game?: boolean } = await postJson<Res & { need_restart_game?: boolean }>(`/api/coop/joined/${enc(id)}/play`, { restart }).catch(() => ({ ok: false, error: t("unreachable") }));
+      const go = (restart: boolean) => postJson<Res & { need_restart_game?: boolean }>(`/api/coop/joined/${enc(id)}/play`, { restart }).catch((): Res & { need_restart_game?: boolean } => ({ ok: false, error: t("unreachable") }));
+      let r = await go(false);
       if (r.error) return toast(String(r.error), true);
+      // (the game open outside Steam: closed and started again once the person says so, in this
+      // same action; a second press would be dropped while this one is still busy)
       if (r.need_restart_game) {
-        if (await ask(t("play.restartAsk"), { ok: t("play.restart") })) await play(true);
-        return;
+        if (!(await ask(t("play.restartAsk"), { ok: t("play.restart") }))) return;
+        r = await go(true);
+        if (r.error) return toast(String(r.error), true);
       }
       toast(t("play.joining"));
     }, t("play.joining"));
@@ -181,6 +185,12 @@ export function CoopClan({ id, back }: { id: string; back: () => void }) {
       {header}
       {!v.me.made && <MakePlayer v={v} act={act} busy={b} />}
       <ReadyBanner v={v} act={act} busy={b} play={() => play()} playing={b("play")} />
+      {v.me.made && v.me.steam === false && (
+        <section className="coop-ready-banner" data-coop-nosteam>
+          <span>{t("steam.note")}</span>
+          <BusyButton className="btn" busy={b("steam")} label={t("steam.send")} busyLabel={t("saving")} disabled={!ON_THIS_COMPUTER} onClick={() => act("steam", { do: "steam" }, t("saving"), () => toast(t("steam.sent")))} />
+        </section>
+      )}
       <nav className="coop-tabs">
         {TABS.map((x) => <button key={x} type="button" className={tab === x ? "on" : ""} onClick={() => setTab(x)}>{t(`tabs.${x}`)}</button>)}
       </nav>
