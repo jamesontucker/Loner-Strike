@@ -818,6 +818,43 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **Map editor: Timings and Try it with bots (editor-insights agent, 2026-12-14; user-approved 2026-12-14): editor-insights-120
+  tip e2b334bfb** (4 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
+  **Timings** (Map > Timings): seconds from each team's spawns to each bomb site, hostage spot, rescue/VIP/escape zone and
+  mid, knife 250 / AK-47 221 / M4A1 230 (ReGameDLL weapons.h; the brief's 221 for M4 was AK's), slowest spawn, T-minus-CT
+  difference, where CTs can first meet the Ts; ZE/deathrun/Base Builder/climb time their own route; says plainly when it
+  can't. From a walkable-floor flood of the editor's brushes (new editor/walk.rs: no compile, no nav; right after edits).
+  **Try it with bots** (Map > Try it with bots…): compile (fast) into the game -> Teach bots when the layout changed ->
+  the map simulator's hidden server with quick rounds (health.rs start_quick) -> heat map in the 3D and flat views
+  (routes used, deaths, fights by team; stuck spots), rounds and side wins, hot spots that fly there; kept per map,
+  marked out of date after any edit. MCP: routes /api/tools/editor/insights/{timings, bots, bots/start (Ask), bots/cancel},
+  typed tools editor_timings, editor_bot_test (Ask), editor_bot_test_status, editor_bot_test_cancel; AREAS entry; the
+  security review's 2 findings (flood memory bound, quoted mode in the question) fixed with tests in c42dd9d00.
+  **Merge notes:** new files: editor/walk.rs, tools/editor/{insights,bottest}.rs, ui/.../editor/{BotTestPanel,
+  TimingsPanel,InsightsOverlay}.tsx, insightsApi.ts, insights.css, locales/en/insights.json (English only),
+  tests/editor-insights.spec.ts. Small hunks in shared files: editor/mod.rs (+1), tools/editor.rs (+2 mod, +2 merge),
+  EditorScene.tsx (+import, +1 line next to CheckMarkers), dockPanels.tsx (+3 imports, +2 panels "bots", "timings"),
+  commands.ts (+2 Map items after map.playtest), editor-coverage.cases.ts (+4 cases before Help), mcp/routes.rs
+  (ROUTES +4, SHOWN +1, overwrites +1, CHANGES +1, AREAS +1), mcp/editor_tools.rs (+4 specs, +4 arms), mcp/tests.rs
+  (+1 test). Hooks appended in blocks: compile.rs (start_for_bots, job_now, stop_job), navs.rs (stop_learning,
+  learn_result), health.rs (start -> start_with(quick), QUICK_CVARS into friends.cfg/health.cfg and the copy's saved
+  global.cfg, taken out again for plain runs; start_quick, run_now, stop_run, busy_now, options_for, report_by_id,
+  kept_recording). The terrain-120 and surframp-120 agents also touch EditorScene/dockPanels/commands/routes: expect
+  adjacent-line conflicts only.
+  **Gates (PC, build slots, -j 2, below normal):** cargo `editor::walk` 6/6, `tools::editor::` 55 passed (3 ignored),
+  `tools::health` 36/36, `mcp::` 74/74, `mcp_route_coverage --ignored` ok; tsc clean; test-dock 6/6;
+  us-english-check and i18n-rust --check clean. Playwright editor-insights.spec.ts 4/4 (1440 + 1024; tools dev server +
+  Vite on the PC), screenshots looked at: ~/loner-strike-bench/insights-shots/. **Real run** (`bots_try_a_real_map`,
+  ignored; ls_outpost.map opened in the editor, compiled as ls_outpost_bots, hidden native HLDS 127.0.0.1 -nomaster
+  sv_lan 1): compile 1 s, teach 9 s (skipped on the rerun), 4 min of Classic with 10 Hard bots: 5 rounds (T 3 / CT 2,
+  avg 43 s), 32 kills, 595 traffic cells, 2 stuck spots, 6 fight hot spots. Timings vs stopwatch: mid T 3.1 s knife
+  (771 u) vs the learned nav's 835 u (3.3 s); T spawn -> CT spawn 6.5 s (1,632 u) vs nav 1,777 u (7.1 s): flood 8-9%
+  shorter (pulled tight); fastest T bot at mid 5.0 s. Outputs: ~/loner-strike-bench/insights-e2e/. docs/notes:
+  EditorCoverage.md (rows + section), MapBuilder.md (the run). NEEDS-A-PERSON section added.
+  **Harness notes for c12 reruns:** the run needs LS_SERVERS_DIR/.base to be a Valve-like server (no addons; liblist
+  gamedll dlls\mp.dll), else the learner runs the game copy's Game Mode Menu (Last Stand on ls_, panel rcon) and never
+  answers; S:\ls-agents\insights\base.ps1 makes one. **Cleanup after merge:** S:\ls-agents\insights (target ~9 GB, game
+  copy 2.5 GB, servers).
 - **c13 review fixes: brain ls-120fix13** (fix13 agent, 2026-12-14): branch **ls-120fix13 tip 53c71439** off ls-120cut12 52bb7674,
   worktree ~/regamedll-fix13 (5 commits, R-ids in the messages). REVIEW-2.0 batch 11: **all 8 fixed, none skipped**.
   - **R-031** plans: ReadOwn reads maps/<map>.lsp alone; /savethrow and /delthrow work on it only (full, name-taken and delete count
