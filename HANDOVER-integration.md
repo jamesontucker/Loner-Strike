@@ -1021,6 +1021,25 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 20ad73dde** (off cut12-120 04b5e4d13 + a merge of cut12-120
+  7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
+  user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
+  answers out loud 9.6 -> 1.8 s** (medians). Changes: (1) gm_botchat/gm_botvoice: an AI reply that gm_botvoice will say (new native
+  `botvoice_plan`, choice made when the reply arrives and kept for that line; filtered as optional in gm_botchat) waits 0.2-0.6 s, not its
+  typing time (that wait was 5.1 s of the 9.6); (2) ls-voice: a talk ends when the packet with Steam's decoder reset (0xFFFF) arrives
+  (+80 ms), else the 600 ms pause as before; feed read every 20 ms; (3) **new sidecar ls-voice-vk** (Whisper with Vulkan; release.yml
+  Windows step + extra_bins on Windows and Linux + dumpbin check, scripts/build-voice-vk.ps1, build-voice-agent.sh builds it in the
+  Ubuntu VK container; app picks it where Vulkan's loader is there and it fits on the card, falls back to ls-voice): **the cut's package
+  script must copy `ls-voice-vk(.exe)` beside ls-intent-vk/ls-tts-vk** (PC build: S:\ls-agents\aispeed\bin-new\ls-voice-vk.exe, built with
+  build-voice-vk.ps1; voice-agent/Cargo.lock gains libc for the feature); (4) AI Conversation on the card on Windows: catalog gets
+  llama.cpp's win-vulkan-x64 zip (b12858, sha 377280d5...f0ed, 39 MB) downloaded where a card is usable (in the background for a PC that
+  has the CPU build: llama.cpp-b12858-vk beside llama.cpp-b12858), `-ngl all` when runtime::fits_card (measured budget: live 3.33 GB,
+  Whisper 0.45, Light +0.88, Full +1.66, orders file + 130-160 MB) else `-ngl 0 --device none`; card start failure -> processor for the
+  session; (5) gm_extras lsvoice poll 0.2 -> 0.05 s, gm_botvoice queue 0.1 -> 0.05 s; (6) aispecs.rs verdicts/measured lines,
+  docs/AI-SPECS.md, en downloads.json specs texts (ai_light/ai_full/speech_*; other languages not updated). Plugins gm_botchat,
+  gm_botvoice, gm_extras must be rebuilt together. Bench: scripts/ai-latency (aibench.py, voiceclient.py, aitime.sma, ...). Tests: see
+  the line below when it lands. **Needs a person**: (a) does the real HL25 client send the end mark (ls-voice's log says "#N's voice marks
+  the key let go" once)? without it lines are 0.55 s slower; (b) net_graph with the reply model on the card vs the processor.
 - **Map editor: Timings and Try it with bots (editor-insights agent, 2026-12-14; user-approved 2026-12-14): editor-insights-120
   tip 41b4b9e3a** (5 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
   **Timings** (Map > Timings): seconds from each team's spawns to each bomb site, hostage spot, rescue/VIP/escape zone and
