@@ -34,6 +34,29 @@ fi
 work=${WORK:-$(mktemp -d)}
 gh run download "$run" -R "$repo" -n win32 -D "$work/win32"
 gh run download "$run" -R "$repo" -n linux32 -D "$work/linux32"
+# Every Linux binary shipped is the CI's Debian 11 build: a build made elsewhere (a newer glibc's, like a test
+# bench's) needs symbol versions old servers don't have (GLIBC_2.34's dlopen), and fails to load there. The
+# floors are the CI's own glibc_test.sh's (GLIBC 2.11, GLIBCXX 3.4.15, CXXABI 1.3.5): over them, nothing ships.
+glibc_floor_check() {
+  python3 - "$@" <<'PY'
+import re, sys
+floor = {'GLIBC': (2, 11), 'GLIBCXX': (3, 4, 15), 'CXXABI': (1, 3, 5)}
+bad = []
+for f in sys.argv[1:]:
+    data = open(f, 'rb').read()
+    for k, top in floor.items():
+        vs = {tuple(int(x) for x in m.decode().split('.')) for m in re.findall(rb'\b' + k.encode() + rb'_([0-9]+(?:\.[0-9]+)*)', data)}
+        hi = max(vs) if vs else None
+        if hi and hi > top:
+            bad.append('%s: %s_%s (most %s)' % (f, k, '.'.join(map(str, hi)), '.'.join(map(str, top))))
+if bad:
+    print('glibc floor check failed (not the CI Debian 11 build?):\n  ' + '\n  '.join(bad), file=sys.stderr)
+    sys.exit(1)
+PY
+}
+linux_bins=$(find "$work/linux32/bin" -type f -name '*.so')
+[ -n "$linux_bins" ] || { echo "no Linux binaries in the CI run's linux32" >&2; exit 1; }
+glibc_floor_check $linux_bins
 mkdir -p "$work/pkg"
 cp -R "$work/win32/bin" "$work/pkg/"
 cp -R "$work/linux32/bin/." "$work/pkg/bin/"
