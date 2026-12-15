@@ -7,7 +7,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { answer, resetFake } from "./fake-app/fake-api";
 
-const PROBLEM = "On the server's machine, /home/cs/loner-strike/servers/s3 is a link to /home/cs/old-surf, which the game's fence won't follow: that's the home folder, a folder above it, or a folder inside it on the same disk. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own, link it again, then start the server. Until then it keeps its service from the older Loner-Strike.";
+const PROBLEM = "On the server's machine, /home/cs/loner-strike/servers/s3 is a link to /home/cs/old-surf, which the game's fence won't follow: that's the home folder, a folder above it, or a folder inside it on the same disk. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own and link it again, then start the server. Until then it keeps its service from the older Loner-Strike.";
 const BLOCKED = ["cstrike/maps_custom -> /home/cs/mymaps", "cstrike/maps/fy_x.bsp -> /home/cs/mymaps/fy_x.bsp"];
 
 async function shot(page: Page, name: string) {

@@ -112,7 +112,7 @@ for f in banned.cfg listip.cfg; do p="$HOME/{dir}/{game}/$f"; if [ -L "$p" ]; th
 # the folder gm_extras and the roles unit talk through (/link requests and answers, who's here)
 install -d -m 755 "$HOME/{dir}/{game}/addons/amxmodx/data/gamemodes/lslink"
 @OUT
-{lsjail}{probe}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{lsjail}{probe}{link_check}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike shared control {id}
@@ -209,6 +209,7 @@ echo "@@STEP ready"
         rev = UNIT_REV,
         lsjail = crate::remote::lsjail_install_sh(),
         probe = crate::remote::FENCE_PROBE_SH,
+        link_check = crate::remote::link_check_sh(id, &format!(" \"$HOME/{}\"", data_dir(id))),
     )
 }
 
@@ -230,8 +231,10 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
     let (sha, bytes) = shipped(res)?;
     send_program(r, &sha, &bytes)?;
     write_config(r, e)?;
-    let mut last = String::new();
+    let (mut last, mut said) = (String::new(), String::new());
     let code = remote::exec_script(r, &e.id, &install_sh(&e.id, &e.game, port(e)), |l| {
+        said.push_str(l);
+        said.push('\n');
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -239,6 +242,11 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
         }
     })?;
     if code != 0 {
+        // (a folder of the owner's linked where its fence won't follow: its units stay as they were,
+        // and which link is said: 2.0 review R-014)
+        if let Some(why) = remote::moved_refusal(&said, remote::moved_then_again()) {
+            return Err(why);
+        }
         return Err(crate::i18n::Msg::new("control.agent.couldntSetUpSharedControl", "Couldn't set up shared control on the server ({{reason}}).").arg("reason", &last).en());
     }
     Ok(())

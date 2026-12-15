@@ -2179,7 +2179,7 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
         Ok(_) => {
             // (a folder of the owner's linked where the fence won't follow: the unit from before stays,
             // and it's said how to put it right, here and on the server's page)
-            if let Some(why) = moved_folder_refused(&said) {
+            if let Some(why) = crate::remote::moved_refusal(&said, crate::i18n::Msg::new("remote.movedThenStart", "then start the server. Until then it keeps its service from the older Loner-Strike.").en()) {
                 set(true, &why);
                 return Err(why);
             }
@@ -2191,33 +2191,6 @@ pub fn write_service(e: &Entry) -> Result<(), String> {
             Err(crate::i18n::Msg::new("servers.savedHereButServers2", "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.").arg("reason", &err).en())
         }
     }
-}
-
-/// The fence's refusal of a folder an owner moved with a link (lsjail's own line, from the unit's
-/// script: `lsjail: <path> leads to <real>, which isn't where it should be [moved:<why>]`), said
-/// plainly with what to do (2.0 review R-014). Only the kind of refusal and the two paths come from
-/// the machine; the words are the app's. None for anything else.
-fn moved_folder_refused(said: &str) -> Option<String> {
-    let line = said.lines().map(str::trim).find(|l| l.starts_with("lsjail: ") && l.contains(" leads to ") && l.contains("[moved:"))?;
-    let (path, rest) = line.strip_prefix("lsjail: ")?.split_once(" leads to ")?;
-    let (real, rest) = rest.split_once(", which isn't where it should be [moved:")?;
-    let why = match rest.trim_end_matches(']') {
-        "home" => crate::i18n::Msg::new("servers.movedHome", "that's the home folder, a folder above it, or a folder inside it on the same disk"),
-        "system" => crate::i18n::Msg::new("servers.movedSystem", "that's a system folder"),
-        "account" => crate::i18n::Msg::new("servers.movedAccount", "that's another account's home folder, or a folder that holds one"),
-        "open" => crate::i18n::Msg::new("servers.movedOpen", "another account can change a folder above it"),
-        "theirs" => crate::i18n::Msg::new("servers.movedTheirs", "that folder, or the link, isn't owned by the account Loner-Strike signs in as"),
-        "shared" => crate::i18n::Msg::new("servers.movedShared", "that's also another server's folder or one of Loner-Strike's own (or holds one)"),
-        _ => crate::i18n::Msg::new("servers.movedGone", "that folder isn't there"),
-    }
-    .en();
-    Some(
-        crate::i18n::Msg::new("servers.movedFolderRefused", "On the server's machine, {{path}} is a link to {{real}}, which the game's fence won't follow: {{why}}. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own, link it again, then start the server. Until then it keeps its service from the older Loner-Strike.")
-            .arg("path", path)
-            .arg("real", real)
-            .arg("why", &why)
-            .en(),
-    )
 }
 
 /// Puts this computer's copy of a server's files on its machine, all of it (setup).
@@ -6073,11 +6046,12 @@ mod tests {
     #[test]
     fn a_moved_folder_the_fence_wont_follow_is_said_plainly() {
         let said = "@@STEP x\nlsjail: /home/cs/loner-strike/servers/s1 leads to /home/cs/.config, which isn't where it should be [moved:home]\n";
-        let why = moved_folder_refused(said).unwrap();
+        let then = "then start the server. Until then it keeps its service from the older Loner-Strike.";
+        let why = crate::remote::moved_refusal(said, then.into()).unwrap();
         assert!(why.contains("/home/cs/loner-strike/servers/s1 is a link to /home/cs/.config") && why.contains("inside it on the same disk") && why.contains("keeps its service from the older Loner-Strike") && !why.contains("hack"), "{why}");
-        assert!(moved_folder_refused("lsjail: /a leads to /b, which isn't where it should be [inside]\n").is_none());
-        assert!(moved_folder_refused("lsjail: /home/cs is the home folder or above it\n").is_none());
-        assert!(moved_folder_refused("").is_none());
+        assert!(crate::remote::moved_refusal("lsjail: /a leads to /b, which isn't where it should be [inside]\n", then.into()).is_none());
+        assert!(crate::remote::moved_refusal("lsjail: /home/cs is the home folder or above it\n", then.into()).is_none());
+        assert!(crate::remote::moved_refusal("", then.into()).is_none());
     }
 
     /// Which folders a game may read: only the owner at the computer changes them (or puts the offered

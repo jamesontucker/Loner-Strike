@@ -1629,9 +1629,10 @@ sudo tee /usr/local/sbin/lonerstrike-logs >/dev/null <<LSLOGS
 # Loner-Strike: keeps the servers' logs from filling the disk (written by the app)
 # (runs as the servers' own user, never root: the game can write in these folders, so a link
 # put there is never followed into anything that user can't already change)
-# (and each server's logs fenced to its own folder: one game's log never reaches another's files)
+# (and each server's logs fenced to its own folder: one game's log never reaches another's files.
+# A server's folder the owner moved with a link is its folder too, where the fence follows that link
+# (its link rule); one it won't follow is left alone, its words in the journal)
 for d in $HOME/loner-strike/servers/*/; do
-  [ -L "\${d%/}" ] && continue
   /usr/local/bin/lsjail --rw "\${d%/}" /bin/sh -c '
     d=\$1
     for f in "\$d"qconsole.log "\$d"*/qconsole.log; do
@@ -1647,7 +1648,19 @@ exit 0
 LSLOGS
 sudo chmod 755 /usr/local/sbin/lonerstrike-logs
 ROOT_LIMITS=""; [ "$(id -u)" != 0 ] || ROOT_LIMITS="$LIMITS_ROOT"
-printf '[Unit]\n# loner-strike logs unit 3\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/bin/lsjail --rw %s/loner-strike/servers /usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n%s\n' "$(whoami)" "$HOME" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" "$ROOT_LIMITS" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
+# (the script itself writes nothing: every server's part runs in that server's own fence, so the
+# unit has none around it, which would keep a moved server's folder out. Those folders the fence
+# follows are writable to the unit too: the sandbox has the home folder read-only, and a root
+# account's system. Plain paths only, as the sandbox's lines take them)
+LS_MOVED=""
+for d in "$HOME"/loner-strike/servers/*/; do
+  d=${d%/}
+  [ -L "$d" ] && /usr/local/bin/lsjail --check "$d" >/dev/null 2>&1 || continue
+  t=$(realpath -e -- "$d") || continue
+  case "$t" in /*[!A-Za-z0-9_./@+-]*|"") continue ;; esac
+  LS_MOVED="$LS_MOVED -$t"
+done
+printf '[Unit]\n# loner-strike logs unit 4\nDescription=Loner-Strike log upkeep\n\n[Service]\nType=oneshot\nUser=%s\nExecStart=/usr/local/sbin/lonerstrike-logs\nNice=19\n%s\n%s\n%s\n' "$(whoami)" "$(printf '%s' "$LIMITS" | sed "s|[\$]HOME|$HOME|g")" "$ROOT_LIMITS" "${LS_MOVED:+ReadWritePaths=$LS_MOVED}" | sudo tee /etc/systemd/system/lonerstrike-logs.service >/dev/null
 printf '[Unit]\nDescription=Loner-Strike log upkeep, daily\n\n[Timer]\nOnCalendar=daily\nPersistent=true\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n' | sudo tee /etc/systemd/system/lonerstrike-logs.timer >/dev/null
 sudo systemctl daemon-reload
 sudo systemctl enable --now lonerstrike-logs.timer >/dev/null 2>&1 || true
@@ -2098,10 +2111,7 @@ for f in banned.cfg listip.cfg; do [ -e "$SRV/{game}/$f" ] || : > "$SRV/{game}/$
 {sandbox_paths}
 LIMITS={limits}
 LIMITS_ROOT={limits_root}
-{logs}{reunion_check}# the server's folders as its fence takes them: one an owner moved with a link the fence won't
-# follow (2.0 review R-014) keeps the unit from before, and the app says how to put it right
-/usr/local/bin/lsjail --check "$SRV" "$HOME/loner-strike/servers" 2>&1 || exit 3
-sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
+{logs}{reunion_check}{link_check}sudo tee /etc/systemd/system/{unit}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike server {id}
@@ -2401,9 +2411,53 @@ echo "@@STEP ready"
         limits_root = shell_quote(ROOT_SANDBOX),
         logs = logs_sh!(),
         lsrcon = lsrcon_sh!(),
+        link_check = link_check_sh(id, ""),
         rev = SERVICE_REV,
         ham_sha = HAM_LINUX_SHA
     )
+}
+
+/// Before a unit that runs a server's programs is written (the game's, HLTV's, voice's, shared
+/// control's): Loner-Strike's folders as the fence takes them (lsjail --check: the server's folder,
+/// the servers' folder, and `extra`, shell words). One an owner moved with a link the fence won't
+/// follow stops the script (exit 4) with lsjail's own line, so the unit there stays as it was and
+/// the app says which link (moved_refusal) (2.0 review R-014). Needs lsjail on the machine (lsjail_sh!).
+pub fn link_check_sh(id: &str, extra: &str) -> String {
+    format!("# the server's folders as its fence takes them (an owner's link it won't follow: the unit stays as it was)\n/usr/local/bin/lsjail --check \"$HOME/{}\" \"$HOME/loner-strike/servers\"{extra} 2>&1 || exit 4\n", server_dir(id))
+}
+
+/// The fence's refusal of a folder an owner moved with a link (lsjail's own line, from a unit's
+/// script or a command: `lsjail: <path> leads to <real>, which isn't where it should be
+/// [moved:<why>]`), said plainly with what to do and, in `then`, what's next and what stayed (2.0
+/// review R-014). Only the kind of refusal and the two paths come from the machine; the words are
+/// the app's. None for anything else.
+pub fn moved_refusal(said: &str, then: String) -> Option<String> {
+    let line = said.lines().map(str::trim).find(|l| l.starts_with("lsjail: ") && l.contains(" leads to ") && l.contains("[moved:"))?;
+    let (path, rest) = line.strip_prefix("lsjail: ")?.split_once(" leads to ")?;
+    let (real, rest) = rest.split_once(", which isn't where it should be [moved:")?;
+    let why = match rest.trim_end_matches(']') {
+        "home" => crate::i18n::Msg::new("servers.movedHome", "that's the home folder, a folder above it, or a folder inside it on the same disk"),
+        "system" => crate::i18n::Msg::new("servers.movedSystem", "that's a system folder"),
+        "account" => crate::i18n::Msg::new("servers.movedAccount", "that's another account's home folder, or a folder that holds one"),
+        "open" => crate::i18n::Msg::new("servers.movedOpen", "another account can change a folder above it"),
+        "theirs" => crate::i18n::Msg::new("servers.movedTheirs", "that folder, or the link, isn't owned by the account Loner-Strike signs in as"),
+        "shared" => crate::i18n::Msg::new("servers.movedShared", "that's also another server's folder or one of Loner-Strike's own (or holds one)"),
+        _ => crate::i18n::Msg::new("servers.movedGone", "that folder isn't there"),
+    }
+    .en();
+    Some(
+        crate::i18n::Msg::new("remote.movedFolderRefused", "On the server's machine, {{path}} is a link to {{real}}, which the game's fence won't follow: {{why}}. Move that folder to one of your own outside the home folder (like /srv/cs) or on a disk of its own and link it again, {{then}}")
+            .arg("path", path)
+            .arg("real", real)
+            .arg("why", &why)
+            .arg("then", then)
+            .en(),
+    )
+}
+
+/// What a side service's script ends with when the check stopped it (moved_refusal's `then`)
+pub fn moved_then_again() -> String {
+    crate::i18n::Msg::new("remote.movedThenAgain", "then try again. Its service on the machine wasn't changed.").en()
 }
 
 /// The line lsrcon_sh!'s program has: one without it (1.1's, or an earlier 2.0's) is replaced
@@ -2650,7 +2704,7 @@ LSCFG
 printf '%s\n' {admin} > "$SRV/hltv_admin.txt"
 @OUT
 {sandbox_paths}
-{lsjail}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{lsjail}{link_check}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike HLTV {id}
@@ -2677,6 +2731,8 @@ sudo systemctl daemon-reload
         sandbox = unit_sandbox(),
         sandbox_paths = SANDBOX_PATHS,
         lsjail = lsjail_sh!(),
+        // (turned off, the unit written stays off: nothing to keep it from)
+        link_check = if on { link_check_sh(id, "") } else { String::new() },
         rev = SERVICE_REV
     )
 }
@@ -3432,8 +3488,11 @@ print("ok")
             let jail = svc.find("sudo tee /usr/local/bin/lsjail.new >/dev/null <<'LSJAIL'\n#!/usr/bin/python3 -IS\n").unwrap();
             assert!(jail < from && svc[jail..].contains("\nLSJAIL\nsudo chmod 755 /usr/local/bin/lsjail.new\n") && svc[jail..].contains("if cmp -s /usr/local/bin/lsjail.new /usr/local/bin/lsjail; then sudo rm -f /usr/local/bin/lsjail.new; else sudo mv -f /usr/local/bin/lsjail.new /usr/local/bin/lsjail; fi\n"));
             // the log upkeep's unit as setup writes it, fenced too
-            let logs = "ExecStart=/usr/local/bin/lsjail --rw %s/loner-strike/servers /usr/local/sbin/lonerstrike-logs";
-            assert!(svc.contains(logs) && SETUP_SH.contains(logs) && svc.contains("# loner-strike logs unit 3") && svc.find(logs).unwrap() < from);
+            // (2.0 review R-014: no fence around the log upkeep's script, which writes nothing itself;
+            // each server's part runs in its own fence, a moved server's folder too)
+            let logs = "ExecStart=/usr/local/sbin/lonerstrike-logs\\n";
+            assert!(svc.contains(logs) && SETUP_SH.contains(logs) && svc.contains("# loner-strike logs unit 4") && svc.find(logs).unwrap() < from);
+            assert!(svc.contains("  /usr/local/bin/lsjail --rw \"\\${d%/}\" /bin/sh -c '") && !svc.contains("[ -L \"\\${d%/}\" ] && continue"));
             assert!(svc.contains(&format!("LIMITS={}\nLIMITS_ROOT={}\n", shell_quote(SANDBOX), shell_quote(ROOT_SANDBOX))));
         }
         let hltv = hltv_sh("x", "cfg", "admin", 27020, true);
@@ -3663,6 +3722,30 @@ print("ok")
         assert_eq!(pw("m", "cstrike/pw.ini"), (Some(0), "FOUND pw-m\n".to_string()));
         std::fs::set_permissions(el.join("open"), std::fs::Permissions::from_mode(0o700)).unwrap();
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// (2.0 review R-014) Every unit that runs a server's programs (the game's, HLTV's, shared control's;
+    /// voice's in voice.rs) is written only once the server's folders pass the fence's own check, made
+    /// after this version's fence is on the machine: a folder the owner moved with a link it won't
+    /// follow keeps the unit as it was (exit 4, lsjail's line for moved_refusal). HLTV turned off is
+    /// written as it is (it won't start)
+    #[test]
+    fn every_unit_of_a_servers_programs_waits_for_the_folder_check() {
+        let check = link_check_sh("x", "");
+        assert!(check.ends_with("\n/usr/local/bin/lsjail --check \"$HOME/loner-strike/servers/x\" \"$HOME/loner-strike/servers\" 2>&1 || exit 4\n"), "{check}");
+        let in_order = |sh: &str, check: &str, unit: &str| {
+            let (jail, c, u) = (sh.find("sudo tee /usr/local/bin/lsjail.new").unwrap(), sh.find(check).unwrap(), sh.find(&format!("sudo tee /etc/systemd/system/{unit}.service")).unwrap());
+            jail < c && c < u && sh[c..].starts_with(check)
+        };
+        assert!(in_order(&service_sh_for("x", "cstrike", &["-game".to_string()], "", false), &check, &unit("x")));
+        assert!(in_order(&hltv_sh("x", "cfg", "pw", 27020, true), &check, &hltv_unit("x")));
+        assert!(!hltv_sh("x", "cfg", "pw", 27020, false).contains("lsjail --check"));
+        let control = crate::control::agent::install_sh("x", "cstrike", 9090);
+        assert!(in_order(&control, &link_check_sh("x", " \"$HOME/loner-strike/control/x\""), &crate::control::agent::unit("x")));
+        // what the app makes of the check's refusal, for a side service
+        let said = "lsjail: /home/cs/loner-strike/servers/x leads to /tmp/x, which isn't where it should be [moved:system]\n";
+        let why = moved_refusal(said, moved_then_again()).unwrap();
+        assert!(why.contains("/home/cs/loner-strike/servers/x is a link to /tmp/x") && why.contains("a system folder") && why.ends_with("then try again. Its service on the machine wasn't changed."), "{why}");
     }
 
     #[test]
