@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, Switch, useConfirm, useToast } from "../ui";
-import { fmtFixed, serverText, tr } from "../i18n";
+import { fmtFixed, fmtLanguage, fmtList, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 import { LiveDownloadActs, liveWait, type Wait } from "./Downloads";
 
@@ -19,6 +19,8 @@ export type BvInfo = {
   pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; /** downloaded, being unpacked */ unpacking?: boolean; error: string | null };
   live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; wait?: Wait | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; usableMs?: number; pausedMs?: number | null; page: string };
   built: boolean;
+  /** the languages bots speak aloud (ISO codes); bot chat in others is typed */
+  spoken?: string[];
   error?: string;
 };
 
@@ -36,6 +38,12 @@ export function useBotVoices() {
 }
 
 export const secs = (ms: number) => fmtFixed(ms / 1000, 1);
+
+/** "Bots speak English, Chinese, … aloud": the voice model's languages, named in the app's language and sorted */
+export function spokenNote(codes: string[]): string {
+  const names = codes.map(fmtLanguage).sort((a, b) => a.localeCompare(b));
+  return tr("bots:botVoices.spokenLanguages", { list: fmtList(names) });
+}
 /** A limit in whole seconds ("3"), else like secs */
 export const needSecs = (ms: number) => (ms % 1000 === 0 ? fmtFixed(ms / 1000, 0) : secs(ms));
 
@@ -228,6 +236,7 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
       footer={
         d.on && (talk || live) ? (
           <>
+            {!!d.spoken?.length && <p className="muted small-note bv-spoken">{spokenNote(d.spoken)}</p>}
             {talk && (
               <div className="bv-talk">
                 {talk}

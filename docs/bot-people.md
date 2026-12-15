@@ -227,6 +227,22 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
   bot chat already wrote (and filtered). The app measures a line's time once per place (card or
   processor) and tells the games `gm_botvoice_live` only where it's quick enough
   (`gm_botvoice_live_wait`, 2.5-4 s); a line not ready in time is typed.
+- **Languages** (pack 2d): bots speak aloud in the voice model's languages: English, Chinese, French, German,
+  Italian, Japanese, Korean, Portuguese, Russian and Spanish. Bot chat hands each line over with the language
+  it wrote it in (`botvoice_say`'s lang, LS_LANG_DIR's code), and ls-tts is told that language: it isn't
+  guessed from the letters (German typed without umlauts is plain ASCII and still German). A bot that chats in
+  one of them gets a voice of that language's **native cast** (voices.ini's 6th field `native`: invented voices
+  of people from there, VoiceDesign references in the language, baked like the rest; experiments/bot-voice/langs),
+  from the pack's other voices only when the cast has none left that fits; its stored voice is picked again
+  from the cast when it isn't of it, unless the app pinned it (`pinned.ini`: the card voices of the game about
+  to start). Portuguese (Brazil and Portugal) and Chinese (simplified and traditional) share one cast each: the
+  model has one Portuguese and one Chinese, and a fingerprint carries the timbre, not the accent. The casts
+  have made-ahead lines too (the pack's lines their chat types, and each language's most typed lines), so
+  they talk without live lines as well. ls-tts says a line the way players say it on a mic (speech.rs):
+  text-speak in full ("vllt", "спс", "ㄱㄱ"), English place names spelled the way that language's players say
+  them ("long a" in Russian: "лонг эй"), laughs laughed; slang and swearing as written. The line in chat
+  keeps how it was typed. A line in any other language (Polish, Turkish, Ukrainian...) isn't made live: the
+  model would garble it, so it's typed (a pack line, a clip of its own words, can still be said).
 
 ## Stages
 

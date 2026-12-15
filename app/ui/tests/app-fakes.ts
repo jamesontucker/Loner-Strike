@@ -34,7 +34,7 @@ export const voice = (have: boolean, o: object = {}) => ({
 });
 /** Bot voices (/api/botvoice): the pack here with `voices` voices, live lines off unless `live` says */
 export const bv = (voices = 245, live: object = {}, o: object = {}) => ({
-  on: true, built: true,
+  on: true, built: true, spoken: ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", "ru", "es"],
   pack: { here: voices > 0, offered: true, voices, bytes: 74e6, percent: null, error: null },
   live: { on: false, downloaded: false, local: false, bytes: 2.33e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", ...live },
   ...o,
