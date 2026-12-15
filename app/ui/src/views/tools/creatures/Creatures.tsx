@@ -45,9 +45,11 @@ export function numberProblems(list: Creature[]): Problem[] {
   return out;
 }
 /** the fields a Creature has (what's saved), from a row that also has builtin/inFile/... */
+// (with the flier keys filled in as the game's defaults when a list lacks them: a server's app from before
+// fliers, or an older answer, would otherwise leave hover_range/flock undefined and the form would fail)
 const plain = (r: TypeRow | Creature): Creature => {
   const { builtin: _b, inFile: _i, set: _s, skipped: _k, summary: _m, ...c } = r as TypeRow;
-  return c;
+  return withFlierKeys(c);
 };
 
 export default function Creatures() {
