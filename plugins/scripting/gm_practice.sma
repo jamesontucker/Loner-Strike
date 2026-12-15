@@ -2759,11 +2759,41 @@ stock lineup_go(id, l)
 		client_print(id, print_center, "%L", id, "PRAC_HOW_DUCK");
 }
 
-stock do_save(id, const name[])
+/* who may write a throw into the map's plans: an admin, or on a listen server the host and the
+   person the drill is for - never anyone else on the server (gm_tactics' rule) */
+stock bool:may_save(id)
+{
+	if (get_user_flags(id) & ADMIN_CFG)
+		return true;
+	if (is_dedicated_server())
+		return false;
+	return id == 1 || id == g_Person;
+}
+
+stock do_save(id, const typed[])
 {
 	if (!brain_has())
 		return;
-	ls_brain_now("ls_plan savethrow %d %s", id, name);
+	if (!may_save(id))
+	{
+		client_print(id, print_chat, "%L", id, "TAC_ADMINS");
+		return;
+	}
+	/* the name is chat: nothing a console line minds (gm_tactics' clean), and quoted */
+	new name[32], n = 0;
+	for (new i = 0; typed[i] && n < charsmax(name); i++)
+	{
+		new c = typed[i];
+		if ((c >= 0 && c < 32) || c == '"' || c == ';' || c == '\' || c == '%' || c == '$')
+			continue;
+		name[n++] = c;
+	}
+	name[n] = 0;
+	trim(name);
+	if (name[0])
+		ls_brain_now("ls_plan savethrow %d ^"%s^"", id, name);
+	else
+		ls_brain_now("ls_plan savethrow %d", id);
 	new v[96];
 	get_cvar_string("ls_plan_ev", v, charsmax(v));
 	if (containi(v, "savethrow ok") >= 0)
