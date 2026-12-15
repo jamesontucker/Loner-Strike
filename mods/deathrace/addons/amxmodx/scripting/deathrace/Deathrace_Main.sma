@@ -262,6 +262,10 @@ public client_disconnected(id)	// Loner-Strike: client_disconnect is deprecated 
 // Public: Ham
 public Ham_PlayerKilled_Post(id)
 {
+	// Loner-Strike: once the round is over (a winner, or the last survivor), later deaths end nothing
+	// more: no second score, no "last survivor" again, no restart timer started over
+	if(g_boolRoundended)
+		return
 	// Loner-Strike: CZ bots are runners too (this skipped bots only to skip the fake bot's own death)
 	if(id != g_intFakebotid || !id)
 	{
@@ -284,6 +288,8 @@ public Ham_PlayerKilled_Post(id)
 				client_print_color(0, print_team_grey, "%s %L", PREFIX, LANG_PLAYER, "DEATHRACE_SURVIVOR", strName)	// Loner-Strike: lang file
 			}
 			
+			// (Reincarnation keeping the round going returned above: this one ends it)
+			g_boolRoundended = true
 #if defined DR_FAKEBOT
 			fakedamage(g_intFakebotid, "worldspawn", 100.0, DMG_GENERIC);
 #else

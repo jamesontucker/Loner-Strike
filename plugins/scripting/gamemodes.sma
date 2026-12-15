@@ -7706,6 +7706,10 @@ friends_add_now()
 		copy(name, charsmax(name), g_FrName[i])
 		replace_all(name, charsmax(name), "^"", "")
 		replace_all(name, charsmax(name), ";", "")
+		// (nor a control character: a line break would start a second console command too)
+		for (new c = 0; name[c]; c++)
+			if (name[c] > 0 && name[c] < 32)
+				name[c] = ' '
 		server_cmd("%s ^"%s^"", cmd, name)
 		log_amx("Friends: bringing %s (%s)", name, cmd)
 	}

@@ -32,6 +32,35 @@
 #include <amxmodx>
 #include <fakemeta>
 
+// true when a line can go to the server's console as ONE command: no ; and no control
+// characters. A ; or a line break would end it and start a second command (the console splits
+// on them), so text from a map, a file or a player must never reach server_cmd without this.
+stock bool:ls_cmd_line_ok(const line[])
+{
+	for (new i = 0; line[i]; i++)
+		if (line[i] == ';' || (line[i] > 0 && line[i] < 32) || line[i] == 127)
+			return false
+	return true
+}
+
+// true when text can go into a console command as one quoted argument: also no "
+stock bool:ls_cmd_text_ok(const text[])
+{
+	return ls_cmd_line_ok(text) && contain(text, "^"") < 0
+}
+
+// a copy fit for a log line: ; " and control characters shown as ?
+stock ls_cmd_shown(const from[], out[], len)
+{
+	new n = 0
+	for (new i = 0; from[i] && n < len; i++)
+	{
+		new c = from[i]
+		out[n++] = (c == ';' || c == '"' || (c > 0 && c < 32) || c == 127) ? '?' : c
+	}
+	out[n] = 0
+}
+
 // true when the brain takes ls_cmd calls (a brain from before it: ls_brain_now only queues)
 stock bool:ls_brain_direct()
 {
@@ -43,6 +72,15 @@ stock bool:ls_brain_now(const fmt[], any:...)
 {
 	static cmd[512]
 	vformat(cmd, charsmax(cmd), fmt, 2)
+	// (names from a map or a drill file go into these: one with a ; or a line break in it would
+	// run a second command through the queue below)
+	if (!ls_cmd_line_ok(cmd))
+	{
+		new shown[128]
+		ls_cmd_shown(cmd, shown, charsmax(shown))
+		log_amx("[ls_cmd] refused a brain command with a ; or a control character in it: %s", shown)
+		return false
+	}
 	if (!ls_brain_direct())
 	{
 		// (a brain from before ls_cmd: the command still happens, at the next frame's start)

@@ -5327,6 +5327,9 @@ hnsseek_release(plr)
 	if( g_bHsOn[plr] && g_bHbBotNav )
 	{
 		botnav_stop(plr);
+		// (gm_botnav keeps a walk cap until it's lifted: a seeker let go at a hiding spot's last
+		// steps would walk the whole next round)
+		botnav_set_speed(plr, 0.0);
 	}
 
 	g_bHsOn[plr] = false;
@@ -5688,6 +5691,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 			g_fPlOutAt = fNow;
 		}
 		botnav_set_fight(plr, 800.0);
+		botnav_set_speed(plr, 0.0);
 		if( !hnsplan_seek(plr, fNow, BN_IDLE) )
 		{
 			hnsseek_next(plr);
@@ -6207,6 +6211,7 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 				&& get_pcvar_num(hns_bot_plan_climb) && ls_brain_now("ls_bot %d goto %.0f %.0f %.0f", plr, fTo[0], fTo[1], fTo[2] + 36.0) )
 			{
 				botnav_stop(plr);
+				botnav_set_speed(plr, 0.0);
 				g_bPlBrain[plr] = true;
 				g_fPlBrainAt[plr] = fNow;
 				g_HsTries[plr] = 0;
@@ -6231,7 +6236,9 @@ bool:hnsplan_seek(plr, Float:fNow, status)
 				g_PlAt[plr]++;
 				return g_PlAt[plr] < g_PlN[plr];
 			}
+			// (a plan leg is a run: the walk for a hiding spot's last steps stays at that spot)
 			g_HsTarget[plr] = -3;
+			botnav_set_speed(plr, 0.0);
 			botnav_path_to(plr, fTo, flags);
 			hnsbot_moving(plr);
 		}

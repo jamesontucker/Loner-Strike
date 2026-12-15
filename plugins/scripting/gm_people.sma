@@ -286,6 +286,9 @@ send_persona(id)
 	copy(real, charsmax(real), g_For[id])
 	replace_all(real, charsmax(real), "^"", "'")
 	replace_all(real, charsmax(real), ";", ":")
+	for (new c = 0; real[c]; c++)
+		if (real[c] > 0 && real[c] < 32)
+			real[c] = ' '
 	server_cmd("ls_bot %d persona %.2f %.2f %d %d %d %d ^"%s^"", id, floatclamp(aggr, 0.0, 1.0), floatclamp(team, 0.0, 1.0),
 		style, g_Trait[id][T_TEMPER], g_Trait[id][T_HUMOR], g_Trait[id][T_SKILL], real)
 	// how it talks on the voice chatter: talk 0-4, temper 0-2, warmth 0-2, humor 0-3, a try-hard

@@ -89,7 +89,7 @@ new Float:g_SbHalf[SB_ALL][SB_OPEN], Float:g_SbSeal[SB_ALL][SB_OPEN]
 new g_SbBN[SB_ALL], g_SbM[SB_ALL][SB_BLK], g_SbS[SB_ALL][SB_BLK], Float:g_SbAt[SB_ALL][SB_BLK][3], Float:g_SbSz[SB_ALL][SB_BLK][3]
 new g_SbPN[SB_ALL], Float:g_SbP[SB_ALL][SB_PATH][3], g_SbPF[SB_ALL][SB_PATH]
 // showing the way in: who, into which base
-new g_RecWho, g_RecName[SB_NAME], g_RecN, Float:g_RecNext, Float:g_RecIn, bool:g_RecOut, Float:g_RecP[SB_REC][3], g_RecF[SB_REC]
+new g_RecWho, g_RecIdx = -1, g_RecName[SB_NAME], g_RecN, Float:g_RecNext, Float:g_RecIn, bool:g_RecOut, Float:g_RecP[SB_REC][3], g_RecF[SB_REC]
 // bots doing it
 new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Float:g_RpNext[33], Float:g_RpGrav[33]
 new Float:g_RpLag[33], Float:g_RpTick[33]
@@ -329,6 +329,10 @@ sb_load(bool:ours, bool:play = false)
 			sb_clean(g_SbName[g_SbN])
 			if (!g_SbName[g_SbN][0])
 				sb_new_name(g_SbName[g_SbN])
+			// (an installed or Play base named like one listed before it gets a number: the menus find
+			// a base by its name too, and the player's own, listed first, keep theirs)
+			else if (ours)
+				sb_unique_name(g_SbN)
 			g_SbOurs[g_SbN] = ours
 			g_SbPlay[g_SbN] = play
 			g_SbGone[g_SbN] = false
@@ -595,6 +599,29 @@ sb_new_name(out[SB_NAME])
 	}
 }
 
+// Base i's name made unlike every base before it: "Name (2)", "Name (3)" ...
+sb_unique_name(i)
+{
+	new base[SB_NAME]
+	copy(base, charsmax(base), g_SbName[i])
+	for (new n = 2; n <= SB_ALL + 1 && sb_name_before(i); n++)
+	{
+		new suf[8]
+		formatex(suf, charsmax(suf), " (%d)", n)
+		copy(g_SbName[i], SB_NAME - 1 - strlen(suf), base)
+		trim(g_SbName[i])
+		add(g_SbName[i], SB_NAME - 1, suf)
+	}
+}
+
+bool:sb_name_before(i)
+{
+	for (new j = 0; j < i; j++)
+		if (equali(g_SbName[j], g_SbName[i]))
+			return true
+	return false
+}
+
 // Base i out of the list (the file isn't touched)
 sb_remove(i)
 {
@@ -753,9 +780,11 @@ sb_list(id)
 		return
 	}
 	new menu = menu_create(fmt("\r[BaseBuilder]\y %L", id, "BBS_LIST"), "sb_list_h")
+	// (the item is the base's place in the list and its name: the name alone could be two bases',
+	// and the place alone another base's once the list changes under the menu)
 	for (new i = 0; i < g_SbN; i++)
 		if (!g_SbGone[i])
-			menu_additem(menu, fmt("%s \d[\r%d\d]%s", g_SbName[i], g_SbBN[i], i == g_SbNext ? " \y*" : ""), g_SbName[i])
+			menu_additem(menu, fmt("%s \d[\r%d\d]%s", g_SbName[i], g_SbBN[i], i == g_SbNext ? " \y*" : ""), fmt("%d,%s", i, g_SbName[i]))
 	menu_setprop(menu, MPROP_EXITNAME, fmt("%L", id, "BBS_EXIT"))
 	menu_setprop(menu, MPROP_NEXTNAME, fmt("%L", id, "BBS_MORE"))
 	menu_setprop(menu, MPROP_BACKNAME, fmt("%L", id, "BBS_BACK"))
@@ -764,18 +793,20 @@ sb_list(id)
 
 public sb_list_h(id, menu, item)
 {
-	new name[SB_NAME], access, cb
+	new info[SB_NAME + 8], access, cb
 	if (item >= 0)
-		menu_item_getinfo(menu, item, access, name, charsmax(name), _, _, cb)
+		menu_item_getinfo(menu, item, access, info, charsmax(info), _, _, cb)
 	menu_destroy(menu)
 	if (item < 0 || !sb_can(id))
 		return PLUGIN_HANDLED
-	for (new i = 0; i < g_SbN; i++)
-		if (!g_SbGone[i] && equal(g_SbName[i], name))
-		{
-			sb_one(id, i)
-			break
-		}
+	new comma = contain(info, ",")
+	if (comma < 0)
+		return PLUGIN_HANDLED
+	info[comma] = 0
+	new i = str_to_num(info)
+	// (the very base listed, or none: the list changed under the menu)
+	if (0 <= i < g_SbN && !g_SbGone[i] && equal(g_SbName[i], info[comma + 1]))
+		sb_one(id, i)
 	return PLUGIN_HANDLED
 }
 
@@ -2471,6 +2502,7 @@ sb_show(id, i)
 		return
 	}
 	g_RecWho = id
+	g_RecIdx = i
 	copy(g_RecName, charsmax(g_RecName), g_SbName[i])
 	g_RecN = 0
 	g_RecNext = g_RecIn = 0.0
@@ -2486,9 +2518,13 @@ sb_record(id)
 	new Float:now = get_gametime(), i = -1
 	if (now < g_RecNext)
 		return
-	for (new j = 0; j < g_SbN; j++)
-		if (!g_SbGone[j] && equal(g_SbName[j], g_RecName))
-			i = j
+	// (the base that was chosen; moved up the list since: the one of that name, the player's own)
+	if (0 <= g_RecIdx < g_SbN && !g_SbGone[g_RecIdx] && !g_SbOurs[g_RecIdx] && equal(g_SbName[g_RecIdx], g_RecName))
+		i = g_RecIdx
+	else
+		for (new j = 0; j < g_SbN && i < 0; j++)
+			if (!g_SbGone[j] && !g_SbOurs[j] && equal(g_SbName[j], g_RecName))
+				i = g_RecIdx = j
 	if (i < 0 || !is_user_alive(id) || get_user_team(id) != USER_HUMAN)
 	{
 		g_RecWho = 0

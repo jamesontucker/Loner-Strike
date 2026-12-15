@@ -254,7 +254,7 @@ stock navspawn_load(const map[])
 		return 0
 
 	new version
-	if (ns_u32(f) != 0xFEEDFACE || (version = ns_u32(f)) > 5)
+	if (ns_u32(f) != 0xFEEDFACE || (version = ns_u32(f)) < 1 || version > 5)
 	{
 		fclose(f)
 		return 0
@@ -275,8 +275,10 @@ stock navspawn_load(const map[])
 	g_NsN = 0
 	g_NsConnN = 0
 	arrayset(g_NsIdMap, -1, NS_MAX_IDMAP)
-	new Float:lo[3], Float:hi[3]
-	for (new a = 0; a < areas && !feof(f); a++)
+	new Float:lo[3], Float:hi[3], bool:bad
+	// (a broken or cut-short file: the counts in it are bounded and the end of the file stops the
+	// read, as gm_botnav reads it - a count read as a billion would loop that long, the server frozen)
+	for (new a = 0; a < areas && !feof(f) && !bad; a++)
 	{
 		new id = ns_u32(f)
 		new flags = ns_u8(f)
@@ -294,24 +296,45 @@ stock navspawn_load(const map[])
 			g_NsZ[g_NsN] = floatmax(lo[2], hi[2])
 			g_NsFirst[g_NsN] = g_NsConnN
 		}
-		for (new d = 0; d < 4; d++)                  // connections (area ids)
+		for (new d = 0; d < 4 && !bad; d++)          // connections (area ids)
 		{
-			for (new c = ns_u32(f); c > 0; c--)
+			new n = ns_u32(f)
+			if (n < 0 || n > 1024)
+			{
+				bad = true
+				break
+			}
+			for (new c = n; c > 0; c--)
 			{
 				new to = ns_u32(f)
 				if (keep && g_NsConnN < NS_MAX_CONNS)
 					g_NsConn[g_NsConnN++] = to
 			}
 		}
+		if (bad)
+			break
 		ns_skip(f, ns_u8(f) * (version == 1 ? 12 : 17))  // hiding spots
 		ns_skip(f, ns_u8(f) * 14)                    // approach areas
-		for (new n = ns_u32(f); n > 0; n--)          // encounter paths
+		new enc = ns_u32(f)                          // encounter paths
+		if (enc < 0 || enc > 20000)
 		{
-			ns_skip(f, 10)
-			ns_skip(f, ns_u8(f) * 5)
+			bad = true
+			break
+		}
+		for (new n = enc; n > 0; n--)
+		{
+			// (versions 1 and 2 wrote them longer, as gm_botnav reads them)
+			ns_skip(f, version < 3 ? 32 : 10)
+			ns_skip(f, ns_u8(f) * (version < 3 ? 16 : 5))
 		}
 		if (version >= 5)
 			ns_u16(f)                                // place
+		// (the file ended with areas still to come: it's cut short)
+		if (feof(f) && a + 1 < areas)
+		{
+			bad = true
+			break
+		}
 		if (keep)
 		{
 			if (id >= 0 && id < NS_MAX_IDMAP)
@@ -320,6 +343,13 @@ stock navspawn_load(const map[])
 		}
 	}
 	fclose(f)
+	if (bad)
+	{
+		log_amx("Nav spawns for %s: maps/%s.nav is broken or cut short, so it isn't used", map, map)
+		g_NsN = 0
+		g_NsConnN = 0
+		return 0
+	}
 	g_NsFirst[g_NsN] = g_NsConnN
 	if (g_NsN < 4)
 		return 0

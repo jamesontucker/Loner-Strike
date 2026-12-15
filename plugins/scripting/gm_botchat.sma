@@ -344,6 +344,9 @@ new g_ReqAct[33], g_ReqFor[33], g_ReqForUser[33], g_ReqArg[33], g_ReqTries[33], 
 #define TASK_FLASHGO 9760                  // after their flash (+ person)
 #define TASK_DISCO 9800
 #define TASK_FRIENDS 2650000             // friends' banter (one)
+#define TASK_WELCOME 2650300             // a hello for one who just joined (+ them)
+#define TASK_CLAN_HELLO 2650400          // a clanmate's hi to a bot that just joined (+ it)
+new g_HelloUid[33]                       // who those two were set for (their userid)
 #define TASK_FRIEND_HI 2650100           // a friend's hi as it joins (+ bot)
 #define TASK_FRIEND_SHADOW 2650200       // a friend sticking with you this round (+ bot)
 #define TASK_RED 9801
@@ -1246,7 +1249,7 @@ public plugin_cfg()
 	// a map the bots haven't learned yet: they wander while they do; say so once
 	new map[32]
 	get_mapname(map, charsmax(map))
-	if (!file_exists(fmt("maps/%s.nav", map)))
+	if (!file_exists(fmt("maps/%s.nav", map), true))
 		set_task(20.0, "task_nav_hint", TASK_NAV)
 	g_ClassicMode = bool:equal(mode, "classic")
 	static const STEERED[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race", "deathrace", "jailbreak" }
@@ -2556,14 +2559,18 @@ public client_putinserver(id)
 		if (random_num(1, 100) <= 30 && greet_slot())
 			want(id, "greet", 0, 0.5, random_float(2.0, 8.0) + 2.0 * float(g_GreetCount))
 		// a clanmate already here says hi to them
-		set_task(random_float(6.0, 15.0), "task_clan_hello", id)
+		g_HelloUid[id] = get_user_userid(id)
+		set_task(random_float(6.0, 15.0), "task_clan_hello", TASK_CLAN_HELLO + id)
 	}
 	else if (!is_user_hltv(id))
 	{
 		new auth[40]
 		person_key(id, auth, charsmax(auth))
 		if (!TrieKeyExists(g_LastMap, auth))
-			set_task(random_float(5.0, 12.0), "task_welcome", id)
+		{
+			g_HelloUid[id] = get_user_userid(id)
+			set_task(random_float(5.0, 12.0), "task_welcome", TASK_WELCOME + id)
+		}
 	}
 }
 
@@ -2584,16 +2591,25 @@ bool:greet_slot()
 	return true
 }
 
-public task_clan_hello(id)
+// (the one it was set for still in the slot: someone who took a departed player's slot isn't
+// welcomed as them)
+bool:hello_still(id)
 {
-	new mate = is_user_connected(id) ? clanmate_bot(id, false) : 0
+	return is_user_connected(id) && get_user_userid(id) == g_HelloUid[id]
+}
+
+public task_clan_hello(tid)
+{
+	new id = tid - TASK_CLAN_HELLO
+	new mate = hello_still(id) ? clanmate_bot(id, false) : 0
 	if (mate && greet_slot())
 		want(mate, "clan_join", id, 0.6)
 }
 
-public task_welcome(id)
+public task_welcome(tid)
 {
-	if (!is_user_connected(id))
+	new id = tid - TASK_WELCOME
+	if (!hello_still(id) || is_user_bot(id))
 		return
 	// you, with friends here: they say hi by name (the first one always tries)
 	if (friend_welcome(id))
@@ -2605,7 +2621,7 @@ public task_welcome(id)
 		person_key(id, auth, charsmax(auth))
 		if (nvault_lookup(g_Vault, fmt("left|%s", auth), val, charsmax(val), ts) && get_systime() - str_to_num(val) < 1800)
 		{
-			want(any_bot(0), "welcome_back", id, 0.6)
+			want(any_bot(id), "welcome_back", id, 0.6)
 			return
 		}
 	}
@@ -2637,7 +2653,7 @@ public task_welcome(id)
 		if (best)
 			want(best, rival ? "remember_rival" : "remember", id, 0.7, -1.0, 1)
 		else if (greet_slot())
-			want(any_bot(0), "welcome", id, 0.4)
+			want(any_bot(id), "welcome", id, 0.4)
 		return
 	}
 	for (new b = 1; b <= MaxClients; b++)
@@ -2655,7 +2671,7 @@ public task_welcome(id)
 	if (best)
 		want(best, rival ? "remember_rival" : "remember", id, 0.7, -1.0, 1)
 	else if (greet_slot())
-		want(any_bot(0), "welcome", id, 0.4)
+		want(any_bot(id), "welcome", id, 0.4)
 }
 
 // ---- memory between days --------------------------------------------------------------
@@ -2779,6 +2795,9 @@ public client_disconnected(id)
 			req_clear(b)
 	remove_task(TASK_TBAG + id)
 	remove_task(TASK_TYPEHOLD + id)
+	remove_task(TASK_WELCOME + id)
+	remove_task(TASK_CLAN_HELLO + id)
+	g_HelloUid[id] = 0
 	if (!is_user_bot(id))
 	{
 		remember_all(id)
@@ -2952,7 +2971,7 @@ public task_nav_hint()
 {
 	new map[32]
 	get_mapname(map, charsmax(map))
-	if (!file_exists(fmt("maps/%s.nav", map)))
+	if (!file_exists(fmt("maps/%s.nav", map), true))
 		client_print(0, print_chat, "%L", LANG_PLAYER, "BC_LEARNING")
 }
 
