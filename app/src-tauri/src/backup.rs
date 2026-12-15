@@ -2267,12 +2267,8 @@ impl Restore {
                     }
                 }
                 // the panel's console password, which the plugin reads on the machine
-                if remote && crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).is_none() {
-                    use rand::Rng;
-                    const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-                    let mut rng = rand::thread_rng();
-                    let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                    crate::sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|err| err.to_string())?;
+                if remote {
+                    crate::gamesecrets::ensure_panel_password(&data)?;
                 }
             }
             None => {

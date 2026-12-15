@@ -88,7 +88,16 @@ async fn scan(State(st): State<Shared>) -> Response {
         Ok(r) => r,
         Err(e) => return reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": e})),
     };
-    match tokio::task::spawn_blocking(move || setup::scan(&res)).await {
+    match tokio::task::spawn_blocking(move || {
+        // (the app started with no game, and one's here now: Look again on "No game found", or
+        // a game installed since: it's the app's game from now on, with no restart: B3)
+        if st.local_game().is_none() {
+            crate::servers::refresh_local(&st);
+        }
+        setup::scan(&res)
+    })
+    .await
+    {
         Ok(v) => reply(StatusCode::OK, v),
         Err(_) => reply(StatusCode::INTERNAL_SERVER_ERROR, json!({"ok": false, "error": crate::i18n::Msg::new("setupApi.couldntLookForTheGame", "Couldn't look for the game.").en()})),
     }

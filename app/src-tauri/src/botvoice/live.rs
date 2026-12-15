@@ -493,12 +493,28 @@ fn install(id: &str, g: &std::sync::Arc<crate::game::Game>) {
     });
 }
 
+fn has_botvoice(dir: &std::path::Path) -> bool {
+    dir.join("addons/amxmodx/plugins/gm_botvoice.amxx").is_file()
+}
+
+/// A server just made on this computer: the pack goes in now (in the background), not up to a minute
+/// later from install_ahead, so its first map has voices ("[botvoice] 0 voices" on a new server: B13
+/// on the c12 Linux build). Sent in later, the server is told to load it (gm_botvoice_reload).
+pub(crate) fn server_made(id: &str) {
+    if !on() || !pack::usable() {
+        return;
+    }
+    if let Some(g) = crate::servers::game_for(id, || None).filter(|g| g.remote.is_none() && has_botvoice(&g.dir)) {
+        install(id, &g);
+    }
+}
+
 /// The pack into the player's own game and the servers on this computer ahead of time, not when a game
 /// is hosted: the first night after the pack came would otherwise start with no voices while it goes in
 /// (on the user's PC, 2026-12-11: 75 s with no bot voices at all). Only into games Loner-Strike is set
 /// up in (gm_botvoice is there).
 fn install_ahead(st: &Shared) {
-    let has_plugin = |dir: &std::path::Path| dir.join("addons/amxmodx/plugins/gm_botvoice.amxx").is_file();
+    let has_plugin = has_botvoice;
     if let Some(g) = st.local_game().filter(|g| g.remote.is_none() && has_plugin(&g.dir)) {
         install("local", &g);
     }
@@ -561,7 +577,10 @@ pub(crate) fn fetch_model() {
                 continue;
             }
             let base = before;
-            if let Err(e) = crate::smartchat::runtime::download(f.url, f.sha256, &f.path(), "the bot voice model", &|n| with_run(|r| {
+            // (its two files are one download everywhere: one name, the whole's size, paused and
+            // cancelled as one: the downloads panel, the Bots page and Settings alike)
+            let part = crate::downloads::Part { key: "live", label: MODEL_LABEL, before: base, whole: model_bytes(), cancel: Some(cancel_download) };
+            if let Err(e) = crate::downloads::fetch_part(f.url, f.sha256, &f.path(), &part, &|n| with_run(|r| {
                 r.downloads.insert("model", base + n);
             })) {
                 result = Err(e);
@@ -569,6 +588,7 @@ pub(crate) fn fetch_model() {
             }
             before += f.bytes;
         }
+        crate::downloads::whole_ended("live");
         if result.is_ok() {
             crate::downloads::done("live");
         }
@@ -583,6 +603,21 @@ pub(crate) fn fetch_model() {
             }
         });
     });
+}
+
+/// The model's one name for people, in every message about it (the pages' is "Live lines voice
+/// model": downloads.json page.live)
+pub const MODEL_LABEL: &str = "the live lines voice model";
+
+/// The model is downloading now
+pub fn model_downloading() -> bool {
+    with_run(|r| r.downloads.contains_key("model"))
+}
+
+/// Cancels the model's download (the downloads panel's Cancel, Live lines turned off while it
+/// downloads): live lines off, and what it had deleted, as Remove does
+pub fn cancel_download() -> Result<(), String> {
+    remove_model()
 }
 
 /// Live lines off, ls-tts stopped (Windows can't delete a file in use), a download going cancelled
@@ -721,6 +756,9 @@ pub(crate) fn status() -> Value {
             "local": local_dir().is_some(),
             "bytes": model_bytes(),
             "percent": pct("model", model_bytes()),
+            // why its download waits (paused on the panel, low on space, reconnecting): the pages
+            // say so rather than "Downloading…"
+            "wait": if downloads.contains_key("model") { crate::downloads::whole_wait("live") } else { None },
             "error": errors.get("model"),
             "device": device(),
             // ("gpu: <card>, N MB free" or "cpu", while it runs)
@@ -765,6 +803,15 @@ async fn api_set(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     if let Some(d) = req.device.as_deref() {
         if d != "auto" && d != "cpu" {
             return (StatusCode::BAD_REQUEST, Json(json!({"error": "device is auto or cpu"})));
+        }
+    }
+    // live lines off while the model downloads: the download is cancelled (it isn't wanted any
+    // more, and it was the one way to stop a 2.3 GB download), what it had deleted
+    if req.live == Some(false) && !model_here() && model_downloading() {
+        if let Err(e) = tokio::task::spawn_blocking(cancel_download).await.unwrap_or_else(|e| Err(e.to_string())) {
+            let mut st = tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}));
+            st["error"] = json!(e);
+            return (StatusCode::OK, Json(st));
         }
     }
     edit_settings(|s| {

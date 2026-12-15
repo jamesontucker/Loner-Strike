@@ -147,3 +147,34 @@ export async function newCareerStep(page: Page, step: "Your clan" | "You" | "How
 /** the first-week guide off for these careers (home.tsx: ls.career.guide.off), for specs about
  *  other things on a week-1 career */
 export const guideOff = (page: Page, ids: string[] = ["c-20430-1", "c-20430-2", "c-20430-3", "c-20430-5", "c-test"]) => page.addInitScript((ids) => localStorage.setItem("ls.career.guide.off", JSON.stringify(ids)), ids);
+
+// ---- what /api/features answers (onboarding.spec.ts, and setup reached from other specs) ----
+
+const GB = 1e9;
+const GIB = 1073741824;
+export type Machine = "pc" | "laptop";
+/** What /api/features answers for a strong PC, or an old laptop with a small disk */
+export function features(m: Machine = "pc", o: { downloads?: object; free?: number } = {}) {
+  const pc = m === "pc";
+  return {
+    machine: { cores: pc ? 16 : 4, ram: (pc ? 32 : 8) * GIB, gpu: pc ? { name: "NVIDIA GeForce RTX 3070", vram: 8 * GIB, apple: false } : null },
+    auto_on: true,
+    space: { models: { free: o.free ?? (pc ? 412 * GB : 2.4 * GB), place: "C:" }, game: { free: pc ? 412 * GB : 2.4 * GB, place: "C:" } },
+    ai: {
+      enabled: false, supported: true, model: "loner-chatty-light-v5", download: null,
+      choice: { current: pc ? "full" : "light", tiers: [
+        { tier: "light", model: "loner-chatty-light-v5", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
+        { tier: "full", model: "loner-chatty-full-v5", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
+      ] },
+    },
+    orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },
+    speech: { supported: true, installed: false, installing: false, progress: 0, error: null, on: false, choice: { size: pc ? "small" : "base", sizes: [{ size: "base", bytes: 148e6, downloaded: false, recommended: !pc, slow: false }, { size: "small", bytes: 190e6, downloaded: false, recommended: pc, slow: !pc }] } },
+    voices: {
+      on: true, built: true,
+      pack: { here: false, offered: true, voices: 245, bytes: 47e6, percent: null, error: null },
+      live: { on: false, downloaded: false, local: false, bytes: 2.334e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "", fit: pc ? "rec" : "slow", fit_why: pc ? "card" : "no-card" },
+    },
+    wanted: [],
+    downloads: o.downloads ?? { items: [], percent: null, all_paused: false, wanted: [] },
+  };
+}

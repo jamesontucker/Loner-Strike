@@ -11,12 +11,13 @@ import { queryClient } from "../queries";
 import { BusyButton, Info, Switch, useConfirm, useToast } from "../ui";
 import { fmtFixed, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
+import { LiveDownloadActs, liveWait, type Wait } from "./Downloads";
 
 type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "failed";
 export type BvInfo = {
   on: boolean;
   pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; error: string | null };
-  live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; usableMs?: number; pausedMs?: number | null; page: string };
+  live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; wait?: Wait | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; usableMs?: number; pausedMs?: number | null; page: string };
   built: boolean;
   error?: string;
 };
@@ -72,7 +73,8 @@ function liveLine(d: BvInfo): LiveLine {
     case "waiting":
       return { text: tr("bots:botVoices.liveWaiting"), tone: "" };
     case "downloading":
-      return { text: tr("bots:botVoices.liveDownloading"), tone: "", spin: true };
+      // (paused on the downloads panel or here: said so, not "Downloading…")
+      return l.wait?.kind === "paused" ? { text: tr("bots:botVoices.liveDownloadPaused"), tone: "" } : { text: tr("bots:botVoices.liveDownloading"), tone: "", spin: true };
     case "waiting-pack":
       return { text: tr("bots:botVoices.liveWaitingPack"), tone: "" };
     case "failed":
@@ -116,7 +118,9 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
 
   const turnLive = async (v: boolean) => {
     if (v && !l.downloaded && !going && !(await ask(tr("bots:botVoices.askDownload", { size: size(l.bytes) }), { ok: tr("bots:botVoices.downloadAndTurnOn") }))) return;
-    set({ live: v }, "live", v ? tr("bots:botVoices.turningOn") : tr("bots:botVoices.turningOff"));
+    // (off while the model downloads cancels the download: asked first, it deletes what it has)
+    if (!v && going && !(await ask(tr("downloads:cancelAsk", { name: tr("bots:botVoices.modelName"), got: `${l.percent}%`, size: size(l.bytes) }), { ok: tr("downloads:cancel"), danger: true }))) return;
+    set({ live: v }, "live", v ? tr("bots:botVoices.turningOn") : going ? tr("downloads:cancelling") : tr("bots:botVoices.turningOff"));
   };
   const retryPack = () =>
     act("botvoice:pack", async () => {
@@ -158,13 +162,18 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
             <BusyButton className="btn small" busy={busy("botvoice:live")} label={tr("bots:botVoices.testAgain")} busyLabel={tr("bots:botVoices.testing")} onClick={() => set({ live: true }, "live", tr("bots:botVoices.testing"))} />
           )}
         </div>
-        <Switch on={l.on} label={tr("bots:botVoices.live")} disabled={!d.built || busy("botvoice:live") || going} onChange={turnLive} />
+        <Switch on={l.on} label={tr("bots:botVoices.live")} disabled={!d.built || busy("botvoice:live") || (going && !ON_THIS_COMPUTER)} onChange={turnLive} />
       </div>
       <p className="muted small-note">{d.built ? tr("bots:botVoices.liveNote") : tr("bots:botVoices.notBuilt")}</p>
       {d.built && <AiSpecs k="voices_live" />}
       {(l.on || l.downloaded || going) && (
         <ModelLine name={tr("bots:botVoices.modelName")} bytes={l.bytes} needs={tr("bots:botVoices.needs")} credit={tr("bots:botVoices.credit")} page={l.page} side={side}>
-          {going && <Progress percent={l.percent} text={tr("bots:botVoices.modelDownloading", { pct: l.percent, size: size(l.bytes) })} />}
+          {going && (
+            <div className="row between bv-model-dl">
+              <Progress percent={l.percent} text={l.wait?.kind === "paused" ? tr("bots:botVoices.modelPaused", { pct: l.percent, size: size(l.bytes) }) : l.wait ? liveWait(l.wait, l.percent ?? 0) : tr("bots:botVoices.modelDownloading", { pct: l.percent, size: size(l.bytes) })} />
+              {ON_THIS_COMPUTER && <LiveDownloadActs paused={l.wait?.kind === "paused"} percent={l.percent ?? 0} bytes={l.bytes} />}
+            </div>
+          )}
           {!going && l.error && !l.downloaded && (
             <p className="sc-status err">
               {tr("bots:botVoices.modelFailed", { reason: l.error })}{" "}

@@ -10,6 +10,24 @@ use std::path::{Path, PathBuf};
 
 /// The panel's RCON password, shared with the plugin (gamemodes.sma apply_panel_rcon)
 pub const PANEL_RCON: &str = "panel_rcon.ini";
+/// A new panel RCON password: 24 letters, digits, - and _ (safe inside the quotes of a cfg line)
+pub fn new_panel_password() -> String {
+    use rand::Rng;
+    const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let mut rng = rand::thread_rng();
+    (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
+}
+
+/// Writes the panel's RCON password file with a new password when the data folder has none
+/// (a server's setup, here or on another machine: it's there before anything asks the server)
+pub fn ensure_panel_password(data: &Path) -> Result<(), String> {
+    if read(data, PANEL_RCON).is_some() {
+        return Ok(());
+    }
+    std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
+    crate::sys::write_secret(&data.join(PANEL_RCON), format!("{}\n", new_panel_password()).as_bytes()).map_err(|e| e.to_string())
+}
+
 /// The server's name and join password (JSON), as the Friends tab and Server settings write it
 pub const FRIENDS: &str = "friends.ini";
 /// A one-time owner claim: the SHA-256 of the code (servers::owner_claim_args)

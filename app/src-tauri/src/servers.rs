@@ -56,25 +56,33 @@ pub(crate) fn hlds_command(kind: &str, bottle: Option<&str>, dir: &Path, game: &
     }
     #[cfg(target_os = "linux")]
     {
-        use std::os::unix::fs::PermissionsExt;
-        if let Ok(m) = std::fs::metadata(&hlds) {
-            if m.permissions().mode() & 0o111 == 0 {
-                let _ = std::fs::set_permissions(&hlds, std::fs::Permissions::from_mode(m.permissions().mode() | 0o755));
-            }
-        }
-        linux_steamclient();
-        let mut c = sys::command(&hlds);
-        let mut libs = vec![dir.to_path_buf()];
-        if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
-            libs.extend(std::env::split_paths(&old));
-        }
-        if let Ok(joined) = std::env::join_paths(libs) {
-            c.env("LD_LIBRARY_PATH", joined);
-        }
-        return Ok(c);
+        return Ok(linux_program(&hlds, dir));
     }
     #[allow(unreachable_code)]
     Ok(sys::command(&hlds))
+}
+
+/// One of Valve's Linux server programs in a server folder (hlds_linux, hltv): runnable, finding
+/// its own libraries in its folder (LD_LIBRARY_PATH, as hlds_run sets it) and Steam's
+/// steamclient.so in ~/.steam/sdk32.
+#[cfg(target_os = "linux")]
+pub(crate) fn linux_program(program: &Path, dir: &Path) -> std::process::Command {
+    use std::os::unix::fs::PermissionsExt;
+    if let Ok(m) = std::fs::metadata(program) {
+        if m.permissions().mode() & 0o111 == 0 {
+            let _ = std::fs::set_permissions(program, std::fs::Permissions::from_mode(m.permissions().mode() | 0o755));
+        }
+    }
+    linux_steamclient();
+    let mut c = sys::command(program);
+    let mut libs = vec![dir.to_path_buf()];
+    if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
+        libs.extend(std::env::split_paths(&old));
+    }
+    if let Ok(joined) = std::env::join_paths(libs) {
+        c.env("LD_LIBRARY_PATH", joined);
+    }
+    c
 }
 
 /// The game's Steam app id in steam_appid.txt next to the server, before it starts. The engine
@@ -1411,26 +1419,7 @@ fn local_setup(entry: Entry, base: PathBuf, source: Option<PathBuf>, components:
         let store = Arc::new(crate::gamebanana::MapStore::new_server(&entry.dir, &entry.dir.join(&g), &sys::app_dir(), Arc::new(Mutex::new(None))));
         setup::install_into(job, &plan, &res, Some(store))?;
         job.run(&format!("{g}/srv-engine"), || install_engine(job, &entry.dir, &g, entry.own_copies))?;
-        let data = entry.dir.join(&g).join("addons/amxmodx/data/gamemodes");
-        job.run(&format!("{g}/srv-settings"), || {
-            if let Some(src) = &source {
-                // (a copy of your own game: the bases you saved in Play come as Play's, below)
-                let mine = is_own_game_template(&entry);
-                copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
-            }
-            let _ = std::fs::create_dir_all(&data);
-            crate::savedbases::carry_quietly(&entry);
-            carry_start_mode(&entry, &entry.dir.join(&g));
-            write_join(&data, &entry.name, &join_pw, bots_when_empty(&entry), false)?;
-            // empty ban lists, so the server doesn't complain it has none
-            for f in ["banned.cfg", "listip.cfg"] {
-                let p = entry.dir.join(&g).join(f);
-                if !p.exists() {
-                    let _ = std::fs::write(p, "");
-                }
-            }
-            Ok(())
-        })?;
+        job.run(&format!("{g}/srv-settings"), || local_settings(&entry, source.as_deref(), &join_pw))?;
         job.run(&format!("{g}/srv-maps"), || match &source {
             Some(src) => copy_tree(src, &entry.dir.join(&g), false, &content_filter).map(|_| ()),
             None => Ok(()),
@@ -1443,8 +1432,53 @@ fn local_setup(entry: Entry, base: PathBuf, source: Option<PathBuf>, components:
                     w.password.clear();
                 }
             })
-        }))
+        }))?;
+        // the bot voice pack, before its first start
+        crate::botvoice::live::server_made(&entry.id);
+        Ok(())
     })
+}
+
+/// A new server's bot count when nothing set one: Play's own first count (Play.tsx)
+pub(crate) const START_BOTS: u32 = 9;
+
+/// A server with no saved bot count (a fresh one: the engine's bot_quota is 0) gets START_BOTS, so
+/// "Bots play on an empty server" has bots to play with from the first start rather than none until
+/// some are added with + (B13 on the c12 Linux build). A copy keeps the count it came with.
+fn ensure_bot_count(game_dir: &Path) -> Result<(), String> {
+    if crate::app_api::cfg_values(&game_dir.join("addons/amxmodx/data/gamemodes/global.cfg")).iter().any(|(k, _)| k == "bot_quota") {
+        return Ok(());
+    }
+    crate::app_api::save_bots(game_dir, START_BOTS).map_err(|e| e.to_string())
+}
+
+/// local_setup's settings step: the template's settings (none of its secrets or history), the
+/// saved bases, the start mode, the name and join password, the panel's RCON password and empty
+/// ban lists.
+fn local_settings(entry: &Entry, source: Option<&Path>, join_pw: &str) -> Result<(), String> {
+    let gdir = entry.dir.join(&entry.game);
+    let data = gdir.join("addons/amxmodx/data/gamemodes");
+    if let Some(src) = source {
+        // (a copy of your own game: the bases you saved in Play come as Play's, below)
+        let mine = is_own_game_template(entry);
+        copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
+    }
+    let _ = std::fs::create_dir_all(&data);
+    crate::savedbases::carry_quietly(entry);
+    carry_start_mode(entry, &gdir);
+    write_join(&data, &entry.name, join_pw, bots_when_empty(entry), false)?;
+    // the panel's RCON password now, not at the first start: the app asks the server for things
+    // as soon as it's made, and knocks with what this file says (B1)
+    crate::gamesecrets::ensure_panel_password(&data)?;
+    ensure_bot_count(&gdir)?;
+    // empty ban lists, so the server doesn't complain it has none
+    for f in ["banned.cfg", "listip.cfg"] {
+        let p = gdir.join(f);
+        if !p.exists() {
+            let _ = std::fs::write(p, "");
+        }
+    }
+    Ok(())
 }
 
 /// A server only the map simulator uses, when there's none on this computer: built the way
@@ -2365,12 +2399,10 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
             let pw = Some(join_password(&entry)).filter(|p| !p.is_empty()).or(entry.setup_with.as_ref().map(|w| w.password.clone())).unwrap_or_default();
             write_join(&data, &entry.name, &pw, bots_when_empty(&entry), false)?;
             // the panel's RCON password, which the plugin reads on the machine
-            if crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).is_none() {
-                use rand::Rng;
-                const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-                let mut rng = rand::thread_rng();
-                let pw: String = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-                sys::write_secret(&data.join(crate::gamesecrets::PANEL_RCON), format!("{pw}\n").as_bytes()).map_err(|e| e.to_string())?;
+            crate::gamesecrets::ensure_panel_password(&data)?;
+            // (a first setup only: set up again, the machine's own count stays as the game saved it)
+            if !entry.ready {
+                ensure_bot_count(&gdir)?;
             }
             for f in ["banned.cfg", "listip.cfg"] {
                 let p = gdir.join(f);
@@ -2852,12 +2884,7 @@ pub(crate) fn ensure_panel_rcon(e: &Entry) -> bool {
         return false;
     }
     let cfg = std::fs::read_to_string(g.join("server.cfg")).unwrap_or_default();
-    let pw = cfg_value(&cfg, "rcon_password").filter(|p| p.len() >= 6 && p.chars().all(|c| c.is_ascii_graphic() && c != '"')).unwrap_or_else(|| {
-        use rand::Rng;
-        const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-        let mut rng = rand::thread_rng();
-        (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
-    });
+    let pw = cfg_value(&cfg, "rcon_password").filter(|p| p.len() >= 6 && p.chars().all(|c| c.is_ascii_graphic() && c != '"')).unwrap_or_else(crate::gamesecrets::new_panel_password);
     let _ = std::fs::create_dir_all(&data);
     sys::write_secret(&file, format!("{pw}\n").as_bytes()).is_ok()
 }
@@ -3903,7 +3930,12 @@ pub fn game_for(target: &str, local: impl FnOnce() -> Option<Game>) -> Option<Ar
     let mut games = GAMES.lock().unwrap();
     let games = games.get_or_insert_with(HashMap::new);
     if let Some(g) = games.get(target) {
-        return Some(g.clone());
+        // its password file written after this was kept (the first start of a server made in
+        // this session, a restore): the file's password from now on, never a made-up one (B1)
+        let Some(now) = g.with_current_password() else { return Some(g.clone()) };
+        let now = Arc::new(now);
+        games.insert(target.into(), now.clone());
+        return Some(now);
     }
     let g = if target == "local" {
         local()?
@@ -3935,6 +3967,31 @@ pub fn use_local(st: &Shared, hl: &str, game: &str) {
     forget("local");
     let s = crate::app_api::load_settings();
     st.set_game(game_for("local", || crate::app_api::pick_game(&s)));
+}
+
+/// The player's own game when the app has none (it started with no game found): picked now from
+/// what's found, so a game folder chosen on "No game found", or a game installed since and found
+/// by Look again, counts at once rather than after a restart (B3 on the c12 Linux build). And a
+/// game whose folder was taken off the list and isn't found any more is let go (another one
+/// found is picked). True when the game changed.
+pub fn refresh_local(st: &Shared) -> bool {
+    refresh_local_with(st, &crate::steam::find_installs(), || crate::app_api::pick_game(&crate::app_api::load_settings()))
+}
+
+/// refresh_local with the games found, and how the app's game is picked
+fn refresh_local_with(st: &Shared, installs: &[Install], pick: impl FnOnce() -> Option<Game>) -> bool {
+    let had = st.local_game();
+    if had.as_ref().is_some_and(|g| installs.iter().any(|i| crate::steam::same_dir(&i.hl, &g.hl) && i.games.contains(&g.name))) {
+        return false;
+    }
+    if had.is_none() && installs.is_empty() {
+        return false;
+    }
+    forget("local");
+    let g = game_for("local", pick);
+    let changed = had.is_some() || g.is_some();
+    st.set_game(g);
+    changed
 }
 
 pub(crate) fn forget(target: &str) {
@@ -5428,12 +5485,7 @@ async fn api_set_rcon_password(UrlPath(id): UrlPath<String>, headers: HeaderMap,
                 }
                 p
             }
-            None => {
-                use rand::Rng;
-                const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-                let mut rng = rand::thread_rng();
-                (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect()
-            }
+            None => crate::gamesecrets::new_panel_password(),
         };
         // the running server takes it first: if it can't be told, nothing changes (the app
         // would otherwise lose its way in)
@@ -5977,6 +6029,100 @@ mod tests {
         assert!(ensure_panel_rcon(&e));
         assert_eq!(std::fs::read_to_string(&file).unwrap().trim().len(), 24);
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// B1 (Linux c12, every platform): a server made in this app session was asked for things
+    /// (its page) before its first start. The Game kept for it had a made-up password, the start
+    /// wrote another to panel_rcon.ini, and the app knocked with the wrong one (Bad Rcon, "remove
+    /// the rcon_password line") until it restarted. Now setup writes the file, and a kept Game
+    /// follows the file.
+    #[test]
+    fn b1_a_server_made_this_session_is_controlled_with_its_own_password() {
+        let root = std::env::temp_dir().join(format!("ls-b1-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let g = root.join("cstrike");
+        let data = g.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(g.join("addons/amxmodx/plugins")).unwrap();
+        std::fs::write(g.join("addons/amxmodx/plugins/gamemodes.amxx"), b"x").unwrap();
+        let mut e: Entry = serde_json::from_str(r#"{"id":"x","name":"bench test","game":"cstrike","port":27016,"dir":"/x","kind":"linux","bottle":null}"#).unwrap();
+        e.dir = root.clone();
+        e.id = format!("b1-{}", std::process::id());
+        let id = e.id.clone();
+
+        // setup's settings step writes the password file, before anything asks the server
+        local_settings(&e, None, "").unwrap();
+        let set_up = crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).expect("setup wrote panel_rcon.ini");
+        // (B13: and a bot count, or "Bots play on an empty server" has none to play with)
+        assert!(crate::app_api::cfg_values(&data.join("global.cfg")).contains(&("bot_quota".into(), START_BOTS.to_string())));
+        std::fs::write(data.join("global.cfg"), "bot_quota \"4\"\n").unwrap();
+        local_settings(&e, None, "").unwrap();
+        assert_eq!(std::fs::read_to_string(data.join("global.cfg")).unwrap(), "bot_quota \"4\"\n", "a count already there stays");
+        assert_eq!(set_up.len(), 24);
+        assert!(!ensure_panel_rcon(&e), "the first start keeps setup's password");
+        let page = game_for_kept(&id, Game::on_port(&root, "cstrike", e.port, true));
+        assert_eq!(page.rcon.password(), set_up);
+
+        // a Game kept before the file was there (a server set up by an older version, or the
+        // file gone) follows the file its first start writes
+        forget(&id);
+        std::fs::remove_file(data.join(crate::gamesecrets::PANEL_RCON)).unwrap();
+        let made_up = game_for_kept(&id, Game::on_port(&root, "cstrike", e.port, true)).rcon.password().to_string();
+        assert!(ensure_panel_rcon(&e));
+        let started = crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).unwrap();
+        assert_ne!(made_up, started);
+        let now = game_for(&id, || None).unwrap();
+        assert_eq!(now.rcon.password(), started, "the kept Game knocks with the file's password");
+        assert!(Arc::ptr_eq(&now, &game_for(&id, || None).unwrap()), "and is kept again (same caches)");
+        // a restore (or anything else) writing another: that one from then on
+        std::fs::write(data.join(crate::gamesecrets::PANEL_RCON), "Restored-pw-123\n").unwrap();
+        assert_eq!(game_for(&id, || None).unwrap().rcon.password(), "Restored-pw-123");
+        forget(&id);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// B3 (c12 Linux build): the app started with no game; a game folder chosen on "No game
+    /// found" (or a game found by Look again) becomes the app's game at once, it's kept while it's
+    /// found, and let go when its folder is taken off the list and it isn't found any more.
+    #[test]
+    fn b3_a_game_found_after_the_start_is_the_apps_game_at_once() {
+        use std::sync::{OnceLock, RwLock};
+        let root = std::env::temp_dir().join(format!("ls-b3-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let hl = root.join("Half-Life");
+        std::fs::create_dir_all(hl.join("cstrike")).unwrap();
+        let st: Shared = Arc::new(crate::server::AppState {
+            current: RwLock::new(None),
+            hosts: RwLock::new(vec![]),
+            lan_hosts: RwLock::new(vec![]),
+            token: RwLock::new(String::new()),
+            app: OnceLock::new(),
+            phone: Mutex::new(crate::app_api::Phone::default()),
+        });
+        let found = [Install { hl: hl.clone(), kind: "linux".into(), bottle: None, games: vec!["cstrike".into()], dedicated: false }];
+        // (the app's own folder, as Game::new: the backups store set_game points at stays the tests')
+        let app = sys::app_dir();
+        let pick = || Some(Game::with_app_dir(&hl, "cstrike", &app));
+        // still nothing found: nothing changes
+        assert!(!refresh_local_with(&st, &[], pick));
+        assert!(st.local_game().is_none());
+        // the folder chosen: the app's game now
+        assert!(refresh_local_with(&st, &found, pick));
+        let g = st.local_game().expect("the game counts at once");
+        assert_eq!((g.hl.clone(), g.name.as_str()), (hl.clone(), "cstrike"));
+        // looked again: the same game, kept
+        assert!(!refresh_local_with(&st, &found, || panic!("not picked again")));
+        assert!(Arc::ptr_eq(&g, &st.local_game().unwrap()));
+        // its folder taken off the list, and not found any more
+        assert!(refresh_local_with(&st, &[], || None));
+        assert!(st.local_game().is_none());
+        forget("local");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A Game kept for `id` as game_for keeps one (the server's page asked for it).
+    fn game_for_kept(id: &str, g: Game) -> Arc<Game> {
+        GAMES.lock().unwrap().get_or_insert_with(HashMap::new).insert(id.into(), Arc::new(g));
+        game_for(id, || None).unwrap()
     }
 
     /// Shared creatures reach a Linux server with the next upload: creatures.ini and the models

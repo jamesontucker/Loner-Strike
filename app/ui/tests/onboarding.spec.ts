@@ -4,10 +4,8 @@
 // Settings › Downloads & features.
 // LS_SHOTS=<folder>: also takes a picture of each screen, at each project's width.
 import { expect, test, type Page } from "@playwright/test";
-import { open, type Fake } from "./app-fakes";
+import { features, open, type Fake } from "./app-fakes";
 
-const GB = 1e9;
-const GIB = 1073741824;
 const CATALOG = [
   { id: "mode-zombie", name: "Zombie Plague", kind: "mode", description: "Zombie Plague 4.3 - humans hold out against an infection", bots: "great" },
   { id: "mode-gungame", name: "Gun Game", kind: "mode", description: "Climb through every weapon by getting kills", bots: "great" },
@@ -17,38 +15,11 @@ const CATALOG = [
 ];
 const SCAN = { installs: [{ hl: "/fake/hl", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: false, components: [], foreign: false }, { id: "czero", name: "Condition Zero", installed: false, components: [], foreign: false }] }], catalog: CATALOG, native_mac: false };
 
-type Machine = "pc" | "laptop";
-/** What /api/features answers for a strong PC, or an old laptop with a small disk */
-export function features(m: Machine = "pc", o: { downloads?: object; free?: number } = {}) {
-  const pc = m === "pc";
-  return {
-    machine: { cores: pc ? 16 : 4, ram: (pc ? 32 : 8) * GIB, gpu: pc ? { name: "NVIDIA GeForce RTX 3070", vram: 8 * GIB, apple: false } : null },
-    auto_on: true,
-    space: { models: { free: o.free ?? (pc ? 412 * GB : 2.4 * GB), place: "C:" }, game: { free: pc ? 412 * GB : 2.4 * GB, place: "C:" } },
-    ai: {
-      enabled: false, supported: true, model: "loner-chatty-light-v5", download: null,
-      choice: { current: pc ? "full" : "light", tiers: [
-        { tier: "light", model: "loner-chatty-light-v5", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
-        { tier: "full", model: "loner-chatty-full-v5", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
-      ] },
-    },
-    orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },
-    speech: { supported: true, installed: false, installing: false, progress: 0, error: null, on: false, choice: { size: pc ? "small" : "base", sizes: [{ size: "base", bytes: 148e6, downloaded: false, recommended: !pc, slow: false }, { size: "small", bytes: 190e6, downloaded: false, recommended: pc, slow: !pc }] } },
-    voices: {
-      on: true, built: true,
-      pack: { here: false, offered: true, voices: 245, bytes: 47e6, percent: null, error: null },
-      live: { on: false, downloaded: false, local: false, bytes: 2.334e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "", fit: pc ? "rec" : "slow", fit_why: pc ? "card" : "no-card" },
-    },
-    wanted: [],
-    downloads: o.downloads ?? { items: [], percent: null, all_paused: false, wanted: [] },
-  };
-}
-
 const DOWNLOADING = {
   items: [
     { id: "loner-chatty-full-v5.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
     { id: "ggml-small-q5_1.bin", label: "the speech model", got: 0, total: 190e6, percent: 0, wait: { kind: "paused" } },
-    { id: "qwen-talker-1.7b-customvoice-Q8_0.gguf", label: "the bot voice model", got: 0, total: 2.04e9, percent: 0, wait: { kind: "space", need: 3.1e9, free: 1.1e9, place: "C:" } },
+    { id: "live", label: "the live lines voice model", got: 0, total: 2.334e9, percent: 0, wait: { kind: "space", need: 3.1e9, free: 1.1e9, place: "C:" }, key: "live", cancel: true },
   ],
   percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-v5", "speech", "live"],
 };
@@ -190,6 +161,39 @@ test("the download icon: progress, the panel, Pause, and why one waits", async (
   await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-v5.gguf" });
   await panel.getByRole("button", { name: "Downloads & features" }).click();
   await expect(page.locator("#settings-downloads")).toBeVisible();
+});
+
+/** B4 (c12 Linux build): the live lines voice model's download had three names and two sizes, its
+ *  pause didn't show on the pages, and it couldn't be cancelled. */
+test("the live lines voice model: one name and size everywhere, paused shows, Cancel asks", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const item = { id: "live", label: "the live lines voice model", got: 163e6, total: 2.334e9, percent: 7, wait: { kind: "paused" }, key: "live", cancel: true };
+  const going = { items: [item], percent: 7, all_paused: false, wanted: ["live"] };
+  const f = features("pc", { downloads: going });
+  f.voices.pack.here = true;
+  Object.assign(f.voices.live, { on: true, percent: 7, wait: { kind: "paused" }, state: "downloading" });
+  await open(page, { section: "settings", posts, answers: { "/api/downloads": going, "/api/downloads/cancel": { items: [], percent: null, all_paused: false, wanted: [] }, "/api/downloads/resume": going, "/api/features": f, ...SETTINGS_PAGE } });
+  // the panel: the pages' name and the whole model's size, paused, with Cancel
+  await page.getByRole("button", { name: /^Downloads: 1 going, 7%/ }).click();
+  const panel = page.getByRole("dialog", { name: "Downloads" });
+  const row = panel.locator(".dl-item");
+  await expect(row.locator("b")).toHaveText("Live lines voice model");
+  await expect(row).toContainText(/2\.3\sGB/);
+  await expect(row).toContainText("Paused");
+  await expect(row.getByRole("button", { name: "Resume" })).toBeVisible();
+  // Settings › Downloads & features: the same name, paused, with Resume and Cancel
+  const live = page.locator("#settings-downloads .dl-row", { hasText: "Live lines voice model" });
+  await expect(live).toContainText("Paused at 7%");
+  await expect(live).toContainText(/2\.3\sGB/);
+  await expect(live.getByRole("button", { name: "Resume" })).toBeVisible();
+  // Cancel asks first, then cancels the whole download
+  await row.getByRole("button", { name: "Cancel download" }).click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toContainText(/Live lines voice model: cancel the download\? What it has so far \(163\sMB of 2\.3\sGB\) is deleted/);
+  await dialog.getByRole("button", { name: "Cancel download" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/cancel")?.[1]).toEqual({ id: "live" });
+  await live.getByRole("button", { name: "Resume" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/resume")?.[1]).toEqual({ id: "live" });
 });
 
 test("no downloads, no icon", async ({ page }) => {

@@ -82,6 +82,8 @@ mod welcome;
 mod setup;
 mod setup_api;
 mod sharing;
+#[cfg(test)]
+mod shippedgz; // (build.rs gzips with it; its tests check the Linux bundle: B2)
 mod share; // share cards: pictures of matches, plays, Career moments and creations to post
 mod smartchat;
 mod practice; // 2.0.0: Play > Practice (drills, lineups, sessions, Career off-nights)
@@ -450,7 +452,15 @@ async fn check_for_update(app: tauri::AppHandle) {
     use tauri_plugin_updater::UpdaterExt;
 
     let Ok(updater) = app.updater_builder().on_before_exit(before_update_exit).build() else { return };
-    let Ok(Some(update)) = updater.check().await else { return };
+    // (answered, with or without an update: Settings says when it last looked, B11)
+    let answer = app_api::update_answer(updater.check().await);
+    if answer.is_some() {
+        use tauri::Manager;
+        if let Some(w) = app.get_webview_window("main") {
+            let _ = w.eval("window.dispatchEvent(new CustomEvent('ls-app-changed'))");
+        }
+    }
+    let Some(Some(update)) = answer else { return };
     // the app shows it too (a line at the top and Settings), so "Later" isn't the last word on it
     *app_api::PENDING.lock().unwrap() = Some(update.clone());
     {

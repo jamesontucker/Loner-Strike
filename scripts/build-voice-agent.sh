@@ -5,7 +5,10 @@
 # speech-to-text and understanding helpers, for
 # servers on a Linux machine: one Linux x86_64 program, in Docker. Whisper (C++) and Opus are
 # built into it and its C++ runtime too, so it needs only glibc 2.31 or newer: Ubuntu 22.04
-# and up, Debian 11 and up. The app ships it and puts it on the server over SSH when voice is
+# and up, Debian 11 and up. (The C++ runtime: whisper-rs-sys and llama-cpp-sys-2 ask for
+# libstdc++ by name, and -static-libstdc++ only changes the one g++ itself adds, which a Rust
+# link doesn't use. So the link looks in a folder holding only libstdc++.a first, STATIC_CXX, and
+# each program is checked to need no libstdc++.so after it's built: B7 on the c12 Linux build.) The app ships it and puts it on the server over SSH when voice is
 # turned on there, checked against the sha256 written here.
 #
 # Out: app/src-tauri/resources/linux/ls-voice/ls-voice and ls-voice.sha256, and the same for
@@ -34,6 +37,12 @@ ref="$IMAGE@$IMAGE_DIGEST"
 JOBENV=()
 [ -n "${JOBS:-}" ] && JOBENV=(-e "CARGO_BUILD_JOBS=$JOBS" -e "NUM_JOBS=$JOBS" -e "CMAKE_BUILD_PARALLEL_LEVEL=$JOBS")
 
+# (run in each container, before cargo: a folder with only the toolchain's libstdc++.a in it, which the
+# link (RUSTFLAGS -L) looks in before the system's folders, so -lstdc++ finds the static one)
+STATIC_CXX='mkdir -p /tmp/static-cxx && a=$(c++ -print-file-name=libstdc++.a) && [ -f "$a" ] && ln -sf "$a" /tmp/static-cxx/libstdc++.a'
+# (and after: a program that still needs the system's C++ runtime fails the build)
+NO_SHARED_CXX='no_shared_cxx() { if readelf -d "$1" | grep -q "NEEDED.*libstdc++"; then echo "$1 still needs libstdc++.so" >&2; exit 1; fi; }; no_shared_cxx'
+
 docker run --rm --platform linux/amd64 \
   -v "$PWD/app/voice-agent:/src/app/voice-agent:ro" \
   -v "$PWD/app/intent-agent:/src/app/intent-agent:ro" \
@@ -44,7 +53,7 @@ docker run --rm --platform linux/amd64 \
   -e CARGO_TARGET_DIR=/target \
   ${JOBENV[@]+"${JOBENV[@]}"} \
   -e GGML_NATIVE=OFF \
-  -e RUSTFLAGS="-C link-arg=-static-libstdc++ -C link-arg=-static-libgcc --remap-path-prefix=/src=/src --remap-path-prefix=/usr/local/cargo=/cargo" \
+  -e RUSTFLAGS="-L native=/tmp/static-cxx -C link-arg=-static-libgcc --remap-path-prefix=/src=/src --remap-path-prefix=/usr/local/cargo=/cargo" \
   -w /src/app/voice-agent \
   "$ref" \
   sh -euc "
@@ -53,9 +62,11 @@ docker run --rm --platform linux/amd64 \
     printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list
     rm -f /etc/apt/sources.list.d/*
     apt-get -o Acquire::Check-Valid-Until=false update -qq >/dev/null && apt-get install -y -qq cmake clang libclang-dev >/dev/null
+    $STATIC_CXX
     cargo build --release --locked
     cp /target/release/ls-voice /out/ls-voice.new
     chmod 755 /out/ls-voice.new
+    $NO_SHARED_CXX /out/ls-voice.new
     # (it runs with nothing else installed: usage, and exit 2)
     /out/ls-voice.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out/ls-voice.new /out/ls-voice
@@ -63,6 +74,7 @@ docker run --rm --platform linux/amd64 \
     CARGO_TARGET_DIR=/target/intent cargo build --release --locked
     cp /target/intent/release/ls-intent /out2/ls-intent.new
     chmod 755 /out2/ls-intent.new
+    $NO_SHARED_CXX /out2/ls-intent.new
     /out2/ls-intent.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out2/ls-intent.new /out2/ls-intent
   "
@@ -79,7 +91,7 @@ docker run --rm --platform linux/amd64 \
   -e CARGO_TARGET_DIR=/target/intent-vk \
   ${JOBENV[@]+"${JOBENV[@]}"} \
   -e GGML_NATIVE=OFF \
-  -e RUSTFLAGS="-C link-arg=-static-libstdc++ -C link-arg=-static-libgcc --remap-path-prefix=/src=/src" \
+  -e RUSTFLAGS="-L native=/tmp/static-cxx -C link-arg=-static-libgcc --remap-path-prefix=/src=/src" \
   -w /src/app/intent-agent \
   "$VK_IMAGE" \
   sh -euc "
@@ -94,9 +106,11 @@ docker run --rm --platform linux/amd64 \
     tar -xJf vk.tar.xz 1.4.363.1/x86_64/bin/glslc 1.4.363.1/x86_64/include 1.4.363.1/x86_64/share/cmake/SPIRV-Headers
     export VULKAN_SDK=/tmp/1.4.363.1/x86_64 CMAKE_PREFIX_PATH=/tmp/1.4.363.1/x86_64 PATH=/tmp/1.4.363.1/x86_64/bin:/root/.cargo/bin:\$PATH
     cd /src/app/intent-agent
+    $STATIC_CXX
     cargo build --release --locked --features vulkan
     cp /target/intent-vk/release/ls-intent /out3/ls-intent-vk.new
     chmod 755 /out3/ls-intent-vk.new
+    $NO_SHARED_CXX /out3/ls-intent-vk.new
     # (it runs here with only the Vulkan loader: usage, and exit 2)
     /out3/ls-intent-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out3/ls-intent-vk.new /out3/ls-intent-vk

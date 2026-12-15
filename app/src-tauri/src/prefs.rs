@@ -248,7 +248,7 @@ struct FolderReq {
     dir: String,
 }
 
-async fn api_folder_add(headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply {
+async fn api_folder_add(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
@@ -265,15 +265,27 @@ async fn api_folder_add(headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply
             s.game_folders.push(dir);
         }
     });
+    folders_changed(st).await;
     ok(json!({"ok": true, "game_folders": s.game_folders}))
 }
 
-async fn api_folder_remove(headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply {
+async fn api_folder_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<FolderReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
     let s = edit_settings(|s| s.game_folders.retain(|d| *d != crate::sys::clean_path(&req.dir)));
+    folders_changed(st).await;
     ok(json!({"ok": true, "game_folders": s.game_folders}))
+}
+
+/// The game folders changed: the games found are looked for again, and the app's own game picked
+/// now when it had none (or its folder went), with no restart (B3)
+async fn folders_changed(st: Shared) {
+    let _ = tokio::task::spawn_blocking(move || {
+        crate::maps::forget_local_games();
+        crate::servers::refresh_local(&st);
+    })
+    .await;
 }
 
 // ---- where new servers go -------------------------------------------------------------

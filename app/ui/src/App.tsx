@@ -535,7 +535,10 @@ function Shell() {
       refreshAll();
       if (!fromSettings) go("play");
     };
-    return <Setup scan={scan!} fromSettings={setupOpen && anySetUp(scan) && !setupIntro} onClose={laterSetup} onDone={done} onRescan={() => reloadScan()} />;
+    // a game found again (a folder chosen on "No game found", or Look again) becomes the app's
+    // game right then when it had none: its info and the rest come with the new scan (B3)
+    const rescan = () => void queryClient.refetchQueries({ queryKey: ["scan"] }).then(refreshAll);
+    return <Setup scan={scan!} fromSettings={setupOpen && anySetUp(scan) && !setupIntro} onClose={laterSetup} onDone={done} onRescan={rescan} />;
   }
   const isLive = (id: Section) => !!pageOf(id)?.live;
   // Bots, Rules, Fun and Add-ons also work without a game: they change the next game's settings

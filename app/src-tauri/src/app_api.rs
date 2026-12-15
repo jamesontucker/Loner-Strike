@@ -366,6 +366,24 @@ async fn api_phone_set(State(st): State<Shared>, headers: HeaderMap, on: Option<
 // ---- version and updates ---------------------------------------------------
 /// The update found (by Settings' check, the menu's or the one at start), ready to install.
 pub(crate) static PENDING: Mutex<Option<tauri_plugin_updater::Update>> = Mutex::new(None);
+/// Updates were looked for since the app started and the answer came (the check at start, or
+/// Check now): Settings says "up to date as of the last check", not "Not checked yet" (B11: the
+/// check at start never told the page it had run)
+pub(crate) static UPDATE_CHECKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// What an update check's answer means: Some(the update, if any) when it was answered (no
+/// published release yet answers 404, which is the same as "nothing new"), None when it failed.
+pub(crate) fn update_answer(found: Result<Option<tauri_plugin_updater::Update>, tauri_plugin_updater::Error>) -> Option<Option<tauri_plugin_updater::Update>> {
+    let answer = match found {
+        Ok(u) => Some(u),
+        Err(e) if e.to_string().contains("valid release JSON") => Some(None),
+        Err(_) => None,
+    };
+    if answer.is_some() {
+        UPDATE_CHECKED.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+    answer
+}
 
 async fn api_app(State(st): State<Shared>) -> Json<Value> {
     let version = st.app.get().map(|a| a.package_info().version.to_string()).unwrap_or_default();
@@ -410,7 +428,8 @@ async fn api_app(State(st): State<Shared>) -> Json<Value> {
         None => None,
     };
     Json(json!({"version": version, "update": pending, "game": game,
-                "bots": saved_bots(&st), "lastmap": last_map(&st)}))
+                "bots": saved_bots(&st), "lastmap": last_map(&st),
+                "update_checked": UPDATE_CHECKED.load(std::sync::atomic::Ordering::Relaxed)}))
 }
 
 async fn api_update_check(State(st): State<Shared>, headers: HeaderMap) -> (StatusCode, Json<Value>) {
@@ -424,16 +443,14 @@ async fn api_update_check(State(st): State<Shared>, headers: HeaderMap) -> (Stat
         Ok(u) => u.check().await,
         Err(e) => return (StatusCode::OK, Json(json!({"error": e.to_string()}))),
     };
-    match found {
-        Ok(Some(update)) => {
+    match update_answer(found) {
+        Some(Some(update)) => {
             let v = json!({"available": true, "version": update.version, "notes": update.body});
             *PENDING.lock().unwrap() = Some(update);
             (StatusCode::OK, Json(v))
         }
-        Ok(None) => (StatusCode::OK, Json(json!({"available": false}))),
-        // no published release yet answers 404, which is the same as "nothing new"
-        Err(e) if e.to_string().contains("valid release JSON") => (StatusCode::OK, Json(json!({"available": false}))),
-        Err(_) => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.couldntCheckForUpdatesCheck", "Couldn't check for updates. Check your internet connection.").en()}))),
+        Some(None) => (StatusCode::OK, Json(json!({"available": false}))),
+        None => (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("appApi.couldntCheckForUpdatesCheck", "Couldn't check for updates. Check your internet connection.").en()}))),
     }
 }
 
@@ -1477,5 +1494,18 @@ mod start_tests {
         assert!(clear_game_leftovers(&b).is_empty());
         assert!(b.join("addons/amxmodx/plugins").is_dir() && !b.join("addons/amxmodx/data/gamemodes").exists());
         let _ = std::fs::remove_dir_all(&t);
+    }
+}
+
+#[cfg(test)]
+mod update_check_tests {
+    use super::*;
+
+    /// B11 (c12 Linux build): an update check that was answered (the one at start too) counts as
+    /// checked, so Settings › Updates doesn't say "Not checked yet" after it
+    #[test]
+    fn b11_an_answered_update_check_counts_as_checked() {
+        assert!(matches!(update_answer(Ok(None)), Some(None)));
+        assert!(UPDATE_CHECKED.load(std::sync::atomic::Ordering::Relaxed));
     }
 }

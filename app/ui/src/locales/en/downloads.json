@@ -11,6 +11,10 @@
   "resuming": "Resuming…",
   "pauseAll": "Pause all",
   "resumeAll": "Resume all",
+  "cancel": "Cancel download",
+  "cancelling": "Canceling…",
+  "cancelAsk": "{{name}}: cancel the download? What it has so far ({{got}} of {{size}}) is deleted, and it turns off. Turn it on again to download it from the start.",
+  "pausedAt": "Paused at {{pct}}%",
   "of": "{{pct}}% of {{size}}",
   "starting": "Starting…",
   "paused": "Paused",
@@ -26,7 +30,7 @@
     "ai": "AI Conversation",
     "speech": "the speech model",
     "orders": "the order model",
-    "live": "the bot voice model"
+    "live": "the live lines voice model"
   },
   "page": {
     "title": "Downloads & features",

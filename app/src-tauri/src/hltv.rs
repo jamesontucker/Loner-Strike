@@ -233,8 +233,12 @@ fn with_runs<T>(f: impl FnOnce(&mut Runs) -> T) -> T {
     f(r.get_or_insert_with(Runs::default))
 }
 
+/// HLTV in the server's folder: Valve's Linux one (hltv) for a server on a Linux computer, the
+/// Windows one (hltv.exe) on Windows and in a Mac's CrossOver bottle. (Only hltv.exe was looked
+/// for: a Linux computer's servers all said "doesn't have HLTV", even freshly made: B13 on the c12
+/// Linux build.)
 fn exe(e: &Entry) -> PathBuf {
-    e.dir.join("hltv.exe")
+    e.dir.join(if e.kind == "linux" { "hltv" } else { "hltv.exe" })
 }
 
 /// RCON to HLTV, with the admin password from the cfg it was started with.
@@ -416,6 +420,12 @@ fn spawn(e: &Entry) -> Result<Child, String> {
         let mut c = sys::command(servers::CROSSOVER_WINE);
         let win = servers::windows_path(&exe(e)).ok_or_else(|| crate::i18n::Msg::new("hltv.serverHasInsideCrossOver", "The server has to be inside a CrossOver bottle's C: drive.").en())?;
         c.arg("--bottle").arg(e.bottle.as_deref().unwrap_or("Steam")).arg(win);
+        c
+    } else if e.kind == "linux" {
+        #[cfg(target_os = "linux")]
+        let c = servers::linux_program(&exe(e), &e.dir);
+        #[cfg(not(target_os = "linux"))]
+        let c = sys::command(exe(e));
         c
     } else {
         sys::command(exe(e))
@@ -940,6 +950,17 @@ mod tests {
     fn server(id: &str, port: u16) -> Entry {
         serde_json::from_value(json!({"id": id, "name": format!("Server {id}"), "game": "cstrike", "port": port, "dir": "/tmp/x", "kind": "crossover", "ready": true}))
             .unwrap()
+    }
+
+    /// B13 (c12 Linux build): a server on a Linux computer has Valve's Linux HLTV (hltv), and only
+    /// hltv.exe was looked for, so every one said it had no HLTV
+    #[test]
+    fn each_kind_of_server_finds_its_own_hltv() {
+        let mut e = server("a", 27016);
+        for (kind, file) in [("linux", "hltv"), ("windows", "hltv.exe"), ("crossover", "hltv.exe")] {
+            e.kind = kind.into();
+            assert_eq!(exe(&e), Path::new("/tmp/x").join(file), "{kind}");
+        }
     }
 
     #[test]

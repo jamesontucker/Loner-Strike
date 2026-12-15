@@ -945,6 +945,8 @@ pub(crate) fn page_json() -> Value {
         "choice": tiers_json(m, machine(), false),
         "models": models_json(),
         "supported": catalog::runtime().is_some(),
+        // (why not: the Linux app has no llama.cpp build to run the model with yet; B12)
+        "unsupported_on": (catalog::runtime().is_none()).then_some(std::env::consts::OS),
         "download": download_json(),
         "status": status_json(),
     })

@@ -1,7 +1,7 @@
 // The Play page with every request faked (bots.config.ts): its layout, and that starting a game
 // sends everything picked. LS_SHOTS=<folder>: also takes pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { ai, AI_ON, MAPS, ON, open, voice, type Fake } from "./app-fakes";
+import { ai, AI_ON, features, MAPS, ON, open, voice, type Fake } from "./app-fakes";
 
 const READY: Fake = { section: "play", maps: MAPS, voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) };
 const play = (page: Page) => page.locator(".btn.launch");
@@ -141,6 +141,31 @@ test("first run: no game found", async ({ page }) => {
   await start(page, { noGame: true });
   await expect(page.getByRole("heading", { name: "No game yet" })).toBeVisible();
   await shot(page, "no-game");
+});
+
+test("no game found: the game folder chosen counts at once, with no restart (B3)", async ({ page }) => {
+  // the app started with no game; the folder chosen is its game from then on (the app answers so)
+  let added = false;
+  const game = { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed: ["core", "foundation"] };
+  const { errors } = await start(page, {
+    handle: (path, post) => {
+      // (setup asks for what it could download, before it knows there's no game)
+      if (path === "/api/features") return features();
+      if (path === "/api/servers/pick-folder") return { dir: "/fake" };
+      if (path === "/api/app/game-folder" && post) {
+        added = true;
+        return { ok: true, game_folders: ["/fake"] };
+      }
+      if (path === "/api/setup/scan" && !added) return { installs: [], catalog: [], native_mac: false };
+      if (path === "/api/app") return { version: "1.2.0", update: null, game: added ? game : null, bots: 9, lastmap: "de_dust2" };
+      return undefined;
+    },
+  });
+  await expect(page.getByRole("heading", { name: "No game found" })).toBeVisible();
+  await page.getByRole("button", { name: "Choose the game folder" }).click();
+  await expect(play(page)).toHaveText("Play Classic on de_dust2");
+  await expect(page.getByRole("heading", { name: "No game yet" })).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 test("a phone with the game open is told what to do there", async ({ page, baseURL }) => {

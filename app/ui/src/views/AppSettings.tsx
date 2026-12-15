@@ -6,7 +6,7 @@ import { copyText, getJson, getJsonAt, ON_COMPUTER_ONLY, postJson, useActions, u
 import type { AppInfo, PhoneInfo } from "../types";
 import { ON_THIS_COMPUTER } from "../api";
 import { gameTitle } from "../games";
-import { queryClient, reloadScan, useServers, waitForSetupJob } from "../queries";
+import { queryClient, reloadAppInfo, reloadScan, useServers, waitForSetupJob } from "../queries";
 import { useNav, type Section } from "../store";
 import { OverlaySettingsSection } from "./overlay/OverlaySettings";
 import { applyScale, savedScale, BusyButton, Info, LoadError, SCALES, SectionHead, Sheet, Switch, useConfirm, useToast } from "../ui";
@@ -161,7 +161,9 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     const r = await post<Prefs & R>("/api/app/game-folder", { dir: picked.dir });
     if (r.error) return toast(serverText(r), true);
     setPrefsData((p) => ({ ...p, game_folders: r.game_folders }));
+    // (the app with no game takes this one now: B3)
     reloadScan();
+    reloadAppInfo();
     toast(t("game.added"));
   }, t("game.choosingFolder"));
   const serversDir = useServersDir();
@@ -184,6 +186,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     if (r.error) return toast(serverText(r), true);
     setPrefsData((p) => ({ ...p, game_folders: r.game_folders }));
     reloadScan();
+    reloadAppInfo();
     toast(t("game.forgotten"));
   }, t("game.forgettingFolder"));
   const openFolder = () => run("app:open-folder", async () => {
@@ -263,7 +266,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
               </>
             ) : (
               // only after a check here or from the menu that worked (the one at start says nothing when it fails)
-              <p className="muted">{checked ? t("updates.latest") : checkedOnce ? t("updates.upToDateSince") : t("updates.notChecked")}</p>
+              <p className="muted">{checked ? t("updates.latest") : checkedOnce || app?.update_checked ? t("updates.upToDateSince") : t("updates.notChecked")}</p>
             )}
           </div>
           {app?.update && !ON_THIS_COMPUTER ? (

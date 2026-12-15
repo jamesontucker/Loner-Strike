@@ -130,6 +130,7 @@
     "nativeMac": "You have the Mac version of Half-Life, which mods can't run on. Install the Windows version of Steam in CrossOver, install Counter-Strike 1.6 or Condition Zero there, then click Look again (<how>how</how>). With Parallels, use the Windows version of Loner-Strike inside Windows.",
     "needsMac": "Loner-Strike needs your own copy of Counter-Strike 1.6 or Condition Zero, the Windows version, in CrossOver (or, with Parallels, use the Windows version of Loner-Strike inside Windows). Install one, then click Look again (<how>how</how>).",
     "needs": "Loner-Strike needs your own copy of Counter-Strike 1.6 or Condition Zero. Install one, then click Look again.",
+    "store": "Get it on Steam: <cs>Counter-Strike 1.6</cs> or <cz>Condition Zero</cz>.",
     "lookAgain": "Look again",
     "looking": "Looking…",
     "choose": "Choose the game folder",

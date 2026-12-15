@@ -446,11 +446,17 @@ impl Game {
     }
 }
 
+static LOCAL_GAMES: std::sync::Mutex<Option<(std::time::Instant, Vec<PathBuf>)>> = std::sync::Mutex::new(None);
+
+/// local_games looks again next time (a game folder added or taken off the list)
+pub fn forget_local_games() {
+    *LOCAL_GAMES.lock().unwrap_or_else(|e| e.into_inner()) = None;
+}
+
 /// This computer's Half-Life folders, looked up at most every 5 minutes (it scans Steam's
 /// folders).
 fn local_games() -> Vec<PathBuf> {
-    static CACHE: std::sync::Mutex<Option<(std::time::Instant, Vec<PathBuf>)>> = std::sync::Mutex::new(None);
-    let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+    let mut c = LOCAL_GAMES.lock().unwrap_or_else(|e| e.into_inner());
     if let Some((at, list)) = c.as_ref() {
         if at.elapsed() < std::time::Duration::from_secs(300) {
             return list.clone();

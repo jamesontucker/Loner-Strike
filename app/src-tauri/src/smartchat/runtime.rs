@@ -96,7 +96,7 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     if let Some(p) = server_exe() {
         return Ok(p);
     }
-    let rt = catalog::runtime().ok_or("AI Conversation doesn't run on this kind of computer yet.")?;
+    let rt = catalog::runtime().ok_or(if cfg!(target_os = "linux") { "AI Conversation isn't in the Linux app yet: the program that runs its model has no Linux version here so far." } else { "AI Conversation doesn't run on this kind of computer yet." })?;
     let tmp = dir().join("download");
     let archive = tmp.join(rt.url.rsplit('/').next().unwrap_or("llama.zip"));
     download(rt.url, rt.sha256, &archive, "llama.cpp", progress)?;
