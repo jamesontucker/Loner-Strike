@@ -150,6 +150,29 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   hit nothing (traced with a key/pointer event log: lock=true throughout) - NavCamera's lockChange hands back a lock nobody is looking
   with. studio-types **8/8** after spec fixes (e295980c7: under 1200 px the View menu is in More; a3900cf3b: the 1024 px cast drag folds
   the side panels, which cover the target node). The spec's own header names the fixture each needs.
+- **Voice acks (coordinator: the first gate's 5 of 14 without an ack and 3.98 s were not a pass) -> voiceack-120, merged as 5e7936939.**
+  c12 on the same bench and script (inst-c12's plugins and ls-voice, CPU llama): far worse (2 said / 2 typed of 14; questions 0 said), so
+  not a c13 regression. Root causes, traced: (1) **silent obeys by design**: req_set's say_yes_odds let 10 % (to one bot) / 25 % (to
+  everyone) of obeyed orders go unanswered, and an order to everyone had one or two answer; (2) **an answer dropped in a fight**: task_say
+  let any line go after two waits while the bot fought - #3, "Guys who can give me an M4", was taken by the order model as drop, the
+  bot picked "im broke, ask someone else" and it was dropped (the order-model path only printed "orders took drop", now the whole
+  trace); (3) **slow said acks**: gm_botvoice says one line at a time, first come first served, so an ack waited behind spoken answers,
+  and live lines (1-4 s each with AI Conversation sharing the card) past gm_botvoice_live_wait were typed; ls-tts's one Mutex isn't fair
+  either; (4) **the analyzer**: it took the first trace in a window (the console comes in late), missed typed acks (chat log names cut at
+  " | ", a typo'd ack), and counted orders the stand-in gave dead or with no teammate alive.
+  **user 2026-12-15: always answer** (coordinator relayed): every obeyed order gets an ack, spoken or typed; in an order to everyone every
+  bot that takes it answers; replies kept varied (ack_lately); a refusal stays a refusal (say_no_odds unchanged).
+  **The branch:** gm_botchat say_yes_odds = 1 (selftest updated), every taker answers a moment apart (0.7-1.4 s), a busy-typing bot answers
+  when done, buy/drop/utility answers count as acks (ack_section), an order's answer still goes out after a fight's wait; gm_botvoice
+  botvoice_plan(id, text, team, ack): acks go ahead of other waiting lines, and with a line being said or made an ack may use a close pack
+  phrase (older callers pass 3 args: unchanged); **ls-tts turns.rs (queueing only: no lines.rs, take_score or protocol change - for
+  voicelangs-120)**: the shortest waiting line next, unless one is near its deadline (then earliest deadline), tests 5/5 incl.
+  no-starvation; analyze.py fixes (4). Plugins 36/37 clean; botchat-lint 0 errors; ls-tts-vk built (va.ps1, D3081DDF6CFC).
+  **Runs** (aispeed's bench, own ls-tts-vk instance, a noisy PC: the voicelangs agent's evalsay ran its own ls-tts-vk, card 30-68 % busy;
+  acks counted for orders given alive with a teammate alive): A = c13 as merged, mixed: 11 -> said 4, typed 1, none 6, said median
+  2.20 s; B = voiceack, mixed: 8 -> said 6, none 2 (the two the fight fix then covered), 1.71 s; Bo = orders only: 13 -> said 10, typed 2,
+  none 1 (a refusal decided silent, "quiet no": refusals keep their odds, asked the coordinator), **1.39 s** (aispeed 1.68 s);
+  **B2 = latest, mixed: 11 -> said 7, typed 4, none 0**, said median 2.31 s (one 9.5 s "after the fight" by design), answer out loud 1.65 s.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
