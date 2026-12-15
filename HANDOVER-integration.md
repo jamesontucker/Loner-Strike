@@ -1,7 +1,68 @@
-# Integration handover (test-120 / bot brain), updated 2026-12-15 02:05 (c12 installed)
+# Integration handover (test-120 / bot brain), updated 2026-12-15 03:50 (c13 built and gated, not installed; c12 installed)
 
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
+
+## CUT c13 (integration agent, 2026-12-15 02:10-): BUILT AND GATED, **NOT INSTALLED** (the coordinator says when; the user tests c12 on the PC today)
+- Branch **cut13-120** in ~/loner-strike-120 off cut12-120 fbb0b1241 (ledger commits included). Merges (`--no-ff`), in order:
+  1. fix6-120 **8909014b0** (clean: ls_plans.inc R-031, creatures.rs R-081, gm_botbuild paused-basebuilder fix). 2. linuxapp-120
+  **3383a0fb9** (clean: B1-B13). 3. terrain-120 **cfe04dfdf** (clean). 4. editor-insights-120 **41b4b9e3a** (tools/editor.rs: terrain's
+  and insights' mods and routes both; MapBuilder.md both sections). 5. surframp-120 **62457a25e** (11 files, all keep-both: ToolId
+  terrain | ramp, keys K + J, Panels TOOLS/ICONS/panel branches, EditorScene pointer branches, en editor.json terrain + rampTool blocks,
+  Group gets terrain + ramp, the groups json carries both, coverage tool lists; ramp.rs's two Brush literals get `terrain: None`).
+  6. editor-parity-120 **c0c76f663** (9 files: ToolId + decal, Shift+D, mcp catalog chains ramp_tools then parity_tools, compile.rs
+  both real-compile tests, Plan literals in the surf test and compile_terrain.rs get `recipe: None`, server.json both + i18n-rust.py).
+  The cut12-120 -> c13 merge commit **657fbeb1e** went to the coordinator (Linux agent) before the gates.
+- **After the merges (this cut's own):** cc15beeca Try it with bots' compile request gets parity's `profile: None` (the only compile
+  error); e59e56b1a CHANGELOG (below); **4e5f4d8eb + b4593b2f4 the editor's tool rail fits short windows** (15 tools = 745 px: at
+  1280x800 / the Deck and 1024x680 the page grew past the window, the status bar and Ramp/Decal fell off - found by editor-ux small
+  `.ed-selsize` missing; .editor-main rows bounded, the rail scrolls in its column, tighter under 940 px; measured + screenshots:
+  1440x900 and 1280x800 all 15 tools and the status bar in view, 1024x680 the rail scrolls; before/after shots in the Mac scratchpad
+  c13/rail-*.png); **18c2a0a3e site reference cards** for Terrain, Surf ramp, Decals, Timings, Try it with bots
+  (docs/reference/editor.json; `node scripts/gen-reference.mjs`: 97 cards, 159 entities - parity's cstrike.fgd fix left the site at 160).
+  Ledger-only commits on the branch: 12f03900a (fix6's R-028 bench check), this one.
+- **CHANGELOG 2.0 draft (e59e56b1a):** "seven new modes" + Death Race in the summary list and under New modes (the three maps named);
+  a Map editor summary line; Tools: Terrain (K), Ramp (J), Timings, Try it with bots, the Hammer/J.A.C.K. parity line; Creature
+  Studio fliers; Bots: Last Stand fliers, era retakes and saves, classic footstep hearing; new "The app" section (color vision, the live
+  voice download's pause/resume/cancel); Fixes: B1 (a server page opened before the first start kept a wrong RCON password, every
+  system) and the Linux first-run line. US English check clean. **Still open (F2 in 2.0-OPEN-ITEMS):** the heading still says 1.2.0 and
+  the draft has nothing on Career, Skin Studio, Tactics' Career side, friends, co-op, voices, the overlay, bot memory or the coach.
+- **rollback-c12.ps1 fixed (coordinator's OK, 02:55):** its stop line only matched F:\ls-dev\*, but c12 runs from
+  S:\ls-agents\integration\inst-c12, so a rollback would have left the c12 app running. Now `F:\ls-dev\* or S:\ls-agents\integration\*`
+  (+ a header line); backup F:\ls-dev\rollback-c12.ps1.bak-c13; parser 0 errors; a list-only check shows it would stop PID 61196
+  (inst-c12's exe); -DryRun "everything it needs is there; it would remove 0 added files". Not run.
+- **F: freed 31 -> 139.5 GB** (F:\ls-dev\c13\freef.ps1, log freef.log): inst-0818, -2aff, -4894, -6329, -9406, -9dec, -c7, -c8, -c9, -cf3a,
+  -d35f, -e25d, -e85a, dist-120new/-a53c/-prodtest, c7-appdir, c8-appdir(2), target-120lf (34.7 GB; c11's package target, nothing uses
+  it). Each node_modules junction unlinked first (rmdir, no /s), C:\Users\jameson\Loner-Strike\app\ui\node_modules intact (115 entries).
+  Kept: inst-c10 (rollback-c11 needs it), inst-c11, every backup and rollback script. **rollback-c10 and older can't run now** (their
+  inst-c9/c8/... are gone).
+
+### c13 gates (PC, LF tree F:\ls-dev\wt-120lf synced from the Mac with synclf2.sh)
+- **Text checks:** i18n-rust --check, i18n-game-to-app --check, i18n-check, us-english, botchat-lint 0 errors / 133 warnings,
+  check-no-server-exec OK; help-pages-check 7 GM_HELP_TITLE problems (be, bg, gr, jp, ko, kz, mn) = c12's tree exactly (c12's line above
+  named only 4); mod-files-check the 3 known TURBObasebuilder sqlFile.inl lines.
+- **Plugins** 36/37 clean (gungame's old warning); **install-built 152: 105 clean / 47 warn / 0 fail**; **tsc 0** (g13a.ps1).
+- **cargo** (gn13.cmd, S:\ls-agents\integration\target-gn, on cc15beeca): **2142 passed, only the 5 known** (pyrandom x2,
+  wad_list_tricks, wads_beside_the_project, export_carries_own_includes); **mcp_route_coverage passes**; every_question_shows...,
+  areas_cover..., what_agents_may_do... pass; career_plan_files / career_bench_files pass. (The later commits are CSS and site only.)
+- **Editor features' own proofs, rerun on the merged tree** (F:\ls-dev\c13\proofs13.ps1, the test binary copied, game copy
+  S:\ls-agents\integration\hl13, SDHLT 1.3.1; outputs S:\ls-agents\integration\p13): terrain real_compile_of_a_terrain_map de_ls_hills
+  2,060 brushes, no leak, planes 5,317 (16.2%), clipnodes 6,500 (19.8%), worldleaves 1,096, faces 2,379 (branch: 5,317 / 6,505 / 1,096 /
+  2,381); surf real_compile_of_the_surf_test_map surf_lsramp 0 seams / 38 exact joints vs surf_lsramp_bad 38 / 0; parity
+  real_compile_editor_parity portalleafs 52 -> 2 (leaves 53 -> 39), the profile's switches echoed, texlights mean 0.0 -> 105.5, the 7
+  compiler-only entities left out; switches_match_the_installed_compiler + compiler_fgd_matches_the_compiler pass; insights
+  bots_try_a_real_map on ls_outpost (hidden native HLDS 127.0.0.1 -nomaster sv_lan 1): **Timings** mid T 3.1 s knife / 3.5 s AK (771 u),
+  CT 3.0 / 3.3 s; T spawn -> CT spawn 6.5 / 7.4 s (1,632 u) = the branch's; nav 835 u / 1,777 u; Try it with bots 4 rounds (T 2 / CT 2,
+  avg 49 s), 34 kills, 1 stuck spot, 7 hot spots, one "re-teach" warning (fresh app folder).
+- **Editor Playwright** (S:\ls-agents\integration\ed13\pwed13.ps1: serve_tools_dev from the test binary over hl13 + Vite 5493, Playwright's
+  Chromium 1254): editor-terrain, editor-ramp, editor-parity (1-9, and 10 with LS_PARITY_MAPS and the compiled maps), editor-ux **8/8**
+  after the rail fix (small x3 failed before it), large + small: all pass; editor-insights **4/4** in an app folder without SDHLT (its
+  "Try it with bots" test expects no compiler; parity's needs SDHLT in the app folder: run them in separate folders, both are right);
+  editor-coverage commands + keys **264/264** (chromium), editor-coverage-panels **18/18** after the fix; the rail diagnostic
+  (tests/zz-c13-rail.spec.ts, PC tree only, not in the repo).
+- **Playwright fake suites** (pw.c13fake = c12's list, Edge, LS_API closed): **886 passed**, 84 skipped, 12 failed = deck.spec x12 (needs the
+  fake app, as in c12) -> pw.c13deck **12/12**; walkthroughs **75/75**; website **24/24** after 18c2a0a3e (first run 22/2: the two
+  reference checks above).
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
