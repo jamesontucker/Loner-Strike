@@ -94,15 +94,17 @@ pub fn hills_map() -> MapDocument {
     let extra: Vec<_> = d.entities.iter().filter(|(_, e)| matches!(e.classname(), "info_player_start" | "light_environment")).map(|(id, _)| *id).collect();
     crate::editor::history::cmd_delete(&mut d, &mut h, &[], &extra);
     // flat pads for the spawns and the site, then every slope made walkable for players and bots
-    for (x, y, r) in [(800.0, 0.0, 220.0), (-800.0, 0.0, 220.0), (0.0, 640.0, 260.0)] {
+    // (a hard-edged core the size of the pad: spawns stand on level ground, the edge eases into the hills)
+    for (x, y, r) in [(800.0, 0.0, 300.0), (-800.0, 0.0, 300.0), (0.0, 640.0, 300.0)] {
         let mut s = stroke(Tool::Flatten, &[[x, y]], r, 1.0);
-        s.falloff = 0.4;
+        s.falloff = 0.25;
         sculpt(&mut d, &mut h, g, &s);
     }
     sculpt(&mut d, &mut h, g, &Stroke { whole: true, ..stroke(Tool::Walkable, &[], 64.0, 1.0) });
     let t = tr::read(&d, g).unwrap();
     assert!(t.steep(&t.heights).is_empty(), "the test map is walkable everywhere");
-    let ground = |x: f64, y: f64| t.height_at(&t.heights, x, y).unwrap();
+    // the highest ground under a standing player's 32 x 32 box (a spawn any lower starts stuck in the ground)
+    let ground = |x: f64, y: f64| [(0.0, 0.0), (-16.0, -16.0), (16.0, -16.0), (-16.0, 16.0), (16.0, 16.0)].iter().map(|(dx, dy)| t.height_at(&t.heights, x + dx, y + dy).unwrap()).fold(f64::NEG_INFINITY, f64::max);
     let mut ent = |class: &str, x: f64, y: f64, z: f64, angle: &str| {
         let mut e = Entity::new(class);
         e.set("origin", &format!("{} {} {}", x.round(), y.round(), z.round()));
@@ -203,6 +205,12 @@ fn real_compile_of_a_terrain_map() {
     println!("TERRAIN de_ls_hills: {} pieces, {} brushes in the map, ground {}..{}, budget estimate {}", t.tris.iter().flatten().count(), brushes,
         t.heights.iter().copied().fold(f64::INFINITY, f64::min), t.heights.iter().copied().fold(f64::NEG_INFINITY, f64::max),
         crate::tools::editor::terrain::budget(&doc, Some(g), &crate::tools::editor::terrain::features(&t, &tr::shape(&t)), 64.0, t.size()));
+    // the editor's own Checks: nothing stuck in the ground, no faces too steep to walk
+    let found = crate::editor::checks::run_with(&doc, None, &crate::editor::checks::Options { map: "de_ls_hills".into(), ..Default::default() });
+    for i in &found {
+        println!("CHECK {} {:?}: {}", i.code, i.level, i.message);
+    }
+    assert!(!found.iter().any(|i| i.code.contains("stuck") || i.code == "terrain-steep"), "the spawns stand clear and every slope is walkable");
     let out = std::env::var("LS_TERRAIN_OUT").map(PathBuf::from).ok();
     if let Some(o) = &out {
         std::fs::create_dir_all(o).unwrap();

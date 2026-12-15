@@ -2425,7 +2425,7 @@
       "budget": "Every map has engine limits: brushes, planes, clipnodes (collision), faces and more. The panel estimates the whole map against them as you work, in green, yellow and red. If it gets close, use bigger cells (Resample) or a smaller area. Compile shows the exact numbers.",
       "compile": "By default the terrain compiles as func_detail over a flat world floor that seals the map, which keeps compiles fast. Detail ground doesn't block the engine's visibility, so a big hill meant to hide one part of the map from another works better with detail turned off. Fill around the terrain with walls and sky as with any outdoor area.",
       "heightmap": "Under Import a heightmap, pick a grayscale PNG to shape the whole terrain at once: black is the low height, white the high one, and the picture's top edge is north.",
-      "together": "Clicking a terrain picks all of it, so it moves, copies to the clipboard and deletes as one. Deleting single pieces (pick brushes one at a time) cuts holes; Fill holes in Settings puts them back. A piece you move or reshape with other tools is left alone and its cell counts as a hole."
+      "together": "Clicking a terrain picks all of it, so it moves and deletes as one (a copy or duplicate is plain brushes, not a second terrain). Deleting single pieces (pick brushes one at a time) cuts holes; Fill holes in Settings puts them back. A piece you move or reshape with other tools is left alone and its cell counts as a hole."
     }
   }
 }

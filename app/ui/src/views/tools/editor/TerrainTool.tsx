@@ -616,6 +616,8 @@ function EditSection() {
   }
   const run = async (what: string, body: Record<string, unknown>) => {
     setBusy(what);
+    // (the last stroke's line in the options bar would no longer be true)
+    useTerrain.setState({ last: null });
     const s = useEditor.getState();
     await s.cmd({ ...body, group: info.group });
     setBusy(null);

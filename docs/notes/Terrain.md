@@ -57,10 +57,10 @@ sealed room with a spawn and a sun, four shapes, detail and world. SDHLT's final
 
 World terrains (w…) came out within 1 % of the detail ones on every limit (w48 rough failed the same way). Flat ground
 costs almost nothing (coplanar tops merge into a few faces); rough ground costs the most collision. The Budget's model
-(`tools/editor/terrain.rs MODEL`, least squares on these): planes = 26 + 6.885 U − 1.473 K; clipnodes = 18 + 3.857 S +
-0.169 D; faces = 37 + 0.078 P + 1.235 U + 0.273 K; marksurfaces = 82 + 0.07 P + 2.178 U + 0.108 K; worldleaves = 2 +
+(`tools/editor/terrain.rs MODEL`, least squares on these): planes = 26 + 6.885 U − 1.473 K; clipnodes = 18 + 3.6 S +
+0.21 D; faces = 37 + 0.078 P + 1.235 U + 0.273 K; marksurfaces = 82 + 0.07 P + 2.178 U + 0.108 K; worldleaves = 2 +
 0.013 P + 0.666 U + 0.107 K (P pieces, S sloped, U distinct top planes, K creases, D crease degrees). Never more than 35 % under any
-row above (it errs high: up to half again on a small hilly terrain's clipnodes) (test `the_estimate_follows_real_compiles`); it puts 48 x 48 rough over the clipnode limit. Before
+row above (it errs high: 1.6 x on the 16 x 16 hills' clipnodes, weighted so 48 x 48 rough comes out over the limit as it did) (test `the_estimate_follows_real_compiles`); it puts 48 x 48 rough over the clipnode limit. Before
 a terrain exists the Create panel assumes rolling hills (per piece 0.74 S, 0.64 U, 1.06 K, 7.8° D).
 
 ### de_ls_hills: the real compile (2026-12-14, PC, the app's pipeline, Normal preset, -low -threads 4)
