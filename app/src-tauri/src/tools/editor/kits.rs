@@ -585,6 +585,21 @@ pub mod tests {
         }
     }
 
+    /// Every kit the app ships (plugins/game/kits, copied to the app's kits folder by setup) loads:
+    /// one the format refuses is missing from the map editor and the Studio (c11's Last Stand kit
+    /// had a 283-character Defender spot description, over the 200 a marker may have).
+    #[test]
+    fn every_shipped_kit_loads() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/game/kits");
+        let mut n = 0;
+        for e in std::fs::read_dir(&dir).unwrap().flatten() {
+            let text = std::fs::read_to_string(e.path()).unwrap();
+            parse(&text).unwrap_or_else(|why| panic!("{}: {why}", e.path().display()));
+            n += 1;
+        }
+        assert!(n >= 2, "{n} kits");
+    }
+
     #[test]
     fn what_a_mode_still_needs() {
         let kit = parse(LAST_STAND).unwrap();
