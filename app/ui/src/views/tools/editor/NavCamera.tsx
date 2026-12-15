@@ -358,6 +358,13 @@ export function NavCamera({ bounds, preset }: { bounds: [Vec3, Vec3]; preset: Ex
     // With none down it was Esc (Chromium keeps that Esc for itself): stop.
     const lockChange = () => {
       if (!mine()) return;
+      // (a quick right-click - the Texture tool's paint - can let go before the system grants the lock
+      // asked for on the press: the lock then lands with nobody looking, and would keep the mouse hidden
+      // and frozen until the next right-drag. Nobody looking: hand it straight back)
+      if (locked() && !nav().looking) {
+        document.exitPointerLock();
+        return;
+      }
       if (locked()) {
         lockDenied = false;
         if (nav().released) useNav.getState().set({ released: false });
