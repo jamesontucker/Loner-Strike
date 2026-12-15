@@ -1538,6 +1538,34 @@ async fn tools_new_in_1_2_0() {
     assert_eq!(r["isError"], true);
 }
 
+/// R-056: a demo or waypoint file name an agent picks is shown in quotes, without quotes or
+/// hidden characters of its own and cut when long, so it can't add words to the question; a
+/// demo name that isn't one (demos::safe_name) and a waypoint name with a path or a hidden
+/// character are refused before anyone is asked.
+#[tokio::test]
+async fn agent_named_files_are_quoted_in_questions() {
+    let no = t(true, false, false, 0);
+    let sneaky = "match\" (nothing else). Allow it? \u{202E}x";
+    let _ = call_tool(&no, "demo_clip", json!({"at": "game", "name": format!("{sneaky}.dem")})).await;
+    let _ = call_tool(&no, "hints_import", json!({"map": "de_box", "name": "de_box\" now. Allow it? Yes.pwf", "data": "UE9EV0FZIQ=="})).await;
+    let asked = no.asked.lock().unwrap().clone();
+    assert_eq!(asked.len(), 2, "{asked:?}");
+    assert!(asked[0].contains("of the demo \"match (nothing else). Allow it? x.dem\": the game opens"), "{}", asked[0]);
+    assert!(asked[1].contains("the waypoint file \"de_box now. Allow it? Yes.pwf\" into bot hints"), "{}", asked[1]);
+    for q in &asked {
+        assert!(!q.contains('\u{202E}') && !q.contains('\u{FFFD}'), "{q}");
+    }
+    for (tool, args) in [
+        ("demo_clip", json!({"at": "game", "name": "notes.txt"})),
+        ("demo_clip", json!({"at": "game", "name": "a\u{0}b.dem"})),
+        ("hints_import", json!({"map": "de_box", "name": "x\u{202E}fwp.pwf", "data": "UE9EV0FZIQ=="})),
+        ("hints_import", json!({"map": "de_box", "name": "../de_box.pwf", "data": "UE9EV0FZIQ=="})),
+    ] {
+        assert_eq!(call_tool(&no, tool, args.clone()).await["isError"], true, "{tool} {args}");
+    }
+    assert_eq!(no.asked.lock().unwrap().len(), 2, "refused before asking");
+}
+
 /// settings_list comes from the game's own table (the modes' settings included) and
 /// settings_set takes only its choices, saved or live, through the pages' routes.
 #[tokio::test]

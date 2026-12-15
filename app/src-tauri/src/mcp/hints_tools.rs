@@ -95,12 +95,13 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         "hints_import" => async {
             let m = map_arg(a)?;
-            let file = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 128).ok_or_else(|| err("name is the waypoint file's name, e.g. de_dust2.pwf."))?;
+            // (R-056: a plain file name, shown in quotes in the question)
+            let file = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 128 && !n.contains(['/', '\\']) && !n.chars().any(super::prompt::hidden)).ok_or_else(|| err("name is the waypoint file's name, e.g. de_dust2.pwf."))?;
             let data = s(a, "data").filter(|d| !d.is_empty()).ok_or_else(|| err("data is the file's bytes, base64."))?;
             if data.len() > 22 << 20 {
                 return Err(err("That file is too big for a waypoint file (16 MB at most)."));
             }
-            ask(ctx, format!("An AI agent wants to read a waypoint file ({file}) into bot hints for {m}. Nothing is saved yet. Allow it?")).await?;
+            ask(ctx, format!("An AI agent wants to read the waypoint file {} into bot hints for {m}. Nothing is saved yet. Allow it?", super::prompt::quoted(file))).await?;
             post(ctx, &format!("/api/tools/hints/{m}/import"), json!({"name": file, "data": data})).await
         }
         .await,
