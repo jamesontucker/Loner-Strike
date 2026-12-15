@@ -9,7 +9,7 @@ import { mergeState, useEditor } from "./store";
 import { serverText, tr } from "../../../i18n";
 
 export type SideTab = "inspect" | "outline" | "textures" | "checks" | "compile" | "history" | "project" | (string & {});
-export type P5Dialog = "palette" | "cheats" | "keys" | "find" | "transform" | "goto" | "grid" | "replaceWith" | "info" | "coords" | null;
+export type P5Dialog = "palette" | "cheats" | "keys" | "find" | "transform" | "goto" | "grid" | "replaceWith" | "info" | "coords" | "terrain" | null;
 
 type P5State = {
   tab: SideTab;

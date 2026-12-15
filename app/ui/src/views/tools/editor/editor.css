@@ -167,3 +167,54 @@
 .editor-nudges .btn { padding-left: 6px; padding-right: 6px; }
 .editor-facesheet .editor-row .muted { font-size: 13px; }
 .editor-recent-clear { margin-left: 10px; font-weight: 400; } /* 1.0.1: Remove missing */
+
+/* ---- the terrain tool ---------------------------------------------------------------- */
+.terrain-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; }
+.terrain-panel h3 { margin: 0; font-size: 15px; }
+.terrain-panel h4 { margin: 8px 0 2px; font-size: 13px; color: var(--bone-dim); text-transform: uppercase; letter-spacing: .04em; }
+.terrain-panel p { margin: 0; }
+.terrain-panel .warn { color: var(--warn); }
+.terrain-panel .error { color: var(--danger); }
+.terrain-panel .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.terrain-panel .push { flex: 1; }
+.terrain-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.terrain-grid2 label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--bone-dim); min-width: 0; }
+.terrain-grid2 input, .terrain-grid2 select { width: 100% !important; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.terrain-panel { min-width: 0; overflow-wrap: anywhere; box-sizing: border-box; }
+.terrain-budget table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.terrain-budget th { text-align: left; font-weight: 500; padding: 2px 4px 2px 0; width: 34%; overflow-wrap: normal; }
+.terrain-budget td { padding: 2px 0 2px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.terrain-budget td.mono { width: 40%; font-size: 11px; }
+.terrain-bar-cell { display: flex; align-items: center; gap: 4px; }
+.terrain-bar { display: inline-block; flex: 1; min-width: 16px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.terrain-bar-cell .mono { font-size: 11px; min-width: 34px; text-align: right; }
+.terrain-bar > span { display: block; height: 100%; background: var(--ok); }
+.terrain-b-yellow .terrain-bar > span { background: var(--warn); }
+.terrain-b-red .terrain-bar > span { background: #e86a5a; }
+.terrain-b-red th, .terrain-b-red .mono { color: var(--danger); }
+.terrain-suggest { border: 1px solid var(--warn); border-radius: 3px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; }
+.terrain-suggest.terrain-b-red { border-color: #e86a5a; }
+.terrain-rules { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.terrain-rules td { padding: 2px 2px; vertical-align: middle; white-space: nowrap; }
+.terrain-rules td:first-child { width: 26px; }
+.terrain-rules td:nth-child(3) { width: 104px; }
+.terrain-rules td:last-child { width: 78px; text-align: right; }
+.terrain-mini { padding: 0 5px; font-size: 11px; min-height: 0; line-height: 18px; }
+.terrain-mini + .terrain-mini { margin-left: 3px; }
+.terrain-rules input { width: 100%; min-width: 0; box-sizing: border-box; }
+.terrain-rules img { display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.terrain-upto { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.terrain-upto input { width: 56px; }
+.terrain-settings { border-top: 1px solid var(--line); padding-top: 6px; }
+.terrain-settings summary { cursor: pointer; font-size: 13px; color: var(--bone-dim); margin-bottom: 6px; }
+.terrain-settings > * + * { margin-top: 6px; }
+.terrain-file { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.terrain-picked { border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.terrain-picked .push { flex: 1; }
+.editor-options .terrain-num { width: 64px; }
+.editor-options .terrain-val { min-width: 36px; display: inline-block; text-align: right; }
+.editor-options input[type="range"] { width: 90px; vertical-align: middle; }
+.terrain-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.terrain-help section h3 { margin: 12px 0 2px; font-size: 14px; }
+.terrain-help section p { margin: 0; }
+.terrain-help { max-width: 640px; }

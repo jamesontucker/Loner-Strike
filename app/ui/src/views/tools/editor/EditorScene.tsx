@@ -54,6 +54,7 @@ import { markerColour, useKits } from "./kits";
 import { blenderFly, useNav } from "./navigation";
 import { NavCamera, navTookPress } from "./NavCamera";
 import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } from "./SceneExtras";
+import { terrainDown, terrainHover, TerrainOverlay } from "./TerrainTool"; // the terrain tool
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
 import { serverText, tr } from "../../../i18n";
@@ -770,6 +771,10 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       return;
     }
 
+    if (tool === "terrain") {
+      return terrainDown({ ev, hitBrush: hit?.kind === "brush" ? hit.id : null, hitPoint: hit?.kind === "brush" ? hit.point : null, ray: (m) => rayAt(m, live.current), view, axis, controlsOff, invalidate: () => state.invalidate() });
+    }
+
     if (tool === "measure") {
       const first = hit ? hit.point : onPlane(rayAt(ev, live.current), axis, 0);
       if (!first) return;
@@ -1039,6 +1044,10 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
 
   const onMove = (e: ThreeEvent<PointerEvent>) => {
     const tool = useEditor.getState().tool; // (as in onDown)
+    if (tool === "terrain") {
+      const h = hitOf(e, view);
+      terrainHover(e.nativeEvent, (m) => rayAt(m, live.current), h?.kind === "brush" ? h.point : null);
+    }
     if (tool === "clip" && clip.length >= 1 && clip.length < clipMax) {
       const h = hitOf(e, view);
       const p = h ? h.point : onPlane(rayAt(e.nativeEvent, live.current), axis, 0);
@@ -1077,6 +1086,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       {tool === "vertex" && <VertexHandles ids={selectionIds().brushes} />}
       <TexHandles />
       <MeasureLine />
+      <TerrainOverlay />
       <KitOverlay />
       <DropTarget />
       <LeakLine />

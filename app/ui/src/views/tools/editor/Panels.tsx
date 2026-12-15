@@ -24,6 +24,7 @@ import { serverText, tr } from "../../../i18n";
 import { ArchStart } from "./P5Dialogs"; // P5
 import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
 import { useP5 } from "./p5store"; // P5
+import { TerrainOptions, TerrainPanel, TerrainPickedNote } from "./TerrainTool"; // the terrain tool
 
 // ---- toolbar --------------------------------------------------------------------------
 
@@ -40,6 +41,7 @@ export const TOOLS: { id: ToolId; label: string; key: string; tip: string }[] = 
   { id: "texture", get label() { return tr("editor:panels.texture"); }, key: "T", get tip() { return tr("editor:panels.clickAFaceToPick"); } },
   { id: "measure", get label() { return tr("editor:panels.measure"); }, key: "M", get tip() { return tr("editor:panels.dragBetweenTwoPoints"); } },
   { id: "hint", get label() { return tr("editor:panels.hint"); }, key: "Y", get tip() { return tr("editor:panels.clickAFloor"); } },
+  { id: "terrain", get label() { return tr("editor:terrain.toolName"); }, key: "K", get tip() { return tr("editor:terrain.toolTip"); } },
 ];
 
 const ICONS: Record<ToolId, ReactNode> = {
@@ -55,6 +57,7 @@ const ICONS: Record<ToolId, ReactNode> = {
   entity: <path d="M12 2a6 6 0 0 1 6 6c0 4.5-6 12-6 12S6 12.5 6 8a6 6 0 0 1 6-6zm0 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" />,
   texture: <path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8zM5 5v4h4V5zm10 10v4h4v-4z" />,
   hint: <path d="M5 2h2v20H5zm3 1h11l-3 4 3 4H8z" />,
+  terrain: <path d="M2 19l5.5-8 3.5 4.5 4-6.5 7 10zm0 2h20v1.5H2z" />,
 };
 
 export function Toolbar() {
@@ -233,6 +236,7 @@ export function ToolOptions() {
       )}
       {s.tool === "entity" && fgd?.get(s.entityClass) && <span className="muted editor-option-note">{fgd.get(s.entityClass)!.description}</span>}
       {s.tool === "hint" && <span className="muted editor-option-note">{tr("editor:panels.mapHintsForTheBots")}</span>}
+      {s.tool === "terrain" && <TerrainOptions />}
       {s.tool === "measure" && (
         <span className="mono">
           {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : tr("editor:panels.dragFromOnePoint")}
@@ -281,6 +285,8 @@ const fmt = (v: Vec3) => v.map((x) => Math.round(x)).join(" ");
 export function Inspector() {
   const sel = useEditor((s) => s.sel);
   const ent = useSelectedEntity();
+  const tool = useEditor((s) => s.tool);
+  if (tool === "terrain") return <TerrainPanel />;
   const body = sel.face && !sel.brushes.length && !sel.entities.length ? <FaceSheet /> : ent ? <EntityForm e={ent} /> : sel.brushes.length || sel.entities.length ? <SelectionPanel /> : <MapPanel />;
   return body;
 }
@@ -309,6 +315,7 @@ function SelectionPanel() {
   };
   return (
     <section className="tools-panel">
+      <TerrainPickedNote />
       <h3 onContextMenu={(ev) => (sel.entities.length ? openInspectMenu(ev, propItems()) : undefined)}>
         {n && sel.entities.length
           ? tr("editor:mapEditor.brushesAndEntities", { brushes: tr("editor:count.brushes", { count: n }), entities: tr("editor:count.entities", { count: sel.entities.length }) })
