@@ -22,6 +22,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   ls-intent-vk/ls-tts-vk (stops if ls-voice-vk is missing; install-c13 checks it too); gm_botchat, gm_botvoice and gm_extras rebuilt
   together with every plugin (amxx123); release.yml has aispeed's ls-voice-vk step (merged as is). AI Conversation's Vulkan llama.cpp
   (win-vulkan-x64 b12858) comes from the catalog at run time, nothing to package.
+  8. **winfix-120 c633342f3** (coordinator, 05:50; ledger 8e3903361) -> **70b7ae409**: clean (NumInput everywhere, NoGameHelp, no-game
+  compile/bottest, voice pack Unpacking, autosave meta, the editor at short windows on top of 4e5f4d8eb/b4593b2f4, hooks.nsh publisher +
+  PREUNINSTALL rd, tauri.conf copyright/icons/BMPs). Text checks clean; tsc 0; **cargo 2143 passed, only the 5 known**, mcp_route_coverage +
+  the MCP question tests + career files pass (gates13c.cmd).
+- **INCIDENT 06:15 (mine): the shared node_modules emptied.** rel13's NSIS build tree had a node_modules junction to
+  C:\Users\jameson\Loner-Strike\app\ui\node_modules (as the inst-* trees do); `tauri build` runs beforeBuildCommand `npm ci && npm run
+  build`, and npm ci deleted through the junction until a locked esbuild.exe stopped it (115 -> 26 entries: vite, typescript, @playwright
+  gone). Put back at 06:17 (F:\ls-dev\c13\nmfix.ps1): a clean `npm ci` of cut13's package-lock.json in S:\ls-agents\integration\nmfix,
+  robocopied over the shared folder without purge -> 114 entries, identical to the clean install's listing (fc); vite, tsc, Playwright
+  back. The coordinator was told at once. **Rule: never a node_modules junction in a tree that runs `tauri build` or `npm ci`** (rel13 now
+  has its own; its junction was removed with a plain rmdir). The C: repo's own lock (12-06) differs from cut13's: what's there now is
+  cut13's set.
 - **After the merges (this cut's own):** cc15beeca Try it with bots' compile request gets parity's `profile: None` (the only compile
   error); e59e56b1a CHANGELOG (below); **4e5f4d8eb + b4593b2f4 the editor's tool rail fits short windows** (15 tools = 745 px: at
   1280x800 / the Deck and 1024x680 the page grew past the window, the status bar and Ramp/Decal fell off - found by editor-ux small
