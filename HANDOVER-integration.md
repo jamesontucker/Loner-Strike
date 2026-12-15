@@ -1669,8 +1669,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Gates (PC slot, -j 2):** new tests pass (downloads 17, orders 8, smartchat 43, voice/botvoice 50, talk 6, upgrade_tests 1); full suite
   **2039 passed + the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes) + one MCP
   test that read a stray macOS ._ file I had copied to the PC tree (removed; rerun: mcp 78 passed); **mcp_route_coverage passes**;
-  no new warnings; i18n-rust --check clean. Not run: tsc (UI edits are small: a Status state, a ScInfo field, a button), Linux
-  bench for R-050/R-052 scripts (bash -n and a bash run of the prune snippet only). Needs a person: a 1.1.0 -> 2.0 upgrade with
+  no new warnings; i18n-rust --check clean. **tsc 0** (PC slot, npm ci + tsc -b in my tree). **Bench (testbench_ubuntu, 22:43-22:47,
+  throwaway HOME ~/fx4bench + units lonerstrike-fx4*, nice 15, all removed after):** the app's own scripts (printed by a PC-only
+  test, never committed; no game limits), a stand-in ls-tts (python: --version, --measure, listens) and a `sleep` server unit;
+  the only edits to the scripts were the model shas (stand-in files, no 2.3 GB download) and, for the failing run, the memory
+  threshold. **R-050:** first setup passed (real unit enabled + active, botvoice.cfg `gm_botvoice_live "127.0.0.1:28390"`, wait
+  2.5); the re-test failing at the memory check after the stop printed @@STOPPING, @@RESTORED, @@FAIL: service started again
+  (new PID, active, enabled), cfg address and wait back; a re-test failing before the stop (pack missing) left the same PID
+  running and the cfg untouched. **R-052:** real root-only (0600) unit files naming some models; the real voice-off and chatty-off
+  scripts for a second server: removed ggml-base.en.bin and chatty light (only the removed server named them), the unnamed big
+  order model, and 1.1's gemma3 intent model (even with a 1.1-style unit naming it); kept the models still named, unnamed ones from
+  the last hour, .part, other files and llama-b1/. Logs: Mac scratchpad fix4/bench. Needs a person: a 1.1.0 -> 2.0 upgrade with
   English voice on a German UI, and AI Conversation on with 1.1's model (Bots page note), on a real install.
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
