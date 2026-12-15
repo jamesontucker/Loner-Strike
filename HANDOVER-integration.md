@@ -173,6 +173,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   2.20 s; B = voiceack, mixed: 8 -> said 6, none 2 (the two the fight fix then covered), 1.71 s; Bo = orders only: 13 -> said 10, typed 2,
   none 1 (a refusal decided silent, "quiet no": refusals keep their odds, asked the coordinator), **1.39 s** (aispeed 1.68 s);
   **B2 = latest, mixed: 11 -> said 7, typed 4, none 0**, said median 2.31 s (one 9.5 s "after the fight" by design), answer out loud 1.65 s.
+  **Merged (5e7936939, analyzer follow-up d94707bd2; voiceack tip 0a1c5ca6e).** Merged head: plugins 36/37, install-built 152 105/47/0,
+  tsc 0, **cargo 2143 passed, only the 5 known**, MCP coverage + question tests + career files pass. New sidecars (F:\ls-dev\c13\va,
+  tts13.ps1 / va.ps1, release.yml's flags, no VC runtime): ls-tts AC8F599FB436, ls-tts-vk D3081DDF6CFC. **Voice gate on the merged
+  plugins (run M, mixed): 13 orders owed an ack -> 11 said, 2 typed, 0 none**; said median 2.01 s (p95 3.85; mixed traffic on a shared
+  card), understood 367 ms, questions answered out loud 1.89 s. (Bo, orders only: 1.39 s.) analyze.py also takes any bot's line to the
+  person as the ack (an order to everyone is answered by whichever taker speaks first; the trace names the first taker).
+- **Package rebuilt** from **e4979c40a** (inst13.cmd now copies ls-tts/ls-tts-vk from F:\ls-dev\c13\va too): **exe 8232D1AB9840**;
+  install-c13.ps1 -Check "ready: tester running=True outdated=[]" (headers updated). Earlier packages this cut: F1F725689A34 (20fe8d605),
+  280BF7E51E69 (05a48848e). NOT installed.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
