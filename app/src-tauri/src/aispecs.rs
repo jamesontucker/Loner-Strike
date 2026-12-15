@@ -72,7 +72,7 @@ pub const SPECS: [Spec; 8] = [
         min: Need { threads: 2, ram_gb: 4, vram_gb: 0, gpu: "optional", estimated: true },
         rec: Need { threads: 4, ram_gb: 8, vram_gb: 1, gpu: "optional", estimated: false },
         weaker: "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work).",
-        measured: &["RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory", "Ryzen 9 3950X, 2 threads: 0.3-0.5 s", "In a match: 333 ms median from your line to the bots acting"],
+        measured: &["RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory", "Ryzen 9 3950X, 2 threads: 0.3-0.5 s", "In a match: 333 ms median from your line to the bots acting; with everything on, 0.06 s an answer and 0.4 s from letting go of the voice key to the order understood"],
     },
     Spec {
         key: "orders_big",
@@ -132,7 +132,7 @@ pub const SPECS: [Spec; 8] = [
         min: Need { threads: 4, ram_gb: 4, vram_gb: 0, gpu: "no", estimated: true },
         rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "optional", estimated: false },
         weaker: "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up.",
-        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line", "RTX 2080 Ti (Vulkan): about 0.05 s a short line"],
+        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line", "RTX 2080 Ti (Vulkan): about 0.04 s a short line"],
     },
     Spec {
         key: "speech_small",
