@@ -132,6 +132,20 @@ pub fn prefs() -> Prefs {
     crate::app_api::load_settings().voice
 }
 
+/// An upgrade from 1.x (its settings had no voice choice yet; app_api.rs): 1.x's voice commands were
+/// English only, so someone who used them (its English model is here, or a server had voice on) keeps
+/// English instead of following the app's language, which would download another model and have
+/// Whisper hear English callouts as another language. A new install stays on Automatic.
+pub(crate) fn from_1_x(p: &mut Prefs) {
+    if p.lang.is_empty() && used_in_1_x(dir().join(SPEECH[0].file).is_file(), &servers::load()) {
+        p.lang = "en".into();
+    }
+}
+
+fn used_in_1_x(english_model_here: bool, servers: &[Entry]) -> bool {
+    english_model_here || servers.iter().any(|e| e.voice.enabled)
+}
+
 /// Small or base for this computer and language. Whisper gets a quarter of the threads
 /// (threads()); Small hears a 1-3 s line in ~0.7 s with 8, ~0.9 s with 6, ~1.2 s with 4 and
 /// ~2.1 s with 2 (Base: 0.25 / 0.4 / 0.7 s). So Small on 24+ threads, or from 16 for a language
@@ -1065,20 +1079,48 @@ fn in_use() -> bool {
 /// A change to the language or model: saved, and what it needs downloaded when voice is in
 /// use or was installed (otherwise it waits for voice to be turned on), the servers hearing
 /// now switched over (Play voice follows by itself: its command line changes).
+///
+/// Only the app's language changing (the page tells it as it shows) never downloads anything: on
+/// Automatic the new language's model is used once it's here, and the page offers it meanwhile.
 fn set_prefs(f: impl FnOnce(&mut Prefs)) -> Result<Value, String> {
     let before = prefs();
     let was = installed();
     let after = crate::app_api::edit_settings(|s| f(&mut s.voice)).voice;
-    if after.key() != before.key() {
-        if !installed() && (was || in_use()) {
+    match after_change(&before, &after, was, installed(), in_use()) {
+        Change::Install => {
             if INSTALLING.lock().unwrap().is_none() {
                 start_install(None)?;
             }
-        } else if installed() {
-            restart_local(&[]);
         }
+        Change::Restart => restart_local(&[]),
+        Change::Nothing => {}
     }
     Ok(choice_json())
+}
+
+#[derive(Debug, PartialEq)]
+enum Change {
+    /// download what the new choice needs
+    Install,
+    /// the servers hearing now switch to it
+    Restart,
+    Nothing,
+}
+
+/// What a change of the voice choice does (`was`: installed before, `now`: installed after, `used`:
+/// Play voice or a server here uses voice).
+fn after_change(before: &Prefs, after: &Prefs, was: bool, now: bool, used: bool) -> Change {
+    if after.key() == before.key() {
+        return Change::Nothing;
+    }
+    let picked = after.lang != before.lang || after.size != before.size;
+    if now {
+        Change::Restart
+    } else if picked && (was || used) {
+        Change::Install
+    } else {
+        Change::Nothing
+    }
 }
 
 #[derive(Deserialize, Default)]
@@ -1283,6 +1325,44 @@ mod tests {
         let e = server("a", 27016);
         assert_eq!(e.voice, Settings::default());
         assert!(!e.voice.enabled);
+    }
+
+    /// R-020: an upgrade from 1.1 keeps English voice commands for someone who used them (1.1 was
+    /// English only); a new install, or someone who never used them, stays on Automatic
+    #[test]
+    fn voice_from_1_1_stays_english() {
+        let mut on = server("a", 27016);
+        on.voice.enabled = true;
+        let off = server("b", 27017);
+        assert!(used_in_1_x(true, &[]) && used_in_1_x(false, &[off.clone(), on]));
+        assert!(!used_in_1_x(false, &[off]) && !used_in_1_x(false, &[]));
+        // (what was picked in 2.0 is never changed)
+        let mut picked = Prefs { lang: "de".into(), ..Default::default() };
+        from_1_x(&mut picked);
+        assert_eq!(picked.lang, "de");
+        // (English, whatever the app shows)
+        let kept = Prefs { lang: "en".into(), app_lang: "de".into(), ..Default::default() };
+        assert_eq!(kept.lang(), "en");
+    }
+
+    /// R-020: the page telling the app's language never downloads a model by itself; voice switches
+    /// to the new language's model only when it's here already. A language or size picked does
+    /// download what it needs (when voice is installed or in use).
+    #[test]
+    fn the_app_language_alone_never_downloads() {
+        let auto_en = Prefs { app_lang: "en".into(), ..Default::default() };
+        let auto_de = Prefs { app_lang: "de".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &auto_de, true, false, true), Change::Nothing);
+        assert_eq!(after_change(&auto_en, &auto_de, true, true, true), Change::Restart);
+        let de = Prefs { lang: "de".into(), app_lang: "en".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &de, true, false, false), Change::Install);
+        assert_eq!(after_change(&auto_en, &de, false, false, false), Change::Nothing, "not installed nor used: waits for voice to be turned on");
+        let small = Prefs { size: "small".into(), app_lang: "en".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &small, false, false, true), Change::Install);
+        // (English kept from 1.1: the app's language changing changes nothing)
+        let en = Prefs { lang: "en".into(), app_lang: "en".into(), ..Default::default() };
+        let en_de = Prefs { lang: "en".into(), app_lang: "de".into(), ..Default::default() };
+        assert_eq!(after_change(&en, &en_de, true, false, true), Change::Nothing);
     }
 
     #[test]
