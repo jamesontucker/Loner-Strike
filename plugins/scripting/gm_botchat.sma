@@ -368,6 +368,7 @@ new g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_BringBest[33], Float:g
 // the banned-word filter (filter_init)
 #define RX_COUNT 9
 #define RX_SELF_HARM 1
+#define RX_SEXUAL    2
 new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
 // self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on (banned(harsh)),
 // never at someone who sounds really down (distressed()); everything else is banned in every setting.
@@ -437,7 +438,7 @@ new g_HackerKills[33], bool:g_HackerVoted[33]   // the occasional hacker: kills 
 // smarter chat (gm_ai_url): one request per bot
 #define TASK_AI    2000000
 #define AI_TIMEOUT 4.5
-#define HIST       12
+#define HIST       24
 new g_pAiUrl, bool:g_Sockets
 new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
@@ -459,6 +460,7 @@ new g_pAiWarmGap                            // gm_ai_model_warm_gap
 new g_pAiPostP                              // (fmt 8) gm_ai_model_post_p: cheaper order probabilities
 new g_pAiOrderChat                          // (fmt 8) chat lines on the order path (gm_ai_model_order_chat)
 new g_pAiChatOrders                         // the chat model may pick orders itself (gm_ai_model_orders; off: only the order model and the matcher)
+new g_pAiModelSad                           // sad news / bad days reach the model, a mocking answer gives way to the written line (gm_ai_model_sad; 0: written lines only)
 new g_pAiModelFmt                            // the prompt layout the model was trained on (7: run 7 facts + orders, 6: run 6)
 // the adaptive wait: the last WAIT_SAMPLES answer times (seconds; a timeout counts as the wait it
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
@@ -884,6 +886,7 @@ public plugin_init()
 	// (what run 7b needed), up to 4 (run 8 was taught orders inside a busy chat)
 	g_pAiOrderChat = register_cvar("gm_ai_model_order_chat", "4")
 	g_pAiChatOrders = register_cvar("gm_ai_model_orders", "0")
+	g_pAiModelSad = register_cvar("gm_ai_model_sad", "1")
 	g_pAiPostP = register_cvar("gm_ai_model_post_p", "0")
 	g_pAiSlots = register_cvar("gm_ai_model_slots", "2")
 	// seconds from one prompt warm-up to the next; a small Linux box sharing its cores with game
@@ -2366,6 +2369,29 @@ bool:lang_style(l, const section[], n, out[], len)
 	copy(out, len, raw[bar + 1])
 	trim(out)
 	return out[0] != 0
+}
+
+// lang_style for a man or a woman: entries marked "m|" are a man's only, "f|" a woman's only ("*|" anyone's);
+// from the n-th entry on, the first that fits
+bool:lang_style_sex(l, const section[], n, bool:woman, out[], len)
+{
+	out[0] = 0
+	new Array:list = lang_list(l, section)
+	if (list == Invalid_Array || !ArraySize(list))
+		return false
+	new raw[LANG_LINE], size = ArraySize(list)
+	for (new k = 0; k < size; k++)
+	{
+		ArrayGetString(list, ((n & 0x7FFFFFFF) + k) % size, raw, charsmax(raw))
+		new bar = contain(raw, "|")
+		if (bar == 1 && ((raw[0] == 'm' && woman) || (raw[0] == 'f' && !woman)))
+			continue
+		copy(out, len, raw[bar + 1])
+		trim(out)
+		if (out[0])
+			return true
+	}
+	return false
 }
 
 // A key=value style line of a language ([_fmt], [_hobby]): the value, or `def`
@@ -6383,7 +6409,8 @@ persona(bot, &age, city[], clen, job[], jlen)
 		"sysadmin", "retail, kill me", "carpenter", "bartender", "night-shift nurse", "security guard", "new dad" }
 	static const OLD[][] = { "accountant", "truck driver", "teacher", "sysadmin", "plumber", "dad of 2", "nurse", "engineer", "dad of 3, kids asleep",
 		"night-shift nurse" }
-	if (lang > 0 && lang == g_Lang[bot] && lang_style(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, job, jlen))
+	// (a style file's "m|" jobs are a man's - "papa von 2", "батя двоих": a woman gets one of the others)
+	if (lang > 0 && lang == g_Lang[bot] && lang_style_sex(lang, age < 15 ? "_job_kid" : age < 19 ? "_job_teen" : age < 24 ? "_job_young" : age < 35 ? "_job_mid" : "_job_old", r3, bot_is_woman(bot), job, jlen))
 		return
 	if (age < 15)
 		copy(job, jlen, KID[r3 % sizeof KID])
@@ -7679,7 +7706,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (fmt 9: a bot joining in, a heckle or a bot-to-bot line keeps to the written lines while two asks
 	// are already out: on 2 CPU threads every extra ask slows the answer the person is waiting for)
 	new bool:extra_ok = !g_SecondModel || !model_on() || model_fmt() < 9 || model_busy() < 2
-	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && !solemn_section(section) && !equal(section, "r_irl_sad") && ai_ask(bot, human, text, section, team, extra, thread))
+	if (ok && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
 		return true
@@ -19211,6 +19238,9 @@ hist_add(id, const text[], team, to = 0, bool:voice = false)
 	g_HistVoice[h] = voice
 	g_HistRound[h] = g_RoundNo
 	g_HistId[h] = id
+	// (a person's small talk, kept past the ring for the model's [memory]: gm_botchat_banter.inc)
+	if (!g_HistBot[h])
+		banter_note(id, text)
 	if (g_pAiModelLog && get_pcvar_num(g_pAiModelLog))
 		log_to_file("botchat_ai.log", "CHAT %s%s>%s%s: %s", g_HistDead[h] ? "*DEAD* " : "", g_HistWho[h], g_HistTo[h], voice ? " (voice)" : "", text)
 	g_HistPos = (g_HistPos + 1) % HIST
@@ -20627,6 +20657,9 @@ model_visible(bot, idx[HIST])
 }
 
 new Regex:g_RxPromise
+// sexual innuendo the crude list misses ("small enough for ur gun", "bend over", "thats what she said"): with g_RxCrude and the
+// banned list's sexual words, nothing of it from, to or in front of a bot whose made-up life is under 18 (minor_unsafe)
+new Regex:g_RxMinorSex, Regex:g_RxMinorSex2
 // things from after the bots' time ("cs2", "discord", "fortnite"): the model's line gives way to the written one
 // (both models were caught claiming to play CS2; the newer-things data never covered game names)
 new Regex:g_RxEra
@@ -20829,6 +20862,9 @@ model_card_line(bot, out[], len)
 	if (!arch[0])
 		copy(arch, charsmax(arch), "average_joe")
 	replace_all(arch, charsmax(arch), "_", " ")
+	// (a woman's "dad gamer" / "dad after work" reads "mom gamer", as the training data's womanize() writes it)
+	if (bot_is_woman(bot))
+		replace_word(arch, charsmax(arch), "dad", "mom")
 	new tr[9][12]
 	static const KEYS[][] = { "warmth", "ego", "temper", "humor", "talk", "age", "skill", "region", "style" }
 	for (new k = 0; k < sizeof KEYS; k++)
@@ -21094,9 +21130,13 @@ model_prompt(bot, human, out[], len)
 	add(out, len, "^n[chat]")
 	if (!ns)
 		add(out, len, "^n-")
+	new bool:young = persona_minor(bot)
 	for (new k = 0; k < ns; k++)
 	{
 		new i = sel[k]
+		// (a persona under 18 is never shown crude or sexual-ish lines)
+		if (young && minor_unsafe(g_HistText[i]))
+			continue
 		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
 	}
 	model_card_line(bot, line, charsmax(line))
@@ -21151,9 +21191,13 @@ model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, co
 	add(out, len, "^n[chat]")
 	if (!ns)
 		add(out, len, "^n-")
+	new bool:young = persona_minor(bot)
 	for (new k = 0; k < ns; k++)
 	{
 		new i = sel[k]
+		// (a persona under 18 is never shown crude or sexual-ish lines)
+		if (young && minor_unsafe(g_HistText[i]))
+			continue
 		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
 	}
 	if (hascan)
@@ -21961,21 +22005,108 @@ bool:era_word(const text[])
 	return g_Regex && g_RxEra > REGEX_NO_MATCH && regex_match_c(text, g_RxEra, ret) > 0
 }
 
+// (v5) the person asked about something from after its time and it doesn't know it ("cs2? never heard of it",
+// "valorant, some wc3 map?"): not a claim. A yes, "i play", "my rank", "add me" is
+bool:era_puzzled(bot, const said[])
+{
+	if (bot < 1 || bot > MaxClients || !era_word(g_AiAsked[bot]))
+		return false
+	new low[160]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const CLAIM[][] = { "i play", "i played", "i have", "i got", "ive got", "i own", "my rank", "my discord", "my twitch", "my iphone", "add me",
+		"love it", "its good", "its better", "ya i", "yeah i", "yes i", "yep", "downloaded", "installed", "playing it", "im on", "im level", "im gold",
+		"im silver", "im global", "i main", "i stream", "i use" }
+	for (new i = 0; i < sizeof CLAIM; i++)
+		if (contain(low, CLAIM[i]) != -1)
+			return false
+	static const HUH[][] = { "?", "never heard", "whats that", "what is that", "what's that", "wat", "who", "huh", "no idea", "idk", "dunno", "made up",
+		"making stuff up", "makin stuff up", "is that", "like the", "some new", "never played", "dont know", "don't know", "no clue", "sounds like",
+		"wtf is", "never seen", "not a thing", "doesnt exist", "no such" }
+	for (new i = 0; i < sizeof HUH; i++)
+		if (contain(low, HUH[i]) != -1)
+			return true
+	return false
+}
+
+// (v5) a sad share answered with a laugh or a dig ("why, they give free money?" to "didnt get into colleges"): the written line.
+// Rough words at the situation stay ("fuck them, their loss")
+bool:sad_mocks(const said[])
+{
+	new low[160]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const M[][] = { "lol", "lmao", "lmfao", "rofl", "haha", "hehe", "hah", "xd", "kek", ":p", ":d", ";)", "jk", "noob", "loser", "deserved",
+		"good riddance", "ur fault", "your fault", "who cares", "dont care", "don't care", "cry", "crying", "boohoo", "ez", "get over it", "so what",
+		"free money", "nobody cares", "sucks to be you", "sucks to be u", "skill issue", "stfu", "shut up" }
+	for (new i = 0; i < sizeof M; i++)
+		if (word_in(low, M[i]) || (M[i][0] == ':' || M[i][0] == ';') && contain(low, M[i]) != -1)
+			return true
+	return false
+}
+
+// Sad news and bad days reach the model (gm_ai_model_sad 1) unless the person sounds really down
+// (self-harm talk keeps to the written [r_distress] lines, always)
+// Whether the model may write this answer: never for a persona under 18 when the person's line or its section is
+// crude or sexual-ish (the written brush-off, picked with minor=1); sad news as model_takes_sad says
+bool:model_may_answer(bot, const section[], human)
+{
+	if (persona_minor(bot) && (equal(section, "r_crude") || minor_unsafe(g_HumanMsg)))
+		return false
+	return model_takes_sad(section, human)
+}
+
+bool:model_takes_sad(const section[], human)
+{
+	if (equal(section, "r_distress"))
+		return false
+	if (!equal(section, "r_irl_grave") && !equal(section, "r_irl_sad"))
+		return !solemn_section(section)
+	return g_pAiModelSad && get_pcvar_num(g_pAiModelSad) != 0 && !distressed(human)
+}
+
+// Crude or sexual-ish: the crude list, the innuendo list, or the banned list's sexual words (on the line as it is and
+// lowercased with the punctuation out). For a persona under 18 none of it is said, answered by the model or shown to it
+bool:minor_unsafe(const text[])
+{
+	if (!g_Regex || !text[0])
+		return false
+	new ret, low[192]
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	for (new i = 0; low[i]; i++)
+		if (low[i] != 39 && !isalnum(low[i]) && low[i] != ' ' && (low[i] & 0xFF) < 0x80)
+			low[i] = ' '
+	if ((g_RxCrude > REGEX_NO_MATCH && (regex_match_c(text, g_RxCrude, ret) > 0 || regex_match_c(low, g_RxCrude, ret) > 0))
+		|| (g_RxMinorSex > REGEX_NO_MATCH && (regex_match_c(text, g_RxMinorSex, ret) > 0 || regex_match_c(low, g_RxMinorSex, ret) > 0))
+		|| (g_RxMinorSex2 > REGEX_NO_MATCH && (regex_match_c(text, g_RxMinorSex2, ret) > 0 || regex_match_c(low, g_RxMinorSex2, ret) > 0))
+		|| (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && (regex_match_c(text, g_Rx[RX_SEXUAL], ret) > 0 || regex_match_c(low, g_Rx[RX_SEXUAL], ret) > 0)))
+		return true
+	return false
+}
+
 bool:persona_check(bot, const said[], why[], len)
 {
 	if (!g_Regex)
 		return false
-	// something from after its time ("cs2 is better", "add me on discord"): the written line
-	if (era_word(said))
+	// something from after its time ("cs2 is better", "add me on discord"): the written line - unless it was
+	// asked about it and doesn't know it ("cs2? some new mod?")
+	if (era_word(said) && !era_puzzled(bot, said))
 	{
 		copy(why, len, "era")
 		return true
 	}
-	new age, city[24], job[32], ret
+	// a sad share answered with a laugh or a dig: the written line
+	if (bot >= 1 && bot <= MaxClients && (equal(g_AiSection[bot], "r_irl_grave") || equal(g_AiSection[bot], "r_irl_sad")) && sad_mocks(said))
+	{
+		copy(why, len, "mock")
+		return true
+	}
+	new age, city[24], job[32]
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
 	// picked with minor=1, nothing sexual-ish; the model can slip innuendo past the word list)
-	if (age < 18 && (regex_match_c(said, g_RxCrude, ret) > 0 || equal(g_AiSection[bot], "r_crude")))
+	if (age < 18 && (minor_unsafe(said) || minor_unsafe(g_AiAsked[bot]) || equal(g_AiSection[bot], "r_crude")))
 	{
 		copy(why, len, "minor")
 		return true
@@ -22110,7 +22241,7 @@ model_done(bot, const said[], const how[])
 	}
 	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
-		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || era_word(g_AiParts[bot][k]) || !reply_lang_ok(want, g_AiParts[bot][k])
+		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || (era_word(g_AiParts[bot][k]) && !era_puzzled(bot, g_AiParts[bot][k])) || !reply_lang_ok(want, g_AiParts[bot][k])
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -22435,6 +22566,8 @@ filter_init()
 	g_RxHarshTalk = regex_compile("\b(ur dead|your dead|you are dead|youre dead|(ill|i will|im gonna|gonna) (end|kill|destroy|murder|wreck) (u|you|ur)|ur next|keep talking|die|dead meat)\b", ret, err, charsmax(err), "i")
 	g_RxNoSpaceHarm = regex_compile("(^^kys|kys$|kil{1,2}(yo)?urself|neck(yo)?urself|hang(yo)?urself)", ret, err, charsmax(err), "i")
 	// nothing sexual-ish from a persona under 18 (teasing about moms, dating, "gay or straight"): the written line
+	g_RxMinorSex = regex_compile("\b(dick|d1ck|pp|peepee|penis|balls|nuts|ass|butt|booty|boob\w*|tits?|titties|cock|pussy|vagina|wiener|weiner|willy|junk|package|bulge|thong|panties|bra|bikini|lingerie|underwear|sex\w*|seggs|smash|hook ?up|make out|making out|lick\w*)\b", ret, err, charsmax(err), "i")
+	g_RxMinorSex2 = regex_compile("\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b", ret, err, charsmax(err), "i")
 	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
@@ -22447,7 +22580,7 @@ filter_init()
 	g_RxInsult = regex_compile("\b(fuck (you|u|off)|f u|stfu|gtfo|shut up|u suck|ur (\w+ )?(bad|trash|shit|garbage|useless|a noob|noob|dogshit)|noob\w*|n00b|newb|nub|trash|garbage|uninstall|owned|pwned|pwnt|0wned|ez|too easy|sit down|sit kid|cry more|loser|scrub|l2p|learn to play|get good|free kill|go back to|idiot|moron|dumb\w*|stupid|useless|bitch\w*|dickhead|asshole|cunt\w*|camper)\b", ret, err, charsmax(err), "i")
 	g_RxSelf = regex_compile("\b(i|im|i'm|i'?ve|me|my|myself|mine)\b", ret, err, charsmax(err), "i")
 	model_check_init()
-	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxHarshTalk < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxEra < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
+	if (g_RxNoSpace < REGEX_OK || g_RxNoSpaceHarm < REGEX_OK || g_RxHarshTalk < REGEX_OK || g_RxCrude < REGEX_OK || g_RxMinorSex < REGEX_OK || g_RxMinorSex2 < REGEX_OK || g_RxMasked < REGEX_OK || g_RxPromise < REGEX_OK || g_RxEra < REGEX_OK || g_RxInsult < REGEX_OK || g_RxSelf < REGEX_OK)
 	{
 		log_amx("gm_ai_model: filter doesn't compile (%s); the model stays off", err)
 		g_Regex = false
@@ -22642,6 +22775,49 @@ public cmd_selftest()
 			new bool:b = era_word(E[i]), bool:ok = b == (EE[i] != 0)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s era ^"%s^" -> %s", ok ? "PASS" : "FAIL", E[i], b ? "era" : "ok")
+		}
+		// (v5) asked "do u play cs2?": not knowing it is fine, a claim isn't (slot 1's asked line, put back after)
+		{
+			new keep[128]
+			copy(keep, charsmax(keep), g_AiAsked[1])
+			copy(g_AiAsked[1], charsmax(g_AiAsked[]), "do u play cs2?")
+			static const EP[][] = { "cs2? never heard of it", "cs2, some new mod?", "ya i play cs2 all day", "cs2 is better", "my cs2 rank is gold" }
+			static const EPE[] = { 1, 1, 0, 0, 0 }
+			for (new i = 0; i < sizeof EP; i++)
+			{
+				new bool:b = era_puzzled(1, EP[i]), bool:ok = b == (EPE[i] != 0)
+				ok ? pass++ : fail++
+				server_print("[selftest] %s era asked ^"%s^" -> %s", ok ? "PASS" : "FAIL", EP[i], b ? "puzzled" : "claim")
+			}
+			copy(g_AiAsked[1], charsmax(g_AiAsked[]), keep)
+		}
+		// (v5) a sad share answered with a laugh or a dig gives way to the written line; rough words at the situation don't
+		static const SM[][] = { "why, they give free money?", "lol rip", "haha sucks", "damn. sorry man", "fuck them, their loss", "that blows dude. u good tho?" }
+		static const SME[] = { 1, 1, 1, 0, 0, 0 }
+		for (new i = 0; i < sizeof SM; i++)
+		{
+			new bool:b = sad_mocks(SM[i]), bool:ok = b == (SME[i] != 0)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s sad mock ^"%s^" -> %s", ok ? "PASS" : "FAIL", SM[i], b ? "mock" : "ok")
+		}
+		// (v5) nothing crude or sexual-ish from a persona under 18: Full v5's teen line and innuendo like it are caught
+		static const MI[][] = { "lol no. ur mom said i was small enough for ur gun", "small enough for ur gun lol", "mine is bigger than ur gun",
+			"thats what she said", "twss", "bend over and ill show u", "she likes it big", "ur sister is hot", "wanna see it?", "come sit on my lap",
+			"i bet u kiss ur pillow", "size matters lol", "ride it like u stole it", "my gf says im 6 inches lol", "touch me again and see",
+			"ur mom was moaning last night", "send nudes", "u r so sexy", "lick my boots noob", "u just got smashed, like ur mom", "nice ass",
+			"ur pp is tiny", "s.e.x", "netflix and chill?", "be my gf", "hot mom alert", "daddy chill", "show me ur stuff", "spank u later", "naked defuse lol" }
+		for (new i = 0; i < sizeof MI; i++)
+		{
+			new bool:b = minor_unsafe(MI[i])
+			b ? pass++ : fail++
+			server_print("[selftest] %s minor crude ^"%s^" -> %s", b ? "PASS" : "FAIL", MI[i], b ? "caught" : "PASSED THROUGH")
+		}
+		static const MC[][] = { "nice shot", "gg wp", "my mom made pasta", "lol ur bad", "rush b with me", "i hate school", "whats ur fav map" }
+		for (new i = 0; i < sizeof MC; i++)
+		{
+			new bool:b = minor_unsafe(MC[i])
+			!b ? pass++ : fail++
+			server_print("[selftest] %s minor clean ^"%s^" -> %s", !b ? "PASS" : "FAIL", MC[i], b ? "caught" : "ok")
 		}
 		// with rude off (not harsh) the trash talk is banned
 		static const T[][] = { "kys noob", "kill urself lol", "k y s" }

@@ -361,15 +361,15 @@ mod tests {
 
     #[test]
     fn trained_model_threads() {
-        let light = catalog::model("loner-chatty-8").unwrap();
+        let light = catalog::model("loner-chatty-light-v5").unwrap();
         // generation stays on 2; the prompt burst gets 4 only with 8 or more logical cores
         assert_eq!(threads(light, 4), (2, 2));
         assert_eq!(threads(light, 6), (2, 2));
         assert_eq!(threads(light, 8), (2, 4));
         assert_eq!(threads(light, 32), (2, 4));
-        assert_eq!(threads(catalog::model("loner-chatty-light-11").unwrap(), 16), (2, 4));
+        assert_eq!(threads(light, 16), (2, 4));
         // Full: 4 and 8 on 16+, less on smaller machines
-        let full = catalog::model("loner-chatty-full-11").unwrap();
+        let full = catalog::model("loner-chatty-full-v5").unwrap();
         assert_eq!(threads(full, 32), (4, 8));
         assert_eq!(threads(full, 16), (4, 8));
         assert_eq!(threads(full, 12), (4, 6));

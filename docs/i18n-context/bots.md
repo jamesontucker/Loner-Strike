@@ -21,7 +21,7 @@ teaching bots a new map, and AI Conversation (a local AI model that lets bots ch
 - `learn`: button "Learn this map". `learning`, `learningSent`, `learningStep`: banners; `{{map}}` map name, `{{step}}` a step name from the game (may be English) or `working`, `{{pct}}` percent.
 - `learningBatch_*`: `{{count}}` = maps still to learn.
 - `personality.plain`…`exaggerated`: level names for the slider value; `personality.info` tooltip.
-- `smartChat.title`: feature name "AI Conversation" (formerly "Smarter chat"; see the glossary). `smartChat.note`: one-line pitch after the tag, "AI-powered conversation: …". `smartChat.experimental`: small tag.
+- `smartChat.title`: feature name "AI Conversation" (formerly "Smarter chat"; see the glossary). `smartChat.note`: one-line pitch under the title, "AI-powered conversation: …". (There is no Experimental tag any more.)
 - `smartChat.notWorking`: `{{reason}}` is a system message (may be English).
 - `smartChat.removeAsk`: `{{name}}` model name, `{{size}}` like "1.2 GB".
 - `smartChat.inUse`: tag on the active model. `modelPage`: link to the model's web page.

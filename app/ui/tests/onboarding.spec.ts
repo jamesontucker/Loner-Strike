@@ -26,10 +26,10 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
     auto_on: true,
     space: { models: { free: o.free ?? (pc ? 412 * GB : 2.4 * GB), place: "C:" }, game: { free: pc ? 412 * GB : 2.4 * GB, place: "C:" } },
     ai: {
-      enabled: false, supported: true, model: "loner-chatty-light-11", download: null,
+      enabled: false, supported: true, model: "loner-chatty-light-v5", download: null,
       choice: { current: pc ? "full" : "light", tiers: [
-        { tier: "light", model: "loner-chatty-light-11", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
-        { tier: "full", model: "loner-chatty-full-12b", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
+        { tier: "light", model: "loner-chatty-light-v5", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
+        { tier: "full", model: "loner-chatty-full-v5", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
       ] },
     },
     orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },
@@ -46,11 +46,11 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
 
 const DOWNLOADING = {
   items: [
-    { id: "loner-chatty-full-12b.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
+    { id: "loner-chatty-full-v5.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
     { id: "ggml-small-q5_1.bin", label: "the speech model", got: 0, total: 190e6, percent: 0, wait: { kind: "paused" } },
     { id: "qwen-talker-1.7b-customvoice-Q8_0.gguf", label: "the bot voice model", got: 0, total: 2.04e9, percent: 0, wait: { kind: "space", need: 3.1e9, free: 1.1e9, place: "C:" } },
   ],
-  percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-12b", "speech", "live"],
+  percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-v5", "speech", "live"],
 };
 
 /** What the rest of the Settings page needs answered */
@@ -187,7 +187,7 @@ test("the download icon: progress, the panel, Pause, and why one waits", async (
   expect(await fits(page)).toBe(true);
   await shot(page, "onboarding-downloads");
   await panel.locator(".dl-item").nth(0).getByRole("button", { name: "Pause" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-12b.gguf" });
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-v5.gguf" });
   await panel.getByRole("button", { name: "Downloads & features" }).click();
   await expect(page.locator("#settings-downloads")).toBeVisible();
 });
@@ -218,7 +218,7 @@ test("Settings › Downloads & features: each model, its size and how it runs he
   const dialog = page.getByRole("alertdialog");
   await expect(dialog).toContainText(/Remove Loner-\S*Strike Conversation Full \(1\.3\sGB\) from this computer\?/);
   await dialog.getByRole("button", { name: "Remove" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-12b" });
+  await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-v5" });
   await sec.locator(".dl-row", { hasText: "Live lines voice model" }).getByRole("button", { name: /Download/ }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/features/get")?.[1]).toEqual({ live: true });
 });
