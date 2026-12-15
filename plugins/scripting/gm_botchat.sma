@@ -4686,7 +4686,9 @@ public task_say(task)
 				set_task(dm ? random_float(1.0, 2.0) : random_float(2.0, 4.0), "task_say", task)
 				return
 			}
-			else
+			// (an answer to an order still goes out after the wait, short as it is: whoever gave the order
+			// hears it was heard - user 2026-12-15 "always answer"; other chat in a long fight is let go)
+			else if (!ack_section(g_PendSec[slot]))
 			{
 				g_PendBot[slot] = 0
 				return
@@ -7746,15 +7748,21 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 		return false
 	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
 	// they're asked for something; chat gets the usual moment to read it first)
-	// (the buy and drop orders' and the utility asks' answers too: "buying", "here", "cant afford", "which way")
-	new bool:ack = equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
-		|| equal(section, "r_buy", 5) || equal(section, "drop_", 5) || equal(section, "r_util_", 7)
+	new bool:ack = ack_section(section)
 	// (one the bot will say on the mic goes after a short pause, as people answer out loud: gm_botvoice
 	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
 	// what was planned; one it will type keeps its typing time)
 	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section) : 0
 	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice)
 	return true
+}
+
+// An answer to an order: "ok", "omw", "1 sec", "cant", and the buy and drop orders' and the utility asks'
+// answers ("buying", "here", "im broke", "which way")
+bool:ack_section(const section[])
+{
+	return equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
+		|| equal(section, "r_buy", 5) || equal(section, "drop_", 5) || equal(section, "r_util_", 7)
 }
 
 // A moment before a bot answers out loud: 0.2 to 0.6 s, each bot its own (some answer quicker)

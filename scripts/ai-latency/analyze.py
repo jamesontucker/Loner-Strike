@@ -87,6 +87,11 @@ def main():
         ask = next((r for r in ev if r[1] == 'con' and r[2].startswith('[at] ask') and win(r, x.get('heard', end))), None)
         if ask:
             x['ask'] = ask[0]
+        # (the stand-in's own state when it spoke - aitime.amxx's "[at] teams ... alive=N" line: a dead person's
+        # "follow me" has nobody to carry it out, so no ack is owed)
+        tl = [r for r in ev if r[1] == 'con' and r[2].startswith('[at] teams') and r[0] <= (x.get('ask') or end) + 2000 and r[0] >= t_play - 15000]
+        if tl:
+            x['asker_dead'] = tl[-1][2].rstrip().endswith('alive=0')
         a0 = x.get('ask')
         if a0:
             oi = next((c for c in conns if c['who'] == 'pintent' and a0 - 50 <= c.get('open', 0) < min(a0 + 3000, t_next)), None)
@@ -106,7 +111,10 @@ def main():
                         and '"' in r[2] and norm(r[2].split('"', 2)[1]) == want_t and 'decision=order model' not in r[2]]
                 if mine:
                     took = line = None
-                    und = mine[-1]
+                    # (the one that decided something: a line heard twice - the voice and its chat echo - is
+                    # traced again with nothing left to do)
+                    acted = [r for r in mine if 'decision=none' not in r[2]]
+                    und = (acted or mine)[-1]
                 else:
                     und = took or line
             else:
@@ -195,6 +203,10 @@ def report(out, ev):
     hop('TOTAL talk end -> a bot moves', 'talk_end', 'act', orders)
     hop('(understood -> first jump/crouch, any bot)', 'understood', 'jumpduck', orders)
     hop('talk end -> first bot voice', 'talk_end', 'first_voice', orders)
+    alive = [r for r in orders if 'heard' in r and not r.get('asker_dead')]
+    print('acks (orders heard while the stand-in was alive: %d; %d more while it was dead): said %d, typed %d, none %d' % (len(alive),
+          sum(1 for r in orders if 'heard' in r and r.get('asker_dead')), sum('ack_voice' in r for r in alive),
+          sum('ack_typed' in r and 'ack_voice' not in r for r in alive), sum('ack_voice' not in r and 'ack_typed' not in r for r in alive)))
     hop('TOTAL talk end -> ack heard (said)', 'talk_end', 'ack_voice', orders)
     hop('talk end -> ack typed (typed ones)', 'talk_end', 'ack_typed', orders)
     hop('talk end -> first bot chat', 'talk_end', 'first_chat', orders)
