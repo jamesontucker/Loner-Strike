@@ -2863,7 +2863,10 @@ mod tests {
     /// The machine's lsrcon (in service_sh): one packet a command once it has the game's challenge,
     /// kept between runs; a challenge the game turns away is asked for again once and the command
     /// sent again; no answer to a kept one is never a second send. Runs the script with Python
-    /// against a stand-in game on a local port (skipped where there's no Python 3).
+    /// against a stand-in game on a local port (skipped where there's no Python 3). The password
+    /// file's fence (only a plain file in the server's own folder, checked through /proc: a Linux
+    /// machine's) is linuxsafe's and is proven on a real machine; here it's swapped for a plain
+    /// open so the protocol runs anywhere. Commands go in on the input ("-"), as the app sends them.
     #[test]
     fn lsrcon_keeps_the_challenge() {
         let py = ["python3", "python"].into_iter().find(|p| {
@@ -2876,6 +2879,13 @@ mod tests {
         let sh = service_sh_for("x", "cstrike", &["-game".to_string()], "", false);
         let from = sh.find("<<'LSRCON'\n").unwrap() + "<<'LSRCON'\n".len();
         let script = &sh[from..from + sh[from..].find("\nLSRCON\n").unwrap()];
+        let (fence, after) = (script.find("# (the password file only as a plain file").unwrap(), script.find("# the command: \"-\" reads it").unwrap());
+        assert!(fence < after && script[fence..after].contains("O_NOFOLLOW") && script.contains("import os, pwd, socket, sys\n"));
+        let script = format!(
+            "{}port, pw = int(sys.argv[1]), open(sys.argv[2], encoding=\"latin-1\").readline(200).strip()\n{}",
+            &script[..fence].replace("import os, pwd, socket, sys\n", "import os, socket, sys\n"),
+            &script[after..]
+        );
         let dir = std::env::temp_dir().join(format!("ls-lsrcon-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
@@ -2925,16 +2935,21 @@ mod tests {
             }
         });
         let run_cmd = |cmd: &str| {
-            let o = std::process::Command::new(py)
+            use std::io::Write;
+            let mut c = std::process::Command::new(py)
                 .arg("-IS")
                 .arg(dir.join("lsrcon"))
                 .arg(port.to_string())
                 .arg(dir.join("pw"))
-                .arg(cmd)
+                .arg("-")
                 .env("HOME", &dir)
                 .env("USERPROFILE", &dir)
-                .output()
+                .stdin(std::process::Stdio::piped())
+                .stdout(std::process::Stdio::piped())
+                .spawn()
                 .unwrap();
+            c.stdin.take().unwrap().write_all(format!("{cmd}\n").as_bytes()).unwrap();
+            let o = c.wait_with_output().unwrap();
             (o.status.code(), String::from_utf8_lossy(&o.stdout).to_string())
         };
         let run = || run_cmd("status");
