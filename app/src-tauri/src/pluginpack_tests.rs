@@ -518,6 +518,23 @@ fn only_the_pack_on_screen() {
     let _ = std::fs::remove_dir_all(&other_root);
 }
 
+/// R-055: a pack picked while another installs doesn't clear away the folder that install is
+/// reading; once the install is done, leavings are cleared as before.
+#[test]
+fn a_pack_picked_during_an_install_leaves_its_folder() {
+    let (root, g) = game("pack-installing");
+    let first = stage(&g, &pack(&root, "p1", FILES)).unwrap();
+    let installing = Installing::new(&first.dir);
+    let second = stage(&g, &pack(&root, "p2", FILES)).unwrap();
+    assert!(first.dir.is_dir(), "the folder being installed from stays");
+    assert!(second.dir.is_dir());
+    drop(installing);
+    let _third = stage(&g, &pack(&root, "p3", FILES)).unwrap();
+    assert!(!first.dir.exists() && !second.dir.exists(), "leavings nobody holds are cleared");
+    assert!(INSTALLING.lock().unwrap().iter().all(|d| *d != first.dir));
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[test]
 fn names_are_shown_plain() {
     assert_eq!(shown("a\u{202e}b\nc\u{0}"), "abc");
