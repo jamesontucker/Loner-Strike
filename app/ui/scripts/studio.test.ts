@@ -769,5 +769,6 @@ test("patchOutside keeps an outside list change in the open graph without making
   st = useStudio.getState();
   assert.equal(st.graph?.mode.name, "My mode");
   assert.deepEqual(listOf(st.graph), []);
+  assert.equal(st.graph, st.saved, "undone back to what was saved: clean");
   useStudio.getState().close();
 });

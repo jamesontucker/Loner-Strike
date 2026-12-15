@@ -206,8 +206,11 @@ export const useStudio = create<Studio>((set, get) => ({
   patchOutside: (mode, f) => {
     const { graph, saved, history } = get();
     if (!graph || graph.mode.id !== mode) return;
-    const next = f(graph);
-    set({ graph: next, saved: saved === graph ? next : saved && f(saved), history: { past: history.past.map(f), future: history.future.map(f) } });
+    // (each graph changed once: one that was the saved one stays the saved one, so undoing back
+    // to it is clean again)
+    const done = new Map<Graph, Graph>();
+    const p = (x: Graph) => done.get(x) ?? done.set(x, f(x)).get(x)!;
+    set({ graph: p(graph), saved: saved && p(saved), history: { past: history.past.map(p), future: history.future.map(p) } });
   },
   setProblems: (problems) => set({ problems }),
   // (nothing picked: Details goes back to the mode itself, not the last My mode item)
