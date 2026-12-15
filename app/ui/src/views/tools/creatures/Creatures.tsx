@@ -91,7 +91,13 @@ export default function Creatures() {
     if (status.data && !types) reset(status.data);
   }, [status.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const t = types?.[Math.min(sel, (types?.length ?? 1) - 1)] ?? null;
+  // (the selection inside the list, as Weapon Studio's (R-025): Undo changes or Recover can leave it
+  // past the end, and an edit then went nowhere)
+  const at = Math.max(0, Math.min(sel, (types?.length ?? 1) - 1));
+  useEffect(() => {
+    if (types && sel !== at) setSel(at);
+  }, [types, sel, at]);
+  const t = types?.[at] ?? null;
   const placed = status.data?.placed?.find((x) => x.id === placedId) ?? null;
   const inst = status.data?.installed?.find((x) => x.name === instName) ?? null;
   // a placed turret plays as its type (the user's edits included)
@@ -244,7 +250,7 @@ export default function Creatures() {
     }
     if (!(await ask(tx("removeModesMapsSpawn", { type: t.display || t.name, name: t.name }), { ok: tx("remove"), danger: true }))) return;
     setTypes(types.filter((x) => x.name !== t.name));
-    setSel(Math.max(0, sel - 1));
+    setSel(Math.max(0, at - 1));
   };
   const save = () =>
     run(tx("busy.saving"), async () => {
@@ -476,7 +482,7 @@ export default function Creatures() {
                 <p className="cs-summary">{typeSummary(t)}</p>
                 <UsedBy name={t.name} />
                 <TypeForm
-                  key={t.name + sel}
+                  key={t.name + at}
                   t={t}
                   isNew={!savedNames.includes(t.name)}
                   builtin={isBuiltin(t.name)}
@@ -484,7 +490,7 @@ export default function Creatures() {
                   problems={problems.filter((p) => p.at === t.name)}
                   checked={checked}
                   look={look.data}
-                  onChange={(c) => setTypes(types.map((x, j) => (j === sel ? c : x)))}
+                  onChange={(c) => setTypes(types.map((x, j) => (j === at ? c : x)))}
                 />
               </>
             ) : (
