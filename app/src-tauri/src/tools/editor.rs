@@ -55,6 +55,7 @@ pub mod filemgr; // Parity A: your own files: folders, move, rename, delete, Cop
 pub mod terrain; // the terrain tool: reading a terrain, its budget, and its edit routes for agents
 pub mod insights; // Timings: run times from the spawns, from the walkable floors (editor/walk.rs)
 pub mod bottest; // Try it with bots: compile, teach, quick bot rounds, the heat map
+pub mod ramps; // surf ramps: the Ramp tool's preview, the map's ramps, making and editing one
 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
@@ -411,7 +412,7 @@ fn doc_common(s: &Session, v: &mut Value) {
     if bounds.is_empty() {
         bounds = Bounds { min: v3(-512.0, -512.0, 0.0), max: v3(512.0, 512.0, 256.0) };
     }
-    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked, "terrain": g.terrain.is_some()})).collect();
+    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked, "terrain": g.terrain.is_some(), "ramp": g.ramp.is_some()})).collect();
     v["world"] = json!({"wads": d.world.wads, "keys": d.world.keys});
     v["editor"] = settings_json(d);
     v["groups"] = Value::Array(groups);
@@ -2700,6 +2701,7 @@ fn routes_with(ed: Ed) -> Router<Shared> {
         .merge(terrain::routes()) // Terrain
         .merge(insights::routes()) // Timings
         .merge(bottest::routes()) // Try it with bots
+        .merge(ramps::routes()) // surf ramps
         .layer(Extension(ed))
 }
 

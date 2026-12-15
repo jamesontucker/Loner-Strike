@@ -141,6 +141,10 @@ pub struct Group {
     /// Terrain: this group is a terrain (its grid and textures; `terrain.rs`)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub terrain: Option<super::terrain::TerrainMeta>,
+    /// A surf ramp: the settings its brushes were made from (editor/ramp.rs); editing the ramp
+    /// makes them again
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ramp: Option<Box<super::ramp::RampSpec>>,
 }
 
 /// What we know about a texture: its size (for fitting and alignment) and where it comes from.

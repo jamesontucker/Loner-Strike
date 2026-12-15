@@ -3333,4 +3333,48 @@ mod tests {
         let _ = std::fs::remove_dir_all(&layout.work);
         let _ = std::fs::remove_dir_all(&root);
     }
+
+    /// Opt-in (surf ramps, editor/ramp/surftest.rs): the surf test map, with exact joints and with
+    /// loose ones, through the editor's own compile; each BSP, its .map, its log and where its
+    /// ramps' joints are go to LS_SURF_OUT for the surf checks:
+    /// `LS_TEST_GAME=<Half-Life folder> LS_TEST_SDHLT_DIR=<.../sdhlt-v1.3.1> LS_SURF_OUT=<folder>
+    /// cargo test real_compile_of_the_surf_test_map -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn real_compile_of_the_surf_test_map() {
+        let (Ok(hl), Ok(install), Ok(out)) = (std::env::var("LS_TEST_GAME"), std::env::var("LS_TEST_SDHLT_DIR"), std::env::var("LS_SURF_OUT")) else {
+            println!("set LS_TEST_GAME, LS_TEST_SDHLT_DIR and LS_SURF_OUT to run this");
+            return;
+        };
+        let (hl, install, out) = (PathBuf::from(hl), PathBuf::from(install), PathBuf::from(out));
+        assert!(is_installed(&install));
+        std::fs::create_dir_all(&out).unwrap();
+        let s = hl.to_string_lossy().to_string();
+        let bottle = s.find("/Bottles/").map(|i| s[i + 9..].split('/').next().unwrap().to_string());
+        let client = crate::steam::Install { hl: hl.clone(), kind: if bottle.is_some() { "crossover".into() } else { "windows".into() }, bottle, games: vec!["cstrike".into()], dedicated: false };
+        for (loose, name) in [(false, "surf_lsramp"), (true, "surf_lsramp_bad")] {
+            let (doc, mut info) = crate::editor::ramp::surftest::surf_test_map(loose);
+            let mut layout = layout_for(&client, &install, true).unwrap();
+            layout.work = out.join(format!("work-{name}"));
+            layout.threads = Some(2);
+            std::fs::write(out.join(format!("{name}.map")), crate::editor::mapfile::write_map(&doc, &crate::editor::mapfile::WriteOptions::compile()).unwrap()).unwrap();
+            let rep = crate::editor::checks::ramps::report(&doc);
+            info["check"] = serde_json::to_value(&rep).unwrap();
+            let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None };
+            begin("compile", "test").unwrap();
+            let r = run_compile(p);
+            let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
+            finish(r.clone());
+            std::fs::write(out.join(format!("{name}.log")), &log).unwrap();
+            let v = r.unwrap_or_else(|e| panic!("{e}\n{problems:#?}")).unwrap();
+            let bsp = PathBuf::from(v["bsp"].as_str().unwrap());
+            assert!(crate::goldsrc::bsp::Bsp::open(&bsp, false).is_ok());
+            assert!(problems.iter().all(|p| p.level != "error"), "{problems:#?}");
+            std::fs::copy(&bsp, out.join(format!("{name}.bsp"))).unwrap();
+            info["problems"] = serde_json::to_value(&problems).unwrap_or(Value::Null);
+            std::fs::write(out.join(format!("{name}.json")), serde_json::to_string_pretty(&info).unwrap()).unwrap();
+            println!("{name}: {} ramp seams flagged, {} exact joints", info["check"]["seams"].as_array().map(|a| a.len()).unwrap_or(0), info["check"]["exactJoints"]);
+        }
+    }
 }

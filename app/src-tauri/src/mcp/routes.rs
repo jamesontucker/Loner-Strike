@@ -498,6 +498,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/editor/recover"),
     ("GET", "/api/tools/editor/recovery"),
     ("POST", "/api/tools/editor/redo"),
+    // surf ramps (the Ramp tool): the map's ramps, a preview, making or editing one
+    ("GET", "/api/tools/editor/ramps"),
+    ("GET", "/api/tools/editor/ramp/preview"),
+    ("POST", "/api/tools/editor/ramp"),
     ("POST", "/api/tools/editor/save"),
     ("POST", "/api/tools/editor/settings"),
     ("GET", "/api/tools/editor/sound"),
@@ -2232,6 +2236,8 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/editor/prefabs/import",
     "/api/tools/editor/prefabs/save",
     "/api/tools/editor/redo",
+    // (a surf ramp made or made again from its settings, or kept as plain brushes: undoable)
+    "/api/tools/editor/ramp",
     "/api/tools/editor/selection",
     "/api/tools/editor/settings",
     "/api/tools/editor/undo",
@@ -2422,6 +2428,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/servers/:id/chatty", "AI Conversation on one of your servers: on or off, Light or Full (changes ask)"),
     ("/api/servers/:id/botvoice", "bot voices on one of your Linux servers: the voice pack (the server downloads it) and live lines, made on the server by the voice model. Live lines are tested before they turn on (a line must take 3 s or less without slowing the game; most servers without a graphics card are too slow and they stay off, with the measured reason in live.test). Once on they never turn off by themselves: live.state \"paused\" (live.pausedMs: the frame time) while the server is busy, \"paused-update\" when an app update's re-test failed. Turning live lines on asks (a large download onto the server)"),
     ("/api/fastdl", "fast downloads from Loner-Strike's own mirror: a server's files players may need, prepared and checked (the mirror's owner only)"),
+    ("/api/tools/editor/ramp", "surf ramps in the map editor: GET /api/tools/editor/ramps (every ramp: group, settings, state same|moved|changed, brushes, cost, real angles, joints and any seams), GET /api/tools/editor/ramp/preview?spec=<settings JSON>&group= (what a ramp would be, nothing changes: faces, cost, the map's budget with it, tips); POST /api/tools/editor/ramp {op: add|edit|keep_brushes, spec, name, group, replace_hand_edits} (a change, one undo step). editor_ramp_* are the typed tools"),
     ("/api/tools/hints", "map hints for the bot brain (maps/<map>.lsh): read, save, import waypoint files (SyPB, YaPB, E-Bot, PODBot)"),
     ("/api/tools/tactics", "Tactics: plans people make for the bots on a map (maps/<map>.lsp). GET :map (plans, playbooks, saved throws, limits, templates), :map/marks (bomb sites and spawns), :map/results (how each plan did in games), :map/shared (plans that came with the map). POST :map/save {plans, books, delete_throws, rename_throws} and :map/shared/add (both ask)"),
     ("/api/coach", "Play > Match reviews, the coach for Play games: on/off (off by default; when on, a Classic Quick play game in the person's own game is recorded for its review), how many recordings are kept and the disk cap, the list of reviews, one review (round by round: who died where and how, trades, grenades, each side's buy, the coach's notes, the biggest swing rounds, tips for the person), the coach's answer to why a round was won or lost, deleting a review"),

@@ -1,0 +1,35 @@
+/* The Ramp tool's Inspector (RampTool.tsx) */
+.ramp-panel h4 { margin: 12px 0 4px; font-size: 13px; color: var(--bone-dim); }
+.ramp-fields { flex-wrap: wrap; gap: 8px; align-items: end; }
+.ramp-panel .ramp-fields .editor-field { flex: 1 1 140px; grid-template-columns: auto minmax(84px, 1fr); }
+.ramp-fields select, .ramp-fields input[type="number"] { width: 100%; }
+.ramp-points { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+.ramp-points th { text-align: left; font-weight: normal; color: var(--bone-dim); padding: 2px; }
+.ramp-points th:first-child, .ramp-points td:first-child { width: 22px; }
+.ramp-points th:last-child, .ramp-points td:last-child { width: 28px; }
+.ramp-points td { padding: 1px 2px; }
+.ramp-points td input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; padding: 2px 3px; }
+.ramp-points tr.picked td { background: var(--panel-2); }
+.ramp-points tr.picked td:first-child { color: var(--signal); }
+.ramp-textures { display: grid; gap: 6px; }
+.ramp-textures .editor-field { grid-template-columns: 1fr; }
+.ramp-tex { display: flex; gap: 4px; }
+.ramp-tex input { flex: 1 1 auto; min-width: 0; font-family: var(--mono, monospace); }
+.ramp-error { color: var(--danger); font-size: 13px; margin: 8px 0; }
+.ramp-facts { margin: 0; padding-left: 18px; font-size: 13px; }
+.ramp-facts li { margin: 2px 0; }
+.ramp-budget { display: grid; gap: 4px; }
+.ramp-bar { display: grid; grid-template-columns: 76px 1fr auto; gap: 6px; align-items: center; font-size: 12px; }
+.ramp-bar-name { color: var(--bone-dim); }
+.ramp-bar-track { height: 8px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; overflow: hidden; }
+.ramp-bar-fill { display: block; height: 100%; background: var(--signal); }
+.ramp-bar.yellow .ramp-bar-fill { background: var(--warn); }
+.ramp-bar.red .ramp-bar-fill { background: var(--danger); }
+.ramp-bar-num { font-variant-numeric: tabular-nums; color: var(--bone-dim); }
+.ramp-selected { margin: 6px 0; padding: 6px 8px; background: var(--panel-2); border-radius: 3px; font-size: 13px; }
+.ramp-selected .editor-row { align-items: center; gap: 6px; flex-wrap: wrap; }
+.ramp-selected .editor-row > span { flex: 1 1 auto; }
+/* (the points table is narrow: no spin arrows, so a 5-digit coordinate fits) */
+.ramp-points td input { appearance: textfield; -moz-appearance: textfield; padding: 2px 2px; font-variant-numeric: tabular-nums; }
+.ramp-points td input::-webkit-inner-spin-button, .ramp-points td input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ramp-error-inline { color: var(--danger); font-size: 13px; max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -88,6 +88,7 @@ const LONER: Keys = {
   "tool.measure": ["M"],
   "tool.hint": ["Y"],
   "tool.terrain": ["K"],
+  "tool.ramp": ["J"],
   "help.palette": ["Mod+K", "Mod+Shift+P"],
   "help.cheats": ["?"],
   "map.inspect": ["Alt+Enter"],

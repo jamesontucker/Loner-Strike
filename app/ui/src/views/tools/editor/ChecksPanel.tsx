@@ -23,7 +23,7 @@ const GROUP_KEY: Record<string, string> = { Geometry: "geometry", Textures: "tex
 
 /** Which heading a finding goes under. */
 const GROUPS: [string, string[]][] = [
-  ["Geometry", ["bad-brush", "outside-world", "z-fighting", "micro-gap", "off-grid", "hidden-faces", "too-many-brushes", "many-brushes"]],
+  ["Geometry", ["bad-brush", "outside-world", "z-fighting", "micro-gap", "off-grid", "hidden-faces", "too-many-brushes", "many-brushes", "ramp-seam", "ramp-corners", "ramp-off-grid", "ramp-walkable"]],
   ["Textures", ["missing-texture", "long-texture-name", "too-many-textures", "no-wads", "texture-seam", "stretched-texture"]],
   ["Entities", ["no-classname", "extra-worldspawn", "empty-brush-entity", "no-origin", "long-key", "dangling-target", "stuck-in-solid", "ladder-gap", "too-many-entities", "many-entities", "too-many-models", "many-models", "entstring"]],
   ["Gameplay", ["no-spawns", "no-ct-spawns", "no-t-spawns", "few-spawns", "spawns-overlap", "spawn-no-floor", "no-buyzone", "spawn-no-buyzone", "no-bombsite", "no-hostages", "no-rescue", "no-vip", "no-vip-zone", "no-escape", "map-parameters"]],

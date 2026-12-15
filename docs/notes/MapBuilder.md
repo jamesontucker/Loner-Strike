@@ -393,3 +393,71 @@ two teams of bots to read routes from), 10 bots, 4 minutes of quick rounds, Hard
   area by area. The fastest Terrorist bot got to mid 5.0 s after its round began (one run earlier: 4.1 s), the fastest
   CT 14.4 s: bots buy, turn and don't run the ideal line, so they arrive later than the best a player can do, which is
   what Timings shows.
+
+## 2026-12-14 — the Ramp tool: surf ramps from a path (surframp-120, 2.0.0)
+
+The map editor's **Ramp** tool (J): click points along a ramp's top in any view (top view at Path Z, 3D on what you
+click, side views at the last point's depth), drag them, or type them in the Inspector's points table. Smooth (a
+Catmull-Rom spline through the points) or Arcs (straight runs joined by round corners, each point's radius). Per point:
+bank (twist, ±30°, blended along). Settings: surf angle (46-80°, default 55), width, height (taller than the faces
+adds straight sides under them), flat top (lip), pieces per curve, surf on both sides / left / right, grid (1-16),
+clip layer, end caps, a texture per face kind. The core makes the preview (`GET /api/tools/editor/ramp/preview`), so
+what you see is exactly what Make ramp makes; the Inspector shows pieces, joints, the real surf angle after rounding,
+how far rounding moved a corner, and the engine-limit budget (brushes, faces, clip nodes: the ramp and the map with it)
+with tips. A ramp is one object: a group whose `ramp` holds its settings (project JSON), so picking it later offers
+**Edit ramp** and **Keep as brushes**; moved as a whole, its settings follow; changed by hand, editing it asks first.
+To the compilers it's plain world brushes (no func_group, no extra keys).
+
+**How joints are kept exact** (editor/ramp.rs): the path is cut into slices; each slice's corners are worked out once
+and put on the grid, and both pieces at a joint use those same whole numbers. Each piece is the exact convex hull of
+its two slices, found in integer arithmetic, so every face passes through those corners exactly and no float tolerance
+can drop or move one. A slice's rounding is picked among the grid points next to it so no piece has a fold that's
+nearly but not quite flat (a corner under 0.05 units off a neighbor face's plane: hlcsg's own epsilon is 0.01 and it
+would merge such a fold differently on each side), no two faces of a piece are under 0.0002 rad apart without being the
+same plane (hlcsg's normal epsilon is 0.00001: it refuses such a brush as "brush with coplanar faces"), and the editor's
+own float view of the piece comes out with the same corners. When going forward can't avoid one, a repair pass moves
+corners of both slices of that piece. Straight stretches are one brush (a straight run between points banked
+differently is sliced so it twists smoothly). The joint faces inside are NULL.
+
+**Ramp check** (editor/checks/ramps.rs, codes ramp-seam / ramp-corners / ramp-off-grid / ramp-walkable): every pair of
+neighboring player-solid brushes with surf faces (normal z 0.05-0.7) facing within 30° is a joint when an edge of one
+lies within 4 units of the other's face. Shared edge corner for corner: exact. Otherwise the distance off the other
+face is the step (a ledge the player's box hits: a ramp bug); flush but corners not lined up is a note; corners between
+whole units at a joint are a note. Whole map on surf maps (surf* or made for the surf mode); elsewhere only round the
+Ramp tool's ramps (terrain cliffs aren't surfed).
+
+**Proof (2026-12-14/15, PC, SDHLT 1.3.1 through the editor's own compile, `real_compile_of_the_surf_test_map`).** The
+surf test map (editor/ramp/surftest.rs): a start platform with 8 CT spawns, a straight ramp, a 90° arcs curve banked 6°
+at the corner (16 pieces), a smooth S-curve over a hill (24 pieces) with 5 T spawns on a platform over its start (so
+bots ride it too), a finish platform, a trigger_teleport under it all back to the start. surf_lsramp_bad is the same
+with the two curves built "brush by brush": each piece's own corners nudged up to 0.75 units and rounded on their own
+(every piece still a sound brush).
+
+| | surf_lsramp (Ramp tool) | surf_lsramp_bad (loose joints) |
+|---|---|---|
+| Ramp check (editor) | 38 joints exact, 0 seams | 0 exact, 38 ramp-seam steps of 0.16-2.4 units (mean 1.27) |
+| hlcsg/hlbsp warnings | none | 35 "Ambiguous leafnode content" (in hull 0 and the player hulls) |
+| clip nodes | 3,195 (brink fix +9) | 6,952 (brink fix +289) |
+| scripted runs, curve: joints crossed / stops at a joint | 976 / **0** | 850 / **24** (2.8 %) |
+| scripted runs, S-curve: joints crossed / stops at a joint | 2,078 / **0** | 1,548 / **105** (6.8 %) |
+| bots, curve: joints crossed on the face / stops at a joint (by the hull alone) | 390 / 1 (0) | 69 / 0 (0) |
+| bots, S-curve: joints crossed on the face / stops at a joint (by the hull alone) | 85 / 4 (0) | 292 / 11 (1) |
+| bots' surf exploring (LSSURF after 10 min) | 402 places, 1,205 lines kept | 282 places, 605 lines kept |
+
+Scripted runs: ~/loner-strike-sim/surframp_check.py (surfsim.py's pm_shared port over each BSP's hull 1): 288 runs a
+ramp (both faces, 3 heights, 3 places along, 600-1500 u/s, light hold into the ramp or let go, aim noise), counting
+joints crossed while touching the ramp and abrupt stops (horizontal speed -40 % within two frames). This is the clean
+measure: the same physics as the game, no steering of its own.
+
+Bots: 10 min a map, 8 bots (bot_ls_surf 2, hidden hlds, -nomaster, 127.0.0.1), recorded by a test-only AMXX plugin
+(ls_surfrec, 20 Hz) and ~/loner-strike-sim/surfrec_analyze.py: only samples where the bot sits at the height of a
+player touching the surf face count as riding; a stop is -40 % speed in 50 ms after 0.2 s riding. Bots steer hard
+(pulling back in the air with air acceleration 100 can stop one in two frames), so every stop is replayed in surfsim
+from the sample before it with no keys: "by the hull alone" is a stop the map itself makes. On the Ramp tool map every
+bot stop at a joint was the bot's own steering (the straight ramp, one brush with no joints, had 7-18 such stops too);
+on the loose map one was the hull's. The exploring learned the map on its own (floor from the teleport at -1471, a
+start per spawn area, no nav or line file) and found half as many lines on the loose map.
+
+Results, logs, .map/.json, bot recordings: ~/loner-strike-bench/surframp-results. Both maps compile clean with the
+default clip hull type ("simple"). Before the near-flat guards, a loose build with random rounding didn't even compile
+("brush with coplanar faces").

@@ -193,6 +193,27 @@ than the Rust build under test: not counted; rerun on one build).
   beyond the expected "no .nav" note). Stopped by its PIDs and the sim copy deleted. This stands in for the
   game end of Playtest; the launch itself (the real client) wasn't started.
 
+## Surf ramps (the Ramp tool, 2.0.0, surframp-120)
+
+- **Rust** (`cargo test editor::ramp`): exact hull (a cube, points inside and on a face, flat points refused); a
+  straight ramp is one triangular brush at 55.03° after rounding (also through a middle point and downhill); smooth and
+  arcs curves, a lip, straight sides, bank, grid 8: every piece valid and convex, every corner and plane point on the
+  grid, surf faces under 0.7, each joint shares all its corners; one-sided left/right with end caps and the clip layer;
+  settings that can't work refused with why (45°, too short, a radius too round, a curve tighter than the ramp, a sharp
+  corner); round trip (project JSON, the .map the compiler gets reads back to the same corners, the check finds every
+  joint exact), edit (ids reused, one undo step), undo, moved as a whole (settings follow), hand-edited (edit asks,
+  replace_hand_edits), keep as brushes; badly jointed copies flagged (9 steps of 0.29 units on a surf map, none on a
+  de_ map), a walkable banked ramp flagged; costs. `editor::ramp::surftest`: the surf test map exact, its loose twin
+  flagged. `tools::compile real_compile_of_the_surf_test_map` (opt-in): both compiled with the editor's own compile.
+- **MCP**: `editor_ramps`, `editor_ramp_preview` (Read), `editor_ramp_add`, `editor_ramp_edit`,
+  `editor_ramp_keep_brushes` (Change); routes GET /api/tools/editor/ramps, GET /api/tools/editor/ramp/preview, POST
+  /api/tools/editor/ramp (CHANGES); `surf_ramp_routes_and_tools`, `an_agent_makes_and_edits_a_surf_ramp`,
+  mcp_route_coverage, every_question_shows_what_its_route_acts_on.
+- **Playwright** `editor-ramp.spec.ts`: draw three points in the Top view, live result and budget, arcs with a radius,
+  left-only, lip, bank, a too-short ramp says why and can't be made, Make ramp (one object, one undo step), the checks
+  find no seam, Edit ramp (the ramp's own brushes hidden while it's edited) then Apply (one more step, nothing left
+  hidden), Edit ramp then Cancel (back as it was); the panel at 1024 wide. Screenshots in LS_SHOTS.
+
 ---
 
 ## Inventory

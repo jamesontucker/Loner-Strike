@@ -227,6 +227,7 @@ pub fn specs() -> Vec<Spec> {
     .chain(super::settings_tools::specs())
     .chain(super::weapon_tools::specs())
     .chain(super::class_tools::specs())
+    .chain(super::ramp_tools::specs())
     .collect()
 }
 
@@ -839,7 +840,10 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                                                         Some(r) => r,
                                                         None => match super::coach_tools::run(ctx, name, a).await {
                                                             Some(r) => r,
-                                                            None => Err(err(format!("Unknown tool: {name}"))),
+                                                            None => match super::ramp_tools::run(ctx, name, a).await {
+                                                                Some(r) => r,
+                                                                None => Err(err(format!("Unknown tool: {name}"))),
+                                                            },
                                                         },
                                                     },
                                                 },

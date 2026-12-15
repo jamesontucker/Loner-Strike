@@ -15,6 +15,7 @@ use std::collections::{BTreeMap, HashSet};
 
 pub mod fixes;
 pub mod logic;
+pub mod ramps; // surf ramp joints
 pub mod scan;
 pub mod surfaces;
 pub mod things;
@@ -274,6 +275,7 @@ pub fn deeper(doc: &MapDocument, opts: &Options) -> Vec<Issue> {
     things::ladders(&sc, &mut out);
     things::sky_light(&sc, &mut out);
     things::gameplay(&sc, &opts.map, &mut out);
+    ramps::ramp_checks(&sc, &opts.map, &mut out);
     lap("entities");
     if let Some(f) = &field {
         views::dark_rooms(&sc, f, &mut out);

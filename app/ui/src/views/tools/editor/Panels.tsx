@@ -25,6 +25,27 @@ import { ArchStart } from "./P5Dialogs"; // P5
 import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
 import { useP5 } from "./p5store"; // P5
 import { TerrainOptions, TerrainPanel, TerrainPickedNote } from "./TerrainTool"; // the terrain tool
+import { RampOptions, RampPanel, RampSelected } from "./RampTool"; // surf ramps
+
+/** The surf ramps the picked brushes belong to (by their own group or one it's in). */
+function rampGroups(brushes: number[]): { id: number; name: string }[] {
+  const s = useEditor.getState();
+  const groups = s.doc?.groups ?? [];
+  const byId = new Map(groups.map((g) => [g.id, g]));
+  const found = new Map<number, string>();
+  if (!brushes.length || !groups.some((g) => g.ramp)) return [];
+  const groupOf = new Map((s.doc?.brushes ?? []).map((b) => [b.id, b.group]));
+  for (const id of brushes) {
+    let g = groupOf.get(id) ?? null;
+    for (let i = 0; g != null && i < 64; i++) {
+      const x = byId.get(g);
+      if (!x) break;
+      if (x.ramp) found.set(x.id, x.name);
+      g = x.parent;
+    }
+  }
+  return [...found].map(([id, name]) => ({ id, name }));
+}
 
 // ---- toolbar --------------------------------------------------------------------------
 
@@ -42,6 +63,7 @@ export const TOOLS: { id: ToolId; label: string; key: string; tip: string }[] = 
   { id: "measure", get label() { return tr("editor:panels.measure"); }, key: "M", get tip() { return tr("editor:panels.dragBetweenTwoPoints"); } },
   { id: "hint", get label() { return tr("editor:panels.hint"); }, key: "Y", get tip() { return tr("editor:panels.clickAFloor"); } },
   { id: "terrain", get label() { return tr("editor:terrain.toolName"); }, key: "K", get tip() { return tr("editor:terrain.toolTip"); } },
+  { id: "ramp", get label() { return tr("editor:rampTool.tool"); }, key: "J", get tip() { return tr("editor:rampTool.toolTip"); } }, // surf ramps
 ];
 
 const ICONS: Record<ToolId, ReactNode> = {
@@ -58,6 +80,7 @@ const ICONS: Record<ToolId, ReactNode> = {
   texture: <path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8zM5 5v4h4V5zm10 10v4h4v-4z" />,
   hint: <path d="M5 2h2v20H5zm3 1h11l-3 4 3 4H8z" />,
   terrain: <path d="M2 19l5.5-8 3.5 4.5 4-6.5 7 10zm0 2h20v1.5H2z" />,
+  ramp: <path d="M2 20 12 4l10 16h-3L12 9 5 20zm5.5 0L12 13l4.5 7z" />,
 };
 
 export function Toolbar() {
@@ -205,6 +228,7 @@ export function ToolOptions() {
         </>
       )}
       {s.tool === "shape" && <ShapeExtraFields /> /* Parity A: cone top, tube sides, add height, Preview */}
+      {s.tool === "ramp" && <RampOptions /> /* surf ramps: RampTool.tsx */}
       {s.tool === "texture" && (
         <div className="seg" role="group" aria-label={tr("editor:panels.whatAClickDoes")}>
           <button type="button" aria-pressed={s.texClick === "pick"} title={tr("editor:panels.clickPicksFacesToLine")} onClick={() => s.set({ texClick: "pick" })}>
@@ -287,6 +311,7 @@ export function Inspector() {
   const ent = useSelectedEntity();
   const tool = useEditor((s) => s.tool);
   if (tool === "terrain") return <TerrainPanel />;
+  if (tool === "ramp") return <RampPanel />; // surf ramps: RampTool.tsx
   const body = sel.face && !sel.brushes.length && !sel.entities.length ? <FaceSheet /> : ent ? <EntityForm e={ent} /> : sel.brushes.length || sel.entities.length ? <SelectionPanel /> : <MapPanel />;
   return body;
 }
@@ -326,6 +351,7 @@ function SelectionPanel() {
               : ""}
       </h3>
       {size && <p className="small-note muted">{tr("editor:panels.sizeCenter", { size: fmt(size as Vec3), center: fmt(centre!) })}</p>}
+      <RampSelected groups={rampGroups(ids.brushes)} /> {/* surf ramps: Edit ramp, Keep as brushes */}
       <TransformSection /> {/* P5: location, rotation, scale */}
       <BrushFacts brushIds={ids.brushes} /> {/* P5: textures, owner, visgroups */}
       <MultiEntityKeys /> {/* P5: keys of several entities at once */}
