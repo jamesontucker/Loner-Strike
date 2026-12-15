@@ -132,6 +132,11 @@ struct Download {
 
 static DOWNLOAD: Mutex<Option<Download>> = Mutex::new(None);
 
+/// An AI Conversation download is going (a model, or llama.cpp with it).
+fn downloading() -> bool {
+    DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|d| !d.done)
+}
+
 fn download_json() -> Value {
     match DOWNLOAD.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         Some(d) => json!({"id": d.id, "percent": if d.total > 0 { (d.got * 100 / d.total).min(100) } else { 0 }, "got": d.got, "total": d.total,
@@ -1050,10 +1055,16 @@ async fn api_remove(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             x.server.stop();
         }
         crate::downloads::done(&format!("ai:{}", m.id));
-        let r = std::fs::remove_file(runtime::download_path(m));
-        // nothing left to run: llama.cpp goes too
-        if MODELS.iter().all(|x| !runtime::has_model(x)) {
-            let _ = std::fs::remove_dir_all(runtime::dir());
+        // (only this model's file and what a download of it left: another model's download, going
+        // or paused, keeps its part)
+        let _ = crate::downloads::cancel(&runtime::download_path(m), crate::downloads::STALL + Duration::from_secs(20));
+        let r = match std::fs::remove_file(runtime::download_path(m)) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            r => r,
+        };
+        // nothing left to run and nothing downloading: llama.cpp goes too
+        if MODELS.iter().all(|x| !runtime::has_model(x)) && !downloading() {
+            runtime::remove_runtime();
         }
         crate::orders::drop_if_unused();
         // your game's pick goes to a model that's still here, if there is one
