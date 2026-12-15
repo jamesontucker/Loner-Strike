@@ -24,7 +24,11 @@ function feelCareer(name: string) {
       if (!path.startsWith("/api/career") && path !== "/api/tools/recordings") return undefined;
       if (post && !path.endsWith("/crest")) posts.push([path, body]);
       if (path === "/api/tools/recordings") return { recordings: [{ id: "r1", file: "career-fixture.csv" }] };
-      if (path === "/api/career") return { careers: [{ ...fixture("list").careers[0], id: v.career.id }] };
+      // (as the app: the career with a night on now says so, career/mod.rs summary; the overlay reads only that one)
+      if (path === "/api/career") {
+        const on = (v.career.nights as { state: string; how?: string }[]).some((n) => n.state === "playing" || (n.state === "simulating" && n.how === "coop"));
+        return { careers: [{ ...fixture("list").careers[0], id: v.career.id, tonight: on }] };
+      }
       if (path.includes("/scrapbook/") || path.endsWith("/report")) return undefined;
       if (post && path.endsWith("/feel")) {
         const f = v.feel;
