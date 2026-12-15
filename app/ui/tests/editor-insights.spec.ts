@@ -204,6 +204,8 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await expect(p2.locator(".ins-hot-item.stuck").first()).toContainText("Bots got stuck here");
   await expect(p2.locator(".ins-stale")).toHaveCount(0);
   await shot(page, "bots-result");
+  await p2.locator(".ins-hot").scrollIntoViewIfNeeded();
+  await shot(page, "bots-result-lower");
   // layers switch; a hot spot flies there
   await p2.locator(".ins-layers label", { hasText: "Fights" }).click();
   await p2.locator(".ins-hot-item.fight").first().click();

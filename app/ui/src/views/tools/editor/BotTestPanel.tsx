@@ -122,43 +122,7 @@ export function BotTestPanel() {
   const showRun = run && (run.state === "running" || (run.mine && run.state !== "done"));
   return (
     <section className="tools-panel ins-panel" aria-label={tx("botTest")}>
-      <p className="small-note">{tx("intro")}</p>
-
-      {!running && (
-        <div className="ins-start">
-          <div className="ins-row">
-            <label className="tools-field ins-small">
-              <span>{tx("howLong")}</span>
-              <select value={mins} onChange={(e) => setMinutes(Number(e.target.value))} aria-label={tx("howLong")}>
-                {[2, 3, 4, 6, 8, 10].filter((m) => m >= st.limits.minutes[0] && m <= st.limits.minutes[1]).map((m) => (
-                  <option key={m} value={m}>{tx("minutesOfPlay", { count: m })}</option>
-                ))}
-              </select>
-            </label>
-            <label className="tools-field ins-small">
-              <span>{tx("howMany")}</span>
-              <select value={nbots} onChange={(e) => setBots(Number(e.target.value))} aria-label={tx("howMany")}>
-                {[4, 6, 8, 10, 12, 16, 20].filter((b) => b >= st.limits.bots[0] && b <= st.limits.bots[1]).map((b) => (
-                  <option key={b} value={b}>{tx("botsCount", { count: b, side: b / 2 })}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {!st.compiler ? (
-            <div className="ins-need">
-              <p className="small-note">{tx("needsCompiler")}</p>
-              <button type="button" className="btn small" onClick={() => showPanel("compile")}>{tx("openCompile")}</button>
-            </div>
-          ) : (
-            <>
-              <BusyButton className="btn primary ins-go" busy={starting} disabled={!!st.busy} label={res ? tx("tryAgain") : tx("tryIt")} busyLabel={tx("starting")} onClick={start} title={st.busy ?? tx("tryItTitle", { count: mins })} />
-              <p className="small-note muted">{tx("takes", { count: mins })}</p>
-              {st.busy && <p className="small-note tools-warn" role="status">{st.busy}</p>}
-            </>
-          )}
-        </div>
-      )}
-      {error && <p className="small-note tools-warn" role="alert">{error}</p>}
+      {!res && <p className="small-note">{tx("intro")}</p>}
 
       {showRun && run && (
         <div className="ins-run" role="status" aria-live="polite">
@@ -269,6 +233,43 @@ export function BotTestPanel() {
           )}
         </div>
       )}
+      {!running && (
+        <div className="ins-start">
+          {!st.compiler && (
+            <div className="ins-need">
+              <p className="small-note">{tx("needsCompiler")}</p>
+              <button type="button" className="btn small" onClick={() => showPanel("compile")}>{tx("openCompile")}</button>
+            </div>
+          )}
+          {st.compiler && <div className="ins-row">
+            <label className="tools-field ins-small">
+              <span>{tx("howLong")}</span>
+              <select value={mins} onChange={(e) => setMinutes(Number(e.target.value))} aria-label={tx("howLong")}>
+                {[2, 3, 4, 6, 8, 10].filter((m) => m >= st.limits.minutes[0] && m <= st.limits.minutes[1]).map((m) => (
+                  <option key={m} value={m}>{tx("minutesOfPlay", { count: m })}</option>
+                ))}
+              </select>
+            </label>
+            <label className="tools-field ins-small">
+              <span>{tx("howMany")}</span>
+              <select value={nbots} onChange={(e) => setBots(Number(e.target.value))} aria-label={tx("howMany")}>
+                {[4, 6, 8, 10, 12, 16, 20].filter((b) => b >= st.limits.bots[0] && b <= st.limits.bots[1]).map((b) => (
+                  <option key={b} value={b}>{tx("botsCount", { count: b, side: b / 2 })}</option>
+                ))}
+              </select>
+            </label>
+          </div>}
+          {st.compiler && (
+            <>
+              <BusyButton className="btn primary ins-go" busy={starting} disabled={!!st.busy} label={res ? tx("tryAgain") : tx("tryIt")} busyLabel={tx("starting")} onClick={start} title={st.busy ?? tx("tryItTitle", { count: mins })} />
+              <p className="small-note muted">{tx("takes", { count: mins })}</p>
+              {st.busy && <p className="small-note tools-warn" role="status">{st.busy}</p>}
+            </>
+          )}
+        </div>
+      )}
+      {error && <p className="small-note tools-warn" role="alert">{error}</p>}
+
       {!res && !showRun && <p className="small-note muted">{tx("noResultYet")}</p>}
     </section>
   );

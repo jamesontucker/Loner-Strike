@@ -1618,6 +1618,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         extra.push_str(QUICK_CVARS);
     }
     configure(gdir, &p.asked, &password, &extra)?;
+    quick_saved(gdir, is_quick(&p.id))?;
     // co-op: this run's extra plugins (gm_careerfeel) after the mode's own, when the copy has them
     if let Some(c) = &p.career {
         let plugins = COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _, _)| *id == c.match_id).map(|(_, _, pl)| pl.clone()).unwrap_or_default();
@@ -2634,6 +2635,35 @@ static QUICK: Mutex<Option<String>> = Mutex::new(None);
 /// several rounds.
 const QUICK_CVARS: &str = "mp_freezetime 1\nmp_roundtime 1.75\nmp_c4timer 25\nmp_buytime 0.25\n";
 
+/// Quick rounds as the copy's saved settings too: the Game Mode Menu puts the mode's own round
+/// time back a second into the map (base.cfg, then the mode's), and its saved settings after it,
+/// so the first round (once bots join) is already a quick one. A later plain run takes them out
+/// again (the copy's file is normally the source server's again by then; this is for a source
+/// without one).
+fn quick_saved(gdir: &Path, quick: bool) -> Result<(), String> {
+    const NOTE: &str = "// Loner-Strike: quick rounds for the map editor's Try it with bots";
+    let f = gdir.join("addons/amxmodx/data/gamemodes/global.cfg");
+    let text = crate::sys::read_latin1(&f).unwrap_or_else(|_| "// Saved by the Game Mode Menu\n".into());
+    let keys: Vec<&str> = QUICK_CVARS.lines().filter_map(|l| l.split_whitespace().next()).collect();
+    if !quick {
+        if !text.lines().any(|l| l.trim() == NOTE) {
+            return Ok(());
+        }
+        let kept: Vec<&str> = text.lines().filter(|l| l.trim() != NOTE && !l.split_whitespace().next().is_some_and(|k| keys.contains(&k))).collect();
+        return write(&f, &(kept.join("\n") + "\n"));
+    }
+    let mut text = text;
+    if !text.lines().any(|l| l.trim() == NOTE) {
+        text = format!("{}\n{NOTE}\n", text.trim_end());
+    }
+    for line in QUICK_CVARS.lines() {
+        if let Some((k, v)) = line.split_once(' ') {
+            text = set_cvar(&text, k, v);
+        }
+    }
+    write(&f, &text)
+}
+
 fn is_quick(id: &str) -> bool {
     QUICK.lock().unwrap_or_else(|e| e.into_inner()).as_deref() == Some(id)
 }
@@ -2779,6 +2809,24 @@ mod tests {
 
     // the user's Windows test: the firewall blocked the first start, the retry worked; the report
     // must not call the first attempt a crash (only what came after the restart is read)
+    #[test]
+    fn quick_rounds_go_into_the_copys_saved_settings_and_out_again() {
+        let d = std::env::temp_dir().join(format!("ls-quick-{}", now_ms()));
+        let g = d.join("cstrike");
+        let f = g.join("addons/amxmodx/data/gamemodes/global.cfg");
+        std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+        std::fs::write(&f, "// Saved by the Game Mode Menu\nbot_quota \"12\"\nmp_roundtime \"5\"\n").unwrap();
+        quick_saved(&g, true).unwrap();
+        let t = std::fs::read_to_string(&f).unwrap();
+        assert!(t.contains("mp_roundtime \"1.75\"") && t.contains("mp_freezetime \"1\"") && t.contains("bot_quota \"12\"") && !t.contains("\"5\""), "{t}");
+        quick_saved(&g, true).unwrap();
+        assert_eq!(std::fs::read_to_string(&f).unwrap().matches("quick rounds").count(), 1);
+        quick_saved(&g, false).unwrap();
+        let t = std::fs::read_to_string(&f).unwrap();
+        assert!(!t.contains("mp_roundtime") && !t.contains("quick rounds") && t.contains("bot_quota \"12\""), "{t}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn a_start_retried_isnt_a_crash() {
         let log = format!("FATAL ERROR (shutting down): Unable to initialize Steam\n{RESTART_MARK}\nL 11/16/2026 - 10:00:00: Started map \"de_dust2\"\n");

@@ -283,7 +283,8 @@ pub fn layers(report: &Report, rec: Option<&Recording>) -> Value {
     let mut hot: Vec<Value> = Vec::new();
     for f in report.fight_spots.iter().take(6) {
         let place = if f.place.is_empty() { String::new() } else { format!(" ({})", f.place) };
-        hot.push(json!({"kind": "fight", "at": f.at, "text": format!("{} died here{place}: {} Terrorists, {} CTs", f.deaths, f.t_deaths, f.ct_deaths), "count": f.deaths}));
+        let side = |n: usize, one: &str| format!("{n} {one}{}", if n == 1 { "" } else { "s" });
+        hot.push(json!({"kind": "fight", "at": f.at, "text": format!("{} died here{place}: {}, {}", f.deaths, side(f.t_deaths, "Terrorist"), side(f.ct_deaths, "CT")), "count": f.deaths}));
     }
     for s in report.stuck_spots.iter().take(5) {
         let place = if s.place.is_empty() { String::new() } else { format!(" ({})", s.place) };

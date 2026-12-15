@@ -76,7 +76,7 @@ function Heat() {
     <group>
       {layers.traffic && <CellLayer cells={result.traffic.cells} size={result.traffic.cell} dim={stale} lift={-34} />}
       {layers.fights && <CellLayer cells={result.fightCells.cells} size={result.fightCells.cell} disc dim={stale} lift={-30} />}
-      {layers.deaths && <InstancedMarkers items={deaths} shape="octahedron" size={7} renderOrder={5} />}
+      {layers.deaths && <InstancedMarkers items={deaths} shape="octahedron" size={9} renderOrder={5} />}
       {layers.stuck && <InstancedMarkers items={stuck} shape="box" size={6} renderOrder={5} />}
     </group>
   );
