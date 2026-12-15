@@ -140,7 +140,7 @@ export default function AfterMatch({ view, setView, openTab, night }: TabProps &
         {pics.length > 0 && (
           <>
             <h3 style={{ marginTop: 12 }}>{t(K("scrapbook"))}</h3>
-            <button type="button" className="link" onClick={() => openMore(openTab as never, "m-scrapbook", n.id)} aria-label={t(K("toScrapbook"))}>
+            <button type="button" className="link" onClick={() => openMore(openTab as never, "m-scrapbook", view.feel?.scrapbook.find((b) => !b.past && b.id === n.id)?.night ?? n.id)} aria-label={t(K("toScrapbook"))}>
               <img className="feel-scrap-mini" src={scrapUrl(c.id, pics[0])} alt={t(K("scrapAlt"), { map: r.map })} />
             </button>
             <p className="mp-dim mp-sm">{t(K("scrapSaved"))}{pics.length > 1 ? ` ${t(K("scrapShots"), { count: pics.length - 1 })}` : ""}</p>

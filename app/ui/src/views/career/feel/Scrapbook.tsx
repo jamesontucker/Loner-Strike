@@ -24,8 +24,8 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
   const book = view.feel?.scrapbook ?? [];
   const [pick, setPick] = useState(() => moreArg());
   const [pic, setPic] = useState(0);
-  // (picked by the night's uid; the After the match page opens this season's night by its id)
-  const at = Math.max(0, book.findIndex((b) => b.night === pick || (!b.past && b.id === pick)));
+  // (picked by the night's uid, unique across seasons: After the match opens it by this season's)
+  const at = Math.max(0, book.findIndex((b) => b.night === pick));
   const s = book[at];
   if (!s) {
     return (
