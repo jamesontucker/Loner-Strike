@@ -7763,6 +7763,8 @@ bool:ack_section(const section[])
 {
 	return equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
 		|| equal(section, "r_buy", 5) || equal(section, "drop_", 5) || equal(section, "r_util_", 7)
+		|| equal(section, "r_whohas_", 9) || equal(section, "r_nade_", 7) || equal(section, "r_money_", 8)
+		|| equal(section, "r_favor_", 8)
 }
 
 // A moment before a bot answers out loud: 0.2 to 0.6 s, each bot its own (some answer quicker)
@@ -9131,7 +9133,7 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 	if (!price || !buytime)
 	{
 		new b = to ? to : talker_mate(id)
-		if (b && is_user_connected(b) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_no_odds(0.5, to != 0 || g_Direct))
+		if (b && is_user_connected(b))
 			answer_soon(b, "r_buyfor_late", id, true, extra)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "not buy time")
 		return 1.0
@@ -9187,10 +9189,10 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 			return 2.0
 		}
 	}
-	// nobody: one of them says no now and then (the one asked, mostly); at Chatty nearly always,
-	// and why: broke, not at spawn any more, or just won't
+	// nobody: one of them says no (the one asked, else a teammate), and why: broke, not at spawn
+	// any more, or just won't (user 2026-12-15: always say no)
 	new b = to ? to : talker_mate(id)
-	if (b && is_user_connected(b) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_no_odds((to ? 0.85 : 0.35) * floatmax(talk_rate(b), 0.3), to != 0 || g_Direct))
+	if (b && is_user_connected(b))
 	{
 		new spare = (user_has_primary(b) || obey_always()) ? 0 : 1500
 		new sec[24]
@@ -9311,7 +9313,7 @@ Float:drop_custom(id, to, w, Float:extra)
 	}
 	new who = b ? b : talker_mate(id)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), sec)
-	if (who && is_user_connected(who) && !g_WasBusy[who] && random_float(0.0, 1.0) < say_no_odds(to ? 0.85 : 0.4, to != 0 || g_Direct))
+	if (who && is_user_connected(who))
 		answer_soon(who, sec, id, true, extra + random_float(0.4, 1.2))
 	return 1.5
 }
@@ -9359,7 +9361,7 @@ Float:buyfor_custom(id, to, w, Float:extra)
 			copy(first, charsmax(first), why)
 	}
 	new b = to ? to : talker_mate(id)
-	if (b && is_user_connected(b) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_no_odds(to ? 0.85 : 0.4, to != 0 || g_Direct))
+	if (b && is_user_connected(b))
 	{
 		new sec[24]
 		custom_no_key(first[0] ? first : "no", sec, charsmax(sec))
@@ -9441,8 +9443,7 @@ public task_bring(tid)
 	{
 		custom_call2("api_drop_w", b, w)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "couldn't reach: dropped where it stands")
-		if (!g_WasBusy[b])
-			answer_soon(b, "drop_far", to, true, 0.3)
+		answer_soon(b, "drop_far", to, true, 0.3)
 		return bring_stop(b)
 	}
 	// (where they are now: asked again when they've moved)
@@ -9491,7 +9492,7 @@ Float:buy_custom_self(id, to, w, Float:extra)
 	if (!done && asked)
 	{
 		new b = to ? to : talker_mate(id)
-		if (b && is_user_connected(b) && !g_WasBusy[b])
+		if (b && is_user_connected(b))
 		{
 			new sec[24]
 			custom_no_key(first[0] ? first : "no", sec, charsmax(sec))
@@ -9586,12 +9587,11 @@ Float:drop_heard(id, to, want, bool:typed, Float:extra)
 	if (to && (!is_user_connected(to) || get_user_team(to) != t || !can_answer(to, id)))
 		to = 0
 	// asked by name of one that's broke itself: says so
-	if (to && is_user_alive(to) && g_BuyMode && cs_get_user_money(to) < 2000 && !g_WasBusy[to])
+	if (to && is_user_alive(to) && g_BuyMode && cs_get_user_money(to) < 2000)
 	{
 		trace_bot(to)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "broke")
-		if (random_float(0.0, 1.0) < say_no_odds(0.7, true))
-			answer_soon(to, random_num(0, 2) ? "drop_broke" : "r_money_broke", id, true, extra)
+		answer_soon(to, random_num(0, 2) ? "drop_broke" : "r_money_broke", id, true, extra)
 		return 1.5
 	}
 	// asked by name a third time: it drops the gun right here, mid-fight or not ("ok ok")
@@ -9696,17 +9696,12 @@ drop_why_not(id, to, want, bool:direct, Float:extra)
 	}
 	if (!b)
 		b = talker_mate(id)
-	if (!b || (g_WasBusy[b] && get_pcvar_num(g_pLevel) < 3))
+	if (!b)
 	{
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "nobody to say")
 		return
 	}
 	trace_bot(b)
-	if (random_float(0.0, 1.0) >= say_no_odds(to ? 0.85 : 0.35, to != 0 || direct))
-	{
-		trace_add(g_TrDecision, charsmax(g_TrDecision), "quiet no")
-		return
-	}
 	new gun = want ? (user_has_weapon(b, want) ? want : 0) : primary_csw(b)
 	new price = gun ? gun_price(gun) : 0
 	if (gun && !price)
@@ -9746,7 +9741,7 @@ Float:buy_heard(id, to, plan, Float:extra)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "not here")
 		return -1.0
 	}
-	new took, said, refused
+	new took, said, refused, nos
 	for (new b = 1; b <= MaxClients; b++)
 	{
 		if (!is_user_connected(b) || !is_user_bot(b) || get_user_team(b) != t || bot_afk(b) || (to && b != to))
@@ -9773,10 +9768,12 @@ Float:buy_heard(id, to, plan, Float:extra)
 				said = b
 			}
 		}
-		else if (!refused && can_answer(b, id) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_no_odds(0.5 * talk_rate(b), to != 0))
+		// (and every one that won't says so too: user 2026-12-15: always say no)
+		else if (can_answer(b, id))
 		{
-			answer_soon(b, "r_buy_no", id, true, extra + random_float(0.8, 2.0))
+			answer_soon(b, "r_buy_no", id, true, extra + random_float(0.8, 2.0) + float(took + nos) * random_float(0.7, 1.4))
 			refused = b
+			nos++
 		}
 	}
 	trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("buy %d took %d", plan, took))
@@ -9900,7 +9897,8 @@ Float:util_heard(id, to, packed, const place[], Float:extra)
 			if (is_user_alive(b) && is_user_bot(b) && get_user_team(b) == t && g_UtUntil[b] > get_gametime())
 				return 1.0
 		new b = to && get_user_team(to) == t ? to : talker_mate(id)
-		if (b && is_user_connected(b) && get_gametime() - g_UtNoneAt[id] > 8.0 && random_float(0.0, 1.0) < say_no_odds(to ? 0.8 : 0.4, to != 0 || g_Direct))
+		// (once per line: the same ask heard twice in a breath isn't answered twice)
+		if (b && is_user_connected(b) && get_gametime() - g_UtNoneAt[id] > 1.5)
 		{
 			g_UtNoneAt[id] = get_gametime()
 			answer_soon(b, "r_util_none", id, true, extra)
@@ -10156,7 +10154,7 @@ Float:buynade_heard(id, to, bits, Float:extra)
 			g_NadeAt[b] = at
 			g_NadeHere[b] = here
 		}
-		if (!said && can_answer(b, id) && !g_WasBusy[b])
+		if (!said && can_answer(b, id))
 		{
 			said = b
 			answer_soon(b, nade_can_buy(b) ? "r_nade_buy" : "r_nade_next", id, true, extra)
@@ -12759,10 +12757,10 @@ Float:question(id, to, it, arg, Float:extra)
 			// nobody has one: someone says so, more often when asked straight out
 			new b = pick_mate(id, I_MONEY, 0)
 			trace_bot(b)
-			if (b && random_float(0.0, 1.0) < say_no_odds(g_Direct ? 0.7 : 0.4, g_Direct) && answer(b, "r_whohas_none", id, true, extra))
+			if (b && answer(b, "r_whohas_none", id, true, extra))
 				trace_add(g_TrDecision, charsmax(g_TrDecision), "nobody")
 			else
-				trace_add(g_TrDecision, charsmax(g_TrDecision), b ? "chance" : "no one to answer")
+				trace_add(g_TrDecision, charsmax(g_TrDecision), b ? "couldn't say" : "no one to answer")
 			return 1.0
 		}
 	}
@@ -13517,14 +13515,13 @@ bool:obey_always()
 	return get_pcvar_num(g_pObey) >= 3
 }
 
-// How often a "no" or a "can't" (and why) is said out loud, by the chat level: at Chatty
-// nearly always, and always when asked by name or straight out; the quieter levels as they
-// were. Nobody asking should feel ignored at Chatty
+// How often a "no" or a "can't" (and why) is said out loud: always, at every chat level, asked
+// by name or not (user 2026-12-15: always say no). A refusal is still a refusal: it's said, with
+// the reason, never done
 Float:say_no_odds(Float:base, bool:direct)
 {
-	if (get_pcvar_num(g_pLevel) >= 3)
-		return direct ? 1.0 : floatmax(base, 0.9)
-	return base
+	#pragma unused base, direct
+	return 1.0
 }
 
 // How often an "ok" / "omw" is said to an order a bot takes: always, at every chat level, asked by
@@ -14494,8 +14491,6 @@ public task_fire(const data[], tid)
 team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 {
 	new done[33], nd, n, acks, nos
-	new lv = get_pcvar_num(g_pLevel)
-	new maxnos = lv >= 3 ? 2 : lv == 2 ? 1 : 0
 	if (skip)
 		done[nd++] = skip
 	for (new k = 0; k < 31 && n < max; k++)
@@ -14520,7 +14515,8 @@ team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 			if (!group)
 				break
 		}
-		else if (sec[0] && nos < maxnos + (to ? 1 : 0) && random_float(0.0, 1.0) < (to ? 1.0 : 0.6))
+		// (every one that won't says so, in its own words: user 2026-12-15: always say no)
+		else if (sec[0])
 		{
 			answer_soon(b, sec, id, team, extra + 0.8 + float(nos + acks) * random_float(1.0, 2.0))
 			nos++
@@ -17567,12 +17563,12 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		req_extras(bot, walk, fakeTo)
 		g_ReqPush[bot] = push
 	}
-	// in a fight: half the time it doesn't even answer (at Chatty it nearly always does: "1 sec",
-	// "busy"; named with gm_botchat_obey 3, it does it once the fight's over)
+	// in a fight: it says so ("1 sec", "busy"), or won't and says why; named with
+	// gm_botchat_obey 3, it does it once the fight's over
 	else if (section[0])
 	{
-		new Float:base = res == REQ_BUSY ? (to ? 0.9 : 0.65 * (0.6 + 0.4 * personality())) * 0.5 : (to ? 1.0 : 0.65 * (0.6 + 0.4 * personality()))
-		new bool:speak = (!g_WasBusy[bot] || get_pcvar_num(g_pLevel) >= 3) && random_float(0.0, 1.0) < say_no_odds(base, to != 0)
+		// (always said, busy or not: user 2026-12-15: always say no)
+		new bool:speak = true
 		// (asked by name: with gm_botchat_obey 3, or the third time running, a fight only delays it)
 		new rep = to ? asked_count(bot, id, it) : 0
 		if (res == REQ_BUSY && to && !g_Freeze && (obey_always() || (rep >= 3 && get_pcvar_num(g_pObey) >= 1)))
@@ -17630,7 +17626,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		new bool:near = (it == I_HOLD && !team_asked(g_HeardMsg)) || (it == I_GOTO && arg == SPOT_BACK)
 		// (who says so: every one that takes it, each a moment after the one before)
 		new acks = res == REQ_YES && say ? 1 : 0
-		new nos = res != REQ_YES ? 1 : 0, maxnos = get_pcvar_num(g_pLevel) >= 3 ? 2 : get_pcvar_num(g_pLevel) == 2 ? 1 : 0
+		new nos = res != REQ_YES ? 1 : 0
 		new Float:ho[3], bool:halive = bool:is_user_alive(id)
 		if (halive)
 			pev(id, pev_origin, ho)
@@ -17688,8 +17684,8 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			}
 			if (r2 != REQ_YES)
 			{
-				// (a no or two said out loud, so the mix shows: some do it, some say why not)
-				if (r2 == REQ_NO && sec2[0] && nos < maxnos && random_float(0.0, 1.0) < 0.6)
+				// (every one that won't says why not, so the mix shows: user 2026-12-15: always say no)
+				if (sec2[0])
 				{
 					answer_soon(other, sec2, id, !teams_off(), extra + 0.8 + float(nos + acks) * random_float(1.0, 2.0))
 					nos++
@@ -23766,15 +23762,15 @@ public cmd_selftest()
 	set_pcvar_num(g_pObey, 3)
 	new bool:c[10]
 	c[0] = obey_odds(0.05) >= 1.0 && obey_always()
-	c[1] = say_no_odds(0.35, false) >= 0.9 && say_no_odds(0.2, true) >= 1.0
+	c[1] = say_no_odds(0.35, false) >= 1.0 && say_no_odds(0.2, true) >= 1.0
 	c[2] = say_yes_odds(0.3, false) >= 0.8 && say_yes_odds(0.3, true) >= 0.95
 	c[3] = team_asked("can you guys follow me") && team_asked("everybody come to me") && !team_asked("follow me")
 	set_pcvar_num(g_pLevel, 2)
 	set_pcvar_num(g_pObey, 1)
-	c[4] = floatabs(say_no_odds(0.35, true) - 0.35) < 0.001 && say_yes_odds(0.3, true) >= 1.0 && say_yes_odds(0.3, false) >= 1.0
+	c[4] = say_no_odds(0.35, true) >= 1.0 && say_no_odds(0.1, false) >= 1.0 && say_yes_odds(0.3, true) >= 1.0 && say_yes_odds(0.3, false) >= 1.0
 	c[5] = floatabs(obey_odds(0.3) - 0.3) < 0.001 && !obey_always()
 	set_pcvar_num(g_pLevel, 1)
-	c[6] = floatabs(say_no_odds(0.5, true) - 0.5) < 0.001
+	c[6] = say_no_odds(0.5, true) >= 1.0 && say_no_odds(0.0, false) >= 1.0 && say_yes_odds(0.0, false) >= 1.0
 	// each obey level: 0 most say no (a few play along), 2 most do (a busy role still says no), 3 all
 	set_pcvar_num(g_pObey, 0)
 	c[7] = obey_odds(0.5) <= 0.3 && obey_odds(0.97) <= 0.6 && obey_odds(0.5) > 0.0
@@ -23784,8 +23780,8 @@ public cmd_selftest()
 	c[9] = obey_odds(0.05) >= 1.0
 	set_pcvar_num(g_pLevel, lv)
 	set_pcvar_num(g_pObey, ob)
-	static const CN[][] = { "obey 3: always", "chatty: a no is nearly always said", "chatty: an ok is said", "team orders read as the team",
-		"normal level: a no as before, an ok always", "obey 1: personality odds", "quiet level: odds as before", "obey 0: mostly no, some play along",
+	static const CN[][] = { "obey 3: always", "chatty: a no is always said", "chatty: an ok is said", "team orders read as the team",
+		"normal level: a no and an ok always said", "obey 1: personality odds", "quiet level: a no and an ok always said", "obey 0: mostly no, some play along",
 		"obey 2: mostly yes, a busy role can say no", "obey 3: even a busy role does it" }
 	for (new i = 0; i < sizeof CN; i++)
 	{
