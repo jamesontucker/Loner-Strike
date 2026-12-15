@@ -25,8 +25,58 @@
   !insertmacro LS_STOP_HELPERS
 !macroend
 
+; Installed apps shows "Publisher" from the uninstall entry. Tauri writes bundle > publisher there, but the
+; same name is also the registry folder it keeps the install folder in (HKCU\Software\<publisher>\Loner-Strike),
+; which every installer since 0.1 found as "lonerstrike" (the identifier's middle part): changing it in
+; tauri.conf.json would make an upgrade from 1.1.0 lose track of the old install (its uninstall-first step
+; reads that key). So the key stays, and the entry gets the maker's name here, after Tauri wrote it.
+; (B-W10 on the c13 Windows bench: Publisher showed "lonerstrike".)
+!define LS_PUBLISHER "Nanoshrine Interactive LLC"
+!macro NSIS_HOOK_POSTINSTALL
+  WriteRegStr SHCTX "${UNINSTKEY}" "Publisher" "${LS_PUBLISHER}"
+!macroend
+
+; "Delete the application data" ticked: the data folders go in one go, before Tauri's own RMDir /r goes
+; through them file by file. The bot voice pack alone is about 12,000 files, and NSIS listing each
+; "Delete file" line took about 3.5 minutes on the c13 Windows bench (B-W9); the system's rd takes
+; seconds. Only the folders Tauri deletes there anyway (and Loner-Strike's own settings folder, which
+; POSTUNINSTALL deletes too), and only with the app closed: when it's still open, Tauri asks to close it
+; first, and its own RMDir /r does the deleting after that.
+; /DELETEAPPDATA ticks the box from the command line (a silent or scripted uninstall: uninstall.exe /S
+; /DELETEAPPDATA), the same as ticking it on the first page.
+!macro LS_DELETE_DATA_FAST
+  ${GetOptions} $CMDLINE "/DELETEAPPDATA" $0
+  ${IfNot} ${Errors}
+    StrCpy $DeleteAppDataCheckboxState 1
+  ${EndIf}
+  !if "${BUNDLEID}" != ""
+  ${If} $DeleteAppDataCheckboxState = 1
+  ${AndIf} $UpdateMode <> 1
+    nsis_tauri_utils::FindProcessCurrentUser "${MAINBINARYNAME}.exe"
+    Pop $0
+    ${If} $0 <> 0
+      SetShellVarContext current
+      DetailPrint "Deleting Loner-Strike's data (voice pack, AI models, settings)..."
+      ${If} ${FileExists} "$LOCALAPPDATA\${BUNDLEID}\*.*"
+        nsExec::Exec '"$SYSDIR\cmd.exe" /d /c rd /s /q "$LOCALAPPDATA\${BUNDLEID}"'
+        Pop $0
+      ${EndIf}
+      ${If} ${FileExists} "$APPDATA\${BUNDLEID}\*.*"
+        nsExec::Exec '"$SYSDIR\cmd.exe" /d /c rd /s /q "$APPDATA\${BUNDLEID}"'
+        Pop $0
+      ${EndIf}
+      ${If} ${FileExists} "$APPDATA\${PRODUCTNAME}\*.*"
+        nsExec::Exec '"$SYSDIR\cmd.exe" /d /c rd /s /q "$APPDATA\${PRODUCTNAME}"'
+        Pop $0
+      ${EndIf}
+    ${EndIf}
+  ${EndIf}
+  !endif
+!macroend
+
 !macro NSIS_HOOK_PREUNINSTALL
   !insertmacro LS_STOP_HELPERS
+  !insertmacro LS_DELETE_DATA_FAST
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
