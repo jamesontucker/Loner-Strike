@@ -1403,7 +1403,7 @@ mod tests {
         let de = Prefs { lang: "de".into(), ..Default::default() };
         let on = remote_sh(&e, true, &de, false);
         assert!(on.contains("loner-strike/voice/ggml-base.bin") && on.contains(speech_for("de", "base").sha));
-        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains("ls-intent"), "{on}");
+        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains(INTENT_BIN) && !on.contains("lonerstrike-a-orders.service >/dev/null <<EOF"), "{on}");
         assert_eq!(overall_percent("model", 100, &de, false), 100);
         let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
         assert!(remote_sh(&e, true, &small, false).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small, false).contains("--language pt"));
