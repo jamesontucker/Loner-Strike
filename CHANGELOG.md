@@ -8,13 +8,14 @@ The app's What's new shows what's above the "---" line and nothing below it: kee
 
 ## 1.2.0
 
-Make your own weapons and classes, play six new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
+Make your own weapons and classes, play seven new modes, and talk with your bots. How-tos for all of it: lonerstrike.com/docs
 
 - Weapon Studio and Class Studio: make guns, gadgets, power-ups and kinds of player. Add one to a mode, then say /weapons or /class in the game
-- New modes: Jailbreak, Racing, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
+- New modes: Jailbreak, Racing, Death Race, Zombie Escape, Fun, Grenade War and Gun Game (Solo)
 - Talk with your bots: more orders, games like hide and seek, your microphone in Play, and AI Conversation
 - 45 languages: pick yours in Settings, App
 - Map hints: show bots where to camp, snipe, jump and build
+- Map editor: Terrain and surf Ramp tools, Timings, Try it with bots, and decals, skies and compile profiles like Hammer
 - Bots build in Base Builder, drive karts, and play Zombie Plague, SoccerJam and Hide and Seek better
 - Safer updates, and no more lost work when the app closes
 
@@ -44,6 +45,7 @@ The full list:
 ### New modes
 - Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role. The warden's orders work in plain words, by voice or chat, and "warden, ..." gets you the warden's answer.
 - Racing (kart and race maps): to the finish or laps. Bots drive.
+- Death Race (deathrace_ maps): race with a knife, break crates for speed, godmode or a gun, stay away from the death crates, and hit the finish button first. Bots race too. Comes with deathrace_simple, deathrace_toronto and deathrace_seaside.
 - Zombie Escape (ze_ maps, with Zombie Plague Advanced): run for the escape. Bots press the buttons, hold the doors, ride the heli and get out on the maps in its rotation: ze_glacial_facility_dp, ze_glacial_facility_1_dp and ze_jurassicpark4 (and ze_dustwood_lb, if you have it). On other ze_ maps they may not make it to the end.
 - Fun (fun_ maps): the map as it's built, with its own buttons, teleports and guns.
 - Grenade War (he_ maps): HE grenades only, a new one after every throw.
@@ -93,7 +95,9 @@ The full list:
 - Bots cross the canyon beams on ze_jurassicpark4. <!-- ships with the nav pack's ze_jurassicpark4 nav 37421df9 (upload at release, HANDOVER-integration.md c12 ZE entry) -->
 - SoccerJam: more goals and passes. Hide and Seek: hiders sneak and flee, seekers follow what they see.
 - Bots ride trains and lifts, drive karts, and use a map's teleports.
-- Last Stand: bots hold lanes and fall back together.
+- Last Stand: bots hold lanes and fall back together, and shoot down flying creatures.
+- Bots retake and save like 1.6 teams did: real save spots, and retakes from the ways in with grenades first (from real matches on dust2, nuke, train, cbble and tuscan).
+- In classic games, bots hear the steps players really hear: running jumps, landings, ladders and running right after a shot too. Walking and crouching stay silent.
 - Bot settings in sections, with an ⓘ that explains each choice.
 - Bot sprays: add your own pictures on the Bots page (Habits & quirks) and bots spray them on walls, each bot its own, like players did. Until you add some, bots spray the Loner-Strike logo. <!-- confirm after bench -->
 - Condition Zero has its own hostages again: they follow closely, crouch and flee from gunfire, and talk. Rules > Hostage AI switches back to the classic 1.6 hostages. <!-- confirm after bench -->
@@ -124,9 +128,19 @@ The full list:
 - The Map simulator's report shows how smoothly the server ran.
 - Plugin packs: Your own plugins takes a whole download with its models, sounds and settings, shows what's in it first, and takes it all out again.
 - Game Mode Studio: events for custom weapons and classes, and Set Class.
+- Creature Studio: creatures that fly, roost and shoot.
 - Map editor: shortcuts follow your keyboard's letters (AZERTY, QWERTZ).
+- Map editor, Terrain tool (K): rolling ground for outdoor maps. Sculpt it, paint it by slope, or import a heightmap. Slopes too steep to walk show in red, and the panel estimates the map's engine limits as you go.
+- Map editor, Ramp tool (J): draw a path and get surf ramps whose pieces meet exactly, so nobody stops on a seam. Edit a ramp later from its settings.
+- Map editor, Timings (Map menu): seconds from each team's spawn to the bomb sites, hostages and mid, with a knife or a rifle, and where the teams first meet.
+- Map editor, Try it with bots (Map menu): compiles the map, bots play quick rounds, and a heat map shows their routes, fights and stuck spots.
+- Map editor, like Hammer and J.A.C.K.: a Decal tool (Shift+D), a sky picker with the sky in the 3D view, render modes and sprites as the game draws them, compile profiles, texture lights, func_detail, path tools, and a "Used in this map" texture filter.
 - AI agents (MCP) can make weapons and classes, place map hints, test balance, make clips and change settings. What they ask you says exactly what they'll do.
 - For plugin makers: the Bot API (ls_bots.inc, docs/BOT-API.md).
+
+### The app
+- Settings › Accessibility: color vision modes (red-green and blue-yellow) change the colors and add shapes where color was the only clue. Text size moved there too.
+- The live voice model's download can be paused, resumed or canceled (Downloads, Settings and the Bots page).
 
 ### Safer updates and saves
 - Updates to servers on your computer are prepared first, then go in whole or not at all.
@@ -139,6 +153,8 @@ The full list:
 - Fun maps that take your guns at spawn take the bots' too. <!-- confirm after bench -->
 - Servers get every plugin file again, so bot chat stays up to date.
 - A new server's first start no longer stops at "Unable to initialize Steam" (Windows and Mac).
+- A server's page opened before its first start no longer keeps a wrong RCON password, so its console and bot controls work (every system).
+- Linux: a game folder you add is used at once, new servers start with bots and bot chatter, and HLTV runs.
 - Busy servers keep their frame rate better.
 - Discord's "people are on" message names the server.
 - Servers no longer crash right after a map change (Zombie Escape, Jailbreak and others): plugins no longer run the server's command queue themselves, and ask the bots' brain directly instead.
