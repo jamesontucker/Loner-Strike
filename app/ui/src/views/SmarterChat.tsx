@@ -17,12 +17,12 @@ import { OrderFiles } from "./OrderFiles";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
-export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; running: string | null; trial: boolean };
+export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed" | "missing"; reason: string | null; running: string | null; trial: boolean };
 /** One of the two models to pick from: Light or Full. */
 export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean };
 /** The Light/Full choice for one place (your game, a server): only shown with both there. */
 export type Choice = { current: string; tiers: TierOption[]; cores?: number; ram?: number };
-export type ScInfo = { enabled: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; choice?: Choice; error?: string };
+export type ScInfo = { enabled: boolean; replaced?: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; choice?: Choice; error?: string };
 type Reply = { bot: string; persona: string; mood: string; text?: string | null; rejected?: string | null; ms?: number; error?: string };
 export type Line = { text: string; tone: "" | "ok" | "err"; spin?: boolean };
 
@@ -104,6 +104,7 @@ function statusLine(s: Status, enabled: boolean): Line {
   if (s.state === "ready") return { text: s.trial && !enabled ? tr("bots:smartChat.readyTrial") : tr("bots:smartChat.ready"), tone: "ok" };
   if (s.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "", spin: true };
   if (s.state === "waiting") return { text: tr("bots:smartChat.waiting"), tone: "" };
+  if (s.state === "missing") return { text: tr("bots:smartChat.missing"), tone: "err" };
   return { text: tr("bots:smartChat.off"), tone: "" };
 }
 
@@ -289,7 +290,9 @@ export function SmarterChat() {
     ? { text: tr("bots:smartChat.turnsOnAfter"), tone: "", spin: true }
     : dl?.done && dl.error && !m.downloaded
       ? { text: tr("bots:smartChat.downloadFailed", { reason: serverText(dl) }), tone: "err" }
-      : statusLine(d.status, d.enabled);
+      : d.replaced
+        ? { text: tr("bots:smartChat.replaced", { size: size(m.size) }), tone: "" }
+        : statusLine(d.status, d.enabled);
   const tier = d.choice?.tiers.find((t) => t.tier === d.choice!.current);
 
   const pick = (tier: string) =>

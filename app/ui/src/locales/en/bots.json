@@ -80,7 +80,8 @@
     "aiOn": "AI Conversation: on",
     "aiModel": "AI Conversation: {{model}}",
     "aiDownloading": "AI Conversation: downloading, {{pct}}%",
-    "aiProblem": "AI Conversation: not working"
+    "aiProblem": "AI Conversation: not working",
+    "aiNoModel": "AI Conversation: model not downloaded"
   },
   "smartChat": {
     "notWorking": "Not working. {{reason}} Bots use their written lines.",
@@ -88,6 +89,8 @@
     "ready": "Ready. Bots write their own replies.",
     "starting": "Starting…",
     "waiting": "On. It starts when you play.",
+    "missing": "On, but its model isn't downloaded. Bots use their written lines until you download it.",
+    "replaced": "Off. 2.0 replaced the model you used. Turn this on to download the new one ({{size}}).",
     "off": "Off",
     "title": "AI Conversation",
     "info": "When you talk to the bots, a small model on this computer writes their replies, and the short back-and-forths between them. Kills, round wins and other game events still use the written lines. Orders work as before: the game decides what a bot does, and the model only words the answer. Nothing leaves your computer. If the model is slow, isn't running or writes something odd, the bot uses a written line instead. Bad news gets an answer in the bot's own way, never a joke at the person, and someone who sounds really down always gets a plain, kind line.",

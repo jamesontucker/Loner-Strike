@@ -11,6 +11,8 @@
 //!   went away without a word) is dropped and the download carries on from what it has, with the same
 //!   tries as a dropped one. There's no limit on the whole: a slow line that keeps sending finishes.
 //! - **Pause.** The panel's Pause (one, or all) closes the connection and waits; Resume reconnects.
+//! - **Cancel.** Removing a model cancels its download (`cancel`): the transfer stops at its next
+//!   step, its `.part` is deleted and it never puts the file back afterwards.
 //! - **Disk space.** Before it starts, the space it needs plus `SPARE` has to be free where it goes;
 //!   while it runs, less than what's left plus `SPARE_RUNNING` pauses it. Either way it waits with
 //!   the reason shown ("low on space") and carries on by itself once there's room.
@@ -89,9 +91,20 @@ struct Registry {
     /// paused from the panel (by id), or all of them
     paused: Vec<String>,
     all_paused: bool,
+    /// cancelled (by id): the download going stops and deletes its part, and a fetch of the same
+    /// file that was waiting behind it gives up too. Cleared when a new fetch of that file starts.
+    cancelled: Vec<String>,
 }
 
-static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: Vec::new(), all_paused: false });
+static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: Vec::new(), all_paused: false, cancelled: Vec::new() });
+
+/// What a cancelled download returns (`is_cancelled` tells it apart).
+pub const CANCELLED: &str = "cancelled";
+
+/// The error is a cancel (the model was removed), not a failure to report.
+pub fn is_cancelled(e: &str) -> bool {
+    e == CANCELLED
+}
 
 fn with<T>(f: impl FnOnce(&mut Registry) -> T) -> T {
     f(&mut REG.lock().unwrap_or_else(|e| e.into_inner()))
@@ -109,6 +122,42 @@ fn paused(id: &str) -> bool {
     with(|r| r.all_paused || r.paused.iter().any(|p| p == id))
 }
 
+fn cancelled(id: &str) -> bool {
+    with(|r| r.cancelled.iter().any(|c| c == id))
+}
+
+/// The id a download of `dest` goes by (its file's name).
+fn id_of(dest: &Path) -> Option<String> {
+    dest.file_name().map(|n| n.to_string_lossy().to_string())
+}
+
+/// Where the download of `dest` keeps what it has so far ("<file>.part").
+pub fn part_path(dest: &Path) -> PathBuf {
+    dest.with_extension(format!("{}.part", dest.extension().and_then(|e| e.to_str()).unwrap_or("dl")))
+}
+
+/// Cancels the download of `dest`, if one is going (or waiting to start), waits up to `within` for
+/// it to stop, then deletes its part (also one an earlier run left). Err when it's still going
+/// after that (a connection that sends nothing ends within `STALL`), or the part can't be deleted.
+pub fn cancel(dest: &Path, within: Duration) -> Result<(), String> {
+    let Some(id) = id_of(dest) else { return Ok(()) };
+    with(|r| {
+        if r.items.iter().any(|i| i.id == id) && !r.cancelled.contains(&id) {
+            r.cancelled.push(id.clone());
+        }
+    });
+    let until = Instant::now() + within;
+    while with(|r| r.items.iter().any(|i| i.id == id)) {
+        if Instant::now() >= until {
+            return Err(crate::i18n::Msg::new("downloads.stillStopping", "The download of {{what}} is still stopping. Try again in a minute.").arg("what", &id).en());
+        }
+        std::thread::sleep(Duration::from_millis(if cfg!(test) { 20 } else { 200 }));
+    }
+    match std::fs::remove_file(part_path(dest)) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("{}: {e}", part_path(dest).display())),
+        _ => Ok(()),
+    }
+}
 /// Takes the item off the list when the download ends, however it ends.
 struct Listed(String);
 impl Drop for Listed {
@@ -225,11 +274,14 @@ pub fn gb(b: u64) -> String {
     }
 }
 
-/// Waits while it's paused or short of space (`left`: bytes still to come). False: never (kept for
-/// a future cancel).
-fn hold(id: &str, dir: &Path, left: u64, spare: u64) {
+/// Waits while it's paused or short of space (`left`: bytes still to come). Err(CANCELLED): it was
+/// cancelled meanwhile.
+fn hold(id: &str, dir: &Path, left: u64, spare: u64) -> Result<(), String> {
     let mut waited = false;
     loop {
+        if cancelled(id) {
+            return Err(CANCELLED.into());
+        }
         let w = if paused(id) { Some(Wait::Paused) } else { short_of_space(dir, left, spare) };
         match w {
             None => break,
@@ -243,6 +295,7 @@ fn hold(id: &str, dir: &Path, left: u64, spare: u64) {
     if waited {
         set(id, |i| i.wait = None);
     }
+    Ok(())
 }
 
 /// Downloads `url` to `dest`, checked against `sha` (sha256, hex), resumable, pausable and held
@@ -250,27 +303,41 @@ fn hold(id: &str, dir: &Path, left: u64, spare: u64) {
 pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u64)) -> Result<(), String> {
     let dir = dest.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntMakeFolderWhy", "Couldn't make the folder for {{what}} ({{reason}}).").arg("what", &what).arg("reason", &e).en())?;
-    let id = dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| what.to_string());
-    // (the same file asked twice at once: the second waits for the first, then finds it there)
+    let id = id_of(dest).unwrap_or_else(|| what.to_string());
+    // (the same file asked twice at once: the second waits for the first, then finds it there; a
+    // first one that was cancelled takes the waiting one with it)
+    let mut waited = false;
     loop {
         let fresh = with(|r| {
+            let gone = r.cancelled.contains(&id);
             if r.items.iter().any(|i| i.id == id) {
-                false
+                if gone { Some(false) } else { None }
+            } else if waited && gone {
+                Some(false)
             } else {
+                r.cancelled.retain(|c| *c != id);
                 r.items.push(Item { id: id.clone(), label: what.to_string(), got: 0, total: 0, wait: None });
-                true
+                Some(true)
             }
         });
-        if fresh {
-            break;
+        match fresh {
+            Some(true) => break,
+            Some(false) => return Err(CANCELLED.into()),
+            None => {}
         }
+        waited = true;
         std::thread::sleep(Duration::from_millis(500));
     }
     let _listed = Listed(id.clone());
     if dest.is_file() && crate::setup::fetch::sha256(dest).map(|h| h.eq_ignore_ascii_case(sha)).unwrap_or(false) {
         return Ok(());
     }
-    let part = dest.with_extension(format!("{}.part", dest.extension().and_then(|e| e.to_str()).unwrap_or("dl")));
+    let part = part_path(dest);
+    // (cancelled: what it has is deleted, and the file never goes in place)
+    fn gone(part: &Path) -> Result<(), String> {
+        let _ = std::fs::remove_file(part);
+        Err(CANCELLED.into())
+    }
     let fail = |e: String| crate::i18n::Msg::new("downloads.couldntDownload", "Couldn't download {{what}} ({{reason}}). It tries again by itself while Loner-Strike is open.").arg("what", &what).arg("reason", &e).en();
     // what an earlier try left: hashed again so the checksum carries on from there
     let mut h = Sha256::new();
@@ -294,8 +361,12 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
     }
     let mut total: u64 = 0;
     let mut tries = 0usize;
+    // (a full disk that the space check doesn't see: tried again a little apart, like a dropped connection)
+    let mut full_tries = 0usize;
     'connect: loop {
-        hold(&id, &dir, total.saturating_sub(have), SPARE_RUNNING);
+        if hold(&id, &dir, total.saturating_sub(have), SPARE_RUNNING).is_err() {
+            return gone(&part);
+        }
         set(&id, |i| i.got = have);
         // (no request timeout: STALL, the client's, is the limit, client())
         let mut req = client().get(url).header("User-Agent", "Loner-Strike/0.1");
@@ -305,7 +376,9 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
         let mut resp = match req.send() {
             Ok(r) if r.status().is_server_error() || r.status().as_u16() == 429 => {
                 if tries < WAITS.len() {
-                    retry(&id, tries);
+                    if retry(&id, tries).is_err() {
+                        return gone(&part);
+                    }
                     tries += 1;
                     continue 'connect;
                 }
@@ -314,7 +387,9 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
             Ok(r) => r,
             Err(e) => {
                 if tries < WAITS.len() {
-                    retry(&id, tries);
+                    if retry(&id, tries).is_err() {
+                        return gone(&part);
+                    }
                     tries += 1;
                     continue 'connect;
                 }
@@ -339,7 +414,9 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
             i.got = have;
         });
         // the space it needs, before it writes anything (the first time with the whole spare)
-        hold(&id, &dir, total.saturating_sub(have), if have == 0 { SPARE } else { SPARE_RUNNING });
+        if hold(&id, &dir, total.saturating_sub(have), if have == 0 { SPARE } else { SPARE_RUNNING }).is_err() {
+            return gone(&part);
+        }
         if paused(&id) {
             continue 'connect;
         }
@@ -353,7 +430,9 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
                 Err(e) => {
                     drop(out);
                     if tries < WAITS.len() {
-                        retry(&id, tries);
+                        if retry(&id, tries).is_err() {
+                            return gone(&part);
+                        }
                         tries += 1;
                         continue 'connect;
                     }
@@ -365,11 +444,21 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
                 let _ = std::fs::remove_file(&part);
                 return Err(fail("it's far bigger than expected".into()));
             }
-            if let Err(e) = out.write_all(&buf[..n]) {
+            if let Err(e) = write_chunk(&mut out, &buf[..n]) {
                 drop(out);
                 // (a full disk: held until there's room, then on from what's saved)
                 let _ = std::fs::OpenOptions::new().write(true).open(&part).and_then(|f| f.set_len(have));
-                if short_of_space(&dir, total.saturating_sub(have), SPARE_RUNNING).is_some() || e.raw_os_error() == Some(28) || e.raw_os_error() == Some(112) {
+                // (the space check sees it: held in hold() until there's room, as long as it takes)
+                if short_of_space(&dir, total.saturating_sub(have), SPARE_RUNNING).is_some() {
+                    continue 'connect;
+                }
+                // (out of space the check doesn't see: no inodes left, or a disk it can't measure.
+                // Tried again a little apart, then it stops; never a reconnect on every write)
+                if is_full(&e) && full_tries < WAITS.len() {
+                    if retry(&id, full_tries).is_err() {
+                        return gone(&part);
+                    }
+                    full_tries += 1;
                     continue 'connect;
                 }
                 return Err(fail(format!("couldn't save it: {e}")));
@@ -377,9 +466,14 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
             h.update(&buf[..n]);
             have += n as u64;
             tries = 0;
+            full_tries = 0;
             since_check += n as u64;
             set(&id, |i| i.got = have);
             progress(have);
+            if cancelled(&id) {
+                drop(out);
+                return gone(&part);
+            }
             if paused(&id) {
                 continue 'connect;
             }
@@ -391,6 +485,9 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
             }
         }
     }
+    if cancelled(&id) {
+        return gone(&part);
+    }
     let sum = hex(h);
     if !sum.eq_ignore_ascii_case(sha) {
         let _ = std::fs::remove_file(&part);
@@ -399,10 +496,62 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
     std::fs::rename(&part, dest).map_err(|e| fail(e.to_string()))
 }
 
-fn retry(id: &str, tries: usize) {
+/// The wait before another try (Err(CANCELLED): cancelled meanwhile).
+fn retry(id: &str, tries: usize) -> Result<(), String> {
     set(id, |i| i.wait = Some(Wait::Retrying));
-    std::thread::sleep(Duration::from_millis(if cfg!(test) { 20 } else { WAITS[tries] * 1000 }));
+    let until = Instant::now() + Duration::from_millis(if cfg!(test) { 20 } else { WAITS[tries] * 1000 });
+    while Instant::now() < until {
+        if cancelled(id) {
+            return Err(CANCELLED.into());
+        }
+        std::thread::sleep(Duration::from_millis(20).min(until.saturating_duration_since(Instant::now())));
+    }
     set(id, |i| i.wait = None);
+    Ok(())
+}
+
+#[cfg(test)]
+thread_local! {
+    /// (tests) this many of this thread's next writes fail as a full disk would
+    static FULL_WRITES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+fn write_chunk(out: &mut std::fs::File, b: &[u8]) -> std::io::Result<()> {
+    #[cfg(test)]
+    if FULL_WRITES.with(|n| n.get() > 0 && { n.set(n.get() - 1); true }) {
+        return Err(std::io::Error::from_raw_os_error(28));
+    }
+    out.write_all(b)
+}
+
+/// A write that failed because the disk is full (ENOSPC 28 on Unix, ERROR_DISK_FULL 112 on Windows).
+fn is_full(e: &std::io::Error) -> bool {
+    matches!(e.raw_os_error(), Some(28) | Some(112))
+}
+
+// ---- on a Linux server ----------------------------------------------------------------------
+
+/// A Linux machine's shared model files that no server's unit there names any more (another tier's,
+/// an older model's, another language's): deleted, so switching doesn't leave gigabytes behind on a
+/// small disk. `dir`: the folder as shell words ("$HOME/loner-strike/voice"), `files`: globs in it.
+/// Every Loner-Strike unit on the machine is read (servers there can differ), with sudo (units can be
+/// root's alone). One downloaded in the last hour stays: another server's setup there may be about to
+/// name it.
+pub fn prune_unnamed_sh(dir: &str, files: &[&str]) -> String {
+    prune_in_sh(dir, files, "/etc/systemd/system")
+}
+
+fn prune_in_sh(dir: &str, files: &[&str], units: &str) -> String {
+    let globs: Vec<String> = files.iter().map(|g| format!("\"{dir}\"/{g}")).collect();
+    format!(
+        "# (model files no server's unit names any more)\n\
+         for f in {}; do\n  \
+           [ -f \"$f\" ] || continue\n  \
+           sudo -n grep -qsF -- \"$f\" {units}/lonerstrike-*.service && continue\n  \
+           [ -n \"$(find \"$f\" -maxdepth 0 -mmin +60 2>/dev/null)\" ] && rm -f -- \"$f\" || true\n\
+         done\n",
+        globs.join(" ")
+    )
 }
 
 // ---- what's wanted, kept between runs --------------------------------------------------
@@ -693,6 +842,133 @@ mod tests {
         resume(Some("paused.gguf"));
         t.join().unwrap().unwrap();
         assert_eq!(std::fs::read(&dest).unwrap(), b);
+    }
+
+    fn wait_for(what: &str, f: impl Fn() -> bool) {
+        let until = Instant::now() + Duration::from_secs(10);
+        while !f() {
+            assert!(Instant::now() < until, "{what}");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
+    /// R-018: Remove cancels a download going: it stops, its part is deleted, and it never puts the
+    /// file in place afterwards. The same file asked for again later downloads as usual.
+    #[test]
+    fn a_cancelled_download_stops_and_leaves_nothing() {
+        let (b, sha) = body(4 * 1024 * 1024);
+        let (url, _) = serve(b.clone(), None, true);
+        let dir = scratch("cancelled");
+        let dest = dir.join("cancelled.gguf");
+        let (u2, s2, d2) = (url.clone(), sha.clone(), dest.clone());
+        let t = std::thread::spawn(move || fetch(&u2, &s2, &d2, "a test file", &|_| {}));
+        wait_for("it never started", || list().iter().any(|i| i.id == "cancelled.gguf" && i.got > 0));
+        assert!(part_path(&dest).exists());
+        cancel(&dest, Duration::from_secs(10)).unwrap();
+        let e = t.join().unwrap().unwrap_err();
+        assert!(is_cancelled(&e), "{e}");
+        assert!(!dest.exists() && !part_path(&dest).exists(), "nothing left behind");
+        assert!(list().iter().all(|i| i.id != "cancelled.gguf"));
+        // (asked for again: a fresh download, not cancelled)
+        fetch(&url, &sha, &dest, "a test file", &|_| {}).unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), b);
+    }
+
+    /// A paused download is cancelled too (it was waiting in hold), and one waiting behind it for the
+    /// same file gives up with it instead of starting over.
+    #[test]
+    fn a_paused_download_and_one_waiting_behind_it_are_cancelled() {
+        let (b, sha) = body(4 * 1024 * 1024);
+        let (url, _) = serve(b, None, true);
+        let dir = scratch("cancelpaused");
+        let dest = dir.join("cancelpaused.gguf");
+        let (u2, s2, d2) = (url.clone(), sha.clone(), dest.clone());
+        let first = std::thread::spawn(move || fetch(&u2, &s2, &d2, "a test file", &|_| {}));
+        wait_for("it never started", || list().iter().any(|i| i.id == "cancelpaused.gguf" && i.got > 0));
+        pause(Some("cancelpaused.gguf"));
+        wait_for("it never said paused", || list().iter().any(|i| i.id == "cancelpaused.gguf" && i.wait == Some(Wait::Paused)));
+        let d3 = dest.clone();
+        let second = std::thread::spawn(move || fetch(&url, &sha, &d3, "a test file", &|_| {}));
+        std::thread::sleep(Duration::from_millis(100));
+        cancel(&dest, Duration::from_secs(10)).unwrap();
+        assert!(is_cancelled(&first.join().unwrap().unwrap_err()));
+        assert!(is_cancelled(&second.join().unwrap().unwrap_err()), "the one waiting behind it doesn't start it again");
+        assert!(!dest.exists() && !part_path(&dest).exists());
+    }
+
+    /// Cancel with nothing going deletes what an earlier run left; part_path is fetch's own name for it.
+    #[test]
+    fn cancel_with_nothing_going_deletes_a_leftover_part() {
+        let dir = scratch("leftover");
+        let dest = dir.join("leftover.gguf");
+        assert_eq!(part_path(&dest), dir.join("leftover.gguf.part"));
+        std::fs::write(part_path(&dest), b"half").unwrap();
+        cancel(&dest, Duration::ZERO).unwrap();
+        assert!(!part_path(&dest).exists());
+        cancel(&dest, Duration::ZERO).unwrap();
+    }
+
+    /// R-047: a full disk the space check doesn't see (no inodes left, a disk it can't measure) is
+    /// tried again a little apart, then the download stops with the reason. It used to reconnect on
+    /// every failed write, with no pause and no end.
+    #[test]
+    fn a_full_disk_the_check_doesnt_see_is_tried_a_few_times_then_stops() {
+        assert!(is_full(&std::io::Error::from_raw_os_error(28)) && is_full(&std::io::Error::from_raw_os_error(112)));
+        assert!(!is_full(&std::io::Error::from_raw_os_error(5)));
+        let (b, sha) = body(1024 * 1024);
+        let (url, count) = serve(b.clone(), None, false);
+        let dir = scratch("fulldisk");
+        let dest = dir.join("fulldisk.gguf");
+        let run = |full: usize| {
+            let (u, s, d) = (url.clone(), sha.clone(), dest.clone());
+            let (tx, rx) = std::sync::mpsc::channel();
+            std::thread::spawn(move || {
+                FULL_WRITES.with(|n| n.set(full));
+                let _ = tx.send(fetch(&u, &s, &d, "a test file", &|_| {}));
+            });
+            rx.recv_timeout(Duration::from_secs(30)).expect("it never ended: a reconnect loop")
+        };
+        // (full twice, then room: it carries on and finishes)
+        run(2).unwrap();
+        assert_eq!(std::fs::read(&dest).unwrap(), b);
+        assert_eq!(count.swap(0, Ordering::SeqCst), 3);
+        std::fs::remove_file(&dest).unwrap();
+        // (always full: a few tries, then it stops and says why)
+        let e = run(usize::MAX).unwrap_err();
+        assert!(e.contains("couldn't save it"), "{e}");
+        assert_eq!(count.load(Ordering::SeqCst), 1 + WAITS.len(), "one try and WAITS more, no more");
+    }
+
+    /// R-052: on a Linux machine, the model files no server's unit names any more go (another tier's,
+    /// another language's); the ones a unit names stay, whichever server's, and so does one that just
+    /// came (another server's setup may be about to name it)
+    #[test]
+    fn a_linux_machine_keeps_only_the_models_its_units_name() {
+        let Ok(probe) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg("true").status() else { return };
+        assert!(probe.success());
+        let dir = scratch("prune");
+        let (models, units) = (dir.join("models"), dir.join("units"));
+        std::fs::create_dir_all(&models).unwrap();
+        std::fs::create_dir_all(&units).unwrap();
+        let unix = |p: &Path| p.to_string_lossy().replace('\\', "/");
+        for f in ["light.gguf", "full.gguf", "ggml-base.en.bin", "ggml-base.bin", "new.gguf", "going.gguf.part", "notes.txt"] {
+            std::fs::write(models.join(f), b"x").unwrap();
+        }
+        let m = unix(&models);
+        std::fs::write(units.join("lonerstrike-a-chatty.service"), format!("ExecStart=/x/llama-server -m {m}/full.gguf --port 1\n")).unwrap();
+        std::fs::write(units.join("lonerstrike-b-voice.service"), format!("ExecStart=/x/ls-voice --model {m}/ggml-base.bin\n")).unwrap();
+        let sh = format!(
+            "set -eu\nsudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\ncd \"{m}\" && touch -t 202001010000 light.gguf full.gguf ggml-base.en.bin ggml-base.bin going.gguf.part notes.txt\n{}",
+            prune_in_sh(&m, &["*.gguf", "ggml-*.bin"], &unix(&units))
+        );
+        let out = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg(&sh).output().unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let left = |f: &str| models.join(f).exists();
+        assert!(!left("light.gguf") && !left("ggml-base.en.bin"), "the ones no unit names go");
+        assert!(left("full.gguf") && left("ggml-base.bin"), "the ones a unit names stay");
+        assert!(left("new.gguf"), "one that just came stays");
+        assert!(left("going.gguf.part") && left("notes.txt"), "only the models");
+        assert!(prune_unnamed_sh("$HOME/loner-strike/chatty", &["*.gguf"]).contains("\"$HOME/loner-strike/chatty\"/*.gguf; do") && prune_unnamed_sh("$HOME/x", &["*.gguf"]).contains("/etc/systemd/system/lonerstrike-*.service"));
     }
 
     #[test]

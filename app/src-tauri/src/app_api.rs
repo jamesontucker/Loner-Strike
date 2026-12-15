@@ -61,9 +61,17 @@ pub struct Settings {
     /// the AI Conversation model to use (catalog id)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub smart_chat_model: Option<String>,
+    /// AI Conversation was on with a model this version replaced (1.1's): turned off, and the Bots
+    /// page says why until it's turned on or off again
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub smart_chat_replaced: bool,
     /// asked once about downloading the order model (orders.rs)
     #[serde(default)]
     pub orders_asked: bool,
+    /// the order model was removed, or "No" was the answer to getting it: never downloaded by
+    /// itself again (Download, picking a size or "Yes" clears it)
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub orders_declined: bool,
     /// the order model's size, when it was picked ("small", "big"), and how long a line waits for
     /// the small one on this computer, as measured (ms): by where it ran ("gpu", "cpu") in
     /// orders_ms_on; orders_ms is the one measurement of builds before that, place unknown
@@ -146,6 +154,14 @@ static SETTINGS: std::sync::Mutex<()> = std::sync::Mutex::new(());
 pub fn load_settings() -> Settings {
     let p = settings_path();
     let mut s: Settings = match crate::sys::read_text(&p) {
+        Ok(Some(t)) if from_before_2_0(&t) && !UPGRADING.with(|u| u.get()) => match serde_json::from_str::<Settings>(&t) {
+            // (1.x's settings: what 2.0 added gets what the player had, saved once)
+            Ok(_) => upgrade_from_1_x(),
+            Err(_) => {
+                crate::sys::set_aside(&p);
+                Settings::default()
+            }
+        },
         Ok(Some(t)) => serde_json::from_str(&t).unwrap_or_else(|_| {
             crate::sys::set_aside(&p);
             Settings::default()
@@ -170,7 +186,11 @@ pub fn edit_settings(f: impl FnOnce(&mut Settings)) -> Settings {
     // read again under the lock: load_settings may have written a new token
     match crate::sys::read_text(&settings_path()) {
         Ok(Some(t)) => {
-            if let Ok(fresh) = serde_json::from_str::<Settings>(&t) {
+            if let Ok(mut fresh) = serde_json::from_str::<Settings>(&t) {
+                // (1.x's settings that couldn't be saved upgraded before: never saved without it)
+                if from_before_2_0(&t) {
+                    from_1_x(&mut fresh);
+                }
                 s = fresh;
             }
         }
@@ -181,6 +201,39 @@ pub fn edit_settings(f: impl FnOnce(&mut Settings)) -> Settings {
     f(&mut s);
     save_settings(&s);
     s
+}
+
+/// settings.json from 1.x: 2.0 always writes its "voice" (voice commands' language), which 1.x's
+/// settings never had or held as a word anywhere.
+fn from_before_2_0(text: &str) -> bool {
+    !text.contains("\"voice\"")
+}
+
+/// 1.x's settings, upgraded once and saved (under the lock, read again there). Returns them.
+fn upgrade_from_1_x() -> Settings {
+    let _g = SETTINGS.lock().unwrap_or_else(|e| e.into_inner());
+    let Ok(Some(t)) = crate::sys::read_text(&settings_path()) else { return Settings::default() };
+    let Ok(mut s) = serde_json::from_str::<Settings>(&t) else { return Settings::default() };
+    if from_before_2_0(&t) {
+        from_1_x(&mut s);
+        save_settings(&s);
+    }
+    s
+}
+
+thread_local! {
+    /// upgrading now on this thread (what it looks at never starts it again)
+    static UPGRADING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// What 2.0 added, as the player had it in 1.x: voice commands stay in English for someone who
+/// used them (1.1's speech model was English only), not the app's language (voice.rs).
+fn from_1_x(s: &mut Settings) {
+    if UPGRADING.with(|u| u.replace(true)) {
+        return;
+    }
+    crate::voice::from_1_x(&mut s.voice);
+    UPGRADING.with(|u| u.set(false));
 }
 
 /// Remembers which game or server the panel controls.
@@ -1277,6 +1330,21 @@ fn remove_dir_except(d: &std::path::Path, keep: &[&str]) -> Vec<String> {
         }
     }
     failed
+}
+
+#[cfg(test)]
+mod upgrade_tests {
+    /// R-020: 1.x's settings are told apart by the voice choice 2.0 always writes, so an upgrade is
+    /// seen once and only then (1.1.0's own fields, and a 2.0 file saved with the choice unset)
+    #[test]
+    fn settings_from_1_x_are_told_apart() {
+        let v1_1 = r#"{"phone": false, "token": "abcdefghijkmnpqrstu", "game_hl": "C:\\Games\\Half-Life", "smart_chat": true, "smart_chat_model": "ls-chat-run12b", "mcp": false}"#;
+        assert!(super::from_before_2_0(v1_1));
+        let now = serde_json::to_string_pretty(&super::Settings::default()).unwrap();
+        assert!(!super::from_before_2_0(&now), "2.0 always writes the voice choice: {now}");
+        let parsed: super::Settings = serde_json::from_str(v1_1).unwrap();
+        assert!(parsed.voice.lang.is_empty(), "1.x's settings load, with Automatic until upgraded");
+    }
 }
 
 #[cfg(test)]

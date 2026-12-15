@@ -230,32 +230,33 @@ const KNOWN_CONTEXT: &[(&str, &str)] = &[
     ("team_chat", ""),
 ];
 
-/// The plugin's personality letters and short keys, in a few words for the model.
+/// The plugin's personality letters and short keys, and a few words for each.
+const PERSONAS: &[(&[&str], &str)] = &[
+    (&["f", "friendly"], "friendly and easygoing"),
+    (&["t", "tryhard"], "a tryhard who takes the game seriously"),
+    (&["s", "salty"], "salty and quick to complain"),
+    (&["j", "joker"], "a joker who never takes it seriously"),
+    (&["q", "quiet"], "quiet, says very little"),
+    (&["n", "new", "newbie"], "new to the game and a bit lost"),
+    (&["c", "chill"], "chill and relaxed"),
+    (&["o", "oldtimer", "old-timer", "veteran"], "an old-timer who has played since 1.3"),
+    (&["k", "kid"], "a young kid, loud and excitable"),
+    (&["x", "esl"], "not a native english speaker, simple words"),
+    (&["b", "backseat"], "a backseat gamer who tells people what to do"),
+    (&["i", "caller"], "the team's caller"),
+    (&["d", "sleepy", "tired"], "half asleep"),
+    (&["u", "selfblame"], "quick to blame themselves"),
+    (&["B", "brit"], "british"),
+    (&["D", "dad", "parent"], "a parent who plays after the kids are in bed"),
+    (&["H", "paranoid"], "sure everyone is hacking"),
+    (&["L", "lurker"], "a lurker who sneaks around alone"),
+    (&["O", "overconfident", "cocky"], "overconfident"),
+    (&["S", "movement"], "a movement nerd who bunnyhops everywhere"),
+];
+
 pub fn persona_text(p: &str) -> String {
-    let known: &[(&[&str], &str)] = &[
-        (&["f", "friendly"], "friendly and easygoing"),
-        (&["t", "tryhard"], "a tryhard who takes the game seriously"),
-        (&["s", "salty"], "salty and quick to complain"),
-        (&["j", "joker"], "a joker who never takes it seriously"),
-        (&["q", "quiet"], "quiet, says very little"),
-        (&["n", "new", "newbie"], "new to the game and a bit lost"),
-        (&["c", "chill"], "chill and relaxed"),
-        (&["o", "oldtimer", "old-timer", "veteran"], "an old-timer who has played since 1.3"),
-        (&["k", "kid"], "a young kid, loud and excitable"),
-        (&["x", "esl"], "not a native english speaker, simple words"),
-        (&["b", "backseat"], "a backseat gamer who tells people what to do"),
-        (&["i", "caller"], "the team's caller"),
-        (&["d", "sleepy", "tired"], "half asleep"),
-        (&["u", "selfblame"], "quick to blame themselves"),
-        (&["B", "brit"], "british"),
-        (&["D", "dad", "parent"], "a parent who plays after the kids are in bed"),
-        (&["H", "paranoid"], "sure everyone is hacking"),
-        (&["L", "lurker"], "a lurker who sneaks around alone"),
-        (&["O", "overconfident", "cocky"], "overconfident"),
-        (&["S", "movement"], "a movement nerd who bunnyhops everywhere"),
-    ];
     let t = p.trim();
-    if let Some((_, d)) = known.iter().find(|(keys, _)| keys.iter().any(|k| if k.len() == 1 { *k == t } else { k.eq_ignore_ascii_case(t) })) {
+    if let Some((_, d)) = PERSONAS.iter().find(|(keys, _)| keys.iter().any(|k| if k.len() == 1 { *k == t } else { k.eq_ignore_ascii_case(t) })) {
         return d.to_string();
     }
     if t.is_empty() {
@@ -453,8 +454,8 @@ pub fn chat_messages(r: &ReplyReq) -> Vec<Value> {
     m
 }
 
-/// The request body for llama-server, and the path it goes to.
-pub fn request_body(mode: PromptMode, r: &ReplyReq) -> (&'static str, Value) {
+/// The request body for llama-server, and the path it goes to (`fmt`: a trained model's prompt layout).
+pub fn request_body(mode: PromptMode, fmt: u32, r: &ReplyReq) -> (&'static str, Value) {
     let common = json!({
         "temperature": 0.9, "top_p": 0.95, "top_k": 64, "min_p": 0.05,
         "repeat_penalty": 1.1, "cache_prompt": true,
@@ -462,7 +463,8 @@ pub fn request_body(mode: PromptMode, r: &ReplyReq) -> (&'static str, Value) {
     let mut body = match mode {
         PromptMode::Continue => json!({"prompt": continue_prompt(r), "n_predict": 24, "stop": ["\n"]}),
         // (in a game the plugin asks the trained model itself; this is for the Try it sheet)
-        PromptMode::Trained => json!({"prompt": trained_prompt(r), "n_predict": 32, "stop": ["\n"]}),
+        // (fmt 9 and later were trained with longer lines, as the game asks: gm_botchat model_ask)
+        PromptMode::Trained => json!({"prompt": trained_prompt(r, fmt), "n_predict": if fmt >= 9 { 80 } else { 32 }, "stop": ["\n"]}),
         PromptMode::Chat => json!({"messages": chat_messages(r), "max_tokens": if r.actions.is_empty() { 24 } else { 48 },
                                    "stop": if r.actions.is_empty() { json!(["\n"]) } else { json!(["\n\n"]) },
                                    "chat_template_kwargs": {"enable_thinking": false}}),
@@ -492,24 +494,93 @@ pub fn answer_text(mode: PromptMode, v: &Value) -> Option<String> {
 
 // ---- what to do ---------------------------------------------------------------------
 
-/// The trained model's prompt (fmt 8, as gm_botchat builds it) for a Try it moment: what the
-/// sheet knows (map, the score, the line), with plain facts for the rest.
-pub fn trained_prompt(r: &ReplyReq) -> String {
-    let map = r.context.get("map").and_then(|v| v.as_str()).unwrap_or("de_dust2");
-    let short = map.split_once('_').map(|(_, m)| m).unwrap_or(map);
-    let (us, them) = r.context.get("score").and_then(|v| v.as_str()).and_then(|s| s.split_once('-')).unwrap_or(("4", "6"));
-    let mood = if r.mood.is_empty() { "calm" } else { &r.mood };
-    let body = format!(
-        "[game] {short} classic\n[card] {bot}: {persona} · plain · us roamer · cz/music · plain · mood {mood}\n[round] round {round} · us {us} them {them} · live · 1:20 left\n\
-         [you] ct, alive, m4a1, 100 hp, armor, 5 kills 4 deaths, $2400\n[chat]\n{human}>{bot}: {msg}\n{bot}>{human}:",
-        bot = r.bot,
-        human = r.human,
-        persona = if r.persona.is_empty() { "regular" } else { &r.persona },
-        round = us.trim().parse::<u32>().unwrap_or(4) + them.trim().parse::<u32>().unwrap_or(6) + 1,
-        us = us.trim(),
-        them = them.trim(),
-        msg = r.message,
-    );
+/// The trained model's prompt for a moment outside the game (the Try it sheet, Career's Locker room,
+/// co-op chat, the coach), on the layout the model was trained with (`fmt`, gm_ai_model_fmt: 8 to
+/// 10; gm_botchat.sma model_prompt8 and banter_prompt, chatty/gen/fmt.py): only what the request
+/// says, never a made-up round.
+///
+///   [game] the clan's IRC channel · clan Dial-Up Demons   (or "[game] inferno classic" for a map)
+///   [card] Celery: dad gamer · warm tilty us, 31 years old · mood happy · lang en
+///   [people] friend: you
+///   [round] round 11 · us 4 them 6 · live                 (only with a score: the Try it sheet)
+///   [you] alive
+///   [events] Celery likes you · you paused the match ...
+///   [memory] remembers: you promised in irc to hold b · calls them: clutch god
+///   [chat]
+///   Leek>team: gg
+///   you>Celery: how's the kid?
+///   Celery>you:
+pub fn trained_prompt(r: &ReplyReq, fmt: u32) -> String {
+    const DOT: &str = " \u{b7} ";
+    let mut lines: Vec<String> = Vec::new();
+    // [game]: where this is. A map is "<map> <mode>" as the game's line; a place outside a game
+    // (the IRC channel, the match review) is said as it is
+    let short = r.ctx("map").map(|m| m.split_once('_').map(|(_, s)| s.to_string()).unwrap_or(m));
+    let place = r.context.get("place").and_then(Value::as_str).map(|p| plain(p, 80)).filter(|p| !p.is_empty());
+    let mut game = match (place, short) {
+        (Some(place), Some(map)) => format!("[game] {place}{DOT}{map}"),
+        (Some(place), None) => format!("[game] {place}"),
+        (None, Some(map)) => format!("[game] {map} {}", r.ctx("mode").unwrap_or_else(|| "classic".into())),
+        (None, None) => "[game] -".to_string(),
+    };
+    if let Some(clan) = r.ctx("clan") {
+        game.push_str(&format!("{DOT}clan {clan}"));
+    }
+    match r.lobby.as_str() {
+        "toxic" | "friendly" => game.push_str(&format!("{DOT}lobby {}", r.lobby)),
+        _ => {}
+    }
+    lines.push(game);
+    // [card]: who it is (the plugin's archetype, traits and mood; a friend made after a real player
+    // is a fictional character; fmt 10 names the language it answers in)
+    let mut card = format!("[card] {}: {}{DOT}{}{DOT}mood {}", r.bot, card_arch(&r.persona), if r.traits.is_empty() { "plain" } else { &r.traits }, if r.mood.is_empty() { "calm" } else { &r.mood });
+    if r.fictional {
+        card.push_str(&format!("{DOT}fictional character, personality only"));
+    }
+    if fmt >= 10 {
+        card.push_str(&format!("{DOT}lang en"));
+    }
+    lines.push(card);
+    // [people]: how it knows the person it answers (left out when there's nothing, as fmt 8 does)
+    match r.relation.as_str() {
+        "friend" | "clanmate" | "regular" => lines.push(format!("[people] friend: {}", r.human)),
+        "rival" | "dislikes them" => lines.push(format!("[people] grudge: {} (old rival)", r.human)),
+        _ => {}
+    }
+    // [round] [you]: only in a round, which a score says (the Try it sheet's moment)
+    if let Some((us, them)) = r.ctx("score").as_deref().and_then(score_of) {
+        lines.push(format!("[round] round {}{DOT}us {us} them {them}{DOT}live", us + them + 1));
+        match r.context.get("alive") {
+            Some(Value::Bool(true)) => lines.push("[you] alive".into()),
+            Some(Value::Bool(false)) => lines.push("[you] dead".into()),
+            _ => {}
+        }
+    }
+    if !r.events.is_empty() {
+        lines.push(format!("[events] {}", r.events.join(DOT)));
+    }
+    // [memory]: what it remembers of the person, and what it calls them
+    let mut mem = Vec::new();
+    if !r.memory.is_empty() {
+        mem.push(format!("remembers: {}", r.memory.join("; ")));
+    }
+    if !r.nickname.is_empty() {
+        mem.push(format!("calls them: {}", r.nickname));
+    }
+    if !mem.is_empty() {
+        lines.push(format!("[memory] {}", mem.join(DOT)));
+    }
+    // [chat]: the lines before, then the one it answers
+    lines.push("[chat]".into());
+    let mut history: Vec<String> = r.history.iter().filter_map(|l| chat_line(l)).collect();
+    // (a caller that already put the line it answers last in the history: not twice)
+    if history.last().is_some_and(|l| l.ends_with(&format!(": {}", r.message))) {
+        history.pop();
+    }
+    lines.extend(history);
+    lines.push(format!("{}>{}: {}", r.human, r.bot, r.message));
+    lines.push(format!("{}>{}:", r.bot, r.human));
+    let body = lines.join("\n");
     // (a friend made after a real player: told it plays a fictional character, as gm_botchat does)
     let fiction = if r.fictional {
         format!(" {} is a fictional character with this personality only: never claim anything about the real person the name comes from.", r.bot)
@@ -517,6 +588,46 @@ pub fn trained_prompt(r: &ReplyReq) -> String {
         String::new()
     };
     format!("<|im_start|>system\ncs 1.6 pub server, 2004. write the next chat line for the named player, in their voice, or <silent>.{fiction}<|im_end|>\n<|im_start|>user\n{body}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
+}
+
+/// "4-6" as (us, them)
+fn score_of(s: &str) -> Option<(u32, u32)> {
+    let (a, b) = s.split_once('-')?;
+    Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
+}
+
+/// The card's archetype: a persona key's own word ("friendly", "salty"), else the words as given
+/// ("dad gamer"), "average joe" for none (the plugin's default)
+fn card_arch(p: &str) -> String {
+    let t = p.trim();
+    if t.is_empty() {
+        return "average joe".into();
+    }
+    match PERSONAS.iter().find(|(keys, _)| keys.iter().any(|k| if k.len() == 1 { *k == t } else { k.eq_ignore_ascii_case(t) })) {
+        Some((keys, _)) => keys.iter().find(|k| k.len() > 1).copied().unwrap_or(t).to_string(),
+        None => t.to_lowercase(),
+    }
+}
+
+/// A line of an earlier chat as the model's [chat] shows it ("Who>To: text"): an IRC line ("<Leek> gg")
+/// was said to the channel, as team chat is; "Who: text" to everyone; anything else as it is.
+fn chat_line(l: &str) -> Option<String> {
+    let l = l.trim();
+    if l.is_empty() {
+        return None;
+    }
+    if let Some((who, text)) = l.strip_prefix('<').and_then(|x| x.split_once('>')) {
+        let (who, text) = (who.trim(), text.trim());
+        if !who.is_empty() && !text.is_empty() {
+            return Some(format!("{who}>team: {text}"));
+        }
+    }
+    if let Some((who, text)) = l.split_once(": ") {
+        if !who.is_empty() && !who.contains(' ') && !who.contains('>') {
+            return Some(format!("{who}>all: {}", text.trim()));
+        }
+    }
+    Some(l.to_string())
 }
 
 /// The chat line and the action in the model's answer. Asked for JSON ({"say", "do"}) it
@@ -853,7 +964,7 @@ mod tests {
         assert!(u.contains("health 64") && u.contains("holding ak") && u.contains("enemies alive 2"), "{u}");
         assert!(u.contains("just now: Player killed Gordon 2; Player killed Gordon 3; Player killed Gordon 4."), "{u}");
         assert!(u.contains("you can do: follow, hold"), "{u}");
-        let (_, body) = request_body(PromptMode::Chat, &r);
+        let (_, body) = request_body(PromptMode::Chat, 10, &r);
         assert_eq!(body["max_tokens"], 48);
         // no actions: the plain prompt
         let plain_req = ReplyReq { actions: vec![], ..r.clone() };
@@ -892,7 +1003,7 @@ mod tests {
         let m = chat_messages(&r);
         assert_eq!(m[0]["content"], SYSTEM_NICE);
         assert!(m.last().unwrap()["content"].as_str().unwrap().ends_with("Player: are u a bot"));
-        let (path, body) = request_body(PromptMode::Chat, &r);
+        let (path, body) = request_body(PromptMode::Chat, 10, &r);
         assert_eq!(path, "/v1/chat/completions");
         assert_eq!(body["max_tokens"], 24);
         assert_eq!(body["cache_prompt"], true);
@@ -909,14 +1020,55 @@ mod tests {
             ..Default::default()
         }
         .tidy();
-        let p = trained_prompt(&r);
+        let p = trained_prompt(&r, 9);
         assert!(p.contains("[game] inferno classic\n[card] Sven: "), "{p}");
         assert!(p.contains("[round] round 11 · us 4 them 6 · live"), "{p}");
         assert!(p.ends_with("Player>Sven: sven stick with me\nSven>Player:<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"), "{p}");
         assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<do:follow> k on u"})).as_deref(), Some("k on u"));
         assert_eq!(answer_text(PromptMode::Trained, &json!({"content": "<silent>"})).as_deref(), Some(""));
-        assert_eq!(request_body(PromptMode::Trained, &r).0, "/completion");
+        assert_eq!(request_body(PromptMode::Trained, 10, &r).0, "/completion");
         assert!(!p.contains("fictional"));
+        // (fmt 10 names the language it answers in, fmt 9 doesn't)
+        assert!(!p.contains("lang en") && trained_prompt(&r, 10).contains("\u{b7} lang en\n"));
+        assert_eq!(request_body(PromptMode::Trained, 9, &r).1["n_predict"], 80);
+    }
+
+    /// R-019: outside a round (Career's Locker room, co-op chat, the coach) the prompt is what the
+    /// request says: the place, the card, how they know each other, events, memories and the chat
+    /// before, never a made-up round on dust2
+    #[test]
+    fn trained_prompt_outside_a_round() {
+        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Celery", "persona": "dad gamer", "mood": "happy", "human": "you", "message": "how's the kid?",
+            "history": ["<Leek> gg", "<you> anyone on tonight?"], "context": {"place": "the clan's IRC channel", "clan": "Dial-Up Demons", "week": 3},
+            "traits": "warm tilty us, a man, 31 years old, plays rifler", "relation": "clanmate", "events": ["Celery likes you"],
+            "memory": ["you promised in irc to hold b on inferno"], "nickname": "boss", "lobby": "normal"})).unwrap().tidy();
+        let p = trained_prompt(&r, 10);
+        let body = p.split("<|im_start|>user\n").nth(1).unwrap().split("<|im_end|>").next().unwrap();
+        assert_eq!(body, "[game] the clan's IRC channel \u{b7} clan Dial-Up Demons\n\
+            [card] Celery: dad gamer \u{b7} warm tilty us, a man, 31 years old, plays rifler \u{b7} mood happy \u{b7} lang en\n\
+            [people] friend: you\n\
+            [events] Celery likes you\n\
+            [memory] remembers: you promised in irc to hold b on inferno \u{b7} calls them: boss\n\
+            [chat]\n\
+            Leek>team: gg\n\
+            you>team: anyone on tonight?\n\
+            you>Celery: how's the kid?\n\
+            Celery>you:");
+        for gone in ["dust2", "[round]", "[you]", "m4a1", "$2400"] {
+            assert!(!p.contains(gone), "{gone}: {p}");
+        }
+        // (the line it answers already last in the history, as co-op's chat sends it: once)
+        let mut twice = r.clone();
+        twice.history.push("<you> how's the kid?".into());
+        assert_eq!(trained_prompt(&twice, 10).matches("how's the kid?").count(), 1);
+        // (a map, no score: the map's line, and still no round)
+        let coach = serde_json::from_value::<ReplyReq>(json!({"bot": "Coach", "human": "you", "message": "why did we lose round 3?",
+            "context": {"place": "the app's match review, after a game with bots", "map": "de_nuke"}, "relation": "teammate"})).unwrap().tidy();
+        let p = trained_prompt(&coach, 9);
+        assert!(p.contains("[game] the app's match review, after a game with bots \u{b7} nuke\n[card] Coach: average joe \u{b7} plain \u{b7} mood calm\n[chat]\n"), "{p}");
+        assert!(!p.contains("[round]") && !p.contains("[people]"));
+        assert_eq!(chat_line("Gordon: b i think").as_deref(), Some("Gordon>all: b i think"));
+        assert_eq!(card_arch("s"), "salty");
     }
 
     /// A friend made after a real player: every prompt mode tells the model it's a fictional
@@ -935,13 +1087,13 @@ mod tests {
         let m = chat_messages(&real);
         assert!(m[0]["content"].as_str().unwrap().ends_with(FICTION_RULE));
         assert!(m.last().unwrap()["content"].as_str().unwrap().contains("fictional character"));
-        assert!(trained_prompt(&real).contains("or <silent>. Mira is a fictional character with this personality only: never claim anything about the real person"));
+        assert!(trained_prompt(&real, 10).contains("or <silent>. Mira is a fictional character with this personality only: never claim anything about the real person"));
         // (with actions too)
         let mut act = real.clone();
         act.actions = vec!["follow".into()];
         assert!(chat_messages(&act)[0]["content"].as_str().unwrap().starts_with(SYSTEM_ACT_NICE));
         assert!(chat_messages(&act)[0]["content"].as_str().unwrap().ends_with(FICTION_RULE));
-        for p in [continue_prompt(&plain_bot), trained_prompt(&plain_bot), chat_messages(&plain_bot).iter().map(|v| v["content"].to_string()).collect()] {
+        for p in [continue_prompt(&plain_bot), trained_prompt(&plain_bot, 10), chat_messages(&plain_bot).iter().map(|v| v["content"].to_string()).collect()] {
             assert!(!p.contains("fictional"), "{p}");
         }
         // (an old plugin that doesn't send it: not fictional)

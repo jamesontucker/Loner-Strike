@@ -575,15 +575,18 @@ pub(crate) fn fetch_model() {
         with_run(|r| {
             r.downloads.remove("model");
             r.failed = None;
+            // (cancelled by Remove: nothing went wrong)
             if let Err(e) = result {
-                r.errors.insert("model", e);
+                if !crate::downloads::is_cancelled(&e) {
+                    r.errors.insert("model", e);
+                }
             }
         });
     });
 }
 
-/// Live lines off, ls-tts stopped (Windows can't delete a file in use), then the files deleted.
-/// A download still going is waited for (up to a minute), so it can't put its file back after.
+/// Live lines off, ls-tts stopped (Windows can't delete a file in use), a download going cancelled
+/// (it stops, deletes what it had and never puts the file back), then the files and parts deleted.
 fn remove_model() -> Result<(), String> {
     crate::downloads::done("live");
     edit_settings(|s| {
@@ -593,13 +596,28 @@ fn remove_model() -> Result<(), String> {
     if let Some(x) = with_run(|r| r.run.take()) {
         crate::sys::stop_child(x.child, Duration::from_secs(2));
     }
-    let until = Instant::now() + Duration::from_secs(60);
-    while with_run(|r| r.downloads.contains_key("model")) && Instant::now() < until {
-        std::thread::sleep(Duration::from_millis(250));
+    // (cancelled again until fetch_model's thread is done: it may be between the two files. A
+    // connection that sends nothing ends within STALL: the most this waits)
+    let until = Instant::now() + crate::downloads::STALL + Duration::from_secs(20);
+    loop {
+        let mut going = with_run(|r| r.downloads.contains_key("model")).then(String::new);
+        for f in FILES {
+            if let Err(e) = crate::downloads::cancel(&f.path(), Duration::ZERO) {
+                going = Some(e);
+            }
+        }
+        match going {
+            None => break,
+            Some(e) if Instant::now() >= until => return Err(if e.is_empty() { crate::i18n::Msg::new("botvoice.modelStillStopping", "The voice model's download is still stopping. Try again in a minute.").en() } else { e }),
+            Some(_) => std::thread::sleep(Duration::from_millis(100)),
+        }
     }
+    with_run(|r| {
+        r.errors.remove("model");
+    });
     let mut failed = Vec::new();
     for f in FILES {
-        for p in [f.path(), f.path().with_extension("part")] {
+        for p in [f.path(), crate::downloads::part_path(&f.path())] {
             match std::fs::remove_file(&p) {
                 Err(e) if e.kind() != std::io::ErrorKind::NotFound => failed.push(format!("{}: {e}", p.display())),
                 _ => {}

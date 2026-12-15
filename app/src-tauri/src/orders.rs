@@ -86,7 +86,7 @@ impl Size {
 }
 
 /// The one before it (1.0 to 1.1): deleted
-const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
+pub(crate) const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
 
 struct Running {
     child: Child,
@@ -213,10 +213,28 @@ pub fn here() -> bool {
     model().is_some()
 }
 
-/// What it adds to a download of voice commands or AI Conversation: its size, nothing once it's here.
+/// What it adds to a download of voice commands or AI Conversation: its size, nothing once it's here
+/// (or once it was removed or turned down: then only its own Download gets it).
 pub fn extra_bytes() -> u64 {
     let p = picked();
-    if p.offered() && !here() { p.bytes } else { 0 }
+    if p.offered() && !here() && !declined() { p.bytes } else { 0 }
+}
+
+/// Removed, or "No" to getting it: it never comes by itself (orders_declined).
+fn declined() -> bool {
+    load_settings().orders_declined
+}
+
+/// Whether a download it starts by itself may go now (not removed or turned down, the question answered).
+fn may_fetch_by_itself() -> bool {
+    let s = load_settings();
+    fetch_allowed(s.orders_declined, s.orders_asked, !s.orders_asked && (crate::voice::installed() || crate::smartchat::any_model()))
+}
+
+/// `declined`: removed or "No"; `asked`: the question was answered; `had_before`: voice commands or
+/// AI Conversation is here (someone who had them before it came, who gets the question).
+fn fetch_allowed(declined: bool, asked: bool, had_before: bool) -> bool {
+    !declined && (asked || !had_before)
 }
 
 fn fetch(s: &Size, progress: &dyn Fn(u64)) {
@@ -224,14 +242,16 @@ fn fetch(s: &Size, progress: &dyn Fn(u64)) {
     crate::downloads::want("orders", &[]);
     match crate::smartchat::runtime::download(s.url, s.sha, &s.path(), "the order model", progress) {
         Ok(()) => crate::downloads::done("orders"),
+        Err(e) if crate::downloads::is_cancelled(&e) => {}
         Err(e) => eprintln!("order model: {e}"),
     }
 }
 
 /// Started again from the wanted list (downloads.rs): the size for this computer, in the background.
+/// False (dropped from the list) when it was removed or turned down since.
 pub(crate) fn resume_download() -> bool {
     let p = picked();
-    if !p.offered() || here() {
+    if !p.offered() || here() || declined() {
         return false;
     }
     download(p);
@@ -248,19 +268,37 @@ pub fn fetch_along(progress: &dyn Fn(u64)) {
 /// Neither voice commands nor AI Conversation is downloaded any more: it goes too.
 pub fn drop_if_unused() {
     if !crate::voice::installed() && !crate::smartchat::any_model() {
-        remove();
+        if let Err(e) = remove() {
+            eprintln!("order model: {e}");
+        }
     }
 }
 
-fn remove() {
+/// Deletes both sizes and what a download of either has so far (a download going is cancelled
+/// first, so it can't put its file back).
+fn remove() -> Result<(), String> {
     crate::downloads::done("orders");
     // (stopped first: Windows can't delete a file in use)
     if let Some(x) = with_run(|r| r.run.take()) {
         crate::sys::stop_child(x.child, Duration::from_secs(2));
     }
+    delete_files()
+}
+
+fn delete_files() -> Result<(), String> {
+    // (a connection that sends nothing ends within STALL: the most a cancel waits)
+    let within = crate::downloads::STALL + Duration::from_secs(20);
+    let mut failed = Vec::new();
     for s in SIZES {
-        let _ = std::fs::remove_file(s.path());
+        if let Err(e) = crate::downloads::cancel(&s.path(), within) {
+            failed.push(e);
+        }
+        match std::fs::remove_file(s.path()) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => failed.push(format!("{}: {e}", s.path().display())),
+            _ => {}
+        }
     }
+    if failed.is_empty() { Ok(()) } else { Err(failed.join("; ")) }
 }
 
 /// Games hosting here that have voice commands or AI Conversation on.
@@ -532,15 +570,18 @@ pub fn watch(st: Shared) {
             // (every half second while the model loads, so the games hear of it as soon as it's ready)
             let loading = with_run(|r| r.run.as_ref().is_some_and(|x| !x.ready));
             std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
-            if !here() && wanted() && offered() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
-                fetch_tried = Some(std::time::Instant::now());
-                std::thread::spawn(|| fetch_along(&|_| {}));
-            } else if here() && wanted() && fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) {
-                // (the big one here and too slow where it runs now: the small one, in the background)
-                let p = picked();
-                if p.offered() && !p.here() && with_run(|r| r.download.is_none()) {
+            // (never after it was removed or turned down, nor before the "Get it now?" question is answered)
+            if fetch_tried.map_or(true, |t| t.elapsed() > Duration::from_secs(3600)) && wanted() && may_fetch_by_itself() {
+                if !here() && offered() {
                     fetch_tried = Some(std::time::Instant::now());
-                    download(p);
+                    std::thread::spawn(|| fetch_along(&|_| {}));
+                } else if here() {
+                    // (the big one here and too slow where it runs now: the small one, in the background)
+                    let p = picked();
+                    if p.offered() && !p.here() && with_run(|r| r.download.is_none()) {
+                        fetch_tried = Some(std::time::Instant::now());
+                        download(p);
+                    }
                 }
             }
             if (here() && wanted()) || with_run(|r| r.run.is_some() || !r.told.is_empty()) {
@@ -634,7 +675,10 @@ async fn api_size(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Jso
         return no;
     }
     if let Some(s) = SIZES.iter().copied().find(|s| s.key == req.size && s.offered()) {
-        edit_settings(|x| x.orders_size = Some(s.key.to_string()));
+        edit_settings(|x| {
+            x.orders_size = Some(s.key.to_string());
+            x.orders_declined = false;
+        });
         if !s.here() {
             download(s);
         }
@@ -664,7 +708,10 @@ async fn api_get(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    edit_settings(|s| s.orders_asked = true);
+    edit_settings(|s| {
+        s.orders_asked = true;
+        s.orders_declined = !req.yes;
+    });
     if req.yes && extra_bytes() > 0 {
         download(picked());
     }
@@ -675,9 +722,16 @@ async fn api_remove(headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
     }
-    edit_settings(|s| s.orders_asked = true);
-    let _ = tokio::task::spawn_blocking(remove).await;
-    (StatusCode::OK, Json(status()))
+    edit_settings(|s| {
+        s.orders_asked = true;
+        s.orders_declined = true;
+    });
+    let r = tokio::task::spawn_blocking(remove).await.unwrap_or_else(|e| Err(e.to_string()));
+    let mut st = tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}));
+    if let Err(e) = r {
+        st["error"] = json!(e);
+    }
+    (StatusCode::OK, Json(st))
 }
 
 pub fn routes() -> Router<Shared> {
@@ -788,6 +842,33 @@ mod tests {
         assert_eq!(small_ms_on("cpu", &none, Some(40)), None);
         assert_eq!(small_ms_on("gpu", &none, Some(40)), Some(40));
         assert_eq!(small_ms_on("gpu", &on, Some(400)), Some(35), "a place's own measurement first");
+    }
+
+    /// R-017: removing it or answering "No" keeps it away for good (no download by itself, at start or
+    /// later), and nothing is fetched before someone from 1.1 answers "Get it now?"
+    #[test]
+    fn removed_or_turned_down_never_comes_back_by_itself() {
+        // (answered yes, or a new install: fetched by itself while it's wanted)
+        assert!(fetch_allowed(false, true, true) && fetch_allowed(false, false, false));
+        // (removed, or "No")
+        assert!(!fetch_allowed(true, true, true) && !fetch_allowed(true, true, false));
+        // (1.1's voice commands or AI Conversation here, the question not answered yet)
+        assert!(!fetch_allowed(false, false, true));
+    }
+
+    /// R-017: Remove deletes what a download of either size has so far, not just the whole files
+    #[test]
+    fn remove_deletes_both_sizes_and_their_parts() {
+        let dir = crate::localdata::dir("order-model");
+        std::fs::create_dir_all(&dir).unwrap();
+        for s in SIZES {
+            std::fs::write(crate::downloads::part_path(&s.path()), b"partial").unwrap();
+        }
+        std::fs::write(SMALL.path(), b"not the whole model").unwrap();
+        delete_files().unwrap();
+        for s in SIZES {
+            assert!(!s.path().exists() && !crate::downloads::part_path(&s.path()).exists(), "{}", s.file);
+        }
     }
 
     #[test]

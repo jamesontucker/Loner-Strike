@@ -132,6 +132,20 @@ pub fn prefs() -> Prefs {
     crate::app_api::load_settings().voice
 }
 
+/// An upgrade from 1.x (its settings had no voice choice yet; app_api.rs): 1.x's voice commands were
+/// English only, so someone who used them (its English model is here, or a server had voice on) keeps
+/// English instead of following the app's language, which would download another model and have
+/// Whisper hear English callouts as another language. A new install stays on Automatic.
+pub(crate) fn from_1_x(p: &mut Prefs) {
+    if p.lang.is_empty() && used_in_1_x(dir().join(SPEECH[0].file).is_file(), &servers::load()) {
+        p.lang = "en".into();
+    }
+}
+
+fn used_in_1_x(english_model_here: bool, servers: &[Entry]) -> bool {
+    english_model_here || servers.iter().any(|e| e.voice.enabled)
+}
+
 /// Small or base for this computer and language. Whisper gets a quarter of the threads
 /// (threads()); Small hears a 1-3 s line in ~0.7 s with 8, ~0.9 s with 6, ~1.2 s with 4 and
 /// ~2.1 s with 2 (Base: 0.25 / 0.4 / 0.7 s). So Small on 24+ threads, or from 16 for a language
@@ -436,8 +450,9 @@ fn remote_sh(e: &Entry, on: bool, p: &Prefs, orders: bool) -> String {
              sudo -n systemctl disable --now {u} >/dev/null 2>&1; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
              # (the models go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}echo \"@@STEP off\"\n",
+             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}sudo -n systemctl daemon-reload || true\n{prune}echo \"@@STEP off\"\n",
             orders_off = orders_sh(e, false),
+            prune = prune_sh(),
         );
     }
     let server = remote::unit(&e.id);
@@ -514,7 +529,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
 # (with the server running, now; otherwise it starts with it)
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
-{orders_sh}echo "@@STEP ready"
+{orders_sh}{prune}echo "@@STEP ready"
 "#,
         model = format!("{REMOTE_DIR}/{}", m.file),
         sha = m.sha,
@@ -532,7 +547,14 @@ if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
         probe = remote::FENCE_PROBE_SH,
         mbytes = m.bytes,
         orders_sh = orders_sh(e, orders),
+        prune = prune_sh(),
     )
+}
+
+/// The speech and order models no server's unit on the machine names any more (another language's or
+/// size's), and 1.1's understanding model, which nothing uses since 2.0
+fn prune_sh() -> String {
+    format!("rm -f \"$HOME/{REMOTE_DIR}/{}\"\n{}", crate::orders::OLD_FILE, crate::downloads::prune_unnamed_sh(&format!("$HOME/{REMOTE_DIR}"), &["ggml-*.bin", "*.gguf"]))
 }
 
 /// What takes its service off the machine when the server is removed or rebuilt (in
@@ -1065,20 +1087,48 @@ fn in_use() -> bool {
 /// A change to the language or model: saved, and what it needs downloaded when voice is in
 /// use or was installed (otherwise it waits for voice to be turned on), the servers hearing
 /// now switched over (Play voice follows by itself: its command line changes).
+///
+/// Only the app's language changing (the page tells it as it shows) never downloads anything: on
+/// Automatic the new language's model is used once it's here, and the page offers it meanwhile.
 fn set_prefs(f: impl FnOnce(&mut Prefs)) -> Result<Value, String> {
     let before = prefs();
     let was = installed();
     let after = crate::app_api::edit_settings(|s| f(&mut s.voice)).voice;
-    if after.key() != before.key() {
-        if !installed() && (was || in_use()) {
+    match after_change(&before, &after, was, installed(), in_use()) {
+        Change::Install => {
             if INSTALLING.lock().unwrap().is_none() {
                 start_install(None)?;
             }
-        } else if installed() {
-            restart_local(&[]);
         }
+        Change::Restart => restart_local(&[]),
+        Change::Nothing => {}
     }
     Ok(choice_json())
+}
+
+#[derive(Debug, PartialEq)]
+enum Change {
+    /// download what the new choice needs
+    Install,
+    /// the servers hearing now switch to it
+    Restart,
+    Nothing,
+}
+
+/// What a change of the voice choice does (`was`: installed before, `now`: installed after, `used`:
+/// Play voice or a server here uses voice).
+fn after_change(before: &Prefs, after: &Prefs, was: bool, now: bool, used: bool) -> Change {
+    if after.key() == before.key() {
+        return Change::Nothing;
+    }
+    let picked = after.lang != before.lang || after.size != before.size;
+    if now {
+        Change::Restart
+    } else if picked && (was || used) {
+        Change::Install
+    } else {
+        Change::Nothing
+    }
 }
 
 #[derive(Deserialize, Default)]
@@ -1285,6 +1335,44 @@ mod tests {
         assert!(!e.voice.enabled);
     }
 
+    /// R-020: an upgrade from 1.1 keeps English voice commands for someone who used them (1.1 was
+    /// English only); a new install, or someone who never used them, stays on Automatic
+    #[test]
+    fn voice_from_1_1_stays_english() {
+        let mut on = server("a", 27016);
+        on.voice.enabled = true;
+        let off = server("b", 27017);
+        assert!(used_in_1_x(true, &[]) && used_in_1_x(false, &[off.clone(), on]));
+        assert!(!used_in_1_x(false, &[off]) && !used_in_1_x(false, &[]));
+        // (what was picked in 2.0 is never changed)
+        let mut picked = Prefs { lang: "de".into(), ..Default::default() };
+        from_1_x(&mut picked);
+        assert_eq!(picked.lang, "de");
+        // (English, whatever the app shows)
+        let kept = Prefs { lang: "en".into(), app_lang: "de".into(), ..Default::default() };
+        assert_eq!(kept.lang(), "en");
+    }
+
+    /// R-020: the page telling the app's language never downloads a model by itself; voice switches
+    /// to the new language's model only when it's here already. A language or size picked does
+    /// download what it needs (when voice is installed or in use).
+    #[test]
+    fn the_app_language_alone_never_downloads() {
+        let auto_en = Prefs { app_lang: "en".into(), ..Default::default() };
+        let auto_de = Prefs { app_lang: "de".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &auto_de, true, false, true), Change::Nothing);
+        assert_eq!(after_change(&auto_en, &auto_de, true, true, true), Change::Restart);
+        let de = Prefs { lang: "de".into(), app_lang: "en".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &de, true, false, false), Change::Install);
+        assert_eq!(after_change(&auto_en, &de, false, false, false), Change::Nothing, "not installed nor used: waits for voice to be turned on");
+        let small = Prefs { size: "small".into(), app_lang: "en".into(), ..Default::default() };
+        assert_eq!(after_change(&auto_en, &small, false, false, true), Change::Install);
+        // (English kept from 1.1: the app's language changing changes nothing)
+        let en = Prefs { lang: "en".into(), app_lang: "en".into(), ..Default::default() };
+        let en_de = Prefs { lang: "en".into(), app_lang: "de".into(), ..Default::default() };
+        assert_eq!(after_change(&en, &en_de, true, false, true), Change::Nothing);
+    }
+
     #[test]
     fn linux_service() {
         let mut e = server("a", 27017);
@@ -1306,11 +1394,16 @@ mod tests {
         let off = remote_sh(&e, false, &en, true);
         assert!(off.contains("disable --now lonerstrike-a-voice") && off.contains("rm -f /etc/systemd/system/lonerstrike-a-voice.service"));
         assert!(off.contains("loner-strike/voice/\"ggml-*.bin"));
+        // R-052: the models no unit names any more go (another language's), and 1.1's understanding model
+        let prune = prune_sh();
+        assert!(prune.starts_with("rm -f \"$HOME/loner-strike/voice/gemma3-270m-ls-intent-1-Q4_K_M.gguf\"\n") && prune.contains("\"$HOME/loner-strike/voice\"/ggml-*.bin \"$HOME/loner-strike/voice\"/*.gguf; do"), "{prune}");
+        assert!(off.contains(&prune) && on.contains(&format!("{prune}echo \"@@STEP ready\"")), "{on}");
+        assert!(on.find("lonerstrike-a-orders.service").unwrap() < on.find(&prune).unwrap());
         // another language: the multilingual model, told the language, no understanding model
         let de = Prefs { lang: "de".into(), ..Default::default() };
         let on = remote_sh(&e, true, &de, false);
         assert!(on.contains("loner-strike/voice/ggml-base.bin") && on.contains(speech_for("de", "base").sha));
-        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains("ls-intent"), "{on}");
+        assert!(on.contains("--threads 2 --language de\n") && !on.contains(crate::orders::SMALL.sha) && !on.contains(INTENT_BIN) && !on.contains("lonerstrike-a-orders.service >/dev/null <<EOF"), "{on}");
         assert_eq!(overall_percent("model", 100, &de, false), 100);
         let small = Prefs { lang: "pt-BR".into(), size: "small".into(), ..Default::default() };
         assert!(remote_sh(&e, true, &small, false).contains("ggml-small-q5_1.bin") && remote_sh(&e, true, &small, false).contains("--language pt"));

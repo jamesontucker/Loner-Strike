@@ -264,15 +264,14 @@ fi
 /// Vulkan's loader (which comes with the card's driver)
 pub const GPU_CHECK: &str = r#"if { [ -e /dev/nvidia0 ] || ls /dev/dri/renderD* >/dev/null 2>&1; } && /sbin/ldconfig -p 2>/dev/null | grep -q 'libvulkan\.so\.1 '; then echo gpu; else echo cpu; fi"#;
 
-/// Live lines on: the model, the service, the test; then on, or off again with the reason
+/// Live lines on: the model, the service, the test; then on, or off again with the reason. What can fail
+/// without touching what runs (the processor, the pack, the program, the model's download) is checked
+/// first; a test again stops the running one only then, and a failure after that puts it back as it was
+/// (its service, and the game's address) until the new unit is written (__RESTORE__, __TELLOFF__).
 const LIVE_ON: &str = r#"# ---- live lines: the model, the service, the test
 grep -qw avx2 /proc/cpuinfo || fail "This server's processor is too old for live lines: they need AVX2."
 P="$B/pack-__VER__/gm_botvoice"
 [ -f "$P/voices.ini" ] || fail "The voice pack isn't on the server."
-# (a test again: the running one goes first, so its memory counts as free)
-sudo -n systemctl stop __UNIT__ >/dev/null 2>&1 || true
-KB="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
-[ "${KB:-0}" -ge __MEMKB__ ] || fail "Live lines need about __MEMGB__ GB of free memory, and this server has $(( ${KB:-0} / 1048576 )).$(( ${KB:-0} % 1048576 * 10 / 1048576 )) GB free."
 BIN="$HOME/__BIN__"; DEV=cpu; TAKES=1; GPU=
 if [ "__CARD__" = 1 ] && [ -x "$BIN-vk" ] && { [ -e /dev/nvidia0 ] || ls /dev/dri/renderD* >/dev/null 2>&1; } && "$BIN-vk" --version >/dev/null 2>&1; then
   BIN="$BIN-vk"; DEV=auto; TAKES=2; GPU=1
@@ -299,6 +298,17 @@ if [ "$NEED" -gt 0 ]; then
     DONE=$(( DONE + $3 ))
   done
 fi
+# (live lines as they were: put back when the test fails before the new unit is written)
+UNIT_NEW=
+__RESTORE__
+fail() { restore; echo "@@FAIL $*"; exit 3; }
+echo "@@STOPPING"
+# (no live lines asked for while it's tested, so a test that fails part way leaves the game typing,
+# never asking a service that's gone; a test again stops the running one, so its memory counts as free)
+__TELLOFF__
+sudo -n systemctl stop __UNIT__ >/dev/null 2>&1 || true
+KB="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+[ "${KB:-0}" -ge __MEMKB__ ] || fail "Live lines need about __MEMGB__ GB of free memory, and this server has $(( ${KB:-0} / 1048576 )).$(( ${KB:-0} % 1048576 * 10 / 1048576 )) GB free."
 if [ -n "$GPU" ]; then
   DEVICES="PrivateDevices=no
 DevicePolicy=closed
@@ -314,6 +324,7 @@ else
 RestrictAddressFamilies=AF_INET
 MemoryDenyWriteExecute=yes"
 fi
+UNIT_NEW=1
 sudo tee /etc/systemd/system/__UNIT__.service >/dev/null <<EOF
 [Unit]
 # __REV__
@@ -493,12 +504,12 @@ pub fn remote_sh(e: &Entry, w: &Want) -> String {
         fill(CFG, &cv)
     };
     if live_on {
-        // no live lines asked for while it's tested (a test again stops the running one), so a test
-        // that fails part way leaves the game typing, never asking a service that's gone
-        s.push_str(&tell("1", "", "4"));
-        // the test decides: LIVE and WAIT come from it
+        // the test decides: LIVE and WAIT come from it. While it's tested the game is told no live
+        // lines (TELLOFF); a failure before the new unit puts back what ran (RESTORE)
         let mut lv = v.clone();
         lv.push(("LIVEOFF", live_off.trim_end().replace('\n', "\n  ")));
+        lv.push(("TELLOFF", tell("1", "", "4").trim_end().to_string()));
+        lv.push(("RESTORE", restore_sh(e, &tell)));
         s.push_str(&fill(LIVE_ON, &lv));
         s.push_str(&tell("1", "$LIVE", "$WAIT"));
     } else {
@@ -506,6 +517,26 @@ pub fn remote_sh(e: &Entry, w: &Want) -> String {
     }
     s.push_str(&fill(END, &v));
     s
+}
+
+/// What a test that fails part way puts back: live lines as they ran before it (an earlier test that
+/// passed with the switch on): the service, when the server runs, and the game's address. Nothing
+/// when they weren't on, or once the new unit is written (the test's own failure path turns them off).
+fn restore_sh(e: &Entry, tell: &dyn Fn(&str, &str, &str) -> String) -> String {
+    let before = e.botvoice.test.as_ref().filter(|t| e.botvoice.live && t.passed());
+    let Some(t) = before else { return "restore() { :; }".to_string() };
+    let live = format!("127.0.0.1:{}", port(e));
+    format!(
+        "restore() {{\n[ -z \"$UNIT_NEW\" ] || return 0\n{}\nsystemctl is-active --quiet __SERVER__ && sudo -n systemctl start __UNIT__ >/dev/null 2>&1 || true\necho \"@@RESTORED\"\n}}",
+        tell("1", &live, &wait_of(t.ms)).trim_end()
+    )
+    .replace("__SERVER__", &remote::unit(&e.id))
+    .replace("__UNIT__", &unit(&e.id))
+}
+
+/// How long the game waits for a line (s), from the test's middle time: as LIVE_ON works it out
+fn wait_of(ms: u32) -> String {
+    format!("{:.1}", (ms as f64 * 1.4 / 1000.0).clamp(2.5, 4.0))
 }
 
 /// What takes it off the machine when the server is removed or rebuilt (in remote::remove's command;
@@ -558,6 +589,10 @@ pub struct Said {
     pub lines_ok: u32,
     pub place: Option<String>,
     pub frames: Option<(f32, f32)>,
+    /// the test went as far as stopping what ran (before that, a failure changed nothing)
+    pub stopping: bool,
+    /// a test that failed part way put back live lines as they ran before it
+    pub restored: bool,
 }
 
 impl Said {
@@ -573,6 +608,10 @@ impl Said {
         } else if let Some(v) = l.strip_prefix("@@PLACE ") {
             let v = v.trim();
             self.place = Some(if v.is_empty() { "cpu".into() } else { v.chars().take(120).collect() });
+        } else if l.trim() == "@@STOPPING" {
+            self.stopping = true;
+        } else if l.trim() == "@@RESTORED" {
+            self.restored = true;
         } else if let Some(v) = l.strip_prefix("@@FRAMES ") {
             let n: Vec<f32> = v.split_whitespace().filter_map(|x| x.parse().ok()).collect();
             if n.len() >= 2 {
@@ -613,8 +652,14 @@ fn send_programs(r: &RemoteInfo, card: bool) -> Result<(), String> {
     Ok(())
 }
 
-/// Runs the setup for `w`: what the script said, or why it failed
-fn apply(e: &Entry, w: Want) -> Result<Said, String> {
+/// Runs the setup for `w`: what the script said, and why it failed if it did
+fn apply(e: &Entry, w: Want) -> (Said, Result<(), String>) {
+    let mut said = Said::default();
+    let r = run(e, w, &mut said);
+    (said, r)
+}
+
+fn run(e: &Entry, w: Want, said: &mut Said) -> Result<(), String> {
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("botvoice.linuxOnlyRemote", "That server is on this computer: it uses this computer's bot voices.").en())?;
     let id = e.id.clone();
     if w.pack && w.live {
@@ -622,7 +667,6 @@ fn apply(e: &Entry, w: Want) -> Result<Said, String> {
         send_programs(r, w.card)?;
     }
     let mut last = String::new();
-    let mut said = Said::default();
     let code = remote::exec_script(r, &e.id, &remote_sh(e, &w), |l| {
         said.line(l);
         if let Some(why) = l.strip_prefix("@@FAIL ") {
@@ -644,7 +688,7 @@ fn apply(e: &Entry, w: Want) -> Result<Said, String> {
             crate::i18n::Msg::new("botvoice.linuxSetUpFailed", "Couldn't set up bot voices on the server ({{reason}}). Try again.").arg("reason", &last).en()
         }));
     }
-    Ok(said)
+    Ok(())
 }
 
 /// The script's own failure reasons as translatable messages (the English text is the key's)
@@ -711,9 +755,20 @@ fn end(id: &str, err: Option<String>) {
 pub fn set_up(id: &str, w: Want, update: bool) -> Result<(), String> {
     let e = entry(id)?;
     begin(id, w, update)?;
-    let res = apply(&e, w);
+    let (said, res) = apply(&e, w);
     end(id, res.as_ref().err().cloned());
-    let said = res?;
+    if let Err(why) = res {
+        // live lines asked for and the setup stopped part way: what runs now is kept, so the tab
+        // never says Ready while they're off
+        if w.pack && w.live {
+            servers::edit(|l| {
+                if let Some(x) = l.iter_mut().find(|x| x.id == id) {
+                    after_failed_setup(&mut x.botvoice, &said, update);
+                }
+            })?;
+        }
+        return Err(why);
+    }
     let test = (w.pack && w.live).then(|| said.test(update)).flatten();
     servers::edit(|l| {
         if let Some(x) = l.iter_mut().find(|x| x.id == id) {
@@ -747,6 +802,34 @@ pub fn set_up(id: &str, w: Want, update: bool) -> Result<(), String> {
         }
     })?;
     Ok(())
+}
+
+/// A live lines setup that failed part way: before it stopped what ran, or put back as it ran
+/// (`said.restored`), nothing changes (the error is shown; live lines run as before). Otherwise they're
+/// off now: the owner's switch goes off with the failed test, or, after an app update, stays on with
+/// the failed re-test beside the old one (paused until it's tested again).
+fn after_failed_setup(b: &mut Settings, said: &Said, update: bool) {
+    if !said.stopping || said.restored {
+        return;
+    }
+    let mut t = Test {
+        verdict: "failed".into(),
+        ms: said.ms.unwrap_or(0),
+        lines_ok: said.lines_ok,
+        place: said.place.clone().unwrap_or_else(|| "cpu".into()),
+        frames: said.frames.unwrap_or((0.0, 0.0)),
+        at: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
+        after_update: update,
+        before: None,
+    };
+    if update {
+        if let Some(old) = b.test.take() {
+            t.before = Some(Box::new(Test { before: None, ..old }));
+        }
+    } else {
+        b.live = false;
+    }
+    b.test = Some(t);
 }
 
 /// The owner's switches as a Want
@@ -996,8 +1079,10 @@ mod tests {
         assert!(pass.contains("systemctl enable lonerstrike-a-tts") && pass.contains("LIVE=\"127.0.0.1:27915\""), "{pass}");
         assert!(pass.contains("disable --now lonerstrike-a-tts") && pass.contains("rm -rf \"$B/model\""), "{pass}");
         assert!(on.contains(&format!("[ \"$MS\" -le {} ]", local::USABLE_MS)) && on.contains("d > a + 2.0 && d > a * 1.5"));
-        // (the game asks for no live lines during the test; after it, what the test decided)
-        assert!(at("gm_botvoice_live \"%s\"") < at("@@STEP model") && on.contains("' \"\" \"4\" > \"$B/next-a.cfg\""));
+        // (the game asks for no live lines during the test, from when the running one stops; after it,
+        // what the test decided)
+        let off_now = at("' \"\" \"4\" > \"$B/next-a.cfg\"");
+        assert!(at("@@STEP model") < off_now && off_now < at("sudo -n systemctl stop lonerstrike-a-tts"), "{on}");
         assert!(at("@@RESULT $VERDICT") < on.rfind("' \"$LIVE\" \"$WAIT\" > \"$B/next-a.cfg\"").unwrap());
         // sandboxed like ls-voice, below the game, with sec-120's socket list
         for l in ["CPUWeight=20", "Nice=10", "ProtectSystem=strict", "ProtectHome=read-only", "IPAddressAllow=localhost", "PartOf=lonerstrike-a.service", "InaccessiblePaths=-/run/user -/run/dbus", "NoNewPrivileges=yes", "# loner-strike tts unit 1"] {
@@ -1009,6 +1094,62 @@ mod tests {
         assert!(remote_sh(&e, &Want { card: false, ..ON }).contains("if [ \"0\" = 1 ]"));
         // a program that never listened: it's all taken off again, and why is said
         assert!(on.contains("fail \"The live lines program didn't start${WHY:+ ($WHY)}. Live lines stay off.\""));
+    }
+
+    /// R-050: a test again (an owner's re-test, a device change, an update's) checks what can fail before
+    /// it stops what runs, puts live lines back as they ran when it fails after that (until the new unit
+    /// is written), and the tab says what's true after a failure: never Ready while they're off
+    #[test]
+    fn a_test_that_fails_part_way_puts_back_what_ran() {
+        let mut e = server("a", 27015);
+        let ok = Test { verdict: "ok".into(), ms: 2000, ..Default::default() };
+        e.botvoice = Settings { pack: true, live: true, test: Some(ok.clone()), ..Default::default() };
+        let on = remote_sh(&e, &ON);
+        let left: Vec<&str> = on.match_indices("__").map(|(i, _)| &on[i..(i + 20).min(on.len())]).collect();
+        assert!(left.is_empty(), "{left:?}");
+        let at = |s: &str| on.find(s).unwrap_or_else(|| panic!("no {s:?} in\n{on}"));
+        let stop = at("sudo -n systemctl stop lonerstrike-a-tts");
+        for first in ["grep -qw avx2", "The voice pack isn't on the server.", "--version >/dev/null 2>&1 || fail", "@@STEP model", "fail() { restore;", "@@STOPPING"] {
+            assert!(at(first) < stop, "{first} comes before the running one stops");
+        }
+        assert!(stop < at("MemAvailable") && at("MemAvailable") < at("UNIT_NEW=1\nsudo tee"));
+        // (what ran: its service when the server runs, and the game's address and wait from its test)
+        let restore = &on[at("restore() {")..at("fail() { restore;")];
+        assert!(restore.contains("[ -z \"$UNIT_NEW\" ] || return 0") && restore.contains("' \"127.0.0.1:27915\" \"2.8\" > \"$B/next-a.cfg\""), "{restore}");
+        assert!(restore.contains("systemctl is-active --quiet lonerstrike-a && sudo -n systemctl start lonerstrike-a-tts") && restore.contains("@@RESTORED"));
+        // (nothing to put back when they weren't on)
+        assert!(remote_sh(&server("b", 27016), &ON).contains("restore() { :; }"));
+        assert_eq!((wait_of(1000), wait_of(2000), wait_of(9000)), ("2.5".to_string(), "2.8".to_string(), "4.0".to_string()));
+        if let Ok(mut c) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn() {
+            use std::io::Write;
+            c.stdin.take().unwrap().write_all(crate::gamelimits::script(None, &on).as_bytes()).unwrap();
+            let out = c.wait_with_output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        }
+        // what the tab keeps after a setup that failed
+        let said = |lines: &[&str]| {
+            let mut s = Said::default();
+            for l in lines {
+                s.line(l);
+            }
+            s
+        };
+        let before = e.botvoice.clone();
+        for (lines, update) in [(&["@@STEP model"][..], false), (&["@@STOPPING", "@@RESTORED"][..], false), (&["@@STOPPING", "@@RESTORED"][..], true)] {
+            let mut b = before.clone();
+            after_failed_setup(&mut b, &said(lines), update);
+            assert_eq!(b, before, "{lines:?}: nothing changed on the server, nor here");
+        }
+        // (off now: the owner's switch goes off with why)
+        let mut b = before.clone();
+        after_failed_setup(&mut b, &said(&["@@STOPPING", "@@STEP start"]), false);
+        assert!(!b.live && b.test.as_ref().is_some_and(|t| t.verdict == "failed"));
+        assert_eq!(live_state(&b, false, Some(true), None), "failed");
+        // (after an update: the switch stays, paused with the failed re-test beside the old one)
+        let mut b = before.clone();
+        after_failed_setup(&mut b, &said(&["@@STOPPING"]), true);
+        assert!(b.live && b.test.as_ref().is_some_and(|t| t.after_update && t.before.as_deref() == Some(&ok)));
+        assert_eq!(live_state(&b, false, Some(true), Some("on")), "paused-update");
     }
 
     #[test]
