@@ -48,12 +48,26 @@ pub struct Spec {
     pub measured: &'static [&'static str],
 }
 
+/// The catalog's AI Conversation model of a tier (Light or Full): its download size, so the specs
+/// never name an older model's.
+const fn ai_size(light: bool) -> u64 {
+    let m = crate::smartchat::catalog::MODELS;
+    let mut i = 0;
+    while i < m.len() {
+        if matches!(m[i].tier, crate::smartchat::catalog::Tier::Light) == light {
+            return m[i].size;
+        }
+        i += 1;
+    }
+    0
+}
+
 pub const SPECS: [Spec; 8] = [
     Spec {
         key: "orders_small",
         feature: "Order understanding (small)",
         model: "Qwen3 0.6B, trained for Loner-Strike's orders",
-        disk: 396_704_608,
+        disk: crate::orders::SMALL.bytes,
         min: Need { threads: 2, ram_gb: 4, vram_gb: 0, gpu: "optional", estimated: true },
         rec: Need { threads: 4, ram_gb: 8, vram_gb: 1, gpu: "optional", estimated: false },
         weaker: "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work).",
@@ -63,7 +77,7 @@ pub const SPECS: [Spec; 8] = [
         key: "orders_big",
         feature: "Order understanding (big)",
         model: "Qwen3 1.7B, trained for Loner-Strike's orders",
-        disk: 1_282_439_104,
+        disk: crate::orders::BIG.bytes,
         min: Need { threads: 4, ram_gb: 8, vram_gb: 2, gpu: "optional", estimated: true },
         rec: Need { threads: 8, ram_gb: 16, vram_gb: 2, gpu: "optional", estimated: false },
         weaker: "Picked only where it answers in about a second (worked out from the small one's time here); elsewhere the small one is used.",
@@ -73,7 +87,7 @@ pub const SPECS: [Spec; 8] = [
         key: "ai_light",
         feature: "AI Conversation (Light)",
         model: "Qwen3.5 0.8B, trained for bot chat",
-        disk: 547_308_064,
+        disk: ai_size(true),
         min: Need { threads: 4, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
         rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: true },
         weaker: "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines.",
@@ -83,7 +97,7 @@ pub const SPECS: [Spec; 8] = [
         key: "ai_full",
         feature: "AI Conversation (Full)",
         model: "Qwen3.5 2B, trained for bot chat",
-        disk: 1_322_975_776,
+        disk: ai_size(false),
         min: Need { threads: 12, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: true },
         rec: Need { threads: 16, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: false },
         weaker: "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there.",
@@ -305,6 +319,9 @@ mod tests {
         // the downloads' sizes
         assert_eq!(s("orders_small").disk, crate::orders::SMALL.bytes);
         assert_eq!(s("orders_big").disk, crate::orders::BIG.bytes);
+        let tier = |t: crate::smartchat::catalog::Tier| crate::smartchat::catalog::MODELS.iter().find(|m| m.tier == t).unwrap().size;
+        assert_eq!((s("ai_light").disk, s("ai_full").disk), (tier(crate::smartchat::catalog::Tier::Light), tier(crate::smartchat::catalog::Tier::Full)));
+        assert!(s("ai_light").disk > 0 && s("ai_full").disk > 0);
         assert_eq!(s("voices_live").disk, crate::botvoice::live::TALKER.bytes + crate::botvoice::live::CODEC.bytes);
         assert_eq!(s("voices_pack").disk, crate::botvoice::pack::PACK.bytes);
         assert_eq!(s("speech_base").disk, 147_964_211);
