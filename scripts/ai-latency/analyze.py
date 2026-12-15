@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""analyze.py: an aibench.py run folder -> each exchange's hops, and their median and p95.
+
+  analyze.py <run folder> <voices.ini> [--json out.json]
+
+Orders: talk_end -> heard (ls-voice wrote the line) -> ask (the bots got it) -> [order model asked and
+answered] -> understood (gm_botchat's trace) -> act (a bot's first move, aitime) ; and the first answer
+heard or read (a bot's voice or chat).
+Questions: talk_end -> heard -> ask -> chat request (the bot decided to answer) -> reply text -> live line
+asked -> audio ready -> the bot's voice reaches the player.
+"""
+import json
+import re
+RUN = ''
+import statistics
+import sys
+
+
+def read_tsv(path):
+    rows = []
+    for line in open(path, encoding='utf-8', errors='replace'):
+        f = line.rstrip('\n').split('\t')
+        if f and f[0].isdigit():
+            rows.append([int(f[0])] + f[1:])
+    return rows
+
+
+def pct(v, p):
+    v = sorted(v)
+    if not v:
+        return None
+    k = (len(v) - 1) * p
+    lo = int(k)
+    hi = min(lo + 1, len(v) - 1)
+    return v[lo] + (v[hi] - v[lo]) * (k - lo)
+
+
+def norm(s):
+    return re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
+
+
+def main():
+    global RUN
+    run, voices = sys.argv[1], sys.argv[2]
+    RUN = run
+    vid = {}
+    for l in open(voices, encoding='utf-8', errors='replace'):
+        f = l.split()
+        if len(f) >= 5 and not l.startswith((';', '#')):
+            vid[f[0]] = int(f[4])
+    ev = read_tsv(run + '/events.tsv')
+    cl = read_tsv(run + '/client.tsv')
+    plays = [(r[0], r[3], r[4]) for r in ev if r[1] == 'run' and r[2] == 'play']
+    # proxy connections: who -> conn -> {open, req_first, resp_first, resp_end, req, resp}
+    conns = {}
+    for r in ev:
+        if r[1] in ('pintent', 'pchat', 'ptts') and len(r) >= 4:
+            c = conns.setdefault((r[1], r[2]), {'who': r[1]})
+            c[r[3]] = c.get(r[3], r[0]) if r[3] in ('open', 'req_first', 'resp_first') else r[0]
+            if r[3] == 'close':
+                c['req'] = r[4] if len(r) > 4 else ''
+                c['resp'] = r[5] if len(r) > 5 else ''
+    conns = sorted(conns.values(), key=lambda c: c.get('open', 0))
+    out = []
+    for k, (t_play, kind, clip) in enumerate(plays):
+        t_next = plays[k + 1][0] if k + 1 < len(plays) else 10 ** 15
+        tag = kind + ':' + clip
+        x = {'kind': kind, 'clip': clip}
+        end = next((r[0] for r in cl if r[1] == 'talk_end' and r[2] == tag and r[0] >= t_play), None)
+        if end is None:
+            out.append(x)
+            continue
+        x['talk_end'] = end
+        win = lambda r, a: a <= r[0] < t_next
+        heard = next((r for r in ev if r[1] == 'voice' and 'heard in' in r[2] and win(r, end)), None)
+        if heard:
+            x['heard'] = heard[0]
+            m = re.search(r'heard in (\d+) ms\): (.*)', heard[2])
+            if m:
+                x['whisper_ms'], x['text'] = int(m.group(1)), m.group(2)
+        ask = next((r for r in ev if r[1] == 'con' and r[2].startswith('[at] ask') and win(r, x.get('heard', end))), None)
+        if ask:
+            x['ask'] = ask[0]
+        a0 = x.get('ask')
+        if a0:
+            oi = next((c for c in conns if c['who'] == 'pintent' and a0 - 50 <= c.get('open', 0) < min(a0 + 3000, t_next)), None)
+            if oi:
+                x['intent_req'], x['intent_resp'] = oi.get('open'), oi.get('resp_first')
+                x['intent_answer'] = oi.get('resp', '')[:120]
+            after = x.get('intent_resp') or a0
+            bc = [r for r in ev if r[1] == 'con' and r[2].startswith('[bc]') and win(r, a0)]
+            took = next((r for r in bc if r[2].startswith('[bc] orders took') and r[0] >= after), None)
+            line = next((r for r in bc if r[2].startswith('[bc] "') and r[0] >= after), None)
+            und = took or line
+            if und:
+                x['understood'] = und[0]
+                x['trace'] = und[2][:200]
+            # the brain took the order (its own mark): the bot starts on it
+            took = [r for r in ev if r[1] == 'con' and r[2].startswith('[at] took') and win(r, a0)]
+            if took:
+                x['act'] = took[0][0]
+                x['act_n'] = len(took)
+            # (a jump or crouch asked for: the first one, for "dance"/"jump" lines the brain doesn't mark)
+            jd = [r for r in ev if r[1] == 'con' and (r[2].startswith('[at] act jump') or r[2].startswith('[at] act duck')) and win(r, a0)]
+            if jd:
+                x['jumpduck'] = jd[0][0]
+            # the first answer the player gets: a bot's voice, or a bot's chat line
+            bv = next((r for r in cl if r[1] == 'botvoice' and win(r, a0)), None)
+            ch = next((r for r in cl if r[1] == 'chat' and win(r, a0) and r[2] != 'Jamie'), None)
+            if bv:
+                x['first_voice'] = bv[0]
+            if ch:
+                x['first_chat'] = ch[0]
+            # AI Conversation: the first ask (not a warm-up) after the line, its answer, its live line, its sound
+            cc = next((c for c in conns if c['who'] == 'pchat' and win((c.get('open', 0),), a0) and '"n_predict": 0' not in c.get('req', '')), None)
+            if cc:
+                x['chat_req'], x['chat_resp'] = cc.get('open'), cc.get('resp_end')
+                m = re.search(r'"content"\s*:\s*"((?:[^"\\]|\\.)*)"', cc.get('resp', ''))
+                x['reply'] = m.group(1) if m else ''
+                if x['reply']:
+                    want = norm(x['reply'].replace('\\n', ' '))
+                    tt = next((c for c in conns if c['who'] == 'ptts' and win((c.get('open', 0),), cc.get('resp_end', 0))
+                               and want and want in norm(c.get('req', '').split('\\t')[-1])), None)
+                    if tt:
+                        x['tts_req'], x['tts_resp'] = tt.get('open'), tt.get('resp_first')
+                        x['tts_ok'] = tt.get('resp', '').startswith('OK')
+                        parts = tt.get('req', '').split(' ')
+                        req = tt.get('req', '')
+                        m2 = re.match(r'(?:SAY|TEST)(?:\\t|\s)+([^\\\s]+)', req)
+                        v = vid.get(m2.group(1)) if m2 else None
+                        if v is not None:
+                            pv = next((r for r in cl if r[1] == 'botvoice' and int(r[3]) == v and r[0] >= tt.get('resp_first', 0) and r[0] < t_next + 8000), None)
+                            if pv:
+                                x['played'] = pv[0]
+        out.append(x)
+    if '--json' in sys.argv:
+        json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
+    report(out, ev)
+
+
+def report(out, ev):
+    def hop(name, a, b, rows):
+        v = [r[b] - r[a] for r in rows if a in r and b in r and r[b] >= r[a]]
+        if v:
+            print('  %-34s n=%2d  median %5d ms  p95 %5d ms' % (name, len(v), pct(v, 0.5), pct(v, 0.95)))
+        return v
+    orders = [r for r in out if r['kind'] == 'order']
+    qs = [r for r in out if r['kind'] == 'question']
+    print('orders: %d (heard %d, asked the order model %d, a bot moved %d)' % (len(orders), sum('heard' in r for r in orders),
+          sum('intent_req' in r for r in orders), sum('act' in r for r in orders)))
+    hop('talk end -> text ready', 'talk_end', 'heard', orders)
+    hop('text ready -> bots have it', 'heard', 'ask', orders)
+    hop('bots have it -> order model asked', 'ask', 'intent_req', orders)
+    hop('order model asked -> answered', 'intent_req', 'intent_resp', orders)
+    hop('bots have it -> order understood', 'ask', 'understood', orders)
+    hop('order understood -> a bot takes it', 'understood', 'act', orders)
+    hop('TOTAL talk end -> order understood', 'talk_end', 'understood', orders)
+    hop('TOTAL talk end -> a bot moves', 'talk_end', 'act', orders)
+    hop('(understood -> first jump/crouch, any bot)', 'understood', 'jumpduck', orders)
+    hop('talk end -> first bot voice', 'talk_end', 'first_voice', orders)
+    hop('talk end -> first bot chat', 'talk_end', 'first_chat', orders)
+    print('questions: %d (heard %d, AI asked %d, replied %d, live line %d, heard out loud %d)' % (len(qs), sum('heard' in r for r in qs),
+          sum('chat_req' in r for r in qs), sum(bool(r.get('reply')) for r in qs), sum('tts_req' in r for r in qs), sum('played' in r for r in qs)))
+    hop('talk end -> text ready', 'talk_end', 'heard', qs)
+    hop('text ready -> bots have it', 'heard', 'ask', qs)
+    hop('bots have it -> reply asked', 'ask', 'chat_req', qs)
+    hop('reply asked -> reply text', 'chat_req', 'chat_resp', qs)
+    hop('reply text -> live line asked', 'chat_resp', 'tts_req', qs)
+    hop('live line asked -> audio ready', 'tts_req', 'tts_resp', qs)
+    hop('audio ready -> playing to player', 'tts_resp', 'played', qs)
+    hop('TOTAL talk end -> answer out loud', 'talk_end', 'played', qs)
+    hop('talk end -> first bot voice (any)', 'talk_end', 'first_voice', qs)
+    # the machine
+    cpu = [float(r[2]) for r in ev if r[1] == 'cpu']
+    st = [r for r in ev if r[1] == 'stats']
+    fps = []
+    for r in st:
+        f = r[2].split()
+        if len(f) >= 6:
+            try:
+                fps.append(float(f[5]))
+            except ValueError:
+                pass
+    if cpu:
+        print('cpu total: median %.0f%%, p95 %.0f%%' % (pct(cpu, 0.5), pct(cpu, 0.95)))
+    if fps:
+        print('server fps: median %.0f, p5 %.0f' % (pct(fps, 0.5), pct(fps, 0.05)))
+    for r in ev:
+        if r[1] == 'run' and r[2] == '@end':
+            print('process cpu (%% of one core): %s' % r[4])
+    # the card, between the first line and the last (nvidia-smi every 250 ms)
+    t0 = next((r[0] for r in ev if r[1] == 'run' and r[2] == '@start'), None)
+    t1 = next((r[0] for r in ev if r[1] == 'run' and r[2] == '@end'), None)
+    util, mem = [], []
+    try:
+        import datetime
+        for line in open(RUN + '/gpu.csv'):
+            f = [x.strip() for x in line.split(',')]
+            if len(f) < 3:
+                continue
+            try:
+                t = datetime.datetime.strptime(f[0], '%Y/%m/%d %H:%M:%S.%f').timestamp() * 1000
+            except ValueError:
+                continue
+            if t0 and t1 and t0 <= t <= t1:
+                util.append(float(f[1]))
+                mem.append(float(f[2]))
+    except OSError:
+        pass
+    if util:
+        print('card: busy median %.0f%%, p95 %.0f%%; memory used median %.0f MB, most %.0f MB' % (pct(util, 0.5), pct(util, 0.95), pct(mem, 0.5), max(mem)))
+
+
+if __name__ == '__main__':
+    main()
