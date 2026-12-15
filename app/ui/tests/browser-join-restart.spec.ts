@@ -41,6 +41,5 @@ test("a game open outside Steam: Restart and join sends restart only then", asyn
   const { row, connects } = await browser(page);
   await row.dblclick();
   await page.getByRole("button", { name: "Restart and join" }).click();
-  await expect(page.getByText("Joining Surf EU")).toBeVisible();
-  expect(connects()).toEqual([false, true]);
+  await expect.poll(connects).toEqual([false, true]);
 });

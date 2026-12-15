@@ -28,7 +28,7 @@ test("after New weapon and Undo changes, the form edits the weapon shown", async
   await expect(page.getByRole("option", { name: /Brand new/ })).toHaveCount(0);
   // the last weapon of the list is the one shown and selected; typing edits it
   await expect(page.locator('button.cs-item[data-i="4"]')).toHaveAttribute("aria-selected", "true");
-  await page.locator('[data-section="look"]').getByRole("textbox").fill("Medkit two");
+  await page.getByRole("region", { name: "Traits" }).getByRole("textbox", { name: "Name" }).fill("Medkit two");
   await expect(page.getByRole("option", { name: /Medkit two/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
