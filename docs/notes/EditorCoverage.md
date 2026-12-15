@@ -211,7 +211,8 @@ than the Rust build under test: not counted; rerun on one build).
   mcp_route_coverage, every_question_shows_what_its_route_acts_on.
 - **Playwright** `editor-ramp.spec.ts`: draw three points in the Top view, live result and budget, arcs with a radius,
   left-only, lip, bank, a too-short ramp says why and can't be made, Make ramp (one object, one undo step), the checks
-  find no seam, Edit ramp then Apply (one more step); the panel at 1024 wide. Screenshots in LS_SHOTS.
+  find no seam, Edit ramp (the ramp's own brushes hidden while it's edited) then Apply (one more step, nothing left
+  hidden), Edit ramp then Cancel (back as it was); the panel at 1024 wide. Screenshots in LS_SHOTS.
 
 ---
 

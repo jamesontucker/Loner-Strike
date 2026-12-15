@@ -344,31 +344,38 @@ face is the step (a ledge the player's box hits: a ramp bug); flush but corners 
 whole units at a joint are a note. Whole map on surf maps (surf* or made for the surf mode); elsewhere only round the
 Ramp tool's ramps (terrain cliffs aren't surfed).
 
-**Proof (2026-12-14, PC, SDHLT 1.3.1 through the editor's own compile, `real_compile_of_the_surf_test_map`).** The surf
-test map (editor/ramp/surftest.rs): start platform with 8 spawns, a straight ramp, a 90° arcs curve banked 6° at the
-corner (16 pieces), a smooth S-curve over a hill (24 pieces), a finish platform, a trigger_teleport under it all back to
-the start. surf_lsramp_bad is the same with the two curves built "brush by brush": each piece's own corners nudged up to
-0.75 units and rounded on their own (every piece still a sound brush).
+**Proof (2026-12-14/15, PC, SDHLT 1.3.1 through the editor's own compile, `real_compile_of_the_surf_test_map`).** The
+surf test map (editor/ramp/surftest.rs): a start platform with 8 CT spawns, a straight ramp, a 90° arcs curve banked 6°
+at the corner (16 pieces), a smooth S-curve over a hill (24 pieces) with 5 T spawns on a platform over its start (so
+bots ride it too), a finish platform, a trigger_teleport under it all back to the start. surf_lsramp_bad is the same
+with the two curves built "brush by brush": each piece's own corners nudged up to 0.75 units and rounded on their own
+(every piece still a sound brush).
 
 | | surf_lsramp (Ramp tool) | surf_lsramp_bad (loose joints) |
 |---|---|---|
 | Ramp check (editor) | 38 joints exact, 0 seams | 0 exact, 38 ramp-seam steps of 0.16-2.4 units (mean 1.27) |
-| hlcsg/hlbsp warnings | none | 40 "Ambiguous leafnode content" (29 in the player hulls 1-3) |
-| clip nodes | 3,137 (brink fix +10) | 6,925 (brink fix +309) |
-| scripted surf runs, joints crossed riding | 3,467 (curve 982, S-curve 2,485) | 2,293 (879, 1,414) |
-| stops at a joint (speed -40% within two frames) | **0** | **132** (5.8 %: curve 18, S-curve 114 = 8.1 %) |
-| mean ride on the S-curve | 763 units | 457 units |
-| bots, 10 min, 8 bots (bot_ls_surf 2, hidden hlds) | 625 s on the straight, 117 s on the curve: 243 joints crossed, **0 stops at a joint** | 622 s / 107 s: 149 crossed, **11 stops at a joint** (7.4 %; 4 at the same seam, joint 2) |
-
-Bots: the brain's surf exploring learned the map on its own (LSSURF: floor from the teleport at -1471, 2 starts,
-~300 places, ~890 lines kept by the 4,000-try cap), no nav or line file needed; in 10 minutes they rode the straight
-ramp and the curve but didn't reach the S-curve (it's the far end of the exploring). Recorded by a test-only AMXX plugin
-(ls_surfrec, 20 Hz) and ~/loner-strike-sim/surfrec_analyze.py (a stop: over 40 % of the speed gone in 50 ms after 0.2 s
-riding the same ramp). The straight ramp (one brush, no joints) logged 13-15 such drops in both maps: slow bots
-(250-470 u/s) turning on the ramp, the measure's own noise floor.
+| hlcsg/hlbsp warnings | none | 35 "Ambiguous leafnode content" (in hull 0 and the player hulls) |
+| clip nodes | 3,195 (brink fix +9) | 6,952 (brink fix +289) |
+| scripted runs, curve: joints crossed / stops at a joint | 976 / **0** | 850 / **24** (2.8 %) |
+| scripted runs, S-curve: joints crossed / stops at a joint | 2,078 / **0** | 1,548 / **105** (6.8 %) |
+| bots, curve: joints crossed on the face / stops at a joint (by the hull alone) | 390 / 1 (0) | 69 / 0 (0) |
+| bots, S-curve: joints crossed on the face / stops at a joint (by the hull alone) | 85 / 4 (0) | 292 / 11 (1) |
+| bots' surf exploring (LSSURF after 10 min) | 402 places, 1,205 lines kept | 282 places, 605 lines kept |
 
 Scripted runs: ~/loner-strike-sim/surframp_check.py (surfsim.py's pm_shared port over each BSP's hull 1): 288 runs a
 ramp (both faces, 3 heights, 3 places along, 600-1500 u/s, light hold into the ramp or let go, aim noise), counting
-joints crossed while touching the ramp and abrupt stops. Results, logs, .map/.json: ~/loner-strike-bench/surframp-results.
-Both maps compile clean with the default clip hull type ("simple"); no -cliptype change needed. Before the near-flat
-guards, a loose build with random rounding didn't even compile ("brush with coplanar faces").
+joints crossed while touching the ramp and abrupt stops (horizontal speed -40 % within two frames). This is the clean
+measure: the same physics as the game, no steering of its own.
+
+Bots: 10 min a map, 8 bots (bot_ls_surf 2, hidden hlds, -nomaster, 127.0.0.1), recorded by a test-only AMXX plugin
+(ls_surfrec, 20 Hz) and ~/loner-strike-sim/surfrec_analyze.py: only samples where the bot sits at the height of a
+player touching the surf face count as riding; a stop is -40 % speed in 50 ms after 0.2 s riding. Bots steer hard
+(pulling back in the air with air acceleration 100 can stop one in two frames), so every stop is replayed in surfsim
+from the sample before it with no keys: "by the hull alone" is a stop the map itself makes. On the Ramp tool map every
+bot stop at a joint was the bot's own steering (the straight ramp, one brush with no joints, had 7-18 such stops too);
+on the loose map one was the hull's. The exploring learned the map on its own (floor from the teleport at -1471, a
+start per spawn area, no nav or line file) and found half as many lines on the loose map.
+
+Results, logs, .map/.json, bot recordings: ~/loner-strike-bench/surframp-results. Both maps compile clean with the
+default clip hull type ("simple"). Before the near-flat guards, a loose build with random rounding didn't even compile
+("brush with coplanar faces").
