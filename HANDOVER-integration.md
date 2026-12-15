@@ -1734,6 +1734,48 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   the last hour, .part, other files and llama-b1/. Logs: Mac scratchpad fix4/bench. Needs a person: a 1.1.0 -> 2.0 upgrade with
   English voice on a German UI, and AI Conversation on with 1.1's model (Bots page note), on a real install.
 
+- **c13 review fixes: fix5-120** (fix5 agent, 2026-12-14): branch **fix5-120 tip 92db8abb4** off cut12-120 2d769c6f6, worktree
+  ~/loner-strike-fix5. REVIEW-2.0 batches 5, 6 and 7: **all 19 fixed, none skipped** (one commit per finding or pair; messages cite R-ids).
+  - **R-021** browser.rs api_connect goes through servers::launch_join: a game open outside Steam answers need_restart_game (nothing
+    closes) until `restart` is sent, and only from the computer; Find servers asks (danger, "Restart and join"); MCP SHOWN gets
+    restart and its own Ask text. **R-053** POST /api/app/prefs with auto_update off is UserOnly (on again stays Change); also a
+    server's auto_update off on /api/servers/:id is asked. **R-038** /api/coach/settings asks when keep/cap_mb would keep fewer than
+    now (playcoach::lowers_kept / lower_question); coach_set asks the same and is Risky. **R-039** drills/save and routes/:map ask when
+    the id is one of the person's drills (drill::yours_named); practice_drill_save asks too (Risky); placed/clear has its own Ask
+    and left CHANGES. **R-054** zm_escape cache kept only with object files/hashes, writes via as_object_mut, poisoned lock recovered.
+    **R-055** pluginpack INSTALLING + Drop guard set in accept before PENDING lets go; stage's cleanup skips in-use folders; a newer
+    pick says so (pluginpack.otherPicked). **R-056** demo_clip takes only demos::safe_name names; demo_clip and hints_import show
+    the name with prompt::quoted (hints_import also refuses paths/hidden chars).
+  - **R-022** weaponkind::shared_name_clash (repeats, or a name cut to a shared one it uses) in build_package, weaponkind::bundle and
+    ClassBundle::pack_all (now -> Result; community.rs build_mode_package uses `?`); publish checks pack under the person's real
+    namespace when known (weaponkind::check_namespace, replaces gb0/gb1 in class/map/mode/creature readiness). **R-023**
+    uninstall_shared calls revert (hands too) without RECORDS held; refresh_view_models turns off a hands skin whose file is gone.
+    **R-057** clip frames keep .tga, encode(..., ext) reads %06d.<ext>. **R-058** classsend copy_files = weaponsend::copy_new
+    (copy_new's error is now Msg tools.classes.send.cantCopy). **R-059** install_namespace message neutral
+    (tools.community.sharedOnlyFromList), checked before download for weapon/class/creature kinds. **R-060** hints import route
+    DefaultBodyLimit for a 2 MB file as base64 (hints::MAX_WAYPOINT_FILE), refused by size past it; page/MCP check 2 MB; tools
+    post() maps 413 to "too big to send". **R-061** bp_message with Msg::plural.
+  - **R-024** restore_graph's Beside copy gets graph::new_uid() (restored twice still Same); backup restore checks a renamed copy as
+    that copy (studio::read_graph now pub(crate)). **R-025** Weapons.tsx one clamped index + effect (edit/remove/formKey); the same
+    fix in Creatures.tsx (its edits went nowhere). **R-026** keepInGraph patches the open Studio graph via store.patchOutside
+    (graphOps.patchEverywhere: graph, saved and undo steps, identity kept, not dirty). **R-062** texts.rs BYTES budgets (UTF-8) per
+    setting from the plugin buffers, problems() one error per language, dict_text cuts at a whole letter; translatable.ts BYTES
+    mirror (tested), cleanTranslation cuts by TextEncoder bytes, Translations.tsx marks one over. Optional HUD buffer growth not done.
+    **R-063** en plugins.json weaponTemplate + Blurb, and a test for every tx key in templates.ts.
+  **Merge notes:** mcp/routes.rs hunks are local (prefs guard after the update guard, servers asks, coach/drill/placed rules after
+  practice/start, browser restart before the outward lookup, SHOWN/NOT_SHOWN lines, CHANGES -placed/clear); fix2's rejoin route should
+  merge clean. mcp/tests.rs: new tests inserted mid-file (before the fliers test and after tools_new_in_1_2_0), not at the end. New
+  en keys: serverBrowser restartToJoin/restartAndJoin, toolsCommon tooBigToSend (+fileTooBigWaypoint text), studio
+  translations.tooLong, plugins weaponTemplate*, server.json via i18n-rust (--check clean). bots.config.ts testMatch +2 specs.
+  **Gates (PC slot2, -j 2, LF checkout):** full cargo suite **2036 passed, 7 failed = the 5 known** (pyrandom x2, wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes) **+ creatures files_round_trip_untouched / reads_like_the_fork** (my PC clone's
+  docs/ was still CRLF from autocrlf; include_str of docs/CREATURES.md; not touched here); every new test passes;
+  **mcp_route_coverage passes**; clippy: no finding on changed lines (the tree's --all-targets clippy has ~1400 old ones). tsc clean;
+  `npm run test:studio` 63/63; Playwright (bots.config, vite only) browser-join-restart 4/4 and weapons-undo-select 2/2, both **fail on
+  the old ServerBrowser.tsx/Weapons.tsx**; us-english-check clean. Not run: Playwright for Creatures (tsc only), a real non-Steam
+  join, a real TGA clip (real_clip got a TGA case; needs LS_CLIP_FFMPEG). The full suite ran at 0d9602e18; the tip 92db8abb4 only adds
+  two clippy tidies (expect_err in a test, a same-type .into() dropped): built at the tip, names_cut_to_the_same_shared_name passes.
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
