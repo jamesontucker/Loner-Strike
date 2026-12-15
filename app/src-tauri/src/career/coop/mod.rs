@@ -1464,7 +1464,7 @@ pub fn apply_offnight(c: &mut Career, m: &Mate, kind: &str, minutes: u32, number
             "aim" => p.extra.insert("form".into(), json!(form_plus(p.extra.get("form")))),
             "utility" => {
                 let cap = p.extra.get("potential").and_then(|x| x["utility"].as_u64()).unwrap_or(99).clamp(1, 99) as u8;
-                if budget.map_or(true, |b| super::budget::total(p) < b) {
+                if budget.is_none_or(|b| super::budget::total(p) < b) {
                     p.stats.utility = (p.stats.utility + 1).min(cap.max(p.stats.utility));
                 }
                 None
