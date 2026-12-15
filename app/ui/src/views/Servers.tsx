@@ -902,7 +902,7 @@ export function ServerPage(props: {
       )}
       {off && <Unreachable s={s} onGuide={ON_THIS_COMPUTER ? async () => { if (await leaveOk()) useNav.getState().go("servers", "guide"); } : undefined} />}
       {s.error && <p className="err-text">{serverText(s)}</p>}
-      {s.service_stale && <p className="muted small-note">{tr("servers:serverPage.theServersSettingsWillBe")}</p>}
+      {s.service_problem ? <p className="err-text">{s.service_problem}</p> : s.service_stale && <p className="muted small-note">{tr("servers:serverPage.theServersSettingsWillBe")}</p>}
       {!s.loner && !role && <AddLoner server={s} onDone={() => { onChanged(); reloadApp(); }} />}
       {job && (
         <JobProgress
@@ -1285,10 +1285,22 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
             )}
             {server.host && !ro && ON_THIS_COMPUTER && !!server.suggested_folders?.length && (
               <div className="banner" role="status">
-                <p>{tr("servers:serverDetails.foundLinked")}</p>
-                <ul>{server.suggested_folders.map((f) => <li key={f}><code>{f}</code> <button className="btn small" onClick={() => setFolders((t) => (t.split("\n").map((x) => x.trim()).includes(f) ? t : (t.trim() ? `${t.trim()}\n${f}` : f)))}>{tr("servers:serverDetails.allowFolder")}</button></li>)}</ul>
-                <p className="muted small-note">{tr("servers:serverDetails.foundLinkedHow")}</p>
+                <div>
+                  <p>{tr("servers:serverDetails.foundLinked")}</p>
+                  <ul>{server.suggested_folders.map((f) => <li key={f}><code>{f}</code> <button className="btn small" onClick={() => setFolders((t) => (t.split("\n").map((x) => x.trim()).includes(f) ? t : (t.trim() ? `${t.trim()}\n${f}` : f)))}>{tr("servers:serverDetails.allowFolder")}</button></li>)}</ul>
+                  <p className="muted small-note">{tr("servers:serverDetails.foundLinkedHow")}</p>
+                </div>
                 <button className="btn small" onClick={() => void post(`/api/servers/${server.id}`, { dismiss_suggested: true }).then(() => onChanged())}>{tr("servers:serverDetails.notThese")}</button>
+              </div>
+            )}
+            {server.host && !ro && ON_THIS_COMPUTER && !!server.blocked_links?.length && (
+              <div className="banner" role="status">
+                <div>
+                  <p>{tr("servers:serverDetails.blockedLinks")}</p>
+                  <ul>{server.blocked_links.map((l) => <li key={l}><code>{l}</code></li>)}</ul>
+                  <p className="muted small-note">{tr("servers:serverDetails.blockedLinksHow")}</p>
+                </div>
+                <button className="btn small" onClick={() => void post(`/api/servers/${server.id}`, { dismiss_blocked: true }).then(() => onChanged())}>{tr("servers:serverDetails.gotIt")}</button>
               </div>
             )}
             <ConsolePassword server={server} />

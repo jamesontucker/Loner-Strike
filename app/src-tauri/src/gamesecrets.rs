@@ -233,15 +233,18 @@ pub fn tighten(game_dir: &Path) {
     }
 }
 
-/// `tighten` for a Linux server's machine, after migrate_sh (its $D). Only when the server's
-/// service runs as the user we sign in as (as the app sets it up): one changed by hand to run
-/// as another user keeps its files readable to it.
-pub fn tighten_sh(unit: &str) -> String {
+/// `tighten` for a Linux server's machine, after migrate_sh (its $D). The secret files only when the
+/// server's service runs as the user we sign in as (`owned`, remote::runs_as_signed_in, as the app
+/// sets it up): one changed by hand to run as another user keeps its files readable to it. (Asked
+/// by the app outside the sandbox this runs in: systemd can't be asked from inside it, so asking
+/// here never tightened anything: 2.0 review R-046.)
+pub fn tighten_sh(owned: bool) -> String {
+    let olds = "for f in \"$D\"/*.old*.ini \"$D\"/lslink/*.old*.ini; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod 600 \"$f\"; fi; done; ";
+    if !owned {
+        return format!("{olds}true");
+    }
     let files: Vec<String> = PRIVATE.iter().map(|f| format!("\"$D/../../../../{f}\"")).collect();
-    format!(
-        "for f in \"$D\"/*.old*.ini \"$D\"/lslink/*.old*.ini; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod 600 \"$f\"; fi; done; if [ \"$(systemctl show -p User --value {unit} 2>/dev/null)\" = \"$(id -un)\" ]; then for f in {}; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi; done; fi; true",
-        files.join(" ")
-    )
+    format!("{olds}for f in {}; do if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi; done; true", files.join(" "))
 }
 
 #[cfg(test)]
@@ -433,11 +436,38 @@ mod tests {
         let _ = std::fs::remove_dir_all(&g);
     }
 
+    /// (2.0 review R-046) Nothing asks systemd from inside the sandbox the script runs in (it can't
+    /// be reached there: the files were never tightened); the app says whether the service runs as
+    /// the signed-in user. Its files tightened then, and old copies always; a service changed by hand
+    /// to run as another user keeps them readable to it. Run here on stand-in files where there's a sh.
     #[test]
     fn a_machines_files_stay_readable_to_another_user() {
-        let sh = tighten_sh("lonerstrike-x");
-        assert!(sh.contains("; if [ \"$(systemctl show -p User --value lonerstrike-x 2>/dev/null)\" = \"$(id -un)\" ]"));
-        assert!(sh.contains("[ ! -L \"$f\" ] && [ -O \"$f\" ]") && sh.contains("\"$D/../../../../addons/amxmodx/configs/users.ini\"") && sh.contains("\"$D/../../../../lsrcon.cfg\""));
+        let (mine, theirs) = (tighten_sh(true), tighten_sh(false));
+        assert!(!mine.contains("systemctl") && !theirs.contains("systemctl"));
+        assert!(mine.contains("[ ! -L \"$f\" ] && [ -O \"$f\" ]") && mine.contains("\"$D/../../../../addons/amxmodx/configs/users.ini\"") && mine.contains("\"$D/../../../../lsrcon.cfg\""));
+        assert!(!theirs.contains("users.ini") && theirs.contains("*.old*.ini") && mine.contains("*.old*.ini"));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let g = std::env::temp_dir().join(format!("ls-tighten-{}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&g);
+            let d = g.join("addons/amxmodx/data/gamemodes");
+            std::fs::create_dir_all(d.join("lslink")).unwrap();
+            std::fs::create_dir_all(g.join("addons/amxmodx/configs")).unwrap();
+            let mode = |p: &std::path::Path| std::fs::metadata(p).unwrap().permissions().mode() & 0o777;
+            for owned in [false, true] {
+                for f in [g.join("addons/amxmodx/configs/users.ini"), g.join("lsrcon.cfg"), d.join("panel_rcon.old.ini")] {
+                    std::fs::write(&f, "x").unwrap();
+                    std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o644)).unwrap();
+                }
+                let o = std::process::Command::new("sh").arg("-c").arg(format!("D={}; {}", crate::remote::shell_quote(&d.to_string_lossy()), tighten_sh(owned))).output().unwrap();
+                assert!(o.status.success());
+                assert_eq!(mode(&d.join("panel_rcon.old.ini")), 0o600);
+                let want = if owned { 0o600 } else { 0o644 };
+                assert_eq!((mode(&g.join("addons/amxmodx/configs/users.ini")), mode(&g.join("lsrcon.cfg"))), (want, want), "owned {owned}");
+            }
+            let _ = std::fs::remove_dir_all(&g);
+        }
     }
 
     #[test]

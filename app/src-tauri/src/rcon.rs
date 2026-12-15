@@ -77,14 +77,37 @@ impl Rcon {
         }
         let _guard = self.lock.lock().unwrap();
         if let Some((r, pw_file)) = &self.via {
-            return match crate::remote::exec_quick_input(r, &self.lsrcon(pw_file), command.as_bytes(), 15) {
+            let sent = match self.lsrcon_cmd(r, pw_file, command)? {
+                (cmd, true) => crate::remote::exec_quick_input(r, &cmd, command.as_bytes(), 15),
+                (cmd, false) => crate::remote::exec_quick(r, &cmd),
+            };
+            return match sent {
                 Ok((0, out)) if refusal(&out) == Some(Refusal::BadPassword) => Err(RconError::BadPassword),
+                Ok((0, out)) if took_a_dash(&out) => Err(RconError::Offline),
                 // (the game's NUL padding, as on this computer)
                 Ok((0, out)) => Ok(out.replace('\0', "")),
                 _ => Err(RconError::Offline),
             };
         }
         self.send_udp(command)
+    }
+
+    /// How a command goes to the machine's lsrcon: on its input ("-", true), once the machine's lsrcon
+    /// is this version's (remote::ensure_lsrcon). Until it can be (1.1's took "-" for the command
+    /// itself: 2.0 review R-013), as 1.1 sent them, in its arguments (false), but never one with a
+    /// password in it: every program of the account can read those in /proc
+    fn lsrcon_cmd(&self, r: &crate::remote::RemoteInfo, pw_file: &str, command: &str) -> Result<(String, bool), RconError> {
+        match crate::remote::ensure_lsrcon(r) {
+            Ok(()) => Ok((self.lsrcon(pw_file), true)),
+            Err(why) if may_go_as_argument(command) => {
+                crate::diagnostics::log_error("rcon", &why);
+                Ok((self.lsrcon_argument(pw_file, command), false))
+            }
+            Err(why) => {
+                crate::diagnostics::log_error("rcon", &why);
+                Err(RconError::Offline)
+            }
+        }
     }
 
     /// Sends a command, then (on another machine, in the same SSH command) reads a file
@@ -96,17 +119,17 @@ impl Rcon {
         }
         let _guard = self.lock.lock().unwrap();
         let printf_mark = mark.replace('\n', "\\n");
-        let cmd = format!(
-            "{{ {} && {{ printf {}; cat {} 2>/dev/null; true; }}; }}",
-            self.lsrcon(pw_file),
-            crate::remote::shell_quote(&printf_mark),
-            crate::remote::shell_quote(file)
-        );
-        match crate::remote::exec_quick_input(r, &cmd, command.as_bytes(), 15) {
+        let (lsrcon, input) = self.lsrcon_cmd(r, pw_file, command)?;
+        let cmd = format!("{{ {} && {{ printf {}; cat {} 2>/dev/null; true; }}; }}", lsrcon, crate::remote::shell_quote(&printf_mark), crate::remote::shell_quote(file));
+        let sent = if input { crate::remote::exec_quick_input(r, &cmd, command.as_bytes(), 15) } else { crate::remote::exec_quick(r, &cmd) };
+        match sent {
             Ok((0, out)) => {
                 let (reply, rest) = out.split_once(mark).unwrap_or((&out, ""));
                 if refusal(reply) == Some(Refusal::BadPassword) {
                     return Err(RconError::BadPassword);
+                }
+                if took_a_dash(reply) {
+                    return Err(RconError::Offline);
                 }
                 // exec's text is Latin-1, one character per byte: back to the bytes
                 Ok((reply.to_string(), Some(rest.chars().map(|c| c as u8).collect())))
@@ -120,6 +143,12 @@ impl Rcon {
     fn lsrcon(&self, pw_file: &str) -> String {
         let port = self.addr.rsplit(':').next().unwrap_or("27015");
         format!("lsrcon {port} {} -", crate::remote::shell_quote(pw_file))
+    }
+
+    /// lsrcon as 1.1 ran it: the command in its arguments (lsrcon_cmd says when)
+    fn lsrcon_argument(&self, pw_file: &str, command: &str) -> String {
+        let port = self.addr.rsplit(':').next().unwrap_or("27015");
+        format!("lsrcon {port} {} {}", crate::remote::shell_quote(pw_file), crate::remote::shell_quote(command))
     }
 
     fn send_udp(&self, command: &str) -> Result<String, RconError> {
@@ -191,6 +220,18 @@ impl Rcon {
             None => Ok(Answer::Text(text)),
         }
     }
+}
+
+/// Whether a command may go in lsrcon's arguments (an older lsrcon's way): none with a password in
+/// it (rcon_password, sv_password, a plugin's), which every program of the account could read in /proc
+fn may_go_as_argument(command: &str) -> bool {
+    !command.to_ascii_lowercase().contains("password")
+}
+
+/// The game's whole answer was that it doesn't know the command "-": an lsrcon from before 2.0 sent
+/// the "-" that asks it to read the command from its input as the command itself. Nothing ran.
+fn took_a_dash(out: &str) -> bool {
+    out.replace('\0', "").trim() == "Unknown command: -"
 }
 
 #[derive(Debug, PartialEq)]
@@ -314,6 +355,26 @@ mod tests {
             assert!(matches!(Rcon::new("pw".into(), 1).send(bad), Err(RconError::Refused)), "{bad:?}");
         }
         assert!(wire_safe("say caf\u{e9} \"ok\"; status"));
+    }
+
+    /// (2.0 review R-013) A machine whose lsrcon is still 1.1's: a command never goes as the "-" it
+    /// would take for the command itself. Until its lsrcon is this version's, commands go in its
+    /// arguments as 1.1 sent them, never one with a password; a game that says it doesn't know
+    /// "-" ran nothing, which is no success
+    #[test]
+    fn an_older_lsrcon_never_gets_a_dash_for_the_command() {
+        use super::*;
+        let r = Rcon::over_ssh(crate::remote::RemoteInfo { host: "h".into(), user: "u".into(), key: Default::default(), ssh_port: 22, host_key: None }, "loner-strike/servers/x/cstrike/pw.ini".into(), "pw".into(), 27016);
+        assert_eq!(r.lsrcon("f"), "lsrcon 27016 'f' -");
+        assert_eq!(r.lsrcon_argument("f", "kick \"a b\""), "lsrcon 27016 'f' 'kick \"a b\"'");
+        for ok in ["status", "kick #3", "changelevel de_dust2", "say hi"] {
+            assert!(may_go_as_argument(ok), "{ok}");
+        }
+        for secret in ["rcon_password abc", "sv_password x", "RCON_PASSWORD x", "ls_owner_password x"] {
+            assert!(!may_go_as_argument(secret), "{secret}");
+        }
+        assert!(took_a_dash("Unknown command: -\n") && took_a_dash("Unknown command: -\0\0"));
+        assert!(!took_a_dash("Unknown command: -x\n") && !took_a_dash("say Unknown command: -\nok\n") && !took_a_dash(""));
     }
 
     use super::*;

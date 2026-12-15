@@ -1713,7 +1713,7 @@ fn new_entry(st: &Shared, m: &Manifest, saved: Option<&Saved>, name: &str, remot
         service_stale: false,
         keep_running: None,
         notify_joins: None,
-        notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![],
+        notify_helpers: None, auto_update: None, own_copies: false, extra_folders: vec![], extra_folders_checked: false, suggested_folders: vec![], blocked_links: vec![], service_problem: String::new(),
     };
     if let Some(s) = saved {
         s.apply(&mut e, notes);

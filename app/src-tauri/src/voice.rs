@@ -478,7 +478,7 @@ fi
 @IN
 install -d -m 755 "$HOME/{vdir}"
 @OUT
-{lsjail}{probe}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{lsjail}{probe}{link_check}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike voice for the bots {id}
@@ -545,6 +545,7 @@ if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
         srv = remote::server_dir(&e.id),
         lsjail = remote::lsjail_install_sh(),
         probe = remote::FENCE_PROBE_SH,
+        link_check = remote::link_check_sh(&e.id, ""),
         mbytes = m.bytes,
         orders_sh = orders_sh(e, orders),
         prune = prune_sh(),
@@ -617,8 +618,10 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
             send_program(r, INTENT_BIN, &sha, &bytes)?;
         }
     }
-    let mut last = String::new();
+    let (mut last, mut said) = (String::new(), String::new());
     let code = remote::exec_script(r, &e.id, &remote_sh(e, on, &p, orders), |l| {
+        said.push_str(l);
+        said.push('\n');
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {
@@ -634,6 +637,11 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     })?;
     if code != 0 {
+        // (a folder of the owner's linked where its fence won't follow: its unit stays as it was, and
+        // which link is said: 2.0 review R-014)
+        if let Some(why) = remote::moved_refusal(&said, remote::moved_then_again()) {
+            return Err(why);
+        }
         return Err(if on {
             crate::i18n::Msg::new("voice.setUpFailed", "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.").arg("reason", &last).en()
         } else {
@@ -1381,6 +1389,10 @@ mod tests {
         let base_en = speech_for("en", "base");
         let on = remote_sh(&e, true, &en, true);
         assert!(on.contains("lonerstrike-a-voice.service") && on.contains("PartOf=lonerstrike-a.service"));
+        // (2.0 review R-014) a folder the owner moved where its fence won't follow: checked after the
+        // fence is on the machine, before its unit is written (that stays as it was)
+        let (jail, check, tee) = (on.find("sudo tee /usr/local/bin/lsjail.new").unwrap(), on.find(&remote::link_check_sh("a", "")).unwrap(), on.find("sudo tee /etc/systemd/system/lonerstrike-a-voice.service").unwrap());
+        assert!(jail < check && check < tee, "{on}");
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
         assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 6") && on.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/servers/") && on.contains("\n$LSF\n") && on.contains(remote::FENCE_PROBE_SH) && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");

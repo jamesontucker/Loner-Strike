@@ -896,7 +896,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/navs/learn", &["maps", "relearn"]),
     ("/api/navs/send", &["map"]),
     ("/api/servers", &["name", "game", "template", "components", "visibility", "password"]),
-    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies", "tick_rate", "bots_when_empty", "keep_running", "notify_joins", "notify_helpers", "auto_update", "extra_folders", "dismiss_suggested"]),
+    ("/api/servers/:id", &["name", "visibility", "map", "maxplayers", "port", "password", "listen_ip", "public_address", "ls_listed", "own_copies", "tick_rate", "bots_when_empty", "keep_running", "notify_joins", "notify_helpers", "auto_update", "extra_folders", "dismiss_suggested", "dismiss_blocked"]),
     ("/api/servers/:id/:action", &["mode", "force", "restart"]),
     ("/api/servers/:id/hltv/:action", &["name"]),
     ("/api/servers/:id/chatty", &["enabled", "model"]),
