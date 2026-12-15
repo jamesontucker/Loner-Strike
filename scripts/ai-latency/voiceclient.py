@@ -21,7 +21,8 @@ import struct
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# (the one stand-in person, scripts/career-night-tests/standin.py: imported from there, never copied beside this file)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "career-night-tests"))
 from standin import Client, say  # noqa: E402
 
 VOICE = re.compile(rb'\x35(.)(..)(.)(.)\x00\xf0\x01\x00\x10\x01', re.S)
