@@ -333,7 +333,9 @@
     "compiling": "Compiling",
     "playtestName": "Playtest: {{name}}",
     "compilingName": "Compiling {{name}}",
-    "joining": "Joining…"
+    "joining": "Joining…",
+    "noGameTitle": "Compiling needs the game",
+    "noGameNeed": "The map compiler builds with the game's own textures, and Test in Play opens your map in the game, so both need Counter-Strike 1.6 or Condition Zero on this computer. You can still build and save your map meanwhile."
   },
   "componentPanel": {
     "searchComponents": "Search components",

@@ -19,6 +19,8 @@ export type CompileStatus = {
   folder: string;
   canRun: boolean;
   cantRun: string | null;
+  /** no game on this computer (what cantRun says): compiling and Test in Play need it first */
+  noGame?: boolean;
   suggestName: string | null;
   busy: boolean;
   /** this computer's cores, and how many the compiler uses unless "all cores" is on */

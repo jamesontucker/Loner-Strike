@@ -119,7 +119,7 @@ export type ComponentDef = {
 
 export type FgdClass = { name: string; kind: "point" | "solid"; description: string; size?: number[]; color?: number[]; keys: FgdKey[]; /** 2.0: the FGD's studio(), sprite(), iconsprite() ("" = the model key) */ studio?: string; sprite?: string; iconsprite?: string };
 export type RecentFile = { index: number; name: string; folder: string; project: boolean; found: boolean };
-export type Recovery = { found: boolean; name?: string; time?: number; brushes?: number; entities?: number; project?: boolean };
+export type Recovery = { found: boolean; name?: string; time?: number; brushes?: number; entities?: number; project?: boolean; /** the autosave of the map still open in the app (left with Leave, not lost) */ open?: boolean };
 export type MeshBrush = { id: number; entity: number | null; group: number | null; faces: MeshFace[] };
 export type MeshUpdate = { docId: number; revision: number; full: boolean; removed: number[]; brushes: MeshBrush[]; pos: Float32Array; uv: Float32Array };
 

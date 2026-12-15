@@ -553,6 +553,10 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
     if let Some(why) = crate::tools::health::busy_now() {
         return Err(why);
     }
+    // (the game before the compiler: it's what a player without it needs to hear first)
+    if crate::servers::client(st).is_none() {
+        return Err(crate::tools::compile::NO_GAME.into());
+    }
     if !crate::tools::compile::is_installed(&crate::tools::compile::install_dir()) {
         return Err("Trying the map with bots compiles it first, and compiling needs SDHLT, a free GoldSrc map compiler. Download it in the Compile panel first.".into());
     }

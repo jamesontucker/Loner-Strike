@@ -16,6 +16,7 @@ import { placeKit } from "./KitPanel"; // P5
 import { useCheckMarks } from "./CheckMarkers";
 import "./checks.css";
 import { tr } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 
 const levelLabel = (l: Issue["level"]) => tr(`editor:checksPanel.level.${l}`);
 // the headings (ids; the text is looked up when shown)
@@ -167,9 +168,9 @@ export function ChecksPanel() {
       {settings && (
         <div className="ck-settings">
           <span>{tr("editor:checksPanel.stretchedTexturesAScaleUnder")}</span>
-          <input type="number" aria-label={tr("editor:checksPanel.smallestTextureScale")} min={0.01} step={0.05} value={limits.minScale} onChange={(e) => saveLimits({ ...limits, minScale: Number(e.target.value) })} />
+          <NumInput aria-label={tr("editor:checksPanel.smallestTextureScale")} min={0.01} step={0.05} value={limits.minScale} onChange={(minScale) => saveLimits({ ...limits, minScale })} />
           <span>{tr("editor:checksPanel.orOver")}</span>
-          <input type="number" aria-label={tr("editor:checksPanel.largestTextureScale")} min={0.1} step={0.5} value={limits.maxScale} onChange={(e) => saveLimits({ ...limits, maxScale: Number(e.target.value) })} />
+          <NumInput aria-label={tr("editor:checksPanel.largestTextureScale")} min={0.1} step={0.5} value={limits.maxScale} onChange={(maxScale) => saveLimits({ ...limits, maxScale })} />
           {!(limits.minScale > 0 && limits.maxScale > limits.minScale) && <span className="ck-bad">{tr("editor:checksPanel.theSecondNumberMust")}</span>}
         </div>
       )}

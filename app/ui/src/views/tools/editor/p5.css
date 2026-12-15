@@ -365,6 +365,9 @@ body.ed-popped { margin: 0; padding: 8px; background: var(--bg, #22271e); overfl
 .ed-menu-find-short { display: none; }
 @media (max-width: 1700px) { .ed-layout-label { display: none; } }
 @media (max-width: 1200px) { .ed-menu-find-label { display: none; } .ed-menu-find-short { display: inline; } }
+/* (B-W8: at 1280 wide, a Steam Deck's screen, the long Find and its key pushed Save, Test in Play and Publish onto a
+   second row, taking 30 px from the 3D view; its tooltip still names the key) */
+@media (max-width: 1290px) { .ed-menu-find-label, .ed-menu-find kbd { display: none; } .ed-menu-find-short { display: inline; } }
 /* P5: the Content Browser */
 .p5-cb { display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; }
 .p5-cb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }

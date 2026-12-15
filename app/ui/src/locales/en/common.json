@@ -213,5 +213,21 @@
       "classes": "Class Studio",
       "other": "another page"
     }
+  },
+  "noGameHelp": {
+    "title": "No game found",
+    "needs": "Loner-Strike works with your own copy of Counter-Strike 1.6 or Condition Zero, and it couldn't find either on this computer.",
+    "store": "Get it on Steam: <cs>Counter-Strike 1.6</cs> or <cz>Condition Zero</cz>. Once it's installed, click Look again.",
+    "mac": "On a Mac it's the Windows version, in CrossOver (<how>how</how>).",
+    "lookAgain": "Look again",
+    "looking": "Looking…",
+    "choose": "Choose the game folder",
+    "choosing": "Choosing…",
+    "pickerFailed": "Couldn't open the folder picker.",
+    "unreachable": "Couldn't reach the app.",
+    "found": "Found it. Looking again…",
+    "hint": "Installed somewhere unusual, like another Steam library or drive? Choose the Half-Life folder: the one with cstrike or czero in it.",
+    "onComputer": "Set the game up on the computer that runs Loner-Strike.",
+    "getIt": "Get the game"
   }
 }

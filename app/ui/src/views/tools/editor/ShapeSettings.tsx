@@ -10,11 +10,8 @@ import { useCurrentShape, useShapeParams } from "./shapeParams";
 import { useEditor } from "./store";
 import "./parityA.css";
 import { tr } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 
-const num = (v: string, lo: number, hi: number, fallback: number) => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fallback;
-};
 
 /** The fields only the newer shapes have, inline in the tool bar. */
 export function ShapeExtraFields() {
@@ -26,19 +23,19 @@ export function ShapeExtraFields() {
       {shape === "cone" && (
         <label title={tr("editor:shapeSettings.theTopsSize")}>
           {tr("editor:shapeSettings.top")}
-          <input type="number" min={0} max={95} step={5} value={Math.round(x.coneTop * 100)} onChange={(e) => x.set({ coneTop: num(e.target.value, 0, 95, 0) / 100 })} />
+          <NumInput min={0} max={95} step={5} whole value={Math.round(x.coneTop * 100)} onChange={(v) => x.set({ coneTop: v / 100 })} />
         </label>
       )}
       {shape === "torus" && (
         <label title={tr("editor:shapeSettings.howManySidesTheTube")}>
           {tr("editor:shapeSettings.tubeSides")}
-          <input type="number" min={3} max={32} value={x.tubeSides} onChange={(e) => x.set({ tubeSides: Math.round(num(e.target.value, 3, 32, 8)) })} />
+          <NumInput min={3} max={32} whole value={x.tubeSides} onChange={(v) => x.set({ tubeSides: v })} />
         </label>
       )}
       {(shape === "arch" || shape === "torus") && (
         <label title={tr("editor:shapeSettings.eachPieceSitsThisMuch")}>
           {tr("editor:shapeSettings.addHeight")}
-          <input type="number" min={-4096} max={4096} step={grid} value={x.addHeight} onChange={(e) => x.set({ addHeight: num(e.target.value, -4096, 4096, 0) })} />
+          <NumInput min={-4096} max={4096} step={grid} value={x.addHeight} onChange={(v) => x.set({ addHeight: v })} />
         </label>
       )}
       <ShapePreviewButton />
@@ -91,44 +88,44 @@ function ShapePopover() {
       <div className="pa-shape-fields">
         <label>
           {tr("editor:shapeSettings.height")}
-          <input type="number" min={1} max={4096} step={s.grid} value={s.boxHeight} onChange={(e) => s.set({ boxHeight: num(e.target.value, 1, 4096, 128) })} />
+          <NumInput min={1} max={4096} step={s.grid} value={s.boxHeight} onChange={(v) => s.set({ boxHeight: v })} />
         </label>
         {shape !== "wedge" && (
           <label>
             {round ? tr("editor:shapeSettings.pieces") : shape === "sphere" ? tr("editor:shapeSettings.segments") : tr("editor:shapeSettings.sides")}
-            <input type="number" min={sidesMin} max={sidesMax} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, sidesMin, sidesMax, 12)) })} />
+            <NumInput min={sidesMin} max={sidesMax} whole value={s.sides} onChange={(v) => s.set({ sides: v })} />
           </label>
         )}
         {round && (
           <>
             <label>
               Arc°
-              <input type="number" min={1} max={360} value={s.archArc} onChange={(e) => s.set({ archArc: num(e.target.value, 1, 360, 180) })} />
+              <NumInput min={1} max={360} value={s.archArc} onChange={(v) => s.set({ archArc: v })} />
             </label>
             <label>
               Start°
-              <input type="number" min={-360} max={360} step={15} value={start} onChange={(e) => useP5.getState().set({ archStart: num(e.target.value, -360, 360, 0) })} />
+              <NumInput min={-360} max={360} step={15} value={start} onChange={(v) => useP5.getState().set({ archStart: v })} />
             </label>
             <label>
               {shape === "torus" ? tr("editor:shapeSettings.tubeWidth") : tr("editor:shapeSettings.wall")}
-              <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
+              <NumInput min={1} max={1024} step={s.grid} value={s.archWall} onChange={(v) => s.set({ archWall: v })} />
             </label>
             <label>
               {tr("editor:shapeSettings.addHeight")}
-              <input type="number" min={-4096} max={4096} step={s.grid} value={x.addHeight} onChange={(e) => x.set({ addHeight: num(e.target.value, -4096, 4096, 0) })} />
+              <NumInput min={-4096} max={4096} step={s.grid} value={x.addHeight} onChange={(v) => x.set({ addHeight: v })} />
             </label>
           </>
         )}
         {shape === "torus" && (
           <label>
             {tr("editor:shapeSettings.tubeSides")}
-            <input type="number" min={3} max={32} value={x.tubeSides} onChange={(e) => x.set({ tubeSides: Math.round(num(e.target.value, 3, 32, 8)) })} />
+            <NumInput min={3} max={32} whole value={x.tubeSides} onChange={(v) => x.set({ tubeSides: v })} />
           </label>
         )}
         {shape === "cone" && (
           <label>
             {tr("editor:shapeSettings.top")}
-            <input type="number" min={0} max={95} step={5} value={Math.round(x.coneTop * 100)} onChange={(e) => x.set({ coneTop: num(e.target.value, 0, 95, 0) / 100 })} />
+            <NumInput min={0} max={95} step={5} whole value={Math.round(x.coneTop * 100)} onChange={(v) => x.set({ coneTop: v / 100 })} />
           </label>
         )}
       </div>

@@ -8,6 +8,7 @@ import { Html } from "@react-three/drei";
 import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { BusyButton, Info, Sheet } from "../../../ui";
+import { NumInput } from "../../../numInput";
 import { serverText, tr } from "../../../i18n";
 import type { Vec3 } from "../viewer/coords";
 import { texUrl } from "./editorApi";
@@ -362,11 +363,6 @@ function SteepFaces() {
 
 // ---- the options bar -----------------------------------------------------------------------
 
-const clampNum = (v: string, lo: number, hi: number, fallback: number) => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fallback;
-};
-
 export function TerrainOptions() {
   const t = useTerrain();
   const texture = useEditor((s) => s.texture);
@@ -403,7 +399,7 @@ export function TerrainOptions() {
           <label title={tr("editor:terrain.radiusTip")}>
             {tr("editor:terrain.radius")}
             <input type="range" min={16} max={2048} step={16} value={t.radius} onChange={(e) => t.set({ radius: Number(e.target.value) })} aria-label={tr("editor:terrain.radius")} />
-            <input type="number" className="terrain-num" min={8} max={8192} value={t.radius} onChange={(e) => t.set({ radius: clampNum(e.target.value, 8, 8192, 192) })} />
+            <NumInput className="terrain-num" min={8} max={8192} value={t.radius} onChange={(radius) => t.set({ radius })} />
           </label>
         </>
       )}
@@ -422,7 +418,7 @@ export function TerrainOptions() {
           {t.brush === "flatten" && (
             <label title={tr("editor:terrain.flatTip")}>
               {tr("editor:terrain.flatTo")}
-              <input type="number" className="terrain-num" placeholder={tr("editor:terrain.flatAuto")} value={t.flatHeight ?? ""} onChange={(e) => t.set({ flatHeight: e.target.value === "" ? null : clampNum(e.target.value, -4096, 4096, 0) })} />
+              <NumInput className="terrain-num" placeholder={tr("editor:terrain.flatAuto")} min={-4096} max={4096} value={t.flatHeight} onChange={(flatHeight) => t.set({ flatHeight })} onEmpty={() => t.set({ flatHeight: null })} />
             </label>
           )}
         </>
@@ -447,7 +443,7 @@ export function TerrainOptions() {
           </label>
           <label title={tr("editor:terrain.heightTip")}>
             {tr("editor:terrain.height")}
-            <input type="number" className="terrain-num" min={-4000} max={4000} step={16} value={t.height} onChange={(e) => t.set({ height: clampNum(e.target.value, -4000, 4000, 0) })} />
+            <NumInput className="terrain-num" min={-4000} max={4000} step={16} value={t.height} onChange={(height) => t.set({ height })} />
           </label>
           <span className="muted">{t.area ? tr("editor:terrain.areaReady") : tr("editor:terrain.dragArea")}</span>
         </>
@@ -531,9 +527,9 @@ function CreateSection() {
   const t = useTerrain();
   const [busy, setBusy] = useState(false);
   const a = t.area;
-  const setArea = (k: "x0" | "y0" | "x1" | "y1", v: string) => {
+  const setArea = (k: "x0" | "y0" | "x1" | "y1", v: number) => {
     const cur = a ?? { x0: -512, y0: -512, x1: 512, y1: 512 };
-    t.set({ area: { ...cur, [k]: clampNum(v, -4096, 4096, cur[k]) } });
+    t.set({ area: { ...cur, [k]: v } });
   };
   const est = t.estimate;
   const create = async () => {
@@ -557,7 +553,7 @@ function CreateSection() {
         {(["x0", "y0", "x1", "y1"] as const).map((k) => (
           <label key={k}>
             {tr(`editor:terrain.area.${k}`)}
-            <input type="number" step={t.cell} value={a ? a[k] : ""} placeholder={tr("editor:terrain.dragOrType")} onChange={(e) => setArea(k, e.target.value)} />
+            <NumInput step={t.cell} min={-4096} max={4096} value={a ? a[k] : null} placeholder={tr("editor:terrain.dragOrType")} onChange={(v) => setArea(k, v)} />
           </label>
         ))}
         <label title={tr("editor:terrain.cellTip")}>
@@ -572,11 +568,11 @@ function CreateSection() {
         </label>
         <label title={tr("editor:terrain.heightTip")}>
           {tr("editor:terrain.height")}
-          <input type="number" step={16} value={t.height} onChange={(e) => t.set({ height: clampNum(e.target.value, -4000, 4000, 0) })} />
+          <NumInput step={16} min={-4000} max={4000} value={t.height} onChange={(height) => t.set({ height })} />
         </label>
         <label title={tr("editor:terrain.depthTip")}>
           {tr("editor:terrain.depth")}
-          <input type="number" min={8} max={4096} step={16} value={t.depth} onChange={(e) => t.set({ depth: clampNum(e.target.value, 8, 4096, 128) })} />
+          <NumInput min={8} max={4096} step={16} value={t.depth} onChange={(depth) => t.set({ depth })} />
         </label>
       </div>
       <label className="editor-check" title={tr("editor:terrain.detailTip")}>
@@ -678,7 +674,7 @@ function SlopeRules({ info, busy, onPaint }: { info: TerrainInfo; busy: boolean;
               <td>
                 <label className="terrain-upto">
                   {i === rules.length - 1 ? tr("editor:terrain.steeper") : tr("editor:terrain.upTo")}
-                  {i < rules.length - 1 && <input type="number" min={0} max={90} step={1} value={r.up_to} aria-label={tr("editor:terrain.upTo")} onChange={(e) => edit(i, { up_to: clampNum(e.target.value, 0, 90, r.up_to) })} />}
+                  {i < rules.length - 1 && <NumInput min={0} max={90} step={1} value={r.up_to} aria-label={tr("editor:terrain.upTo")} onChange={(up_to) => edit(i, { up_to })} />}
                   {i < rules.length - 1 && "°"}
                 </label>
               </td>
@@ -746,11 +742,11 @@ function Settings({ info, busy, run }: { info: TerrainInfo; busy: string | null;
         </label>
         <label title={tr("editor:terrain.bottomTip")}>
           {tr("editor:terrain.bottom")}
-          <input type="number" step={16} value={bottom} onChange={(e) => setBottom(Number(e.target.value))} onBlur={() => bottom !== info.bottom && void set({ bottom })} />
+          <NumInput step={16} commitOnBlur value={bottom} onChange={(v) => { setBottom(v); if (v !== info.bottom) void set({ bottom: v }); }} />
         </label>
         <label title={tr("editor:terrain.scaleTip")}>
           {tr("editor:terrain.scale")}
-          <input type="number" min={0.05} max={16} step={0.25} value={scale} onChange={(e) => setScale(Number(e.target.value))} onBlur={() => scale !== info.scale && void set({ scale })} />
+          <NumInput min={0.05} max={16} step={0.25} commitOnBlur value={scale} onChange={(v) => { setScale(v); if (v !== info.scale) void set({ scale: v }); }} />
         </label>
       </div>
       <label className="editor-check" title={tr("editor:terrain.detailTip")}>
@@ -807,11 +803,11 @@ function Heightmap({ info }: { info: TerrainInfo }) {
       <div className="terrain-grid2">
         <label>
           {tr("editor:terrain.black")}
-          <input type="number" step={16} value={low} onChange={(e) => setLow(clampNum(e.target.value, -4096, 4096, low))} />
+          <NumInput step={16} min={-4096} max={4096} value={low} onChange={setLow} />
         </label>
         <label>
           {tr("editor:terrain.white")}
-          <input type="number" step={16} value={high} onChange={(e) => setHigh(clampNum(e.target.value, -4096, 4096, high))} />
+          <NumInput step={16} min={-4096} max={4096} value={high} onChange={setHigh} />
         </label>
       </div>
       <label className="btn small terrain-file" aria-busy={busy}>

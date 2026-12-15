@@ -256,6 +256,7 @@
     "ready_one": "On. {{count}} voice ready.",
     "ready_other": "On. {{count}} voices ready.",
     "packDownloading": "Downloading the voice pack… {{pct}}% of {{size}}",
+    "packUnpacking": "Unpacking the voice pack… This takes up to a minute.",
     "packFailed": "Couldn't download the voice pack. {{reason}} Bots type their chat for now.",
     "packNotYet": "On. The voice pack isn't available yet: bots type their chat for now.",
     "packWaiting": "On. The voice pack ({{size}}) downloads the first time you host a game.",

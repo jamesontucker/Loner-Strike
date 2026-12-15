@@ -76,7 +76,8 @@ function ScrubField({
     el.addEventListener("pointercancel", up);
   };
   const commit = () => {
-    const v = Number(text);
+    // (an emptied field goes back: Number("") is 0, which would move the thing to the origin)
+    const v = text.trim() === "" ? NaN : Number(text);
     if (Number.isFinite(v) && Math.abs(v - value) > 1e-9) onSet(v);
     else setText(String(round(value)));
   };

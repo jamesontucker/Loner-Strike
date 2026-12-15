@@ -28,6 +28,7 @@ import { AssetDefaultField } from "./AssetDefaultField"; // assets (X-fx)
 import { ModelPointPicker } from "./ModelPointPicker"; // Y: Get Bone / Attachment Position
 import { keyVars } from "../../../i18n/keys";
 import { problemText } from "./problemText"; // 1.2
+import { NumInput } from "../../../numInput";
 
 /** Node params that name a creature type (tools/creatures.rs NODE_TYPE_PARAMS). */
 /** Weapon Studio: settings that name a custom weapon (lsw:<name>) */
@@ -40,17 +41,14 @@ type PV = string | number | boolean;
 
 function NumberField({ value, min, max, whole, onChange }: { value: number; min?: number; max?: number; /** a whole number: steps by 1 */ whole?: boolean; onChange: (v: number) => void }) {
   return (
-    <input
+    <NumInput
       className="st-field st-field-num"
-      type="number"
-      min={min}
-      max={max}
+      min={min ?? -100000}
+      max={max ?? 100000}
+      whole={whole}
       step={whole ? 1 : "any"}
       value={Number(value)}
-      onChange={(e) => {
-        const n = Number(e.target.value);
-        if (Number.isFinite(n)) onChange(Math.min(max ?? 100000, Math.max(min ?? -100000, n)));
-      }}
+      onChange={onChange}
     />
   );
 }
@@ -1160,7 +1158,7 @@ function SettingFields({ v }: { v: GVariable }) {
   const num = (label: string, key: "min" | "max" | "step", help?: string) => (
     <label className="st-side-field" title={help}>
       <span>{label}</span>
-      <input className="st-field" type="number" value={st?.[key] ?? 0} onChange={(e) => set({ [key]: Number(e.target.value) || 0 })} aria-label={tr("studio:a11y.settingName", { name: label })} />
+      <NumInput className="st-field" value={st?.[key] ?? 0} onChange={(n) => set({ [key]: n })} aria-label={tr("studio:a11y.settingName", { name: label })} />
     </label>
   );
   return (

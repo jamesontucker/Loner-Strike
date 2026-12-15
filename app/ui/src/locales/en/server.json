@@ -357,6 +357,7 @@
     "nameShort": "Give your clan a name (two letters at least).",
     "needFour": "Sign four players in Tryouts first: a clan needs five, you and four.",
     "needTransfer": "A Hardcore career moves only with its transfer file.",
+    "needsGame": "Career is played in your own Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. Get the game on Steam, then click Look again on the Career page.",
     "newerFile": "That career was saved by a newer Loner-Strike. Update the app to open it.",
     "newerSave": "This career was saved by a newer Loner-Strike. Update the app to play it.",
     "nightOn": "A night is on right now. Wait for it to end.",

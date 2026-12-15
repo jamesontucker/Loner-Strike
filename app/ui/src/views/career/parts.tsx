@@ -9,6 +9,7 @@ import "../botfriends/botfriends.css";
 import "./career.css";
 import type { MoreTab } from "./more/pages";
 import { TrailSwitch } from "../TrailSwitch";
+import { NumInput } from "../../numInput";
 
 
 export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
@@ -643,7 +644,7 @@ export function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; bu
       <div className="career-own">
         <label><span>{t("make.name")}</span><input value={p.name} maxLength={24} onChange={(e) => setP({ ...p, name: e.target.value })} /></label>
         <label><span>{t("first.region")}</span><select value={p.country} onChange={(e) => setP({ ...p, country: e.target.value })}>{REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
-        <label><span>{t("make.age")}</span><input type="number" min={13} max={60} value={p.age} onChange={(e) => setP({ ...p, age: Number(e.target.value) || 20 })} /></label>
+        <label><span>{t("make.age")}</span><NumInput min={13} max={60} whole value={p.age} onChange={(age) => setP({ ...p, age })} /></label>
         <label><span>{t("make.pos")}</span><select value={p.pos} onChange={(e) => setP({ ...p, pos: e.target.value, gun: e.target.value === "awp" ? "awp" : p.gun === "awp" ? "ak47" : p.gun })}>{["entry", "awp", "support", "lurk", "anchor"].map((x) => <option key={x} value={x}>{t(`lineup.pos.${x}`)}</option>)}</select></label>
         <label><span>{t("make.gender")}</span><select value={p.gender} onChange={(e) => setP({ ...p, gender: e.target.value })}>{["", "m", "f"].map((g) => <option key={g} value={g}>{t(`make.genders.${g || "any"}`)}</option>)}</select></label>
         <label><span>{t("make.gun")}</span><select value={p.gun} onChange={(e) => setP({ ...p, gun: e.target.value })}>{["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"].map((g) => <option key={g} value={g}>{g}</option>)}</select></label>
@@ -692,8 +693,8 @@ export function RecordingsPanel({ view, setView }: { view: View; setView: (v: Vi
       <h3>{t("recordings.title")}</h3>
       <p className="muted">{t("recordings.now", { count: r.count, mb: r.mb })}</p>
       <div className="career-own">
-        <label><span>{t("recordings.keep")}</span><input type="number" min={1} max={200} value={keep} onChange={(e) => setKeep(Math.max(1, Number(e.target.value) || 1))} /></label>
-        <label><span>{t("recordings.cap")}</span><input type="number" min={50} max={20000} step={50} value={cap} onChange={(e) => setCap(Math.max(50, Number(e.target.value) || 50))} /></label>
+        <label><span>{t("recordings.keep")}</span><NumInput min={1} max={200} whole value={keep} onChange={setKeep} /></label>
+        <label><span>{t("recordings.cap")}</span><NumInput min={50} max={20000} step={50} whole value={cap} onChange={setCap} /></label>
       </div>
       <p className="muted">{t("recordings.note")}</p>
       <div className="row">

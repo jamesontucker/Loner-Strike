@@ -136,7 +136,8 @@ function Start({ onPick, busy, error, open }: { onPick: (w: Pick) => void; busy:
           {tr("editor:mapEditor.buildCounterStrikeMaps")}
         </p>
         {error && <p className="banner">{error}</p>}
-        {rec?.found && (
+        {/* (B-W6: not the map still open here: its changes weren't lost, the banner below takes you back to it) */}
+        {rec?.found && !rec.open && (
           <div className="banner editor-recover" role="status">
             <span>
               {tr(when ? "editor:mapEditor.recoveredWhen" : "editor:mapEditor.recovered", { name: rec.name || tr("editor:mapEditor.untitled"), when, brushes: tr("editor:count.brushes", { count: rec.brushes ?? 0 }), entities: tr("editor:count.entities", { count: rec.entities ?? 0 }) })}

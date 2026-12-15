@@ -2624,3 +2624,17 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 @media (max-width: 720px) { .ch-card > .ai-specs, .ch-sub > .ai-specs { grid-column: 1 / -1; } }
 .ai-specs-verdict.rec, .ai-specs-verdict.ok { color: var(--ok); }
 .ai-specs-verdict.slow, .ai-specs-verdict.no { color: var(--warn); }
+
+/* NoGameHelp (views/NoGameHelp.tsx): what needs the game, where to get it, Look again and Choose the game folder */
+.no-game-help > p { margin: 0 0 10px; }
+.no-game-help > .row { margin: 14px 0 10px; }
+.no-game-help > p.small-note { margin: 0; }
+.no-game-help .no-game-store { color: var(--bone); }
+.idle-hero.no-game-help > p { margin: 0 0 12px; }
+.idle-hero.no-game-help > p.no-game-store { font-size: 16px; }
+.idle-hero.no-game-help > p.small-note { font-size: 14px; }
+.rooms-nogame { margin-top: 14px; }
+.rooms-nogame h3 { margin: 0 0 6px; }
+.strip-meta .strip-get-game { margin-inline-start: 12px; }
+.compile-nogame { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.compile-nogame h3 { margin: 0 0 6px; }

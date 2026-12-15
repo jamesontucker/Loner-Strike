@@ -16,7 +16,7 @@ import { LiveDownloadActs, liveWait, type Wait } from "./Downloads";
 type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "failed";
 export type BvInfo = {
   on: boolean;
-  pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; error: string | null };
+  pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; /** downloaded, being unpacked */ unpacking?: boolean; error: string | null };
   live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; wait?: Wait | null; error: string | null; device: "auto" | "cpu"; runsOn: string | null; state: LiveState; reason: string | null; ms: number | null; usableMs?: number; pausedMs?: number | null; page: string };
   built: boolean;
   error?: string;
@@ -46,6 +46,8 @@ function packLine(d: BvInfo): Line {
   const p = d.pack;
   if (!d.on) return { text: tr("bots:botVoices.off"), tone: "" };
   if (p.here) return { text: tr("bots:botVoices.ready", { count: p.voices }), tone: "ok" };
+  // (B-W5: the download is in; the ~12,000 files take a while to unpack)
+  if (p.unpacking) return { text: tr("bots:botVoices.packUnpacking"), tone: "", spin: true };
   if (p.percent != null) return { text: tr("bots:botVoices.packDownloading", { pct: p.percent, size: size(p.bytes) }), tone: "", spin: true };
   if (p.error) return { text: tr("bots:botVoices.packFailed", { reason: p.error }), tone: "err" };
   if (!p.offered) return { text: tr("bots:botVoices.packNotYet"), tone: "" };
@@ -215,7 +217,7 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
       switchDisabled={busy("botvoice:on")}
       onSwitch={(v) => set({ on: v }, "on", v ? tr("bots:botVoices.turningOn") : tr("bots:botVoices.turningOff"))}
       status={packStatus}
-      percent={d.pack.percent ?? undefined}
+      percent={d.pack.unpacking ? undefined : d.pack.percent ?? undefined}
       model={
         d.on && !d.pack.here && d.pack.error && d.pack.percent == null ? (
           <div className="row">

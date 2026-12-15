@@ -111,7 +111,10 @@
     "settingUpALinuxServer": "Setting up a Linux server",
     "stepByStepFromRenting": "Step by step, from renting a machine to the first game",
     "settingUpALinuxServer2": "setting up a Linux server",
-    "joiningBusy": "Joining…"
+    "joiningBusy": "Joining…",
+    "noGameTitle": "Hosting needs the game",
+    "needsGame": "Servers are made from your own copy of Counter-Strike 1.6 or Condition Zero: get the game first.",
+    "needsGameLong": "A server is made from your own copy of Counter-Strike 1.6 or Condition Zero, and you join it with that game, so Loner-Strike needs it on this computer first. It couldn't find either one here."
   },
   "lockedFor": {
     "adminsOnly": "Admins only",

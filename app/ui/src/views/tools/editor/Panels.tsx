@@ -27,6 +27,7 @@ import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
 import { useP5 } from "./p5store"; // P5
 import { TerrainOptions, TerrainPanel, TerrainPickedNote } from "./TerrainTool"; // the terrain tool
 import { RampOptions, RampPanel, RampSelected } from "./RampTool"; // surf ramps
+import { NumInput } from "../../../numInput";
 
 /** The surf ramps the picked brushes belong to (by their own group or one it's in). */
 function rampGroups(brushes: number[]): { id: number; name: string }[] {
@@ -150,10 +151,6 @@ const SHAPES: { id: ShapeKind; label: string }[] = [
   { id: "torus", get label() { return tr("editor:panels.torus"); } }, // Parity A
 ];
 
-const num = (v: string, lo: number, hi: number, fallback: number) => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fallback;
-};
 
 /** What the current tool can be set to, above the 3D view. */
 export function ToolOptions() {
@@ -209,24 +206,24 @@ export function ToolOptions() {
       {(s.tool === "box" || s.tool === "shape") && (
         <label>
           {tr("editor:panels.height")}
-          <input type="number" min={1} max={4096} step={s.grid} value={s.boxHeight} onChange={(e) => s.set({ boxHeight: num(e.target.value, 1, 4096, 128) })} />
+          <NumInput min={1} max={4096} step={s.grid} value={s.boxHeight} onChange={(v) => s.set({ boxHeight: v })} />
         </label>
       )}
       {s.tool === "shape" && s.shape !== "wedge" && (
         <label title={s.shape === "sphere" ? tr("editor:panels.facetsRoundTheMiddle") : s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.howManyPieces3") : tr("editor:panels.sides364")}>
           {s.shape === "arch" || s.shape === "torus" ? tr("editor:panels.pieces") : tr("editor:panels.sides")}
-          <input type="number" min={s.shape === "sphere" ? 4 : 3} max={s.shape === "sphere" ? 32 : 64} value={s.sides} onChange={(e) => s.set({ sides: Math.round(num(e.target.value, s.shape === "sphere" ? 4 : 3, s.shape === "sphere" ? 32 : 64, 12)) })} />
+          <NumInput min={s.shape === "sphere" ? 4 : 3} max={s.shape === "sphere" ? 32 : 64} whole value={s.sides} onChange={(v) => s.set({ sides: v })} />
         </label>
       )}
       {s.tool === "shape" && (s.shape === "arch" || s.shape === "torus") && (
         <>
           <label title={tr("editor:panels.howFarRoundTheArch")}>
             Arc°
-            <input type="number" min={1} max={360} value={s.archArc} onChange={(e) => s.set({ archArc: num(e.target.value, 1, 360, 180) })} />
+            <NumInput min={1} max={360} value={s.archArc} onChange={(v) => s.set({ archArc: v })} />
           </label>
           <label title={s.shape === "torus" ? tr("editor:panels.howWideTheRingsTube") : tr("editor:panels.howThickTheArchsWall")}>
             {s.shape === "torus" ? tr("editor:panels.tubeWidth") : tr("editor:panels.wall")}
-            <input type="number" min={1} max={1024} step={s.grid} value={s.archWall} onChange={(e) => s.set({ archWall: num(e.target.value, 1, 1024, 16) })} />
+            <NumInput min={1} max={1024} step={s.grid} value={s.archWall} onChange={(v) => s.set({ archWall: v })} />
           </label>
           <ArchStart /> {/* P5 */}
         </>
@@ -365,7 +362,7 @@ function SelectionPanel() {
           <div className="editor-row">
             <label className="editor-field">
               {tr("editor:panels.wallThickness")}
-              <input type="number" min={1} max={256} value={thickness} onChange={(e) => s.set({ thickness: Math.max(1, Math.min(256, Number(e.target.value) || 8)) })} />
+              <NumInput min={1} max={256} value={thickness} onChange={(v) => s.set({ thickness: v })} />
             </label>
             <button type="button" className="btn small" data-cmd="edit.hollow" data-tip={tr("editor:panels.makeItARoomWalls")} title={tr("editor:panels.makeItARoomWalls")} onClick={() => void s.cmd({ op: "hollow", brushes: ids.brushes, thickness })}>
               {tr("editor:panels.hollow")}

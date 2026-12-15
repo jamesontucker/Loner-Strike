@@ -111,10 +111,13 @@ function load(): DockLayout {
 
 /** The first layout: the default; in a short window the bottom dock starts folded to its tabs
  *  (1.0.1: at 1024×680 the 3D view was 170px tall; a click on a tab opens the dock at its full
- *  size, where the Content browser's rows fit; a lower dock cut them off). */
+ *  size, where the Content browser's rows fit; a lower dock cut them off). B-W8 (c13 Windows
+ *  bench): a maximized window on a 1280×800 screen (the Steam Deck's) is about 730 px inside, over
+ *  the old 720 line, and its 3D view was about 115 px tall with the dock open: folded below 900. */
+const SHORT_WINDOW = 900;
 function fresh(): DockLayout {
   const l = clone(DOCK_PRESETS.default.layout);
-  if (typeof window !== "undefined" && window.innerHeight < 720) l.bottomFolded = true;
+  if (typeof window !== "undefined" && window.innerHeight < SHORT_WINDOW) l.bottomFolded = true;
   return l;
 }
 

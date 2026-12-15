@@ -14,6 +14,7 @@ import { originOf, selectionBounds, useEditor } from "./store";
 import { AXES } from "./AxisTriad";
 import { TerrainHelp } from "./TerrainTool"; // Help > Terrain
 import { serverText, tr, Trans } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 
 export function P5Dialogs() {
   const dialog = useP5((s) => s.dialog);
@@ -171,13 +172,12 @@ function Vec({ value, onChange, step }: { value: Vec3; onChange: (v: Vec3) => vo
       {(["X", "Y", "Z"] as const).map((a, i) => (
         <label key={a}>
           <span>{a}</span>
-          <input
-            type="number"
+          <NumInput
             step={step}
             value={value[i]}
-            onChange={(e) => {
+            onChange={(n) => {
               const v: Vec3 = [...value];
-              v[i] = Number(e.target.value) || 0;
+              v[i] = n;
               onChange(v);
             }}
           />
@@ -267,7 +267,7 @@ function Transform({ onClose }: { onClose: () => void }) {
             </div>
             <label>
               {tr("editor:p5Dialogs.degreesAnticlockwiseSeen")}
-              <input type="number" step={15} value={deg} onChange={(e) => setDeg(Number(e.target.value) || 0)} />
+              <NumInput step={15} value={deg} onChange={setDeg} />
             </label>
           </>
         )}
@@ -597,7 +597,7 @@ export function ArchStart() {
   return (
     <label title={tr("editor:p5Dialogs.whereTheArchStarts")}>
       Start°
-      <input type="number" min={-360} max={360} step={15} value={v} onChange={(e) => useP5.getState().set({ archStart: Math.max(-360, Math.min(360, Number(e.target.value) || 0)) })} />
+      <NumInput min={-360} max={360} step={15} value={v} onChange={(archStart) => useP5.getState().set({ archStart })} />
     </label>
   );
 }

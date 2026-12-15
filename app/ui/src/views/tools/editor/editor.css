@@ -19,6 +19,9 @@
    a 900-high laptop): the rail tightens up there, and scrolls inside its column rather than making the views taller
    than the window */
 @media (max-height: 940px) { .editor-tools { gap: 0; } .editor-tool { padding: 3px 2px 1px; gap: 1px; } }
+/* (B-W8: a maximized window on a 1280x800 screen, the Steam Deck's, is about 730 px inside: tighter still, so
+   all 15 fit there without scrolling Terrain, Ramp and Decal out of sight) */
+@media (max-height: 820px) { .editor-tool { padding: 2px 2px 1px; gap: 0; font-size: 10.5px; line-height: 12px; } .editor-tool svg { width: 18px; height: 18px; } .editor-tool kbd { top: 1px; } }
 
 .editor-options { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 5px 10px; font-size: 13px; color: var(--bone-dim); background: var(--side); border-bottom: 1px solid var(--bevel-lo); min-height: 34px; }
 .editor-options label { display: inline-flex; align-items: center; gap: 6px; }
@@ -222,3 +225,16 @@
 .terrain-help section h3 { margin: 12px 0 2px; font-size: 14px; }
 .terrain-help section p { margin: 0; }
 .terrain-help { max-width: 640px; }
+
+/* B-W8 (c13 Windows bench): at 1280x800, the Steam Deck's size (about 730 px inside a maximized window), the 3D
+   view was about 115 px tall: the page's header took three rows and the bottom panels kept their 250 px. In a
+   short window the header is one row (the trail beside the title, no blurb: Help has it), the bottom panels start
+   folded to their tabs (dockState.ts) and, opened, never take more than 40% of the middle column, so the view keeps the most of it (the panels scroll inside). */
+@media (max-height: 900px) {
+  .editor-page .ed-dock-bottom-area:not(.folded) { max-height: 40%; }
+  .content:has(> .editor-page) { padding-top: 10px; }
+  .tools-head:has(~ .editor-page) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 8px; }
+  .tools-head:has(~ .editor-page) > p { display: none; }
+  .tools-head:has(~ .editor-page) .section-title { flex: 1 1 auto; min-height: 0; }
+  .tools-head:has(~ .editor-page) .section-title h2 { font-size: 20px; }
+}

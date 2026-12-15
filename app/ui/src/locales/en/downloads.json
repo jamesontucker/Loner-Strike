@@ -47,6 +47,7 @@
     "downloaded": "Downloaded",
     "notDownloaded": "Not downloaded",
     "downloading": "Downloading… {{pct}}%",
+    "unpacking": "Unpacking…",
     "download": "Download",
     "downloadSize": "Download {{size}}",
     "remove": "Remove",

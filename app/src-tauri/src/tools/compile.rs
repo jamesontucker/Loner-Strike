@@ -64,7 +64,8 @@ const LICENCE: &str = if crate::gamebin::LINUX {
 };
 
 const INTERNAL: &str = "Loner-Strike hit an internal error with the map compiler. Try again, and copy the diagnostics from Settings if it keeps happening.";
-const NO_GAME: &str = "Set up the game on this computer first: the compiler needs its texture files.";
+/// (also Try it with bots': editor/bottest.rs)
+pub(crate) const NO_GAME: &str = "Compiling and Test in Play need Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. The Compile panel says where to get it.";
 const NO_DOC: &str = "No map is open in the editor.";
 const BUSY: &str = "The compiler is already busy. Wait for it to finish, or stop it.";
 const NEEDS_SDHLT: &str = "Compiling maps needs SDHLT, a free GoldSrc map compiler. Download it first.";
@@ -1838,6 +1839,10 @@ struct Plan {
 }
 
 fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
+    // the game first: without it nothing else matters (B-W4 on the c13 Windows bench: with no game,
+    // Test in Play said to download SDHLT, whose Download button the missing game kept off)
+    let game = st.local_game().ok_or(NO_GAME)?;
+    let client = crate::servers::client(st).ok_or(NO_GAME)?;
     // P5: Playtest: a missing model/sprite/sound stops the game loading the map, so say so first
     let assets = if req.install { Some(super::editor::assets::for_playtest(st)?) } else { None };
     let install_from = install_dir();
@@ -1853,8 +1858,6 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     if doc.brushes.is_empty() {
         return Err(crate::i18n::Msg::new("tools.compile.mapHasNoBrushes", "The map has no brushes yet. Draw a room first.").en().into());
     }
-    let game = st.local_game().ok_or(NO_GAME)?;
-    let client = crate::servers::client(st).ok_or(NO_GAME)?;
     let name = match req.name.map(|n| n.trim().to_string()).filter(|n| !n.is_empty()) {
         Some(n) if valid_map_name(&n) => n,
         Some(n) => return Err(map_name_problem(&n).unwrap_or("That isn't a map name.").into()),
@@ -2218,7 +2221,9 @@ fn start_compile(st: &Shared, req: StartReq) -> Result<Value, String> {
 fn status(st: &Shared) -> Value {
     let dir = install_dir();
     let installed = is_installed(&dir);
-    let can_run = match crate::servers::client(st) {
+    let client = crate::servers::client(st);
+    let no_game = client.is_none();
+    let can_run = match client {
         None => Err(NO_GAME.to_string()),
         Some(c) => layout_for(&c, &dir, false).map(|_| ()),
     };
@@ -2232,6 +2237,8 @@ fn status(st: &Shared) -> Value {
         "folder": dir.to_string_lossy(),
         "canRun": can_run.is_ok(),
         "cantRun": can_run.err(),
+        // (the panel then says where to get the game, not just that it's missing)
+        "noGame": no_game,
         "suggestName": suggest,
         "cores": cores(),
         "threads": compile_threads(cores(), false),
@@ -3233,6 +3240,7 @@ mod tests {
         assert_eq!(v["version"], SDHLT_VERSION);
         assert_eq!(v["bytes"], DOWNLOAD_BYTES);
         assert_eq!(v["canRun"], false, "no game set up");
+        assert_eq!(v["noGame"], true, "no game set up");
         // POSTs need the panel header
         let (s, _) = call("POST", "/api/tools/compile/start", false, "{}").await;
         assert_eq!(s, StatusCode::FORBIDDEN);
@@ -3243,6 +3251,8 @@ mod tests {
         assert!(v["error"].as_str().is_some());
         let (_, v) = call("POST", "/api/tools/compile/start", true, r#"{"preset":"fast"}"#).await;
         assert!(v["error"].as_str().is_some_and(|e| !e.is_empty()), "{v}");
+        // B-W4: with no game, that's what it says (not "download SDHLT", which needs the game too)
+        assert_eq!(v["error"], NO_GAME, "{v}");
         let (s, _) = call("POST", "/api/tools/compile/start", true, r#"{"preset":"ultra"}"#).await;
         assert!(s.is_client_error());
         let (s, v) = call("GET", "/api/tools/compile/progress?from=0", false, "").await;

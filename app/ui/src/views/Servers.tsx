@@ -37,6 +37,7 @@ import { SectionBar } from "../SectionBar";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
 import { ServerMemory } from "./botmemory/ServerMemory";
+import { NoGameHelp } from "./NoGameHelp";
 
 /** A security check's reason (the backend sends English, by the item's id): the translation
  *  while it's still the English of one of its keys (rcon has two). */
@@ -305,6 +306,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
   const ask = useConfirm();
   const toast = useToast();
   const [creating, setCreating] = useState(false);
+  const noGameRef = useRef(false);
   // New server in the sidebar: this page, with its window open
   const focus = useNav((s) => s.focus);
   useEffect(() => {
@@ -313,6 +315,7 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     if (!ON_THIS_COMPUTER) return;
     // the hosting guide's troubleshooting, from an unreachable server's page
     if (focus === "guide") openGuide();
+    else if (noGameRef.current) document.querySelector("[data-testid=no-game-help]")?.scrollIntoView({ block: "center" });
     else setCreating(true);
   }, [focus]);
   const [importing, setImporting] = useState(false);
@@ -372,6 +375,10 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     for (const s of waiting) await updateNow(s);
   }, tr("servers:servers.updatingServers"));
   const installed = (scan?.installs ?? []).flatMap((i) => i.games.filter((g) => g.installed).map((g) => g.id));
+  // B-W1 (c13 Windows bench): a server is made from the player's own game, so without one the page
+  // says so up front (with where to get it) rather than offering a form that's refused at the end
+  const noGame = !!scan && installed.length === 0;
+  noGameRef.current = noGame;
   // your own servers, and ones friends shared with you (control/)
   const own = (list?.servers ?? []).filter((s) => !s.shared);
   const shared = (list?.servers ?? []).filter((s) => s.shared);
@@ -380,12 +387,14 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     <div className="stack">
       <SectionHead docs="servers" title={tr("servers:servers.servers")} note={tr("servers:servers.optionalDedicatedServersThatRun", { RUNS_WHILE: RUNS_WHILE() })}>
         {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.addASharedServer")}</button>}
-        {ON_THIS_COMPUTER && <button className="btn primary" onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
+        {ON_THIS_COMPUTER && <button className="btn primary" disabled={noGame} title={noGame ? tr("servers:servers.needsGame") : undefined} onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
       </SectionHead>
 
       {!list && (loadError ? <LoadError text={tr("servers:servers.couldntLoadYourServers")} onRetry={() => void reloadServers()} /> : <Skeleton rows={4} />)}
 
-      {list && own.length === 0 && (
+      {noGame && <NoGameHelp title={tr("servers:servers.noGameTitle")} need={tr("servers:servers.needsGameLong")} />}
+
+      {list && own.length === 0 && !noGame && (
         <div className="panel">
           <h3>{shared.length ? tr("servers:servers.noServersOfYourOwn") : tr("servers:servers.noServersYet")}</h3>
           <p className="muted measure">
@@ -1975,7 +1984,7 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
 
   // why Make the server can't be pressed yet
   const portBad = where === "vps" && !!probe && (!/^\d+$/.test(port) || Number(port) < 27015 || Number(port) > 27019 || probe.used.some((u) => u.port === Number(port)));
-  const why = where === "vps" && !probe ? tr("servers:newServer.checkTheMachineFirst") : where === "vps" && probe && !probe.x86 ? tr("servers:newServer.thisMachineCantRunThe") : portBad ? tr("servers:newServer.pickAFreePort") : !name.trim() ? tr("servers:newServer.giveItAName") : "";
+  const why = !games.length ? tr("servers:servers.needsGame") : where === "vps" && !probe ? tr("servers:newServer.checkTheMachineFirst") : where === "vps" && probe && !probe.x86 ? tr("servers:newServer.thisMachineCantRunThe") : portBad ? tr("servers:newServer.pickAFreePort") : !name.trim() ? tr("servers:newServer.giveItAName") : "";
   return (
     <Sheet label={tr("servers:newServer.newServer")} onClose={close} className="sheet new-server">
       <div className="sheet-body">

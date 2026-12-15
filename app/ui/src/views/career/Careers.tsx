@@ -14,6 +14,8 @@ import { failed, type Fail, type Memorial, type Moment, type Summary, type View 
 import "./rooms.css";
 import CareerReminders from "../notify/CareerReminders";
 import { CoopClan, CoopJoined } from "./coop/CoopFriend";
+import { useAppInfo } from "../../queries";
+import { NoGameHelp } from "../NoGameHelp";
 
 type HallEntry = Memorial & { clan?: string; career?: string };
 
@@ -38,6 +40,8 @@ function lastPlayed(at: number, t: T) {
 
 export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
+  const app = useAppInfo();
+  const noGame = app.isSuccess && !app.data?.game;
   const [hall, setHall] = useState<HallEntry[] | null>(null);
   const [rounds, setRounds] = useState<GreatRound[]>([]);
   // co-op: a clan this app plays in as a friend, open in place of the list
@@ -68,10 +72,15 @@ export default function Careers({ list, current, view, open, create, quick, star
               <li><b>{t("rooms.careers.why2b")}</b> <Trans t={t} k="rooms.careers.why2" components={{ 0: <Term k="scrim" /> }} /></li>
               <li><b>{t("rooms.careers.why3b")}</b> {t("rooms.careers.why3")}</li>
             </ul>
-            <div className="rooms-first-go">
-              <button type="button" className="btn primary rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
-              {/* (careerux: New career opens on Quick start, which shows what you get before you start) */}
-            </div>
+            {noGame ? (
+              // B-W3 (c13 Windows bench): Career needs the game; said here, before any setting up
+              <NoGameHelp className="no-game-help rooms-nogame" title={t("rooms.noGame.title")} need={t("rooms.noGame.need")} compact />
+            ) : (
+              <div className="rooms-first-go">
+                <button type="button" className="btn primary rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
+                {/* (careerux: New career opens on Quick start, which shows what you get before you start) */}
+              </div>
+            )}
             <p className="rooms-dim rooms-small">
               <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="lo3" />, 1: <Term k="ringer" /> }} />
             </p>

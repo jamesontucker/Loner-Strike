@@ -7,6 +7,7 @@ import { type Doc, type ImageLayer, type Layer, type ShapeLayer, type TextLayer 
 import { FontPicker } from "./FontPicker";
 import { STICKERS, type Sticker } from "./stickers";
 import { tr, type Vars } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** A sticker drawn small, for its button. */
@@ -157,16 +158,14 @@ function Slider({ value, min, max, step, onChange, label, unit = "", digits = 0,
     <span className="sc-slider">
       <input type="range" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
       <span className="sc-num">
-        <input
-          type="number"
+        <NumInput
           className="search"
           aria-label={tx("number", { label })}
           value={Number((value * scale).toFixed(digits))}
+          min={min * scale}
+          max={max * scale}
           step={step * scale}
-          onChange={(e) => {
-            const v = Number(e.target.value) / scale;
-            if (Number.isFinite(v)) onChange(Math.min(max, Math.max(min, v)));
-          }}
+          onChange={(n) => onChange(Math.min(max, Math.max(min, n / scale)))}
         />
         {unit && <span className="sc-unit">{unit}</span>}
       </span>

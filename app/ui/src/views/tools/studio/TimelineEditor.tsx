@@ -16,6 +16,7 @@ import { LABEL_CHARS } from "./schema";
 import { useConfirm } from "../../../ui";
 import { EASES, num, sortKeys as sorted, tangent, valueAt, type Ease } from "./curves";
 import { tr as tx } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 
 export { valueAt };
 
@@ -314,7 +315,7 @@ export function TimelineEditor({ id }: { id: string }) {
         </label>
         <label>
           Length (s){" "}
-          <input className="st-field st-field-num" type="number" min={0.1} max={600} step={0.1} value={tl.length} onChange={(e) => set((t) => ({ ...t, length: Math.min(600, Math.max(0.1, Number(e.target.value) || 0.1)) }))} aria-label={tx("studio:timelineEditor.length")} />
+          <NumInput className="st-field st-field-num" min={0.1} max={600} step={0.1} value={tl.length} onChange={(length) => set((t) => ({ ...t, length }))} aria-label={tx("studio:timelineEditor.length")} />
         </label>
         <label>
           <input type="checkbox" checked={!!tl.loop} onChange={(e) => set((t) => ({ ...t, loop: e.target.checked }))} /> {tx("studio:timelineEditor.loop")}
@@ -370,23 +371,22 @@ export function TimelineEditor({ id }: { id: string }) {
           </span>
           <label>
             {tx("studio:timelineEditor.time")}{" "}
-            <input className="st-field st-field-num" type="number" min={0} max={tl.length} step={0.01} value={selKey.t} onChange={(e) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, t: Math.min(tl.length, Math.max(0, Number(e.target.value) || 0)) } : k)) }))} aria-label={tx("studio:timelineEditor.keyTime")} />
+            <NumInput className="st-field st-field-num" min={0} max={tl.length} step={0.01} value={selKey.t} onChange={(n) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, t: n } : k)) }))} aria-label={tx("studio:timelineEditor.keyTime")} />
           </label>
           {selTrack.kind === "float" && (
             <label>
-              {tx("studio:timelineEditor.value")} <input className="st-field st-field-num" type="number" step={0.1} value={num(selKey.v)} onChange={(e) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, v: Number(e.target.value) || 0 } : k)) }))} aria-label={tx("studio:timelineEditor.keyValue")} />
+              {tx("studio:timelineEditor.value")} <NumInput className="st-field st-field-num" step={0.1} value={num(selKey.v)} onChange={(n) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, v: n } : k)) }))} aria-label={tx("studio:timelineEditor.keyValue")} />
             </label>
           )}
           {selTrack.kind === "vector" &&
             ["X", "Y", "Z"].map((axis, c) => (
               <label key={axis}>
                 {axis}{" "}
-                <input
+                <NumInput
                   className="st-field st-field-num"
-                  type="number"
                   step={1}
                   value={num(selKey.v, c)}
-                  onChange={(e) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, v: [0, 1, 2].map((q) => (q === c ? Number(e.target.value) || 0 : num(k.v, q))) } : k)) }))}
+                  onChange={(n) => setTrack(selTrack.id, (x) => ({ ...x, keys: x.keys.map((k, j) => (j === sel.key ? { ...k, v: [0, 1, 2].map((q) => (q === c ? n : num(k.v, q))) } : k)) }))}
                   aria-label={tx("studio:timelineEditor.keyAxis", { axis })}
                 />
               </label>
