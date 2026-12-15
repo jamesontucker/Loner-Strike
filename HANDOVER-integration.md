@@ -1,7 +1,149 @@
-# Integration handover (test-120 / bot brain), updated 2026-12-13 22:15 (c11 installed)
+# Integration handover (test-120 / bot brain), updated 2026-12-15 02:05 (c12 installed)
 
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
+
+## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
+- Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
+  1. bases-120 **a33a91e2b** (gm_botbuild.sma: c11's "the plan's base" block kept after bases' arrayset of g_Act; its g_Act[1] = -1 dropped).
+  2. memfix-120 **fe466a5ee** (main.rs Go menu Play group: reviews + Bot memory; App.tsx/store.ts/nav.json: coach's "reviews" kept,
+     the old "memory" section gone). 3. linuxsafe-120 **22927197d** after memfix: SERVICE_REV **unit 16**; lsrcon = memfix's header and
+     challenge protocol + linuxsafe's password-file fence and stdin command (memfix's later `CMD = argv` line dropped so "-" works);
+     rcon.rs exec_quick_input + memfix's exact refusal; remote.rs test = linuxsafe's (the keep.tar put-back test went with sec-120's put-back).
+  4. polish-120 **86220ef9f** (styles.css both, AppSettings: both imports, BY_ID agents/accessibility/app/privacy/..., PrivacySection +
+     ColorVision; WhyLost: c11's code + the two breadcrumb lines; bots.config + color-vision). 5. deckgrad-120 **00f91bb9e** (DeckSetting
+     import, last line of the App panel; deck.spec in bots.config). 6. graduate2-120 **05dc1e591** (CHANGELOG/docs.html/llms-full: "are
+     finished" + deckgrad's "fully supported" lines, no beta word). 7. chat5-120 **f8df3d80c** (clean). 8. extras-120 **4f90d2779** (routes.rs:
+     basebuilder + memfix botmemory + extras' career line; People.tsx both imports; bot-people.md both sections; styles both).
+  9. sec2-120 **16f75c443** (clean; datafile.rs the same). 10. skins2-120 **b3c36a1dc** (servercontent area: polish's left_out + skins2's
+     class text; skins2-fake in bots.config). 11. ze-grad2-120 **6e35e9a28**, 12. lstand2-120 **f67ee7062** (clean; replaces lstand-120).
+  13. deathrace-120 **e9b7eeed2** (Settings FAMILIES / gamemodes MODE_FAMILIES gm_botbuild_ + deathrace_; modes.ini/ls_modenames ZE
+     without (beta) + Death Race). 14. ordersbig back: **5cf1cd8af** = revert of 86d6f0a2c (c9d98e84b; the big model is on the mirror).
+  15. flyers-120 **8649913be** (coordinator's add): mcp/tests both; creaturesrv section_key kept + flyers' doc; gm_components: flyers'
+     spawner share (air spawners get no walkers while ground ones exist = lstand2's 0ccad4b18 rule, fliers go up to them) with lstand2's comment.
+  16. fix2-120 **21dffe602** (23d560cab + a clippy fix; clean) and 17. fix1-120 **cb359a253** (queued during the cut): routes.rs
+     /api/career = fix2's line + fix1's transfer-file text, /api/coop/joined fix2's; Scrapbook.tsx: this season's night labelled by fix1's
+     nightKind (found by the scrapbook entry's id), a past season's by its kind, plus fix2's "From <season>" line; server.json rewritten.
+  **Review fixes (REVIEW-2.0, cutoff 23:45, coordinator):** 18. fix6-120 **fd3f37cae** (plugins; clean), 19. fix4-120 **075109c94**
+     (clean), 20. fix3-120 **4a9540ce4**, 21. fix5-120 **92db8abb4** (both: bots.config testMatch unions). **Final head b1149f4f1.**
+  The voice pack 2c pin (dfbbe2b5e) was already in c11 (c03f20e40). Ledger-only commits on the branch (451b8132f fix queue,
+  29e342115 track A's Death Race entry, this one) are doc-only.
+- **After the merges (this cut's own):** f5af5ea1b Death Race maps (below); 8c36ff9ae US spelling (gm_botbuild "neighbours");
+  4b0a55b67 no-beta sweep (below); 23b51583c setup: maps/<map>.lsdr only where the game has none (keeps_theirs + test);
+  65d8cc29c / 879f6397a / 3bbdd7ab7 AI specs sizes from the pins (big order model was 1,282,439,104, AI Light/Full v4's, voice pack
+  52,994,755 vs 2c's 77,340,010) + UI fixtures rewritten; d3d8e0360 Last Stand kit loads again (Defender spot description 283 > 200
+  chars since c11's aac8a30cb: the kit was refused, missing from the editor/Studio) + test every_shipped_kit_loads; c578f91b1 lsrcon
+  test after the merge (fence swapped for a plain open in the test only; commands on stdin); beb8c2671 standin.py split packets (the
+  bases agent's ~/bbase/standin-split.diff); 2d769c6f6 career-league spec reads the season road as seen (polish's cvd-only mark).
+- **Death Race maps (user's call: ship seaside unchanged, credit like the other community maps):** deathrace.txt and the catalog part
+  name exactly deathrace_simple, deathrace_toronto, deathrace_seaside; the files ship in plugins/game (core setup copies them like br_port
+  and ls_lab; LONER_MAPS has the three): each .bsp/.res is the GameBanana download unchanged (downloads' MD5s = GameBanana's: simple
+  98835 by fR4gn0tiX! (uploader Maxi605), toronto 98836 by Maxi605 (+ its map text and sound/deathrace_toronto/shortchange.wav; thanks
+  ;LeaN, timmycakes, chaosmedia), seaside 459237 by HitoshiiAFK (+ deathrace_seaside.wad, gfx/env/cobble*.tga, models/de_fovartle/*.mdl);
+  all CC BY-NC-ND 4.0); bsps byte-identical to the bench's. Navs/.lsv from the Death Race bench (final per track A: seaside 4b7e07c3 /
+  3b8a6bd4, toronto bfc7b779 / 6b13a1aa, simple 89cdf63e / eacda69b); **.lsdr** (death memory, f12b6fe3b: seaside 92e4bfee, toronto
+  8b41f6f3, simple f5571fea) go in only where the game has none (23b51583c). Credits: CREDITS.md's Death Race table and the catalog
+  part's credits text; the part downloads no maps now.
+- **No beta anywhere (sweep):** removed - CHANGELOG 1.1 "Linux and the Steam Deck (beta)" (heading + intro) and its Tools line "Out of
+  beta ... stay in beta" (now "Finished ... followed in 2.0"); docs/TOOLS-EDITOR.md "(Beta)", docs/notes/EditorCoverage.md title
+  "(1.0, Beta)", docs/notes/StudioUXReview.md "the BETA line"; the merge texts (graduate2/deckgrad) written without the word. Checked
+  clean: app UI and all 45 locales (no beta/experimental keys; "Beta vet"/"Source beta guy" badges and bot-chat lines are CS lore), MCP
+  descriptions, plugins and lang files, catalog, site. Kept on purpose: dated dev logs and 1.0 history (docs/TOOLS-NOTES/-PLAN/-CREW,
+  docs/notes/P5, QA4-CORE, Site, ZE.md's dated heading, ReleaseNotes-1.0.0), vendored mods' original authors' comments (shero "REV 1.02
+  Beta", zombieplague.ini "(experimental!)", zombie_plague40 "Beta testers", cs_player_models_api "experimental"), test fixtures (aim_beta).
+- **Brain ls-120cut12** (~/regamedll-ls120inst) = ls-deathrace-c12 db4430a5 (track A's final Death Race tip) + `--no-ff` ls-grad2-buy
+  7fb53a97, tac-retake 978f1e26, ls-lstand2 b10072ec, ls-ze-grad 4cf6b429, ls-hearing a15b8c72 (all clean) + ls-flyers 4c0d1a87
+  (52bb7674: cs_bot_ls_modes.cpp - wings / air watch look first, the lane idle only when neither is on; creature.cpp - both cvar
+  sets; fliers keep plain style, lurk/flank are ground ways), then **fast-forward to ls-120fix13 53c71439** (8 review findings).
+  Defaults in: bot_ls_doctrine 192445, bot_ls_human 3071. **Windows F:\ls-dev\brain-cut12b.dll BFF8B6BB832D** (F:\ls-dev\c12\rgn12b.cmd,
+  RGDONE 0; interim 52bb7674 = brain-cut12a 119E4ECF4F8B); **Linux ~/c11ls/cs-c12g.so 8ad76b74478a** (~/int120-c10b, make rc 0; the
+  tree isn't git, so its version string says 5.30.0.0-dev; interim cs-c12f a08685408db8).
+- **plans-120's three** (ffca953f7, 7c6152bc5, 230e14c49) are in cut11 already as d5ddd133d, 169809853 (+890f3c479, a428e33c6;
+  server_exec later ls_brain_now) and c5fbdc209 (later tuned): nothing taken.
+
+### c12 gates
+- **Text checks:** i18n-rust (no change) + --check, i18n-game-to-app --check, i18n-check, US English (after 8c36ff9ae), botchat-lint 0 errors /
+  133 warnings, check-no-server-exec OK; help-pages-check and mod-files-check fail exactly as c11 (GM_HELP_TITLE jp/ko/kz/mn; TURBObasebuilder sqlFile.inl).
+- **Plugins** 36/37 clean (gungame's old warning); **install-built 152** (146 + Death Race's 6): **105 clean / 47 warn / 0 fail**
+  (frostnades' client_disconnect warning the new one); **tsc 0**.
+- **cargo** (gn12.cmd, S:\ls-agents\integration\target-gn, on 23b51583c): **2020 passed, 8 failed** = the 5 known (pyrandom x2, wad_list_tricks,
+  wads_beside_the_project, export_carries_own_includes) + 3 this cut's, all fixed and rerun green (gn12b/gn12c: aispecs 3/3 with the
+  fixtures rewritten, lsrcon_keeps_the_challenge, tools::editor::kits 6 incl. fliers_need_airspace + every_shipped_kit_loads):
+  aispecs (stale sizes), remote::lsrcon_keeps_the_challenge (memfix's test vs linuxsafe's fence), kits::fliers_need_airspace (the
+  Last Stand kit refused since c11). **mcp_route_coverage passes; every_question_shows_what_its_route_acts_on, areas_cover...,
+  what_agents_may_do... pass**; career_plan_files / career_bench_files pass. 96 ignored.
+- **Playwright** (Edge, LS_API closed): fake suites (c11's list + color-vision, deck, skins2-fake, extras, studio-keys-after-delete)
+  **864 passed / 0 failed / 84 skipped** - first run 850/14: deck.spec x12 needs the whole fake app (its header: fake:app), run with
+  pw.c12deck.config.ts (tests/fake-app/vite.config.ts) **12/12**; career-league:62 x2 read the hidden cvd-only won/lost mark
+  (2d769c6f6, then 14/14); walkthroughs **75/75**; website **24/24**.
+- **Order model, big size now on the mirror** (orders12.ps1, c12 test binary serve_updates_dev on 8063, own app folder with the small
+  model): picking big -> download 0 -> 100 % in ~40 s, downloaded true, file 1,107,408,736 B sha256 BAC9ED49034F = the pin, settings
+  orders_size big, no failed tries; back to small works. (Small run 6 is still **not on the mirror** (404): the launcher keeps it as a
+  local test file as in c11 - a release item.)
+- **Windows analyze on de_dust2** (navmsg\navan.ps1, native hlds 127.0.0.1 -nomaster sv_lan 1): **3/3** saved, exit 0, 0 crash events on
+  brain-cut12a 119E4ECF4F8B (52bb7674).
+- **Bench Last Stand, first chain** (before fix6/fix13; c11 = cs-c11b + c11 plugins on srvB, c12 = cs-c12f a08685408db8 (52bb7674) + c12
+  plugins on srvA, side by side, Normal, waves held): ls_lab 8: c11 6, c12 7; ls_outpost 8: c11 8, c12 9. Stopped at the ls_lab 12 pair
+  for the final chain with the review fixes.
+- **Bench Last Stand, final chain** (c11 = cs-c11b + c11 plugins on srvB vs c12 = **cs-c12g 8ad76b74478a (53c71439) + c12 plugins
+  b1149f4f1** on srvA, side by side, Normal, ~/lstand/run.sh, outputs ~/lstand/out/c12g_*): ls_lab 8: c11 7, c12 7 (both fell on 8);
+  ls_outpost 8: c11 8, c12 8 (both fell on 9); after a pause (23:53-00:28, the Linux app build's rustc held 7 of the bench's 8 GB, load 30;
+  runs resumed with a MemAvailable < 600 MB guard that never tripped): ls_lab 12: c11 7, c12 8; ls_outpost 12: c11 8, **c12 held all 10**.
+  AMXX errors 0. **Fliers** (fly12.sh, the fliers agent's method on **ls_lab's own air=1 spawners** (no test components file), lst_fliers 1,
+  12 bots, Easy, gm_lstsim from wave 12, 25 min, 2 runs side by side; flyan.py): 82 spawned (controller 25 / stukabat 57), engaged within
+  20 s 99 %, inside geometry 0 of 3397, removed stuck 0, **killed by bots 95 % of those not swept away** (CREATURES.md bar 96 %), of all
+  spawned 65 % (run 1 78 % - bar 77 %; run 2 37 %: 14 still alive when its time cap ended mid-wave), flier share of creature damage 18 %,
+  errors 0. Outputs ~/lstand/out/c12g_*, ~/c11ls/fly/c12fly_*.
+- **Final head b1149f4f1** (after the review fixes): **cargo 2075 passed, only the 5 known** (gn12f; a run in between on fe9f0795d had
+  coop a_friend_without_a_steamid_can_send_it_once fail on its second run on the same machine - the mates store outlives a run: b806ac3a9);
+  mcp_route_coverage, the three MCP question/area tests, career_plan_files / career_bench_files pass. **Plugins** 36/37 clean,
+  **install-built 152: 105 clean / 47 warn / 0 fail**; **tsc 0**. **Playwright:** fake suites (+ hub-keys, server-moved-links,
+  browser-join-restart, weapons-undo-select) **880 passed / 0 failed / 84 skipped** (deck x12 on pw.c12deck **12/12**; career.spec:195
+  timed out once at 30 s on the loaded PC, alone **104/104**; career-feel's fake list got `tonight`: a471e5b02); walkthroughs **75/75**;
+  website **24/24**. Windows analyze on de_dust2 with **brain-cut12b BFF8B6BB832D: 3/3** saved, exit 0, 0 crash events.
+- **Mode regression on the PC** (ord12.mjs = ord11 + regc12/regfx/drinst/drab; c12 test binary serve_updates_dev, zz-upd 127.0.0.1
+  -nomaster, 16 bots; old = brain-cut11b, new = c12; stuck = bot-seconds stuck of all, rounds = round ends). **regc12** (c12 plugins,
+  new = cut12a 52bb7674): every mode alive, AMXX error logs none.
+  | mode / map | c11 brain | c12 |
+  |---|---|---|
+  | br br_valley | stuck 384/1927, rounds 0, kills 14 | 170/2983, 1, 21 |
+  | br_squads br_port | 247/3801, 1, 11 | 283/3756, 1, 12 |
+  | laststand ls_outpost | 627/5102 | 514/4835 |
+  | laststand ls_lab | 498/4903 | 442/4827 |
+  | basebuilder bb_aztec | 158/5115, 0 | 228/5102, 1 |
+  | classic de_dust2 | 0/3825, rounds 4, kills 46 | 0/3410, 3, 35 |
+  | deathrun deathrun_temple | 356/1711 | 559/2015 (regfx below: 398/2099 vs 259/1759 - noise) |
+  | fun fun_allinone | 188/1958, 1, 13 | 284/2764, 3, 37 |
+  | ze ze_jurassicpark4, 2 rounds | 2 escapes (1, 2 out) | 2 escapes (3, 2 out) |
+  **regfx** (final plugins b1149f4f1, new = **cut12b** 53c71439): classic dust2 0/2947 r3 k38 vs 0/2566 r2 k32; **hns hns_floppytown**
+  67/2999 r1 k11 vs 10/3579 r1 k9; deathrun_temple 398/2099 vs 259/1759; ze_jurassicpark4 1 escape vs 2 escapes in 2 rounds; error logs none.
+  **Death Race the app's way (drinst):** mode-deathrace marked old in zz-upd's record -> apply-updates installed it: modes.ini line,
+  the six plugins compiled, the three maps with bsp/nav/lsv/res/**lsdr** in place (core). 16 bots on cut12b: toronto 2 rounds finished
+  (stuck 942/5059), seaside 2 (168/3968), **simple 0 in ~4 min with 16 bots** (most queue "waiting (lane)" at the start). A/B at 10 bots
+  (track A's measure) **track A's brain-drace-c12g 7300C323C3BF vs cut12b**: simple 2 rounds 474/3197 vs 1 round 245/2795, toronto 1 / 312
+  vs 1 / 435, seaside 2 / 70/3149 vs 2 / 80/3214; error logs none; the same ~4.6 s one-off frame on simple with both. So c12 races like track A's brain; simple at 16 bots is
+  the course's start lane (for track A).
+- **Stand-in person tests** (person12.cmd, copies updated by upd12.ps1: c12 plugins + brain-cut12b, LS_LOCAL_VOICE=1): **co-op PASS**
+  (1-7, TEAMCHECK PASS, LO3 1/2/3, picks 21 / bookPicks 21, voices 14); **coach PASS** (review on de_dust2, 6 rounds); **de_inferno nights
+  PASS** (Quick play; scrim picks 32/32 voices 11; match picks 25/25 voices 9). de_dust2 nights: first run hit c11's known quick_play_first
+  flake (0 picks in 60 s, PC loaded); the rerun's Quick play picked 3/3 era-book plans.
+- **Package S:\ls-agents\integration\inst-c12** (F: was at its 30 GB floor; S:\ls-agents is the OK'd overflow): src = git -c core.autocrlf=true
+  archive of **cfb962c88** (= b1149f4f1 + ledger-only commits), SOURCE.txt; F:\ls-dev\c12\inst12.cmd (UI build 0, cargo 0 in
+  S:\ls-agents\integration\target-gn, RESOK; sidecars unchanged since c10 -> c10's ls-voice, ls-intent(-vk), ls-tts(-vk)). **exe C1F6D172C463**.
+  Scripts F:\ls-dev\install-c12.ps1 (from install-c11: brain-cut12b BFF8B6BB832D, -OldBrain keeps cut11b F0F60977487A, AI Conversation v5
+  local files checked by sha256, backup-c12.txt, added-c12.txt, devexe-c12 -> devexe1205, reports the Death Race maps/navs/.lsdr),
+  rollback-c12.ps1 (-> c11), devexe-c12.cmd (AI v5 Light/Full local files, the small order model as a local test file - small-2 is
+  still 404 on the mirror; the big one comes from the mirror when picked).
+- Scripts: Mac scratchpad c12/ (copies); PC F:\ls-dev\c12\* (gn12*.cmd, g12a.ps1 + modadd.tsv/modlist.tsv, rgn12a/b.cmd, pw12*.cmd +
+  wt-120lf\app\ui\pw.c12{fake,deck,walk,site}.config.ts, ord12.mjs/gord12.ps1/ord12.cmd (steps regc12, regfx, drinst, drab, drace12),
+  orders12.ps1, navan12.cmd, person12.cmd/person12n.cmd/upd12.ps1, inst12.cmd); bench ~/c11ls (gate12/gate12c.sh, fly12.sh,
+  bench12*.sh, memguard.sh, flyan.py, cs-c12g.so; srvA now has c12 plugins, srvB c12 too after the fliers runs).
+- **Left out / for others:** editor features queued after the cutoff (terrain-120, editor-insights-120, editor-parity-120, surframp-120,
+  linuxapp-120): c13 (coordinator). Fix branches' commits after the cutoff tips: c13. Release items, not cut items: foundation.rs pin
+  bump (the pinned ls30 brain can't buy custom weapons: graduate2), the small order model (run 6) isn't on the mirror (404), mirror
+  cleanup of gm_botvoice-2b.zip once c12's 2c ships, the ZE nav pack upload (ze-grad2), the list service deploy (skins2), chat5's
+  smartChat.info in 44 translations, Linux app first run (deckgrad: now linuxapp-120). The 2.0 CHANGELOG draft has no Death Race line.
+  For track A: deathrace_simple with 16 bots finishes no round in ~4 min (start lane queue; 10 bots fine).
 
 ## CUT c11 (integration agent, 2026-12-13 16:15-): **INSTALLED on the PC 2026-12-13 22:07** (pre-approved by the user once green)
 - Branch **cut11-120** in ~/loner-strike-120 (off cut10-120 = test-120 dfcbeaa6b + handover commits). Merges in order (`--no-ff`):
@@ -2020,7 +2162,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
   - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
 
-## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
+## Installed on the PC now: **c12** (2026-12-15 01:55-01:58, pre-approved by the user)
+- install-c12.ps1 via task ls-c12inst (the user's game not running; F: 30.9 GB free before; log F:\ls-dev\c12\install-c12.log):
+  backup **F:\ls-dev\backup-before-c12-20261215-015508** (c11); app **S:\ls-agents\integration\inst-c12\target\debug\loner-strike.exe
+  C1F6D172C463** running (01:55:33; cut12-120 b1149f4f1, package source cfb962c88); brain **BFF8B6BB832D** (ls-120cut12 53c71439) in the tester
+  and Play (mp.ls30.dll kept); tester core + mode-basebuilder/gungame/hns updated, Play setup done, both outdated=[]; plugins rebuilt in
+  both games (01:57-01:58); pack.txt 2c in both; the Death Race maps (deathrace_simple/toronto/seaside bsp, nav, .lsdr) and br_port /
+  ls_lab in both; ZE navs as before; added files 0. Launcher devexe1205.cmd = devexe-c12.cmd (AI Conversation v5 Light/Full local files).
+- Checked after: the tester's hlds started 01:57:40 on the new brain (5.30.0.2462-dev, the BFF8B6BB832D build that passed the Windows
+  analyze 3/3). The Linux brain for this cut is testbench_ubuntu ~/c11ls/cs-c12g.so 8ad76b74478a.
+- **Rollback:** `powershell -File F:\ls-dev\rollback-c12.ps1` -> c11 (inst-c11 exe 1E8881ABB7F6, brain F0F60977487A, plugins from the
+  backup; game files c12's setup added - the Death Race maps - stay); -DryRun: "everything it needs is there; it would remove 0 added files".
+
+## Was installed before: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
   1E8881ABB7F6** running (22:04:59, file version 1.1.0); brain **F0F60977487A** in the tester and Play (mp.ls30.dll kept); tester core
@@ -2060,6 +2214,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 ## Rollback chain (each restores the one before; game closed, tester stopped; -DryRun to check)
 | script | goes back to | backup |
 |---|---|---|
+| F:\ls-dev\rollback-c12.ps1 (-DryRun OK 12-15 02:00) | c11: inst-c11 1E8881ABB7F6 + brain F0F60977487A (cut11b), c11 launcher | backup-before-c12-20261215-015508 |
 | F:\ls-dev\rollback-c11.ps1 (-DryRun OK 12-13 22:08) | c10: inst-c10 95997071944B + brain 818497F11600 (cut10h), c10 launcher | backup-before-c11-20261213-220421 |
 | F:\ls-dev\rollback-c10.ps1 | c9: cfcf35ba4 + brain 055B89FBEB4A, c9 launcher (needs inst-c9) | backup-before-c10-20261212-121642 |
 | F:\ls-dev\rollback-c9.ps1 (-DryRun OK 01:2x) | 84be29dd6 + brain B7B039723D29 (cut8), c8 launcher (needs inst-c8) | backup-before-c9-20261211-012106 |
