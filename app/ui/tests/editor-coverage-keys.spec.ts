@@ -22,7 +22,7 @@ const LONER: Record<string, string[]> = {
   "view.3d": ["Shift+1"], "view.top": ["Shift+2"], "view.front": ["Shift+3"], "view.side": ["Shift+4"], "view.frame": ["Z"], "view.frameAll": ["Shift+Z"],
   "view.fly": ["F"], "view.gridDown": ["["], "view.gridUp": ["]"], "view.gridShow": ["Shift+G"],
   "tool.select": ["Q"], "tool.move": ["W"], "tool.rotate": ["E"], "tool.scale": ["R"], "tool.vertex": ["V"], "tool.box": ["B"], "tool.shape": ["C"],
-  "tool.clip": ["X"], "tool.entity": ["N"], "tool.texture": ["T"], "tool.measure": ["M"],
+  "tool.clip": ["X"], "tool.entity": ["N"], "tool.texture": ["T"], "tool.measure": ["M"], "tool.decal": ["Shift+D"],
   "help.palette": ["Mod+K", "Mod+Shift+P"], "help.cheats": ["?"], "map.inspect": ["Alt+Enter"], "map.playtest": ["F5"],
   "view.contentDrawer": [MAC ? "Mod+Shift+Space" : "Mod+Space"], "view.snap": ["Shift+W"], "edit.applyTexture": ["Shift+T"],
 };
