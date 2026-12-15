@@ -18,7 +18,9 @@ import { setBotsTab } from "./BotTalk";
 import { AiSpecs, type Specs } from "./AiSpecs";
 
 export type Wait = { kind: "paused" } | { kind: "retrying" } | { kind: "space"; need: number; free: number; place: string };
-export type DlItem = { id: string; label: string; got: number; total: number; percent: number | null; wait: Wait | null };
+/** `key`: the feature a download is one file of ("live": the live lines voice model's two files show
+ *  as one, by that id); `cancel`: the panel can cancel it */
+export type DlItem = { id: string; label: string; got: number; total: number; percent: number | null; wait: Wait | null; key?: string | null; cancel?: boolean };
 export type DlStatus = { items: DlItem[]; percent: number | null; all_paused: boolean; wanted?: string[] };
 
 const KEY = ["downloads"];
@@ -40,6 +42,21 @@ export function waitText(w: Wait | null): string {
   if (w.kind === "paused") return td("paused");
   if (w.kind === "retrying") return td("retrying");
   return td("lowSpace", { need: size(w.need), free: size(w.free), place: w.place });
+}
+
+/** A feature's one name, the same on every page (Settings › Downloads & features' row) */
+const FEATURE_NAME: Record<string, string> = { live: "page.live" };
+/** A download's name for people: its feature's name, else what the app called it */
+export const dlName = (i: Pick<DlItem, "key" | "label">) => (i.key && FEATURE_NAME[i.key] ? td(FEATURE_NAME[i.key]) : i.label.replace(/^the /, "").replace(/^./, (c) => c.toUpperCase()));
+
+/** Pauses, resumes or cancels a download (its id from /api/downloads: "live" for the live lines
+ *  voice model), and brings every page that shows it up to date. Err text, or null. */
+export async function downloadAct(what: "pause" | "resume" | "cancel", id?: string): Promise<string | null> {
+  const r = await postJson<DlStatus & { error?: string }>(`/api/downloads/${what}`, id ? { id } : {}).catch(() => ({ error: td("failed") }) as DlStatus & { error?: string });
+  if (r.items) queryClient.setQueryData(KEY, (old: DlStatus | undefined) => ({ ...r, wanted: what === "cancel" ? r.wanted : (old?.wanted ?? r.wanted) }));
+  void queryClient.invalidateQueries({ queryKey: ["botvoice"] });
+  void reloadFeatures();
+  return r.error ? serverText(r) : null;
 }
 
 /** Opens Settings › Downloads & features. */
@@ -94,16 +111,19 @@ export function DownloadsButton() {
 
 function DownloadsPanel({ d, onClose }: { d?: DlStatus; onClose: () => void }) {
   const toast = useToast();
+  const ask = useConfirm();
   const { run, busy } = useActions();
   const items = d?.items ?? [];
   const space = items.find((i) => i.wait?.kind === "space")?.wait ?? null;
   const allPaused = items.length > 0 && items.every((i) => i.wait?.kind === "paused");
-  const act = (what: "pause" | "resume", id?: string) =>
+  const act = (what: "pause" | "resume" | "cancel", id?: string) =>
     run(`dl:${what}:${id ?? "all"}`, async () => {
-      const r = await postJson<DlStatus & { error?: string }>(`/api/downloads/${what}`, id ? { id } : {}).catch(() => ({ error: td("failed") }) as DlStatus & { error?: string });
-      if (r.error) return toast(serverText(r), true);
-      queryClient.setQueryData(KEY, (old: DlStatus | undefined) => ({ ...r, wanted: old?.wanted ?? r.wanted }));
-    }, what === "pause" ? td("pausing") : td("resuming"));
+      const err = await downloadAct(what, id);
+      if (err) toast(err, true);
+    }, what === "pause" ? td("pausing") : what === "resume" ? td("resuming") : td("cancelling"));
+  const cancel = async (i: DlItem) => {
+    if (await ask(td("cancelAsk", { name: dlName(i), got: size(i.got), size: size(i.total) }), { ok: td("cancel"), danger: true })) act("cancel", i.id);
+  };
   return (
     <div className="dl-panel" id="downloads-panel" role="dialog" aria-label={td("title")}>
       <div className="row between">
@@ -124,7 +144,7 @@ function DownloadsPanel({ d, onClose }: { d?: DlStatus; onClose: () => void }) {
           return (
             <li key={i.id} className="dl-item">
               <div className="row between">
-                <b>{i.label.replace(/^the /, "").replace(/^./, (c) => c.toUpperCase())}</b>
+                <b>{dlName(i)}</b>
                 {i.total > 0 && <span className="muted small">{size(i.total)}</span>}
               </div>
               <progress max={100} value={i.percent ?? 0} aria-label={i.label} />
@@ -133,7 +153,10 @@ function DownloadsPanel({ d, onClose }: { d?: DlStatus; onClose: () => void }) {
                   {!i.wait && <span className="spinner" aria-hidden="true" />}
                   {state}
                 </span>
-                <BusyButton className="link small" busy={busy(`dl:pause:${i.id}`) || busy(`dl:resume:${i.id}`)} label={paused ? td("resume") : td("pause")} busyLabel={paused ? td("resuming") : td("pausing")} onClick={() => act(paused ? "resume" : "pause", i.id)} />
+                <span className="row dl-item-acts">
+                  <BusyButton className="link small" busy={busy(`dl:pause:${i.id}`) || busy(`dl:resume:${i.id}`)} disabled={busy(`dl:cancel:${i.id}`)} label={paused ? td("resume") : td("pause")} busyLabel={paused ? td("resuming") : td("pausing")} onClick={() => act(paused ? "resume" : "pause", i.id)} />
+                  {i.cancel && <BusyButton className="link small danger" busy={busy(`dl:cancel:${i.id}`)} label={td("cancel")} busyLabel={td("cancelling")} onClick={() => cancel(i)} />}
+                </span>
               </div>
             </li>
           );
@@ -142,6 +165,32 @@ function DownloadsPanel({ d, onClose }: { d?: DlStatus; onClose: () => void }) {
       <p className="muted small">{td("note")}</p>
       <button type="button" className="link small" onClick={() => (onClose(), openDownloadsPage())}>{td("manage")}</button>
     </div>
+  );
+}
+
+/** The live lines voice model's download while it waits: "Paused at 7%", low on space, reconnecting */
+export const liveWait = (w: Wait, pct: number) => (w.kind === "paused" ? td("pausedAt", { pct }) : w.kind === "space" ? td("lowSpaceShort") : td("retrying"));
+
+/** Pause or Resume, and Cancel, for the live lines voice model's download (Settings › Downloads &
+ *  features, and the Bots page): the same download as the panel's */
+export function LiveDownloadActs({ paused, percent, bytes }: { paused: boolean; percent: number; bytes: number }) {
+  const toast = useToast();
+  const ask = useConfirm();
+  const { run, busy } = useActions();
+  const act = (what: "pause" | "resume" | "cancel") =>
+    run(`dl:${what}:live`, async () => {
+      const err = await downloadAct(what, "live");
+      if (err) toast(err, true);
+    }, what === "pause" ? td("pausing") : what === "resume" ? td("resuming") : td("cancelling"));
+  const cancel = async () => {
+    if (await ask(td("cancelAsk", { name: td("page.live"), got: `${percent}%`, size: size(bytes) }), { ok: td("cancel"), danger: true })) act("cancel");
+  };
+  const any = busy("dl:pause:live") || busy("dl:resume:live") || busy("dl:cancel:live");
+  return (
+    <span className="row dl-live-acts">
+      <BusyButton className="btn small" busy={busy("dl:pause:live") || busy("dl:resume:live")} disabled={any} label={paused ? td("resume") : td("pause")} busyLabel={paused ? td("resuming") : td("pausing")} onClick={() => act(paused ? "resume" : "pause")} />
+      <BusyButton className="btn danger small" busy={busy("dl:cancel:live")} disabled={any} label={td("cancel")} busyLabel={td("cancelling")} onClick={cancel} />
+    </span>
   );
 }
 
@@ -161,7 +210,7 @@ export type Features = {
     on: boolean;
     built: boolean;
     pack: { here: boolean; offered: boolean; bytes: number; percent: number | null; error: string | null };
-    live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; error: string | null; fit: Fit; fit_why: string };
+    live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; wait?: Wait | null; error: string | null; fit: Fit; fit_why: string };
   };
   downloads: DlStatus;
   /** what each AI feature needs and what this computer gets (aispecs.rs) */
@@ -308,7 +357,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
         {d.voices.built && (
           <div className="row between setting-line dl-row">
             <div>
-              <b>{td("page.live")}</b> {state(live.downloaded, live.percent)} <FitTag fit={live.fit} />
+              <b>{td("page.live")}</b> {live.percent != null && live.wait ? <span className="tag">{liveWait(live.wait, live.percent)}</span> : state(live.downloaded, live.percent)} <FitTag fit={live.fit} />
               <p className="muted">{td("page.liveNote")} {size(live.bytes)}</p>
               <AiSpecs k="voices_live" bare />
               {live.error && <p className="err-text">{live.error}</p>}
@@ -317,6 +366,8 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
               <BusyButton className="btn danger small" busy={busy("feat:live:rm")} label={td("page.remove")} busyLabel={td("page.removing")} onClick={() => removeAsk("feat:live:rm", td("page.liveRemoveAsk", { size: size(live.bytes) }), "/api/botvoice/remove")} />
             ) : !live.downloaded && live.percent == null ? (
               <BusyButton className="btn small" busy={busy("feat:live")} label={td("page.downloadSize", { size: size(live.bytes) })} busyLabel={td("page.starting")} onClick={() => post("feat:live", "/api/features/get", { live: true }, td("page.starting"))} />
+            ) : live.percent != null ? (
+              <LiveDownloadActs paused={live.wait?.kind === "paused"} percent={live.percent} bytes={live.bytes} />
             ) : null}
           </div>
         )}

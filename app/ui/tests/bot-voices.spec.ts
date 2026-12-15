@@ -65,6 +65,28 @@ test("turning live lines on asks first, with the download's size, then posts", a
   await expect.poll(() => posts.find(([p]) => p === "/api/botvoice/set")?.[1]).toEqual({ live: true });
 });
 
+/** B4 (c12 Linux build): paused on the downloads panel, the page still said "Downloading… 7%", the
+ *  model had another name than Settings', and the switch couldn't be turned off to stop it. */
+test("live lines' model download: its name, paused shows as paused, Pause/Resume and Cancel, off cancels", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const going = { items: [{ id: "live", label: "the live lines voice model", got: 163e6, total: 2.334e9, percent: 7, wait: { kind: "paused" }, key: "live", cancel: true }], percent: 7, all_paused: false, wanted: ["live"] };
+  await openTab(page, { bv: bv(245, { on: true, percent: 7, state: "downloading", wait: { kind: "paused" } }), posts, answers: { "/api/downloads": going, "/api/downloads/resume": going } });
+  const live = block(page).locator(".bv-live");
+  await expect(live.locator(".sc-status").first()).toHaveText("On. The voice model's download is paused: resume it and live lines start by themselves once it's done.");
+  await expect(live.locator(".sc-model-info b")).toHaveText("Live lines voice model");
+  await expect(live).toContainText(/Download paused at 7% of 2\.3\sGB/);
+  await live.getByRole("button", { name: "Resume" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/resume")?.[1]).toEqual({ id: "live" });
+  // the switch turns off, which cancels the download: asked first
+  const sw = live.getByRole("switch", { name: "Live lines" });
+  await expect(sw).toBeEnabled();
+  await sw.click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toContainText(/Live lines voice model: cancel the download\? What it has so far \(7% of 2\.3\sGB\) is deleted/);
+  await dialog.getByRole("button", { name: "Cancel download" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/botvoice/set")?.[1]).toEqual({ live: false });
+});
+
 test("where it runs and Remove", async ({ page }) => {
   const posts: [string, Record<string, unknown>][] = [];
   await openTab(page, { bv: bv(245, { on: true, downloaded: true, state: "ready", ms: 940, runsOn: "gpu: Radeon RX 6600, 7000 MB free" }), posts });

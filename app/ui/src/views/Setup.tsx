@@ -570,6 +570,16 @@ function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan
               components={{ how: <a href="https://lonerstrike.com/docs#mac" target="_blank" rel="noreferrer" /> }}
             />
           </p>
+          {/* where to get the game (B10 on the c12 Linux build: the screen didn't say) */}
+          {!nativeMac && (
+            <p className="no-game-store">
+              <Trans
+                t={t}
+                k="noGame.store"
+                components={{ cs: <a href="https://store.steampowered.com/app/10/" target="_blank" rel="noreferrer" />, cz: <a href="https://store.steampowered.com/app/80/" target="_blank" rel="noreferrer" /> }}
+              />
+            </p>
+          )}
           <div className="row">
             <BusyButton className="btn primary" busy={looking} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => { setLooking(true); onRescan(); setTimeout(() => setLooking(false), 1500); }} />
             {/* (also with the Mac Half-Life: the CrossOver one may be in a bottle Loner-Strike didn't look in: QA4-CORE UX 13) */}

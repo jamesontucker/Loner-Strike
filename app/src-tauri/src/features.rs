@@ -254,7 +254,7 @@ pub fn plan(req: &GetReq) -> Result<Vec<(&'static str, u64)>, String> {
         v.push(("the bot voice pack", crate::botvoice::pack::PACK.bytes));
     }
     if req.live == Some(true) && !crate::botvoice::live::model_here() {
-        v.push(("the bot voice model", crate::botvoice::live::model_bytes()));
+        v.push((crate::botvoice::live::MODEL_LABEL, crate::botvoice::live::model_bytes()));
     }
     Ok(v)
 }
@@ -370,6 +370,20 @@ async fn api_pause(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Js
     (StatusCode::OK, Json(downloads::status()))
 }
 
+/// The panel's Cancel: a feature's whole download (its key, as /api/downloads gives it with "cancel")
+async fn api_cancel(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<IdReq>) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    let Some(id) = req.id else { return (StatusCode::BAD_REQUEST, Json(json!({"error": "id is the download to cancel"}))) };
+    let r = tokio::task::spawn_blocking(move || downloads::cancel_whole(&id)).await.unwrap_or_else(|e| Err(e.to_string()));
+    let mut v = downloads::status();
+    if let Err(e) = r {
+        v["error"] = json!(e);
+    }
+    (StatusCode::OK, Json(v))
+}
+
 async fn api_resume(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json<IdReq>) -> Answer {
     if let Some(no) = refused(&headers, &on, &phone) {
         return no;
@@ -386,6 +400,7 @@ pub fn routes() -> Router<crate::server::Shared> {
         .route("/api/downloads", get(api_downloads))
         .route("/api/downloads/pause", post(api_pause))
         .route("/api/downloads/resume", post(api_resume))
+        .route("/api/downloads/cancel", post(api_cancel))
 }
 
 // ---- started again while the app is open (downloads.rs watch) ---------------------------

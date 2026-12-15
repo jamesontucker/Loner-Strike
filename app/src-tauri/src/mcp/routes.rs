@@ -333,6 +333,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/downloads"),
     ("POST", "/api/downloads/pause"),
     ("POST", "/api/downloads/resume"),
+    ("POST", "/api/downloads/cancel"),
     ("POST", "/api/smartchat/remove"),
     ("POST", "/api/smartchat/set"),
     ("POST", "/api/smartchat/try"),
@@ -915,6 +916,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/smartchat/download", &["id", "turn_on", "choose"]),
     ("/api/features/get", &["ai", "speech", "voices", "live"]),
     ("/api/smartchat/remove", &["id"]),
+    ("/api/downloads/cancel", &["id"]),
     ("/api/smartchat/set", &["enabled", "model"]),
     ("/api/sounds/add", &["pool"]),
     ("/api/sounds/addon", &["id", "on"]),
@@ -1357,25 +1359,37 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     // bot voices: live lines need the voice model, a big download first (botvoice/live.rs api_set);
     // downloading the pack or the model, and removing the model, are asked
     if route == "/api/botvoice/set" && on("live") && !crate::botvoice::live::model_here() {
-        return Policy::Ask(format!("download the bot voice model ({:.1} GB) and turn live bot voice lines on", crate::botvoice::live::model_bytes() as f64 / 1e9));
+        return Policy::Ask(format!("download the live lines voice model ({:.1} GB) and turn live bot voice lines on", crate::botvoice::live::model_bytes() as f64 / 1e9));
+    }
+    // (off while the model downloads cancels the download: what it had is deleted)
+    if route == "/api/botvoice/set" && b("live").and_then(Value::as_bool) == Some(false) && crate::botvoice::live::model_downloading() {
+        return Policy::Ask("turn live bot voice lines off and cancel the live lines voice model's download (what it has so far is deleted)".into());
+    }
+    // the downloads panel's Cancel: a feature's download stops and what it had is deleted
+    if route == "/api/downloads/cancel" {
+        return Policy::Ask(match b("id").and_then(Value::as_str) {
+            Some("live") => "cancel the live lines voice model's download (what it has so far is deleted, and live bot voice lines turn off)".to_string(),
+            Some(other) => format!("cancel the download {other} (what it has so far is deleted)"),
+            None => "cancel a download".to_string(),
+        });
     }
     if route == "/api/botvoice/download" {
         return Policy::Ask(match b("what").and_then(Value::as_str) {
             Some("pack") => "download the bot voice pack (the bots' made-ahead lines)".to_string(),
-            _ => format!("download the bot voice model ({:.1} GB) for live bot voice lines", crate::botvoice::live::model_bytes() as f64 / 1e9),
+            _ => format!("download the live lines voice model ({:.1} GB) for live bot voice lines", crate::botvoice::live::model_bytes() as f64 / 1e9),
         });
     }
     // bot voices on a Linux server: the pack and switching off are plain; live lines on is the voice
     // model (GBs) downloaded onto the person's server and a test there first (botvoice/linux.rs)
     if route == "/api/servers/:id/botvoice" && on("live") {
         return Policy::Ask(format!(
-            "download the bot voice model ({:.1} GB) onto this server and test live bot voice lines there (they only turn on if the server makes a line in {:.0} s or less without slowing the game)",
+            "download the live lines voice model ({:.1} GB) onto this server and test live bot voice lines there (they only turn on if the server makes a line in {:.0} s or less without slowing the game)",
             (crate::botvoice::live::TALKER.bytes + crate::botvoice::live::CODEC.bytes) as f64 / 1e9,
             crate::botvoice::live::USABLE_MS as f64 / 1000.0
         ));
     }
     if route == "/api/botvoice/remove" {
-        return Policy::Ask("remove the bot voice model (live bot voice lines go off; the voice pack stays)".into());
+        return Policy::Ask("remove the live lines voice model (live bot voice lines go off; the voice pack stays)".into());
     }
     // the AI features picked in one go (features.rs): what it downloads, with its size, is asked
     if route == "/api/features/get" {
@@ -2323,7 +2337,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode...; gm_set {args: [cvar, value]} sets one of the game's settings live (e.g. gm_trail, the plan trail; settings_list and settings_set are the typed way); changing or restarting the map, changing the mode or starting a mode vote, kicking, banning or slaying, and deleting a preset ask"),
     ("/api/maps", "the game's maps"),
     ("/api/features", "the optional AI features for this computer (setup's chooser, Settings › Downloads & features): GET (?hl=<Half-Life folder> adds its free space) says this computer (cores, memory, graphics card), the free space, each feature's sizes and whether each is recommended or slow here (ai, orders, speech, voices with live.fit), what's wanted and the downloads; /get {ai: light|full, speech: base|small, voices, live} downloads what's picked after a space check, each switched on when it's here unless /prefs {auto_on: false} (asks, with the size); a model runs only while a game or a server here needs it. Its specs: for each AI feature (orders_small, orders_big when offered, ai_light, ai_full, voices_pack, voices_live, speech_base, speech_small) the model, its disk size, min and rec {threads, ramGb, vramGb, gpu: no|optional|needed, estimated}, weaker (what happens on a weaker computer), measured (the measurements behind it) and here {verdict: rec|ok|slow|no, why} for this computer; coach says the Career coach uses no AI"),
-    ("/api/downloads", "the model downloads going now (the download icon's panel): GET [{id, label, got, total, percent, wait: paused | space {need, free, place} | retrying}]; /pause and /resume {id?} (no id: all). Unfinished ones carry on by themselves while the app is open"),
+    ("/api/downloads", "the model downloads going now (the download icon's panel): GET [{id, label, got, total, percent, wait: paused | space {need, free, place} | retrying, key, cancel}] (a feature's files show as one download: its key as the id, its whole size); /pause and /resume {id?} (no id: all); /cancel {id} cancels one whose cancel is true (what it has so far is deleted; for the live lines voice model, id live, live lines turn off too). Unfinished ones carry on by themselves while the app is open"),
     ("/api/cards", "share cards: pictures of a match, a play, a Career moment or a creation (render answers an agent only that it worked, the template and the size, never the picture; save, copying, posting to Discord or the share sheet show the person the card or ask; pictures in a card are the app page's only). GET lists the templates; a card is {template, size, caption, data, show_name}: /render, /save (a save dialog), /copy (asks), /os-share {card} (asks), /discord/post {card, message} (asks)"),
     ("/api/modes", "maps for a mode"),
     ("/api/mapflag", "favorite / hidden maps"),

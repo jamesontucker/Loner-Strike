@@ -1462,12 +1462,14 @@ fn routes_new_in_1_2_0() {
     if crate::botvoice::live::model_here() {
         assert_eq!(live, Policy::Change);
     } else {
-        assert!(matches!(&live, Policy::Ask(q) if q.contains("download the bot voice model")), "{live:?}");
+        assert!(matches!(&live, Policy::Ask(q) if q.contains("download the live lines voice model")), "{live:?}");
     }
     for what in ["pack", "model"] {
         assert!(matches!(policy("POST", "/api/botvoice/download", &json!({"what": what})), Policy::Ask(q) if q.contains(what)), "{what}");
     }
-    assert!(matches!(policy("POST", "/api/botvoice/remove", &none), Policy::Ask(q) if q.contains("remove the bot voice model")));
+    assert!(matches!(policy("POST", "/api/botvoice/remove", &none), Policy::Ask(q) if q.contains("remove the live lines voice model")));
+    // (B4) the downloads panel's Cancel deletes what a download had: asked
+    assert!(matches!(policy("POST", "/api/downloads/cancel", &json!({"id": "live"})), Policy::Ask(q) if q.contains("cancel the live lines voice model's download")));
     assert!(routes::area_of("/api/botvoice").contains("invented voices"));
     for p in ["/api/botvoice/voices", "/api/botvoice/preview/m0208"] {
         assert_eq!(policy("GET", p, &none), Policy::Read, "{p}");

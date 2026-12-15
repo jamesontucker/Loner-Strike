@@ -22,7 +22,7 @@ export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed
 export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean };
 /** The Light/Full choice for one place (your game, a server): only shown with both there. */
 export type Choice = { current: string; tiers: TierOption[]; cores?: number; ram?: number };
-export type ScInfo = { enabled: boolean; replaced?: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; download: Download; status: Status; choice?: Choice; error?: string };
+export type ScInfo = { enabled: boolean; replaced?: boolean; model: string | null; models: Model[]; servers?: string[]; supported: boolean; unsupported_on?: string | null; download: Download; status: Status; choice?: Choice; error?: string };
 type Reply = { bot: string; persona: string; mood: string; text?: string | null; rejected?: string | null; ms?: number; error?: string };
 export type Line = { text: string; tone: "" | "ok" | "err"; spin?: boolean };
 
@@ -281,7 +281,7 @@ export function SmarterChat() {
     </section>
   );
   if (!d) return frame(q.isError ? <p className="muted">{tr("bots:smartChat.loadFailed")}</p> : <div className="panel talk-loading ai"><p className="muted">{tr("bots:smartChat.loading")}</p></div>);
-  if (!d.supported) return frame(<p className="muted">{tr("bots:smartChat.unsupported")}</p>);
+  if (!d.supported) return frame(<p className="muted">{tr(d.unsupported_on === "linux" ? "bots:smartChat.unsupportedLinux" : "bots:smartChat.unsupported")}</p>);
 
   const m = modelInUse(d);
   const pending = waitsForDownload(d, "play");

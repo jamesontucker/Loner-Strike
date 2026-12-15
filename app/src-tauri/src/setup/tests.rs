@@ -76,6 +76,8 @@ fn core_parts_install_and_undo() {
         // CS 1.6 gets Loner-Strike's own bot profile; CZ keeps its own
         let bp = std::fs::read_to_string(dir.join("BotProfile.db")).unwrap();
         assert_eq!(g == "cstrike", bp.starts_with("// BotProfile.db written by Loner-Strike"));
+        // and its bot phrases (place names, chatter) on every platform, Linux too (B13)
+        assert_eq!(g == "cstrike", dir.join("BotChatter.db").is_file());
         // the mode plan books beside the maps (the brain plays one with bot_ls_plans_fallback mode); the person's own
         // maps/<map>.lsp stays as it was
         for (map, text) in crate::tools::tactics::modebooks::BOOKS {

@@ -9,7 +9,7 @@ import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from ".
 import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
-import { BotTalkStatus, setBotsTab, useBotsTab, type BotsTab } from "./BotTalk";
+import { BotTalkStatus, setBotsTab, useBotsTab, usePlayVoice, type BotsTab } from "./BotTalk";
 import { BotVoices } from "./BotVoices";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
@@ -106,10 +106,18 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
   );
 }
 
+/** Your own game's respond settings: without "Show what voice heard" where this computer has no
+ *  voice commands (Linux: playvoice.rs supported; B12 on the c12 Linux build) */
+function useRespond(): string[] {
+  const voice = usePlayVoice(60_000);
+  return voice.data?.supported === false ? RESPOND.filter((c) => c !== "gm_voice_heard") : RESPOND;
+}
+
 /** How bots respond to what you say, spoken or typed. */
 function Respond({ data, refresh, saved }: { data: Online; refresh: () => void; saved?: Saved }) {
-  const only = { ...data, settings: data.settings.filter((s) => RESPOND.includes(s.cvar)) };
-  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: RESPOND, extra: <MemoryLink /> }]} />;
+  const respond = useRespond();
+  const only = { ...data, settings: data.settings.filter((s) => respond.includes(s.cvar)) };
+  return <SettingsList data={only} cat={1} refresh={refresh} saved={saved} groups={[{ id: "respond", title: tr("bots:respond.title"), note: saved ? SAVED_NOTE : undefined, cvars: respond, extra: <MemoryLink /> }]} />;
 }
 
 /** Talk vs type for your own game (or its next game), in the Bot voices block */
@@ -120,6 +128,7 @@ function Talk({ data, refresh, saved }: { data: Online; refresh: () => void; sav
 
 /** `own`: your own game's, under its tabs. */
 function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Online; refresh: () => void; saved?: Saved; talkExtra?: ReactNode; own?: boolean }) {
+  const respond = useRespond();
   const ask = useConfirm();
   const run = useCommand(refresh);
   const { run: act, busy } = useActions();
@@ -206,7 +215,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
     words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
   }));
   // (on the AI & voice tab; the filter here still finds them)
-  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: [...RESPOND, "gm_botvoice_talk"], searchOnly: true });
+  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: [...respond, "gm_botvoice_talk"], searchOnly: true });
 
   return (
     <div className="stack">

@@ -131,6 +131,8 @@ export type AppInfo = {
   } | null;
   bots?: number | null;
   lastmap?: string | null;
+  /** updates were looked for since the app started (at start, or Check now): B11 */
+  update_checked?: boolean;
 };
 
 export type PhoneInfo = { enabled: boolean; address?: string; url?: string; qr?: string; error?: string | null };

@@ -12,7 +12,11 @@
 //!   tries as a dropped one. There's no limit on the whole: a slow line that keeps sending finishes.
 //! - **Pause.** The panel's Pause (one, or all) closes the connection and waits; Resume reconnects.
 //! - **Cancel.** Removing a model cancels its download (`cancel`): the transfer stops at its next
-//!   step, its `.part` is deleted and it never puts the file back afterwards.
+//!   step, its `.part` is deleted and it never puts the file back afterwards. A download that's
+//!   part of a feature's whole (`fetch_part`: the live lines voice model's two files) can also be
+//!   cancelled from the panel, by the feature's own cancel (`cancel_whole`).
+//! - **One name, one size.** The files of one feature's download show as that one download: its
+//!   name, its whole size and how far the whole is (`Part`), paused and resumed as one.
 //! - **Disk space.** Before it starts, the space it needs plus `SPARE` has to be free where it goes;
 //!   while it runs, less than what's left plus `SPARE_RUNNING` pauses it. Either way it waits with
 //!   the reason shown ("low on space") and carries on by itself once there's room.
@@ -84,6 +88,24 @@ pub struct Item {
     /// 0 until the server says
     pub total: u64,
     pub wait: Option<Wait>,
+    /// one file of a feature's whole download (fetch_part): the feature's key ("live"), what the
+    /// whole's earlier files came to, and the whole's size
+    pub whole: Option<(String, u64, u64)>,
+}
+
+/// A file that's one part of a feature's download (the live lines voice model's talker and
+/// codec): shown, paused and cancelled as that one download
+pub struct Part<'a> {
+    /// the feature's key, as `want` has it ("live"): the panel's id for the whole
+    pub key: &'a str,
+    /// the whole's name for people ("the live lines voice model")
+    pub label: &'a str,
+    /// what the files before this one came to
+    pub before: u64,
+    /// the whole's size
+    pub whole: u64,
+    /// the feature's own cancel (it stops every part, deletes them, and turns the feature off)
+    pub cancel: Option<fn() -> Result<(), String>>,
 }
 
 struct Registry {
@@ -94,9 +116,11 @@ struct Registry {
     /// cancelled (by id): the download going stops and deletes its part, and a fetch of the same
     /// file that was waiting behind it gives up too. Cleared when a new fetch of that file starts.
     cancelled: Vec<String>,
+    /// each whole's own cancel (Part::cancel), by its key
+    cancels: Vec<(String, fn() -> Result<(), String>)>,
 }
 
-static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: Vec::new(), all_paused: false, cancelled: Vec::new() });
+static REG: Mutex<Registry> = Mutex::new(Registry { items: Vec::new(), paused: Vec::new(), all_paused: false, cancelled: Vec::new(), cancels: Vec::new() });
 
 /// What a cancelled download returns (`is_cancelled` tells it apart).
 pub const CANCELLED: &str = "cancelled";
@@ -118,8 +142,45 @@ fn set(id: &str, f: impl FnOnce(&mut Item)) {
     });
 }
 
+/// Paused: all of them, this file, or the whole it's part of (which stays paused from one of its
+/// files to the next)
 fn paused(id: &str) -> bool {
-    with(|r| r.all_paused || r.paused.iter().any(|p| p == id))
+    with(|r| {
+        let key = r.items.iter().find(|i| i.id == id).and_then(|i| i.whole.as_ref().map(|w| w.0.clone()));
+        r.all_paused || r.paused.iter().any(|p| p == id || Some(p) == key.as_ref())
+    })
+}
+
+/// Why a feature's whole download (its key) waits now: paused, short of space or reconnecting.
+/// None while it goes (or between its files).
+pub fn whole_wait(key: &str) -> Option<Wait> {
+    with(|r| {
+        let item = r.items.iter().find(|i| i.whole.as_ref().is_some_and(|w| w.0 == key));
+        match item {
+            Some(i) => i.wait.clone().or_else(|| (r.all_paused || r.paused.iter().any(|p| p == key)).then_some(Wait::Paused)),
+            None => None,
+        }
+    })
+}
+
+/// A feature's whole download is over (here, failed or cancelled): a pause of it isn't kept for
+/// the next one, and the panel offers no cancel for it any more.
+pub fn whole_ended(key: &str) {
+    with(|r| {
+        r.paused.retain(|p| p != key);
+        r.cancels.retain(|(k, _)| k != key);
+    });
+}
+
+/// Cancels a feature's whole download (the panel's Cancel) with the feature's own cancel. Err:
+/// nothing by that id can be cancelled here, or the feature's cancel failed.
+pub fn cancel_whole(key: &str) -> Result<(), String> {
+    let Some(f) = with(|r| r.cancels.iter().find(|(k, _)| k == key).map(|(_, f)| *f)) else {
+        return Err(crate::i18n::Msg::new("downloads.cantCancel", "That download can't be canceled here.").en());
+    };
+    f()?;
+    whole_ended(key);
+    Ok(())
 }
 
 fn cancelled(id: &str) -> bool {
@@ -203,16 +264,33 @@ pub fn resume(id: Option<&str>) {
     });
 }
 
-/// What the panel shows: each download, how far, and why one waits.
+/// What the panel shows: each download, how far, and why one waits. A file that's part of a
+/// feature's whole shows as the whole: its key as the id (Pause and Cancel act on the whole), its
+/// name, the whole's size and how far the whole is.
 pub fn status() -> Value {
-    let items = list();
+    let items: Vec<Item> = list()
+        .into_iter()
+        .map(|mut i| {
+            if let Some((key, before, whole)) = i.whole.clone() {
+                i.id = key;
+                i.got += before;
+                if whole > 0 {
+                    i.total = whole;
+                }
+            }
+            i
+        })
+        .collect();
     let (got, total) = items.iter().fold((0u64, 0u64), |(g, t), i| (g + i.got, t + i.total.max(i.got)));
-    let all_paused = with(|r| r.all_paused);
+    let (all_paused, cancels) = with(|r| (r.all_paused, r.cancels.iter().map(|(k, _)| k.clone()).collect::<Vec<_>>()));
     json!({
         "items": items.iter().map(|i| json!({
             "id": i.id, "label": i.label, "got": i.got, "total": i.total,
             "percent": if i.total > 0 { Some((i.got * 100 / i.total).min(100)) } else { None },
             "wait": i.wait,
+            // the feature it's part of ("live"), and whether the panel can cancel it
+            "key": i.whole.as_ref().map(|w| w.0.clone()),
+            "cancel": i.whole.as_ref().is_some_and(|w| cancels.contains(&w.0)),
         })).collect::<Vec<_>>(),
         "percent": if total > 0 { Some((got * 100 / total).min(100)) } else { None },
         "all_paused": all_paused,
@@ -301,6 +379,23 @@ fn hold(id: &str, dir: &Path, left: u64, spare: u64) -> Result<(), String> {
 /// Downloads `url` to `dest`, checked against `sha` (sha256, hex), resumable, pausable and held
 /// while the disk is short. `what` names it for people; `progress(bytes so far)`.
 pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u64)) -> Result<(), String> {
+    fetch_in(url, sha, dest, what, None, progress)
+}
+
+/// `fetch` for one file of a feature's whole download (`part`): shown, paused and cancelled as the
+/// whole. `progress` is this file's own bytes so far.
+pub fn fetch_part(url: &str, sha: &str, dest: &Path, part: &Part, progress: &dyn Fn(u64)) -> Result<(), String> {
+    if let Some(f) = part.cancel {
+        with(|r| {
+            if !r.cancels.iter().any(|(k, _)| k == part.key) {
+                r.cancels.push((part.key.to_string(), f));
+            }
+        });
+    }
+    fetch_in(url, sha, dest, part.label, Some(part), progress)
+}
+
+fn fetch_in(url: &str, sha: &str, dest: &Path, what: &str, part: Option<&Part>, progress: &dyn Fn(u64)) -> Result<(), String> {
     let dir = dest.parent().map(Path::to_path_buf).unwrap_or_else(|| PathBuf::from("."));
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntMakeFolderWhy", "Couldn't make the folder for {{what}} ({{reason}}).").arg("what", &what).arg("reason", &e).en())?;
     let id = id_of(dest).unwrap_or_else(|| what.to_string());
@@ -316,7 +411,7 @@ pub fn fetch(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn(u6
                 Some(false)
             } else {
                 r.cancelled.retain(|c| *c != id);
-                r.items.push(Item { id: id.clone(), label: what.to_string(), got: 0, total: 0, wait: None });
+                r.items.push(Item { id: id.clone(), label: what.to_string(), got: 0, total: 0, wait: None, whole: part.map(|p| (p.key.to_string(), p.before, p.whole)) });
                 Some(true)
             }
         });
@@ -894,6 +989,67 @@ mod tests {
         assert!(is_cancelled(&first.join().unwrap().unwrap_err()));
         assert!(is_cancelled(&second.join().unwrap().unwrap_err()), "the one waiting behind it doesn't start it again");
         assert!(!dest.exists() && !part_path(&dest).exists());
+    }
+
+    /// The files that make one feature's download fail it so far.
+    static WHOLE_DESTS: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+    fn cancel_test_whole() -> Result<(), String> {
+        for d in WHOLE_DESTS.lock().unwrap().iter() {
+            cancel(d, Duration::from_secs(10))?;
+        }
+        Ok(())
+    }
+
+    /// B4 (c12 Linux build): the live lines voice model's two files showed in the panel as "Bot
+    /// voice model 2.0 GB" (one file's size) under another name than the pages', a pause didn't
+    /// carry over to the next file, and the panel couldn't cancel it. A feature's files now show as
+    /// one download (its key, its name, the whole's size and how far the whole is), a pause holds
+    /// the whole, the feature can tell it's paused, and the panel's Cancel runs the feature's cancel.
+    #[test]
+    fn a_features_files_are_one_download_paused_and_cancelled_as_one() {
+        let (b, sha) = body(4 * 1024 * 1024);
+        let (url, _) = serve(b.clone(), None, true);
+        let dir = scratch("whole");
+        let (first, second) = (dir.join("whole-a.gguf"), dir.join("whole-b.gguf"));
+        *WHOLE_DESTS.lock().unwrap() = vec![first.clone(), second.clone()];
+        let whole = 10 * 1024 * 1024u64;
+        let before = whole - b.len() as u64;
+        let (u, s2, d) = (url.clone(), sha.clone(), second.clone());
+        let going = std::thread::spawn(move || {
+            let part = Part { key: "wholetest", label: "the test model", before, whole, cancel: Some(cancel_test_whole) };
+            fetch_part(&u, &s2, &d, &part, &|_| {})
+        });
+        let shown = || status()["items"].as_array().unwrap().iter().find(|i| i["id"] == "wholetest").cloned();
+        wait_for("it never showed as the whole", || shown().is_some_and(|i| i["got"].as_u64().unwrap() > before));
+        let i = shown().unwrap();
+        assert_eq!((i["label"].as_str(), i["total"].as_u64(), i["key"].as_str(), i["cancel"].as_bool()), (Some("the test model"), Some(whole), Some("wholetest"), Some(true)));
+        assert!(i["percent"].as_u64().unwrap() >= before * 100 / whole, "how far the whole is: {i}");
+        assert!(!status()["items"].as_array().unwrap().iter().any(|i| i["id"] == "whole-b.gguf"), "one download, not a file of it");
+        // Pause on the panel's id (the key) pauses it, and the feature can tell
+        assert_eq!(whole_wait("wholetest"), None);
+        pause(Some("wholetest"));
+        wait_for("it never said paused", || whole_wait("wholetest") == Some(Wait::Paused));
+        // (the panel says so once the transfer has stopped, at its next step)
+        wait_for("the panel never said paused", || shown().is_some_and(|i| i["wait"]["kind"] == "paused"));
+        // the panel's Cancel: the feature's cancel stops it and deletes what it had
+        cancel_whole("wholetest").unwrap();
+        assert!(is_cancelled(&going.join().unwrap().unwrap_err()));
+        assert!(!second.exists() && !part_path(&second).exists());
+        assert!(shown().is_none());
+        assert!(cancel_whole("wholetest").is_err(), "nothing left to cancel");
+        assert!(!with(|r| r.paused.iter().any(|p| p == "wholetest")), "the pause isn't kept for the next download");
+        // a pause of the whole holds its next file too (a file's own id pause ended with it)
+        pause(Some("wholetest2"));
+        let (u, s3, d) = (url.clone(), sha.clone(), first.clone());
+        let next = std::thread::spawn(move || fetch_part(&u, &s3, &d, &Part { key: "wholetest2", label: "the test model", before: 0, whole, cancel: None }, &|_| {}));
+        wait_for("the next file never held", || whole_wait("wholetest2") == Some(Wait::Paused));
+        std::thread::sleep(Duration::from_millis(300));
+        assert_eq!(list().iter().find(|i| i.id == "whole-a.gguf").map(|i| i.got), Some(0), "nothing downloaded while paused");
+        assert_eq!(status()["items"].as_array().unwrap().iter().find(|i| i["id"] == "wholetest2").map(|i| i["cancel"].clone()), Some(json!(false)));
+        resume(Some("wholetest2"));
+        next.join().unwrap().unwrap();
+        whole_ended("wholetest2");
+        assert!(first.is_file());
     }
 
     /// Cancel with nothing going deletes what an earlier run left; part_path is fetch's own name for it.

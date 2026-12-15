@@ -6,7 +6,6 @@ use crate::gamebanana::MapStore;
 use crate::rcon::{latin1, Rcon, RconError};
 use crate::sharing::Sharing;
 use crate::sys;
-use rand::Rng;
 use regex::Regex;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
@@ -156,17 +155,42 @@ impl Game {
         // The plugin reads the same file, so both sides share the RCON password. A game
         // without Loner-Strike (never set up, or removed) gets nothing written into it: the
         // file is written once it's set up (ensure_password_file)
-        let mut pw = crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).unwrap_or_default();
-        if pw.is_empty() {
-            const CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-            let mut rng = rand::thread_rng();
-            pw = (0..24).map(|_| CHARS[rng.gen_range(0..CHARS.len())] as char).collect();
-        }
+        // (a dedicated server never takes this made-up one: its file is written by its setup or
+        // before its start, and servers::game_for swaps in what the file says: B1)
+        let pw = crate::gamesecrets::read(&data, crate::gamesecrets::PANEL_RCON).unwrap_or_else(crate::gamesecrets::new_panel_password);
         let rcon = Arc::new(Rcon::new(pw, 27015));
         let maps_cache = Arc::new(Mutex::new(None));
         let store = Arc::new(MapStore::new(hl, &dir, app, maps_cache.clone()));
         let sharing = Arc::new(Sharing::new(app, &data, crate::sharing::GAME_PORT));
         Game { hl: hl.to_path_buf(), name: name.into(), dir, data, app: app.to_path_buf(), rcon, maps_cache, store, sharing, port: crate::sharing::GAME_PORT, dedicated: false, remote: None, status: Recent::new(Duration::from_secs(1)) }
+    }
+
+    /// For a dedicated server on this computer whose panel password file now says something else
+    /// than the password this Game knocks with: the same Game (its caches and map store too) with
+    /// the file's password. A Game made before the file was written (a server's page opened before
+    /// its first start: B1), or kept over a restore, would knock with an old one until the app
+    /// restarted. None when nothing changed, or for the player's own game (its file comes from
+    /// ensure_password_file) and a server on another machine (servers::forget on a change there).
+    pub(crate) fn with_current_password(&self) -> Option<Game> {
+        if !self.dedicated || self.remote.is_some() {
+            return None;
+        }
+        let pw = crate::gamesecrets::read(&self.data, crate::gamesecrets::PANEL_RCON)?;
+        (pw != self.rcon.password()).then(|| Game {
+            hl: self.hl.clone(),
+            name: self.name.clone(),
+            dir: self.dir.clone(),
+            data: self.data.clone(),
+            app: self.app.clone(),
+            rcon: Arc::new(self.rcon.with_password(pw)),
+            maps_cache: self.maps_cache.clone(),
+            store: self.store.clone(),
+            sharing: self.sharing.clone(),
+            port: self.port,
+            dedicated: self.dedicated,
+            remote: None,
+            status: Recent::new(Duration::from_secs(1)),
+        })
     }
 
     /// The game's live state, asked at most once a second however many pages poll it.
@@ -175,10 +199,9 @@ impl Game {
     }
 
     /// Writes the RCON password file for the plugin once Loner-Strike is set up in this
-    /// game (its plugins are there), and never into a game without it. Dedicated servers on
-    /// this computer need it too: nothing else writes it for one made in the app, and without
-    /// it the plugin sets no password while the panel knocks with a made-up one (Bad Rcon).
-    /// A server on another machine gets it from its setup there instead.
+    /// game (its plugins are there), and never into a game without it. A dedicated server
+    /// gets it from its setup (servers.rs local_setup, or on another machine its setup there),
+    /// and one made before 1.0 just before it starts (servers.rs ensure_panel_rcon).
     fn ensure_password_file(&self) {
         // (a dedicated server on this computer gets it before it starts: servers.rs
         // ensure_panel_rcon; written here under a running one, the server never reads it and the

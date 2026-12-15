@@ -71,6 +71,11 @@ impl Rcon {
         &self.password
     }
 
+    /// The same game reached the same way, with another password (its password file changed).
+    pub fn with_password(&self, password: String) -> Self {
+        Rcon { password, addr: self.addr.clone(), lock: Mutex::new(()), challenge: Mutex::new(None), via: self.via.clone() }
+    }
+
     pub fn send(&self, command: &str) -> Result<String, RconError> {
         if !wire_safe(command) {
             return Err(RconError::Refused);
