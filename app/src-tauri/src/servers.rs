@@ -5327,8 +5327,13 @@ fn security_items(e: &Entry) -> Result<Value, String> {
     // where the machine can (gamelimits), else said here, never only in the log
     let mut items = items;
     if let Ok(l) = crate::gamelimits::of(r) {
-        items.push(item("applimits", "Loner-Strike's own changes in the sandbox too", l.is_some(),
-            "This machine can't run what Loner-Strike does in the server's folder (uploads, settings, edits) with the game's limits, so that runs without them. It needs systemd 245 or newer (Ubuntu 20.04, Debian 11 and later) and sudo without a password for the user Loner-Strike signs in as.", None));
+        // (2.0 review R-048: an account whose home folder systemd-run can't be given is its own reason)
+        let why = if crate::gamelimits::odd_account(r) {
+            "The home folder of the account Loner-Strike signs in as has characters the game's limits can't be given (a space, % or the like), so what Loner-Strike does in the server's folder (uploads, settings, edits) runs without them. Sign in as an account whose home folder has only letters, digits and . _ - @ + in its path."
+        } else {
+            "This machine can't run what Loner-Strike does in the server's folder (uploads, settings, edits) with the game's limits, so that runs without them. It needs systemd 245 or newer (Ubuntu 20.04, Debian 11 and later) and sudo without a password for the user Loner-Strike signs in as."
+        };
+        items.push(item("applimits", "Loner-Strike's own changes in the sandbox too", l.is_some(), why, None));
     }
     let items: Vec<Value> = items.into_iter().chain(health).collect();
     Ok(json!({"ok": true, "items": items, "user": get("user")}))
