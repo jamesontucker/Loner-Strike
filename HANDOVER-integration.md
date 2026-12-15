@@ -1589,6 +1589,48 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   installed base named like your own (rename/delete hit the right one); R-069 a real player joining into a slot a player just left;
   R-068 a promised drop walked over vs picked up in Play and a Career night; R-076 /save as host on a listen server still works.
 
+- **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
+  2026-12-14). Branch **fix3-120 6101a9747** off cut12-120 2d769c6f6 (9 commits, local; worktree ~/loner-strike-fix3; PC tree
+  S:\ls-agents\fix3). All six confirmed in the code and reproduced on testbench_ubuntu (a throwaway account fix3b set up the
+  1.1 way, hlds -nomaster +sv_lan 1 on 127.0.0.1, port 27461; account, units and /srv/fix3 removed after; the machine's own
+  /usr/local/bin/lsjail and lsrcon never touched: the programs ran from the throwaway's folder).
+  - **R-013** 1.1's lsrcon took 2.0's "-" as the command (bench: game logs `rcon ... "***" -`, replies nothing, app said
+    done). lsrcon is its own script now (remote::lsrcon_sh!, `# lsrcon rev 2`, helpers_sh); remote::ensure_lsrcon puts it on a
+    machine before the first command of a run (quick connection, the unit untouched; a failure kept a minute). Until then
+    rcon.rs sends 1.1-style (command in the arguments), never a command with "password" in it (Offline). A bare
+    "Unknown command: -" answer is an error (ReHLDS itself says nothing, so that's a belt only).
+  - **R-014** link rule (remote::link_rule_py!, shared by lsjail and lsrcon): ~/loner-strike, its servers folder and a
+    server's folder may each be the owner's link, followed only to a folder of the account's own (link too) that isn't /,
+    home or above, inside home on the same disk, a system/runtime folder, another account's home (or above one), has no
+    folder above it another account can change (g+w only for the account's private group; sticky ok), and overlaps no other
+    server's folder nor SteamCMD's/steam/bin/control/.steam/.ssh. Anything else stays refused; links inside a server's folder
+    always ("[inside]"). lsjail's refusal says why: `[moved:home|system|account|open|theirs|shared|gone]`. `lsjail --check
+    "$SRV" ~/loner-strike/servers` runs in service_sh before unit 16 is written: refused = old unit kept, write_service
+    returns a plain move/relink message and keeps it in Entry.service_problem (shown on the server page instead of "applied
+    before it next starts"). Security check: game unit's fence refusals (game_error=), side units' "moved" no longer called
+    hacked. remote::remove says lsjail's reason when it can't remove. Bench: unit-16-style game unit through a same-disk
+    /srv link crash-looped with cut12's lsjail, ran and answered with this one; also with all of ~/loner-strike moved;
+    a link into home refused at start and by --check, the journal scan said game_error=moved.
+  - **R-015** lsrcon finds the server's folder by the same rule (bench: cut12's lsrcon exit 2 on the linked folder, this
+    one answers status).
+  - **R-016** the old look (st_dev filter) found nothing for same-disk/home links (bench: `LS-LINKS []` vs all three).
+    LINKS_PY reports every link out of the server's folder (a file's: its folder); allowable ones -> suggested_folders,
+    the rest -> new Entry.blocked_links, a dismissable note in Advanced (dismiss_blocked: owner at the computer only, added
+    to the MCP route's field list, no ask); 20 each + "and N more". Runs at the next sync or when unit 16 is first written.
+    Both notes now use the banner's text-block layout (the "found linked" one was squeezed into columns before).
+  - **R-046** tighten_sh asked systemd from inside the sandbox (bench: "Failed to connect to bus"), so nothing was ever
+    tightened. remote::runs_as_signed_in asks outside; tighten_sh(owned); unpack_sh also keeps users.ini to the user then.
+  - **R-048** systemd-run gets `--uid=<number>` (any account name; bench: runs as the account); home folders may have @ and +;
+    one still refused (space, %) is gamelimits Answer::Odd: logged and its own security-check wording.
+  - **Not done (as before, noted):** the log upkeep still skips a server folder that's a link (`[ -L ] && continue` under
+    its `--rw servers` fence), so a moved server's logs aren't trimmed; voice/control/HLTV units have no pre-check of their
+    own (the game unit's --check covers the same folder). New i18n keys (server.json regenerated): servers.moved*,
+    servers.andMoreLinks, remote.lsrconNotUpdated; servers.json serverDetails.blockedLinks/blockedLinksHow/gotIt.
+  - **Tests/gates (PC slot, -j 2):** full suite **2029 passed, the 5 known failed** (pyrandom x2, compile wad x2, plugins
+    export); mcp_route_coverage ok; clippy: no finding on changed lines (the tree's baseline otherwise); i18n-rust --check ok. Linux-only test the_owners_moved_folders_are_followed_only_where_safe can't build on the
+    Windows PC; its exact scenario ran on the bench as a script against the extracted programs: all pass, cut12's fail 11.
+    tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2, pictures checked.
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
