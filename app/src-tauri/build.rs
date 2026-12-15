@@ -9,6 +9,10 @@ fn main() {
         for p in ["ls-control", "ls-voice", "ls-intent"] {
             gzip_program(&Path::new("resources/linux").join(p), p);
         }
+        // (bot voices' live lines for Linux servers: ls-tts and its graphics card build, in one folder)
+        for p in ["ls-tts", "ls-tts-vk"] {
+            gzip_program(Path::new("resources/linux/ls-tts"), p);
+        }
     }
     tauri_build::build()
 }
