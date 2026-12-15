@@ -223,7 +223,8 @@ for (const m of ["pc", "laptop"] as const) {
     await sec.scrollIntoViewIfNeeded();
     const ai = sec.locator(".dl-row", { hasText: "AI Conversation" }).first().locator(".ai-specs");
     await expect(ai).toContainText("What it needs:");
-    if (m === "pc") await expect(ai).toContainText("Runs well on this computer: 32 threads and 64 GB of memory.");
+    // (the PC's card takes AI Conversation: aispecs.rs ai_card)
+    if (m === "pc") await expect(ai).toContainText("Runs well on this computer: it runs on the graphics card (NVIDIA GeForce RTX 2080 Ti).");
     else await expect(ai).toContainText("Runs well on this computer: 8 threads and 16 GB of memory.");
     const live = sec.locator(".dl-row", { hasText: "Live lines" }).locator(".ai-specs");
     await expect(live).toContainText(m === "pc" ? "Runs well on this computer: a line made here came in time." : /Slow on this computer: Intel\(R\) Iris\(R\) Xe Graphics \(128.MB\) has too little memory/);
