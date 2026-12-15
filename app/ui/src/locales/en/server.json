@@ -2701,6 +2701,11 @@
       "putTheOldOverviewBack": "Put the old overview back."
     },
     "people": {
+      "bpBroughtInLive_one": "Brought in {{count}} named bot. The game knows it now; its name shows from the next map.",
+      "bpBroughtInLive_other": "Brought in {{count}} named bots. The game knows them now; their names show from the next map.",
+      "bpBroughtIn_one": "Brought in {{count}} named bot. It's used from the next game.",
+      "bpBroughtIn_other": "Brought in {{count}} named bots. They're used from the next game.",
+      "bpNothingNew": "Nothing new to bring in.",
       "couldntFindLonerStrikes": "Couldn't find Loner-Strike's own people.ini.",
       "couldntKeepCopyWhy": "Couldn't keep a copy of {{file}}: {{reason}}",
       "couldntOpenFile": "Couldn't open that file.",
