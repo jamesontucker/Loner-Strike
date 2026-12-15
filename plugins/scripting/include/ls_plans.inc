@@ -5,7 +5,9 @@
  * The brain reads maps/<map>.<bot_ls_plans_file>.lsp when that's set (Career's file for the night), else the map's own
  * maps/<map>.lsp (the person's Tactics); with neither, maps/<map>.<bot_ls_plans_fallback>.lsp when that's set: the
  * app's books beside the maps (the era playbooks, "era"; the mode plan books, "mode" - gm_tactics sets that on a map
- * with one). The person's own file always wins.
+ * with one). The person's own file wins when it has plans in it: one with only the throws /savethrow saved there
+ * (no "plan" or "book" line) leaves the book on, and the brain plays the book's plans with those throws - so here
+ * the plans are the book's (brain R-031, cs_bot_ls_plans.cpp HasPlans).
  */
 #if defined _ls_plans_included
 	#endinput
@@ -48,22 +50,61 @@ stock ls_plans_fallback(out[], len)
 	return copy(out, len, v);
 }
 
-// The plan file the brain reads now, in path (false: none)
+// A Tactics file with plans or a playbook in it: a line whose first word is "plan" or "book" (not only saved throws)
+stock bool:ls_plans_has_plans(const path[])
+{
+	new f = fopen(path, "rt");
+	if (!f)
+		return false;
+	new line[256], word[8], bool:has = false;
+	while (!has && fgets(f, line, charsmax(line)) > 0)
+	{
+		new i = 0;
+		while (line[i] == ' ' || line[i] == '^t' || line[i] == '^r')
+			i++;
+		if (line[i] == '/' && line[i + 1] == '/')
+			continue;
+		new n = 0;
+		while (line[i] && line[i] != ' ' && line[i] != '^t' && line[i] != '^r' && line[i] != '^n' && n < charsmax(word))
+			word[n++] = line[i++];
+		word[n] = 0;
+		/* (a longer word that starts "plan" or "book" isn't one) */
+		if (line[i] && line[i] != ' ' && line[i] != '^t' && line[i] != '^r' && line[i] != '^n')
+			continue;
+		has = equal(word, "plan") || equal(word, "book");
+	}
+	fclose(f);
+	return has;
+}
+
+// The file the brain takes its plans from now, in path (false: none). A map's own file with only saved throws in it
+// gives the book's plans when there is a book (the brain plays the book's plans then); with no book, that file.
 stock bool:ls_plans_file(path[], len)
 {
 	new map[64], name[40];
 	get_mapname(map, charsmax(map));
 	if (ls_plans_other(name, charsmax(name)))
+	{
 		formatex(path, len, "maps/%s.%s.lsp", map, name);
-	else
-		formatex(path, len, "maps/%s.lsp", map);
-	if (file_exists(path))
+		if (file_exists(path))
+			return true;
+		path[0] = 0;
+		return false;
+	}
+	formatex(path, len, "maps/%s.lsp", map);
+	new bool:own = file_exists(path) != 0;
+	if (own && ls_plans_has_plans(path))
 		return true;
 	if (ls_plans_fallback(name, charsmax(name)))
 	{
 		formatex(path, len, "maps/%s.%s.lsp", map, name);
 		if (file_exists(path))
 			return true;
+	}
+	if (own)
+	{
+		formatex(path, len, "maps/%s.lsp", map);
+		return true;
 	}
 	path[0] = 0;
 	return false;

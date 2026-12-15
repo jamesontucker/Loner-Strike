@@ -414,8 +414,33 @@ public plugin_precache()
 	precache_sound("items/ammopickup2.wav")
 }
 
+// Base Builder's own plugin is running (not left out of the map's plugins, not failed to load - a plugin it
+// needs missing - and not paused): its natives (bb_game, bb_build ...) only answer then; a call into it
+// otherwise is a run time error ("Called dynanative into a paused plugin") at every call
+bool:bb_running()
+{
+	new id = is_plugin_loaded("basebuilder.amxx", true)
+	if (id < 0)
+		return false
+	new status[16]
+	get_plugin(id, .status = status, .len5 = charsmax(status))
+	return equal(status, "running") || equal(status, "debug")
+}
+
+// Base Builder not running: the bot builders stay off this map (said once; this plugin pauses itself)
+bool:bb_stop_if_gone()
+{
+	if (bb_running())
+		return false
+	log_amx("[botbuild] basebuilder.amxx isn't running on this map: the bot builders are off until the next map")
+	pause("a")
+	return true
+}
+
 public plugin_cfg()
 {
+	if (bb_stop_if_gone())
+		return
 	g_pBuildTime = get_cvar_pointer("bb_build_time")
 	g_Brain = cvar_exists("ls_mode_ver") != 0
 	g_Walls = g_Brain && get_cvar_num("ls_mode_ver") >= 5
@@ -2753,6 +2778,8 @@ fit_opening(o)
 
 public ev_newround()
 {
+	if (bb_stop_if_gone())
+		return
 	g_WallTop = floatclamp(get_pcvar_float(g_pTop), 48.0, 200.0)
 	end_build()
 	crawl_reset()
