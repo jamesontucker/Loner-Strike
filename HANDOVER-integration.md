@@ -1845,6 +1845,21 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     change; bots built on bb_aztec (gm_botbuild_info: 10 and 7 blocks put in by 40 s). The shortened list on bb_aztec: cut12
     logs the bb_game run time error; fixed logs "basebuilder.amxx isn't running on this map ...", **0 errors**, and after
     gamemodes' reload the bots build (28 blocks put in).
+  - **R-028 bench check (testbench_ubuntu, 2026-12-15 01:42-02:38, for c13; no code change).** b1149f4f1 already has fix6's R-028
+    (merged as ddff559a1), so "before" is 2d769c6f6's hidenseek.sma; every other plugin from fix6-120 in both servers (gm_botnav
+    identical), brain ~/c11ls/cs-c12g.so (sha256 8ad76b74478a) in both, the app's hns_floppytown / hns_2k12 mode books as
+    maps/<map>.mode.lsp, no maps/<map>.lsp. Two hidden servers side by side (copies of ~/drace-a/srv, -nomaster +sv_lan 1 on
+    127.0.0.1, nice 10, 10 bots), 28 min a map. A bench-only probe in both hidenseek builds alike: once a second, a seeker bot
+    on a plan leg (g_HsTarget -3) logs its 2D speed.
+    | | plan-leg samples at the 125 walk cap (120-129 u/s) | moving samples > 160 | seekers won | plan stops reached |
+    | floppytown before | 50 of 126 | 52% | 7 of 12 | 0 (84 noclimb skips) |
+    | floppytown fix6 | **0** of 65 | 97% | 4 of 10 (+1 draw) | 8 (124 noclimb skips) |
+    | 2k12 before | 62 of 313 | 63% | 4 of 10 | 14 |
+    | 2k12 fix6 | **0** of 690 | 64% | 5 of 11 | 73 |
+    The walk cap on plan legs is gone. 2k12's other slow samples (80-89 u/s, 206 after, 36 before) are crouch speed in its duck
+    areas, not the cap. Win rates over 10-12 rounds a run are within noise (about +-15 points) - not a verdict either way; the
+    noclimb skips are the same behavior on both builds (stops up off the seekers' level). 0 AMXX run time errors in all four runs.
+    Cleaned up: ~/fix6hns removed (results kept on the Mac: scratchpad fix6hns-res.tgz).
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
   2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
