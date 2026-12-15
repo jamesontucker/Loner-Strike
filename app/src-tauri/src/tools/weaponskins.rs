@@ -1028,7 +1028,13 @@ fn hands_key_id(hands: &str, weapon: &str) -> String {
 /// that skin again (which merges the hands in), the others the hands alone (or nothing, when
 /// the hands are off).
 fn refresh_view_models(g: &crate::game::Game, only: Option<&str>) -> Result<(usize, Vec<String>), String> {
-    let hands = hands_applied(g);
+    let mut hands = hands_applied(g);
+    // (R-023: a hands skin whose file is gone can't be put on again: it's off, and every view
+    // model gets its own hands back below)
+    if hands.as_deref().is_some_and(|hid| !skin_path(g, hid).is_ok_and(|p| p.is_file())) {
+        set_hands_applied(g, None)?;
+        hands = None;
+    }
     let on = applied(g);
     let mut n = 0;
     let mut skipped = Vec::new();
@@ -1514,9 +1520,10 @@ pub fn install_shared(g: &crate::game::Game, src: &Path, mut note: super::commun
 /// Remove: off your game if it's on, then out of your skins.
 pub fn uninstall_shared(g: &crate::game::Game, key: &str) -> Result<(), String> {
     let id = shared_id(key);
-    if applied(g).contains_key(&id) {
-        let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
-        g.store.content.uninstall(&applied_key(g, &id))?;
+    // (R-023: taken off the way Revert does, hands skins included, while its file is still here
+    // to say what it changed; revert takes the records lock itself)
+    if is_applied(g, &id) {
+        revert(g, &id)?;
     }
     let p = skin_path(g, &id)?;
     if p.exists() {
@@ -2140,6 +2147,34 @@ mod tests {
             assert_eq!(read_all(&g.dir), before, "{game}: put back");
         }
         let _ = std::fs::remove_dir_all(&app);
+    }
+
+    /// R-023: removing a Community hands skin takes the hands off first (like Revert); a hands
+    /// skin whose file is gone is turned off when the view models are refreshed, and the
+    /// refresh carries on instead of failing.
+    #[test]
+    fn removing_a_shared_hands_skin_takes_the_hands_off() {
+        let root = std::env::temp_dir().join(format!("ls-skinhands-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("hl/cstrike/models")).unwrap();
+        std::fs::create_dir_all(root.join("app")).unwrap();
+        let g = crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"));
+        let key = "mod-77";
+        let id = shared_id(key);
+        let p = skin_path(&g, &id).unwrap();
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(&p, "{}").unwrap();
+        set_hands_applied(&g, Some(&id)).unwrap();
+        assert!(is_applied(&g, &id));
+        uninstall_shared(&g, key).unwrap();
+        assert_eq!(hands_applied(&g), None, "the hands came off with it");
+        assert!(!p.exists());
+        // (an older removal left the hands on with no file: the next refresh turns them off)
+        std::fs::write(g.dir.join("models/v_ak47.mdl"), b"IDST").unwrap();
+        set_hands_applied(&g, Some(&id)).unwrap();
+        refresh_view_models(&g, None).unwrap();
+        assert_eq!(hands_applied(&g), None);
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
