@@ -1,8 +1,3 @@
-deathrace_dustrun
-deathrace_xmas
-deathrace_abo_b01
-deathrace_calle_pg
-deathrace_badday-v1
-deathrace_traumbox_extrem
-deathrace_mpg
 deathrace_simple
+deathrace_toronto
+deathrace_seaside

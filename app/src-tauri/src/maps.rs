@@ -28,7 +28,9 @@ pub const STOCK_CS: &[&str] = &[
 /// The maps Loner-Strike itself ships (plugins/game/maps, copied into every player's game by
 /// setup): every player has them, as they have the stock ones (a test keeps this list in step
 /// with the folder).
-pub const LONER_MAPS: &[&str] = &["br_port", "br_valley", "ls_aim_range", "ls_lab", "ls_outpost"];
+/// (Our own maps, and the three Death Race maps shipped unchanged with their authors' credit:
+/// deathrace_seaside, deathrace_simple, deathrace_toronto; CREDITS.md)
+pub const LONER_MAPS: &[&str] = &["br_port", "br_valley", "deathrace_seaside", "deathrace_simple", "deathrace_toronto", "ls_aim_range", "ls_lab", "ls_outpost"];
 
 /// Is this one of the maps Loner-Strike ships?
 pub fn ships_with_app(name: &str) -> bool {

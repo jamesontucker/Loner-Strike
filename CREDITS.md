@@ -85,18 +85,13 @@ Zombie Escape maps pinned for the mode (each CC BY-NC-ND 4.0 on GameBanana, down
 | [ze_safe_base4](https://gamebanana.com/mods/97971) | z0h1r-LK, for the Dark Professional community; map idea Roobal |
 | [ze_mario_tower_lg](https://gamebanana.com/mods/98226) | JaiiRiToO (Jairito Mapper), LG; signature thanks DEAD, gameplay ideas sR. L[!]Mo |
 
-Death Race maps for the mode (GameBanana's "Death Race" category; each page allows "download and install" and asks first for redistribution, so the app downloads them from GameBanana unchanged and Loner-Strike doesn't host them):
+Death Race maps, shipped with Loner-Strike for the mode (each CC BY-NC-ND 4.0 on GameBanana; the files are the GameBanana downloads, unchanged: the map, its .res, and the textures, sky, models and sound it needs). Loner-Strike adds only its own bot navigation for them (.nav and the bots' map knowledge):
 
 | Map | By |
 |---|---|
-| [deathrace_dustrun](https://gamebanana.com/mods/98822) | Nicky (ADVanced^) |
-| [deathrace_xmas](https://gamebanana.com/mods/98840) | PredalieN |
-| [deathrace_abo_b01](https://gamebanana.com/mods/98811) | Joulutarina |
-| [deathrace_calle_pg](https://gamebanana.com/mods/98818) | zeven~ |
-| [deathrace_badday-v1](https://gamebanana.com/mods/98814) | Joulutarina |
-| [deathrace_traumbox_extrem](https://gamebanana.com/mods/98837) | Joulutarina |
-| [deathrace_mpg](https://gamebanana.com/mods/98830) | chaosmedia90 (Anghel Paul, MappingRomania) |
-| [deathrace_simple](https://gamebanana.com/mods/98835) | fR4gn0tiX! |
+| [deathrace_simple](https://gamebanana.com/mods/98835) | fR4gn0tiX! (uploaded by Maxi605) |
+| [deathrace_toronto](https://gamebanana.com/mods/98836) | Maxi605; special thanks ;LeaN (lava textures), timmycakes (textures), chaosmedia (crate textures) |
+| [deathrace_seaside](https://gamebanana.com/mods/459237) | HitoshiiAFK |
 
 Career's era maps, core content: setup downloads each one with the fun and popular maps, straight from GameBanana and unchanged, and Career gets one again before a night that needs it. Loner-Strike adds only its own bot navigation for them (the nav pack). Each page carries GameBanana's CC BY-NC-ND 4.0 license, with "download and install" allowed and "redistribute on other sites" marked "ask", so Loner-Strike doesn't host these files. None of the readmes add terms. The map files were checked to be whole: every texture is inside the .bsp, and every model, sprite, sky and sound they name is in the download or the game (sizes and SHA-256 in app/src-tauri/src/career/maps.rs).
 

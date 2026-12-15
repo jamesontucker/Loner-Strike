@@ -45,64 +45,7 @@
   }
  ],
  "fetch": [],
- "maps": [
-  {
-   "mod": 98822,
-   "file": 308980,
-   "maps": [
-    "deathrace_dustrun"
-   ]
-  },
-  {
-   "mod": 98840,
-   "file": 316143,
-   "maps": [
-    "deathrace_xmas"
-   ]
-  },
-  {
-   "mod": 98811,
-   "file": 295693,
-   "maps": [
-    "deathrace_abo_b01"
-   ]
-  },
-  {
-   "mod": 98818,
-   "file": 299559,
-   "maps": [
-    "deathrace_calle_pg"
-   ]
-  },
-  {
-   "mod": 98814,
-   "file": 295691,
-   "maps": [
-    "deathrace_badday-v1"
-   ]
-  },
-  {
-   "mod": 98837,
-   "file": 295692,
-   "maps": [
-    "deathrace_traumbox_extrem"
-   ]
-  },
-  {
-   "mod": 98830,
-   "file": 284754,
-   "maps": [
-    "deathrace_mpg"
-   ]
-  },
-  {
-   "mod": 98835,
-   "file": 281034,
-   "maps": [
-    "deathrace_simple"
-   ]
-  }
- ],
+ "maps": [],
  "dirs": [],
- "credits": "Deathrace 2.3 by Xalus, mod idea by Pukata (https://forums.alliedmods.net/showthread.php?t=123633): Main 2.3, Crates 1.2, add-ons Leaderboard 1.0, Reincarnation 1.2 and Slipstream 1.0, with Leaderboard checkpoints for six maps; GPL. FrostNades 2.14 by Avalanche (AlliedModders), from https://github.com/evandrocoan/MultiModServer (commit 5073cacd70da48a52953e8f9d9a39ec2d5fadd62), GPL. Maps from GameBanana, downloaded from there and credited to their authors: deathrace_dustrun by Nicky (ADVanced^), deathrace_xmas by PredalieN, deathrace_abo_b01, deathrace_badday-v1 and deathrace_traumbox_extrem by Joulutarina, deathrace_calle_pg by zeven~, deathrace_mpg by chaosmedia90 (Anghel Paul), deathrace_simple by fR4gn0tiX!. Loner-Strike: fake bot removed (ReGameDLL crash) with ReGameDLL ending the rounds, CZ bots count as runners and on the Leaderboard, Slipstream for bots and an on/off cvar, Reincarnation's commands follow its switch, AMX Mod X 1.10 colored chat, messages in a language file; the bot brain races it (bot_ls_deathrace)."
+ "credits": "Deathrace 2.3 by Xalus, mod idea by Pukata (https://forums.alliedmods.net/showthread.php?t=123633): Main 2.3, Crates 1.2, add-ons Leaderboard 1.0, Reincarnation 1.2 and Slipstream 1.0, with Leaderboard checkpoints for six maps; GPL. FrostNades 2.14 by Avalanche (AlliedModders), from https://github.com/evandrocoan/MultiModServer (commit 5073cacd70da48a52953e8f9d9a39ec2d5fadd62), GPL. Maps, shipped with Loner-Strike unchanged and credited to their authors (each CC BY-NC-ND 4.0 on GameBanana): deathrace_simple by fR4gn0tiX! (gamebanana.com/mods/98835), deathrace_toronto by Maxi605 with lava textures by ;LeaN, textures by timmycakes and crate textures by chaosmedia (gamebanana.com/mods/98836), deathrace_seaside by HitoshiiAFK (gamebanana.com/mods/459237); Loner-Strike adds only its bot navigation for them. Loner-Strike: fake bot removed (ReGameDLL crash) with ReGameDLL ending the rounds, CZ bots count as runners and on the Leaderboard, Slipstream for bots and an on/off cvar, Reincarnation's commands follow its switch, AMX Mod X 1.10 colored chat, messages in a language file; the bot brain races it (bot_ls_deathrace)."
 }
