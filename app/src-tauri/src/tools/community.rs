@@ -2422,7 +2422,7 @@ pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
     let used = map_weapons_used(&ents_text, &ctext);
     if !used.is_empty() {
         let gd = m.hl.join(&m.game);
-        match super::weaponkind::bundle(&gd, &super::studio::graphs_dir(), &used, Some("gb1"), false) {
+        match super::weaponkind::bundle(&gd, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), false) {
             Ok(b) => {
                 r.weapons = b.summary();
                 r.needs_weapons = b.declared.clone();
@@ -3133,7 +3133,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
     if let Some(d) = game_dir.as_deref() {
-        cb.pack_all(d, &ns, &wb.renames, &pack.renames);
+        cb.pack_all(d, &ns, &wb.renames, &pack.renames)?;
     }
     let item = Item {
         kind: Kind::Mode,
@@ -3275,7 +3275,7 @@ pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Va
         let used = map_weapons_used(&text, &ctext);
         names.extend(super::weaponkind::creature_types_of(&g.dir, &used));
         if !used.is_empty() {
-            match super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some("gb1"), true) {
+            match super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), true) {
                 Ok(b) => {
                     weapons = b.summary();
                     needs_weapons = b.declared.clone();
@@ -3918,7 +3918,7 @@ async fn api_mode_ready(State(st): State<Shared>, UrlPath(id): UrlPath<String>) 
                 let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
                 used.extend(super::weaponkind::refs_in_text(&ctext));
                 if !used.is_empty() {
-                    match super::weaponkind::bundle(&game.dir, &super::studio::graphs_dir(), &used, Some("gb1"), true) {
+                    match super::weaponkind::bundle(&game.dir, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), true) {
                         Ok(b) => {
                             v["weapons"] = json!(b.summary());
                             v["needsWeapons"] = json!(b.declared);

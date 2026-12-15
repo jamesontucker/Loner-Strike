@@ -74,7 +74,7 @@ pub fn readiness(hl: &Path, game: &str, lib: &Path, name: &str) -> Result<Value,
     // the custom weapons it drops: your own go with it, shared ones are named (fetched on install)
     let text = cp::pack_types(hl, game, std::slice::from_ref(&n), "gb1").map(|p| p.text).unwrap_or_default();
     let (mut weapons, mut needs_weapons) = (vec![], vec![]);
-    match super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &super::weaponkind::refs_in_text(&text), Some("gb1"), true) {
+    match super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &super::weaponkind::refs_in_text(&text), Some(super::weaponkind::check_namespace().as_str()), true) {
         Ok(b) => {
             for f in b.missing(&hl.join(game)) {
                 blockers.push(json!(format!("A custom weapon it drops names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio.")));

@@ -2192,6 +2192,8 @@
       "shotTooBigNamed": "The screenshot \"{{name}}\" is over 8 MB.",
       "shotUnreadable": "The screenshot couldn't be read.",
       "shotUnreadableNamed": "The screenshot \"{{name}}\" couldn't be read.",
+      "sharedNameClash": "{{a}} and {{b}} would both be shared as {{shared}}: shared names are cut to {{max}} characters with your GameBanana name in front. Give one of them a shorter name, or one that differs sooner.",
+      "sharedNameTaken": "{{a}} would be shared as {{shared}}, the name of the shared one it uses: shared names are cut to {{max}} characters with your GameBanana name in front. Give it a shorter name.",
       "thatDownloadIsOverMb": "That download is over {{maxMb}} MB.",
       "thatIsntAGamebananaPage": "That isn't a GameBanana page.",
       "thatPageIsntInGamebananas": "That page isn't in GameBanana's Counter-Strike 1.6 section.",
