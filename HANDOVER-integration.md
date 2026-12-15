@@ -818,6 +818,44 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **c13 review fixes: brain ls-120fix13** (fix13 agent, 2026-12-14): branch **ls-120fix13 tip 53c71439** off ls-120cut12 52bb7674,
+  worktree ~/regamedll-fix13 (5 commits, R-ids in the messages). REVIEW-2.0 batch 11: **all 8 fixed, none skipped**.
+  - **R-031** plans: ReadOwn reads maps/<map>.lsp alone; /savethrow and /delthrow work on it only (full, name-taken and delete count
+    the person's throws; the new id stays unique among all loaded). A file of the person's with only saved throws (no plan/book
+    lines) no longer turns off the fallback book: ReadFile plays the book's lines after their throws. **R-079** the no-way list is
+    cleared when g_lsNavLoads moves (NoWayFresh) and never gets duplicates. **R-080** LsBuyCustomWeapon stops only for a held
+    primary; the preference walk is skipped only for a custom primary, and a custom pistol passes over just the pistol favorites.
+  - **R-032** Setup sets m_headBone -2 (and m_dirResolved) for every creature (zeroed memory meant bone 0 = root for walkers).
+    **R-081** fire points + `info` need projectile and the kept index; the reload message says turning projectile on waits for the
+    next map. **R-082** a flier stuck 20 s that is the map's, persistent or respawning is sent home (Setup) instead of removed;
+    others removed as before. SpawnSpotFree (ComeBack's check, shared) waits for a flier only when somebody is in the spot: one
+    the world blocks goes ahead and FlySetup moves it into free air (otherwise it waited forever - found by the test).
+  - **R-077** LsAir remembers the links it put in the nav for this nav load (LsAirLongAdd made=true); LsAirLinksClear keeps them on
+    the same nav; RepairLinks takes the kept non-course ones out of s_out, Z9RepairLinks takes kept ones out of Z9s_out; linked
+    gaps aren't added twice; LsAirStep registers linked, separated gaps past 210 like deathrun. Same root cause, also fixed: deathrun's
+    crouch links (s_crouchLinks) were lost on a same-nav rebuild - now kept per nav load. **R-078** the DoorGap cache stores link
+    + room; a hit needs the same link and restores s_doorGapRoom. Deathrun/Death Race gating unchanged; hunks small.
+  - **Builds:** Windows S:\ls-agents\fix13\brain-fix13.dll sha256 **EF8B408A6CCCCD7C04DD3ED960D4A10220CB9C4B5F5141F5DDFA9A0A679A2BA4**
+    (MSBuild CL_MPCount=2, 0 errors; pdb beside it; base 52bb7674 for A/B: brain-base.dll D0DB5C30...). Linux testbench_ubuntu
+    ~/fix13/cs-fix13.so sha256 **0019eab39f4affa4e6b31c665ed6131cf4c46e9bce9ab3c01e0e03131853e4ae** (nice 12, -j2, rc 0; tar build,
+    so version 5.30.0.0-dev; sources/objects removed). No Linux sim (bench shared tonight).
+  - **Tests** (PC native hlds, hidden, below normal, -nomaster +sv_lan 1 on 127.0.0.1, S:\ls-agents\fix13\srv + fix13test.sma; base vs fix):
+    R-032 walker with the controller model, head_damage 2: 22 under the root bone base 20 / fix 10, 22 over the head bone base 10 / fix 20.
+    R-081 projectile=0 + reload: base 25 balls in 20 s, info projectile=1; fix 0 balls, projectile=0. R-082 flier held stuck: persist
+    base REMOVED at 23 s, fix SENT HOME (93 from its spot, the world-blocked spot case); non-persistent removed on both. R-031 dust2
+    with the era book: base wrote a 2385-line copy (104 plans) and kept it after delthrow; fix wrote 3 lines (1 throw), still 104 plans
+    played, delthrow leaves the header. R-080 custom pistol each round: offered custom rifle, base 0 lsw_botbuy / random stock guns,
+    fix 6/6 bots every round; not offered, base random each round, fix the same favorite every round. R-077: first build unchanged
+    on brio (5 strafe links, same LONG links); only jailbreak_b1/b2 of the 13 Death Race maps rebuild on the same nav, and they have
+    0 strafe links, so the dropped-link case isn't reachable on shipped maps (rebuild ran clean both brains). R-078/R-079 by code
+    and compile only (no deterministic repro).
+  - **Regression:** classic de_dust2, full plugin set, 10 bots 5 min: 23 kills, 6 rounds; Last Stand ls_outpost 8 bots 10 min:
+    wave 7, 234 creature kills, 0 stuck removals. **0 crashes, 0 AMXX errors** in every run (traumbox_extrem/underground didn't load
+    in my copy - missing map resources, same on base).
+  - **Follow-ups (app, not in this branch):** plugins ls_plans.inc ls_plans_file still treats a throws-only maps/<map>.lsp as the
+    plan file (gm_battleroyale/gm_botbuild would see no plans where the brain plays the book); creatures.rs reload message
+    (theGameReadYourCreature) could add "turning projectile on waits for the next map".
+
 - **Retake tactics (tac-retake, brain)**: the entry just above c12's header (line ~806, 'Era retakes and saves') landed in the c11 list after the c11 cut; it goes into **c12**. Branch off ls-120cut10, rebases/merges onto ls-120cut11 (nav-analyze fix only). Doctrine default 12221 -> 192445.
 - **Voice pack 2c (voice pack 2 agent, 2026-12-13): voicepack2-120 dfbbe2b5e** (one commit on ae36b44e0, which c11 merged as
   fdd64f03d; worktree ~/loner-strike-vpack2). PACK {version "2c", https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip, sha256
