@@ -1937,26 +1937,31 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   server.json regenerated (i18n-rust.py). New files: editor/{compiler.fgd,paths.rs}, tools/{compileprofiles.rs,editor/parity.rs},
   mcp/parity_tools.rs, UI ParityScene/ParityPanels/CompileProfiles/parityApi/renderPreview/parity.css, tests editor-parity.*.
   Needs a person: NEEDS-A-PERSON.md "Map editor parity" (mapper's eye; decals and texture lights in the real game).
-- **surframp-120 d402755dc (surf Ramp tool for the map editor, 2.0.0, user-approved 2026-12-14)**: one commit off cut11-120
-  fd1d0847f, local; worktree ~/loner-strike-surframp; PC tree S:\ls-agents\surframp (repo + warm target copied from linuxsafe,
-  test server copy srv\ from graduate2's, sdhlt-v1.3.1 copy, out\ results; all mine, can go after the merge). Ramp tool (J): draw a
-  path (smooth spline or arcs, hills, bank), get surf-ramp brushes; one undoable object (Group.ramp holds the settings, project
-  JSON), plain brushes to the compiler; joints exact (slices rounded once, exact integer hulls, near-flat/near-parallel/float-view
-  guards, repair pass). Ramp check codes ramp-seam/-corners/-off-grid/-walkable (whole map on surf maps, else round tool ramps).
-  MCP: editor_ramps, editor_ramp_preview (R), editor_ramp_add/_edit/_keep_brushes (C); routes GET /api/tools/editor/ramps,
-  GET /api/tools/editor/ramp/preview, POST /api/tools/editor/ramp (CHANGES). **Gates (PC slot, -j 2):** cargo editor::ramp 11/11
-  (incl. 80 random ramps), editor::checks 20/20, mcp:: 75/75, mcp_route_coverage ok; Playwright editor-ramp 2/2 (PC dev server);
-  tsc 0, i18n-rust --check, us-english-check pass. **Proof:** surf_lsramp (tool) vs surf_lsramp_bad (curves jointed loosely)
-  compiled with the editor's compile: check 38 exact / 0 seams vs 38 steps (0.16-2.4 u); hlbsp 0 vs 40 ambiguous-leaf warnings;
-  clipnodes 3,137 vs 6,925; scripted surf runs (surfsim hull 1) 0 stops in 3,467 joint crossings vs 132 in 2,293; bots
-  (bot_ls_surf, hidden hlds, 10 min) 0 stops in 243 crossings vs 11 in 149. Numbers: docs/notes/MapBuilder.md (Ramp tool),
-  files ~/loner-strike-bench/surframp-results, screenshots ~/loner-strike-bench/surframp-shots. **Merge notes:** shared files
-  touched in small hunks: doc.rs (Group.ramp), editor/mod.rs, checks.rs (mod + one call), tools/editor.rs (mod, merge,
-  groups json "ramp"), tools/compile.rs (one opt-in test at the end of tests), mcp catalog/mod/routes/tests/e2e_tests
-  (Agent::named, try_call), UI store.ts ToolId, editorApi DocGroup.ramp, Panels.tsx (TOOLS/ICONS/ToolOptions/Inspector/
-  SelectionPanel), Shortcuts.ts tool.ramp J, EditorScene.tsx (one branch + RampPreview), ChecksPanel GROUPS, coverage specs'
-  tool lists; locales en editor.json rampTool, server.json regenerated. editor-parity also adds a tool (decal) in the same
-  Panels/Shortcuts/EditorScene spots: keep both. English only. Needs a person: NEEDS-A-PERSON.md "Surf ramps".
+- **surframp-120 62457a25e (surf Ramp tool for the map editor, 2.0.0, user-approved 2026-12-14)**: 3 commits off cut11-120
+  fd1d0847f (d402755dc tool, e43455c3f hide-while-editing + S-curve spawns, 62457a25e notes), local; worktree
+  ~/loner-strike-surframp; PC tree S:\ls-agents\surframp (repo + warm target copied from linuxsafe, test server copy srv\ from
+  graduate2's, sdhlt-v1.3.1 copy, out\ results; all mine, can go after the merge). Ramp tool (J): draw a path (smooth spline or
+  arcs, hills, bank), get surf-ramp brushes; one undoable object (Group.ramp holds the settings, project JSON), plain brushes to
+  the compiler; joints exact (slices rounded once, exact integer hulls, near-flat/near-parallel/float-view guards, repair pass).
+  Editing a ramp hides its own brushes (page only) until Apply/Cancel/another tool. Ramp check codes
+  ramp-seam/-corners/-off-grid/-walkable (whole map on surf maps, else round tool ramps). MCP: editor_ramps,
+  editor_ramp_preview (R), editor_ramp_add/_edit/_keep_brushes (C); routes GET /api/tools/editor/ramps, GET
+  /api/tools/editor/ramp/preview, POST /api/tools/editor/ramp (CHANGES). **Gates (PC slot, -j 2):** full cargo suite
+  **1988 passed, only the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes),
+  mcp_route_coverage ok; editor::ramp 11/11 (incl. 80 random ramps); Playwright editor-ramp 2/2 (PC dev server); tsc 0,
+  i18n-rust --check, us-english-check pass. **Proof** (surf_lsramp tool vs surf_lsramp_bad, curves jointed loosely, editor's
+  compile): check 38 exact / 0 seams vs 38 steps (0.16-2.4 u); hlbsp 0 vs 35 ambiguous-leaf warnings; clipnodes 3,195 vs
+  6,952; scripted surf runs (surfsim hull 1) curve 0 stops in 976 joint crossings vs 24 in 850, S-curve 0 in 2,078 vs 105 in
+  1,548; bots 10 min (T spawns now at the S-curve): stops at joints that the hull makes alone (each bot stop replayed with no
+  keys) curve 0/390 vs 0/69, S-curve 0/85 vs 1/292; raw bot stops are mostly their own steering (7-18 on the jointless
+  straight too). Numbers: docs/notes/MapBuilder.md (Ramp tool), files ~/loner-strike-bench/surframp-results, screenshots
+  ~/loner-strike-bench/surframp-shots. **Merge notes:** shared files touched in small hunks: doc.rs (Group.ramp),
+  editor/mod.rs, checks.rs (mod + one call), tools/editor.rs (mod, merge, groups json "ramp"), tools/compile.rs (one opt-in
+  test at the end of tests), mcp catalog/mod/routes/tests/e2e_tests (Agent::named, try_call), UI store.ts ToolId, editorApi
+  DocGroup.ramp, Panels.tsx (TOOLS/ICONS/ToolOptions/Inspector/SelectionPanel), Shortcuts.ts tool.ramp J, EditorScene.tsx (one
+  branch + RampPreview), ChecksPanel GROUPS, coverage specs' tool lists; locales en editor.json rampTool, server.json
+  regenerated. editor-parity also adds a tool (decal) in the same Panels/Shortcuts/EditorScene spots: keep both. English
+  only. Needs a person: NEEDS-A-PERSON.md "Surf ramps".
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
