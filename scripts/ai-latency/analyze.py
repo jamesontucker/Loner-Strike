@@ -96,7 +96,8 @@ def main():
             m = re.search(r't=(\d+)\+\d+ dead ct=(\d+)\+\d+ dead asker team=(\d)', tl[-1][2])
             if m and m.group(3) in '12':
                 x['team_dead'] = int(m.group(1) if m.group(3) == '1' else m.group(2)) == 0
-        a0 = x.get('ask')
+        # (aitime's own ask mark now and then doesn't come: then from when ls-voice heard it)
+        a0 = x.get('ask') or x.get('heard')
         if a0:
             oi = next((c for c in conns if c['who'] == 'pintent' and a0 - 50 <= c.get('open', 0) < min(a0 + 3000, t_next)), None)
             if oi:
