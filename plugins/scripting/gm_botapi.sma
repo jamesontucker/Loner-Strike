@@ -854,6 +854,8 @@ public n_enemy_class(plugin, params)
 {
 	new name[32]
 	get_string(1, name, charsmax(name))
+	// (a Studio mode's text can come from a map or a player: one console word, like the tags)
+	clean_tag(name)
 	if (!g_ApiVer || !name[0] || equal(name, "player"))
 		return 0
 	server_cmd("ls_mode enemyclass %s %.2f", name, get_param_f(2))

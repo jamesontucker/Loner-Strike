@@ -240,6 +240,11 @@ new Float:g_xrate[33];
 new bool:g_extracted[33];
 new Float:g_protect[33];
 new g_class[33];
+/* bot behavior profiles a class can give its bots (bot_profile=, docs/GAMEMODES-PLAN.md 4.1) */
+new const BOT_PROFILES[][] = { "br", "scav", "pmc", "hunter", "hunted", "defender", "guard", "innocent", "traitor" };
+#define BOT_PROFILE_LIST "br scav pmc hunter hunted defender guard innocent traitor"
+new g_profRefused[MAX_COMP];	/* the class entity a refused bot_profile was logged for (once each) */
+
 new g_cpLast[33];
 /* the checkpoint a lap just ended at (+1; 0 none): it counts again once the player has left it (a
    one-checkpoint course, or a last checkpoint that is also the first, lapped every tick otherwise) */
@@ -4313,7 +4318,37 @@ stock class_apply(id)
 		ExecuteHamB(Ham_CS_Player_ResetMaxSpeed, id);
 	new prof[32];
 	if (is_user_bot(id) && ks(s, "bot_profile", prof, charsmax(prof)))
-		hint("profile %d %s", id, prof);
+	{
+		/* the map's own text: it goes into a console command, so only a known profile's name */
+		if (bot_profile_ok(prof))
+			hint("profile %d %s", id, prof);
+		else if (g_profRefused[s] != g_ent[s])
+		{
+			g_profRefused[s] = g_ent[s];
+			new shown[32];
+			ls_cmd_shown(prof, shown, charsmax(shown));
+			log_amx("[components] class %s: bot_profile ^"%s^" left out: not a known bot profile (%s)", g_label[s], shown, BOT_PROFILE_LIST);
+		}
+	}
+}
+
+/* a known profile's name, letters, digits, _ and - only, made lowercase (prof is changed) */
+stock bool:bot_profile_ok(prof[])
+{
+	new n = strlen(prof);
+	if (n < 1 || n > 24)
+		return false;
+	for (new i = 0; i < n; i++)
+	{
+		new c = prof[i];
+		if (!(('a' <= c <= 'z') || ('A' <= c <= 'Z') || ('0' <= c <= '9') || c == '_' || c == '-'))
+			return false;
+	}
+	strtolower(prof);
+	for (new i = 0; i < sizeof BOT_PROFILES; i++)
+		if (equal(prof, BOT_PROFILES[i]))
+			return true;
+	return false;
 }
 
 public ham_maxspeed(id)
@@ -4562,6 +4597,15 @@ stock hint(const fmt[], any:...)
 		return 0;
 	new line[192];
 	vformat(line, charsmax(line), fmt, 2);
+	/* names in these lines can come from a map, a pack or a mode's own text: a ; or a line break
+	   would start a second console command, a " would change what the brain reads as one word */
+	if (!ls_cmd_text_ok(line))
+	{
+		new shown[192];
+		ls_cmd_shown(line, shown, charsmax(shown));
+		log_amx("[components] refused a bot hint with a ; ^" or control character in it: ls_mode %s", shown);
+		return 0;
+	}
 	if (get_pcvar_num(g_cDebug))
 		log_amx("ls_mode %s%s", line, g_brain ? "" : " (not sent: no brain)");
 	if (!g_brain)
@@ -10461,7 +10505,8 @@ public n_bots_hint(plugin, params)
 {
 	new line[192];
 	get_string(1, line, charsmax(line));
-	if (!line[0] || contain(line, ";") >= 0 || contain(line, "^n") >= 0)
+	/* (hint() turns down a line that could start a second console command) */
+	if (!line[0])
 		return 0;
 	return hint("%s", line);
 }
