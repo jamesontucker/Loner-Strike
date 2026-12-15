@@ -123,6 +123,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   ack heard median 3,983 ms (p95 6,765; aispeed's order-only run: 1.68 s - here questions run in between and share the live voice
   model). **Questions: heard 8, AI asked 7, replied 7, said out loud 5, typed 1**; talk end -> **answer out loud 1,827 ms** (p95 5,308)
   = aispeed's 1.8 s; reply 232 ms, audio 702 ms. Server 250 fps, CPU 7 %, card 15 % busy (6.4 GB used with the installed app's helpers).
+- **Gates after winfix (70b7ae409):** Playwright fake suites (+ winbench-c13.spec in pw.c13fake), deck, walkthroughs, website: see the
+  rerun line below; editor (tools dev server over hl13): editor-coverage commands+keys **264/264**, rail 2/2, panels **18/18**,
+  editor-insights **4/4** (no-SDHLT app folder), **winbench-c13-editor 4/4** (LS_TEST_GAME = an empty cstrike, S:\ls-agents\integration\nogame).
+  **Specs around winfix's number fields** (editor-facesheet, -shapes, -checks, -compile-101, -inspect-copy, studio-timeline-layout,
+  studio-types, creatures-qa4, community-creature-kind, creature-picker, creature-send, skin-studio-links; large + small): winfix tree
+  53 passed / 23 failed; **the same 23 fail on a pre-winfix baseline** (20fe8d605: tree S:\ls-agents\integration\base13, its own test
+  binary in target-base13, Vite with its own cache): creature-picker/-send/community-creature-kind x18 and studio-types:31 small need the
+  creature fixtures their headers name (my_runner, jo.ghoul, qa_runner in a scratch game), skin-studio-links:30 x2 (Weapon Studio ->
+  Skin Studio, 30 s timeout), editor-facesheet:67 x2 (Alt+right-click: history says "Align texture", test wants "Apply texture and
+  alignment"; not checked against c12). So **no failure from winfix**. A first broad sweep of every Studio/creature spec (06:18-07:23)
+  was stopped: fixture-less specs time out at 90 s each (studio-cap-edit's 400-node test alone 15 min). **base13 has two junctions**
+  (app\ui\node_modules -> the shared folder, app\ui\dist -> F:\ls-dev\wt-120\app\ui\dist): unlink them before removing it; never npm ci there.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
