@@ -48,7 +48,7 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({"map": map_prop(), "hints": {"type": "array", "items": hint_schema(), "maxItems": 2000, "description": "The map's whole list of hints (it replaces the file; [] removes it)"}}), &["map", "hints"]),
             description: "Saves the map's whole list of hints (replaces maps/<map>.lsh; an empty list removes it, and the map plays as it does without). Checked like the page checks them. Asks the person first. Bots use them from the next map start. If the Nav fixer or Map editor has unsaved hint edits for this map, saving there later replaces these: read with hints_read, change the list, save it whole." },
         Spec { name: "hints_import", title: "Map hints: import waypoints", kind: Risky,
-            schema: || obj(json!({"map": map_prop(), "name": {"type": "string", "description": "The waypoint file's name, e.g. de_dust2.pwf (its extension helps tell the format)"}, "data": {"type": "string", "description": "The file's bytes, base64 (up to 16 MB)"}}), &["map", "name", "data"]),
+            schema: || obj(json!({"map": map_prop(), "name": {"type": "string", "description": "The waypoint file's name, e.g. de_dust2.pwf (its extension helps tell the format)"}, "data": {"type": "string", "description": "The file's bytes, base64 (a file of 2 MB at most)"}}), &["map", "name", "data"]),
             description: "Turns a SyPB, YaPB (graph), E-Bot or PODBot waypoint file into hints for the map: the format, how many waypoints, the hints it makes (camp, sniper, jump, duck, button, route...) and counts. Nothing is saved: pass the hints (with any already there from hints_read) to hints_save. Asks the person first." },
     ]
 }
@@ -98,8 +98,8 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             // (R-056: a plain file name, shown in quotes in the question)
             let file = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 128 && !n.contains(['/', '\\']) && !n.chars().any(super::prompt::hidden)).ok_or_else(|| err("name is the waypoint file's name, e.g. de_dust2.pwf."))?;
             let data = s(a, "data").filter(|d| !d.is_empty()).ok_or_else(|| err("data is the file's bytes, base64."))?;
-            if data.len() > 22 << 20 {
-                return Err(err("That file is too big for a waypoint file (16 MB at most)."));
+            if data.len() > crate::tools::hints::MAX_WAYPOINT_FILE / 3 * 4 + 4 {
+                return Err(err("That file is too big for a waypoint file (2 MB at most)."));
             }
             ask(ctx, format!("An AI agent wants to read the waypoint file {} into bot hints for {m}. Nothing is saved yet. Allow it?", super::prompt::quoted(file))).await?;
             post(ctx, &format!("/api/tools/hints/{m}/import"), json!({"name": file, "data": data})).await

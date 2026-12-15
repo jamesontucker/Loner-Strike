@@ -2652,7 +2652,8 @@
       "savedHints_one": "Saved {{count}} hint for {{name}}.",
       "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",
-      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file."
+      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file.",
+      "waypointTooBig": "That file is too big to be a waypoint file (2 MB at most)."
     },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Couldn't make the remix folder ({{reason}}).",

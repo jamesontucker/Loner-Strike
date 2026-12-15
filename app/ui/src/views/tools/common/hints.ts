@@ -71,7 +71,8 @@ export async function saveHints(map: string, hints: Hint[]): Promise<Loaded> {
 }
 
 export async function importWaypoints(map: string, file: File): Promise<Imported> {
-  if (file.size > 16 << 20) throw new Error(tx("fileTooBigWaypoint"));
+  // (as the app reads them: hints.rs MAX_WAYPOINT_FILE; the largest real ones are under 2 MB)
+  if (file.size > 2 << 20) throw new Error(tx("fileTooBigWaypoint"));
   const buf = new Uint8Array(await file.arrayBuffer());
   let bin = "";
   for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
