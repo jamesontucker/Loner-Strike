@@ -1549,6 +1549,46 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** a real Hardcore transfer in the app window (the save dialog opens, cancel keeps the file, "Save the transfer
   file again" on the moved career) and on a phone (download).
 
+- **c13 review fixes: fix6-120** (REVIEW-2.0 Batches 9 + 10, AMXX plugins, fix6 agent, 2026-12-14): **fix6-120 fd3f37cae**, 13 commits
+  on cut12-120 2d769c6f6 (local, never pushed; worktree ~/loner-strike-fix6; PC tree S:\ls-agents\fix6: amxxpc copy, both trees'
+  builds, a throwaway server copy srv and the test helpers t\t_core.sma, t\t_r001.sma - never shipped).
+  **R-001 (high, security; also in 1.1.0):** gm_components sends a class's bot_profile only when it's a known profile (br scav pmc
+  hunter hunted defender guard innocent traitor; [A-Za-z0-9_-], made lowercase), else leaves it out and logs once per class; hint()
+  refuses any ls_mode line with ; " or a control character (n_bots_hint goes through it). **Sweep, same pattern elsewhere:**
+  ls_cmd.inc gets ls_cmd_line_ok / ls_cmd_text_ok / ls_cmd_shown, and ls_brain_now refuses a line with ; or a control character
+  (gm_practice's drill.ini break/door/plan names and gm_components' waves.ini creature types reach it; a brain without ls_cmd runs
+  it through the console queue); gm_botapi lsbot_enemy_class name cleaned like the other tags; gamemodes' friend names (bot_add) and
+  gm_people's persona name lose control characters. Checked and already safe: gm_extras ask/ban/kick, gm_pubserver map names
+  (plain_name), gm_scrim bot names (lsc_cmd_safe), gm_tactics clean(), gm_classes (loader strips ;, names a-z0-9_, sounds checked),
+  gm_customweapons/gm_botchat (fixed words only), engclient_cmd uses (never parsed). Host-owned config text (modes.ini/addons.ini
+  commands, gungame gg_map_setup, the mods' sound names, exec of our own data cfgs) left as is: same trust as the plugin packs.
+  **Fixed:** R-028 (hns: botnav_set_speed 0 before each plan leg, a brain climb, on release and as a seeking life starts),
+  R-029 (bases list item = "<place>,<name>" checked together; installed/Play bases named like an earlier one get " (2)"; a shown
+  base followed by place), R-030 (gm_race RegisterHamPlayer), R-068 (box touch counts only when the box was taken: FL_KILLME),
+  R-069 (TASK_WELCOME/TASK_CLAN_HELLO + userid stamp, removed on disconnect, any_bot(id)), R-070 (file_exists(..., true) x4),
+  R-071 (disconnect: goal_clear for bots sent to that player, unmark its marks), R-072 (Death Race: return when the round ended; set on
+  the last-alive path), R-073 (ls_navspawns: version 1-5, v1/v2 encounter sizes, conns <= 1024, encounters <= 20000, cut short =
+  not used; both copies identical), R-074 (3 to 11 characters), R-076 (save: admin, or host/drill person on a listen server;
+  name cleaned + quoted). **R-075 in part:** base.cfg bot_ls_practice 0. sv_alltalk not touched: ReGameDLL's game.cfg sets
+  sv_alltalk "0" every map load and a mode change always loads the map, so Practice's alltalk already ends (test server: 1 in
+  Practice, 0 in Classic after it, before and after the change); base.cfg would only override a host's own game.cfg value.
+  Optional parts not done: R-069 want() other==id guard (any_bot(id) covers the welcome), R-028 gm_botnav spawn reset.
+  **Gates:** amxxpc (PC, the normal include set) on all 37 plugins + the hns/deathrace/gungame/basebuilder mods: 46 of 49 clean,
+  the same 7 old warnings as cut12 (hidenseek x5, frostnades, gungame), **0 added**, 0 errors. **Hidden test server** (copy of
+  zz-upd, hlds -nomaster +sv_lan 1 +ip 127.0.0.1 port 27061, below normal, killed by PID), cut12 build vs this one:
+  R-001 map fx6 copy of de_dust2 + ls_player_class bot_profile "x;sv_gravity 123;echo R001PWN": cut12 echoed R001PWN on every bot
+  spawn (22x), fixed none, one "left out" log; a "Hunter" class still sends ls_mode profile N hunter; ls_comp_bots_hint and
+  ls_brain_now with ; / line break refused. R-030 T bot hits CT bot, pvp 0: cut12 100->90, fixed 100->100 (pvp 1: 100->90).
+  R-071 bot sent to a kicked bot: cut12 path follows the newcomer in that slot, fixed doesn't. R-072 CTs killed one by one: cut12
+  CTs_Win twice, fixed once. R-073 cut-short nav with a 2^31 count (gm_deathmatch): cut12 froze at map start, fixed logs "broken"
+  and runs. R-075 Classic -> Practice -> Classic: bot_ls_practice 1 after on cut12, 0 fixed. R-076 prac_do save by a bot on a
+  dedicated server: cut12 asked the brain, fixed refused. R-070 a nav only in valve/maps: found only with the search path. R-068:
+  a box is FL_KILLME only when taken (slot full: 0, no gun; slot free: 1, gun). **AMXX runtime errors in fixed runs: 0** (a Base
+  Builder smoke on de_dust2 logs gm_botbuild bb_game into a paused basebuilder.amxx - same on cut12, a BB-on-a-non-BB-map artifact).
+  **Needs a person / bench:** R-028 seeker win rates on hns_floppytown and hns_2k12 (bench sims); R-029 the bases menu with an
+  installed base named like your own (rename/delete hit the right one); R-069 a real player joining into a slot a player just left;
+  R-068 a promised drop walked over vs picked up in Play and a Career night; R-076 /save as host on a listen server still works.
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
