@@ -16,11 +16,17 @@ import { ContentBrowser } from "./ContentBrowser";
 import { BudgetPanel } from "./BudgetPanel";
 import { useEditor } from "./store";
 import { HintsDock } from "./HintsDock";
+import { BotTestPanel } from "./BotTestPanel"; // Try it with bots
+import { TimingsPanel } from "./TimingsPanel"; // Timings
+import { useInsights } from "./insightsApi";
 import { tr } from "../../../i18n";
 
 /** `subtitle`: one line under the panel's tabs and in its tooltips (what it holds). Ids stay as
  *  saved layouts and key settings have them ("library" is the Gameplay panel). */
-export type DockPanel = { id: string; title: string; subtitle?: string; render: () => ReactNode; label?: () => string; bad?: () => boolean; busy?: () => boolean };
+export type DockPanel = { id: string; title: string; subtitle?: string; render: () => ReactNode; label?: () => string; bad?: () => boolean; busy?: () => boolean;
+  /** editor-insights: a long panel: open in the right column, it takes the column's whole height (the other
+   *  half folds to its tabs; a click there gives it back). The saved layout isn't changed. */
+  tall?: boolean };
 
 function Library() {
   const arg = useToolArg();
@@ -48,6 +54,8 @@ export const DOCK_PANELS: DockPanel[] = [
   { id: "project", get title() { return tr("editor:dockPanels.project"); }, render: () => <ProjectPanel /> },
   { id: "history", get title() { return tr("editor:dockPanels.history"); }, render: () => <HistoryPanel /> },
   { id: "hints", get title() { return tr("editor:dockPanels.hints"); }, get subtitle() { return tr("editor:dockPanels.mapHintsForTheBots"); }, render: () => <HintsDock /> },
+  { id: "bots", get title() { return tr("insights:panelBots"); }, get subtitle() { return tr("insights:panelBotsSub"); }, render: () => <BotTestPanel />, tall: true, busy: () => useInsights.getState().bots?.run?.state === "running" },
+  { id: "timings", get title() { return tr("insights:panelTimings"); }, get subtitle() { return tr("insights:panelTimingsSub"); }, render: () => <TimingsPanel />, tall: true },
 ];
 
 export const panelById = (id: string) => DOCK_PANELS.find((p) => p.id === id);

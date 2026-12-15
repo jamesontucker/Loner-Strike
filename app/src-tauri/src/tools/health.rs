@@ -1615,7 +1615,11 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let lan = 0;
         extra.push_str(&format!("sv_lan {lan}\nsv_password \"{pw}\"\n"));
     }
+    if is_quick(&p.id) {
+        extra.push_str(QUICK_CVARS);
+    }
     configure(gdir, &p.asked, &password, &extra)?;
+    quick_saved(gdir, is_quick(&p.id))?;
     // co-op: this run's extra plugins (gm_careerfeel) after the mode's own, when the copy has them
     if let Some(c) = &p.career {
         let plugins = COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()).as_ref().filter(|(id, _, _)| *id == c.match_id).map(|(_, _, pl)| pl.clone()).unwrap_or_default();
@@ -2490,13 +2494,22 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
 }
 
 fn start(st: &Shared, req: StartReq, balance: bool) -> Result<Value, String> {
+    start_with(st, req, balance, None)
+}
+
+/// `quick`: the map editor's Try it with bots (fast rounds, every bot at this skill)
+fn start_with(st: &Shared, req: StartReq, balance: bool, quick: Option<u8>) -> Result<Value, String> {
     let (skills, runs) = (balance::skills_asked(&req.skills), req.runs.unwrap_or(3).clamp(balance::RUNS.0, balance::RUNS.1));
     let mut req = req;
     if balance {
         // (plans are the simulator's to test)
         (req.plan_t, req.plan_ct) = (None, None);
     }
-    let p = plan(st, req)?;
+    let mut p = plan(st, req)?;
+    if let Some(skill) = quick {
+        p.asked.skill = Some(skill.min(3));
+        *QUICK.lock().unwrap_or_else(|e| e.into_inner()) = Some(p.id.clone());
+    }
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
         if cur.as_ref().is_some_and(Run::active) {
@@ -2624,6 +2637,95 @@ fn valid_id(id: &str) -> bool {
     (6..=20).contains(&id.len()) && id.bytes().all(|c| c.is_ascii_digit())
 }
 
+// ---- the map editor's Try it with bots (tools/editor/bottest.rs) ----------------------------
+
+/// The run that plays quick rounds (its id).
+static QUICK: Mutex<Option<String>> = Mutex::new(None);
+/// Quick rounds: no waiting at the start, short rounds and bomb timer, so a few minutes give
+/// several rounds.
+const QUICK_CVARS: &str = "mp_freezetime 1\nmp_roundtime 1.75\nmp_c4timer 25\nmp_buytime 0.25\n";
+
+/// Quick rounds as the copy's saved settings too: the Game Mode Menu puts the mode's own round
+/// time back a second into the map (base.cfg, then the mode's), and its saved settings after it,
+/// so the first round (once bots join) is already a quick one. A later plain run takes them out
+/// again (the copy's file is normally the source server's again by then; this is for a source
+/// without one).
+fn quick_saved(gdir: &Path, quick: bool) -> Result<(), String> {
+    const NOTE: &str = "// Loner-Strike: quick rounds for the map editor's Try it with bots";
+    let f = gdir.join("addons/amxmodx/data/gamemodes/global.cfg");
+    let text = crate::sys::read_latin1(&f).unwrap_or_else(|_| "// Saved by the Game Mode Menu\n".into());
+    let keys: Vec<&str> = QUICK_CVARS.lines().filter_map(|l| l.split_whitespace().next()).collect();
+    if !quick {
+        if !text.lines().any(|l| l.trim() == NOTE) {
+            return Ok(());
+        }
+        let kept: Vec<&str> = text.lines().filter(|l| l.trim() != NOTE && !l.split_whitespace().next().is_some_and(|k| keys.contains(&k))).collect();
+        return write(&f, &(kept.join("\n") + "\n"));
+    }
+    let mut text = text;
+    if !text.lines().any(|l| l.trim() == NOTE) {
+        text = format!("{}\n{NOTE}\n", text.trim_end());
+    }
+    for line in QUICK_CVARS.lines() {
+        if let Some((k, v)) = line.split_once(' ') {
+            text = set_cvar(&text, k, v);
+        }
+    }
+    write(&f, &text)
+}
+
+fn is_quick(id: &str) -> bool {
+    QUICK.lock().unwrap_or_else(|e| e.into_inner()).as_deref() == Some(id)
+}
+
+/// A simulation of quick rounds on a map in the game (the editor compiled it there): its {ok, id}.
+pub(crate) fn start_quick(st: &Shared, map: &str, mode: &str, bots: u32, minutes: u32, skill: u8) -> Result<Value, String> {
+    let req = StartReq { map: map.into(), mode: mode.into(), minutes: Some(minutes), bots: Some(bots), server: None, runs: None, skills: vec![], weapon: None, against: vec![], plan_t: None, plan_ct: None, rounds: None };
+    start_with(st, req, false, Some(skill))
+}
+
+/// The simulation now ({run, active, elapsed, left, fraction}, as the progress route).
+pub(crate) fn run_now() -> Value {
+    progress()
+}
+
+/// Stops the running simulation (as its Stop button does).
+pub(crate) fn stop_run() {
+    if running_now() {
+        STOP.store(true, Ordering::SeqCst);
+        update(|r| r.detail = "Stopping".into());
+    }
+}
+
+/// Why a simulation can't start now (the game or a server running, setup busy, one running).
+pub(crate) fn busy_now() -> Option<String> {
+    if running_now() {
+        return Some(crate::i18n::Msg::new("tools.health.aSimulationIsAlreadyRunning", "A simulation is already running. Wait for it, or stop it first.").en());
+    }
+    setup_busy().or_else(user_busy)
+}
+
+/// The simulator's options for a map in the game (its modes and preset mode).
+pub(crate) fn options_for(st: &Shared, map: &str) -> Result<Value, String> {
+    options(st, map)
+}
+
+/// A saved report.
+pub(crate) fn report_by_id(id: &str) -> Option<Report> {
+    if !valid_id(id) {
+        return None;
+    }
+    serde_json::from_slice(&std::fs::read(reports_dir().join(format!("{id}.json"))).ok()?).ok()
+}
+
+/// A recording the simulator kept for Replay, read.
+pub(crate) fn kept_recording(name: &str) -> Option<Recording> {
+    if name.contains(['/', '\\']) || name.contains("..") {
+        return None;
+    }
+    read_recording(&recordings_dir().join(name))
+}
+
 // ---- routes ---------------------------------------------------------------------------------
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
@@ -2717,6 +2819,24 @@ mod tests {
 
     // the user's Windows test: the firewall blocked the first start, the retry worked; the report
     // must not call the first attempt a crash (only what came after the restart is read)
+    #[test]
+    fn quick_rounds_go_into_the_copys_saved_settings_and_out_again() {
+        let d = std::env::temp_dir().join(format!("ls-quick-{}", now_ms()));
+        let g = d.join("cstrike");
+        let f = g.join("addons/amxmodx/data/gamemodes/global.cfg");
+        std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+        std::fs::write(&f, "// Saved by the Game Mode Menu\nbot_quota \"12\"\nmp_roundtime \"5\"\n").unwrap();
+        quick_saved(&g, true).unwrap();
+        let t = std::fs::read_to_string(&f).unwrap();
+        assert!(t.contains("mp_roundtime \"1.75\"") && t.contains("mp_freezetime \"1\"") && t.contains("bot_quota \"12\"") && !t.contains("\"5\""), "{t}");
+        quick_saved(&g, true).unwrap();
+        assert_eq!(std::fs::read_to_string(&f).unwrap().matches("quick rounds").count(), 1);
+        quick_saved(&g, false).unwrap();
+        let t = std::fs::read_to_string(&f).unwrap();
+        assert!(!t.contains("mp_roundtime") && !t.contains("quick rounds") && t.contains("bot_quota \"12\""), "{t}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn a_start_retried_isnt_a_crash() {
         let log = format!("FATAL ERROR (shutting down): Unable to initialize Steam\n{RESTART_MARK}\nL 11/16/2026 - 10:00:00: Started map \"de_dust2\"\n");

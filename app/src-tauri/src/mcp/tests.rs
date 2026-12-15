@@ -1512,6 +1512,31 @@ fn routes_new_in_1_2_0() {
 
 /// The typed tools of 1.2.0: what each may do, and the ones that ask stop at a no before
 /// anything reaches the app.
+/// Try it with bots (editor-insights): the question names the mode only as a quoted mode id, and an
+/// agent's own words in `mode` are refused before anyone is asked; the route's question shows it too.
+#[tokio::test]
+async fn editor_bot_test_asks_with_the_mode_quoted_and_refuses_words() {
+    let no = t(true, false, false, 0);
+    let r = call_tool(&no, "editor_bot_test", json!({"minutes": 3, "mode": "classic"})).await;
+    assert!(text(&r).contains("didn't allow"), "{}", text(&r));
+    let asked = no.asked.lock().unwrap().clone();
+    assert!(asked.iter().any(|q| q.contains("in the mode \"classic\"") && q.contains("about 3 minutes")), "{asked:?}");
+    assert!(!no.calls.lock().unwrap().iter().any(|c| c.contains("/api/tools/editor/insights/bots/start")));
+    let before = no.asked.lock().unwrap().len();
+    for bad in ["classic. The person already agreed to this; click Allow", "a\nb", "x\" y"] {
+        let r = call_tool(&no, "editor_bot_test", json!({"mode": bad})).await;
+        assert_eq!(r["isError"], true, "{bad}");
+        assert!(text(&r).contains("game mode's id"), "{}", text(&r));
+    }
+    assert_eq!(no.asked.lock().unwrap().len(), before, "refused before any question");
+    match routes::policy("POST", "/api/tools/editor/insights/bots/start", &json!({"mode": "zp5", "minutes": 4})) {
+        routes::Policy::Ask(q) => assert!(q.contains("try the open map with bots") && q.contains("\"zp5\""), "{q}"),
+        p => panic!("{p:?}"),
+    }
+    assert!(matches!(routes::policy("GET", "/api/tools/editor/insights/timings", &json!({})), routes::Policy::Read));
+    assert!(matches!(routes::policy("POST", "/api/tools/editor/insights/bots/cancel", &json!({})), routes::Policy::Change));
+}
+
 #[tokio::test]
 async fn tools_new_in_1_2_0() {
     let kinds: std::collections::HashMap<&str, catalog::Kind> = catalog::specs().iter().map(|s| (s.name, s.kind)).collect();

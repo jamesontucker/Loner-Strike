@@ -55,7 +55,11 @@ export const DOCK_PRESETS: Record<DockPresetId, { label: string; tip: string; la
 type DockState = DockLayout & {
   /** a tab is being dragged (the drop zones show) */
   dragging: string | null;
+  /** editor-insights: the area last opened or clicked in (a tall panel there takes the right column; not saved) */
+  lastArea: AreaId | null;
   set: (p: Partial<DockLayout & { dragging: string | null }>) => void;
+  /** the person clicked in an area */
+  touch: (a: AreaId) => void;
 };
 
 const KEY = "ls.editor.dock2"; // (v2: the Unreal-like default; the old key is left alone)
@@ -117,8 +121,15 @@ function fresh(): DockLayout {
 export const useDock = create<DockState>((set, get) => ({
   ...load(),
   dragging: null,
+  lastArea: null,
+  touch: (a) => {
+    if (get().lastArea !== a) set({ lastArea: a });
+  },
   set: (p) => {
-    set(p);
+    // (the area whose open panel changed is the one last opened)
+    const was = get().areas;
+    const opened = p.areas ? AREAS.find((a) => p.areas![a.id]?.active !== was[a.id]?.active)?.id : undefined;
+    set(opened ? { ...p, lastArea: opened } : p);
     if (Object.keys(p).some((k) => k !== "dragging")) {
       const s = get();
       try {

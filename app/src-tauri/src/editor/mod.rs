@@ -22,3 +22,4 @@ pub mod shear; // Parity A: skew the selection
 pub mod terrain; // the terrain tool: heightfield ground from brushes
 pub mod texture;
 pub mod vertex;
+pub mod walk; // Timings: where players can walk, and how long it takes

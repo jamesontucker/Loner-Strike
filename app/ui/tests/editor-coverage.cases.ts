@@ -494,6 +494,12 @@ export const CASES: Case[] = [
     await expect(p.getByRole("heading", { name: "light", exact: true })).toBeVisible();
   } },
 
+  // Try it with bots and Timings (editor-insights-120; the panels' own checks: editor-insights.spec.ts)
+  { id: "map.tryWithBots", menu: "Map", label: "Try it with bots…", check: async (p) => tabShown(p, "Try with bots") },
+  { id: "map.timings", menu: "Map", label: "Timings", check: async (p) => tabShown(p, "Timings") },
+  { id: "panel.bots", menu: "View", label: "Panel: Try with bots", check: async (p) => tabShown(p, "Try with bots") },
+  { id: "panel.timings", menu: "View", label: "Panel: Timings", check: async (p) => tabShown(p, "Timings") },
+
   // ---- Help ------------------------------------------------------------------------------
   { id: "help.palette", menu: "Help", label: "Find a command…", check: async (p) => {
     const d = dialog(p, "Find a command");

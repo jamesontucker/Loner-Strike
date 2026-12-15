@@ -574,6 +574,18 @@ pub fn start_learning(client: Install, maps: Vec<String>, relearn: bool) -> Resu
     })
 }
 
+/// Stops teaching bots (the map editor's Try it with bots, as the Stop button does).
+pub fn stop_learning() {
+    if setup::current().kind == JOB_KIND {
+        STOP.store(true, Ordering::SeqCst);
+    }
+}
+
+/// How the last teaching went ({learned, failed, stopped, message}), once it's over.
+pub fn learn_result() -> Option<Value> {
+    RESULT.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
 /// The learned nav into this computer's game: next to the map's .bsp, and over the one in
 /// the other game folder too when that one is being learned again (the game would find
 /// that one first otherwise). Nothing is deleted.
