@@ -180,6 +180,7 @@ function cloneGame() {
 }
 /** What some specs expect of their game, written into the clone (never the real game):
  *  creature-picker.spec.ts wants your own type my_runner (creature-send.spec.ts qa_crawler), jo.ghoul installed by a package
+ *  (skin-studio-links.spec.ts a custom weapon, [pink_rifle])
  *  (mode-77) and Last Stand's waves using my_runner. */
 function specFixtures() {
   if (DRY) return;
@@ -196,6 +197,10 @@ function specFixtures() {
     const text = at < 0 ? `${had.trimEnd()}\n${mine}${block}` : `${had.slice(0, at)}${mine}${had.slice(at)}${block}`;
     writeFileSync(ini, text, "latin1");
   }
+  // (skin-studio-links.spec.ts: a custom weapon in the game's weapons.ini, [pink_rifle] on the AK-47)
+  const weapons = join(gm, "weapons.ini");
+  const wi = existsSync(weapons) ? readFileSync(weapons, "latin1") : "";
+  if (!/^\[pink_rifle\]/m.test(wi)) writeFileSync(weapons, `${wi.trimEnd()}\n[pink_rifle]\nname = Pink Rifle\nbase = ak47\nclass = rifle\n`.trimStart(), "latin1");
   const waves = join(gm, "waves.ini");
   const w = existsSync(waves) ? readFileSync(waves, "latin1") : "; waves.ini\n";
   if (!/my_runner/.test(w)) {
@@ -205,7 +210,7 @@ function specFixtures() {
 }
 // Specs that need their own game state, run after the rest with it written into the clone (it
 // would change what other specs see: creatures-qa4 wants Last Stand's own lineup, no waves.ini)
-const FIXTURE_SPECS = ["creature-picker.spec.ts", "creature-send.spec.ts"];
+const FIXTURE_SPECS = ["creature-picker.spec.ts", "creature-send.spec.ts", "skin-studio-links.spec.ts"];
 function ui() {
   cloneGame();
   rmSync(APP_DIR, { recursive: true, force: true });
