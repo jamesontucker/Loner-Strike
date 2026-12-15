@@ -890,8 +890,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     played, delthrow leaves the header. R-080 custom pistol each round: offered custom rifle, base 0 lsw_botbuy / random stock guns,
     fix 6/6 bots every round; not offered, base random each round, fix the same favorite every round. R-077: first build unchanged
     on brio (5 strafe links, same LONG links); only jailbreak_b1/b2 of the 13 Death Race maps rebuild on the same nav, and they have
-    0 strafe links, so the dropped-link case isn't reachable on shipped maps (rebuild ran clean both brains). R-078/R-079 by code
-    and compile only (no deterministic repro).
+    0 strafe links, so the dropped-link case isn't reachable on shipped maps (rebuild ran clean both brains).
+    **Follow-up on the bench (2026-12-15, Linux base 52bb7674 vs fix):** R-078 proven - deathrun_crash_egypt + 36 test-only
+    func_door boxes (86 door links, `ls_dr doors`): base gave links 64-67 link 0-3's answer (gap 0, really open) and dropped
+    "ducked" on links 78-83; fix right on every link. R-079: a diagnostic base build shows the no-way entry left dangling after a
+    same-map changelevel and after `bot_nav_load` (no area of the new nav); in 3 runs it never aliased a live area, so no valid stop
+    was skipped - base and fix play the same (ban, skip, re-found after the reload). R-077: no shipped map has both a same-nav
+    rebuild and strafe links; a ZE-then-Death-Race switch on brio didn't run ZE's repair without its plugins - not reproduced.
+    No fix wrong; ls-120fix13 unchanged. Linux .so kept at S:\ls-agents\fix13\cs-fix13.so (bench ~/fix13 removed).
   - **Regression:** classic de_dust2, full plugin set, 10 bots 5 min: 23 kills, 6 rounds; Last Stand ls_outpost 8 bots 10 min:
     wave 7, 234 creature kills, 0 stuck removals. **0 crashes, 0 AMXX errors** in every run (traumbox_extrem/underground didn't load
     in my copy - missing map resources, same on base).
