@@ -182,6 +182,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **Package rebuilt** from **e4979c40a** (inst13.cmd now copies ls-tts/ls-tts-vk from F:\ls-dev\c13\va too): **exe 8232D1AB9840**;
   install-c13.ps1 -Check "ready: tester running=True outdated=[]" (headers updated). Earlier packages this cut: F1F725689A34 (20fe8d605),
   280BF7E51E69 (05a48848e). NOT installed.
+- **NSIS bundle rebuilt** from **e4979c40a** (rel13.ps1 now takes ls-tts/ls-tts-vk from this cut's builds): **Loner-Strike_1.1.0_x64-setup.exe
+  110,180,924 B, sha256 C5727FE334E6962CED9F5CF59DF7E9F493ED37B4B78C9A1803BEDF16C39F8B5E** (the 70b7ae409 one, AD3A887E76C2, is superseded);
+  the six sidecars dumpbin-clean. Install test on testbench_windows: waits for the VM switch.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
