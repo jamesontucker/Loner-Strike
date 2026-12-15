@@ -71,3 +71,16 @@ and sky; every slope made walkable. 2,060 brushes (2,048 pieces + floor + 11), g
 - planes 5,433/32,768 (16.6 %), clipnodes 6,740/32,767 (20.6 %), faces 2,467/65,535 (3.8 %), worldleaves
   1,097/8,192 (13.4 %), marksurfaces 3,396/65,535 (5.2 %), nodes 2,230, AllocBlock 6/64, models 4/512.
 - The same map with the terrain as world brushes (`terrain_detail_or_world`): the same limits within 2 %, VIS 167.5 s.
+
+### Bots on de_ls_hills (2026-12-14, PC, native Windows hlds, -nomaster +sv_lan 1 on 127.0.0.1, hidden, below normal)
+- Nav: the app's own learner (`navs.rs learns_a_terrain_map`: `start_learning` with LS_SERVERS_DIR, the game's brain
+  mp.dll) learned the map in 15 s: 1,219 areas, analyzed, saved. (The test server's liblist had to name dlls\mp.dll: the
+  Steam copy points at metamod, which the test server doesn't have.)
+- Round r1 (10 bots, 8 min): 5 of 10 bots never left their spawns (`ls_stuck_still` every 10 s). Cause: the test map's
+  spawns were set 37 over the ground under their middle, but the pads' edges sloped, so the player box started in the
+  ground. Fixed in the generator (spawns over the highest ground under the 32 x 32 box, hard-cored flat pads; the
+  editor's Checks asserted clean).
+- Round r2 (10 bots, 8 min, brain trace + `bot_ls_stuck_log 3`): every bot moved (25,000 to 49,000 units each), feet
+  from -32 to 307 (every hill climbed), 19 rounds, 108 kills, no `ls_stuck_still` (30 s+ still), one `ls_stuck_cut`
+  (the brain cut one link it got stuck at once), six 5 s pauses while moving (aiming/turning). Logs on the PC:
+  S:\ls-agents\terrain\res\r2-*.
