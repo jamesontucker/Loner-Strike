@@ -1783,6 +1783,8 @@
       "texts": {
         "badLang": "{{code}} isn't a language the game can show.",
         "tooLong": "A translation is over {{max}} characters.",
+        "tooManyBytes_one": "The {{lang}} text for \"{{text}}\" is too long for the game to show: {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten it.",
+        "tooManyBytes_other": "{{count}} {{lang}} texts are too long for the game to show, the first for \"{{text}}\": {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten them.",
         "tooManyLangs": "At most {{max}} languages.",
         "tooManyTexts": "At most {{max}} texts per language."
       },

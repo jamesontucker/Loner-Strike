@@ -1528,6 +1528,7 @@
     "unused_one": "{{count}} translation is for text the mode doesn't have any more.",
     "unused_other": "{{count}} translations are for text the mode doesn't have any more.",
     "dropUnused": "Remove them",
+    "tooLong": "Too long for the game to show: {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten it.",
     "note": "Installing the mode writes these into its in-game dictionary. Export for any server takes it along.",
     "done": "Done",
     "exportSaveFirst": "Save the mode first.",

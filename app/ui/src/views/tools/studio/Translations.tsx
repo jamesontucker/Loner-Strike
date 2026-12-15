@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Sheet } from "../../../ui";
 import { tr, type Vars } from "../../../i18n";
 import { useStudio } from "./store";
-import { GAME_LANGS, cleanTranslation, langName, textsIn, type Translations } from "./translatable";
+import { GAME_LANGS, cleanTranslation, langName, textsIn, utf8Bytes, type Translations } from "./translatable";
 import { nodeTitle } from "./pins";
 import { ExportSheet } from "../common/ExportSheet";
 const tx = (k: string, v?: Vars) => tr(`studio:translations.${k}`, v);
@@ -65,13 +65,15 @@ export function TranslationsSheet({ onClose }: { onClose: () => void }) {
     put(next);
     setLang(Object.keys(next)[0] ?? "");
   };
-  const setText = (english: string, value: string, max: number) => {
+  const setText = (english: string, value: string, max: number, bytes: number) => {
     const mine = { ...(tl[lang] ?? {}) };
-    const v = cleanTranslation(value, max);
+    const v = cleanTranslation(value, max, bytes);
     if (v) mine[english] = v;
     else delete mine[english];
     put({ ...tl, [lang]: mine });
   };
+  // (R-062: one kept from before, or by an agent, that the game would cut: typing can't make one)
+  const over = (t: (typeof texts)[number]) => utf8Bytes(tl[lang]?.[t.text] ?? "") > t.bytes;
   // translations of texts the graph doesn't have any more
   const unused = lang ? Object.keys(tl[lang] ?? {}).filter((e) => !texts.some((t) => t.text === e)) : [];
   const dropUnused = () => {
@@ -140,10 +142,11 @@ export function TranslationsSheet({ onClose }: { onClose: () => void }) {
                   </td>
                   <td>
                     {t.max > 120 ? (
-                      <textarea className="st-field" rows={3} maxLength={t.max} value={tl[lang]?.[t.text] ?? ""} placeholder={t.text} aria-label={tx("in", { lang: langName(lang), text: t.text })} onChange={(e) => setText(t.text, e.target.value, t.max)} />
+                      <textarea className="st-field" rows={3} maxLength={t.max} value={tl[lang]?.[t.text] ?? ""} placeholder={t.text} aria-label={tx("in", { lang: langName(lang), text: t.text })} aria-invalid={over(t) || undefined} onChange={(e) => setText(t.text, e.target.value, t.max, t.bytes)} />
                     ) : (
-                      <input className="st-field" maxLength={t.max} value={tl[lang]?.[t.text] ?? ""} placeholder={t.text} aria-label={tx("in", { lang: langName(lang), text: t.text })} onChange={(e) => setText(t.text, e.target.value, t.max)} />
+                      <input className="st-field" maxLength={t.max} value={tl[lang]?.[t.text] ?? ""} placeholder={t.text} aria-label={tx("in", { lang: langName(lang), text: t.text })} aria-invalid={over(t) || undefined} onChange={(e) => setText(t.text, e.target.value, t.max, t.bytes)} />
                     )}
+                    {over(t) && <div className="st-muted small err-text">{tx("tooLong", { bytes: utf8Bytes(tl[lang]?.[t.text] ?? ""), max: t.bytes })}</div>}
                   </td>
                 </tr>
               ))}
