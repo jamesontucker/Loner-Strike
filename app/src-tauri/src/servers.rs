@@ -595,7 +595,9 @@ pub(crate) fn migrate_remote_secrets(r: &crate::remote::RemoteInfo, id: &str, ga
         crate::voice::unit(id)
     );
     let _ = crate::remote::exec_quick(r, &voice);
-    match crate::remote::exec_quick_in(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(&crate::remote::unit(id))), 15) {
+    // (whom its service runs as: asked outside the sandbox the rest runs in, 2.0 review R-046)
+    let owned = crate::remote::runs_as_signed_in(r, id);
+    match crate::remote::exec_quick_in(r, &(crate::gamesecrets::migrate_sh(&data) + "; " + &crate::gamesecrets::tighten_sh(owned)), 15) {
         Ok((0, out)) if !out.contains(crate::gamesecrets::NOT_MOVED) => {
             DONE.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(id.to_string());
         }

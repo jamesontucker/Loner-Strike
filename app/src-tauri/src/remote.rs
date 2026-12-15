@@ -897,7 +897,7 @@ fn upload_piece(r: &RemoteInfo, from: &Path, to: &str, files: &[PathBuf], sent: 
     // password) readable by this user only
     let code = exec_feed(
         r,
-        &crate::gamelimits::filter_fenced(l.as_ref(), &fence_of(to), &unpack_sh(to)),
+        &crate::gamelimits::filter_fenced(l.as_ref(), &fence_of(to), &unpack_sh(to, servers_folder(to).and_then(|f| f.rsplit('/').next().map(String::from)).is_some_and(|id| runs_as_signed_in(r, &id)))),
         |w| {
             let gz = flate2::write::GzEncoder::new(w, flate2::Compression::fast());
             let mut tar = tar::Builder::new(gz);
@@ -1019,8 +1019,11 @@ const INTO_SH: &str = r#"ls_into() {
 /// fill it, leave tar waiting to print and the upload waiting on tar for good. (sh, not bash: the
 /// login shell runs it on a machine without the limits, where the " 2>&1" after it reaches only its
 /// last line: its first line folds in the rest's.)
-fn unpack_sh(to: &str) -> String {
+/// `owned`: the server's service runs as the signed-in user (runs_as_signed_in): its admins' file
+/// (users.ini, which can hold their passwords) is kept to that user too (2.0 review R-046).
+fn unpack_sh(to: &str, owned: bool) -> String {
     let within = servers_folder(to).unwrap_or_else(|| to.to_string());
+    let admins = if owned { "f=\"$R/addons/amxmodx/configs/users.ini\"; if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi\n" } else { "" };
     format!(
         "exec 2>&1
 mkdir -p -- {w} && W=$(realpath -e -- {w}) || exit 1
@@ -1039,7 +1042,7 @@ find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_int
 find . ! -type d -exec sh -c 'eval \"$1\"; W=$2; R=$3; shift 3; for f; do ls_into \"$W\" \"$R\" \"${{f%/*}}\" && mv -fT -- \"$f\" \"$ls_dir/${{f##*/}}\" || exit 1; done' sh \"$F\" \"$W\" \"$R\" {{}} + || exit 1
 cd /
 chmod -R go-rwx \"$R/addons/amxmodx/data\" 2>/dev/null
-exit 0",
+{admins}exit 0",
         w = shell_quote(&within),
         rel = shell_quote(&below(&within, to)),
         into = shell_quote(INTO_SH),
@@ -2465,6 +2468,24 @@ pub fn hltv_current(r: &RemoteInfo, id: &str) -> Result<bool, String> {
     Ok(code == 0)
 }
 
+/// Whether a server's service runs as the account the app signs in as (as the app writes it), asked
+/// outside the sandbox (systemd can't be asked from inside it: 2.0 review R-046). Not one changed by
+/// hand to run as another user, nor one not written yet, nor a machine that couldn't be asked. A yes
+/// is kept for the run.
+pub fn runs_as_signed_in(r: &RemoteInfo, id: &str) -> bool {
+    use std::collections::HashSet;
+    static YES: Mutex<Option<HashSet<String>>> = Mutex::new(None);
+    let key = format!("{}@{}:{}/{id}", r.user, r.host, r.ssh_port);
+    if YES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).contains(&key) {
+        return true;
+    }
+    let yes = exec_quick(r, &format!("[ \"$(systemctl show -p User --value {} 2>/dev/null)\" = \"$(id -un)\" ]", unit(id))).is_ok_and(|(c, _)| c == 0);
+    if yes {
+        YES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(Default::default).insert(key);
+    }
+    yes
+}
+
 /// Whether the server's unit on the machine is the one this version writes. (Not reachable,
 /// or no unit: says so, and the start that asked finds out the rest.)
 pub fn service_current(r: &RemoteInfo, id: &str) -> Result<bool, String> {
@@ -3554,6 +3575,16 @@ print("ok")
         assert!(service_sh("x", "cstrike", &[], "").contains(lsrcon_sh!()));
     }
 
+    /// (2.0 review R-046) An upload keeps the admins' file (users.ini, their passwords) to the user its
+    /// server runs as, as the app sets it up; one changed by hand to run as another user keeps it
+    /// readable to that user
+    #[test]
+    fn an_upload_keeps_the_admins_file_to_the_servers_user() {
+        let (mine, theirs) = (unpack_sh("loner-strike/servers/t/cstrike", true), unpack_sh("loner-strike/servers/t/cstrike", false));
+        assert!(mine.contains("f=\"$R/addons/amxmodx/configs/users.ini\"; if [ -f \"$f\" ] && [ ! -L \"$f\" ] && [ -O \"$f\" ]; then chmod go-rwx \"$f\"; fi\nexit 0"), "{mine}");
+        assert!(!theirs.contains("users.ini") && theirs.ends_with("2>/dev/null\nexit 0"));
+    }
+
     /// (2.0 review R-014, R-015) The owner's moved folders: ~/loner-strike, its servers folder or a
     /// server's own folder as a link the fence follows to a folder of the account's own elsewhere, and
     /// lsrcon finds the password file there; never into the home folder, a system folder, another
@@ -3824,7 +3855,7 @@ print("ok")
         let _ = std::fs::remove_dir_all(&root);
         let server = root.join("loner-strike/servers/t");
         let to = server.join("cstrike");
-        let up = unpack_sh("loner-strike/servers/t/cstrike");
+        let up = unpack_sh("loner-strike/servers/t/cstrike", true);
         std::fs::create_dir_all(to.join("maps")).unwrap();
         std::fs::create_dir_all(server.join("shared")).unwrap();
         std::fs::create_dir_all(root.join("outside")).unwrap();
@@ -3871,7 +3902,7 @@ print("ok")
         let (code, out) = run_here(&root, &up, &tgz(&[("sound/out/x.cfg", b"x")]));
         assert!(code != 0 && out.contains("Not written") && !root.join("outside/x.cfg").exists(), "{out}");
         // the server's folder itself: a destination going up and out of it is refused
-        let (code, out) = run_here(&root, &unpack_sh("loner-strike/servers/t/cstrike/../../../outside"), &tgz(&[("x.cfg", b"x")]));
+        let (code, out) = run_here(&root, &unpack_sh("loner-strike/servers/t/cstrike/../../../outside", true), &tgz(&[("x.cfg", b"x")]));
         assert!(code != 0 && !root.join("outside/x.cfg").exists(), "{out}");
         // a file that can't go in place: the reason, not tar's last word, and what was there stays
         std::fs::write(to.join("maps/de_x.bsp"), b"old map").unwrap();
@@ -4027,8 +4058,8 @@ print("ok")
     #[ignore]
     fn print_machine_scripts() {
         let t = "loner-strike/servers/t";
-        println!("@@unpack\n{}", unpack_sh(&format!("{t}/cstrike")));
-        println!("@@unpack-up\n{}", unpack_sh(&format!("{t}/cstrike/../../../outside")));
+        println!("@@unpack\n{}", unpack_sh(&format!("{t}/cstrike"), true));
+        println!("@@unpack-up\n{}", unpack_sh(&format!("{t}/cstrike/../../../outside"), true));
         for (name, rel, size) in [("server10", "server.cfg", 10), ("newdir", "new dir/é.cfg", 1), ("in", "in.cfg", 2), ("out_x", "out/x.cfg", 1), ("out_new", "out/new/x.cfg", 1), ("f", "f.cfg", 1), ("up", "../../../../outside/y.cfg", 1)] {
             let path = format!("{t}/cstrike/{rel}");
             println!("@@w-{name}-none\n{}", write_in_sh(&path, size, None));
