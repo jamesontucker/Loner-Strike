@@ -17,6 +17,8 @@ async function shot(page: Page, name: string) {
 }
 
 test("a Linux server from 1.1: why its service wasn't written, and the links its game can't follow any more", async ({ page }) => {
+  // (two full-page pictures on the small screen take a while)
+  test.setTimeout(45_000);
   resetFake();
   const errors: string[] = [];
   const posts: [string, unknown][] = [];

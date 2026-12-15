@@ -1285,17 +1285,21 @@ function ServerDetails({ server, maps, onChanged }: { server: ServerInfo; maps: 
             )}
             {server.host && !ro && ON_THIS_COMPUTER && !!server.suggested_folders?.length && (
               <div className="banner" role="status">
-                <p>{tr("servers:serverDetails.foundLinked")}</p>
-                <ul>{server.suggested_folders.map((f) => <li key={f}><code>{f}</code> <button className="btn small" onClick={() => setFolders((t) => (t.split("\n").map((x) => x.trim()).includes(f) ? t : (t.trim() ? `${t.trim()}\n${f}` : f)))}>{tr("servers:serverDetails.allowFolder")}</button></li>)}</ul>
-                <p className="muted small-note">{tr("servers:serverDetails.foundLinkedHow")}</p>
+                <div>
+                  <p>{tr("servers:serverDetails.foundLinked")}</p>
+                  <ul>{server.suggested_folders.map((f) => <li key={f}><code>{f}</code> <button className="btn small" onClick={() => setFolders((t) => (t.split("\n").map((x) => x.trim()).includes(f) ? t : (t.trim() ? `${t.trim()}\n${f}` : f)))}>{tr("servers:serverDetails.allowFolder")}</button></li>)}</ul>
+                  <p className="muted small-note">{tr("servers:serverDetails.foundLinkedHow")}</p>
+                </div>
                 <button className="btn small" onClick={() => void post(`/api/servers/${server.id}`, { dismiss_suggested: true }).then(() => onChanged())}>{tr("servers:serverDetails.notThese")}</button>
               </div>
             )}
             {server.host && !ro && ON_THIS_COMPUTER && !!server.blocked_links?.length && (
               <div className="banner" role="status">
-                <p>{tr("servers:serverDetails.blockedLinks")}</p>
-                <ul>{server.blocked_links.map((l) => <li key={l}><code>{l}</code></li>)}</ul>
-                <p className="muted small-note">{tr("servers:serverDetails.blockedLinksHow")}</p>
+                <div>
+                  <p>{tr("servers:serverDetails.blockedLinks")}</p>
+                  <ul>{server.blocked_links.map((l) => <li key={l}><code>{l}</code></li>)}</ul>
+                  <p className="muted small-note">{tr("servers:serverDetails.blockedLinksHow")}</p>
+                </div>
                 <button className="btn small" onClick={() => void post(`/api/servers/${server.id}`, { dismiss_blocked: true }).then(() => onChanged())}>{tr("servers:serverDetails.gotIt")}</button>
               </div>
             )}
