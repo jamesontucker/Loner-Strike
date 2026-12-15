@@ -41,10 +41,10 @@ pub fn has_custom(names: &[String]) -> bool {
     names.iter().any(|n| !not_a_type(n) && !is_builtin(n))
 }
 
-/// Names a mode or map may use that aren't types to pack: the wave spawner's "all", and Last
-/// Stand's round-table names a stand-in plays until the game has them.
+/// Names a mode or map may use that aren't types to pack: the wave spawner's "all". (Last
+/// Stand's fliers, controller and stukabat, are built-in types now: is_builtin.)
 fn not_a_type(name: &str) -> bool {
-    name.is_empty() || name == "all" || ["controller", "stukabat"].contains(&name)
+    name.is_empty() || name == "all"
 }
 
 /// The type part: small letters, digits and _ (1-29).
@@ -589,6 +589,10 @@ fn custom_files(hl: &Path, game: &str, t: &creatures::Creature) -> Vec<(String, 
             rels.push(format!("sound/{}", w.replace('\\', "/")));
         }
     }
+    // (a projectile's own sprite)
+    if !t.projectile_sprite.is_empty() {
+        rels.push(t.projectile_sprite.replace('\\', "/"));
+    }
     let mut out: Vec<(String, PathBuf)> = Vec::new();
     for r in rels {
         if super::doctor::is_stock(&r, game) || out.iter().any(|(x, _)| x.eq_ignore_ascii_case(&r)) {
@@ -621,7 +625,8 @@ fn find_custom(hl: &Path, game: &str, rel: &str) -> bool {
     !super::doctor::is_stock(rel, game) && find_file(hl, game, rel).is_some()
 }
 
-/// A model or snd_ value with its custom files' paths moved under the namespace.
+/// A model, projectile_sprite (`model`: whole game paths) or snd_ value with its custom files'
+/// paths moved under the namespace.
 fn relocate_value(v: &str, model: bool, ns: &str, custom: &dyn Fn(&str) -> bool) -> String {
     let mut out = String::new();
     let mut word = String::new();
@@ -760,7 +765,8 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
             }
             // (file names in lower case: the community list and Linux servers match them so; a
             // custom file goes under the namespace's own folder, models/<ns>/ and sound/<ns>/)
-            let v = if *k == "model" || k.starts_with("snd_") { relocate_value(&v.replace('\\', "/").to_ascii_lowercase(), *k == "model", &slug, &|r| find_custom(hl, game, r)) } else { v };
+            let path_like = *k == "model" || *k == "projectile_sprite";
+            let v = if path_like || k.starts_with("snd_") { relocate_value(&v.replace('\\', "/").to_ascii_lowercase(), path_like, &slug, &|r| find_custom(hl, game, r)) } else { v };
             body.push_str(&format!("{k} = {v}\n"));
         }
         let t = t.settled();
@@ -925,7 +931,7 @@ fn parse_pack_with(text: &str, known: &[String]) -> Result<Parsed, String> {
                 }
                 // no value may hold .. \\ or : (whatever the key); file values are models/....mdl
                 // and sounds under sound/
-                let file_key = low == "model" || low.starts_with("snd_");
+                let file_key = low == "model" || low == "projectile_sprite" || low.starts_with("snd_");
                 // (drops name custom weapons as lsw:<name>: the only ':' a value may hold, and only
                 // when the whole value is what the Studio writes)
                 let drops_ok = low == "drops" && creatures::clean_drops(&v) == v.to_ascii_lowercase();
@@ -936,8 +942,9 @@ fn parse_pack_with(text: &str, known: &[String]) -> Result<Parsed, String> {
                     return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsCreatureListValueGame", "The download's creature list has a value the game can't read ({{setting}}).").arg("setting", &k).en());
                 }
                 if file_key {
-                    let model = low == "model";
-                    let ok = v.split([' ', '|']).filter(|w| !w.is_empty()).all(|w| file_token(&w.to_ascii_lowercase(), model));
+                    // (a sprite: one whole game path, like a model)
+                    let model = low == "model" || low == "projectile_sprite";
+                    let ok = if low == "projectile_sprite" { sprite_token(&v.to_ascii_lowercase()) } else { v.split([' ', '|']).filter(|w| !w.is_empty()).all(|w| file_token(&w.to_ascii_lowercase(), model)) };
                     if !ok {
                         return Err(crate::i18n::Msg::new("tools.creaturepack.aCreatureInTheDownload", "A creature in the download names a file it can't use ({{file}}).").arg("file", &v).en());
                     }
@@ -966,7 +973,7 @@ fn parse_pack_with(text: &str, known: &[String]) -> Result<Parsed, String> {
         }
         let at_home = users.iter().any(|t| {
             let ns = t.split('.').next().unwrap_or("");
-            low.starts_with(&format!("models/{ns}/")) || low.starts_with(&format!("sound/{ns}/"))
+            low.starts_with(&format!("models/{ns}/")) || low.starts_with(&format!("sound/{ns}/")) || low.starts_with(&format!("sprites/{ns}/"))
         });
         if !at_home {
             return Err(crate::i18n::Msg::new("tools.creaturepack.downloadsFileIsntCreature", "The download's file {{file}} isn't in its creature maker's own folder.").arg("file", &f).en());
@@ -996,6 +1003,13 @@ pub fn find_pack(src: &Path) -> Option<(PathBuf, String)> {
 
 /// A model or sound value's word, as the community list checks it (formats.py):
 /// `models/[a-z0-9_./-]{1,150}.mdl`, or `[a-z0-9_-][a-z0-9_./-]{0,150}.wav` under sound/.
+/// A projectile_sprite value a pack may carry: sprites/....spr, as the brain takes it (< 64).
+fn sprite_token(w: &str) -> bool {
+    let ok = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit() || b"_./-".contains(&c);
+    let Some(mid) = w.strip_prefix("sprites/").and_then(|r| r.strip_suffix(".spr")) else { return false };
+    !mid.is_empty() && w.len() < 64 && mid.bytes().all(ok)
+}
+
 fn file_token(w: &str, model: bool) -> bool {
     let ok = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit() || b"_./-".contains(&c);
     if model {
@@ -2221,6 +2235,22 @@ mod tests {
         assert!(parse_pack("[gb11.x]\nmodel = jam/x.mdl\n").is_err(), "a model outside models/");
         assert!(parse_pack("[gb11.x]\nsnd_die = jam/x.mp3\n").is_err());
         assert!(parse_pack("[gb11.x]\nmodel = models/gb11/x.mdl | models/zombie.mdl\nsnd_die = jam/a.wav jam/b.wav | player/die1.wav\n").is_ok());
+    }
+
+    /// Fliers (ls_creature_ver 5) share like any type: their keys go through, a projectile's
+    /// sprite is a file like a model (in its maker's folder when it's their own), and the built-in
+    /// fliers are never packed or changed by a download.
+    #[test]
+    fn fliers_and_their_sprites_share_like_models() {
+        let ok = "; files: sprites/gb11/ball.spr\n[gb11.bat]\nbase = stukabat\nmovement = fly\ncruise_height = 256\nhover_range = 300 700\nroost = 1\nflock = 3 5\nprojectile = 1\nprojectile_sprite = sprites/gb11/ball.spr\nanim_roost = Subtle_fidget\nsnd_fly = boid/boid_idle1.wav\n";
+        let p = parse_pack(ok).unwrap();
+        assert_eq!(p.refs["gb11.bat"], vec!["sprites/gb11/ball.spr".to_string(), "sound/boid/boid_idle1.wav".into()]);
+        assert!(parse_pack("[gb11.bat]\nprojectile_sprite = sprites/xspark4.spr\n").is_ok(), "Half-Life's own");
+        assert!(parse_pack("[gb11.bat]\nprojectile_sprite = models/x.mdl\n").is_err());
+        assert!(parse_pack("[gb11.bat]\nprojectile_sprite = sprites/a.spr sprites/b.spr\n").is_err(), "one sprite");
+        assert!(parse_pack("; files: sprites/gb22/ball.spr\n[gb11.bat]\nprojectile_sprite = sprites/gb22/ball.spr\n").unwrap_err().contains("maker's own folder"));
+        assert!(parse_pack("[controller]\nhp = 5\n").is_err());
+        assert!(!has_custom(&["controller".into(), "stukabat".into(), "all".into()]));
     }
 
     #[test]

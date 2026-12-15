@@ -41,17 +41,23 @@ pub const CATEGORIES: [&str; 6] = ["infected", "alien", "wildlife", "mechanical"
 pub const BEHAVIOURS: [&str; 6] = ["idle", "wander", "patrol", "guard", "chase", "flee"];
 pub const ATTACKS: [&str; 3] = ["none", "melee", "ranged"];
 pub const TARGETS: [&str; 4] = ["nearest", "weakest", "attacker", "random"];
-pub const ANIMS: [&str; 6] = ["anim_idle", "anim_walk", "anim_run", "anim_attack", "anim_flinch", "anim_die"];
-pub const SOUNDS: [&str; 7] = ["snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die"];
+/// (anim_roost: a flier hanging from its ceiling)
+pub const ANIMS: [&str; 7] = ["anim_idle", "anim_walk", "anim_run", "anim_attack", "anim_flinch", "anim_die", "anim_roost"];
+/// (snd_fly: a flier's wings)
+pub const SOUNDS: [&str; 8] = ["snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die", "snd_fly"];
+/// `movement`: walks on the nav mesh, or flies (creature_fly.cpp)
+pub const MOVEMENTS: [&str; 2] = ["walk", "fly"];
 
 /// The keys a type is written with, in the order a new section lists them.
 pub const KEYS: &[&str] = &[
     "name", "category", "hp", "speed", "walk_speed", "aggression", "detect_radius", "detect_fov", "hearing", "attack", "damage", "attack_range",
     "attack_rate", "attack_delay", "spread", "flee_hp", "behaviour", "radius", "target", "hates", "respawn", "corpse_time", "moves", "frags", "money",
     "model", "skin", "body", "scale", "hull_min", "hull_max", "glow", "fallback_glow", "blood", "anim_idle", "anim_walk", "anim_run", "anim_attack",
-    "anim_flinch", "anim_die", "snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die",
+    "anim_flinch", "anim_die", "anim_roost", "snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die", "snd_fly",
     "friendly", "flee_home", "enrage_below", "enrage_speed", "enrage_damage", "enrage_anim", "tier2_skin", "tier2_body", "tier2_hp", "tier3_skin", "tier3_body", "tier3_hp",
     "drops", "resist",
+    // fliers and projectiles (ls_creature_ver 5)
+    "movement", "cruise_height", "hover_range", "roost", "flock", "projectile", "projectile_speed", "projectile_sprite", "volley", "head_damage",
 ];
 
 /// The weapon classes a creature can resist (`resist = <class> <times> ...`; gm_customweapons
@@ -127,6 +133,13 @@ pub const RANGES: &[(&str, f32, f32)] = &[
     ("tier3_body", -1.0, 255.0),
     ("tier2_hp", 0.1, 20.0),
     ("tier3_hp", 0.1, 20.0),
+    ("cruise_height", 32.0, 1024.0),
+    // (each of the two numbers)
+    ("hover_range", 0.0, 4096.0),
+    ("flock", 1.0, 8.0),
+    ("projectile_speed", 50.0, 3000.0),
+    ("volley", 1.0, 8.0),
+    ("head_damage", 0.0, 10.0),
 ];
 
 /// Text sizes in the fork's LsCreatureType (one less than the array: the terminator).
@@ -135,6 +148,8 @@ const MAX_DISPLAY: usize = 47;
 const MAX_MODELS: usize = 255;
 const MAX_ANIM: usize = 31;
 const MAX_SOUND: usize = 159;
+/// char projectileSprite[64]: shorter than 64 or it isn't taken
+const MAX_SPRITE: usize = 63;
 
 /// One creature type, as the game would use it. Field names are the file's keys.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -186,8 +201,12 @@ pub struct Creature {
     pub glow: [f32; 3],
     pub fallback_glow: [f32; 3],
     pub blood: String,
-    pub anim: [String; 6],
-    pub snd: [String; 7],
+    /// idle, walk, run, attack, flinch, die, roost (ANIMS; a shorter list leaves the rest "")
+    #[serde(deserialize_with = "padded")]
+    pub anim: [String; 7],
+    /// idle, alert, attack, hit, miss, pain, die, fly (SOUNDS)
+    #[serde(deserialize_with = "padded")]
+    pub snd: [String; 8],
     /// enraged below this part of its health (0 = never): faster, harder, quicker swings, a roar
     /// and a pulsing red shell
     pub enrage_below: f32,
@@ -207,6 +226,79 @@ pub struct Creature {
     pub drops: String,
     /// damage taken by weapon class: `<class> <times>` pairs (clean_resist; 1 = normal)
     pub resist: String,
+    /// `movement`: "walk" or "fly" (a flier has its own mover: creature_fly.cpp)
+    pub movement: String,
+    /// a flier: how high over the floor it flies (capped by the ceiling)
+    pub cruise_height: f32,
+    /// a flier that isn't a biter: [min, max] it keeps from its target ([0, 0] = from its
+    /// attack_range). Also read from "300 700" or one number (N: 0.8 N to 1.2 N), as the file has it.
+    #[serde(deserialize_with = "pair_f32")]
+    pub hover_range: [f32; 2],
+    /// a flier: hangs from a ceiling until it notices someone
+    pub roost: bool,
+    /// a flier: [min, max] a wave brings together. Also read from "3 5" or "3".
+    #[serde(deserialize_with = "pair_i32")]
+    pub flock: [i32; 2],
+    /// a ranged attack fires a visible, slow ball (ls_creature_ball) instead of hitting at once
+    pub projectile: bool,
+    pub projectile_speed: f32,
+    /// `sprites/<name>.spr` ("" = sprites/xspark4.spr)
+    pub projectile_sprite: String,
+    /// shots per ranged attack, 0.2 s apart
+    pub volley: i32,
+    /// times damage to the head (0 = the model's own hitgroups: head x3)
+    pub head_damage: f32,
+}
+
+/// `anim` / `snd` from JSON: up to N strings (an older list of 6 or 7 leaves the new ones "").
+fn padded<'de, D: serde::Deserializer<'de>, const N: usize>(d: D) -> Result<[String; N], D::Error> {
+    let v: Vec<Option<String>> = Vec::deserialize(d)?;
+    if v.len() > N {
+        return Err(serde::de::Error::custom(format!("at most {N} values")));
+    }
+    let mut out: [String; N] = std::array::from_fn(|_| String::new());
+    for (i, x) in v.into_iter().enumerate() {
+        out[i] = x.unwrap_or_default();
+    }
+    Ok(out)
+}
+
+/// Two numbers from JSON: [a, b], a number, or text the way the file has it ("300 700").
+fn pair_value(v: &Value) -> Option<Vec<f64>> {
+    match v {
+        Value::Array(a) => a.iter().map(|x| x.as_f64().or_else(|| x.as_str().and_then(|s| s.trim().parse().ok()))).collect(),
+        Value::Number(n) => n.as_f64().map(|x| vec![x]),
+        _ => None,
+    }
+}
+
+fn pair_f32<'de, D: serde::Deserializer<'de>>(d: D) -> Result<[f32; 2], D::Error> {
+    let v = Value::deserialize(d)?;
+    if let Some(s) = v.as_str() {
+        let mut t = defaults("");
+        set_key(&mut t, "hover_range", s);
+        return Ok(t.hover_range);
+    }
+    match pair_value(&v).as_deref() {
+        Some([a]) => Ok([*a as f32 * 0.8, *a as f32 * 1.2]),
+        Some([a, b]) => Ok([*a as f32, *b as f32]),
+        _ => Err(serde::de::Error::custom("hover_range is [min, max]")),
+    }
+}
+
+fn pair_i32<'de, D: serde::Deserializer<'de>>(d: D) -> Result<[i32; 2], D::Error> {
+    let v = Value::deserialize(d)?;
+    if let Some(s) = v.as_str() {
+        let mut t = defaults("");
+        set_key(&mut t, "flock", s);
+        return Ok(t.flock);
+    }
+    let whole = |x: f64| if x.is_finite() { x.clamp(i32::MIN as f64, i32::MAX as f64) as i32 } else { 0 };
+    match pair_value(&v).as_deref() {
+        Some([a]) => Ok([whole(*a); 2]),
+        Some([a, b]) => Ok([whole(*a), whole(*b)]),
+        _ => Err(serde::de::Error::custom("flock is [min, max]")),
+    }
 }
 
 impl Default for Creature {
@@ -265,6 +357,7 @@ pub fn defaults(name: &str) -> Creature {
             "zombie/claw_miss1.wav zombie/claw_miss2.wav | weapons/knife_slash1.wav weapons/knife_slash2.wav".into(),
             "zombie/zo_pain1.wav zombie/zo_pain2.wav | player/pl_pain2.wav player/pl_pain4.wav".into(),
             "zombie/zo_pain2.wav | player/die1.wav player/die3.wav".into(),
+            String::new(),
         ],
         enrage_below: 0.0,
         enrage_speed: 1.35,
@@ -278,6 +371,16 @@ pub fn defaults(name: &str) -> Creature {
         tier3_hp: 1.0,
         drops: String::new(),
         resist: String::new(),
+        movement: "walk".into(),
+        cruise_height: 128.0,
+        hover_range: [0.0, 0.0],
+        roost: false,
+        flock: [1, 1],
+        projectile: false,
+        projectile_speed: 600.0,
+        projectile_sprite: String::new(),
+        volley: 1,
+        head_damage: 0.0,
     }
 }
 
@@ -337,7 +440,11 @@ pub fn builtins() -> Vec<Creature> {
         String::new(),
         "bullchicken/bc_pain1.wav bullchicken/bc_pain2.wav | player/pl_pain2.wav".into(),
         "bullchicken/bc_die1.wav bullchicken/bc_die2.wav | player/die1.wav".into(),
+        String::new(),
     ];
+    // (projectile = 1: a glob you can see coming; off as built)
+    t.projectile_sprite = "sprites/bigspit.spr".into();
+    t.projectile_speed = 700.0;
     out.push(t);
 
     let mut t = defaults("hound");
@@ -433,6 +540,7 @@ pub fn builtins() -> Vec<Creature> {
         String::new(),
         "aslave/slv_pain1.wav aslave/slv_pain2.wav | player/pl_pain2.wav".into(),
         "aslave/slv_die1.wav aslave/slv_die2.wav | player/die1.wav".into(),
+        String::new(),
     ];
     out.push(t);
 
@@ -556,6 +664,69 @@ pub fn builtins() -> Vec<Creature> {
     t.snd[5] = "gonarch/gon_pain2.wav gonarch/gon_pain4.wav gonarch/gon_pain5.wav | player/pl_pain2.wav".into();
     t.snd[6] = "gonarch/gon_die1.wav | player/die1.wav".into();
     out.push(t);
+
+    // fliers (creature_fly.cpp). Half-Life's own models only: with no model the type isn't loaded
+    // and a wave's stand-in (a spitter, a runner) comes instead
+    let mut t = defaults("controller");
+    t.display = "Controller".into();
+    t.category = "alien".into();
+    (t.hp, t.speed, t.walk_speed, t.detect_radius, t.detect_fov) = (140.0, 260.0, 140.0, 1600.0, 240.0);
+    t.attack = "ranged".into(); // three slow energy balls a volley, dodgeable
+    (t.damage, t.attack_range, t.attack_rate, t.attack_delay, t.spread) = (12.0, 1100.0, 0.45, 0.7, 2.0);
+    t.volley = 3;
+    t.projectile = true;
+    t.projectile_speed = 520.0;
+    t.projectile_sprite = "sprites/xspark4.spr".into();
+    t.movement = "fly".into();
+    t.cruise_height = 192.0;
+    t.hover_range = [300.0, 700.0];
+    t.head_damage = 2.0; // (its hitboxes have no groups: a hit by the head bone)
+    t.behaviour = "chase".into();
+    t.frags = 2;
+    t.blood = "yellow".into();
+    t.model = "models/controller.mdl".into();
+    (t.anim[0], t.anim[1], t.anim[2], t.anim[3], t.anim[5]) = ("float".into(), "forward".into(), "forward".into(), "attack1".into(), "die1".into());
+    (t.hull_min, t.hull_max) = ([-16.0, -16.0, -8.0], [16.0, 16.0, 64.0]);
+    t.fallback_glow = [0.0; 3];
+    t.snd = Default::default();
+    t.snd[0] = "controller/con_idle1.wav controller/con_idle2.wav controller/con_idle3.wav controller/con_idle4.wav controller/con_idle5.wav".into();
+    t.snd[1] = "controller/con_alert1.wav controller/con_alert2.wav controller/con_alert3.wav".into();
+    t.snd[2] = "controller/con_attack1.wav controller/con_attack2.wav controller/con_attack3.wav".into();
+    t.snd[3] = "weapons/electro4.wav weapons/electro5.wav".into();
+    t.snd[5] = "controller/con_pain1.wav controller/con_pain2.wav controller/con_pain3.wav | player/pl_pain2.wav".into();
+    t.snd[6] = "controller/con_die1.wav controller/con_die2.wav | player/die1.wav".into();
+    out.push(t);
+
+    // (Half-Life shipped the model but cut the monster: it hangs from a ceiling - Land_ceiling,
+    // then the IDLE fidgets - and flies Flying_cycler, Hover, Attack_claw, Death_fall_simple; no
+    // sounds of its own, so a bird's and a bite)
+    let mut t = defaults("stukabat");
+    t.display = "Stukabat".into();
+    t.category = "alien".into();
+    (t.hp, t.speed, t.walk_speed, t.detect_radius, t.detect_fov, t.hearing) = (40.0, 420.0, 220.0, 1400.0, 300.0, 1.5);
+    t.attack = "melee".into(); // a swoop and a bite on the way through
+    (t.damage, t.attack_range, t.attack_rate, t.attack_delay) = (10.0, 64.0, 1.1, 0.2);
+    t.movement = "fly".into();
+    t.cruise_height = 128.0;
+    t.roost = true;
+    t.flock = [3, 5];
+    t.behaviour = "chase".into();
+    t.corpse_time = 5.0;
+    t.blood = "yellow".into();
+    t.model = "models/stukabat.mdl".into();
+    (t.anim[0], t.anim[1], t.anim[2], t.anim[3], t.anim[5]) = ("Hover".into(), "Flying_cycler".into(), "Flying_cycler".into(), "Attack_claw".into(), "Death_fall_simple".into());
+    (t.hull_min, t.hull_max) = ([-16.0, -16.0, -4.0], [16.0, 16.0, 32.0]);
+    t.fallback_glow = [0.0; 3];
+    t.snd = Default::default();
+    t.snd[0] = "boid/boid_idle1.wav boid/boid_idle2.wav boid/boid_idle3.wav".into();
+    t.snd[1] = "boid/boid_alert1.wav boid/boid_alert2.wav".into();
+    t.snd[2] = "headcrab/hc_attack1.wav headcrab/hc_attack2.wav".into();
+    t.snd[3] = "bullchicken/bc_bite2.wav bullchicken/bc_bite3.wav | weapons/knife_hit1.wav".into();
+    t.snd[4] = "weapons/cbar_miss1.wav | weapons/knife_slash1.wav".into();
+    t.snd[5] = "headcrab/hc_pain1.wav headcrab/hc_pain2.wav | player/pl_pain2.wav".into();
+    t.snd[6] = "headcrab/hc_die1.wav headcrab/hc_die2.wav | player/die1.wav".into();
+    t.snd[7] = "weapons/cbar_miss1.wav | weapons/knife_slash1.wav".into();
+    out.push(t);
     out
 }
 
@@ -601,6 +772,96 @@ fn atof(s: &str) -> f32 {
         return 0.0;
     }
     s[..i].parse::<f64>().map(|v| v as f32).unwrap_or(0.0)
+}
+
+/// strtof at the start of `s` (after white space): the number (inf / nan too) and the rest, or
+/// None when there's no number.
+fn c_float(s: &str) -> Option<(f32, &str)> {
+    let s = s.trim_start_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
+    let b = s.as_bytes();
+    let mut i = 0;
+    let neg = !b.is_empty() && b[0] == b'-';
+    if !b.is_empty() && (b[0] == b'+' || b[0] == b'-') {
+        i = 1;
+    }
+    let low = s[i..].to_ascii_lowercase();
+    for (word, v) in [("infinity", f32::INFINITY), ("inf", f32::INFINITY), ("nan", f32::NAN)] {
+        if low.starts_with(word) {
+            return Some((if neg { -v } else { v }, &s[i + word.len()..]));
+        }
+    }
+    let mut digits = false;
+    while i < b.len() && b[i].is_ascii_digit() {
+        i += 1;
+        digits = true;
+    }
+    if i < b.len() && b[i] == b'.' {
+        i += 1;
+        while i < b.len() && b[i].is_ascii_digit() {
+            i += 1;
+            digits = true;
+        }
+    }
+    if !digits {
+        return None;
+    }
+    if i < b.len() && (b[i] == b'e' || b[i] == b'E') {
+        let mut j = i + 1;
+        if j < b.len() && (b[j] == b'+' || b[j] == b'-') {
+            j += 1;
+        }
+        if j < b.len() && b[j].is_ascii_digit() {
+            while j < b.len() && b[j].is_ascii_digit() {
+                j += 1;
+            }
+            i = j;
+        }
+    }
+    let v = s[..i].parse::<f64>().map(|v| v as f32).unwrap_or(0.0);
+    Some((v, &s[i..]))
+}
+
+/// sscanf(value, "%f %f"): how many it read, and the two (0.0 for one not read).
+fn scan_floats(value: &str) -> (usize, f32, f32) {
+    let Some((a, rest)) = c_float(value) else { return (0, 0.0, 0.0) };
+    match c_float(rest) {
+        Some((b, _)) => (2, a, b),
+        None => (1, a, 0.0),
+    }
+}
+
+/// strtol-like %d at the start of `s` (after white space).
+fn c_int(s: &str) -> Option<(i32, &str)> {
+    let s = s.trim_start_matches([' ', '\t', '\n', '\r', '\x0b', '\x0c']);
+    let b = s.as_bytes();
+    let mut i = usize::from(!b.is_empty() && (b[0] == b'+' || b[0] == b'-'));
+    let start = i;
+    while i < b.len() && b[i].is_ascii_digit() {
+        i += 1;
+    }
+    if i == start {
+        return None;
+    }
+    let v = s[..i].parse::<i64>().unwrap_or(if b[0] == b'-' { i64::MIN } else { i64::MAX });
+    Some((v.clamp(i32::MIN as i64, i32::MAX as i64) as i32, &s[i..]))
+}
+
+/// sscanf(value, "%d %d") or, with `dash`, "%d-%d": how many it read and the two (`keep`'s for
+/// one not read).
+fn scan_ints(value: &str, dash: bool, keep: [i32; 2]) -> (usize, i32, i32) {
+    let Some((a, rest)) = c_int(value) else { return (0, keep[0], keep[1]) };
+    let rest = if dash {
+        match rest.strip_prefix('-') {
+            Some(r) => r,
+            None => return (1, a, keep[1]),
+        }
+    } else {
+        rest
+    };
+    match c_int(rest) {
+        Some((b, _)) => (2, a, b),
+        None => (1, a, keep[1]),
+    }
 }
 
 fn atoi(s: &str) -> i32 {
@@ -730,6 +991,45 @@ fn set_key(t: &mut Creature, key: &str, value: &str) {
         "tier3_hp" => t.tier3_hp = n(t.tier3_hp, "tier3_hp"),
         "drops" => t.drops = clean_drops(value),
         "resist" => t.resist = clean_resist(value),
+        "movement" => t.movement = (if ["fly", "flies"].iter().any(|x| x.eq_ignore_ascii_case(value)) || value == "1" { "fly" } else { "walk" }).into(),
+        "cruise_height" => t.cruise_height = n(t.cruise_height, "cruise_height"),
+        "hover_range" => {
+            // "300 700" (or one number: that far, give or take a fifth); "0 0" = it closes in
+            let (got, mut a, mut b) = scan_floats(value);
+            let (a0, b0) = (t.hover_range[0], t.hover_range[1]);
+            if got == 0 {
+                (a, b) = (a0, b0);
+            } else if got == 1 {
+                b = a * 1.2;
+                a *= 0.8;
+            }
+            if got >= 1 && finite(a) && finite(b) {
+                let (a, b) = (a.clamp(0.0, 4096.0), b.clamp(0.0, 4096.0));
+                t.hover_range = [a.min(b), a.max(b)];
+            }
+        }
+        "roost" => t.roost = atoi(value) != 0,
+        "flock" => {
+            // "3 5" (or "3-5", or one number): with a '-' the brain reads "%d-%d", else "%d %d"
+            let (got, a, mut b) = scan_ints(value, value.contains('-'), t.flock);
+            if got == 1 {
+                b = a;
+            }
+            if got >= 1 {
+                let (a, b) = (a.clamp(1, 8), b.clamp(1, 8));
+                t.flock = [a.min(b), a.max(b)];
+            }
+        }
+        "projectile" => t.projectile = atoi(value) != 0,
+        "projectile_speed" => t.projectile_speed = n(t.projectile_speed, "projectile_speed"),
+        "projectile_sprite" => {
+            // (a sprite file: sprites/<name>.spr; anything else leaves it as it was)
+            if value.get(..8).is_some_and(|p| p.eq_ignore_ascii_case("sprites/")) && value.len() <= MAX_SPRITE && !value.contains("..") {
+                t.projectile_sprite = value.to_string();
+            }
+        }
+        "volley" => t.volley = atoi(value).clamp(1, 8),
+        "head_damage" => t.head_damage = n(t.head_damage, "head_damage"),
         "blood" => {
             let v = value.to_ascii_lowercase();
             t.blood = if v == "yellow" { "yellow" } else if v == "none" { "none" } else { "red" }.into();
@@ -858,6 +1158,17 @@ impl Creature {
             "tier3_hp" => fmt_num(self.tier3_hp),
             "drops" => self.drops.clone(),
             "resist" => self.resist.clone(),
+            "movement" => self.movement.clone(),
+            "cruise_height" => fmt_num(self.cruise_height),
+            // (always two: one number would read as N give or take a fifth)
+            "hover_range" => format!("{} {}", fmt_num(self.hover_range[0]), fmt_num(self.hover_range[1])),
+            "roost" => (if self.roost { "1" } else { "0" }).into(),
+            "flock" => if self.flock[0] == self.flock[1] { self.flock[0].to_string() } else { format!("{} {}", self.flock[0], self.flock[1]) },
+            "projectile" => (if self.projectile { "1" } else { "0" }).into(),
+            "projectile_speed" => fmt_num(self.projectile_speed),
+            "projectile_sprite" => self.projectile_sprite.clone(),
+            "volley" => self.volley.to_string(),
+            "head_damage" => fmt_num(self.head_damage),
             k => {
                 if let Some(i) = ANIMS.iter().position(|a| *a == k) {
                     self.anim[i].clone()
@@ -1213,7 +1524,7 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             out.push(problem(at, "display", Msg::new("creatures.check.displayBreaks", "No line breaks in the shown name.").en(), true));
         }
         // numbers: the game clamps, so out of range is a mistake to fix here
-        let nums: [(&str, f32); 31] = [
+        let nums: [(&str, f32); 39] = [
             ("hp", t.hp), ("speed", t.speed), ("walk_speed", t.walk_speed), ("aggression", t.aggression), ("detect_radius", t.detect_radius),
             ("detect_fov", t.detect_fov), ("hearing", t.hearing), ("damage", t.damage), ("attack_range", t.attack_range), ("attack_rate", t.attack_rate),
             ("attack_delay", t.attack_delay), ("spread", t.spread), ("flee_hp", t.flee_hp), ("radius", t.radius), ("respawn", t.respawn),
@@ -1221,6 +1532,8 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
             ("enrage_below", t.enrage_below), ("enrage_speed", t.enrage_speed), ("enrage_damage", t.enrage_damage), ("enrage_anim", t.enrage_anim),
             ("tier2_skin", t.tier2_skin as f32), ("tier3_skin", t.tier3_skin as f32), ("tier2_body", t.tier2_body as f32), ("tier3_body", t.tier3_body as f32),
             ("tier2_hp", t.tier2_hp), ("tier3_hp", t.tier3_hp),
+            ("cruise_height", t.cruise_height), ("hover_range", t.hover_range[0]), ("hover_range", t.hover_range[1]), ("flock", t.flock[0] as f32), ("flock", t.flock[1] as f32),
+            ("projectile_speed", t.projectile_speed), ("volley", t.volley as f32), ("head_damage", t.head_damage),
         ];
         for (k, v) in nums {
             let (lo, hi) = range(k);
@@ -1235,7 +1548,7 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
                 out.push(problem(at, k, Msg::new("creatures.check.color", "Colors are three numbers from 0 to 255.").en(), true));
             }
         }
-        let picks: [(&str, &str, &[&str]); 4] = [("category", &t.category, &CATEGORIES), ("attack", &t.attack, &ATTACKS), ("behaviour", &t.behaviour, &BEHAVIOURS), ("target", &t.target, &TARGETS)];
+        let picks: [(&str, &str, &[&str]); 5] = [("category", &t.category, &CATEGORIES), ("attack", &t.attack, &ATTACKS), ("behaviour", &t.behaviour, &BEHAVIOURS), ("target", &t.target, &TARGETS), ("movement", &t.movement, &MOVEMENTS)];
         for (k, v, list) in picks {
             if !list.contains(&v) {
                 out.push(problem(at, k, Msg::new("creatures.check.pickOne", "Pick one of: {{choices}}.").arg("choices", list.join(", ")).en(), true));
@@ -1306,8 +1619,60 @@ pub fn check_with(types: &[Creature], installed: usize) -> Vec<Problem> {
         if t.detect_radius < 100.0 {
             out.push(problem(at, "detect_radius", Msg::new("creatures.check.detectClose", "It'll only notice someone almost touching it.").en(), false));
         }
+        // fliers and projectiles
+        if !t.projectile_sprite.is_empty() && !safe_sprite(&t.projectile_sprite) {
+            out.push(problem(at, "projectile_sprite", Msg::new("creatures.check.spritePath", "\"{{sprite}}\" isn't a sprite path like sprites/xspark4.spr (under 64 characters).").arg("sprite", &t.projectile_sprite).en(), true));
+        }
+        if t.flock[0] > t.flock[1] || t.hover_range[0] > t.hover_range[1] {
+            out.push(problem(at, if t.flock[0] > t.flock[1] { "flock" } else { "hover_range" }, Msg::new("creatures.check.pairOrder", "The first number is the smallest: the game swaps them.").en(), false));
+        }
+        let flies = t.movement == "fly";
+        if !flies {
+            let ignored = [
+                ("cruise_height", t.cruise_height != 128.0),
+                ("hover_range", t.hover_range != [0.0, 0.0]),
+                ("roost", t.roost),
+                ("flock", t.flock != [1, 1]),
+                ("anim_roost", !t.anim[6].is_empty()),
+                ("snd_fly", !t.snd[7].is_empty()),
+            ];
+            for (k, _) in ignored.iter().filter(|(_, on)| *on) {
+                out.push(problem(at, k, Msg::new("creatures.check.fliersOnly", "Only fliers use this: it walks, so the game ignores it (set Movement to Fly).").en(), false));
+            }
+        } else {
+            if !t.moves {
+                out.push(problem(at, "moves", Msg::new("creatures.check.flierStill", "A flier that doesn't move just hangs in the air where it came in: turn Moves on.").en(), false));
+            }
+            if t.attack == "melee" && t.hover_range != [0.0, 0.0] {
+                out.push(problem(at, "hover_range", Msg::new("creatures.check.hoverMelee", "A melee flier swoops in to bite: it doesn't keep its distance, so the game ignores the hover range.").en(), false));
+            }
+            if t.attack == "ranged" && t.hover_range[1] > t.attack_range {
+                out.push(problem(at, "hover_range", Msg::new("creatures.check.hoverFar", "It keeps further away than it can shoot ({{range}} units): it'll close in before each volley.").arg("range", fmt_num(t.attack_range)).en(), false));
+            }
+        }
+        if t.attack != "ranged" {
+            if t.projectile {
+                out.push(problem(at, "projectile", Msg::new("creatures.check.projectileRanged", "Only a ranged attack fires projectiles: the game ignores this one.").en(), false));
+            }
+            if t.volley > 1 {
+                out.push(problem(at, "volley", Msg::new("creatures.check.volleyRanged", "Only a ranged attack fires volleys: the game ignores this one.").en(), false));
+            }
+        }
     }
     out
+}
+
+/// The default projectile sprite (`projectile_sprite = ""`): Half-Life's, in valve/.
+pub const DEFAULT_SPRITE: &str = "sprites/xspark4.spr";
+
+/// A projectile sprite the brain takes: sprites/....spr, plain parts, shorter than 64.
+pub fn safe_sprite(p: &str) -> bool {
+    let parts: Vec<&str> = p.split('/').collect();
+    (2..=4).contains(&parts.len())
+        && parts[0].eq_ignore_ascii_case("sprites")
+        && parts.iter().all(|x| crate::content::safe_part(x) && !x.contains(' '))
+        && p.to_ascii_lowercase().ends_with(".spr")
+        && p.len() <= MAX_SPRITE
 }
 
 fn rate_words(r: f32) -> String {
@@ -1327,7 +1692,16 @@ pub fn summary(t: &Creature) -> String {
     let tough = if t.hp >= 1500.0 { "a boss-tough" } else if t.hp >= 300.0 { "a tough" } else if t.hp <= 60.0 { "a fragile" } else { "an average" };
     let what = if !t.moves { "turret" } else { t.category.as_str() };
     s.push_str(&format!("{tough} {}{what}", if t.friendly { "friendly " } else { "" }));
-    if t.moves {
+    let flies = t.movement == "fly";
+    if t.moves && flies {
+        let how = match speed(t.speed) {
+            "fast" => "fast",
+            "quick" => "quickly",
+            "slow" => "slowly",
+            _ => "very slowly",
+        };
+        s.push_str(&format!(", flies {how}"));
+    } else if t.moves {
         s.push_str(&format!(", {} on its feet", speed(t.speed)));
     }
     let mood = if t.friendly {
@@ -1344,7 +1718,14 @@ pub fn summary(t: &Creature) -> String {
     s.push_str(&format!(", {mood}"));
     match t.attack.as_str() {
         "melee" => s.push_str(&format!(" (hits for {} {})", fmt_num(t.damage), rate_words(t.attack_rate))),
-        "ranged" => s.push_str(&format!(" (shoots for {} {} from up to {} units)", fmt_num(t.damage), rate_words(t.attack_rate), fmt_num(t.attack_range))),
+        "ranged" => {
+            let volley = if t.volley > 1 { format!(", {} shots a volley", t.volley) } else { String::new() };
+            if t.projectile {
+                s.push_str(&format!(" (fires slow, dodgeable projectiles for {} {} from up to {} units{volley})", fmt_num(t.damage), rate_words(t.attack_rate), fmt_num(t.attack_range)));
+            } else {
+                s.push_str(&format!(" (shoots for {} {} from up to {} units{volley})", fmt_num(t.damage), rate_words(t.attack_rate), fmt_num(t.attack_range)));
+            }
+        }
         _ => {}
     }
     let home = match t.behaviour.as_str() {
@@ -1356,6 +1737,12 @@ pub fn summary(t: &Creature) -> String {
         _ => "stands still until it notices someone".to_string(),
     };
     s.push_str(&format!("; {home}"));
+    if flies && t.roost {
+        s.push_str(", roosts on ceilings");
+    }
+    if flies && t.flock[1] > 1 {
+        s.push_str(&if t.flock[0] == t.flock[1] { format!(", in flocks of {}", t.flock[0]) } else { format!(", in flocks of {}-{}", t.flock[0], t.flock[1]) });
+    }
     if t.flee_hp > 0.0 && t.aggression > 0.0 {
         s.push_str(&format!(", runs when below {}% health", (t.flee_hp * 100.0).round()));
     }
@@ -1408,7 +1795,16 @@ fn replace_value(raw: &str, at: (usize, usize), value: &str) -> String {
 /// goes back to how the game has it).
 pub fn write(old: &str, types: &[Creature]) -> Result<String, String> {
     let mut doc = Doc::parse(old);
-    let want: Vec<Creature> = types.iter().map(|t| t.settled()).collect();
+    let mut want: Vec<Creature> = Vec::new();
+    for t in types {
+        let mut s = t.settled();
+        // (an empty sprite can't be written over one it inherits: the game keeps that; "" plays
+        // the default anyway, so the default is written)
+        if s.projectile_sprite.is_empty() && !inherited(&s, &want).projectile_sprite.is_empty() {
+            s.projectile_sprite = DEFAULT_SPRITE.into();
+        }
+        want.push(s);
+    }
 
     // 1. sections nobody wants any more go (header to the next header)
     let keep = |n: &str| want.iter().any(|t| t.name.eq_ignore_ascii_case(n));
@@ -1611,9 +2007,16 @@ const ROSTER: &[(&str, u8, u32, u32, &str)] = &[
 /// The round table's own rounds: hound packs and snark swarms, the heavy, the bosses.
 const ROUND_EXTRAS: &[(&str, &str)] = &[("hound", "runner"), ("snark", "headcrab"), ("babygarg", "boss"), ("boss", ""), ("gonarch", "boss")];
 
-/// Types the round table names that the game may not have yet (a stand-in comes instead).
+/// Every type the round table names (all built in now: the fliers became types with the brain's
+/// ls_creature_ver 5; a stand-in still comes on a map with no airspace or a game without the model).
 pub fn planned_types() -> impl Iterator<Item = &'static str> {
     ROSTER.iter().map(|r| r.0).chain(ROUND_EXTRAS.iter().map(|r| r.0))
+}
+
+/// The type that stands in for one of the round table's when the game can't have it there (a
+/// flier on a map with no airspace or a game without its model: gm_components wt_type_fallback).
+pub fn stand_in(t: &str) -> Option<&'static str> {
+    ROSTER.iter().map(|r| (r.0, r.4)).chain(ROUND_EXTRAS.iter().copied()).find(|r| r.0.eq_ignore_ascii_case(t)).map(|r| r.1).filter(|s| !s.is_empty())
 }
 
 /// The round table's everyday mix for round n (wt_builtin_type): fodder 20, flankers 4 + n,
@@ -2101,19 +2504,20 @@ pub fn list_sounds(hl: &Path, game: &str) -> Vec<Value> {
     out
 }
 
-// GoldSrc activities (activity.h) the fork looks for, in its order
-const ACTS: [[i32; 3]; 6] = [[1, 1, 1], [3, 4, 1], [4, 3, 1], [30, 31, 28], [26, 27, 71], [36, 38, 37]];
+// GoldSrc activities (activity.h) the fork looks for, in its order (roost: a flier hanging from
+// its ceiling plays the model's IDLE: stukabat.mdl's idles are its hanging fidgets)
+const ACTS: [[i32; 3]; 7] = [[1, 1, 1], [3, 4, 1], [4, 3, 1], [30, 31, 28], [26, 27, 71], [36, 38, 37], [1, 1, 1]];
 /// a ranged attacker spits: its range attack before any melee one
 const RANGED_ACTS: [i32; 3] = [28, 29, 30];
-const PLAYER_NAMES: [&str; 6] = ["idle1", "walk", "run", "ref_shoot_knife", "gutshot", "death1"];
+const PLAYER_NAMES: [&str; 7] = ["idle1", "walk", "run", "ref_shoot_knife", "gutshot", "death1", "idle1"];
 
 /// The sequences in a model and which one the game would play for idle, walk, run, attack,
-/// flinch and death (SetAnim: the type's name, else by activity, else player-model names).
-pub fn sequences(path: &Path, anims: &[String; 6], ranged: bool) -> Result<Value, String> {
+/// flinch, death and roost (SetAnim: the type's name, else by activity, else player-model names).
+pub fn sequences(path: &Path, anims: &[String; 7], ranged: bool) -> Result<Value, String> {
     let bytes = crate::goldsrc::read_capped(path, "model file", crate::goldsrc::mdl::MAX_MDL).map_err(|e| e.to_string())?;
     let m = crate::goldsrc::mdl::Model::parse(bytes).map_err(|e| e.to_string())?;
     let find_name = |n: &str| m.sequences.iter().position(|s| s.name.eq_ignore_ascii_case(n));
-    let picks: Vec<Value> = (0..6)
+    let picks: Vec<Value> = (0..ANIMS.len())
         .map(|i| {
             let by_name = (!anims[i].is_empty()).then(|| find_name(&anims[i])).flatten();
             let (seq, how) = match by_name {
@@ -2241,7 +2645,7 @@ pub fn installed_list(text: &str) -> Vec<(Creature, Vec<String>)> {
 
 /// Creatures a mapper places in the map editor instead of a mode spawning them in waves: the
 /// `ls_barnacle` entity and the types that don't move (turrets, placed as `ls_creature`), with
-/// their map settings from lonerstrike.fgd. Flyers join here when the brain has them.
+/// their map settings from lonerstrike.fgd.
 pub fn placed() -> Vec<Value> {
     let classes = crate::editor::fgd::parse(&crate::editor::fgd::shipped()).unwrap_or_default();
     let keys_of = |class: &str, skip: &[&str]| -> Vec<Value> {
@@ -2322,8 +2726,7 @@ pub fn waves_status(f: &Files) -> Result<Value, String> {
               "modes": [{"id": "laststand", "name": "Last Stand", "reads": true, "note": crate::i18n::Msg::new("tools.creatures.lastStandReadsLaststand", "Last Stand reads [laststand] at map start (types it names are loaded for that map).").en()}]}))
 }
 
-/// The types a wave can name: the game's and creatures.ini's, and the round table's types the
-/// game may not have yet (controller, stukabat: a spitter or a runner stands in).
+/// The types a wave can name: the game's and creatures.ini's (and the round table's, all built in).
 fn wave_type_names(f: &Files) -> Result<Vec<String>, String> {
     let text = read_text(&f.ini())?.unwrap_or_default();
     let mut types: Vec<String> = resolve(&Doc::parse(&text)).into_iter().filter(|r| !r.skipped).map(|r| r.t.name).collect();
@@ -2537,7 +2940,7 @@ pub fn live(g: &crate::game::Game) -> Value {
                 .lines()
                 .filter_map(|l| {
                     let name = l.split_whitespace().next()?;
-                    (name_problem(name).is_none() || builtin(name).is_some() || super::creaturepack::is_shared_name(name)).then(|| json!({"name": name, "precached": !l.contains("(not precached)"), "standIn": l.contains("(stand-in)")}))
+                    (name_problem(name).is_none() || builtin(name).is_some() || super::creaturepack::is_shared_name(name)).then(|| json!({"name": name, "precached": !l.contains("(not precached)"), "standIn": l.contains("(stand-in)"), "flies": l.contains(" flies")}))
                 })
                 .collect();
             let list = g.rcon.send("ls_creature list").map(|x| reply_text(&x)).unwrap_or_default();
@@ -2622,8 +3025,8 @@ pub fn type_names_with(ini: &str, authors: &HashMap<String, (String, i64)>, make
     json!({"builtin": built, "planned": planned_types().filter(|t| builtin(t).is_none()).collect::<Vec<_>>(), "own": own, "installed": installed})
 }
 
-/// Every name a creature type field may hold in this game (built-in, the round table's planned
-/// types, and every section of creatures.ini), lower case.
+/// Every name a creature type field may hold in this game (built-in, the round table's types,
+/// and every section of creatures.ini), lower case.
 pub fn known_names(ini: &str) -> BTreeSet<String> {
     let mut k: BTreeSet<String> = builtins().into_iter().map(|t| t.name).collect();
     k.extend(planned_types().map(String::from));
@@ -2846,6 +3249,14 @@ async fn api_check(State(st): State<Shared>, h: HeaderMap, Json(r): Json<CheckRe
         if let (Some(f), Some(t)) = (f, r.look.and_then(|n| types.iter().find(|t| t.name == n).cloned())) {
             out["models"] = model_report(&f.hl, &f.game, &f.app, &t.model);
             out["sounds"] = json!(t.snd.iter().map(|s| sound_report(&f.hl, &f.game, s)).collect::<Vec<_>>());
+            // a projectile's sprite: a game without it fires the old way (hits at once)
+            if t.projectile && t.attack == "ranged" {
+                let sprite = if t.projectile_sprite.is_empty() { DEFAULT_SPRITE } else { t.projectile_sprite.as_str() };
+                // (Half-Life's own sprites are mostly inside valve/pak0.pak: on Valve's list counts)
+                let loose = safe_sprite(sprite).then(|| find_in(&search_dirs(&f.hl, &f.game), sprite)).flatten();
+                let stock = safe_sprite(sprite) && super::doctor::is_stock(sprite, &f.game);
+                out["sprite"] = json!({"path": sprite, "found": loose.is_some() || stock, "folder": loose.map(|x| x.0).or_else(|| stock.then(|| "valve".to_string()))});
+            }
         }
         Ok(out)
     })
@@ -2878,7 +3289,7 @@ async fn api_models(State(st): State<Shared>) -> Response {
 struct ModelQ {
     /// the type's candidates ("models/zombie.mdl models/hostage.mdl")
     models: String,
-    /// the type's anim_* names, comma separated (idle,walk,run,attack,flinch,die)
+    /// the type's anim_* names, comma separated (idle,walk,run,attack,flinch,die,roost)
     #[serde(default)]
     anims: String,
     /// a ranged attacker (its attack sequence is picked differently)
@@ -2896,8 +3307,8 @@ async fn api_model(State(st): State<Shared>, Query(q): Query<ModelQ>) -> Respons
             return Err(crate::i18n::Msg::new("tools.creatures.tooManyModels", "Too many models.").en().into());
         }
         let report = model_report(&f.hl, &f.game, &f.app, &q.models);
-        let mut anims: [String; 6] = Default::default();
-        for (i, a) in q.anims.split(',').take(6).enumerate() {
+        let mut anims: [String; 7] = Default::default();
+        for (i, a) in q.anims.split(',').take(ANIMS.len()).enumerate() {
             anims[i] = cut(a.trim(), MAX_ANIM);
         }
         let picked = report["picked"].as_u64().map(|i| i as usize);
@@ -3113,11 +3524,11 @@ mod tests {
         assert_eq!(runner.hp, 60.0);
         assert_eq!(runner.speed, 300.0);
         assert_eq!(runner.model, "models/zombie.mdl");
-        assert_eq!(runner.anim, ["".to_string(), "walk".into(), "run".into(), "attack1".into(), "".into(), "die".into()]);
+        assert_eq!(runner.anim, ["".to_string(), "walk".into(), "run".into(), "attack1".into(), "".into(), "die".into(), "".into()]);
         assert_eq!(runner.snd[0], "zombie/zo_idle1.wav zombie/zo_idle2.wav | player/pl_pain2.wav");
         assert_eq!(runner.fallback_glow, [160.0, 160.0, 20.0]);
         assert_eq!(runner.glow, [0.0; 3]);
-        assert_eq!(t.len(), 16);
+        assert_eq!(t.len(), builtins().len());
         // clamps, aliases, comments, a bad hull, walk over run, base copies, numbers for names
         let t = types_of("[a]\nhealth = 500000 ; huge\ndetect = -5\nfov = 1\nwalk_speed = 900\nspeed = 100\nhull_min = 0 0 10\nname = Big // shown\ncategory = 3\nattack = ranged\nhates = terrorist\nmoves = 0\nmoney = 99999\n[b]\nbase = a\nhp = 7\n");
         let a = t.iter().find(|x| x.name == "a").unwrap();
@@ -3179,6 +3590,130 @@ mod tests {
         let new = write(&crlf, &types).unwrap();
         assert!(!new.replace("\r\n", "").contains('\n'));
         assert!(new.contains("damage = 45\r\n"));
+    }
+
+    /// Fliers and projectiles (ls_creature_ver 5): the built-ins as the brain has them, its
+    /// parsing and clamps, files without the keys unchanged, and the checks' notes.
+    #[test]
+    fn fliers_read_and_write_like_the_brain() {
+        let c = builtin("controller").unwrap();
+        assert_eq!((c.movement.as_str(), c.cruise_height, c.hover_range, c.volley, c.projectile, c.projectile_speed), ("fly", 192.0, [300.0, 700.0], 3, true, 520.0));
+        assert_eq!((c.projectile_sprite.as_str(), c.head_damage, c.model.as_str(), c.fallback_glow), ("sprites/xspark4.spr", 2.0, "models/controller.mdl", [0.0; 3]));
+        assert_eq!((c.hull_min, c.hull_max, c.anim[0].as_str(), c.anim[6].as_str(), c.snd[4].as_str(), c.snd[7].as_str()), ([-16.0, -16.0, -8.0], [16.0, 16.0, 64.0], "float", "", "", ""));
+        let b = builtin("stukabat").unwrap();
+        assert_eq!((b.movement.as_str(), b.roost, b.flock, b.attack.as_str(), b.hearing, b.corpse_time, b.projectile), ("fly", true, [3, 5], "melee", 1.5, 5.0, false));
+        assert_eq!((b.anim[1].as_str(), b.snd[7].as_str()), ("Flying_cycler", "weapons/cbar_miss1.wav | weapons/knife_slash1.wav"));
+        let sp = builtin("spitter").unwrap();
+        assert_eq!((sp.projectile, sp.projectile_sprite.as_str(), sp.projectile_speed), (false, "sprites/bigspit.spr", 700.0));
+        // the built-ins pass their own checks (notes allowed) and settle as they are
+        for t in builtins() {
+            assert!(check(std::slice::from_ref(&t)).iter().all(|p| !p.error), "{}: {:?}", t.name, check(std::slice::from_ref(&t)));
+            assert_eq!(t.settled().fingerprint(), t.fingerprint(), "{}", t.name);
+        }
+        assert!(summary(&c).contains("flies") && summary(&c).contains("projectiles") && summary(&c).contains("3 shots a volley"), "{}", summary(&c));
+        assert!(summary(&b).contains("flies fast") && summary(&b).contains("roosts") && summary(&b).contains("flocks of 3-5"), "{}", summary(&b));
+        assert!(!summary(&builtin("zombie").unwrap()).contains("flies"));
+
+        // the brain's parsing (LsSetTypeKey)
+        let one = |k: &str, v: &str| {
+            let mut t = defaults("x");
+            set_key(&mut t, k, v);
+            t
+        };
+        for (v, fly) in [("fly", true), ("FLIES", true), ("1", true), ("walk", false), ("2", false), ("", false)] {
+            assert_eq!(one("movement", v).movement == "fly", fly, "{v}");
+        }
+        assert_eq!(one("cruise_height", "5").cruise_height, 32.0);
+        assert_eq!(one("cruise_height", "5000").cruise_height, 1024.0);
+        assert_eq!(one("hover_range", "700 300").hover_range, [300.0, 700.0]);
+        assert_eq!(one("hover_range", "500").hover_range, [400.0, 600.0]);
+        assert_eq!(one("hover_range", "-5 9999").hover_range, [0.0, 4096.0]);
+        assert_eq!(one("hover_range", "abc").hover_range, [0.0, 0.0]);
+        assert_eq!(one("hover_range", "inf 5").hover_range, [0.0, 0.0], "not finite: kept");
+        assert_eq!(one("flock", "3 5").flock, [3, 5]);
+        assert_eq!(one("flock", "4").flock, [4, 4]);
+        assert_eq!(one("flock", "9 0").flock, [1, 8]);
+        assert_eq!(one("flock", "x").flock, [1, 1]);
+        assert_eq!(one("flock", "3-5").flock, [3, 5]);
+        assert_eq!(one("flock", "5-3").flock, [3, 5]);
+        assert_eq!(one("flock", "-2").flock, [1, 1]);
+        assert_eq!(one("flock", "3 -").flock, [3, 3]);
+        assert_eq!(one("volley", "12").volley, 8);
+        assert_eq!(one("volley", "0").volley, 1);
+        assert_eq!(one("projectile_speed", "10").projectile_speed, 50.0);
+        assert_eq!(one("head_damage", "11").head_damage, 10.0);
+        assert_eq!(one("projectile_sprite", "sprites/a.spr").projectile_sprite, "sprites/a.spr");
+        for bad in ["models/a.spr", "sprites/../x.spr", &format!("sprites/{}.spr", "a".repeat(60)), "", "spr"] {
+            assert_eq!(one("projectile_sprite", bad).projectile_sprite, "", "{bad}");
+        }
+        assert_eq!(one("anim_roost", "Subtle_fidget").anim[6], "Subtle_fidget");
+        assert_eq!(one("snd_fly", "boid/boid_idle1.wav").snd[7], "boid/boid_idle1.wav");
+
+        // a file that sets none of the new keys comes back as it was, and gets none written
+        let text = "[runner]\nhp = 70\n\n[my_bat]\nbase = stukabat\nhp = 50\n";
+        let types = types_of(text);
+        assert_eq!(write(text, &types).unwrap(), text);
+        assert_eq!(types.iter().find(|t| t.name == "my_bat").unwrap().flock, [3, 5], "a base's flier keys carry over");
+        // a new flier: only what differs, written as the brain reads it
+        let mut types = types_of("");
+        let mut f = defaults("my_flier");
+        f.movement = "fly".into();
+        f.cruise_height = 256.0;
+        f.hover_range = [200.0, 500.0];
+        f.roost = true;
+        f.flock = [2, 4];
+        f.attack = "ranged".into();
+        f.projectile = true;
+        f.projectile_speed = 450.0;
+        f.projectile_sprite = "sprites/bigspit.spr".into();
+        f.volley = 2;
+        f.head_damage = 4.0;
+        f.anim[6] = "Subtle_fidget".into();
+        f.snd[7] = "boid/boid_idle1.wav".into();
+        types.push(f.clone());
+        let new = write("", &types).unwrap();
+        for line in ["movement = fly", "cruise_height = 256", "hover_range = 200 500", "roost = 1", "flock = 2 4", "projectile = 1", "projectile_speed = 450", "projectile_sprite = sprites/bigspit.spr", "volley = 2", "head_damage = 4", "anim_roost = Subtle_fidget", "snd_fly = boid/boid_idle1.wav"] {
+            assert!(new.contains(&format!("\n{line}\n")), "{line}: {new}");
+        }
+        let back = types_of(&new).into_iter().find(|t| t.name == "my_flier").unwrap();
+        assert_eq!(back.fingerprint(), f.settled().fingerprint());
+        // an emptied sprite over an inherited one: the default is written (the game would keep the old one)
+        let mut types = types_of("[spit2]\nbase = spitter\n");
+        types.iter_mut().find(|t| t.name == "spit2").unwrap().projectile_sprite = String::new();
+        let new = write("[spit2]\nbase = spitter\n", &types).unwrap();
+        assert!(new.contains("projectile_sprite = sprites/xspark4.spr"), "{new}");
+        // JSON: older lists of 6 anims / 7 sounds, and pairs as the file writes them
+        let j: Creature = serde_json::from_value(json!({"name": "j", "anim": ["a", "b", "c", "d", "e", "f"], "snd": ["", "", "", "", "", "", "x.wav"], "hover_range": "300 700", "flock": "3 5"})).unwrap();
+        assert_eq!((j.anim[5].as_str(), j.anim[6].as_str(), j.snd[6].as_str(), j.snd[7].as_str(), j.hover_range, j.flock), ("f", "", "x.wav", "", [300.0, 700.0], [3, 5]));
+        let j: Creature = serde_json::from_value(json!({"name": "j", "hover_range": 500, "flock": [2, 6]})).unwrap();
+        assert_eq!((j.hover_range, j.flock), ([400.0, 600.0], [2, 6]));
+        assert!(serde_json::from_value::<Creature>(json!({"anim": vec!["a"; 8]})).is_err());
+
+        // checks: errors for what the brain refuses, notes for what it ignores
+        let probs = |t: &Creature| check(std::slice::from_ref(t));
+        let has = |t: &Creature, field: &str, error: bool| probs(t).iter().any(|p| p.field == field && p.error == error);
+        let mut w = defaults("walker");
+        w.roost = true;
+        w.cruise_height = 300.0;
+        w.projectile = true;
+        assert!(has(&w, "roost", false) && has(&w, "cruise_height", false) && has(&w, "projectile", false), "{:?}", probs(&w));
+        let mut x = f.clone();
+        x.movement = "hover".into();
+        assert!(has(&x, "movement", true));
+        let mut x = f.clone();
+        x.projectile_sprite = "models/x.spr".into();
+        assert!(has(&x, "projectile_sprite", true));
+        let mut x = f.clone();
+        (x.volley, x.cruise_height, x.flock) = (9, 10.0, [0, 3]);
+        assert!(has(&x, "volley", true) && has(&x, "cruise_height", true) && has(&x, "flock", true));
+        let mut x = f.clone();
+        x.moves = false;
+        assert!(has(&x, "moves", false));
+        let mut x = f.clone();
+        x.attack = "melee".into();
+        x.attack_range = 64.0;
+        assert!(has(&x, "hover_range", false) && has(&x, "projectile", false) && has(&x, "volley", false));
+        assert!(probs(&f).iter().all(|p| !p.error), "{:?}", probs(&f));
     }
 
     #[test]
@@ -3341,7 +3876,7 @@ mod tests {
         assert!(text.contains("\n\n[runner]\nhp = 61\n"), "{text}");
         assert!(!save(&f, &SaveReq { types }).unwrap());
         let st = status(&f).unwrap();
-        assert_eq!(st["types"].as_array().unwrap().len(), 16);
+        assert_eq!(st["types"].as_array().unwrap().len(), builtins().len());
         assert_eq!(st["types"][1]["inFile"], true);
         assert_eq!(st["types"][1]["set"], json!(["hp"]));
         // waves next to it
@@ -3528,7 +4063,9 @@ mod tests {
         assert_eq!(shown_name("gb123.runner_x", &["mod-7".into()], &old, &nobody), "runner_x by member 123");
         assert_eq!(shown_name("my_runner", &[], &lib, &nobody), "my_runner");
         assert!(n["builtin"].as_array().unwrap().iter().any(|x| x == "zombie"));
-        assert_eq!(n["planned"], json!(["controller", "stukabat"]));
+        // (the round table's fliers are built-in types now: nothing is only planned)
+        assert_eq!(n["planned"], json!([]));
+        assert!(["controller", "stukabat"].iter().all(|f| n["builtin"].as_array().unwrap().iter().any(|x| x == f)));
         // a map with runner_x, a mode with jo.ghoul, waves with my_runner
         let maps = vec![("ls_test".to_string(), vec!["runner_x".to_string()])];
         let modes = vec![("horde".to_string(), "Horde".to_string(), ["jo.ghoul".to_string()].into_iter().collect::<BTreeSet<_>>())];

@@ -149,13 +149,14 @@ pub(crate) fn section_key(ini: &str, ty: &str, key: &str) -> Option<String> {
     found
 }
 
-/// Model and sound files a section names that aren't the game's own (game paths).
+/// Model, sound and projectile sprite files a section names that aren't the game's own (game paths).
 pub(crate) fn files_of(body: &str, game: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for l in body.lines() {
         let Some((k, v)) = l.split_once('=') else { continue };
         let k = k.trim().to_ascii_lowercase();
-        let model = k == "model";
+        // (a sprite is a whole game path, like a model)
+        let model = k == "model" || k == "projectile_sprite";
         if !model && !k.starts_with("snd_") {
             continue;
         }

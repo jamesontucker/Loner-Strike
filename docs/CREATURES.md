@@ -106,6 +106,61 @@ nulls), `LsCreatureOf(ent)`, `LsCreaturesExist()`, `LsCreatureSpawn(type, origin
 - **Round reset.** It relies on `REGAMEDLL_FIXES` (`UTIL_ResetEntities`). The `PLAY_GAMEDLL` test configs lack it, so
   there map creatures don't reset each round and command-spawned ones aren't released.
 
+### Fliers (`movement = fly`: the controller, the stukabat, Studio fliers)
+`creature_fly.cpp` (brain branch `ls-flyers`). GoldSrc has no nav in the air, so a flier flies the ground nav at a height.
+- **Moved by velocity.** `MOVETYPE_FLY` + `FL_FLY`, no gravity. The mover (`CCreatureFly`, beside `CCreatureImprov`)
+  sets `pev->velocity` 30 times a second, eased (no snapping from one heading to another); the engine moves it each frame
+  and clips it on the world, and players' games smooth it. It never sets the origin each think (only a spawn spot inside
+  something, the once-a-second "inside geometry" fix-up and the stuck escape's start use `UTIL_SetOrigin`).
+- **Route.** The ground nav path, each corner flown at the **height band**: the floor there plus the type's
+  `cruise_height`, as far as its hull goes up from there (a hull trace, so a ceiling, a beam or a CLIP lid caps it), never
+  so low its feet touch the floor. A later corner its hull reaches straight is taken at once (5 times a second), so it
+  doesn't fly every corner. Path searches share the creatures' budget (2 a frame); no path backs off 1, 2, 4, 8 s.
+  Ladders in the nav are shafts it may fly up (by their length).
+- **Direct flight.** Straight in 3D whenever a trace with its own hull says the line to the goal is clear (5 a second).
+- **Avoidance.** A hull feeler ahead (0.45 s of its speed, 48-180 units) 10 times a second; shut, it tries four ways round
+  (40° up, down, left, right) and steers to the most open, pushed off the wall it saw. Fliers keep 80 units from each other.
+  A slight bob (6 units). Pressed against a mode's `ls_barricade` (a gate), it isn't stuck: it waits there like the walkers,
+  and Last Stand's gate damage counts it.
+- **Stuck watch** (once a second, while it's trying to go somewhere): no headway (16 units closer, or 64 moved) for 3 s,
+  then every 3 s: off to a free spot 96-256 units away its hull can fly straight to, then a fresh route. 9 s with no way to
+  whom it's after: it leaves them be 10 s (a hunter picks the next). **20 s: removed** (`ls_creature_stuck` log line,
+  counted in `ls_creature stats`).
+- **Hulls.** The world sees a monster with the player hull that fits its size (`SV_HullForEntity`: up to 36 wide, 72 tall
+  the standing hull, 36 the crouched one). The controller is 32 × 72 (`-16 -16 -8` / `16 16 64`), the stukabat 32 × 36
+  (`-16 -16 -4` / `16 16 32`): it can't fit a gap smaller than a crouching player. Every hull trace in the mover uses the
+  same hull at the box's middle, so what it tests is what the engine moves.
+- **Hovering** (a ranged flier, or any with `hover_range`): it keeps its range from the target (`hover_range` min-max,
+  else 35-70 % of `attack_range`), at the band over them, drifting round them a little each half second (round the other
+  way when a wall's in the way). It fires a volley when it sees them and the line is clear, holding still in the air for it;
+  half the time after a volley it moves to a spot within 140-320 units they can't see for 1.2-2.4 s, then comes back out.
+- **Swooping** (a biter): it closes in at the band; within 480 units with a clear hull line to them it dives straight at
+  their chest (20 % faster), bites on the way through (reach in 3D: 1.5 × `attack_range` from its middle), then pulls up -
+  half the time to the ceiling over it (`roost`) for 1-2.5 s, else to a point 180-300 units away - and comes again.
+- **Roosting** (`roost = 1`): with nobody to fight it hangs under the ceiling over it or over its home (a hull trace up, as
+  the barnacle finds its own; not the sky, not a CLIP lid with open air over it, 96+ over the floor). A map-placed one that
+  isn't a hunter starts hanging there. Noticing someone, it lets go and drops into the air.
+- **Wings.** Every 1.1-1.9 s while it flies: `snd_fly` (if the type has one and the file exists) and a noise of 900 units
+  (600 slow) in `LastNoise`, which the bots hear whether or not the server has the sound file.
+- **Death.** It falls (`MOVETYPE_TOSS`, gravity back on) and lies where it lands.
+- **Projectiles** (`ls_creature_ball`, any ranged type with `projectile = 1` and its sprite present): a sprite moved by velocity
+  (`projectile_speed`), aimed at the target's body when fired (no lead), with the type's `spread`. It hits the first solid
+  thing or player it touches (`DMG_ENERGYBEAM`, the creature as the attacker) and passes through its own side
+  (`pfnShouldCollide`, and its owner). Lifetime 2200 units' travel (1-6 s). At most 64 in flight, and none while fewer
+  than 120 edicts are free. `volley = N` fires N shots a fifth of a second apart (traces or balls).
+- **Head damage** (`head_damage`): a type's own multiplier for a head hit. Models whose hitboxes all have group 0
+  (Half-Life's controller and stukabat: the engine never reports a head) count a hit within 24 units of their head bone
+  (the first bone named "...head..."). 0 (the default) leaves the model's own: Half-Life's hitgroups, head × 3.
+- **Animation.** The type's `anim_idle` while it hovers, `anim_run` as it flies; a model with `forward`, `backward`,
+  `left`, `right`, `up` and `down` sequences (the controller) plays the one for the way it's moving relative to its
+  facing. Hanging: `Land_ceiling` first when the model has it, then `anim_roost` (empty: by its IDLE activity, the
+  stukabat's hanging fidgets, a new pick each time one ends). Dropping: its FALL sequence. `ls_creature_debug 4` prints
+  every choice with the sequence's name (and `ls_creature_flylog 1` logs each one as `LSFLY ... seq`).
+- **Debug and stats.** `ls_creature stats [reset]` prints fliers spawned, engaged (within 20 s), died (to players), escapes,
+  removed stuck, hull checks and how many started inside something, and projectiles fired / hit / hit on a target moving
+  across the line over 100 u/s / refused / most in flight. `ls_creature_flylog 1` writes `LSFLY` lines to the server log
+  (spawn, engage, seq, escape, gives up, removed, solid, died with who did it, each ball's end) for sims.
+
 ## 2. The data file: creatures.ini
 
 Path: cvar `ls_creature_file`, default `addons/amxmodx/configs/gamemodes/creatures.ini` (shipped from
@@ -176,6 +231,18 @@ tier2_hp = 1                ; health times for the tier (1 = the mode scales hea
 tier3_skin = -1
 tier3_body = -1
 tier3_hp = 1
+movement = walk             ; walk | fly (creature_fly.cpp)
+cruise_height = 128         ; fly: how high over the floor it flies (capped by the ceiling), 32-1024
+hover_range = 0 0           ; fly: the distance it keeps from its target, min max (0 0 = it closes in); one number = that +-20 %
+roost = 0                   ; fly: hangs from a ceiling until it notices someone
+flock = 1                   ; how many a wave brings together ("3 5": 3 to 5), 1-8
+projectile = 0              ; ranged: a visible ball with travel time (ls_creature_ball) instead of a hit at once
+projectile_speed = 600      ; units a second, 50-3000
+projectile_sprite =         ; sprites/<name>.spr ("" = sprites/xspark4.spr; the spitter's is sprites/bigspit.spr)
+volley = 1                  ; ranged: shots an attack, a fifth of a second apart (1-8)
+head_damage = 0             ; times damage to the head (0 = the model's own: Half-Life's hitgroups, x3)
+anim_roost =                ; fly: hanging (empty: by its IDLE activity)
+snd_fly =                   ; fly: wings, now and then while it flies
 ls = model=models/zombie.mdl anims=walk run attack1 die   ; the plan's backend form also works
 mm = monster_zombie         ; ignored by the fork (the kit's MonsterMod mapping)
 bot = zombie_classic        ; ignored by the fork (the kit's bot-zombie fallback)
@@ -193,6 +260,13 @@ Built-in types:
 | `turret` | mechanical | doesn't move, ranged 6 × 4/s @ 1200, all-round sight; `sentry.mdl` |
 | `boss` | boss | 3000 hp, melee 60, chases; `garg.mdl` at scale 0.7 (the hull stays player-sized) |
 | `headcrab` | infected | 25 hp, small (36 tall), melee 8 by leaping (`anim_attack jump`); `headcrab.mdl` |
+| `controller` | alien | flier: 140 hp, 260/140, hovers 300-700 from its target at 192 over the floor, volleys of 3 energy balls (12 each, 520 u/s, every 2.2 s, from 1100), head × 2 (by its head bone); `controller.mdl` only |
+| `stukabat` | alien | flier: 40 hp, fast (420), swoops and bites 10, roosts, flocks of 3-5 in waves, crouch-sized hull; `stukabat.mdl` only (Half-Life cut the monster; its own sequences: see §8). Bird and bite sounds (the model has none) |
+
+The fliers list only their Half-Life model: a server without it doesn't load the type (a floating hostage would be
+silly), and a wave's stand-in comes instead (the spitter for the controller, the runner for the stukabat). The spitter
+has `projectile_sprite = sprites/bigspit.spr` but `projectile = 0`, so it plays as before; `projectile = 1` in
+creatures.ini (or the Studio) gives it the glob.
 
 **Models.** Each type lists Half-Life's own model first (`valve/models/zombie.mdl` and the like, from the shared depot most CS
 installs have; the engine finds `valve/` files from `cstrike`). If that file is missing, `models/hostage.mdl` stands in with a
@@ -236,9 +310,11 @@ or body where the model has one. A tier is set at spawn (`tier=2`); enrage happe
 | `target <entity\|all\|type> <entity index\|0>` | attack this player (0 = choose itself) |
 | `behave <entity\|all\|type> <idle\|wander\|patrol\|guard\|chase\|flee> [x y z]` | new behavior (and home) |
 | `adopt <classname> [type]` | register someone else's monsters (see §5) |
-| `list` / `types` / `reload` | |
+| `list` / `types` / `reload` | (" flies" on a flier's line) |
+| `info <type>` | for plugins (ls_cmd): cvar `ls_creature_q` = `known=1 fly=1 roost=1 flock=3-5 ready=1 projectile=1` (`ready`: precached this map), or `known=0` |
+| `stats [reset]` | fliers and projectiles this map (§1, Fliers) |
 
-Cvars: `ls_creature_ver` (3: the `spread` key and `attack = shockwave`; 2: state in iuser3), `ls_creature_file`, `ls_creature_precache`, `ls_creature_max`,
+Cvars: `ls_creature_ver` (5: fliers, `ls_creature_ball`, `ls_creature info`; 3: the `spread` key and `attack = shockwave`; 2: state in iuser3), `ls_creature_flylog` (1: `LSFLY` lines in the log), `ls_creature_q` (`info`'s answer), `ls_creature_file`, `ls_creature_precache`, `ls_creature_max`,
 `ls_creature_budget`, `ls_creature_debug` (1 beams for mode/target, 2 path debug, 3 console lines), `ls_creature_last`,
 `ls_creature_alive`, `ls_creature_frags` (0: kills don't add score).
 
@@ -296,6 +372,18 @@ Coordinated with W2 (TOOLS-NOTES.md, "Agent Y: Creatures"):
   creatures.
 - Creatures treat bots as players: they see, hear, chase and hit them. Their sounds are recorded per creature
   (`LastNoise`) rather than sent as bot game events, because stock event code assumes a player source.
+- **Fliers** (`cs_bot_ls_modes.cpp`, `cs_bot_ls_nades.cpp`):
+  - A bot never walks at one: a knife-only bot leaves fliers out of its pick unless one is within 100 units (diving at it),
+    steps back from one closer than 160 and swings when it's in reach.
+  - Wings heard (a flier's `LastNoise` within its reach, under 1.5 s old) make it a target without the view-cone test: the
+    bot turns and looks up for it. With nothing in sight, wings heard within 1500 get a look that way (up).
+  - Last Stand's HE grenades leave fliers out of the packs they aim at.
+  - A creature's ball (`ls_creature_ball`) coming at it within 0.8 s and 44 units of its line: a sidestep out of the line
+    with the trigger let go (35 % of the time, up to 85 % for the best; once a ball), as a person does when they see one.
+  - Last Stand's overrun rule leaves fliers out (they come in over the base and can't hold its floor).
+  - **Air watch** (Last Stand): `ls_mode airwatch <x> <y> <z> [secs]` (gm_components sends the first air spawner when the
+    wave can bring fliers, `airwatch off` otherwise; without it the brain uses where the last flier appeared, for 60 s). One
+    CT bot (the first to have nothing in sight; another when it dies) looks there half the time while nothing is in sight.
 
 ## 6. MonsterMod Redo through an adapter
 
@@ -331,12 +419,13 @@ Refreshed for 1.2 (2026-12-06). Done since this list was first written:
 
 Still left:
 - **Bosses**: phases and summons. The boss type is a big melee creature that enrages; no phase changes yet.
-- **Flying and swimming** creatures (no nav mesh in the air or water), and teleporting, support and summoning specials
-  (the `special` category is reserved for them).
+- **Swimming** creatures (no nav in water), and teleporting, support and summoning specials (the `special` category is
+  reserved for them). Fliers are done (§1, Fliers); they can't find a way that exists only in the air (over a pit with no
+  floor under it): the direct-line rule covers short cases and the stuck watch the rest.
 - **Turrets**: real yaw/pitch bone controllers and a deploy animation; the whole model still turns as it sweeps.
 - **Breaking barricades on purpose**: attack the blocking `func_breakable`/`ls_barricade` when a path fails. Only what's
   right in front gets smashed now.
-- **Projectiles** for spitters (a visible glob with travel time): a ranged attack hits when it's made. Gibs on death.
+- Gibs on death. (Projectiles are done: `projectile = 1`, §1.)
 - **Our own creature models** (4 + boss) as first candidates; the types use Half-Life's models (and stand-ins) today.
 - **Custom behaviors** through Game Mode Studio nodes beyond spawning, targeting and the creature events.
 - **Bots**: `ls_mode enemyclass @creatures` (§5, proposed), so bots read the registry for adopted and passive creatures too.
@@ -365,6 +454,57 @@ Sim copies of the playtest server (`~/loner-strike-sim/creatures/`: `ls_crec.amx
   the swing's first frame, where the 0.25 s sample window still holds the run-up; about 3 % are later in the swing.
 - **Walk/run feet vs ground:** about 10–16 % off at the median, before and after. The HL zombie has only a walk (72
   u/s), played at up to 4×.
+
+## 7d. Measured: fliers (2026-12-11)
+
+Bench sims (testbench_ubuntu, Linux HLDS, `~/flysim` with `flyrun.sh`, `gm_lstsim` and `flyan.py` in the agent's
+scratchpad), Last Stand waves 12-16, 8 bots, Normal, 3 runs each on ls_outpost and ls_lab. Neither map has air
+spawners yet: the runs used a test components file (ls_outpost: three air spawners at z 330 just inside the west, east
+and south walls; ls_lab: two under the broken skylight at z 330). Each run jumps to wave 12 with $16000 start money,
+and a stand that falls starts again at the next wave (`lstsim_upto 16`), so every wave 12-16 is played once a run:
+8 bots don't hold waves 12-16 at Normal on either map (they lose to the walkers: fliers did 7-19 % of the damage).
+
+| | ls_outpost (3 runs) | ls_lab (3 runs) | all |
+|---|---|---|---|
+| fliers spawned (controller / stukabat) | 74 (25 / 49) | 64 (21 / 43) | 138 |
+| inside geometry (hull trace at the origin, once a second) | 0 of 2271 | 0 of 1986 | 0 of 4257 |
+| removed stuck (20 s) | 0 (1 escape) | 0 (1 escape) | 0 |
+| engaged within 20 s | 93 % | 97 % | 95 % |
+| killed by bots' guns | 70 % | 48 % | 60 % |
+| ... of those the base didn't take with it when it fell | 95 % | 69 % | 83 % |
+| killed by the bots' airstrike power-ups | 0 | 14 | 14 |
+| flier share of all creature damage | 13 % | 10 % | 11 % |
+| balls hitting a target moving across the line (> 100 u/s) | 12 % | 8 % | 10 % (54 of 526) |
+| balls hitting at all (bots mostly stand to shoot) | 54 % | 48 % | 51 % |
+
+"Swept away" are fliers still alive when the stand fell (the round restart releases them) - the bots' guns resolved 83
+of the 100 fliers that ended in a held fight, the bots' airstrike 14 more, turrets 3. **32 players** (ls_outpost, 31
+bots, `lst_fliers 2`, waves 13-14): 397 edicts at most of 2265, 6 balls in flight at most, none refused, 20 of 21 fliers
+killed by players. **Animations** shown: controller float (hover), forward, backward, left, right, up, down, attack1,
+die1; stukabat Hover, Flying_cycler, Attack_claw, Flinch_small, Death_fall_simple, Land_ceiling, fall_cycler (the drop),
+Subtle_fidget / Preen_fidget / Swing_fidget (hanging; a passive one in ls_lab's hangar).
+**Rerun for the kill bar** (the 8-bot runs lost most waves, and fliers alive when a base falls go with it): 12 bots,
+one step easier (`lst_difficulty 0`, Easy), the same air spawners and re-jumps, 3 runs per map. The stand still
+doesn't hold 12-16 throughout (held: ls_outpost 12/14, 12/13/14, 12/13/15; ls_lab 12/15, 12/15, 12/14): 13 and 16
+fall most often. 8 bots from wave 1 with the whole economy (Easy, ls_outpost) held 1-12 and fell on 13.
+
+| | ls_outpost | ls_lab | all |
+|---|---|---|---|
+| fliers spawned (controller / stukabat) | 101 (38 / 63) | 131 (21 / 110) | 232 |
+| inside geometry / removed stuck | 0 of 3815 / 0 | 0 of 5878 / 0 | 0 / 0 (3 escapes) |
+| engaged within 20 s | 100 % | 100 % | 100 % |
+| killed by bots (of all spawned) | 79 % | 76 % | 77 % |
+| killed by bots (of those not swept away by a falling base) | 91 % | 100 % | 96 % |
+| flier share of creature damage | 16 % | 20 % | 18 % |
+| balls hitting a target moving across (> 100 u/s) | 10 % | 8 % | 9 % (61 of 683) |
+
+**Normal Last Stand unchanged** (ls_outpost waves 1-10, no air spawners, 8 bots, 2 runs each, the base = dr-120 869b3ebc
+brain + test-120 e7df79e26 plugins): base held 8 and 9 waves (fell on 9 and 10), the new build 6 and 10 (fell on 7, held
+all 10); wave times 1-6 base 29-92 s, new 35-70 s. The new build's short run lost three bots to wave 6's hound pack and
+fell in wave 7 (the babygarg); nothing the fliers changed runs in a wave without fliers (the bots' ball sidestep, wing
+looks and air watch wait for a flier or a ball), so with 2 runs a side this is the spread the base shows too.
+The sim tools are kept in `~/loner-strike-sim/fliers/` (flyrun.sh starts the server with `-nomaster`).
+Not measured by sims: how smooth the flight looks in a player's game (NEEDS-A-PERSON).
 
 ## 7c. Half-Life model versions (HL25)
 
@@ -482,6 +622,68 @@ by name. `sentry.mdl` has no activities, so the turret names its sequences (`spi
 | 3 | deploy | 0 | 20 | 8 | no | 0 |
 | 4 | retire | 0 | 10 | 8 | no | 0 |
 | 5 | die | 0 | 15 | 21 | no | 0 |
+
+**The fliers' models** (checked 2026-12-11 from Steam's current valve/models: controller.mdl 187652 bytes, CRC
+ff9d759c; stukabat.mdl 205936 bytes, CRC 19ffad97, also what HLDS has). Half-Life cut the stukabat monster but shipped
+its model, and its sequences do cover a flier: a hang from the ceiling (`Land_ceiling`, then the IDLE fidgets
+`Subtle_fidget`/`Preen_fidget`/`Swing_fidget`, which are hanging poses), `Flying_cycler`, `Hover`, `Attack_claw` and
+`Dive_cycler`, `fall_cycler` (the drop) and `Death_fall_simple`/`Death_fall_violent`. Its events 8/9 (wing beats) are
+server-side events Half-Life never handled; we play the wings ourselves (`snd_fly`). The controller's directional
+sequences (`forward` ... `down`) have no activity, so the flier code looks them up by name. Both models' hitboxes are all
+group 0: no head hits from the engine (see `head_damage`). The stukabat has no sounds in Half-Life; the type uses a bird's
+(`boid/`) and a bite.
+**controller.mdl** (19 sequences, all of them)
+
+| # | name | activity | fps | frames | loops |
+|---|---|---|---|---|---|
+| 0 | attack1 | RANGE_ATTACK1 | 15 | 51 | yes |
+| 1 | attack2 | RANGE_ATTACK1 | 15 | 51 | yes |
+| 2 | throw | MELEE_ATTACK1 | 20 | 46 | no |
+| 3 | idle2 | MELEE_ATTACK1 | 15 | 51 | yes |
+| 4 | block | MELEE_ATTACK1 | 15 | 26 | no |
+| 5 | shoot | RANGE_ATTACK2 | 30 | 71 | no |
+| 6 | flinch1 | SMALL_FLINCH | 20 | 9 | no |
+| 7 | flinch2 | BIG_FLINCH | 20 | 41 | no |
+| 8 | fall | - | 15 | 21 | yes |
+| 9 | forward | - | 15 | 19 | yes |
+| 10 | backward | - | 15 | 26 | yes |
+| 11 | up | - | 15 | 24 | yes |
+| 12 | down | - | 15 | 28 | yes |
+| 13 | right | - | 15 | 21 | yes |
+| 14 | left | - | 15 | 21 | yes |
+| 15 | float | IDLE | 15 | 31 | yes |
+| 16 | walk | WALK | 15 | 31 | yes |
+| 17 | run | RUN | 15 | 31 | yes |
+| 18 | die1 | DIESIMPLE | 20 | 51 | no |
+
+**stukabat.mdl** (24 sequences, all of them)
+
+| # | name | activity | fps | frames | loops |
+|---|---|---|---|---|---|
+| 0 | Land_ceiling | STAND | 12 | 41 | no |
+| 1 | Land_ground | LAND | 30 | 56 | no |
+| 2 | Attack_bomb | RANGE_ATTACK1 | 20 | 26 | no |
+| 3 | Attack_claw | RANGE_ATTACK2 | 12 | 14 | no |
+| 4 | Dive_cycler | RANGE_ATTACK2 | 15 | 7 | no |
+| 5 | Death_fall_simple | DIESIMPLE | 12 | 41 | no |
+| 6 | Death_fall_violent | DIEVIOLENT | 12 | 51 | no |
+| 7 | fall_cycler | FALL | 15 | 21 | no |
+| 8 | Flinch_big | BIG_FLINCH | 12 | 16 | no |
+| 9 | Flinch_small | SMALL_FLINCH | 12 | 9 | no |
+| 10 | Flying_cycler | FLY | 35 | 26 | yes |
+| 11 | Flying_turn_left | FLY_LEFT | 12 | 11 | no |
+| 12 | Flying_turn_right | FLY_RIGHT | 12 | 11 | no |
+| 13 | Hover | HOVER | 30 | 8 | yes |
+| 14 | Die_on_ground | DIESIMPLE | 24 | 41 | no |
+| 15 | Flinch_on_ground | - | 12 | 9 | no |
+| 16 | Eat_on_ground | EAT | 12 | 61 | yes |
+| 17 | Disply_fidget_on_ground | CROUCHIDLE | 12 | 46 | yes |
+| 18 | Subtle_fidget_on_ground | CROUCHIDLE (w 5) | 12 | 21 | no |
+| 19 | Ground_walk | WALK | 14 | 17 | yes |
+| 20 | Subtle_fidget | IDLE (w 5) | 12 | 21 | yes |
+| 21 | Preen_fidget | IDLE | 12 | 31 | no |
+| 22 | Swing_fidget | IDLE (w 2) | 12 | 16 | no |
+| 23 | Take_off_from_land | LEAP | 12 | 31 | no |
 
 **hostage.mdl** (129 sequences; only those with an activity, plus walk/run names)
 

@@ -221,6 +221,7 @@ new const SETTINGS[][SettingData] =
 	{ "lst_shopkeeper",        "Shopkeeper",          "barney gman none",          "Barney|G-Man|Nobody (next map)",        CAT_MATCH, SC_MODE, "" },
 	{ "lst_buy_anywhere",      "Buy anywhere",        "0 1",                       "Off|Between waves",                     CAT_MATCH, SC_MODE, "" },
 	{ "lst_creatures",         "Enemies",             "1 0",                       "Creatures (next map)|Zombie bots",      CAT_MATCH, SC_MODE, "" },
+	{ "lst_fliers",            "Flying creatures",    "0 1 2",                     "Off|Round table|Earlier",               CAT_MATCH, SC_MODE, "" },
 	{ "deathrun_giveusp",      "Runners get a USP",   "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },
 	{ "dr_bot_traps",          "Bot springs traps",   "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
 	{ "dr_bot_trap_chance",    "Bot trap eagerness",  "15 35 70",                  "Low|Normal|High",                       CAT_BOT, SC_MODE, "" },

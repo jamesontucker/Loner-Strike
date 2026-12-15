@@ -12,10 +12,12 @@ import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const MOVES = ["idle", "walk", "run", "attack", "flinch", "die"];
+/** a flier's too: hanging from its ceiling (anim_roost) */
+const FLIER_MOVES = [...MOVES, "roost"];
 /** the brain's renderamt for a glow shell (creature.cpp Setup) */
 const SHELL_AMOUNT = 12;
 
-export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale, shellOver, animScale = 1, waiting = false, camera = "creature" }: { look: ModelLook; skin: number; glow: Vec3; fallbackGlow: Vec3; scale: number; shellOver?: { color: Vec3; amount: number } | null; animScale?: number; /** the next type's model is still being looked up */ waiting?: boolean; /** whose camera angle is remembered (ModelView) */ camera?: string }) {
+export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale, shellOver, animScale = 1, waiting = false, camera = "creature", flies = false }: { look: ModelLook; skin: number; glow: Vec3; fallbackGlow: Vec3; scale: number; shellOver?: { color: Vec3; amount: number } | null; animScale?: number; /** the next type's model is still being looked up */ waiting?: boolean; /** whose camera angle is remembered (ModelView) */ camera?: string; /** a flier: its roost has a button too */ flies?: boolean }) {
   const item = look.model!;
   const key = `${item.folder}/${item.path}`;
   // the model on show, with the item it came from: while the next one loads (switching types
@@ -57,9 +59,11 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
   // (a tier's or enraged look over the type's own tint)
   const shell = shellOver ?? (color ? { color, amount: SHELL_AMOUNT } : null);
   const seqName = seq != null ? look.sequences?.[seq]?.name : null;
-  const once = move >= 3;
+  // (attack, flinch, die play once; a roost hangs on)
+  const once = move >= 3 && move <= 5;
   // no run of its own: the game plays the walk faster (ResolveAnims)
-  const runIsWalk = move === 2 && look.noRun;
+  // (a flier's wing beat follows its speed: no sped-up walk)
+  const runIsWalk = move === 2 && look.noRun && !flies;
   return (
     <div className="cs-preview">
       <div className="cs-preview-view">
@@ -87,11 +91,11 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
         )}
       </div>
       <div className="cs-moves" role="group" aria-label={tx("play")}>
-        {MOVES.map((m, i) => {
+        {(flies ? FLIER_MOVES : MOVES).map((m, i) => {
           const p = look.picks?.[i];
           const none = p?.seq == null;
           return (
-            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
+            <button key={m} type="button" className={`btn small${move === i ? " primary" : ""}`} aria-pressed={move === i} disabled={none} title={none ? tx("modelNothingGameWould") : i === 2 && look.noRun && !flies ? tx("noRunOwnPlays") : tx("plays", { name: look.sequences?.[p!.seq!]?.name ?? "" })} onClick={() => setMove(i)}>
               {tx(m)}
             </button>
           );
@@ -99,7 +103,7 @@ export default function CreaturePreview({ look, skin, glow, fallbackGlow, scale,
       </div>
       <p className="cs-note">
         {seqName ? <><Trans t={tx} k="playing" vars={{ seqName, how: runIsWalk ? tx("spedModelNoRun") : look.picks?.[move]?.how === "activity" ? tx("picked") : look.picks?.[move]?.how === "player" ? tx("playerModelName") : "" }} /></> : tx("nothingPlay")}
-        {look.noRun && move !== 2 && tx("noRunAnimationRuns")}
+        {look.noRun && move !== 2 && !flies && tx("noRunAnimationRuns")}
         {color && (on(glow) ? tx("tintedGame") : tx("tintedStandModelPlays"))}
         {scale !== 1 && tx("drawn", { scale })}
       </p>

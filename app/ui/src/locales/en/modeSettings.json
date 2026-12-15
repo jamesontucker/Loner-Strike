@@ -764,6 +764,14 @@
       "3": "Nightmare"
     }
   },
+  "lst_fliers": {
+    "name": "Flying creatures",
+    "options": {
+      "0": "Off",
+      "1": "Round table",
+      "2": "Earlier"
+    }
+  },
   "lst_revive": {
     "name": "Revive time",
     "options": {

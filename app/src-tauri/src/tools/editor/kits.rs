@@ -376,7 +376,68 @@ pub fn check_kit(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
             out.push(issue(Level::Warning, "kit-too-many", format!("{name} uses {} {} at most; the map has {n}.", c.max.unwrap_or(0), c.classname)));
         }
     }
+    out.extend(airspace(doc, kit));
     out
+}
+
+/// The wave spawner fliers come in from (gm_components wt_air).
+const AIR_SPAWNER: &str = "ls_wave_spawner";
+/// A spawner this high over the floor is in the air without air=1 (gm_components wt_air).
+pub const AIR_HEIGHT: f64 = 96.0;
+
+/// A wave spawner fliers come in from: `air` = 1, or placed 96+ units over the floor (only when
+/// the map's brushes are here to say where the floor is: a components pack over a compiled map
+/// has none, so there it's the key alone).
+fn air_spawner(e: &Entity, scan: Option<&crate::editor::checks::scan::Scan>) -> bool {
+    // (the plugin reads it as a number: anything but 0)
+    let key = e.get("air").map(str::trim).unwrap_or("");
+    let digits: String = key.strip_prefix(['-', '+']).unwrap_or(key).chars().take_while(char::is_ascii_digit).collect();
+    if digits.bytes().any(|b| b != b'0') {
+        return true;
+    }
+    match (scan, e.origin()) {
+        (Some(scan), Some(o)) => crate::editor::checks::things::floor_below(scan, o, AIR_HEIGHT).is_none(),
+        _ => false,
+    }
+}
+
+/// Fliers in a mode the map is made for (a kit naming a built-in flier, like Last Stand's
+/// controller and stukabat) and no spawner up in the air for them: a note that they'll come as
+/// their stand-ins on the ground. Only once the map has wave spawners (the kit's count asks for
+/// those first).
+fn airspace(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
+    use crate::tools::creatures;
+    let fliers: Vec<creatures::Creature> = kit.creatures.iter().filter_map(|n| creatures::builtin(n)).filter(|t| t.movement == "fly").collect();
+    if fliers.is_empty() || !kit.components.iter().any(|c| c.classname == AIR_SPAWNER) {
+        return vec![];
+    }
+    let mode = &kit.mode.id;
+    let spawners: Vec<&Entity> = doc
+        .entities
+        .values()
+        .filter(|e| e.classname() == AIR_SPAWNER || (e.classname() == "ls_marker" && for_mode(e, mode) && e.get("kind").map(str::trim) == Some(AIR_SPAWNER)))
+        .collect();
+    if spawners.is_empty() {
+        return vec![];
+    }
+    let scan = (!doc.brushes.is_empty()).then(|| crate::editor::checks::scan::Scan::new(doc));
+    if spawners.iter().any(|e| air_spawner(e, scan.as_ref())) {
+        return vec![];
+    }
+    let plural = |t: &creatures::Creature| format!("{}s", t.display.to_lowercase());
+    let and = |v: Vec<String>| match v.len() {
+        0 => String::new(),
+        1 => v[0].clone(),
+        n => format!("{} and {}", v[..n - 1].join(", "), v[n - 1]),
+    };
+    let stand_ins: Vec<String> = fliers.iter().filter_map(|t| creatures::stand_in(&t.name)).filter_map(creatures::builtin).map(|t| plural(&t)).collect();
+    let fliers_text = and(fliers.iter().map(plural).collect());
+    let comes = if stand_ins.len() == fliers.len() { format!("{fliers_text} will come as {} there", and(stand_ins)) } else { format!("{fliers_text} will come as their stand-ins on the ground there") };
+    vec![issue(
+        Level::Info,
+        "kit-no-air",
+        format!("{}: this map has no airspace for fliers (no {AIR_SPAWNER} with air=1 or placed {AIR_HEIGHT} units or more over the floor), so {comes}. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.", kit.mode.name),
+    )]
 }
 
 /// The live checks for every mode the map is made for.
@@ -555,5 +616,60 @@ pub mod tests {
         assert_eq!(codes, vec!["kit-key", "kit-key", "kit-too-many", "kit-path", "kit-path"], "{iss:#?}");
         assert!(iss[0].message.contains("a number from 1 to 99"), "{}", iss[0].message);
         assert!(iss[1].message.contains("one of north, south"), "{}", iss[1].message);
+    }
+
+    /// Last Stand's fliers (controller, stukabat) come in from spawners up in the air: a map with
+    /// wave spawners but none with air=1 or 96+ units over the floor gets a note that they'll
+    /// come as spitters and runners; the shipped kit says so too.
+    #[test]
+    fn fliers_need_airspace() {
+        use crate::editor::doc::Material;
+        use crate::editor::math::v3;
+        use crate::editor::ops::make_box;
+        let text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/game/kits/laststand.kit.json")).unwrap();
+        let kit = parse(&text).unwrap();
+        assert!(kit.creatures.iter().any(|c| c == "controller") && kit.creatures.iter().any(|c| c == "stukabat"));
+        assert!(kit.components.iter().any(|c| c.classname == "ls_wave_spawner" && c.note.contains("air=1")));
+        let no_air = |d: &MapDocument| check_kit(d, &kit).into_iter().filter(|i| i.code == "kit-no-air").collect::<Vec<_>>();
+        let spawner = |d: &mut MapDocument, class: &str, keys: &[(&str, &str)]| {
+            let mut e = Entity::new(class);
+            for (k, v) in keys {
+                e.keys.push((k.to_string(), v.to_string()));
+            }
+            d.insert_entity(e)
+        };
+        // no spawners yet: the count asks for one first
+        let mut d = MapDocument::new();
+        assert!(no_air(&d).is_empty());
+        // one on the ground (a components pack: no brushes, so the key alone says)
+        spawner(&mut d, "ls_wave_spawner", &[("origin", "0 0 500")]);
+        let n = no_air(&d);
+        assert_eq!(n.len(), 1, "{n:?}");
+        assert_eq!(n[0].level, Level::Info);
+        assert!(n[0].message.contains("no airspace for fliers") && n[0].message.contains("controllers and stukabats will come as spitters and runners"), "{}", n[0].message);
+        // air=1 on any spawner (or on the kit's marker for this mode): fine
+        let mut d2 = d.clone();
+        spawner(&mut d2, "ls_wave_spawner", &[("origin", "0 0 0"), ("air", "1")]);
+        assert!(no_air(&d2).is_empty());
+        let mut d3 = d.clone();
+        spawner(&mut d3, "ls_marker", &[("kind", "ls_wave_spawner"), ("mode", "laststand"), ("origin", "0 0 0"), ("air", "1")]);
+        assert!(no_air(&d3).is_empty());
+        let mut d4 = d.clone();
+        spawner(&mut d4, "ls_marker", &[("kind", "ls_wave_spawner"), ("mode", "othermode"), ("air", "1")]);
+        assert_eq!(no_air(&d4).len(), 1, "another mode's marker doesn't count");
+        let mut d5 = d.clone();
+        spawner(&mut d5, "ls_wave_spawner", &[("air", "0")]);
+        assert_eq!(no_air(&d5).len(), 1);
+        // with the map's brushes: a spawner 96+ over the floor is up in the air, one on it isn't
+        let mut m = MapDocument::new();
+        m.insert_brush(make_box(v3(-512.0, -512.0, -16.0), v3(512.0, 512.0, 0.0), "CRATE"));
+        m.add_material(Material { name: "CRATE".into(), width: 64, height: 64, wad: None });
+        spawner(&mut m, "ls_wave_spawner", &[("origin", "0 0 1")]);
+        assert_eq!(no_air(&m).len(), 1);
+        spawner(&mut m, "ls_wave_spawner", &[("origin", "128 0 160")]);
+        assert!(no_air(&m).is_empty());
+        // a kit without fliers never asks
+        let plain = parse(LAST_STAND).unwrap();
+        assert!(!check_kit(&d, &plain).iter().any(|i| i.code == "kit-no-air"));
     }
 }

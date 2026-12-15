@@ -28,6 +28,55 @@ function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { 
   );
 }
 
+/** A few common values and Custom (a number box) for one value. */
+function Presets({ value, options, onChange, min, max, step = 1, unit, label }: { value: number; options: number[]; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string }) {
+  const preset = options.includes(value);
+  const [custom, setCustom] = useState(!preset);
+  const showBox = custom || !preset;
+  return (
+    <span className="cs-inline cs-presets">
+      <Segmented label={label} values={[...options.map(String), "custom"]} labels={[...options.map(String), tx("fly.custom")]} current={showBox ? "custom" : String(value)} onPick={(v) => (v === "custom" ? setCustom(true) : (setCustom(false), onChange(Number(v))))} />
+      {showBox && <input className="search cs-numbox" type="number" min={min} max={max} step={step} value={Number.isFinite(value) ? value : ""} aria-label={tx("number", { label })} onChange={(e) => onChange(e.target.value === "" ? NaN : Number(e.target.value))} />}
+      {showBox && unit && <span className="muted cs-unit">{unit}</span>}
+    </span>
+  );
+}
+
+/** Two numbers (a range: hover range, flock) from a few common pairs, or Custom (two boxes). */
+function PairPresets({ value, options, onChange, min, max, step = 1, unit, label }: { value: [number, number]; options: { pair: [number, number]; label: string }[]; onChange: (v: [number, number]) => void; min: number; max: number; step?: number; unit?: string; label: string }) {
+  const key = (p: [number, number]) => `${p[0]}-${p[1]}`;
+  const preset = options.some((o) => key(o.pair) === key(value));
+  const [custom, setCustom] = useState(!preset);
+  const showBox = custom || !preset;
+  const box = (i: 0 | 1, name: string) => (
+    <input className="search cs-numbox" type="number" min={min} max={max} step={step} value={Number.isFinite(value[i]) ? value[i] : ""} aria-label={name} onChange={(e) => {
+      const v = e.target.value === "" ? NaN : Number(e.target.value);
+      onChange(i === 0 ? [v, value[1]] : [value[0], v]);
+    }} />
+  );
+  return (
+    <span className="cs-inline cs-presets">
+      <Segmented label={label} values={[...options.map((o) => key(o.pair)), "custom"]} labels={[...options.map((o) => o.label), tx("fly.custom")]} current={showBox ? "custom" : key(value)} onPick={(v) => {
+        if (v === "custom") return setCustom(true);
+        setCustom(false);
+        const o = options.find((x) => key(x.pair) === v);
+        if (o) onChange([...o.pair]);
+      }} />
+      {showBox && (
+        <span className="cs-inline">
+          {box(0, tx("fly.from", { label }))}
+          <span className="muted">–</span>
+          {box(1, tx("fly.to", { label }))}
+          {unit && <span className="muted cs-unit">{unit}</span>}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Projectile sprites Half-Life has (valve/sprites) that read as a shot. */
+const SPRITES = ["sprites/xspark4.spr", "sprites/bigspit.spr", "sprites/hotglow.spr", "sprites/glow01.spr", "sprites/xspark1.spr"];
+
 function Problems({ list }: { list: Problem[] }) {
   if (!list.length) return null;
   return (
@@ -133,8 +182,11 @@ function Section({ title, hint, open, onToggle, problems, children }: { title: s
   );
 }
 
-const SND_KEYS = ["snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die"];
-const ANIM_KEYS = ["anim_idle", "anim_walk", "anim_run", "anim_attack", "anim_flinch", "anim_die"];
+const SND_KEYS = ["snd_idle", "snd_alert", "snd_attack", "snd_hit", "snd_miss", "snd_pain", "snd_die", "snd_fly"];
+const ANIM_KEYS = ["anim_idle", "anim_walk", "anim_run", "anim_attack", "anim_flinch", "anim_die", "anim_roost"];
+/** fly-only: the roost animation (7th) and the wing sound (8th) */
+const ROOST_ANIM = 6;
+const FLY_SND = 7;
 
 export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, onChange }: {
   t: Creature;
@@ -164,6 +216,11 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
   const height = Math.round(t.hull_max[2] - t.hull_min[2]);
   const seqNames = look?.sequences?.map((s) => s.name) ?? [];
   const ranged = t.attack === "ranged";
+  const flies = t.movement === "fly";
+  const pair = (k: "hover_range" | "flock", v: [number, number]) => set(k, v);
+  // (notes about keys whose rows are hidden: under the row that hides them, each once)
+  const once = (l: Problem[]) => l.filter((x, i) => l.findIndex((y) => y.text === x.text) === i);
+  const hoverShown = t.attack !== "melee" || t.hover_range[0] !== 0 || t.hover_range[1] !== 0;
 
   return (
     <div className="cs-form">
@@ -207,21 +264,43 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("healthSpeed", t.moves ? tx("hint.healthRuns", { hp: t.hp, speed: t.speed }) : tx("hint.healthStill", { hp: t.hp }), ["hp", "moves", "speed", "walk_speed"], (
+      {sec("healthSpeed", !t.moves ? tx("hint.healthStill", { hp: t.hp }) : flies ? tx("hint.healthFlies", { hp: t.hp, speed: t.speed }) : tx("hint.healthRuns", { hp: t.hp, speed: t.speed }), ["hp", "moves", "speed", "walk_speed", "movement", "cruise_height", "hover_range", "roost", "flock"], (
         <>
           <Field name={tx("health")} note={tx("playerHas")} problems={p("hp")}>
             {n("hp", tx("health"), { sliderMax: 5000, step: 5 })}
           </Field>
-          <Field name={tx("moves")} note={t.moves ? tx("walksRuns") : tx("staysPutTurret")} problems={p("moves")}>
+          <Field name={tx("moves")} note={!t.moves ? tx("staysPutTurret") : flies ? tx("fly.movesNote") : tx("walksRuns")} problems={p("moves")}>
             <Switch on={t.moves} onChange={(v) => set("moves", v)} label={tx("moves")} />
           </Field>
           {t.moves && (
             <>
-              <Field name={tx("runningSpeed")} note={look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns")} problems={p("speed")}>
-                {n("speed", tx("runningSpeed"), { sliderMax: 600, unit: "u/s" })}
+              {/* (a flier: its own speeds in the air, no ground run or walk) */}
+              <Field name={flies ? tx("fly.chaseSpeed") : tx("runningSpeed")} note={flies ? (ranged ? tx("fly.chaseSpeedRanged") : tx("fly.chaseSpeedNote")) : look?.noRun ? tx("modelNoRunOwn") : tx("playerKnifeRuns")} problems={p("speed")}>
+                {n("speed", flies ? tx("fly.chaseSpeed") : tx("runningSpeed"), { sliderMax: 600, unit: "u/s" })}
               </Field>
-              <Field name={tx("walkingSpeed")} note={tx("nobodyGo")} problems={p("walk_speed")}>
-                {n("walk_speed", tx("walkingSpeed"), { sliderMax: 400, unit: "u/s" })}
+              <Field name={flies ? tx("fly.idleSpeed") : tx("walkingSpeed")} note={flies ? tx("fly.idleSpeedNote") : tx("nobodyGo")} problems={p("walk_speed")}>
+                {n("walk_speed", flies ? tx("fly.idleSpeed") : tx("walkingSpeed"), { sliderMax: 400, unit: "u/s" })}
+              </Field>
+            </>
+          )}
+          <Field name={tx("fly.movement")} note={flies ? tx("fly.flyNote") : tx("fly.walkNote")} problems={once(flies ? p("movement") : p("movement", "cruise_height", "hover_range", "roost", "flock", "snd_fly"))}>
+            <Segmented label={tx("fly.movement")} values="walk fly" labels={[tx("fly.walk"), tx("fly.fly")]} current={t.movement} onPick={(v) => set("movement", v)} />
+          </Field>
+          {flies && (
+            <>
+              <Field name={tx("fly.cruiseHeight")} note={tx("fly.cruiseNote")} problems={p("cruise_height")}>
+                <Presets key={`cruise:${t.name}`} value={t.cruise_height} options={[64, 128, 256]} onChange={(v) => set("cruise_height", v)} min={r("cruise_height").min} max={r("cruise_height").max} unit="u" label={tx("fly.cruiseHeight")} />
+              </Field>
+              {hoverShown && (
+                <Field name={tx("fly.hoverRange")} note={tx("fly.hoverNote")} problems={p("hover_range")}>
+                  <PairPresets key={`hover:${t.name}`} value={t.hover_range} options={[{ pair: [0, 0], label: tx("fly.hoverAuto") }, { pair: [200, 500], label: "200-500" }, { pair: [300, 700], label: "300-700" }]} onChange={(v) => pair("hover_range", v)} min={r("hover_range").min} max={r("hover_range").max} step={25} unit="u" label={tx("fly.hoverRange")} />
+                </Field>
+              )}
+              <Field name={tx("fly.roost")} note={tx("fly.roostNote")} problems={p("roost")}>
+                <Segmented label={tx("fly.roost")} values="1 0" labels={[tx("fly.on"), tx("fly.off")]} current={t.roost ? "1" : "0"} onPick={(v) => set("roost", v === "1")} />
+              </Field>
+              <Field name={tx("fly.flock")} note={tx("fly.flockNote")} problems={p("flock")}>
+                <PairPresets key={`flock:${t.name}`} value={t.flock} options={[{ pair: [1, 1], label: "1" }, { pair: [3, 5], label: "3-5" }]} onChange={(v) => pair("flock", v)} min={r("flock").min} max={r("flock").max} label={tx("fly.flock")} />
               </Field>
             </>
           )}
@@ -245,9 +324,9 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("attack", t.attack === "none" ? tx("hint.neverAttacks") : tx(t.attack === "ranged" ? "damageRanged" : "damageMelee", { damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread"], (
+      {sec("attack", t.attack === "none" ? tx("hint.neverAttacks") : tx(t.attack === "ranged" ? "damageRanged" : "damageMelee", { damage: t.damage }), ["attack", "damage", "attack_range", "attack_rate", "attack_delay", "spread", "projectile", "projectile_speed", "projectile_sprite", "volley"], (
         <>
-          <Field name={tx("attack")} note={ranged ? tx("shootsTraceTracer") : t.attack === "melee" ? tx("hitsCloseAfterWind") : tx("neverAttacks")} problems={p("attack")}>
+          <Field name={tx("attack")} note={ranged ? tx("shootsTraceTracer") : t.attack === "melee" ? tx("hitsCloseAfterWind") : tx("neverAttacks")} problems={ranged ? p("attack") : p("attack", "projectile", "volley")}>
             <Segmented label={tx("attack")} values={limits.attacks.join(" ")} labels={limits.attacks.map((a) => ATTACK_WORDS()[a] ?? a).join("|")} current={t.attack} onPick={(v) => set("attack", v)} />
           </Field>
           {t.attack !== "none" && (
@@ -268,6 +347,32 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
                 <Field name={tx("spread")} note={tx("n0NeverMisses")} problems={p("spread")}>
                   {n("spread", tx("spread"), { step: 0.5, unit: "°" })}
                 </Field>
+              )}
+              {ranged && (
+                <>
+                  <Field name={tx("fly.volley")} note={tx("fly.volleyNote")} problems={p("volley")}>
+                    {n("volley", tx("fly.volley"), { unit: tx("fly.shots") })}
+                  </Field>
+                  <Field name={tx("fly.projectile")} note={tx("fly.projectileNote")} problems={p("projectile")}>
+                    <Segmented label={tx("fly.projectile")} values="1 0" labels={[tx("fly.on"), tx("fly.projectileOff")]} current={t.projectile ? "1" : "0"} onPick={(v) => set("projectile", v === "1")} />
+                  </Field>
+                  {t.projectile && (
+                    <>
+                      <Field name={tx("fly.projectileSpeed")} note={tx("fly.projectileSpeedNote")} problems={p("projectile_speed")}>
+                        {n("projectile_speed", tx("fly.projectileSpeed"), { step: 10, sliderMax: 1500, unit: "u/s" })}
+                      </Field>
+                      <Field name={tx("fly.projectileSprite")} note={checked?.sprite && !checked.sprite.found ? tx("fly.spriteMissing") : tx("fly.spriteNote")} problems={p("projectile_sprite")}>
+                        <select value={t.projectile_sprite || SPRITES[0]} aria-label={tx("fly.projectileSprite")} onChange={(e) => set("projectile_sprite", e.target.value)}>
+                          {[...(SPRITES.includes(t.projectile_sprite) || !t.projectile_sprite ? [] : [t.projectile_sprite]), ...SPRITES].map((x) => (
+                            <option key={x} value={x}>
+                              {x.replace(/^sprites\//, "")}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                    </>
+                  )}
+                </>
               )}
             </>
           )}
@@ -364,7 +469,7 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
         </>
       ))}
 
-      {sec("sounds", tx("n7EventsSounds", { count: t.snd.filter((s) => s.trim()).length }), SND_KEYS, <SoundTable snd={t.snd} reports={checked?.sounds} onChange={(snd) => onChange({ ...t, snd })} />)}
+      {sec("sounds", flies ? tx("fly.eventsSounds", { count: t.snd.filter((s) => s.trim()).length, total: SND_KEYS.length }) : tx("n7EventsSounds", { count: t.snd.slice(0, FLY_SND).filter((s) => s.trim()).length }), SND_KEYS, <SoundTable snd={t.snd} shown={flies || t.snd[FLY_SND] ? SND_KEYS.length : FLY_SND} reports={checked?.sounds} onChange={(snd) => onChange({ ...t, snd })} />)}
 
       {sec("rewards", tx("hint.rewards", { money: t.money, score: t.frags }), ["money", "frags"], (
         <>
@@ -379,9 +484,9 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
 
       {sec("weapons", tx("hint.weapons", { drops: pairsOf(t.drops).length, resists: pairsOf(t.resist).length }), ["drops", "resist"], <WeaponsSection t={t} set={set} problems={p("drops", "resist")} />)}
 
-      {sec("finerPoints", tx("hint.finerPoints"), [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow"], (
+      {sec("finerPoints", tx("hint.finerPoints"), [...ANIM_KEYS, "hull_min", "hull_max", "skin", "body", "fallback_glow", "head_damage"], (
         <>
-          {ANIM_WORDS().map((a, i) => (
+          {ANIM_WORDS().map((a, i) => (i === ROOST_ANIM && !flies && !t.anim[i] ? null :
             <Field key={a} name={tx("animation", { a })} note={look?.picks?.[i]?.seq != null && !t.anim[i] ? tx("gamePlays", { name: look.sequences?.[look.picks[i].seq!]?.name ?? "" }) : undefined} problems={p(ANIM_KEYS[i])}>
               <select value={t.anim[i]} aria-label={tx("animation", { a })} onChange={(e) => onChange({ ...t, anim: t.anim.map((x, j) => (j === i ? e.target.value : x)) })}>
                 <option value="">{tx("pickedGame")}</option>
@@ -408,6 +513,9 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
                 <input className="search cs-numbox" type="number" min={30} max={256} value={height} aria-label={tx("height")} onChange={(e) => onChange({ ...t, hull_min: [t.hull_min[0], t.hull_min[1], 0], hull_max: [t.hull_max[0], t.hull_max[1], Number(e.target.value)] })} />
               </label>
             </span>
+          </Field>
+          <Field name={tx("fly.headDamage")} note={t.head_damage > 0 ? tx("fly.headDamageTimes") : tx("fly.headDamageOwn")} problems={p("head_damage")}>
+            {n("head_damage", tx("fly.headDamage"), { step: 0.5, unit: "×" })}
           </Field>
           <Field name={tx("skin")} note={tx("modelsMoreOne")} problems={p("skin")}>
             {n("skin", tx("skin"), { sliderMax: 8 })}
