@@ -431,6 +431,8 @@ new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[
 // lines waiting to be "typed"
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
 new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
+new g_PendSerial[MAX_PENDING]                // the person's line it answers (g_LineSerial when it was queued)
+new bool:g_SameLine, g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33]   // the person's lines and the answers to the newest (ack_turn)
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
 new g_PendVoice[MAX_PENDING]        // gm_botvoice settled it when it was queued: 1 said (its words filled in then, no typos), 2 typed
 new bool:g_PendAlive[MAX_PENDING]   // alive when it started typing (dying cuts it off)
@@ -4566,6 +4568,7 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 	g_PendRaw[slot] = raw
 	g_PendVoice[slot] = voice
 	g_PendWaited[slot] = 0
+	g_PendSerial[slot] = g_LineSerial
 	if (delay < 0.0)
 		delay = typing_time(text)
 	new Float:now = get_gametime()
@@ -4704,6 +4707,10 @@ public task_say(task)
 	g_PendBot[slot] = 0
 	if (other && !is_user_connected(other))
 		other = 0
+	// (an answer to an older order, still on its way, from a bot that has answered the person's newer one: the
+	// newer answer stands - "im good here" to "everybody come", 9 s on, after its "na im good" to "stack b")
+	if (ack_section(g_PendSec[slot]) && g_PendSerial[slot] != g_LineSerial && g_AnsSerial == g_LineSerial && g_AnsBy[id])
+		return
 
 	new text[LANG_LINE], tag[24]
 	copy(text, charsmax(text), g_PendText[slot])
@@ -7781,7 +7788,6 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 // already - "come here and dance": "follow urself", then "1 sec" and "cant, busy" as the dance waited.
 // News after it answered still goes out, as a later one: on its way after the fight, gave up, couldn't
 // reach them
-new g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33]
 ack_turn(bot, human, const section[] = "")
 {
 	if (human != g_AnsHuman || g_AnsSerial != g_LineSerial)
@@ -7798,6 +7804,15 @@ ack_turn(bot, human, const section[] = "")
 		g_AnsBy[bot] = true
 	}
 	return g_AnsN++ > 0 ? 1 : 0
+}
+
+// How long after the first answer the n-th one comes: the first few a moment apart each, the rest close behind
+// (they type at the same time), so a whole team's answers are in within about 5 s, not trickling into the next order
+Float:ans_gap(n)
+{
+	if (n <= 0)
+		return 0.0
+	return float(min(n, 4)) * random_float(0.6, 1.1) + float(max(n - 4, 0)) * random_float(0.2, 0.4)
 }
 
 // An answer that's news after the bot's first one to the line: going now after the fight, gave up on it,
@@ -9816,14 +9831,14 @@ Float:buy_heard(id, to, plan, Float:extra)
 			// (every one that takes it says so, each a moment after the one before)
 			if (can_answer(b, id) && random_float(0.0, 1.0) < say_yes_odds((to ? 0.85 : 0.45) * talk_rate(b), to != 0))
 			{
-				answer_soon(b, plan == 1 ? "r_buy_save" : plan == 2 ? "r_buy_force" : "r_buy_full", id, true, extra + random_float(0.3, 1.2) + float(took - 1) * random_float(0.7, 1.4))
+				answer_soon(b, plan == 1 ? "r_buy_save" : plan == 2 ? "r_buy_force" : "r_buy_full", id, true, extra + random_float(0.3, 1.2) + ans_gap(took - 1))
 				said = b
 			}
 		}
 		// (and every one that won't says so too: user 2026-12-15: always say no)
 		else if (can_answer(b, id))
 		{
-			answer_soon(b, "r_buy_no", id, true, extra + random_float(0.8, 2.0) + float(took + nos) * random_float(0.7, 1.4))
+			answer_soon(b, "r_buy_no", id, true, extra + random_float(0.8, 2.0) + ans_gap(took + nos))
 			refused = b
 			nos++
 		}
@@ -12463,11 +12478,17 @@ later_run(id)
 {
 	new text[128]
 	copy(text, charsmax(text), g_LaterText[id])
+	new kind = g_Later[id]
 	g_Later[id] = LATER_NONE
 	copy(g_HeardMsg, charsmax(g_HeardMsg), text)
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] later %d ^"%s^"", id, text)
+	// (the rest of a line heard before - "lets all stack b" then, standing still, "together"; "hold b, rush a
+	// when there": still that line, so a bot that answered it doesn't answer again. "now", said for a later
+	// one, is a line of its own)
+	g_SameLine = kind != LATER_WORD
 	heard_intents(id, text, addressed(text), g_LaterTeam[id], false)
+	g_SameLine = false
 }
 
 later_tick(id, Float:now)
@@ -12568,7 +12589,8 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 	new list[3], args[3], places[3][32], targets[3][4], ntargets[3]
 	new n = parse_intents(id, msg, list, args, places, targets, ntargets)
 	g_LineIntents = n
-	g_LineSerial++
+	if (!g_SameLine)
+		g_LineSerial++
 	if (!n)
 		return false
 	// ("circle around me for 2 minutes", "hold b till the bomb is planted": a time on it)
@@ -14563,7 +14585,7 @@ team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 			{
 				new ack[24]
 				req_section(it, ack, charsmax(ack))
-				answer_soon(b, ack, id, team, extra + float(acks++) * random_float(0.7, 1.4))
+				answer_soon(b, ack, id, team, extra + ans_gap(acks++))
 			}
 			if (!group)
 				break
@@ -14571,7 +14593,7 @@ team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 		// (every one that won't says so, in its own words: user 2026-12-15: always say no)
 		else if (sec[0])
 		{
-			answer_soon(b, sec, id, team, extra + 0.8 + float(nos + acks) * random_float(1.0, 2.0))
+			answer_soon(b, sec, id, team, extra + 0.8 + ans_gap(nos + acks))
 			nos++
 		}
 		if (to)
@@ -17760,7 +17782,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 				// (every one that won't says why not, so the mix shows: user 2026-12-15: always say no)
 				if (sec2[0])
 				{
-					answer_soon(other, sec2, id, !teams_off(), extra + 0.8 + float(nos + acks) * random_float(1.0, 2.0))
+					answer_soon(other, sec2, id, !teams_off(), extra + 0.8 + ans_gap(nos + acks))
 					nos++
 				}
 				if (push && user_has_weapon(other, CSW_C4))
@@ -17776,7 +17798,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 			if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
 				g_ReqArg[other] = ++g_LineNext
 			if (sayit)
-				g_ReqSayDelay[other] = float(acks++) * random_float(0.7, 1.4)
+				g_ReqSayDelay[other] = ans_gap(acks++)
 			req_extras(other, walk, fakeTo)
 			g_ReqPush[other] = push
 			if (push)
@@ -23846,6 +23868,10 @@ public cmd_selftest()
 		g_AnsBy = ab
 		ok ? pass++ : fail++
 		server_print("[selftest] %s an order's first answer, then the later takers', one each", ok ? "PASS" : "FAIL")
+		// (a whole team's answers within about 5 s)
+		ok = ans_gap(0) == 0.0 && ans_gap(1) >= 0.6 && ans_gap(7) <= 5.6 && ans_gap(20) <= 10.0
+		ok ? pass++ : fail++
+		server_print("[selftest] %s the answers to one order come close together", ok ? "PASS" : "FAIL")
 	}
 	// gm_botchat_obey 3 and the Chatty level: everyone does it if it can, and a "no" is said
 	new lv = get_pcvar_num(g_pLevel), ob = get_pcvar_num(g_pObey)
