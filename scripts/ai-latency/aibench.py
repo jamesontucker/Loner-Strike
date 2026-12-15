@@ -121,6 +121,19 @@ def proxy(listen_port, target_port, log, who):
     threading.Thread(target=loop, daemon=True).start()
 
 
+def running_port(image):
+    """The --port of a helper the installed app is running (its own ls-tts-vk, ls-intent-vk), or None"""
+    ps = "Get-CimInstance Win32_Process -Filter \"Name='%s'\" | ForEach-Object { $_.CommandLine }" % image
+    r = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, text=True, creationflags=NOWIN)
+    for line in r.stdout.splitlines():
+        if 'aispeed' in line:
+            continue
+        f = line.split()
+        if '--port' in f:
+            return int(f[f.index('--port') + 1])
+    return None
+
+
 # ---- rcon ------------------------------------------------------------------------------------------
 
 class Rcon:
@@ -170,6 +183,44 @@ def tail(path, log, who, stop):
                 line = line.decode('utf-8', 'replace').rstrip('\r')
                 if line.startswith(('[at]', '[bc]', '[botvoice]', 'L ')) or 'gm_ai' in line or 'botvoice' in line:
                     log.w(who, line)
+
+
+def tail_dir(d, log, who, stop):
+    """Every .log in a folder as it grows (AMX Mod X's logs: log_amx and log_to_file open, write and
+    close each line, so a line is there when it's said), from where each file was when this started"""
+    pos = {}
+    for f in os.listdir(d) if os.path.isdir(d) else []:
+        if f.endswith('.log'):
+            pos[f] = os.path.getsize(os.path.join(d, f))
+    bufs = {}
+    while not stop.is_set():
+        got = False
+        try:
+            names = [f for f in os.listdir(d) if f.endswith('.log')]
+        except OSError:
+            names = []
+        for f in names:
+            p = os.path.join(d, f)
+            try:
+                size = os.path.getsize(p)
+            except OSError:
+                continue
+            if size <= pos.get(f, 0):
+                continue
+            with open(p, 'rb') as h:
+                h.seek(pos.get(f, 0))
+                data = h.read(size - pos.get(f, 0))
+            pos[f] = size
+            got = True
+            buf = bufs.get(f, b'') + data
+            while b'\n' in buf:
+                line, buf = buf.split(b'\n', 1)
+                line = line.decode('utf-8', 'replace').rstrip('\r')
+                if '[botvoice]' in line or ': CHAT ' in line or ' ASK ' in line:
+                    log.w(who, line)
+            bufs[f] = buf
+        if not got:
+            time.sleep(0.005)
 
 
 class FT(ctypes.Structure):
@@ -246,6 +297,7 @@ def main():
         procs['hlds'] = subprocess.Popen(hl, cwd=srv, creationflags=NOWIN, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         log.w('hlds', '@started pid %d' % procs['hlds'].pid)
         threading.Thread(target=tail, args=(qcon, log, 'con', stop), daemon=True).start()
+        threading.Thread(target=tail_dir, args=(os.path.join(cstrike, 'addons', 'amxmodx', 'logs'), log, 'amx', stop), daemon=True).start()
         rcon = Rcon(port, pw)
         for _ in range(120):
             if rcon('version'):
@@ -256,12 +308,21 @@ def main():
         log.w('hlds', '@answering')
         # the helpers, as the app starts them, each behind its timing proxy
         cv = []
+        # (a helper with no "exe" is one already running: the installed app's own, used as it is; "running"
+        # names its program, whose port is read from its command line)
+        for key in ('intent', 'tts'):
+            if cfg.get(key) and cfg[key].get('running'):
+                cfg[key]['port'] = running_port(cfg[key]['running'])
+                log.w(key, '@running %s port %s' % (cfg[key]['running'], cfg[key]['port']))
+                if not cfg[key]['port']:
+                    raise SystemExit('%s is not running' % cfg[key]['running'])
         if cfg.get('intent'):
             i = cfg['intent']
-            procs['intent'] = start([i['exe'], '--model', i['model'], '--port', str(i['port']), '--threads', str(i.get('threads', 2)),
-                                     '--gate', i['gate'], '--gpu', str(i.get('gpu', 99)), '--parent-stdin'], log, 'intent', stdin=True)
-            proxy(i['port'] + 100, i['port'], log, 'pintent')
-            cv += ['gm_orders_veto %s' % i.get('veto', '0.95'), 'gm_orders_wait %s' % i.get('wait', '1.5'), 'gm_orders_model "127.0.0.1:%d"' % (i['port'] + 100)]
+            if i.get('exe'):
+                procs['intent'] = start([i['exe'], '--model', i['model'], '--port', str(i['port']), '--threads', str(i.get('threads', 2)),
+                                         '--gate', i['gate'], '--gpu', str(i.get('gpu', 99)), '--parent-stdin'], log, 'intent', stdin=True)
+            proxy(27790, i['port'], log, 'pintent')
+            cv += ['gm_orders_veto %s' % i.get('veto', '0.95'), 'gm_orders_wait %s' % i.get('wait', '1.5'), 'gm_orders_model "127.0.0.1:27790"']
         if cfg.get('chat'):
             c = cfg['chat']
             cmd = [c['exe'], '-m', c['model'], '--host', '127.0.0.1', '--port', str(c['port']), '-c', str(c['slots'] * 512), '-np', str(c['slots']),
@@ -270,16 +331,17 @@ def main():
                 cmd += ['-ngl', str(c['ngl'])]
             cmd += c.get('extra', [])
             procs['chat'] = start(cmd, log, 'chat', cwd=os.path.dirname(c['exe']))
-            proxy(c['port'] + 100, c['port'], log, 'pchat')
+            proxy(27791, c['port'], log, 'pchat')
             cv += ['gm_ai_model_fmt %d' % c['fmt'], 'gm_ai_model_order_p %s' % c.get('order_p', '0.8'), 'gm_ai_model_langs "%s"' % c['langs'],
-                   'gm_ai_model_slots %d' % c['slots'], 'gm_ai_model_warm_gap 0.25', 'gm_ai_model "127.0.0.1:%d"' % (c['port'] + 100), 'gm_ai_model_log 1']
+                   'gm_ai_model_slots %d' % c['slots'], 'gm_ai_model_warm_gap 0.25', 'gm_ai_model "127.0.0.1:27791"', 'gm_ai_model_log 1']
         if cfg.get('tts'):
             t = cfg['tts']
-            procs['tts'] = start([t['exe'], '--talker', t['talker'], '--codec', t['codec'], '--voices', t['voices'], '--port', str(t['port']),
-                                  '--device', t.get('device', 'auto'), '--takes', str(t.get('takes', 2)), '--wait', str(t.get('wait_ms', 4000)), '--parent-stdin'],
-                                 log, 'tts', stdin=True)
-            proxy(t['port'] + 100, t['port'], log, 'ptts')
-            cv += ['gm_botvoice 1', 'gm_botvoice_live_wait %s' % t.get('game_wait', '2.5'), 'gm_botvoice_live "127.0.0.1:%d"' % (t['port'] + 100)]
+            if t.get('exe'):
+                procs['tts'] = start([t['exe'], '--talker', t['talker'], '--codec', t['codec'], '--voices', t['voices'], '--port', str(t['port']),
+                                      '--device', t.get('device', 'auto'), '--takes', str(t.get('takes', 2)), '--wait', str(t.get('wait_ms', 4000)), '--parent-stdin'],
+                                     log, 'tts', stdin=True)
+            proxy(27792, t['port'], log, 'ptts')
+            cv += ['gm_botvoice 1', 'gm_botvoice_live_wait %s' % t.get('game_wait', '2.5'), 'gm_botvoice_live "127.0.0.1:27792"']
         # wait for them to listen (models loaded)
         for name, key in (('intent', 'intent'), ('chat', 'chat'), ('tts', 'tts')):
             if cfg.get(key):
@@ -314,7 +376,8 @@ def main():
         open(cmds, 'w').close()
         procs['client'] = subprocess.Popen([sys.executable, os.path.join(HERE, 'voiceclient.py'), str(port), cfg.get('name', 'Jamie'), '--cmds', cmds,
                                             '--log', os.path.join(out, 'client.tsv'), '--script', '5.0:jointeam 2;6.0:joinclass 2;12.0:jointeam 2;13.0:joinclass 2'],
-                                           creationflags=NOWIN, stdout=open(os.path.join(out, 'client.out'), 'w'), stderr=subprocess.STDOUT)
+                                           creationflags=NOWIN, stdout=open(os.path.join(out, 'client.out'), 'w'), stderr=subprocess.STDOUT,
+                                           env=dict(os.environ, AIBENCH_DUMP=os.path.join(out, 'client.bin')) if cfg.get('dump') else None)
 
         def say(line):
             with open(cmds, 'a') as f:

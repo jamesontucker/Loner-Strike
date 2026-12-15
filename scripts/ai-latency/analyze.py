@@ -104,9 +104,10 @@ def main():
             jd = [r for r in ev if r[1] == 'con' and (r[2].startswith('[at] act jump') or r[2].startswith('[at] act duck')) and win(r, a0)]
             if jd:
                 x['jumpduck'] = jd[0][0]
-            # the first answer the player gets: a bot's voice, or a bot's chat line
-            bv = next((r for r in cl if r[1] == 'botvoice' and win(r, a0)), None)
-            ch = next((r for r in cl if r[1] == 'chat' and win(r, a0) and r[2] != 'Jamie'), None)
+            # the first answer the player gets: a bot saying a line on the mic (gm_botvoice_log: the moment
+            # its first voice packet goes out), or a bot's chat line (botchat_ai.log's CHAT)
+            bv = next((r for r in ev if r[1] == 'amx' and '[botvoice]' in r[2] and " says '" in r[2] and win(r, a0)), None)
+            ch = next((r for r in ev if r[1] == 'amx' and ': CHAT ' in r[2] and 'Jamie>' not in r[2] and win(r, a0)), None)
             if bv:
                 x['first_voice'] = bv[0]
             if ch:
@@ -124,14 +125,16 @@ def main():
                     if tt:
                         x['tts_req'], x['tts_resp'] = tt.get('open'), tt.get('resp_first')
                         x['tts_ok'] = tt.get('resp', '').startswith('OK')
-                        parts = tt.get('req', '').split(' ')
-                        req = tt.get('req', '')
-                        m2 = re.match(r'(?:SAY|TEST)(?:\\t|\s)+([^\\\s]+)', req)
-                        v = vid.get(m2.group(1)) if m2 else None
-                        if v is not None:
-                            pv = next((r for r in cl if r[1] == 'botvoice' and int(r[3]) == v and r[0] >= tt.get('resp_first', 0) and r[0] < t_next + 8000), None)
-                            if pv:
-                                x['played'] = pv[0]
+                    # said on the mic (live, or a pack line that has those words): its first packet out
+                    said = lambda r: r[1] == 'amx' and '[botvoice]' in r[2] and " says '" in r[2] and want and norm(r[2].split(" says '", 1)[1].rsplit("' (", 1)[0]) == want
+                    pv = next((r for r in ev if said(r) and cc.get('resp_end', 0) <= r[0] < t_next + 8000), None)
+                    if pv:
+                        x['played'] = pv[0]
+                        x['played_how'] = 'live' if '(live' in pv[2] else 'pack'
+                    typed = next((r for r in ev if r[1] == 'amx' and ': CHAT ' in r[2] and want and norm(r[2].split(': ', 2)[-1]) == want
+                                  and cc.get('resp_end', 0) <= r[0] < t_next + 8000 and 'Jamie>' not in r[2]), None)
+                    if typed and not pv:
+                        x['typed'] = typed[0]
         out.append(x)
     if '--json' in sys.argv:
         json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
@@ -159,8 +162,9 @@ def report(out, ev):
     hop('(understood -> first jump/crouch, any bot)', 'understood', 'jumpduck', orders)
     hop('talk end -> first bot voice', 'talk_end', 'first_voice', orders)
     hop('talk end -> first bot chat', 'talk_end', 'first_chat', orders)
-    print('questions: %d (heard %d, AI asked %d, replied %d, live line %d, heard out loud %d)' % (len(qs), sum('heard' in r for r in qs),
-          sum('chat_req' in r for r in qs), sum(bool(r.get('reply')) for r in qs), sum('tts_req' in r for r in qs), sum('played' in r for r in qs)))
+    print('questions: %d (heard %d, AI asked %d, replied %d, live line %d, said out loud %d (pack %d), typed %d)' % (len(qs), sum('heard' in r for r in qs),
+          sum('chat_req' in r for r in qs), sum(bool(r.get('reply')) for r in qs), sum('tts_req' in r for r in qs), sum('played' in r for r in qs),
+          sum(r.get('played_how') == 'pack' for r in qs), sum('typed' in r for r in qs)))
     hop('talk end -> text ready', 'talk_end', 'heard', qs)
     hop('text ready -> bots have it', 'heard', 'ask', qs)
     hop('bots have it -> reply asked', 'ask', 'chat_req', qs)
@@ -168,8 +172,10 @@ def report(out, ev):
     hop('reply text -> live line asked', 'chat_resp', 'tts_req', qs)
     hop('live line asked -> audio ready', 'tts_req', 'tts_resp', qs)
     hop('audio ready -> playing to player', 'tts_resp', 'played', qs)
+    hop('(reply text -> typed, when typed)', 'chat_resp', 'typed', qs)
     hop('TOTAL talk end -> answer out loud', 'talk_end', 'played', qs)
     hop('talk end -> first bot voice (any)', 'talk_end', 'first_voice', qs)
+    hop('TOTAL talk end -> answer typed (typed ones)', 'talk_end', 'typed', qs)
     # the machine
     cpu = [float(r[2]) for r in ev if r[1] == 'cpu']
     st = [r for r in ev if r[1] == 'stats']

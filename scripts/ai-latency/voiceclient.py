@@ -28,6 +28,10 @@ VOICE = re.compile(rb'\x35(.)(..)(.)(.)\x00\xf0\x01\x00\x10\x01', re.S)
 CHAT = re.compile(rb'#Cstrike_Chat_[A-Za-z]*\x00([^\x00]{1,40})\x00([^\x00]{1,200})\x00', re.S)
 
 
+# (AIBENCH_DUMP=<file>: every packet's body as it came, for looking into what the client got)
+DUMP = open(os.environ['AIBENCH_DUMP'], 'ab') if os.environ.get('AIBENCH_DUMP') else None
+
+
 def ms():
     return int(time.time() * 1000)
 
@@ -61,6 +65,8 @@ class VoiceClient(Client):
         body = getattr(self, '_last_body', None)
         if body is not None:
             self._last_body = None
+            if DUMP:
+                DUMP.write(struct.pack('<dI', time.time(), len(body)) + body)
             now = time.time()
             for m in VOICE.finditer(body):
                 slot = m.group(1)[0]
