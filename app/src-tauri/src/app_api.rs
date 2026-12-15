@@ -64,6 +64,10 @@ pub struct Settings {
     /// asked once about downloading the order model (orders.rs)
     #[serde(default)]
     pub orders_asked: bool,
+    /// the order model was removed, or "No" was the answer to getting it: never downloaded by
+    /// itself again (Download, picking a size or "Yes" clears it)
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub orders_declined: bool,
     /// the order model's size, when it was picked ("small", "big"), and how long a line waits for
     /// the small one on this computer, as measured (ms): by where it ran ("gpu", "cpu") in
     /// orders_ms_on; orders_ms is the one measurement of builds before that, place unknown
