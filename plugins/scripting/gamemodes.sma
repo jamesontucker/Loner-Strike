@@ -91,7 +91,7 @@ new const MODE_FAMILIES[][][] =
 	{ "gm_zp_", "zombie zp5 ze" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
 	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
-	{ "bb_", "basebuilder" }, { "sj_", "soccerjam" }
+	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }
 }
 
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
@@ -226,6 +226,7 @@ new const SETTINGS[][SettingData] =
 	{ "dr_bot_trap_chance",    "Bot trap eagerness",  "15 35 70",                  "Low|Normal|High",                       CAT_BOT, SC_MODE, "" },
 	{ "bb_build_time",         "Build time",          "45 90 145",                 "45s|90s|145s",                          CAT_MATCH, SC_MODE, "" },
 	{ "bb_bot_zombie_classes", "Bot zombie classes",  "1 3 6 12",                  "Basic|3|6|All",                         CAT_BOT, SC_MODE, "" },
+	{ "gm_botbuild_per_base",  "Bots per base",       "0 2 3 4",                   "No limit|2|3|4",                        CAT_MATCH, SC_MODE, "" },
 	{ "sj_score",              "Goals to win",        "5 10 15 25",                "5|10|15|25",                            CAT_MATCH, SC_MODE, "" },
 	{ "sj_random",             "Shuffle teams",       "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },
 	{ "sj_bots",               "Bots chase the ball", "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },

@@ -1446,6 +1446,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         if cvar.is_empty() || cvar.contains(char::is_whitespace) {
             return Policy::UserOnly("That isn't a setting's name.".into());
         }
+        // (one of the game's own settings set to one of its choices, as the Rules page does: a plain change,
+        // as saved-settings is. Base Builder's gm_botbuild_per_base, gm_jb_ratio...)
+        let table = crate::saved::defs().iter().find(|d| d.cat != crate::saved::CAT_HIDDEN && d.cvar.eq_ignore_ascii_case(cvar));
+        if table.is_some_and(|d| crate::saved::table_choices(d).0.split_whitespace().any(|v| v == value)) {
+            return Policy::Change;
+        }
         // (the mode's config is run as console lines, so "cvar value" is one)
         return match console_line(&format!("{cvar} {value}")) {
             Policy::Read => Policy::Change,
