@@ -1446,41 +1446,45 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Needs a person:** NEEDS-A-PERSON.md "Bot hearing: walking and crouching behind a wall". Results: PC
   S:\ls-agents\hearing\res (ht9_* final hearing, ht7_* before/after, hab_*_ship3/ctl3 final A/B); scripts in the Mac scratchpad
   hear/ (ls_heartest.sma, tools/heard.py, htsum.py, navpts.py, abrun.py) and S:\ls-agents\hearing.
-- **Death Race brain for c12 (tracks A + B, 2026-12-14): branch ls-deathrace-c12, final tip e02176d7** (fast-forwarded by track A from
-  1d95815e; worktree ~/regamedll-drace-c12). 1d95815e = ls-120cut11 ac9887df + track A ls-deathrace-a 14d9e2da (a183, merge ea732a14 -
-  that merge commit alone doesn't compile, 1d95815e adds a missing brace) + track B ls-deathrace-b f92a642f (b167). On top: track A
-  a184-a195 (seaside: hurts tested against their brush exactly, hop links over hurting floors at any angle with their own runtime jump,
-  mines = death crates, finish button walked to only along floor; door/press waits named; round-the-hole legs keep off death crates).
-  Every change is gated to Death Race; cut11's deathrun-only rules are kept and gated off in Death Race; track B's opt-in test bits are
-  in bot_ls_drtest3 (all off by default). Details: ~/loner-strike-sim/HANDOVER-deathrace.md (track A eighth agent, parts 1-2).
-  **Builds from e02176d7:** Windows F:\ls-dev\brain-drace-c12f.dll SHA256 **23936f64531c**852f0dac8b449464c46c3abb0ec199fe721571a49bc1ef58c7d6
-  (+pdb; F:\ls-dev\c12dr\rgc12f.cmd, clone F:\ls-dev\c12dr\rg, RGDONE 0); Linux bench ~/drace-a/cs-c12a-a195.so SHA256
-  **1c120bfe6c93**00f36637052cd11798cd79be5ab38c835bebbadff92cbe77b56e (0 undefined symbols).
-  (Superseded: 1d95815e's cs-c12a.so 1ad594139e5c / brain-drace-c12a.dll b6787d0fbbf7.)
-  **Maps:** Death Race ships with three: deathrace_simple, deathrace_toronto, deathrace_seaside (the user, 2026-12-14). calle,
-  badday and jailbreak_b2 are out. The app side still lists the old eight maps in deathrace-120
-  (plugins/configs/gamemodes/maps/deathrace.txt and catalog/parts/mode-deathrace.json, with no toronto or seaside); the app owner has to change the
-  map list and ship seaside (GameBanana 459237, CC BY-NC-ND; the user 2026-12-14: ship it unchanged and credit its author like the other bundled maps, no permission ask) and its nav (learned by the map scout,
-  bench ~/drace-scout/keep/navs) before the cut.
-  **Per map on the final brain (bench, 10 bots, 9-min rounds, AMXX errors 0 everywhere):**
+- **Death Race brain for c12 (tracks A + B, 2026-12-14): branch ls-deathrace-c12, final tip db4430a5** (track A, ninth agent;
+  worktree ~/regamedll-drace-c12, clean, local only). Lineage:
+  - 1d95815e = ls-120cut11 ac9887df + track A ls-deathrace-a 14d9e2da (a183; merge ea732a14 alone doesn't compile, 1d95815e adds a
+    missing brace) + track B ls-deathrace-b f92a642f (b167);
+  - then track A a184-a195 (to e02176d7);
+  - then a196-a204: seaside's finish dock (an areas' own jump must land on the far area; near-limit and no-jump links dear; hurting
+    water under a lip held), the edge search 10-50x faster (exact pruning) with a door-shut "none" looked at again, stands (4 s repath
+    at an edge or a crate berth, straight out off a long lip, a never-seen static floor waited 2 s), the dock curb (narrow landings,
+    no slanted climbs), the beach belt (keys against a conveyor, no crate spot on it), toronto's start walkway (unstack never onto a
+    death crate, off a head by one at once, no go-for-it off a lip onto one, a "crates" wait), the wall sacrifice (picked among runners
+    at the wall, no berth on its walk).
+  Every change is gated to Death Race (LsDraceOn / Death Race CT), each with a drtest3 off bit. Shared code touched:
+  LsUnstackTick in cs_bot_ls_snipe.cpp (Death Race only). Details: ~/loner-strike-sim/HANDOVER-deathrace.md ("Track A, ninth agent").
+  **Builds from db4430a5:**
+  - Windows F:\ls-dev\brain-drace-c12g.dll, SHA256 **7300c323c3bf**4ae273927b2439cada9c49f4b94ad61c765586b68c3c0cf4835f (+pdb;
+    F:\ls-dev\c12dr\rgc12g.cmd, clone F:\ls-dev\c12dr\rg, RGDONE 0).
+  - Linux bench ~/drace-a/cs-a209.so, SHA256 **f95763d195a1**238a8d412e0c206f3bc2a745f1a390ced5e27bae73d12c6a5482 (0 undefined symbols).
+  - Superseded: e02176d7's brain-drace-c12f.dll 23936f64531c / cs-c12a-a195.so 1c120bfe6c93.
+  **Maps:** deathrace_simple, deathrace_toronto, deathrace_seaside. The bench navs/.lsv are unchanged: seaside nav 4b7e07c3 / lsv
+  3b8a6bd4, toronto bfc7b779 / 6b13a1aa, simple 89cdf63e / eacda69b. .lsdr is a death memory (learned in play, optional to ship);
+  the bench copies the screens ran with are seaside 92e4bfee, toronto 8b41f6f3, simple f5571fea. Seaside is GameBanana 459237,
+  CC BY-NC-ND: redistribution needs the author's OK.
+  **Final build, 25-min mixed screens (bench, 10 bots, 9-min rounds, AMXX errors 0):**
 
-  | map | run | rounds finished | real stuck / round | crate deaths / round (top/mid/low) | other deaths / round | good crates / bot (first 3 / rest) |
-  |---|---|---|---|---|---|---|
-  | simple | 600 s, random roster | 4/4 (99-157 s) | 1.2 | 0 | 0 | 2.1 (3.0 / 1.7) |
-  | toronto | 15 min, mixed roster (3 top/3 mid/4 low), c12+a184-a194 | 5/5 (155-214 s) | 0.0 | 0.4 (0/2/0) | 0.4 | 4.3 (7.9 / 2.8) |
-  | toronto | 15 min, mixed, e02176d7 | 2/2 (165, 250 s) | 0.0 | 0.5 (0/1/0) | 0 | 4.3 (6.8 / 3.3) |
-  | seaside | 15 min, mixed, e02176d7 | 6/6 (110-170 s) | 3.8 | 0.3 (0/0/2) | 1.7 | 5.2 (6.1 / 4.9) |
+  | map | rounds finished | real stuck / round | crate deaths / round (top/mid/low) | other deaths / round | good crates / bot (first 3 / rest) |
+  |---|---|---|---|---|---|
+  | seaside | 12/12 (100-146 s) | 1.3 (a203, same seaside code: 0.7; pooled 1.0) | 0 | 0.3 | 5.2 (8.8 / 3.6) |
+  | toronto | 6/6 (159-276 s) | 0.5 | 0.8 (1/3/1; 2 are the designed one-slip misjudges) | 0.2 | 4.3 (7.4 / 3.0) |
+  | simple | 11/11 (96-125 s) | 0.4 | 0 | 0.1 | 2.3 (2.2 / 2.3) |
 
-  On the A line before c12: toronto 25 min (a192, mixed) 5/5, real stuck 0.0, crate deaths 0; seaside 25 min (a192, mixed) 10/10, real
-  stuck 3.7, crate deaths 0.2 (mid 1, low 1) vs other 1.0, good crates 4.9 (7.4 / 3.8).
-  **Regression (c12 + a184-a194, bench; a195 is Death Race build-only):** deathrun_death 3 runs 51/57 = 89%; crash_egypt 3 runs 28/85 = 33%
-  (the known "a hole ahead" stall; cut11 29%); dust2 fixed-roster x4: 33 rounds / 176 kills / CT-T 13-13 (baseline cs-dr 28 / 168 / 2-21;
-  track B's c12a arm 33 / 183 / 4-22 - CT/T per 10-min run swings 4-2, 2-5, 2-5, 5-1); AMXX errors 0. Track B's c12a regression (before
-  a184): simple 6/6, deathrun_death 77% vs cut11 84%, egypt 41% vs 29%, dust2 even.
-  **Open (track A's next):** seaside real stuck 3.8 a round (bar < 1): hop queues and refusals ("slow", "in something") in the mine field
-  (500..600, -900), at 1500 -1300 and on the finish dock, where a bad gap link 2354 -> 1223 (a 224 jump at pace 130) still sends runners
-  off the dock into the 100-damage water (the safe way is the shallow north lip along y -880..-900); crate deaths on toronto are few and
-  not yet clearly under other deaths in short screens.
+  **Regression (build arms only; baselines are track B's same-bench runs):**
+  - deathrun_death 2 runs 40/43 = 93% (cut11 c11b 84%);
+  - crash_egypt 2 runs 23/45 = 51% (cut11 29%);
+  - dust2 fixed roster x4: 31 rounds / 173 kills / CT-T 7-18 (cs-dr 33 / 193 / 5-21);
+  - AMXX errors 0.
+  **Open:**
+  - toronto: crate deaths are above other deaths in this screen (start walkway #40/#41 lip falls, the misjudge rate); the big room
+    wall time-out (1 round in 4 on a201/a203) did not recur in a204's 6 rounds.
+  - seaside: real stuck is at the bar, not clearly under it (mine field berth, 1500 -1300 hops, the 416 ledge, the belt's slope).
 
 - **c13 review fixes: fix2-120** (review Batch 2: Career co-op, feel, play coach; ~/loner-strike-bench/REVIEW-2.0.md). Branch fix2-120
   off cut12-120 2d769c6f6, **tip 23d560cab** (5 commits; worktree ~/loner-strike-fix2; PC tree S:\ls-agents\fix2 with warm target).
