@@ -3295,7 +3295,7 @@ mod tests {
         // SteamCMD's; the machine's part makes the link to Steam's client and those folders
         let (m, srv) = (setup_machine_sh(), setup_server_sh("x", "cstrike"));
         assert!(!srv.contains("$HOME/.steam") && m.contains("ln -sf \"$S/linux32/steamclient.so\" \"$HOME/.steam/sdk32/steamclient.so\"") && m.contains("mkdir -p \"$HOME/loner-strike/servers\" \"$HOME/.steam/sdk32\""));
-        assert!(m.contains("\"$ROOT_LIMITS\" | sudo tee /etc/systemd/system/lonerstrike-logs.service") && setup_env("x", "cstrike").contains("LIMITS_ROOT='ProtectSystem=strict'"));
+        assert!(m.contains("\"$ROOT_LIMITS\" \"${LS_MOVED:+ReadWritePaths=$LS_MOVED}\" | sudo tee /etc/systemd/system/lonerstrike-logs.service") && setup_env("x", "cstrike").contains("LIMITS_ROOT='ProtectSystem=strict'"));
     }
 
     /// The watchdog knocks where the game listens: a set +ip (the last one), else this machine
@@ -3739,7 +3739,7 @@ print("ok")
         };
         assert!(in_order(&service_sh_for("x", "cstrike", &["-game".to_string()], "", false), &check, &unit("x")));
         assert!(in_order(&hltv_sh("x", "cfg", "pw", 27020, true), &check, &hltv_unit("x")));
-        assert!(!hltv_sh("x", "cfg", "pw", 27020, false).contains("lsjail --check"));
+        assert!(!hltv_sh("x", "cfg", "pw", 27020, false).contains(&check));
         let control = crate::control::agent::install_sh("x", "cstrike", 9090);
         assert!(in_order(&control, &link_check_sh("x", " \"$HOME/loner-strike/control/x\""), &crate::control::agent::unit("x")));
         // what the app makes of the check's refusal, for a side service
