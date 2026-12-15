@@ -956,7 +956,6 @@ A wire joins the same type, or a narrower into a wider one (Goes into); the othe
 - func_water: Water players can swim in. Use a water texture (starting with !). Keys: targetname, rendermode, renderamt, renderfx, WaveHeight.
 - func_weaponcheck: Sets something off when a player inside doesn't carry certain weapons. Keys: targetname, target.
 - game_zone_player: When set off, looks at who is inside: sets off In for each player inside and Out for each player outside, and sends both counts to game_counters. Keys: targetname, master, intarget, incount, spawnflags.
-- light_surface: Brushes that give off light (newer compilers). Keys: targetname, targetname, _light, pattern, _falloff, spawnflags.
 - momentary_door: A door that moves only as far as a momentary_rot_button is turned (a wheel that opens a gate). Point the wheel's target at it. Keys: targetname, rendermode, renderamt, renderfx, zhlt_lightflags, light_origin, angle, lip, spawnflags.
 - momentary_rot_button: A wheel or valve players turn while holding use; its target (a momentary_door) moves as far as it's turned. Needs an origin brush. Keys: targetname, rendermode, renderamt, renderfx, zhlt_lightflags, light_origin, target, distance, sounds, spawnflags.
 - trigger_cdaudio: Plays a CD track (game music) when a player walks in; goes once. Keys: targetname, health.
@@ -1049,7 +1048,7 @@ A wire joins the same type, or a narrower into a wider one (Goes into); the othe
 - ls_barnacle (Barnacle): A barnacle on the ceiling (needs Loner-Strike's game DLL). Put it right under the ceiling: its tongue hangs to the floor, and a player who walks into it is hauled up and chewed until someone shoots it. It comes back every round. Keys: health, length, hates.
 - ls_creature (Creature): A creature placed in the map (needs Loner-Strike's game DLL; types from creatures.ini). It comes back every round. Keys: type, behaviour, path, respawn, speed, aggression, hates, persist, flee_hp, tier, angles.
 - ls_barricade (Barricade): A wall that can be shot or hit down and repaired (hold USE). Bots defend behind it and go round it while it stands. Keys: targetname, enabled, target, hp, team, repair_secs, blocks_bots, friendly_damage, fit, size, adopt.
-- ls_wave_spawner (Wave spawner): Where waves of enemies come from (Last Stand). Waves are shared by every spawner on the map. Keys: targetname, enabled, target, team, wave_min, waves, radius, auto, prepare, humans.
+- ls_wave_spawner (Wave spawner): Where waves of enemies come from (Last Stand). Waves are shared by every spawner on the map. Keys: targetname, enabled, target, team, wave_min, waves, radius, auto, prepare, humans, air.
 - ls_moving_platform (Moving platform): Tells bots about a func_train / func_plat (they wait for it and ride it) and reports when it stops and starts. Keys: targetname, enabled, platform.
 - ls_timed_door (Timed door): Opens, closes and locks func_doors on a timetable. Players may lock it for a while. Bots go round a locked door. Keys: targetname, enabled, target, team, door, close_at, locked_until, lock_time.
 - ls_trigger_trap (Trap): A trap: sets off its targets (and hurts players inside) when someone walks in, or when a button or mode fires it. Keys: targetname, enabled, target, radius, size, fire_on, team_only, delay, rearm_secs, danger, trap_kind, active_secs, creature_dps_pct, bots_auto.

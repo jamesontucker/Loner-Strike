@@ -162,6 +162,21 @@
           "good": "Preview… shows the shape before you draw it."
         },
         {
+          "id": "terrain",
+          "name": "Terrain",
+          "what": "Rolling ground for outdoor maps, made of plain brushes and kept as one terrain. Create it by dragging an area, then sculpt it (raise, lower, flatten, smooth, noise, walkable), paint it by slope or by hand, or import a grayscale heightmap. Slopes too steep to walk show in red, and the panel estimates the map's engine limits as you go.",
+          "commands": ["tool.terrain", "help.terrain"],
+          "where": ["Tool rail"],
+          "good": "Keep Compile as detail on for fast compiles; turn it off for one big hill that should hide one part of the map from another."
+        },
+        {
+          "id": "ramp",
+          "name": "Surf ramp",
+          "what": "Click a path along the ramp's top (a smooth curve or arcs, with hills and bank) and get surf-ramp brushes whose pieces meet exactly, so nobody stops on a seam. The ramp stays one object: pick it later and Edit ramp changes it again, or Keep as brushes to edit it by hand.",
+          "commands": ["tool.ramp"],
+          "where": ["Tool rail", "Inspect › Edit ramp"]
+        },
+        {
           "id": "clip",
           "name": "Clip",
           "what": "Cuts what's picked along a line: click two points to place the cut, Tab chooses which side stays (or both), and Enter cuts.",
@@ -474,6 +489,13 @@
           "commands": ["edit.applyTexture"]
         },
         {
+          "id": "decal-tool",
+          "name": "Decals",
+          "what": "Puts decals from the game's decals.wad (scorch marks, blood, signs) on walls and floors: pick one in the Decal tool's options, then click a face. They're infodecal entities, drawn on the face in the views.",
+          "commands": ["tool.decal"],
+          "where": ["Tool rail", "Map › Decals…"]
+        },
+        {
           "id": "texture-tool",
           "name": "Texture tool",
           "what": "Click a face to pick it (Shift adds more), drag it to slide the texture, and drag the handles to turn or stretch it. Alt-click picks up a face's texture.",
@@ -625,6 +647,12 @@
           "commands": ["view.budget", "panel.budget"],
           "good": "Green has room, yellow is over 75%, red over 90%. Playtest and Publish ask first when a bar is red.",
           "docs": "#editor-budget"
+        },
+        {
+          "id": "timings",
+          "name": "Timings",
+          "what": "Seconds from each team's spawns to each bomb site, hostage spot, rescue zone and mid, at knife and rifle speed, the slowest spawn and where the teams first meet. Worked out from the walkable floors right after each edit, with no compile. It also times what's picked.",
+          "commands": ["map.timings", "panel.timings"]
         }
       ]
     },
@@ -650,6 +678,12 @@
           "where": ["Editor bar › Playtest", "Compile panel › Playtest"],
           "good": "Leave Teach bots the map first checked so bots know their way round.",
           "docs": "#playtest"
+        },
+        {
+          "id": "try-with-bots",
+          "name": "Try it with bots",
+          "what": "Compiles the map into the game, teaches the bots when the layout changed, and lets bots play quick rounds on a hidden server. Then a heat map in the views shows the routes they used, where they fought and died and where they got stuck, with each side's wins and hot spots you can fly to. An edit marks the result out of date.",
+          "commands": ["map.tryWithBots", "panel.bots"]
         },
         {
           "id": "cordon",
