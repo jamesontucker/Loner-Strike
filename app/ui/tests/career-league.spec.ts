@@ -73,7 +73,8 @@ test("league tab: the next match on the stage, the season road, the map and the 
   // the road: seven league weeks, three played with their scores, week 4 now; playoffs and Worlds to come
   const league = page.getByRole("region", { name: "Dial Tone League" });
   await expect(league.locator(".lg-step")).toHaveCount(7);
-  await expect(league.locator(".lg-step.past")).toHaveText(["4 : 16", "16 : 14", "19 : 15"]);
+  // (as seen: the won/lost mark is for color vision modes only, hidden in the usual colors)
+  await expect(league.locator(".lg-step.past")).toHaveText(["4 : 16", "16 : 14", "19 : 15"], { useInnerText: true });
   await expect(league.locator(".lg-step.past .lost")).toHaveCount(1);
   await expect(league.locator(".lg-step.now")).toHaveText("Week 4");
   await expect(page.getByRole("region", { name: "Playoffs" }).locator(".lg-q")).toHaveCount(2);
