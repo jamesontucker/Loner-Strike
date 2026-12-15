@@ -1042,6 +1042,32 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
+- **c13 Windows clean-install fixes (winfix agent, 2026-12-15): winfix-120 tip c633342f3** (for c13) (3 commits on cut13-120
+  20fe8d605; worktree ~/loner-strike-winfix; PC S:\ls-agents\winfix). Bugs from ~/loner-strike-bench/windows-c13/README.md:
+  **B-W2** new `ui/src/numInput.tsx` (NumInput: keeps what's typed, sends in-range numbers live, fits/reverts on Enter or blur)
+  replaces every number field that read itself back per key (Terrain, Ramp, Shape/Panels, FaceSheet fit, P5 dialogs, Checks,
+  Compile bots, Career/co-op/league ages, Creature Studio, People, Spray, Studio Inspector/Timeline/bots); InspectParts no longer
+  turns an emptied field into 0. **B-W1/B-W3/B-W7/B-W4** new `views/NoGameHelp.tsx` (what needs the game, Steam CS 1.6/CZ links,
+  Look again, Choose the game folder): Play's No game yet, Mods, Host (New server off with why; sidebar New server lands on it),
+  Career landing + New career (Start career off), Compile panel (first, above SDHLT); top bar "Get the game" -> Play; compile.rs
+  checks the game before SDHLT (NO_GAME pub, new wording; status gains `noGame`, MCP compile_status description says so),
+  bottest.rs too; career api_new says `career.needsGame` (server.json regenerated). **B-W5** botvoice pack `unpacking` (pack::fetch
+  takes an unpacking callback) -> "Unpacking the voice pack…" (Bots) / "Unpacking…" (Downloads). **B-W6** editor autosave meta
+  carries run + doc id; /recovery says `open` when it's the map still open here (recover rebinds it); the start screen then shows
+  only "still open (with unsaved changes)". **B-W8** short windows (<900 px): header one row without the blurb, bottom dock starts
+  folded and is capped at 40%, rail tighter under 820 px, Find shortened at <=1290 px wide: maximized 1280x800 3D view 115 -> 402 px
+  (212 with Compile open), all 15 tools shown. **B-W9/B-W10** hooks.nsh: Publisher "Nanoshrine Interactive LLC" written in
+  POSTINSTALL (not bundle.publisher: that also renames HKCU\Software\lonerstrike, where Tauri finds the install folder; an upgrade
+  from 1.1.0 would lose it); PREUNINSTALL deletes the data folders with one `rd /s /q` when "Delete the application data" is ticked
+  and the app isn't running (else Tauri's RMDir as before); `/DELETEAPPDATA` ticks it for scripted uninstalls. tauri.conf: copyright,
+  installer/uninstaller icon, header/sidebar BMPs from brand files (nsis/make-art.py). English only; version untouched (1.1.0).
+  **Gates (PC):** cargo `routes_answer_in_plain_words`, `autosave_recovery_and_recent`, `botvoice::pack` 10/10; tsc clean; i18n-rust
+  --check, us-english clean; Playwright 53/53 (winbench-c13 6, winbench-c13-editor 4, play-page, bot-voices, editor-batch bar),
+  shots looked at (PC S:\ls-agents\winfix\shots). NSIS build (tauri 2.12.4, nsis, winbench's c13 sidecars) installed 3x in a temporary
+  account (lswinfix, deleted after): Publisher OK, install-folder key unchanged, /DELETEAPPDATA removes all data; on the PC's hidden
+  desktop RMDir /r of 12,250 files 3.1 s vs rd 0.55 s (the bench VM's 3.5 min was the details list drawing). **Needs a person / bench:**
+  the wizard art and the ticked-box uninstall time on WINBENCH. **Merge notes:** small hunks in many views (number fields), App.tsx
+  Strip, styles.css appended, editor.css/p5.css/dockState.ts; tests/winbench-c13*.spec.ts new.
 - **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 07a6ed9e1** (for c13) (off cut12-120 04b5e4d13 + a merge of cut12-120
   7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
   user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
