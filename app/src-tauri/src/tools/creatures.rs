@@ -2823,7 +2823,7 @@ pub fn reload(g: &crate::game::Game) -> Result<Value, String> {
     if no_creatures(&r) {
         return Err(NO_FORK.into());
     }
-    Ok(json!({"ok": true, "reply": r, "message": crate::i18n::Msg::new("tools.creatures.theGameReadYourCreature", "The game read your creature types again. New models and sounds wait for the next map.").en()}))
+    Ok(json!({"ok": true, "reply": r, "message": crate::i18n::Msg::new("tools.creatures.theGameReadYourCreature", "The game read your creature types again. New models, new sounds and turning Projectile on wait for the next map.").en()}))
 }
 
 /// The map the game is on, from `status`.

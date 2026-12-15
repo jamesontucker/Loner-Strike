@@ -2329,7 +2329,7 @@
       "spawnedWhereLooking": "A {{kind}} is in the game where you're looking.",
       "thatIsntACreatureTypes": "That isn't a creature type's name.",
       "thatIsntAModeId": "That isn't a mode id.",
-      "theGameReadYourCreature": "The game read your creature types again. New models and sounds wait for the next map.",
+      "theGameReadYourCreature": "The game read your creature types again. New models, new sounds and turning Projectile on wait for the next map.",
       "thisServerIsOnAnother": "This server is on another computer: edit its creatures there.",
       "tooManyModels": "Too many models."
     },
