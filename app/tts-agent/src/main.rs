@@ -17,6 +17,13 @@
 //!
 //! One request per connection, as tts_live.py took them:
 //!     SAY <tab> voice <tab> language <tab> text
+//! language: the game's code for the line's own language as bot chat wrote it ("en", "de", "pt-BR", "zh-TW":
+//! gm_botchat's folders), never guessed from the line's letters: German typed without umlauts is plain ASCII
+//! and still German. The model speaks en de es pt fr it ru zh ja ko; a line in any other language is answered
+//! "ERR bots don't speak <code> aloud" (the bot types it). The line is said the way players say it on a mic
+//! (speech.rs: text-speak in full, English game words as that language's players say them, laughs laughed);
+//! the line in chat keeps how it was typed. (A plugin before 2.0 sent the voice's language name, "English":
+//! the old guess then.)
 //! answered
 //!     OK <tab> base64 of the .lsv        or        ERR <tab> why
 //! With no --port it reads requests from stdin and answers on stdout (tests). "PING" answers "OK<tab>pong".
@@ -30,11 +37,13 @@
 //!                                       "@@LINE <ms> ok|err" for each, then "@@MS <median>" and
 //!                                       "@@FRAMES <p99 alone> <p99 while making lines> <mean alone> <mean while>" (ms)
 //!   ls-tts --version                    "ls-tts <version>"
+//!   ls-tts --spoken <language> <text>   the line as it would be said (no model): tests and checks
 
 mod lines;
 mod lsv;
 mod probe;
 mod qt;
+mod speech;
 mod turns;
 
 use std::collections::HashMap;
@@ -152,21 +161,28 @@ impl Speaker {
         if text.is_empty() || !text.chars().any(char::is_alphanumeric) {
             return ("ERR\tnothing to say".into(), String::new());
         }
-        let _ = f[2]; // (the game's name for the voice's language: the pack's own voices.ini says it too)
+        let lang = match lines::told(f[2], &text, &v.language) {
+            Ok(l) => l,
+            Err(e) => return (format!("ERR\t{e}"), format!("{}: {e}", f[1])),
+        };
+        // (what's said: the line in its language's spoken form; a plugin before 2.0, as typed)
+        let said = speech::lang(f[2]).map_or_else(|| text.clone(), |l| lines::clean(&speech::spoken(&text, l)));
+        if !said.chars().any(char::is_alphanumeric) {
+            return ("ERR\tnothing to say".into(), String::new());
+        }
         let deadline = at + wait.saturating_sub(Duration::from_millis(150));
         // (waited for another line: not started when it can't be done in time)
-        let Some(guard) = self.turns.take(turns::size_of(&text), deadline) else {
+        let Some(guard) = self.turns.take(turns::size_of(&said), deadline) else {
             return ("ERR\tbusy".into(), format!("{}: busy", f[1]));
         };
         let started = Instant::now();
-        let instruct = format!("{}{}", lines::mood(&text), lines::PACE);
-        let lang = lines::language(&text, &v.language);
+        let instruct = format!("{}{}", lines::mood(&format!("{text} {said}")), lines::PACE);
         let seed0 = (at.elapsed().as_nanos() as i64 ^ 0x5DEECE66D) & 0x7FFF_FFFF;
         let stop = move || Instant::now() >= deadline;
         let takes: Vec<Result<Vec<f32>, String>> = std::thread::scope(|s| {
             let hs: Vec<_> = (0..self.takes)
                 .map(|k| {
-                    let (text, instruct, stop) = (&text, &instruct, &stop);
+                    let (text, instruct, stop) = (&said, &instruct, &stop);
                     s.spawn(move || {
                         self.model.say(&qt::Ask { text, lang, instruct, fingerprint: &v.fingerprint, seed: seed0 + k as i64 * 7919, max_frames: lines::max_frames(text), stop })
                     })
@@ -182,7 +198,7 @@ impl Speaker {
             match t {
                 Ok(clip) => {
                     let clip = lines::tighten(&clip);
-                    match lines::take_score(&clip, &text, v.hz) {
+                    match lines::take_score(&clip, &said, v.hz) {
                         Some(s) if best.as_ref().map_or(true, |b| s < b.0) => best = Some((s, clip)),
                         Some(_) => {}
                         None => why = "no usable take".into(),
@@ -202,7 +218,7 @@ impl Speaker {
         }
         match lsv::encode(&clip, v.id) {
             Ok(data) => {
-                let note = format!("{}: {:?} {:.2} s of voice in {} ms ({} in all)", f[1], text, clip.len() as f32 / 24000.0, made.as_millis(), at.elapsed().as_millis());
+                let note = format!("{}: {:?} ({}) {:.2} s of voice in {} ms ({} in all)", f[1], said, lang.unwrap_or("auto"), clip.len() as f32 / 24000.0, made.as_millis(), at.elapsed().as_millis());
                 (format!("OK\t{}", lsv::base64(&data)), note)
             }
             Err(e) => (format!("ERR\t{e}"), format!("{}: {e}", f[1])),
@@ -223,6 +239,17 @@ fn main() {
     let raw: Vec<String> = std::env::args().skip(1).collect();
     if raw.first().map(String::as_str) == Some("--version") {
         println!("ls-tts {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
+    if raw.first().map(String::as_str) == Some("--spoken") {
+        let (Some(code), Some(text)) = (raw.get(1), raw.get(2)) else { usage("--spoken <language> <text>") };
+        match speech::lang(code) {
+            Some(l) => println!("{}", lines::clean(&speech::spoken(text, l))),
+            None => {
+                eprintln!("ls-tts: bots don't speak {code} aloud");
+                std::process::exit(1);
+            }
+        }
         return;
     }
     if raw.first().map(String::as_str) == Some("--measure") {
@@ -276,7 +303,7 @@ fn main() {
     if let Some(first) = sp.voices.keys().min().cloned() {
         let warm: &[&str] = if on_card { &["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] } else { &["okay."] };
         for l in warm {
-            let _ = sp.answer(&format!("SAY\t{first}\tEnglish\t{l}"), Instant::now(), Duration::from_secs(60));
+            let _ = sp.answer(&format!("SAY\t{first}\ten\t{l}"), Instant::now(), Duration::from_secs(60));
         }
     }
     if a.port == 0 {

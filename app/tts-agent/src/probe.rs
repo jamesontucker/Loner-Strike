@@ -20,7 +20,7 @@ fn ask(port: u16, voice: &str, text: &str) -> (u32, bool) {
     let at = Instant::now();
     let ok = std::net::TcpStream::connect(("127.0.0.1", port)).and_then(|mut c| {
         c.set_read_timeout(Some(Duration::from_secs(40)))?;
-        c.write_all(format!("TEST\t{voice}\tEnglish\t{text}\n").as_bytes())?;
+        c.write_all(format!("TEST\t{voice}\ten\t{text}\n").as_bytes())?;
         let mut s = String::new();
         c.read_to_string(&mut s)?;
         Ok(s.starts_with("OK\t"))
