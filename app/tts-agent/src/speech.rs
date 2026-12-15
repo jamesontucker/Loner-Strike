@@ -155,8 +155,10 @@ static KO_RUNS: &[(&str, &str)] = &[
 // language) hearing the place in the clip: experiments/bot-voice/langs/callx.py, both rounds. A lone "a" is a word
 // in Spanish, Portuguese, Italian and French ("vamos a b"): only Russian, Chinese, Japanese and Korean, where a
 // Latin "a" can only be the site, spell it alone.
-static DE_PLACES: &[(&str, &str)] = &[("long a", "Long A"), ("long b", "Long B"), ("ct spawn", "CT-Spawn"), ("t spawn", "T-Spawn"), ("low", "Low"), ("tunnels", "Tunnels")];
-static ES_PLACES: &[(&str, &str)] = &[("long a", "long A"), ("long b", "long B"), ("mid doors", "Mid Doors"), ("ct spawn", "CT spawn"), ("t spawn", "T spawn")];
+// (Spanish "re low": "low" after "re" ran into "reloj" however it was spelled, "re, low" and "re LOW" too; "muy low"
+// was heard right every time, so "re low" is said "muy low": the same slang, and "re" keeps its place elsewhere)
+static DE_PLACES: &[(&str, &str)] = &[("long a", "Long A"), ("long b", "Long B"), ("low", "Low")];
+static ES_PLACES: &[(&str, &str)] = &[("long a", "long A"), ("long b", "long B"), ("mid doors", "Mid Doors"), ("re low", "muy low")];
 static PT_PLACES: &[(&str, &str)] = &[("long a", "long A"), ("long b", "long B"), ("mid doors", "Mid Doors"), ("ct spawn", "CT spawn"), ("t spawn", "T spawn")];
 static FR_PLACES: &[(&str, &str)] = &[("long a", "Long A"), ("long b", "Long B"), ("low", "lo")];
 static IT_PLACES: &[(&str, &str)] = &[("long a", "long A"), ("long b", "long B"), ("mid doors", "Mid Doors"), ("ct spawn", "ci ti spaun"), ("t spawn", "ti spaun"), ("b", "bi")];
@@ -411,6 +413,8 @@ mod tests {
         assert_eq!(say("ru", "все на b"), "все на Б");
         assert_eq!(say("de", "vorsicht long a"), "vorsicht Long A");
         assert_eq!(say("de", "ganz low"), "ganz Low");
+        assert_eq!(say("es", "está re low"), "está muy low");
+        assert_eq!(say("es", "re bien"), "re bien");
         assert_eq!(say("zh-CN", "小心 long a"), "小心 A大");
         assert_eq!(say("zh-TW", "mid doors 看到他們走過去"), "中门 看到他們走過去");
         assert_eq!(say("ja", "long a 注意"), "ロングA 注意");
