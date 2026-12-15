@@ -124,7 +124,8 @@ public plugin_init()
 	register_srvcmd("gm_botvoice_say", "cmd_say")
 	register_srvcmd("gm_botvoice_reload", "cmd_reload")
 	register_srvcmd("gm_botvoice_stats", "cmd_stats")
-	set_task(0.1, "task_queue", TASK_QUEUE, _, _, "b")
+	// (twenty times a second: a line waits 25 ms on average to start, and an empty queue costs nothing)
+	set_task(0.05, "task_queue", TASK_QUEUE, _, _, "b")
 	register_forward(FM_Voice_SetClientListening, "fw_listen", 0)
 	register_forward(FM_StartFrame, "fw_frame", 0)
 	get_localinfo("amxx_datadir", g_Dir, charsmax(g_Dir))
@@ -145,6 +146,7 @@ public plugin_natives()
 {
 	register_library("gm_botvoice")
 	register_native("botvoice_say", "n_say")
+	register_native("botvoice_plan", "n_plan")
 	set_native_filter("native_filter")
 	set_module_filter("module_filter")
 }
@@ -723,29 +725,84 @@ public n_say(plugin, params)
 	return say(id, text, get_param(3) != 0)
 }
 
+// ---- bot chat asks ahead: botvoice_plan(id, text[], team) -> 1 when the bot will say this line on the mic ----
+// (an AI Conversation reply: said, it needn't wait the time typing it would take, only a moment to answer.)
+// The talk-vs-type choice is made now and kept for that line, when bot chat hands it over (botvoice_say)
+// within PLAN_KEEP; who hears it, the channel and the live line are still checked then.
+#define PLAN_KEEP 15.0
+new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33]
+
+public n_plan(plugin, params)
+{
+	new id = get_param(1), text[192]
+	get_string(2, text, charsmax(text))
+	if (!(1 <= id <= MaxClients))
+		return 0
+	new line, st, c = choose(id, text, get_param(3) != 0, line, st)
+	copy(g_PlanText[id], charsmax(g_PlanText[]), text)
+	g_PlanSay[id] = c > 0
+	g_PlanUntil[id] = get_gametime() + PLAN_KEEP
+	return c > 0
+}
+
+// The choice made ahead for this line (-1: none)
+planned(id, const text[])
+{
+	if (!(1 <= id <= MaxClients) || g_PlanUntil[id] < get_gametime() || !equal(g_PlanText[id], text))
+		return -1
+	g_PlanUntil[id] = 0.0
+	return g_PlanSay[id] ? 1 : 0
+}
+
 say(id, const text[], bool:team)
 {
+	new line, st, plan = planned(id, text)
+	new c = choose(id, text, team, line, st, plan)
+	if (c < 0)
+	{
+		if (st >= 0)
+			decided(id, text, st)
+		return 0
+	}
+	if (!c || !queue_add(id, text, team, line))
+	{
+		decided(id, text, ST_TYPED)
+		return 0
+	}
+	return 1
+}
+
+// Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
+// said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
+// the dice, the rest is checked as ever.
+choose(id, const text[], bool:team, &line, &st, plan = -1)
+{
+	st = -1
+	line = -1
 	if (!get_pcvar_num(g_pOn) || !(1 <= id <= MaxClients) || !is_user_connected(id) || !is_user_bot(id) || g_Voice[id] < 0)
-		return 0
+		return -1
 	if (g_pVoice && !get_pcvar_num(g_pVoice))
-		return 0
+		return -1
 	new n[192]
 	copy(n, charsmax(n), text)
 	norm(n)
 	if (!n[0])
-		return 0
+		return -1
 	if (!all_hear(id, team))
 	{
-		decided(id, text, ST_UNHEARD)
-		return 0
+		st = ST_UNHEARD
+		return -1
 	}
-	new bool:live = live_ready(), line = pack_line(n, live, g_Voice[id])
-	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
+	new bool:live = live_ready()
+	line = pack_line(n, live, g_Voice[id])
 	if (line < 0 && !live)
 	{
-		decided(id, text, ST_NOVOICE)
-		return 0
+		st = ST_NOVOICE
+		return -1
 	}
+	if (plan >= 0)
+		return plan
+	new Float:talk = get_pcvar_float(g_pTalk) / 100.0, Float:w = habit_weight(g_Habit[id])
 	new Float:chance
 	if (talk <= 0.0 || w <= 0.0)
 		chance = 0.0
@@ -758,12 +815,7 @@ say(id, const text[], bool:team)
 	}
 	else
 		chance = floatmin(w, 1.0)    // the pack alone: every line it has (from a bot that rarely talks, some)
-	if (random_float(0.0, 1.0) >= chance || !queue_add(id, text, team, line))
-	{
-		decided(id, text, ST_TYPED)
-		return 0
-	}
-	return 1
+	return random_float(0.0, 1.0) < chance ? 1 : 0
 }
 
 // The pack line for what bot chat typed (normalized): word for word (the pack's phrases, then the near ones),

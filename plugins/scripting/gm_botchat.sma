@@ -126,6 +126,7 @@ native people_note(bot, other, const kind[])
 native people_get(id, const key[])
 // gm_botvoice (optional): a bot says a line on the mic instead of typing it (its own voice)
 native botvoice_say(id, const text[], team)
+native botvoice_plan(id, const text[], team)
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -393,7 +394,7 @@ new Float:g_SpawnT[3], Float:g_SpawnCT[3], bool:g_HaveT, bool:g_HaveCT
 new Trie:g_PlaceAt                          // a place as people say it -> where someone stood in it
 new Trie:g_PlaceWord                        // a place's telling word -> the place ("long" -> "long a"; "" two share it)
 new bool:g_NavPlaces                        // the nav names its places (Location messages come)
-new bool:g_NoReleaseNative, bool:g_NoPeopleName
+new bool:g_NoReleaseNative, bool:g_NoPeopleName, bool:g_NoVoicePlan
 new g_Bare[33][32]                          // each player's name without its tag (bare_of)
 #define TASK_FORGET 8700                    // a slot emptied: its name forgotten (+ slot)
 new Float:g_GreetAt, g_GreetCount, g_GreetCap   // hellos lately (a lobby filling up all at once)
@@ -1086,6 +1087,8 @@ public native_filter(const name[], index, trap)
 		g_NoMoments = true
 	if (!trap && equal(name, "hb_release"))
 		g_NoReleaseNative = true
+	if (!trap && equal(name, "botvoice_plan"))
+		g_NoVoicePlan = true
 	if (!trap && equal(name, "bf_danger"))
 		g_NoDangerNative = true
 	if (!trap && equal(name, "hb_bot_target"))
@@ -19685,9 +19688,13 @@ ai_finish(bot, const said[])
 	g_AiAction[bot][0] = 0
 	if (!text[0])
 		return
-	// the time already spent waiting counts as reading it
-	new Float:delay = g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - (get_gametime() - g_AiStart[bot])
-	delay = floatmax(delay, 0.3)
+	// the time already spent waiting counts as reading it. Said on the mic (gm_botvoice settles talk or type
+	// now): a moment to answer, as people answer out loud, not the time typing it would take
+	new Float:spent = get_gametime() - g_AiStart[bot], Float:delay
+	if (raw && voice_plan(bot, text, g_AiTeam[bot]))
+		delay = floatmax(g_AiExtra[bot] + random_float(0.2, 0.6) - spent, 0.1)
+	else
+		delay = floatmax(g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - spent, 0.3)
 	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw)
 	if (!raw)
 	{
@@ -19716,6 +19723,17 @@ ai_finish(bot, const said[])
 		if (d <= sizeof GO_ON && random_float(0.0, 1.0) < GO_ON[d - 1] * floatmin(personality(), 1.3))
 			set_task(delay + random_float(1.2, 2.5), "task_banter_back", 0, fmt("%d %d %d %d", other, bot, g_AiTeam[bot] ? 1 : 0, d + 1), 24)
 	}
+}
+
+// gm_botvoice will say this line on the mic (the choice made now and kept for it; an older gm_botvoice
+// without botvoice_plan: no, it's timed as typed)
+bool:voice_plan(bot, const text[], bool:team)
+{
+	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
+		return false
+	new t[LANG_LINE]
+	copy(t, charsmax(t), text)
+	return botvoice_plan(bot, t, team ? 1 : 0) != 0
 }
 
 // How many model asks are out right now (the bot-to-bot extras wait when it's busy)
