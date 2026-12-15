@@ -2220,6 +2220,7 @@
     "info_map_parameters": "Map rules",
     "brush_func_buyzone": "(brush) Buy zone",
     "func_wall": "Wall (solid entity)",
+    "func_detail": "Detail (compiler)",
     "func_illusionary": "Not solid",
     "func_breakable": "Breakable",
     "func_door": "Door",

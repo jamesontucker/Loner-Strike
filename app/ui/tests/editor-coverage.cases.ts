@@ -5,6 +5,7 @@
 // (editor-coverage-keys.spec.ts), so a key that runs the wrong thing fails too.
 import { expect, type Page } from "@playwright/test";
 import { boundsOf, cmd, counts, entity, select, sel, st, testMap } from "./editor-coverage.helpers";
+import { PARITY_CASES } from "./editor-parity.cases"; // 2.0 (editor parity)
 
 export type TestMap = Awaited<ReturnType<typeof testMap>>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -450,7 +451,7 @@ export const CASES: Case[] = [
   { id: "view.io", menu: "View", label: "I/O: what triggers what", check: async (p) => tabShown(p, "I/O") },
 
   // ---- Tools -----------------------------------------------------------------------------
-  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure", "hint", "terrain", "ramp"].map((t): Case => ({
+  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure", "hint", "terrain", "ramp", "decal"].map((t): Case => ({
     id: `tool.${t}`, menu: "Tools", label: `${t[0].toUpperCase() + t.slice(1)} tool`,
     setup: async (p) => p.evaluate((t) => (window as any).__lsEditor.getState().set({ tool: t === "select" ? "box" : "select" }), t), // eslint-disable-line @typescript-eslint/no-explicit-any
     check: async (p) => {
@@ -522,6 +523,7 @@ export const CASES: Case[] = [
     await poll(async () => JSON.parse((await ls(p, "ls.editor.keys")) ?? "{}").preset).toBe("loner");
     await p.keyboard.press("Escape");
   } },
+  ...PARITY_CASES,
 ];
 
 /** Cases by command id. */

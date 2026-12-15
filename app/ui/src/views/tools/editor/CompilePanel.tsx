@@ -24,6 +24,8 @@ import { madeForOf } from "./kits"; // P5: the modes the map is made for come fi
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
 import { modeName } from "../../../gameText";
+import { ProfilePicker } from "./CompileProfiles"; // 2.0 (editor parity): saved compile profiles
+import { keepProfile, profileFor } from "./parityApi";
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
   { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
@@ -92,6 +94,14 @@ export function CompilePanel() {
   const ask = useConfirm();
   const [status, setStatus] = useState<api.CompileStatus | null>(null);
   const [preset, setPreset] = useState<Preset>(() => pref<string>("ls.compile.preset", "normal") as Preset);
+  // 2.0 (editor parity): a saved profile ("": the preset), kept per map; Playtest uses it too
+  const uid = useEditor((s) => s.doc?.editor?.mapName || s.doc?.name || null);
+  const [profile, setProfileHere] = useState<string>(() => profileFor(uid));
+  useEffect(() => setProfileHere(profileFor(uid)), [uid]);
+  const setProfile = (name: string) => {
+    setProfileHere(name);
+    keepProfile(uid, name);
+  };
   const [name, setName] = useState("");
   const [job, setJobHere] = useState<Job | null>(null);
   const [lines, setLines] = useState<string[]>([]);
@@ -291,6 +301,7 @@ export function CompilePanel() {
     setStarting(true);
     const r = await api.startCompile({
       preset,
+      ...(profile ? { profile } : {}),
       name: n || undefined,
       install,
       allCores,
@@ -738,24 +749,17 @@ export function CompilePanel() {
         {nameBad && <span className="compile-bad small-note" role="alert">{mapNameProblemText(nameWhy)}</span>}
       </label>
 
-      <div className="seg compile-presets" role="group" aria-label={tr("editor:compilePanel.quality")}>
-        {PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-pressed={preset === p.id}
-            title={p.hint}
-            disabled={running}
-            onClick={() => {
-              setPreset(p.id);
-              keep("ls.compile.preset", p.id);
-            }}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
-      <p className="small-note muted">{PRESETS.find((p) => p.id === preset)?.hint}</p>
+      <ProfilePicker
+        presets={PRESETS}
+        preset={preset}
+        profile={profile}
+        disabled={running}
+        onPreset={(id) => {
+          setPreset(id);
+          keep("ls.compile.preset", id);
+        }}
+        onProfile={setProfile}
+      />
 
       <CordonPanel disabled={running} />
 

@@ -41,7 +41,7 @@ export type Problem = {
 /** 1.0.1: bots' knowledge of the map against this compile: learned from this layout ("current"), from an
  *  older one ("changed"), none yet, or a nav from elsewhere ("unknown"). */
 export type NavState = { state: "none" | "current" | "changed" | "unknown"; learnedAt?: number };
-export type CompileResult = { map: string; bsp: string; bytes: number; preset: Preset; installed: boolean; backup?: string | null; hasNav?: boolean; nav?: NavState };
+export type CompileResult = { map: string; bsp: string; bytes: number; preset: Preset; profile?: string; installed: boolean; backup?: string | null; hasNav?: boolean; nav?: NavState };
 
 /** 1.0.1: one compile stage, timed. */
 export type StageRow = { id: string; name: string; label: string; state: "waiting" | "running" | "done" | "failed" | "stopped"; seconds: number | null };
@@ -79,7 +79,7 @@ export const setUpCompiler = () => post<{ ok?: boolean; error?: string; installe
 export type CordonOptions = { seal: "sky" | "black"; keepLights: boolean; spawn: boolean; spawnAt?: Vec3 };
 /** Parity A: a map installed from Community, refused (its updates would replace your changes). */
 export type CommunityClash = { map: string; name: string; author: string; model: "Mod" | "Spray"; gb: number; editName: string; remixable: boolean };
-export const startCompile = (b: { preset: Preset; name?: string; cordon?: Cordon; cordons?: Cordon[]; cordonOptions?: CordonOptions; install?: boolean; allCores?: boolean }) => post<{ ok?: boolean; error?: string; map?: string; community?: CommunityClash }>(`${C}/start`, b);
+export const startCompile = (b: { preset: Preset; profile?: string; name?: string; cordon?: Cordon; cordons?: Cordon[]; cordonOptions?: CordonOptions; install?: boolean; allCores?: boolean }) => post<{ ok?: boolean; error?: string; map?: string; community?: CommunityClash }>(`${C}/start`, b);
 /** Parity A: the last compile's map into the game (after a Final compile). */
 export const installLast = () => post<{ ok?: boolean; error?: string; map?: string; backup?: string | null }>(`${C}/install`);
 export const getProgress = (from?: number) => get<Progress & { error?: string }>(`${C}/progress${from != null ? `?from=${from}` : ""}`);

@@ -300,7 +300,7 @@
 	_light(color255) : "Sunlight color and brightness" : "255 255 128 200" : "Red, green, blue (0-255) and brightness."
 	_diffuse_light(color255) : "Sky light color and brightness" : : "Soft light from the whole sky (newer compilers)."
 ]
-@SolidClass base(Targetname, LightBase) = light_surface : "Brushes that give off light (newer compilers)." []
+// (light_surface: compiler.fgd, with the map compiler's other entities)
 
 // ---- sound and effects ------------------------------------------------------------------
 

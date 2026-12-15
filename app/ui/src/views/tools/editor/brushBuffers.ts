@@ -17,6 +17,11 @@ import { create } from "zustand";
 import { brushRaycast } from "./pickRay";
 import { redrawAll } from "./paneRedraw";
 import { isHiddenBrush, useEditor, type BrushGeo } from "./store";
+import { poolKey, renderKeys } from "./renderPreview"; // 2.0 (editor parity): render modes
+
+/** 2.0 (editor parity): each brush entity's render mode key (renderPreview.ts), this sync's */
+let rks = new Map<number, string>();
+const rkOf = (b: BrushGeo) => (b.entity != null ? rks.get(b.entity) ?? "" : "");
 
 const isSky = (t: string) => /^sky$/i.test(t);
 const skyOnly = (b: BrushGeo) => b.textures.length > 0 && b.textures.every(isSky);
@@ -129,7 +134,7 @@ export class Pool {
 }
 
 type Range = { pool: Pool; start: number; count: number };
-type Rec = { b: BrushGeo; ranges: Range[]; shown: boolean; shape: string };
+type Rec = { b: BrushGeo; ranges: Range[]; shown: boolean; shape: string; rk?: string };
 
 const recs = new Map<number, Rec>();
 const triPools = new Map<string, Pool>();
@@ -161,7 +166,7 @@ const edgeKind = (b: BrushGeo): keyof typeof edgePools => (skyOnly(b) ? "sky" : 
 
 /** The brush's layout in the pools: its textures, triangle counts and outline length. */
 function shapeOf(b: BrushGeo): string {
-  return `${b.geometry.groups.map((g) => `${b.textures[g.materialIndex ?? 0] ?? ""}:${g.count}`).join(",")}|${edgeKind(b)}:${edgesOf(b).length}`;
+  return `${rkOf(b)}|${b.geometry.groups.map((g) => `${b.textures[g.materialIndex ?? 0] ?? ""}:${g.count}`).join(",")}|${edgeKind(b)}:${edgesOf(b).length}`;
 }
 
 /** The brush's data written into its ranges (same layout). */
@@ -183,7 +188,7 @@ function place(b: BrushGeo, sizeHint?: Map<string, number>): Range[] {
   const nor = b.geometry.getAttribute("normal").array as Float32Array;
   const uv = b.geometry.getAttribute("uv").array as Float32Array;
   for (const g of b.geometry.groups) {
-    const t = b.textures[g.materialIndex ?? 0] ?? "";
+    const t = poolKey(b.textures[g.materialIndex ?? 0] ?? "", rkOf(b));
     const pool = triPool(t, sizeHint?.get(t) ?? 1024);
     const start = pool.alloc(g.count);
     pool.write(start, [pos.subarray(g.start * 3, (g.start + g.count) * 3), nor.subarray(g.start * 3, (g.start + g.count) * 3), uv.subarray(g.start * 2, (g.start + g.count) * 2)]);
@@ -218,7 +223,7 @@ function buildOverlay(list: BrushGeo[]): Overlay {
   let edgeLen = 0;
   for (const b of list) {
     for (const g of b.geometry.groups) {
-      const t = b.textures[g.materialIndex ?? 0] ?? "";
+      const t = poolKey(b.textures[g.materialIndex ?? 0] ?? "", rkOf(b));
       let p = parts.get(t);
       if (!p) parts.set(t, (p = { n: 0, chunks: [] }));
       p.chunks.push({ b, start: g.start, count: g.count });
@@ -300,8 +305,10 @@ export function syncBrushBuffers() {
   const selE = new Set(s.sel.entities);
   const picked = (b: BrushGeo) => selB.has(b.id) || (b.entity != null && selE.has(b.entity));
   const key = `${s.sel.brushes.length}:${s.sel.entities.join(",")}|${dimOn ? JSON.stringify(c!.boxes) : ""}`;
-  // nothing that matters changed: the same brushes, selection, hidden things and cordon
-  if (s.brushes === lastBrushes && key === lastKey + "" && lastSel === s.sel && lastHidden === s.hidden && lastGroups === groups) return;
+  // nothing that matters changed: the same brushes, selection, hidden things and cordon (and,
+  // 2.0, the entities: a render mode changed)
+  if (s.brushes === lastBrushes && key === lastKey + "" && lastSel === s.sel && lastHidden === s.hidden && lastGroups === groups && lastEnts === s.doc?.entities) return;
+  if (lastEnts !== s.doc?.entities) rks = renderKeys(s.doc?.entities);
   const first = recs.size === 0;
   // first build: size each pool once instead of growing it
   let hint: Map<string, number> | undefined;
@@ -309,7 +316,7 @@ export function syncBrushBuffers() {
     hint = new Map();
     for (const b of s.brushes.values()) {
       for (const g of b.geometry.groups) {
-        const t = b.textures[g.materialIndex ?? 0] ?? "";
+        const t = poolKey(b.textures[g.materialIndex ?? 0] ?? "", rkOf(b));
         hint.set(t, (hint.get(t) ?? 0) + g.count);
       }
       const k = `edges:${edgeKind(b)}`;
@@ -328,15 +335,17 @@ export function syncBrushBuffers() {
     if (isDim) dimList.push(b);
     const want = vis && !isPicked && !isDim;
     const r = recs.get(b.id);
-    if (r && r.b === b && r.shown === want) continue;
+    const rk = rkOf(b);
+    if (r && r.b === b && r.shown === want && (r.rk ?? "") === rk) continue;
     if (!r) {
       // a new brush: its ranges for good (hidden until it's shown)
-      const rec: Rec = { b, ranges: place(b, hint), shown: true, shape: shapeOf(b) };
+      const rec: Rec = { b, ranges: place(b, hint), shown: true, shape: shapeOf(b), rk };
       if (!want) hideRec(rec);
       recs.set(b.id, rec);
       continue;
     }
-    if (r.b !== b) {
+    if (r.b !== b || (r.rk ?? "") !== rk) {
+      r.rk = rk;
       const shape = shapeOf(b);
       if (shape === r.shape) {
         // same layout (a move, a turn, a texture shift): rewritten in place
@@ -370,6 +379,7 @@ export function syncBrushBuffers() {
   lastSel = s.sel;
   lastHidden = s.hidden;
   lastGroups = groups;
+  lastEnts = s.doc?.entities;
   // the overlay: rebuilt only when the picked brushes (or their meshes) change
   const oKey = pickedList.map((b) => `${b.id}:${geoId(b)}`).join(",");
   const st = useBrushBuffers.getState();
@@ -394,6 +404,7 @@ export function syncBrushBuffers() {
 let lastSel: unknown = null;
 let lastHidden: unknown = null;
 let lastGroups: unknown = null;
+let lastEnts: unknown = null;
 const geoIds = new WeakMap<BrushGeo, number>();
 let nextGeo = 1;
 function geoId(b: BrushGeo) {
@@ -414,6 +425,7 @@ export function resetBrushBuffers() {
   pickable.clear();
   disposeOverlay(useBrushBuffers.getState().overlay);
   lastBrushes = null;
+  lastEnts = null;
   lastOverlayKey = "";
   lastDimKey = "";
   structural = true;
@@ -428,7 +440,7 @@ useEditor.subscribe((s, p) => {
     lastDocId = docId;
     if (s.meshDoc !== p.meshDoc) resetBrushBuffers();
   }
-  if (s.brushes !== p.brushes || s.sel !== p.sel || s.hidden !== p.hidden || s.doc?.groups !== p.doc?.groups || s.doc?.editor?.cordon !== p.doc?.editor?.cordon) syncBrushBuffers();
+  if (s.brushes !== p.brushes || s.sel !== p.sel || s.hidden !== p.hidden || s.doc?.groups !== p.doc?.groups || s.doc?.editor?.cordon !== p.doc?.editor?.cordon || s.doc?.entities !== p.doc?.entities) syncBrushBuffers();
 });
 
 // ---- picking --------------------------------------------------------------------------------

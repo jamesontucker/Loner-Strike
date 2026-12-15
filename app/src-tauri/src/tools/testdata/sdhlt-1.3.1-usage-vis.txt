@@ -1,0 +1,31 @@
+No map file specified
+sdHLVIS v1.3.1 64-bit (Oct 16 2026)
+seedee's Half-Life Compilation Tools
+Based on code modifications by Sean 'Zoner' Cavanaugh and Vluzacn
+Based on Valve's version, modified with permission.
+Submit detailed bug reports to (github.com/seedee/SDHLT/issues)
+
+-= sdHLVIS Options =-
+
+    -console #      : Set to 0 to turn off the pop-up console (default is 1)
+    -lang file      : localization file
+    -full           : Full vis
+    -fast           : Fast vis
+
+    -nofixprt       : Disables optimization of portal file for import to J.A.C.K. map editor
+
+    -texdata #      : Alter maximum texture memory limit (in kb)
+    -lightdata #    : Alter maximum lighting memory limit (in kb)
+    -chart          : display bsp statitics
+    -low | -high    : run program an altered priority level
+    -nolog          : don't generate the compile logfiles
+    -threads #      : manually specify the number of threads to run
+    -estimate       : display estimated time during compile
+    -maxdistance #  : Alter the maximum distance for visibility
+    -verbose        : compile with verbose messages
+    -noinfo         : Do not show tool configuration information
+    -dev #          : compile with developer message
+
+    mapfile         : The mapfile to compile
+
+No map file specified

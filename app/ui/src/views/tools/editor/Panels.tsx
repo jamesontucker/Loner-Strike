@@ -20,6 +20,7 @@ import { MultiEntityKeys } from "./MultiEntityKeys"; // P5
 import { BrushFacts, TransformSection } from "./InspectParts"; // P5
 import { openInspectMenu } from "./InspectMenu"; // right-click Copy / Paste (the menu itself is mounted by the menu bar)
 import { propItems } from "./inspectMenus";
+import { DecalToolOptions, SkyChooseButton } from "./ParityPanels"; // 2.0 (editor parity)
 import { serverText, tr } from "../../../i18n";
 import { ArchStart } from "./P5Dialogs"; // P5
 import { TEXTURE_MIME } from "./P4Scene"; // P5: textures drag onto faces
@@ -64,6 +65,7 @@ export const TOOLS: { id: ToolId; label: string; key: string; tip: string }[] = 
   { id: "hint", get label() { return tr("editor:panels.hint"); }, key: "Y", get tip() { return tr("editor:panels.clickAFloor"); } },
   { id: "terrain", get label() { return tr("editor:terrain.toolName"); }, key: "K", get tip() { return tr("editor:terrain.toolTip"); } },
   { id: "ramp", get label() { return tr("editor:rampTool.tool"); }, key: "J", get tip() { return tr("editor:rampTool.toolTip"); } }, // surf ramps
+  { id: "decal", get label() { return tr("editorParity:decals.tool"); }, key: "⇧D", get tip() { return tr("editorParity:decals.toolTip"); } }, // 2.0 (editor parity)
 ];
 
 const ICONS: Record<ToolId, ReactNode> = {
@@ -81,6 +83,7 @@ const ICONS: Record<ToolId, ReactNode> = {
   hint: <path d="M5 2h2v20H5zm3 1h11l-3 4 3 4H8z" />,
   terrain: <path d="M2 19l5.5-8 3.5 4.5 4-6.5 7 10zm0 2h20v1.5H2z" />,
   ramp: <path d="M2 20 12 4l10 16h-3L12 9 5 20zm5.5 0L12 13l4.5 7z" />,
+  decal: <path d="M4 4h16v16H4zm2 2v12h12V6zm3 3h2v2H9zm4 0h2v2h-2zm-4 4h6v2H9z" />, // 2.0 (editor parity)
 };
 
 export function Toolbar() {
@@ -120,6 +123,7 @@ export const ENTITY_CLASSES = [
 
 export const BRUSH_CLASSES = [
   ["func_wall", "Wall (solid entity)"],
+  ["func_detail", "Detail (compiler)"], // 2.0 (editor parity): SDHLT's func_detail
   ["func_illusionary", "Not solid"],
   ["func_breakable", "Breakable"],
   ["func_door", "Door"],
@@ -261,6 +265,7 @@ export function ToolOptions() {
       {s.tool === "entity" && fgd?.get(s.entityClass) && <span className="muted editor-option-note">{fgd.get(s.entityClass)!.description}</span>}
       {s.tool === "hint" && <span className="muted editor-option-note">{tr("editor:panels.mapHintsForTheBots")}</span>}
       {s.tool === "terrain" && <TerrainOptions />}
+      {s.tool === "decal" && <DecalToolOptions /> /* 2.0 (editor parity) */}
       {s.tool === "measure" && (
         <span className="mono">
           {m ? `${Math.round(len * 100) / 100} units  (x ${Math.round(m.b[0] - m.a[0])}, y ${Math.round(m.b[1] - m.a[1])}, z ${Math.round(m.b[2] - m.a[2])})` : tr("editor:panels.dragFromOnePoint")}
@@ -558,6 +563,7 @@ function MapPanel() {
         {tr("editor:panels.sky")}
         <input defaultValue={sky} key={sky} placeholder="desert" onBlur={(e) => e.target.value.trim() !== sky && setKey("skyname", e.target.value.trim())} />
       </label>
+      <SkyChooseButton /> {/* 2.0 (editor parity): the sky box picker */}
       <h4>
         {tr("editor:panels.textureFilesWads")} <Info text={tr("editor:panels.theTextureFilesThisMap")} />
       </h4>
@@ -794,6 +800,20 @@ export function TextureBrowser() {
   const [q, setQ] = useState("");
   const [more, setMore] = useState(200);
   const [wad, setWad] = useState("");
+  // 2.0 (editor parity): only the textures this map uses (Hammer's and J.A.C.K.'s filter)
+  const [usedOnly, setUsedOnly] = useState(() => {
+    try {
+      return localStorage.getItem("ls.editor.texUsed") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const brushes = useEditor((s) => s.brushes);
+  const used = useMemo(() => {
+    const u = new Set<string>();
+    for (const b of brushes.values()) for (const t of b.textures) u.add(t.toLowerCase());
+    return u;
+  }, [brushes]);
   useEffect(() => {
     let live = true;
     setList(null);
@@ -813,8 +833,8 @@ export function TextureBrowser() {
   const s = useEditor.getState();
   const query = q.trim().toLowerCase();
   const all = useMemo(
-    () => (list ?? []).filter((w) => !wad || w.name === wad).flatMap((w) => w.textures.map((t) => ({ ...t, wad: w.name }))).filter((t) => !query || t.name.includes(query)),
-    [list, query, wad],
+    () => (list ?? []).filter((w) => !wad || w.name === wad).flatMap((w) => w.textures.map((t) => ({ ...t, wad: w.name }))).filter((t) => (!query || t.name.includes(query)) && (!usedOnly || used.has(t.name.toLowerCase()))),
+    [list, query, wad, usedOnly, used],
   );
   const paint = (name: string) => {
     s.set({ texture: name });
@@ -831,11 +851,29 @@ export function TextureBrowser() {
           <option value="">{tr("editor:panels.allWads")}</option>
           {(list ?? []).filter((w) => w.found).map((w) => (
             <option key={w.name} value={w.name}>
-              {w.name} ({w.textures.length})
+              {w.name.toLowerCase() === "sdhlt.wad" ? tr("editorParity:textures.toolWad", { count: w.textures.length }) : `${w.name} (${w.textures.length})`}
             </option>
           ))}
         </select>
       </div>
+      <div className="editor-row wrap">
+        <label className="editor-check" title={tr("editorParity:textures.usedOnlyHint")}>
+          <input
+            type="checkbox"
+            checked={usedOnly}
+            onChange={(e) => {
+              setUsedOnly(e.target.checked);
+              try {
+                localStorage.setItem("ls.editor.texUsed", e.target.checked ? "1" : "0");
+              } catch {
+                /* fine */
+              }
+            }}
+          />{" "}
+          {tr("editorParity:textures.usedOnly", { count: used.size })}
+        </label>
+      </div>
+      {list && !list.some((w) => w.name.toLowerCase() === "sdhlt.wad" && w.found) && <p className="small-note muted">{tr("editorParity:textures.toolWadMissing")}</p>}
       <RecentTextures onPick={(t) => s.set({ texture: t })} onPaint={paint} />
       <p className="small-note muted">{tr("editor:panels.clickToChooseDoubleClick")} {tr("editor:panels.texturesDot", { count: all.length })}</p>
       {err && <p className="small-note">{err}</p>}

@@ -89,6 +89,7 @@ const LONER: Keys = {
   "tool.hint": ["Y"],
   "tool.terrain": ["K"],
   "tool.ramp": ["J"],
+  "tool.decal": ["Shift+D"], // 2.0 (editor parity)
   "help.palette": ["Mod+K", "Mod+Shift+P"],
   "help.cheats": ["?"],
   "map.inspect": ["Alt+Enter"],
@@ -137,6 +138,7 @@ const HAMMER: Keys = {
   "tool.measure": [],
   "tool.shape": [],
   "tool.hint": [],
+  "tool.decal": ["Shift+D"], // 2.0 (editor parity): Hammer's decal tool key
   "sel.isolate": [],
   "view.gridShow": [],
 };

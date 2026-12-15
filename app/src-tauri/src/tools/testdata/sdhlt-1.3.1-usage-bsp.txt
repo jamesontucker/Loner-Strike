@@ -1,0 +1,40 @@
+No map file specified
+sdHLBSP v1.3.1 64-bit (Oct 16 2026)
+seedee's Half-Life Compilation Tools
+Based on code modifications by Sean 'Zoner' Cavanaugh and Vluzacn
+Based on Valve's version, modified with permission.
+Submit detailed bug reports to (github.com/seedee/SDHLT/issues)
+
+-= sdHLBSP Options =-
+
+    -console #     : Set to 0 to turn off the pop-up console (default is 1)
+    -lang file     : localization file
+    -leakonly      : Run BSP only enough to check for LEAKs
+    -subdivide #   : Sets the face subdivide size
+    -maxnodesize # : Sets the maximum portal node size
+
+    -notjunc       : Don't break edges on t-junctions   (not for final runs)
+    -nobrink       : Don't smooth brinks                (not for final runs)
+    -noclip        : Don't process the clipping hull    (not for final runs)
+    -nofill        : Don't fill outside (masks LEAKs)   (not for final runs)
+    -noinsidefill  : Don't fill empty spaces
+    -noopt         : Don't optimize planes on BSP write (not for final runs)
+    -noclipnodemerge: Don't optimize clipnodes
+    -texdata #     : Alter maximum texture memory limit  (kb)
+    -lightdata #   : Alter maximum lighting memory limit (kb)
+    -chart         : display bsp statitics
+    -low | -high   : run program an altered priority level
+    -nolog         : don't generate the compile logfiles
+    -threads #     : manually specify the number of threads to run
+    -estimate      : display estimated time during compile
+    -nonulltex     : Don't strip NULL faces
+    -nohull2       : Don't generate hull 2 (the clipping hull for large monsters and pushables)
+    -nohull3       : Don't generate hull 3 (the clipping hull for crouching and small pushables)
+    -viewportal    : Show portal boundaries in 'mapname_portal.pts' file
+    -verbose       : compile with verbose messages
+    -noinfo        : Do not show tool configuration information
+    -dev #         : compile with developer message
+
+    mapfile        : The mapfile to compile
+
+No map file specified

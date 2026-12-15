@@ -860,6 +860,12 @@
       "theWallsAreTooThick": "The walls are too thick for this brush.",
       "wallThicknessMustBeMore": "Wall thickness must be more than 0."
     },
+    "paths": {
+      "aChainNeedsTwo": "There's nothing to reverse: this corner isn't linked to another one.",
+      "nothingAfterThisCorner": "This corner doesn't lead to another one yet: use Add next corner instead.",
+      "pickAPathCorner": "Pick a path_corner or path_track first.",
+      "thatPlaceIsOutside": "That place is outside the map's limits."
+    },
     "prefab": {
       "prefabTooBig": "That prefab is too big.",
       "prefabsDetailsCouldntRead": "That prefab's details couldn't be read: {{reason}}",
@@ -2361,6 +2367,34 @@
       "theSdhltDownloadIsMissing": "The SDHLT download is missing some of its programs, so it wasn't used.",
       "theresNoFreeFloor": "There's no free floor in the cordon for the player to spawn on."
     },
+    "compileProfiles": {
+      "badName": "A profile name is 1 to 40 letters, digits, spaces and - _ ( ) . , + '.",
+      "badStage": "The stage is csg, bsp, vis or rad.",
+      "badTexlights": "These texture lights aren't a brightness or red green blue brightness, so they're left out: {{list}}.",
+      "badValue": "{{switch}} takes {{what}}, not \"{{value}}\".",
+      "builtinName": "Fast, Normal and Final are built in. Give your profile another name.",
+      "couldntSave": "Couldn't save the compile profiles ({{reason}}).",
+      "exists": "There's already a profile called \"{{name}}\".",
+      "fastAndExtra": "RAD can't be both -fast and -extra: pick one.",
+      "fastAndFull": "VIS can't be both -fast and -full: pick one.",
+      "mapHasParams": "The map has an info_compile_parameters entity: the compiler uses its settings over the profile's where both set something.",
+      "needsValue": "{{switch}} needs {{what}} after it.",
+      "noSuchProfile": "There's no compile profile called \"{{name}}\" any more. Pick another in the Compile panel.",
+      "noSuchProfileToDelete": "There's no saved profile called \"{{name}}\".",
+      "notASwitch": "\"{{word}}\" isn't a switch: switches start with - (like -bounce 4).",
+      "notAllowed": "{{switch}} can't be used here: {{why}}",
+      "paramsBspOff": "The map's info_compile_parameters turns BSP off, so no map would be made. Set Map (BSP) to Normal on it.",
+      "paramsCsgOff": "The map's info_compile_parameters turns CSG off, so nothing would be compiled. Set Brushes (CSG) to Normal on it.",
+      "paramsLeakOnly": "The map's info_compile_parameters asks BSP for a leak-only run, which makes no map. Set Map (BSP) to Normal on it.",
+      "paramsOnlyEnts": "The map's info_compile_parameters asks CSG for an entities-only update, which needs a map compiled before. Set Brushes (CSG) to Normal on it.",
+      "paramsStageOff": "info_compile_parameters turns {{stage}} off, so it's left out.",
+      "profileHasProblems": "The compile profile \"{{name}}\" has problems: {{problems}}",
+      "tooLong": "That's too many switches for one stage.",
+      "tooMany": "That's as many compile profiles as you can keep. Delete one first.",
+      "twice": "{{switch}} is there twice.",
+      "unknown": "{{program}} has no {{switch}} switch.",
+      "unknownDidYouMean": "{{program}} has no {{switch}} switch. Did you mean {{near}}?"
+    },
     "creaturekind": {
       "addPreviewPictureD": "Add a preview picture (the 3D view).",
       "addYourGameBananaProfile": "Add your GameBanana profile link: your creatures are named for your GameBanana account.",
@@ -2609,6 +2643,15 @@
         "theresNoLeakLine": "There's no leak line in that file."
       },
       "noCollisionBox": "None of these has an automatic collision box (Collision: Box) with a model Loner-Strike could read.",
+      "parity": {
+        "badTexlight": "{{texture}}: a texture light is a brightness, or red green blue (0 to 255) and a brightness.",
+        "decalDamaged": "That decal is damaged.",
+        "decalNotInWad": "{{name}} isn't in the game's decals.wad.",
+        "notADecalName": "That isn't a decal name.",
+        "skyNotHere": "That sky picture isn't on this computer.",
+        "texlightTwice": "{{texture}} is there twice.",
+        "tooManyTexlights": "That's more texture lights than the compiler takes."
+      },
       "pickABrushFirst": "Pick a brush first.",
       "pickAFaceFirst": "Pick a face first.",
       "pickAModel": "Pick a model first.",

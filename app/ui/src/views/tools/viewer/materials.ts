@@ -21,7 +21,7 @@ export const SKY_COLOUR = "#8aa4ba";
 /** sky: draw the sky faces. Sky volumes have faces on both sides (the map keeps them as
  *  their own contents), so from outside they're a lid over the map: shown only when flying.
  *  look: "game" (default) draws as the game does, "bright" lifts the dark parts. */
-export type MaterialOptions = { textures: boolean; lighting: boolean; triggers: boolean; sky: boolean; look?: LookMode };
+export type MaterialOptions = { textures: boolean; lighting: boolean; triggers: boolean; sky: boolean; look?: LookMode; skyBox?: boolean };
 
 /** Names that are tool textures: never drawn in the game, shown with Triggers. */
 const TOOL_TEXTURES = /^(aaatrigger|clip|null|origin|hint|skip|bevel)$/i;
@@ -30,6 +30,40 @@ export const isSky = (d: Draw) => !!(d.flags & FLAG.sky) || /^sky$/i.test(d.text
 export const isWater = (d: Draw) => !!(d.flags & FLAG.water) || /^[!*]/.test(d.texture);
 export const isTrigger = (d: Draw) => !!(d.flags & FLAG.trigger) || TOOL_TEXTURES.test(d.texture);
 export const isMasked = (d: Draw) => !!(d.flags & FLAG.transparent) || d.texture.startsWith("{");
+
+/** 2.0 (editor parity): a render mode on a plain (unlit) material, as the game draws brush
+ *  entities: Color is the tint color, Texture see-through by its amount, Glow and Additive add
+ *  their light, Solid cuts out the blue of { textures. An amount of 0 isn't drawn. */
+export function applyRender(m: THREE.MeshLambertMaterial | THREE.MeshBasicMaterial, r: RenderMode, textured: boolean) {
+  const amt = Math.max(0, Math.min(255, r.amt)) / 255;
+  m.visible = !(r.mode !== 0 && r.amt <= 0);
+  switch (r.mode) {
+    case 1: // Color: the tint, see-through by the amount
+      m.map = null;
+      m.color.setRGB(r.colour[0] / 255, r.colour[1] / 255, r.colour[2] / 255);
+      m.transparent = amt < 1;
+      m.opacity = amt;
+      break;
+    case 2: // Texture
+      m.transparent = true;
+      m.opacity = amt;
+      m.depthWrite = false;
+      break;
+    case 3: // Glow (brushes add their light like Additive)
+    case 5: // Additive
+      m.transparent = true;
+      m.opacity = amt;
+      m.depthWrite = false;
+      m.blending = THREE.AdditiveBlending;
+      if (!textured) m.color.multiplyScalar(0.6);
+      break;
+    case 4: // Solid: { textures cut out; the amount fades the whole brush
+      m.alphaTest = 0.5;
+      m.transparent = amt < 1;
+      m.opacity = amt;
+      break;
+  }
+}
 
 /** A colour that's always the same for a name (textures off, or still loading). */
 export function hashColour(name: string): THREE.Color {
@@ -135,7 +169,8 @@ export class MapMaterials {
 
   private typeOf(kind: Kind): Type {
     if (kind === "trigger") return "basic";
-    if (kind === "sky") return this.gameLook() ? "sky" : "basic";
+    // (2.0 editor parity: the map editor draws its sky faces with the sky box too, lit or not)
+    if (kind === "sky") return this.gameLook() || (this.opts.skyBox && !!this.sky) ? "sky" : "basic";
     return this.gameLook() ? "surface" : "lambert";
   }
 
@@ -252,6 +287,9 @@ export class MapMaterials {
         m.depthWrite = false;
       }
       if (kind === "masked") m.alphaTest = 0.5;
+      // 2.0 (editor parity): a brush entity's render mode without the game look (the map
+      // editor): Color, Texture, Glow, Solid and Additive as the game draws them
+      if (render.mode !== 0 && kind !== "water") applyRender(m, render, !!tex);
     }
     m.needsUpdate = true;
   }

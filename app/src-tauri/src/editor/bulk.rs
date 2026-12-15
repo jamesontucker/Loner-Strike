@@ -145,6 +145,12 @@ pub fn cmd_duplicate_as(doc: &mut MapDocument, h: &mut History, brushes: &[Brush
     }
     let mut out = Created::default();
     let mut new_entity = HashMap::new();
+    // 2.0 (editor parity): one path corner copied with a new name goes in after its original
+    // (Hammer's Shift-drag): the original now sets off the copy
+    let path_link = if rename && copies.len() == 1 { src.entities.get(&copies[0].0).and_then(|o| super::paths::link_duplicate(o, &copies[0].1)).map(|o| (copies[0].0, o)) } else { None };
+    if let Some((oid, o)) = path_link {
+        tx.set_entity(oid, o);
+    }
     for (id, mut e) in copies {
         let has_brushes = src.brushes_of(Some(id)).next().is_some();
         if !has_brushes {

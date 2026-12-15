@@ -3,6 +3,7 @@
 // EditorDialog: a header, a body that scrolls, a footer that stays; Enter does the main
 // action, Esc closes; numbers are checked as you type.
 
+import { SkyChooseButton } from "./ParityPanels"; // 2.0 (editor parity): the sky box picker
 import { useEffect, useMemo, useState } from "react";
 import { BusyButton, Info } from "../../../ui";
 import { useTools } from "../../../stores/tools";
@@ -205,7 +206,10 @@ function MapProperties({ onClose }: { onClose: () => void }) {
         <Field label={tr("editor:dialogs.sky")} error={errors.sky}>
           {(id) => (
             <>
-              <input id={id} value={sky} list="editor-skies" onChange={(e) => setSky(e.target.value)} placeholder="desert" spellCheck={false} />
+              <span className="editor-row">
+                <input id={id} value={sky} list="editor-skies" onChange={(e) => setSky(e.target.value)} placeholder="desert" spellCheck={false} />
+                <SkyChooseButton into={setSky} /> {/* 2.0 (editor parity) */}
+              </span>
               <datalist id="editor-skies">
                 {SKIES.map((x) => (
                   <option key={x} value={x} />

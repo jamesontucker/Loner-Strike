@@ -406,6 +406,17 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/community/try"),
     ("POST", "/api/tools/community/remix-map"), // P5
     ("POST", "/api/tools/compile/cancel"),
+    // 2.0 (editor parity): compile profiles; decals, sky box, texture lights, path chains
+    ("GET", "/api/tools/compile/profiles"),
+    ("GET", "/api/tools/compile/profiles/check"),
+    ("POST", "/api/tools/compile/profiles/save"),
+    ("POST", "/api/tools/compile/profiles/delete"),
+    ("GET", "/api/tools/editor/decals"),
+    ("GET", "/api/tools/editor/decal/:file"),
+    ("GET", "/api/tools/editor/skies"),
+    ("GET", "/api/tools/editor/sky"),
+    ("GET", "/api/tools/editor/texlights"),
+    ("POST", "/api/tools/editor/parity"),
     ("POST", "/api/tools/compile/install"),
     ("GET", "/api/tools/compile/logs"),
     ("POST", "/api/tools/compile/logs/open"),
@@ -974,7 +985,8 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/unlist", &["key", "action"]),
     ("/api/tools/community/update", &["key"]),
     ("/api/tools/compile/logs/open", &["map", "which"]),
-    ("/api/tools/compile/start", &["name", "preset", "install", "cordon", "cordons", "cordon_options", "all_cores"]),
+    ("/api/tools/compile/start", &["name", "preset", "profile", "install", "cordon", "cordons", "cordon_options", "all_cores"]),
+    ("/api/tools/compile/profiles/delete", &["name"]),
     ("/api/tools/creatures/send", &["types", "remove"]),
     ("/api/tools/creatures/send-modes", &["modes", "types"]),
     ("/api/tools/creatures/waves/reset", &["mode"]),
@@ -2209,6 +2221,8 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/compile/cancel",
     "/api/tools/compile/playtest-log",
     "/api/tools/compile/start",
+    "/api/tools/compile/profiles/save", // 2.0 (editor parity): the person's own compile profiles
+    "/api/tools/editor/parity", // 2.0 (editor parity): decal, path chain and texture light edits (undoable)
     "/api/tools/demos/clip/cancel",
     "/api/tools/demos/replay",
     "/api/tools/editor/autosave",
