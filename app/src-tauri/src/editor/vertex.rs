@@ -40,6 +40,8 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
     let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en())?;
     out.entity = b.entity;
     out.group = b.group;
+    // (a terrain piece reshaped in place is still that piece: the terrain puts it back in line)
+    out.terrain = b.terrain;
     // every corner must still be a corner: anything inside the hull means the shape the
     // mapper asked for isn't convex
     let after = brush_vertices(&out);
@@ -67,6 +69,8 @@ fn rebuild(b: &Brush, pts: &[Vec3], must: &[(Vec3, &str)]) -> OpResult<Brush> {
     let mut out = brush_from_planes(&planes, |pl| style_from(&src, pl)).map_err(|_| crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en())?;
     out.entity = b.entity;
     out.group = b.group;
+    // (a terrain piece reshaped in place is still that piece: the terrain puts it back in line)
+    out.terrain = b.terrain;
     let after = brush_vertices(&out);
     for (p, why) in must {
         if !after.iter().any(|q| (*q - *p).len() <= POINT_EPS * 10.0) {

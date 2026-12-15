@@ -76,6 +76,12 @@ pub fn hidden_faces(scan: &Scan, field: Option<&Field>) -> Hidden {
         if !b.world && !matches!(b.class, "func_wall" | "func_illusionary") {
             continue;
         }
+        // Terrain: a terrain's pieces cover each other's sides and the floor under them, and the
+        // compiler drops those faces itself (de_ls_hills: 2,048 pieces compile to 2,467 faces,
+        // docs/notes/Terrain.md); their sides stay textured so a hole cut later shows ground
+        if b.b.terrain.is_some() {
+            continue;
+        }
         for (f, poly) in b.polys.iter().enumerate() {
             if !b.face_drawn(f) || super::scan::is_sky(&b.b.faces[f].texture) {
                 continue;

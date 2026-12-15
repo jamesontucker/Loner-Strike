@@ -218,7 +218,7 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
                             None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleBrush", "The file ends in the middle of a brush.").en().into()),
                         }
                     }
-                    ent.brushes.push(Brush { faces, entity: None, group: None });
+                    ent.brushes.push(Brush { faces, entity: None, group: None, terrain: None });
                 }
                 Some((Tok::Sym('}'), _)) => break,
                 Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInAnEntity", "Line {{line}}: unexpected {{found}} in an entity.").arg("line", &l).arg("found", &(describe(&t))).en()),
@@ -248,6 +248,7 @@ pub fn read_map(text: &str) -> Result<MapDocument, String> {
 
     // TrenchBroom groups and layers first, so everything else can point at them.
     let mut tb_groups: HashMap<String, GroupId> = HashMap::new();
+    let mut terrains: Vec<(GroupId, (f64, f64), f64)> = Vec::new();
     let is_tb_group = |e: &RawEntity| {
         key(&e.keys, "classname") == Some("func_group") && matches!(key(&e.keys, "_tb_type"), Some("_tb_group" | "_tb_layer"))
     };
@@ -257,14 +258,20 @@ pub fn read_map(text: &str) -> Result<MapDocument, String> {
         // editor's own, "omit from export" kept for export and compile
         let on = |k: &str| key(&e.keys, k) == Some("1");
         let layer = key(&e.keys, "_tb_type") == Some("_tb_layer");
+        // Terrain: a group we wrote with its grid
+        let terrain = key(&e.keys, TERRAIN_KEY).and_then(super::terrain::meta_from_key);
         let gid = doc.insert_group(Group {
             name,
             layer,
             hidden: layer && on("_tb_layer_hidden"),
             locked: layer && on("_tb_layer_locked"),
             omit_export: layer && on("_tb_layer_omit_from_export"),
+            terrain: terrain.as_ref().map(|t| t.0.clone()),
             ..Default::default()
         });
+        if let Some((_, origin, bottom)) = terrain {
+            terrains.push((gid, origin, bottom));
+        }
         if let Some(tid) = key(&e.keys, "_tb_id") {
             tb_groups.insert(tid.to_string(), gid);
         }
@@ -314,8 +321,15 @@ pub fn read_map(text: &str) -> Result<MapDocument, String> {
             }
         }
     }
+    // Terrain: each piece tagged with its place on the grid again
+    for (g, origin, bottom) in terrains {
+        super::terrain::adopt(&mut doc, g, origin, bottom);
+    }
     Ok(doc)
 }
+
+/// Terrain: the func_group key holding a terrain's grid and textures.
+pub const TERRAIN_KEY: &str = "_ls_terrain";
 
 #[derive(Clone, Debug, Default)]
 pub struct WriteOptions {
@@ -461,6 +475,13 @@ pub fn write_map(doc: &MapDocument, opts: &WriteOptions) -> Result<String, Strin
                 }
             } else if let Some(p) = g.parent.filter(|p| doc.groups.contains_key(p)) {
                 keys.push((member_key(p).into(), p.0.to_string()));
+            }
+            // Terrain: its grid and textures, so it's a terrain again when read back (the
+            // compilers never see this: compiles write no groups)
+            if g.terrain.is_some() {
+                if let Ok(t) = super::terrain::read(doc, *gid) {
+                    keys.push((TERRAIN_KEY.into(), super::terrain::meta_to_key(&t)));
+                }
             }
             write_keys(&mut out, &keys)?;
             for (bn, b) in doc.brushes.values().filter(|b| owner(b).is_none() && b.group == Some(*gid)).enumerate() {

@@ -79,6 +79,9 @@ pub struct Brush {
     pub entity: Option<EntityId>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub group: Option<GroupId>,
+    /// Terrain: which piece of its group's terrain it is (see `terrain.rs`)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain: Option<super::terrain::TerrainPart>,
 }
 
 /// An entity's key-values, in file order. `classname` is one of them.
@@ -135,6 +138,9 @@ pub struct Group {
     /// Parity A: TrenchBroom's "omit from export": what's in it isn't exported or compiled
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub omit_export: bool,
+    /// Terrain: this group is a terrain (its grid and textures; `terrain.rs`)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain: Option<super::terrain::TerrainMeta>,
 }
 
 /// What we know about a texture: its size (for fitting and alignment) and where it comes from.

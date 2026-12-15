@@ -285,6 +285,9 @@ pub fn deeper(doc: &MapDocument, opts: &Options) -> Vec<Issue> {
         _ => {}
     }
     lap("views");
+    // Terrain: faces too steep to walk, and pieces other tools broke off
+    out.extend(super::terrain::checks(doc));
+    lap("terrain");
     out
 }
 

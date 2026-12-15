@@ -779,6 +779,8 @@ fn copy_into(tx: &mut Tx, src: &MapDocument, brushes: &[BrushId], entities: &[En
         let mut nb = ops::transform(b, t, lock)?;
         nb.entity = b.entity.map(|e| new_entity.get(&e).copied().unwrap_or(e));
         nb.group = None;
+        // a copy is a plain brush: the terrain it came from doesn't get a second piece in one place
+        nb.terrain = None;
         out.brushes.push(tx.add_brush(nb));
     }
     Ok(())

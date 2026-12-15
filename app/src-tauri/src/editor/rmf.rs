@@ -243,7 +243,7 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     if out.len() < 4 {
         return None;
     }
-    let mut b = Brush { faces: out, entity: None, group: None };
+    let mut b = Brush { faces: out, entity: None, group: None, terrain: None };
     super::geom::drop_unused_faces(&mut b);
     if b.faces.len() < 4 || super::geom::brush_polygons(&b).iter().filter(|p| p.len() >= 3).count() < 4 {
         return None;
