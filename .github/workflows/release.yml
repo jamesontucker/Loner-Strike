@@ -274,6 +274,10 @@ jobs:
             cp "build/linux-tts/$p" "$B/$p-x86_64-unknown-linux-gnu"
             chmod +x "$B/$p-x86_64-unknown-linux-gnu"
           done
+          # (each has its C++ runtime linked in: it runs whatever libstdc++ the desktop has)
+          for p in voice intent intent-vk tts tts-vk; do
+            if readelf -d "$B/ls-$p-x86_64-unknown-linux-gnu" | grep -q 'NEEDED.*libstdc++'; then echo "ls-$p needs libstdc++.so" >&2; exit 1; fi
+          done
 
       - name: Get playit's agent (Windows)
         if: matrix.platform == 'windows-latest'
@@ -430,6 +434,12 @@ jobs:
         run: |
           echo "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
           echo "APPLE_API_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+
+      # tauri-action builds without --locked: a Cargo.lock that doesn't match Cargo.toml would be
+      # quietly updated in the build instead of being the one that was tested
+      - name: Cargo.lock is up to date
+        shell: bash
+        run: cargo metadata --locked --format-version 1 --manifest-path app/src-tauri/Cargo.toml >/dev/null
 
       - uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
         env:

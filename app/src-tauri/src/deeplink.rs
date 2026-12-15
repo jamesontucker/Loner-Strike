@@ -268,4 +268,31 @@ mod tests {
         hand("career:c1:result:w2");
         assert_eq!(take().as_deref(), Some("career:c1:result:w2"));
     }
+
+    /// B8 (c12 Linux build): the .deb's menu entry claimed loner-strike:// links but started the app
+    /// without the link (Exec had no %u), so a link clicked before the app's first start (which
+    /// registers its own handler) went nowhere. The .deb and .rpm entry passes it; the .deb doesn't
+    /// list Tauri's own dependencies a second time.
+    #[test]
+    fn linux_menu_entry_passes_links_to_the_app() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let conf: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("tauri.linux.conf.json")).unwrap()).unwrap();
+        let base: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(dir.join("tauri.conf.json")).unwrap()).unwrap();
+        let schemes: Vec<&str> = base["plugins"]["deep-link"]["desktop"]["schemes"].as_array().unwrap().iter().filter_map(|v| v.as_str()).collect();
+        assert_eq!(schemes, [SCHEME]);
+        for pkg in ["deb", "rpm"] {
+            let t = conf["bundle"]["linux"][pkg]["desktopTemplate"].as_str().unwrap_or_else(|| panic!("{pkg}: no desktop template"));
+            let text = std::fs::read_to_string(dir.join(t)).unwrap();
+            let line = |k: &str| text.lines().find_map(|l| l.strip_prefix(&format!("{k}="))).unwrap_or_else(|| panic!("{pkg}: no {k}"));
+            assert_eq!(line("Exec"), "{{exec}} %u", "{pkg}: the link reaches the app");
+            for s in &schemes {
+                assert!(line("MimeType").split(';').any(|m| m == format!("x-scheme-handler/{s}")), "{pkg}: {s}:// links");
+            }
+            assert_eq!(line("Type"), "Application");
+        }
+        let deb = conf["bundle"]["linux"]["deb"]["depends"].as_array().cloned().unwrap_or_default();
+        for own in ["libwebkit2gtk-4.1-0", "libgtk-3-0"] {
+            assert!(!deb.iter().any(|d| d == own), "{own}: Tauri lists it already");
+        }
+    }
 }
