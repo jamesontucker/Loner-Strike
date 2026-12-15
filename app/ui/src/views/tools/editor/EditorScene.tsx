@@ -21,6 +21,7 @@ import { texUrl, type DocEntity } from "./editorApi";
 import { facesOf, groupMembers, keyOf, originOf, selectionBounds, snap, topGroup, useEditor, type BrushGeo, type FaceRef, type ViewId } from "./store";
 import { LeakLine } from "./LeakLine";
 import { CheckMarkers } from "./CheckMarkers"; // Checks
+import { InsightsOverlay } from "./InsightsOverlay"; // Try it with bots, Timings
 import { DIM_MATERIAL, P4SceneParts } from "./P4Scene"; // P4: cordon, drag and drop, 3D box select
 import { MarqueeHot, startMarquee, useMarquee } from "./Marquee";
 // P5: panes (quad view): one canvas, a drei <View> per pane
@@ -1081,6 +1082,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       <DropTarget />
       <LeakLine />
       <CheckMarkers /> {/* Checks: the live checks' findings */}
+      <InsightsOverlay /> {/* the bots' heat map and the timing routes */}
       {!gameView && <HintMarkers dim={tool !== "hint"} /> /* the map's hints for the bots (common/hints.ts) */}
       <P4SceneParts />
       <MarqueeHot />

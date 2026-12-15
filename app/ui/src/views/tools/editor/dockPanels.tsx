@@ -16,6 +16,9 @@ import { ContentBrowser } from "./ContentBrowser";
 import { BudgetPanel } from "./BudgetPanel";
 import { useEditor } from "./store";
 import { HintsDock } from "./HintsDock";
+import { BotTestPanel } from "./BotTestPanel"; // Try it with bots
+import { TimingsPanel } from "./TimingsPanel"; // Timings
+import { useInsights } from "./insightsApi";
 import { tr } from "../../../i18n";
 
 /** `subtitle`: one line under the panel's tabs and in its tooltips (what it holds). Ids stay as
@@ -48,6 +51,8 @@ export const DOCK_PANELS: DockPanel[] = [
   { id: "project", get title() { return tr("editor:dockPanels.project"); }, render: () => <ProjectPanel /> },
   { id: "history", get title() { return tr("editor:dockPanels.history"); }, render: () => <HistoryPanel /> },
   { id: "hints", get title() { return tr("editor:dockPanels.hints"); }, get subtitle() { return tr("editor:dockPanels.mapHintsForTheBots"); }, render: () => <HintsDock /> },
+  { id: "bots", get title() { return tr("insights:panelBots"); }, get subtitle() { return tr("insights:panelBotsSub"); }, render: () => <BotTestPanel />, busy: () => useInsights.getState().bots?.run?.state === "running" },
+  { id: "timings", get title() { return tr("insights:panelTimings"); }, get subtitle() { return tr("insights:panelTimingsSub"); }, render: () => <TimingsPanel /> },
 ];
 
 export const panelById = (id: string) => DOCK_PANELS.find((p) => p.id === id);

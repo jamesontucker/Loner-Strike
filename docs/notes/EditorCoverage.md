@@ -317,6 +317,7 @@ Every key in the key sets is listed with its command in "Keys" below; a command'
 | Playtest for real in the game | – | NA: starts the user's real client; the compiled map was loaded in a sim instead (above) | – |
 | Go to leak / Show or hide the leak line / Load pointfile… | Map, leak bar | PASS (pointfile on the `.lin` server; leak from a compile: answered) | map |
 | Compile and play… (Compile panel) | Map, F9 (Hammer) | PASS | cmd, keys |
+| Try it with bots… / Timings (2.0.0, editor-insights-120) | Map, View › Panels | PASS (opens the panel; panels: `editor-insights.spec.ts`) | cmd |
 | Outline / Textures / Properties of what's picked | Map, ⌥Enter | PASS | cmd, keys |
 
 ### Help
@@ -368,6 +369,8 @@ Every key in the key sets is listed with its command in "Keys" below; a command'
 | Dock: tabs, ⋯ Float, Dock back, Dock: Left, Close, Open in its own window, fold/open bottom | PASS | pan |
 | Dock: drag a tab to another area, resize separators | NA here: covered by `npm run test:dock` (scripts/test-dock.mjs) | – |
 | Status bar: picked count and size, counts | PASS | pan |
+| Timings (2.0.0): T and CT times per site, hostages and mid (knife and rifle), the difference, a site's routes, what's picked, a site cut off by an edit | PASS | `editor-insights.spec.ts` |
+| Try with bots (2.0.0): needs the compiler, rounds and each side's wins, layers, hot spots fly there, out of date after an edit | PASS (a recording handed in; the real run: below) | `editor-insights.spec.ts` |
 | MCP selection: page reports; an agent's selection shows | PASS | pan |
 
 ### TrenchBroom (.map)
@@ -389,3 +392,31 @@ Every key in the key sets is listed with its command in "Keys" below; a command'
 | keys (every key of the three sets, old-handler keys, fields) | PASS: 95 passed, 3 skipped (Cut/Copy/Paste keys: WebKit's clipboard needs a user gesture; the same cases pass in Chromium) |
 | panels (Inspect, Outline, Textures, History, Checks, Budget, I/O, Gameplay, Content, Prefabs, dock, tool rail, tools in the views, status bar, MCP) | PASS: 18/18 |
 | Clip's Tab/Enter in WebKit | PASS once the spec places the cut from the Top view's handles (my first version clicked fixed screen spots, which missed the box in WebKit: a test problem, not the editor's) |
+
+---
+
+## Try it with bots and Timings (2.0.0, editor-insights-120)
+
+Two panels no other GoldSrc editor has (Map › Try it with bots…, Map › Timings; View › Panels).
+
+- **Timings** (`tools/editor/insights.rs`, `editor/walk.rs`): seconds from each team's spawns to each bomb site
+  (A, B in the map's order), hostage spot, rescue/VIP/escape zone and mid (where the teams first meet), at knife
+  speed (250) and with a rifle (AK-47 221 for Terrorists, M4A1 230 for CTs: ReGameDLL `weapons.h`), the slowest
+  spawn, and the T-minus-CT difference per site. Per site it also says where CTs can first meet the Terrorists on
+  their way. Routes come from a walkable-floor flood of the open map's brushes (16-unit grid, the player's box,
+  steps 18, crouch-jumps to 54, drops to 300, crouching, ladders, teleports, doors open, always-on deadly
+  trigger_hurt closed), so they're right after every edit with no compile and no bot nav; the page asks again
+  once edits settle (600 ms) and for what's picked. Other modes time their own route (Zombie Escape: spawns to
+  the escape or the farthest point; Deathrun: runners' start to the activator's room; Base Builder: zombies to the
+  builders' area; climb maps: start to end button). It says plainly when it can't (no floors, no spawns, a site
+  out of reach). `GET /api/tools/editor/insights/timings[?at=x,y,z]`, MCP `editor_timings`.
+- **Try it with bots** (`tools/editor/bottest.rs`): one button runs the Compile panel's fast compile into the
+  game, the Teach bots job when the layout changed (`buildlog` nav state), and the map simulator's hidden server
+  with quick rounds (`health.rs` start_quick: mp_freezetime 1, mp_roundtime 1.75, mp_c4timer 25, Hard bots), then
+  reads its report and recording into layers the views draw (`InsightsOverlay.tsx`): routes used by team
+  (traffic), deaths by team (falls purple), fights, stuck spots; rounds, each side's wins and hot spots that fly the
+  view there. Stop works through every step. The result is kept per map (project uid, else map name) in
+  `<app dir>/editor/insights/` with a fingerprint of the map: any edit marks it out of date. The run shows in the
+  map simulator's reports and in Replay too. Routes `GET /bots`, `POST /bots/start {minutes, bots, mode}`
+  (asks an agent's person), `POST /bots/cancel`; MCP `editor_bot_test`, `editor_bot_test_status`,
+  `editor_bot_test_cancel`.

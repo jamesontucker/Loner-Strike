@@ -403,6 +403,8 @@ export function commands(): Command[] {
     { id: "view.io", label: tr("editor:commands.iOWhatTriggers"), menu: "View", get hint() { return tr("editor:commands.targetsMultiManagersMasters"); }, run: () => showPanel("io") },
     { id: "map.publish", get label() { return tr("editor:commands.publish"); }, menu: "Map", hint: tr("editor:commands.aPackageToShare"), run: publishMap },
     { id: "map.playtest", get label() { return tr("editor:commands.playtest"); }, menu: "Map", get hint() { return tr("editor:commands.compilePut"); }, run: playtestNow },
+    { id: "map.tryWithBots", get label() { return tr("insights:menuTryIt"); }, menu: "Map", get hint() { return tr("insights:menuTryItHint"); }, run: () => showPanel("bots") }, // Try it with bots
+    { id: "map.timings", get label() { return tr("insights:menuTimings"); }, menu: "Map", get hint() { return tr("insights:menuTimingsHint"); }, run: () => showPanel("timings") }, // Timings
     { id: "map.goToLeak", get label() { return tr("editor:commands.goToLeak"); }, menu: "Map", get hint() { return tr("editor:commands.flyAlongTheLeakLine"); }, when: () => !!useLeak.getState().points, get needs() { return tr("editor:commands.noLeakLineYetCompile"); }, run: () => goToLeak() },
     { id: "map.loadPointfile", get label() { return tr("editor:commands.loadPointfile"); }, menu: "Map", get hint() { return tr("editor:commands.aLeakLineLin"); }, run: () => void loadLeakFile() },
     { id: "map.leakLine", get label() { return tr("editor:commands.showOrHideTheLeak"); }, menu: "Map", when: () => !!useLeak.getState().points, get needs() { return tr("editor:commands.noLeakLineYetCompile"); }, run: () => useLeak.getState().toggle() },

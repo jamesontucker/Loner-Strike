@@ -1614,6 +1614,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         let lan = 0;
         extra.push_str(&format!("sv_lan {lan}\nsv_password \"{pw}\"\n"));
     }
+    if is_quick(&p.id) {
+        extra.push_str(QUICK_CVARS);
+    }
     configure(gdir, &p.asked, &password, &extra)?;
     // co-op: this run's extra plugins (gm_careerfeel) after the mode's own, when the copy has them
     if let Some(c) = &p.career {
@@ -2480,13 +2483,22 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
 }
 
 fn start(st: &Shared, req: StartReq, balance: bool) -> Result<Value, String> {
+    start_with(st, req, balance, None)
+}
+
+/// `quick`: the map editor's Try it with bots (fast rounds, every bot at this skill)
+fn start_with(st: &Shared, req: StartReq, balance: bool, quick: Option<u8>) -> Result<Value, String> {
     let (skills, runs) = (balance::skills_asked(&req.skills), req.runs.unwrap_or(3).clamp(balance::RUNS.0, balance::RUNS.1));
     let mut req = req;
     if balance {
         // (plans are the simulator's to test)
         (req.plan_t, req.plan_ct) = (None, None);
     }
-    let p = plan(st, req)?;
+    let mut p = plan(st, req)?;
+    if let Some(skill) = quick {
+        p.asked.skill = Some(skill.min(3));
+        *QUICK.lock().unwrap_or_else(|e| e.into_inner()) = Some(p.id.clone());
+    }
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
         if cur.as_ref().is_some_and(Run::active) {
@@ -2612,6 +2624,66 @@ fn summary(r: &Report) -> Value {
 
 fn valid_id(id: &str) -> bool {
     (6..=20).contains(&id.len()) && id.bytes().all(|c| c.is_ascii_digit())
+}
+
+// ---- the map editor's Try it with bots (tools/editor/bottest.rs) ----------------------------
+
+/// The run that plays quick rounds (its id).
+static QUICK: Mutex<Option<String>> = Mutex::new(None);
+/// Quick rounds: no waiting at the start, short rounds and bomb timer, so a few minutes give
+/// several rounds.
+const QUICK_CVARS: &str = "mp_freezetime 1\nmp_roundtime 1.75\nmp_c4timer 25\nmp_buytime 0.25\n";
+
+fn is_quick(id: &str) -> bool {
+    QUICK.lock().unwrap_or_else(|e| e.into_inner()).as_deref() == Some(id)
+}
+
+/// A simulation of quick rounds on a map in the game (the editor compiled it there): its {ok, id}.
+pub(crate) fn start_quick(st: &Shared, map: &str, mode: &str, bots: u32, minutes: u32, skill: u8) -> Result<Value, String> {
+    let req = StartReq { map: map.into(), mode: mode.into(), minutes: Some(minutes), bots: Some(bots), server: None, runs: None, skills: vec![], weapon: None, against: vec![], plan_t: None, plan_ct: None, rounds: None };
+    start_with(st, req, false, Some(skill))
+}
+
+/// The simulation now ({run, active, elapsed, left, fraction}, as the progress route).
+pub(crate) fn run_now() -> Value {
+    progress()
+}
+
+/// Stops the running simulation (as its Stop button does).
+pub(crate) fn stop_run() {
+    if running_now() {
+        STOP.store(true, Ordering::SeqCst);
+        update(|r| r.detail = "Stopping".into());
+    }
+}
+
+/// Why a simulation can't start now (the game or a server running, setup busy, one running).
+pub(crate) fn busy_now() -> Option<String> {
+    if running_now() {
+        return Some(crate::i18n::Msg::new("tools.health.aSimulationIsAlreadyRunning", "A simulation is already running. Wait for it, or stop it first.").en());
+    }
+    setup_busy().or_else(user_busy)
+}
+
+/// The simulator's options for a map in the game (its modes and preset mode).
+pub(crate) fn options_for(st: &Shared, map: &str) -> Result<Value, String> {
+    options(st, map)
+}
+
+/// A saved report.
+pub(crate) fn report_by_id(id: &str) -> Option<Report> {
+    if !valid_id(id) {
+        return None;
+    }
+    serde_json::from_slice(&std::fs::read(reports_dir().join(format!("{id}.json"))).ok()?).ok()
+}
+
+/// A recording the simulator kept for Replay, read.
+pub(crate) fn kept_recording(name: &str) -> Option<Recording> {
+    if name.contains(['/', '\\']) || name.contains("..") {
+        return None;
+    }
+    read_recording(&recordings_dir().join(name))
 }
 
 // ---- routes ---------------------------------------------------------------------------------

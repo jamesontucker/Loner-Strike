@@ -2186,6 +2186,27 @@ fn status(st: &Shared) -> Value {
     })
 }
 
+// ---- the map editor's Try it with bots (tools/editor/bottest.rs) ----------------------------
+
+/// A fast compile of the open map into the game, as Playtest's (its answer: {job, map}, or {error}).
+pub(crate) fn start_for_bots(st: &Shared) -> Result<Value, String> {
+    let req = StartReq { preset: Preset::Fast, name: None, cordon: None, cordons: Vec::new(), cordon_options: CordonOptions::default(), install: true, all_cores: false };
+    start_compile(st, req)
+}
+
+/// The compiler's job now: (id, running, label, fraction, result, error, stopped).
+pub(crate) fn job_now() -> Option<(u64, bool, String, f64, Option<Value>, Option<String>, bool)> {
+    let g = JOB.lock().unwrap_or_else(|e| e.into_inner());
+    g.as_ref().map(|j| (j.id, j.running, j.label.clone(), j.fraction, j.result.clone(), j.error.clone(), j.stopped))
+}
+
+/// Stops the running compile (as its Stop button does).
+pub(crate) fn stop_job() {
+    if running() {
+        STOP.store(true, Ordering::SeqCst);
+    }
+}
+
 // ---- routes ------------------------------------------------------------------------------
 
 fn answer(r: Result<Value, String>) -> Response {

@@ -21,3 +21,4 @@ pub mod shapes;
 pub mod shear; // Parity A: skew the selection
 pub mod texture;
 pub mod vertex;
+pub mod walk; // Timings: where players can walk, and how long it takes

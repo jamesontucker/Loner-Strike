@@ -311,3 +311,25 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   on the user's PC. Agents must never use WSL on the user's PC. Nothing was installed or enabled; the files made in it
   (~/lslab2: an SDHLT copy and the compile folder; ~/lslab2sim: the server copy) are deleted and every distro is
   Stopped. Compile with the map editor's own compile route or on the bench, and run sims on the bench.
+
+## 2026-12-14 — ls_outpost tried with bots from the editor (Try it with bots, Timings; editor-insights-120)
+
+The map editor's new **Try it with bots** and **Timings** (docs/notes/EditorCoverage.md, last section) were run for real on
+`maps-src/ls_outpost/ls_outpost.map` opened in the editor (PC, test build `bots_try_a_real_map`: its own app folder and
+servers folder, a game copy, hidden native HLDS on 127.0.0.1 with -nomaster and sv_lan 1, below normal, no window).
+Compiled as `ls_outpost_bots` so the shipped map stays as it is. Mode Classic (ls_ maps start in Last Stand; Classic gives
+two teams of bots to read routes from), 10 bots, 4 minutes of quick rounds, Hard.
+
+- **Steps:** fast compile (CSG, BSP, RAD -fast) 1 s; bots taught 9 s (a learner over a Valve-like server); 4 min 23 s of
+  play; drawn at once. 9 1/2 minutes in all with the first-time server copy.
+- **Result:** 5 rounds (Terrorists 3, CTs 2), average round 40 s; 25 kills (T 14, CT 11), 32 deaths drawn, 25 fight
+  lines, 529 traffic cells, no stuck spots, 6 fight hot spots (the busiest just south of the keep, -72 -307: 5 died,
+  2 Terrorists and 3 CTs; then -478 4, 385 26 and -176 40 in the courtyard).
+- **Timings** (flood of the editor's brushes, 111,628 places on the 16-unit grid, 1.0 s in a debug build): mid, where
+  the teams first meet: Terrorists 3.1 s knife / 3.5 s AK-47, CTs 3.0 s / 3.3 s M4A1 (about the same). Terrorist
+  spawn to the CT spawn: 6.4 s knife, 7.3 s AK-47 (1,611 units).
+- **Stopwatch** (`stopwatch.txt` in the run's output): the bots' own nav (learned by the run) gives 835 units to mid from
+  the T spawn (3.3 s knife, 3.8 s AK) against the flood's 771 (3.1 / 3.5 s), and 1,757 units T spawn to CT spawn (7.0 /
+  7.9 s) against 1,611 (6.4 / 7.3 s): the flood is 8-9% shorter because it pulls the route tight, where a nav path goes
+  area by area. The fastest Terrorist bot got to mid 4.1 s after its round began (bots buy, turn and carry rifles;
+  the flood's AK time is 3.5 s).

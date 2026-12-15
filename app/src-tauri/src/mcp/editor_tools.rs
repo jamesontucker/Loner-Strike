@@ -50,6 +50,18 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "editor_leak", title: "Editor: the leak", kind: Read,
             schema: || obj(json!({"points": {"type": "integer", "minimum": 0, "maximum": 4000, "description": "Most points of the line returned (default 200, thinned evenly; 0 for none)"}}), &[]),
             description: "Leak tracing: the leak line of the last compile that leaked (or a pointfile the person loaded), where the hole is and what's round it. leaked false when the last compile got past BSP without one. Else: pointfile, from (compile or file), pointCount, points [[x,y,z]…] from the entity that sees the void out to it, hole {at, index} (where the line leaves the world's brushes for good), nearest [{brush, distance}] (world brushes round the hole: close the gap there), brushEntitiesNear [{brush, entity, classname}] (they don't seal), start {entity, classname} (where the line begins), length and advice." },
+        Spec { name: "editor_bot_test", title: "Editor: Try it with bots", kind: Risky,
+            schema: || obj(json!({
+                "minutes": {"type": "integer", "minimum": 2, "maximum": 10, "description": "Minutes of play (default 4: several quick rounds)"},
+                "bots": {"type": "integer", "minimum": 4, "maximum": 20, "description": "Bots (default 10, five a side)"},
+                "mode": {"type": "string", "description": "Game mode id (default: the mode the map is made for, else its preset, else Classic)"}}), &[]),
+            description: "Tries the open map with bots: compiles it (fast) into the game, teaches bots its layout when it changed, and plays quick rounds on a hidden server, then draws where players died, fought, walked and got stuck on the map in the editor's views. Asks the person first (heavy on the CPU; often 10 minutes or more in all, a first teach longer). Poll editor_bot_test_status; editor_bot_test_cancel stops it." },
+        Spec { name: "editor_bot_test_cancel", title: "Editor: stop Try it with bots", kind: Change, schema: none, description: "Stops Try it with bots (the compile, the teaching or the bots' rounds, whichever is running)." },
+        Spec { name: "editor_timings", title: "Editor: run times from the spawns", kind: Read,
+            schema: || obj(json!({"at": vec3("Also time the route to this point [x, y, z] (e.g. a choke point)")}), &[]),
+            description: "Timings for the open map, from its walkable floors (no compile or bot nav needed; right after every edit): seconds from each team's spawns to each bomb site (A, B in the map's order), hostage spot, rescue/VIP/escape zone and mid (where the teams first meet), at knife (250) and rifle speed (AK-47 221 for Terrorists, M4A1 230 for CTs). Each row: t and ct {knife, rifle, slowest (the slowest spawn), length, spawn}, diff (T minus CT at knife speed: how many seconds sooner CTs get there; the classic balance check), meet {at, t, ct} (where CTs can first meet the Terrorists on their way), routes (points), note when it can't be reached. Other modes time their own route (Zombie Escape: spawns to the escape; Deathrun: runners' start to the end; Base Builder: zombies to the builders' area; climb maps: start to end button). why says plainly when nothing can be timed (no spawns, no floors)." },
+        Spec { name: "editor_bot_test_status", title: "Editor: Try it with bots, status and heat map", kind: Read, schema: none,
+            description: "Try it with bots for the open map: the run (steps compile, teach, play, read with their state; detail, fraction, error) and the kept result: rounds played and won by each side (tWins, ctWins), kills by side, deaths [{at, team 1 T or 2 CT, cause enemy|fall|world}], fights [{from, to, team}] (killer to victim), traffic and fightCells {cell, cells [[x, y, z, T, CT]]} (seconds moving there by side; fights by side), stuck spots, hotspots [{kind, at, text}] to look at first, and the simulator's findings. stale true: the map was edited since the result was made." },
         Spec { name: "editor_io", title: "Editor: what triggers what", kind: Read,
             schema: || obj(json!({
                 "entity": {"type": "integer", "description": "An entity id: also its chain (what it sets off down the line, and what leads to it), and only the links in that chain"},
@@ -650,6 +662,28 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             Ok(v)
         }
         .await,
+        "editor_timings" => async {
+            let q = match a.get("at") {
+                Some(_) => {
+                    let p = super::catalog::vec3_arg(a, "at")?;
+                    let n = |i: usize| p[i].as_f64().unwrap_or(0.0);
+                    format!("?at={},{},{}", n(0), n(1), n(2))
+                }
+                None => String::new(),
+            };
+            get(ctx, &format!("/api/tools/editor/insights/timings{q}")).await
+        }
+        .await,
+        "editor_bot_test_status" => get(ctx, "/api/tools/editor/insights/bots").await,
+        "editor_bot_test" => async {
+            let b = pick(a, &["minutes", "bots", "mode"]);
+            let mins = a.get("minutes").and_then(Value::as_u64).unwrap_or(4).clamp(2, 10);
+            let mode = s(a, "mode").map(|m| format!(" in {m}")).unwrap_or_default();
+            ask(ctx, format!("An AI agent wants to try the open map with bots: compile it into your game, teach bots its layout if it changed, and play quick bot rounds{mode} on a hidden server for about {mins} minutes. It uses a lot of CPU, often for 10 minutes or more in all. Allow it?")).await?;
+            post(ctx, "/api/tools/editor/insights/bots/start", Value::Object(b)).await
+        }
+        .await,
+        "editor_bot_test_cancel" => post(ctx, "/api/tools/editor/insights/bots/cancel", json!({})).await,
         "editor_leak" => async {
             let mut v = get(ctx, "/api/tools/editor/leak").await?;
             if v["leaked"] == true {
