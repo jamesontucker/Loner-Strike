@@ -220,6 +220,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   not traced yet); up to 10 different bots answer one "everyone" order, staggered 0.6-9 s; **0 voice overlaps**
   (one speaker at a time). Left as designed: a crazy order's line comes when the act starts (o_dance_jump 8.4 s once), a long typed
   answer takes its typing time (o_m4 "we save together, next round" 5.9 s).
+  **The double "no" (coordinator), traced and fixed (voiceack-120 d9a98382b, f9317efe1; merged 3bcbd6ff1, dcbeba54b):** "na im good"
+  to "stack b" then "im good here" was the second line answering the order before ("everybody come to me"): with 6-7 bots answering,
+  the stagger (0.8 + n x 1-2 s) put the last refusals 9-14 s out, into the next order. Test-mode lines ([bc] ans/say/stale) then
+  showed: the second part of one line in the same breath taken as news ("no" to the come, "after the fight" to the hold); drop_ask
+  (a bot asking for a gun) counted as an answer; later refusals of the older order said after the next one. Now: the n-th answer
+  is min(n,4) x 0.6-1.1 s + 0.2-0.4 s each after (ans_gap, a team within ~5 s); news only a second after the bot's first answer;
+  drop_ask isn't an answer; a later answer (not the first) to an older line is dropped once a newer line is heard, and any queued
+  answer to an older line once the bot has answered the newer one; the rest of a line run later ("lets all ... together", "...
+  when there") keeps its line (a "now" is a line of its own). Selftest **1107 passed, 0 failed**. Runs (gm_botchat 103FCF6B81AB):
+  **Rno7 refusals first answer 1.36 s, Bofix10 orders 1.77 s, 0 none, 0 doubles, 0 answers said to an older line** (stale drops
+  3 and 1). Earlier runs this afternoon (Rno6/Bofix9: "ls-tts stopped after 4 s" x5, TTS 2-4 s a line, "0 MB free") were on a
+  card the voicelangs2 agent's pack baking shared: **every voice timing 08:27-13:44 was measured with that job on the card**; to
+  re-measure in one GPU block under **F:\gpu-lock** (the voicelangs agent's mkdir lock; all my GPU runs take it from now on).
 - **Package rebuilt** from **e4979c40a** (inst13.cmd now copies ls-tts/ls-tts-vk from F:\ls-dev\c13\va too): **exe 8232D1AB9840**;
   install-c13.ps1 -Check "ready: tester running=True outdated=[]" (headers updated). Earlier packages this cut: F1F725689A34 (20fe8d605),
   280BF7E51E69 (05a48848e). NOT installed.
