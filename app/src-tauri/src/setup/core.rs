@@ -223,6 +223,9 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
             }
             continue;
         }
+        if keeps_theirs(rec, &rel) {
+            continue;
+        }
         rec.copy(&full, &rel)?;
     }
     let mut failed = vec![];
@@ -240,6 +243,13 @@ pub fn plugins(rec: &mut Record, ctx: &Ctx) -> Result<Vec<String>, String> {
         rec.write("addons/amxmodx/configs/plugins.ini", &new)?;
     }
     Ok(failed)
+}
+
+/// A map's death memory (maps/<map>.lsdr, Death Race and deathrun) is the bots' own once the game
+/// has one: the brain rewrites it as they play, so the shipped one goes in only where there's none
+/// (an update never puts back what the bots learned).
+fn keeps_theirs(rec: &Record, rel: &str) -> bool {
+    rel.to_ascii_lowercase().ends_with(".lsdr") && rec.exists(rel)
 }
 
 /// The plugins that load in every mode among those that didn't compile (`failed`)
@@ -712,6 +722,20 @@ mod tests {
         assert!(untouched("people.ini", Some(b"x\r\n"), Some(&content_hash(b"x\n"))));
         assert!(!untouched("people.ini", Some(b"x"), None));
         assert!(!untouched("people.ini", Some(b"y"), Some(&content_hash(b"x"))));
+    }
+
+    #[test]
+    fn a_learned_death_memory_is_never_put_back() {
+        let root = std::env::temp_dir().join(format!("ls-lsdr-{}", std::process::id()));
+        let game = root.join("cstrike");
+        std::fs::create_dir_all(game.join("maps")).unwrap();
+        let rec = Record::open(&game);
+        assert!(!keeps_theirs(&rec, "maps/deathrace_seaside.lsdr"), "none yet: ours goes in");
+        std::fs::write(game.join("maps/deathrace_seaside.lsdr"), "LSDR 1\n1 2 3 4 0\n").unwrap();
+        std::fs::write(game.join("maps/deathrace_seaside.nav"), "x").unwrap();
+        assert!(keeps_theirs(&rec, "maps/deathrace_seaside.lsdr"), "the bots' own stays");
+        assert!(!keeps_theirs(&rec, "maps/deathrace_seaside.nav"), "the nav is ours to update");
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
