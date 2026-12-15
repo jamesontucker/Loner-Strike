@@ -5,7 +5,8 @@
 //! voice packets), <voice>/voice.spk (the voice's fingerprint, for live lines), preview/<voice>.ogg.
 //! Every voice in it is invented (Qwen3-TTS voice design, blended and baked): none is a real person's.
 //!
-//! A game's own files stay: assigned.ini (each bot's voice for good) and the plugin's live/ clips.
+//! A game's own files stay: assigned.ini (each bot's voice for good), pinned.ini and mic.ini (the app writes them from
+//! cards) and the plugin's live/ clips.
 //! Where it comes from: a build that carries it (resources/botvoice/gm_botvoice-<version>.zip, the app's own
 //! resources) unpacks that; otherwise it's downloaded from the mirror (PACK.url).
 //! Testing: LONER_STRIKE_VOICE_PACK names a local pack folder (with voices.ini) or .zip.
@@ -344,7 +345,7 @@ fn list_files(src: &Path, dest: &Path, dirs: &mut Vec<(PathBuf, PathBuf)>, files
         if from.is_dir() {
             dirs.push((from.clone(), to.clone()));
             list_files(&from, &to, dirs, files)?;
-        } else if n != "assigned.ini" && n != "mic.ini" && n != "complete" && n != "pack.txt" {
+        } else if !["assigned.ini", "pinned.ini", "mic.ini", "complete", "pack.txt"].contains(&n.as_str()) {
             files.push((from, to));
         }
     }
@@ -392,7 +393,7 @@ mod tests {
 
     /// The real pack as built (LS_PACK_ZIP=<gm_botvoice-<version>.zip>): it unpacks through the app's own
     /// extractor, its checksum is the pinned one, every voice has its fingerprint, lines.ini fits the
-    /// plugin (gm_botvoice.sma: 128 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
+    /// plugin (gm_botvoice.sma: 320 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
     /// app's or file of a game's came along
     #[test]
     #[ignore]
@@ -406,12 +407,12 @@ mod tests {
         let d = tmp("built");
         crate::archive::extract(&zip, &d, 2 * 1024 * 1024 * 1024).unwrap();
         let pack = d.join("gm_botvoice");
-        for own in ["complete", "pack.txt", "assigned.ini", "mic.ini"] {
+        for own in ["complete", "pack.txt", "assigned.ini", "pinned.ini", "mic.ini"] {
             assert!(!pack.join(own).exists(), "{own} in the pack");
         }
         let lines = std::fs::read_to_string(pack.join("lines.ini")).unwrap();
         let rows: Vec<&str> = lines.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with([';', '#'])).collect();
-        assert!(rows.len() <= 128, "{} lines", rows.len());
+        assert!(rows.len() <= 320, "{} lines", rows.len());
         for r in &rows {
             assert!(r.len() < 255, "{r}");
             let (id, phrases) = r.split_once('=').unwrap();
@@ -501,6 +502,7 @@ mod tests {
         install_from(&ver, &src, &game).unwrap();
         let g = in_game(&game);
         std::fs::write(g.join("assigned.ini"), "mel\tBrownie\n").unwrap();
+        std::fs::write(g.join("pinned.ini"), "mel\tBrownie\n").unwrap();
         // a download that broke off: the older pack stays in use
         let broken = root.join("broken.zip");
         std::fs::write(&broken, b"PK\x03\x04 not all of it").unwrap();
@@ -517,6 +519,7 @@ mod tests {
         assert_eq!(std::fs::read_to_string(g.join("pack.txt")).unwrap(), to);
         assert_eq!(std::fs::read_to_string(g.join("mel").join("rushb.lsv")).unwrap(), "m2");
         assert_eq!(std::fs::read_to_string(g.join("assigned.ini")).unwrap(), "mel\tBrownie\n");
+        assert_eq!(std::fs::read_to_string(g.join("pinned.ini")).unwrap(), "mel\tBrownie\n");
         for d in [root, game] {
             let _ = std::fs::remove_dir_all(d);
         }
@@ -533,8 +536,13 @@ mod tests {
     }
 
     #[test]
+    fn an_install_on_2c_moves_to_2d() {
+        moves_on("2c", "2d");
+    }
+
+    #[test]
     fn pack_versions_order_with_their_letters() {
-        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("3") && rank("9") < rank("10"));
+        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("3") && rank("9") < rank("10"));
         assert_eq!(rank("2.unpacking"), None);
         assert_eq!(rank("test"), None);
         assert_eq!(rank("2B"), None);

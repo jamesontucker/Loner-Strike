@@ -79,9 +79,11 @@ D = json.load(open(W + '/design.json', encoding='utf-8')); C = json.load(open(W 
 native = {}
 for code, L in C['langs'].items():
     for n in L['kept']:
+        if (D.get(n) or {}).get('dropped'):
+            continue
         native[n] = dict(code=code, sex=n.split('_')[1][0], age=int(re.sub(r'\D', '', n.split('_')[1])), place={'pt': 'Brazilian', 'zh': 'Chinese'}.get(code, ''), model=L['model'])
     for v in L['voices']:
-        if os.path.exists(f"{W}/voices/{v['name']}/voice.spk"):
+        if os.path.exists(f"{W}/voices/{v['name']}/voice.spk") and not (D.get(v['name']) or {}).get('dropped'):
             native[v['name']] = dict(code=code, sex=v['sex'], age=v['age'], place=v['place'], model=L['model'])
 rows = []; vid = 3001
 for n in sorted(native):

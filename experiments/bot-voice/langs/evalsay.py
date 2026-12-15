@@ -24,11 +24,12 @@ jobs = [j for j in J['jobs'] if not (res.get(j['id']) or {}).get('done')]
 log(len(jobs), 'jobs to do of', len(J['jobs']))
 if not jobs:
     sys.exit(0)
-if not wait_clear():
+# (a second worker of the same run shares the card: the lock is the run's)
+if not J.get('worker') and not wait_clear():
     sys.exit(2)
 errf = open(RES + '.ls-tts.log', 'a', encoding='utf-8')
 p = subprocess.Popen([J['exe'], '--talker', MODEL + '/qwen-talker-1.7b-customvoice-Q8_0.gguf', '--codec', MODEL + '/qwen-tokenizer-12hz-Q8_0.gguf',
-                      '--voices', J['voices'], '--port', str(PORT), '--device', 'auto', '--takes', '2', '--wait', '4000'],
+                      '--voices', J['voices'], '--port', str(PORT), '--device', 'auto', '--takes', str(J.get('takes', 2)), '--wait', '4000'],
                      stdout=subprocess.PIPE, stderr=errf, creationflags=0x4000 | 0x08000000, text=True, encoding='utf-8')
 t0 = time.time(); ready = None
 while time.time() - t0 < 300:
@@ -104,5 +105,7 @@ try:
         if n % 10 == 0:
             save()
 finally:
-    save(); p.kill(); p.wait(); drop_lock()
+    save(); p.kill(); p.wait()
+    if not J.get('worker'):
+        drop_lock()
 log('SAY DONE', sum(1 for r in res.values() if r.get('final')), 'clips,', sum(1 for r in res.values() if r.get('ok')), 'pass')

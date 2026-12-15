@@ -34,17 +34,18 @@ def spoken(code, text):
     r = subprocess.run([EXE, '--spoken', code, text], capture_output=True, text=True, encoding='utf-8', creationflags=0x08000000)
     return r.stdout.strip() if r.returncode == 0 else text
 
-phr = {}
+# the pack's phrases (a clip says its line's words: the representative phrase is one of these), and every phrase
+# the plugin matches (botvoice-near.ini's close ones too: a native line never takes one of those)
+phr = {}; taken = set()
 for l in open(PACK + '/lines.ini', encoding='utf-8', errors='replace'):
     if '=' in l and not l.startswith(';'):
         i, r = l.split('=', 1)
         for p in r.split('|'):
-            phr.setdefault(norm(p), i.strip())
+            phr.setdefault(norm(p), i.strip()); taken.add(norm(p))
 for l in open(BC + '/botvoice-near.ini', encoding='utf-8', errors='replace'):
     if '=' in l and not l.startswith(';'):
-        i, r = l.split('=', 1)
-        for p in r.split('|'):
-            phr.setdefault(norm(p), i.strip())
+        for p in l.split('=', 1)[1].split('|'):
+            taken.add(norm(p))
 
 def typed(lang):
     full = collections.Counter(); raw = {}
@@ -86,7 +87,7 @@ for code, variants in VARIANTS.items():
         for n, c in full.most_common():
             if k >= PER_LANG or c < 4:
                 break
-            if n in phr or n in seen or len(n.encode('utf-8')) > 39 or not any(ch.isalnum() for ch in n):
+            if n in taken or n in seen or len(n.encode('utf-8')) > 39 or not any(ch.isalnum() for ch in n):
                 continue
             text = spoken(v, raw[n])
             if not any(ch.isalnum() for ch in text):
