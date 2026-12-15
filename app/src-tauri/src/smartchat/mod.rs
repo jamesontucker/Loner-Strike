@@ -866,7 +866,7 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
 /// Asks llama-server on `port` for one reply and filters it.
 fn generate(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let started = Instant::now();
-    let (path, body) = reply::request_body(model.mode, req);
+    let (path, body) = reply::request_body(model.mode, model.fmt, req);
     let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(limit).json(&body).send();
     let v: Value = res.map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
     let raw = reply::answer_text(model.mode, &v).unwrap_or_default();

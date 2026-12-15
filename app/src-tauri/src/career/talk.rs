@@ -224,4 +224,24 @@ mod tests {
         let (labels, feels) = choices_of("poach", &["a".into(), "b".into(), "c".into()]);
         assert_eq!((labels.len(), feels.len()), (2, 2));
     }
+
+    /// R-019: the trained model's prompt for a Locker room reply is the Locker room: the channel, the
+    /// bot's card, the chat before, what he remembers and how he feels, never a round on dust2
+    #[test]
+    fn the_locker_rooms_prompt_is_the_locker_room() {
+        let mut c = super::super::new_career("c-talk-prompt", "cstrike", 1);
+        super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);
+        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()]).unwrap();
+        for fmt in [9, 10] {
+            let p = crate::smartchat::reply::trained_prompt(&r, fmt);
+            assert!(p.contains(&format!("[game] the clan's IRC channel \u{b7} clan {}\n[card] Celery: ", crate::smartchat::reply::plain(&c.clan.name, 40))), "{p}");
+            assert!(p.contains("\n[people] friend: you\n"), "{p}");
+            assert!(p.contains("You paused the match when the kid woke up") && p.contains("Celery likes you"), "{p}");
+            assert!(p.contains("\n[memory] remembers: you promised in irc to hold b on inferno"), "{p}");
+            assert!(p.contains("\n[chat]\nLeek>team: gg\nyou>Celery: how's the kid?\nCelery>you:<|im_end|>"), "{p}");
+            for gone in ["dust2", "[round]", "[you]"] {
+                assert!(!p.contains(gone), "{gone}: {p}");
+            }
+        }
+    }
 }
