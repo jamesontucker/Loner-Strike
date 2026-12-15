@@ -17,6 +17,8 @@ export const BOT_RATING: Record<string, BotRating> = {
   // race: karts finish most races; fun: buttons, teleports and rides, with open problems left
   // (the chooser laser, sniper tower falls); ze: bots escape on some maps and not yet on others
   race: "ok", fun: "ok", ze: "ok",
+  // deathrace: the brain races the course, avoids death crates and presses the finish (bench sims pending)
+  deathrace: "ok",
 };
 
 // The text below is in the current language: these are live bindings, rebuilt when the

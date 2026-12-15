@@ -66,7 +66,7 @@ pub fn map_category(name: &str) -> &'static str {
         "jailbreak"
     } else if ["zm_", "zp_", "ze_"].iter().any(|p| n.starts_with(p)) {
         "zombie"
-    } else if ["race_", "kart_", "ka_kart", "he_kart"].iter().any(|p| n.starts_with(p)) {
+    } else if ["race_", "kart_", "ka_kart", "he_kart", "deathrace_"].iter().any(|p| n.starts_with(p)) {
         "racing"
     } else if FUN_PREFIXES.iter().any(|p| n.starts_with(p)) {
         "arena"
@@ -572,6 +572,7 @@ mod tests {
         assert_eq!(map_category("ze_glacial_facility_dp"), "zombie");
         assert_eq!(map_category("zm_dust_world"), "zombie");
         assert_eq!(map_category("ka_kart"), "racing");
+        assert_eq!(map_category("deathrace_dustrun"), "racing");
         assert_eq!(map_category("ka_soccer"), "arena");
     }
 

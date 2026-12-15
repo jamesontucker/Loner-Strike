@@ -76,7 +76,7 @@ native gm_chat_blocked(id, const text[])
 new const HELP_PAGES[][][] =
 {
 	{ "csdm", "csdm" }, { "csdm_ffa", "csdm" }, { "zombie", "zombie" }, { "zp5", "zombie" }, { "ze", "ze" },
-	{ "jailbreak", "jailbreak" }, { "race", "race" }, { "fun", "fun" }, { "war3", "war3" }, { "shero", "shero" },
+	{ "jailbreak", "jailbreak" }, { "race", "race" }, { "deathrace", "deathrace" }, { "fun", "fun" }, { "war3", "war3" }, { "shero", "shero" },
 	{ "hns", "hns" }, { "paintball", "paintball" }, { "kreedz", "kreedz" }, { "match", "match" },
 	{ "laststand", "laststand" }, { "br", "br" }, { "br_duo", "br" }, { "br_squads", "br" }
 }
@@ -91,7 +91,7 @@ new const MODE_FAMILIES[][][] =
 	{ "gm_zp_", "zombie zp5 ze" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
 	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
-	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }
+	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }, { "deathrace_", "deathrace" }
 }
 
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
@@ -259,6 +259,10 @@ new const SETTINGS[][SettingData] =
 	{ "gm_race_laps", "Laps", "1 3 5 10", "1|3|5|10", CAT_MATCH, SC_MODE, "" },
 	{ "gm_race_pvp", "Racers can fight", "0 1", "No|Yes", CAT_MATCH, SC_MODE, "" },
 	{ "gm_race_wait", "Wait after the winner", "15 30 60", "15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	// Death Race (Xalus's Deathrace): its own cvars; the add-ons Reincarnation and Slipstream are off by default
+	{ "deathrace_touch_breaktype", "Crates break on", "1 2 0", "Touch (crates)|Touch (all breakables)|Shots only", CAT_MATCH, SC_MODE, "" },
+	{ "deathrace_reincarnation_status", "Respawn where you died", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "deathrace_slipstream", "Slipstream", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
@@ -1922,6 +1926,13 @@ remember_model_slots()
 			pieces++
 		}
 	}
+	// (the map's brush pieces as the .bsp has them: the engine precaches every one at load, but a
+	// piece whose entity is gone - a broken crate or window - isn't seen above, and counting only
+	// the live ones made a breakable map's mode count swing, e.g. Death Race 182 vs 197 with 15
+	// crates broken, and refuse maps that fit)
+	new mapname[32]
+	get_mapname(mapname, charsmax(mapname))
+	pieces = max(pieces, map_pieces(mapname))
 	new slots = total - pieces
 	if (slots <= 0 || g_Cur < 0 || g_Cur >= g_ModeCount)
 		return
@@ -4047,7 +4058,7 @@ map_category(const map[])
 	if (equali(map, "cs_", 3)) return MC_CS
 	if (equali(map, "as_", 3) || equali(map, "es_", 3)) return MC_OBJ
 	if (equali(map, "surf", 4)) return MC_SURF
-	new const fun[][] = { "fy_", "aim_", "awp_", "ka_", "35hp", "scout", "he_", "gg_", "zm_", "dm_", "mg_", "fun_", "knife", "arena", "pool_", "deathrun", "jail", "bhop", "kz_" }
+	new const fun[][] = { "fy_", "aim_", "awp_", "ka_", "35hp", "scout", "he_", "gg_", "zm_", "dm_", "mg_", "fun_", "knife", "arena", "pool_", "deathrun", "deathrace", "jail", "bhop", "kz_" }
 	for (new i = 0; i < sizeof fun; i++)
 		if (equali(map, fun[i], strlen(fun[i])))
 			return MC_FUN
@@ -7016,6 +7027,7 @@ new const MODE_PREFIXES[][][] =
 	{ "ze",          "ze_" },
 	{ "hns",         "hns_ hide_ hide" },
 	{ "deathrun",    "deathrun_ dr_" },
+	{ "deathrace",   "deathrace_" },
 	{ "fun",         "fun_ crazy supercrazy megacrazy" },
 	{ "race",        "race_ kart_ ka_kart he_kart" },
 	{ "jailbreak",   "jail_ jb_" },
@@ -7079,7 +7091,7 @@ bool:also_fits(a, const map[])
 }
 
 // Modes that only work on maps made for them: never offered on an everyday map
-new const MAP_MODES[][] = { "kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "fun", "race", "jailbreak" }
+new const MAP_MODES[][] = { "kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "deathrace", "fun", "race", "jailbreak" }
 // Modes with a look of their own: their maps aren't everyday maps for other modes
 new const THEMED_MODES[][] = { "zombie", "zp5", "ze", "hns", "paintball" }
 

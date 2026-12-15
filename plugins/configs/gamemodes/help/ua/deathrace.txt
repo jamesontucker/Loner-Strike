@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Everyone races the course with a knife. Touch a crate to break it:
+ speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
+ Keep off the death crates. Freeze, drug and shake crates slow you down.
+ The first to press the finish button wins; so does the last runner alive.
+
+ /checkpoint  back to your checkpoint (with Reincarnation on)
+ /respawn     back in the race (with Reincarnation on)
+
+ Respawning and slipstream are in F3 > Match settings.
+
+/help general  the menu and voting   /help addons  add-ons

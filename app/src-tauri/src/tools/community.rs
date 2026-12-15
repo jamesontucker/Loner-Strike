@@ -2988,6 +2988,7 @@ pub fn gamebanana_form(p: &Package) -> Value {
     let category = match m.modes.first().map(|x| x.as_str()) {
         Some("surf") => "Maps > Surf",
         Some("deathrun") => "Maps > Deathrun",
+        Some("deathrace") => "Maps > Death Race",
         Some("hns") => "Maps > Hide and Seek",
         Some("jailbreak") => "Maps > Jailbreak",
         Some("zombie") | Some("zp5") | Some("ze") => "Maps > Zombie",
