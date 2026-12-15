@@ -52,6 +52,7 @@ pub mod npcs; // NPC-editor: Checks for NPCs and interactables
 pub mod selection; // MCP: what's selected, for agents
 pub mod importexport; // Parity A: the Content Browser's Import and Export
 pub mod filemgr; // Parity A: your own files: folders, move, rename, delete, Copy to Mine
+pub mod ramps; // surf ramps: the Ramp tool's preview, the map's ramps, making and editing one
 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
@@ -401,7 +402,7 @@ fn doc_common(s: &Session, v: &mut Value) {
     if bounds.is_empty() {
         bounds = Bounds { min: v3(-512.0, -512.0, 0.0), max: v3(512.0, 512.0, 256.0) };
     }
-    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked})).collect();
+    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked, "ramp": g.ramp.is_some()})).collect();
     v["world"] = json!({"wads": d.world.wads, "keys": d.world.keys});
     v["editor"] = settings_json(d);
     v["groups"] = Value::Array(groups);
@@ -2487,6 +2488,7 @@ fn routes_with(ed: Ed) -> Router<Shared> {
         .merge(selection::routes()) // MCP
         .merge(leak::routes()) // P5
         .merge(io::routes()) // P5
+        .merge(ramps::routes()) // surf ramps
         .layer(Extension(ed))
 }
 

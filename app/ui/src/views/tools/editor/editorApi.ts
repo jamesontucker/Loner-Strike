@@ -11,7 +11,7 @@ export type DocState = { docId: number; revision: number; name: string; saved: b
 
 export type DocBrush = { id: number; entity: number | null; group: number | null; min: Vec3; max: Vec3 };
 export type DocEntity = { id: number; classname: string; keys: [string, string][]; group: number | null; brushes: number[] };
-export type DocGroup = { id: number; name: string; parent: number | null; hidden: boolean; locked: boolean };
+export type DocGroup = { id: number; name: string; parent: number | null; hidden: boolean; locked: boolean; /** a surf ramp (the Ramp tool's) */ ramp?: boolean };
 export type Stats = { brushes: number; faces: number; entities: number; point_entities: number; brush_entities: number; textures: number };
 
 export type CordonBox = { min: Vec3; max: Vec3 };

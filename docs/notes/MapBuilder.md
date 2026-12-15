@@ -311,3 +311,64 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
   on the user's PC. Agents must never use WSL on the user's PC. Nothing was installed or enabled; the files made in it
   (~/lslab2: an SDHLT copy and the compile folder; ~/lslab2sim: the server copy) are deleted and every distro is
   Stopped. Compile with the map editor's own compile route or on the bench, and run sims on the bench.
+
+## 2026-12-14 — the Ramp tool: surf ramps from a path (surframp-120, 2.0.0)
+
+The map editor's **Ramp** tool (J): click points along a ramp's top in any view (top view at Path Z, 3D on what you
+click, side views at the last point's depth), drag them, or type them in the Inspector's points table. Smooth (a
+Catmull-Rom spline through the points) or Arcs (straight runs joined by round corners, each point's radius). Per point:
+bank (twist, ±30°, blended along). Settings: surf angle (46-80°, default 55), width, height (taller than the faces
+adds straight sides under them), flat top (lip), pieces per curve, surf on both sides / left / right, grid (1-16),
+clip layer, end caps, a texture per face kind. The core makes the preview (`GET /api/tools/editor/ramp/preview`), so
+what you see is exactly what Make ramp makes; the Inspector shows pieces, joints, the real surf angle after rounding,
+how far rounding moved a corner, and the engine-limit budget (brushes, faces, clip nodes: the ramp and the map with it)
+with tips. A ramp is one object: a group whose `ramp` holds its settings (project JSON), so picking it later offers
+**Edit ramp** and **Keep as brushes**; moved as a whole, its settings follow; changed by hand, editing it asks first.
+To the compilers it's plain world brushes (no func_group, no extra keys).
+
+**How joints are kept exact** (editor/ramp.rs): the path is cut into slices; each slice's corners are worked out once
+and put on the grid, and both pieces at a joint use those same whole numbers. Each piece is the exact convex hull of
+its two slices, found in integer arithmetic, so every face passes through those corners exactly and no float tolerance
+can drop or move one. A slice's rounding is picked among the grid points next to it so no piece has a fold that's
+nearly but not quite flat (a corner under 0.05 units off a neighbor face's plane: hlcsg's own epsilon is 0.01 and it
+would merge such a fold differently on each side), no two faces of a piece are under 0.0002 rad apart without being the
+same plane (hlcsg's normal epsilon is 0.00001: it refuses such a brush as "brush with coplanar faces"), and the editor's
+own float view of the piece comes out with the same corners. When going forward can't avoid one, a repair pass moves
+corners of both slices of that piece. Straight stretches are one brush (a straight run between points banked
+differently is sliced so it twists smoothly). The joint faces inside are NULL.
+
+**Ramp check** (editor/checks/ramps.rs, codes ramp-seam / ramp-corners / ramp-off-grid / ramp-walkable): every pair of
+neighboring player-solid brushes with surf faces (normal z 0.05-0.7) facing within 30° is a joint when an edge of one
+lies within 4 units of the other's face. Shared edge corner for corner: exact. Otherwise the distance off the other
+face is the step (a ledge the player's box hits: a ramp bug); flush but corners not lined up is a note; corners between
+whole units at a joint are a note. Whole map on surf maps (surf* or made for the surf mode); elsewhere only round the
+Ramp tool's ramps (terrain cliffs aren't surfed).
+
+**Proof (2026-12-14, PC, SDHLT 1.3.1 through the editor's own compile, `real_compile_of_the_surf_test_map`).** The surf
+test map (editor/ramp/surftest.rs): start platform with 8 spawns, a straight ramp, a 90° arcs curve banked 6° at the
+corner (16 pieces), a smooth S-curve over a hill (24 pieces), a finish platform, a trigger_teleport under it all back to
+the start. surf_lsramp_bad is the same with the two curves built "brush by brush": each piece's own corners nudged up to
+0.75 units and rounded on their own (every piece still a sound brush).
+
+| | surf_lsramp (Ramp tool) | surf_lsramp_bad (loose joints) |
+|---|---|---|
+| Ramp check (editor) | 38 joints exact, 0 seams | 0 exact, 38 ramp-seam steps of 0.16-2.4 units (mean 1.27) |
+| hlcsg/hlbsp warnings | none | 40 "Ambiguous leafnode content" (29 in the player hulls 1-3) |
+| clip nodes | 3,137 (brink fix +10) | 6,925 (brink fix +309) |
+| scripted surf runs, joints crossed riding | 3,467 (curve 982, S-curve 2,485) | 2,293 (879, 1,414) |
+| stops at a joint (speed -40% within two frames) | **0** | **132** (5.8 %: curve 18, S-curve 114 = 8.1 %) |
+| mean ride on the S-curve | 763 units | 457 units |
+| bots, 10 min, 8 bots (bot_ls_surf 2, hidden hlds) | 625 s on the straight, 117 s on the curve: 243 joints crossed, **0 stops at a joint** | 622 s / 107 s: 149 crossed, **11 stops at a joint** (7.4 %; 4 at the same seam, joint 2) |
+
+Bots: the brain's surf exploring learned the map on its own (LSSURF: floor from the teleport at -1471, 2 starts,
+~300 places, ~890 lines kept by the 4,000-try cap), no nav or line file needed; in 10 minutes they rode the straight
+ramp and the curve but didn't reach the S-curve (it's the far end of the exploring). Recorded by a test-only AMXX plugin
+(ls_surfrec, 20 Hz) and ~/loner-strike-sim/surfrec_analyze.py (a stop: over 40 % of the speed gone in 50 ms after 0.2 s
+riding the same ramp). The straight ramp (one brush, no joints) logged 13-15 such drops in both maps: slow bots
+(250-470 u/s) turning on the ramp, the measure's own noise floor.
+
+Scripted runs: ~/loner-strike-sim/surframp_check.py (surfsim.py's pm_shared port over each BSP's hull 1): 288 runs a
+ramp (both faces, 3 heights, 3 places along, 600-1500 u/s, light hold into the ramp or let go, aim noise), counting
+joints crossed while touching the ramp and abrupt stops. Results, logs, .map/.json: ~/loner-strike-bench/surframp-results.
+Both maps compile clean with the default clip hull type ("simple"); no -cliptype change needed. Before the near-flat
+guards, a loose build with random rounding didn't even compile ("brush with coplanar faces").

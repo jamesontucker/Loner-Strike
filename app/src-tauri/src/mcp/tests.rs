@@ -2710,3 +2710,22 @@ fn tactics_read_names_every_built_in_mode_book() {
         assert!(d.contains(map), "tactics_read should name {map}'s mode book");
     }
 }
+
+/// Surf ramps (the map editor's Ramp tool): reading the ramps and previewing one are plain reads,
+/// making, editing or keeping one as brushes a plain change; the typed tools say the same.
+#[test]
+fn surf_ramp_routes_and_tools() {
+    assert_eq!(routes::policy("GET", "/api/tools/editor/ramps", &json!({})), routes::Policy::Read);
+    assert_eq!(routes::policy("GET", "/api/tools/editor/ramp/preview", &json!({})), routes::Policy::Read);
+    for op in ["add", "edit", "keep_brushes"] {
+        assert_eq!(routes::policy("POST", "/api/tools/editor/ramp", &json!({"op": op, "group": 3, "spec": {}, "replace_hand_edits": true})), routes::Policy::Change, "{op}");
+    }
+    let tools = catalog::tool_list();
+    let read = |n: &str| tools.iter().find(|t| t["name"] == n).unwrap_or_else(|| panic!("{n}"))["annotations"]["readOnlyHint"] == true;
+    assert!(read("editor_ramps") && read("editor_ramp_preview"));
+    for n in ["editor_ramp_add", "editor_ramp_edit", "editor_ramp_keep_brushes"] {
+        assert!(!read(n), "{n} changes the map");
+        let t = tools.iter().find(|t| t["name"] == n).unwrap();
+        assert!(t["description"].as_str().unwrap().contains("undo step"), "{n}");
+    }
+}

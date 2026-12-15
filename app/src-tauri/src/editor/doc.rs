@@ -135,6 +135,10 @@ pub struct Group {
     /// Parity A: TrenchBroom's "omit from export": what's in it isn't exported or compiled
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub omit_export: bool,
+    /// A surf ramp: the settings its brushes were made from (editor/ramp.rs); editing the ramp
+    /// makes them again
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ramp: Option<Box<super::ramp::RampSpec>>,
 }
 
 /// What we know about a texture: its size (for fitting and alignment) and where it comes from.

@@ -89,7 +89,12 @@ struct Agent {
 
 impl Agent {
     fn new() -> Agent {
-        let dir = std::env::temp_dir().join(format!("ls-mcp-e2e-{}", std::process::id()));
+        Agent::named("")
+    }
+
+    /// An agent with its own editor folder (tests running side by side don't share one).
+    fn named(tag: &str) -> Agent {
+        let dir = std::env::temp_dir().join(format!("ls-mcp-e2e-{}{tag}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let calls: Calls = Arc::default();
         let app = crate::tools::editor::routes_in(dir.clone()).merge(stand_ins(calls.clone())).with_state(state());
@@ -121,6 +126,19 @@ impl Agent {
         let text = res["content"][0]["text"].as_str().unwrap_or("").to_string();
         assert_ne!(res["isError"], true, "{name} {args}: {text}");
         serde_json::from_str(&text).unwrap_or(Value::String(text))
+    }
+
+    /// A call that may fail: whether it did, and its text.
+    async fn try_call(&self, name: &str, args: Value) -> (bool, String) {
+        let meta = json!({"io.modelcontextprotocol/protocolVersion": rpc::MODERN, "io.modelcontextprotocol/clientInfo": {"name": "e2e", "version": "1"}, "io.modelcontextprotocol/clientCapabilities": {}});
+        let body = json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": args, "_meta": meta}});
+        let mut h = HeaderMap::new();
+        h.insert("mcp-protocol-version", rpc::MODERN.parse().unwrap());
+        h.insert("mcp-method", "tools/call".parse().unwrap());
+        h.insert("mcp-name", name.parse().unwrap());
+        let r = rpc::handle(&self.ctx, &self.sessions, &h, body.to_string().as_bytes()).await;
+        let res = r.body.unwrap_or_default()["result"].clone();
+        (res["isError"] == true, res["content"][0]["text"].as_str().unwrap_or("").to_string())
     }
 }
 
@@ -452,4 +470,49 @@ async fn an_agent_follows_what_triggers_what() {
     let after = ag.call("editor_io", json!({})).await;
     assert_eq!(after["counts"]["broken"], 0, "{after}");
     assert_eq!(after["links"].as_array().unwrap().iter().filter(|l| l["from"] == mm).count(), 2);
+}
+
+/// Surf ramps as an agent makes them: a preview changes nothing, add makes one object with exact
+/// joints (Checks finds no seam), the list shows its settings and cost, edit makes it again as one
+/// undo step, keep_brushes leaves plain brushes.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn an_agent_makes_and_edits_a_surf_ramp() {
+    let ag = Agent::named("-ramp");
+    ag.call("editor_new", json!({})).await;
+    let spec = json!({"points": [{"at": [0, 0, 1024]}, {"at": [1024, 0, 1024], "radius": 768}, {"at": [1024, 1536, 900]}], "curve": "arcs", "segments": 8});
+    let before = ag.call("editor_state", json!({"limit": 1})).await;
+    let p = ag.call("editor_ramp_preview", json!({"spec": spec})).await;
+    assert_eq!(p["pieces"].as_array().unwrap().len(), 10, "{p}");
+    assert_eq!(p["joints"], 9);
+    assert_eq!(p["walkable"], false);
+    assert!(p["budget"]["bars"].as_array().unwrap().iter().any(|b| b["name"] == "clipnodes"), "{p}");
+    let after = ag.call("editor_state", json!({"limit": 1})).await;
+    assert_eq!(before["revision"], after["revision"], "a preview changes nothing");
+    // a ramp that can't work says why
+    let (failed, why) = ag.try_call("editor_ramp_preview", json!({"spec": {"points": [{"at": [0, 0, 0]}, {"at": [512, 0, 0]}], "angle": 50, "height": 64}})).await;
+    assert!(failed && why.contains("at least that tall"), "{why}");
+    let made = ag.call("editor_ramp_add", json!({"spec": spec, "name": "First drop"})).await;
+    let group = made["group"].as_u64().unwrap();
+    assert_eq!(ids(&made["created"]["brushes"]).len(), 10);
+    let list = ag.call("editor_ramps", json!({})).await;
+    let r = &list["ramps"][0];
+    assert_eq!((r["group"].as_u64(), r["name"].as_str(), r["state"].as_str()), (Some(group), Some("First drop"), Some("same")), "{list}");
+    assert_eq!(r["spec"]["segments"], 8);
+    assert_eq!(list["exactJoints"], 9, "{list}");
+    assert!(list["seams"].as_array().unwrap().is_empty(), "{list}");
+    let f = ag.call("editor_findings", json!({})).await;
+    assert!(!f.to_string().contains("ramp-seam"), "{f}");
+    let mut wider = r["spec"].clone();
+    wider["width"] = json!(640);
+    wider["height"] = json!(512);
+    let e = ag.call("editor_ramp_edit", json!({"group": group, "spec": wider})).await;
+    assert_eq!(e["group"].as_u64(), Some(group));
+    let h = ag.call("editor_history", json!({})).await;
+    assert_eq!(h["undo"].as_array().and_then(|u| u.last()), Some(&json!("Edit surf ramp")), "{h}");
+    ag.call("editor_ramp_keep_brushes", json!({"group": group})).await;
+    let list = ag.call("editor_ramps", json!({})).await;
+    assert!(list["ramps"].as_array().unwrap().is_empty(), "{list}");
+    ag.call("editor_undo", json!({})).await;
+    let list = ag.call("editor_ramps", json!({})).await;
+    assert_eq!(list["ramps"][0]["spec"]["width"].as_f64(), Some(640.0), "{list}");
 }

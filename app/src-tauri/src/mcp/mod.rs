@@ -29,6 +29,7 @@ pub mod server_tools;
 pub mod settings_tools;
 pub mod stdio;
 pub mod studio_tools;
+pub mod ramp_tools; // surf ramps (the map editor's Ramp tool)
 pub mod weapon_tools;
 pub mod class_tools;
 

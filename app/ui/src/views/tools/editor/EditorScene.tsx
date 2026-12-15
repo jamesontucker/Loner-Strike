@@ -57,6 +57,7 @@ import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } 
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
 import { serverText, tr } from "../../../i18n";
+import { RampPreview, rampPointerDown } from "./RampTool"; // surf ramps
 
 // ---- small helpers ---------------------------------------------------------------------
 
@@ -770,6 +771,11 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       return;
     }
 
+    if (tool === "ramp") {
+      // surf ramps: clicks add the path's points, their handles drag (RampTool.tsx)
+      return rampPointerDown(e, hit, view, axis, live.current, (m) => rayAt(m, live.current), controlsOff);
+    }
+
     if (tool === "measure") {
       const first = hit ? hit.point : onPlane(rayAt(ev, live.current), axis, 0);
       if (!first) return;
@@ -1073,6 +1079,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         <meshBasicMaterial transparent opacity={0} depthWrite={false} side={THREE.DoubleSide} />
       </mesh>
       {box && <BoxPreview a={box.a} b={box.b} shape={tool === "shape"} axis={axis} />}
+      {tool === "ramp" && <RampPreview /> /* surf ramps: the ramp as it will be made */}
       {rect && <SelectRect a={rect.a} b={rect.b} axis={axis} />}
       {tool === "vertex" && <VertexHandles ids={selectionIds().brushes} />}
       <TexHandles />

@@ -839,6 +839,32 @@
       "theThumbnailIsTooBig": "The thumbnail is too big.",
       "theThumbnailIsntAPng": "The thumbnail isn't a PNG picture under 1 MB."
     },
+    "ramp": {
+      "badTexture": "One of the ramp's textures isn't a texture name.",
+      "bankRange": "Bank is between -30 and 30 degrees.",
+      "brokenPiece": "A piece of the ramp came out broken ({{why}}): try fewer pieces, a finer grid or a wider curve.",
+      "capRange": "An end cap reaches 0 to 4096 units out.",
+      "clipLiftRange": "The clip layer sits 1 to 16 units above the faces.",
+      "cornerTooSharp": "A corner turns too sharply for one joint: give it a radius (arcs) or more pieces.",
+      "flatPiece": "A piece of the ramp came out flat: make it bigger, or use fewer pieces or a finer grid.",
+      "foldsOver": "The ramp folds over itself near ({{x}}, {{y}}): make that curve wider (a radius over {{r}} units), the ramp narrower, or use fewer pieces.",
+      "gridRange": "The ramp's grid is 1, 2, 4, 8 or 16 units.",
+      "handEdited": "This ramp's brushes were changed by hand since it was made: making it again replaces those changes. Say so to go ahead, or keep them as plain brushes.",
+      "lipTooWide": "The lip leaves no room for the surf faces: make the ramp wider or the lip narrower.",
+      "lostCorner": "A corner of the ramp near ({{x}}, {{y}}, {{z}}) got lost in rounding, so a joint wouldn't be exact: use fewer pieces, a finer grid or a wider curve.",
+      "nearFlat": "A piece of the ramp near ({{x}}, {{y}}, {{z}}) has a fold too small for the compiler to handle the same way on both sides: try one piece more or less per curve.",
+      "needTwoPoints": "A ramp needs at least two points.",
+      "notARamp": "That isn't a surf ramp (any more).",
+      "pointOutsideMap": "A point of the ramp is outside the map.",
+      "pointsTooClose": "Two points of the ramp are on top of each other (seen from above): move them apart.",
+      "radiusRange": "A corner's radius can't be below 0.",
+      "radiusTooBig": "The curve at point {{n}} is too round for the straight parts next to it: make its radius smaller or move the points apart.",
+      "segmentsRange": "Pieces per curve is 1 to {{max}}.",
+      "sizeRange": "Width is 32 to 8192 units, height 16 to 8192, and the lip 0 or more.",
+      "tooManyBrushes": "That ramp would be {{n}} brushes: use fewer pieces per curve.",
+      "tooManyPoints": "A ramp can have at most {{max}} points.",
+      "walkable": "Part of a surf face is flat enough to stand on (its slope is {{a}} degrees, under 45.6): surfers stop there. Steepen the ramp or bank it less."
+    },
     "rmf": {
       "brushesCouldntReadClosed_one": "{{count}} brush couldn't be read as a closed shape and was left out.",
       "brushesCouldntReadClosed_other": "{{count}} brushes couldn't be read as a closed shape and were left out.",
@@ -2514,6 +2540,17 @@
         "thumbnailCouldntRead": "The thumbnail couldn't be read.",
         "updateIsntMore": "That update isn't there any more.",
         "yourPrefabLibraryIsFull": "Your prefab library is full (2000). Delete some first."
+      },
+      "ramp": {
+        "badOp": "op is add, edit or keep_brushes.",
+        "badSpec": "Those ramp settings weren't understood.",
+        "budgetBasis": "An estimate from each brush's sides (sloped ones cost more); compile for exact numbers.",
+        "needGroup": "Say which ramp (its group id, from the ramps list).",
+        "needSpec": "Give the ramp's settings (spec).",
+        "tipBank": "Banking makes one face flatter: at under 50 degrees a banked ramp gets close to walkable (45.6).",
+        "tipClip": "The clip layer adds {{n}} brushes. Players already slide cleanly on this ramp's exact joints; keep the layer for a ramp you'll decorate by hand.",
+        "tipFewer": "{{n}} pieces per curve instead of {{now}} saves about {{saved}} clip nodes; curves look a little more angular.",
+        "tipLong": "This ramp is {{n}} pieces. Two shorter ramps with a gap to jump are easier to change later."
       },
       "scaleWouldSquashFlat": "That scale would squash it flat.",
       "selection": {
