@@ -1021,7 +1021,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
 ## Queued for c12 (post-c11 items, nothing merged)
-- **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 20ad73dde** (off cut12-120 04b5e4d13 + a merge of cut12-120
+- **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 42cf6aa48** (off cut12-120 04b5e4d13 + a merge of cut12-120
   7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
   user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
   answers out loud 9.6 -> 1.8 s** (medians). Changes: (1) gm_botchat/gm_botvoice: an AI reply that gm_botvoice will say (new native
@@ -1037,8 +1037,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Whisper 0.45, Light +0.88, Full +1.66, orders file + 130-160 MB) else `-ngl 0 --device none`; card start failure -> processor for the
   session; (5) gm_extras lsvoice poll 0.2 -> 0.05 s, gm_botvoice queue 0.1 -> 0.05 s; (6) aispecs.rs verdicts/measured lines,
   docs/AI-SPECS.md, en downloads.json specs texts (ai_light/ai_full/speech_*; other languages not updated). Plugins gm_botchat,
-  gm_botvoice, gm_extras must be rebuilt together. Bench: scripts/ai-latency (aibench.py, voiceclient.py, aitime.sma, ...). Tests: see
-  the line below when it lands. **Needs a person**: (a) does the real HL25 client send the end mark (ls-voice's log says "#N's voice marks
+  gm_botvoice, gm_extras must be rebuilt together (all three compile clean). Bench: scripts/ai-latency (aibench.py, voiceclient.py,
+  aitime.sma, ...). Tests on the PC: app `cargo test -- smartchat aispecs voice playvoice features botvoice orders` 110 passed / 0
+  failed (UI fixtures tests/fixtures/specs written again; extras.spec.ts's pc line now expects "it runs on the graphics card", not run);
+  ls-voice `cargo test` 35 passed (the end-mark test included). **Needs a person**: (a) does the real HL25 client send the end mark (ls-voice's log says "#N's voice marks
   the key let go" once)? without it lines are 0.55 s slower; (b) net_graph with the reply model on the card vs the processor.
 - **Map editor: Timings and Try it with bots (editor-insights agent, 2026-12-14; user-approved 2026-12-14): editor-insights-120
   tip 41b4b9e3a** (5 commits on cut11-120 fd1d0847f; worktree ~/loner-strike-insights; PC tree S:\ls-agents\insights).
