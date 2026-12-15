@@ -118,6 +118,18 @@ test("the editor changes the crest everywhere, Surprise me, and it saves with th
   expect(Object.keys(logo).sort()).toEqual(["c1", "c2", "c3", "pat", "sh", "sym"]);
 });
 
+test("a crest change made just before leaving the tab is still saved (R-045)", async ({ page }) => {
+  const c = career();
+  await open(page, { section: "career", handle: c.handle });
+  const tab = page.locator(".clan2");
+  await tab.getByRole("group", { name: "Shape" }).getByRole("button", { name: "Shape 2" }).click();
+  // (away at once, inside the editor's half-second wait)
+  await careerMenuItem(page, "Home").click();
+  await expect(tab).toHaveCount(0);
+  await expect.poll(() => clanPosts(c).length).toBe(1);
+  expect(clanPosts(c)[0]).toEqual({ logo: { ...LAMP, sh: 1 } });
+});
+
 test("how you wear the tag: the names show it, and it saves", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });

@@ -76,7 +76,17 @@ export default function ClanTab({ view, setView, openTab }: TabProps) {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => void flush(), wait);
   };
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // (leaving the tab with a change still waiting out its half second: it's saved now, never
+  // dropped, R-045; one made while a save is on its way goes with that save's loop)
+  const flushNow = useRef(flush);
+  flushNow.current = flush;
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      if (Object.keys(queue.current).length && !running.current) void flushNow.current();
+    },
+    [],
+  );
   // the crest pictures not written yet (yours and the other clans')
   useEffect(() => {
     void syncCrests(view);
