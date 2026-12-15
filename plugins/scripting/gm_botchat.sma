@@ -9673,6 +9673,7 @@ bool:far_apart(a, b, Float:most)
 // Nobody's dropping: the one asked, else the nearest with that gun, else anyone says why
 drop_why_not(id, to, want, bool:direct, Float:extra)
 {
+	#pragma unused direct
 	new t = get_user_team(id)
 	new b = to
 	if (!b)
