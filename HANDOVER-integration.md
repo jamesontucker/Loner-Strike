@@ -96,6 +96,20 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   line matches F:\ls-dev\* and S:\ls-agents\integration\*). F:\ls-dev\rollback-c13.ps1 (-> c12: inst-c12 exe C1F6D172C463, brain
   BFF8B6BB832D, plugins from backup-c13.txt's backup) parses clean; its -DryRun needs the backup the install makes. F:\ls-dev\devexe-c13.cmd
   = devexe-c12 with inst-c13. **NOT installed.**
+- **Stand-in person gate** (person13.cmd = person12 + HKCU\Software\Valve\Half-Life exported before / compared after; upd13.ps1 lays c13
+  plugins amxx123/amxx123c + brain-cut12b over the gate's copies; LS_LOCAL_VOICE=1). First run (pre-aispeed plugins, 03:32-04:48): dust2 nights
+  PASS (scrim picks 32/32 voices 10, match 19/19 voices 11, TEAMCHECK, LO3 1/2/3), co-op PASS (picks 29, voices 9); stopped after co-op
+  for the merged head. **Rerun on the merged head** (aispeed plugins rebuilt; 04:59-06:4x; nights/co-op/coach on 20fe8d605's code, de_inferno
+  compiled after winfix's sync = 70b7ae409): **de_dust2 nights PASS** (Quick play era-book picks 2/2; scrim picks 32/32 voices 12; match
+  19/19 voices 12; TEAMCHECK PASS, LO3 1/2/3), **co-op PASS** (picks 19, voices 7, TEAMCHECK, LO3), **coach PASS** (review on de_dust2,
+  5 rounds, notes + tips), **de_inferno nights PASS** (QP picks 2/2; scrim 32/32 voices 12; match 22/22 voices 21); HLREG same.
+- **NSIS release bundle (coordinator: build now, install test on testbench_windows later):** S:\ls-agents\integration\rel13 (src = autocrlf
+  archive of **70b7ae409**, rel13.ps1 = release.yml's Windows job minus signing/updater): ls-voice (static CRT, /O2) and ls-voice-vk
+  (Vulkan, Ninja, static CRT) built from this source; ls-intent(-vk)/ls-tts(-vk)/playitd from winbench's c13 release build (sources
+  unchanged); dumpbin: none of the six needs the VC runtime; Linux server helpers are NOT-BUILT.txt placeholders (CI builds them);
+  own node_modules (npm ci, no junction). **S:\ls-agents\integration\rel13\target\release\bundle\nsis\Loner-Strike_1.1.0_x64-setup.exe
+  110,197,999 B, sha256 AD3A887E76C24EFBDC0A1F278AAF25F230BC43C562D155922D53FCF6D33181B4** (version string still 1.1.0: the bump is a
+  release call). Install / 1.1.0 upgrade / uninstall with and without data: on testbench_windows when the coordinator switches the VMs.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
