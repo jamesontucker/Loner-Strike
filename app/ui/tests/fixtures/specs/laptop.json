@@ -33,7 +33,7 @@
       "weaker": "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work)."
     },
     {
-      "disk": 1282439104,
+      "disk": 1107408736,
       "feature": "Order understanding (big)",
       "here": null,
       "key": "orders_big",
@@ -59,7 +59,7 @@
       "weaker": "Picked only where it answers in about a second (worked out from the small one's time here); elsewhere the small one is used."
     },
     {
-      "disk": 547308064,
+      "disk": 547308512,
       "feature": "AI Conversation (Light)",
       "here": {
         "verdict": "rec",
@@ -89,7 +89,7 @@
       "weaker": "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines."
     },
     {
-      "disk": 1322975776,
+      "disk": 1322976224,
       "feature": "AI Conversation (Full)",
       "here": {
         "verdict": "slow",
@@ -119,7 +119,7 @@
       "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
     },
     {
-      "disk": 52994755,
+      "disk": 77340010,
       "feature": "Bot voices (the voice pack)",
       "here": {
         "verdict": "rec",
