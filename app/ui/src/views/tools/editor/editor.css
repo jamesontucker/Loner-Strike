@@ -7,14 +7,17 @@
 .editor-dirty { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--signal); vertical-align: 3px; }
 .editor-busy { display: inline-flex; align-items: center; font-size: 13px; color: var(--bone-dim); white-space: nowrap; }
 
-.editor-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 320px; gap: 10px; }
+.editor-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); gap: 10px; }
 @media (max-width: 1100px) { .editor-main { grid-template-columns: auto minmax(0, 1fr) 260px; } }
 
-.editor-tools { display: flex; flex-direction: column; gap: 2px; padding: 3px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; align-self: start; }
+.editor-tools { display: flex; flex-direction: column; gap: 2px; padding: 3px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; align-self: start; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .editor-tool { position: relative; display: grid; justify-items: center; gap: 2px; width: 60px; padding: 6px 2px 4px; border: 0; background: transparent; color: var(--bone-dim); font-size: 11px; font-weight: 600; border-radius: 2px; }
 .editor-tool:hover { color: var(--bone); }
 .editor-tool[aria-pressed="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
 .editor-tool kbd { position: absolute; top: 2px; right: 4px; font: 600 9px/1 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-faint); }
+/* 15 tools (Terrain, Ramp and Decal joined in 2.0) are taller than a short window (1024x680, the Steam Deck's 800):
+   the rail tightens up there, and scrolls inside its column rather than making the views taller than the window */
+@media (max-height: 820px) { .editor-tools { gap: 1px; } .editor-tool { padding: 3px 2px 2px; gap: 1px; } }
 
 .editor-options { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 5px 10px; font-size: 13px; color: var(--bone-dim); background: var(--side); border-bottom: 1px solid var(--bevel-lo); min-height: 34px; }
 .editor-options label { display: inline-flex; align-items: center; gap: 6px; }
