@@ -45,7 +45,8 @@ def main():
         # (only=question: more questions, for runs short of answers said out loud)
         if base.get('only') != 'question':
             plan.append(['order', a, base.get('gap_order', 13)])
-        plan.append(['question', b, base.get('gap_question', 15)])
+        if base.get('only') != 'order':
+            plan.append(['question', b, base.get('gap_question', 15)])
     base['plan'] = plan
     json.dump(base, open(out, 'w'), indent=1)
     print('%s: %d steps, about %d min' % (out, len(plan), sum(p[2] for p in plan) / 60 + 2))

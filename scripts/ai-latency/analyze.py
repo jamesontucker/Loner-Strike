@@ -116,6 +116,17 @@ def main():
             ch = next((r for r in ev if r[1] == 'amx' and ': CHAT ' in r[2] and 'Jamie>' not in r[2] and win(r, a0)), None)
             if bv:
                 x['first_voice'] = bv[0]
+            # the acknowledgement: the first line said (or typed) by a bot the order went to (the trace's target)
+            tm = re.search(r'target=(.*?) section=', x.get('trace', '') or '')
+            targets = [t for t in (tm.group(1).split(',') if tm else []) if t and t != 'none']
+            if targets:
+                by = lambda r, what: any(('[botvoice] %s (' % t) in r[2] for t in targets) if what == 'v' else any((' CHAT %s>' % t) in r[2] or (' CHAT *DEAD* %s>' % t) in r[2] for t in targets)
+                av = next((r for r in ev if r[1] == 'amx' and " says '" in r[2] and by(r, 'v') and win(r, a0)), None)
+                at = next((r for r in ev if r[1] == 'amx' and ': CHAT ' in r[2] and by(r, 't') and win(r, a0)), None)
+                if av:
+                    x['ack_voice'] = av[0]
+                if at and not av:
+                    x['ack_typed'] = at[0]
             if ch:
                 x['first_chat'] = ch[0]
             # AI Conversation: the first ask (not a warm-up) after the line, its answer, its live line, its sound
@@ -167,6 +178,8 @@ def report(out, ev):
     hop('TOTAL talk end -> a bot moves', 'talk_end', 'act', orders)
     hop('(understood -> first jump/crouch, any bot)', 'understood', 'jumpduck', orders)
     hop('talk end -> first bot voice', 'talk_end', 'first_voice', orders)
+    hop('TOTAL talk end -> ack heard (said)', 'talk_end', 'ack_voice', orders)
+    hop('talk end -> ack typed (typed ones)', 'talk_end', 'ack_typed', orders)
     hop('talk end -> first bot chat', 'talk_end', 'first_chat', orders)
     print('questions: %d (heard %d, AI asked %d, replied %d, live line %d, said out loud %d (pack %d), typed %d)' % (len(qs), sum('heard' in r for r in qs),
           sum('chat_req' in r for r in qs), sum(bool(r.get('reply')) for r in qs), sum('tts_req' in r for r in qs), sum('played' in r for r in qs),

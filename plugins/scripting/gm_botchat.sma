@@ -432,6 +432,7 @@ new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
 new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
+new g_PendVoice[MAX_PENDING]        // gm_botvoice settled it when it was queued: 1 said (its words filled in then, no typos), 2 typed
 new bool:g_PendAlive[MAX_PENDING]   // alive when it started typing (dying cuts it off)
 new g_PendWaited[MAX_PENDING]       // times put off already (it was in a fight)
 new bool:g_HumanBots                // gm_humanbots is running
@@ -4538,7 +4539,7 @@ Float:typing_time(const text[], Float:read_min = 0.8, Float:read_max = 2.2)
 	return random_float(read_min, read_max) + float(utf8_chars(text)) * random_float(0.1, 0.17)
 }
 
-queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = "", bool:quiet = false, bool:raw = false)
+queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = "", bool:quiet = false, bool:raw = false, voice = 0)
 {
 	new slot = -1
 	for (new i = 0; i < MAX_PENDING; i++)
@@ -4563,6 +4564,7 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 	g_PendQuiet[slot] = quiet
 	g_PendAlive[slot] = bool:is_user_alive(id)
 	g_PendRaw[slot] = raw
+	g_PendVoice[slot] = voice
 	g_PendWaited[slot] = 0
 	if (delay < 0.0)
 		delay = typing_time(text)
@@ -4723,14 +4725,20 @@ public task_say(task)
 			trim(text)
 		}
 		fill(id, other, text, charsmax(text), g_PendSec[slot])
-		style_text(id, text)
+		// (to be said on the mic: the words as they were filled in and planned, no typos or emoticons)
+		if (g_PendVoice[slot] != 1)
+			style_text(id, text)
 		// (someone's really down or had real bad news: no emoticon, laugh or pet word tacked on)
-		if (!solemn_section(g_PendSec[slot]))
+		if (!solemn_section(g_PendSec[slot]) && g_PendVoice[slot] != 1)
 			decorate(id, text, charsmax(text))
 		g_FillLang = 0
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
-		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
+		if (g_PendVoice[slot] == 1)
+		{
+			// said, not typed
+		}
+		else if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
 			utf8_cut(text, random_num(l * 2 / 5, l * 3 / 4))
 		// the chat key's letter in front, now and then ("ygo b", "uok"): typing as the key's pressed
 		else if (g_Typos[id] >= 8 && random_num(1, 150) == 1)
@@ -4756,7 +4764,7 @@ public task_say(task)
 	g_SaidLangAt[id] = get_gametime()
 	// (said on the mic instead, when gm_botvoice has its voice say it: then it isn't typed, nor shown as
 	// dead chat; a line it can't say after all comes back through botvoice_typed)
-	new bool:voiced = LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team)
+	new bool:voiced = g_PendVoice[slot] != 2 && LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team)
 	if (!voiced)
 		engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
@@ -7739,8 +7747,56 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
 	// they're asked for something; chat gets the usual moment to read it first)
 	new bool:ack = equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
-	queue(bot, human, text, 1, team, extra + (ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet)
+	// (one the bot will say on the mic goes after a short pause, as people answer out loud: gm_botvoice
+	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
+	// what was planned; one it will type keeps its typing time)
+	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section) : 0
+	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice)
 	return true
+}
+
+// A moment before a bot answers out loud: 0.2 to 0.6 s, each bot its own (some answer quicker)
+Float:speak_pause(bot)
+{
+	new Float:base = 0.2 + 0.3 * float((bot * 7) % 10) / 9.0
+	return base + random_float(0.0, 0.1)
+}
+
+// An answer to an order, written: gm_botvoice settles now whether it's said (1) or typed (2); 0 when it
+// can't be asked (no gm_botvoice, or an older one). Said: text becomes the words filled in ("@" and
+// ">tag" kept), which task_say says as they are.
+ack_voice(bot, human, text[], len, bool:team, const section[])
+{
+	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
+		return 0
+	// (read as task_say reads it: "... >tag", "@" to the team)
+	new body[LANG_LINE], tag[24], bool:t = team, bool:at
+	copy(body, charsmax(body), text)
+	new p = contain(body, ">")
+	if (p > 0)
+	{
+		copy(tag, charsmax(tag), body[p + 1])
+		trim(tag)
+		body[p] = 0
+		trim(body)
+	}
+	if (body[0] == '@')
+	{
+		at = true
+		t = true
+		copy(body, charsmax(body), body[1])
+		trim(body)
+	}
+	new lang = g_FillLang
+	g_FillLang = g_PickLang
+	fill(bot, human, body, charsmax(body), section)
+	g_FillLang = lang
+	if (!body[0])
+		return 0
+	if (!voice_plan(bot, body, t))
+		return 2
+	formatex(text, len, "%s%s%s%s", at ? "@" : "", body, tag[0] ? " >" : "", tag)
+	return 1
 }
 
 // A line that says yes to something ("ya", "yes {other}", "ok", "sure", "omw"), not a "yes?"
@@ -19711,7 +19767,7 @@ ai_finish(bot, const said[])
 	// now): a moment to answer, as people answer out loud, not the time typing it would take
 	new Float:spent = get_gametime() - g_AiStart[bot], Float:delay
 	if (raw && voice_plan(bot, text, g_AiTeam[bot]))
-		delay = floatmax(g_AiExtra[bot] + random_float(0.2, 0.6) - spent, 0.1)
+		delay = floatmax(g_AiExtra[bot] + speak_pause(bot) - spent, 0.1)
 	else
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - spent, 0.3)
 	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw)
