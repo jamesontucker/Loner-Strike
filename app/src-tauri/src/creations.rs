@@ -470,12 +470,18 @@ pub fn restore(to: &Place, paths: &[&str], read: &mut dyn FnMut(&str, Option<&Pa
     for id in modes {
         // (yours before one of Community's with that id)
         match graphs.iter().find(|(_, g, _)| g.mode.id == id && g.mode.weapon.is_empty()) {
-            Some((_, g, _)) if studio::installed(to.gdir, &studio::install_id(to.gdir, g)) => {}
             Some((from, g, _)) => {
+                // (R-024: one restored next to yours is checked as that copy, under its own id and
+                // uid: the backup's uid is yours, which would find your mode installed)
+                let renamed = under.iter().find(|(was, _)| *was == id).map(|(_, now)| now.clone());
+                let copy = renamed.as_deref().and_then(|now| studio::read_graph(&to.dirs.graphs, now).ok());
+                let g = copy.as_ref().unwrap_or(g);
+                if studio::installed(to.gdir, &studio::install_id(to.gdir, g)) {
+                    continue;
+                }
                 let plain = graph::capabilities(g).is_empty() && !graph::has_errors(&graph::validate(g));
                 let how = if *from == What::Shared { "community" } else if to.builds_here && plain { "build" } else { "studio" };
-                let id = under.iter().find(|(was, _)| *was == id).map(|(_, now)| now.clone()).unwrap_or(id);
-                done.to_build.push(ToBuild { id, name: g.mode.name.clone(), how });
+                done.to_build.push(ToBuild { id: renamed.unwrap_or(id), name: g.mode.name.clone(), how });
             }
             None if studio::installed(to.gdir, &id) => {}
             None => done.notes.push(Msg::new("backup.modeNoGraph", "The mode {{id}} isn't back: its graph isn't in the backup.").arg("id", &id).en()),
@@ -938,11 +944,16 @@ mod tests {
         let mut g = graph::from_value(weapons::template_logic("shock_rifle", "plasma").unwrap()).unwrap();
         g.mode.id = "my_mode".into();
         g.mode.weapon.clear();
+        g.mode.uid = graph::new_uid();
         assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Restored);
         assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Same);
         let mine = std::fs::read(root.join("my_mode.graph.json")).unwrap();
         g.mode.name = "Older".into();
         assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Beside("my_mode_2".into()));
+        // (R-024: the copy is a mode of its own, so building it never installs over yours)
+        let uid_of = |id: &str| serde_json::from_slice::<Value>(&std::fs::read(root.join(format!("{id}.graph.json"))).unwrap()).unwrap()["mode"]["uid"].as_str().unwrap_or("").to_string();
+        assert!(graph::valid_uid(&uid_of("my_mode_2")), "{}", uid_of("my_mode_2"));
+        assert_ne!(uid_of("my_mode_2"), uid_of("my_mode"));
         assert_eq!(studio::restore_graph(&root, &g).unwrap(), studio::RestoredGraph::Same, "restored twice: once");
         assert_eq!(std::fs::read(root.join("my_mode.graph.json")).unwrap(), mine);
         let _ = std::fs::remove_dir_all(&root);
