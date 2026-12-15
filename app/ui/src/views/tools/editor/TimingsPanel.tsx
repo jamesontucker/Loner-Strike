@@ -4,7 +4,7 @@
 // map's floors (no compile, no bots), again once edits settle; the routes can be drawn in the
 // views. Other modes time their own route (the escape, the end, the builders' area).
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Info, Switch } from "../../../ui";
 import { useTools } from "../../../stores/tools";
 import { fmtNumber, tr } from "../../../i18n";
@@ -19,8 +19,14 @@ function Times({ t, color, rifle }: { t: SideTimes | null | undefined; color: st
   if (!t) return <td className="ins-t none">{tx("cantReach")}</td>;
   return (
     <td className="ins-t" title={tx("timesTitle", { knife: t.knife.toFixed(1), rifle: t.rifle?.toFixed(1) ?? "–", gun: rifle ?? "", slowest: t.slowest.toFixed(1), length: fmtNumber(t.length) })}>
-      <span className="ins-knife" style={{ color }}>{secs(t.knife)}</span>
-      {t.rifle != null && <span className="ins-rifle mono">{secs(t.rifle)}</span>}
+      <span className="ins-knife" style={{ color }}>
+        {secs(t.knife)} <span className="ins-tag">{tx("tagKnife")}</span>
+      </span>
+      {t.rifle != null && (
+        <span className="ins-rifle mono">
+          {secs(t.rifle)} <span className="ins-tag">{rifle}</span>
+        </span>
+      )}
     </td>
   );
 }
@@ -96,6 +102,7 @@ export function TimingsPanel() {
                 {sides.map((s) => (
                   <th scope="col" key={s.id} style={{ color: s.id === "t" ? T_COLOR : s.id === "ct" ? CT_COLOR : undefined }}>
                     {s.id === "t" ? tx("colT") : s.id === "ct" ? tx("colCT") : s.label}
+                    <span className="ins-colsub">{s.rifle ? tx("colSub", { rifle: s.rifle.name }) : tx("tagKnife")}</span>
                   </th>
                 ))}
                 {two && (
@@ -107,23 +114,36 @@ export function TimingsPanel() {
               </tr>
             </thead>
             <tbody>
-              {t.rows.map((r) => (
-                <tr key={r.id} className={routes.row === r.id ? "on" : undefined}>
-                  <th scope="row">
-                    <button type="button" className="ins-target" onClick={() => look(r)} title={tx("lookTitle")}>
-                      {r.label}
-                    </button>
-                    {r.meet && (
-                      <button type="button" className="ins-meet" onClick={() => { set({ focus: r.meet!.at }); useTools.getState().look(r.meet!.at, 640); }} title={tx("meetTitle")}>
-                        {tx("meet", { t: r.meet.t.toFixed(1), ct: r.meet.ct.toFixed(1) })}
-                      </button>
+              {t.rows.map((r) => {
+                const on = routes.row === r.id ? " on" : "";
+                const more = !!(r.meet || r.note);
+                return (
+                  <Fragment key={r.id}>
+                    <tr className={`ins-main${on}${more ? " has-more" : ""}`}>
+                      <th scope="row">
+                        <button type="button" className="ins-target" onClick={() => look(r)} title={tx("lookTitle")}>
+                          {r.label}
+                        </button>
+                      </th>
+                      {sides.map((s) => <Times key={s.id} t={r[s.id]} color={s.id === "t" ? T_COLOR : s.id === "ct" ? CT_COLOR : "inherit"} rifle={rifleOf(s.id)} />)}
+                      {two && <Diff d={r.diff} />}
+                    </tr>
+                    {more && (
+                      // (on a line of its own, the whole width: it's a sentence, not a number)
+                      <tr className={`ins-more${on}`}>
+                        <td colSpan={1 + sides.length + (two ? 1 : 0)}>
+                          {r.meet && (
+                            <button type="button" className="ins-meet" onClick={() => { set({ focus: r.meet!.at }); useTools.getState().look(r.meet!.at, 640); }} title={tx("meetTitle")}>
+                              {tx("meet", { t: r.meet.t.toFixed(1), ct: r.meet.ct.toFixed(1) })}
+                            </button>
+                          )}
+                          {r.note && <span className="ins-note">{r.note}</span>}
+                        </td>
+                      </tr>
                     )}
-                    {r.note && <span className="ins-note">{r.note}</span>}
-                  </th>
-                  {sides.map((s) => <Times key={s.id} t={r[s.id]} color={s.id === "t" ? T_COLOR : s.id === "ct" ? CT_COLOR : "inherit"} rifle={rifleOf(s.id)} />)}
-                  {two && <Diff d={r.diff} />}
-                </tr>
-              ))}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
           <p className="small-note muted">

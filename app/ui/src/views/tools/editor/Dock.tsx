@@ -270,7 +270,7 @@ function Stack({ area, style, folded }: { area: AreaId; style?: CSSProperties; f
   if (!a.tabs.length) return null;
   const p = a.active ? panelById(a.active) : undefined;
   return (
-    <div className={`ed-dock-stack ed-dock-${area}`} style={style}>
+    <div className={`ed-dock-stack ed-dock-${area}`} style={style} onPointerDownCapture={() => useDock.getState().touch(area)}>
       <Tabs area={area} />
       {!folded && (
         <div className="ed-dock-body tools-side" data-dock-body={area}>
@@ -307,6 +307,10 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   const top = useDock((s) => s.areas.right.tabs.length > 0);
   const low = useDock((s) => s.areas.right2.tabs.length > 0);
   const split = useDock((s) => s.sizes.rightSplit);
+  // editor-insights: a tall panel open in one half of the right column takes all of it, until the other half is clicked
+  const tall = (id: string | null) => !!(id && panelById(id)?.tall);
+  const tallTop = useDock((s) => tall(s.areas.right.active) && s.areas.right2.tabs.length > 0 && s.lastArea !== "right2");
+  const tallLow = useDock((s) => tall(s.areas.right2.active) && s.areas.right.tabs.length > 0 && s.lastArea !== "right" && !tallTop);
   const bottomH = useDock((s) => s.sizes.bottom);
   const folded = useDock((s) => !!s.bottomFolded);
   const resize = useResize(side, side === "left" ? 1 : -1);
@@ -339,9 +343,9 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
         <Stack area="left" />
       ) : (
         <>
-          <Stack area="right" style={top && low ? { flex: `0 0 ${split * 100}%` } : undefined} />
-          {top && low && <div className="ed-dock-split" onPointerDown={splitDrag} role="separator" aria-orientation="horizontal" aria-label={tr("editor:dock.resizeTheTwoRightPanels")} />}
-          <Stack area="right2" />
+          <Stack area="right" style={tallLow ? { flex: "0 0 auto" } : tallTop ? { flex: "1 1 auto" } : top && low ? { flex: `0 0 ${split * 100}%` } : undefined} folded={tallLow} />
+          {top && low && !tallTop && !tallLow && <div className="ed-dock-split" onPointerDown={splitDrag} role="separator" aria-orientation="horizontal" aria-label={tr("editor:dock.resizeTheTwoRightPanels")} />}
+          <Stack area="right2" style={tallTop ? { flex: "0 0 auto" } : undefined} folded={tallTop} />
         </>
       )}
     </aside>

@@ -9,7 +9,6 @@
   "menuTryItHint": "Bots play a few quick rounds; the views show where they went, fought, died and got stuck",
   "menuTimings": "Timings",
   "menuTimingsHint": "Seconds from each spawn to the bomb sites, hostages and mid",
-
   "botTest": "Try it with bots",
   "reading": "Reading…",
   "intro": "Bots play a few quick rounds on your map, out of sight. Then the views show the routes they used, where they fought and died, and where they got stuck.",
@@ -77,7 +76,6 @@
   "kind_fall": "Falls",
   "whatTheSimSaid": "What the map simulator noticed",
   "noResultYet": "Bots haven't tried this map yet.",
-
   "timings": "Timings",
   "working": "Working out the routes…",
   "timingsIntro": "Seconds it takes to run from each team's spawns, worked out from your floors as you build. Click a place to fly there and see its routes.",
@@ -99,9 +97,11 @@
   "lookTitle": "Fly there and show only this place's routes (click again for all)",
   "meet": "CTs can meet them on the way: T {{t}} s, CT {{ct}} s",
   "meetTitle": "Where CTs can first reach the Terrorists' route here. Fly there",
-  "speedsNote": "Big numbers: with a knife ({{knife}} units a second). Small: with a rifle (AK-47 {{ak}} for Terrorists, M4A1 {{m4}} for CTs). From each team's fastest spawn.",
+  "speedsNote": "From each team's fastest spawn, at run speed: knife {{knife}} units a second, AK-47 {{ak}}, M4A1 {{m4}}.",
   "speedsKnife": "With a knife ({{knife}} units a second), from the fastest spawn.",
   "showRoutes": "Show routes on the map",
   "allRoutes": "Show all routes",
-  "howWorkedOut": "Worked out from {{places}} places a player can stand (a {{grid}}-unit grid): steps, jumps up to 54 units, drops, crouching, ladders and teleports. Doors count as open. No compile needed."
+  "howWorkedOut": "Worked out from {{places}} places a player can stand (a {{grid}}-unit grid): steps, jumps up to 54 units, drops, crouching, ladders and teleports. Doors count as open. No compile needed.",
+  "tagKnife": "knife",
+  "colSub": "knife / {{rifle}}"
 }

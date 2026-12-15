@@ -87,18 +87,24 @@ test("Timings: sites and mid from both spawns, routes, what's picked, and a cut-
   await expect(panel).toBeVisible();
   const table = panel.locator("table.ins-table");
   await expect(table).toBeVisible({ timeout: 20000 });
-  const rowA = table.locator("tbody tr", { hasText: "Bomb site A" });
-  const rowB = table.locator("tbody tr", { hasText: "Bomb site B" });
+  const rowA = table.locator("tbody tr.ins-main", { hasText: "Bomb site A" });
+  const rowB = table.locator("tbody tr.ins-main", { hasText: "Bomb site B" });
   await expect(rowA).toBeVisible();
   await expect(rowB).toBeVisible();
-  await expect(table.locator("tbody tr", { hasText: "Mid" })).toBeVisible();
+  await expect(table.locator("tbody tr.ins-main", { hasText: "Mid" })).toBeVisible();
   // T: about 2700 units down the hall to A, 10.9 s with a knife; CTs a second or so; the difference in words
   const tA = parseFloat((await rowA.locator("td").nth(0).locator(".ins-knife").innerText()).replace(/[^\d.]/g, ""));
   expect(tA).toBeGreaterThan(10);
   expect(tA).toBeLessThan(12);
   await expect(rowA.locator(".ins-diff")).toContainText(/CTs \d+\.\d s sooner/);
   await expect(rowA.locator(".ins-rifle").first()).toBeVisible();
-  await expect(rowA.locator(".ins-meet")).toContainText("CTs can meet them");
+  // the second number is the rifle's, and says so; the meet line has a row of its own
+  await expect(rowA.locator(".ins-rifle").first()).toContainText("AK-47");
+  await expect(rowA.locator(".ins-knife").first()).toContainText("knife");
+  await expect(panel.locator("thead")).toContainText("knife / M4A1");
+  const meet = panel.locator("tr.ins-more", { hasText: "CTs can meet them" }).first();
+  await expect(meet).toBeVisible();
+  expect((await meet.locator("td").getAttribute("colspan")) ?? "").toBe("4");
   await expect(panel).toContainText("AK-47 221");
   await shot(page, "timings");
   // a site: fly there, only its routes
@@ -111,14 +117,14 @@ test("Timings: sites and mid from both spawns, routes, what's picked, and a cut-
   const doc = await api(page, "/api/tools/editor/doc");
   const light = doc.entities.find((e: { classname: string }) => e.classname === "light");
   await page.evaluate((id) => (window as any).__lsEditor.getState().select({ brushes: [], entities: [id], face: null }), light.id); // eslint-disable-line @typescript-eslint/no-explicit-any
-  await expect(panel.locator("tbody tr", { hasText: "What's picked" })).toBeVisible({ timeout: 20000 });
-  await expect(panel.locator("tbody tr", { hasText: "What's picked" }).locator(".ins-knife").first()).toContainText(" s");
+  await expect(panel.locator("tbody tr.ins-main", { hasText: "What's picked" })).toBeVisible({ timeout: 20000 });
+  await expect(panel.locator("tbody tr.ins-main", { hasText: "What's picked" }).locator(".ins-knife").first()).toContainText(" s");
   await shot(page, "timings-picked");
   // a wall across the hall: A can't be reached from the T spawns any more (worked out again, no compile)
   await cmd(page, { op: "add_box", min: [2000, 0, 0], max: [2016, 256, 256], texture: "CRATE01" });
-  const cut = page.getByRole("region", { name: "Timings" }).locator("tbody tr", { hasText: "Bomb site A" });
+  const cut = page.getByRole("region", { name: "Timings" }).locator("tbody tr.ins-main", { hasText: "Bomb site A" });
   await expect(cut).toContainText("Can't get there", { timeout: 20000 });
-  await expect(cut.locator(".ins-note")).toContainText("can't be reached on foot from the Terrorist spawns");
+  await expect(page.getByRole("region", { name: "Timings" }).locator("tr.ins-more .ins-note").first()).toContainText("can't be reached on foot from the Terrorist spawns");
   await shot(page, "timings-cut-off");
 });
 
@@ -203,6 +209,9 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await expect(p2.locator(".ins-hot-item").first()).toBeVisible();
   await expect(p2.locator(".ins-hot-item.stuck").first()).toContainText("Bots got stuck here");
   await expect(p2.locator(".ins-stale")).toHaveCount(0);
+  // the panel has the whole right column (Inspect folds to its tabs), so the hot spots show at 1440 without scrolling
+  await expect(page.locator('[data-dock-body="right2"]')).toHaveCount(0);
+  if (page.viewportSize()!.width >= 1400) await expect(p2.locator(".ins-hot-item").first()).toBeInViewport();
   await shot(page, "bots-result");
   await p2.locator(".ins-hot").scrollIntoViewIfNeeded();
   await shot(page, "bots-result-lower");
@@ -214,4 +223,8 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await cmd(page, { op: "add_box", min: [600, 300, 0], max: [664, 364, 64], texture: "CRATE01" });
   await expect(p2.locator(".ins-stale")).toContainText("You've changed the map", { timeout: 20000 });
   await shot(page, "bots-stale");
+  // a click on Inspect gives the column back as the person had it
+  await page.getByRole("tab", { name: "Inspect", exact: true }).click();
+  await expect(page.locator('[data-dock-body="right2"]')).toBeVisible();
+  await expect(page.getByRole("region", { name: "Try it with bots" })).toBeVisible();
 });
