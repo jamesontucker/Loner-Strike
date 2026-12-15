@@ -364,6 +364,8 @@
   "night": {
     "scrim": "Scrim",
     "match": "Match night",
+    "cup": "Cup match",
+    "rest": "Rest night",
     "vs": "vs {{clan}}",
     "rulesScrim": "{{rounds}} rounds, all of them played. Sides switch halfway.",
     "rulesMatch": "First to {{win}} of {{rounds}} rounds. Knife round for sides, overtime on a tie.",
@@ -2929,7 +2931,9 @@
         "match": "{{day}} league match vs {{vs}}{{at}}",
         "tryout": "{{day}} tryout night{{at}}",
         "lan": "{{day}} LAN vs {{vs}}{{at}}",
-        "dryrun": "{{day}} dry run{{at}}"
+        "dryrun": "{{day}} dry run{{at}}",
+      "cup": "{{day}} cup match vs {{vs}}{{at}}",
+      "rest": "{{day}} rest night{{at}}"
       },
       "nextNight": "Next",
       "thenNight": "Then",

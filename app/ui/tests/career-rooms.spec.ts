@@ -110,6 +110,20 @@ test("the start page: Continue, the other careers with their More menus, the gra
   expect(errors).toEqual([]);
 });
 
+test("Up next names a cup night in words, never a raw key (R-012)", async ({ page }) => {
+  const c = career("fresh");
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path !== "/api/career") return c.handle(path, post, body);
+    const l = fixture("rooms-list") as { careers: { card: { next: unknown[] } }[] };
+    l.careers[0].card.next = [{ kind: "cup", vs: "Sauna Rush", map: "de_parkade", at: null }, { kind: "match", vs: "Night Shift", map: "de_parkade", at: null }];
+    return l;
+  };
+  await open(page, { section: "career", handle });
+  const upn = page.locator(".rooms-hero .rooms-upn");
+  await expect(upn).toContainText("cup match vs Sauna Rush");
+  await expect(upn).not.toContainText("career:");
+});
+
 test("More menus: what the old career menu did, for each career", async ({ page }) => {
   const c = career("fresh");
   await open(page, { section: "career", handle: c.handle });

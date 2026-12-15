@@ -12,7 +12,7 @@ import { goTo, weekDays, type Day } from "../weekKit";
 import "./league-more.css";
 import { useMoreAct } from "./api";
 import { HltvLine } from "./Hltv";
-import { kindOf, more, nextReal, postText } from "./leagueKit";
+import { kindOf, more, nextReal, nightKind, postText } from "./leagueKit";
 import { featureOn } from "./Links";
 import type { MoreReply } from "./api";
 
@@ -33,7 +33,7 @@ export function RestNight({ n, view, setView, isNow }: { n: Night; view: View; s
   const realtime = view.clock?.pace === "realtime";
   const { days } = weekDays(c, view.clock);
   const after = c.nights.slice(c.nights.indexOf(n) + 1).find((x) => x.state !== "done" && kindOf(x) !== "rest");
-  const day = dayOf(days, after) || (after ? t(`night.${after.kind}`).toLowerCase() : "");
+  const day = dayOf(days, after) || (after ? nightKind(t, after).toLowerCase() : "");
   return (
     <div className="wk-night lg-restn" data-rest={n.id}>
       <span className="wk-kind">{t("moreLeague.week.restNight")}</span>
@@ -66,7 +66,7 @@ export function RestUpNext({ view, setView, openTab, tonight }: { view: View; se
   const c = view.career;
   const { days } = weekDays(c, view.clock);
   const real = nextReal(c);
-  const realDay = dayOf(days, real) || (real ? t(`night.${real.kind}`).toLowerCase() : "");
+  const realDay = dayOf(days, real) || (real ? nightKind(t, real).toLowerCase() : "");
   const realtime = view.clock?.pace === "realtime";
   const key = `more:restOn:${c.id}`;
   const restOn = () =>

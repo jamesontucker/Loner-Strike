@@ -307,7 +307,8 @@ fn card(c: &Career, recs: &std::path::Path) -> Value {
         let t = league::standings(&s.clans, &s.fixtures);
         (t.iter().position(|r| r.clan == c.clan.id).map(|i| i + 1), t.len())
     }).unwrap_or((None, 0));
-    let next: Vec<Value> = c.nights.iter().filter(|n| n.state != "done").take(2).map(|n| json!({"kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": pace::at(n)})).collect();
+    // (a rest night passes with a click or by itself: Up next names the nights to play, R-012)
+    let next: Vec<Value> = c.nights.iter().filter(|n| n.state != "done" && n.kind != rest::KIND).take(2).map(|n| json!({"kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": pace::at(n)})).collect();
     let caller = role::caller(c);
     let caller_name = if caller == "you" { caller.clone() } else { c.player(&caller).map(|p| p.name.clone()).unwrap_or_default() };
     let (keep, cap) = recordings::settings(c);
@@ -3731,6 +3732,14 @@ mod tests {
         assert!(k["clans"].as_u64().unwrap() > 1);
         assert!(k["place"].as_u64().is_some());
         assert_eq!(k["next"].as_array().unwrap().len(), 2);
+        // (R-012: a rest night is never in Up next)
+        let mut later = c.clone();
+        assert!(later.nights.iter().any(|n| n.kind == rest::KIND));
+        for n in later.nights.iter_mut().take_while(|n| n.kind != rest::KIND) {
+            n.state = "done".into();
+        }
+        let up = summary(&later)["card"]["next"].clone();
+        assert!(up.as_array().unwrap().len() == 2 && up.as_array().unwrap().iter().all(|n| n["kind"] != rest::KIND), "{up}");
         assert_eq!(k["waiting"], json!(story::waiting(&c)));
         assert_eq!(k["role"]["kind"], "player");
         assert_eq!(k["role"]["caller"], "you");

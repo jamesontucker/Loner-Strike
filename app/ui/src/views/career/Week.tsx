@@ -403,7 +403,7 @@ function BotsPlaying({ view, openTab }: { view: View; openTab: TabProps["openTab
   if (mine) {
     const live = view.live;
     const p = live?.phase === "live" ? { round: live.round + 1, score: live.score as [number, number] } : parse(view.sim?.run.detail ?? "");
-    cards.push({ key: mine.id, head: `${t(`night.${mine.kind}`)}, ${mine.map}`, a: c.clan.id, b: mine.vs, score: p?.score ?? null, detail: view.sim?.run.detail ?? "", fraction: view.sim?.fraction ?? 0, round: p?.round ?? null, left: view.sim?.left ?? 0, mine });
+    cards.push({ key: mine.id, head: `${nightKind(t, mine)}, ${mine.map}`, a: c.clan.id, b: mine.vs, score: p?.score ?? null, detail: view.sim?.run.detail ?? "", fraction: view.sim?.fraction ?? 0, round: p?.round ?? null, left: view.sim?.left ?? 0, mine });
   }
   // the league's match being played
   if (s?.running) {

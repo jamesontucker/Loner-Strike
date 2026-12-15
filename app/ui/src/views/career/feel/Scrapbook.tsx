@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { postJson, useActions } from "../../../api";
 import { useT } from "../../../i18n";
+import { nightKind } from "../more/leagueKit";
 import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Hdr } from "../more/peopleKit";
 import { moreArg } from "../more/pages";
@@ -60,7 +61,7 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
           <figcaption>{t(K("caption"), { us: c.clan.tag, a: s.score[0], b: s.score[1], them: vs, map: s.map })}</figcaption>
         </figure>
         <div className="feel-scrap-side">
-          <h2>{night ? t(`night.${night.kind}`) : ""} · {t("night.vs", { clan: vs })}</h2>
+          <h2>{night ? nightKind(t, night) : ""} · {t("night.vs", { clan: vs })}</h2>
           <ul className="feel-list">
             <li>{t(K("fromStats"))}</li>
             {s.pictures.length > 1 && <li>{t(K("shots"), { count: s.pictures.length - 1 })}</li>}
