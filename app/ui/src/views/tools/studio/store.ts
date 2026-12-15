@@ -2,7 +2,7 @@
 // what's selected, and the Playtest's debug state.
 
 import { create } from "zustand";
-import { emptyHistory, record, redo, undo, type History } from "./graphOps";
+import { emptyHistory, patchEverywhere, record, redo, undo, type History } from "./graphOps";
 import type { Graph } from "./schema";
 import type { Problem, TestRunState } from "./studioApi";
 import { applyEvents, emptyDebug, type DebugState } from "./debugState";
@@ -206,11 +206,7 @@ export const useStudio = create<Studio>((set, get) => ({
   patchOutside: (mode, f) => {
     const { graph, saved, history } = get();
     if (!graph || graph.mode.id !== mode) return;
-    // (each graph changed once: one that was the saved one stays the saved one, so undoing back
-    // to it is clean again)
-    const done = new Map<Graph, Graph>();
-    const p = (x: Graph) => done.get(x) ?? done.set(x, f(x)).get(x)!;
-    set({ graph: p(graph), saved: saved && p(saved), history: { past: history.past.map(p), future: history.future.map(p) } });
+    set(patchEverywhere({ graph, saved, history }, f));
   },
   setProblems: (problems) => set({ problems }),
   // (nothing picked: Details goes back to the mode itself, not the last My mode item)

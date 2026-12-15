@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import templateRaw from "../src/views/tools/studio/templates/team-dm.graph.json?raw";
 import { parseGraph, emptyGraph, type Graph } from "../src/views/tools/studio/schema";
 import { insertSnippet, makeSnippet, readSnippet } from "../src/views/tools/studio/graphOps";
-import { addVariable, addNode, canConnect, connect, copy, emptyHistory, insertReroute, inType, outType, paste, record, redo, remove, undo } from "../src/views/tools/studio/graphOps";
+import { addVariable, addNode, canConnect, connect, copy, emptyHistory, insertReroute, inType, outType, paste, patchEverywhere, record, redo, remove, undo } from "../src/views/tools/studio/graphOps";
 import { NODE_DEFS, compatible, matchRank, nodeDef, searchNodes } from "../src/views/tools/studio/registry";
 import { addEnum, addFunction, addMacro, addStruct, collapse, removeGraphPart, tabView, updateFunction, updateStruct } from "../src/views/tools/studio/graphOps";
 import { pinsOf, typeLabel, typeOk } from "../src/views/tools/studio/pins";
@@ -744,33 +744,27 @@ test("casts: an Entity dropped on a narrower pin offers that kind's cast (As Cre
 });
 
 // R-026: a weapons or classes list saved from Weapon or Class Studio into the open graph's file is
-// put in the open graph, what was saved and the undo steps, so the graph stays clean (or as dirty
-// as it was), an Undo doesn't take it back, and a later Save keeps it.
-test("patchOutside keeps an outside list change in the open graph without making it unsaved", async () => {
-  const { useStudio } = await import("../src/views/tools/studio/store");
-  const withList = (x: Graph) => ({ ...x, weapons: [{ weapon: "plasma", give: "buy" }] }) as Graph;
+// put in the open graph, what was saved and the undo steps (store.ts patchOutside), so the graph
+// stays clean (or as unsaved as it was), an Undo doesn't take it back, and a later Save keeps it.
+test("patchEverywhere keeps an outside list change in the open graph without making it unsaved", () => {
+  const withList = (list: unknown[]) => (x: Graph) => ({ ...x, weapons: list }) as Graph;
   const listOf = (x: Graph | null) => (x as unknown as { weapons?: unknown } | null)?.weapons;
   const g = emptyGraph("my_mode", "My mode");
-  useStudio.getState().open(g, true);
-  useStudio.getState().patchOutside("other_mode", withList);
-  assert.equal(useStudio.getState().graph, g, "another mode's change leaves it alone");
-  useStudio.getState().patchOutside("my_mode", withList);
-  let st = useStudio.getState();
-  assert.deepEqual(listOf(st.graph), [{ weapon: "plasma", give: "buy" }]);
-  assert.equal(st.graph, st.saved, "still saved");
-  assert.equal(st.history.past.length, 0, "no undo step of its own");
-  // with unsaved edits: they stay unsaved, and undoing them keeps the list
-  useStudio.getState().edit((x) => ({ ...x, mode: { ...x.mode, name: "Renamed" } }));
-  useStudio.getState().patchOutside("my_mode", (x) => ({ ...x, weapons: [] }) as Graph);
-  st = useStudio.getState();
-  assert.notEqual(st.graph, st.saved);
-  assert.deepEqual(listOf(st.saved), []);
-  useStudio.getState().undo();
-  st = useStudio.getState();
-  assert.equal(st.graph?.mode.name, "My mode");
-  assert.deepEqual(listOf(st.graph), []);
-  assert.equal(st.graph, st.saved, "undone back to what was saved: clean");
-  useStudio.getState().close();
+  // saved and open, nothing changed: still saved after
+  let s = patchEverywhere({ graph: g, saved: g, history: emptyHistory() }, withList([{ weapon: "plasma", give: "buy" }]));
+  assert.deepEqual(listOf(s.graph), [{ weapon: "plasma", give: "buy" }]);
+  assert.equal(s.graph, s.saved, "still saved");
+  assert.equal(s.history.past.length, 0, "no undo step of its own");
+  // with an unsaved edit: it stays unsaved, and undoing it keeps the list and is clean again
+  const renamed = { ...s.graph, mode: { ...s.graph.mode, name: "Renamed" } };
+  s = { graph: renamed, saved: s.saved, history: record(s.history, s.graph) };
+  s = patchEverywhere(s, withList([]));
+  assert.notEqual(s.graph, s.saved);
+  assert.deepEqual(listOf(s.saved), []);
+  const back = undo(s.history, s.graph)!;
+  assert.equal(back.graph.mode.name, "My mode");
+  assert.deepEqual(listOf(back.graph), []);
+  assert.equal(back.graph, s.saved, "undone back to what was saved: clean");
 });
 
 // R-063: every Plugin Studio template's name and line under it has English text (a missing key

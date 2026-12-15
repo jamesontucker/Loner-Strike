@@ -636,6 +636,16 @@ export function redo(h: History, now: Graph): { history: History; graph: Graph }
   return { graph, history: { past: [...h.past, now], future } };
 }
 
+/** A change from outside the Studio (R-026: Weapon or Class Studio's Modes lists saved into the
+ *  graph's file) put in the open graph, what was saved and every undo step, each graph changed
+ *  once: one that was the saved one stays the saved one, so it neither makes the graph unsaved
+ *  nor comes undone, and undoing back to what was saved is clean. */
+export function patchEverywhere(s: { graph: Graph; saved: Graph | null; history: History }, f: (g: Graph) => Graph): { graph: Graph; saved: Graph | null; history: History } {
+  const done = new Map<Graph, Graph>();
+  const p = (x: Graph) => done.get(x) ?? done.set(x, f(x)).get(x)!;
+  return { graph: p(s.graph), saved: s.saved && p(s.saved), history: { past: s.history.past.map(p), future: s.history.future.map(p) } };
+}
+
 // ---- map markers (the mode map kit) ----
 
 /** A new map marker, with an id no other marker has. */
