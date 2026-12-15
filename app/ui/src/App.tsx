@@ -407,6 +407,8 @@ function Shell() {
   // (in the map editor its own palette has the pages too: the editor's keys take it there)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      // (a page used the key already: Game Mode Studio's Ctrl+1-9 bookmarks, R-027)
+      if (e.defaultPrevented) return;
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
       if (e.key === ",") {
         e.preventDefault();
