@@ -398,8 +398,10 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
   );
 }
 
-type Installed = { mod: number; section: string; name: string; author?: string | null; url?: string | null; date?: number; maps?: string[]; files?: number; local?: boolean; server?: boolean; who?: string; on?: boolean };
+type Installed = { mod: number; section: string; name: string; author?: string | null; url?: string | null; date?: number; maps?: string[]; files?: number; local?: boolean; server?: boolean; who?: string; on?: boolean; class?: string | null; classes?: string[] | null };
 const WHO = (): [string, string][] => [["all", tr("getMore:everyone")], ["ct", tr("getMore:cts")], ["t", tr("getMore:ts")], ["admin", tr("getMore:adminsOnly")]];
+/** the stock player classes by name (a player model on a server can be for one of them) */
+const CLASS_NAME: Record<string, string> = { urban: "SEAL Team 6", gsg9: "GSG-9", sas: "SAS", gign: "GIGN", spetsnaz: "Spetsnaz", terror: "Phoenix Connexion", leet: "Elite Crew", arctic: "Arctic Avengers", guerilla: "Guerilla Warfare", militia: "Midwest Militia" };
 
 /** What the last map loaded, against the engine's 512-a-kind limit (over it the server stops). */
 function SlotsBar() {
@@ -452,7 +454,7 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
     }, tr("getMore:removingName", { name: it.name }));
   };
   const setKey = (it: Installed) => `getmore:${targetKey()}:set:${it.section}:${it.mod}`;
-  const setItem = (it: Installed, change: { who?: string; on?: boolean }) =>
+  const setItem = (it: Installed, change: { who?: string; on?: boolean; class?: string }) =>
     run(setKey(it), async () => {
       const r = await postJson<{ ok?: boolean; error?: string }>("/api/servercontent/set", { mod: it.mod, section: it.section, ...change }).catch(() => ({ error: t("saveFailed") }));
       if (r.error) return toast(serverText(r), true);
@@ -482,8 +484,16 @@ function InstalledList({ onChanged, server, only, empty = tr("getMore:nothingYet
           <div className="row">
             {server && it.server && (
               <>
-                <select aria-label={t("whoSees", { name: it.name })} value={it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => setItem(it, { who: e.target.value })}>
+                <select aria-label={t("whoSees", { name: it.name })} value={it.class ? `class:${it.class}` : it.who ?? "all"} disabled={busy(setKey(it))} onChange={(e) => {
+                  const v = e.target.value;
+                  setItem(it, v.startsWith("class:") ? { class: v.slice(6) } : { who: v });
+                }}>
                   {WHO().map(([w, l]) => <option key={w} value={w}>{l}</option>)}
+                  {(it.classes?.length ?? 0) > 0 && (
+                    <optgroup label={t("oneClass")}>
+                      {it.classes!.map((c) => <option key={c} value={`class:${c}`}>{t("classOnly", { name: CLASS_NAME[c] ?? c })}</option>)}
+                    </optgroup>
+                  )}
                 </select>
                 <Switch on={it.on !== false} label={it.on !== false ? tr("getMore:nameOn", { name: it.name }) : tr("getMore:nameOff", { name: it.name })} disabled={busy(setKey(it))} onChange={(v) => setItem(it, { on: v })} />
               </>

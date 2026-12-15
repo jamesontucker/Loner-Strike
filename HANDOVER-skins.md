@@ -99,9 +99,45 @@ nothing pushed.
   server with the usual serverlist deploy (see the ops runbook) before any skin is registered;
   until then Community won't list skins.
 
-## Follow-ups
-- Not built: "mvp_trim" as a recolor-by-part trim from code (Career uses a sticker for now); a skin
-  sent to a server uses one model per team (gm_content's player line), not per class.
+## Follow-ups (skins2-120, 2026-12-13: all three built, see below)
 - Hosted Play servers are the project's; users can send skins only to their own servers.
-- Not in Community search facets beyond the kind filter (no per-weapon filter).
-- The PC keeps `F:\ls-dev\wt-skins`, `F:\ls-dev\target-skins` and `F:\ls-dev\skins-game` for re-runs.
+- The PC keeps `F:\ls-dev\wt-skins`, `F:\ls-dev\target-skins` and `F:\ls-dev\skins-game` for re-runs
+  (skins2 used target-skins; its own tree is `S:\ls-agents\skins2`).
+
+## skins2-120 (branch off test-120 dfcbeaa6b; worktree ~/loner-strike-skins2, sparse)
+### 1. Player skins per class on servers
+- servercontent.rs: an item may carry `class` (urban gsg9 sas gign terror leet arctic guerilla, plus spetsnaz
+  militia on a czero server); content.ini line `player <team> <model> <class>`. Items without it (older
+  sends, Get more player models) stay team-wide, line unchanged. `set_who(item, who, class, game_dir)`:
+  who clears the class, a class sets who = its team; a CZ class on a cstrike server is refused.
+  `/api/servercontent/set` takes `class`. Skin Studio's send_to_server sets the skin's own class (a GIGN
+  skin is worn by GIGN only); a CZ class's skin to a 1.6 server is refused before anything is touched,
+  and `/api/tools/skins/servers` gives `fits` per server (UI: "Condition Zero class", Send disabled).
+- gm_content.sma 1.1: reads the class (cs_get_user_team's model), a class line beats a team line; the
+  spawn hook is RegisterHamPlayer (RegisterHam on "player" never fired for bots: player models never
+  reached bots before, fixed); models are also applied at each new round (HLTV) since the game respawns
+  everyone without the spawn hook firing, so a class/team picked since (a swap, a plugin's move) shows
+  from the next round; a player who no longer fits any line gets his own model back (only if he still
+  wears ours). Old ini files read as before.
+- Get more (a server's Library > Skins & models): player models get "One class only" choices
+  (`classes` from gamebanana.rs installed list, by the server's game).
+- Your own game: client-side apply already rewrites only that class's model file (checked: cstrike gign,
+  czero spetsnaz and militia, every other class model byte-identical; revert puts it back).
+### 2. Community: weapon skins by weapon
+- browse takes `weapon` (ak47, awp, player:gign, hands, custom = any Weapon Studio weapon) and answers
+  `skinWeapons` [{weapon, label, count}] (before the filter); rows carry `skin {weapon, label}`; the
+  search matches a skin's weapon (AK-47 / ak47 / ak 47, gign, deagle...). Community page: a Weapon select
+  when Skins is picked, "For AK-47" on cards.
+- The index already carries `skin.weapon` (no index format change). List service (`community.py`,
+  `formats_runner.py`): the checker now reports the package's skin file weapon (`skinWeapons`) and a
+  listing whose loner-strike.json names another weapon is refused (the filter trusts it). NOT deployed.
+### 3. Career MVP trim (mvp_trim)
+- tools/skintrim.rs + skintrim.json: per game (cstrike, czero), all 29 stock weapons, v/p/w: the trim
+  islands as texture + seed texel (picked by hand from island sheets: sights, barrel, muzzle, bolt,
+  charging handle, silencer, scope clamps, grenade caps, knife guard/handle). The islands are computed
+  from the player's own model at make time (weaponskins `islands`); a model whose texture names/sizes
+  don't match is skipped; the other game's data is tried as a fallback. Recolor = paint.ts colorize
+  (hue/saturation of #e6b422, the texel's own lightness), saved as a normal skin (Earned).
+- looks.rs: mvp_trim plan entries get `show.trim` (stock guns); sync_skins makes the trim skin and falls
+  back to the MVP sticker (the page still draws it) when the trim can't be made; Weapon Studio guns
+  keep the sticker. Careers that already made an MVP sticker keep it (not remade).

@@ -9,7 +9,7 @@
 //! sponsor_patch (while a sponsor pays; size by division; gone when it leaves), server_pack (a
 //! server upgrade: your clan's models for everyone on your server), gun_engrave (500 kills with a
 //! player's main gun), clutch_decal (a 1v3 or better won in a match), mvp_trim (the season's best
-//! rating), lan_gold / lan_silver (LAN champions / finalists), trophy (cups, rivalry milestones).
+//! rating: the gun's trim recolored gold, tools/skintrim.rs; a sticker on Weapon Studio guns), lan_gold / lan_silver (LAN champions / finalists), trophy (cups, rivalry milestones).
 //!
 //! State: career extra "looks" [{id, kind, who, args, year, season, week, gone, skin}], "jerseys",
 //! "serverPack".
@@ -200,7 +200,9 @@ pub fn skin_plan(c: &Career) -> Vec<Value> {
         let (target, spot, size, show) = match l["kind"].as_str().unwrap_or("") {
             "gun_engrave" => (gun.clone(), "side", 1.0, json!({"text": name, "style": "engrave"})),
             "clutch_decal" => (gun.clone(), "other-side", 0.8, json!({"text": format!("1v{}", l["args"]["vs"].as_u64().unwrap_or(3)), "style": "decal"})),
-            "mvp_trim" => (gun.clone(), "side", 1.0, json!({"text": "MVP", "style": "gold"})),
+            // the gun's trim in gold (tools/skintrim.rs) when Loner-Strike knows its trim; else (a
+            // Weapon Studio weapon, a model it doesn't know) an MVP sticker, the picture the page draws
+            "mvp_trim" => (gun.clone(), "side", 1.0, json!({"text": "MVP", "style": "gold", "trim": crate::tools::skintrim::has_trim(&gun)})),
             "sponsor_patch" => ("player:clan".to_string(), "arm", if c.league.as_ref().is_some_and(|s| s.division != "open") { 1.0 } else { 0.7 }, json!({"text": l["args"]["who"].clone(), "style": "sponsor"})),
             "lan_gold" | "lan_silver" => ("player:clan".to_string(), "back", 0.6, json!({"crest": true, "star": l["kind"] == json!("lan_gold") , "style": "star"})),
             _ => continue,
@@ -341,6 +343,15 @@ pub fn sync_skins(g: &crate::game::Game, c: &mut Career, made: &[Value]) -> Valu
             continue;
         }
         let fail = |e: String| json!({"unlock": unlock, "target": target, "error": e});
+        let name = p["earned"]["label"].as_str().unwrap_or("Earned look").to_string();
+        // MVP: the gun's trim recolored gold; the sticker only when that can't be done here
+        if p["show"]["trim"] == json!(true) {
+            if let Ok(id) = crate::tools::skintrim::make_trim_skin(g, target, &name, crate::tools::skintrim::MVP_GOLD, Some(p["earned"].clone())) {
+                set_skin(c, unlock, target, &id);
+                done += 1;
+                continue;
+            }
+        }
         let b64 = m["png"].as_str().unwrap_or("");
         let b64 = b64.find(",").filter(|_| b64.starts_with("data:")).map_or(b64, |i| &b64[i + 1..]);
         let Ok(png) = base64::engine::general_purpose::STANDARD.decode(b64.as_bytes()) else {
@@ -349,7 +360,6 @@ pub fn sync_skins(g: &crate::game::Game, c: &mut Career, made: &[Value]) -> Valu
         };
         let Some(spot) = p["spot"].as_str().and_then(Spot::parse) else { continue };
         let sticker = StickerSpec { png, spot, size: p["size"].as_f64().unwrap_or(1.0) as f32, opacity: p["opacity"].as_f64().unwrap_or(1.0) as f32 };
-        let name = p["earned"]["label"].as_str().unwrap_or("Earned look").to_string();
         match make_skin(g, target, &name, &[sticker], Some(p["earned"].clone())) {
             Ok(id) => {
                 set_skin(c, unlock, target, &id);
@@ -473,6 +483,22 @@ mod tests {
         assert_eq!(former(&c).len(), 2);
         assert_eq!(rival(&c, &other)["personal"].as_array().unwrap().len(), 2);
         assert!(mine(&c).iter().any(|l| l["id"] == json!("jerseys")));
+    }
+
+    #[test]
+    fn the_mvp_reward_is_a_gold_trim_on_stock_guns() {
+        let mut c = crate::career::new_career("looks-mvp", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let p = c.players.iter().find(|p| p.clan == me).unwrap().id.clone();
+        earn(&mut c, "mvp_a", "mvp_trim", &p, json!({"season": "2004", "gun": "awp"}));
+        earn(&mut c, "mvp_b", "mvp_trim", &p, json!({"season": "2005", "gun": "custom:gb7_disc"}));
+        let plan = skin_plan(&c);
+        let of = |u: &str| plan.iter().find(|x| x["unlock"] == u).unwrap().clone();
+        // a stock gun: its trim recolored gold (still with the MVP sticker as the fallback picture)
+        assert_eq!((of("mvp_a")["target"].as_str(), of("mvp_a")["show"]["trim"].as_bool()), (Some("awp"), Some(true)));
+        // a Weapon Studio gun: the sticker, as before
+        assert_eq!(of("mvp_b")["show"]["trim"], json!(false));
+        assert_eq!(of("mvp_b")["show"]["text"], "MVP");
     }
 
     #[test]

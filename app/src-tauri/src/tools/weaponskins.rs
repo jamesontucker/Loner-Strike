@@ -191,14 +191,14 @@ pub(super) fn base_file(g: &crate::game::Game, rel: &str, current: bool) -> Opti
 }
 
 /// A model file and its texture file (`<name>T.mdl`) when its textures live there.
-struct Loaded {
-    model: mdl::Model,
+pub(super) struct Loaded {
+    pub(super) model: mdl::Model,
     /// the file the textures are in (the model, or its T file), and its bytes
     tex_path: PathBuf,
     tex_bytes: Vec<u8>,
 }
 
-fn load(path: &Path) -> Result<Loaded, String> {
+pub(super) fn load(path: &Path) -> Result<Loaded, String> {
     let bytes = goldsrc::read_capped(path, "model file", mdl::MAX_MDL).map_err(|e| e.to_string())?;
     let mut model = mdl::Model::parse(bytes.clone()).map_err(|e| e.to_string())?;
     if model.textures.is_empty() {
@@ -309,7 +309,7 @@ const MAX_FILLED_TRIS: usize = 200_000;
 
 /// For each texture: a label per texel, the connected piece of the model's UV map drawn there
 /// (0 = no triangle). Triangles that share a texture corner are one piece.
-fn islands(m: &mdl::Model) -> Vec<Vec<u16>> {
+pub(super) fn islands(m: &mdl::Model) -> Vec<Vec<u16>> {
     let mut tris: Vec<Vec<[(i32, i32); 3]>> = vec![Vec::new(); m.textures.len()];
     for bp in &m.bodyparts {
         for sm in &bp.models {
@@ -1321,6 +1321,18 @@ pub fn target_label(w: &str) -> String {
     STOCK.iter().find(|(i, _)| *i == w).map(|(_, l)| l.to_string()).unwrap_or_else(|| w.trim_start_matches("custom:").to_string())
 }
 
+/// Where a skin's weapon goes in Community's weapon list: stock weapons in Skin Studio's order,
+/// then the player models, the hands, and Weapon Studio weapons ("custom") last.
+pub fn facet_order(w: &str) -> usize {
+    if let Some(i) = STOCK.iter().position(|(id, _)| *id == w) {
+        return i;
+    }
+    if let Some(i) = w.strip_prefix("player:").and_then(|p| PLAYERS.iter().position(|x| x.0 == p)) {
+        return 100 + i;
+    }
+    if w == HANDS { 200 } else { 300 }
+}
+
 /// What publishing this skin would need fixed first.
 fn skin_blockers(s: &Value) -> (Vec<String>, Vec<String>) {
     let weapon = s["weapon"].as_str().unwrap_or("");
@@ -1648,13 +1660,20 @@ fn server_section(s: &Value) -> Result<&'static str, String> {
 
 /// Puts a skin on a server of yours (its folder here; a server on another computer gets its copy
 /// here, then the upload): the skin's models under their own names, swapped in by gm_content for
-/// everyone (weapons) or the model's team (player models). Players download them when they join
+/// everyone (weapons) or the players of the model's class (player models: a GIGN skin on GIGN only). Players download them when they join
 /// (and from FastDL when it's set up). `remove`: takes it off again.
 pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: bool) -> Result<Value, String> {
     let s = read_skin(&skin_path(g, id)?)?;
     let section = server_section(&s)?;
     let mod_id = server_mod_id(id);
     let on = crate::servercontent::load(game_dir).iter().any(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section);
+    if !remove {
+        if let Some(Target::Player(p)) = target_of(s["weapon"].as_str().unwrap_or("")) {
+            if !crate::servercontent::classes_for(game_dir).contains(&p.as_str()) {
+                return Err(format!("Nobody plays {} on that server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.", target_label(&format!("player:{p}"))));
+            }
+        }
+    }
     if on {
         crate::servercontent::remove(game_dir, section, mod_id)?;
     }
@@ -1680,10 +1699,11 @@ pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: 
         let info = json!({"name": s["name"], "author": "", "url": ""});
         let placed = crate::servercontent::add(game_dir, section, mod_id, &info, &list)?;
         if let Some(Target::Player(p)) = target_of(s["weapon"].as_str().unwrap_or("")) {
-            let team = PLAYERS.iter().find(|x| x.0 == p).map(|x| x.2).unwrap_or("all");
+            // a skin of one class's model is worn by that class only (gm_content reads the class
+            // each player picked); its team is who
             let mut items = crate::servercontent::load(game_dir);
             if let Some(it) = items.iter_mut().find(|i| i["mod"].as_i64() == Some(mod_id) && i["section"] == section) {
-                it["who"] = json!(team);
+                crate::servercontent::set_who(it, None, Some(&p), game_dir)?;
             }
             crate::servercontent::save(game_dir, &items)?;
         }
@@ -1701,11 +1721,18 @@ async fn api_servers(State(st): State<Shared>, Query(q): Query<IdReq>) -> Respon
     match game(&st) {
         Ok(g) => blocking(move || {
             let mod_id = server_mod_id(&q.id);
+            // a player skin's class: a Condition Zero class has no one playing it on a 1.6 server
+            let class = skin_path(&g, &q.id).ok().and_then(|p| read_skin(&p).ok()).and_then(|s| match target_of(s["weapon"].as_str().unwrap_or("")) {
+                Some(Target::Player(p)) => Some(p),
+                _ => None,
+            });
             let list: Vec<Value> = server_targets(&g)
                 .iter()
                 .map(|e| {
-                    let on = crate::servercontent::load(&e.dir.join(&e.game)).iter().any(|i| i["mod"].as_i64() == Some(mod_id));
-                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "on": on})
+                    let dir = e.dir.join(&e.game);
+                    let on = crate::servercontent::load(&dir).iter().any(|i| i["mod"].as_i64() == Some(mod_id));
+                    let fits = class.as_deref().is_none_or(|c| crate::servercontent::classes_for(&dir).contains(&c));
+                    json!({"id": e.id, "name": e.name, "remote": e.remote.is_some(), "game": e.game, "on": on, "fits": fits})
                 })
                 .collect();
             Ok(json!({"servers": list}))
@@ -1765,6 +1792,9 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/skins/export-texture", post(api_export_texture))
         .route("/api/tools/community/publish-skin/:id", get(api_publish_ready).post(api_publish).layer(axum::extract::DefaultBodyLimit::max(16 << 20)))
 }
+
+#[cfg(test)]
+const DATA_REL: &str = "addons/amxmodx/data/gamemodes";
 
 #[cfg(test)]
 mod tests {
@@ -2028,6 +2058,88 @@ mod tests {
         req.publish.title = String::new();
         assert!(build_package(&g, &id, &req, &root.join("out")).is_err());
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// Per-class player skins on real test servers (LS_TEST_GAME = a folder with the game's
+    /// cstrike and czero models; LS_TEST_SERVERS = test servers' game folders, ";" between):
+    /// Skin Studio skins of single classes go on each server through send_to_server, plus an older
+    /// team-wide Get more player model on Counter-Strike's. The servers are then run by hand
+    /// (gm_content + a class check plugin) to see who wears what.
+    #[test]
+    #[ignore]
+    fn per_class_player_skins_on_test_servers() {
+        let (Ok(hl), Ok(servers)) = (std::env::var("LS_TEST_GAME"), std::env::var("LS_TEST_SERVERS")) else { return };
+        let hl = Path::new(&hl);
+        let app = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "perclass-").unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::from_pixel(64, 64, image::Rgba([255, 95, 184, 255])).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let sticker = super::super::playerskins::StickerSpec { png, spot: super::super::playerskins::Spot::Chest, size: 2.0, opacity: 1.0 };
+        for dir in servers.split(';').filter(|s| !s.is_empty()) {
+            let dir = Path::new(dir);
+            let game = dir.file_name().unwrap().to_string_lossy().to_lowercase();
+            for it in crate::servercontent::load(dir) {
+                crate::servercontent::remove(dir, it["section"].as_str().unwrap(), it["mod"].as_i64().unwrap()).unwrap();
+            }
+            let g = crate::game::Game::with_app_dir(hl, &game, &app);
+            let classes: &[&str] = if game == "czero" { &["gign", "spetsnaz", "militia"] } else { &["gign", "leet"] };
+            for c in classes {
+                let id = super::super::playerskins::make_skin(&g, &format!("player:{c}"), &format!("Pink {c}"), std::slice::from_ref(&sticker), None).unwrap();
+                let r = send_to_server(&g, &id, dir, false).unwrap();
+                eprintln!("{game}: {c} -> {r}");
+            }
+            if game == "cstrike" {
+                // an older setup: a Get more player model for the whole CT team (no class)
+                let urban = hl.join("cstrike/models/player/urban/urban.mdl");
+                crate::servercontent::add(dir, "players", 5, &json!({"name": "Old CT model"}), &[urban]).unwrap();
+                let mut items = crate::servercontent::load(dir);
+                crate::servercontent::set_who(items.iter_mut().find(|i| i["mod"] == 5).unwrap(), Some("ct"), None, dir).unwrap();
+                crate::servercontent::save(dir, &items).unwrap();
+                // a Condition Zero class's skin can't go to a 1.6 server
+                let cz = crate::game::Game::with_app_dir(hl, "czero", &app);
+                let id = super::super::playerskins::make_skin(&cz, "player:spetsnaz", "Pink spetsnaz", std::slice::from_ref(&sticker), None).unwrap();
+                let e = send_to_server(&cz, &id, dir, false).unwrap_err();
+                assert!(e.contains("Condition Zero"), "{e}");
+            }
+            let ini = std::fs::read_to_string(dir.join(DATA_REL).join("content.ini")).unwrap();
+            eprintln!("{game} content.ini:\n{ini}");
+            for c in classes {
+                assert!(ini.lines().any(|l| l.starts_with("player ") && l.ends_with(&format!(" {c}"))), "{c}");
+            }
+        }
+        let _ = std::fs::remove_dir_all(&app);
+    }
+
+    /// Your own game (LS_TEST_GAME = a copy of the game's cstrike and czero models; changed and
+    /// put back): a skin applied for one class rewrites that class's model file only, so in a
+    /// game only players of that class wear it, Condition Zero's own classes included.
+    #[test]
+    #[ignore]
+    fn a_class_skin_in_your_own_game_changes_that_class_only() {
+        let Ok(hl) = std::env::var("LS_TEST_GAME") else { return };
+        let hl = Path::new(&hl);
+        let app = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "ownclass-").unwrap();
+        let mut png = Vec::new();
+        image::RgbaImage::from_pixel(64, 64, image::Rgba([255, 95, 184, 255])).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+        let sticker = super::super::playerskins::StickerSpec { png, spot: super::super::playerskins::Spot::Chest, size: 2.0, opacity: 1.0 };
+        let read_all = |dir: &Path| -> std::collections::BTreeMap<String, Vec<u8>> {
+            std::fs::read_dir(dir.join("models/player")).unwrap().flatten().filter_map(|e| {
+                let n = e.file_name().to_string_lossy().to_string();
+                std::fs::read(e.path().join(format!("{n}.mdl"))).ok().map(|b| (n, b))
+            }).collect()
+        };
+        for (game, class) in [("cstrike", "gign"), ("czero", "spetsnaz"), ("czero", "militia")] {
+            let g = crate::game::Game::with_app_dir(hl, game, &app);
+            let before = read_all(&g.dir);
+            let id = super::super::playerskins::make_skin(&g, &format!("player:{class}"), &format!("Pink {class}"), std::slice::from_ref(&sticker), None).unwrap();
+            apply(&g, &id).unwrap();
+            let after = read_all(&g.dir);
+            let changed: Vec<&String> = before.keys().filter(|k| before[*k] != after[*k]).collect();
+            eprintln!("{game}: applied {class}: changed {changed:?} of {} class models", before.len());
+            assert_eq!(changed, [class], "{game}: only {class}'s model file");
+            revert(&g, &id).unwrap();
+            assert_eq!(read_all(&g.dir), before, "{game}: put back");
+        }
+        let _ = std::fs::remove_dir_all(&app);
     }
 
     #[test]

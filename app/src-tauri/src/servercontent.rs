@@ -4,7 +4,8 @@
 //! models/v_ak47.mdl on a server would reach nobody. Here a server's skins and player
 //! models go in under their own names (models/ls/<mod>/v_ak47.mdl,
 //! models/player/ls<mod>/ls<mod>.mdl), and gm_content.amxx loads them and swaps them in
-//! (per weapon; for everyone, one team, or admins), so players download them when they
+//! (per weapon; for everyone, one team, or admins; a player model also for one class: a skin
+//! made in Skin Studio for GIGN shows only on GIGN), so players download them when they
 //! join. The list lives in the server's data folder:
 //!     content.json   the app's record (what, where, for whom, on or off)
 //!     content.ini    what the plugin reads, written from it
@@ -28,6 +29,25 @@ const DATA: &str = "addons/amxmodx/data/gamemodes";
 pub const PRECACHE_LIMIT: u32 = 512;
 /// Who sees an item
 pub const WHO: &[&str] = &["all", "ct", "t", "admin"];
+/// The player classes a player model can be for (gm_content reads the class each player
+/// picked): (class, its team). Condition Zero adds spetsnaz and militia; the VIP isn't one.
+pub const CLASSES: &[(&str, &str)] = &[
+    ("urban", "ct"), ("gsg9", "ct"), ("sas", "ct"), ("gign", "ct"), ("spetsnaz", "ct"),
+    ("terror", "t"), ("leet", "t"), ("arctic", "t"), ("guerilla", "t"), ("militia", "t"),
+];
+/// Condition Zero's own classes (a Counter-Strike 1.6 server has no one playing them)
+pub const CZ_CLASSES: &[&str] = &["spetsnaz", "militia"];
+
+/// A class's team ("ct"/"t"), None for anything that isn't a class.
+pub fn class_team(class: &str) -> Option<&'static str> {
+    CLASSES.iter().find(|(c, _)| *c == class).map(|(_, t)| *t)
+}
+
+/// The classes players can pick on a server of this game folder (czero or cstrike).
+pub fn classes_for(game_dir: &Path) -> Vec<&'static str> {
+    let cz = game_dir.file_name().is_some_and(|n| n.eq_ignore_ascii_case("czero"));
+    CLASSES.iter().map(|(c, _)| *c).filter(|c| cz || !CZ_CLASSES.contains(c)).collect()
+}
 
 static LOCK: Mutex<()> = Mutex::new(());
 
@@ -104,14 +124,15 @@ fn list_path(game_dir: &Path) -> PathBuf {
     game_dir.join(DATA).join("content.json")
 }
 
-/// The server's items: [{mod, section, name, author, url, date, who, on, files, weapons | player}]
+/// The server's items: [{mod, section, name, author, url, date, who, on, files, weapons | player,
+/// class}] (`class`: a player model for one class only; none: the whole of `who`, as before)
 pub fn load(game_dir: &Path) -> Vec<Value> {
     std::fs::read_to_string(list_path(game_dir)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default()
 }
 
 /// content.ini for gm_content.amxx: one line per weapon model set or player model.
 ///     weapon <weapon_x> <who> <v model or -> <p model or -> <w model or ->
-///     player <who> <model name>
+///     player <who> <model name> [class]
 pub fn ini_text(items: &[Value]) -> String {
     let mut lines = vec!["; Written by Loner-Strike: this server's skins and player models (Get more). Change them there.".to_string()];
     for it in items.iter().filter(|i| i["on"].as_bool().unwrap_or(true)) {
@@ -123,7 +144,11 @@ pub fn ini_text(items: &[Value]) -> String {
             }
         }
         if let Some(p) = it["player"].as_str() {
-            lines.push(format!("player {who} {p}"));
+            // one class: its team is who (an old plugin reading the line ignores the class)
+            match it["class"].as_str().and_then(|c| class_team(c).map(|t| (c, t))) {
+                Some((class, team)) => lines.push(format!("player {team} {p} {class}")),
+                None => lines.push(format!("player {who} {p}")),
+            }
         }
     }
     lines.push(String::new());
@@ -228,23 +253,24 @@ struct SetReq {
     who: Option<String>,
     #[serde(default)]
     on: Option<bool>,
+    /// a player model: one class only ("" or none with `who`: the whole of who)
+    #[serde(default, rename = "class")]
+    class: Option<String>,
 }
 
-/// Who sees an item, and whether it's on.
+/// Who sees an item (a player model: or one class), and whether it's on.
 async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<SetReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
     let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("servercontent.couldntFindTheServer", "Couldn't find the server.").en()}))) };
-    if req.who.as_deref().is_some_and(|w| !WHO.contains(&w)) {
+    if req.who.as_deref().is_some_and(|w| !WHO.contains(&w)) || req.class.as_deref().is_some_and(|c| !c.is_empty() && class_team(c).is_none()) {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": crate::i18n::Msg::new("servercontent.unknownChoice", "Unknown choice.").en()})));
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut items = load(&g.dir);
         let it = items.iter_mut().find(|i| i["mod"].as_i64() == Some(req.mod_id) && i["section"] == req.section.as_str()).ok_or_else(|| crate::i18n::Msg::new("servercontent.isntServer", "That isn't on this server.").en())?;
-        if let Some(w) = req.who {
-            it["who"] = json!(w);
-        }
+        set_who(it, req.who.as_deref(), req.class.as_deref(), &g.dir)?;
         if let Some(on) = req.on {
             it["on"] = json!(on);
         }
@@ -257,6 +283,36 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
         Ok(v) => (StatusCode::OK, Json(v)),
         Err(e) => (StatusCode::OK, Json(json!({"error": e}))),
     }
+}
+
+/// Changes who sees an item: `who` (everyone, a team, admins) clears a player model's class;
+/// `class` (a player model only) sets it and its team. A class this server's game has no one
+/// playing (spetsnaz or militia on Counter-Strike 1.6) is refused.
+pub fn set_who(it: &mut Value, who: Option<&str>, class: Option<&str>, game_dir: &Path) -> Result<(), String> {
+    match class.filter(|c| !c.is_empty()) {
+        Some(c) => {
+            let team = class_team(c).ok_or_else(|| crate::i18n::Msg::new("servercontent.unknownChoice", "Unknown choice.").en())?;
+            if !it["player"].is_string() {
+                return Err(crate::i18n::Msg::new("servercontent.onlyPlayerModelsClass", "Only a player model can be for one class.").en());
+            }
+            if !classes_for(game_dir).contains(&c) {
+                return Err(crate::i18n::Msg::new("servercontent.czClassOnCs", "Nobody plays {{class}} on this server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.").arg("class", crate::tools::weaponskins::target_label(&format!("player:{c}"))).en());
+            }
+            it["who"] = json!(team);
+            it["class"] = json!(c);
+        }
+        None => {
+            if let Some(w) = who {
+                it["who"] = json!(w);
+            }
+            if who.is_some() || class.is_some() {
+                if let Some(o) = it.as_object_mut() {
+                    o.remove("class");
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 pub fn routes() -> Router<Shared> {
@@ -305,6 +361,37 @@ mod tests {
         assert!(t.contains("\r\nplayer all ls4\r\n"), "an unknown choice falls back to everyone");
         assert_eq!(slots_needed(&items[0]), 1);
         assert_eq!(slots_needed(&items[1]), 1);
+    }
+
+    #[test]
+    fn a_player_model_for_one_class() {
+        let items = vec![
+            // a Skin Studio skin for GIGN: only GIGN players wear it (the class's team is who)
+            json!({"mod": 9_000_000_001i64, "section": "players", "who": "all", "on": true, "player": "ls9000000001", "class": "gign"}),
+            // an older line, from before classes: the whole team, as before
+            json!({"mod": 5, "section": "players", "who": "t", "on": true, "player": "ls5"}),
+            // not a class: the whole of who
+            json!({"mod": 6, "section": "players", "who": "ct", "on": true, "player": "ls6", "class": "zombie"}),
+        ];
+        let t = ini_text(&items);
+        assert!(t.contains("\r\nplayer ct ls9000000001 gign\r\n"), "{t}");
+        assert!(t.contains("\r\nplayer t ls5\r\n"));
+        assert!(t.contains("\r\nplayer ct ls6\r\n"));
+        assert_eq!(slots_needed(&items[0]), 1);
+
+        let cs = Path::new("/x/cstrike");
+        let cz = Path::new("/x/czero");
+        assert_eq!(classes_for(cs).len(), 8);
+        assert_eq!(classes_for(cz).len(), 10);
+        let mut it = json!({"player": "ls7", "who": "all"});
+        set_who(&mut it, None, Some("militia"), cz).unwrap();
+        assert_eq!((it["who"].as_str(), it["class"].as_str()), (Some("t"), Some("militia")));
+        assert!(set_who(&mut it.clone(), None, Some("spetsnaz"), cs).is_err(), "not on 1.6");
+        assert!(set_who(&mut it.clone(), None, Some("vip"), cz).is_err());
+        set_who(&mut it, Some("admin"), None, cz).unwrap();
+        assert!(it.get("class").is_none() && it["who"] == "admin", "who clears the class");
+        let mut weapon = json!({"weapons": {}, "who": "all"});
+        assert!(set_who(&mut weapon, None, Some("gign"), cz).is_err(), "only player models");
     }
 
     #[test]

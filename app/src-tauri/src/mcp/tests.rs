@@ -2398,12 +2398,16 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/app/saved-settings", "/api/app/saved-settings"),
         ("/api/tools/skins/send", "/api/tools/skins"),
         ("/api/tools/community/publish-skin/:id", "/api/tools/community/publish-skin"),
+        ("/api/tools/community/browse", "/api/tools/community/browse"),
         ("/api/tools/community/publish-drill/:id", "/api/tools/community/publish-drill"),
         ("/api/cards/render", "/api/cards"),
         ("/api/botsprays/add", "/api/botsprays"),
     ] {
         assert_eq!(routes::area_key(p), Some(key), "{p}");
     }
+    // Community's weapon skins filter, and a player model for one class on a server
+    assert!(routes::area_of("/api/tools/community/browse").contains("weapon (weapon skins for one weapon"));
+    assert!(routes::area_of("/api/servercontent/set").contains("class"));
     // every Career route and every Skin Studio route is named in its area
     let named = |area: &str, word: &str| area.split(|c: char| !(c.is_alphanumeric() || c == '-' || c == ':')).any(|w| w == word);
     for (m, p) in routes::ROUTES.iter().filter(|(_, p)| p.starts_with("/api/career/") || p.starts_with("/api/tools/skins/")) {

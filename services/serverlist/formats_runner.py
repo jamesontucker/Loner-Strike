@@ -6,7 +6,8 @@
 Runs with its own limits (CPU time, address space, lower priority) so a hostile package can't
 starve or crash the service; the service also kills it at a wall-clock limit. Each file in a zip
 is streamed to its own temporary file (never whole into memory) and checked by formats.py.
-Prints one line of JSON: {"ok": true, "files": n, "kinds": {...}} or {"ok": false, "error": "..."}.
+Prints one line of JSON: {"ok": true, "files": n, "kinds": {...}} or {"ok": false, "error": "..."}
+(plus what the service compares with the listing: creatures, NPC files, skinWeapons).
 """
 import hashlib
 import json
@@ -50,6 +51,7 @@ def run(path, name, seconds):
     npc = []  # NPC-editor: the pack's NPC files, each named by the package's own maps or graphs
     texts = []  # (lower-cased) entity lumps, .map files and graphs, to find them in
     text_bytes = [0]
+    skin_weapons = []  # Skin Studio: the weapon each skin file is for (the service compares the listing)
 
     def one(fname, fh, size):
         try:
@@ -58,6 +60,12 @@ def run(path, name, seconds):
             raise Refused(f"{fname} didn't pass the checks: {e}.")
         if k:
             kinds[k] = kinds.get(k, 0) + 1
+        if k == "skin":
+            # (check_skin passed: the file is a skin of at most 16 MB naming a known weapon)
+            fh.seek(0)
+            w = json.loads(fh.read(size).decode("utf-8")).get("weapon")
+            if isinstance(w, str):
+                skin_weapons.append(w)
         if k == "creatures":
             # the types it defines (the service checks the listing against them)
             fh.seek(0)
@@ -127,6 +135,8 @@ def run(path, name, seconds):
                     one(i.filename, fh, got)
                 os.remove(part)
     out = {"ok": True, "files": sum(kinds.values()), "kinds": kinds}
+    if skin_weapons:
+        out["skinWeapons"] = skin_weapons[:4]
     # an NPC file the package's own maps and graphs don't name isn't one of its NPCs'
     for p in npc:
         forms = [p.encode()] + ([p[len("sound/"):].encode()] if p.startswith("sound/") else [])

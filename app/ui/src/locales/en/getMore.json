@@ -88,6 +88,8 @@
   "weaponSkins": "Weapon skins",
   "whatToGet": "What to get",
   "whoSees": "Who sees {{name}}",
+  "oneClass": "One class only",
+  "classOnly": "{{name}} only",
   "replacesOne": "Replaces {{file}}. Backed up first.",
   "replacesFew_one": "Replaces {{count}} game file ({{list}}). Backed up first.",
   "replacesFew_other": "Replaces {{count}} game files ({{list}}). Backed up first.",

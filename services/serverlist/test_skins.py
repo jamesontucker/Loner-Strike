@@ -72,6 +72,25 @@ class SkinKind(unittest.TestCase):
         with self.assertRaises(cm.Reject):
             cm.build_item("Mod", 5, facts, {"skins/preview.png": 10}, man)
 
+    def test_the_listed_weapon_is_the_skin_files(self):
+        # the checker reports the weapon of the package's skin file
+        import tempfile
+        import zipfile
+        import formats_runner
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "pack.zip")
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("skins/skin.lsskin", skin(weapon="awp"))
+            out = formats_runner.run(path, "pack.zip", 30)
+        self.assertEqual(out["skinWeapons"], ["awp"])
+        it = {"kind": "skin", "skin": {"weapon": "awp", "textures": 1, "models": 1}, "checks": {"skinWeapons": ["awp"]}}
+        cm.skin_weapon_matches(it)
+        # a listing that says another weapon (it would show under the wrong one) is refused
+        for got in (["ak47"], [], ["awp", "awp"]):
+            with self.assertRaises(cm.Reject):
+                cm.skin_weapon_matches(dict(it, checks={"skinWeapons": got}))
+        cm.skin_weapon_matches({"kind": "map", "checks": {}})
+
     def test_skin_file_check(self):
         self.assertEqual(check(skin()), "skin")
         self.assertEqual(check(skin(weapon="custom:gb7_disc")), "skin")

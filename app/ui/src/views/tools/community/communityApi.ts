@@ -77,12 +77,16 @@ export type Entry = {
    *  other game (P5, QA4-G F5) */
   games?: string[];
   otherGame?: boolean;
+  /** Skin Studio: the weapon (or player model, or hands) a skin is for */
+  skin?: { weapon: string; label: string } | null;
   /** Practice: a drill's kind, map and spots */
   drill?: DrillFacts | null;
 };
 
 export type Browse = {
   items: Entry[];
+  /** the weapons the weapon skins found are for, with how many (before the weapon filter) */
+  skinWeapons?: { weapon: string; label: string; count: number }[];
   index: "live" | "cached" | "none" | "newer";
   gamebanana: "live" | "cached" | "offline";
   indexUpdated: number;
@@ -203,8 +207,9 @@ export type PackageRow = { file: string; name: string; size: number; md5: string
 
 const base = "/api/tools/community";
 
-export const browse = (kind: string, q: string, sort: string, refresh = false, signal?: AbortSignal) =>
-  get<Browse>(`${base}/browse?kind=${encodeURIComponent(kind)}&q=${encodeURIComponent(q)}&sort=${encodeURIComponent(sort)}${refresh ? "&refresh=1" : ""}`, signal);
+/** `weapon`: weapon skins for one weapon (a Browse skinWeapons entry's weapon); "" all */
+export const browse = (kind: string, q: string, sort: string, refresh = false, signal?: AbortSignal, weapon = "") =>
+  get<Browse>(`${base}/browse?kind=${encodeURIComponent(kind)}&q=${encodeURIComponent(q)}&sort=${encodeURIComponent(sort)}${weapon ? `&weapon=${encodeURIComponent(weapon)}` : ""}${refresh ? "&refresh=1" : ""}`, signal);
 
 export const details = (model: Model, id: number, signal?: AbortSignal) => get<Details>(`${base}/item/${model.toLowerCase()}/${id}`, signal);
 

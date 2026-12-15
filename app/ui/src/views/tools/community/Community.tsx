@@ -120,17 +120,22 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
   const [checkedOnly, setCheckedOnly] = useState(false);
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
+  // weapon skins: for one weapon only ("" any)
+  const [weapon, setWeapon] = useState("");
+  useEffect(() => {
+    if (kind !== "skin") setWeapon("");
+  }, [kind]);
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 300);
     return () => clearTimeout(t);
   }, [text]);
   const refresh = useRef(false);
   const list = useQuery({
-    queryKey: ["tools", "community", kind, q, sort],
+    queryKey: ["tools", "community", kind, q, sort, kind === "skin" ? weapon : ""],
     queryFn: ({ signal }) => {
       const r = refresh.current;
       refresh.current = false;
-      return browse(kind === "all" ? "" : kind, q, sort, r, signal);
+      return browse(kind === "all" ? "" : kind, q, sort, r, signal, kind === "skin" ? weapon : "");
     },
     retry: false,
     staleTime: 60_000,
@@ -139,7 +144,13 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
     refresh.current = true;
     list.refetch();
   };
-  const filtered = checkedOnly || botsAt !== "any";
+  const filtered = checkedOnly || botsAt !== "any" || (kind === "skin" && !!weapon);
+  // (the last list's weapons stay while the next one loads)
+  const lastWeapons = useRef<NonNullable<typeof list.data>["skinWeapons"]>([]);
+  if (list.data?.skinWeapons) lastWeapons.current = list.data.skinWeapons;
+  const weapons = lastWeapons.current ?? [];
+  // (the one picked stays a choice while a search finds none of it)
+  const weaponChoices = weapon && !weapons.some((w) => w.weapon === weapon) ? [...weapons, { weapon, label: weaponLabel(weapon), count: 0 }] : weapons;
   const shown = (list.data?.items ?? []).filter((e) => (!checkedOnly || e.listed) && (botsAt === "any" || (e.kind === "mode" && (botsAt === "ok" ? e.bots === "great" || e.bots === "ok" : e.bots === botsAt))));
 
   return (
@@ -158,6 +169,17 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
             <option value="name">{tx("name")}</option>
           </select>
         </label>
+        {kind === "skin" && (
+          <label className="cm-sort">
+            <span className="muted small-note">{tx("weapon")}</span>
+            <select value={weapon} onChange={(e) => setWeapon(e.target.value)} aria-label={tx("skinsForWeapon")} data-testid="cm-weapon">
+              <option value="">{tx("anyWeapon")}</option>
+              {weaponChoices.map((w) => (
+                <option key={w.weapon} value={w.weapon}>{tx("weaponCount", { label: w.label, count: w.count })}</option>
+              ))}
+            </select>
+          </label>
+        )}
         {(kind === "all" || kind === "mode") && (
           <label className="cm-sort">
             <span className="muted small-note">{tx("bots")}</span>
@@ -325,6 +347,11 @@ function Badges({ list, trust, listed }: { list: Entry["badges"]; trust?: Trust;
   );
 }
 
+/** a weapon skins filter value by name, before the list names it (Weapon Studio's all together) */
+function weaponLabel(w: string) {
+  return w === "custom" ? tx("weaponStudioWeapons") : w;
+}
+
 /** Practice: "Prefire · de_dust2 · 7 spots" */
 function drillLine(f: DrillFacts) {
   return [tr(`practice:kind.${f.kind}`), f.map === "*" ? tr("practice:anyMap") : f.map, ...(f.spots ? [tx("drillSpots", { count: f.spots })] : [])].join(" · ");
@@ -360,6 +387,7 @@ function Card({ e, onOpen }: { e: Entry; onOpen: () => void }) {
         )}
         {e.kind === "mode" && e.bots && <span className={`bots-note ${e.bots}`} title={BOT_RATING_INFO}>{BOT_NOTE[e.bots]}</span>}
         {e.kind === "drill" && e.drill && <span className="muted small-note" data-testid="cm-card-drill">{drillLine(e.drill)}</span>}
+        {e.kind === "skin" && e.skin && <span className="muted small-note" data-testid="cm-card-skin">{tx("skinFor", { weapon: e.skin.label })}</span>}
         {e.otherGame && <span className="tag cm-risk" title={tx("madeOtherGameMay")}><Trans t={tx} k="for" vars={{ game: (e.games ?? []).includes("czero") ? tx("conditionZero") : tx("counterStrike") }} /></span>}
         <Badges list={e.badges} trust={e.trust} listed={e.listed} />
       </span>
