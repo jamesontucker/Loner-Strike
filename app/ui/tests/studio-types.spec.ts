@@ -85,6 +85,8 @@ test("types: the variable type menu is grouped with the new types, and a Color s
 });
 
 test("casts: an Entity dropped on a Creature pin offers Insert As Creature", async ({ page }) => {
+  // (a pin-to-pin drag needs both nodes on the canvas: at 1024 px wide the two side panels cover the set node)
+  if ((page.viewportSize()?.width ?? 1440) < 1200) await page.addInitScript(() => localStorage.setItem("ls.studio.panels", JSON.stringify({ left: false, right: false, minimap: false })));
   await seed(page, base({
     variables: [{ id: "boss", name: "Boss", type: "creature", scope: "mode" }],
     nodes: [
