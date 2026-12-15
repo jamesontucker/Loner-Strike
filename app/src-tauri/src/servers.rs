@@ -3898,7 +3898,7 @@ pub(crate) fn view(e: &Entry) -> Value {
             ("failed", Some(why.map(|w| format!("Setting it up stopped: {w}")).unwrap_or_else(|| again.into())))
         }
     };
-    json!({"id": e.id, "name": e.name, "game": e.game, "port": e.port, "visibility": e.visibility, "map": e.map,
+    let mut v = json!({"id": e.id, "name": e.name, "game": e.game, "port": e.port, "visibility": e.visibility, "map": e.map,
            "maxplayers": e.maxplayers, "ready": e.ready, "state": state, "uptime": uptime, "error": error,
            "imported": e.imported, "loner": loner, "dir": e.dir,
            "host": e.remote.as_ref().map(|r| r.host.clone()), "address": e.address(),
@@ -3908,12 +3908,16 @@ pub(crate) fn view(e: &Entry) -> Value {
            "unreachable": e.remote.as_ref().and_then(|_| unreachable(&e.id)),
            // on another machine the daily restart is done by the app: only while it's open
            "restart_needs_app": e.remote.is_some() && e.restart.as_ref().is_some_and(|r| r.on),
-           "service_stale": e.service_stale, "service_problem": e.service_problem, "blocked_links": e.blocked_links,
+           "service_stale": e.service_stale,
            // live bot voice lines paused by the game while it's busy (the frame time), as last asked
            "bot_voice_paused": e.remote.as_ref().filter(|_| e.botvoice.live).and_then(|_| crate::botvoice::linux::paused(&e.id)),
            "auto_update": e.auto_update != Some(false),
            "own_copies": e.own_copies, "owner_claim": claim_view(e), "own_reunion": own_reunion_view(e),
-           "installed": installed})
+           "installed": installed});
+    // (beside the rest: json! itself is at the compiler's limit of fields)
+    v["service_problem"] = json!(e.service_problem);
+    v["blocked_links"] = json!(e.blocked_links);
+    v
 }
 
 // ---- which game the panel controls -----------------------------------------------------
