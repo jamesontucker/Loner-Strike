@@ -4680,6 +4680,12 @@ public task_say(task)
 			{
 				// said
 			}
+			// (a short answer to an order - "1 sec", "busy", "cant", "omw": said between shots, as people
+			// answer in a fight; a longer one waits for a gap as before)
+			else if (ack_section(g_PendSec[slot]) && strlen(g_PendText[slot]) <= 20)
+			{
+				// said
+			}
 			else if (g_PendWaited[slot] < (dm ? 3 : 2))
 			{
 				g_PendWaited[slot]++
@@ -7744,7 +7750,16 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (an order a few take or turn down: the first answer is the one the person waits for - it may be the
 	// model's and said live; every later one is still given, a written line, said with a pack phrase or
 	// typed, so the voice and the model aren't kept busy while the first is on its way)
-	new bool:later = ack && ack_later(human)
+	new turn = ack ? ack_turn(bot, human) : 0
+	// (the same bot answering the same line twice - "come here and hold": one answer, its first)
+	if (turn == 2)
+	{
+		clear_state()
+		if (g_Tracing)
+			trace_add(g_TrDecision, charsmax(g_TrDecision), "answered already")
+		return true
+	}
+	new bool:later = turn == 1
 	if (ok && !later && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		clear_state()
@@ -7761,19 +7776,27 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	return true
 }
 
-// This answer to an order from `human` comes after another bot's to the same line (the answers to one line
-// are given in the same moment; a pause of half a second starts the next line's)
-new g_AnsHuman, g_AnsN, Float:g_AnsAt = -10.0
-bool:ack_later(human)
+// Where this answer to an order from `human` comes among the answers to the same line: 0 the first, 1 a
+// later bot's, 2 this bot has answered the line already (the answers to one line are given in the same
+// moment; a pause of half a second starts the next line's)
+new g_AnsHuman, g_AnsN, Float:g_AnsAt = -10.0, bool:g_AnsBy[33]
+ack_turn(bot, human)
 {
 	new Float:now = get_gametime()
 	if (human != g_AnsHuman || now - g_AnsAt > 0.5)
 	{
 		g_AnsHuman = human
 		g_AnsN = 0
+		arrayset(g_AnsBy, false, sizeof g_AnsBy)
 	}
 	g_AnsAt = now
-	return g_AnsN++ > 0
+	if (1 <= bot <= MaxClients)
+	{
+		if (g_AnsBy[bot])
+			return 2
+		g_AnsBy[bot] = true
+	}
+	return g_AnsN++ > 0 ? 1 : 0
 }
 
 // An answer to an order: "ok", "omw", "1 sec", "cant", and the buy and drop orders' and the utility asks'
@@ -17426,6 +17449,26 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 				trace_add(g_TrDecision, charsmax(g_TrDecision), "all taken")
 				return 1.5
 			}
+		// (the ones there are still typing an answer: the order waits for one of them, as a question does)
+		new afk, typing
+		for (new b = 1; b <= MaxClients; b++)
+		{
+			if (b == id || !is_user_alive(b) || !is_user_bot(b) || get_user_team(b) != t || !can_answer(b, id))
+				continue
+			if (bot_afk(b))
+				afk++
+			else if (g_AiState[b])
+			{
+				typing++
+				if (!to && !rest && defer_line(id, b, g_LineTeam, g_LineTyped))
+				{
+					trace_bot(b)
+					trace_add(g_TrDecision, charsmax(g_TrDecision), "all typing, waits")
+					return 1.5
+				}
+			}
+		}
+		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("nobody free (afk %d, typing %d)", afk, typing))
 		return 0.0
 	}
 	if (!teams_off() && get_user_team(bot) != t)
@@ -23782,12 +23825,14 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the newest order ends the one before (a jump doesn't)", ok ? "PASS" : "FAIL")
 		// (the answers to one line: the first is the first, the rest later ones; another person's line starts anew)
-		new ah = g_AnsHuman, an = g_AnsN, Float:aa = g_AnsAt
+		new ah = g_AnsHuman, an = g_AnsN, Float:aa = g_AnsAt, bool:ab[33]
+		ab = g_AnsBy
 		g_AnsAt = -10.0
-		ok = !ack_later(31) && ack_later(31) && ack_later(31) && !ack_later(30) && ack_later(30)
+		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31) == 2 && ack_turn(4, 31) == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
 		g_AnsHuman = ah, g_AnsN = an, g_AnsAt = aa
+		g_AnsBy = ab
 		ok ? pass++ : fail++
-		server_print("[selftest] %s an order's first answer, then the later takers'", ok ? "PASS" : "FAIL")
+		server_print("[selftest] %s an order's first answer, then the later takers', one each", ok ? "PASS" : "FAIL")
 	}
 	// gm_botchat_obey 3 and the Chatty level: everyone does it if it can, and a "no" is said
 	new lv = get_pcvar_num(g_pLevel), ob = get_pcvar_num(g_pObey)
