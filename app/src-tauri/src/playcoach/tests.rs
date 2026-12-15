@@ -212,3 +212,32 @@ fn review_again_from_a_recording() {
     let file = if who.is_some() { "real-active.json" } else { "real.json" };
     std::fs::write(Path::new(&dir).join(file), serde_json::to_string_pretty(&r).unwrap()).unwrap();
 }
+
+/// R-040: a review that can't be written (a full disk) doesn't lose the game's recording: its copy
+/// goes, the recording stays for the next look; a recording that can never be a review goes
+#[test]
+fn a_review_that_cant_be_written_keeps_the_recording() {
+    let d = std::env::temp_dir().join(format!("ls-coach-keep-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    let src = d.join("coach-game_de_dust2_1700000000.csv");
+    std::fs::write(&src, game()).unwrap();
+    let recs = d.join("recordings");
+    // (the reviews folder can't be made: a file is in its place)
+    let blocked = d.join("reviews");
+    std::fs::write(&blocked, b"not a folder").unwrap();
+    let mut r = review();
+    r.id = "m1700000000".into();
+    let name = "coach-m1700000000_de_dust2_1700000000.csv";
+    assert!(keep_review(r.clone(), &src, name, &recs, &blocked).is_err());
+    assert!(!recs.join(name).exists(), "the copy goes with the review");
+    assert!(src.is_file());
+    assert!(!source_goes(&Err(Fail::Write("disk full".into()))), "kept for the next look");
+    assert!(source_goes(&Err(Fail::Bad("not a recording".into()))));
+    assert!(source_goes(&Ok(None)) && source_goes(&Ok(Some("m1".into()))));
+    // the next look, with room: the review and its copy
+    let reviews = d.join("reviews2");
+    keep_review(r, &src, name, &recs, &reviews).unwrap();
+    assert!(reviews.join("m1700000000.json").is_file() && recs.join(name).is_file());
+    let _ = std::fs::remove_dir_all(&d);
+}

@@ -24,6 +24,7 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
   const book = view.feel?.scrapbook ?? [];
   const [pick, setPick] = useState(() => moreArg());
   const [pic, setPic] = useState(0);
+  // (picked by the night's uid, unique across seasons: After the match opens it by this season's)
   const at = Math.max(0, book.findIndex((b) => b.night === pick));
   const s = book[at];
   if (!s) {
@@ -38,8 +39,8 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
       </div>
     );
   }
-  const night = c.nights.find((n) => n.id === s.night);
-  const vs = clanName(c, s.vs);
+  const nameOf = (b: typeof s) => (b.past && b.vsName ? b.vsName : clanName(c, b.vs));
+  const vs = nameOf(s);
   const shown = s.pictures[Math.min(pic, s.pictures.length - 1)];
   const tag = c.others.find((o) => o.id === s.vs)?.tag ?? vs;
   const remove = async () => {
@@ -60,7 +61,8 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
           <figcaption>{t(K("caption"), { us: c.clan.tag, a: s.score[0], b: s.score[1], them: vs, map: s.map })}</figcaption>
         </figure>
         <div className="feel-scrap-side">
-          <h2>{night ? t(`night.${night.kind}`) : ""} · {t("night.vs", { clan: vs })}</h2>
+          <h2>{s.kind ? t(`night.${s.kind}`) : ""} · {t("night.vs", { clan: vs })}</h2>
+          {s.past && s.season && <p className="mp-dim mp-sm" data-scrap-past>{t(K("from"), { season: t(`seasons.${s.season}`), year: s.year })}</p>}
           <ul className="feel-list">
             <li>{t(K("fromStats"))}</li>
             {s.pictures.length > 1 && <li>{t(K("shots"), { count: s.pictures.length - 1 })}</li>}
@@ -86,8 +88,8 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
           <h2>{t(K("all"))}</h2>
           <div className="feel-thumbs">
             {book.map((b) => (
-              <button key={b.night} type="button" aria-pressed={b.night === s.night} onClick={() => (setPick(b.night), setPic(0))} title={`${clanName(c, b.vs)} ${b.score[0]} : ${b.score[1]}`}>
-                <img src={scrapUrl(c.id, b.pictures[0])} alt={t(K("caption"), { us: c.clan.tag, a: b.score[0], b: b.score[1], them: clanName(c, b.vs), map: b.map })} />
+              <button key={b.night} type="button" aria-pressed={b.night === s.night} onClick={() => (setPick(b.night), setPic(0))} title={`${nameOf(b)} ${b.score[0]} : ${b.score[1]}${b.past && b.season ? ` · ${t(`seasons.${b.season}`)} ${b.year}` : ""}`}>
+                <img src={scrapUrl(c.id, b.pictures[0])} alt={t(K("caption"), { us: c.clan.tag, a: b.score[0], b: b.score[1], them: nameOf(b), map: b.map })} />
               </button>
             ))}
           </div>

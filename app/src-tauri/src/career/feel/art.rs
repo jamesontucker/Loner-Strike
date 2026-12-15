@@ -235,7 +235,8 @@ pub fn scoreboard_svg_with(title: &str, o: &Outcome, you: &str, background: Opti
     s
 }
 
-/// The scrapbook card as a PNG into the career's scrapbook (`<night>.png`); its name
+/// The scrapbook card as a PNG into the career's scrapbook (`<night uid>.png`: unique across
+/// seasons, calendar.rs); its name
 pub fn write_scrapbook(career_dir: &Path, c: &Career, n: &Night, o: &Outcome, title: &str, background: Option<&Path>) -> Result<String, String> {
     let bg = background.and_then(|p| std::fs::read(p).ok());
     let o = super::tagged(c, n, o);
@@ -245,7 +246,7 @@ pub fn write_scrapbook(career_dir: &Path, c: &Career, n: &Night, o: &Outcome, ti
     let (png, _, _) = crate::share::card::rasterize(&svg, 800, 600)?;
     let dir = scrapbook_dir(career_dir);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let name = format!("{}.png", safe(&n.id));
+    let name = format!("{}.png", safe(&super::super::calendar::uid(c, n)));
     crate::sys::write_atomic(&dir.join(&name), &png).map_err(|e| e.to_string())?;
     Ok(name)
 }

@@ -466,25 +466,47 @@ pub fn after_feel(c: &mut Career, night: &str) {
     }
 }
 
-/// The scrapbook a friend sees: each co-op night's card, with their own line from it
-fn friend_scrapbook(c: &Career, me: Option<&Player>) -> Vec<Value> {
-    c.nights
-        .iter()
-        .rev()
-        .filter(|n| n.extra.get("coopCard").is_some())
-        .take(12)
-        .filter_map(|n| {
-            let o = n.result.as_ref()?;
-            let mine = me.and_then(|p| o.teams[0].iter().find(|l| l.id == p.id)).map(|l| json!({"k": l.k, "d": l.d, "hs": l.hs, "adr": if l.rounds > 0 { l.dmg / l.rounds } else { 0 }, "clutch": l.clutch, "rating": (super::people::rating(l) * 100.0).round() / 100.0, "mvp": o.extra_mvp() == Some(l.id.as_str())}));
-            Some(json!({"night": n.id, "kind": n.kind, "vs": c.clan_name(&n.vs), "map": o.map, "score": o.score, "mine": mine, "lines": n.extra.get("feelRewards").cloned().unwrap_or(json!([]))}))
-        })
-        .collect()
+/// A person's line from a night, as their scrapbook shows it
+fn scrap_line(o: &Outcome, l: &Line) -> Value {
+    json!({"k": l.k, "d": l.d, "hs": l.hs, "adr": if l.rounds > 0 { l.dmg / l.rounds } else { 0 }, "clutch": l.clutch, "rating": (super::people::rating(l) * 100.0).round() / 100.0, "mvp": o.extra_mvp() == Some(l.id.as_str())})
 }
 
-/// A night's scrapbook card for a friend (PNG, base64): only co-op nights' cards, never other pictures
+/// Each person's line from a night by their player id (kept with a past season's scrapbook night,
+/// calendar.rs)
+pub fn lines_of_people(c: &Career, o: &Outcome) -> Value {
+    let mut m = serde_json::Map::new();
+    for l in o.teams[0].iter().filter(|l| c.player(&l.id).is_some_and(is_human)) {
+        m.insert(l.id.clone(), scrap_line(o, l));
+    }
+    Value::Object(m)
+}
+
+/// The scrapbook a friend sees: each co-op night's card (this season's, then past seasons'), with
+/// their own line from it. `night` is the night's uid: unique across seasons, so the card their app
+/// keeps for it is never another season's (calendar.rs)
+fn friend_scrapbook(c: &Career, me: Option<&Player>) -> Vec<Value> {
+    let now = c.nights.iter().rev().filter(|n| n.extra.get("coopCard").is_some()).filter_map(|n| {
+        let o = n.result.as_ref()?;
+        let mine = me.and_then(|p| o.teams[0].iter().find(|l| l.id == p.id)).map(|l| scrap_line(o, l));
+        Some(json!({"night": super::calendar::uid(c, n), "kind": n.kind, "vs": c.clan_name(&n.vs), "map": o.map, "score": o.score, "mine": mine, "lines": n.extra.get("feelRewards").cloned().unwrap_or(json!([]))}))
+    });
+    let past = super::calendar::past(c).into_iter().rev().filter(|e| e.get("coopCard").is_some()).map(|e| {
+        let mine = me.and_then(|p| e["mine"].get(&p.id)).cloned();
+        json!({"night": e["night"], "kind": e["kind"], "vs": e["vsName"], "map": e["map"], "score": e["score"], "mine": mine, "lines": e["lines"], "season": e["season"], "year": e["year"]})
+    });
+    now.chain(past).take(12).collect()
+}
+
+/// A night's scrapbook card for a friend (PNG, base64), by the night's uid (this season's or a past
+/// one's): only co-op nights' cards, never other pictures
 pub fn card_for(c: &Career, night: &str) -> Result<Value, String> {
     use base64::Engine;
-    let name = c.night(night).and_then(|n| n.extra.get("coopCard")).and_then(|v| v.as_str()).filter(|n| super::feel::art::scrap_name_ok(n)).ok_or_else(|| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
+    let past = super::calendar::past(c);
+    let card = match super::calendar::by_uid(c, night) {
+        Some(n) => n.extra.get("coopCard").and_then(|v| v.as_str()),
+        None => past.iter().find(|e| e["night"].as_str() == Some(night)).and_then(|e| e["coopCard"].as_str()),
+    };
+    let name = card.filter(|n| super::feel::art::scrap_name_ok(n)).ok_or_else(|| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
     let bytes = std::fs::read(super::feel::art::scrapbook_dir(&super::save::dir(&c.id)).join(name)).map_err(|_| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
     Ok(json!({"ok": true, "night": night, "png": base64::engine::general_purpose::STANDARD.encode(bytes)}))
 }
@@ -618,7 +640,8 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
     }).collect();
     let next = c.next_night().map(|n| {
         let in_five = me.is_some_and(|p| !p.bench);
-        json!({"id": n.id, "kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": super::pace::at(n), "state": n.state, "how": n.how, "in_five": in_five})
+        // (key: the night's uid, unique across seasons: what a friend's app keys its reminders by)
+        json!({"id": n.id, "key": super::calendar::uid(c, n), "kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": super::pace::at(n), "state": n.state, "how": n.how, "in_five": in_five})
     });
     let table = c.league.as_ref().map(|s| {
         let rows = super::league::standings(&s.clans, &s.fixtures);
@@ -646,7 +669,8 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
     json!({
         "career": {"id": c.id, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week, "consequences": super::consequences::level(c), "pace": c.pace},
         "host": k.host,
-        "me": {"id": m.id, "name": m.name, "officer": m.officer, "made": me.is_some(), "player": me.map(|p| card(c, p, true)),
+        // (steam: whether the host's app knows their SteamID; without it their player is a bot on co-op nights)
+        "me": {"id": m.id, "name": m.name, "officer": m.officer, "made": me.is_some(), "steam": !m.steam.is_empty(), "player": me.map(|p| card(c, p, true)),
                // (what the bots remember from what this friend said in #clan: theirs alone, lockermem.rs)
                "talked": me.map(|p| super::lockermem::of_person(c, &p.id).iter().map(|t| json!({"id": t.id, "who": c.player(&t.who).map(|x| x.name.clone()).unwrap_or_default(), "kind": t.kind, "state": t.state, "text": super::lockermem::talk_text(t, "you")})).collect::<Vec<_>>()).unwrap_or_default()},
         "roster": roster,
@@ -936,6 +960,12 @@ fn host_action(st: &Shared, id: &str, b: &Value) -> Result<Value, String> {
         "start-night" => {
             let night = s("night");
             nights::start(st, id, &night)
+        }
+        "rejoin" => {
+            // (the host's game crashed, or the server took too long the first time: his game joins
+            // the night that's on, with its password, which never shows)
+            let c = super::load(id)?;
+            nights::rejoin(st, id, &c.game, b["restart"].as_bool().unwrap_or(false))
         }
         "start-up" => {
             change(id, start_up)?;
@@ -1297,6 +1327,11 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             let c = their_career(m)?;
             nights::join_info(&c, m)
         }
+        "steam" => {
+            let host = crate::steam::own_steamid(None).map(|s| link::clean_steam(&s)).unwrap_or_default();
+            link::fill_steam(&m.id, &s("steam"), &host)?;
+            Ok(json!({"ok": true}))
+        }
         "card" => {
             let c = their_career(m)?;
             card_for(&c, &s("night"))
@@ -1418,14 +1453,20 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
 /// Stage 2: a friend's off-night counts like solo practice and pickups: a small nudge, capped a week
 pub fn apply_offnight(c: &mut Career, m: &Mate, kind: &str, minutes: u32, numbers: Vec<u32>) -> Result<(), String> {
     record_offnight(c, &m.id, kind, minutes, numbers, "")?;
+    // (the points budget their player is held to: no more than it from practice, as from real
+    // nights (after_night); a Custom world has none)
+    let budget = (!super::budget::custom_world(c)).then(|| super::budget::cap(c));
     if let Some(pid) = player_of(c, &m.id).map(|p| p.id.clone()) {
         let p = c.player_mut(&pid).expect("their player");
-        // (aim practice: a bit of form; grenade practice: a point of utility; a pickup: a little morale)
+        // (aim practice: a bit of form; grenade practice: a point of utility while under the
+        // budget; a pickup: a little morale)
         match kind {
             "aim" => p.extra.insert("form".into(), json!(form_plus(p.extra.get("form")))),
             "utility" => {
                 let cap = p.extra.get("potential").and_then(|x| x["utility"].as_u64()).unwrap_or(99).clamp(1, 99) as u8;
-                p.stats.utility = (p.stats.utility + 1).min(cap.max(p.stats.utility));
+                if budget.is_none_or(|b| super::budget::total(p) < b) {
+                    p.stats.utility = (p.stats.utility + 1).min(cap.max(p.stats.utility));
+                }
                 None
             }
             _ => {
@@ -1556,7 +1597,7 @@ async fn api_host_post(State(st): State<Shared>, UrlPath(id): UrlPath<String>, h
     if !from_panel(&headers) {
         return forbidden();
     }
-    let computer_only = matches!(b["do"].as_str().unwrap_or(""), "on" | "invite" | "remove" | "reach" | "open-ports" | "start-night");
+    let computer_only = matches!(b["do"].as_str().unwrap_or(""), "on" | "invite" | "remove" | "reach" | "open-ports" | "start-night" | "rejoin");
     if computer_only && on.is_none() {
         return forbidden();
     }
@@ -1650,6 +1691,7 @@ friend_post!(api_friend_offnight, "offnight");
 friend_post!(api_friend_officer, "officer");
 friend_post!(api_friend_card, "card");
 friend_post!(api_friend_forget, "forget");
+friend_post!(api_friend_steam, "steam");
 
 /// The app window's routes (the host's panel, and the friend's own side: friend.rs)
 pub fn routes() -> Router<Shared> {
@@ -1676,6 +1718,7 @@ pub fn share_routes() -> Router<Shared> {
         .route("/api/coop/friend/officer", post(api_friend_officer))
         .route("/api/coop/friend/card", post(api_friend_card))
         .route("/api/coop/friend/forget", post(api_friend_forget))
+        .route("/api/coop/friend/steam", post(api_friend_steam))
 }
 
 #[cfg(test)]

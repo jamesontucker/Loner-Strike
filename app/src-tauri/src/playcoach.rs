@@ -162,12 +162,18 @@ pub fn collect(st: &Shared) -> (Vec<String>, bool) {
             live = true;
             continue;
         }
-        match review_file(&g, &p) {
-            Ok(Some(id)) => made.push(id),
+        // (the game's recording goes once it's a review, or when it can never be one; a review
+        // that couldn't be written (a full disk) keeps it for the next look)
+        let r = review_file(&g, &p);
+        match &r {
+            Ok(Some(id)) => made.push(id.clone()),
             Ok(None) => {}
-            Err(e) => crate::diagnostics::log_error("coach: a recording", &e),
+            Err(Fail::Bad(e)) => crate::diagnostics::log_error("coach: a recording", e),
+            Err(Fail::Write(e)) => crate::diagnostics::log_error("coach: a review couldn't be saved; the recording is kept to try again", e),
         }
-        let _ = std::fs::remove_file(&p);
+        if source_goes(&r) {
+            let _ = std::fs::remove_file(&p);
+        }
     }
     if !made.is_empty() {
         trim();
@@ -175,13 +181,28 @@ pub fn collect(st: &Shared) -> (Vec<String>, bool) {
     (made, live)
 }
 
+/// Why a recording didn't become a review
+#[derive(Debug, PartialEq)]
+enum Fail {
+    /// the recording itself: gone, too big, not a recording (it never will be one)
+    Bad(String),
+    /// the review couldn't be written here (a full disk, a folder that can't be written)
+    Write(String),
+}
+
+/// Whether the game's recording goes after a try: once it's a review (or too short for one), or
+/// when it can never be one; kept when only the writing failed
+fn source_goes(r: &Result<Option<String>, Fail>) -> bool {
+    !matches!(r, Err(Fail::Write(_)))
+}
+
 /// One whole recording into a review (None: too short to review)
-fn review_file(g: &crate::game::Game, p: &Path) -> Result<Option<String>, String> {
-    let size = std::fs::metadata(p).map_err(|e| e.to_string())?.len();
+fn review_file(g: &crate::game::Game, p: &Path) -> Result<Option<String>, Fail> {
+    let size = std::fs::metadata(p).map_err(|e| Fail::Bad(e.to_string()))?.len();
     if size > crate::tools::replay::MAX_FILE {
-        return Err(crate::tools::replay::too_big(size));
+        return Err(Fail::Bad(crate::tools::replay::too_big(size)));
     }
-    let rec = crate::tools::replay::parse_recording(std::io::BufReader::new(std::fs::File::open(p).map_err(|e| e.to_string())?))?;
+    let rec = crate::tools::replay::parse_recording(std::io::BufReader::new(std::fs::File::open(p).map_err(|e| Fail::Bad(e.to_string()))?)).map_err(Fail::Bad)?;
     let file = p.file_name().and_then(|n| n.to_str()).unwrap_or("").to_string();
     let stem = file.trim_end_matches(".csv").trim_end_matches(".CSV");
     let rest = stem.strip_prefix(GAME_PREFIX).unwrap_or(stem);
@@ -195,15 +216,26 @@ fn review_file(g: &crate::game::Game, p: &Path) -> Result<Option<String>, String
     review.id = id.clone();
     review.at = at;
     review.places = nav.is_some();
-    let out = recordings_dir();
-    std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
-    if std::fs::copy(p, out.join(&name)).is_err() {
+    keep_review(review, p, &name, &recordings_dir(), &reviews_dir()).map_err(Fail::Write)?;
+    Ok(Some(id))
+}
+
+/// A review written, with its copy of the game's recording (for Replay) when that can be made.
+/// When the review can't be written the copy goes too: the game's recording is still there to try
+/// again from (collect keeps it).
+fn keep_review(mut review: Review, src: &Path, name: &str, recordings: &Path, reviews: &Path) -> Result<(), String> {
+    let copy = recordings.join(name);
+    let copied = std::fs::create_dir_all(recordings).is_ok() && std::fs::copy(src, &copy).is_ok();
+    if !copied {
+        let _ = std::fs::remove_file(&copy);
         review.recording = None;
         strip_replay(&mut review);
     }
-    std::fs::create_dir_all(reviews_dir()).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&reviews_dir().join(format!("{id}.json")), serde_json::to_string(&review).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())?;
-    Ok(Some(id))
+    let written = std::fs::create_dir_all(reviews).map_err(|e| e.to_string()).and_then(|_| crate::sys::write_atomic(&reviews.join(format!("{}.json", review.id)), serde_json::to_string(&review).unwrap_or_default().as_bytes()).map_err(|e| e.to_string()));
+    if written.is_err() && copied {
+        let _ = std::fs::remove_file(&copy);
+    }
+    written
 }
 
 fn strip_replay(r: &mut Review) {

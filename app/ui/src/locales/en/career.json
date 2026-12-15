@@ -4551,7 +4551,8 @@
       "delete": "Delete",
       "deleting": "Deleting...",
       "deleteAsk": "Delete this night's scrapbook pictures? This can't be undone.",
-      "all": "Every night"
+      "all": "Every night",
+      "from": "From {{season}} {{year}}"
     },
     "overlay": {
       "hltv": "HLTV",

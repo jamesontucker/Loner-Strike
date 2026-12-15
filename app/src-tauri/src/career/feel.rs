@@ -1069,7 +1069,7 @@ pub fn after_result(c: &mut Career, night: &str, game: Option<(&Path, &Path)>, m
     let mut scraps: Vec<String> = Vec::new();
     if plan.is_some() && on("ritual") {
         let dir = super::save::dir(&c.id);
-        let shots = game.map(|(gdir, _)| art::take_screenshots(gdir, &o.map, n.started.saturating_sub(60), super::now() + 60, &art::scrapbook_dir(&dir), &n.id)).unwrap_or_default();
+        let shots = game.map(|(gdir, _)| art::take_screenshots(gdir, &o.map, n.started.saturating_sub(60), super::now() + 60, &art::scrapbook_dir(&dir), &super::calendar::uid(c, &n))).unwrap_or_default();
         let title = format!("{} :: {} :: {} vs {}", tag_line(c, &n), match n.id.strip_prefix('w') { Some(w) => format!("Week {w}"), None => super::night::server_title(c, &n).rsplit(" - ").next().unwrap_or("").to_string() }, c.clan.tag, c.others.iter().find(|x| x.id == n.vs).map(|x| x.tag.clone()).unwrap_or_default());
         let bg = shots.first().map(|s| art::scrapbook_dir(&dir).join(s));
         match art::write_scrapbook(&dir, c, &n, &o, &title, bg.as_deref()) {
@@ -1099,23 +1099,34 @@ pub fn after_result(c: &mut Career, night: &str, game: Option<(&Path, &Path)>, m
     }
 }
 
-/// The scrapbook: every night's pictures, newest first
+/// The scrapbook: every night's pictures, newest first: this season's, then the past seasons'
+/// (calendar.rs keeps them at "Next season"). `night` is the night's uid (unique across seasons),
+/// `id` its id in its season; a past one says its season and year
 pub fn scrapbook(c: &Career) -> Vec<Value> {
-    c.nights
+    let now: Vec<Value> = c
+        .nights
         .iter()
         .rev()
         .filter_map(|n| {
             let pics = n.extra.get("scrapbook")?.as_array()?.clone();
             let o = n.result.as_ref()?;
-            Some(json!({"night": n.id, "kind": n.kind, "vs": n.vs, "score": o.score, "map": o.map, "pictures": pics, "lines": n.extra.get("feelRewards").cloned().unwrap_or(json!([]))}))
+            Some(json!({"night": super::calendar::uid(c, n), "id": n.id, "kind": n.kind, "vs": n.vs, "score": o.score, "map": o.map, "pictures": pics, "lines": n.extra.get("feelRewards").cloned().unwrap_or(json!([]))}))
         })
-        .collect()
+        .collect();
+    let past = super::calendar::past(c).into_iter().rev().map(|e| {
+        json!({"night": e["night"], "id": e["id"], "kind": e["kind"], "vs": e["vs"], "vsName": e["vsName"], "score": e["score"], "map": e["map"], "pictures": e["pictures"], "lines": e["lines"], "past": true, "season": e["season"], "year": e["year"]})
+    });
+    now.into_iter().chain(past).collect()
 }
 
-/// Removes a night's scrapbook pictures (the files and the list)
+/// Removes a night's scrapbook pictures (the files and the list), by the night's uid as the
+/// scrapbook lists it (this season's or a past one's: a plain id like "w3" names the first
+/// season's)
 pub fn scrapbook_delete(c: &mut Career, night: &str) -> Result<(), String> {
     let dir = art::scrapbook_dir(&super::save::dir(&c.id));
-    let n = c.night_mut(night).ok_or_else(|| crate::i18n::Msg::new("career.feel.noNight", "That night isn't in this career.").en())?;
+    let Some(n) = super::calendar::by_uid_mut(c, night) else {
+        return if super::calendar::delete_past(c, night, &dir) { Ok(()) } else { Err(crate::i18n::Msg::new("career.feel.noNight", "That night isn't in this career.").en()) };
+    };
     if let Some(pics) = n.extra.remove("scrapbook").and_then(|v| v.as_array().cloned()) {
         for p in pics.iter().filter_map(|p| p.as_str()).filter(|p| art::scrap_name_ok(p)) {
             let _ = std::fs::remove_file(dir.join(p));

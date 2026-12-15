@@ -28,6 +28,7 @@ export function useHost(id: string, every = 5000) {
 function useDo(id: string, load: () => void) {
   const { run, busy } = useActions();
   const toast = useToast();
+  const ask = useConfirm();
   const { t } = useT("coop");
   const act = (key: string, body: Record<string, unknown>, label: string, done?: (r: Res) => void) =>
     run(`coop:${id}:${key}`, async () => {
@@ -36,7 +37,21 @@ function useDo(id: string, load: () => void) {
       done?.(r);
       load();
     }, label);
-  return { act, busy: (key: string) => busy(`coop:${id}:${key}`) };
+  // the host's game into tonight's night again (after a crash, or a first start too slow for it to
+  // join by itself); a game open outside Steam is closed and started again once he says so
+  const rejoin = () =>
+    run(`coop:${id}:rejoin`, async () => {
+      const go = (restart: boolean) => postJson<Res & { need_restart_game?: boolean }>(api(id), { do: "rejoin", restart }).catch((): Res & { need_restart_game?: boolean } => ({ ok: false, error: t("unreachable") }));
+      let r = await go(false);
+      if (r.error) return toast(String(r.error), true);
+      if (r.need_restart_game) {
+        if (!(await ask(t("play.restartAsk"), { ok: t("play.restart") }))) return;
+        r = await go(true);
+        if (r.error) return toast(String(r.error), true);
+      }
+      toast(t("play.joining"));
+    }, t("play.joining"));
+  return { act, rejoin, busy: (key: string) => busy(`coop:${id}:${key}`) };
 }
 
 const ago = (s: number | null | undefined, t: T) => {
@@ -249,13 +264,35 @@ function Stage2({ id, v, act, busy }: { id: string; v: HostView; act: ReturnType
   );
 }
 
+function RejoinRow({ busy, rejoin }: { busy: boolean; rejoin: () => Promise<void> }) {
+  const { t } = useT("coop");
+  return (
+    <>
+      <div className="rooms-row" data-coop-rejoin>
+        <BusyButton className="btn" busy={busy} label={t("tonight.rejoin")} busyLabel={t("play.joining")} disabled={!ON_THIS_COMPUTER} onClick={() => void rejoin()} />
+      </div>
+      <p className="rooms-small rooms-dim">{t("tonight.rejoinNote")}</p>
+    </>
+  );
+}
+
+/** A co-op night on the hidden server now (Week's simulating panel): Join the night, for the host's
+ *  game after a crash or a first start too slow for it to join by itself */
+export function CoopRejoin({ view, n }: { view: View; n: Night }) {
+  const id = view.career.id;
+  const { v, load } = useHost(id, 4000);
+  const { rejoin, busy } = useDo(id, load);
+  if (n.how !== "coop" || !v?.server || v.server.night !== n.id) return null;
+  return <RejoinRow busy={busy("rejoin")} rejoin={rejoin} />;
+}
+
 /** Tonight's card on Week: the ready check, the swap prompt, then the co-op night on the hidden server */
 export function CoopTonight({ view, n, openTab }: { view: View; n: Night; setView: (v: View) => void; openTab: TabProps["openTab"] }) {
   const { t } = useT("coop");
   const id = view.career.id;
   const on = !!(view.career as { coop?: { on?: boolean } }).coop?.on;
   const { v, load } = useHost(id, on ? 4000 : 60000);
-  const { act, busy } = useDo(id, load);
+  const { act, rejoin, busy } = useDo(id, load);
   if (!on || !v || !v.on || n.state === "done") return null;
   const r = v.ready?.night === n.id ? v.ready : null;
   const five = v.friends.filter((f) => f.player && !f.player.bench);
@@ -266,7 +303,10 @@ export function CoopTonight({ view, n, openTab }: { view: View; n: Night; setVie
     <div className="coop-tonight" data-coop-tonight>
       <div className="k">{t("tonight.title")}</div>
       {running ? (
-        <p className="coop-on">{t("tonight.running")}</p>
+        <>
+          <p className="coop-on">{t("tonight.running")}</p>
+          <RejoinRow busy={busy("rejoin")} rejoin={rejoin} />
+        </>
       ) : !r ? (
         <>
           <p className="rooms-small">{t("tonight.startSub", { count: five.length })}</p>

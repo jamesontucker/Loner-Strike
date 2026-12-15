@@ -57,7 +57,7 @@ pub struct Joined {
     pub mate: String,
     pub added: String,
     pub cache: Cache,
-    /// notifications already shown: "ready:<night>", "remind30:<night>", "remind0:<night>"
+    /// notifications already shown: "ready:<night>:<since>", "remind30:<night>:<at>", "remind0:<night>:<at>"
     pub shown: Vec<String>,
 }
 
@@ -163,10 +163,30 @@ pub fn accept(invite: &str, name: &str, steam: &str) -> Result<Joined, String> {
 
 // ---- talking to the host's app -----------------------------------------------------------------
 
+/// Why a call to the host's app didn't get an answer
+#[derive(Debug, Clone, PartialEq)]
+pub struct CallErr {
+    /// not reached at any address
+    pub offline: bool,
+    /// this friend is out for good: the host took them out (401) or the host's app has a new
+    /// certificate (an invite from before can never reach it again)
+    pub gone: bool,
+    /// the host's app's HTTP status when it answered (0: no answer)
+    pub status: u16,
+    pub why: String,
+}
+
+impl CallErr {
+    fn offline(why: String) -> Self {
+        CallErr { offline: true, gone: false, status: 0, why }
+    }
+}
+
 /// The host's app's answer: Ok(json) when it answered (an "error" in it is passed on as is),
-/// Err((offline, why)) when it couldn't be reached (offline) or refused
-pub fn call(j: &Joined, method: &str, path: &str, body: Option<&Value>) -> Result<Value, (bool, String)> {
-    let mut last = crate::i18n::Msg::new("coop.hostOffline", "Host offline: {{host}}'s Loner-Strike isn't reachable right now.").arg("host", &j.host).en();
+/// Err when it couldn't be reached (offline), refused (a status: a newer app's unknown path, a
+/// busy moment), or this friend is out (gone)
+pub fn call(j: &Joined, method: &str, path: &str, body: Option<&Value>) -> Result<Value, CallErr> {
+    let last = crate::i18n::Msg::new("coop.hostOffline", "Host offline: {{host}}'s Loner-Strike isn't reachable right now.").arg("host", &j.host).en();
     for a in &j.addresses {
         let Ok((base, c)) = crate::control::client::endpoint(a, crate::control::DEFAULT_PORT, &j.fingerprint) else { continue };
         let url = format!("{base}{path}");
@@ -179,22 +199,24 @@ pub fn call(j: &Joined, method: &str, path: &str, body: Option<&Value>) -> Resul
                 let status = r.status().as_u16();
                 let v: Value = crate::caps::read_up_to(r, "answer", MAX_REPLY as u64).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
                 if status == 401 {
-                    return Err((false, v["error"].as_str().unwrap_or("The host took you out of the clan.").chars().take(300).collect()));
+                    let why = v["error"].as_str().map(|e| e.chars().take(300).collect()).unwrap_or_else(|| crate::i18n::Msg::new("coop.takenOut", "The host took you out of the clan.").en());
+                    return Err(CallErr { offline: false, gone: true, status, why });
                 }
                 if status != 200 {
-                    return Err((false, v["error"].as_str().map(|e| e.chars().take(300).collect()).unwrap_or_else(|| crate::i18n::Msg::new("coop.refused", "The host's Loner-Strike refused.").en())));
+                    let why = v["error"].as_str().map(|e| e.chars().take(300).collect()).unwrap_or_else(|| crate::i18n::Msg::new("coop.refused", "The host's Loner-Strike refused.").en());
+                    return Err(CallErr { offline: false, gone: false, status, why });
                 }
                 return Ok(v);
             }
             Err(e) if crate::control::client::not_owner(&e) => {
-                last = crate::i18n::Msg::new("coop.newCertificate", "{{host}}'s Loner-Strike has a new security certificate since you joined (it was set up again, or the address is someone else's now). Ask them for a new invite.").arg("host", &j.host).en();
-                return Err((false, last));
+                let why = crate::i18n::Msg::new("coop.newCertificate", "{{host}}'s Loner-Strike has a new security certificate since you joined (it was set up again, or the address is someone else's now). Ask them for a new invite.").arg("host", &j.host).en();
+                return Err(CallErr { offline: false, gone: true, status: 0, why });
             }
             Err(e) if e.is_connect() || e.is_timeout() => continue,
             Err(_) => continue,
         }
     }
-    Err((true, last))
+    Err(CallErr::offline(last))
 }
 
 /// The view of a joined clan: live from the host's app, else the cache with "host offline"
@@ -217,7 +239,7 @@ pub fn view(id: &str) -> Result<Value, String> {
             Ok(json!({"online": true, "joined": public(&j), "view": v}))
         }
         Ok(v) => Ok(json!({"online": true, "joined": public(&j), "error": v["error"]})),
-        Err((offline, why)) => Ok(json!({"online": false, "offline": offline, "why": why, "joined": public(&j), "cache": j.cache})),
+        Err(e) => Ok(json!({"online": false, "offline": e.offline, "why": e.why, "joined": public(&j), "cache": j.cache})),
     }
 }
 
@@ -232,12 +254,12 @@ pub fn list() -> Vec<Value> {
 
 /// What a friend's app does in the clan: passed to the host's app, which decides
 pub fn act(id: &str, what: &str, body: &Value) -> Result<Value, String> {
-    const MAY: &[&str] = &["player", "ready", "say", "available", "crashed", "vote", "suggest", "offnight", "officer", "forget"];
+    const MAY: &[&str] = &["player", "ready", "say", "available", "crashed", "vote", "suggest", "offnight", "officer", "forget", "steam"];
     if !MAY.contains(&what) {
         return Err(crate::i18n::Msg::new("coop.badDo", "That isn't something the Co-op panel does.").en());
     }
     let j = get_joined(id).ok_or_else(|| crate::i18n::Msg::new("coop.notJoined", "That co-op clan isn't in your list any more.").en())?;
-    let v = call(&j, "POST", &format!("/api/coop/friend/{what}"), Some(body)).map_err(|(_, why)| why)?;
+    let v = call(&j, "POST", &format!("/api/coop/friend/{what}"), Some(body)).map_err(|e| e.why)?;
     if let Some(e) = v["error"].as_str() {
         return Err(e.chars().take(300).collect());
     }
@@ -255,7 +277,7 @@ pub fn card(id: &str, night: &str) -> Result<Vec<u8>, String> {
     if let Ok(b) = std::fs::read(&file) {
         return Ok(b);
     }
-    let v = call(&j, "POST", "/api/coop/friend/card", Some(&json!({"night": night}))).map_err(|(_, why)| why)?;
+    let v = call(&j, "POST", "/api/coop/friend/card", Some(&json!({"night": night}))).map_err(|e| e.why)?;
     if let Some(e) = v["error"].as_str() {
         return Err(e.chars().take(300).collect());
     }
@@ -287,7 +309,7 @@ fn trim_cards(dir: &std::path::Path, keep: usize) {
 /// shows anywhere)
 pub fn play(st: &Shared, id: &str, restart: bool) -> Result<Value, String> {
     let j = get_joined(id).ok_or_else(|| crate::i18n::Msg::new("coop.notJoined", "That co-op clan isn't in your list any more.").en())?;
-    let v = call(&j, "POST", "/api/coop/friend/join", None).map_err(|(_, why)| why)?;
+    let v = call(&j, "POST", "/api/coop/friend/join", None).map_err(|e| e.why)?;
     if let Some(e) = v["error"].as_str() {
         return Err(e.chars().take(300).collect());
     }
@@ -313,16 +335,25 @@ pub fn leave(id: &str) -> Result<Value, String> {
     let answer = call(&j, "POST", "/api/coop/friend/leave", None);
     let kept = match &answer {
         Ok(v) if v.get("error").is_none() => keep_after(&j, v),
-        // (already taken out: they leave the list all the same)
-        Err((false, _)) => json!({}),
         Ok(v) => return Err(v["error"].as_str().unwrap_or("").chars().take(300).collect()),
-        Err((true, why)) => return Err(why.clone()),
+        Err(e) => match leaving(e) {
+            Some(kept) => kept,
+            None => return Err(e.why.clone()),
+        },
     };
     edit(|all| {
         all.retain(|x| x.id != j.id);
         Ok(())
     })?;
     Ok(json!({"ok": true, "kept": kept}))
+}
+
+/// A leave the host's app didn't take: whether the clan goes from this friend's list anyway
+/// (Some: they're out for good, taken out or the host's app set up again) or stays (None: offline,
+/// or a refusal like a busy moment or an app that doesn't know the path; the host still counts
+/// them, so the list keeps the clan and Leave can be tried again)
+fn leaving(e: &CallErr) -> Option<Value> {
+    e.gone.then(|| json!({}))
 }
 
 fn hall_path() -> std::path::PathBuf {
@@ -389,8 +420,10 @@ pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, Strin
     let mut out = vec![];
     if let Some(v) = view {
         if let Some(r) = v.get("ready").filter(|r| r.is_object()) {
+            // (the night and when its check opened: a night id comes round again next season)
             let night = r["night"].as_str().unwrap_or("");
-            let key = format!("ready:{night}");
+            let since = r["since"].as_u64().or_else(|| v["next"]["at"].as_u64()).unwrap_or(0);
+            let key = format!("ready:{night}:{since}");
             if r["mine"].is_null() && v["next"]["in_five"].as_bool().unwrap_or(false) && !j.shown.contains(&key) {
                 let until = v["next"]["at"].as_u64().map_or(t, |at| at.max(t)) + 15 * 60;
                 out.push((key, crate::i18n::Msg::new("coop.note.ready", "{{clan}}: ready check for tonight vs {{vs}}. Open Loner-Strike to answer.").arg("clan", &j.clan).arg("vs", v["next"]["vs"].as_str().unwrap_or("")).en(), until));
@@ -398,9 +431,11 @@ pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, Strin
         }
     }
     let next = view.map(|v| v["next"].clone()).unwrap_or_else(|| j.cache.next.clone());
-    if let (Some(at), Some(night)) = (next["at"].as_u64(), next["id"].as_str()) {
+    // (the night's uid from a host's app that sends it, else its id; with its time either way: a
+    // night id comes round again next season)
+    if let (Some(at), Some(night)) = (next["at"].as_u64(), next["key"].as_str().or_else(|| next["id"].as_str())) {
         for (mins, k) in [(30u64, "remind30"), (0, "remind0")] {
-            let key = format!("{k}:{night}");
+            let key = format!("{k}:{night}:{at}");
             let when = at.saturating_sub(mins * 60);
             let until = if mins > 0 { at } else { at + 15 * 60 };
             if t >= when && t < until && !j.shown.contains(&key) {
@@ -416,10 +451,11 @@ pub fn due_notes(j: &Joined, view: Option<&Value>, t: u64) -> Vec<(String, Strin
     out
 }
 
-/// A due note as a Career notification moment (careernotify.rs): id coop:<key>, opens the clan
+/// A due note as a Career notification moment (careernotify.rs): id coop:<joined clan>:<key> (two
+/// clans' notes about their own "w3" are two notes), opens the clan
 pub fn note_moment(j: &Joined, key: &str, text: &str, until: u64) -> crate::career::alerts::Moment {
     crate::career::alerts::Moment {
-        id: format!("coop:{key}"),
+        id: format!("coop:{}:{key}", j.id),
         kind: "night".into(),
         career: j.id.clone(),
         group: format!("coop:{}", j.id),
@@ -535,7 +571,7 @@ async fn api_view(UrlPath(id): UrlPath<String>, on: On, phone: Phone) -> Reply {
     blocking(move || view(&id).map_or_else(err, ok)).await
 }
 
-async fn api_act(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: On, phone: Phone, Json(b): Json<Value>) -> Reply {
+async fn api_act(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: On, phone: Phone, Json(b): Json<Value>) -> Reply {
     if !from_panel(&headers) || !crate::server::owner(&on, &phone) {
         return forbidden();
     }
@@ -548,6 +584,14 @@ async fn api_act(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: On, phone
         let mut body = b.clone();
         if let Some(o) = body.as_object_mut() {
             o.remove("do");
+        }
+        // (their SteamID is the one this computer's Steam says, never one typed in)
+        if what == "steam" {
+            let steam = crate::servers::client(&st).and_then(|c| crate::steam::own_steamid(Some(c.hl.as_path()))).or_else(|| crate::steam::own_steamid(None)).unwrap_or_default();
+            if steam.is_empty() {
+                return err(crate::i18n::Msg::new("coop.noOwnSteam", "Steam didn't say your SteamID. Start Steam and sign in, then try again.").en());
+            }
+            body = json!({"steam": steam});
         }
         act(&id, &what, &body).map_or_else(err, ok)
     })
@@ -636,13 +680,16 @@ mod tests {
 
     #[test]
     fn ready_check_note_once_and_only_in_the_five() {
-        let v = json!({"ready": {"night": "w3", "mine": null}, "next": {"id": "w3", "vs": "Night Shift", "in_five": true}});
+        let v = json!({"ready": {"night": "w3", "since": 900, "mine": null}, "next": {"id": "w3", "vs": "Night Shift", "in_five": true}});
         let mut j = joined();
         let n = due_notes(&j, Some(&v), 1000);
         assert_eq!(n.len(), 1);
-        assert!(n[0].1.contains("Night Shift") && n[0].0 == "ready:w3");
-        j.shown.push("ready:w3".into());
+        assert!(n[0].1.contains("Night Shift") && n[0].0 == "ready:w3:900");
+        j.shown.push("ready:w3:900".into());
         assert!(due_notes(&j, Some(&v), 1000).is_empty(), "once");
+        // R-009: next season's week 3 has a ready check of its own
+        let again = json!({"ready": {"night": "w3", "since": 9_000_000, "mine": null}, "next": {"id": "w3", "key": "w3_c2", "vs": "Night Shift", "in_five": true}});
+        assert_eq!(due_notes(&j, Some(&again), 9_000_100).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["ready:w3:9000000"]);
         let answered = json!({"ready": {"night": "w3", "mine": "ready"}, "next": {"id": "w3", "in_five": true}});
         assert!(due_notes(&joined(), Some(&answered), 1000).is_empty());
         let bench = json!({"ready": {"night": "w3", "mine": null}, "next": {"id": "w3", "in_five": false}});
@@ -652,8 +699,11 @@ mod tests {
     #[test]
     fn a_note_is_a_night_moment_that_opens_the_clan() {
         let j = joined();
-        let m = note_moment(&j, "remind30:w4", "Basement Heroes plays x in 30 minutes.", 10_000);
-        assert_eq!((m.id.as_str(), m.kind.as_str(), m.career.as_str(), m.open.as_str(), m.until), ("coop:remind30:w4", "night", "cj-1", "coop:cj-1", 10_000));
+        let m = note_moment(&j, "remind30:w4:10000", "Basement Heroes plays x in 30 minutes.", 10_000);
+        assert_eq!((m.id.as_str(), m.kind.as_str(), m.career.as_str(), m.open.as_str(), m.until), ("coop:cj-1:remind30:w4:10000", "night", "cj-1", "coop:cj-1", 10_000));
+        // R-009: another clan's note with the same key is a note of its own
+        let other = Joined { id: "cj-2".into(), ..joined() };
+        assert_ne!(note_moment(&other, "remind30:w4:10000", "", 10_000).id, m.id);
         assert!(crate::deeplink::notice_address(&m.open));
         // (the Standard preset notifies for match nights)
         assert!(crate::career::alerts::wanted(&crate::career::alerts::Settings::default(), "standard", &m.kind));
@@ -665,9 +715,24 @@ mod tests {
         j.cache.next = json!({"id": "w4", "vs": "Sauna Rush", "at": 10_000});
         assert!(due_notes(&j, None, 10_000 - 31 * 60).is_empty());
         let n = due_notes(&j, None, 10_000 - 29 * 60);
-        assert_eq!(n.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["remind30:w4"]);
-        j.shown.push("remind30:w4".into());
-        assert_eq!(due_notes(&j, None, 10_000).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["remind0:w4"]);
+        assert_eq!(n.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["remind30:w4:10000"]);
+        j.shown.push("remind30:w4:10000".into());
+        assert_eq!(due_notes(&j, None, 10_000).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["remind0:w4:10000"]);
         assert!(due_notes(&j, None, 10_000 + 20 * 60).is_empty(), "not long after");
+        // R-009: next season's week 4 (another time, the night's uid from the host) reminds again
+        j.shown.push("remind0:w4:10000".into());
+        j.cache.next = json!({"id": "w4", "key": "w4_c2", "vs": "Sauna Rush", "at": 5_000_000});
+        assert_eq!(due_notes(&j, None, 5_000_000 - 29 * 60).iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), ["remind30:w4_c2:5000000"]);
+    }
+
+    /// R-036: Leave drops the clan from the list only when this friend is out for good
+    #[test]
+    fn leave_keeps_the_clan_unless_the_friend_is_really_out() {
+        let e = |offline: bool, gone: bool, status: u16| CallErr { offline, gone, status, why: "x".into() };
+        assert!(leaving(&e(false, true, 401)).is_some(), "taken out");
+        assert!(leaving(&e(false, true, 0)).is_some(), "the host's app set up again (new certificate)");
+        assert!(leaving(&e(false, false, 404)).is_none(), "a host's app without the path");
+        assert!(leaving(&e(false, false, 503)).is_none(), "busy");
+        assert!(leaving(&e(true, false, 0)).is_none(), "offline");
     }
 }

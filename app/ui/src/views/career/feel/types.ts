@@ -20,7 +20,9 @@ export type FeelResult = {
   hltv?: { peak: number; samples: [number, number][] };
 };
 export type Highlight = { round: number; kind: "ace" | "multi" | "clutch" | "entry" | "defuse"; who: string; n: number; at: number | null };
-export type ScrapNight = { night: string; kind: string; vs: string; score: [number, number]; map: string; pictures: string[]; lines: { kind: string; done: string; rewardText: string }[] };
+/** A scrapbook night: `night` is its uid (unique across seasons; the key to pick and delete it by),
+ *  `id` its id in its season; a past season's says its season and year and the opponent's name then */
+export type ScrapNight = { night: string; id?: string; kind: string; vs: string; vsName?: string; score: [number, number]; map: string; pictures: string[]; lines: { kind: string; done: string; rewardText: string }[]; past?: boolean; season?: string; year?: number };
 export type FeelView = {
   preset: "focused" | "standard" | "full";
   custom: boolean;

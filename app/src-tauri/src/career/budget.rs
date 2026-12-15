@@ -40,7 +40,8 @@ pub fn cap(c: &Career) -> u32 {
     (OPEN_CAP + by_div + cups + lans).min(super::rosters::BUDGET)
 }
 
-fn total(p: &super::save::Player) -> u32 {
+/// A player's five skills added up (what the cap holds)
+pub(crate) fn total(p: &super::save::Player) -> u32 {
     let s = &p.stats;
     s.aim as u32 + s.reflexes as u32 + s.nerve as u32 + s.teamwork as u32 + s.utility as u32
 }

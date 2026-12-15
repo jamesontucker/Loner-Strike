@@ -24,10 +24,10 @@ export type HostView = {
 export type FriendView = {
   career: { id: string; clan: string; tag: string; game: string; year: number; season: string; week: number; consequences: string; pace: string };
   host: string;
-  me: { id: string; name: string; officer: boolean; made: boolean; player: Card | null; /** what the bots remember from what you said in #clan (theirs alone: lockermem.rs) */ talked?: { id: number; who: string; kind: string; state: string; text: string }[] };
+  me: { id: string; name: string; officer: boolean; made: boolean; /** whether the host's app knows their SteamID (without it their player is a bot on co-op nights; an older host's app doesn't say) */ steam?: boolean; player: Card | null; /** what the bots remember from what you said in #clan (theirs alone: lockermem.rs) */ talked?: { id: number; who: string; kind: string; state: string; text: string }[] };
   roster: Card[];
   people: number;
-  next: { id: string; kind: string; vs: string; map: string; at: number | null; state: string; how: string; in_five: boolean } | null;
+  next: { id: string; /** the night's uid (unique across seasons) */ key?: string; kind: string; vs: string; map: string; at: number | null; state: string; how: string; in_five: boolean } | null;
   table: { name: string; division: string; rows: { clan: string; ours: boolean; played: number; won: number; lost: number; drawn: number; diff: number }[] } | null;
   results: { night: string; kind: string; vs: string; map: string; score: [number, number]; how: string; mine: { k: number; d: number; hs: number; adr: number; mvp: boolean } | null }[];
   clan: { n: number; who: string; name: string; key: string; args: Record<string, unknown> }[];

@@ -355,6 +355,8 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     if c.extra.get(super::curve::KEY).is_none() {
         super::curve::recover(&mut c, &std::fs::read_to_string(folder.join("journal.jsonl")).unwrap_or_default());
     }
+    // (an older save: its calendar's number and the scrapbook its earlier seasons lost, calendar.rs)
+    super::calendar::migrate(&mut c, folder);
     Some((c, copy))
 }
 

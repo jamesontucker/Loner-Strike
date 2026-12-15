@@ -1694,6 +1694,19 @@ fn career_talked_routes_follow_the_policy() {
         routes::Policy::Ask(w) => assert!(w.contains("remember from what you said"), "{w}"),
         other => panic!("a friend forgetting asks: {other:?}"),
     }
+    // R-007 / R-041: the host's game joining tonight's co-op night again, a friend sending their SteamID
+    match routes::policy("POST", "/api/career/c-1/coop", &json!({"do": "rejoin"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("co-op night that's on now"), "{w}"),
+        other => panic!("rejoining asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/career/c-1/coop", &json!({"do": "rejoin", "restart": true})) {
+        routes::Policy::Ask(w) => assert!(w.contains("close the game"), "{w}"),
+        other => panic!("rejoining with a restart asks: {other:?}"),
+    }
+    match routes::policy("POST", "/api/coop/joined/j1/act", &json!({"do": "steam"})) {
+        routes::Policy::Ask(w) => assert!(w.contains("SteamID"), "{w}"),
+        other => panic!("sending the SteamID asks: {other:?}"),
+    }
 }
 
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon
@@ -2005,7 +2018,7 @@ const BY_HAND: &[(&str, &[&str])] = &[
     ("/api/career/:id/feel", &["do", "night", "round", "set", "mute", "quakeLeague"]),
     ("/api/career/:id/more", &["do", "night", "what", "who", "freq", "off", "preset", "features", "custom", "index", "clan", "cup", "player", "quiet", "kind", "name", "on", "habit", "data", "made"]),
     ("/api/cmd", &["cmd", "args"]),
-    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind", "wait", "pings", "balance", "spectators"]),
+    ("/api/career/:id/coop", &["do", "on", "friend", "keep", "night", "binding", "game_address", "port", "addresses", "invite", "vote", "pick", "suggestion", "take", "why", "about", "options", "kind", "wait", "pings", "balance", "spectators", "restart"]),
     ("/api/coop/joined/:id/act", &["do", "do2", "night", "answer", "text", "vote", "pick", "kind", "name", "a", "b", "minutes", "numbers", "country", "age", "pos", "gun", "bio", "gender", "stats", "id"]),
     ("/api/gb/install", &["mod", "file", "section"]),
     ("/api/gb/uninstall", &["mod", "section"]),

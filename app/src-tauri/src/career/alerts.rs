@@ -280,7 +280,8 @@ pub fn reminder(c: &Career, night: &str, mins: u64, now: u64) -> Option<Moment> 
     } else {
         (msg("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at + super::pace::GRACE)
     };
-    Some(Moment { id: format!("remind:{}:{}", n.id, mins), kind: "night".into(), career: c.id.clone(), group: format!("night:{}", n.id), label: String::new(), title: title(c), body, open: open(&c.id, "night", &n.id), until })
+    // (by the night's uid: a night id comes round again next season, calendar.rs)
+    Some(Moment { id: format!("remind:{}:{}", super::calendar::uid(c, n), mins), kind: "night".into(), career: c.id.clone(), group: format!("night:{}", n.id), label: String::new(), title: title(c), body, open: open(&c.id, "night", &n.id), until })
 }
 
 /// Own pace's gentle nudge: the next night has waited a long time (once per night)
@@ -549,6 +550,11 @@ mod tests {
         let on = reminder(&c, "w1", 0, 10_000).unwrap();
         assert_eq!(on.until, 10_000 + super::super::pace::GRACE);
         assert_ne!(soon.id, on.id);
+        // next season's w1 is another night: another reminder (R-009's root, calendar.rs)
+        let mut next = c.clone();
+        next.extra.insert("calendar".into(), json!(2));
+        assert_eq!(reminder(&next, "w1", 30, 8_200).unwrap().id, "remind:w1_c2:30");
+        assert_eq!(soon.id, "remind:w1:30");
         // own pace: nothing until a long time without playing, then once for that night
         c.played = 1_000;
         assert!(idle(&c, 1_000 + IDLE - 1).is_none());

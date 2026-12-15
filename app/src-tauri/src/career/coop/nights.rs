@@ -31,6 +31,9 @@ struct Net {
 
 static NET: Mutex<Option<Net>> = Mutex::new(None);
 
+/// How long the host's game waits for the night's server to come up before joining by itself
+const HOST_JOIN_WAIT: u64 = 15 * 60;
+
 /// The co-op night of this career on the hidden server now (its night id), if one runs
 pub fn running(career: &str) -> Option<String> {
     let g = NET.lock().unwrap_or_else(|e| e.into_inner());
@@ -43,13 +46,42 @@ pub fn tonight_has(career: &str, mate: &str) -> bool {
     NET.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|n| n.career == career && n.mates.iter().any(|m| m == mate))
 }
 
+/// The host's own way into tonight's co-op night on this computer (port, password): his game
+/// joins it by itself once the server is up, and again with Join the night after a crash
+pub fn host_join(career: &str) -> Option<(u16, String)> {
+    running(career)?;
+    let g = NET.lock().unwrap_or_else(|e| e.into_inner());
+    g.as_ref().filter(|n| n.career == career).map(|n| (n.port, n.password.clone()))
+}
+
+/// The host's game joins tonight's co-op night (`restart`: closing a game that's open outside
+/// Steam first, once the person said so: servers::launch_join's need_restart_game)
+pub fn rejoin(st: &Shared, career: &str, game: &str, restart: bool) -> Result<Value, String> {
+    let (port, pw) = host_join(career).ok_or_else(|| crate::i18n::Msg::new("coop.noNightHost", "There's no co-op night on right now.").en())?;
+    let game = if game == "czero" { "czero" } else { "cstrike" };
+    crate::servers::launch_join(st, game, &format!("127.0.0.1:{port}"), Some(pw), false, restart, true, Vec::new())
+}
+
+/// Why a friend in the clan isn't one of tonight's people (people(): in the five, ready, and a
+/// SteamID the night's server knows them by)
+pub(super) fn not_tonight(c: &Career, m: &Mate) -> String {
+    let p = super::player_of(c, &m.id);
+    if p.is_none_or(|p| p.bench) {
+        return crate::i18n::Msg::new("coop.notTonight", "You aren't in tonight's five. Ask the host to put you in, then answer Ready.").en();
+    }
+    if m.steam.is_empty() {
+        return crate::i18n::Msg::new("coop.noSteamTonight", "The host's app doesn't know your SteamID, so your player is a bot tonight. Send it from the clan's page (Steam has to be running); it counts from the next night.").en();
+    }
+    crate::i18n::Msg::new("coop.notReadyTonight", "You didn't answer Ready for tonight, so your player is a bot tonight.").en()
+}
+
 /// A friend's app asking how to join tonight: only a friend playing tonight, only while it runs
 pub fn join_info(c: &Career, m: &Mate) -> Result<Value, String> {
     if running(&c.id).is_none() {
         return Err(crate::i18n::Msg::new("coop.noNight", "There's no co-op night on right now. The host starts it after the ready check.").en());
     }
     let g = NET.lock().unwrap_or_else(|e| e.into_inner());
-    let n = g.as_ref().filter(|n| n.career == c.id && n.mates.iter().any(|x| *x == m.id)).ok_or_else(|| crate::i18n::Msg::new("coop.notTonight", "You aren't in tonight's five. Ask the host to put you in, then answer Ready.").en())?;
+    let n = g.as_ref().filter(|n| n.career == c.id && n.mates.iter().any(|x| *x == m.id)).ok_or_else(|| not_tonight(c, m))?;
     let k = get(c);
     let address = (!k.game_address.is_empty()).then(|| k.game_address.clone());
     Ok(json!({"ok": true, "address": address, "port": n.port, "password": n.password, "game": c.game}))
@@ -269,11 +301,14 @@ pub fn start(st: &Shared, career: &str, night: &str) -> Result<Value, String> {
         (c, match_id, n.map.clone(), k.port, pw, mates, steams)
     };
     *NET.lock().unwrap_or_else(|e| e.into_inner()) = Some(Net { career: c.id.clone(), night: night.into(), match_id: match_id.clone(), password: pw.clone(), port, mates, steams, crashed: vec![] });
-    // the host's game joins once the server is up (it can take a minute, or a few the first time)
+    // the host's game joins once the server is up (it can take a minute, or many the first time:
+    // waited for while the run is preparing or starting, 15 minutes at most; Join the night on the
+    // night's card is there after that, or after a crash)
     let st2 = st.clone();
     let game = c.game.clone();
     std::thread::spawn(move || {
-        for _ in 0..240 {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(HOST_JOIN_WAIT);
+        while std::time::Instant::now() < deadline {
             std::thread::sleep(std::time::Duration::from_secs(1));
             let p = crate::tools::health::career_progress();
             let phase = p.as_ref().map(|p| p["run"]["phase"].as_str().unwrap_or("").to_string()).unwrap_or_default();

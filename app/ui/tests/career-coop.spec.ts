@@ -62,6 +62,8 @@ function host() {
           case "ready-start": hv.ready = { night: b.night, since: Math.floor(Date.now() / 1000), due: 0, late: false, missing: [] }; return { ok: true };
           case "ready-wait": if (hv.ready) hv.ready.late = false; return { ok: true };
           case "start-night": hv.server = { night: b.night }; return { ok: true };
+          // (the game open outside Steam: it has to be closed first, servers::launch_join)
+          case "rejoin": return b.restart ? { ok: true } : { ok: true, need_restart_game: true };
           case "remove": hv.friends = []; return { ok: true };
           case "vote-open": hv.votes.unshift({ id: "v9", kind: "plan", night: "", about: String(b.about), options: b.options as string[], count: [0, 1], picked: null }); return { ok: true, id: "v9" };
           case "vote-close": hv.votes = hv.votes.map((v) => (v.id === b.vote ? { ...v, picked: b.pick } : v)); return { ok: true };
@@ -132,12 +134,16 @@ test.describe("the host", () => {
     await card.getByRole("button", { name: /Start the co-op night/ }).click();
     await expect.poll(() => h.posts.find(([, b]) => b.do === "start-night")?.[1].night).toBe("scrim1");
     await expect(card).toContainText("The co-op night is on", { timeout: 8000 });
+    // R-007: his game crashed: Join the night again (closing the game open outside Steam, in the same action)
+    await card.locator("[data-coop-rejoin]").getByRole("button", { name: "Join the night" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Close and join" }).click();
+    await expect.poll(() => h.posts.filter(([, b]) => b.do === "rejoin").map(([, b]) => !!b.restart)).toEqual([false, true]);
   });
 });
 
 /** The friend's app: the clans they play in, one clan's view through the host's app */
 function friendApp() {
-  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false, talked: [] as { id: number; who: string; kind: string; state: string; text: string }[] };
+  const state = { joined: [] as Body[], online: true, made: false, ready: null as Body | null, server: false, said: [] as string[], officer: false, talked: [] as { id: number; who: string; kind: string; state: string; text: string }[], steam: true, gameOpen: false };
   const card = { id: "coop-m1", name: "Kev", game_name: "[bH]Kev", pos: "entry", gun: "ak47", age: 24, region: "uk", bench: false, human: true, form: "steady", mark: "+", stats: { aim: 58, reflexes: 55, nerve: 50, teamwork: 52, aggression: 70, utility: 45 }, morale: 0, bio: null, drift: { aim: 1 }, memories: [] };
   const roster = () => [
     { id: "leek", name: "Leek", game_name: "[bH]Leek", pos: "support", gun: "m4a1", age: 22, region: "us", bench: false, human: false, form: "steady", mark: "" },
@@ -148,7 +154,7 @@ function friendApp() {
   const view = () => ({
     career: { id: "c-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", year: 2004, season: "spring", week: 6, consequences: "standard", pace: "own" },
     host: "Gizmo",
-    me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, player: state.made ? card : null, talked: state.talked },
+    me: { id: "m1", name: "Kev", officer: state.officer, made: state.made, steam: state.steam, player: state.made ? card : null, talked: state.talked },
     roster: roster(), people: state.made ? 2 : 1,
     next: { id: "w6", kind: "match", vs: "Night Shift", map: "de_dust2", at: null, state: "next", how: "", in_five: state.made },
     table: { name: "Dial Tone League", division: "open", rows: [{ clan: "Night Shift", ours: false, played: 5, won: 4, lost: 1, drawn: 0, diff: 30 }, { clan: "Basement Heroes", ours: true, played: 5, won: 3, lost: 2, drawn: 0, diff: 12 }] },
@@ -185,9 +191,10 @@ function friendApp() {
         if (b.do === "ready") state.ready = { night: "w6", since: 0, wait: 3, mine: b.answer, answers: [{ name: "Kev", answer: b.answer }] };
         if (b.do === "say") state.said.push(String(b.text));
         if (b.do === "forget") state.talked = state.talked.filter((m) => b.id !== undefined && m.id !== b.id);
+        if (b.do === "steam") state.steam = true;
         return { ok: true };
       }
-      if (path === "/api/coop/joined/cj-1/play") return { ok: true };
+      if (path === "/api/coop/joined/cj-1/play") return state.gameOpen && !b.restart ? { ok: true, need_restart_game: true } : { ok: true };
       return { ok: true };
     },
   };
@@ -223,6 +230,29 @@ test.describe("stage 2", () => {
 });
 
 test.describe("the friend", () => {
+  // R-011: the game open outside Steam: Close and join sends the restart (the busy lock dropped it before);
+  // R-041: no SteamID at join: a plain note and Send my SteamID
+  test("Close and join restarts the game; a missing SteamID is said and can be sent", async ({ page }) => {
+    const f = friendApp();
+    f.state.joined = [{ id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: { next: null, card: null, as_of: 0 } }];
+    f.state.made = true;
+    f.state.steam = false;
+    f.state.server = true;
+    f.state.gameOpen = true;
+    const { errors } = await open(page, { section: "career", handle: f.handle });
+    await page.locator("section[data-coop-joined]").getByRole("button", { name: "Open" }).click();
+    const clan = page.locator("[data-coop-friend]");
+    const note = clan.locator("[data-coop-nosteam]");
+    await expect(note).toContainText("doesn't know your SteamID", { timeout: 9000 });
+    await note.getByRole("button", { name: "Send my SteamID" }).click();
+    await expect.poll(() => f.posts.some(([, b]) => b.do === "steam")).toBe(true);
+    await expect(note).toHaveCount(0, { timeout: 9000 });
+    await clan.locator("[data-coop-join]").getByRole("button", { name: "Join the night" }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Close and join" }).click();
+    await expect.poll(() => f.posts.filter(([p]) => p.endsWith("/play")).map(([, b]) => !!b.restart)).toEqual([false, true]);
+    expect(errors).toEqual([]);
+  });
+
   test("joins with an invite, makes a player, answers the ready check, joins the night, talks in #clan", async ({ page }) => {
     test.setTimeout(40_000);
     const f = friendApp();
