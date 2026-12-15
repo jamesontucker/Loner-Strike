@@ -617,6 +617,102 @@ pub fn texlights_to_rad(doc: &crate::editor::doc::MapDocument) -> (Option<crate:
     (Some(d), rad, skipped)
 }
 
+// ---- compiler-only entities out of the finished map ----------------------------------------
+
+/// Point entities only the compiler reads that it leaves in the map (the game DLL prints "Can't
+/// init <class>" for each): VIS's info_overview_point and info_portal, RAD's per-texture ones,
+/// and info_compile_parameters, which every stage reads. Checked with a real compile
+/// (real_compile_editor_parity). The others SDHLT deals with itself: CSG deletes info_hullshape
+/// and turns light_surface, light_shadow, light_bounce and info_sunlight into game entities;
+/// info_texlights goes to <map>.rad before the compile (`texlights_to_rad`). Removed after the
+/// last stage (`strip_compiler_entities`), so VIS and RAD still see them.
+pub const COMPILER_ONLY: &[&str] = &[
+    "info_compile_parameters",
+    "info_overview_point",
+    "info_portal",
+    "info_minlights",
+    "info_smoothvalue",
+    "info_translucent",
+    "info_angularfade",
+    // (RAD reads it like the other per-texture ones)
+    "info_chopscale",
+];
+
+/// The entity blocks of an entity lump as byte ranges, with each one's classname. Quote-aware
+/// (a value such as a decal name "{scorch1" holds a brace) and byte-exact (the lump is in the
+/// game's code page, not UTF-8).
+fn entity_blocks(text: &[u8]) -> Vec<(usize, usize, Vec<u8>)> {
+    let (mut out, mut quote, mut start, mut strings) = (Vec::new(), false, None, Vec::<Vec<u8>>::new());
+    let mut cur: Option<usize> = None;
+    for (i, &c) in text.iter().enumerate() {
+        match c {
+            b'"' => {
+                if quote {
+                    strings.push(text[cur.take().unwrap_or(i)..i].to_vec());
+                } else {
+                    cur = Some(i + 1);
+                }
+                quote = !quote;
+            }
+            b'{' if !quote => {
+                start = Some(i);
+                strings.clear();
+            }
+            b'}' if !quote => {
+                if let Some(s) = start.take() {
+                    let class = strings.chunks(2).find(|kv| kv.len() == 2 && kv[0] == b"classname").map(|kv| kv[1].clone()).unwrap_or_default();
+                    out.push((s, i + 1, class));
+                }
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Removes the compiler-only entities (COMPILER_ONLY) from a built map's entity lump, in place
+/// (the lump only gets shorter: the rest of the file doesn't move). Returns the classnames
+/// removed, one per entity.
+pub fn strip_compiler_entities(bsp: &Path) -> Result<Vec<String>, String> {
+    use crate::goldsrc::bsp;
+    let mut b = std::fs::read(bsp).map_err(|e| e.to_string())?;
+    if b.len() as u64 > crate::goldsrc::MAX_BSP {
+        return Err("map too big".into());
+    }
+    let lumps = bsp::header(&b).map_err(|e| e.to_string())?;
+    let l = lumps[0];
+    let (o, n) = (l.offset as usize, l.length as usize);
+    let text = b[o..o + n].to_vec();
+    let mut kept = Vec::with_capacity(n);
+    let mut removed = Vec::new();
+    let mut last = 0;
+    for (s, e, class) in entity_blocks(&text) {
+        let c = String::from_utf8_lossy(&class).to_ascii_lowercase();
+        if COMPILER_ONLY.contains(&c.as_str()) {
+            kept.extend_from_slice(&text[last..s]);
+            // (and the line end after the block)
+            last = if text.get(e) == Some(&b'\n') { e + 1 } else { e };
+            removed.push(c);
+        }
+    }
+    if removed.is_empty() {
+        return Ok(removed);
+    }
+    kept.extend_from_slice(&text[last..]);
+    // the lump ends in a NUL; what's left of the old space is zeroed
+    while kept.last() == Some(&0) {
+        kept.pop();
+    }
+    kept.push(0);
+    b[o..o + n].fill(0);
+    b[o..o + kept.len()].copy_from_slice(&kept);
+    b[8..12].copy_from_slice(&(kept.len() as u32).to_le_bytes());
+    let tmp = bsp.with_extension("bsp.tmp");
+    std::fs::write(&tmp, &b).map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, bsp).map_err(|e| e.to_string())?;
+    Ok(removed)
+}
+
 // ---- info_compile_parameters in the map ------------------------------------------------------
 
 /// The compiler reads an info_compile_parameters entity in the map, and its settings win over
@@ -648,6 +744,28 @@ pub fn apply_map_params(doc: &crate::editor::doc::MapDocument, r: &Recipe) -> Re
             None | Some("1") => e.set("hlbsp", "1"),
             Some("2") => return Err(crate::i18n::Msg::new("tools.compileProfiles.paramsLeakOnly", "The map's info_compile_parameters asks BSP for a leak-only run, which makes no map. Set Map (BSP) to Normal on it.").en()),
             Some(_) => return Err(crate::i18n::Msg::new("tools.compileProfiles.paramsBspOff", "The map's info_compile_parameters turns BSP off, so no map would be made. Set Map (BSP) to Normal on it.").en()),
+        }
+        // CSG and BSP read these whether they're set or not (a missing one is 0: cliptype 0 is
+        // "smallest", not the default): filled in from the profile, so the profile's choice stands
+        let csg = r.flags(Stage::Csg).to_vec();
+        let bsp = r.flags(Stage::Bsp).to_vec();
+        let has = |f: &[String], s: &str| f.iter().any(|x| x == s);
+        let clip = csg.iter().position(|x| x == "-cliptype").and_then(|i| csg.get(i + 1)).map(|v| match v.as_str() {
+            "smallest" => "0",
+            "normalized" => "1",
+            "precise" => "3",
+            "legacy" => "4",
+            _ => "2",
+        });
+        for (key, want) in [
+            ("cliptype", clip.unwrap_or("2")),
+            ("noclipeconomy", if has(&csg, "-clipeconomy") { "1" } else { "0" }),
+            ("noskyclip", if has(&csg, "-noskyclip") { "1" } else { "0" }),
+            ("nocliphull", if has(&csg, "-noclip") || has(&bsp, "-noclip") { "1" } else { "0" }),
+        ] {
+            if val(e, key).is_none() {
+                e.set(key, want);
+            }
         }
         for (key, want, stage) in [("hlvis", vis_want, Stage::Vis), ("hlrad", rad_want, Stage::Rad)] {
             match val(e, key).as_deref() {
@@ -868,6 +986,12 @@ mod tests {
         let (m, r2, notes) = apply_map_params(&d, &r).unwrap();
         let e = &m.unwrap().entities[&id];
         assert_eq!((e.get("hlcsg"), e.get("hlbsp"), e.get("hlvis"), e.get("hlrad")), (Some("1"), Some("1"), Some("3"), Some("2")), "filled in to match Final");
+        assert_eq!((e.get("cliptype"), e.get("noclipeconomy"), e.get("noskyclip"), e.get("nocliphull")), (Some("2"), Some("0"), Some("0"), Some("0")), "the compiler's defaults, not 0 = smallest");
+        let mut p = builtin(Preset::Normal);
+        p.switches.csg = "-cliptype precise -clipeconomy".into();
+        let (m, _, _) = apply_map_params(&d, &recipe(&p, None).unwrap()).unwrap();
+        let m = m.unwrap();
+        assert_eq!((m.entities[&id].get("cliptype"), m.entities[&id].get("noclipeconomy")), (Some("3"), Some("1")));
         assert_eq!(r2.stages.len(), 4);
         assert_eq!(notes.len(), 1);
         assert_eq!(d.entities[&id].get("hlvis"), None, "the document itself isn't changed");
@@ -918,5 +1042,32 @@ mod tests {
         assert!(rad.contains("\n+0~LIGHT3A 10000\n") && rad.contains("\n~SPOTRED 255 0 0 4000\n"), "{rad}");
         assert_eq!(skipped, vec!["BAD".to_string()]);
         assert!(d.entities.contains_key(&id), "the document keeps it");
+    }
+
+    #[test]
+    fn compiler_only_entities_leave_the_finished_map() {
+        use crate::goldsrc::bsp;
+        // a minimal map file: the header and an entity lump
+        let ents = b"{\n\"classname\" \"worldspawn\"\n\"wad\" \"x.wad\"\n}\n{\n\"classname\" \"info_overview_point\"\n\"origin\" \"0 0 0\"\n}\n{\n\"classname\" \"infodecal\"\n\"texture\" \"{scorch1\"\n}\n{\n\"classname\" \"INFO_MINLIGHTS\"\n\"~LIGHT\" \"0.5\"\n}\n{\n\"classname\" \"light\"\n\"message\" \"caf\xe9\"\n}\n\0";
+        let mut b = vec![0u8; bsp::HEADER_SIZE];
+        b[0..4].copy_from_slice(&bsp::VERSION.to_le_bytes());
+        b[4..8].copy_from_slice(&(bsp::HEADER_SIZE as u32).to_le_bytes());
+        b[8..12].copy_from_slice(&(ents.len() as u32).to_le_bytes());
+        for i in 1..bsp::LUMPS {
+            b[4 + i * 8..8 + i * 8].copy_from_slice(&((bsp::HEADER_SIZE + ents.len()) as u32).to_le_bytes());
+        }
+        b.extend_from_slice(ents);
+        let dir = std::env::temp_dir().join(format!("ls-strip-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("m.bsp");
+        std::fs::write(&p, &b).unwrap();
+        let removed = strip_compiler_entities(&p).unwrap();
+        assert_eq!(removed, vec!["info_overview_point".to_string(), "info_minlights".to_string()]);
+        let out = std::fs::read(&p).unwrap();
+        assert_eq!(out.len(), b.len(), "nothing else moves");
+        let lump = &bsp::read_lumps(&p, &[0]).unwrap()[0];
+        assert_eq!(lump, b"{\n\"classname\" \"worldspawn\"\n\"wad\" \"x.wad\"\n}\n{\n\"classname\" \"infodecal\"\n\"texture\" \"{scorch1\"\n}\n{\n\"classname\" \"light\"\n\"message\" \"caf\xe9\"\n}\n\0");
+        assert!(strip_compiler_entities(&p).unwrap().is_empty(), "nothing left to strip");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

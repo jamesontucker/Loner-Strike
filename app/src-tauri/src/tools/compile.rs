@@ -2129,6 +2129,14 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     if !bsp.is_file() {
         return Err(crate::i18n::Msg::new("tools.compile.compilerDidntMakeBsp", "The compiler didn't make a .bsp. The log says what it found.").en().into());
     }
+    // (entities only the compiler reads come out of the game's map: no "Can't init" lines in the game)
+    match super::compileprofiles::strip_compiler_entities(&bsp) {
+        Ok(removed) if !removed.is_empty() => note(&format!("Left out of the game's map (only the compiler reads them): {}.", removed.join(", "))),
+        Ok(_) => {}
+        Err(e) => {
+            with_job(|j| j.problems.push(Problem { level: "warning".into(), kind: "other".into(), message: format!("The compiler's own entities couldn't be taken out of the map ({e}); the game prints a harmless line for each."), ..Default::default() }));
+        }
+    }
     // (what's left of the work besides the map, the .map and the logs)
     for ext in ["p0", "p1", "p2", "p3", "b0", "b1", "b2", "b3", "wa_", "hsz", "pln", "ext", "prt", "lin", "pts"] {
         let _ = std::fs::remove_file(base.with_extension(ext));
@@ -3428,6 +3436,25 @@ mod tests {
         decal.set("texture", "{scorch1");
         decal.set("origin", "512 0 64");
         d.insert_entity(decal);
+        // every compiler-only point entity (left out of the game's map after the last stage)
+        for (class, keys) in [
+            ("info_compile_parameters", vec![("hlvis", "3"), ("hlrad", "2")]),
+            ("info_overview_point", vec![("origin", "0 0 64")]),
+            ("info_portal", vec![("origin", "0 0 64"), ("target", "nowhere")]),
+            ("info_minlights", vec![("OUT_WALL5", "0.1")]),
+            ("info_smoothvalue", vec![("OUT_WALL5", "30")]),
+            ("info_translucent", vec![("OUT_WALL5", "0")]),
+            ("info_angularfade", vec![("OUT_WALL5", "1")]),
+            ("info_sunlight", vec![("origin", "0 0 128"), ("pitch", "-45"), ("_light", "255 255 255 100")]),
+            ("light_surface", vec![("origin", "0 0 128"), ("_tex", "OUT_WALL5"), ("_light", "255 255 255 10"), ("convertto", "light")]),
+            ("light_shadow", vec![("origin", "0 0 96"), ("convertto", "light")]),
+        ] {
+            let mut e = Entity::new(class);
+            for (k, v) in keys {
+                e.set(k, v);
+            }
+            d.insert_entity(e);
+        }
         // (one the game doesn't have: a hidden server says so for this one only, LS_PARITY_OUT)
         let mut bad = Entity::new("infodecal");
         bad.set("texture", "{nosuchdecal");
@@ -3438,6 +3465,10 @@ mod tests {
         let e = ents_text(&bsp);
         assert!(e.contains("\"classname\" \"infodecal\"") && e.contains("\"texture\" \"{scorch1\""), "the decal is in the map: {e}");
         assert!(e.contains("\"skyname\" \"backalley\""), "the sky is the map's: {e}");
+        // (SDHLT's own handling of the rest: none of these is left either)
+        let left: Vec<&str> = crate::tools::compileprofiles::COMPILER_ONLY.iter().copied().chain(["info_hullshape", "info_texlights", "light_surface", "light_shadow", "light_bounce", "info_sunlight"]).filter(|c| e.contains(&format!("\"classname\" \"{c}\""))).collect();
+        assert!(left.is_empty(), "compiler-only entities in the game's map: {left:?}");
+        println!("compiler-only entities: {}", log.lines().find(|l| l.starts_with("Left out of the game's map")).unwrap_or("none left by SDHLT"));
         for line in ["-cliptype precise", "> sdHLBSP -low -threads 2 -chart", "> sdHLVIS -low -threads 2 -full", "> sdHLRAD -low -threads 2 -extra -bounce 2 -smooth 50 -texchop 16"] {
             assert!(log.contains(line), "{line} in the log:\n{log}");
         }
