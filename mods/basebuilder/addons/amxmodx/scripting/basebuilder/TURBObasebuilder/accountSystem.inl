@@ -119,12 +119,12 @@ public readPassword(id){
 	replace_all(szArg, sizeof(szArg) - 1, " ", "");
 	
 	if( strlen(szArg) < 3 ){
-		chatPrint(id, PREFIX_NORMAL, "That password is too short^3 ( 11 characters at most )" );
+		chatPrint(id, PREFIX_NORMAL, "That password is too short^3 ( 3 to 11 characters )" );
 		mainMenuAccount(id);
 		return PLUGIN_HANDLED;
 	}
 	if( strlen(szArg) > 11 ){
-		chatPrint(id, PREFIX_NORMAL, "That password is too long" );
+		chatPrint(id, PREFIX_NORMAL, "That password is too long^3 ( 3 to 11 characters )" );
 		mainMenuAccount(id);
 		return PLUGIN_HANDLED;
 	}
