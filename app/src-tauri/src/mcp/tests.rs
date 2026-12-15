@@ -2820,11 +2820,11 @@ fn switching_off_app_updates_is_the_persons() {
 #[test]
 fn browser_join_that_closes_the_game_says_so() {
     let plain = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015"}));
-    let routes::Policy::Ask(q) = plain else { panic!("{plain:?}") };
+    let routes::Policy::Ask(q) = &plain else { panic!("{plain:?}") };
     assert!(!q.contains("close"), "{q}");
     for restart in [json!(true), json!("yes")] {
         let p = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015", "restart": restart}));
-        let routes::Policy::Ask(q) = p else { panic!("{p:?}") };
+        let routes::Policy::Ask(q) = &p else { panic!("{p:?}") };
         assert!(q.contains("close your open game") && q.contains("unsaved"), "{q}");
     }
 }
@@ -2842,12 +2842,12 @@ fn coach_keeping_fewer_recordings_asks() {
     }
     for lower in lowers {
         let p = routes::policy("POST", "/api/coach/settings", &lower);
-        let routes::Policy::Ask(q) = p else { panic!("{lower}: {p:?}") };
+        let routes::Policy::Ask(q) = &p else { panic!("{lower}: {p:?}") };
         assert!(q.contains("deleted for good"), "{q}");
     }
     let p = routes::policy("POST", "/api/coach/settings", &json!({"cap_mb": 50}));
     if now.cap_mb > 50 {
-        let routes::Policy::Ask(q) = p else { panic!("{p:?}") };
+        let routes::Policy::Ask(q) = &p else { panic!("{p:?}") };
         assert!(q.contains("within 50 MB"), "{q}");
     }
 }
@@ -2867,7 +2867,7 @@ async fn saving_over_your_own_drill_asks() {
     std::fs::write(&file, json!({"id": id, "name": "My \"banana\" smokes \u{202E}", "kind": "aim", "map": "de_dust2"}).to_string()).unwrap();
     for path in ["/api/practice/drills/save", "/api/practice/routes/de_dust2"] {
         let p = routes::policy("POST", path, &json!({"id": id, "name": "Agent's", "kind": "aim", "map": "de_dust2"}));
-        let routes::Policy::Ask(q) = p else { panic!("{path}: {p:?}") };
+        let routes::Policy::Ask(q) = &p else { panic!("{path}: {p:?}") };
         assert!(q.contains("save over your practice drill") && !q.contains('\u{202E}'), "{q}");
     }
     // the typed tool asks too
