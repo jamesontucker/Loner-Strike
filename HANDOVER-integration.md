@@ -1487,7 +1487,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   - seaside: real stuck is at the bar, not clearly under it (mine field berth, 1500 -1300 hops, the 416 ledge, the belt's slope).
 
 - **c13 review fixes: fix2-120** (review Batch 2: Career co-op, feel, play coach; ~/loner-strike-bench/REVIEW-2.0.md). Branch fix2-120
-  off cut12-120 2d769c6f6, **tip 23d560cab** (5 commits; worktree ~/loner-strike-fix2; PC tree S:\ls-agents\fix2 with warm target).
+  off cut12-120 2d769c6f6, **tip 21dffe602** (6 commits; worktree ~/loner-strike-fix2; PC tree S:\ls-agents\fix2 with warm target).
   **Fixed (all 9):** root of R-008/R-009/R-010: new career/calendar.rs: `extra.calendar` numbers each season's calendar and every night
   has a career-wide uid (`w3` in the first calendar, `w3_c2` in the second; Night.id itself unchanged so fixtures/lookups stay). Uids key
   the scrapbook files, the host's Real time reminder ids (`remind:<uid>:<mins>`) and co-op cards. ladder::next_season, takeover and a
@@ -1512,6 +1512,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   30/30 (new: host rejoin with Close and join, friend Close and join + Send my SteamID, scrapbook past seasons). New cargo tests:
   calendar (2), coop co_op_cards_of_two_seasons_are_two_cards, grenade_practice_stays_inside_the_budget,
   a_friend_without_a_steamid_can_send_it_once, friend leave/R-009 keys, alerts uid, playcoach a_review_that_cant_be_written_keeps_the_recording.
+  The gates ran on 23d560cab; the tip 21dffe602 only swaps `map_or(true, ..)` for `is_none_or(..)` in apply_offnight (a clippy
+  nit). Its re-run waited behind other slots and gave way to integration-c12, so please run it in the cut. Clippy -D warnings
+  isn't clean on cut12 itself (1,400+ errors before this branch); nothing new from this branch.
 
 - **c13 review fixes: fix1-120** (REVIEW-2.0 Batch 1 + Batch 8, fix1 agent, 2026-12-14): **fix1-120 cb359a253**, 17 commits on
   cut12-120 2d769c6f6 (local, never pushed; worktree ~/loner-strike-fix1; PC tree S:\ls-agents\fix1\repo, target removed).
