@@ -104,7 +104,7 @@ table. Effort: small.
 **M6. The toolbar is crowded and wraps in the wrong place.**
 At 1440 px the map, the bots field and Playtest (the main action) wrap to a second row, apart from Compile and Test run. The
 bots field is a bare "9" with no visible label. Bookmarks (nine identical "Keep this view as N" items) and Versions take
-top-level buttons. The page header ("History" + "Focus" + the BETA line) is a second history that sits above "Versions".
+top-level buttons. The page header ("History" + "Focus" + the old status line) is a second history that sits above "Versions".
 Shots: `shots/13c-toolbar.png`, `shots/27-bookmarks.png`.
 Fix: use one row of Undo/Redo · Find · View (Tidy up, Bookmarks, Minimap) · Versions, and on the right Compile ✓ · Test run ·
 [map ▾] [9 bots] **Playtest**. Label it "bots". Let users name bookmarks, and list the saved ones in the menu.

@@ -99,7 +99,7 @@ computer (we already know the game folders), plus `sdhlt.wad` for tool textures.
 
 ### 2.4 Honest 1.0.0 scope
 
-- **Feasible for 1.0.0 (Beta):** the editor core here, `.map` import/export, live checks, and a
+- **Feasible for 1.0.0:** the editor core here, `.map` import/export, live checks, and a
   compile button that runs SDHLT as an optional download (Windows native, Mac via CrossOver),
   with a progress bar, the log in a drawer, and the leak line drawn from `name.lin` (a list of
   points; trivial to parse). Then "Play it": copy the `.bsp` to `cstrike/maps` and launch with

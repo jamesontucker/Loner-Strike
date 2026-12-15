@@ -1,4 +1,4 @@
-# Map editor coverage sweep (1.0, Beta)
+# Map editor coverage sweep (1.0)
 
 QA, 2026-11-14. Goal: every editor tool, menu command, key, panel and setting used at least once, its
 effect checked (document, selection, view, file written, dialog shown) and Undo checked where it applies.

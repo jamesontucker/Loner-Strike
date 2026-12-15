@@ -145,7 +145,7 @@ The full list:
 
 ## 1.1.0
 
-Loner-Strike on Linux and the Steam Deck (beta), smarter bots, and Hackers:
+Loner-Strike on Linux and the Steam Deck, smarter bots, and Hackers:
 - Linux and the Steam Deck: setup, play, servers on your computer and the map editor, native or with Proton
 - Smarter, more human bot movement
 - Hackers is a hacking server: every bot cheats, each its own way
@@ -153,7 +153,7 @@ Loner-Strike on Linux and the Steam Deck (beta), smarter bots, and Hackers:
 - Maps like the editor's starter room now count as learned by the bots
 - The app could open to a white square on a black window (Windows, after updating)
 
-### Linux and the Steam Deck (beta)
+### Linux and the Steam Deck
 - Downloads: an AppImage for any 64-bit Linux and the Steam Deck, a .deb for Ubuntu, Mint and Pop!_OS, and an .rpm for Fedora and Nobara. All three update from the app.
 - Works with Steam's own Counter-Strike and Condition Zero, native or with Proton turned on: setup puts in the mods for both, so you can switch any time. Steam is found in its usual places, Flatpak and Snap included.
 - Play, the in-game menus, bots, the Game Mode Studio, the map editor and its compiler, and servers on your computer, all on Linux.
@@ -191,7 +191,7 @@ Loner-Strike on Linux and the Steam Deck (beta), smarter bots, and Hackers:
 - Uninstalling also removes the backups and logs Loner-Strike wrote while in use.
 
 ### Tools
-- Out of beta: Map doctor, Map simulator, Nav fixer, Callouts, Radar maker, Crosshair & config, Bot people, Demos, Textures & models and Community. The map editor, Game Mode Studio, Creature Studio and Plugin Studio stay in beta for now.
+- Finished: Map doctor, Map simulator, Nav fixer, Callouts, Radar maker, Crosshair & config, Bot people, Demos, Textures & models and Community. The map editor, Game Mode Studio, Creature Studio and Plugin Studio followed in 2.0.
 
 ### Game Mode Studio and Creature Studio
 - The Test run tab has its own start button, and Help reads "Help" in the narrow layout's More menu.
