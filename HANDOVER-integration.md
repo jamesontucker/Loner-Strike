@@ -1633,6 +1633,45 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     export); mcp_route_coverage ok; clippy: no finding on changed lines (the tree's baseline otherwise); i18n-rust --check ok. Linux-only test the_owners_moved_folders_are_followed_only_where_safe can't build on the
     Windows PC; its exact scenario ran on the bench as a script against the extracted programs: all pass, cut12's fail 11.
     tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2, pictures checked.
+- **c13 review fixes: fix4-120** (review batch 4, AI Conversation / voice / downloads; fix4-120 agent, 2026-12-14): branch
+  **fix4-120 075109c94** off cut12-120 2d769c6f6 (9 commits: one per finding, R-018+R-047 together, plus a test fix for R-052; worktree ~/loner-strike-fix4; PC tree S:\ls-agents\fix4 with a warm
+  target). Findings from ~/loner-strike-bench/REVIEW-2.0.md, all 9 fixed, none skipped:
+  - **R-018** downloads::cancel(dest, within) + part_path(): stops a download going or paused (hold, between chunks, retry wait,
+    before the rename), deletes its .part, a fetch waiting behind it gives up too. botvoice live remove_model cancels until
+    fetch_model's thread ends, deletes the real `<file>.gguf.part` (it deleted `<file>.part`), errors if still stopping.
+  - **R-047** ENOSPC/ERROR_DISK_FULL with the space check seeing room: the WAITS backoff, then it stops with the reason (no more
+    reconnect per write). Test hook FULL_WRITES (cfg(test)).
+  - **R-017** settings `orders_declined` (Remove sets it, "Get it now?" = !yes, Download/size clears it); orders::watch never fetches
+    while declined nor before a 1.1 user answers the question; wanted-list restart drops it; voice/AI installs don't bring it along;
+    Remove cancels both sizes and deletes their parts. Settings > Downloads & features: order model Download button (it had none once removed).
+  - **R-049** smartchat api_remove deletes only that model's file + part; llama.cpp and its download go (runtime::remove_runtime,
+    never models/) only with no model left and no AI download going.
+  - **R-051** drop_unlisted_models: AI Conversation on with a model it deleted (and nothing downloading) -> off +
+    `smart_chat_replaced` note on the Bots page ("2.0 replaced the model you used. Turn this on to download the new one"); nothing
+    downloads by itself; status "missing" for on-without-model (Bots page + talk status line); 1.1's llama.cpp build tidied.
+  - **R-020** settings.json from 1.x (no "voice" key; 2.0 always writes it) upgraded once on read: voice.lang = "en" when 1.1's
+    ggml-base.en.bin is here or any server had voice on; new installs stay Automatic. set_prefs: the app's language alone never
+    installs; voice switches only if the new model is already here.
+  - **R-019** smartchat::reply::trained_prompt(r, fmt) rebuilt on gm_botchat's fmt 8-10 layout (model_prompt8/banter_prompt):
+    [game] place or map, [card], [people], [round]/[you] only with a score, [events], [memory], [chat] with history (IRC lines ->
+    Who>team); request_body takes the model's fmt (n_predict 80 from fmt 9). No more made-up dust2 round 11.
+  - **R-050** botvoice/linux.rs LIVE_ON: checks that can fail (CPU, pack, program, model download) before the running service is
+    stopped / the game told no live lines; a failure after that and before the new unit puts back the service (if the server
+    runs) and the game's address + wait (@@RESTORED). set_up records a failed setup that left live lines off: owner -> live off +
+    failed test; update -> switch stays, failed re-test beside the old one (paused-update). No unit rev change (only the script).
+  - **R-052** downloads::prune_unnamed_sh: after units are written (chatty on/off, voice on/off) delete .gguf / ggml-*.bin in the
+    shared folder that no lonerstrike-*.service names (sudo grep, all units; files < 60 min old kept); voice always removes 1.1's
+    gemma3 intent model.
+  **Merge notes:** touches downloads.rs, orders.rs, botvoice/live.rs, botvoice/linux.rs, smartchat/{mod,reply,runtime,linux}.rs,
+  voice.rs, app_api.rs (Settings: orders_declined, smart_chat_replaced; load/edit_settings upgrade hook), career/talk.rs (test only),
+  UI SmarterChat.tsx, BotTalk.tsx, Downloads.tsx, en bots.json + server.json (i18n-rust run: downloads.stillStopping,
+  botvoice.modelStillStopping). `request_body` gained a `fmt` argument (any other caller on other branches needs it). No new routes.
+  **Gates (PC slot, -j 2):** new tests pass (downloads 17, orders 8, smartchat 43, voice/botvoice 50, talk 6, upgrade_tests 1); full suite
+  **2039 passed + the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes) + one MCP
+  test that read a stray macOS ._ file I had copied to the PC tree (removed; rerun: mcp 78 passed); **mcp_route_coverage passes**;
+  no new warnings; i18n-rust --check clean. Not run: tsc (UI edits are small: a Status state, a ScInfo field, a button), Linux
+  bench for R-050/R-052 scripts (bash -n and a bash run of the prune snippet only). Needs a person: a 1.1.0 -> 2.0 upgrade with
+  English voice on a German UI, and AI Conversation on with 1.1's model (Bots page note), on a real install.
 
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
