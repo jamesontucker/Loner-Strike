@@ -162,10 +162,13 @@ pub fn check(name: &str, bsp: Option<&Path>, cache_file: &Path) -> Option<Why> {
     let mtime = meta.modified().ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0);
     let key = name.to_lowercase();
     let lock = CACHE.get_or_init(|| Mutex::new(None));
-    let mut guard = lock.lock().unwrap();
+    // (R-054: a panic elsewhere while it was held leaves the cache as it was: still usable)
+    let mut guard = lock.lock().unwrap_or_else(|e| e.into_inner());
     if guard.as_ref().map(|(p, _)| p != cache_file).unwrap_or(true) {
         let v = std::fs::read_to_string(cache_file).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok());
-        let v = v.filter(|v| v["v"] == json!(VERSION)).unwrap_or_else(|| json!({"v": VERSION, "files": {}, "hashes": {}}));
+        // (only a cache of this version whose files and hashes are objects: anything else, a
+        // damaged or hand-edited file, starts over rather than panicking on the writes below)
+        let v = v.filter(|v| v["v"] == json!(VERSION) && v["files"].is_object() && v["hashes"].is_object()).unwrap_or_else(|| json!({"v": VERSION, "files": {}, "hashes": {}}));
         *guard = Some((cache_file.to_path_buf(), v));
     }
     let (_, cache) = guard.as_mut().unwrap();
@@ -182,8 +185,12 @@ pub fn check(name: &str, bsp: Option<&Path>, cache_file: &Path) -> Option<Why> {
         Some(b) => b,
         None => content_says(&bytes),
     };
-    cache["files"][&key] = json!({"size": size, "mtime": mtime, "hash": hash});
-    cache["hashes"][&hash] = json!(escape);
+    if let Some(files) = cache["files"].as_object_mut() {
+        files.insert(key, json!({"size": size, "mtime": mtime, "hash": hash}));
+    }
+    if let Some(hashes) = cache["hashes"].as_object_mut() {
+        hashes.insert(hash, json!(escape));
+    }
     if let Some(dir) = cache_file.parent() {
         let _ = std::fs::create_dir_all(dir);
     }
@@ -300,6 +307,25 @@ mod tests {
         // the answer comes from the cache by hash: a copy under another name isn't read again
         std::fs::copy(&esc, dir.join("zm_tower_run_copy.bsp")).unwrap();
         assert_eq!(check("zm_tower_run_copy", Some(&dir.join("zm_tower_run_copy.bsp")), &cache), Some(Why::Content));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// R-054: a cache file of this version whose files or hashes aren't objects (damaged, or
+    /// edited by hand) is started over, not panicked on; the check still answers and the cache
+    /// is written whole again.
+    #[test]
+    fn a_malformed_cache_starts_over() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "zmesc-bad-").unwrap();
+        let esc = dir.join("zm_tower_run.bsp");
+        std::fs::write(&esc, bsp(&escape_ents(), 7800.0, 6000.0)).unwrap();
+        for (n, bad) in [json!({"v": VERSION, "files": [], "hashes": {}}), json!({"v": VERSION, "files": {}, "hashes": "x"}), json!({"v": VERSION, "files": 3})].into_iter().enumerate() {
+            let cache = dir.join(format!("cache{n}/zm_escape.json"));
+            std::fs::create_dir_all(cache.parent().unwrap()).unwrap();
+            std::fs::write(&cache, bad.to_string()).unwrap();
+            assert_eq!(check("zm_tower_run", Some(&esc), &cache), Some(Why::Content), "{bad}");
+            let saved: Value = serde_json::from_str(&std::fs::read_to_string(&cache).unwrap()).unwrap();
+            assert!(saved["files"]["zm_tower_run"]["hash"].is_string() && saved["hashes"].is_object(), "{saved}");
+        }
         let _ = std::fs::remove_dir_all(&dir);
     }
 

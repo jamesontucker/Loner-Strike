@@ -68,6 +68,41 @@ pub fn shared_name(ns: &str, name: &str) -> String {
     n.trim_end_matches('_').to_string()
 }
 
+/// R-022: why a package can't go out because packing cut two names to the same shared name (or
+/// to the name of a shared one it uses as it is), or None. `pairs`: (your name, its shared name);
+/// `taken`: names it carries as they are (shared weapons or classes it needs). Two the same could
+/// be published but never installed, or one would quietly stand in for the other.
+pub fn shared_name_clash(pairs: &[(String, String)], taken: &[String]) -> Option<String> {
+    for (i, (a, x)) in pairs.iter().enumerate() {
+        if let Some((b, _)) = pairs[..i].iter().find(|(b, y)| y == x && b != a) {
+            return Some(
+                crate::i18n::Msg::new("tools.community.sharedNameClash", "{{a}} and {{b}} would both be shared as {{shared}}: shared names are cut to {{max}} characters with your GameBanana name in front. Give one of them a shorter name, or one that differs sooner.")
+                    .arg("a", b)
+                    .arg("b", a)
+                    .arg("shared", x)
+                    .arg("max", weapons::MAX_NAME.to_string())
+                    .en(),
+            );
+        }
+        if taken.iter().any(|t| t == x) {
+            return Some(
+                crate::i18n::Msg::new("tools.community.sharedNameTaken", "{{a}} would be shared as {{shared}}, the name of the shared one it uses: shared names are cut to {{max}} characters with your GameBanana name in front. Give it a shorter name.")
+                    .arg("a", a)
+                    .arg("shared", x)
+                    .arg("max", weapons::MAX_NAME.to_string())
+                    .en(),
+            );
+        }
+    }
+    None
+}
+
+/// The namespace the publish checks pack under before publishing: the person's own GameBanana
+/// name when it's known (so names cut to 24 characters are cut as they will be), else a stand-in.
+pub fn check_namespace() -> String {
+    cp::namespace_of(super::community::known_member()).unwrap_or_else(|| "gb1".into())
+}
+
 /// Is `name` one of someone's shared weapons (`gb<digits>_…`)?
 pub fn is_shared_name(name: &str) -> bool {
     name.strip_prefix("gb").and_then(|r| r.split_once('_')).is_some_and(|(d, rest)| !d.is_empty() && d.bytes().all(|c| c.is_ascii_digit()) && !d.starts_with('0') && !rest.is_empty())
@@ -238,6 +273,14 @@ pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
     if let Some(p) = l["problem"].as_str() {
         blockers.push(json!(p));
     }
+    // (R-022: two names cut to the same shared name, with the person's own GameBanana name when
+    // it's known; build_package checks again with the one it's published under)
+    if let Some(ns) = cp::namespace_of(super::community::known_member()) {
+        let pairs: Vec<(String, String)> = list.iter().map(|x| (x.name.clone(), pack(x, &ns).0.name)).collect();
+        if let Some(why) = shared_name_clash(&pairs, &declared) {
+            blockers.push(json!(why));
+        }
+    }
     // (shared weapons it needs that are installed here: named in its listing, fetched on install)
     Ok(json!({"name": w.name, "display": w.display, "includes": includes, "needs": needs, "declared": declared, "logic": logic, "creatures": l["includes"], "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
 }
@@ -273,6 +316,10 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
                 files.push(f);
             }
         }
+    }
+    let pairs: Vec<(String, String)> = list.iter().zip(&shared_list).map(|(x, sx)| (x.name.clone(), sx.name.clone())).collect();
+    if let Some(why) = shared_name_clash(&pairs, &declared) {
+        return Err(why);
     }
     // the creature types its behaviors spawn (Creature Studio) travel in its creature pack, named
     // for you as a creature shared on its own is (an installed one of someone else's as it came)
@@ -884,6 +931,11 @@ pub fn bundle(game_dir: &Path, graphs: &Path, used: &BTreeSet<String>, ns: Optio
         }
         b.from.push(w.name.clone());
         b.weapons.push(sw);
+    }
+    // (R-022: two of them cut to the same shared name, or to a shared one's it uses)
+    let pairs: Vec<(String, String)> = b.from.iter().zip(&b.weapons).map(|(x, sw)| (x.clone(), sw.name.clone())).collect();
+    if let Some(why) = shared_name_clash(&pairs, &b.declared) {
+        return Err(why);
     }
     // (a model's textures and sequence files go with it)
     super::weaponsend::with_companion_pairs(game_dir, &mut b.files);
@@ -1587,6 +1639,30 @@ mod tests {
         // ids that would climb out of a folder aren't ids
         assert!(!cp::valid_id("..") && !cp::valid_id(".") && !cp::valid_id(".x") && cp::valid_id("mod-9") && cp::valid_id("map.de_x"));
         for d in [src, game, lib] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
+    /// R-022: two weapons packed together whose names are cut to the same shared name (the
+    /// GameBanana prefix leaves about 12 characters) are refused before anything is packed, by
+    /// name; with a short prefix they go. A name cut to a shared one's it uses is refused too.
+    #[test]
+    fn names_cut_to_the_same_shared_name_are_refused() {
+        let game = tmp("clash");
+        let graphs = tmp("clash-graphs");
+        std::fs::create_dir_all(game.join(FILE_REL).parent().unwrap()).unwrap();
+        std::fs::write(game.join(FILE_REL), "[abcdefghijklmn_a]\nname = A\non_secondary = mode to=abcdefghijklmn_b\n[abcdefghijklmn_b]\nname = B\non_secondary = mode to=abcdefghijklmn_a\n").unwrap();
+        let used: BTreeSet<String> = ["abcdefghijklmn_a".to_string()].into();
+        let e = bundle(&game, &graphs, &used, Some("gb123456789"), true).expect_err("refused");
+        assert!(e.contains("abcdefghijklmn_a and abcdefghijklmn_b would both be shared as gb123456789_abcdefghijkl"), "{e}");
+        let b = bundle(&game, &graphs, &used, Some("gb1"), true).unwrap();
+        assert_eq!(b.weapons.len(), 2);
+        let list = with_needs(&read_ini(&game), "abcdefghijklmn_a").unwrap();
+        let pairs: Vec<(String, String)> = list.iter().map(|x| (x.name.clone(), pack(x, "gb123456789").0.name)).collect();
+        assert!(shared_name_clash(&pairs, &[]).is_some());
+        assert!(shared_name_clash(&[("plasma".into(), "gb7_plasma".into())], &["gb7_plasma".into()]).unwrap().contains("the name of the shared one it uses"));
+        assert!(shared_name_clash(&[("plasma".into(), "gb7_plasma".into()), ("laser".into(), "gb7_laser".into())], &["gb9_plasma".into()]).is_none());
+        for d in [game, graphs] {
             let _ = std::fs::remove_dir_all(d);
         }
     }

@@ -549,7 +549,8 @@ async fn extra(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         }
         "demo_clip" => async {
             let at = s(a, "at").filter(|x| !x.is_empty() && x.len() <= 64).ok_or_else(|| err("at is the demo's place from demos_list."))?;
-            let name = s(a, "name").filter(|n| !n.is_empty() && n.len() <= 128 && !n.contains(['/', '\\'])).ok_or_else(|| err("name is the demo's file name from demos_list."))?;
+            // (R-056: only a demo's own kind of name, which the question shows in quotes)
+            let name = s(a, "name").filter(|n| crate::tools::demos::safe_name(n)).ok_or_else(|| err("name is the demo's file name from demos_list (a .dem file)."))?;
             let format = s(a, "format").unwrap_or("mp4");
             if format != "mp4" && format != "gif" {
                 return Err(err("format is mp4 or gif."));
@@ -560,7 +561,7 @@ async fn extra(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
                     b[k] = json!(x.as_f64().filter(|x| x.is_finite() && *x >= 0.0).ok_or_else(|| err(format!("{k} is seconds into the demo.")))?);
                 }
             }
-            ask(ctx, format!("An AI agent wants to make a {} clip of the demo {name}: the game opens to play it and record it, then closes (ffmpeg is downloaded the first time). Allow it?", format.to_uppercase())).await?;
+            ask(ctx, format!("An AI agent wants to make a {} clip of the demo {}: the game opens to play it and record it, then closes (ffmpeg is downloaded the first time). Allow it?", format.to_uppercase(), super::prompt::quoted(name))).await?;
             post(ctx, "/api/tools/demos/clip", b).await
         }
         .await,

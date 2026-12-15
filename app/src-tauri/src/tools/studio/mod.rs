@@ -241,7 +241,7 @@ fn list_graphs(dir: &Path, game_dir: Option<&Path>) -> Vec<Value> {
     out.into_iter().map(|(_, v)| v).collect()
 }
 
-fn read_graph(dir: &Path, id: &str) -> Result<Graph, String> {
+pub(crate) fn read_graph(dir: &Path, id: &str) -> Result<Graph, String> {
     if !graph::valid_mode_id(id) {
         return Err(BAD_ID.into());
     }
@@ -308,15 +308,24 @@ pub fn restore_graph(dir: &Path, g: &Graph) -> Result<RestoredGraph, String> {
     if !g.mode.weapon.is_empty() {
         return Ok(RestoredGraph::Kept);
     }
+    // (R-024: the copy is a mode of its own, with a uid of its own: with the backup's, which is
+    // the one here's, building it would install it over the one here)
     let mut copy = g.clone();
+    copy.mode.uid = graph::new_uid();
+    // (restored before: the same but for the id and uid it got then)
+    let same_copy = |have: &Graph| {
+        let mut h = have.clone();
+        h.mode.id = g.mode.id.clone();
+        h.mode.uid = g.mode.uid.clone();
+        h == *g
+    };
     for n in 2..1000 {
         let suffix = format!("_{n}");
         copy.mode.id = format!("{}{suffix}", &id[..id.len().min(24 - suffix.len())]);
         if !there(&copy.mode.id) {
             return save_graph(dir, &copy.mode.id, &copy).map(|_| RestoredGraph::Beside(copy.mode.id.clone()));
         }
-        // (restored before)
-        if read_graph(dir, &copy.mode.id).is_ok_and(|have| have == copy) {
+        if read_graph(dir, &copy.mode.id).is_ok_and(|have| same_copy(&have)) {
             return Ok(RestoredGraph::Same);
         }
     }

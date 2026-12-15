@@ -1475,6 +1475,17 @@ async fn api_bp_preview(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Bp
     .await
 }
 
+/// What bringing in BotProfile bots says (R-061: one bot or more, in words the page translates).
+fn bp_message(n: usize, live: bool) -> String {
+    if n == 0 {
+        crate::i18n::Msg::new("tools.people.bpNothingNew", "Nothing new to bring in.").en()
+    } else if live {
+        crate::i18n::Msg::plural("tools.people.bpBroughtInLive", "Brought in {{count}} named bot. The game knows it now; its name shows from the next map.", "Brought in {{count}} named bots. The game knows them now; their names show from the next map.").count(n).en()
+    } else {
+        crate::i18n::Msg::plural("tools.people.bpBroughtIn", "Brought in {{count}} named bot. It's used from the next game.", "Brought in {{count}} named bots. They're used from the next game.").count(n).en()
+    }
+}
+
 /// Brings a BotProfile.db's bots in as named bots (and their names into the regulars' names),
 /// saved like the page's Save (backups first; the game reads them again if it runs).
 async fn api_bp_import(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BpImportReq>) -> Response {
@@ -1494,7 +1505,7 @@ async fn api_bp_import(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BpI
         let wrote = save(&f, &SaveReq { people: Some(people), names: edits, forget: vec![] })?;
         let live = wrote.contains(&"people") && reload(&g);
         let n = summary["added"].as_array().map_or(0, Vec::len) + summary["replaced"].as_array().map_or(0, Vec::len);
-        let message = if n == 0 { "Nothing new to bring in.".to_string() } else if live { format!("Brought in {n} named bots. The game knows them now; their names show from the next map.") } else { format!("Brought in {n} named bots. They're used from the next game.") };
+        let message = bp_message(n, live);
         Ok(json!({"ok": true, "message": message, "done": summary, "live": live, "status": status(&f)?}))
     })
     .await
@@ -1519,6 +1530,14 @@ mod tests {
 
     fn real(file: &str) -> String {
         std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/configs/gamemodes").join(file)).unwrap()
+    }
+
+    #[test]
+    fn bp_import_says_one_bot_or_more() {
+        assert_eq!(bp_message(0, false), "Nothing new to bring in.");
+        assert_eq!(bp_message(1, false), "Brought in 1 named bot. It's used from the next game.");
+        assert_eq!(bp_message(3, false), "Brought in 3 named bots. They're used from the next game.");
+        assert_eq!(bp_message(1, true), "Brought in 1 named bot. The game knows it now; its name shows from the next map.");
     }
 
     #[test]

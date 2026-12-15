@@ -884,7 +884,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/storage/clear", &["what"]),
     ("/api/backup/app-prefs", &["file"]),
     ("/api/backup/restore", &["file", "index", "target", "machine", "server", "name", "parts", "password", "skip_secrets", "plugin_code", "update_mods"]),
-    ("/api/browser/connect", &["address", "game", "password"]),
+    ("/api/browser/connect", &["address", "game", "password", "restart"]),
     ("/api/browser/favorite", &["address", "on"]),
     ("/api/cmd", &[]),
     ("/api/gb/add-file", &["section"]),
@@ -984,6 +984,9 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/practice/jumpthrow", &["key"]),
     ("/api/practice/lineups/:map/delete", &["id"]),
     ("/api/practice/drills/:id/delete", &[]),
+    ("/api/practice/drills/save", &["id", "name", "kind", "map"]),
+    ("/api/practice/routes/:map", &["id", "name"]),
+    ("/api/coach/settings", &["on", "keep", "cap_mb"]),
     ("/api/coach/reviews/:id/delete", &[]),
     ("/api/tools/overview/:name/install", &["format", "res", "style", "roofs", "cut", "orient", "outline", "marks", "background"]),
     ("/api/tools/playercfg/remove", &["game"]),
@@ -1051,6 +1054,8 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/playercfg/remove", &["choice"], "only saving reads it"),
     ("/api/tools/playercfg/restore", &["choice"], "only saving reads it"),
     ("/api/tools/assets/import", &["data"], "the file's bytes"),
+    ("/api/practice/drills/save", &["schema", "version", "description", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the drill's contents: only saving over one of the person's own drills is asked, named by its id and name"),
+    ("/api/practice/routes/:map", &["schema", "version", "description", "kind", "map", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the route's contents (its kind and map come from the path): only saving over one of the person's own drills is asked, named by its id and name"),
     ("/api/tools/hints/:name/import", &["data"], "the file's bytes"),
     ("/api/tools/hints/:name/save", &["hints"], "the hints themselves (the path says the map)"),
     ("/api/tools/tactics/:name/save", &["plans", "books", "rename_throws"], "the plans themselves (the path says the map)"),
@@ -1272,6 +1277,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if route.starts_with("/api/app/update") || route.starts_with("/api/app/remove-everything") || route == "/api/app/restart" {
         return user_only("Updating, restarting or removing Loner-Strike is off limits to agents.");
+    }
+    // R-053: switching the app's own updates off stops security fixes too (on again is plain)
+    if route == "/api/app/prefs" && method == "POST" && given("auto_update") && b("auto_update") != Some(&Value::Bool(true)) {
+        return user_only("Switching off Loner-Strike's automatic updates is off limits to agents.");
     }
     // P5: a Discord owner code makes whoever types it the server's owner on Discord
     if route == "/api/roles/server/:id/owner-code" {
@@ -1499,6 +1508,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         if given("extra_folders") {
             asks.push("change which other folders on its machine the server's game may read (a hacked game could read what's in them)");
         }
+        // (R-053: a server's Loner-Strike updates off stops its security fixes too)
+        if given("auto_update") && b("auto_update") != Some(&Value::Bool(true)) && route == "/api/servers/:id" {
+            asks.push("switch off automatic Loner-Strike updates for this server (security fixes stop reaching it too)");
+        }
         if given("dismiss_suggested") {
             asks.push("put aside the folders found linked from the server's folder (offered to you to allow)");
         }
@@ -1601,6 +1614,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             what.push_str("; and download the shared custom weapons and classes it uses");
         }
         return Policy::Ask(what);
+    }
+    // R-021: a game open outside Steam can't be told to join, so joining closes it first
+    if route == "/api/browser/connect" && on("restart") {
+        return Policy::Ask("close your open game (it wasn't started by Steam, so it can't switch servers: anything unsaved in it is lost, and anyone in a game you're hosting is dropped), then start it again and join a server on the internet".into());
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
@@ -1848,6 +1865,20 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/practice/start" {
         return Policy::Ask("start the game in a practice drill (or switch the running game to it)".into());
     }
+    // R-039: saving a drill under the id of one of the person's own replaces it
+    if route == "/api/practice/drills/save" || route == "/api/practice/routes/:map" {
+        if let Some(name) = b("id").and_then(Value::as_str).and_then(crate::practice::drill::yours_named) {
+            return Policy::Ask(format!("save over your practice drill {} (the drill you have with that id is replaced)", quoted(&name)));
+        }
+    }
+    // every spot placed in game for the practice builder goes, on every map
+    if route == "/api/practice/placed/clear" {
+        return Policy::Ask("delete every bot spot, spawn and bomb spot you placed in game for the practice builder (on every map, for good)".into());
+    }
+    // R-038: keeping fewer Play review recordings deletes the ones past it
+    if route == "/api/coach/settings" && crate::playcoach::lowers_kept(b("keep"), b("cap_mb")) {
+        return Policy::Ask(crate::playcoach::lower_question(b("keep"), b("cap_mb")));
+    }
     if route == "/api/practice/offnight" {
         return Policy::Ask("count a practice session as a Career off-night: +0.05 form, or a point of utility for grenade practice (two a week)".into());
     }
@@ -2020,7 +2051,7 @@ pub const CHANGES: &[&str] = &[
     "/api/practice/drills/save",
     "/api/practice/routes/:map",
     "/api/practice/do",
-    "/api/practice/placed/clear",
+    // (keep and cap_mb lower than now ask, above)
     "/api/coach/settings",
     // (a standalone export: a new zip in the app's own exports folder, from what's saved)
     "/api/tools/export/standalone",
@@ -2336,7 +2367,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/mods/plugins", "the person's own AMX Mod X plugins in the game"),
     ("/api/navs", "teaching bots maps (nav learning) and sending navs to servers"),
     ("/api/mapcopy", "copying maps between the game and servers"),
-    ("/api/browser", "the server browser"),
+    ("/api/browser", "the server browser. POST /api/browser/connect {address, password?, game?} joins a server; when the open game wasn't started by Steam it answers need_restart_game and nothing closes: send it again with restart true (asked: the game is closed first)"),
     ("/api/backup", "backups (export uses a save dialog; restore asks)"),
     ("/api/setup", "setup: scan, job progress; installing or removing named add-ons asks"),
     ("/api/share", "sharing (reading only)"),

@@ -475,6 +475,34 @@ fn modules_in(text: &str) -> impl Iterator<Item = String> + '_ {
 /// Only one download is unpacked at a time (and the last one's leavings cleared first).
 static STAGING: Mutex<()> = Mutex::new(());
 
+/// The staging folders installs are reading now (accept took them off PENDING): the leavings
+/// cleared in `stage` never include them (R-055).
+static INSTALLING: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+
+/// Marks a staging folder in use by an install for as long as it lives.
+struct Installing(PathBuf);
+
+impl Installing {
+    fn new(dir: &Path) -> Installing {
+        INSTALLING.lock().unwrap_or_else(|e| e.into_inner()).push(dir.to_path_buf());
+        Installing(dir.to_path_buf())
+    }
+}
+
+impl Drop for Installing {
+    fn drop(&mut self) {
+        let mut v = INSTALLING.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(i) = v.iter().position(|d| *d == self.0) {
+            v.remove(i);
+        }
+    }
+}
+
+/// Whether a staging folder is still wanted: the pack on screen, or one being installed.
+fn staging_in_use(dir: &Path) -> bool {
+    PENDING.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|p| p.stage.dir == dir) || INSTALLING.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|d| d == dir)
+}
+
 fn packs_dir(g: &Game) -> PathBuf {
     g.app.join("plugin-packs")
 }
@@ -488,7 +516,7 @@ pub fn stage(g: &Game, picked: &Path) -> Result<Stage, String> {
     let home = packs_dir(g);
     // a download picked earlier and never installed (the app closed while it was on screen)
     for e in std::fs::read_dir(&home).into_iter().flatten().flatten() {
-        let held = PENDING.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|p| p.stage.dir == e.path());
+        let held = staging_in_use(&e.path());
         if !held && e.file_name().to_string_lossy().starts_with("pick-") && e.file_type().is_ok_and(|t| t.is_dir()) {
             let _ = std::fs::remove_dir_all(e.path());
         }
@@ -1353,16 +1381,23 @@ pub fn accept(g: &Game, token: &str, chosen: &[String]) -> Result<Value, String>
         if !p.as_ref().is_some_and(|p| p.token == token && p.gdir == g.dir) {
             return Err(gone());
         }
-        p.take().ok_or_else(gone)?
+        let held = p.take().ok_or_else(gone)?;
+        // (marked before PENDING lets go of it, so a pack picked meanwhile can't clear it away)
+        (Installing::new(&held.stage.dir), held)
     };
-    match install(g, &held.stage, chosen) {
+    let (installing, held) = held;
+    let r = install(g, &held.stage, chosen);
+    drop(installing);
+    match r {
         Ok(v) => Ok(v),
         Err(e) => {
             let mut p = pending();
             if p.is_none() {
                 *p = Some(held);
+                return Err(e);
             }
-            Err(e)
+            // (another pack was picked while this one installed: that one is on screen now)
+            Err(Msg::new("pluginpack.otherPicked", "{{error}} Another pack was picked meanwhile, so add this one again to try again.").arg("error", e).en())
         }
     }
 }

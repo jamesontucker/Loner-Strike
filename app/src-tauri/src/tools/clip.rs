@@ -259,11 +259,17 @@ fn run_ffmpeg(exe: &Path, args: &[String], cwd: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// Encodes `<dir>/%06d.bmp` (and `wav`) into `out`: an MP4 under AIM, or a GIF made smaller
-/// until it's under DISCORD (or as small as it goes).
-fn encode(exe: &Path, dir: &Path, wav: Option<&Path>, frames: usize, gif: bool, out: &Path) -> Result<(), String> {
+/// The numbered pictures' pattern ffmpeg reads, by the engine's picture kind (R-057: ffmpeg picks
+/// the decoder by the extension, so TGA frames keep theirs).
+fn frames_pattern(ext: &str) -> String {
+    format!("%06d.{}", if ext.eq_ignore_ascii_case("tga") { "tga" } else { "bmp" })
+}
+
+/// Encodes `<dir>/%06d.<ext>` (bmp or tga, and `wav`) into `out`: an MP4 under AIM, or a GIF
+/// made smaller until it's under DISCORD (or as small as it goes).
+fn encode(exe: &Path, dir: &Path, ext: &str, wav: Option<&Path>, frames: usize, gif: bool, out: &Path) -> Result<(), String> {
     let secs = frames as f32 / FPS as f32;
-    let input: Vec<String> = ["-hide_banner", "-loglevel", "error", "-y", "-framerate", &FPS.to_string(), "-i", "%06d.bmp"].iter().map(|s| s.to_string()).collect();
+    let input: Vec<String> = ["-hide_banner", "-loglevel", "error", "-y", "-framerate", &FPS.to_string(), "-i", &frames_pattern(ext)].iter().map(|s| s.to_string()).collect();
     if gif {
         for (fps, width) in [(15, 480), (12, 400), (10, 320)] {
             let mut a = input.clone();
@@ -664,8 +670,10 @@ fn job(p: &Plan) -> Result<(), String> {
     let seq = p.dir.join(format!("{STEM}_frames"));
     let _ = std::fs::remove_dir_all(&seq);
     std::fs::create_dir_all(&seq).map_err(|e| e.to_string())?;
+    // (one kind for the lot, as the engine writes them: the first picture's)
+    let tga = frames.first().and_then(|f| f.extension()).is_some_and(|e| e.eq_ignore_ascii_case("tga"));
+    let ext = if tga { "tga" } else { "bmp" };
     for (i, f) in frames.iter().enumerate() {
-        let ext = f.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_else(|| "bmp".into());
         let to = seq.join(format!("{:06}.{ext}", i + 1));
         if std::fs::rename(f, &to).is_err() {
             std::fs::copy(f, &to).map_err(|e| e.to_string())?;
@@ -673,14 +681,7 @@ fn job(p: &Plan) -> Result<(), String> {
     }
     let wav = sound(&dir);
     std::fs::create_dir_all(p.out.parent().unwrap_or(Path::new("."))).map_err(|e| e.to_string())?;
-    let tga = frames.first().and_then(|f| f.extension()).is_some_and(|e| e.eq_ignore_ascii_case("tga"));
-    if tga {
-        // (the encoder reads the numbered pictures by one pattern)
-        for i in 0..frames.len() {
-            let _ = std::fs::rename(seq.join(format!("{:06}.tga", i + 1)), seq.join(format!("{:06}.bmp", i + 1)));
-        }
-    }
-    encode(&ffmpeg, &seq, wav.as_deref(), frames.len(), p.gif, &p.out)?;
+    encode(&ffmpeg, &seq, ext, wav.as_deref(), frames.len(), p.gif, &p.out)?;
     Ok(())
 }
 
@@ -927,16 +928,26 @@ mod tests {
             assert!(ok, "{e}");
         };
         run(&["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=960x540:rate=30", "-frames:v", "90", "-pix_fmt", "bgr24", "%06d.bmp"]);
+        // (R-057: the engine records TGA frames too, read by their own extension)
+        run(&["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=960x540:rate=30", "-frames:v", "90", "-pix_fmt", "bgr24", "%06d.tga"]);
         run(&["-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-ar", "22050", "tone.wav"]);
-        for gif in [false, true] {
-            let file = out.join(if gif { "test.gif" } else { "test.mp4" });
+        for (ext, gif) in [("bmp", false), ("bmp", true), ("tga", false), ("tga", true)] {
+            let file = out.join(format!("test-{ext}.{}", if gif { "gif" } else { "mp4" }));
             let _ = std::fs::remove_file(&file);
             let t = Instant::now();
-            encode(&ff, &seq, (!gif).then(|| seq.join("tone.wav")).as_deref(), 90, gif, &file).unwrap();
+            encode(&ff, &seq, ext, (!gif).then(|| seq.join("tone.wav")).as_deref(), 90, gif, &file).unwrap();
             let n = std::fs::metadata(&file).unwrap().len();
             println!("{}: {} bytes in {:?}", file.display(), n, t.elapsed());
             assert!(n > 1000 && n < DISCORD);
         }
+    }
+
+    /// R-057: TGA frames are read as TGA (ffmpeg decodes by the extension), anything else as BMP.
+    #[test]
+    fn frames_keep_their_picture_kind() {
+        assert_eq!(frames_pattern("tga"), "%06d.tga");
+        assert_eq!(frames_pattern("TGA"), "%06d.tga");
+        assert_eq!(frames_pattern("bmp"), "%06d.bmp");
     }
 
     /// The app quit in the middle of a clip: the next start puts the game back as it was.

@@ -1117,6 +1117,7 @@
     "noPlugins": "There's no plugin in {{name}} that can be added. Maps, models and sounds on their own go in with Get maps & more, Add from a file.",
     "notInPack": "{{name}} isn't in this pack.",
     "onlyModule": "There's no plugin in {{name}} that can be added. It has an AMX Mod X module or Metamod plugin ({{modules}}), and those aren't supported.",
+    "otherPicked": "{{error}} Another pack was picked meanwhile, so add this one again to try again.",
     "packsOwn": "{{name}}.amxx is already there from {{pack}}. Remove {{pack}} first to use this one.",
     "pickAgain": "That pack isn't waiting any more. Add it again.",
     "pickOne": "Pick at least one plugin to load.",
@@ -1810,6 +1811,8 @@
       "texts": {
         "badLang": "{{code}} isn't a language the game can show.",
         "tooLong": "A translation is over {{max}} characters.",
+        "tooManyBytes_one": "The {{lang}} text for \"{{text}}\" is too long for the game to show: {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten it.",
+        "tooManyBytes_other": "{{count}} {{lang}} texts are too long for the game to show, the first for \"{{text}}\": {{bytes}} bytes of {{max}} (letters of some languages take 2 or 3). Shorten them.",
         "tooManyLangs": "At most {{max}} languages.",
         "tooManyTexts": "At most {{max}} texts per language."
       },
@@ -2171,7 +2174,6 @@
     },
     "community": {
       "atMostScreenshots": "At most {{max}} screenshots.",
-      "bringsSharedCreaturesThose": "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.",
       "communityListCouldntRead": "The community list couldn't be read.",
       "confirmFirst": "Confirm first.",
       "couldntFinishThePackage": "Couldn't finish the package ({{reason}}).",
@@ -2211,6 +2213,9 @@
       "prefabsMadeAddedPublished": "Only prefabs you made (or added) can be published, not the starter ones.",
       "remixFolderCouldntFound": "The remix folder couldn't be found.",
       "sayMadeGamebananaName": "Say who made it (your GameBanana name).",
+      "sharedNameClash": "{{a}} and {{b}} would both be shared as {{shared}}: shared names are cut to {{max}} characters with your GameBanana name in front. Give one of them a shorter name, or one that differs sooner.",
+      "sharedNameTaken": "{{a}} would be shared as {{shared}}, the name of the shared one it uses: shared names are cut to {{max}} characters with your GameBanana name in front. Give it a shorter name.",
+      "sharedOnlyFromList": "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.",
       "shotDamaged": "The screenshot is damaged.",
       "shotDamagedNamed": "The screenshot \"{{name}}\" is damaged.",
       "shotNotPicture": "The screenshot isn't a PNG or JPEG picture.",
@@ -2677,7 +2682,8 @@
       "savedHints_one": "Saved {{count}} hint for {{name}}.",
       "savedHints_other": "Saved {{count}} hints for {{name}}.",
       "thatHintsFileHasNo": "That hints file has no version.",
-      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file."
+      "thatIsntALonerStrike": "That isn't a Loner-Strike hints file.",
+      "waypointTooBig": "That file is too big to be a waypoint file (2 MB at most)."
     },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Couldn't make the remix folder ({{reason}}).",
@@ -2725,6 +2731,11 @@
       "putTheOldOverviewBack": "Put the old overview back."
     },
     "people": {
+      "bpBroughtInLive_one": "Brought in {{count}} named bot. The game knows it now; its name shows from the next map.",
+      "bpBroughtInLive_other": "Brought in {{count}} named bots. The game knows them now; their names show from the next map.",
+      "bpBroughtIn_one": "Brought in {{count}} named bot. It's used from the next game.",
+      "bpBroughtIn_other": "Brought in {{count}} named bots. They're used from the next game.",
+      "bpNothingNew": "Nothing new to bring in.",
       "couldntFindLonerStrikes": "Couldn't find Loner-Strike's own people.ini.",
       "couldntKeepCopyWhy": "Couldn't keep a copy of {{file}}: {{reason}}",
       "couldntOpenFile": "Couldn't open that file.",

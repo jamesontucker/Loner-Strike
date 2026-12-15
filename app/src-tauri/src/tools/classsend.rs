@@ -15,7 +15,6 @@
 use super::classes::{self, FILE_REL};
 use super::creaturepack as cp;
 use super::modelists::{self, Kind};
-use super::weapons;
 use super::{blocking, json_answer, Fail};
 use crate::i18n::Msg;
 use crate::server::Shared;
@@ -217,27 +216,10 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
 }
 
 /// Copies files to a server where it has none: (the ones copied, the ones it has different).
+/// R-058: weaponsend::copy_new's way, so a link at the destination (even one pointing nowhere) is
+/// never written through, and a copy that fails takes back what this one wrote.
 fn copy_files(local_game: &Path, server_game: &Path, files: &[String]) -> Result<(Vec<String>, Vec<String>), String> {
-    let mut wrote: Vec<String> = Vec::new();
-    let mut kept: Vec<String> = Vec::new();
-    for rel in files {
-        let (Some(src), Some(dest)) = (weapons::inside(local_game, rel), weapons::inside(server_game, rel)) else { continue };
-        if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
-            continue;
-        }
-        if dest.exists() {
-            if !crate::archive::same_file(&src, &dest) {
-                kept.push(rel.clone());
-            }
-            continue;
-        }
-        if let Some(d) = dest.parent() {
-            std::fs::create_dir_all(d).map_err(|e| Msg::new("tools.classes.send.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en())?;
-        }
-        std::fs::copy(&src, &dest).map_err(|e| Msg::new("tools.classes.send.cantCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", &e).en())?;
-        wrote.push(rel.clone());
-    }
-    Ok((wrote, kept))
+    super::weaponsend::copy_new(local_game, server_game, files, None)
 }
 
 /// Adds a block of classes to a server's classes.ini.
@@ -447,4 +429,38 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
 
 pub fn routes() -> Router<Shared> {
     Router::new().route("/api/tools/classes/servers", get(api_servers)).route("/api/tools/classes/send", post(api_send)).route("/api/tools/classes/send-preview", get(api_send_preview))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// R-058: a link left at a file's place in the server's folder, pointing out of it (even
+    /// at nothing yet), is kept and never written through.
+    #[test]
+    fn a_link_at_the_destination_is_never_written_through() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "clssend-link-").unwrap();
+        let (local, server, outside) = (root.join("local"), root.join("server"), root.join("outside"));
+        for d in [local.join("models/player/hero"), server.join("models/player/hero"), outside.clone()] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::write(local.join("models/player/hero/hero.mdl"), b"IDST hero").unwrap();
+        std::fs::write(local.join("models/player/hero/heroT.mdl"), b"IDST tex").unwrap();
+        let link = server.join("models/player/hero/hero.mdl");
+        #[cfg(unix)]
+        let made = std::os::unix::fs::symlink(outside.join("planted.mdl"), &link).is_ok();
+        #[cfg(windows)]
+        let made = std::os::windows::fs::symlink_file(outside.join("planted.mdl"), &link).is_ok();
+        if !made {
+            eprintln!("no symlinks here (Windows without Developer Mode): skipped");
+            let _ = std::fs::remove_dir_all(&root);
+            return;
+        }
+        let files = vec!["models/player/hero/hero.mdl".to_string(), "models/player/hero/heroT.mdl".to_string()];
+        let (wrote, _) = copy_files(&local, &server, &files).unwrap();
+        assert_eq!(wrote, vec!["models/player/hero/heroT.mdl".to_string()]);
+        assert!(!outside.join("planted.mdl").exists(), "nothing written outside the server's folder");
+        assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }

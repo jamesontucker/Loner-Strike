@@ -229,14 +229,16 @@ pub fn creature_types_for(game_dir: &Path, c: &Class) -> Vec<String> {
 pub fn readiness(dir: &Path, lib: &Path, graphs: &Path, name: &str) -> Result<Value, String> {
     let c = own_class(&read_ini(dir), name)?;
     let mut blockers: Vec<Value> = Vec::new();
-    let b = match weaponkind::bundle(dir, graphs, &used_weapons(&c), Some("gb0"), true) {
+    // (R-022: packed under the person's own GameBanana name when known, as it will be published)
+    let ns = weaponkind::check_namespace();
+    let b = match weaponkind::bundle(dir, graphs, &used_weapons(&c), Some(&ns), true) {
         Ok(b) => b,
         Err(e) => {
             blockers.push(json!(e));
             weaponkind::Bundle::default()
         }
     };
-    let (_, files) = pack(&c, "gb0", dir, &b.renames);
+    let (_, files) = pack(&c, &ns, dir, &b.renames);
     for (f, _) in &files {
         if weapons::inside(dir, f).map(|p| !p.is_file()).unwrap_or(true) {
             blockers.push(json!(Msg::new("tools.classes.share.missingFile", "The game doesn't have {{path}}: put it back or pick another file.").arg("path", f).en()));
@@ -921,7 +923,8 @@ impl ClassBundle {
         out.into_iter().collect()
     }
     /// Packs your own classes under `ns`, naming the weapons and creature types as packed.
-    pub fn pack_all(&mut self, game_dir: &Path, ns: &str, weapon_renames: &BTreeMap<String, String>, creature_renames: &BTreeMap<String, String>) {
+    /// Err when two of them would be shared under one name (R-022).
+    pub fn pack_all(&mut self, game_dir: &Path, ns: &str, weapon_renames: &BTreeMap<String, String>, creature_renames: &BTreeMap<String, String>) -> Result<(), String> {
         self.classes.clear();
         self.files.clear();
         self.renames.clear();
@@ -937,6 +940,8 @@ impl ClassBundle {
             }
             self.classes.push(sc);
         }
+        let pairs: Vec<(String, String)> = self.renames.iter().map(|(a, b)| (a.clone(), b.clone())).collect();
+        weaponkind::shared_name_clash(&pairs, &self.declared).map_or(Ok(()), Err)
     }
     /// The entry's `classes` list.
     pub fn item_classes(&self) -> Vec<ItemClass> {
@@ -1307,7 +1312,7 @@ mod tests {
         assert!(cb.weapons().contains("plasma"), "its class's weapon travels too");
         let graphs = tmp("m-graphs");
         let wb = weaponkind::bundle(&maker, &graphs, &cb.weapons(), Some("gb42"), true).unwrap();
-        cb.pack_all(&maker, "gb42", &wb.renames, &BTreeMap::new());
+        cb.pack_all(&maker, "gb42", &wb.renames, &BTreeMap::new()).unwrap();
         assert_eq!(cb.classes[0].name, "gb42_medic");
         assert_eq!(cb.classes[0].weapons, "knife lsw:gb42_plasma");
         assert_eq!(cb.item_classes()[0].name, "gb42_medic");

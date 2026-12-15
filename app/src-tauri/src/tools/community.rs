@@ -1880,6 +1880,11 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         let _ = std::fs::create_dir_all(&d);
         let _ = std::fs::write(d.join("credits.json"), serde_json::to_vec_pretty(c).unwrap_or_default());
     }
+    // (R-059: what's named for its uploader, creatures, custom weapons and classes, installs only
+    // from the community list: said before anything is downloaded or asked about)
+    if matches!(kind, Kind::Creature | Kind::Weapon | Kind::Class) {
+        install_namespace(it.as_ref())?;
+    }
     if kind == Kind::Creature {
         // CP-kind: a creature is a block in creatures.ini (plus its models and sounds), no job
         let file = pick_file(&files, asked, listed)?;
@@ -2140,12 +2145,12 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
     Ok(json!({"ok": true, "job": job, "section": section, "map": it.and_then(|i| i.map).map(|m| m.name)}))
 }
 
-/// The namespace a download's creatures must be under: its list entry's, `gb<member id>` of the
-/// uploader the community list verified. Never one the package or a page says: a download that
-/// isn't on the list (or with the list unreachable) can't bring shared creatures.
+/// The namespace a download's shared creatures, weapons and classes must be under: its list
+/// entry's, `gb<member id>` of the uploader the community list verified. Never one the package or
+/// a page says: a download that isn't on the list (or with the list unreachable) can't bring them.
 pub fn install_namespace(it: Option<&Item>) -> Result<String, String> {
     it.and_then(|i| super::creaturepack::namespace_of(i.owner_id))
-        .ok_or_else(|| crate::i18n::Msg::new("tools.community.bringsSharedCreaturesThose", "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.").en().into())
+        .ok_or_else(|| crate::i18n::Msg::new("tools.community.sharedOnlyFromList", "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.").en())
 }
 
 /// Downloads a file from GameBanana (its own hosts only, checked against the page's MD5) and
@@ -2422,7 +2427,7 @@ pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
     let used = map_weapons_used(&ents_text, &ctext);
     if !used.is_empty() {
         let gd = m.hl.join(&m.game);
-        match super::weaponkind::bundle(&gd, &super::studio::graphs_dir(), &used, Some("gb1"), false) {
+        match super::weaponkind::bundle(&gd, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), false) {
             Ok(b) => {
                 r.weapons = b.summary();
                 r.needs_weapons = b.declared.clone();
@@ -3133,7 +3138,7 @@ pub fn build_mode_package(graphs: &Path, lib: &Path, id: &str, req: &PublishReq,
     wb.rename_creatures(&pack.renames);
     pack.text = wb.rewrite(&pack.text);
     if let Some(d) = game_dir.as_deref() {
-        cb.pack_all(d, &ns, &wb.renames, &pack.renames);
+        cb.pack_all(d, &ns, &wb.renames, &pack.renames)?;
     }
     let item = Item {
         kind: Kind::Mode,
@@ -3275,7 +3280,7 @@ pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Va
         let used = map_weapons_used(&text, &ctext);
         names.extend(super::weaponkind::creature_types_of(&g.dir, &used));
         if !used.is_empty() {
-            match super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some("gb1"), true) {
+            match super::weaponkind::bundle(&g.dir, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), true) {
                 Ok(b) => {
                     weapons = b.summary();
                     needs_weapons = b.declared.clone();
@@ -3918,7 +3923,7 @@ async fn api_mode_ready(State(st): State<Shared>, UrlPath(id): UrlPath<String>) 
                 let mut used: std::collections::BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
                 used.extend(super::weaponkind::refs_in_text(&ctext));
                 if !used.is_empty() {
-                    match super::weaponkind::bundle(&game.dir, &super::studio::graphs_dir(), &used, Some("gb1"), true) {
+                    match super::weaponkind::bundle(&game.dir, &super::studio::graphs_dir(), &used, Some(super::weaponkind::check_namespace().as_str()), true) {
                         Ok(b) => {
                             v["weapons"] = json!(b.summary());
                             v["needsWeapons"] = json!(b.declared);
@@ -4774,6 +4779,8 @@ mod tests {
         assert!(gj.contains("\"gb4242.runner_x\"") && !gj.contains("\"runner_x\""));
         // installs take the namespace only from the list's entry
         assert!(install_namespace(None).is_err());
+        // (R-059: said for whatever kind it is, not as if it brought creatures)
+        assert!(install_namespace(None).unwrap_err().starts_with("Shared custom weapons, classes and creatures only install"));
         assert_eq!(install_namespace(Some(&Item { owner_id: 4242, ..Default::default() })).unwrap(), "gb4242");
         assert!(install_namespace(Some(&Item { owner_id: 0, ..Default::default() })).is_err());
         assert_eq!(publish_member(0, "Jam", &[Mine { item: Item { author: "jam".into(), owner_id: 77, ..Default::default() }, url: String::new(), state: "listed".into(), when: 1, error: String::new() }]), 77);

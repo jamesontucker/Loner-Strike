@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import templateRaw from "../src/views/tools/studio/templates/team-dm.graph.json?raw";
 import { parseGraph, emptyGraph, type Graph } from "../src/views/tools/studio/schema";
 import { insertSnippet, makeSnippet, readSnippet } from "../src/views/tools/studio/graphOps";
-import { addVariable, addNode, canConnect, connect, copy, emptyHistory, insertReroute, inType, outType, paste, record, redo, remove, undo } from "../src/views/tools/studio/graphOps";
+import { addVariable, addNode, canConnect, connect, copy, emptyHistory, insertReroute, inType, outType, paste, patchEverywhere, record, redo, remove, undo } from "../src/views/tools/studio/graphOps";
 import { NODE_DEFS, compatible, matchRank, nodeDef, searchNodes } from "../src/views/tools/studio/registry";
 import { addEnum, addFunction, addMacro, addStruct, collapse, removeGraphPart, tabView, updateFunction, updateStruct } from "../src/views/tools/studio/graphOps";
 import { pinsOf, typeLabel, typeOk } from "../src/views/tools/studio/pins";
@@ -741,4 +741,39 @@ test("casts: an Entity dropped on a narrower pin offers that kind's cast (As Cre
   const graph = { ...emptyGraph("c", "C"), variables: [{ id: "boss", name: "Boss", type: "creature", scope: "mode", default: null }],
     nodes: [{ id: "pe", type: "flow.pick_entity", pos: { x: 0, y: 0 }, params: { by: "class", name: "x" } }, { id: "set", type: "var.set", pos: { x: 0, y: 0 }, params: { var: "boss" } }] } as unknown as Parameters<typeof castFor>[0];
   assert.deepEqual(castFor(graph, { node: "pe", pin: "entity" }, { node: "set", pin: "value" }), ["cast.creature", "As Creature"]);
+});
+
+// R-026: a weapons or classes list saved from Weapon or Class Studio into the open graph's file is
+// put in the open graph, what was saved and the undo steps (store.ts patchOutside), so the graph
+// stays clean (or as unsaved as it was), an Undo doesn't take it back, and a later Save keeps it.
+test("patchEverywhere keeps an outside list change in the open graph without making it unsaved", () => {
+  const withList = (list: unknown[]) => (x: Graph) => ({ ...x, weapons: list }) as Graph;
+  const listOf = (x: Graph | null) => (x as unknown as { weapons?: unknown } | null)?.weapons;
+  const g = emptyGraph("my_mode", "My mode");
+  // saved and open, nothing changed: still saved after
+  let s = patchEverywhere({ graph: g, saved: g, history: emptyHistory() }, withList([{ weapon: "plasma", give: "buy" }]));
+  assert.deepEqual(listOf(s.graph), [{ weapon: "plasma", give: "buy" }]);
+  assert.equal(s.graph, s.saved, "still saved");
+  assert.equal(s.history.past.length, 0, "no undo step of its own");
+  // with an unsaved edit: it stays unsaved, and undoing it keeps the list and is clean again
+  const renamed = { ...s.graph, mode: { ...s.graph.mode, name: "Renamed" } };
+  s = { graph: renamed, saved: s.saved, history: record(s.history, s.graph) };
+  s = patchEverywhere(s, withList([]));
+  assert.notEqual(s.graph, s.saved);
+  assert.deepEqual(listOf(s.saved), []);
+  const back = undo(s.history, s.graph)!;
+  assert.equal(back.graph.mode.name, "My mode");
+  assert.deepEqual(listOf(back.graph), []);
+  assert.equal(back.graph, s.saved, "undone back to what was saved: clean");
+});
+
+// R-063: every Plugin Studio template's name and line under it has English text (a missing key
+// shows as "plugins:weaponTemplate" in every language).
+test("plugin templates' texts are all in the English plugins catalog", () => {
+  const src = readFileSync("src/views/tools/plugins/templates.ts", "utf8");
+  const en = JSON.parse(readFileSync("src/locales/en/plugins.json", "utf8")) as Record<string, unknown>;
+  const keys = [...src.matchAll(/\btx\("([A-Za-z0-9_.]+)"/g)].map((m) => m[1]);
+  assert.ok(keys.includes("weaponTemplate") && keys.length >= 10, keys.join(", "));
+  const missing = keys.filter((k) => typeof k.split(".").reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], en) !== "string");
+  assert.deepEqual(missing, []);
 });
