@@ -2285,7 +2285,10 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
             Err(e) => return err(e),
         };
         let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
-        talk::say_raw(&mut c, &req.chan, "you", &req.text, &night);
+        // (a line that came out empty, only control characters, isn't said and gets no reply)
+        if !talk::say_raw(&mut c, &req.chan, "you", &req.text, &night) {
+            return err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
+        }
         let mut counted = None;
         if let Some(i) = req.event {
             let Some(e) = c.events.get(i).cloned() else { return err(crate::i18n::Msg::new("career.noSuchEvent", "That message isn't there anymore.").en()) };
@@ -2377,7 +2380,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
         };
         let how = match ai {
             Ok(text) => {
-                talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
+                let _ = talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
                 lockermem::after_reply(&mut c, &req.to, "you", &req.text, &text);
                 "ai"
             }

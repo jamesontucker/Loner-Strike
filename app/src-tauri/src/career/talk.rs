@@ -143,12 +143,22 @@ pub fn said_before(c: &Career, who: &str, person: &str) -> Vec<String> {
     v.iter().take(2).map(|t| super::lockermem::talk_text(t, "you")).collect()
 }
 
-/// Your line in a channel (kept as you typed it: it isn't translated)
-pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
-    let t = crate::smartchat::reply::plain(text, 200);
+/// A typed line as the channel keeps it: any language (control characters as spaces, nothing a
+/// career file refuses), 200 characters at most, spaces collapsed. smartchat's plain() is for
+/// text going into the game or a prompt, not for what the page shows (R-034).
+pub fn line_text(text: &str) -> String {
+    let t: String = text.chars().map(|ch| if crate::datafile::forbidden(ch) { ' ' } else { ch }).take(200).collect();
+    t.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Your line in a channel (kept as you typed it: it isn't translated). Whether there was a line
+/// to keep.
+pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) -> bool {
+    let t = line_text(text);
     if !t.is_empty() {
         story::say(c, chan, who, "talk.raw", json!({"text": t}), night);
     }
+    !t.is_empty()
 }
 
 /// An event's choices as the classifier sees them: (labels as the page showed them, how each
@@ -161,6 +171,23 @@ pub fn choices_of(id: &str, labels: &[String]) -> (Vec<String>, Vec<i8>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// R-034: a typed line keeps its language ("schön", Japanese, Russian), never control
+    /// characters, and is never longer than 200 characters
+    #[test]
+    fn a_typed_line_keeps_every_language() {
+        assert_eq!(line_text("schön gespielt"), "schön gespielt");
+        assert_eq!(line_text("ナイス！ 次も頑張ろう"), "ナイス！ 次も頑張ろう");
+        assert_eq!(line_text("  привет\u{7}\nвсем \u{2028} "), "привет всем");
+        assert_eq!(line_text(&"я".repeat(300)).chars().count(), 200);
+        assert_eq!(line_text("\u{1}\u{2} \t"), "");
+        let mut c = super::super::new_career("c-talkraw", "cstrike", 1);
+        assert!(say_raw(&mut c, "#clan", "you", "schön", ""));
+        assert_eq!(c.messages.last().unwrap().args["text"], "schön");
+        let n = c.messages.len();
+        assert!(!say_raw(&mut c, "#clan", "you", "\u{7}", ""));
+        assert_eq!(c.messages.len(), n, "nothing kept");
+    }
 
     #[test]
     fn a_typed_answer_counts_as_the_nearest_choice() {
