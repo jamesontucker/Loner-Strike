@@ -65,6 +65,8 @@ jobs:
           path: |
             build/linux-vk/ls-intent-vk
             build/linux-vk/ls-intent-vk.sha256
+            build/linux-vk/ls-voice-vk
+            build/linux-vk/ls-voice-vk.sha256
           if-no-files-found: error
           retention-days: 7
 
@@ -108,13 +110,15 @@ jobs:
             extra_bins: ',"binaries/7zz"'
           - platform: windows-latest
             args: ""
-            # the graphics card builds (Vulkan): the order model's (ls-intent) and bot voices' (ls-tts)
-            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk"'
+            # the graphics card builds (Vulkan): the order model's (ls-intent), bot voices' (ls-tts) and
+            # speech to text's (ls-voice)
+            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk","binaries/ls-voice-vk"'
           # the oldest Ubuntu runner: the AppImage runs on systems at least this new (glibc 2.35)
           - platform: ubuntu-22.04
             args: ""
-            # the graphics card builds (Vulkan): the order model's (ls-intent) and bot voices' (ls-tts)
-            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk"'
+            # the graphics card builds (Vulkan): the order model's (ls-intent), bot voices' (ls-tts) and
+            # speech to text's (ls-voice)
+            extra_bins: ',"binaries/ls-intent-vk","binaries/ls-tts-vk","binaries/ls-voice-vk"'
     runs-on: ${{ matrix.platform }}
 
     steps:
@@ -265,9 +269,11 @@ jobs:
             chmod +x "$B/ls-$p-x86_64-unknown-linux-gnu"
           done
           # (the order model's graphics card build, checked against its sha256)
-          ( cd build/linux-vk && sha256sum -c ls-intent-vk.sha256 )
-          cp build/linux-vk/ls-intent-vk "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
-          chmod +x "$B/ls-intent-vk-x86_64-unknown-linux-gnu"
+          ( cd build/linux-vk && sha256sum -c ls-intent-vk.sha256 && sha256sum -c ls-voice-vk.sha256 )
+          for p in intent voice; do
+            cp "build/linux-vk/ls-$p-vk" "$B/ls-$p-vk-x86_64-unknown-linux-gnu"
+            chmod +x "$B/ls-$p-vk-x86_64-unknown-linux-gnu"
+          done
           # (bot voices' live lines: ls-tts and its graphics card build, checked against their sha256)
           ( cd build/linux-tts && sha256sum -c ls-tts.sha256 && sha256sum -c ls-tts-vk.sha256 )
           for p in ls-tts ls-tts-vk; do
@@ -402,12 +408,35 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "ls-tts with Vulkan didn't build" }
           Copy-Item "$env:RUNNER_TEMP\tvk\release\ls-tts.exe" ..\src-tauri\binaries\ls-tts-vk-x86_64-pc-windows-msvc.exe
 
+      # Speech to text on the graphics card: ls-voice with Vulkan, the same way (Whisper's /O2 given as for
+      # the processor build above)
+      - name: Build ls-voice with Vulkan (Windows)
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GGML_NATIVE: "OFF"
+          CMAKE_MSVC_RUNTIME_LIBRARY: "MultiThreaded"
+          RUSTFLAGS: "-C target-feature=+crt-static"
+          CMAKE_GENERATOR: "Ninja"
+          CMAKE_C_FLAGS_RELEASE: "/O2 /Ob2 /DNDEBUG"
+          CMAKE_CXX_FLAGS_RELEASE: "/O2 /Ob2 /DNDEBUG"
+        run: |
+          $tools = "$env:RUNNER_TEMP\ninja"
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && set" | ForEach-Object { if ($_ -match "^([^=]+)=(.*)$") { Set-Item -Path "env:$($matches[1])" -Value $matches[2] } }
+          $env:PATH = "$tools;" + $env:PATH
+          Set-Location app/voice-agent
+          $env:CARGO_TARGET_DIR = "$env:RUNNER_TEMP\vvk"
+          cargo build --release --locked --features vulkan
+          if ($LASTEXITCODE -ne 0) { throw "ls-voice with Vulkan didn't build" }
+          Copy-Item "$env:RUNNER_TEMP\vvk\release\ls-voice.exe" ..\src-tauri\binaries\ls-voice-vk-x86_64-pc-windows-msvc.exe
+
       - name: Check ls-voice and ls-intent need no Visual C++ runtime (Windows)
         if: matrix.platform == 'windows-latest'
         shell: pwsh
         run: |
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
-          foreach ($p in "voice", "intent", "intent-vk", "tts", "tts-vk") {
+          foreach ($p in "voice", "voice-vk", "intent", "intent-vk", "tts", "tts-vk") {
             $deps = & $dumpbin /dependents "app\src-tauri\binaries\ls-$p-x86_64-pc-windows-msvc.exe" | Out-String
             Write-Output $deps
             if ($deps -match "(?i)msvcp|vcruntime|vcomp") { throw "ls-$p needs the Visual C++ runtime" }

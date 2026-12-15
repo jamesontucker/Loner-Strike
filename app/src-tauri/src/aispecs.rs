@@ -9,13 +9,14 @@
 //!
 //! - Order understanding runs on the graphics card when there's one it can use (Vulkan, Metal), else
 //!   on two processor threads; the game waits 1.5 s and then uses its phrase matcher.
-//! - AI Conversation runs on the processor on Windows and Linux (the llama.cpp build it downloads
-//!   is the processor one) and on the graphics of an Apple chip; a reply not ready in time becomes a
-//!   written line.
+//! - AI Conversation runs on the graphics card on Windows where it has room beside the game, live
+//!   lines and the order model (llama.cpp's Vulkan build, smartchat::runtime::fits_card), else on the
+//!   processor (Linux: the processor); on the graphics of an Apple chip on a Mac. A reply not ready in
+//!   time becomes a written line.
 //! - Live voice lines need a graphics card (or an Apple chip): on a processor a line takes ~5 s, and
 //!   one over 3 s isn't used (the voice pack's lines and typed chat instead).
-//! - Speech-to-text runs on the processor only (whisper.cpp, a quarter of the threads, 2 to 8) and
-//!   needs AVX2 and FMA.
+//! - Speech-to-text runs on the graphics card where Vulkan's loader is there (ls-voice-vk), else on
+//!   the processor (whisper.cpp, a quarter of the threads, 2 to 8); either needs AVX2 and FMA.
 //! - The Career coach doesn't use AI (career/coach.rs: rules over what happened); the Locker room's
 //!   typed answers are AI Conversation's.
 
@@ -71,7 +72,7 @@ pub const SPECS: [Spec; 8] = [
         min: Need { threads: 2, ram_gb: 4, vram_gb: 0, gpu: "optional", estimated: true },
         rec: Need { threads: 4, ram_gb: 8, vram_gb: 1, gpu: "optional", estimated: false },
         weaker: "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work).",
-        measured: &["RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory", "Ryzen 9 3950X, 2 threads: 0.3-0.5 s", "In a match: 333 ms median from your line to the bots acting"],
+        measured: &["RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory", "Ryzen 9 3950X, 2 threads: 0.3-0.5 s", "In a match: 333 ms median from your line to the bots acting; with everything on, 0.06 s an answer and 0.4 s from letting go of the voice key to the order understood"],
     },
     Spec {
         key: "orders_big",
@@ -89,9 +90,9 @@ pub const SPECS: [Spec; 8] = [
         model: "Qwen3.5 0.8B, trained for bot chat",
         disk: ai_size(true),
         min: Need { threads: 4, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
-        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: true },
+        rec: Need { threads: 8, ram_gb: 8, vram_gb: 1, gpu: "optional", estimated: false },
         weaker: "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines.",
-        measured: &["Ryzen 9 3950X (2-4 threads): 1.1 s a reply, 2.5 s median in a real match", "M3 Max (Metal): about 0.1 s", "Memory while it runs: about 1.6 GB"],
+        measured: &["RTX 2080 Ti (Vulkan), everything on in a match: 0.2 s a reply, +0.9 GB of the card's memory", "Ryzen 9 3950X (2-4 threads), everything on in a match: 1.0 s a reply", "M3 Max (Metal): about 0.1 s", "Memory while it runs: about 1.6 GB"],
     },
     Spec {
         key: "ai_full",
@@ -99,9 +100,9 @@ pub const SPECS: [Spec; 8] = [
         model: "Qwen3.5 2B, trained for bot chat",
         disk: ai_size(false),
         min: Need { threads: 12, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: true },
-        rec: Need { threads: 16, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: false },
+        rec: Need { threads: 16, ram_gb: 16, vram_gb: 2, gpu: "optional", estimated: false },
         weaker: "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there.",
-        measured: &["Ryzen 9 3950X (4-8 threads): 1.4 s a reply, 2.7 s median in a real match; on 2 threads two in three asks timed out", "M3 Max (Metal): about 0.2 s", "Memory while it runs: about 2.7 GB"],
+        measured: &["RTX 2080 Ti (Vulkan), everything on in a match: 0.25 s a reply, +1.7 GB of the card's memory", "Ryzen 9 3950X (4-8 threads), everything on in a match: 1.5 s a reply; on 2 threads two in three asks timed out", "M3 Max (Metal): about 0.2 s", "Memory while it runs: about 2.7 GB"],
     },
     Spec {
         key: "voices_pack",
@@ -121,7 +122,7 @@ pub const SPECS: [Spec; 8] = [
         min: Need { threads: 4, ram_gb: 8, vram_gb: 4, gpu: "needed", estimated: true },
         rec: Need { threads: 8, ram_gb: 16, vram_gb: 6, gpu: "needed", estimated: false },
         weaker: "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. A line measured over 3 s here turns live lines back off by themselves.",
-        measured: &["RTX 2080 Ti (Vulkan): 0.5 s a line, 0.7 s in a match", "M3 Max (Metal): about 0.5 s", "Ryzen 9 3950X, processor only: about 5 s", "Not measured yet: AMD and Intel graphics cards"],
+        measured: &["RTX 2080 Ti (Vulkan): 0.5 s a line, 0.75 s in a match with everything on", "M3 Max (Metal): about 0.5 s", "Ryzen 9 3950X, processor only: about 5 s", "Not measured yet: AMD and Intel graphics cards"],
     },
     Spec {
         key: "speech_base",
@@ -129,19 +130,19 @@ pub const SPECS: [Spec; 8] = [
         model: "Whisper base",
         disk: 147_964_211,
         min: Need { threads: 4, ram_gb: 4, vram_gb: 0, gpu: "no", estimated: true },
-        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
+        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "optional", estimated: false },
         weaker: "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up.",
-        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line"],
+        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line", "RTX 2080 Ti (Vulkan): about 0.04 s a short line"],
     },
     Spec {
         key: "speech_small",
         feature: "Talk to the bots (Small)",
         model: "Whisper small",
         disk: 190_085_487,
-        min: Need { threads: 16, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
-        rec: Need { threads: 24, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: false },
-        weaker: "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there.",
-        measured: &["Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line"],
+        min: Need { threads: 16, ram_gb: 8, vram_gb: 0, gpu: "optional", estimated: false },
+        rec: Need { threads: 24, ram_gb: 16, vram_gb: 1, gpu: "optional", estimated: false },
+        weaker: "Below 16 threads (and no graphics card it can use) a line takes about 2 s to be heard: Base is the better pick there.",
+        measured: &["RTX 2080 Ti (Vulkan): about 0.1 s a short line, +0.45 GB of the card's memory; 0.3 s in a match from letting go of the key to the bots having it", "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line; 1.5 s in a match from letting go of the key"],
     },
 ];
 
@@ -161,6 +162,11 @@ pub struct Facts {
     pub big_fits: bool,
     /// features.rs live_fit
     pub live: (&'static str, &'static str),
+    /// AI Conversation goes on the graphics card here (llama.cpp's Vulkan build, room beside the game,
+    /// live lines and the order model: smartchat::runtime::fits_card): Light, Full
+    pub ai_card: (bool, bool),
+    /// speech to text runs on the graphics card here (ls-voice-vk)
+    pub speech_card: bool,
 }
 
 fn ram_at_least(ram: u64, gb: u64) -> bool {
@@ -187,13 +193,36 @@ pub fn verdicts(f: &Facts) -> Vec<(&'static str, &'static str, &'static str)> {
         });
     }
     let enough = |t: usize, gb: u64| f.cores >= t && ram_at_least(f.ram, gb);
-    out.push(if !enough(4, 8) { ("ai_light", "slow", "below-min") } else if enough(16, 16) { ("ai_light", "ok", "full-fits") } else { ("ai_light", "rec", "fits") });
-    out.push(if !enough(12, 16) { ("ai_full", "slow", "below-min") } else if enough(16, 16) { ("ai_full", "rec", "fits") } else { ("ai_full", "ok", "near-min") });
+    // (on the card the processor's threads don't decide it; Full there is the pick)
+    out.push(if f.ai_card.0 && f.ai_card.1 {
+        ("ai_light", "ok", "full-fits")
+    } else if f.ai_card.0 {
+        ("ai_light", "rec", "card")
+    } else if !enough(4, 8) {
+        ("ai_light", "slow", "below-min")
+    } else if enough(16, 16) {
+        ("ai_light", "ok", "full-fits")
+    } else {
+        ("ai_light", "rec", "fits")
+    });
+    out.push(if f.ai_card.1 {
+        ("ai_full", "rec", "card")
+    } else if !enough(12, 16) {
+        ("ai_full", "slow", "below-min")
+    } else if enough(16, 16) {
+        ("ai_full", "rec", "fits")
+    } else {
+        ("ai_full", "ok", "near-min")
+    });
     out.push(("voices_pack", "rec", "any"));
     out.push(("voices_live", f.live.0, f.live.1));
     if !f.avx2 {
         out.push(("speech_base", "no", "no-avx2"));
         out.push(("speech_small", "no", "no-avx2"));
+    } else if f.speech_card {
+        // (on the card a short line is heard in about a tenth of a second, Small as quickly as Base)
+        out.push(("speech_base", "rec", "card"));
+        out.push(("speech_small", "rec", "card"));
     } else {
         out.push(if f.cores >= 8 { ("speech_base", "rec", "fits") } else { ("speech_base", "ok", "few-threads") });
         out.push(if f.cores >= 24 { ("speech_small", "rec", "fits") } else if f.cores >= 16 { ("speech_small", "ok", "near-min") } else { ("speech_small", "slow", "below-min") });
@@ -236,7 +265,12 @@ pub fn facts() -> Facts {
     let s = crate::app_api::load_settings();
     let place = if g.is_some() && card { "gpu" } else { "cpu" };
     let live = crate::features::live_fit(g.as_ref(), m.ram, card, s.bot_voices_ms.get(place).copied());
-    Facts { cores: m.cores, ram: m.ram, gpu: g, card, avx2: crate::voice::cpu_too_old().is_none(), orders_ms, orders_place, big_offered: big.is_some(), big_fits, live }
+    let ai_card = |light: bool| {
+        crate::smartchat::catalog::card_build_wanted()
+            && crate::smartchat::runtime::fits_card(ai_size(light), g.as_ref().map(|g| g.vram).unwrap_or(0), crate::botvoice::live::live_wanted(), crate::orders::card_bytes(), crate::voice::speech_on_card())
+    };
+    let speech_card = crate::voice::hearing_program().is_some_and(|(_, c)| c);
+    Facts { cores: m.cores, ram: m.ram, gpu: g.clone(), card, avx2: crate::voice::cpu_too_old().is_none(), orders_ms, orders_place, big_offered: big.is_some(), big_fits, live, ai_card: (ai_card(true), ai_card(false)), speech_card }
 }
 
 #[cfg(test)]
@@ -245,7 +279,7 @@ mod tests {
 
     fn pc() -> Facts {
         // the PC the numbers were measured on
-        Facts { cores: 32, ram: 64 * GB, gpu: Some(Gpu { name: "NVIDIA GeForce RTX 2080 Ti".into(), vram: 11 * GB, apple: false }), card: true, avx2: true, orders_ms: Some(35), orders_place: "gpu", big_offered: true, big_fits: true, live: ("rec", "measured") }
+        Facts { cores: 32, ram: 64 * GB, gpu: Some(Gpu { name: "NVIDIA GeForce RTX 2080 Ti".into(), vram: 11 * GB, apple: false }), card: true, avx2: true, orders_ms: Some(35), orders_place: "gpu", big_offered: true, big_fits: true, live: ("rec", "measured"), ai_card: (true, true), speech_card: true }
     }
 
     fn get<'a>(v: &'a [(&str, &str, &str)], k: &str) -> (&'a str, &'a str) {
@@ -260,7 +294,7 @@ mod tests {
         }
         assert_eq!(get(&v, "ai_light").0, "ok");
         // 4 threads, 8 GB, no card, never run
-        let small = Facts { cores: 4, ram: 8 * GB, gpu: None, card: false, avx2: true, orders_ms: None, orders_place: "cpu", big_offered: true, big_fits: false, live: crate::features::live_fit(None, 8 * GB, false, None) };
+        let small = Facts { cores: 4, ram: 8 * GB, gpu: None, card: false, avx2: true, orders_ms: None, orders_place: "cpu", big_offered: true, big_fits: false, live: crate::features::live_fit(None, 8 * GB, false, None), ai_card: (false, false), speech_card: false };
         let v = verdicts(&small);
         assert_eq!(get(&v, "orders_small"), ("rec", "cpu"));
         assert_eq!(get(&v, "orders_big"), ("ok", "not-measured"));
@@ -282,7 +316,7 @@ mod tests {
     fn laptop() -> Facts {
         let gpu = Some(Gpu { name: "Intel(R) Iris(R) Xe Graphics".into(), vram: 128 * 1024 * 1024, apple: false });
         let live = crate::features::live_fit(gpu.as_ref(), 16 * GB, true, None);
-        Facts { cores: 8, ram: 16 * GB, gpu, card: true, avx2: true, orders_ms: Some(410), orders_place: "cpu", big_offered: false, big_fits: false, live }
+        Facts { cores: 8, ram: 16 * GB, gpu, card: true, avx2: true, orders_ms: Some(410), orders_place: "cpu", big_offered: false, big_fits: false, live, ai_card: (false, false), speech_card: false }
     }
 
     /// The UI's fixtures (tests/fixtures/specs) are what the app answers for these two computers.

@@ -200,6 +200,11 @@ fn in_use() -> Option<&'static Size> {
     if p.here() { Some(p) } else { SIZES.iter().copied().find(|s| s.here()) }
 }
 
+/// The order model's file size when one is here to run (what it puts on a graphics card), else 0
+pub(crate) fn card_bytes() -> u64 {
+    in_use().map(|s| s.bytes).unwrap_or(0)
+}
+
 fn model() -> Option<PathBuf> {
     local_file().or_else(|| in_use().map(|s| s.path()))
 }

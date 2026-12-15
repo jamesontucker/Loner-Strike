@@ -186,7 +186,9 @@ public plugin_init()
 	// community roles: who's here and "reload admins", through files (no RCON echoed into the console log)
 	set_task(10.0, "task_lslink_files", TASK_LINK_POLL + 1, _, _, "b")
 	// the bots' voice helper (ls-voice): its requests come as files too (no RCON echoed into the console log)
-	set_task(0.2, "task_lsvoice", TASK_LINK_POLL + 2, _, _, "b")
+	// (twenty times a second: a heard line waits 25 ms on average for it, not 100; a folder with nothing
+	// in it costs next to nothing to look at)
+	set_task(0.05, "task_lsvoice", TASK_LINK_POLL + 2, _, _, "b")
 	// Play voice's push to talk: the host's voice key says when it's held (cmd_ls_ptt)
 	register_clcmd("ls_ptt", "cmd_ls_ptt")
 	// the app's overlay over the game (Loner-Strike's own window, nothing in the game): a key bound to
@@ -824,7 +826,7 @@ public task_lslink_files()
 }
 
 // ---- ls-voice's requests, through data/gamemodes/lsvoice ----------------------------------
-// (looked at five times a second, so a heard line reaches the bots within 0.2 s)
+// (looked at twenty times a second, so a heard line reaches the bots within 0.05 s)
 // ls-voice (the bots' voice helper) writes one file per request, "<number>.cmd": "feed <port>"
 // (where the engine sends players' voice), "ask <userid> <words>" (a line the bots answer), "heard
 // <userid> <words>" or "miss <userid>" (shown to that player alone), or "state <starting|ready|

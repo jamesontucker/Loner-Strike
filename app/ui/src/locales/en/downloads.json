@@ -149,14 +149,14 @@
         "name": "AI Conversation (Light)",
         "short": "Works on most PCs from the last ten years: 4 threads and 8 GB of memory.",
         "min": "4 processor threads and 8 GB of memory (it uses about 1.6 GB while it runs); 0.55 GB of disk. No graphics card needed.",
-        "rec": "8 threads: a reply in about 1 to 2.5 s. An Apple chip answers in about a tenth of a second.",
+        "rec": "8 threads: a reply in about 1 to 2.5 s. On a graphics card with room for it (Vulkan: NVIDIA, AMD or Intel; about 1 GB beside live voice lines and the order model) about 0.2 s. An Apple chip answers in about a tenth of a second.",
         "weaker": "A reply that isn't ready in time becomes a written line, so bots always answer; on a slower computer more of them are written lines."
       },
       "ai_full": {
         "name": "AI Conversation (Full)",
-        "short": "Needs a strong processor: 12 threads and 16 GB of memory (16 threads recommended).",
+        "short": "Needs a strong processor (12 threads and 16 GB of memory, 16 threads recommended), or a graphics card with about 2 GB to spare.",
         "min": "6 cores / 12 threads and 16 GB of memory (it uses about 2.7 GB while it runs); 1.3 GB of disk. No graphics card needed.",
-        "rec": "8 cores / 16 threads and 16 GB or more: a reply in about 1.5 to 3 s. An Apple chip answers in about 0.2 s.",
+        "rec": "A graphics card with about 2 GB to spare beside live voice lines and the order model: a reply in about 0.25 s. On the processor, 8 cores / 16 threads and 16 GB or more: about 1.5 to 3 s. An Apple chip answers in about 0.2 s.",
         "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
       },
       "voices_pack": {
@@ -177,14 +177,14 @@
         "name": "Talk to the bots (Base)",
         "short": "Works on most PCs: a processor from 2015 on (with AVX2).",
         "min": "A processor with AVX2 (Intel from 2013, AMD from 2015) and 4 threads; 0.15 GB of disk. No graphics card needed.",
-        "rec": "8 threads or more: a short line is heard in about 0.25 to 0.4 s.",
+        "rec": "8 threads or more: a short line is heard in about 0.25 to 0.4 s. With a graphics card (Vulkan: NVIDIA, AMD or Intel) about a tenth of a second.",
         "weaker": "With fewer threads what you said takes longer to show up (about 0.7 s on 2). Without AVX2 it can't run: type your orders instead."
       },
       "speech_small": {
         "name": "Talk to the bots (Small)",
-        "short": "Hears more words right. Needs 16 threads (24 recommended).",
+        "short": "Hears more words right. Needs 16 threads (24 recommended), or a graphics card.",
         "min": "16 processor threads with AVX2; 0.2 GB of disk.",
-        "rec": "24 threads or more: a short line in about 0.7 s.",
+        "rec": "A graphics card (Vulkan: NVIDIA, AMD or Intel): a short line in about 0.1 s (0.3 s in a match, the end of the line included). On the processor, 24 threads or more: about 0.7 s.",
         "weaker": "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there."
       }
     }

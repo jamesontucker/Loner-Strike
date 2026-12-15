@@ -185,7 +185,7 @@ fn untested() -> bool {
 }
 
 /// Live lines are wanted here: on, downloaded, and the pack is here
-fn live_wanted() -> bool {
+pub(crate) fn live_wanted() -> bool {
     let s = load_settings();
     s.bot_voices.unwrap_or(true) && s.bot_voices_live && model_here() && pack::usable()
 }

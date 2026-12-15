@@ -418,7 +418,7 @@ fn hosting_game(st: &Shared) -> Option<Arc<crate::game::Game>> {
 
 /// ls-voice's program and what to start it with, for this game and settings.
 fn plan(g: &crate::game::Game, p: &Prefs) -> Option<(PathBuf, Vec<String>, String)> {
-    let exe = crate::voice::program("ls-voice", "voice-agent")?;
+    let (exe, _) = crate::voice::hearing_program()?;
     let s = |x: &Path| x.to_string_lossy().into_owned();
     let mut args: Vec<String> = vec![
         "--mic".into(),
@@ -441,7 +441,8 @@ fn plan(g: &crate::game::Game, p: &Prefs) -> Option<(PathBuf, Vec<String>, Strin
     if let Ok(w) = std::env::var("LS_PLAYVOICE_WAV") {
         args.extend(["--wav".into(), w]);
     }
-    let sig = args.join("\u{1}");
+    // (the program too: the card's build failing over to the processor's is a new start)
+    let sig = format!("{}\u{1}{}", exe.display(), args.join("\u{1}"));
     Some((exe, args, sig))
 }
 
@@ -483,6 +484,10 @@ pub fn tick(st: &Shared) {
         if let Some(pr) = r.main.as_mut() {
             if let Ok(Some(code)) = pr.child.try_wait() {
                 let live = pr.live();
+                // (the card's build gone before it was ready: the processor's from the next try)
+                if !live.ready && pr.sig.contains("ls-voice-vk") {
+                    crate::voice::card_build_failed();
+                }
                 let why = live.error.clone().unwrap_or_else(|| crate::i18n::Msg::new("playvoice.stopped", "Voice stopped ({{reason}}).").arg("reason", &code).en());
                 let sig = pr.sig.clone();
                 let tries = r.failed.as_ref().filter(|f| f.0 == sig).map_or(0, |f| f.3) + 1;

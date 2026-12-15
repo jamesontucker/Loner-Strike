@@ -230,7 +230,7 @@ pub fn plan(req: &GetReq) -> Result<Vec<(&'static str, u64)>, String> {
         if !runtime::has_model(m) {
             v.push(("AI Conversation", m.size));
         }
-        if runtime::server_exe().is_none() {
+        if runtime::wanted_build_missing() {
             v.push(("llama.cpp", catalog::runtime().map(|r| r.size).unwrap_or(0)));
         }
     }

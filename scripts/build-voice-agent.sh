@@ -12,8 +12,8 @@
 # turned on there, checked against the sha256 written here.
 #
 # Out: app/src-tauri/resources/linux/ls-voice/ls-voice and ls-voice.sha256, and the same for
-# ls-intent in app/src-tauri/resources/linux/ls-intent/; and build/linux-vk/ls-intent-vk: the order model on
-# the graphics card (Vulkan), for the app on a Linux desktop (an externalBin there, not a server resource). That one is built on Ubuntu 22.04 (glibc
+# ls-intent in app/src-tauri/resources/linux/ls-intent/; and build/linux-vk/ls-intent-vk and ls-voice-vk: the
+# order model and speech to text on the graphics card (Vulkan), for the app on a Linux desktop (an externalBin there, not a server resource). That one is built on Ubuntu 22.04 (glibc
 # 2.35, as the app's AppImage needs anyway): the Vulkan SDK's shader compiler doesn't run on Debian 11.
 # Needs: Docker (Docker Desktop on a Mac runs the x86_64 image). The release workflow runs
 # this too (.github/workflows/release.yml, job server-agent).
@@ -85,6 +85,7 @@ docker run --rm --platform linux/amd64 \
 VK_IMAGE="ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
 docker run --rm --platform linux/amd64 \
   -v "$PWD/app/intent-agent:/src/app/intent-agent:ro" \
+  -v "$PWD/app/voice-agent:/src/app/voice-agent:ro" \
   -v "$PWD/$OUT3:/out3" \
   -v loner-strike-vk-cargo:/root/.cargo/registry \
   -v loner-strike-vk-target:/target \
@@ -114,6 +115,13 @@ docker run --rm --platform linux/amd64 \
     # (it runs here with only the Vulkan loader: usage, and exit 2)
     /out3/ls-intent-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out3/ls-intent-vk.new /out3/ls-intent-vk
+    # (speech to text on the graphics card: ls-voice with Vulkan, the same way)
+    cd /src/app/voice-agent
+    CARGO_TARGET_DIR=/target/voice-vk cargo build --release --locked --features vulkan
+    cp /target/voice-vk/release/ls-voice /out3/ls-voice-vk.new
+    chmod 755 /out3/ls-voice-vk.new
+    /out3/ls-voice-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
+    mv -f /out3/ls-voice-vk.new /out3/ls-voice-vk
   "
 
 head -c 20 "$OUT/ls-voice" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-voice isn't a 64-bit Linux program." >&2; exit 1; }
@@ -128,3 +136,7 @@ head -c 20 "$OUT3/ls-intent-vk" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46
 if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT3/ls-intent-vk" | cut -c1-64); else sum=$(shasum -a 256 "$OUT3/ls-intent-vk" | cut -c1-64); fi
 printf '%s  ls-intent-vk\n' "$sum" > "$OUT3/ls-intent-vk.sha256"
 echo "Built $OUT3/ls-intent-vk ($(wc -c < "$OUT3/ls-intent-vk" | tr -d ' ') bytes, sha256 $sum)"
+head -c 20 "$OUT3/ls-voice-vk" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-voice-vk isn't a 64-bit Linux program." >&2; exit 1; }
+if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT3/ls-voice-vk" | cut -c1-64); else sum=$(shasum -a 256 "$OUT3/ls-voice-vk" | cut -c1-64); fi
+printf '%s  ls-voice-vk\n' "$sum" > "$OUT3/ls-voice-vk.sha256"
+echo "Built $OUT3/ls-voice-vk ($(wc -c < "$OUT3/ls-voice-vk" | tr -d ' ') bytes, sha256 $sum)"

@@ -84,6 +84,9 @@ struct Runner {
     /// mid-game is tried again a little later, a few times, instead of leaving written lines all night)
     /// (and whether that crash's retry is still to come)
     crashed: std::collections::HashMap<String, (u32, Instant, bool)>,
+    /// models whose start on the graphics card didn't work out (stopped before it was ready, or too slow
+    /// to load): run on the processor from then on, this session
+    card_failed: std::collections::HashSet<String>,
     /// the Try it sheet: its model and when it last said it's still open
     trial: Option<(&'static Model, Instant)>,
     /// when it was last really used: opened or shown again (a start that isn't a keep-alive), or a
@@ -107,6 +110,8 @@ impl Runner {
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
+/// the card's build of llama.cpp asked for in the background this run (runtime::wanted_build_missing)
+static CARD_BUILD_FETCH: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 fn with_run<T>(f: impl FnOnce(&mut Runner) -> T) -> T {
     let mut g = RUN.lock().unwrap_or_else(|e| e.into_inner());
@@ -165,7 +170,7 @@ pub(crate) fn start_download(m: &'static Model, turn_on: Option<String>, choose:
         }
         // (kept until it's here: started again while the app is open if it doesn't finish, downloads.rs)
         crate::downloads::want(&format!("ai:{}", m.id), turn_on.as_slice());
-        let rt = if runtime::server_exe().is_some() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
+        let rt = if !runtime::wanted_build_missing() { 0 } else { catalog::runtime().map(|r| r.size).unwrap_or(0) };
         *d = Some(Download { id: m.id.into(), got: 0, total: m.size + rt + crate::orders::extra_bytes(), done: false, error: None, turn_on: turn_on.into_iter().collect(), choose: choose.into_iter().collect() });
     }
     std::thread::spawn(move || {
@@ -456,7 +461,15 @@ pub fn tick(st: &Shared) {
     // games hosting with it off: told there's nothing to ask, once, if this app told them before
     let off: Hosted = all.iter().filter(|(_, _, on, _)| !on).map(|(id, g, _, m)| (id.clone(), g.clone(), *m)).collect();
     let games: Hosted = all.into_iter().filter(|(_, _, on, _)| *on).map(|(id, g, _, m)| (id, g, m)).collect();
-    let exe = runtime::server_exe();
+    let exe = runtime::server_exe_card();
+    // a computer that has the processor's build from before, and a card that can take the model: the
+    // card's build comes in the background (once a run), and is used from the model's next start
+    if !games.is_empty() && exe.is_some() && runtime::wanted_build_missing() && !CARD_BUILD_FETCH.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        std::thread::spawn(|| match runtime::ensure_server(&|_| {}) {
+            Ok(_) => crate::hostwatch::mark("llama.cpp's graphics card build downloaded (used from the model's next start)"),
+            Err(e) => crate::hostwatch::mark(&format!("llama.cpp's graphics card build didn't download: {e}")),
+        });
+    }
     let hidden = note_window(st);
     with_run(|r| {
         if r.trial.is_some_and(|(_, at)| trial_over(at.elapsed(), r.trial_used.map(|u| u.elapsed()), hidden)) {
@@ -496,6 +509,13 @@ pub fn tick(st: &Shared) {
         let mut gone = Vec::new();
         for (i, x) in r.running.iter_mut().enumerate() {
             if let Err(why) = x.server.alive() {
+                // (on the card and never ready: the processor next, at once, not a failure)
+                if !x.ready && x.server.on_card {
+                    crate::hostwatch::mark(&format!("llama-server on the graphics card stopped before it was ready ({why}): the processor instead"));
+                    r.card_failed.insert(x.server.model.id.into());
+                    gone.push(i);
+                    continue;
+                }
                 if x.ready {
                     let n = r.crashed.get(x.server.model.id).map_or(0, |(n, _, _)| *n);
                     r.crashed.insert(x.server.model.id.into(), (n + 1, Instant::now(), true));
@@ -511,7 +531,11 @@ pub fn tick(st: &Shared) {
                     let port = x.server.port;
                     std::thread::spawn(move || runtime::warm(port));
                 } else if x.started.elapsed() > LOAD_TIMEOUT {
-                    r.failed.insert(x.server.model.id.into(), "The model took too long to load.".into());
+                    if x.server.on_card {
+                        r.card_failed.insert(x.server.model.id.into());
+                    } else {
+                        r.failed.insert(x.server.model.id.into(), "The model took too long to load.".into());
+                    }
                     gone.push(i);
                 }
             }
@@ -526,9 +550,10 @@ pub fn tick(st: &Shared) {
                 continue;
             }
             let slots = runtime::trained_slots(bot_count(games.iter().filter(|(_, _, x)| x.id == m.id)));
-            match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|e| runtime::Server::start(e, m, slots)) {
+            let card = exe.as_ref().is_some_and(|(_, c)| *c) && !r.card_failed.contains(m.id);
+            match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|(e, _)| runtime::Server::start(e, m, slots, card)) {
                 Ok(server) => {
-                    crate::hostwatch::mark(&format!("llama-server started ({})", m.id));
+                    crate::hostwatch::mark(&format!("llama-server started ({}, {})", m.id, if server.on_card { "on the graphics card" } else { "on the processor" }));
                     r.running.push(Running { server, started: Instant::now(), ready: false })
                 }
                 Err(e) => {
@@ -1444,7 +1469,7 @@ mod tests {
             ("bob", "o", "normal", "what's the best gun", &[]),
         ];
         for m in MODELS.iter().filter(|m| runtime::has_model(m)) {
-            let mut s = runtime::Server::start(&exe, m, 4).expect("start");
+            let mut s = runtime::Server::start(&exe, m, 4, false).expect("start");
             let t = Instant::now();
             while !s.healthy() {
                 s.alive().expect("running");

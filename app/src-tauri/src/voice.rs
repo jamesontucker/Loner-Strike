@@ -267,6 +267,47 @@ pub(crate) fn program(base: &str, crate_dir: &str) -> Option<PathBuf> {
     places.into_iter().find(|p| p.is_file())
 }
 
+/// ls-voice built with Vulkan stopped before it was ready this session: the processor's build from then on
+static VK_FAILED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Whisper on the graphics card is worth trying here: Windows or Linux with Vulkan's loader (the card's
+/// driver puts it there) and room on the card beside the game, live lines and the order model
+/// (smartchat::runtime::speech_fits_card), unless that build already failed this session.
+/// LONER_STRIKE_VOICE_CPU=1 keeps it on the processor (measuring).
+fn card_wanted() -> bool {
+    !cfg!(target_os = "macos")
+        && !VK_FAILED.load(std::sync::atomic::Ordering::SeqCst)
+        && std::env::var_os("LONER_STRIKE_VOICE_CPU").is_none()
+        && crate::botvoice::live::card_here()
+        && crate::features::gpu().is_some_and(|g| {
+            !g.apple && crate::smartchat::runtime::speech_fits_card(g.vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes())
+        })
+}
+
+/// Speech to text is installed and would run on the card here (what AI Conversation leaves room for)
+pub(crate) fn speech_on_card() -> bool {
+    installed() && hearing_program().is_some_and(|(_, c)| c)
+}
+
+/// The hearing program and whether it's the card's build: ls-voice-vk (Whisper on the graphics card,
+/// a short line in a fraction of the processor's time and none of its threads) where it's wanted and
+/// shipped, else ls-voice
+pub(crate) fn hearing_program() -> Option<(PathBuf, bool)> {
+    card_wanted()
+        .then(|| program("ls-voice-vk", "voice-agent"))
+        .flatten()
+        .map(|p| (p, true))
+        .or_else(|| program("ls-voice", "voice-agent").map(|p| (p, false)))
+}
+
+/// The card's build stopped before it was ready (no card it could use after all, a driver problem): the
+/// processor's from the next start on
+pub(crate) fn card_build_failed() {
+    if !VK_FAILED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        crate::hostwatch::mark("ls-voice's graphics card build stopped before it was ready: the processor's from now on");
+    }
+}
+
 /// The port it listens on for its server's voice.
 pub fn feed_port(e: &Entry) -> u16 {
     e.port.saturating_add(FEED_OFFSET)
@@ -670,6 +711,9 @@ fn remote_state(e: &Entry) -> (bool, Vec<String>) {
 
 struct Proc {
     child: Child,
+    /// the card's build, and when it started (one that stops early falls back to the processor's)
+    card: bool,
+    started: Instant,
 }
 
 #[derive(Default)]
@@ -724,6 +768,10 @@ fn alive(r: &mut Runs, id: &str) -> bool {
             _ => {
                 if let Some(p) = r.procs.remove(id) {
                     sys::untie(p.child.id());
+                    // (the card's build gone within a minute: it couldn't use the card)
+                    if p.card && p.started.elapsed() < Duration::from_secs(60) {
+                        card_build_failed();
+                    }
                 }
                 r.errors.insert(id.into(), "Voice stopped by itself. Its log below may say why. Turn it off and on again to restart it.".into());
                 false
@@ -761,7 +809,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
     if !installed() {
         return Err(crate::i18n::Msg::new("voice.installBotVoiceCommandsFirst", "Install bot voice commands first, from this tab.").en().into());
     }
-    let exe = program("ls-voice", "voice-agent").ok_or(
+    let (exe, card) = hearing_program().ok_or(
         "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.",
     )?;
     if let Some(why) = cpu_too_old() {
@@ -800,7 +848,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
                 // its voice; a leftover ends itself once its server is gone, or at the next start)
                 Ok(child) if still => {
                     r.errors.remove(&id);
-                    r.procs.insert(id.clone(), Proc { child });
+                    r.procs.insert(id.clone(), Proc { child, card, started: Instant::now() });
                     None
                 }
                 Ok(child) => Some(child),

@@ -13,7 +13,7 @@
       "measured": [
         "RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory",
         "Ryzen 9 3950X, 2 threads: 0.3-0.5 s",
-        "In a match: 333 ms median from your line to the bots acting"
+        "In a match: 333 ms median from your line to the bots acting; with everything on, 0.06 s an answer and 0.4 s from letting go of the voice key to the order understood"
       ],
       "min": {
         "estimated": true,
@@ -70,7 +70,8 @@
       },
       "key": "ai_light",
       "measured": [
-        "Ryzen 9 3950X (2-4 threads): 1.1 s a reply, 2.5 s median in a real match",
+        "RTX 2080 Ti (Vulkan), everything on in a match: 0.2 s a reply, +0.9 GB of the card's memory",
+        "Ryzen 9 3950X (2-4 threads), everything on in a match: 1.0 s a reply",
         "M3 Max (Metal): about 0.1 s",
         "Memory while it runs: about 1.6 GB"
       ],
@@ -83,11 +84,11 @@
       },
       "model": "Qwen3.5 0.8B, trained for bot chat",
       "rec": {
-        "estimated": true,
-        "gpu": "no",
+        "estimated": false,
+        "gpu": "optional",
         "ramGb": 8,
         "threads": 8,
-        "vramGb": 0
+        "vramGb": 1
       },
       "weaker": "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines."
     },
@@ -96,11 +97,12 @@
       "feature": "AI Conversation (Full)",
       "here": {
         "verdict": "rec",
-        "why": "fits"
+        "why": "card"
       },
       "key": "ai_full",
       "measured": [
-        "Ryzen 9 3950X (4-8 threads): 1.4 s a reply, 2.7 s median in a real match; on 2 threads two in three asks timed out",
+        "RTX 2080 Ti (Vulkan), everything on in a match: 0.25 s a reply, +1.7 GB of the card's memory",
+        "Ryzen 9 3950X (4-8 threads), everything on in a match: 1.5 s a reply; on 2 threads two in three asks timed out",
         "M3 Max (Metal): about 0.2 s",
         "Memory while it runs: about 2.7 GB"
       ],
@@ -114,10 +116,10 @@
       "model": "Qwen3.5 2B, trained for bot chat",
       "rec": {
         "estimated": false,
-        "gpu": "no",
+        "gpu": "optional",
         "ramGb": 16,
         "threads": 16,
-        "vramGb": 0
+        "vramGb": 2
       },
       "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
     },
@@ -156,7 +158,7 @@
       },
       "key": "voices_live",
       "measured": [
-        "RTX 2080 Ti (Vulkan): 0.5 s a line, 0.7 s in a match",
+        "RTX 2080 Ti (Vulkan): 0.5 s a line, 0.75 s in a match with everything on",
         "M3 Max (Metal): about 0.5 s",
         "Ryzen 9 3950X, processor only: about 5 s",
         "Not measured yet: AMD and Intel graphics cards"
@@ -183,11 +185,12 @@
       "feature": "Talk to the bots (Base)",
       "here": {
         "verdict": "rec",
-        "why": "fits"
+        "why": "card"
       },
       "key": "speech_base",
       "measured": [
-        "Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line"
+        "Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line",
+        "RTX 2080 Ti (Vulkan): about 0.04 s a short line"
       ],
       "min": {
         "estimated": true,
@@ -199,7 +202,7 @@
       "model": "Whisper base",
       "rec": {
         "estimated": false,
-        "gpu": "no",
+        "gpu": "optional",
         "ramGb": 8,
         "threads": 8,
         "vramGb": 0
@@ -211,15 +214,16 @@
       "feature": "Talk to the bots (Small)",
       "here": {
         "verdict": "rec",
-        "why": "fits"
+        "why": "card"
       },
       "key": "speech_small",
       "measured": [
-        "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line"
+        "RTX 2080 Ti (Vulkan): about 0.1 s a short line, +0.45 GB of the card's memory; 0.3 s in a match from letting go of the key to the bots having it",
+        "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line; 1.5 s in a match from letting go of the key"
       ],
       "min": {
         "estimated": false,
-        "gpu": "no",
+        "gpu": "optional",
         "ramGb": 8,
         "threads": 16,
         "vramGb": 0
@@ -227,12 +231,12 @@
       "model": "Whisper small",
       "rec": {
         "estimated": false,
-        "gpu": "no",
+        "gpu": "optional",
         "ramGb": 16,
         "threads": 24,
-        "vramGb": 0
+        "vramGb": 1
       },
-      "weaker": "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there."
+      "weaker": "Below 16 threads (and no graphics card it can use) a line takes about 2 s to be heard: Base is the better pick there."
     }
   ],
   "ordersMs": 35,

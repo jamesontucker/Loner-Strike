@@ -35,6 +35,9 @@ use std::time::{Duration, Instant};
 
 /// Quiet this long and a line is over.
 const PAUSE: Duration = Duration::from_millis(600);
+/// After the packet that says the key was let go (steam::ends_talk), this long for a late one, then the
+/// line is over without waiting out PAUSE
+const KEY_UP: Duration = Duration::from_millis(80);
 /// A line this long is sent on even mid-talk (someone holding the key and rambling).
 const LONGEST: Duration = Duration::from_secs(12);
 /// Fewer packets than this is a key tap, not speech.
@@ -85,6 +88,15 @@ struct Talk {
     packets: Vec<Vec<u8>>,
     first: Instant,
     last: Instant,
+    /// the last packet said the key was let go
+    key_up: bool,
+}
+
+impl Talk {
+    /// Over: the key let go (and nothing more since), a pause, or a very long talk
+    fn over(&self) -> bool {
+        (self.key_up && self.last.elapsed() >= KEY_UP) || self.last.elapsed() > PAUSE || self.first.elapsed() > LONGEST
+    }
 }
 
 /// A finished line, waiting to be heard: who said it ("<userid>", or "host" for Play voice,
@@ -156,7 +168,8 @@ fn main() {
             std::process::exit(1);
         }
     };
-    feed.set_read_timeout(Some(Duration::from_millis(100))).ok();
+    // (short: a line that's over is seen within 20 ms, not on the next packet or a 100 ms wait)
+    feed.set_read_timeout(Some(Duration::from_millis(20))).ok();
 
     // the hearing: one thread, one line at a time, so voice keeps coming in while it works
     let (tx, rx) = mpsc::channel::<Clip>();
@@ -177,6 +190,8 @@ fn main() {
     let mut talking: HashMap<u32, Talk> = HashMap::new();
     // (who has been heard at all: said once each, so the log shows voice is arriving)
     let mut heard_from: HashSet<u32> = HashSet::new();
+    // (said once: whether this game's voice marks the key let go, so lines are heard without the pause)
+    let mut key_up_said = false;
     let mut buf = [0u8; 8192];
     println!("ls-voice: listening on 127.0.0.1:{} for the server on port {}", a.feed, a.rcon_port);
     loop {
@@ -213,14 +228,19 @@ fn main() {
                     println!("ls-voice: voice coming in from #{userid}");
                 }
                 let now = Instant::now();
-                let t = talking.entry(userid).or_insert_with(|| Talk { packets: Vec::new(), first: now, last: now });
+                let t = talking.entry(userid).or_insert_with(|| Talk { packets: Vec::new(), first: now, last: now, key_up: false });
                 t.packets.push(buf[9..n].to_vec());
                 t.last = now;
+                t.key_up = steam::ends_talk(&buf[9..n]);
+                if t.key_up && !key_up_said {
+                    key_up_said = true;
+                    println!("ls-voice: #{userid}'s voice marks the key let go: lines are heard as soon as it's up");
+                }
             }
         }
         let done: Vec<u32> = talking
             .iter()
-            .filter(|(_, t)| t.last.elapsed() > PAUSE || t.first.elapsed() > LONGEST)
+            .filter(|(_, t)| t.over())
             .map(|(u, _)| *u)
             .collect();
         for userid in done {
