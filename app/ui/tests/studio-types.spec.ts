@@ -7,6 +7,12 @@ import { expect, test, type Page } from "@playwright/test";
 const H = { "X-Panel": "1" };
 const ID = "pw_types";
 
+/** Under 1200 px the toolbar's View menu is in More (StudioPage's narrow overflow): open it there first */
+async function more(page: Page) {
+  const b = page.getByTestId("studio-more");
+  if ((await b.isVisible()) && (await b.getAttribute("aria-expanded")) !== "true") await b.click();
+}
+
 async function seed(page: Page, graph: object) {
   const r = await page.request.post(`/api/tools/studio/graph/${ID}`, { data: { graph }, headers: H });
   expect((await r.json()).ok, "seed saved").toBeTruthy();
@@ -50,6 +56,7 @@ test("orphans: a wire to a removed pin and a removed setting stay, shown red and
   const removed = page.getByRole("group", { name: "Removed settings" }).or(page.locator('[aria-label="Removed settings"]'));
   await expect(removed).toContainText("Orphaned: gone_setting = 5");
   // Refresh nodes lists both
+  await more(page);
   await page.getByTestId("studio-view-menu").click();
   await page.getByRole("menuitem", { name: /Refresh nodes/ }).click();
   await expect(page.getByText(/1 orphaned wire, 1 orphaned setting/)).toBeVisible();
