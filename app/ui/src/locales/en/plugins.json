@@ -159,6 +159,8 @@
   "menuPlayersOpenGuns": "A menu players open with /guns and pick from.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Something every minute, and once 5 seconds after a player joins.",
+  "weaponTemplate": "Custom weapon",
+  "weaponTemplateBlurb": "Reacts to custom weapons from Weapon Studio: a hit, a kill, and an item picked up or used.",
   "nameWord": "name",
   "fromIncludeFilesCount_one": "From {{count}} include file in your game, loner.inc and ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "From {{count}} include files in your game, loner.inc and ls_components.inc. {{nothing}}",

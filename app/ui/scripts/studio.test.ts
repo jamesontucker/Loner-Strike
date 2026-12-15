@@ -772,3 +772,14 @@ test("patchOutside keeps an outside list change in the open graph without making
   assert.equal(st.graph, st.saved, "undone back to what was saved: clean");
   useStudio.getState().close();
 });
+
+// R-063: every Plugin Studio template's name and line under it has English text (a missing key
+// shows as "plugins:weaponTemplate" in every language).
+test("plugin templates' texts are all in the English plugins catalog", () => {
+  const src = readFileSync("src/views/tools/plugins/templates.ts", "utf8");
+  const en = JSON.parse(readFileSync("src/locales/en/plugins.json", "utf8")) as Record<string, unknown>;
+  const keys = [...src.matchAll(/\btx\("([A-Za-z0-9_.]+)"/g)].map((m) => m[1]);
+  assert.ok(keys.includes("weaponTemplate") && keys.length >= 10, keys.join(", "));
+  const missing = keys.filter((k) => typeof k.split(".").reduce<unknown>((o, p) => (o as Record<string, unknown> | undefined)?.[p], en) !== "string");
+  assert.deepEqual(missing, []);
+});
