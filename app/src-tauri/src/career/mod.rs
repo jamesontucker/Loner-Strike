@@ -1568,6 +1568,8 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         let mut c = c;
         c.consequences = level.clone();
+        // (the slider first: a league file's people get theirs as the league comes in)
+        c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
         if req.custom_world {
             c.extra.insert("customWorld".into(), json!(true));
         }
@@ -1603,7 +1605,6 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
             }
         }
-        c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
         let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
         if !code.is_empty() {
             c.extra.insert("seed".into(), json!(code));
@@ -1618,11 +1619,9 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         // (the world's past before the start year, by the world code: past.rs)
         past::write(&mut c);
-        // (the pre-made world's people got none yet: given now, by the slider)
-        for p in c.players.iter_mut() {
-            p.extra.remove("g");
-        }
-        people::assign_genders(&mut c);
+        // (the pre-made world's people got none yet: given now, by the slider; one a roster or
+        // league file set stays)
+        people::genders_for_new(&mut c);
         if let Err(e) = curve::set(&mut c, if req.rivals.is_empty() { "normal" } else { &req.rivals }) {
             return err(e);
         }

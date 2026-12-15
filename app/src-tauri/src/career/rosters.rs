@@ -122,6 +122,8 @@ pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Res
     }
     if f.gender == "f" || f.gender == "m" {
         p.extra.insert("g".into(), json!(f.gender));
+        // (set by the file's maker: a new career's slider never re-rolls it, R-033)
+        p.extra.insert(super::people::GENDER_FROM_FILE.into(), json!(true));
     }
     if super::budget::valid_voice(&f.voice) {
         p.extra.insert("voice".into(), json!(f.voice));
@@ -330,6 +332,21 @@ mod tests {
         let (clan, players) = as_start(&back).unwrap();
         assert_eq!((clan.id.as_str(), players.len(), players.iter().filter(|p| p.bench).count()), ("own", 5, 1));
         assert!(as_start(&RosterFile { players: vec![pf("a1", 50), pf("b1", 50)], ..Default::default() }).is_err());
+    }
+
+    /// R-033: a gender set in a roster or league file stays when a new career's slider gives
+    /// everyone else theirs
+    #[test]
+    fn a_files_gender_survives_the_new_careers_slider() {
+        let mut c = super::super::new_career("c-rostg", "cstrike", 1);
+        c.extra.insert("women".into(), json!(0));
+        let mut her = pf("Margaret", 70);
+        her.gender = "f".into();
+        as_candidates(&mut c, &RosterFile { players: vec![her, pf("Plain", 70)], ..Default::default() }).unwrap();
+        super::super::people::genders_for_new(&mut c);
+        let g = |name: &str| super::super::people::gender(c.players.iter().find(|p| p.name == name).unwrap()).to_string();
+        assert_eq!(g("Margaret"), "f", "the file's");
+        assert_eq!(g("Plain"), "m", "the slider's (no women)");
     }
 
     /// R-005: a second roster import never gives a candidate the id of a player already signed
