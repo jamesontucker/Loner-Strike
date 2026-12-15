@@ -110,6 +110,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   own node_modules (npm ci, no junction). **S:\ls-agents\integration\rel13\target\release\bundle\nsis\Loner-Strike_1.1.0_x64-setup.exe
   110,197,999 B, sha256 AD3A887E76C24EFBDC0A1F278AAF25F230BC43C562D155922D53FCF6D33181B4** (version string still 1.1.0: the bump is a
   release call). Install / 1.1.0 upgrade / uninstall with and without data: on testbench_windows when the coordinator switches the VMs.
+- **Voice gate (aispeed's bench, coordinator's ask: voice orders + spoken questions, timed, acks said vs typed)** - F:\ls-dev\c13\vg13.ps1,
+  c13v.json: aibench.py/analyze.py + standin.py copied to S:\ls-agents\integration\aibench (the repo's voiceclient.py imports standin.py
+  from its own folder: scripts/ai-latency has no standin.py, a bench-harness gap), a copy of aispeed's bench server (aisrv) with the c13
+  plugins (amxx123: gm_botchat/gm_botvoice/gm_extras rebuilt together) and brain BFF8B6BB832D, hidden, 127.0.0.1 -nomaster sv_lan 1,
+  15 bots; ls-voice-vk (this cut's build, Whisper small on the card); AI Conversation Light v5 on llama.cpp's Vulkan build -ngl all;
+  ls-intent-vk and ls-tts-vk = the installed c12 app's running helpers (read only, as aispeed did; unchanged in c13). Plan: 14 orders
+  (6 recorded voice, 8 typed lines) + 8 questions (4 recorded, 4 typed) between two warm-ups. (Run 1 was void: my chat port 27791 was
+  the bench's fixed chat proxy port, the proxy fed itself.) **Run 2 (07:14-07:25, S:\ls-agents\integration\airuns\c13v, analysis
+  F:\ls-dev\c13\vg13.log / vg13.json):** orders heard 14/14, talk end -> text ready 356 ms (p95 438), **-> order understood 506 ms**
+  (p95 674), -> a bot moves 951 ms (n=6); **acknowledgements: 9 said on the mic, 0 typed, 5 none** (no ack from the order's bot);
+  ack heard median 3,983 ms (p95 6,765; aispeed's order-only run: 1.68 s - here questions run in between and share the live voice
+  model). **Questions: heard 8, AI asked 7, replied 7, said out loud 5, typed 1**; talk end -> **answer out loud 1,827 ms** (p95 5,308)
+  = aispeed's 1.8 s; reply 232 ms, audio 702 ms. Server 250 fps, CPU 7 %, card 15 % busy (6.4 GB used with the installed app's helpers).
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
