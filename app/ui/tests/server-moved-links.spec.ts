@@ -52,7 +52,8 @@ test("a Linux server from 1.1: why its service wasn't written, and the links its
   await side.locator(".side-server", { hasText: "Surf EU" }).click();
   await expect(page.locator(".server-title")).toContainText("Surf EU");
   // on its page: the reason, in place of "applied before it next starts"
-  await expect(page.getByText(PROBLEM)).toBeVisible();
+  // (the app keeps "Loner-Strike" on one line with a word joiner: a part of it is matched)
+  await expect(page.locator("p.err-text", { hasText: "is a link to /home/cs/old-surf, which the game's fence won't follow" })).toBeVisible();
   await expect(page.getByText("The server's settings will be applied on the machine before it next starts.")).toHaveCount(0);
   await shot(page, "page");
   // its settings: the links its game can't follow, and the folder it may be allowed to read
