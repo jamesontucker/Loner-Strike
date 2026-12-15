@@ -139,6 +139,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   apart: **12/12**) + career-ux:87 x2 - its "no game installed ... a slow start" started a career with no game, which winfix's B-W3 now
   stops on purpose (Career says it needs the game, no Start). **0d73313ae** rewrites that test to check the new page ("Career needs the
   game", no "Start your first career"): **2/2**. So **898 passed, deck 12/12, walkthroughs 75/75, website 24/24**; winbench-c13 6/6 in it.
+- **The 23 failing specs, fixed (coordinator: 2.0.0 ships with no known failures):** run on a fixture game S:\ls-agents\integration\hl13fx
+  (scripts/recheck.mjs specFixtures' recipe, F:\ls-dev\c13\fixgame.ps1: your own my_runner + qa_crawler, jo.ghoul installed by mode-77, Last
+  Stand's waves with my_runner, and now [pink_rifle] in weapons.ini - **0a721d88a** adds it to recheck.mjs and skin-studio-links to its
+  fixture specs): creature-picker **6/6**, creature-send **6/6**, skin-studio-links **6/6** (fixtures only). community-creature-kind **6/6**
+  after an **app fix, 2dd1e4b51**: Creature Studio crashed ("This page didn't load", TypeForm reading hover_range[0] of undefined) on a
+  type list without the flier keys - an older server's answer, or the spec's - now every loaded type gets withFlierKeys' defaults.
+  editor-facesheet **4/4** after an **app fix, 72e8c8d32**: a quick right-click (the Texture tool's paint) let go before the pointer lock asked
+  for on the press was granted; the lock then landed with nobody looking and kept the mouse hidden and frozen, so the next Alt+right-click
+  hit nothing (traced with a key/pointer event log: lock=true throughout) - NavCamera's lockChange hands back a lock nobody is looking
+  with. studio-types **8/8** after spec fixes (e295980c7: under 1200 px the View menu is in More; a3900cf3b: the 1024 px cast drag folds
+  the side panels, which cover the target node). The spec's own header names the fixture each needs.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
