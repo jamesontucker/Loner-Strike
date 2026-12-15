@@ -1192,10 +1192,12 @@ tank(-1072, 540, 0, broken=True, top=SLAB)
 tank(-1072, 660, 0, specimen=("models/headcrab.mdl", 0, 0.2, 48), top=SLAB)
 # the chamber: glass (see-through, solid) wall to wall but for the breach, steel mullions, its sample and emitter
 group("set:glass")
-for gx0, gx1 in ((-1120, -976), (-880, -736)):
+# (each pane ends 4 inside the breach's mullion: ending flush with it put the glass's end face on the mullion's own
+# face, the two flickering - the editor Checks' z-fighting at -976 / -880 852 88)
+for gx0, gx1 in ((-1120, -980), (-876, -736)):
     brush_ent("func_wall", [box(gx0, 848, 0, gx1, 856, SLAB, "GLASSBLUE1")], rendermode=2, renderamt=80)
 for mx in (-1048, -984, -880, -808):
-    D(box(mx, 846, 0, mx + 8 if mx != -880 else mx + 8, 858, SLAB, "METAL_BORD01"))
+    D(box(mx, 846, 0, mx + 8, 858, SLAB, "METAL_BORD01"))
 stripes(-976, 832, -880, 872)
 model("models/glassgibs.mdl", -930, 860, 3, yaw=90, body=2)
 group("set:chamber")

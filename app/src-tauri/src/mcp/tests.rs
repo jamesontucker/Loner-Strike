@@ -1610,6 +1610,16 @@ fn brain_switches_of_1_2_0() {
     }
 }
 
+/// Last Stand's defender and creature-style switches (C20) are typed and readable with changes off.
+#[test]
+fn last_stand_switches_of_c20() {
+    for c in ["bot_ls_lst_defend", "ls_creature_styles", "ls_creature_style_mix", "ls_creature_style_log"] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
+    }
+}
+
 /// Bot friends (botfriends.rs): reading the list or a card is reading; adding, inviting, a team
 /// and importing are plain changes; removing a friend asks (its history goes) and says which.
 #[test]

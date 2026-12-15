@@ -3221,13 +3221,18 @@ stock wave_start(n)
 	g_wave = n > 0 ? n : g_wave + 1;
 	g_waveOn = true;
 	g_ntrack = 0;
+	new bool:ground = false;
+	for (new s = 0; s < g_nslots && !ground; s++)
+		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s] && !ki(s, "air", 0))
+			ground = true;
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || g_kind[s] != K_WAVE || !g_on[s])
 			continue;
 		new Float:waves = g_pf[s][WV_WAVES];
 		new Float:f = waves > 1.0 ? floatmin(float(g_wave - 1) / (waves - 1.0), 1.0) : 1.0;
-		g_aux[s] = floatround(g_pf[s][WV_MIN] + (g_pf[s][WV_MAX] - g_pf[s][WV_MIN]) * f);
+		/* (an air=1 spawner is for fliers: none of the walkers from it, while there are ground ones) */
+		g_aux[s] = (ground && ki(s, "air", 0)) ? 0 : floatround(g_pf[s][WV_MIN] + (g_pf[s][WV_MAX] - g_pf[s][WV_MIN]) * f);
 		g_pf[s][WV_NEXT] = g_now + random_float(0.0, 1.0);
 	}
 	wt_plan(); /* W1 */
@@ -12655,6 +12660,17 @@ stock down_tick()
 			set_pev(d, pev_flags, pev(d, pev_flags) & ~FL_NOTARGET);
 			render(d, kRenderFxNone, 0, 0, 0, kRenderNormal, 255);
 			user_kill(d, 1);
+			/* (user_kill is the game's kill command, which refuses a player the game doesn't count as fully
+			   joined yet - the Career stand-in person: left standing on 1 HP out of the downed state, it went
+			   down a second time) */
+			if (is_user_alive(d))
+			{
+				new Float:frags;
+				pev(d, pev_frags, frags);
+				set_pev(d, pev_health, 0.0);
+				ExecuteHamB(Ham_Killed, d, d, 0);
+				set_pev(d, pev_frags, frags);
+			}
 			continue;
 		}
 		/* the revive goals again every 3 s, where they lie now (they crawl): the brain's goal runs
@@ -12948,8 +12964,9 @@ stock up_offers(p)
 	   than 2 isn't offered turrets or the box (balance stands: the box and turrets took the
 	   money, 6-8 perks for 6 bots by round 10); the box once a round each */
 	new bool:perksFirst = g_nperks[p] < 2 && perks_sold();
-	/* then the gun: from round 6, with 2 perks and a level-1 gun, no more perks until a bench
-	   upgrade (stands: bots bought perks 3 and 4 and never the bench) */
+	/* then the gun: from round 6, with 2 perks and a level-1 gun, no more perks until a bench upgrade (stands: bots
+	   bought perks 3 and 4 and never the bench). (One perk from round 4 starved Last Stand's bots of perks for a bench
+	   they still hardly used: lstand2-120 put it back) */
 	new w = gun_of(p);
 	new bool:benchFirst = g_nperks[p] >= 2 && g_wave >= 6 && w && wpn_level(w) == 1 && count_comps(K_BENCH) > 0;
 	if (!perksFirst && g_turPrice > 0 && g_turBots && turret_count(p) < g_turPer)
@@ -14032,16 +14049,31 @@ stock wt_plan()
 		total = floatround(float(total) * 0.7);
 	total = max(total, 1);
 	set_pcvar_num(g_cWaveAlive, wt_alive_cap());
-	new nsp = 0;
+	/* (a spawner a map marks air=1 - ls_lab's two over the atrium's skylight - is for fliers: the walkers' share goes to
+	   the ground ones. Shared out over all of them, a quarter of every ls_lab wave dropped from the skylight into the
+	   middle of the base, the stand often overrun on wave 2-4 with the defenders still at the gates) */
+	new nsp = 0, ground = 0;
 	for (new s = 0; s < g_nslots; s++)
 		if (g_ent[s] && g_kind[s] == K_WAVE && g_on[s])
+		{
 			nsp++;
+			if (!ki(s, "air", 0))
+				ground++;
+		}
+	new bool:skipAir = ground > 0 && ground < nsp;
+	if (skipAir)
+		nsp = ground;
 	g_wtPlanned = 0;
 	new i = 0;
 	for (new s = 0; s < g_nslots; s++)
 	{
 		if (!g_ent[s] || g_kind[s] != K_WAVE || !g_on[s])
 			continue;
+		if (skipAir && ki(s, "air", 0))
+		{
+			g_aux[s] = 0;
+			continue;
+		}
 		new each = total / max(nsp, 1) + (i < total % max(nsp, 1) ? 1 : 0);
 		if (!g_wtBossDone && i == 0)
 			each++;
