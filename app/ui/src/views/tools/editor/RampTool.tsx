@@ -240,7 +240,36 @@ useRamp.subscribe((s, p) => {
   if (s.preview !== p.preview || s.points !== p.points || s.picked !== p.picked) setTimeout(redrawAll, 20);
 });
 
+// While a ramp is edited its own brushes are hidden (this page only), so the preview is the only
+// ramp in view; they come back when the edit ends (applied, cancelled, or another tool picked).
+let hiddenForEdit: number[] = [];
+
+function hideForEdit(brushes: number[]) {
+  const s = useEditor.getState();
+  const mine = brushes.filter((b) => !s.hidden.brushes.has(b));
+  hiddenForEdit = mine;
+  if (!mine.length) return;
+  useEditor.setState({ hidden: { ...s.hidden, brushes: new Set([...s.hidden.brushes, ...mine]) }, sel: { brushes: [], entities: [], face: null, faces: [] } });
+  setTimeout(redrawAll, 20);
+}
+
+function showAfterEdit() {
+  if (!hiddenForEdit.length) return;
+  const s = useEditor.getState();
+  const back = new Set(s.hidden.brushes);
+  hiddenForEdit.forEach((b) => back.delete(b));
+  hiddenForEdit = [];
+  useEditor.setState({ hidden: { ...s.hidden, brushes: back } });
+  setTimeout(redrawAll, 20);
+}
+
+// picking another tool ends an edit (its brushes come back as they were)
+useEditor.subscribe((s, p) => {
+  if (s.tool !== p.tool && p.tool === "ramp" && useRamp.getState().editing != null && !useRamp.getState().busy) clearRamp();
+});
+
 export function clearRamp() {
+  showAfterEdit();
   useRamp.setState({
     points: [],
     editing: null,
@@ -282,6 +311,7 @@ export async function editRamp(group: number) {
   const it = r.ramps?.find((x) => x.group === group);
   if (!it) return useEditor.getState().notify(tr("editor:rampTool.notARamp"), true);
   const { points, textures, ...rest } = it.spec;
+  hideForEdit(it.brushes);
   useRamp.setState({
     ...rest,
     points,
@@ -676,6 +706,7 @@ export function RampPanel() {
     <section className="tools-panel ramp-panel" data-testid="ramp-panel">
       <h3>{s.editing != null ? tr("editor:rampTool.editingTitle", { name: s.editingName }) : tr("editor:rampTool.title")}</h3>
       <p className="small-note muted">{tr("editor:rampTool.help")}</p>
+      {s.editing != null && <p className="small-note">{tr("editor:rampTool.editingHidden")}</p>}
       {s.error && (
         <p className="ramp-error" role="alert">
           {s.error}

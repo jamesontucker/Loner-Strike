@@ -163,6 +163,10 @@ test("draw a surf ramp, see it live, make it, edit it", async ({ page }) => {
   // edit it again: wider, then Apply (one more undo step)
   await card.getByRole("button", { name: "Edit ramp" }).click();
   await expect(panel).toContainText("Editing surf ramp");
+  // the ramp as it is now is hidden while it's edited: only the new one is in view
+  const hiddenNow = () => page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { hidden: { brushes: Set<number> } } } }).__lsEditor.getState().hidden.brushes.size);
+  expect(await hiddenNow()).toBe(list.ramps[0].brushes.length);
+  await expect(panel).toContainText("hidden while you edit it");
   await page.getByLabel("Width").fill("640");
   await page.getByLabel("Height", { exact: true }).fill("1024");
   await expect(panel).toContainText("every corner shared exactly", {
@@ -173,8 +177,15 @@ test("draw a surf ramp, see it live, make it, edit it", async ({ page }) => {
   await expect(page.locator('.editor-tool[data-cmd="tool.select"]')).toHaveAttribute("aria-pressed", "true");
   const after = await api(page, "/api/tools/editor/doc");
   expect(after.undo).toBe("Edit surf ramp");
+  expect(await hiddenNow()).toBe(0);
   expect((await api(page, "/api/tools/editor/ramps")).ramps[0].spec.width).toBe(640);
   await shot(page, "07-ramp-edited");
+  // editing again and cancelling brings the ramp back as it was
+  await page.getByTestId("ramp-selected").getByRole("button", { name: "Edit ramp" }).click();
+  await expect(panel).toContainText("Editing surf ramp");
+  expect(await hiddenNow()).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  expect(await hiddenNow()).toBe(0);
   expect(errors).toEqual([]);
 });
 

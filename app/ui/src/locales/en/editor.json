@@ -2340,6 +2340,7 @@
     "keepTip": "Stop it being a ramp: the brushes stay and you can edit them by hand, but the Ramp tool can't change it any more",
     "notARamp": "That isn't a surf ramp any more.",
     "changedByHand": "This ramp's brushes were changed by hand since it was made. Applying makes it again from these settings.",
-    "replaceHandEdits": "This ramp was changed by hand since it was made. Make it again from these settings and lose those changes?"
+    "replaceHandEdits": "This ramp was changed by hand since it was made. Make it again from these settings and lose those changes?",
+    "editingHidden": "The ramp as it is now is hidden while you edit it: what you see is the new one. Apply makes it, Cancel brings the old one back."
   }
 }

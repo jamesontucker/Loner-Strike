@@ -1,4 +1,5 @@
-//! The surf test map (opt-in proof, not shipped): a start platform with spawns, three ramps made
+//! The surf test map (opt-in proof, not shipped): a start platform with spawns (and T spawns beside
+//! the third ramp's start), three ramps made
 //! with the Ramp tool (a straight one, a 90° arcs curve with a bank, a smooth S-curve over a
 //! hill), a finish platform, a teleport under everything back to the start, a sky box and a sun.
 //! `loose` makes the two curved ramps the way a ramp built brush by brush often is (corners at
@@ -66,10 +67,15 @@ pub fn surf_test_map(loose: bool) -> (MapDocument, Value) {
     // the start and finish platforms
     d.insert_brush(make_box(v3(-768.0, -256.0, 1504.0), v3(-256.0, 256.0, 1536.0), "CRETE3_FLR04"));
     d.insert_brush(make_box(v3(128.0, 2688.0, 480.0), v3(640.0, 3200.0, 512.0), "CRETE3_FLR04"));
-    // spawns on the start platform, facing the first ramp
-    for (i, (x, y)) in [(-704.0, -192.0), (-704.0, -64.0), (-704.0, 64.0), (-704.0, 192.0), (-576.0, -192.0), (-576.0, -64.0), (-576.0, 64.0), (-576.0, 192.0)].iter().enumerate() {
-        let class = if i < 4 { "info_player_start" } else { "info_player_deathmatch" };
-        point(&mut d, (*x, *y, 1573.0), &[("classname", class), ("angles", "0 0 0")]);
+    // CT spawns on the start platform, facing the first ramp; T spawns on a second platform beside
+    // the start of the S-curve (so bots, which explore from their spawns, ride the third ramp too)
+    for (x, y) in [(-704.0, -192.0), (-704.0, -64.0), (-704.0, 64.0), (-704.0, 192.0), (-576.0, -192.0), (-576.0, -64.0), (-576.0, 64.0), (-576.0, 192.0)] {
+        point(&mut d, (x, y, 1573.0), &[("classname", "info_player_start"), ("angles", "0 0 0")]);
+    }
+    // (its west edge overhangs the S-curve's east face, so walking off it lands on the ramp)
+    d.insert_brush(make_box(v3(2976.0, 1920.0, 928.0), v3(3232.0, 2176.0, 960.0), "CRETE3_FLR04"));
+    for (x, y) in [(3040.0, 1984.0), (3040.0, 2112.0), (3168.0, 1984.0), (3168.0, 2112.0), (3104.0, 2048.0)] {
+        point(&mut d, (x, y, 997.0), &[("classname", "info_player_deathmatch"), ("angles", "0 180 0")]);
     }
     // the finish: a light over it, and its name for the record
     point(&mut d, (384.0, 2944.0, 700.0), &[("classname", "info_target"), ("targetname", "finish")]);
