@@ -216,7 +216,8 @@ fn free_name(c: &Career, name: &str) -> String {
 pub fn as_candidates(c: &mut Career, r: &RosterFile) -> Result<usize, String> {
     let mut n = 0;
     for f in &r.players {
-        let id = format!("x{}", c.players.iter().filter(|p| p.id.starts_with('x')).count() + 1);
+        // (the first id nobody has: a count of x ids can land on a player signed before, R-005)
+        let id = super::friends::fresh_id(c, "x");
         let mut p = player_from(f, &id, super::tryouts::TRIAL)?;
         p.name = free_name(c, &p.name);
         // (scaled to the career's cap; those numbers are his potential, he starts lower)
@@ -235,7 +236,9 @@ pub fn as_rival(c: &mut Career, r: &RosterFile) -> Result<String, String> {
     if r.players.len() < 5 {
         return Err(crate::i18n::Msg::new("career.rosterFive", "A clan needs five players.").en());
     }
-    let n = c.others.iter().filter(|o| o.id.starts_with("imp")).count() + 1;
+    // (the first clan id nobody has, and no player ids of its own taken either)
+    let free = |id: &str| id != c.clan.id && !c.others.iter().any(|o| o.id == id) && !c.players.iter().any(|p| p.clan == id || p.id.starts_with(&format!("{id}p")));
+    let n = (1..).find(|n| free(&format!("imp{n}"))).unwrap();
     let id = format!("imp{n}");
     let name = clean_text(&r.clan.name, 24);
     let name = if name.chars().count() < 2 { format!("Imported {n}") } else { name };
@@ -327,5 +330,38 @@ mod tests {
         let (clan, players) = as_start(&back).unwrap();
         assert_eq!((clan.id.as_str(), players.len(), players.iter().filter(|p| p.bench).count()), ("own", 5, 1));
         assert!(as_start(&RosterFile { players: vec![pf("a1", 50), pf("b1", 50)], ..Default::default() }).is_err());
+    }
+
+    /// R-005: a second roster import never gives a candidate the id of a player already signed
+    /// (one of two x candidates signed, the other gone: a count of x ids landed on the signed one)
+    #[test]
+    fn imported_candidates_get_ids_nobody_has() {
+        let mut c = super::super::new_career("c-rostids", "cstrike", 1);
+        let two = RosterFile { players: vec![pf("Alpha", 70), pf("Bravo", 70)], ..Default::default() };
+        as_candidates(&mut c, &two).unwrap();
+        let me = c.clan.id.clone();
+        c.player_mut("x2").unwrap().clan = me.clone();
+        c.players.retain(|p| p.id != "x1");
+        as_candidates(&mut c, &RosterFile { players: vec![pf("Charlie", 70)], ..Default::default() }).unwrap();
+        let mut ids: Vec<&str> = c.players.iter().map(|p| p.id.as_str()).collect();
+        let n = ids.len();
+        ids.sort();
+        ids.dedup();
+        assert_eq!(ids.len(), n, "ids are unique");
+        let charlie = c.players.iter().find(|p| p.name == "Charlie").unwrap();
+        assert_eq!(charlie.clan, super::super::tryouts::TRIAL);
+        // signing him changes him, never the player signed before
+        let id = charlie.id.clone();
+        c.fund = 100_000;
+        let bravo = c.player_mut("x2").unwrap().clone();
+        super::super::tryouts::sign(&mut c, &id).unwrap();
+        assert_eq!(c.players.iter().find(|p| p.name == "Bravo").unwrap(), &bravo);
+        assert_eq!(c.players.iter().find(|p| p.name == "Charlie").unwrap().clan, me);
+        // a second rival import gets its own clan id
+        let five = RosterFile { players: (0..5).map(|i| pf(&format!("Rival{i}"), 60)).collect(), ..Default::default() };
+        let a = as_rival(&mut c, &five).unwrap();
+        c.others.retain(|o| o.id != a);
+        let b = as_rival(&mut c, &five).unwrap();
+        assert_ne!(a, b, "a clan's players still there keep their ids");
     }
 }

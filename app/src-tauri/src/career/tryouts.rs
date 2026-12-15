@@ -295,7 +295,8 @@ pub fn sign(c: &mut Career, who: &str) -> Result<(), String> {
     if cond == "fee" {
         c.fund -= FEE;
     }
-    let q = c.player_mut(who).expect("the candidate");
+    // (the candidate himself: never someone signed before under the same id, R-005)
+    let q = c.players.iter_mut().find(|q| q.id == who && q.clan == TRIAL).expect("the candidate");
     q.clan = me;
     q.bench = bench;
     q.feel = 1;

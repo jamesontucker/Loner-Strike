@@ -31,7 +31,7 @@ fn free_name(c: &Career, name: &str) -> String {
     (2..).map(|i| format!("{name}{i}")).find(|n| !taken(n)).unwrap()
 }
 
-fn fresh_id(c: &Career, prefix: &str) -> String {
+pub(super) fn fresh_id(c: &Career, prefix: &str) -> String {
     (1..).map(|i| format!("{prefix}{i}")).find(|id| !c.players.iter().any(|p| &p.id == id)).unwrap()
 }
 
