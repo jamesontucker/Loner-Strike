@@ -944,6 +944,9 @@
     "installedFiles_one": "Installed {{name}} ({{count}} file).",
     "installedFiles_other": "Installed {{name}} ({{count}} files)."
   },
+  "gamelimits": {
+    "fenceMissing": "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again."
+  },
   "hamguard": {
     "couldntKeepCopyHam": "Couldn't keep a copy of the Ham Sandwich module that was there ({{reason}}).",
     "couldntPutFixedHam": "Couldn't put the fixed Ham Sandwich back ({{reason}}). Is the game running?",
@@ -1269,7 +1272,7 @@
     "thatsAPuttyKeyPpk": "That's a PuTTY key (.ppk). Export it as an OpenSSH key in PuTTYgen (Conversions, then Export OpenSSH key) and pick that.",
     "theConnectionToKeptStalling": "The connection to {{host}} kept stalling while sending files ({{reason}}). The route between your internet and the server may be having trouble: try again later.",
     "theLogUpkeepDidntRun": "The log upkeep didn't run ({{details}}).",
-    "updateNotKept": "Couldn't keep a copy of what the update changes on the server, so nothing was changed ({{reason}}). Free some space on it, then try again."
+    "updateNotMarked": "Couldn't note the update on the server, so nothing was changed there ({{reason}}). Try again."
   },
   "roles": {
     "applicationIsntServerAny": "That application isn't for this server any more.",
@@ -1357,6 +1360,13 @@
     "didntWorkMachine": "It didn't work on the machine ({{last}}).",
     "enterMachinesAddressLike": "Enter the machine's address, like 146.235.20.10 or myserver.example.com.",
     "everyGamePortMachine": "Every game port on this machine (27015 to 27019) is used by another server already.",
+    "extraFolderLink": "{{path}} is a link (to {{real}}): give the folder itself.",
+    "extraFolderMissing": "{{path}} isn't on the server's machine.",
+    "extraFolderNotOk": "{{path}} can't be a folder the game reads: give the whole path of a folder you made for it outside the home folder, like /mnt/maps (not a system folder, a home folder or Loner-Strike's own).",
+    "extraFolderServer": "{{path}} is (or leads into) a server's own folder ({{real}}), so no game may read it.",
+    "extraFolderUnsafe": "{{path}} is (or leads into or above) the home folder, SteamCMD's or the root ({{real}}), so no game may read it.",
+    "extraFoldersNotChecked": "Couldn't check those folders on the server's machine, so nothing was changed. Try again.",
+    "extraFoldersTooMany": "At most 8 folders.",
     "folderHasNoPick": "That folder has no {{file}}. Pick the folder the dedicated server is in.",
     "folderIsntThere": "That folder isn't there.",
     "gameIsntCrossOverBottle": "The game isn't in a CrossOver bottle.",
@@ -1386,6 +1396,7 @@
     "portUsedHLTVPick": "Port {{port}} is used by HLTV. Pick another one.",
     "rebuildScratchServersAnother": "Rebuild from scratch is for servers on another machine.",
     "rehldsDownloadMissingEngine": "The ReHLDS download is missing its engine. Try again.",
+    "reinstallLinuxOnly": "Reinstalling a server's files is for a server on a Linux machine. For this one, use Update server files.",
     "reunionCfgUnsafe": "This server's own reunion.cfg isn't safe with \"Allow players with their own copy of the game\": a player could take someone else's ID. Keep that setting off, delete the file (Loner-Strike makes a safe one), or set these in it (SteamIdHashSalt: 32 letters and digits): {{settings}}",
     "savedHereButServers": "Saved here, but the server's service couldn't be updated. It's tried again before the server next starts.",
     "savedHereButServers2": "Saved here, but the server's machine couldn't be reached to update its service ({{reason}}). It's tried again before the server next starts.",
@@ -1487,8 +1498,9 @@
     "thatGameFolderWasntFound": "That game folder wasn't found any more. Scan again.",
     "updateEdited": "{{file}} was changed while the update was being prepared, so it didn't go in and nothing else was changed. It's tried again by itself, or press Update now.",
     "updatePutBack": "The update didn't go in, so the server was put back as it was. {{reason}}",
-    "updatePutBackAtStart": "The update didn't go in on the server's machine. It's put back as it was before the server starts again (the machine didn't answer now), and here already. It's offered again. {{reason}}",
-    "updatePutBackMachine": "The update didn't go in on the server's machine, so it was put back as it was there and here. It's offered again. {{reason}}"
+    "updateSendBackLater": "The update didn't go in on the server's machine. The version it had before is sent to it again as soon as it answers, and the server stays stopped until then. It's offered again. {{reason}} ({{back}})",
+    "updateSentBack": "The update didn't go in on the server's machine, so the version it had before was sent to it again, and this copy is as it was too. It's offered again. {{reason}}",
+    "updateSentBackNoBrain": "The update didn't go in on the server's machine. Its files were sent to it again as they were, but not its bot brain: this version of the app doesn't have the one it had, so the server may run with parts of the new one until the update goes in. It's offered again. {{reason}}"
   },
   "sharing": {
     "setUpPlayitGg": "Set up playit.gg first.",

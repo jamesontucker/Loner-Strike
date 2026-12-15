@@ -248,7 +248,13 @@
     "unsavedChanges": "Unsaved changes",
     "giveTheServerAName": "Give the server a name.",
     "visibilityChange": "{{visibility}}. Change it, the password and the address under <TabLink>Who can join</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, with a join password. Change it, the password and the address under <TabLink>Who can join</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, with a join password. Change it, the password and the address under <TabLink>Who can join</TabLink>.",
+    "otherFolders": "Other folders its game may read",
+    "otherFoldersInfo": "Folders on the server's machine, one per line, that its game may read besides its own: maps or other content you keep elsewhere, like /mnt/maps. The game can't change them. A link in the server's folder to somewhere else isn't enough any more: the game is fenced to its own folder and these.",
+    "foundLinked": "These folders are linked from this server's folder. The game itself may have made those links.",
+    "allowFolder": "Allow",
+    "foundLinkedHow": "Allow only folders you made for this server yourself, like maps you keep on another disk. Allowed ones go in the list above; save to use them.",
+    "notThese": "Not these"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Saved, but {{server}} isn't on the server list yet: {{error}}",
@@ -799,5 +805,16 @@
     "joinNote": "A password, and whether it's on the server lists.",
     "admin": "Add an admin",
     "adminNote": "Players › Admins: who can run commands on it, you first."
+  },
+  "sendBack": {
+    "what": "An update of this server didn't go in on its machine, and the version it had before isn't back there yet. Loner-Strike keeps trying by itself every few minutes. The server stays stopped until it's back, so it never runs half updated.",
+    "putBack": "Put this server back to its last good version",
+    "puttingBack": "Putting it back…",
+    "reinstall": "Reinstall this server's files",
+    "reinstalling": "Reinstalling…",
+    "how": "Put back sends the files it had before the update to its machine again. If that keeps failing (the reason is above), Reinstall sends everything again as this version of Loner-Strike has it: Valve's server is checked, then the bot brain and every file. Its settings, stats and bans stay. The update is offered again after either.",
+    "putBackDone": "It's back to its last good version.",
+    "reinstallGoing": "Reinstalling its files. Start the server once that's done.",
+    "short": "An update didn't go in on its machine and its last good version isn't back yet, so it stays stopped. Open the server to put it back."
   }
 }

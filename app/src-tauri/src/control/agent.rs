@@ -94,7 +94,7 @@ fn config(e: &Entry) -> Value {
 
 /// A line in the service's unit naming how it's written: a unit without this one is set up
 /// again (raise it whenever the unit's text changes)
-const UNIT_REV: &str = "loner-strike unit 5";
+const UNIT_REV: &str = "loner-strike unit 6";
 
 /// The service's unit, and turning it on (or restarting it with a new program or port).
 pub fn install_sh(id: &str, game: &str, port: u16) -> String {
@@ -112,7 +112,7 @@ for f in banned.cfg listip.cfg; do p="$HOME/{dir}/{game}/$f"; if [ -L "$p" ]; th
 # the folder gm_extras and the roles unit talk through (/link requests and answers, who's here)
 install -d -m 755 "$HOME/{dir}/{game}/addons/amxmodx/data/gamemodes/lslink"
 @OUT
-sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{lsjail}{probe}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike shared control {id}
@@ -121,7 +121,9 @@ Wants=network-online.target
 
 [Service]
 User=$(whoami)
-ExecStart=$HOME/{bin} serve --server {id} --port {port}
+# (fenced (lsjail): it writes only its own folder and the ban lists, and reads only those, this
+# server's folder and the system's: a link the game leaves there leads to no other server)
+ExecStart=/usr/local/bin/lsjail --rw $HOME/{data} --rw $HOME/{dir}/{game}/banned.cfg --rw $HOME/{dir}/{game}/listip.cfg --reads --ro $HOME/{dir} --ro $HOME/loner-strike/bin $HOME/{bin} serve --server {id} --port {port}
 Restart=always
 RestartSec=5
 NoNewPrivileges=yes
@@ -145,6 +147,7 @@ RestrictRealtime=yes
 LockPersonality=yes
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
+$LSF
 UMask=077
 TasksMax=128
 MemoryMax=128M
@@ -164,7 +167,7 @@ Wants=network-online.target
 
 [Service]
 User=$(whoami)
-ExecStart=$HOME/{bin} roles --server {id}
+ExecStart=/usr/local/bin/lsjail --rw $HOME/{data} --rw $HOME/{dir}/{game}/addons/amxmodx/configs/users.ini --rw $HOME/{dir}/{game}/addons/amxmodx/data/gamemodes/lslink --reads --ro $HOME/{dir} --ro $HOME/loner-strike/bin $HOME/{bin} roles --server {id}
 Restart=always
 RestartSec=10
 NoNewPrivileges=yes
@@ -186,6 +189,7 @@ RestrictRealtime=yes
 LockPersonality=yes
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
+$LSF
 UMask=077
 TasksMax=32
 MemoryMax=64M
@@ -203,6 +207,8 @@ echo "@@STEP ready"
         data = data_dir(id),
         bin = BIN,
         rev = UNIT_REV,
+        lsjail = crate::remote::lsjail_install_sh(),
+        probe = crate::remote::FENCE_PROBE_SH,
     )
 }
 
@@ -225,7 +231,7 @@ pub fn install(e: &Entry, res: &Path) -> Result<(), String> {
     send_program(r, &sha, &bytes)?;
     write_config(r, e)?;
     let mut last = String::new();
-    let code = remote::exec_script(r, &install_sh(&e.id, &e.game, port(e)), |l| {
+    let code = remote::exec_script(r, &e.id, &install_sh(&e.id, &e.game, port(e)), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if !l.starts_with("@@") && !l.trim().is_empty() {
@@ -370,7 +376,12 @@ mod tests {
     #[test]
     fn service_text() {
         let sh = install_sh("friday", "cstrike", 9090);
-        assert!(sh.contains("ExecStart=$HOME/loner-strike/bin/ls-control serve --server friday --port 9090"));
+        // (fenced: writes its folder and the two ban lists only, reads this server's folder and the system's)
+        assert!(sh.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/control/friday --rw $HOME/loner-strike/servers/friday/cstrike/banned.cfg --rw $HOME/loner-strike/servers/friday/cstrike/listip.cfg --reads --ro $HOME/loner-strike/servers/friday --ro $HOME/loner-strike/bin $HOME/loner-strike/bin/ls-control serve --server friday --port 9090"), "{sh}");
+        assert!(sh.contains("--rw $HOME/loner-strike/servers/friday/cstrike/addons/amxmodx/data/gamemodes/lslink --reads --ro $HOME/loner-strike/servers/friday --ro $HOME/loner-strike/bin $HOME/loner-strike/bin/ls-control roles --server friday"));
+        assert_eq!(sh.matches("SystemCallFilter=@system-service\n$LSF\n").count(), 2);
+        assert!(sh.contains(crate::remote::FENCE_PROBE_SH) && sh.find(crate::remote::FENCE_PROBE_SH).unwrap() < sh.find("[Unit]").unwrap());
+        assert!(sh.find("<<'LSJAIL'").unwrap() < sh.find("[Unit]").unwrap() && UNIT_REV == "loner-strike unit 6");
         assert!(sh.contains("ReadWritePaths=$HOME/loner-strike/control/friday $HOME/loner-strike/servers/friday/cstrike/banned.cfg $HOME/loner-strike/servers/friday/cstrike/listip.cfg"));
         assert!(sh.contains("NoNewPrivileges=yes") && sh.contains("User=$(whoami)") && !sh.contains("0.0.0.0"));
         assert!(remove_sh("friday", true).contains("rm -rf \"$HOME/loner-strike/control/friday\""));

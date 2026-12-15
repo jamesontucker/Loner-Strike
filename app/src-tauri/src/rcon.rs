@@ -77,7 +77,7 @@ impl Rcon {
         }
         let _guard = self.lock.lock().unwrap();
         if let Some((r, pw_file)) = &self.via {
-            return match crate::remote::exec_quick(r, &self.lsrcon(pw_file, command)) {
+            return match crate::remote::exec_quick_input(r, &self.lsrcon(pw_file), command.as_bytes(), 15) {
                 Ok((0, out)) if refusal(&out) == Some(Refusal::BadPassword) => Err(RconError::BadPassword),
                 // (the game's NUL padding, as on this computer)
                 Ok((0, out)) => Ok(out.replace('\0', "")),
@@ -98,11 +98,11 @@ impl Rcon {
         let printf_mark = mark.replace('\n', "\\n");
         let cmd = format!(
             "{{ {} && {{ printf {}; cat {} 2>/dev/null; true; }}; }}",
-            self.lsrcon(pw_file, command),
+            self.lsrcon(pw_file),
             crate::remote::shell_quote(&printf_mark),
             crate::remote::shell_quote(file)
         );
-        match crate::remote::exec_quick(r, &cmd) {
+        match crate::remote::exec_quick_input(r, &cmd, command.as_bytes(), 15) {
             Ok((0, out)) => {
                 let (reply, rest) = out.split_once(mark).unwrap_or((&out, ""));
                 if refusal(reply) == Some(Refusal::BadPassword) {
@@ -115,9 +115,11 @@ impl Rcon {
         }
     }
 
-    fn lsrcon(&self, pw_file: &str, command: &str) -> String {
+    /// lsrcon on the machine, the command on its input ("-"): never in a program's arguments, which
+    /// every program of the account (a game in its sandbox too) can read in /proc
+    fn lsrcon(&self, pw_file: &str) -> String {
         let port = self.addr.rsplit(':').next().unwrap_or("27015");
-        format!("lsrcon {port} {} {}", crate::remote::shell_quote(pw_file), crate::remote::shell_quote(command))
+        format!("lsrcon {port} {} -", crate::remote::shell_quote(pw_file))
     }
 
     fn send_udp(&self, command: &str) -> Result<String, RconError> {

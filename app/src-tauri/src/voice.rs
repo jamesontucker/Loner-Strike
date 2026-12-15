@@ -296,7 +296,7 @@ const INTENT_BIN: &str = "loner-strike/bin/ls-intent";
 /// The models on the machine, shared by its servers
 const REMOTE_DIR: &str = "loner-strike/voice";
 /// Raised whenever the unit's text changes: a unit without it is written again
-const UNIT_REV: &str = "loner-strike voice unit 5";
+const UNIT_REV: &str = "loner-strike voice unit 6";
 
 pub fn unit(id: &str) -> String {
     format!("lonerstrike-{id}-voice")
@@ -463,7 +463,7 @@ fi
 @IN
 install -d -m 755 "$HOME/{vdir}"
 @OUT
-sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
+{lsjail}{probe}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
 [Unit]
 # {rev}
 Description=Loner-Strike voice for the bots {id}
@@ -472,7 +472,10 @@ PartOf={server}.service
 
 [Service]
 User=$(whoami)
-ExecStart=$HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --language {lang}
+# (fenced (lsjail): it writes only its requests folder and reads only this server's folder, its own
+# model and program and the system's: a link the game puts in place of the password file leads to
+# no other server's)
+ExecStart=/usr/local/bin/lsjail --rw $HOME/{vdir} --reads --ro $HOME/{srv} --ro $HOME/{REMOTE_DIR} --ro $HOME/loner-strike/bin $HOME/{bin} --feed {feed} --rcon-port {port} --rcon-password-file $HOME/{pw} --model $M --threads 2 --language {lang}
 Restart=always
 RestartSec=5
 Nice=10
@@ -499,6 +502,7 @@ RestrictRealtime=yes
 LockPersonality=yes
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
+$LSF
 UMask=077
 TasksMax=64
 MemoryMax=1536M
@@ -523,6 +527,9 @@ if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
         port = e.port,
         pw = pw,
         vdir = format!("{}/{}/addons/amxmodx/data/gamemodes/lsvoice", remote::server_dir(&e.id), e.game),
+        srv = remote::server_dir(&e.id),
+        lsjail = remote::lsjail_install_sh(),
+        probe = remote::FENCE_PROBE_SH,
         mbytes = m.bytes,
         orders_sh = orders_sh(e, orders),
     )
@@ -589,7 +596,7 @@ fn remote_apply(e: &Entry, on: bool, res: &std::path::Path) -> Result<(), String
         }
     }
     let mut last = String::new();
-    let code = remote::exec_script(r, &remote_sh(e, on, &p, orders), |l| {
+    let code = remote::exec_script(r, &e.id, &remote_sh(e, on, &p, orders), |l| {
         if let Some(why) = l.strip_prefix("@@FAIL ") {
             last = why.to_string();
         } else if let Some(step) = l.strip_prefix("@@STEP ") {
@@ -1287,7 +1294,7 @@ mod tests {
         let on = remote_sh(&e, true, &en, true);
         assert!(on.contains("lonerstrike-a-voice.service") && on.contains("PartOf=lonerstrike-a.service"));
         assert!(on.contains("--feed 27617 --rcon-port 27017") && on.contains("IPAddressAllow=localhost") && on.contains("IPAddressDeny=any"));
-        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 5") && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
+        assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 6") && on.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/servers/") && on.contains("\n$LSF\n") && on.contains(remote::FENCE_PROBE_SH) && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");
         assert!(on.contains("gm_orders_model \"127.0.0.1:27817\"") && on.contains("data/gamemodes/orders-model.cfg"));
         assert!(on.contains("loner-strike/voice/ggml-base.en.bin"));
