@@ -1871,6 +1871,45 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   **Person checks:** NEEDS-A-PERSON.md "Map editor: the Terrain tool" (feel of sculpting on a big terrain, red too-steep
   reading, textures, save/export round trip by hand, walking the hills in the game).
 
+- **Map editor parity with Hammer 3.5 / J.A.C.K.: editor-parity-120** (editor parity agent, 2026-12-14; user approved all nine):
+  branch **editor-parity-120** (2 commits: 1f55403d2 code, f09a7b010 tests/docs) off **cut11-120 fd1d0847f**, worktree
+  ~/loner-strike-parity; PC tree S:\ls-agents\parity (repo, target, game copy hl, SDHLT in appdir; kept until merged).
+  Report with evidence: ~/loner-strike-bench/EDITOR-PARITY-2.0.md items 1-9. All nine done:
+  (1) compiler.fgd (14 SDHLT 1.3.1 entities, each found in the compiler's programs; cstrike.fgd's wrong SolidClass light_surface
+  removed), Tie/Brush > Make detail gives func_detail zhlt_detaillevel 1 (SDHLT reads none as 0 = world), compile fills it too;
+  sdhlt.wad's tool textures in the browser. (2) render modes in the shared brush buffers (pool per texture+render), real sprites
+  (EntityBatch hides box/glow once drawn). (3) Decal tool (Shift+D, Hammer key too), decals.wad browser and gradient decode, decals
+  drawn on faces, decals.wad addable. (4) compile profiles (tools/compileprofiles.rs: switch table vs SDHLT's usage text in
+  testdata, argument lists only), Compile + Playtest send `profile`; info_compile_parameters can't cancel a stage; -extra moved
+  before -bounce. (5) sky picker + sky on sky faces + 3D backdrop. (6) Used in this map filter. (7) FGD studio()/sprite()/
+  iconsprite(). (8) path add next / insert / reverse; single-corner Duplicate links the copy. (9) Texture lights dialog
+  (info_texlights) -> <map>.rad at compile, entity left out of the BSP.
+  **Proof on the PC** (app pipeline, SDHLT 1.3.1 x64, 2 threads, below normal): cargo `real_compile_editor_parity` (ignored):
+  func_detail portalleafs 52 -> 2 (BSP leaves 53 -> 39); profile switches echoed by the programs (clip hull precise, full vis on,
+  -extra on, bounces 2, smoothing 50, texchop 16); texture lights lightmap mean 0.0 -> 105.5; sky and decals in the entity lump.
+  Hidden hlds (-nomaster +sv_lan 1 +ip 127.0.0.1, port 27391, stopped by PID): sv_skyname "backalley" after load; "Can't find
+  decal" only for the deliberate {nosuchdecal; no "Can't init info_texlights". No game client was run.
+  **Tests:** cargo (built binary, -j 2 in slots) 219 pass in compileprofiles/paths/fgd/editor::parity/mcp::/compile/workspace/
+  bulk/history/checks; mcp_route_coverage, compiler_fgd_matches_the_compiler, switches_match_the_installed_compiler pass. Only
+  failures: tools::compile wad_list_tricks_are_refused + wads_beside_the_project, which fail on Windows on the base too (wine
+  C:-path tests build paths with mixed slashes). tsc 0. Playwright editor-parity (10 tests) + the new coverage cases + both guard
+  tests: 44/44 at 1440 and 1024; screenshots ~/loner-strike-bench/editor-parity-shots. Broader run (1440, the whole
+  editor-coverage-commands/keys/panels, editor-stock-entities, editor-batch, editor-ux, editor-checks + parity): 299 passed, 2
+  failed, both not this branch's (editor-ux expects a "Playtest" bar button the base labels "Test in Play"; editor-checks'
+  WebKit case: no WebKit on the PC).
+  **Merge notes (shared files, small hunks):** editor/fgd.rs (EXTRA_FGDS + helper fields), cstrike.fgd (1 line), history.rs (Tie),
+  bulk.rs (duplicate link), tools/editor.rs (mod parity + route merge, Session::wads adds sdhlt.wad, api_wads/api_tex decals,
+  api_textures `used`), compile.rs (StartReq.profile, Plan.recipe, run_stage flags, detail/params/texlights before map_text,
+  real test at the end), render.rs (sky_png pub(super)), tools/mod.rs, mcp/{mod,catalog,routes}.rs (ROUTES, SHOWN compile/start
+  +profile, profiles/delete; CHANGES), store.ts ToolId "decal" (terrain/surframp add their own ids: union both), Panels.tsx
+  TOOLS/ICONS/ToolOptions/BRUSH_CLASSES/texture browser, Shortcuts.ts tool.decal, commands.ts `...parityCommands()`,
+  EditorScene.tsx (render key per brush, decal tool branch, ParityLayers, SkyLoader, SkyBackdrop), brushBuffers.ts (pool key),
+  SharedBrushes.tsx, EntityBatch.tsx, EntityModels.tsx, EntityForm.tsx, Dialogs.tsx, MapEditor.tsx, CompilePanel.tsx,
+  viewer/materials.ts (applyRender, skyBox option), locales en editor.json (classes.func_detail) + new editorParity.json,
+  server.json regenerated (i18n-rust.py). New files: editor/{compiler.fgd,paths.rs}, tools/{compileprofiles.rs,editor/parity.rs},
+  mcp/parity_tools.rs, UI ParityScene/ParityPanels/CompileProfiles/parityApi/renderPreview/parity.css, tests editor-parity.*.
+  Needs a person: NEEDS-A-PERSON.md "Map editor parity" (mapper's eye; decals and texture lights in the real game).
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
