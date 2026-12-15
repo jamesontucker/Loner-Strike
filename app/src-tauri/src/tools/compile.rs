@@ -2392,6 +2392,11 @@ async fn api_playtest_log(State(st): State<Shared>, h: HeaderMap, Json(b): Json<
     blocking(move || keep_playtest(&st, b)).await
 }
 
+// Terrain: real compiles of terrain maps (opt-in)
+#[cfg(test)]
+#[path = "compile_terrain.rs"]
+mod compile_terrain;
+
 #[cfg(test)]
 mod tests {
     use super::*;

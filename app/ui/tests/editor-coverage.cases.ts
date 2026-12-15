@@ -450,7 +450,7 @@ export const CASES: Case[] = [
   { id: "view.io", menu: "View", label: "I/O: what triggers what", check: async (p) => tabShown(p, "I/O") },
 
   // ---- Tools -----------------------------------------------------------------------------
-  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure", "hint"].map((t): Case => ({
+  ...["select", "move", "rotate", "scale", "vertex", "box", "shape", "clip", "entity", "texture", "measure", "hint", "terrain"].map((t): Case => ({
     id: `tool.${t}`, menu: "Tools", label: `${t[0].toUpperCase() + t.slice(1)} tool`,
     setup: async (p) => p.evaluate((t) => (window as any).__lsEditor.getState().set({ tool: t === "select" ? "box" : "select" }), t), // eslint-disable-line @typescript-eslint/no-explicit-any
     check: async (p) => {
@@ -506,6 +506,7 @@ export const CASES: Case[] = [
     await p.keyboard.press("Escape");
   } },
   { id: "help.coords", menu: "Help", label: "Coordinates and axes", check: async (p) => closeDialog(p, "Coordinates and axes") },
+  { id: "help.terrain", menu: "Help", label: "Terrain", check: async (p) => closeDialog(p, "Terrain") },
   { id: "help.tour", menu: "Help", label: "First map tour", check: async (p) => expect(p.getByRole("region", { name: "First map tour" }).or(p.locator('[aria-label="First map tour"]')).first()).toBeVisible() },
   { id: "help.keys", menu: "Help", label: "Change keys…", check: async (p) => {
     const d = dialog(p, "Change keys");

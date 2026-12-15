@@ -1037,6 +1037,17 @@ fn docs_come_in_pages() {
     assert!(serde_json::from_str::<Value>(more::STUDIO_NODES).is_ok());
 }
 
+/// The terrain tool's routes (read, estimate, and the edits for agents).
+const TERRAIN_ROUTES: [(&str, &str); 7] = [
+    ("GET", "/api/tools/editor/terrain"),
+    ("GET", "/api/tools/editor/terrain/estimate"),
+    ("POST", "/api/tools/editor/terrain/create"),
+    ("POST", "/api/tools/editor/terrain/sculpt"),
+    ("POST", "/api/tools/editor/terrain/paint"),
+    ("POST", "/api/tools/editor/terrain/settings"),
+    ("POST", "/api/tools/editor/terrain/import"),
+];
+
 /// Every route in the source is listed in routes.rs (or deliberately left out): run it after
 /// adding routes, `cargo test mcp_route_coverage -- --ignored --nocapture`.
 #[test]
@@ -1071,6 +1082,12 @@ fn mcp_route_coverage() {
     }
     println!("{}", missing.join("\n"));
     assert!(missing.is_empty(), "{} routes aren't listed in mcp/routes.rs (or routes::LEFT_OUT with why)", missing.len());
+    // Terrain: its read routes are plain reads, its edits plain changes (undoable, like /cmd)
+    for (m, p) in TERRAIN_ROUTES {
+        assert!(routes::ROUTES.contains(&(m, p)), "{m} {p}");
+        let want = if m == "GET" { routes::Policy::Read } else { routes::Policy::Change };
+        assert_eq!(routes::policy(m, p, &json!({})), want, "{m} {p}");
+    }
     // the ones left out stay refused
     for (m, p, why) in routes::LEFT_OUT {
         assert!(!why.is_empty());
@@ -2135,6 +2152,15 @@ fn every_question_shows_what_its_route_acts_on() {
     assert!(not_read.is_empty(), "routes::SHOWN or NOT_SHOWN fields no handler reads:\n{}", not_read.join("\n"));
     // the check itself sees the handlers (a change in how they're written would blind it)
     assert!(seen > 120, "only {seen} handlers found");
+    // Terrain: the edit routes are seen (their handlers take the command's own fields) and never
+    // ask, whatever the body: plain changes to the open map, so no question to show
+    for (m, p) in TERRAIN_ROUTES.iter().filter(|(m, _)| *m == "POST") {
+        assert!(!Handlers::read().of(p).is_empty(), "{p}: handler not found");
+        for b in special.iter() {
+            assert_eq!(routes::policy(m, p, b), routes::Policy::Change, "{p} {b}");
+        }
+        assert!(!routes::SHOWN.iter().any(|(x, _)| x == p));
+    }
     let of = |p: &str| src.body_of(p).unwrap().0;
     assert_eq!(of("/api/smartchat/download"), ["id", "turn_on", "choose"]);
     assert!(["file", "index", "target", "machine", "server"].iter().all(|f| of("/api/backup/restore").iter().any(|x| x == f)));

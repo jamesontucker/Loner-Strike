@@ -12,6 +12,7 @@ import { useFgd } from "./fgd";
 import { cmd2, useP5, type FindSpec, type Found } from "./p5store";
 import { originOf, selectionBounds, useEditor } from "./store";
 import { AXES } from "./AxisTriad";
+import { TerrainHelp } from "./TerrainTool"; // Help > Terrain
 import { serverText, tr, Trans } from "../../../i18n";
 
 export function P5Dialogs() {
@@ -24,6 +25,7 @@ export function P5Dialogs() {
   if (dialog === "replaceWith") return <ReplaceWith onClose={close} />;
   if (dialog === "info") return <MapInfo onClose={close} />;
   if (dialog === "coords") return <Coordinates onClose={close} />;
+  if (dialog === "terrain") return <TerrainHelp onClose={close} />;
   return null;
 }
 

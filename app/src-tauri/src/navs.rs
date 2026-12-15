@@ -1155,6 +1155,42 @@ pub fn owner_routes() -> Router<Shared> {
         .route("/api/navs/learn/stop", post(api_learn_stop))
 }
 
+// Terrain: the app's own learner on a terrain map (opt-in)
+#[cfg(test)]
+mod terrain_learn {
+    use super::*;
+
+    /// The app's own nav learner (the hidden server, this computer's bot brain) on a map with
+    /// terrain: `LS_APP_DIR=<scratch> LS_SERVERS_DIR=<servers folder with .base> LS_LEARN_HL=<a
+    /// Half-Life folder with cstrike/maps/<map>.bsp and the brain> LS_LEARN_MAP=de_ls_hills
+    /// cargo test learns_a_terrain_map -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn learns_a_terrain_map() {
+        let (Ok(hl), Ok(map)) = (std::env::var("LS_LEARN_HL"), std::env::var("LS_LEARN_MAP")) else {
+            println!("set LS_LEARN_HL and LS_LEARN_MAP to run this");
+            return;
+        };
+        let hl = PathBuf::from(hl);
+        let client = Install { hl: hl.clone(), kind: if cfg!(windows) { "windows".into() } else { "linux".into() }, bottle: None, games: vec!["cstrike".into()], dedicated: false };
+        let t0 = Instant::now();
+        start_learning(client, vec![map.clone()], true).unwrap();
+        // (30 minutes at most)
+        while t0.elapsed() < Duration::from_secs(30 * 60) {
+            std::thread::sleep(Duration::from_secs(5));
+            if setup::current().state != "running" {
+                break;
+            }
+        }
+        let v = setup::current();
+        println!("LEARN state {} error {:?} in {:.0} s; {:?}", v.state, v.error, t0.elapsed().as_secs_f64(), RESULT.lock().unwrap().clone());
+        let nav = hl.join("cstrike").join("maps").join(format!("{map}.nav"));
+        let areas = file_area_count(&nav);
+        println!("NAV {} areas {:?}", nav.display(), areas);
+        assert!(areas.unwrap_or(0) > 0, "learned a nav with areas");
+    }
+}
+
 #[cfg(test)]
 mod tests {
 

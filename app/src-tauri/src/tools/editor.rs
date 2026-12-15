@@ -52,6 +52,7 @@ pub mod npcs; // NPC-editor: Checks for NPCs and interactables
 pub mod selection; // MCP: what's selected, for agents
 pub mod importexport; // Parity A: the Content Browser's Import and Export
 pub mod filemgr; // Parity A: your own files: folders, move, rename, delete, Copy to Mine
+pub mod terrain; // the terrain tool: reading a terrain, its budget, and its edit routes for agents
 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
@@ -70,6 +71,8 @@ struct Drag {
     brushes: BTreeMap<BrushId, Brush>,
     /// Parity A: the brush an extrude drag has made so far (the next step reshapes it)
     made: Option<BrushId>,
+    /// Terrain: a sculpt stroke under way (heights as it started and as they are now)
+    terrain: Option<Box<crate::editor::terrain::StrokeState>>,
 }
 
 struct Session {
@@ -375,7 +378,12 @@ fn vec_json(p: Vec3) -> Value {
 
 fn brush_json(s: &Session, id: BrushId, b: &Brush) -> Value {
     let bb = s.bounds.get(&id).cloned().unwrap_or_else(|| brush_bounds(b));
-    json!({"id": id.0, "entity": b.entity.map(|e| e.0), "group": b.group.map(|g| g.0), "min": vec_json(bb.min), "max": vec_json(bb.max)})
+    let mut v = json!({"id": id.0, "entity": b.entity.map(|e| e.0), "group": b.group.map(|g| g.0), "min": vec_json(bb.min), "max": vec_json(bb.max)});
+    // Terrain: which piece it is (the page picks the whole terrain and shows the sculpt tools)
+    if let Some(t) = b.terrain {
+        v["terrain"] = json!([t.col, t.row, t.tri]);
+    }
+    v
 }
 
 fn entity_json(id: EntityId, e: &crate::editor::doc::Entity, owned: &HashMap<EntityId, Vec<u64>>) -> Value {
@@ -401,7 +409,7 @@ fn doc_common(s: &Session, v: &mut Value) {
     if bounds.is_empty() {
         bounds = Bounds { min: v3(-512.0, -512.0, 0.0), max: v3(512.0, 512.0, 256.0) };
     }
-    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked})).collect();
+    let groups: Vec<Value> = d.groups.iter().map(|(id, g)| json!({"id": id.0, "name": g.name, "parent": g.parent.map(|p| p.0), "hidden": g.hidden, "locked": g.locked, "terrain": g.terrain.is_some()})).collect();
     v["world"] = json!({"wads": d.world.wads, "keys": d.world.keys});
     v["editor"] = settings_json(d);
     v["groups"] = Value::Array(groups);
@@ -719,6 +727,40 @@ enum Cmd {
     Group { name: String, #[serde(default)] brushes: Vec<u64>, #[serde(default)] entities: Vec<u64> },
     Ungroup { group: u64 },
     GroupFlags { group: u64, hidden: Option<bool>, locked: Option<bool> },
+    /// Terrain: a new terrain over an area (optionally its ground from a grayscale PNG, base64)
+    TerrainCreate {
+        #[serde(flatten)]
+        spec: crate::editor::terrain::CreateSpec,
+        #[serde(default)] png: Option<String>,
+        #[serde(default)] low: Option<f64>,
+        #[serde(default)] high: Option<f64>,
+    },
+    /// Terrain: sculpt with a brush; steps of one drag are one stroke and one undo step
+    TerrainSculpt {
+        group: u64,
+        #[serde(flatten)]
+        stroke: crate::editor::terrain::Stroke,
+        drag: Option<String>,
+    },
+    /// Terrain: paint by hand ("brush" with `texture`, "erase" back to the slope's) or by slope ("slope")
+    TerrainPaint {
+        group: u64,
+        mode: String,
+        #[serde(default)] dabs: Vec<[f64; 2]>,
+        #[serde(default)] radius: f64,
+        #[serde(default)] texture: Option<String>,
+        #[serde(default)] rules: Option<Vec<crate::editor::terrain::SlopeRule>>,
+        #[serde(default)] repaint_all: bool,
+        drag: Option<String>,
+    },
+    /// Terrain: its settings (textures, detail, bottom, cell size, area, fill holes)
+    TerrainSettings {
+        group: u64,
+        #[serde(flatten)]
+        settings: crate::editor::terrain::Settings,
+    },
+    /// Terrain: its ground from a grayscale PNG (base64), black `low`, white `high`
+    TerrainImport { group: u64, png: String, low: f64, high: f64 },
     /// a prefab from the library dropped at `point` on a surface facing `normal`
     PlacePrefab {
         prefab: String,
@@ -823,6 +865,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
     // a drag continues only while the same drag sends steps
     let drag_key = match &cmd {
         Cmd::MoveFace { drag: Some(k), .. } | Cmd::MoveVertices { drag: Some(k), .. } | Cmd::ExtrudeFace { drag: Some(k), .. } | Cmd::AddVertex { drag: Some(k), .. } => Some(k.clone()),
+        Cmd::TerrainSculpt { drag: Some(k), .. } | Cmd::TerrainPaint { drag: Some(k), .. } => Some(k.clone()),
         _ => None,
     };
     if s.drag.as_ref().map(|d| Some(&d.key) != drag_key.as_ref()).unwrap_or(false) {
@@ -832,6 +875,8 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
     let h = &mut s.history;
     let mut created: (Vec<u64>, Vec<u64>) = (Vec::new(), Vec::new());
     let mut note: Option<String> = None;
+    // Terrain: what a terrain edit did, for the tool's status line
+    let mut terrain_out: Option<Value> = None;
     match cmd {
         Cmd::AddBox { min, max, texture } => {
             let (a, b) = (p3(min)?, p3(max)?);
@@ -909,7 +954,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             // a drag pulls from the source as it was when it started
             if !matches!((&s.drag, &drag), (Some(dr), Some(k)) if &dr.key == k) {
                 let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
-                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None });
+                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None, terrain: None });
             }
             let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             let made = s.drag.as_ref().and_then(|dr| dr.made).filter(|m| d.brushes.contains_key(m));
@@ -945,7 +990,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let (at, delta) = (p3(at)?, p3(delta)?);
             if !matches!((&s.drag, &drag), (Some(dr), Some(k)) if &dr.key == k) {
                 let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
-                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None });
+                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: [(id, b)].into_iter().collect(), made: None, terrain: None });
             }
             let base = s.drag.as_ref().and_then(|dr| dr.brushes.get(&id).cloned()).or_else(|| d.brushes.get(&id).cloned()).ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
             let nb = vertex::add_vertex(&base, at, delta)?;
@@ -994,7 +1039,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             // a drag moves from where it started, so corners are found on the brush as it was
             let same_drag = matches!((&s.drag, &drag), (Some(dr), Some(k)) if &dr.key == k);
             if !same_drag {
-                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: BTreeMap::new(), made: None });
+                s.drag = drag.as_ref().map(|k| Drag { key: k.clone(), brushes: BTreeMap::new(), made: None, terrain: None });
             }
             let mut base: BTreeMap<BrushId, Brush> = s.drag.as_ref().map(|dr| dr.brushes.clone()).unwrap_or_default();
             for id in by_brush.keys() {
@@ -1140,7 +1185,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 None => {
                     let b = d.brushes.get(&id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
                     if let Some(k) = &drag {
-                        s.drag = Some(Drag { key: k.clone(), brushes: [(id, b.clone())].into_iter().collect(), made: None });
+                        s.drag = Some(Drag { key: k.clone(), brushes: [(id, b.clone())].into_iter().collect(), made: None, terrain: None });
                     }
                     b
                 }
@@ -1408,6 +1453,104 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             tx.set_group(GroupId(group), g);
             tx.commit(h);
         }
+        Cmd::TerrainCreate { mut spec, png, low, high } => {
+            use crate::editor::terrain as tr;
+            if let Some(png) = png {
+                let bytes = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, png.trim()).map_err(|_| crate::i18n::Msg::new("editor.terrain.notPng", "That isn't a PNG picture the editor can read ({{reason}}).").arg("reason", "not base64").en())?;
+                let (w, hgt, px) = tr::decode_heightmap(&bytes)?;
+                let (_, cols, rows) = tr::grid_of(&spec)?;
+                let (lo, hi) = (low.unwrap_or(spec.height), high.unwrap_or(spec.height + 512.0));
+                if !(lo.is_finite() && hi.is_finite()) || lo > hi || lo < -tr::WORLD || hi > tr::WORLD {
+                    return Err(crate::i18n::Msg::new("editor.terrain.heightRange", "The lowest and highest heights are numbers inside the world (-4096 to 4096), lowest first.").en());
+                }
+                spec.heights = Some(tr::heights_from_image(w, hgt, &px, cols, rows, lo, hi));
+            }
+            let mut tx = Tx::new(d, "Create terrain");
+            let g = tr::create(&mut tx, &spec)?;
+            tx.commit(h);
+            let t = tr::read(d, g)?;
+            created = (t.tris.iter().flatten().chain(t.seal.iter()).map(|i| i.0).collect(), t.entity.iter().map(|e| e.0).collect());
+            note = Some(crate::i18n::Msg::new("editor.terrain.made", "Made a terrain of {{cols}} by {{rows}} cells ({{brushes}} brushes).").arg("cols", t.cols()).arg("rows", t.rows()).arg("brushes", created.0.len()).en());
+            terrain_out = Some(json!({"group": g.0}));
+        }
+        Cmd::TerrainSculpt { group, stroke, drag } => {
+            use crate::editor::terrain as tr;
+            stroke.check()?;
+            let g = GroupId(group);
+            let carried = match (&mut s.drag, &drag) {
+                (Some(dr), Some(_)) if dr.terrain.as_ref().is_some_and(|st| st.start.group == g) => dr.terrain.take(),
+                _ => None,
+            };
+            let mut state = match carried {
+                Some(st) => st,
+                None => Box::new(tr::StrokeState::new(tr::read(d, g)?)),
+            };
+            state.apply(&stroke);
+            let label = match stroke.tool {
+                tr::Tool::Raise => "Sculpt: raise",
+                tr::Tool::Lower => "Sculpt: lower",
+                tr::Tool::Flatten => "Sculpt: flatten",
+                tr::Tool::Smooth => "Sculpt: smooth",
+                tr::Tool::Noise => "Sculpt: noise",
+                tr::Tool::Walkable => "Sculpt: make walkable",
+            };
+            let mut tx = Tx::new(d, label);
+            if let Some(k) = &drag {
+                tx = tx.merge_key(k);
+            }
+            let rep = tr::write(&mut tx, &state.start, &state.work, false);
+            tx.commit(h);
+            terrain_out = Some(json!({"group": group, "report": rep, "flattenTo": state.target}));
+            if let Some(k) = drag {
+                s.drag = Some(Drag { key: k, brushes: BTreeMap::new(), made: None, terrain: Some(state) });
+            }
+        }
+        Cmd::TerrainPaint { group, mode, dabs, radius, texture, rules, repaint_all, drag } => {
+            use crate::editor::terrain as tr;
+            let t = tr::read(d, GroupId(group))?;
+            let mut tx = Tx::new(d, if mode == "slope" { "Paint by slope" } else { "Paint terrain" });
+            if let Some(k) = &drag {
+                tx = tx.merge_key(k);
+            }
+            let rep = match mode.as_str() {
+                "brush" => {
+                    let tex = texture.as_deref().map(texture_name).transpose()?.ok_or_else(|| crate::i18n::Msg::new("editor.terrain.pickTexture", "Pick a texture to paint with first.").en())?;
+                    tr::paint(&mut tx, &t, &dabs, radius, Some(&tex))?
+                }
+                "erase" => tr::paint(&mut tx, &t, &dabs, radius, None)?,
+                "slope" => {
+                    let mut meta = t.meta.clone();
+                    if let Some(r) = rules {
+                        meta.rules = r;
+                    }
+                    meta.auto_paint = true;
+                    tr::paint_by_slope(&mut tx, &t, meta, repaint_all)?
+                }
+                _ => return Err(crate::i18n::Msg::new("editor.terrain.paintMode", "Paint mode is brush, erase or slope.").en()),
+            };
+            tx.commit(h);
+            terrain_out = Some(json!({"group": group, "report": rep}));
+        }
+        Cmd::TerrainSettings { group, settings } => {
+            use crate::editor::terrain as tr;
+            let t = tr::read(d, GroupId(group))?;
+            let mut tx = Tx::new(d, "Terrain settings");
+            let (rep, n) = tr::apply_settings(&mut tx, &t, &settings)?;
+            tx.commit(h);
+            note = n;
+            terrain_out = Some(json!({"group": group, "report": rep}));
+        }
+        Cmd::TerrainImport { group, png, low, high } => {
+            use crate::editor::terrain as tr;
+            let bytes = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, png.trim()).map_err(|_| crate::i18n::Msg::new("editor.terrain.notPng", "That isn't a PNG picture the editor can read ({{reason}}).").arg("reason", "not base64").en())?;
+            let (w, hgt, px) = tr::decode_heightmap(&bytes)?;
+            let t = tr::read(d, GroupId(group))?;
+            let mut tx = Tx::new(d, "Import heightmap");
+            let (rep, n) = tr::import_heights(&mut tx, &t, w, hgt, &px, low, high)?;
+            tx.commit(h);
+            note = n;
+            terrain_out = Some(json!({"group": group, "report": rep}));
+        }
         Cmd::PlacePrefab { point, normal, grid, yaw, face_out, loaded, .. } => {
             let (frag, meta) = *loaded.ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabIsntMore", "That prefab isn't there any more.").en())?;
             let n = v3(normal[0], normal[1], normal[2]);
@@ -1421,7 +1564,11 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             note = Some(format!("Placed {}.", meta.name));
         }
     }
-    Ok(json!({"created": {"brushes": created.0, "entities": created.1}, "note": note}))
+    let mut out = json!({"created": {"brushes": created.0, "entities": created.1}, "note": note});
+    if let Some(t) = terrain_out {
+        out["terrain"] = t;
+    }
+    Ok(out)
 }
 
 /// A command against the open document, with what the page needs to catch up.
@@ -1440,13 +1587,14 @@ fn apply(s: &mut Session, mut cmd: Cmd, dirs: &[PathBuf]) -> Value {
     }
     // P5 (perf): no copies of the entities, groups and world per command: the change notes
     // say what changed (groups and world are small and compared as before)
-    let before = (s.doc.revision, s.doc.groups.len(), s.doc.world.clone());
+    // (groups compared whole: a terrain's settings live on its group)
+    let before = (s.doc.revision, s.doc.groups.clone(), s.doc.world.clone());
     match run_cmd(s, cmd) {
         Ok(mut v) => {
             s.learn_textures(dirs);
             let ents = !s.doc.touched.entities.is_empty();
             s.track();
-            let doc_changed = ents || s.doc.groups.len() != before.1 || s.doc.world != before.2;
+            let doc_changed = ents || s.doc.groups != before.1 || s.doc.world != before.2;
             v["changed"] = json!(s.doc.revision != before.0);
             v["docChanged"] = json!(doc_changed);
             v["state"] = s.state();
@@ -2547,6 +2695,7 @@ fn routes_with(ed: Ed) -> Router<Shared> {
         .merge(selection::routes()) // MCP
         .merge(leak::routes()) // P5
         .merge(io::routes()) // P5
+        .merge(terrain::routes()) // Terrain
         .layer(Extension(ed))
 }
 

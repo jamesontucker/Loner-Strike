@@ -53,14 +53,14 @@ pub fn brush_from_planes(planes: &[Plane], mut style: impl FnMut(&Plane) -> (Str
         let (tex, align) = style(pl);
         faces.push(face_with_align(pl, Some(poly), &tex, align));
     }
-    check(Brush { faces, entity: None, group: None })
+    check(Brush { faces, entity: None, group: None, terrain: None })
 }
 
 /// An axis-aligned box between two corners.
 pub fn make_box(a: Vec3, b: Vec3, texture: &str) -> Brush {
     let (min, max) = (a.min(b), a.max(b));
     let faces = box_planes(min, max).iter().map(|p| face_on_plane(p, None, texture)).collect();
-    Brush { faces, entity: None, group: None }
+    Brush { faces, entity: None, group: None, terrain: None }
 }
 
 /// A cylinder standing on `base` (centre of the bottom) along +z, with `sides` sides
@@ -376,6 +376,8 @@ pub fn snap_vertices(b: &Brush, grid: f64) -> OpResult<Brush> {
         .map_err(|e| crate::i18n::Msg::new("editor.ops.snappingToTheGridFlattens", "Snapping to the {{grid}} grid flattens this brush: {{reason}}").arg("grid", &grid).arg("reason", &e).en())?;
     out.entity = b.entity;
     out.group = b.group;
+    // (a terrain piece reshaped in place is still that piece: the terrain puts it back in line)
+    out.terrain = b.terrain;
     Ok(out)
 }
 
