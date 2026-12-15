@@ -1,0 +1,371 @@
+{
+  "bots": [
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 85,
+        "arch": "-",
+        "name": "Cliffe",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": null,
+        "traits": []
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 95,
+        "reaction": 0.20000000298023224,
+        "skill": 100.0,
+        "skin": "1",
+        "team": "ANY",
+        "teamwork": 75.0,
+        "teamwork_given": false,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 42,
+      "name": "Cliffe",
+      "status": "new",
+      "templates": [
+        "Elite",
+        "Rifle"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 20,
+        "aim": 23,
+        "arch": "-",
+        "name": "Yogi",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": null,
+        "traits": [
+          {
+            "key": "style",
+            "value": "awper"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 20.0,
+        "aggression_given": true,
+        "attack_delay": 1.5,
+        "cost": 0,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 99,
+        "reaction": 0.5,
+        "skill": 0.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 75.0,
+        "teamwork_given": false,
+        "unknown": [],
+        "weapons": [
+          "awp",
+          "scout"
+        ]
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 47,
+      "name": "Yogi",
+      "status": "new",
+      "templates": [
+        "Easy",
+        "Sniper"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 100,
+        "aim": 85,
+        "arch": "-",
+        "name": "[Clan] Ace",
+        "other": [],
+        "reflexes": 75,
+        "teamwork": 40,
+        "traits": [
+          {
+            "key": "style",
+            "value": "weirdgun"
+          }
+        ]
+      },
+      "game": {
+        "aggression": 100.0,
+        "aggression_given": true,
+        "attack_delay": 0.0,
+        "cost": 4,
+        "difficulty": [
+          "EXPERT"
+        ],
+        "pitch": 85,
+        "reaction": 0.20000000298023224,
+        "skill": 100.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 40.0,
+        "teamwork_given": true,
+        "unknown": [],
+        "weapons": [
+          "m3"
+        ]
+      },
+      "inNames": false,
+      "level": "pro",
+      "line": 51,
+      "name": "[Clan] Ace",
+      "status": "new",
+      "templates": [
+        "Elite"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": null,
+        "aim": 66,
+        "arch": "-",
+        "name": "Ghost",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": null,
+        "traits": []
+      },
+      "game": {
+        "aggression": 50.0,
+        "aggression_given": false,
+        "attack_delay": 0.0,
+        "cost": 0,
+        "difficulty": [
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 70.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 75.0,
+        "teamwork_given": false,
+        "unknown": [],
+        "weapons": [
+          "m4a1",
+          "ak47"
+        ]
+      },
+      "inNames": false,
+      "level": "good",
+      "line": 55,
+      "name": "Ghost",
+      "status": "new",
+      "templates": [
+        "Rifle",
+        "Nope"
+      ],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": null,
+        "aim": 41,
+        "arch": "-",
+        "name": "Bob",
+        "other": [],
+        "reflexes": 50,
+        "teamwork": null,
+        "traits": []
+      },
+      "game": {
+        "aggression": 50.0,
+        "aggression_given": false,
+        "attack_delay": 0.0,
+        "cost": 0,
+        "difficulty": [
+          "NORMAL"
+        ],
+        "pitch": 100,
+        "reaction": 0.30000001192092896,
+        "skill": 30.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 75.0,
+        "teamwork_given": false,
+        "unknown": [],
+        "weapons": []
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 60,
+      "name": "Bob",
+      "status": "new",
+      "templates": [],
+      "was": null,
+      "why": null
+    },
+    {
+      "fixed": {
+        "aggression": 20,
+        "aim": 29,
+        "arch": "-",
+        "name": "Last",
+        "other": [],
+        "reflexes": 5,
+        "teamwork": null,
+        "traits": []
+      },
+      "game": {
+        "aggression": 20.0,
+        "aggression_given": true,
+        "attack_delay": 1.5,
+        "cost": 0,
+        "difficulty": [
+          "EASY"
+        ],
+        "pitch": 100,
+        "reaction": 0.5,
+        "skill": 10.0,
+        "skin": "0",
+        "team": "ANY",
+        "teamwork": 75.0,
+        "teamwork_given": false,
+        "unknown": [],
+        "weapons": []
+      },
+      "inNames": false,
+      "level": "newbie",
+      "line": 65,
+      "name": "Last",
+      "status": "new",
+      "templates": [
+        "Easy"
+      ],
+      "was": null,
+      "why": null
+    }
+  ],
+  "counts": {
+    "bad": 0,
+    "friend": 0,
+    "named": 0,
+    "new": 6
+  },
+  "default": "Skill 50 · Aggression 50 · ReactionTime 0.3 · AttackDelay 0 · Teamwork 75 · no guns · NORMAL",
+  "file": "shared-BotProfile.db",
+  "named": 2,
+  "names": 3,
+  "notes": [
+    {
+      "line": 48,
+      "strict": true,
+      "text": "\"VoicePitch=99\" has no spaces around the =; read anyway (the game needs \"a = b\")."
+    },
+    {
+      "line": 50,
+      "strict": true,
+      "text": "Lines starting with ; or # are read as notes here; the game would read them as words."
+    },
+    {
+      "line": 57,
+      "strict": true,
+      "text": "AimFocusInitial and the other aim-focus and look-angle fields come from Counter-Strike: Global Offensive's bot profile; CS 1.6 and Condition Zero bots don't have them, so they aren't used."
+    },
+    {
+      "line": 55,
+      "strict": true,
+      "text": "Ghost uses the template Nope, which isn't in the file (or comes after it); the game would stop reading here. Its own lines are used."
+    },
+    {
+      "line": 60,
+      "strict": true,
+      "text": "Bob has no template in front of the name; the game would read Bob as a template and stop."
+    },
+    {
+      "line": 63,
+      "strict": false,
+      "text": "Cliffe is in the file twice; the first one is used."
+    },
+    {
+      "line": 65,
+      "strict": true,
+      "text": "Last has no End at the end of the file."
+    }
+  ],
+  "room": 438,
+  "templates": [
+    {
+      "name": "Rifle",
+      "sets": "m4a1, ak47"
+    },
+    {
+      "name": "Sniper",
+      "sets": "awp, scout"
+    },
+    {
+      "name": "Elite",
+      "sets": "Skill 100 · Aggression 100 · ReactionTime 0.2 · EXPERT"
+    },
+    {
+      "name": "Easy",
+      "sets": "Skill 0 · Aggression 20 · ReactionTime 0.5 · AttackDelay 1.5 · EASY"
+    }
+  ],
+  "text": "",
+  "unused": [
+    {
+      "field": "Difficulty",
+      "why": "Which bot_difficulty a bot joins at. Loner-Strike picks bots by the bot style (Pub, Veterans, Newbie...), so it isn't used: their Skill already says how good they are."
+    },
+    {
+      "field": "Cost",
+      "why": "How much a bot likes to spend. Buying follows the bot style and the round's money."
+    },
+    {
+      "field": "AttackDelay",
+      "why": "A pause before a bot's first shot. How quickly a named bot shoots comes from its reflexes (from ReactionTime)."
+    },
+    {
+      "field": "WeaponPreference",
+      "why": "Only the first gun carries over, as a play style: a sniper rifle makes an AWPer, a shotgun, the M249 or the shield an odd-gun fan, the knife a knifer. Which other guns they buy follows the bot style's profile."
+    },
+    {
+      "field": "VoicePitch",
+      "why": "Every Loner-Strike bot has its own voice, picked from who it is, so the pitch isn't used."
+    },
+    {
+      "field": "Skin",
+      "why": "Player models come from Skins & models, not the bot profile."
+    },
+    {
+      "field": "Team",
+      "why": "Bots join whichever side needs a player."
+    },
+    {
+      "field": "VoiceBank",
+      "why": "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices."
+    },
+    {
+      "field": "Templates",
+      "why": "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular."
+    }
+  ]
+}

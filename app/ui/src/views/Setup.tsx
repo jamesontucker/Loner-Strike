@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
 import { getJsonAt, postJson, useActions } from "../api";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, gameShort, gameTitle } from "../games";
@@ -654,6 +655,7 @@ function AiCards({ feat, picks, onPick }: { feat: Features; picks: Picks; onPick
               </label>
             ))}
           </div>
+          <AiSpecs k={ai.tier === "full" ? "ai_full" : "ai_light"} bare />
         </div>
       )}
       {feat.speech.supported && sp && (
@@ -671,6 +673,7 @@ function AiCards({ feat, picks, onPick }: { feat: Features; picks: Picks; onPick
               </label>
             ))}
           </div>
+          <AiSpecs k={sp.size === "small" ? "speech_small" : "speech_base"} bare />
         </div>
       )}
       <div className={`ch-card${picks.voices ? " on" : ""}`}>
@@ -686,6 +689,7 @@ function AiCards({ feat, picks, onPick }: { feat: Features; picks: Picks; onPick
             <span className="ch-size">{fmtSize(live.bytes)}</span>
             <span className="ch-desc">{t("choose.liveText")}</span>
             <span className="ch-meta">{done(live.downloaded) ?? <FitTag fit={live.fit} />} <span className="muted">{tr(`downloads:fitWhy.${live.fit_why}`)}</span></span>
+            <AiSpecs k="voices_live" bare />
           </div>
         )}
       </div>

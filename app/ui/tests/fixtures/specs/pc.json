@@ -1,0 +1,240 @@
+{
+  "coach": "The Career coach doesn't use AI: its notes come from rules over what happened in the night. The Locker room's typed answers use AI Conversation.",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "list": [
+    {
+      "disk": 396704608,
+      "feature": "Order understanding (small)",
+      "here": {
+        "verdict": "rec",
+        "why": "measured"
+      },
+      "key": "orders_small",
+      "measured": [
+        "RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory",
+        "Ryzen 9 3950X, 2 threads: 0.3-0.5 s",
+        "In a match: 333 ms median from your line to the bots acting"
+      ],
+      "min": {
+        "estimated": true,
+        "gpu": "optional",
+        "ramGb": 4,
+        "threads": 2,
+        "vramGb": 0
+      },
+      "model": "Qwen3 0.6B, trained for Loner-Strike's orders",
+      "rec": {
+        "estimated": false,
+        "gpu": "optional",
+        "ramGb": 8,
+        "threads": 4,
+        "vramGb": 1
+      },
+      "weaker": "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work)."
+    },
+    {
+      "disk": 1282439104,
+      "feature": "Order understanding (big)",
+      "here": {
+        "verdict": "rec",
+        "why": "measured"
+      },
+      "key": "orders_big",
+      "measured": [
+        "RTX 2080 Ti: 40 ms (median), 80 ms (p95), 1.3 GB of the card's memory",
+        "Ryzen 9 3950X, 2 threads: 0.6-1.3 s"
+      ],
+      "min": {
+        "estimated": true,
+        "gpu": "optional",
+        "ramGb": 8,
+        "threads": 4,
+        "vramGb": 2
+      },
+      "model": "Qwen3 1.7B, trained for Loner-Strike's orders",
+      "rec": {
+        "estimated": false,
+        "gpu": "optional",
+        "ramGb": 16,
+        "threads": 8,
+        "vramGb": 2
+      },
+      "weaker": "Picked only where it answers in about a second (worked out from the small one's time here); elsewhere the small one is used."
+    },
+    {
+      "disk": 547308064,
+      "feature": "AI Conversation (Light)",
+      "here": {
+        "verdict": "ok",
+        "why": "full-fits"
+      },
+      "key": "ai_light",
+      "measured": [
+        "Ryzen 9 3950X (2-4 threads): 1.1 s a reply, 2.5 s median in a real match",
+        "M3 Max (Metal): about 0.1 s",
+        "Memory while it runs: about 1.6 GB"
+      ],
+      "min": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 8,
+        "threads": 4,
+        "vramGb": 0
+      },
+      "model": "Qwen3.5 0.8B, trained for bot chat",
+      "rec": {
+        "estimated": true,
+        "gpu": "no",
+        "ramGb": 8,
+        "threads": 8,
+        "vramGb": 0
+      },
+      "weaker": "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines."
+    },
+    {
+      "disk": 1322975776,
+      "feature": "AI Conversation (Full)",
+      "here": {
+        "verdict": "rec",
+        "why": "fits"
+      },
+      "key": "ai_full",
+      "measured": [
+        "Ryzen 9 3950X (4-8 threads): 1.4 s a reply, 2.7 s median in a real match; on 2 threads two in three asks timed out",
+        "M3 Max (Metal): about 0.2 s",
+        "Memory while it runs: about 2.7 GB"
+      ],
+      "min": {
+        "estimated": true,
+        "gpu": "no",
+        "ramGb": 16,
+        "threads": 12,
+        "vramGb": 0
+      },
+      "model": "Qwen3.5 2B, trained for bot chat",
+      "rec": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 16,
+        "threads": 16,
+        "vramGb": 0
+      },
+      "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
+    },
+    {
+      "disk": 52994755,
+      "feature": "Bot voices (the voice pack)",
+      "here": {
+        "verdict": "rec",
+        "why": "any"
+      },
+      "key": "voices_pack",
+      "measured": [],
+      "min": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 4,
+        "threads": 1,
+        "vramGb": 0
+      },
+      "model": "Lines made ahead in each bot's voice",
+      "rec": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 4,
+        "threads": 1,
+        "vramGb": 0
+      },
+      "weaker": "Nothing to run: the lines are played as they are, on any computer."
+    },
+    {
+      "disk": 2333984928,
+      "feature": "Live voice lines",
+      "here": {
+        "verdict": "rec",
+        "why": "measured"
+      },
+      "key": "voices_live",
+      "measured": [
+        "RTX 2080 Ti (Vulkan): 0.5 s a line, 0.7 s in a match",
+        "M3 Max (Metal): about 0.5 s",
+        "Ryzen 9 3950X, processor only: about 5 s",
+        "Not measured yet: AMD and Intel graphics cards"
+      ],
+      "min": {
+        "estimated": true,
+        "gpu": "needed",
+        "ramGb": 8,
+        "threads": 4,
+        "vramGb": 4
+      },
+      "model": "Qwen3-TTS 1.7B CustomVoice",
+      "rec": {
+        "estimated": false,
+        "gpu": "needed",
+        "ramGb": 16,
+        "threads": 8,
+        "vramGb": 6
+      },
+      "weaker": "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. A line measured over 3 s here turns live lines back off by themselves."
+    },
+    {
+      "disk": 147964211,
+      "feature": "Talk to the bots (Base)",
+      "here": {
+        "verdict": "rec",
+        "why": "fits"
+      },
+      "key": "speech_base",
+      "measured": [
+        "Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line"
+      ],
+      "min": {
+        "estimated": true,
+        "gpu": "no",
+        "ramGb": 4,
+        "threads": 4,
+        "vramGb": 0
+      },
+      "model": "Whisper base",
+      "rec": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 8,
+        "threads": 8,
+        "vramGb": 0
+      },
+      "weaker": "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up."
+    },
+    {
+      "disk": 190085487,
+      "feature": "Talk to the bots (Small)",
+      "here": {
+        "verdict": "rec",
+        "why": "fits"
+      },
+      "key": "speech_small",
+      "measured": [
+        "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line"
+      ],
+      "min": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 8,
+        "threads": 16,
+        "vramGb": 0
+      },
+      "model": "Whisper small",
+      "rec": {
+        "estimated": false,
+        "gpu": "no",
+        "ramGb": 16,
+        "threads": 24,
+        "vramGb": 0
+      },
+      "weaker": "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there."
+    }
+  ],
+  "ordersMs": 35,
+  "ordersOn": "gpu"
+}

@@ -82,6 +82,7 @@ pub mod role;
 pub mod rosters;
 pub mod scouting;
 pub mod season;
+pub mod statsexport; // 2.0.0: Career stats as CSV / JSON files
 pub mod tryouts;
 pub mod worlds;
 pub mod save;
@@ -2051,6 +2052,73 @@ async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>)
     .await
 }
 
+/// The career's stats (statsexport.rs): every table as JSON, with what each column is
+async fn api_stats(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => {
+            let t = statsexport::tables(&c);
+            ok(statsexport::json_all(&c, &t))
+        }
+        Err(e) => err(e),
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct StatsExportReq {
+    /// "csv" (a folder of spreadsheet files) or "json" (one file)
+    format: String,
+}
+
+/// Saves the stats where the person picks: CSV files in a new folder inside the folder picked,
+/// or one JSON file. The dialog opens on the computer's screen, so only the app window asks for
+/// it, like every other dialog: never a signed-in phone (F7-02).
+async fn api_stats_export(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<StatsExportReq>) -> Reply {
+    use tauri_plugin_dialog::DialogExt;
+    if !from_panel(&headers) || on.is_none() {
+        return forbidden();
+    }
+    let Some(app) = st.app.get().cloned() else { return err("The app window isn't ready.") };
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let stem = statsexport::file_stem(&c);
+        match req.format.as_str() {
+            "csv" => {
+                let Some(dir) = app.dialog().file().set_title("Pick a folder for the stats files").blocking_pick_folder() else { return ok(json!({"cancelled": true})) };
+                let dir = match dir.into_path() {
+                    Ok(d) => d,
+                    Err(e) => return err(e.to_string()),
+                };
+                match statsexport::write_csv_folder(&dir, &c) {
+                    Ok(made) => ok(json!({"ok": true, "folder": made.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": made.display().to_string()})),
+                    Err(e) => err(e),
+                }
+            }
+            "json" => {
+                let Some(path) = app.dialog().file().set_title("Save the stats").set_file_name(format!("{stem} - Career stats.json")).add_filter("JSON", &["json"]).blocking_save_file() else { return ok(json!({"cancelled": true})) };
+                let path = match path.into_path() {
+                    Ok(p) => p,
+                    Err(e) => return err(e.to_string()),
+                };
+                let t = statsexport::tables(&c);
+                let text = serde_json::to_string_pretty(&statsexport::json_all(&c, &t)).unwrap_or_default();
+                match crate::sys::write_atomic(&path, text.as_bytes()) {
+                    Ok(()) => ok(json!({"ok": true, "file": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": path.display().to_string()})),
+                    Err(e) => err(format!("Couldn't save the file: {e}")),
+                }
+            }
+            f => err(format!("format is csv or json, not {f:?}.")),
+        }
+    })
+    .await
+}
+
 /// Your clan as a .lsroster file (rosters.rs)
 async fn api_roster(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -3425,6 +3493,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/reply", post(api_talk_reply))
         .route("/api/career/:id/roster", get(api_roster))
         .route("/api/career/:id/export", get(api_export))
+        .route("/api/career/:id/stats", get(api_stats))
+        .route("/api/career/:id/stats/export", post(api_stats_export))
         .route("/api/career/import", post(api_import_career))
         .route("/api/career/:id/import", post(api_import))
         .route("/api/career/:id/delete", post(api_delete))
@@ -4175,5 +4245,28 @@ mod tests {
         let b = fresh_id(&d);
         assert!(save::valid_id(&a) && save::valid_id(&b) && a != b);
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// F7-02: the stats export's dialog opens on the computer's screen: a signed-in phone is refused
+    /// before anything is looked up
+    #[tokio::test]
+    async fn the_phone_cant_open_the_stats_export_dialog() {
+        use std::sync::{Arc, Mutex, OnceLock, RwLock};
+        use tower::ServiceExt;
+        let token = "testtoken0123456789";
+        let lan = "192.168.1.5:8028";
+        let st = Arc::new(crate::server::AppState { current: RwLock::new(None), hosts: RwLock::new(vec![]), lan_hosts: RwLock::new(vec![lan.into()]), token: RwLock::new(token.into()), app: OnceLock::new(), phone: Mutex::new(crate::app_api::Phone::default()) });
+        for format in ["csv", "json"] {
+            let req = axum::http::Request::builder()
+                .method("POST")
+                .uri(format!("/api/career/c-nosuch/stats/export?t={token}"))
+                .header("host", lan)
+                .header("x-panel", "1")
+                .header("content-type", "application/json")
+                .body(axum::body::Body::from(json!({"format": format}).to_string()))
+                .unwrap();
+            let res = crate::server::router(st.clone(), crate::server::Listener::Lan).oneshot(req).await.unwrap();
+            assert_eq!(res.status(), StatusCode::FORBIDDEN, "{format}");
+        }
     }
 }

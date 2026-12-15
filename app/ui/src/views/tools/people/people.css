@@ -65,3 +65,38 @@
 
 /* the cheats the bot uses as a hacker, on a line of its own under who it is */
 .pp-hack { display: block; font-size: 0.85em; }
+
+/* Named bots ([people]) and a BotProfile.db's preview (NamedBots.tsx) */
+.pp-named { display: grid; gap: 16px; }
+.pp-named .search { width: 100%; margin-bottom: 8px; }
+.pp-named-list .pp-name-row { align-items: flex-start; }
+.pp-named-form { flex: 1 1 100%; display: grid; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0 4px; max-width: 860px; }
+@media (max-width: 700px) { .pp-named-form { grid-template-columns: minmax(0, 1fr); } }
+.pp-named-form .pp-problems { grid-column: 1 / -1; }
+.pp-named-field { display: grid; gap: 4px; font-size: 14px; }
+.pp-named-field > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--bone-dim, inherit); }
+.pp-named-field .pp-num input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.pp-named-field .pp-num { display: flex; width: 100%; }
+.pp-named-val { flex: none; min-width: 9ch; font-variant-numeric: tabular-nums; }
+.pp-named-tag { margin-right: 6px; }
+.pp-bp { display: grid; gap: 10px; }
+.pp-bp h3, .pp-bp h4 { margin: 0; }
+.pp-bp h4 { margin-top: 8px; font-size: 14px; }
+.pp-bp-counts { gap: 6px; flex-wrap: wrap; }
+.pp-bp-more summary { cursor: pointer; font-weight: 600; }
+.pp-bp-map { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; max-width: 90ch; }
+.pp-bp-tools { gap: 8px; flex-wrap: wrap; }
+.pp-bp-tools .search { flex: 1 1 220px; width: auto; margin: 0; }
+.pp-bp-table { max-height: min(50vh, 520px); overflow: auto; border: 1px solid var(--bevel-lo); }
+.pp-bp-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pp-bp-table th { position: sticky; top: 0; background: var(--panel); text-align: left; padding: 6px 8px; font-weight: 600; z-index: 1; }
+.pp-bp-table td { padding: 5px 8px; border-top: 1px solid var(--bevel-lo); vertical-align: top; }
+.pp-bp-table td:first-child, .pp-bp-table th:first-child { width: 28px; }
+.pp-bp-tpl { display: block; font-size: 12px; }
+.pp-bp-was { font-size: 12px; margin-top: 2px; }
+.pp-bp-friend td, .pp-bp-bad td { opacity: .7; }
+.pp-bp-names { border: 1px solid var(--bevel-lo); padding: 8px 12px; display: grid; gap: 6px; margin: 0; }
+.pp-bp-names legend { font-weight: 600; padding: 0 4px; }
+.pp-bp-names label { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+.pp-bp-actions { gap: 10px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 700px) { .pp-bp-table td:nth-child(3), .pp-bp-table th:nth-child(3) { display: none; } }

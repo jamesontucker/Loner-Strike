@@ -9,6 +9,7 @@
 //   is. A pick that isn't downloaded downloads when voice is in use (its progress shows in the
 //   block's model line).
 
+import { AiSpecs } from "./AiSpecs";
 import { useEffect } from "react";
 import { ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { Info, OptionsInfo, useToast } from "../ui";
@@ -39,7 +40,8 @@ export function useVoiceAppLang() {
   }, [lang]);
 }
 
-export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoiceInfo; onChange: () => void; disabled?: boolean }) {
+/** `specs`: what the size needs on this computer (off where the page shows it by the switch) */
+export function VoiceChoice({ choice, onChange, disabled, specs = true }: { choice?: VoiceChoiceInfo; onChange: () => void; disabled?: boolean; specs?: boolean }) {
   const toast = useToast();
   const { run, busy } = useActions();
   const saving = busy("voice:prefs");
@@ -105,6 +107,7 @@ export function VoiceChoice({ choice, onChange, disabled }: { choice?: VoiceChoi
           </p>
         )}
         {!saving && cur?.size === "small" && cur.slow && <p className="sc-status warn">{tv("smallSlow")}</p>}
+        {specs && <AiSpecs k={choice.size === "small" ? "speech_small" : "speech_base"} />}
       </div>
     </div>
   );

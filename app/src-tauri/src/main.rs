@@ -31,12 +31,14 @@ mod procmatch; // MCP: a leftover process is ended only if it's still the one th
 mod diagnostics;
 mod downloads; // 2.0 onboarding: every model download, resumable and pausable, held while the disk is short
 mod features; // 2.0 onboarding: setup's chooser and Settings › Downloads & features
+mod aispecs; // C13: what each AI feature needs, and what this computer gets
 mod compat; // W2: format versions across 1.x (docs/notes/Compat.md)
 mod extras;
 mod fastdl; // W2: fast downloads from Loner-Strike's mirror (dl.lonerstrike.com/fastdl/<server>)
 mod game;
 mod gamelimits; // what the app does in a Linux server's folder, with the game's own limits
 mod gamesecrets; // secret files in game folders, under names the engine never serves
+mod datafile; // F7: one sanitizer for every value written into the plugins' data files
 mod gamebin; // the game's binaries by system: .dll (Windows game, CrossOver too) or .so (native Linux game)
 mod gamebanana;
 mod hltv;

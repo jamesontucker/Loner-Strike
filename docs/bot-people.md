@@ -171,6 +171,33 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
   {bot, kind, first}` (asks), `POST /clear {bot?, server?}` (asks; with `server`, on that hosted
   server), `POST /switch {on, server?}` (a change).
 
+## Named bots and BotProfile.db import (2.0)
+
+A named bot is a `[people]` line in people.ini, `name|kind|trait=value ... aim= reflexes= aggression=
+teamwork=`: the same person in every game, whatever its name would roll (gm_people reads up to 512
+`[people]` lines in all: people.ini's named bots, at most 440, bot friends' and a Career night's
+players). Bot people › Named bots lists them, edits them (kind, play style, the four numbers or
+"from who they are") and brings them in from a Counter-Strike / Condition Zero **BotProfile.db**:
+
+- The file is read the way the game reads it (ReGameDLL bot_profile.cpp: Default, then each
+  template's non-Default values in order, then the bot's own lines; the first WeaponPreference in a
+  block starts the list again). What shared files do is read anyway and told: `Skill=50` with no
+  spaces, `;`/`#` comment lines, a missing End, a template that isn't there, CS:GO's aim-focus and
+  look-angle fields. A note marked strict is one the game itself would stop at.
+- Skill -> aim = 60 + (Skill - 60) / 1.6 (the reverse of Career's profile_skill: Skill 100 is aim 85,
+  a pro; 0 is 23); ReactionTime -> reflexes, 0.3 s = 50, 25 per 0.1 s (5 to 95); Aggression and
+  Teamwork as they are when the file gives the bot its own (not only Default's); the first gun:
+  awp/scout/sg550/g3sg1 -> style=awper, m3/xm1014/m249/shield -> weirdgun, knife -> knifer.
+- Not used, and the page says why: Difficulty (bots are picked by the bot style), Cost, AttackDelay,
+  the rest of the gun list, VoicePitch (every bot has its own voice), Skin, Team, VoiceBank, and
+  templates as kinds (a profile says nothing about how someone talks: that's rolled from the name).
+- The preview shows every bot with the game's values and what it becomes: new (ticked), already a
+  named bot (replaced only when ticked), a bot friend's name (never touched), or a name the game
+  can't use (gm_pubserver's rules: a year, a quote, 32 characters...). Their names join the
+  regulars' names, or become the only ones (asked first), or aren't added.
+- App routes: POST /api/tools/people/botprofile/preview {text} (nothing changes) and
+  /botprofile/import {text, only, replace, names: add|only|none, replaceNames} (saves like Save).
+
 ## Voices (2.0)
 
 - gm_botvoice: every bot gets one voice for good, by its name and who gm_people says it is (a man or a

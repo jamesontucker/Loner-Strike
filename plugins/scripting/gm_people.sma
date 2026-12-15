@@ -100,8 +100,9 @@ new g_ConfA[MAX_CONFLICTS], g_ConfAV[MAX_CONFLICTS], g_ConfB[MAX_CONFLICTS], g_C
 // weights for rolled traits
 new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
 // fixed people ([people]): the bare name, its archetype's name ("" keeps the rolled one), its
-// fixed traits (-1 rolled) and hobbies (-1 rolled)
-#define MAX_FIXED 128
+// fixed traits (-1 rolled) and hobbies (-1 rolled). 512: people.ini's named bots (Bot people,
+// a BotProfile.db import: up to 440), bot friends (32) and a Career night's players share them
+#define MAX_FIXED 512
 new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
 // a Career player's aim and reflexes, 0-100 (-1 none): gm_humanbots plays them by these
 new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]

@@ -2608,3 +2608,19 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .left-out-list li p { margin: 0; }
 .left-out-list li .mono { overflow-wrap: anywhere; }
 .left-out-list li .btn { justify-self: start; margin-top: 4px; }
+
+/* What an AI feature needs (AiSpecs.tsx, C13): a line, this computer's verdict, the folded details */
+.ai-specs { display: grid; gap: 4px; margin-top: 8px; padding: 8px 10px; font-size: 13px; background: var(--bg); box-shadow: var(--sunken); border-radius: 3px; max-width: 80ch; }
+.ai-specs.bare { background: none; box-shadow: none; padding: 0; margin-top: 4px; }
+.ai-specs p { margin: 0; }
+.ai-specs-here { line-height: 1.45; }
+.ai-specs-more summary { cursor: pointer; color: var(--signal); width: fit-content; }
+.ai-specs-more dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 10px; margin: 6px 0 2px; }
+.ai-specs-more dt { font-weight: 600; }
+.ai-specs-more dd { margin: 0; }
+.ai-specs-more ul { margin: 0; padding-left: 16px; }
+@media (max-width: 600px) { .ai-specs-more dl { grid-template-columns: minmax(0, 1fr); } .ai-specs-more dd { margin-bottom: 4px; } }
+.ch-card > .ai-specs, .ch-sub > .ai-specs { grid-column: 2 / -1; }
+@media (max-width: 720px) { .ch-card > .ai-specs, .ch-sub > .ai-specs { grid-column: 1 / -1; } }
+.ai-specs-verdict.rec, .ai-specs-verdict.ok { color: var(--ok); }
+.ai-specs-verdict.slow, .ai-specs-verdict.no { color: var(--warn); }

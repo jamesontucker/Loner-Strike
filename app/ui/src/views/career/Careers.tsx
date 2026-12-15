@@ -270,6 +270,13 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
     saveFile(`${file || "career"}-${s.season}${s.year}.lscareer`, r);
     toast(t("header.exportedCareer"));
   };
+  const exportStats = () =>
+    run(`career:stats:csv:${s.id}`, async () => {
+      const r = await postJson<{ ok: true; folder?: string } | { cancelled: true } | Fail>(`/api/career/${id}/stats/export`, { format: "csv" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if ("cancelled" in r) return;
+      if (failed(r)) return toast(r.error, true);
+      toast(t("stats.savedFolder", { folder: r.folder ?? "" }));
+    }, t("stats.saving"));
   const exportRoster = async () => {
     const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/roster`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
     if (failed(r)) return toast(r.error, true);
@@ -304,6 +311,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
         // (consequences, pace and the rest live in the career's own Settings: one place for them)
         ...(live && openSettings ? [{ label: t("rooms.careers.settings"), on: openSettings }] : []),
         ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
+        { label: t("stats.menu"), on: () => void exportStats(), busy: busy(`career:stats:csv:${s.id}`), busyLabel: t("stats.saving") },
         ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
         ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
         { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy(`career:delete:${s.id}`), busyLabel: t("header.deleting") },

@@ -3,6 +3,7 @@
 // and live lines (opt in): the voice model on this computer for lines the pack doesn't have, its
 // download and Remove, where it runs (graphics card or processor) and how fast a line is here.
 
+import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
@@ -160,6 +161,7 @@ export function BotVoices({ talk }: { talk?: ReactNode } = {}) {
         <Switch on={l.on} label={tr("bots:botVoices.live")} disabled={!d.built || busy("botvoice:live") || going} onChange={turnLive} />
       </div>
       <p className="muted small-note">{d.built ? tr("bots:botVoices.liveNote") : tr("bots:botVoices.notBuilt")}</p>
+      {d.built && <AiSpecs k="voices_live" />}
       {(l.on || l.downloaded || going) && (
         <ModelLine name={tr("bots:botVoices.modelName")} bytes={l.bytes} needs={tr("bots:botVoices.needs")} credit={tr("bots:botVoices.credit")} page={l.page} side={side}>
           {going && <Progress percent={l.percent} text={tr("bots:botVoices.modelDownloading", { pct: l.percent, size: size(l.bytes) })} />}
