@@ -117,7 +117,7 @@ export type ComponentDef = {
   needs_nav?: boolean;
 };
 
-export type FgdClass = { name: string; kind: "point" | "solid"; description: string; size?: number[]; color?: number[]; keys: FgdKey[] };
+export type FgdClass = { name: string; kind: "point" | "solid"; description: string; size?: number[]; color?: number[]; keys: FgdKey[]; /** 2.0: the FGD's studio(), sprite(), iconsprite() ("" = the model key) */ studio?: string; sprite?: string; iconsprite?: string };
 export type RecentFile = { index: number; name: string; folder: string; project: boolean; found: boolean };
 export type Recovery = { found: boolean; name?: string; time?: number; brushes?: number; entities?: number; project?: boolean };
 export type MeshBrush = { id: number; entity: number | null; group: number | null; faces: MeshFace[] };

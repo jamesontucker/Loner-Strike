@@ -30,6 +30,7 @@ pub mod clip; // 1.1.1: Demo to clip (the game records, ffmpeg encodes)
 pub mod ffmpeg; // 1.1.1: ffmpeg for clips, downloaded on first use (sha256-pinned)
 pub mod plugins;
 pub mod compile;
+pub mod compileprofiles; // 2.0 (editor parity): saved compile profiles, checked switches
 pub mod buildlog; // 1.0.1: the last compile and playtest logs of each map, and what bots know of it
 pub mod community;
 pub mod mapsource; // P5: a map's editable source in its package, and Remix
@@ -352,6 +353,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(clip::routes())
         .merge(plugins::routes())
         .merge(compile::routes())
+        .merge(compileprofiles::routes()) // 2.0 (editor parity)
         .merge(community::routes())
         .merge(communitylib::routes())
         .merge(creaturekind::routes())

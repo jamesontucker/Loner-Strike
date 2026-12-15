@@ -40,6 +40,9 @@ import { KitOverlay } from "./KitOverlay"; // P5: mode kit areas and paths
 import { FlatHandles, startFlatMove } from "./FlatHandles"; // Parity A: 2D handles and moves
 import { FlatGrid } from "./FlatGrid"; // Parity A
 import { EntityBatch, LinkBatch } from "./EntityBatch"; // Parity A: entities in a few draws
+import { entityRenderKey, poolKey, splitPoolKey } from "./renderPreview"; // 2.0 (editor parity)
+import { decalClick, ParityLayers, SkyBackdrop, SkyLoader } from "./ParityScene"; // 2.0 (editor parity): sprites, decals, sky
+import { useSkyView } from "./parityApi";
 import { SpawnerIcons } from "./SpawnerIcons"; // a weapon or item spawner's icon in the 2D views
 import { EffectPreviews } from "./EffectPreviews"; // beams, lasers and shooters drawn as in the game
 import { StockPreviews } from "./StockPreviews"; // tracks, turret aim and trigger_setorigin drawn as in the game
@@ -164,6 +167,7 @@ function isPicked(b: BrushGeo, sel: { brushes: number[]; entities: number[] }) {
 function BrushMesh({ b, mats, picked, hideSky, skyGhost, version, dim }: { b: BrushGeo; mats: MapMaterials; picked: boolean; hideSky: boolean; skyGhost: boolean; version: number; dim?: boolean }) {
   const mode = usePaneMode(); // P5: textured / flat / wire / textured + wire, per pane
   const cls = useEditor((s) => (b.entity != null ? s.doc?.entities.find((e) => e.id === b.entity)?.classname ?? "" : ""));
+  const rk = useEditor((s) => (b.entity != null ? entityRenderKey(s.doc?.entities.find((e) => e.id === b.entity)) : "")); // 2.0: render mode
   const materials = useMemo(
     () =>
       byClass(mode)
@@ -172,8 +176,8 @@ function BrushMesh({ b, mats, picked, hideSky, skyGhost, version, dim }: { b: Br
           ? b.textures.map((t) => (mats.get(drawOf(t)), categoryMaterial(mode, [...mats.missing].some((x) => x.toLowerCase() === t.toLowerCase()) ? "missing" : "ok")))
           : mode === "flat"
             ? b.textures.map(flatMaterial)
-            : b.textures.map((t) => mats.get(drawOf(t))),
-    [b, mats, version, mode, cls], // eslint-disable-line react-hooks/exhaustive-deps
+            : b.textures.map((t) => mats.get(drawOf(t), splitPoolKey(poolKey(t, rk)).render)),
+    [b, mats, version, mode, cls, rk], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const edges = useMemo(() => new THREE.EdgesGeometry(b.geometry, 20), [b]);
   useEffect(() => () => edges.dispose(), [edges]);
@@ -872,6 +876,18 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       return;
     }
 
+    if (tool === "decal") {
+      // 2.0 (editor parity): a click on a surface places the picked decal (a drag still looks round)
+      const at = hit;
+      const up = (u: PointerEvent) => {
+        window.removeEventListener("pointerup", up);
+        if (Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
+        void decalClick(at);
+      };
+      window.addEventListener("pointerup", up);
+      return;
+    }
+
     if (tool === "entity") {
       if (!hit) return;
       const cls = s.entityClass;
@@ -1064,6 +1080,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
     <group onPointerDown={onDown} onPointerMove={onMove}>
       <BrushesWithMats />
       <Entities />
+      <ParityLayers />
       {!gameView && <Links />}
       {!gameView && <EffectPreviews />}
       {!gameView && <StockPreviews />}
@@ -1218,7 +1235,7 @@ function Materials({ docId, children }: { docId: number; children: ReactNode }) 
   const invalidate = useThree((s) => s.invalidate);
   const [version, setVersion] = useState(0);
   const mats = useMemo(
-    () => new MapMaterials({ tex: async (name) => texUrl(name), lightmap: async () => null }, { textures: true, lighting: false, triggers: true, sky: true }, () => invalidate(), 8),
+    () => new MapMaterials({ tex: async (name) => texUrl(name), lightmap: async () => null }, { textures: true, lighting: false, triggers: true, sky: true, skyBox: true }, () => invalidate(), 8),
     // a new document, new textures
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [docId, invalidate],
@@ -1228,7 +1245,12 @@ function Materials({ docId, children }: { docId: number; children: ReactNode }) 
     return () => mats.dispose();
   }, [mats]);
   const value = useMemo(() => ({ mats, version }), [mats, version]);
-  return <MatsCtx.Provider value={value}>{children}</MatsCtx.Provider>;
+  return (
+    <MatsCtx.Provider value={value}>
+      <SkyLoader mats={mats} /> {/* 2.0 (editor parity): the map's sky box on its sky faces */}
+      {children}
+    </MatsCtx.Provider>
+  );
 }
 
 // ---- the gizmo ------------------------------------------------------------------------
@@ -1539,9 +1561,11 @@ function PaneScene({ view, bounds }: { view: ViewId; bounds: [Vec3, Vec3] }) {
   const showGrid = useP5((s) => s.showGrid) && !gameView;
   const gridMajor = useP5((s) => s.gridMajor);
   const pivot = useRef<THREE.Group | null>(null);
+  const skyView = useSkyView((s) => s.on); // 2.0 (editor parity)
   return (
     <>
       <color attach="background" args={["#22271e"]} />
+      {view === "3d" && skyView && <SkyBackdrop />}
       <hemisphereLight args={["#ffffff", "#5a5f50", 0.95]} />
       <directionalLight position={[0.4, 1, 0.25]} intensity={1.5} />
       {showGrid && (view === "3d" ? <GridFor view={view} grid={grid} bounds={bounds} /> : <FlatGrid view={view} grid={grid} major={gridMajor} bounds={bounds} />) /* Parity A: the flat views' grid follows the zoom */}

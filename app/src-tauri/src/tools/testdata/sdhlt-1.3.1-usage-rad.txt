@@ -1,0 +1,98 @@
+No map file specified
+sdHLRAD v1.3.1 64-bit (Oct 16 2026)
+seedee's Half-Life Compilation Tools
+Based on code modifications by Sean 'Zoner' Cavanaugh and Vluzacn
+Based on Valve's version, modified with permission.
+Submit detailed bug reports to (github.com/seedee/SDHLT/issues)
+
+-= sdHLRAD Options =-
+
+    -console #      : Set to 0 to turn off the pop-up console (default is 1)
+    -lang file      : localization file
+    -waddir folder  : Search this folder for wad files.
+    -fast           : Fast rad
+    -vismatrix value: Set vismatrix method to normal, sparse or off.
+    -pre25          : Optimize compile for pre-Half-Life 25th anniversary update.
+    -extra          : Improve lighting quality by doing 9 point oversampling
+    -bounce #       : Set number of radiosity bounces
+    -ambient r g b  : Set ambient world light (0.0 to 1.0, r g b)
+    -ao             : Enable ambient occlusion (cosine-weighted hemisphere)
+    -aoscale #      : Set ray length (larger values = thicker, wider bands)
+    -aogain #       : Set falloff exponent (larger values = sharper corners, smaller = softer spread)
+    -aolevel #      : Set hemisphere sampling level (1 to 8, lower values = fast compile at same quality)
+    -aominweight #  : Skip rays weighing below this fraction of the mean ray weight (0.0 to 0.100, default 0.045)
+    -aostudio #     : Global zhlt_shadowmode override for AO only (0 = inherit, 1 = fast, 2 = normal, 3 = slow)
+    -aoopacity #    : Set opacity (0.0 to 8.000, default 1.000)
+    -aocolor r g b  : Set tint color (0 to 255, r g b)
+    -aomode #       : Set tint blend mode (0 = normal, displayed RGB, 1 = additive, raw linear light)
+    -aostats        : Print ray/stage statistics after BuildFaceLights
+    -limiter #      : Set light clipping threshold (-1 = none)
+    -circus         : Enable 'circus' mode for locating unlit lightmaps
+    -nospread       : Disable sunlight spread angles for this compile
+    -nopaque        : Disable the opaque zhlt_lightflags for this compile
+
+    -nostudioshadow : Disable opaque studiomodels, ignore zhlt_studioshadow for this compile
+
+    -smooth #       : Set smoothing threshold for blending (in degrees)
+    -smooth2 #      : Set smoothing threshold between different textures
+    -chop #         : Set radiosity patch size for normal textures
+    -texchop #      : Set radiosity patch size for texture light faces
+
+    -notexscale     : Do not scale radiosity patches with texture scale
+    -coring #       : Set lighting threshold before blackness
+    -dlight #       : Set direct lighting threshold
+    -nolerp         : Disable radiosity interpolation, nearest point instead
+
+    -fade #         : Set global fade (larger values = shorter lights)
+    -texlightgap #  : Set global gap distance for texlights
+    -scale #        : Set global light scaling value
+    -gamma #        : Set global gamma value
+
+    -sky #          : Set ambient sunlight contribution in the shade outside
+    -lights file    : Manually specify a lights.rad file to use
+    -noskyfix       : Disable light_environment being global
+    -incremental    : Use or create an incremental transfer list file
+
+    -dump           : Dumps light patches to a file for hlrad debugging info
+
+    -texdata #      : Alter maximum texture memory limit (in kb)
+    -lightdata #    : Alter maximum lighting memory limit (in kb)
+    -chart          : display bsp statitics
+    -low | -high    : run program an altered priority level
+    -nolog          : Do not generate the compile logfiles
+    -threads #      : manually specify the number of threads to run
+    -estimate       : display estimated time during compile
+    -verbose        : compile with verbose messages
+    -noinfo         : Do not show tool configuration information
+    -dev #          : compile with developer message
+
+   -colourgamma r g b  : Sets different gamma values for r, g, b
+   -colourscale r g b  : Sets different lightscale values for r, g ,b
+   -colourjitter r g b : Adds noise, independent colours, for dithering
+   -jitter r g b       : Adds noise, monochromatic, for dithering
+   -customshadowwithbounce : Enables custom shadows with bounce light
+   -rgbtransfers           : Enables RGB Transfers (for custom shadows)
+
+   -minlight #    : Minimum final light (integer from 0 to 255)
+   -compress #    : compress tranfer ( 0=32bit 1=16bit 2=8bit )
+   -rgbcompress # : compress rgbtranfer ( 0=96bit 1=48bit 2=32bit 3=24bit )
+   -softsky #     : Smooth skylight.(0=off 1=on)
+   -depth #       : Thickness of translucent objects.
+   -blockopaque # : Remove the black areas around opaque entities.(0=off 1=on)
+   -notextures    : Don't load textures.
+   -texreflectgamma # : Gamma that relates reflectivity to texture color bits.
+   -texreflectscale # : Reflectivity for 255-white texture.
+   -blur #        : Enlarge lightmap sample to blur the lightmap.
+   -blurclamp #   : Limit blured light bleeding into shadow edges (0 = off, 0.000000 to 1.000000)
+   -nobleedfix    : Don't fix wall bleeding problem for large blur value.
+   -noemitterrange: Don't fix pointy texlights.
+   -pcf #         : PCF taps per axis for softer shadow edges (1 = off, 1 to 8, cost scales with #^2)
+   -drawpatch     : Export light patch positions to file 'mapname_patch.pts'.
+   -drawsample x y z r    : Export light sample positions in an area to file 'mapname_sample.pts'.
+   -drawedge      : Export smooth edge positions to file 'mapname_edge.pts'.
+   -drawlerp      : Show bounce light triangulation status.
+   -drawnudge     : Show nudged samples.
+   -drawoverload  : Highlight fullbright spots
+    mapfile       : The mapfile to compile
+
+No map file specified

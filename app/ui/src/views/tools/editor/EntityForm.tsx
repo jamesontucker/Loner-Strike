@@ -16,6 +16,7 @@ import { AssetButtons, useAssetDrop } from "./AssetPicker"; // P5
 import { kindOfKey, type AssetKind } from "./contentApi"; // P5
 import { CreaturePicker } from "../common/CreaturePicker"; // shared creatures
 import { ClassListAdd } from "../common/ClassPicker"; // Class Studio
+import { DecalChoice, isPath, PathButtons, useParityUi } from "./ParityPanels"; // 2.0 (editor parity)
 
 /** P5: the kind of file a key names: by its FGD type or its value's file type, else by the key's
  *  name (model, sprite, noise…; never a brush model like *12). */
@@ -379,6 +380,13 @@ export function EntityForm({ e }: { e: DocEntity }) {
         {e.brushes.length ? tr("editor:entityForm.brushesDot", { count: e.brushes.length }) : o ? tr("editor:entityForm.at", { origin: fmt(o) }) : tr("editor:entityForm.noOrigin")}
       </p>
       <TransformSection entity={e} /> {/* P5 */}
+      {e.classname === "infodecal" && <DecalChoice entity={e} /> /* 2.0 (editor parity) */}
+      {isPath(e.classname) && <PathButtons entity={e} />}
+      {e.classname === "info_texlights" && (
+        <button type="button" className="btn small" onClick={() => useParityUi.getState().open("texlights")}>
+          {tr("editorParity:cmd.texlights")}
+        </button>
+      )}
       {e.brushes.length > 0 && <BrushFacts brushIds={e.brushes} />}
       <datalist id={`editor-names-${e.id}`}>
         {all.map((n) => (

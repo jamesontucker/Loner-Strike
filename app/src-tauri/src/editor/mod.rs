@@ -15,6 +15,7 @@ pub mod io; // P5: what triggers what
 pub mod mapfile;
 pub mod math;
 pub mod ops;
+pub mod paths; // 2.0 (editor parity): path_corner / path_track chains
 pub mod prefab;
 pub mod rmf; // P5: Hammer .rmf and J.A.C.K. .jmf import
 pub mod shapes;

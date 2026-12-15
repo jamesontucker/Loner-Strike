@@ -16,6 +16,8 @@ import { useKits } from "./kits";
 import { useP5 } from "./p5store";
 import { keyOf, originOf } from "./store";
 import { usePaneMode } from "./renderModes";
+import { spriteOf, useDecalsKnown, useSprites } from "./ParityScene"; // 2.0 (editor parity): real sprites, decals
+import { useFgd } from "./fgd";
 
 type Look = { size: Vec3; colour: string; up: number };
 
@@ -84,6 +86,9 @@ export function EntityBatch({ ents, look, yaw, picked = false }: { ents: DocEnti
   const wire = usePaneMode() === "wire";
   const creatures = useKits((k) => k.creatures);
   useKits((k) => k.kits); // markers take their kit's colour when the kits arrive
+  const spritesOk = useSprites((x) => x.ok); // 2.0: a sprite drawn (ParityScene) hides the box and glow
+  const decalsKnown = useDecalsKnown((x) => x.names); // and a decal drawn on its wall hides an infodecal's box
+  const fgd = useFgd();
 
   // what's drawn, as text: a refreshed document with the same entities keeps everything
   const sig = useMemo(
@@ -98,7 +103,7 @@ export function EntityBatch({ ents, look, yaw, picked = false }: { ents: DocEnti
       if (p) m.set(e.id, p);
     }
     return m;
-  }, [sig, showModels, creatures]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, showModels, creatures, fgd]); // eslint-disable-line react-hooks/exhaustive-deps
   const [loaded, setLoaded] = useState<Map<string, Got>>(() => new Map());
   useEffect(() => {
     let live = true;
@@ -137,16 +142,20 @@ export function EntityBatch({ ents, look, yaw, picked = false }: { ents: DocEnti
       const path = paths.get(e.id);
       const got = path ? loaded.get(path) : null;
       const y = yaw(e);
-      if (got) {
+      const sp = showModels ? spriteOf(e) : null;
+      const spOk = (!!sp && spritesOk.has(sp.toLowerCase())) || (showModels && e.classname === "infodecal" && decalsKnown.has((keyOf(e.keys, "texture") ?? "").trim().toLowerCase()));
+      if (got || spOk) {
         pickIds.push(e.id);
         pickMats.push(m);
+      }
+      if (got) {
         const body = Number(keyOf(e.keys, "body") ?? 0) || 0;
         const skin = Number(keyOf(e.keys, "skin") ?? 0) || 0;
         const key = `${path}|${body}|${skin}`;
         let g = models.get(key);
         if (!g) models.set(key, (g = { key, got, body, skin, mats: [] }));
         g.mats.push(new THREE.Matrix4().makeRotationZ(((y ?? 0) * Math.PI) / 180).setPosition(o[0], o[1], o[2]));
-      } else {
+      } else if (!spOk) {
         boxIds.push(e.id);
         boxMats.push(m);
         boxCols.push(new THREE.Color(lk.colour));
@@ -159,7 +168,7 @@ export function EntityBatch({ ents, look, yaw, picked = false }: { ents: DocEnti
         c.set(lk.colour);
         arrowCols.push(c.r, c.g, c.b, c.r, c.g, c.b);
       }
-      if (showModels && /^env_(sprite|glow|funnel)$/.test(e.classname)) {
+      if (showModels && !spOk && /^env_(sprite|glow|funnel)$/.test(e.classname)) {
         // (env_funnel: its particles are an orange flare, sprites/flare6.spr)
         const rgb = (keyOf(e.keys, "rendercolor") ?? (e.classname === "env_funnel" ? "255 150 40" : "255 255 255")).split(/\s+/).map(Number);
         const ok = rgb.length >= 3 && rgb.slice(0, 3).every(Number.isFinite) && rgb.some((x) => x > 0);
@@ -170,7 +179,7 @@ export function EntityBatch({ ents, look, yaw, picked = false }: { ents: DocEnti
       }
     }
     return { boxIds, boxMats, boxCols, pickIds, pickMats, edges, arrows, arrowCols, glowPos, glowSize, glowTint, models: [...models.values()] };
-  }, [sig, paths, loaded, showModels]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sig, paths, loaded, showModels, spritesOk, decalsKnown, fgd]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const boxes = useMemo(() => {
     if (!built.boxIds.length) return null;

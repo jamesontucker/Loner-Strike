@@ -25,6 +25,7 @@ import { toggleFrameTime } from "./FrameTime"; // MCP: frame-time readout
 import { budgetWarnings } from "./BudgetPanel";
 import { canPasteTransform, clipNow, copyProps, copyTransform, pasteProps, pasteTransform } from "./inspectClip"; // Inspector Copy / Paste
 import { dropToFloor } from "./dropToFloor";
+import { parityCommands } from "./ParityPanels"; // 2.0 (editor parity)
 import { serverText, tr } from "../../../i18n";
 
 // 1.0.1: Brush (Hammer's Tools menu) holds what shapes brushes, so Edit fits a short window
@@ -410,6 +411,7 @@ export function commands(): Command[] {
     { id: "map.outline", get label() { return tr("editor:commands.outline"); }, menu: "Map", sep: true, get hint() { return tr("editor:commands.everythingInTheMap"); }, run: () => openTab("outline") },
     { id: "map.textures", get label() { return tr("editor:commands.textures"); }, menu: "Map", run: () => openTab("textures") },
     { id: "map.inspect", get label() { return tr("editor:commands.propertiesOfWhatsPicked"); }, menu: "Map", run: () => openTab("inspect") },
+    ...parityCommands(), // 2.0 (editor parity): detail, path chains, sky box, texture lights, decals
 
     // Help
     { id: "help.palette", get label() { return tr("editor:commands.findACommand"); }, menu: "Help", run: () => useP5.getState().set({ dialog: "palette", paletteText: "" }), fly: true },

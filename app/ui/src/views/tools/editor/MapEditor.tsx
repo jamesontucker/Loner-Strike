@@ -40,6 +40,7 @@ import { useSelectionSync } from "./selectionSync"; // MCP: agents see the selec
 import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
 import { ClipText } from "../common/ClipText";
+import { ParityDialogs } from "./ParityPanels"; // 2.0 (editor parity)
 
 type Tab = "inspect" | "outline" | "textures" | "library" | "checks" | "compile" | "project" | "history" | "content"; // P5: project, history, content
 
@@ -276,6 +277,7 @@ function Editor({ replace }: { replace: (w: Pick) => Promise<void> }) {
         <DockArea side="right" /> {/* P5: dockable panels (dockPanels.tsx lists them) */}
       </div>
       <Dialogs />
+      <ParityDialogs /> {/* 2.0 (editor parity): decals, sky box, texture lights */}
       <DockFloats />
       <DockDropZones />
     </div>

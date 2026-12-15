@@ -146,8 +146,8 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "editor_checks", title: "Editor: check the map", kind: Read, schema: none,
             description: "Live checks on the open map: leaks, missing spawns, bad brushes, missing textures, limits." },
         Spec { name: "editor_textures", title: "Editor: textures", kind: Read,
-            schema: || obj(json!({"search": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 500}}), &[]),
-            description: "Textures in the open map's WADs (name, size), optionally filtered." },
+            schema: || obj(json!({"search": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 500}, "used": {"type": "boolean", "description": "Only textures the open map's brushes use (the browser's Used in this map)"}}), &[]),
+            description: "Textures in the open map's WADs (name, size), optionally filtered; used lists every texture name the map's brushes use. With the compiler downloaded, sdhlt.wad's tool textures (HINT, SKIP, BEVEL, SOLIDHINT, CLIP, NULL...) are there too." },
         Spec { name: "editor_save", title: "Editor: save", kind: Risky,
             schema: || obj(json!({"as": {"type": "boolean", "description": "Pick a new file (the person chooses it in a dialog)"}}), &[]),
             description: "Saves the editor project. The first time (or with as) the person picks the file in a dialog; saving over the project it came from asks them first." },
@@ -159,7 +159,7 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "compile_setup", title: "Compiler: download", kind: Risky, schema: none,
             description: "Downloads SDHLT, the free GoldSrc map compiler (about 2.9 MB, checked against a pinned SHA-256). Asks the person first." },
         Spec { name: "compile_start", title: "Compile the open map", kind: Change,
-            schema: || obj(json!({"preset": {"type": "string", "enum": ["fast", "normal", "final"], "description": "fast: no VIS, quick light (to try things); normal; final: full VIS, extra light"}, "name": {"type": "string", "description": "The .bsp's name (default: the document's)"}, "install": {"type": "boolean", "description": "Put the .bsp in the game's maps folder when it's done (the old one is backed up; asks the person first)"}}), &[]),
+            schema: || obj(json!({"preset": {"type": "string", "enum": ["fast", "normal", "final"], "description": "fast: no VIS, quick light (to try things); normal; final: full VIS, extra light"}, "name": {"type": "string", "description": "The .bsp's name (default: the document's)"}, "install": {"type": "boolean", "description": "Put the .bsp in the game's maps folder when it's done (the old one is backed up; asks the person first)"}, "profile": {"type": "string", "description": "A compile profile by name, in place of preset: Fast, Normal, Final or one of the person's own (compile_profiles lists them with their switches)"}}), &[]),
             description: "Compiles the map open in the editor with SDHLT (CSG, BSP, VIS, RAD). Poll compile_progress: it lists problems in plain words (leaks with where they start, limits, missing textures) linked to editor brush and entity ids." },
         Spec { name: "compile_progress", title: "Compiler: progress", kind: Read,
             schema: || obj(json!({"from": {"type": "integer", "minimum": 0, "description": "Output line to start from (the last answer's next line)"}}), &[]),
@@ -226,6 +226,7 @@ pub fn specs() -> Vec<Spec> {
     .chain(super::settings_tools::specs())
     .chain(super::weapon_tools::specs())
     .chain(super::class_tools::specs())
+    .chain(super::parity_tools::specs()) // 2.0 (editor parity)
     .collect()
 }
 
@@ -645,16 +646,18 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             let v = get(ctx, "/api/tools/editor/textures").await?;
             let q = s(a, "search").unwrap_or("").to_ascii_lowercase();
             let n = limit(a, 200, 500);
+            let only_used = a.get("used").and_then(Value::as_bool) == Some(true);
+            let used: Vec<String> = v["used"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_ascii_lowercase).collect();
             let wads: Vec<Value> = v["wads"]
                 .as_array()
                 .into_iter()
                 .flatten()
                 .map(|w| {
-                    let tex: Vec<Value> = w["textures"].as_array().into_iter().flatten().filter(|t| t["name"].as_str().unwrap_or("").to_ascii_lowercase().contains(&q)).take(n).cloned().collect();
+                    let tex: Vec<Value> = w["textures"].as_array().into_iter().flatten().filter(|t| { let name = t["name"].as_str().unwrap_or("").to_ascii_lowercase(); name.contains(&q) && (!only_used || used.contains(&name)) }).take(n).cloned().collect();
                     json!({"name": w["name"], "found": w["found"], "error": w["error"], "textures": tex})
                 })
                 .collect();
-            Ok(json!({"wads": wads, "noGame": v["noGame"]}))
+            Ok(json!({"wads": wads, "noGame": v["noGame"], "used": used}))
         }
         "editor_save" => {
             let save_as = a.get("as").and_then(Value::as_bool).unwrap_or(false);
@@ -673,7 +676,7 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             post(ctx, "/api/tools/compile/setup", json!({})).await
         }
         "compile_start" => {
-            let mut b = pick(a, &["preset", "name"]);
+            let mut b = pick(a, &["preset", "name", "profile"]);
             if let Some(n) = s(a, "name") {
                 if !crate::maps::safe_arg(n) {
                     return Err(err("That isn't a map name."));
@@ -838,7 +841,11 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                                                         Some(r) => r,
                                                         None => match super::coach_tools::run(ctx, name, a).await {
                                                             Some(r) => r,
-                                                            None => Err(err(format!("Unknown tool: {name}"))),
+                                                            // 2.0 (editor parity): decals, sky, texture lights, paths, compile profiles
+                                                            None => match super::parity_tools::run(ctx, name, a).await {
+                                                                Some(r) => r,
+                                                                None => Err(err(format!("Unknown tool: {name}"))),
+                                                            },
                                                         },
                                                     },
                                                 },

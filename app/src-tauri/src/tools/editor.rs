@@ -52,6 +52,7 @@ pub mod npcs; // NPC-editor: Checks for NPCs and interactables
 pub mod selection; // MCP: what's selected, for agents
 pub mod importexport; // Parity A: the Content Browser's Import and Export
 pub mod filemgr; // Parity A: your own files: folders, move, rename, delete, Copy to Mine
+pub mod parity; // 2.0 (editor parity): decals, sky box, texture lights, path chains
 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
@@ -159,9 +160,16 @@ impl Session {
             return None;
         }
         // the map's own folder first, then the game's
-        let all: Vec<PathBuf> = self.folder.iter().cloned().chain(dirs.iter().cloned()).collect();
+        let mut all: Vec<PathBuf> = self.folder.iter().cloned().chain(dirs.iter().cloned()).collect();
+        let mut names = self.doc.world.wad_names();
+        // 2.0 (editor parity): the compiler's own tool textures (HINT, SKIP, BEVEL, SOLIDHINT...)
+        // when it's downloaded: browsable and drawn like any texture, last so a map's own win
+        let tools = super::compile::install_dir().join("tools");
+        if !names.iter().any(|n| n.eq_ignore_ascii_case("sdhlt.wad") || n.eq_ignore_ascii_case("zhlt.wad")) && tools.join("sdhlt.wad").is_file() {
+            names.push("sdhlt.wad".into());
+            all.push(tools);
+        }
         let dirs = &all[..];
-        let names = self.doc.world.wad_names();
         if let Some((n, d, set)) = &self.wads {
             if *n == names && d == dirs {
                 return Some(set.clone());
@@ -1978,15 +1986,21 @@ fn texture_list(set: &wad::WadSet) -> Value {
 async fn api_textures(State(st): State<Shared>, Extension(ed): Extension<Ed>) -> Response {
     let dirs = wad_dirs(&st);
     blocking(move || {
-        let set = {
+        let (set, used) = {
             let mut g = ed.lock();
             let s = g.as_mut().ok_or(NO_DOC)?;
-            s.wads(&dirs)
+            // 2.0 (editor parity): the textures this map uses, for the browser's "Used in this map"
+            let mut used: Vec<String> = s.doc.brushes.values().flat_map(|b| b.faces.iter().map(|f| f.texture.to_ascii_lowercase())).collect();
+            used.sort();
+            used.dedup();
+            (s.wads(&dirs), used)
         };
-        let Some(set) = set else { return Ok(json!({"wads": [], "noGame": true})) };
+        let Some(set) = set else { return Ok(json!({"wads": [], "noGame": true, "used": used})) };
         let stamp = wads_stamp(&set);
         if let Some(v) = ed.lists.lock().unwrap_or_else(|e| e.into_inner()).get(&stamp) {
-            return Ok((**v).clone());
+            let mut v = (**v).clone();
+            v["used"] = json!(used);
+            return Ok(v);
         }
         let v = texture_list(&set);
         let mut lists = ed.lists.lock().unwrap_or_else(|e| e.into_inner());
@@ -1994,6 +2008,8 @@ async fn api_textures(State(st): State<Shared>, Extension(ed): Extension<Ed>) ->
             lists.clear();
         }
         lists.insert(stamp, Arc::new(v.clone()));
+        let mut v = v;
+        v["used"] = json!(used);
         Ok(v)
     })
     .await
@@ -2012,7 +2028,8 @@ async fn api_wads(State(st): State<Shared>) -> Response {
             names.sort_by_key(|n| n.to_ascii_lowercase());
             for n in names {
                 let low = n.to_ascii_lowercase();
-                if matches!(low.as_str(), "tempdecal.wad" | "pldecal.wad" | "decals.wad" | "fonts.wad" | "gfx.wad" | "cached.wad" | "spraypaint.wad") || !seen.insert(low) {
+                // (2.0 editor parity: decals.wad can be added, as in Hammer; its decals also have their own browser)
+                if matches!(low.as_str(), "tempdecal.wad" | "pldecal.wad" | "fonts.wad" | "gfx.wad" | "cached.wad" | "spraypaint.wad") || !seen.insert(low) {
                     continue;
                 }
                 out.push(json!({"name": n, "game": game}));
@@ -2046,7 +2063,12 @@ async fn api_tex(State(st): State<Shared>, Extension(ed): Extension<Ed>, UrlPath
             return Ok(Some((etag, b.clone())));
         }
         let rec = set.read(&name).map_err(|e| (StatusCode::UNPROCESSABLE_ENTITY, e.to_string()))?.ok_or((StatusCode::NOT_FOUND, "That texture isn't in the map's WADs.".to_string()))?;
-        let t = wad::decode_miptex(&rec, &name).map_err(|e| (StatusCode::UNPROCESSABLE_ENTITY, e.to_string()))?;
+        // 2.0 (editor parity): decals.wad's pictures are a color and an opacity, not a texture
+        let t = if matches!(set.source_of(&name), wad::Source::Wad(w) if w.rsplit(['/', '\\']).next().is_some_and(|b| b.eq_ignore_ascii_case("decals.wad"))) {
+            parity::decode_decal(&rec).map_err(|e| (StatusCode::UNPROCESSABLE_ENTITY, e))?
+        } else {
+            wad::decode_miptex(&rec, &name).map_err(|e| (StatusCode::UNPROCESSABLE_ENTITY, e.to_string()))?
+        };
         let png = Arc::new(goldsrc::png(t.width, t.height, &t.pixels, true).map_err(|e| (StatusCode::UNPROCESSABLE_ENTITY, e.to_string()))?);
         let mut cache = ed.pngs.lock().unwrap_or_else(|e| e.into_inner());
         if cache.len() > 2048 {
@@ -2487,6 +2509,7 @@ fn routes_with(ed: Ed) -> Router<Shared> {
         .merge(selection::routes()) // MCP
         .merge(leak::routes()) // P5
         .merge(io::routes()) // P5
+        .merge(parity::routes()) // 2.0 (editor parity)
         .layer(Extension(ed))
 }
 

@@ -11,7 +11,10 @@ use std::collections::HashMap;
 pub const CSTRIKE_FGD: &str = include_str!("cstrike.fgd");
 /// More definition files read after ours (they can use our base classes), e.g. the game mode
 /// components: add `include_str!("lonerstrike.fgd")` here when it lands.
-pub const EXTRA_FGDS: &[&str] = &[include_str!("lonerstrike.fgd")];
+pub const EXTRA_FGDS: &[&str] = &[include_str!("lonerstrike.fgd"), COMPILER_FGD];
+/// 2.0 (editor parity): the map compiler's own entities (func_detail, info_texlights, ...),
+/// each checked against the bundled SDHLT's programs.
+pub const COMPILER_FGD: &str = include_str!("compiler.fgd");
 
 /// Every definition the editor ships, as one FGD text.
 pub fn shipped() -> String {
@@ -67,6 +70,25 @@ pub struct Class {
     pub color: Option<[u8; 3]>,
     /// Keys, with every base class's keys first.
     pub keys: Vec<Key>,
+    /// 2.0 (editor parity): the FGD's display helpers. `studio("models/x.mdl")` draws that
+    /// model, `sprite("sprites/x.spr")` that sprite, `iconsprite(..)` an icon in place of the
+    /// box; an empty path (`studio()`, `sprite()`) means the entity's own `model` key.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub studio: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sprite: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub iconsprite: Option<String>,
+}
+
+/// A display helper's path, when it's one the editor may load: relative, no `..`, the right
+/// kind of file (`ext`), or empty (the entity's own model key).
+fn helper_path(args: &[String], ext: &str) -> Option<String> {
+    let Some(a) = args.first() else { return Some(String::new()) };
+    let a = a.trim().replace('\\', "/");
+    let a = a.trim_start_matches('/').to_string();
+    let ok = a.len() <= 200 && !a.contains("..") && !a.contains(':') && a.to_ascii_lowercase().ends_with(ext);
+    ok.then_some(a)
 }
 
 // ---- lexer ------------------------------------------------------------------------------
@@ -278,6 +300,7 @@ fn nums(words: &[String]) -> Vec<f64> {
 fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
     let mut bases = Vec::new();
     let (mut size, mut color) = (None, None);
+    let (mut studio, mut sprite, mut iconsprite) = (None, None, None);
     // attributes up to "="
     loop {
         match p.peek() {
@@ -305,6 +328,9 @@ fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
                                 color = Some([n[0] as u8, n[1] as u8, n[2] as u8]);
                             }
                         }
+                        "studio" => studio = helper_path(&args, ".mdl"),
+                        "sprite" => sprite = helper_path(&args, ".spr"),
+                        "iconsprite" => iconsprite = helper_path(&args, ".spr").filter(|p| !p.is_empty()),
                         _ => {}
                     }
                 }
@@ -329,7 +355,7 @@ fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
             _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAKeyName", "Line {{line}}: expected a key name.").arg("line", &p.line()).en()),
         }
     }
-    Ok(Raw { class: Class { name, kind: kind.into(), description, size, color, keys }, bases })
+    Ok(Raw { class: Class { name, kind: kind.into(), description, size, color, keys, studio, sprite, iconsprite }, bases })
 }
 
 /// Read an FGD. Base classes are folded in (their keys first, a class's own key wins);
@@ -389,7 +415,19 @@ pub fn parse(text: &str) -> Result<Vec<Class>, String> {
         }
         let (mut keys, mut size, mut color) = (Vec::new(), None, None);
         resolve(i, &raw, &by_name, 0, &mut keys, &mut size, &mut color);
-        out.push(Class { keys, size, color, ..r.class.clone() });
+        // (display helpers come from the class itself, else from its bases, nearest first)
+        let mut c = Class { keys, size, color, ..r.class.clone() };
+        let mut todo: Vec<(usize, usize)> = r.bases.iter().filter_map(|b| by_name.get(&b.to_ascii_lowercase()).map(|&j| (j, 1))).collect();
+        while let Some((j, depth)) = (!todo.is_empty()).then(|| todo.remove(0)) {
+            let b = &raw[j].class;
+            c.studio = c.studio.take().or_else(|| b.studio.clone());
+            c.sprite = c.sprite.take().or_else(|| b.sprite.clone());
+            c.iconsprite = c.iconsprite.take().or_else(|| b.iconsprite.clone());
+            if depth < 16 {
+                todo.extend(raw[j].bases.iter().filter_map(|x| by_name.get(&x.to_ascii_lowercase()).map(|&k| (k, depth + 1))));
+            }
+        }
+        out.push(c);
     }
     out.sort_by(|a, b| a.name.cmp(&b.name));
     out.dedup_by(|a, b| a.name == b.name);
@@ -532,5 +570,72 @@ mod tests {
         assert!(parse("garbage").is_err());
         assert!(parse("@PointClass = x [ spawnflags(flags) = [ a : \"b\" ] ]").is_err());
         assert_eq!(parse("").unwrap().len(), 0);
+    }
+
+    /// 2.0 (editor parity): studio(), sprite() and iconsprite() are kept (inherited from bases),
+    /// paths that could leave the game folder are dropped.
+    #[test]
+    fn display_helpers_are_read() {
+        let c = parse(r#"
+            @BaseClass studio("models/base.mdl") = HasModel []
+            @PointClass base(HasModel) = inherits []
+            @PointClass studio() = own_model []
+            @PointClass sprite("sprites/glow01.spr") = glow_thing []
+            @PointClass iconsprite("sprites/../x.spr") = bad_icon []
+            @PointClass iconsprite("sprites\icon.spr") = icon_thing []
+            @PointClass studio("models/x.spr") = wrong_kind []
+        "#)
+        .unwrap();
+        let find = |n: &str| c.iter().find(|x| x.name == n).unwrap_or_else(|| panic!("{n}"));
+        assert_eq!(find("inherits").studio.as_deref(), Some("models/base.mdl"));
+        assert_eq!(find("own_model").studio.as_deref(), Some(""));
+        assert_eq!(find("glow_thing").sprite.as_deref(), Some("sprites/glow01.spr"));
+        assert_eq!(find("bad_icon").iconsprite, None);
+        assert_eq!(find("icon_thing").iconsprite.as_deref(), Some("sprites/icon.spr"));
+        assert_eq!(find("wrong_kind").studio, None);
+        let j = serde_json::to_value(find("glow_thing")).unwrap();
+        assert_eq!(j["sprite"], "sprites/glow01.spr");
+        assert!(j.get("studio").is_none());
+    }
+
+    /// 2.0 (editor parity): the compiler's entities ship, with the kinds and defaults the
+    /// compiler needs (a missing hlvis/hlrad would cancel those stages).
+    #[test]
+    fn compiler_entities_ship() {
+        let c = parse(&shipped()).unwrap();
+        let find = |n: &str| c.iter().find(|x| x.name == n).unwrap_or_else(|| panic!("{n}"));
+        for n in ["func_detail", "info_hullshape"] {
+            assert_eq!(find(n).kind, "solid", "{n}");
+        }
+        for n in ["info_texlights", "light_surface", "light_shadow", "light_bounce", "info_sunlight", "info_minlights", "info_smoothvalue", "info_translucent", "info_angularfade", "info_overview_point", "info_portal", "info_compile_parameters"] {
+            assert_eq!(find(n).kind, "point", "{n}");
+        }
+        let cp = find("info_compile_parameters");
+        let def = |k: &str| cp.keys.iter().find(|x| x.name == k).map(|x| x.default.clone()).unwrap();
+        assert_eq!((def("hlcsg"), def("hlbsp"), def("hlvis"), def("hlrad")), ("1".into(), "1".into(), "2".into(), "1".into()));
+        assert!(find("func_detail").keys.iter().any(|k| k.name == "zhlt_detaillevel"));
+        // (one definition each: the compiler file doesn't fight cstrike.fgd)
+        assert_eq!(parse(COMPILER_FGD).unwrap().len(), 14);
+    }
+
+    /// Every class in compiler.fgd is one the bundled compiler looks for by name (its programs
+    /// hold the name). Needs the SDHLT tools: `LS_SDHLT_TOOLS=<...>/sdhlt/v1.3.1/tools cargo
+    /// test compiler_fgd_matches_the_compiler -- --ignored`.
+    #[test]
+    #[ignore]
+    fn compiler_fgd_matches_the_compiler() {
+        let dir = std::path::PathBuf::from(std::env::var("LS_SDHLT_TOOLS").expect("LS_SDHLT_TOOLS"));
+        let mut all = Vec::new();
+        for p in ["sdHLCSG", "sdHLBSP", "sdHLVIS", "sdHLRAD"] {
+            let f = ["Win64", "Win32"].iter().map(|d| dir.join(d).join(format!("{p}{}.exe", if *d == "Win64" { "_x64" } else { "" }))).find(|f| f.is_file()).or_else(|| Some(dir.join("Linux").join(p)).filter(|f| f.is_file())).expect(p);
+            all.extend(std::fs::read(f).unwrap());
+        }
+        let has = |s: &str| all.windows(s.len()).any(|w| w == s.as_bytes());
+        for c in parse(COMPILER_FGD).unwrap() {
+            assert!(has(&c.name), "{} isn't in the compiler", c.name);
+            for k in c.keys.iter().filter(|k| k.name.starts_with("zhlt_") || k.name.starts_with('_') || c.name == "info_compile_parameters") {
+                assert!(has(&k.name), "{}.{} isn't in the compiler", c.name, k.name);
+            }
+        }
     }
 }

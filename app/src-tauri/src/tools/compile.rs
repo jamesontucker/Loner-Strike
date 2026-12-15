@@ -387,6 +387,13 @@ impl Layout {
     /// The program and its arguments for one stage on `map` (the .map's path without the
     /// extension). `extra` are added after the preset's flags (CSG's -wadinclude list).
     pub fn command_line(&self, stage: Stage, preset: Preset, map: &Path, extra: &[String]) -> Result<(PathBuf, Vec<String>), String> {
+        let flags: Vec<String> = preset.flags(stage).iter().map(|s| s.to_string()).collect();
+        self.command_line_with(stage, &flags, map, extra)
+    }
+
+    /// 2.0 (editor parity): the same with a compile profile's checked switches for the stage
+    /// (compileprofiles.rs) in place of a preset's. Always a list of arguments, never a shell line.
+    pub fn command_line_with(&self, stage: Stage, flags: &[String], map: &Path, extra: &[String]) -> Result<(PathBuf, Vec<String>), String> {
         let exe = self.exe(stage);
         let mut args = Vec::new();
         let program = match &self.runner {
@@ -401,7 +408,7 @@ impl Layout {
         if let Some(n) = self.threads {
             args.extend(["-threads".to_string(), n.max(1).to_string()]);
         }
-        args.extend(preset.flags(stage).iter().map(|s| s.to_string()));
+        args.extend(flags.iter().cloned());
         args.extend(extra.iter().cloned());
         // the map comes last (SDHLT reads its options first)
         args.push(self.arg_path(map)?);
@@ -1800,6 +1807,10 @@ struct StartReq {
     /// let the compiler use every core (faster; the computer may lag)
     #[serde(default, alias = "allCores")]
     all_cores: bool,
+    /// 2.0 (editor parity): a compile profile by name (built-in or saved; compileprofiles.rs),
+    /// in place of `preset`
+    #[serde(default)]
+    profile: Option<String>,
 }
 
 fn normal() -> Preset {
@@ -1822,6 +1833,8 @@ struct Plan {
     folder: Option<PathBuf>,
     /// P5: Playtest: the models, sprites and sounds the map names, copied into the game after
     assets: Option<super::editor::assets::ForPlaytest>,
+    /// 2.0 (editor parity): the compile profile's stages and switches (None: the preset's)
+    recipe: Option<super::compileprofiles::Recipe>,
 }
 
 fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
@@ -1831,6 +1844,11 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     if !is_installed(&install_from) {
         return Err(NEEDS_SDHLT.into());
     }
+    // 2.0 (editor parity): a profile's switches are checked before anything starts
+    let recipe = match req.profile.as_deref().map(str::trim).filter(|p| !p.is_empty()) {
+        Some(p) => Some(super::compileprofiles::recipe_for(Some(p), req.preset)?),
+        None => None,
+    };
     let (doc, doc_name) = super::editor::open_document().ok_or(NO_DOC)?;
     if doc.brushes.is_empty() {
         return Err(crate::i18n::Msg::new("tools.compile.mapHasNoBrushes", "The map has no brushes yet. Draw a room first.").en().into());
@@ -1878,13 +1896,14 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
     }
     let wad_dirs = crate::goldsrc::wad::search_dirs(&game.hl, game.is_czero());
     let folder = super::editor::open_document_folder();
-    Ok(Plan { layout, install_from, name, preset: req.preset, doc, wad_dirs, maps, warnings, folder, assets })
+    let preset = recipe.as_ref().map_or(req.preset, |r| r.base);
+    Ok(Plan { layout, install_from, name, preset, doc, wad_dirs, maps, warnings, folder, assets, recipe })
 }
 
 /// Runs one stage, streaming its output into the job; Ok(its whole output) when it exits
 /// cleanly, Err(output) when it fails or is stopped.
-fn run_stage(layout: &Layout, stage: Stage, preset: Preset, base: &Path, extra: &[String], done: f64, total: f64) -> Result<String, String> {
-    let (program, args) = layout.command_line(stage, preset, base, extra)?;
+fn run_stage(layout: &Layout, stage: Stage, flags: &[String], base: &Path, extra: &[String], done: f64, total: f64) -> Result<String, String> {
+    let (program, args) = layout.command_line_with(stage, flags, base, extra)?;
     // (the program's own arguments: through wine, after --bottle B --wait-children exe)
     let own = match args.iter().position(|a| a.to_ascii_lowercase().ends_with(".exe")) {
         Some(i) if matches!(layout.runner, Runner::Wine { .. }) => &args[i + 1..],
@@ -1997,6 +2016,29 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     for note in box_notes {
         with_job(|j| j.problems.push(Problem { level: "warning".into(), kind: "other".into(), message: note, ..Default::default() }));
     }
+    // 2.0 (editor parity): the profile, and an info_compile_parameters entity in the map
+    let recipe = match &p.recipe {
+        Some(r) => r.clone(),
+        None => super::compileprofiles::recipe_for(None, p.preset)?,
+    };
+    // (func_detail without a detail level would be plain world brushes to the compiler)
+    let boxed = super::compileprofiles::detail_defaults(&boxed).0.unwrap_or(boxed);
+    let (params_doc, recipe, param_notes) = super::compileprofiles::apply_map_params(&boxed, &recipe)?;
+    for n in param_notes {
+        note(&n);
+    }
+    with_job(|j| j.stages.retain(|s| recipe.stages.contains(&s.stage)));
+    let boxed = params_doc.unwrap_or(boxed);
+    // (texture lights go to <map>.rad beside the .map, which RAD reads; the entity stays out of the map)
+    let (tl_doc, rad, tl_skipped) = super::compileprofiles::texlights_to_rad(&boxed);
+    let boxed = tl_doc.unwrap_or(boxed);
+    if !tl_skipped.is_empty() {
+        with_job(|j| j.problems.push(Problem { level: "warning".into(), kind: "other".into(), message: crate::i18n::Msg::new("tools.compileProfiles.badTexlights", "These texture lights aren't a brightness or red green blue brightness, so they're left out: {{list}}.").arg("list", &tl_skipped.join(", ")).en(), ..Default::default() }));
+    }
+    if let Some(rad) = &rad {
+        std::fs::write(base.with_extension("rad"), rad).map_err(|e| crate::i18n::Msg::new("tools.compile.couldntWriteMapCompiler", "Couldn't write the map for the compiler ({{reason}}).").arg("reason", &e).en())?;
+        note(&format!("Texture lights for {}: {} (from the map's info_texlights).", p.name, rad.lines().filter(|l| !l.starts_with("//")).count()));
+    }
     let text = map_text(&boxed, &wads.paths)?;
     // 1.0.1: what the layout is, for whether bots' knowledge of the map is still right
     let nav_fp = super::buildlog::nav_fingerprint(&text);
@@ -2010,9 +2052,9 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
     if !p.warnings.is_empty() {
         with_job(|j| j.problems.extend(p.warnings.iter().take(MAX_PROBLEMS).cloned()));
     }
-    note(&format!("Compiling {} ({} brushes, {} entities) with SDHLT {SDHLT_VERSION}, {} preset.", p.name, p.doc.brushes.len(), p.doc.entities.len() + 1, format!("{:?}", p.preset).to_lowercase()));
+    note(&format!("Compiling {} ({} brushes, {} entities) with SDHLT {SDHLT_VERSION}, {} {}.", p.name, p.doc.brushes.len(), p.doc.entities.len() + 1, if p.recipe.is_some() { recipe.label.clone() } else { format!("{:?}", p.preset).to_lowercase() }, if p.recipe.is_some() { "profile" } else { "preset" }));
 
-    let stages = p.preset.stages();
+    let stages = recipe.stages.clone();
     let total: f64 = stages.iter().map(|s| s.weight()).sum();
     let mut done = 0.0;
     for stage in stages {
@@ -2028,7 +2070,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
             }
         });
         let extra = if stage == Stage::Csg { wadinclude_args(&wads.include) } else { Vec::new() };
-        let r = run_stage(&layout, stage, p.preset, &base, &extra, done, total);
+        let r = run_stage(&layout, stage, recipe.flags(stage), &base, &extra, done, total);
         // (a stopped stage keeps no end: the page says it was stopped)
         if !STOP.load(Ordering::SeqCst) {
             with_job(|j| {
@@ -2092,7 +2134,7 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
         let _ = std::fs::remove_file(base.with_extension(ext));
     }
     let size = std::fs::metadata(&bsp).map(|m| m.len()).unwrap_or(0);
-    let mut result = json!({"map": p.name, "bsp": bsp.to_string_lossy(), "bytes": size, "preset": p.preset, "installed": false});
+    let mut result = json!({"map": p.name, "bsp": bsp.to_string_lossy(), "bytes": size, "preset": p.preset, "profile": recipe.label, "installed": false});
     if let Some(maps) = &p.maps {
         with_job(|j| {
             j.stage = "install".into();
@@ -2153,7 +2195,10 @@ fn start_compile(st: &Shared, req: StartReq) -> Result<Value, String> {
     with_job(|j| {
         j.map = Some(name.clone());
         j.preset = Some(p.preset);
-        j.stages = p.preset.stages().into_iter().map(|stage| StageRun { stage, started: None, ended: None, failed: false }).collect();
+        // 2.0 (editor parity): a profile's stages (an info_compile_parameters entity may still
+        // leave one out once the map is read: run_compile drops its row then)
+        let stages = p.recipe.as_ref().map_or_else(|| p.preset.stages(), |r| r.stages.clone());
+        j.stages = stages.into_iter().map(|stage| StageRun { stage, started: None, ended: None, failed: false }).collect();
     });
     std::thread::spawn(move || {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_compile(p))).unwrap_or_else(|_| Err(INTERNAL.into()));
@@ -3217,7 +3262,7 @@ mod tests {
         layout.work = layout.work.join(format!("test-remix-{}", std::process::id()));
         layout.threads = Some(compile_threads(cores(), false));
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_remix_test".into(), preset: Preset::Fast, doc: opened, wad_dirs: dirs, maps: None, warnings: vec![], folder: path.parent().map(Path::to_path_buf), assets: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_remix_test".into(), preset: Preset::Fast, doc: opened, wad_dirs: dirs, maps: None, warnings: vec![], folder: path.parent().map(Path::to_path_buf), assets: None, recipe: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let problems = with_job(|j| j.problems.clone()).unwrap();
@@ -3251,7 +3296,7 @@ mod tests {
         layout.threads = Some(4);
         let doc = crate::editor::checks::logic::stock_test_map();
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "stk_test".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "stk_test".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3292,7 +3337,7 @@ mod tests {
         layout.threads = Some(compile_threads(cores(), false));
         let doc = super::super::editor::starter_map();
         let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
-        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_test_room".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None };
+        let p = Plan { layout: layout.clone(), install_from: install.clone(), name: "ls_test_room".into(), preset: Preset::Fast, doc, wad_dirs: dirs, maps: None, warnings: vec![], folder: None, assets: None, recipe: None };
         begin("compile", "test").unwrap();
         let r = run_compile(p);
         let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
@@ -3306,5 +3351,147 @@ mod tests {
         assert!(problems.iter().all(|p| p.level != "error"), "{problems:#?}");
         let _ = std::fs::remove_dir_all(&layout.work);
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// 2.0 (editor parity): real compiles through run_compile, one per thing the editor's new tools
+    /// promise the game: func_detail leaves fewer visibility leaves than the same brushes as world;
+    /// an infodecal and the picked sky reach the map; a compile profile's switches reach each
+    /// program (and the programs say they took them); texture lights (info_texlights) light a room
+    /// that has no light entity. LS_PARITY_OUT keeps the maps for a server and a client to look at.
+    /// `LS_TEST_GAME=<Half-Life folder> LS_TEST_SDHLT_DIR=<.../tools/sdhlt/v1.3.1> [LS_PARITY_OUT=<folder>]
+    /// cargo test real_compile_editor_parity -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn real_compile_editor_parity() {
+        use crate::editor::doc::{Entity, WorldSettings};
+        use crate::tools::compileprofiles::{recipe, Profile, Stages, Switches};
+        let (Ok(hl), Ok(install)) = (std::env::var("LS_TEST_GAME"), std::env::var("LS_TEST_SDHLT_DIR")) else {
+            println!("set LS_TEST_GAME and LS_TEST_SDHLT_DIR to run this");
+            return;
+        };
+        let (hl, install) = (PathBuf::from(hl), PathBuf::from(install));
+        assert!(is_installed(&install));
+        let out = std::env::var("LS_PARITY_OUT").ok().map(PathBuf::from);
+        let client = crate::steam::Install { hl: hl.clone(), kind: "windows".into(), bottle: None, games: vec!["cstrike".into()], dedicated: false };
+        let mut layout = layout_for(&client, &install, true).unwrap();
+        layout.work = layout.work.join(format!("test-parity-{}", std::process::id()));
+        layout.threads = Some(2);
+        let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
+        let run = |name: &str, doc: MapDocument, r: Option<super::super::compileprofiles::Recipe>| -> (PathBuf, String) {
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: r };
+            begin("compile", "test").unwrap();
+            let res = run_compile(p);
+            let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
+            finish(res.clone());
+            let v = res.unwrap_or_else(|e| panic!("{name}: {e}\n{log}\n{problems:#?}")).unwrap();
+            let bsp = PathBuf::from(v["bsp"].as_str().unwrap());
+            assert!(problems.iter().all(|p| p.level != "error"), "{name}: {problems:#?}");
+            if let Some(o) = &out {
+                std::fs::create_dir_all(o).unwrap();
+                std::fs::copy(&bsp, o.join(format!("{name}.bsp"))).unwrap();
+                std::fs::write(o.join(format!("{name}.log")), &log).unwrap();
+            }
+            (bsp, log)
+        };
+        let lumps = |bsp: &Path| crate::goldsrc::bsp::read_lumps(bsp, &[0, 8, 10]).unwrap();
+        let ents_text = |bsp: &Path| String::from_utf8_lossy(&lumps(bsp)[0]).to_string();
+
+        // 1. func_detail: a room full of pillars, as world brushes and then as detail
+        let pillars = |detail: bool| {
+            let mut d = super::super::editor::starter_map();
+            let owner = detail.then(|| d.insert_entity(Entity::new("func_detail")));
+            for i in 0..5 {
+                for j in 0..5 {
+                    let (x, y) = (-320.0 + 160.0 * i as f64, -320.0 + 160.0 * j as f64);
+                    let mut b = crate::editor::ops::make_box(v3(x, y, 0.0), v3(x + 24.0, y + 24.0, 160.0), "OUT_WALL5");
+                    b.entity = owner;
+                    d.insert_brush(b);
+                }
+            }
+            d
+        };
+        let (world, wlog) = run("ls_parity_world", pillars(false), None);
+        let (detail, dlog) = run("ls_parity_detail", pillars(true), None);
+        let (wl, dl) = (lumps(&world)[2].len() / 28, lumps(&detail)[2].len() / 28);
+        let portalleafs = |log: &str| log.lines().find_map(|l| l.trim().strip_suffix("portalleafs").and_then(|n| n.trim().parse::<usize>().ok()));
+        println!("func_detail: leaves {wl} (world) vs {dl} (detail); portalleafs {:?} vs {:?}", portalleafs(&wlog), portalleafs(&dlog));
+        assert!(dl < wl, "detail brushes cut fewer leaves ({dl} vs {wl})");
+        if let (Some(a), Some(b)) = (portalleafs(&wlog), portalleafs(&dlog)) {
+            assert!(b < a, "VIS has fewer leaves to work through with detail ({b} vs {a})");
+        }
+
+        // 2-4. a decal on a wall, a picked sky, and a profile's switches
+        let mut d = super::super::editor::starter_map();
+        d.world.keys.retain(|(k, _)| k != "skyname");
+        d.world.keys.push(("skyname".into(), "backalley".into()));
+        let mut decal = Entity::new("infodecal");
+        decal.set("texture", "{scorch1");
+        decal.set("origin", "512 0 64");
+        d.insert_entity(decal);
+        // (one the game doesn't have: a hidden server says so for this one only, LS_PARITY_OUT)
+        let mut bad = Entity::new("infodecal");
+        bad.set("texture", "{nosuchdecal");
+        bad.set("origin", "512 128 64");
+        d.insert_entity(bad);
+        let prof = Profile { name: "Parity test".into(), note: String::new(), stages: Stages { vis: true, rad: true }, switches: Switches { csg: "-cliptype precise".into(), bsp: "-chart".into(), vis: "-full".into(), rad: "-bounce 2 -smooth 50 -texchop 16 -extra".into() } };
+        let (bsp, log) = run("ls_parity_look", d, Some(recipe(&prof, None).unwrap()));
+        let e = ents_text(&bsp);
+        assert!(e.contains("\"classname\" \"infodecal\"") && e.contains("\"texture\" \"{scorch1\""), "the decal is in the map: {e}");
+        assert!(e.contains("\"skyname\" \"backalley\""), "the sky is the map's: {e}");
+        for line in ["-cliptype precise", "> sdHLBSP -low -threads 2 -chart", "> sdHLVIS -low -threads 2 -full", "> sdHLRAD -low -threads 2 -extra -bounce 2 -smooth 50 -texchop 16"] {
+            assert!(log.contains(line), "{line} in the log:\n{log}");
+        }
+        println!("profile: the programs' own settings lines:\n{}", log.lines().filter(|l| { let l = l.to_ascii_lowercase(); ["bounce", "smooth", "texchop", "texture light chop", "extra", "full vis", "clip hull type", "cliptype"].iter().any(|k| l.contains(k)) && l.contains('[') }).collect::<Vec<_>>().join("\n"));
+        // (the programs say they took them: RAD's settings table, the profile's value first)
+        for (setting, value) in [("clip hull type", "precise"), ("full vis", "on"), ("oversampling (-extra)", "on"), ("bounces", "2"), ("smoothing threshold ", "50.000"), ("texchop value", "16.000")] {
+            assert!(log.lines().any(|l| l.trim_start().starts_with(setting) && l.split('[').nth(1).is_some_and(|v| v.trim().trim_end_matches(']').trim() == value)), "{setting} [ {value} ] in the log:\n{log}");
+        }
+        let sky_found = ["cstrike", "valve"].iter().any(|g| ["rt", "bk", "lf", "ft", "up", "dn"].iter().all(|s| crate::mapcopy::Finder::default().find(&hl.join(g), &format!("gfx/env/backalley{s}.tga")).is_some()));
+        assert!(sky_found, "the sky's six pictures are in the game");
+
+        // 5. texture lights: a closed room with a light panel in the ceiling and no light entity
+        let lit = |texlights: bool| {
+            let mut d = MapDocument::new();
+            d.world = WorldSettings { wads: vec!["halflife.wad".into(), "cstrike.wad".into()], keys: vec![] };
+            let (lo, hi, top, t) = (-256.0, 256.0, 192.0, 16.0);
+            for (a, b, tex) in [
+                (v3(lo - t, lo - t, -t), v3(hi + t, hi + t, 0.0), "CRETE3_FLR04"),
+                (v3(lo - t, lo - t, top), v3(hi + t, hi + t, top + t), "OUT_WALL5"),
+                (v3(lo - t, lo, 0.0), v3(lo, hi, top), "OUT_WALL5"),
+                (v3(hi, lo, 0.0), v3(hi + t, hi, top), "OUT_WALL5"),
+                (v3(lo - t, lo - t, 0.0), v3(hi + t, lo, top), "OUT_WALL5"),
+                (v3(lo - t, hi, 0.0), v3(hi + t, hi + t, top), "OUT_WALL5"),
+                (v3(-64.0, -64.0, top - 4.0), v3(64.0, 64.0, top), "+0~LIGHT3A"),
+            ] {
+                d.insert_brush(crate::editor::ops::make_box(a, b, tex));
+            }
+            let mut spawn = Entity::new("info_player_start");
+            spawn.set("origin", "0 0 36");
+            d.insert_entity(spawn);
+            // (a dim lamp in a corner of both: the map has lighting, so the room without texture
+            // lights is dark in the game rather than drawn fully bright)
+            let mut lamp = Entity::new("light");
+            lamp.set("origin", "-224 -224 32");
+            lamp.set("_light", "255 255 255 8");
+            d.insert_entity(lamp);
+            if texlights {
+                let mut e = Entity::new("info_texlights");
+                e.set("+0~LIGHT3A", "10000");
+                d.insert_entity(e);
+            }
+            d
+        };
+        let (dark, dark_log) = run("ls_parity_dark", lit(false), None);
+        let (bright, bright_log) = run("ls_parity_texlights", lit(true), None);
+        let sum = |bsp: &Path| lumps(bsp)[1].iter().map(|b| *b as u64).sum::<u64>() as f64 / lumps(bsp)[1].len().max(1) as f64;
+        let (a, b) = (sum(&dark), sum(&bright));
+        println!("texture lights: lightmap mean {a:.1} (none) vs {b:.1} (info_texlights)");
+        assert!(bright_log.contains("ls_parity_texlights.rad") && !dark_log.contains("ls_parity_dark.rad"), "RAD reads the map's own .rad:\n{bright_log}");
+        assert!(!ents_text(&bright).contains("info_texlights"), "the game never sees the compiler's entity");
+        assert!(b > a * 2.0 + 10.0, "the texture light lights the room ({b:.1} vs {a:.1})");
+        // (the lamp is under RAD's direct threshold: the room has lighting data and is black in the
+        // game, rather than having none, which the game would draw fully bright)
+        assert!(!lumps(&dark)[1].is_empty(), "the dark room has lighting data (dark, not fully bright)");
+        let _ = std::fs::remove_dir_all(&layout.work);
     }
 }

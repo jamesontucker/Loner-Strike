@@ -1,0 +1,140 @@
+/* 2.0 (editor parity): the decal browser, the sky picker, texture lights and compile profiles. */
+
+.parity-decal img,
+.parity-decal-thumb,
+.parity-current-decal img {
+  /* decals are a color over clear pixels: shown on a light wall so dark ones (scorches) show */
+  background: #9a9a92 repeating-conic-gradient(#8c8c84 0 25%, #a6a69e 0 50%) 0 0 / 12px 12px;
+}
+.parity-decal-choice {
+  align-items: center;
+  gap: 8px;
+}
+.parity-decal-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+.parity-sky-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.parity-sky-strip figure {
+  margin: 0;
+  min-width: 0;
+}
+.parity-sky-strip img,
+.parity-sky-strip .parity-sky-missing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.parity-sky-strip figcaption {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+.parity-sky-missing {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 12px;
+  color: #f0b9a6;
+  background: repeating-linear-gradient(45deg, #2a2a26 0 6px, #34342f 6px 12px);
+}
+.parity-sky img,
+.parity-sky .parity-sky-missing {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.parity-texlights {
+  width: 100%;
+  border-collapse: collapse;
+}
+.parity-texlights th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 6px;
+  opacity: 0.8;
+}
+.parity-texlights td {
+  padding: 4px 6px;
+  vertical-align: middle;
+}
+.parity-texlights td input[type="color"] {
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.parity-texlight-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.parity-texlight-name img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 2px;
+  flex: none;
+}
+.parity-texlight-name input {
+  min-width: 0;
+  flex: 1;
+}
+.parity-bad,
+input.parity-bad {
+  outline: 1px solid #d0705a;
+}
+
+.compile-profile-row select {
+  flex: 1;
+  min-width: 0;
+}
+.compile-profile-hint {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.compile-profile-list {
+  gap: 6px;
+}
+.compile-profile-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  grid-column: 1 / -1;
+}
+.compile-profile-lines {
+  margin: 0;
+  padding: 8px 10px;
+  font: 12px/1.55 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+}
+.compile-switch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 4px 10px;
+  align-items: baseline;
+  max-height: 260px;
+  overflow: auto;
+}
+.compile-switch-list li {
+  display: contents;
+}
+.compile-switch-list li > span {
+  font-size: 13px;
+}

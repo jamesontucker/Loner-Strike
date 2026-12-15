@@ -1,0 +1,47 @@
+No map file specified
+sdHLCSG v1.3.1 64-bit (Oct 16 2026)
+seedee's Half-Life Compilation Tools
+Based on code modifications by Sean 'Zoner' Cavanaugh and Vluzacn
+Based on Valve's version, modified with permission.
+Submit detailed bug reports to (github.com/seedee/SDHLT/issues)
+
+-= sdHLCSG Options =-
+
+    -console #       : Set to 0 to turn off the pop-up console (default is 1)
+    -lang file       : localization file
+    -nowadtextures   : Include all used textures into bsp
+    -wadinclude file : Include specific wad or directory into bsp
+    -noclip          : don't create clipping hull
+    -clipeconomy     : turn clipnode economy mode on
+    -cliptype value  : set to smallest, normalized, simple, precise, or legacy (default)
+    -nullfile file   : specify list of entities to retexture with NULL
+    -onlyents        : do an entity update from .map to .bsp
+    -noskyclip       : disable automatic clipping of SKY brushes
+    -tiny #          : minmum brush face surface area before it is discarded
+    -brushunion #    : threshold to warn about overlapping brushes
+
+    -hullfile file   : Reads in custom collision hull dimensions
+    -wadcfgfile file : wad configuration file
+    -wadconfig name  : use the old wad configuration approach (select a group from wad.cfg)
+    -texdata #       : Alter maximum texture memory limit (in kb)
+    -lightdata #     : Alter maximum lighting memory limit (in kb)
+    -chart           : display bsp statitics
+    -low | -high     : run program an altered priority level
+    -nolog           : don't generate the compile logfiles
+    -noresetlog      : Do not delete log file
+    -threads #       : manually specify the number of threads to run
+    -estimate        : display estimated time during compile
+    -verbose         : compile with verbose messages
+    -noinfo          : Do not show tool configuration information
+    -nonulltex       : Turns off null texture stripping
+    -nonullifytrigger: don't remove 'aaatrigger' texture
+    -nolightopt      : don't optimize engine light entities
+    -notextconvert   : don't convert game_text message from Windows ANSI to UTF8 format
+    -dev #           : compile with developer message
+
+    -nowadautodetect : Disable auto-detection of wadfiles
+    -scale #         : Scale the world. Use at your own risk.
+    -worldextent #   : Extend map geometry limits beyond +/-32768.
+    mapfile          : The mapfile to compile
+
+No map file specified

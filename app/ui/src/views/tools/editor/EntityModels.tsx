@@ -15,6 +15,7 @@ import { loadCreatures, useKits, type Creature } from "./kits";
 import { useP5 } from "./p5store";
 import { keyOf } from "./store";
 import { redrawAll } from "./paneRedraw"; // Parity A
+import { fgdNow } from "./fgd"; // 2.0 (editor parity): FGD studio() helpers
 
 const FOLDERS = ["cstrike", "cstrike_downloads", "czero", "valve"];
 const ARMOURY = ["mp5", "tmp", "p90", "mac10", "ak47", "sg552", "m4a1", "aug", "scout", "g3sg1", "awp", "m3", "xm1014", "m249", "flashbang", "hegrenade", "kevlar", "assault", "smokegrenade"];
@@ -90,6 +91,9 @@ export function modelOf(e: DocEntity, creatures: Creature[] = []): string | null
     }
   }
   if (e.classname.startsWith("ammo_")) return "models/w_9mmclip.mdl";
+  // 2.0 (editor parity): a custom or mod FGD's studio("models/x.mdl")
+  const def = fgdNow()?.get(e.classname)?.studio;
+  if (def && /\.mdl$/i.test(def) && !def.includes("..")) return def.replace(/^\/+/, "");
   return null;
 }
 

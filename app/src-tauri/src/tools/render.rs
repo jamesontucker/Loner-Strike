@@ -123,7 +123,8 @@ fn sky_file(m: &MapFile, sky: &str, side: &str) -> Option<PathBuf> {
     None
 }
 
-fn sky_png(path: &std::path::Path) -> Result<Vec<u8>, Fail> {
+/// (also the map editor's sky picker, tools/editor/parity.rs)
+pub(super) fn sky_png(path: &std::path::Path) -> Result<Vec<u8>, Fail> {
     let damaged = || Fail::new(StatusCode::UNPROCESSABLE_ENTITY, "That sky picture is damaged.");
     if std::fs::metadata(path).map(|md| md.len() > MAX_SKY_FILE).unwrap_or(true) {
         return Err(damaged());

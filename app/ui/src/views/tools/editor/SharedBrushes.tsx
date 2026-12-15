@@ -7,12 +7,14 @@ import type { Draw } from "../viewer/bundle";
 import type { MapMaterials } from "../viewer/materials";
 import { allTrianglePools, makePicker, outlinePools, useBrushBuffers, type Overlay } from "./brushBuffers";
 import { byClass, categoryMaterial, edgeLook, flatMaterial, type RenderMode } from "./renderModes";
+import { splitPoolKey } from "./renderPreview"; // 2.0 (editor parity): a pool's texture and render mode
 
 const drawOf = (texture: string): Draw => ({ model: 0, texture, start: 0, count: 0, flags: 0 });
 const isSky = (t: string) => /^sky$/i.test(t);
 const noRay = () => null;
 
-function materialFor(mats: MapMaterials, mode: RenderMode, texture: string) {
+function materialFor(mats: MapMaterials, mode: RenderMode, key: string) {
+  const { texture, render } = splitPoolKey(key);
   if (mode === "missing") {
     // (asked for so a texture that can't be found shows up in the missing list)
     mats.get(drawOf(texture));
@@ -20,7 +22,7 @@ function materialFor(mats: MapMaterials, mode: RenderMode, texture: string) {
     return categoryMaterial(mode, gone ? "missing" : "ok");
   }
   // (a class style draws each brush on its own; the shared pools and the picked overlay are flat)
-  return mode === "flat" || byClass(mode) ? flatMaterial(texture) : mats.get(drawOf(texture));
+  return mode === "flat" || byClass(mode) ? flatMaterial(texture) : mats.get(drawOf(texture), render);
 }
 
 /** Every unpicked, shown brush: one draw per texture and up to three outline draws. */
@@ -30,7 +32,7 @@ export function SharedBrushes({ mats, version, mode, hideSky, skyGhost }: { mats
   const hide = useRef(hideSky);
   hide.current = hideSky;
   const picker = useMemo(() => makePicker(() => hide.current), []);
-  const pools = allTrianglePools().filter((p) => !(hideSky && isSky(p.key)));
+  const pools = allTrianglePools().filter((p) => !(hideSky && isSky(splitPoolKey(p.key).texture)));
   const e = outlinePools();
   const w = edgeLook(mode, false, false);
   const t = edgeLook(mode, false, true);

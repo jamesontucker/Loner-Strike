@@ -690,7 +690,13 @@ pub fn cmd_tie_to_entity(doc: &mut MapDocument, h: &mut History, ids: &[BrushId]
         return Err(crate::i18n::Msg::new("editor.history.pickSomeBrushesFirst", "Pick some brushes first.").en().into());
     }
     let mut tx = Tx::new(doc, &format!("Tie to {classname}"));
-    let eid = tx.add_entity(Entity::new(classname));
+    let mut e = Entity::new(classname);
+    // 2.0 (editor parity): the compiler only treats func_detail as detail with a detail level
+    // (none counts as 0: plain world brushes), so it starts at 1 as Hammer's and J.A.C.K.'s do
+    if classname == "func_detail" {
+        e.set("zhlt_detaillevel", "1");
+    }
+    let eid = tx.add_entity(e);
     for id in ids {
         let b = get_brush(tx.doc(), *id)?;
         tx.set_brush(*id, Brush { entity: Some(eid), ..b });

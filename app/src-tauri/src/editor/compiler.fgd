@@ -1,0 +1,240 @@
+// Map compiler entities for the Loner-Strike map editor: the extra entities SDHLT 1.3.1 (the
+// compiler the editor downloads and runs) reads while it compiles. Each one was checked against
+// that version's own programs before it went in here: the compiler looks for it by name.
+// Written for Loner-Strike in its own words; not copied from the compiler's or anyone else's
+// FGD. Same licence as the rest of Loner-Strike. Standard FGD syntax, so other editors (and
+// other compilers of the ZHLT / VHLT family) can read it too.
+// Most of these never reach the game: the compiler uses them and leaves them out of the map.
+
+// ---- brushes the compiler treats differently ------------------------------------------------
+
+@SolidClass = func_detail : "Detail: small or busy brushes (pipes, trims, props, railings) that the compiler keeps out of the visibility pass, so the map compiles faster and sees less at once. They still block players and bullets, and light like world brushes. Never use it to seal the map: detail doesn't stop a leak."
+[
+	zhlt_detaillevel(integer) : "Detail level" : 1 : "1 for most detail. 2 or more for tiny pieces, so they don't cut the faces of bigger detail next to them."
+	zhlt_chopdown(integer) : "Cut others down to level" : 0 : "For big detail such as terrain or thick walls: set it to its detail level or more, so it can cut the faces of world brushes it touches."
+	zhlt_chopup(integer) : "Get cut up to level" : 0 : "Rarely needed: lets detail of higher levels cut this one's faces."
+	zhlt_coplanarpriority(integer) : "Wins where faces overlap" : 0 : "When two detail brushes of the same level have faces in the same place, the higher number's face is drawn."
+	zhlt_clipnodedetaillevel(integer) : "Collision detail level" : 1 : "0 saves collision nodes (clipnodes) but loses detail's safer handling of what's inside and outside."
+	zhlt_noclip(choices) : "Players pass through" : 0 : "Yes: drawn, but nothing collides with it (also saves clipnodes)." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@SolidClass base(Targetname) = info_hullshape : "A custom player shape for the compiler's collision hulls (a rounder or slimmer player for some brushes). The brush shows the shape and needs an ORIGIN brush in it; the entity itself isn't in the map."
+[
+	defaulthulls(choices) : "Use it for every brush in" : 0 : "Make this the shape for every brush in one hull, instead of naming it on brush entities with zhlt_hull1, zhlt_hull2 or zhlt_hull3." =
+	[
+		0 : "No hull (only where it's named)"
+		2 : "Standing hull (hull 1)"
+		4 : "Big hull (hull 2)"
+		8 : "Crouching hull (hull 3)"
+	]
+	disabled(choices) : "Turned off" : 0 : "Yes: the compiler ignores this shape." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+// ---- lighting ----------------------------------------------------------------------------
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 120 40) = info_texlights : "Texture lights for this map: each key is a texture name (+0~LIGHT3A) and its value the light it gives off: a brightness (the texture's own color is used), or red green blue brightness. Map > Texture lights… edits these for you. The compiler reads them; the game never sees them."
+[
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 200 0) = light_surface : "An advanced texture light: makes faces with one texture give off light, filtered by distance or entity, with its own color, cone and style."
+[
+	_tex(string) : "Texture" : : "The texture whose faces give off light (any case)."
+	_frange(string) : "Only faces within (units)" : : "Faces whose middle is further from this entity than this give no light."
+	_fdist(string) : "Only faces this close to their plane" : : "Faces whose plane is further from this entity than this give no light."
+	_fclass(string) : "Only on entities of type" : : "Only faces of brush entities with this classname."
+	_fname(string) : "Only on entities named" : : "Only faces of the brush entity with this name."
+	_light(color255) : "Color and brightness" : "255 255 255 80" : "Red, green, blue (0-255) and brightness. 80 or more draws the face fully bright."
+	_texcolor(color255) : "Light color" : : "Give off light in this color instead of the texture's own."
+	_cone(string) : "Inner cone" : : "Degrees of full brightness (90 for a normal texture light)."
+	_cone2(string) : "Outer cone" : : "Degrees where the light fades out (90 for a normal texture light)."
+	_scale(string) : "Strength" : : "1.0 is normal; 0 gives off no light."
+	_chop(string) : "Light sample size" : : "Size in units of each light-giving patch (smaller is smoother and slower)."
+	_texlightgap(string) : "Dark gap in front" : : "Texture pixels of darkness right in front of the face (0 none, 3 small, 12 large)."
+	_fast(choices) : "Fast" : 0 : "How the compiler works this light out." =
+	[
+		0 : "Automatic"
+		1 : "Fast"
+		2 : "Slow and exact"
+	]
+	convertto(choices) : "Becomes in the game" : "light" : "What the compiler turns it into for the game, so a name or style still switches it." =
+	[
+		"light" : "light"
+		"light_spot" : "light_spot"
+	]
+	targetname(target_source) : "Name" : : "A name makes it a light that can be switched on and off."
+	style(choices) : "Flicker style" : 0 : "A pattern the light follows (only without a name)." =
+	[
+		0 : "Steady"
+		10 : "Fluorescent flicker"
+		2 : "Slow, strong pulse"
+		11 : "Slow pulse, no black"
+		5 : "Gentle pulse"
+		1 : "Flicker A"
+		6 : "Flicker B"
+		3 : "Candle A"
+		7 : "Candle B"
+		8 : "Candle C"
+		4 : "Fast strobe"
+		9 : "Slow strobe"
+	]
+	pattern(string) : "Custom pattern" : : "Letters a (dark) to z (bright), played 10 a second."
+	spawnflags(flags) =
+	[
+		1 : "Starts dark (needs a name)" : 0
+	]
+]
+
+@PointClass base(Targetname, Target) size(-8 -8 -8, 8 8 8) color(255 255 0) = light_shadow : "A shadow that can come and go: the shadow of the brush entity it points at (a door, a breakable) is lit in as a light style, so switching this off removes the shadow when the brush goes away. That brush needs Light and shadow set to cast shadows."
+[
+	style(choices) : "Flicker style" : 0 : "A pattern for the shadow (only without a name)." =
+	[
+		0 : "Steady"
+		10 : "Fluorescent flicker"
+		2 : "Slow, strong pulse"
+		5 : "Gentle pulse"
+		1 : "Flicker A"
+		4 : "Fast strobe"
+	]
+	convertto(choices) : "Becomes in the game" : "light" : "What the compiler turns it into for the game." =
+	[
+		"light" : "light"
+		"light_spot" : "light_spot"
+	]
+	spawnflags(flags) =
+	[
+		1 : "Starts dark (needs a name)" : 0
+	]
+]
+
+@PointClass base(Targetname, Target) size(-8 -8 -8, 8 8 8) color(255 255 0) = light_bounce : "Light that bounces off the brush entity it points at, as a light style: pair it with a light_shadow and switch both when the brush goes away."
+[
+	convertto(choices) : "Becomes in the game" : "light" : "What the compiler turns it into for the game." =
+	[
+		"light" : "light"
+		"light_spot" : "light_spot"
+	]
+	spawnflags(flags) =
+	[
+		1 : "Starts dark (needs a name)" : 0
+	]
+]
+
+@PointClass base(Target) size(-8 -8 -8, 8 8 8) color(255 255 0) = info_sunlight : "How the sun lights models (players, weapons) when the map has several suns: the game takes the sky color and direction from this instead."
+[
+	angles(string) : "Direction (pitch yaw roll)" : "0 0 0" : "Where the light comes from."
+	pitch(integer) : "Sun height" : -90 : "Negative numbers shine down (-90 straight down)."
+	_light(color255) : "Color and brightness" : "0 0 0 100" : "Red, green, blue (0-255) and brightness."
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(210 100 0) = info_minlights : "Least light per texture: each key is a texture name and its value the darkest it may get, 0 to 1."
+[
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(210 100 0) = info_smoothvalue : "Smoothing per texture: each key is a texture name and its value the angle in degrees under which its corners are lit smoothly (round pillars, arches)."
+[
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(210 100 0) = info_translucent : "Light through thin surfaces per texture: each key is a texture name and its value 0 to 1 (1: lit only from behind). For cloth, frosted glass, paper; the brush can be 2 units thick at most."
+[
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(210 100 0) = info_angularfade : "A metal look per texture: each key is a texture name and its value how fast light fades as it grazes the face (1 normal, higher fades faster)."
+[
+]
+
+// ---- visibility ----------------------------------------------------------------------------
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 0 0) = info_overview_point : "Everything can be seen from where this stands (for overview pictures, dev_overview 1). Reversed: this spot is seen from everywhere instead, for a big skybox model. Both draw more at once: use it with care."
+[
+	reverse(choices) : "Reversed" : 0 : "Yes: what's here is seen from the whole map." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 200 200) = info_portal : "A window in the visibility pass: the part of the map this stands in sees the part its target stands in. Reversed, it hides that part instead. Pair it with HINT brushes so the parts are where you expect."
+[
+	target(target_destination) : "Sees" : : "The name of an entity in the part to see (several names: separate them with ;)."
+	neighbor(integer) : "Spread here" : 0 : "How many neighboring parts round this one also see it."
+	targetneighbor(integer) : "Spread there" : 0 : "How many neighboring parts round the target are seen too."
+	reverse(choices) : "Reversed (hide)" : 0 : "Yes: hide those parts instead." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	oneway(choices) : "One way" : 0 : "Yes: only this side sees the other." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
+
+// ---- compile settings in the map -----------------------------------------------------------
+
+@PointClass size(-8 -8 -8, 8 8 8) color(255 255 255) = info_compile_parameters : "Compile settings kept in the map, read by each compiler stage (any editor or compiler of this family uses them). In this editor, compile profiles do the same from the Compile panel; settings here win. Leave a stage on Normal unless you mean to skip it."
+[
+	hlcsg(choices) : "Brushes (CSG)" : 1 : "The first stage. It must run." =
+	[
+		1 : "Normal"
+	]
+	hlbsp(choices) : "Map (BSP)" : 1 : "The second stage. It must run." =
+	[
+		1 : "Normal"
+	]
+	hlvis(choices) : "Visibility (VIS)" : 2 : "Off skips it (the whole map is drawn everywhere)." =
+	[
+		0 : "Off"
+		1 : "Fast"
+		2 : "Normal"
+		3 : "Full"
+	]
+	hlrad(choices) : "Lighting (RAD)" : 1 : "Off skips it (the map is drawn fully bright)." =
+	[
+		0 : "Off"
+		1 : "Normal"
+		2 : "Extra (smoother)"
+	]
+	bounce(integer) : "Light bounces" : 8 : "How many times light bounces off walls (0 to 100)."
+	smooth(integer) : "Smooth corners under (degrees)" : 50 : "Corners sharper than this aren't lit smoothly."
+	dscale(string) : "Direct light strength" : "1" : "1 is normal."
+	chop(integer) : "Light sample size" : 64 : "Units per lighting patch on walls (smaller is finer and slower)."
+	texchop(integer) : "Texture light sample size" : 32 : "Units per patch on faces that give off light."
+	ambient(string) : "Ambient light (r g b, 0 to 1)" : "0 0 0" : "Light everywhere, even in the darkest corner."
+	cliptype(choices) : "Collision shape" : 4 : "How the compiler builds what players bump into." =
+	[
+		4 : "Legacy (default)"
+		3 : "Precise (no floaty ramps)"
+		2 : "Simple"
+		1 : "Normalized"
+		0 : "Smallest"
+	]
+	noclipeconomy(choices) : "Save collision nodes" : 1 : "Leave out collision nobody can reach." =
+	[
+		1 : "Yes"
+		0 : "No"
+	]
+	noskyclip(choices) : "Collision on sky" : 0 : "Whether sky brushes block players." =
+	[
+		0 : "Yes (blocks)"
+		1 : "No"
+	]
+	verbose(choices) : "Long log" : 0 : "More detail in the compile log." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+	estimate(choices) : "Show time left" : 0 : "Time estimates in the log." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
+]
