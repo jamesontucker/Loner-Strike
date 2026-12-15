@@ -4,6 +4,13 @@ Local only: never push test-120, sec-120 or the brain branches. Release is squas
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## CUT c13 (integration agent, 2026-12-15 02:10-): BUILT AND GATED, **NOT INSTALLED** (the coordinator says when; the user tests c12 on the PC today)
+- **RELEASE RULE (2026-12-15, coordinator): every shipped Linux brain is the Debian 11 Docker build (regamedll build.yml's "Linux" job,
+  or the same steps in docker); a bench-built .so never ships.** Found in c13: c12's bench-built cs-c12g.so (~/int120-c10b, the bench's
+  own toolchain) needs GLIBC_2.34 (dlopen/dlsym/dlclose/dlerror/dladdr) and GLIBCXX_3.4.29; the Docker build of c13 (cs-c13.so
+  898EF4D603DF) stays at GLIBC 2.7 / GLIBCXX 3.4.15 (regamedll's glibc_test.sh floors: GLIBC 2.11, GLIBCXX 3.4.15, CXXABI 1.3.5). Checked:
+  c12's Linux app test build on the bench (~/linuxapp) used no bench brain (its game's cs.so is 5.30.0.1523-dev, GLIBC 2.7: a CI build);
+  scripts/fork-release.sh packs only the CI run's linux32 artifact, and now (1142398db) also fails the release if any Linux .so in it is
+  over those floors (tested: cs-c13.so passes, cs-c12g.so is refused with GLIBC_2.34 / GLIBCXX_3.4.29).
 - Branch **cut13-120** in ~/loner-strike-120 off cut12-120 fbb0b1241 (ledger commits included). Merges (`--no-ff`), in order:
   1. fix6-120 **8909014b0** (clean: ls_plans.inc R-031, creatures.rs R-081, gm_botbuild paused-basebuilder fix). 2. linuxapp-120
   **3383a0fb9** (clean: B1-B13). 3. terrain-120 **cfe04dfdf** (clean). 4. editor-insights-120 **41b4b9e3a** (tools/editor.rs: terrain's
