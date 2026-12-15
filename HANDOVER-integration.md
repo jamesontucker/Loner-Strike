@@ -161,7 +161,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   either; (4) **the analyzer**: it took the first trace in a window (the console comes in late), missed typed acks (chat log names cut at
   " | ", a typo'd ack), and counted orders the stand-in gave dead or with no teammate alive.
   **user 2026-12-15: always answer** (coordinator relayed): every obeyed order gets an ack, spoken or typed; in an order to everyone every
-  bot that takes it answers; replies kept varied (ack_lately); a refusal stays a refusal (say_no_odds unchanged).
+  bot that takes it answers; replies kept varied (ack_lately); a refusal stays a refusal (say_no_odds unchanged then: see
+  "always say no" below).
   **The branch:** gm_botchat say_yes_odds = 1 (selftest updated), every taker answers a moment apart (0.7-1.4 s), a busy-typing bot answers
   when done, buy/drop/utility answers count as acks (ack_section), an order's answer still goes out after a fight's wait; gm_botvoice
   botvoice_plan(id, text, team, ack): acks go ahead of other waiting lines, and with a line being said or made an ack may use a close pack
@@ -179,6 +180,46 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   plugins (run M, mixed): 13 orders owed an ack -> 11 said, 2 typed, 0 none**; said median 2.01 s (p95 3.85; mixed traffic on a shared
   card), understood 367 ms, questions answered out loud 1.89 s. (Bo, orders only: 1.39 s.) analyze.py also takes any bot's line to the
   person as the ack (an order to everyone is answered by whichever taker speaks first; the trace names the first taker).
+  **user 2026-12-15: always say no** (coordinator relayed): every heard order gets an answer, a yes or a no, spoken or typed; a
+  refusal stays a real refusal (said with its reason, never done), lines varied ("im broke", "nah": 4-22 lines a section, ack_lately).
+  voiceack-120 **84ee9c1f5 + f1e44a454**, merged **fb816366f**: say_no_odds = 1 at every level; gone: the "quiet no" in drop_why_not,
+  the half-silence in a fight (REQ_BUSY base x0.5) and the busy-typing gate on the main path, the one-refuser / max-nos (0-2) / 60 %
+  caps in the group loop, team_poll and the buy plan (each one that won't says why, staggered 0.7-1.4 s like the acks), the busy gates
+  and chances on buyfor/drop/custom/whohas/utility refusals (answer_soon waits for typing; the "no grenade" answer keeps a 1.5 s
+  same-line guard, was 8 s). ack_section also covers r_whohas_, r_nade_, r_money_, r_favor_ (acks first, kept after a fight's wait).
+  Selftest: a no is said at every level (c[1], c[4], c[6]). Plugins 36/37 clean (gungame's known warning), install-built 152 105/47/0,
+  tsc 0. **Voice gate (amxx123 from fb816366f, gm_botchat 145AC1505F5A): M3 mixed: 12 orders owed an answer -> 9 said, 3 typed,
+  0 none** (5 of them refusals: r_bomb_none, r_req_busy, drop_nogun, drop_broke, r_bomb_none/unknown - all answered), said median
+  1.48 s, questions out loud 1.88 s; **Bo3 orders only: 11 -> 9 said, 2 typed, 0 none**, said median 3.11 s (was 1.39 s: more live
+  lines than pack ones this run, 50 vs 38, and the analyzer times the named target's line - o_come_dance was first answered by
+  another taker at 2.8 s, timed 7.7 s; s_flash's first voice at 0.6 s was the previous order's late "k holding"). The PC's copy of
+  analyze.py was the pre-0a1c5ca6e one (counted 3 answered orders as none in M3): synced, both runs read with the current one.
+  **The 3.11 s, pinned down (coordinator: time to the first answer from any taker; fix the queue if it floods).** analyze.py (02ba368b7)
+  now times each order to its **first answer from any bot** (said or typed; a line typed before the ask is the order before's), and
+  the named bot's own answer apart, plus answers an order; vgx.ps1 runs the bench and analyzer from **F:\ls-dev\wt-120lf** (the cut's
+  tree, synced by synclf2.sh; the stray va copy is gone from the runner) and logs their hashes. Baseline on fb816366f's plugins
+  (amxx123-fb816, gm_botchat 145AC1505F5A), orders only: **Bofb1 2.58 s (1 none), Bofb2 1.75 s (2 none), Bo3 2.77 s**. Causes, traced:
+  (1) an order to everyone with every taker and refuser answering put up to 7-11 lines per order on the one-speaker voice and on the
+  model, so the first answer and the next order's waited behind them (Bo3: 50 live lines; s_flash's first voice was the order
+  before's "k holding"); (2) a model-written ack missed the ack path in ai_finish: no ack priority, typed with the chat's 1.2-3.0 s
+  typing time (o_dance_jump 4.9 s); (3) one bot answered one line two or three times ("follow urself", then "1 sec, heard something"
+  and "cant, busy" from the retry and the give-up; "im fighting!!" + "later"); (4) a short answer in a fight waited two 2-4 s waits
+  (Rno "im fighting!!" 7.7 s, after the next order); (5) "Two of you go mid" with the one mate not free said nothing (the trace now
+  says why: afk / typing). **Fixes (voiceack-120 4db9e4d97, 41b6aa91d, 0e6f64c19; merged af776dcfa, 307b94384, 46771b28c):** the
+  first answer to a heard line is as before (may be the model's, said live); every later one is still given - a written line that
+  gm_botvoice says with a pack phrase (botvoice_plan ack 2, never live) or types; a model-written ack is an ack (priority, quick typing);
+  one answer a bot to a heard line (g_LineSerial; news after it - on its way after the fight, gave up, stuck, couldn't reach, brought
+  it - still goes, as a later one); an answer to an order of 20 letters or less goes out between shots; an order nobody free could
+  take waits for a typing mate (defer_line). Every answer kept. Selftest (gm_botchat_selftest on the bench server, selftest13.py):
+  **1106 passed, 0 failed** (new: first/later/one each). Plugins 36/37 clean, install-built 152 105/47/0, tsc 0 (af776dcfa).
+  **Runs, orders only, first answer from any taker (none):** fix 1 Bofix1 1.85 s (0), Bofix2 1.89 s (0); + one-a-line/fight
+  Bofix3 2.14 s (0), Bofix4 1.76 s (0); **final (gm_botchat 940D6873D29E) Bofix5 2.10 s (0), Bofix6 1.50 s (0)**; said first answers
+  1.3-1.7 s, typed ones 2.1-2.8 s (the typing time of the line: "np, take ur time" ~2.5 s, by design). Live lines a run 13-17 (was
+  13-27), ls-tts requests 13-17 (was 17-28). **Refusals (gm_botchat_obey 0, orders to everyone): Rno3 11 owed -> 9 said, 2 typed,
+  0 none, first answer 1.36 s**; per bot per order at most 1 except one "na im good" / "im good here" pair (two lines from the
+  model-order path, same meaning); up to 10 different bots answer one "everyone" order, staggered 0.6-9 s; **0 voice overlaps**
+  (one speaker at a time). Left as designed: a crazy order's line comes when the act starts (o_dance_jump 8.4 s once), a long typed
+  answer takes its typing time (o_m4 "we save together, next round" 5.9 s).
 - **Package rebuilt** from **e4979c40a** (inst13.cmd now copies ls-tts/ls-tts-vk from F:\ls-dev\c13\va too): **exe 8232D1AB9840**;
   install-c13.ps1 -Check "ready: tester running=True outdated=[]" (headers updated). Earlier packages this cut: F1F725689A34 (20fe8d605),
   280BF7E51E69 (05a48848e). NOT installed.
