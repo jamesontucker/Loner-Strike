@@ -2801,6 +2801,71 @@ fn browser_join_that_closes_the_game_says_so() {
     }
 }
 
+/// R-038: keeping fewer Play review recordings (or less disk) deletes the ones past it, so it's
+/// asked, with the numbers; on or off and raising them stay plain changes.
+#[test]
+fn coach_keeping_fewer_recordings_asks() {
+    let now = crate::playcoach::settings();
+    assert_eq!(routes::policy("POST", "/api/coach/settings", &json!({"on": true})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/coach/settings", &json!({"keep": (now.keep + 1).min(100), "cap_mb": now.cap_mb})), routes::Policy::Change);
+    let mut lowers = vec![json!({"keep": "few"}), json!({"cap_mb": -1})];
+    if now.keep > 1 {
+        lowers.push(json!({"keep": now.keep - 1, "on": true}));
+    }
+    for lower in lowers {
+        let p = routes::policy("POST", "/api/coach/settings", &lower);
+        let routes::Policy::Ask(q) = p else { panic!("{lower}: {p:?}") };
+        assert!(q.contains("deleted for good"), "{q}");
+    }
+    let p = routes::policy("POST", "/api/coach/settings", &json!({"cap_mb": 50}));
+    if now.cap_mb > 50 {
+        let routes::Policy::Ask(q) = p else { panic!("{p:?}") };
+        assert!(q.contains("within 50 MB"), "{q}");
+    }
+}
+
+/// R-039: saving a drill under the id of one of the person's own drills replaces it, so it's
+/// asked with that drill's name (app_call and practice_drill_save alike); a new id isn't, and
+/// clearing every placed spot asks.
+#[tokio::test]
+async fn saving_over_your_own_drill_asks() {
+    let id = "qa-fix5-r039";
+    let dir = crate::practice::drill::drills_dir();
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join(format!("{id}.lsdrill"));
+    let _ = std::fs::remove_file(&file);
+    assert_eq!(routes::policy("POST", "/api/practice/drills/save", &json!({"id": id, "name": "New one", "kind": "aim", "map": "de_dust2"})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", "/api/practice/routes/de_dust2", &json!({"id": id, "name": "New one"})), routes::Policy::Change);
+    std::fs::write(&file, json!({"id": id, "name": "My \"banana\" smokes \u{202E}", "kind": "aim", "map": "de_dust2"}).to_string()).unwrap();
+    for path in ["/api/practice/drills/save", "/api/practice/routes/de_dust2"] {
+        let p = routes::policy("POST", path, &json!({"id": id, "name": "Agent's", "kind": "aim", "map": "de_dust2"}));
+        let routes::Policy::Ask(q) = p else { panic!("{path}: {p:?}") };
+        assert!(q.contains("save over your practice drill") && !q.contains('\u{202E}'), "{q}");
+    }
+    // the typed tool asks too
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let a2 = asked.clone();
+    let ctx = Ctx {
+        app: Router::new().fallback(|| async { Json(json!({"ok": true})) }),
+        host: HOST.into(),
+        changes: true,
+        confirm: Arc::new(move |q| {
+            a2.lock().unwrap().push(q);
+            false
+        }),
+        log: Arc::new(Log::default()),
+        st: None,
+    };
+    let r = catalog::call_tool(&ctx, "practice_drill_save", json!({"drill": {"id": id, "name": "Agent's", "kind": "aim", "map": "de_dust2"}})).await;
+    assert_eq!(asked.lock().unwrap().len(), 1, "{r}");
+    assert!(asked.lock().unwrap()[0].contains("save over your practice drill"));
+    let _ = std::fs::remove_file(&file);
+    match routes::policy("POST", "/api/practice/placed/clear", &json!({})) {
+        routes::Policy::Ask(q) => assert!(q.contains("every bot spot"), "{q}"),
+        p => panic!("{p:?}"),
+    }
+}
+
 /// Fliers through MCP (ls_creature_ver 5): creature_type_save takes the new keys by their file
 /// names (movement, cruise_height, hover_range, roost, flock, projectile, projectile_speed,
 /// projectile_sprite, volley, head_damage, anim_roost, snd_fly), writes them into creatures.ini as
