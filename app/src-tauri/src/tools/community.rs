@@ -1880,6 +1880,11 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
         let _ = std::fs::create_dir_all(&d);
         let _ = std::fs::write(d.join("credits.json"), serde_json::to_vec_pretty(c).unwrap_or_default());
     }
+    // (R-059: what's named for its uploader, creatures, custom weapons and classes, installs only
+    // from the community list: said before anything is downloaded or asked about)
+    if matches!(kind, Kind::Creature | Kind::Weapon | Kind::Class) {
+        install_namespace(it.as_ref())?;
+    }
     if kind == Kind::Creature {
         // CP-kind: a creature is a block in creatures.ini (plus its models and sounds), no job
         let file = pick_file(&files, asked, listed)?;
@@ -2140,12 +2145,12 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
     Ok(json!({"ok": true, "job": job, "section": section, "map": it.and_then(|i| i.map).map(|m| m.name)}))
 }
 
-/// The namespace a download's creatures must be under: its list entry's, `gb<member id>` of the
-/// uploader the community list verified. Never one the package or a page says: a download that
-/// isn't on the list (or with the list unreachable) can't bring shared creatures.
+/// The namespace a download's shared creatures, weapons and classes must be under: its list
+/// entry's, `gb<member id>` of the uploader the community list verified. Never one the package or
+/// a page says: a download that isn't on the list (or with the list unreachable) can't bring them.
 pub fn install_namespace(it: Option<&Item>) -> Result<String, String> {
     it.and_then(|i| super::creaturepack::namespace_of(i.owner_id))
-        .ok_or_else(|| crate::i18n::Msg::new("tools.community.bringsSharedCreaturesThose", "It brings shared creatures, and those only install from the Loner-Strike community list (it isn't listed there, or the list couldn't be reached). It wasn't installed.").en().into())
+        .ok_or_else(|| crate::i18n::Msg::new("tools.community.sharedOnlyFromList", "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.").en().into())
 }
 
 /// Downloads a file from GameBanana (its own hosts only, checked against the page's MD5) and
@@ -4774,6 +4779,8 @@ mod tests {
         assert!(gj.contains("\"gb4242.runner_x\"") && !gj.contains("\"runner_x\""));
         // installs take the namespace only from the list's entry
         assert!(install_namespace(None).is_err());
+        // (R-059: said for whatever kind it is, not as if it brought creatures)
+        assert!(install_namespace(None).unwrap_err().starts_with("Shared custom weapons, classes and creatures only install"));
         assert_eq!(install_namespace(Some(&Item { owner_id: 4242, ..Default::default() })).unwrap(), "gb4242");
         assert!(install_namespace(Some(&Item { owner_id: 0, ..Default::default() })).is_err());
         assert_eq!(publish_member(0, "Jam", &[Mine { item: Item { author: "jam".into(), owner_id: 77, ..Default::default() }, url: String::new(), state: "listed".into(), when: 1, error: String::new() }]), 77);
