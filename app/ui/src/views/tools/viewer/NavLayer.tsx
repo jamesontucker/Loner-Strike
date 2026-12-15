@@ -11,24 +11,33 @@ import { useTools, type KnowMode, type NavColour } from "../../../stores/tools";
 import type { Know, Nav } from "../overlays";
 import { notAPick } from "./Cameras";
 import { tr } from "../../../i18n";
+import { cvdColor, cvdRamp, useCvd, type Cvd } from "../../../cvd";
 
 const LIFT = 3;
-const MAIN = new THREE.Color("#6fc2b0");
-const ISLAND = new THREE.Color("#e2574c");
+// connected areas and islands (color vision modes: that eye's good and bad)
+const MAIN = (cvd?: Cvd) => new THREE.Color(cvdColor("good", "#6fc2b0", cvd));
+const ISLAND = (cvd?: Cvd) => new THREE.Color(cvdColor("bad", "#e2574c", cvd));
 
 /** A colour per index that's easy to tell from its neighbours (golden-angle hues). */
 const hue = (i: number, s = 0.55, l = 0.55) => new THREE.Color().setHSL(((i * 137.508) % 360) / 360, s, l);
 
 /** Each area's colour for the current view. */
-export function areaColours(nav: Nav, mode: NavColour, know: Know | null, knowMode: KnowMode): THREE.Color[] {
-  const ramp = (v: number) => new THREE.Color().setHSL(0.33 * (1 - Math.min(1, Math.max(0, v))), 0.7, 0.5);
+export function areaColours(nav: Nav, mode: NavColour, know: Know | null, knowMode: KnowMode, cvd?: Cvd): THREE.Color[] {
+  // green to red; in a color vision mode, a scale that eye can read (blue or teal to orange or red)
+  const ramp = (v: number) => {
+    const c = cvdRamp(v, cvd);
+    return c ? new THREE.Color(c) : new THREE.Color().setHSL(0.33 * (1 - Math.min(1, Math.max(0, v))), 0.7, 0.5);
+  };
+  const main = MAIN(cvd), island = ISLAND(cvd);
   const usable = know && know.count === nav.areas.length && know.keyMatches !== false;
   if (usable && knowMode === "cover") {
     // how open an area is: the mean open distance at standing height (short = covered)
     return nav.areas.map((_, i) => {
       let sum = 0;
       for (let d = 0; d < 16; d++) sum += Math.min(1024, know.coverHigh[i * 16 + d]);
-      return ramp(1 - sum / 16 / 1024);
+      // (open = red / the bad end, sheltered = green, as the legend says; this read 1 - open, the
+      // other way round)
+      return ramp(sum / 16 / 1024);
     });
   }
   if (usable && knowMode === "sight") {
@@ -46,13 +55,14 @@ export function areaColours(nav: Nav, mode: NavColour, know: Know | null, knowMo
       if (a.attr & b.noJump) return new THREE.Color("#e0844f");
       return new THREE.Color("#7f9a78");
     }
-    return nav.island[i] === 0 ? MAIN : ISLAND;
+    return nav.island[i] === 0 ? main : island;
   });
 }
 
 export function NavLayer({ nav, know }: { nav: Nav; know: Know | null }) {
   const mode = useTools((s) => s.navColour);
   const knowMode = useTools((s) => s.know);
+  const cvd = useCvd();
   const sel = useTools((s) => s.selection);
   const invalidate = useThree((s) => s.invalidate);
   const picked = sel?.kind === "area" ? sel.index : -1;
@@ -91,7 +101,7 @@ export function NavLayer({ nav, know }: { nav: Nav; know: Know | null }) {
 
   // colours, with the picked area and its neighbours brighter
   useEffect(() => {
-    const cols = areaColours(nav, mode, know, knowMode);
+    const cols = areaColours(nav, mode, know, knowMode, cvd);
     const near = new Set<number>();
     if (picked >= 0) nav.areas[picked]?.conns.flat().forEach((id) => near.add(nav.index.get(id) ?? -1));
     const attr = tiles.g.getAttribute("color") as THREE.BufferAttribute;
@@ -102,7 +112,7 @@ export function NavLayer({ nav, know }: { nav: Nav; know: Know | null }) {
     });
     attr.needsUpdate = true;
     invalidate();
-  }, [nav, mode, know, knowMode, picked, tiles, invalidate]);
+  }, [nav, mode, know, knowMode, picked, tiles, invalidate, cvd]);
 
   // links between area centres; one-way ones orange with an arrowhead at the far end
   const links = useMemo(() => {
@@ -204,7 +214,7 @@ export function NavLayer({ nav, know }: { nav: Nav; know: Know | null }) {
         <lineBasicMaterial color="#d8ded3" transparent opacity={0.35} />
       </lineSegments>
       <lineSegments geometry={links.one} renderOrder={3} raycast={() => null}>
-        <lineBasicMaterial color="#f08a3c" transparent opacity={0.95} depthTest={false} />
+        <lineBasicMaterial color={cvdColor("trap", "#f08a3c", cvd)} transparent opacity={0.95} depthTest={false} />
       </lineSegments>
       <points geometry={extras.sg} renderOrder={4} raycast={() => null}>
         <pointsMaterial vertexColors size={5} sizeAttenuation={false} />

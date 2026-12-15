@@ -162,7 +162,20 @@ const GB_INSTALLED = [
   { mod: 1, section: "maps", name: "de_dust2_2x2", author: "mapper_mo", url: "https://gamebanana.com/mods/1", date: 1764000000, maps: ["de_dust2_2x2"], files: 4, local: true, server: true, on: true },
   { mod: 51, section: "skins", name: "AK-47 Redline", author: "skinner", url: "https://gamebanana.com/mods/51", date: 1763000000, files: 3, local: true, server: false, on: true },
 ];
-const SERVER_CONTENT = { items: [{ mod: 1, section: "maps" }], slots: { map: "de_dust2", models: 212, sounds: 301, generic: 40 }, limit: 512, ours: 3 };
+// (left_out: what gm_content says the game left out on that map, E5: LeftOut.tsx)
+const SERVER_CONTENT = {
+  items: [{ mod: 1, section: "maps" }],
+  slots: {
+    map: "de_dust2", models: 212, sounds: 301, generic: 40,
+    left_out: [
+      { for: "weapon Plasma Rifle (plasma_rifle)", kind: "model", file: "models/ls/weapons/plasma_rifle/v_plasma.mdl", why: "broken", map_models: 31 },
+      { for: "class Tank (tank)", kind: "model", file: "models/player/lstank/lstank.mdl", why: "full", map_models: 488 },
+      { for: "class Tank (tank)", kind: "sound", file: "ls/classes/tank/stomp.wav", why: "full", map_models: 488 },
+    ],
+  },
+  limit: 512,
+  ours: 3,
+};
 const communityServer = (srv: Srv) => ({
   server: { id: srv.id, name: srv.name, remote: linux(srv), ready: true, game: srv.game },
   items: [
@@ -267,7 +280,7 @@ const BROWSER = [
 ];
 
 // ---- what changes when you click ---------------------------------------------------------
-const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9 });
+const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal" });
 let mutable = fresh();
 const QR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path d="M1 1h7v7H1zM13 1h7v7h-7zM1 13h7v7H1z" fill="#000"/><path d="M3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM10 10h2v2h-2zM14 14h3v3h-3z" fill="#fff"/></svg>`;
 mutable.phone.qr = QR;
@@ -403,7 +416,9 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       if (post) mutable.phone.enabled = !!body?.enabled;
       return mutable.phone;
     case "/api/app/prefs":
-      return { auto_update: true, keep_servers: true, game_folders: ["/fake/Half-Life"], notify_joins: true, notify_helpers: true, auto_backups: true };
+      // (color vision: Settings › Accessibility; LS_FAKE_CVD starts the app in a mode)
+      if (post && typeof body?.color_vision === "string") mutable.colorVision = body.color_vision;
+      return { auto_update: true, keep_servers: true, game_folders: ["/fake/Half-Life"], notify_joins: true, notify_helpers: true, auto_backups: true, color_vision: mutable.colorVision };
     case "/api/app/storage":
       return { downloads: 120e6, pictures: 30e6, folder: "/fake/Loner-Strike" };
     case "/api/app/servers-folder":

@@ -6,7 +6,7 @@
   --deep: #262b20;
   --mp-head: "Big Shoulders Stencil Display", "Big Shoulders Stencil", Impact, sans-serif;
   --mono: "Lucida Console", Monaco, "DejaVu Sans Mono", ui-monospace, monospace;
-  --bad2: #f2b09a;
+  --bad2: var(--cvd-bad, #f2b09a);
 }
 .mp { container-type: inline-size; }
 .mp h1, .mp h2, .mp h3, .mp p, .mp ul, .mp ol, .mp figure, .mp-nc h3, .mp-nc p, .mp-nc ul { margin: 0; padding: 0; }

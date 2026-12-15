@@ -34,7 +34,14 @@ fn forbidden() -> Reply {
 
 async fn api_prefs() -> Json<Value> {
     let s = load_settings();
-    Json(json!({"auto_update": !s.manual_updates, "keep_servers": s.keep_servers, "game_folders": s.game_folders, "notify_joins": !s.mute_joins, "notify_helpers": !s.mute_helpers, "auto_backups": !s.no_auto_backups}))
+    Json(prefs_json(&s))
+}
+
+/// Color vision modes (Settings › Accessibility; the app page's cvd.ts has the palettes)
+pub const COLOR_VISION: &[&str] = &["normal", "deuteranopia", "protanopia", "tritanopia"];
+
+fn prefs_json(s: &crate::app_api::Settings) -> Value {
+    json!({"auto_update": !s.manual_updates, "keep_servers": s.keep_servers, "game_folders": s.game_folders, "notify_joins": !s.mute_joins, "notify_helpers": !s.mute_helpers, "auto_backups": !s.no_auto_backups, "color_vision": s.color_vision.as_deref().unwrap_or("normal")})
 }
 
 #[derive(Deserialize)]
@@ -44,13 +51,21 @@ struct PrefsReq {
     notify_joins: Option<bool>,
     notify_helpers: Option<bool>,
     auto_backups: Option<bool>,
+    /// one of COLOR_VISION
+    color_vision: Option<String>,
 }
 
 async fn api_prefs_set(headers: HeaderMap, Json(req): Json<PrefsReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
+    if req.color_vision.as_deref().is_some_and(|v| !COLOR_VISION.contains(&v)) {
+        return fail(Msg::new("prefs.unknownColorVision", "Unknown color vision mode: use normal, deuteranopia, protanopia or tritanopia."));
+    }
     let s = edit_settings(|s| {
+        if let Some(v) = req.color_vision.as_deref() {
+            s.color_vision = (v != "normal").then(|| v.to_string());
+        }
         if let Some(v) = req.auto_update {
             s.manual_updates = !v;
         }
@@ -67,7 +82,7 @@ async fn api_prefs_set(headers: HeaderMap, Json(req): Json<PrefsReq>) -> Reply {
             s.no_auto_backups = !v;
         }
     });
-    ok(json!({"auto_update": !s.manual_updates, "keep_servers": s.keep_servers, "game_folders": s.game_folders, "notify_joins": !s.mute_joins, "notify_helpers": !s.mute_helpers, "auto_backups": !s.no_auto_backups}))
+    ok(prefs_json(&s))
 }
 
 // ---- phones -----------------------------------------------------------------------
@@ -323,7 +338,7 @@ pub(crate) const SETUP_SKIP: &[&str] = &[
     "panel_rcon.txt", "panel_rcon.ini", "owner_claim.txt", "owner_claim.ini", "owner_claimed.txt", "owner_claimed.ini", "owner_passwords.ini", "answers.txt", "answers.ini", "status.json", "seen.json", "seen.log", "seen.log.reading", "friends.cfg", "navqueue.txt",
     "stats.json", "stats.json.part", "playtime.txt", "reports.json", "matches.json", "scrim_status.json", "recent.txt", "bots.txt",
     "current.txt", "premode.txt", "lastmap.txt", "session.txt", "lastpreset.txt", "crashmap.txt", "reloadnote.txt",
-    "modestart.txt", "safemode.txt",
+    "modestart.txt", "safemode.txt", "content_left_out.txt",
 ];
 
 /// Separates the files machine_setup_files prints.
@@ -431,6 +446,15 @@ mod tests {
         for bad in ["", "https://", "file:///etc/passwd", "javascript:alert(1)", "steam://connect/1.2.3.4", "https://a b", "https://a\nb", "https://x\"y", "https:///x", "ftp://x"] {
             assert!(!openable(bad), "{bad}");
         }
+    }
+
+    #[test]
+    fn color_vision_in_the_prefs() {
+        let mut s = crate::app_api::Settings::default();
+        assert_eq!(prefs_json(&s)["color_vision"], "normal");
+        s.color_vision = Some("tritanopia".into());
+        assert_eq!(prefs_json(&s)["color_vision"], "tritanopia");
+        assert_eq!(COLOR_VISION, ["normal", "deuteranopia", "protanopia", "tritanopia"]);
     }
 
     #[test]

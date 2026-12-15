@@ -241,7 +241,7 @@ function Step({ clan, label, state, score }: { clan?: ClanLike; label: string; s
   return (
     <li className={`lg-step ${state}`} title={clan?.name}>
       <span className="lg-step-lg">{clan ? <Crest clan={clan} size={34} /> : <span className="lg-q">?</span>}</span>
-      <span className={score ? `lg-step-score ${score}` : ""}>{label}</span>
+      <span className={score ? `lg-step-score ${score}` : ""}>{label}{score && <span className="cvd-only" aria-hidden="true">{score === "won" ? " \u2713" : " \u2715"}</span>}</span>
     </li>
   );
 }

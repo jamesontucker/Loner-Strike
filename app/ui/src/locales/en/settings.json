@@ -80,6 +80,28 @@
     "turningOn": "Turning on phone access…",
     "turningOff": "Turning off phone access…"
   },
+  "access": {
+    "title": "Accessibility",
+    "colorVision": "Color vision",
+    "colorVisionNote": "Colors that stay apart for your eyes, plus shapes and words wherever color alone told you something: won and lost rounds, good and bad, status dots, team colors and charts. On this computer and your phone.",
+    "cvOff": "Usual colors",
+    "cvOffNote": "Loner-Strike's own olive and gold colors.",
+    "cvDeut": "Red-green (deuteranopia)",
+    "cvDeutNote": "Green and red look alike. The most common kind. Blue means good, orange means bad.",
+    "cvProt": "Red-green (protanopia)",
+    "cvProtNote": "Red looks dark and close to green. Blue means good, orange means bad.",
+    "cvTrit": "Blue-yellow (tritanopia)",
+    "cvTritNote": "Blue and green look alike, and so do yellow and pink. Teal means good, red means bad.",
+    "preview": "How it looks:",
+    "wonLost": "won, lost",
+    "running": "running",
+    "trouble": "needs a look",
+    "good": "good",
+    "bad": "bad",
+    "terrorists": "Terrorists",
+    "cts": "Counter-Terrorists",
+    "saving": "Saving color vision…"
+  },
   "app": {
     "title": "App",
     "loadFailed": "Couldn't load these settings.",

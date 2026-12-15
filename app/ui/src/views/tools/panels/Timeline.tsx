@@ -7,11 +7,13 @@ import { useTools } from "../../../stores/tools";
 import { stateAt, type Replay } from "../overlays";
 import { TEAM_COLOUR } from "../viewer/ReplayLayer";
 import { tr, type Vars } from "../../../i18n";
+import { cvdKey, cvdWords, useCvd } from "../../../cvd";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
 
 const SPEEDS = [1, 2, 4, 8, 16];
 
 export function Timeline({ replay }: { replay: Replay }) {
+  const cvd = useCvd();
   const time = useTools((s) => s.time);
   const playing = useTools((s) => s.playing);
   const speed = useTools((s) => s.speed);
@@ -91,7 +93,7 @@ export function Timeline({ replay }: { replay: Replay }) {
         <input type="range" aria-label={tx("time")} min={replay.start} max={replay.end} step={0.1} value={Math.min(replay.end, Math.max(replay.start, time))} onChange={(e) => setTime(Number(e.target.value))} />
       </div>
       <PlaylistStrip replay={replay} />
-      <p className="small-note muted">{tx("redMarksKillsPink")}</p>
+      <p className="small-note muted">{tx(cvdKey("redMarksKillsPink", cvd), cvdWords(cvd))}</p>
       <h4>{tx("players")}</h4>
       <ul className="tools-links tools-players">
         {players.map((p) => {

@@ -83,7 +83,7 @@ export function buildMenu(view: View, t: T): MenuItem[] {
 const WEB_NAMES: Record<string, string> = { "m-site": "menu.ourSite", "m-forum": "menu.forums", "m-thread": "menu.forums", "m-news": "fragwire.net", "m-hltv": "menu.hltv", "m-rivalsite": "browser.rivalSites", "m-claim": "menu.claim" };
 
 /** "Basement Heroes › Team › Transfers": each step with where it goes (the last one is the page) */
-export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage: string, readyStep: number, anchor = ""): { label: string; go?: string }[] {
+export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage: string, readyStep: number, anchor = "", whyOutcome?: "won" | "lost" | "tied"): { label: string; go?: string }[] {
   const c = view.career;
   const parent = menuParent(tab);
   const item = items.find((i) => i.id === (readyStep >= 0 ? "week" : parent));
@@ -94,7 +94,7 @@ export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage
     out.push({ label: `${readyStep + 1}. ${t(`home.steps.${READY[readyStep]}.name`)}` });
   } else if (parent === "week" && (tab === "result" || tab === "why")) {
     out.push({ label: t("menu.result"), go: tab === "why" ? "result" : undefined });
-    if (tab === "why") out.push({ label: t("menu.why") });
+    if (tab === "why") out.push({ label: t(whyOutcome === "won" ? "menu.whyWon" : whyOutcome === "tied" ? "menu.whyTied" : "menu.why") });
   } else if (parent === "browser") {
     const k = WEB_NAMES[webPage] ?? "menu.ourSite";
     out.push({ label: k.includes(".") ? t(k) : k });

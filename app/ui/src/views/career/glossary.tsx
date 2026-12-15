@@ -1,8 +1,9 @@
 // Words a newcomer to 2004 Counter-Strike won't know (mockup v5): a dotted underline, and a tap
 // or hover explains it. Any tab can use it: <Term k="scrim">Scrims</Term>. The texts are in
 // career.json under "glossary".
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useT } from "../../i18n";
+import { zoom } from "../../ui";
 import "./glossary.css";
 
 /** the words explained */
@@ -13,6 +14,24 @@ export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
   const { t } = useT("career");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
+  const pop = useRef<HTMLSpanElement>(null);
+  // kept inside the window: moved left when it would stick out on the right (a word near a
+  // small screen's edge), and above the word when there's no room below
+  useLayoutEffect(() => {
+    const el = pop.current;
+    if (!open || !el) return;
+    el.style.left = "";
+    el.style.top = "";
+    el.style.bottom = "";
+    const z = zoom(), r = el.getBoundingClientRect(), w = window.innerWidth, h = window.innerHeight;
+    if (r.right > w - 8) el.style.left = `${Math.min(0, (w - 8 - r.right) / z)}px`;
+    if (r.left < 8 && r.right <= w - 8) el.style.left = `${(8 - r.left) / z}px`;
+    const word = box.current?.getBoundingClientRect();
+    if (r.bottom > h - 8 && word && word.top - r.height - 6 > 8) {
+      el.style.top = "auto";
+      el.style.bottom = "calc(100% + 6px)";
+    }
+  }, [open]);
   const id = `term${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const text = t(`glossary.${k}.text`);
   useEffect(() => {
@@ -32,7 +51,7 @@ export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
         {children ?? t(`glossary.${k}.word`)}
       </button>
       {open && (
-        <span className="gl-pop" role="tooltip" id={id}>
+        <span className="gl-pop" role="tooltip" id={id} ref={pop}>
           {text}
         </span>
       )}

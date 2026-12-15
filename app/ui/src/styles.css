@@ -616,7 +616,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .dead .prow { opacity: .55; }
 .hp { height: 6px; background: var(--bg); box-shadow: var(--sunken); border-radius: 1px; overflow: hidden; }
 .hp i { display: block; height: 100%; background: var(--ok); }
-.hp.low i { background: #d9826b; }
+.hp.low i { background: var(--cvd-loss, #d9826b); }
 .num { text-align: end; font-variant-numeric: tabular-nums; color: var(--bone-dim); font-size: 14px; }
 .flag { font-style: normal; font-size: 11px; font-weight: 700; color: var(--signal-ink); background: var(--signal); padding: 0 5px; margin-inline-start: 6px; border-radius: 2px; }
 .pactions { padding: 8px 2px 12px; display: grid; gap: 8px; }
@@ -1090,7 +1090,8 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .mod .row > .small-note { flex-basis: 100%; }
 
 /* ---- one server's page ---------------------------------------------------------- */
-.server-top { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--bevel-lo); }
+.server-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--bevel-lo); }
+.server-top .row.between > div:first-child { min-width: 0; }
 .link.back { margin: 0; padding: 0; justify-self: start; }
 .server-title { font-size: 28px; }
 .live.inline { display: inline-flex; font-size: inherit; }
@@ -1219,6 +1220,9 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
   input, textarea, select { font-size: 16px; }
   .upkeep li { flex-direction: column; align-items: stretch; }
   .server-top .row.between { gap: 10px; }
+  /* (C23) the name and state line wrap on a phone instead of pushing the page sideways */
+  .server-top p.muted span { white-space: normal !important; }
+  .server-title { overflow-wrap: anywhere; }
 }
 /* touch screens of any size (tablets are wider than the phone layout): 44px targets */
 @media (pointer: coarse) {
@@ -2585,3 +2589,14 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 }
 .play-bases { padding-inline: 14px; margin-top: 4px; max-width: 860px; }
 .play-bases-busy { display: flex; align-items: center; gap: 6px; }
+
+/* E5 (LeftOut.tsx): what the game left out on the last map, each with why and what to do */
+.left-out { display: grid; gap: 10px; align-items: start; }
+.left-out-head p { margin: 2px 0 0; }
+.left-out-more > summary { cursor: pointer; font-weight: 600; color: var(--signal); }
+.left-out-more[open] > summary { margin-bottom: 8px; }
+.left-out-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.left-out-list li { display: grid; gap: 3px; padding: 8px 10px; background: var(--bg); box-shadow: var(--sunken); border-inline-start: 3px solid var(--warn); }
+.left-out-list li p { margin: 0; }
+.left-out-list li .mono { overflow-wrap: anywhere; }
+.left-out-list li .btn { justify-self: start; margin-top: 4px; }

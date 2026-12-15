@@ -180,6 +180,7 @@
   "secs": "{{sec}} s",
   "perfTitle": "Performance",
   "perfHelp": "How fast the server ran, from the bot brain's own timing every 10 seconds. Bars: the slowest 1% of frames (green) and the slowest frame (gray, red over 33 ms). Plugins aren't timed one by one.",
+  "perfHelp_cvd": "How fast the server ran, from the bot brain's own timing every 10 seconds. Bars: the slowest 1% of frames ({{good}}) and the slowest frame (gray; {{bad}} and striped over 33 ms). Plugins aren't timed one by one.",
   "perfSmooth": "Smooth: 99% of frames under {{p99}}, slowest {{max}}.",
   "perfSomeSpikes": "Mostly smooth, with a few spikes: 99% of frames under {{p99}}, slowest {{max}}.",
   "perfHitches": "Hitches players would feel: 99% of frames under {{p99}}, slowest {{max}}.",

@@ -44,6 +44,7 @@ import "./weapons.css";
 import { gameLanguage, hasText, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { ShareButton } from "../../../share/ShareButton";
 import { weaponCard } from "../../../share/creations";
+import { LeftOutNotice } from "../../LeftOut";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 const WeaponPreview = lazy(() => import("./WeaponPreview"));
@@ -464,6 +465,8 @@ export default function Weapons() {
   return (
     <div className="cs ws tl-page">
       <StudioPlayAction tool="weapons" play={playAction} />
+      {/* E5: a weapon's model or sound the game left out on the last map */}
+      <LeftOutNotice own only="weapons" open />
       <DraftBanner<{ game?: string; list?: Weapon[]; modes?: Record<string, Offer[]> }>
         tool="weapons"
         hidden={dirty}

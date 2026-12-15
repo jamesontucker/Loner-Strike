@@ -48,7 +48,7 @@
 .lg-step.future .lg-step-lg > .lg-q { filter: none; }
 .lg-step.now .lg-step-lg { outline: 2px solid var(--signal); outline-offset: 1px; }
 .lg-step > span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
-.lg-step-score.lost { color: #e9a066; }
+.lg-step-score.lost { color: var(--cvd-bad, #e9a066); }
 .lg-q { width: 34px; height: 34px; border: 2px dashed #66705c; display: grid; place-items: center; color: #a5ae99; font-weight: 700; }
 
 /* the map and the table */

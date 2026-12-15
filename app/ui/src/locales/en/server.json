@@ -1237,6 +1237,7 @@
     "openFolderFailed": "Couldn't open the folder ({{reason}}).",
     "openLinkFailed": "Couldn't open the link ({{reason}}).",
     "setupRunning": "Wait for setup to finish first.",
+    "unknownColorVision": "Unknown color vision mode: use normal, deuteranopia, protanopia or tritanopia.",
     "unknownSection": "Unknown section."
   },
   "remote": {
@@ -2432,6 +2433,8 @@
       },
       "carvedBrushes_one": "Carved {{count}} brush.",
       "carvedBrushes_other": "Carved {{count}} brushes.",
+      "collisionBrushes_one": "Turned {{count}} collision box into brushes. Its Collision is now Custom: change the brushes as you like.",
+      "collisionBrushes_other": "Turned {{count}} collision boxes into brushes. Their Collision is now Custom: change the brushes as you like.",
       "components": {
         "couldntMakeTheComponentsFolder": "Couldn't make the components folder ({{reason}}).",
         "couldntReadWhy": "Couldn't read it ({{reason}}).",
@@ -2497,8 +2500,10 @@
         "pointfileTooBigLeak": "That pointfile is too big to be a leak line.",
         "theresNoLeakLine": "There's no leak line in that file."
       },
+      "noCollisionBox": "None of these has an automatic collision box (Collision: Box) with a model Loner-Strike could read.",
       "pickABrushFirst": "Pick a brush first.",
       "pickAFaceFirst": "Pick a face first.",
+      "pickAModel": "Pick a model first.",
       "pickAProblemToFix": "Pick a problem to fix.",
       "pickSomethingToDeleteFirst": "Pick something to delete first.",
       "pickSomethingToGroupFirst": "Pick something to group first.",

@@ -47,6 +47,7 @@
 .compile-stage-name, .compile-step-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compile-stage-time, .compile-step-time { text-align: right; font-variant-numeric: tabular-nums; }
 .compile-stage-state, .compile-step-state { font-size: 12px; }
+.compile-stage-what { grid-column: 1 / -1; white-space: normal; line-height: 1.3; }
 .compile-stage.is-running, .compile-step.is-running { color: var(--bone); }
 .compile-stage.is-running .compile-stage-name, .compile-step.is-running .compile-step-name { color: var(--bone); font-weight: 700; }
 .compile-stage.is-waiting, .compile-step.is-waiting { opacity: 0.6; }

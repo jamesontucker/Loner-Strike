@@ -236,6 +236,17 @@ function DefField({ e, def, value, all }: { e: DocEntity; def: FgdKey; value: st
         {!known && v && <option value={v}>{v}</option>}
       </select>
     );
+    // (C10) a model's automatic collision box as real brushes to shape by hand (Collision: Custom)
+    if (def.name === "ls_collision" && /^box/.test(v || def.default || "")) {
+      control = (
+        <>
+          {control}
+          <button type="button" className="btn small" title={tr("editor:entityForm.collisionBrushesNote")} onClick={() => void useEditor.getState().cmd({ op: "collision_brushes", entities: [e.id] })}>
+            {tr("editor:entityForm.collisionBrushes")}
+          </button>
+        </>
+      );
+    }
   } else {
     const isNum = def.type === "integer" || def.type === "float";
     const isColour = def.type === "color255";

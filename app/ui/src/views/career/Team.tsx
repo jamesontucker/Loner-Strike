@@ -9,6 +9,7 @@
 import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactElement, type ReactNode } from "react";
 import { postJson, useActions } from "../../api";
 import { hasText, tr, useT } from "../../i18n";
+import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Info, useToast } from "../../ui";
 import { clanLogo, Crest, tagOf } from "./art";
 import { CT_MODELS, Lineup3D, modelOf, Portrait, T_MODELS } from "./models";
@@ -577,6 +578,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
 // ---- the lines ---------------------------------------------------------------------------------
 
 function Wires({ ties, at, w, phone, label, name }: { ties: Tie[]; at: (id: string) => { x: number; y: number }; w: number; phone: boolean; label: (t: Tie) => string; name: (id: string) => string }) {
+  const cvd = useCvd();
   const used: [number, number][] = [];
   const paths: ReactElement[] = [];
   const labels: ReactElement[] = [];
@@ -602,7 +604,7 @@ function Wires({ ties, at, w, phone, label, name }: { ties: Tie[]; at: (id: stri
       }
       path += `L${X} ${Y}`;
     }
-    const color = good ? "#c3d49b" : "#e0785a";
+    const color = good ? cvdColor("good", "#c3d49b", cvd) : cvdColor("bad", "#e0785a", cvd);
     paths.push(
       <g key={n}>
         <path d={path} fill="none" stroke="#1a1e14" strokeWidth={6} opacity={0.6} />

@@ -216,10 +216,24 @@ pub fn port_of(me: &Entry, all: &[Entry]) -> u16 {
 /// The port shown before the service is installed: the one Install will take, so also
 /// passing over ports something already listens on at the machine (asked over SSH, at most
 /// once a minute per server). Once installed, the one it has.
+/// The port each server's form last showed before its service was installed (preview_port), and
+/// when: Install takes that one while it's still free (C10: the form showed 8091, Install took 8092).
+static SEEN: std::sync::Mutex<Option<std::collections::HashMap<String, (std::time::Instant, u16)>>> = std::sync::Mutex::new(None);
+
+/// The port the form showed for a server not installed yet, if it showed one.
+fn shown_port(id: &str) -> Option<u16> {
+    SEEN.lock().unwrap_or_else(|x| x.into_inner()).as_ref().and_then(|m| m.get(id)).map(|(_, p)| *p)
+}
+
+/// The first install's port: the one the form showed while nothing took it since, else the next free one.
+fn install_port(me: &Entry, all: &[Entry], busy: &std::collections::BTreeSet<u16>, shown: Option<u16>) -> Option<u16> {
+    let taken: Vec<u16> = all.iter().filter(|o| same_machine(me, o)).filter_map(|o| o.web_status.port).collect();
+    let control = crate::control::agent::PORT_OFFSET;
+    shown.filter(|p| (FIRST_PORT..=LAST_PORT).contains(p) && !taken.contains(p) && !busy.contains(p) && !busy.contains(&p.saturating_add(control))).or_else(|| pick_port(me, all, busy))
+}
+
 fn preview_port(e: &Entry, all: &[Entry]) -> u16 {
-    use std::collections::HashMap;
     use std::time::Instant;
-    static SEEN: std::sync::Mutex<Option<HashMap<String, (Instant, u16)>>> = std::sync::Mutex::new(None);
     let (Some(r), None) = (e.remote.as_ref(), e.web_status.port) else { return port_of(e, all) };
     if let Some((at, p)) = SEEN.lock().unwrap_or_else(|x| x.into_inner()).as_ref().and_then(|m| m.get(&e.id).copied()) {
         if at.elapsed() < Duration::from_secs(60) {
@@ -227,7 +241,7 @@ fn preview_port(e: &Entry, all: &[Entry]) -> u16 {
         }
     }
     let p = match crate::remote::listening(r) {
-        Ok((_, tcp)) => pick_port(e, all, &tcp).unwrap_or_else(|| port_of(e, all)),
+        Ok((_, tcp)) => install_port(e, all, &tcp, shown_port(&e.id)).unwrap_or_else(|| port_of(e, all)),
         Err(_) => return port_of(e, all),
     };
     SEEN.lock().unwrap_or_else(|x| x.into_inner()).get_or_insert_with(Default::default).insert(e.id.clone(), (Instant::now(), p));
@@ -1057,11 +1071,12 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
         // a service turned on for the first time: its port (and its shared control's) also
         // checked against what listens on the machine now, a server the app doesn't know or
         // another program
+        let shown = e.web_status.port.is_none().then(|| shown_port(&id)).flatten();
         if s.enabled && e.web_status.port.is_none() {
             if let Some(r) = &e.remote {
                 let (_, tcp) = crate::remote::listening(r)?;
                 let probe = Entry { web_status: s.clone(), ..e.clone() };
-                s.port = Some(pick_port(&probe, &all, &tcp).ok_or_else(|| crate::i18n::Msg::new("webstatus.everyPortStatusService", "Every port the status service can use on this machine is taken.").en())?);
+                s.port = Some(install_port(&probe, &all, &tcp, shown).ok_or_else(|| crate::i18n::Msg::new("webstatus.everyPortStatusService", "Every port the status service can use on this machine is taken.").en())?);
             }
         }
         let token = (!req.token.trim().is_empty()).then(|| clean_token(&req.token)).transpose()?;
@@ -1126,7 +1141,8 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
             }
         }
         // a port that had to move: a tunnel's hostname in Cloudflare must follow it
-        let moved = e.web_status.port.is_some_and(|p| Some(p) != s.port);
+        // (or the first install's, when it isn't the one the form showed)
+        let moved = e.web_status.port.or(shown).is_some_and(|p| s.port.is_some() && Some(p) != s.port);
         Ok(json!({"ok": true, "port": s.port, "port_moved": moved}))
     })
     .await
@@ -1169,6 +1185,26 @@ mod tests {
             v["remote"] = json!({"host": h, "key": "/k"});
         }
         serde_json::from_value(v).unwrap()
+    }
+
+    /// C10: Install takes the port the form showed while it's still free, so the form and the
+    /// service agree; a port taken since (or its control port) moves on to the next free one.
+    #[test]
+    fn install_takes_the_port_the_form_showed() {
+        let me = server("b", Some("box"));
+        let mut other = server("a", Some("box"));
+        other.web_status.port = Some(FIRST_PORT);
+        let all = vec![other, me.clone()];
+        let none = std::collections::BTreeSet::new();
+        assert_eq!(install_port(&me, &all, &none, None), Some(FIRST_PORT + 1));
+        assert_eq!(install_port(&me, &all, &none, Some(FIRST_PORT + 3)), Some(FIRST_PORT + 3));
+        // what the form showed is busy now (or its shared control port is): the next free one
+        let busy: std::collections::BTreeSet<u16> = [FIRST_PORT + 3].into();
+        assert_eq!(install_port(&me, &all, &busy, Some(FIRST_PORT + 3)), Some(FIRST_PORT + 1));
+        let control: std::collections::BTreeSet<u16> = [FIRST_PORT + 3 + crate::control::agent::PORT_OFFSET].into();
+        assert_eq!(install_port(&me, &all, &control, Some(FIRST_PORT + 3)), Some(FIRST_PORT + 1));
+        // another server's port is never taken
+        assert_eq!(install_port(&me, &all, &none, Some(FIRST_PORT)), Some(FIRST_PORT + 1));
     }
 
     #[test]
