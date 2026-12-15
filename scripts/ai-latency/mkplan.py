@@ -42,7 +42,9 @@ def main():
     rnd.shuffle(q)
     plan = [['warm', 's_follow', 12], ['warm', 's_q_map', 14]]
     for a, b in zip(o, q):
-        plan.append(['order', a, base.get('gap_order', 13)])
+        # (only=question: more questions, for runs short of answers said out loud)
+        if base.get('only') != 'question':
+            plan.append(['order', a, base.get('gap_order', 13)])
         plan.append(['question', b, base.get('gap_question', 15)])
     base['plan'] = plan
     json.dump(base, open(out, 'w'), indent=1)

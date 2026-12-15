@@ -90,9 +90,9 @@ pub const SPECS: [Spec; 8] = [
         model: "Qwen3.5 0.8B, trained for bot chat",
         disk: ai_size(true),
         min: Need { threads: 4, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
-        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: true },
+        rec: Need { threads: 8, ram_gb: 8, vram_gb: 1, gpu: "optional", estimated: false },
         weaker: "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines.",
-        measured: &["Ryzen 9 3950X (2-4 threads): 1.1 s a reply, 2.5 s median in a real match", "M3 Max (Metal): about 0.1 s", "Memory while it runs: about 1.6 GB"],
+        measured: &["RTX 2080 Ti (Vulkan), everything on in a match: 0.2 s a reply, +0.9 GB of the card's memory", "Ryzen 9 3950X (2-4 threads), everything on in a match: 1.0 s a reply", "M3 Max (Metal): about 0.1 s", "Memory while it runs: about 1.6 GB"],
     },
     Spec {
         key: "ai_full",
@@ -100,9 +100,9 @@ pub const SPECS: [Spec; 8] = [
         model: "Qwen3.5 2B, trained for bot chat",
         disk: ai_size(false),
         min: Need { threads: 12, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: true },
-        rec: Need { threads: 16, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: false },
+        rec: Need { threads: 16, ram_gb: 16, vram_gb: 2, gpu: "optional", estimated: false },
         weaker: "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there.",
-        measured: &["Ryzen 9 3950X (4-8 threads): 1.4 s a reply, 2.7 s median in a real match; on 2 threads two in three asks timed out", "M3 Max (Metal): about 0.2 s", "Memory while it runs: about 2.7 GB"],
+        measured: &["RTX 2080 Ti (Vulkan), everything on in a match: 0.25 s a reply, +1.7 GB of the card's memory", "Ryzen 9 3950X (4-8 threads), everything on in a match: 1.5 s a reply; on 2 threads two in three asks timed out", "M3 Max (Metal): about 0.2 s", "Memory while it runs: about 2.7 GB"],
     },
     Spec {
         key: "voices_pack",
@@ -122,7 +122,7 @@ pub const SPECS: [Spec; 8] = [
         min: Need { threads: 4, ram_gb: 8, vram_gb: 4, gpu: "needed", estimated: true },
         rec: Need { threads: 8, ram_gb: 16, vram_gb: 6, gpu: "needed", estimated: false },
         weaker: "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. A line measured over 3 s here turns live lines back off by themselves.",
-        measured: &["RTX 2080 Ti (Vulkan): 0.5 s a line, 0.7 s in a match", "M3 Max (Metal): about 0.5 s", "Ryzen 9 3950X, processor only: about 5 s", "Not measured yet: AMD and Intel graphics cards"],
+        measured: &["RTX 2080 Ti (Vulkan): 0.5 s a line, 0.75 s in a match with everything on", "M3 Max (Metal): about 0.5 s", "Ryzen 9 3950X, processor only: about 5 s", "Not measured yet: AMD and Intel graphics cards"],
     },
     Spec {
         key: "speech_base",
@@ -130,19 +130,19 @@ pub const SPECS: [Spec; 8] = [
         model: "Whisper base",
         disk: 147_964_211,
         min: Need { threads: 4, ram_gb: 4, vram_gb: 0, gpu: "no", estimated: true },
-        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
+        rec: Need { threads: 8, ram_gb: 8, vram_gb: 0, gpu: "optional", estimated: false },
         weaker: "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up.",
-        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line"],
+        measured: &["Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line", "RTX 2080 Ti (Vulkan): about 0.05 s a short line"],
     },
     Spec {
         key: "speech_small",
         feature: "Talk to the bots (Small)",
         model: "Whisper small",
         disk: 190_085_487,
-        min: Need { threads: 16, ram_gb: 8, vram_gb: 0, gpu: "no", estimated: false },
-        rec: Need { threads: 24, ram_gb: 16, vram_gb: 0, gpu: "no", estimated: false },
-        weaker: "Below 16 threads a line takes about 2 s to be heard: Base is the better pick there.",
-        measured: &["Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line"],
+        min: Need { threads: 16, ram_gb: 8, vram_gb: 0, gpu: "optional", estimated: false },
+        rec: Need { threads: 24, ram_gb: 16, vram_gb: 1, gpu: "optional", estimated: false },
+        weaker: "Below 16 threads (and no graphics card it can use) a line takes about 2 s to be heard: Base is the better pick there.",
+        measured: &["RTX 2080 Ti (Vulkan): about 0.1 s a short line, +0.45 GB of the card's memory; 0.3 s in a match from letting go of the key to the bots having it", "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line; 1.5 s in a match from letting go of the key"],
     },
 ];
 
@@ -267,7 +267,7 @@ pub fn facts() -> Facts {
     let live = crate::features::live_fit(g.as_ref(), m.ram, card, s.bot_voices_ms.get(place).copied());
     let ai_card = |light: bool| {
         crate::smartchat::catalog::card_build_wanted()
-            && crate::smartchat::runtime::fits_card(ai_size(light), g.as_ref().map(|g| g.vram).unwrap_or(0), crate::botvoice::live::live_wanted(), crate::orders::card_bytes())
+            && crate::smartchat::runtime::fits_card(ai_size(light), g.as_ref().map(|g| g.vram).unwrap_or(0), crate::botvoice::live::live_wanted(), crate::orders::card_bytes(), crate::voice::speech_on_card())
     };
     let speech_card = crate::voice::hearing_program().is_some_and(|(_, c)| c);
     Facts { cores: m.cores, ram: m.ram, gpu: g.clone(), card, avx2: crate::voice::cpu_too_old().is_none(), orders_ms, orders_place, big_offered: big.is_some(), big_fits, live, ai_card: (ai_card(true), ai_card(false)), speech_card }

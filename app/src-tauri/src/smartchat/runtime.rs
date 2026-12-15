@@ -303,24 +303,38 @@ pub fn server_args(mode: catalog::PromptMode, slots: usize, t: usize, tb: usize)
     a.into_iter().chain(["-t".into(), t.to_string(), "-tb".into(), tb.to_string()]).collect()
 }
 
-/// What the card holds besides AI Conversation while a game is played here (bytes, measured on the
-/// RTX 2080 Ti with everything on, docs AI-LATENCY-2.0.md): the game itself, live voice lines when
-/// they're on, the order model (its file and its buffers).
+/// What the card holds besides AI Conversation while a game is played here (measured on the RTX 2080
+/// Ti, ~/loner-strike-bench/AI-LATENCY-2.0.md): the game and the desktop (estimated: the desktop took
+/// 0.9 GB there), live voice lines (ls-tts, 2 takes: 3.33 GB), the order model (its file and 130-160 MB
+/// of buffers), speech to text (Whisper Small: 0.45 GB).
 const CARD_GAME: u64 = 1536 * MB;
-pub(crate) const CARD_LIVE: u64 = 3584 * MB;
+pub(crate) const CARD_LIVE: u64 = 3456 * MB;
+pub(crate) const CARD_SPEECH: u64 = 512 * MB;
+const CARD_ORDERS_EXTRA: u64 = 192 * MB;
 const MB: u64 = 1024 * 1024;
 
-/// What a model takes on the card: its file, and its slots' memory and buffers (12 slots of 512)
+/// What the card holds before AI Conversation: the game, live lines (first: they can't run on the
+/// processor), the order model, speech to text
+fn card_others(live: bool, orders_bytes: u64, speech: bool) -> u64 {
+    CARD_GAME + if live { CARD_LIVE } else { 0 } + if orders_bytes > 0 { orders_bytes + CARD_ORDERS_EXTRA } else { 0 } + if speech { CARD_SPEECH } else { 0 }
+}
+
+/// Speech to text goes on the card when it fits beside the game, live lines and the order model
+pub(crate) fn speech_fits_card(card: u64, live: bool, orders_bytes: u64) -> bool {
+    card >= card_others(live, orders_bytes, true)
+}
+
+/// What a model takes on the card: its file, and its slots' memory and buffers (12 slots of 512: Light
+/// took its file + 330 MB, Full + 340 MB)
 pub(crate) fn card_need(model_bytes: u64) -> u64 {
-    model_bytes + model_bytes / 4 + 512 * MB
+    model_bytes + 384 * MB
 }
 
 /// The model goes on the card only when everything else on it still fits beside it: live lines (which
-/// can't run on the processor) and the order model come first, and a card too small for all of them
-/// keeps AI Conversation on the processor, as before.
-pub(crate) fn fits_card(model_bytes: u64, card: u64, live: bool, orders_bytes: u64) -> bool {
-    let others = CARD_GAME + if live { CARD_LIVE } else { 0 } + if orders_bytes > 0 { orders_bytes + orders_bytes / 2 } else { 0 };
-    card >= others + card_need(model_bytes)
+/// can't run on the processor), the order model and speech to text come first, and a card too small for
+/// all of them keeps AI Conversation on the processor, as before.
+pub(crate) fn fits_card(model_bytes: u64, card: u64, live: bool, orders_bytes: u64, speech: bool) -> bool {
+    card >= card_others(live, orders_bytes, speech) + card_need(model_bytes)
 }
 
 /// Where it goes here: (on the card, llama-server's arguments for it). `card_build`: the exe is the
@@ -333,7 +347,7 @@ pub(crate) fn placement(m: &Model, card_build: bool) -> (bool, Vec<String>) {
         return (false, vec![]);
     }
     let vram = crate::features::gpu().map(|g| g.vram).unwrap_or(0);
-    if fits_card(m.size, vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes()) {
+    if fits_card(m.size, vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes(), crate::voice::speech_on_card()) {
         (true, vec!["-ngl".into(), "all".into()])
     } else {
         // (the card's build on the processor alone: no layers, and nothing put on the card for it)
@@ -481,17 +495,20 @@ mod tests {
         let light = catalog::model("loner-chatty-light-v5").unwrap().size;
         let full = catalog::model("loner-chatty-full-v5").unwrap().size;
         let (small, big) = (crate::orders::SMALL.bytes, crate::orders::BIG.bytes);
-        // the measured PC: 11 GB, live lines and the big order model on, Full too
-        assert!(fits_card(full, 11 * gb, true, big));
+        // the measured PC: 11 GB, live lines, the big order model and speech on the card, Full too
+        assert!(fits_card(full, 11 * gb, true, big, true));
         // a 6 GB card with live lines: they keep it, AI Conversation stays on the processor
-        assert!(!fits_card(light, 6 * gb, true, small));
+        assert!(!fits_card(light, 6 * gb, true, small, true));
         // without live lines it has room
-        assert!(fits_card(full, 6 * gb, false, small));
+        assert!(fits_card(full, 6 * gb, false, small, true));
         // a 4 GB card: Light, not Full; a 2 GB one neither
-        assert!(fits_card(light, 4 * gb, false, small) && !fits_card(full, 4 * gb, false, small));
-        assert!(!fits_card(light, 2 * gb, false, small));
-        // 8 GB with everything on: both fit
-        assert!(fits_card(full, 8 * gb, true, small) && fits_card(light, 8 * gb, true, big));
+        assert!(fits_card(light, 4 * gb, false, small, false) && !fits_card(full, 4 * gb, false, small, true));
+        assert!(!fits_card(light, 2 * gb, false, small, false));
+        // 8 GB with everything on: Full beside the small order model, Light beside the big one; not Full and the big one
+        assert!(fits_card(full, 8 * gb, true, small, true) && fits_card(light, 8 * gb, true, big, true));
+        assert!(!fits_card(full, 8 * gb, true, big, true));
+        // speech: beside live lines on a 6 GB card, not on a 4 GB one
+        assert!(speech_fits_card(6 * gb, true, small) && !speech_fits_card(4 * gb, true, small));
     }
 
     #[test]

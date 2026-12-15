@@ -271,14 +271,22 @@ pub(crate) fn program(base: &str, crate_dir: &str) -> Option<PathBuf> {
 static VK_FAILED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Whisper on the graphics card is worth trying here: Windows or Linux with Vulkan's loader (the card's
-/// driver puts it there) and a card with memory of its own (2 GB or more), unless that build already
-/// failed this session. LONER_STRIKE_VOICE_CPU=1 keeps it on the processor (measuring).
+/// driver puts it there) and room on the card beside the game, live lines and the order model
+/// (smartchat::runtime::speech_fits_card), unless that build already failed this session.
+/// LONER_STRIKE_VOICE_CPU=1 keeps it on the processor (measuring).
 fn card_wanted() -> bool {
     !cfg!(target_os = "macos")
         && !VK_FAILED.load(std::sync::atomic::Ordering::SeqCst)
         && std::env::var_os("LONER_STRIKE_VOICE_CPU").is_none()
         && crate::botvoice::live::card_here()
-        && crate::features::gpu().is_some_and(|g| !g.apple && g.vram >= 2 * 1024 * 1024 * 1024)
+        && crate::features::gpu().is_some_and(|g| {
+            !g.apple && crate::smartchat::runtime::speech_fits_card(g.vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes())
+        })
+}
+
+/// Speech to text is installed and would run on the card here (what AI Conversation leaves room for)
+pub(crate) fn speech_on_card() -> bool {
+    installed() && hearing_program().is_some_and(|(_, c)| c)
 }
 
 /// The hearing program and whether it's the card's build: ls-voice-vk (Whisper on the graphics card,

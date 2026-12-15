@@ -48,8 +48,14 @@ def main():
         f = l.split()
         if len(f) >= 5 and not l.startswith((';', '#')):
             vid[f[0]] = int(f[4])
-    ev = read_tsv(run + '/events.tsv')
-    cl = read_tsv(run + '/client.tsv')
+    # (several runs, comma separated, read as one: the same setup run twice for more answers)
+    ev, cl = [], []
+    for n, r1 in enumerate(run.split(',')):
+        for r in read_tsv(r1 + '/events.tsv'):
+            if r[1] in ('pintent', 'pchat', 'ptts') and len(r) >= 4:
+                r[2] = '%d.%s' % (n, r[2])
+            ev.append(r)
+        cl += read_tsv(r1 + '/client.tsv')
     plays = [(r[0], r[3], r[4]) for r in ev if r[1] == 'run' and r[2] == 'play']
     # proxy connections: who -> conn -> {open, req_first, resp_first, resp_end, req, resp}
     conns = {}
@@ -195,12 +201,17 @@ def report(out, ev):
         if r[1] == 'run' and r[2] == '@end':
             print('process cpu (%% of one core): %s' % r[4])
     # the card, between the first line and the last (nvidia-smi every 250 ms)
-    t0 = next((r[0] for r in ev if r[1] == 'run' and r[2] == '@start'), None)
-    t1 = next((r[0] for r in ev if r[1] == 'run' and r[2] == '@end'), None)
+    spans = []
+    for r in ev:
+        if r[1] == 'run' and r[2] == '@start':
+            spans.append([r[0], None])
+        elif r[1] == 'run' and r[2] == '@end' and spans:
+            spans[-1][1] = r[0]
+    t0 = t1 = None
     util, mem = [], []
     try:
         import datetime
-        for line in open(RUN + '/gpu.csv'):
+        for line in (l for r1 in RUN.split(',') for l in open(r1 + '/gpu.csv')):
             f = [x.strip() for x in line.split(',')]
             if len(f) < 3:
                 continue
@@ -208,7 +219,7 @@ def report(out, ev):
                 t = datetime.datetime.strptime(f[0], '%Y/%m/%d %H:%M:%S.%f').timestamp() * 1000
             except ValueError:
                 continue
-            if t0 and t1 and t0 <= t <= t1:
+            if any(a <= t <= (z or 1e18) for a, z in spans):
                 util.append(float(f[1]))
                 mem.append(float(f[2]))
     except OSError:

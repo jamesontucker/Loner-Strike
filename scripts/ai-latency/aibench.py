@@ -320,7 +320,7 @@ def main():
             i = cfg['intent']
             if i.get('exe'):
                 procs['intent'] = start([i['exe'], '--model', i['model'], '--port', str(i['port']), '--threads', str(i.get('threads', 2)),
-                                         '--gate', i['gate'], '--gpu', str(i.get('gpu', 99)), '--parent-stdin'], log, 'intent', stdin=True)
+                                         '--gate', str(i['gate']), '--gpu', str(i.get('gpu', 99)), '--parent-stdin'], log, 'intent', stdin=True)
             proxy(27790, i['port'], log, 'pintent')
             cv += ['gm_orders_veto %s' % i.get('veto', '0.95'), 'gm_orders_wait %s' % i.get('wait', '1.5'), 'gm_orders_model "127.0.0.1:27790"']
         if cfg.get('chat'):
