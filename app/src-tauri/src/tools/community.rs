@@ -2150,7 +2150,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
 /// a page says: a download that isn't on the list (or with the list unreachable) can't bring them.
 pub fn install_namespace(it: Option<&Item>) -> Result<String, String> {
     it.and_then(|i| super::creaturepack::namespace_of(i.owner_id))
-        .ok_or_else(|| crate::i18n::Msg::new("tools.community.sharedOnlyFromList", "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.").en().into())
+        .ok_or_else(|| crate::i18n::Msg::new("tools.community.sharedOnlyFromList", "Shared custom weapons, classes and creatures only install from the Loner-Strike community list, and this one isn't listed there (or the list couldn't be reached). It wasn't installed.").en())
 }
 
 /// Downloads a file from GameBanana (its own hosts only, checked against the page's MD5) and

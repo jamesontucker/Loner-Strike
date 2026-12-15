@@ -1653,7 +1653,7 @@ mod tests {
         std::fs::create_dir_all(game.join(FILE_REL).parent().unwrap()).unwrap();
         std::fs::write(game.join(FILE_REL), "[abcdefghijklmn_a]\nname = A\non_secondary = mode to=abcdefghijklmn_b\n[abcdefghijklmn_b]\nname = B\non_secondary = mode to=abcdefghijklmn_a\n").unwrap();
         let used: BTreeSet<String> = ["abcdefghijklmn_a".to_string()].into();
-        let e = bundle(&game, &graphs, &used, Some("gb123456789"), true).err().expect("refused");
+        let e = bundle(&game, &graphs, &used, Some("gb123456789"), true).expect_err("refused");
         assert!(e.contains("abcdefghijklmn_a and abcdefghijklmn_b would both be shared as gb123456789_abcdefghijkl"), "{e}");
         let b = bundle(&game, &graphs, &used, Some("gb1"), true).unwrap();
         assert_eq!(b.weapons.len(), 2);
