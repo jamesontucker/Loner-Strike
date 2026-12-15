@@ -411,13 +411,19 @@ struct ConnectReq {
     /// the game folder the server runs (cstrike or czero)
     #[serde(default)]
     game: String,
+    /// R-021: the person said yes to closing an open game that Steam can't tell to join (one
+    /// started outside Steam); without it the answer is need_restart_game and nothing closes
+    #[serde(default)]
+    restart: bool,
 }
 
-/// Joins a server: the open game is told to through Steam, otherwise the game starts on it.
-async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<ConnectReq>) -> (StatusCode, Json<Value>) {
+/// Joins a server: the open game is told to through Steam, otherwise the game starts on it. A
+/// game open outside Steam is only closed once the person said so (servers::launch_join).
+async fn api_connect(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<ConnectReq>) -> (StatusCode, Json<Value>) {
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
     }
+    let on_computer = on.is_some();
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let address = clean_address(&req.address).ok_or_else(|| crate::i18n::Msg::new("browser.thatIsntAServerAddress", "That isn't a server address.").en())?;
         let password = req.password.trim().to_string();
@@ -429,23 +435,13 @@ async fn api_connect(State(st): State<Shared>, headers: HeaderMap, Json(req): Js
         if !install.games.iter().any(|g| g == game) {
             return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{game}}, which isn't installed here.").arg("game", &(if game == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" })).en());
         }
-        remember(&address);
-        // (a game started directly can't be told to join: it's closed and started again)
-        if crate::sys::game_running() && !crate::steam::via_steam(&install.hl) {
-            crate::sys::close_game()?;
+        // (a game started directly can't be told to join: it's closed and started again, but only
+        // once the person said yes, and only from the computer: need_restart_game asks them)
+        let r = crate::servers::launch_join(&st, game, &address, Some(password).filter(|p| !p.is_empty()), false, req.restart, on_computer, Vec::new())?;
+        if r["need_restart_game"] != true {
+            remember(&address);
         }
-        if crate::sys::game_running() {
-            let url = if password.is_empty() { format!("steam://connect/{address}") } else { format!("steam://connect/{address}/{password}") };
-            crate::steam::open_steam_url(&install.hl, &url)?;
-        } else {
-            let mut args = Vec::new();
-            if !password.is_empty() {
-                args.extend(["+password".to_string(), password]);
-            }
-            args.extend(["+connect".to_string(), address]);
-            crate::steam::launch(&install.hl, if game == "czero" { "80" } else { "10" }, &args)?;
-        }
-        Ok(json!({"ok": true}))
+        Ok(r)
     })
     .await
     .unwrap_or_else(|_| Err(crate::i18n::Msg::new("browser.lonerStrikeHitAnInternal", "Loner-Strike hit an internal error. Try again.").en().into()));

@@ -2769,6 +2769,38 @@ fn color_vision_is_a_described_change() {
     }
 }
 
+/// R-053: switching off the app's own automatic updates (security fixes with them) is the
+/// person's alone; on again, and the other preferences, stay plain changes. A server's
+/// Loner-Strike updates switched off is asked about.
+#[test]
+fn switching_off_app_updates_is_the_persons() {
+    for off in [json!({"auto_update": false}), json!({"auto_update": "no"}), json!({"auto_update": 0}), json!({"auto_backups": false, "auto_update": false})] {
+        assert!(matches!(routes::policy("POST", "/api/app/prefs", &off), routes::Policy::UserOnly(_)), "{off}");
+    }
+    for plain in [json!({"auto_update": true}), json!({"auto_update": null}), json!({"auto_backups": false}), json!({"keep_servers": true})] {
+        assert_eq!(routes::policy("POST", "/api/app/prefs", &plain), routes::Policy::Change, "{plain}");
+    }
+    match routes::policy("POST", "/api/servers/s1", &json!({"auto_update": false})) {
+        routes::Policy::Ask(q) => assert!(q.contains("automatic Loner-Strike updates"), "{q}"),
+        p => panic!("{p:?}"),
+    }
+    assert_eq!(routes::policy("POST", "/api/servers/s1", &json!({"auto_update": true})), routes::Policy::Change);
+}
+
+/// R-021: joining from the server browser asks to start the game; with restart (a game open
+/// outside Steam is closed first) the question says the game closes and what's lost.
+#[test]
+fn browser_join_that_closes_the_game_says_so() {
+    let plain = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015"}));
+    let routes::Policy::Ask(q) = plain else { panic!("{plain:?}") };
+    assert!(!q.contains("close"), "{q}");
+    for restart in [json!(true), json!("yes")] {
+        let p = routes::policy("POST", "/api/browser/connect", &json!({"address": "203.0.113.7:27015", "restart": restart}));
+        let routes::Policy::Ask(q) = p else { panic!("{p:?}") };
+        assert!(q.contains("close your open game") && q.contains("unsaved"), "{q}");
+    }
+}
+
 /// Fliers through MCP (ls_creature_ver 5): creature_type_save takes the new keys by their file
 /// names (movement, cruise_height, hover_range, roost, flock, projectile, projectile_speed,
 /// projectile_sprite, volley, head_damage, anim_roost, snd_fly), writes them into creatures.ini as

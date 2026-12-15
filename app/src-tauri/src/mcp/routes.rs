@@ -881,7 +881,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/app/storage/clear", &["what"]),
     ("/api/backup/app-prefs", &["file"]),
     ("/api/backup/restore", &["file", "index", "target", "machine", "server", "name", "parts", "password", "skip_secrets", "plugin_code", "update_mods"]),
-    ("/api/browser/connect", &["address", "game", "password"]),
+    ("/api/browser/connect", &["address", "game", "password", "restart"]),
     ("/api/browser/favorite", &["address", "on"]),
     ("/api/cmd", &[]),
     ("/api/gb/add-file", &["section"]),
@@ -1270,6 +1270,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route.starts_with("/api/app/update") || route.starts_with("/api/app/remove-everything") || route == "/api/app/restart" {
         return user_only("Updating, restarting or removing Loner-Strike is off limits to agents.");
     }
+    // R-053: switching the app's own updates off stops security fixes too (on again is plain)
+    if route == "/api/app/prefs" && method == "POST" && given("auto_update") && b("auto_update") != Some(&Value::Bool(true)) {
+        return user_only("Switching off Loner-Strike's automatic updates is off limits to agents.");
+    }
     // P5: a Discord owner code makes whoever types it the server's owner on Discord
     if route == "/api/roles/server/:id/owner-code" {
         return user_only("A server's Discord owner code is the owner's alone (it makes whoever types it the owner).");
@@ -1496,6 +1500,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         if given("extra_folders") {
             asks.push("change which other folders on its machine the server's game may read (a hacked game could read what's in them)");
         }
+        // (R-053: a server's Loner-Strike updates off stops its security fixes too)
+        if given("auto_update") && b("auto_update") != Some(&Value::Bool(true)) && route == "/api/servers/:id" {
+            asks.push("switch off automatic Loner-Strike updates for this server (security fixes stop reaching it too)");
+        }
         if given("dismiss_suggested") {
             asks.push("put aside the folders found linked from the server's folder (offered to you to allow)");
         }
@@ -1598,6 +1606,10 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             what.push_str("; and download the shared custom weapons and classes it uses");
         }
         return Policy::Ask(what);
+    }
+    // R-021: a game open outside Steam can't be told to join, so joining closes it first
+    if route == "/api/browser/connect" && on("restart") {
+        return Policy::Ask("close your open game (it wasn't started by Steam, so it can't switch servers: anything unsaved in it is lost, and anyone in a game you're hosting is dropped), then start it again and join a server on the internet".into());
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
@@ -2327,7 +2339,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/mods/plugins", "the person's own AMX Mod X plugins in the game"),
     ("/api/navs", "teaching bots maps (nav learning) and sending navs to servers"),
     ("/api/mapcopy", "copying maps between the game and servers"),
-    ("/api/browser", "the server browser"),
+    ("/api/browser", "the server browser. POST /api/browser/connect {address, password?, game?} joins a server; when the open game wasn't started by Steam it answers need_restart_game and nothing closes: send it again with restart true (asked: the game is closed first)"),
     ("/api/backup", "backups (export uses a save dialog; restore asks)"),
     ("/api/setup", "setup: scan, job progress; installing or removing named add-ons asks"),
     ("/api/share", "sharing (reading only)"),
