@@ -65,10 +65,12 @@ The full list:
 - Bots tell where enemies are in team chat only, and only in modes where places matter. <!-- confirm after bench -->
 - Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
+- Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order gets its answer in under 2.
 
 ### AI Conversation
 - Bots can write their own replies with Loner-Strike's own model, in your game and on your servers. It runs on your computer or server.
 - Two models: Light (550 MB, English) is fast and fine on most PCs. Full (1.3 GB, eight languages) is better company and needs a strong PC. A tag shows which fits yours.
+- Windows: the model runs on the graphics card when it fits there beside the game.
 - When the model is slow, stops or writes something odd (off topic, rude when bots can't be, or claiming things from after the 1.6 days), bots say a written line. A model that stops starts again by itself.
 - Bots live in the 1.6 days: ask about CS2 or Discord and they've never heard of it, each in their own way.
 - Someone who shares bad news gets an answer in that bot's own way, kind or rough, but never a joke at their expense. Someone who sounds really down always gets a plain, kind line.
@@ -80,6 +82,8 @@ The full list:
 - Voice no longer turns small talk into orders. "Guys", "everyone" and "you two" reach the whole group.
 - Push to talk hears you over game sound and on a quiet microphone. <!-- confirm after bench -->
 - Windows: each line is heard much faster.
+- A line is heard as soon as you let go of the talk key.
+- Windows and Linux: speech to text runs on the graphics card when there's room on it.
 
 ### Languages
 - The app in 45 languages, right-to-left ones included. The game's menus and messages follow the one you pick.
