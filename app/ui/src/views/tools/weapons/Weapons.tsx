@@ -130,7 +130,12 @@ export default function Weapons() {
     };
   }, [list]);
 
-  const w = inst ? null : (list?.[Math.min(sel, (list?.length ?? 1) - 1)] ?? null);
+  // (R-025: the selection inside the list: Undo changes, Recover or a removal can leave it past the end)
+  const at = Math.max(0, Math.min(sel, (list?.length ?? 1) - 1));
+  useEffect(() => {
+    if (list && sel !== at) setSel(at);
+  }, [list, sel, at]);
+  const w = inst ? null : (list?.[at] ?? null);
   const installed = status.data?.installed.find((x) => x.name === inst) ?? null;
   const changedModes = (e: Record<string, Offer[]>) => (modes.data?.modes ?? []).filter((m) => e[m.id] && JSON.stringify(e[m.id]) !== JSON.stringify(m.offers));
   const changed = changedModes(edits).map((m) => m.id);
@@ -265,12 +270,13 @@ export default function Weapons() {
     }
   };
   const edit = (c: Weapon) => {
-    const was = list[sel];
+    const was = list[at];
+    if (!was) return;
     // (until it's first saved, the name in files follows the one typed; not once something goes by it: an
     // example's logic graph, another weapon)
     const follows = !savedNames.includes(was.name) && c.display !== was.display && !hasLogic.current.has(was.name) && !list.some((x) => x !== was && Object.entries(x.more ?? {}).some(([k, v]) => (k === "proj_split" ? v === was.name : k.startsWith("on_") && parseBehaviors(v).some((b) => ["spawn", "mode"].includes(b.kind) && b.word === was.name))));
     const name = follows ? idFor(c.display, was.name, was.name) : c.name;
-    setList(list.map((x, j) => (j === sel ? { ...c, name } : x)));
+    setList(list.map((x, j) => (j === at ? { ...c, name } : x)));
     if (name !== was.name) for (const m of modeList) if (m.offers.some((o) => o.weapon === was.name)) editMode(m.id, m.offers.map((o) => (o.weapon === was.name ? { ...o, weapon: name } : o)));
   };
   const remove = async () => {
@@ -280,7 +286,7 @@ export default function Weapons() {
     if (!(await ask(tr(kept ? "classes:removeSavedAsk" : "classes:removeNewAsk", { name }), { ok: tx("remove"), danger: true }))) return;
     setList(list.filter((x) => x.name !== w.name));
     for (const m of modeList) if (m.offers.some((o) => o.weapon === w.name)) editMode(m.id, m.offers.filter((o) => o.weapon !== w.name));
-    setSel(Math.max(0, sel - 1));
+    setSel(Math.max(0, at - 1));
     if (kept) toast(tr("classes:removedNote", { name }));
   };
   const save = () => run(tx("busy.saving"), () => put(list).catch((e) => toast(errorText(e), true)));
@@ -314,11 +320,11 @@ export default function Weapons() {
   const loaded = !!shown && !!live.data?.weapons?.includes(shown.name);
 
   // (a form of its own for each; one that isn't saved is the same one while its name changes)
-  const formKey = installed ? `i:${installed.name}:${gone.n}` : `w:${sel}:${w && savedNames.includes(w.name) ? w.name : "new"}:${gone.n}`;
+  const formKey = installed ? `i:${installed.name}:${gone.n}` : `w:${at}:${w && savedNames.includes(w.name) ? w.name : "new"}:${gone.n}`;
 
   const listKeys = (e: KeyboardEvent<HTMLUListElement>) => {
-    const at = filtered.findIndex(({ i }) => i === sel);
-    const to = e.key === "ArrowDown" ? at + 1 : e.key === "ArrowUp" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? filtered.length - 1 : null;
+    const pos = filtered.findIndex(({ i }) => i === sel);
+    const to = e.key === "ArrowDown" ? pos + 1 : e.key === "ArrowUp" ? pos - 1 : e.key === "Home" ? 0 : e.key === "End" ? filtered.length - 1 : null;
     if (to === null || !filtered.length) return;
     e.preventDefault();
     const next = filtered[Math.max(0, Math.min(filtered.length - 1, to))].i;
