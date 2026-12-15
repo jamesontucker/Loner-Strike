@@ -159,6 +159,20 @@ class Client:
         if a[1] != self.addr[1]:
             return None
         self.last_in = time.time()
+        if not hasattr(self, "split"):
+            self.split = {}
+        if d[:4] == b'\xfe\xff\xff\xff':
+            # a split packet (a server packet over the MTU, as ReHLDS sends at a busy round start): int -2,
+            # int sequence, a byte (index << 4 | count), then the piece; whole, it is an ordinary packet
+            sq = struct.unpack_from("<i", d, 4)[0]; b = d[8]; idx, cnt = b >> 4, b & 15
+            parts = self.split.setdefault(sq, {})
+            parts[idx] = d[9:]
+            self.splits = getattr(self, "splits", 0) + 1
+            if len(parts) < cnt:
+                return None
+            d = b"".join(parts[i] for i in range(cnt)); del self.split[sq]
+            if d[:4] == b'\xff\xff\xff\xff':
+                return None
         if d[:4] == b'\xff\xff\xff\xff':
             say('server says', d[4:].decode('latin-1', 'replace').strip())
             return 'oob'
@@ -167,9 +181,23 @@ class Client:
         if seq <= self.in_seq:
             return None
         body = unmunge(d[8:], w1 & 0xFF)
+        if seq != self.in_seq + 1:
+            self.lost = getattr(self, "lost", 0) + seq - self.in_seq - 1
         self.in_seq = seq
         if w1 >> 31:
             self.in_rel ^= 1
+            h = hash(body[:64])
+            self.rel_n = getattr(self, "rel_n", 0) + 1
+            if h == getattr(self, "last_h", None):
+                self.resent = getattr(self, "resent", 0) + 1
+            self.last_h = h
+            self.rel_bytes = getattr(self, "rel_bytes", 0) + len(body)
+            now = time.time()
+            if now - getattr(self, "rel_t", 0) > 5:
+                say("rel stats: reliable packets %d, same body as last %d, bytes %d, lost packets %d, frag %d, split pieces %d" % (self.rel_n, getattr(self, "resent", 0), self.rel_bytes, getattr(self, "lost", 0), getattr(self, "fragn", 0), getattr(self, "splits", 0)))
+                self.rel_t = now
+        if w1 & (1 << 30):
+            self.fragn = getattr(self, "fragn", 0) + 1
             # a map change (gamemodes reloads the map for the night's bot profile, a changelevel):
             # the server's svc_stufftext "reconnect", obeyed as the game does, "new" again over this
             # connection. (Found in the raw reliable bytes: this client parses no other messages.)
