@@ -16,7 +16,7 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Your own copy of Counter-Strike 1.6 and/or Condition Zero (bring your own game; Loner-Strike never includes or downloads it).
 - Windows: download and open Loner-Strike; setup finds the game.
 - Mac: the Mac version of Counter-Strike can't run mods. Install Windows Steam and the game in CrossOver (paid, free trial), and Loner-Strike finds it there. With Parallels, run the Windows version of Loner-Strike inside the Windows virtual machine.
-- Linux and the Steam Deck: the AppImage (any 64-bit Linux and the Steam Deck), the .deb (Ubuntu, Mint, Pop!_OS) or the .rpm (Fedora, Nobara). Works with Steam's own Counter-Strike, native or through Proton; setup finds Steam, including Flatpak and Snap. On the Steam Deck, run setup in Desktop Mode, then play in Game Mode (map two buttons to F3 and F4 for the menus); the tools (the map editor and the studios) are for Desktop Mode. Windows Steam inside Wine, Lutris or Bottles isn't supported.
+- Linux and the Steam Deck: the AppImage (any 64-bit Linux and the Steam Deck), the .deb (Ubuntu, Mint, Pop!_OS) or the .rpm (Fedora, Nobara). Works with Steam's own Counter-Strike, native or through Proton; setup finds Steam, including Flatpak and Snap. On the Steam Deck, run setup in Desktop Mode, then play in Game Mode. The docs and the Play page give a controller layout for the game (back buttons on F3, F4, voice and buy; the D-pad and a left-trackpad Radial Menu for menu choices; Steam + X for chat). The app also runs in Game Mode as a non-Steam game, and a tapped text box opens Steam's keyboard. The map editor and the studios work best with a mouse and keyboard (Desktop Mode or a dock). Windows Steam inside Wine, Lutris or Bottles isn't supported.
 - Everything it changes is backed up and can be removed from the app.
 
 ## Bots
@@ -72,7 +72,7 @@ A Tools section in the app for making things:
 - Languages: the app in 45, bots' chat and orders in 38, voice commands in 10, AI Conversation in English (Light) or 8 (Full).
 - Map hints show bots where to camp, snipe, press, jump or build (Base spots); YaPB, PODBot, SyPB and E-Bot waypoints import as hints. Callouts name places.
 - Plugin packs, Mode balance, Clip for Discord, safer updates for servers on your computer, recovery copies in the studios.
-- The map editor, Game Mode Studio, Creature Studio, Plugin Studio, Linux and the Steam Deck are out of beta.
+- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are out of beta. Linux and the Steam Deck are fully supported: a controller layout for the game, Steam's keyboard for text boxes, and the app in Game Mode.
 
 ## Playing with friends
 
@@ -129,7 +129,7 @@ Does it work on a Mac?
 Through CrossOver (Windows Steam inside it), or with Parallels by running the Windows version in the virtual machine. Not with the Mac version of Counter-Strike.
 
 Does it work on Linux or the Steam Deck?
-Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup and the tools in Desktop Mode; playing works in Game Mode too.
+Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode, with the controller layout from the docs. The app runs in Game Mode too; the map editor and the studios work best in Desktop Mode with a mouse and keyboard.
 
 Windows says it protected my PC.
 That's SmartScreen, which warns about apps that aren't widely downloaded yet. Click More info, then Run anyway.

@@ -911,6 +911,14 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .dl-panel .small { font-size: 12px; }
 .dl-link { margin: 0 0 8px; }
 .dl-row select { max-width: 170px; }
+/* short screens (the Steam Deck's desktop at 125%: 1024 x 576 under the taskbar): setup keeps its
+   card but gives the room to what's in it, so the welcome's Start is in view without scrolling */
+@media (min-width: 761px) and (max-height: 640px) {
+  .setup { padding: 8px 20px; }
+  .setup-card, .setup-card:has(.chooser) { height: calc(100vh - 16px); padding: 16px 24px 18px; }
+  .setup-pane.welcome img { width: 72px; height: 72px; }
+  .setup-pane.welcome .brand-name { font-size: 34px; margin: 6px 0 4px; }
+}
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .setup { padding: 0; place-items: stretch; }
   .setup-card { border-radius: 0; padding: 18px 16px 24px; min-height: 100vh; height: auto; }

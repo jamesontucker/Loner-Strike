@@ -58,6 +58,7 @@ mod playvoice; // voice commands to bots from the host's microphone in Play
 mod pluginpack;
 mod plugins;
 mod prefs;
+mod deck; // 2.0.0: the Steam Deck and Game Mode (Steam's keyboard for text boxes)
 mod quitguard; // 1.2: asks before quitting with unsaved work in a tool
 mod rcon;
 mod remote;

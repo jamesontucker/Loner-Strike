@@ -693,6 +693,9 @@
       "waveWeightRange": "Waves {{from}}-{{to}}: weights go up to 1000."
     }
   },
+  "deck": {
+    "couldntOpenTheKeyboard": "Couldn't open Steam's keyboard. Press Steam + X to open it."
+  },
   "downloads": {
     "couldntDownload": "Couldn't download {{what}} ({{reason}}). It tries again by itself while Loner-Strike is open.",
     "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself."

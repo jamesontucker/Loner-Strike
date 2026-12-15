@@ -18,6 +18,7 @@ import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
 import { ContinueCareer } from "./career/ContinueCareer";
 import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
+import { DeckControls } from "./deck/Deck"; // 2.0: the Steam Deck's buttons for the game
 import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
@@ -452,6 +453,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
         <PlayLinks>
           <button type="button" className="link inline" disabled={busy(key("open"))} aria-busy={busy(key("open"))} onClick={() => launchMenu()}>{busy(key("open")) ? tr("play:launch.opening", { game }) : t("start.openMainMenu")}</button>
         </PlayLinks>
+        {targetKey() === "local" && <DeckControls />}
       </div>
       {(recent.length > 0 || favs.length > 0) && (
         <section className="jump">

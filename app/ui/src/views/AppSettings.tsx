@@ -21,6 +21,7 @@ import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Priv
 import { MemorySwitch } from "./botmemory/MemorySwitch";
 import { MEMORY_PAGE, openPage } from "../hubs";
 import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
+import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -406,6 +407,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
             </div>
             <LanguagePicker />
           </div>
+          {ON_THIS_COMPUTER && <DeckSetting />}
         </div>
       </section>
 

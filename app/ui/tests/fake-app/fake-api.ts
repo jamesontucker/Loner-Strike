@@ -282,6 +282,8 @@ const BROWSER = [
 // ---- what changes when you click ---------------------------------------------------------
 const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal" });
 let mutable = fresh();
+/** the Steam Deck's keyboard switch (deck.rs) and how often the page asked for the keyboard */
+const deckFake = { keyboard: true, opened: 0 };
 const QR = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21"><rect width="21" height="21" fill="#fff"/><path d="M1 1h7v7H1zM13 1h7v7h-7zM1 13h7v7H1z" fill="#000"/><path d="M3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM10 10h2v2h-2zM14 14h3v3h-3z" fill="#fff"/></svg>`;
 mutable.phone.qr = QR;
 /** Back to the start (a spec's next test). */
@@ -338,7 +340,7 @@ const coopHost = {
   votes: [], suggestions: [], offnights: [], former: [],
 };
 
-export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean } = {}): unknown {
+export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean; deck?: boolean; gameMode?: boolean } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Play > Practice (practice-fakes.ts)
   if (path.startsWith("/api/practice")) return practice(path, post, o);
@@ -406,6 +408,13 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       return { ok: true };
     case "/api/app/saved-settings/bots":
       if (post && typeof body?.bots === "number") mutable.bots = body.bots;
+      return { ok: true };
+    // the Steam Deck (deck.rs): http://127.0.0.1:5300/?deck (Desktop Mode) or ?deck&gamemode
+    case "/api/app/deck":
+      if (post && typeof body?.keyboard === "boolean") deckFake.keyboard = body.keyboard;
+      return { deck: !!o.deck, game_mode: !!o.gameMode, keyboard: deckFake.keyboard };
+    case "/api/app/deck/keyboard":
+      deckFake.opened += 1;
       return { ok: true };
     case "/api/app/overlay/settings":
       if (post) Object.assign(mutable.overlay, body ?? {});
@@ -562,7 +571,7 @@ export function fakeApi(req: IncomingMessage, res: ServerResponse, next: () => v
     }
     // the page's own address says which fake: ?idle (your game not hosting)
     const page = new URL(String(req.headers.referer ?? "http://x/"), "http://x");
-    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle") });
+    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle"), deck: page.searchParams.has("deck"), gameMode: page.searchParams.has("gamemode") });
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(out ?? {}));
   });
