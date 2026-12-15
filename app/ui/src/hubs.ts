@@ -34,6 +34,8 @@ export type PageDef = {
   /** not a row of its own in the sidebar: a tab of your game's page (Jump to, the Go menu and
    *  links still open it); the sidebar's Host list has the "Your game" row (ServersNav) */
   inYourGame?: boolean;
+  /** not a row of its own in the sidebar: a tab of another page (Bots › Memory), for Jump to */
+  tab?: boolean;
 };
 export type HubDef = { id: HubId; icon: string; label: () => string; pages: PageDef[]; groups: { id: string; label: () => string }[]; /** only the current group stays open (Create) */ foldGroups?: boolean };
 
@@ -70,6 +72,8 @@ export const HUBS: HubDef[] = [
       sec("practice", "csdm"),
       sec("reviews", "stats"),
       sec("bots", "bots", { live: true }),
+      // (Bots › Memory: what bots remember about you; a tab of the Bots page, found by Jump to)
+      { key: "bots:memory", section: "bots", icon: "memory", label: () => tr("nav:page.botMemory"), desc: () => tr("nav:desc.botMemory"), tab: true },
       sec("match", "rules", { live: true }),
       sec("fun", "effects", { live: true }),
       sec("addons", "addons", { live: true }),
@@ -123,7 +127,6 @@ export const HUBS: HubDef[] = [
       tool("playercfg", "yours"),
       tool("spray", "yours"),
       tool("people", "yours"),
-      sec("memory", "memory", { group: "yours" }),
       tool("demos", "yours"),
     ]),
   },
@@ -131,6 +134,8 @@ export const HUBS: HubDef[] = [
 ].filter((h) => h.pages.length > 0) as HubDef[];
 
 export const ALL_PAGES: PageDef[] = HUBS.flatMap((h) => h.pages);
+/** Bots › Memory (links, Jump to, the Go menu) */
+export const MEMORY_PAGE = ALL_PAGES.find((p) => p.key === "bots:memory")!;
 export const SETTINGS_PAGE: PageDef = sec("settings", "settings");
 
 /** The key of the page that's open (section, and the tool when it's Tools). */
@@ -207,6 +212,11 @@ export async function openPage(key: string, ask: Ask | null, o: { from?: Origin 
   // "yourgame:<section>" opens your game's page on that section (Overview, Game, Players, Library)
   if (base.startsWith("yourgame:")) {
     nav.go("yourgame", `tab:${base.slice(9)}`);
+    return true;
+  }
+  // "bots:memory": the Bots page on its Memory tab (Bots.tsx takes the focus)
+  if (base === "bots:memory") {
+    nav.go("bots", "memory");
     return true;
   }
   if (base.startsWith("tools:")) {

@@ -11,12 +11,10 @@ export type Section =
   | "yourgame"
   // 2.0: Play > Practice (views/practice)
   | "practice"
-  // 2.0: What bots remember (views/botmemory)
-  | "memory"
   // 2.0: Play > Match reviews, the coach for Play games (views/coach)
   | "reviews";
 
-const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame", "practice", "memory", "reviews"];
+const SECTIONS: Section[] = ["career", "play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "tools", "settings", "yourgame", "practice", "reviews"];
 
 function saved<T>(key: string, fallback: T, ok: (v: string) => boolean = () => true): T {
   try {

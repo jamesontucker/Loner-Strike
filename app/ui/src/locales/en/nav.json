@@ -4,7 +4,6 @@
     "career": "Career",
     "play": "Play",
     "practice": "Practice",
-    "memory": "What bots remember",
     "reviews": "Match reviews",
     "bots": "Bots",
     "match": "Rules",
@@ -217,13 +216,13 @@
     "groupCount": "{{group}} · {{n}}"
   },
   "page": {
-    "quickPlay": "Quick play"
+    "quickPlay": "Quick play",
+    "botMemory": "Bot memory"
   },
   "desc": {
     "career": "Run a Counter-Strike clan: its weeks, matches and people.",
     "play": "Start a game: pick a mode, a map and how many bots.",
     "practice": "Drills for grenades, prefire, retakes, aim and executes, your lineups and how you're doing.",
-    "memory": "What bots remember about you in Play (moments, nicknames, how they feel), and turning it off. Clear one memory, one bot or everything.",
     "reviews": "The coach's review of your Quick play games: why rounds were lost, the rounds that turned it, tips for you.",
     "bots": "How many bots play and how well, their talk, and AI Conversation. Who they are is in Bot people.",
     "match": "The round rules: time, money, friendly fire and the like.",
@@ -250,7 +249,8 @@
       "people": "Who the bots are: kinds of people, how they play and talk, and the regulars' names. How many and how hard is in Play › Bots.",
       "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get maps & more."
     },
-    "yourgame": "Your own game when it hosts: who's on, moderation, admins, stats and the welcome page, with links to its game and library pages."
+    "yourgame": "Your own game when it hosts: who's on, moderation, admins, stats and the welcome page, with links to its game and library pages.",
+    "botMemory": "Bots › Memory: what bots remember about you in Play (moments, nicknames, how they feel), and turning it off."
   },
   "hint": {
     "career": "Week {{week}} · {{clan}}",
@@ -287,7 +287,7 @@
     "tools_people": "bots names personalities",
     "tools_community": "share publish download",
     "tools_playercfg": "crosshair config keys mouse",
-    "memory": "memory privacy forget nickname moments bot friends",
+    "bots_memory": "memory remember privacy forget nickname moments bot friends",
     "settings": "preferences options language",
     "yourgame": "my game own local host people",
     "ofYourGame": "{{page}} (your game)"

@@ -13,7 +13,7 @@ import { keyLabel } from "./tools/playercfg/catalog";
 
 // ---- the Bots page's tabs ------------------------------------------------------------
 
-export type BotsTab = "bots" | "ai";
+export type BotsTab = "bots" | "ai" | "memory";
 /** The Bots page's open tab, per target, kept while the app runs (as a server's page keeps its tab). */
 const useTabs = create<{ open: Record<string, BotsTab> }>(() => ({ open: {} }));
 export const useBotsTab = (): BotsTab => useTabs((s) => s.open[targetKey()] ?? "bots");

@@ -81,35 +81,65 @@
   },
   "clearAll": {
     "title": "Clear all",
-    "note": "Every bot in your game forgets everything about you, for good. Your hosted servers keep their own memories: clear those above.",
+    "note": "Every bot in your game forgets everything about you, for good. Your servers keep their own memories: clear those in each server's AI & voice tab.",
     "button": "Clear all",
     "ask": "Every bot in your game forgets everything about you, for good: moments, nicknames, days together and feelings.",
     "ok": "Clear all",
     "done": "Every bot forgot you."
   },
   "servers": {
-    "title": "Your servers",
-    "note": "Bots on a server you host remember its players by their Steam ID, the same way. Each server has its own switch (on by default, public servers too) and its own clear.",
-    "on": "Bots remember players",
-    "off": "Memory off",
+    "title": "Bots remember players",
+    "note": "Bots on this server remember its players by their Steam ID: moments together, a nickname and how they feel about them, and now and then they bring it up. On by default, public servers too.",
     "switchLabel": "Bots remember players on {{name}}",
     "changedLive": "Changed on {{name}}.",
     "changedNext": "Saved: {{name}} starts with it next time.",
     "clear": "Clear",
-    "clearTitle": "The bots on this server forget everything about every player there.",
     "clearAsk": "The bots on {{name}} forget everything about every player there, for good.",
     "clearOk": "Clear",
-    "cleared": "The bots on {{name}} forgot everyone."
+    "cleared": "The bots on {{name}} forgot everyone.",
+    "switchTitle": "Bots remember this server's players",
+    "clearTitle": "Clear this server's memories",
+    "clearNote": "The bots on this server forget everything about every player there, for good."
   },
-  "careerNote": "Career keeps its own memories in each career's save.",
-  "careerLink": "Open Career",
+  "careerNote": "Career keeps its own memories in each career's save (Career settings › Locker room memory).",
   "link": "What bots remember",
-  "linkNote": "See and clear what bots remember about you, or turn it off.",
+  "linkNote": "See and clear what bots remember about you (Bots › Memory), or turn it off.",
   "friendsLink": "What your friends remember",
   "privacy": {
     "title": "Privacy",
     "memory": "What bots remember",
     "memoryNote": "Every bot's memories of you, one by one: forget one, have a bot forget you, or clear all. Your servers' own switches are there too. It all stays on this computer.",
     "open": "See what bots remember"
-  }
+  },
+  "tab": "Memory",
+  "serversLine": "Your servers' bots remember players too: set it in each server (its AI & voice tab).",
+  "filters": "Show",
+  "filter": {
+    "all": "All",
+    "likes": "Likes you",
+    "dislikes": "Doesn't like you",
+    "bad": "Has bad memories"
+  },
+  "feelShort": {
+    "loves": "Really likes you",
+    "likes": "Likes you",
+    "neutral": "Neutral",
+    "dislikes": "Doesn't like you much",
+    "hates": "Can't stand you",
+    "none": "Just met"
+  },
+  "count_one": "{{count}} memory",
+  "count_other": "{{count}} memories",
+  "countNone": "No moments yet",
+  "countBad_one": "{{count}} bad",
+  "countBad_other": "{{count}} bad",
+  "last": "last played {{date}}",
+  "showing": "Showing {{shown}} of {{count}}",
+  "showMore_one": "Show {{count}} more",
+  "showMore_other": "Show {{count}} more",
+  "noFilterMatch": "No bot fits that filter.",
+  "remembersYou_one": "Remembers you: {{count}} memory",
+  "remembersYou_other": "Remembers you: {{count}} memories",
+  "remembersYouNone": "Remembers you",
+  "remembersHide": "Hide what {{bot}} remembers"
 }

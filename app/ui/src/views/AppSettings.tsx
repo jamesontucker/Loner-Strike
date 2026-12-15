@@ -19,6 +19,7 @@ import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
 import { MemorySwitch } from "./botmemory/MemorySwitch";
+import { MEMORY_PAGE, openPage } from "../hubs";
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
@@ -785,7 +786,7 @@ function PrivacySection({ className }: { className?: string }) {
             <b>{tr("botmemory:privacy.memory")}</b>
             <p className="muted">{tr("botmemory:privacy.memoryNote")}</p>
           </div>
-          <button type="button" className="btn" onClick={() => useNav.getState().go("memory")}>{tr("botmemory:privacy.open")}</button>
+          <button type="button" className="btn" onClick={() => void openPage(MEMORY_PAGE.key, null)}>{tr("botmemory:privacy.open")}</button>
         </div>
         {v && v.ok !== false && <MemorySwitch on={v.on} game={v.game} />}
       </div>

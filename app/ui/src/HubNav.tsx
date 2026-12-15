@@ -146,7 +146,7 @@ function HubPages({ hub, current, servers, pagePill, greyed, onGo, sheet }: { hu
   const item = (p: PageDef) => {
     if (p.key === "servers") return <div key="servers">{servers}</div>;
     // (your game's page and its tabs: the "Your game" row in that list)
-    if (p.inYourGame) return null;
+    if (p.inYourGame || p.tab) return null;
     const grey = greyed(p);
     return (
       <button key={p.key} className={`nav-item hub-page${grey ? " needs-game" : ""}`} aria-current={current === p.key ? "page" : undefined} title={grey ? `${p.desc()} · ${t("needsHostedGame")}` : p.desc()} onClick={() => onGo(p.key)}>

@@ -36,6 +36,7 @@ import { noteTab, resolveTab, SECTION_IDS, SECTION_TABS, sectionLabel, sectionOf
 import { SectionBar } from "../SectionBar";
 import { englishText, tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName, shownAs } from "../gameText";
+import { ServerMemory } from "./botmemory/ServerMemory";
 
 /** A security check's reason (the backend sends English, by the item's id): the translation
  *  while it's still the English of one of its keys (rcon has two). */
@@ -967,6 +968,8 @@ export function ServerPage(props: {
                 <div className="stack">
                   <ServerChatty server={s} />
                   {s.host && <ServerBotVoices server={s} />}
+                  {/* its bots remembering its players: its own switch and Clear (botmemory.rs) */}
+                  {!role && <ServerMemory server={s.id} name={s.name} />}
                   <Voice server={s} />
                 </div>
               </Suspense>
