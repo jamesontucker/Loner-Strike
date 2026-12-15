@@ -10,6 +10,7 @@ import { WeaponPicker } from "../common/WeaponPicker";
 import { HatesPicker, ModelPicker, SoundTable } from "./Pickers";
 import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, TARGET_WORDS, aggressionWords } from "./words";
 import { tr, Trans, type Vars, serverText } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 export const hex = (c: Vec3) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
@@ -127,7 +128,7 @@ function WeaponsSection({ t, set, problems }: { t: Creature; set: <K extends key
           {rows.map(([item, chance], i) => (
             <span className="cs-inline" key={i}>
               <WeaponPicker className="cs-drop-pick" label={tx("dropItem", { n: i + 1 })} value={item} stock={DROP_STOCK} onChange={(v) => writeDrops(rows.map((r, j) => (j === i ? [v, r[1]] : r)))} />
-              <input className="search cs-numbox" type="number" min={1} max={100} value={chance} aria-label={tx("dropChance", { n: i + 1 })} onChange={(e) => writeDrops(rows.map((r, j) => (j === i ? [r[0], String(Math.max(1, Math.min(100, Math.round(Number(e.target.value) || 1))))] : r)))} />
+              <NumInput className="search cs-numbox" min={1} max={100} whole value={Number(chance)} aria-label={tx("dropChance", { n: i + 1 })} onChange={(n) => writeDrops(rows.map((r, j) => (j === i ? [r[0], String(n)] : r)))} />
               <span className="muted cs-unit">%</span>
             </span>
           ))}
@@ -453,15 +454,15 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
               <span className="cs-inline">
                 <label className="cs-inline">
                   {tx("skin")}
-                  <input className="search cs-numbox" type="number" min={-1} max={255} value={t[`tier${tier}_skin`]} aria-label={tx("tierSkin", { tier })} onChange={(e) => set(`tier${tier}_skin`, Number(e.target.value))} />
+                  <NumInput className="search cs-numbox" min={-1} max={255} whole value={t[`tier${tier}_skin`]} aria-label={tx("tierSkin", { tier })} onChange={(n) => set(`tier${tier}_skin`, n)} />
                 </label>
                 <label className="cs-inline">
                   {tx("body")}
-                  <input className="search cs-numbox" type="number" min={-1} max={255} value={t[`tier${tier}_body`]} aria-label={tx("tierBody", { tier })} onChange={(e) => set(`tier${tier}_body`, Number(e.target.value))} />
+                  <NumInput className="search cs-numbox" min={-1} max={255} whole value={t[`tier${tier}_body`]} aria-label={tx("tierBody", { tier })} onChange={(n) => set(`tier${tier}_body`, n)} />
                 </label>
                 <label className="cs-inline">
                   {tx("healthAlt")}
-                  <input className="search cs-numbox" type="number" min={0.1} max={20} step={0.1} value={t[`tier${tier}_hp`]} aria-label={tx("tierHealthTimes", { tier })} onChange={(e) => set(`tier${tier}_hp`, Number(e.target.value))} />
+                  <NumInput className="search cs-numbox" min={0.1} max={20} step={0.1} value={t[`tier${tier}_hp`]} aria-label={tx("tierHealthTimes", { tier })} onChange={(n) => set(`tier${tier}_hp`, n)} />
                 </label>
               </span>
             </Field>
@@ -503,14 +504,14 @@ export function TypeForm({ t, isNew, builtin, limits, problems, checked, look, o
             <span className="cs-inline">
               <label className="cs-inline">
                 {tx("width")}
-                <input className="search cs-numbox" type="number" min={8} max={32} value={width} aria-label={tx("width")} onChange={(e) => {
-                  const w = Number(e.target.value) / 2;
+                <NumInput className="search cs-numbox" min={8} max={32} value={width} aria-label={tx("width")} onChange={(n) => {
+                  const w = n / 2;
                   onChange({ ...t, hull_min: [-w, -w, t.hull_min[2]], hull_max: [w, w, t.hull_max[2]] });
                 }} />
               </label>
               <label className="cs-inline">
                 {tx("height")}
-                <input className="search cs-numbox" type="number" min={30} max={256} value={height} aria-label={tx("height")} onChange={(e) => onChange({ ...t, hull_min: [t.hull_min[0], t.hull_min[1], 0], hull_max: [t.hull_max[0], t.hull_max[1], Number(e.target.value)] })} />
+                <NumInput className="search cs-numbox" min={30} max={256} value={height} aria-label={tx("height")} onChange={(n) => onChange({ ...t, hull_min: [t.hull_min[0], t.hull_min[1], 0], hull_max: [t.hull_max[0], t.hull_max[1], n] })} />
               </label>
             </span>
           </Field>

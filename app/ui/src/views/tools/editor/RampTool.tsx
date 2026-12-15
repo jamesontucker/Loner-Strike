@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { useFrame, type ThreeEvent, type RootState } from "@react-three/fiber";
 import { postJsonAt } from "../../../api";
 import { BusyButton } from "../../../ui";
+import { NumInput } from "../../../numInput";
 import type { Vec3 } from "../viewer/coords";
 import { tr, serverText } from "../../../i18n";
 import { mergeState, snap, useEditor, type ViewId } from "./store";
@@ -600,16 +601,11 @@ export function useRampKeys() {
 
 // ---- the options bar and the Inspector --------------------------------------------------
 
-const clampN = (v: string, lo: number, hi: number, dflt: number) => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
-};
-
 function Num({ label, title, value, min, max, step = 1, onChange }: { label: ReactNode; title: string; value: number; min: number; max: number; step?: number; onChange: (n: number) => void }) {
   return (
     <label title={title}>
       {label}
-      <input type="number" min={min} max={max} step={step} value={value} onChange={(e) => onChange(clampN(e.target.value, min, max, value))} />
+      <NumInput min={min} max={max} step={step} value={value} onChange={onChange} />
     </label>
   );
 }
@@ -723,7 +719,7 @@ export function RampPanel() {
         </label>
         <label className="editor-field" title={tr("editor:rampTool.lipTip")}>
           {tr("editor:rampTool.lip")}
-          <input type="number" min={0} max={1024} step={8} value={s.lip} onChange={(e) => s.set({ lip: clampN(e.target.value, 0, 1024, 0) })} />
+          <NumInput min={0} max={1024} step={8} value={s.lip} onChange={(lip) => s.set({ lip })} />
         </label>
         <label className="editor-field" title={tr("editor:rampTool.gridTip")}>
           {tr("editor:rampTool.grid")}
@@ -771,44 +767,39 @@ export function RampPanel() {
                 <td>{i + 1}</td>
                 {[0, 1, 2].map((a) => (
                   <td key={a}>
-                    <input
-                      type="number"
+                    <NumInput
                       step={16}
+                      min={-8192}
+                      max={8192}
                       value={q.at[a]}
                       aria-label={`${["X", "Y", "Z"][a]} ${i + 1}`}
-                      onChange={(e) =>
+                      onChange={(n) =>
                         setPoint(i, {
-                          at: q.at.map((v, k) => (k === a ? clampN(e.target.value, -8192, 8192, v) : v)) as Vec3,
+                          at: q.at.map((v, k) => (k === a ? n : v)) as Vec3,
                         })
                       }
                     />
                   </td>
                 ))}
                 <td>
-                  <input
-                    type="number"
+                  <NumInput
                     min={-30}
                     max={30}
                     value={q.bank}
                     aria-label={`${tr("editor:rampTool.bank")} ${i + 1}`}
-                    onChange={(e) => setPoint(i, { bank: clampN(e.target.value, -30, 30, 0) })}
+                    onChange={(bank) => setPoint(i, { bank })}
                   />
                 </td>
                 {s.curve === "arcs" && (
                   <td>
-                    <input
-                      type="number"
+                    <NumInput
                       min={0}
                       max={8192}
                       step={32}
                       value={q.radius}
                       disabled={i === 0 || i === s.points.length - 1}
                       aria-label={`${tr("editor:rampTool.radius")} ${i + 1}`}
-                      onChange={(e) =>
-                        setPoint(i, {
-                          radius: clampN(e.target.value, 0, 8192, 0),
-                        })
-                      }
+                      onChange={(radius) => setPoint(i, { radius })}
                     />
                   </td>
                 )}

@@ -133,6 +133,9 @@ struct Runner {
     told: HashMap<String, (String, Instant)>,
     /// downloads going: "pack" or "model", and the bytes so far
     downloads: HashMap<&'static str, u64>,
+    /// the pack's download is in and it's being unpacked (B-W5 on the c13 Windows bench: about 50 s
+    /// at "Downloading… 100%")
+    pack_unpacking: bool,
     /// the last download's error, by what
     errors: HashMap<&'static str, String>,
     /// where it runs, from its "ready" line: "gpu: <card>, N MB free" or "cpu"
@@ -538,11 +541,15 @@ pub(crate) fn fetch_pack_in_background() {
         return;
     }
     std::thread::spawn(|| {
-        let r = pack::fetch(&|n| with_run(|r| {
-            r.downloads.insert("pack", n);
-        }));
+        let r = pack::fetch(
+            &|n| with_run(|r| {
+                r.downloads.insert("pack", n);
+            }),
+            &|| with_run(|r| r.pack_unpacking = true),
+        );
         with_run(|x| {
             x.downloads.remove("pack");
+            x.pack_unpacking = false;
             match r {
                 Ok(()) => {
                     x.errors.remove("pack");
@@ -713,7 +720,7 @@ pub fn shutdown(st: &Shared) {
 /// The Bot voices block: the pack, live lines and where they run
 pub(crate) fn status() -> Value {
     let s = load_settings();
-    let (downloads, errors, runs_on, failed, running, measuring, paused) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max)));
+    let (downloads, errors, runs_on, failed, running, measuring, paused, unpacking) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max), r.pack_unpacking));
     let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });
     let ms = measured().or_else(|| s.bot_voices_ms.get(place_guess()).copied());
     let state = if s.bot_voices_live && !model_here() && downloads.contains_key("model") {
@@ -748,6 +755,8 @@ pub(crate) fn status() -> Value {
             "voices": if pack::usable() { pack::voices() as u64 } else { pack::PACK.voices as u64 },
             "bytes": pack::PACK.bytes,
             "percent": pct("pack", pack::PACK.bytes),
+            // downloaded, and being unpacked now (percent stays at 100 meanwhile)
+            "unpacking": unpacking && downloads.contains_key("pack"),
             "error": errors.get("pack"),
         },
         "live": {

@@ -15,6 +15,7 @@ import { FilePick, saveFile } from "../parts";
 import { failed, type Fail } from "../types";
 import { freeKey, KINDS, newPlayer, skillOf, traitOf, withTrait, type LeagueCheck, type LeagueChoices, type LeagueClan, type LeagueFile, type LeaguePlayer } from "./types";
 import "./league-editor.css";
+import { NumInput } from "../../../numInput";
 
 const SKILLS = ["aim", "reflexes", "nerve", "teamwork", "utility", "aggression"] as const;
 const PERSONALITY = ["talk", "humor", "warmth", "ego", "style"] as const;
@@ -303,7 +304,7 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                       <div className="lge-row3">
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.role")}</span><select value={player.pos} onChange={(e) => setPlayer({ pos: e.target.value })}>{choices.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}</select></label>
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.gun")}</span><select value={player.gun} onChange={(e) => setPlayer({ gun: e.target.value })}>{choices.guns.map((g) => <option key={g} value={g}>{g.toUpperCase()}</option>)}</select></label>
-                        <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.age")}</span><input type="number" min={13} max={60} value={player.age} onChange={(e) => setPlayer({ age: Math.max(13, Math.min(60, Number(e.target.value) || 13)) })} /></label>
+                        <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.age")}</span><NumInput min={13} max={60} whole value={player.age} onChange={(age) => setPlayer({ age })} /></label>
                       </div>
                       <div className="lge-row3">
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.from")}</span><select value={player.country} onChange={(e) => setPlayer({ country: e.target.value })}>{choices.regions.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>

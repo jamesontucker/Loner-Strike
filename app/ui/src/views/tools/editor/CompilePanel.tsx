@@ -26,6 +26,8 @@ import { budgetWarnings } from "./BudgetPanel"; // P5
 import { modeName } from "../../../gameText";
 import { ProfilePicker } from "./CompileProfiles"; // 2.0 (editor parity): saved compile profiles
 import { keepProfile, profileFor } from "./parityApi";
+import { NumInput } from "../../../numInput";
+import { NoGameHelp } from "../../NoGameHelp";
 
 const PRESETS: { id: Preset; label: string; hint: string }[] = [
   { id: "fast", get label() { return tr("editor:compilePanel.fast"); }, get hint() { return tr("editor:compilePanel.quickLightingAndNoVisibility"); } },
@@ -684,6 +686,8 @@ export function CompilePanel() {
   if (!status.installed) {
     return (
       <section className="tools-panel compile-panel">
+        {/* (the game first: without it, SDHLT's download can't start either: B-W4) */}
+        {status.noGame && <NoGameHelp className="no-game-help compile-nogame" level={3} title={tr("editor:compilePanel.noGameTitle")} need={tr("editor:compilePanel.noGameNeed")} compact />}
         <p>
           <Trans t={tr} k="editor:compilePanel.needsSdhlt" vars={{ size: mb(status.bytes) }} components={{ b: <strong /> }} />
         </p>
@@ -696,7 +700,7 @@ export function CompilePanel() {
             <a className="small-note" href="https://github.com/seedee/SDHLT" target="_blank" rel="noreferrer">{tr("editor:compilePanel.aboutSdhlt")}</a>
           </div>
         )}
-        {!status.canRun && status.cantRun && <p className="small-note">{status.cantRun}</p>}
+        {!status.noGame && !status.canRun && status.cantRun && <p className="small-note">{status.cantRun}</p>}
         {job?.kind === "setup" && !job.running && job.error && <p className="small-note compile-bad">{job.error}</p>}
         <CordonPanel />
       </section>
@@ -740,7 +744,7 @@ export function CompilePanel() {
           </span>
         </div>
       )}
-      {!status.canRun && status.cantRun && <p className="small-note compile-bad">{status.cantRun}</p>}
+      {status.noGame ? <NoGameHelp className="no-game-help compile-nogame" level={3} title={tr("editor:compilePanel.noGameTitle")} need={tr("editor:compilePanel.noGameNeed")} compact /> : !status.canRun && status.cantRun && <p className="small-note compile-bad">{status.cantRun}</p>}
 
       <h4 className="compile-head">{tr("editor:compilePanel.compile")}</h4>
       <label className={`editor-field${nameBad ? " compile-field-bad" : ""}`}>
@@ -809,13 +813,12 @@ export function CompilePanel() {
           )}
           <label className="editor-field compile-inline">
             {tr("editor:compilePanel.bots")}
-            <input
-              type="number"
+            <NumInput
               min={0}
               max={31}
+              whole
               value={bots}
-              onChange={(e) => {
-                const n = Math.max(0, Math.min(31, Math.round(Number(e.target.value) || 0)));
+              onChange={(n) => {
                 setBots(n);
                 keep("ls.compile.bots", n);
               }}

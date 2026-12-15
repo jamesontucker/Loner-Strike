@@ -232,6 +232,11 @@ pub struct Editor {
     /// Where autosaves, backups and the recent list live.
     dir: PathBuf,
     next_id: AtomicU64,
+    /// This editor's own mark (one per app run): an autosave carries it with its document's id, so
+    /// the start screen can tell the autosave of the map still open here from one left by a run that
+    /// ended before it saved (B-W6 on the c13 Windows bench: after a deliberate Leave, coming back
+    /// said the editor "may have closed before it was saved")
+    run: u64,
     /// Texture pictures and lists, by WAD stamp.
     pngs: Mutex<HashMap<String, Arc<Vec<u8>>>>,
     lists: Mutex<HashMap<String, Arc<Value>>>,
@@ -241,7 +246,8 @@ pub struct Editor {
 
 impl Editor {
     fn with_dir(dir: PathBuf) -> Editor {
-        Editor { session: Mutex::new(None), dir, next_id: AtomicU64::new(1), pngs: Mutex::default(), lists: Mutex::default(), checks_last: Mutex::default() }
+        let run = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos() as u64).unwrap_or(0) ^ ((std::process::id() as u64) << 32);
+        Editor { session: Mutex::new(None), dir, next_id: AtomicU64::new(1), run, pngs: Mutex::default(), lists: Mutex::default(), checks_last: Mutex::default() }
     }
     fn lock(&self) -> MutexGuard<'_, Option<Session>> {
         self.session.lock().unwrap_or_else(|e| e.into_inner())
@@ -1929,11 +1935,12 @@ struct AutosaveSnap {
 }
 
 impl AutosaveSnap {
-    fn take(s: &Session) -> Option<AutosaveSnap> {
+    fn take(s: &Session, run: u64) -> Option<AutosaveSnap> {
         if !s.history.is_dirty() {
             return None;
         }
-        let meta = json!({"name": s.name, "project": s.project, "uid": s.doc.editor.uid, "time": now_secs(), "brushes": s.doc.brushes.len(), "entities": s.doc.entities.len()});
+        // ("run" as text: JSON numbers past 2^53 don't come back whole everywhere)
+        let meta = json!({"name": s.name, "project": s.project, "uid": s.doc.editor.uid, "time": now_secs(), "brushes": s.doc.brushes.len(), "entities": s.doc.entities.len(), "run": run.to_string(), "doc": s.id});
         Some(AutosaveSnap { doc: s.doc.clone(), meta })
     }
 
@@ -1948,12 +1955,16 @@ impl AutosaveSnap {
     }
 }
 
-fn recovery_json(dir: &Path) -> Value {
+/// The autosave, if there's one. `open`: this run's mark and the id of the document open now; the
+/// autosave is of that document ("open": true) when both match: its changes are still in the open
+/// map (left with Leave, not lost), so it isn't offered as kept work.
+fn recovery_json(dir: &Path, open: Option<(u64, u64)>) -> Value {
     if !dir.join(AUTOSAVE).is_file() {
         return json!({"found": false});
     }
     let meta: Value = std::fs::read_to_string(dir.join(AUTOSAVE_META)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(json!({}));
-    json!({"found": true, "name": meta["name"], "time": meta["time"], "brushes": meta["brushes"], "entities": meta["entities"], "project": meta["project"].is_string()})
+    let of_open = open.is_some_and(|(run, doc)| meta["run"].as_str() == Some(run.to_string().as_str()) && meta["doc"].as_u64() == Some(doc));
+    json!({"found": true, "name": meta["name"], "time": meta["time"], "brushes": meta["brushes"], "entities": meta["entities"], "project": meta["project"].is_string(), "open": of_open})
 }
 
 // ---- routes ---------------------------------------------------------------------------
@@ -2616,7 +2627,7 @@ async fn api_autosave(Extension(ed): Extension<Ed>, h: HeaderMap) -> Response {
     blocking(move || {
         let snap = {
             let g = ed.lock();
-            AutosaveSnap::take(g.as_ref().ok_or(NO_DOC)?)
+            AutosaveSnap::take(g.as_ref().ok_or(NO_DOC)?, ed.run)
         };
         let saved = match snap {
             Some(a) => a.write(&ed.dir).map(|_| true)?,
@@ -2628,7 +2639,11 @@ async fn api_autosave(Extension(ed): Extension<Ed>, h: HeaderMap) -> Response {
 }
 
 async fn api_recovery(Extension(ed): Extension<Ed>) -> Response {
-    blocking(move || Ok(recovery_json(&ed.dir))).await
+    blocking(move || {
+        let open = ed.lock().as_ref().map(|s| (ed.run, s.id));
+        Ok(recovery_json(&ed.dir, open))
+    })
+    .await
 }
 
 /// Opens the autosave as the document (with unsaved changes; Save goes to its project, if
@@ -2659,6 +2674,11 @@ async fn api_recover(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: 
         if let Some(s) = g.as_mut() {
             s.history.mark_unsaved();
             st = s.state();
+            // the autosave is the open map's now (the start screen doesn't offer it again)
+            let mut m = meta.clone();
+            m["run"] = json!(ed.run.to_string());
+            m["doc"] = json!(s.id);
+            let _ = std::fs::write(ed.dir.join(AUTOSAVE_META), m.to_string());
         }
         Ok(st)
     })
@@ -3569,12 +3589,17 @@ mod tests {
         let r = t.get("/api/tools/editor/recovery").await;
         assert_eq!(r["found"], true);
         assert_eq!(r["brushes"], 7);
+        // B-W6: it's the autosave of the map still open here (left, not lost)
+        assert_eq!(r["open"], true, "{r}");
 
         // the app "crashed": a fresh editor on the same folder recovers it
         let t2 = T { st: t.st.clone(), ed: Arc::new(Editor::with_dir(t.ed.dir.clone())) };
+        // (another run's autosave: offered as kept work)
+        assert_eq!(t2.get("/api/tools/editor/recovery").await["open"], false);
         let st = t2.post("/api/tools/editor/recover", json!({})).await;
         assert_eq!(st["dirty"], true, "{st}");
         assert_eq!(t2.get("/api/tools/editor/doc").await["brushes"].as_array().unwrap().len(), 7);
+        assert_eq!(t2.get("/api/tools/editor/recovery").await["open"], true, "recovered: the open map's");
         t2.post("/api/tools/editor/discard-recovery", json!({})).await;
         assert_eq!(t2.get("/api/tools/editor/recovery").await["found"], false);
         assert!(t2.post("/api/tools/editor/recover", json!({})).await["error"].is_string());

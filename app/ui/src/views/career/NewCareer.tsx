@@ -18,6 +18,8 @@ import { LeaguePage, LeaguePick, type LeagueState } from "./league/LeaguePick";
 import { DEFAULT_CHOICES, estimate, estimateLine, hoursText, realLine, type LengthChoices } from "./length";
 import { KeepRunning, useNotify } from "../notify/NotifySettings";
 import { ON_THIS_COMPUTER } from "../../api";
+import { useAppInfo } from "../../queries";
+import { NoGameHelp } from "../NoGameHelp";
 
 /** a division's level range for new clans (ladder.rs level) */
 const BASE: Record<string, [number, number]> = { open: [50, 66], main: [58, 70], premier: [64, 76], invite: [70, 82] };
@@ -174,7 +176,11 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const league = customWorld ? ownLeague : null;
   const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : world ? [...world.filter((o) => o.premade), ...world.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
-  const ready = paceOk && (mode === "take" ? (league ? !!sel : !!world) : mode === "build" ? canMake : !!roster);
+  // B-W3 (c13 Windows bench): a career's nights are played in the player's own game, so without one
+  // the page says so up front, with where to get it, and Start career waits for it
+  const app = useAppInfo();
+  const noGame = app.isSuccess && !app.data?.game;
+  const ready = !noGame && paceOk && (mode === "take" ? (league ? !!sel : !!world) : mode === "build" ? canMake : !!roster);
   const opts = (): StartOpts => ({
     consequences: level,
     pace,
@@ -493,6 +499,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
           <p className="rooms-dim">{door === "quick" ? t("rooms.newc.quick.lead") : t("rooms.newc.sub")}</p>
         </div>
       </header>
+      {noGame && <NoGameHelp title={t("rooms.noGame.title")} need={t("rooms.noGame.need")} compact />}
       {door === "quick" ? quick : (
       <div className="rooms-ncg">
         <div className="rooms-ncl">

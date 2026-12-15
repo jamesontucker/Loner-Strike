@@ -2932,8 +2932,8 @@
         "tryout": "{{day}} tryout night{{at}}",
         "lan": "{{day}} LAN vs {{vs}}{{at}}",
         "dryrun": "{{day}} dry run{{at}}",
-      "cup": "{{day}} cup match vs {{vs}}{{at}}",
-      "rest": "{{day}} rest night{{at}}"
+        "cup": "{{day}} cup match vs {{vs}}{{at}}",
+        "rest": "{{day}} rest night{{at}}"
       },
       "nextNight": "Next",
       "thenNight": "Then",
@@ -3329,6 +3329,10 @@
       "wasShort": "Short seasons until {{season}} {{year}}",
       "notifyTitle": "Notifications",
       "subUx": "How this career plays, then its recordings. Each choice says what it does. The in-game overlay is set up in the app's Settings › Overlay."
+    },
+    "noGame": {
+      "title": "Career needs the game",
+      "need": "Your clan's matches are played in your own Counter-Strike 1.6 or Condition Zero, on this computer, and Loner-Strike couldn't find either one here. Get the game first, then start your career."
     }
   },
   "team2": {

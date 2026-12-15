@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, useActions, useActivity, useStable } from "../api";
 import { openTab } from "./goto";
 import { Icon } from "../icons";
-import { reloadAppInfo, reloadScan, useSetupJob, waitForSetupJob } from "../queries";
+import { useSetupJob, waitForSetupJob } from "../queries";
 import { useNav } from "../store";
 import { usePlayDrafts } from "../stores/playDraft";
 import type { AppInfo } from "../types";
@@ -14,6 +14,7 @@ import { SourceBadge } from "./tools/community/chip";
 import { PluginPack, type OwnPack, type PackSummary } from "./PluginPack";
 import { tr, useT, serverText, serverList, stepText } from "../i18n";
 import { addonName, catalogDesc, catalogName, modeName } from "../gameText";
+import { NoGameHelp } from "./NoGameHelp";
 
 /** Setup's notes about plugins that didn't build, picked by key (a note setup made for one
  *  game comes as setup.noteForGame, with the note's own key in its args), translated. */
@@ -77,7 +78,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   // the setup job while one runs (the action itself waits for the end)
   const jobQ = useSetupJob();
   const job = jobQ.data?.state === "running" ? jobQ.data : null;
-  const { run, busy: acting } = useActions();
+  const { run } = useActions();
   // the mod being installed or removed here ("core" for the basics), kept app-wide so it
   // still shows after leaving the page and coming back
   const prefix = `mods:${targetKey()}:change:`;
@@ -106,14 +107,7 @@ export function Mods({ app, scan, running, onChanged: onChangedProp, openSetup, 
   if (!scan) return <Skeleton />;
   if (!game)
     return (
-      <div className="panel">
-        <h3>{t("noGame.title")}</h3>
-        <p className="muted measure">{t("noGame.text")}</p>
-        <div className="row">
-          <BusyButton className="btn primary" busy={acting("mods:rescan")} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => run("mods:rescan", async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("noGame.lookingForGame"))} />
-          {ON_THIS_COMPUTER && <button className="btn" onClick={() => go("settings", "game")}>{t("noGame.choose")}</button>}
-        </div>
-      </div>
+      <NoGameHelp title={t("noGame.title")} />
     );
   const installed = new Set(game.installed ?? []);
   const setUp = installed.has("core");

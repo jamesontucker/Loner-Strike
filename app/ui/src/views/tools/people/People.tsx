@@ -16,6 +16,7 @@ import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { RemembersYou } from "../../botmemory/Detail";
 import { NamedBots } from "./NamedBots";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "never" | "names" | "named" | "friends";
@@ -97,7 +98,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
         <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { share: fmtNumber(share, { minimumFractionDigits: share < 1 ? 1 : 0, maximumFractionDigits: share < 1 ? 1 : 0 }) })}>
           <span className="pp-num">
             <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
-            <input className="search pp-numbox" type="number" min={0} max={1000} value={arch.weight} aria-label={tx("weightNumber")} onChange={(e) => onChange({ ...arch, weight: Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))) })} />
+            <NumInput className="search pp-numbox" min={0} max={1000} whole value={arch.weight} aria-label={tx("weightNumber")} onChange={(weight) => onChange({ ...arch, weight })} />
           </span>
         </Row>
         <Row name={tx("name")} note={tx("lettersDigitsBotsRemember")}>

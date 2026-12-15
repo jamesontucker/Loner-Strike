@@ -209,7 +209,7 @@ export type Features = {
   voices: {
     on: boolean;
     built: boolean;
-    pack: { here: boolean; offered: boolean; bytes: number; percent: number | null; error: string | null };
+    pack: { here: boolean; offered: boolean; bytes: number; percent: number | null; /** downloaded, being unpacked */ unpacking?: boolean; error: string | null };
     live: { on: boolean; downloaded: boolean; local: boolean; bytes: number; percent: number | null; wait?: Wait | null; error: string | null; fit: Fit; fit_why: string };
   };
   downloads: DlStatus;
@@ -345,7 +345,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
         )}
         <div className="row between setting-line dl-row">
           <div>
-            <b>{td("page.pack")}</b> {state(d.voices.pack.here, d.voices.pack.percent, d.voices.pack.offered ? undefined : td("page.packNotYet"))}
+            <b>{td("page.pack")}</b> {d.voices.pack.unpacking ? <span className="tag">{td("page.unpacking")}</span> : state(d.voices.pack.here, d.voices.pack.percent, d.voices.pack.offered ? undefined : td("page.packNotYet"))}
             <p className="muted">{td("page.packNote")}{d.voices.pack.bytes > 0 ? ` ${size(d.voices.pack.bytes)}` : ""}</p>
             <AiSpecs k="voices_pack" bare />
             {d.voices.pack.error && <p className="err-text">{d.voices.pack.error}</p>}

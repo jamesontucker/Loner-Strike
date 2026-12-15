@@ -1061,6 +1061,10 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, ga
           {/* the bar under this names the game or server, and the badge on the right says Not
               running / Not hosting: only what neither says goes here */}
           {lost ? reason : server || app?.game ? "" : reason}
+          {/* B-W7 (c13 Windows bench): with no game, a way to get it from anywhere (Play's page has the Steam links) */}
+          {!lost && !server && app && !app.game && ON_THIS_COMPUTER && !OVERLAY && (
+            <button type="button" className="link inline strip-get-game" onClick={() => useNav.getState().go("play")}>{tr("common:noGameHelp.getIt")}</button>
+          )}
         </div>
         <div className="strip-actions">
           {ON_THIS_COMPUTER && !OVERLAY && <DownloadsButton />}

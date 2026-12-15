@@ -13,6 +13,7 @@ import { resetWaves, saveWaves, wavesStatus, type WaveRow, type WaveSet } from "
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
 import { modeName as shownMode } from "../../../gameText";
 import { useLeaveFor } from "../common/shell";
+import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 const COLOURS = ["#c9b458", "#8c9a6a", "#d9774b", "#7aa6c2", "#b07cc6", "#6fbf8e", "#e0a85a", "#a0a0a0", "#c46a6a", "#5f8fd6", "#9fbf4a", "#d68fb8", "#4fb3b3", "#b89a6a", "#8a7ad6", "#d6c24f"];
@@ -198,17 +199,17 @@ export function WavesTab({ game }: { game: string }) {
               </select>
               {w.boss && !w.own_rounds && (
                 <label className="cs-inline">
-                  <Trans t={tx} k="bossEveryWaves" components={{ n: <input className="search cs-numbox" type="number" min={0} max={100} value={w.boss_every} aria-label={tx("bossManyWaves")} onChange={(e) => setW({ ...w, boss_every: Math.max(0, Math.round(Number(e.target.value) || 0)) })} /> }} />
+                  <Trans t={tx} k="bossEveryWaves" components={{ n: <NumInput className="search cs-numbox" min={0} max={100} whole value={w.boss_every} aria-label={tx("bossManyWaves")} onChange={(boss_every) => setW({ ...w, boss_every })} /> }} />
                 </label>
               )}
             </span>
           </Row>
           <Row name={tx("many")} note={tx("timesModesOwnNumber")}>
-            <input className="search cs-numbox" type="number" min={0.1} max={10} step={0.1} value={w.count_scale} aria-label={tx("enemyCountScale")} onChange={(e) => setW({ ...w, count_scale: Number(e.target.value) })} />
+            <NumInput className="search cs-numbox" min={0.1} max={10} step={0.1} value={w.count_scale} aria-label={tx("enemyCountScale")} onChange={(count_scale) => setW({ ...w, count_scale })} />
           </Row>
           <Row name={tx("health")} note={w.type_hp ? tx("enemyTypesHealthTypes") : tx("timesModesOwnHealth")} info={tx("lastStandGivesEnemies")}>
             <span className="row">
-              <input className="search cs-numbox" type="number" min={0.1} max={10} step={0.1} value={w.hp_scale} aria-label={tx("healthScale")} onChange={(e) => setW({ ...w, hp_scale: Number(e.target.value) })} />
+              <NumInput className="search cs-numbox" min={0.1} max={10} step={0.1} value={w.hp_scale} aria-label={tx("healthScale")} onChange={(hp_scale) => setW({ ...w, hp_scale })} />
               <label className="tl-check">
                 <input type="checkbox" checked={w.type_hp} onChange={(e) => setW({ ...w, type_hp: e.target.checked })} /> {tx("useTypesOwnHealth")}
               </label>
@@ -252,14 +253,14 @@ export function WavesTab({ game }: { game: string }) {
             return (
               <div key={i} className="cs-wave-row" role="row" style={{ gridTemplateColumns: `minmax(150px, 1.2fr) repeat(${cols.length}, minmax(64px, 90px)) minmax(120px, 1fr) minmax(200px, auto) 36px` }}>
                 <span className="cs-wave-range" role="cell">
-                  <input className="search cs-numbox" type="number" min={1} value={r.from} aria-label={tx("waveAlt")} onChange={(e) => setRow(i, { ...r, from: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                  <NumInput className="search cs-numbox" min={1} whole value={r.from} aria-label={tx("waveAlt")} onChange={(from) => setRow(i, { ...r, from })} />
                   {r.to == null ? (
                     <button type="button" className="btn small" title={tx("makeLineEndWave")} onClick={() => setRow(i, { ...r, to: r.from })}>
                       {tx("after")}
                     </button>
                   ) : (
                     <>
-                      {tx("rangeTo")} <input className="search cs-numbox" type="number" min={r.from} value={r.to} aria-label={tx("waveNote")} onChange={(e) => setRow(i, { ...r, to: Math.max(1, Math.round(Number(e.target.value) || 1)) })} />
+                      {tx("rangeTo")} <NumInput className="search cs-numbox" min={r.from} whole value={r.to} aria-label={tx("waveNote")} onChange={(to) => setRow(i, { ...r, to })} />
                       <button type="button" className="btn small" title={tx("lineGoesWaveAfter")} onClick={() => setRow(i, { ...r, to: null })}>
                         +
                       </button>
@@ -267,7 +268,7 @@ export function WavesTab({ game }: { game: string }) {
                   )}
                 </span>
                 {cols.map((t) => (
-                  <input key={t} className="search cs-numbox" role="cell" type="number" min={0} max={1000} value={weight(r, t)} aria-label={`${rowLabel(r)}: ${t}`} onChange={(e) => setWeight(i, t, Math.max(0, Math.min(1000, Math.round(Number(e.target.value) || 0))))} />
+                  <NumInput key={t} className="search cs-numbox" role="cell" min={0} max={1000} whole value={weight(r, t)} aria-label={`${rowLabel(r)}: ${t}`} onChange={(n) => setWeight(i, t, n)} />
                 ))}
                 <span className="cs-mixbar" role="cell" title={cols.map((t) => `${t} ${Math.round((weight(r, t) / total) * 100)}%`).join(", ")}>
                   {cols.map((t, k) => (weight(r, t) > 0 ? <span key={t} style={{ flexGrow: weight(r, t), background: COLOURS[k % COLOURS.length] }} /> : null))}

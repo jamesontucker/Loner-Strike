@@ -11,6 +11,7 @@ import { Info } from "../../../ui";
 import { alignOf, texUrl } from "./editorApi";
 import { facesOf, useEditor, type FaceRef } from "./store";
 import { tr, Trans } from "../../../i18n";
+import { NumInput } from "../../../numInput";
 
 const round = (x: number, k = 1000) => Math.round(x * k) / k;
 
@@ -177,9 +178,9 @@ export function FaceSheet() {
       </label>
       <div className="editor-row">
         <span className="muted">{tr("editor:faceSheet.fit")}</span>
-        <input type="number" min={0.1} step={1} value={fit[0]} onChange={(e) => setFit([Number(e.target.value), fit[1]])} aria-label={tr("editor:faceSheet.repeatsAcross")} title={tr("editor:faceSheet.repeatsAcross")} />
+        <NumInput min={0.1} step={1} value={fit[0]} onChange={(n) => setFit([n, fit[1]])} aria-label={tr("editor:faceSheet.repeatsAcross")} title={tr("editor:faceSheet.repeatsAcross")} />
         <span className="muted">×</span>
-        <input type="number" min={0.1} step={1} value={fit[1]} onChange={(e) => setFit([fit[0], Number(e.target.value)])} aria-label={tr("editor:faceSheet.repeatsDown")} title={tr("editor:faceSheet.repeatsDown")} />
+        <NumInput min={0.1} step={1} value={fit[1]} onChange={(n) => setFit([fit[0], n])} aria-label={tr("editor:faceSheet.repeatsDown")} title={tr("editor:faceSheet.repeatsDown")} />
         <button type="button" className="btn small" title={tr("editor:faceSheet.fitTheTextureThisMany")} onClick={() => align("fit", { u: fit[0], v: fit[1] })}>
           {tr("editor:faceSheet.fitRepeats")}
         </button>

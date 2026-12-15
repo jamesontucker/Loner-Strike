@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson, getJsonAt, ON_THIS_COMPUTER, postJson, SETUP_ON_COMPUTER, targetKey, useActions, useActivity } from "../api";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, BOT_STYLE_GROUP, BOT_STYLE_NOTE, BOT_STYLES, gameTitle } from "../games";
 import { Icon } from "../icons";
-import { reloadAppInfo, reloadScan, useAppInfo, useTarget } from "../queries";
+import { reloadAppInfo, useAppInfo, useTarget } from "../queries";
 import { useNav } from "../store";
 import { usePlayDraft, usePlayDrafts, useRecentModes } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
@@ -22,6 +22,7 @@ import { DeckControls } from "./deck/Deck"; // 2.0: the Steam Deck's buttons for
 import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
+import { NoGameHelp } from "./NoGameHelp";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -299,14 +300,8 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   if (!app?.game) {
     return (
       <div className="idle">
-        <div className="idle-hero">
-          <h1>{t("noGame.title")}</h1>
-          <p>{reason || t("noGame.text")}</p>
-          <div className="row">
-            <BusyButton className="btn primary" busy={busy(key("rescan"))} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => run(key("rescan"), async () => { await Promise.all([reloadScan(), reloadAppInfo()]); }, t("noGame.lookingFor"))} />
-            {ON_THIS_COMPUTER && <button className="btn" onClick={() => useNav.getState().go("settings", "game")}>{t("noGame.chooseFolder")}</button>}
-          </div>
-        </div>
+        {/* (with where to get it: B-W7 on the c13 Windows bench, the Steam links were only on the first screen) */}
+        <NoGameHelp level={1} className="idle-hero no-game-help" title={t("noGame.title")} need={reason || undefined} />
       </div>
     );
   }

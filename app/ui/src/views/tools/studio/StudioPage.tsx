@@ -49,6 +49,7 @@ import "./studio.css";
 import { serverText, tr } from "../../../i18n";
 import { modPrefix } from "../../../i18n/keys";
 import { problemText } from "./problemText"; // 1.2
+import { NumInput } from "../../../numInput";
 
 const PREFS = "ls.studio.playtest";
 
@@ -890,15 +891,14 @@ function Studio({ maps }: ToolProps) {
   );
   const botsPick = (
     <label className="st-bots" title={tr("studio:studioPage.howManyBotsJoin")}>
-      <input
+      <NumInput
         className="st-field st-field-num"
-        type="number"
         min={0}
         max={31}
+        whole
         value={prefs.bots}
         aria-label={tr("studio:studioPage.bots")}
-        onChange={(e) => {
-          const n = Math.max(0, Math.min(31, Math.round(Number(e.target.value) || 0)));
+        onChange={(n) => {
           setPrefs({ ...prefs, bots: n });
           savePrefs({ ...prefs, bots: n });
         }}

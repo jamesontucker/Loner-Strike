@@ -1503,7 +1503,8 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
     if !from_panel(&headers) {
         return forbidden();
     }
-    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()) };
+    // (B-W3 on the c13 Windows bench: "Couldn't find the game." left a new player with no next step)
+    let Some(g) = st.game() else { return err(crate::i18n::Msg::new("career.needsGame", "Career is played in your own Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. Get the game on Steam, then click Look again on the Career page.").en()) };
     let game = g.name.clone();
     let level = if req.consequences.is_empty() { "standard".to_string() } else { req.consequences.clone() };
     if !consequences::valid(&level) {

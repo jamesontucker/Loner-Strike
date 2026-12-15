@@ -10,6 +10,7 @@ import { useNav } from "../../../store";
 import { Portrait } from "../models";
 import type { Card, FriendView, Joined, JoinedView } from "./types";
 import "./coop.css";
+import { NumInput } from "../../../numInput";
 
 type Res = { ok?: boolean; error?: string; [k: string]: unknown };
 type HallCoop = { career: string; clan: string; people?: { name: string }[]; settings?: { people: number }; wins?: number; losses?: number; played_in?: boolean; host_name?: string };
@@ -381,7 +382,7 @@ function MakePlayer({ v, act, busy, edit }: { v: FriendView; act: Act; busy: (k:
       <div className="rooms-row coop-wrap">
         <label className="coop-field">{t("make.name")}<input value={f.name} maxLength={24} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
         <label className="coop-field small">{t("make.country")}<input value={f.country} maxLength={4} onChange={(e) => setF({ ...f, country: e.target.value })} /></label>
-        <label className="coop-field small">{t("make.age")}<input type="number" min={13} max={60} value={f.age} onChange={(e) => setF({ ...f, age: Number(e.target.value) })} /></label>
+        <label className="coop-field small">{t("make.age")}<NumInput min={13} max={60} whole value={f.age} onChange={(age) => setF({ ...f, age })} /></label>
         <label className="coop-field small">{t("make.pos")}<select value={f.pos} onChange={(e) => setF({ ...f, pos: e.target.value })}>{v.budget.positions.map((x) => <option key={x} value={x}>{t(`pos.${x}`)}</option>)}</select></label>
         <label className="coop-field small">{t("make.look")}<select value={f.gender} onChange={(e) => setF({ ...f, gender: e.target.value })}><option value="">{t("make.lookAny")}</option><option value="m">{t("make.lookM")}</option><option value="f">{t("make.lookF")}</option></select></label>
         <label className="coop-field small">{t("make.gun")}<select value={f.gun} onChange={(e) => setF({ ...f, gun: e.target.value })}>{v.budget.guns.map((x) => <option key={x} value={x}>{x.toUpperCase()}</option>)}</select></label>
@@ -429,9 +430,9 @@ function Stage2Friend({ v, act, busy }: { v: FriendView; act: Act; busy: (k: str
       <h4>{t("s2f.offnight", { left: v.offnights.left })}</h4>
       <div className="rooms-row coop-wrap">
         <select value={off.kind} onChange={(e) => setOff({ ...off, kind: e.target.value })}><option value="aim">{t("s2f.aim")}</option><option value="pickup">{t("s2f.pickup")}</option></select>
-        <label className="coop-field small">{t("s2f.minutes")}<input type="number" min={10} max={600} value={off.minutes} onChange={(e) => setOff({ ...off, minutes: Number(e.target.value) })} /></label>
-        <label className="coop-field small">{off.kind === "aim" ? t("s2f.hits") : t("s2f.kills")}<input type="number" min={0} value={off.a} onChange={(e) => setOff({ ...off, a: Number(e.target.value) })} /></label>
-        {off.kind === "pickup" && <label className="coop-field small">{t("s2f.deaths")}<input type="number" min={0} value={off.b} onChange={(e) => setOff({ ...off, b: Number(e.target.value) })} /></label>}
+        <label className="coop-field small">{t("s2f.minutes")}<NumInput min={10} max={600} whole value={off.minutes} onChange={(minutes) => setOff({ ...off, minutes })} /></label>
+        <label className="coop-field small">{off.kind === "aim" ? t("s2f.hits") : t("s2f.kills")}<NumInput min={0} whole value={off.a} onChange={(a) => setOff({ ...off, a })} /></label>
+        {off.kind === "pickup" && <label className="coop-field small">{t("s2f.deaths")}<NumInput min={0} whole value={off.b} onChange={(b) => setOff({ ...off, b })} /></label>}
         <BusyButton busy={busy("off")} label={t("s2f.sendOff")} busyLabel={t("saving")} disabled={v.offnights.left <= 0 || off.minutes < 10} onClick={() => act("off", { do: "offnight", kind: off.kind, minutes: off.minutes, numbers: off.kind === "aim" ? [off.a] : [off.a, off.b] }, t("saving"))} />
       </div>
     </section>

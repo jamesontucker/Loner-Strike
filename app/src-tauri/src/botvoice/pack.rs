@@ -161,8 +161,9 @@ pub fn voices() -> usize {
     }
 }
 
-/// Downloads and unpacks it (`progress`: bytes so far); older packs go once it's in.
-pub fn fetch(progress: &dyn Fn(u64)) -> Result<(), String> {
+/// Downloads and unpacks it (`progress`: bytes so far; `unpacking`: the download is in and its
+/// ~12,000 files are being unpacked, about a minute on a slow disk); older packs go once it's in.
+pub fn fetch(progress: &dyn Fn(u64), unpacking: &dyn Fn()) -> Result<(), String> {
     if here() {
         return Ok(());
     }
@@ -180,6 +181,7 @@ pub fn fetch(progress: &dyn Fn(u64)) -> Result<(), String> {
             z
         }
     };
+    unpacking();
     let result = unpack(&root, &ver, &zip);
     // (only a download of its own is deleted: never the app's resource or a test file)
     if zip.starts_with(&root) {

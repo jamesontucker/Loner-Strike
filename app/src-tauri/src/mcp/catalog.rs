@@ -156,7 +156,7 @@ pub fn specs() -> Vec<Spec> {
             description: "Exports the open map as a Valve 220 .map for the compilers; the person picks where in a save dialog." },
         // compiling (SDHLT) and playtest
         Spec { name: "compile_status", title: "Compiler: status", kind: Read, schema: none,
-            description: "Whether the map compiler (SDHLT) is downloaded and ready, and whether a compile is running." },
+            description: "Whether the map compiler (SDHLT) is downloaded and ready, whether it can run here (canRun; noGame is true when Counter-Strike 1.6 or Condition Zero isn't on this computer, which compiling and playtests need first), and whether a compile is running." },
         Spec { name: "compile_setup", title: "Compiler: download", kind: Risky, schema: none,
             description: "Downloads SDHLT, the free GoldSrc map compiler (about 2.9 MB, checked against a pinned SHA-256). Asks the person first." },
         Spec { name: "compile_start", title: "Compile the open map", kind: Change,
