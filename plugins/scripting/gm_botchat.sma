@@ -7750,7 +7750,7 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (an order a few take or turn down: the first answer is the one the person waits for - it may be the
 	// model's and said live; every later one is still given, a written line, said with a pack phrase or
 	// typed, so the voice and the model aren't kept busy while the first is on its way)
-	new turn = ack ? ack_turn(bot, human) : 0
+	new turn = ack ? ack_turn(bot, human, section) : 0
 	// (the same bot answering the same line twice - "come here and hold": one answer, its first)
 	if (turn == 2)
 	{
@@ -7776,27 +7776,36 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	return true
 }
 
-// Where this answer to an order from `human` comes among the answers to the same line: 0 the first, 1 a
-// later bot's, 2 this bot has answered the line already (the answers to one line are given in the same
-// moment; a pause of half a second starts the next line's)
-new g_AnsHuman, g_AnsN, Float:g_AnsAt = -10.0, bool:g_AnsBy[33]
-ack_turn(bot, human)
+// Where this answer to an order from `human` comes among the answers to the person's newest line
+// (g_LineSerial, one a line heard): 0 the first, 1 a later bot's, 2 this bot has answered that line
+// already - "come here and dance": "follow urself", then "1 sec" and "cant, busy" as the dance waited.
+// News after it answered still goes out, as a later one: on its way after the fight, gave up, couldn't
+// reach them
+new g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33]
+ack_turn(bot, human, const section[] = "")
 {
-	new Float:now = get_gametime()
-	if (human != g_AnsHuman || now - g_AnsAt > 0.5)
+	if (human != g_AnsHuman || g_AnsSerial != g_LineSerial)
 	{
 		g_AnsHuman = human
+		g_AnsSerial = g_LineSerial
 		g_AnsN = 0
 		arrayset(g_AnsBy, false, sizeof g_AnsBy)
 	}
-	g_AnsAt = now
 	if (1 <= bot <= MaxClients)
 	{
 		if (g_AnsBy[bot])
-			return 2
+			return ack_news(section) ? 1 : 2
 		g_AnsBy[bot] = true
 	}
 	return g_AnsN++ > 0 ? 1 : 0
+}
+
+// An answer that's news after the bot's first one to the line: going now after the fight, gave up on it,
+// stuck, couldn't bring the gun, brought it
+bool:ack_news(const section[])
+{
+	return equal(section, "r_req_after", 11) || equal(section, "r_req_cant") || equal(section, "r_req_stuck")
+		|| equal(section, "drop_far") || equal(section, "drop_give")
 }
 
 // An answer to an order: "ok", "omw", "1 sec", "cant", and the buy and drop orders' and the utility asks'
@@ -12559,6 +12568,7 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 	new list[3], args[3], places[3][32], targets[3][4], ntargets[3]
 	new n = parse_intents(id, msg, list, args, places, targets, ntargets)
 	g_LineIntents = n
+	g_LineSerial++
 	if (!n)
 		return false
 	// ("circle around me for 2 minutes", "hold b till the bomb is planted": a time on it)
@@ -23825,11 +23835,14 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the newest order ends the one before (a jump doesn't)", ok ? "PASS" : "FAIL")
 		// (the answers to one line: the first is the first, the rest later ones; another person's line starts anew)
-		new ah = g_AnsHuman, an = g_AnsN, Float:aa = g_AnsAt, bool:ab[33]
+		new ah = g_AnsHuman, an = g_AnsN, as = g_AnsSerial, ls = g_LineSerial, bool:ab[33]
 		ab = g_AnsBy
-		g_AnsAt = -10.0
-		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31) == 2 && ack_turn(4, 31) == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
-		g_AnsHuman = ah, g_AnsN = an, g_AnsAt = aa
+		g_LineSerial = 1000
+		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31, "r_req_later") == 2 && ack_turn(2, 31, "r_req_cant") == 1
+			&& ack_turn(4, 31) == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
+		g_LineSerial++
+		ok = ok && ack_turn(3, 30) == 0
+		g_AnsHuman = ah, g_AnsN = an, g_AnsSerial = as, g_LineSerial = ls
 		g_AnsBy = ab
 		ok ? pass++ : fail++
 		server_print("[selftest] %s an order's first answer, then the later takers', one each", ok ? "PASS" : "FAIL")
