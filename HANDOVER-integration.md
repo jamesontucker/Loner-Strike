@@ -1631,7 +1631,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   R-068 a promised drop walked over vs picked up in Play and a Career night; R-076 /save as host on a listen server still works.
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
-  2026-12-14). Branch **fix3-120 6101a9747** off cut12-120 2d769c6f6 (9 commits, local; worktree ~/loner-strike-fix3; PC tree
+  2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
   S:\ls-agents\fix3). All six confirmed in the code and reproduced on testbench_ubuntu (a throwaway account fix3b set up the
   1.1 way, hlds -nomaster +sv_lan 1 on 127.0.0.1, port 27461; account, units and /srv/fix3 removed after; the machine's own
   /usr/local/bin/lsjail and lsrcon never touched: the programs ran from the throwaway's folder).
@@ -1663,14 +1663,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     tightened. remote::runs_as_signed_in asks outside; tighten_sh(owned); unpack_sh also keeps users.ini to the user then.
   - **R-048** systemd-run gets `--uid=<number>` (any account name; bench: runs as the account); home folders may have @ and +;
     one still refused (space, %) is gamelimits Answer::Odd: logged and its own security-check wording.
-  - **Not done (as before, noted):** the log upkeep still skips a server folder that's a link (`[ -L ] && continue` under
-    its `--rw servers` fence), so a moved server's logs aren't trimmed; voice/control/HLTV units have no pre-check of their
-    own (the game unit's --check covers the same folder). New i18n keys (server.json regenerated): servers.moved*,
-    servers.andMoreLinks, remote.lsrconNotUpdated; servers.json serverDetails.blockedLinks/blockedLinksHow/gotIt.
-  - **Tests/gates (PC slot, -j 2):** full suite **2029 passed, the 5 known failed** (pyrandom x2, compile wad x2, plugins
-    export); mcp_route_coverage ok; clippy: no finding on changed lines (the tree's baseline otherwise); i18n-rust --check ok. Linux-only test the_owners_moved_folders_are_followed_only_where_safe can't build on the
-    Windows PC; its exact scenario ran on the bench as a script against the extracted programs: all pass, cut12's fail 11.
-    tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2, pictures checked.
+  - **Gaps closed (coordinator, d197e22ab + 4a9540ce4):** (1) the log upkeep no longer skips a server folder that's a
+    link: each server's part runs in its own fence, which follows the owner's link by the link rule (a refused one is left
+    alone, lsjail's line in the journal); the logs unit has no fence around the script (it writes nothing itself; the outer
+    `--rw servers` fence kept moved folders out) and gets the moved folders the fence follows as an extra ReadWritePaths line
+    (plain paths only; the sandbox has home read-only, and root's system): **logs unit 4**. Bench: a 25 MB console log and a
+    40-day day log in a server folder linked to /srv: cut12 left both, now trimmed to 5 MB and removed; one linked into home
+    left alone with `[moved:home]`; a plain server trimmed either way. (2) HLTV's (when on), voice's and shared control's
+    units are written only after remote::link_check_sh (`lsjail --check` of the server's folder, the servers' folder, and
+    shared control's own folder), placed after this version's fence goes on and before each unit's `sudo tee`: a refused
+    moved folder exits 4, the unit stays as it was, and hltv/voice/control::agent return remote::moved_refusal ("... is a
+    link to ..., which the game's fence won't follow: <why>. Move that folder ... then try again. Its service on the machine
+    wasn't changed."); write_service uses the same function. Bench: the exact gate lines pass for a /srv link and stop
+    (exit 4, lsjail's line) for a link into home, shared control's form too; HLTV runs in its fence through the /srv link
+    (cut12's fence refuses it). New i18n keys remote.movedFolderRefused/movedThenStart/movedThenAgain (servers.movedFolderRefused gone).
+  - **Tests/gates (PC slot, -j 2):** full suite at d197e22ab **2028 passed, 7 failed** = the 5 known (pyrandom x2, compile
+    wad x2, plugins export) + 2 assertions of mine fixed in 4a9540ce4 (then remote 25, voice 47, control 31, hltv 10, servers
+    67, gamelimits 5, gamesecrets 5, rcon 20: all pass); mcp_route_coverage ok; clippy: the tree's baseline (1422, unchanged),
+    nothing on changed lines; i18n-rust --check ok; tsc 0; fake-app spec server-moved-links (new, in bots.config.ts) 2/2,
+    pictures checked (both settings notes now laid out as the app's other banners). Linux-only test
+    the_owners_moved_folders_are_followed_only_where_safe can't build on the Windows PC; its scenario ran on the bench as a
+    script against the extracted programs: all pass, cut12's fail 11. Bench cleaned after both rounds (account, units,
+    /srv/fix3; the machine's own lsjail/lsrcon/lonerstrike-logs and the sims' files untouched).
 - **c13 review fixes: fix4-120** (review batch 4, AI Conversation / voice / downloads; fix4-120 agent, 2026-12-14): branch
   **fix4-120 075109c94** off cut12-120 2d769c6f6 (9 commits: one per finding, R-018+R-047 together, plus a test fix for R-052; worktree ~/loner-strike-fix4; PC tree S:\ls-agents\fix4 with a warm
   target). Findings from ~/loner-strike-bench/REVIEW-2.0.md, all 9 fixed, none skipped:
