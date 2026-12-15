@@ -742,3 +742,32 @@ test("casts: an Entity dropped on a narrower pin offers that kind's cast (As Cre
     nodes: [{ id: "pe", type: "flow.pick_entity", pos: { x: 0, y: 0 }, params: { by: "class", name: "x" } }, { id: "set", type: "var.set", pos: { x: 0, y: 0 }, params: { var: "boss" } }] } as unknown as Parameters<typeof castFor>[0];
   assert.deepEqual(castFor(graph, { node: "pe", pin: "entity" }, { node: "set", pin: "value" }), ["cast.creature", "As Creature"]);
 });
+
+// R-026: a weapons or classes list saved from Weapon or Class Studio into the open graph's file is
+// put in the open graph, what was saved and the undo steps, so the graph stays clean (or as dirty
+// as it was), an Undo doesn't take it back, and a later Save keeps it.
+test("patchOutside keeps an outside list change in the open graph without making it unsaved", async () => {
+  const { useStudio } = await import("../src/views/tools/studio/store");
+  const withList = (x: Graph) => ({ ...x, weapons: [{ weapon: "plasma", give: "buy" }] }) as Graph;
+  const listOf = (x: Graph | null) => (x as unknown as { weapons?: unknown } | null)?.weapons;
+  const g = emptyGraph("my_mode", "My mode");
+  useStudio.getState().open(g, true);
+  useStudio.getState().patchOutside("other_mode", withList);
+  assert.equal(useStudio.getState().graph, g, "another mode's change leaves it alone");
+  useStudio.getState().patchOutside("my_mode", withList);
+  let st = useStudio.getState();
+  assert.deepEqual(listOf(st.graph), [{ weapon: "plasma", give: "buy" }]);
+  assert.equal(st.graph, st.saved, "still saved");
+  assert.equal(st.history.past.length, 0, "no undo step of its own");
+  // with unsaved edits: they stay unsaved, and undoing them keeps the list
+  useStudio.getState().edit((x) => ({ ...x, mode: { ...x.mode, name: "Renamed" } }));
+  useStudio.getState().patchOutside("my_mode", (x) => ({ ...x, weapons: [] }) as Graph);
+  st = useStudio.getState();
+  assert.notEqual(st.graph, st.saved);
+  assert.deepEqual(listOf(st.saved), []);
+  useStudio.getState().undo();
+  st = useStudio.getState();
+  assert.equal(st.graph?.mode.name, "My mode");
+  assert.deepEqual(listOf(st.graph), []);
+  useStudio.getState().close();
+});
