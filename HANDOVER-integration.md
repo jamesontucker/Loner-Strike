@@ -1776,6 +1776,50 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   join, a real TGA clip (real_clip got a TGA case; needs LS_CLIP_FFMPEG). The full suite ran at 0d9602e18; the tip 92db8abb4 only adds
   two clippy tidies (expect_err in a test, a same-type .into() dropped): built at the tip, names_cut_to_the_same_shared_name passes.
 
+- **Map editor Terrain tool (terrain agent, 2026-12-14, user-approved for 2.0.0): terrain-120 46368e970** (5 commits on cut11-120 fd1d0847f, local only; worktree ~/loner-strike-terrain; PC tree S:\ls-agents\terrain: repo + warm target, can go after the
+  merge). Rolling ground as plain GoldSrc brushes: each grid cell two triangular prisms (Nem's way), alternating diagonals,
+  kept as one terrain **group** (`Group.terrain` meta + `Brush.terrain` cell tags; place/heights read back from the brushes,
+  so moved terrains stay terrains and undo needs nothing new). Tool **K** (Create / Sculpt / Paint): drag or type the area,
+  cell size, height; sculpt raise/lower/flatten/smooth/noise/walkable with radius/strength/falloff, ring on the ground, one
+  drag = one undo step (drag key + stroke state kept server-side); slope painting (default OUT_GRND1/OUT_DIRT1/OUT_RK3, all
+  halflife.wad) + hand paint, tops aligned from above (seamless, one texinfo per texture); faces too steep to walk (normal z
+  < 0.7) red + Checks `terrain-steep` + "Make it all walkable"; settings (detail, side texture, cliffs, scale, bottom,
+  resample to another cell size, area, fill holes); grayscale PNG heightmaps; live engine-limit estimate (planes, clipnodes,
+  faces, marksurfaces, world leaves, brushes) fitted on 24 real SDHLT compiles, with a "use N-unit cells / smaller area"
+  suggestion. Detail by default: `func_detail` (zhlt_chopdown 1) over a 16-unit world floor that seals; VIS 0.01 s vs 167.5 s
+  as world on the test map. .map: exports write `_ls_terrain` on the group's func_group (read back = terrain again);
+  compiles write plain brushes. Help > Terrain; English only.
+  **Files:** editor/terrain.rs (+terrain/tests.rs), doc.rs (two serde-default fields), mapfile.rs (key read/write), history.rs
+  (copies drop the tag), vertex.rs/ops.rs (reshaped pieces keep the tag), checks.rs + checks/surfaces.rs (terrain pieces left
+  out of hidden faces: the compiler drops them itself), tools/editor.rs (Cmd::Terrain*, Drag.terrain, groups compared whole
+  for docChanged), tools/editor/terrain.rs (routes + MODEL), tools/compile_terrain.rs (opt-in real compiles), navs.rs (opt-in
+  learner test), mcp/{routes,editor_tools,tests}.rs, UI TerrainTool.tsx + terrainStore.ts (+ hooks in EditorScene, Panels,
+  Shortcuts, commands, P5Dialogs, p5store, store, editor.css), locales en editor.json + server.json, tests/editor-terrain.spec.ts,
+  coverage cases (tool.terrain, help.terrain, key K), docs/notes/Terrain.md (all numbers).
+  **MCP:** GET /api/tools/editor/terrain (+?group=&heights=1), GET /terrain/estimate (Read); POST /terrain/{create,sculpt,
+  paint,settings,import} (Change, in ROUTES + CHANGES); tools editor_terrain_{read,create,sculpt,paint,settings,import}.
+  Asserted in mcp_route_coverage and every_question_shows_what_its_route_acts_on (TERRAIN_ROUTES).
+  **Merge:** expect small conflicts only where other editor branches touch the same lists: mcp/routes.rs ROUTES/CHANGES,
+  tools/editor.rs Cmd enum + routes_with, Panels.tsx TOOLS, Shortcuts.ts LONER (K), coverage cases/keys lists, editor.css
+  end, en/editor.json (new "terrain" block). Then `python3 scripts/i18n-rust.py` (editor.terrain.*, tools.editor.terrain.*).
+  If another branch adds fields to `Brush`/`Group` struct literals, add `terrain: None` there.
+  **Gates:** cargo on the PC slot (-j 2): editor:: 192/193 + tools::editor 51/52 before the last commit's
+  model reweight, then `terrain` filter 17/17 after it (21 terrain tests incl. geometry validity/convexity/no cracks,
+  sculpt math, one-stroke-one-undo + exact undo/redo, .map and project round trips, regrid/holes, heightmaps, estimate
+  vs real compiles); mcp:: 73/73, mcp_route_coverage ok, navs:: 15/15, tools::compile only the 2 known (wad_list_tricks,
+  wads_beside_the_project). tsc 0; i18n-rust --check ok; us-english-check ok. Playwright (dev server from this build on the
+  PC, Vite on the Mac): editor-terrain.spec.ts 2/2 (1440 + 1024; 10 screenshots each, looked at), coverage commands
+  (tool.terrain, help.terrain, registry guard) + keys (K, key-set guard) 5/5. **Real compile** (the app's pipeline,
+  SDHLT 1.3.1 Normal, -low -threads 4): de_ls_hills (2,048-piece hills terrain, spawns, bomb site, buy zones; 2,060
+  brushes) no leak, no warnings, 15.1 s (CSG 0.74, BSP 3.24, VIS 0.01, RAD 10.58); planes 5,317 (16 %), clipnodes 6,505
+  (20 %), faces 2,381, worldleaves 1,096/8,192, marksurfaces 3,281; as world brushes VIS 167.5 s. Calibration: 24 compiles,
+  48 x 48 rough exceeded MAX_MAP_CLIPNODES (the budget says so). **Bots:** the app's learner 15 s, 1,219 areas; hidden
+  round (10 bots, 8 min): all moved 25k-49k units, feet -32..307 (every hill), 19 rounds, 108 kills, 0 ls_stuck_still.
+  (r1 had 5 bots stuck at spawns set into a slope: test-map bug, fixed.) Numbers: docs/notes/Terrain.md.
+  **Rerun before merge:** full suite in a slot (only these filters were run), and the spec once against the c12 build.
+  **Person checks:** NEEDS-A-PERSON.md "Map editor: the Terrain tool" (feel of sculpting on a big terrain, red too-steep
+  reading, textures, save/export round trip by hand, walking the hills in the game).
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
