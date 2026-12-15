@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "التسجيل ملف .csv لكل مباراة، يكتبه البلجن gm_simrec أثناء عمل المحاكي. افتح واحدًا بزر «فتح تسجيل…».",
   "recordingCsvFilePerFolder": "التسجيل ملف .csv لكل مباراة، يكتبه البلجن gm_simrec أثناء عمل المحاكي. افتح واحدًا بزر «فتح تسجيل…»، أو ضعها في <folder>{{folder}}</folder> وستظهر هنا.",
   "backRecordings": "الرجوع إلى التسجيلات",
-  "beta": "بيتا",
   "camera": "الكاميرا",
   "clickWatch": "{{file}}: انقر لمشاهدته",
   "couldntListRecordings": "تعذّر عرض قائمة التسجيلات.",

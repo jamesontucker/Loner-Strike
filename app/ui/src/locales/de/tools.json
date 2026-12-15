@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Eine Aufnahme ist eine .csv-Datei pro Match, geschrieben vom Plugin gm_simrec, während der Simulator läuft. Öffne eine mit „Aufnahme öffnen…“.",
   "recordingCsvFilePerFolder": "Eine Aufnahme ist eine .csv-Datei pro Match, geschrieben vom Plugin gm_simrec, während der Simulator läuft. Öffne eine mit „Aufnahme öffnen…“ oder leg sie in den Ordner <folder>{{folder}}</folder>, dann erscheinen sie hier.",
   "backRecordings": "Zurück zu den Aufnahmen",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: zum Ansehen klicken",
   "couldntListRecordings": "Die Aufnahmen ließen sich nicht auflisten.",

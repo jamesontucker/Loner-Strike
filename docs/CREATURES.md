@@ -321,7 +321,7 @@ That only makes sense after the MonsterMod spike (§6.3) confirms it runs under 
 ## 7. What's left
 
 Refreshed for 1.2 (2026-12-06). Done since this list was first written:
-- **Creature Studio** (Tools > Studios) is out of beta in 1.2: types over creatures.ini, Waves & spawn groups, Apply to
+- **Creature Studio** (Tools > Studios) is finished in 1.2: types over creatures.ini, Waves & spawn groups, Apply to
   game / Spawn one on the running map, Send to servers, and sharing on Community. Unsaved edits are kept for recovery.
 - **Attacks and specials**: ranged attackers (spitter, zap, the gun-carrying types), the `shockwave` attack (radius hit
   with its own sprite), enraging below a share of health (`enrage_below`), tiers (skin, body and health per tier), the

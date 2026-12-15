@@ -6,6 +6,7 @@
 import { get, post } from "../common/api";
 import type { ModesDone } from "../common/SendModes";
 import type { LayerSchema, Problem } from "../weapons/weaponsApi";
+import { f32Fields } from "../common/f32";
 export type { Problem } from "../weapons/weaponsApi";
 
 /** One ability slot (ability<n>_* keys). behaviors "" = no ability in this slot. */
@@ -142,7 +143,8 @@ export const remixClass = (name: string, to = "") => post<{ ok?: boolean; name?:
 /** The fields a Class has (what's saved), from a row that also has summary/from. */
 export const plain = (r: ClassRow | Class): Class => {
   const { summary: _s, from: _f, abilityOn: _a, menuOpens: _m, ...c } = r as ClassRow;
-  return c;
+  // (the numbers as typed, not as the app's 32-bit floats arrive: common/f32.ts)
+  return f32Fields(c);
 };
 
 /** A player model's name from a picked file (models/player/<m>/<m>.mdl → m); other paths stay

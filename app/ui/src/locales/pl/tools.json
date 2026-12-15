@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Nagranie to plik .csv na każdy mecz, zapisywany przez plugin gm_simrec, gdy działa symulator. Otwórz je przyciskiem „Otwórz nagranie…”.",
   "recordingCsvFilePerFolder": "Nagranie to plik .csv na każdy mecz, zapisywany przez plugin gm_simrec, gdy działa symulator. Otwórz je przyciskiem „Otwórz nagranie…” albo wrzuć nagrania do <folder>{{folder}}</folder>, a pojawią się tutaj.",
   "backRecordings": "Wróć do nagrań",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: kliknij, żeby obejrzeć",
   "couldntListRecordings": "Nie udało się wczytać listy nagrań.",

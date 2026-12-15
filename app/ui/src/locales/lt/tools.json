@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Įrašas – tai .csv failas kiekvienam mačui, kurį rašo gm_simrec pluginas veikiant simuliatoriui. Atidaryk jį mygtuku „Atidaryti įrašą…“.",
   "recordingCsvFilePerFolder": "Įrašas – tai .csv failas kiekvienam mačui, kurį rašo gm_simrec pluginas veikiant simuliatoriui. Atidaryk jį mygtuku „Atidaryti įrašą…“ arba įdėk juos į <folder>{{folder}}</folder> ir jie atsiras čia.",
   "backRecordings": "Atgal į įrašus",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: spustelėk, kad žiūrėtum",
   "couldntListRecordings": "Nepavyko išvardyti įrašų.",

@@ -112,7 +112,8 @@ The full list:
 - Parachute add-on: hold jump while falling.
 
 ### Tools
-- Out of beta: the map editor, Game Mode Studio, Creature Studio and Plugin Studio. Linux and the Steam Deck are fully supported.
+- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are finished.
+- Linux and the Steam Deck are fully supported.
 - Steam Deck and small screens: the window fits the Deck's desktop at any scale and opens maximized, once.
 - Steam Deck: the Play page and the docs give a controller layout for the game (back buttons for F3, F4, voice and buying; the D-pad and a left-trackpad Radial Menu for menu choices). Tapping a text box opens Steam's keyboard (Settings › App; in Game Mode a trackpad click too). The app runs in Game Mode as a non-Steam game; Career's overlay window there falls back to the in-game menu and the phone.
 - Tactics (Map extras): make plans for a map's bots: groups, where they go, wait or hold, what they throw (your own throws saved with /savethrow), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it.
@@ -317,7 +318,7 @@ The first full release:
 - Docs buttons on the main pages and tools open the right part of the docs, and Game Mode Studio and the map editor also have a Reference button.
 - New installs start with Quake sounds off and bot chat at Normal. Your settings, plugins, admins and edited config files are kept through updates.
 
-### Make and share (Beta)
+### Make and share
 - NPCs and interactables: characters people talk to and things they use with E (levers, terminals, notes, pickups), placed in the map editor. In Game Mode Studio, Say and Say and Choose give them lines and replies, Run Dialog plays a whole conversation from a table, and the example The Quest Giver shows a small quest.
 - Bots use interactables marked Bots may use, and Game Mode Studio warns when bots won't know about something your mode wants them to use.
 - New Game Mode Studio nodes: Status Icon, Objective Marker and Remove Marker, and Kill Feed Line.

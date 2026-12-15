@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "הקלטה היא קובץ .csv לכל משחק, שהפלאגין gm_simrec כותב בזמן שהסימולטור רץ. אפשר לפתוח אחת עם הכפתור \"פתיחת הקלטה…\".",
   "recordingCsvFilePerFolder": "הקלטה היא קובץ .csv לכל משחק, שהפלאגין gm_simrec כותב בזמן שהסימולטור רץ. אפשר לפתוח אחת עם הכפתור \"פתיחת הקלטה…\", או לשים אותן ב־<folder>{{folder}}</folder> והן יופיעו כאן.",
   "backRecordings": "חזרה להקלטות",
-  "beta": "בטא",
   "camera": "מצלמה",
   "clickWatch": "צפייה ב־{{file}}: קליק",
   "couldntListRecordings": "לא ניתן להציג את רשימת ההקלטות.",

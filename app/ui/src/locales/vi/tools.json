@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Mỗi trận được ghi thành một file .csv, do plugin gm_simrec ghi khi “Mô phỏng map” chạy. Mở bằng nút “Mở bản ghi…”.",
   "recordingCsvFilePerFolder": "Mỗi trận được ghi thành một file .csv, do plugin gm_simrec ghi khi “Mô phỏng map” chạy. Mở bằng nút “Mở bản ghi…”, hoặc đặt chúng vào <folder>{{folder}}</folder> để chúng hiện ở đây.",
   "backRecordings": "Quay lại danh sách bản ghi",
-  "beta": "Beta",
   "camera": "Camera",
   "clickWatch": "{{file}}: nhấp để xem",
   "couldntListRecordings": "Không liệt kê được bản ghi.",

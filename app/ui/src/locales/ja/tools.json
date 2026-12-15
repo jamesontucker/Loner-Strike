@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "記録は試合ごとの.csvファイルで、シミュレーターの実行中にgm_simrecプラグインが書き出します。「記録を開く…」ボタンで開いてください。",
   "recordingCsvFilePerFolder": "記録は試合ごとの.csvファイルで、シミュレーターの実行中にgm_simrecプラグインが書き出します。「記録を開く…」ボタンで開くか、<folder>{{folder}}</folder>に入れるとここに表示されます。",
   "backRecordings": "記録一覧に戻る",
-  "beta": "ベータ",
   "camera": "カメラ",
   "clickWatch": "{{file}}：クリックで再生",
   "couldntListRecordings": "記録の一覧を取得できませんでした。",

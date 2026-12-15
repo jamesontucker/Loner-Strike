@@ -2,7 +2,6 @@
 
 US English. Every claim here matches the homepage and docs as of 2026-11-13. Things to keep honest:
 - Mac means Windows Steam in CrossOver.
-- The tools are Beta.
 - You upload to GameBanana yourself: the app packages it.
 - ls_outpost is best for 4 to 16 players.
 
@@ -37,7 +36,7 @@ Loner-Strike is a free, open-source (GPL-3.0) app for Counter-Strike 1.6 and Con
   - **Battle Royale**: drop in, loot up and outlast the zone, on br_valley.
 - 27 maps installed for you, and thousands more from GameBanana, with screenshots and search.
 
-**Make your own (Beta)**
+**Make your own**
 - **Map editor**: Hammer's depth with a modern editor feel, with real brushes and entities in 3D.
   - A Content Browser, live checks, and SDHLT compiling.
   - Press F5 to playtest with bots.
@@ -79,7 +78,7 @@ Loner-Strike started as a way to make late-night Counter-Strike against bots fun
   - Last Stand: co-op defense against waves of creatures on ls_outpost, endless by default, with barricades, revives, an armory and supply drops.
   - Battle Royale: a drop-in, loot-up, shrinking-zone mode on br_valley.
   - Bots play both, and both also work on several stock maps.
-- **Tools (Beta).**
+- **Tools.**
   - A map editor with Hammer's depth and a modern editor feel: a Content Browser, live checks, SDHLT compiling, and F5 to playtest with bots. It opens Hammer and J.A.C.K. maps.
   - Game Mode Studio, for game modes from nodes and wires.
   - Plugin Studio and Creature Studio.
@@ -119,7 +118,7 @@ Loner-Strike is a free, open-source app for Counter-Strike 1.6 and Condition Zer
 - 22 classic community modes patched so bots play them: Zombie Plague, Warcraft 3, SuperHero, Gun Game, Deathrun, Surf, Base Builder and more.
 - Two modes made here: Last Stand (co-op against creature waves) and Battle Royale.
 
-**Make your own (Beta).**
+**Make your own.**
 - A map editor with Hammer's depth and a modern editor feel: F5 to playtest with bots, plus Hammer and J.A.C.K. import.
 - Game Mode Studio for modes from nodes and wires.
 - A map simulator, nav fixer, callouts, spray maker and more.

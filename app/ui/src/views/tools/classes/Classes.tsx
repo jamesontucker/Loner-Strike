@@ -563,7 +563,7 @@ export default function Classes() {
           </div>
         </Sheet>
       )}
-      {sheet === "send" && <SendClasses own={savedNames} start={c?.name} onClose={() => setSheet("")} />}
+      {sheet === "send" && <SendClasses own={savedNames} start={c?.name} shown={(n) => (saved ?? []).find((x) => x.name === n)?.display || n} onClose={() => setSheet("")} />}
       {sheet === "export" && c && <ExportSheet kind="class" name={c.name} onClose={() => setSheet("")} />}
       {sheet === "play" && shown && modeList && <PlaySheet name={nameOf(shown)} how={tx("play.how")} switchLabel={tx("play.switch")} modes={modeList} on={onIn.map((m) => m.id)} running={!!live.data?.running} loaded={loaded} working={working} onStart={start} onSwitch={become} onClose={() => setSheet("")} />}
       {sheet === "modes" && shown && modeList && modes.data && <ClassModes c={shown} own={!installed} modes={modeList} picks={modes.data.picks} start={inIds} onSave={setModes} onClose={() => setSheet("")} />}

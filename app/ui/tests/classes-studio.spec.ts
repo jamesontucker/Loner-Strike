@@ -1,4 +1,4 @@
-// Class Studio (docs/CLASSES.md, docs/notes/CLASS-STUDIO.md, beta): make a class with a custom weapon
+// Class Studio (docs/CLASSES.md, docs/notes/CLASS-STUDIO.md): make a class with a custom weapon
 // and an ability and save it, the player-model check (missing hit groups are errors, missing
 // animations notes), the charts, a mode's class list, Send to servers, the publish page and Remix, and an uninstall the app
 // refuses because something still uses the class. Every route is faked (the shapes are
@@ -301,7 +301,7 @@ test("send to servers", async ({ page }, info) => {
   await expect(sheet.getByRole("checkbox", { name: "scout" })).toBeChecked();
   await sheet.getByRole("button", { name: "Send", exact: true }).click();
   await expect(sheet.getByRole("button", { name: /Sending to 1 server…/ })).toBeVisible();
-  await expect(sheet.getByRole("list", { name: "What was sent" })).toContainText("sent scout; with the weapons plasma");
+  await expect(sheet.getByRole("list", { name: "What was sent" })).toContainText("sent Scout; with the weapons plasma");
   expect(seen.send[0]).toEqual({ servers: ["s1"], classes: ["scout"], remove: [], modes: true, plans: { s1: "p" } });
   await page.screenshot({ path: info.outputPath("classes-send.png"), fullPage: false });
   expect(errors).toEqual([]);

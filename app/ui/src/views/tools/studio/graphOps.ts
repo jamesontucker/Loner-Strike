@@ -6,7 +6,7 @@ import { withLimitVars } from "./limits";
 import { tr } from "../../../i18n";
 import { parseGraph, type GComment, type GEdge, type GFunction, type GMacro, type GMarker, type GMember, type GNode, type GVariable, type Graph } from "./schema";
 import { compatible, defaultParams, nodeDef, type PinDef, type PinType } from "./registry";
-import { adaptTo, allVariables, pinsOf, typeLabel } from "./pins";
+import { adaptTo, allVariables, nodeById, pinsOf, typeLabel, wiresAt } from "./pins";
 
 export type PinRef = { node: string; pin: string };
 
@@ -19,7 +19,7 @@ export function freshId(g: Graph, prefix: string, taken: Set<string> = new Set()
   }
 }
 
-const findNode = (g: Graph, id: string) => g.nodes.find((n) => n.id === id);
+const findNode = nodeById;
 
 export function outPin(g: Graph, ref: PinRef): PinDef | undefined {
   const n = findNode(g, ref.node);
@@ -40,7 +40,7 @@ export function outType(g: Graph, ref: PinRef, seen = new Set<string>()): PinTyp
   if (!def.reroute) return outPin(g, ref)?.type;
   if (seen.has(n.id)) return "any";
   seen.add(n.id);
-  const e = g.edges.find((x) => x.to.node === n.id && x.to.pin === "in");
+  const e = (wiresAt(g).into.get(n.id) ?? []).find((x) => x.to.pin === "in");
   return e ? outType(g, e.from, seen) : "any";
 }
 
@@ -53,7 +53,7 @@ export function inType(g: Graph, ref: PinRef, seen = new Set<string>()): PinType
   if (!def.reroute) return inPin(g, ref)?.type;
   if (seen.has(n.id)) return "any";
   seen.add(n.id);
-  const e = g.edges.find((x) => x.from.node === n.id && x.from.pin === "out");
+  const e = (wiresAt(g).from.get(n.id) ?? []).find((x) => x.from.pin === "out");
   return e ? inType(g, e.to, seen) : "any";
 }
 
@@ -510,11 +510,22 @@ export function insertPart(g: Graph, part: Part, at: { x: number; y: number }, h
   const ys = [...nodes.map((n) => n.pos.y), ...part.comments.map((c) => c.pos.y)];
   const dx = at.x - Math.min(...xs);
   const dy = at.y - Math.min(...ys);
-  const taken = new Set<string>();
   const remap = new Map<string, string>();
+  // freshId's lowest free number, from one set of the ids in use and a count kept per prefix (the
+  // lowest free one only goes up as ids are taken): freshId for each pasted node, wire and comment
+  // went through the whole graph each time, a second and a half to paste 2000 nodes back
+  const used = new Set<string>([...g.nodes.map((n) => n.id), ...g.edges.map((e) => e.id), ...g.comments.map((c) => c.id)]);
+  const next = new Map<string, number>();
+  const take = (prefix: string) => {
+    let i = next.get(prefix) ?? 1;
+    while (used.has(`${prefix}${i}`)) i++;
+    const id = `${prefix}${i}`;
+    used.add(id);
+    next.set(prefix, i + 1);
+    return id;
+  };
   const fresh = (old: string, prefix: string) => {
-    const id = freshId(g, prefix, taken);
-    taken.add(id);
+    const id = take(prefix);
     remap.set(old, id);
     return id;
   };
@@ -553,8 +564,7 @@ export function insertPart(g: Graph, part: Part, at: { x: number; y: number }, h
   const newEdges = part.edges
     .filter((e) => remap.has(e.from.node) && remap.has(e.to.node))
     .map((e) => {
-      const id = freshId(g, "w", taken);
-      taken.add(id);
+      const id = take("w");
       return { id, from: { node: remap.get(e.from.node)!, pin: e.from.pin }, to: { node: remap.get(e.to.node)!, pin: e.to.pin } };
     });
   const ids = [...newNodes.map((n) => n.id), ...newComments.map((c) => c.id)];

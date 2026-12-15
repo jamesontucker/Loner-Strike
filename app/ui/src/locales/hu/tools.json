@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "A felvétel meccsenként egy .csv fájl, amit a gm_simrec plugin ír, amíg a szimulátor fut. Nyiss meg egyet a „Felvétel megnyitása…” gombbal.",
   "recordingCsvFilePerFolder": "A felvétel meccsenként egy .csv fájl, amit a gm_simrec plugin ír, amíg a szimulátor fut. Nyiss meg egyet a „Felvétel megnyitása…” gombbal, vagy tedd őket ide: <folder>{{folder}}</folder>, és itt megjelennek.",
   "backRecordings": "Vissza a felvételekhez",
-  "beta": "Béta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: kattints a megnézéshez",
   "couldntListRecordings": "Nem sikerült listázni a felvételeket.",

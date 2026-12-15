@@ -4,7 +4,7 @@
 // that count.
 
 import { container, nodeDef, PIN_TYPES, type NodeDef, type PinDef, type PinType } from "./registry";
-import { allEnums, allStructs, type GMember, type GNode, type Graph } from "./schema";
+import { allEnums, allStructs, type GEdge, type GMember, type GNode, type Graph } from "./schema";
 import { tablePins } from "./tables";
 import { tr } from "../../../i18n";
 import { shownVarName } from "./limits";
@@ -86,6 +86,42 @@ function resolve(g: Graph, n: GNode, def: NodeDef, t: PinType): PinType {
   }
   const swap = (x: string, a: string, b: string) => x.split(a).join(b);
   return swap(swap(swap(swap(swap(t, "$T", item), "$K", key), "$E", en), "$S", st), "$F", field);
+}
+
+/** A graph's nodes by id and its wires by the node they come from and go into, made once per
+ *  nodes / wires list (the graph's edits make new lists, never change one: graphOps.ts). With
+ *  them, a node's pins and a wire's ends are found without going through every node and wire,
+ *  which on a graph at the cap (2000 nodes, 2700 wires) made each key typed take a fifth of a
+ *  second. The length is checked too, so a list still being built (library.ts) is read again. */
+type NodeIx = { len: number; by: Map<string, GNode> };
+type EdgeIx = { len: number; into: Map<string, GEdge[]>; from: Map<string, GEdge[]> };
+const nodeIx = new WeakMap<GNode[], NodeIx>();
+const edgeIx = new WeakMap<GEdge[], EdgeIx>();
+export function nodeById(g: Graph, id: string): GNode | undefined {
+  let ix = nodeIx.get(g.nodes);
+  if (!ix || ix.len !== g.nodes.length) {
+    ix = { len: g.nodes.length, by: new Map() };
+    // (the first of an id, as Array.find gives)
+    for (const n of g.nodes) if (!ix.by.has(n.id)) ix.by.set(n.id, n);
+    nodeIx.set(g.nodes, ix);
+  }
+  return ix.by.get(id);
+}
+export function wiresAt(g: Graph): EdgeIx {
+  let ix = edgeIx.get(g.edges);
+  if (!ix || ix.len !== g.edges.length) {
+    ix = { len: g.edges.length, into: new Map(), from: new Map() };
+    for (const e of g.edges) {
+      const a = ix.into.get(e.to.node);
+      if (a) a.push(e);
+      else ix.into.set(e.to.node, [e]);
+      const b = ix.from.get(e.from.node);
+      if (b) b.push(e);
+      else ix.from.set(e.from.node, [e]);
+    }
+    edgeIx.set(g.edges, ix);
+  }
+  return ix;
 }
 
 export type Pins = { inputs: PinDef[]; outputs: PinDef[] };
@@ -204,7 +240,7 @@ export function pinsOf(g: Graph, n: GNode): Pins {
       // one keeps it showing, so it can be seen and taken off): UX review M4
       const v = allVariables(g).find((x) => x.id === n.params.var);
       if (v) {
-        const wired = (pin: string) => g.edges.some((e) => e.to.node === n.id && e.to.pin === pin);
+        const wired = (pin: string) => (wiresAt(g).into.get(n.id) ?? []).some((e) => e.to.pin === pin);
         inputs = inputs.filter((p) => (p.id !== "player" || v.scope === "player" || wired("player")) && (p.id !== "team" || v.scope === "team" || wired("team")));
       }
       break;
@@ -216,10 +252,9 @@ export function pinsOf(g: Graph, n: GNode): Pins {
   };
   // orphans: a wire to a pin the node doesn't have any more (an update took it away) stays,
   // on a red pin of its own, until it's re-wired or deleted (graph.rs ORPHAN_PIN)
-  for (const e of g.edges) {
-    if (e.to.node === n.id && !out.inputs.some((p) => p.id === e.to.pin)) out.inputs.push({ id: e.to.pin, type: "any", label: `Orphaned: ${e.to.pin}`, orphan: true });
-    if (e.from.node === n.id && !out.outputs.some((p) => p.id === e.from.pin)) out.outputs.push({ id: e.from.pin, type: "any", label: `Orphaned: ${e.from.pin}`, orphan: true });
-  }
+  const ix = wiresAt(g);
+  for (const e of ix.into.get(n.id) ?? []) if (!out.inputs.some((p) => p.id === e.to.pin)) out.inputs.push({ id: e.to.pin, type: "any", label: `Orphaned: ${e.to.pin}`, orphan: true });
+  for (const e of ix.from.get(n.id) ?? []) if (!out.outputs.some((p) => p.id === e.from.pin)) out.outputs.push({ id: e.from.pin, type: "any", label: `Orphaned: ${e.from.pin}`, orphan: true });
   m.set(n.id, out);
   return out;
 }

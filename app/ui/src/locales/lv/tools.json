@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Ieraksts ir .csv fails par katru maču, ko simulatora darbības laikā raksta spraudnis gm_simrec. Atver kādu ar pogu „Atvērt ierakstu…”.",
   "recordingCsvFilePerFolder": "Ieraksts ir .csv fails par katru maču, ko simulatora darbības laikā raksta spraudnis gm_simrec. Atver kādu ar pogu „Atvērt ierakstu…” vai ieliec ierakstus mapē <folder>{{folder}}</folder>, un tie parādīsies šeit.",
   "backRecordings": "Atpakaļ uz ierakstiem",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: noklikšķini, lai skatītos",
   "couldntListRecordings": "Neizdevās ielādēt ierakstu sarakstu.",

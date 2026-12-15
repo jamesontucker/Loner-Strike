@@ -371,6 +371,7 @@
   "send": {
     "title": "Send my weapons to…",
     "intro": "Your weapons go to your servers with their models, sounds and HUD pictures. A server's own weapons are never touched.",
+    "online": "Online, players see a custom weapon's shots a ping late: their game can't predict them, so the server plays them. Where a mode sells it, players buy it with /weapons: the game's buy menu can't list new weapons.",
     "looking": "Looking at your servers…",
     "noServers": "No servers yet. Make one under Host › New server.",
     "servers": "Servers",

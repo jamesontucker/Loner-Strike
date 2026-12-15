@@ -178,7 +178,6 @@ Page Up/Down), axis letters X Y Z, units (u/s, fps, p50, p95, ms).
 - `recovered`, `recoveredWhen`: `{{brushes}}`/`{{entities}}` are `count.brushes`/`count.entities`
   ("3 brushes"), `{{when}}` a date and time. `stillOpen`, `stillOpenDirty`, `backTo`: the map
   still open in the app. `untitled`: name of a map never saved.
-- `beta`: a badge, keep short.
 - `zUp`: small axis label.
 - `stats`, `statsAutosaved`: status bar, `{{time}}` is a clock time.
 

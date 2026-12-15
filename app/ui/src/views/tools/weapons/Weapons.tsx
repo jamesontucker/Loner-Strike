@@ -631,7 +631,7 @@ export default function Weapons() {
           </div>
         </Sheet>
       )}
-      {sending && <SendWeapons own={savedNames} start={w?.name} onClose={() => setSending(false)} />}
+      {sending && <SendWeapons own={savedNames} start={w?.name} shown={(n) => (saved ?? []).find((x) => x.name === n)?.display || n} onClose={() => setSending(false)} />}
       {exporting && w && <ExportSheet kind="weapon" name={w.name} onClose={() => setExporting(false)} />}
       <ActionBar
         saveKey

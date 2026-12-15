@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "En inspelning är en .csv-fil per match, som pluginet gm_simrec skriver medan simulatorn körs. Öppna en med knappen ”Öppna en inspelning…”.",
   "recordingCsvFilePerFolder": "En inspelning är en .csv-fil per match, som pluginet gm_simrec skriver medan simulatorn körs. Öppna en med knappen ”Öppna en inspelning…”, eller lägg dem i <folder>{{folder}}</folder> så visas de här.",
   "backRecordings": "Tillbaka till inspelningar",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: klicka för att titta",
   "couldntListRecordings": "Kunde inte lista inspelningarna.",

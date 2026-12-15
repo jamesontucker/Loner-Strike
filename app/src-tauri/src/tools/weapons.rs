@@ -267,8 +267,16 @@ fn atof(s: &str) -> f32 {
     t[..end].parse().unwrap_or(0.0)
 }
 
+/// A number as weapons.ini writes it: up to 4 decimals, so a fire rate like the AK-47's 0.0955
+/// (or the M4A1's 0.0875) is kept as typed, not rounded to 0.095 / 0.088 on save.
 pub fn fmt_num(v: f32) -> String {
-    super::creatures::fmt_num(v)
+    let r = (v as f64 * 10000.0).round() / 10000.0;
+    if r == r.trunc() {
+        format!("{}", r as i64)
+    } else {
+        let s = format!("{r:.4}");
+        s.trim_end_matches('0').trim_end_matches('.').to_string()
+    }
 }
 
 impl Weapon {

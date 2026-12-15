@@ -117,7 +117,8 @@ export function DamageChart({ w, stock, base }: { w: Weapon; stock: Stock; base:
           {/* direct labels at the right end, spread apart so none overlap */}
           {spread([...PART_KEYS.map((p, i) => ({ key: p, y: y(at(maxD, mult[p])), cls: `ws-c${i + 1}`, text: tx(`viz.part.${p}`) })), { key: "stock", y: y(stock.dmg * stock.pellets * Math.pow(stock.rmod, maxD / 500)), cls: "", text: stock.label }], 12, T + 4, H - B).map((l) => (
             <text key={l.key} className={`ws-label${l.cls ? "" : " ws-muted"}`} x={W - R + 4} y={l.y + 3}>
-              {l.cls && <tspan className={`ws-dot ${l.cls}`}>● </tspan>}
+              {/* (the gun compared: its dashed line's key, on the chest) */}
+              {l.cls ? <tspan className={`ws-dot ${l.cls}`}>● </tspan> : <tspan className="ws-dot ws-muted">┄ </tspan>}
               {l.text}
             </text>
           ))}

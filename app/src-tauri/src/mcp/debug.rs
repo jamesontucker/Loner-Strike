@@ -23,7 +23,7 @@ fn server_only() -> Value {
 pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("bot_ls_trace", "0/1. Testing: twice a second every bot's state (task, enemy, goal, why, speed, aim, position, hp, weapon) goes to lstrace.csv in the server's folder; ls_mark adds notes. Read it with brain_trace_read."),
     ("bot_ls_surf", "0 off, 1 the brain steers surf bots, 2 also reports every 10 s to the console (LSSURF <map>: floor, starts, lines kept, steering, landings...). Read with console_log filter LSSURF."),
-    ("bot_ls_surf_land", "0/1. Experimental landing-aware air control for surf bots."),
+    ("bot_ls_surf_land", "0/1 (0). Landing-aware air control for surf bots. Off by default: side by side on surf_ski_2 it halved the long runs."),
     ("bot_ls_fight", "0/1 (1). Human-like fighting; 0 lets a mode's plugin drive the bots."),
     ("bot_ls_match", "0/1 (0). Disciplined match habits (5v5 match mode sets it)."),
     ("bot_ls_solo", "0/1 (1). Bots with little teamwork in their profile play on their own."),

@@ -8,7 +8,7 @@ with Loner-Strike, where one click installs a creation and starts a game with bo
 Linking SteamIDs to Discord, Supporter VIP and server moderator applications are in docs/ROLES.md.
 
 Code: `app/src-tauri/src/tools/community.rs` (routes under `/api/tools/community/*`, app window
-only) and `app/ui/src/views/tools/community/` (Tools > Share > Community, Beta).
+only) and `app/ui/src/views/tools/community/` (Tools > Share > Community).
 
 ## 1. Where things live
 

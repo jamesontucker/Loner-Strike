@@ -85,7 +85,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           </div>
         </div>
         <p>
-          {entry.beta && <span className="tag tools-beta">{tx("beta")}</span>} {entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
+          {entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
         </p>
       </div>
       <FocusPill label={entry.label} actions={entry.group === "Studios" ? <TestInPlay tool={entry.id} /> : undefined} />
@@ -122,7 +122,6 @@ function Overview() {
                 </span>
                 <span className="tools-card-title">
                   {t.label}
-                  {t.beta && <span className="tag tools-beta">{tx("beta")}</span>}
                 </span>
                 <span className="tools-card-blurb">{t.blurb}</span>
               </button>

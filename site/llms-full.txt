@@ -72,7 +72,7 @@ A Tools section in the app for making things:
 - Languages: the app in 45, bots' chat and orders in 38, voice commands in 10, AI Conversation in English (Light) or 8 (Full).
 - Map hints show bots where to camp, snipe, press, jump or build (Base spots); YaPB, PODBot, SyPB and E-Bot waypoints import as hints. Callouts name places.
 - Plugin packs, Mode balance, Clip for Discord, safer updates for servers on your computer, recovery copies in the studios.
-- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are out of beta. Linux and the Steam Deck are fully supported: a controller layout for the game, Steam's keyboard for text boxes, and the app in Game Mode.
+- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are finished. Linux and the Steam Deck are fully supported: a controller layout for the game, Steam's keyboard for text boxes, and the app in Game Mode.
 
 ## Playing with friends
 

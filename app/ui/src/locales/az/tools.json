@@ -3,7 +3,6 @@
   "recordingCsvFilePer": "Qeyd hər matç üçün bir .csv faylıdır, simulyator işləyərkən gm_simrec plagini yazır. Onu «Qeydi aç…» düyməsi ilə açın.",
   "recordingCsvFilePerFolder": "Qeyd hər matç üçün bir .csv faylıdır, simulyator işləyərkən gm_simrec plagini yazır. Onu «Qeydi aç…» düyməsi ilə açın və ya faylları <folder>{{folder}}</folder> qovluğuna qoyun, burada görünəcəklər.",
   "backRecordings": "Yazılara qayıt",
-  "beta": "Beta",
   "camera": "Kamera",
   "clickWatch": "{{file}}: baxmaq üçün klik edin",
   "couldntListRecordings": "Qeydlərin siyahısını almaq alınmadı.",

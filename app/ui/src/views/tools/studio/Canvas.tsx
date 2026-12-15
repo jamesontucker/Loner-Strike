@@ -24,7 +24,7 @@ import { Palette, type PaletteAt, type PaletteItem } from "./Palette";
 import { collapse, insertSnippet, tabView, type Snippet } from "./graphOps";
 import { addComment, addNode, canConnect, connect, copy, insertReroute, inType, moveItems, outType, paste, remove, toggleBreakpoint } from "./graphOps";
 import { compatible, nodeDef, typeColor, type PinType } from "./registry";
-import { pinsOf } from "./pins";
+import { nodeById, pinsOf, wiresAt } from "./pins";
 import { castFor, insertAsPlayer } from "./castOps";
 import { insertItem, type LibItem } from "./library";
 import { dropPlan, knownMake, type Make } from "./dropOps";
@@ -54,11 +54,13 @@ import { modPrefix, shortcut } from "../../../i18n/keys";
 
 /** The real ends of a wire (through reroutes), for lighting up the path the flow took. */
 function realEnds(g: Graph, e: Graph["edges"][number]): [string, string] {
-  const isRe = (id: string) => !!nodeDef(g.nodes.find((n) => n.id === id)?.type ?? "")?.reroute;
+  // (by id and by node, not through every node and wire: this runs for each wire on each edit)
+  const isRe = (id: string) => !!nodeDef(nodeById(g, id)?.type ?? "")?.reroute;
+  const ix = wiresAt(g);
   let src = e.from.node;
-  for (let i = 0; i < 50 && isRe(src); i++) src = g.edges.find((x) => x.to.node === src)?.from.node ?? src;
+  for (let i = 0; i < 50 && isRe(src); i++) src = ix.into.get(src)?.[0]?.from.node ?? src;
   let dst = e.to.node;
-  for (let i = 0; i < 50 && isRe(dst); i++) dst = g.edges.find((x) => x.from.node === dst)?.to.node ?? dst;
+  for (let i = 0; i < 50 && isRe(dst); i++) dst = ix.from.get(dst)?.[0]?.to.node ?? dst;
   return [src, dst];
 }
 
@@ -512,6 +514,19 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     edit((g2) => addComment(g2, box, tr("studio:defaults.comment"), home).graph);
   }, [rf, edit, palette, home]);
 
+  // The canvas keeps the keys when the node that had them goes (deleted, cut, undone): the
+  // browser drops focus on the page then, and Undo, Paste and Select all did nothing until the
+  // canvas was clicked again.
+  const keysHere = useRef(false);
+  useEffect(() => {
+    // (React Flow takes the node's element away a frame or two after the graph changes)
+    let n = 0;
+    let id = requestAnimationFrame(function check() {
+      if (keysHere.current && document.activeElement === document.body) wrap.current?.focus({ preventScroll: true });
+      else if (++n < 3) id = requestAnimationFrame(check);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [graph]);
   const removeSelected = useCallback(() => {
     const ids = [...useStudio.getState().selected, ...selEdges];
     if (!ids.length) return;
@@ -677,6 +692,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       ref={wrap}
       tabIndex={0}
       onKeyDown={onKey}
+      onFocus={() => (keysHere.current = true)}
       onKeyUp={(e) => {
         const k = e.key.toLowerCase();
         const h = held.current;
@@ -689,8 +705,10 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
           void rf.fitView({ nodes: nodes.length ? nodes : undefined, padding: 0.3, maxZoom: 1.5, duration: 250 });
         }
       }}
-      onBlur={() => {
+      onBlur={(e) => {
         held.current = null;
+        // (to another part of the page: the keys go there; to nothing, it's the focused node going away)
+        if (e.relatedTarget && !wrap.current?.contains(e.relatedTarget as globalThis.Node)) keysHere.current = false;
       }}
       onMouseMove={(e) => {
         mouse.current = { x: e.clientX, y: e.clientY };
