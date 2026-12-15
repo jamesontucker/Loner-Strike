@@ -1246,7 +1246,7 @@ public plugin_cfg()
 	// a map the bots haven't learned yet: they wander while they do; say so once
 	new map[32]
 	get_mapname(map, charsmax(map))
-	if (!file_exists(fmt("maps/%s.nav", map)))
+	if (!file_exists(fmt("maps/%s.nav", map), true))
 		set_task(20.0, "task_nav_hint", TASK_NAV)
 	g_ClassicMode = bool:equal(mode, "classic")
 	static const STEERED[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race", "deathrace", "jailbreak" }
@@ -2952,7 +2952,7 @@ public task_nav_hint()
 {
 	new map[32]
 	get_mapname(map, charsmax(map))
-	if (!file_exists(fmt("maps/%s.nav", map)))
+	if (!file_exists(fmt("maps/%s.nav", map), true))
 		client_print(0, print_chat, "%L", LANG_PLAYER, "BC_LEARNING")
 }
 

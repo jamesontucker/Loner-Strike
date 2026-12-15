@@ -731,7 +731,7 @@ public task_churn()
 		return
 	new map[32]
 	get_mapname(map, charsmax(map))
-	if (!file_exists(fmt("maps/%s.nav", map)))   // bots are still learning this map
+	if (!file_exists(fmt("maps/%s.nav", map), true))   // bots are still learning this map
 		return
 
 	// people tend to leave while they're dead
@@ -1099,7 +1099,7 @@ build_pool()
 				continue
 			if (!plain_name(file))              // the name goes into "gm_map <name>"
 				continue
-			if (!TrieKeyExists(fav, file) && !file_exists(fmt("maps/%s.nav", file)))
+			if (!TrieKeyExists(fav, file) && !file_exists(fmt("maps/%s.nav", file), true))
 				continue
 			TrieSetCell(seen, file, 1)
 			ArrayPushString(g_MapPool, file)
