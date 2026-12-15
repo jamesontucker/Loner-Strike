@@ -876,6 +876,17 @@ test("your role: the plan trail's switch, on by default, saved for the next game
   await expect(panel.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
 });
 
+test("the plan trail's switch: a save that fails says so and stays as it was (R-066)", async ({ page }) => {
+  const c = career(VIEWS(), "role");
+  const handle = (path: string, post: boolean, body: unknown) => (path === "/api/app/saved-settings" && post ? { ok: false, error: "Couldn't save the setting (the disk is full)." } : c.handle(path, post, body));
+  await open(page, { section: "career", handle });
+  await tab(page, "Team").click();
+  const trail = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) }).getByRole("group", { name: "Plan trail" });
+  await trail.getByRole("button", { name: "Off" }).click();
+  await expect(page.getByText("Couldn't save the setting (the disk is full).")).toBeVisible();
+  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("match night: tonight's plan and the trail on the ground, or plainly no trail on a map the bots don't know", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   const asked: string[] = [];
