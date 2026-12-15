@@ -5867,11 +5867,11 @@ mod tests {
         // outside the home folder, as /opt/... here)
         out("sudo -n mkdir -p /srv/ls-proof-maps /srv/ls-proof-other && sudo -n chown $(id -u):$(id -g) /srv/ls-proof-maps /srv/ls-proof-other && echo map > /srv/ls-proof-maps/m.txt && echo secret > /srv/ls-proof-other/s.txt && sudo -n ln -sfn ~/loner-strike/servers/ls-proof-b /srv/ls-proof-into-b");
         out(&format!("cd ~/{} && ln -sfn /srv/ls-proof-other cstrike/ls-planted && echo planted", remote::server_dir(id)));
-        // 1. found at the look: on the system's disk, so not even offered (the old fence never followed
-        // those); one on another disk would only be offered, never allowed by this (unit tests)
-        let offered = suggested_links(&e).unwrap();
-        println!("offered: {offered:?}");
-        assert!(!offered.contains(&"/srv/ls-proof-other".to_string()) && e.extra_folders.is_empty());
+        // 1. found at the look: offered (2.0 review R-016: every link out is offered or said), never
+        // allowed by this
+        let (offered, blocked) = suggested_links(&e).unwrap();
+        println!("offered: {offered:?}, blocked: {blocked:?}");
+        assert!(offered.contains(&"/srv/ls-proof-other".to_string()) && e.extra_folders.is_empty());
         // and the game, as its unit fences it (no folder allowed), can't read through the link
         let unit = format!("/etc/systemd/system/{}.service", remote::unit(id));
         let jail = out(&format!(r"grep '^ExecStart=' {unit} | sed 's/^ExecStart=//; s| [^ ]*/hlds_linux .*||'"));

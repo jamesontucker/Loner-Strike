@@ -492,7 +492,7 @@ mod tests {
         assert_eq!(remote::exec_in(&r, "echo \"$HOME\"; exit 7").unwrap(), (7, format!("{}\n", l.as_ref().unwrap().home)));
         // how long it takes, and as before 1.2
         for how in [l.clone(), None] {
-            KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone());
+            KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone().map(Answer::Can).unwrap_or(Answer::Cannot));
             let t = Instant::now();
             (0..10).for_each(|_| drop(remote::exec_in(&r, "true").unwrap()));
             let each = t.elapsed() / 10;
@@ -578,7 +578,7 @@ mod tests {
                 let l = l.unwrap();
                 let mut fails = 0;
                 for how in [l.clone(), None] {
-                    KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone());
+                    KNOWN.lock().unwrap().as_mut().unwrap().insert(key(&r), how.clone().map(Answer::Can).unwrap_or(Answer::Cannot));
                     let with = if how.is_some() { "with the limits" } else { "without" };
                     out(&format!("rm -rf {base} ls-proof-elsewhere loner-strike/servers/ls-proof-other; mkdir -p {dir}/maps {base}/shared ls-proof-elsewhere loner-strike/servers/ls-proof-other && ln -s \"$HOME/loner-strike/servers/ls-proof-other\" {dir}/other && ln -s \"$HOME/ls-proof-elsewhere\" {dir}/out && ln -s \"$HOME/{base}/shared\" {dir}/sound && ln -s / {dir}/root && echo old > {dir}/server.cfg"));
                     let mut check = |name: &str, ok: bool, detail: String| {
