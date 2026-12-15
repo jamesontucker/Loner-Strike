@@ -730,18 +730,20 @@ public n_say(plugin, params)
 // The talk-vs-type choice is made now and kept for that line, when bot chat hands it over (botvoice_say)
 // within PLAN_KEEP; who hears it, the channel and the live line are still checked then.
 #define PLAN_KEEP 15.0
-new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], bool:g_PlanAck[33]
+new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], g_PlanAck[33]
 
 // (a 4th argument, ack: an answer to an order, "ok" / "omw" / "1 sec" - it goes ahead of other bots' waiting
 // lines, and with a line already being said or made it may use a close pack phrase rather than wait for a
-// live one; an older bot chat passes 3)
+// live one; an older bot chat passes 3. ack 2: a later taker's answer to an order another bot is already
+// answering - a pack phrase or typed, never a live line, so the voice queue stays short and the first
+// answer isn't kept waiting)
 public n_plan(plugin, params)
 {
 	new id = get_param(1), text[192]
 	get_string(2, text, charsmax(text))
 	if (!(1 <= id <= MaxClients))
 		return 0
-	new bool:ack = params >= 4 && get_param(4) != 0
+	new ack = params >= 4 ? clamp(get_param(4), 0, 2) : 0
 	new line, st, c = choose(id, text, get_param(3) != 0, line, st, -1, ack)
 	copy(g_PlanText[id], charsmax(g_PlanText[]), text)
 	g_PlanSay[id] = c > 0
@@ -751,9 +753,9 @@ public n_plan(plugin, params)
 }
 
 // The choice made ahead for this line (-1: none); ack: it was planned as an answer to an order
-planned(id, const text[], &bool:ack)
+planned(id, const text[], &ack)
 {
-	ack = false
+	ack = 0
 	if (!(1 <= id <= MaxClients) || g_PlanUntil[id] < get_gametime() || !equal(g_PlanText[id], text))
 		return -1
 	g_PlanUntil[id] = 0.0
@@ -763,7 +765,7 @@ planned(id, const text[], &bool:ack)
 
 say(id, const text[], bool:team)
 {
-	new line, st, bool:ack, plan = planned(id, text, ack)
+	new line, st, ack, plan = planned(id, text, ack)
 	new c = choose(id, text, team, line, st, plan, ack)
 	if (c < 0)
 	{
@@ -771,7 +773,7 @@ say(id, const text[], bool:team)
 			decided(id, text, st)
 		return 0
 	}
-	if (!c || !queue_add(id, text, team, line, ack))
+	if (!c || !queue_add(id, text, team, line, ack != 0))
 	{
 		decided(id, text, ST_TYPED)
 		return 0
@@ -782,7 +784,7 @@ say(id, const text[], bool:team)
 // Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
 // said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
 // the dice, the rest is checked as ever.
-choose(id, const text[], bool:team, &line, &st, plan = -1, bool:ack = false)
+choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0)
 {
 	st = -1
 	line = -1
@@ -803,7 +805,10 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, bool:ack = false)
 	new bool:live = live_ready()
 	// (an answer to an order while another line is being said or made, or waits: a close pack phrase - it
 	// plays at once - rather than a live line made after the others; on a free channel, the live line's own words)
-	line = pack_line(n, live && !(ack && (g_QN > 0 || !channel_free(get_gametime()))), g_Voice[id])
+	line = pack_line(n, live && ack != 2 && !(ack && (g_QN > 0 || !channel_free(get_gametime()))), g_Voice[id])
+	// (a later taker's answer: its pack phrase, else typed - never a live line)
+	if (ack == 2 && line < 0)
+		return 0
 	if (line < 0 && !live)
 	{
 		st = ST_NOVOICE
@@ -815,6 +820,8 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, bool:ack = false)
 	new Float:chance
 	if (talk <= 0.0 || w <= 0.0)
 		chance = 0.0
+	else if (ack == 2)
+		chance = floatmin(w, 1.0)    // a later taker's pack phrase: as the pack alone, no live credit spent
 	else if (live)
 	{
 		// kept to the level: what's owed grows by the level with each line and drops by one with each line
