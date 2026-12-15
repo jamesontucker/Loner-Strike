@@ -16,7 +16,7 @@
 //! Everything else is its log.
 //!
 //! Lines go to the game the same way as from a server's voice: files in the data folder's
-//! lsvoice/ that gm_extras reads five times a second ("ask host <words>": the plugin puts in the
+//! lsvoice/ that gm_extras reads twenty times a second ("ask host <words>": the plugin puts in the
 //! host's userid). Push to talk comes back the same way: the host's voice key runs `ls_ptt 1` /
 //! `ls_ptt 0` (an alias the app writes into userconfig.cfg), and gm_extras writes lsvoice/ptt.txt.
 //!
