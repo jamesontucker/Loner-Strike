@@ -716,7 +716,7 @@ new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel staye
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
-new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], g_QN
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
@@ -730,41 +730,48 @@ public n_say(plugin, params)
 // The talk-vs-type choice is made now and kept for that line, when bot chat hands it over (botvoice_say)
 // within PLAN_KEEP; who hears it, the channel and the live line are still checked then.
 #define PLAN_KEEP 15.0
-new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33]
+new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], bool:g_PlanAck[33]
 
+// (a 4th argument, ack: an answer to an order, "ok" / "omw" / "1 sec" - it goes ahead of other bots' waiting
+// lines, and with a line already being said or made it may use a close pack phrase rather than wait for a
+// live one; an older bot chat passes 3)
 public n_plan(plugin, params)
 {
 	new id = get_param(1), text[192]
 	get_string(2, text, charsmax(text))
 	if (!(1 <= id <= MaxClients))
 		return 0
-	new line, st, c = choose(id, text, get_param(3) != 0, line, st)
+	new bool:ack = params >= 4 && get_param(4) != 0
+	new line, st, c = choose(id, text, get_param(3) != 0, line, st, -1, ack)
 	copy(g_PlanText[id], charsmax(g_PlanText[]), text)
 	g_PlanSay[id] = c > 0
+	g_PlanAck[id] = ack
 	g_PlanUntil[id] = get_gametime() + PLAN_KEEP
 	return c > 0
 }
 
-// The choice made ahead for this line (-1: none)
-planned(id, const text[])
+// The choice made ahead for this line (-1: none); ack: it was planned as an answer to an order
+planned(id, const text[], &bool:ack)
 {
+	ack = false
 	if (!(1 <= id <= MaxClients) || g_PlanUntil[id] < get_gametime() || !equal(g_PlanText[id], text))
 		return -1
 	g_PlanUntil[id] = 0.0
+	ack = g_PlanAck[id]
 	return g_PlanSay[id] ? 1 : 0
 }
 
 say(id, const text[], bool:team)
 {
-	new line, st, plan = planned(id, text)
-	new c = choose(id, text, team, line, st, plan)
+	new line, st, bool:ack, plan = planned(id, text, ack)
+	new c = choose(id, text, team, line, st, plan, ack)
 	if (c < 0)
 	{
 		if (st >= 0)
 			decided(id, text, st)
 		return 0
 	}
-	if (!c || !queue_add(id, text, team, line))
+	if (!c || !queue_add(id, text, team, line, ack))
 	{
 		decided(id, text, ST_TYPED)
 		return 0
@@ -775,7 +782,7 @@ say(id, const text[], bool:team)
 // Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
 // said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
 // the dice, the rest is checked as ever.
-choose(id, const text[], bool:team, &line, &st, plan = -1)
+choose(id, const text[], bool:team, &line, &st, plan = -1, bool:ack = false)
 {
 	st = -1
 	line = -1
@@ -794,7 +801,9 @@ choose(id, const text[], bool:team, &line, &st, plan = -1)
 		return -1
 	}
 	new bool:live = live_ready()
-	line = pack_line(n, live, g_Voice[id])
+	// (an answer to an order while another line is being said or made, or waits: a close pack phrase - it
+	// plays at once - rather than a live line made after the others; on a free channel, the live line's own words)
+	line = pack_line(n, live && !(ack && (g_QN > 0 || !channel_free(get_gametime()))), g_Voice[id])
 	if (line < 0 && !live)
 	{
 		st = ST_NOVOICE
@@ -967,7 +976,7 @@ public cmd_stats()
 
 // ---- one speaker at a time ------------------------------------------------------------------------
 
-bool:queue_add(id, const text[], bool:team, line)
+bool:queue_add(id, const text[], bool:team, line, bool:ack = false)
 {
 	if (g_QN >= QUEUE)
 		return false
@@ -981,6 +990,7 @@ bool:queue_add(id, const text[], bool:team, line)
 	g_QTeam[g_QN] = team
 	g_QLine[g_QN] = line
 	g_QUntil[g_QN] = get_gametime() + QUEUE_WAIT
+	g_QAck[g_QN] = ack
 	g_QN++
 	queue_run()
 	return true
@@ -996,6 +1006,7 @@ queue_drop(i)
 		g_QTeam[j] = g_QTeam[j + 1]
 		g_QLine[j] = g_QLine[j + 1]
 		g_QUntil[j] = g_QUntil[j + 1]
+		g_QAck[j] = g_QAck[j + 1]
 	}
 	g_QN--
 }
@@ -1042,10 +1053,13 @@ queue_run()
 	}
 	if (!channel_free(now))
 		return
+	// (answers to an order go first: the person who gave it hears it was taken before the chat waiting
+	// behind it, as people on a mic answer a call before going on talking; in order of arrival within each)
+	for (new pass = 0; pass < 2; pass++)
 	for (new i = 0; i < g_QN; i++)
 	{
 		new id = g_QBot[i]
-		if (now < g_BotRest[id])
+		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0))
 			continue
 		new text[192], bool:team = g_QTeam[i], line = g_QLine[i]
 		copy(text, charsmax(text), g_QText[i])

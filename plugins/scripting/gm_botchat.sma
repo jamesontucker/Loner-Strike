@@ -126,7 +126,7 @@ native people_note(bot, other, const kind[])
 native people_get(id, const key[])
 // gm_botvoice (optional): a bot says a line on the mic instead of typing it (its own voice)
 native botvoice_say(id, const text[], team)
-native botvoice_plan(id, const text[], team)
+native botvoice_plan(id, const text[], team, ack = 0)
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -7746,7 +7746,9 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 		return false
 	// (an answer to an order, "here" for the bomb, "after this guy": typed right away, as people do when
 	// they're asked for something; chat gets the usual moment to read it first)
+	// (the buy and drop orders' and the utility asks' answers too: "buying", "here", "cant afford", "which way")
 	new bool:ack = equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
+		|| equal(section, "r_buy", 5) || equal(section, "drop_", 5) || equal(section, "r_util_", 7)
 	// (one the bot will say on the mic goes after a short pause, as people answer out loud: gm_botvoice
 	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
 	// what was planned; one it will type keeps its typing time)
@@ -7793,7 +7795,7 @@ ack_voice(bot, human, text[], len, bool:team, const section[])
 	g_FillLang = lang
 	if (!body[0])
 		return 0
-	if (!voice_plan(bot, body, t))
+	if (!voice_plan(bot, body, t, true))
 		return 2
 	formatex(text, len, "%s%s%s%s", at ? "@" : "", body, tag[0] ? " >" : "", tag)
 	return 1
@@ -9170,7 +9172,8 @@ Float:buyfor_heard(id, to, csw, Float:extra)
 			g_Owe[b][id] = true
 			server_cmd("ls_bot %d buyfor %d %d", b, id, csw)
 			trace_bot(b)
-			if (!g_WasBusy[b] && random_float(0.0, 1.0) < say_yes_odds(0.8 * floatmax(talk_rate(b), 0.5), to != 0))
+			// (always answered: answer_soon waits while it's still typing something else)
+			if (random_float(0.0, 1.0) < say_yes_odds(0.8 * floatmax(talk_rate(b), 0.5), to != 0))
 				answer_soon(b, "r_buyfor_ok", id, true, extra + random_float(0.3, 1.0))
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "buying")
 			return 2.0
@@ -9292,7 +9295,7 @@ Float:drop_custom(id, to, w, Float:extra)
 		{
 			trace_bot(b)
 			trace_add(g_TrDecision, charsmax(g_TrDecision), "dropped a custom weapon")
-			if (!g_WasBusy[b] && random_float(0.0, 1.0) < say_yes_odds(0.7, to != 0))
+			if (random_float(0.0, 1.0) < say_yes_odds(0.7, to != 0))
 				answer_soon(b, "drop_give", id, true, extra + random_float(0.2, 0.8))
 			return 1.5
 		}
@@ -9755,9 +9758,10 @@ Float:buy_heard(id, to, plan, Float:extra)
 		{
 			server_cmd("ls_bot %d buyplan %d", b, plan)
 			took++
-			if (!said && can_answer(b, id) && !g_WasBusy[b] && random_float(0.0, 1.0) < say_yes_odds((to ? 0.85 : 0.45) * talk_rate(b), to != 0))
+			// (every one that takes it says so, each a moment after the one before)
+			if (can_answer(b, id) && random_float(0.0, 1.0) < say_yes_odds((to ? 0.85 : 0.45) * talk_rate(b), to != 0))
 			{
-				answer_soon(b, plan == 1 ? "r_buy_save" : plan == 2 ? "r_buy_force" : "r_buy_full", id, true, extra + random_float(0.3, 1.2))
+				answer_soon(b, plan == 1 ? "r_buy_save" : plan == 2 ? "r_buy_force" : "r_buy_full", id, true, extra + random_float(0.3, 1.2) + float(took - 1) * random_float(0.7, 1.4))
 				said = b
 			}
 		}
@@ -13515,13 +13519,13 @@ Float:say_no_odds(Float:base, bool:direct)
 	return base
 }
 
-// How often an "ok" / "omw" is said to an order: at Chatty most of the time (asked by name,
-// nearly always); the other levels as they were
+// How often an "ok" / "omw" is said to an order a bot takes: always, at every chat level, asked by
+// name or not (user 2026-12-15: "always answer" - nobody who gives an order is left wondering
+// whether it was heard; who types and who talks is still gm_botvoice's). A "no" keeps its own odds.
 Float:say_yes_odds(Float:base, bool:direct)
 {
-	if (get_pcvar_num(g_pLevel) >= 3)
-		return floatmax(base, direct ? 0.95 : 0.8)
-	return base
+	#pragma unused base, direct
+	return 1.0
 }
 
 // A teammate to say why not: one that talks if there is (pick_mate, a silent one passed over)
@@ -14478,12 +14482,12 @@ public task_fire(const data[], tid)
 }
 
 // Asks the team (or the one named) for a silly thing: who says yes (in `out`), nearest first;
-// two or three say ok at Chatty, a no or two in character. group: all who will, else the first
+// every yes says ok, a no or two in character. group: all who will, else the first
 team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 {
 	new done[33], nd, n, acks, nos
 	new lv = get_pcvar_num(g_pLevel)
-	new most = lv >= 3 ? random_num(2, 3) : 1, maxnos = lv >= 3 ? 2 : lv == 2 ? 1 : 0
+	new maxnos = lv >= 3 ? 2 : lv == 2 ? 1 : 0
 	if (skip)
 		done[nd++] = skip
 	for (new k = 0; k < 31 && n < max; k++)
@@ -14498,11 +14502,12 @@ team_poll(id, to, it, out[], max, bool:team, Float:extra, bool:group, skip = 0)
 		if (r == REQ_YES)
 		{
 			out[n++] = b
-			if (acks < most && random_float(0.0, 1.0) < (acks ? 0.8 : say_yes_odds(0.65, to != 0)))
+			// (every one that says yes says so: the first at once, the rest a moment apart)
+			if (random_float(0.0, 1.0) < say_yes_odds(0.65, to != 0))
 			{
 				new ack[24]
 				req_section(it, ack, charsmax(ack))
-				answer_soon(b, ack, id, team, extra + float(acks++) * random_float(1.2, 2.4))
+				answer_soon(b, ack, id, team, extra + float(acks++) * random_float(0.7, 1.4))
 			}
 			if (!group)
 				break
@@ -17484,10 +17489,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 	g_ReqLead = false
 	new bool:wide = !to && !count && obey_always() && (it == I_GOTO || (it == I_FOLLOW || it == I_COME || (it == I_HOLD && team_asked(g_HeardMsg))))
 	new bool:say = random_float(0.0, 1.0) < say_yes_odds(to ? 0.9 : 0.65 * (0.6 + 0.4 * personality()), to != 0)
-	// still typing something: it does it, but doesn't queue another line (at Chatty it says it
-	// once it's done typing)
-	if (g_WasBusy[bot] && get_pcvar_num(g_pLevel) < 3)
-		say = false
+	// (still typing something: it says it once it's done typing - req_took's answer_soon waits)
 	trace_bot(bot)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), RES[res])
 	// the bomb carrier asked again (or by name, with gm_botchat_obey 3) to come along: the game's
@@ -17508,7 +17510,7 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		// ("say hi": the hello is the thing asked)
 		if (it == I_SAYHI)
 			say = true
-		req_set(bot, id, it, arg, place, team, say, !g_WasBusy[bot] || get_pcvar_num(g_pLevel) >= 3, 1)
+		req_set(bot, id, it, arg, place, team, say, true, 1)
 		req_extras(bot, walk, fakeTo)
 		g_ReqPush[bot] = push
 		if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
@@ -17618,9 +17620,8 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		if (it == I_GOTO && (arg == SPOT_FLANK || arg == SPOT_BOMB))
 			more = 0
 		new bool:near = (it == I_HOLD && !team_asked(g_HeardMsg)) || (it == I_GOTO && arg == SPOT_BACK)
-		// (who says so: one; at Chatty two or three, each a moment after the one before)
+		// (who says so: every one that takes it, each a moment after the one before)
 		new acks = res == REQ_YES && say ? 1 : 0
-		new most = obey_always() ? 1 : get_pcvar_num(g_pLevel) >= 3 ? random_num(2, 3) : 1
 		new nos = res != REQ_YES ? 1 : 0, maxnos = get_pcvar_num(g_pLevel) >= 3 ? 2 : get_pcvar_num(g_pLevel) == 2 ? 1 : 0
 		new Float:ho[3], bool:halive = bool:is_user_alive(id)
 		if (halive)
@@ -17692,12 +17693,13 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 				continue
 			}
 			took++
-			new bool:sayit = acks < most && (!g_WasBusy[other] || most > 1) && random_float(0.0, 1.0) < (acks ? 0.8 : 0.6)
+			// (every one that takes it says so, a moment after the one before: user 2026-12-15 "always answer")
+			new bool:sayit = random_float(0.0, 1.0) < say_yes_odds(acks ? 0.8 : 0.6, false)
 			req_set(other, id, it, arg, place, team, sayit, false, 1)
 			if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
 				g_ReqArg[other] = ++g_LineNext
 			if (sayit)
-				g_ReqSayDelay[other] = float(acks++) * random_float(1.2, 2.4)
+				g_ReqSayDelay[other] = float(acks++) * random_float(0.7, 1.4)
 			req_extras(other, walk, fakeTo)
 			g_ReqPush[other] = push
 			if (push)
@@ -18750,10 +18752,13 @@ orders_heard(id, const line[], bool:no = false)
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
 	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
-	g_TrIntents[0] = 0
+	g_TrIntents[0] = g_TrTarget[0] = g_TrSection[0] = g_TrDecision[0] = g_TrReply[0] = 0
 	new bool:took = line[0] && orders_take(id, line)
+	// (the whole trace, as heard_text gives it for a line read without the model: who took it, what was decided and
+	// said - "orders took drop" alone left an order with no answer untraceable)
 	if (g_Tracing && took)
-		server_print("[bc] orders took %s", g_TrIntents[0] ? g_TrIntents : equal(line, "?") ? "unknown" : "later")
+		server_print("[bc] orders took %s ^"%s^" target=%s section=%s decision=%s reply=^"%s^"", g_TrIntents[0] ? g_TrIntents : equal(line, "?") ? "unknown" : "later",
+			g_OrdSaid[id], g_TrTarget[0] ? g_TrTarget : "none", g_TrSection[0] ? g_TrSection : "none", g_TrDecision[0] ? g_TrDecision : "none", g_TrReply)
 	g_Tracing = false
 	if (!took)
 	{
@@ -19802,13 +19807,14 @@ ai_finish(bot, const said[])
 
 // gm_botvoice will say this line on the mic (the choice made now and kept for it; an older gm_botvoice
 // without botvoice_plan: no, it's timed as typed)
-bool:voice_plan(bot, const text[], bool:team)
+// (ack: an answer to an order - gm_botvoice lets it go ahead of other waiting lines)
+bool:voice_plan(bot, const text[], bool:team, bool:ack = false)
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return false
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
-	return botvoice_plan(bot, t, team ? 1 : 0) != 0
+	return botvoice_plan(bot, t, team ? 1 : 0, ack ? 1 : 0) != 0
 }
 
 // How many model asks are out right now (the bot-to-bot extras wait when it's busy)
@@ -23757,7 +23763,7 @@ public cmd_selftest()
 	c[3] = team_asked("can you guys follow me") && team_asked("everybody come to me") && !team_asked("follow me")
 	set_pcvar_num(g_pLevel, 2)
 	set_pcvar_num(g_pObey, 1)
-	c[4] = floatabs(say_no_odds(0.35, true) - 0.35) < 0.001 && floatabs(say_yes_odds(0.3, true) - 0.3) < 0.001
+	c[4] = floatabs(say_no_odds(0.35, true) - 0.35) < 0.001 && say_yes_odds(0.3, true) >= 1.0 && say_yes_odds(0.3, false) >= 1.0
 	c[5] = floatabs(obey_odds(0.3) - 0.3) < 0.001 && !obey_always()
 	set_pcvar_num(g_pLevel, 1)
 	c[6] = floatabs(say_no_odds(0.5, true) - 0.5) < 0.001
@@ -23771,7 +23777,7 @@ public cmd_selftest()
 	set_pcvar_num(g_pLevel, lv)
 	set_pcvar_num(g_pObey, ob)
 	static const CN[][] = { "obey 3: always", "chatty: a no is nearly always said", "chatty: an ok is said", "team orders read as the team",
-		"normal level: odds as before", "obey 1: personality odds", "quiet level: odds as before", "obey 0: mostly no, some play along",
+		"normal level: a no as before, an ok always", "obey 1: personality odds", "quiet level: odds as before", "obey 0: mostly no, some play along",
 		"obey 2: mostly yes, a busy role can say no", "obey 3: even a busy role does it" }
 	for (new i = 0; i < sizeof CN; i++)
 	{

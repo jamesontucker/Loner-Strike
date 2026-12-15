@@ -97,7 +97,20 @@ def main():
             bc = [r for r in ev if r[1] == 'con' and r[2].startswith('[bc]') and win(r, a0)]
             took = next((r for r in bc if r[2].startswith('[bc] orders took') and r[0] >= after), None)
             line = next((r for r in bc if r[2].startswith('[bc] "') and r[0] >= after), None)
-            und = took or line
+            # (the trace of this line itself, by its words: the console can come in late, so a line after the
+            # next one's start, or another line's trace in the window, isn't taken for it; the one after the
+            # order model's answer, when there are two)
+            if x.get('text'):
+                want_t = norm(x['text'])
+                mine = [r for r in ev if r[1] == 'con' and a0 <= r[0] < t_next + 30000 and (r[2].startswith('[bc] "') or r[2].startswith('[bc] orders took '))
+                        and '"' in r[2] and norm(r[2].split('"', 2)[1]) == want_t and 'decision=order model' not in r[2]]
+                if mine:
+                    took = line = None
+                    und = mine[-1]
+                else:
+                    und = took or line
+            else:
+                und = took or line
             if und:
                 x['understood'] = und[0]
                 x['trace'] = und[2][:200]
@@ -120,9 +133,13 @@ def main():
             tm = re.search(r'target=(.*?) section=', x.get('trace', '') or '')
             targets = [t for t in (tm.group(1).split(',') if tm else []) if t and t != 'none']
             if targets:
-                by = lambda r, what: any(('[botvoice] %s (' % t) in r[2] for t in targets) if what == 'v' else any((' CHAT %s>' % t) in r[2] or (' CHAT *DEAD* %s>' % t) in r[2] for t in targets)
+                # (typed: gm_botvoice's own "types" line has the whole name; the chat log cuts a name at " | ")
+                short = lambda t: t.split(' | ')[0]
+                by = lambda r, what: any(('[botvoice] %s (' % t) in r[2] for t in targets) if what == 'v' else (
+                    any((' CHAT %s>' % short(t)) in r[2] or (' CHAT *DEAD* %s>' % short(t)) in r[2] for t in targets)
+                    or (" types '" in r[2] and any(('[botvoice] %s (' % t) in r[2] for t in targets)))
                 av = next((r for r in ev if r[1] == 'amx' and " says '" in r[2] and by(r, 'v') and win(r, a0)), None)
-                at = next((r for r in ev if r[1] == 'amx' and ': CHAT ' in r[2] and by(r, 't') and win(r, a0)), None)
+                at = next((r for r in ev if r[1] == 'amx' and (': CHAT ' in r[2] or " types '" in r[2]) and by(r, 't') and win(r, a0)), None)
                 if av:
                     x['ack_voice'] = av[0]
                 if at and not av:
