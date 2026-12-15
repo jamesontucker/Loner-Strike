@@ -450,8 +450,9 @@ fn remote_sh(e: &Entry, on: bool, p: &Prefs, orders: bool) -> String {
              sudo -n systemctl disable --now {u} >/dev/null 2>&1; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
              # (the models go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}echo \"@@STEP off\"\n",
+             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}sudo -n systemctl daemon-reload || true\n{prune}echo \"@@STEP off\"\n",
             orders_off = orders_sh(e, false),
+            prune = prune_sh(),
         );
     }
     let server = remote::unit(&e.id);
@@ -528,7 +529,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
 # (with the server running, now; otherwise it starts with it)
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
-{orders_sh}echo "@@STEP ready"
+{orders_sh}{prune}echo "@@STEP ready"
 "#,
         model = format!("{REMOTE_DIR}/{}", m.file),
         sha = m.sha,
@@ -546,7 +547,14 @@ if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
         probe = remote::FENCE_PROBE_SH,
         mbytes = m.bytes,
         orders_sh = orders_sh(e, orders),
+        prune = prune_sh(),
     )
+}
+
+/// The speech and order models no server's unit on the machine names any more (another language's or
+/// size's), and 1.1's understanding model, which nothing uses since 2.0
+fn prune_sh() -> String {
+    format!("rm -f \"$HOME/{REMOTE_DIR}/{}\"\n{}", crate::orders::OLD_FILE, crate::downloads::prune_unnamed_sh(&format!("$HOME/{REMOTE_DIR}"), &["ggml-*.bin", "*.gguf"]))
 }
 
 /// What takes its service off the machine when the server is removed or rebuilt (in
@@ -1386,6 +1394,11 @@ mod tests {
         let off = remote_sh(&e, false, &en, true);
         assert!(off.contains("disable --now lonerstrike-a-voice") && off.contains("rm -f /etc/systemd/system/lonerstrike-a-voice.service"));
         assert!(off.contains("loner-strike/voice/\"ggml-*.bin"));
+        // R-052: the models no unit names any more go (another language's), and 1.1's understanding model
+        let prune = prune_sh();
+        assert!(prune.starts_with("rm -f \"$HOME/loner-strike/voice/gemma3-270m-ls-intent-1-Q4_K_M.gguf\"\n") && prune.contains("\"$HOME/loner-strike/voice\"/ggml-*.bin \"$HOME/loner-strike/voice\"/*.gguf; do"), "{prune}");
+        assert!(off.contains(&prune) && on.contains(&format!("{prune}echo \"@@STEP ready\"")), "{on}");
+        assert!(on.find("lonerstrike-a-orders.service").unwrap() < on.find(&prune).unwrap());
         // another language: the multilingual model, told the language, no understanding model
         let de = Prefs { lang: "de".into(), ..Default::default() };
         let on = remote_sh(&e, true, &de, false);

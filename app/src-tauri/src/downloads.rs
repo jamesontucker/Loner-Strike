@@ -529,6 +529,31 @@ fn is_full(e: &std::io::Error) -> bool {
     matches!(e.raw_os_error(), Some(28) | Some(112))
 }
 
+// ---- on a Linux server ----------------------------------------------------------------------
+
+/// A Linux machine's shared model files that no server's unit there names any more (another tier's,
+/// an older model's, another language's): deleted, so switching doesn't leave gigabytes behind on a
+/// small disk. `dir`: the folder as shell words ("$HOME/loner-strike/voice"), `files`: globs in it.
+/// Every Loner-Strike unit on the machine is read (servers there can differ), with sudo (units can be
+/// root's alone). One downloaded in the last hour stays: another server's setup there may be about to
+/// name it.
+pub fn prune_unnamed_sh(dir: &str, files: &[&str]) -> String {
+    prune_in_sh(dir, files, "/etc/systemd/system")
+}
+
+fn prune_in_sh(dir: &str, files: &[&str], units: &str) -> String {
+    let globs: Vec<String> = files.iter().map(|g| format!("\"{dir}\"/{g}")).collect();
+    format!(
+        "# (model files no server's unit names any more)\n\
+         for f in {}; do\n  \
+           [ -f \"$f\" ] || continue\n  \
+           sudo -n grep -qsF -- \"$f\" {units}/lonerstrike-*.service && continue\n  \
+           [ -n \"$(find \"$f\" -maxdepth 0 -mmin +60 2>/dev/null)\" ] && rm -f -- \"$f\" || true\n\
+         done\n",
+        globs.join(" ")
+    )
+}
+
 // ---- what's wanted, kept between runs --------------------------------------------------
 
 /// A download a feature wants, kept until it's done: what (`key`: "ai:<model id>", "orders",
@@ -912,6 +937,38 @@ mod tests {
         let e = run(usize::MAX).unwrap_err();
         assert!(e.contains("couldn't save it"), "{e}");
         assert_eq!(count.load(Ordering::SeqCst), 1 + WAITS.len(), "one try and WAITS more, no more");
+    }
+
+    /// R-052: on a Linux machine, the model files no server's unit names any more go (another tier's,
+    /// another language's); the ones a unit names stay, whichever server's, and so does one that just
+    /// came (another server's setup may be about to name it)
+    #[test]
+    fn a_linux_machine_keeps_only_the_models_its_units_name() {
+        let Ok(probe) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg("true").status() else { return };
+        assert!(probe.success());
+        let dir = scratch("prune");
+        let (models, units) = (dir.join("models"), dir.join("units"));
+        std::fs::create_dir_all(&models).unwrap();
+        std::fs::create_dir_all(&units).unwrap();
+        let unix = |p: &Path| p.to_string_lossy().replace('\\', "/");
+        for f in ["light.gguf", "full.gguf", "ggml-base.en.bin", "ggml-base.bin", "new.gguf", "going.gguf.part", "notes.txt"] {
+            std::fs::write(models.join(f), b"x").unwrap();
+        }
+        let m = unix(&models);
+        std::fs::write(units.join("lonerstrike-a-chatty.service"), format!("ExecStart=/x/llama-server -m {m}/full.gguf --port 1\n")).unwrap();
+        std::fs::write(units.join("lonerstrike-b-voice.service"), format!("ExecStart=/x/ls-voice --model {m}/ggml-base.bin\n")).unwrap();
+        let sh = format!(
+            "set -eu\nsudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\ncd \"{m}\" && touch -t 202001010000 light.gguf full.gguf ggml-base.en.bin ggml-base.bin going.gguf.part notes.txt\n{}",
+            prune_in_sh(&m, &["*.gguf", "ggml-*.bin"], &unix(&units))
+        );
+        let out = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg(&sh).output().unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let left = |f: &str| models.join(f).exists();
+        assert!(!left("light.gguf") && !left("ggml-base.en.bin"), "the ones no unit names go");
+        assert!(left("full.gguf") && left("ggml-base.bin"), "the ones a unit names stay");
+        assert!(left("new.gguf"), "one that just came stays");
+        assert!(left("going.gguf.part") && left("notes.txt"), "only the models");
+        assert!(prune_unnamed_sh("$HOME/loner-strike/chatty", &["*.gguf"]).contains("\"$HOME/loner-strike/chatty\"/*.gguf; do") && prune_unnamed_sh("$HOME/x", &["*.gguf"]).contains("/etc/systemd/system/lonerstrike-*.service"));
     }
 
     #[test]

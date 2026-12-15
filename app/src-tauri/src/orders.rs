@@ -86,7 +86,7 @@ impl Size {
 }
 
 /// The one before it (1.0 to 1.1): deleted
-const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
+pub(crate) const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
 
 struct Running {
     child: Child,
