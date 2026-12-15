@@ -4,7 +4,7 @@
 // server's progress, and the rounds as they come in.
 import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER } from "../../api";
-import { tr, useT } from "../../i18n";
+import { tr, useT, type T } from "../../i18n";
 import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Sheet } from "../../ui";
 import OverlayTab from "./OverlayTab";
@@ -16,6 +16,7 @@ import type { Career as CareerData, Night, Player, Round, View } from "./types";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
 import "./week.css";
 import { StopNote } from "./stops";
+import { nightKind } from "./more/leagueKit";
 import { TrailSwitch } from "../TrailSwitch";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
@@ -41,9 +42,9 @@ function fives(c: CareerData, n: Night, view: View): [Player[], Player[]] {
 }
 
 /** "League match against Night Shift, Sunday 9:00 pm, de_dust2." */
-function nightLine(c: CareerData, n: Night, t: (k: string, a?: Record<string, string>) => string) {
+function nightLine(c: CareerData, n: Night, t: T) {
   const round = roundName(c, n);
-  const kind = round || t(`night.${n.kind}`);
+  const kind = round || nightKind(t, n);
   return t(n.at ? "week2.night.lineAt" : "week2.night.line", { kind, clan: clanName(c, n.vs), map: n.map, when: n.at ? when(n.at) : "" });
 }
 
@@ -88,7 +89,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
           <div className="wk-side them">{away.map((p) => <Portrait key={p.id} id={p.id} name={p.name} game={c.game} size={112} />)}</div>
         </div>
         <div className="wk-vsbox">
-          <p className="wk-ritn">{t(n.kind === "match" ? "week2.night.title" : "week2.night.titleOther", { kind: t(`night.${n.kind}`) })}</p>
+          <p className="wk-ritn">{t(n.kind === "match" ? "week2.night.title" : "week2.night.titleOther", { kind: nightKind(t, n) })}</p>
           <p className="wk-vsline">{nightLine(c, n, t)} {rulesLine(n)}</p>
         </div>
         {clock?.pace === "realtime" && n.at && n.state === "next" && <div className="wk-shotc">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}<small>{when(n.at)}</small></div>}
@@ -328,7 +329,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
           </div>
           <div className="wk-cl r">
             {vs && <Crest clan={vs} size={62} />}
-            <div><b>{clanName(c, n.vs)}</b><span className="wk-CT">{roundName(c, n) || t(`night.${n.kind}`)}</span></div>
+            <div><b>{clanName(c, n.vs)}</b><span className="wk-CT">{roundName(c, n) || nightKind(t, n)}</span></div>
           </div>
         </div>
         <div className="wk-arena">

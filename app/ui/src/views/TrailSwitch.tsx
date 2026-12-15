@@ -4,7 +4,7 @@
 // for that player (the plugin keeps the newer of the two).
 import { useEffect, useState } from "react";
 import { cmd, getJson, postJson, useActions } from "../api";
-import { useT } from "../i18n";
+import { serverText, useT } from "../i18n";
 import { useGameState } from "../queries";
 import { Info, Segmented, useToast } from "../ui";
 
@@ -39,7 +39,11 @@ export function TrailSwitch({ compact }: { compact?: boolean }) {
       async () => {
         try {
           if (liveRow) await cmd("gm_set", ["gm_trail", v]);
-          else await postJson("/api/app/saved-settings", { cvar: "gm_trail", value: v });
+          else {
+            // (a save that failed says so, and the switch stays as it was: R-066)
+            const r = await postJson<{ ok?: boolean; error?: string }>("/api/app/saved-settings", { cvar: "gm_trail", value: v });
+            if (r?.error) return toast(serverText(r), true);
+          }
           setMine(v);
           setTimeout(() => {
             setMine(null);

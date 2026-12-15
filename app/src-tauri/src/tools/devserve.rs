@@ -54,8 +54,8 @@ mod tests {
         let extra: Router<Shared> = Router::new()
             // map doctor: "learn this map" (needs the app's hidden server, so nothing runs here)
             .route("/api/navs/learn", get(|| async { Json(json!({"result": null, "running": false})) }).post(|| async { Json(json!({"error": "Learning a map needs the app."})) }))
-            // textures & models: GameBanana downloads in progress
-            .route("/api/gb/jobs", get(|| async { Json(json!({"jobs": []})) }))
+            // textures & models: GameBanana downloads in progress (a bare list, as panel_api's gb_jobs)
+            .route("/api/gb/jobs", get(|| async { Json(json!([])) }))
             // Skins & models (?page=skins): nothing installed from GameBanana here
             .route("/api/gb/installed", get(|| async { Json(json!([])) }))
             .route("/api/tools/dev", get(|| async { Json(json!({"dev": true})) }));

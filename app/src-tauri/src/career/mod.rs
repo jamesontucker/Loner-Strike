@@ -291,6 +291,9 @@ fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
     let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
+        // (a night being played now, in your game or a co-op night on the hidden server: the
+        // overlay window reads only that career, R-064)
+        "tonight": c.nights.iter().any(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")),
         "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
@@ -308,7 +311,8 @@ fn card(c: &Career, recs: &std::path::Path) -> Value {
         let t = league::standings(&s.clans, &s.fixtures);
         (t.iter().position(|r| r.clan == c.clan.id).map(|i| i + 1), t.len())
     }).unwrap_or((None, 0));
-    let next: Vec<Value> = c.nights.iter().filter(|n| n.state != "done").take(2).map(|n| json!({"kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": pace::at(n)})).collect();
+    // (a rest night passes with a click or by itself: Up next names the nights to play, R-012)
+    let next: Vec<Value> = c.nights.iter().filter(|n| n.state != "done" && n.kind != rest::KIND).take(2).map(|n| json!({"kind": n.kind, "vs": c.clan_name(&n.vs), "map": n.map, "at": pace::at(n)})).collect();
     let caller = role::caller(c);
     let caller_name = if caller == "you" { caller.clone() } else { c.player(&caller).map(|p| p.name.clone()).unwrap_or_default() };
     let (keep, cap) = recordings::settings(c);
@@ -765,16 +769,30 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         if failed {
             if let Some(f) = sm.fixtures.get_mut(i) {
                 f.tries += 1;
-                f.note = why;
+                f.note = why.clone();
                 if f.tries == 3 {
                     // (three failures going on from a stop: the whole match again, once)
                     f.so_far.clear();
-                } else if f.tries >= 4 {
-                    // (never guessed: the week waits for it, and the page says why)
-                    sm.queue.retain(|&q| q != i);
                 }
             }
+            if sm.fixtures.get(i).is_some_and(|f| f.tries >= season::MAX_TRIES) {
+                // (the hidden server can't play it: the league report settles it, so the season
+                // never waits for good on a match nobody will play; the fixture keeps its tries)
+                season::settle_quick(c, i);
+                save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "fixture": i, "match": mid, "settled": "quick", "why": why}));
+                season::advance(c);
+            }
         }
+        return true;
+    }
+    // (a save from before that: a fixture dropped after its failed tries is settled the same way)
+    let stuck = season::orphans(c, true);
+    if !stuck.is_empty() {
+        for i in &stuck {
+            season::settle_quick(c, *i);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "settled": "quick", "fixtures": stuck}));
+        season::advance(c);
         return true;
     }
     if s.queue.is_empty() || active || c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") || crate::sys::game_running() {
@@ -1554,6 +1572,8 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         let mut c = c;
         c.consequences = level.clone();
+        // (the slider first: a league file's people get theirs as the league comes in)
+        c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
         if req.custom_world {
             c.extra.insert("customWorld".into(), json!(true));
         }
@@ -1589,7 +1609,6 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
             }
         }
-        c.extra.insert("women".into(), json!(req.women.unwrap_or(people::DEFAULT_WOMEN).min(100)));
         let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
         if !code.is_empty() {
             c.extra.insert("seed".into(), json!(code));
@@ -1604,11 +1623,9 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         }
         // (the world's past before the start year, by the world code: past.rs)
         past::write(&mut c);
-        // (the pre-made world's people got none yet: given now, by the slider)
-        for p in c.players.iter_mut() {
-            p.extra.remove("g");
-        }
-        people::assign_genders(&mut c);
+        // (the pre-made world's people got none yet: given now, by the slider; one a roster or
+        // league file set stays)
+        people::genders_for_new(&mut c);
         if let Err(e) = curve::set(&mut c, if req.rivals.is_empty() { "normal" } else { &req.rivals }) {
             return err(e);
         }
@@ -2018,6 +2035,10 @@ async fn api_export(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     .await
 }
 
+/// The import route's body limit: a career file up to save::IMPORT_MAX as a JSON string (its
+/// quotes and backslashes escaped), well past axum's 2 MB default (R-003)
+const IMPORT_BODY: usize = save::IMPORT_MAX * 5 / 2;
+
 #[derive(Deserialize)]
 struct ImportCareerReq {
     text: String,
@@ -2268,7 +2289,10 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
             Err(e) => return err(e),
         };
         let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
-        talk::say_raw(&mut c, &req.chan, "you", &req.text, &night);
+        // (a line that came out empty, only control characters, isn't said and gets no reply)
+        if !talk::say_raw(&mut c, &req.chan, "you", &req.text, &night) {
+            return err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
+        }
         let mut counted = None;
         if let Some(i) = req.event {
             let Some(e) = c.events.get(i).cloned() else { return err(crate::i18n::Msg::new("career.noSuchEvent", "That message isn't there anymore.").en()) };
@@ -2360,7 +2384,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
         };
         let how = match ai {
             Ok(text) => {
-                talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
+                let _ = talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
                 lockermem::after_reply(&mut c, &req.to, "you", &req.text, &text);
                 "ai"
             }
@@ -2985,7 +3009,14 @@ async fn api_replay(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     .await
 }
 
-/// Hardcore: the one-way transfer file; the career here stops
+/// Where a moved Hardcore career keeps its transfer file: its own folder, named by the tid
+fn transfer_path(dir: &std::path::Path, tid: &str) -> std::path::PathBuf {
+    dir.join(format!("transfer-{tid}.lscareer"))
+}
+
+/// Hardcore: the one-way transfer file; the career here stops. The file is written into the
+/// career's own folder (and checked to fit an import) before anything is locked, so a lost reply
+/// or a blocked download never loses the career: /transfer-file gives it again (R-003, R-006).
 async fn api_transfer(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -2996,18 +3027,92 @@ async fn api_transfer(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let tid = match consequences::transfer(&save::root(), &mut c) {
-            Ok(t) => t,
+        match make_transfer(&save::root(), &mut c, now()) {
+            Ok((file, path)) => ok(json!({"ok": true, "file": file, "name": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": path.display().to_string()})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// The transfer itself (api_transfer, under LOCK): the file made and checked, written to the
+/// career's folder, its id remembered, then the career locked as moved and saved. Any step that
+/// fails before the lock leaves the career playable here.
+fn make_transfer(root: &std::path::Path, c: &mut Career, at: u64) -> Result<(Value, std::path::PathBuf), String> {
+    let tid = consequences::begin_transfer(c)?;
+    let dir = root.join(&c.id);
+    // (the journal line goes in the file now, and into the folder's journal only once it moved)
+    let line = json!({"at": at, "what": "transfer"});
+    let mut file = save::export(&dir, c);
+    if let Some(j) = file["journal"].as_array_mut() {
+        j.push(line.clone());
+    }
+    file["transfer"] = json!(tid);
+    let text = serde_json::to_string(&file).map_err(|e| e.to_string())?;
+    if text.len() > save::IMPORT_MAX {
+        return Err(crate::i18n::Msg::new("career.transferTooBig", "This career is too big for a transfer file, so it stays on this computer.").en());
+    }
+    let path = transfer_path(&dir, &tid);
+    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("career.transferWrite", "Couldn't write the transfer file ({{reason}}). The career stays on this computer.").arg("reason", &e.to_string()).en())?;
+    consequences::commit_transfer(root, &tid)?;
+    save::journal(&dir, line);
+    consequences::lock_moved(c, &tid, at);
+    if let Err(e) = save::save_to(&dir, c) {
+        // (not locked on disk, so it's still played here: its file mustn't be used elsewhere too)
+        let _ = std::fs::remove_file(&path);
+        return Err(e);
+    }
+    Ok((file, path))
+}
+
+/// A moved Hardcore career's transfer file again: the one kept in its folder (api_transfer)
+fn kept_transfer(id: &str) -> Result<(std::path::PathBuf, String), String> {
+    let c = load(id)?;
+    let gone = || crate::i18n::Msg::new("career.noTransferFile", "This career's transfer file isn't on this computer.").en();
+    let tid = consequences::moved_tid(&c).ok_or_else(gone)?;
+    let path = transfer_path(&save::dir(&c.id), &tid);
+    let text = std::fs::read_to_string(&path).map_err(|_| gone())?;
+    Ok((path, text))
+}
+
+/// GET: the transfer file of a career that moved, as JSON (the phone saves it as a download)
+async fn api_transfer_file(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match kept_transfer(&id) {
+        Ok((_, text)) => match serde_json::from_str::<Value>(&text) {
+            Ok(v) => ok(v),
+            Err(e) => err(e.to_string()),
+        },
+        Err(e) => err(e),
+    })
+    .await
+}
+
+/// POST: saves the transfer file where the person picks, through a file dialog on the computer's
+/// screen (the app window only, like the stats export)
+async fn api_transfer_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>) -> Reply {
+    use tauri_plugin_dialog::DialogExt;
+    if !from_panel(&headers) || on.is_none() {
+        return forbidden();
+    }
+    let Some(app) = st.app.get().cloned() else { return err("The app window isn't ready.") };
+    blocking(move || {
+        let (kept, text) = match kept_transfer(&id) {
+            Ok(v) => v,
             Err(e) => return err(e),
         };
-        let dir = save::dir(&c.id);
-        save::journal(&dir, json!({"at": now(), "what": "transfer"}));
-        let mut file = save::export(&dir, &c);
-        file["transfer"] = json!(tid);
-        consequences::lock_moved(&mut c, &tid, now());
-        match save::save_to(&dir, &c) {
-            Ok(()) => ok(json!({"ok": true, "file": file})),
-            Err(e) => err(e),
+        let tag = load(&id).map(|c| c.clan.tag.chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '_' || *ch == '-').collect::<String>()).unwrap_or_default();
+        let name = format!("{}-transfer.lscareer", if tag.is_empty() { "career" } else { &tag });
+        let Some(path) = app.dialog().file().set_title("Save the transfer file").set_file_name(name).add_filter("Loner-Strike career", &["lscareer"]).blocking_save_file() else { return ok(json!({"cancelled": true, "kept": kept.display().to_string()})) };
+        let path = match path.into_path() {
+            Ok(p) => p,
+            Err(e) => return err(e.to_string()),
+        };
+        match crate::sys::write_atomic(&path, text.as_bytes()) {
+            Ok(()) => ok(json!({"ok": true, "file": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": path.display().to_string()})),
+            Err(e) => err(crate::i18n::Msg::new("career.transferSaveFailed", "Couldn't save the file ({{reason}}). The transfer file is still in the career's folder.").arg("reason", &e.to_string()).en()),
         }
     })
     .await
@@ -3405,14 +3510,12 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
         let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
         s.level = req.level.clone();
         // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
+        // (and any fixture of a week already played that nothing would play: R-004)
         if req.level == "quick" || req.level == "light" {
-            let waiting: Vec<usize> = s.queue.drain(..).collect();
+            let mut waiting: Vec<usize> = s.queue.clone();
+            waiting.extend(season::orphans(&c, false));
             for i in waiting {
-                let f = c.league.as_ref().unwrap().fixtures[i].clone();
-                let o = quick::play(&season::five(&c, &f.a), &season::five(&c, &f.b), c.league.as_ref().map_or(30, season::rounds), true, season::seed(&c, i));
-                let s = c.league.as_mut().unwrap();
-                s.fixtures[i].score = Some(o.score);
-                s.fixtures[i].how = "quick".into();
+                season::settle_quick(&mut c, i);
             }
             season::advance(&mut c);
         }
@@ -3496,12 +3599,14 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/export", get(api_export))
         .route("/api/career/:id/stats", get(api_stats))
         .route("/api/career/:id/stats/export", post(api_stats_export))
-        .route("/api/career/import", post(api_import_career))
+        .route("/api/career/import", post(api_import_career).layer(axum::extract::DefaultBodyLimit::max(IMPORT_BODY)))
         .route("/api/career/:id/import", post(api_import))
         .route("/api/career/:id/delete", post(api_delete))
         .route("/api/career/:id/consequences", post(api_consequences))
         .route("/api/career/:id/replay", post(api_replay))
         .route("/api/career/:id/transfer", post(api_transfer))
+        .route("/api/career/:id/transfer-file", get(api_transfer_file))
+        .route("/api/career/:id/transfer-file/save", post(api_transfer_save))
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
         .route("/api/career/:id/length", post(api_length))
@@ -3633,6 +3738,18 @@ mod tests {
         assert!(k["clans"].as_u64().unwrap() > 1);
         assert!(k["place"].as_u64().is_some());
         assert_eq!(k["next"].as_array().unwrap().len(), 2);
+        assert_eq!(v["tonight"], false);
+        let mut on = c.clone();
+        on.nights[0].state = "playing".into();
+        assert_eq!(summary(&on)["tonight"], true, "R-064: the overlay finds tonight's career by it");
+        // (R-012: a rest night is never in Up next)
+        let mut later = c.clone();
+        assert!(later.nights.iter().any(|n| n.kind == rest::KIND));
+        for n in later.nights.iter_mut().take_while(|n| n.kind != rest::KIND) {
+            n.state = "done".into();
+        }
+        let up = summary(&later)["card"]["next"].clone();
+        assert!(up.as_array().unwrap().len() == 2 && up.as_array().unwrap().iter().all(|n| n["kind"] != rest::KIND), "{up}");
         assert_eq!(k["waiting"], json!(story::waiting(&c)));
         assert_eq!(k["role"]["kind"], "player");
         assert_eq!(k["role"]["caller"], "you");
@@ -4235,6 +4352,68 @@ mod tests {
         c.night_mut("w1").unwrap().state = "next".into();
         c.night_mut("scrim1").unwrap().state = "simulating".into();
         assert!(ready_to_start(&mut c, "scrim1", "play", false).is_err(), "not the one the bots are playing either");
+    }
+
+    /// R-006: a Hardcore transfer writes its file into the career's folder before the career is
+    /// locked, the file comes in on another computer, and /transfer-file gives it again
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_transfer_file_is_kept_before_the_lock() {
+        let mut c = new_career("c-transferkeep", "cstrike", 1);
+        c.consequences = "hardcore".into();
+        let dir = save::dir(&c.id);
+        let _ = std::fs::remove_dir_all(&dir);
+        save::save_to(&dir, &c).unwrap();
+        let (file, path) = make_transfer(&save::root(), &mut c, 7).unwrap();
+        assert!(path.starts_with(&dir) && path.is_file(), "{}", path.display());
+        let (back, _) = save::load_from(&dir).unwrap();
+        assert!(consequences::moved(&back), "locked on disk");
+        assert_eq!(file["journal"].as_array().unwrap().last().unwrap()["what"], "transfer");
+        // the kept file is the one sent, and it comes in on another computer
+        let mut h = HeaderMap::new();
+        h.insert("x-panel", "1".parse().unwrap());
+        let (status, Json(again)) = api_transfer_file(UrlPath(c.id.clone()), h).await;
+        assert_eq!((status, &again), (StatusCode::OK, &file));
+        let text = std::fs::read_to_string(&path).unwrap();
+        assert!(!text.contains("\n "), "written compact");
+        let (mut there, _) = save::import(&text, "c-elsewhere").unwrap();
+        let other = std::env::temp_dir().join(format!("ls-transfer-other-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&other);
+        consequences::accept_import(&other, &mut there, &serde_json::from_str(&text).unwrap()).unwrap();
+        assert!(consequences::check_open(&there).is_ok());
+        // a career that didn't move has no transfer file to give
+        let open = new_career("c-transfernone", "cstrike", 1);
+        save::save_to(&save::dir(&open.id), &open).unwrap();
+        assert!(kept_transfer(&open.id).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+        let _ = std::fs::remove_dir_all(save::dir(&open.id));
+        let _ = std::fs::remove_dir_all(&other);
+    }
+
+    /// R-003: the import route takes a career file past axum's 2 MB default body limit (a file
+    /// that big is read and judged, never refused with a bare 413)
+    #[tokio::test]
+    async fn a_big_career_file_reaches_the_import() {
+        use std::sync::{Arc, Mutex, OnceLock, RwLock};
+        use tower::ServiceExt;
+        let host = "127.0.0.1:8027";
+        let st = Arc::new(crate::server::AppState { current: RwLock::new(None), hosts: RwLock::new(vec![host.into()]), lan_hosts: RwLock::new(vec![]), token: RwLock::new(String::new()), app: OnceLock::new(), phone: Mutex::new(crate::app_api::Phone::default()) });
+        // 6 MB of a file that isn't a career: the handler's own answer comes back
+        let text = format!("{{\"format\": \"nope\", \"pad\": \"{}\"}}", "x".repeat(6 << 20));
+        let req = axum::http::Request::builder()
+            .method("POST")
+            .uri("/api/career/import")
+            .header("host", host)
+            .header("x-panel", "1")
+            .header("content-type", "application/json")
+            .body(axum::body::Body::from(json!({"text": text}).to_string()))
+            .unwrap();
+        let res = crate::server::router(st, crate::server::Listener::Local).oneshot(req).await.unwrap();
+        assert_ne!(res.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        let body = axum::body::to_bytes(res.into_body(), 1 << 20).await.unwrap();
+        let v: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(v["error"], "That isn't a Loner-Strike career file.", "{v}");
+        // past the cap: told it's too big, in words
+        assert_eq!(save::import(&"x".repeat(save::IMPORT_MAX + 1), "c-x").unwrap_err(), save::too_big());
     }
 
     #[test]

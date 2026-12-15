@@ -45,7 +45,8 @@ fn career_in(id: &str, f: &LeagueFile) -> Career {
         }
     }
     cr::tryouts::fill_starters(&mut c);
-    cr::people::assign_genders(&mut c);
+    // (as api_new: the slider's genders, a file's kept)
+    cr::people::genders_for_new(&mut c);
     c
 }
 

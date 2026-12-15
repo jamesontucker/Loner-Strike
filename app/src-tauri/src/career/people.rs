@@ -261,6 +261,19 @@ pub fn assign_genders(c: &mut Career) {
     }
 }
 
+/// A player's extra flag: his gender ("g") came from a roster or league file (rosters.rs
+/// player_from_as), so a new career's slider leaves it as the file's maker set it (R-033)
+pub const GENDER_FROM_FILE: &str = "gfile";
+
+/// A new career's genders, once its world and past are made (mod.rs api_new): the pre-made
+/// world's people get theirs again by the career's slider; one set in a file keeps it
+pub fn genders_for_new(c: &mut Career) {
+    for p in c.players.iter_mut().filter(|p| p.extra.get(GENDER_FROM_FILE).and_then(|v| v.as_bool()) != Some(true)) {
+        p.extra.remove("g");
+    }
+    assign_genders(c);
+}
+
 /// The clan id of players who left yours (they stay in the save: what they remember stays)
 pub const LEFT: &str = "left";
 

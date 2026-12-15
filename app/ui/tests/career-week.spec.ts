@@ -277,7 +277,7 @@ test("a night on a map that isn't here: it downloads first and the button says h
   let got = false;
   let polls = 0;
   const handle = (path: string, post: boolean, body: unknown) => {
-    if (path === "/api/gb/jobs") return { jobs: [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: ++polls > 6 ? ((got = true), "done") : "downloading", got: polls > 6 ? 2018675 : 1009337, size: 2018675, message: "", maps: ["de_cpl_mill"], kept: [] }] };
+    if (path === "/api/gb/jobs") return [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: ++polls > 6 ? ((got = true), "done") : "downloading", got: polls > 6 ? 2018675 : 1009337, size: 2018675, message: "", maps: ["de_cpl_mill"], kept: [] }];
     if (path.endsWith("/get-map")) return c.posts.push([path, body]), { ok: true, job: "j1", map: "de_cpl_mill", size: 3683868 };
     if (path.endsWith("/play") && !got) return c.posts.push([path, body]), MISSING;
     return c.handle(path, post, body);
@@ -299,7 +299,7 @@ test("a night whose map can't be downloaded: asked, it plays on the stock map, a
   const c = career(views, "fresh");
   let moved = false;
   const handle = (path: string, post: boolean, body: unknown) => {
-    if (path === "/api/gb/jobs") return { jobs: [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: "error", got: 0, size: 0, message: "couldn't reach GameBanana", maps: [], kept: [] }] };
+    if (path === "/api/gb/jobs") return [{ id: "j1", mod: 83491, file: 317605, section: "maps", state: "error", got: 0, size: 0, message: "couldn't reach GameBanana", maps: [], kept: [] }];
     if (path.endsWith("/get-map")) return c.posts.push([path, body]), { ok: true, job: "j1", map: "de_cpl_mill", size: 3683868 };
     if (path.endsWith("/map-instead")) {
       c.posts.push([path, body]);

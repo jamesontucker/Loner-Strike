@@ -13,6 +13,7 @@ import { failed, type Career as CareerData, type Night, type Outcome } from "./t
 import { clanName, outcomeOf, picked, roundName } from "./weekKit";
 import "./week.css";
 import { useCareerMenu } from "./careerMenu";
+import { nightKind } from "./more/leagueKit";
 
 export default function WhyLost({ view, openTab }: TabProps) {
   const { t } = useT("career");
@@ -42,7 +43,7 @@ export default function WhyLost({ view, openTab }: TabProps) {
   const rows = r.log.map((_, i) => i).filter((i) => filter === "all" || (filter === "cost" && r.log[i].w === 1) || (filter === "calls" && ignored.includes(i)));
   const caller = c.players.find((p) => p.id === (view.role?.caller ?? c.role?.caller));
   const day = n.at ? fmtDate(n.at * 1000, { weekday: "long" }) : "";
-  const sub = [day, roundName(c, n) || t(`night.${n.kind}`), r.map].filter(Boolean).join(", ");
+  const sub = [day, roundName(c, n) || nightKind(t, n), r.map].filter(Boolean).join(", ");
   const half = n.maxrounds / 2;
   return (
     <div className="wk-page wk-why">

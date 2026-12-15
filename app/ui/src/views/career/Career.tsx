@@ -13,7 +13,7 @@ import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from 
 import NewCareer from "./NewCareer";
 import Fund from "./Fund";
 import { syncCrests } from "./crestFiles";
-import Careers from "./Careers";
+import Careers, { MovedPanel } from "./Careers";
 import Week from "./Week";
 import MatchNightPage from "./MatchNight";
 import ResultPage from "./ResultPage";
@@ -42,6 +42,14 @@ import { divName } from "./league/names";
 export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan", "settings"];
 /** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
 const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
+
+/** A career file to the app (Import a career). The reply's status is read first: a file past the
+ *  app's size limit comes back as a 413 with no JSON, which is "too big", not "unreachable" (R-003). */
+async function sendCareerFile(text: string, tooBig: string): Promise<View | Fail> {
+  const r = await fetch("/api/career/import", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify({ text }) });
+  if (r.status === 413) return { ok: false, error: tooBig };
+  return (await r.json()) as View | Fail;
+}
 
 function saved(key: string, fallback: string) {
   try {
@@ -159,7 +167,10 @@ export default function Career() {
     if (WEB_PAGES.includes(tab)) pushBrowser(tab, moreArg());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const loading = useRef(false);
+  // (the career a load is on its way for, and the one open now: a reply for a career that's no
+  // longer open is dropped, and opening another never waits on the last one's load: R-043)
+  const loading = useRef<string | null>(null);
+  const want = useRef(id);
 
   const loadList = useCallback(async () => {
     try {
@@ -176,19 +187,21 @@ export default function Career() {
   }, []);
 
   const loadOne = useCallback(async () => {
-    if (!id || loading.current) return;
-    loading.current = true;
+    if (!id || loading.current === id) return;
+    const mine = id;
+    loading.current = mine;
     try {
-      const r = await getJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(id)}`);
+      const r = await getJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(mine)}`);
+      if (want.current !== mine) return;
       if (failed(r)) setError(r.error);
       else {
         setError("");
         setView(r);
       }
     } catch (e) {
-      if (!isAbort(e)) setError(t("errors.unreachable"));
+      if (!isAbort(e) && want.current === mine) setError(t("errors.unreachable"));
     } finally {
-      loading.current = false;
+      if (loading.current === mine) loading.current = null;
     }
   }, [id]);
 
@@ -224,6 +237,7 @@ export default function Career() {
     return () => window.removeEventListener("career-open", open);
   }, [loadList]);
   useEffect(() => {
+    want.current = id;
     if (!id) return;
     keep("ls.career", id);
     setView(null);
@@ -240,14 +254,16 @@ export default function Career() {
     const timer = setInterval(() => !document.hidden && void loadOne(), playing ? 3000 : 20000);
     return () => clearInterval(timer);
   }, [loadOne, playing]);
-  // a result just came in: show it
-  const lastDone = useRef<number | null>(null);
+  // a result just came in: show it (counted per career: opening another career with more
+  // nights played isn't a result coming in, R-042)
+  const lastDone = useRef<{ id: string; n: number } | null>(null);
   useEffect(() => {
     if (!view) return;
     // (a rest night passing isn't a result: more/WeekMore.tsx)
     const done = view.career.nights.filter((n) => n.state === "done" && (n.kind as string) !== "rest").length;
-    if (lastDone.current !== null && done > lastDone.current) setTab("result");
-    lastDone.current = done;
+    const was = lastDone.current;
+    if (was && was.id === view.career.id && done > was.n) setTab("result");
+    lastDone.current = { id: view.career.id, n: done };
   }, [view]);
 
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
@@ -268,7 +284,7 @@ export default function Career() {
   /** a career file (Export this career) back into the app */
   const importCareer = (text: string) =>
     run("career:new", async () => {
-      const r = await postJson<View | { ok: false; error: string }>("/api/career/import", { text }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await sendCareerFile(text, t("errors.fileTooBig")).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.imported"));
       setCreating(false);
@@ -332,7 +348,7 @@ export default function Career() {
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
-  if (fate?.moved) return <div className="career">{bare}<section className="panel career-moved"><h2>{t("fate.movedTitle")}</h2><p>{t("fate.movedText")}</p></section></div>;
+  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} /></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);

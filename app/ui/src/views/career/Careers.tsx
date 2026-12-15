@@ -250,6 +250,44 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
   );
 }
 
+/** A Hardcore career's transfer file, kept in the career's folder by the app (R-006): saved where
+ *  the person picks through the computer's file dialog, or as a download on a phone. `save(file)`
+ *  right after the transfer (the file it answered with), `again()` for a career that moved. */
+export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const id = encodeURIComponent(s.id);
+  const name = `${s.tag.replace(/[^A-Za-z0-9_-]/g, "") || "career"}-transfer.lscareer`;
+  const save = async (file?: unknown) => {
+    if (ON_THIS_COMPUTER) {
+      const r = await postJson<{ ok: true; file: string } | { cancelled: true } | Fail>(`/api/career/${id}/transfer-file/save`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if ("cancelled" in r) return toast(t("fate.transferKept"));
+      if (failed(r)) return toast(`${r.error} ${t("fate.transferKept")}`, true);
+      return toast(t("fate.transferredTo", { file: r.file }));
+    }
+    const f = file ?? (await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/transfer-file`).catch(() => ({ ok: false as const, error: t("errors.unreachable") })));
+    if (failed(f)) return toast(`${f.error} ${t("fate.transferKept")}`, true);
+    saveFile(name, f, true);
+    toast(t("fate.transferred"));
+  };
+  const key = `career:transfer-file:${s.id}`;
+  return { save, again: () => run(key, () => save(), t("fate.savingFile")), busy: busy(key) };
+}
+
+/** A career that moved to another computer: locked here, with its transfer file to save again */
+export function MovedPanel({ s }: { s: Pick<Summary, "id" | "tag"> }) {
+  const { t } = useT("career");
+  const saveTransfer = useSaveTransfer(s);
+  return (
+    <section className="panel career-moved">
+      <h2>{t("fate.movedTitle")}</h2>
+      <p>{t("fate.movedText")}</p>
+      <BusyButton className="btn" busy={saveTransfer.busy} label={t("fate.saveAgain")} busyLabel={t("fate.savingFile")} onClick={() => void saveTransfer.again()} />
+    </section>
+  );
+}
+
 /** A career's More menu: what the old career header's menu did (export, roster, easing the
  *  consequences, Real time to your own pace, the Hardcore transfer, the world code, delete) */
 export function CareerMore({ s, view, current, reload, onDeleted, setView, openSettings }: { s: Summary; view?: View | null; current?: boolean; reload: () => void; onDeleted: (id: string) => void; setView?: (v: View) => void; /** opens this career on its Settings */ openSettings?: () => void }) {
@@ -267,7 +305,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
   const exportCareer = async () => {
     const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/export`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
     if (failed(r)) return toast(r.error, true);
-    saveFile(`${file || "career"}-${s.season}${s.year}.lscareer`, r);
+    saveFile(`${file || "career"}-${s.season}${s.year}.lscareer`, r, true);
     toast(t("header.exportedCareer"));
   };
   const exportStats = () =>
@@ -283,14 +321,21 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
     saveFile(`${file || "clan"}.lsroster`, r);
     toast(t("header.exported"));
   };
+  const saveTransfer = useSaveTransfer(s);
+  // (the app writes the file into the career's folder before the career stops here, so a lost
+  // reply or a cancelled save never loses it: "Save the transfer file again" gives it back)
   const transfer = async () => {
     if (!(await ask(t("fate.transferAsk"), { ok: t("fate.transferOk"), danger: true }))) return;
     await run(`career:transfer:${s.id}`, async () => {
       const r = await postJson<{ ok: true; file: unknown } | Fail>(`/api/career/${id}/transfer`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
-      saveFile(`${file || "career"}-transfer.lscareer`, r.file);
-      toast(t("fate.transferred"));
       reload();
+      // (the open career's page shows it moved now, with its file to save again)
+      if (setView) {
+        const v = await getJson<View | Fail>(`/api/career/${id}`).catch(() => null);
+        if (v && !failed(v)) setView(v);
+      }
+      await saveTransfer.save(r.file);
     }, t("fate.transferring"));
   };
   const remove = async () => {
@@ -311,9 +356,10 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
         // (consequences, pace and the rest live in the career's own Settings: one place for them)
         ...(live && openSettings ? [{ label: t("rooms.careers.settings"), on: openSettings }] : []),
         ...(live ? [{ label: t("header.exportRoster"), on: () => void exportRoster() }] : []),
-        { label: t("stats.menu"), on: () => void exportStats(), busy: busy(`career:stats:csv:${s.id}`), busyLabel: t("stats.saving") },
+        // (the stats are saved through a file dialog on the computer's screen: not from a phone)
+        ...(ON_THIS_COMPUTER ? [{ label: t("stats.menu"), on: () => void exportStats(), busy: busy(`career:stats:csv:${s.id}`), busyLabel: t("stats.saving") }] : []),
         ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
-        ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
+        ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [{ label: t("fate.saveAgain"), on: () => void saveTransfer.again(), busy: saveTransfer.busy, busyLabel: t("fate.savingFile") }] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
         { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy(`career:delete:${s.id}`), busyLabel: t("header.deleting") },
       ]}
     />

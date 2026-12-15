@@ -482,6 +482,7 @@ export function FixtureRow({ f, i, s, you, nm, sim }: { f: Fixture; i: number; s
       <span className="career-fx-team b">{nm.name(f.b)} <Crest clan={nm.clan(f.b)} size={26} /></span>
       <span className="career-fx-how" data-how={f.score ? f.how || "quick" : "open"}>{how}</span>
       {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: f.note })}</span>}
+      {f.score && f.how === "quick" && (f.tries ?? 0) >= 4 && <span className="muted career-fx-note">{t("league.settled")}</span>}
       <span className="muted career-fx-map">{f.map}</span>
     </li>
   );

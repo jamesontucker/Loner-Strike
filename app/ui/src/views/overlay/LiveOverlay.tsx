@@ -17,13 +17,16 @@ import { CoopOverlay } from "../career/coop/CoopOverlay";
 /** A night being played now: in your game, or a co-op night on the hidden server (career/coop/nights.rs) */
 const tonight = (n: { state: string; how?: string }) => n.state === "playing" || (n.state === "simulating" && n.how === "coop");
 
-/** The career being played tonight, while a Career night is on (asked every few seconds) */
+/** The career being played tonight, while a Career night is on (asked every few seconds while
+ *  the overlay shows: the list says which career has a night on, and only that one is read, R-064) */
 function useCareerNight(on: boolean) {
   const [view, setView] = useState<View | null>(null);
   useEffect(() => {
     if (!on) return setView(null);
     let stop = false;
     const look = async () => {
+      // (the overlay window hidden: nothing to show, so nothing read)
+      if (document.hidden) return;
       try {
         const list = await getJson<{ careers: Summary[] } | Fail>("/api/career");
         if (failed(list) || stop) return;
@@ -34,7 +37,7 @@ function useCareerNight(on: boolean) {
           /* private window */
         }
         // the one open in the app first, then the others
-        const ids = [...list.careers.map((c) => c.id)].sort((a, b) => Number(b === saved) - Number(a === saved));
+        const ids = list.careers.filter((c) => c.tonight).map((c) => c.id).sort((a, b) => Number(b === saved) - Number(a === saved));
         for (const id of ids) {
           const v = await getJson<View | Fail>(`/api/career/${encodeURIComponent(id)}`);
           if (stop) return;
@@ -47,9 +50,13 @@ function useCareerNight(on: boolean) {
     };
     void look();
     const timer = setInterval(look, 3000);
+    // (shown again: at once, not on the next tick)
+    const shown = () => !document.hidden && void look();
+    document.addEventListener("visibilitychange", shown);
     return () => {
       stop = true;
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", shown);
     };
   }, [on]);
   return view;

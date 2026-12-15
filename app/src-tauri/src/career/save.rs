@@ -396,11 +396,21 @@ pub fn export(folder: &Path, c: &Career) -> Value {
     serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(c).unwrap_or_default(), "journal": journal})
 }
 
+/// The biggest career file that comes back in (its text). The import route takes a body big
+/// enough for this as JSON (mod.rs IMPORT_BODY), and a Hardcore transfer file is checked against
+/// it before the career is locked (R-003).
+pub const IMPORT_MAX: usize = 32 << 20;
+
+/// What a career file over IMPORT_MAX is told
+pub fn too_big() -> String {
+    crate::i18n::Msg::new("career.fileTooBig", "That career file is too big to import.").en()
+}
+
 /// A career file back as a career (under a new id) and its journal lines; never a newer version
 pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     let bad = || crate::i18n::Msg::new("career.badCareerFile", "That isn't a Loner-Strike career file.").en();
-    if text.len() > 32 << 20 {
-        return Err(bad());
+    if text.len() > IMPORT_MAX {
+        return Err(too_big());
     }
     let mut v: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|_| bad())?;
     if v["format"] != "lscareer" {

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { postJson, useActions } from "../../../api";
 import { useT } from "../../../i18n";
+import { nightKind } from "../more/leagueKit";
 import { BusyButton, useConfirm, useToast } from "../../../ui";
 import { Hdr } from "../more/peopleKit";
 import { moreArg } from "../more/pages";
@@ -39,6 +40,8 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
       </div>
     );
   }
+  // (this season's night, for its label: a cup round, a rest night; a past season's has only its kind)
+  const night = !s.past && s.id ? c.nights.find((n) => n.id === s.id) : undefined;
   const nameOf = (b: typeof s) => (b.past && b.vsName ? b.vsName : clanName(c, b.vs));
   const vs = nameOf(s);
   const shown = s.pictures[Math.min(pic, s.pictures.length - 1)];
@@ -61,7 +64,7 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
           <figcaption>{t(K("caption"), { us: c.clan.tag, a: s.score[0], b: s.score[1], them: vs, map: s.map })}</figcaption>
         </figure>
         <div className="feel-scrap-side">
-          <h2>{s.kind ? t(`night.${s.kind}`) : ""} · {t("night.vs", { clan: vs })}</h2>
+          <h2>{night ? nightKind(t, night) : s.kind ? t(`night.${s.kind}`) : ""} · {t("night.vs", { clan: vs })}</h2>
           {s.past && s.season && <p className="mp-dim mp-sm" data-scrap-past>{t(K("from"), { season: t(`seasons.${s.season}`), year: s.year })}</p>}
           <ul className="feel-list">
             <li>{t(K("fromStats"))}</li>

@@ -17,6 +17,7 @@ import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { StopHistory } from "./stops";
+import { nightKind } from "./more/leagueKit";
 import AfterMatch from "./feel/AfterMatch";
 import type { FeelNight } from "./feel/types";
 
@@ -80,7 +81,7 @@ export function Result({ view, setView, openTab }: TabProps) {
           <h1>{t(`result.${how}`)}</h1>
           <p className="wk-fin career-hero-score">{us} : {them}</p>
           <p className="wk-rs-line">
-            {played ? t("week2.result.line", { kind: round || t(`night.${n.kind}`), clan: vsName, map: r.map }) : t("result.lineUnplayed", { kind: t(`night.${n.kind}`), clan: vsName, map: r.map })} {flavor}
+            {played ? t("week2.result.line", { kind: round || nightKind(t, n), clan: vsName, map: r.map }) : t("result.lineUnplayed", { kind: nightKind(t, n), clan: vsName, map: r.map })} {flavor}
           </p>
           {(r.how === "skip" || r.how === "watch" || r.how === "quick") && (
             <p className="career-standin">
@@ -116,7 +117,7 @@ export function Result({ view, setView, openTab }: TabProps) {
                     "match",
                     {
                       map: r.map,
-                      mode: round || t(`night.${n.kind}`),
+                      mode: round || nightKind(t, n),
                       kicker: c.clan.name,
                       teams: [
                         { name: c.clan.name, score: us, players: r.teams[0].map(nameOf) },
@@ -194,7 +195,7 @@ export function Result({ view, setView, openTab }: TabProps) {
           <div className="chips" role="group">
             {done.map((d) => (
               <button key={d.id} type="button" className="chip" aria-pressed={d.id === n.id} onClick={() => setPick(d.id)}>
-                {t(`night.${d.kind}`)}: {t("night.vs", { clan: clanName(c, d.vs) })}
+                {nightKind(t, d)}: {t("night.vs", { clan: clanName(c, d.vs) })}
               </button>
             ))}
           </div>

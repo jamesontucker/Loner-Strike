@@ -103,19 +103,38 @@ pub fn to_trim(all: &[(String, u64, bool)], keep: u32, cap_mb: u64) -> Vec<Strin
     gone
 }
 
+/// The recordings (and coach Replay moments) the other careers in `root` name: a career imported
+/// on the same computer names the same files as the one it came from (save.rs import keeps them)
+pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::HashSet<String> {
+    let mut names = std::collections::HashSet::new();
+    for o in super::save::list_in(root).iter().filter(|o| o.id != c.id) {
+        for r in o.nights.iter().filter_map(|n| n.result.as_ref()) {
+            names.extend(r.recording.iter().cloned());
+            names.extend(r.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
+        }
+    }
+    names
+}
+
 /// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
-/// cap (big nights aside). Returns the files removed.
+/// cap (big nights aside). Returns the files this career let go of; a file another career on
+/// this computer still names stays on disk (R-035).
 pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
     let (keep, cap) = settings(c);
     let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id))).collect();
     let gone = to_trim(&all, keep, cap);
+    if gone.is_empty() {
+        return vec![];
+    }
+    let elsewhere = named_elsewhere(c, &super::save::root());
     let mut files = Vec::new();
     for id in gone {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };
         if let Some(name) = o.recording.take() {
-            // (only a file of ours in the recordings folder is ever removed)
-            if let Some(f) = file_in(dir, &name) {
+            // (only a file of ours in the recordings folder is ever removed, and only when no
+            // other career still names it)
+            if let Some(f) = file_in(dir, &name).filter(|_| !elsewhere.contains(&name)) {
                 let _ = std::fs::remove_file(f);
             }
             files.push(name);
@@ -164,6 +183,41 @@ mod tests {
         assert_eq!(settings(&c), (10, 50));
         // (the cap's floor is 50 MB: with 6 MB nothing more goes)
         assert!(trim(&mut c, &dir).is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// R-035: a career imported on the same computer names the original's recordings; trimming
+    /// one never deletes a file the other still names
+    #[test]
+    fn a_copy_on_the_same_computer_never_deletes_the_others_recordings() {
+        let dir = std::env::temp_dir().join(format!("ls-rec-shared-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut a = super::super::new_career("c-recshared-a", "cstrike", 1);
+        a.nights.clear();
+        for i in 0..3 {
+            let name = format!("career-c_shared_w{i}.csv");
+            std::fs::write(dir.join(&name), b"x").unwrap();
+            a.nights.push(super::super::save::Night { id: format!("w{i}"), state: "done".into(), result: Some(Outcome { recording: Some(name), ..Default::default() }), ..Default::default() });
+        }
+        let mut b = a.clone();
+        b.id = "c-recshared-b".into();
+        for c in [&a, &b] {
+            super::super::save::save_to(&super::super::save::dir(&c.id), c).unwrap();
+        }
+        set(&mut b, 1, 50);
+        let gone = trim(&mut b, &dir);
+        assert_eq!(gone.len(), 2, "the copy lets go of two");
+        assert!(dir.join("career-c_shared_w0.csv").exists() && dir.join("career-c_shared_w1.csv").exists(), "the original still has them");
+        super::super::save::save_to(&super::super::save::dir(&b.id), &b).unwrap();
+        // the original trims them too: nobody names them now, so they go
+        set(&mut a, 1, 50);
+        trim(&mut a, &dir);
+        assert!(!dir.join("career-c_shared_w0.csv").exists());
+        assert!(dir.join("career-c_shared_w2.csv").exists(), "both keep the last one");
+        for id in [&a.id, &b.id] {
+            let _ = std::fs::remove_dir_all(super::super::save::dir(id));
+        }
         let _ = std::fs::remove_dir_all(&dir);
     }
 

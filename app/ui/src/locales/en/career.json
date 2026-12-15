@@ -364,6 +364,8 @@
   "night": {
     "scrim": "Scrim",
     "match": "Match night",
+    "cup": "Cup match",
+    "rest": "Rest night",
     "vs": "vs {{clan}}",
     "rulesScrim": "{{rounds}} rounds, all of them played. Sides switch halfway.",
     "rulesMatch": "First to {{win}} of {{rounds}} rounds. Knife round for sides, overtime on a tie.",
@@ -1062,7 +1064,8 @@
     "oldRival": "Remembers {{clan}} from before"
   },
   "errors": {
-    "unreachable": "Loner-Strike didn't answer. Is the app still running?"
+    "unreachable": "Loner-Strike didn't answer. Is the app still running?",
+    "fileTooBig": "That career file is too big to import."
   },
   "coach": {
     "keepOpenings": "{{name}} won {{won}} opening duels and lost {{lost}}. Let them go first.",
@@ -1114,7 +1117,8 @@
     "queued": "Catching up: bots play it next",
     "playingNow": "Being played by bots now",
     "waiting": "Waiting for the league",
-    "admins": "League admins are looking into this match: {{why}}",
+    "admins": "This match stopped on the bots' server ({{why}}). It's tried again, and if it keeps failing, the league settles it from a report.",
+    "settled": "The bots' server couldn't finish this match, so the league settled it from a report.",
     "yours": "Your match night",
     "toPlay": "After your match night",
     "levelTitle": "Match simulation",
@@ -2063,8 +2067,12 @@
     "transferOk": "Make the transfer file",
     "transferring": "Making the file…",
     "transferred": "Transfer file saved. Import it on the other computer to go on there.",
+    "transferredTo": "Saved the transfer file as {{file}}. Import it on the other computer to go on there.",
+    "transferKept": "The transfer file is kept in this career's folder. Save it again from the career's page or its More menu.",
+    "saveAgain": "Save the transfer file again",
+    "savingFile": "Saving the file…",
     "movedTitle": "This career moved",
-    "movedText": "Its transfer file was made, so it's played on another computer now. You can delete it here from the menu.",
+    "movedText": "Its transfer file was made, so it's played on another computer now. If the file got lost, save it again here. You can delete the career from the menu.",
     "lastStop": "Hardcore: leaving this night counted once already. If you leave it again, it's a forfeit. A crash never counts.",
     "noStartOver": "Results stick on this level: it goes on from where it stopped.",
     "forfeited": "Forfeit: the night was left a second time, and the league gave it to the other clan.",
@@ -2923,7 +2931,9 @@
         "match": "{{day}} league match vs {{vs}}{{at}}",
         "tryout": "{{day}} tryout night{{at}}",
         "lan": "{{day}} LAN vs {{vs}}{{at}}",
-        "dryrun": "{{day}} dry run{{at}}"
+        "dryrun": "{{day}} dry run{{at}}",
+      "cup": "{{day}} cup match vs {{vs}}{{at}}",
+      "rest": "{{day}} rest night{{at}}"
       },
       "nextNight": "Next",
       "thenNight": "Then",
