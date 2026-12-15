@@ -124,6 +124,39 @@ test("Up next names a cup night in words, never a raw key (R-012)", async ({ pag
   await expect(upn).not.toContainText("career:");
 });
 
+/** two careers to switch between: Basement Heroes (no night played) and Night Shift (two) */
+function twoCareers() {
+  const c = career("fresh");
+  const ns = () => {
+    const v = fixture("after-match") as { career: { id: string; clan: { name: string; tag: string } } };
+    v.career.id = "c-20430-2";
+    v.career.clan.name = "Night Shift";
+    v.career.clan.tag = "NS";
+    return v;
+  };
+  return (path: string, post: boolean, body: unknown) => (path === "/api/career/c-20430-2" ? ns() : c.handle(path, post, body));
+}
+
+test("switching careers opens the page asked for, never the other career's Result (R-042)", async ({ page }) => {
+  const { errors } = await open(page, { section: "career", handle: twoCareers() });
+  await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
+  await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
+  await page.locator(".career-menu-who").click();
+  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
+  expect(errors).toEqual([]);
+});
+
+test("a slow reply for the career left behind never shows over the one opened (R-043)", async ({ page }) => {
+  await open(page, { section: "career", handle: twoCareers(), slow: { "/api/career/c-20430-1": 2500 } });
+  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  // (past the left career's reply: still the one opened)
+  await page.waitForTimeout(3000);
+  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+});
+
 test("More menus: what the old career menu did, for each career", async ({ page }) => {
   const c = career("fresh");
   await open(page, { section: "career", handle: c.handle });

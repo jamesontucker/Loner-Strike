@@ -167,7 +167,10 @@ export default function Career() {
     if (WEB_PAGES.includes(tab)) pushBrowser(tab, moreArg());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const loading = useRef(false);
+  // (the career a load is on its way for, and the one open now: a reply for a career that's no
+  // longer open is dropped, and opening another never waits on the last one's load: R-043)
+  const loading = useRef<string | null>(null);
+  const want = useRef(id);
 
   const loadList = useCallback(async () => {
     try {
@@ -184,19 +187,21 @@ export default function Career() {
   }, []);
 
   const loadOne = useCallback(async () => {
-    if (!id || loading.current) return;
-    loading.current = true;
+    if (!id || loading.current === id) return;
+    const mine = id;
+    loading.current = mine;
     try {
-      const r = await getJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(id)}`);
+      const r = await getJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(mine)}`);
+      if (want.current !== mine) return;
       if (failed(r)) setError(r.error);
       else {
         setError("");
         setView(r);
       }
     } catch (e) {
-      if (!isAbort(e)) setError(t("errors.unreachable"));
+      if (!isAbort(e) && want.current === mine) setError(t("errors.unreachable"));
     } finally {
-      loading.current = false;
+      if (loading.current === mine) loading.current = null;
     }
   }, [id]);
 
@@ -232,6 +237,7 @@ export default function Career() {
     return () => window.removeEventListener("career-open", open);
   }, [loadList]);
   useEffect(() => {
+    want.current = id;
     if (!id) return;
     keep("ls.career", id);
     setView(null);
@@ -248,14 +254,16 @@ export default function Career() {
     const timer = setInterval(() => !document.hidden && void loadOne(), playing ? 3000 : 20000);
     return () => clearInterval(timer);
   }, [loadOne, playing]);
-  // a result just came in: show it
-  const lastDone = useRef<number | null>(null);
+  // a result just came in: show it (counted per career: opening another career with more
+  // nights played isn't a result coming in, R-042)
+  const lastDone = useRef<{ id: string; n: number } | null>(null);
   useEffect(() => {
     if (!view) return;
     // (a rest night passing isn't a result: more/WeekMore.tsx)
     const done = view.career.nights.filter((n) => n.state === "done" && (n.kind as string) !== "rest").length;
-    if (lastDone.current !== null && done > lastDone.current) setTab("result");
-    lastDone.current = done;
+    const was = lastDone.current;
+    if (was && was.id === view.career.id && done > was.n) setTab("result");
+    lastDone.current = { id: view.career.id, n: done };
   }, [view]);
 
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
