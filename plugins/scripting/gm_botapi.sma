@@ -179,6 +179,19 @@ public client_disconnected(id)
 	g_Role[id][0] = EOS
 	g_LastSpot[id] = 0
 	g_GoEnt[id] = 0
+	// bots walking to this player, and the marks on them, end with them: whoever takes the slot
+	// next isn't the one they were for (task_slow would send them after the newcomer)
+	for (new b = 1; b <= MaxClients; b++)
+	{
+		if (g_GoEnt[b] != id)
+			continue
+		g_GoEnt[b] = 0
+		if (ours(b))
+			server_cmd("ls_mode goal_clear %d %d", b, id)
+	}
+	for (new m = 0; m < MAX_MARKS; m++)
+		if (g_MarkEnt[m] == id)
+			unmark(m)
 }
 
 /* ---- helpers ------------------------------------------------------------ */
