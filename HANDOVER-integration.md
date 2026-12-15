@@ -1827,13 +1827,13 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   join, a real TGA clip (real_clip got a TGA case; needs LS_CLIP_FFMPEG). The full suite ran at 0d9602e18; the tip 92db8abb4 only adds
   two clippy tidies (expect_err in a test, a same-type .into() dropped): built at the tip, names_cut_to_the_same_shared_name passes.
 
-- **Map editor Terrain tool (terrain agent, 2026-12-14, user-approved for 2.0.0): terrain-120 46368e970** (5 commits on cut11-120 fd1d0847f, local only; worktree ~/loner-strike-terrain; PC tree S:\ls-agents\terrain: repo + warm target, can go after the
+- **Map editor Terrain tool (terrain agent, 2026-12-14, user-approved for 2.0.0): terrain-120 cfe04dfdf** (6 commits on cut11-120 fd1d0847f, local only; worktree ~/loner-strike-terrain; PC tree S:\ls-agents\terrain: repo + warm target, can go after the
   merge). Rolling ground as plain GoldSrc brushes: each grid cell two triangular prisms (Nem's way), alternating diagonals,
   kept as one terrain **group** (`Group.terrain` meta + `Brush.terrain` cell tags; place/heights read back from the brushes,
   so moved terrains stay terrains and undo needs nothing new). Tool **K** (Create / Sculpt / Paint): drag or type the area,
   cell size, height; sculpt raise/lower/flatten/smooth/noise/walkable with radius/strength/falloff, ring on the ground, one
-  drag = one undo step (drag key + stroke state kept server-side); slope painting (default OUT_GRND1/OUT_DIRT1/OUT_RK3, all
-  halflife.wad) + hand paint, tops aligned from above (seamless, one texinfo per texture); faces too steep to walk (normal z
+  drag = one undo step (drag key + stroke state kept server-side); slope painting (default AzGrass/-0AzDirt from de_aztec.wad,
+  -0ikrocka from de_airstrip.wad: stock cstrike WADs, added to the map's list by the terrain; picked by eye, checked lit) + hand paint, tops aligned from above (seamless, one texinfo per texture); faces too steep to walk (normal z
   < 0.7) red + Checks `terrain-steep` + "Make it all walkable"; settings (detail, side texture, cliffs, scale, bottom,
   resample to another cell size, area, fill holes); grayscale PNG heightmaps; live engine-limit estimate (planes, clipnodes,
   faces, marksurfaces, world leaves, brushes) fitted on 24 real SDHLT compiles, with a "use N-unit cells / smaller area"
@@ -1867,7 +1867,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   48 x 48 rough exceeded MAX_MAP_CLIPNODES (the budget says so). **Bots:** the app's learner 15 s, 1,219 areas; hidden
   round (10 bots, 8 min): all moved 25k-49k units, feet -32..307 (every hill), 19 rounds, 108 kills, 0 ls_stuck_still.
   (r1 had 5 bots stuck at spawns set into a slope: test-map bug, fixed.) Numbers: docs/notes/Terrain.md.
-  **Rerun before merge:** full suite in a slot (only these filters were run), and the spec once against the c12 build.
+  **Full suite** (cfe04dfdf, PC slot): 1,992 passed, only the 5 known (pyrandom x2, wad_list_tricks_are_refused,
+  wads_beside_the_project, export_carries_own_includes_and_import_never_overwrites). Default textures re-checked: de_ls_hills
+  recompiled (no missing textures) and rendered lit with render.py (~/loner-strike-bench/terrain-120-shots/ingame/).
+  **Rerun before merge:** the spec once against the c12 build.
   **Person checks:** NEEDS-A-PERSON.md "Map editor: the Terrain tool" (feel of sculpting on a big terrain, red too-steep
   reading, textures, save/export round trip by hand, walking the hills in the game).
 
