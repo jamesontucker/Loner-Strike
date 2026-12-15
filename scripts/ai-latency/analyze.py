@@ -92,6 +92,10 @@ def main():
         tl = [r for r in ev if r[1] == 'con' and r[2].startswith('[at] teams') and r[0] <= (x.get('ask') or end) + 2000 and r[0] >= t_play - 15000]
         if tl:
             x['asker_dead'] = tl[-1][2].rstrip().endswith('alive=0')
+            # (and nobody on its team left alive to take an order: "t=1+7 dead ct=0+7 dead asker team=2")
+            m = re.search(r't=(\d+)\+\d+ dead ct=(\d+)\+\d+ dead asker team=(\d)', tl[-1][2])
+            if m and m.group(3) in '12':
+                x['team_dead'] = int(m.group(1) if m.group(3) == '1' else m.group(2)) == 0
         a0 = x.get('ask')
         if a0:
             oi = next((c for c in conns if c['who'] == 'pintent' and a0 - 50 <= c.get('open', 0) < min(a0 + 3000, t_next)), None)
@@ -203,9 +207,9 @@ def report(out, ev):
     hop('TOTAL talk end -> a bot moves', 'talk_end', 'act', orders)
     hop('(understood -> first jump/crouch, any bot)', 'understood', 'jumpduck', orders)
     hop('talk end -> first bot voice', 'talk_end', 'first_voice', orders)
-    alive = [r for r in orders if 'heard' in r and not r.get('asker_dead')]
-    print('acks (orders heard while the stand-in was alive: %d; %d more while it was dead): said %d, typed %d, none %d' % (len(alive),
-          sum(1 for r in orders if 'heard' in r and r.get('asker_dead')), sum('ack_voice' in r for r in alive),
+    alive = [r for r in orders if 'heard' in r and not r.get('asker_dead') and not r.get('team_dead')]
+    print('acks (orders heard while the stand-in and a teammate were alive: %d; %d more with nobody to take them): said %d, typed %d, none %d' % (len(alive),
+          sum(1 for r in orders if 'heard' in r and (r.get('asker_dead') or r.get('team_dead'))), sum('ack_voice' in r for r in alive),
           sum('ack_typed' in r and 'ack_voice' not in r for r in alive), sum('ack_voice' not in r and 'ack_typed' not in r for r in alive)))
     hop('TOTAL talk end -> ack heard (said)', 'talk_end', 'ack_voice', orders)
     hop('talk end -> ack typed (typed ones)', 'talk_end', 'ack_typed', orders)
