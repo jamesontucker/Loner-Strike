@@ -84,14 +84,14 @@ test("ux walk: first time, quick start, every tab, a night", async ({ page }) =>
   console.log("ERRORS", JSON.stringify(errors));
 });
 
-test("ux: no game installed, a server error, a slow start", async ({ page }) => {
+test("ux: no game installed: Career says it needs the game, and the first career waits for it", async ({ page }) => {
+  // (winfix-120 B-W3: with no game, Career's first page says what it needs and offers no start)
   const c = career("none");
   await open(page, { section: "career", handle: c.handle, noGame: true });
   await page.waitForTimeout(800);
+  await expect(page.getByTestId("no-game-help").getByRole("heading", { name: "Career needs the game" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start your first career" })).toHaveCount(0);
   await snap(page, "20-no-game", false);
-  await quickStart(page);
-  await page.waitForTimeout(800);
-  await snap(page, "21-no-game-week", false);
 });
 
 test("ux: the server errors", async ({ page }) => {
