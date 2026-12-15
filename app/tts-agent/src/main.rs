@@ -35,11 +35,12 @@ mod lines;
 mod lsv;
 mod probe;
 mod qt;
+mod turns;
 
 use std::collections::HashMap;
 use std::io::{BufRead, Read, Write};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 struct Args {
@@ -126,8 +127,9 @@ struct Speaker {
     model: qt::Model,
     voices: HashMap<String, Voice>,
     takes: usize,
-    /// one line at a time (the model's batch is its takes)
-    busy: Mutex<()>,
+    /// one line at a time (the model's batch is its takes), the shortest waiting one next unless another's
+    /// time is nearly up (turns.rs)
+    turns: turns::Turns,
 }
 
 impl Speaker {
@@ -151,13 +153,11 @@ impl Speaker {
             return ("ERR\tnothing to say".into(), String::new());
         }
         let _ = f[2]; // (the game's name for the voice's language: the pack's own voices.ini says it too)
-        let guard = self.busy.lock().unwrap_or_else(|e| e.into_inner());
         let deadline = at + wait.saturating_sub(Duration::from_millis(150));
         // (waited for another line: not started when it can't be done in time)
-        if Instant::now() + Duration::from_millis(600) > deadline {
-            drop(guard);
+        let Some(guard) = self.turns.take(turns::size_of(&text), deadline) else {
             return ("ERR\tbusy".into(), format!("{}: busy", f[1]));
-        }
+        };
         let started = Instant::now();
         let instruct = format!("{}{}", lines::mood(&text), lines::PACE);
         let lang = lines::language(&text, &v.language);
@@ -269,7 +269,7 @@ fn main() {
     } else {
         "cpu".into()
     };
-    let sp = Arc::new(Speaker { model, voices, takes: a.takes, busy: Mutex::new(()) });
+    let sp = Arc::new(Speaker { model, voices, takes: a.takes, turns: turns::Turns::default() });
     // (the first lines load every weight onto the device and build the graphics card's programs for
     // short, middling and long lines: a card's first real line took 4.9 s without it, then 0.5 s; the
     // processor has no programs to build: one short line pages its weights in)
