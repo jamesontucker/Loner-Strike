@@ -192,7 +192,8 @@
     "linuxPackNotWhole": "The voice pack didn't download whole.",
     "linuxPackUnpack": "The voice pack couldn't be unpacked.",
     "linuxServiceStays": "Its service couldn't be removed.",
-    "linuxSetUpFailed": "Couldn't set up bot voices on the server ({{reason}}). Try again."
+    "linuxSetUpFailed": "Couldn't set up bot voices on the server ({{reason}}). Try again.",
+    "modelStillStopping": "The voice model's download is still stopping. Try again in a minute."
   },
   "browser": {
     "couldntReachLonerStrike": "Couldn't reach the Loner-Strike server list.",
@@ -707,7 +708,8 @@
   },
   "downloads": {
     "couldntDownload": "Couldn't download {{what}} ({{reason}}). It tries again by itself while Loner-Strike is open.",
-    "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself."
+    "lowOnSpace": "Low on space: this needs {{need}} free on {{place}}, there's {{free}}. Free some space and it carries on by itself.",
+    "stillStopping": "The download of {{what}} is still stopping. Try again in a minute."
   },
   "editor": {
     "bulk": {
