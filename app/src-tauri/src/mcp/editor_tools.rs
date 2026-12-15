@@ -59,7 +59,7 @@ pub fn specs() -> Vec<Spec> {
                 "depth": {"type": "number", "description": "How far under the lowest ground the flat bottom is (default 128); sculpting can't dig below it"},
                 "detail": {"type": "boolean", "description": "func_detail over a world floor (default true): faster compiles; false makes world brushes that block visibility"},
                 "name": {"type": "string"},
-                "rules": {"type": "array", "items": {"type": "object", "properties": {"texture": {"type": "string"}, "up_to": {"type": "number"}}}, "description": "Textures by slope, flattest first: faces up to up_to degrees get texture (default OUT_GRND1 to 25, OUT_DIRT1 to 45.5, OUT_RK3 above)"},
+                "rules": {"type": "array", "items": {"type": "object", "properties": {"texture": {"type": "string"}, "up_to": {"type": "number"}}}, "description": "Textures by slope, flattest first: faces up to up_to degrees get texture (default AzGrass to 25, -0AzDirt to 45.5, -0ikrocka above: stock de_aztec.wad and de_airstrip.wad, added to the map's WADs)"},
                 "side": tex(),
                 "png": {"type": "string", "description": "Optional: a grayscale PNG heightmap, base64; black is low, white is high, its top edge north"},
                 "low": {"type": "number", "description": "With png: the height of black (default height)"},

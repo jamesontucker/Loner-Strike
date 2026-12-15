@@ -29,8 +29,12 @@ the edit routes for agents), `tools/editor.rs` (the `terrain_*` commands), `mcp/
   de_ls_hills (Normal) took 0.01 s of VIS as detail and 167.5 s as world brushes (1,086 portal leaves, 4,689
   portals). Detail ground doesn't block visibility; world terrains do (for a hill meant to hide one part of a map).
 - Textures: tops are aligned from above (one alignment for every top face: no seams, one texinfo per texture);
-  "cliffs" maps very steep faces from the side instead. Slope rules default to OUT_GRND1 up to 25°, OUT_DIRT1
-  up to 45.5° (the walk limit), OUT_RK3 above (halflife.wad, which every map gets); sides OUT_RK3; bottoms NULL.
+  "cliffs" maps very steep faces from the side instead. Slope rules default to AzGrass up to 25°, -0AzDirt
+  up to 45.5° (the walk limit), -0ikrocka above, sides -0ikrocka, bottoms NULL. Grass and dirt come from de_aztec.wad,
+  the rock from de_airstrip.wad (stock cstrike WADs every CS/CZ player has; the "-0" ones tile at random in game); a
+  terrain using them adds those WADs to the map's list. Picked by eye from rendered tiles (2026-12-14, coordinator's
+  c13 polish): halflife.wad has no natural grey rock (OUT_RK3 is red canyon rock) and its/cstrike.wad's ground reads
+  as mud, dry scrub (OUT_GRND1, OUT_DIRT1) or lawn (CSTRIKE_FT3GRAS).
 - Walkable: players and bots can't walk up a floor whose normal z is under 0.7 (45.57°). The tool shows those
   faces red, Checks lists them (`terrain-steep`), and the Walkable brush / "Make it all walkable" eases them.
 
@@ -84,3 +88,10 @@ and sky; every slope made walkable. 2,060 brushes (2,048 pieces + floor + 11), g
   from -32 to 307 (every hill climbed), 19 rounds, 108 kills, no `ls_stuck_still` (30 s+ still), one `ls_stuck_cut`
   (the brain cut one link it got stuck at once), six 5 s pauses while moving (aiming/turning). Logs on the PC:
   S:\ls-agents\terrain\res\r2-*.
+
+### Default textures, checked lit (2026-12-14, coordinator's polish)
+de_ls_hills compiled again with the new defaults (no leak, no missing textures: the map's list got de_aztec.wad and
+de_airstrip.wad from the terrain) and rendered with the lightmaps by render.py (the lslab2 agent's in-game-style BSP
+renderer, a copy run read-only): grass on the flats and crests, dirt on the slopes, rock only where too steep. Renders:
+~/loner-strike-bench/terrain-120-shots/ingame/. Full Rust suite on the PC: 1,992 passed, only the 5 known failures
+(pyrandom x2, wad_list_tricks_are_refused, wads_beside_the_project, export_carries_own_includes...).

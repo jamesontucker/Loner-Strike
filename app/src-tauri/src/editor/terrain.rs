@@ -103,17 +103,42 @@ fn one() -> f64 {
     1.0
 }
 
-/// The textures a new terrain starts with: the game's own outdoor textures (halflife.wad and
-/// cstrike.wad, which every map gets): grassy ground, dirt where it's walkable but steep, rock
-/// where it's too steep to walk.
+/// The textures a new terrain starts with: natural grass, then dirt where it's walkable but
+/// steep, then rock where it's too steep to walk. All from Counter-Strike's own stock WADs, which
+/// every CS and CZ player has (Condition Zero reads cstrike's): de_aztec.wad's grass and dirt and
+/// de_airstrip.wad's rock (the "-0" ones tile at random in the game, so big slopes don't repeat).
+/// Picked by eye over halflife.wad's and cstrike.wad's own: those have no natural grey rock (OUT_RK3
+/// is red canyon rock) and their grass reads as lawn (CSTRIKE_FT3GRAS) or mud.
 pub fn default_rules() -> Vec<SlopeRule> {
     vec![
-        SlopeRule { texture: "OUT_GRND1".into(), up_to: 25.0 },
-        SlopeRule { texture: "OUT_DIRT1".into(), up_to: walk_limit_deg() },
-        SlopeRule { texture: "OUT_RK3".into(), up_to: 90.0 },
+        SlopeRule { texture: "AzGrass".into(), up_to: 25.0 },
+        SlopeRule { texture: "-0AzDirt".into(), up_to: walk_limit_deg() },
+        SlopeRule { texture: "-0ikrocka".into(), up_to: 90.0 },
     ]
 }
-pub const DEFAULT_SIDE: &str = "OUT_RK3";
+pub const DEFAULT_SIDE: &str = "-0ikrocka";
+
+/// The stock WAD each default texture comes from: a terrain that uses one gets its WAD in the
+/// map's list (the editor shows it and the compiler finds it).
+pub const DEFAULT_WADS: &[(&str, &str)] = &[("AzGrass", "de_aztec.wad"), ("-0AzDirt", "de_aztec.wad"), ("-0ikrocka", "de_airstrip.wad")];
+
+/// Adds the stock WADs the terrain's textures need to the map's list (in `tx`, the same undo step).
+pub fn add_wads(tx: &mut Tx, meta: &TerrainMeta) {
+    let have = tx.doc().world.wad_names();
+    let mut need: Vec<&str> = Vec::new();
+    for t in meta.rules.iter().map(|r| r.texture.as_str()).chain(std::iter::once(meta.side.as_str())) {
+        if let Some((_, w)) = DEFAULT_WADS.iter().find(|(x, _)| x.eq_ignore_ascii_case(t)) {
+            if !have.iter().any(|h| h == w) && !need.contains(w) {
+                need.push(w);
+            }
+        }
+    }
+    if !need.is_empty() {
+        let mut world = tx.doc().world.clone();
+        world.wads.extend(need.iter().map(|w| w.to_string()));
+        tx.set_world(world);
+    }
+}
 
 /// The steepest walkable slope in degrees (acos 0.7).
 pub fn walk_limit_deg() -> f64 {
@@ -644,6 +669,7 @@ pub fn create(tx: &mut Tx, spec: &CreateSpec) -> Result<GroupId, String> {
         return Err(Msg::new("editor.terrain.outsideWorld", "That area reaches past the edge of the world (4096 units from the middle).").en());
     }
     let name = spec.name.as_deref().map(str::trim).filter(|n| !n.is_empty()).unwrap_or("Terrain").chars().take(64).collect::<String>();
+    add_wads(tx, &meta);
     let g = tx.add_group(Group { name: name.clone(), terrain: Some(meta.clone()), ..Default::default() });
     let entity = if meta.detail { Some(tx.add_entity(detail_entity(g))) } else { None };
     let t = Terrain {
@@ -1052,6 +1078,7 @@ pub fn paint_by_slope(tx: &mut Tx, t: &Terrain, meta: TerrainMeta, repaint_all: 
     if repaint_all {
         t2.painted.iter_mut().for_each(|p| *p = false);
     }
+    add_wads(tx, &meta);
     set_meta(tx, t.group, meta)?;
     Ok(write(tx, &t2, &t.heights, true))
 }
@@ -1176,6 +1203,7 @@ pub fn apply_settings(tx: &mut Tx, t: &Terrain, s: &Settings) -> Result<(EditRep
             None => nt.painted[i] = false,
         }
     }
+    add_wads(tx, &meta);
     let rename = nt.name != t.name;
     let mut grp = tx.doc().groups.get(&t.group).cloned().ok_or_else(|| err(Msg::new("editor.terrain.gone", "That terrain isn't in the map any more.")))?;
     grp.terrain = Some(meta.clone());

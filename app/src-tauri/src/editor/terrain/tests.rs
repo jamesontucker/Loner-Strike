@@ -92,6 +92,8 @@ fn a_new_terrain_is_whole_valid_prisms() {
         assert_eq!(t.seal.is_some(), detail);
         assert_eq!(t.entity.is_some(), detail);
         assert_eq!(d.brushes.len(), 48 + detail as usize);
+        // the default textures' stock WADs came into the map's list, once each
+        assert_eq!(d.world.wad_names(), vec!["de_aztec.wad", "de_airstrip.wad"]);
         assert_eq!(t.origin, (-192.0, -128.0));
         assert_eq!(t.bottom, -128.0);
         assert!(t.heights.iter().all(|z| *z == 0.0));
@@ -107,7 +109,7 @@ fn a_new_terrain_is_whole_valid_prisms() {
         // flat ground: grass everywhere, aligned from above (one alignment for every top)
         for id in t.tris.iter().flatten() {
             let top = &d.brushes[id].faces[0];
-            assert_eq!(top.texture, "OUT_GRND1");
+            assert_eq!(top.texture, "AzGrass");
             assert_eq!((top.align.u_axis, top.align.v_axis, top.align.u_offset, top.align.v_offset), (Vec3::X, -Vec3::Y, 0.0, 0.0));
         }
     }
@@ -288,7 +290,7 @@ fn painting_by_hand_stays_through_sculpting_and_slope_rules_follow() {
             mud += 1;
         } else {
             assert_eq!(tex, t.meta.rule_texture(deg), "slope rule at {deg}");
-            rock += (tex == "OUT_RK3") as usize;
+            rock += (tex == "-0ikrocka") as usize;
         }
     }
     assert!(rock > 0 && mud >= 4);

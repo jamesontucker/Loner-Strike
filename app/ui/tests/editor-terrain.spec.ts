@@ -170,13 +170,17 @@ test("terrain: create, sculpt, walkable, paint, heightmap, budget, help", async 
   await page.locator(".editor-options").getByRole("button", { name: "Paint", exact: true }).click();
   await page.locator(".editor-options").getByRole("button", { name: "Brush", exact: true }).click();
   // (the texture the brush paints: the editor's current one)
-  await page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { set: (p: object) => void } } }).__lsEditor.getState().set({ texture: "OUT_MUD1" }));
+  await page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { set: (p: object) => void } } }).__lsEditor.getState().set({ texture: "AzGrnd" }));
   await stroke(page, [0.35, 0.55], [0.55, 0.6], 8);
   const rules = panel(page).locator(".terrain-rules input:not([type=number])");
-  await rules.nth(0).fill("CSTRIKE_FT2MUD");
-  await rules.nth(2).fill("OUT_GRAVEL");
+  // (the defaults are natural grass, dirt and rock; swap the dirt for cstrike.wad's)
+  await expect(rules.nth(0)).toHaveValue("AzGrass");
+  await expect(rules.nth(2)).toHaveValue("-0ikrocka");
+  await rules.nth(1).fill("CSTRIKE_FT2DIRT");
   await panel(page).getByRole("button", { name: "Paint by slope" }).click();
-  await expect.poll(async () => (await api(page, `/api/tools/editor/terrain?group=${g}`)).rules[0].texture, { timeout: 15000 }).toBe("CSTRIKE_FT2MUD");
+  await expect.poll(async () => (await api(page, `/api/tools/editor/terrain?group=${g}`)).rules[1].texture, { timeout: 15000 }).toBe("CSTRIKE_FT2DIRT");
+  // the default textures' stock WADs are in the map's list
+  expect((await api(page, "/api/tools/editor/doc")).world.wads).toEqual(expect.arrayContaining(["de_aztec.wad", "de_airstrip.wad"]));
   await page.mouse.move(b.x + b.width * 0.5, b.y + b.height * 0.5);
   await shot(page, "05-painted");
 
