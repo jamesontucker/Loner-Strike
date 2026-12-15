@@ -13,6 +13,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   6. editor-parity-120 **c0c76f663** (9 files: ToolId + decal, Shift+D, mcp catalog chains ramp_tools then parity_tools, compile.rs
   both real-compile tests, Plan literals in the surf test and compile_terrain.rs get `recipe: None`, server.json both + i18n-rust.py).
   The cut12-120 -> c13 merge commit **657fbeb1e** went to the coordinator (Linux agent) before the gates.
+  7. **aispeed-120 07a6ed9e1** (coordinator, 04:30; ledger 2c1a17f46) -> **5af9cffae**: one conflict, smartchat/runtime.rs ensure_server -
+  aispeed's runtime pick (rt) at the top with linuxapp's Linux wording (B12) in its error, and the card's own download folder
+  (download-vk). Then 20fe8d605 CHANGELOG (faster spoken answers and orders, the talk key, speech + AI Conversation on the card).
+  **Its notes, done:** ls-voice (end mark) and the new **ls-voice-vk** built from the package's own source (F:\ls-dev\c13\bv13.cmd:
+  processor build /O2 GGML_NATIVE off in S:\ls-agents\integration\target-vcpu; scripts\build-voice-vk.ps1 -TargetDir S:\ls13vvk; 3,378,688 B
+  and 59,409,920 B) -> F:\ls-dev\c13\ls-voice(-vk).exe, and inst13.cmd copies both into voice-agent\target\release beside
+  ls-intent-vk/ls-tts-vk (stops if ls-voice-vk is missing; install-c13 checks it too); gm_botchat, gm_botvoice and gm_extras rebuilt
+  together with every plugin (amxx123); release.yml has aispeed's ls-voice-vk step (merged as is). AI Conversation's Vulkan llama.cpp
+  (win-vulkan-x64 b12858) comes from the catalog at run time, nothing to package.
 - **After the merges (this cut's own):** cc15beeca Try it with bots' compile request gets parity's `profile: None` (the only compile
   error); e59e56b1a CHANGELOG (below); **4e5f4d8eb + b4593b2f4 the editor's tool rail fits short windows** (15 tools = 745 px: at
   1280x800 / the Deck and 1024x680 the page grew past the window, the status bar and Ramp/Decal fell off - found by editor-ux small
@@ -63,6 +72,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **Playwright fake suites** (pw.c13fake = c12's list, Edge, LS_API closed): **886 passed**, 84 skipped, 12 failed = deck.spec x12 (needs the
   fake app, as in c12) -> pw.c13deck **12/12**; walkthroughs **75/75**; website **24/24** after 18c2a0a3e (first run 22/2: the two
   reference checks above).
+- **Rerun on the merged head 20fe8d605 (after aispeed):** text checks the same; plugins 36/37, install-built 152 105/47/0, tsc 0
+  (gates13b.cmd; first run's logs kept as F:\ls-dev\c13\first-*); **cargo 2143 passed, only the 5 known**, mcp_route_coverage + the 3 MCP
+  question tests + career_plan/bench_files pass; Playwright fake **886 passed / 84 skipped / 12 failed = deck x12** (extras.spec with
+  aispeed's card line passes), deck **12/12**, walkthroughs **75/75**, website **24/24**. Editor specs and proofs not rerun: aispeed
+  touched no editor, tools or site file (git diff 18c2a0a3e..20fe8d605 on those paths is empty).
+- **Package S:\ls-agents\integration\inst-c13** (F:\ls-dev\c13\inst13.cmd, src = git -c core.autocrlf=true archive of **20fe8d605**,
+  SOURCE.txt; UI build 0, cargo 0 in target-gn, INST13END 0): **exe sha256 F1F725689A34**; ls-voice + ls-voice-vk from bv13 (this cut's
+  source), ls-intent(-vk)/ls-tts(-vk) c10's (unchanged). **F:\ls-dev\install-c13.ps1 -Check: "ready: tester running=True outdated=[]"**
+  (brain F:\ls-dev\brain-cut12b.dll BFF8B6BB832D, unchanged from c12 until the Death Race c13 brain lands; it checks ls-voice-vk too; stop
+  line matches F:\ls-dev\* and S:\ls-agents\integration\*). F:\ls-dev\rollback-c13.ps1 (-> c12: inst-c12 exe C1F6D172C463, brain
+  BFF8B6BB832D, plugins from backup-c13.txt's backup) parses clean; its -DryRun needs the backup the install makes. F:\ls-dev\devexe-c13.cmd
+  = devexe-c12 with inst-c13. **NOT installed.**
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
