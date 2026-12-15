@@ -1482,6 +1482,69 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   off the dock into the 100-damage water (the safe way is the shallow north lip along y -880..-900); crate deaths on toronto are few and
   not yet clearly under other deaths in short screens.
 
+- **c13 review fixes: fix2-120** (review Batch 2: Career co-op, feel, play coach; ~/loner-strike-bench/REVIEW-2.0.md). Branch fix2-120
+  off cut12-120 2d769c6f6, **tip 23d560cab** (5 commits; worktree ~/loner-strike-fix2; PC tree S:\ls-agents\fix2 with warm target).
+  **Fixed (all 9):** root of R-008/R-009/R-010: new career/calendar.rs: `extra.calendar` numbers each season's calendar and every night
+  has a career-wide uid (`w3` in the first calendar, `w3_c2` in the second; Night.id itself unchanged so fixtures/lookups stay). Uids key
+  the scrapbook files, the host's Real time reminder ids (`remind:<uid>:<mins>`) and co-op cards. ladder::next_season, takeover and a
+  custom league's start call calendar::fresh (archive scrapbook to `extra.scrapbookPast`, count on, clear). **Older saves migrate in
+  save::load_from**: calendar = history+1, and scrapbook pictures an earlier season left on disk come back as past nights from
+  statsSeasons (unplaceable ones stay on disk unlisted). match_id deliberately unchanged (a night in progress across the upgrade keeps its id).
+  R-010 scrapbook lists past seasons ("From Spring 2003"), deletes them; picked by uid. R-008 friend_scrapbook/card_for by uid (past
+  included, with each friend's own line). R-009 friend keys `ready:<night>:<since>`, `remind30|0:<key or id>:<at>`, moment id
+  `coop:<joined>:<key>`; friend_view next.key. R-007 coop `do: rejoin {restart}` (computer only; MCP Ask, described; SHOWN/BY_HAND get
+  "restart"), nights::host_join/rejoin, Join the night in CoopTonight and Week's simulating panel (CoopRejoin, 2-line Week.tsx hunk), auto
+  join waits up to 15 min while preparing/starting. R-011 Close and join posts restart inside the same run (host rejoin same pattern).
+  R-036 friend::call -> CallErr {offline, gone, status}; Leave drops locally only when gone (401 / new certificate). R-037 utility
+  off-night point only under budget::cap (total now pub(crate); Custom world no cap). R-040 playcoach Fail::{Bad, Write}: write failure
+  keeps the game's recording and removes the copy. R-041 new share route POST /api/coop/friend/steam (FRIEND_PATHS, LEFT_OUT) +
+  friend act `steam` (SteamID from this computer's Steam only, MCP Ask): fills an empty one, refuses the host's/another mate's/a
+  change; friend_view me.steam + a note in CoopFriend; join_info says bench / no SteamID / not Ready.
+  **Skipped:** none. **Touches mcp/routes.rs + mcp/tests.rs** (Batch 5's file: coop policy lines and descriptions only).
+  **Gates (PC, slot1, -j 2):** cargo test --no-run ok; full `cargo test` 2012 passed / 24 failed: all 24 in tools::studio gen
+  snapshots, tools::plugins/people/creatures/compile/editor components, setup::pyrandom/edited_configs (none in files this branch
+  touches; the PC clone has core.autocrlf=true, so CRLF snapshots - check on the integration tree); every career::*, coop, calendar,
+  playcoach, alerts and mcp test ok; mcp_route_coverage ok. tsc ok. Playwright (tests/bots.config.ts) career-coop + career-feel:
+  30/30 (new: host rejoin with Close and join, friend Close and join + Send my SteamID, scrapbook past seasons). New cargo tests:
+  calendar (2), coop co_op_cards_of_two_seasons_are_two_cards, grenade_practice_stays_inside_the_budget,
+  a_friend_without_a_steamid_can_send_it_once, friend leave/R-009 keys, alerts uid, playcoach a_review_that_cant_be_written_keeps_the_recording.
+
+- **c13 review fixes: fix1-120** (REVIEW-2.0 Batch 1 + Batch 8, fix1 agent, 2026-12-14): **fix1-120 cb359a253**, 17 commits on
+  cut12-120 2d769c6f6 (local, never pushed; worktree ~/loner-strike-fix1; PC tree S:\ls-agents\fix1\repo, target removed).
+  **All 18 findings fixed, none skipped:** R-003 + R-006 (import route body limit = 2.5 x save::IMPORT_MAX (32 MB text), 413 read
+  as "too big", career/transfer files written compact; a Hardcore transfer is checked to fit, written to
+  <career dir>/transfer-<tid>.lscareer, then the tid is marked used and the career locked; a failed save removes the file again;
+  consequences::transfer split into begin_transfer/commit_transfer + moved_tid), R-044 (Export stats only in the app window), R-002
+  (weekKit reads /api/gb/jobs as the bare list; devserve fake answers []), R-004 (a fixture at season::MAX_TRIES failed tries is
+  settled by the quick model and the season advances; old stuck saves repaired on the next tick (season::orphans), Quick/Light also
+  settles orphans of weeks reached; League tab note reworded + "settled" line), R-005 (first free x id via friends::fresh_id, sign()
+  touches only the TRIAL player, first free imp id), R-012 (night labels via leagueKit nightKind on Careers/MatchNight/Result/WhyLost/
+  Week/WeekMore/Scrapbook; en night.cup/rest + nightLine.cup/rest; card() leaves rest nights out of Up next), R-033 (gfile marker from
+  roster/league files, people::genders_for_new used by api_new and custom_tests; women share set before custom::apply_new), R-034
+  (talk::line_text keeps Unicode; an empty line is refused before saving), R-035 (trim keeps a file another career still names),
+  R-042/R-043 (Career.tsx lastDone per career id; loads keyed by id, stale replies dropped), R-027 (App keydown skips
+  defaultPrevented), R-045 (ClanTab flushes a waiting save on unmount), R-064 (summary "tonight" flag; overlay reads only that career
+  and skips polls while hidden), R-065/R-067 (sounds turningOn/Off; coach tip.fewNades_one/_other), R-066 (TrailSwitch checks the
+  POST reply).
+  **New routes (MCP):** GET /api/career/:id/transfer-file (Read) and POST /api/career/:id/transfer-file/save (computer only, file
+  dialog; in routes::CHANGES), both in ROUTES and the /api/career description; test career_transfer_file_routes_follow_the_policy.
+  **Merge notes:** mcp/routes.rs is also Batch 2/5's file (3 small hunks here). career/mod.rs: card()/summary() changed (Batch 8's
+  summary flag is in this branch). New server.json keys (career.fileTooBig, transferTooBig, transferWrite, noTransferFile,
+  transferSaveFailed): run `python3 scripts/i18n-rust.py` after merging. bots.config.ts testMatch gains hub-keys.spec.ts.
+  **Tests added:** cargo a_transfer_file_is_kept_before_the_lock, a_big_career_file_reaches_the_import (6 MB body through the real
+  router), a_league_match_the_bots_server_cant_play_is_settled, imported_candidates_get_ids_nobody_has,
+  a_files_gender_survives_the_new_careers_slider, a_typed_line_keeps_every_language,
+  a_copy_on_the_same_computer_never_deletes_the_others_recordings, the_careers_page_card (rest + tonight), a_transfer_goes_one_way
+  updated. Playwright: career.spec (transfer flow + cancelled save/save again, trail switch failure), career-rooms (R-012, R-042,
+  R-043), career-clan (R-045), career-overlay (R-064), career-week (bare job list), new hub-keys.spec.ts (R-027).
+  **Gates (PC, slot, -j 2, LF checkout):** full cargo suite **2032 passed, 5 failed = the 5 known** (setup::pyrandom x2,
+  tools::compile wads x2, tools::plugins export); mcp_route_coverage ok; every_route_has_an_explicit_policy ok; tsc 0; Playwright
+  (bots.config, large + small) career, career-rooms, career-week, hub-keys 150/150, career-clan + career-overlay all passed;
+  i18n-rust --check, i18n-check, us-english-check clean. (A CRLF checkout adds 19 snapshot/round-trip failures in tools/setup:
+  environment only.)
+  **Needs a person:** a real Hardcore transfer in the app window (the save dialog opens, cancel keeps the file, "Save the transfer
+  file again" on the moved career) and on a phone (download).
+
 ## Installed on the PC now: **c11** (2026-12-13 22:04-22:07, pre-approved by the user)
 - install-c11.ps1 via task ls-c11inst (the user's game not running; F: 32 GB free before; log F:\ls-dev\c11\install-c11.log):
   backup **F:\ls-dev\backup-before-c11-20261213-220421** (c10 with the voice agent's 2b); app **F:\ls-dev\inst-c11\target\debug\loner-strike.exe
