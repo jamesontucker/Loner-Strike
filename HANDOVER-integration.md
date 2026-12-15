@@ -185,6 +185,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **NSIS bundle rebuilt** from **e4979c40a** (rel13.ps1 now takes ls-tts/ls-tts-vk from this cut's builds): **Loner-Strike_1.1.0_x64-setup.exe
   110,180,924 B, sha256 C5727FE334E6962CED9F5CF59DF7E9F493ED37B4B78C9A1803BEDF16C39F8B5E** (the 70b7ae409 one, AD3A887E76C2, is superseded);
   the six sidecars dumpbin-clean. Install test on testbench_windows: waits for the VM switch.
+- **Stand-in person gate on the voiceack-merged plugins** (09:41-11:4x, amxx123 from d94707bd2's plugins, brain BFF8B6BB832D): **de_dust2
+  nights PASS** (QP era picks 1/1; scrim 32/32 voices 12; match 19/19 voices 10; TEAMCHECK, LO3), **co-op PASS** (picks 23, voices 11),
+  **coach PASS** (review, 6 rounds), **de_inferno nights PASS** (QP 1/1; scrim 32/32 voices 13; match 19/19 voices 9); HLREG same.
 
 ## CUT c12 (integration agent, 2026-12-14 20:35-): **INSTALLED on the PC 2026-12-15 01:55-01:58** (pre-approved by the user once green)
 - Branch **cut12-120** in ~/loner-strike-120 (off cut11-120 fd1d0847f). Merges in order (`--no-ff`):
