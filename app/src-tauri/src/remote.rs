@@ -3641,9 +3641,9 @@ print("ok")
         let (code, said) = check(&servers.join("a/game-made"));
         assert!(code == Some(1) && said.contains("[inside]"), "{said}");
         // lsrcon: the password file in the server's own folder, moved or not
-        let pw = |s: &str, f: &str| run("lsrcon", &[std::path::Path::new("27015"), &std::path::Path::new("loner-strike/servers").join(s).join(f)]);
-        assert_eq!(pw("plain", "cstrike/pw.ini"), (Some(0), "FOUND pw-plain\n".into()));
-        assert_eq!(pw("a", "cstrike/pw.ini"), (Some(0), "FOUND pw-a\n".into()));
+        let pw = |s: &str, f: &str| run("lsrcon", &[std::path::Path::new("27015"), std::path::Path::new("loner-strike/servers").join(s).join(f).as_path()]);
+        assert_eq!(pw("plain", "cstrike/pw.ini"), (Some(0), "FOUND pw-plain\n".to_string()));
+        assert_eq!(pw("a", "cstrike/pw.ini"), (Some(0), "FOUND pw-a\n".to_string()));
         // never through a refused link, nor another server's through a link in its folder
         for (s, f) in [("into-home", "pw.ini"), ("open", "cstrike/pw.ini"), ("a", "game-made/pw.ini")] {
             assert_eq!(pw(s, f).0, Some(2), "{s}/{f}");
@@ -3660,7 +3660,7 @@ print("ok")
         std::fs::rename(h.join("loner-strike"), d.join("old-ls")).unwrap();
         symlink(el.join("ls"), h.join("loner-strike")).unwrap();
         assert_eq!(check(&h.join("loner-strike/servers/m")).0, Some(0));
-        assert_eq!(pw("m", "cstrike/pw.ini"), (Some(0), "FOUND pw-m\n".into()));
+        assert_eq!(pw("m", "cstrike/pw.ini"), (Some(0), "FOUND pw-m\n".to_string()));
         std::fs::set_permissions(el.join("open"), std::fs::Permissions::from_mode(0o700)).unwrap();
         let _ = std::fs::remove_dir_all(&d);
     }
