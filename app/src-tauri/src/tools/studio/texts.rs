@@ -454,7 +454,10 @@ mod tests {
                 assert!(line.contains(&format!("[\"{p}\", {max}]")), "{kind} {p} {max}: {line}");
             }
         }
-        assert_eq!(ts.matches("\": [[").count(), TRANSLATABLE.len());
+        // (each list once: TRANSLATABLE's before BYTES, BYTES' after)
+        let (names, _) = ts.split_at(ts.find("export const BYTES").unwrap());
+        assert_eq!(names.matches("\": [[").count(), TRANSLATABLE.len());
+        assert_eq!(bytes.matches("\": [[").count(), BYTES.len());
         let langs = ts.lines().find(|l| l.contains("export const GAME_LANGS")).unwrap();
         for l in LANGS {
             assert!(langs.contains(&format!("\"{l}\"")), "{l}");
