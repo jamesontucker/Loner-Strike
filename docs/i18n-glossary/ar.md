@@ -356,13 +356,13 @@ For Each Player "لكل لاعب". Short labels by their sense: Round (math) "ت
 | Timeline / Custom Event | الخط الزمني / حدث مخصص |
 | Community (tool) | المجتمع |
 | Add-ons / Presets / Kit | الإضافات / الإعدادات المسبقة / عدة |
-| Badges / Beta | الشارات / بيتا |
+| Badges | الشارات |
 | Map editor / Map doctor / Map simulator | محرر الخرائط / طبيب الخرائط / محاكي الخرائط |
 | Bot people | شخصيات البوتات |
 | Textures & models | الخامات والموديلات |
 | Effects / Rotation / Overview / Mods / Skins | المؤثرات / الدورة / صورة الرادار (overview) / المودات / السكنات |
 
-Nothing kept in Latin letters: Arab players write these words in Arabic letters (ديمو، بيتا،
+Nothing kept in Latin letters: Arab players write these words in Arabic letters (ديمو،
 كونفيغ); "Callouts" is described (أسماء المواقع) since there's no settled Arabic loanword.
 
 ## Community, creatures, spray, people

@@ -126,7 +126,6 @@ file names, F-keys (F3).
 | download | завантажити | upload = вивантажити / надіслати |
 | folder | тека | |
 | file | файл | |
-| beta | бета | |
 | preview | перегляд | |
 | demo (recording) | демо / демозапис | |
 
@@ -679,7 +678,7 @@ From `feature-names.md` (uk column); nothing of Loner-Strike's own stays in Lati
 | Timeline / Custom Event / Event Graph | Таймлайн (m.) / Власна подія / Граф подій | |
 | Community / Add-ons / Presets | Спільнота / Доповнення / Пресети | |
 | Kit | набір; defuse kit = набір сапера | |
-| Badges / Beta | Значки / Бета | |
+| Badges | Значки | |
 
 Kept in Latin letters, and why:
 

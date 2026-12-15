@@ -368,11 +368,11 @@ Duos / Squads in Battle Royale.
 plugins · Μενού modes (in game) · Εργαλεία · Προβολή maps · Δημιουργός ραντάρ · Δημιουργός
 spray · Διόρθωση nav · **Callouts** (kept) · Στόχαστρο και config · **Replay** (kept) ·
 **demo / demos** (kept) · Γραμμή χρόνου · Προσαρμοσμένο συμβάν · Κοινότητα · Πρόσθετα ·
-Προρρυθμίσεις · κιτ · Σήματα · **Beta** (kept).
+Προρρυθμίσεις · κιτ · Σήματα.
 
-Kept in English, and why: Greek CS players say "callouts", "replay", "demo" (τα demos,
-"δες το demo") and "beta" in Latin script; the Greek alternatives (αναφορές θέσεων,
-επανάληψη, επίδειξη, δοκιμαστική) read like a manual or mean something else. "Mode",
+Kept in English, and why: Greek CS players say "callouts", "replay" and "demo" (τα demos,
+"δες το demo") in Latin script; the Greek alternatives (αναφορές θέσεων,
+επανάληψη, επίδειξη) read like a manual or mean something else. "Mode",
 "map", "bot", "server", "plugin" and "mod" stay Latin for the same reason. Everything else
 is Greek.
 

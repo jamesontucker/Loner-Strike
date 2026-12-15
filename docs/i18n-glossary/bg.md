@@ -232,7 +232,7 @@ Nothing kept in Latin letters except brands; the players' own words in Cyrillic.
 | Timeline / Custom Event | Таймлайн / Собствено събитие |
 | Community / Add-ons / Presets | Общност / Добавки / Пресети |
 | Kit | комплект (mode kit, turret kit); defuse kit „дефюз кит“ |
-| Badges / Beta | Значки / Бета |
+| Badges | Значки |
 
 ## Editor and Studio terms
 

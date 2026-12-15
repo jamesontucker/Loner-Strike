@@ -237,7 +237,6 @@ urushi», Fun «Fan», Racing «Poyga», Last Stand «So‘nggi marra», Hide an
 | AI Conversation | «AI bilan suhbat» | feature name, in «» in sentences; ending on a helper noun: «AI bilan suhbat» funksiyasini |
 | version | versiya | |
 | token / port / router / firewall / relay | token / port / router / brandmauer / relay | |
-| beta | beta | |
 | badge | nishon | |
 | kit | to‘plam | mode kit "rejim to‘plami" |
 | History & restore | Tarix va tiklash | |
@@ -296,13 +295,13 @@ everywhere (Cancel is "Bekor qilish").
 | Custom Event | Maxsus hodisa (list "Maxsus hodisalar") |
 | Event Graph | Hodisalar grafi |
 | Community | Hamjamiyat |
-| Add-ons / Presets / Kit / Badges / Beta | Qo‘shimchalar / Presetlar / to‘plam / Nishonlar / beta |
+| Add-ons / Presets / Kit / Badges | Qo‘shimchalar / Presetlar / to‘plam / Nishonlar |
 | Effects / Rotation / Overview / Mods / Skins | Effektlar / Rotatsiya / Umumiy ko‘rinish / Modlar / Skinlar |
 | Map doctor / Map simulator / Bot People | Karta doktori / Karta simulyatori / Bot odamlari |
 
 Kept in Latin letters as English: brand names, cvars, commands, file and map names, key names,
 GameBanana UI labels, programming keywords in node titles (For, While, Switch, Lerp, sin/cos).
-Kept as players say them: Repley, demo, preset, beta, respawn, spawn, headshot (Uzbek players use
+Kept as players say them: Repley, demo, preset, respawn, spawn, headshot (Uzbek players use
 these words; the native alternatives read like a textbook).
 
 ## Studio (studio, studio/nodes)

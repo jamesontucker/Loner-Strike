@@ -434,7 +434,7 @@ Game Mode Menu 模式菜单 · Tools 工具 · Map viewer 地图查看器 · Rad
 Nav fixer 导航修复器 · Callouts 报点 · Crosshair & config 准星和配置 · Replay 回放 · Demo(s) 录像 (record 录制录像;
 HLTV demo HLTV 录像; console commands viewdemo / record stay) · Timeline 时间轴 (node title “时间轴：{{name}}”) ·
 Custom Event 自定义事件 · Community 社区 · Add-ons 扩展 · Presets 预设 · Kit 套件 (defuse kit 拆弹器) · Badges 徽章 ·
-Beta 测试版 (the CS beta era too: “测试版老兵”). Next to Chinese these take no space (“在游戏模式工作室里”).
+Beta vet (the CS beta era) 测试版老兵. Next to Chinese these take no space (“在游戏模式工作室里”).
 
 Kept in English (real names or what the text points at): Loner-Strike, Counter-Strike, Condition Zero, Tour of Duty,
 Steam, AMX Mod X, ReGameDLL, Ham Sandwich, GameBanana UI words (Technical, Tags, Custom Tag) and cloud consoles'

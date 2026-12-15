@@ -259,11 +259,10 @@ Follows docs/i18n-glossary/feature-names.md.
 | Presets | **Preset** (kept) | |
 | Kit | bộ | defuse kit bộ gỡ bom · mode kit bộ chế độ · turret kit bộ súng máy |
 | Badges | Huy hiệu | |
-| Beta | **Beta** (kept) | |
 | Effects / Rotation / Overview / Mods / Skins | Hiệu ứng / Xoay vòng / Tổng quan / Mod / Skin | |
 
 Why kept: Vietnamese gamers write these words in English in every Facebook group and YouTube
-title (demo CS, replay, preset, addon, callout, beta); the Vietnamese forms ("bản ghi", "phát lại",
+title (demo CS, replay, preset, addon, callout); the Vietnamese forms ("bản ghi", "phát lại",
 "thiết lập sẵn", "tiện ích bổ sung") read like a manual.
 
 ## Bot styles and options

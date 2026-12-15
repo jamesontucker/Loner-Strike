@@ -238,7 +238,6 @@ seansı, Rahat məşq.
 | AI Conversation | «AI ilə söhbət» | feature name, in «» in sentences; ending on a helper noun: «AI ilə söhbət» funksiyasını |
 | version | versiya | |
 | token / port / router / firewall / relay | token / port / router (modem) / firewall (brandmauer) / relay | |
-| beta | Beta | |
 | badge | nişan | |
 | kit | dəst | mode kit "rejim dəsti" |
 | History & restore | Tarixçə və bərpa | |
@@ -298,7 +297,7 @@ Studio nodes, server.json and loner_az.txt.
 | Replay | Təkrar baxış (button Watch in Replay "Təkrar baxışda aç") |
 | Demo / Demos | **demo / demolar** (kept; tool "Demolar") |
 | Timeline / Custom Event / Event Graph | Zaman xətti / Xüsusi hadisə / Hadisə qrafı |
-| Community / Add-ons / Presets / Kit / Badges / Beta | İcma / Əlavələr / Hazır ayarlar / dəst / Nişanlar / **Beta** (kept) |
+| Community / Add-ons / Presets / Kit / Badges | İcma / Əlavələr / Hazır ayarlar / dəst / Nişanlar |
 | Effects / Rotation / Overview / Mods / Skins | Effektlər / Rotasiya / Ümumi baxış / Modlar / Skinlər |
 | Map doctor / Map simulator / Bot People | Xəritə həkimi / Xəritə simulyatoru / Bot insanları |
 

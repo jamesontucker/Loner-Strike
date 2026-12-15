@@ -241,7 +241,7 @@ Game Mode Studio ゲームモードスタジオ · Studio スタジオ · Creatu
 レーダー作成 · Spray maker スプレー作成 · Nav fixer Nav修正 · Callouts コールアウト · Crosshair & config
 クロスヘア＆コンフィグ · Replay リプレイ · Demo(s) デモ (tool: デモ) · Timeline タイムライン · Custom Event
 カスタムイベント · Community コミュニティ · Add-ons アドオン · Presets プリセット · Kit キット (defuse kit 解除キット,
-turret kit タレットキット) · Badges バッジ · Beta ベータ. Katakana loanwords are what Japanese players and software
+turret kit タレットキット) · Badges バッジ. Katakana loanwords are what Japanese players and software
 say for all of these, so nothing stays in Latin letters except Nav.
 Other tools: Map doctor マップ診断 · Map simulator マップシミュレーター · Bot people ボットプレイヤー · Textures & models
 テクスチャ＆モデル. Tools groups (renamed in 1.2, the new ones not translated yet):

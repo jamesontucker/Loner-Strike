@@ -490,11 +490,10 @@ Follows docs/i18n-glossary/feature-names.md.
 | Presets | **Preset** (kept) | |
 | Kit | **kit** (kept) | defuse kit, kit mode, kit turret |
 | Badges | Lencana | |
-| Beta | **Beta** (kept) | |
 | Effects / Rotation / Overview / Mods / Skins | Efek / Rotasi / Ringkasan / Mod / Skin | |
 
 Why kept: Indonesian gamers write these words in English in every Facebook group, Kaskus thread and
-YouTube title (callout, crosshair, config, replay, demo, preset, addon, timeline, kit, beta); the
+YouTube title (callout, crosshair, config, replay, demo, preset, addon, timeline, kit); the
 Indonesian forms ("tayangan ulang", "rekaman demo", "prasetel", "pengaya") read like a manual.
 
 ## Settled while translating (2026-12)

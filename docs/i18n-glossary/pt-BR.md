@@ -608,7 +608,6 @@ Kept in English, and why:
 - **demo / demos**: the word BR players use (a demo, feminine).
 - **kit**: a Portuguese word already (kit de desarme, kit de modo).
 - **Callouts**: guides say "callouts da Mirage".
-- **Beta**: universal.
 
 Mode names: kept Deathmatch, Gun Game (Solo), Zombie Plague (Advanced), Zombie Escape, Surf, Warcraft 3,
 Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale, Scoutz & Knivez.

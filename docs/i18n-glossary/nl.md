@@ -414,7 +414,7 @@ wisselen“); Set X „X instellen“, Get X „X ophalen“; checks „Is …�
 | Demo / Demos | **demo / demo's** (kept) |
 | Timeline / Custom Event | Tijdlijn / Eigen event |
 | Community | **Community** (kept) |
-| Add-ons / Presets / Kit / Beta / Badges | **Add-ons / presets / kit / bèta / badges** (kept) |
+| Add-ons / Presets / Kit / Badges | **Add-ons / presets / kit / badges** (kept) |
 
 Kept, and why: Dutch players and Dutch software use tools, viewer, callouts, crosshair,
 config, replay, demo, community, add-on, preset, kit and badge as Dutch nouns (Van Dale has

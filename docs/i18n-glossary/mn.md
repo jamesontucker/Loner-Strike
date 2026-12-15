@@ -215,7 +215,6 @@ lists show them. Translated: Classic «Сонгодог», Free for all «Бүг
 | AI Conversation | AI яриа | feature name; declined as a normal noun without quotes (AI яриаг асаах, AI ярианд) |
 | version | хувилбар | |
 | token / port / router / firewall / relay | токен / порт / роутер / галт хана / релей | |
-| beta | бета | |
 | badge | тэмдэг | |
 | kit | иж бүрдэл | mode kit «горимын иж бүрдэл»; defuse kit «дефьюз кит» |
 | History & restore | Түүх ба сэргээх | |
@@ -261,7 +260,7 @@ Undo = «Буцаах» everywhere; Cancel = «Цуцлах» (never «Боли�
 | Custom Event | Өөрийн үйл явдал (list «Өөрийн үйл явдлууд») |
 | Event Graph | Үйл явдлын граф |
 | Community | Нийгэмлэг |
-| Add-ons / Presets / Kit / Badges / Beta | Нэмэлтүүд / Пресетүүд / иж бүрдэл / Тэмдгүүд / бета |
+| Add-ons / Presets / Kit / Badges | Нэмэлтүүд / Пресетүүд / иж бүрдэл / Тэмдгүүд |
 | Effects / Rotation / Overview / Mods / Skins | Эффектүүд / Ээлж / Тойм / Модууд / Скинүүд |
 
 Nothing kept in Latin letters except brand names, cvars, commands, file and map names, key names,

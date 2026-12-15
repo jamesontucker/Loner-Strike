@@ -1040,3 +1040,36 @@ the way behind the humans - a floor only a trigger breaks (a bridge), a door sta
 only once every living human is past it by the walk left and none is on it (`bot_ls_ze_shut`), never as an opener ahead.
 With humans strung out it seldom fires: the bridge was blown once with all over it. A door drawn hidden and flagged
 "starts open" (the nuke room) starts shut: told apart by where it stands.
+
+## 2026-12-14: out of beta for 2.0.0 (ze-grad2; brain ls-ze-grad, plugins ze-grad2-120)
+
+Bar, set before measuring (16 bots, 14 humans, the c11 plugins, native Windows hlds on the PC): humans escape in at least
+30% of 20 rounds; the median escape gets 2+ humans out; no round without an end; clock wins at most 20% of rounds.
+
+| map (nav) | c11 brain: escapes, median out, clock wins | final brain 4cf6b429 | verdict |
+|---|---|---|---|
+| ze_glacial_facility_dp (live dc03166b) | 10/10, 11, 0 | 10/10, 11, 0 (w5: 19/20) | rotation |
+| ze_glacial_facility_1_dp (live b5d705e3) | 10/10, 10.5, 0 | 8/10, 9.5, 0 (w5: 18/20) | rotation |
+| ze_jurassicpark4 (install 37421df9) | 12/20, 3, 2 | 14/20, 1, 1 (40 rounds pooled: median 2) | rotation; few aboard is losses on the way |
+| ze_dustwood_lb (8c7476c4) | 10/20, 3, 0 | 11/20, 2, 1 | rotation when installed (not bundled) |
+| ze_armyescape_b10_v2 (50e2408d) | 11/20, 2, 6 | 11/20, 2, 8 | out: the clock |
+| ze_moon_palace_b3, live 400bc47f | 0/10, -, 9 | - | out |
+| ze_moon_palace_b3, set-200 b3dd1021 | 3/10, 1, 4 | 6/10, 1, 2 (w5: 5/10, 1) | out: one human out; ship this nav |
+
+- No round without an end on any map. Dustwood's "40% with no end" was a 5-minute harness cap: its rounds run 287-455 s.
+- Navs: set-200 is no better on the glacials (8/10, 9/10) and worse on Jurassic (2/10); the live Jurassic nav cf3babcb was
+  already measured weaker. The 2.0 set: ~/loner-strike-sim/navpack/ze-grad-20261214 (not uploaded).
+- Brain: (1) Z9 gap code lacked 3bc12458's "water under a gone floor is a way" (it went into deathrun's copy only):
+  Army Escape's humans stood on the shot-out pump room hatch "waiting for the floor". (2) A drop through a hole in the floor
+  (the area below lies under the one above) gets its point over the hole (hull traces), only where the stock push lands on
+  floor: the same hatch is 40 units across inside three bigger areas; humans walked round it up to 200 s each. Traced: the
+  hole is found once shot out and the humans go in within ~40 s. Neither moves Army Escape's round numbers: it also piles
+  five humans at (-680 -870) and spends 2 minutes at its first hold's 25-s door window, so it still runs out of time.
+- Tried and reverted: a ride on the way that doesn't come back waiting for the pack (Jurassic's car). 20 rounds each: 12
+  escapes either way; the car only went later. The stragglers it waited for were held up further back (1300 1700), not near.
+- Where humans are lost (traces, 106 infections): 47% had just run dry with one close (the pistol), 65% had at most one
+  other human within 450. Jurassic's car hill takes 20% of its infections. Not fixed here.
+- Army Escape license: GameBanana 98011, Virtu-Z-, CC BY-NC-ND 4.0 with the default checklist (download and install: yes;
+  redistribute: ask; commercial: no) - the same terms as the bundled ZE maps (moon_palace says "no" to redistributing), so
+  the app's way (the player's own download from GameBanana, unchanged, plus our nav; decals.wad is never installed:
+  gamebanana.rs keeps Half-Life's own file names out of cstrike) is allowed. It stays out of the catalog until bots pass.

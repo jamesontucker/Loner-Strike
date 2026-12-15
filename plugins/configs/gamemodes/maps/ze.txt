@@ -1,5 +1,7 @@
-; Zombie Escape's rotation: the maps bots can play to the end. Every other ze_ map can still be picked.
-ze_jurassicpark4
+; Zombie Escape's rotation: the maps bots play to the end, escaping in a fair share of rounds (bench, 2026-12-14). Every other ze_ map can still be picked.
+; A map listed here that isn't installed is skipped: ze_dustwood_lb plays when the server has it (it can't be bundled, its author is unknown).
+; Not here: ze_moon_palace_b3 (bots stall in its spawn hall and seldom get more than one out on its train) and the other catalog ze_ maps (docs/notes/ZE.md).
 ze_glacial_facility_dp
 ze_glacial_facility_1_dp
-ze_moon_palace_b3
+ze_jurassicpark4
+ze_dustwood_lb

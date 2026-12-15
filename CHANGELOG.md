@@ -44,7 +44,7 @@ The full list:
 ### New modes
 - Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role. The warden's orders work in plain words, by voice or chat, and "warden, ..." gets you the warden's answer.
 - Racing (kart and race maps): to the finish or laps. Bots drive.
-- Zombie Escape (ze_ maps, with Zombie Plague Advanced): run for the escape. Bots can't finish most maps yet.
+- Zombie Escape (ze_ maps, with Zombie Plague Advanced): run for the escape. Bots press the buttons, hold the doors, ride the heli and get out on the maps in its rotation: ze_glacial_facility_dp, ze_glacial_facility_1_dp and ze_jurassicpark4 (and ze_dustwood_lb, if you have it). On other ze_ maps they may not make it to the end.
 - Fun (fun_ maps): the map as it's built, with its own buttons, teleports and guns.
 - Grenade War (he_ maps): HE grenades only, a new one after every throw.
 - Gun Game (Solo): two teams, every player levels up alone.
@@ -89,8 +89,8 @@ The full list:
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
 - Base Builder bots build neater, stronger bases, faster, and don't crowd the barrier before the round. <!-- confirm after bench -->
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
-- Zombie Escape: the first zombies go back to their spawn, bots and people alike. <!-- confirm after bench -->
-- Bots cross the canyon beams on ze_jurassicpark4. <!-- confirm after bench: the map's new nav has to ship too -->
+- Zombie Escape: the first zombies go back to their spawn, bots and people alike.
+- Bots cross the canyon beams on ze_jurassicpark4. <!-- ships with the nav pack's ze_jurassicpark4 nav 37421df9 (upload at release, HANDOVER-integration.md c12 ZE entry) -->
 - SoccerJam: more goals and passes. Hide and Seek: hiders sneak and flee, seekers follow what they see.
 - Bots ride trains and lifts, drive karts, and use a map's teleports.
 - Last Stand: bots hold lanes and fall back together.

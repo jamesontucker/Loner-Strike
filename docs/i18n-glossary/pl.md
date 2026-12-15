@@ -305,7 +305,7 @@ Tool names: Map editor Edytor map · Game Mode Studio Studio trybów gry · Crea
 map · Map simulator Symulator map · Nav fixer Naprawiacz nava · Callouts Callouty · Radar maker Kreator radaru ·
 Crosshair & config Celownik i config · Bot people Ludzie-boty · Spray maker Kreator sprayów · Map viewer Podgląd
 map · Replay Powtórka · Demos Dema · Textures & models Tekstury i modele · Community Społeczność. Tool groups
-(renamed in 1.2, the new ones not translated yet): Studios, Test & fix, Map extras, Watch, Customize, Udostępniaj (Share). Beta Beta · On the computer only Tylko na
+(renamed in 1.2, the new ones not translated yet): Studios, Test & fix, Map extras, Watch, Customize, Udostępniaj (Share). On the computer only Tylko na
 komputerze · recording nagranie · bot thoughts / trace myśli botów / ślad · camera modes Orbita, Lot, Z góry ·
 Look (viewer tab) Wygląd: Jak w grze / Jasny · units jedn. (jednostki gry) · hp HP.
 Panels: Layers Warstwy · entity encja · heat map mapa cieplna · cover osłona · wallbangs wallbangi · corners rogi ·
@@ -542,9 +542,9 @@ map · Radar maker Kreator radaru · Spray maker Kreator sprayów · Nav fixer N
 Crosshair & config Celownik i config · Replay Powtórka · Demo / Demos demo / dema (tool: Dema) · Timeline Oś czasu
 (fem.: „Ta oś czasu”, „odtwarza ją”; panel „Osie czasu”) · Custom Event Własne zdarzenie (neuter; panel „Własne
 zdarzenia”; in prose lower case „własne zdarzenie”) · Community Społeczność · Add-ons Dodatki · Presets presety ·
-Kit zestaw · Badges Odznaki · Beta Beta.
+Kit zestaw · Badges Odznaki.
 
-Kept in English: **Beta** (Polish software and players say „beta”); **config** inside „Celownik i config” (players
+Kept in English: **config** inside „Celownik i config” (players
 say config, „cfg”); **Event Graph** (Unreal term, not in the table; prose: graf zdarzeń); CS slang used as Polish
 nouns: tryhard, lurker, rusher, ninja, troll, AWP; cheat names (wallhack, aimbot, triggerbot, spinbot, no recoil,
 no flash, no spread, backtrack); Radio line names (Go go go, Lock and load), Half-Life soundtrack titles, entity

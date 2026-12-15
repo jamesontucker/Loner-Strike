@@ -197,7 +197,7 @@ private servers). Started 2026-12-05 (batch 2 prep); the first translator settle
 | Callouts / Crosshair & config | ქოლაუთები / კროსჰეირი და კონფიგი |
 | Replay / Demos | რიპლეი / დემოები |
 | Timeline / Custom Event / Event Graph | თაიმლაინი / საკუთარი მოვლენა / მოვლენების გრაფი |
-| Community / Add-ons / Presets / Kit / Badges / Beta | საზოგადოება / დამატებები / პრესეტები / ნაკრები / ნიშნები / ბეტა |
+| Community / Add-ons / Presets / Kit / Badges | საზოგადოება / დამატებები / პრესეტები / ნაკრები / ნიშნები |
 | Map doctor / Map simulator | რუკის ექიმი / რუკის სიმულატორი |
 | Bot people | ბოტების პერსონაჟები |
 | Textures & models | ტექსტურები და მოდელები |

@@ -648,7 +648,6 @@ titles, sentences, Studio nodes, server.json and loner_tr.txt.
 Kept in English, with Turkish suffixes:
 - **Demo / Demolar**: what Turkish players and Steam's Turkish say.
 - **Callout'lar**: Turkish CS players say "callout"; "bölge isimleri" only as an explanation.
-- **Beta**: Steam's Turkish and Turkish players use it.
 - Also kept: Ease In / Ease Out / Ease In-Out (curve names as Turkish UE users say), Enum,
   Struct (Studio types), the game's own English radio lines and soundtrack titles (CS has no
   Turkish audio or UI), "Sin / Cos / Tan".

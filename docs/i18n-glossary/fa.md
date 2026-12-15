@@ -480,11 +480,10 @@ sentences, Studio nodes, server.json and loner_fa.txt.
 | Timeline / Custom Event | تایم‌لاین / رویداد سفارشی |
 | Community / Add-ons / Presets / Badges | کامیونیتی / افزونه‌ها / پیش‌تنظیم‌ها / نشان‌ها |
 | Kit | کیت (کیت خنثی‌سازی، کیت حالت) |
-| Beta | بتا |
 | Effects, Rotation, Overview, Mods, Skins | افکت‌ها، چرخه، نمای کلی، مادها، اسکین‌ها |
 
 Written in Persian letters as Iranian players say them (no Latin): کال‌اوت، کراس‌هیر،
-کانفیگ، ریپلی، دمو، تایم‌لاین، کامیونیتی، بتا.
+کانفیگ، ریپلی، دمو، تایم‌لاین، کامیونیتی.
 
 Mode names: kept Deathmatch, Gun Game, Zombie Plague, Zombie Escape, Surf, Warcraft 3,
 Paintball, Kreedz, Deathrun, Jailbreak, Base Builder, SoccerJam, SuperHero, Battle Royale,

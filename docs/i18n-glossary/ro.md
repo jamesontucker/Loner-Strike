@@ -214,10 +214,10 @@ Studio (short; "Studioul") · Studio de creaturi · Studio de pluginuri · Meniu
 game, F3) · Instrumente · Vizualizator de hărți · Creator de radar · Creator de spray-uri ·
 Reparator nav · Callout-uri · Crosshair și config · Replay · demo / demo-uri (tool: Demo-uri) ·
 Cronologie (Timeline) · Eveniment personalizat · Comunitate · Addon-uri · Presetări · kit ·
-Insigne · Beta.
+Insigne.
 
 Kept in English, and why:
-- **Callout-uri, Replay, demo, kit, Beta, Crosshair, config, Addon-uri**: what Romanian CS
+- **Callout-uri, Replay, demo, kit, Crosshair, config, Addon-uri**: what Romanian CS
   players say and write ("callout-urile de pe dust2", "un replay", "demo-ul", "configul",
   "addon-urile de pe server"); English loans take a hyphen before Romanian endings
   (demo-uri, callout-uri, addon-uri, kill-uri, spray-uri).

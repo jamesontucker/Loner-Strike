@@ -190,7 +190,7 @@ Studio 生物工作室 · Plugin Studio 插件工作室 · Game Mode Menu 模式
 地圖檢視器 · Radar maker 雷達圖製作 · Spray maker 噴漆製作 · Nav fixer 導航修復器 · Callouts 報點 ·
 Crosshair & config 準星與設定檔 · Replay 重播 · Demo(s) 錄影 · Timeline 時間軸 · Custom Event 自訂事件 ·
 Community 社群 · Add-ons 擴充功能 · Presets 預設集 · Kit 套件 (defuse kit 拆彈器, mode kit 模式套件,
-turret kit 砲塔套件) · Badges 徽章 · Beta 測試版 (the CS beta era: 測試版老兵) · Effects 特效 · Rotation
+turret kit 砲塔套件) · Badges 徽章 · Beta vet (the CS beta era) 測試版老兵 · Effects 特效 · Rotation
 地圖輪替 · Overview 概覽 (map overview picture: 俯視圖) · Mods 模組 · Skins 造型.
 Other tools: Map doctor 地圖診斷 · Map simulator 地圖模擬器 · Bot people 機器人玩家 · Textures & models
 材質與模型. Tools groups (renamed in 1.2, the new ones not translated yet):

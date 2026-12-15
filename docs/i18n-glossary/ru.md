@@ -586,7 +586,7 @@ inflect like any noun.
 | Replay / Demo(s) | Реплей (в Реплее) / демка, демки (tool «Демки») |
 | Timeline / Custom Event (Studio) | Таймлайн (таймлайна, таймлайны) / Своё событие (своего события, «Свои события») |
 | Event Graph / Enum | Граф событий / перечисление |
-| Community / Add-ons / Presets / Kit / Badges / Beta | Сообщество / Дополнения / Пресеты / набор / Значки / бета |
+| Community / Add-ons / Presets / Kit / Badges | Сообщество / Дополнения / Пресеты / набор / Значки |
 
 Kept in Latin letters, and why:
 

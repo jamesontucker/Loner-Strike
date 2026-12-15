@@ -275,7 +275,7 @@ Game Mode Studio สตูดิโอโหมดเกม · Studio สตู�
 ตัวสร้างเรดาร์ · Spray maker ตัวสร้างสเปรย์ · Nav fixer ตัวแก้ nav · Callouts คอลเอาต์ (a callout place: จุด, place name ชื่อจุด) · Crosshair & config
 เป้าและคอนฟิก · Replay รีเพลย์ · Demo(s) เดโม · Timeline ไทม์ไลน์ · Custom Event อีเวนต์ที่สร้างเอง ·
 Community คอมมูนิตี้ · Add-ons ส่วนเสริม · Presets พรีเซ็ต · Kit คีท / ชุด (defuse kit คีทกู้ระเบิด,
-turret kit ชุดป้อมปืน) · Badges ป้าย (แบดจ์) · Beta เบต้า. Transliterations are what Thai players and
+turret kit ชุดป้อมปืน) · Badges ป้าย (แบดจ์). Transliterations are what Thai players and
 software say; nothing stays in Latin letters except nav.
 Other tools: Map doctor ตรวจสุขภาพแมพ · Map simulator จำลองแมพ · Bot people คนบอท (ตัวตนของบอท) ·
 Textures & models เท็กซ์เจอร์และโมเดล. Tools groups (renamed in 1.2, the new ones not translated yet):

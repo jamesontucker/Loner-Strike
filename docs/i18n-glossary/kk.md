@@ -205,7 +205,6 @@ Squads «Жасақтар».
 | AI Conversation | «ЖИ-мен сөйлесу» | feature name, in quotes in sentences |
 | version | нұсқа | |
 | token / port / router / firewall / relay | токен / порт / роутер / брандмауэр / ретранслятор (relay) | |
-| beta | бета | |
 | badge | белгіше | |
 | kit | жинақ | mode kit «режим жинағы» |
 | History & restore | Тарих және қалпына келтіру | |
@@ -247,7 +246,7 @@ canceled / canceling = «тоқтатылды» / «Тоқтатылуда…»,
 | Custom Event | Өз оқиғасы (list «Өз оқиғалары») |
 | Event Graph | Оқиғалар графы |
 | Community | Қауымдастық |
-| Add-ons / Presets / Kit / Badges / Beta | Қосымшалар / Пресеттер / жинақ / Белгішелер / бета |
+| Add-ons / Presets / Kit / Badges | Қосымшалар / Пресеттер / жинақ / Белгішелер |
 | Effects / Rotation / Overview / Mods / Skins | Эффекттер / Ротация / Шолу / Модтар / Скиндер |
 
 Kept in Latin letters: brand names, cvars, commands, file and map names, key names, GameBanana

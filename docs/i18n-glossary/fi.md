@@ -240,10 +240,9 @@ Veteraanit, Täysi keskittyminen, Jumalat, Hakkerit.
 | Demos (tool) | Demot |
 | Timeline / Custom Event | Aikajana / Oma tapahtuma |
 | Community / Add-ons / Presets / Kit / Badges | Yhteisö / Lisäosat / Esiasetukset / sarja / Merkit |
-| Beta | Beta |
 | Effects, Rotation, Overview, Mods, Skins | Efektit, Kierto, Yleiskatsaus, Modit, Skinit |
 
-Kept English, and why: **Beta** (what Finnish software says), **demo** (Finnish players say
+Kept English, and why: **demo** (Finnish players say
 demo, demot), **Calloutit** (Finnish players say "callit"/"calloutit"; no native word in use),
 **Matchmaking** (bot style: the word Finnish players use). "Konffi" is what Finnish players call
 a config.

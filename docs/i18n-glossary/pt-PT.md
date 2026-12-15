@@ -246,10 +246,9 @@ command examples (misc `botCommands.lines.*`: "go b", "rush a"; the bot parser r
 | Presets | **Presets** (kept) |
 | Kit | **kit** (kept, Portuguese word) |
 | Badges | Emblemas |
-| Beta | **Beta** (kept) |
 
 Kept, and why: Portuguese players say "replay", "demo", "callouts" and "preset" (and
-"predefinição" is pt-PT software's word for default); "kit" and "beta" are Portuguese words.
+"predefinição" is pt-PT software's word for default); "kit" is a Portuguese word.
 
 ## Mode names
 
