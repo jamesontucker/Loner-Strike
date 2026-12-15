@@ -619,11 +619,15 @@ test("Hardcore transfer: a cancelled save keeps the file, and a moved career sav
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
   await expect(page.getByText("The transfer file is kept in this career's folder.")).toBeVisible();
-  // the moved career's page: locked, with the file to save again
+  // the moved career: its file to save again from More (and from its own page, inside it)
+  await page.getByRole("button", { name: "More for Basement Heroes" }).click();
+  await expect(page.getByRole("menuitem", { name: "Move to another computer…" })).toHaveCount(0);
+  await page.getByRole("menuitem", { name: "Save the transfer file again" }).click();
+  await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
+  await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
   const moved = page.locator(".career-moved");
   await expect(moved).toContainText("This career moved");
-  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
-  await expect(page.getByText("Saved the transfer file as BH-transfer.lscareer.")).toBeVisible();
+  await expect(moved.getByRole("button", { name: "Save the transfer file again" })).toBeVisible();
   expect(c.posts.filter((p) => p[0].endsWith("/transfer-file/save")).length).toBe(2);
 });
 
