@@ -54,7 +54,7 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({
                 "minutes": {"type": "integer", "minimum": 2, "maximum": 10, "description": "Minutes of play (default 4: several quick rounds)"},
                 "bots": {"type": "integer", "minimum": 4, "maximum": 20, "description": "Bots (default 10, five a side)"},
-                "mode": {"type": "string", "description": "Game mode id (default: the mode the map is made for, else its preset, else Classic)"}}), &[]),
+                "mode": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$", "maxLength": 32, "description": "Game mode id, e.g. classic (default: the mode the map is made for, else its preset, else Classic)"}}), &[]),
             description: "Tries the open map with bots: compiles it (fast) into the game, teaches bots its layout when it changed, and plays quick rounds on a hidden server, then draws where players died, fought, walked and got stuck on the map in the editor's views. Asks the person first (heavy on the CPU; often 10 minutes or more in all, a first teach longer). Poll editor_bot_test_status; editor_bot_test_cancel stops it." },
         Spec { name: "editor_bot_test_cancel", title: "Editor: stop Try it with bots", kind: Change, schema: none, description: "Stops Try it with bots (the compile, the teaching or the bots' rounds, whichever is running)." },
         Spec { name: "editor_timings", title: "Editor: run times from the spawns", kind: Read,
@@ -678,7 +678,12 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "editor_bot_test" => async {
             let b = pick(a, &["minutes", "bots", "mode"]);
             let mins = a.get("minutes").and_then(Value::as_u64).unwrap_or(4).clamp(2, 10);
-            let mode = s(a, "mode").map(|m| format!(" in {m}")).unwrap_or_default();
+            // (only a mode id goes into the question, quoted: never an agent's words)
+            let mode = match s(a, "mode").map(str::trim).filter(|m| !m.is_empty()) {
+                Some(m) if crate::tools::editor::bottest::mode_ok(m) => format!(" in the mode {}", super::prompt::quoted(m)),
+                Some(_) => return Err(err("mode must be a game mode's id: letters, digits, _ and -, 32 at most (e.g. classic).")),
+                None => String::new(),
+            };
             ask(ctx, format!("An AI agent wants to try the open map with bots: compile it into your game, teach bots its layout if it changed, and play quick bot rounds{mode} on a hidden server for about {mins} minutes. It uses a lot of CPU, often for 10 minutes or more in all. Allow it?")).await?;
             post(ctx, "/api/tools/editor/insights/bots/start", Value::Object(b)).await
         }

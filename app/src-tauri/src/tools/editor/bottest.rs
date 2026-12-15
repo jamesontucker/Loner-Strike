@@ -114,6 +114,11 @@ fn step(id: &str, state: &'static str, note: Option<String>) {
     });
 }
 
+/// A game mode's id as a run takes it (letters, digits, _ and -, 32 at most).
+pub fn mode_ok(m: &str) -> bool {
+    (1..=32).contains(&m.len()) && m.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
+}
+
 /// Where results are kept, and a result's file for a map's key.
 fn dir_of(ed: &Ed) -> PathBuf {
     ed.dir.join("insights")
@@ -557,7 +562,10 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
     let map = crate::tools::compile::project_map_name(&doc, &name);
     let minutes = req.minutes.unwrap_or(MINUTES.1).clamp(MINUTES.0, MINUTES.2);
     let bots = req.bots.unwrap_or(BOTS.1).clamp(BOTS.0, BOTS.2);
-    let mode = req.mode.map(|m| m.trim().to_string()).filter(|m| !m.is_empty() && m.len() <= 32 && m.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-'));
+    let mode = req.mode.map(|m| m.trim().to_string()).filter(|m| !m.is_empty());
+    if mode.as_deref().is_some_and(|m| !mode_ok(m)) {
+        return Err("That isn't a game mode's id (letters, digits, _ and -, 32 at most).".into());
+    }
     let key = key_of(&doc, &map);
     let plan = Plan { map: map.clone(), key: key.clone(), fingerprint: fingerprint(&doc), minutes, bots, mode: mode.clone(), made_for: super::kits::made_for(&doc).into_iter().map(|m| m.id).collect(), dir: dir_of(ed) };
     let steps = vec![
@@ -797,7 +805,7 @@ mod tests {
         };
         // the timings (no compile): T to the CT spawns and mid
         let started = Instant::now();
-        let graph = crate::editor::walk::WalkGraph::build(&doc);
+        let graph = crate::editor::walk::WalkGraph::build(&doc).unwrap();
         let flood_ms = started.elapsed().as_millis();
         let ct_spawn = doc.entities.values().find(|e| e.classname() == "info_player_deathmatch").and_then(|e| e.origin()).map(|o| [o.x as f32, o.y as f32, o.z as f32 - 36.0]).unwrap();
         let tm = super::super::insights::timings(&doc, &name, graph.as_ref(), Some(ct_spawn));
@@ -955,6 +963,10 @@ mod tests {
         d.insert_entity(e);
         assert_ne!(b, fingerprint(&d));
         assert_eq!(key_of(&d, "de_Test"), "map-de_test");
+        assert!(mode_ok("classic") && mode_ok("zp5") && mode_ok("last-stand_2"));
+        for bad in ["", "classic\" now. Allow", "a b", "x".repeat(33).as_str(), "deathrun;quit"] {
+            assert!(!mode_ok(bad), "{bad}");
+        }
         assert!(file_of(Path::new("/x"), "../evil").is_none());
         assert!(file_of(Path::new("/x"), "uid-abc").is_some());
     }

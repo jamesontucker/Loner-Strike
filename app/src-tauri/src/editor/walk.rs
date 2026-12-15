@@ -51,7 +51,22 @@ pub const M4A1_SPEED: f32 = 230.0;
 const MAX_NODES: usize = 600_000;
 /// Most grid columns before the grid gets coarser.
 const MAX_COLUMNS: usize = 1_500_000;
+/// Most floor samples a flood looks at (stacked floors count each): past it the grid gets coarser.
+const MAX_CANDIDATES: usize = 4_000_000;
+/// The biggest grid cell (units): a map that needs a coarser one is too large to time.
+const MAX_CELL: f32 = 64.0;
+/// Everything is clamped to this (GoldSrc's world is +-4096; the editor's brushes may go further,
+/// a map past it can't be played anyway).
+pub const WORLD: f32 = 32768.0;
+/// Spatial buckets for the solids: 256 units, coarser so there are at most MAX_BUCKETS a side.
 const BUCKET: f32 = 256.0;
+const MAX_BUCKETS: usize = 512;
+/// Why a map can't be timed: too large for the flood.
+pub const TOO_LARGE: &str = "This map is too large to time: its floors need more places to stand than Timings works out (it would use too much memory).";
+
+fn clamp_world(v: f32) -> f32 {
+    if v.is_finite() { v.clamp(-WORLD, WORLD) } else { 0.0 }
+}
 
 /// Brush entities that block players.
 const SOLID_CLASSES: [&str; 14] = [
@@ -208,6 +223,8 @@ pub struct WalkGraph {
 
 struct Solids {
     hulls: Vec<Hull>,
+    /// the buckets' size
+    bs: f32,
     bx0: f32,
     by0: f32,
     bw: usize,
@@ -226,24 +243,28 @@ impl Solids {
             lo = [0.0; 2];
             hi = [0.0; 2];
         }
-        let bx0 = (lo[0] / BUCKET).floor() * BUCKET;
-        let by0 = (lo[1] / BUCKET).floor() * BUCKET;
-        let bw = (((hi[0] - bx0) / BUCKET).floor() as usize + 1).min(4096);
-        let bh = (((hi[1] - by0) / BUCKET).floor() as usize + 1).min(4096);
+        let (lo, hi) = (lo.map(clamp_world), hi.map(clamp_world));
+        // (at most MAX_BUCKETS a side whatever the map's size)
+        let span = (hi[0] - lo[0]).max(hi[1] - lo[1]).max(1.0);
+        let bs = BUCKET.max((span / MAX_BUCKETS as f32 / BUCKET).ceil() * BUCKET);
+        let bx0 = (lo[0] / bs).floor() * bs;
+        let by0 = (lo[1] / bs).floor() * bs;
+        let bw = (((hi[0] - bx0) / bs).floor() as usize + 1).min(MAX_BUCKETS + 1);
+        let bh = (((hi[1] - by0) / bs).floor() as usize + 1).min(MAX_BUCKETS + 1);
         let mut buckets = vec![Vec::new(); bw * bh];
         for (i, h) in hulls.iter().enumerate() {
-            let (a, b) = (Self::cell(bx0, h.lo[0], bw), Self::cell(bx0, h.hi[0], bw));
-            let (c, d) = (Self::cell(by0, h.lo[1], bh), Self::cell(by0, h.hi[1], bh));
+            let (a, b) = (Self::cell(bs, bx0, h.lo[0], bw), Self::cell(bs, bx0, h.hi[0], bw));
+            let (c, d) = (Self::cell(bs, by0, h.lo[1], bh), Self::cell(bs, by0, h.hi[1], bh));
             for y in c..=d {
                 for x in a..=b {
                     buckets[y * bw + x].push(i as u32);
                 }
             }
         }
-        Solids { hulls, bx0, by0, bw, bh, buckets }
+        Solids { hulls, bs, bx0, by0, bw, bh, buckets }
     }
-    fn cell(o: f32, v: f32, n: usize) -> usize {
-        (((v - o) / BUCKET).floor().max(0.0) as usize).min(n - 1)
+    fn cell(bs: f32, o: f32, v: f32, n: usize) -> usize {
+        (((clamp_world(v) - o) / bs).floor().max(0.0) as usize).min(n - 1)
     }
     /// Is a box (min, max) free of every solid?
     fn free(&self, lo: [f32; 3], hi: [f32; 3]) -> bool {
@@ -252,8 +273,8 @@ impl Solids {
         }
         let c = [(lo[0] + hi[0]) / 2.0, (lo[1] + hi[1]) / 2.0, (lo[2] + hi[2]) / 2.0];
         let h = [(hi[0] - lo[0]) / 2.0, (hi[1] - lo[1]) / 2.0, (hi[2] - lo[2]) / 2.0];
-        let (a, b) = (Self::cell(self.bx0, lo[0], self.bw), Self::cell(self.bx0, hi[0], self.bw));
-        let (cy, d) = (Self::cell(self.by0, lo[1], self.bh), Self::cell(self.by0, hi[1], self.bh));
+        let (a, b) = (Self::cell(self.bs, self.bx0, lo[0], self.bw), Self::cell(self.bs, self.bx0, hi[0], self.bw));
+        let (cy, d) = (Self::cell(self.bs, self.by0, lo[1], self.bh), Self::cell(self.bs, self.by0, hi[1], self.bh));
         for y in cy..=d {
             for x in a..=b {
                 for &i in &self.buckets[y * self.bw + x] {
@@ -339,8 +360,9 @@ pub struct Field {
 pub const NONE: u32 = u32::MAX;
 
 impl WalkGraph {
-    /// The flood of a document. `None` when it has no solid brushes.
-    pub fn build(doc: &MapDocument) -> Option<WalkGraph> {
+    /// The flood of a document. `Ok(None)` when it has no solid brushes; Err([`TOO_LARGE`]) when
+    /// even the coarsest grid would need too much memory.
+    pub fn build(doc: &MapDocument) -> Result<Option<WalkGraph>, &'static str> {
         let started = std::time::Instant::now();
         let mut hulls = Vec::new();
         let mut floors: Vec<(Vec<[f32; 3]>, (f32, f32, f32, f32))> = Vec::new();
@@ -362,12 +384,18 @@ impl WalkGraph {
             }
         }
         if hulls.is_empty() {
-            return None;
+            return Ok(None);
         }
         let mut ex = extras(doc);
         ex.ladders = ladders;
         let solids = Solids::new(hulls);
         // the grid over the floors
+        // (floors outside the world are clamped to its edge: nobody plays out there)
+        for (poly, _) in floors.iter_mut() {
+            for p in poly.iter_mut() {
+                *p = p.map(clamp_world);
+            }
+        }
         let (mut lo, mut hi) = ([f32::MAX; 2], [f32::MIN; 2]);
         for (poly, _) in &floors {
             for p in poly {
@@ -376,21 +404,26 @@ impl WalkGraph {
             }
         }
         if floors.is_empty() {
-            return Some(WalkGraph::empty(started));
+            return Ok(Some(WalkGraph::empty(started)));
         }
         let mut cell = 16.0f32;
         loop {
-            let w = ((hi[0] - lo[0]) / cell).ceil() as usize + 1;
-            let h = ((hi[1] - lo[1]) / cell).ceil() as usize + 1;
-            if w * h <= MAX_COLUMNS || cell >= 64.0 {
+            if columns(lo, hi, cell).is_some_and(|n| n <= MAX_COLUMNS) {
                 break;
+            }
+            if cell >= MAX_CELL {
+                return Err(TOO_LARGE);
             }
             cell *= 2.0;
         }
         loop {
-            let g = Self::flood(&solids, &floors, &ex, lo, hi, cell, started);
-            if g.nodes.len() <= MAX_NODES || cell >= 64.0 {
-                return Some(g);
+            if let Some(g) = Self::flood(&solids, &floors, &ex, lo, hi, cell, started) {
+                if g.nodes.len() <= MAX_NODES {
+                    return Ok(Some(g));
+                }
+            }
+            if cell >= MAX_CELL {
+                return Err(TOO_LARGE);
             }
             cell *= 2.0;
         }
@@ -400,12 +433,16 @@ impl WalkGraph {
         WalkGraph { cell: 16.0, x0: 0.0, y0: 0.0, w: 0, h: 0, nodes: vec![], col_start: vec![0], out_start: vec![0], edges: vec![], in_start: vec![0], in_edges: vec![], in_from: vec![], millis: started.elapsed().as_millis() as u64 }
     }
 
-    fn flood(solids: &Solids, floors: &[(Vec<[f32; 3]>, (f32, f32, f32, f32))], ex: &Extras, lo: [f32; 2], hi: [f32; 2], cell: f32, started: std::time::Instant) -> WalkGraph {
+    /// None when the grid or its floor samples would be too many at this cell size.
+    fn flood(solids: &Solids, floors: &[(Vec<[f32; 3]>, (f32, f32, f32, f32))], ex: &Extras, lo: [f32; 2], hi: [f32; 2], cell: f32, started: std::time::Instant) -> Option<WalkGraph> {
         // columns centred on the cells (half a cell in from the grid lines, where walls usually are)
         let x0 = (lo[0] / cell).floor() * cell;
         let y0 = (lo[1] / cell).floor() * cell;
         let w = ((hi[0] - x0) / cell).floor() as usize + 1;
         let h = ((hi[1] - y0) / cell).floor() as usize + 1;
+        if !w.checked_mul(h).is_some_and(|n| n <= MAX_COLUMNS) {
+            return None;
+        }
         let centre = |i: usize, o: f32| o + (i as f32 + 0.5) * cell;
         let mut cand: Vec<(u32, f32)> = Vec::new();
         for (poly, (nx, ny, nz, d)) in floors {
@@ -425,6 +462,9 @@ impl WalkGraph {
                         continue;
                     }
                     let z = (d - nx * x - ny * y) / nz;
+                    if cand.len() >= MAX_CANDIDATES {
+                        return None;
+                    }
                     cand.push(((j * w + i) as u32, z));
                 }
             }
@@ -612,7 +652,7 @@ impl WalkGraph {
         g.in_edges = in_edges;
         g.in_from = in_from;
         g.millis = started.elapsed().as_millis() as u64;
-        g
+        Some(g)
     }
 
     /// Nodes in the columns under a box (x0, y0)..(x1, y1).
@@ -814,6 +854,15 @@ fn d2(n: Node, x: f32, y: f32) -> f32 {
     (n.x - x).powi(2) + (n.y - y).powi(2)
 }
 
+/// How many grid columns cover lo..hi at this cell size (None: more than a usize holds).
+fn columns(lo: [f32; 2], hi: [f32; 2], cell: f32) -> Option<usize> {
+    let n = |a: f32, b: f32| -> Option<usize> {
+        let v = ((b - a) / cell).ceil();
+        (v.is_finite() && v >= 0.0 && v < 1e9).then(|| v as usize + 1)
+    };
+    n(lo[0], hi[0])?.checked_mul(n(lo[1], hi[1])?)
+}
+
 /// Is (x, y) inside a convex polygon's outline seen from above (either winding)?
 fn inside_xy(poly: &[[f32; 3]], x: f32, y: f32) -> bool {
     let mut sign = 0i8;
@@ -865,7 +914,7 @@ mod tests {
 
     #[test]
     fn a_straight_hall_takes_its_length_over_the_speed() {
-        let g = WalkGraph::build(&hall()).unwrap();
+        let g = WalkGraph::build(&hall()).unwrap().unwrap();
         // (the roof's top counts too: nothing's over it)
         let inside: Vec<Node> = g.nodes.iter().copied().filter(|n| n.z < 100.0).collect();
         assert!(inside.iter().all(|n| n.z == 0.0 && !n.crouch));
@@ -889,7 +938,7 @@ mod tests {
         let mut b = make_box(v3(1000.0, 192.0, 0.0), v3(1016.0, 256.0, 200.0), "DOOR");
         b.entity = Some(door);
         d.insert_brush(b);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let t = time_between(&g, [500.0, 40.0, 0.0], [1500.0, 40.0, 0.0], KNIFE_SPEED);
         // straight would be 4 s; round through the gap near y 224 is longer
         let round = (500.0f32.hypot(184.0) + 500.0f32.hypot(184.0)) / 250.0;
@@ -901,7 +950,7 @@ mod tests {
         let mut b = make_box(v3(1000.0, 192.0, 0.0), v3(1016.0, 256.0, 200.0), "WALL");
         b.entity = Some(wall);
         d.insert_brush(b);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let (s, t) = (g.nearest([500.0, 40.0, 0.0], 64.0).unwrap(), g.nearest([1500.0, 40.0, 0.0], 64.0).unwrap());
         assert!(g.field(&[t], true).time[s].is_infinite());
     }
@@ -912,7 +961,7 @@ mod tests {
         // a 16-unit step at x 600 (walked), a 48 ledge at x 1200 (jumped up, dropped down)
         add(&mut d, [600.0, 0.0, 0.0], [2048.0, 256.0, 16.0]);
         add(&mut d, [1200.0, 0.0, 16.0], [2048.0, 256.0, 64.0]);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let up = |a: [f32; 3], b: [f32; 3]| {
             let (s, t) = (g.nearest(a, 64.0).unwrap(), g.nearest(b, 64.0).unwrap());
             let f = g.field(&[t], true);
@@ -925,7 +974,7 @@ mod tests {
         // a vent: 48 high, crouched through
         let mut d = hall();
         add(&mut d, [800.0, 0.0, 48.0], [900.0, 256.0, 200.0]);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         assert!(g.nodes.iter().any(|n| n.crouch && n.x > 800.0 && n.x < 900.0));
         let slow = time_between(&g, [500.0, 128.0, 0.0], [1200.0, 128.0, 0.0], KNIFE_SPEED);
         assert!(slow > 700.0 / 250.0 + 0.5, "crouching is slower: {slow}");
@@ -947,7 +996,7 @@ mod tests {
         let mut b = make_box(v3(1484.0, 100.0, 0.0), v3(1500.0, 156.0, 200.0), "LADDER");
         b.entity = Some(lad);
         d2.insert_brush(b);
-        let g = WalkGraph::build(&d2).unwrap();
+        let g = WalkGraph::build(&d2).unwrap().unwrap();
         let t = time_between(&g, [800.0, 128.0, 0.0], [1800.0, 128.0, 200.0], KNIFE_SPEED);
         assert!(t.is_finite() && t > 200.0 / CLIMB_SPEED, "{t}");
         // a teleport at the start sends you to the far end at once
@@ -963,7 +1012,7 @@ mod tests {
         dest.set("targetname", "far");
         dest.set("origin", "1900 128 36");
         d.insert_entity(dest);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let t = time_between(&g, [200.0, 128.0, 0.0], [1950.0, 128.0, 0.0], KNIFE_SPEED);
         assert!(t < 1.5, "through the teleport: {t}");
     }
@@ -979,9 +1028,27 @@ mod tests {
         let mut b = make_box(v3(900.0, 0.0, 0.0), v3(1000.0, 256.0, 200.0), "AAATRIGGER");
         b.entity = Some(h);
         d.insert_brush(b);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let (s, t) = (g.nearest([500.0, 40.0, 0.0], 64.0).unwrap(), g.nearest([1500.0, 40.0, 0.0], 64.0).unwrap());
         assert!(g.field(&[t], true).time[s].is_infinite());
-        assert!(WalkGraph::build(&MapDocument::new()).is_none());
+        assert!(WalkGraph::build(&MapDocument::new()).unwrap().is_none());
+    }
+
+    #[test]
+    fn huge_or_bogus_bounds_are_clamped_or_refused_never_allocated() {
+        // a floor brush far past the world, and one a million units across: clamped to the world's edge,
+        // then refused (even the coarsest grid would be too many columns), without allocating it
+        let mut d = MapDocument::new();
+        add(&mut d, [-1.0e6, -1.0e6, -16.0], [1.0e6, 1.0e6, 0.0]);
+        assert_eq!(WalkGraph::build(&d).err(), Some(TOO_LARGE));
+        assert!(columns([-WORLD, -WORLD], [WORLD, WORLD], 16.0).unwrap() > MAX_COLUMNS);
+        assert_eq!(columns([0.0, 0.0], [f32::INFINITY, 1.0], 16.0), None);
+        assert_eq!(clamp_world(f32::NAN), 0.0);
+        assert_eq!(clamp_world(1.0e9), WORLD);
+        // a big but real map (16k across) still floods at a coarser grid
+        let mut d = MapDocument::new();
+        add(&mut d, [-8192.0, -8192.0, -16.0], [8192.0, 8192.0, 0.0]);
+        let g = WalkGraph::build(&d).unwrap().unwrap();
+        assert!(g.cell >= 16.0 && g.nodes.len() <= MAX_NODES, "{} {}", g.cell, g.nodes.len());
     }
 }

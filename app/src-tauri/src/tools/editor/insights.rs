@@ -251,9 +251,10 @@ fn side_times(g: &WalkGraph, back: &Field, side: &Side) -> Option<(Value, Vec<[f
 }
 
 /// Where the cache keeps the last flood: (document, revision), the flood.
-static GRAPH: Mutex<Option<((u64, u64), Arc<Option<WalkGraph>>)>> = Mutex::new(None);
+type Flood = Result<Option<WalkGraph>, &'static str>;
+static GRAPH: Mutex<Option<((u64, u64), Arc<Flood>)>> = Mutex::new(None);
 
-fn graph_for(key: (u64, u64), doc: &MapDocument) -> Arc<Option<WalkGraph>> {
+fn graph_for(key: (u64, u64), doc: &MapDocument) -> Arc<Flood> {
     if let Some((k, g)) = GRAPH.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
         if *k == key {
             return g.clone();
@@ -268,7 +269,7 @@ fn graph_for(key: (u64, u64), doc: &MapDocument) -> Arc<Option<WalkGraph>> {
 pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[f32; 3]>) -> Value {
     let scheme = scheme_of(doc, map);
     let speeds = json!({"knife": KNIFE_SPEED, "ak47": AK47_SPEED, "m4a1": M4A1_SPEED});
-    let base = |why: String| json!({"ok": false, "why": why, "scheme": format!("{scheme:?}").to_lowercase(), "speeds": speeds, "rows": [], "sides": []});
+    let base = |why: String| cant(doc, map, &why);
     if scheme == Scheme::Surf {
         return base("Surf maps are ridden, not walked, so there are no run times to show.".into());
     }
@@ -455,6 +456,12 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
     })
 }
 
+/// The answer when nothing can be timed, saying why.
+pub fn cant(doc: &MapDocument, map: &str, why: &str) -> Value {
+    let scheme = scheme_of(doc, map);
+    json!({"ok": false, "why": why, "scheme": format!("{scheme:?}").to_lowercase(), "speeds": {"knife": KNIFE_SPEED, "ak47": AK47_SPEED, "m4a1": M4A1_SPEED}, "rows": [], "sides": []})
+}
+
 #[derive(Deserialize)]
 struct TimingsQuery {
     #[serde(default)]
@@ -476,7 +483,10 @@ async fn api_timings(Extension(ed): Extension<Ed>, Query(q): Query<TimingsQuery>
         let map = crate::tools::compile::project_map_name(&doc, &name);
         let started = std::time::Instant::now();
         let g = graph_for(key, &doc);
-        let mut v = timings(&doc, &map, (*g).as_ref(), q.at.as_deref().and_then(parse_at));
+        let mut v = match &*g {
+            Ok(g) => timings(&doc, &map, g.as_ref(), q.at.as_deref().and_then(parse_at)),
+            Err(why) => cant(&doc, &map, why),
+        };
         v["revision"] = json!(key.1);
         v["docId"] = json!(key.0);
         v["map"] = json!(map);
@@ -537,7 +547,7 @@ mod tests {
     #[test]
     fn sites_are_timed_from_both_spawns_with_the_difference() {
         let d = l_map();
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let v = timings(&d, "de_test", Some(&g), None);
         assert_eq!(v["ok"], true, "{v}");
         let rows = v["rows"].as_array().unwrap();
@@ -571,13 +581,13 @@ mod tests {
         let mut d = MapDocument::new();
         assert!(timings(&d, "de_x", None, None)["why"].as_str().unwrap().contains("floors"));
         add(&mut d, [0.0, 0.0, -16.0], [512.0, 512.0, 0.0]);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         assert!(timings(&d, "de_x", Some(&g), None)["why"].as_str().unwrap().contains("spawn"));
         assert!(timings(&d, "surf_x", Some(&g), None)["why"].as_str().unwrap().contains("Surf"));
         // a site walled off from the T spawn
         let mut d = l_map();
         add(&mut d, [2800.0, 0.0, 0.0], [2816.0, 256.0, 256.0]);
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         let v = timings(&d, "de_test", Some(&g), None);
         let a = v["rows"].as_array().unwrap().iter().find(|r| r["label"] == "Bomb site A").unwrap().clone();
         assert!(a["t"].is_null() && a["note"].as_str().unwrap().contains("can't be reached"), "{a}");
@@ -587,7 +597,7 @@ mod tests {
     fn other_modes_time_their_own_route() {
         let mut d = l_map();
         d.world.keys.push(("ls_modes".into(), "deathrun".into()));
-        let g = WalkGraph::build(&d).unwrap();
+        let g = WalkGraph::build(&d).unwrap().unwrap();
         assert_eq!(scheme_of(&d, "de_test"), Scheme::Deathrun);
         let v = timings(&d, "de_test", Some(&g), None);
         let rows = v["rows"].as_array().unwrap();
