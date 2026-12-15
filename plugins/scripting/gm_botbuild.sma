@@ -5594,7 +5594,7 @@ bool:wall_between(id, const Float:spot[3])
 // Where a bot coming from `from` stands to take block b: of the spots beside it on the builders' side
 // with room to stand, the nearest one it's seen from (any face: Base Builder takes a block where it's
 // aimed at). False: seen from none - in the middle of a heap, behind the others (inferno's panels stand
-// side by side: the one spot fetch_spot found was at the heap's end, 140-195 out, with its neighbours in
+// side by side: the one spot fetch_spot found was at the heap's end, 140-195 out, with its neighbors in
 // the way: walked to for nine seconds, then "out of reach")
 bool:fetch_seen(b, const Float:from[3])
 {
@@ -6664,7 +6664,7 @@ public ev_death()
 		if (along < g_OpA0[k][o] - 8.0 || along > g_OpA1[k][o] + 8.0)
 			continue
 		new c = clamp(floatround((along - g_OpA0[k][o]) / CELL, floatround_floor), 0, max(0, g_Cells[sl][o] - 1))
-		log_amx("[botbuild]   crosses opening %d (%s) at %.0f, cell %d of %d: built %.0f high, wall %.0f out; neighbours %.0f %.0f%s",
+		log_amx("[botbuild]   crosses opening %d (%s) at %.0f, cell %d of %d: built %.0f high, wall %.0f out; neighbors %.0f %.0f%s",
 			o, g_OpInner[k][o] ? "inner" : "wall", along, c, g_Cells[sl][o], g_H[sl][o][c], g_OutC[sl][o][c],
 			c > 0 ? g_H[sl][o][c - 1] : -9.0, c + 1 < g_Cells[sl][o] ? g_H[sl][o][c + 1] : -9.0, o == g_DoorOp[sl] ? ", the door's opening" : "")
 	}
