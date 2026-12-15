@@ -9,13 +9,14 @@
 //!
 //! - Order understanding runs on the graphics card when there's one it can use (Vulkan, Metal), else
 //!   on two processor threads; the game waits 1.5 s and then uses its phrase matcher.
-//! - AI Conversation runs on the processor on Windows and Linux (the llama.cpp build it downloads
-//!   is the processor one) and on the graphics of an Apple chip; a reply not ready in time becomes a
-//!   written line.
+//! - AI Conversation runs on the graphics card on Windows where it has room beside the game, live
+//!   lines and the order model (llama.cpp's Vulkan build, smartchat::runtime::fits_card), else on the
+//!   processor (Linux: the processor); on the graphics of an Apple chip on a Mac. A reply not ready in
+//!   time becomes a written line.
 //! - Live voice lines need a graphics card (or an Apple chip): on a processor a line takes ~5 s, and
 //!   one over 3 s isn't used (the voice pack's lines and typed chat instead).
-//! - Speech-to-text runs on the processor only (whisper.cpp, a quarter of the threads, 2 to 8) and
-//!   needs AVX2 and FMA.
+//! - Speech-to-text runs on the graphics card where Vulkan's loader is there (ls-voice-vk), else on
+//!   the processor (whisper.cpp, a quarter of the threads, 2 to 8); either needs AVX2 and FMA.
 //! - The Career coach doesn't use AI (career/coach.rs: rules over what happened); the Locker room's
 //!   typed answers are AI Conversation's.
 
@@ -161,6 +162,11 @@ pub struct Facts {
     pub big_fits: bool,
     /// features.rs live_fit
     pub live: (&'static str, &'static str),
+    /// AI Conversation goes on the graphics card here (llama.cpp's Vulkan build, room beside the game,
+    /// live lines and the order model: smartchat::runtime::fits_card): Light, Full
+    pub ai_card: (bool, bool),
+    /// speech to text runs on the graphics card here (ls-voice-vk)
+    pub speech_card: bool,
 }
 
 fn ram_at_least(ram: u64, gb: u64) -> bool {
@@ -187,13 +193,36 @@ pub fn verdicts(f: &Facts) -> Vec<(&'static str, &'static str, &'static str)> {
         });
     }
     let enough = |t: usize, gb: u64| f.cores >= t && ram_at_least(f.ram, gb);
-    out.push(if !enough(4, 8) { ("ai_light", "slow", "below-min") } else if enough(16, 16) { ("ai_light", "ok", "full-fits") } else { ("ai_light", "rec", "fits") });
-    out.push(if !enough(12, 16) { ("ai_full", "slow", "below-min") } else if enough(16, 16) { ("ai_full", "rec", "fits") } else { ("ai_full", "ok", "near-min") });
+    // (on the card the processor's threads don't decide it; Full there is the pick)
+    out.push(if f.ai_card.0 && f.ai_card.1 {
+        ("ai_light", "ok", "full-fits")
+    } else if f.ai_card.0 {
+        ("ai_light", "rec", "card")
+    } else if !enough(4, 8) {
+        ("ai_light", "slow", "below-min")
+    } else if enough(16, 16) {
+        ("ai_light", "ok", "full-fits")
+    } else {
+        ("ai_light", "rec", "fits")
+    });
+    out.push(if f.ai_card.1 {
+        ("ai_full", "rec", "card")
+    } else if !enough(12, 16) {
+        ("ai_full", "slow", "below-min")
+    } else if enough(16, 16) {
+        ("ai_full", "rec", "fits")
+    } else {
+        ("ai_full", "ok", "near-min")
+    });
     out.push(("voices_pack", "rec", "any"));
     out.push(("voices_live", f.live.0, f.live.1));
     if !f.avx2 {
         out.push(("speech_base", "no", "no-avx2"));
         out.push(("speech_small", "no", "no-avx2"));
+    } else if f.speech_card {
+        // (on the card a short line is heard in about a tenth of a second, Small as quickly as Base)
+        out.push(("speech_base", "rec", "card"));
+        out.push(("speech_small", "rec", "card"));
     } else {
         out.push(if f.cores >= 8 { ("speech_base", "rec", "fits") } else { ("speech_base", "ok", "few-threads") });
         out.push(if f.cores >= 24 { ("speech_small", "rec", "fits") } else if f.cores >= 16 { ("speech_small", "ok", "near-min") } else { ("speech_small", "slow", "below-min") });
@@ -236,7 +265,12 @@ pub fn facts() -> Facts {
     let s = crate::app_api::load_settings();
     let place = if g.is_some() && card { "gpu" } else { "cpu" };
     let live = crate::features::live_fit(g.as_ref(), m.ram, card, s.bot_voices_ms.get(place).copied());
-    Facts { cores: m.cores, ram: m.ram, gpu: g, card, avx2: crate::voice::cpu_too_old().is_none(), orders_ms, orders_place, big_offered: big.is_some(), big_fits, live }
+    let ai_card = |light: bool| {
+        crate::smartchat::catalog::card_build_wanted()
+            && crate::smartchat::runtime::fits_card(ai_size(light), g.as_ref().map(|g| g.vram).unwrap_or(0), crate::botvoice::live::live_wanted(), crate::orders::card_bytes())
+    };
+    let speech_card = crate::voice::hearing_program().is_some_and(|(_, c)| c);
+    Facts { cores: m.cores, ram: m.ram, gpu: g.clone(), card, avx2: crate::voice::cpu_too_old().is_none(), orders_ms, orders_place, big_offered: big.is_some(), big_fits, live, ai_card: (ai_card(true), ai_card(false)), speech_card }
 }
 
 #[cfg(test)]
@@ -245,7 +279,7 @@ mod tests {
 
     fn pc() -> Facts {
         // the PC the numbers were measured on
-        Facts { cores: 32, ram: 64 * GB, gpu: Some(Gpu { name: "NVIDIA GeForce RTX 2080 Ti".into(), vram: 11 * GB, apple: false }), card: true, avx2: true, orders_ms: Some(35), orders_place: "gpu", big_offered: true, big_fits: true, live: ("rec", "measured") }
+        Facts { cores: 32, ram: 64 * GB, gpu: Some(Gpu { name: "NVIDIA GeForce RTX 2080 Ti".into(), vram: 11 * GB, apple: false }), card: true, avx2: true, orders_ms: Some(35), orders_place: "gpu", big_offered: true, big_fits: true, live: ("rec", "measured"), ai_card: (true, true), speech_card: true }
     }
 
     fn get<'a>(v: &'a [(&str, &str, &str)], k: &str) -> (&'a str, &'a str) {
@@ -260,7 +294,7 @@ mod tests {
         }
         assert_eq!(get(&v, "ai_light").0, "ok");
         // 4 threads, 8 GB, no card, never run
-        let small = Facts { cores: 4, ram: 8 * GB, gpu: None, card: false, avx2: true, orders_ms: None, orders_place: "cpu", big_offered: true, big_fits: false, live: crate::features::live_fit(None, 8 * GB, false, None) };
+        let small = Facts { cores: 4, ram: 8 * GB, gpu: None, card: false, avx2: true, orders_ms: None, orders_place: "cpu", big_offered: true, big_fits: false, live: crate::features::live_fit(None, 8 * GB, false, None), ai_card: (false, false), speech_card: false };
         let v = verdicts(&small);
         assert_eq!(get(&v, "orders_small"), ("rec", "cpu"));
         assert_eq!(get(&v, "orders_big"), ("ok", "not-measured"));
@@ -282,7 +316,7 @@ mod tests {
     fn laptop() -> Facts {
         let gpu = Some(Gpu { name: "Intel(R) Iris(R) Xe Graphics".into(), vram: 128 * 1024 * 1024, apple: false });
         let live = crate::features::live_fit(gpu.as_ref(), 16 * GB, true, None);
-        Facts { cores: 8, ram: 16 * GB, gpu, card: true, avx2: true, orders_ms: Some(410), orders_place: "cpu", big_offered: false, big_fits: false, live }
+        Facts { cores: 8, ram: 16 * GB, gpu, card: true, avx2: true, orders_ms: Some(410), orders_place: "cpu", big_offered: false, big_fits: false, live, ai_card: (false, false), speech_card: false }
     }
 
     /// The UI's fixtures (tests/fixtures/specs) are what the app answers for these two computers.
