@@ -264,6 +264,9 @@ pub struct Runtime {
     pub url: &'static str,
     pub sha256: &'static str,
     pub size: u64,
+    /// llama.cpp's Vulkan build: the model on a graphics card (it has the processor's code too, for a
+    /// card that can't take it). Windows only; a Mac's one build has Metal.
+    pub card: bool,
 }
 
 pub const RUNTIMES: &[Runtime] = &[
@@ -273,6 +276,7 @@ pub const RUNTIMES: &[Runtime] = &[
         url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-arm64.tar.gz",
         sha256: "dcbce69c616b9638b6bd0b2eb256567cce633d926497f96a790d6505e515f99c",
         size: 16_968_191,
+        card: false,
     },
     Runtime {
         os: "macos",
@@ -280,6 +284,7 @@ pub const RUNTIMES: &[Runtime] = &[
         url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-macos-x64.tar.gz",
         sha256: "06adcb26fd8addd4de9f1e107019edd00b1f75c3801a0ed4fc5418e1aa81e88e",
         size: 12_700_231,
+        card: false,
     },
     Runtime {
         os: "windows",
@@ -287,12 +292,42 @@ pub const RUNTIMES: &[Runtime] = &[
         url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-win-cpu-x64.zip",
         sha256: "6be1a0b1e55219299935126468fe50f5b9b74656bbb940492627574dc1c77f31",
         size: 25_421_298,
+        card: false,
+    },
+    Runtime {
+        os: "windows",
+        arch: "x86_64",
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-win-vulkan-x64.zip",
+        sha256: "377280d58527a80449248cdacbdd556f4f92e735e3b0de375dc60adf7380f0ed",
+        size: 39_435_042,
+        card: true,
     },
 ];
 
-/// The build for this computer, if there is one.
+/// The build for this computer, if there is one: the graphics card's where one can take the model
+/// (card_build_wanted), else the processor's.
 pub fn runtime() -> Option<&'static Runtime> {
-    RUNTIMES.iter().find(|r| r.os == std::env::consts::OS && r.arch == std::env::consts::ARCH)
+    runtime_for(std::env::consts::OS, std::env::consts::ARCH, card_build_wanted())
+}
+
+pub fn runtime_for(os: &str, arch: &str, card: bool) -> Option<&'static Runtime> {
+    let here = || RUNTIMES.iter().filter(move |r| r.os == os && r.arch == arch);
+    here().find(|r| r.card == card).or_else(|| here().find(|r| !r.card))
+}
+
+/// The processor's build for this computer (what an older version downloaded)
+pub fn cpu_runtime() -> Option<&'static Runtime> {
+    runtime_for(std::env::consts::OS, std::env::consts::ARCH, false)
+}
+
+/// The Vulkan build is worth having here: Windows with Vulkan's loader (the card's driver puts it there)
+/// and a card with memory of its own for a model (2 GB or more; a processor's graphics with a little
+/// borrowed memory isn't faster). LONER_STRIKE_AI_CPU_BUILD=1 keeps the processor's build (measuring).
+pub fn card_build_wanted() -> bool {
+    cfg!(windows)
+        && std::env::var_os("LONER_STRIKE_AI_CPU_BUILD").is_none()
+        && crate::botvoice::live::card_here()
+        && crate::features::gpu().is_some_and(|g| !g.apple && g.vram >= 2 * 1024 * 1024 * 1024)
 }
 
 #[cfg(test)]
@@ -431,7 +466,12 @@ mod tests {
             assert!(r.url.starts_with(&format!("https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_CPP_TAG}/llama-{LLAMA_CPP_TAG}-bin-")), "{}", r.url);
         }
         for (os, arch) in [("macos", "aarch64"), ("macos", "x86_64"), ("windows", "x86_64")] {
-            assert!(RUNTIMES.iter().any(|r| r.os == os && r.arch == arch), "{os} {arch}");
+            assert!(RUNTIMES.iter().any(|r| r.os == os && r.arch == arch && !r.card), "{os} {arch}");
         }
+        // a card's build on Windows only (a Mac's has Metal); asked for elsewhere, the processor's
+        assert!(runtime_for("windows", "x86_64", true).unwrap().url.ends_with("-bin-win-vulkan-x64.zip"));
+        assert!(runtime_for("windows", "x86_64", false).unwrap().url.ends_with("-bin-win-cpu-x64.zip"));
+        assert!(!runtime_for("macos", "aarch64", true).unwrap().card);
+        assert!(RUNTIMES.iter().filter(|r| r.card).all(|r| r.os == "windows"));
     }
 }

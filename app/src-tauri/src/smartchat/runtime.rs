@@ -37,30 +37,47 @@ pub fn has_model(m: &Model) -> bool {
     std::fs::metadata(download_path(m)).map(|md| md.len() == m.size).unwrap_or(false)
 }
 
-fn runtime_dir() -> PathBuf {
-    dir().join(format!("llama.cpp-{}", catalog::LLAMA_CPP_TAG))
+/// Where a build goes: the processor's in llama.cpp-<tag> (as before), the card's in llama.cpp-<tag>-vk
+fn runtime_dir(card: bool) -> PathBuf {
+    dir().join(format!("llama.cpp-{}{}", catalog::LLAMA_CPP_TAG, if card { "-vk" } else { "" }))
 }
 
-/// llama-server, once it's been downloaded.
-pub fn server_exe() -> Option<PathBuf> {
+fn exe_in(root: &Path) -> Option<PathBuf> {
     let name = if cfg!(windows) { "llama-server.exe" } else { "llama-server" };
-    let root = runtime_dir();
     // the archive puts it at the top or in one folder (llama-b12858/)
     let direct = root.join(name);
     if direct.is_file() {
         return Some(direct);
     }
-    std::fs::read_dir(&root).ok()?.flatten().map(|e| e.path().join(name)).find(|p| p.is_file())
+    std::fs::read_dir(root).ok()?.flatten().map(|e| e.path().join(name)).find(|p| p.is_file())
 }
 
-/// Older llama.cpp builds and leftover partial downloads.
+/// llama-server, once it's been downloaded: the card's build where it's wanted and here, else the
+/// processor's (which keeps working while the card's comes); and whether it's the card's.
+pub fn server_exe_card() -> Option<(PathBuf, bool)> {
+    let card = catalog::runtime().is_some_and(|r| r.card);
+    card.then(|| exe_in(&runtime_dir(true))).flatten().map(|e| (e, true)).or_else(|| exe_in(&runtime_dir(false)).map(|e| (e, false)))
+}
+
+pub fn server_exe() -> Option<PathBuf> {
+    server_exe_card().map(|(e, _)| e)
+}
+
+/// The build this computer wants isn't here yet (a computer that had the processor's before the card's
+/// came to be wanted: it's fetched in the background, and used from the next start)
+pub fn wanted_build_missing() -> bool {
+    catalog::runtime().is_some_and(|r| exe_in(&runtime_dir(r.card)).is_none())
+}
+
+/// Older llama.cpp builds and leftover partial downloads (this release's two builds stay: one may be
+/// running while the other comes).
 pub fn tidy_old() {
-    let keep = runtime_dir();
+    let keep = [runtime_dir(false), runtime_dir(true)];
     if let Ok(rd) = std::fs::read_dir(dir()) {
         for e in rd.flatten() {
             let p = e.path();
             let name = e.file_name().to_string_lossy().to_string();
-            if p.is_dir() && name.starts_with("llama.cpp-") && p != keep {
+            if p.is_dir() && name.starts_with("llama.cpp-") && !keep.contains(&p) {
                 let _ = std::fs::remove_dir_all(&p);
             }
         }
@@ -73,19 +90,20 @@ pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn
     crate::downloads::fetch(url, sha, dest, what, progress)
 }
 
-/// Downloads and unpacks llama-server for this computer, if it isn't there yet.
+/// Downloads and unpacks llama-server for this computer (the card's build where it's wanted), if it
+/// isn't there yet.
 pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
-    if let Some(p) = server_exe() {
+    let rt = catalog::runtime().ok_or("AI Conversation doesn't run on this kind of computer yet.")?;
+    if let Some(p) = exe_in(&runtime_dir(rt.card)) {
         return Ok(p);
     }
-    let rt = catalog::runtime().ok_or("AI Conversation doesn't run on this kind of computer yet.")?;
-    let tmp = dir().join("download");
+    let tmp = dir().join(if rt.card { "download-vk" } else { "download" });
     let archive = tmp.join(rt.url.rsplit('/').next().unwrap_or("llama.zip"));
     download(rt.url, rt.sha256, &archive, "llama.cpp", progress)?;
-    let dest = runtime_dir();
+    let dest = runtime_dir(rt.card);
     // (unpacked beside it, then renamed into place whole: an app closed part way leaves no half
     // llama-server that server_exe() would take for a whole one)
-    let part = dir().join(format!("llama.cpp-{}.unpacking", catalog::LLAMA_CPP_TAG));
+    let part = dir().join(format!("llama.cpp-{}{}.unpacking", catalog::LLAMA_CPP_TAG, if rt.card { "-vk" } else { "" }));
     let _ = std::fs::remove_dir_all(&part);
     let unpacked = if rt.url.ends_with(".zip") {
         crate::setup::fetch::unpack(&archive, &part).map(|_| ())
@@ -102,7 +120,7 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
         return Err(crate::i18n::Msg::new("smartchat.runtime.couldntUnpackLlamaCpp", "Couldn't unpack llama.cpp ({{reason}}).").arg("reason", &e).en());
     }
     tidy_old();
-    server_exe().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.llamaCppDownloadMissing", "The llama.cpp download is missing llama-server.").en().into())
+    exe_in(&runtime_dir(rt.card)).ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.llamaCppDownloadMissing", "The llama.cpp download is missing llama-server.").en().into())
 }
 
 /// Unpacks a .tar.gz into dest: files keep their permissions, and the links between
@@ -174,6 +192,8 @@ pub struct Server {
     pub slots: usize,
     /// its last lines of output, for saying why it stopped
     log: Arc<Mutex<VecDeque<String>>>,
+    /// the model is on the graphics card (the card's build, and room for it there)
+    pub on_card: bool,
 }
 
 fn free_port() -> Option<u16> {
@@ -265,9 +285,48 @@ pub fn server_args(mode: catalog::PromptMode, slots: usize, t: usize, tb: usize)
     a.into_iter().chain(["-t".into(), t.to_string(), "-tb".into(), tb.to_string()]).collect()
 }
 
+/// What the card holds besides AI Conversation while a game is played here (bytes, measured on the
+/// RTX 2080 Ti with everything on, docs AI-LATENCY-2.0.md): the game itself, live voice lines when
+/// they're on, the order model (its file and its buffers).
+const CARD_GAME: u64 = 1536 * MB;
+pub(crate) const CARD_LIVE: u64 = 3584 * MB;
+const MB: u64 = 1024 * 1024;
+
+/// What a model takes on the card: its file, and its slots' memory and buffers (12 slots of 512)
+pub(crate) fn card_need(model_bytes: u64) -> u64 {
+    model_bytes + model_bytes / 4 + 512 * MB
+}
+
+/// The model goes on the card only when everything else on it still fits beside it: live lines (which
+/// can't run on the processor) and the order model come first, and a card too small for all of them
+/// keeps AI Conversation on the processor, as before.
+pub(crate) fn fits_card(model_bytes: u64, card: u64, live: bool, orders_bytes: u64) -> bool {
+    let others = CARD_GAME + if live { CARD_LIVE } else { 0 } + if orders_bytes > 0 { orders_bytes + orders_bytes / 2 } else { 0 };
+    card >= others + card_need(model_bytes)
+}
+
+/// Where it goes here: (on the card, llama-server's arguments for it). `card_build`: the exe is the
+/// Vulkan build. LONER_STRIKE_AI_NGL (measuring) sets the layers on the card by hand.
+pub(crate) fn placement(m: &Model, card_build: bool) -> (bool, Vec<String>) {
+    if let Ok(n) = std::env::var("LONER_STRIKE_AI_NGL") {
+        return (card_build && n.trim() != "0", vec!["-ngl".into(), n]);
+    }
+    if !card_build {
+        return (false, vec![]);
+    }
+    let vram = crate::features::gpu().map(|g| g.vram).unwrap_or(0);
+    if fits_card(m.size, vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes()) {
+        (true, vec!["-ngl".into(), "all".into()])
+    } else {
+        // (the card's build on the processor alone: no layers, and nothing put on the card for it)
+        (false, vec!["-ngl".into(), "0".into(), "--device".into(), "none".into()])
+    }
+}
+
 impl Server {
-    /// `slots` is used by the trained model only (see trained_slots); the others run two.
-    pub fn start(exe: &Path, m: &'static Model, slots: usize) -> Result<Server, String> {
+    /// `slots` is used by the trained model only (see trained_slots); the others run two. `card_build`:
+    /// `exe` is llama.cpp's Vulkan build (placement says whether the model goes on the card).
+    pub fn start(exe: &Path, m: &'static Model, slots: usize, card_build: bool) -> Result<Server, String> {
         let port = free_port().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.couldntFindFreePort", "Couldn't find a free port on this computer.").en())?;
         let (t, tb) = threads(m, cores());
         let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
@@ -282,10 +341,8 @@ impl Server {
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        // for measuring: LONER_STRIKE_AI_NGL=0 runs it on the CPU only, like a PC without a GPU build
-        if let Ok(n) = std::env::var("LONER_STRIKE_AI_NGL") {
-            cmd.args(["-ngl", &n]);
-        }
+        let (on_card, place) = placement(m, card_build);
+        cmd.args(place);
         let mut child = crate::sys::spawn_tied(cmd).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
         let log = Arc::new(Mutex::new(VecDeque::new()));
         for pipe in [child.stdout.take().map(|p| Box::new(p) as Box<dyn Read + Send>), child.stderr.take().map(|p| Box::new(p) as Box<dyn Read + Send>)].into_iter().flatten() {
@@ -300,7 +357,7 @@ impl Server {
                 }
             });
         }
-        Ok(Server { child, port, model: m, slots, log })
+        Ok(Server { child, port, model: m, slots, log, on_card })
     }
 
     /// Still running? Err(why) once it has stopped.
@@ -382,6 +439,25 @@ mod tests {
         // every platform the app runs on can say how much memory it has
         assert!(total_ram() > 1024 * 1024 * 1024, "{}", total_ram());
         assert!(machine().cores >= 1);
+    }
+
+    #[test]
+    fn the_model_goes_on_the_card_only_beside_everything_else() {
+        let gb = 1024 * MB;
+        let light = catalog::model("loner-chatty-light-v5").unwrap().size;
+        let full = catalog::model("loner-chatty-full-v5").unwrap().size;
+        let (small, big) = (crate::orders::SMALL.bytes, crate::orders::BIG.bytes);
+        // the measured PC: 11 GB, live lines and the big order model on, Full too
+        assert!(fits_card(full, 11 * gb, true, big));
+        // a 6 GB card with live lines: they keep it, AI Conversation stays on the processor
+        assert!(!fits_card(light, 6 * gb, true, small));
+        // without live lines it has room
+        assert!(fits_card(full, 6 * gb, false, small));
+        // a 4 GB card: Light, not Full; a 2 GB one neither
+        assert!(fits_card(light, 4 * gb, false, small) && !fits_card(full, 4 * gb, false, small));
+        assert!(!fits_card(light, 2 * gb, false, small));
+        // 8 GB with everything on: both fit
+        assert!(fits_card(full, 8 * gb, true, small) && fits_card(light, 8 * gb, true, big));
     }
 
     #[test]
