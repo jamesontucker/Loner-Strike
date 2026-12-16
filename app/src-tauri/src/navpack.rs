@@ -211,6 +211,11 @@ impl Ledger {
         if self.files.contains_key(&rel) {
             return Ok(());
         }
+        // (never makes the game's record folder: a game without one has no Loner-Strike to note
+        // the file for, and a removal that just took the folder away would leave it untracked)
+        if !self.path.parent().is_some_and(Path::is_dir) {
+            return Err("Loner-Strike isn't set up in this game".into());
+        }
         let mut aside = None;
         if dest.is_file() && crate::setup::record::was_there_before(game_dir, &rel) {
             let to = game_dir.join(crate::setup::record::RECORD_DIR).join(SET_ASIDE).join(&rel);
@@ -221,9 +226,6 @@ impl Ledger {
             aside = Some(format!("{SET_ASIDE}/{rel}"));
         }
         self.files.insert(rel, aside);
-        if let Some(d) = self.path.parent() {
-            let _ = std::fs::create_dir_all(d);
-        }
         sys::write_atomic(&self.path, serde_json::to_string_pretty(self).unwrap_or_default().as_bytes()).map_err(|e| format!("couldn't note the pack's files ({e})"))
     }
 }
@@ -588,6 +590,9 @@ mod tests {
         }
         std::fs::write(maps.join("aim_kept.bsp"), b"x").unwrap();
         let cfg = crate::playvoice::with_block_of(&std::fs::read_to_string(game.join("userconfig.cfg")).unwrap(), &["bind \"F9\" \"ls_overlay\"".into()], crate::overlay::KEY_START, crate::overlay::KEY_END);
+        // (the jump throw key in both marker styles: the shared one and 1.2 betas')
+        let cfg = crate::practice::jumpthrow_text(&cfg, "v");
+        let cfg = format!("{cfg}{}\r\nbind \"x\" \"+ls_jt\"\r\n{}\r\n", crate::practice::JT_LEGACY_START, crate::practice::JT_LEGACY_END);
         std::fs::write(game.join("userconfig.cfg"), &cfg).unwrap();
         crate::setup::record::Record::open(&game).uninstall(None).unwrap();
         for f in ["de_dust2.nav", "de_dust2.lsv", "aim_gone.nav"] {
@@ -602,11 +607,46 @@ mod tests {
         let _ = std::fs::remove_dir_all(&hl);
     }
 
+    /// S-012: a pack run waiting on the pack's lock while Loner-Strike is removed from the game
+    /// writes nothing once it gets the lock, and nothing makes the record folder again
+    #[test]
+    fn a_removal_stops_a_waiting_pack_run() {
+        let hl = dir("race");
+        let game = hl.join("cstrike");
+        let maps = game.join("maps");
+        std::fs::write(maps.join("de_r.bsp"), vec![0u8; 300]).unwrap();
+        set_up_here(&game);
+        assert!(set_up(&game));
+        let held = PASS.lock().unwrap_or_else(|p| p.into_inner());
+        let g2 = game.clone();
+        let removal = std::thread::spawn(move || crate::setup::record::Record::open(&g2).uninstall(None));
+        // the removal waits on the lock in undo; before it does, the game no longer counts as set up
+        let deadline = Instant::now() + Duration::from_secs(20);
+        while set_up(&game) {
+            assert!(Instant::now() < deadline, "the record wasn't saved before undo");
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        drop(held);
+        removal.join().unwrap().unwrap();
+        assert!(!game.join(crate::setup::record::RECORD_DIR).exists());
+        let packed = nav(5, 300, 6);
+        let list = PackList { maps: vec![PackMap { map: "de_r".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![] }] };
+        let p2 = packed.clone();
+        let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
+        assert_eq!(run_games(&hl, &["cstrike"], &list, &fetch, &set_up), Outcome::default());
+        assert!(find(&maps, "de_r", "nav").is_none() && find(&maps, "de_r", "lsv").is_none());
+        // (and the ledger never makes the record folder)
+        assert!(Ledger::open(&game).note(&game, &maps.join("de_r.nav")).is_err());
+        assert!(!game.join(crate::setup::record::RECORD_DIR).exists());
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
     #[test]
     fn installs_checked_pairs_only() {
         let hl = dir("install");
         let maps = hl.join("cstrike/maps");
         std::fs::write(maps.join("DE_Y.bsp"), vec![0u8; 300]).unwrap();
+        set_up_here(&hl.join("cstrike"));
         let packed = nav(5, 300, 4);
         let good = PackMap { map: "de_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![] };
         let list = PackList { maps: vec![good.clone()] };

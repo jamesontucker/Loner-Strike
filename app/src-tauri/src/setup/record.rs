@@ -344,7 +344,14 @@ impl Record {
         if components.is_none() {
             // what Loner-Strike put in the game outside this record (U3, c13 Arch bench): the nav
             // pack's files (and the player's own put back), navs and map knowledge its bots learned,
-            // and its lines in userconfig.cfg
+            // and its lines in userconfig.cfg.
+            // The record goes to disk without its components first: a nav pack run checks it (under
+            // the pack's lock) just before it writes, so one waiting on undo's lock, or one starting
+            // before the record folder is gone, finds the game no longer set up and writes nothing
+            // (S-012). (A game with no record on disk was never set up: nothing to save.)
+            if self.path.exists() {
+                self.save()?;
+            }
             failed.extend(crate::navpack::undo(&self.game));
             if failed.is_empty() {
                 failed.extend(remove_learned(&self.game, self.data.extra.get(NAVS_BEFORE)));
@@ -458,18 +465,33 @@ fn remove_learned(game: &Path, before: Option<&Value>) -> Vec<String> {
 /// goes only if nothing else is left in it.
 pub fn clean_userconfig(game: &Path) -> Result<(), String> {
     let path = game.join("userconfig.cfg");
-    let Ok(text) = crate::sys::read_latin1(&path) else { return Ok(()) };
+    // (read byte for byte, so a config in any encoding keeps its other lines; one that can't be
+    // read is reported, so the removal can be tried again, and never taken as empty)
+    let text = match crate::sys::read_latin1(&path) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(e) => return Err(couldnt("read", "userconfig.cfg", e)),
+    };
     let left = without_our_blocks(&text);
     if left == text {
         return Ok(());
     }
+    crate::sys::make_writable(&path);
     let r = if left.trim().is_empty() { std::fs::remove_file(&path) } else { crate::sys::write_latin1_atomic(&path, &left) };
     r.map_err(|e| couldnt("put back", "userconfig.cfg", e))
 }
 
-/// `text` with every Loner-Strike block taken out.
+/// `text` with every Loner-Strike block taken out (and the jump throw block's older markers,
+/// which didn't follow the shared format).
 pub fn without_our_blocks(text: &str) -> String {
     let mut out = text.to_string();
+    loop {
+        let (next, had) = crate::playvoice::strip_block_of(&out, crate::practice::JT_LEGACY_START, crate::practice::JT_LEGACY_END);
+        out = next;
+        if !had {
+            break;
+        }
+    }
     loop {
         let Some(start) = out.lines().map(str::trim).find(|l| l.starts_with("// >>> Loner-Strike:") && l.ends_with("(start)")).map(String::from) else { break };
         let end = format!("// <<< Loner-Strike:{}(end)", &start["// >>> Loner-Strike:".len()..start.len() - "(start)".len()]);

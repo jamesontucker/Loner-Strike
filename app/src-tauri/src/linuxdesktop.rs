@@ -56,28 +56,39 @@ fn icon_path() -> Option<PathBuf> {
     dirs::data_dir().map(|d| d.join("icons/hicolor/128x128/apps/loner-strike-appimage.png"))
 }
 
-/// A path for a desktop entry's Exec line: in double quotes, with ", `, $ and \ escaped (the
-/// Desktop Entry spec's quoting).
-pub fn exec_quote(path: &str) -> String {
+/// A path for a desktop entry's Exec line, escaped at both of the Desktop Entry spec's levels: the
+/// Exec rules (in double quotes, with ", `, $ and \ behind a backslash; every % doubled, as % starts
+/// a field code), then the string rules every value goes through (each backslash doubled). So a
+/// `$` in the path is written `\\$`, a backslash `\\\\`. None for a path with a control character:
+/// a desktop entry can't start that program reliably, so the app doesn't register one.
+pub fn exec_quote(path: &str) -> Option<String> {
+    if path.chars().any(char::is_control) {
+        return None;
+    }
     let mut out = String::from("\"");
     for c in path.chars() {
-        if matches!(c, '"' | '`' | '$' | '\\') {
-            out.push('\\');
+        match c {
+            '"' | '`' | '$' => {
+                out.push_str("\\\\");
+                out.push(c);
+            }
+            '\\' => out.push_str("\\\\\\\\"),
+            '%' => out.push_str("%%"),
+            c => out.push(c),
         }
-        out.push(c);
     }
     out.push('"');
-    out
+    Some(out)
 }
 
 /// The AppImage's entry: not in the menu (the AppImage is started from its file), the app's
-/// icon and window name, and the scheme.
-pub fn appimage_entry(appimage: &str) -> String {
-    format!(
+/// icon and window name, and the scheme. None when the path can't go in an entry (exec_quote).
+pub fn appimage_entry(appimage: &str) -> Option<String> {
+    Some(format!(
         "[Desktop Entry]\nType=Application\nName=Loner-Strike\nComment=Solo Counter-Strike with bots that play like people.\nExec={} %u\nIcon=loner-strike-appimage\nTerminal=false\nNoDisplay=true\nStartupWMClass={}\nMimeType={SCHEME_MIME};\nCategories=Game;\n{MARK}\n",
-        exec_quote(appimage),
+        exec_quote(appimage)?,
         app_id(true)
-    )
+    ))
 }
 
 /// Whether an entry in the person's applications folder is one the app wrote: ours by its mark,
@@ -149,7 +160,10 @@ pub fn register() {
     match std::env::var("APPIMAGE").ok().filter(|_| crate::sys::appimage_dir().is_some()) {
         Some(appimage) => {
             let entry = apps.join(APPIMAGE_ENTRY);
-            let want = appimage_entry(&appimage);
+            let Some(want) = appimage_entry(&appimage) else {
+                eprintln!("couldn't register loner-strike:// links: the AppImage's path has a control character in it");
+                return;
+            };
             if std::fs::read_to_string(&entry).ok().as_deref() != Some(want.as_str()) {
                 if let Some(icon) = icon_path() {
                     if let Some(d) = icon.parent() {
@@ -182,23 +196,56 @@ pub fn register() {
     }
 }
 
-/// The program an entry's Exec line starts (its first word, unquoted).
+/// The program an entry's Exec line starts (its first word), with both escaping levels undone
+/// (exec_quote): the string rules first, then the Exec quoting and %%.
 pub fn exec_target(text: &str) -> Option<String> {
-    let exec = text.lines().find_map(|l| l.strip_prefix("Exec="))?.trim();
-    if let Some(rest) = exec.strip_prefix('"') {
-        let mut out = String::new();
-        let mut chars = rest.chars();
-        while let Some(c) = chars.next() {
-            match c {
-                '\\' => out.extend(chars.next()),
-                '"' => return Some(out),
-                c => out.push(c),
+    let raw = text.lines().find_map(|l| l.strip_prefix("Exec="))?.trim();
+    // the string level: \s \n \t \r \\ (any other backslash stays for the Exec level)
+    let mut exec = String::new();
+    let mut chars = raw.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c != '\\' {
+            exec.push(c);
+            continue;
+        }
+        match chars.peek() {
+            Some('s') => exec.push(' '),
+            Some('n') => exec.push('\n'),
+            Some('t') => exec.push('\t'),
+            Some('r') => exec.push('\r'),
+            Some('\\') => exec.push('\\'),
+            _ => {
+                exec.push('\\');
+                continue;
             }
         }
-        None
-    } else {
-        exec.split_whitespace().next().map(String::from)
+        chars.next();
     }
+    // the Exec level
+    let mut out = String::new();
+    let mut chars = exec.chars().peekable();
+    let quoted = chars.peek() == Some(&'"');
+    if quoted {
+        chars.next();
+    }
+    while let Some(c) = chars.next() {
+        match c {
+            '\\' if quoted => out.extend(chars.next()),
+            '"' if quoted => return Some(out),
+            c if !quoted && c.is_whitespace() => break,
+            '%' => {
+                // (%% is a %; a field code isn't part of the path)
+                if chars.peek() == Some(&'%') {
+                    chars.next();
+                    out.push('%');
+                } else {
+                    chars.next();
+                }
+            }
+            c => out.push(c),
+        }
+    }
+    (!quoted && !out.is_empty()).then_some(out)
 }
 
 /// Removes `name` from the applications folder if the app wrote it, and forgets it as the
@@ -240,16 +287,36 @@ mod tests {
         let template = include_str!("../linux/loner-strike.desktop");
         assert!(template.contains(&format!("StartupWMClass={PACKAGE_APP_ID}\n")), "{template}");
         assert!(template.contains("Exec={{exec}} %u") && template.contains(&format!("MimeType={SCHEME_MIME};")));
-        let e = appimage_entry("/home/p/Apps/Loner Strike $1.AppImage");
-        assert!(e.contains("Exec=\"/home/p/Apps/Loner Strike \\$1.AppImage\" %u\n"), "{e}");
+        let e = appimage_entry("/home/p/Apps/Loner Strike $1.AppImage").unwrap();
+        // (both levels: the Exec rule's \$, then the string rule's doubled backslash)
+        assert!(e.contains("Exec=\"/home/p/Apps/Loner Strike \\\\$1.AppImage\" %u\n"), "{e}");
         assert!(e.contains("StartupWMClass=loner-strike-appimage\n") && e.contains("NoDisplay=true") && e.contains("Icon=loner-strike-appimage\n"));
         assert_eq!(exec_target(&e).as_deref(), Some("/home/p/Apps/Loner Strike $1.AppImage"));
         assert_eq!(exec_target("Exec=/usr/bin/loner-strike %u\n").as_deref(), Some("/usr/bin/loner-strike"));
     }
 
+    /// S-036: a browser's download name ("%20", "(1)"), a backslash, quotes and backticks all come
+    /// back as the same path, and a control character isn't registered at all
+    #[test]
+    fn exec_paths_survive_both_escaping_levels() {
+        assert_eq!(exec_quote("/a/Loner-Strike%20(1).AppImage").as_deref(), Some("\"/a/Loner-Strike%%20(1).AppImage\""));
+        assert_eq!(exec_quote("/a/b\\c").as_deref(), Some("\"/a/b\\\\\\\\c\""));
+        assert_eq!(exec_quote("/a/\"q\"`t`").as_deref(), Some("\"/a/\\\\\"q\\\\\"\\\\`t\\\\`\""));
+        for p in ["/a/Loner-Strike%20(1).AppImage", "/a/b\\c d.AppImage", "/a/$HOME/\"q\"`t`%%u.AppImage", "/a/100% \\\\x.AppImage", "/plain.AppImage"] {
+            let e = appimage_entry(p).unwrap();
+            assert_eq!(exec_target(&e).as_deref(), Some(p), "{e}");
+        }
+        assert_eq!(exec_quote("/a/b\nc"), None);
+        assert_eq!(appimage_entry("/a/\tb.AppImage"), None);
+        // an entry written by an older version (one level) for an ordinary path still reads
+        assert_eq!(exec_target("Exec=\"/a/Loner Strike \\$1.AppImage\" %u\n").as_deref(), Some("/a/Loner Strike $1.AppImage"));
+        // the string level's \s is a space (inside quotes, part of the path)
+        assert_eq!(exec_target("Exec=\"/a/x\\sy\" %u\n").as_deref(), Some("/a/x y"));
+    }
+
     #[test]
     fn only_the_apps_own_entries_are_taken_away() {
-        assert!(ours(APPIMAGE_ENTRY, &appimage_entry("/a.AppImage")));
+        assert!(ours(APPIMAGE_ENTRY, &appimage_entry("/a.AppImage").unwrap()));
         // the deep-link plugin's, from before (c13's Arch bench left this after an uninstall)
         let old = "[Desktop Entry]\nType=Application\nName=Loner-Strike\nExec=\"/usr/bin/loner-strike\" %u\nTerminal=false\nMimeType=x-scheme-handler/loner-strike\nNoDisplay=true\n";
         assert!(ours(OLD_HANDLER, old));

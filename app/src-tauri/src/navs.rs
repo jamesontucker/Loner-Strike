@@ -228,6 +228,37 @@ pub struct Sent {
     pub had: Vec<String>,
     /// none of ours was learned on the server's version of the map
     pub other_version: Vec<String>,
+    /// the server is playing the map right now, on a nav of its own: ours waits for its next map
+    /// change or start (S-035)
+    pub waiting: Vec<String>,
+}
+
+/// What a server has loaded right now, for sending navs (S-035). The bot brain works out map
+/// knowledge for the nav it loaded and saves it to <map>.lsv as it goes: a nav and knowledge put
+/// in under it would be overwritten by its next save (knowledge for the old nav), and nothing
+/// would send the pack's again. So a map a running server is playing on a nav it has waits.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Loaded {
+    /// not running: anything can go in (it loads the files at its start)
+    Stopped,
+    /// running this map
+    Map(String),
+    /// running, but it doesn't say which map (starting, changing map, or not answering)
+    Unknown,
+}
+
+impl Loaded {
+    /// Whether `stem`'s files have to wait: the server has a nav for it and may be playing it.
+    /// (A map it plays with no nav has its bots learning one, with no map knowledge being
+    /// saved: the pack's pair goes straight in, and the plugin loads the map again for it.)
+    pub fn holds(&self, stem: &str, server_has_nav: bool) -> bool {
+        server_has_nav
+            && match self {
+                Loaded::Stopped => false,
+                Loaded::Map(m) => m.eq_ignore_ascii_case(stem),
+                Loaded::Unknown => true,
+            }
+    }
 }
 
 /// Maps a server on another machine has a newer nav for than ours (its bots learned
@@ -242,13 +273,16 @@ pub(crate) static PLACING: Mutex<()> = Mutex::new(());
 pub fn copy_to_server(e: &Entry, only: Option<&str>, quiet: bool) -> Sent {
     let Some(hl) = local_hl() else { return Sent::default() };
     let local = local_navs(&hl, SystemTime::now());
-    copy_with(e, &hl, &local, only, quiet)
+    copy_with(e, &hl, &local, only, quiet, &|| servers::loaded_map(e))
 }
 
-pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, quiet: bool) -> Sent {
+/// `loaded`: what the server is playing (asked only when a map it has a nav for would change).
+pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, quiet: bool, loaded: &dyn Fn() -> Loaded) -> Sent {
     let _g = PLACING.lock().unwrap_or_else(|e| e.into_inner());
     let dest_dir = e.dir.join(&e.game).join("maps");
     let there = navs_in(&dest_dir);
+    let asked = std::cell::OnceCell::new();
+    let holds = |stem: &str| asked.get_or_init(loaded).holds(stem, there.contains_key(stem));
     let mut out = Sent::default();
     let mut copy: Vec<(&String, &Nav)> = Vec::new();
     let mut ask: Vec<(&String, &Nav)> = Vec::new();
@@ -302,24 +336,38 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
         }
     }
     for (stem, nav) in copy {
+        if holds(stem) {
+            out.waiting.push(stem.clone());
+            continue;
+        }
         let name = there.get(stem).map(|(n, _)| n.clone()).unwrap_or_else(|| nav.file.clone());
         if place(&nav.path, &dest_dir.join(name), nav.modified).is_ok() {
             out.sent.push(stem.clone());
-            // what the bot brain worked out from that nav goes with it
+            // what the bot brain worked out from that nav goes with it, always: whatever
+            // knowledge the server had was for the nav just replaced
             send_knowledge(nav, &dest_dir);
             // and its place names into the server's BotChatter.db, or the game drops any it doesn't list
             crate::tools::callouts::teach_server(&e.dir, &e.game, &nav.path);
         }
     }
-    // a server on this computer that already has the same nav: its knowledge too, if ours is
-    // newer (a machine's own nav may be one it learned itself: its knowledge is its own)
+    // a server on this computer that already has a nav: its knowledge too, when that nav is ours
+    // (the same file) and our knowledge is better (knowledge only counts for the nav it was made
+    // from; a nav of the server's own has knowledge of its own). A machine's isn't looked at: its
+    // own nav may be one it learned itself, which this computer's copy can't tell.
     if e.remote.is_none() {
         for (stem, navs) in &local.usable {
             if only.is_some_and(|m| !m.eq_ignore_ascii_case(stem)) || !out.had.contains(stem) {
                 continue;
             }
             let size = bsp_size(&game_dirs(&e.dir, &e.game), stem).or_else(|| bsp_size(&game_dirs(hl, &e.game), stem));
-            if let Some(nav) = pick(navs, &e.game, size) {
+            let Some(nav) = pick(navs, &e.game, size) else { continue };
+            let Some((name, _)) = there.get(stem.as_str()) else { continue };
+            if !same_file(&nav.path, &dest_dir.join(name)) || !knowledge_due(nav, &dest_dir) {
+                continue;
+            }
+            if holds(stem) {
+                out.waiting.push(stem.clone());
+            } else {
                 send_knowledge(nav, &dest_dir);
             }
         }
@@ -327,17 +375,44 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
     out
 }
 
+/// Whether two files hold the same bytes.
+fn same_file(a: &Path, b: &Path) -> bool {
+    match (std::fs::metadata(a), std::fs::metadata(b)) {
+        (Ok(x), Ok(y)) if x.len() == y.len() => matches!((std::fs::read(a), std::fs::read(b)), (Ok(x), Ok(y)) if x == y),
+        _ => false,
+    }
+}
+
+/// Whether the bot brain finished a map knowledge file (navpack::lsv_done; None: none there).
+fn knowledge_done(path: &Path) -> Option<bool> {
+    let mut b = Vec::with_capacity(20);
+    std::fs::File::open(path).ok()?.take(20).read_to_end(&mut b).ok()?;
+    Some(crate::navpack::lsv_done(&b))
+}
+
 /// The bot brain's map knowledge (<map>.lsv: sightlines, cover, angles, worked out from a
-/// nav) next to that nav, sent where the nav went when it's newer there. It only counts for the
-/// nav it was made from (the bot brain checks), so it only goes with this computer's own nav.
+/// nav) next to that nav, whatever is there. It only counts for the nav it was made from (the bot
+/// brain checks), so it only goes with this computer's own nav: one just put there, or one the
+/// server has already (knowledge_due).
 fn send_knowledge(nav: &Nav, dest_dir: &Path) {
     let src = nav.path.with_extension("lsv");
     let Ok(modified) = std::fs::metadata(&src).and_then(|m| m.modified()) else { return };
+    let _ = place(&src, &dest_dir.join(Path::new(&nav.file).with_extension("lsv")), modified);
+}
+
+/// Whether our knowledge should go next to our nav the server already has: where it has none,
+/// where ours is finished and its isn't, or where ours is newer; but a finished one is never
+/// replaced by an unfinished one.
+fn knowledge_due(nav: &Nav, dest_dir: &Path) -> bool {
+    let src = nav.path.with_extension("lsv");
+    let Ok(modified) = std::fs::metadata(&src).and_then(|m| m.modified()) else { return false };
     let dest = dest_dir.join(Path::new(&nav.file).with_extension("lsv"));
-    if std::fs::metadata(&dest).and_then(|m| m.modified()).is_ok_and(|t| t >= modified) {
-        return;
+    let Ok(theirs) = std::fs::metadata(&dest).and_then(|m| m.modified()) else { return true };
+    match (knowledge_done(&src).unwrap_or(false), knowledge_done(&dest).unwrap_or(false)) {
+        (true, false) => true,
+        (false, true) => false,
+        _ => modified > theirs,
     }
-    let _ = place(&src, &dest, modified);
 }
 
 /// The navs on a server's machine: map (lower case) -> modified (seconds since 1970).
@@ -381,10 +456,14 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     if list.is_empty() {
         return Err(crate::i18n::Msg::new("navs.noServers", "You have no servers yet.").en().into());
     }
-    let (mut sent, mut had, mut other, mut failed) = (vec![], vec![], vec![], vec![]);
+    let (mut sent, mut had, mut other, mut failed, mut waiting) = (vec![], vec![], vec![], vec![], vec![]);
     for e in list {
-        let s = copy_with(&e, hl, &local, Some(map), false);
-        if !s.sent.is_empty() {
+        let s = copy_with(&e, hl, &local, Some(map), false, &|| servers::loaded_map(&e));
+        if !s.waiting.is_empty() {
+            // (it goes in at the server's next map change: servers::send_new_navs)
+            servers::navs_wait(&e.id, &s.waiting);
+            waiting.push(e.name);
+        } else if !s.sent.is_empty() {
             match e.remote.is_some().then(|| servers::sync(&e, false)) {
                 Some(Err(_)) => failed.push(e.name),
                 _ => sent.push(e.name),
@@ -407,6 +486,9 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     }
     if !failed.is_empty() {
         parts.push(format!("Couldn't reach {}. It goes up with the next sync.", names(&failed)));
+    }
+    if !waiting.is_empty() {
+        parts.push(format!("{} {} playing {map} right now, so {} it at the next map change.", names(&waiting), if waiting.len() == 1 { "is" } else { "are" }, if waiting.len() == 1 { "it gets" } else { "they get" }));
     }
     Ok(json!({"ok": true, "sent": sent.len(), "message": parts.join(" ")}))
 }
@@ -1379,7 +1461,7 @@ mod tests {
         write_at(&srv.join("cstrike/maps/de_d.bsp"), &[0u8; 50], HOUR);
         let e = server(&srv, "cstrike");
         let local = local_navs(&hl, SystemTime::now());
-        let mut s = copy_with(&e, &hl, &local, None, true);
+        let mut s = copy_with(&e, &hl, &local, None, true, &|| Loaded::Stopped);
         s.sent.sort();
         assert_eq!(s.sent, ["de_a", "de_b"]);
         assert_eq!(s.had, ["de_c"]);
@@ -1388,14 +1470,108 @@ mod tests {
         assert_eq!((len("de_a.nav"), len("de_b.nav"), len("de_c.nav"), len("de_z.nav")), (3000, 3000, 2500, 2500));
         assert!(!srv.join("cstrike/maps/de_d.nav").exists());
         // a second round has nothing to do
-        let again = copy_with(&e, &hl, &local, None, true);
+        let again = copy_with(&e, &hl, &local, None, true, &|| Loaded::Stopped);
         assert!(again.sent.is_empty() && again.had.len() == 3);
         // one map only
         write_at(&hl.join("cstrike/maps/de_a.nav"), &nav_bytes(5, 10, 3100), Duration::from_secs(120));
         write_at(&hl.join("cstrike/maps/de_b.nav"), &nav_bytes(5, 10, 3100), Duration::from_secs(120));
         let local = local_navs(&hl, SystemTime::now());
-        assert_eq!(copy_with(&e, &hl, &local, Some("DE_A"), false).sent, ["de_a"]);
+        assert_eq!(copy_with(&e, &hl, &local, Some("DE_A"), false, &|| Loaded::Stopped).sent, ["de_a"]);
         assert_eq!(len("de_b.nav"), 3000);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// map knowledge bytes: the brain's file head (navpack::lsv_done), finished or not
+    fn lsv(done: bool, len: usize) -> Vec<u8> {
+        let mut b = vec![0u8; len.max(64)];
+        b[0..4].copy_from_slice(&0x3256_534Cu32.to_le_bytes());
+        b[16..20].copy_from_slice(&(if done { 4u32 } else { 1 }).to_le_bytes());
+        b
+    }
+
+    /// S-035: knowledge goes with a nav just placed whatever the server had (that was for the nav
+    /// replaced); next to a nav already there only when that nav is ours, and then a finished one
+    /// beats an unfinished one whatever the dates
+    #[test]
+    fn knowledge_follows_our_nav() {
+        let root = temp("navs-lsv-");
+        let (hl, srv) = (root.join("game"), root.join("srv"));
+        let maps = hl.join("cstrike/maps");
+        let smaps = srv.join("cstrike/maps");
+        for m in ["de_new", "de_same", "de_part", "de_mine"] {
+            write_at(&maps.join(format!("{m}.bsp")), &[0u8; 10], 3 * HOUR);
+        }
+        // placed: the server had an older nav, and newer knowledge (its brain's, for that nav)
+        write_at(&maps.join("de_new.nav"), &nav_bytes(5, 10, 3000), 2 * HOUR);
+        write_at(&maps.join("de_new.lsv"), &lsv(true, 100), 2 * HOUR);
+        write_at(&smaps.join("de_new.nav"), &nav_bytes(5, 10, 2000), 3 * HOUR);
+        write_at(&smaps.join("de_new.lsv"), &lsv(false, 80), HOUR / 2);
+        // already ours, the server's knowledge unfinished and newer: ours (finished) goes
+        let same = nav_bytes(5, 10, 3300);
+        write_at(&maps.join("de_same.nav"), &same, 2 * HOUR);
+        write_at(&maps.join("de_same.lsv"), &lsv(true, 110), 2 * HOUR);
+        write_at(&smaps.join("de_same.nav"), &same, 2 * HOUR);
+        write_at(&smaps.join("de_same.lsv"), &lsv(false, 90), HOUR / 2);
+        // already ours, the server's finished and ours unfinished but newer: the server's stays
+        let part = nav_bytes(5, 10, 3400);
+        write_at(&maps.join("de_part.nav"), &part, 2 * HOUR);
+        write_at(&maps.join("de_part.lsv"), &lsv(false, 120), HOUR / 2);
+        write_at(&smaps.join("de_part.nav"), &part, 2 * HOUR);
+        write_at(&smaps.join("de_part.lsv"), &lsv(true, 95), HOUR);
+        // the server's own nav (newer, not ours): our knowledge never goes next to it
+        write_at(&maps.join("de_mine.nav"), &nav_bytes(5, 10, 3500), 2 * HOUR);
+        write_at(&maps.join("de_mine.lsv"), &lsv(true, 130), HOUR / 4);
+        write_at(&smaps.join("de_mine.nav"), &nav_bytes(5, 10, 2600), HOUR);
+        let e = server(&srv, "cstrike");
+        let mut s = copy_with(&e, &hl, &local_navs(&hl, SystemTime::now()), None, true, &|| Loaded::Stopped);
+        s.sent.sort();
+        s.had.sort();
+        assert_eq!(s.sent, ["de_new"]);
+        assert_eq!(s.had, ["de_mine", "de_part", "de_same"]);
+        let len = |f: &str| std::fs::metadata(smaps.join(f)).map(|m| m.len()).unwrap_or(0);
+        assert_eq!(len("de_new.lsv"), 100, "placed with its nav, over the server's newer one");
+        assert_eq!(len("de_same.lsv"), 110, "finished beats unfinished");
+        assert_eq!(len("de_part.lsv"), 95, "a finished one is never replaced by an unfinished one");
+        assert!(!smaps.join("de_mine.lsv").exists(), "not next to a nav that isn't ours");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// S-035: a map the server is playing on a nav of its own waits (nav and knowledge), and goes
+    /// in once it plays another map; one it plays with no nav (its bots learning) goes in at once.
+    /// What it's playing is only asked when something would change.
+    #[test]
+    fn a_map_being_played_waits_for_the_next_map() {
+        let root = temp("navs-live-");
+        let (hl, srv) = (root.join("game"), root.join("srv"));
+        let maps = hl.join("cstrike/maps");
+        let smaps = srv.join("cstrike/maps");
+        for m in ["de_a", "de_b"] {
+            write_at(&maps.join(format!("{m}.bsp")), &[0u8; 10], 3 * HOUR);
+            write_at(&maps.join(format!("{m}.nav")), &nav_bytes(5, 10, 3000), 2 * HOUR);
+            write_at(&maps.join(format!("{m}.lsv")), &lsv(true, 100), 2 * HOUR);
+        }
+        write_at(&smaps.join("de_a.nav"), &nav_bytes(5, 10, 2000), 3 * HOUR);
+        write_at(&smaps.join("de_a.lsv"), &lsv(false, 70), HOUR / 2);
+        let e = server(&srv, "cstrike");
+        let local = local_navs(&hl, SystemTime::now());
+        let s = copy_with(&e, &hl, &local, Some("de_a"), true, &|| Loaded::Map("DE_A".into()));
+        assert_eq!((s.sent.len(), s.waiting.clone()), (0, vec!["de_a".to_string()]));
+        assert_eq!(std::fs::metadata(smaps.join("de_a.nav")).unwrap().len(), 2000, "the nav the brain loaded stays");
+        assert_eq!(std::fs::metadata(smaps.join("de_a.lsv")).unwrap().len(), 70);
+        // not answering: can't tell which map, so the same
+        assert_eq!(copy_with(&e, &hl, &local, Some("de_a"), true, &|| Loaded::Unknown).waiting, ["de_a"]);
+        // playing de_a with no nav for de_b: de_b goes in at once
+        assert_eq!(copy_with(&e, &hl, &local, Some("de_b"), true, &|| Loaded::Map("de_b".into())).sent, ["de_b"]);
+        // the next map: de_a goes in, its knowledge with it
+        let s = copy_with(&e, &hl, &local, None, true, &|| Loaded::Map("de_b".into()));
+        assert_eq!((s.sent.clone(), s.waiting.len()), (vec!["de_a".to_string()], 0));
+        assert_eq!(std::fs::metadata(smaps.join("de_a.nav")).unwrap().len(), 3000);
+        assert_eq!(std::fs::metadata(smaps.join("de_a.lsv")).unwrap().len(), 100);
+        // nothing left to change: what it's playing isn't asked
+        let again = copy_with(&e, &hl, &local, None, true, &|| panic!("asked for nothing"));
+        assert!(again.sent.is_empty() && again.waiting.is_empty());
+        assert!(Loaded::Map("de_a".into()).holds("de_a", true) && !Loaded::Map("de_a".into()).holds("de_a", false));
+        assert!(!Loaded::Stopped.holds("de_a", true) && Loaded::Unknown.holds("de_x", true));
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -1407,7 +1583,7 @@ mod tests {
         write_at(&hl.join("czero/maps/de_x.nav"), &nav_bytes(5, 20, 3000), 2 * HOUR);
         write_at(&srv.join("cstrike/maps/de_x.bsp"), &[0u8; 10], HOUR);
         let e = server(&srv, "czero");
-        let s = copy_with(&e, &hl, &local_navs(&hl, SystemTime::now()), None, true);
+        let s = copy_with(&e, &hl, &local_navs(&hl, SystemTime::now()), None, true, &|| Loaded::Stopped);
         assert_eq!(s.sent, ["de_x"]);
         assert_eq!(read_head(&srv.join("czero/maps/de_x.nav")).unwrap().bsp_size, Some(10), "the one made on CS 1.6's de_x");
         let _ = std::fs::remove_dir_all(&root);
