@@ -545,9 +545,73 @@ pub fn request_body(mode: PromptMode, fmt: u32, r: &ReplyReq) -> (&'static str, 
 /// Temperature and top_p for Loner-Strike's own model in a language (measured per language on the Full
 /// model, 2026-12-16; the game asks at 0.7 / 0.9, gm_botchat model_ask)
 pub fn sampling(lang: &str) -> (f64, f64) {
+    // (German, Spanish, Portuguese, Russian, Ukrainian, Polish at 0.4 with the example lines: judged good 13/12/15/13/5/13
+    // of 20, against 14/7/13/7/5/5 at 0.7 without them; English and Chinese were as good at 0.7, and keep their variety)
     match super::lang::code(lang).unwrap_or("en") {
-        _ => (0.7, 0.9),
+        "en" | "zh-CN" | "zh-TW" => (0.7, 0.9),
+        _ => (0.4, 0.9),
     }
+}
+
+/// How sure Loner-Strike's model has to be of a reply in a language for it to be said: its tokens' mean log
+/// chance at least `mean`, at most `low` of them below e^-3 (a word it had to guess), at most `words` words. Fit on
+/// the Full model's judged replies, 2026-12-16 (about 10% or fewer broken ones let through, every language but
+/// Ukrainian and Polish keeping well over half of the good ones); the rest get the written line.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Sure {
+    pub mean: f64,
+    pub low: f64,
+    pub words: usize,
+}
+
+pub fn sure(lang: &str) -> Sure {
+    let s = |mean, low, words| Sure { mean, low, words };
+    match super::lang::code(lang).unwrap_or("en") {
+        "en" => s(-1.8, 0.3, 30),
+        "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
+        "de" => s(-1.3, 0.15, 30),
+        "es" => s(-1.4, 0.15, 30),
+        "pt-BR" | "pt-PT" => s(-1.4, 0.2, 30),
+        "ru" => s(-1.3, 0.15, 30),
+        // (the model's Ukrainian and Polish are often broken even when it's sure of them: only its surest, and short
+        // Polish ones)
+        "uk" => s(-1.1, 0.1, 30),
+        "pl" => s(-1.2, 0.3, 6),
+        _ => s(-1.3, 0.15, 30),
+    }
+}
+
+/// Support-line phrasing ("talk to someone close"): right for a person who sounds really down (the game's own
+/// distress lines handle that), broken as the answer to "gg" or a laugh, where the model sometimes writes it
+const ADVICE: &[&str] = &[
+    "talk to someone", "someone close", "поговори с кем", "не держи в себе", "поговори з кимось", "habla con alguien", "alguien cercano",
+    "fala com alguém", "fala com alguem", "rede mit jemand", "sprich mit jemand", "porozmawiaj z kimś", "porozmawiaj z kims", "找人聊聊", "和朋友聊聊",
+];
+
+/// Whether a reply of Loner-Strike's model reads as a sound line: sure enough of it (`lps`: its tokens' log
+/// chances; none from an outside model, which is judged by its words alone), no word said three times over, no
+/// support line for a short line that isn't a cry for help (`message`: the line it answers)
+pub fn coherent(text: &str, lang: &str, lps: &[f64], message: &str) -> bool {
+    let low = super::lang::lower(text);
+    let words: Vec<&str> = low.split(|c: char| !c.is_alphanumeric()).filter(|w| w.chars().count() >= 2).collect();
+    if words.iter().any(|w| words.iter().filter(|x| *x == w).count() >= 3) {
+        return false;
+    }
+    if message.split_whitespace().count() <= 3 && ADVICE.iter().any(|a| low.contains(a)) {
+        return false;
+    }
+    if lps.is_empty() {
+        return true;
+    }
+    let s = sure(lang);
+    let mean = lps.iter().sum::<f64>() / lps.len() as f64;
+    let unsure = lps.iter().filter(|p| **p < -3.0).count() as f64 / lps.len() as f64;
+    mean >= s.mean && unsure <= s.low && text.split_whitespace().count() <= s.words
+}
+
+/// Each token's log chance in llama-server's answer (asked with n_probs), empty when it didn't say
+pub fn token_logprobs(v: &Value) -> Vec<f64> {
+    v["completion_probabilities"].as_array().map(|a| a.iter().filter_map(|t| t["logprob"].as_f64()).collect()).unwrap_or_default()
 }
 
 /// The generated text from llama-server's answer.
@@ -1293,6 +1357,7 @@ mod tests {
         assert_eq!(request_body(PromptMode::Trained, 9, &r).1["n_predict"], 80);
         // (as the game asks it)
         assert_eq!(request_body(PromptMode::Trained, 10, &r).1["temperature"], 0.7);
+        assert_eq!(request_body(PromptMode::Trained, 10, &ReplyReq { lang: "de".into(), ..r.clone() }).1["temperature"], 0.4);
         assert_eq!(request_body(PromptMode::Chat, 10, &r).1["temperature"], 0.9);
     }
 
@@ -1510,6 +1575,25 @@ mod tests {
         // (over 120 letters: cut at a break, on a letter)
         let long = t("да норм, только что с работы пришёл, сейчас поиграю пару карт и спать, завтра опять рано вставать, такая жизнь у меня уже полгода", "ru");
         assert!(long.as_deref().is_some_and(|l| l.chars().count() <= 120 && l.len() <= 200 && l.starts_with("да норм, только")), "{long:?}");
+    }
+
+    /// The coherence check: sure enough per language, no word three times, no support line for "gg"
+    #[test]
+    fn the_coherence_check() {
+        let sure_lps = vec![-0.2, -0.5, -1.0, -0.3];
+        let unsure_lps = vec![-0.2, -3.5, -4.0, -2.0, -1.0];
+        assert!(coherent("ok b", "en", &sure_lps, "rush b"));
+        assert!(!coherent("ok b", "ru", &unsure_lps, "раш б"));
+        assert!(coherent("ok b", "en", &[], "rush b"));
+        assert!(!coherent("да да да норм", "ru", &sure_lps, "как дела"));
+        assert!(!coherent("конечно. поговори с кем нибудь близким, не держи в себе", "ru", &sure_lps, "gg"));
+        assert!(coherent("поговори с кем нибудь близким", "ru", &sure_lps, "мне очень плохо, никто меня не слушает дома"));
+        // (Polish: only short ones)
+        assert!(coherent("juz lece na b", "pl", &sure_lps, "rush b"));
+        assert!(!coherent("nie mam nic oprocz klawiatury co z tego", "pl", &sure_lps, "ma ktoś deagla?"));
+        assert_eq!(sampling("ru"), (0.4, 0.9));
+        assert_eq!(sampling("en"), (0.7, 0.9));
+        assert_eq!(token_logprobs(&json!({"completion_probabilities": [{"logprob": -0.5}, {"logprob": -1.5}]})), vec![-0.5, -1.5]);
     }
 
     /// The trained model's card names the reply's language; chat models are told it in words
