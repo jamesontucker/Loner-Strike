@@ -35,6 +35,17 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **Final head gates (dcbeba54b + 1142398db fork-release.sh; LF tree synced):** plugins 36/37 clean, install-built 152 105/47/0, tsc 0;
   **cargo 2143 passed, only the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes),
   mcp_route_coverage + the three MCP question tests + career_plan_files / career_bench_files pass (gn13, 16:14-16:20).
+- **Installer test on testbench_windows (16:44-17:20; details and shots in ~/loner-strike-bench/windows-c13/README.md "c13 NSIS
+  installer test", shots/c13inst/):** public 1.1.0 (downloaded on the bench) into a non-default folder -> **c13 (A1CEA2A4...) finds it**
+  ("1.1.0 is already installed", the location page prefilled with that folder), same uninstall key, **Publisher Nanoshrine Interactive
+  LLC** (1.1.0: lonerstrike), **Loner-Strike wizard art** (sidebar, header logo) and the copyright footer; SmartScreen "Unknown publisher"
+  (unsigned, as CI); the app starts. Uninstall unticked ~3 s, data kept; **ticked ~20 s with the real voice pack (19,352 files; 1.1.0
+  took ~3.5 min)**, all gone incl. HKCU\Software\lonerstrike; `/S`, `uninstall /S` (data kept) and `/S /DELETEAPPDATA` (~13 s) as
+  expected. Findings (not blocking): an upgrade leaves files the new version doesn't ship (1.1.0's plugins/configs/gamemodes/help.txt
+  and linux/* stay, also after uninstall; the stale help.txt is copied into the game by setup::core::configs while c13 is installed,
+  unread) - clear $INSTDIR\resources in the NSIS pre-install hook; the exe's CompanyName still "lonerstrike". Throwaway standard
+  user c13test on the VM only (coordinator OK), removed with its profile and its 9 per-user tasks; checked net user, C:\Users, task
+  count 254 as before. vm.sh reaches NERV as `ssh nerv_root`.
 - Branch **cut13-120** in ~/loner-strike-120 off cut12-120 fbb0b1241 (ledger commits included). Merges (`--no-ff`), in order:
   1. fix6-120 **8909014b0** (clean: ls_plans.inc R-031, creatures.rs R-081, gm_botbuild paused-basebuilder fix). 2. linuxapp-120
   **3383a0fb9** (clean: B1-B13). 3. terrain-120 **cfe04dfdf** (clean). 4. editor-insights-120 **41b4b9e3a** (tools/editor.rs: terrain's
