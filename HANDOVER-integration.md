@@ -11,6 +11,27 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   c12's Linux app test build on the bench (~/linuxapp) used no bench brain (its game's cs.so is 5.30.0.1523-dev, GLIBC 2.7: a CI build);
   scripts/fork-release.sh packs only the CI run's linux32 artifact, and now (1142398db) also fails the release if any Linux .so in it is
   over those floors (tested: cs-c13.so passes, cs-c12g.so is refused with GLIBC_2.34 / GLIBCXX_3.4.29).
+- **Brain ls-120cut13 = 82312fc0** (~/regamedll-ls120inst, branch ls-120cut13: a fast-forward of ls-120cut12 53c71439 to track A's
+  ls-deathrace-c13 tip, a210-a219; nothing else changed in the brain since c12). **Windows F:\ls-dev\brain-cut13.dll F5AD12AC0C71**
+  (F:\ls-dev\c13\rgn13.cmd from rgn13.bundle in F:\ls-dev\rg120n3, MSBuild Release Win32 v143, RGDONE 0; track A's own build of the same
+  tip: brain-drace-c13f 103165a1); **Linux ~/int120-c13/cs-c13.so 898EF4D603DF** (bench, debian:11-slim docker with build.yml's apt
+  and cmake steps from a full clone of ls-120cut13, --cpus 2, -j2; glibc_test.sh OK; 5.30.0.2472-dev; copy ~/c11ls/cs-c13.so).
+  install-c13.ps1 takes brain-cut13 (-OldBrain keeps cut12b BFF8B6BB832D).
+- **Brain gates:** **Last Stand on the bench** (~/c11ls/bench13.sh + ls13more.sh, ~/lstand/run.sh, 12 bots, Normal, side by side; c12 =
+  cs-c12g + c12 plugins (cfb962c88 on srvB for runs 2-3), c13 = cs-c13 + c13 plugins (p13 = cut13-120 plugins/); waves held, 3 runs an arm):
+  **ls_lab c12 9 / 4 / 4, c13 8 / 8 / 8; ls_outpost c12 8 / 9 / 10, c13 9 / 8 / 10**; AMXX error logs empty in all 12 (outputs
+  ~/lstand/out/c13g_*). **Fliers** (fly13.sh = fly12's method on c13, ls_lab air spawners, waves 12-16, 2 runs; flyan.py --out
+  ~/c11ls/fly): 66 spawned (c12 68), engaged within 20 s 100 % (99 %), **killed by bots 95 % of those not swept away (c12 94 %, bar
+  96 %)**, inside geometry 0 of 3539 hull checks, removed stuck 0, errors 0; waves held 10 and 9. **PC** (ord13.mjs/gord13.ps1, c13
+  test binary in F:\ls-dev\c13\texe, zz-upd 127.0.0.1 -nomaster, 16 bots): **Death Race the app's way (drinst)**: mode-deathrace marked
+  old -> apply-updates installed it (modes.ini line, the six plugins), the three maps with bsp/nav/lsv/res/**lsdr**; on cut13
+  **simple 2 rounds (stuck 244/5046; c12 0 rounds in 4 min), toronto 1 (686/4943; c12 2, 942/5059), seaside 2 (136/4142; c12 2,
+  168/3968)**, error logs none. **regc13 (cut12b vs cut13, stuck bot-seconds):** ls_outpost 567/5039 vs 580/4854; ls_lab 707/4886 vs
+  638/4817; de_dust2 0/2928 r3 k38 vs 14/3639 r3 k43; deathrun_temple 302/1256 vs 345/1760 r1; error logs none.
+- **NSIS bundle from 1142398db: Loner-Strike_1.1.0_x64-setup.exe 110,230,155 B, sha256 A1CEA2A4E6168E6AEC77889C6A963C6D09C2F48E3B316BFBC1D06A9BD3274F7F**
+  (copy F:\ls-dev\c13\Loner-Strike_1.1.0_x64-setup-c13-1142398db.exe; the six sidecars dumpbin-clean). **Package exe 93CB9C4A4E61**
+  (dcbeba54b), install-c13 -Check ready. Superseded: package 89AB59B952E6 (7b8121991), NSIS 5ACA6BB83D7F (fb816366f), a 7b8121991 NSIS
+  stopped at tauri build (plugins changed under it).
 - Branch **cut13-120** in ~/loner-strike-120 off cut12-120 fbb0b1241 (ledger commits included). Merges (`--no-ff`), in order:
   1. fix6-120 **8909014b0** (clean: ls_plans.inc R-031, creatures.rs R-081, gm_botbuild paused-basebuilder fix). 2. linuxapp-120
   **3383a0fb9** (clean: B1-B13). 3. terrain-120 **cfe04dfdf** (clean). 4. editor-insights-120 **41b4b9e3a** (tools/editor.rs: terrain's
