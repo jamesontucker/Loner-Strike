@@ -2212,7 +2212,12 @@ pub fn loaded_map(e: &Entry) -> crate::navs::Loaded {
 
 /// Maps waiting to go into servers running here (navs::Loaded), by server id, and whether the
 /// thread that sends them is on (both under the one lock, so a map noted as it ends isn't missed).
-static NAVS_WAITING: Mutex<(Option<HashMap<String, std::collections::BTreeSet<String>>>, bool)> = Mutex::new((None, false));
+static NAVS_WAITING: Mutex<NavsWaiting> = Mutex::new(NavsWaiting { maps: None, sending: false });
+
+struct NavsWaiting {
+    maps: Option<HashMap<String, std::collections::BTreeSet<String>>>,
+    sending: bool,
+}
 /// How often the waiting maps are tried, and the longest they're tried for (after that, a
 /// server's next start sends them, or the next nav pack run).
 const NAVS_RETRY_EVERY: Duration = Duration::from_secs(15);
@@ -2224,9 +2229,9 @@ pub fn navs_wait(id: &str, maps: &[String]) {
         return;
     }
     let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
-    w.0.get_or_insert_with(HashMap::new).entry(id.to_string()).or_default().extend(maps.iter().map(|m| m.to_lowercase()));
-    if !w.1 {
-        w.1 = true;
+    w.maps.get_or_insert_with(HashMap::new).entry(id.to_string()).or_default().extend(maps.iter().map(|m| m.to_lowercase()));
+    if !w.sending {
+        w.sending = true;
         std::thread::spawn(send_waiting_navs);
     }
 }
@@ -2239,10 +2244,10 @@ fn send_waiting_navs() {
         std::thread::sleep(NAVS_RETRY_EVERY);
         let now: Vec<(String, Vec<String>)> = {
             let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
-            let list = w.0.get_or_insert_with(HashMap::new);
+            let list = w.maps.get_or_insert_with(HashMap::new);
             if list.is_empty() || Instant::now() >= until {
                 list.clear();
-                w.1 = false;
+                w.sending = false;
                 return;
             }
             list.iter().map(|(id, maps)| (id.clone(), maps.iter().cloned().collect())).collect()
@@ -2259,7 +2264,7 @@ fn send_waiting_navs() {
                 }
             }
             let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
-            let list = w.0.get_or_insert_with(HashMap::new);
+            let list = w.maps.get_or_insert_with(HashMap::new);
             // (only the maps tried now: one noted meanwhile stays)
             if let Some(left) = list.get_mut(&id) {
                 for m in &maps {
