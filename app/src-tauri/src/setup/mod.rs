@@ -765,6 +765,10 @@ pub fn run_install(job: &Job, plan: &InstallPlan, res: &Path, store: Option<Arc<
     WATCH_GAME.store(!plan.install.dedicated && !cfg!(test), std::sync::atomic::Ordering::Relaxed);
     let r = plan.games.iter().try_for_each(|g| install_game(job, plan, &ctx, g).map(|_| ()));
     WATCH_GAME.store(false, std::sync::atomic::Ordering::Relaxed);
+    // (the player's game set up: its bots' ready-made navs now, not at the next six-hourly run; H3)
+    if !plan.install.dedicated {
+        crate::navpack::kick();
+    }
     match r {
         Ok(()) => job.complete(),
         Err(e) => job.fail(&e),
@@ -1114,7 +1118,7 @@ mod wait_tests {
 /// (comparison tests then skip).
 #[cfg(test)]
 pub fn test_python(script: &str) -> Option<String> {
-    let out = std::process::Command::new("python3").arg("-c").arg(script).output().ok()?;
+    let out = crate::sys::host_command("python3").arg("-c").arg(script).output().ok()?;
     if !out.status.success() {
         panic!("python failed: {}", String::from_utf8_lossy(&out.stderr));
     }

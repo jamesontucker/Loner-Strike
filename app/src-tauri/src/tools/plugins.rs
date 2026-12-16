@@ -670,11 +670,11 @@ pub fn reveal(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
         return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntMore", "That file isn't there any more.").en().into());
     }
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(format!("/select,{}", path.display())).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(format!("/select,{}", path.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(path.parent().unwrap_or(&path)).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(path.parent().unwrap_or(&path)).spawn().map(crate::sys::reap);
     r.map(|_| json!({"ok": true})).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntShowTheFolder", "Couldn't show the folder ({{reason}}).").arg("reason", &e).en())
 }
 

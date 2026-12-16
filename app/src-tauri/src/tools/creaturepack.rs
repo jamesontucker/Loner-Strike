@@ -2505,7 +2505,7 @@ mod tests {
             std::fs::create_dir_all(pk.join("creatures")).unwrap();
             std::fs::write(pk.join("creatures/creatures.ini"), "[gb11.x]\n").unwrap();
             let tp = dir.join("p.tar");
-            assert!(std::process::Command::new("/usr/bin/tar").arg("-cf").arg(&tp).arg("-C").arg(&pk).arg(".").status().unwrap().success());
+            assert!(crate::sys::host_command("/usr/bin/tar").arg("-cf").arg(&tp).arg("-C").arg(&pk).arg(".").status().unwrap().success());
             let out = fresh("o6");
             assert!(crate::archive::extract(&tp, &out, 1 << 20).unwrap_err().contains("come as .zip"));
             assert!(!out.join("creatures/creatures.ini").exists());
@@ -2595,7 +2595,7 @@ mod tests {
             std::fs::write(pk.join("creatures.ini.bak"), "[gb11.x]\nhp = 1\n").unwrap();
             let tp = dir.join("twin.tar");
             // the same entry twice under two spellings of one path
-            assert!(std::process::Command::new("/usr/bin/tar")
+            assert!(crate::sys::host_command("/usr/bin/tar")
                 .arg("-cf").arg(&tp).arg("-C").arg(&pk)
                 // (bsdtar's -s; GNU tar on Linux calls it --transform)
                 .args(if cfg!(target_os = "linux") { vec!["--transform=s,^creatures.ini.bak,a/CREATURES.INI,"] } else { vec!["-s", ",^creatures.ini.bak,a/CREATURES.INI,"] })

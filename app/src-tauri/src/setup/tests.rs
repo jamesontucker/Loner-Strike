@@ -193,7 +193,7 @@ fn edited_configs_are_kept() {
     rec.data.extra.remove("config_hashes");
     rec.save().unwrap();
     // (0.1.2's own file from the repo's history, when it's there)
-    let old_botchat = std::process::Command::new("git")
+    let old_botchat = crate::sys::host_command("git")
         .args(["show", "v0.1.2:plugins/configs/gamemodes/botchat.ini"])
         .current_dir(&res)
         .output()

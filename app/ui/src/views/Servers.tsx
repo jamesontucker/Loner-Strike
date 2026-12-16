@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { getJson, getJsonAt, ON_COMPUTER_ONLY, ON_THIS_COMPUTER, postJson, useActions, useOnce, usePoll } from "../api";
 import { ownMaps, reloadServers } from "../queries";
 import { useDirty, useDirtyStore, useNav } from "../store";
+import { gameTitle } from "../games";
 import { restartPending, serverAddress, serverHost, type AppInfo, type MapInfo, type Online, type ServerInfo, type ServerList } from "../types";
 import { HostingGuide, SizingTable, troubleFor } from "./HostingGuide";
 import { copyText } from "../api";
@@ -375,9 +376,14 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     for (const s of waiting) await updateNow(s);
   }, tr("servers:servers.updatingServers"));
   const installed = (scan?.installs ?? []).flatMap((i) => i.games.filter((g) => g.installed).map((g) => g.id));
+  // the games found, Loner-Strike in them or not (a server is made from one that has it)
+  const found = (scan?.installs ?? []).flatMap((i) => i.games.map((g) => g.id));
   // B-W1 (c13 Windows bench): a server is made from the player's own game, so without one the page
   // says so up front (with where to get it) rather than offering a form that's refused at the end
   const noGame = !!scan && installed.length === 0;
+  // H1 (c13 Arch bench): a game found but not set up yet is told apart from no game at all
+  const notSetUp = noGame && found.length > 0;
+  const openSetup = useNav((st) => st.setSetupOpen);
   noGameRef.current = noGame;
   // your own servers, and ones friends shared with you (control/)
   const own = (list?.servers ?? []).filter((s) => !s.shared);
@@ -387,12 +393,24 @@ export function Servers({ scan, list, loadError, onOpen, onChanged }: { scan: Sc
     <div className="stack">
       <SectionHead docs="servers" title={tr("servers:servers.servers")} note={tr("servers:servers.optionalDedicatedServersThatRun", { RUNS_WHILE: RUNS_WHILE() })}>
         {ON_THIS_COMPUTER && <button className="btn" onClick={() => setAddingShared("")} title={tr("servers:servers.pasteAModeratorOrAdmin")}>{tr("servers:servers.addASharedServer")}</button>}
-        {ON_THIS_COMPUTER && <button className="btn primary" disabled={noGame} title={noGame ? tr("servers:servers.needsGame") : undefined} onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
+        {ON_THIS_COMPUTER && <button className="btn primary" disabled={noGame} title={notSetUp ? tr("servers:servers.needsSetup") : noGame ? tr("servers:servers.needsGame") : undefined} onClick={() => setCreating(true)}>{tr("servers:servers.newServer")}</button>}
       </SectionHead>
 
       {!list && (loadError ? <LoadError text={tr("servers:servers.couldntLoadYourServers")} onRetry={() => void reloadServers()} /> : <Skeleton rows={4} />)}
 
-      {noGame && <NoGameHelp title={tr("servers:servers.noGameTitle")} need={tr("servers:servers.needsGameLong")} />}
+      {notSetUp ? (
+        <section className="panel" data-testid="host-not-set-up">
+          <h3>{tr("servers:servers.notSetUpTitle")}</h3>
+          <p className="measure">{tr("servers:servers.notSetUpText", { game: gameTitle(found[0]) })}</p>
+          {ON_THIS_COMPUTER && (
+            <div className="row">
+              <button className="btn primary" onClick={() => openSetup(true)}>{tr("servers:servers.setItUp")}</button>
+            </div>
+          )}
+        </section>
+      ) : (
+        noGame && <NoGameHelp title={tr("servers:servers.noGameTitle")} need={tr("servers:servers.needsGameLong")} />
+      )}
 
       {list && own.length === 0 && !noGame && (
         <div className="panel">

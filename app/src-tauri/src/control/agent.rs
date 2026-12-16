@@ -401,7 +401,7 @@ mod tests {
     fn scripts_parse() {
         use std::io::Write;
         for sh in [install_sh("friday", "czero", 9091), format!("{}true", remove_sh("friday", true))] {
-            let mut p = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
+            let mut p = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             assert!(p.wait().unwrap().success(), "{sh}");
         }

@@ -1100,7 +1100,7 @@ mod tests {
     /// came (another server's setup may be about to name it)
     #[test]
     fn a_linux_machine_keeps_only_the_models_its_units_name() {
-        let Ok(probe) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg("true").status() else { return };
+        let Ok(probe) = crate::sys::host_command(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg("true").status() else { return };
         assert!(probe.success());
         let dir = scratch("prune");
         let (models, units) = (dir.join("models"), dir.join("units"));
@@ -1117,7 +1117,7 @@ mod tests {
             "set -eu\nsudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\ncd \"{m}\" && touch -t 202001010000 light.gguf full.gguf ggml-base.en.bin ggml-base.bin going.gguf.part notes.txt\n{}",
             prune_in_sh(&m, &["*.gguf", "ggml-*.bin"], &unix(&units))
         );
-        let out = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg(&sh).output().unwrap();
+        let out = crate::sys::host_command(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-c").arg(&sh).output().unwrap();
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         let left = |f: &str| models.join(f).exists();
         assert!(!left("light.gguf") && !left("ggml-base.en.bin"), "the ones no unit names go");

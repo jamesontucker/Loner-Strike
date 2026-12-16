@@ -93,7 +93,7 @@ fn read_gpu() -> Option<Gpu> {
 #[cfg(all(unix, not(target_os = "macos")))]
 fn read_gpu() -> Option<Gpu> {
     // NVIDIA: its own tool; AMD: the driver's memory count (no name there: the card's PCI name)
-    let out = std::process::Command::new("nvidia-smi").args(["--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).output();
+    let out = crate::sys::host_command("nvidia-smi").args(["--query-gpu=name,memory.total", "--format=csv,noheader,nounits"]).output();
     if let Some(o) = out.ok().filter(|o| o.status.success()) {
         let t = String::from_utf8_lossy(&o.stdout);
         if let Some((name, mib)) = t.lines().next().and_then(|l| l.rsplit_once(',')) {

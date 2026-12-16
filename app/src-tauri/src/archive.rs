@@ -1294,12 +1294,12 @@ mod tests {
         std::fs::write(r.join("in/maps/gg_a.bsp"), b"abc").unwrap();
         std::fs::write(r.join("in/maps/gg_a.txt"), b"hello").unwrap();
         let archive = r.join("a.7z");
-        let made = std::process::Command::new(&sz).args(["a", "-bso0", "-bsp0"]).arg(&archive).arg(r.join("in/maps")).status().unwrap();
+        let made = crate::sys::host_command(&sz).args(["a", "-bso0", "-bsp0"]).arg(&archive).arg(r.join("in/maps")).status().unwrap();
         assert!(made.success());
         assert_eq!(seven_zip_listing(&sz, &archive), Some((8, false, 3)), "maps/ and its two files");
         let dest = r.join("out");
         std::fs::create_dir_all(&dest).unwrap();
-        let ok = std::process::Command::new(&sz).args(seven_zip_x_args(&dest)).arg(&archive).status().unwrap();
+        let ok = crate::sys::host_command(&sz).args(seven_zip_x_args(&dest)).arg(&archive).status().unwrap();
         assert!(ok.success());
         assert_eq!(std::fs::read(dest.join("maps/gg_a.txt")).unwrap(), b"hello");
         let _ = std::fs::remove_dir_all(&r);

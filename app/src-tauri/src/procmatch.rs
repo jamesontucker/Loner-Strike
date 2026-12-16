@@ -265,7 +265,7 @@ mod tests {
     #[test]
     fn ends_only_the_process_it_started() {
         let exe = Path::new("/bin/sleep");
-        let mut child = std::process::Command::new(exe).arg("30").spawn().unwrap();
+        let mut child = crate::sys::host_command(exe).arg("30").spawn().unwrap();
         let pid = child.id();
         std::thread::sleep(std::time::Duration::from_millis(300));
         let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();

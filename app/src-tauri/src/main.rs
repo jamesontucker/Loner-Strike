@@ -4,6 +4,7 @@
 
 mod admins;
 mod app_api;
+mod linuxdesktop; // the app on a Linux desktop: its menu entry, its window name, loner-strike:// links
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
 mod botvoice; // 2.0.0: bots talk on the game's voice chat in invented voices (the pack, live lines)
 mod botmemory; // 2.0.0: what bots remember about you (memory step 1; the What bots remember page)
@@ -107,6 +108,9 @@ fn main() {
         return mcp::stdio::run();
     }
 
+    // Linux: the window's name matches its menu entry, for its icon on Wayland (linuxdesktop.rs)
+    #[cfg(target_os = "linux")]
+    linuxdesktop::set_program_name();
     // Windows: crashed servers exit at once instead of waiting behind a dialog (sys.rs)
     sys::quiet_crash_dialogs();
     // and a server kept running after it closes doesn't hold on to the app's output (sys.rs)
@@ -592,10 +596,13 @@ fn mac_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
 fn deep_links(app: &tauri::App) {
     use tauri::Manager;
     use tauri_plugin_deep_link::DeepLinkExt;
-    #[cfg(any(windows, target_os = "linux"))]
+    #[cfg(windows)]
     if let Err(e) = app.deep_link().register_all() {
         eprintln!("couldn't register {}:// links: {e}", deeplink::SCHEME);
     }
+    // (Linux: only the AppImage registers, with the computer's own programs: linuxdesktop.rs)
+    #[cfg(target_os = "linux")]
+    std::thread::spawn(linuxdesktop::register);
     let nudge = |h: &tauri::AppHandle, links: Vec<String>| {
         if deeplink::open(&links) {
             // (hidden in the tray: back first; a Career notification's link lands here too)
@@ -628,7 +635,7 @@ fn menu_clicked(app: &tauri::AppHandle, id: &str) {
     }
     if let Some(url) = link {
         #[cfg(target_os = "macos")]
-        let _ = std::process::Command::new("open").arg(url).spawn().map(crate::sys::reap);
+        let _ = crate::sys::host_command("open").arg(url).spawn().map(crate::sys::reap);
         let _ = url;
         return;
     }

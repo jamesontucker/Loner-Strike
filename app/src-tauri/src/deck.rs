@@ -71,7 +71,7 @@ async fn api_deck_set(headers: HeaderMap, Json(req): Json<DeckReq>) -> Reply {
 /// Steam's on-screen keyboard, from the Steam that's running (none running: nothing starts).
 #[cfg(target_os = "linux")]
 fn open_keyboard() -> Result<(), String> {
-    let mut cmd = std::process::Command::new("steam");
+    let mut cmd = crate::sys::host_command("steam");
     cmd.args(["-ifrunning", "steam://open/keyboard"]);
     cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
     cmd.spawn().map(crate::sys::reap).map_err(|e| e.to_string())

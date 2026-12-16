@@ -382,7 +382,17 @@ async fn with_target(req: Request, next: Next) -> Response {
     }
     let id2 = id.clone();
     let writes_files = writes_files(path);
-    let game = tokio::task::spawn_blocking(move || crate::servers::game_for(&id, || None)).await.ok().flatten();
+    let (game, being_made) = tokio::task::spawn_blocking(move || {
+        let g = crate::servers::game_for(&id, || None);
+        // (there, but not ready yet: a new server being set up, or one being made again)
+        let made = g.is_none() && crate::servers::get(&id).is_some_and(|e| !e.ready);
+        (g, made)
+    })
+    .await
+    .unwrap_or((None, false));
+    if being_made {
+        return setting_up_reply(path);
+    }
     match game {
         Some(g) => {
             let remote = g.remote.is_some();
@@ -406,6 +416,18 @@ async fn with_target(req: Request, next: Next) -> Response {
         }
         None => (StatusCode::NOT_FOUND, axum::Json(serde_json::json!({"online": false, "error": crate::i18n::Msg::new("server.serverIsntMoreIsnt", "That server isn't there any more, or isn't set up yet.").en(), "reason": crate::i18n::Msg::new("crashes.serverIsntMore", "That server isn't there any more.").en()}))).into_response(),
     }
+}
+
+/// The answer for a server that's being set up (H2, c13 Arch bench: its page said "Lost contact
+/// with Loner-Strike, restart the app" while its setup ran, because the live check got a 404). The
+/// live check gets a plain "not running, setting up"; anything else about the server says it's
+/// being set up and to wait.
+pub(crate) fn setting_up_reply(path: &str) -> Response {
+    let why = crate::i18n::Msg::new("server.beingSetUp", "This server is being set up. It can start once setup finishes.").en();
+    if path == "/api/state" {
+        return (StatusCode::OK, axum::Json(serde_json::json!({"online": false, "setting_up": true, "reason": why}))).into_response();
+    }
+    (StatusCode::CONFLICT, axum::Json(serde_json::json!({"online": false, "setting_up": true, "error": why, "reason": why}))).into_response()
 }
 
 /// Serves the UI files; unknown paths get index.html (the app routes on the client).
@@ -594,6 +616,22 @@ pub async fn serve(state: Shared, listener: std::net::TcpListener) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// H2 (c13 Arch bench): a server being set up answers the live check as "setting up" (200, not
+    /// online), so its page shows its setup instead of "Lost contact with Loner-Strike"
+    #[tokio::test]
+    async fn a_server_being_set_up_says_so() {
+        let body = |r: Response| async move { serde_json::from_slice::<serde_json::Value>(&axum::body::to_bytes(r.into_body(), 1 << 20).await.unwrap()).unwrap() };
+        let r = setting_up_reply("/api/state");
+        assert_eq!(r.status(), StatusCode::OK);
+        let v = body(r).await;
+        assert_eq!(v["online"], false);
+        assert_eq!(v["setting_up"], true);
+        assert!(v["reason"].as_str().is_some_and(|w| w.contains("being set up")));
+        let r = setting_up_reply("/api/maps");
+        assert_eq!(r.status(), StatusCode::CONFLICT);
+        assert!(body(r).await["error"].as_str().is_some_and(|w| w.contains("being set up")));
+    }
 
     #[test]
     fn gzip_once() {

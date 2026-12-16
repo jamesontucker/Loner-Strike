@@ -1425,7 +1425,7 @@ mod tests {
     /// Every generated script is valid shell (bash -n), in each mode.
     #[test]
     fn scripts_parse() {
-        if cfg!(windows) || std::process::Command::new("bash").arg("--version").output().is_err() {
+        if cfg!(windows) || crate::sys::host_command("bash").arg("--version").output().is_err() {
             return;
         }
         let s = Settings { enabled: true, domain: "status.example.com".into(), origins: vec!["https://example.com".into()], counter: true, mode: "caddy".into(), port: Some(8090), own_tunnel: false, fastdl: false };
@@ -1435,7 +1435,7 @@ mod tests {
                    install_sh("pub", &Settings { fastdl: true, ..s.clone() }, 8090, 27016, None, [Some("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), None], "play.example.com", "czero"),
                    install_sh("pub", &Settings { domain: String::new(), origins: vec![], counter: false, ..s.clone() }, 8090, 27016, None, [Some("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), None], "", "cstrike"), off_sh("pub"), remove_sh("pub")] {
             use std::io::Write;
-            let mut c = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().unwrap();
+            let mut c = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().unwrap();
             c.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             let out = c.wait_with_output().unwrap();
             assert!(out.status.success(), "{}\n{sh}", String::from_utf8_lossy(&out.stderr));
@@ -1449,7 +1449,7 @@ mod tests {
     #[test]
     fn python_service() {
         let py = if cfg!(windows) { "python" } else { "python3" };
-        if std::process::Command::new(py).arg("--version").output().is_err() {
+        if crate::sys::host_command(py).arg("--version").output().is_err() {
             eprintln!("no {py} here: skipping the service's own checks");
             return;
         }
@@ -1457,7 +1457,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("status.py");
         std::fs::write(&file, STATUS_PY).unwrap();
-        let out = std::process::Command::new(py).arg("-m").arg("py_compile").arg(&file).output().unwrap();
+        let out = crate::sys::host_command(py).arg("-m").arg("py_compile").arg(&file).output().unwrap();
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         let test = r#"
 import importlib.util, json, sys
@@ -1541,7 +1541,7 @@ assert all(m.downloadable(p) for p in ["maps/de_x.bsp", "maps/de_x.res", "sound/
 assert not any(m.downloadable(p) for p in ["server.cfg", "addons/amxmodx/configs/users.ini", "maps/../server.cfg", "maps/.x.bsp", "dlls/mp.dll", "maps/x.nav", "sub/custom.wad", "", "maps/", "maps//x.bsp", "logs/L1.log", "sound/x.wav;rm"])
 print(json.dumps([m.parse_info(new), m.parse_info(old), m.parse_info(oldmod), m.parse_info(b"I\x30cut"), m.parse_info(b"")]))
 "#;
-        let out = std::process::Command::new(py).arg("-c").arg(test).arg(&file).output().unwrap();
+        let out = crate::sys::host_command(py).arg("-c").arg(test).arg(&file).output().unwrap();
         let _ = std::fs::remove_dir_all(&dir);
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         let v: Value = serde_json::from_slice(&out.stdout).unwrap();

@@ -114,7 +114,11 @@
     "joiningBusy": "Joining…",
     "noGameTitle": "Hosting needs the game",
     "needsGame": "Servers are made from your own copy of Counter-Strike 1.6 or Condition Zero: get the game first.",
-    "needsGameLong": "A server is made from your own copy of Counter-Strike 1.6 or Condition Zero, and you join it with that game, so Loner-Strike needs it on this computer first. It couldn't find either one here."
+    "needsGameLong": "A server is made from your own copy of Counter-Strike 1.6 or Condition Zero, and you join it with that game, so Loner-Strike needs it on this computer first. It couldn't find either one here.",
+    "needsSetup": "Set up Loner-Strike in your game first: servers are made from it.",
+    "notSetUpTitle": "Set up Loner-Strike first",
+    "notSetUpText": "Loner-Strike found {{game}}, but it isn't set up there yet. A server is made from your game with Loner-Strike in it (its modes, plugins and maps), so set it up first, then make a server here.",
+    "setItUp": "Set it up"
   },
   "lockedFor": {
     "adminsOnly": "Admins only",

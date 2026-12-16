@@ -480,11 +480,11 @@ mod tests {
         std::fs::create_dir_all(g.join("addons/reunion")).unwrap();
         let py = root.join("lsreunion");
         std::fs::write(&py, check_py()).unwrap();
-        let Ok(v) = std::process::Command::new("python3").arg("--version").output() else { return };
+        let Ok(v) = crate::sys::host_command("python3").arg("--version").output() else { return };
         if !v.status.success() {
             return;
         }
-        let safe = || std::process::Command::new("python3").arg(&py).arg(&root).arg("cstrike").output().unwrap().status.success();
+        let safe = || crate::sys::host_command("python3").arg(&py).arg(&root).arg("cstrike").output().unwrap().status.success();
         let ours = cfg_to_write(None).unwrap();
         let bad = ours.replace("cid_RevEmu = 2", "cid_RevEmu = 1");
         // Reunion not loaded: nothing to check, whatever's there

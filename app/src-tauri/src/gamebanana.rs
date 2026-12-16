@@ -1335,7 +1335,10 @@ impl MapStore {
             let _g = RECORDS.lock().unwrap_or_else(|e| e.into_inner());
             let mut rec = self.records();
             let r = rec.remove(&mod_id.to_string()).ok_or_else(|| StoreError::Bad("That download isn't installed from the app.".into()))?;
-            // files another download also needs stay
+            // files another download also needs stay; one it only shared (it was here already when
+            // that one came in) becomes its own now, so it goes when that one does (U3, c13 Arch
+            // bench: two kart maps' sounds, a skybox and a wad stayed after both were removed)
+            hand_over_shared(&mut rec, &r);
             let needed: HashSet<String> = rec
                 .values()
                 .flat_map(|o| o["files"].as_array().into_iter().flatten().chain(o["shared"].as_array().into_iter().flatten()))
@@ -1383,6 +1386,34 @@ impl MapStore {
         *self.maps_cache.lock().unwrap() = None;
         let (kept, gone): (Vec<String>, Vec<String>) = maps.into_iter().partition(|m| crate::maps::ships_with_app(m));
         Ok((gone, kept))
+    }
+}
+
+/// A download being removed (`gone`): each file it put in that another download only shared becomes
+/// that one's own (out of its "shared", into its "files", with the file's hash), the first such one.
+fn hand_over_shared(rec: &mut serde_json::Map<String, Value>, gone: &Value) {
+    let low = |v: &Value| s(v).to_lowercase();
+    for dest in gone["files"].as_array().into_iter().flatten() {
+        let key = low(dest);
+        // (another download owns it as well: nothing to hand over)
+        if rec.values().any(|o| o["files"].as_array().is_some_and(|f| f.iter().any(|x| low(x) == key))) {
+            continue;
+        }
+        let Some(other) = rec.values_mut().find(|o| o["shared"].as_array().is_some_and(|f| f.iter().any(|x| low(x) == key))) else { continue };
+        let name = other["shared"].as_array().and_then(|f| f.iter().find(|x| low(x) == key)).cloned().unwrap_or_else(|| dest.clone());
+        if let Some(shared) = other["shared"].as_array_mut() {
+            shared.retain(|x| low(x) != key);
+        }
+        match other["files"].as_array_mut() {
+            Some(files) => files.push(name.clone()),
+            None => other["files"] = Value::from(vec![name.clone()]),
+        }
+        if let Some(h) = gone["hashes"].get(s(dest)) {
+            if !other["hashes"].is_object() {
+                other["hashes"] = json!({});
+            }
+            other["hashes"][s(&name)] = h.clone();
+        }
     }
 }
 
@@ -1644,6 +1675,12 @@ mod tests {
         assert!(hl.join("liblist.gam").exists());
         assert!(store.uninstall_section("maps", 1).is_err());
         assert!(store.records().contains_key("2"));
+        // U3: B only shared the wad, but with A gone it's B's own, so it goes with B
+        assert!(store.records()["2"]["files"].as_array().unwrap().iter().any(|f| f == "shared.wad"));
+        assert!(store.records()["2"]["shared"].as_array().unwrap().is_empty());
+        assert_eq!(store.uninstall_section("maps", 2).unwrap(), json!({"maps": ["de_b"]}));
+        assert!(!hl.join("cstrike/shared.wad").exists() && !hl.join("cstrike/maps/de_b.bsp").exists());
+        assert!(hl.join("liblist.gam").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 

@@ -62,7 +62,8 @@ fn linux_tool_command(exe: &std::path::Path) -> std::process::Command {
             libs.extend(["lib/i386-linux-gnu", "usr/lib/i386-linux-gnu"].map(|l| rt.join(l)).into_iter().filter(|p| p.is_dir()));
         }
     }
-    if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
+    // (the person's own, never the AppImage's: sys::host_var)
+    if let Some(old) = crate::sys::host_var("LD_LIBRARY_PATH") {
         libs.extend(std::env::split_paths(&old));
     }
     let mut c = crate::sys::command(exe);
@@ -737,7 +738,7 @@ mod tests {
     #[test]
     fn editable_files_before_notes() {
         for (name, hash) in SHIPPED_BEFORE {
-            let out = std::process::Command::new("git")
+            let out = crate::sys::host_command("git")
                 .args(["show", &format!("v0.1.2:plugins/configs/gamemodes/{name}")])
                 .current_dir(super::super::repo_root())
                 .output();

@@ -916,16 +916,16 @@ async fn api_folder(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
             .unwrap_or_else(|| e.dir.join(&e.game));
         #[cfg(target_os = "macos")]
         let r = match &demo {
-            Some(p) => std::process::Command::new("open").arg("-R").arg(p).spawn().map(crate::sys::reap),
-            None => std::process::Command::new("open").arg(&dir).spawn().map(crate::sys::reap),
+            Some(p) => crate::sys::host_command("open").arg("-R").arg(p).spawn().map(crate::sys::reap),
+            None => crate::sys::host_command("open").arg(&dir).spawn().map(crate::sys::reap),
         };
         #[cfg(windows)]
         let r = match &demo {
-            Some(p) => std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap),
-            None => std::process::Command::new("explorer").arg(&dir).spawn().map(crate::sys::reap),
+            Some(p) => crate::sys::host_command("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap),
+            None => crate::sys::host_command("explorer").arg(&dir).spawn().map(crate::sys::reap),
         };
         #[cfg(not(any(target_os = "macos", windows)))]
-        let r = std::process::Command::new("xdg-open").arg(demo.as_ref().and_then(|p| p.parent()).unwrap_or(&dir)).spawn().map(crate::sys::reap);
+        let r = crate::sys::host_command("xdg-open").arg(demo.as_ref().and_then(|p| p.parent()).unwrap_or(&dir)).spawn().map(crate::sys::reap);
         r.map(|_| json!({"ok": true})).map_err(|err| crate::i18n::Msg::new("hltv.couldntOpenTheFolder", "Couldn't open the folder ({{reason}}).").arg("reason", &err).en())
     })
     .await

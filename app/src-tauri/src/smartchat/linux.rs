@@ -631,7 +631,7 @@ mod tests {
         if cfg!(windows) && !std::path::Path::new(exe).exists() {
             return None;
         }
-        let mut c = std::process::Command::new(exe).args(args).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().ok()?;
+        let mut c = crate::sys::host_command(exe).args(args).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().ok()?;
         c.stdin.take()?.write_all(stdin.as_bytes()).ok()?;
         let out = c.wait_with_output().ok()?;
         Some(String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr))

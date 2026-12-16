@@ -136,9 +136,75 @@ pub fn old_panel_dir() -> Option<PathBuf> {
 /// Copies `from` to `to` if `to` doesn't exist yet (one-time move from the old panel).
 /// Writes a file so readers only ever see the old or the new version: a temporary
 /// file beside it (unique to this write), then renamed over it.
+// ---- Remove everything under way ---------------------------------------------------------------
+#[cfg(not(test))]
+static REMOVING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+// (a test's own: tests share the process, and one test's removal must not hold back the others' writes)
+#[cfg(test)]
+thread_local!(static REMOVING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) });
+
+/// Remove everything has started: nothing more is written into the app's own folders (U2, c13 Arch
+/// bench: settings.json was written again while the folder was being deleted, so it stayed).
+pub fn start_removing() {
+    #[cfg(not(test))]
+    REMOVING.store(true, std::sync::atomic::Ordering::SeqCst);
+    #[cfg(test)]
+    REMOVING.with(|r| r.set(true));
+}
+
+pub fn removing() -> bool {
+    #[cfg(not(test))]
+    return REMOVING.load(std::sync::atomic::Ordering::SeqCst);
+    #[cfg(test)]
+    REMOVING.with(|r| r.get())
+}
+
+/// A file in one of the app's own folders while Remove everything runs: not written.
+pub fn held_back(path: &Path) -> bool {
+    removing() && [app_dir(), cache_root()].iter().chain(window_data_dirs().iter()).any(|d| path.starts_with(d))
+}
+
+/// Deletes a folder, trying again for a moment while something still writes into it (a page's
+/// last request, a background task finishing); what's left after that is reported.
+pub fn remove_dir_settled(d: &Path, keep: &[&str]) -> Vec<String> {
+    let mut failed = vec![];
+    for i in 0..10 {
+        failed.clear();
+        if !d.exists() {
+            break;
+        }
+        if keep.is_empty() {
+            if let Err(e) = std::fs::remove_dir_all(d) {
+                failed.push(format!("{} ({e})", d.display()));
+            }
+        } else {
+            for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+                if keep.iter().any(|k| e.file_name().to_string_lossy().eq_ignore_ascii_case(k)) {
+                    continue;
+                }
+                let p = e.path();
+                let r = if p.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
+                if let Err(err) = r {
+                    failed.push(format!("{} ({err})", p.display()));
+                }
+            }
+        }
+        if failed.is_empty() {
+            break;
+        }
+        if i < 9 {
+            std::thread::sleep(Duration::from_millis(200));
+        }
+    }
+    failed
+}
+
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     use std::sync::atomic::{AtomicU64, Ordering};
     static N: AtomicU64 = AtomicU64::new(0);
+    if held_back(path) {
+        return Ok(());
+    }
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d)?;
     }
@@ -154,6 +220,9 @@ pub fn write_atomic(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
 pub fn write_private(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     use std::io::Write;
     use std::sync::atomic::{AtomicU64, Ordering};
+    if held_back(path) {
+        return Ok(());
+    }
     static N: AtomicU64 = AtomicU64::new(0);
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d)?;
@@ -732,10 +801,105 @@ pub fn canonical(p: &Path) -> std::io::Result<PathBuf> {
     })
 }
 
-/// A Command that doesn't flash a console window on Windows.
+// ---- the AppImage's own environment, kept from the programs the app starts -------------------
+//
+// The AppImage's AppRun puts its own folders first in LD_LIBRARY_PATH, PATH and XDG_DATA_DIRS, and
+// its GTK hook points GIO, GDK, GTK and GStreamer at the libraries inside it (all Ubuntu 22.04's).
+// The app needs them; a program from the computer it starts doesn't: with them, Arch's own
+// update-desktop-database loaded the AppImage's older glib and failed (c13 Arch bench A4), and the
+// same went for xdg-open and the browser, Steam and the game, a server and every other helper. So
+// every child gets the environment the person's desktop gave the AppImage: the AppImage's folders
+// taken out of the path lists, and the variables only the AppImage set taken away.
+
+/// Lists of folders the AppImage puts its own in front of.
+const APPIMAGE_PATH_LISTS: &[&str] = &[
+    "LD_LIBRARY_PATH", "PATH", "XDG_DATA_DIRS", "XDG_CONFIG_DIRS", "GST_PLUGIN_SYSTEM_PATH", "GST_PLUGIN_SYSTEM_PATH_1_0", "GST_PLUGIN_PATH",
+    "GST_PLUGIN_PATH_1_0", "GI_TYPELIB_PATH", "GIO_EXTRA_MODULES", "GTK_PATH", "PYTHONPATH", "PYTHONHOME", "PERLLIB", "QT_PLUGIN_PATH", "GSETTINGS_SCHEMA_DIR",
+];
+/// Variables the AppImage (its runtime, AppRun or GTK hook) sets for itself.
+const APPIMAGE_OWN: &[&str] = &[
+    "APPDIR", "APPIMAGE", "ARGV0", "OWD", "APPIMAGE_GTK_THEME", "GTK_THEME", "GTK_DATA_PREFIX", "GTK_EXE_PREFIX", "GTK_IM_MODULE_FILE", "GIO_MODULE_DIR",
+    "GDK_PIXBUF_MODULE_FILE", "GST_PLUGIN_SCANNER", "GST_PLUGIN_SCANNER_1_0", "GST_PTP_HELPER", "GST_PTP_HELPER_1_0", "GST_REGISTRY", "GST_REGISTRY_1_0",
+    "WEBKIT_EXEC_PATH", "FONTCONFIG_FILE", "FONTCONFIG_PATH",
+];
+
+/// The AppImage's own folder, when the app runs from one (its runtime sets both).
+pub fn appimage_dir() -> Option<PathBuf> {
+    if !cfg!(target_os = "linux") || std::env::var_os("APPIMAGE").is_none() {
+        return None;
+    }
+    std::env::var_os("APPDIR").map(PathBuf::from).filter(|d| d.is_dir())
+}
+
+/// What a child program gets for `key` (whose value here is `value`), running from the AppImage
+/// at `appdir`: None to leave it out. A path list keeps only folders outside the AppImage; a
+/// variable only the AppImage sets goes, unless it was the person's own (not pointing into it)
+/// and the AppImage never sets it to something of its own (APPDIR, GTK_THEME and the like always go).
+pub fn host_value(key: &str, value: &str, appdir: &Path) -> Option<String> {
+    let mine = appdir.to_string_lossy();
+    let mine = mine.trim_end_matches('/');
+    let inside = |v: &str| {
+        let v = v.trim();
+        !mine.is_empty() && (v == mine || v.strip_prefix(mine).is_some_and(|rest| rest.starts_with('/')))
+    };
+    if APPIMAGE_PATH_LISTS.contains(&key) {
+        let kept: Vec<&str> = value.split(':').filter(|p| !p.is_empty() && !inside(p)).collect();
+        return (!kept.is_empty()).then(|| kept.join(":"));
+    }
+    if APPIMAGE_OWN.contains(&key) {
+        return None;
+    }
+    (!inside(value)).then(|| value.to_string())
+}
+
+/// The environment the app was given, as a child should see it: (key, value or None to remove).
+/// Empty when the app isn't an AppImage (nothing changes).
+pub fn host_env() -> Vec<(String, Option<String>)> {
+    let Some(appdir) = appimage_dir() else { return vec![] };
+    std::env::vars_os()
+        .filter_map(|(k, v)| {
+            let (k, v) = (k.to_string_lossy().into_owned(), v.to_string_lossy().into_owned());
+            let kept = host_value(&k, &v, &appdir);
+            (kept.as_deref() != Some(v.as_str())).then_some((k, kept))
+        })
+        .collect()
+}
+
+/// `var` as a child program should see it (LD_LIBRARY_PATH for a game or server that adds its own
+/// folder in front: never the AppImage's).
+pub fn host_var(key: &str) -> Option<String> {
+    let v = std::env::var(key).ok()?;
+    match appimage_dir() {
+        Some(appdir) => host_value(key, &v, &appdir),
+        None => Some(v),
+    }
+}
+
+/// Applies host_env to a command.
+pub fn to_host(c: &mut Command) -> &mut Command {
+    for (k, v) in host_env() {
+        match v {
+            Some(v) => c.env(k, v),
+            None => c.env_remove(k),
+        };
+    }
+    c
+}
+
+/// A Command for a program of the computer's (or one of the app's own helpers): the AppImage's
+/// environment taken out (see above). Every program the app starts is made with this, `command`
+/// or `guarded_command`.
+pub fn host_command(program: impl AsRef<std::ffi::OsStr>) -> Command {
+    let mut c = Command::new(program);
+    to_host(&mut c);
+    c
+}
+
+/// A Command that doesn't flash a console window on Windows (and, from the AppImage, without its
+/// environment: host_command).
 pub fn command(program: impl AsRef<std::ffi::OsStr>) -> Command {
     #[allow(unused_mut)]
-    let mut c = Command::new(program);
+    let mut c = host_command(program);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
@@ -881,7 +1045,7 @@ exit $r"#;
 pub fn guarded_command(program: impl AsRef<std::ffi::OsStr>) -> Command {
     #[cfg(unix)]
     {
-        let mut c = Command::new("/bin/sh");
+        let mut c = host_command("/bin/sh");
         c.args(["-c", GUARD, "ls-guard"]).arg(program);
         c
     }

@@ -9,13 +9,26 @@
 //! Condition Zero, is better than anything generated. A nav without names (one the bots
 //! learned) is replaced when the pack has one, and its map knowledge with it: map knowledge is
 //! made for one nav. Servers get the files from the game's maps folder with the rest (navs.rs).
+//!
+//! When (H3, c13 Arch bench): only in a game with Loner-Strike set up (its bots are the ones that
+//! use these), and as soon as there is one: when the app finds a game, a game folder is added, or
+//! a setup finishes (kick), and a minute's check catches a game set up any other way; then every
+//! six hours, or a quarter of an hour after a failed try. A game found after the first run used to
+//! wait six hours, so its servers started on maps without a nav. What came in goes to the servers
+//! running here at once (servers::send_new_navs), and the plugin loads a map again that had none.
+//!
+//! Undone (U3): every file the pack puts in a game is noted in the game's addons/loner-strike/
+//! navpack.json, and a nav the player had before Loner-Strike is copied aside first; removing
+//! Loner-Strike from the game (undo) puts those back and takes the rest away.
 
 use crate::sys;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::io::Read;
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::sync::{Condvar, Mutex};
+use std::time::{Duration, Instant};
 
 const LIST_URL: &str = "https://dl.lonerstrike.com/navs/list.json";
 const FILE_BASE: &str = "https://dl.lonerstrike.com/navs/";
@@ -134,8 +147,10 @@ fn write_whole(dest: &Path, bytes: &[u8]) -> std::io::Result<()> {
     sys::write_atomic(dest, bytes)
 }
 
-/// Puts the pair in: the nav and its map knowledge, both checked against the list.
-fn install(maps_dir: &Path, m: &PackMap, step: &Step, fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>) -> Result<(), String> {
+/// Puts the pair in: the nav and its map knowledge, both checked against the list. `keep_going`:
+/// whether the game still has Loner-Strike (checked again just before writing, under PASS, so a
+/// removal running at the same time never leaves a file behind): Ok(false) when it doesn't.
+fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>, keep_going: &dyn Fn(&Path) -> bool) -> Result<bool, String> {
     let nav = if *step == Step::Knowledge { Vec::new() } else { fetch(&format!("{FILE_BASE}{}.nav", m.map))? };
     if *step != Step::Knowledge && sha_hex(&nav) != m.nav_sha256 {
         return Err(format!("{}.nav didn't download whole", m.map));
@@ -144,17 +159,108 @@ fn install(maps_dir: &Path, m: &PackMap, step: &Step, fetch: &dyn Fn(&str) -> Re
     if sha_hex(&lsv) != m.lsv_sha256 {
         return Err(format!("{}.lsv didn't download whole", m.map));
     }
+    let _pass = PASS.lock().unwrap_or_else(|p| p.into_inner());
+    if !keep_going(game_dir) {
+        return Ok(false);
+    }
     // (over a differently written name of the same file, not beside it)
     let nav_dest = find(maps_dir, &m.map, "nav").unwrap_or_else(|| maps_dir.join(format!("{}.nav", m.map)));
     let lsv_dest = find(maps_dir, &m.map, "lsv").unwrap_or_else(|| maps_dir.join(format!("{}.lsv", m.map)));
     // (not while a server sync is copying navs: it would send half a pair)
     let _placing = crate::navs::PLACING.lock().unwrap_or_else(|p| p.into_inner());
+    let mut ledger = Ledger::open(game_dir);
     // (map knowledge first: a nav without its own knowledge would have the brain rebuild it)
+    ledger.note(game_dir, &lsv_dest)?;
     write_whole(&lsv_dest, &lsv).map_err(|e| format!("couldn't save {}.lsv ({e})", m.map))?;
     if *step != Step::Knowledge {
+        ledger.note(game_dir, &nav_dest)?;
         write_whole(&nav_dest, &nav).map_err(|e| format!("couldn't save {}.nav ({e})", m.map))?;
     }
-    Ok(())
+    Ok(true)
+}
+
+// ---- what the pack put in a game, for undoing it (U3) ------------------------------------------
+
+/// One pack run's writes at a time, and a removal (undo) never in the middle of one.
+static PASS: Mutex<()> = Mutex::new(());
+const LEDGER: &str = "navpack.json";
+const SET_ASIDE: &str = "backup-navpack";
+
+/// A game's navpack.json: each file the pack wrote ("maps/de_dust2.nav"), and where the player's
+/// own file it replaced was copied (None: there was none, or it was Loner-Strike's own).
+#[derive(Default, serde::Serialize, Deserialize)]
+struct Ledger {
+    #[serde(default)]
+    files: BTreeMap<String, Option<String>>,
+    #[serde(skip)]
+    path: PathBuf,
+}
+
+impl Ledger {
+    fn open(game_dir: &Path) -> Ledger {
+        let path = game_dir.join(crate::setup::record::RECORD_DIR).join(LEDGER);
+        let mut l: Ledger = std::fs::read(&path).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+        l.path = path;
+        l
+    }
+
+    /// Before the pack writes `dest`: noted (saved at once), and the player's own file there copied
+    /// aside the first time (one from before Loner-Strike: crate::setup::record::was_there_before).
+    fn note(&mut self, game_dir: &Path, dest: &Path) -> Result<(), String> {
+        let rel = dest.strip_prefix(game_dir).map(|r| r.to_string_lossy().replace('\\', "/")).map_err(|_| "a pack file outside the game".to_string())?;
+        if self.files.contains_key(&rel) {
+            return Ok(());
+        }
+        let mut aside = None;
+        if dest.is_file() && crate::setup::record::was_there_before(game_dir, &rel) {
+            let to = game_dir.join(crate::setup::record::RECORD_DIR).join(SET_ASIDE).join(&rel);
+            if let Some(d) = to.parent() {
+                std::fs::create_dir_all(d).map_err(|e| format!("couldn't keep {rel} ({e})"))?;
+            }
+            crate::setup::record::copy2(dest, &to).map_err(|e| format!("couldn't keep {rel} ({e})"))?;
+            aside = Some(format!("{SET_ASIDE}/{rel}"));
+        }
+        self.files.insert(rel, aside);
+        if let Some(d) = self.path.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        sys::write_atomic(&self.path, serde_json::to_string_pretty(self).unwrap_or_default().as_bytes()).map_err(|e| format!("couldn't note the pack's files ({e})"))
+    }
+}
+
+/// Loner-Strike removed from a game: the pack's files taken away, and the player's own put back.
+/// What couldn't be done, in words (the record keeps the game's record folder until it's all done).
+pub fn undo(game_dir: &Path) -> Vec<String> {
+    let _pass = PASS.lock().unwrap_or_else(|p| p.into_inner());
+    let ledger = Ledger::open(game_dir);
+    let mut failed = vec![];
+    for (rel, aside) in &ledger.files {
+        let Some(full) = crate::setup::record::inside(game_dir, rel) else { continue };
+        let r = match aside {
+            Some(a) => crate::setup::record::copy2(&game_dir.join(crate::setup::record::RECORD_DIR).join(a), &full),
+            None if full.exists() => std::fs::remove_file(&full),
+            None => Ok(()),
+        };
+        if let Err(e) = r {
+            failed.push(format!("{rel} ({e})"));
+        }
+    }
+    if failed.is_empty() {
+        let dir = game_dir.join(crate::setup::record::RECORD_DIR);
+        let _ = std::fs::remove_file(dir.join(LEDGER));
+        let _ = std::fs::remove_dir_all(dir.join(SET_ASIDE));
+    }
+    failed
+}
+
+/// The games in `hl` the pack is for: those with Loner-Strike's bots set up.
+pub fn set_up_games(hl: &Path) -> Vec<&'static str> {
+    GAMES.into_iter().filter(|g| set_up(&hl.join(g))).collect()
+}
+
+fn set_up(game_dir: &Path) -> bool {
+    let rec = crate::setup::record::Record::open(game_dir);
+    !rec.broken && (rec.installed("foundation") || rec.installed("core"))
 }
 
 /// What a run did.
@@ -165,21 +271,29 @@ pub struct Outcome {
     pub failed: Vec<(String, String)>,
 }
 
-/// Every map in the list against this game install's maps folders.
+/// Every map in the list against this game install's maps folders (all of them: tests).
 pub fn run_with(hl: &Path, list: &PackList, fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>) -> Outcome {
+    run_games(hl, &GAMES, list, fetch, &|_| true)
+}
+
+/// The list against `games`' maps folders; `keep_going`: whether a game still wants them.
+fn run_games(hl: &Path, games: &[&str], list: &PackList, fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>, keep_going: &dyn Fn(&Path) -> bool) -> Outcome {
     let mut out = Outcome::default();
-    for game in GAMES {
-        let dir = hl.join(game).join("maps");
+    for game in games {
+        let game_dir = hl.join(game);
+        let dir = game_dir.join("maps");
         if !dir.is_dir() {
             continue;
         }
         for m in &list.maps {
             let Some(step) = step_for(&dir, m) else { continue };
-            match install(&dir, m, &step, fetch) {
-                Ok(()) => match step {
+            match install(&game_dir, &dir, m, &step, fetch, keep_going) {
+                Ok(true) => match step {
                     Step::Add => out.added.push(m.map.clone()),
                     Step::Replace | Step::Knowledge => out.replaced.push(m.map.clone()),
                 },
+                // (Loner-Strike was taken out of the game meanwhile: nothing more for it)
+                Ok(false) => break,
                 Err(e) => out.failed.push((m.map.clone(), e)),
             }
         }
@@ -194,27 +308,92 @@ pub fn run(hl: &Path) -> Result<Outcome, String> {
     // (LONER_STRIKE_NAVPACK_SKIP=ze_x,de_y: those maps' own navs stay, to try one before it's published)
     let skip = std::env::var("LONER_STRIKE_NAVPACK_SKIP").unwrap_or_default().to_lowercase();
     list.maps.retain(|m| !skip.split(',').any(|s| s.trim() == m.map));
-    Ok(run_with(hl, &list, &get))
+    Ok(run_games(hl, &set_up_games(hl), &list, &get, &set_up))
 }
 
-/// In the background: once a few minutes after the app starts, then every six hours (new maps
-/// from a mod or Get maps are picked up then; nothing is written while the game is running a
-/// map that's being replaced, as the files go in whole). Quiet when the list can't be reached.
+/// Wakes the background run now: a game was found, a game folder added, a setup finished.
+pub fn kick() {
+    let (flag, cv) = &WAKE;
+    *flag.lock().unwrap_or_else(|p| p.into_inner()) = true;
+    cv.notify_all();
+}
+
+static WAKE: (Mutex<bool>, Condvar) = (Mutex::new(false), Condvar::new());
+
+/// Waits up to `most`, or until kick: whether it was kicked.
+fn wait(most: Duration) -> bool {
+    let (flag, cv) = &WAKE;
+    let g = flag.lock().unwrap_or_else(|p| p.into_inner());
+    let (mut g, _) = cv.wait_timeout_while(g, most, |kicked| !*kicked).unwrap_or_else(|p| p.into_inner());
+    std::mem::take(&mut *g)
+}
+
+/// After the app starts, the first run waits this long unless kicked (the start isn't slowed).
+const FIRST_AFTER: Duration = Duration::from_secs(180);
+const AGAIN_AFTER: Duration = Duration::from_secs(6 * 3600);
+const RETRY_AFTER: Duration = Duration::from_secs(15 * 60);
+/// How often it looks for a game newly found or set up.
+const LOOK_EVERY: Duration = Duration::from_secs(60);
+
+/// What the pack is for right now: the game and its set-up games (None: no game with Loner-Strike).
+type Target = (PathBuf, Vec<&'static str>);
+
+fn target() -> Option<Target> {
+    let hl = crate::navs::local_hl()?;
+    let games = set_up_games(&hl);
+    (!games.is_empty()).then_some((hl, games))
+}
+
+/// Whether to run now: kicked, or (past the quiet start) a game the last run didn't cover, or due.
+pub fn due(kicked: bool, now: Instant, quiet_until: Instant, next: Instant, target_changed: bool) -> bool {
+    kicked || (now >= quiet_until && (target_changed || now >= next))
+}
+
+/// In the background: the first run a few minutes after the app starts, or at once when kicked;
+/// then whenever a game is found or set up (looked for every minute), every six hours (new maps
+/// from a mod or Get maps are picked up then; nothing is written while the game is running a map
+/// that's being replaced, as the files go in whole), and a quarter of an hour after a failed try.
+/// Quiet when the list can't be reached.
 pub fn start_loop() {
     std::thread::spawn(|| {
-        std::thread::sleep(Duration::from_secs(180));
+        let started = Instant::now();
+        let (mut quiet_until, mut next) = (started + FIRST_AFTER, started + FIRST_AFTER);
+        let mut done_for: Option<Target> = None;
         loop {
-            if let Some(hl) = crate::navs::local_hl() {
-                if let Ok(out) = run(&hl) {
+            let kicked = wait(LOOK_EVERY);
+            let now = Instant::now();
+            let t = target();
+            if !due(kicked, now, quiet_until, next, t.is_some() && t != done_for) {
+                continue;
+            }
+            let Some((hl, games)) = t else {
+                next = now + AGAIN_AFTER;
+                continue;
+            };
+            match run(&hl) {
+                Ok(out) => {
+                    done_for = Some((hl, games));
+                    next = now + AGAIN_AFTER;
                     if !out.added.is_empty() || !out.replaced.is_empty() || !out.failed.is_empty() {
                         eprintln!("nav pack: added {:?}, replaced {:?}, failed {:?}", out.added, out.replaced, out.failed);
                         for (map, why) in &out.failed {
                             crate::diagnostics::log_error("navpack", &format!("{map}: {why}"));
                         }
                     }
+                    if !out.added.is_empty() || !out.replaced.is_empty() {
+                        // to the servers running here, once the files count as settled (navs.rs SETTLE)
+                        std::thread::spawn(|| {
+                            std::thread::sleep(crate::navs::SETTLE + Duration::from_secs(5));
+                            crate::servers::send_new_navs();
+                        });
+                    }
+                }
+                Err(_) => {
+                    // (offline, or the list couldn't be read: again in a while, not in six hours)
+                    quiet_until = now + RETRY_AFTER;
+                    next = now + RETRY_AFTER;
                 }
             }
-            std::thread::sleep(Duration::from_secs(6 * 3600));
         }
     });
 }
@@ -315,6 +494,111 @@ mod tests {
         assert_eq!(step_for(&maps, &newer), Some(Step::Replace), "an earlier pack nav of ours");
         std::fs::write(maps.join("de_x.nav"), nav(5, 500, 11)).unwrap();
         assert_eq!(step_for(&maps, &newer), None, "a hand-made named nav still stays");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// H3 (c13 Arch bench): a game found or set up after the first run is caught within a minute
+    /// (not six hours later), a kick runs it at once, and nothing runs in the app's first minutes
+    #[test]
+    fn runs_when_a_game_turns_up() {
+        let t0 = Instant::now();
+        let quiet = t0 + FIRST_AFTER;
+        let next = quiet;
+        assert!(!due(false, t0 + Duration::from_secs(60), quiet, next, true), "the start isn't slowed");
+        assert!(due(true, t0 + Duration::from_secs(5), quiet, next, false), "setup finished: at once");
+        assert!(due(false, quiet, quiet, next, false), "the first run");
+        // the first run found no game: six hours on, but a game set up later is seen a minute after
+        let later = t0 + Duration::from_secs(600);
+        assert!(!due(false, later, quiet, later + AGAIN_AFTER, false));
+        assert!(due(false, later, quiet, later + AGAIN_AFTER, true));
+        // a kick wakes the wait straight away
+        let woke = std::thread::spawn(|| {
+            let at = Instant::now();
+            (wait(Duration::from_secs(20)), at.elapsed())
+        });
+        std::thread::sleep(Duration::from_millis(200));
+        kick();
+        let (kicked, took) = woke.join().unwrap();
+        assert!(kicked && took < Duration::from_secs(5), "{took:?}");
+    }
+
+    fn set_up_here(game_dir: &Path) {
+        let mut rec = crate::setup::record::Record::open(game_dir);
+        rec.begin("foundation");
+        rec.done("foundation", serde_json::json!(1)).unwrap();
+    }
+
+    /// Only a game with Loner-Strike's bots gets the pack (U3: never one it isn't in)
+    #[test]
+    fn only_games_with_loner_strike() {
+        let hl = dir("setup-only");
+        std::fs::create_dir_all(hl.join("czero/maps")).unwrap();
+        assert!(set_up_games(&hl).is_empty());
+        set_up_here(&hl.join("cstrike"));
+        assert_eq!(set_up_games(&hl), vec!["cstrike"]);
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// U3: removing Loner-Strike takes the pack's files away and puts back the player's own nav
+    #[test]
+    fn undo_puts_the_game_back() {
+        let hl = dir("undo");
+        let game = hl.join("cstrike");
+        let maps = game.join("maps");
+        for m in ["de_y", "de_z"] {
+            std::fs::write(maps.join(format!("{m}.bsp")), vec![0u8; 300]).unwrap();
+        }
+        // the player's own nav (learned before Loner-Strike: no place names), there before setup
+        let theirs = nav(5, 300, 0);
+        std::fs::write(maps.join("de_z.nav"), &theirs).unwrap();
+        set_up_here(&game);
+        assert!(crate::setup::record::was_there_before(&game, "maps/de_z.nav"));
+        assert!(!crate::setup::record::was_there_before(&game, "maps/de_y.nav"));
+        let packed = nav(5, 300, 6);
+        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![] };
+        let list = PackList { maps: vec![pair("de_y"), pair("de_z")] };
+        let p2 = packed.clone();
+        let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
+        let out = run_with(&hl, &list, &fetch);
+        assert_eq!((out.added, out.replaced), (vec!["de_y".to_string()], vec!["de_z".to_string()]));
+        assert_eq!(std::fs::read(maps.join("de_z.nav")).unwrap(), packed);
+        assert!(undo(&game).is_empty());
+        assert_eq!(std::fs::read(maps.join("de_z.nav")).unwrap(), theirs, "the player's own back");
+        for f in ["de_y.nav", "de_y.lsv", "de_z.lsv"] {
+            assert!(!maps.join(f).exists(), "{f} taken away");
+        }
+        assert!(!game.join("addons/loner-strike/navpack.json").exists());
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// U3: a full removal also takes away what the bots learned for stock maps or maps that are gone,
+    /// and Loner-Strike's lines in userconfig.cfg; the player's own files stay
+    #[test]
+    fn a_full_removal_leaves_only_the_players_files() {
+        let hl = dir("full");
+        let game = hl.join("cstrike");
+        let maps = game.join("maps");
+        std::fs::write(maps.join("de_mine.nav"), b"mine").unwrap();
+        std::fs::write(game.join("userconfig.cfg"), "bind \"q\" \"lastinv\"\r\n").unwrap();
+        set_up_here(&game);
+        // learned since: a stock map, a map that's gone, a downloaded map that stays
+        std::fs::write(maps.join("de_dust2.bsp"), b"x").unwrap();
+        for f in ["de_dust2.nav", "de_dust2.lsv", "aim_gone.nav", "aim_kept.nav"] {
+            std::fs::write(maps.join(f), b"learned").unwrap();
+        }
+        std::fs::write(maps.join("aim_kept.bsp"), b"x").unwrap();
+        let cfg = crate::playvoice::with_block_of(&std::fs::read_to_string(game.join("userconfig.cfg")).unwrap(), &["bind \"F9\" \"ls_overlay\"".into()], crate::overlay::KEY_START, crate::overlay::KEY_END);
+        std::fs::write(game.join("userconfig.cfg"), &cfg).unwrap();
+        crate::setup::record::Record::open(&game).uninstall(None).unwrap();
+        for f in ["de_dust2.nav", "de_dust2.lsv", "aim_gone.nav"] {
+            assert!(!maps.join(f).exists(), "{f} goes");
+        }
+        assert!(maps.join("de_mine.nav").exists() && maps.join("aim_kept.nav").exists() && maps.join("de_dust2.bsp").exists());
+        assert_eq!(std::fs::read_to_string(game.join("userconfig.cfg")).unwrap(), "bind \"q\" \"lastinv\"\r\n");
+        // a userconfig.cfg with only our lines goes
+        std::fs::write(game.join("userconfig.cfg"), crate::playvoice::with_block_of("", &["bind \"F9\" \"ls_overlay\"".into()], crate::overlay::KEY_START, crate::overlay::KEY_END)).unwrap();
+        crate::setup::record::clean_userconfig(&game).unwrap();
+        assert!(!game.join("userconfig.cfg").exists());
         let _ = std::fs::remove_dir_all(&hl);
     }
 

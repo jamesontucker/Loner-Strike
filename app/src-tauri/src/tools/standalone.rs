@@ -951,11 +951,11 @@ async fn api_reveal(h: HeaderMap, Json(req): Json<RevealReq>) -> Response {
         return json_answer(Err(Fail::new(StatusCode::OK, Msg::new("tools.export.gone", "That export isn't there any more.").en())));
     }
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("-R").arg(&p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("-R").arg(&p).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(p.parent().unwrap_or(&p)).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(p.parent().unwrap_or(&p)).spawn().map(crate::sys::reap);
     json_answer(r.map(|_| json!({"ok": true})).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't show the folder ({e})."))))
 }
 

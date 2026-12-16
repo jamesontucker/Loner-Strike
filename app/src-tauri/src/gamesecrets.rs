@@ -374,7 +374,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(d.join("lslink")).unwrap();
         let run = || {
-            let o = std::process::Command::new("sh").arg("-c").arg(migrate_sh(&format!("'{}'", d.display()))).output().unwrap();
+            let o = crate::sys::host_command("sh").arg("-c").arg(migrate_sh(&format!("'{}'", d.display()))).output().unwrap();
             assert!(o.status.success());
             String::from_utf8_lossy(&o.stdout).to_string()
         };
@@ -478,7 +478,7 @@ mod tests {
                     std::fs::write(&f, "x").unwrap();
                     std::fs::set_permissions(&f, std::fs::Permissions::from_mode(0o644)).unwrap();
                 }
-                let o = std::process::Command::new("sh").arg("-c").arg(format!("D={}; {}", crate::remote::shell_quote(&d.to_string_lossy()), tighten_sh(owned))).output().unwrap();
+                let o = crate::sys::host_command("sh").arg("-c").arg(format!("D={}; {}", crate::remote::shell_quote(&d.to_string_lossy()), tighten_sh(owned))).output().unwrap();
                 assert!(o.status.success());
                 assert_eq!(mode(&d.join("panel_rcon.old.ini")), 0o600);
                 let want = if owned { 0o600 } else { 0o644 };

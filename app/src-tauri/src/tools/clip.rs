@@ -774,11 +774,11 @@ fn status() -> Value {
 fn reveal() -> Result<Value, String> {
     let path = CLIP.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|c| c.path.clone()).filter(|p| p.is_file()).ok_or_else(|| crate::i18n::Msg::new("tools.clip.gone", "That clip isn't there any more.").en())?;
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("-R").arg(&path).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(format!("/select,{}", path.display())).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(format!("/select,{}", path.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(path.parent().unwrap_or(&path)).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(path.parent().unwrap_or(&path)).spawn().map(crate::sys::reap);
     r.map(|_| json!({"ok": true})).map_err(|e| crate::i18n::Msg::new("tools.demos.couldntShowTheFolder", "Couldn't show the folder ({{reason}}).").arg("reason", &e).en())
 }
 

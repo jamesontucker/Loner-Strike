@@ -264,6 +264,11 @@ impl Record {
 
     pub fn save(&mut self) -> Result<(), String> {
         self.unsaved = 0;
+        // (the first save of a new record: the game's own navs from before, U3)
+        if !self.path.exists() && !self.data.extra.contains_key(NAVS_BEFORE) {
+            let before = navs_before(&self.game, &self.data.files);
+            self.data.extra.insert(NAVS_BEFORE.into(), Value::from(before));
+        }
         std::fs::create_dir_all(&self.dir).map_err(|e| couldnt("save", "the install record", e))?;
         let tmp = self.path.with_extension("json.tmp");
         let text = serde_json::to_string_pretty(&self.data).unwrap_or_default();
@@ -336,6 +341,18 @@ impl Record {
                 self.data.components.remove(&c);
             }
         }
+        if components.is_none() {
+            // what Loner-Strike put in the game outside this record (U3, c13 Arch bench): the nav
+            // pack's files (and the player's own put back), navs and map knowledge its bots learned,
+            // and its lines in userconfig.cfg
+            failed.extend(crate::navpack::undo(&self.game));
+            if failed.is_empty() {
+                failed.extend(remove_learned(&self.game, self.data.extra.get(NAVS_BEFORE)));
+                if let Err(e) = clean_userconfig(&self.game) {
+                    failed.push(e);
+                }
+            }
+        }
         if components.is_none() && failed.is_empty() {
             let _ = std::fs::remove_dir_all(&self.dir);
             remove_empty(&self.game.join("addons"));
@@ -371,6 +388,98 @@ pub fn copy2(src: &Path, dst: &Path) -> std::io::Result<()> {
         }
     }
     Ok(())
+}
+
+// ---- files Loner-Strike makes in a game outside the record (U3) ---------------------------------
+
+/// The record's list of the navs and map knowledge files the game had before Loner-Strike
+/// ("maps/de_dust2.nav"), taken the first time a game's record is saved.
+pub const NAVS_BEFORE: &str = "navs_before";
+
+fn is_nav_file(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    n.ends_with(".nav") || n.ends_with(".lsv")
+}
+
+/// The navs and map knowledge in the game's maps folder now that aren't Loner-Strike's own (a file
+/// the record lists without a backup is one it put there; with one, it replaced the player's).
+fn navs_before(game: &Path, files: &BTreeMap<String, FileInfo>) -> Vec<String> {
+    let mut out: Vec<String> = std::fs::read_dir(game.join("maps"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
+        .map(|e| format!("maps/{}", e.file_name().to_string_lossy()))
+        .filter(|rel| is_nav_file(rel) && files.get(rel).is_none_or(|f| f.backup.is_some()))
+        .collect();
+    out.sort();
+    out
+}
+
+/// Whether the game had `rel` (a nav or map knowledge file) before Loner-Strike was set up in it.
+/// A record from before the list was kept can't tell: then a file that's there counts as the player's.
+pub fn was_there_before(game: &Path, rel: &str) -> bool {
+    let rec = Record::open(game);
+    match rec.data.extra.get(NAVS_BEFORE).and_then(|v| v.as_array()) {
+        Some(list) => list.iter().filter_map(|v| v.as_str()).any(|b| b.eq_ignore_ascii_case(rel)),
+        None => inside(game, rel).is_some_and(|p| p.exists()),
+    }
+}
+
+/// Navs and map knowledge Loner-Strike's bots made in the game (not there before it) for a stock
+/// map, or for a map that's gone: removed with Loner-Strike. A downloaded map that stays keeps its
+/// own (the download's files are the map store's: gamebanana.rs). Nothing without the list from
+/// before (a record from before it was kept): those can't be told apart from the player's.
+fn remove_learned(game: &Path, before: Option<&Value>) -> Vec<String> {
+    let Some(before) = before.and_then(|v| v.as_array()) else { return vec![] };
+    let before: Vec<String> = before.iter().filter_map(|v| v.as_str()).map(|b| b.to_ascii_lowercase()).collect();
+    let maps = game.join("maps");
+    let mut failed = vec![];
+    for e in std::fs::read_dir(&maps).into_iter().flatten().flatten() {
+        let name = e.file_name().to_string_lossy().to_string();
+        let rel = format!("maps/{name}");
+        if !is_nav_file(&name) || before.contains(&rel.to_ascii_lowercase()) {
+            continue;
+        }
+        let stem = name.rsplit_once('.').map(|(s, _)| s).unwrap_or(&name).to_ascii_lowercase();
+        let has_map = std::fs::read_dir(&maps).into_iter().flatten().flatten().any(|m| m.file_name().to_string_lossy().eq_ignore_ascii_case(&format!("{stem}.bsp")));
+        if has_map && !crate::maps::STOCK_CS.contains(&stem.as_str()) {
+            continue;
+        }
+        if let Err(err) = std::fs::remove_file(e.path()) {
+            failed.push(format!("{rel} ({err})"));
+        }
+    }
+    failed
+}
+
+/// userconfig.cfg without Loner-Strike's blocks (the overlay key, Play voice, the config builder:
+/// every "// >>> Loner-Strike: ... (start)" to its "(end)"); the player's own lines stay. The file
+/// goes only if nothing else is left in it.
+pub fn clean_userconfig(game: &Path) -> Result<(), String> {
+    let path = game.join("userconfig.cfg");
+    let Ok(text) = crate::sys::read_latin1(&path) else { return Ok(()) };
+    let left = without_our_blocks(&text);
+    if left == text {
+        return Ok(());
+    }
+    let r = if left.trim().is_empty() { std::fs::remove_file(&path) } else { crate::sys::write_latin1_atomic(&path, &left) };
+    r.map_err(|e| couldnt("put back", "userconfig.cfg", e))
+}
+
+/// `text` with every Loner-Strike block taken out.
+pub fn without_our_blocks(text: &str) -> String {
+    let mut out = text.to_string();
+    loop {
+        let Some(start) = out.lines().map(str::trim).find(|l| l.starts_with("// >>> Loner-Strike:") && l.ends_with("(start)")).map(String::from) else { break };
+        let end = format!("// <<< Loner-Strike:{}(end)", &start["// >>> Loner-Strike:".len()..start.len() - "(start)".len()]);
+        let (next, _) = crate::playvoice::strip_block_of(&out, &start, &end);
+        if next == out {
+            break;
+        }
+        out = next;
+    }
+    out
 }
 
 /// Removes empty folders under root (bottom up), and root itself if empty.

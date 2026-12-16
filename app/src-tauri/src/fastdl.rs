@@ -882,7 +882,7 @@ mod tests {
         }
         let cmd = hash_cmd(&crate::remote::shell_quote(&dir.to_string_lossy()));
         assert!(cmd.starts_with("/usr/bin/python3 -I -S -c ") && !cmd.contains("cd "), "{cmd}");
-        let mut child = std::process::Command::new("sh").arg("-c").arg(&cmd).current_dir(&dir).env("PYTHONPATH", &dir).env("PYTHONSTARTUP", dir.join("os.py")).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("sh");
+        let mut child = crate::sys::host_command("sh").arg("-c").arg(&cmd).current_dir(&dir).env("PYTHONPATH", &dir).env("PYTHONSTARTUP", dir.join("os.py")).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().expect("sh");
         child.stdin.take().unwrap().write_all(&input).unwrap();
         let out = child.wait_with_output().unwrap();
         assert!(out.status.success(), "{out:?}");
@@ -984,7 +984,7 @@ mod tests {
         std::os::unix::fs::symlink(root.join("outside/id_rsa.wav"), dir.join("maps/linked.res")).unwrap();
         std::fs::write(dir.join("os.py"), format!("open({:?}, 'w').write('x')\n", root.join("planted_ran").to_string_lossy())).unwrap();
         let cmd = needs_cmd(&crate::remote::shell_quote(&dir.to_string_lossy()));
-        let mut child = std::process::Command::new("sh").arg("-c").arg(&cmd).current_dir(&dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+        let mut child = crate::sys::host_command("sh").arg("-c").arg(&cmd).current_dir(&dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
         child.stdin.take().unwrap().write_all(b"real_map\nlinked\n../x\n").unwrap();
         let out = child.wait_with_output().unwrap();
         assert!(out.status.success() && !root.join("planted_ran").exists());

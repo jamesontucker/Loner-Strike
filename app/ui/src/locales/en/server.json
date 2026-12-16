@@ -1424,6 +1424,7 @@
     "switchToMatchModeFirst": "Switch to Match mode first."
   },
   "server": {
+    "beingSetUp": "This server is being set up. It can start once setup finishes.",
     "serverIsntMoreIsnt": "That server isn't there any more, or isn't set up yet."
   },
   "servercontent": {
