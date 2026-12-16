@@ -57,7 +57,10 @@ def ref_check(f, v, text):
     hzmax = ((245 if age < 35 else 225) if sex == 'f' else (150 if age < 35 else 135)) + 15; hzmin = 150 if sex == 'f' else 75
     sdmax = 4.2 if sex == 'f' else 3.6
     lim = 0.35 if v['wcode'] in ('ja', 'zh', 'ko') else 0.3   # (scripts Whisper may spell another way: kanji/kana, spacing)
-    ok = c <= lim and end_ok(text, h, v['wcode']) and 6.0 <= d <= 13.5 and ft and ft['sd'] <= sdmax and ft['slew'] <= 58 and hzmin <= ft['hz'] <= hzmax and det == v['wcode']
+    # (Mandarin's tones swing the pitch fast in any calm voice: its takes' median slew was 66, every other language's
+    # 47; its limit sits that much higher, as Portuguese men's bakes got a looser one)
+    slewmax = 72 if v['code'] == 'zh' else 58
+    ok = c <= lim and end_ok(text, h, v['wcode']) and 6.0 <= d <= 13.5 and ft and ft['sd'] <= sdmax and ft['slew'] <= slewmax and hzmin <= ft['hz'] <= hzmax and det == v['wcode']
     calm = (max(0, ft['sd'] - 3.4) + max(0, ft['slew'] - 56) / 20 + max(0, ft['hz'] - hzmax + 15) / 30 + c) if ft else 9
     return bool(ok), calm, dict(dur=round(d, 1), cer=round(c, 2), heard=h, lang=det, hz=round(ft['hz']) if ft else 0, sd=round(ft['sd'], 2) if ft else 0, slew=round(ft['slew']) if ft else 0)
 
@@ -96,12 +99,28 @@ def designs():
                 s['gave_up'] = True; log(n, 'NO REFERENCE after 5 rounds')
         save()
 
+    # (Chinese takes made before its slew limit was set: checked again under it, as vl_design2 rechecked its takes)
+    redo = [(n, f) for n in VOX if VOX[n]['code'] == 'zh' and not (st.get(n) or {}).get('ref') and not st.get(n, {}).get('rechecked')
+            for f in sorted(glob.glob(f'{R}/{n}_[0-9][0-9].wav'))]
+    if redo:
+        res = list(POOL.map(lambda nf: (nf[0], nf[1], ref_check(nf[1], VOX[nf[0]], C['langs']['zh']['ref'])), redo))
+        best = {}
+        for n, f, (ok, calm, info) in res:
+            log(n, 'recheck', os.path.basename(f), ok, info)
+            if ok and (n not in best or calm < best[n][0]):
+                best[n] = (calm, f)
+        for n in {n for n, _ in redo}:
+            st[n]['rechecked'] = True
+            if n in best:
+                rnd = int(os.path.basename(best[n][1])[-6]); os.replace(best[n][1], f'{R}/{n}.wav')
+                st[n]['ref'] = f'{R}/{n}.wav'; st[n]['native_description'] = rnd == 0; st[n]['desc'] = instruct(VOX[n], rnd)
+        save()
     try:
         for rnd in range(5):
             need = [n for n in VOX if not (st.get(n) or {}).get('ref') and not (st.get(n) or {}).get('gave_up') and rnd not in (st.get(n) or {}).get('rounds', [])]
             prev = None
             for i in range(0, len(need), BATCH):
-                if stop_asked() or not wait_clear():
+                if stop_asked() or not wait_clear(240):
                     if prev:
                         finish(*prev)
                     return 'stop'
@@ -139,7 +158,9 @@ def bakes():
         v = VOX[n]; t = C['langs'][v['code']]['bake']
         det, pd, pt, h = hear(x, sr, v['wcode']); c = cer(t, h, v['wcode']); ft = goofy.feats(x, sr)
         g = goofy.goof(ft, reff[n], v['sex']) if ft and reff.get(n) else 9
-        slew = 76 if (v['code'] == 'pt' and v['sex'] == 'm') else 62
+        # (the listening test's final bakes (vl_design2.py) took 76 for every voice: 62, first for Portuguese men, threw
+        # out most deep men's bakes, where the pitch tracker's octave slips read as fast swings)
+        slew = 76
         lim = 0.3 if v['wcode'] in ('ja', 'zh', 'ko') else 0.25
         ok = c <= lim and end_ok(t, h, v['wcode']) and ft and HZ[v['sex']][0] <= ft['hz'] <= HZ[v['sex']][1] and ft['sd'] <= 3.9 and ft['slew'] <= slew and g <= 1.0
         sc = (max(0, ft['sd'] - 3.4) + max(0, ft['slew'] - 56) / 20 + 4 * c + g) if ft else 9
@@ -168,7 +189,7 @@ def bakes():
         for rnd in range(2):
             prev = None; done = set()
             for i in range(0, len(left), BATCH):
-                if stop_asked() or not wait_clear():
+                if stop_asked() or not wait_clear(240):
                     if prev:
                         finish(*prev)
                     return 'stop'
@@ -197,10 +218,10 @@ def bakes():
         del base; gc.collect(); torch.cuda.empty_cache()
 
 whisper()   # (loaded once, before the check threads use it)
+stopped = False
 try:
-    if designs() != 'stop':
-        bakes()
+    stopped = designs() == 'stop' or bakes() == 'stop'
 finally:
     drop_lock()
-log('DESIGN DONE', sum(1 for n, s in st.items() if n in VOX and os.path.exists(f'{V}/{n}/voice.spk')), 'of', len(VOX), 'voices baked;',
+log('DESIGN STOPPED (run it again to go on)' if stopped else 'DESIGN DONE', sum(1 for n, s in st.items() if n in VOX and os.path.exists(f'{V}/{n}/voice.spk')), 'of', len(VOX), 'voices baked;',
     sum(1 for s in st.values() if s.get('gave_up')), 'no reference;', sum(1 for s in st.values() if s.get('no_bake')), 'no bake')

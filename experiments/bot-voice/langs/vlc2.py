@@ -55,6 +55,14 @@ def drop_lock():
     except Exception:
         pass
 
+def integration_gpu():
+    """the integration agent's (or a speed test's) AI/voice programs on the card right now: it has priority"""
+    r = subprocess.run(['powershell', '-NoProfile', '-Command',
+                        "(Get-Process ls-tts-vk,ls-voice-vk,llama-server,ls-intent-vk -ErrorAction SilentlyContinue | ForEach-Object { $_.Path }) -join ';'"],
+                       capture_output=True, text=True, creationflags=0x08000000)
+    p = r.stdout.lower()
+    return any(k in p for k in ('\\ls-dev\\', '\\integration\\aisrv', '\\aispeed\\'))
+
 def wait_clear(deadline_min=90):
     """waits while the user's game runs or another job holds the GPU lock (or asks for it: F:/gpu-want);
     gives up after deadline_min minutes (False). Holds the lock when it returns True."""
@@ -63,6 +71,8 @@ def wait_clear(deadline_min=90):
         why = None
         if game():
             why = 'the game is running'
+        elif integration_gpu():
+            why = "the integration agent's test is using the card"
         elif foreign_lock():
             why = 'gpu-lock: ' + foreign_lock()
         elif os.path.exists('F:/gpu-want') and ME not in open('F:/gpu-want', encoding='utf-8', errors='replace').read():

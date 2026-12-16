@@ -11,6 +11,9 @@ MEN = [17, 19, 21, 23, 25, 27, 29, 32, 35, 38, 42, 46, 51, 56, 33]
 WOMEN = [18, 21, 24, 27, 30, 34, 38, 43, 48, 54, 29]
 MORE_MEN = [24, 31]     # the shared casts (two places each) get a few more
 MORE_WOMEN = [26, 40]
+# top-up after the first run: Portuguese (shared by pt-BR and pt-PT) and Japanese came out thin (young men's references
+# ran high in pitch; several women's were near-duplicates): more voices, older and lower ones first
+TOPUP = {"pt": {"m": [28, 34, 44, 48, 53, 26], "f": [22, 31, 36, 45, 50]}, "ja": {"m": [25, 31, 36, 45, 49], "f": [20, 33, 46]}}
 
 # the 15 voices of the listening test (version B, the user's pick), kept as they are
 KEPT = {"de": ["de_m24", "de_m41", "de_f29"], "es": ["es_m23", "es_m38", "es_f27"], "pt": ["pt_m22", "pt_m36", "pt_f26"],
@@ -145,7 +148,9 @@ def main(out):
                     ages.remove(min(ages, key=lambda x: abs(x - a)))
             return ages
         voices, names, j = [], set(kept), 0
-        for sex, ages in (("m", grid(men, "m")), ("f", grid(women, "f"))):
+        top = TOPUP.get(code, {})
+        # (the top-up after the first cast, so the first cast's voices stay as they were)
+        for sex, ages, topped in (("m", grid(men, "m"), False), ("f", grid(women, "f"), False), ("m", top.get("m", []), True), ("f", top.get("f", []), True)):
             for i, age in enumerate(ages):
                 name = f"{code}_{sex}{age}"
                 for suf in "bcdefg":
@@ -155,6 +160,8 @@ def main(out):
                 names.add(name)
                 rng = random.Random(name)
                 pitch, timbre, pace, tired = traits(rng, sex, age)
+                if topped:
+                    pitch = "low" if sex == "m" or age >= 40 else "medlow"
                 en_nat, nat_m, nat_f = c["nat"][j % len(c["nat"])]
                 j += 1
                 en = f"{'Male' if sex == 'm' else 'Female'}, about {age} years old, {en_nat}. {EN_PITCH[pitch]}, {EN_TIMBRE[timbre]}. {EN_PACE[pace]}{', a little tired' if tired else ''}."

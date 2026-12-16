@@ -25,21 +25,25 @@ for code, L in C['langs'].items():
         x = spk(f"{W}/voices/{v['name']}/voice.spk")
         if x is not None:
             native[v['name']] = (v['sex'], x, 1)
-allv = np.stack([v for _, v in pack.values()] + [v for _, v, _ in native.values()])
-mean = allv.mean(0)
-def c(v):
-    v = v - mean; return v / (np.linalg.norm(v) + 1e-9)
+# (centered on each language's own cast: voices designed in one language share that language's part of the
+# fingerprint, and centered on the whole pack (mostly English voices) every pair within a language looked alike.
+# Within a language and sex, as the bots that pick from a cast; the listening test's 15 are never dropped)
+lang_of = lambda n: n.split('_')[0]
+means = {}
+for code in {lang_of(n) for n in native}:
+    means[code] = np.stack([v for n, (_, v, _) in native.items() if lang_of(n) == code]).mean(0)
+def c(n, v):
+    x = v - means[lang_of(n)]; return x / (np.linalg.norm(x) + 1e-9)
 kept = {}; dropped = {}
 order = sorted(native, key=lambda n: (native[n][2], n))
 for n in order:
-    sex, v, _ = native[n]; cv = c(v)
-    close = max(((float(cv @ c(kv)), k) for k, (ks, kv) in kept.items() if ks == sex), default=(-1, None))
-    if close[0] > LIMIT:
+    sex, v, test = native[n]; cv = c(n, v)
+    close = max(((float(cv @ c(k, kv)), k) for k, (ks, kv) in kept.items() if ks == sex and lang_of(k) == lang_of(n)), default=(-1, None))
+    if close[0] > LIMIT and test:
         dropped[n] = close
     else:
         kept[n] = (sex, v)
-# (and how close each kept one is to pack 2c's nearest voice: reported, not a rule: other languages)
-near2c = {n: max(float(c(v) @ c(pv)) for ps, pv in pack.values() if ps == s) for n, (s, v) in kept.items()}
+near2c = {}
 for n, (sim, k) in dropped.items():
     D.setdefault(n, {})['dropped'] = f'{k} ({sim:.2f})'
 for n in kept:
@@ -51,4 +55,3 @@ for n in kept:
     by.setdefault(n.split('_')[0], []).append(n)
 print('kept', len(kept), 'dropped', len(dropped), {n: f'{k} {s:.2f}' for n, (s, k) in dropped.items()})
 print({k: (len(v), sum(1 for n in v if kept[n][0] == 'm'), sum(1 for n in v if kept[n][0] == 'f')) for k, v in sorted(by.items())})
-print('nearest pack 2c voice (centered): median %.2f max %.2f' % (float(np.median(list(near2c.values()))), max(near2c.values())))

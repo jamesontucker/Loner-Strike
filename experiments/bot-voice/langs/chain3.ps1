@@ -6,7 +6,7 @@ Set-Location $r
 [Diagnostics.Process]::GetCurrentProcess().PriorityClass='BelowNormal'
 $py='F:\ls-tts\venv\Scripts\python.exe'
 $end=(Get-Date).AddHours(7)
-function design_done { $s=Get-Content "$r\design.log" -Encoding utf8; $i=($s | Select-String '^=== start' | Select-Object -Last 1).LineNumber; [bool]($s[$i..($s.Count)] | Select-String 'DESIGN DONE|=== end') }
+function design_done { $s=Get-Content "$r\design.log" -Encoding utf8; $i=($s | Select-String '^=== start' | Select-Object -Last 1).LineNumber; [bool]($s[$i..($s.Count)] | Select-String 'DESIGN DONE') }
 while(-not (design_done) -and (Get-Date) -lt $end){ Start-Sleep 60 }
 if (-not (design_done)) { "design not done by the deadline"; exit 1 }
 "=== distinct $(Get-Date -f HH:mm:ss)"; & $py -u distinct.py
