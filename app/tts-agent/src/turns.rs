@@ -2,7 +2,8 @@
 //! the shortest first, so an answer to an order ("ok", "omw", "1 sec") isn't made after a long chat
 //! reply that came in just before it; but a line whose time is nearly up goes next whatever its length
 //! (the earliest deadline first among those), so a long line is never kept waiting by short ones until
-//! it's too late to make. A line that can't start in time anymore gives up its place (the game types it).
+//! it's too late to make. A line that can't start in time anymore gives up its place (the game types it),
+//! and so does one whose game stopped waiting for it (it closed the connection).
 
 use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
@@ -67,7 +68,15 @@ impl Drop for Turn<'_> {
 
 impl Turns {
     /// Waits for this line's turn; None when it can't start before `deadline - START_BY` anymore
+    #[cfg(test)]
     pub fn take(&self, size: usize, deadline: Instant) -> Option<Turn<'_>> {
+        self.take_unless(size, deadline, &|| false)
+    }
+
+    /// take, and None as soon as `gone` says the line isn't wanted anymore (its game closed the
+    /// connection: nobody would hear it, and the lines behind it shouldn't wait for it). Looked at each
+    /// time it wakes (a line ending, or every 40 ms at most).
+    pub fn take_unless(&self, size: usize, deadline: Instant, gone: &dyn Fn() -> bool) -> Option<Turn<'_>> {
         let mut s = self.state.lock().unwrap_or_else(|e| e.into_inner());
         s.seq += 1;
         let id = s.seq;
@@ -75,13 +84,14 @@ impl Turns {
         loop {
             let now = Instant::now();
             let me = s.waiting.iter().position(|w| w.id == id).expect("a waiting line stays until it leaves");
-            if !s.running && next(&s.waiting, now) == Some(me) {
+            let gave_up = gone();
+            if !gave_up && !s.running && next(&s.waiting, now) == Some(me) {
                 s.waiting.remove(me);
                 s.running = true;
                 return Some(Turn(self));
             }
             let start_by = deadline.checked_sub(START_BY).unwrap_or(now);
-            if now >= start_by {
+            if gave_up || now >= start_by {
                 s.waiting.remove(me);
                 // (the one after it may be next now)
                 self.turn.notify_all();
@@ -180,6 +190,32 @@ mod tests {
         assert!(started.elapsed() < Duration::from_millis(500));
         drop(busy);
         assert!(t.take(5, Instant::now() + Duration::from_secs(2)).is_some());
+    }
+
+    /// S-025: a line whose game closed the connection gives up its place at once, and the one behind it
+    /// gets the turn, not after the gone one's whole wait
+    #[test]
+    fn a_line_nobody_waits_for_gives_up_its_place() {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let t = Arc::new(Turns::default());
+        let busy = t.take(5, Instant::now() + Duration::from_secs(5)).unwrap();
+        let gone = Arc::new(AtomicBool::new(false));
+        let (t2, g2) = (t.clone(), gone.clone());
+        let waiter = std::thread::spawn(move || {
+            let at = Instant::now();
+            let got = t2.take_unless(2, Instant::now() + Duration::from_secs(5), &|| g2.load(Ordering::SeqCst)).is_some();
+            (got, at.elapsed())
+        });
+        std::thread::sleep(Duration::from_millis(100));
+        gone.store(true, Ordering::SeqCst);
+        let (got, took) = waiter.join().unwrap();
+        assert!(!got, "the gone line isn't made");
+        assert!(took < Duration::from_millis(1000), "left within a nap or two, not at its deadline: {took:?}");
+        // a gone line never takes a free turn either
+        drop(busy);
+        assert!(t.take_unless(2, Instant::now() + Duration::from_secs(5), &|| true).is_none());
+        // and the queue is free for the next
+        assert!(t.take(2, Instant::now() + Duration::from_secs(2)).is_some());
     }
 
     #[test]

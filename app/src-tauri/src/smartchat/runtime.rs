@@ -63,6 +63,12 @@ pub fn server_exe() -> Option<PathBuf> {
     server_exe_card().map(|(e, _)| e)
 }
 
+/// The processor's llama-server, when it's on disk (a computer that had it before the card's build came):
+/// what a model that failed on the card runs on, with no graphics library loaded at all
+pub fn server_exe_cpu() -> Option<PathBuf> {
+    exe_in(&runtime_dir(false))
+}
+
 /// The build this computer wants isn't here yet (a computer that had the processor's before the card's
 /// came to be wanted: it's fetched in the background, and used from the next start)
 pub fn wanted_build_missing() -> bool {
@@ -337,17 +343,28 @@ pub(crate) fn fits_card(model_bytes: u64, card: u64, live: bool, orders_bytes: u
     card >= card_others(live, orders_bytes, speech) + card_need(model_bytes)
 }
 
-/// Where it goes here: (on the card, llama-server's arguments for it). `card_build`: the exe is the
-/// Vulkan build. LONER_STRIKE_AI_NGL (measuring) sets the layers on the card by hand.
-pub(crate) fn placement(m: &Model, card_build: bool) -> (bool, Vec<String>) {
-    if let Ok(n) = std::env::var("LONER_STRIKE_AI_NGL") {
-        return (card_build && n.trim() != "0", vec!["-ngl".into(), n]);
+/// Where it goes here: (on the card, llama-server's arguments for it). `vk_build`: the exe is the
+/// Vulkan build. `card_ok`: the card may be used for this model (false once it failed there this
+/// session). LONER_STRIKE_AI_NGL (measuring) sets the layers on the card by hand.
+pub(crate) fn placement(m: &Model, vk_build: bool, card_ok: bool) -> (bool, Vec<String>) {
+    let fits = || {
+        let vram = crate::features::gpu().map(|g| g.vram).unwrap_or(0);
+        fits_card(m.size, vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes(), crate::voice::speech_on_card())
+    };
+    place_args(vk_build, card_ok, fits, std::env::var("LONER_STRIKE_AI_NGL").ok())
+}
+
+/// placement's choice. The Vulkan build left to itself puts every layer on the card (llama.cpp's
+/// default), so on the processor it's told so in full: no layers and no device at all, or a model that
+/// failed on the card would load onto it again (S-008).
+fn place_args(vk_build: bool, card_ok: bool, fits: impl FnOnce() -> bool, env_ngl: Option<String>) -> (bool, Vec<String>) {
+    if let Some(n) = env_ngl {
+        return (vk_build && n.trim() != "0", vec!["-ngl".into(), n]);
     }
-    if !card_build {
+    if !vk_build {
         return (false, vec![]);
     }
-    let vram = crate::features::gpu().map(|g| g.vram).unwrap_or(0);
-    if fits_card(m.size, vram, crate::botvoice::live::live_wanted(), crate::orders::card_bytes(), crate::voice::speech_on_card()) {
+    if card_ok && fits() {
         (true, vec!["-ngl".into(), "all".into()])
     } else {
         // (the card's build on the processor alone: no layers, and nothing put on the card for it)
@@ -356,9 +373,10 @@ pub(crate) fn placement(m: &Model, card_build: bool) -> (bool, Vec<String>) {
 }
 
 impl Server {
-    /// `slots` is used by the trained model only (see trained_slots); the others run two. `card_build`:
-    /// `exe` is llama.cpp's Vulkan build (placement says whether the model goes on the card).
-    pub fn start(exe: &Path, m: &'static Model, slots: usize, card_build: bool) -> Result<Server, String> {
+    /// `slots` is used by the trained model only (see trained_slots); the others run two. `vk_build`:
+    /// `exe` is llama.cpp's Vulkan build; `card_ok`: the card may be used (placement says whether the
+    /// model goes on it; a Vulkan build kept off it runs with no device at all).
+    pub fn start(exe: &Path, m: &'static Model, slots: usize, vk_build: bool, card_ok: bool) -> Result<Server, String> {
         let port = free_port().ok_or_else(|| crate::i18n::Msg::new("smartchat.runtime.couldntFindFreePort", "Couldn't find a free port on this computer.").en())?;
         let (t, tb) = threads(m, cores());
         let slots = if m.mode == catalog::PromptMode::Trained { slots.clamp(1, 12) } else { 2 };
@@ -373,7 +391,7 @@ impl Server {
             .current_dir(exe.parent().unwrap_or(Path::new(".")))
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
-        let (on_card, place) = placement(m, card_build);
+        let (on_card, place) = placement(m, vk_build, card_ok);
         cmd.args(place);
         let mut child = crate::sys::spawn_tied(cmd).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
         let log = Arc::new(Mutex::new(VecDeque::new()));
@@ -509,6 +527,28 @@ mod tests {
         assert!(!fits_card(full, 8 * gb, true, big, true));
         // speech: beside live lines on a 6 GB card, not on a 4 GB one
         assert!(speech_fits_card(6 * gb, true, small) && !speech_fits_card(4 * gb, true, small));
+    }
+
+    /// S-008: the Vulkan build kept off the card (it failed there, or the model doesn't fit) is told no
+    /// layers and no device, never left to its default of the whole model on the card
+    #[test]
+    fn the_card_build_off_the_card_gets_no_device() {
+        let none = |a: &[String]| a.windows(2).any(|w| w[0] == "--device" && w[1] == "none") && a.windows(2).any(|w| w[0] == "-ngl" && w[1] == "0");
+        // the card failed this session: off it, whether or not the model fits
+        let (on, a) = place_args(true, false, || true, None);
+        assert!(!on && none(&a), "{a:?}");
+        // the card is fine but the model doesn't fit beside the rest
+        let (on, a) = place_args(true, true, || false, None);
+        assert!(!on && none(&a), "{a:?}");
+        // fine and it fits: all on the card
+        let (on, a) = place_args(true, true, || true, None);
+        assert!(on && a == ["-ngl", "all"]);
+        // the processor's build needs nothing
+        assert_eq!(place_args(false, false, || true, None), (false, vec![]));
+        assert_eq!(place_args(false, true, || true, None), (false, vec![]));
+        // LONER_STRIKE_AI_NGL still overrides
+        assert_eq!(place_args(true, false, || true, Some("20".into())), (true, vec!["-ngl".to_string(), "20".to_string()]));
+        assert_eq!(place_args(true, true, || true, Some("0".into())).0, false);
     }
 
     #[test]

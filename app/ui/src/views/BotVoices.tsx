@@ -13,7 +13,7 @@ import { fmtFixed, fmtLanguage, fmtList, serverText, tr } from "../i18n";
 import { AiConvPanel, ModelLine, Progress, size, type Line } from "./SmarterChat";
 import { LiveDownloadActs, liveWait, type Wait } from "./Downloads";
 
-type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "failed";
+type LiveState = "off" | "downloading" | "waiting-pack" | "waiting" | "testing" | "starting" | "measuring" | "ready" | "slow" | "paused" | "card-stopped" | "failed";
 export type BvInfo = {
   on: boolean;
   pack: { here: boolean; offered: boolean; voices: number; bytes: number; percent: number | null; /** downloaded, being unpacked */ unpacking?: boolean; error: string | null };
@@ -75,6 +75,9 @@ function liveLine(d: BvInfo): LiveLine {
       return { text: tr("bots:botVoices.liveSlow", { secs: secs(l.ms ?? 0), need: needSecs(l.usableMs ?? 3000) }), tone: "warn" };
     case "paused":
       return { text: tr("bots:botVoices.livePaused", { ms: fmtFixed(l.pausedMs ?? 0, 1) }), tone: "warn" };
+    case "card-stopped":
+      // (the card's voice model stopped mid-game: paused until the game ends, never "too slow")
+      return { text: tr("bots:botVoices.liveCardStopped"), tone: "warn" };
     case "testing":
     case "measuring":
       return { text: tr("bots:botVoices.liveTesting"), tone: "", spin: true };

@@ -13,6 +13,11 @@
 //! (card or processor); too slow, the games aren't told, and bots keep to pack lines and typed chat.
 //! Not installed, starting, failed or too slow: nothing shows in the game, the line is typed.
 //!
+//! The card's build that stops working while a game is hosted (it crashed twice, or never got ready) gives
+//! way to the processor build only when the processor's time is already known to be usable: the model
+//! isn't loaded and tested on the processor in the middle of a match. Otherwise live lines are paused
+//! until no game is hosted (bots say pack lines or type), and the next game tries the card again.
+//!
 //! Tested before it's on: switching live lines on starts ls-tts right away (a game hosted or not) and
 //! measures (TEST lines: a slow computer's real time, not the game's cut-off). Too slow, the switch goes
 //! back off with the reason shown ("This computer made a line in 5.2 s …") and Test again. Once on, the
@@ -146,8 +151,15 @@ struct Runner {
     reload: HashSet<String>,
     /// measuring the line time now
     measuring: bool,
-    /// the card build didn't start or found no card: the processor one until the app restarts
-    no_card: bool,
+    /// the card build didn't work out this session (it stopped twice once ready, ended or wasn't ready
+    /// in time, or found no card it could use): the processor build, or no live lines (card_paused),
+    /// until a game is hosted or no longer is; the next session tries the card again
+    card_down: bool,
+    /// card_down while a game is hosted and the processor's time isn't known to be usable: no ls-tts
+    /// and no live lines until the session ends (the processor isn't loaded and tested mid-match)
+    card_paused: bool,
+    /// a game was hosted at the last tick (a session starting or ending tries the card again)
+    hosting: bool,
     /// hosted games that paused live lines while they're busy: the frame time each said
     paused: HashMap<String, f32>,
     /// when ls-tts, once ready, ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
@@ -174,12 +186,24 @@ fn reap_ended(r: &mut Runner, stop: &mut Vec<Child>, now: Instant) {
     if was_ready && r.deaths.len() < RESTARTS_MAX {
         r.deaths.push(now);
         if on_card && r.deaths.len() >= 2 {
-            r.no_card = true;
+            r.card_down = true;
         }
         crate::hostwatch::mark("ls-tts ended by itself: started again");
     } else {
         r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
     }
+}
+
+/// Where the card stands this tick: a session starting or ending tries the card again (card_down
+/// cleared), and the card's build down while a game is hosted pauses live lines unless the processor's
+/// measured time is usable (`cpu_ok`). `auto`: the owner left the device on Automatic (on Processor the
+/// card isn't used anyway).
+fn card_session(r: &mut Runner, hosting: bool, cpu_ok: bool, auto: bool) {
+    if r.hosting != hosting {
+        r.hosting = hosting;
+        r.card_down = false;
+    }
+    r.card_paused = hosting && auto && r.card_down && !cpu_ok;
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -207,7 +231,7 @@ fn measured() -> Option<u32> {
 fn place_guess() -> &'static str {
     match with_run(|r| r.runs_on.clone()) {
         Some(w) => place_key(Some(&w)),
-        None if device() == "auto" && card_here() && !with_run(|r| r.no_card) => "gpu",
+        None if device() == "auto" && card_here() && !with_run(|r| r.card_down) => "gpu",
         None => "cpu",
     }
 }
@@ -235,10 +259,10 @@ pub(crate) fn card_here() -> bool {
     ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib", "/lib64"].iter().any(|d| std::path::Path::new(d).join("libvulkan.so.1").exists())
 }
 
-/// Starts ls-tts (`no_card`: the card build didn't work out this run). Called without RUN held: it
-/// spawns, and its reader thread locks RUN.
-fn start(key: &str, no_card: bool) -> Result<Running, String> {
-    let want_card = device() == "auto" && !no_card && card_here();
+/// Starts ls-tts (`card_down`: the card build didn't work out this session). Called without RUN held:
+/// it spawns, and its reader thread locks RUN.
+fn start(key: &str, card_down: bool) -> Result<Running, String> {
+    let want_card = device() == "auto" && !card_down && card_here();
     // (the Vulkan build next to the processor one on Windows and Linux, where Vulkan's loader comes with
     // the card's driver; on a Mac the one build has Metal)
     let vk = (want_card && !cfg!(target_os = "macos")).then(|| crate::voice::program("ls-tts-vk", "tts-agent")).flatten();
@@ -251,7 +275,9 @@ fn start(key: &str, no_card: bool) -> Result<Running, String> {
     let mut cmd = crate::sys::command(&exe);
     cmd.arg("--talker").arg(file_path(&TALKER)).arg("--codec").arg(file_path(&CODEC)).arg("--voices").arg(pack::folder());
     cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
-    // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor)
+    // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor.
+    // --wait is the ceiling: each game sends its own wait with the line, SAY@<ms>, so ls-tts schedules and
+    // gives up by what that game really waits, 2.5 to 4 s; a plugin from before 2.0 gets the ceiling)
     cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &WAIT_MAX_MS.to_string()]);
     cmd.arg("--parent-stdin");
     let log = pack::dir().join("ls-tts.log");
@@ -306,14 +332,25 @@ fn measure(port: u16) {
         with_run(|r| r.measuring = false);
         return;
     };
-    // (too slow: the switch goes back off, with the reason; it was never on for the games)
-    edit_settings(|s| {
-        s.bot_voices_ms.insert(k.to_string(), ms.max(1));
-        if ms > USABLE_MS {
-            s.bot_voices_live = false;
-        }
-    });
+    edit_settings(|s| record_time(&mut s.bot_voices_ms, &mut s.bot_voices_live, k, ms));
     with_run(|r| r.measuring = false);
+}
+
+/// A test's time kept for its place. Only the first test since the owner switched live lines on (api_set
+/// empties the times then) can switch them back off when too slow, with the reason shown: it was never on
+/// for the games. A later test (the processor's after the card's build stopped) only records its time:
+/// live_addr keeps a too-slow place out of the games, and the owner's setting stays as they left it.
+fn record_time(times: &mut std::collections::BTreeMap<String, u32>, live: &mut bool, place: &str, ms: u32) {
+    let first = times.is_empty();
+    times.insert(place.to_string(), ms.max(1));
+    if first && ms > USABLE_MS {
+        *live = false;
+    }
+}
+
+/// The processor's measured time is usable: the card's build that stops mid-session may give way to it
+fn cpu_usable() -> bool {
+    load_settings().bot_voices_ms.get("cpu").is_some_and(|m| *m <= USABLE_MS)
 }
 
 /// The test lines asked one by one (`ask`: ok and ms), the middle time; a line that failed counts as
@@ -379,11 +416,13 @@ fn tick(st: &Shared) {
     // ls-tts while a game is hosted and live lines are wanted, or to be tested once switched on
     let want = on && live_wanted() && (!hosted.is_empty() || untested() || with_run(|r| r.measuring));
     let key = format!("{}|{}", device(), pack::folder().display());
+    let (cpu_ok, auto) = (cpu_usable(), device() == "auto");
     // (decided under the lock; stopping, probing and starting happen after it's released)
     let mut stop: Vec<Child> = Vec::new();
     let mut probe: Option<u16> = None;
     let mut start_now: Option<bool> = None;
     with_run(|r| {
+        card_session(r, !hosted.is_empty(), cpu_ok, auto);
         if !want {
             stop.extend(r.run.take().map(|x| x.child));
             if hosted.is_empty() {
@@ -395,16 +434,17 @@ fn tick(st: &Shared) {
             stop.extend(r.run.take().map(|x| x.child));
         }
         // (the card build that stopped, said it's on the processor after all, or wasn't ready in 2 min:
-        // the processor build, for the rest of this run of the app)
+        // the processor build, or no live lines while a game is hosted (card_session), for this session)
         let card_out = r.run.as_mut().is_some_and(|x| {
             x.on_card && (!matches!(x.child.try_wait(), Ok(None)) && !x.ready || r.runs_on.as_deref().is_some_and(|w| !w.starts_with("gpu")) && !cfg!(target_os = "macos") || !x.ready && x.started.elapsed() > Duration::from_secs(120))
         });
         if card_out {
             stop.extend(r.run.take().map(|x| x.child));
-            r.no_card = true;
+            r.card_down = true;
             r.runs_on = None;
         }
         reap_ended(r, &mut stop, Instant::now());
+        card_session(r, !hosted.is_empty(), cpu_ok, auto);
         if let Some(x) = r.run.as_mut() {
             if !x.ready {
                 if x.started.elapsed() > Duration::from_secs(240) {
@@ -416,9 +456,9 @@ fn tick(st: &Shared) {
                 }
             }
         }
-        if r.run.is_none() && r.failed.is_none() {
+        if r.run.is_none() && r.failed.is_none() && !r.card_paused {
             r.runs_on = None;
-            start_now = Some(r.no_card);
+            start_now = Some(r.card_down);
         }
     });
     for c in stop {
@@ -439,8 +479,8 @@ fn tick(st: &Shared) {
             }
         }
     }
-    if let Some(no_card) = start_now {
-        let started = start(&key, no_card);
+    if let Some(card_down) = start_now {
+        let started = start(&key, card_down);
         // (wanted still, and nothing else started one meanwhile: only this thread starts them)
         let extra = with_run(|r| match started {
             Ok(x) if r.run.is_none() => {
@@ -709,7 +749,8 @@ pub fn watch(st: Shared) {
             // (every half second while ls-tts loads, so the games hear of it as soon as it's ready)
             let loading = with_run(|r| r.run.as_ref().is_some_and(|x| !x.ready));
             std::thread::sleep(Duration::from_millis(if loading { 500 } else { 2000 }));
-            let busy = with_run(|r| r.run.is_some() || !r.told.is_empty()) || on() && untested();
+            // (and once more after a session ends, so the card is tried again next time: card_session)
+            let busy = with_run(|r| r.run.is_some() || !r.told.is_empty() || r.hosting) || on() && untested();
             let hosting = !crate::smartchat::hosted(&st).is_empty();
             // (a newer pack than the one here comes by itself, not at the next game: a game keeps the older one's
             // voices meanwhile, and gets the new one before it's hosted)
@@ -747,7 +788,7 @@ pub fn shutdown(st: &Shared) {
 /// The Bot voices block: the pack, live lines and where they run
 pub(crate) fn status() -> Value {
     let s = load_settings();
-    let (downloads, errors, runs_on, failed, running, measuring, paused, unpacking) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max), r.pack_unpacking));
+    let (downloads, errors, runs_on, failed, running, measuring, paused, unpacking, card_paused) = with_run(|r| (r.downloads.clone(), r.errors.clone(), r.runs_on.clone(), r.failed.clone(), r.run.as_ref().map(|x| x.ready), r.measuring, r.paused.values().copied().reduce(f32::max), r.pack_unpacking, r.card_paused));
     let pct = |what: &str, total: u64| downloads.get(what).map(|n| if total > 0 { (n * 100 / total).min(100) } else { 0 });
     let ms = measured().or_else(|| s.bot_voices_ms.get(place_guess()).copied());
     let state = if s.bot_voices_live && !model_here() && downloads.contains_key("model") {
@@ -761,6 +802,10 @@ pub(crate) fn status() -> Value {
         "waiting-pack"
     } else if failed.is_some() && running.is_none() {
         "failed"
+    } else if card_paused && running.is_none() {
+        // (the card's build stopped mid-session and the processor isn't known to be quick enough:
+        // paused until the game ends, never "too slow")
+        "card-stopped"
     } else {
         match running {
             None if ms.is_none() => "testing",
@@ -870,12 +915,12 @@ async fn api_set(headers: HeaderMap, on: Computer, phone: Phone, Json(req): Json
     if req.live == Some(true) {
         edit_settings(|s| s.bot_voices_ms.clear());
     }
+    // (the owner changed something: a fresh try, the card included)
     if req.device.is_some() || req.live.is_some() {
         with_run(|r| {
             r.failed = None;
-            if req.device.as_deref() == Some("auto") {
-                r.no_card = false;
-            }
+            r.card_down = false;
+            r.card_paused = false;
         });
     }
     (StatusCode::OK, Json(tokio::task::spawn_blocking(status).await.unwrap_or_else(|_| json!({}))))
@@ -987,12 +1032,12 @@ mod tests {
         // killed once it was ready (a GPU fault): no failure, so the next tick starts it again
         kill(&mut r);
         reap_ended(&mut r, &mut stop, now);
-        assert!(r.run.is_none() && r.failed.is_none() && r.deaths.len() == 1 && !r.no_card);
-        // the card build down twice: the processor one next
+        assert!(r.run.is_none() && r.failed.is_none() && r.deaths.len() == 1 && !r.card_down);
+        // the card build down twice: the processor one next (or a pause: card_session)
         r.run = Some(running(true, true));
         kill(&mut r);
         reap_ended(&mut r, &mut stop, now);
-        assert!(r.run.is_none() && r.failed.is_none() && r.no_card);
+        assert!(r.run.is_none() && r.failed.is_none() && r.card_down);
         r.run = Some(running(true, false));
         kill(&mut r);
         reap_ended(&mut r, &mut stop, now);
@@ -1070,6 +1115,59 @@ mod tests {
         assert_eq!(asked.get(), 2, "no more lines asked of one that's gone");
         // stopped right after the last line: not kept either (tested again next time)
         assert_eq!(test_lines(|_| (true, 900), || false), None);
+    }
+
+    /// S-007: only the first test since live lines were switched on can switch them off; the processor's
+    /// test after the card's build stopped only records its time
+    #[test]
+    fn a_fallback_test_never_turns_live_lines_off() {
+        let mut times = std::collections::BTreeMap::new();
+        let mut live = true;
+        // the first test: the card, quick enough
+        record_time(&mut times, &mut live, "gpu", 900);
+        assert!(live && times["gpu"] == 900);
+        // the card's build stopped; the processor measured too slow: kept, live lines stay on
+        record_time(&mut times, &mut live, "cpu", 7400);
+        assert!(live && times["cpu"] == 7400);
+        // switched on afresh (api_set empties the times): that first test decides
+        let mut times = std::collections::BTreeMap::new();
+        record_time(&mut times, &mut live, "cpu", 5200);
+        assert!(!live, "the owner's own test: too slow switches it back off");
+        let mut live = true;
+        let mut times = std::collections::BTreeMap::new();
+        record_time(&mut times, &mut live, "gpu", 0);
+        assert!(live && times["gpu"] == 1, "never kept as 0 (not measured)");
+    }
+
+    /// S-007: the card's build down mid-session gives way to the processor only when its time is known to
+    /// be usable, else pauses until the session ends; the next session (or none) tries the card again
+    #[test]
+    fn a_card_that_stops_mid_session_pauses_or_falls_back() {
+        let mut r = Runner::default();
+        card_session(&mut r, true, false, true);
+        assert!(!r.card_paused);
+        // the card stopped while a game is hosted, the processor never measured: paused
+        r.card_down = true;
+        card_session(&mut r, true, false, true);
+        assert!(r.card_down && r.card_paused);
+        // the processor known to be quick enough: its build (not paused)
+        card_session(&mut r, true, true, true);
+        assert!(r.card_down && !r.card_paused);
+        // the owner picked the processor: nothing to pause
+        card_session(&mut r, true, false, false);
+        assert!(!r.card_paused);
+        // the session ends: the card is tried again
+        card_session(&mut r, true, false, true);
+        assert!(r.card_paused);
+        card_session(&mut r, false, false, true);
+        assert!(!r.card_down && !r.card_paused);
+        // stopped while nothing is hosted (the owner's first test): the processor's test goes on, no pause
+        r.card_down = true;
+        card_session(&mut r, false, false, true);
+        assert!(r.card_down && !r.card_paused);
+        // then a game is hosted: a new session, the card tried again
+        card_session(&mut r, true, false, true);
+        assert!(!r.card_down && !r.card_paused);
     }
 
     #[test]

@@ -300,11 +300,50 @@ pub(crate) fn hearing_program() -> Option<(PathBuf, bool)> {
         .or_else(|| program("ls-voice", "voice-agent").map(|p| (p, false)))
 }
 
-/// The card's build stopped before it was ready (no card it could use after all, a driver problem): the
-/// processor's from the next start on
+/// The card's build failed on the card (Whisper couldn't start there, or it crashed before it was
+/// ready): the processor's from the next start on, until voice is turned off and on again
 pub(crate) fn card_build_failed() {
     if !VK_FAILED.swap(true, std::sync::atomic::Ordering::SeqCst) {
-        crate::hostwatch::mark("ls-voice's graphics card build stopped before it was ready: the processor's from now on");
+        crate::hostwatch::mark("ls-voice's graphics card build failed on the card: the processor's from now on");
+    }
+}
+
+/// Voice turned on by a person (a server's, or Play voice): the card is tried again
+pub(crate) fn card_retry() {
+    VK_FAILED.store(false, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// ls-voice's own exit code when Whisper couldn't start on the graphics card (app/voice-agent, hear())
+pub(crate) const CARD_INIT_FAILED: i32 = 3;
+
+/// How the card's build ended blames the card: it said Whisper couldn't start there (its own code), or,
+/// `early` (before it was ready), it crashed. Never its normal ends: the server gone (0), a microphone or
+/// start-up problem (1, 2). A server that crashes during its first map load ends ls-voice with 0, so it
+/// no longer keeps Whisper off the card for the session (S-024).
+pub(crate) fn card_fault(status: std::process::ExitStatus, early: bool) -> bool {
+    if status.code() == Some(CARD_INIT_FAILED) {
+        return true;
+    }
+    early && crashed(status)
+}
+
+/// A crash, not an ending: a fault signal on a Mac or Linux (not a kill), an NTSTATUS error code on
+/// Windows (an access violation, abort's fast fail)
+fn crashed(status: std::process::ExitStatus) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::ExitStatusExt;
+        // SIGILL, SIGABRT, SIGBUS, SIGFPE, SIGSEGV
+        status.signal().is_some_and(|s| matches!(s, 4 | 6 | 7 | 8 | 11))
+    }
+    #[cfg(windows)]
+    {
+        status.code().is_some_and(|c| c as u32 >= 0xC000_0000)
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = status;
+        false
     }
 }
 
@@ -773,8 +812,12 @@ fn alive(r: &mut Runs, id: &str) -> bool {
     match r.procs.get_mut(id) {
         Some(p) => match p.child.try_wait() {
             Ok(None) => true,
-            _ => {
-                ended(r, id, Instant::now());
+            Ok(Some(status)) => {
+                ended(r, id, Instant::now(), Some(status));
+                false
+            }
+            Err(_) => {
+                ended(r, id, Instant::now(), None);
                 false
             }
         },
@@ -782,13 +825,14 @@ fn alive(r: &mut Runs, id: &str) -> bool {
     }
 }
 
-/// A server's ls-voice ended by itself: started again by watch() (the card's build gone within a minute
-/// couldn't use the card: the processor's next), up to RESTARTS_MAX in 10 minutes; after that it waits for
-/// a person to turn it off and on. Meanwhile the server hears no voice and its bots take typed orders.
-fn ended(r: &mut Runs, id: &str, now: Instant) {
+/// A server's ls-voice ended by itself (`status`, when it could be read): started again by watch() (the
+/// card's build that said Whisper couldn't start on the card, or crashed within a minute: the processor's
+/// next), up to RESTARTS_MAX in 10 minutes; after that it waits for a person to turn it off and on.
+/// Meanwhile the server hears no voice and its bots take typed orders.
+fn ended(r: &mut Runs, id: &str, now: Instant, status: Option<std::process::ExitStatus>) {
     if let Some(p) = r.procs.remove(id) {
         sys::untie(p.child.id());
-        if p.card && now.duration_since(p.started) < Duration::from_secs(60) {
+        if p.card && status.is_some_and(|s| card_fault(s, now.duration_since(p.started) < Duration::from_secs(60))) {
             card_build_failed();
         }
     }
@@ -1355,6 +1399,9 @@ async fn api_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
             }
         })?;
         let e = entry(&id)?;
+        if req.enabled {
+            card_retry();
+        }
         if req.enabled && servers::running(&id) {
             start(&e)?;
         } else if !req.enabled {
@@ -1458,8 +1505,67 @@ mod tests {
         assert!(!r.restart.contains("s1") && r.errors["s1"].contains("Turn it off and on again"));
         // ten minutes on, a death is started again
         let later = Instant::now() + Duration::from_secs(601);
-        ended(&mut r, "s1", later);
+        ended(&mut r, "s1", later, None);
         assert!(r.restart.contains("s1") && r.deaths["s1"].len() == 1);
+    }
+
+    /// S-024: only ls-voice's own "Whisper couldn't start on the card" code, or a crash before it was
+    /// ready, keeps Whisper off the card; a server gone (0) or a start-up problem (1, 2) never does
+    #[test]
+    fn only_a_card_failure_keeps_whisper_off_the_card() {
+        let ended_with = |code: i32| {
+            let mut c = if cfg!(windows) {
+                let mut c = std::process::Command::new("cmd");
+                c.args(["/c", &format!("exit {code}")]);
+                c
+            } else {
+                let mut c = std::process::Command::new("sh");
+                c.args(["-c", &format!("exit {code}")]);
+                c
+            };
+            c.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+            c.status().expect("a stand-in process")
+        };
+        assert!(card_fault(ended_with(CARD_INIT_FAILED), false));
+        assert!(card_fault(ended_with(CARD_INIT_FAILED), true));
+        for normal in [0, 1, 2] {
+            assert!(!card_fault(ended_with(normal), true), "exit {normal}");
+        }
+        // a kill (the app's own stop, an out-of-memory kill) isn't a crash
+        let mut k = sleeper();
+        k.kill().unwrap();
+        let killed = k.wait().unwrap();
+        assert!(!card_fault(killed, true));
+        // a crash: early, blamed on the card; later on, not
+        #[cfg(unix)]
+        {
+            let mut c = std::process::Command::new("sh");
+            c.args(["-c", "kill -SEGV $$"]);
+            let st = c.status().unwrap();
+            assert!(card_fault(st, true) && !card_fault(st, false));
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::ExitStatusExt;
+            let st = std::process::ExitStatus::from_raw(0xC000_0005);
+            assert!(card_fault(st, true) && !card_fault(st, false));
+        }
+        // a card build that ended with 0 (its server gone) within a minute: not the card
+        card_retry();
+        let mut r = Runs::default();
+        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now() });
+        let p = r.procs.get_mut("s2").unwrap();
+        p.child.kill().unwrap();
+        p.child.wait().unwrap();
+        ended(&mut r, "s2", Instant::now(), Some(ended_with(0)));
+        assert!(!VK_FAILED.load(std::sync::atomic::Ordering::SeqCst));
+        r.procs.insert("s2".into(), Proc { child: sleeper(), card: true, started: Instant::now() });
+        let p = r.procs.get_mut("s2").unwrap();
+        p.child.kill().unwrap();
+        p.child.wait().unwrap();
+        ended(&mut r, "s2", Instant::now(), Some(ended_with(CARD_INIT_FAILED)));
+        assert!(VK_FAILED.load(std::sync::atomic::Ordering::SeqCst));
+        card_retry();
     }
 
     /// 2.0 security review: each speech model comes from one fixed commit of whisper.cpp's repo (its

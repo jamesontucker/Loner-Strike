@@ -285,16 +285,33 @@ struct Ear {
     hint: String,
 }
 
+/// The exit code that tells the app Whisper couldn't start on the graphics card (the ls-voice-vk build):
+/// the app then uses the processor's build. Every other ending (the server gone: 0; a microphone or
+/// start-up problem: 1, 2) leaves the card alone (S-024). (voice.rs CARD_INIT_FAILED)
+const CARD_INIT_FAILED: i32 = 3;
+
+/// Why Whisper didn't load, and whether the graphics card is to blame
+#[derive(Debug)]
+struct LoadError {
+    why: String,
+    card: bool,
+}
+
+/// A load that failed with the model file there: on the card's build, the card couldn't take it
+fn card_to_blame(model: &str) -> bool {
+    cfg!(feature = "vulkan") && std::fs::metadata(model).is_ok_and(|m| m.is_file() && m.len() > 0)
+}
+
 impl Ear {
-    fn load(how: &Hearing) -> Result<Ear, String> {
+    fn load(how: &Hearing) -> Result<Ear, LoadError> {
         whisper_rs::install_logging_hooks();
         let ctx = whisper_rs::WhisperContext::new_with_params(&how.model, whisper_rs::WhisperContextParameters::default())
-            .map_err(|e| format!("can't load the model {}: {e:?}", how.model))?;
+            .map_err(|e| LoadError { why: format!("can't load the model {}: {e:?}", how.model), card: card_to_blame(&how.model) })?;
         // (base.en and the like know English only: told another language, they'd still write English)
         if how.lang != "en" && !ctx.is_multilingual() {
-            return Err(format!("the model {} knows English only, not {}", how.model, how.lang));
+            return Err(LoadError { why: format!("the model {} knows English only, not {}", how.model, how.lang), card: false });
         }
-        let state = ctx.create_state().map_err(|e| format!("can't start the model: {e:?}"))?;
+        let state = ctx.create_state().map_err(|e| LoadError { why: format!("can't start the model: {e:?}"), card: card_to_blame(&how.model) })?;
         Ok(Ear { _ctx: ctx, state, threads: how.threads, lang: how.lang, hint: "full".into() })
     }
 
@@ -328,6 +345,15 @@ impl Ear {
     }
 }
 
+/// The exit code for a load that failed: CARD_INIT_FAILED when the card is to blame, else 1
+fn load_exit(e: &LoadError) -> i32 {
+    if e.card {
+        CARD_INIT_FAILED
+    } else {
+        1
+    }
+}
+
 /// What a line Whisper heard becomes: the cleaned words; None for silence and made-up lines.
 fn understand(heard: &str, names: &[String], lang: &'static str) -> Option<String> {
     if clean::junk(heard, lang) {
@@ -341,8 +367,11 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     let mut ear = match Ear::load(&how) {
         Ok(e) => e,
         Err(e) => {
-            eprintln!("ls-voice: {e}");
-            std::process::exit(1);
+            eprintln!("ls-voice: {}", e.why);
+            if e.card {
+                eprintln!("ls-voice: Whisper couldn't start on the graphics card");
+            }
+            std::process::exit(load_exit(&e));
         }
     };
     // (one short quiet line first: Whisper's first run sets up its buffers, so the host's first line
@@ -448,8 +477,8 @@ fn files(v: &[String]) {
         how.lang = Box::leak(raw.into_boxed_str());
     }
     let mut ear = Ear::load(&how).unwrap_or_else(|e| {
-        eprintln!("ls-voice: {e}");
-        std::process::exit(1);
+        eprintln!("ls-voice: {}", e.why);
+        std::process::exit(load_exit(&e));
     });
     ear.hint = hint;
     let names = clean::name_parts(&bots.split(',').map(|b| b.trim().to_string()).filter(|b| !b.is_empty()).collect::<Vec<_>>());
@@ -545,5 +574,27 @@ mod server_watch_tests {
             assert_eq!(w.every(), Duration::from_secs(30));
         }
         assert!(w.look(false).is_some());
+    }
+}
+
+#[cfg(test)]
+mod card_exit_tests {
+    use super::{card_to_blame, load_exit, LoadError, CARD_INIT_FAILED};
+
+    /// S-024: only a load the card is to blame for ends with the card's code; the app keeps Whisper on
+    /// the card for every other ending
+    #[test]
+    fn only_the_card_failing_ends_with_the_card_code() {
+        assert_eq!(load_exit(&LoadError { why: String::new(), card: true }), CARD_INIT_FAILED);
+        assert_eq!(load_exit(&LoadError { why: String::new(), card: false }), 1);
+        // (no model file: never the card's fault)
+        assert!(!card_to_blame("no/such/model.bin"));
+        // the model there: the card's fault only on the card's build
+        let f = std::env::temp_dir().join(format!("ls-voice-model-{}.bin", std::process::id()));
+        std::fs::write(&f, b"ggml").unwrap();
+        assert_eq!(card_to_blame(&f.to_string_lossy()), cfg!(feature = "vulkan"));
+        let _ = std::fs::remove_file(&f);
+        // (the server gone, a microphone problem: other codes)
+        assert!(![0, 1, 2].contains(&CARD_INIT_FAILED));
     }
 }

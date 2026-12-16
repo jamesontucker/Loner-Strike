@@ -550,8 +550,14 @@ pub fn tick(st: &Shared) {
                 continue;
             }
             let slots = runtime::trained_slots(bot_count(games.iter().filter(|(_, _, x)| x.id == m.id)));
-            let card = exe.as_ref().is_some_and(|(_, c)| *c) && !r.card_failed.contains(m.id);
-            match exe.as_ref().ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|(e, _)| runtime::Server::start(e, m, slots, card)) {
+            // (a model that failed on the card this session runs on the processor for real: the
+            // processor's build when it's on disk, else the card's build told to use no device)
+            let card_ok = !r.card_failed.contains(m.id);
+            let build = exe.as_ref().map(|(e, vk)| match (*vk && !card_ok).then(runtime::server_exe_cpu).flatten() {
+                Some(cpu) => (cpu, false),
+                None => (e.clone(), *vk),
+            });
+            match build.ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|(e, vk)| runtime::Server::start(&e, m, slots, vk, card_ok)) {
                 Ok(server) => {
                     crate::hostwatch::mark(&format!("llama-server started ({}, {})", m.id, if server.on_card { "on the graphics card" } else { "on the processor" }));
                     r.running.push(Running { server, started: Instant::now(), ready: false })
@@ -1459,7 +1465,8 @@ mod tests {
     #[ignore]
     fn live_models() {
         use super::*;
-        let exe = runtime::ensure_server(&|_| {}).expect("llama-server");
+        runtime::ensure_server(&|_| {}).expect("llama-server");
+        let (exe, vk) = runtime::server_exe_card().expect("llama-server");
         let prompts: &[(&str, &str, &str, &str, &[&str])] = &[
             ("Gordon", "s", "tilted", "are u a bot", &[]),
             ("xX_Sn1p3r_Xx", "k", "cocky", "nice shot", &["Gordon: ns", "xX_Sn1p3r_Xx: ez"]),
@@ -1469,7 +1476,7 @@ mod tests {
             ("bob", "o", "normal", "what's the best gun", &[]),
         ];
         for m in MODELS.iter().filter(|m| runtime::has_model(m)) {
-            let mut s = runtime::Server::start(&exe, m, 4, false).expect("start");
+            let mut s = runtime::Server::start(&exe, m, 4, vk, true).expect("start");
             let t = Instant::now();
             while !s.healthy() {
                 s.alive().expect("running");
