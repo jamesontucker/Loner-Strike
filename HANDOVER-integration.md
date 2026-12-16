@@ -37,6 +37,26 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   count. Test voice::tests::server_voice_that_dies_mid_session_is_started_again (a stand-in killed 4 times, and 10 min on). Cargo on the
   branch: **2164 passed, only the 5 known** (all three restart tests ok). Not installed (goes in with the review fixes); NSIS waits for the
   release candidate.
+- **fix-r2-b3-120 tip 76f21ccc9 (B3 agent, review r2: AI and voice runtime; for c13)** (6 commits on cut13-120 c60a17632; app only, no
+  plugin change). **S-007** a755ece34: only the first speed test since the owner switched Live lines on can switch them off (a fallback
+  test only records its time); the card's ls-tts that stops while a game is hosted gives way to the processor build only when the
+  processor's measured time is usable, else live lines pause for the session (new state "card-stopped", BotVoices.tsx + en bots.json
+  liveCardStopped) and the next session or app start tries the card again. **S-008** 88063693e: Server::start/placement take vk_build and
+  card_ok; a Vulkan llama-server kept off the card gets `-ngl 0 --device none`, and the processor's build is used when it's on disk
+  (LONER_STRIKE_AI_NGL still overrides). PC check (gpu-lock, aispeed's b12858 Vulkan llama-server, full-12b): with the flags 0 MB dedicated /
+  0 MB shared GPU memory, 13.5 tok/s; without them 1347 MB on the card. **S-024** dea67804c + 76f21ccc9: ls-voice exits 3 when Whisper
+  can't start on the card (Vulkan build, model file there); the app sets VK_FAILED only on 3 or a crash before it was ready (Play voice:
+  mic open, no mic error), never on 0/1/2; turning voice on again clears it. **S-025** 64c839299: ls-tts takes `SAY@<ms>\t...` (clamped
+  500..=--wait; plain SAY = --wait, so older plugins are unchanged) and drops a line whose game closed the connection, waiting (turns.rs
+  take_unless) or being made; turns.rs order rules unchanged. **The plugin half (gm_botvoice live_ask sending `SAY@<ms>`) is B4's.**
+  **S-026** 7fa66aa72: before_play rewrites pinned.ini on every Play start, friends or not (mic.ini stays additive).
+  **Tests (PC, S:\ls-agents\r2b3):** ls-tts cargo test 24 passed (new: a_line_waits_as_long_as_its_game_does,
+  a_game_that_hung_up_is_seen, a_line_nobody_waits_for_gives_up_its_place; the existing turns tests pass too); ls-voice 36 passed (new
+  only_the_card_failing_ends_with_the_card_code); app botvoice::/smartchat::/voice::/botfriends:: 110 passed (new
+  a_fallback_test_never_turns_live_lines_off, a_card_that_stops_mid_session_pauses_or_falls_back, the_card_build_off_the_card_gets_no_device,
+  only_a_card_failure_keeps_whisper_off_the_card, a_play_start_without_friends_clears_old_pins; restart tests for ls-tts/ls-voice ok);
+  full app suite 2149 passed / 25 failed = the 5 known + CRLF-checkout snapshot/round-trip tests (that clone has autocrlf=true), none in
+  the touched files; ui tsc 0. Clippy on ls-tts and ls-voice reports only older lines (speech.rs, main.rs:212, lang/clean/steam.rs).
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
