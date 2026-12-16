@@ -2293,6 +2293,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     = Plasma's icon cache), D1 verified; after Remove everything only the player's 3 files of 23,504 stay. README round 2 section in
     ~/loner-strike-bench/linux-c13. **New, not fixed (all platforms): P1** CORE_MODES lacks "practice", so a fresh setup never lays
     practice.cfg/practice.plugins.ini and modes.ini has no Practice line (Play > Practice starts mode practice).
+  - **c13 Linux round 3: P1 fixed, the A4 follow-up test run (for c13).** P1 was an oversight: e0dce0a88 (Practice) added gm_practice
+    to OUR_PLUGINS and its modes.ini line, not "practice" to CORE_MODES (every earlier built-in mode went there), and no component
+    lists it, so no setup on any platform laid practice.cfg/practice.plugins.ini or the modes.ini line. The person's PC (c13, read-only
+    check): missing in cstrike and czero (czero has no gm_practice.amxx either). **2fe8bc214**: "practice" in CORE_MODES; the core
+    fingerprint (shipped_version "core") now covers CORE_MODES and CORE_ADDONS, so a game set up before gets the core update (and
+    Practice) at its next update check; tests every_mode_offered_is_one_setup_puts_in (modes.ini, the mode vote list and Practice are
+    all laid by core or a component) and core_setup_lays_practice. **d5be0da5c**: Mods lists Practice built-in + Playwright check.
+    **Proof (PC, my copy S:\ls-agents\linuxapp13\hlp of integration's hl13, never the Steam game):** 35/35 plugins compiled from the branch,
+    hlds 127.0.0.1:27091 -nomaster +sv_lan 1, rcon gm_mode practice de_dust2 -> "Switching to Practice", gm_components + gm_practice
+    running (42/42), status.json mode practice; stopped. (No stand-in client: needs Python, the PC has none.) **Gates (PC slot):**
+    sys::host_env_tests::the_appimages_own_environment_stays_with_it **passes** (the A4 follow-up); full suite **2158 passed, only the 5
+    known**, mcp_route_coverage passes; tsc 0; Playwright archbench/winbench/field-look/small-screens 192 passed (field-look's map
+    editor x2 need the tools backend, not run with plain Vite). Arch bundles not rebuilt (P1 is cross-platform setup code).
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
   2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
