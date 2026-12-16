@@ -1515,7 +1515,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             if let Some(k) = &drag {
                 tx = tx.merge_key(k);
             }
-            let rep = tr::write(&mut tx, &state.start, &state.work, false);
+            let rep = tr::write_stroke(&mut tx, &state);
             tx.commit(h);
             terrain_out = Some(json!({"group": group, "report": rep, "flattenTo": state.target}));
             if let Some(k) = drag {
