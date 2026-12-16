@@ -1449,7 +1449,9 @@ mod sync_tests {
         let out = std::env::var("LS_AI_EVAL_OUT").expect("LS_AI_EVAL_OUT");
         let m = catalog::model("loner-chatty-full-v5").unwrap();
         let mut f = std::fs::File::create(&out).unwrap();
-        for (lang, lines) in EVAL_LINES {
+        // (LS_AI_EVAL_LANGS="uk pl": only those)
+        let only: Vec<String> = std::env::var("LS_AI_EVAL_LANGS").map(|v| v.split_whitespace().map(String::from).collect()).unwrap_or_default();
+        for (lang, lines) in EVAL_LINES.iter().filter(|(l, _)| only.is_empty() || only.iter().any(|o| o == l)) {
             assert!(writes(m, lang), "{lang}");
             for (i, line) in lines.iter().enumerate() {
                 for round in 0..2 {
