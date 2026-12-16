@@ -51,6 +51,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   5300e2481 (safety::hooks_keep_into_the_app_store failed now and then in the full suite: the hooks use the app-wide store and other tests
   switch it (use_game) or keep into it meanwhile; in tests store() returns a thread's own store when set, and this test sets its own), B6
   fix-r2-b6-120 4955fd0ce -> 704947bd0 (editor backend + MCP with the entity priority cap). All clean merges.
+- **Editor/studio spec sort (2026-12-16, PC dev server over hl13, Chromium large+small, WebKit):** studio-help Timeline curves (B5's
+  pointerId check) fixed in the spec: specfix-120 a3e2fbe6c -> 515343871. **edfix-120 517348d8e -> b25943957:** (1) real bug: Creature
+  Studio's used-by ignored Last Stand's built-in round table when waves.ini has no [laststand] (a new game: header only), so Test in Play
+  on Runner said "No mode or map uses runner yet"; used_by now counts laststand_default() and, with own_rounds, the round extras
+  (hound, snark, babygarg, boss, gonarch); unit test in names_used_by_and_unknown_types; studio-testinplay's unused type is now Sentry.
+  (2) real: the off Test in Play button read 2.77:1 on the empty Weapon Studio (rule 3:1): .btn.test-in-play:disabled opacity .8 (shell.css).
+  (3) spec, environment: editor-assets Playtest refusal; since B-W4 the game comes first and the dev server's LS_TEST_GAME copy isn't an
+  install or chosen folder, so it says the game is missing; the missing-sprite text stays covered by assets.rs
+  playtest_refuses_a_missing_sprite. (4) spec, environment: the sounds search reads "ambience/" (hl13 has zombie_plague/ambience.wav).
+  Still open: small-only right-click on a Content Browser tile (editor-content-import Show in Explorer, editor-content models Find uses):
+  at 1024x680 the tile sits mostly under the dock's edge; on Windows Chromium the contextmenu lands on the section, not the tile
+  (diagnostic zz-c13-cbmenu, not committed). studio-v3 "map markers" WebKit only: HTML5 drag onto the React Flow pane (WebKit tooling).
 - **fix-r2-b3-120 tip 76f21ccc9 (B3 agent, review r2: AI and voice runtime; for c13)** (6 commits on cut13-120 c60a17632; app only, no
   plugin change). **S-007** a755ece34: only the first speed test since the owner switched Live lines on can switch them off (a fallback
   test only records its time); the card's ls-tts that stops while a game is hosted gives way to the processor build only when the
