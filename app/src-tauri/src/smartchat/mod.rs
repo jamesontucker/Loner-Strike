@@ -26,6 +26,7 @@
 //! at a local .gguf (or a folder with one), so they can be tried before they're uploaded.
 
 pub mod catalog;
+pub mod examples;
 pub mod lang;
 pub mod linux;
 pub mod reply;
@@ -887,17 +888,7 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
             _ => Err("not ready".to_string()),
         }
     })?;
-    // the reply's language: the request's, or the line's, or the app's; a model only answers in the
-    // languages it writes well (the catalog's langs: bots of the others keep their written lines)
-    let mut req = req.clone().with_lang(&reply::app_lang());
-    // (a language whose twin the model writes: answered in that, Brazilian Portuguese for Portugal's)
-    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
-        req.lang = t.to_string();
-    }
-    let req = &req;
-    if !writes(model, req.reply_lang()) {
-        return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
-    }
+    let req = &prepare(model, req, &reply::app_lang(), true)?;
     if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
         return Err("busy".into());
@@ -905,6 +896,24 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let res = generate(port, model, req, limit);
     IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
     res
+}
+
+/// The request as `model` is asked it: the reply's language settled (the request's, or the line's, or the app's
+/// `app`); a language whose twin the model writes answered in that (Brazilian Portuguese for Portugal's); a
+/// language the model doesn't write refused (the written line goes instead); and for Loner-Strike's own model,
+/// lines of that language from a moment before (`ground`: examples.rs)
+fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<ReplyReq, String> {
+    let mut req = req.clone().with_lang(app);
+    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
+        req.lang = t.to_string();
+    }
+    if !writes(model, req.reply_lang()) {
+        return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
+    }
+    if ground && model.mode == catalog::PromptMode::Trained && model.fmt >= 9 && req.reply_lang() != "en" && req.examples.is_empty() {
+        req.examples = examples::examples(req.reply_lang(), &format!("{}|{}", req.bot, req.message), 3);
+    }
+    Ok(req)
 }
 
 /// Why a model gave no reply: the line is in a language it doesn't write (catalog langs)
@@ -1395,20 +1404,24 @@ mod sync_tests {
                     }
                     .tidy();
                     let detected = req.lang.clone();
-                    // (the app's language the same as the line's, for a line that doesn't tell)
-                    let mut req = req.with_lang(lang);
-                    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(m, req.reply_lang()) && writes(m, t)) {
-                        req.lang = t.to_string();
-                    }
-                    if !writes(m, req.reply_lang()) {
-                        use std::io::Write;
-                        writeln!(f, "{}", json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": "", "text": null, "skipped": "not a language the model writes"})).unwrap();
-                        continue;
-                    }
+                    // (the app's language the same as the line's, for a line that doesn't tell; LS_AI_EVAL_GROUND=0: no
+                    // example lines, to compare)
+                    let ground = std::env::var("LS_AI_EVAL_GROUND").map_or(true, |v| v != "0");
+                    let req = match prepare(m, &req, lang, ground) {
+                        Ok(r) => r,
+                        Err(e) => {
+                            use std::io::Write;
+                            writeln!(f, "{}", json!({"lang": lang, "detected": detected, "line": line, "bot": bot, "raw": "", "text": null, "skipped": e})).unwrap();
+                            continue;
+                        }
+                    };
                     let (path, mut body) = reply::request_body(m.mode, m.fmt, &req);
-                    // (LS_AI_EVAL_TEMP: another temperature, to compare)
+                    // (LS_AI_EVAL_TEMP / LS_AI_EVAL_TOP_P: other sampling, to compare)
                     if let Some(t) = std::env::var("LS_AI_EVAL_TEMP").ok().and_then(|t| t.parse::<f64>().ok()) {
                         body["temperature"] = json!(t);
+                    }
+                    if let Some(t) = std::env::var("LS_AI_EVAL_TOP_P").ok().and_then(|t| t.parse::<f64>().ok()) {
+                        body["top_p"] = json!(t);
                     }
                     let t0 = Instant::now();
                     let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();
@@ -1416,8 +1429,10 @@ mod sync_tests {
                     let raw = reply::answer_text(m.mode, &v).unwrap_or_default();
                     let (text, _) = judge(m, &req, &raw);
                     let rude_off = text.as_deref().is_some_and(|t| reply::has_insult_in(t, req.reply_lang()));
+                    let lps: Vec<f64> = v["completion_probabilities"].as_array().map(|a| a.iter().filter_map(|t| t["logprob"].as_f64()).collect()).unwrap_or_default();
                     let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text,
-                                     "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms});
+                                     "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms, "examples": req.examples,
+                                     "lps": lps, "prompt_n": v["timings"]["prompt_n"], "prompt_ms": v["timings"]["prompt_ms"]});
                     use std::io::Write;
                     writeln!(f, "{row}").unwrap();
                 }

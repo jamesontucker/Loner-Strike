@@ -47,6 +47,10 @@ pub struct ReplyReq {
     /// speaks it); otherwise it's the language of the line it answers (tidy), and the app's
     /// language when that line doesn't tell (with_lang).
     pub lang: String,
+    /// Chat lines in the reply's language from a moment before (examples.rs: our own native bot lines), so
+    /// Loner-Strike's model writes that language's pub chat; filled in by the app, never read from a request
+    #[serde(skip)]
+    pub examples: Vec<String>,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -529,10 +533,21 @@ pub fn request_body(mode: PromptMode, fmt: u32, r: &ReplyReq) -> (&'static str, 
     // model in its 8 languages, 2026-12-16: at the chat models' 0.9 its German, Polish and Portuguese lines
     // wandered more; at 0.6-0.7 they hold together, English and Chinese as good)
     if mode == PromptMode::Trained {
-        body["temperature"] = json!(0.7);
-        body["top_p"] = json!(0.9);
+        let (t, p) = sampling(r.reply_lang());
+        body["temperature"] = json!(t);
+        body["top_p"] = json!(p);
+        // (each token's chance, for the coherence check: judge in mod.rs)
+        body["n_probs"] = json!(1);
     }
     (if mode == PromptMode::Chat { "/v1/chat/completions" } else { "/completion" }, body)
+}
+
+/// Temperature and top_p for Loner-Strike's own model in a language (measured per language on the Full
+/// model, 2026-12-16; the game asks at 0.7 / 0.9, gm_botchat model_ask)
+pub fn sampling(lang: &str) -> (f64, f64) {
+    match super::lang::code(lang).unwrap_or("en") {
+        _ => (0.7, 0.9),
+    }
 }
 
 /// The generated text from llama-server's answer.
@@ -632,6 +647,8 @@ pub fn trained_prompt(r: &ReplyReq, fmt: u32) -> String {
     }
     // [chat]: the lines before, then the one it answers
     lines.push("[chat]".into());
+    // (lines of the reply's language from a moment before, first: examples.rs)
+    lines.extend(r.examples.iter().cloned());
     let mut history: Vec<String> = r.history.iter().filter_map(|l| chat_line(l)).collect();
     // (a caller that already put the line it answers last in the history: not twice)
     if history.last().is_some_and(|l| l.ends_with(&format!(": {}", r.message))) {
