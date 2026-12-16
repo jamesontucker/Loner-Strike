@@ -1022,7 +1022,8 @@ pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limit
         return None;
     }
     let words = word_count(&s);
-    if words == 0 || words > lim.words || s.chars().count() > lim.chars.max(100) {
+    // (far past the length: an essay; a little past it: cut below)
+    if words == 0 || words > lim.words || s.chars().count() > lim.chars * 5 / 3 {
         return None;
     }
     // a full, polite sentence: several words, a full stop, and a capital letter (in an alphabet
