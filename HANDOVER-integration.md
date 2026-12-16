@@ -46,6 +46,53 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   5300e2481 (safety::hooks_keep_into_the_app_store failed now and then in the full suite: the hooks use the app-wide store and other tests
   switch it (use_game) or keep into it meanwhile; in tests store() returns a thread's own store when set, and this test sets its own), B6
   fix-r2-b6-120 4955fd0ce -> 704947bd0 (editor backend + MCP with the entity priority cap). All clean merges.
+- **fix-ai-langs-120 code tip c72b92577 (ai-langs agent, 2026-12-16: the user's "yes" to AI Conversation replies in other languages; on
+  cut13-120 3ef4a9029, 4 code commits + this ledger commit; app + gm_botchat; not merged, not pushed).**
+  **What the game shows (bench testbench_ubuntu ~/ailangs, ReHLDS + the c13-era brain cs.so, AMXX 1.10, standin.py as the player,
+  SayText read with register_message; plus docs/notes/I18N-SCRIPTS.md's client findings):** a bot's say goes through ReGameDLL
+  SendSayMessage's 128-byte buffer: 108 bytes alive, 104 dead, cut byte by byte. Cut on a letter's edge it arrives shortened; cut
+  inside a letter it arrived ending in half a letter (stand-in on a team) or not at all (stand-in unassigned). 4-byte characters
+  (emoji) are stripped by the server; Cyrillic, accented Latin, Chinese, Korean (ㅋㅋㅋ 잘했어) arrive byte for byte. A player's
+  second line within 0.66 s is dropped (Host_Say flood). Rendering on the client is from I18N-SCRIPTS.md (Valve issues): Latin,
+  Cyrillic, Greek, CJK show on Windows (CJK blank on the Linux client); Arabic/Hebrew/Thai/Devanagari/Georgian/Armenian don't. No real
+  client was started (no windows).
+  **Found on the way:** the trained model's in-game answers were ASCII-only too (gm_botchat json_string dropped every non-ASCII byte):
+  Full's Russian/Chinese answers came back empty (the bot went silent), Spanish/German lost their accents; and written lines over ~104
+  bytes (botchat/<lang> allows 180) lost their end mid-letter. All fixed.
+  **App (smartchat/lang.rs new, reply.rs, mod.rs, career/talk.rs, mcp/routes.rs):** lang.rs reads a line's language the way gm_botchat
+  does (detect_lang's letter scores + the orders/<lang>.ini phrase tables and [words], built in with include_str!), and puts the tables'
+  insult/kys phrases into English for the filters. ReplyReq gets `lang` (the game names the bot's language; else the line's; else the
+  app's language, voice Prefs::app_lang); `any_language` is gone (prompts keep every language, names too). The trained prompt's card says
+  `lang <code>`; chat/base models are told "types in <Language>". A model only answers in its catalog langs (Light en; Full en zh-CN de es
+  pt-BR uk pl ru): else Err "not a language this model writes" -> the written line (Try it says so: smartchat.notItsLanguage).
+  clean_reply(raw, bot, loud, lang): game_text()/shown() keep what the chat draws, drop invisible marks, refuse emoji and undrawable
+  scripts; 60 letters and 100 bytes, cut on a letter; caps by cased letters only; full sentence/word count read CJK as ~2 letters a word
+  and 。/！; "(laughs)" in any script; assistant tells in de es pt fr it pl tr ru uk zh ja ko; written_in() refuses a reply in another
+  language than asked; slurs always and insults (rude off) through has_slur_in/has_insult_in (the line's and the wanted language's
+  tables); echo check is lang::same_line (case, marks, punctuation). models_json gives `langs`; the MCP area text for /api/smartchat
+  says how reply languages work (no new route or setting). Coach replies stay English (its question is app-made English).
+  **Plugin (gm_botchat):** json_string keeps UTF-8 (raw and \u, surrogate pairs) through game_char (same list as shown()), never half
+  a letter; the app path sends "lang" (speak_lang), checks banned_said + reply_lang_ok like the model path, and is no longer limited to
+  gm_ai_model_langs (the app knows its model's languages); clean_ai cuts by letters within the caller's bytes (AI line buffers
+  g_AiFallback/g_AiFirst/g_AiParts/model_done's line now LANG_LINE); bot_type types every bot line (task_say, botvoice_typed) in parts
+  that fit say_room (108/104, place chat in CZ / location_area_info 2+ less), split at a space or between CJK letters, the next part
+  0.75 s later, and a bot's next line waits 0.7 s after its last (g_TypeFree) instead of being dropped. Voice: unchanged and already
+  right: an AI line goes to voice_plan with speak_lang's code, gm_botvoice says it live only in en de es pt fr it ru zh ja ko (the bot's
+  own native-cast voice), others typed; the app path's line is now checked to be in that language too.
+  **Tests:** PC S:\ls-agents\ailangs (slot1, -j 2, below normal): full cargo **2203 passed, only the 5 known** (on cb88e3ed7; c72b92577 only adds the MCP area text, a test line, plugin and docs); smartchat:: 60 (new:
+  game_text_keeps_every_script_the_game_draws, fit_stops_on_a_letter, replies_in_latin_languages / _cyrillic / _chinese_japanese_korean,
+  replies_the_game_cant_show, insults_and_slurs_in_other_languages, the_prompt_names_the_reply_language, a_model_answers_in_the_languages_it_writes,
+  lang:: codes/detection/written_in/folding/phrases/every_table_is_read); career:: 281 (talk's S-016 test rewritten: Russian line ->
+  lang ru on the card, "gg" -> the app's language, a game request keeps its language); mcp_route_coverage + the 3 MCP question tests
+  pass; on c72b92577 again: smartchat:: 60, career::talk 6, mcp:: 87, mcp_route_coverage, the 3 MCP question tests all pass. i18n-rust --check and us-english clean. Plugins: all 37 built with amxxpc 1.10 on the PC (35 clean + gungame's old
+  deprecation warning), bench rebuild clean; gm_botchat_selftest **1130 passed, 0 failed** (+15: json text in every script, say parts,
+  letter cut; maxplayers 16 - with 4 slots two S-027 tests fail as before, they need bots 2-8). End to end on the bench with a stand-in
+  llama-server/app (scratchpad ail_fake.py) and Russian bots: the trained path got "lang ru" on the card, the model's 97-letter Russian
+  line arrived in 2 whole parts; the app path got "lang":"ru" and its Russian answers arrived whole; 4 long lines typed back to back
+  all arrived (one waited its 0.7 s). Bench copy ~/ailangs/srv removed after.
+  **Needs a person / can't:** how a real client draws CJK in chat (I18N-SCRIPTS.md "To check with a real client"); Light writes English
+  only (catalog), so with Light other languages keep written lines; Full's real quality in its 8 languages wasn't judged (no GPU run);
+  the Bots page doesn't show which languages the picked model writes (now in /api/smartchat models[].langs) - a UI line could.
 - **fix-r2-b3-120 tip 76f21ccc9 (B3 agent, review r2: AI and voice runtime; for c13)** (6 commits on cut13-120 c60a17632; app only, no
   plugin change). **S-007** a755ece34: only the first speed test since the owner switched Live lines on can switch them off (a fallback
   test only records its time); the card's ls-tts that stops while a game is hosted gives way to the processor build only when the
