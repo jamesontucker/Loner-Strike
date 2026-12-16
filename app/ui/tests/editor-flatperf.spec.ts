@@ -3,6 +3,11 @@
 // the flat grid is one draw call, and the selection handles work there too. Runs on
 // editor-dev.html against the tools dev server; reads maps-src/br_valley/br_valley.map
 // (or LS_TEST_BRVALLEY). Numbers land in the test's annotations.
+// The frame rate is judged only where WebGL draws on a GPU, as the apps' WebView2 and WebKit do:
+// Playwright's own headless Chromium draws it in software (SwiftShader), where the same page made
+// 6-15 fps on the PC against 45-53 in Edge on its GPU (Direct3D 11), with the same draws and the same
+// CPU time per pane render. The draws and that CPU time are checked everywhere. On Windows, the
+// WebView2 numbers: `npx playwright test editor-flatperf --project edge`.
 import { expect, test, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -65,6 +70,14 @@ test("br_valley in Quad: the Top view pans and zooms smoothly", async ({ page })
     localStorage.setItem("ls.editor.panes", JSON.stringify({ layout: "quad", views: ["3d", "top", "front", "side"] }));
   });
   await page.goto("/editor-dev.html");
+  // what draws WebGL here: a GPU, or software
+  const renderer = await page.evaluate(() => {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    return gl ? String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) : "no WebGL 2";
+  });
+  const software = /SwiftShader|llvmpipe|softpipe|Basic Render/i.test(renderer);
+  test.info().annotations.push({ type: "gl", description: `${renderer}${software ? " (software: the frame rate isn't judged)" : ""}` });
   expect((await api(page, "/api/tools/editor/new", {})).error ?? null).toBeNull();
   const r = await api(page, "/api/tools/editor/cmd", { op: "paste", text: readFileSync(MAP, "utf8"), offset: [0, 0, 0] });
   expect(r.error ?? null).toBeNull();
@@ -101,6 +114,9 @@ test("br_valley in Quad: the Top view pans and zooms smoothly", async ({ page })
   });
   // panning one flat view draws that pane, not all four (a catch-up redraw of all may follow)
   expect(pan.drawsPerRender, "draws per pane").toBeLessThan(150);
+  // the page's own time for a pane's draw (about 1 ms on the PC, software or GPU alike)
+  expect(pan.msPerRender, "ms per pane render, panning").toBeLessThan(8);
+  expect(zoom.msPerRender, "ms per pane render, zooming").toBeLessThan(8);
 
   // pick a brush in the Top view and stretch it with a handle: one Scale step (try a few spots
   // near the middle for a brush big enough on screen that its handles don't overlap)
@@ -131,7 +147,9 @@ test("br_valley in Quad: the Top view pans and zooms smoothly", async ({ page })
     await page.mouse.up();
     await expect.poll(async () => (await api(page, "/api/tools/editor/doc")).undo, { timeout: 15_000 }).toBe("Scale");
   }
-  // software drawing in headless Chromium sets a low bar; WebKit draws on the GPU
-  expect(pan.fps).toBeGreaterThan(10);
-  expect(zoom.fps).toBeGreaterThan(10);
+  // (a low bar, for a busy machine: the GPU made 45-53 fps)
+  if (!software) {
+    expect(pan.fps).toBeGreaterThan(10);
+    expect(zoom.fps).toBeGreaterThan(10);
+  }
 });
