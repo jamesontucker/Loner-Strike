@@ -228,3 +228,110 @@ test("Try it with bots: what it needs, then the heat map from a result, hot spot
   await expect(page.locator('[data-dock-body="right2"]')).toBeVisible();
   await expect(page.getByRole("region", { name: "Try it with bots" })).toBeVisible();
 });
+
+// ---- second review, batch B5 (REVIEW-2.0-r2.md S-006) ---------------------------------------
+
+type Ins = { focus: number[] | null; focusBy: string | null; routes: { on: boolean; row: string | null }; timings: { docId?: number; rows: unknown[] } | null; bots: { result: unknown } | null };
+const ins = (page: Page) => page.evaluate(() => {
+  const s = (window as unknown as { __lsInsights: { getState: () => Ins } }).__lsInsights.getState();
+  return { focus: s.focus, focusBy: s.focusBy, routes: s.routes, timings: s.timings ? { docId: s.timings.docId, rows: s.timings.rows.length } : null, bots: s.bots ? { result: !!s.bots.result } : null };
+});
+const docIdNow = (page: Page) => page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { doc: { docId: number } | null } } }).__lsEditor.getState().doc?.docId ?? null);
+
+/** Another map, as File > New or an agent opens one; the page follows it. */
+async function anotherMap(page: Page) {
+  const before = await docIdNow(page);
+  await api(page, "/api/tools/editor/new", {});
+  await expect.poll(() => docIdNow(page), { timeout: 20000 }).not.toBe(before);
+  return (await docIdNow(page)) as number;
+}
+
+test("Timings: the ring lets go on a second look, a failed refresh says so, another map starts clean (S-006)", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await open(page);
+  await build(page);
+  await menu(page, /^Timings/);
+  const panel = page.getByRole("region", { name: "Timings" });
+  const rowA = panel.locator("tbody tr.ins-main", { hasText: "Bomb site A" });
+  await expect(rowA).toBeVisible({ timeout: 20000 });
+  // a site looked at: the ring and only its routes; looked at again: neither
+  await rowA.getByRole("button", { name: "Bomb site A" }).click();
+  await expect.poll(async () => (await ins(page)).focus).not.toBeNull();
+  expect((await ins(page)).routes.row).not.toBeNull();
+  await rowA.getByRole("button", { name: "Bomb site A" }).click();
+  await expect.poll(async () => (await ins(page)).focus).toBeNull();
+  expect((await ins(page)).routes.row).toBeNull();
+  await expect(rowA).not.toHaveClass(/ on/);
+  // the meeting point too
+  const meet = panel.locator(".ins-meet").first();
+  await meet.click();
+  await expect.poll(async () => (await ins(page)).focus).not.toBeNull();
+  await meet.click();
+  await expect.poll(async () => (await ins(page)).focus).toBeNull();
+  // and Show all routes takes the ring with it
+  await rowA.getByRole("button", { name: "Bomb site A" }).click();
+  await panel.getByRole("button", { name: "Show all routes" }).click();
+  await expect.poll(async () => (await ins(page)).focus).toBeNull();
+
+  // a refresh that fails says so above the last answer
+  await rowA.getByRole("button", { name: "Bomb site A" }).click();
+  await page.route("**/api/tools/editor/insights/timings**", (r) => r.abort());
+  await cmd(page, { op: "add_box", min: [600, 300, 0], max: [664, 364, 64], texture: "CRATE01" });
+  await expect(panel.getByTestId("timings-error")).toContainText("didn't answer", { timeout: 20000 });
+  await expect(panel.locator("table.ins-table")).toBeVisible();
+  await shot(page, "timings-refresh-failed");
+  await page.unroute("**/api/tools/editor/insights/timings**");
+  await cmd(page, { op: "add_box", min: [700, 300, 0], max: [764, 364, 64], texture: "CRATE01" });
+  await expect(panel.getByTestId("timings-error")).toHaveCount(0, { timeout: 20000 });
+
+  // another map: the last map's routes, ring and picked row are gone; its own timings come in
+  expect((await ins(page)).focus).not.toBeNull();
+  const doc = await anotherMap(page);
+  const now = await ins(page);
+  expect(now.focus).toBeNull();
+  expect(now.routes.row).toBeNull();
+  expect(now.timings == null || now.timings.docId === doc).toBe(true);
+  await expect.poll(async () => (await ins(page)).timings?.docId ?? null, { timeout: 20000 }).toBe(doc);
+  await expect(page.getByRole("region", { name: "Timings" }).locator("tbody tr.ins-main", { hasText: "Bomb site A" })).toHaveCount(0);
+  await shot(page, "timings-another-map");
+  expect(errors, errors.join("\n")).toEqual([]);
+});
+
+test("Try it with bots: a hot spot looked at again lets the ring go; another map drops the heat map (S-006)", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await open(page);
+  await build(page);
+  const dir = mkdtempSync(join(tmpdir(), "ls-insights-"));
+  const rec = join(dir, "de_insight_test_1.csv");
+  writeFileSync(rec, recording());
+  const r = await api(page, "/api/tools/editor/insights/bots/fixture", { recording: rec });
+  expect(r.ok, JSON.stringify(r)).toBe(true);
+  await page.reload();
+  const back = page.getByRole("button", { name: /^Back to/ });
+  if (await back.waitFor({ timeout: 5000 }).then(() => true, () => false)) await back.click();
+  await page.locator(".ed-pane").first().waitFor();
+  await menu(page, /^Try it with bots/);
+  const panel = page.getByRole("region", { name: "Try it with bots" });
+  await expect(panel).toContainText("2 rounds played", { timeout: 15000 });
+  const hot = panel.locator(".ins-hot-item").first();
+  await hot.click();
+  await expect.poll(async () => (await ins(page)).focus).not.toBeNull();
+  await hot.click();
+  await expect.poll(async () => (await ins(page)).focus).toBeNull();
+  await hot.click();
+  await expect.poll(async () => (await ins(page)).focus).not.toBeNull();
+  await shot(page, "bots-ring-on");
+  // another map: no heat map, no ring, the panel asks again for this one
+  await anotherMap(page);
+  const now = await ins(page);
+  expect(now.focus).toBeNull();
+  expect(now.bots == null || now.bots.result === false).toBe(true);
+  await expect(page.getByRole("region", { name: "Try it with bots" })).toContainText("Bots haven't tried this map yet.", { timeout: 20000 });
+  expect((await ins(page)).bots?.result ?? false).toBe(false);
+  await shot(page, "bots-another-map");
+  expect(errors, errors.join("\n")).toEqual([]);
+});

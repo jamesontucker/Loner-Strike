@@ -16,6 +16,8 @@ import { mergeState, snap, useEditor, type ViewId } from "./store";
 import type { DocState, DocChanges } from "./editorApi";
 import "./ramp.css";
 import { redrawAll } from "./paneRedraw";
+import { holdPointer } from "../common/pointerHold";
+import { onAnotherMap, openDocId } from "./anotherMap";
 
 // ---- settings ------------------------------------------------------------------------
 
@@ -95,6 +97,8 @@ type RampState = Omit<RampSpec, "textures"> & {
   textures: RampTextures | null;
   /** the ramp being edited (its group), or null for a new one */
   editing: number | null;
+  /** the map (document) the edited ramp is in: Apply only ever changes that map */
+  editingDoc: number | null;
   editingName: string;
   /** where a new point goes when nothing's under the mouse (the ramp's top) */
   z: number;
@@ -110,6 +114,7 @@ export const useRamp = create<RampState>((set) => ({
   points: [],
   textures: null,
   editing: null,
+  editingDoc: null,
   editingName: "",
   z: 512,
   picked: null,
@@ -269,11 +274,22 @@ useEditor.subscribe((s, p) => {
   if (s.tool !== p.tool && p.tool === "ramp" && useRamp.getState().editing != null && !useRamp.getState().busy) clearRamp();
 });
 
+// Another map opened: the path and the ramp being edited were the last map's (a group with the
+// same id here is something else). The brushes hidden for the edit were the last map's too: the
+// new map's own hidden ones are left as they are.
+onAnotherMap(() => {
+  hiddenForEdit = [];
+  previewSeq++;
+  if (previewTimer) clearTimeout(previewTimer);
+  useRamp.setState({ points: [], editing: null, editingDoc: null, editingName: "", picked: null, preview: null, error: null });
+});
+
 export function clearRamp() {
   showAfterEdit();
   useRamp.setState({
     points: [],
     editing: null,
+    editingDoc: null,
     editingName: "",
     picked: null,
     preview: null,
@@ -285,6 +301,12 @@ export function clearRamp() {
 export async function finishRamp() {
   const st = useRamp.getState();
   if (st.points.length < 2 || st.busy) return;
+  if (st.editing != null && st.editingDoc !== openDocId()) {
+    // (another map is open now: its ramp with the same number is another ramp)
+    useEditor.getState().notify(tr("editor:rampTool.otherMap"), true);
+    clearRamp();
+    return;
+  }
   useRamp.setState({ busy: true });
   try {
     const spec = rampSpec(st);
@@ -308,7 +330,10 @@ export async function finishRamp() {
 
 /** Start editing a ramp on the map: its settings into the tool. */
 export async function editRamp(group: number) {
+  const doc = openDocId();
   const r = await getRamps();
+  // (another map opened while asking: the group number was the last map's)
+  if (openDocId() !== doc) return;
   const it = r.ramps?.find((x) => x.group === group);
   if (!it) return useEditor.getState().notify(tr("editor:rampTool.notARamp"), true);
   const { points, textures, ...rest } = it.spec;
@@ -318,6 +343,7 @@ export async function editRamp(group: number) {
     points,
     textures,
     editing: group,
+    editingDoc: doc,
     editingName: it.name,
     picked: null,
     z: points[points.length - 1]?.at[2] ?? 512,
@@ -383,55 +409,56 @@ export function rampPointerDown(
       if (view === "3d" && ev.shiftKey) to = [p0[0], p0[1], to[2]];
       to = snapP(to);
       const pts = useRamp.getState().points.slice();
+      if (!pts[idx]) return;
       pts[idx] = { ...pts[idx], at: to };
-      useRamp.setState({ points: pts });
+      // (the last point's height is where the next one goes: Path Z follows it)
+      useRamp.setState(idx === pts.length - 1 ? { points: pts, z: to[2] } : { points: pts });
       useEditor.getState().set({});
     };
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-      controlsOff(false);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    // (ends however the press does: let go, or lost to another window or the system)
+    holdPointer(ev, { move, end: () => controlsOff(false) });
     return;
   }
-  const up = (u: PointerEvent) => {
-    window.removeEventListener("pointerup", up);
-    if (Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
-    const cur = useRamp.getState();
-    const last = cur.points[cur.points.length - 1]?.at;
-    let p: Vec3 | null;
-    if (view === "3d") {
-      if (hit && hit.kind === "brush") {
-        // on something: the ramp stands on it
-        p = [hit.point[0], hit.point[1], hit.point[2] + cur.height];
+  // a click adds a point; a press that's lost (no pointerup here) adds nothing (not captured: a
+  // drag here turns or pans the view, whose controls take the pointer)
+  holdPointer(ev, {
+    capture: false,
+    end: (u) => {
+      if (!u || Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
+      const cur = useRamp.getState();
+      const last = cur.points[cur.points.length - 1]?.at;
+      let p: Vec3 | null;
+      if (view === "3d") {
+        if (hit && hit.kind === "brush") {
+          // on something: the ramp stands on it
+          p = [hit.point[0], hit.point[1], hit.point[2] + cur.height];
+        } else {
+          // in the air: at the path's height (Path Z: the last point's, or what was typed there)
+          p = onPlaneN(ray(u), [0, 0, cur.z], [0, 0, 1]);
+        }
       } else {
-        p = onPlaneN(ray(u), [0, 0, last?.[2] ?? cur.z], [0, 0, 1]);
+        const q = onPlaneN(ray(u), [0, 0, 0], axisN(axis));
+        p = q;
+        if (q) {
+          // the coordinate the view looks along: the path's height in the Top view, else the last point's
+          p = [...q] as Vec3;
+          p[axis] = axis === 2 ? cur.z : (last?.[axis] ?? 0);
+        }
       }
-    } else {
-      const q = onPlaneN(ray(u), [0, 0, 0], axisN(axis));
-      p = q;
-      if (q) {
-        // the coordinate the view looks along comes from the last point (or the path height)
-        p = [...q] as Vec3;
-        p[axis] = axis === 2 ? (last?.[2] ?? cur.z) : (last?.[axis] ?? 0);
-      }
-    }
-    if (!p) return;
-    const pt: RampPoint = {
-      at: snapP(p),
-      bank: 0,
-      radius: cur.curve === "arcs" ? Math.max(512, Math.round(cur.width * 1.5)) : 0,
-    };
-    useRamp.setState({
-      points: [...cur.points, pt],
-      picked: cur.points.length,
-      z: pt.at[2],
-    });
-    useEditor.getState().set({});
-  };
-  window.addEventListener("pointerup", up);
+      if (!p) return;
+      const pt: RampPoint = {
+        at: snapP(p),
+        bank: 0,
+        radius: cur.curve === "arcs" ? Math.max(512, Math.round(cur.width * 1.5)) : 0,
+      };
+      useRamp.setState({
+        points: [...cur.points, pt],
+        picked: cur.points.length,
+        z: pt.at[2],
+      });
+      useEditor.getState().set({});
+    },
+  });
 }
 
 const axisN = (axis: number): Vec3 => [axis === 0 ? 1 : 0, axis === 1 ? 1 : 0, axis === 2 ? 1 : 0];
@@ -697,6 +724,8 @@ export function RampPanel() {
   const setPoint = (i: number, part: Partial<RampPoint>) =>
     s.set({
       points: s.points.map((q, k) => (k === i ? { ...q, ...part } : q)),
+      // (the last point's height is where the next one goes: Path Z follows it)
+      ...(part.at && i === s.points.length - 1 ? { z: part.at[2] } : {}),
     });
   return (
     <section className="tools-panel ramp-panel" data-testid="ramp-panel">

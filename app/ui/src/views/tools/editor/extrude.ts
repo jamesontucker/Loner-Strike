@@ -7,6 +7,7 @@
 //   and drags it out, keeping the brush convex (the core refuses dents and says why).
 // Both send one command per step with a drag key, so a whole drag is one undo step.
 
+import { holdPointer } from "../common/pointerHold";
 import type { RootState } from "@react-three/fiber";
 import * as THREE from "three";
 import { useTools } from "../../../stores/tools";
@@ -108,11 +109,11 @@ export function startExtrude(ev: PointerEvent, st: RootState, hit: FaceHit, cont
     useTools.getState().setHover(d > 0 ? tr("editor:extrude.extrudeUnits", { units: Math.round(d * 100) / 100 }) : tr("editor:extrude.dragOutwardsToPullOut"));
     step.to(d);
   };
-  const up = async () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
+  // (ends however the press does: a lost press that never moved picks nothing; one that pulled a
+  // brush out keeps it, as one undo step)
+  const up = async (u: PointerEvent | null) => {
     controlsOff(false);
-    if (!moved) return onClick();
+    if (!moved) return u ? onClick() : undefined;
     const r = await step.finish();
     const s = useEditor.getState();
     useTools.getState().setHover(null);
@@ -125,8 +126,7 @@ export function startExtrude(ev: PointerEvent, st: RootState, hit: FaceHit, cont
     }
     if (r.error && !r.made) s.notify(serverText(r), true);
   };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  holdPointer(ev, { move, end: (u) => void up(u) });
 }
 
 /** Ctrl/⌘-drag on an edge's or face's middle handle: a new corner, dragged out. `axis`: the
@@ -154,9 +154,8 @@ export function startSplit(ev: PointerEvent, st: RootState, brush: number, at: V
     useTools.getState().setHover(tr("editor:extrude.newCorner", { map: target.map((x) => Math.round(x * 100) / 100).join(" ") }));
     step.to(last);
   };
+  // (ends however the press does; what was sent is the one undo step)
   const up = async () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
     controlsOff(false);
     const r = await step.finish();
     const s = useEditor.getState();
@@ -167,8 +166,7 @@ export function startSplit(ev: PointerEvent, st: RootState, brush: number, at: V
       s.refreshChecks();
     } else if (r.error) s.notify(serverText(r), true);
   };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  holdPointer(ev, { move, end: () => void up() });
 }
 
 /** Merge the picked corners of each brush into one (at their middle). */

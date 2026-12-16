@@ -7,6 +7,7 @@
 // drags one side only; Auto resets them), the wheel zooms time, dragging empty space pans, F fits
 // the whole length.
 
+import { holdPointer } from "../common/pointerHold";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { useStudio } from "./store";
 import { newTrack, removeTimeline, updateTimeline, type GKey, type GTimeline, type GTrack } from "./graphOps";
@@ -136,11 +137,11 @@ export function TimelineEditor({ id }: { id: string }) {
       }
       live((g) => updateTimeline(g, id, (x) => ({ ...x, tracks: x.tracks.map((y) => (y.id === tr.id ? { ...y, keys: y.keys.map((k, i) => (i === keyIndex ? { ...k, t, v: val } : k)) } : y)) })));
     };
-    const up = (ev: PointerEvent) => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
+    // (ends however the press does: a key dragged is one undo step, lost press or not; a lost
+    // press on empty lane adds nothing)
+    const up = (ev: PointerEvent | null) => {
       if (orig) return commit(before);
-      if (moved) return;
+      if (moved || !ev) return;
       // a click on empty lane: a key there (a number at the height clicked; others as they are there)
       const t = Math.min(tl.length, Math.max(0, Math.round(tOf(ev.clientX - svg.left) * 100) / 100));
       const val =
@@ -157,8 +158,7 @@ export function TimelineEditor({ id }: { id: string }) {
       edit((g) => updateTimeline(g, id, (x) => ({ ...x, tracks: x.tracks.map((y) => (y.id === tr.id ? { ...y, keys: [...y.keys, key] } : y)) })));
       setSel({ track: tr.id, key: tr.keys.length });
     };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    holdPointer(e.nativeEvent, { move, end: up });
   };
 
   /** how a key goes to the next (Linear drops the field, as before) */
@@ -259,13 +259,8 @@ export function TimelineEditor({ id }: { id: string }) {
                     })),
                   );
                 };
-                const up = () => {
-                  window.removeEventListener("pointermove", move);
-                  window.removeEventListener("pointerup", up);
-                  commit(before);
-                };
-                window.addEventListener("pointermove", move);
-                window.addEventListener("pointerup", up);
+                // (one undo step, however the press ends)
+                holdPointer(e.nativeEvent, { move, end: () => commit(before) });
               }}
             />
           </g>,
@@ -544,9 +539,7 @@ export function TimelineEditor({ id }: { id: string }) {
                   const y0 = e.clientY;
                   const h0 = h;
                   const move = (m: PointerEvent) => setHeights((x) => ({ ...x, [tr.id]: Math.min(480, Math.max(30, h0 + m.clientY - y0)) }));
-                  const up = () => (window.removeEventListener("pointermove", move), window.removeEventListener("pointerup", up));
-                  window.addEventListener("pointermove", move);
-                  window.addEventListener("pointerup", up);
+                  holdPointer(e.nativeEvent, { move, end: () => {} });
                 }}
               />
             </div>

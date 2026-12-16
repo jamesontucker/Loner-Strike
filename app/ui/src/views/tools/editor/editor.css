@@ -201,6 +201,8 @@
 .terrain-b-red th, .terrain-b-red .mono { color: var(--danger); }
 .terrain-suggest { border: 1px solid var(--warn); border-radius: 3px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; }
 .terrain-suggest.terrain-b-red { border-color: #e86a5a; }
+/* an area that can't be made (past the world's edge...): its label says why, in the area's red */
+.editor-measure.terrain-area-bad { background: #ff6a6a; color: #1a0606; }
 .terrain-rules { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
 .terrain-rules td { padding: 2px 2px; vertical-align: middle; white-space: nowrap; }
 .terrain-rules td:first-child { width: 26px; }

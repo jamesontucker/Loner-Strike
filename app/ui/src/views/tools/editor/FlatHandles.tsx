@@ -7,6 +7,7 @@
 // handle shears (Hammer's skew): that edge slides along itself on the grid, the opposite edge
 // stays (a box becomes a slanted wall; the core refuses shears steeper than 8:1).
 
+import { holdPointer } from "../common/pointerHold";
 import { useFrame, useThree, type RootState } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -172,19 +173,17 @@ export function FlatHandles({ view }: { view: FlatView }) {
         useTools.getState().setHover(tr("editor:flatHandles.shear", { units: Math.round(d * 100) / 100 }));
         s.invalidate();
       };
-      const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
+      // (let go: one undo step; lost to another window or the system: nothing changes)
+      const up = async (u: PointerEvent | null) => {
         if (controls) controls.enabled = true;
         setDrag(null);
         useTools.getState().setHover(null);
-        if (factor === 0) return useEditor.setState({ preview: null });
+        if (!u || factor === 0) return useEditor.setState({ preview: null });
         const e = useEditor.getState();
         const r = await e.cmd({ op: "shear", ...ids(), axis, along, factor, pivot, lock: e.textureLock, keep_scale: !e.scaleLock });
         if (r.error || !r.changed) useEditor.setState({ preview: null });
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev0, { move, end: (u) => void up(u) });
     };
     const stretch = (ev0: PointerEvent, g: Grip, b0: [Vec3, Vec3]) => {
       const s = live.current;
@@ -222,19 +221,17 @@ export function FlatHandles({ view }: { view: FlatView }) {
         useTools.getState().setHover(tr("editor:flatHandles.size", { width: size[0], height: size[1], mod: modPrefix() }));
         s.invalidate();
       };
-      const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
+      // (let go: one undo step; lost to another window or the system: nothing changes)
+      const up = async (u: PointerEvent | null) => {
         if (controls) controls.enabled = true;
         setDrag(null);
         useTools.getState().setHover(null);
-        if (f.every((x) => x === 1)) return useEditor.setState({ preview: null });
+        if (!u || f.every((x) => x === 1)) return useEditor.setState({ preview: null });
         const e = useEditor.getState();
         const r = await e.cmd({ op: "transform", ...ids(), scale: f, pivot, lock: e.textureLock });
         if (r.error || !r.changed) useEditor.setState({ preview: null });
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev0, { move, end: (u) => void up(u) });
     };
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("pointermove", hover, true);
@@ -330,17 +327,16 @@ export function startFlatMove(ev: PointerEvent, st: RootState, view: FlatView, o
     useTools.getState().setHover(tr("editor:flatHandles.moveBy", { du: d[u], dv: d[v] }));
     st.invalidate();
   };
-  const up = async () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
+  // (let go: a click picks, a move is one undo step; lost to another window or the system: nothing)
+  const up = async (u: PointerEvent | null) => {
     if (controls) controls.enabled = true;
     useTools.getState().setHover(null);
+    if (!u) return useEditor.setState({ preview: null });
     if (!moved) return onClick();
     if (d.every((x) => x === 0)) return useEditor.setState({ preview: null });
     const e = useEditor.getState();
     const r = await e.cmd({ op: "transform", ...ids(), translate: d, lock: e.textureLock });
     if (r.error || !r.changed) useEditor.setState({ preview: null });
   };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  holdPointer(ev, { move, end: (u) => void up(u) });
 }

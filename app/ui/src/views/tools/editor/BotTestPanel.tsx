@@ -11,6 +11,7 @@ import { useTools } from "../../../stores/tools";
 import { fmtNumber, serverText, tr } from "../../../i18n";
 import { useEditor } from "./store";
 import { showPanel } from "./dockState";
+import { openDocId } from "./anotherMap";
 import { cancelBots, CT_COLOR, getBots, startBots, T_COLOR, useInsights, type BotStep, type HeatLayer, type Hotspot } from "./insightsApi";
 import "./insights.css";
 
@@ -54,7 +55,7 @@ export function BotTestPanel() {
   const st = useInsights((s) => s.bots);
   const layers = useInsights((s) => s.layers);
   const heat = useInsights((s) => s.heat);
-  const { setLayer, setHeat, set } = useInsights.getState();
+  const { setLayer, setHeat, setFor, toggleFocus, clearFocus } = useInsights.getState();
   const revision = useEditor((s) => s.doc?.revision);
   const docId = useEditor((s) => s.doc?.docId);
   const [minutes, setMinutes] = useState<number | null>(null);
@@ -69,9 +70,10 @@ export function BotTestPanel() {
   useEffect(() => {
     let live = true;
     const load = async () => {
+      const doc = openDocId();
       const r = await getBots();
       if (!live) return;
-      if (!r.error) set({ bots: r });
+      if (!r.error) setFor(doc, { bots: r });
       timer.current = window.setTimeout(load, r.run?.state === "running" ? 1000 : 15000);
     };
     const first = window.setTimeout(load, st ? 600 : 0);
@@ -81,29 +83,34 @@ export function BotTestPanel() {
       if (timer.current) clearTimeout(timer.current);
     };
   }, [revision, docId, running]); // eslint-disable-line react-hooks/exhaustive-deps
+  // another map: the last one's message goes; the ring this panel put up goes when it closes
+  useEffect(() => setError(null), [docId]);
+  useEffect(() => () => clearFocus("bots"), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = async () => {
     setError(null);
     setStarting(true);
+    const doc = openDocId();
     const r = await startBots({ minutes: minutes ?? st?.minutes, bots: bots ?? st?.bots });
     if (r.error) setError(serverText(r));
     else {
       const s = await getBots();
-      if (!s.error) set({ bots: s });
+      if (!s.error) setFor(doc, { bots: s });
     }
     setStarting(false);
   };
   const stop = async () => {
     setStopping(true);
+    const doc = openDocId();
     const r = await cancelBots();
     if (r.error) setError(serverText(r));
     const s = await getBots();
-    if (!s.error) set({ bots: s });
+    if (!s.error) setFor(doc, { bots: s });
     setStopping(false);
   };
   const look = (h: { at: [number, number, number] }) => {
-    set({ focus: h.at });
-    useTools.getState().look(h.at, 512);
+    // (again: the ring goes)
+    if (toggleFocus(h.at, "bots")) useTools.getState().look(h.at, 512);
   };
 
   if (!st) {

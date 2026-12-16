@@ -1,6 +1,7 @@
 // P5: the panes' DOM side: one box per pane (the 3D canvas draws into each box's place),
 // the splitters between them and each pane's small header (what it shows, maximise).
 
+import { holdPointer } from "../common/pointerHold";
 import { useRef, type MutableRefObject } from "react";
 import "./p5.css";
 import { paneCount, toggleMaximise, usePanes, type LayoutId, type Split } from "./panes";
@@ -143,12 +144,8 @@ export function PaneBoxes({ tracks }: { tracks: MutableRefObject<HTMLDivElement 
       if (st.layout === "one3" && key === "y2") v = Math.max(v, cur.y + 0.08);
       st.set({ splits: { ...st.splits, [st.layout]: { ...cur, [key]: v } } });
     };
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    // (ends however the press does: a lost one leaves the split where it got to)
+    holdPointer(e.nativeEvent, { move, end: () => {} });
   };
 
   return (

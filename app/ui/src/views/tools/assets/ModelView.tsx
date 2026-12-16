@@ -2,6 +2,7 @@
 // the body parts chosen, an orbit camera that frames the model, and animations played by
 // moving each vertex with its bone (models have a few thousand vertices: cheap on the CPU).
 
+import { holdPointer } from "../common/pointerHold";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
@@ -112,14 +113,15 @@ export function ModelView(p: Props) {
           const h = pick.current?.(ev.clientX, ev.clientY);
           if (h) st.onMove(h);
         };
-        const up = () => {
-          window.removeEventListener("pointermove", move);
-          window.removeEventListener("pointerup", up);
-          if (controls) controls.enabled = true;
-          st.onEnd?.();
-        };
-        window.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", up);
+        // (ends however the press does: the sticker stays where it got to, as one step, and the
+        // camera is free again)
+        holdPointer(e.nativeEvent, {
+          move,
+          end: () => {
+            if (controls) controls.enabled = true;
+            st.onEnd?.();
+          },
+        });
       }}
       onDragOver={p.onDropFile ? (e) => e.preventDefault() : undefined}
       onDrop={

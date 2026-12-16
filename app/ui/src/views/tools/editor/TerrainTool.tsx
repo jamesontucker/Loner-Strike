@@ -5,7 +5,7 @@
 // too-steep faces.
 
 import { Html } from "@react-three/drei";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { BusyButton, Info, Sheet } from "../../../ui";
 import { NumInput } from "../../../numInput";
@@ -14,6 +14,7 @@ import type { Vec3 } from "../viewer/coords";
 import { texUrl } from "./editorApi";
 import { Line } from "./StableLine";
 import { snap, useEditor, type ViewId } from "./store";
+import { holdPointer } from "../common/pointerHold";
 import { pickedTerrain, rayGround, groundAt, terrainOfBrush, useTerrain, type Budget, type SculptTool, type SlopeRule, type TerrainInfo } from "./terrainStore";
 
 type Ray = { o: Vec3; d: Vec3 };
@@ -151,20 +152,23 @@ export function terrainDown(c: TerrainDown) {
     sender.add(dabs);
     c.invalidate();
   };
-  const up = async () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
+  // (the stroke ends however the press does: let go, or lost to another window or the system;
+  // what was sent so far is kept as the one undo step)
+  const end = async () => {
     if (repeat) window.clearInterval(repeat);
     c.controlsOff(false);
     const r = await sender.finish();
     const e = useEditor.getState();
-    if (r.sent) {
-      await e.refreshDoc();
-      e.refreshChecks();
-      await useTerrain.getState().refresh(group);
+    try {
+      if (r.sent) {
+        await e.refreshDoc();
+        e.refreshChecks();
+        await useTerrain.getState().refresh(group);
+      }
+    } finally {
+      // (the stroke is over once the page has the map as it left it: undo, redo and the next stroke see it)
+      useTerrain.setState({ stroking: false });
     }
-    // (the stroke is over once the page has the map as it left it: undo, redo and the next stroke see it)
-    useTerrain.setState({ stroking: false });
     if (r.report) {
       const rep = r.report;
       useTerrain.setState({
@@ -179,8 +183,7 @@ export function terrainDown(c: TerrainDown) {
       });
     }
   };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  holdPointer(c.ev, { move, end: () => void end() });
 }
 
 /** Create: drag the area on the ground (the 3D view or the top view). */
@@ -202,15 +205,15 @@ function createDrag(c: TerrainDown) {
     useTerrain.getState().set({ area: areaOf([snap(p[0]), snap(p[1]), z]) });
     c.invalidate();
   };
-  const up = () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
-    c.controlsOff(false);
-    const ar = useTerrain.getState().area;
-    if (ar && (ar.x1 - ar.x0 < 1 || ar.y1 - ar.y0 < 1)) useTerrain.getState().set({ area: null });
-  };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  // (a lost press keeps the area drawn so far, as letting go does)
+  holdPointer(c.ev, {
+    move,
+    end: () => {
+      c.controlsOff(false);
+      const ar = useTerrain.getState().area;
+      if (ar && (ar.x1 - ar.x0 < 1 || ar.y1 - ar.y0 < 1)) useTerrain.getState().set({ area: null });
+    },
+  });
 }
 
 /** The mouse moving with the terrain tool (no button): the brush's ring follows the ground. */
@@ -293,13 +296,16 @@ function CreateArea() {
   const area = useTerrain((s) => s.area);
   const cell = useTerrain((s) => s.cell);
   const height = useTerrain((s) => s.height);
-  const est = useTerrain((s) => s.estimate);
+  const estimate = useTerrain((s) => s.estimate);
+  const bad = useTerrain((s) => s.estimateError);
   if (mode !== "create" || !area) return null;
+  // (only a good estimate places the grid: an area that can't be made is drawn as typed, in red)
+  const est = bad || !estimate || estimate.error ? null : estimate;
   // the grid it'll get (rounded to whole cells, as the app makes it)
   const cols = est?.cols ?? Math.max(1, Math.round((area.x1 - area.x0) / cell));
   const rows = est?.rows ?? Math.max(1, Math.round((area.y1 - area.y0) / cell));
-  const x0 = est?.origin[0] ?? Math.round(area.x0);
-  const y0 = est?.origin[1] ?? Math.round(area.y0);
+  const x0 = est?.origin?.[0] ?? Math.round(area.x0);
+  const y0 = est?.origin?.[1] ?? Math.round(area.y0);
   const x1 = x0 + cols * cell;
   const y1 = y0 + rows * cell;
   const z = height + 1;
@@ -307,7 +313,7 @@ function CreateArea() {
   const every = Math.max(1, Math.ceil(Math.max(cols, rows) / 48));
   for (let c = 0; c <= cols; c += every) lines.push([[x0 + c * cell, y0, z], [x0 + c * cell, y1, z]]);
   for (let r = 0; r <= rows; r += every) lines.push([[x0, y0 + r * cell, z], [x1, y0 + r * cell, z]]);
-  const status = est?.budget.status ?? "green";
+  const status = bad ? "red" : est?.budget?.status ?? "green";
   const colour = status === "red" ? "#ff6a6a" : status === "yellow" ? "#ffd84a" : "#7dffb0";
   return (
     <group>
@@ -316,7 +322,9 @@ function CreateArea() {
         <Line key={i} points={l} color={colour} lineWidth={0.75} transparent opacity={0.55} depthTest={false} renderOrder={10} />
       ))}
       <Html position={[(x0 + x1) / 2, (y0 + y1) / 2, z]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-        <span className="editor-measure">{tr("editor:terrain.areaLabel", { cols, rows, brushes: (cols * rows * 2).toLocaleString("en-US") })}</span>
+        <span className={`editor-measure${bad ? " terrain-area-bad" : ""}`} data-testid="terrain-area-label">
+          {bad ?? tr("editor:terrain.areaLabel", { cols, rows, brushes: (cols * rows * 2).toLocaleString("en-US") })}
+        </span>
       </Html>
     </group>
   );
@@ -532,6 +540,7 @@ function CreateSection() {
     t.set({ area: { ...cur, [k]: v } });
   };
   const est = t.estimate;
+  const bad = t.estimateError;
   const create = async () => {
     if (!a) return;
     setBusy(true);
@@ -579,7 +588,7 @@ function CreateSection() {
         <input type="checkbox" checked={t.detail} onChange={(e) => t.set({ detail: e.target.checked })} /> {tr("editor:terrain.detail")}
       </label>
       <p className="small-note muted">{t.detail ? tr("editor:terrain.detailOn") : tr("editor:terrain.detailOff")}</p>
-      {est && !est.error && (
+      {est && !bad && (
         <>
           <p className="small-note">{tr("editor:terrain.willMake", { cols: est.cols, rows: est.rows, w: est.size[0], h: est.size[1], brushes: est.brushes.toLocaleString("en-US") })}</p>
           <h4>{tr("editor:terrain.budgetAfter")}</h4>
@@ -587,10 +596,14 @@ function CreateSection() {
           <Suggestion b={est.budget} onCell={(cell) => t.set({ cell })} />
         </>
       )}
-      {est?.error && <p className="small-note error">{serverText(est)}</p>}
+      {bad && (
+        <p className="small-note error" role="status" data-testid="terrain-estimate-error">
+          {bad}
+        </p>
+      )}
       <div className="row">
         <span className="push" />
-        <BusyButton className="btn small primary" busy={busy} disabled={!a || !!est?.error} label={tr("editor:terrain.create")} busyLabel={tr("editor:terrain.creating")} onClick={() => void create()} />
+        <BusyButton className="btn small primary" busy={busy} disabled={!a || !!bad} label={tr("editor:terrain.create")} busyLabel={tr("editor:terrain.creating")} onClick={() => void create()} />
       </div>
     </>
   );
@@ -645,7 +658,8 @@ function EditSection() {
       <SlopeRules info={info} busy={busy === "slope"} onPaint={(rules, all) => void run("slope", { op: "terrain_paint", mode: "slope", rules, repaint_all: all })} />
 
       <Settings info={info} busy={busy} run={run} />
-      <Heightmap info={info} />
+      {/* (keyed: another terrain starts from its own heights) */}
+      <Heightmap key={info.group} info={info} />
     </>
   );
 }
@@ -654,7 +668,17 @@ function SlopeRules({ info, busy, onPaint }: { info: TerrainInfo; busy: boolean;
   const [rules, setRules] = useState<SlopeRule[]>(info.rules);
   const [all, setAll] = useState(false);
   const texture = useEditor((s) => s.texture);
-  useEffect(() => setRules(info.rules), [info.group, info.rules]);
+  // The table is the person's until painted: a refresh (a toggle, a stroke, an agent's edit)
+  // brings the same saved rules again and leaves it alone. Another terrain brings its own; saved
+  // rules that really changed come in only when the table has no edits of its own.
+  const saved = JSON.stringify(info.rules);
+  const base = useRef({ group: info.group, saved });
+  useEffect(() => {
+    const b = base.current;
+    if (b.group === info.group && b.saved === saved) return;
+    setRules((cur) => (b.group !== info.group || JSON.stringify(cur) === b.saved ? info.rules : cur));
+    base.current = { group: info.group, saved };
+  }, [info.group, saved]); // eslint-disable-line react-hooks/exhaustive-deps
   const edit = (i: number, p: Partial<SlopeRule>) => setRules(rules.map((r, k) => (k === i ? { ...r, ...p } : r)));
   return (
     <>
@@ -784,17 +808,22 @@ function Heightmap({ info }: { info: TerrainInfo }) {
   const pick = async (f: File | undefined) => {
     if (!f) return;
     setBusy(true);
-    const b64 = await new Promise<string>((res, rej) => {
-      const r = new FileReader();
-      r.onload = () => res(String(r.result).replace(/^data:[^,]*,/, ""));
-      r.onerror = () => rej(r.error);
-      r.readAsDataURL(f);
-    }).catch(() => "");
-    if (b64) {
+    try {
+      const b64 = await new Promise<string>((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(String(r.result).replace(/^data:[^,]*,/, ""));
+        r.onerror = () => rej(r.error);
+        r.readAsDataURL(f);
+      }).catch(() => "");
+      if (!b64) {
+        useEditor.getState().notify(tr("editor:terrain.pngUnreadable"), true);
+        return;
+      }
       await useEditor.getState().cmd({ op: "terrain_import", group: info.group, png: b64, low, high });
       await useTerrain.getState().refresh(info.group);
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   };
   return (
     <details className="terrain-settings">
@@ -819,7 +848,19 @@ function Heightmap({ info }: { info: TerrainInfo }) {
         ) : (
           tr("editor:terrain.pickPng")
         )}
-        <input type="file" accept="image/png" hidden disabled={busy} onChange={(e) => void pick(e.target.files?.[0])} />
+        <input
+          type="file"
+          accept="image/png"
+          hidden
+          disabled={busy}
+          data-testid="terrain-heightmap-file"
+          onChange={(e) => {
+            const f = e.currentTarget.files?.[0];
+            // (emptied, so picking the same file again, after changing the heights, imports again)
+            e.currentTarget.value = "";
+            void pick(f);
+          }}
+        />
       </label>
     </details>
   );

@@ -5,6 +5,7 @@
 // rendered from here (same state, so picks and edits stay in step); when a window can't open
 // the panel floats instead.
 
+import { holdPointer } from "../common/pointerHold";
 import { Component, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { create } from "zustand";
 import { dropChanges, resolveDrop, targetBoxes, type AreaKey, type Box, type Drop, type Geometry } from "./dockDrag";
@@ -159,21 +160,8 @@ export function startPanelDrag(ev: React.PointerEvent, id: string, onClick?: () 
   const start = { x: ev.clientX, y: ev.clientY };
   let dragging = false;
   const el = ev.currentTarget as HTMLElement;
-  try {
-    el.setPointerCapture(ev.pointerId);
-  } catch {
-    /* fine without */
-  }
   const finish = (apply: boolean) => {
-    window.removeEventListener("pointermove", move, true);
-    window.removeEventListener("pointerup", up, true);
-    window.removeEventListener("pointercancel", cancel, true);
     window.removeEventListener("keydown", key, true);
-    try {
-      el.releasePointerCapture(ev.pointerId);
-    } catch {
-      /* already let go */
-    }
     const d = useDrag.getState().d;
     useDrag.setState({ d: null });
     useDock.getState().set({ dragging: null });
@@ -203,18 +191,15 @@ export function startPanelDrag(ev: React.PointerEvent, id: string, onClick?: () 
     const drop = resolveDrop(geo, m.clientX, m.clientY, id, !float);
     useDrag.setState({ d: { id, x: m.clientX, y: m.clientY, drop } });
   };
-  const up = () => finish(true);
-  // the system took the pointer away (a gesture, a window switch): stop, change nothing
-  const cancel = () => finish(false);
   const key = (k: KeyboardEvent) => {
     if (k.key !== "Escape") return;
     k.preventDefault();
     k.stopPropagation();
-    finish(false);
+    hold.cancel();
   };
-  window.addEventListener("pointermove", move, true);
-  window.addEventListener("pointerup", up, true);
-  window.addEventListener("pointercancel", cancel, true);
+  // let go: it lands; the system took the pointer away (a gesture, a window switch, the window
+  // losing focus) or Escape: stop, change nothing
+  const hold = holdPointer({ pointerId: ev.pointerId, target: el }, { move, end: (u) => finish(!!u), early: true });
   window.addEventListener("keydown", key, true);
 }
 
@@ -292,12 +277,8 @@ function useResize(key: "left" | "right" | "bottom", dir: 1 | -1) {
       const lim = key === "bottom" ? [100, Math.max(140, window.innerHeight - 200)] : [200, Math.max(240, window.innerWidth * 0.6)];
       useDock.getState().set({ sizes: { ...useDock.getState().sizes, [key]: Math.round(Math.max(lim[0], Math.min(lim[1], start.v + d))) } });
     };
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    // (ends however the press does: a lost one leaves the size where it got to)
+    holdPointer(e.nativeEvent, { move, end: () => {} });
   };
 }
 
@@ -329,12 +310,7 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
     const r = box.current?.getBoundingClientRect();
     if (!r) return;
     const move = (m: PointerEvent) => useDock.getState().set({ sizes: { ...useDock.getState().sizes, rightSplit: Math.max(0.15, Math.min(0.85, (m.clientY - r.top) / r.height)) } });
-    const up = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    holdPointer(e.nativeEvent, { move, end: () => {} });
   };
   return (
     <aside ref={box} className={`ed-dock-area ed-dock-side ${side}`}>

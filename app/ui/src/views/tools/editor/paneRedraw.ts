@@ -115,10 +115,13 @@ export function QuietWhileDragging() {
     };
     window.addEventListener("pointermove", move, true);
     window.addEventListener("pointerup", up, true);
+    // (a press the system takes away ends it too, as a let-go in another window does)
+    window.addEventListener("pointercancel", up, true);
     window.addEventListener("blur", up);
     return () => {
       window.removeEventListener("pointermove", move, true);
       window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
       window.removeEventListener("blur", up);
       up();
     };

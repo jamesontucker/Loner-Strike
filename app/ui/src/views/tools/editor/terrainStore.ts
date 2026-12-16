@@ -3,8 +3,10 @@
 // The terrain itself lives in the map (Rust: editor/terrain.rs); this only asks and draws.
 
 import { create } from "zustand";
+import { serverText } from "../../../i18n";
 import type { Vec3 } from "../viewer/coords";
 import { useEditor } from "./store";
+import { onAnotherMap, openDocId } from "./anotherMap";
 
 const E = "/api/tools/editor";
 
@@ -66,7 +68,10 @@ type TerrainState = {
   /** the terrain being worked on */
   group: number | null;
   info: TerrainInfo | null;
+  /** what the area will make (only a well-formed answer: never one with an error) */
   estimate: Estimate | null;
+  /** why the area can't be made (past the world's edge...), while it can't */
+  estimateError: string | null;
   /** where the brush is (GoldSrc), for its ring */
   cursor: Vec3 | null;
   /** a stroke under way (the ring shows it) */
@@ -125,6 +130,12 @@ export function pickedTerrain(): number | null {
 }
 
 let estTimer: ReturnType<typeof setTimeout> | null = null;
+let estSeq = 0;
+
+/** An estimate the views can draw from (the app's answer to a sane area). */
+function wellFormed(e: Estimate) {
+  return Array.isArray(e.origin) && e.origin.length === 2 && Number.isFinite(e.cols) && Number.isFinite(e.rows) && Array.isArray(e.size) && !!e.budget && Array.isArray(e.budget.rows);
+}
 let busy = false;
 let again = false;
 let pending: number | null | undefined;
@@ -146,6 +157,7 @@ export const useTerrain = create<TerrainState>((set, get) => ({
   group: null,
   info: null,
   estimate: null,
+  estimateError: null,
   cursor: null,
   stroking: false,
   last: null,
@@ -171,7 +183,10 @@ export const useTerrain = create<TerrainState>((set, get) => ({
         set({ group: null, info: null });
         return;
       }
+      const doc = openDocId();
       const t = await getTerrain(g, true);
+      // (another map opened meanwhile: this answer is the last one's)
+      if (openDocId() !== doc) return;
       if (t.error) set({ group: null, info: null });
       else set({ group: g, info: t });
     } catch {
@@ -188,17 +203,30 @@ export const useTerrain = create<TerrainState>((set, get) => ({
   },
   refreshEstimate: () => {
     if (estTimer) clearTimeout(estTimer);
+    const seq = ++estSeq;
     estTimer = setTimeout(async () => {
       const { area, cell, detail } = get();
-      if (!area) return set({ estimate: null });
+      if (!area) return set({ estimate: null, estimateError: null });
       try {
-        set({ estimate: await getEstimate(area, cell, detail) });
+        const e = await getEstimate(area, cell, detail);
+        // (the newest ask wins: an older answer is for an area that's no longer drawn)
+        if (seq !== estSeq) return;
+        if (e && !e.error && wellFormed(e)) set({ estimate: e, estimateError: null });
+        else set({ estimate: null, estimateError: e?.error ? serverText(e) : null });
       } catch {
-        set({ estimate: null });
+        if (seq === estSeq) set({ estimate: null, estimateError: null });
       }
     }, 150);
   },
 }));
+
+// Another map opened: the terrain at hand, the create area and the brush's place were the last
+// map's (its group ids mean other things here, or nothing).
+onAnotherMap(() => {
+  if (estTimer) clearTimeout(estTimer);
+  estSeq++;
+  useTerrain.setState({ group: null, info: null, area: null, estimate: null, estimateError: null, cursor: null, last: null });
+});
 
 /** The ground height at (x, y) from the terrain's heights (null off the grid), as the
  *  triangles have it (cells split along alternating diagonals, as the brushes are). */
