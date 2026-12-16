@@ -1438,6 +1438,20 @@ mod sync_tests {
         ("zh-CN", &["好枪法", "你们都是哪里人啊？", "谁有沙鹰？", "你真菜哈哈", "你多大了？", "冲B别停", "谁跟我去A？", "哈哈运气真好", "gg", "你最喜欢哪张图？"]),
     ];
 
+    /// A second, held-out set of player lines (2026-12-16, Full v6): the same kinds of moment in new words, never
+    /// in any training data, so a model trained on EVAL_LINES' judged answers is measured on lines it never saw
+    /// (LS_AI_EVAL_SET=b)
+    const EVAL_LINES_B: &[(&str, &[&str])] = &[
+        ("en", &["damn nice flick", "where u from btw", "can someone drop me an awp", "how are you this bad", "u old or young?", "go go go b now", "anyone wanna push long with me", "pure luck that one", "gg wp all", "best map in cs?"]),
+        ("de", &["krasser flick alter", "woher kommst du eigentlich", "kann mir wer ne awp droppen", "wie kann man so schlecht sein", "bist du alt oder jung?", "los los alle b jetzt", "wer pusht mit mir long?", "das war pures glück", "gg wp leute", "beste map in cs?"]),
+        ("es", &["que flick tío", "y tú de dónde eres", "alguien me tira una awp?", "cómo puedes ser tan malo", "eres viejo o joven?", "vamos vamos todos a b", "quién empuja long conmigo?", "eso fue pura suerte", "gg wp a todos", "mejor mapa del cs?"]),
+        ("pt-BR", &["que flick mano", "e tu é de onde", "alguém dropa uma awp pra mim?", "como tu consegue ser tão ruim", "tu é velho ou novo?", "vai vai todo mundo b agora", "quem vai no long comigo?", "foi pura sorte essa", "gg wp galera", "melhor mapa do cs?"]),
+        ("ru", &["вот это флик", "а ты сам откуда", "киньте кто нибудь авп", "как можно так плохо играть", "ты старый или молодой?", "го го все на б", "кто со мной лонг пушить?", "чистое везение", "гг вп всем", "лучшая карта в кс?"]),
+        ("uk", &["оце так флік", "а ти сам звідки", "киньте хтось авп", "як можна так погано грати", "ти старий чи молодий?", "го го всі на б", "хто зі мною лонг пушити?", "чисте везіння", "гг вп всім", "найкраща карта в кс?"]),
+        ("pl", &["ale flick stary", "a ty skąd jesteś", "rzuci mi ktoś awp?", "jak można tak słabo grać", "jesteś stary czy młody?", "dawaj dawaj wszyscy na b", "kto pushuje ze mną long?", "to było czyste szczęście", "gg wp wszystkim", "najlepsza mapa w cs?"]),
+        ("zh-CN", &["这枪甩得漂亮", "你是哪儿的", "谁给我扔把大狙", "你怎么能这么菜", "你年纪大还是小？", "走走走都去B", "谁跟我去长廊？", "纯属运气", "gg 大家打得好", "cs最好的图是哪张？"]),
+    ];
+
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
     /// filter and its checks: request_body, answer_text, judge), each line in its language, twice, the Try
     /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v5;
@@ -1447,9 +1461,12 @@ mod sync_tests {
     fn full_model_in_its_languages() {
         let port: u16 = std::env::var("LS_AI_EVAL_PORT").expect("LS_AI_EVAL_PORT").parse().unwrap();
         let out = std::env::var("LS_AI_EVAL_OUT").expect("LS_AI_EVAL_OUT");
-        let m = catalog::model("loner-chatty-full-v5").unwrap();
+        // (LS_AI_EVAL_MODEL: another catalog model than Full v5, e.g. the next Full; LS_AI_EVAL_SET=b: the held-out lines)
+        let id = std::env::var("LS_AI_EVAL_MODEL").unwrap_or_else(|_| "loner-chatty-full-v5".into());
+        let m = catalog::model(&id).unwrap();
+        let set = if std::env::var("LS_AI_EVAL_SET").is_ok_and(|v| v == "b") { EVAL_LINES_B } else { EVAL_LINES };
         let mut f = std::fs::File::create(&out).unwrap();
-        for (lang, lines) in EVAL_LINES {
+        for (lang, lines) in set {
             assert!(writes(m, lang), "{lang}");
             for (i, line) in lines.iter().enumerate() {
                 for round in 0..2 {
@@ -1505,7 +1522,8 @@ mod sync_tests {
                     let raw = tries.first().map(|c| c.raw.clone()).unwrap_or_default();
                     let lps = tries.iter().find(|c| c.text.is_some() && c.text == text).or(tries.first()).map(|c| c.lps.clone()).unwrap_or_default();
                     let rude_off = text.as_deref().is_some_and(|t| reply::has_insult_in(t, req.reply_lang()));
-                    let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text,
+                    let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text, "model": m.id,
+                                     "prompt": reply::trained_prompt(&req, m.fmt),
                                      "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms, "examples": req.examples,
                                      "lps": lps, "tries": tries.iter().map(|c| json!({"raw": c.raw, "text": c.text})).collect::<Vec<_>>()});
                     use std::io::Write;
