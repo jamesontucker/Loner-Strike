@@ -127,8 +127,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   header.deleteTransferAsk/Ok, saveTransferFirst/Failed, fate.movedText/movedOnlyHere); a phone download of the transfer file isn't
   known to the app, so it still counts as "only saved here" (asks, never loses it silently). AI answers to non-English Locker room lines
   are still ASCII-only (a Russian answer falls back to the written line).
-- **fix-r2-b5-120 tip 80f55fd38 (B5 agent, review r2: editor UI, terrain/ramp/insights; for c13)** (2 commits on cut13-120 c60a17632;
-  app UI only, no Rust). **30a3a3490 fixes:** **S-004** terrainStore keeps only a well-formed estimate (newest ask wins) and the error
+- **fix-r2-b5-120 tip f3fc4b014 (B5 agent, review r2: editor UI, terrain/ramp/insights + every editor/studio drag; for c13)** (4 commits
+  on cut13-120 c60a17632; app UI only, no Rust). **30a3a3490 fixes:** **S-004** terrainStore keeps only a well-formed estimate (newest ask wins) and the error
   apart (`estimateError`); CreateArea never reads a bad one: the area is drawn as typed, in red, its label saying why; Create disabled.
   **S-005** new pointerHold.ts: a drag ends once on pointerup, pointercancel, lostpointercapture (the pressed element captures), window
   blur or the page hidden; terrain strokes (end() in try/finally: stroking always clears, what was sent stays one undo step), the
@@ -150,8 +150,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   the new specs on cut13's unfixed UI: 8/8 fail (S-004 "The 3D view stopped", S-005 stroke never ends, S-020 next point keeps 768,
   ramp drag keeps moving, S-021 still "Editing", S-022 import hangs). us-english + i18n-check clean (2 new en keys, other languages
   fall back to English). Shots looked at (Mac ~/loner-strike-bench/r2b5-shots, PC S:\ls-agents\r2b5\work\shots-full).
-  **Merge notes:** UI only; touches BotTestPanel.tsx and editor.css (one rule) beyond the review's list. EditorScene.tsx's own drags
-  (vertex, texture handles, measure...) still end only on pointerup; pointerHold.ts is there for them if wanted (not in B5's scope).
+  **Merge notes:** UI only; touches BotTestPanel.tsx and editor.css (one rule) beyond the review's list.
+  **Coordinator's follow-up, same bug class (169717ad9 + f3fc4b014):** pointerHold.ts moved to tools/common (capture-phase option,
+  {pointerId,target} start). On it now: EditorScene (Texture right-click paint, vertex and texture-handle drags, face texture slide,
+  face push, measure, Box/Shape drawing, Hint/Decal clicks, the select click), extrude.ts (extrude, new corner), Marquee (Escape uses
+  the same end), FlatHandles stretch/shear + flat move, Layout/Dock splitters, Dock panel drag, Outline drag-to-folder, Inspect number
+  scrub, Game Mode Studio Timeline (key, tangent, lane resize), assets/ModelView sticker drag (Skin/Weapon/Creature previews);
+  paneRedraw also ends on pointercancel. Rule: live drags (sent as they go) keep what they got as the one undo step; preview-only
+  drags (flat stretch/shear/move, box drawing, marquee, a click) change nothing when lost. Range buttons, NavCamera and ViewportMenu
+  already ended on cancel/blur. Not touched (not the editor or a studio): spray/Stage, overview/PanZoom, viewer/Cameras,
+  tactics/PlanMap, callouts/TopDown, navfix, Bots.tsx. New specs editor-lost-press (face push lost 3 ways = one undo step, no
+  further moves; Top view lost flat move/marquee/box change nothing) and studio-timeline-lost-press; both fail on 80f55fd38's code
+  (face keeps moving, preview stays, key keeps moving). **Tests (PC, slot2; the 01:23 rebuild of target-gn's
+  loner_strike-0a533bfdbe859feb as the dev server):** tsc 0; lost specs **24/24** (x3 repeats, large + small); sweep editor-terrain,
+  -ramp, -insights, -push, -extrude, -flat*, -batch, -bar, -shapes, -nav, -nav-hammer, -ux, -content*, skin-stickers,
+  studio-timeline-layout, studio-v3: 196 passed, 10 skipped, 8 failed = editor-content x3 + editor-content-import small (the same 4
+  fail on 80f55fd38: the game copy's zombie_plague sounds, a small-window menu), editor-flatperf x2 (br_valley fps 6-9 < 10 on a PC
+  busy with another agent's cargo), and two spec issues fixed in f3fc4b014 (rerun 24/24); editor-coverage panels + keys + commands
+  **282/282**. Shots looked at (Mac ~/loner-strike-bench/r2b5-shots/shots-sw2, shots-rr2).
 - **fix-r2-b6-120 tip 4955fd0ce (B6 agent, review r2: editor/compile backend + MCP policy; for c13)** (5 commits on cut13-120 c60a17632;
   app only; merges cleanly with cut13-120 075a140e9, B7's routes.rs included). **ce52dd3f2 S-015** compile_profile_save with replace,
   and app_call /api/tools/compile/profiles/save with replace, now ask when it would save over one of the person's own profiles, naming
