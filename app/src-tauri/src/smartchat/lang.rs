@@ -433,7 +433,7 @@ pub fn scores(text: &str) -> [i32; 38] {
 pub fn detect(text: &str, prefer: &str) -> Option<&'static str> {
     let s = scores(text);
     let top = *s.iter().max().unwrap_or(&0);
-    if top <= 0 {
+    if top < SURE {
         return None;
     }
     if let Some(p) = index(prefer).filter(|p| s[*p] == top) {
@@ -442,13 +442,18 @@ pub fn detect(text: &str, prefer: &str) -> Option<&'static str> {
     s.iter().position(|v| *v == top).map(|i| LANGS[i])
 }
 
+/// The least score that says what language a line is in: one word a table tells its language by
+/// ("du": 5), or a few letters of its own; one short phrase another table knows ("bez", 3: Czech and
+/// Slovak, in a Polish "rush b bez zatrzymywania") isn't enough, and the app's language decides
+const SURE: i32 = 5;
+
 /// The language `text` is in when it says so clearly: one language scores highest (or a language and its
 /// twin, the first of them); None for a tie between others ("ти такий нуб" reads as Russian, Ukrainian or
 /// Bulgarian alike) or a line that doesn't tell. A tie is left to detect() with the app's language.
 pub fn detect_clear(text: &str) -> Option<&'static str> {
     let s = scores(text);
     let top = *s.iter().max().unwrap_or(&0);
-    if top <= 0 {
+    if top < SURE {
         return None;
     }
     let tied: Vec<usize> = (0..s.len()).filter(|i| s[*i] == top).collect();
@@ -616,6 +621,8 @@ mod tests {
         assert_eq!(twin_code("pt-PT"), Some("pt-BR"));
         assert_eq!(twin_code("zh-TW"), Some("zh-CN"));
         assert_eq!(twin_code("de"), None);
+        // (one short phrase of another table: not enough, the app's language decides)
+        assert_eq!(detect("rush b bez zatrzymywania", "pl"), None);
     }
 
     /// A reply is another language only by its letters or a clear lead, never by one stray word

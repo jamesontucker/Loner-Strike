@@ -1405,7 +1405,11 @@ mod sync_tests {
                         writeln!(f, "{}", json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": "", "text": null, "skipped": "not a language the model writes"})).unwrap();
                         continue;
                     }
-                    let (path, body) = reply::request_body(m.mode, m.fmt, &req);
+                    let (path, mut body) = reply::request_body(m.mode, m.fmt, &req);
+                    // (LS_AI_EVAL_TEMP: another temperature, to compare)
+                    if let Some(t) = std::env::var("LS_AI_EVAL_TEMP").ok().and_then(|t| t.parse::<f64>().ok()) {
+                        body["temperature"] = json!(t);
+                    }
                     let t0 = Instant::now();
                     let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();
                     let ms = t0.elapsed().as_millis();
