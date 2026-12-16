@@ -204,6 +204,31 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   the key. **Rerun on 4955fd0ce (PC slot1):** full suite 2171 passed, the same 6 (5 known + the safety race: its undo range picks up
   another test's plugins.ini save in the shared store; passes alone); mcp_route_coverage ok; compiler_fgd_matches_the_compiler
   (--ignored, against the SDHLT binaries: priority is a key they read) ok; real_compile_map_params_keep_the_compile ok again.
+- **fix-r2-b2-120 tip f0335002f (B2 agent, review r2: player-file safety, setup race, Linux desktop links, nav pushes; for c13)**
+  (3 commits on cut13-120 c60a17632: 0ca431cdb, 93cd23cf0, f0335002f; app only; worktree ~/loner-strike-r2b2, PC tree S:\ls-agents\r2b2).
+  **S-002 + S-011** practice::set_jumpthrow: userconfig.cfg read Latin-1 (bytes kept; NotFound = empty, any other read error refused,
+  new Msg practice.couldntReadUserconfig), block via playvoice::with_block_of with shared markers "// >>> Loner-Strike: jump throw
+  (start)"/"(end)", legacy "// >>> Loner-Strike jump throw" pair stripped, safety::before + make_writable + write_latin1_atomic (Msg
+  practice.couldntSaveJumpThrow; server.json via i18n-rust.py). record::without_our_blocks strips the legacy pair too; clean_userconfig
+  reports a read error (not NotFound) instead of skipping, make_writable before writing. **S-012** Record::uninstall(None) saves the
+  record with components cleared before navpack::undo (only when it exists on disk), so a pack run waiting on PASS sees set_up false;
+  Ledger::note refuses to create a missing record folder. **S-036** linuxdesktop::exec_quote escapes at both levels (\\" \\` \\$
+  \\\\, % as %%), returns None for a control character (no registration); exec_target undoes string level then Exec level, still reads
+  old one-level entries; existing entries rewrite once (text differs). **S-035 app half (full fix, coordinator's call)** navs::copy_with:
+  our .lsv always goes next to a nav just placed; for a nav already there, only when it's byte-identical to ours, then finished beats
+  unfinished, never finished replaced by unfinished, else newer. New navs::Loaded (Stopped/Map/Unknown): a map the server is playing (or
+  can't tell) on a nav it has waits (Sent.waiting), for every brain, old or new; a map it plays with no nav (bots learning) goes in at
+  once as before (H3). Asked lazily (servers::loaded_map: running + current_map) only when something would change. send_new_navs notes
+  waiting maps (servers::navs_wait, local servers); a thread retries every 15 s until the server plays another map (12 h cap, stopped
+  servers get them at start). Remote servers: sync_files -> copy_navs waits the same way each sync. Send to servers (send_map) says
+  "is playing <map> right now, so it gets it at the next map change". **Contract note for B8's brain guard:** navs::place keeps the
+  source's mtime (often OLDER than the file it replaces), so the brain must compare size/mtime for inequality, not "newer".
+  **Tests:** practice jumpthrow_keeps_the_players_lines_and_replaces_both_marker_styles, jumpthrow_keeps_a_config_that_isnt_utf8_byte_for_byte;
+  navpack a_removal_stops_a_waiting_pack_run, a_full_removal_leaves_only_the_players_files (+ both jump-throw marker styles),
+  installs_checked_pairs_only (now sets up the game first); linuxdesktop exec_paths_survive_both_escaping_levels (template test now
+  line-ending proof); navs knowledge_follows_our_nav, a_map_being_played_waits_for_the_next_map. **Gates (PC slot, LF checkout):** full
+  suite **2170 passed, only the 5 known**; clippy -D warnings: none on changed lines (baseline 1543 elsewhere, one of mine fixed).
+  Linux-only code untouched (linuxdesktop's logic and tests build and run on Windows); no VM run.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
