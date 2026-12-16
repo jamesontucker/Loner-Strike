@@ -167,7 +167,7 @@ def main():
                     f.seek(pos)
                     new = f.read()
                 pos += len(new)
-                for line in new.decode('utf-8').splitlines():
+                for line in new.decode('latin-1').splitlines():    # (bytes as they are: a UTF-8 line reaches the game as typed; standin.py sends latin-1)
                     line = line.strip()
                     if line == 'quit':
                         c.cmd('disconnect')
