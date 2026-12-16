@@ -78,7 +78,10 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
         m if m <= -2 => "sulking",
         _ => "normal",
     };
-    let mut events: Vec<String> = memories.iter().take(4).map(|m| crate::smartchat::reply::plain(m, 120)).collect();
+    // (this prompt only goes to the local model, and its answer is shown here, never put into the
+    // game: what people typed keeps its language, S-016)
+    use crate::smartchat::reply::{plain, plain_any};
+    let mut events: Vec<String> = memories.iter().take(4).map(|m| plain_any(m, 120)).collect();
     events.push(format!("{} {feel}", p.name));
     Some(
         crate::smartchat::reply::ReplyReq {
@@ -86,16 +89,17 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
             persona: if p.arch.is_empty() { "f".into() } else { p.arch.replace('_', " ") },
             mood: mood.into(),
             kind: "reply".into(),
-            message: crate::smartchat::reply::plain(text, 160),
+            message: plain_any(text, 160),
             human: "you".into(),
-            history: history.iter().rev().take(6).rev().map(|h| crate::smartchat::reply::plain(h, 120)).collect(),
+            history: history.iter().rev().take(6).rev().map(|h| plain_any(h, 120)).collect(),
             context: json!({"place": "the clan's IRC channel", "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
-            traits: crate::smartchat::reply::plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
+            traits: plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
             relation: if p.clan == c.clan.id { "clanmate".into() } else { "rival".into() },
             events,
             rude: true,
             lobby: "normal".into(),
             memory: said_before(c, who, person),
+            any_language: true,
             ..Default::default()
         }
         .tidy(),
@@ -145,11 +149,13 @@ pub fn said_before(c: &Career, who: &str, person: &str) -> Vec<String> {
 
 /// A typed line as the channel keeps it: any language (control characters as spaces, nothing a
 /// career file refuses), 200 characters at most, spaces collapsed. smartchat's plain() is for
-/// text going into the game or a prompt, not for what the page shows (R-034).
+/// text going into the game, not for what the page shows (R-034).
 pub fn line_text(text: &str) -> String {
-    let t: String = text.chars().map(|ch| if crate::datafile::forbidden(ch) { ' ' } else { ch }).take(200).collect();
-    t.split_whitespace().collect::<Vec<_>>().join(" ")
+    crate::smartchat::reply::plain_any(text, LINE_MAX)
 }
+
+/// The longest typed line a channel keeps
+pub const LINE_MAX: usize = 200;
 
 /// Your line in a channel (kept as you typed it: it isn't translated). Whether there was a line
 /// to keep.
@@ -250,6 +256,26 @@ mod tests {
         assert_eq!(request_for(&c, "celery", "kev", "hi", &[], &[]).unwrap().memory, ["you called him trash in irc"]);
         let (labels, feels) = choices_of("poach", &["a".into(), "b".into(), "c".into()]);
         assert_eq!((labels.len(), feels.len()), (2, 2));
+    }
+
+    /// S-016: the Locker room's prompt keeps the language people typed in (it only goes to the
+    /// local model), while a game's request stays plain ASCII
+    #[test]
+    fn the_locker_rooms_prompt_keeps_every_language() {
+        let c = super::super::new_career("c-talk-any", "cstrike", 1);
+        let r = request(&c, "celery", "привет, как дела?\nну", &["<Kev> schön gespielt".into()], &["Du hast \u{2028}gewonnen".into()]).unwrap();
+        assert_eq!(r.message, "привет, как дела? ну");
+        assert_eq!(r.history, ["<Kev> schön gespielt"]);
+        assert!(r.events.iter().any(|e| e == "Du hast gewonnen"), "{:?}", r.events);
+        let p = crate::smartchat::reply::trained_prompt(&r, 10);
+        assert!(p.contains("you>Celery: привет, как дела? ну\n") && p.contains("Kev>team: schön gespielt"), "{p}");
+        assert_eq!(request(&c, "celery", &"я".repeat(300), &[], &[]).unwrap().message.chars().count(), 160);
+        // a game's request (the plugin's JSON) can't ask for that: always ASCII
+        let game: crate::smartchat::reply::ReplyReq = serde_json::from_value(json!({"bot": "Nap", "message": "schön", "history": ["<a> привет"], "any_language": true})).unwrap();
+        let game = game.tidy();
+        assert!(!game.any_language);
+        assert_eq!((game.message.as_str(), game.history.len()), ("schn", 1));
+        assert_eq!(game.history[0], "<a>");
     }
 
     /// R-019: the trained model's prompt for a Locker room reply is the Locker room: the channel, the

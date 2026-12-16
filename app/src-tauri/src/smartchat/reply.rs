@@ -42,6 +42,12 @@ pub struct ReplyReq {
     pub memory: Vec<String>,
     /// what the bot calls this person ("" none yet, or memory off)
     pub nickname: String,
+    /// The prompt only goes to the local model and the answer is shown in the app, never put into
+    /// the game (Career's Locker room): what people typed keeps its language there (the message,
+    /// the lines before, what the bot remembers: S-016). Never read from a request's JSON: what a
+    /// game asks is always cleaned to plain ASCII.
+    #[serde(skip)]
+    pub any_language: bool,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -55,9 +61,20 @@ pub fn plain(s: &str, max: usize) -> String {
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// Any language, for a prompt that only the local model reads (and lines the app shows): control
+/// characters and line breaks as spaces, at most `max` characters, spaces collapsed. Text that
+/// goes into the game is plain() instead (R-034, S-016).
+pub fn plain_any(s: &str, max: usize) -> String {
+    let s: String = s.chars().map(|c| if crate::datafile::forbidden(c) { ' ' } else { c }).take(max).collect();
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 impl ReplyReq {
-    /// The request with every field cut down to size and made safe to put in a prompt.
+    /// The request with every field cut down to size and made safe to put in a prompt. What
+    /// people typed stays in its own language only with `any_language` (a prompt that never
+    /// reaches the game); everything else is plain ASCII.
     pub fn tidy(mut self) -> ReplyReq {
+        let typed: fn(&str, usize) -> String = if self.any_language { plain_any } else { plain };
         self.bot = plain(&self.bot, 32);
         if self.bot.is_empty() {
             self.bot = "player".into();
@@ -69,16 +86,16 @@ impl ReplyReq {
         self.persona = plain(&self.persona, 80);
         self.mood = plain(&self.mood, 16).to_lowercase();
         self.kind = plain(&self.kind, 16).to_lowercase();
-        self.message = plain(&self.message, 160);
+        self.message = typed(&self.message, 160);
         let n = self.history.len();
-        self.history = self.history.split_off(n.saturating_sub(8)).iter().map(|l| plain(l, 160)).filter(|l| !l.is_empty()).collect();
+        self.history = self.history.split_off(n.saturating_sub(8)).iter().map(|l| typed(l, 160)).filter(|l| !l.is_empty()).collect();
         self.traits = plain(&self.traits, 160);
         self.relation = plain(&self.relation, 24).to_lowercase();
         self.lobby = plain(&self.lobby, 12).to_lowercase();
-        self.memory = self.memory.iter().take(3).map(|l| plain(l, 100)).filter(|l| !l.is_empty()).collect();
+        self.memory = self.memory.iter().take(3).map(|l| typed(l, 100)).filter(|l| !l.is_empty()).collect();
         self.nickname = plain(&self.nickname, 24);
         let n = self.events.len();
-        self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| plain(l, 80)).filter(|l| !l.is_empty()).collect();
+        self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| typed(l, 80)).filter(|l| !l.is_empty()).collect();
         let mut acts: Vec<String> = Vec::new();
         for a in &self.actions {
             let a = a.trim().to_lowercase();
@@ -759,9 +776,10 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool) -> Option<String> {
     let mut s = raw.trim_start().lines().next().unwrap_or("").trim().to_string();
     // "<bot>: text", "<bot> : text", "- text", quotes around it
     for _ in 0..2 {
-        let lower = s.to_lowercase();
         let b = bot.to_lowercase();
-        if !b.is_empty() && lower.starts_with(&b) {
+        // (compared on the line's own bytes: a letter whose lowercase is shorter never cuts the
+        // line inside a character)
+        if !b.is_empty() && s.get(..b.len()).is_some_and(|head| head.to_lowercase() == b) {
             let rest = s[b.len()..].trim_start();
             if let Some(r) = rest.strip_prefix(':') {
                 s = r.trim().to_string();

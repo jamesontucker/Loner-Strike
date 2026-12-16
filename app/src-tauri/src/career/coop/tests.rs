@@ -358,6 +358,19 @@ async fn the_link_lets_a_clanmate_do_only_what_co_op_allows() {
     // a chat line
     let (_, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, r#"{"text":"gl hf"}"#)).await;
     assert_eq!(r["ok"], true, "{r}");
+    // S-016: a friend's lines and suggestions keep their language (a line in Japanese only, too)
+    for line in ["schön gespielt", "ナイス"] {
+        let (_, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, &json!({"text": line}).to_string())).await;
+        assert_eq!(r["ok"], true, "{line}: {r}");
+    }
+    let (_, r) = send(&st, req("POST", "/api/coop/friend/say", Some(&key), v, &json!({"text": "\u{7}\n "}).to_string())).await;
+    assert!(r["error"].is_string(), "nothing to say: {r}");
+    let (_, r) = send(&st, req("POST", "/api/coop/friend/suggest", Some(&key), v, &json!({"kind": "other", "text": "давайте\nтренироваться"}).to_string())).await;
+    assert_eq!(r["ok"], true, "{r}");
+    let saved = crate::career::save::load_from(&crate::career::save::dir(&c.id)).unwrap().0;
+    let lines: Vec<&str> = saved.messages.iter().filter(|m| m.key == "talk.raw").filter_map(|m| m.args["text"].as_str()).collect();
+    assert!(lines.ends_with(&["schön gespielt", "ナイス"]), "{lines:?}");
+    assert_eq!(get(&saved).suggestions.last().map(|s| s.text.as_str()), Some("давайте тренироваться"));
     // nothing else: the career's own routes, servers, other careers' paths, query strings
     for (m, p) in [("GET", format!("/api/career/{}", c.id)), ("POST", format!("/api/career/{}/coop", c.id)), ("GET", "/api/servers".into()), ("POST", "/api/coop/joined/accept".into()), ("GET", "/api/coop/friend/view?career=other".into()), ("GET", "/api/coop/friend/nothing".into())] {
         let (s, r) = send(&st, req(m, &p, Some(&key), v, "{}")).await;
