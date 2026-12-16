@@ -128,6 +128,12 @@ jobs:
         shell: bash
         run: ./scripts/check-no-server-exec.sh
 
+      # every helper the Windows build ships (externalBin below) is stopped by the installer and
+      # uninstaller first (app/src-tauri/nsis/hooks.nsh), or a running one blocks the update
+      - name: The Windows installer stops every shipped helper
+        shell: bash
+        run: ./scripts/check-installer-helpers.sh
+
       # a tag must match the app's version, or the updater would offer the wrong thing
       - name: Check the tag matches the app's version
         if: github.ref_type == 'tag'
