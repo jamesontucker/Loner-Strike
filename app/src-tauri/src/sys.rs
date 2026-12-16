@@ -662,6 +662,15 @@ pub fn read_latin1(path: &Path) -> std::io::Result<String> {
     std::fs::read(path).map(|b| b.iter().map(|&c| c as char).collect())
 }
 
+/// A player's file the app is about to change (userconfig.cfg), read byte for byte: one that isn't
+/// there is empty; any other error is returned, never taken as empty (writing then would wipe it).
+pub fn read_latin1_for_change(path: &Path) -> std::io::Result<String> {
+    match read_latin1(path) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(String::new()),
+        r => r,
+    }
+}
+
 /// Clears a file's read-only mark (some guides tell people to set it on liblist.gam), so a
 /// repair can write it.
 pub fn make_writable(path: &Path) {

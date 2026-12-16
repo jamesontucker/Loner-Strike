@@ -416,11 +416,15 @@ pub fn plan_key(key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: 
 
 /// The game's binds without our block, and config.cfg's own
 fn game_binds(dir: &Path) -> (BTreeMap<String, String>, BTreeMap<String, String>) {
-    let read = |f: &str| crate::sys::read_latin1(&dir.join(f)).unwrap_or_default();
+    game_binds_with(dir, &crate::sys::read_latin1(&dir.join(playercfg::FILE)).unwrap_or_default())
+}
+
+/// The same with userconfig.cfg's text already read.
+fn game_binds_with(dir: &Path, userconfig: &str) -> (BTreeMap<String, String>, BTreeMap<String, String>) {
     let mut cfg = playercfg::Sets::default();
-    cfg.read(&read("config.cfg"));
+    cfg.read(&crate::sys::read_latin1(&dir.join("config.cfg")).unwrap_or_default());
     let mut all = cfg.clone();
-    all.read(&crate::playvoice::strip_block_of(&read(playercfg::FILE), KEY_START, KEY_END).0);
+    all.read(&crate::playvoice::strip_block_of(userconfig, KEY_START, KEY_END).0);
     (all.binds, cfg.binds)
 }
 
@@ -436,14 +440,16 @@ fn conflict_in(dir: &Path, p: &Prefs) -> Option<String> {
 /// Brings `dir`'s userconfig.cfg in line with the settings (and remembers the keys it bound). The
 /// block's lines (for a game that's running), and the player's command on the key when it's taken.
 pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), String> {
+    // (read first, byte for byte: a file that can't be read is never rewritten as if it were empty,
+    // and nothing else changes)
+    let path = dir.join(playercfg::FILE);
+    let old = crate::sys::read_latin1_for_change(&path).map_err(|e| crate::i18n::Msg::new("overlay.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the overlay key wasn't changed.").arg("reason", &e).en())?;
     let p = key_prefs();
     let id = dir.to_string_lossy().into_owned();
     let bound = p.bound.get(&id).cloned().unwrap_or_default();
-    let (binds, cfg_binds) = game_binds(dir);
+    let (binds, cfg_binds) = game_binds_with(dir, &old);
     let key = (!p.off).then(|| p.key());
     let (lines, keep, conflict) = plan_key(key.as_deref(), &binds, &cfg_binds, &bound);
-    let path = dir.join(playercfg::FILE);
-    let old = crate::sys::read_latin1(&path).unwrap_or_default();
     let new = crate::playvoice::with_block_of(&old, &lines, KEY_START, KEY_END);
     if new != old && !(old.is_empty() && lines.is_empty()) {
         crate::safety::before("Overlay", "Changed userconfig.cfg", &path);
@@ -698,6 +704,24 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A userconfig.cfg that can't be read (here a folder in its place) is never rewritten as if it
+    /// were empty: the change stops with a message and nothing is written
+    #[test]
+    fn an_unreadable_userconfig_is_left_alone() {
+        let d = std::env::temp_dir().join(format!("ls-r2b2-overlay-unreadable-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("userconfig.cfg")).unwrap();
+        let e = sync_userconfig(&d).unwrap_err();
+        assert!(e.contains("userconfig.cfg") && e.contains("overlay key wasn't changed"), "{e}");
+        assert!(d.join("userconfig.cfg").is_dir());
+        // the player's binds are read from the text given (a Latin-1 one too), our block left out
+        let user = crate::playvoice::with_block_of("bind \"q\" \"say J\u{f6}rg\"\r\n", &["bind \"F9\" \"ls_overlay\"".into()], KEY_START, KEY_END);
+        let (all, _) = game_binds_with(&d, &user);
+        assert_eq!(all.get("q").map(String::as_str), Some("say J\u{f6}rg"));
+        assert!(!all.contains_key("f9"));
+        std::fs::remove_dir_all(&d).unwrap();
+    }
 
     #[test]
     fn borderless_start_options() {

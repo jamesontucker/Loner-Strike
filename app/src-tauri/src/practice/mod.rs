@@ -536,11 +536,7 @@ pub fn jumpthrow_text(old: &str, key: &str) -> String {
 /// that can't be read is an error, never taken as empty.
 pub fn set_jumpthrow(dir: &std::path::Path, key: &str) -> Result<(), String> {
     let p = dir.join("userconfig.cfg");
-    let old = match crate::sys::read_latin1(&p) {
-        Ok(t) => t,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
-        Err(e) => return Err(crate::i18n::Msg::new("practice.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the jump throw key wasn't changed.").arg("reason", &e).en()),
-    };
+    let old = crate::sys::read_latin1_for_change(&p).map_err(|e| crate::i18n::Msg::new("practice.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the jump throw key wasn't changed.").arg("reason", &e).en())?;
     let new = jumpthrow_text(&old, key);
     if new == old {
         return Ok(());

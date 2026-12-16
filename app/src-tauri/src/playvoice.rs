@@ -146,9 +146,14 @@ fn read(p: &Path) -> String {
 /// The binds the game ends up with, without our block: config.cfg, then the player's own
 /// userconfig lines (the crosshair builder's block included: those are real binds).
 fn binds(dir: &Path) -> BTreeMap<String, String> {
+    binds_with(dir, &read(&dir.join("userconfig.cfg")))
+}
+
+/// The same with userconfig.cfg's text already read.
+fn binds_with(dir: &Path, userconfig: &str) -> BTreeMap<String, String> {
     let mut s = playercfg::Sets::default();
     s.read(&read(&dir.join("config.cfg")));
-    s.read(&strip_block(&read(&dir.join("userconfig.cfg"))).0);
+    s.read(&strip_block(userconfig).0);
     s.binds
 }
 
@@ -225,10 +230,14 @@ pub fn plan_block(on_keys: &[&str], binds: &BTreeMap<String, String>, cfg_binds:
 /// Brings `dir`'s userconfig.cfg in line with the settings (and remembers the keys it bound).
 /// The block's lines, for sending to a running game.
 pub fn sync_userconfig(dir: &Path) -> Result<Vec<String>, String> {
+    // (read first, byte for byte: a file that can't be read is never rewritten as if it were empty,
+    // and nothing else changes)
+    let path = dir.join(playercfg::FILE);
+    let old = crate::sys::read_latin1_for_change(&path).map_err(|e| crate::i18n::Msg::new("playvoice.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the push-to-talk key wasn't changed.").arg("reason", &e).en())?;
     let p = prefs();
     let id = dir.to_string_lossy().into_owned();
     let bound = p.bound.get(&id).cloned().unwrap_or_default();
-    let all = binds(dir);
+    let all = binds_with(dir, &old);
     let mut cfg = playercfg::Sets::default();
     cfg.read(&read(&dir.join("config.cfg")));
     let mut keys: Vec<String> = Vec::new();
@@ -240,8 +249,6 @@ pub fn sync_userconfig(dir: &Path) -> Result<Vec<String>, String> {
     }
     let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
     let (lines, keep) = plan_block(&keys, &all, &cfg.binds, &bound);
-    let path = dir.join(playercfg::FILE);
-    let old = read(&path);
     let new = with_block(&old, &lines);
     if new != old && !(old.is_empty() && lines.is_empty()) {
         crate::safety::before("Play voice", "Changed userconfig.cfg", &path);
@@ -955,6 +962,26 @@ mod tests {
         assert_eq!(binds(&d).get("k").map(String::as_str), Some("+voicerecord"));
         let text = read(&path);
         assert!(text.starts_with("bind \"q\" \"lastinv\"\r\n") && text.contains("bind \"k\" \"+ls_talk\"\r\n"));
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    /// A userconfig.cfg that can't be read (here a folder in its place) is never rewritten as if it
+    /// were empty: the change stops with a message and nothing is written. One that isn't there is
+    /// empty, and a Latin-1 one keeps its bytes.
+    #[test]
+    fn an_unreadable_userconfig_is_left_alone() {
+        let d = std::env::temp_dir().join(format!("ls-r2b2-playvoice-unreadable-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("userconfig.cfg")).unwrap();
+        let e = sync_userconfig(&d).unwrap_err();
+        assert!(e.contains("userconfig.cfg") && e.contains("push-to-talk key wasn't changed"), "{e}");
+        assert!(d.join("userconfig.cfg").is_dir());
+        assert_eq!(crate::sys::read_latin1_for_change(&d.join("none.cfg")).unwrap(), "");
+        let latin: &[u8] = b"name \"J\xf6rg\"\r\n";
+        std::fs::write(d.join("latin.cfg"), latin).unwrap();
+        let text = crate::sys::read_latin1_for_change(&d.join("latin.cfg")).unwrap();
+        crate::sys::write_latin1_atomic(&d.join("latin.cfg"), &with_block(&text, &["bind \"k\" \"+ls_talk\"".into()])).unwrap();
+        assert!(std::fs::read(d.join("latin.cfg")).unwrap().starts_with(latin));
         std::fs::remove_dir_all(&d).unwrap();
     }
 }

@@ -1151,6 +1151,7 @@
   },
   "overlay": {
     "couldntOpen": "Couldn't open the overlay ({{reason}}).",
+    "couldntReadUserconfig": "Couldn't read userconfig.cfg ({{reason}}), so the overlay key wasn't changed.",
     "couldntSaveKey": "Couldn't save the overlay key in userconfig.cfg ({{reason}}).",
     "keyNotOne": "Pick one of the keys in the list (F1-F12, Insert, Delete, Home, End, Page Up, Page Down or Pause).",
     "noWindow": "The overlay opens from the app's window."
@@ -1163,6 +1164,7 @@
     "portBusy": "Another program is using port {{port}}, maybe a second copy of Loner-Strike. Quit it, then turn Phone access off and on again."
   },
   "playvoice": {
+    "couldntReadUserconfig": "Couldn't read userconfig.cfg ({{reason}}), so the push-to-talk key wasn't changed.",
     "couldntSaveKey": "Couldn't save the push-to-talk key in userconfig.cfg ({{reason}}).",
     "didntStart": "Voice didn't start ({{reason}}).",
     "keyCantBeBound": "The game can't use that key for push to talk. Pick another.",
