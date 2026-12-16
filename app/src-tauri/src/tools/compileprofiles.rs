@@ -774,6 +774,17 @@ pub fn apply_map_params(doc: &crate::editor::doc::MapDocument, r: &Recipe) -> Re
                 r.stages.retain(|s| *s != stage);
             }
         }
+        // The app's own priority wins: every stage runs with -low (Layout::command_line_with), the
+        // lowest SDHLT has, and the stages read priority after it ("1" high, "-1" low, anything
+        // else nothing). So the entity can ask for low, never for more: only "-1" is kept.
+        if let Some(v) = e.remove("priority") {
+            let v = v.trim();
+            if v == "-1" {
+                e.set("priority", "-1");
+            } else if v.parse::<f64>().is_ok_and(|n| n > 0.0) {
+                notes.push(crate::i18n::Msg::new("tools.compileProfiles.paramsPriority", "info_compile_parameters asks for high priority; Loner-Strike always compiles at low priority, so the rest of the computer stays quick.").en());
+            }
+        }
         // (RAD 1.3.1 reads smooth and then keeps its command line's -smooth: the entity's goes there)
         if let Some(v) = val(e, "smooth") {
             match v.parse::<f64>().ok().filter(|n| n.is_finite() && (0.0..=180.0).contains(n)) {
@@ -1157,6 +1168,40 @@ mod tests {
         assert_eq!(r.flags(Stage::Rad), ["-extra", "-smooth", "50", "-bounce", "2"], "0 is not set, to RAD as here");
     }
 
+    /// The app's own priority wins (coordinator, after S-017): the entity's priority can ask for
+    /// low (what the app uses anyway), never raise it; high is left out of the compiler's copy
+    /// with a note, and anything SDHLT wouldn't act on goes too.
+    #[test]
+    fn map_params_priority_never_raises_the_compile() {
+        use crate::editor::doc::{Entity, MapDocument};
+        let r = recipe(&builtin(Preset::Normal), None).unwrap();
+        let mut d = MapDocument::new();
+        let id = d.new_entity_id();
+        d.entities.insert(id, Entity::new("info_compile_parameters"));
+        let run = |d: &MapDocument, v: &str| {
+            let mut d = d.clone();
+            d.entities.get_mut(&id).unwrap().set("priority", v);
+            let (m, _, notes) = apply_map_params(&d, &r).unwrap();
+            (m.unwrap().entities[&id].get("priority").map(str::to_string), notes.iter().any(|n| n.contains("high priority")))
+        };
+        assert_eq!(run(&d, "1"), (None, true), "high: left out, with a note");
+        assert_eq!(run(&d, " 1 "), (None, true));
+        assert_eq!(run(&d, "-1"), (Some("-1".into()), false), "low: kept");
+        assert_eq!(run(&d, " -1"), (Some("-1".into()), false), "low, as the compiler reads it");
+        assert_eq!(run(&d, "0"), (None, false), "normal: nothing to the compiler, so nothing kept");
+        assert_eq!(run(&d, "fast"), (None, false));
+        let (m, _, notes) = apply_map_params(&d, &r).unwrap();
+        assert_eq!(m.unwrap().entities[&id].get("priority"), None, "not set: nothing added");
+        assert_eq!(notes.len(), 1);
+        // the app's side: every stage starts with -low
+        use crate::tools::compile::{Layout, Runner};
+        let l = Layout { runner: Runner::Native, tools: PathBuf::from("t"), work: PathBuf::from("w"), x64: true, threads: Some(4) };
+        for s in Stage::ALL {
+            let (_, args) = l.command_line_with(s, &[], std::path::Path::new("m"), &[]).unwrap();
+            assert_eq!(args.first().map(String::as_str), Some("-low"), "{s:?}");
+        }
+    }
+
     /// S-017: the editor's panel shows each info_compile_parameters key's Default from
     /// compiler.fgd; that is what the compile uses for a key left out. Keys the compile fills
     /// in (param_fill) show what it fills for the built-in Normal profile; the rest show SDHLT
@@ -1168,7 +1213,8 @@ mod tests {
         let fgd = crate::editor::fgd::parse(crate::editor::fgd::COMPILER_FGD).unwrap();
         let cp = fgd.iter().find(|c| c.name == "info_compile_parameters").unwrap();
         let fill = param_fill(&recipe(&builtin(Preset::Normal), None).unwrap());
-        let sdhlt = [("hlcsg", "1"), ("hlbsp", "1"), ("bounce", "8"), ("smooth", "50"), ("dscale", "1"), ("chop", "64"), ("texchop", "32"), ("ambient", "0 0 0")];
+        // (priority: the app's own, low, which the entity can't raise)
+        let sdhlt = [("hlcsg", "1"), ("hlbsp", "1"), ("bounce", "8"), ("smooth", "50"), ("dscale", "1"), ("chop", "64"), ("texchop", "32"), ("ambient", "0 0 0"), ("priority", "-1")];
         for k in &cp.keys {
             let want = match fill.iter().find(|(n, _)| *n == k.name) {
                 // (the Linux compiler shows time left by default: the fgd says No, as on Windows and macOS, and its help says so)

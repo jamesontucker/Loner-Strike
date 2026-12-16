@@ -2390,6 +2390,7 @@
       "paramsCsgOff": "The map's info_compile_parameters turns CSG off, so nothing would be compiled. Set Brushes (CSG) to Normal on it.",
       "paramsLeakOnly": "The map's info_compile_parameters asks BSP for a leak-only run, which makes no map. Set Map (BSP) to Normal on it.",
       "paramsOnlyEnts": "The map's info_compile_parameters asks CSG for an entities-only update, which needs a map compiled before. Set Brushes (CSG) to Normal on it.",
+      "paramsPriority": "info_compile_parameters asks for high priority; Loner-Strike always compiles at low priority, so the rest of the computer stays quick.",
       "paramsStageOff": "info_compile_parameters turns {{stage}} off, so it's left out.",
       "profileHasProblems": "The compile profile \"{{name}}\" has problems: {{problems}}",
       "tooLong": "That's too many switches for one stage.",

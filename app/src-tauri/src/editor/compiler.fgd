@@ -227,6 +227,12 @@
 		0 : "Yes (blocks)"
 		1 : "No"
 	]
+	priority(choices) : "Compile priority" : -1 : "How much of the computer the compile takes. Loner-Strike always compiles at low priority so the rest of the computer stays quick: this can't raise it (High is left out here; other compilers may use it)." =
+	[
+		-1 : "Low"
+		0 : "Normal (other compilers)"
+		1 : "High (other compilers)"
+	]
 	verbose(choices) : "Long log" : 0 : "More detail in the compile log. Default: as the compile profile says (No unless it has -verbose)." =
 	[
 		0 : "No"
