@@ -2970,6 +2970,50 @@ async fn saving_over_your_own_drill_asks() {
     }
 }
 
+/// S-015: saving a compile profile with replace over one of the person's own replaces it (its
+/// stages, switches and note), so it's asked with that profile's name, as deleting one is
+/// (app_call and compile_profile_save alike); a new name, or no replace, isn't.
+#[tokio::test]
+async fn saving_over_your_own_compile_profile_asks() {
+    use crate::tools::compileprofiles::{delete_in, profiles_file, save_in, Profile, Stages, Switches};
+    let name = "QA r2b6 banana's (lit)";
+    let file = profiles_file();
+    let _ = delete_in(&file, name);
+    let body = |replace: bool| json!({"name": format!("  {}  ", name.to_uppercase()), "replace": replace, "stages": {"vis": true, "rad": true}, "switches": {"rad": "-bounce 2"}});
+    assert_eq!(routes::policy("POST", "/api/tools/compile/profiles/save", &body(true)), routes::Policy::Change, "no profile of that name yet");
+    save_in(&file, Profile { name: name.into(), note: "hand-tuned".into(), stages: Stages { vis: true, rad: true }, switches: Switches { rad: "-bounce 4".into(), ..Default::default() } }, false).unwrap();
+    assert_eq!(routes::policy("POST", "/api/tools/compile/profiles/save", &body(false)), routes::Policy::Change, "without replace the save is refused, nothing to ask");
+    let p = routes::policy("POST", "/api/tools/compile/profiles/save", &body(true));
+    let routes::Policy::Ask(q) = &p else { panic!("{p:?}") };
+    assert!(q.contains("save over your compile profile") && q.contains("QA r2b6 banana's (lit)") && q.contains("-bounce 2"), "{q}");
+    // the typed tool asks too, and saves nothing when the person says no
+    let asked: Arc<Mutex<Vec<String>>> = Arc::default();
+    let a2 = asked.clone();
+    let posted: Arc<Mutex<u32>> = Arc::default();
+    let p2 = posted.clone();
+    let ctx = Ctx {
+        app: Router::new().fallback(move || {
+            *p2.lock().unwrap() += 1;
+            async { Json(json!({"ok": true})) }
+        }),
+        host: HOST.into(),
+        changes: true,
+        confirm: Arc::new(move |q| {
+            a2.lock().unwrap().push(q);
+            false
+        }),
+        log: Arc::new(Log::default()),
+        st: None,
+    };
+    let _ = catalog::call_tool(&ctx, "compile_profile_save", json!({"name": name, "rad_switches": "-bounce 2"})).await;
+    assert!(asked.lock().unwrap().is_empty(), "no replace: nothing asked");
+    let r = catalog::call_tool(&ctx, "compile_profile_save", json!({"name": name, "rad_switches": "-bounce 2", "replace": true})).await;
+    assert_eq!(asked.lock().unwrap().len(), 1, "{r}");
+    assert!(asked.lock().unwrap()[0].contains("save over your compile profile"));
+    assert_eq!(*posted.lock().unwrap(), 1, "only the save without replace reached the app");
+    delete_in(&file, name).unwrap();
+}
+
 /// Fliers through MCP (ls_creature_ver 5): creature_type_save takes the new keys by their file
 /// names (movement, cruise_height, hover_range, roost, flock, projectile, projectile_speed,
 /// projectile_sprite, volley, head_damage, anim_roost, snd_fly), writes them into creatures.ini as

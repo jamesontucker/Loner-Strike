@@ -2,7 +2,7 @@
 //! texture lights, path_corner chains and compile profiles, through the same routes the editor
 //! page uses (tools/editor/parity.rs, tools/compileprofiles.rs). Same rules as editor_tools.rs:
 //! reading is free; edits to the open map need "Allow changes" and are one undo step each;
-//! deleting one of the person's compile profiles asks them first.
+//! deleting one of the person's compile profiles, or saving over one, asks them first.
 
 use super::catalog::{ask, err, get, limit, none, obj, pick, post, s, vec3, Done, Kind, Spec};
 use super::Ctx;
@@ -46,15 +46,15 @@ pub fn specs() -> Vec<Spec> {
                     "color": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 3, "description": "Red, green, blue (leave out: the texture's own color)"}},
                 "required": ["texture", "brightness"]}, "description": "Every texture light the map should have (the whole list: ones left out are removed; empty removes them all)"}}), &["lights"]),
             description: "Sets the open map's texture lights: faces with those textures give off light when the map is compiled (the compiler's info_texlights; the game never sees it). One undo step." },
-        Spec { name: "compile_profile_save", title: "Compiler: save a profile", kind: Change,
+        Spec { name: "compile_profile_save", title: "Compiler: save a profile", kind: Risky,
             schema: || obj(json!({
                 "name": {"type": "string", "description": "1 to 40 letters, digits, spaces and - _ ( ) . , + ' (not Fast, Normal or Final)"},
                 "note": {"type": "string"},
                 "vis": {"type": "boolean", "description": "Run VIS (default true)"},
                 "rad": {"type": "boolean", "description": "Run RAD (default true; off: the map is fully bright)"},
                 "csg": switches_prop("CSG"), "bsp": switches_prop("BSP"), "vis_switches": switches_prop("VIS"), "rad_switches": switches_prop("RAD"),
-                "replace": {"type": "boolean", "description": "Overwrite the person's profile of that name (default false: refused)"}}), &["name"]),
-            description: "Saves a compile profile for the person (checked first: a typo or an out-of-range value is refused with why). It shows in the Compile panel beside Fast, Normal and Final." },
+                "replace": {"type": "boolean", "description": "Overwrite the person's profile of that name (asks the person first; default false: refused)"}}), &["name"]),
+            description: "Saves a compile profile for the person (checked first: a typo or an out-of-range value is refused with why). It shows in the Compile panel beside Fast, Normal and Final. Saving over one of the person's own profiles (replace) asks them first: its stages, switches and note can't be brought back." },
         Spec { name: "compile_profile_delete", title: "Compiler: delete a profile", kind: Risky,
             schema: || obj(json!({"name": {"type": "string"}}), &["name"]),
             description: "Deletes one of the person's compile profiles. Asks the person first." },
@@ -109,12 +109,19 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             post(ctx, "/api/tools/editor/parity", json!({"op": "set_texlights", "lights": lights})).await
         }
         .await,
-        "compile_profile_save" => {
+        "compile_profile_save" => async {
             let mut b = pick(a, &["name", "note", "replace"]);
             b.insert("stages".into(), json!({"vis": a.get("vis").and_then(Value::as_bool).unwrap_or(true), "rad": a.get("rad").and_then(Value::as_bool).unwrap_or(true)}));
             b.insert("switches".into(), json!({"csg": s(a, "csg").unwrap_or(""), "bsp": s(a, "bsp").unwrap_or(""), "vis": s(a, "vis_switches").unwrap_or(""), "rad": s(a, "rad_switches").unwrap_or("")}));
+            // (S-015: one of the person's own replaced, as app_call asks too)
+            if a.get("replace").and_then(Value::as_bool) == Some(true) {
+                if let Some(name) = s(a, "name").and_then(crate::tools::compileprofiles::yours_named) {
+                    ask(ctx, format!("An AI agent wants to save over your compile profile {} (its stages, switches and note are replaced). Allow it?", super::prompt::quoted(&name))).await?;
+                }
+            }
             post(ctx, "/api/tools/compile/profiles/save", Value::Object(b)).await
         }
+        .await,
         "compile_profile_delete" => async {
             let n = s(a, "name").ok_or_else(|| err("name is the profile to delete."))?.to_string();
             ask(ctx, format!("An AI agent wants to delete your compile profile \"{}\". Allow it?", super::prompt::shown(&n, 60))).await?;

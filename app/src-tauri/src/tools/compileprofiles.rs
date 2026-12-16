@@ -495,6 +495,20 @@ fn valid_name(n: &str) -> bool {
     !n.is_empty() && n.chars().count() <= 40 && n.chars().all(|c| c.is_alphanumeric() || " -_().,+'".contains(c))
 }
 
+/// The saved name of the person's own profile that saving `name` would replace (trimmed, any
+/// case, as save_in matches it): what agents are asked about before they save over one.
+pub fn yours_named(name: &str) -> Option<String> {
+    yours_named_in(&profiles_file(), name)
+}
+
+fn yours_named_in(file: &Path, name: &str) -> Option<String> {
+    let name = name.trim();
+    if name.is_empty() {
+        return None;
+    }
+    load(file).into_iter().find(|p| p.name.eq_ignore_ascii_case(name)).map(|p| p.name)
+}
+
 /// Saves (or with `replace`, overwrites) a profile after checking it.
 pub fn save_in(file: &Path, mut p: Profile, replace: bool) -> Result<Value, String> {
     p.name = p.name.trim().to_string();
@@ -1004,6 +1018,18 @@ mod tests {
         d.entities.get_mut(&id).unwrap().set("hlcsg", "1");
         d.entities.get_mut(&id).unwrap().set("hlbsp", "2");
         assert!(apply_map_params(&d, &r).is_err());
+    }
+
+    #[test]
+    fn saving_over_a_profile_is_found_by_its_saved_name() {
+        let dir = std::env::temp_dir().join(format!("ls-profiles-yours-{}", std::process::id()));
+        let file = dir.join("profiles.json");
+        assert_eq!(yours_named_in(&file, "Lit test"), None);
+        save_in(&file, Profile { name: "Lit test".into(), note: String::new(), stages: Stages { vis: true, rad: true }, switches: Switches::default() }, false).unwrap();
+        assert_eq!(yours_named_in(&file, "  LIT TEST "), Some("Lit test".into()));
+        assert_eq!(yours_named_in(&file, "Lit"), None);
+        assert_eq!(yours_named_in(&file, "  "), None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
