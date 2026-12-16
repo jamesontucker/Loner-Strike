@@ -875,13 +875,22 @@ pub fn host_var(key: &str) -> Option<String> {
     }
 }
 
-/// Applies host_env to a command.
+/// Applies host_env to a command; and its folder, when the app's own is inside the AppImage (its
+/// runtime starts the app there): the home folder, so a program left running (the browser, the game)
+/// isn't in a folder that's gone once the AppImage closes. A folder the caller sets wins.
 pub fn to_host(c: &mut Command) -> &mut Command {
     for (k, v) in host_env() {
         match v {
             Some(v) => c.env(k, v),
             None => c.env_remove(k),
         };
+    }
+    if let Some(appdir) = appimage_dir() {
+        if std::env::current_dir().is_ok_and(|d| d.starts_with(&appdir)) {
+            if let Some(home) = dirs::home_dir() {
+                c.current_dir(home);
+            }
+        }
     }
     c
 }
@@ -1119,6 +1128,29 @@ pub fn make_temp_dir(parent: &Path, prefix: &str) -> std::io::Result<PathBuf> {
         }
     }
     Err(std::io::Error::other("couldn't make a temporary folder"))
+}
+
+#[cfg(test)]
+mod host_env_tests {
+    use super::host_value;
+    use std::path::Path;
+
+    /// A4 (c13 Arch bench): a program the AppImage starts gets the person's own environment
+    #[test]
+    fn the_appimages_own_environment_stays_with_it() {
+        let app = Path::new("/tmp/.mount_Loner-abc");
+        assert_eq!(host_value("LD_LIBRARY_PATH", "/tmp/.mount_Loner-abc/usr/lib/:/tmp/.mount_Loner-abc/usr/lib/x86_64-linux-gnu/:/opt/mine/lib", app).as_deref(), Some("/opt/mine/lib"));
+        assert_eq!(host_value("LD_LIBRARY_PATH", "/tmp/.mount_Loner-abc/usr/lib/", app), None);
+        assert_eq!(host_value("PATH", "/tmp/.mount_Loner-abc/usr/bin/:/usr/local/bin:/usr/bin", app).as_deref(), Some("/usr/local/bin:/usr/bin"));
+        assert_eq!(host_value("XDG_DATA_DIRS", "/tmp/.mount_Loner-abc//usr/share:/usr/share:/usr/local/share", app).as_deref(), Some("/usr/share:/usr/local/share"));
+        for k in ["GIO_MODULE_DIR", "GDK_PIXBUF_MODULE_FILE", "GTK_EXE_PREFIX", "APPDIR", "APPIMAGE", "GTK_THEME"] {
+            assert_eq!(host_value(k, "/tmp/.mount_Loner-abc//usr/lib/gio/modules", app), None, "{k}");
+        }
+        // the person's own values stay, and a folder that only starts the same way isn't the AppImage's
+        assert_eq!(host_value("HOME", "/home/p", app).as_deref(), Some("/home/p"));
+        assert_eq!(host_value("STEAM_RUNTIME", "/tmp/.mount_Loner-abcdef/x", app).as_deref(), Some("/tmp/.mount_Loner-abcdef/x"));
+        assert_eq!(host_value("SOMETHING", "/tmp/.mount_Loner-abc/usr/x", app), None);
+    }
 }
 
 #[cfg(test)]
