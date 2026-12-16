@@ -178,7 +178,9 @@ native hb_bot_hacker(id)
 #define TASK_SAY     8100
 #define TASK_STOP    8200                 // standing still to type (+ slot)
 #define TASK_RAGEQUIT 2100000             // a rage quit (+ userid)
-#define MAX_PENDING  16
+// (a full 32-player team's "everyone follow me" alone is about 15 answers, with chat besides; TASK_STOP + a slot
+// must stay under TASK_DIRECTOR, so 90 at most)
+#define MAX_PENDING  48
 #define FACTS_N      8     // g_AiFact: hp, kills, deaths, money, us, them, round, alive
 #define MAX_CHAIN    3
 
@@ -368,7 +370,7 @@ new g_HelloUid[33]                       // who those two were set for (their us
 #define CUSTOM_W 100
 #define CUSTOM_SELF 200
 #define TASK_BRING 9461300                  // + bot: bringing a custom weapon bought for a teammate
-new g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_BringBest[33], Float:g_BringMoved[33], Float:g_BringUntil[33], Float:g_BringGoto[33][3]
+new g_BringLine[33], g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_BringBest[33], Float:g_BringMoved[33], Float:g_BringUntil[33], Float:g_BringGoto[33][3]
 
 // gm_botchat_test 2: how each line was understood, printed on one line (the simulation reads it)
 // the banned-word filter (filter_init)
@@ -389,6 +391,7 @@ new g_ReqPrevFor[33], g_ReqPrevUser[33], g_ReqSite[33][16]   // whose order this
 new g_AckHash[4], Float:g_AckAt[4], g_AckNext       // the answers to orders picked lately (several bots: not all "ok")
 new bool:g_WasBusy[33]                      // typing (or waiting on the model) when the line came in
 new bool:g_ReqSayYes[33], bool:g_ReqSayFail[33], bool:g_ReqFirst[33], bool:g_ReqWaitLive[33], g_ReqRound[33]
+new g_ReqLine[33]                   // the person's line the order came in (its serial): what's said about it later answers that line
 new Float:g_CheckStart[33], Float:g_CheckDist[33]
 new g_SiteLetter[3]                         // each bomb site's letter ('a', 'b', 'c')
 new bool:g_SiteFixed[2]                     // a and b placed by the nav's names
@@ -433,9 +436,20 @@ new g_ThreadBot[33], g_ThreadTopic[33][24], g_ThreadTurns[33], Float:g_ThreadAt[
 // lines waiting to be "typed"
 new g_PendBot[MAX_PENDING], g_PendUser[MAX_PENDING], g_PendOther[MAX_PENDING], g_PendChain[MAX_PENDING], bool:g_PendTeam[MAX_PENDING]
 new g_PendText[MAX_PENDING][LANG_LINE], g_PendLang[MAX_PENDING], g_PendSec[MAX_PENDING][24], bool:g_PendQuiet[MAX_PENDING]   // quiet: starts no thread
-new g_PendSerial[MAX_PENDING]                // the person's line it answers (g_LineSerial when it was queued)
-new bool:g_SameLine, g_LineSerial, g_AnsSerial = -1, g_AnsHuman, g_AnsN, bool:g_AnsBy[33], Float:g_AnsTime[33]   // the person's lines and the answers to the newest (ack_turn)
-new g_PendTurn[MAX_PENDING], g_NextTurn = -1  // an answer to an order: 0 the first to its line, 1 a later one (-1: not one, or the model's)
+new g_PendSerial[MAX_PENDING]                // the person's line it answers (its serial: see g_LineSerial)
+new g_PendNewest[MAX_PENDING]                // that person's newest order line when it was queued (g_OrderSerial)
+new g_PendTurn[MAX_PENDING]                  // an answer to an order: TURN_FIRST, TURN_LATER or TURN_NEWS (-1: not one)
+new g_PendTag[MAX_PENDING][24]               // a said answer's ">tag" (the reply it asks for), kept apart from its words
+new Float:g_PendAt[MAX_PENDING]              // when it was queued
+// The person's lines and the answers to them. Every line heard (typed or said) gets a serial of its own, g_LineSerial
+// counting them; a line read again later (it waited for a busy bot, the order model read it first, "when there") keeps
+// its serial. g_CurWho / g_CurLine: whose line is being read now, and its serial (0: none). g_OrderSerial: each person's
+// newest line with an order or a question in it - only a newer one of those makes an answer still on its way moot.
+new g_LineSerial, g_CurWho, g_CurLine, g_OrderSerial[33]
+// (ack_turn) the answers to each person's last few lines: the line, how many bots answered it, which (a bit a bot), when
+#define ANS_KEEP 4
+new g_AnsLine[33][ANS_KEEP], g_AnsN[33][ANS_KEEP], g_AnsBy[33][ANS_KEEP], Float:g_AnsTime[33][ANS_KEEP][33]
+enum { TURN_FIRST, TURN_LATER, TURN_DONE, TURN_NEWS }
 new bool:g_PendRaw[MAX_PENDING]     // the model's text: said as it is
 new g_PendVoice[MAX_PENDING]        // gm_botvoice settled it when it was queued: 1 said (its words filled in then, no typos), 2 typed
 new bool:g_PendAlive[MAX_PENDING]   // alive when it started typing (dying cuts it off)
@@ -453,6 +467,7 @@ new g_pAiUrl, bool:g_Sockets
 new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
+new g_AiLine[33] = { -1, ... }, g_AiTurn[33] = { -1, ... }   // the person's line the model's answer is to, and its turn (ack_turn)
 new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
 new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
@@ -506,7 +521,12 @@ new g_HeardMsg[192]                 // the same as the rest reads it: lowercase,
 #define TASK_DEFER 8830
 #define DEFER_MAX  10.0
 new g_DeferText[33][128], bool:g_DeferTeam[33], bool:g_DeferTyped[33], bool:g_DeferTest[33], g_DeferUser[33], g_DeferTo[33]
-new Float:g_DeferAt[33], bool:g_Replaying, bool:g_LineTeam, bool:g_LineTyped, g_LineIntents
+new Float:g_DeferAt[33], bool:g_Replaying, bool:g_LineTeam, bool:g_LineTyped
+// (which parts of the line waited, so only those are read again: "everyone follow me and drop me an awp" with the follow
+// waiting doesn't drop a second gun) g_DeferLine: its serial; g_DeferIt: the intent that waited at each place in the line
+// (I_NONE: that part was handled), g_DeferAll: the whole line waited (a bot named while busy); g_IntentK / g_IntentIt:
+// the part heard_intents is on now (-1: none); g_ReplayIt / g_ReplayOnly: a replay reads only those parts
+new g_DeferLine[33], g_DeferIt[33][3], bool:g_DeferAll[33], g_IntentK = -1, g_IntentIt, g_ReplayIt[3], bool:g_ReplayOnly
 
 // The rules over lines (docs/bot-people.md): a line's conditions say who would say it and
 // when; the most specific one that fits wins. Per-line cooldowns, once-a-map lines, and
@@ -913,6 +933,8 @@ public plugin_init()
 	register_event("SendAudio", "ev_draw", "a", "2&%!MRAD_rounddraw")
 	// a teammate's flash: who threw it (the grenade gets its model), who it blinded
 	register_forward(FM_SetModel, "fw_setmodel", 1)
+	// the order model's and the chat model's answers, looked for twenty times a second (fw_poll_frame)
+	register_forward(FM_StartFrame, "fw_poll_frame")
 	register_event("ScreenFade", "ev_fade", "be", "4=255", "5=255", "6=255", "7>199")
 	// who sees whom, who stands still, who bunnyhops (once a second)
 	set_task(1.0, "task_watch", TASK_WATCH, _, _, "b")
@@ -2508,6 +2530,7 @@ speak_lang(id, other)
 public client_putinserver(id)
 {
 	g_Bare[id][0] = 0
+	ans_forget(id)
 	for (new i = 0; i <= MaxClients && i < 33; i++)
 		g_MapKills[id][i] = g_MapKills[i][id] = 0
 	g_MapTk[id] = g_MapKnife[id] = 0
@@ -2793,6 +2816,8 @@ public client_disconnected(id)
 	g_BringTo[id] = 0
 	g_HackerKills[id] = 0
 	g_HackerVoted[id] = false
+	// (their lines' answers, and this slot's answers to anyone's, are forgotten: the next one in the slot starts anew)
+	ans_forget(id)
 	// (the name is needed once more below; the next one in the slot works it out again)
 	set_task(0.1, "task_forget_name", TASK_FORGET + id)
 	// nothing this slot was asked to do (or about to do) carries over to whoever gets it next
@@ -4544,7 +4569,9 @@ Float:typing_time(const text[], Float:read_min = 0.8, Float:read_max = 2.2)
 	return random_float(read_min, read_max) + float(utf8_chars(text)) * random_float(0.1, 0.17)
 }
 
-queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = "", bool:quiet = false, bool:raw = false, voice = 0)
+// serial: the person's line an answer is to (-1: the one being read now, else their newest order); turn: where it comes
+// among the answers to that line (ack_turn; -1 not an answer to an order); tag: a said answer's ">tag", kept apart
+queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = "", bool:quiet = false, bool:raw = false, voice = 0, serial = -1, turn = -1, const tag[] = "")
 {
 	new slot = -1
 	for (new i = 0; i < MAX_PENDING; i++)
@@ -4553,8 +4580,15 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 			slot = i
 			break
 		}
+	// all taken (a full server, a whole team answering): an answer to an order still goes in, in place of the oldest line
+	// that isn't one - it's never lost without a trace (user 2026-12-15 "always answer")
 	if (slot < 0)
+		slot = queue_full(id, text, section)
+	if (slot < 0)
+	{
+		g_PickLang = 0
 		return
+	}
 	g_PendBot[slot] = id
 	g_PendUser[slot] = get_user_userid(id)
 	bot_line(id, get_gametime())
@@ -4571,9 +4605,11 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 	g_PendRaw[slot] = raw
 	g_PendVoice[slot] = voice
 	g_PendWaited[slot] = 0
-	g_PendSerial[slot] = g_LineSerial
-	g_PendTurn[slot] = g_NextTurn
-	g_NextTurn = -1
+	g_PendSerial[slot] = serial >= 0 ? serial : line_of(other)
+	g_PendNewest[slot] = (0 <= other <= MaxClients) ? g_OrderSerial[other] : 0
+	g_PendTurn[slot] = turn
+	copy(g_PendTag[slot], charsmax(g_PendTag[]), tag)
+	g_PendAt[slot] = get_gametime()
 	if (delay < 0.0)
 		delay = typing_time(text)
 	new Float:now = get_gametime()
@@ -4588,6 +4624,40 @@ queue(id, other, const text[], chain, bool:team, Float:delay, const section[] = 
 		new Float:hold = floatmin(delay, 3.0)
 		set_task(delay - hold, "task_stop_type", TASK_STOP + slot, fmt("%.1f", hold), 8)
 	}
+}
+
+// The pending lines are all taken: an answer to an order (ack_section) takes the place of the oldest line waiting that
+// isn't one; anything else waits its turn no more and is let go. Either way the server log says so when it's an answer
+// (always), or with gm_botchat_test 2 (chat). The slot freed, or -1
+new bool:g_QuietFull    // (the selftest)
+
+queue_full(id, const text[], const section[])
+{
+	new bool:ack = ack_section(section), slot = -1
+	if (ack)
+	{
+		new Float:oldest
+		for (new i = 0; i < MAX_PENDING; i++)
+			if (!ack_section(g_PendSec[i]) && g_PendChain[i] < MAX_CHAIN && (slot < 0 || g_PendAt[i] < oldest))
+			{
+				slot = i
+				oldest = g_PendAt[i]
+			}
+	}
+	if (slot >= 0)
+	{
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] queue full: bot=%d's ^"%s^" (%s) let go for an answer", g_PendBot[slot], g_PendText[slot], g_PendSec[slot])
+		g_PendBot[slot] = 0
+		remove_task(TASK_SAY + slot)
+		remove_task(TASK_STOP + slot)
+		return slot
+	}
+	if (ack && !g_QuietFull)
+		log_amx("[botchat] %d lines waiting to be said, all answers to orders: bot %d's answer ^"%s^" (%s) is not said", MAX_PENDING, id, text, section)
+	else if (get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] queue full: bot=%d's ^"%s^" (%s) not said", id, text, section)
+	return -1
 }
 
 // Standing still to type fits: alive in the round with nothing going on, in a mode where
@@ -4712,18 +4782,19 @@ public task_say(task)
 	g_PendBot[slot] = 0
 	if (other && !is_user_connected(other))
 		other = 0
-	// (an answer to an older order, still on its way, from a bot that has answered the person's newer one: the
-	// newer answer stands - "im good here" to "everybody come", 9 s on, after its "na im good" to "stack b")
-	// (and a later bot's answer to an older order once the person has given a newer one: it would read as an
-	// answer to that; the older order had its first answer)
-	if (ack_section(g_PendSec[slot]) && g_PendSerial[slot] != g_LineSerial && ((g_AnsSerial == g_LineSerial && g_AnsBy[id]) || g_PendTurn[slot] > 0))
+	// (an answer to an older order, still on its way when the same person gave a newer one, from a bot that has answered
+	// the newer one: the newer answer stands - "im good here" to "everybody come", 9 s on, after its "na im good" to
+	// "stack b"; and a later bot's answer to it: it would read as an answer to the newer one, and the older order had
+	// its first answer. Anyone else's line, or their own chat, changes nothing)
+	new asker = g_PendOther[slot], newest = (0 <= asker <= MaxClients) ? g_OrderSerial[asker] : 0
+	if (ack_section(g_PendSec[slot]) && newest > g_PendNewest[slot] && ack_moot(id, asker, g_PendSerial[slot], g_PendTurn[slot]))
 	{
 		if (get_pcvar_num(g_pAskTest) >= 2)
-			server_print("[bc] stale bot=%d line=%d now=%d %s", id, g_PendSerial[slot], g_LineSerial, g_PendSec[slot])
+			server_print("[bc] stale bot=%d line=%d now=%d %s", id, g_PendSerial[slot], newest, g_PendSec[slot])
 		return
 	}
 	if (ack_section(g_PendSec[slot]) && get_pcvar_num(g_pAskTest) >= 2)
-		server_print("[bc] say bot=%d line=%d now=%d %s", id, g_PendSerial[slot], g_LineSerial, g_PendSec[slot])
+		server_print("[bc] say bot=%d line=%d now=%d %s", id, g_PendSerial[slot], newest, g_PendSec[slot])
 
 	new text[LANG_LINE], tag[24]
 	copy(text, charsmax(text), g_PendText[slot])
@@ -4734,39 +4805,29 @@ public task_say(task)
 		return
 	new bool:team = g_PendTeam[slot]
 	// the model's text is said as it came (no tags, placeholders or added typos)
-	if (!g_PendRaw[slot])
+	if (!g_PendRaw[slot] && g_PendVoice[slot] == 1)
 	{
-		// a reply asked for: "...  >tag"
-		new at = contain(text, ">")
-		if (at > 0)
-		{
-			copy(tag, charsmax(tag), text[at + 1])
-			trim(tag)
-			text[at] = 0
-			trim(text)
-		}
-		// "@..." is said to the team
-		if (text[0] == '@')
-		{
+		// (to be said on the mic: its words were filled in and planned when it was queued, and stay byte for byte what
+		// gm_botvoice planned - a name with a ">" or an "@" in it is part of the words; the ">tag" was kept apart)
+		copy(tag, charsmax(tag), g_PendTag[slot])
+		g_FillLang = 0
+	}
+	else if (!g_PendRaw[slot])
+	{
+		// a reply asked for: "...  >tag"; "@..." is said to the team (read before the names go in)
+		new bool:at
+		split_tag(text, charsmax(text), tag, charsmax(tag), at)
+		if (at)
 			team = true
-			copy(text, charsmax(text), text[1])
-			trim(text)
-		}
 		fill(id, other, text, charsmax(text), g_PendSec[slot])
-		// (to be said on the mic: the words as they were filled in and planned, no typos or emoticons)
-		if (g_PendVoice[slot] != 1)
-			style_text(id, text)
+		style_text(id, text)
 		// (someone's really down or had real bad news: no emoticon, laugh or pet word tacked on)
-		if (!solemn_section(g_PendSec[slot]) && g_PendVoice[slot] != 1)
+		if (!solemn_section(g_PendSec[slot]))
 			decorate(id, text, charsmax(text))
 		g_FillLang = 0
 		// killed while typing: it hits enter on what it had ("nice sh")
 		new l = strlen(text)
-		if (g_PendVoice[slot] == 1)
-		{
-			// said, not typed
-		}
-		else if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
+		if (g_PendAlive[slot] && !is_user_alive(id) && l > 8 && random_num(1, 3) == 1 && !equal(g_PendSec[slot], "r_distress"))
 			utf8_cut(text, random_num(l * 2 / 5, l * 3 / 4))
 		// the chat key's letter in front, now and then ("ygo b", "uok"): typing as the key's pressed
 		else if (g_Typos[id] >= 8 && random_num(1, 150) == 1)
@@ -7712,8 +7773,10 @@ clear_state()
 	g_CtxHs = false
 }
 
-// One bot's answer to a person, typed after reading it, with the game state it needs
-bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false, bool:thread = false)
+// One bot's answer to a person, typed after reading it, with the game state it needs. serial: the person's line it
+// answers (-1: the one being read now, else their newest order - see line_of); news: an answer to an order that's news
+// after the bot's own first one ("ok now" after its "1 sec": req_took)
+bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false, bool:thread = false, serial = -1, bool:news = false)
 {
 	// still typing an answer from the model
 	if (!bot || g_AiState[bot])
@@ -7771,18 +7834,25 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (an order a few take or turn down: the first answer is the one the person waits for - it may be the
 	// model's and said live; every later one is still given, a written line, said with a pack phrase or
 	// typed, so the voice and the model aren't kept busy while the first is on its way)
-	new turn = ack ? ack_turn(bot, human, section) : 0
-	// (the same bot answering the same line twice - "come here and hold": one answer, its first)
-	if (turn == 2)
+	new line = serial >= 0 ? serial : line_of(human)
+	new turn = ack ? ack_turn(bot, human, section, line, news) : -1
+	// (the same bot answering the same line twice - "come here and hold": one answer, its first; and an answer to an
+	// older order of the person's that a newer one has made moot - see ack_moot)
+	if (turn == TURN_DONE || (ack && ack_moot(bot, human, line, turn)))
 	{
 		clear_state()
 		if (g_Tracing)
-			trace_add(g_TrDecision, charsmax(g_TrDecision), "answered already")
+			trace_add(g_TrDecision, charsmax(g_TrDecision), turn == TURN_DONE ? "answered already" : "a newer order stands")
+		if (get_pcvar_num(g_pAskTest) >= 2 && turn != TURN_DONE)
+			server_print("[bc] moot bot=%d line=%d now=%d %s", bot, line, (0 <= human <= MaxClients) ? g_OrderSerial[human] : 0, section)
 		return true
 	}
-	new bool:later = turn == 1
+	new bool:later = turn == TURN_LATER || turn == TURN_NEWS
 	if (ok && !later && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
+		// (the model's answer, when it comes, is to this line, in this turn: ai_finish)
+		g_AiLine[bot] = line
+		g_AiTurn[bot] = turn
 		clear_state()
 		return true
 	}
@@ -7792,43 +7862,117 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 	// (one the bot will say on the mic goes after a short pause, as people answer out loud: gm_botvoice
 	// settles talk or type now, the same odds as ever, and its words are filled in now so what's said is
 	// what was planned; one it will type keeps its typing time)
-	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section, later) : 0
-	g_NextTurn = ack ? turn : -1
-	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice)
+	new tag[24], bool:at
+	new voice = ack ? ack_voice(bot, human, text, charsmax(text), team, section, later, tag, charsmax(tag), at) : 0
+	// (said: "@" was settled with the words - to the team; typed, task_say reads the ">tag" and "@" from the text)
+	if (voice == 1 && at)
+		team = true
+	if (voice != 1)
+		tag[0] = 0
+	queue(bot, human, text, 1, team, extra + (voice == 1 ? speak_pause(bot) : ack ? typing_time(text, 0.3, 0.8) : typing_time(text, 1.2, 3.0)), section, quiet, false, voice, line, turn, tag)
 	return true
 }
 
-// Where this answer to an order from `human` comes among the answers to the person's newest line
-// (g_LineSerial, one a line heard): 0 the first, 1 a later bot's, 2 this bot has answered that line
-// already - "come here and dance": "follow urself", then "1 sec" and "cant, busy" as the dance waited.
-// News after it answered still goes out, as a later one: on its way after the fight, gave up, couldn't
-// reach them
-ack_turn(bot, human, const section[] = "")
+// The serial of the person's line an answer is to: the one being read now, when it's theirs; else their newest line
+// with an order in it (a timer's answer with no line of its own)
+line_of(human)
 {
-	if (human != g_AnsHuman || g_AnsSerial != g_LineSerial)
-	{
-		g_AnsHuman = human
-		g_AnsSerial = g_LineSerial
-		g_AnsN = 0
-		arrayset(g_AnsBy, false, sizeof g_AnsBy)
-	}
-	new turn
-	// (news is news a moment on: the second part of the same line in the same breath - "no" to the come, "after
-	// the fight" to the hold - is a second answer)
-	if ((1 <= bot <= MaxClients) && g_AnsBy[bot])
-		turn = ack_news(section) && get_gametime() - g_AnsTime[bot] > 1.0 ? 1 : 2
+	if (human && human == g_CurWho && g_CurLine)
+		return g_CurLine
+	return (0 <= human <= MaxClients) ? g_OrderSerial[human] : 0
+}
+
+// Where this answer to an order from `human` comes among the answers to that person's line `serial` (a line its own
+// serial, g_LineSerial; one read again later keeps it): TURN_FIRST the first, TURN_LATER a later bot's, TURN_DONE this
+// bot has answered that line already - "come here and dance": "follow urself", then "1 sec" and "cant, busy" as the
+// dance waited - or one of the person's newer lines (the newer answer stands). News after its own answer still goes
+// out, a second on, as TURN_NEWS: on its way after the fight ("ok now" after "1 sec": news), gave up, stuck, couldn't
+// reach them. Each person's lines are counted apart, so two people giving orders don't reset each other's
+ack_turn(bot, human, const section[] = "", serial = -1, bool:news = false)
+{
+	if (serial < 0)
+		serial = line_of(human)
+	if (!(0 <= human <= MaxClients))
+		return TURN_FIRST
+	if (serial > g_OrderSerial[human])
+		g_OrderSerial[human] = serial
+	// (news: the caller knows it's about the order the bot took - "ok now", "times up"; or what it says is news)
+	new bit = (1 <= bot <= MaxClients) ? (1 << (bot & 31)) : 0, e = ans_entry(human, serial), turn
+	if (bit && e >= 0 && (g_AnsBy[human][e] & bit))
+		turn = (news || ack_news(section)) && get_gametime() - g_AnsTime[human][e][bot] > 1.0 ? TURN_NEWS : TURN_DONE
+	else if (bit && ans_newer(human, serial, bit))
+		turn = news ? TURN_NEWS : TURN_DONE
+	else if (e < 0)
+		turn = news ? TURN_NEWS : TURN_LATER    // (a line older than the last few kept: it had its answers)
 	else
 	{
-		if (1 <= bot <= MaxClients)
+		if (bit)
 		{
-			g_AnsBy[bot] = true
-			g_AnsTime[bot] = get_gametime()
+			g_AnsBy[human][e] |= bit
+			g_AnsTime[human][e][bot] = get_gametime()
 		}
-		turn = g_AnsN++ > 0 ? 1 : 0
+		turn = g_AnsN[human][e]++ > 0 ? TURN_LATER : TURN_FIRST
 	}
 	if (g_pAskTest && get_pcvar_num(g_pAskTest) >= 2)
-		server_print("[bc] ans bot=%d line=%d turn=%d %s", bot, g_LineSerial, turn, section)
+		server_print("[bc] ans bot=%d line=%d turn=%d %s", bot, serial, turn, section)
 	return turn
+}
+
+// The person's kept answers for line `serial` (made when it's new, in place of their oldest kept line); -1 when it's
+// older than all of them
+ans_entry(human, serial)
+{
+	new old = -1
+	for (new e = 0; e < ANS_KEEP; e++)
+	{
+		if (g_AnsLine[human][e] == serial && (serial || g_AnsN[human][e]))
+			return e
+		if (old < 0 || g_AnsLine[human][e] < g_AnsLine[human][old])
+			old = e
+	}
+	if (g_AnsN[human][old] && g_AnsLine[human][old] > serial)
+		return -1
+	g_AnsLine[human][old] = serial
+	g_AnsN[human][old] = 0
+	g_AnsBy[human][old] = 0
+	return old
+}
+
+// The bot (its bit) has answered one of the person's lines newer than `serial`
+bool:ans_newer(human, serial, bit)
+{
+	for (new e = 0; e < ANS_KEEP; e++)
+		if (g_AnsLine[human][e] > serial && (g_AnsBy[human][e] & bit))
+			return true
+	return false
+}
+
+// A person's answers forgotten (they left, or someone new has the slot), and a bot's among everyone's
+ans_forget(id)
+{
+	ans_row_clear(id)
+	for (new e = 0; e < ANS_KEEP; e++)
+		for (new h = 0; h <= MaxClients; h++)
+			g_AnsBy[h][e] &= ~(1 << (id & 31))
+}
+
+ans_row_clear(id)
+{
+	g_OrderSerial[id] = 0
+	for (new e = 0; e < ANS_KEEP; e++)
+		g_AnsLine[id][e] = g_AnsN[id][e] = g_AnsBy[id][e] = 0
+}
+
+// An answer to the person's older order (line `serial`) that their newer order (g_OrderSerial) has made moot: from a
+// bot that has answered the newer one (the newer answer stands), or a later bot's (it would read as an answer to the
+// newer one; the older order had its first answer). Its own news about the order it took still goes: "cant get there"
+bool:ack_moot(bot, human, serial, turn)
+{
+	if (turn < 0 || turn == TURN_NEWS || !(0 <= human <= MaxClients) || serial >= g_OrderSerial[human])
+		return false
+	if (turn == TURN_LATER || turn == TURN_DONE)
+		return true
+	return (1 <= bot <= MaxClients) && ans_newer(human, serial, 1 << (bot & 31))
 }
 
 // How long after the first answer the n-th one comes: the first few a moment apart each, the rest close behind
@@ -7840,12 +7984,13 @@ Float:ans_gap(n)
 	return float(min(n, 4)) * random_float(0.6, 1.1) + float(max(n - 4, 0)) * random_float(0.2, 0.4)
 }
 
-// An answer that's news after the bot's first one to the line: going now after the fight, gave up on it,
-// stuck, couldn't bring the gun, brought it
+// An answer that's news after the bot's first one to the line, by what it says: gave up on it, stuck, couldn't
+// bring the gun, brought it. ("ok now" once it's on it after a "1 sec" is r_req_ok, also a first answer: req_took
+// says when it's news. "after this guy" is a first answer, never news)
 bool:ack_news(const section[])
 {
-	return equal(section, "r_req_after", 11) || equal(section, "r_req_cant") || equal(section, "r_req_stuck")
-		|| equal(section, "drop_far") || equal(section, "drop_give")
+	return equal(section, "r_req_cant") || equal(section, "r_req_stuck") || equal(section, "r_req_bomb") || equal(section, "r_req_timesup")
+		|| equal(section, "r_req_bored") || equal(section, "drop_far") || equal(section, "drop_give")
 }
 
 // An answer to an order: "ok", "omw", "1 sec", "cant", and the buy and drop orders' and the utility asks'
@@ -7866,30 +8011,18 @@ Float:speak_pause(bot)
 }
 
 // An answer to an order, written: gm_botvoice settles now whether it's said (1) or typed (2); 0 when it
-// can't be asked (no gm_botvoice, or an older one). Said: text becomes the words filled in ("@" and
-// ">tag" kept), which task_say says as they are.
-ack_voice(bot, human, text[], len, bool:team, const section[], bool:later = false)
+// can't be asked (no gm_botvoice, or an older one). Said: text becomes the words filled in, which task_say says
+// as they are; its ">tag" goes to tag, and at says it had an "@" (to the team) - apart from the words, so a name
+// with a ">" in it isn't cut there later
+ack_voice(bot, human, text[], len, bool:team, const section[], bool:later, tag[], taglen, &bool:at)
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return 0
 	// (read as task_say reads it: "... >tag", "@" to the team)
-	new body[LANG_LINE], tag[24], bool:t = team, bool:at
+	new body[LANG_LINE]
 	copy(body, charsmax(body), text)
-	new p = contain(body, ">")
-	if (p > 0)
-	{
-		copy(tag, charsmax(tag), body[p + 1])
-		trim(tag)
-		body[p] = 0
-		trim(body)
-	}
-	if (body[0] == '@')
-	{
-		at = true
-		t = true
-		copy(body, charsmax(body), body[1])
-		trim(body)
-	}
+	split_tag(body, charsmax(body), tag, taglen, at)
+	new bool:t = team || at
 	new lang = g_FillLang
 	g_FillLang = g_PickLang
 	fill(bot, human, body, charsmax(body), section)
@@ -7898,8 +8031,30 @@ ack_voice(bot, human, text[], len, bool:team, const section[], bool:later = fals
 		return 0
 	if (!voice_plan(bot, body, t, g_PickLang, true, later))
 		return 2
-	formatex(text, len, "%s%s%s%s", at ? "@" : "", body, tag[0] ? " >" : "", tag)
+	copy(text, len, body)
 	return 1
+}
+
+// A written line's marks, taken off it (before the names are filled in: a name may have either in it): " >tag" at
+// the end asks a bot for a reply of that section (into tag), "@" in front says it to the team (at)
+split_tag(text[], len, tag[], taglen, &bool:at)
+{
+	tag[0] = 0
+	at = false
+	new p = contain(text, ">")
+	if (p > 0)
+	{
+		copy(tag, taglen, text[p + 1])
+		trim(tag)
+		text[p] = 0
+		trim(text)
+	}
+	if (text[0] == '@')
+	{
+		at = true
+		copy(text, len, text[1])
+		trim(text)
+	}
 }
 
 // A line that says yes to something ("ya", "yes {other}", "ok", "sure", "omw"), not a "yes?"
@@ -9468,6 +9623,7 @@ Float:buyfor_custom(id, to, w, Float:extra)
 bring_custom(b, to, w)
 {
 	g_BringTo[b] = to
+	g_BringLine[b] = line_of(to)
 	g_BringUser[b] = get_user_userid(to)
 	g_BringW[b] = w
 	g_BringBest[b] = 999999.0
@@ -9513,7 +9669,7 @@ public task_bring(tid)
 		}
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "brought a custom weapon")
 		if (!g_WasBusy[b] && random_float(0.0, 1.0) < 0.5)
-			answer_soon(b, "drop_give", to, true, 0.2)
+			answer_soon(b, "drop_give", to, true, 0.2, g_BringLine[b])
 		return bring_stop(b)
 	}
 	// freeze time: nobody walks yet (not counted)
@@ -9534,7 +9690,7 @@ public task_bring(tid)
 	{
 		custom_call2("api_drop_w", b, w)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "couldn't reach: dropped where it stands")
-		answer_soon(b, "drop_far", to, true, 0.3)
+		answer_soon(b, "drop_far", to, true, 0.3, g_BringLine[b])
 		return bring_stop(b)
 	}
 	// (where they are now: asked again when they've moved)
@@ -12329,6 +12485,7 @@ strip_duration(msg[], len)
 // ---- orders for later: "... when we get to the tunnel", "... when i say", "... next round" -----
 enum { LATER_NONE, LATER_PLACE, LATER_WORD, LATER_ROUND, LATER_STILL }
 new g_Later[33], g_LaterText[33][128], bool:g_LaterTeam[33], Float:g_LaterAt[33][3], g_LaterRound[33], g_LaterUser[33], Float:g_LaterSet[33]
+new g_LaterLine[33]                // the line it was said in (its serial): done later, it's still that line
 // (g_LastOrder: by g_HeardMsg)
 
 // Where the part of a line around `at` starts and ends (commas, stops, " and ", " then ")
@@ -12493,6 +12650,7 @@ later_keep(id, kind, const piece[], bool:team)
 	g_LaterRound[id] = g_Round
 	g_LaterUser[id] = get_user_userid(id)
 	g_LaterSet[id] = get_gametime()
+	g_LaterLine[id] = line_of(id)
 	trace_add(g_TrDecision, charsmax(g_TrDecision), kind == LATER_PLACE ? "when there" : kind == LATER_WORD ? "when told" : "next round")
 	new b = talker_mate(id)
 	if (b && can_answer(b, id))
@@ -12509,11 +12667,17 @@ later_run(id)
 	if (get_pcvar_num(g_pAskTest) >= 2)
 		server_print("[bc] later %d ^"%s^"", id, text)
 	// (the rest of a line heard before - "lets all stack b" then, standing still, "together"; "hold b, rush a
-	// when there": still that line, so a bot that answered it doesn't answer again. "now", said for a later
-	// one, is a line of its own)
-	g_SameLine = kind != LATER_WORD
+	// when there": still that line (its serial), so a bot that answered it doesn't answer again. "now", said for
+	// a later one, is a line of its own: the one being read)
+	new pw = g_CurWho, pl = g_CurLine
+	if (kind != LATER_WORD || g_CurWho != id)
+	{
+		g_CurWho = id
+		g_CurLine = g_LaterLine[id]
+	}
 	heard_intents(id, text, addressed(text), g_LaterTeam[id], false)
-	g_SameLine = false
+	g_CurWho = pw
+	g_CurLine = pl
 }
 
 later_tick(id, Float:now)
@@ -12613,11 +12777,14 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 {
 	new list[3], args[3], places[3][32], targets[3][4], ntargets[3]
 	new n = parse_intents(id, msg, list, args, places, targets, ntargets)
-	g_LineIntents = n
-	if (!g_SameLine)
-		g_LineSerial++
 	if (!n)
 		return false
+	// (a line with an order or a question in it: the person's newest, unless it's an older line read again)
+	new serial = line_of(id)
+	if (serial > g_OrderSerial[id])
+		g_OrderSerial[id] = serial
+	// (a line read again once its busy bot is free: only the parts that waited)
+	new only = replay_mode(list, n)
 	// ("circle around me for 2 minutes", "hold b till the bomb is planted": a time on it)
 	g_LineSecs = order_secs(msg)
 	new you = to ? 0 : you_bot(id, msg, team)
@@ -12647,9 +12814,18 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 		"buycall", "util", "fake", "defuse", "buyfor", "circle", "dance", "look", "lineup", "sayhi", "shooteach", "crazy", "conga", "shoot", "pair",
 		"trade", "boost", "guard", "duel", "rule", "hideseek", "bow", "gunpile", "teach", "race", "roast", "praise", "buynade", "nades", "doit", "play" }
 	new Float:extra = 0.0, handled
+	new pk = g_IntentK, pit = g_IntentIt
 	for (new k = 0; k < n; k++)
 	{
 		new it = list[k]
+		if (only && replay_skip(it, k, only))
+		{
+			handled++
+			continue
+		}
+		// (defer_line notes which part waited)
+		g_IntentK = k
+		g_IntentIt = it
 		// "you" for a team question is a teammate ("u got money?" to the enemy who just talked: no)
 		new def = to ? to : (you && (it >= I_DROP || get_user_team(you) == get_user_team(id))) ? you : 0
 		// an unaddressed "kys" is an insult (answered as one), not a request
@@ -12723,8 +12899,37 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 		handled++
 		extra += most
 	}
+	g_IntentK = pk
+	g_IntentIt = pit
 	g_LineSecs = 0.0
 	return handled > 0
+}
+
+// A line read again once its busy bot is free reads only the parts that waited (the rest were done the first time):
+// 1 found by their place in the line, 2 by what they ask; 0 all of it - not a replay, the whole line waited, or none
+// of its parts found (read another way than the first time, as the order model's reading can be: the part that
+// waited isn't lost)
+replay_mode(const list[], n)
+{
+	if (!g_Replaying || !g_ReplayOnly)
+		return 0
+	new bool:byit
+	for (new k = 0; k < n && k < sizeof g_ReplayIt; k++)
+	{
+		if (g_ReplayIt[k] == list[k])
+			return 1
+		if (g_ReplayIt[0] == list[k] || g_ReplayIt[1] == list[k] || g_ReplayIt[2] == list[k])
+			byit = true
+	}
+	return byit ? 2 : 0
+}
+
+// This part (intent it, place k) was done the first time: skipped now
+bool:replay_skip(it, k, mode)
+{
+	if (mode == 1)
+		return k >= sizeof g_ReplayIt || g_ReplayIt[k] != it
+	return g_ReplayIt[0] != it && g_ReplayIt[1] != it && g_ReplayIt[2] != it
 }
 
 bool:trait(bot, const key[], const value[])
@@ -12835,8 +13040,9 @@ Float:question(id, to, it, arg, Float:extra)
 	static const Float:CHANCE[] = { 0.0, 0.75, 0.7, 0.85, 0.75, 0.6, 0.7, 0.75, 0.65, 0.0, 0.7, 0.7 }
 	new Float:chance = CHANCE[it]
 	new bot = to
-	// (round 3) asked by name while it's still answering someone else: the question waits for it
-	if (bot && g_WasBusy[bot] && can_answer(bot, id) && g_LineIntents == 1 && get_user_team(bot) == t && defer_line(id, bot, g_LineTeam, g_LineTyped))
+	// (round 3) asked by name while it's still answering someone else: the question waits for it (on a line with more in
+	// it, only this part waits: defer_line)
+	if (bot && g_WasBusy[bot] && can_answer(bot, id) && get_user_team(bot) == t && defer_line(id, bot, g_LineTeam, g_LineTyped))
 	{
 		trace_bot(bot)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "waits")
@@ -12875,7 +13081,7 @@ Float:question(id, to, it, arg, Float:extra)
 		// everyone who could answer is still typing (a busy pub at Chatty): asked straight out,
 		// the question waits for one of them (the bomb's carrier, for "wheres the bomb")
 		new wait = 0
-		if ((to || g_Direct || get_pcvar_num(g_pLevel) >= 3) && g_LineIntents == 1)
+		if (to || g_Direct || get_pcvar_num(g_pLevel) >= 3)
 		{
 			wait = to && is_user_connected(to) && get_user_team(to) == t ? to : 0
 			if (!wait && it == I_BOMB)
@@ -13653,14 +13859,20 @@ talker_mate(human, not = 0)
 // answer(), or, while the bot is still typing a model answer, the same a moment later (a "no"
 // or an "omw" isn't lost because it was busy typing something else)
 new g_SoonSec[33][24], g_SoonHuman[33], g_SoonUser[33], bool:g_SoonTeam[33], Float:g_SoonUntil[33], g_SoonSite[33][16], g_SoonCarrier[33][32]
+new g_SoonLine[33], bool:g_SoonNews[33]   // the person's line it answers (its serial), and whether it's news (answer())
 #define TASK_SOON 8900
 
-bool:answer_soon(bot, const what[], human, bool:team, Float:extra)
+// (serial and news: as answer() takes them; the line is settled now, not when it's said)
+bool:answer_soon(bot, const what[], human, bool:team, Float:extra, serial = -1, bool:news = false)
 {
 	if (!bot || !is_user_connected(bot))
 		return false
+	if (serial < 0)
+		serial = line_of(human)
 	if (!g_AiState[bot])
-		return answer(bot, what, human, team, extra)
+		return answer(bot, what, human, team, extra, false, false, serial, news)
+	g_SoonLine[bot] = serial
+	g_SoonNews[bot] = news
 	copy(g_SoonSec[bot], charsmax(g_SoonSec[]), what)
 	copy(g_SoonSite[bot], charsmax(g_SoonSite[]), g_CtxSite)
 	copy(g_SoonCarrier[bot], charsmax(g_SoonCarrier[]), g_CtxCarrier)
@@ -13773,7 +13985,7 @@ req_after_fight(bot, human, it, arg, const place[], bool:team, bool:speak, bool:
 	remove_task(TASK_REQ + bot)
 	set_task(random_float(2.0, 3.0), "task_req_retry", TASK_REQ + bot)
 	if (speak)
-		answer_soon(bot, again ? "r_req_okok" : random_num(0, 1) ? "r_req_after_fight" : "r_req_later", human, team, extra)
+		answer_soon(bot, again ? "r_req_okok" : random_num(0, 1) ? "r_req_after_fight" : "r_req_later", human, team, extra, g_ReqLine[bot])
 }
 
 public task_answer_soon(tid)
@@ -13789,7 +14001,7 @@ public task_answer_soon(tid)
 	remove_task(tid)
 	copy(g_CtxSite, charsmax(g_CtxSite), g_SoonSite[bot])
 	copy(g_CtxCarrier, charsmax(g_CtxCarrier), g_SoonCarrier[bot])
-	answer(bot, g_SoonSec[bot], human, g_SoonTeam[bot], 0.0)
+	answer(bot, g_SoonSec[bot], human, g_SoonTeam[bot], 0.0, false, false, g_SoonLine[bot], g_SoonNews[bot])
 	g_CtxSite[0] = g_CtxCarrier[0] = 0
 }
 
@@ -14032,6 +14244,7 @@ req_set(bot, human, it, arg, const place[], bool:team, bool:sayyes, bool:sayfail
 	if (g_ReqUntil[bot] > 0.0)
 		set_task(1.0, "task_req_timer", TASK_TIMER + bot, _, _, "b")
 	g_ReqSetAt[bot] = get_gametime()
+	g_ReqLine[bot] = line_of(human)
 	copy(g_ReqPlace[bot], charsmax(g_ReqPlace[]), place)
 }
 
@@ -15705,7 +15918,7 @@ public task_req_timer(tid)
 		remove_task(tid)
 		new bool:said = is_user_alive(bot) && human >= 1 && human <= MaxClients && is_user_connected(human)
 		if (said && (bored || g_ReqRound[bot] == g_Round))
-			answer_soon(bot, bored ? "r_req_bored" : "r_req_timesup", human, !teams_off(), 0.0)
+			answer_soon(bot, bored ? "r_req_bored" : "r_req_timesup", human, !teams_off(), 0.0, g_ReqLine[bot], true)
 		if (is_user_alive(bot) && g_Fork)
 			server_cmd("ls_bot %d release bc", bot)
 		req_clear(bot)
@@ -16914,6 +17127,7 @@ req_took(bot, bool:ok)
 		{
 			look_at_asker(bot, human)
 			new sec[24]
+			// ("ok now" after its "1 sec": news, said even though it has answered the order)
 			if (!g_ReqFirst[bot])
 				copy(sec, charsmax(sec), "r_req_ok")
 			// "go hostages": a CT goes to get them, a T guards them
@@ -16932,7 +17146,7 @@ req_took(bot, bool:ok)
 				copy(sec, charsmax(sec), "r_req_come")
 			else
 				req_section(it, sec, charsmax(sec))
-			answer_soon(bot, sec, human, team, g_ReqSayDelay[bot])
+			answer_soon(bot, sec, human, team, g_ReqSayDelay[bot], g_ReqLine[bot], !g_ReqFirst[bot])
 		}
 		g_ReqSayYes[bot] = g_ReqSayFail[bot] = false
 		g_CtxSite[0] = 0
@@ -16946,14 +17160,15 @@ req_took(bot, bool:ok)
 	{
 		g_ReqTries[bot]--
 		if (g_ReqFirst[bot] && g_ReqSayFail[bot] && is_user_connected(human))
-			answer_soon(bot, "r_req_later", human, team, 0.0)
+			answer_soon(bot, "r_req_later", human, team, 0.0, g_ReqLine[bot])
 		g_ReqFirst[bot] = false
 		remove_task(TASK_REQ + bot)
 		set_task(random_float(2.5, 4.0), "task_req_retry", TASK_REQ + bot)
 		return
 	}
+	// (after a "1 sec": news - it couldn't after all)
 	if (g_ReqSayFail[bot] && is_user_connected(human))
-		answer_soon(bot, user_has_weapon(bot, CSW_C4) && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it) ? "r_req_bomb" : "r_req_cant", human, team, 0.0)
+		answer_soon(bot, user_has_weapon(bot, CSW_C4) && it != I_PLANT && it != I_GIVEBOMB && !carrier_follows(it) ? "r_req_bomb" : "r_req_cant", human, team, 0.0, g_ReqLine[bot], !g_ReqFirst[bot])
 	// (and so it really doesn't: nothing half-taken stays)
 	if (is_user_alive(bot) && g_Fork)
 		server_cmd("ls_bot %d release bc", bot)
@@ -17157,7 +17372,7 @@ public task_order_watch()
 		if (there && get_pcvar_num(g_pLevel) && get_pcvar_num(g_pHumans) && now - g_FtSaid > 8.0)
 		{
 			g_FtSaid = now
-			answer_soon(b, "r_req_stuck", human, !teams_off(), 0.0)
+			answer_soon(b, "r_req_stuck", human, !teams_off(), 0.0, g_ReqLine[b], true)
 		}
 		if (g_Fork)
 			server_cmd("ls_bot %d release bc", b)
@@ -17510,7 +17725,8 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 				trace_add(g_TrDecision, charsmax(g_TrDecision), "all taken")
 				return 1.5
 			}
-		// (the ones there are still typing an answer: the order waits for one of them, as a question does)
+		// (the ones there are still typing an answer: the order waits for one of them, as a question does - only this
+		// part of the line: "everyone follow me and drop me an awp" doesn't drop a second gun when the follow is read again)
 		new afk, typing
 		for (new b = 1; b <= MaxClients; b++)
 		{
@@ -18261,11 +18477,25 @@ bool:named_busy(bot, Float:now)
 // waiting keeps its start, so nothing waits longer than DEFER_MAX)
 bool:defer_line(id, to, bool:team, bool:typed)
 {
-	new Float:now = get_gametime()
+	new Float:now = get_gametime(), line = line_of(id)
+	// (another part of the same line waits too: noted with it)
+	if (g_DeferText[id][0] && g_DeferLine[id] == line && (g_Replaying || equal(g_DeferText[id], g_HumanMsg)))
+	{
+		defer_part(id)
+		return true
+	}
 	if (g_Replaying && g_DeferText[id][0])
 		return false
 	if (!g_Replaying || !g_DeferAt[id] || now - g_DeferAt[id] > DEFER_MAX)
 		g_DeferAt[id] = now
+	// (a newer line in place of one that waited: its parts, not the older line's)
+	if (!g_Replaying || g_DeferLine[id] != line)
+	{
+		g_DeferAll[id] = false
+		arrayset(g_DeferIt[id], I_NONE, sizeof g_DeferIt[])
+	}
+	g_DeferLine[id] = line
+	defer_part(id)
 	copy(g_DeferText[id], charsmax(g_DeferText[]), g_HumanMsg)
 	g_DeferTeam[id] = team
 	g_DeferTyped[id] = typed
@@ -18282,6 +18512,15 @@ bool:defer_line(id, to, bool:team, bool:typed)
 	if (!task_exists(TASK_DEFER))
 		set_task(0.25, "task_defer", TASK_DEFER, _, _, "b")
 	return true
+}
+
+// The part of the line heard_intents is on waits (outside it: the whole line)
+defer_part(id)
+{
+	if (g_IntentK >= 0 && g_IntentK < sizeof g_DeferIt[])
+		g_DeferIt[id][g_IntentK] = g_IntentIt
+	else
+		g_DeferAll[id] = true
 }
 
 // The lines waiting for a bot: answered once it's free, dropped after DEFER_MAX
@@ -18307,11 +18546,23 @@ public task_defer()
 		new text[128]
 		copy(text, charsmax(text), g_DeferText[id])
 		g_DeferText[id][0] = 0
+		// (read again as the same line, its serial kept; only the parts that waited, unless all of it did)
+		g_ReplayOnly = !g_DeferAll[id]
+		for (new k = 0; k < sizeof g_ReplayIt; k++)
+			g_ReplayIt[k] = g_DeferIt[id][k]
+		g_DeferAll[id] = false
+		arrayset(g_DeferIt[id], I_NONE, sizeof g_DeferIt[])
+		new pw = g_CurWho, pl = g_CurLine
+		g_CurWho = id
+		g_CurLine = g_DeferLine[id]
 		g_Replaying = true
 		g_TestAsker = g_DeferTest[id] ? id : 0
 		heard_text(id, text, g_DeferTeam[id], g_DeferTyped[id])
 		g_TestAsker = 0
 		g_Replaying = false
+		g_ReplayOnly = false
+		g_CurWho = pw
+		g_CurLine = pl
 		if (g_DeferText[id][0])
 			left++
 		else
@@ -18360,7 +18611,16 @@ heard_text(id, const said[], bool:team, bool:typed)
 	// (said by voice: the map vote hears it too, as it hears typed chat)
 	if (!typed && !g_Replaying && LibraryExists("gm_pubserver", LibType_Library))
 		pb_heard(id, said)
+	// (a new line: a serial of its own; one read again keeps its own, set by the one replaying it)
+	new pw = g_CurWho, pl = g_CurLine
+	if (!g_Replaying)
+	{
+		g_CurWho = id
+		g_CurLine = ++g_LineSerial
+	}
 	heard_line(id, said, team, typed)
+	g_CurWho = pw
+	g_CurLine = pl
 	promise_heard(id, said)
 	g_OrdersStrict = false
 	if (g_Tracing)
@@ -18579,6 +18839,11 @@ voice_name(id, msg[])
 new g_OrdSock[33], g_OrdSent[33], Float:g_OrdAt[33], g_OrdUser[33]
 new g_OrdReq[33][ORDERS_REQ], g_OrdGot[33][320]
 new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read it
+new g_OrdLine[33]                           // its serial (g_LineSerial): read on once the model's answered, it's still that line
+// (looked for every 0.05 s: set_task can't go below 0.1 s - AMXX raises anything shorter to 0.1 - so the server's
+// frames drive it, fw_poll_frame: a line's order is read 25 ms sooner on average, a frame with nothing asked costs one check)
+#define POLL_EVERY 0.05
+new bool:g_OrdPoll[33], bool:g_AiPoll[33], bool:g_PollAny, Float:g_PollNext
 new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
 new bool:g_OrdDone                          // (a line that has been asked about, going on)
 new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
@@ -18596,7 +18861,41 @@ orders_close(id)
 	if (g_OrdSock[id] > 0)
 		socket_close(g_OrdSock[id])
 	g_OrdSock[id] = 0
+	g_OrdPoll[id] = false
 	remove_task(TASK_ORDERS + id)
+}
+
+// ---- the models' answers, looked for every 0.05 s (declared with the order model's state, above) ----
+
+public fw_poll_frame()
+{
+	if (!g_PollAny)
+		return FMRES_IGNORED
+	new Float:now = get_gametime()
+	if (now < g_PollNext)
+		return FMRES_IGNORED
+	g_PollNext = now + POLL_EVERY
+	new bool:any
+	for (new i = 1; i <= MaxClients; i++)
+	{
+		if (g_OrdPoll[i])
+		{
+			if (g_OrdSock[i] > 0)
+				task_orders(TASK_ORDERS + i)
+			else
+				g_OrdPoll[i] = false
+		}
+		if (g_AiPoll[i])
+		{
+			if (g_AiState[i])
+				task_ai_poll(TASK_AI + i)
+			else
+				g_AiPoll[i] = false
+		}
+		any = any || g_OrdPoll[i] || g_AiPoll[i]
+	}
+	g_PollAny = any
+	return FMRES_IGNORED
 }
 
 // While it's not asked: a tiny question each 2 s; an answer in time and it's asked again at once
@@ -18791,6 +19090,7 @@ bool:orders_send(id, const msg[], bool:team, bool:typed)
 	g_OrdSock[id] = sock
 	g_OrdSent[id] = 0
 	g_OrdGot[id][0] = 0
+	g_OrdLine[id] = line_of(id)
 	g_OrdAt[id] = get_gametime()
 	g_OrdUser[id] = get_user_userid(id)
 	copy(g_OrdSaid[id], charsmax(g_OrdSaid[]), g_HumanMsg)
@@ -18799,7 +19099,8 @@ bool:orders_send(id, const msg[], bool:team, bool:typed)
 	g_OrdTeam[id] = team
 	g_OrdTyped[id] = typed
 	g_OrdTest[id] = test_asker(id)
-	set_task(0.05, "task_orders", TASK_ORDERS + id, _, _, "b")
+	// (looked for every 0.05 s: fw_poll_frame)
+	g_OrdPoll[id] = g_PollAny = true
 	// (it's on this machine: mostly connected already, and asked right now)
 	if (socket_is_writable(sock, 0))
 		g_OrdSent[id] = max(socket_send(sock, g_OrdReq[id], strlen(g_OrdReq[id])), 0)
@@ -18881,6 +19182,10 @@ orders_heard(id, const line[], bool:no = false)
 		server_print("[bc] order model %d ms ^"%s^" -> ^"%s^"", floatround((get_gametime() - g_OrdAt[id]) * 1000.0), g_OrdSaid[id], line)
 	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
 	g_TrIntents[0] = g_TrTarget[0] = g_TrSection[0] = g_TrDecision[0] = g_TrReply[0] = 0
+	// (still the line it was said in: its serial)
+	new pw = g_CurWho, pl = g_CurLine
+	g_CurWho = id
+	g_CurLine = g_OrdLine[id]
 	new bool:took = line[0] && orders_take(id, line)
 	// (the whole trace, as heard_text gives it for a line read without the model: who took it, what was decided and
 	// said - "orders took drop" alone left an order with no answer untraceable)
@@ -18899,6 +19204,8 @@ orders_heard(id, const line[], bool:no = false)
 		g_OrdDone = g_OrdTalk = false
 		g_Replaying = false
 	}
+	g_CurWho = pw
+	g_CurLine = pl
 	g_TestAsker = 0
 }
 
@@ -19177,6 +19484,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 				g_LaterRound[id] = g_Round
 				g_LaterUser[id] = get_user_userid(id)
 				g_LaterSet[id] = get_gametime()
+				g_LaterLine[id] = line_of(id)
 				pev(id, pev_origin, g_LaterAt[id])
 			}
 			copy(g_LastOrder[id], charsmax(g_LastOrder[]), now_)
@@ -19841,14 +20149,31 @@ bool:ai_stale(bot)
 ai_close(bot)
 {
 	remove_task(TASK_AI + bot)
+	g_AiPoll[bot] = false
 	if (g_AiState[bot] && g_AiSock[bot] > 0)
 		socket_close(g_AiSock[bot])
 	g_AiSock[bot] = 0
 	g_AiState[bot] = 0
 }
 
-// Done with a request: the model's text, or the written line, typed in the time that's left
+// Done with a request: the model's text, or the written line, typed in the time that's left. It answers the
+// person's line it was asked for (g_AiLine, its serial; read as that line while it's handled), not whichever
+// line was heard last
 ai_finish(bot, const said[])
+{
+	new pw = g_CurWho, pl = g_CurLine, line = g_AiLine[bot], turn = g_AiTurn[bot]
+	g_AiLine[bot] = g_AiTurn[bot] = -1
+	if (line > 0)
+	{
+		g_CurWho = g_AiHuman[bot]
+		g_CurLine = line
+	}
+	ai_finish_in(bot, said, line, turn)
+	g_CurWho = pw
+	g_CurLine = pl
+}
+
+ai_finish_in(bot, const said[], line, turn)
 {
 	new bool:stale = ai_stale(bot)
 	ai_close(bot)
@@ -19859,6 +20184,16 @@ ai_finish(bot, const said[])
 	// (it was given an order while the model wrote: the newer one stands, and this line's moot)
 	if (raw && g_AiAction[bot][0] && g_ReqAct[bot] && g_ReqSetAt[bot] > g_AiStart[bot])
 	{
+		g_AiAction[bot][0] = 0
+		g_AiNParts[bot] = 0
+		return
+	}
+	// (an answer to an order the person has since given a newer one after, and this bot has answered that: the newer
+	// answer stands - "na im good here" to "stack b" isn't said after its "omw" to "everybody come")
+	if (ack_section(g_AiSection[bot]) && ack_moot(bot, g_AiHuman[bot], line, turn))
+	{
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] stale bot=%d line=%d now=%d %s (the model's)", bot, line, g_OrderSerial[clamp(g_AiHuman[bot], 0, 32)], g_AiSection[bot])
 		g_AiAction[bot][0] = 0
 		g_AiNParts[bot] = 0
 		return
@@ -19908,7 +20243,7 @@ ai_finish(bot, const said[])
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 0.3, 0.8) - spent, 0.1)
 	else
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - spent, 0.3)
-	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw)
+	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw, 0, line, ack ? turn : -1)
 	if (!raw)
 	{
 		g_AiNParts[bot] = 0
@@ -19920,7 +20255,7 @@ ai_finish(bot, const said[])
 	for (new k = 0; k < np; k++)
 	{
 		delay += 0.5 + float(strlen(g_AiParts[bot][k])) * random_float(0.08, 0.13)
-		queue(bot, g_AiHuman[bot], g_AiParts[bot][k], 1, g_AiTeam[bot], delay, g_AiSection[bot], true, true)
+		queue(bot, g_AiHuman[bot], g_AiParts[bot][k], 1, g_AiTeam[bot], delay, g_AiSection[bot], true, true, 0, line, ack ? turn : -1)
 	}
 	new lv = get_pcvar_num(g_pLevel)
 	// someone heckles the story ("a goose? in ohio?"), the model writing it from the chat
@@ -21521,7 +21856,8 @@ bool:model_send(bot)
 	if (g_AiTries[bot] == 1)
 		g_AiStart[bot] = get_gametime()
 	remove_task(TASK_AI + bot)
-	set_task(0.05, "task_ai_poll", TASK_AI + bot, _, _, "b")
+	// (looked for every 0.05 s: fw_poll_frame)
+	g_AiPoll[bot] = g_PollAny = true
 	return true
 }
 
@@ -23895,20 +24231,144 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the newest order ends the one before (a jump doesn't)", ok ? "PASS" : "FAIL")
 		// (the answers to one line: the first is the first, the rest later ones; another person's line starts anew)
-		new ah = g_AnsHuman, an = g_AnsN, as = g_AnsSerial, ls = g_LineSerial, bool:ab[33]
-		ab = g_AnsBy
-		g_LineSerial = 1000
-		ok = ack_turn(2, 31) == 0 && ack_turn(3, 31) == 1 && ack_turn(2, 31, "r_req_later") == 2 && ack_turn(2, 31, "r_req_cant") == 2
-			&& ack_turn(4, 31) == 1
-		// (news a moment on is a later answer)
-		g_AnsTime[2] -= 2.0
-		ok = ok && ack_turn(2, 31, "r_req_cant") == 1 && ack_turn(2, 30) == 0 && ack_turn(3, 30) == 1
-		g_LineSerial++
-		ok = ok && ack_turn(3, 30) == 0
-		g_AnsHuman = ah, g_AnsN = an, g_AnsSerial = as, g_LineSerial = ls
-		g_AnsBy = ab
+		// (the two people: the last two slots, bots 2-8: all within the server's players)
+		new pw = g_CurWho, pl = g_CurLine, ha = MaxClients, hb = MaxClients - 1
+		ans_row_clear(hb)
+		ans_row_clear(ha)
+		ok = ack_turn(2, ha, "", 1000) == TURN_FIRST && ack_turn(3, ha, "", 1000) == TURN_LATER && ack_turn(2, ha, "r_req_later", 1000) == TURN_DONE
+			&& ack_turn(2, ha, "r_req_cant", 1000) == TURN_DONE && ack_turn(4, ha, "", 1000) == TURN_LATER
+		// (news a moment on is news)
+		g_AnsTime[ha][ans_entry(ha, 1000)][2] -= 2.0
+		ok = ok && ack_turn(2, ha, "r_req_cant", 1000) == TURN_NEWS && ack_turn(2, hb, "", 1001) == TURN_FIRST && ack_turn(3, hb, "", 1001) == TURN_LATER
+		ok = ok && ack_turn(3, hb, "", 1002) == TURN_FIRST
 		ok ? pass++ : fail++
 		server_print("[selftest] %s an order's first answer, then the later takers', one each", ok ? "PASS" : "FAIL")
+		// (S-027) two people giving orders: one's lines don't touch the answers to the other's
+		ok = ack_turn(5, ha, "", 1000) == TURN_LATER && g_OrderSerial[ha] == 1000 && g_OrderSerial[hb] == 1002 && !ack_moot(5, ha, 1000, TURN_LATER)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s another person's order leaves the answers to one's own order alone", ok ? "PASS" : "FAIL")
+		// (S-027) only a newer order from the same person makes a later taker's answer moot; its own news still goes
+		ok = !ack_moot(3, ha, 1000, TURN_LATER) && ack_turn(6, ha, "", 1003) == TURN_FIRST && g_OrderSerial[ha] == 1003
+			&& ack_moot(3, ha, 1000, TURN_LATER) && !ack_moot(2, ha, 1000, TURN_FIRST) && ack_moot(6, ha, 1000, TURN_FIRST)
+			&& !ack_moot(3, ha, 1000, TURN_NEWS) && !ack_moot(3, ha, 1003, TURN_LATER) && !ack_moot(3, ha, 1000, -1)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s a newer order from the same person makes the older one's later answers moot", ok ? "PASS" : "FAIL")
+		// (S-029) an answer worked out later (the model's, after typing, after a fight) is to its own line, not the newest:
+		// a later one moot, one from a bot that answered the newer line moot, its news said, a first answer to a line
+		// nobody answered yet said
+		ok = ack_turn(7, ha, "", 1000) == TURN_LATER && ack_moot(7, ha, 1000, TURN_LATER) && ack_turn(6, ha, "", 1000) == TURN_DONE
+			&& ack_turn(6, ha, "r_req_stuck", 1000, true) == TURN_NEWS && ack_turn(8, ha, "", 999) == TURN_FIRST && !ack_moot(8, ha, 999, TURN_FIRST)
+			&& ack_turn(6, ha, "", 999) == TURN_DONE
+		g_CurWho = ha
+		g_CurLine = 1004
+		ok = ok && line_of(ha) == 1004 && line_of(hb) == 1002
+		g_CurWho = pw
+		g_CurLine = pl
+		ok ? pass++ : fail++
+		server_print("[selftest] %s an answer worked out later answers its own line", ok ? "PASS" : "FAIL")
+		// (S-028) "ok now" after its "1 sec" is news and said; "after this guy" after its "omw" isn't
+		ans_row_clear(ha)
+		ok = ack_turn(2, ha, "r_req_later", 2000) == TURN_FIRST && ack_turn(3, ha, "r_req_follow", 2000) == TURN_LATER
+		g_AnsTime[ha][ans_entry(ha, 2000)][2] -= 3.0
+		g_AnsTime[ha][ans_entry(ha, 2000)][3] -= 3.0
+		ok = ok && ack_turn(2, ha, "r_req_ok", 2000, true) == TURN_NEWS && ack_turn(3, ha, "r_req_after_fight", 2000) == TURN_DONE
+			&& ack_turn(3, ha, "r_req_ok", 2000) == TURN_DONE && !ack_news("r_req_ok") && !ack_news("r_req_after_fight") && ack_news("r_req_cant")
+			&& ack_news("r_req_bomb")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s ^"ok now^" after ^"1 sec^" is said, ^"after this guy^" after ^"omw^" isn't", ok ? "PASS" : "FAIL")
+		ans_row_clear(hb)
+		ans_row_clear(ha)
+		// (S-009) a line read again once its bot is free: only the parts that waited
+		{
+			new bool:rp = g_Replaying, bool:ro = g_ReplayOnly, ri[3], di[3], bool:da = g_DeferAll[MaxClients], pk = g_IntentK, pi = g_IntentIt
+			for (new k = 0; k < 3; k++)
+			{
+				ri[k] = g_ReplayIt[k]
+				di[k] = g_DeferIt[MaxClients][k]
+			}
+			static const L1[] = { I_DROP, I_FOLLOW }, L2[] = { I_FOLLOW }, L3[] = { I_GOTO }
+			g_Replaying = g_ReplayOnly = true
+			g_ReplayIt[0] = g_ReplayIt[2] = I_NONE
+			g_ReplayIt[1] = I_FOLLOW
+			ok = replay_mode(L1, 2) == 1 && replay_skip(I_DROP, 0, 1) && !replay_skip(I_FOLLOW, 1, 1) && replay_mode(L2, 1) == 2 && !replay_skip(I_FOLLOW, 0, 2)
+				&& replay_mode(L3, 1) == 0
+			g_ReplayOnly = false
+			ok = ok && replay_mode(L1, 2) == 0
+			arrayset(g_DeferIt[MaxClients], I_NONE, 3)
+			g_DeferAll[MaxClients] = false
+			g_IntentK = 1
+			g_IntentIt = I_FOLLOW
+			defer_part(MaxClients)
+			ok = ok && g_DeferIt[MaxClients][1] == I_FOLLOW && g_DeferIt[MaxClients][0] == I_NONE && !g_DeferAll[MaxClients]
+			g_IntentK = -1
+			defer_part(MaxClients)
+			ok = ok && g_DeferAll[MaxClients]
+			g_Replaying = rp
+			g_ReplayOnly = ro
+			g_DeferAll[MaxClients] = da
+			g_IntentK = pk
+			g_IntentIt = pi
+			for (new k = 0; k < 3; k++)
+			{
+				g_ReplayIt[k] = ri[k]
+				g_DeferIt[MaxClients][k] = di[k]
+			}
+			ok ? pass++ : fail++
+			server_print("[selftest] %s a line read again reads only the parts that waited (one gun dropped, not two)", ok ? "PASS" : "FAIL")
+		}
+		// (S-030) room for a full team's answers; when full, an answer takes the oldest chat line's place, never lost unsaid
+		new room = MAX_PENDING
+		ok = room >= 32 && TASK_SAY + room <= TASK_STOP && TASK_STOP + room <= TASK_DIRECTOR;
+		{
+			new bool:idle = true
+			for (new i = 0; i < MAX_PENDING; i++)
+				if (g_PendBot[i])
+					idle = false
+			if (idle)
+			{
+				for (new i = 0; i < MAX_PENDING; i++)
+				{
+					g_PendBot[i] = 1
+					g_PendChain[i] = 0
+					copy(g_PendSec[i], charsmax(g_PendSec[]), "r_ack")
+					g_PendAt[i] = 100.0 + float(i)
+				}
+				copy(g_PendSec[3], charsmax(g_PendSec[]), "r_req_follow")
+				g_PendAt[3] = 10.0
+				g_PendAt[5] = 50.0
+				g_PendChain[7] = MAX_CHAIN
+				g_PendAt[7] = 1.0
+				g_QuietFull = true
+				ok = ok && queue_full(1, "omw", "r_req_follow") == 5 && !g_PendBot[5] && queue_full(1, "lol", "r_ack") == -1
+				for (new i = 0; i < MAX_PENDING; i++)
+					if (i != 7)
+						copy(g_PendSec[i], charsmax(g_PendSec[]), "r_req_follow")
+				g_PendBot[5] = 1
+				ok = ok && queue_full(1, "omw", "r_req_follow") == -1
+				g_QuietFull = false
+				for (new i = 0; i < MAX_PENDING; i++)
+				{
+					g_PendBot[i] = 0
+					g_PendSec[i][0] = 0
+					g_PendChain[i] = 0
+				}
+			}
+			else
+				server_print("[selftest] (lines are waiting to be said: the full-queue part is skipped)")
+		}
+		ok ? pass++ : fail++
+		server_print("[selftest] %s the waiting lines have room for a whole team's answers, an answer first", ok ? "PASS" : "FAIL")
+		// (S-031) a said answer's ">tag" and "@" are taken off before the names go in, and kept apart
+		{
+			new t[64] = "@ok {other} >thx", tg[24], bool:at
+			split_tag(t, charsmax(t), tg, charsmax(tg), at)
+			ok = equal(t, "ok {other}") && equal(tg, "thx") && at
+			copy(t, charsmax(t), "omw")
+			split_tag(t, charsmax(t), tg, charsmax(tg), at)
+			ok = ok && equal(t, "omw") && !tg[0] && !at
+		}
+		ok ? pass++ : fail++
+		server_print("[selftest] %s an answer's reply tag and team mark are read before the names are filled in", ok ? "PASS" : "FAIL")
 		// (a whole team's answers within about 5 s)
 		ok = ans_gap(0) == 0.0 && ans_gap(1) >= 0.6 && ans_gap(7) <= 5.6 && ans_gap(20) <= 10.0
 		ok ? pass++ : fail++

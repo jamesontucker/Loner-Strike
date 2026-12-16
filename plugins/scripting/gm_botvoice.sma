@@ -75,14 +75,12 @@ native people_get(id, const key[])
 #define REST 1.5          // a bot's own pause between two lines
 #define QUEUE 6
 #define QUEUE_WAIT 3.0    // a line waits this long for the channel, then it's typed
-#define TASK_QUEUE 7301
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
 #define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
 #define MAX_PHRASES 2048
 #define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
-#define TASK_LIVE 7300
 
 enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH }
 new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese" }
@@ -110,6 +108,11 @@ new Float:g_ChanFree, Float:g_BotRest[33], bool:g_HostTalk, Float:g_HostTalkAt, 
 // one live line at a time
 new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, g_LiveReq[320], g_LiveSent, g_LiveText[192]
 new g_LiveGot[LIVE_MAX], g_LiveLen, Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
+// (the request says how long this game waits for the line: "SAY@<ms>"; an ls-tts from before 2.0 answers that with
+// "bad request", and then hears plain "SAY" for the rest of the map)
+new bool:g_LiveNoMs
+#define POLL_EVERY 0.05
+new Float:g_QueueNext, Float:g_LiveNext
 
 // the server's frame times, in 2-second windows: live lines pause while its frames are slow
 #define WINDOW 2.0
@@ -136,8 +139,9 @@ public plugin_init()
 	register_srvcmd("gm_botvoice_say", "cmd_say")
 	register_srvcmd("gm_botvoice_reload", "cmd_reload")
 	register_srvcmd("gm_botvoice_stats", "cmd_stats")
-	// (twenty times a second: a line waits 25 ms on average to start, and an empty queue costs nothing)
-	set_task(0.05, "task_queue", TASK_QUEUE, _, _, "b")
+	// (the queue and a live line's answer are looked at twenty times a second on the server's frames, fw_frame:
+	// a line waits 25 ms on average to start, and an empty queue costs nothing. Not set_task: AMXX raises anything
+	// under 0.1 s to 0.1)
 	register_forward(FM_Voice_SetClientListening, "fw_listen", 0)
 	register_forward(FM_StartFrame, "fw_frame", 0)
 	get_localinfo("amxx_datadir", g_Dir, charsmax(g_Dir))
@@ -1305,6 +1309,17 @@ public fw_frame()
 	static Float:now, n
 	now = get_gametime()
 	frame_watch(now)
+	// (the queue and a live line being made: every 0.05 s)
+	if (now >= g_QueueNext)
+	{
+		g_QueueNext = now + POLL_EVERY
+		task_queue()
+	}
+	if (g_LiveSock > 0 && now >= g_LiveNext)
+	{
+		g_LiveNext = now + POLL_EVERY
+		task_live()
+	}
 	for (new bot = 1; bot <= MaxClients; bot++)
 	{
 		n = 0
@@ -1438,21 +1453,36 @@ window_done(Float:mean, bool:live, Float:now)
 }
 
 // ---- live lines: tts_live (the voice model) makes the clip ---------------------------------------
-// request: "SAY<tab>voice<tab>line's language code<tab>text<newline>"; answer: "OK<tab>base64 of the .lsv<newline>"
+// request: "SAY@<ms><tab>voice<tab>line's language code<tab>text<newline>" (ms: how long the game waits for it,
+// gm_botvoice_live_wait - ls-tts gives up on it by then; "SAY" without it to an ls-tts from before 2.0); answer: "OK<tab>base64 of the .lsv<newline>"
 // or "ERR<tab>why<newline>". Nothing back in time: the line is typed after all, and the model is left
 // alone for 10 s.
 
-bool:live_ask(id, const text[], bool:team, const code[])
+// The connection to tts_live (0: none, it isn't set or won't connect)
+live_open()
 {
 	new addr[64]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
 	new colon = contain(addr, ":")
 	if (colon <= 0)
-		return false
+		return 0
 	new port = str_to_num(addr[colon + 1]), err
 	addr[colon] = 0
 	new sock = socket_open(addr, port, SOCKET_TCP, err, SOCK_NON_BLOCKING)
-	if (sock <= 0)
+	return sock > 0 ? sock : 0
+}
+
+// How long this game waits for a live line (gm_botvoice_live_wait), in ms: told to ls-tts, so it never spends its turn
+// on a line the game has already typed
+live_wait_ms()
+{
+	return clamp(floatround(get_pcvar_float(g_pLiveWait) * 1000.0), 100, 60000)
+}
+
+bool:live_ask(id, const text[], bool:team, const code[])
+{
+	new sock = live_open()
+	if (!sock)
 	{
 		g_LiveDownUntil = get_gametime() + 30.0
 		return false
@@ -1466,7 +1496,10 @@ bool:live_ask(id, const text[], bool:team, const code[])
 	new lc[8] = "en"
 	if (code[0])
 		copy(lc, charsmax(lc), code)
-	formatex(g_LiveReq, charsmax(g_LiveReq), "SAY^t%s^t%s^t%s^n", g_VName[g_Voice[id]], lc, clean)
+	if (g_LiveNoMs)
+		formatex(g_LiveReq, charsmax(g_LiveReq), "SAY^t%s^t%s^t%s^n", g_VName[g_Voice[id]], lc, clean)
+	else
+		formatex(g_LiveReq, charsmax(g_LiveReq), "SAY@%d^t%s^t%s^t%s^n", live_wait_ms(), g_VName[g_Voice[id]], lc, clean)
 	copy(g_LiveText, charsmax(g_LiveText), text)
 	g_LiveSock = sock
 	g_LiveBot = id
@@ -1477,7 +1510,8 @@ bool:live_ask(id, const text[], bool:team, const code[])
 	g_LiveAt = get_gametime()
 	if (socket_is_writable(sock, 0))
 		g_LiveSent = max(socket_send(sock, g_LiveReq, strlen(g_LiveReq)), 0)
-	set_task(0.05, "task_live", TASK_LIVE, _, _, "b")
+	// (its answer is looked for every 0.05 s: fw_frame)
+	g_LiveNext = get_gametime() + POLL_EVERY
 	return true
 }
 
@@ -1487,7 +1521,29 @@ live_close()
 		socket_close(g_LiveSock)
 	g_LiveSock = 0
 	g_LiveBot = 0
-	remove_task(TASK_LIVE)
+}
+
+// An ls-tts from before 2.0 didn't know "SAY@<ms>": the same line asked again as plain "SAY" in the time left, and
+// so for the rest of the map. False when it can't be
+bool:live_plain_again()
+{
+	new tab = contain(g_LiveReq, "^t")
+	if (g_LiveNoMs || !equal(g_LiveReq, "SAY@", 4) || tab < 0)
+		return false
+	g_LiveNoMs = true
+	log_amx("[botvoice] ls-tts is from before 2.0 (it doesn't take the game's wait): lines are asked the older way")
+	new rest[320]
+	copy(rest, charsmax(rest), g_LiveReq[tab])
+	formatex(g_LiveReq, charsmax(g_LiveReq), "SAY%s", rest)
+	socket_close(g_LiveSock)
+	g_LiveSock = live_open()
+	if (!g_LiveSock)
+		return false
+	g_LiveSent = 0
+	g_LiveLen = 0
+	if (socket_is_writable(g_LiveSock, 0))
+		g_LiveSent = max(socket_send(g_LiveSock, g_LiveReq, strlen(g_LiveReq)), 0)
+	return true
 }
 
 // gave up on it: typed after all, and the model left alone for a little while
@@ -1556,6 +1612,8 @@ public task_live()
 live_heard()
 {
 	new id = g_LiveBot
+	if (equal(g_LiveGot, "ERR^tbad request") && live_plain_again())
+		return
 	if (!equal(g_LiveGot, "OK^t", 3) || !is_user_connected(id) || get_user_userid(id) != g_LiveUser)
 	{
 		live_fail()
