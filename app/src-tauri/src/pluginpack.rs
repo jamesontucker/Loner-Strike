@@ -738,6 +738,40 @@ pub fn files_here(data: &Path) -> HashSet<String> {
     std::fs::read_to_string(data.join(LIST)).map(|t| files_listed(&t)).unwrap_or_default()
 }
 
+/// A copy of a game (servers.rs, through plugins::carry) gets the packs the game's own plugins came
+/// with. `place` puts one of the game's files in the copy, true when it's there now as the game has
+/// it. The copy's list says a pack put a file there only when that file is there as the pack left
+/// it (so removing the pack there never deletes another file), names only the pack's plugins that
+/// came (`plugins`), and keeps the files it uses that are there the same.
+pub(crate) fn carry(packs: &[Pack], dst: &Path, plugins: &[String], place: &dyn Fn(&str) -> Result<bool, String>) -> Result<(), String> {
+    let mut out = vec![];
+    for p in packs {
+        let mut q = Pack { id: p.id.clone(), name: p.name.clone(), ..Default::default() };
+        q.plugins = p.plugins.iter().filter(|n| plugins.iter().any(|c| c.eq_ignore_ascii_case(n))).cloned().collect();
+        for (rel, sum) in &p.files {
+            if place(rel)? && hash_file(&dst.join(rel)).is_some_and(|h| h.eq_ignore_ascii_case(sum)) {
+                q.files.insert(rel.clone(), sum.clone());
+            }
+        }
+        for (rel, sum) in &p.uses {
+            // (one setup put in the copy too counts: what matters is that it's there, the same)
+            place(rel)?;
+            if hash_file(&dst.join(rel)).is_some_and(|h| h.eq_ignore_ascii_case(sum)) {
+                q.uses.insert(rel.clone(), sum.clone());
+            }
+        }
+        if !q.plugins.is_empty() || !q.files.is_empty() {
+            out.push(q);
+        }
+    }
+    if out.is_empty() {
+        return Ok(());
+    }
+    let data = dst.join("addons/amxmodx/data/gamemodes");
+    std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
+    save(&data, &out)
+}
+
 /// After a restore: the list came from the backup, which anyone could have made, so it only says
 /// a pack put a file here when the restore just did, or the list that was here already said so
 /// (`known`, lower case). Removing a pack never deletes another file.

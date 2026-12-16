@@ -419,7 +419,7 @@
     "closeWithoutMakingIt": "Close without making it",
     "couldntCheckTheServer": "Couldn't check the server.",
     "connectingTo": "Connecting to {{host}}…",
-    "sameModesSettingsAdminsAnd": "Same modes, settings, admins and maps as your own game",
+    "sameModesSettingsAdminsAnd": "Same modes, settings, admins, plugins and maps as your own game",
     "copyThisServersSetup": "Copy this server's setup",
     "theBasicsClassicDeathmatchKnife": "The basics: classic, deathmatch, knife, surf and the other built-in modes",
     "settingUpOnItTakes": "Setting up on {{host}}. It takes 5 to 15 minutes. Keep Loner-Strike open until it's done.",

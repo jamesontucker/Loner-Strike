@@ -147,7 +147,7 @@ Leave SSH (TCP 22) open as it is. The app uses it to set up and manage the serve
    - From then on the app refuses to connect if the fingerprint changes.
 7. **Name:** what the server is called in the server browser.
 8. **Game:** Counter-Strike 1.6 or Condition Zero.
-9. **Set it up like:** **My game** copies your game's modes, settings, admins and maps. **Start fresh** gives the built-in modes and default settings.
+9. **Set it up like:** **My game** copies your game's modes, settings, admins, your own plugins (Mods > Your own plugins) and maps. **Start fresh** gives the built-in modes and default settings.
 10. **Who can join:**
     - **Listed on Steam** shows it in the Internet tab of Find Servers.
     - **Anyone with the address** keeps it out of the list; people join with the address you send them.
