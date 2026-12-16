@@ -3,7 +3,20 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
-## CUT c13 (integration agent, 2026-12-15 02:10-): BUILT AND GATED, **NOT INSTALLED** (the coordinator says when; the user tests c12 on the PC today)
+## CUT c13 (integration agent, 2026-12-15 02:10-): **INSTALLED on the PC 2026-12-15 18:49-18:53** (the user's OK via the coordinator, once the gates were green)
+- **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
+  (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
+  from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
+  `powershell -NoProfile -ExecutionPolicy Bypass -File F:\ls-dev\rollback-c13.ps1` (game closed; -DryRun passes: "everything it needs is
+  there; it would remove 0 added files") -> c12.
+- **GPU batch under F:\gpu-lock (16:28-18:36, released):** person gate on brain-cut13 + c13 plugins: **de_dust2 nights, co-op, coach,
+  de_inferno nights all PASS**, HLREG same. Voice re-measure (card to ourselves, plugins before 24b28e9a1): mixed Mf 10 owed -> 6 said,
+  4 typed, 0 none, first answer 1.87 s; orders Bof 14 -> 11 said, 2 typed, **1 none**, 1.98 s; refusals Rnof 9 -> 9, 0 none, 1.41 s.
+  The none ("Two of you go mid and hold it.", also Bofb2's): "two of you" wasn't a crowd word, so the "you" was the last bot that
+  talked, dead, and request() returned with nobody asked -> voiceack e03b338b8 (crowd words two/three/some/few/couple of you; an
+  inferred "you" who can't hear leaves the order to the team), merged 24b28e9a1; selftest **1108 passed, 0 failed**; plugins 36/37,
+  install-built 105/47/0, tsc 0. Installed with this fix (coordinator: option a); the voice gate re-run with "two of you" / "couple
+  of you" orders waits for the voicelangs agent's GPU block.
 - **RELEASE RULE (2026-12-15, coordinator): every shipped Linux brain is the Debian 11 Docker build (regamedll build.yml's "Linux" job,
   or the same steps in docker); a bench-built .so never ships.** Found in c13: c12's bench-built cs-c12g.so (~/int120-c10b, the bench's
   own toolchain) needs GLIBC_2.34 (dlopen/dlsym/dlclose/dlerror/dladdr) and GLIBCXX_3.4.29; the Docker build of c13 (cs-c13.so
