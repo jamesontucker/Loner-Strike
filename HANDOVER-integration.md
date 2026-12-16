@@ -204,7 +204,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   the key. **Rerun on 4955fd0ce (PC slot1):** full suite 2171 passed, the same 6 (5 known + the safety race: its undo range picks up
   another test's plugins.ini save in the shared store; passes alone); mcp_route_coverage ok; compiler_fgd_matches_the_compiler
   (--ignored, against the SDHLT binaries: priority is a key they read) ok; real_compile_map_params_keep_the_compile ok again.
-- **fix-r2-b2-120 tip f0335002f (B2 agent, review r2: player-file safety, setup race, Linux desktop links, nav pushes; for c13)**
+- **fix-r2-b2-120 tip 229633adb (B2 agent, review r2: player-file safety, setup race, Linux desktop links, nav pushes; for c13)**
   (3 commits on cut13-120 c60a17632: 0ca431cdb, 93cd23cf0, f0335002f; app only; worktree ~/loner-strike-r2b2, PC tree S:\ls-agents\r2b2).
   **S-002 + S-011** practice::set_jumpthrow: userconfig.cfg read Latin-1 (bytes kept; NotFound = empty, any other read error refused,
   new Msg practice.couldntReadUserconfig), block via playvoice::with_block_of with shared markers "// >>> Loner-Strike: jump throw
@@ -229,6 +229,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   line-ending proof); navs knowledge_follows_our_nav, a_map_being_played_waits_for_the_next_map. **Gates (PC slot, LF checkout):** full
   suite **2170 passed, only the 5 known**; clippy -D warnings: none on changed lines (baseline 1543 elsewhere, one of mine fixed).
   Linux-only code untouched (linuxdesktop's logic and tests build and run on Windows); no VM run.
+  **Follow-up, new tip 229633adb (coordinator's ask):** the same pattern in playvoice.rs and overlay.rs. New sys::read_latin1_for_change
+  (byte for byte; missing = empty; any other error returned), used by both sync_userconfig (read first, before settings or binds; Msg
+  playvoice.couldntReadUserconfig / overlay.couldntReadUserconfig) and by the jump throw. Binds come from the text just read
+  (playvoice::binds_with, overlay::game_binds_with). Tests playvoice/overlay an_unreadable_userconfig_is_left_alone (own scratch dirs
+  ls-r2b2-*); PC slot1: playvoice:: 9/9, overlay:: 8/8, jumpthrow 2/2; clippy none on changed lines (baseline 1543).
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
