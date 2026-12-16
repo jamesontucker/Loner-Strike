@@ -109,6 +109,10 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
     };
     if id == "core" {
         tree(&mut h, &res.join("plugins"));
+        // (and which modes and add-ons the core lays: one added to them is an update too, so a game
+        // set up before gets it at its next update check; P1, c13 Arch bench)
+        h.update(core::CORE_MODES.join(",").as_bytes());
+        h.update(core::CORE_ADDONS.join(",").as_bytes());
         // (and the fun maps list: a change to it is an update too)
         h.update(std::fs::read(res.join("catalog").join("funmaps.json")).unwrap_or_default());
         // (and the era playbooks and the mode plan books the core puts beside the maps)

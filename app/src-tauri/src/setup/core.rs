@@ -10,7 +10,9 @@ use std::collections::BTreeSet;
 use std::time::Duration;
 
 /// Modes that need nothing beyond Loner-Strike's own plugins
-pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads"];
+// (Practice: Play > Practice starts it; its plugin gm_practice is always on. P1, c13 Arch bench: it was
+// left out when Practice came in, so a fresh setup had no practice.cfg, practice.plugins.ini or modes.ini line)
+pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads", "practice"];
 /// miscstats.amxx comes with AMX Mod X
 pub const CORE_ADDONS: &[&str] = &["quakesounds"];
 pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics", "gm_trail", "gm_careerfeel", "gm_botvoice", "gm_practice"];

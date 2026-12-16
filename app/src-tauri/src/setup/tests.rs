@@ -704,3 +704,47 @@ fn unbuilt_plugins_are_an_update_error() {
     let why = crate::setup_api::unbuilt_error(&["Base Builder".into(), "gm_tactics.amxx".into()]).unwrap();
     assert!(why.contains("Base Builder, gm_tactics.amxx") && why.contains("didn't build"));
 }
+
+/// P1 (c13 Arch bench): every mode the app offers (the built-in modes.ini Play's mode list and the menu come
+/// from, the mode vote's list, Play > Practice) is one setup puts in: a core mode or a component's. Practice
+/// was in modes.ini but in neither, so a fresh setup never laid it.
+#[test]
+fn every_mode_offered_is_one_setup_puts_in() {
+    let res = repo_root();
+    let mut set_up: BTreeSet<String> = core::CORE_MODES.iter().map(|s| s.to_string()).collect();
+    for c in components::load_catalog(&res).unwrap() {
+        set_up.extend(components::strs(&c["modes"]));
+    }
+    let ini = std::fs::read_to_string(res.join("plugins/configs/gamemodes/modes.ini")).unwrap();
+    let offered: Vec<String> = ini.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).filter_map(|l| l.split_whitespace().next().map(String::from)).collect();
+    assert!(offered.len() > 20 && offered.contains(&"practice".to_string()), "{offered:?}");
+    let more = crate::modevote::DEFAULT.iter().map(|s| s.to_string()).chain(["practice".to_string()]);
+    for m in offered.into_iter().chain(more) {
+        assert!(set_up.contains(&m), "{m} is offered but no part of setup puts it in");
+        // (and a built-in mode's own files are there to lay)
+        let cfg = res.join(format!("plugins/configs/gamemodes/{m}.plugins.ini"));
+        assert!(!core::CORE_MODES.contains(&m.as_str()) || cfg.is_file(), "{} missing", cfg.display());
+    }
+}
+
+/// P1: a core setup lays Practice (its settings, its plugin list, its line in modes.ini)
+#[test]
+fn core_setup_lays_practice() {
+    let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "practice-").unwrap();
+    let hl = root.join("Half-Life");
+    fake_game(&hl, "cstrike");
+    let install = install_at(&hl);
+    let res = repo_root();
+    let ctx = Ctx { install: &install, res: &res, progress: &Quiet, store: None };
+    let mut rec = Record::open(&hl.join("cstrike"));
+    rec.begin("core");
+    let modes: BTreeSet<String> = core::CORE_MODES.iter().map(|s| s.to_string()).collect();
+    core::configs(&mut rec, &ctx, &modes, &BTreeSet::new()).unwrap();
+    let dir = hl.join("cstrike/addons/amxmodx/configs/gamemodes");
+    assert!(dir.join("practice.cfg").is_file() && dir.join("practice.plugins.ini").is_file());
+    let plugins = std::fs::read_to_string(dir.join("practice.plugins.ini")).unwrap();
+    assert!(plugins.contains("gm_practice.amxx"), "{plugins}");
+    let ini = std::fs::read_to_string(dir.join("modes.ini")).unwrap();
+    assert!(ini.lines().any(|l| l.starts_with("practice ")), "{ini}");
+    let _ = std::fs::remove_dir_all(root);
+}
