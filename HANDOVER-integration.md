@@ -3,6 +3,40 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## leftovers-120 (fix agent, 2026-12-16 13:20-15:00): ready to merge, nothing installed or pushed
+Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftovers). Items from 2.0-STATUS-2026-12-16.md:
+- **C6 ls_outpost fliers - bb2c33c20.** Three `air=1` spawners in `components/ls_outpost.laststand.ini` over the firing steps (z 330:
+  west -430 120, east 430 -260, south 120 -360), checked with the compiled map's hull-1 traces and its nav (all spots open air; each
+  one's nav area reaches all 12 CT spawn areas; 24/32 CT spawns a straight flight away). .bsp unchanged. PC run (native hlds
+  -nomaster +sv_lan 1 127.0.0.1, c13 plugins + r2 brain 30606551 from integration\aisrv, 12 bots, Easy, waves 12-16, 2 x 25 min):
+  100 fliers from all three spawners, engaged <20 s 100 %, inside geometry 0/5049, removed stuck 0, bots killed 95 % of those not swept
+  away, AMXX errors 0. CREATURES.md 7d. The editor's "no airspace" note still shows on ls_outpost.map (it reads the map alone).
+- **C16 own plugins on a copied server - d19febfe6.** Real: the copy got my_plugins.json without the .amxx/.sma or the plugins.ini
+  block. plugins::carry (local + Linux setup's settings step) brings each listed plugin's files, its packs' files and lists (only what's
+  there as the pack left it), the block; never over setup's files or a different file. Test a_copy_of_your_game_gets_your_own_plugins.
+- **C16 share edge cases - 003f903f9.** All three real. (a) one maker's same-named files in two packages: weaponsend::fit_names renames
+  this package's clashing file on install (fire_2.wav, model + T/01, player model + folder) and rewrites the package's texts; hand_over
+  passes a shared file to the block still listing it. (b) a weapon sent alone now brings what its logic graph spawns (own or installed
+  graph) and the own weapons it needs. (c) list service migration 6 `creature_versions`: a carried creature matching a version its
+  creator's still-listed entry had is accepted. **Needs the list-service redeploy** (already a release step).
+- **dr-semi-120 78d2ff2f8 - NOT merged (measured again).** A plugin change (DeathrunManager.sma), applies cleanly, but the movement
+  agent had already marked it "NOT recommended" (loner-strike-sim/HANDOVER-movement.md "semiclip experiment"). Re-run with c13 plugins +
+  r2 brain on the PC (lodr.py = F:\ls-dr\drrun.py, 420 s, 12 bots, 6 runs per arm per map, both arms side by side; results
+  S:\ls-agents\leftovers\dr\res, drana.py there): temple course end stock 62/143 = 43 % (run mean 44) vs semi 64/179 = 36 % (mean 43):
+  the first-gap deaths vanish but deaths move to the rotate1 sweep (64,-128 / 320,192), no gain; crash_egypt stock 65/149 = 44 % (mean 47)
+  vs semi 54/169 = 32 % (mean 36), lower again as on Dec 11 (35 vs 52). No crash, no plugin errors. Recommendation: drop it.
+- **Tests (PC, slot2, -j 2, below normal; S:\ls-agents\leftovers):** targeted all pass (own plugins 1, servers filters 1, weaponkind 22,
+  weaponsend 6, classkind 9, pluginpack 21; plugins:: only the known export_carries_own_includes); **mcp_route_coverage passes** (no
+  new routes); **full cargo 2213 passed, only the 5 known**. Python test_community/creatures/weapons/classes/skins/drills 195 OK (Mac).
+  No .sma changed, so no plugin compile was needed (the semiclip arms' DeathrunManager compiled with amxxpc 1.10, 1 old warning).
+- **Leftover branches (git cherry vs cut13-120):** creature-test-fix-120 8171693a6 (content already in cut13: drop); voicefix-120
+  964c75900 (already in, rewritten: drop) + 911b34a8e hostwatch timeline test hook (NOT in; test-only: merge); fix-ai-langs-120 34177b74f
+  LS_AI_EVAL_LANGS eval filter (NOT in; dev test only: merge); ze-escape2 15 ZE.md notes rounds 39-53 (NOT in; conflicts in ZE.md: merge
+  by hand for the record, or drop); pt-bots 4 commits (NOT in: ZE.md notes + nav tools cov.py/cov_lib.py/navmerge.py, mknav.py
+  NODROP/RAMPS, flood.py SOLIDALL; ZE.md conflicts: merge the scripts); intent-120 2 HANDOVER-orders.md lines (conflict: merge by hand or
+  drop); intent-120-wip-20261209-0642 (a stash; its gm_botchat change is in cut13: drop); radar-tmp (marked not for merge: drop);
+  dr-semi-120 (above: drop).
+
 ## CUT c13 (integration agent, 2026-12-15 02:10-): **INSTALLED on the PC 2026-12-16 00:04-00:08** (second install: + linuxapp13, voicelangs pack 2d, ls-tts/ls-intent restart; the user's OK via the coordinator: "install when it's done"). First install 2026-12-15 18:49-18:53 (24b28e9a1).
 - **Installed now:** cut13-120 **1c13d2a3b**, package exe **201D81052428** (built while c13 ran from inst-c13: inst13 couldn't replace the
   running exe and helpers, so install-c13 now runs **F:\ls-dev\c13\stage13.ps1** right after stopping the app - it waits for the app's
