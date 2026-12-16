@@ -30,6 +30,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   (HKCU\Software\lonerstrike\Loner-Strike = the old folder; uninstall key `Loner-Strike`). Uninstall unticked ~5 s, the install folder
   gone completely; ticked with the real voice pack (19,352 files) ~19 s, all gone; /S, uninstall /S (data kept), /S /DELETEAPPDATA
   (~13 s). Throwaway c13test removed again (net user, C:\Users, 254 tasks as before).
+- **linuxapp13-120 (81a336064, the Arch agent's c13 Linux round: H3 nav pack when a game turns up, A4 AppImage env, H2 setting-up
+  state, U2-U4 Remove everything, H1, W1, D1, release A1-A3, P1 Practice a core mode) merged 93b4501cb** (clean). CPU gates: plugins
+  36/37, install-built 105/47/0, tsc 0; cargo 2158 passed, only the 5 known; MCP coverage + questions + career files pass; Playwright
+  fake 904 passed (the 12 deck.spec fails under the fake config as every cut; deck 12/12 on its own config), walkthroughs 75/75, site
+  24/24; **archbench-c13 (the Mods-page check, P1 "Mods lists Practice") added to the fake list: pass on both sizes**.
+- **voicelangs-120 (e59e3c68d: pack 2d pinned, 201 native voices de/es/fr/it/ja/ko/pt/ru/zh, ls-tts lines in their own language)
+  merged ddca82ae4** (clean auto-merge): turns.rs byte for byte voiceack's, main.rs takes its turn through Turns (sized on the
+  expanded line); natives botvoice_say/plan (id, text, team, [ack], lang): every caller in that order (voice_plan passes the ack mode
+  0/1/2, then the language).
+- **ttsrestart-120 (6bcc5cf40), merged 38435359d:** a ready ls-tts that ends by itself (voicelangs saw the card driver lose the Vulkan
+  device) was marked failed and not started again while a game was hosted. Now it's started again on the next tick, up to 3 times in
+  10 minutes (a card build down twice comes back as the processor build); never ready, or ending again and again: given up as before.
+  Meanwhile the games get no live address (pack lines or typed). Test botvoice::live::tests::ls_tts_that_dies_mid_session_is_started_again
+  (a stand-in killed after ready, before ready, 4 times, 10 min on): pass.
+- **Combined head gates (38435359d; ls-tts 329C17255D78 + ls-tts-vk 881FE15EC954 built from it, tts-agent turns tests 5/5):** plugins
+  36/37, install-built 105/47/0, tsc 0; cargo 2161 passed, 6 failed = the 5 known + aispecs::the_ui_fixtures_are_what_the_app_answers
+  (the fixtures had pack 2c's size: written again, **301aafd87**, now passes); MCP + career files pass; Playwright fake 906 passed (the
+  12 deck), deck 12/12, walkthroughs 75/75, site 24/24.
 - **RELEASE RULE (2026-12-15, coordinator): every shipped Linux brain is the Debian 11 Docker build (regamedll build.yml's "Linux" job,
   or the same steps in docker); a bench-built .so never ships.** Found in c13: c12's bench-built cs-c12g.so (~/int120-c10b, the bench's
   own toolchain) needs GLIBC_2.34 (dlopen/dlsym/dlclose/dlerror/dladdr) and GLIBCXX_3.4.29; the Docker build of c13 (cs-c13.so
