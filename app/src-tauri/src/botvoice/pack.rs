@@ -421,9 +421,19 @@ mod tests {
         }
         let cast = crate::botvoice::cast(&pack);
         assert_eq!(cast.len() as u32, PACK.voices);
+        // (a native cast's voice has the lines its language's chat types, fewer than the English pack's ~50)
+        let native: std::collections::HashSet<String> = std::fs::read_to_string(pack.join("voices.ini"))
+            .unwrap()
+            .lines()
+            .filter(|l| l.split_whitespace().nth(5) == Some("native"))
+            .map(|l| l.split_whitespace().next().unwrap().to_string())
+            .collect();
+        assert!(native.len() >= 150, "{} native voices", native.len());
         for v in &cast {
             assert_eq!(std::fs::metadata(pack.join(&v.id).join("voice.spk")).unwrap().len(), 8192, "{}", v.id);
-            assert!(std::fs::read_dir(pack.join(&v.id)).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "lsv")).count() >= 40, "{}", v.id);
+            let clips = std::fs::read_dir(pack.join(&v.id)).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "lsv")).count();
+            assert!(clips >= if native.contains(&v.id) { 10 } else { 40 }, "{} {clips}", v.id);
+            assert!(pack.join("preview").join(format!("{}.ogg", v.id)).is_file(), "{} preview", v.id);
         }
         // and it goes into a game
         let game = tmp("built-game");
