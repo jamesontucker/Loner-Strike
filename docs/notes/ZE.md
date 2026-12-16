@@ -1118,3 +1118,311 @@ Since humans walked through each other (a9ee4fbc), a climber fell through its ba
 up and none climbed in three rounds. Two humans one above the other now stay solid (f5bfcc5c): 39 and 68 climbs in three
 rounds each, and moon_palace escaped 3 times in 6. The boost queue (a second base, base and climber swapping:
 `bot_ls_ze_boostq`) didn't add to that (moon 1 in 3 with it, 2 in 3 without; safe_base4 0 in 3 both ways) and is off by default.
+
+## Round 39: moon's train, mario's wall and the bridge behind it
+
+- moon, why the humans at the train don't escape. In the v149/v150 batches (12 rounds), 7 escape starts: 2 escaped,
+  5 lost. Boarding isn't the problem (everyone near the train gets on), and no rider is caught on the ride. They're
+  late: the press waits for 70% of the "coming" humans, so the two or three at the train sat there until the clock
+  pressed it for them (395-448 s in). By then most of the pack was still stuck at two spots: a ledge in front of the
+  darkness door (-2800 1700) and the walk to the train hall. The train left with the rest still walking.
+  - Fix (ls-ze3 `6e483ce`): two or more humans waiting at the starter for a minute press it, even with the rest not
+    there (`bot_ls_ze_off` 2097152 off). First presses now come at 260-390 s.
+  - Wins: 2/6 (v153) and 2/6 (v155), vs 1/6, 1/6 (v150) and 1/6 (v149).
+- mario, the wall. Only one human at a time stands at it, for minutes. The real bug: the wall's box takes in the floor
+  in front of it, so the shooter's eye was inside the box. "The nearest point of the box" was the eye itself, so the
+  bot aimed at nothing. The wall lost 300 health in six minutes.
+  - Now from inside the box the bot looks around for the brush itself (`bot_ls_ze_off` 8388608 off). The wall goes from
+    2000 to 0 in about 30 s once someone's at it. In play it broke in 1 of 4 rounds (v155), 2 of 3 (v156) and 1 of 3 (v158). Before, it never broke.
+  - Big barricades (500+ health) are also kept shot at while the nearest zombie is over 450 units away
+    (`bot_ls_ze_off` 4194304 off).
+- mario's next block, right behind the wall: the nav's only way on is a bridge (`*67`, x -1024..-640, y 2944..3456,
+  z 1280). It's a func_breakable "breakable by touch" with health 1: it breaks when touched at 100+ speed, or when hit by
+  any damage at all. Stray shots or someone running break it, and everyone on it falls 700 units into a pit whose
+  teleporter sends them back to the start.
+  - Added: humans crouch across a floor like that (`bot_ls_ze_off` 16777216 off; the path code no longer stands them
+    back up). Also, a breakable the way runs on is never a gate (33554432 off).
+  - In play the bridge still breaks before anyone crosses (at 111 s in one round, while the wall still had 2000 health).
+    That points to stray shots (or zombies). Next: don't fire near a fragile floor on the way, and cross it before
+    the fighting starts.
+- Regression arms, glacial_dp: 2/11 (v153), 2/13 (v155), 2/15 (v158), vs 3/11 (v150).
+- Not merged yet: origin/ls-24 now has `orders-brain` in it (8ff3649), which also touches cs_bot_ls_ze.cpp. The merge
+  with ls-ze3 is clean (tree f223cce) but needs a build check first, and brain builds now go on testbench_ubuntu,
+  which has no compiler yet.
+- Merged ls-ze3 into ls24 after a bench build (~/tc on testbench_ubuntu) and a moon smoke round: origin/ls-24 `3447001`.
+
+## Round 40: mario's fragile bridge
+
+- No shots at a barricade that would land on a fragile floor, meaning a flat breakable with 60 health or less (checked
+  along the shot, through the barricade), and `bot_ls_ze_off` 67108864 turns it off. Near such a floor, shots at a
+  barricade only go standing still and spaced 0.35 s apart (134217728 off). ls-ze3 `279bec3`.
+- With the wall shot properly, it breaks within 20-25 s of the first shot (97 -> ~120 s, 578 -> 599 s).
+- Humans now cross the bridge crouched and reach its far end (2 of 3 rounds in one batch, before: 1 of 3). There they
+  stop: the nav's way on at x -656..-500 runs through a player-clip wall (a hull trace starts solid, a point trace sees
+  floor 1280 and a 310-unit room). So the bridge is a dead end too, and the real way on from the wall is unknown.
+  Likely it's inside the broken wall's own space (x -2192..-1136, z 1280..1600), which the nav has no areas for since
+  it was learned with the wall standing.
+- Next for mario: find the real way after the wall breaks (a flood from the wall's space once it's broken), and let the
+  round-35 rule (links humans get stuck on, shared as bad) cut the clip link at the bridge's end sooner.
+- Regression arm: glacial_dp 1/7 (v160). Not merged into ls24 yet: no win gained, and it can wait for the next stable point.
+
+## Round 41: mario's way past the wall, blackmesa
+
+- Checked the guess from round 40 first: the learner already walks through breakables (WALK_THRU_BREAKABLES), so the
+  nav isn't missing areas behind mario's wall. A hull flood (it respects clips) from the wall finds the real way: the
+  far side of the clip wall is reached from the east, through a teleport (triggers at x 832..1344, y 896..1408,
+  z 1152, which go to x 2824, y 3088..3295) and then a walk west. The nav runs straight through the clip wall instead,
+  and the in-play rule from round 35 never took that link out: LsZeBadLink only takes out climbs, so level links
+  were never shared as bad.
+- New, general: a human held still for 3 s on its path, with the next point near and level, whose body hull is
+  blocked by the world where a line is not (a clip), takes that link out for everyone for two minutes. So do the
+  nav's other links across the same wall from round there, and it goes around (`bot_ls_ze_off` 268435456 off).
+  ls-ze3 `721ca42`. At mario's bridge end it fires and takes out the parallel links (5 cuts in one round).
+- Also: no jumps on a floor that breaks when landed on (a stuck-jump's landing broke the bridge under two crouched
+  humans), and the barricade shots by a fragile floor were relaxed to "at a walk or slower, 0.15 s apart". At
+  "standing still" the wall only broke in 1 of 3 rounds; relaxed, it broke in 3 of 3.
+- mario after the cuts: the humans go back and down to the 384 level, and the nav then sends them to the end over a
+  link from (-1475 1275 384) straight to (-20 -1649 -2432), a fall into the map's bottom teleport. They wait there and
+  don't take it. Not solved yet; next is to find out what that link is and whether a body can use it.
+- blackmesa (v163, 25 min, 7 rounds, 0 wins): the catwalk gap isn't the bottleneck now. Humans hardly reach it
+  (1 trace row near it). Most of the time goes to the first three route points: the spawn 31%, (-3188 -462) 20%,
+  (-3012 1000) 23%.
+- Regression arms: glacial_dp 1/14 (v161, with the clip check), 1/14 (v163), against 2/11-2/15 and 1/7 before.
+- Classic, de_dust2, 10 min: v164 8 rounds, 46 kills, 56% moving, 2 stuck spells over 10 s; the pushed ls-24 build 8 rounds,
+  45 kills, 60% moving, 4 stuck spells. No difference (the new code only runs with Zombie Escape on).
+- Not merged into ls24: no win gained yet, and ls28 is being cut from ls-24 `3447001`.
+
+## Round 42: mario's link to the end, blackmesa's first minute
+
+- mario, the link from the lower level (-1475 1275 384) to the end (-20 -1649 -2432) is a teleport link to the fall
+  catcher under the whole map (`lg_tele_oa`, x -1664..1664, y -3840..1792, z -3584, out to y -3712 by the end).
+  The nav takes it as "fall off here". But the spot is under a player clip (a hull starts solid there, a point doesn't),
+  so no body gets to the edge.
+  - Now a human standing still for 6 s with a teleport's link next (the next point over 600 away) takes it out for
+    everyone, unless it's holding, on a ride or at a boost (`bot_ls_ze_off` 536870912 off). ls-ze3 `c323bd4`.
+  - In the 25-min batch nobody got that far (the wall broke in only 1 of 3 rounds). In play it fired once, elsewhere.
+- blackmesa (v165, 9 rounds, 0 wins): with the clip check (8 cuts in the batch) the humans get further, to (2538
+  -3175) 17% of the time against 4%.
+  - Of 105 infections, most happen in the first minute around the spawn. The worst place is right where the way
+    goes down from 1600 to the water at 888 (-3450 680). The nav drops there over a railing (func_walls `*91`/`*82`),
+    and humans jiggle at it ("the jump") until a zombie gets them. The map's way down is an invisible ladder a few
+    steps east (`*12`, x -3304 y 690, z 888-1605).
+  - Next: take out a drop a human jiggles at (the clip check skips it, because the next point is 26 up, a railing,
+    more than the 20 it allows), so the ladder becomes the way.
+- Regression arm: glacial_dp 1/11 (v165).
+- No merge: no wins added this round.
+
+## Round 43: blackmesa's railing, mario's wall and bridge
+
+- Stillness for the clip, teleport and drop checks is now distance-based (within 48 units, so a jiggle on the spot
+  counts as still), and the clock restarts when the next link changes. A drop a human stands at for 8 s is taken out
+  too (`bot_ls_ze_off` 1073741824 off). ls-ze3 (latest commit on top of `c323bd4`).
+- blackmesa (v166, 8 rounds, 0 wins), the railing at (-3450 680):
+  - Stall rows there: 424 (v163), 130 (v165), 35 (v166). It's the clip check that now catches it, 6 cuts at the
+    railing in the batch.
+  - Infections at the railing: 11, 24, 7. Rows on the invisible ladder (x -3304): 43, 103, 92.
+  - Infections in the first minute: 79 in 9 rounds (v165), 64 in 8 rounds (v166). About the same per round, so the spawn
+    hall's first-minute losses are mostly elsewhere.
+- mario, why the wall got less reliable. It breaks when two or more humans shoot it and fails with one: m164b, m165b
+  and m166b's failed rounds all had a single shooter.
+  - The lone shooter stood still with ammo (20-40 in the clip, 90-100 spare) but faced its aim point in 4 of 480
+    checks. From inside the wall's box the brush face it aimed at was 16 units off, a point the bot's aim never
+    settled on, so it never fired. Now it aims along the same line, 160+ units out. Rounds broken, by build:
+    1/3 (v166), 2/3 (v167), 3/3 and 1/3 (v169, two batches).
+- mario's bridge: once the wall breaks, the humans run out at 200+ and break the bridge. Soft floors are now looked for
+  up to 260 units ahead. Still in v169 the first human stepped on at 215 uncrouched, and everyone fell into the pit
+  (2,700-4,800 pit rows a batch). So nobody has reached the teleport spot yet, and the teleport rule is still untested
+  there.
+  - Next: find out why the crouch doesn't take on the way out of the broken wall (in a put test at the same spot
+    the humans crouch and cross at about 80).
+- Regression arm: glacial_dp 2/11 (v166). No merge: no wins added.
+
+## Round 44: what breaks mario's bridge, blackmesa's first minute
+
+- mario, a put test behind the wall with the crouch traced (v170): the crouch does take. Humans cross the bridge
+  crouched at about 80, four of them reached its far end, and it still broke under them at 43 s, with no one moving
+  over 35. What broke it: a human standing at the west seam (x -1026, its feet dipping to 1262 there, below the
+  bridge's 1280 top) stepped down onto the bridge. A "breakable by touch" floor takes the full speed, falling included,
+  so 100 is 80 across plus about 60 down: a dip of 2-3 units is enough. In play, the humans bursting out of the broken
+  wall at 200+ break it the same way, crouch or not.
+  - So the bridge holds only for someone who comes onto it level and slow. Every human crossing is a chance to break
+    it, and so is any zombie behind them. It works more like a trap than a way on. The real way past the clip wall is
+    still the teleport on the east side (round 41).
+  - Next for mario: when a fragile floor is on the path, prefer a way round when there is one (dear, like a gate
+    link), so the teleport route wins over the bridge. Only then does c323bd4's teleport rule get its test.
+- blackmesa, first-minute infections (v165 + v166, outside the railing itself): the top spot is still the ladder's top
+  (x -3250..-3000, y 500..750, z 1600), 24 at 15-45 s, and next is the floor below it, (-2250 750 800), 12 at 45 s.
+  Humans queue at the one invisible ladder and the first zombies catch them there. Next: spread the queue (the drop to
+  the water beside it is now cut, so the ladder is the only way down here).
+
+## Round 45: fragile-floor cost, ladder queue
+
+- New general path cost: an area over a floor that breaks at a touch or a hit costs 6000 more while it stands, like a
+  standing gate (`bot_ls_ze_fragile_cost`, 0 off; the off bits are used up). ls-ze3 `3c94c6a`.
+  - On mario it doesn't change the route: the nav has no other way to the far side of the clip wall. Even a route to
+    the east end itself, (2775 3200 960), goes over the bridge and through the clip. The flood (it respects clips)
+    reaches that side, but not over any link the nav has. The teleport whose landing is out there (triggers at x
+    832..1344, y 896..1408, a thin floor at z 1152) isn't on any nav way; map I/O reports 2 teleports "not reached
+    from any floor". So c323bd4 still has no test there.
+  - Next for mario: how a body reaches that z 1152 teleport floor (from the flood's way, printed in full), and get
+    that way into the nav (a flood link, as in the round-28 flood-link pass).
+- New, general: a ladder queue. A human with a ladder in its next few path steps, near the ladder's end, waits back
+  from it with its gun the way it came while another human is on the ladder or closer to its end, for at most 12 s
+  (`bot_ls_ze_ladder_queue`, 0 off).
+- blackmesa (v171, two batches, 17 rounds, 0 wins):
+  - First-minute infections per round: 5.7 and 6.0, against 8.7 (v165) and 8.0 (v166). The queue held humans 508
+    times.
+  - Humans get further: furthest route points 13 and 11 (the catwalk gap is 12-13), with 9% of human time at (2338 1050).
+- Regression arm: glacial_dp 2/13 (v171), against 2/11.
+- No merge: no wins yet.
+
+## Round 46: mario's teleports, blackmesa's catwalk
+
+- mario, the full flood way: the far side of the clip wall is reached through two teleports. First the thin ones at
+  the west end of the upper walkways (x -3832, y 3584..3968, z 1536..1792, reached at z 1424-1544 from (-2590 3095
+  1280)), which land at (-1080 400 1104). Then a corridor east at z 1280 and a drop onto the floor teleports at z 1152
+  (x 832..1344), which land at (2824 3200).
+  - `ls_io` shows all of these linked already (the 2 "not reached" teleports are the fall catchers under the map). So
+    the nav has the way. It's just dearer than the bridge plus the clip, and the walk into the west teleports ends in a
+    256-unit climb from the 1280 floor, which a body can't make; the real way is along the 1536 walkways.
+  - Tried: a nav-load pass that makes level links dear where a body's hull is blocked but a line isn't (clips),
+    `bot_ls_ze_clip_cost`. On mario it marked 243 links and still didn't change the route. On blackmesa it marked 780,
+    most of them good, and humans no longer got past route point 3 (15 rounds, 7 first-minute infections a round).
+    It's off by default now.
+  - Also added: drop-in links into a floor-wide teleport even when there's a floor under it (`bot_ls_tele_dropin`).
+    Mario's teleports were already linked, so it changed nothing there.
+  - c323bd4 still untested: humans still take the bridge and fall.
+- blackmesa's catwalk: the nav has the right way. The catwalk (`*116`, y 1024..1088) turns north through a gap in its
+  railing at x 2642..2742 onto the north catwalk (`*115`), linked (areas 468 -> 3471). But the bot route takes a
+  167-unit gap jump from the block beside it (3305 -> 3473), and humans jiggle there.
+  - Added: any link a human has been at for 12 s getting nowhere is taken out (not when holding, riding, boosting or
+    fighting). v176, 14 rounds: 5 cuts, none at the gap, and no crossings yet (6 rows past it in v171, 0 now).
+- No merge: no wins.
+
+## Round 47: merge candidate (not merged), blackmesa's catwalk crossed, mario's teleport way
+
+- Candidate: origin/ls-24 `e5b5bcb` + ls-ze3 `291ba9d` (clip cost off), built on the bench (local ls24 `3ccfc9f`,
+  not pushed). glacial_dp, 25-min batches:
+  - Base `e5b5bcb`: 3/10, 4/12, 1/11 = 8/33 (24%).
+  - Candidate, all on: 2/12 + 0/12, then 1/14 = 3/38 (8%).
+  - With switches off: link cuts + ladder queue off 3/8 and 0/10; queue only off 2/12; cuts only off 2/13; barricade
+    and fragile-floor changes off 2/14; every new switch off 3/10.
+  - Noisy, but the candidate is below the base, and no single switch brings it back. Not merged.
+  - Classic de_dust2 (2 x 10 min each): candidate 9 and 8 rounds, 45/46 kills, stuck spells over 10 s 4/4 (longest
+    16 s); base 7 and 8 rounds, 41/43 kills, 1/1 (longest 6 s). None of the new code runs outside Zombie Escape (the
+    ZE-only checks return early), so I take that as noise, but it's worth a third pair.
+- blackmesa, the 167-unit jump: in Zombie Escape a gap jump cost the same as a walk. Deathrun's extra cost for gap
+  links (LsDrLinkCost) only applies in deathrun. Now Zombie Escape adds 250 + 4 x the gap to a link across a gap
+  (not teleports or rides), `bot_ls_ze_gap_cost` (0 off). ls-ze3 `2636a78`.
+  - The route now goes along the catwalk and through the gap in its railing.
+  - v177, two batches, 16 rounds: rows past the gap 11 and 14, beyond it 77 and 80 (0 in round 46). Both batches
+    reached the last route point (2675 1975).
+  - Humans now board the escape at the heli pad ("ride: on board" at (2400 2200 1200)), but the ride never starts.
+    `ls_mode ze status` says "the escape not found" on this map. Next for blackmesa: what starts that ride.
+- mario's teleport way: the 256-unit "climb" into the west teleports is a real ladder (`*146`, x -3644, z 1280-1536).
+  Past the landing, the way up from (-650 17 1024) to the 1280 corridor is a ladder (`*102`) behind a 500-health
+  breakable (`*188`, "ladder_mario_001") that has to be shot. With fragile floors at 20000 the route to the east side
+  still goes over the bridge (cost 48318), so that ladder-behind-a-breakable part probably isn't in the nav as a way.
+  Next: check `*102` against the nav (a ladder behind a breakable, linked when the breakable is a gate).
+- Not done: nuke.
+
+## Round 48: the glacial regression found and fixed, merged
+
+- 75-minute glacial_dp arms (about 30 rounds each):
+  - Candidate `5199cae` all on: 4/29. Every new switch off: 12/29. Link cuts and ladder queue off: 5/37.
+  - What the switch-off arms had in common was the first switch ("multi_moaz_alaa"), pressed in most rounds with the
+    link cuts off and in few with them on. The clip check fired at the way out of the spawn, (-331 -184), a low gap a
+    standing body can't pass but a crouched one can. A line goes through, so it read as a clip, and the way out was
+    taken out for two minutes at a time. Behind it, the 12-second stuck rule fired at the same spot.
+  - Fix (ls-ze3 `617ed84`): the clip check leaves walkable slopes alone (a clip ramp over stairs) and low gaps a
+    crouched body gets through. At a low gap the human now crouches through it instead.
+- Results with the fix: ls-ze3 alone (v180) 11/25. The candidate (ls-24 `e5b5bcb` + ls-ze3, `92e8fa0`) 15/25.
+  Base `e5b5bcb`: 10/33 + 8/33 = 18/66 (27%).
+- Classic de_dust2, third pair: candidate 6 rounds, 44 kills, 0 stuck spells over 10 s; base 7 rounds, 42 kills, 0.
+  The stuck spells in the first two pairs were noise.
+- `bot_ls_tele_dropin` is now Zombie Escape only (it changed teleport links in Fun too).
+- Merged: origin/ls-24 `92e8fa0`. ls-allmodes (on `3ccfc9f`) conflicts with it in cs_bot_ls_ze.cpp (the clip check
+  changed under its refactor), so it needs a rebase before the combined glacial check.
+- Also in ls-ze3 since then, not merged: flat nav ladders get their func_ladder's height back at nav load
+  (`bot_ls_ze_ladder_mend`, `948fcba`). Mario's hidden ladder behind "ladder_mario_001" was flat in the nav (top at
+  its bottom). Mended, but the route to the far side still goes over the bridge (cost 48458).
+- blackmesa's heli: the ride is read right (starter: the button 'mhe' at (2806 2022), 40 s to go). In v177 a single
+  human reached it late (382 s into a 480 s round), boarded alone, then got off ("there, off") after a minute
+  without the start ever being pressed: one human near, nobody else coming, and the clock not yet short.
+  Next: a lone human at an escape ride with nobody else able to come presses it, and the "there" for a ride that
+  hasn't moved.
+
+## Round 49: blackmesa's heli gets pressed
+
+- The "there, off" in round 48 was a zombie (team T) on the heli, not a human, so the ride's arrival check (it needs the
+  mover to have carried the rider 300+ units) is fine as it is.
+- New: the escape ride's start is pressed by whoever is at it (one alone too) once nobody else is a short run off
+  (walk left under 2500) for 20 s (`bot_ls_ze_ride_alone`, 0 off). ls-ze3 (on top of `948fcba`).
+  - blackmesa (v182, 50 min, 16 rounds): the heli's button ('mhe') got pressed in 2 rounds (218 and 262 s in), and
+    the heli flew. Both rounds ended "time ran out". The heli's last stop, (1536 2208), has no floor beside it, and
+    the round's end trigger ('mf', a trigger_multiple at x 1272..1280, y 2112..2288, z 1184..1336) sits about 50
+    units past the heli's west edge. Getting the riders to finish the escape from there is next.
+  - moon with the same build: 0/6 (presses at 422-424 s, as before). That's a small sample, but below the 2/6 of
+    rounds 39-40, so it's worth a longer moon arm before merging this.
+- mario: the ladder mend is in, but the route to the far side still goes over the bridge. Not looked at further this
+  round.
+- No merge: no wins.
+
+## Round 50: moon and the lone presser, blackmesa's end trigger
+
+- moon, 75-minute arms (about 10 rounds each):
+  - Lone presser on (v182): 0/10, and 0/6 before, so 0/16. Off: 2/12. Gated (v184, below): 0/9. The pushed ls-24
+    `92e8fa0`: 1/9 + 0/11 = 1/20.
+  - With the press only allowed when nobody else can come, moon's presses came late again (398, 428 s), so the rule
+    didn't fire there. The 0/9 is the same behavior as off, and the base itself is 1/20, so moon sits at about 5%
+    with or without it. The moon wins of rounds 39-40 (2/6) were small samples.
+- The lone presser now only presses when none of the rest can come at all (none within a 6000 walk). ls-ze3 `9869508`.
+- blackmesa, after the heli arrives:
+  - New: riders run off its edge straight at the end's walk-in trigger (within 500), with nothing else moving them
+    for 6 s, jumping at the edge (`bot_ls_ze_end_step`).
+  - First tries walked east on the nav and fell, then jumped at a walk and fell 16 units short.
+  - Now (v186) a rider runs off, jumps, and passes through the trigger (x 1276, z 1268), so 'mf' fires. The round
+    still ends "all humans infected": mf fires 'kill', a trigger_hurt over the whole map's box (z 335..2036), which
+    takes the humans with it. Where the map means its survivors to be is still to find (possibly somewhere the heli
+    would have gone on to; its last path_track at (1536 2208) has spawnflags 8).
+- mario: not looked at this round.
+- No merge: no wins.
+
+## Round 51: blackmesa's first wins
+
+- How blackmesa's end spares survivors (from the BSP entities): the end trigger 'mf' (x 1272..1280, y 2112..2288,
+  z 1184..1336) starts multi_manager 'mf', which turns the trigger_hurt 'kill' (50000 damage, start off) on at 6 s and
+  off again at 7 s. There's no filter, no teleport and no env_ that moves anyone, and the heli's last path_track
+  (1536 2208, spawnflags 8) fires nothing. Survivors are spared by the hurt's brush shape: its box covers the whole
+  map, but the brush has a hole where the heli stops. Checked with `ls_mode ze hurtat`: at heli height (z 1252)
+  x 1150..1650 is outside the brush, x 1700 and the heli's start are inside. Below (z 690) only x <= 1250 is outside.
+  So the riders have to stay on the heli's west part, and someone has to touch 'mf' 50 units past its west edge.
+- New, general (ls-ze3, on top of `9869508`):
+  - At an arrived escape ride, one rider (the first; a 10-second claim) runs at the end's walk-in trigger and on, 120
+    past its middle, jumping off the edge. Before, turning back over it had dropped the jumper onto the hurt's floor.
+  - The other riders who are inside an end hurt's brush move to the nearest spot on the ride a body's width clear of
+    it, and stand there.
+  - Both are under `bot_ls_ze_end_step`.
+- blackmesa, 75 minutes each, same servers: v187 2/28 (humans win, escaped) against base ls-24 `92e8fa0` 0/34.
+- Not merged: mario still doesn't win (the round's merge rule needs blackmesa and mario both up). ls-24 has moved to
+  `ea19ccb`, so a merge needs ls-ze3 rebased onto it and glacial and moon measured on that combined build, on the
+  same servers.
+
+## Round 52: merged
+
+- Combined (ls-24 `ea19ccb` + ls-ze3) against base `ea19ccb`, A/B, 75 min each, then glacial again with the servers
+  swapped (B scores higher than A for any build):
+  - blackmesa: 1/29 combined, 0/25 base (and 2/28 against 0/34 in round 51).
+  - glacial: combined 14/31 + 16/29 = 30/60, base 19/28 + 9/29 = 28/57.
+  - moon: 1/10 combined, 2/12 base.
+- Rebased onto `d10f9dd` (ls-guns), 30-minute glacial check: 4/10 (A) and 3/10 (B).
+- Pushed: origin/ls-24 `c0b9218` (fast-forward). Mario waits for the next Ubuntu window.
+
+## Round 53: mario, the last round (not merged)
+
+- 75 min each, both runs complete: v193 (A) 0/10, ls30 `c0b9218` (B) 0/11. Not merged.
+- v193 put mended ladders into the path search, stopped shootable breakables counting as shut gates, and set the
+  fragile-floor cost to 60000. The route command then planned the teleport way, but in play no human got to the upper
+  west walkways, the teleports' landing or the far side: 55% of human trace rows were in the pit under the bridge.
+  Why play differs from the planned route wasn't found.
+- ls30: blackmesa 1/33, moon 1/13. ZE tuning stops here.
