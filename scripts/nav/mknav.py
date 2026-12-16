@@ -1,6 +1,16 @@
 """mknav.py flood.json map.bsp out.nav : a nav made of where a body gets (flood.py)"""
 import sys,json,struct,os
 F=json.load(open(sys.argv[1])); C=F['cells']; M=F['moves']; G=25
+# NODROP="x0,y0,x1,y1,zfrom,zto;..." : no drop from zfrom or higher to zto or lower in that box (off a bridge's open side)
+for b in filter(None,os.environ.get('NODROP','').split(';')):
+    x0,y0,x1,y1,zf,zt=map(float,b.split(','))
+    M=[m for m in M if not (x0<=C[m[1]][0]<=x1 and y0<=C[m[1]][1]<=y1 and C[m[0]][2]>=zf and C[m[1]][2]<=zt)]
+# DROP="x0,y0,z0,x1,y1,z1;..." : spots left out (a dead-end corner bots walk into)
+for b in filter(None,os.environ.get('DROP','').split(';')):
+    x0,y0,z0,x1,y1,z1=map(float,b.split(','))
+    gone={i for i,c in enumerate(C) if x0<=c[0]<=x1 and y0<=c[1]<=y1 and z0<=c[2]<=z1}
+    M=[m for m in M if m[0] not in gone and m[1] not in gone]
+    for i in gone: C[i]=[999999,999999,-99999,1]
 # hard jumps (over 30 up) only where there's no easier way there
 hard={};easy={}
 for a,b,k in M: (hard if C[b][2]-C[a][2]>30 else easy).setdefault(a,[]).append((a,b,k))
@@ -36,7 +46,7 @@ for a,b,k in M:
 # flat rectangles, biggest first from each corner
 order=sorted(range(len(C)),key=lambda i:(C[i][2],C[i][1],C[i][0]))
 for i in order:
-    if area[i]>=0: continue
+    if area[i]>=0 or C[i][0]==999999: continue
     x,y,z,h=C[i]
     def free(xx,yy):
         j=cell(xx,yy,z); return j if j is not None and area[j]<0 and C[j][3]==h and (j in T)==(i in T) else None
@@ -57,7 +67,7 @@ for a,b,k in M:
 # narrow ramps: walked down their middle (the brain's beam steering), nobody stopping on them
 for n,r in enumerate(A):
     x0,y0,x1,y1=r['box']
-    r['ramp']=min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=25 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
+    r['ramp']=os.environ.get('RAMPS','1')!='0' and min(x1-x0,y1-y0)<=25 and max(x1-x0,y1-y0)<=25 and sum(1 for d in r['dirs'] for q in d if 6<=abs(A[q]['z']-r['z'])<=20)>=2
 print('ramp strips',[(tuple(round(v) for v in r['box']),round(r['z'])) for r in A if r['ramp']][:4],sum(r['ramp'] for r in A))
 # (out to the walls: a body's middle gets up to a cell further than the last spot)
 def none(x,y,z): return not any(C[i][2]-z<=40 for i in at.get((x,y),()))
