@@ -1221,6 +1221,8 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
     }
     let r = tokio::task::spawn_blocking(move || {
         let mut failed = Vec::new();
+        // from here on nothing is written into the app's own folders again (U2)
+        crate::sys::start_removing();
         crate::smartchat::shutdown(&st);
         crate::orders::shutdown(&st);
         crate::botvoice::live::shutdown(&st);
@@ -1237,19 +1239,10 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
                 failed.extend(clear_game_leftovers(&install.hl.join(game)));
             }
         }
-        // the app's own data, and the window's saved size (a Tauri plugin's folder)
-        let mut dirs_to_go = vec![crate::sys::app_dir()];
-        // the cache (never the system cache folder's Loner-Strike on Windows: the app is
-        // installed there), and the window's own data
-        dirs_to_go.push(crate::sys::cache_root());
-        dirs_to_go.extend(crate::sys::window_data_dirs());
-        for d in dirs_to_go {
-            if d.is_dir() {
-                // (Windows: the open window's WebView2 data is in use until the app quits; the
-                // uninstaller removes it)
-                failed.extend(remove_dir_except(&d, if cfg!(windows) { &["EBWebView"] } else { &[] }));
-            }
-        }
+        // loner-strike:// as the AppImage registered it (Linux: its entry, icon, mimeapps line; U4)
+        #[cfg(target_os = "linux")]
+        crate::linuxdesktop::unregister();
+        failed.extend(remove_own_dirs());
         json!({"ok": true, "servers": servers, "failed": failed})
     })
     .await
@@ -1263,10 +1256,33 @@ async fn api_remove_everything(State(st): State<Shared>, headers: HeaderMap) -> 
     (StatusCode::OK, Json(r))
 }
 
-/// A moment for the reply to reach the page, then quit without saving anything again.
+/// The app's own data, the cache and the window's saved size (a Tauri plugin's folder), each tried
+/// again for a moment while the app's last writes finish (sys::remove_dir_settled): what's left.
+fn remove_own_dirs() -> Vec<String> {
+    let mut dirs_to_go = vec![crate::sys::app_dir()];
+    // the cache (never the system cache folder's Loner-Strike on Windows: the app is
+    // installed there), and the window's own data
+    dirs_to_go.push(crate::sys::cache_root());
+    dirs_to_go.extend(crate::sys::window_data_dirs());
+    let mut failed = vec![];
+    for d in dirs_to_go {
+        if d.is_dir() {
+            // (Windows: the open window's WebView2 data is in use until the app quits; the
+            // uninstaller removes it)
+            failed.extend(crate::sys::remove_dir_settled(&d, if cfg!(windows) { &["EBWebView"] } else { &[] }));
+        }
+    }
+    failed
+}
+
+/// A moment for the reply to reach the page, then quit without saving anything again (after
+/// Remove everything: its folders once more, for anything written in its last moments).
 fn quit_soon() {
     std::thread::spawn(|| {
         std::thread::sleep(std::time::Duration::from_millis(1500));
+        if crate::sys::removing() {
+            let _ = remove_own_dirs();
+        }
         std::process::exit(0);
     });
 }
@@ -1329,26 +1345,6 @@ pub fn routes() -> Router<Shared> {
         .route("/api/app/vlans", get(api_vlans))
 }
 
-/// Removes a folder and everything in it, except entries named in `keep` at its top (those and
-/// the folder stay). What couldn't be removed, in words.
-fn remove_dir_except(d: &std::path::Path, keep: &[&str]) -> Vec<String> {
-    if keep.is_empty() {
-        return std::fs::remove_dir_all(d).err().map(|e| format!("{} ({e})", d.display())).into_iter().collect();
-    }
-    let mut failed = vec![];
-    for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
-        if keep.iter().any(|k| e.file_name().to_string_lossy().eq_ignore_ascii_case(k)) {
-            continue;
-        }
-        let p = e.path();
-        let r = if p.is_dir() { std::fs::remove_dir_all(&p) } else { std::fs::remove_file(&p) };
-        if let Err(err) = r {
-            failed.push(format!("{} ({err})", p.display()));
-        }
-    }
-    failed
-}
-
 #[cfg(test)]
 mod upgrade_tests {
     /// R-020: 1.x's settings are told apart by the voice choice 2.0 always writes, so an upgrade is
@@ -1372,10 +1368,26 @@ mod remove_tests {
         std::fs::create_dir_all(d.join("EBWebView/Default")).unwrap();
         std::fs::create_dir_all(d.join("logs")).unwrap();
         std::fs::write(d.join("settings.json"), "{}").unwrap();
-        assert!(super::remove_dir_except(&d, &["EBWebView"]).is_empty());
+        assert!(crate::sys::remove_dir_settled(&d, &["EBWebView"]).is_empty());
         assert!(d.join("EBWebView/Default").is_dir() && !d.join("logs").exists() && !d.join("settings.json").exists());
-        assert!(super::remove_dir_except(&d, &[]).is_empty());
+        assert!(crate::sys::remove_dir_settled(&d, &[]).is_empty());
         assert!(!d.exists());
+    }
+
+    /// U2 (c13 Arch bench): while Remove everything runs, a write into the app's own folder (the
+    /// settings' new phone key, an error line) is held back, so the folder can go; other files
+    /// (a game's) are written as usual
+    #[test]
+    fn nothing_is_written_into_the_apps_folders_while_they_go() {
+        let mine = crate::sys::app_dir().join("settings.json");
+        let elsewhere = std::env::temp_dir().join(format!("ls-held-{}.txt", std::process::id()));
+        assert!(!crate::sys::held_back(&mine) || crate::sys::removing());
+        crate::sys::start_removing();
+        assert!(crate::sys::held_back(&mine) && crate::sys::held_back(&crate::sys::cache_root().join("x")));
+        assert!(!crate::sys::held_back(&elsewhere));
+        crate::sys::write_atomic(&elsewhere, b"x").unwrap();
+        assert!(elsewhere.is_file());
+        let _ = std::fs::remove_file(&elsewhere);
     }
 }
 

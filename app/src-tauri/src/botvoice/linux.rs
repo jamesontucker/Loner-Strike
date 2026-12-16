@@ -1120,7 +1120,7 @@ mod tests {
         // (nothing to put back when they weren't on)
         assert!(remote_sh(&server("b", 27016), &ON).contains("restore() { :; }"));
         assert_eq!((wait_of(1000), wait_of(2000), wait_of(9000)), ("2.5".to_string(), "2.8".to_string(), "4.0".to_string()));
-        if let Ok(mut c) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn() {
+        if let Ok(mut c) = crate::sys::host_command(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn() {
             use std::io::Write;
             c.stdin.take().unwrap().write_all(crate::gamelimits::script(None, &on).as_bytes()).unwrap();
             let out = c.wait_with_output().unwrap();
@@ -1234,7 +1234,7 @@ mod tests {
         let e = server("a", 27015);
         for w in [ON, PACK_ONLY, OFF] {
             let text = crate::gamelimits::script(None, &remote_sh(&e, &w));
-            let Ok(mut c) = std::process::Command::new(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn() else { return };
+            let Ok(mut c) = crate::sys::host_command(if cfg!(windows) { r"C:\Program Files\Git\bin\bash.exe" } else { "bash" }).arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn() else { return };
             use std::io::Write;
             c.stdin.take().unwrap().write_all(text.as_bytes()).unwrap();
             let out = c.wait_with_output().unwrap();

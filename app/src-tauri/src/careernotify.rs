@@ -505,7 +505,7 @@ async fn api_system_settings(headers: HeaderMap, on: Option<axum::Extension<crat
         return forbidden();
     }
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("x-apple.systempreferences:com.apple.Notifications-Settings.extension").spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("x-apple.systempreferences:com.apple.Notifications-Settings.extension").spawn().map(crate::sys::reap);
     #[cfg(windows)]
     let r = crate::sys::command("explorer").arg("ms-settings:notifications").spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]

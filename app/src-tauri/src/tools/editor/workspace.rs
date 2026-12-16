@@ -488,21 +488,21 @@ pub fn reveal_path(p: &Path) -> Result<(), String> {
 
 fn reveal(p: &Path) -> Result<(), String> {
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("-R").arg(p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("-R").arg(p).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(p.parent().unwrap_or(p)).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(p.parent().unwrap_or(p)).spawn().map(crate::sys::reap);
     r.map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntShowFile", "Couldn't show the file.").en())
 }
 
 fn open_with_system(p: &Path) -> Result<(), String> {
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg(p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg(p).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(p).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(p).spawn().map(crate::sys::reap);
     r.map_err(|_| crate::i18n::Msg::new("tools.editor.workspace.couldntOpenFile", "Couldn't open the file.").en())
 }
 

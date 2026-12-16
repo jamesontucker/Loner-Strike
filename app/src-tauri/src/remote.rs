@@ -3144,7 +3144,7 @@ mod tests {
     #[test]
     fn lsrcon_keeps_the_challenge() {
         let py = ["python3", "python"].into_iter().find(|p| {
-            std::process::Command::new(p).arg("-c").arg("import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)").output().is_ok_and(|o| o.status.success())
+            crate::sys::host_command(p).arg("-c").arg("import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)").output().is_ok_and(|o| o.status.success())
         });
         let Some(py) = py else {
             eprintln!("no Python 3 here: lsrcon_keeps_the_challenge skipped");
@@ -3212,7 +3212,7 @@ mod tests {
         });
         let run_cmd = |cmd: &str| {
             use std::io::Write;
-            let mut c = std::process::Command::new(py)
+            let mut c = crate::sys::host_command(py)
                 .arg("-IS")
                 .arg(dir.join("lsrcon"))
                 .arg(port.to_string())
@@ -3319,7 +3319,7 @@ mod tests {
     #[test]
     fn watchdog_never_ends_a_healthy_server() {
         let py = if cfg!(windows) { "python" } else { "python3" };
-        if !std::process::Command::new(py).arg("--version").output().is_ok_and(|o| o.status.success()) {
+        if !crate::sys::host_command(py).arg("--version").output().is_ok_and(|o| o.status.success()) {
             eprintln!("no {py} here: skipping the watchdog's own checks");
             return;
         }
@@ -3387,7 +3387,7 @@ print("ok")
 "#;
         let t = dir.join("check.py");
         std::fs::write(&t, test).unwrap();
-        let out = std::process::Command::new(py).arg(&t).arg(&file).output().unwrap();
+        let out = crate::sys::host_command(py).arg(&t).arg(&file).output().unwrap();
         let _ = std::fs::remove_dir_all(&dir);
         assert!(out.status.success() && String::from_utf8_lossy(&out.stdout).contains("ok"), "{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
     }
@@ -3435,7 +3435,7 @@ print("ok")
         let reu = setup_server_stage("x", "cstrike", "reunion", "REU_OFF=1").unwrap();
         assert!(reu.contains("\nREU_OFF=1\n") && reu.contains("sed -i '/reunion_mm/Id'") && !reu.contains("sudo ") && !reu.contains("\nstep "));
         for sh in [a, b.as_str(), reu.as_str()] {
-            let o = std::process::Command::new("bash").arg("-n").arg("-c").arg(sh).output().unwrap();
+            let o = crate::sys::host_command("bash").arg("-n").arg("-c").arg(sh).output().unwrap();
             assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
         }
     }
@@ -3534,9 +3534,9 @@ print("ok")
             script("lsjail", abi);
             script("systemd-analyze", analyze);
             let sh = format!("set -eu\n{FENCE_PROBE_SH}echo \"LSF=$LSF\"\n");
-            let path = format!("{}:{}", d.join("bin").display(), std::env::var("PATH").unwrap_or_default());
+            let path = format!("{}:{}", d.join("bin").display(), crate::sys::host_var("PATH").unwrap_or_default());
             // (no list of the kernel's security modules anywhere: it's never read)
-            let o = std::process::Command::new("bash").arg("-c").arg(&sh).env("PATH", path).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
+            let o = crate::sys::host_command("bash").arg("-c").arg(&sh).env("PATH", path).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
             (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string())
         };
         let known = "printf '@known\\n    read\\n    landlock_create_ruleset\\n    write\\n'";
@@ -3554,7 +3554,7 @@ print("ok")
         // no fence program at all: stopped too
         let _ = std::fs::remove_file(d.join("bin/lsjail"));
         let sh = format!("set -eu\n{FENCE_PROBE_SH}echo \"LSF=$LSF\"\n");
-        let o = std::process::Command::new("bash").arg("-c").arg(&sh).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
+        let o = crate::sys::host_command("bash").arg("-c").arg(&sh).env("LS_LSJAIL", d.join("bin/lsjail")).output().unwrap();
         assert!(o.status.code() == Some(3) && !String::from_utf8_lossy(&o.stdout).contains("LSF="));
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -3572,7 +3572,7 @@ print("ok")
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(d.join("victim")).unwrap();
         std::fs::set_permissions(d.join("victim"), std::fs::Permissions::from_mode(0o500)).unwrap();
-        let run = |mark: &str| std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg("-c").arg(OPEN_UP_PY).arg(mark).current_dir(&d).status().unwrap();
+        let run = |mark: &str| crate::sys::host_command("/usr/bin/python3").arg("-I").arg("-S").arg("-c").arg(OPEN_UP_PY).arg(mark).current_dir(&d).status().unwrap();
         std::os::unix::fs::symlink(d.join("victim"), d.join("link")).unwrap();
         run("link");
         std::fs::create_dir_all(d.join("mark/a")).unwrap();
@@ -3605,17 +3605,17 @@ print("ok")
         let py = lsjail_py();
         assert!(py.starts_with("#!/usr/bin/python3 -IS\n") && py.ends_with("os.execve(args[0], args, env)\n"));
         std::fs::write(d.join("lsjail"), py).unwrap();
-        let mut outside = std::process::Command::new("/bin/sleep").arg("30").spawn().unwrap();
+        let mut outside = crate::sys::host_command("/bin/sleep").arg("30").spawn().unwrap();
         std::fs::write(d.join("out/secret"), "s").unwrap();
         let sh = format!("cd {rw} && echo a > sub/a && mv sub/a b && echo t > /tmp/ls-jail-t && rm /tmp/ls-jail-t && cat /etc/hostname >/dev/null && echo FENCE-OK; echo x > ../out/x 2>/dev/null && echo WROTE-BESIDE; echo x > link-out/y 2>/dev/null && echo WROTE-THROUGH-LINK; ls /proc/{pid}/root/ >/dev/null 2>&1 && echo SAW-OUTSIDE; cat ../out/secret 2>/dev/null && echo READ-BESIDE; cat link-out/secret 2>/dev/null && echo READ-THROUGH-LINK; true", rw = d.join("rw").display(), pid = outside.id());
-        let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(d.join("rw")).arg("--reads").arg("/bin/sh").arg("-c").arg(&sh).output().unwrap();
+        let o = crate::sys::host_command("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(d.join("rw")).arg("--reads").arg("/bin/sh").arg("-c").arg(&sh).output().unwrap();
         let _ = outside.kill();
         let said = String::from_utf8_lossy(&o.stdout).to_string();
         assert!(said.contains("FENCE-OK") && !said.contains("WROTE") && !said.contains("SAW-OUTSIDE") && !said.contains("READ-"), "{said} {}", String::from_utf8_lossy(&o.stderr));
         assert!(!d.join("out/x").exists() && !d.join("out/y").exists());
         // the home folder (or above it) is never a --rw folder
         let home = std::env::var("HOME").unwrap();
-        let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(&home).arg("/bin/true").output().unwrap();
+        let o = crate::sys::host_command("/usr/bin/python3").arg("-I").arg("-S").arg(d.join("lsjail")).arg("--rw").arg(&home).arg("/bin/true").output().unwrap();
         assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("home folder"));
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -3684,7 +3684,7 @@ print("ok")
         let rcon = &rcon[..rcon.find("# the command: \"-\" reads it").unwrap()];
         std::fs::write(d.join("lsrcon"), format!("{rcon}print('FOUND ' + pw)\n")).unwrap();
         let run = |prog: &str, args: &[&std::path::Path]| {
-            let o = std::process::Command::new("/usr/bin/python3").arg("-I").arg("-S").arg(&wrap).arg(&h).arg(d.join(prog)).args(args).current_dir(&h).output().unwrap();
+            let o = crate::sys::host_command("/usr/bin/python3").arg("-I").arg("-S").arg(&wrap).arg(&h).arg(d.join(prog)).args(args).current_dir(&h).output().unwrap();
             (o.status.code(), String::from_utf8_lossy(&o.stdout).to_string() + &String::from_utf8_lossy(&o.stderr))
         };
         let check = |p: &std::path::Path| run("lsjail", &[std::path::Path::new("--check"), p]);
@@ -3791,7 +3791,7 @@ print("ok")
         unit("lonerstrike-friday-night-control", "/home/u/loner-strike/bin/ls-control serve --server friday-night --port 9090");
         unit("lonerstrike-zz-control", "/home/u/loner-strike/servers/zz-control/hlds_linux '-game' 'czero'");
         let script = format!("{}\nunits\n", line.replace("/etc/systemd/system", &dir.to_string_lossy()));
-        let out = std::process::Command::new("sh").arg("-c").arg(script).output().unwrap();
+        let out = crate::sys::host_command("sh").arg("-c").arg(script).output().unwrap();
         assert_eq!(String::from_utf8_lossy(&out.stdout), "friday-night\nzz-control\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
@@ -3802,7 +3802,7 @@ print("ok")
         use std::io::Write;
         let svc = service_sh("x", "cstrike", &["-game".into(), "cstrike".into()], "");
         for sh in [SETUP_SH.to_string(), svc] {
-            let mut p = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
+            let mut p = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             assert!(p.wait().unwrap().success());
         }
@@ -3823,7 +3823,7 @@ print("ok")
         for name in ["firewall", "security"] {
             let sh = setup_stage(name).unwrap();
             assert!(sh.starts_with("set -eu") && sh.contains("apt_get()") && !sh.contains("step steamcmd"), "{name}");
-            let mut p = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
+            let mut p = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             assert!(p.wait().unwrap().success(), "{name}");
         }
@@ -3835,7 +3835,7 @@ print("ok")
         assert!(!setup_stage("foundation").unwrap().contains("reunion_mm_i386.so"));
         assert!(setup_env("not-a-server", "cstrike").contains("REU_ON=0"));
         for sh in [security_check_sh("friday"), SSH_KEYS_ONLY_SH.to_string()] {
-            let mut p = std::process::Command::new("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
+            let mut p = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             assert!(p.wait().unwrap().success(), "{sh}");
         }
@@ -3889,7 +3889,7 @@ print("ok")
     /// Runs one of the machine's commands here (GNU tools, as on the machine), with `input`
     fn run_here(dir: &Path, cmd: &str, input: &[u8]) -> (i32, String) {
         use std::io::Write as _;
-        let mut p = std::process::Command::new("sh").arg("-c").arg(format!("{cmd} 2>&1")).current_dir(dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+        let mut p = crate::sys::host_command("sh").arg("-c").arg(format!("{cmd} 2>&1")).current_dir(dir).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
         let _ = p.stdin.take().unwrap().write_all(input);
         let o = p.wait_with_output().unwrap();
         (o.status.code().unwrap_or(-1), String::from_utf8_lossy(&o.stdout).to_string())

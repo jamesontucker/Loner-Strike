@@ -2389,11 +2389,11 @@ struct OpenLog {
 fn open_log(map: &str, which: &str) -> Result<Value, String> {
     let p = super::buildlog::log_path(&super::buildlog::logs_dir(), map, which).ok_or("That log isn't there any more.")?;
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg("-t").arg(&p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg("-t").arg(&p).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("notepad").arg(&p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("notepad").arg(&p).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
-    let r = std::process::Command::new("xdg-open").arg(&p).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(&p).spawn().map(crate::sys::reap);
     r.map_err(|_| crate::i18n::Msg::new("tools.compile.couldntOpenLog", "Couldn't open the log.").en())?;
     Ok(json!({"ok": true, "path": p.to_string_lossy()}))
 }
@@ -2858,7 +2858,7 @@ mod tests {
         // the child really starts below normal priority (Unix: its nice value)
         #[cfg(unix)]
         {
-            let mut c = std::process::Command::new("/bin/sh");
+            let mut c = crate::sys::host_command("/bin/sh");
             c.args(["-c", "ps -o nice= -p $$"]).stdout(std::process::Stdio::piped());
             low_priority(&mut c);
             let out = c.output().unwrap();

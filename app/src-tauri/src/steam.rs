@@ -292,11 +292,11 @@ fn scan() -> Vec<Install> {
 #[cfg(target_os = "linux")]
 fn linux_steam_command(hl: &Path) -> std::process::Command {
     if hl.to_string_lossy().contains("/.var/app/com.valvesoftware.Steam/") {
-        let mut c = std::process::Command::new("flatpak");
+        let mut c = crate::sys::host_command("flatpak");
         c.args(["run", "com.valvesoftware.Steam"]);
         c
     } else {
-        std::process::Command::new("steam")
+        crate::sys::host_command("steam")
     }
 }
 
@@ -319,7 +319,7 @@ pub fn open_steam_url(hl: &Path, url: &str) -> Result<(), String> {
         let steam_root = hl.parent().and_then(|p| p.parent()).and_then(|p| p.parent()).ok_or("Couldn't find Steam.")?;
         let rel = steam_root.to_string_lossy().strip_prefix(&drive_c).map(String::from).ok_or("Couldn't find Steam.")?;
         let steam_exe = format!("C:\\{}\\steam.exe", rel.replace('/', "\\"));
-        let mut cmd = std::process::Command::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
+        let mut cmd = crate::sys::host_command("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
         cmd.args(["--bottle", &bottle, &steam_exe, url]);
         cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
         cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start CrossOver ({e})."))
@@ -393,7 +393,7 @@ pub fn launch(hl: &Path, appid: &str, args: &[String]) -> Result<(), String> {
         let steam_root = hl.parent().and_then(|p| p.parent()).and_then(|p| p.parent()).ok_or("Couldn't find Steam.")?;
         let rel = steam_root.to_string_lossy().strip_prefix(&drive_c).map(String::from).ok_or("Couldn't find Steam.")?;
         let steam_exe = format!("C:\\{}\\steam.exe", rel.replace('/', "\\"));
-        let mut cmd = std::process::Command::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
+        let mut cmd = crate::sys::host_command("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
         cmd.args(["--bottle", &bottle, &steam_exe, "-applaunch", appid]).args(args);
         cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
         cmd.spawn().map(crate::sys::reap).map_err(|e| format!("Couldn't start CrossOver ({e})."))
@@ -513,7 +513,7 @@ fn direct_command(hl: &Path) -> Result<std::process::Command, String> {
         let drive_c = format!("{}/drive_c/", &s[..i + 9 + bottle.len()]);
         // as the bottle names it (C:\...), like Steam's own start above
         let win = exe.to_string_lossy().strip_prefix(&drive_c).map(|rel| format!("C:\\{}", rel.replace('/', "\\"))).ok_or_else(not_bottle)?;
-        let mut cmd = std::process::Command::new("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
+        let mut cmd = crate::sys::host_command("/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine");
         cmd.args(["--bottle", &bottle, &win]);
         Ok(cmd)
     }
@@ -526,15 +526,15 @@ fn direct_command(hl: &Path) -> Result<std::process::Command, String> {
     {
         if let Some(bin) = find_ci(hl, "hl_linux").filter(|p| p.is_file()) {
             make_executable(&bin)?;
-            let mut cmd = std::process::Command::new(&bin);
-            cmd.env("LD_LIBRARY_PATH", library_path(hl, std::env::var("LD_LIBRARY_PATH").ok().as_deref()));
+            let mut cmd = crate::sys::host_command(&bin);
+            cmd.env("LD_LIBRARY_PATH", library_path(hl, crate::sys::host_var("LD_LIBRARY_PATH").as_deref()));
             return Ok(cmd);
         }
         let exe = exe.ok_or_else(|| crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en())?;
         if !on_path("wine") {
             return Err(crate::i18n::Msg::new("steam.wineMissing", "This copy of the game is the Windows one, which needs Wine to run here. Install Wine (wine from your system's packages) and try again.").en());
         }
-        let mut cmd = std::process::Command::new("wine");
+        let mut cmd = crate::sys::host_command("wine");
         cmd.arg(&exe);
         Ok(cmd)
     }
@@ -567,7 +567,7 @@ fn make_executable(bin: &Path) -> Result<(), String> {
 /// Whether a program is on PATH
 #[cfg(any(target_os = "linux", test))]
 fn on_path(program: &str) -> bool {
-    std::env::var_os("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(program).is_file()))
+    crate::sys::host_var("PATH").is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(program).is_file()))
 }
 
 /// Where a game started directly writes what it says on stderr (the app's folder): what went
@@ -898,7 +898,7 @@ mod too_old_tests {
         let log = d.join("err.log");
         let run = |sh: &str| {
             let err = std::fs::File::create(&log).unwrap();
-            std::process::Command::new("sh").arg("-c").arg(sh).stderr(err).spawn().unwrap()
+            crate::sys::host_command("sh").arg("-c").arg(sh).stderr(err).spawn().unwrap()
         };
         let e = super::check_started(run("echo 'libSDL2.so: not found' >&2; exit 127"), std::time::Duration::from_secs(2), &log).unwrap_err();
         assert!(e.contains("127") && e.contains("libSDL2.so: not found"), "{e}");

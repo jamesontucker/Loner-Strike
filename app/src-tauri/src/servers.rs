@@ -76,7 +76,8 @@ pub(crate) fn linux_program(program: &Path, dir: &Path) -> std::process::Command
     linux_steamclient();
     let mut c = sys::command(program);
     let mut libs = vec![dir.to_path_buf()];
-    if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
+    // (the person's own, never the AppImage's: sys::host_var)
+    if let Some(old) = sys::host_var("LD_LIBRARY_PATH") {
         libs.extend(std::env::split_paths(&old));
     }
     if let Ok(joined) = std::env::join_paths(libs) {
@@ -2176,6 +2177,20 @@ fn copy_navs(e: &Entry) {
         last.insert(e.id.clone(), Instant::now());
     }
     crate::navs::copy_to_server(e, None, true);
+}
+
+/// Bot navigation that came into this computer's game since its servers started (the nav pack):
+/// into every server running here now. A map a server loaded without a nav is loaded again for
+/// its bots by the plugin once the file is there (gamemodes.sma task_learn_guard; H3, c13 Arch
+/// bench). Servers on other machines get them with their next upload (sync_files).
+pub fn send_new_navs() {
+    let running: Vec<String> = with_runs(|r| r.procs.keys().cloned().collect());
+    for e in load().into_iter().filter(|e| e.remote.is_none() && e.ready && running.contains(&e.id)) {
+        let sent = crate::navs::copy_to_server(&e, None, true);
+        if !sent.sent.is_empty() {
+            eprintln!("nav pack: {} got {}", e.name, sent.sent.join(", "));
+        }
+    }
 }
 
 /// Writes a server's service on its machine again (its start options), and notes

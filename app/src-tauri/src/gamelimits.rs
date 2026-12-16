@@ -419,7 +419,7 @@ mod tests {
         let l = cs();
         let stand_in = |c: String| c.replace(&l.start(), "env").replace(&format!("{} ", l.jail(&Fence::Servers)), "");
         let sh = |c: &str, input: &str| {
-            let mut p = std::process::Command::new("bash").arg("-c").arg(c).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
+            let mut p = crate::sys::host_command("bash").arg("-c").arg(c).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped()).spawn().unwrap();
             p.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();
             let o = p.wait_with_output().unwrap();
             (o.status.code().unwrap(), String::from_utf8_lossy(&o.stdout).to_string())

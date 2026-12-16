@@ -33,7 +33,8 @@
     "race": "Kart and race maps: to the finish or laps of a circuit, the finish order on the HUD (bots drive the karts too)",
     "scoutzknivez": "Scouts, low gravity, air control",
     "surf": "Air control, free guns, long rounds",
-    "ze": "Humans run for the ze_ map's escape while zombies hunt them. It comes with Zombie Plague Advanced: installing or removing one does both."
+    "ze": "Humans run for the ze_ map's escape while zombies hunt them. It comes with Zombie Plague Advanced: installing or removing one does both.",
+    "practice": "Drills on your own: grenades, aim, prefire, retakes and executes (Play › Practice)"
   },
   "doneInstalled": "Installed {{what}}",
   "doneInstalledNext": "Installed {{what}}. It loads on the next map.",

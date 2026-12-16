@@ -185,4 +185,26 @@ mod tests {
             assert!(from == "resources/linux/7zip/" || !gz_dirs.contains(from), "{from} shipped as a folder");
         }
     }
+
+    /// The release's Linux job (c13 Arch bench, A1/A2): the AppImage packager needs the Vulkan loader on the
+    /// runner to take the graphics card builds, the libstdc++ check covers every Linux helper the app ships,
+    /// and the AUR package keeps the release's programs as built (makepkg strips them otherwise)
+    #[test]
+    fn linux_release_job_and_aur_package() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let yml = std::fs::read_to_string(root.join(".github/workflows/release.yml")).unwrap();
+        let apt = yml.lines().find(|l| l.contains("apt-get install") && l.contains("libwebkit2gtk-4.1-dev")).expect("the Linux build tools step");
+        assert!(apt.split_whitespace().any(|w| w == "libvulkan1"), "the Linux build tools don't install libvulkan1: {apt}");
+        let lines: Vec<&str> = yml.lines().collect();
+        let at = lines.iter().position(|l| l.contains("readelf -d \"$B/ls-$p-x86_64-unknown-linux-gnu\"")).expect("the libstdc++ check");
+        let check = lines[at - 1].trim();
+        let checked: Vec<&str> = check.trim_start_matches("for p in ").trim_end_matches("; do").split_whitespace().collect();
+        for p in ["voice", "voice-vk", "intent", "intent-vk", "tts", "tts-vk"] {
+            assert!(yml.contains(&format!("binaries/ls-{p}\"")), "ls-{p} isn't one of the release's programs");
+            assert!(checked.contains(&p), "the libstdc++ check skips ls-{p}: {check}");
+        }
+        let pkg = std::fs::read_to_string(root.join("packaging/aur/PKGBUILD")).unwrap();
+        let opts = pkg.lines().find(|l| l.starts_with("options=")).expect("PKGBUILD options");
+        assert!(opts.contains("'!strip'") && opts.contains("'!debug'"), "{opts}");
+    }
 }

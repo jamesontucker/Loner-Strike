@@ -738,7 +738,7 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
               {here.length > 0 && <li>{t("nuke.servers", { servers: list(here.map((s) => s.name)) })}</li>}
               <li>{t("nuke.data")}</li>
             </ul>
-            <p className="muted">{mac ? t("nuke.afterMac") : t("nuke.afterWindows")}</p>
+            <p className="muted">{mac ? t("nuke.afterMac") : navigator.platform.startsWith("Win") ? t("nuke.afterWindows") : t("nuke.thenLinux")}</p>
             {away.length > 0 && (
               <p className="muted">{t("nuke.away", { servers: list(away.map((s) => s.name)) })}</p>
             )}

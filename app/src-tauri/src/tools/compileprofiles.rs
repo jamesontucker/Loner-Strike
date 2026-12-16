@@ -921,7 +921,7 @@ mod tests {
         let dir = PathBuf::from(std::env::var("LS_SDHLT_TOOLS").expect("LS_SDHLT_TOOLS"));
         for s in Stage::ALL {
             let exe = if cfg!(windows) { dir.join("Win64").join(format!("{}_x64.exe", s.program())) } else { dir.join("Linux").join(s.program()) };
-            let out = std::process::Command::new(&exe).output().expect("runs");
+            let out = crate::sys::host_command(&exe).output().expect("runs");
             let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
             assert!(text.contains(super::super::compile::SDHLT_VERSION), "{text}");
             for sw in switches(s) {

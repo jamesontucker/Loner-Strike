@@ -37,7 +37,7 @@ pub fn log_error(place: &str, msg: &str) {
 
 fn log_error_to(path: &Path, place: &str, msg: &str) {
     let msg = msg.trim();
-    if msg.is_empty() {
+    if msg.is_empty() || crate::sys::held_back(path) {
         return;
     }
     static SEEN: Mutex<Option<HashMap<String, Instant>>> = Mutex::new(None);
@@ -200,6 +200,8 @@ pub struct ServerFacts {
 /// Everything the report is made from (gathered by `gather`, or by hand in tests).
 pub struct Facts {
     pub version: String,
+    /// Linux: the distribution, WebKitGTK, the desktop session and how the app was installed (D1)
+    pub system: Option<String>,
     /// (folder, name) of the game the app is set to
     pub active: Option<(PathBuf, String)>,
     pub installed: Vec<String>,
@@ -279,6 +281,9 @@ fn server_lines(f: &ServerFacts) -> Vec<String> {
 /// The report, secrets taken out.
 pub fn build(f: &Facts) -> String {
     let mut out = vec![format!("Loner-Strike {} on {} {}", f.version, std::env::consts::OS, std::env::consts::ARCH)];
+    if let Some(system) = &f.system {
+        out.push(format!("System: {system}"));
+    }
     match &f.active {
         Some((dir, name)) => {
             out.push(format!("Active game: {name} at {}", dir.display()));
@@ -407,6 +412,7 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
     let job = (job.state != "idle").then(|| (job.kind, job.state, job.error, job.notes, job.failed_compiles));
     Facts {
         version,
+        system: system(),
         active,
         installed,
         outdated,
@@ -425,9 +431,53 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
     }
 }
 
+/// Linux's facts for a report (D1, c13 Arch bench: a report only said "linux x86_64").
+#[cfg(target_os = "linux")]
+fn system() -> Option<String> {
+    let os = std::fs::read_to_string("/etc/os-release").or_else(|_| std::fs::read_to_string("/usr/lib/os-release")).unwrap_or_default();
+    let how = if crate::sys::appimage_dir().is_some() {
+        "AppImage".to_string()
+    } else {
+        match tauri::utils::platform::bundle_type() {
+            Some(b) => format!("{b:?} package").to_lowercase().replace("deb package", ".deb").replace("rpm package", ".rpm"),
+            None => "installed from source".into(),
+        }
+    };
+    let env = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
+    Some(linux_system(&os, tauri::webview_version().ok().as_deref(), env("XDG_SESSION_TYPE").as_deref(), env("XDG_CURRENT_DESKTOP").as_deref(), &how))
+}
+
+#[cfg(not(target_os = "linux"))]
+fn system() -> Option<String> {
+    None
+}
+
+/// "Arch Linux, WebKitGTK 2.54.5, wayland session (KDE), AppImage"
+pub fn linux_system(os_release: &str, webkit: Option<&str>, session: Option<&str>, desktop: Option<&str>, how: &str) -> String {
+    let field = |k: &str| os_release.lines().find_map(|l| l.strip_prefix(k).and_then(|v| v.strip_prefix('='))).map(|v| v.trim().trim_matches('"').to_string());
+    let distro = field("PRETTY_NAME").or_else(|| field("NAME")).unwrap_or_else(|| "an unknown distribution".into());
+    let session = match (session, desktop) {
+        (Some(s), Some(d)) => format!("{s} session ({d})"),
+        (Some(s), None) => format!("{s} session"),
+        (None, Some(d)) => format!("{d} desktop, session type unknown"),
+        (None, None) => "session type unknown".into(),
+    };
+    format!("{distro}, WebKitGTK {}, {session}, {how}", webkit.unwrap_or("unknown"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn linux_facts() {
+        let os = "NAME=\"Arch Linux\"\nPRETTY_NAME=\"Arch Linux\"\nID=arch\n";
+        assert_eq!(linux_system(os, Some("2.54.5"), Some("wayland"), Some("KDE"), "AppImage"), "Arch Linux, WebKitGTK 2.54.5, wayland session (KDE), AppImage");
+        assert_eq!(linux_system("NAME=Ubuntu\n", None, Some("x11"), None, ".deb"), "Ubuntu, WebKitGTK unknown, x11 session, .deb");
+        let mut f = fixture();
+        f.system = Some("Arch Linux, WebKitGTK 2.54.5, wayland session (KDE), .deb".into());
+        assert!(build(&f).lines().nth(1).is_some_and(|l| l == "System: Arch Linux, WebKitGTK 2.54.5, wayland session (KDE), .deb"));
+    }
 
     const RCON: &str = "rc0nSecret!";
     const JOIN: &str = "joinme42";
@@ -458,6 +508,7 @@ mod tests {
         remote.web_status.domain = "status.example.com".into();
         Facts {
             version: "0.1.0".into(),
+            system: None,
             active: Some((PathBuf::from("/games/Half-Life/czero"), "czero".into())),
             installed: vec!["foundation".into(), "core".into()],
             outdated: vec!["core".into()],

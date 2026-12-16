@@ -468,6 +468,7 @@ new bool:g_Noclip[33]
 
 new bool:g_Career
 new bool:g_LearnGuard, Float:g_LearnTimelimit
+new bool:g_LearnSeen                              // the bots were seen learning this map (BotProgress)
 new bool:g_Reloading
 new bool:g_FirstMap               // the first map since the server started
 new g_ProfileLoaded[96]           // bot_profile_db as this map loaded (CZ reads it before plugins)
@@ -2046,6 +2047,15 @@ public task_learn_guard()
 		return
 	remove_task(TASK_LEARNGUARD)
 	g_LearnGuard = false
+	// The nav came from outside while no bot was learning the map (the app's nav pack, after the
+	// map loaded without one): the bots only read a map's nav as it loads, so it's loaded again for
+	// them (H3, c13 Arch bench: a server made before the pack arrived sat with no bots).
+	if (!g_LearnSeen)
+	{
+		log_amx("%s's bot navigation arrived after the map loaded: loading it again for the bots", map)
+		server_cmd("changelevel %s", map)
+		return
+	}
 	// mp_timelimit counts from map start, so give the full time again from now
 	if (g_LearnTimelimit > 0.0)
 	{
@@ -7410,6 +7420,8 @@ public msg_botprogress(msgid, dest, ent)
 {
 	new kind = get_msg_arg_int(1)
 	new title[48]
+	if (kind != 2)
+		g_LearnSeen = true
 	if (kind == 2)
 	{
 		g_LearnPct = -1

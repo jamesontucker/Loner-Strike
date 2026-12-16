@@ -120,6 +120,7 @@ docker run --rm --platform linux/amd64 \
     CARGO_TARGET_DIR=/target/voice-vk cargo build --release --locked --features vulkan
     cp /target/voice-vk/release/ls-voice /out3/ls-voice-vk.new
     chmod 755 /out3/ls-voice-vk.new
+    $NO_SHARED_CXX /out3/ls-voice-vk.new
     /out3/ls-voice-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out3/ls-voice-vk.new /out3/ls-voice-vk
   "

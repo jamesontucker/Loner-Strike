@@ -187,11 +187,11 @@ async fn api_open_url(headers: HeaderMap, Json(req): Json<OpenUrlReq>) -> Reply 
     }
     // the address goes straight to the program, never through a shell
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg(&req.url).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg(&req.url).spawn().map(crate::sys::reap);
     #[cfg(windows)]
     let r = crate::sys::command("rundll32").args(["url.dll,FileProtocolHandler", &req.url]).spawn().map(crate::sys::reap);
     #[cfg(target_os = "linux")]
-    let r = std::process::Command::new("xdg-open").arg(&req.url).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(&req.url).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     let r: std::io::Result<()> = Err(std::io::Error::other("unsupported"));
     match r {
@@ -208,11 +208,11 @@ async fn api_open_folder(headers: HeaderMap) -> Reply {
     let dir = crate::sys::app_dir();
     let _ = std::fs::create_dir_all(&dir);
     #[cfg(target_os = "macos")]
-    let r = std::process::Command::new("open").arg(&dir).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("open").arg(&dir).spawn().map(crate::sys::reap);
     #[cfg(windows)]
-    let r = std::process::Command::new("explorer").arg(&dir).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("explorer").arg(&dir).spawn().map(crate::sys::reap);
     #[cfg(target_os = "linux")]
-    let r = std::process::Command::new("xdg-open").arg(&dir).spawn().map(crate::sys::reap);
+    let r = crate::sys::host_command("xdg-open").arg(&dir).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
     let r: std::io::Result<()> = Err(std::io::Error::other("unsupported"));
     match r {
@@ -286,6 +286,8 @@ async fn folders_changed(st: Shared) {
         crate::servers::refresh_local(&st);
     })
     .await;
+    // (a game found this way gets the bots' ready-made navs once it's set up: H3)
+    crate::navpack::kick();
 }
 
 // ---- where new servers go -------------------------------------------------------------

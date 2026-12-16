@@ -2266,6 +2266,52 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     areas, not the cap. Win rates over 10-12 rounds a run are within noise (about +-15 points) - not a verdict either way; the
     noclimb skips are the same behavior on both builds (stops up off the seekers' level). 0 AMXX run time errors in all four runs.
     Cleaned up: ~/fix6hns removed (results kept on the Mac: scratchpad fix6hns-res.tgz).
+  - **c13 Linux app on testbench_arch (Arch, Plasma 6.8 Wayland, glibc 2.44; 2026-12-15 17:19-19:50, for c13).** Built from
+    cut13-120 **95e2f9d9d** (not 8fbce75f0's nsisfix merge) the release's way: the three Docker sidecar scripts unchanged (JOBS=2), the
+    app job inside ubuntu:22.04 (release.yml's apt list), thin LTO, no updater signing. Bundles + README + 73 shots in
+    ~/loner-strike-bench/linux-c13 (AppImage 522c4c79…, .deb 878572a8…, .rpm ea9b8d1d…). **Build checks pass: B6 (Cargo.lock), B7 (no
+    sidecar needs libstdc++.so, 6 of 6), B2 (5 shipped .gz match), B8.** Passed as a player: AppImage on Wayland (no fuse2 needed),
+    AUR package, loner-strike:// before the first start, No game + store links (B10), B3 on Play, fresh setup on a game without
+    Loner-Strike (11 min, amxxpc on Arch), **B1 (live bar at once, no Bad Rcon)**, B11, B12, editor Terrain/Ramp/Decal/Timings,
+    1024x768, quit stops the server. Branch **linuxapp13-120** (off cut13-120 9b44475dd, local): **8a360690e** A1 release.yml
+    libvulkan1 (the AppImage step fails without it in a clean ubuntu:22.04), A2 ls-voice-vk in both libstdc++ checks, A3 PKGBUILD
+    !strip !debug (+ shippedgz test, not run with cargo); **5470e05af** U1 Remove everything's Linux line. **Open for a fix agent
+    (steps in the README):** H3 high - navpack runs 3 min after start then every 6 h, so a game found later gets no stock navs and a
+    Start fresh server sits at 0 bots "learning" de_dust2 (B13 fails on that; BotChatter/botvoice/HLTV parts pass); A4 the AppImage's
+    LD_LIBRARY_PATH reaches host programs (update-desktop-database fails on Arch); H2 "Can't reach Loner-Strike" during a new
+    server's setup; U3 Remove everything leaves 83 files in the game (nav pack, map assets, userconfig.cfg); H1, W1, D1, U2, U4.
+    The app still installs the ls30 brain (foundation.rs), not cs-c13.so.
+  - **c13 Linux round 2: every open finding fixed (for c13).** linuxapp13-120 rebased on cut13-120 b1f84211d; tip **09db37627**
+    (fad4ff4ea + 09db37627 on top of the round-1 commits). **H3** navpack runs at once when kicked (game folder added, setup of the
+    player's game done), looks every minute for a game newly set up, retries in 15 min not 6 h, only set-up games; servers::
+    send_new_navs puts new navs into running servers after SETTLE and gamemodes.sma reloads a map whose nav arrived with no bot
+    learning it. **A4** sys::host_command/command/guarded_command strip the AppImage's env (and start children in ~), 91 spawn
+    sites, LD_LIBRARY_PATH from sys::host_var. **U4/W1** linuxdesktop.rs: only the AppImage registers loner-strike:// (its own entry,
+    icon, xdg-mime) with host programs; a package start removes stale per-user handlers; Remove everything unregisters; prgname
+    Loner-Strike (packages, StartupWMClass) or loner-strike-appimage. **H2** a server being set up answers /api/state "setting
+    up" (200). **U3** map store hands shared files over; navpack.json ledger + set-aside originals; record navs_before; full removal
+    removes learned navs (stock/removed maps) and our userconfig.cfg blocks. **U2** no writes into the app's folders while removing,
+    retried, again at quit. **H1** Host "Set up Loner-Strike first". **D1** diagnostics System line. **Gates:** PC slot cargo
+    **2155 passed, only the 5 known**, mcp_route_coverage passes; tsc 0; Playwright archbench-c13 (new) + winbench-c13 **16/16**;
+    gamemodes.sma compiles; Linux release build OK. **Arch (final bundles from 09db37627, AppImage f0c19d07…, .deb f983a6ec…):** H3
+    de_dust2.nav 47 s after setup started, the running-server reload logged and 9 bots with the pack's nav; A4 browser/server/
+    amxxpc envs clean; H2, H1, U1-U4, W1 (AppImage taskbar icon; package title bar, its taskbar tile blank until plasmashell restart
+    = Plasma's icon cache), D1 verified; after Remove everything only the player's 3 files of 23,504 stay. README round 2 section in
+    ~/loner-strike-bench/linux-c13. **New, not fixed (all platforms): P1** CORE_MODES lacks "practice", so a fresh setup never lays
+    practice.cfg/practice.plugins.ini and modes.ini has no Practice line (Play > Practice starts mode practice).
+  - **c13 Linux round 3: P1 fixed, the A4 follow-up test run (for c13).** P1 was an oversight: e0dce0a88 (Practice) added gm_practice
+    to OUR_PLUGINS and its modes.ini line, not "practice" to CORE_MODES (every earlier built-in mode went there), and no component
+    lists it, so no setup on any platform laid practice.cfg/practice.plugins.ini or the modes.ini line. The person's PC (c13, read-only
+    check): missing in cstrike and czero (czero has no gm_practice.amxx either). **2fe8bc214**: "practice" in CORE_MODES; the core
+    fingerprint (shipped_version "core") now covers CORE_MODES and CORE_ADDONS, so a game set up before gets the core update (and
+    Practice) at its next update check; tests every_mode_offered_is_one_setup_puts_in (modes.ini, the mode vote list and Practice are
+    all laid by core or a component) and core_setup_lays_practice. **d5be0da5c**: Mods lists Practice built-in + Playwright check.
+    **Proof (PC, my copy S:\ls-agents\linuxapp13\hlp of integration's hl13, never the Steam game):** 35/35 plugins compiled from the branch,
+    hlds 127.0.0.1:27091 -nomaster +sv_lan 1, rcon gm_mode practice de_dust2 -> "Switching to Practice", gm_components + gm_practice
+    running (42/42), status.json mode practice; stopped. (No stand-in client: needs Python, the PC has none.) **Gates (PC slot):**
+    sys::host_env_tests::the_appimages_own_environment_stays_with_it **passes** (the A4 follow-up); full suite **2158 passed, only the 5
+    known**, mcp_route_coverage passes; tsc 0; Playwright archbench/winbench/field-look/small-screens 192 passed (field-look's map
+    editor x2 need the tools backend, not run with plain Vite). Arch bundles not rebuilt (P1 is cross-platform setup code).
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
   2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree

@@ -10,7 +10,9 @@ use std::collections::BTreeSet;
 use std::time::Duration;
 
 /// Modes that need nothing beyond Loner-Strike's own plugins
-pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads"];
+// (Practice: Play > Practice starts it; its plugin gm_practice is always on. P1, c13 Arch bench: it was
+// left out when Practice came in, so a fresh setup had no practice.cfg, practice.plugins.ini or modes.ini line)
+pub const CORE_MODES: &[&str] = &["classic", "csdm", "csdm_ffa", "knife", "grenadewar", "fun", "race", "jailbreak", "pistols", "deagle", "awp", "scoutz", "surf", "match", "laststand", "br", "br_duo", "br_squads", "practice"];
 /// miscstats.amxx comes with AMX Mod X
 pub const CORE_ADDONS: &[&str] = &["quakesounds"];
 pub const OUR_PLUGINS: &[&str] = &["gamemodes", "gm_people", "gm_atmosphere", "gm_humanbots", "gm_botfun", "gm_pubserver", "gm_deathmatch", "gm_botnav", "gm_botsurf", "gm_botbuild", "gm_vip", "gm_extras", "gm_community", "gm_scrim", "gm_botchat", "gm_botping", "gm_content", "gm_components", "gm_laststand", "gm_battleroyale", "gm_botapi", "gm_zpbots", "gm_fun", "gm_ze", "gm_race", "gm_jail", "gm_customweapons", "gm_lswzp", "gm_classes", "gm_lsczp", "gm_tactics", "gm_trail", "gm_careerfeel", "gm_botvoice", "gm_practice"];
@@ -62,7 +64,8 @@ fn linux_tool_command(exe: &std::path::Path) -> std::process::Command {
             libs.extend(["lib/i386-linux-gnu", "usr/lib/i386-linux-gnu"].map(|l| rt.join(l)).into_iter().filter(|p| p.is_dir()));
         }
     }
-    if let Some(old) = std::env::var_os("LD_LIBRARY_PATH") {
+    // (the person's own, never the AppImage's: sys::host_var)
+    if let Some(old) = crate::sys::host_var("LD_LIBRARY_PATH") {
         libs.extend(std::env::split_paths(&old));
     }
     let mut c = crate::sys::command(exe);
@@ -737,7 +740,7 @@ mod tests {
     #[test]
     fn editable_files_before_notes() {
         for (name, hash) in SHIPPED_BEFORE {
-            let out = std::process::Command::new("git")
+            let out = crate::sys::host_command("git")
                 .args(["show", &format!("v0.1.2:plugins/configs/gamemodes/{name}")])
                 .current_dir(super::super::repo_root())
                 .output();

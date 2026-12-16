@@ -46,6 +46,7 @@ const BUILT_IN = (): { id: string; name: string; kind: "mode" | "addon"; descrip
   { id: "br_squads", name: modeName({ id: "br_squads", name: "Battle Royale: Squads" }), kind: "mode", description: tr("mods:desc.brSquads") },
   { id: "laststand", name: modeName({ id: "laststand", name: "Last Stand" }), kind: "mode", description: tr("mods:desc.laststand") },
   { id: "match", name: modeName({ id: "match", name: "Match (5v5)" }), kind: "mode", description: tr("mods:desc.match") },
+  { id: "practice", name: modeName({ id: "practice", name: "Practice" }), kind: "mode", description: tr("mods:desc.practice") },
   { id: "quakesounds", name: addonName({ id: "quakesounds", name: "Quake sounds" }), kind: "addon", description: tr("mods:desc.quake") },
 ];
 const SORTS = (): [string, string][] => [["name", tr("mods:aToZ")], ["installed", tr("mods:installedFirst")], ["kind", tr("mods:modesFirst")], ["bots", tr("mods:bestWithBots")]];
