@@ -175,10 +175,15 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   await hideWindow(page, false);
   await page.clock.runFor(120_000);
   expect(tryCalls(posts, at).some(([p]) => p === "/api/smartchat/try/stop")).toBe(false);
-  // closed: stopped at once, and nothing after
+  // closed: stopped at once, and nothing after (a keep-alive sent before the close can be recorded after `at`
+  // on a busy machine: only keep-alives may come before the stop)
   at = posts.length;
   await page.keyboard.press("Escape");
-  await expect.poll(() => tryCalls(posts, at)).toEqual([["/api/smartchat/try/stop", {}]]);
+  await expect.poll(() => tryCalls(posts, at).filter(([p]) => p === "/api/smartchat/try/stop").length).toBe(1);
+  const closed = tryCalls(posts, at);
+  const stop = closed.findIndex(([p]) => p === "/api/smartchat/try/stop");
+  expect(closed.slice(0, stop).every(([p, b]) => p === "/api/smartchat/try/start" && b.keep === true)).toBe(true);
+  expect(closed.slice(stop + 1)).toEqual([]);
   at = posts.length;
   await page.clock.runFor(60_000);
   expect(tryCalls(posts, at)).toEqual([]);
@@ -191,7 +196,8 @@ test("AI Conversation: Full lists the languages it writes", async ({ page }) => 
   await tab(page, "AI & voice").click();
   const langs = block(page, "AI Conversation").locator(".sc-langs");
   await expect(langs).toHaveCount(1);
-  await expect(langs).toHaveText(/^Writes English, Simplified Chinese, German, Spanish, Brazilian Portuguese, Ukrainian, Polish,? and Russian\.$/);
+  // (the names are the browser's own: Chromium on Windows says "Chinese (Simplified)" and "Portuguese (Brazil)")
+  await expect(langs).toHaveText(/^Writes English, (Simplified Chinese|Chinese \(Simplified\)), German, Spanish, (Brazilian Portuguese|Portuguese \(Brazil\)), Ukrainian, Polish,? and Russian\.$/);
   await shot(page, "ai-langs-full");
   expect(errors).toEqual([]);
 });
