@@ -2026,6 +2026,21 @@ utf8_lower(s[], len)
 	copy(s, len, out)
 }
 
+// Whether a string is whole UTF-8 (no letter cut in half, no stray byte)
+bool:utf8_whole(const s[])
+{
+	for (new i = 0; s[i]; i++)
+	{
+		new c = s[i] & 0xFF
+		if (c < 0x80)
+			continue
+		if (c < 0xC2 || c > 0xF4 || !utf8_run(s[i]))
+			return false
+		i += utf8_run(s[i])
+	}
+	return true
+}
+
 // Letters in a UTF-8 string (not bytes)
 utf8_chars(const s[])
 {
@@ -2880,9 +2895,99 @@ public botvoice_typed(id, const text[], team)
 {
 	if (id < 1 || id > MaxClients || !is_user_connected(id) || !is_user_bot(id))
 		return
-	engclient_cmd(id, team ? "say_team" : "say", text)
+	bot_type(id, text, team != 0)
+}
+
+// ---- typing a line: what the game's chat takes of it ---------------------------------------------
+// A bot's line goes through the game's say (ReGameDLL Host_Say -> SendSayMessage), which puts it in a 128-byte
+// buffer after its format ("#Cstrike_Chat_All", 17 bytes; dead or spectating 21) and cuts it there byte by
+// byte: a line in Cyrillic (2 bytes a letter) or Chinese (3) would lose its end inside a letter. So a longer
+// line is typed in parts that fit, split at a space (between letters for Chinese and Japanese), the next
+// part after the game's 0.66 s between lines. Shown to the living as dead chat the same way.
+
+// The bytes of a line the game's say keeps for this bot now
+say_room(id, bool:team)
+{
+	new bool:dead = !is_user_alive(id), f = dead ? 21 : 17
+	// team chat: "#Cstrike_Chat_CT" (16) and the like, never more than all chat's (in free for all it is all
+	// chat); with a place name in front (Condition Zero, or location_area_info 2 and up) the place (a nav place
+	// name: 31 bytes at most here, and its space) and the format for it ("#Cstrike_Chat_CT_Loc", or the
+	// spelled-out one chat_loc_fallback 1 sends, 41)
+	new t = get_user_team(id)
+	if (team && !dead && (t == 1 || t == 2) && place_chat())
+		f = (loc_fallback() ? 41 : 20) + 32
+	return 125 - f
+}
+
+bool:place_chat()
+{
+	static bool:read, bool:cz, p
+	if (!read)
+	{
+		read = true
+		new mod[16]
+		get_modname(mod, charsmax(mod))
+		cz = equali(mod, "czero")
+		p = get_cvar_pointer("location_area_info")
+	}
+	return cz || (p && get_pcvar_num(p) >= 2)
+}
+
+bool:loc_fallback()
+{
+	static p = -1
+	if (p < 0)
+		p = get_cvar_pointer("chat_loc_fallback")
+	return p > 0 && get_pcvar_num(p) != 0
+}
+
+// `text` cut to at most `room` bytes - at the last space in its second half, else on a letter's edge -
+// and what's left (spaces trimmed) in `rest`; false when it fits as it is
+bool:say_split(text[], room, rest[], restlen)
+{
+	rest[0] = 0
+	if (room < 8 || strlen(text) <= room)
+		return false
+	new at = room
+	while (at > 0 && (text[at] & 0xC0) == 0x80)
+		at--
+	new sp = at
+	while (sp > room / 2 && text[sp] != ' ')
+		sp--
+	if (sp > room / 2)
+		at = sp
+	copy(rest, restlen, text[at])
+	trim(rest)
+	text[at] = 0
+	trim(text)
+	return rest[0] != 0
+}
+
+// Types a line in the parts the game's chat keeps whole (three at most); a dead bot's shown to the living too
+bot_type(id, const text[], bool:team, part = 0)
+{
+	new line[LANG_LINE], rest[LANG_LINE]
+	copy(line, charsmax(line), text)
+	new bool:more = say_split(line, say_room(id, team), rest, charsmax(rest)) && part < 2
+	engclient_cmd(id, team ? "say_team" : "say", line)
 	if (!is_user_alive(id) && dead_chat_on())
-		dead_chat(id, text, team != 0)
+		dead_chat(id, line, team)
+	if (more)
+		set_task(0.75, "task_type_rest", 0, fmt("%d %d %d %s", get_user_userid(id), team ? 1 : 0, part + 1, rest), LANG_LINE + 16)
+}
+
+// "<userid> <team> <part> <text>": the next part of a line (bot_type)
+public task_type_rest(const data[])
+{
+	new u[12], t[4], p[4], at, spaces
+	parse(data, u, charsmax(u), t, charsmax(t), p, charsmax(p))
+	while (data[at] && spaces < 3)
+		if (data[at++] == ' ')
+			spaces++
+	new id = find_player("k", str_to_num(u))
+	if (!id || !is_user_connected(id) || !is_user_bot(id) || !data[at])
+		return
+	bot_type(id, data[at], str_to_num(t) == 1, str_to_num(p))
 }
 
 // A dead bot's line, shown to the living too (with the game's own *DEAD* tag)
@@ -4854,18 +4959,16 @@ public task_say(task)
 	// (said on the mic instead, when gm_botvoice has its voice say it: then it isn't typed, nor shown as
 	// dead chat; a line it can't say after all comes back through botvoice_typed)
 	new bool:voiced = g_PendVoice[slot] != 2 && LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team, LS_LANG_DIR[clamp(g_PendLang[slot], 0, LS_LANGS - 1)])
+	// (typed in the parts the game's chat keeps whole; a dead bot's shown to the living as well, as pub
+	// servers' dead-chat plugins do - automatic: not on a dedicated server, where standard is only the dead;
+	// in a game of your own, yes)
 	if (!voiced)
-		engclient_cmd(id, team ? "say_team" : "say", text)
+		bot_type(id, text, team)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
 	hist_add(id, text, team ? get_user_team(id) : 0, chain > 0 ? other : 0)
 	g_LastSpoke = id
 	g_LastSpokeAt = get_gametime()
 	g_SpokeAt[id] = g_LastSpokeAt
-	// the living don't see the dead talk; like pub servers' dead-chat plugins, show it to them
-	// (automatic: not on a dedicated server, where standard is only the dead; in a game of
-	// your own, yes)
-	if (!voiced && !is_user_alive(id) && dead_chat_on())
-		dead_chat(id, text, team)
 	// said to a person who can see it: they may answer, and this bot carries on (a thread)
 	if (other && !is_user_bot(other) && !g_PendQuiet[slot] && (!team || get_user_team(other) == get_user_team(id)))
 		thread_said(other, id, g_PendSec[slot], text)
@@ -19951,11 +20054,19 @@ bool:banned_said(bot, const text[], cat[], len, bool:harsh)
 
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
 {
-	if (!ai_lang_ok(bot, human))
-		return false
 	// the trained model, when it's set up, in place of the app's
 	if (model_on())
+	{
+		if (!ai_lang_ok(bot, human))
+			return false
 		return model_ask(bot, human, written, section, team, extra)
+	}
+	// (the app's model: told the language the bot answers in, it answers in it, or leaves it to the
+	// written line when its model doesn't write that one; a language whose distress lines aren't
+	// caught never goes to a model)
+	new say_lang = speak_lang_quiet(bot, human)
+	if (!lang_guard_ok(say_lang))
+		return false
 	new host[48], port
 	if (!ai_target(host, charsmax(host), port) || g_AiState[bot] || !is_user_connected(human))
 		return false
@@ -19984,6 +20095,7 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	json_field(body, charsmax(body), "mood", contain(mood, "-") != -1 ? "tilted" : contain(mood, "+") != -1 ? "cocky"
 		: contain(mood, "^^") != -1 ? "polite" : "normal")
 	json_field(body, charsmax(body), "kind", thread ? "thread" : "reply")
+	json_field(body, charsmax(body), "lang", LS_LANG_DIR[clamp(say_lang, 0, LS_LANGS - 1)])
 	json_field(body, charsmax(body), "message", g_HumanMsg)
 	get_user_name(human, name, charsmax(name))
 	json_field(body, charsmax(body), "human", name)
@@ -20478,11 +20590,18 @@ ai_parse(bot)
 		}
 	}
 	clean_ai(said)
-	// (the app's model too: nothing banned is ever said)
+	// (the app's model too: nothing banned is ever said, in its language either - the line is read in
+	// English through the order tables as well, as the trained model's are: banned_said)
 	new cat[12]
-	if (said[0] && banned(said, cat, charsmax(cat), rude_on() && !distressed(g_AiHuman[bot])))
+	if (said[0] && banned_said(bot, said, cat, charsmax(cat), rude_on() && !distressed(g_AiHuman[bot])))
 	{
 		ai_hit(bot, cat, said)
+		said[0] = 0
+	}
+	// (and in the language the bot answers in, which the app was told: a line in another one is the written line's)
+	if (said[0] && !reply_lang_ok(speak_lang_quiet(bot, g_AiHuman[bot]), said))
+	{
+		ai_hit(bot, "lang", said)
 		said[0] = 0
 	}
 	if (said[0] && (model_wrong(bot, said, 0) || model_wrong(bot, said, 1)))
@@ -20493,37 +20612,112 @@ ai_parse(bot)
 	ai_finish(bot, said)
 }
 
-// A JSON string's text (after the opening quote), escapes undone; non-ascii dropped
+// A JSON string's text (after the opening quote), escapes undone, as UTF-8 the game's chat can show
+// (game_char): letters of every script it draws (accents, Cyrillic, Greek, Chinese, Japanese, Korean) as
+// they are; emoji, symbols, scripts its fonts don't have and invisible marks left out; control characters
+// as spaces; never half a letter at the end. (llama-server and the app write UTF-8 as it is; \u escapes
+// are read too, surrogate pairs as the one character they are)
 json_string(const src[], out[], len)
 {
 	new k
-	for (new i = 0; src[i] && src[i] != '"' && k < len; i++)
+	for (new i = 0; src[i] && src[i] != '"'; i++)
 	{
-		new c = src[i]
+		new c = src[i] & 0xFF, cp = -1
 		if (c == '\' && src[i + 1])
 		{
-			new e = src[++i]
+			new e = src[++i] & 0xFF
 			switch (e)
 			{
-				case 'n', 'r', 't': c = ' '
+				case 'n', 'r', 't': cp = ' '
 				case 'u':
 				{
-					new v
-					for (new h = 1; h <= 4 && src[i + h]; h++)
-					{
-						new d = src[i + h]
-						v = v * 16 + (d >= '0' && d <= '9' ? d - '0' : d >= 'a' && d <= 'f' ? d - 'a' + 10 : d >= 'A' && d <= 'F' ? d - 'A' + 10 : 0)
-					}
+					cp = json_hex4(src, i + 1)
+					if (cp < 0)
+						continue
 					i += 4
-					c = v < 128 ? v : 0
+					if (cp >= 0xD800 && cp <= 0xDBFF && src[i + 1] == '\' && src[i + 2] == 'u')
+					{
+						new lo = json_hex4(src, i + 3)
+						if (lo >= 0xDC00 && lo <= 0xDFFF)
+						{
+							cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00)
+							i += 6
+						}
+					}
 				}
-				default: c = e
+				default: cp = e
 			}
 		}
-		if (c >= 32 && c < 127)
-			out[k++] = c
+		else if (c < 0x80)
+			cp = c
+		else if (c >= 0xC2 && c <= 0xF4 && utf8_run(src[i]) > 0)
+		{
+			new n = utf8_run(src[i])
+			cp = n == 1 ? (c & 0x1F) : n == 2 ? (c & 0x0F) : (c & 0x07)
+			for (new j = 1; j <= n; j++)
+				cp = (cp << 6) | (src[i + j] & 0x3F)
+			i += n
+		}
+		// (a broken byte: left out)
+		if (cp < 0)
+			continue
+		if (cp < 32 || (cp >= 0x7F && cp <= 0xA0))
+			cp = ' '
+		if (!game_char(cp))
+			continue
+		new need = cp < 0x80 ? 1 : cp < 0x800 ? 2 : 3
+		if (k + need > len)
+			break
+		if (need == 1)
+			out[k++] = cp
+		else if (need == 2)
+		{
+			out[k++] = 0xC0 | (cp >> 6)
+			out[k++] = 0x80 | (cp & 0x3F)
+		}
+		else
+		{
+			out[k++] = 0xE0 | (cp >> 12)
+			out[k++] = 0x80 | ((cp >> 6) & 0x3F)
+			out[k++] = 0x80 | (cp & 0x3F)
+		}
 	}
 	out[k] = 0
+}
+
+// Four hex digits at src[at] as a number; -1 when they aren't all there
+json_hex4(const src[], at)
+{
+	new v
+	for (new h = 0; h < 4; h++)
+	{
+		new d = src[at + h]
+		if (d >= '0' && d <= '9')
+			v = v * 16 + d - '0'
+		else if (d >= 'a' && d <= 'f')
+			v = v * 16 + d - 'a' + 10
+		else if (d >= 'A' && d <= 'F')
+			v = v * 16 + d - 'A' + 10
+		else
+			return -1
+	}
+	return v
+}
+
+// Whether the game's chat shows this character (docs/notes/I18N-SCRIPTS.md; the app's smartchat/reply.rs
+// shown() is the same list): the Steam client draws UTF-8 chat with system fonts, one character at a time
+// with no shaping or right to left, so Latin (every accent), Greek, Cyrillic, Chinese, Japanese, Korean and
+// the usual punctuation show; emoji and other symbols, Arabic, Hebrew, Thai, Devanagari, Georgian,
+// Armenian, loose combining marks and anything past U+FFFF don't
+bool:game_char(cp)
+{
+	if ((cp >= 0x20 && cp <= 0x7E) || (cp >= 0xA0 && cp <= 0xAC) || (cp >= 0xAE && cp <= 0x2FF) || (cp >= 0x370 && cp <= 0x52F))
+		return true
+	if ((cp >= 0x1E00 && cp <= 0x1EFF) || (cp >= 0x2010 && cp <= 0x2027) || (cp >= 0x2030 && cp <= 0x203A) || (cp >= 0x20A0 && cp <= 0x20BF) || cp == 0x2116 || cp == 0x2122)
+		return true
+	if ((cp >= 0x3000 && cp <= 0x312F) || (cp >= 0x3130 && cp <= 0x318F) || (cp >= 0x31F0 && cp <= 0x31FF) || (cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x4E00 && cp <= 0x9FFF))
+		return true
+	return (cp >= 0xAC00 && cp <= 0xD7A3) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFE30 && cp <= 0xFE4F) || (cp >= 0xFF01 && cp <= 0xFF9F) || (cp >= 0xFFE0 && cp <= 0xFFE6)
 }
 
 // What the model wrote, made safe to say: one line, no quotes or commands, not too long
@@ -23511,6 +23705,44 @@ public cmd_selftest()
 			new bool:ok = l > 0 && lang_guard_ok(l)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s guard %s: %d distress phrases caught", ok ? "PASS" : "FAIL", GL[i], l > 0 ? g_LangGuardN[l] : 0)
+		}
+	}
+	// a model's answer as the game's chat can show it (json_string): every letter of the scripts it draws kept
+	// byte for byte, \u escapes read, emoji and scripts it can't draw left out, never half a letter at the end
+	{
+		static const JS[][] = { "schön gespielt^"", "привет, как дела?^"", "你好，打得不错^"", "ナイス！ ㅋㅋㅋ 잘했어^"",
+			"sch\u00f6n \u0434\u0430^"", "nice \ud83d\udd25 shot^"", "gg ^xF0;^x9F;^x94;^xA5; wp^"", "a\nb\tc^"", "مرحبا ok^"", "z\u200bz^"" }
+		static const JE[][] = { "schön gespielt", "привет, как дела?", "你好，打得不错", "ナイス！ ㅋㅋㅋ 잘했어",
+			"schön да", "nice  shot", "gg  wp", "a b c", " ok", "zz" }
+		for (new i = 0; i < sizeof JS; i++)
+		{
+			new out[64]
+			json_string(JS[i], out, charsmax(out))
+			new bool:ok = bool:equal(out, JE[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s json text ^"%s^" -> ^"%s^"", ok ? "PASS" : "FAIL", JS[i], out)
+		}
+		// (a buffer too small for the next letter: the letter isn't half written)
+		new small[6]
+		json_string("abпри^"", small, charsmax(small))
+		new bool:sok = bool:equal(small, "abп")
+		sok ? pass++ : fail++
+		server_print("[selftest] %s json text into 5 bytes -> ^"%s^" (%d bytes)", sok ? "PASS" : "FAIL", small, strlen(small))
+	}
+	// a line longer than the game's say keeps is typed in parts: at a space, or on a letter's edge
+	{
+		static const SP[][] = { "short line", "раз два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать",
+			"我们先去A点看看情况然后再决定要不要转点你们跟紧我别乱跑好不好啊兄弟们" }
+		for (new i = 0; i < sizeof SP; i++)
+		{
+			new line[LANG_LINE], rest[LANG_LINE]
+			copy(line, charsmax(line), SP[i])
+			new bool:more = say_split(line, 60, rest, charsmax(rest))
+			new joined[LANG_LINE * 2]
+			formatex(joined, charsmax(joined), "%s%s%s", line, more && i < 2 ? " " : "", rest)
+			new bool:ok = strlen(line) <= 60 && (i == 0 ? !more : more) && utf8_whole(line) && utf8_whole(rest) && equal(joined, SP[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s say parts (60 bytes) ^"%s^" | ^"%s^"", ok ? "PASS" : "FAIL", line, rest)
 		}
 	}
 	// how lines are read

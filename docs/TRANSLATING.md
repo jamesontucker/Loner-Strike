@@ -61,7 +61,8 @@ Bots type and understand every language above. Three things per language, all in
   `[sections]` and the same conditions before the `|`, the text written as a native pub player
   of that country would type it (not translated word for word; local slang, crude where the
   English is). A section or line a language doesn't have falls back to English. UTF-8, up to
-  100 characters and 180 bytes a line. Check with `python3 scripts/botchat-lint.py --lang <lang>`.
+  100 characters and 180 bytes a line (the game's chat takes about 104 bytes of a bot's line, so a
+  longer one is typed in two parts, split at a space). Check with `python3 scripts/botchat-lint.py --lang <lang>`.
 - **How bots of that language type:** `botchat/<lang>/style.ini`: `[_laugh]` (their "lol"),
   `[_word]` ("bro"), `[_short]` text-speak (`спасибо=спс`), `[_city]` and `[_job_kid|teen|young|mid|old]`
   (the made-up life a bot answers "where u from" with), `[_hobby]` (`wc3=варик`) and `[_fmt]`
@@ -77,8 +78,17 @@ The server's settings (Bots page, Talking): `gm_botlang` (auto = the app's langu
 `gm_botlang_mix` (percent from elsewhere) and `gm_botlang_other`. A bot answers in the language
 the person wrote in when it speaks it, else in its own or now and then broken English
 (`gm_botchat_langs` shows who speaks what). `gm_botchat_selftest` has a few lines per language.
-The trained chat model only answers in the languages `gm_ai_model_langs` lists (`en`); its prompt
-gets ` · lang <code>` on the `[card]` line for any other.
+AI Conversation answers in the language the bot speaks: in a game, the person's when the bot speaks it
+(above), told to the model as ` · lang <code>` on the `[card]` line; in the app (Career's Locker room,
+co-op, Try it) the language the person wrote in, or the app's when the line doesn't tell ("gg", "ok").
+Each model writes only the languages the catalog lists for it (`gm_ai_model_langs` in a game: Light
+`en`; Full `en zh-CN de es pt-BR uk pl ru`); any other gets the written lines. Its reply keeps every
+letter the game's chat draws (Latin with accents, Greek, Cyrillic, Chinese, Japanese, Korean); a reply
+with emoji or a script the game can't draw (docs/notes/I18N-SCRIPTS.md) isn't used. A reply is checked
+in its own language too: the tables' insults and kys lines put it in English for the filters, and a
+reply in another language than the bot's is replaced by the written line. Said on the mic, it goes to
+the voice in that language (gm_botvoice: the native voices speak en de es pt fr it ru zh ja ko); other
+languages are typed.
 
 ### Rules for translators
 
