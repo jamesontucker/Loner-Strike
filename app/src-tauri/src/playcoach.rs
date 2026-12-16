@@ -1139,6 +1139,8 @@ async fn api_why(UrlPath((id, round)): UrlPath<(String, usize)>) -> Reply {
                     events: reasons.iter().map(|x| crate::smartchat::reply::plain(&x.2, 120)).collect(),
                     rude: false,
                     lobby: "normal".into(),
+                    // (the question is the app's, in English; the coach answers in the app's language when the model writes it)
+                    lang: crate::smartchat::coach_lang(),
                     ..Default::default()
                 }
                 .tidy();

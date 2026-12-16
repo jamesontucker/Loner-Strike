@@ -22,7 +22,7 @@ const STATE = { mode: "classic", map: "de_dust2", nav: 1, career: 0, navbatch: 0
 const LIVE = { online: true, state: STATE, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], players: [], presets: [], events: [], me: {} };
 export const ai = (have: boolean, o: object = {}) => ({
   enabled: false, model: "full", supported: true, download: null, status: { state: "off", reason: null, running: null, trial: false },
-  models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "Qwen 4B" : "Qwen 1.5B", size: id === "full" ? 2.6e9 : 1.1e9, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id })),
+  models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "Qwen 4B" : "Qwen 1.5B", size: id === "full" ? 2.6e9 : 1.1e9, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id, langs: id === "full" ? ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"] : ["en"] })),
   choice: { current: "full", tiers: ["light", "full"].map((tier) => ({ tier, model: tier, name: tier, size: tier === "full" ? 2.6e9 : 1.1e9, downloaded: have, recommended: tier === "full", slow: false })) },
   ...o,
 });

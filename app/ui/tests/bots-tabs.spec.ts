@@ -183,3 +183,43 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   await page.clock.runFor(60_000);
   expect(tryCalls(posts, at)).toEqual([]);
 });
+
+// The languages the chosen model writes, under its name: Full lists them; Light says English, and that other
+// languages get the written replies; on Linux with the app in Chinese, Japanese or Korean, that the Linux game can't show that chat
+test("AI Conversation: Full lists the languages it writes", async ({ page }) => {
+  const { errors } = await open(page, { ai: ai(true, AI_ON("ready")) });
+  await tab(page, "AI & voice").click();
+  const langs = block(page, "AI Conversation").locator(".sc-langs");
+  await expect(langs).toHaveCount(1);
+  await expect(langs).toHaveText(/^Writes English, Simplified Chinese, German, Spanish, Brazilian Portuguese, Ukrainian, Polish,? and Russian\.$/);
+  await shot(page, "ai-langs-full");
+  expect(errors).toEqual([]);
+});
+
+test("AI Conversation: Light writes English, the rest get written replies", async ({ page }) => {
+  const tiers = ["light", "full"].map((tier) => ({ tier, model: tier, name: tier, size: 1e9, downloaded: true, recommended: false, slow: false }));
+  const { errors } = await open(page, { ai: ai(true, { ...AI_ON("ready"), model: "light", choice: { current: "light", tiers } }) });
+  await tab(page, "AI & voice").click();
+  await expect(block(page, "AI Conversation").locator(".sc-langs")).toHaveText("Writes English. Players chatting in other languages get the usual written replies.");
+  await shot(page, "ai-langs-light");
+  expect(errors).toEqual([]);
+});
+
+test.describe("on Linux", () => {
+  test.use({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" });
+  test("AI Conversation: with the app in Chinese, the Linux game can't show that chat", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("ls.lang", "zh-CN"));
+    const { errors } = await open(page, { ai: ai(true, AI_ON("ready")) });
+    await page.locator(".bots-tabs [role=tab]").nth(1).click();
+    await expect(page.locator(".sc-langs")).toHaveCount(2);
+    await expect(page.locator(".sc-langs").last()).toHaveText("The Linux game can't show Chinese, Japanese or Korean chat.");
+    await shot(page, "ai-langs-linux-zh");
+    expect(errors).toEqual([]);
+  });
+  test("AI Conversation: in English on Linux, no note", async ({ page }) => {
+    const { errors } = await open(page, { ai: ai(true, AI_ON("ready")) });
+    await tab(page, "AI & voice").click();
+    await expect(page.locator(".sc-langs")).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+});
