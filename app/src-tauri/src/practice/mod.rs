@@ -511,6 +511,45 @@ struct JumpReq {
     key: String,
 }
 
+/// The jump throw block's marker lines: the shared "// >>> Loner-Strike: ... (start)" format, so
+/// removing Loner-Strike from the game (setup::record::without_our_blocks) takes it out too.
+pub const JT_START: &str = "// >>> Loner-Strike: jump throw (start)";
+pub const JT_END: &str = "// <<< Loner-Strike: jump throw (end)";
+/// The markers 1.2 betas wrote (no colon, no start/end): still taken out wherever the block is.
+pub const JT_LEGACY_START: &str = "// >>> Loner-Strike jump throw";
+pub const JT_LEGACY_END: &str = "// <<< Loner-Strike jump throw";
+
+/// userconfig.cfg's text with the jump throw block on `key` (empty: no block). Both marker styles
+/// are taken out first; everything else, line endings included, stays as it was.
+pub fn jumpthrow_text(old: &str, key: &str) -> String {
+    let (text, _) = crate::playvoice::strip_block_of(old, JT_LEGACY_START, JT_LEGACY_END);
+    let block: Vec<String> = if key.is_empty() {
+        vec![]
+    } else {
+        vec!["alias +ls_jt \"+jump;-attack\"".into(), "alias -ls_jt \"-jump\"".into(), format!("bind \"{key}\" \"+ls_jt\"")]
+    };
+    crate::playvoice::with_block_of(&text, &block, JT_START, JT_END)
+}
+
+/// Puts the jump throw block in (or takes it out of) `dir`'s userconfig.cfg. The file is read and
+/// written byte for byte (Latin-1), so a config saved in any encoding keeps its other lines; a file
+/// that can't be read is an error, never taken as empty.
+pub fn set_jumpthrow(dir: &std::path::Path, key: &str) -> Result<(), String> {
+    let p = dir.join("userconfig.cfg");
+    let old = match crate::sys::read_latin1(&p) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(e) => return Err(crate::i18n::Msg::new("practice.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the jump throw key wasn't changed.").arg("reason", &e).en()),
+    };
+    let new = jumpthrow_text(&old, key);
+    if new == old {
+        return Ok(());
+    }
+    crate::safety::before("Practice", "Changed userconfig.cfg", &p);
+    crate::sys::make_writable(&p);
+    crate::sys::write_latin1_atomic(&p, &new).map_err(|e| crate::i18n::Msg::new("practice.couldntSaveJumpThrow", "Couldn't save the jump throw key in userconfig.cfg ({{reason}}).").arg("reason", &e).en())
+}
+
 /// A jump throw key in the player's own config, with their consent (the app launches this game;
 /// a server plugin never binds a client's keys): `alias +ls_jt "+jump;-attack"` etc. in
 /// userconfig.cfg, kept in a marked block so it can be taken out again.
@@ -522,31 +561,7 @@ async fn api_jumpthrow(State(st): State<Shared>, headers: HeaderMap, Json(req): 
     let Some(g) = st.local_game() else { return answer(Err(no_game())) };
     answer(
         work(move || {
-            let p = g.dir.join("userconfig.cfg");
-            let old = std::fs::read_to_string(&p).unwrap_or_default();
-            let mut kept: Vec<&str> = vec![];
-            let mut skip = false;
-            for l in old.lines() {
-                if l.trim() == "// >>> Loner-Strike jump throw" {
-                    skip = true;
-                    continue;
-                }
-                if l.trim() == "// <<< Loner-Strike jump throw" {
-                    skip = false;
-                    continue;
-                }
-                if !skip {
-                    kept.push(l);
-                }
-            }
-            let mut out = kept.join("\n");
-            if !key.is_empty() {
-                if !out.is_empty() && !out.ends_with('\n') {
-                    out.push('\n');
-                }
-                out += &format!("// >>> Loner-Strike jump throw\nalias +ls_jt \"+jump;-attack\"\nalias -ls_jt \"-jump\"\nbind \"{key}\" \"+ls_jt\"\n// <<< Loner-Strike jump throw\n");
-            }
-            crate::sys::write_atomic(&p, out.as_bytes()).map_err(|e| e.to_string())?;
+            set_jumpthrow(&g.dir, &key)?;
             Ok(json!({"ok": true, "key": key}))
         })
         .await,
@@ -616,6 +631,42 @@ mod tests {
         assert_eq!(v["spawns"].as_array().unwrap().len(), 1);
         assert!(v["plants"].as_array().unwrap().is_empty());
         assert_eq!(read_placed(t, None)["plants"][0]["site"], "b");
+    }
+
+    #[test]
+    fn jumpthrow_keeps_the_players_lines_and_replaces_both_marker_styles() {
+        let old = "bind \"x\" \"say hi\"\r\n// >>> Loner-Strike jump throw\r\nbind \"v\" \"+ls_jt\"\r\n// <<< Loner-Strike jump throw\r\nname \"J\u{f6}rg\"\r\n";
+        let new = jumpthrow_text(old, "mouse4");
+        assert_eq!(new, "bind \"x\" \"say hi\"\r\nname \"J\u{f6}rg\"\r\n// >>> Loner-Strike: jump throw (start)\r\nalias +ls_jt \"+jump;-attack\"\r\nalias -ls_jt \"-jump\"\r\nbind \"mouse4\" \"+ls_jt\"\r\n// <<< Loner-Strike: jump throw (end)\r\n");
+        // set again: one block, on the new key
+        let again = jumpthrow_text(&new, "v");
+        assert_eq!(again.matches("(start)").count(), 1);
+        assert!(again.contains("bind \"v\" \"+ls_jt\"") && !again.contains("mouse4"));
+        // cleared: only the player's lines
+        assert_eq!(jumpthrow_text(&again, ""), "bind \"x\" \"say hi\"\r\nname \"J\u{f6}rg\"\r\n");
+    }
+
+    #[test]
+    fn jumpthrow_keeps_a_config_that_isnt_utf8_byte_for_byte() {
+        let dir = std::env::temp_dir().join(format!("ls-jt-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("userconfig.cfg");
+        // an older Windows editor's Latin-1 "J\xf6rg" and "Ol\xe1": not valid UTF-8
+        let mine: &[u8] = b"name \"J\xf6rg\"\nbind \"k\" \"say Ol\xe1\"\nsensitivity 2.5\n";
+        std::fs::write(&p, mine).unwrap();
+        set_jumpthrow(&dir, "v").unwrap();
+        let after = std::fs::read(&p).unwrap();
+        assert!(after.starts_with(mine), "the player's lines must stay byte for byte");
+        assert!(String::from_utf8_lossy(&after[mine.len()..]).contains("bind \"v\" \"+ls_jt\""));
+        set_jumpthrow(&dir, "").unwrap();
+        assert_eq!(std::fs::read(&p).unwrap(), mine);
+        // a folder where the file should be can't be read: an error, nothing written
+        let d2 = dir.join("sub");
+        std::fs::create_dir_all(d2.join("userconfig.cfg")).unwrap();
+        assert!(set_jumpthrow(&d2, "v").is_err());
+        assert!(d2.join("userconfig.cfg").is_dir());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
 

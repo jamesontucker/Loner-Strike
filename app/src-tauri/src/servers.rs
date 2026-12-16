@@ -2182,13 +2182,100 @@ fn copy_navs(e: &Entry) {
 /// Bot navigation that came into this computer's game since its servers started (the nav pack):
 /// into every server running here now. A map a server loaded without a nav is loaded again for
 /// its bots by the plugin once the file is there (gamemodes.sma task_learn_guard; H3, c13 Arch
-/// bench). Servers on other machines get them with their next upload (sync_files).
+/// bench). A map a server is playing on a nav of its own waits for its next map change (navs::
+/// Loaded, S-035): the bot brain's next save of its map knowledge would overwrite the pack's.
+/// Servers on other machines get them with their next upload (sync_files), which waits the same way.
 pub fn send_new_navs() {
     let running: Vec<String> = with_runs(|r| r.procs.keys().cloned().collect());
     for e in load().into_iter().filter(|e| e.remote.is_none() && e.ready && running.contains(&e.id)) {
         let sent = crate::navs::copy_to_server(&e, None, true);
         if !sent.sent.is_empty() {
             eprintln!("nav pack: {} got {}", e.name, sent.sent.join(", "));
+        }
+        if !sent.waiting.is_empty() {
+            eprintln!("nav pack: {} is playing {}: sent at its next map change", e.name, sent.waiting.join(", "));
+            navs_wait(&e.id, &sent.waiting);
+        }
+    }
+}
+
+/// What a server has loaded, for sending navs (navs::Loaded).
+pub fn loaded_map(e: &Entry) -> crate::navs::Loaded {
+    if !running(&e.id) {
+        return crate::navs::Loaded::Stopped;
+    }
+    match current_map(e) {
+        Some(m) if !m.is_empty() => crate::navs::Loaded::Map(m),
+        _ => crate::navs::Loaded::Unknown,
+    }
+}
+
+/// Maps waiting to go into servers running here (navs::Loaded), by server id, and whether the
+/// thread that sends them is on (both under the one lock, so a map noted as it ends isn't missed).
+static NAVS_WAITING: Mutex<NavsWaiting> = Mutex::new(NavsWaiting { maps: None, sending: false });
+
+struct NavsWaiting {
+    maps: Option<HashMap<String, std::collections::BTreeSet<String>>>,
+    sending: bool,
+}
+/// How often the waiting maps are tried, and the longest they're tried for (after that, a
+/// server's next start sends them, or the next nav pack run).
+const NAVS_RETRY_EVERY: Duration = Duration::from_secs(15);
+const NAVS_WAIT_MOST: Duration = Duration::from_secs(12 * 3600);
+
+/// Notes `maps` as waiting for server `id` (one on this computer) to play another map.
+pub fn navs_wait(id: &str, maps: &[String]) {
+    if maps.is_empty() || get(id).is_none_or(|e| e.remote.is_some()) {
+        return;
+    }
+    let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
+    w.maps.get_or_insert_with(HashMap::new).entry(id.to_string()).or_default().extend(maps.iter().map(|m| m.to_lowercase()));
+    if !w.sending {
+        w.sending = true;
+        std::thread::spawn(send_waiting_navs);
+    }
+}
+
+/// Tries the waiting maps every few seconds: each goes in once its server plays another map;
+/// a server that stopped gets them at its start. Ends when nothing waits, or after NAVS_WAIT_MOST.
+fn send_waiting_navs() {
+    let until = Instant::now() + NAVS_WAIT_MOST;
+    loop {
+        std::thread::sleep(NAVS_RETRY_EVERY);
+        let now: Vec<(String, Vec<String>)> = {
+            let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
+            let list = w.maps.get_or_insert_with(HashMap::new);
+            if list.is_empty() || Instant::now() >= until {
+                list.clear();
+                w.sending = false;
+                return;
+            }
+            list.iter().map(|(id, maps)| (id.clone(), maps.iter().cloned().collect())).collect()
+        };
+        for (id, maps) in now {
+            let mut still = Vec::new();
+            if let Some(e) = get(&id).filter(|e| e.ready && e.remote.is_none() && running(&e.id)) {
+                for m in &maps {
+                    let s = crate::navs::copy_to_server(&e, Some(m), true);
+                    if !s.sent.is_empty() {
+                        eprintln!("nav pack: {} got {} (after a map change)", e.name, s.sent.join(", "));
+                    }
+                    still.extend(s.waiting);
+                }
+            }
+            let mut w = NAVS_WAITING.lock().unwrap_or_else(|p| p.into_inner());
+            let list = w.maps.get_or_insert_with(HashMap::new);
+            // (only the maps tried now: one noted meanwhile stays)
+            if let Some(left) = list.get_mut(&id) {
+                for m in &maps {
+                    if !still.iter().any(|x| x.eq_ignore_ascii_case(m)) {
+                        left.remove(m);
+                    }
+                }
+                if left.is_empty() {
+                    list.remove(&id);
+                }
+            }
         }
     }
 }

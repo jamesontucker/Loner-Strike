@@ -1306,6 +1306,8 @@
     "builtinId": "That id belongs to a built-in drill: pick another.",
     "cantDelete": "Built-in drills can't be deleted.",
     "communityId": "Drills from Community keep their own id: save yours under another one.",
+    "couldntReadUserconfig": "Couldn't read userconfig.cfg ({{reason}}), so the jump throw key wasn't changed.",
+    "couldntSaveJumpThrow": "Couldn't save the jump throw key in userconfig.cfg ({{reason}}).",
     "failed": "That didn't work.",
     "libraryReadOnly": "Lineups from the library can't be changed. Save your own throw to change it.",
     "nameTaken": "That name is taken.",
