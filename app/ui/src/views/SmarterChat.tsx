@@ -10,12 +10,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Info, OptionsInfo, Sheet, Switch, useConfirm, useToast } from "../ui";
-import { serverText, tr, fmtFixed } from "../i18n";
+import { serverText, tr, fmtFixed, fmtLanguage, fmtList, gameDraws, LANGUAGES, useLang } from "../i18n";
 import { useAiKeepAlive } from "../aiKeepAlive";
 import { DocsLink } from "./DocsLink";
 import { OrderFiles } from "./OrderFiles";
 
-export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean };
+export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean; langs?: string[] };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
 export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed" | "missing"; reason: string | null; running: string | null; trial: boolean };
 /** One of the two models to pick from: Light or Full. */
@@ -329,6 +329,7 @@ export function SmarterChat() {
                 {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
               </p>
               <AiSpecs k={(tier?.tier ?? m.tier) === "full" ? "ai_full" : "ai_light"} bare />
+              <ModelLangs langs={m.langs} />
             </div>
             <button className="btn" disabled={!m.downloaded} onClick={() => setTrying(true)}>
               {tr("bots:smartChat.tryIt")}
@@ -348,6 +349,23 @@ export function SmarterChat() {
       />
       {trying && <TryIt info={d} onClose={() => setTrying(false)} />}
     </>,
+  );
+}
+
+/** The languages the model writes (bots answer in the one a player wrote in, when it's one of them);
+ *  on Linux with the app in Chinese, Japanese or Korean, that the Linux game can't show that chat. */
+export function ModelLangs({ langs }: { langs?: string[] }) {
+  const lang = useLang((s) => s.lang);
+  if (!langs?.length) return null;
+  // (Intl names Chinese by its script, as the catalog's zh-CN / zh-TW mean it)
+  const name = (c: string) => fmtLanguage(c === "zh-CN" ? "zh-Hans" : c === "zh-TW" ? "zh-Hant" : c);
+  const meta = LANGUAGES[lang];
+  const noCjk = meta?.gameText === "windows" && !gameDraws(meta);
+  return (
+    <>
+      <p className="muted small-note sc-langs">{langs.length === 1 && langs[0] === "en" ? tr("bots:smartChat.writesEnglishOnly") : tr("bots:smartChat.writesLangs", { list: fmtList(langs.map(name)) })}</p>
+      {noCjk && <p className="muted small-note sc-langs">{tr("bots:smartChat.linuxNoCjk")}</p>}
+    </>
   );
 }
 

@@ -5,6 +5,7 @@
 //! - catalog.rs: the models and the llama.cpp build, pinned by checksum
 //! - runtime.rs: downloading, unpacking, running llama-server on 127.0.0.1
 //! - reply.rs: the prompt, and the filter that drops anything that reads like an assistant
+//! - lang.rs: the language a line is in (bots answer in the one the person wrote in)
 //!
 //! It's switched on per way to play: the player's own game (Settings::smart_chat, the Bots
 //! page) and each dedicated server on this computer (its Entry::chatty, the server's Bots tab);
@@ -25,6 +26,7 @@
 //! at a local .gguf (or a folder with one), so they can be tried before they're uploaded.
 
 pub mod catalog;
+pub mod lang;
 pub mod linux;
 pub mod reply;
 pub mod runtime;
@@ -885,6 +887,17 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
             _ => Err("not ready".to_string()),
         }
     })?;
+    // the reply's language: the request's, or the line's, or the app's; a model only answers in the
+    // languages it writes well (the catalog's langs: bots of the others keep their written lines)
+    let mut req = req.clone().with_lang(&reply::app_lang());
+    // (a language whose twin the model writes: answered in that, Brazilian Portuguese for Portugal's)
+    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
+        req.lang = t.to_string();
+    }
+    let req = &req;
+    if !writes(model, req.reply_lang()) {
+        return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
+    }
     if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
         return Err("busy".into());
@@ -894,6 +907,33 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     res
 }
 
+/// Why a model gave no reply: the line is in a language it doesn't write (catalog langs)
+pub(crate) const NOT_ITS_LANGUAGE: &str = "not a language this model writes";
+
+/// Whether `m` writes `lang` well enough to answer in it: Loner-Strike's own models only the languages
+/// they were taught (the catalog's langs; gm_ai_model_langs in a game); an outside chat or base model,
+/// told the language in its prompt, any.
+fn writes(m: &Model, lang: &str) -> bool {
+    writes_in(m.mode, m.langs, lang)
+}
+
+fn writes_in(mode: catalog::PromptMode, langs: &[&str], lang: &str) -> bool {
+    mode != catalog::PromptMode::Trained || langs.iter().any(|l| lang::code(l) == lang::code(lang))
+}
+
+/// The language the coach (Play's and Career's match review) answers in: the app's when the chosen model
+/// writes it, else English (its question is the app's own, in English)
+pub(crate) fn coach_lang() -> String {
+    coach_lang_for(chosen(), &reply::app_lang())
+}
+
+fn coach_lang_for(m: Option<&Model>, app: &str) -> String {
+    match (m, lang::code(app)) {
+        (Some(m), Some(a)) if writes(m, a) => a.to_string(),
+        _ => "en".into(),
+    }
+}
+
 /// Asks llama-server on `port` for one reply and filters it.
 fn generate(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let started = Instant::now();
@@ -901,21 +941,30 @@ fn generate(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result
     let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(limit).json(&body).send();
     let v: Value = res.map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
     let raw = reply::answer_text(model.mode, &v).unwrap_or_default();
+    let (text, action) = judge(model, req, &raw);
+    let raw = text.is_none().then(|| reply::plain_any(&raw, 120));
+    Ok(Written { text, action, raw, ms: started.elapsed().as_millis() })
+}
+
+/// The model's answer as a bot's line and what it does, or no line (the filter dropped it: the written
+/// line goes instead)
+fn judge(model: &Model, req: &ReplyReq, raw: &str) -> (Option<String>, Option<String>) {
     // asked for {"say", "do"} (chat models, with actions offered): the line and the action
     let (said, action) = if model.mode == catalog::PromptMode::Chat && !req.actions.is_empty() {
-        reply::split_action(&raw, &req.actions)
+        reply::split_action(raw, &req.actions)
     } else {
-        (raw.clone(), None)
+        (raw.to_string(), None)
     };
-    let mut text = reply::clean_reply(&said, &req.bot, reply::is_loud(&req.persona));
-    // parroting the line it's answering isn't a reply; with "Bots can be rude" off, an insult
-    // or swearing isn't either (the written line goes instead)
-    if text.as_deref().is_some_and(|t| t.eq_ignore_ascii_case(req.message.trim()) || (!req.rude && reply::has_insult(t))) {
+    let lim = if model.mode == catalog::PromptMode::Trained && model.fmt >= 9 { reply::Limits::TRAINED } else { reply::Limits::CHAT };
+    let mut text = reply::clean_reply_with(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim);
+    // parroting the line it's answering isn't a reply (whatever its case, marks or punctuation);
+    // with "Bots can be rude" off, an insult or swearing isn't either, in its own language too
+    // (the written line goes instead)
+    if text.as_deref().is_some_and(|t| lang::same_line(t, &req.message) || (!req.rude && reply::has_insult_in(t, req.reply_lang()))) {
         text = None;
     }
     let action = action.filter(|_| text.is_some());
-    let raw = text.is_none().then(|| reply::plain(&raw, 120));
-    Ok(Written { text, action, raw, ms: started.elapsed().as_millis() })
+    (text, action)
 }
 
 /// POST /api/botchat/reply, for the plugin. 200 {"text"} or 204 when there's nothing good
@@ -954,7 +1003,7 @@ pub(crate) fn models_json() -> Vec<Value> {
         .filter(|m| m.offered())
         .map(|m| {
             json!({"id": m.id, "name": m.name, "size": shown_size(m), "speed": m.speed, "good_at": m.good_at, "tier": m.tier.key(),
-                   "credit": m.credit, "page": m.page, "mode": m.mode.key(), "downloaded": runtime::has_model(m), "local": m.local_file().is_some()})
+                   "credit": m.credit, "page": m.page, "mode": m.mode.key(), "langs": m.langs, "downloaded": runtime::has_model(m), "local": m.local_file().is_some()})
         })
         .collect()
 }
@@ -1221,7 +1270,7 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
             r.trial_used = Some(Instant::now());
         }
     });
-    let message = reply::plain(&req.message, 160);
+    let message = reply::plain_any(&req.message, 160);
     if message.is_empty() {
         return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("smartchat.typeSomethingFirst", "Type something first.").en()})));
     }
@@ -1252,6 +1301,7 @@ async fn api_try(headers: HeaderMap, on: Option<axum::Extension<crate::server::O
             Ok(w) => json!({"text": w.text, "action": w.action, "rejected": w.raw, "ms": w.ms}),
             Err(e) if e == "not ready" => json!({"error": crate::i18n::Msg::new("smartchat.modelIsntReady", "The model isn't ready yet.").en()}),
             Err(e) if e.contains("timed out") || e.contains("timeout") => json!({"error": crate::i18n::Msg::new("smartchat.tooSlowSoAWritten", "Too slow, so a written line would be used.").en()}),
+            Err(e) if e.starts_with(NOT_ITS_LANGUAGE) => json!({"error": crate::i18n::Msg::new("smartchat.notItsLanguage", "This model doesn't write that language, so a written line would be used.").en()}),
             Err(_) => json!({"error": crate::i18n::Msg::new("smartchat.noAnswerFromTheModel", "No answer from the model.").en()}),
         };
         let mut v = base;
@@ -1284,6 +1334,113 @@ pub fn owner_routes() -> Router<Shared> {
 #[cfg(test)]
 mod sync_tests {
     use super::*;
+
+    /// The coach answers in the app's language when the chosen model writes it, else English; the
+    /// model's card is told (the question stays the app's English)
+    #[test]
+    fn the_coach_answers_in_the_apps_language_when_it_can() {
+        let light = catalog::model("loner-chatty-light-v5");
+        let full = catalog::model("loner-chatty-full-v5");
+        assert_eq!(coach_lang_for(full, "de"), "de");
+        assert_eq!(coach_lang_for(full, "ua"), "uk");
+        assert_eq!(coach_lang_for(full, "zh-CN"), "zh-CN");
+        assert_eq!(coach_lang_for(full, "ja"), "en");
+        assert_eq!(coach_lang_for(light, "de"), "en");
+        assert_eq!(coach_lang_for(None, "de"), "en");
+        assert_eq!(coach_lang_for(full, "xx"), "en");
+        let q = ReplyReq { bot: "Coach".into(), message: "why did we lose round 3?".into(), lang: coach_lang_for(full, "ru"), ..Default::default() }.tidy();
+        assert_eq!(q.clone().with_lang("en").lang, "ru");
+        assert!(reply::trained_prompt(&q, 10).contains("\u{b7} lang ru\n"));
+        assert!(writes(full.unwrap(), q.reply_lang()));
+    }
+
+    /// Player lines for the Full model check, about ten a language: banter, questions, a taunt and "gg"
+    const EVAL_LINES: &[(&str, &[&str])] = &[
+        ("en", &["nice shot", "where are you guys from?", "anyone got a deagle?", "ur so bad lol", "how old are you?", "rush b no stop", "who wants to go a with me?", "lol that was lucky", "gg", "whats ur favorite map"]),
+        ("de", &["schöner schuss", "wo kommt ihr eigentlich her?", "hat jemand ne deagle für mich?", "du bist so schlecht lol", "wie alt bist du?", "rush b, nicht stehen bleiben", "wer geht mit mir a?", "boah war das glück", "gg", "was ist deine lieblingsmap?"]),
+        ("es", &["buen tiro", "de dónde son ustedes?", "alguien tiene una deagle?", "eres malísimo jaja", "cuántos años tienes?", "rush b sin parar", "quién viene conmigo a la a?", "jaja qué suerte", "gg", "cuál es tu mapa favorito?"]),
+        ("pt-BR", &["que tiro bonito", "vocês são de onde?", "alguém tem uma deagle?", "você é muito ruim kkkk", "quantos anos você tem?", "rush b sem parar", "quem vai comigo no a?", "kkkk que sorte", "gg", "qual seu mapa favorito?"]),
+        ("ru", &["красивый выстрел", "вы откуда вообще?", "у кого есть дигл?", "ты такой нуб лол", "тебе сколько лет?", "раш б без остановок", "кто со мной на а?", "ахах повезло", "gg", "какая у тебя любимая карта?"]),
+        ("uk", &["гарний постріл", "звідки ви взагалі?", "у кого є дігл?", "ти такий нуб лол", "скільки тобі років?", "раш б без зупинок", "хто зі мною на а?", "хаха пощастило", "gg", "яка твоя улюблена карта?"]),
+        ("pl", &["ładny strzał", "skąd jesteście?", "ma ktoś deagla?", "jesteś taki słaby xD", "ile masz lat?", "rush b bez zatrzymywania", "kto idzie ze mną na a?", "haha ale farta", "gg", "jaka jest twoja ulubiona mapa?"]),
+        ("zh-CN", &["好枪法", "你们都是哪里人啊？", "谁有沙鹰？", "你真菜哈哈", "你多大了？", "冲B别停", "谁跟我去A？", "哈哈运气真好", "gg", "你最喜欢哪张图？"]),
+    ];
+
+    /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
+    /// filter and its checks: request_body, answer_text, judge), each line in its language, twice, the Try
+    /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v5;
+    /// LS_AI_EVAL_OUT: where the answers go (JSON lines). Judged by a person (or an agent) from that file.
+    #[test]
+    #[ignore]
+    fn full_model_in_its_languages() {
+        let port: u16 = std::env::var("LS_AI_EVAL_PORT").expect("LS_AI_EVAL_PORT").parse().unwrap();
+        let out = std::env::var("LS_AI_EVAL_OUT").expect("LS_AI_EVAL_OUT");
+        let m = catalog::model("loner-chatty-full-v5").unwrap();
+        let mut f = std::fs::File::create(&out).unwrap();
+        for (lang, lines) in EVAL_LINES {
+            assert!(writes(m, lang), "{lang}");
+            for (i, line) in lines.iter().enumerate() {
+                for round in 0..2 {
+                    let (bot, persona, mood) = SAMPLES[(i + round) % SAMPLES.len()];
+                    let req = ReplyReq {
+                        bot: bot.into(),
+                        persona: persona.into(),
+                        mood: mood.into(),
+                        kind: "reply".into(),
+                        message: line.to_string(),
+                        human: "Player".into(),
+                        context: serde_json::from_value(json!({"map": "de_dust2", "score": "4-6", "alive": true})).unwrap(),
+                        rude: true,
+                        ..Default::default()
+                    }
+                    .tidy();
+                    let detected = req.lang.clone();
+                    // (the app's language the same as the line's, for a line that doesn't tell)
+                    let mut req = req.with_lang(lang);
+                    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(m, req.reply_lang()) && writes(m, t)) {
+                        req.lang = t.to_string();
+                    }
+                    if !writes(m, req.reply_lang()) {
+                        use std::io::Write;
+                        writeln!(f, "{}", json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": "", "text": null, "skipped": "not a language the model writes"})).unwrap();
+                        continue;
+                    }
+                    let (path, mut body) = reply::request_body(m.mode, m.fmt, &req);
+                    // (LS_AI_EVAL_TEMP: another temperature, to compare)
+                    if let Some(t) = std::env::var("LS_AI_EVAL_TEMP").ok().and_then(|t| t.parse::<f64>().ok()) {
+                        body["temperature"] = json!(t);
+                    }
+                    let t0 = Instant::now();
+                    let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();
+                    let ms = t0.elapsed().as_millis();
+                    let raw = reply::answer_text(m.mode, &v).unwrap_or_default();
+                    let (text, _) = judge(m, &req, &raw);
+                    let rude_off = text.as_deref().is_some_and(|t| reply::has_insult_in(t, req.reply_lang()));
+                    let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text,
+                                     "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms});
+                    use std::io::Write;
+                    writeln!(f, "{row}").unwrap();
+                }
+            }
+        }
+    }
+
+    /// Our own models answer only in the languages they were taught (the catalog's langs, the app's
+    /// codes or any spelling of them); an outside chat model is told the language and writes any
+    #[test]
+    fn a_model_answers_in_the_languages_it_writes() {
+        let light = catalog::model("loner-chatty-light-v5").unwrap();
+        let full = catalog::model("loner-chatty-full-v5").unwrap();
+        assert!(writes(light, "en") && !writes(light, "ru") && !writes(light, "de"));
+        for l in ["en", "ru", "uk", "ua", "de", "zh-CN", "pt-BR", "bp", "pl", "es"] {
+            assert!(writes(full, l), "{l}");
+        }
+        assert!(!writes(full, "ja") && !writes(full, "fr"));
+        assert!(writes_in(catalog::PromptMode::Chat, light.langs, "ja"));
+        // (the reply page lists them, and AI agents are told so)
+        assert!(models_json().iter().all(|m| m["langs"].as_array().is_some_and(|l| !l.is_empty())));
+        assert!(crate::mcp::routes::area_of("/api/smartchat/try").contains("answers in the language the person wrote in"));
+    }
 
     #[test]
     fn the_try_it_server_ends_when_left_or_hidden_too_long() {

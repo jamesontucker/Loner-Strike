@@ -78,8 +78,8 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
         m if m <= -2 => "sulking",
         _ => "normal",
     };
-    // (this prompt only goes to the local model, and its answer is shown here, never put into the
-    // game: what people typed keeps its language, S-016)
+    // (what people typed keeps its language, S-016; the reply comes in the language the line is
+    // in, or the app's when the line doesn't tell: smartchat/lang.rs)
     use crate::smartchat::reply::{plain, plain_any};
     let mut events: Vec<String> = memories.iter().take(4).map(|m| plain_any(m, 120)).collect();
     events.push(format!("{} {feel}", p.name));
@@ -99,7 +99,6 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
             rude: true,
             lobby: "normal".into(),
             memory: said_before(c, who, person),
-            any_language: true,
             ..Default::default()
         }
         .tidy(),
@@ -258,8 +257,8 @@ mod tests {
         assert_eq!((labels.len(), feels.len()), (2, 2));
     }
 
-    /// S-016: the Locker room's prompt keeps the language people typed in (it only goes to the
-    /// local model), while a game's request stays plain ASCII
+    /// S-016: the Locker room's prompt keeps the language people typed in, and the bot answers in
+    /// it; a game's request keeps its language too, and names the language the bot answers in
     #[test]
     fn the_locker_rooms_prompt_keeps_every_language() {
         let c = super::super::new_career("c-talk-any", "cstrike", 1);
@@ -270,12 +269,18 @@ mod tests {
         let p = crate::smartchat::reply::trained_prompt(&r, 10);
         assert!(p.contains("you>Celery: привет, как дела? ну\n") && p.contains("Kev>team: schön gespielt"), "{p}");
         assert_eq!(request(&c, "celery", &"я".repeat(300), &[], &[]).unwrap().message.chars().count(), 160);
-        // a game's request (the plugin's JSON) can't ask for that: always ASCII
-        let game: crate::smartchat::reply::ReplyReq = serde_json::from_value(json!({"bot": "Nap", "message": "schön", "history": ["<a> привет"], "any_language": true})).unwrap();
+        // the reply's language is the line's: Russian here, told to the trained model's card
+        assert_eq!(r.lang, "ru");
+        assert!(p.contains("\u{b7} lang ru\n"), "{p}");
+        // a line that doesn't tell ("gg") leaves it to the app's language
+        let gg = request(&c, "celery", "gg", &[], &[]).unwrap();
+        assert_eq!(gg.lang, "");
+        assert_eq!(gg.with_lang("de").lang, "de");
+        // a game's request (the plugin's JSON) keeps its language too, and names the bot's
+        let game: crate::smartchat::reply::ReplyReq = serde_json::from_value(json!({"bot": "Nap", "message": "schön\u{7}", "history": ["<a> привет"], "lang": "ua"})).unwrap();
         let game = game.tidy();
-        assert!(!game.any_language);
-        assert_eq!((game.message.as_str(), game.history.len()), ("schn", 1));
-        assert_eq!(game.history[0], "<a>");
+        assert_eq!((game.message.as_str(), game.history.len(), game.lang.as_str()), ("schön", 1, "uk"));
+        assert_eq!(game.history[0], "<a> привет");
     }
 
     /// R-019: the trained model's prompt for a Locker room reply is the Locker room: the channel, the
