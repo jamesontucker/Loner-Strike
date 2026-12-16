@@ -2385,6 +2385,7 @@
       "noSuchProfileToDelete": "There's no saved profile called \"{{name}}\".",
       "notASwitch": "\"{{word}}\" isn't a switch: switches start with - (like -bounce 4).",
       "notAllowed": "{{switch}} can't be used here: {{why}}",
+      "paramsBadSmooth": "info_compile_parameters' smooth isn't a number of degrees from 0 to 180, so the profile's is used.",
       "paramsBspOff": "The map's info_compile_parameters turns BSP off, so no map would be made. Set Map (BSP) to Normal on it.",
       "paramsCsgOff": "The map's info_compile_parameters turns CSG off, so nothing would be compiled. Set Brushes (CSG) to Normal on it.",
       "paramsLeakOnly": "The map's info_compile_parameters asks BSP for a leak-only run, which makes no map. Set Map (BSP) to Normal on it.",

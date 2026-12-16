@@ -180,7 +180,7 @@
 
 // ---- compile settings in the map -----------------------------------------------------------
 
-@PointClass size(-8 -8 -8, 8 8 8) color(255 255 255) = info_compile_parameters : "Compile settings kept in the map, read by each compiler stage (any editor or compiler of this family uses them). In this editor, compile profiles do the same from the Compile panel; settings here win. Leave a stage on Normal unless you mean to skip it."
+@PointClass size(-8 -8 -8, 8 8 8) color(255 255 255) = info_compile_parameters : "Compile settings kept in the map, read by each compiler stage (any editor or compiler of this family uses them). In this editor, compile profiles do the same from the Compile panel; settings here win, and a setting left on Default stays as the compile would have it without this entity (the profile's switch, or the compiler's own default). Leave a stage on Normal unless you mean to skip it."
 [
 	hlcsg(choices) : "Brushes (CSG)" : 1 : "The first stage. It must run." =
 	[
@@ -190,49 +190,49 @@
 	[
 		1 : "Normal"
 	]
-	hlvis(choices) : "Visibility (VIS)" : 2 : "Off skips it (the whole map is drawn everywhere)." =
+	hlvis(choices) : "Visibility (VIS)" : 2 : "Off skips it (the whole map is drawn everywhere). Default: as the compile profile says (Normal; Full with -full, Fast with -fast)." =
 	[
 		0 : "Off"
 		1 : "Fast"
 		2 : "Normal"
 		3 : "Full"
 	]
-	hlrad(choices) : "Lighting (RAD)" : 1 : "Off skips it (the map is drawn fully bright)." =
+	hlrad(choices) : "Lighting (RAD)" : 1 : "Off skips it (the map is drawn fully bright). Default: as the compile profile says (Normal; Extra with -extra)." =
 	[
 		0 : "Off"
 		1 : "Normal"
 		2 : "Extra (smoother)"
 	]
-	bounce(integer) : "Light bounces" : 8 : "How many times light bounces off walls (0 to 100)."
-	smooth(integer) : "Smooth corners under (degrees)" : 50 : "Corners sharper than this aren't lit smoothly."
-	dscale(string) : "Direct light strength" : "1" : "1 is normal."
-	chop(integer) : "Light sample size" : 64 : "Units per lighting patch on walls (smaller is finer and slower)."
-	texchop(integer) : "Texture light sample size" : 32 : "Units per patch on faces that give off light."
-	ambient(string) : "Ambient light (r g b, 0 to 1)" : "0 0 0" : "Light everywhere, even in the darkest corner."
-	cliptype(choices) : "Collision shape" : 4 : "How the compiler builds what players bump into." =
+	bounce(integer) : "Light bounces" : 8 : "How many times light bounces off walls (1 to 100). Empty: the compile profile's -bounce, or 8 (12 with Extra lighting)."
+	smooth(integer) : "Smooth corners under (degrees)" : 50 : "Corners sharper than this aren't lit smoothly (1 to 180). Empty: the compile profile's -smooth, or 50."
+	dscale(string) : "Direct light strength" : "1" : "1 is normal. Empty: 1."
+	chop(integer) : "Light sample size" : 64 : "Units per lighting patch on walls (smaller is finer and slower). Empty: the compile profile's -chop, or 64."
+	texchop(integer) : "Texture light sample size" : 32 : "Units per patch on faces that give off light. Empty: the compile profile's -texchop, or 32."
+	ambient(string) : "Ambient light (r g b, 0 to 1)" : "0 0 0" : "Light everywhere, even in the darkest corner. Empty or 0 0 0: the compile profile's -ambient, or none."
+	cliptype(choices) : "Collision shape" : 2 : "How the compiler builds what players bump into. Default: the compile profile's -cliptype, or Simple, the compiler's own default (its help text says Legacy, but Simple is what it uses). Precise stops floaty ramps." =
 	[
-		4 : "Legacy (default)"
-		3 : "Precise (no floaty ramps)"
 		2 : "Simple"
+		3 : "Precise (no floaty ramps)"
+		4 : "Legacy"
 		1 : "Normalized"
 		0 : "Smallest"
 	]
-	noclipeconomy(choices) : "Save collision nodes" : 1 : "Leave out collision nobody can reach." =
+	noclipeconomy(choices) : "Save collision nodes" : 0 : "Leave out collision nobody can reach. Default: the compile profile's -clipeconomy, or No." =
 	[
-		1 : "Yes"
 		0 : "No"
+		1 : "Yes"
 	]
-	noskyclip(choices) : "Collision on sky" : 0 : "Whether sky brushes block players." =
+	noskyclip(choices) : "Collision on sky" : 0 : "Whether sky brushes block players. Default: the compile profile's -noskyclip, or Yes." =
 	[
 		0 : "Yes (blocks)"
 		1 : "No"
 	]
-	verbose(choices) : "Long log" : 0 : "More detail in the compile log." =
+	verbose(choices) : "Long log" : 0 : "More detail in the compile log. Default: as the compile profile says (No unless it has -verbose)." =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
-	estimate(choices) : "Show time left" : 0 : "Time estimates in the log." =
+	estimate(choices) : "Show time left" : 0 : "Time estimates in the log. Default: as the compile profile says (No unless it has -estimate; the Linux compiler shows them anyway)." =
 	[
 		0 : "No"
 		1 : "Yes"
