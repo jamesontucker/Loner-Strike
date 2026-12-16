@@ -70,6 +70,19 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Mg6 AI replies also timed out at 5 s (g5: 143 ms median) - recheck in the quiet gate.
 - **Coordinator rule (2026-12-16 ~12:00):** no cargo or Playwright of mine on the PC while any voice gate runs. F:\gpu-lock left free for the
   AI-langs agent's Full-model check. Next: AI-langs tip + B8 merged, then ONE quiet voice gate (Mg/Bo/Rno + a non-English AI reply check).
+- **chatcut-120 tip e51a32696 (ai-langs agent, 2026-12-16: the Russian all-chat line cut after 33 bytes in integration's check; on cut13-120
+  9288be7a4).** **Bench client only, not the game.** standin.py / voiceclient.py read --cmds as latin-1 and split with
+  str.splitlines(), which also ends a line at U+0085 (NEL) and strips U+00A0: Russian "х" is D1 85, so a line was sent in two
+  commands, the first ending in half a letter (the game drops its last byte as the "closing quote"; gm_botchat's remove_quotes,
+  seeing no closing quote, kept the opening one), the second an unknown command. say_team lines without "х" arrived whole.
+  Fix e51a32696: standin.cmd_lines splits bytes at \n only (ASCII spaces trimmed, an unfinished line waits for the next read),
+  both clients use it; the stand-in's console can't stop it any more (a cp1252 console crashed the old one on a Russian line);
+  voiceclient's chat pattern takes ReGameDLL's SayText (empty name field: it saw no chat at all before). Test
+  scripts/career-night-tests/test_standin.py (3 cases). **Real path checked** on a headless PC server (copy of zz-upd, -nomaster
+  +sv_lan 1, 127.0.0.1:27481, in a build slot, removed after): the same say lines from the old and the fixed stand-in, received by a
+  third client: old -> "пацаны, как дела у вас?" (40 bytes, the rest lost), fixed -> the whole 77-byte line ("... хорошо всё? Рома
+  тут"), English whole from both. A real client sends `say "..."` as one string command, as the fixed stand-in does: not cut.
+  Integration's PC copies (S:\ls-agents\integration\aibench) need the two scripts again.
 - **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
   All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
   8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
