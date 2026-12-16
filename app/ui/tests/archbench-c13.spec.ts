@@ -43,3 +43,11 @@ test("H1: Host with no game at all still says it needs the game", async ({ page 
   await expect(page.getByTestId("host-not-set-up")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("P1: Mods lists Practice with the built-in modes", async ({ page }) => {
+  const { errors } = await open(page, { section: "mods" });
+  const card = page.locator(".mod-name", { hasText: /^Practice/ }).first();
+  await expect(card).toBeVisible();
+  await expect(card).toContainText(/Built.in/);
+  expect(errors).toEqual([]);
+});
