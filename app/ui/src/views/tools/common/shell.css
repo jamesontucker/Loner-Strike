@@ -53,3 +53,5 @@ html[data-tools-focus] .ps-main { height: max(480px, calc(100vh - 100px)); }
 .tools-focus-bar-actions { margin-inline-start: auto; display: inline-flex; gap: 8px; }
 .tools-focus-bar-actions + .tools-focus-pill { margin-inline-start: 0; }
 .test-in-play-wrap { display: inline-flex; }
+/* off, it still reads (3:1 on every studio's header, the empty Weapon Studio's included) */
+.btn.test-in-play:disabled { opacity: .8; }

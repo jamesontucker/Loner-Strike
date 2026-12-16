@@ -48,7 +48,13 @@ test("a missing sprite: live checks, Project panel, and Playtest refuses", async
   // game anyway: under test the compile, map install and .res routes refuse a real Half-Life
   // install, studio::guard_real_game; a spec that really installs needs the dev server's
   // LS_TEST_GAME on a copy, e.g. a sim server's folder.)
+  // (B-W4, c13: the game comes first. A dev server whose LS_TEST_GAME isn't one of this computer's
+  // installs or chosen game folders has no game to play in, and says that; the missing-sprite text
+  // itself is checked in assets.rs, playtest_refuses_a_missing_sprite.)
   const pt = await api(page, "/api/tools/compile/start", { preset: "fast", install: true });
-  expect(pt.error).toContain("Playtest stopped");
-  expect(pt.error).toContain(SPRITE);
+  if (/couldn't find either/.test(pt.error)) expect(pt.error).toContain("Counter-Strike 1.6 or Condition Zero");
+  else {
+    expect(pt.error).toContain("Playtest stopped");
+    expect(pt.error).toContain(SPRITE);
+  }
 });

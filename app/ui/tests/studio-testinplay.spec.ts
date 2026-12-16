@@ -38,7 +38,7 @@ test("Creature Studio: starts a mode that uses the creature; with creatures in t
   await open(page, "creatures");
   // (the in-page Apply to game is folded into Test in Play)
   await expect(page.getByRole("button", { name: /Apply to game/ })).toHaveCount(0);
-  // Runner is in Last Stand's waves on the test game
+  // Runner is in Last Stand's waves (its built-in round table when the test game's waves.ini has no [laststand])
   await page.locator(".cs-item", { hasText: "Runner" }).first().click();
   await expect(head(page).locator(".test-in-play-wrap")).toHaveAttribute("title", /starts Last Stand's waves/);
   await button(page).click();
@@ -61,9 +61,10 @@ test("Creature Studio: starts a mode that uses the creature; with creatures in t
 test("Creature Studio: a type no mode or map uses says so", async ({ page }) => {
   await page.route("**/api/tools/creatures/live", (r) => r.fulfill({ json: { running: false } }));
   await open(page, "creatures");
-  await page.locator(".cs-item", { hasText: "Hound" }).first().click();
+  // (Sentry: Last Stand's own rounds bring hounds, snarks and bosses, so those are used)
+  await page.locator(".cs-item", { hasText: "Sentry" }).first().click();
   await expect(button(page)).toBeDisabled();
-  await expect(head(page).locator(".test-in-play-wrap")).toHaveAttribute("title", /No mode or map uses hound yet/);
+  await expect(head(page).locator(".test-in-play-wrap")).toHaveAttribute("title", /No mode or map uses turret yet/);
 });
 
 test("focus mode: the focus bar has Test in Play (the header is hidden there)", async ({ page }) => {
