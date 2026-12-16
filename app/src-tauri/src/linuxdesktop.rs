@@ -284,7 +284,8 @@ mod tests {
         // the packages' entry is Loner-Strike.desktop (tauri.conf productName), the AppImage's its own
         assert_eq!(format!("{}.desktop", app_id(false)), "Loner-Strike.desktop");
         assert_eq!(format!("{}.desktop", app_id(true)), APPIMAGE_ENTRY);
-        let template = include_str!("../linux/loner-strike.desktop");
+        // (a checkout with Windows line endings still has the same lines)
+        let template = include_str!("../linux/loner-strike.desktop").replace("\r\n", "\n");
         assert!(template.contains(&format!("StartupWMClass={PACKAGE_APP_ID}\n")), "{template}");
         assert!(template.contains("Exec={{exec}} %u") && template.contains(&format!("MimeType={SCHEME_MIME};")));
         let e = appimage_entry("/home/p/Apps/Loner Strike $1.AppImage").unwrap();
