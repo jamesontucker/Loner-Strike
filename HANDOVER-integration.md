@@ -70,6 +70,22 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Mg6 AI replies also timed out at 5 s (g5: 143 ms median) - recheck in the quiet gate.
 - **Coordinator rule (2026-12-16 ~12:00):** no cargo or Playwright of mine on the PC while any voice gate runs. F:\gpu-lock left free for the
   AI-langs agent's Full-model check. Next: AI-langs tip + B8 merged, then ONE quiet voice gate (Mg/Bo/Rno + a non-English AI reply check).
+- **Merged after (2026-12-16 afternoon):** fix-ai-langs-120 375c663a7 -> d21688e2f, 3705cb3e0 -> d6fb138ce, 2bf1d34df -> 9288be7a4 (ledger
+  conflicts only, both sides kept); benchlang-120 (aibench writes typed lines UTF-8; voiceclient passes their bytes, standin.py's cmd
+  encodes latin-1 and a Russian line crashed it) -> 8a5b82923, 949d03c78; specfix2-120 (bots-tabs: language names are the browser's,
+  Chromium on Windows says "Chinese (Simplified)"/"Portuguese (Brazil)"; on close only keep-alives may be recorded before the stop) -> 5e8487e06.
+  **CPU gates on d21688e2f:** side 24/24 + 36/36, plugins 36/37, install-built 105/47/0, tsc 0, cargo 2207 / only the 5 known, MCP ok,
+  fake 919 passed / 15 failed (the 12 deck + the 3 bots-tabs fixed in specfix2), deck 12/12, walk 75/75, site 24/24.
+- **B8 brain:** ls-120cut13-r2 6c3138e3 (5.30.0.2475-dev); mp-r2b8.dll 30606551...0a7b (PC F:\ls-dev\r2b8\brain-r2b8.dll), cs-r2b8.so
+  7ca57b46...e01a (Debian 11 Docker), both checked against SHA256SUMS. vgx.ps1 now takes -Brain (the voice gates ran on cut12b's dll before).
+- **Quiet voice gate g7 (B8 dll, plugins at d6fb138ce: gm_botchat 8C3CB858EBF9, gm_botvoice CE038B6294B6; 13:14-13:37, nothing else of
+  mine on the PC):** silent orders 0 in all three. First answer said ones: Mg7 1.47 s (4 of 7 said), Bog7 1.42 s (9 of 14), Rnog7 1.38 s
+  (12 of 14); every typed first answer was a "mic never" bot or a busy channel (by design). Mg7 AI replies median 1.16 s (g6 5.0 s).
+  selftest 1131 / 0. **Lang7c** (Full v5, 8 langs, gm_botlang ru + mix 50 de, typed ru/de lines): Russian bots answer Russian, German
+  ones German ("го, я с тобой", "ok ich pass auf deinen rücken auf", "тут", "bin b"); a bot that doesn't speak the line's language answers
+  in its own (speak_lang, by design); with gm_botlang en (Lang7b) every answer was English, as designed. Open lead: one all-chat Russian
+  line from the bench client reached the server cut after 33 bytes with its opening quote ("кто у нас лучше все), say_team lines of 60
+  bytes arrived whole; not seen with a real client yet.
 - **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
   All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
   8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
