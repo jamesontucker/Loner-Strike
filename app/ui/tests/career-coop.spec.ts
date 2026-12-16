@@ -139,6 +139,22 @@ test.describe("the host", () => {
     await page.getByRole("alertdialog").getByRole("button", { name: "Close and join" }).click();
     await expect.poll(() => h.posts.filter(([, b]) => b.do === "rejoin").map(([, b]) => !!b.restart)).toEqual([false, true]);
   });
+
+  test("a solo night the bots play never polls the co-op panel (S-034)", async ({ page }) => {
+    const view = fixture("simulating");
+    let coopReads = 0;
+    const handle = (path: string, post: boolean) => {
+      if (!path.startsWith("/api/career")) return undefined;
+      if (path === "/api/career") return fixture("list");
+      if (path.endsWith("/coop")) return post ? { ok: true } : (coopReads++, { on: false });
+      return view;
+    };
+    await open(page, { section: "career", handle });
+    await expect(page.locator(".career-playing").first()).toBeVisible();
+    // (past the rejoin row's 4 s poll: nothing asked for the co-op panel, a whole career load)
+    await page.waitForTimeout(5000);
+    expect(coopReads).toBe(0);
+  });
 });
 
 /** The friend's app: the clans they play in, one clan's view through the host's app */

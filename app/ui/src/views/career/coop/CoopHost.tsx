@@ -279,21 +279,36 @@ function RejoinRow({ busy, rejoin }: { busy: boolean; rejoin: () => Promise<void
 /** A co-op night on the hidden server now (Week's simulating panel): Join the night, for the host's
  *  game after a crash or a first start too slow for it to join by itself */
 export function CoopRejoin({ view, n }: { view: View; n: Night }) {
-  const id = view.career.id;
+  // (a solo night, or co-op off: nothing to join, so the co-op panel, a whole career load, isn't
+  // polled while the bots play: S-034)
+  const on = !!(view.career as { coop?: { on?: boolean } }).coop?.on;
+  if (n.how !== "coop" || !on) return null;
+  return <CoopRejoinRow id={view.career.id} n={n} />;
+}
+
+/** CoopRejoin on a co-op night: the host's panel, polled for the night's server */
+function CoopRejoinRow({ id, n }: { id: string; n: Night }) {
   const { v, load } = useHost(id, 4000);
   const { rejoin, busy } = useDo(id, load);
-  if (n.how !== "coop" || !v?.server || v.server.night !== n.id) return null;
+  if (!v?.server || v.server.night !== n.id) return null;
   return <RejoinRow busy={busy("rejoin")} rejoin={rejoin} />;
 }
 
 /** Tonight's card on Week: the ready check, the swap prompt, then the co-op night on the hidden server */
 export function CoopTonight({ view, n, openTab }: { view: View; n: Night; setView: (v: View) => void; openTab: TabProps["openTab"] }) {
-  const { t } = useT("coop");
-  const id = view.career.id;
+  // (co-op off, or the night played: nothing shows, so the co-op panel isn't polled: S-034. The
+  // career's view is loaded again by itself, so co-op turned on shows here then)
   const on = !!(view.career as { coop?: { on?: boolean } }).coop?.on;
-  const { v, load } = useHost(id, on ? 4000 : 60000);
+  if (!on || n.state === "done") return null;
+  return <CoopTonightCard id={view.career.id} n={n} openTab={openTab} />;
+}
+
+/** CoopTonight with co-op on: the host's panel, polled for the ready check and the night */
+function CoopTonightCard({ id, n, openTab }: { id: string; n: Night; openTab: TabProps["openTab"] }) {
+  const { t } = useT("coop");
+  const { v, load } = useHost(id, 4000);
   const { act, rejoin, busy } = useDo(id, load);
-  if (!on || !v || !v.on || n.state === "done") return null;
+  if (!v || !v.on) return null;
   const r = v.ready?.night === n.id ? v.ready : null;
   const five = v.friends.filter((f) => f.player && !f.player.bench);
   if (!five.length && !r) return <p className="rooms-small rooms-dim coop-tonight-note">{t("tonight.noneInFive")}</p>;
