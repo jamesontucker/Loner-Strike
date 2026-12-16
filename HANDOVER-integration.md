@@ -1279,6 +1279,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   (bot_ls_doctrine isn't exposed). Details: COVERAGE.md rows d2-rt-*, rt-*; NEEDS-A-PERSON.md has the in-game checks. Test
   DLL F:\ls-retake\mp-rt4.dll (= 3c093fc7 code).
 
+- **Bot voices in their own languages (voicelangs agent, 2026-12-15): voicelangs-120 tip e59e3c68d** (for c13) (13 commits on
+  cut13-120 9b44475dd, incl. voiceack's turns.rs; worktree ~/loner-strike-voicelangs; PC S:\ls-agents\voicelangs2; local, not
+  pushed). The user picked version B of ~/Desktop/loner-voice-langs ("B sounds better, fix those bugs"). **Pack 2d** pinned in
+  botvoice/pack.rs: dl.lonerstrike.com/voices/gm_botvoice-2d.zip, 104,183,895 B, **sha256 c44e20f11dd431b0a0c8871c8fd1cdb1216a161ab12b989e0a467bc0c231ad31**
+  (uploaded upload-only, public download sha checked; ~/loner-strike-sim/voices-upload/gm_botvoice-2d/upload.sh; 2c stays on the
+  mirror). 2c + 201 invented native voices (de 26, zh 25, it 24, es 23, fr 23, ja 23, ko 20, ru 19, pt 18; voices.ini 6th field
+  "native"; pt-BR/pt-PT and zh-CN/zh-TW share one cast each) + their made-ahead lines (5,661 takes Whisper-checked; 176 new
+  lines.ini lines). **ls-tts:** the SAY language field is now the line's language code from gm_botchat (plain ASCII no longer
+  means English); unspoken languages answer ERR "bots don't speak <code> aloud"; speech.rs spoken forms (text-speak in full,
+  English place names respelled per language from two Whisper rounds, laughs; slang/swearing kept); syllables for every script
+  (no more "no usable take" on short Russian/CJK lines); `--spoken`. **Plugins:** botvoice_say(.., lang) /
+  botvoice_plan(.., ack, lang); native-cast pick (a stored non-native voice is picked again, pinned.ini card voices never);
+  lines in unspoken languages never asked live (typed; stat "in a language bots don't speak aloud"); MAX_LINES 320.
+  **App:** /api/botvoice `spoken`, the Bot voices block says which languages bots speak aloud; pin_all writes pinned.ini;
+  a game keeps pinned.ini; 2c -> 2d move test. **Numbers** (live ls-tts path, 2080 Ti, Whisper small told the language, 12 lines
+  x 3 voices per language, same scoring both sides): clean 271/432 -> 389/432, refused takes 53 -> 1, median 523 -> 472 ms,
+  p90 790 -> 767; every native voice x 4 lines 802/804; English 28 -> 33/36; pl tr uk lv cs nl sv hu: 0/12 clean today each, now
+  typed. **Tests:** ls-tts cargo 21 ok (Windows); app botvoice 32, mcp:: 86, voice:: 48, mcp_route_coverage ok, the_built_pack_unpacks
+  (LS_PACK_ZIP=2d) ok; Playwright bot-voices/career-more-people/server-bot-voices 46 ok; amxxpc gm_botvoice + gm_botchat clean.
+  In game (hidden server copy, -nomaster +sv_lan 1): German bots all on the German cast, lines told "german"; Polish lines typed;
+  pinned bots keep their card voice. **Merge notes:** gm_botchat/gm_botvoice natives gained a trailing lang param (after
+  voiceack's ack); main.rs Speaker uses `said` for turns::size_of. Notes: ~/loner-strike-sim/HANDOVER-voices.md (2026-12-15).
 ## Queued for c12 (post-c11 items, nothing merged)
 - **Death Race brain for c13 (track A, tenth agent, 2026-12-15): branch ls-deathrace-c13, final tip 82312fc0** (for c13) (local only,
   worktree ~/regamedll-drace-c13). ls-120cut12 53c71439 + a210-a219 (10 commits). Every change is gated by LsDraceOn / Death Race CT;
