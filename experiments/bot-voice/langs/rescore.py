@@ -4,7 +4,7 @@
 # Same rule for every set (before and after alike). Writes each file back with ok/final/first_ok updated.
 import sys, json, os, shutil
 sys.path.insert(0, 'S:/ls-agents/voicelangs2')
-from vlc2 import cer, end_ok
+from vlc2 import cer, end_ok, norm
 import subprocess
 W = 'S:/ls-agents/voicelangs2'
 SPOKEN = {'en', 'de', 'es', 'fr', 'it', 'ru', 'ja', 'ko', 'pt-BR', 'pt-PT', 'zh-CN', 'zh-TW'}
@@ -29,7 +29,8 @@ def check(t, j):
     c = min(cer(x, t['heard'], wc) for x in refs); e = any(end_ok(x, t['heard'], wc) for x in refs)
     if c > 0.5: why.append('words off (cer %.2f)' % c)
     if not e: why.append('end missing')
-    if t['lang_heard'] != wc and t['p_target'] < 0.2: why.append(f"heard as {t['lang_heard']}")
+    short = len(norm(j['expect'], wc)) <= 6
+    if t['lang_heard'] != wc and t['p_target'] < 0.2 and not short and not (j.get('english_ok') and t['lang_heard'] == 'en'): why.append(f"heard as {t['lang_heard']}")
     t['cer'] = round(c, 2); t['end_ok'] = e; t['ok'] = not why; t['why'] = '; '.join(why)
     return not why
 

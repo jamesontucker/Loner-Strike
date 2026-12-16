@@ -22,5 +22,6 @@ try {
   $env:CMAKE_GENERATOR="Ninja"; $env:CARGO_TARGET_DIR="$r\tv"
   "--- vulkan build $(Get-Date -f HH:mm)"
   cmd /c "cargo build --release --features vulkan 2>&1" | Select -Last 6 | %{"$_"}
-  if (Test-Path "$r\tv\release\ls-tts.exe") { Copy-Item -Force "$r\tv\release\ls-tts.exe" "$r\ls-tts-vk-new.exe"; "built $r\ls-tts-vk-new.exe $([int]((Get-Item $r\ls-tts-vk-new.exe).Length/1KB)) KB" }
+  # (a name of its own: the made-ahead lines' workers may be using ls-tts-vk-new.exe)
+  if (Test-Path "$r\tv\release\ls-tts.exe") { Copy-Item -Force "$r\tv\release\ls-tts.exe" "$r\ls-tts-vk-final.exe"; "built $r\ls-tts-vk-final.exe $([int]((Get-Item $r\ls-tts-vk-final.exe).Length/1KB)) KB" }
 } finally { Remove-Item -Recurse -Force "F:\ls-buildslots\$slot"; "slot released $(Get-Date -f HH:mm)" }

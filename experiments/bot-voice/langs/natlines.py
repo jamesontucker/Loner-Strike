@@ -111,6 +111,6 @@ ACCEPT = {'gg': ['gg', 'g g', 'gege', 'ge ge', 'gg.', 'jiji', 'gee gee', 'ジー
           'ok': ['ok', 'okay', 'okey', 'oké', 'okej', 'oquei', '오케이', 'オーケー', 'オッケー', 'окей', 'ок', 'OK'],
           'lol': ['lol', 'lul', 'lool', 'лол', 'LOL'], 'okay': ['ok', 'okay', 'okey', 'OK'], 'nice': ['nice', 'nais', 'najs', 'найс', 'ナイス', '나이스']}
 jobs = [dict(id=c['id'], set='pack', lang=c['code'], code=c['code'], whisper=WCODE[c['code']], voice=c['voice'], line=c['line'], text=c['text'], expect=c['text'],
-             accept=ACCEPT.get(norm(c['text']), [])) for c in clips]
+             accept=ACCEPT.get(norm(c['text']), []), english_ok='_' not in c['line']) for c in clips]
 json.dump(dict(exe=EXE, voices=W + '/voices-after', port=51995, lsv_dir=W + '/packlines', jobs=jobs), open(W + '/jobs_pack.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(jobs), 'pack jobs')

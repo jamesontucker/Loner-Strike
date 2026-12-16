@@ -95,7 +95,10 @@ try:
             if s['clipped_samples'] > 24: why.append('clipping')
             if c > 0.5: why.append('words off (cer %.2f)' % c)
             if not e: why.append('end missing')
-            if det != wc and pt < 0.2: why.append(f'heard as {det}')
+            # (an English game phrase in another language's voice, "nice try", "gg": heard as English is right)
+            # (a word or two, "jo", "ok": half a second is too little for Whisper's language guess)
+            short = len(norm(j['expect'], wc)) <= 6
+            if det != wc and pt < 0.2 and not short and not (j.get('english_ok') and det == 'en'): why.append(f'heard as {det}')
             info.update(s, lang_heard=det, p_lang=round(pd, 2), p_target=round(pt, 2), heard=h, cer=round(c, 2), end_ok=e, ok=not why, why='; '.join(why))
             f = f"{OUT}/{j['id']}_t{k}.ogg"; open(f, 'wb').write(ogg); info['file'] = os.path.basename(f); tries.append(info); log(j['id'], info)
             sc = len(why) * 10 + c
