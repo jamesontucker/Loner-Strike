@@ -21,8 +21,32 @@
   Sleep 500
 !macroend
 
+; An install over an older one (an upgrade, an app update, a reinstall) copies this version's files over the old
+; ones but doesn't remove what this version no longer ships: 1.1.0's plugins/configs/gamemodes/help.txt and
+; linux/* stayed, after an uninstall too, and setup laid the stale help.txt into the game again. So the app's own
+; resource folders (tauri.conf.json bundle > resources) go first, and only in a folder that holds an install of
+; Loner-Strike (its program and its catalog): never the install folder as a whole (it can be a folder of the
+; person's, D:\Games), never the app's data (%LOCALAPPDATA%\gg.lonerstrike.app, %APPDATA%), never a game.
+!macro LS_CLEAR_OLD_RESOURCES
+  ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+  ${AndIf} ${FileExists} "$INSTDIR\catalog\components.json"
+    DetailPrint "Removing the previous version's mod files..."
+    RMDir /r "$INSTDIR\plugins"
+    RMDir /r "$INSTDIR\mods"
+    RMDir /r "$INSTDIR\catalog"
+    RMDir /r "$INSTDIR\windows\hamsandwich"
+    RMDir "$INSTDIR\windows"
+    RMDir /r "$INSTDIR\linux\ls-control"
+    RMDir /r "$INSTDIR\linux\ls-voice"
+    RMDir /r "$INSTDIR\linux\ls-intent"
+    RMDir /r "$INSTDIR\linux\ls-tts"
+    RMDir "$INSTDIR\linux"
+  ${EndIf}
+!macroend
+
 !macro NSIS_HOOK_PREINSTALL
   !insertmacro LS_STOP_HELPERS
+  !insertmacro LS_CLEAR_OLD_RESOURCES
 !macroend
 
 ; Installed apps shows "Publisher" from the uninstall entry. Tauri writes bundle > publisher there, but the

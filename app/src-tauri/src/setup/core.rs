@@ -492,11 +492,25 @@ pub fn shape_config(base: &str, text: String, mode_ok: &dyn Fn(&str) -> bool, ad
     }
 }
 
+// The game config files this build ships (build.rs lists plugins/configs/gamemodes as the bundle copies it)
+include!(concat!(env!("OUT_DIR"), "/shipped_configs.rs"));
+
+/// A file under the bundled plugins/configs/gamemodes this build doesn't ship: one an older version had, left
+/// in the install folder by an upgrade (the Windows installer doesn't remove what a newer version dropped, like
+/// 1.1.0's help.txt). Not laid into a game, so the stale-file step below takes it out of a game that has it.
+/// (Only the installed app: dev and the tests read the repo, or a test's own folder.)
+pub fn left_over_config(rel: &str) -> bool {
+    !cfg!(debug_assertions) && !SHIPPED_CONFIGS.contains(&rel)
+}
+
 pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &BTreeSet<String>) -> Result<(), String> {
     let cfg_src = ctx.res.join("plugins").join("configs").join("gamemodes");
     let mode_ok = |m: &str| modes.contains(m);
     let mut wanted = BTreeSet::new();
     for (full, rel) in tree(&cfg_src) {
+        if left_over_config(&rel) {
+            continue;
+        }
         let dest = format!("addons/amxmodx/configs/gamemodes/{rel}");
         let base = rel.rsplit('/').next().unwrap_or(&rel).to_string();
         let mode_id = base.split('.').next().unwrap_or("").to_string();
@@ -703,6 +717,19 @@ pub fn binds(rec: &mut Record) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn shipped_configs_list_what_the_bundle_copies() {
+        // (build.rs's list = the repo's plugins/configs/gamemodes, as setup walks it)
+        let root = crate::setup::repo_root().join("plugins").join("configs").join("gamemodes");
+        let mut walked: Vec<String> = crate::setup::foundation::tree(&root).into_iter().map(|(_, r)| r).collect();
+        walked.sort();
+        let listed: Vec<String> = super::SHIPPED_CONFIGS.iter().map(|s| s.to_string()).collect();
+        assert_eq!(listed, walked);
+        assert!(super::SHIPPED_CONFIGS.contains(&"modes.ini"));
+        // 1.1.0's help.txt (gone since the help pages) isn't shipped: an installed app leaves it out
+        assert!(!super::SHIPPED_CONFIGS.contains(&"help.txt"));
+    }
+
     use super::*;
 
     /// The editable files as 0.1.2 shipped them count as Loner-Strike's (its history needed:
