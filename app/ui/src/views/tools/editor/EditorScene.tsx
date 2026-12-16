@@ -61,7 +61,7 @@ import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } 
 import { terrainDown, terrainHover, TerrainOverlay } from "./TerrainTool"; // the terrain tool
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
-import { holdPointer } from "../common/pointerHold";
+import { holdPointer, type Hold } from "../common/pointerHold";
 import { serverText, tr } from "../../../i18n";
 import { RampPreview, rampPointerDown } from "./RampTool"; // surf ramps
 
@@ -1266,6 +1266,11 @@ function Materials({ docId, children }: { docId: number; children: ReactNode }) 
 
 // ---- the gizmo ------------------------------------------------------------------------
 
+/** What the gizmo's end needs of three-stdlib's TransformControls (typed private there, plain
+ *  fields at run time): whether it's dragging, its element, and its own pointerup handler, which
+ *  drops its document listener and ends the drag. */
+type GizmoControls = { dragging: boolean; domElement?: HTMLElement; onPointerUp: (e: PointerEvent) => void };
+
 function Gizmo({ pivot }: { pivot: React.MutableRefObject<THREE.Group | null> }) {
   const tool = useEditor((s) => s.tool);
   const sel = useEditor((s) => s.sel);
@@ -1281,6 +1286,24 @@ function Gizmo({ pivot }: { pivot: React.MutableRefObject<THREE.Group | null> })
   const copying = useRef<Promise<void> | null>(null); // P5
   const copyKey = useRef<string | null>(null); // P5: joins the copy and its move in one undo step
   const rotSnap = useP5((x) => x.rotSnap); // P5
+  // A gizmo drag whose press is lost (Alt+Tab with the button held, a touch or pen the system takes
+  // over, the page hidden): TransformControls only ends on a pointerup, so the picked things kept
+  // following the mouse when it came back, shown moved with no undo step. Lost, it ends and changes
+  // nothing, as a flat view's move does (common/pointerHold.ts; a Shift/Alt-drag's copy, made at
+  // the press, stays, as its own undo step).
+  const controls = useRef<GizmoControls | null>(null);
+  const press = useRef<{ pointerId: number }>({ pointerId: 1 });
+  const hold = useRef<Hold | null>(null);
+  const lost = useRef(false);
+  useEffect(() => {
+    // (TransformControls says it was grabbed without the press: the press's pointer, from the window)
+    const down = (e: PointerEvent) => (press.current = { pointerId: e.pointerId });
+    window.addEventListener("pointerdown", down, true);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      hold.current?.cancel();
+    };
+  }, []);
   const mode = tool === "move" ? "translate" : tool === "rotate" ? "rotate" : tool === "scale" ? "scale" : null;
   const bounds = useMemo(() => selectionBounds(), [sel, brushes, doc]); // eslint-disable-line react-hooks/exhaustive-deps
   const centre = bounds ? mul(add(bounds[0], bounds[1]), 0.5) : null;
@@ -1299,6 +1322,11 @@ function Gizmo({ pivot }: { pivot: React.MutableRefObject<THREE.Group | null> })
     <>
       {ready && (
         <TransformControls
+          ref={(c: unknown) => {
+            controls.current = c as GizmoControls | null;
+            // dev builds: the browser tests find and grab the gizmo
+            if (import.meta.env.DEV) (window as unknown as { __lsGizmo?: unknown }).__lsGizmo = c;
+          }}
           object={ready}
           mode={mode}
           space="local"
@@ -1315,6 +1343,28 @@ function Gizmo({ pivot }: { pivot: React.MutableRefObject<THREE.Group | null> })
             copyKey.current = shiftHeld() || viaAlt ? `copy-${Date.now()}` : null;
             copying.current = copyKey.current ? duplicateWith([0, 0, 0], copyKey.current) : null;
             start.current = { pos: p.position.clone(), q: p.quaternion.clone(), s: p.scale.clone(), centre };
+            const c = controls.current;
+            hold.current?.cancel();
+            hold.current = c?.domElement
+              ? holdPointer(
+                  { pointerId: press.current.pointerId, target: c.domElement },
+                  {
+                    // (TransformControls hears the moves and the let-go on the document itself)
+                    capture: false,
+                    early: true,
+                    end: (up) => {
+                      hold.current = null;
+                      if (up || !c.dragging) return;
+                      lost.current = true;
+                      try {
+                        c.onPointerUp(new PointerEvent("pointerup", { pointerId: press.current.pointerId, button: 0 }));
+                      } finally {
+                        lost.current = false;
+                      }
+                    },
+                  },
+                )
+              : null;
           }}
           onObjectChange={() => {
             const p = pivot.current;
@@ -1334,6 +1384,17 @@ function Gizmo({ pivot }: { pivot: React.MutableRefObject<THREE.Group | null> })
             const st = start.current;
             dragging.current = false;
             if (useEditor.getState().altCopy) useEditor.setState({ altCopy: false });
+            if (lost.current) {
+              // (lost: back where it was, nothing sent)
+              copying.current = null;
+              copyKey.current = null;
+              if (p && st) {
+                p.position.copy(st.pos);
+                p.quaternion.copy(st.q);
+                p.scale.copy(st.s);
+              }
+              return useEditor.setState({ preview: null });
+            }
             if (copying.current) await copying.current; // P5
             copying.current = null;
             const merge = copyKey.current ? { merge: copyKey.current } : {}; // P5: one "Copy" step with the copy
