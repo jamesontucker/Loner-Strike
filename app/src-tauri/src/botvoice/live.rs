@@ -150,6 +150,36 @@ struct Runner {
     no_card: bool,
     /// hosted games that paused live lines while they're busy: the frame time each said
     paused: HashMap<String, f32>,
+    /// when ls-tts, once ready, ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
+    deaths: Vec<Instant>,
+}
+
+/// How often a ready ls-tts that ends by itself (a card driver that lost the device, an out-of-memory kill)
+/// is started again within 10 minutes before it's given up on until no game is hosted
+const RESTARTS_MAX: usize = 3;
+
+/// The ls-tts asked for ended by itself: a ready one is started again (the games get no live address
+/// meanwhile, so bots say pack lines or type: nothing goes unsaid), a card build that went down twice
+/// as the processor build; one that never got ready, or kept ending, is given up on
+fn reap_ended(r: &mut Runner, stop: &mut Vec<Child>, now: Instant) {
+    let Some(x) = r.run.as_mut() else { return };
+    if matches!(x.child.try_wait(), Ok(None)) {
+        return;
+    }
+    let (was_ready, on_card) = (x.ready, x.on_card);
+    // (it ended by itself: stop_child still unties it from the app)
+    stop.extend(r.run.take().map(|x| x.child));
+    r.runs_on = None;
+    r.deaths.retain(|t| now.duration_since(*t) < Duration::from_secs(600));
+    if was_ready && r.deaths.len() < RESTARTS_MAX {
+        r.deaths.push(now);
+        if on_card && r.deaths.len() >= 2 {
+            r.no_card = true;
+        }
+        crate::hostwatch::mark("ls-tts ended by itself: started again");
+    } else {
+        r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
+    }
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -374,12 +404,9 @@ fn tick(st: &Shared) {
             r.no_card = true;
             r.runs_on = None;
         }
+        reap_ended(r, &mut stop, Instant::now());
         if let Some(x) = r.run.as_mut() {
-            if !matches!(x.child.try_wait(), Ok(None)) {
-                // (it ended by itself: stop_child still unties it from the app)
-                stop.extend(r.run.take().map(|x| x.child));
-                r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
-            } else if !x.ready {
+            if !x.ready {
                 if x.started.elapsed() > Duration::from_secs(240) {
                     stop.extend(r.run.take().map(|x| x.child));
                     r.failed = Some("it didn't get ready in 4 minutes".into());
@@ -922,6 +949,75 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // (a stand-in for ls-tts: a program that waits until it's killed)
+    fn sleeper() -> Child {
+        let mut c = if cfg!(windows) {
+            let mut c = std::process::Command::new("cmd");
+            c.args(["/c", "ping -n 60 127.0.0.1 >NUL"]);
+            c
+        } else {
+            let mut c = std::process::Command::new("sleep");
+            c.arg("60");
+            c
+        };
+        c.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        c.spawn().expect("a stand-in process")
+    }
+
+    fn running(ready: bool, on_card: bool) -> Running {
+        Running { child: sleeper(), port: 1, on_card, ready, started: Instant::now(), key: "k".into() }
+    }
+
+    fn kill(r: &mut Runner) {
+        let x = r.run.as_mut().unwrap();
+        x.child.kill().unwrap();
+        x.child.wait().unwrap();
+    }
+
+    #[test]
+    fn ls_tts_that_dies_mid_session_is_started_again() {
+        let mut r = Runner::default();
+        let mut stop = Vec::new();
+        let now = Instant::now();
+        // (still running: left alone)
+        r.run = Some(running(true, true));
+        reap_ended(&mut r, &mut stop, now);
+        assert!(r.run.is_some() && stop.is_empty());
+        // killed once it was ready (a GPU fault): no failure, so the next tick starts it again
+        kill(&mut r);
+        reap_ended(&mut r, &mut stop, now);
+        assert!(r.run.is_none() && r.failed.is_none() && r.deaths.len() == 1 && !r.no_card);
+        // the card build down twice: the processor one next
+        r.run = Some(running(true, true));
+        kill(&mut r);
+        reap_ended(&mut r, &mut stop, now);
+        assert!(r.run.is_none() && r.failed.is_none() && r.no_card);
+        r.run = Some(running(true, false));
+        kill(&mut r);
+        reap_ended(&mut r, &mut stop, now);
+        assert!(r.failed.is_none() && r.deaths.len() == 3);
+        // a fourth in 10 minutes: given up on (until no game is hosted)
+        r.run = Some(running(true, false));
+        kill(&mut r);
+        reap_ended(&mut r, &mut stop, now);
+        assert!(r.run.is_none() && r.failed.is_some());
+        // ten minutes on, it's started again
+        let mut r2 = Runner { deaths: r.deaths.clone(), ..Default::default() };
+        r2.run = Some(running(true, false));
+        kill(&mut r2);
+        reap_ended(&mut r2, &mut stop, now + Duration::from_secs(601));
+        assert!(r2.failed.is_none() && r2.deaths.len() == 1);
+        // one that never got ready: given up on at once
+        let mut r3 = Runner::default();
+        r3.run = Some(running(false, false));
+        kill(&mut r3);
+        reap_ended(&mut r3, &mut stop, now);
+        assert!(r3.failed.is_some() && r3.deaths.is_empty());
+        for c in stop {
+            crate::sys::stop_child(c, Duration::from_millis(100));
+        }
+    }
 
     #[test]
     fn the_model_is_pinned() {
