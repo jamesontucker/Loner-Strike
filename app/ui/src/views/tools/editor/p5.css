@@ -369,13 +369,15 @@ body.ed-popped { margin: 0; padding: 8px; background: var(--bg, #22271e); overfl
    second row, taking 30 px from the 3D view; its tooltip still names the key) */
 @media (max-width: 1290px) { .ed-menu-find-label, .ed-menu-find kbd { display: none; } .ed-menu-find-short { display: inline; } }
 /* P5: the Content Browser */
-.p5-cb { display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; }
+/* (c13: in a short dock, e.g. a 1024x680 window, the tools above the tiles wrap onto four rows and left the tiles 4 px; the
+   tiles keep room for a row and the panel scrolls instead) */
+.p5-cb { display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; overflow-y: auto; }
 .p5-cb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .p5-cb-top .seg button { padding: 3px 9px; font-size: 12px; }
 .p5-cb-search { flex: 1 1 160px; min-width: 120px; }
 .p5-cb-size { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--bone-dim); }
 .p5-cb-size input { width: 90px; }
-.p5-cb-body { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr) minmax(170px, 230px); gap: 8px; min-height: 0; flex: 1 1 auto; }
+.p5-cb-body { display: grid; grid-template-columns: minmax(120px, 160px) minmax(0, 1fr) minmax(170px, 230px); gap: 8px; min-height: 150px; flex: 1 1 auto; }
 .p5-cb-tree { display: flex; flex-direction: column; gap: 1px; overflow: auto; min-height: 0; }
 .p5-cb-tree button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 6px; padding: 3px 6px; border-radius: 3px; font-size: 12.5px; }
 .p5-cb-tree button:hover { background: rgba(255, 255, 255, .05); }
