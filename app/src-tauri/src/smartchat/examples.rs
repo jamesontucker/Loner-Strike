@@ -30,7 +30,7 @@ fn pools() -> &'static HashMap<&'static str, Vec<String>> {
 }
 
 /// A file's lines in SECTIONS, as typed: the condition before "|" and a leading "@" (team chat) off; none with a
-/// placeholder, an answer asked for or a mark the plugin reads; 6 to 60 letters, all shown by the game
+/// placeholder, an answer asked for or a mark the plugin reads; 6 to 60 letters (Chinese 3), all shown by the game
 fn lines(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut keep = false;
@@ -45,7 +45,9 @@ fn lines(text: &str) -> Vec<String> {
         }
         let t = l.split_once('|').map_or(l, |(_, t)| t).trim().trim_start_matches('@').trim();
         let n = t.chars().count();
-        if t.contains(['{', '}', '>', '<', '%', '|']) || !(6..=60).contains(&n) {
+        // (Chinese says in 3 letters what takes 6 elsewhere)
+        let least = if t.chars().any(|c| (0x3400..=0x9FFF).contains(&(c as u32))) { 3 } else { 6 };
+        if t.contains(['{', '}', '>', '<', '%', '|']) || !(least..=60).contains(&n) {
             continue;
         }
         if let Some(t) = super::reply::game_text(t) {
