@@ -2260,6 +2260,21 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     areas, not the cap. Win rates over 10-12 rounds a run are within noise (about +-15 points) - not a verdict either way; the
     noclimb skips are the same behavior on both builds (stops up off the seekers' level). 0 AMXX run time errors in all four runs.
     Cleaned up: ~/fix6hns removed (results kept on the Mac: scratchpad fix6hns-res.tgz).
+  - **c13 Linux app on testbench_arch (Arch, Plasma 6.8 Wayland, glibc 2.44; 2026-12-15 17:19-19:50, for c13).** Built from
+    cut13-120 **95e2f9d9d** (not 8fbce75f0's nsisfix merge) the release's way: the three Docker sidecar scripts unchanged (JOBS=2), the
+    app job inside ubuntu:22.04 (release.yml's apt list), thin LTO, no updater signing. Bundles + README + 73 shots in
+    ~/loner-strike-bench/linux-c13 (AppImage 522c4c79…, .deb 878572a8…, .rpm ea9b8d1d…). **Build checks pass: B6 (Cargo.lock), B7 (no
+    sidecar needs libstdc++.so, 6 of 6), B2 (5 shipped .gz match), B8.** Passed as a player: AppImage on Wayland (no fuse2 needed),
+    AUR package, loner-strike:// before the first start, No game + store links (B10), B3 on Play, fresh setup on a game without
+    Loner-Strike (11 min, amxxpc on Arch), **B1 (live bar at once, no Bad Rcon)**, B11, B12, editor Terrain/Ramp/Decal/Timings,
+    1024x768, quit stops the server. Branch **linuxapp13-120** (off cut13-120 9b44475dd, local): **8a360690e** A1 release.yml
+    libvulkan1 (the AppImage step fails without it in a clean ubuntu:22.04), A2 ls-voice-vk in both libstdc++ checks, A3 PKGBUILD
+    !strip !debug (+ shippedgz test, not run with cargo); **5470e05af** U1 Remove everything's Linux line. **Open for a fix agent
+    (steps in the README):** H3 high - navpack runs 3 min after start then every 6 h, so a game found later gets no stock navs and a
+    Start fresh server sits at 0 bots "learning" de_dust2 (B13 fails on that; BotChatter/botvoice/HLTV parts pass); A4 the AppImage's
+    LD_LIBRARY_PATH reaches host programs (update-desktop-database fails on Arch); H2 "Can't reach Loner-Strike" during a new
+    server's setup; U3 Remove everything leaves 83 files in the game (nav pack, map assets, userconfig.cfg); H1, W1, D1, U2, U4.
+    The app still installs the ls30 brain (foundation.rs), not cs-c13.so.
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
   2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
