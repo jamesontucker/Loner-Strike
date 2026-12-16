@@ -1464,6 +1464,26 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   desktop RMDir /r of 12,250 files 3.1 s vs rd 0.55 s (the bench VM's 3.5 min was the details list drawing). **Needs a person / bench:**
   the wizard art and the ticked-box uninstall time on WINBENCH. **Merge notes:** small hunks in many views (number fields), App.tsx
   Strip, styles.css appended, editor.css/p5.css/dockState.ts; tests/winbench-c13*.spec.ts new.
+- **Windows installer, second review B1 (fix-r2-b1 agent, 2026-12-16): fix-r2-b1-120 tip 73d6b2b9c** (for c13) (1 commit on cut13-120
+  c60a17632; worktree ~/loner-strike-r2b1; PC S:\ls-agents\r2b1). REVIEW-2.0-r2.md **S-001, S-003, S-010**, all in
+  app/src-tauri/nsis/hooks.nsh: **S-010** NSIS_HOOK_PREINSTALL now runs Tauri's CheckIfAppIsRunning first (Cancel at "Loner-Strike
+  is running" aborts before anything is touched), then LS_STOP_HELPERS, then the cleanup; PREUNINSTALL the same order. **S-003**
+  LS_STOP_HELPERS stops all seven Windows externalBin programs (ls-voice, ls-voice-vk, ls-intent, ls-intent-vk, ls-tts, ls-tts-vk,
+  playitd) plus the bundled 7zip\7z.exe by its exact path (Restart Manager, so a 7-Zip of the person's own is never touched); new
+  **scripts/check-installer-helpers.sh**, a release.yml step before the build, fails when the hooks' taskkill list and the Windows
+  externalBin (base --config list + windows-latest extra_bins) differ (and if tauri*.conf.json ever sets externalBin). **S-001**
+  LS_CLEAR_OLD_RESOURCES (RMDir /r plugins, mods, catalog...) is gone: LS_REMOVE_OLD_VERSION runs the old version's own uninstaller
+  in place as an update (`uninstall.exe /S /UPDATE _?=$INSTDIR`, the way Tauri's own upgrade runs it: shortcuts, autostart and data
+  stay), which deletes exactly the files that version installed from its own list and only folders left empty; only when the
+  uninstall entry's UninstallString is this folder's uninstall.exe and the app's exe is there (so another program's uninstall.exe
+  is never run). Covers in-app updates (/UPDATE) and "Do not uninstall", which Tauri never cleans; every release since 0.1.0 used
+  tauri-cli 2.12.4 and none of their uninstall hooks removes anything in the install folder under /UPDATE (checked v0.1.0..v1.1.0).
+  **Gates:** no Rust touched; the full `tauri build` (release, nsis) of the branch passed on the PC and makensis compiled the hooks
+  (the second CheckIfAppIsRunning doesn't clash). check-installer-helpers.sh passes on the Mac and in Git Bash on the CRLF tree; fails
+  as it should with a taskkill line removed or a new externalBin added. **NSIS bundle:** S:\ls-agents\r2b1\Loner-Strike_1.1.0_x64-setup-r2b1-73d6b2b9c.exe
+  110,273,674 B, sha256 C058511A13AD71ED2D4D90C3358DE8322545DFA7E01DBF9F662EA8009177BC9F (sidecars copied from rel13's tree).
+  **Waits for the Windows VM:** 1.1.0 into a folder holding the person's own plugins/mods/catalog files -> Cancel at "is running",
+  upgrade, /P /UPDATE with the -vk helpers + a decoy 7z.exe running, uninstall unticked and ticked.
 - **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 07a6ed9e1** (for c13) (off cut12-120 04b5e4d13 + a merge of cut12-120
   7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
   user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
