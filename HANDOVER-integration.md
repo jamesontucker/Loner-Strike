@@ -120,6 +120,14 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   in its own (speak_lang, by design); with gm_botlang en (Lang7b) every answer was English, as designed. Open lead: one all-chat Russian
   line from the bench client reached the server cut after 33 bytes with its opening quote ("кто у нас лучше все), say_team lines of 60
   bytes arrived whole; not seen with a real client yet.
+  (Settled: the bench client's, chatcut-120 add2de02b -> 177605458; S:\ls-agents\integration\aibench standin.py/voiceclient.py replaced.)
+- **For the NEXT install (with v6), merged after today's package (546ab4207) was built:** leftovers-120 3198f68f2 (ls_outpost air spawners:
+  100 fliers, 95 % killed; a copied server gets the user's own plugins; three share edge cases) -> 2415e957b; voicefix-120's
+  911b34a8e alone (hosting timeline test hook), cherry-picked as hostwatch-120 -> 6b61355cc; pt-bots (cov.py, navmerge.py, nav script
+  fixes) -> b66167e7b and ze-escape2 (ZE rounds 39-53) -> fed358f03, ZE.md kept both sides.
+  **Not merged (branches kept):** creature-test-fix-120, voicefix-120 964c75900 (and its ed79ac6b4 tip), intent-120-wip-20261209-0642,
+  radar-tmp, dr-semi-120. **dr-semi-120's deathrun_temple fix measured worse: temple 43 % -> 36 %, crash_egypt 44 % -> 32 %.**
+  **Release step (from leftovers-120 003f903f9): redeploy the list service at release** (the share edge cases need its new side).
 - **chatcut-120 tip e51a32696 (ai-langs agent, 2026-12-16: the Russian all-chat line cut after 33 bytes in integration's check; on cut13-120
   9288be7a4).** **Bench client only, not the game.** standin.py / voiceclient.py read --cmds as latin-1 and split with
   str.splitlines(), which also ends a line at U+0085 (NEL) and strips U+00A0: Russian "х" is D1 85, so a line was sent in two
