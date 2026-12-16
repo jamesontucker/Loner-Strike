@@ -88,7 +88,9 @@ with emoji or a script the game can't draw (docs/notes/I18N-SCRIPTS.md) isn't us
 in its own language too: the tables' insults and kys lines put it in English for the filters, and a
 reply in another language than the bot's is replaced by the written line. Said on the mic, it goes to
 the voice in that language (gm_botvoice: the native voices speak en de es pt fr it ru zh ja ko); other
-languages are typed.
+languages are typed. Outside English the model is shown a few of your `botchat/<lang>/` lines as earlier chat
+(smartchat/examples.rs), so good, natural lines there make its replies better too; a reply it wasn't sure of is
+dropped for the written line (stricter for Ukrainian and Polish, which the model writes less well).
 
 ### Rules for translators
 

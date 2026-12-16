@@ -22061,7 +22061,10 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	// (as the run 5 eval asked: up to 32 tokens, one line; the seed is 8 digits so a second
 	// try can change it in place)
 	// (fmt 9: a story can come in up to three parts, ~80 tokens; most replies stop at ~10)
-	add(body, charsmax(body), fmt("^", ^"n_predict^": %d, ^"temperature^": 0.7, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", model_fmt() >= 9 ? 80 : 32, (bot - 1) % MODEL_SLOTS))
+	// (0.4 in the languages the model writes less well than English and Chinese: measured on Full v5, 2026-12-16, the
+	// app's smartchat/reply.rs sampling)
+	new Float:temp = (g_AiPromptLang == 0 || g_AiPromptLang == 9 || g_AiPromptLang == 35) ? 0.7 : 0.4
+	add(body, charsmax(body), fmt("^", ^"n_predict^": %d, ^"temperature^": %.1f, ^"top_p^": 0.9, ^"stop^": [^"\n^"], ^"cache_prompt^": true, ^"id_slot^": %d, ", model_fmt() >= 9 ? 80 : 32, temp, (bot - 1) % MODEL_SLOTS))
 	// (run 7: the first tokens' probabilities, for how sure an order is)
 	if (model_fmt() >= 7)
 	{
@@ -22272,6 +22275,26 @@ model_parse(bot)
 		model_done(bot, "", "promise")
 		return
 	}
+	// a line in another language than English that the model wasn't sure of, or that says a word three times
+	// over (model_coherent): once more with another seed, if there's time; still unsure, the written line
+	if (!model_coherent(bot, said, resp[body]))
+	{
+		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+		g_AiAction[bot][0] = 0
+		if (g_AiTries[bot] <= 1 && get_gametime() - g_AiT0[bot] < model_wait() * 0.6)
+		{
+			socket_close(g_AiSock[bot])
+			g_AiState[bot] = 0
+			new seed[12]
+			formatex(seed, charsmax(seed), "%d", random_num(10000000, 99999999))
+			for (new k = 0; k < 8; k++)
+				g_AiReq[bot][g_AiSeedAt[bot] + k] = seed[k]
+			if (model_send(bot))
+				return
+		}
+		model_done(bot, "", "unsure")
+		return
+	}
 	// a word bots already said twice lately (or this bot in two of its own recent lines): once more,
 	// if there's time; a line that still repeats gives way to the written one
 	new bool:rep = gamey || model_repeats(said, bot)
@@ -22339,6 +22362,90 @@ Float:model_order_p(const body[])
 	if (n < 7)
 		return 0.0
 	return post ? lp[0] * lp[6] : floatpower(2.718281828, lp[0] + lp[6])
+}
+
+// How sure the model was of its line: the mean of its tokens' log chances, and the share of them below -3 (a word
+// it had to guess), from completion_probabilities (n_probs 1: each token's own logprob, then its one alternative's;
+// as far as the answer buffer holds them). False when they aren't there (post_sampling_probs, an older llama-server)
+bool:model_sureness(const body[], &Float:mean, &Float:low)
+{
+	new at = contain(body, "completion_probabilities")
+	if (at < 0 || contain(body[at], "^"logprob^":") < 0)
+		return false
+	new i = at, n, nlow, k, Float:sum
+	for (new e = 0; (k = contain(body[i], "^"logprob^":")) >= 0; e++)
+	{
+		i += k + 10
+		while (body[i] == ' ')
+			i++
+		// (every other one is the alternative's)
+		if (e % 2)
+			continue
+		new Float:lp = json_float(body[i])
+		sum += lp
+		n++
+		if (lp < -3.0)
+			nlow++
+	}
+	if (!n)
+		return false
+	mean = sum / float(n)
+	low = float(nlow) / float(n)
+	return true
+}
+
+// A line of the model's in another language than English reads sound: sure enough of it for that language (the
+// app's smartchat/reply.rs sure(), fit on Full v5's judged replies, 2026-12-16) and no word three times over.
+// English is the model's own and keeps every line the other checks let through.
+bool:model_coherent(bot, const said[], const body[])
+{
+	new l = speak_lang_quiet(bot, g_AiHuman[bot])
+	if (l <= 0 || l >= LS_LANGS)
+		return true
+	// (a word said three times: "да да да", "pas pas pas")
+	new words[16][32], nw = explode_string(said, " ", words, sizeof words, charsmax(words[]))
+	for (new a = 0; a < nw; a++)
+	{
+		if (strlen(words[a]) < 2)
+			continue
+		new same
+		for (new b = 0; b < nw; b++)
+			if (equali(words[a], words[b]))
+				same++
+		if (same >= 3)
+			return false
+	}
+	new Float:mean, Float:low
+	if (!model_sureness(body, mean, low))
+		return true
+	new Float:need = -1.3, Float:most = 0.15, maxw = 30
+	new code[8]
+	copy(code, charsmax(code), LS_LANG_DIR[l])
+	if (equal(code, "zh", 2))
+	{
+		need = -2.2
+		most = 0.3
+	}
+	else if (equal(code, "es"))
+		need = -1.4
+	else if (equal(code, "pt", 2))
+	{
+		need = -1.4
+		most = 0.2
+	}
+	else if (equal(code, "uk"))
+	{
+		need = -1.1
+		most = 0.1
+		maxw = 6
+	}
+	else if (equal(code, "pl"))
+	{
+		need = -1.2
+		most = 0.3
+		maxw = 6
+	}
+	return mean >= need && low <= most && nw <= maxw
 }
 
 // A JSON number, exponent included: llama-server writes a near-certain token's logprob as
@@ -23765,6 +23872,14 @@ public cmd_selftest()
 		new bool:ok = utf8_chars(ru) > 60 && utf8_chars(ru) <= (model_fmt() >= 9 ? 120 : 100) && utf8_whole(ru) && strlen(zh) <= 100 && utf8_whole(zh) && utf8_chars(zh) == 33
 		ok ? pass++ : fail++
 		server_print("[selftest] %s model line cut by letters: ru %d letters %d bytes, zh %d letters %d bytes", ok ? "PASS" : "FAIL", utf8_chars(ru), strlen(ru), utf8_chars(zh), strlen(zh))
+	}
+	// how sure the model was (completion_probabilities: each token's logprob, then its alternative's)
+	{
+		new Float:mean, Float:low
+		new bool:ok = model_sureness("{^"content^":^"x^",^"completion_probabilities^":[{^"id^":1,^"token^":^"a^",^"logprob^":-0.5,^"top_logprobs^":[{^"id^":1,^"logprob^":-0.5}]},{^"id^":2,^"token^":^"b^",^"logprob^":-3.5,^"top_logprobs^":[{^"id^":3,^"logprob^":-0.1}]}]}", mean, low)
+		ok = ok && floatabs(mean + 2.0) < 0.01 && floatabs(low - 0.5) < 0.01 && !model_sureness("{^"content^":^"x^"}", mean, low)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s model sureness: mean %.2f, share unsure %.2f", ok ? "PASS" : "FAIL", mean, low)
 	}
 	// a line longer than the game's say keeps is typed in parts: at a space, or on a letter's edge
 	{

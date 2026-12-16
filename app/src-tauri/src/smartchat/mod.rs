@@ -26,6 +26,7 @@
 //! at a local .gguf (or a folder with one), so they can be tried before they're uploaded.
 
 pub mod catalog;
+pub mod examples;
 pub mod lang;
 pub mod linux;
 pub mod reply;
@@ -887,17 +888,7 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
             _ => Err("not ready".to_string()),
         }
     })?;
-    // the reply's language: the request's, or the line's, or the app's; a model only answers in the
-    // languages it writes well (the catalog's langs: bots of the others keep their written lines)
-    let mut req = req.clone().with_lang(&reply::app_lang());
-    // (a language whose twin the model writes: answered in that, Brazilian Portuguese for Portugal's)
-    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
-        req.lang = t.to_string();
-    }
-    let req = &req;
-    if !writes(model, req.reply_lang()) {
-        return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
-    }
+    let req = &prepare(model, req, &reply::app_lang(), true)?;
     if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
         return Err("busy".into());
@@ -905,6 +896,24 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let res = generate(port, model, req, limit);
     IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
     res
+}
+
+/// The request as `model` is asked it: the reply's language settled (the request's, or the line's, or the app's
+/// `app`); a language whose twin the model writes answered in that (Brazilian Portuguese for Portugal's); a
+/// language the model doesn't write refused (the written line goes instead); and for Loner-Strike's own model,
+/// lines of that language from a moment before (`ground`: examples.rs)
+fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<ReplyReq, String> {
+    let mut req = req.clone().with_lang(app);
+    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
+        req.lang = t.to_string();
+    }
+    if !writes(model, req.reply_lang()) {
+        return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
+    }
+    if ground && model.mode == catalog::PromptMode::Trained && model.fmt >= 9 && req.reply_lang() != "en" && req.examples.is_empty() {
+        req.examples = examples::examples(req.reply_lang(), &format!("{}|{}", req.bot, req.message), 3);
+    }
+    Ok(req)
 }
 
 /// Why a model gave no reply: the line is in a language it doesn't write (catalog langs)
@@ -937,18 +946,77 @@ fn coach_lang_for(m: Option<&Model>, app: &str) -> String {
 /// Asks llama-server on `port` for one reply and filters it.
 fn generate(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     let started = Instant::now();
-    let (path, body) = reply::request_body(model.mode, model.fmt, req);
-    let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(limit).json(&body).send();
-    let v: Value = res.map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
-    let raw = reply::answer_text(model.mode, &v).unwrap_or_default();
-    let (text, action) = judge(model, req, &raw);
-    let raw = text.is_none().then(|| reply::plain_any(&raw, 120));
-    Ok(Written { text, action, raw, ms: started.elapsed().as_millis() })
+    let tries = candidates(port, model, req, limit)?;
+    let (text, action, raw) = best(&tries);
+    Ok(Written { text, action, raw: raw.map(|r| reply::plain_any(&r, 120)), ms: started.elapsed().as_millis() })
 }
 
-/// The model's answer as a bot's line and what it does, or no line (the filter dropped it: the written
-/// line goes instead)
-fn judge(model: &Model, req: &ReplyReq, raw: &str) -> (Option<String>, Option<String>) {
+/// One answer from the model, judged: its words, its tokens' log chances, the line and action it gives (None:
+/// the written line goes instead)
+struct Candidate {
+    raw: String,
+    lps: Vec<f64>,
+    text: Option<String>,
+    action: Option<String>,
+}
+
+/// How many answers to ask for at once: two from Loner-Strike's own model in a language besides English (the
+/// surest that passes is said: of two, one more often reads right, measured 2026-12-16), else one
+fn how_many(model: &Model, req: &ReplyReq) -> usize {
+    if model.mode == catalog::PromptMode::Trained && req.reply_lang() != "en" {
+        2
+    } else {
+        1
+    }
+}
+
+/// The model's answers to `req`, asked side by side, each judged
+fn candidates(port: u16, model: &Model, req: &ReplyReq, limit: Duration) -> Result<Vec<Candidate>, String> {
+    let (path, body) = reply::request_body(model.mode, model.fmt, req);
+    let ask = || -> Result<Candidate, String> {
+        let res = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(limit).json(&body).send();
+        let v: Value = res.map_err(|e| e.to_string())?.json().map_err(|e| e.to_string())?;
+        let raw = reply::answer_text(model.mode, &v).unwrap_or_default();
+        let lps = reply::token_logprobs(&v);
+        let (text, action) = judge(model, req, &raw, &lps);
+        Ok(Candidate { raw, lps, text, action })
+    };
+    let n = how_many(model, req);
+    let results: Vec<Result<Candidate, String>> = if n == 1 {
+        vec![ask()]
+    } else {
+        std::thread::scope(|sc| {
+            let hs: Vec<_> = (0..n).map(|_| sc.spawn(ask)).collect();
+            hs.into_iter().map(|h| h.join().unwrap_or_else(|_| Err("panicked".into()))).collect()
+        })
+    };
+    let (mut ok, mut why) = (Vec::new(), None);
+    for r in results {
+        match r {
+            Ok(c) => ok.push(c),
+            Err(e) => {
+                why.get_or_insert(e);
+            }
+        }
+    }
+    if ok.is_empty() {
+        return Err(why.unwrap_or_else(|| "no answer".into()));
+    }
+    Ok(ok)
+}
+
+/// The surest answer that passed (its line and action), or none and the first answer's words (for the log)
+fn best(tries: &[Candidate]) -> (Option<String>, Option<String>, Option<String>) {
+    let mean = |c: &Candidate| if c.lps.is_empty() { 0.0 } else { c.lps.iter().sum::<f64>() / c.lps.len() as f64 };
+    match tries.iter().filter(|c| c.text.is_some()).max_by(|a, b| mean(a).total_cmp(&mean(b))) {
+        Some(c) => (c.text.clone(), c.action.clone(), None),
+        None => (None, None, tries.first().map(|c| c.raw.clone())),
+    }
+}
+
+/// The model's answer as a bot's line and what it does, or no line (the filter dropped it, or it reads broken:
+/// the written line goes instead). `lps`: its tokens' log chances, for the coherence check.
+fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<String>, Option<String>) {
     // asked for {"say", "do"} (chat models, with actions offered): the line and the action
     let (said, action) = if model.mode == catalog::PromptMode::Chat && !req.actions.is_empty() {
         reply::split_action(raw, &req.actions)
@@ -961,6 +1029,10 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str) -> (Option<String>, Option<St
     // with "Bots can be rude" off, an insult or swearing isn't either, in its own language too
     // (the written line goes instead)
     if text.as_deref().is_some_and(|t| lang::same_line(t, &req.message) || (!req.rude && reply::has_insult_in(t, req.reply_lang()))) {
+        text = None;
+    }
+    // (Loner-Strike's own model: only a reply it was sure of, sound in its words: reply::coherent)
+    if model.mode == catalog::PromptMode::Trained && text.as_deref().is_some_and(|t| !reply::coherent(t, req.reply_lang(), lps, &req.message)) {
         text = None;
     }
     let action = action.filter(|_| text.is_some());
@@ -1395,29 +1467,47 @@ mod sync_tests {
                     }
                     .tidy();
                     let detected = req.lang.clone();
-                    // (the app's language the same as the line's, for a line that doesn't tell)
-                    let mut req = req.with_lang(lang);
-                    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(m, req.reply_lang()) && writes(m, t)) {
-                        req.lang = t.to_string();
-                    }
-                    if !writes(m, req.reply_lang()) {
-                        use std::io::Write;
-                        writeln!(f, "{}", json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": "", "text": null, "skipped": "not a language the model writes"})).unwrap();
-                        continue;
-                    }
-                    let (path, mut body) = reply::request_body(m.mode, m.fmt, &req);
-                    // (LS_AI_EVAL_TEMP: another temperature, to compare)
-                    if let Some(t) = std::env::var("LS_AI_EVAL_TEMP").ok().and_then(|t| t.parse::<f64>().ok()) {
-                        body["temperature"] = json!(t);
-                    }
+                    // (the app's language the same as the line's, for a line that doesn't tell; LS_AI_EVAL_GROUND=0: no
+                    // example lines, to compare)
+                    let ground = std::env::var("LS_AI_EVAL_GROUND").map_or(true, |v| v != "0");
+                    let req = match prepare(m, &req, lang, ground) {
+                        Ok(r) => r,
+                        Err(e) => {
+                            use std::io::Write;
+                            writeln!(f, "{}", json!({"lang": lang, "detected": detected, "line": line, "bot": bot, "raw": "", "text": null, "skipped": e})).unwrap();
+                            continue;
+                        }
+                    };
+                    // (LS_AI_EVAL_TEMP / LS_AI_EVAL_TOP_P: other sampling, to compare; LS_AI_EVAL_RAW=1: one answer, no
+                    // coherence check, to label what the model writes)
                     let t0 = Instant::now();
-                    let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();
+                    let raw_only = std::env::var("LS_AI_EVAL_RAW").is_ok_and(|v| v == "1");
+                    let tries: Vec<Candidate> = if raw_only || std::env::var("LS_AI_EVAL_TEMP").is_ok() || std::env::var("LS_AI_EVAL_TOP_P").is_ok() {
+                        let (path, mut body) = reply::request_body(m.mode, m.fmt, &req);
+                        if let Some(t) = std::env::var("LS_AI_EVAL_TEMP").ok().and_then(|t| t.parse::<f64>().ok()) {
+                            body["temperature"] = json!(t);
+                        }
+                        if let Some(t) = std::env::var("LS_AI_EVAL_TOP_P").ok().and_then(|t| t.parse::<f64>().ok()) {
+                            body["top_p"] = json!(t);
+                        }
+                        let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();
+                        let raw = reply::answer_text(m.mode, &v).unwrap_or_default();
+                        let lps = reply::token_logprobs(&v);
+                        let (text, action) = judge(m, &req, &raw, &lps);
+                        // (raw: the coherence check left out, so the label set holds what the model wrote)
+                        let text = if raw_only { reply::clean_reply_with(&raw, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), reply::Limits::TRAINED).filter(|t| !lang::same_line(t, &req.message)) } else { text };
+                        vec![Candidate { raw, lps, text, action }]
+                    } else {
+                        candidates(port, m, &req, Duration::from_secs(20)).unwrap()
+                    };
                     let ms = t0.elapsed().as_millis();
-                    let raw = reply::answer_text(m.mode, &v).unwrap_or_default();
-                    let (text, _) = judge(m, &req, &raw);
+                    let (text, _, _) = best(&tries);
+                    let raw = tries.first().map(|c| c.raw.clone()).unwrap_or_default();
+                    let lps = tries.iter().find(|c| c.text.is_some() && c.text == text).or(tries.first()).map(|c| c.lps.clone()).unwrap_or_default();
                     let rude_off = text.as_deref().is_some_and(|t| reply::has_insult_in(t, req.reply_lang()));
                     let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text,
-                                     "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms});
+                                     "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms, "examples": req.examples,
+                                     "lps": lps, "tries": tries.iter().map(|c| json!({"raw": c.raw, "text": c.text})).collect::<Vec<_>>()});
                     use std::io::Write;
                     writeln!(f, "{row}").unwrap();
                 }
