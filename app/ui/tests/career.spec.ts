@@ -631,6 +631,81 @@ test("Hardcore transfer: a cancelled save keeps the file, and a moved career sav
   expect(c.posts.filter((p) => p[0].endsWith("/transfer-file/save")).length).toBe(2);
 });
 
+/** a moved Hardcore career (its transfer file kept here; `onlyHere`: never saved anywhere else), with
+ *  its deletes and saves counted: the app refuses a delete that would lose the only file unless the
+ *  body says lose_transfer (S-014) */
+function movedCareer(onlyHere: boolean, saveAnswers: unknown[]) {
+  const views = VIEWS();
+  const v = structuredClone(views["hardcore-warn"]) as { consequences: Record<string, unknown> };
+  v.consequences.moved = { at: 5, tid: "ab12" };
+  v.consequences.transferOnlyHere = onlyHere;
+  views["hardcore-warn"] = v;
+  const c = career(views, "hardcore-warn");
+  const deletes: unknown[] = [];
+  let saves = 0;
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path.endsWith("/transfer-file/save")) return saveAnswers[Math.min(saves++, saveAnswers.length - 1)];
+    if (path.endsWith("/delete")) {
+      deletes.push(body);
+      return (body as { lose_transfer?: boolean }).lose_transfer ? { ok: true } : { ok: false, code: "transferOnlyHere", error: "This career's transfer file is only saved here." };
+    }
+    return c.handle(path, post, body);
+  };
+  return { handle, deletes, saves: () => saves };
+}
+
+test("S-014: a moved career whose transfer file is only here says so, and deleting it asks on its own with Save the transfer file first", async ({ page }) => {
+  const m = movedCareer(true, [{ cancelled: true, kept: "/fake/careers/c-20430-1/transfer-ab12.lscareer" }, { ok: true, file: "BH-transfer.lscareer", path: "/fake/BH-transfer.lscareer" }]);
+  await open(page, { section: "career", handle: m.handle });
+  const moved = page.locator(".career-moved");
+  await expect(moved).toContainText("Deleting this career also deletes the transfer file kept here");
+  await expect(moved.locator("[data-transfer-only-here]")).toContainText("The transfer file isn't saved anywhere else yet.");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "moved-only-here");
+  // the Careers page: More > Delete this career
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await page.reload();
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Delete Basement Heroes anyway?");
+  await expect(ask.getByRole("button", { name: "Delete it and the file" })).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "delete-only-here");
+  // the save dialog closed: nothing deleted, the question stays and says why
+  await ask.getByRole("button", { name: "Save the transfer file first" }).click();
+  await expect(ask).toContainText("The transfer file wasn't saved, so nothing was deleted.");
+  expect(m.deletes).toEqual([]);
+  await shot(page, "delete-only-here-not-saved");
+  // saved: then deleted, the file's loss agreed to (a copy is where the person picked)
+  await ask.getByRole("button", { name: "Save the transfer file first" }).click();
+  await expect(page.getByText("Career deleted.")).toBeVisible();
+  expect(m.saves()).toBe(2);
+  expect(m.deletes).toEqual([{ lose_transfer: true }]);
+});
+
+test("S-014: when the page didn't know the file is only here, the app's answer asks about it before anything goes", async ({ page }) => {
+  const m = movedCareer(false, [{ ok: true, file: "BH-transfer.lscareer", path: "/fake/BH-transfer.lscareer" }]);
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await open(page, { section: "career", handle: m.handle });
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
+  // refused (code transferOnlyHere): the separate question, then cancelled: nothing more sent
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("This career's transfer file is only saved here.");
+  await ask.getByRole("button", { name: "Cancel" }).click();
+  expect(m.deletes).toEqual([{}]);
+  await expect(page.getByText("Career deleted.")).toHaveCount(0);
+  // again, agreeing to lose the file this time
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete it" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete it and the file" }).click();
+  await expect(page.getByText("Career deleted.")).toBeVisible();
+  expect(m.deletes).toEqual([{}, {}, { lose_transfer: true }]);
+});
+
 test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standard", async ({ page }) => {
   const c = career(VIEWS(), "dead");
   await open(page, { section: "career", handle: c.handle });

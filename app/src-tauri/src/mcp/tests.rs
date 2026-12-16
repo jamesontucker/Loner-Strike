@@ -1789,6 +1789,15 @@ fn career_transfer_file_routes_follow_the_policy() {
     assert_eq!(routes::policy("GET", "/api/career/c-1/transfer-file", &none), routes::Policy::Read);
     assert_eq!(routes::policy("POST", "/api/career/c-1/transfer-file/save", &none), routes::Policy::Change);
     assert!(matches!(routes::policy("POST", "/api/career/c-1/transfer", &none), routes::Policy::Ask(_)));
+    // S-014: deleting asks; losing a moved career's only transfer file is named in the question
+    match routes::policy("POST", "/api/career/c-1/delete", &none) {
+        routes::Policy::Ask(q) => assert!(!q.contains("transfer file"), "{q}"),
+        p => panic!("{p:?}"),
+    }
+    match routes::policy("POST", "/api/career/c-1/delete", &json!({"lose_transfer": true})) {
+        routes::Policy::Ask(q) => assert!(q.contains("transfer file") && q.contains("can't be moved anywhere again"), "{q}"),
+        p => panic!("{p:?}"),
+    }
 }
 
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon

@@ -130,6 +130,30 @@ test("a crest change made just before leaving the tab is still saved (R-045)", a
   expect(clanPosts(c)[0]).toEqual({ logo: { ...LAMP, sh: 1 } });
 });
 
+test("a clan edit saved as the tab closes never shows over the career opened next (S-033)", async ({ page }) => {
+  const c = career();
+  const ns = () => {
+    const v = fixture("after-match");
+    v.career.id = "c-20430-2";
+    v.career.clan.name = "Night Shift";
+    v.career.clan.tag = "NS";
+    return v;
+  };
+  const handle = (path: string, post: boolean, body: unknown) => (path === "/api/career" ? fixture("rooms-list") : path === "/api/career/c-20430-2" ? ns() : c.handle(path, post, body));
+  // (the clan save answers late: after the other career is open)
+  await open(page, { section: "career", handle, slow: { "/api/career/c-20430-1/clan": 1500 } });
+  const tab = page.locator(".clan2");
+  await tab.getByRole("group", { name: "Shape" }).getByRole("button", { name: "Shape 2" }).click();
+  // (to another career at once, inside the editor's half-second wait: saved as the tab closes)
+  await page.locator(".career-menu-who").click();
+  await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+  await expect.poll(() => clanPosts(c).length).toBe(1);
+  // (past the save's reply: still the career opened)
+  await page.waitForTimeout(2000);
+  await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
+});
+
 test("how you wear the tag: the names show it, and it saves", async ({ page }) => {
   const c = career();
   await open(page, { section: "career", handle: c.handle });

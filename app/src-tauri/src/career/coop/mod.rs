@@ -39,8 +39,8 @@ pub const MAX_COOP: usize = 9;
 pub const WAIT_DEFAULT: u32 = 3;
 /// Chat lines a friend may send a minute
 const SAY_PER_MINUTE: usize = 8;
-/// A chat line's length
-pub const SAY_MAX: usize = 200;
+/// A suggestion's length
+const SUGGEST_MAX: usize = 160;
 /// Measured level: the nights it's made from
 const MEASURE_NIGHTS: usize = 6;
 /// Off-night summaries a friend may send a week (stage 2), so nothing becomes a chore
@@ -1264,7 +1264,9 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             Ok(json!({"ok": true}))
         }
         "say" => {
-            let text = plain(&s("text"), SAY_MAX);
+            // (any language, as the host's own lines: R-034, S-016. Nothing of it goes into the
+            // game; a bot's reply from the model is plain ASCII)
+            let text = super::talk::line_text(&s("text"));
             if text.is_empty() {
                 return Err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
             }
@@ -1397,7 +1399,8 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             if !["sign", "rest", "scrim", "other"].contains(&kind.as_str()) {
                 return Err(crate::i18n::Msg::new("coop.badSuggestion", "That isn't a kind of suggestion.").en());
             }
-            let text = plain(&s("text"), 160);
+            // (any language: the captain reads it on the co-op panel, nothing of it goes into the game)
+            let text = crate::smartchat::reply::plain_any(&s("text"), SUGGEST_MAX);
             if text.is_empty() {
                 return Err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
             }
