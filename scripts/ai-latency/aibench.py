@@ -380,7 +380,7 @@ def main():
                                            env=dict(os.environ, AIBENCH_DUMP=os.path.join(out, 'client.bin')) if cfg.get('dump') else None)
 
         def say(line):
-            with open(cmds, 'a') as f:
+            with open(cmds, 'a', encoding='utf-8') as f:    # (typed lines in any language: voiceclient reads UTF-8)
                 f.write(line + '\n')
         # ready: the voice model loaded, the stand-in in, the bots in
         time.sleep(cfg.get('settle', 45))
