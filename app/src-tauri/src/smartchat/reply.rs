@@ -525,6 +525,13 @@ pub fn request_body(mode: PromptMode, fmt: u32, r: &ReplyReq) -> (&'static str, 
     if let (Value::Object(b), Value::Object(c)) = (&mut body, common) {
         b.extend(c);
     }
+    // (Loner-Strike's own model as the game asks it, gm_botchat model_ask: 0.7 and 0.9. Checked on the Full
+    // model in its 8 languages, 2026-12-16: at the chat models' 0.9 its German, Polish and Portuguese lines
+    // wandered more; at 0.6-0.7 they hold together, English and Chinese as good)
+    if mode == PromptMode::Trained {
+        body["temperature"] = json!(0.7);
+        body["top_p"] = json!(0.9);
+    }
     (if mode == PromptMode::Chat { "/v1/chat/completions" } else { "/completion" }, body)
 }
 
@@ -1267,6 +1274,9 @@ mod tests {
         // (fmt 10 names the language it answers in, fmt 9 doesn't)
         assert!(!p.contains("lang en") && trained_prompt(&r, 10).contains("\u{b7} lang en\n"));
         assert_eq!(request_body(PromptMode::Trained, 9, &r).1["n_predict"], 80);
+        // (as the game asks it)
+        assert_eq!(request_body(PromptMode::Trained, 10, &r).1["temperature"], 0.7);
+        assert_eq!(request_body(PromptMode::Chat, 10, &r).1["temperature"], 0.9);
     }
 
     /// R-019: outside a round (Career's Locker room, co-op chat, the coach) the prompt is what the
