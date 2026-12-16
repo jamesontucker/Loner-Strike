@@ -17,6 +17,13 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   inferred "you" who can't hear leaves the order to the team), merged 24b28e9a1; selftest **1108 passed, 0 failed**; plugins 36/37,
   install-built 105/47/0, tsc 0. Installed with this fix (coordinator: option a); the voice gate re-run with "two of you" / "couple
   of you" orders waits for the voicelangs agent's GPU block.
+- **NSIS bundle from 24b28e9a1 (with nsisfix and the "two of you" fix): Loner-Strike_1.1.0_x64-setup.exe 110,249,690 B, sha256
+  B9D67797D493843FE8FA8E046A6F7958235972B22D05221C092226AB27EF3FEA** (copy F:\ls-dev\c13\Loner-Strike_1.1.0_x64-setup-c13-24b28e9a1.exe), for
+  the VM re-run (1.1.0 -> this: the 7 leftovers gone, publisher). Superseded: A1CEA2A4... (1142398db), 569D770C6D13... (8fbce75f0).
+- **Final voice gate, staged, not started** (F:\ls-dev\c13\gpu13b.cmd: takes F:\gpu-lock, then c13vMg mixed, c13vBog orders with s_couple /
+  s_two2 / s_some ("Couple of you go hold B.", "Two of you watch long A.", "Some of you push mid with me.", clips made with mkclips.py
+  say: into my own S:\ls-agents\integration\clips13 = aispeed's clips + these) and s_mid, c13vRnog refusals with them; releases the lock):
+  waits for the coordinator's word that the voicelangs agent's pack 2d block is done.
 - **RELEASE RULE (2026-12-15, coordinator): every shipped Linux brain is the Debian 11 Docker build (regamedll build.yml's "Linux" job,
   or the same steps in docker); a bench-built .so never ships.** Found in c13: c12's bench-built cs-c12g.so (~/int120-c10b, the bench's
   own toolchain) needs GLIBC_2.34 (dlopen/dlsym/dlclose/dlerror/dladdr) and GLIBCXX_3.4.29; the Docker build of c13 (cs-c13.so
