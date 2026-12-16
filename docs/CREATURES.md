@@ -504,6 +504,14 @@ all 10); wave times 1-6 base 29-92 s, new 35-70 s. The new build's short run los
 fell in wave 7 (the babygarg); nothing the fliers changed runs in a wave without fliers (the bots' ball sidestep, wing
 looks and air watch wait for a flier or a ball), so with 2 runs a side this is the spread the base shows too.
 The sim tools are kept in `~/loner-strike-sim/fliers/` (flyrun.sh starts the server with `-nomaster`).
+**ls_outpost ships its air spawners** (2026-12-16, leftovers-120): three `air=1` spawners in its Last Stand components file
+(`plugins/configs/gamemodes/components/ls_outpost.laststand.ini`), one over each wall's firing step at z 330 (west -430 120,
+east 430 -260, south 120 -360; the west one moved off the radio mast, the south one clear of the wall's CLIP). Checked against
+the compiled map's hull and nav: every spawn spot open air, the nav area under each reaches all 12 CT spawn areas, 24 of 32 CT
+spawns a straight flight away (all but the keep's). Confirm run on the PC (native Windows hlds, -nomaster, sv_lan 1, 127.0.0.1;
+c13 plugins + r2 brain 30606551; 12 bots, Easy, waves 12-16, 25 min, 2 runs side by side): 100 fliers (controller 15 /
+stukabat 85) from all three spawners, engaged within 20 s 100 %, inside geometry 0 of 5049, removed stuck 0, killed by bots 95 %
+of those not swept away (bar 96 %), flier share of creature damage 20 %, AMXX errors 0.
 Not measured by sims: how smooth the flight looks in a player's game (NEEDS-A-PERSON).
 
 ## 7c. Half-Life model versions (HL25)
