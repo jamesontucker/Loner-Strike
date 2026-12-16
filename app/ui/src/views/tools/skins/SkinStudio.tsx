@@ -17,6 +17,7 @@ import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { Loading } from "../common";
 import { MenuButton } from "../common/Menu";
+import { holdPointer } from "../common/pointerHold";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
 import { gameLanguage, serverText, tr, type Vars } from "../../../i18n";
@@ -102,6 +103,8 @@ export default function SkinStudio() {
   // a picture as it was chosen, per texture (Fit fits it again)
   const sources = useRef<Record<string, string>>({});
   const pickRef = useRef<Pick | null>(null);
+  // dev builds: the browser tests find the model's surface on screen
+  if (import.meta.env.DEV) (window as unknown as { __lsSkinPick?: typeof pickRef }).__lsSkinPick = pickRef;
   useDirty("skins", dirty);
   const file = useRef<HTMLInputElement>(null);
 
@@ -137,23 +140,50 @@ export default function SkinStudio() {
 
   useEffect(() => (setPicked(null), setSel(-1)), [model?.path]);
 
-  // Undo / Redo: the design (every texture's look and every model's stickers) before each change;
-  // changes a moment apart (a slider's drag) are one step
+  // Undo / Redo: the design (every texture's look and every model's stickers) before each change.
+  // Everything one press changes (a sticker dragged over the model, a slider or a color dragged) is
+  // one step, from the press to its let-go (or the press lost), however long it pauses on the way;
+  // changes with no press (typing, a slider's arrow keys) a moment apart are one step.
   type Snap = { edits: Record<string, Edit>; layers: Record<string, SkinLayer[]> };
   const hist = useRef<{ past: Snap[]; future: Snap[]; at: number }>({ past: [], future: [], at: 0 });
   const [, histTick] = useState(0);
   const nowSnap = useRef<Snap>({ edits, layers });
   nowSnap.current = { edits, layers };
+  /** the press now down in the studio, and whether it has its step yet */
+  const press = useRef<{ stepped: boolean } | null>(null);
+  const push = () => {
+    const h = hist.current;
+    h.past.push(nowSnap.current);
+    if (h.past.length > 100) h.past.shift();
+    h.future = [];
+    histTick((n) => n + 1);
+  };
   const remember = () => {
     const h = hist.current;
-    const t = Date.now();
-    if (t - h.at > 600) {
-      h.past.push(nowSnap.current);
-      if (h.past.length > 100) h.past.shift();
-      h.future = [];
-      histTick((n) => n + 1);
+    const p = press.current;
+    if (p) {
+      if (!p.stepped) push();
+      p.stepped = true;
+      return;
     }
+    const t = Date.now();
+    if (t - h.at > 600) push();
     h.at = t;
+  };
+  const onPress = (e: React.PointerEvent) => {
+    // (outside every view's own handlers: the press is open before a sticker drag's first move)
+    if (press.current) return;
+    press.current = { stepped: false };
+    hist.current.at = 0;
+    holdPointer(e.nativeEvent, {
+      capture: false,
+      early: true,
+      end: () => {
+        press.current = null;
+        // (the next change is a step of its own)
+        hist.current.at = 0;
+      },
+    });
   };
   const travel = (back: boolean) => {
     const h = hist.current;
@@ -161,6 +191,7 @@ export default function SkinStudio() {
     if (!to) return;
     (back ? h.future : h.past).push(nowSnap.current);
     h.at = 0;
+    if (press.current) press.current.stepped = false;
     setEdits(to.edits);
     setLayers(to.layers);
     setSel(-1);
@@ -624,7 +655,7 @@ export default function SkinStudio() {
   };
 
   return (
-    <div className="cs sks tl-page">
+    <div className="cs sks tl-page" onPointerDownCapture={onPress}>
       <StudioPlayAction
         tool="skins"
         play={{

@@ -234,7 +234,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   playvoice.couldntReadUserconfig / overlay.couldntReadUserconfig) and by the jump throw. Binds come from the text just read
   (playvoice::binds_with, overlay::game_binds_with). Tests playvoice/overlay an_unreadable_userconfig_is_left_alone (own scratch dirs
   ls-r2b2-*); PC slot1: playvoice:: 9/9, overlay:: 8/8, jumpthrow 2/2; clippy none on changed lines (baseline 1543).
-- **fix-r2-chromium-120 tip 98a967d15 (Chromium agent, review r2 follow-up: Studio drag/Undo in Chromium + editor-flatperf; for c13)** (3
+- **fix-r2-chromium-120 tip 95ee04eba + ledger (Chromium agent, review r2 follow-up: Studio drag/Undo in Chromium + editor-flatperf; for c13)** (3
   commits on cut13-120 6d32ef8a2; app UI + specs only, no Rust). **Problem 1, "Undo not recorded after a node drag in Chromium":** it
   was recorded (the Undo button lit after the drag in Chromium and WebKit, instrumented); studio-cap-perf's drag (-160,-90 from a node near
   the canvas's top) ran past the canvas's edge, React Flow auto-panned the view for every frame the mouse stayed there (more frames in
@@ -264,8 +264,16 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   26/27 + editor-lost-press/timeline 4/4: the one failure is studio-v3 "map markers make the mode's kit" (HTML5 drag from My mode in
   Playwright WebKit on Windows), which fails the same on 6d32ef8a2's Canvas.tsx (2/2), not this branch's. studio-graph-drag-undo x2 Chromium
   12/12, x3 WebKit 9/9. Shots looked at (gizmo after a lost press, Studio after the drags). **Merge notes:** UI + specs only; Canvas.tsx,
-  EditorScene.tsx (Gizmo), playwright.config.ts (one project). **Not changed, noted:** Skin Studio's sticker drag joins its moves into one
-  undo step only while they come under 600 ms apart (time-based, both engines).
+  EditorScene.tsx (Gizmo), playwright.config.ts (one project).
+  **Follow-up (coordinator), Skin Studio one undo step per press:** its Undo merged changes under 600 ms apart, so a sticker drag that
+  paused mid-way became several steps. SkinStudio.tsx now opens a step group on every press in the studio (pointerHold, capture-phase,
+  before the sticker drag's own handler) and closes it on the let-go or a lost press: a sticker, slider or color drag is one step however
+  long it pauses; the 600 ms merge stays only for changes with no press (typing, a slider's arrow keys). Dev-only window.__lsSkinPick.
+  New spec **skin-sticker-undo** (1.4 s pause mid-drag: one Undo back to where the press found it, one Redo to the let-go; a press lost
+  after a pause = one step, nothing follows after): **Chromium large+small x2 4/4, WebKit x2 2/2**; on the old SkinStudio.tsx it fails (one
+  Undo stopped at the pause point). skin-stickers 4/4 Chromium + 2/2 WebKit (with the new spec), skin-studio 4/4, skin-studio-fake (-c
+  bots.config, Vite only) 13/13 + 1 skipped; skin-studio-links "Weapon Studio's Change look" fails here only for want of the Pink Rifle
+  game (F:\ls-dev\skins-game), not run against it. tsc 0. Tip **95ee04eba (code), ledger after it**.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
