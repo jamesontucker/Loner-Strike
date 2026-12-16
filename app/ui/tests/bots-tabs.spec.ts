@@ -209,7 +209,8 @@ test.describe("on Linux", () => {
   test.use({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" });
   test("AI Conversation: with the app in Chinese, the Linux game can't show that chat", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("ls.lang", "zh-CN"));
-    const { errors } = await open(page, { ai: ai(true, AI_ON("ready")) });
+    // (section given: the page's heading is in Chinese, so open() doesn't look for "Bots")
+    const { errors } = await open(page, { section: "bots", ai: ai(true, AI_ON("ready")) });
     await page.locator(".bots-tabs [role=tab]").nth(1).click();
     await expect(page.locator(".sc-langs")).toHaveCount(2);
     await expect(page.locator(".sc-langs").last()).toHaveText("The Linux game can't show Chinese, Japanese or Korean chat.");
