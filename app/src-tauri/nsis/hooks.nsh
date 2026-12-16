@@ -1,52 +1,73 @@
 ; Loner-Strike's additions to Tauri's Windows installer and uninstaller (tauri.conf.json:
-; bundle > windows > nsis > installerHooks). The folder clean-up below doesn't run when an app
-; update replaces the old version ($UpdateMode = 1): only a real uninstall from Programs and Features.
+; bundle > windows > nsis > installerHooks).
 ;
-; Only Loner-Strike's own, named folders, never the install folder as a whole: a person
-; can install into a folder of their own (D:\Games), and %LOCALAPPDATA%\Loner-Strike also
-; holds the dedicated servers (Servers\), which an uninstall keeps.
+; Nothing here removes a folder by a generic name (plugins, mods, catalog) or the install folder as a
+; whole: a person can install into a folder of their own (D:\Games) that has its own folders with those
+; names, and %LOCALAPPDATA%\Loner-Strike also holds the dedicated servers (Servers\), which an uninstall keeps.
 
-; The helpers that run beside the app (voice commands, bot voices, playit's agent) keep running when it
-; quits for an update, and a running program can't be replaced: they're stopped first, on
-; updates and uninstalls alike. (They start again with the server, or when turned on.)
+; The helpers that run beside the app keep running when it quits for an update, and a running program
+; can't be replaced or removed: they're stopped first, on updates and uninstalls alike. (They start
+; again with the server, or when turned on.) One line for each program in the Windows build's
+; externalBin (release.yml: the base list plus the windows-latest extra_bins), each one's processor
+; and graphics card build; scripts/check-installer-helpers.sh fails the release when one is missing.
+; Then the bundled 7-Zip (7zip\, tauri.windows.conf.json), which an unpack the app started can leave
+; running: by its exact path in this folder, so a 7-Zip of the person's own is never touched.
 !macro LS_STOP_HELPERS
   nsExec::Exec 'taskkill /F /T /IM ls-voice.exe'
   Pop $0
+  nsExec::Exec 'taskkill /F /T /IM ls-voice-vk.exe'
+  Pop $0
   nsExec::Exec 'taskkill /F /T /IM ls-intent.exe'
+  Pop $0
+  nsExec::Exec 'taskkill /F /T /IM ls-intent-vk.exe'
   Pop $0
   nsExec::Exec 'taskkill /F /T /IM ls-tts.exe'
   Pop $0
+  nsExec::Exec 'taskkill /F /T /IM ls-tts-vk.exe'
+  Pop $0
   nsExec::Exec 'taskkill /F /T /IM playitd.exe'
   Pop $0
+  ${If} ${FileExists} "$INSTDIR\7zip\7z.exe"
+    !insertmacro RestartManager_ShutdownFile "$INSTDIR\7zip\7z.exe" $0
+  ${EndIf}
   Sleep 500
 !macroend
 
-; An install over an older one (an upgrade, an app update, a reinstall) copies this version's files over the old
-; ones but doesn't remove what this version no longer ships: 1.1.0's plugins/configs/gamemodes/help.txt and
-; linux/* stayed, after an uninstall too, and setup laid the stale help.txt into the game again. So the app's own
-; resource folders (tauri.conf.json bundle > resources) go first, and only in a folder that holds an install of
-; Loner-Strike (its program and its catalog): never the install folder as a whole (it can be a folder of the
-; person's, D:\Games), never the app's data (%LOCALAPPDATA%\gg.lonerstrike.app, %APPDATA%), never a game.
-!macro LS_CLEAR_OLD_RESOURCES
-  ${If} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
-  ${AndIf} ${FileExists} "$INSTDIR\catalog\components.json"
-    DetailPrint "Removing the previous version's mod files..."
-    RMDir /r "$INSTDIR\plugins"
-    RMDir /r "$INSTDIR\mods"
-    RMDir /r "$INSTDIR\catalog"
-    RMDir /r "$INSTDIR\windows\hamsandwich"
-    RMDir "$INSTDIR\windows"
-    RMDir /r "$INSTDIR\linux\ls-control"
-    RMDir /r "$INSTDIR\linux\ls-voice"
-    RMDir /r "$INSTDIR\linux\ls-intent"
-    RMDir /r "$INSTDIR\linux\ls-tts"
-    RMDir "$INSTDIR\linux"
+; An install over an older one (an upgrade, an app update, a reinstall) copies this version's files over
+; the old ones but doesn't remove what this version no longer ships (1.1.0's
+; plugins/configs/gamemodes/help.txt and linux/* stayed, after an uninstall too). Tauri runs the old
+; version's uninstaller first only on an upgrade with "Uninstall before installing" picked, never for an
+; app update (/UPDATE) or "Do not uninstall". So it runs here, the same way Tauri's own upgrade runs it
+; (in place, as an update: shortcuts, the autostart entry and the app's data stay), whenever it hasn't
+; run yet: the old uninstaller deletes exactly the files that version installed, one by one, from its
+; own list, and only folders that are left empty. A file of the person's own is never on that list.
+; It runs only for the install registered in this very folder (the uninstall entry names this folder's
+; uninstall.exe), so another program's uninstall.exe is never started. This version's files are then
+; copied in, and the uninstall entry is written again.
+!macro LS_REMOVE_OLD_VERSION
+  ReadRegStr $R0 SHCTX "${UNINSTKEY}" "UninstallString"
+  ${If} $R0 == "$\"$INSTDIR\uninstall.exe$\""
+  ${AndIf} ${FileExists} "$INSTDIR\uninstall.exe"
+  ${AndIf} ${FileExists} "$INSTDIR\${MAINBINARYNAME}.exe"
+    DetailPrint "Removing the previous version's files..."
+    ClearErrors
+    ExecWait '"$INSTDIR\uninstall.exe" /S /UPDATE _?=$INSTDIR' $R0
+    ${If} ${Errors}
+      DetailPrint "The previous version's uninstaller didn't start; installing over it."
+    ${ElseIf} $R0 <> 0
+      DetailPrint "The previous version's uninstaller stopped (code $R0); installing over it."
+    ${EndIf}
   ${EndIf}
 !macroend
 
+; In this order, so a Cancel at "Loner-Strike is running" leaves the old install whole: Tauri's own
+; check comes only after this hook, so it runs here first (the same macro; it asks to close the app,
+; or closes it in a silent or passive install, and stops the install on Cancel). Then the helpers,
+; then the old version's files.
 !macro NSIS_HOOK_PREINSTALL
+  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   !insertmacro LS_STOP_HELPERS
-  !insertmacro LS_CLEAR_OLD_RESOURCES
+  !insertmacro LS_REMOVE_OLD_VERSION
 !macroend
 
 ; Installed apps shows "Publisher" from the uninstall entry. Tauri writes bundle > publisher there, but the
@@ -64,8 +85,8 @@
 ; through them file by file. The bot voice pack alone is about 12,000 files, and NSIS listing each
 ; "Delete file" line took about 3.5 minutes on the c13 Windows bench (B-W9); the system's rd takes
 ; seconds. Only the folders Tauri deletes there anyway (and Loner-Strike's own settings folder, which
-; POSTUNINSTALL deletes too), and only with the app closed: when it's still open, Tauri asks to close it
-; first, and its own RMDir /r does the deleting after that.
+; POSTUNINSTALL deletes too), and only with the app closed (PREUNINSTALL's check closes it first; if it
+; still runs, Tauri's own RMDir /r does the deleting after its check).
 ; /DELETEAPPDATA ticks the box from the command line (a silent or scripted uninstall: uninstall.exe /S
 ; /DELETEAPPDATA), the same as ticking it on the first page.
 !macro LS_DELETE_DATA_FAST
@@ -98,7 +119,9 @@
   !endif
 !macroend
 
+; The same order as the install: the app's check first, so a Cancel there changes nothing.
 !macro NSIS_HOOK_PREUNINSTALL
+  !insertmacro CheckIfAppIsRunning "$INSTDIR\${MAINBINARYNAME}.exe" "${PRODUCTNAME}"
   !insertmacro LS_STOP_HELPERS
   !insertmacro LS_DELETE_DATA_FAST
 !macroend
