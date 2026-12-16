@@ -2570,7 +2570,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
   - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
 
-## Installed on the PC now: **c12** (2026-12-15 01:55-01:58, pre-approved by the user)
+## Installed on the PC now: **c13** (2026-12-15 18:49-18:53, the user's OK via the coordinator)
+- cut13-120 24b28e9a1, exe E457D0A9C25B (S:\ls-agents\integration\inst-c13\target\debug, launched by F:\ls-dev\devexe1205.cmd = devexe-c13.cmd,
+  task ls-dev-1205), brain brain-cut13 F5AD12AC0C71 in the game and the tester. Backup F:\ls-dev\backup-before-c13-20261215-184949;
+  rollback F:\ls-dev\rollback-c13.ps1 (-> c12; -DryRun passes). See "CUT c13" at the top.
+
+## Was installed before: **c12** (2026-12-15 01:55-01:58, pre-approved by the user)
 - install-c12.ps1 via task ls-c12inst (the user's game not running; F: 30.9 GB free before; log F:\ls-dev\c12\install-c12.log):
   backup **F:\ls-dev\backup-before-c12-20261215-015508** (c11); app **S:\ls-agents\integration\inst-c12\target\debug\loner-strike.exe
   C1F6D172C463** running (01:55:33; cut12-120 b1149f4f1, package source cfb962c88); brain **BFF8B6BB832D** (ls-120cut12 53c71439) in the tester
