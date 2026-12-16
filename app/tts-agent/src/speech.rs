@@ -75,7 +75,7 @@ static ES: &[(&str, &str)] = &[
     ("tb", "también"), ("dsp", "después"), ("msj", "mensaje"), ("nd", "nada"), ("bno", "bueno"), ("hno", "hermano"), ("grax", "gracias"),
     ("thx", "gracias"), ("ty", "gracias"), ("pls", "por favor"), ("plz", "por favor"), ("ns", "nice shot"), ("nt", "nice try"),
     ("wp", "well played"), ("gl", "good luck"), ("hf", "have fun"), ("afk", "A F K"), ("wtf", "what the fuck"), ("sry", "sorry"),
-    ("tqm", "te quiero mucho"), ("x", "por"), ("k", "ok"), ("kk", "ok"), ("hp", "H P"), ("1hp", "un H P"), ("ct", "C T"), ("tk", "team kill"),
+    ("tqm", "te quiero mucho"), ("ctm", "concha tu madre"), ("hdp", "hijo de puta"), ("ptm", "puta madre"), ("x", "por"), ("k", "ok"), ("kk", "ok"), ("hp", "H P"), ("1hp", "un H P"), ("ct", "C T"), ("tk", "team kill"),
     ("xd", "jaja"), ("lol", "lol"), ("ntp", "no te preocupes"), ("nse", "no sé"), ("bn", "bien"),
 ];
 
@@ -83,7 +83,7 @@ static PT: &[(&str, &str)] = &[
     ("vc", "você"), ("vcs", "vocês"), ("tb", "também"), ("tbm", "também"), ("pq", "porque"), ("blz", "beleza"), ("vlw", "valeu"),
     ("flw", "falou"), ("obg", "obrigado"), ("q", "que"), ("n", "não"), ("td", "tudo"), ("mt", "muito"), ("mto", "muito"),
     ("hj", "hoje"), ("pfv", "por favor"), ("pf", "por favor"), ("sff", "se faz favor"), ("msm", "mesmo"), ("qq", "qualquer"), ("qd", "quando"),
-    ("oq", "o que"), ("eae", "e aí"), ("ctz", "certeza"), ("tmj", "tamo junto"), ("vdd", "verdade"), ("cmg", "comigo"), ("ngm", "ninguém"),
+    ("oq", "o que"), ("crl", "caralho"), ("crlh", "caralho"), ("vtnc", "vai tomar no cu"), ("tnc", "tomar no cu"), ("fdp", "filho da puta"), ("eae", "e aí"), ("ctz", "certeza"), ("tmj", "tamo junto"), ("vdd", "verdade"), ("cmg", "comigo"), ("ngm", "ninguém"),
     ("agr", "agora"), ("dps", "depois"), ("kd", "cadê"), ("fds", "foda-se"), ("pqp", "puta que pariu"), ("vsf", "vai se foder"),
     ("thx", "valeu"), ("ty", "valeu"), ("pls", "por favor"), ("plz", "por favor"), ("ns", "nice shot"), ("nt", "nice try"), ("wp", "well played"),
     ("gl", "good luck"), ("hf", "have fun"), ("afk", "A F K"), ("wtf", "what the fuck"), ("sry", "sorry"), ("k", "ok"), ("kk", "ok"),
@@ -181,14 +181,18 @@ fn respell_places(text: &str, places: &[(&str, &str)]) -> String {
     for (from, to) in table {
         let mut out = String::with_capacity(t.len());
         let low = t.to_ascii_lowercase();
-        let (lb, tb) = (low.as_bytes(), t.as_bytes());
+        let tb = t.as_bytes();
         let mut i = 0;
         while i < tb.len() {
             let at = low[i..].find(from).map(|k| i + k);
             let Some(k) = at else { break };
             let end = k + from.len();
-            let edge = |b: Option<&u8>| b.map_or(true, |c| !(c.is_ascii_alphanumeric() || *c >= 0x80 || *c == b'\''));
-            if edge(if k == 0 { None } else { lb.get(k - 1) }) && edge(lb.get(end)) {
+            // (a word's edge: not a letter, digit or apostrophe of a Latin/Cyrillic word; a Chinese or Japanese character
+            // next to it is an edge, "小心long a")
+            let word = |c: char| (c.is_alphanumeric() && kind(c) == Kind::Word) || c == '\'';
+            let before = t[..k].chars().next_back();
+            let after = t[end..].chars().next();
+            if !before.is_some_and(word) && !after.is_some_and(word) {
                 out.push_str(&t[i..k]);
                 out.push_str(to);
             } else {
@@ -396,6 +400,7 @@ mod tests {
         assert_eq!(say("zh-TW", "好ㄉ"), "好的");
         // swearing stays, spelled out the way it's said
         assert_eq!(say("pt-BR", "pqp"), "puta que pariu");
+        assert_eq!(say("pt-PT", "FODA-SE CRL"), "FODA-SE caralho");
         assert_eq!(say("fr", "tg fdp"), "ta gueule fils de pute");
         assert_eq!(say("ko", "ㅅㅂ"), "시발");
         assert_eq!(say("en", "wtf ffs"), "what the fuck for fuck's sake");
@@ -417,6 +422,8 @@ mod tests {
         assert_eq!(say("es", "re bien"), "re bien");
         assert_eq!(say("zh-CN", "小心 long a"), "小心 A大");
         assert_eq!(say("zh-TW", "mid doors 看到他們走過去"), "中门 看到他們走過去");
+        // (glued to Chinese characters, as zh-TW's lines write it: "小心{place}")
+        assert_eq!(say("zh-TW", "小心long a"), "小心A大");
         assert_eq!(say("ja", "long a 注意"), "ロングA 注意");
         assert_eq!(say("ko", "long a 조심"), "롱 에이 조심");
         assert_eq!(say("it", "tutti su b"), "tutti su bi");

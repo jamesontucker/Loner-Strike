@@ -144,6 +144,10 @@ def _kana(t):
 
 def norm(t, code=None):
     t = unicodedata.normalize('NFKC', t).lower().replace('ё', 'е')
+    # (accents folded outside Chinese, Japanese and Korean: players type "ahi", "la bas", "nao", Whisper writes "ahí",
+    # "là-bas", "não"; the same word either way)
+    if code not in ('zh', 'ja', 'ko'):
+        t = ''.join(ch for ch in unicodedata.normalize('NFKD', t) if not unicodedata.combining(ch))
     if code == 'zh':
         import zhconv
         t = zhconv.convert(t, 'zh-cn')
@@ -169,8 +173,9 @@ def end_ok(ref, hyp, code):
     if code in ('zh', 'ja'):
         r = norm(ref, code); h = norm(hyp, code)
         return bool(h) and bool(r) and r[-1:] in h[-3:]
-    rw = [norm(w, code) for w in ref.split() if norm(w, code)]
-    hw = [norm(w, code) for w in re.split(r'\s+', hyp) if norm(w, code)]
+    # (hyphens split words too: "là-bas" is "la bas")
+    rw = [norm(w, code) for w in re.split(r'[\s\-]+', ref) if norm(w, code)]
+    hw = [norm(w, code) for w in re.split(r'[\s\-]+', hyp) if norm(w, code)]
     if not rw or not hw:
         return False
     last = rw[-1]

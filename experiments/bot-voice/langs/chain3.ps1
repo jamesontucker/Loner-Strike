@@ -9,6 +9,11 @@ $end=(Get-Date).AddHours(7)
 function design_done { $s=Get-Content "$r\design.log" -Encoding utf8; $i=($s | Select-String '^=== start' | Select-Object -Last 1).LineNumber; [bool]($s[$i..($s.Count)] | Select-String 'DESIGN DONE') }
 while(-not (design_done) -and (Get-Date) -lt $end){ Start-Sleep 60 }
 if (-not (design_done)) { "design not done by the deadline"; exit 1 }
+# (the checks use ls-tts as built from the branch tip: wait for its build, at most 4 h)
+$end2=(Get-Date).AddHours(4)
+while(-not (Select-String -Path "$r\tbuild.log" -Pattern 'slot released|NO SLOT' -Quiet) -and (Get-Date) -lt $end2){ Start-Sleep 60 }
+Get-Content "$r\tbuild.log" | Select-String 'test result|built'
+if (-not (Select-String -Path "$r\tbuild.log" -Pattern '^built ' -Quiet)) { "ls-tts wasn't built"; exit 1 }
 "=== distinct $(Get-Date -f HH:mm:ss)"; & $py -u distinct.py
 "=== mkjobs $(Get-Date -f HH:mm:ss)"; & $py -u mkjobs.py
 foreach($k in 'after','cast'){
