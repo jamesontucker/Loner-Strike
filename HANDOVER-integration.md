@@ -37,6 +37,11 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   count. Test voice::tests::server_voice_that_dies_mid_session_is_started_again (a stand-in killed 4 times, and 10 min on). Cargo on the
   branch: **2164 passed, only the 5 known** (all three restart tests ok). Not installed (goes in with the review fixes); NSIS waits for the
   release candidate.
+- **Rollback to c12 and the voice pack (2026-12-16):** pack 2c is gone from the mirror and the installed app swapped the PC's 2c for 2d, so a
+  rollback to c12 would have had no voice pack. rollback-c13.ps1 (old one kept as rollback-c13.ps1.bak-pack2c) now puts the PC's own 2c
+  back from **F:\ls-dev\pack-2c-c12.zip** (77,647,010 B, sha256 689C7118EB15..., the pack-2c folder as it was on 2026-12-15) when
+  %LOCALAPPDATA%\gg.lonerstrike.app\data\bot-voices\pack-2c is missing, and -DryRun checks the copy is there ("c12's voice pack 2c from
+  F:\ls-dev\pack-2c-c12.zip"). (The games' gm_botvoice data isn't touched by the rollback: c12's app puts 2c into them again.)
 - **Review round 2 (~/loner-strike-bench/REVIEW-2.0-r2.md) fixes, merged --no-ff:** B3 fix-r2-b3-120 76f21ccc9 -> **5897fc972** (AI/voice
   runtime: S-007, S-008, S-024, S-025 ls-tts side, S-026); **B3's CPU gates (5897fc972)**: tts-agent tests 24/24 and voice-agent 36/36
   (c13\sidetests.cmd, release builds), plugins 36/37, install-built 105/47/0, tsc 0, cargo 2169 passed / only the 5 known, MCP + career
