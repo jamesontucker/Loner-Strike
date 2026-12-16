@@ -7870,7 +7870,10 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 		return true
 	}
 	new bool:later = turn == TURN_LATER || turn == TURN_NEWS
-	if (ok && !later && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
+	// (an answer to an order is a written line, never the model's: "ok", "nah", "1 sec" need no model, and a
+	// model ask that failed or came back stale took the answer with it - the voice gate's last silent order, a
+	// plan answer whose model ask never came back)
+	if (ok && !ack && (!quiet || g_SecondModel) && extra_ok && !factual(section) && model_may_answer(bot, section, human) && ai_ask(bot, human, text, section, team, extra, thread))
 	{
 		// (the model's answer, when it comes, is to this line, in this turn: ai_finish)
 		g_AiLine[bot] = line
