@@ -316,7 +316,7 @@ new g_LastSpoke, Float:g_LastSpokeAt        // the last bot to say something
 new g_MapKills[33][33], g_MapTk[33], g_MapKnife[33]
 new Float:g_SpokeAt[33]                      // when each bot last said something (group joins wait for the one before)
 // (fmt 9) a reply in parts ("setup || twist || punchline"): the parts after the first, said a typing delay apart
-new g_AiParts[33][2][104], g_AiNParts[33]
+new g_AiParts[33][2][LANG_LINE - 16], g_AiNParts[33]
 new g_BanterDepth[33]                        // how many lines a bot-to-bot exchange has gone (the model's threads)
 new g_AiMapWho[33]                           // (bits) whose [map] facts were in a bot's prompt
 new Float:g_MapUsedAt[33]                    // when a bot last brought up someone's [map] fact ("died to X 3x"): not again for a while
@@ -468,7 +468,7 @@ new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
 new g_AiLine[33] = { -1, ... }, g_AiTurn[33] = { -1, ... }   // the person's line the model's answer is to, and its turn (ack_turn)
-new g_AiFallback[33][128], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
+new g_AiFallback[33][LANG_LINE], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
 new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
 // ...and the same lines as the trained model's prompt shows them: who said it (no clan tag),
@@ -491,7 +491,7 @@ new g_pAiModelFmt                            // the prompt layout the model was 
 // had + 0.5, so a slow machine's waits grow), g_WaitN of them filled
 #define WAIT_SAMPLES 24
 new Float:g_WaitT[WAIT_SAMPLES], g_WaitN, g_WaitPos
-new g_AiKind[33], g_AiTries[33], g_AiSeedAt[33], g_AiPrompt[33][1700], Float:g_AiT0[33], g_AiFirst[33][128]
+new g_AiKind[33], g_AiTries[33], g_AiSeedAt[33], g_AiPrompt[33][1700], Float:g_AiT0[33], g_AiFirst[33][LANG_LINE]
 new g_LastGun[33][12]               // the gun each bot last had (the dead still "have" theirs)
 // the [game] line stays the same for a whole phase (freeze, live, after a plant, round over),
 // so llama-server can keep it cached: g_GameStamp moves on at each, the line is made once per
@@ -20601,7 +20601,7 @@ ai_parse(bot)
 					g_AiAction[bot][0] = 0
 		}
 	}
-	clean_ai(said)
+	clean_ai(said, charsmax(said))
 	// (the app's model too: nothing banned is ever said, in its language either - the line is read in
 	// English through the order tables as well, as the trained model's are: banned_said)
 	new cat[12]
@@ -20732,30 +20732,43 @@ bool:game_char(cp)
 	return (cp >= 0xAC00 && cp <= 0xD7A3) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0xFE30 && cp <= 0xFE4F) || (cp >= 0xFF01 && cp <= 0xFF9F) || (cp >= 0xFFE0 && cp <= 0xFFE6)
 }
 
-// What the model wrote, made safe to say: one line, no quotes or commands, not too long
-clean_ai(text[])
+// What the model wrote, made safe to say: one line, no quotes or commands, not too long - 100 letters (fmt 9: a
+// life story or a one-message story may run to ~120), as many bytes as `cap` holds (a Cyrillic letter is 2
+// bytes, a Chinese one 3: a line longer than the game's chat takes is typed in parts, bot_type), cut on a
+// letter and back to a space when there's one in its second half
+clean_ai(text[], cap = 127)
 {
+	ls_utf8_trim(text)
 	for (new i = 0; text[i]; i++)
 		if (text[i] == '"')
 			text[i] = 39
 	trim(text)
 	while (text[0] == '@' || text[0] == '/' || text[0] == '!' || text[0] == '.')
 	{
-		copy(text, 127, text[1])
+		copy(text, cap, text[1])
 		trim(text)
 	}
-	// (fmt 9: a life story or a one-message story may run to ~120)
-	new cut = model_fmt() >= 9 ? 120 : 100
-	if (strlen(text) > cut)
+	new at = min(utf8_bytes_of(text, model_fmt() >= 9 ? 120 : 100), cap)
+	if (at < strlen(text))
 	{
-		utf8_cut(text, cut)
-		new sp = cut
-		while (sp > 60 && text[sp] != ' ')
+		utf8_cut(text, at)
+		new end = strlen(text), sp = end
+		while (sp > end / 2 && text[sp] != ' ')
 			sp--
-		if (sp > 60)
+		if (sp > end / 2)
 			text[sp] = 0
 	}
 	trim(text)
+}
+
+// The bytes the first `letters` letters of a UTF-8 string take (all of it when it's shorter)
+utf8_bytes_of(const s[], letters)
+{
+	new n, i
+	for (i = 0; s[i]; i++)
+		if ((s[i] & 0xC0) != 0x80 && n++ == letters)
+			break
+	return i
 }
 
 // ---- the trained chat model (gm_ai_model) ---------------------------------------------
@@ -22203,13 +22216,13 @@ model_parse(bot)
 	g_AiNParts[bot] = 0
 	if (model_fmt() >= 9 && contain(said, "||") != -1)
 	{
-		new parts[3][110]
+		new parts[3][LANG_LINE]
 		new np = explode_string(said, "||", parts, sizeof parts, charsmax(parts[]))
 		copy(said, charsmax(said), parts[0])
 		for (new k = 1; k < np; k++)
 		{
 			trim(parts[k])
-			clean_ai(parts[k])
+			clean_ai(parts[k], charsmax(g_AiParts[][]))
 			new pw[24]
 			if (!parts[k][0] || model_check_facts(bot, parts[k], pw, charsmax(pw)) || persona_check(bot, parts[k], pw, charsmax(pw)))
 				break
@@ -22217,7 +22230,8 @@ model_parse(bot)
 			g_AiNParts[bot]++
 		}
 	}
-	clean_ai(said)
+	// (as many bytes as the line a bot types holds: LANG_LINE)
+	clean_ai(said, LANG_LINE - 1)
 	// (round 3) its words against what it knows: a number that contradicts its facts (kills, hp,
 	// money, the score, the round, where it is) - the written line instead
 	// (small talk answered with the score: once more, below)
@@ -23029,7 +23043,7 @@ bool:distress_unkind(const text[])
 // The end of an exchange: the model's line (filtered), the written one, or nothing
 model_done(bot, const said[], const how[])
 {
-	new ms = floatround((get_gametime() - g_AiT0[bot]) * 1000.0), line[128], cat[12], outcome[24]
+	new ms = floatround((get_gametime() - g_AiT0[bot]) * 1000.0), line[LANG_LINE], cat[12], outcome[24]
 	// the adaptive wait learns from every answer (a timeout: the wait it had + 0.5 s)
 	if (!equal(how, "error"))
 		wait_sample(equal(how, "timeout") || equal(how, "model-late2") ? model_wait() + 0.5 : float(ms) / 1000.0)
@@ -23740,6 +23754,17 @@ public cmd_selftest()
 		new bool:sok = bool:equal(small, "abп")
 		sok ? pass++ : fail++
 		server_print("[selftest] %s json text into 5 bytes -> ^"%s^" (%d bytes)", sok ? "PASS" : "FAIL", small, strlen(small))
+	}
+	// the model's line cut by letters (as English is), within the bytes there's room for, on a letter
+	{
+		new ru[LANG_LINE], zh[LANG_LINE]
+		copy(ru, charsmax(ru), "да норм, только что с работы пришёл, сейчас поиграю пару карт и спать, завтра опять рано вставать, такая жизнь у меня последние полгода")
+		copy(zh, charsmax(zh), "还行吧刚下班回来打两把就睡了明天还得早起上班呢兄弟们还行吧刚下班回来打两把就睡了明天还得早起上班呢兄弟们还行吧刚下班回来打两把就睡了明天还得早起上班呢兄弟们")
+		clean_ai(ru, LANG_LINE - 1)
+		clean_ai(zh, 100)
+		new bool:ok = utf8_chars(ru) > 60 && utf8_chars(ru) <= (model_fmt() >= 9 ? 120 : 100) && utf8_whole(ru) && strlen(zh) <= 100 && utf8_whole(zh) && utf8_chars(zh) == 33
+		ok ? pass++ : fail++
+		server_print("[selftest] %s model line cut by letters: ru %d letters %d bytes, zh %d letters %d bytes", ok ? "PASS" : "FAIL", utf8_chars(ru), strlen(ru), utf8_chars(zh), strlen(zh))
 	}
 	// a line longer than the game's say keeps is typed in parts: at a space, or on a letter's edge
 	{

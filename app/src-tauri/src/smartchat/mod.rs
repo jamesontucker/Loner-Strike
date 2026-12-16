@@ -1321,8 +1321,9 @@ mod sync_tests {
         }
         assert!(!writes(full, "ja") && !writes(full, "fr"));
         assert!(writes_in(catalog::PromptMode::Chat, light.langs, "ja"));
-        // (the reply page lists them)
+        // (the reply page lists them, and AI agents are told so)
         assert!(models_json().iter().all(|m| m["langs"].as_array().is_some_and(|l| !l.is_empty())));
+        assert!(crate::mcp::routes::area_of("/api/smartchat/try").contains("answers in the language the person wrote in"));
     }
 
     #[test]

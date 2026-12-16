@@ -80,6 +80,27 @@ Sources (read 2026-12-05):
 - AlliedModders threads didn't add anything newer for these scripts (searched); the CJK servers'
   practice is the evidence for Chinese on Windows.
 
+## A bot's line through the game's say (bench, 2026-12-16)
+
+What the server sends a real client (testbench_ubuntu, ReHLDS + the c13 brain, AMX Mod X 1.10, standin.py
+as the player; the SayText messages it was sent, read with register_message):
+
+- A bot's chat goes through Host_Say -> SendSayMessage, which puts it in a 128-byte buffer after its format
+  ("#Cstrike_Chat_All" 17 bytes, "#Cstrike_Chat_AllDead" 21): 108 bytes of text alive, 104 dead (fewer in team
+  chat with a place name: Condition Zero, location_area_info 2+), cut byte by byte.
+- A line cut on a letter's edge arrives shortened (a 123-byte Chinese line: 108 bytes, whole UTF-8). A line
+  whose cut falls inside a letter (169-byte Russian, 121-byte Polish/German, 125-byte Cyrillic, 127-byte
+  Chinese): with the stand-in on a team every one arrived ending in half a letter (not valid UTF-8, so what the
+  client draws at the end isn't defined); with the stand-in still unassigned none of them arrived at all (the
+  edge-cut and short ones did).
+- A 4-byte character (emoji) is taken out by the server ("nice 🔥 shot" arrives as "nice  shot"); Korean
+  jamo and syllables (ㅋㅋㅋ 잘했어) arrive as they are.
+- A player's second line within 0.66 s is dropped (Host_Say's flood check).
+
+So gm_botchat types a bot's line in parts that fit (bot_type: split at a space, or between Chinese and
+Japanese letters; the next part 0.75 s later, and a bot's next line waits 0.7 s after its last), and the AI
+reply cleaners keep to what the chat draws (game_char in gm_botchat, shown() in smartchat/reply.rs).
+
 ## The fallback: the app translated, the game in English
 
 A language's `_meta.json` says what the game can do with it (`gameText`, app/ui/src/i18n):
