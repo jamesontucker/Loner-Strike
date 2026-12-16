@@ -22,7 +22,7 @@ fn sculpt(d: &mut MapDocument, h: &mut History, g: GroupId, s: &Stroke) {
     let mut st = StrokeState::new(tr::read(d, g).unwrap());
     st.apply(s);
     let mut tx = Tx::new(d, "Sculpt");
-    tr::write(&mut tx, &st.start, &st.work, false);
+    tr::write_stroke(&mut tx, &st);
     tx.commit(h);
 }
 

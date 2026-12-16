@@ -725,19 +725,36 @@ pub struct EditReport {
 /// Writes the pieces whose shape or texture differ with heights `h` (rounded to whole units),
 /// plus any out of step. `force`: rebuild every piece (settings changed).
 pub fn write(tx: &mut Tx, t: &Terrain, h: &[f64], force: bool) -> EditReport {
+    write_pieces(tx, t, h, force, None)
+}
+
+/// A step of a sculpt stroke: `write` against the terrain as the stroke started, also looking at
+/// every piece the stroke has reached so far. An earlier step of the same drag may have written
+/// a piece whose corners have since rounded back to their start heights (Smooth and Walkable
+/// move corners up and back down); compared with the start alone it looks untouched, and the
+/// map would keep that earlier step's shape (S-018).
+pub fn write_stroke(tx: &mut Tx, st: &StrokeState) -> EditReport {
+    write_pieces(tx, &st.start, &st.work, false, Some(&st.reach))
+}
+
+fn write_pieces(tx: &mut Tx, t: &Terrain, h: &[f64], force: bool, reach: Option<&[f64]>) -> EditReport {
     let h: Vec<f64> = h.iter().map(|z| z.round()).collect();
     let mut rep = EditReport { changed: t.changed.len(), ..Default::default() };
     let heal: std::collections::HashSet<usize> = t.out_of_step.iter().copied().collect();
     for (i, id) in t.tris.iter().enumerate() {
         let Some(id) = id else { continue };
         let (c, r, tri) = t.tri_at(i);
-        let moved = tri_corners(c, r, tri).iter().any(|(x, y)| {
+        let corners = tri_corners(c, r, tri);
+        let moved = corners.iter().any(|(x, y)| {
             let v = t.vidx(*x, *y);
             h[v] != t.heights[v]
         });
+        // (pieces the stroke reached: written in an earlier step, maybe; the brush check below
+        // keeps the ones the document already has right out of the count)
+        let reached = reach.is_some_and(|w| corners.iter().any(|(x, y)| w[t.vidx(*x, *y)] > 0.0));
         let tex = t.texture_for(&h, i);
         let retex = t.top[i].as_deref() != Some(tex.as_str());
-        if force || moved || retex || heal.contains(&i) {
+        if force || moved || reached || retex || heal.contains(&i) {
             let nb = t.prism(&h, i, &tex);
             if tx.doc().brushes.get(id) != Some(&nb) {
                 tx.set_brush(*id, nb);

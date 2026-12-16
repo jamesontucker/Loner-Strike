@@ -3605,4 +3605,106 @@ mod tests {
         assert!(!lumps(&dark)[1].is_empty(), "the dark room has lighting data (dark, not fully bright)");
         let _ = std::fs::remove_dir_all(&layout.work);
     }
+
+    /// S-017: an info_compile_parameters entity that only turns VIS off changes nothing else the
+    /// compile does. With and without it, CSG, BSP and RAD print the same settings (their
+    /// "setting [ in use ] [ default ]" lists, which they print after reading the entity) and
+    /// build the same collision (the clipnodes lump), with the built-in Normal profile and with
+    /// a profile that sets collision and lighting switches. Prints the clip hull type in use
+    /// against SDHLT's own default: simple, whatever its usage text says.
+    /// `LS_TEST_GAME=<Half-Life folder> LS_TEST_SDHLT_DIR=<.../tools/sdhlt/v1.3.1> [LS_PARITY_OUT=<folder>]
+    /// cargo test real_compile_map_params_keep_the_compile -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn real_compile_map_params_keep_the_compile() {
+        use crate::editor::doc::Entity;
+        use crate::tools::compileprofiles::{recipe, Profile, Stages, Switches};
+        use std::collections::BTreeMap;
+        let (Ok(hl), Ok(install)) = (std::env::var("LS_TEST_GAME"), std::env::var("LS_TEST_SDHLT_DIR")) else {
+            println!("set LS_TEST_GAME and LS_TEST_SDHLT_DIR to run this");
+            return;
+        };
+        let (hl, install) = (PathBuf::from(hl), PathBuf::from(install));
+        assert!(is_installed(&install));
+        let out = std::env::var("LS_PARITY_OUT").ok().map(PathBuf::from);
+        let client = crate::steam::Install { hl: hl.clone(), kind: "windows".into(), bottle: None, games: vec!["cstrike".into()], dedicated: false };
+        let mut layout = layout_for(&client, &install, true).unwrap();
+        layout.work = layout.work.join(format!("test-params-{}", std::process::id()));
+        // (one thread: with two, SDHLT's BSP orders the clipnodes differently from run to run,
+        // even for the same map, so the comparison below would mean nothing)
+        layout.threads = Some(1);
+        let dirs = crate::goldsrc::wad::search_dirs(&hl, false);
+        let run = |name: &str, doc: MapDocument, r: super::super::compileprofiles::Recipe| -> (PathBuf, String) {
+            let p = Plan { layout: layout.clone(), install_from: install.clone(), name: name.into(), preset: Preset::Normal, doc, wad_dirs: dirs.clone(), maps: None, warnings: vec![], folder: None, assets: None, recipe: Some(r) };
+            begin("compile", "test").unwrap();
+            let res = run_compile(p);
+            let (log, problems) = with_job(|j| (j.log.join("\n"), j.problems.clone())).unwrap();
+            finish(res.clone());
+            let v = res.unwrap_or_else(|e| panic!("{name}: {e}\n{log}\n{problems:#?}")).unwrap();
+            if let Some(o) = &out {
+                std::fs::create_dir_all(o).unwrap();
+                std::fs::write(o.join(format!("{name}.log")), &log).unwrap();
+            }
+            (PathBuf::from(v["bsp"].as_str().unwrap()), log)
+        };
+        // a room with a round pillar and a ramp: faces the collision types build differently
+        let room = |params: bool| {
+            let mut d = super::super::editor::starter_map();
+            d.insert_brush(crate::editor::ops::make_cylinder(v3(256.0, 256.0, 0.0), 64.0, 128.0, 12, 1.0, "OUT_WALL5").unwrap());
+            d.insert_brush(crate::editor::shapes::make_wedge(v3(-384.0, -448.0, 0.0), v3(-128.0, -256.0, 96.0), "OUT_WALL5").unwrap());
+            if params {
+                let mut e = Entity::new("info_compile_parameters");
+                e.set("origin", "0 0 64");
+                e.set("hlvis", "0");
+                d.insert_entity(e);
+            }
+            d
+        };
+        // each program's "setting [ in use ] [ default ]" lines, by program
+        let settings = |log: &str| -> BTreeMap<String, BTreeMap<String, String>> {
+            let mut all: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
+            let mut prog = String::new();
+            for l in log.lines() {
+                if let Some(rest) = l.strip_prefix("> sdHL") {
+                    prog = rest.split_whitespace().next().unwrap_or("").to_string();
+                    continue;
+                }
+                let t = l.trim();
+                if prog.is_empty() || t.matches('[').count() != 2 || !t.ends_with(']') {
+                    continue;
+                }
+                let name = t[..t.find('[').unwrap()].trim().to_ascii_lowercase();
+                let used = t.split('[').nth(1).and_then(|x| x.split(']').next()).unwrap_or("").trim().to_string();
+                if !name.is_empty() {
+                    all.entry(prog.clone()).or_default().insert(name, used);
+                }
+            }
+            all
+        };
+        let clipnodes = |bsp: &Path| crate::goldsrc::bsp::read_lumps(bsp, &[9]).unwrap().remove(0);
+        let collision_profile = Profile { name: "Collision test".into(), note: String::new(), stages: Stages { vis: true, rad: true }, switches: Switches { csg: "-cliptype precise -clipeconomy".into(), bsp: String::new(), vis: String::new(), rad: "-vismatrix normal".into() } };
+        let normal = recipe(&Profile { name: "Normal".into(), note: String::new(), stages: Stages { vis: true, rad: true }, switches: Switches::default() }, None).unwrap();
+        for (tag, r) in [("normal", normal), ("switches", recipe(&collision_profile, None).unwrap())] {
+            let (plain, plain_log) = run(&format!("ls_params_{tag}_plain"), room(false), r.clone());
+            let (with, with_log) = run(&format!("ls_params_{tag}_entity"), room(true), r);
+            let (a, b) = (settings(&plain_log), settings(&with_log));
+            assert!(with_log.contains("info_compile_parameters turns"), "VIS was left out: {with_log}");
+            for prog in ["CSG", "BSP", "RAD"] {
+                let (pa, pb) = (a.get(prog).unwrap_or_else(|| panic!("{tag}: {prog}'s settings:\n{plain_log}")), b.get(prog).unwrap_or_else(|| panic!("{tag}: {prog}'s settings:\n{with_log}")));
+                assert!(pa.len() > 5, "{tag} {prog}: {pa:?}");
+                let differ: Vec<String> = pa
+                    .iter()
+                    .filter(|(k, v)| pb.get(*k) != Some(*v))
+                    // (CSG sets its hull file to the entity's empty one, after it has loaded hull files)
+                    .filter(|(k, _)| *k != "hullfile")
+                    .map(|(k, v)| format!("{k}: {v} without the entity, {:?} with it", pb.get(k)))
+                    .collect();
+                assert!(differ.is_empty(), "{tag} {prog}: the entity changed settings it doesn't set:\n{}", differ.join("\n"));
+            }
+            assert_eq!(clipnodes(&plain), clipnodes(&with), "{tag}: the same collision with and without the entity");
+            let clip = |log: &str| log.lines().find(|l| l.trim_start().starts_with("clip hull type")).unwrap_or("").trim().to_string();
+            println!("{tag}: without the entity `{}`, with it `{}` (in use, then SDHLT's default); clipnodes {} bytes", clip(&plain_log), clip(&with_log), clipnodes(&plain).len());
+        }
+        let _ = std::fs::remove_dir_all(&layout.work);
+    }
 }

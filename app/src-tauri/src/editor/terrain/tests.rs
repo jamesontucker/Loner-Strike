@@ -24,7 +24,7 @@ fn sculpt(d: &mut MapDocument, h: &mut History, g: GroupId, s: &Stroke, key: Opt
     if let Some(k) = key {
         tx = tx.merge_key(k);
     }
-    let rep = write(&mut tx, &st.start, &st.work, false);
+    let rep = write_stroke(&mut tx, &st);
     tx.commit(h);
     (st, rep)
 }
@@ -218,6 +218,37 @@ fn flatten_smooth_noise_and_walkable() {
     assert_eq!(n(3), n(3));
     assert_ne!(n(3), n(4));
     assert!(n(3).iter().zip(&read(&d, g).unwrap().heights).any(|(a, b)| (a - b).abs() > 4.0));
+}
+
+/// S-018: within one drag a corner can go up and come back to its start height (Smooth and
+/// Walkable do). The pieces round it were written with the raised shape by the earlier step; the
+/// later step puts them back, so no step is left in the map.
+#[test]
+fn corners_back_at_their_start_height_put_their_pieces_back() {
+    let mut d = MapDocument::new();
+    let mut h = History::default();
+    let g = make(&mut d, &mut h, &spec(8.0, 8.0, 64.0, false));
+    let before = d.clone();
+    // step 1 of a drag: a bump in the middle
+    let (mut st, rep) = sculpt(&mut d, &mut h, g, &stroke(Tool::Raise, &[[0.0, 0.0]; 4], 100.0, 1.0), Some("drag"), None);
+    assert!(rep.pieces > 0);
+    let t = read(&d, g).unwrap();
+    let mid = t.vidx(4, 4);
+    assert!(t.heights[mid] > 0.0);
+    // step 2: every corner rounds back to where the stroke started
+    st.work = st.start.heights.clone();
+    let mut tx = Tx::new(&mut d, "Sculpt").merge_key("drag");
+    let rep = write_stroke(&mut tx, &st);
+    tx.commit(&mut h);
+    assert!(rep.pieces > 0, "the bumped pieces are written back");
+    assert_eq!(read(&d, g).unwrap().heights, read(&before, g).unwrap().heights);
+    assert_sound(&d, g);
+    for (id, b) in &before.brushes {
+        assert_eq!(d.brushes.get(id), Some(b), "every piece as it was before the drag");
+    }
+    // a step that changes nothing writes nothing (reached pieces already right aren't counted)
+    let mut tx = Tx::new(&mut d, "Sculpt").merge_key("drag");
+    assert_eq!(write_stroke(&mut tx, &st).pieces, 0);
 }
 
 #[test]

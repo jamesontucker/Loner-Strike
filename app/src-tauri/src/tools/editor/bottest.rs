@@ -98,6 +98,22 @@ fn running() -> bool {
     RUN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|r| r.state == "running")
 }
 
+/// Makes `new` the run, unless one is running: checked and stored under one hold of the lock, so
+/// two starts at the same moment (a double click, the page and an agent) can't both pass the
+/// check and the second overwrite the first while it keeps going (S-019). STOP is cleared before
+/// the lock goes, so a Cancel for the new run is never lost.
+fn claim(new: Run) -> Result<(), String> {
+    let mut g = RUN.lock().unwrap_or_else(|e| e.into_inner());
+    if g.as_ref().is_some_and(|r| r.state == "running") {
+        return Err(ALREADY.into());
+    }
+    STOP.store(false, Ordering::SeqCst);
+    *g = Some(new);
+    Ok(())
+}
+
+const ALREADY: &str = "Bots are already trying the map. Wait for them, or stop them first.";
+
 fn step(id: &str, state: &'static str, note: Option<String>) {
     update(|r| {
         if let Some(s) = r.steps.iter_mut().find(|s| s.id == id) {
@@ -539,8 +555,9 @@ fn run(st: Shared, p: Plan) -> Result<(), String> {
 }
 
 fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
+    // (a quick answer before the checks; claim() below is what keeps two runs apart)
     if running() {
-        return Err("Bots are already trying the map. Wait for them, or stop them first.".into());
+        return Err(ALREADY.into());
     }
     let (doc, name) = {
         let g = ed.lock();
@@ -579,8 +596,7 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
         Step { id: "play", label: "Bots play quick rounds on a hidden server", state: "waiting", note: String::new(), seconds: None, began: None },
         Step { id: "read", label: "Draw what happened on the map", state: "waiting", note: String::new(), seconds: None, began: None },
     ];
-    *RUN.lock().unwrap_or_else(|e| e.into_inner()) = Some(Run { map: map.clone(), key, minutes, bots, mode: mode.unwrap_or_default(), state: "running", detail: "Getting ready".into(), fraction: 0.01, steps, error: None, started: now_secs(), began: Some(Instant::now()) });
-    STOP.store(false, Ordering::SeqCst);
+    claim(Run { map: map.clone(), key, minutes, bots, mode: mode.unwrap_or_default(), state: "running", detail: "Getting ready".into(), fraction: 0.01, steps, error: None, started: now_secs(), began: Some(Instant::now()) })?;
     let st = st.clone();
     std::thread::spawn(move || {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(st, plan))).unwrap_or_else(|_| Err("Loner-Strike hit an internal error while bots tried the map. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
@@ -731,6 +747,44 @@ mod tests {
         }
         s.push_str("K,20.0,1,3,0,ak47\nR,30.0,end,1\nR,31.0,start\nR,40.0,end,2\n");
         s
+    }
+
+    fn a_run(map: &str) -> Run {
+        Run { map: map.into(), key: String::new(), minutes: 1, bots: 2, mode: String::new(), state: "running", detail: String::new(), fraction: 0.0, steps: vec![], error: None, started: 0, began: None }
+    }
+
+    /// S-019: starts at the same moment make one run and refuse the rest (none overwrites the
+    /// live run, which Cancel can then still stop); a run that has ended makes room for the next.
+    #[test]
+    fn only_one_bot_run_at_a_time() {
+        *RUN.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        let gate = std::sync::Arc::new(std::sync::Barrier::new(8));
+        let won: Vec<bool> = (0..8)
+            .map(|i| {
+                let gate = gate.clone();
+                std::thread::spawn(move || {
+                    gate.wait();
+                    claim(a_run(&format!("m{i}"))).is_ok()
+                })
+            })
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|t| t.join().unwrap())
+            .collect();
+        assert_eq!(won.iter().filter(|w| **w).count(), 1, "{won:?}");
+        let live = RUN.lock().unwrap().as_ref().unwrap().map.clone();
+        assert_eq!(live, format!("m{}", won.iter().position(|w| *w).unwrap()));
+        // a Cancel for it, then a late start: refused, and the Cancel stands
+        STOP.store(true, Ordering::SeqCst);
+        assert_eq!(claim(a_run("late")), Err(ALREADY.to_string()));
+        assert_eq!(RUN.lock().unwrap().as_ref().unwrap().map, live);
+        assert!(STOP.load(Ordering::SeqCst));
+        assert!(running());
+        update(|r| r.state = "stopped");
+        assert!(claim(a_run("next")).is_ok());
+        assert!(!STOP.load(Ordering::SeqCst), "the new run starts un-cancelled");
+        assert_eq!(RUN.lock().unwrap().as_ref().unwrap().map, "next");
+        *RUN.lock().unwrap_or_else(|e| e.into_inner()) = None;
     }
 
     #[test]

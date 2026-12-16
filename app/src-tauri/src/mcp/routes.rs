@@ -988,6 +988,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/compile/logs/open", &["map", "which"]),
     ("/api/tools/compile/start", &["name", "preset", "profile", "install", "cordon", "cordons", "cordon_options", "all_cores"]),
     ("/api/tools/compile/profiles/delete", &["name"]),
+    ("/api/tools/compile/profiles/save", &["name", "replace", "note", "stages", "switches"]),
     ("/api/tools/creatures/send", &["types", "remove"]),
     ("/api/tools/creatures/send-modes", &["modes", "types"]),
     ("/api/tools/creatures/waves/reset", &["mode"]),
@@ -1921,6 +1922,12 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             return Policy::Ask(format!("save over your practice drill {} (the drill you have with that id is replaced)", quoted(&name)));
         }
     }
+    // S-015: saving a compile profile with replace over one of the person's own replaces it
+    if route == "/api/tools/compile/profiles/save" && on("replace") {
+        if let Some(name) = b("name").and_then(Value::as_str).and_then(crate::tools::compileprofiles::yours_named) {
+            return Policy::Ask(format!("save over your compile profile {} (its stages, switches and note are replaced)", quoted(&name)));
+        }
+    }
     // every spot placed in game for the practice builder goes, on every map
     if route == "/api/practice/placed/clear" {
         return Policy::Ask("delete every bot spot, spawn and bomb spot you placed in game for the practice builder (on every map, for good)".into());
@@ -2227,7 +2234,7 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/compile/cancel",
     "/api/tools/compile/playtest-log",
     "/api/tools/compile/start",
-    "/api/tools/compile/profiles/save", // 2.0 (editor parity): the person's own compile profiles
+    "/api/tools/compile/profiles/save", // 2.0 (editor parity): the person's own compile profiles (saving over one asks, above)
     "/api/tools/editor/parity", // 2.0 (editor parity): decal, path chain and texture light edits (undoable)
     "/api/tools/demos/clip/cancel",
     "/api/tools/demos/replay",
