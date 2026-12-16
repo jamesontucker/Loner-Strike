@@ -234,6 +234,38 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   playvoice.couldntReadUserconfig / overlay.couldntReadUserconfig) and by the jump throw. Binds come from the text just read
   (playvoice::binds_with, overlay::game_binds_with). Tests playvoice/overlay an_unreadable_userconfig_is_left_alone (own scratch dirs
   ls-r2b2-*); PC slot1: playvoice:: 9/9, overlay:: 8/8, jumpthrow 2/2; clippy none on changed lines (baseline 1543).
+- **fix-r2-chromium-120 tip 98a967d15 (Chromium agent, review r2 follow-up: Studio drag/Undo in Chromium + editor-flatperf; for c13)** (3
+  commits on cut13-120 6d32ef8a2; app UI + specs only, no Rust). **Problem 1, "Undo not recorded after a node drag in Chromium":** it
+  was recorded (the Undo button lit after the drag in Chromium and WebKit, instrumented); studio-cap-perf's drag (-160,-90 from a node near
+  the canvas's top) ran past the canvas's edge, React Flow auto-panned the view for every frame the mouse stayed there (more frames in
+  software-drawn Chromium: view -554 px vs WebKit -321), and after Ctrl+Z the node's old place was out of view, so the spec's check
+  (waiting for the node's DOM transform; onlyRenderVisibleElements) never saw it. **Real bugs found on the same drag/Undo path, both
+  engines: b199b5f9f** Studio Event Graph: React Flow's drags (node, picked nodes, pan, wire, Shift box, minimap) end only on a mouseup, so
+  a lost press (Alt+Tab with the button held, pointercancel, page hidden) left the node shown moved, Undo off, the node following the mouse
+  later and the view stuck panning. Canvas.tsx watches each press with common/pointerHold.ts; lost, it hands React Flow its mouseup: a node
+  drag ends as one undo step, pan stops, a wire makes nothing (onConnect/onConnectEnd skip it), a box picks nothing. **7152ab8d6** Map
+  editor 3D gizmo (three-stdlib TransformControls, not on pointerHold in B5's sweep): ends only on a document pointerup, so lost it kept
+  following with no undo step; now lost = ends, nothing sent, pivot back (a Shift/Alt copy made at the press stays as its own step);
+  dev-only window.__lsGizmo. Checked, not affected: the other editor drags, Timeline and sticker drags (pointerHold, pointer events, same in
+  both engines; editor-lost-press/studio-timeline-lost-press pass in Chromium and WebKit). **98a967d15 specs:** new
+  **studio-graph-drag-undo** (drag + two-node drag = one step each via the Undo button and key, Redo; a drag into the edge that pans still
+  undoes; lost press: node x2 ways, pan, Shift box, wire); editor-lost-press + gizmo test (one undo step when let go; lost x2 ways moves
+  nothing); cap-perf/final-perf drags end 80 px inside the canvas and check Undo lights; cap-perf header says Chromium and WebKit. The
+  lost-press tests fail on 6d32ef8a2's code (node: Undo off; pan keeps panning; box stays and picks; wire stays; gizmo still dragging).
+  **Problem 2, editor-flatperf in Chromium = software rendering, not WebView2:** Playwright's headless Chromium WebGL renderer is "ANGLE
+  (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))": **6.4 fps pan / 15 zoom**; installed Edge headless on the PC, same page and run
+  (ssh session, no window), renderer "ANGLE (NVIDIA GeForce RTX 2080 Ti Direct3D11)": **45 / 53 fps**; same draws per pane render (71/64 vs
+  72/68) and same page CPU time per pane render (0.8 vs 0.9 ms), so no page hot path. flatperf now reads the renderer, judges fps only on a
+  GPU, and checks draws and ms per pane render (< 8) everywhere; new playwright.config **`edge` project** (channel msedge; perf specs, or
+  LS_EDGE_ALL=1). **Tests (PC S:\ls-agents\r2chr, slot1, own tree + node_modules copy, c13 test binary 0a533bfdbe859feb serve_tools_dev
+  over a game copy, Vite 5497):** tsc 0 (+ the changed specs); **Chromium large+small 58/58** (studio-graph-drag-undo, studio-cap-perf x3,
+  studio-final-perf, studio-v3, studio-timeline-lost-press, editor-lost-press, editor-flatperf) then editor-lost-press with the gizmo test
+  **6/6**; **Edge 7/7** (CAP_PERF_ASSERT=1: drag p50 17 ms, undo 51-78 ms at 400-2000 nodes); **WebKit** (F:\ls-dev\pw-wk, CAP_PERF_ASSERT=1)
+  26/27 + editor-lost-press/timeline 4/4: the one failure is studio-v3 "map markers make the mode's kit" (HTML5 drag from My mode in
+  Playwright WebKit on Windows), which fails the same on 6d32ef8a2's Canvas.tsx (2/2), not this branch's. studio-graph-drag-undo x2 Chromium
+  12/12, x3 WebKit 9/9. Shots looked at (gizmo after a lost press, Studio after the drags). **Merge notes:** UI + specs only; Canvas.tsx,
+  EditorScene.tsx (Gizmo), playwright.config.ts (one project). **Not changed, noted:** Skin Studio's sticker drag joins its moves into one
+  undo step only while they come under 600 ms apart (time-based, both engines).
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
