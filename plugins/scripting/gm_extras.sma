@@ -186,9 +186,10 @@ public plugin_init()
 	// community roles: who's here and "reload admins", through files (no RCON echoed into the console log)
 	set_task(10.0, "task_lslink_files", TASK_LINK_POLL + 1, _, _, "b")
 	// the bots' voice helper (ls-voice): its requests come as files too (no RCON echoed into the console log)
-	// (twenty times a second: a heard line waits 25 ms on average for it, not 100; a folder with nothing
-	// in it costs next to nothing to look at)
-	set_task(0.05, "task_lsvoice", TASK_LINK_POLL + 2, _, _, "b")
+	// (twenty times a second: a heard line waits 25 ms on average for it, not 50; a folder with nothing in it
+	// costs next to nothing to look at. The server's frames drive it, fw_lsvoice_frame: AMXX's set_task raises
+	// anything under 0.1 s to 0.1)
+	register_forward(FM_StartFrame, "fw_lsvoice_frame")
 	// Play voice's push to talk: the host's voice key says when it's held (cmd_ls_ptt)
 	register_clcmd("ls_ptt", "cmd_ls_ptt")
 	// the app's overlay over the game (Loner-Strike's own window, nothing in the game): a key bound to
@@ -826,7 +827,8 @@ public task_lslink_files()
 }
 
 // ---- ls-voice's requests, through data/gamemodes/lsvoice ----------------------------------
-// (looked at twenty times a second, so a heard line reaches the bots within 0.05 s)
+// (looked at twenty times a second, so a heard line reaches the bots within 0.05 s: on the server's frames, as
+// set_task can't go below 0.1 s; one time check a frame in between)
 // ls-voice (the bots' voice helper) writes one file per request, "<number>.cmd": "feed <port>"
 // (where the engine sends players' voice), "ask <userid> <words>" (a line the bots answer), "heard
 // <userid> <words>" or "miss <userid>" (shown to that player alone), or "state <starting|ready|
@@ -834,6 +836,20 @@ public task_lslink_files()
 // host talking, or not). Only these, checked here; this plugin writes status.txt (the map, then the bots' names)
 // as soon as the folder is there on a new map, then every 10 s
 // for it. The folder only exists when voice is on.
+
+#define LSVOICE_EVERY 0.05
+new Float:g_LsVoiceNext
+
+public fw_lsvoice_frame()
+{
+	new Float:now = get_gametime()
+	if (now >= g_LsVoiceNext)
+	{
+		g_LsVoiceNext = now + LSVOICE_EVERY
+		task_lsvoice()
+	}
+	return FMRES_IGNORED
+}
 
 public task_lsvoice()
 {
