@@ -24,6 +24,12 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   s_two2 / s_some ("Couple of you go hold B.", "Two of you watch long A.", "Some of you push mid with me.", clips made with mkclips.py
   say: into my own S:\ls-agents\integration\clips13 = aispeed's clips + these) and s_mid, c13vRnog refusals with them; releases the lock):
   waits for the coordinator's word that the voicelangs agent's pack 2d block is done.
+- **Installer re-run on testbench_windows with B9D67797... (24b28e9a1), 19:30-19:58** (README "c13 installer re-run with nsisfix",
+  shots/c13inst2/): 1.1.0 (non-default folder) -> c13: **the 7 leftovers are gone** (no help.txt; linux\ only this build's files;
+  1,278 files, was 1,285), **Publisher and exe CompanyName Nanoshrine Interactive LLC**, **upgrade key unchanged**
+  (HKCU\Software\lonerstrike\Loner-Strike = the old folder; uninstall key `Loner-Strike`). Uninstall unticked ~5 s, the install folder
+  gone completely; ticked with the real voice pack (19,352 files) ~19 s, all gone; /S, uninstall /S (data kept), /S /DELETEAPPDATA
+  (~13 s). Throwaway c13test removed again (net user, C:\Users, 254 tasks as before).
 - **RELEASE RULE (2026-12-15, coordinator): every shipped Linux brain is the Debian 11 Docker build (regamedll build.yml's "Linux" job,
   or the same steps in docker); a bench-built .so never ships.** Found in c13: c12's bench-built cs-c12g.so (~/int120-c10b, the bench's
   own toolchain) needs GLIBC_2.34 (dlopen/dlsym/dlclose/dlerror/dladdr) and GLIBCXX_3.4.29; the Docker build of c13 (cs-c13.so
