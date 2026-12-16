@@ -57,6 +57,35 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   only_a_card_failure_keeps_whisper_off_the_card, a_play_start_without_friends_clears_old_pins; restart tests for ls-tts/ls-voice ok);
   full app suite 2149 passed / 25 failed = the 5 known + CRLF-checkout snapshot/round-trip tests (that clone has autocrlf=true), none in
   the touched files; ui tsc 0. Clippy on ls-tts and ls-voice reports only older lines (speech.rs, main.rs:212, lang/clean/steam.rs).
+- **fix-r2-b7-120 tip fa58e6f38 (B7 agent, review r2: Career and co-op; for c13)** (4 commits on cut13-120 c60a17632; app only).
+  **S-016** baece92a8 (coordinator's option a): co-op "say" uses talk::line_text (any language, 200, empty refused), "suggest"
+  smartchat::reply::plain_any capped at 160; ReplyReq gains `any_language` (#[serde(skip)]: a game's JSON can't set it), set by
+  talk::request_for, so tidy keeps message/history/events/memory in their language for the Locker room's local-model prompt only. The
+  model's answer still goes through clean_reply (ASCII; a non-ASCII answer -> the written line), lockermem's game lines stay plain(),
+  nothing typed reaches a console or say. clean_reply's bot-name strip no longer slices inside a character. **S-013 + S-014 app**
+  993bef43f: recordings::release (file_in + named_elsewhere) for trim and the replay (api_replay body -> replay_night). S-014: moved.saved
+  set by transfer-file/save; `transferOnlyHere` in summary + view; api_delete takes {lose_transfer} and refuses a moved career whose file
+  was never saved elsewhere with `{ok:false, code:"transferOnlyHere"}` (server.json career.transferOnlyHere); MCP: delete Ask names the
+  loss when lose_transfer is set, SHOWN ("/api/career/:id/delete", ["lose_transfer"]), area text. **S-014 page + S-033** 459ea9bcb:
+  Careers' delete asks its own question ("This career's transfer file is only saved here. Deleting the career deletes it too, and the
+  career can't be moved anywhere again. Delete X anyway?", Delete it and the file / Save the transfer file first; a cancelled save keeps
+  the question with "The transfer file wasn't saved, so nothing was deleted."), also when the app answers transferOnlyHere; movedText
+  no longer invites deleting, MovedPanel says when the file isn't saved anywhere else. S-033: Career.tsx setOpenView, bound to the career
+  it was made for (useMemo on id; the fakes' fixtures carry other career ids, so not a view-id check), for every tab, Fund, Browser pages,
+  MorePage, CoopHost, memorial and Careers; start/import keep setView. **S-034** fa58e6f38: CoopRejoin and CoopTonight are thin wrappers;
+  the polled part mounts only on a co-op night with co-op on (CoopTonight also polled every 60 s with co-op off).
+  **Tests (PC, S:\ls-agents\r2b7, slot3/4):** cargo career:: 281 passed (new replaying_a_night_keeps_the_recording_a_copy_names,
+  deleting_a_moved_career_never_loses_its_only_transfer_file_silently, the_locker_rooms_prompt_keeps_every_language; coop e2e extended
+  with schön/ナイス lines and a Russian suggestion), smartchat::reply 13, mcp:: 86 (career_transfer_file_routes_follow_the_policy
+  extended), the three MCP question tests and mcp_route_coverage pass; no new warnings. tsc 0; i18n-rust --check and us-english clean.
+  Playwright (bots.config) career*: first run 394 passed / 14 failed (all from a first S-033 version, fixed), rerun of career.spec,
+  career-clan, career-coop **142 passed**; new S-014 x2, S-033 (career-clan) and S-034 (career-coop) specs, the S-033/S-034 ones checked
+  to fail on the old code. Shots of the new confirm and moved panel looked at (PC S:\ls-agents\r2b7\shots). **Merge notes:** B6 also
+  edits mcp/routes.rs (mine: the delete block in decide(), one SHOWN line next to the career ones, the /delete words in the career
+  area text) and mcp/tests.rs (career_transfer_file test only). **Needs the user:** the wording can be tweaked (career.json
+  header.deleteTransferAsk/Ok, saveTransferFirst/Failed, fate.movedText/movedOnlyHere); a phone download of the transfer file isn't
+  known to the app, so it still counts as "only saved here" (asks, never loses it silently). AI answers to non-English Locker room lines
+  are still ASCII-only (a Russian answer falls back to the written line).
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
