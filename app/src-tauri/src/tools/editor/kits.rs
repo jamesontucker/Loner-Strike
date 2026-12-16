@@ -309,6 +309,12 @@ fn count_text(n: usize, min: u32, max: Option<u32>) -> String {
 
 /// What one mode still needs, as live check issues.
 pub fn check_kit(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
+    check_kit_with(doc, kit, &[])
+}
+
+/// `check_kit`, with the map's components packs for the kit's mode (`packs_in`): what they place
+/// counts too (for now its air spawners).
+pub fn check_kit_with(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue> {
     let mode = &kit.mode.id;
     let name = &kit.mode.name;
     let mut out = Vec::new();
@@ -376,7 +382,7 @@ pub fn check_kit(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
             out.push(issue(Level::Warning, "kit-too-many", format!("{name} uses {} {} at most; the map has {n}.", c.max.unwrap_or(0), c.classname)));
         }
     }
-    out.extend(airspace(doc, kit));
+    out.extend(airspace(doc, kit, packs));
     out
 }
 
@@ -402,26 +408,42 @@ fn air_spawner(e: &Entity, scan: Option<&crate::editor::checks::scan::Scan>) -> 
 }
 
 /// Fliers in a mode the map is made for (a kit naming a built-in flier, like Last Stand's
-/// controller and stukabat) and no spawner up in the air for them: a note that they'll come as
-/// their stand-ins on the ground. Only once the map has wave spawners (the kit's count asks for
-/// those first).
-fn airspace(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
+/// controller and stukabat) and no spawner up in the air for them, in the map or in its
+/// components pack for the mode (ls_outpost has its air spawners there): a note that they'll come
+/// as their stand-ins on the ground. Only once there are wave spawners (the kit's count asks for
+/// those first). Air spawners in both the map and its pack: a warning that fliers would come in
+/// from both (gm_components loads the pack on top of the map's own).
+fn airspace(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue> {
     use crate::tools::creatures;
     let fliers: Vec<creatures::Creature> = kit.creatures.iter().filter_map(|n| creatures::builtin(n)).filter(|t| t.movement == "fly").collect();
     if fliers.is_empty() || !kit.components.iter().any(|c| c.classname == AIR_SPAWNER) {
         return vec![];
     }
     let mode = &kit.mode.id;
-    let spawners: Vec<&Entity> = doc
-        .entities
-        .values()
-        .filter(|e| e.classname() == AIR_SPAWNER || (e.classname() == "ls_marker" && for_mode(e, mode) && e.get("kind").map(str::trim) == Some(AIR_SPAWNER)))
-        .collect();
-    if spawners.is_empty() {
+    let is_spawner = |e: &Entity| e.classname() == AIR_SPAWNER || (e.classname() == "ls_marker" && for_mode(e, mode) && e.get("kind").map(str::trim) == Some(AIR_SPAWNER));
+    let spawners: Vec<(crate::editor::doc::EntityId, &Entity)> = doc.entities.iter().filter(|(_, e)| is_spawner(e)).map(|(id, e)| (*id, e)).collect();
+    let packed: Vec<(&str, &Entity)> = packs.iter().flat_map(|p| p.entities.iter().filter(|e| is_spawner(e)).map(move |e| (p.file.as_str(), e))).collect();
+    if spawners.is_empty() && packed.is_empty() {
         return vec![];
     }
     let scan = (!doc.brushes.is_empty()).then(|| crate::editor::checks::scan::Scan::new(doc));
-    if spawners.iter().any(|e| air_spawner(e, scan.as_ref())) {
+    let map_air: Vec<crate::editor::doc::EntityId> = spawners.iter().filter(|(_, e)| air_spawner(e, scan.as_ref())).map(|(id, _)| *id).collect();
+    let pack_air: Vec<&str> = packed.iter().filter(|(_, e)| air_spawner(e, scan.as_ref())).map(|(f, _)| *f).collect();
+    if let Some(file) = pack_air.first() {
+        if map_air.is_empty() {
+            return vec![];
+        }
+        let n = |k: usize| if k == 1 { "1 air spawner".to_string() } else { format!("{k} air spawners") };
+        return vec![Issue {
+            entity: map_air.first().map(|i| i.0),
+            ..issue(
+                Level::Warning,
+                "kit-air-twice",
+                format!("{}: the map has {}, and its components file {file} has {} more. The game loads both, so fliers would come in from all of them. Keep them in one place: take them out of the map, or out of that file.", kit.mode.name, n(map_air.len()), pack_air.len()),
+            )
+        }];
+    }
+    if !map_air.is_empty() {
         return vec![];
     }
     let plural = |t: &creatures::Creature| format!("{}s", t.display.to_lowercase());
@@ -436,16 +458,92 @@ fn airspace(doc: &MapDocument, kit: &Kit) -> Vec<Issue> {
     vec![issue(
         Level::Info,
         "kit-no-air",
-        format!("{}: this map has no airspace for fliers (no {AIR_SPAWNER} with air=1 or placed {AIR_HEIGHT} units or more over the floor), so {comes}. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.", kit.mode.name),
+        format!("{}: this map has no airspace for fliers (no {AIR_SPAWNER} with air=1 or placed {AIR_HEIGHT} units or more over the floor, in the map or its components file), so {comes}. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.", kit.mode.name),
     )]
+}
+
+/// A map's components pack for a mode, as gm_components loads it on top of the map's own entities:
+/// one "classname x y z key=value ..." per line (`;`, `#` and `//` lines are notes).
+#[derive(Debug, Clone, Default)]
+pub struct Pack {
+    /// where it is, as the note names it (addons/amxmodx/configs/...)
+    pub file: String,
+    pub entities: Vec<Entity>,
+}
+
+/// A pack's text read into entities (their origin from x y z; a value may be in quotes).
+pub fn parse_pack(file: &str, text: &str) -> Pack {
+    let mut entities = Vec::new();
+    for line in text.lines().map(str::trim) {
+        if line.is_empty() || line.starts_with(';') || line.starts_with('#') || line.starts_with("//") {
+            continue;
+        }
+        let mut words = line.split_whitespace();
+        let (Some(class), Some(x), Some(y), Some(z)) = (words.next(), words.next(), words.next(), words.next()) else { continue };
+        if [x, y, z].iter().any(|v| v.parse::<f64>().is_err()) {
+            continue;
+        }
+        let mut e = Entity::new(class);
+        e.set("origin", &format!("{x} {y} {z}"));
+        // the rest: key=value, key="a value"
+        let mut rest = line;
+        for _ in 0..4 {
+            rest = rest.trim_start();
+            rest = &rest[rest.find(char::is_whitespace).unwrap_or(rest.len())..];
+        }
+        let mut it = rest.trim();
+        while !it.is_empty() {
+            let Some((k, after)) = it.split_once('=') else { break };
+            let k = k.trim();
+            let (v, next) = if let Some(q) = after.strip_prefix('"') {
+                q.split_once('"').unwrap_or((q, ""))
+            } else {
+                after.split_once(char::is_whitespace).unwrap_or((after, ""))
+            };
+            if !k.is_empty() && !k.contains(char::is_whitespace) {
+                e.set(k, v);
+            }
+            it = next.trim_start();
+        }
+        entities.push(e);
+    }
+    Pack { file: file.to_string(), entities }
+}
+
+/// The components packs the game in `game_dir` loads for `map` in `mode` (gm_components
+/// load_packs: configs/gamemodes/components/ then the player's own configs/components/, each
+/// `<map>.ini` and `<map>.<mode>.ini`).
+pub fn packs_in(game_dir: &Path, map: &str, mode: &str) -> Vec<Pack> {
+    let safe = |n: &str| !n.is_empty() && n.len() <= 64 && n.chars().all(|c| c.is_ascii_alphanumeric() || "_-$.!".contains(c)) && !n.starts_with('.');
+    if !safe(map) || !safe(mode) {
+        return vec![];
+    }
+    let mut out = Vec::new();
+    for sub in ["gamemodes/components", "components"] {
+        for name in [format!("{map}.ini"), format!("{map}.{mode}.ini")] {
+            let rel = format!("addons/amxmodx/configs/{sub}/{name}");
+            let p = game_dir.join(&rel);
+            if std::fs::metadata(&p).is_ok_and(|m| m.is_file() && m.len() <= 1 << 20) {
+                if let Ok(t) = crate::sys::read_latin1(&p) {
+                    out.push(parse_pack(&rel, &t));
+                }
+            }
+        }
+    }
+    out
 }
 
 /// The live checks for every mode the map is made for.
 pub fn issues(doc: &MapDocument, kits: &[Kit]) -> Vec<Issue> {
+    issues_with(doc, kits, &|_: &str| vec![])
+}
+
+/// `issues`, with the map's components packs for a mode id (`packs_in` on the game here).
+pub fn issues_with(doc: &MapDocument, kits: &[Kit], packs: &dyn Fn(&str) -> Vec<Pack>) -> Vec<Issue> {
     let mut out = Vec::new();
     for m in made_for(doc) {
         match kit_for(&m, kits) {
-            Some(k) => out.extend(check_kit(doc, k)),
+            Some(k) => out.extend(check_kit_with(doc, k, &packs(&k.mode.id))),
             None => out.push(issue(
                 Level::Info,
                 "kit-unknown",
@@ -686,5 +784,68 @@ pub mod tests {
         // a kit without fliers never asks
         let plain = parse(LAST_STAND).unwrap();
         assert!(!check_kit(&d, &plain).iter().any(|i| i.code == "kit-no-air"));
+    }
+
+    /// ls_outpost's air spawners are in its Last Stand components file, not the map: the note
+    /// mustn't show while that file has one (the shipped file, as the game here has it), shows
+    /// without it, and air spawners in the map as well get a warning that they'd double up.
+    #[test]
+    fn the_maps_components_file_counts_for_airspace() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let kit = parse(&std::fs::read_to_string(root.join("plugins/game/kits/laststand.kit.json")).unwrap()).unwrap();
+        let shipped = std::fs::read_to_string(root.join("plugins/configs/gamemodes/components/ls_outpost.laststand.ini")).unwrap();
+        let pack = parse_pack("addons/amxmodx/configs/gamemodes/components/ls_outpost.laststand.ini", &shipped);
+        // read as gm_components reads it: the mystery box and three air spawners, quoted names whole
+        assert_eq!(pack.entities.len(), 4, "{pack:?}");
+        let west = pack.entities.iter().find(|e| e.get("name") == Some("Over the west wall")).expect("a quoted name");
+        assert_eq!((west.classname(), west.get("air"), west.get("origin")), ("ls_wave_spawner", Some("1"), Some("-430 120 330")));
+        assert_eq!(pack.entities[0].get("name"), Some("Mystery box"));
+        let codes = |d: &MapDocument, packs: &[Pack]| check_kit_with(d, &kit, packs).into_iter().filter(|i| i.code.starts_with("kit-air") || i.code == "kit-no-air").collect::<Vec<_>>();
+        // the map's own: four ground spawners in its drains
+        let mut d = MapDocument::new();
+        for o in ["-1408 832 8", "-1408 -832 8", "1920 560 8", "688 -1728 8"] {
+            let mut e = Entity::new("ls_wave_spawner");
+            e.set("origin", o);
+            e.set("team", "1");
+            d.insert_entity(e);
+        }
+        assert!(codes(&d, std::slice::from_ref(&pack)).is_empty());
+        let n = codes(&d, &[]);
+        assert_eq!(n.iter().map(|i| i.code).collect::<Vec<_>>(), vec!["kit-no-air"]);
+        assert!(n[0].message.contains("in the map or its components file"), "{}", n[0].message);
+        // a file without air spawners (the mystery box only): the note
+        let boxed = parse_pack("x.ini", "ls_mystery_box 264 312 49 angle=-41 team=ct name=\"Mystery box\"\n");
+        assert_eq!(codes(&d, &[boxed]).iter().map(|i| i.code).collect::<Vec<_>>(), vec!["kit-no-air"]);
+        // one in the map too: they'd double up (a warning on the map's own)
+        let mut e = Entity::new("ls_wave_spawner");
+        e.set("origin", "0 0 330");
+        e.set("air", "1");
+        let id = d.insert_entity(e);
+        let w = codes(&d, std::slice::from_ref(&pack));
+        assert_eq!(w.len(), 1, "{w:?}");
+        assert_eq!((w[0].code, w[0].level, w[0].entity), ("kit-air-twice", Level::Warning, Some(id.0)));
+        assert!(w[0].message.contains("the map has 1 air spawner, and its components file addons/amxmodx/configs/gamemodes/components/ls_outpost.laststand.ini has 3 more"), "{}", w[0].message);
+        assert!(codes(&d, &[]).is_empty(), "the map's own alone is fine");
+        // through the live checks: the made-for mode's packs, by its id
+        let mut m = d.clone();
+        m.world.keys.push((MODES_KEY.into(), "laststand".into()));
+        let asked = std::sync::Mutex::new(Vec::new());
+        let all = issues_with(&m, std::slice::from_ref(&kit), &|mode: &str| {
+            asked.lock().unwrap().push(mode.to_string());
+            vec![pack.clone()]
+        });
+        assert_eq!(*asked.lock().unwrap(), vec![kit.mode.id.clone()]);
+        assert!(all.iter().any(|i| i.code == "kit-air-twice"));
+        // the game's files: the shipped folder and the player's own, the map's and the mode's
+        let g = std::env::temp_dir().join(format!("ls-kitpacks-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        for rel in ["addons/amxmodx/configs/gamemodes/components/ls_x.laststand.ini", "addons/amxmodx/configs/components/ls_x.ini", "addons/amxmodx/configs/components/ls_x.br.ini"] {
+            std::fs::create_dir_all(g.join(rel).parent().unwrap()).unwrap();
+            std::fs::write(g.join(rel), "ls_wave_spawner 0 0 330 air=1\n").unwrap();
+        }
+        let found: Vec<String> = packs_in(&g, "ls_x", "laststand").into_iter().map(|p| p.file).collect();
+        assert_eq!(found, ["addons/amxmodx/configs/gamemodes/components/ls_x.laststand.ini", "addons/amxmodx/configs/components/ls_x.ini"]);
+        assert!(packs_in(&g, "../ls_x", "laststand").is_empty() && packs_in(&g, "ls_x", "a/b").is_empty());
+        let _ = std::fs::remove_dir_all(&g);
     }
 }

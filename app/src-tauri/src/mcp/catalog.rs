@@ -145,7 +145,7 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "editor_undo", title: "Editor: undo", kind: Change, schema: none, description: "Undoes the last editor change." },
         Spec { name: "editor_redo", title: "Editor: redo", kind: Change, schema: none, description: "Redoes the last undone editor change." },
         Spec { name: "editor_checks", title: "Editor: check the map", kind: Read, schema: none,
-            description: "Live checks on the open map: leaks, missing spawns, bad brushes, missing textures, limits, and what each game mode the map is made for still needs (its kit: markers, components, and for Last Stand an air spawner for fliers, code kit-no-air)." },
+            description: "Live checks on the open map: leaks, missing spawns, bad brushes, missing textures, limits, and what each game mode the map is made for still needs (its kit: markers, components, and for Last Stand an air spawner for fliers, code kit-no-air, which also counts the map's components file for the mode in the game; air spawners in both the map and that file: kit-air-twice)." },
         Spec { name: "editor_textures", title: "Editor: textures", kind: Read,
             schema: || obj(json!({"search": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 500}, "used": {"type": "boolean", "description": "Only textures the open map's brushes use (the browser's Used in this map)"}}), &[]),
             description: "Textures in the open map's WADs (name, size), optionally filtered; used lists every texture name the map's brushes use. With the compiler downloaded, sdhlt.wad's tool textures (HINT, SKIP, BEVEL, SOLIDHINT, CLIP, NULL...) are there too." },
