@@ -889,7 +889,12 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
     })?;
     // the reply's language: the request's, or the line's, or the app's; a model only answers in the
     // languages it writes well (the catalog's langs: bots of the others keep their written lines)
-    let req = &req.clone().with_lang(&reply::app_lang());
+    let mut req = req.clone().with_lang(&reply::app_lang());
+    // (a language whose twin the model writes: answered in that, Brazilian Portuguese for Portugal's)
+    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
+        req.lang = t.to_string();
+    }
+    let req = &req;
     if !writes(model, req.reply_lang()) {
         return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
     }
@@ -950,7 +955,8 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str) -> (Option<String>, Option<St
     } else {
         (raw.to_string(), None)
     };
-    let mut text = reply::clean_reply(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang());
+    let lim = if model.mode == catalog::PromptMode::Trained && model.fmt >= 9 { reply::Limits::TRAINED } else { reply::Limits::CHAT };
+    let mut text = reply::clean_reply_with(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim);
     // parroting the line it's answering isn't a reply (whatever its case, marks or punctuation);
     // with "Bots can be rude" off, an insult or swearing isn't either, in its own language too
     // (the written line goes instead)
@@ -1390,7 +1396,15 @@ mod sync_tests {
                     .tidy();
                     let detected = req.lang.clone();
                     // (the app's language the same as the line's, for a line that doesn't tell)
-                    let req = req.with_lang(lang);
+                    let mut req = req.with_lang(lang);
+                    if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(m, req.reply_lang()) && writes(m, t)) {
+                        req.lang = t.to_string();
+                    }
+                    if !writes(m, req.reply_lang()) {
+                        use std::io::Write;
+                        writeln!(f, "{}", json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": "", "text": null, "skipped": "not a language the model writes"})).unwrap();
+                        continue;
+                    }
                     let (path, body) = reply::request_body(m.mode, m.fmt, &req);
                     let t0 = Instant::now();
                     let v: Value = crate::sys::http().post(format!("http://127.0.0.1:{port}{path}")).timeout(Duration::from_secs(20)).json(&body).send().unwrap().json().unwrap();

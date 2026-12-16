@@ -114,16 +114,18 @@ impl ReplyReq {
         self.actions = acts;
         self.lang = match super::lang::code(&self.lang) {
             Some(l) => l.to_string(),
-            None => super::lang::detect(&self.message, "").unwrap_or("").to_string(),
+            None => super::lang::detect_clear(&self.message).unwrap_or("").to_string(),
         };
         self
     }
 
-    /// The request with its reply's language settled: `fallback` (the app's language) when neither
-    /// the request nor the line it answers says which.
+    /// The request with its reply's language settled when neither the request nor the line it answers
+    /// said it clearly: the line's reading with a tie going to `fallback` (the app's language: a Ukrainian
+    /// app's user writing "ти такий нуб" gets Ukrainian, not Russian), else `fallback` itself.
     pub fn with_lang(mut self, fallback: &str) -> ReplyReq {
         if self.lang.is_empty() {
-            self.lang = super::lang::code(fallback).unwrap_or("en").to_string();
+            let app = super::lang::code(fallback).unwrap_or("en");
+            self.lang = super::lang::detect(&self.message, app).unwrap_or(app).to_string();
         }
         self
     }
@@ -731,6 +733,27 @@ fn loose_field(s: &str, keys: &[&str]) -> Option<String> {
 pub const MAX_CHARS: usize = 60;
 pub const MAX_BYTES: usize = 100;
 
+/// How long a reply may be, and how excited (Limits::CHAT for an outside chat or base model, whose long
+/// or gushing lines read like an assistant; Limits::TRAINED for Loner-Strike's own model, trained on pub
+/// lines up to ~120 letters, two short sentences and a "!!" included, as gm_botchat's clean_ai takes them in
+/// a game: a German or Russian line needs more words than an English one for the same thing)
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub chars: usize,
+    pub bytes: usize,
+    pub words: usize,
+    /// this many "!" or more: gushing
+    pub bangs: usize,
+    /// two sentences or more: an essay
+    pub one_sentence: bool,
+}
+
+impl Limits {
+    pub const CHAT: Limits = Limits { chars: MAX_CHARS, bytes: MAX_BYTES, words: 12, bangs: 2, one_sentence: true };
+    /// (bytes: two of the game's chat lines at most; gm_botchat types a longer line in parts)
+    pub const TRAINED: Limits = Limits { chars: 120, bytes: 200, words: 24, bangs: 4, one_sentence: false };
+}
+
 /// Things only an assistant says (in the languages the models write: an assistant's tells show up
 /// in them as well)
 const ASSISTANT: &[&str] = &[
@@ -939,6 +962,11 @@ fn cased(c: char) -> bool {
 /// asks, something the game can't show, or just empty). Any language the game shows: what's
 /// checked for English is checked for the others the same way.
 pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<String> {
+    clean_reply_with(raw, bot, loud, lang, Limits::CHAT)
+}
+
+/// clean_reply with the limits for the model that wrote it
+pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits) -> Option<String> {
     // curly quotes and dashes from chat models, made plain
     let raw: String = raw
         .chars()
@@ -985,7 +1013,7 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<Strin
     if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur_in(&s, lang) || from_later_era(&s) {
         return None;
     }
-    if s.matches(['!', '！']).count() >= 2 || s.matches(['?', '？']).count() >= 3 {
+    if s.matches(['!', '！']).count() >= lim.bangs || s.matches(['?', '？']).count() >= 3 {
         return None;
     }
     // written in another language than the one it was asked for (a model pulled over by the chat
@@ -994,14 +1022,14 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<Strin
         return None;
     }
     let words = word_count(&s);
-    if words == 0 || words > 12 || s.chars().count() > 100 {
+    if words == 0 || words > lim.words || s.chars().count() > lim.chars.max(100) {
         return None;
     }
     // a full, polite sentence: several words, a full stop, and a capital letter (in an alphabet
     // that has them; Chinese and Japanese only need the full stop)
     let starts_formal = s.chars().find(|c| c.is_alphabetic()).is_some_and(|c| c.is_uppercase() || !cased(c));
     let full_sentence = starts_formal && words >= 6 && s.ends_with(['.', '!', '。', '！', '．']);
-    if full_sentence || (s.matches(". ").count() + s.matches('。').count() >= 2) {
+    if full_sentence || (lim.one_sentence && s.matches(". ").count() + s.matches('。').count() >= 2) {
         return None;
     }
     // shouting is only for loud personas (letters with capitals only: Chinese has none to shout with)
@@ -1017,9 +1045,9 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<Strin
     // pub chat doesn't end lines with a full stop or a comma
     const ENDS: [char; 10] = ['.', ',', ';', ':', ' ', '。', '，', '、', '；', '：'];
     let mut s = s.trim_end_matches(ENDS).to_string();
-    if s.chars().count() > MAX_CHARS || s.len() > MAX_BYTES {
+    if s.chars().count() > lim.chars || s.len() > lim.bytes {
         // cut at the last break that keeps it under the limits (on a letter's edge)
-        let head = fit(&s, MAX_CHARS, MAX_BYTES);
+        let head = fit(&s, lim.chars, lim.bytes);
         let cut = head.rfind([',', '.', ' ', '，', '。', '、', '！', '？']).unwrap_or(0);
         if head[..cut].chars().count() < 12 {
             return None;
@@ -1435,6 +1463,25 @@ mod tests {
         // (an insult in the line's own language even when the bot was asked for another)
         assert!(has_insult_in("ты нуб", "en"));
         assert!(!has_slur_in("привет", "ru"));
+    }
+
+    /// Loner-Strike's own model writes pub lines up to ~120 letters (two short sentences, a "!!"), as the game
+    /// takes them; an outside chat model's lines stay short
+    #[test]
+    fn the_trained_models_longer_lines() {
+        let t = |raw: &str, l: &str| clean_reply_with(raw, "Gordon", false, l, Limits::TRAINED);
+        assert_eq!(t("dust2 natürlich!! von tag bis nachts. der server is immer gleich sauber", "de").as_deref(), Some("dust2 natürlich!! von tag bis nachts. der server is immer gleich sauber"));
+        assert_eq!(in_lang("dust2 natürlich!! von tag bis nachts. der server is immer gleich sauber", "de"), None);
+        assert_eq!(t("ja. und jetzt bist du der einzige auf dieser map, den ich noch nich getroffen hab", "de").as_deref(), Some("ja. und jetzt bist du der einzige auf dieser map, den ich noch nich getroffen hab"));
+        assert_eq!(t("у меня, как у всех. на него заходит код и воняет. мой только по выходным", "ru").as_deref(), Some("у меня, как у всех. на него заходит код и воняет. мой только по выходным"));
+        // (still: gushing, an essay's length, a polite full sentence, another language)
+        assert_eq!(t("wow!!! amazing!!!", "en"), None);
+        assert_eq!(t(&"word ".repeat(30), "en"), None);
+        assert_eq!(t("My son's. I was 30, he'd be 9.", "en"), None);
+        assert_eq!(t("no. i have 5 rounds left and ur not even close", "de"), None);
+        // (over 120 letters: cut at a break, on a letter)
+        let long = t("да норм, только что с работы пришёл, сейчас поиграю пару карт и спать, завтра опять рано вставать, такая жизнь у меня уже полгода", "ru");
+        assert!(long.as_deref().is_some_and(|l| l.chars().count() <= 120 && l.len() <= 200 && l.starts_with("да норм, только")), "{long:?}");
     }
 
     /// The trained model's card names the reply's language; chat models are told it in words

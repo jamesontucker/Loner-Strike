@@ -78,6 +78,11 @@ const EN_WORDS: &[&str] = &[
     please"
 ];
 
+/// Chat words players of every language type ("lol", "gg", "rush", "хаха"): they tell nothing about a line's
+/// language, so the app leaves them out of its reading (the tables and gm_botchat's EN_WORDS count some of them;
+/// in a player's line they made "du bist so schlecht lol" or "rush b sin parar" English)
+const PUB: &[&str] = &["lol", "lool", "rush", "gg", "ggwp", "ez", "ok", "okay", "k", "xd", "thx", "ty", "np", "haha", "hahaha", "omg", "wtf", "noob", "nub", "хаха", "хахаха", "ахах", "ахаха", "лол"];
+
 /// A language's index in LANGS from any of the codes people and games use ("pt-BR", "bp", "ua",
 /// "zh", "zh-Hant", "jp"...); None for one bot chat doesn't know.
 pub fn index(code: &str) -> Option<usize> {
@@ -262,7 +267,7 @@ fn parse(l: usize, text: &str) -> Table {
         }
         if in_words {
             let w = norm(line);
-            if !w.is_empty() {
+            if !w.is_empty() && !PUB.contains(&w.as_str()) {
                 t.words.push(w);
             }
             continue;
@@ -276,7 +281,7 @@ fn parse(l: usize, text: &str) -> Table {
             t.flagged.push((from.clone(), to.clone()));
         }
         let short = from.chars().count() < 3 && from.chars().next().is_some_and(|c| (c as u32) < 0x800);
-        if !short && from != to && !has_phrase(&to, &from) {
+        if !short && from != to && !has_phrase(&to, &from) && !PUB.contains(&from.as_str()) {
             t.telling.push(from);
         }
     }
@@ -291,7 +296,7 @@ fn english_hits(low: &str) -> i32 {
     }
     low.split(|c: char| !c.is_ascii_alphabetic() && c != '\'')
         .map(|w| w.replace('\'', ""))
-        .filter(|w| EN_WORDS.contains(&w.as_str()))
+        .filter(|w| EN_WORDS.contains(&w.as_str()) && !PUB.contains(&w.as_str()))
         .count() as i32
         * 5
 }
@@ -437,14 +442,83 @@ pub fn detect(text: &str, prefer: &str) -> Option<&'static str> {
     s.iter().position(|v| *v == top).map(|i| LANGS[i])
 }
 
-/// Whether a reply is in the language it was asked for (`want`), or doesn't say (gm_botchat's
-/// reply_lang_ok): a model pulled over by the chat around it (an English bot answering in Spanish
-/// after Spanish lines) isn't. A tie with the wanted language, or its twin (Chinese, Portuguese), counts.
-pub fn written_in(text: &str, want: &str) -> bool {
-    let Some(w) = index(want) else { return true };
+/// The language `text` is in when it says so clearly: one language scores highest (or a language and its
+/// twin, the first of them); None for a tie between others ("ти такий нуб" reads as Russian, Ukrainian or
+/// Bulgarian alike) or a line that doesn't tell. A tie is left to detect() with the app's language.
+pub fn detect_clear(text: &str) -> Option<&'static str> {
     let s = scores(text);
     let top = *s.iter().max().unwrap_or(&0);
-    top <= 0 || s[w] == top || twin(w).is_some_and(|t| s[t] == top)
+    if top <= 0 {
+        return None;
+    }
+    let tied: Vec<usize> = (0..s.len()).filter(|i| s[*i] == top).collect();
+    match tied.as_slice() {
+        [one] => Some(LANGS[*one]),
+        [a, b] if twin(*a) == Some(*b) => Some(LANGS[*a]),
+        _ => None,
+    }
+}
+
+/// The writing a language's letters are in (for a reply in the wrong one: Cyrillic for German)
+#[derive(PartialEq, Clone, Copy, Debug)]
+enum Script {
+    Latin,
+    Cyrillic,
+    Greek,
+    Han,
+    Kana,
+    Hangul,
+}
+
+fn script_of(c: char) -> Option<Script> {
+    match c as u32 {
+        0x41..=0x5A | 0x61..=0x7A | 0xC0..=0x24F | 0x1E00..=0x1EFF => Some(Script::Latin),
+        0x400..=0x52F => Some(Script::Cyrillic),
+        0x370..=0x3FF => Some(Script::Greek),
+        0x3040..=0x30FF | 0x31F0..=0x31FF => Some(Script::Kana),
+        0x3131..=0x318F | 0xAC00..=0xD7A3 => Some(Script::Hangul),
+        0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF => Some(Script::Han),
+        _ => None,
+    }
+}
+
+/// The scripts a language's chat may hold besides plain Latin (which every language's players type: names,
+/// "gg", "awp"): Cyrillic for the Cyrillic languages, Greek for Greek, Han for Chinese, Han and kana for
+/// Japanese, Hangul (and Han) for Korean, nothing else for the Latin ones
+fn scripts(l: usize) -> &'static [Script] {
+    match l {
+        // (Serbian: Latin here, Cyrillic too)
+        6 | 8 | 11 | 12 | 21 | 26 | 32 => &[Script::Cyrillic],
+        27 => &[Script::Greek],
+        9 | 35 => &[Script::Han],
+        36 => &[Script::Han, Script::Kana],
+        37 => &[Script::Hangul, Script::Han],
+        _ => &[],
+    }
+}
+
+/// Whether a reply is in the language it was asked for (`want`), or doesn't say (gm_botchat's
+/// reply_lang_ok): a model pulled over by the chat around it (an English bot answering in Spanish
+/// after Spanish lines) isn't. Letters of a script the language doesn't use (Cyrillic for German, kana for
+/// Korean) say no at once; otherwise only a clear lead says no: another language (not its twin: Chinese,
+/// Portuguese) at least twice the wanted one's score and 8 ahead. One stray word another table knows ("my" is
+/// Polish for "we", "давай" is Bulgarian too) isn't a different language; a line of English words is.
+pub fn written_in(text: &str, want: &str) -> bool {
+    let Some(w) = index(want) else { return true };
+    let allowed = scripts(w);
+    if text.chars().filter_map(script_of).any(|sc| sc != Script::Latin && !allowed.contains(&sc)) {
+        return false;
+    }
+    let s = scores(text);
+    let other = (0..s.len()).filter(|i| *i != w && twin(w) != Some(*i)).map(|i| s[i]).max().unwrap_or(0);
+    let mine = s[w].max(twin(w).map_or(0, |t| s[t]));
+    !(other >= 2 * mine && other - mine >= 8)
+}
+
+/// The language a model writes in place of `code`, when it writes its twin only (a Portuguese line answered
+/// in Brazilian Portuguese, a Traditional Chinese one in Simplified)
+pub fn twin_code(code: &str) -> Option<&'static str> {
+    index(code).and_then(twin).map(|i| LANGS[i])
 }
 
 /// The insults and slurs in `text` that the tables of these languages know, in English ("ты нуб" in
@@ -526,6 +600,37 @@ mod tests {
         assert!(written_in("你好", "zh-TW"));
         assert!(written_in("cadê você", "pt-PT"));
         assert!(written_in("anything", "xx"));
+    }
+
+    /// Words every language's players type don't make a line English; a tie between close languages
+    /// waits for the app's language (the Full model check, 2026-12-16)
+    #[test]
+    fn pub_words_and_ties() {
+        assert_eq!(detect_clear("du bist so schlecht lol"), Some("de"));
+        assert_eq!(detect_clear("rush b sin parar"), None);
+        assert_eq!(detect_clear("gg"), None);
+        assert_eq!(detect_clear("ти такий нуб лол"), None);
+        assert_eq!(detect("ти такий нуб лол", "uk"), Some("uk"));
+        assert_eq!(detect_clear("привіт, як справи"), Some("uk"));
+        assert_eq!(detect_clear("你好"), Some("zh-CN"));
+        assert_eq!(twin_code("pt-PT"), Some("pt-BR"));
+        assert_eq!(twin_code("zh-TW"), Some("zh-CN"));
+        assert_eq!(twin_code("de"), None);
+    }
+
+    /// A reply is another language only by its letters or a clear lead, never by one stray word
+    #[test]
+    fn a_clear_lead_or_other_letters_make_another_language() {
+        assert!(written_in("nuke z wroga, jak my po lanie xD", "pl"));
+        assert!(written_in("давай. я не тороплюсь", "ru"));
+        assert!(written_in("dust2 natürlich, der server is immer gleich sauber", "de"));
+        assert!(!written_in("going b", "pl"));
+        assert!(!written_in("no. i have 5 rounds left and ur not even close", "de"));
+        assert!(!written_in("да", "de"));
+        assert!(!written_in("好的", "ko"));
+        assert!(!written_in("ナイス", "zh-CN"));
+        assert!(written_in("好的 gg", "zh-CN"));
+        assert!(written_in("ㅋㅋ 好", "ko"));
     }
 
     #[test]
