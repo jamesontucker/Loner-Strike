@@ -24,8 +24,13 @@ jobs = [j for j in J['jobs'] if not (res.get(j['id']) or {}).get('done')]
 log(len(jobs), 'jobs to do of', len(J['jobs']))
 if not jobs:
     sys.exit(0)
-# (a second worker of the same run shares the card: the lock is the run's)
-if not J.get('worker') and not wait_clear():
+# (a second worker of the same run shares the card: the lock is the run's, but it waits like the first for the
+# user's game, the integration agent's runs and anyone else's lock)
+if J.get('worker'):
+    t0 = time.time()
+    while (game() or integration_gpu() or (foreign_lock() and 'voicelangs2' not in (foreign_lock() or ''))) and time.time() - t0 < 300 * 60:
+        time.sleep(30)
+elif not wait_clear(300):
     sys.exit(2)
 errf = open(RES + '.ls-tts.log', 'a', encoding='utf-8')
 p = subprocess.Popen([J['exe'], '--talker', MODEL + '/qwen-talker-1.7b-customvoice-Q8_0.gguf', '--codec', MODEL + '/qwen-tokenizer-12hz-Q8_0.gguf',
@@ -66,8 +71,11 @@ try:
         if stop_asked():
             log('STOP'); break
         n += 1
-        if n % 25 == 0 and (game() or foreign_lock()):
-            if not wait_clear():
+        if n % 25 == 0 and (game() or foreign_lock() or integration_gpu()):
+            if J.get('worker'):
+                while game() or integration_gpu() or foreign_lock():
+                    time.sleep(30)
+            elif not wait_clear(300):
                 break
         tries = []; best = None; wc = j['whisper']; variant = 'zh-tw' if j['code'].lower() == 'zh-tw' else None
         for k in range(j.get('tries', 4)):
