@@ -1399,10 +1399,12 @@ mod tests {
         assert_eq!(in_lang("我觉得我们这一局打得非常好，大家辛苦了。", "zh-CN"), None);
         assert_eq!(in_lang("作为AI，我不能玩游戏", "zh-CN"), None);
         assert_eq!(in_lang("（笑）好吧", "zh-CN"), None);
-        // over the byte limit (3 bytes a letter): cut at the last comma that fits, on a letter
-        let r = in_lang("我们先去A点看看情况，然后再决定要不要转点，你们跟紧我别乱跑", "zh-CN").unwrap();
+        // a long Chinese line is many words' worth (about two letters a word): too long, as a long English one is
+        assert_eq!(in_lang("我们先去A点看看情况，然后再决定要不要转点，你们跟紧我别乱跑", "zh-CN"), None);
+        // over the byte limit (Korean: 3 bytes a letter, spaces between words): cut at the last break that fits, on a letter
+        let r = in_lang("우리 먼저 에이 사이트로 천천히 가서 상황을 확인하고, 다음에 다시 결정하는게 좋겠다", "ko").unwrap();
         assert!(r.len() <= MAX_BYTES, "{r}");
-        assert_eq!(r, "我们先去A点看看情况，然后再决定要不要转点");
+        assert_eq!(r, "우리 먼저 에이 사이트로 천천히 가서 상황을 확인하고, 다음에 다시");
         // Japanese for a Korean bot, Chinese for an English one: no
         assert_eq!(in_lang("ナイスショット", "ko"), None);
         assert_eq!(in_lang("你好", "en"), None);

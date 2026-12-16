@@ -2905,6 +2905,8 @@ public botvoice_typed(id, const text[], team)
 // line is typed in parts that fit, split at a space (between letters for Chinese and Japanese), the next
 // part after the game's 0.66 s between lines. Shown to the living as dead chat the same way.
 
+new Float:g_TypeFree[33]      // when each bot may type its next line (bot_type)
+
 // The bytes of a line the game's say keeps for this bot now
 say_room(id, bool:team)
 {
@@ -2927,7 +2929,7 @@ bool:place_chat()
 		read = true
 		new mod[16]
 		get_modname(mod, charsmax(mod))
-		cz = equali(mod, "czero")
+		cz = bool:equali(mod, "czero")
 		p = get_cvar_pointer("location_area_info")
 	}
 	return cz || (p && get_pcvar_num(p) >= 2)
@@ -2963,15 +2965,25 @@ bool:say_split(text[], room, rest[], restlen)
 	return rest[0] != 0
 }
 
-// Types a line in the parts the game's chat keeps whole (three at most); a dead bot's shown to the living too
+// Types a line in the parts the game's chat keeps whole (three at most); a dead bot's shown to the living too.
+// The game drops a player's line said within 0.66 s of their last one (Host_Say), so a line comes no sooner
+// than 0.7 s after this bot's last (a part still to come counts): it waits its turn instead of being lost.
 bot_type(id, const text[], bool:team, part = 0)
 {
+	new Float:now = get_gametime(), Float:wait = g_TypeFree[id] - now
+	// (a time from the last map is no turn to wait for)
+	if (part == 0 && wait > 0.0 && wait < 3.0)
+	{
+		set_task(wait + 0.02, "task_type_rest", 0, fmt("%d %d %d %s", get_user_userid(id), team ? 1 : 0, part, text), LANG_LINE + 16)
+		return
+	}
 	new line[LANG_LINE], rest[LANG_LINE]
 	copy(line, charsmax(line), text)
 	new bool:more = say_split(line, say_room(id, team), rest, charsmax(rest)) && part < 2
 	engclient_cmd(id, team ? "say_team" : "say", line)
 	if (!is_user_alive(id) && dead_chat_on())
 		dead_chat(id, line, team)
+	g_TypeFree[id] = now + (more ? 0.75 : 0.0) + 0.7
 	if (more)
 		set_task(0.75, "task_type_rest", 0, fmt("%d %d %d %s", get_user_userid(id), team ? 1 : 0, part + 1, rest), LANG_LINE + 16)
 }
