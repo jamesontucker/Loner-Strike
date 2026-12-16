@@ -253,14 +253,15 @@ test("Timeline curves: pick Custom, drag a tangent handle, Auto puts it back", a
   const ed = page.getByTestId("timeline-editor");
   await expect(ed).toBeVisible();
   // pick the middle key, then Custom
-  await ed.locator('circle.st-tl-k[data-key="1"]').dispatchEvent("pointerdown", { button: 0, clientX: 0, clientY: 0, bubbles: true });
+  await ed.locator('circle.st-tl-k[data-key="1"]').dispatchEvent("pointerdown", { button: 0, clientX: 0, clientY: 0, bubbles: true, pointerId: 1, pointerType: "mouse", isPrimary: true });
   await page.mouse.up();
   await ed.getByLabel("Key interpolation").selectOption("custom");
   const handle = ed.locator('[data-tangent="out"]');
   await expect(handle).toBeVisible();
   const b = (await handle.boundingBox())!;
   await page.mouse.move(b.x + 4, b.y + 4);
-  await handle.dispatchEvent("pointerdown", { button: 0, clientX: b.x + 4, clientY: b.y + 4, bubbles: true });
+  // (the mouse's own pointer: the drag follows only the press's pointer, pointerHold.ts, and Playwright's mouse is pointer 1)
+  await handle.dispatchEvent("pointerdown", { button: 0, clientX: b.x + 4, clientY: b.y + 4, bubbles: true, pointerId: 1, pointerType: "mouse", isPrimary: true });
   await page.mouse.move(b.x + 4, b.y - 30, { steps: 4 });
   await page.mouse.up();
   await expect(ed.getByRole("button", { name: "Auto tangents" })).toBeEnabled();
