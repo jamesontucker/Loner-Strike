@@ -42,44 +42,52 @@ pub struct ReplyReq {
     pub memory: Vec<String>,
     /// what the bot calls this person ("" none yet, or memory off)
     pub nickname: String,
-    /// The prompt only goes to the local model and the answer is shown in the app, never put into
-    /// the game (Career's Locker room): what people typed keeps its language there (the message,
-    /// the lines before, what the bot remembers: S-016). Never read from a request's JSON: what a
-    /// game asks is always cleaned to plain ASCII.
-    #[serde(skip)]
-    pub any_language: bool,
+    /// The language the reply is written in (lang.rs codes: "en", "de", "pt-BR", "zh-CN"...). The
+    /// game says which (gm_botchat's speak_lang: the bot answers in the person's language when it
+    /// speaks it); otherwise it's the language of the line it answers (tidy), and the app's
+    /// language when that line doesn't tell (with_lang).
+    pub lang: String,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
 /// for a typed request.
 pub const ACTIONS: &[&str] = &["follow", "hold", "come", "goto_a", "goto_b", "spray", "jump", "crouch", "drop"];
 
-/// Plain printable ASCII, no newlines, at most `max` characters (game text is Latin-1,
-/// and a line break would end a prompt line early).
+/// Plain printable ASCII, no newlines, at most `max` characters: for the words the plugin and the
+/// app send as keys and settings (persona letters, moods, relations), where anything else is noise,
+/// and a line break would end a prompt line early.
 pub fn plain(s: &str, max: usize) -> String {
     let s: String = s.chars().map(|c| if c.is_control() { ' ' } else { c }).filter(|c| c.is_ascii()).take(max).collect();
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// Any language, for a prompt that only the local model reads (and lines the app shows): control
-/// characters and line breaks as spaces, at most `max` characters, spaces collapsed. Text that
-/// goes into the game is plain() instead (R-034, S-016).
+/// Any language, for the prompt (it only goes to the local model) and lines the app shows: control
+/// characters and line breaks as spaces, at most `max` characters, spaces collapsed. What people
+/// typed and their names keep their language (R-034, S-016); what goes into the game is the reply,
+/// and clean_reply makes that fit for the game's chat.
 pub fn plain_any(s: &str, max: usize) -> String {
     let s: String = s.chars().map(|c| if crate::datafile::forbidden(c) { ' ' } else { c }).take(max).collect();
     s.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// The app's language (the page tells it at start and when it changes: voice.rs Prefs::app_lang) as a
+/// lang.rs code; English when it's one bot chat doesn't know or the page hasn't said yet.
+pub fn app_lang() -> String {
+    super::lang::code(&crate::app_api::load_settings().voice.app_lang).unwrap_or("en").to_string()
+}
+
 impl ReplyReq {
     /// The request with every field cut down to size and made safe to put in a prompt. What
-    /// people typed stays in its own language only with `any_language` (a prompt that never
-    /// reaches the game); everything else is plain ASCII.
+    /// people typed (and their names) stays in its own language; the words the plugin and app use
+    /// as keys are plain ASCII. The reply's language: the one the request names, else the one the
+    /// line it answers is in ("" when that doesn't tell: with_lang fills it in).
     pub fn tidy(mut self) -> ReplyReq {
-        let typed: fn(&str, usize) -> String = if self.any_language { plain_any } else { plain };
-        self.bot = plain(&self.bot, 32);
+        let typed = plain_any;
+        self.bot = plain_any(&self.bot, 32);
         if self.bot.is_empty() {
             self.bot = "player".into();
         }
-        self.human = plain(&self.human, 32);
+        self.human = plain_any(&self.human, 32);
         if self.human.is_empty() {
             self.human = "someone".into();
         }
@@ -93,7 +101,7 @@ impl ReplyReq {
         self.relation = plain(&self.relation, 24).to_lowercase();
         self.lobby = plain(&self.lobby, 12).to_lowercase();
         self.memory = self.memory.iter().take(3).map(|l| typed(l, 100)).filter(|l| !l.is_empty()).collect();
-        self.nickname = plain(&self.nickname, 24);
+        self.nickname = plain_any(&self.nickname, 24);
         let n = self.events.len();
         self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| typed(l, 80)).filter(|l| !l.is_empty()).collect();
         let mut acts: Vec<String> = Vec::new();
@@ -104,12 +112,34 @@ impl ReplyReq {
             }
         }
         self.actions = acts;
+        self.lang = match super::lang::code(&self.lang) {
+            Some(l) => l.to_string(),
+            None => super::lang::detect(&self.message, "").unwrap_or("").to_string(),
+        };
         self
+    }
+
+    /// The request with its reply's language settled: `fallback` (the app's language) when neither
+    /// the request nor the line it answers says which.
+    pub fn with_lang(mut self, fallback: &str) -> ReplyReq {
+        if self.lang.is_empty() {
+            self.lang = super::lang::code(fallback).unwrap_or("en").to_string();
+        }
+        self
+    }
+
+    /// The reply's language ("en" while it isn't settled)
+    pub fn reply_lang(&self) -> &str {
+        if self.lang.is_empty() {
+            "en"
+        } else {
+            &self.lang
+        }
     }
 
     fn ctx(&self, key: &str) -> Option<String> {
         match self.context.get(key)? {
-            Value::String(s) => Some(plain(s, 40)).filter(|s| !s.is_empty()),
+            Value::String(s) => Some(plain_any(s, 40)).filter(|s| !s.is_empty()),
             Value::Number(n) => Some(n.to_string()),
             _ => None,
         }
@@ -156,7 +186,7 @@ impl ReplyReq {
                 continue;
             }
             let v = match v {
-                Value::String(s) => plain(s, 40),
+                Value::String(s) => plain_any(s, 40),
                 Value::Number(n) => n.to_string(),
                 Value::Bool(true) => "yes".into(),
                 _ => continue,
@@ -218,6 +248,10 @@ impl ReplyReq {
         }
         if let Some(t) = self.topic() {
             s.push_str(&format!(", talking about {t}"));
+        }
+        // (a chat or base model is told the language; the trained one reads it from its card)
+        if self.reply_lang() != "en" {
+            s.push_str(&format!(", types in {}", super::lang::english_name(self.reply_lang())));
         }
         s
     }
@@ -533,7 +567,7 @@ pub fn trained_prompt(r: &ReplyReq, fmt: u32) -> String {
     // [game]: where this is. A map is "<map> <mode>" as the game's line; a place outside a game
     // (the IRC channel, the match review) is said as it is
     let short = r.ctx("map").map(|m| m.split_once('_').map(|(_, s)| s.to_string()).unwrap_or(m));
-    let place = r.context.get("place").and_then(Value::as_str).map(|p| plain(p, 80)).filter(|p| !p.is_empty());
+    let place = r.context.get("place").and_then(Value::as_str).map(|p| plain_any(p, 80)).filter(|p| !p.is_empty());
     let mut game = match (place, short) {
         (Some(place), Some(map)) => format!("[game] {place}{DOT}{map}"),
         (Some(place), None) => format!("[game] {place}"),
@@ -555,7 +589,7 @@ pub fn trained_prompt(r: &ReplyReq, fmt: u32) -> String {
         card.push_str(&format!("{DOT}fictional character, personality only"));
     }
     if fmt >= 10 {
-        card.push_str(&format!("{DOT}lang en"));
+        card.push_str(&format!("{DOT}lang {}", r.reply_lang()));
     }
     lines.push(card);
     // [people]: how it knows the person it answers (left out when there's nothing, as fmt 8 does)
@@ -690,16 +724,31 @@ fn loose_field(s: &str, keys: &[&str]) -> Option<String> {
 
 // ---- the filter -------------------------------------------------------------------
 
-/// Longest line a bot sends.
+/// Longest line a bot sends, in letters, and in bytes: the game's chat takes a bot's line in a
+/// 128-byte buffer with its format (ReGameDLL SendSayMessage: 104 bytes for a dead player's all-chat)
+/// and cuts it there byte by byte, so a line in Cyrillic or Chinese (2 or 3 bytes a letter) is cut to
+/// fit here, on a letter, never inside one. gm_botchat fits it again for team chat with a place name.
 pub const MAX_CHARS: usize = 60;
+pub const MAX_BYTES: usize = 100;
 
-/// Things only an assistant says.
+/// Things only an assistant says (in the languages the models write: an assistant's tells show up
+/// in them as well)
 const ASSISTANT: &[&str] = &[
     "as an ai", "an ai ", "ai language", "language model", "ai model", "i'm an ai", "im an ai", "i am an ai", "chatbot", "chat bot",
     "assistant", "i'm sorry", "i am sorry", "im sorry but", "sorry, but", "sure!", "certainly", "of course", "absolutely",
     "i cannot", "i can't help", "i can not", "i'm unable", "i am unable", "happy to help", "glad to help", "feel free", "let me know",
     "hope this helps", "great question", "how can i help", "how may i", "i understand", "i appreciate", "here is a",
     "openai", "chatgpt", "gemma", "llama", "roleplay", "role-play", "player:", "user:", "<|", "|>", "</", "[inst", "http", "www.",
+    // German, Spanish, Portuguese, French, Italian, Polish, Turkish
+    "als ki", "ki-modell", "sprachmodell", "ich bin eine ki", "assistent", "como ia", "como una ia", "soy una ia", "modelo de lenguaje",
+    "asistente", "sou uma ia", "modelo de linguagem", "assistente", "en tant qu'ia", "je suis une ia", "modèle de langage", "come ia",
+    "sono un'ia", "modello linguistico", "jako ai", "jestem ai", "model językowy", "asystent", "yapay zeka", "dil modeli", "asistan",
+    // Russian, Ukrainian
+    "как ии", "я ии", "языковая модель", "языковой модели", "ассистент", "искусственный интеллект", "як ші", "я ші", "мовна модель",
+    "асистент", "штучний інтелект",
+    // Chinese, Japanese, Korean
+    "作为ai", "作为一个ai", "我是ai", "语言模型", "語言模型", "人工智能", "人工智慧", "助手", "助理", "aiとして", "言語モデル",
+    "アシスタント", "人工知能", "ai로서", "언어 모델", "인공지능", "어시스턴트",
 ];
 
 /// Slurs and the like: a reply containing one is dropped. Stems match the start of a word.
@@ -712,12 +761,41 @@ const INSULT_STEMS: &[&str] = &["fuck", "fuk", "fck", "shit", "bitch", "cunt", "
 const INSULT_WORDS: &[&str] = &["ass", "asshole", "dumbass", "dick", "stfu", "gtfo", "stupid", "dumb", "nub", "newb", "trash", "garbage", "suck", "sucks", "sux", "suka", "blyat", "cyka", "merda", "l2p", "loser", "crap"];
 const INSULT_PHRASES: &[&str] = &["ur bad", "you are bad", "ur so bad", "you suck", "u suck", "learn to play", "learn to aim", "shut up"];
 
+/// A line's words for the word lists, in any alphabet: lowercase, Latin marks off ("scheiße" is
+/// "scheisse"), leetspeak undone, split at anything that isn't a letter ("сука" is one word, never none)
+fn words_of(text: &str) -> Vec<String> {
+    let t: String = super::lang::fold(&super::lang::lower(text)).chars().map(unleet).collect();
+    t.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).map(String::from).collect()
+}
+
+/// An insult or swearing in the English lists (and the few other-language words in them)
 pub fn has_insult(text: &str) -> bool {
-    let t: String = text.to_lowercase().chars().map(unleet).collect();
-    let words: Vec<&str> = t.split(|c: char| !c.is_ascii_alphabetic()).filter(|w| !w.is_empty()).collect();
+    let words = words_of(text);
     let joined = format!(" {} ", words.join(" "));
-    words.iter().any(|w| INSULT_WORDS.contains(w) || INSULT_STEMS.iter().any(|s| w.starts_with(s)))
+    words.iter().any(|w| INSULT_WORDS.contains(&w.as_str()) || INSULT_STEMS.iter().any(|s| w.starts_with(s)))
         || INSULT_PHRASES.iter().any(|p| joined.contains(&format!(" {p} ")))
+}
+
+/// The languages a reply's words are read in for the filter: the one it was written for and the
+/// one it reads as (English's own lists always count)
+fn filter_langs(text: &str, lang: &str) -> Vec<usize> {
+    let mut ls: Vec<usize> = super::lang::index(lang).into_iter().collect();
+    if let Some(d) = super::lang::detect(text, lang).and_then(super::lang::index) {
+        if !ls.contains(&d) {
+            ls.push(d);
+        }
+    }
+    ls.retain(|l| *l != 0);
+    ls
+}
+
+/// has_insult in any language the phrase tables cover (orders/<lang>.ini's insults, put in English):
+/// "ты нуб", "du lappen" and "заткнись" are insults too, not only "noob" and "shut up"
+pub fn has_insult_in(text: &str, lang: &str) -> bool {
+    has_insult(text) || {
+        let en = super::lang::flagged_english(text, &filter_langs(text, lang));
+        !en.is_empty() && has_insult(&en)
+    }
 }
 
 /// Things from after the bots' time (the game is a 2003-2007 pub): a reply naming one is dropped for the
@@ -734,7 +812,9 @@ const ERA: &[&str] = &[
     "kekw", "copium", "gen z", "delulu", "touch grass", "ez clap", "mewing", "gooning",
 ];
 
-/// Whether `text` names something from after the bots' time (ERA), as whole words.
+/// Whether `text` names something from after the bots' time (ERA), as whole words. (Split at anything
+/// that isn't a plain letter or digit: the names are Latin, and in Russian or Chinese around them
+/// they still stand apart, "играю в cs2", "玩cs2吗".)
 pub fn from_later_era(text: &str) -> bool {
     let words: Vec<String> = text.to_lowercase().split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).map(String::from).collect();
     let joined = format!(" {} ", words.join(" "));
@@ -754,14 +834,111 @@ fn unleet(c: char) -> char {
     }
 }
 
-fn has_slur(text: &str) -> bool {
-    let t: String = text.to_lowercase().chars().map(unleet).collect();
-    t.split(|c: char| !c.is_ascii_alphabetic()).filter(|w| !w.is_empty()).any(|w| DENY_WORDS.contains(&w) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
+/// A slur in the English lists
+pub fn has_slur(text: &str) -> bool {
+    words_of(text).iter().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
+}
+
+/// has_slur in any language the phrase tables cover ("去死" and "убей себя" are kys)
+pub fn has_slur_in(text: &str, lang: &str) -> bool {
+    has_slur(text) || {
+        let en = super::lang::flagged_english(text, &filter_langs(text, lang));
+        !en.is_empty() && has_slur(&en)
+    }
+}
+
+/// How the game's chat shows a character (docs/notes/I18N-SCRIPTS.md, I18N-plugins.md): the Steam
+/// client draws UTF-8 chat with system fonts through VGUI2, one character at a time, with no text
+/// shaping and no right-to-left.
+#[derive(PartialEq, Debug)]
+pub enum Shown {
+    /// it shows: Latin (with every accent), Greek, Cyrillic, Chinese, Japanese, Korean, the usual punctuation
+    Yes,
+    /// it shows nothing anyway and only gets in the way (zero-width spaces, joiners, direction
+    /// marks, emoji variation selectors, a soft hyphen): left out
+    Invisible,
+    /// it can't be shown: emoji and other symbols (boxes, or nothing), scripts the client's fonts
+    /// don't have or can't shape (Arabic, Hebrew, Thai, Devanagari, Georgian, Armenian), loose
+    /// combining marks (they'd land on the next letter), private use. A reply with one isn't used.
+    No,
+}
+
+pub fn shown(c: char) -> Shown {
+    match c as u32 {
+        0x20..=0x7E => Shown::Yes,
+        // Latin-1 (letters, ¡ ¿ « » € and the like), Latin Extended-A/B, IPA (Azerbaijani ə), modifier letters (Uzbek ʻ)
+        0xA0..=0xAC | 0xAE..=0x2FF => Shown::Yes,
+        0xAD | 0x200B..=0x200F | 0x202A..=0x202E | 0x2060..=0x206F | 0xFE00..=0xFE0F | 0xFEFF => Shown::Invisible,
+        // Greek, Cyrillic (and its supplement: Kazakh, Mongolian)
+        0x370..=0x3FF | 0x400..=0x52F => Shown::Yes,
+        // Vietnamese and the rest of Latin Extended Additional
+        0x1E00..=0x1EFF => Shown::Yes,
+        // dashes, quotes, bullets, the ellipsis, ‰ ′ ″, ‹ ›; currency (€ ₽ ₴ ₺ ₩); № ™
+        0x2010..=0x2027 | 0x2030..=0x203A | 0x20A0..=0x20BF | 0x2116 | 0x2122 => Shown::Yes,
+        // CJK punctuation, kana, bopomofo, Korean jamo (ㅋㅋ), Han, Hangul, CJK compatibility, fullwidth forms
+        0x3000..=0x303F | 0x3040..=0x30FF | 0x3100..=0x312F | 0x3130..=0x318F | 0x31F0..=0x31FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF => Shown::Yes,
+        0xAC00..=0xD7A3 | 0xF900..=0xFAFF | 0xFE30..=0xFE4F | 0xFF01..=0xFF9F | 0xFFE0..=0xFFE6 => Shown::Yes,
+        _ => Shown::No,
+    }
+}
+
+/// `s` as the game's chat can show it: spaces for any kind of space or control character (runs
+/// collapsed), invisible format characters left out; None when it has a character the game can't
+/// show (shown() says No).
+pub fn game_text(s: &str) -> Option<String> {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        if c.is_whitespace() || c.is_control() {
+            out.push(' ');
+            continue;
+        }
+        match shown(c) {
+            Shown::Yes => out.push(c),
+            Shown::Invisible => {}
+            Shown::No => return None,
+        }
+    }
+    Some(out.split_whitespace().collect::<Vec<_>>().join(" "))
+}
+
+/// The longest start of `s` that is at most `max_chars` letters and `max_bytes` bytes, ending on a
+/// letter's edge (never half a letter of a 2- or 3-byte script)
+pub fn fit(s: &str, max_chars: usize, max_bytes: usize) -> &str {
+    let mut end = 0;
+    for (n, (i, c)) in s.char_indices().enumerate() {
+        if n >= max_chars || i + c.len_utf8() > max_bytes {
+            break;
+        }
+        end = i + c.len_utf8();
+    }
+    &s[..end]
+}
+
+/// Chinese and Japanese write without spaces: a run of their letters counts as words of about two
+/// letters each, so "how many words" means the same for them as for the others
+fn word_count(s: &str) -> usize {
+    s.split_whitespace()
+        .map(|w| {
+            let han = w.chars().filter(|c| matches!(*c as u32, 0x3040..=0x30FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF)).count();
+            if han > 0 {
+                (han + 1) / 2 + usize::from(w.chars().count() > han && w.chars().any(|c| c.is_alphanumeric() && (c as u32) < 0x3000))
+            } else {
+                1
+            }
+        })
+        .sum()
+}
+
+/// A letter with capitals and small letters (Latin, Greek, Cyrillic); Chinese, Japanese and Korean have none
+fn cased(c: char) -> bool {
+    c.is_uppercase() || c.is_lowercase()
 }
 
 /// One pub chat line from the model's answer, or None when it's no good (too long,
-/// polite, assistant-like, emojis, shouting, a slur, or just empty).
-pub fn clean_reply(raw: &str, bot: &str, loud: bool) -> Option<String> {
+/// polite, assistant-like, emojis, shouting, a slur, written in another language than `lang`
+/// asks, something the game can't show, or just empty). Any language the game shows: what's
+/// checked for English is checked for the others the same way.
+pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<String> {
     // curly quotes and dashes from chat models, made plain
     let raw: String = raw
         .chars()
@@ -774,75 +951,87 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool) -> Option<String> {
         })
         .collect();
     let mut s = raw.trim_start().lines().next().unwrap_or("").trim().to_string();
-    // "<bot>: text", "<bot> : text", "- text", quotes around it
+    // "<bot>: text", "<bot> : text", "- text", quotes around it («», „“, 「」 too)
+    const QUOTES: &[(char, char)] = &[('"', '"'), ('\'', '\''), ('«', '»'), ('„', '"'), ('「', '」'), ('『', '』'), ('“', '”')];
     for _ in 0..2 {
         let b = bot.to_lowercase();
         // (compared on the line's own bytes: a letter whose lowercase is shorter never cuts the
         // line inside a character)
         if !b.is_empty() && s.get(..b.len()).is_some_and(|head| head.to_lowercase() == b) {
             let rest = s[b.len()..].trim_start();
-            if let Some(r) = rest.strip_prefix(':') {
+            if let Some(r) = rest.strip_prefix(':').or_else(|| rest.strip_prefix('：')) {
                 s = r.trim().to_string();
             }
         }
         s = s.trim_start_matches(['-', '>', ' ']).trim().to_string();
-        if s.len() >= 2 && ((s.starts_with('"') && s.ends_with('"')) || (s.starts_with('\'') && s.ends_with('\''))) {
-            s = s[1..s.len() - 1].trim().to_string();
+        let (first, last) = (s.chars().next(), s.chars().last());
+        if s.chars().count() >= 2 && QUOTES.iter().any(|(a, z)| first == Some(*a) && last == Some(*z)) {
+            let inner = &s[first.map_or(0, char::len_utf8)..s.len() - last.map_or(0, char::len_utf8)];
+            s = inner.trim().to_string();
         }
     }
-    // emojis and anything else the game can't show
-    if s.chars().any(|c| !c.is_ascii() || c.is_ascii_control()) {
-        return None;
-    }
+    // emojis and anything else the game can't show (a line with one isn't a pub line from 2004
+    // either); invisible marks out, spaces plain
+    let mut s = game_text(&s)?;
     // "*laughs*" style actions: no
     if s.contains('*') || s.contains('{') || s.contains('}') || s.contains('[') {
         return None;
     }
-    // "(laughs)" too (a smiley like ":)" or "(:" is fine)
-    if s.match_indices('(').any(|(i, _)| s[i + 1..].starts_with(|c: char| c.is_ascii_alphabetic())) {
+    // "(laughs)" or "(смеется)" too (a smiley like ":)" or "(:" is fine)
+    if s.match_indices(['(', '（']).any(|(i, p)| s[i + p.len()..].starts_with(|c: char| c.is_alphabetic())) {
         return None;
     }
-    let lower = s.to_lowercase();
-    if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur(&s) || from_later_era(&s) {
+    let lower = super::lang::lower(&s);
+    if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur_in(&s, lang) || from_later_era(&s) {
         return None;
     }
-    if s.matches('!').count() >= 2 || s.matches('?').count() >= 3 {
+    if s.matches(['!', '！']).count() >= 2 || s.matches(['?', '？']).count() >= 3 {
         return None;
     }
-    let words = s.split_whitespace().count();
-    if words == 0 || words > 12 || s.len() > 100 {
+    // written in another language than the one it was asked for (a model pulled over by the chat
+    // around it, or one that fell back to English): the written line
+    if !super::lang::written_in(&s, lang) {
         return None;
     }
-    // a full, polite sentence: capital letter, several words, a full stop
-    let full_sentence = s.chars().next().is_some_and(|c| c.is_ascii_uppercase()) && words >= 6 && (s.ends_with('.') || s.ends_with('!'));
-    if full_sentence || (s.matches(". ").count() >= 2) {
+    let words = word_count(&s);
+    if words == 0 || words > 12 || s.chars().count() > 100 {
         return None;
     }
-    // shouting is only for loud personas
-    let letters: Vec<char> = s.chars().filter(|c| c.is_ascii_alphabetic()).collect();
-    let caps = letters.iter().filter(|c| c.is_ascii_uppercase()).count();
+    // a full, polite sentence: several words, a full stop, and a capital letter (in an alphabet
+    // that has them; Chinese and Japanese only need the full stop)
+    let starts_formal = s.chars().find(|c| c.is_alphabetic()).is_some_and(|c| c.is_uppercase() || !cased(c));
+    let full_sentence = starts_formal && words >= 6 && s.ends_with(['.', '!', '。', '！', '．']);
+    if full_sentence || (s.matches(". ").count() + s.matches('。').count() >= 2) {
+        return None;
+    }
+    // shouting is only for loud personas (letters with capitals only: Chinese has none to shout with)
+    let letters: Vec<char> = s.chars().filter(|c| cased(*c)).collect();
+    let caps = letters.iter().filter(|c| c.is_uppercase()).count();
     if !loud && letters.len() >= 8 && caps * 2 > letters.len() {
         return None;
     }
     if !loud {
-        s = s.to_lowercase();
+        // (Turkish İ as a plain i, as players type it: never a dotted i with a loose mark)
+        s = s.replace('\u{130}', "I").to_lowercase();
     }
     // pub chat doesn't end lines with a full stop or a comma
-    let mut s = s.trim_end_matches(['.', ',', ';', ':', ' ']).to_string();
-    if s.len() > MAX_CHARS {
-        // cut at the last break that keeps it under the limit
-        let cut = s[..MAX_CHARS].rfind([',', '.', ' ']).unwrap_or(0);
-        if cut < 12 {
+    const ENDS: [char; 10] = ['.', ',', ';', ':', ' ', '。', '，', '、', '；', '：'];
+    let mut s = s.trim_end_matches(ENDS).to_string();
+    if s.chars().count() > MAX_CHARS || s.len() > MAX_BYTES {
+        // cut at the last break that keeps it under the limits (on a letter's edge)
+        let head = fit(&s, MAX_CHARS, MAX_BYTES);
+        let cut = head.rfind([',', '.', ' ', '，', '。', '、', '！', '？']).unwrap_or(0);
+        if head[..cut].chars().count() < 12 {
             return None;
         }
-        s = s[..cut].trim_end_matches(['.', ',', ' ']).to_string();
+        s = head[..cut].trim_end_matches(ENDS).to_string();
     }
     // the plugin's text rules: no | (its separator) and no > (asks for an answer)
     if s.contains('|') || s.contains('>') || s.contains('<') || s.contains('%') {
         return None;
     }
     let s = s.trim().to_string();
-    (!s.is_empty() && s.chars().any(|c| c.is_ascii_alphanumeric() || "?:()".contains(c))).then_some(s)
+    (!s.is_empty() && s.chars().any(|c| c.is_alphanumeric() || "?:()".contains(c))).then_some(s)
 }
 
 #[cfg(test)]
@@ -850,7 +1039,7 @@ mod tests {
     use super::*;
 
     fn ok(raw: &str) -> Option<String> {
-        clean_reply(raw, "Gordon", false)
+        clean_reply(raw, "Gordon", false, "en")
     }
 
     #[test]
@@ -906,7 +1095,7 @@ mod tests {
     fn rejects_long_and_shouting() {
         assert_eq!(ok("this is a very long line that goes on and on about nothing at all really and keeps going"), None);
         assert_eq!(ok("WHAT ARE YOU DOING"), None);
-        assert_eq!(clean_reply("WHAT ARE YOU DOING", "kid", true).as_deref(), Some("WHAT ARE YOU DOING"));
+        assert_eq!(clean_reply("WHAT ARE YOU DOING", "kid", true, "en").as_deref(), Some("WHAT ARE YOU DOING"));
         // over the limit but with a natural break: cut there
         let r = ok("honestly the awp is completely broken on inferno, nobody peeks anymore").unwrap();
         assert!(r.len() <= MAX_CHARS, "{r}");
@@ -941,7 +1130,7 @@ mod tests {
         assert_eq!(split_action(r#"{"do": "follow"}"#, &offered), (String::new(), None));
         // the line still goes through the filter
         let (say, _) = split_action(r#"{"say": "As an AI I cannot follow", "do": "follow"}"#, &offered);
-        assert_eq!(clean_reply(&say, "Gordon", false), None);
+        assert_eq!(clean_reply(&say, "Gordon", false, "en"), None);
     }
 
     #[test]
@@ -1131,5 +1320,136 @@ mod tests {
         assert!(!w.contains("a fourth"));
         let none = serde_json::from_value::<ReplyReq>(json!({"bot": "Nap", "human": "Player"})).unwrap().tidy();
         assert!(!none.who().contains("remembers") && !none.who().contains("calls"));
+    }
+
+    // ---- other languages (the "AI replies in the player's language" decision) ----------------
+
+    /// What the game's chat can show stays, letter for letter, in every script it draws; what it
+    /// can't makes the reply unusable; invisible marks and odd spaces go quietly
+    #[test]
+    fn game_text_keeps_every_script_the_game_draws() {
+        for t in ["schön gespielt", "¿qué pasa?", "nāc līdzi", "zażółć gęślą", "привет всем", "привіт, як справи", "Қазақша", "γεια σου", "chơi hay quá", "你好，打得不错", "ナイスショット！", "ㅋㅋㅋ 잘했어", "€5 №1 «ok»"] {
+            assert_eq!(game_text(t).as_deref(), Some(t), "{t}");
+        }
+        assert_eq!(game_text("gg\u{200B}wp\u{FE0F}\u{200F}").as_deref(), Some("ggwp"));
+        assert_eq!(game_text("nt\tok\u{2028}\u{3000}lol\u{a0}x").as_deref(), Some("nt ok lol x"));
+        for t in ["nice \u{1F525}", "gg \u{2764}", "مرحبا", "שלום", "สวัสดี", "नमस्ते", "გამარჯობა", "բարեւ", "e\u{301}", "\u{E000}"] {
+            assert_eq!(game_text(t), None, "{t}");
+        }
+    }
+
+    /// The byte limit never cuts a letter in half: 2-byte Cyrillic and 3-byte Chinese stop on a letter
+    #[test]
+    fn fit_stops_on_a_letter() {
+        let ru = "я".repeat(80);
+        assert_eq!(fit(&ru, 60, 100).len(), 100);
+        let zh = "好".repeat(50);
+        assert_eq!(fit(&zh, 60, 100).len(), 99);
+        assert_eq!(fit("ab\u{1F525}", 60, 4), "ab");
+        assert_eq!(fit("plain", 60, 100), "plain");
+        assert_eq!(fit(&"a".repeat(80), 60, 100).len(), 60);
+    }
+
+    fn in_lang(raw: &str, lang: &str) -> Option<String> {
+        clean_reply(raw, "Gordon", false, lang)
+    }
+
+    /// Latin with accents: kept, lowercased, its own checks
+    #[test]
+    fn replies_in_latin_languages() {
+        assert_eq!(in_lang("Schön gespielt!", "de").as_deref(), Some("schön gespielt!"));
+        assert_eq!(in_lang("Gordon: ¿dónde estás?", "es").as_deref(), Some("¿dónde estás?"));
+        assert_eq!(in_lang("„na klar“", "de").as_deref(), Some("na klar"));
+        assert_eq!(in_lang("İYİ OYUNDU ARKADAŞLAR", "tr"), None);
+        assert_eq!(in_lang("İyi oyun", "tr").as_deref(), Some("iyi oyun"));
+        // an English answer to a German line (the model fell back): not the bot's language
+        assert_eq!(in_lang("where are you going", "de"), None);
+        // (laughs) in any language, assistants in theirs
+        assert_eq!(in_lang("(lacht) ja klar", "de"), None);
+        assert_eq!(in_lang("Als KI spiele ich keine Spiele", "de"), None);
+        assert_eq!(in_lang("Como IA no puedo jugar", "es"), None);
+    }
+
+    /// Cyrillic: case, shouting and full sentences judged on its own letters
+    #[test]
+    fn replies_in_cyrillic() {
+        assert_eq!(in_lang("Привет, как дела?", "ru").as_deref(), Some("привет, как дела?"));
+        assert_eq!(in_lang("ПРИВЕТ ВСЕМ КАК ДЕЛА", "ru"), None);
+        assert_eq!(clean_reply("ПРИВЕТ ВСЕМ КАК ДЕЛА", "kid", true, "ru").as_deref(), Some("ПРИВЕТ ВСЕМ КАК ДЕЛА"));
+        assert_eq!(in_lang("Я думаю, что мы сегодня сыграли очень хорошо.", "ru"), None);
+        assert_eq!(in_lang("(смеется) ну да", "ru"), None);
+        assert_eq!(in_lang("Как ИИ, я не играю", "ru"), None);
+        assert_eq!(in_lang("привіт, як справи", "uk").as_deref(), Some("привіт, як справи"));
+        // over the byte limit (2 bytes a letter): cut at a space, on a letter
+        let r = in_lang("перестреливайтесь аккуратнее, противники караулят возле взрывоопасной точки", "ru").unwrap();
+        assert!(r.len() <= MAX_BYTES && r.chars().count() <= MAX_CHARS, "{r}");
+        assert_eq!(r, "перестреливайтесь аккуратнее, противники караулят");
+        // a Russian answer for a German bot: no
+        assert_eq!(in_lang("привет", "de"), None);
+    }
+
+    /// Chinese, Japanese, Korean: no capitals, no spaces; words, full stops and cuts read their way
+    #[test]
+    fn replies_in_chinese_japanese_korean() {
+        assert_eq!(in_lang("你好，打得不错。", "zh-CN").as_deref(), Some("你好，打得不错"));
+        assert_eq!(in_lang("「好的」", "zh-CN").as_deref(), Some("好的"));
+        assert_eq!(in_lang("ナイスショット！", "ja").as_deref(), Some("ナイスショット！"));
+        assert_eq!(in_lang("ㅋㅋㅋ 잘했어", "ko").as_deref(), Some("ㅋㅋㅋ 잘했어"));
+        // a polite full sentence (several words' worth, a full stop): no
+        assert_eq!(in_lang("我觉得我们这一局打得非常好，大家辛苦了。", "zh-CN"), None);
+        assert_eq!(in_lang("作为AI，我不能玩游戏", "zh-CN"), None);
+        assert_eq!(in_lang("（笑）好吧", "zh-CN"), None);
+        // over the byte limit (3 bytes a letter): cut at the last comma that fits, on a letter
+        let r = in_lang("我们先去A点看看情况，然后再决定要不要转点，你们跟紧我别乱跑", "zh-CN").unwrap();
+        assert!(r.len() <= MAX_BYTES, "{r}");
+        assert_eq!(r, "我们先去A点看看情况，然后再决定要不要转点");
+        // Japanese for a Korean bot, Chinese for an English one: no
+        assert_eq!(in_lang("ナイスショット", "ko"), None);
+        assert_eq!(in_lang("你好", "en"), None);
+    }
+
+    /// Emoji, and scripts the game can't draw: never a reply
+    #[test]
+    fn replies_the_game_cant_show() {
+        for (t, l) in [("nice shot \u{1F525}", "en"), ("молодец \u{1F44D}", "ru"), ("مرحبا", "en"), ("สวัสดี", "en"), ("好\u{2764}\u{FE0F}", "zh-CN")] {
+            assert_eq!(in_lang(t, l), None, "{t}");
+        }
+    }
+
+    /// The insult and slur lists hold in every language the phrase tables cover, and nothing gets
+    /// through for not being English
+    #[test]
+    fn insults_and_slurs_in_other_languages() {
+        for (t, l) in [("ты нуб", "ru"), ("заткнись уже", "ru"), ("du lappen", "de"), ("halt die fresse", "de"), ("傻逼", "zh-CN"), ("バカ", "ja"), ("병신", "ko"), ("ｆｕｃｋ ｏｆｆ", "en"), ("scheiße", "de")] {
+            assert!(has_insult_in(t, l), "{t}");
+        }
+        for (t, l) in [("хорошо сыграл", "ru"), ("schön gespielt", "de"), ("你好", "zh-CN"), ("ナイス", "ja"), ("잘했어", "ko")] {
+            assert!(!has_insult_in(t, l), "{t}");
+        }
+        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko"), ("ur a f4g", "en")] {
+            assert!(has_slur_in(t, l), "{t}");
+            assert_eq!(in_lang(t, l), None, "{t}");
+        }
+        // (an insult in the line's own language even when the bot was asked for another)
+        assert!(has_insult_in("ты нуб", "en"));
+        assert!(!has_slur_in("привет", "ru"));
+    }
+
+    /// The trained model's card names the reply's language; chat models are told it in words
+    #[test]
+    fn the_prompt_names_the_reply_language() {
+        let r = serde_json::from_value::<ReplyReq>(json!({"bot": "Sven", "human": "Вася", "message": "ты где?"})).unwrap().tidy();
+        assert_eq!((r.lang.as_str(), r.human.as_str()), ("ru", "Вася"));
+        assert!(trained_prompt(&r, 10).contains("\u{b7} lang ru\n"));
+        assert!(r.who().contains("types in Russian"), "{}", r.who());
+        // the game names the bot's language (gm_botchat speak_lang): that one, whatever the line
+        let g = serde_json::from_value::<ReplyReq>(json!({"bot": "Sven", "message": "where are you", "lang": "bp"})).unwrap().tidy();
+        assert_eq!(g.lang, "pt-BR");
+        // a line that doesn't tell: the app's language
+        let gg = serde_json::from_value::<ReplyReq>(json!({"bot": "Sven", "message": "gg"})).unwrap().tidy();
+        assert_eq!(gg.lang, "");
+        assert_eq!(gg.clone().with_lang("ja").lang, "ja");
+        assert_eq!(gg.with_lang("xx").lang, "en");
+        assert!(!serde_json::from_value::<ReplyReq>(json!({"bot": "Sven", "message": "where are you"})).unwrap().tidy().who().contains("types in"));
     }
 }

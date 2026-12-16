@@ -1651,6 +1651,7 @@
     "modelIsntReady": "The model isn't ready yet.",
     "noAnswerFromTheModel": "No answer from the model.",
     "noSuchServer": "No such server.",
+    "notItsLanguage": "This model doesn't write that language, so a written line would be used.",
     "runtime": {
       "couldntFindFreePort": "Couldn't find a free port on this computer.",
       "couldntMakeFolderWhy": "Couldn't make the folder for {{what}} ({{reason}}).",
