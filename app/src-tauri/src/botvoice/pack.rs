@@ -5,7 +5,8 @@
 //! voice packets), <voice>/voice.spk (the voice's fingerprint, for live lines), preview/<voice>.ogg.
 //! Every voice in it is invented (Qwen3-TTS voice design, blended and baked): none is a real person's.
 //!
-//! A game's own files stay: assigned.ini (each bot's voice for good) and the plugin's live/ clips.
+//! A game's own files stay: assigned.ini (each bot's voice for good), pinned.ini and mic.ini (the app writes them from
+//! cards) and the plugin's live/ clips.
 //! Where it comes from: a build that carries it (resources/botvoice/gm_botvoice-<version>.zip, the app's own
 //! resources) unpacks that; otherwise it's downloaded from the mirror (PACK.url).
 //! Testing: LONER_STRIKE_VOICE_PACK names a local pack folder (with voices.ini) or .zip.
@@ -24,18 +25,18 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2c: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
-/// plus 28 lines bots type most that it had no line for, in every voice that said them right: 6,794 takes by
-/// ls-tts, each heard right by two independent Whispers (a known mishearing, "Russia" for "rush a", only when
-/// both hear it; pack2.py, pack2b.py, pack2c.py). "ez" and "brb" are said as players say them on a mic ("E Z" or
-/// "ee-zee", "B R B" or "be right back"), one form per voice. A voice without a take says that line live, by a
-/// pack-1 line close to it, or types it. (2b, before it, lacked most voices' ez and brb.)
+/// The pack this version of the app uses. 2d: pack 2c as it was, plus native casts for the languages the voice
+/// model speaks (de es fr it ja ko pt ru zh: 201 invented voices, voices.ini's 6th field "native"; VoiceDesign
+/// references in each language, baked like the rest, experiments/bot-voice/langs) with their made-ahead lines: the
+/// pack's lines their chat types and each language's most typed lines (5,661 takes by ls-tts, each heard right by
+/// Whisper told the language). Bots that chat in one of those languages get a voice of its cast. 2c, before it:
+/// pack 1 plus 28 lines bots type most ("ez", "brb" said as players say them; pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
-    version: "2c",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip",
-    sha256: "dd4927d47e254a502d6b919360b5acbdd04a64f5617ce177c338d4d0911c8899",
-    bytes: 77_340_010,
-    voices: 245,
+    version: "2d",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2d.zip",
+    sha256: "c44e20f11dd431b0a0c8871c8fd1cdb1216a161ab12b989e0a467bc0c231ad31",
+    bytes: 104_183_895,
+    voices: 446,
 };
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -344,7 +345,7 @@ fn list_files(src: &Path, dest: &Path, dirs: &mut Vec<(PathBuf, PathBuf)>, files
         if from.is_dir() {
             dirs.push((from.clone(), to.clone()));
             list_files(&from, &to, dirs, files)?;
-        } else if n != "assigned.ini" && n != "mic.ini" && n != "complete" && n != "pack.txt" {
+        } else if !["assigned.ini", "pinned.ini", "mic.ini", "complete", "pack.txt"].contains(&n.as_str()) {
             files.push((from, to));
         }
     }
@@ -392,7 +393,7 @@ mod tests {
 
     /// The real pack as built (LS_PACK_ZIP=<gm_botvoice-<version>.zip>): it unpacks through the app's own
     /// extractor, its checksum is the pinned one, every voice has its fingerprint, lines.ini fits the
-    /// plugin (gm_botvoice.sma: 128 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
+    /// plugin (gm_botvoice.sma: 320 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
     /// app's or file of a game's came along
     #[test]
     #[ignore]
@@ -406,12 +407,12 @@ mod tests {
         let d = tmp("built");
         crate::archive::extract(&zip, &d, 2 * 1024 * 1024 * 1024).unwrap();
         let pack = d.join("gm_botvoice");
-        for own in ["complete", "pack.txt", "assigned.ini", "mic.ini"] {
+        for own in ["complete", "pack.txt", "assigned.ini", "pinned.ini", "mic.ini"] {
             assert!(!pack.join(own).exists(), "{own} in the pack");
         }
         let lines = std::fs::read_to_string(pack.join("lines.ini")).unwrap();
         let rows: Vec<&str> = lines.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with([';', '#'])).collect();
-        assert!(rows.len() <= 128, "{} lines", rows.len());
+        assert!(rows.len() <= 320, "{} lines", rows.len());
         for r in &rows {
             assert!(r.len() < 255, "{r}");
             let (id, phrases) = r.split_once('=').unwrap();
@@ -420,9 +421,19 @@ mod tests {
         }
         let cast = crate::botvoice::cast(&pack);
         assert_eq!(cast.len() as u32, PACK.voices);
+        // (a native cast's voice has the lines its language's chat types, fewer than the English pack's ~50)
+        let native: std::collections::HashSet<String> = std::fs::read_to_string(pack.join("voices.ini"))
+            .unwrap()
+            .lines()
+            .filter(|l| l.split_whitespace().nth(5) == Some("native"))
+            .map(|l| l.split_whitespace().next().unwrap().to_string())
+            .collect();
+        assert!(native.len() >= 150, "{} native voices", native.len());
         for v in &cast {
             assert_eq!(std::fs::metadata(pack.join(&v.id).join("voice.spk")).unwrap().len(), 8192, "{}", v.id);
-            assert!(std::fs::read_dir(pack.join(&v.id)).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "lsv")).count() >= 40, "{}", v.id);
+            let clips = std::fs::read_dir(pack.join(&v.id)).unwrap().flatten().filter(|e| e.path().extension().is_some_and(|x| x == "lsv")).count();
+            assert!(clips >= if native.contains(&v.id) { 10 } else { 40 }, "{} {clips}", v.id);
+            assert!(pack.join("preview").join(format!("{}.ogg", v.id)).is_file(), "{} preview", v.id);
         }
         // and it goes into a game
         let game = tmp("built-game");
@@ -501,6 +512,7 @@ mod tests {
         install_from(&ver, &src, &game).unwrap();
         let g = in_game(&game);
         std::fs::write(g.join("assigned.ini"), "mel\tBrownie\n").unwrap();
+        std::fs::write(g.join("pinned.ini"), "mel\tBrownie\n").unwrap();
         // a download that broke off: the older pack stays in use
         let broken = root.join("broken.zip");
         std::fs::write(&broken, b"PK\x03\x04 not all of it").unwrap();
@@ -517,6 +529,7 @@ mod tests {
         assert_eq!(std::fs::read_to_string(g.join("pack.txt")).unwrap(), to);
         assert_eq!(std::fs::read_to_string(g.join("mel").join("rushb.lsv")).unwrap(), "m2");
         assert_eq!(std::fs::read_to_string(g.join("assigned.ini")).unwrap(), "mel\tBrownie\n");
+        assert_eq!(std::fs::read_to_string(g.join("pinned.ini")).unwrap(), "mel\tBrownie\n");
         for d in [root, game] {
             let _ = std::fs::remove_dir_all(d);
         }
@@ -533,8 +546,13 @@ mod tests {
     }
 
     #[test]
+    fn an_install_on_2c_moves_to_2d() {
+        moves_on("2c", "2d");
+    }
+
+    #[test]
     fn pack_versions_order_with_their_letters() {
-        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("3") && rank("9") < rank("10"));
+        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("3") && rank("9") < rank("10"));
         assert_eq!(rank("2.unpacking"), None);
         assert_eq!(rank("test"), None);
         assert_eq!(rank("2B"), None);

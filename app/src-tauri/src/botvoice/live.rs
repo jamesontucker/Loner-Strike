@@ -251,8 +251,8 @@ fn ask(port: u16, voice: &str, text: &str, timeout: Duration) -> (bool, u32) {
     let at = Instant::now();
     let ok = std::net::TcpStream::connect(("127.0.0.1", port)).and_then(|mut c| {
         c.set_read_timeout(Some(timeout))?;
-        // (TEST: the line's real time, up to 30 s, not the game's cut-off)
-        c.write_all(format!("TEST\t{voice}\tEnglish\t{text}\n").as_bytes())?;
+        // (TEST: the line's real time, up to 30 s, not the game's cut-off; the test lines are English)
+        c.write_all(format!("TEST\t{voice}\ten\t{text}\n").as_bytes())?;
         let mut s = String::new();
         c.read_to_string(&mut s)?;
         Ok(s.starts_with("OK\t"))
@@ -780,6 +780,8 @@ pub(crate) fn status() -> Value {
             "page": MODEL_PAGE,
         },
         "built": crate::voice::program("ls-tts", "tts-agent").is_some() || crate::voice::program("ls-tts-vk", "tts-agent").is_some(),
+        // the languages bots speak aloud (ISO codes); bot chat in others is typed
+        "spoken": super::SPOKEN,
     })
 }
 

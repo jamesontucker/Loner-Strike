@@ -290,6 +290,14 @@ export function fmtList(items: string[], type: "conjunction" | "unit" = "conjunc
   if (LF) return new LF(locale(), { type, style: "long" }).format(items);
   return items.join(tr("common:listSep"));
 }
+/** A language's name in the current language ("de" -> "German", "Deutsch" in German), the code when unknown. */
+export function fmtLanguage(code: string): string {
+  try {
+    return new Intl.DisplayNames([locale()], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 /** A list the user typed: split at commas, semicolons and their full-width/CJK and Arabic-script forms (， 、 ； ، ؛),
  *  trimmed, empties dropped. Nobody has to switch to an English comma. */
 export const LIST_SEPARATORS = /[,，、;；،؛]/;

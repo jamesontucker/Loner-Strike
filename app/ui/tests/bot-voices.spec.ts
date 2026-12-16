@@ -132,6 +132,13 @@ test("Talk vs type with the pack alone says so", async ({ page }) => {
   await expect(block(page)).toContainText("Until live lines are ready, bots say only the voice pack's lines (about 1 in 10 of their chat) and type the rest.");
 });
 
+test("it says which languages bots speak aloud, and that the rest are typed", async ({ page }) => {
+  const { errors } = await openTab(page, { bv: bv(), live: true });
+  await expect(block(page).locator(".bv-spoken")).toHaveText("Bots speak Chinese, English, French, German, Italian, Japanese, Korean, Portuguese, Russian, and Spanish aloud. Bots that chat in another language type their lines.");
+  await picture(page, "bot-voices-languages");
+  expect(errors).toEqual([]);
+});
+
 test("Talk vs type isn't in the Bots list itself (it's a slider with Bot voices)", async ({ page }) => {
   await open(page, { bv: bv(), live: true });
   await expect(page.locator(".settings-group").getByText("Talk vs type", { exact: true })).toHaveCount(0);

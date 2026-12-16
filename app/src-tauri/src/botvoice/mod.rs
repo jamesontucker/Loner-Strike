@@ -5,10 +5,18 @@
 //!   career.json, friends): `[a-z0-9_]`, never renamed; a voice a newer pack drops is listed in `retired.ini`.
 //! - `assigned.ini`: `voice<TAB>bot name`, the last line for a name wins. The plugin appends the first voice a
 //!   bot gets; the app appends pins (friends, Career players: their card's `voice`) before a game starts.
+//! - `pinned.ini`: `voice<TAB>bot name`: the card voices of the game about to start, written whole by the app
+//!   (Career players, invited friends). The plugin never changes a pinned bot's voice; a bot's own voice that
+//!   isn't of its chat language's native cast is picked again from that cast.
 //! - `retired.ini`: `old new` (the closest voice by fingerprint, from the pack builder).
 //! - `preview/<name>.ogg`: a short calm line in that voice, for pickers.
 //!
-//! A bot's voice never changes when the pack grows: only bots without a line get a new voice.
+//! A bot's voice never changes when the pack grows: only bots without a line get a new voice, and a bot that
+//! chats in a language with a native cast (voices.ini's 6th field "native") gets one of those voices.
+
+/// The languages bots speak aloud (the voice model's: ls-tts, app/tts-agent/src/speech.rs LANGS; gm_botvoice's
+/// model_lang): ISO codes. Bot chat in any other language is typed: the model can't say it.
+pub const SPOKEN: [&str; 10] = ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", "ru", "es"];
 
 pub mod linux;
 pub mod live;
@@ -97,16 +105,39 @@ pub fn voice_of(dir: &Path, name: &str) -> Option<String> {
     None
 }
 
-/// Pins for several bots at once ((name as the game shows it, voice id)): ones that aren't valid or
-/// are pinned already are skipped; a failure is only logged (the bot then gets a voice by its name)
+/// Pins for several bots at once ((name as the game shows it, voice id)), the card voices of the game about to
+/// start: each into assigned.ini (ones that aren't valid or are pinned already are skipped), and pinned.ini
+/// rewritten with exactly these (a card set back to Automatic is no longer pinned). A failure is only logged
+/// (the bot then gets a voice by its name).
 pub fn pin_all(dir: &Path, pins: &[(String, String)]) {
+    let mut kept = String::new();
     for (name, voice) in pins {
-        if let Err(e) = pin(dir, name, voice) {
-            if e.kind() != std::io::ErrorKind::InvalidInput {
-                eprintln!("bot voices: couldn't pin {voice} for {name}: {e}");
+        match pin(dir, name, voice) {
+            Ok(()) => kept.push_str(&format!("{voice}\t{name}\n")),
+            Err(e) if e.kind() == std::io::ErrorKind::InvalidInput => {}
+            Err(e) => eprintln!("bot voices: couldn't pin {voice} for {name}: {e}"),
+        }
+    }
+    let file = dir.join("pinned.ini");
+    if kept.is_empty() && !file.exists() {
+        return;
+    }
+    if let Err(e) = fs::create_dir_all(dir).and_then(|_| crate::sys::write_atomic(&file, kept.as_bytes())) {
+        eprintln!("bot voices: couldn't write pinned.ini: {e}");
+    }
+}
+
+/// The pinned card voices (name -> voice id), as the plugin reads pinned.ini
+pub fn pinned(dir: &Path) -> HashMap<String, String> {
+    let mut m = HashMap::new();
+    for l in fs::read_to_string(dir.join("pinned.ini")).unwrap_or_default().lines() {
+        if let Some((v, name)) = l.trim_end_matches('\r').split_once('\t') {
+            if valid_id(v) && !name.is_empty() {
+                m.insert(name.to_string(), v.to_string());
             }
         }
     }
+    m
 }
 
 /// Pin a bot's voice (a friend's or Career player's card): written before the game starts; the plugin reads it
@@ -260,6 +291,54 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn pinned_ini_is_the_card_voices_of_the_game_now() {
+        let d = tmp("pinned");
+        fs::write(d.join("voices.ini"), "dad m 46 English 1\nde_m24 m 24 German 301 native\n").unwrap();
+        pin_all(&d, &[("Brownie".into(), "dad".into()), ("Kurt".into(), "de_m24".into()), ("bad\tname".into(), "dad".into()), ("X".into(), "Not Valid".into())]);
+        let p = pinned(&d);
+        assert_eq!(p.len(), 2);
+        assert_eq!(p["Brownie"], "dad");
+        assert_eq!(p["Kurt"], "de_m24");
+        // (assigned.ini has them too: the bot keeps that voice in games without the app's pins)
+        assert_eq!(assigned(&d)["Kurt"], "de_m24");
+        // the next game's cards: Kurt set back to Automatic is no longer pinned (his voice stays his own)
+        pin_all(&d, &[("Brownie".into(), "dad".into())]);
+        let p = pinned(&d);
+        assert_eq!(p.len(), 1);
+        assert!(!p.contains_key("Kurt"));
+        assert_eq!(voice_of(&d, "Kurt").as_deref(), Some("de_m24"));
+        // a game with no cards clears the pins
+        pin_all(&d, &[]);
+        assert!(pinned(&d).is_empty());
+        // and nothing is written where there never were pins
+        let e = tmp("pinned-none");
+        pin_all(&e, &[]);
+        assert!(!e.join("pinned.ini").exists());
+    }
+
+    /// The languages the app says bots speak aloud are ls-tts's and gm_botvoice's
+    #[test]
+    fn spoken_languages_match_ls_tts_and_the_plugin() {
+        let root = crate::setup::repo_root();
+        let speech = fs::read_to_string(root.join("app/tts-agent/src/speech.rs")).unwrap();
+        let plugin = fs::read_to_string(root.join("plugins/scripting/gm_botvoice.sma")).unwrap();
+        // every Lang's first code, in order of LANGS
+        let firsts: Vec<String> = speech
+            .lines()
+            .filter(|l| l.trim_start().starts_with("Lang { model:"))
+            .map(|l| l.split("codes: &[\"").nth(1).unwrap().split('"').next().unwrap().split('-').next().unwrap().to_string())
+            .collect();
+        let mut a: Vec<&str> = firsts.iter().map(String::as_str).collect();
+        let mut b: Vec<&str> = SPOKEN.to_vec();
+        a.sort();
+        b.sort();
+        assert_eq!(a, b);
+        for code in SPOKEN.iter().filter(|c| **c != "en") {
+            assert!(plugin.contains(&format!("equali(code, \"{code}\"")), "gm_botvoice's model_lang has no {code}");
+        }
     }
 
     #[test]

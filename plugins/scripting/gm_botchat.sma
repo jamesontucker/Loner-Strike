@@ -125,8 +125,10 @@ native people_hobby(id, which, out[], len)
 native people_note(bot, other, const kind[])
 native people_get(id, const key[])
 // gm_botvoice (optional): a bot says a line on the mic instead of typing it (its own voice)
-native botvoice_say(id, const text[], team)
-native botvoice_plan(id, const text[], team, ack = 0)
+// lang: the line's language as LS_LANG_DIR names it ("en", "de", "pt-BR"...): the voice says it in that
+// language (bot voices say lines only in the languages the voice model speaks; the rest are typed)
+native botvoice_say(id, const text[], team, const lang[] = "")
+native botvoice_plan(id, const text[], team, ack = 0, const lang[] = "")
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -4790,7 +4792,7 @@ public task_say(task)
 	g_SaidLangAt[id] = get_gametime()
 	// (said on the mic instead, when gm_botvoice has its voice say it: then it isn't typed, nor shown as
 	// dead chat; a line it can't say after all comes back through botvoice_typed)
-	new bool:voiced = g_PendVoice[slot] != 2 && LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team)
+	new bool:voiced = g_PendVoice[slot] != 2 && LibraryExists("gm_botvoice", LibType_Library) && botvoice_say(id, text, team, LS_LANG_DIR[clamp(g_PendLang[slot], 0, LS_LANGS - 1)])
 	if (!voiced)
 		engclient_cmd(id, team ? "say_team" : "say", text)
 	// (to whom, for the model's prompt: the one it answers; else everyone or the team)
@@ -7894,7 +7896,7 @@ ack_voice(bot, human, text[], len, bool:team, const section[], bool:later = fals
 	g_FillLang = lang
 	if (!body[0])
 		return 0
-	if (!voice_plan(bot, body, t, true, later))
+	if (!voice_plan(bot, body, t, g_PickLang, true, later))
 		return 2
 	formatex(text, len, "%s%s%s%s", at ? "@" : "", body, tag[0] ? " >" : "", tag)
 	return 1
@@ -19900,7 +19902,7 @@ ai_finish(bot, const said[])
 	// typed quickly when it's typed)
 	new Float:spent = get_gametime() - g_AiStart[bot], Float:delay
 	new bool:ack = ack_section(g_AiSection[bot])
-	if (raw && voice_plan(bot, text, g_AiTeam[bot], ack))
+	if (raw && voice_plan(bot, text, g_AiTeam[bot], speak_lang_quiet(bot, g_AiHuman[bot]), ack))
 		delay = floatmax(g_AiExtra[bot] + speak_pause(bot) - spent, 0.1)
 	else if (ack)
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 0.3, 0.8) - spent, 0.1)
@@ -19937,16 +19939,25 @@ ai_finish(bot, const said[])
 }
 
 // gm_botvoice will say this line on the mic (the choice made now and kept for it; an older gm_botvoice
-// without botvoice_plan: no, it's timed as typed)
+// without botvoice_plan: no, it's timed as typed). lang: the line's language (LS_LANG_DIR's index).
 // (ack: an answer to an order - gm_botvoice lets it go ahead of other waiting lines)
 // (later: a later taker's answer to the same order - a pack phrase or typed, never a live line)
-bool:voice_plan(bot, const text[], bool:team, bool:ack = false, bool:later = false)
+bool:voice_plan(bot, const text[], bool:team, lang, bool:ack = false, bool:later = false)
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return false
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
-	return botvoice_plan(bot, t, team ? 1 : 0, ack ? (later ? 2 : 1) : 0) != 0
+	return botvoice_plan(bot, t, team ? 1 : 0, ack ? (later ? 2 : 1) : 0, LS_LANG_DIR[clamp(lang, 0, LS_LANGS - 1)]) != 0
+}
+
+// speak_lang() without touching what it notes for the line being styled (g_SpeakX)
+speak_lang_quiet(id, other)
+{
+	new bool:x = g_SpeakX
+	new l = speak_lang(id, other)
+	g_SpeakX = x
+	return l
 }
 
 // How many model asks are out right now (the bot-to-bot extras wait when it's busy)

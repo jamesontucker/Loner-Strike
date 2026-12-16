@@ -20,8 +20,17 @@
 // A line is said only when every person it's for can hear it (an all-chat line with enemies about and no
 // all talk is typed).
 //
+// Languages: bot chat hands over each line with the language it wrote it in (botvoice_say's lang, gm_botchat's
+// LS_LANG_DIR code), and a live line is said in that language (ls-tts is told it; it isn't guessed from the
+// letters). The voice model speaks English, German, Spanish, Portuguese, French, Italian, Russian, Chinese,
+// Japanese and Korean; a line in any other language is never made live (it would come out garbled): it's said
+// only when the pack has it (a pack line is a clip of its own words), else typed. A bot that chats in one of
+// the model's languages gets a voice of that language's native cast (voices.ini "native": invented voices of
+// people from there), from the pack's other voices only when the cast has none left that fits.
+//
 // The pack: addons/amxmodx/data/gm_botvoice/
-//   voices.ini            name sex age language id    (one voice a line; sex m/f; id 1-9999)
+//   voices.ini            name sex age language id [native]   (one voice a line; sex m/f; id 1-9999; native:
+//                         of that language's native cast, given to bots that chat in it)
 //   lines.ini             line = phrase|phrase|...    (as bot chat writes them, lowercase)
 // and configs/gamemodes/botvoice-near.ini (with the plugins, not the pack): more phrases for the pack's lines,
 // the lines bots type most that are close to one (a line that starts with a pack phrase and says at most 3
@@ -48,12 +57,15 @@
 //   gm_botvoice_stats [reset]      lines said and typed so far, and why
 //
 // assigned.ini: each bot's voice for good ("voice<tab>name"; written here, and by the app for friends and
-// Career players from their cards); retired.ini: "old new" for voices a newer pack dropped; mic.ini:
+// Career players from their cards); pinned.ini: the card voices of the game now ("voice<tab>name", the app
+// writes it whole before a game: those are never changed; a bot's own voice that isn't of its chat language's
+// native cast is picked again from it); retired.ini: "old new" for voices a newer pack dropped; mic.ini:
 // "habit<tab>name" (loves, sometimes, rarely), a card's mic habit (the app writes it)
 
 #include <amxmodx>
 #include <fakemeta>
 #include <sockets>
+#include <ls_botlang>
 
 native people_get(id, const key[])
 
@@ -67,13 +79,13 @@ native people_get(id, const key[])
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
-#define MAX_LINES 128
+#define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
 #define MAX_PHRASES 2048
 #define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
 #define TASK_LIVE 7300
 
-enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT }
-new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian" }
+enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH }
+new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese" }
 // gm_people's regions (people.ini order) -> the language a bot from there speaks with friends
 new const REGIONS[][] = { "us","uk","de","se","pl","ru","br","fr","nl","es","au","fi","dk","lv","tr","ua","cn","ro","bg","rs","hr","cz","sk","hu","lt","it","pt","kz","az","uz","vn","id","mn","gr","ee","by","ph","my","tw","jp","kr" }
 // gm_people's ages: kid teen adult old -> the voices' ages that fit
@@ -81,11 +93,11 @@ new const AGE_LO[] = { 16, 17, 22, 40 }
 new const AGE_HI[] = { 21, 24, 41, 66 }
 
 new g_Dir[128]
-new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX_VOICES], g_VCount
+new g_VName[MAX_VOICES][24], g_VSex[MAX_VOICES], g_VAge[MAX_VOICES], g_VLang[MAX_VOICES], bool:g_VNative[MAX_VOICES], g_VCount
 new g_LName[MAX_LINES][16], g_LCount
 new g_PText[MAX_PHRASES][40], g_PLine[MAX_PHRASES], g_PCount, g_PackPhrases
 new g_Voice[33] = { -1, ... }, g_Habit[33]
-new Trie:g_Store, Trie:g_Retired, Trie:g_Index, Trie:g_MicStore, g_Used[MAX_VOICES]
+new Trie:g_Store, Trie:g_Retired, Trie:g_Index, Trie:g_MicStore, Trie:g_Pinned, g_Used[MAX_VOICES]
 
 new g_pOn, g_pTalk, g_pLive, g_pLiveWait, g_pLog, g_pDebug, g_pVoice, g_pAllTalk, g_pDeadChat
 new bool:g_Hears[33][33]                     // [listener][talker], as the game last set it
@@ -183,13 +195,14 @@ load_pack()
 	formatex(path, charsmax(path), "%s/voices.ini", g_Dir)
 	if ((f = fopen(path, "rt")))
 	{
-		new name[24], sex[4], age[8], lang[16]
+		new name[24], sex[4], age[8], lang[16], vid[8], nat[8]
 		while (g_VCount < MAX_VOICES && fgets(f, line, charsmax(line)))
 		{
 			trim(line)
 			if (!line[0] || line[0] == ';' || line[0] == '#')
 				continue
-			if (parse(line, name, charsmax(name), sex, charsmax(sex), age, charsmax(age), lang, charsmax(lang)) < 4)
+			nat[0] = 0
+			if (parse(line, name, charsmax(name), sex, charsmax(sex), age, charsmax(age), lang, charsmax(lang), vid, charsmax(vid), nat, charsmax(nat)) < 4)
 				continue
 			new l = lang_index(lang)
 			if (l < 0)
@@ -197,6 +210,7 @@ load_pack()
 			copy(g_VName[g_VCount], charsmax(g_VName[]), name)
 			g_VSex[g_VCount] = sex[0] == 'f' ? 1 : 0
 			g_VAge[g_VCount] = str_to_num(age)
+			g_VNative[g_VCount] = equal(nat, "native") != 0
 			g_VLang[g_VCount++] = l
 		}
 		fclose(f)
@@ -275,6 +289,26 @@ load_pack()
 			TrieSetString(g_Store, who, v)
 			if (voice_index(v) >= 0)
 				g_Used[voice_index(v)]++
+		}
+		fclose(f)
+	}
+	// the card voices of the game now (the app writes pinned.ini whole before a game): "voice<tab>name"
+	if (g_Pinned) TrieDestroy(g_Pinned)
+	g_Pinned = TrieCreate()
+	formatex(path, charsmax(path), "%s/pinned.ini", g_Dir)
+	if ((f = fopen(path, "rt")))
+	{
+		while (fgets(f, line, charsmax(line)))
+		{
+			replace(line, charsmax(line), "^n", "")
+			replace(line, charsmax(line), "^r", "")
+			new tab = contain(line, "^t")
+			if (tab <= 0 || line[0] == ';')
+				continue
+			copy(who, charsmax(who), line[tab + 1])
+			line[tab] = 0
+			if (who[0])
+				TrieSetString(g_Pinned, who, line)
 		}
 		fclose(f)
 	}
@@ -392,6 +426,53 @@ lang_index(const s[])
 	return -1
 }
 
+// The voice model's language for a bot chat language (LS_LANG_DIR's code: "de", "pt-BR", "zh-TW"...), -1 when
+// the model doesn't speak it ("" counts as English)
+model_lang(const code[])
+{
+	if (!code[0] || equali(code, "en"))
+		return L_EN
+	if (equali(code, "de"))
+		return L_DE
+	if (equali(code, "es"))
+		return L_ES
+	if (equali(code, "pt", 2))
+		return L_PT
+	if (equali(code, "fr"))
+		return L_FR
+	if (equali(code, "it"))
+		return L_IT
+	if (equali(code, "ru"))
+		return L_RU
+	if (equali(code, "zh", 2))
+		return L_ZH
+	if (equali(code, "ja"))
+		return L_JA
+	if (equali(code, "ko"))
+		return L_KO
+	return -1
+}
+
+// The language a bot chats in (gm_botchat's, from its name and the server's settings: ls_botlang.inc)
+chat_code(const name[], code[], len)
+{
+	copy(code, len, LS_LANG_DIR[clamp(ls_bot_lang(name), 0, LS_LANGS - 1)])
+}
+
+// The native cast a bot's voice comes from: its chat language's when the pack has one (-1: none)
+native_cast(const name[])
+{
+	new code[8]
+	chat_code(name, code, charsmax(code))
+	new l = model_lang(code)
+	if (l <= L_EN)
+		return -1
+	for (new v; v < g_VCount; v++)
+		if (g_VNative[v] && g_VLang[v] == l)
+			return l
+	return -1
+}
+
 // lowercase, letters/digits/apostrophes and single spaces (bytes above 127, other alphabets, kept)
 norm(s[])
 {
@@ -489,17 +570,22 @@ assign(id)
 		return
 	new name[32], had[24], v[24]
 	get_user_name(id, name, charsmax(name))
-	if (TrieGetString(g_Store, name, had, charsmax(had)))
+	// (a card's voice, as the app pinned it for this game: kept whatever the bot chats in)
+	new bool:pinned = g_Pinned && TrieGetString(g_Pinned, name, had, charsmax(had))
+	if (pinned || TrieGetString(g_Store, name, had, charsmax(had)))
 	{
 		new i = voice_index(had)
 		// (retired: its replacement, followed along a chain of packs)
 		copy(v, charsmax(v), had)
 		for (new n; i < 0 && n < 8 && TrieGetString(g_Retired, v, v, charsmax(v)); n++)
 			i = voice_index(v)
-		if (i >= 0)
+		// (a bot of its own that chats in a language with a native cast gets a voice of it: one stored before
+		// the cast came, or while it had none left, is picked again)
+		new cast = pinned ? -1 : native_cast(name)
+		if (i >= 0 && (cast < 0 || (g_VNative[i] && g_VLang[i] == cast)))
 		{
 			g_Voice[id] = i
-			if (!equal(had, g_VName[i]))
+			if (!equal(had, g_VName[i]) || pinned)
 				store(name, i)
 			return
 		}
@@ -546,6 +632,7 @@ store(const name[], v)
 pick(id, const name[])
 {
 	new region[4]
+	new cast = native_cast(name)
 	new sex = trait(id, "woman", 0), age = clamp(trait(id, "age", 2), 0, 3), r = trait(id, "region", 0)
 	copy(region, charsmax(region), REGIONS[clamp(r, 0, sizeof REGIONS - 1)])
 	new lang = L_EN
@@ -561,13 +648,37 @@ pick(id, const name[])
 		lang = L_ES
 	else if (equal(region, "it"))
 		lang = L_IT
+	// a bot that chats in a language with a native cast: from it (its age band, then near it, then any age)
+	if (cast >= 0)
+	{
+		static const NSLACK[] = { 0, 8, 40 }
+		for (new pass; pass < sizeof NSLACK; pass++)
+		{
+			new best = -1, bu, bh
+			for (new v; v < g_VCount; v++)
+			{
+				if (!g_VNative[v] || g_VLang[v] != cast || g_VSex[v] != sex || g_VAge[v] < AGE_LO[age] - NSLACK[pass] || g_VAge[v] > AGE_HI[age] + NSLACK[pass] || taken(v, id))
+					continue
+				new h = hash(name, g_VName[v])
+				if (best < 0 || g_Used[v] < bu || (g_Used[v] == bu && h < bh))
+				{
+					best = v
+					bu = g_Used[v]
+					bh = h
+				}
+			}
+			if (best >= 0)
+				return best
+		}
+	}
+	// (the native casts are kept for the bots that chat in their language)
 	static const SLACK[] = { 0, 8, 0, 10, 40 }
 	for (new pass; pass < sizeof SLACK; pass++)
 	{
 		new want = pass < 2 ? lang : L_EN, best = -1, bu, bh
 		for (new v; v < g_VCount; v++)
 		{
-			if (g_VSex[v] != sex || g_VLang[v] != want || g_VAge[v] < AGE_LO[age] - SLACK[pass] || g_VAge[v] > AGE_HI[age] + SLACK[pass] || taken(v, id))
+			if (g_VNative[v] || g_VSex[v] != sex || g_VLang[v] != want || g_VAge[v] < AGE_LO[age] - SLACK[pass] || g_VAge[v] > AGE_HI[age] + SLACK[pass] || taken(v, id))
 				continue
 			new h = hash(name, g_VName[v])
 			if (best < 0 || g_Used[v] < bu || (g_Used[v] == bu && h < bh))
@@ -602,8 +713,12 @@ public cmd_who()
 		if (g_Voice[i] < 0)
 			server_print("[botvoice] %s: no voice", name)
 		else
-			server_print("[botvoice] %s: %s (%s, %d, %s), mic %s", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
-				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_Habit[i] < 0 ? "never" : HABIT_NAME[g_Habit[i]])
+		{
+			new code[8]
+			chat_code(name, code, charsmax(code))
+			server_print("[botvoice] %s: %s (%s, %d, %s%s), mic %s, chats in %s", name, g_VName[g_Voice[i]], g_VSex[g_Voice[i]] ? "woman" : "man",
+				g_VAge[g_Voice[i]], LANG_NAME[g_VLang[g_Voice[i]]], g_VNative[g_Voice[i]] ? " native" : "", g_Habit[i] < 0 ? "never" : HABIT_NAME[g_Habit[i]], code)
+		}
 	}
 	return PLUGIN_HANDLED
 }
@@ -707,22 +822,40 @@ bool:all_hear(bot, bool:team)
 	return n > 0
 }
 
-// ---- bot chat asks: botvoice_say(id, text[], team) -> 1 when the bot says it (don't type it) ----
+// ---- bot chat asks: botvoice_say(id, text[], team, lang[]) -> 1 when the bot says it (don't type it) ----
+// lang: the line's language (LS_LANG_DIR: "en", "de", "pt-BR"...; "" from an older bot chat: the language the
+// bot chats in)
 
 // what happened to each line (gm_botvoice_stats; gm_botvoice_log says each)
-enum { ST_PACK, ST_LIVE, ST_TYPED, ST_BUSY, ST_FAIL, ST_UNHEARD, ST_NOVOICE, ST_COUNT }
+enum { ST_PACK, ST_LIVE, ST_TYPED, ST_BUSY, ST_FAIL, ST_UNHEARD, ST_NOVOICE, ST_NOLANG, ST_COUNT }
 new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel stayed busy",
-	"the live line didn't come", "not everyone it's for can hear it", "no voice for it: not in the pack, no live lines" }
+	"the live line didn't come", "not everyone it's for can hear it", "no voice for it: not in the pack, no live lines",
+	"not in the pack, and its language isn't one bots speak aloud" }
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
-new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], g_QN
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
-	new id = get_param(1), text[192]
+	new id = get_param(1), text[192], code[8]
 	get_string(2, text, charsmax(text))
-	return say(id, text, get_param(3) != 0)
+	line_lang(id, params >= 4 ? 4 : 0, code, charsmax(code))
+	return say(id, text, get_param(3) != 0, code)
+}
+
+// The line's language from a native's parameter, else the bot's chat language
+line_lang(id, param, code[], len)
+{
+	code[0] = 0
+	if (param)
+		get_string(param, code, len)
+	if (!code[0] && 1 <= id <= MaxClients && is_user_connected(id))
+	{
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		chat_code(name, code, len)
+	}
 }
 
 // ---- bot chat asks ahead: botvoice_plan(id, text[], team) -> 1 when the bot will say this line on the mic ----
@@ -739,12 +872,13 @@ new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], g_PlanAck[33
 // answer isn't kept waiting)
 public n_plan(plugin, params)
 {
-	new id = get_param(1), text[192]
+	new id = get_param(1), text[192], code[8]
 	get_string(2, text, charsmax(text))
 	if (!(1 <= id <= MaxClients))
 		return 0
 	new ack = params >= 4 ? clamp(get_param(4), 0, 2) : 0
-	new line, st, c = choose(id, text, get_param(3) != 0, line, st, -1, ack)
+	line_lang(id, params >= 5 ? 5 : 0, code, charsmax(code))
+	new line, st, c = choose(id, text, get_param(3) != 0, line, st, -1, ack, code)
 	copy(g_PlanText[id], charsmax(g_PlanText[]), text)
 	g_PlanSay[id] = c > 0
 	g_PlanAck[id] = ack
@@ -763,17 +897,17 @@ planned(id, const text[], &ack)
 	return g_PlanSay[id] ? 1 : 0
 }
 
-say(id, const text[], bool:team)
+say(id, const text[], bool:team, const code[])
 {
 	new line, st, ack, plan = planned(id, text, ack)
-	new c = choose(id, text, team, line, st, plan, ack)
+	new c = choose(id, text, team, line, st, plan, ack, code)
 	if (c < 0)
 	{
 		if (st >= 0)
 			decided(id, text, st)
 		return 0
 	}
-	if (!c || !queue_add(id, text, team, line, ack != 0))
+	if (!c || !queue_add(id, text, team, line, code, ack != 0))
 	{
 		decided(id, text, ST_TYPED)
 		return 0
@@ -783,8 +917,8 @@ say(id, const text[], bool:team)
 
 // Talk or type: 1 said (line: its pack line, or -1 to say it live), 0 typed by choice, -1 it can't be
 // said (st: why, -1 when it isn't for the stats). `plan` (a choice made ahead, planned()): 1 or 0 skips
-// the dice, the rest is checked as ever.
-choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0)
+// the dice, the rest is checked as ever. `code`: the line's language; live lines only in the model's own.
+choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[] = "")
 {
 	st = -1
 	line = -1
@@ -802,7 +936,8 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0)
 		st = ST_UNHEARD
 		return -1
 	}
-	new bool:live = live_ready()
+	new bool:spoken = model_lang(code) >= 0
+	new bool:live = live_ready() && spoken
 	// (an answer to an order while another line is being said or made, or waits: a close pack phrase - it
 	// plays at once - rather than a live line made after the others; on a free channel, the live line's own words)
 	line = pack_line(n, live && ack != 2 && !(ack && (g_QN > 0 || !channel_free(get_gametime()))), g_Voice[id])
@@ -811,7 +946,7 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0)
 		return 0
 	if (line < 0 && !live)
 	{
-		st = ST_NOVOICE
+		st = spoken ? ST_NOVOICE : ST_NOLANG
 		return -1
 	}
 	if (plan >= 0)
@@ -975,15 +1110,15 @@ public cmd_stats()
 		return PLUGIN_HANDLED
 	}
 	new said = g_St[ST_PACK] + g_St[ST_LIVE], typed = g_St[ST_TYPED] + g_St[ST_BUSY] + g_St[ST_FAIL]
-	server_print("[botvoice] stats: said %d (pack %d, live %d), typed %d (by choice %d, channel busy %d, live failed %d): %d%% said; typed as nobody it's for could hear it %d, with no voice for it %d; talk %d%%, live lines %s",
+	server_print("[botvoice] stats: said %d (pack %d, live %d), typed %d (by choice %d, channel busy %d, live failed %d): %d%% said; typed as nobody it's for could hear it %d, with no voice for it %d, in a language bots don't speak aloud %d; talk %d%%, live lines %s",
 		said, g_St[ST_PACK], g_St[ST_LIVE], typed, g_St[ST_TYPED], g_St[ST_BUSY], g_St[ST_FAIL], said + typed ? said * 100 / (said + typed) : 0,
-		g_St[ST_UNHEARD], g_St[ST_NOVOICE], get_pcvar_num(g_pTalk), live_ready() ? "ready" : "off")
+		g_St[ST_UNHEARD], g_St[ST_NOVOICE], g_St[ST_NOLANG], get_pcvar_num(g_pTalk), live_ready() ? "ready" : "off")
 	return PLUGIN_HANDLED
 }
 
 // ---- one speaker at a time ------------------------------------------------------------------------
 
-bool:queue_add(id, const text[], bool:team, line, bool:ack = false)
+bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false)
 {
 	if (g_QN >= QUEUE)
 		return false
@@ -994,6 +1129,7 @@ bool:queue_add(id, const text[], bool:team, line, bool:ack = false)
 	g_QBot[g_QN] = id
 	g_QUser[g_QN] = get_user_userid(id)
 	copy(g_QText[g_QN], charsmax(g_QText[]), text)
+	copy(g_QLang[g_QN], charsmax(g_QLang[]), code)
 	g_QTeam[g_QN] = team
 	g_QLine[g_QN] = line
 	g_QUntil[g_QN] = get_gametime() + QUEUE_WAIT
@@ -1010,6 +1146,7 @@ queue_drop(i)
 		g_QBot[j] = g_QBot[j + 1]
 		g_QUser[j] = g_QUser[j + 1]
 		copy(g_QText[j], charsmax(g_QText[]), g_QText[j + 1])
+		copy(g_QLang[j], charsmax(g_QLang[]), g_QLang[j + 1])
 		g_QTeam[j] = g_QTeam[j + 1]
 		g_QLine[j] = g_QLine[j + 1]
 		g_QUntil[j] = g_QUntil[j + 1]
@@ -1068,8 +1205,9 @@ queue_run()
 		new id = g_QBot[i]
 		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0))
 			continue
-		new text[192], bool:team = g_QTeam[i], line = g_QLine[i]
+		new text[192], code[8], bool:team = g_QTeam[i], line = g_QLine[i]
 		copy(text, charsmax(text), g_QText[i])
+		copy(code, charsmax(code), g_QLang[i])
 		queue_drop(i)
 		// (the people it's for may have died or moved meanwhile)
 		if (!all_hear(id, team))
@@ -1079,7 +1217,7 @@ queue_run()
 		}
 		else if (line >= 0 && play_line(id, line))
 			decided(id, text, ST_PACK, g_LName[line])
-		else if (!live_ready() || !live_ask(id, text, team))
+		else if (!live_ready() || model_lang(code) < 0 || !live_ask(id, text, team, code))
 		{
 			typed_back(id, text, team)
 			decided(id, text, ST_FAIL)
@@ -1300,11 +1438,11 @@ window_done(Float:mean, bool:live, Float:now)
 }
 
 // ---- live lines: tts_live (the voice model) makes the clip ---------------------------------------
-// request: "SAY<tab>voice<tab>language<tab>text<newline>"; answer: "OK<tab>base64 of the .lsv<newline>"
+// request: "SAY<tab>voice<tab>line's language code<tab>text<newline>"; answer: "OK<tab>base64 of the .lsv<newline>"
 // or "ERR<tab>why<newline>". Nothing back in time: the line is typed after all, and the model is left
 // alone for 10 s.
 
-bool:live_ask(id, const text[], bool:team)
+bool:live_ask(id, const text[], bool:team, const code[])
 {
 	new addr[64]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
@@ -1324,7 +1462,11 @@ bool:live_ask(id, const text[], bool:team)
 	for (new i; clean[i]; i++)
 		if (clean[i] == '^t' || clean[i] == '^n' || clean[i] == '^r')
 			clean[i] = ' '
-	formatex(g_LiveReq, charsmax(g_LiveReq), "SAY^t%s^t%s^t%s^n", g_VName[g_Voice[id]], LANG_NAME[g_VLang[g_Voice[id]]], clean)
+	// (the line's own language, which the model is told: "de", "pt-BR"...; never guessed from its letters)
+	new lc[8] = "en"
+	if (code[0])
+		copy(lc, charsmax(lc), code)
+	formatex(g_LiveReq, charsmax(g_LiveReq), "SAY^t%s^t%s^t%s^n", g_VName[g_Voice[id]], lc, clean)
 	copy(g_LiveText, charsmax(g_LiveText), text)
 	g_LiveSock = sock
 	g_LiveBot = id
