@@ -46,6 +46,28 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   5300e2481 (safety::hooks_keep_into_the_app_store failed now and then in the full suite: the hooks use the app-wide store and other tests
   switch it (use_game) or keep into it meanwhile; in tests store() returns a thread's own store when set, and this test sets its own), B6
   fix-r2-b6-120 4955fd0ce -> 704947bd0 (editor backend + MCP with the entity priority cap). All clean merges.
+- **fix-ai-langs-120 round 2 (coordinator's follow-ups, same day): code tip 6f4ce2f94.** **Real Full v5 check on the GPU** (F:\gpu-lock taken as a
+  file and freed; aispeed's b12858 Vulkan llama-server, -ngl all, as the app runs it; ignored test smartchat::sync_tests::
+  full_model_in_its_languages through the real reply path: trained prompt, answer_text, judge = clean_reply + echo/insult checks;
+  10 lines x 2 bots per language). Judged per reply (right language, sayable, in character, short, not assistant): **en 19/20, zh-CN 19/20,
+  de 14/20, pt-BR 14/20, ru 13/20, es 12/20, pl 11/20, uk 7/20**; AI used (not the written line) 17-20/20 each; no assistant-like reply
+  got through; every used reply was in the asked language. Fixes from it: pub words (lol, gg, rush, хаха...) no longer make a player's
+  line English ("du bist so schlecht lol" was English); a tie between close languages goes to the app's language ("ти такий нуб");
+  one short phrase of another table isn't enough (SURE 5: "rush b bez zatrzymywania" was Czech); a twin the model doesn't write
+  is answered in the one it does (pt-PT -> pt-BR); a reply is "another language" only by its letters (Cyrillic for German, kana
+  for Korean) or a clear lead (2x and 8 ahead), not one stray word; the trained model gets Limits::TRAINED (120 letters / 200
+  bytes / 24 words, "!!" and two sentences fine, as gm_botchat takes them in game; CHAT limits unchanged for outside models);
+  trained requests at the game's temperature 0.7 / top_p 0.9 (0.9 made de/pl/pt wander more). Left: Ukrainian and Polish lines are
+  often incoherent (the model's, not a filter's: in language, sayable, but weak); Spanish drifts into Portuguese on "favorite map"
+  (the filter catches it). Whether Full should keep listing uk/pl is the user's call. **Bots page:** under the model a quiet line,
+  "Writes English, Simplified Chinese, German, ..." (Full) or "Writes English. Players chatting in other languages get the usual
+  written replies." (Light); on Linux with the app in zh/ja/ko one more: "The Linux game can't show Chinese, Japanese or Korean
+  chat." (gameDraws, the same check Play uses). bots.json smartChat.writesLangs / writesEnglishOnly / linuxNoCjk; /api/smartchat
+  models[].langs. Playwright bots-tabs.spec 30/30 (4 new) with shots (full, light, linux-zh at 1440/1024), tsc 0. **Coach:**
+  playcoach + Career's review ask with lang = coach_lang() (the app's language when the chosen model writes it, else en; the
+  question stays English, the card says the language); test the_coach_answers_in_the_apps_language_when_it_can. NEEDS-A-PERSON:
+  "AI Conversation in other languages" (CJK in a real Windows client). **Tests (on 6f4ce2f94):** full cargo **2207 passed, only the 5 known**; mcp_route_coverage + the 3 MCP question tests pass; smartchat:: 64, career:: 281, playcoach
+  8. Build folder S:\ls-agents\ailangs\target deleted after (repo and logs kept there, small).
 - **fix-ai-langs-120 code tip c72b92577 (ai-langs agent, 2026-12-16: the user's "yes" to AI Conversation replies in other languages; on
   cut13-120 3ef4a9029, 4 code commits + this ledger commit; app + gm_botchat; not merged, not pushed).**
   **What the game shows (bench testbench_ubuntu ~/ailangs, ReHLDS + the c13-era brain cs.so, AMXX 1.10, standin.py as the player,
