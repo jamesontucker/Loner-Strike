@@ -575,8 +575,8 @@ pub fn sure(lang: &str) -> Sure {
         "pt-BR" | "pt-PT" => s(-1.4, 0.2, 30),
         "ru" => s(-1.3, 0.15, 30),
         // (the model's Ukrainian and Polish are often broken even when it's sure of them: only its surest, and short
-        // Polish ones)
-        "uk" => s(-1.1, 0.1, 30),
+        // ones, where it writes them well)
+        "uk" => s(-1.1, 0.1, 6),
         "pl" => s(-1.2, 0.3, 6),
         _ => s(-1.3, 0.15, 30),
     }

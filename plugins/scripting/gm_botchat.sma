@@ -22437,6 +22437,7 @@ bool:model_coherent(bot, const said[], const body[])
 	{
 		need = -1.1
 		most = 0.1
+		maxw = 6
 	}
 	else if (equal(code, "pl"))
 	{
