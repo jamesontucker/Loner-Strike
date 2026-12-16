@@ -30,6 +30,13 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   pack here, 446 voices, 104,183,895 B, no error; pack-2d in the app's data (pack-2c gone); **cstrike and the tester have pack 2d (446 voices)**;
   czero has no bot-voice pack (it had none before either). **Nothing left:** no test processes, F:\gpu-lock free, no build slot held; on the
   GPU only the installed app's own llama-server, ls-intent-vk, ls-tts-vk and ls-voice-vk.
+- **voicerestart-120 ce69e83f3 (coordinator), merged after its CPU gate:** a server's ls-voice that ended by itself was only noticed when
+  its page asked and then said "Turn it off and on again". Now voice::watch() (started beside playvoice::watch in main.rs) checks the voice
+  of the servers here every 5 s and starts one that ended by itself again, up to 3 times in 10 minutes (the card's build gone within a
+  minute: the processor's next), then leaves it for a person as before; its page says "starting again" meanwhile; off and on clears the
+  count. Test voice::tests::server_voice_that_dies_mid_session_is_started_again (a stand-in killed 4 times, and 10 min on). Cargo on the
+  branch: **2164 passed, only the 5 known** (all three restart tests ok). Not installed (goes in with the review fixes); NSIS waits for the
+  release candidate.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
