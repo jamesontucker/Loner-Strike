@@ -3,7 +3,33 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
-## CUT c13 (integration agent, 2026-12-15 02:10-): **INSTALLED on the PC 2026-12-15 18:49-18:53** (the user's OK via the coordinator, once the gates were green)
+## CUT c13 (integration agent, 2026-12-15 02:10-): **INSTALLED on the PC 2026-12-16 00:04-00:08** (second install: + linuxapp13, voicelangs pack 2d, ls-tts/ls-intent restart; the user's OK via the coordinator: "install when it's done"). First install 2026-12-15 18:49-18:53 (24b28e9a1).
+- **Installed now:** cut13-120 **1c13d2a3b**, package exe **201D81052428** (built while c13 ran from inst-c13: inst13 couldn't replace the
+  running exe and helpers, so install-c13 now runs **F:\ls-dev\c13\stage13.ps1** right after stopping the app - it waits for the app's
+  helpers to end, lays the exe/pdb from target-gn and the helpers from their builds, checks each hash, and starts the old app again if
+  any fails); helpers ls-voice B54291AC677C, ls-voice-vk AD99AEA1022A, ls-intent 2290B73EB817, ls-intent-vk 26C7E9C5C34E, **ls-tts
+  329C17255D78, ls-tts-vk 881FE15EC954** (from this head); brain brain-cut13 F5AD12AC0C71 (game and tester). Play outdated [], tester
+  running outdated [] (core applied). Backup of the c13-before state F:\ls-dev\backup-before-c13-20261216-000459 (noted in
+  backup-c13b.txt: **backup-c13.txt keeps the pre-c13 backup, so rollback-c13 still goes back to c12**); **rollback:** `powershell -NoProfile
+  -ExecutionPolicy Bypass -File F:\ls-dev\rollback-c13.ps1` (game closed; -DryRun: "from F:\ls-dev\backup-before-c13-20261215-184949 ...
+  everything it needs is there; it would remove 0 added files").
+- **Final voice gate (23:32-23:50 under F:\gpu-lock, combined head's plugins gm_botchat BBE4EEF847FB + ls-tts-vk 881FE15EC954):** the first
+  try (23:23) had the bench lean on the app's own ls-intent-vk, which the app stopped mid-run (nothing wanted it: no voice game) - analyze
+  crashed on the order with no answer (5fa9e82d9 makes that a skipped hop) and the next two runs found no ls-intent; the bench now starts
+  its own (inst-c13's ls-intent-vk, the small run-6 model, port 27892; vgx cleans it up). **Mg2 mixed: 8 owed -> 7 said, 1 typed, 0 none,
+  first answer 1.67 s; Bog2 orders with "couple / two / some of you" + s_mid: 15 -> 11 said, 4 typed, 0 none, 1.64 s (s_couple 3.4 s said,
+  s_two2 1.4 s said, s_some 2.4 s typed, s_mid 3.0 / 1.2 s said); Rnog2 refusals: 7 -> 6 said, 1 typed, 0 none, 1.41 s.**
+- **ttsrestart-120 b5561b763 (merged 1c13d2a3b):** the same restart for ls-intent (orders.rs: a ready one that ends by itself is started
+  again, 3 in 10 min, card twice down -> processor); test orders::tests::ls_intent_that_dies_mid_session_is_started_again. Cargo on the final
+  head **2163 passed, only the 5 known** (both restart tests ok); MCP + career files pass. (Seen, not changed: server voice commands in
+  voice.rs ask for a switch off/on after ls-voice ends by itself; Play voice retries; llama-server counts crashes and starts again.)
+- **After the install:** Practice by the core update - cstrike (Play) and the tester got the `practice` modes.ini line and gm_practice;
+  **czero** got it with setup's install for czero (its same components, c13\czcore.ps1; core ef01f82dc6b0652b like cstrike). **Practice on
+  the tester** (c13\practest.ps1, through the app: gm_mode practice de_dust2): mode practice on de_dust2, "GM Practice ... running"; the
+  tester back to classic. (Play's own start launches the game client on the desktop: not done on the user's PC.) **Pack 2d:** the app shows
+  pack here, 446 voices, 104,183,895 B, no error; pack-2d in the app's data (pack-2c gone); **cstrike and the tester have pack 2d (446 voices)**;
+  czero has no bot-voice pack (it had none before either). **Nothing left:** no test processes, F:\gpu-lock free, no build slot held; on the
+  GPU only the installed app's own llama-server, ls-intent-vk, ls-tts-vk and ls-voice-vk.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
