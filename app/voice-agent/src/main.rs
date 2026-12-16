@@ -566,6 +566,21 @@ mod server_watch_tests {
         assert!(w.look(false).is_none());
     }
 
+    #[test]
+    fn a_server_that_never_answered_gets_three_minutes() {
+        let mut w = ServerWatch::default();
+        for _ in 0..5 {
+            assert!(w.look(false).is_none());
+            assert_eq!(w.every(), Duration::from_secs(30));
+        }
+        assert!(w.look(false).is_some());
+    }
+}
+
+#[cfg(test)]
+mod card_exit_tests {
+    use super::{card_to_blame, load_exit, LoadError, CARD_INIT_FAILED};
+
     /// S-024: only a load the card is to blame for ends with the card's code; the app keeps Whisper on
     /// the card for every other ending
     #[test]
@@ -580,16 +595,6 @@ mod server_watch_tests {
         assert_eq!(card_to_blame(&f.to_string_lossy()), cfg!(feature = "vulkan"));
         let _ = std::fs::remove_file(&f);
         // (the server gone, a microphone problem: other codes)
-        assert!(CARD_INIT_FAILED != 0 && CARD_INIT_FAILED != 1 && CARD_INIT_FAILED != 2);
-    }
-
-    #[test]
-    fn a_server_that_never_answered_gets_three_minutes() {
-        let mut w = ServerWatch::default();
-        for _ in 0..5 {
-            assert!(w.look(false).is_none());
-            assert_eq!(w.every(), Duration::from_secs(30));
-        }
-        assert!(w.look(false).is_some());
+        assert!(![0, 1, 2].contains(&CARD_INIT_FAILED));
     }
 }
