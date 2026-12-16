@@ -567,8 +567,9 @@ pub struct Sure {
 pub fn sure(lang: &str) -> Sure {
     let s = |mean, low, words| Sure { mean, low, words };
     match super::lang::code(lang).unwrap_or("en") {
-        "en" => s(-1.8, 0.3, 30),
-        "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
+        // (English and Chinese read sound nearly always: only the clearly unsure go)
+        "en" => s(-2.2, 0.3, 30),
+        "zh-CN" | "zh-TW" => s(-2.2, 0.3, 30),
         "de" => s(-1.3, 0.15, 30),
         "es" => s(-1.4, 0.15, 30),
         "pt-BR" | "pt-PT" => s(-1.4, 0.2, 30),
