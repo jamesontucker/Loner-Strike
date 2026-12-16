@@ -46,6 +46,8 @@ async function drag(page: Page, from: { x: number; y: number }, by: { x: number;
   for (let i = 1; i <= steps; i++) await page.mouse.move(from.x + (by.x * i) / steps, from.y + (by.y * i) / steps);
   await page.mouse.up();
 }
+/** `v` kept 80 px inside [start, start + size] (React Flow pans the view within 40 px of its edge). */
+const inside = (v: number, start: number, size: number) => Math.min(Math.max(v, start + 80), start + size - 80);
 const painted = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 const savedEdges = async (page: Page) => ((await (await page.request.get(`/api/tools/studio/graph/${ID}`)).json()).graph?.edges ?? []).length;
 
@@ -105,8 +107,12 @@ test("400-node graph: open, pan, drag, wire, connect, undo", async ({ page }) =>
     const head = { x: tb.x + Math.min(tb.width / 2, 30), y: tb.y + tb.height / 2 };
     const where = () => page.locator(`.react-flow__node[data-id="${nodeId}"]`).evaluateAll((els) => (els[0] as HTMLElement | undefined)?.style.transform ?? "out of view");
     const before = await where();
-    out[`drag node, ${label}`] = await frames(page, () => drag(page, head, { x: 160, y: 90 }));
+    // (ending well inside the canvas: a drag into its edge pans the view under it, for as many frames
+    // as the mouse stays there, and the node's old place could then be out of view)
+    const by = { x: inside(head.x + 160, box.x, box.width) - head.x, y: inside(head.y + 90, box.y, box.height) - head.y };
+    out[`drag node, ${label}`] = await frames(page, () => drag(page, head, by));
     expect(await where(), `the node moved (${label})`).not.toBe(before);
+    await expect(page.getByRole("button", { name: "Undo", exact: true }).first(), `the drag is an undo step (${label})`).toBeEnabled();
     const u0 = Date.now();
     await page.keyboard.press("ControlOrMeta+z");
     await painted(page);

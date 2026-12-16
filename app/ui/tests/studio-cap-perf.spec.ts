@@ -3,8 +3,11 @@
 // (scripts/finalcheck/graphs/big.graph.json) is copied side by side until it has that many nodes.
 // Open, drag a node at zoom 1 and zoomed out, undo; frame times printed as CAP-PERF {...}.
 // The graph's own routes (open, save, the quick check) are answered here, so this measures the
-// page, and runs with or without the Rust dev server. Run in WebKit (the Mac app's engine):
+// page, and runs with or without the Rust dev server. Run in WebKit (the Mac app's engine) and in
+// Chromium (the Windows app's WebView2):
 //   LS_WEBKIT_ALL=1 npx playwright test studio-cap-perf --project webkit
+//   npx playwright test studio-cap-perf --project large
+// (Chromium in Playwright draws in software, so its frame times are no measure of the app's.)
 // CAP_PERF_ASSERT=1 also checks the targets: opens in under 8 s, dragging at zoom 1 under 34 ms a
 // frame (p50), undo painted in under 500 ms, no page errors.
 import { expect, test, type Page } from "@playwright/test";
@@ -71,6 +74,8 @@ async function drag(page: Page, from: { x: number; y: number }, by: { x: number;
   }
   await page.mouse.up();
 }
+/** `v` kept 80 px inside [start, start + size] (React Flow pans the view within 40 px of its edge). */
+const inside = (v: number, start: number, size: number) => Math.min(Math.max(v, start + 80), start + size - 80);
 const painted = (page: Page) => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 // (400: the old cap, a baseline measured under the same conditions)
@@ -119,11 +124,14 @@ for (const n of [400, 1000, 2000]) {
       const head = { x: tb.x + Math.min(tb.width / 2, 30), y: tb.y + tb.height / 2 };
       const where = () => page.locator(`.react-flow__node[data-id="${nodeId}"]`).evaluateAll((els) => (els[0] as HTMLElement | undefined)?.style.transform ?? "out of view");
       const before = await where();
-      // (up and left, toward the middle: it stays in view, so where it went can be read)
-      out[`drag node, ${label}`] = await frames(page, () => drag(page, head, { x: -160, y: -90 }));
+      // (up and left, ending well inside the canvas: a drag into its edge pans the view under it, for
+      // as many frames as the mouse stays there, and the node's old place could then be out of view)
+      const by = { x: inside(head.x - 160, box.x, box.width) - head.x, y: inside(head.y - 90, box.y, box.height) - head.y };
+      out[`drag node, ${label}`] = await frames(page, () => drag(page, head, by));
       const after = await where();
       expect(after, `the node moved (${label})`).not.toBe(before);
       expect(after, `the node is still in view (${label})`).not.toBe("out of view");
+      await expect(page.getByRole("button", { name: "Undo", exact: true }).first(), `the drag is an undo step (${label})`).toBeEnabled();
       const u0 = Date.now();
       await page.keyboard.press("ControlOrMeta+z");
       // (checked every frame: expect.poll's waits would be most of what's measured)

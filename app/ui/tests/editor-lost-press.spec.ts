@@ -3,7 +3,9 @@
 // (common/pointerHold.ts, second 2.0 review S-005 and the same class everywhere in the editor):
 // - a face pushed in 3D keeps what it got to as one undo step, then the mouse moves nothing more;
 // - in the Top view, a box being drawn makes nothing, a selection box picks nothing, and a picked
-//   brush being moved stays where it was (no undo step), each with the camera free again.
+//   brush being moved stays where it was (no undo step), each with the camera free again;
+// - the 3D Move gizmo's drag is one undo step when let go, and lost it moves nothing and stops
+//   following the mouse.
 // Runs on editor-dev.html against the tools dev server. LS_SHOTS=<folder>: pictures of each state.
 import { expect, test, type Page } from "@playwright/test";
 
@@ -183,5 +185,75 @@ test("in the Top view a lost press draws no box, picks nothing and moves nothing
   await page.mouse.move(a[0] + 120, a[1] + 90, { steps: 8 });
   await page.mouse.up();
   await expect.poll(count, { timeout: 10000 }).toBe(n0 + 1);
+  expect(errors, errors.join("\n")).toEqual([]);
+});
+
+type Gizmo = { axis: string | null; dragging: boolean; camera: unknown; worldPosition: { clone: () => { project: (c: unknown) => { x: number; y: number } } }; domElement: HTMLElement };
+/** A spot on the 3D gizmo the mouse grabs (one of its arrows or planes, read from its hover). */
+async function gizmoSpot(page: Page): Promise<[number, number]> {
+  const c = await page.evaluate(() => {
+    const g = (window as unknown as { __lsGizmo?: Gizmo }).__lsGizmo;
+    if (!g) return null;
+    const v = g.worldPosition.clone().project(g.camera);
+    const r = g.domElement.getBoundingClientRect();
+    return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height] as [number, number];
+  });
+  expect(c, "the gizmo is up").not.toBeNull();
+  for (const rad of [36, 48, 60, 24, 72, 90, 110])
+    for (let k = 0; k < 12; k++) {
+      const p: [number, number] = [c![0] + rad * Math.cos((k * Math.PI) / 6), c![1] + rad * Math.sin((k * Math.PI) / 6)];
+      await page.mouse.move(...p);
+      if (await page.evaluate(() => (window as unknown as { __lsGizmo?: Gizmo }).__lsGizmo?.axis ?? null)) return p;
+    }
+  throw new Error("no gizmo handle found around its middle");
+}
+
+test("a 3D gizmo move is one undo step; lost mid-drag it moves nothing and stops following", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  const id = await openWithBox(page);
+  await page.locator(".ed-layouts button").nth(0).click(); // Single
+  await page.evaluate((b) => (window as unknown as { __lsEditor: Ed }).__lsEditor.getState().select({ brushes: [b], entities: [], face: null }), id);
+  await page.locator('[data-cmd="tool.move"]').first().click();
+  await page.waitForTimeout(800);
+  const gizmo = () => page.evaluate(() => (window as unknown as { __lsGizmo?: Gizmo }).__lsGizmo?.dragging ?? null);
+  const before = await bounds(page, id);
+
+  // dragged and let go: moved, one undo step, Undo puts it back
+  {
+    const g = await gizmoSpot(page);
+    await page.mouse.down();
+    await page.mouse.move(g[0] + 70, g[1] + 30, { steps: 8 });
+    expect((await store(page)).preview).toBe(true);
+    await page.mouse.up();
+    await expect.poll(() => bounds(page, id), { timeout: 10000 }).not.toBe(before);
+    await idle(page);
+    expect((await api(page, "/api/tools/editor/state")).undo).toBeTruthy();
+    await page.keyboard.press(process.platform === "darwin" ? "Meta+KeyZ" : "Control+KeyZ");
+    await expect.poll(() => bounds(page, id), { timeout: 10000 }).toBe(before);
+    await idle(page);
+  }
+
+  // lost mid-drag (the system cancels it, or Alt+Tab): it ends, nothing moves or is sent
+  for (const how of ["pointercancel", "blur"] as const) {
+    const rev = (await api(page, "/api/tools/editor/state")).revision;
+    const g = await gizmoSpot(page);
+    await page.mouse.down();
+    await page.mouse.move(g[0] + 70, g[1] + 30, { steps: 8 });
+    expect((await store(page)).preview, how).toBe(true);
+    expect(await gizmo(), how).toBe(true);
+    await lose(page, how, [g[0] + 70, g[1] + 30]);
+    expect(await gizmo(), `${how}: the gizmo let go`).toBe(false);
+    expect((await store(page)).preview, how).toBe(false);
+    // the button still down here: nothing follows the mouse
+    await page.mouse.move(g[0] + 160, g[1] + 60, { steps: 8 });
+    await page.waitForTimeout(400);
+    expect((await store(page)).preview, how).toBe(false);
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+    expect(await bounds(page, id), how).toBe(before);
+    expect((await api(page, "/api/tools/editor/state")).revision, how).toBe(rev);
+    if (how === "blur") await shot(page, "gizmo");
+  }
   expect(errors, errors.join("\n")).toEqual([]);
 });

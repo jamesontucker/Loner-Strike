@@ -1,7 +1,7 @@
 // The node canvas: React Flow showing our graph (store.ts). Every change goes back into the
 // graph JSON through graphOps, so undo/redo, saving and the compiler only ever see our format.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Background,
   BackgroundVariant,
@@ -11,6 +11,7 @@ import {
   ReactFlow,
   useReactFlow,
   useStore,
+  useStoreApi,
   type Connection,
   type Edge,
   type EdgeChange,
@@ -50,6 +51,7 @@ import { createPortal } from "react-dom";
 import { usePanels } from "./panels";
 import type { Graph } from "./schema";
 import { serverText, tr } from "../../../i18n";
+import { holdPointer, type Hold } from "../common/pointerHold";
 import { modPrefix, shortcut } from "../../../i18n/keys";
 
 /** The real ends of a wire (through reroutes), for lighting up the path the flow took. */
@@ -372,6 +374,59 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
     dragBefore.current = null;
   }, [live, commit]);
 
+  // A press on the canvas that never gets its let-go (Alt+Tab with the button held, a touch or pen
+  // the system takes over, the page hidden): React Flow's own drags (a node or the picked ones, the
+  // view's pan, a wire, the minimap) only end on a mouseup, so without this the node kept following
+  // the mouse when it came back, its move never became an undo step, and the view stayed in the
+  // drag. Lost, they end where they got to (common/pointerHold.ts, the second 2.0 review's
+  // lost-pointerup class): a node drag is one undo step, a wire makes nothing, a box picks nothing.
+  const flowStore = useStoreApi();
+  const press = useRef<Hold | null>(null);
+  const lostPress = useRef(false);
+  const mounted = useRef(true);
+  const onPressStart = useCallback(
+    (e: ReactPointerEvent) => {
+      if (press.current) return; // (another pointer while one is down: the first one is watched)
+      const pid = e.pointerId;
+      const selBefore = useStudio.getState().selected;
+      let last = { x: e.clientX, y: e.clientY };
+      press.current = holdPointer(e.nativeEvent, {
+        // (React Flow captures nothing for its drags; the window hears the end before anything can stop it)
+        capture: false,
+        early: true,
+        move: (m) => {
+          last = { x: m.clientX, y: m.clientY };
+        },
+        end: (up) => {
+          press.current = null;
+          if (up || !mounted.current || !wrap.current) return;
+          lostPress.current = true;
+          try {
+            // a box being drawn (Shift+drag): ended, picking nothing
+            const paneEl = wrap.current.querySelector(".react-flow__pane");
+            if (flowStore.getState().userSelectionRect && paneEl) {
+              paneEl.dispatchEvent(new PointerEvent("pointerup", { pointerId: pid, bubbles: true, cancelable: true, button: 0, clientX: last.x, clientY: last.y }));
+              select(selBefore);
+            }
+            // the let-go React Flow waits for: d3's node drag and pan hear it on the window, a wire on the document
+            document.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true, button: 0, clientX: last.x, clientY: last.y, view: window }));
+          } finally {
+            lostPress.current = false;
+          }
+        },
+      });
+    },
+    [flowStore, select],
+  );
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      // (the canvas going away: nothing to end, only the listeners to drop)
+      mounted.current = false;
+      press.current?.cancel();
+    };
+  }, []);
+
   const onEdgesChange = useCallback((changes: EdgeChange[]) => {
     setSelEdges((cur) => {
       const s = new Set(cur);
@@ -388,6 +443,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
 
   const onConnect = useCallback(
     (c: Connection) => {
+      if (lostPress.current) return; // (a wire whose press was lost makes nothing)
       const g = useStudio.getState().graph;
       if (!g || !c.sourceHandle || !c.targetHandle) return;
       const r = connect(g, { node: c.source, pin: c.sourceHandle }, { node: c.target, pin: c.targetHandle });
@@ -412,6 +468,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
   const onConnectEnd = useCallback(
     (event: MouseEvent | TouchEvent, state?: { isValid?: boolean | null; toHandle?: unknown; fromHandle?: { nodeId: string; id?: string | null; type: "source" | "target" } | null }) => {
       connecting.current = false;
+      if (lostPress.current) return;
       // (dropped on a pin that refused it: an Entity into a Player pin gets "Insert As Player")
       const th = state?.toHandle as { nodeId?: string; id?: string | null } | null | undefined;
       if (state && !state.isValid && th?.nodeId && th.id && state.fromHandle?.id) {
@@ -692,6 +749,7 @@ export function Canvas({ toast, onApi, snippets }: { toast: (text: string, error
       ref={wrap}
       tabIndex={0}
       onKeyDown={onKey}
+      onPointerDownCapture={onPressStart}
       onFocus={() => (keysHere.current = true)}
       onKeyUp={(e) => {
         const k = e.key.toLowerCase();
