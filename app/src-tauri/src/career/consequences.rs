@@ -252,6 +252,27 @@ pub fn moved_tid(c: &Career) -> Option<String> {
     (t.len() == 16 && t.bytes().all(|b| b.is_ascii_hexdigit())).then(|| t.to_string())
 }
 
+/// Where a moved Hardcore career keeps its transfer file: its own folder, named by the tid
+pub fn transfer_path(folder: &Path, tid: &str) -> std::path::PathBuf {
+    folder.join(format!("transfer-{tid}.lscareer"))
+}
+
+/// The transfer file was saved where the person picked (the computer's save dialog): the copy in
+/// the career's folder isn't the only one now
+pub fn note_transfer_saved(c: &mut Career, at: u64) {
+    if let Some(m) = c.extra.get_mut("moved").and_then(|m| m.as_object_mut()) {
+        m.insert("saved".into(), json!(at));
+    }
+}
+
+/// A moved career whose transfer file is only in its own folder here: never saved where the
+/// person picked. Deleting the career would delete the only copy, and the career could never be
+/// moved anywhere again, so a delete asks about that on its own (S-014).
+pub fn transfer_only_here(folder: &Path, c: &Career) -> bool {
+    let saved = c.extra.get("moved").and_then(|m| m.get("saved")).is_some_and(|v| v.as_u64().is_some());
+    !saved && moved_tid(c).is_some_and(|tid| transfer_path(folder, &tid).is_file())
+}
+
 /// After the file is made: the career here stops
 pub fn lock_moved(c: &mut Career, tid: &str, at: u64) {
     c.extra.insert("moved".into(), json!({"at": at, "tid": tid}));
@@ -484,6 +505,7 @@ pub fn view(folder: &Path, c: &Career) -> Value {
         "dead": dead(c),
         "fell": fate(c).get("fell").cloned(),
         "moved": c.extra.get("moved").cloned(),
+        "transferOnlyHere": transfer_only_here(folder, c),
         "replay": replayable(folder, c),
         "startOver": may_start_over(c),
         "stops": c.next_night().and_then(|n| n.extra.get("stops")).cloned(),

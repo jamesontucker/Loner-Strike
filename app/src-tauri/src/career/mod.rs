@@ -294,7 +294,7 @@ fn summary(c: &Career) -> Value {
         // (a night being played now, in your game or a co-op night on the hidden server: the
         // overlay window reads only that career, R-064)
         "tonight": c.nights.iter().any(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")),
-        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
+        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "transferOnlyHere": consequences::transfer_only_here(&save::dir(&c.id), c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
 
@@ -2987,21 +2987,10 @@ async fn api_replay(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
             Err(e) => return err(e),
         };
         let dir = save::dir(&c.id);
-        if consequences::replayable(&dir, &c).as_deref() != Some(req.night.as_str()) {
-            return err(crate::i18n::Msg::new("career.cantReplay", "That night can't be replayed: only the last night played, when it wasn't won.").en());
-        }
-        // (a league match bots are playing since goes: it's played again after)
-        yield_league(&mut c);
-        let back = match consequences::replay(&dir, &c, &req.night) {
+        let back = match replay_night(&dir, &crate::localdata::dir("tools/recordings"), &mut c, &req.night) {
             Ok(b) => b,
             Err(e) => return err(e),
         };
-        // (the replaced night's recording isn't anyone's now)
-        let rec = c.night(&req.night).and_then(|n| n.result.as_ref()).and_then(|o| o.recording.clone());
-        if let Some(r) = rec.and_then(|r| recordings::file_in(&crate::localdata::dir("tools/recordings"), &r)) {
-            let _ = std::fs::remove_file(r);
-        }
-        save::journal(&dir, json!({"at": now(), "what": "replay", "night": req.night}));
         match save::save_to(&dir, &back) {
             Ok(()) => ok(view(&back, None)),
             Err(e) => err(e),
@@ -3010,9 +2999,22 @@ async fn api_replay(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
     .await
 }
 
-/// Where a moved Hardcore career keeps its transfer file: its own folder, named by the tid
-fn transfer_path(dir: &std::path::Path, tid: &str) -> std::path::PathBuf {
-    dir.join(format!("transfer-{tid}.lscareer"))
+/// A Relaxed career's last lost night taken back (api_replay, under LOCK): the career as it was
+/// before that night, to be saved. `recs` is the recordings folder.
+fn replay_night(dir: &std::path::Path, recs: &std::path::Path, c: &mut Career, night: &str) -> Result<Career, String> {
+    if consequences::replayable(dir, c).as_deref() != Some(night) {
+        return Err(crate::i18n::Msg::new("career.cantReplay", "That night can't be replayed: only the last night played, when it wasn't won.").en());
+    }
+    // (a league match bots are playing since goes: it's played again after)
+    yield_league(c);
+    let back = consequences::replay(dir, c, night)?;
+    // (the replaced night's recording isn't this career's now; a copy of this career imported on
+    // this computer may still name it, and then it stays: S-013)
+    if let Some(r) = c.night(night).and_then(|n| n.result.as_ref()).and_then(|o| o.recording.clone()) {
+        recordings::release(c, recs, &r);
+    }
+    save::journal(dir, json!({"at": now(), "what": "replay", "night": night}));
+    Ok(back)
 }
 
 /// Hardcore: the one-way transfer file; the career here stops. The file is written into the
@@ -3053,7 +3055,7 @@ fn make_transfer(root: &std::path::Path, c: &mut Career, at: u64) -> Result<(Val
     if text.len() > save::IMPORT_MAX {
         return Err(crate::i18n::Msg::new("career.transferTooBig", "This career is too big for a transfer file, so it stays on this computer.").en());
     }
-    let path = transfer_path(&dir, &tid);
+    let path = consequences::transfer_path(&dir, &tid);
     crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("career.transferWrite", "Couldn't write the transfer file ({{reason}}). The career stays on this computer.").arg("reason", &e.to_string()).en())?;
     consequences::commit_transfer(root, &tid)?;
     save::journal(&dir, line);
@@ -3071,7 +3073,7 @@ fn kept_transfer(id: &str) -> Result<(std::path::PathBuf, String), String> {
     let c = load(id)?;
     let gone = || crate::i18n::Msg::new("career.noTransferFile", "This career's transfer file isn't on this computer.").en();
     let tid = consequences::moved_tid(&c).ok_or_else(gone)?;
-    let path = transfer_path(&save::dir(&c.id), &tid);
+    let path = consequences::transfer_path(&save::dir(&c.id), &tid);
     let text = std::fs::read_to_string(&path).map_err(|_| gone())?;
     Ok((path, text))
 }
@@ -3112,7 +3114,15 @@ async fn api_transfer_save(State(st): State<Shared>, UrlPath(id): UrlPath<String
             Err(e) => return err(e.to_string()),
         };
         match crate::sys::write_atomic(&path, text.as_bytes()) {
-            Ok(()) => ok(json!({"ok": true, "file": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": path.display().to_string()})),
+            Ok(()) => {
+                // (a copy outside the career's folder now: deleting the career doesn't lose it, S-014)
+                let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+                if let Ok(mut c) = load(&id) {
+                    consequences::note_transfer_saved(&mut c, now());
+                    let _ = save::save_to(&save::dir(&c.id), &c);
+                }
+                ok(json!({"ok": true, "file": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "path": path.display().to_string()}))
+            }
             Err(e) => err(crate::i18n::Msg::new("career.transferSaveFailed", "Couldn't save the file ({{reason}}). The transfer file is still in the career's folder.").arg("reason", &e.to_string()).en()),
         }
     })
@@ -3541,14 +3551,33 @@ async fn api_stop(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     ok(json!({"ok": true}))
 }
 
-async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct DeleteReq {
+    /// A moved career whose transfer file is only kept here: the person agreed to lose that file
+    /// too (S-014)
+    lose_transfer: bool,
+}
+
+/// What a delete that would lose the only transfer file is told (code "transferOnlyHere")
+fn transfer_only_here_reply() -> Reply {
+    let e = crate::i18n::Msg::new("career.transferOnlyHere", "This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Save the transfer file first, or confirm that it goes too.").en();
+    ok(json!({"ok": false, "error": e, "code": "transferOnlyHere"}))
+}
+
+async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap, req: Option<Json<DeleteReq>>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
+    let lose_transfer = req.is_some_and(|r| r.0.lose_transfer);
     blocking(move || {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-        if load(&id).is_err() {
+        let Ok(c) = load(&id) else {
             return err(crate::i18n::Msg::new("career.notFound", "That career isn't on this computer.").en());
+        };
+        // (the only copy of a moved career's transfer file goes only when the person says so)
+        if !lose_transfer && consequences::transfer_only_here(&save::dir(&c.id), &c) {
+            return transfer_only_here_reply();
         }
         match std::fs::remove_dir_all(save::dir(&id)) {
             Ok(()) => {
@@ -4390,6 +4419,52 @@ mod tests {
         let _ = std::fs::remove_dir_all(&other);
     }
 
+    /// S-014: a moved career whose transfer file is only kept here isn't deleted without the
+    /// person agreeing to lose that file (code transferOnlyHere); once the file was saved where
+    /// they picked, or with lose_transfer, it goes like any career
+    #[tokio::test(flavor = "multi_thread")]
+    async fn deleting_a_moved_career_never_loses_its_only_transfer_file_silently() {
+        let mut h = HeaderMap::new();
+        h.insert("x-panel", "1".parse().unwrap());
+        let moved = |id: &str| {
+            let mut c = new_career(id, "cstrike", 1);
+            c.consequences = "hardcore".into();
+            let dir = save::dir(&c.id);
+            let _ = std::fs::remove_dir_all(&dir);
+            save::save_to(&dir, &c).unwrap();
+            make_transfer(&save::root(), &mut c, 7).unwrap();
+            c
+        };
+        let c = moved("c-deltransfer-a");
+        assert!(consequences::transfer_only_here(&save::dir(&c.id), &load(&c.id).unwrap()));
+        assert_eq!(summary(&load(&c.id).unwrap())["transferOnlyHere"], true);
+        // no body, or lose_transfer false: refused with the code, nothing gone
+        for body in [None, Some(Json(DeleteReq { lose_transfer: false }))] {
+            let (_, Json(v)) = api_delete(UrlPath(c.id.clone()), h.clone(), body).await;
+            assert_eq!((v["ok"].as_bool(), v["code"].as_str()), (Some(false), Some("transferOnlyHere")), "{v}");
+            assert!(v["error"].as_str().unwrap().contains("can't be moved anywhere again"), "{v}");
+            assert!(save::load_from(&save::dir(&c.id)).is_some(), "still there");
+        }
+        // agreed: it goes, transfer file and all
+        let (_, Json(v)) = api_delete(UrlPath(c.id.clone()), h.clone(), Some(Json(DeleteReq { lose_transfer: true }))).await;
+        assert_eq!(v["ok"], true, "{v}");
+        assert!(!save::dir(&c.id).exists());
+        // saved where the person picked: an ordinary delete
+        let b = moved("c-deltransfer-b");
+        let mut on_disk = load(&b.id).unwrap();
+        consequences::note_transfer_saved(&mut on_disk, 9);
+        save::save_to(&save::dir(&b.id), &on_disk).unwrap();
+        assert!(!consequences::transfer_only_here(&save::dir(&b.id), &load(&b.id).unwrap()));
+        let (_, Json(v)) = api_delete(UrlPath(b.id.clone()), h.clone(), None).await;
+        assert_eq!(v["ok"], true, "{v}");
+        // a career that never moved: an ordinary delete
+        let open = new_career("c-deltransfer-open", "cstrike", 1);
+        save::save_to(&save::dir(&open.id), &open).unwrap();
+        assert!(!consequences::transfer_only_here(&save::dir(&open.id), &open));
+        let (_, Json(v)) = api_delete(UrlPath(open.id.clone()), h, None).await;
+        assert_eq!(v["ok"], true, "{v}");
+    }
+
     /// R-003: the import route takes a career file past axum's 2 MB default body limit (a file
     /// that big is read and judged, never refused with a bare 413)
     #[tokio::test]
@@ -4426,6 +4501,43 @@ mod tests {
         let b = fresh_id(&d);
         assert!(save::valid_id(&a) && save::valid_id(&b) && a != b);
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// S-013: a career exported and imported again on this computer names the same recordings;
+    /// replaying the last lost night in the original keeps the file the copy still names, and
+    /// once nobody names it, a replay lets it go
+    #[test]
+    fn replaying_a_night_keeps_the_recording_a_copy_names() {
+        let recs = std::env::temp_dir().join(format!("ls-replay-recs-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&recs);
+        std::fs::create_dir_all(&recs).unwrap();
+        let mut a = new_career("c-replayshared-a", "cstrike", 1);
+        a.consequences = "relaxed".into();
+        let dir_a = save::dir(&a.id);
+        let _ = std::fs::remove_dir_all(&dir_a);
+        std::fs::create_dir_all(&dir_a).unwrap();
+        let night = a.nights[0].id.clone();
+        consequences::keep_before(&dir_a, &a, &night);
+        let name = "career-c_replayshared_w1.csv".to_string();
+        std::fs::write(recs.join(&name), b"x").unwrap();
+        a.nights[0].state = "done".into();
+        a.nights[0].result = Some(save::Outcome { score: [4, 8], rounds: 12, recording: Some(name.clone()), ..Default::default() });
+        save::save_to(&dir_a, &a).unwrap();
+        // the copy: exported and imported again on this computer
+        let file = save::export(&dir_a, &a).to_string();
+        let (b, _) = save::import(&file, "c-replayshared-b").unwrap();
+        assert_eq!(b.nights[0].result.as_ref().unwrap().recording.as_deref(), Some(name.as_str()), "the copy names the same file");
+        save::save_to(&save::dir(&b.id), &b).unwrap();
+        let back = replay_night(&dir_a, &recs, &mut a.clone(), &night).unwrap();
+        assert_eq!(back.nights[0].state, "next");
+        assert!(recs.join(&name).exists(), "the copy's recording is still there");
+        // with the copy gone, nobody else names it: a replay lets it go
+        let _ = std::fs::remove_dir_all(save::dir(&b.id));
+        consequences::keep_before(&dir_a, &back, &night);
+        replay_night(&dir_a, &recs, &mut a.clone(), &night).unwrap();
+        assert!(!recs.join(&name).exists(), "nobody names it now");
+        let _ = std::fs::remove_dir_all(&dir_a);
+        let _ = std::fs::remove_dir_all(&recs);
     }
 
     /// F7-02: the stats export's dialog opens on the computer's screen: a signed-in phone is refused

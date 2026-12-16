@@ -420,6 +420,7 @@
     "tagStyleBad": "That's not a way to wear a tag.",
     "transferBusy": "Finish or stop the night that's on first.",
     "transferHardcore": "Only a Hardcore career moves with a transfer file. Export this one instead.",
+    "transferOnlyHere": "This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Save the transfer file first, or confirm that it goes too.",
     "transferSaveFailed": "Couldn't save the file ({{reason}}). The transfer file is still in the career's folder.",
     "transferTooBig": "This career is too big for a transfer file, so it stays on this computer.",
     "transferUsed": "That transfer file was already used on this computer.",

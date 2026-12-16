@@ -116,6 +116,27 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
     names
 }
 
+/// A recording this career lets go of (trimmed, or its night replayed): the file goes only when
+/// it's a plain file of ours in the recordings folder and no other career on this computer still
+/// names it (a career imported on the same computer names the same files: R-035, S-013).
+/// True when the file was removed.
+pub fn release(c: &Career, dir: &std::path::Path, name: &str) -> bool {
+    release_in(c, dir, &super::save::root(), name)
+}
+
+/// release with the careers folder given (tests)
+pub fn release_in(c: &Career, dir: &std::path::Path, root: &std::path::Path, name: &str) -> bool {
+    release_known(dir, name, &named_elsewhere(c, root))
+}
+
+/// release with the other careers' names already read (trim lets go of several at once)
+fn release_known(dir: &std::path::Path, name: &str, elsewhere: &std::collections::HashSet<String>) -> bool {
+    if elsewhere.contains(name) {
+        return false;
+    }
+    file_in(dir, name).is_some_and(|f| std::fs::remove_file(f).is_ok())
+}
+
 /// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
 /// cap (big nights aside). Returns the files this career let go of; a file another career on
 /// this computer still names stays on disk (R-035).
@@ -132,11 +153,7 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };
         if let Some(name) = o.recording.take() {
-            // (only a file of ours in the recordings folder is ever removed, and only when no
-            // other career still names it)
-            if let Some(f) = file_in(dir, &name).filter(|_| !elsewhere.contains(&name)) {
-                let _ = std::fs::remove_file(f);
-            }
+            release_known(dir, &name, &elsewhere);
             files.push(name);
         }
         for note in o.coach.iter_mut() {
