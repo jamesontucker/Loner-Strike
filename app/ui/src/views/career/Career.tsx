@@ -2,7 +2,7 @@
 // (app/src-tauri/src/career). The page follows the v5 mockup (season-mockup/v5): it opens on
 // Careers, and inside a career the clan's rooms are tabs: Week, Team, League, Practice,
 // Scouting, Locker room, Clan; Overlay and Settings sit next to the clan fund.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { useNav } from "../../store";
@@ -236,6 +236,16 @@ export default function Career() {
     window.addEventListener("career-open", open);
     return () => window.removeEventListener("career-open", open);
   }, [loadList]);
+  /** The view setter the open career's pages get, bound to that career: a reply that comes back
+   *  after another career was opened (a save still on its way as its page closed, ClanTab's
+   *  unmount save) never replaces the new one's view (S-033). start and importCareer open a new
+   *  career, so they set the view themselves. */
+  const setOpenView = useMemo(() => {
+    const mine = id;
+    return (v: View) => {
+      if (want.current === mine) setView(v);
+    };
+  }, [id]);
   useEffect(() => {
     want.current = id;
     if (!id) return;
@@ -327,7 +337,7 @@ export default function Career() {
           if (gone === id) (setView(null), setId(""));
           void loadList();
         }}
-        setView={(v) => (setView(v), void loadList())}
+        setView={(v) => (setOpenView(v), void loadList())}
       />
     );
   }
@@ -347,8 +357,8 @@ export default function Career() {
   const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} go={go} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} bare />;
-  if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setView(v), setTab("week"), void loadList())} /></div>;
-  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} /></div>;
+  if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
+  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} /></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);
@@ -358,42 +368,42 @@ export default function Career() {
       {top}
       <GuideBar view={view} tab={shown} openTab={setTab} />
       {readyStep >= 0 && <GetReadyRail view={view} tab={shown} openTab={setTab} />}
-      {shown === "tryouts" && <Tryouts view={view} setView={setView} openTab={setTab} />}
-      {shown === "week" && <Week view={view} setView={setView} openTab={setTab} />}
-      {shown === "team" && <Team view={view} setView={setView} openTab={setTab} />}
-      {shown === "league" && <LeagueTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "lineup" && <LineupStep view={view} setView={setView} openTab={setTab} />}
-      {shown === "practice" && <PracticeTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "scouting" && <Scouting view={view} setView={setView} openTab={setTab} />}
-      {shown === "locker" && <LockerTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "clan" && <ClanTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "settings" && <SettingsTab view={view} setView={setView} openTab={setTab} />}
-      {shown === "result" && <ResultPage view={view} setView={setView} openTab={setTab} />}
-      {shown === "night" && <MatchNightPage view={view} setView={setView} openTab={setTab} />}
-      {shown === "why" && <WhyLost view={view} setView={setView} openTab={setTab} />}
+      {shown === "tryouts" && <Tryouts view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "week" && <Week view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "team" && <Team view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "league" && <LeagueTab view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "lineup" && <LineupStep view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "practice" && <PracticeTab view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "scouting" && <Scouting view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "locker" && <LockerTab view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "clan" && <ClanTab view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "settings" && <SettingsTab view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "result" && <ResultPage view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "night" && <MatchNightPage view={view} setView={setOpenView} openTab={setTab} />}
+      {shown === "why" && <WhyLost view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "coop" && (
         <div className="wk-page coop-part-friends">
           <section className="wk-hdr"><div><h2>{t("menu.friends")}</h2><p className="wk-dim">{t("menu.friendsSub")}</p></div></section>
-          <CoopHost view={view} setView={setView} openTab={setTab} />
+          <CoopHost view={view} setView={setOpenView} openTab={setTab} />
         </div>
       )}
       {shown === "coop-rules" && (
         <div className="wk-page coop-part-rules">
           <section className="wk-hdr"><div><h2>{t("menu.coopTitle")}</h2><p className="wk-dim">{t("menu.coopSub")}</p></div></section>
-          <CoopHost view={view} setView={setView} openTab={setTab} />
+          <CoopHost view={view} setView={setOpenView} openTab={setTab} />
         </div>
       )}
       {shown === "help" && <Help view={view} openTab={setTab} />}
       {shown === "fund" && view.money && (
         <div className="wk-page career-fund-page">
-          <Fund view={view} setView={setView} intro={t("menu.fundSub")} />
+          <Fund view={view} setView={setOpenView} intro={t("menu.fundSub")} />
         </div>
       )}
-      {(shown === "browser" || browserPage) && <BrowserTab view={view} setView={setView} openTab={setTab} renderPage={(p, open) => pageFor(p, { view, setView, openTab: open })} />}
-      {isMore(shown) && !browserPage && <MorePage page={shown} view={view} setView={setView} openTab={setTab} />}
+      {(shown === "browser" || browserPage) && <BrowserTab view={view} setView={setOpenView} openTab={setTab} renderPage={(p, open) => pageFor(p, { view, setView: setOpenView, openTab: open })} />}
+      {isMore(shown) && !browserPage && <MorePage page={shown} view={view} setView={setOpenView} openTab={setTab} />}
       {fundOpen && view.money && (
         <Sheet label={t("header.fund")} onClose={() => setFundOpen(false)} className="sheet career-fund-sheet">
-          <Fund view={view} setView={setView} onClose={() => setFundOpen(false)} />
+          <Fund view={view} setView={setOpenView} onClose={() => setFundOpen(false)} />
         </Sheet>
       )}
       {waiting > 0 && shown !== "locker" && <span hidden data-waiting={waiting} />}

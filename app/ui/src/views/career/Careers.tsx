@@ -266,32 +266,41 @@ export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
+  // (saved here since the page loaded: the copy in the career's folder isn't the only one now)
+  const [saved, setSaved] = useState(false);
   const id = encodeURIComponent(s.id);
   const name = `${s.tag.replace(/[^A-Za-z0-9_-]/g, "") || "career"}-transfer.lscareer`;
-  const save = async (file?: unknown) => {
+  /** true when the file was saved (or handed to the phone's downloads) */
+  const save = async (file?: unknown): Promise<boolean> => {
     if (ON_THIS_COMPUTER) {
       const r = await postJson<{ ok: true; file: string } | { cancelled: true } | Fail>(`/api/career/${id}/transfer-file/save`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-      if ("cancelled" in r) return toast(t("fate.transferKept"));
-      if (failed(r)) return toast(`${r.error} ${t("fate.transferKept")}`, true);
-      return toast(t("fate.transferredTo", { file: r.file }));
+      if ("cancelled" in r) return (toast(t("fate.transferKept")), false);
+      if (failed(r)) return (toast(`${r.error} ${t("fate.transferKept")}`, true), false);
+      toast(t("fate.transferredTo", { file: r.file }));
+      setSaved(true);
+      return true;
     }
     const f = file ?? (await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/transfer-file`).catch(() => ({ ok: false as const, error: t("errors.unreachable") })));
-    if (failed(f)) return toast(`${f.error} ${t("fate.transferKept")}`, true);
+    if (failed(f)) return (toast(`${f.error} ${t("fate.transferKept")}`, true), false);
     saveFile(name, f, true);
     toast(t("fate.transferred"));
+    setSaved(true);
+    return true;
   };
   const key = `career:transfer-file:${s.id}`;
-  return { save, again: () => run(key, () => save(), t("fate.savingFile")), busy: busy(key) };
+  return { save, saved, again: () => run(key, () => save(), t("fate.savingFile")), busy: busy(key) };
 }
 
-/** A career that moved to another computer: locked here, with its transfer file to save again */
-export function MovedPanel({ s }: { s: Pick<Summary, "id" | "tag"> }) {
+/** A career that moved to another computer: locked here, with its transfer file to save again.
+ *  `onlyHere`: the file was never saved anywhere else (S-014). */
+export function MovedPanel({ s, onlyHere }: { s: Pick<Summary, "id" | "tag">; onlyHere?: boolean }) {
   const { t } = useT("career");
   const saveTransfer = useSaveTransfer(s);
   return (
     <section className="panel career-moved">
       <h2>{t("fate.movedTitle")}</h2>
       <p>{t("fate.movedText")}</p>
+      {onlyHere && !saveTransfer.saved && <p className="rooms-bad" data-transfer-only-here>{t("fate.movedOnlyHere")}</p>}
       <BusyButton className="btn" busy={saveTransfer.busy} label={t("fate.saveAgain")} busyLabel={t("fate.savingFile")} onClick={() => void saveTransfer.again()} />
     </section>
   );
@@ -347,14 +356,36 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
       await saveTransfer.save(r.file);
     }, t("fate.transferring"));
   };
+  // S-014: a moved career whose transfer file was never saved anywhere else loses its only copy
+  // with it, so that's asked on its own, with a way to save the file first
+  const onlyHere = !saveTransfer.saved && (view ? !!view.consequences?.transferOnlyHere : !!s.transferOnlyHere);
+  const askLoseTransfer = () =>
+    ask(t("header.deleteTransferAsk", { name: s.clan }), {
+      ok: t("header.deleteTransferOk"),
+      danger: true,
+      save: { label: t("header.saveTransferFirst"), busy: t("fate.savingFile"), failed: t("header.saveTransferFailed"), run: () => saveTransfer.save() },
+    });
   const remove = async () => {
-    if (!(await ask(t("header.deleteAsk", { name: s.clan }), { ok: t("header.deleteOk"), danger: true }))) return;
-    await run(`career:delete:${s.id}`, async () => {
-      const r = await postJson<{ ok: boolean; error?: string }>(`/api/career/${id}/delete`).catch(() => ({ ok: false, error: t("errors.unreachable") }));
-      if (failed(r)) return toast(r.error, true);
-      toast(t("header.deleted"));
-      onDeleted(s.id);
-    }, t("header.deleting"));
+    if (!(await (onlyHere ? askLoseTransfer() : ask(t("header.deleteAsk", { name: s.clan }), { ok: t("header.deleteOk"), danger: true })))) return;
+    type Deleted = { ok: boolean; error?: string; code?: string };
+    const key = `career:delete:${s.id}`;
+    const got: { r?: Deleted } = {};
+    const del = (loseTransfer: boolean) =>
+      run(key, async () => {
+        got.r = await postJson<Deleted>(`/api/career/${id}/delete`, loseTransfer ? { lose_transfer: true } : {}).catch((): Deleted => ({ ok: false, error: t("errors.unreachable") }));
+      }, t("header.deleting"));
+    await del(onlyHere);
+    // (the page didn't know the file is only here: the app said so, and it's asked about now)
+    if (got.r?.code === "transferOnlyHere") {
+      got.r = undefined;
+      if (!(await askLoseTransfer())) return;
+      await del(true);
+    }
+    const r = got.r;
+    if (!r) return;
+    if (failed(r)) return toast(r.error, true);
+    toast(t("header.deleted"));
+    onDeleted(s.id);
   };
   return (
     <Menu
