@@ -7,7 +7,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Info, Switch } from "../../../ui";
 import { useTools } from "../../../stores/tools";
-import { fmtNumber, tr } from "../../../i18n";
+import { fmtNumber, serverText, tr } from "../../../i18n";
 import { selectionBounds, useEditor } from "./store";
 import { CT_COLOR, getTimings, secs, T_COLOR, useInsights, type SideTimes, type TimingRow, type Timings } from "./insightsApi";
 import type { Vec3 } from "../viewer/coords";
@@ -43,7 +43,7 @@ export function TimingsPanel() {
   const sel = useEditor((s) => s.sel);
   const t = useInsights((s) => s.timings);
   const routes = useInsights((s) => s.routes);
-  const { set, setRoutes } = useInsights.getState();
+  const { setFor, setRoutes, pointAt, toggleFocus, clearFocus } = useInsights.getState();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const seq = useRef(0);
@@ -55,29 +55,43 @@ export function TimingsPanel() {
       const b = sel.brushes.length || sel.entities.length ? selectionBounds() : null;
       const at: Vec3 | null = b ? [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, b[0][2] + 1] : null;
       setBusy(true);
+      const doc = docId ?? null;
       const r: Timings = await getTimings(at);
       if (n !== seq.current) return;
       setBusy(false);
-      if (r.error) setError(r.error);
+      if (r.error) setError(serverText(r));
       else {
         setError(null);
-        set({ timings: r });
+        setFor(doc, { timings: r });
       }
     }, t ? 600 : 0);
     return () => clearTimeout(id);
   }, [revision, docId, sel]); // eslint-disable-line react-hooks/exhaustive-deps
+  // (answers still on their way when the panel closes are dropped; the ring it put up goes with it)
+  useEffect(
+    () => () => {
+      seq.current++;
+      clearFocus("timings");
+    },
+    [], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
+  // a row looked at again lets it go: all the routes again, and no ring
   const look = (r: TimingRow) => {
-    set({ focus: r.at });
-    setRoutes({ row: routes.row === r.id ? null : r.id });
-    useTools.getState().look(r.at, 768);
+    const again = routes.row === r.id;
+    setRoutes({ row: again ? null : r.id });
+    if (again) clearFocus("timings");
+    else {
+      pointAt(r.at, "timings");
+      useTools.getState().look(r.at, 768);
+    }
   };
 
   if (!t) {
     return (
       <section className="tools-panel ins-panel">
-        <p className="small-note muted" role="status">
-          <span className="spinner" aria-hidden="true" /> {error ?? tx("working")}
+        <p className={`small-note ${error ? "tools-warn" : "muted"}`} role="status">
+          {!error && <span className="spinner" aria-hidden="true" />} {error ?? tx("working")}
         </p>
       </section>
     );
@@ -92,6 +106,12 @@ export function TimingsPanel() {
         <span className="push" />
         {busy && <span className="spinner" aria-label={tx("working")} />}
       </div>
+      {/* (the last answer stays shown, so a refresh that failed says so) */}
+      {error && (
+        <p className="small-note tools-warn" role="status" data-testid="timings-error">
+          {error}
+        </p>
+      )}
       {!t.ok && <p className="small-note tools-warn" role="status">{t.why}</p>}
       {t.ok && (
         <>
@@ -133,7 +153,13 @@ export function TimingsPanel() {
                       <tr className={`ins-more${on}`}>
                         <td colSpan={1 + sides.length + (two ? 1 : 0)}>
                           {r.meet && (
-                            <button type="button" className="ins-meet" onClick={() => { set({ focus: r.meet!.at }); useTools.getState().look(r.meet!.at, 640); }} title={tx("meetTitle")}>
+                            <button
+                              type="button"
+                              className="ins-meet"
+                              // (again: the ring goes)
+                              onClick={() => toggleFocus(r.meet!.at, "timings") && useTools.getState().look(r.meet!.at, 640)}
+                              title={tx("meetTitle")}
+                            >
                               {tx("meet", { t: r.meet.t.toFixed(1), ct: r.meet.ct.toFixed(1) })}
                             </button>
                           )}
@@ -154,7 +180,14 @@ export function TimingsPanel() {
             <span className="small-note">{tx("showRoutes")}</span>
             <Switch on={routes.on} label={tx("showRoutes")} onChange={(on) => setRoutes({ on })} />
             {routes.row && (
-              <button type="button" className="btn small" onClick={() => setRoutes({ row: null })}>
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => {
+                  setRoutes({ row: null });
+                  clearFocus("timings");
+                }}
+              >
                 {tx("allRoutes")}
               </button>
             )}

@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { Line } from "./StableLine";
 import { InstancedMarkers } from "./EntityBatch";
 import { CT_COLOR, T_COLOR, teamColor, useInsights, type Cell } from "./insightsApi";
+import { useEditor } from "./store";
 import type { Vec3 } from "../viewer/coords";
 
 const T = new THREE.Color(T_COLOR);
@@ -85,7 +86,9 @@ function Heat() {
 function Routes() {
   const timings = useInsights((s) => s.timings);
   const routes = useInsights((s) => s.routes);
-  if (!timings?.ok || !routes.on) return null;
+  const docId = useEditor((s) => s.doc?.docId);
+  // (only the open map's: another map's routes would be drawn at its places, here)
+  if (!timings?.ok || !routes.on || (timings.docId != null && timings.docId !== docId)) return null;
   const rows = timings.rows.filter((r) => routes.row == null || r.id === routes.row);
   return (
     <group>

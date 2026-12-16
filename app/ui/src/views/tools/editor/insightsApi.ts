@@ -7,6 +7,7 @@ import { create } from "zustand";
 import { getJsonAt, postJsonAt } from "../../../api";
 import type { Vec3 } from "../viewer/coords";
 import { tr } from "../../../i18n";
+import { onAnotherMap, openDocId } from "./anotherMap";
 
 export type SideTimes = { knife: number; rifle: number | null; slowest: number; length: number; spawn: Vec3; spawnsReaching: number; spawns: number };
 export type TimingRow = {
@@ -125,13 +126,25 @@ type State = {
   routes: { on: boolean; row: string | null };
   timings: Timings | null;
   bots: BotStatus | null;
-  /** a spot the views point at (a hot spot or a row looked at) */
+  /** a spot the views point at (a hot spot or a row looked at), and which panel put it there */
   focus: Vec3 | null;
+  focusBy: FocusBy | null;
   setLayer: (l: HeatLayer, on: boolean) => void;
   setHeat: (on: boolean) => void;
   setRoutes: (r: Partial<State["routes"]>) => void;
-  set: (p: Partial<Pick<State, "timings" | "bots" | "focus">>) => void;
+  set: (p: Partial<Pick<State, "timings" | "bots">>) => void;
+  /** set what the app said for the map that was open when it was asked (dropped if another map opened since) */
+  setFor: (doc: number | null, p: Partial<Pick<State, "timings" | "bots">>) => void;
+  /** point the views at a spot */
+  pointAt: (at: Vec3, by: FocusBy) => void;
+  /** point the views at a spot; the same spot again takes the ring away (true: the ring is on) */
+  toggleFocus: (at: Vec3, by: FocusBy) => boolean;
+  /** take the ring away, when `by` put it there (any: null) */
+  clearFocus: (by?: FocusBy) => void;
 };
+
+export type FocusBy = "timings" | "bots";
+const sameSpot = (a: Vec3 | null, b: Vec3) => !!a && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 
 export const useInsights = create<State>((set, get) => ({
   layers: saved(LAYERS_KEY, { traffic: true, deaths: true, fights: false, stuck: true }),
@@ -140,6 +153,7 @@ export const useInsights = create<State>((set, get) => ({
   timings: null,
   bots: null,
   focus: null,
+  focusBy: null,
   setLayer: (l, on) => {
     const layers = { ...get().layers, [l]: on };
     keep(LAYERS_KEY, layers);
@@ -152,7 +166,26 @@ export const useInsights = create<State>((set, get) => ({
     set({ routes });
   },
   set: (p) => set(p),
+  setFor: (doc, p) => {
+    if (doc !== openDocId()) return;
+    // (timings say which map they're for: one from another map is never shown)
+    if (p.timings && p.timings.docId != null && p.timings.docId !== doc) return;
+    set(p);
+  },
+  pointAt: (at, by) => set({ focus: at, focusBy: by }),
+  toggleFocus: (at, by) => {
+    const on = !sameSpot(get().focus, at);
+    set(on ? { focus: at, focusBy: by } : { focus: null, focusBy: null });
+    return on;
+  },
+  clearFocus: (by) => {
+    if (by == null || get().focusBy === by) set({ focus: null, focusBy: null });
+  },
 }));
+
+// Another map opened: the last map's timings, bots' result, routes and ring were drawn at the
+// last map's places. The panels ask again for this one.
+onAnotherMap(() => useInsights.setState((s) => ({ timings: null, bots: null, focus: null, focusBy: null, routes: { ...s.routes, row: null } })));
 
 /** Team colors: Terrorists orange, CTs blue (as the map simulator and Replay draw them). */
 export const T_COLOR = "#ff9a3c";
@@ -161,3 +194,6 @@ export const teamColor = (team: number) => (team === 1 ? T_COLOR : team === 2 ? 
 
 /** Seconds as "12.3 s". */
 export const secs = (v: number | null | undefined) => (v == null ? "–" : tr("insights:seconds", { n: v.toFixed(1) }));
+
+// dev builds let the browser tests look at the store (as __lsEditor)
+if (import.meta.env.DEV) (window as unknown as { __lsInsights?: typeof useInsights }).__lsInsights = useInsights;
