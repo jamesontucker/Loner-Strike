@@ -57,6 +57,38 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   only_a_card_failure_keeps_whisper_off_the_card, a_play_start_without_friends_clears_old_pins; restart tests for ls-tts/ls-voice ok);
   full app suite 2149 passed / 25 failed = the 5 known + CRLF-checkout snapshot/round-trip tests (that clone has autocrlf=true), none in
   the touched files; ui tsc 0. Clippy on ls-tts and ls-voice reports only older lines (speech.rs, main.rs:212, lang/clean/steam.rs).
+- **fix-r2-b4-120 tip 774f998bd (B4 agent, review r2: bot chat and voice plugins; for c13)** (2 commits on cut13-120 c60a17632;
+  plugins only: gm_botchat, gm_botvoice, gm_extras). **80fa5372c gm_botchat:** **S-027 + S-029** every heard line gets a serial of
+  its own (heard_text), kept when the line is read again (defer replay, order model, "when there"); ack_turn counts answers per person
+  over their last 4 lines (TURN_FIRST/LATER/DONE/NEWS), so another person's line or anyone's chat no longer makes answers stale - only
+  a newer order or question from the same person (g_OrderSerial) does, and only for answers still on their way when it came (ack_moot:
+  a later taker's, or one from a bot that answered the newer line; a bot's own news still goes). The model's reply (g_AiLine/g_AiTurn,
+  ai_finish drops it when the bot answered a newer line), answer_soon, req_took/retry ("ok now", give-up), stuck, timesup/bored and the
+  custom-weapon answers carry the serial of the line they answer. **S-028** "ok now" after "1 sec" and the give-up after it are news
+  (req_took passes it); r_req_after dropped from ack_news ("after this guy" is a first answer); r_req_bomb/timesup/bored added.
+  **S-009** a line replayed for a busy bot reads only the parts that waited (g_DeferIt per place in the line, replay_mode/replay_skip;
+  the whole line when a named bot was busy, or when the replay reads the line another way); question()'s single-intent guards removed
+  since only the waiting part is read again. **S-030** MAX_PENDING 48 (TASK_STOP + 48 < TASK_DIRECTOR); a full queue lets an answer to an
+  order take the oldest chat line's place (queue_full), an answer that still can't get in is logged, chat drops print at gm_botchat_test 2.
+  **S-031** ack_voice returns the words, the >tag and the @ apart (split_tag); a said answer's text is never re-parsed or re-filled in
+  task_say (g_PendTag). **S-032 (part)** the order model's and chat model's 0.05 s polls run from FM_StartFrame (fw_poll_frame).
+  **774f998bd gm_extras + gm_botvoice:** **S-032** confirmed in amxmodx.cpp set_task (`if (base < 0.1f) base = 0.1f;`): task_lsvoice and
+  gm_botvoice's queue and live-line polls now run from the server frame with a next-check time (one compare a frame). Bench: ls-voice
+  request pickup (150 "state ready" files) mean 52.3 -> 26.0 ms, median 54 -> 26, p90 95 -> 49, max 112 -> 53. **The c13 latency note
+  above ("gm_extras lsvoice poll 0.2 -> 0.05 s, gm_botvoice queue 0.1 -> 0.05 s") was really 0.1 s until this.** **S-025 plugin side**
+  live_ask sends `SAY@<ms>\t<voice>\t<lang>\t<text>` (ms = gm_botvoice_live_wait x 1000, socket kept open until the answer or the
+  give-up); "ERR\tbad request" (an ls-tts from before B3's 64c839299) -> the same line asked again as plain SAY in the time left, and
+  plain SAY for the rest of the map (one log line). **Tests (testbench_ubuntu ~/r2b4, a copy of int120/srv, -nomaster +sv_lan 1 +ip
+  127.0.0.1, port 27461, all 35 plugins built with amxxpc 1.10 both trees: 35/35 clean, 0 warnings):** gm_botchat_selftest **1115
+  passed, 0 failed** (cut13 base 1108/0; new: one person's answers untouched by another's order, a newer order from the same person
+  makes the older one's later answers moot, an answer worked out later answers its own line, "ok now" after "1 sec" said / "after this
+  guy" after "omw" not, a replayed line reads only the parts that waited, room for a team's answers with an answer first, tag/@ read
+  before names; the first/later test rewritten for per-person serials). Stand-in ls-tts (old: knows only SAY; new: SAY@ too), 10 bots
+  chatting with live lines on: old -> `SAY@2500 bad request`, `SAY busy` 60 ms later, then plain SAY; new -> `SAY@2500` each time; no run
+  time errors. A bot-order run (gm_botchat_test 2, "money?" + "everyone follow me" from 6 stand-ins): fix 33 answers / 28 said / 5 stale
+  (all "money" answers from bots that then answered the same person's follow), base 24 / 15 / 9. **Not run:** the PC voice gate
+  (gpu13b pattern) - waits for the coordinator's go and F:\gpu-lock; needs B3's ls-tts for the SAY@ path (an older ls-tts tests the
+  fallback). No PC build slot was free, so everything ran on the bench (server copy removed after).
 - **fix-r2-b7-120 tip fa58e6f38 (B7 agent, review r2: Career and co-op; for c13)** (4 commits on cut13-120 c60a17632; app only).
   **S-016** baece92a8 (coordinator's option a): co-op "say" uses talk::line_text (any language, 200, empty refused), "suggest"
   smartchat::reply::plain_any capped at 160; ReplyReq gains `any_language` (#[serde(skip)]: a game's JSON can't set it), set by
