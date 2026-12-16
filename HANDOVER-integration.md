@@ -143,7 +143,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   fall back to English). Shots looked at (Mac ~/loner-strike-bench/r2b5-shots, PC S:\ls-agents\r2b5\work\shots-full).
   **Merge notes:** UI only; touches BotTestPanel.tsx and editor.css (one rule) beyond the review's list. EditorScene.tsx's own drags
   (vertex, texture handles, measure...) still end only on pointerup; pointerHold.ts is there for them if wanted (not in B5's scope).
-- **fix-r2-b6-120 tip 5e18a43f4 (B6 agent, review r2: editor/compile backend + MCP policy; for c13)** (4 commits on cut13-120 c60a17632;
+- **fix-r2-b6-120 tip 4955fd0ce (B6 agent, review r2: editor/compile backend + MCP policy; for c13)** (5 commits on cut13-120 c60a17632;
   app only; merges cleanly with cut13-120 075a140e9, B7's routes.rs included). **ce52dd3f2 S-015** compile_profile_save with replace,
   and app_call /api/tools/compile/profiles/save with replace, now ask when it would save over one of the person's own profiles, naming
   it (compileprofiles::yours_named, trimmed + any case like save_in; decide() block right after R-039; SHOWN line; the tool is Risky
@@ -171,6 +171,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   only turns VIS off, CSG/BSP/RAD print the same settings and build byte-identical clipnodes, for Normal and for
   `-cliptype precise -clipeconomy` + `-vismatrix normal`. Found on the way: **SDHLT's BSP with 2+ threads orders clipnodes differently
   run to run** (same map: 3 different lumps), so that test uses one thread.
+  **4955fd0ce priority (coordinator's decision): the app's own priority wins.** The stages read the entity's priority after the
+  command line ("1" high, "-1" low, anything else nothing), so an imported map's priority 1 overrode the app's -low. The compiler's
+  copy keeps only "-1" (low, what the app uses anyway); high is dropped with a note (new Msg key tools.compileProfiles.paramsPriority),
+  anything SDHLT wouldn't act on goes too. compiler.fgd gets the key: Default Low, help says it can't raise the compile. Test
+  map_params_priority_never_raises_the_compile (also checks every stage's command line starts with -low); the fgd-defaults test covers
+  the key. **Rerun on 4955fd0ce (PC slot1):** full suite 2171 passed, the same 6 (5 known + the safety race: its undo range picks up
+  another test's plugins.ini save in the shared store; passes alone); mcp_route_coverage ok; compiler_fgd_matches_the_compiler
+  (--ignored, against the SDHLT binaries: priority is a key they read) ok; real_compile_map_params_keep_the_compile ok again.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
