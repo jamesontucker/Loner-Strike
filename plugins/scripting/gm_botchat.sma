@@ -6154,7 +6154,8 @@ bool:crowd_words(const msg[])
 {
 	static const G[][] = { "you guys", "you all", "yall", "y all", "ya all", "everyone", "everybody", "everyones", "guys",
 		"all of you", "people", "lads", "boys", "team", "fellas", "fellows", "gents", "you two", "you 2", "both of you", "you both",
-		"any of you", "one of you", "either of you", "who wants", "who else", "yous", "youse", "ladies" }
+		"any of you", "one of you", "either of you", "who wants", "who else", "yous", "youse", "ladies",
+		"two of you", "2 of you", "three of you", "3 of you", "some of you", "few of you", "couple of you" }
 	return any_in(msg, G, sizeof G) || all_said(msg)
 }
 
@@ -12622,6 +12623,10 @@ bool:heard_intents(id, const msg[], to, bool:team, bool:typed)
 		you = 0
 	// ("can you guys follow me", "you two come here": the "you" is several, not the last one talking)
 	if (you && crowd_words(msg))
+		you = 0
+	// (a "you" read as the last one talking, who can't hear it now - dead, to someone alive: the line is the
+	// team's, not lost on them; "two of you go mid" went unanswered that way)
+	if (you && !can_answer(you, id))
 		you = 0
 	// asked straight out: someone who knows nearly always answers
 	static const QW[][] = { "how", "where", "wheres", "who", "whos", "what", "whats", "anyone", "any", "which", "hows" }
@@ -23897,6 +23902,9 @@ public cmd_selftest()
 		ok = ans_gap(0) == 0.0 && ans_gap(1) >= 0.6 && ans_gap(7) <= 5.6 && ans_gap(20) <= 10.0
 		ok ? pass++ : fail++
 		server_print("[selftest] %s the answers to one order come close together", ok ? "PASS" : "FAIL")
+		ok = crowd_words("two of you go mid and hold it") && crowd_words("some of you watch b") && crowd_words("one of you go long") && !crowd_words("you go mid")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s ^"two of you^" is the team, not the last one talking", ok ? "PASS" : "FAIL")
 	}
 	// gm_botchat_obey 3 and the Chatty level: everyone does it if it can, and a "no" is said
 	new lv = get_pcvar_num(g_pLevel), ob = get_pcvar_num(g_pObey)
