@@ -586,23 +586,29 @@ fn write_if_changed(path: &Path, text: &str) -> std::io::Result<()> {
 /// the bot_profile_db value (a path in the game folder) when the friends' file is to be used.
 pub fn before_play(game_dir: &Path, style_file: Option<&str>) -> Option<String> {
     let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-    let s = load(&store_path());
+    before_play_with(&load(&store_path()), game_dir, style_file)
+}
+
+fn before_play_with(s: &Store, game_dir: &Path, style_file: Option<&str>) -> Option<String> {
     let data = game_dir.join(DATA_DIR);
+    // (each invited friend's voice from his card, by the name the game shows; pinned.ini rewritten on
+    // every Play start, friends or not: a Career night's card voices, or a removed friend's, would
+    // otherwise stay pinned onto a Play bot that happens to share the name. mic.ini isn't emptied
+    // here: it adds up on purpose)
+    crate::botvoice::pin_all(&crate::botvoice::dir(game_dir), &voice_pins(s));
     if s.friends.is_empty() && !data.join(FRIENDS_INI).exists() {
         return None;
     }
     // (a file that can't be written: the game starts as it would without friends)
-    write_game_files(&data, &s).ok()?;
-    // (each invited friend's voice from his card, by the name the game shows)
-    crate::botvoice::pin_all(&crate::botvoice::dir(game_dir), &voice_pins(&s));
+    write_game_files(&data, s).ok()?;
     // (and how much each talks on the mic, as his card shows it)
-    crate::botvoice::mic_all(&crate::botvoice::dir(game_dir), &mic_habits(&s));
+    crate::botvoice::mic_all(&crate::botvoice::dir(game_dir), &mic_habits(s));
     let style = style_file?;
     if s.invited() == 0 {
         return None;
     }
     let style_text = crate::sys::read_latin1(&game_dir.join(style)).unwrap_or_default();
-    let text = compose(&profiles_db(&s), style, &style_text);
+    let text = compose(&profiles_db(s), style, &style_text);
     write_if_changed(&data.join(COMPOSED_FILE), &text).ok()?;
     Some(format!("{DATA_DIR}/{COMPOSED_FILE}"))
 }
@@ -977,6 +983,27 @@ mod tests {
         crate::botvoice::pin_all(&crate::botvoice::dir(&d), &voice_pins(&s));
         assert_eq!(crate::botvoice::voice_of(&crate::botvoice::dir(&d), "Nap").as_deref(), Some("m0208"));
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// S-026: a Play start without friends still rewrites pinned.ini: a Career night's card voices (or a
+    /// removed friend's) aren't left pinned onto a Play bot of the same name
+    #[test]
+    fn a_play_start_without_friends_clears_old_pins() {
+        let d = std::env::temp_dir().join(format!("ls-friends-unpin-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let vdir = crate::botvoice::dir(&d);
+        crate::botvoice::pin_all(&vdir, &[("Nap".to_string(), "m0208".to_string())]);
+        assert_eq!(crate::botvoice::pinned(&vdir).get("Nap").map(String::as_str), Some("m0208"));
+        assert_eq!(before_play_with(&Store::default(), &d, None), None);
+        assert!(crate::botvoice::pinned(&vdir).is_empty(), "the old pin is gone");
+        assert!(!d.join(DATA_DIR).join(FRIENDS_INI).exists(), "no friends' files made for a game without friends");
+        // (a game that never had pins gets no pinned.ini made for it)
+        let e = std::env::temp_dir().join(format!("ls-friends-nopin-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&e);
+        assert_eq!(before_play_with(&Store::default(), &e, None), None);
+        assert!(!crate::botvoice::dir(&e).join("pinned.ini").exists());
+        let _ = std::fs::remove_dir_all(&d);
+        let _ = std::fs::remove_dir_all(&e);
     }
 
     #[test]
