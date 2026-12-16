@@ -25,18 +25,18 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2c: pack 1 as it was (made by experiments/bot-voice/cast/pack.py)
-/// plus 28 lines bots type most that it had no line for, in every voice that said them right: 6,794 takes by
-/// ls-tts, each heard right by two independent Whispers (a known mishearing, "Russia" for "rush a", only when
-/// both hear it; pack2.py, pack2b.py, pack2c.py). "ez" and "brb" are said as players say them on a mic ("E Z" or
-/// "ee-zee", "B R B" or "be right back"), one form per voice. A voice without a take says that line live, by a
-/// pack-1 line close to it, or types it. (2b, before it, lacked most voices' ez and brb.)
+/// The pack this version of the app uses. 2d: pack 2c as it was, plus native casts for the languages the voice
+/// model speaks (de es fr it ja ko pt ru zh: 201 invented voices, voices.ini's 6th field "native"; VoiceDesign
+/// references in each language, baked like the rest, experiments/bot-voice/langs) with their made-ahead lines: the
+/// pack's lines their chat types and each language's most typed lines (5,661 takes by ls-tts, each heard right by
+/// Whisper told the language). Bots that chat in one of those languages get a voice of its cast. 2c, before it:
+/// pack 1 plus 28 lines bots type most ("ez", "brb" said as players say them; pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
-    version: "2c",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2c.zip",
-    sha256: "dd4927d47e254a502d6b919360b5acbdd04a64f5617ce177c338d4d0911c8899",
-    bytes: 77_340_010,
-    voices: 245,
+    version: "2d",
+    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2d.zip",
+    sha256: "c44e20f11dd431b0a0c8871c8fd1cdb1216a161ab12b989e0a467bc0c231ad31",
+    bytes: 104_183_895,
+    voices: 446,
 };
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();

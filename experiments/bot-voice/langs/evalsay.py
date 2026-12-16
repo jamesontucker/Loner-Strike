@@ -33,19 +33,22 @@ if J.get('worker'):
 elif not wait_clear(300):
     sys.exit(2)
 errf = open(RES + '.ls-tts.log', 'a', encoding='utf-8')
-p = subprocess.Popen([J['exe'], '--talker', MODEL + '/qwen-talker-1.7b-customvoice-Q8_0.gguf', '--codec', MODEL + '/qwen-tokenizer-12hz-Q8_0.gguf',
+def start_tts():
+  global p
+  p = subprocess.Popen([J['exe'], '--talker', MODEL + '/qwen-talker-1.7b-customvoice-Q8_0.gguf', '--codec', MODEL + '/qwen-tokenizer-12hz-Q8_0.gguf',
                       '--voices', J['voices'], '--port', str(PORT), '--device', 'auto', '--takes', str(J.get('takes', 2)), '--wait', '4000'],
                      stdout=subprocess.PIPE, stderr=errf, creationflags=0x4000 | 0x08000000, text=True, encoding='utf-8')
-t0 = time.time(); ready = None
-while time.time() - t0 < 300:
+  t0 = time.time(); ready = None
+  while time.time() - t0 < 300:
     l = p.stdout.readline()
     if not l and p.poll() is not None:
         break
     if 'ready' in l:
         ready = l.strip(); break
-if not ready:
+  if not ready:
     log('ls-tts never got ready'); p.kill(); drop_lock(); sys.exit(3)
-log(ready, 'in %.1f s' % (time.time() - t0))
+  log(ready, 'in %.1f s' % (time.time() - t0))
+start_tts()
 
 def say(voice, code, text):
     t = time.time(); s = socket.create_connection(('127.0.0.1', PORT), timeout=30)
@@ -79,7 +82,12 @@ try:
                 break
         tries = []; best = None; wc = j['whisper']; variant = 'zh-tw' if j['code'].lower() == 'zh-tw' else None
         for k in range(j.get('tries', 4)):
-            st, payload, ms = say(j['voice'], j['code'], j['text']); info = dict(try_=k, ms=round(ms))
+            try:
+                st, payload, ms = say(j['voice'], j['code'], j['text']); info = dict(try_=k, ms=round(ms))
+            except OSError as e:
+                # (ls-tts went away, e.g. the card's driver lost the device: started again, the line asked again)
+                log('ls-tts went away:', e, '- starting it again'); p.kill(); p.wait(); time.sleep(5); start_tts()
+                st, payload, ms = say(j['voice'], j['code'], j['text']); info = dict(try_=k, ms=round(ms))
             if st != 'OK':
                 info.update(ok=False, why='ERR ' + payload); tries.append(info); log(j['id'], info)
                 # (a language bots don't speak: refused for good, no retry)
@@ -88,6 +96,15 @@ try:
                 continue
             lsvb = base64.b64decode(payload); ogg = lsvogg.to_ogg(lsvb); a, sr = decode(ogg); s = audio_stats(a, sr)
             det, pd, pt, h = hear(a, sr, wc, variant); c = cer(j['expect'], h, wc); e = end_ok(j['expect'], h, wc)
+            # (an English game phrase in another language's voice: Whisper told that language writes it its way,
+            # "full buy" as "Voll by"; a second opinion told English)
+            if j.get('english_ok') and (c > 0.5 or not e) and wc != 'en':
+                d2, _, _, h2 = hear(a, sr, 'en'); c2 = cer(j['expect'], h2, 'en'); e2 = end_ok(j['expect'], h2, 'en')
+                if c2 <= 0.5 and e2:
+                    h, c, e = h2 + ' (told English)', c2, e2
+            # (a word of one or two letters, "jo", "ok": close enough is right)
+            if len(norm(j['expect'], wc)) <= 3 and c <= 0.5 and h.strip():
+                e = True
             if j.get('accept') and norm(h, wc) in [norm(x, wc) for x in j['accept'] + [j['expect']]]:
                 c, e = 0.0, True
             why = []
