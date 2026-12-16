@@ -46,6 +46,32 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   5300e2481 (safety::hooks_keep_into_the_app_store failed now and then in the full suite: the hooks use the app-wide store and other tests
   switch it (use_game) or keep into it meanwhile; in tests store() returns a thread's own store when set, and this test sets its own), B6
   fix-r2-b6-120 4955fd0ce -> 704947bd0 (editor backend + MCP with the entity priority cap). All clean merges.
+- **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
+  All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
+  8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
+  assistant), labels kept in the scratchpad (ailangs/labels_r*.py, got/r*.jsonl). **Grounding** (smartchat/examples.rs): 3 lines
+  of our native botchat/<lang> (idle, round win/lose, thanks, how are you, death, tilt; 6-60 letters, Chinese 3+, no
+  placeholders) as earlier [chat] lines from made-up handles, for Full's non-English languages; +40 prompt tokens, no measurable
+  time (cache warm). **Sampling, measured** (good/20: no examples 0.7 | examples 0.7 | examples 0.5 | no examples 0.5 | examples 0.4):
+  de 14|9|12|13|13, es 7|7|8|12|12, pt-BR 13|11|13|10|15, ru 7|8|14|6|13, uk 5|5|6|5|5, pl 5|7|8|7|13 -> examples + 0.4 for
+  de es pt ru uk pl, en and zh stay 0.7 (top_p 0.9 not changed: not measured). **Coherence gate** (reply::coherent): the reply's
+  token log chances (n_probs 1, now asked for), per language mean >= and share below -3 <= (de -1.3/.15, es -1.4/.15, pt -1.4/.2,
+  ru -1.3/.15, uk -1.1/.1 and <= 6 words, pl -1.2/.3 and <= 6 words, en/zh -2.2/.3; fit on ~470 judged replies at <= ~10% bad
+  kept), no word three times, no support line ("talk to someone close") for a line of 3 words or fewer (seen for "gg"). App: two
+  answers side by side in other languages, the surest sound one said. **Game (gm_botchat):** per-language temperature (0.4 / 0.7)
+  and the same gate (model_sureness over the buffered completion_probabilities, model_coherent) for non-English lines, one more
+  try with a new seed when unsure and there's time, else the written line (outcome "unsure"); examples and best-of-2 not ported
+  (the game's [chat] has real chat in the language; two asks per bot would double the load). **Final run (the shipped app path),
+  used / judged good / broken ones reaching players, of 20:** en 20/20/0, zh-CN 20/18/2, pt-BR 16/15/1, es 12/10/2, ru 12/10/2,
+  de 11/10/1, uk 4/2/2 (then cut to <= 6 words: both broken ones were longer), pl 3/3/0. Before this round (same lines, strictly
+  judged, 0.7 no examples no gate): broken reaching players en 1, zh 2, pt 6, de 6, es 11, ru 13, uk 15, pl 15. **Latency** (same
+  session, GPU shared with the installed app's helpers): asking token chances +~45 ms median (139 -> 189 ms); examples +0;
+  two answers side by side +~30-40% (e.g. ru 433 -> 603 ms, de 303 -> 409 ms); first reply 255 ms before, ~300 ms after.
+  **Model limit:** Ukrainian and Polish stay weak whatever the prompt and sampling (uk 5-6/20 judged good in every setting); the
+  gate keeps the broken ones from players, so most uk/pl lines are the written ones. A fine-tune would fix it, not more prompt:
+  see the estimate in the report (not started). **Tests (on 0a8b4fd40; the tip adds a docs line):** full cargo **2209 passed, only the 5 known**; mcp_route_coverage + the 3 MCP question tests pass; smartchat:: 66 (new examples::every_full_language_has_lines_to_show,
+  reply::the_coherence_check); plugins 36/37 clean on the PC (gungame's old warning), gm_botchat_selftest **1131 passed, 0
+  failed** on the bench (+ model sureness), bench copy removed after.
 - **fix-ai-langs-120 round 2 (coordinator's follow-ups, same day): code tip 6f4ce2f94.** **Real Full v5 check on the GPU** (F:\gpu-lock taken as a
   file and freed; aispeed's b12858 Vulkan llama-server, -ngl all, as the app runs it; ignored test smartchat::sync_tests::
   full_model_in_its_languages through the real reply path: trained prompt, answer_text, judge = clean_reply + echo/insult checks;
