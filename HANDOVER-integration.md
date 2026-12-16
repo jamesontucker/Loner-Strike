@@ -135,6 +135,10 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   **Not merged (branches kept):** creature-test-fix-120, voicefix-120 964c75900 (and its ed79ac6b4 tip), intent-120-wip-20261209-0642,
   radar-tmp, dr-semi-120. **dr-semi-120's deathrun_temple fix measured worse: temple 43 % -> 36 %, crash_egypt 44 % -> 32 %.**
   **Release step (from leftovers-120 003f903f9): redeploy the list service at release** (the share edge cases need its new side).
+  Then leftovers-120 0ebacf7a7 (kit-no-air reads the components files, kit-air-twice) -> 1a8682cf6, also for the next install.
+- **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
+  seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
+  deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
 - **chatcut-120 tip e51a32696 (ai-langs agent, 2026-12-16: the Russian all-chat line cut after 33 bytes in integration's check; on cut13-120
   9288be7a4).** **Bench client only, not the game.** standin.py / voiceclient.py read --cmds as latin-1 and split with
   str.splitlines(), which also ends a line at U+0085 (NEL) and strips U+00A0: Russian "х" is D1 85, so a line was sent in two
@@ -3160,7 +3164,16 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
     - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
   - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
 
-## Installed on the PC now: **c13** (2026-12-16 00:04-00:08, second c13 install; the first 2026-12-15 18:49-18:53)
+## Installed on the PC now: **c13, third install** (2026-12-16 15:37-15:41): cut13-120 **546ab4207** (+ review round 2 B1-B8, Chromium fix,
+  AI-langs 2bf1d34df, voicecredit, edfix, specfix2), **package exe B127A5C037F9** (pinned copy F:\ls-dev\c13\pkg), brain **r2b8
+  30606551A354** (ls-120cut13-r2 6c3138e3) in the game and the tester, helpers laid by stage13: ls-voice 13FB33CB32F4 / -vk 5FE53EBAB759
+  (bv13, with S-024), ls-intent 2290B73EB817 / -vk 26C7E9C5C34E, ls-tts B4EB904D4945 / -vk 1141DFB29D2E. Backup
+  F:\ls-dev\backup-before-c13-20261216-153708 (backup-c13c.txt). **Rollback: F:\ls-dev\rollback-c13c.ps1** -> the second c13 install
+  (1c13d2a3b, exe 201D81052428, brain F5AD12AC0C71; app from F:\ls-dev\keep-c13-1c13d2a3b), -DryRun passes; rollback-c13.ps1 -> c12,
+  -DryRun passes. Checks: game closed before; Play and tester outdated=[]; pack.txt 2d (game, tester); gm_practice.amxx in cstrike,
+  czero and the tester; GPU: only the new app's helpers, F:\gpu-lock free. Gates on 546ab4207: cargo 2209 / only the 5 known, MCP +
+  night ok; fake 922 / 12 deck, deck 12, walk 75, site 24; voice gate g7 (above); DR smoke + regc13 on r2b8 (above, PC).
+## Before that: **c13** (2026-12-16 00:04-00:08, second c13 install; the first 2026-12-15 18:49-18:53)
 - cut13-120 **1c13d2a3b**, exe **201D81052428** (the first: 24b28e9a1, exe E457D0A9C25B) (S:\ls-agents\integration\inst-c13\target\debug, launched by F:\ls-dev\devexe1205.cmd = devexe-c13.cmd,
   task ls-dev-1205), brain brain-cut13 F5AD12AC0C71 in the game and the tester. Backup F:\ls-dev\backup-before-c13-20261215-184949;
   rollback F:\ls-dev\rollback-c13.ps1 (-> c12; -DryRun passes). See "CUT c13" at the top.
