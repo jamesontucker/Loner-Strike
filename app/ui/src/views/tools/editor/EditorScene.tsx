@@ -61,6 +61,7 @@ import { Bookmarks, MeasureLine, sameP, SelectRect, TexHandles, VertexHandles } 
 import { terrainDown, terrainHover, TerrainOverlay } from "./TerrainTool"; // the terrain tool
 import { HintMarkers } from "../common/HintMarkers";
 import { useHints } from "../common/hints";
+import { holdPointer } from "../common/pointerHold";
 import { serverText, tr } from "../../../i18n";
 import { RampPreview, rampPointerDown } from "./RampTool"; // surf ramps
 
@@ -629,10 +630,9 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       const start = { t: performance.now(), alt: ev.altKey, moved: 0 };
       const target: [number, number] = [hit.id, hit.face];
       const move = (m: PointerEvent) => (start.moved += Math.abs(m.movementX) + Math.abs(m.movementY));
-      const up = (u: PointerEvent) => {
-        window.removeEventListener("pointerup", up, true);
-        window.removeEventListener("pointermove", move, true);
-        if (u.button !== 2 || start.moved > 4 || performance.now() - start.t > 450) return;
+      const up = (u: PointerEvent | null) => {
+        // (a press lost to another window or the system paints nothing)
+        if (!u || u.button !== 2 || start.moved > 4 || performance.now() - start.t > 450) return;
         const s = useEditor.getState();
         const src = s.sel.face;
         if ((start.alt || u.altKey) && src && !(src.brush === target[0] && src.face === target[1])) {
@@ -641,8 +641,8 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           void s.cmd({ op: "set_texture", faces: [target], texture: s.texture });
         }
       };
-      window.addEventListener("pointermove", move, true);
-      window.addEventListener("pointerup", up, true);
+      // (not captured: the Unreal key set locks the pointer on this press)
+      holdPointer(ev, { move, end: up, capture: false, early: true });
       return;
     }
     if (e.button === 2) {
@@ -697,9 +697,8 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         useTools.getState().setHover(tr("editor:editorScene.corner", { map: target.map((x) => Math.round(x * 100) / 100).join(" ") }));
         sender.to(last);
       };
+      // (ends however the press does; what was sent is the one undo step)
       const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
         controlsOff(false);
         const r = await sender.finish();
         useTools.getState().setHover(null);
@@ -709,8 +708,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           useEditor.getState().refreshChecks();
         } else if (r.error) useEditor.getState().notify(serverText(r), true);
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev, { move, end: () => void up() });
       return;
     }
 
@@ -765,15 +763,13 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           sender.to(k);
         }
       };
+      // (ends however the press does; what was sent is the one undo step)
       const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
         controlsOff(false);
         await sender.finish();
         useTools.getState().setHover(null);
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev, { move, end: () => void up() });
       return;
     }
 
@@ -799,13 +795,8 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         if (q) useEditor.setState({ measure: { a, b: snapVec(q) } });
         state.invalidate();
       };
-      const up = () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        controlsOff(false);
-      };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      // (a lost press keeps the line as far as it got)
+      holdPointer(ev, { move, end: () => controlsOff(false) });
       return;
     }
 
@@ -834,11 +825,11 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         setBox({ a, b: shape(b) });
         state.invalidate();
       };
-      const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
+      const up = async (u: PointerEvent | null) => {
         controlsOff(false);
         setBox(null);
+        // (a press lost to another window or the system makes nothing: only letting go does)
+        if (!u) return;
         const end = shape(b);
         const size = sub(end, a).map(Math.abs);
         if (size.filter((x) => x >= 1).length < 3) return;
@@ -861,8 +852,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
           if (r.created) s.select({ brushes: r.created.brushes, entities: [], face: null });
         }
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev, { move, end: (u) => void up(u) });
       return;
     }
 
@@ -878,25 +868,29 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       // (a click, not a drag: a drag still turns or pans the view)
       if (!hit) return;
       const at = hit.point;
-      const up = (u: PointerEvent) => {
-        window.removeEventListener("pointerup", up);
-        if (Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
-        useHints.getState().click(at, 40);
-        state.invalidate();
-      };
-      window.addEventListener("pointerup", up);
+      // (not captured: a drag here turns the view; a lost press places nothing)
+      holdPointer(ev, {
+        capture: false,
+        end: (u) => {
+          if (!u || Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
+          useHints.getState().click(at, 40);
+          state.invalidate();
+        },
+      });
       return;
     }
 
     if (tool === "decal") {
       // 2.0 (editor parity): a click on a surface places the picked decal (a drag still looks round)
       const at = hit;
-      const up = (u: PointerEvent) => {
-        window.removeEventListener("pointerup", up);
-        if (Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
-        void decalClick(at);
-      };
-      window.addEventListener("pointerup", up);
+      // (not captured: a drag here looks round; a lost press places nothing)
+      holdPointer(ev, {
+        capture: false,
+        end: (u) => {
+          if (!u || Math.hypot(u.clientX - start.x, u.clientY - start.y) > 5) return;
+          void decalClick(at);
+        },
+      });
       return;
     }
 
@@ -986,15 +980,13 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
         useTools.getState().setHover(tr("editor:editorScene.slideBy", { du, dv }));
         sender.to([du, dv]);
       };
+      // (ends however the press does; what was sent is the one undo step)
       const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
         controlsOff(false);
         await sender.finish();
         useTools.getState().setHover(null);
       };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+      holdPointer(ev, { move, end: () => void up() });
       return;
     }
 
@@ -1046,23 +1038,23 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       useTools.getState().setHover(tr("editor:editorScene.pushPullUnits", { units: Math.round(d) }));
       pushing.to(d);
     };
-    const up = async () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", up);
+    const up = async (u: PointerEvent | null) => {
       if (canPush) controlsOff(false);
       if (pushing) {
+        // (let go or lost: what was sent is the one undo step)
         await pushing.finish();
         useTools.getState().setHover(null);
         return;
       }
-      if (moved || navTookPress()) return; // the camera turned (or flew: a Hammer left-hold + WASD)
+      // (a press lost to another window or the system picks nothing)
+      if (!u || moved || navTookPress()) return; // the camera turned (or flew: a Hammer left-hold + WASD)
       if (!hit || hit.kind === "plane") {
         if (!additive) s.select({ brushes: [], entities: [], face: null });
       } else if (hit.kind === "brush") pickBrush(hit.id, additive);
       else pickEntity(hit.id, additive);
     };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", up);
+    // (captured only for a push: otherwise the press may be the camera's)
+    holdPointer(ev, { move, end: (u) => void up(u), capture: !!canPush });
   };
 
   const onMove = (e: ThreeEvent<PointerEvent>) => {

@@ -14,7 +14,7 @@ import type { Vec3 } from "../viewer/coords";
 import { texUrl } from "./editorApi";
 import { Line } from "./StableLine";
 import { snap, useEditor, type ViewId } from "./store";
-import { holdPointer } from "./pointerHold";
+import { holdPointer } from "../common/pointerHold";
 import { pickedTerrain, rayGround, groundAt, terrainOfBrush, useTerrain, type Budget, type SculptTool, type SlopeRule, type TerrainInfo } from "./terrainStore";
 
 type Ray = { o: Vec3; d: Vec3 };

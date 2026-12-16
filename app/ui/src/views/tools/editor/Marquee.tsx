@@ -6,6 +6,7 @@
 // picks faces this way. In the 3D view things behind the camera never count, and "Only what
 // you can see" leaves out what's hidden behind walls.
 
+import { holdPointer } from "../common/pointerHold";
 import type { RootState } from "@react-three/fiber";
 import { Line } from "./StableLine"; // Parity A: drei's Line without the per-edit shader recompiles
 import { useMemo } from "react";
@@ -251,8 +252,6 @@ export function startMarquee(ev: PointerEvent, st: RootState, opts: { faces: boo
     st.invalidate();
   };
   const end = () => {
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
     window.removeEventListener("keydown", key, true);
     window.removeEventListener("keyup", keyUp, true);
     if (frame) cancelAnimationFrame(frame);
@@ -273,7 +272,9 @@ export function startMarquee(ev: PointerEvent, st: RootState, opts: { faces: boo
     }
     if (!frame) frame = requestAnimationFrame(draw);
   };
-  const up = (u: PointerEvent) => {
+  // (let go: the box picks; lost to another window or the system, or Escape: nothing changes)
+  const up = (u: PointerEvent | null) => {
+    if (!u) return end();
     const was = div;
     last = { x: u.clientX, y: u.clientY };
     mods = { shift: u.shiftKey || mods.shift, ctrl: u.ctrlKey || u.metaKey || mods.ctrl };
@@ -287,7 +288,7 @@ export function startMarquee(ev: PointerEvent, st: RootState, opts: { faces: boo
     if (k.key === "Escape") {
       k.preventDefault();
       k.stopPropagation();
-      end();
+      hold.cancel();
       return;
     }
     if (k.key === "Shift" || k.key === "Control" || k.key === "Meta") {
@@ -301,8 +302,7 @@ export function startMarquee(ev: PointerEvent, st: RootState, opts: { faces: boo
       if (div && !frame) frame = requestAnimationFrame(draw);
     }
   };
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
+  const hold = holdPointer(ev, { move, end: up });
   window.addEventListener("keydown", key, true);
   window.addEventListener("keyup", keyUp, true);
 }

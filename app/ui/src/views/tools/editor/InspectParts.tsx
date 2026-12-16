@@ -6,6 +6,7 @@
 //   it), which entity they belong to, their group and visgroups.
 // - For picked faces: which brush, which way it faces, and how its texture is aligned.
 
+import { holdPointer } from "../common/pointerHold";
 import { useEffect, useRef, useState } from "react";
 import type { Vec3 } from "../viewer/coords";
 import { alignOf, texUrl, type DocEntity, type MeshFace } from "./editorApi";
@@ -52,7 +53,6 @@ function ScrubField({
     if (e.button !== 0) return;
     e.preventDefault();
     const el = e.currentTarget as HTMLElement;
-    el.setPointerCapture(e.pointerId);
     const x0 = e.clientX;
     let last = 0;
     setScrubbing(true);
@@ -64,16 +64,14 @@ function ScrubField({
         onScrub?.(total);
       }
     };
-    const up = () => {
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerup", up);
-      el.removeEventListener("pointercancel", up);
-      setScrubbing(false);
-      onScrubEnd?.();
-    };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", up);
+    // (ends however the press does, lost included: what was scrubbed is kept, as one step)
+    holdPointer({ pointerId: e.pointerId, target: el }, {
+      move,
+      end: () => {
+        setScrubbing(false);
+        onScrubEnd?.();
+      },
+    });
   };
   const commit = () => {
     // (an emptied field goes back: Number("") is 0, which would move the thing to the origin)

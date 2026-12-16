@@ -16,7 +16,7 @@ import { mergeState, snap, useEditor, type ViewId } from "./store";
 import type { DocState, DocChanges } from "./editorApi";
 import "./ramp.css";
 import { redrawAll } from "./paneRedraw";
-import { holdPointer } from "./pointerHold";
+import { holdPointer } from "../common/pointerHold";
 import { onAnotherMap, openDocId } from "./anotherMap";
 
 // ---- settings ------------------------------------------------------------------------

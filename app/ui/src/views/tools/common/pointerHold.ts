@@ -6,17 +6,22 @@
 //
 // The pressed element captures the pointer, so the drag keeps its moves over the panels too
 // (capture: false for a press the view's own camera controls still take, such as a click that
-// may turn out to be a drag of the view: they capture it themselves). `end` runs once: with the
-// pointerup when the button was let go, null when the press was lost.
+// may turn out to be a drag of the view, or a press the pointer lock may take: they capture it
+// themselves). `early`: the window hears the moves and the let-go before anything on the page can
+// stop them (capture phase). `end` runs once: with the pointerup when the button was let go, null
+// when the press was lost. Every editor and studio canvas drag goes through here.
 
 export type Hold = {
   /** ends the drag now, as a lost press (no pointerup) */
   cancel: () => void;
 };
 
-export function holdPointer(down: PointerEvent, h: { move?: (e: PointerEvent) => void; end: (up: PointerEvent | null) => void; capture?: boolean }): Hold {
+export type HoldOptions = { move?: (e: PointerEvent) => void; end: (up: PointerEvent | null) => void; capture?: boolean; early?: boolean };
+
+export function holdPointer(down: PointerEvent | { pointerId: number; target: EventTarget | null }, h: HoldOptions): Hold {
   const id = down.pointerId;
   const el = h.capture !== false && down.target instanceof Element ? down.target : null;
+  const phase = !!h.early;
   let over = false;
   const mine = (e: PointerEvent) => e.pointerId === id;
   const move = (e: PointerEvent) => {
@@ -35,9 +40,9 @@ export function holdPointer(down: PointerEvent, h: { move?: (e: PointerEvent) =>
   function finish(e: PointerEvent | null) {
     if (over) return;
     over = true;
-    window.removeEventListener("pointermove", move);
-    window.removeEventListener("pointerup", up);
-    window.removeEventListener("pointercancel", lost);
+    window.removeEventListener("pointermove", move, phase);
+    window.removeEventListener("pointerup", up, phase);
+    window.removeEventListener("pointercancel", lost, phase);
     window.removeEventListener("blur", blur);
     document.removeEventListener("visibilitychange", hidden);
     el?.removeEventListener("lostpointercapture", lost as EventListener);
@@ -55,9 +60,9 @@ export function holdPointer(down: PointerEvent, h: { move?: (e: PointerEvent) =>
   } catch {
     /* see above */
   }
-  window.addEventListener("pointermove", move);
-  window.addEventListener("pointerup", up);
-  window.addEventListener("pointercancel", lost);
+  window.addEventListener("pointermove", move, phase);
+  window.addEventListener("pointerup", up, phase);
+  window.addEventListener("pointercancel", lost, phase);
   window.addEventListener("blur", blur);
   document.addEventListener("visibilitychange", hidden);
   el?.addEventListener("lostpointercapture", lost as EventListener);

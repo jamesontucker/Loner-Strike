@@ -6,6 +6,7 @@
 // range); double-click looks at it; ✎ or F2 renames; drag rows onto a folder; right-click
 // for everything else.
 
+import { holdPointer } from "../common/pointerHold";
 import { useMemo, useRef, useState, type MouseEvent as RMouseEvent, type ReactNode } from "react";
 import { useTools } from "../../../stores/tools";
 import type { Vec3 } from "../viewer/coords";
@@ -280,11 +281,9 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       setDragOver(t?.dataset.olDrop ?? null);
       setGhost({ x: m.clientX, y: m.clientY, label, ok: !!t });
     };
-    const up = async (u: PointerEvent) => {
-      window.removeEventListener("pointermove", move, true);
-      window.removeEventListener("pointerup", up, true);
-      window.removeEventListener("pointercancel", up, true);
-      if (u.type === "pointercancel") {
+    // (let go: it moves into the folder; lost to the system or another window: nothing changes)
+    const up = async (u: PointerEvent | null) => {
+      if (!u) {
         setGhost(null);
         setDragOver(null);
         return;
@@ -299,9 +298,7 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
       const g = t.dataset.olGroup;
       await cmd2({ op: "move_to_group", group: g === "top" ? null : Number(g), ...payload });
     };
-    window.addEventListener("pointermove", move, true);
-    window.addEventListener("pointerup", up, true);
-    window.addEventListener("pointercancel", up, true);
+    holdPointer(ev.nativeEvent, { move, end: (u) => void up(u), capture: false, early: true });
   };
   const dropOn = (key: string, group: number | null) => ({ "data-ol-drop": key, "data-ol-group": group == null ? "top" : String(group) });
 
