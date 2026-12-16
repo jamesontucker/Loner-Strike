@@ -838,7 +838,7 @@ new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel staye
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
-new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], g_QN
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], bool:g_QFree[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
@@ -911,7 +911,7 @@ say(id, const text[], bool:team, const code[])
 			decided(id, text, st)
 		return 0
 	}
-	if (!c || !queue_add(id, text, team, line, code, ack != 0))
+	if (!c || !queue_add(id, text, team, line, code, ack != 0, ack == 2 && line >= 0))
 	{
 		decided(id, text, ST_TYPED)
 		return 0
@@ -1086,10 +1086,12 @@ bool:live_ready()
 	return addr[0] && !g_Paused && get_gametime() >= g_LiveDownUntil
 }
 
-decided(id, const text[], st, const what[] = "")
+// (free: a later taker's pack phrase, said without spending the credit: it never added to it either, and the
+// first answers of the next orders, live or pack, would be typed for it - c13's voice gate: 6 of 12 typed)
+decided(id, const text[], st, const what[] = "", bool:free = false)
 {
 	g_St[st]++
-	if (st == ST_PACK || st == ST_LIVE)
+	if ((st == ST_PACK && !free) || st == ST_LIVE)
 		g_Credit = floatmax(g_Credit - 1.0, -1.0)
 	if (!get_pcvar_num(g_pLog))
 		return
@@ -1122,7 +1124,8 @@ public cmd_stats()
 
 // ---- one speaker at a time ------------------------------------------------------------------------
 
-bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false)
+// (free: a later taker's pack phrase, which spends none of the live lines' credit: choose())
+bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false, bool:free = false)
 {
 	if (g_QN >= QUEUE)
 		return false
@@ -1138,6 +1141,7 @@ bool:queue_add(id, const text[], bool:team, line, const code[], bool:ack = false
 	g_QLine[g_QN] = line
 	g_QUntil[g_QN] = get_gametime() + QUEUE_WAIT
 	g_QAck[g_QN] = ack
+	g_QFree[g_QN] = free
 	g_QN++
 	queue_run()
 	return true
@@ -1155,6 +1159,7 @@ queue_drop(i)
 		g_QLine[j] = g_QLine[j + 1]
 		g_QUntil[j] = g_QUntil[j + 1]
 		g_QAck[j] = g_QAck[j + 1]
+		g_QFree[j] = g_QFree[j + 1]
 	}
 	g_QN--
 }
@@ -1209,7 +1214,7 @@ queue_run()
 		new id = g_QBot[i]
 		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0))
 			continue
-		new text[192], code[8], bool:team = g_QTeam[i], line = g_QLine[i]
+		new text[192], code[8], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
 		copy(text, charsmax(text), g_QText[i])
 		copy(code, charsmax(code), g_QLang[i])
 		queue_drop(i)
@@ -1220,7 +1225,7 @@ queue_run()
 			decided(id, text, ST_UNHEARD)
 		}
 		else if (line >= 0 && play_line(id, line))
-			decided(id, text, ST_PACK, g_LName[line])
+			decided(id, text, ST_PACK, g_LName[line], free)
 		else if (!live_ready() || model_lang(code) < 0 || !live_ask(id, text, team, code))
 		{
 			typed_back(id, text, team)
