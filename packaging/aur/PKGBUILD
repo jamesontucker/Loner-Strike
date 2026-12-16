@@ -13,6 +13,8 @@ license=('GPL-3.0-only')
 depends=('webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme')
 optdepends=('lib32-gcc-libs: the AMX Mod X plugin compiler (Steam already pulls it in)'
             'steam: the games themselves')
+# the release's programs as they are: makepkg would otherwise strip them and split a -debug package
+options=('!strip' '!debug')
 provides=('loner-strike')
 conflicts=('loner-strike')
 source=("https://github.com/jamesontucker/Loner-Strike/releases/download/v${pkgver}/Loner-Strike_${pkgver}_amd64.deb")
