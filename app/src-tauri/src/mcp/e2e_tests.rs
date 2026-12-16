@@ -94,10 +94,15 @@ impl Agent {
 
     /// An agent with its own editor folder (tests running side by side don't share one).
     fn named(tag: &str) -> Agent {
+        Agent::with_state(tag, state())
+    }
+
+    /// `named`, with this app state (a test's own game folder: the checks read its files).
+    fn with_state(tag: &str, st: Shared) -> Agent {
         let dir = std::env::temp_dir().join(format!("ls-mcp-e2e-{}{tag}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let calls: Calls = Arc::default();
-        let app = crate::tools::editor::routes_in(dir.clone()).merge(stand_ins(calls.clone())).with_state(state());
+        let app = crate::tools::editor::routes_in(dir.clone()).merge(stand_ins(calls.clone())).with_state(st);
         let asked: Arc<Mutex<Vec<String>>> = Arc::default();
         let a = asked.clone();
         Agent {
@@ -515,4 +520,61 @@ async fn an_agent_makes_and_edits_a_surf_ramp() {
     ag.call("editor_undo", json!({})).await;
     let list = ag.call("editor_ramps", json!({})).await;
     assert_eq!(list["ramps"][0]["spec"]["width"].as_f64(), Some(640.0), "{list}");
+}
+
+/// The kit check for Last Stand's fliers counts the map's components file for the mode in the game
+/// (ls_outpost has its air spawners there, not in the map): editor_findings has no kit-no-air while
+/// the file has one, kit-no-air without it, and kit-air-twice (a warning on the map's spawner,
+/// naming the file) when the map has its own as well.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn findings_count_the_maps_components_file() {
+    let hl = std::env::temp_dir().join(format!("ls-mcp-e2e-hl-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&hl);
+    let comps = hl.join("cstrike/addons/amxmodx/configs/gamemodes/components");
+    std::fs::create_dir_all(&comps).unwrap();
+    // the shipped Last Stand kit, installed (the test app folder)
+    let kits = crate::tools::editor::kits::kits_dir();
+    std::fs::create_dir_all(&kits).unwrap();
+    let kit = std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../plugins/game/kits/laststand.kit.json")).unwrap();
+    std::fs::write(kits.join("laststand.kit.json"), &kit).unwrap();
+    let st = state();
+    *st.current.write().unwrap() = Some(Arc::new(crate::game::Game::with_app_dir(&hl, "cstrike", &crate::sys::app_dir())));
+    let ag = Agent::with_state("-packs", st);
+
+    ag.call("editor_new", json!({})).await;
+    let doc = ag.call("editor_state", json!({"limit": 500})).await;
+    let brushes: Vec<u64> = doc["brushes"].as_array().unwrap().iter().filter_map(|b| b["id"].as_u64()).collect();
+    let entities: Vec<u64> = doc["entities"].as_array().unwrap().iter().filter_map(|e| e["id"].as_u64()).collect();
+    ag.call("editor_delete", json!({"brushes": brushes, "entities": entities})).await;
+    ag.call("editor_made_for", json!({"modes": ["laststand"]})).await;
+    // a wave spawner on the ground in the map, and the map's file with one up in the air
+    ag.call("editor_add_entity", json!({"classname": "ls_wave_spawner", "origin": [0, 0, 0], "keys": {"team": "t"}})).await;
+    let file = comps.join("Untitled.laststand.ini");
+    std::fs::write(&file, "; test\nls_wave_spawner 0 0 330 team=t air=1 radius=64 name=\"Over the wall\"\n").unwrap();
+    let kind = |f: &Value, k: &str| f["findings"].as_array().unwrap().iter().filter(|x| x["kind"] == k).cloned().collect::<Vec<_>>();
+    let f = ag.call("editor_findings", json!({})).await;
+    assert!(kind(&f, "kit-no-air").is_empty() && kind(&f, "kit-air-twice").is_empty(), "the file's air spawner counts: {f}");
+    // without the file: the note
+    std::fs::remove_file(&file).unwrap();
+    ag.call("editor_add_entity", json!({"classname": "info_target", "origin": [64, 0, 0]})).await; // (a new revision: checks again)
+    let f = ag.call("editor_findings", json!({})).await;
+    let n = kind(&f, "kit-no-air");
+    assert_eq!(n.len(), 1, "{f}");
+    assert_eq!(n[0]["severity"], "info");
+    // the file back and an air spawner in the map too: they'd double up
+    std::fs::write(&file, "ls_wave_spawner 0 0 330 team=t air=1\nls_wave_spawner 64 0 330 team=t air=1\n").unwrap();
+    let air = ag.call("editor_add_entity", json!({"classname": "ls_wave_spawner", "origin": [0, 0, 300], "keys": {"team": "t", "air": "1"}})).await;
+    let air = ids(&air["created"]["entities"])[0];
+    let f = ag.call("editor_findings", json!({"kind": "kit-air-twice"})).await;
+    assert_eq!(f["matched"], 1, "{f}");
+    let w = &f["findings"][0];
+    assert_eq!(w["severity"], "warning", "{w}");
+    assert!(ids(&w["entities"]).contains(&air), "{w}");
+    let msg = w["message"].as_str().unwrap();
+    assert!(msg.contains("1 air spawner") && msg.contains("2 more") && msg.contains("configs/gamemodes/components/Untitled.laststand.ini"), "{msg}");
+    assert!(kind(&ag.call("editor_findings", json!({})).await, "kit-no-air").is_empty());
+    // editor_checks says the same (the route the findings read)
+    let c = ag.call("editor_checks", json!({})).await;
+    assert!(c.to_string().contains("kit-air-twice"), "{c}");
+    let _ = std::fs::remove_dir_all(&hl);
 }

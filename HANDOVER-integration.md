@@ -10,7 +10,14 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   one's nav area reaches all 12 CT spawn areas; 24/32 CT spawns a straight flight away). .bsp unchanged. PC run (native hlds
   -nomaster +sv_lan 1 127.0.0.1, c13 plugins + r2 brain 30606551 from integration\aisrv, 12 bots, Easy, waves 12-16, 2 x 25 min):
   100 fliers from all three spawners, engaged <20 s 100 %, inside geometry 0/5049, removed stuck 0, bots killed 95 % of those not swept
-  away, AMXX errors 0. CREATURES.md 7d. The editor's "no airspace" note still shows on ls_outpost.map (it reads the map alone).
+  away, AMXX errors 0. CREATURES.md 7d.
+- **Editor airspace check reads the components file - 8ab4a5b46 (coordinator's follow-up).** kit-no-air no longer shows when the
+  map's components pack for the mode in the game (configs/gamemodes/components/ or configs/components/, `<map>.ini` /
+  `<map>.<mode>.ini`, as gm_components loads them: kits::packs_in) has an air spawner; air spawners in both the map and that file
+  get **kit-air-twice** (warning on the map's spawner, naming the file). MCP editor_checks / editor_findings report the same codes
+  (findings pass issue codes through as kinds; editor_checks' description names both). Tests the_maps_components_file_counts_for_airspace
+  (the shipped ls_outpost file) and MCP e2e findings_count_the_maps_components_file (a test game with/without the file, and both).
+  PC on 8ab4a5b46: kits:: 6, the e2e test, mcp:: 88 all pass, mcp_route_coverage passes, **full cargo 2215 passed, only the 5 known**.
 - **C16 own plugins on a copied server - d19febfe6.** Real: the copy got my_plugins.json without the .amxx/.sma or the plugins.ini
   block. plugins::carry (local + Linux setup's settings step) brings each listed plugin's files, its packs' files and lists (only what's
   there as the pack left it), the block; never over setup's files or a different file. Test a_copy_of_your_game_gets_your_own_plugins.

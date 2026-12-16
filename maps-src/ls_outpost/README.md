@@ -53,4 +53,5 @@ route + the keep), 4 weapon spawners (courtyard x2, a sniper rifle on the firing
 Fliers (controllers, stukabats) come from three air spawners over the west, east and south firing steps
 (z 330, `air=1`), which are in the Last Stand components file
 (`plugins/configs/gamemodes/components/ls_outpost.laststand.ini`) rather than the map, so the .bsp didn't change.
-Don't add `air=1` spawners in the map too (they'd double up); the editor's "no airspace" note is about the map alone.
+Don't add `air=1` spawners in the map too (they'd double up: the editor's checks warn, kit-air-twice). The editor counts the
+components file in the game for its "no airspace for fliers" note.
