@@ -118,6 +118,31 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   header.deleteTransferAsk/Ok, saveTransferFirst/Failed, fate.movedText/movedOnlyHere); a phone download of the transfer file isn't
   known to the app, so it still counts as "only saved here" (asks, never loses it silently). AI answers to non-English Locker room lines
   are still ASCII-only (a Russian answer falls back to the written line).
+- **fix-r2-b5-120 tip 80f55fd38 (B5 agent, review r2: editor UI, terrain/ramp/insights; for c13)** (2 commits on cut13-120 c60a17632;
+  app UI only, no Rust). **30a3a3490 fixes:** **S-004** terrainStore keeps only a well-formed estimate (newest ask wins) and the error
+  apart (`estimateError`); CreateArea never reads a bad one: the area is drawn as typed, in red, its label saying why; Create disabled.
+  **S-005** new pointerHold.ts: a drag ends once on pointerup, pointercancel, lostpointercapture (the pressed element captures), window
+  blur or the page hidden; terrain strokes (end() in try/finally: stroking always clears, what was sent stays one undo step), the
+  Create drag and Ramp point drags use it; a Ramp click lost that way adds no point (not captured: MapControls takes that press).
+  **S-006/S-021** new anotherMap.ts (`onAnotherMap`: docId changes from one open map to another): insights drop timings, bots,
+  focus and routes.row; terrain drops group/info/area/estimate; Ramp drops the path and edit (hiddenForEdit let go without touching
+  the new map's hidden), editRamp records editingDoc and finishRamp refuses another map's ramp (en editor.json rampTool.otherMap);
+  answers in flight for the last map are dropped (insights setFor(doc), terrain refresh, editRamp). Focus: toggleFocus/clearFocus with
+  focusBy: a second click on the same row, meet point or hot spot, Show all routes, or the panel closing takes the ring away; Routes
+  skip timings whose docId isn't the open map's; TimingsPanel shows a failed refresh (role=status, warn) above the last answer.
+  BotTestPanel uses setFor/toggleFocus too. Dev-only `window.__lsInsights` for specs. **S-020** new points take Path Z (3D in the air,
+  Top view); Path Z follows the last point's drag and table edit. **S-022** the file input is emptied after a pick; `<Heightmap
+  key={info.group}>`; busy in finally; an unreadable PNG says so (en editor.json terrain.pngUnreadable). **S-023** the slope table
+  resets only on another terrain, or on saved rules that really changed while the table has no edits of its own.
+  **80f55fd38 specs:** editor-terrain +3 (S-004; S-005 x4 ways + lost Create drag; S-022 + S-023), editor-ramp +3 (S-020, S-005,
+  S-021), editor-insights +2 (S-006 timings, S-006 bots). **Tests (PC, S:\ls-agents\r2b5, slot2, own node_modules, the c13 test
+  binary loner_strike-0a533bfdbe859feb's serve_tools_dev over a game copy, Vite 5495):** tsc 0; editor-terrain + editor-ramp +
+  editor-insights **26/26** (large + small, old tests included); editor-coverage panels + keys + commands **282/282** (chromium);
+  the new specs on cut13's unfixed UI: 8/8 fail (S-004 "The 3D view stopped", S-005 stroke never ends, S-020 next point keeps 768,
+  ramp drag keeps moving, S-021 still "Editing", S-022 import hangs). us-english + i18n-check clean (2 new en keys, other languages
+  fall back to English). Shots looked at (Mac ~/loner-strike-bench/r2b5-shots, PC S:\ls-agents\r2b5\work\shots-full).
+  **Merge notes:** UI only; touches BotTestPanel.tsx and editor.css (one rule) beyond the review's list. EditorScene.tsx's own drags
+  (vertex, texture handles, measure...) still end only on pointerup; pointerHold.ts is there for them if wanted (not in B5's scope).
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
