@@ -301,6 +301,7 @@
     "loadFailed": "Couldn't load bot voices. Try again in a moment.",
     "liveTesting": "Testing this computer…",
     "livePaused": "Paused: the game is busy (frame time {{ms}} ms). Bots say pack lines until it calms down.",
+    "liveCardStopped": "Paused: the graphics card's voice model stopped working. Live lines stay paused until this game ends, and the next game tries the card again. Bots say pack lines and type the rest.",
     "pausedWhy": "While a game's frames are slow, making live lines could slow it more, so bots say pack lines and type the rest. Live lines come back by themselves once its frames are normal again for 30 seconds. The setting stays on.",
     "testAgain": "Test again",
     "testing": "Testing…",
