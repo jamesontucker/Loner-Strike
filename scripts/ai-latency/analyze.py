@@ -215,7 +215,7 @@ def main():
 
 def report(out, ev):
     def hop(name, a, b, rows):
-        v = [r[b] - r[a] for r in rows if a in r and b in r and r[b] >= r[a]]
+        v = [r[b] - r[a] for r in rows if r.get(a) is not None and r.get(b) is not None and r[b] >= r[a]]
         if v:
             print('  %-34s n=%2d  median %5d ms  p95 %5d ms' % (name, len(v), pct(v, 0.5), pct(v, 0.95)))
         return v
