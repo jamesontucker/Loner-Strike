@@ -17,6 +17,11 @@
 //!
 //! One request per connection, as tts_live.py took them:
 //!     SAY <tab> voice <tab> language <tab> text
+//!     SAY@<ms> <tab> voice <tab> language <tab> text
+//! SAY@<ms>: how long this game waits for the line (its gm_botvoice_live_wait, 2.5 to 4 s), the line's
+//! deadline here, kept within 500 ms and --wait; plain SAY (a plugin before 2.0) gets --wait. A line
+//! whose game closed the connection (it gave up and typed the line) is dropped, waiting or being made (so
+//! a client keeps its side open until the answer comes: a half-close reads as giving up).
 //! language: the game's code for the line's own language as bot chat wrote it ("en", "de", "pt-BR", "zh-TW":
 //! gm_botchat's folders), never guessed from the line's letters: German typed without umlauts is plain ASCII
 //! and still German. The model speaks en de es pt fr it ru zh ja ko; a line in any other language is answered
@@ -142,18 +147,17 @@ struct Speaker {
 }
 
 impl Speaker {
-    /// The answer line for one request (without its newline), and a note for the log
-    fn answer(&self, asked: &str, at: Instant, wait: Duration) -> (String, String) {
+    /// The answer line for one request (without its newline), and a note for the log. `wait`: --wait,
+    /// the most a game waits; `gone`: the game that asked closed the connection (nobody would hear it).
+    fn answer(&self, asked: &str, at: Instant, wait: Duration, gone: &(dyn Fn() -> bool + Sync)) -> (String, String) {
         let asked = asked.trim_end_matches(['\r', '\n']);
         if asked == "PING" {
             return ("OK\tpong".into(), String::new());
         }
         let f: Vec<&str> = asked.splitn(4, '\t').collect();
-        if f.len() < 4 || (f[0] != "SAY" && f[0] != "TEST") {
+        let Some(wait) = f.first().and_then(|w| line_wait(w, wait)).filter(|_| f.len() == 4) else {
             return ("ERR\tbad request".into(), "bad request".into());
-        }
-        // (the speed test: the line's real time, however long, up to 30 s)
-        let wait = if f[0] == "TEST" { Duration::from_secs(30) } else { wait };
+        };
         let Some(v) = self.voices.get(f[1]) else {
             return ("ERR\tno such voice".into(), format!("no voice {}", f[1]));
         };
@@ -172,13 +176,16 @@ impl Speaker {
         }
         let deadline = at + wait.saturating_sub(Duration::from_millis(150));
         // (waited for another line: not started when it can't be done in time)
-        let Some(guard) = self.turns.take(turns::size_of(&said), deadline) else {
+        let Some(guard) = self.turns.take_unless(turns::size_of(&said), deadline, gone) else {
+            if gone() {
+                return ("ERR\tgone".into(), format!("{}: the game stopped waiting", f[1]));
+            }
             return ("ERR\tbusy".into(), format!("{}: busy", f[1]));
         };
         let started = Instant::now();
         let instruct = format!("{}{}", lines::mood(&format!("{text} {said}")), lines::PACE);
         let seed0 = (at.elapsed().as_nanos() as i64 ^ 0x5DEECE66D) & 0x7FFF_FFFF;
-        let stop = move || Instant::now() >= deadline;
+        let stop = move || Instant::now() >= deadline || gone();
         let takes: Vec<Result<Vec<f32>, String>> = std::thread::scope(|s| {
             let hs: Vec<_> = (0..self.takes)
                 .map(|k| {
@@ -192,6 +199,9 @@ impl Speaker {
         });
         drop(guard);
         let made = started.elapsed();
+        if gone() {
+            return ("ERR\tgone".into(), format!("{}: the game stopped waiting after {} ms", f[1], made.as_millis()));
+        }
         let mut best: Option<(f32, Vec<f32>)> = None;
         let mut why = String::new();
         for t in takes {
@@ -223,6 +233,33 @@ impl Speaker {
             }
             Err(e) => (format!("ERR\t{e}"), format!("{}: {e}", f[1])),
         }
+    }
+}
+
+/// How long a request's line may take, from its command word: SAY@<ms> (the game's own wait, within
+/// 500 ms and `ceiling`, --wait), SAY (`ceiling`: a plugin from before the game said its wait), TEST (the
+/// app's speed test: the line's real time, however long, up to 30 s). None: not a request.
+fn line_wait(word: &str, ceiling: Duration) -> Option<Duration> {
+    match word {
+        "SAY" => Some(ceiling),
+        "TEST" => Some(Duration::from_secs(30)),
+        w => {
+            let ms = w.strip_prefix("SAY@")?;
+            // (a wait it can't read: the ceiling, as from an older plugin, never the line refused)
+            let ms = ms.parse::<u64>().map_or(ceiling.as_millis() as u64, |m| m.clamp(500, (ceiling.as_millis() as u64).max(500)));
+            Some(Duration::from_millis(ms))
+        }
+    }
+}
+
+/// The game that asked has closed the connection: it gave up on the line (and typed it). Its stream is
+/// non-blocking while the line is made, so this never waits: nothing to read is "still there".
+fn client_gone(c: &std::net::TcpStream) -> bool {
+    let mut b = [0u8; 1];
+    match c.peek(&mut b) {
+        Ok(0) => true,
+        Ok(_) => false,
+        Err(e) => !matches!(e.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted | std::io::ErrorKind::TimedOut),
     }
 }
 
@@ -303,14 +340,14 @@ fn main() {
     if let Some(first) = sp.voices.keys().min().cloned() {
         let warm: &[&str] = if on_card { &["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] } else { &["okay."] };
         for l in warm {
-            let _ = sp.answer(&format!("SAY\t{first}\ten\t{l}"), Instant::now(), Duration::from_secs(60));
+            let _ = sp.answer(&format!("SAY\t{first}\ten\t{l}"), Instant::now(), Duration::from_secs(60), &|| false);
         }
     }
     if a.port == 0 {
         let mut out = std::io::stdout().lock();
         for l in std::io::stdin().lock().lines() {
             let Ok(l) = l else { break };
-            let (ans, note) = sp.answer(&l, Instant::now(), a.wait);
+            let (ans, note) = sp.answer(&l, Instant::now(), a.wait, &|| false);
             if !note.is_empty() {
                 eprintln!("ls-tts: {note}");
             }
@@ -333,10 +370,14 @@ fn main() {
         std::thread::spawn(move || {
             let at = Instant::now();
             let Some(l) = read_asked(&c) else { return };
-            let (ans, note) = sp.answer(&l, at, wait);
+            // (looked at while the line waits and is made: a game that gave up has closed it)
+            let watched = c.set_nonblocking(true).is_ok();
+            let gone = || watched && client_gone(&c);
+            let (ans, note) = sp.answer(&l, at, wait, &gone);
             if !note.is_empty() {
                 eprintln!("ls-tts: {note}");
             }
+            let _ = c.set_nonblocking(false);
             let _ = c.set_write_timeout(Some(Duration::from_millis(1000)));
             let _ = c.write_all(format!("{ans}\n").as_bytes());
         });
@@ -366,6 +407,49 @@ fn read_asked(c: &std::net::TcpStream) -> Option<String> {
             }
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
             Err(_) => return None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// S-025: the game's own wait from SAY@<ms>, within 500 ms and --wait; plain SAY is --wait as before
+    #[test]
+    fn a_line_waits_as_long_as_its_game_does() {
+        let ceiling = Duration::from_millis(4000);
+        assert_eq!(line_wait("SAY", ceiling), Some(ceiling));
+        assert_eq!(line_wait("SAY@2500", ceiling), Some(Duration::from_millis(2500)));
+        assert_eq!(line_wait("SAY@9000", ceiling), Some(ceiling), "never past --wait");
+        assert_eq!(line_wait("SAY@100", ceiling), Some(Duration::from_millis(500)), "never under 500 ms");
+        assert_eq!(line_wait("SAY@", ceiling), Some(ceiling), "a wait it can't read: --wait");
+        assert_eq!(line_wait("SAY@2.5", ceiling), Some(ceiling));
+        assert_eq!(line_wait("TEST", ceiling), Some(Duration::from_secs(30)));
+        for bad in ["", "say", "SAYX", "TEST@100", "PING@1"] {
+            assert_eq!(line_wait(bad, ceiling), None, "{bad}");
+        }
+        // (--wait under 500 ms can't happen (args clamps it), but the clamp holds anyway)
+        assert_eq!(line_wait("SAY@300", Duration::from_millis(400)), Some(Duration::from_millis(500)));
+    }
+
+    /// S-025: a game that closed the connection is seen at once; one still waiting is not
+    #[test]
+    fn a_game_that_hung_up_is_seen() {
+        use std::net::{TcpListener, TcpStream};
+        let l = TcpListener::bind(("127.0.0.1", 0)).unwrap();
+        let mut client = TcpStream::connect(l.local_addr().unwrap()).unwrap();
+        let (server, _) = l.accept().unwrap();
+        client.write_all(b"SAY@2500\tv\ten\thi\n").unwrap();
+        let asked = read_asked(&server).unwrap();
+        assert!(asked.starts_with("SAY@2500\t"));
+        server.set_nonblocking(true).unwrap();
+        assert!(!client_gone(&server), "still waiting");
+        drop(client);
+        let until = Instant::now() + Duration::from_secs(5);
+        while !client_gone(&server) {
+            assert!(Instant::now() < until, "a closed connection was never seen");
+            std::thread::sleep(Duration::from_millis(10));
         }
     }
 }

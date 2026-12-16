@@ -475,6 +475,7 @@ fn vals(e: &Entry, w: &Want) -> Vec<(&'static str, String)> {
         ("MEMMAX", MEM_MAX_MB.to_string()),
         ("REV", UNIT_REV.to_string()),
         ("READY", READY_WAIT_S.to_string()),
+        // (ls-tts's --wait, the ceiling: the game sends its own wait with each line, SAY@<ms>)
         ("WAITMS", local::WAIT_MAX_MS.to_string()),
         ("USABLE", local::USABLE_MS.to_string()),
         ("WORSE", format!("{FRAMES_WORSE_MS:.1}")),

@@ -275,7 +275,9 @@ fn start(key: &str, card_down: bool) -> Result<Running, String> {
     let mut cmd = crate::sys::command(&exe);
     cmd.arg("--talker").arg(file_path(&TALKER)).arg("--codec").arg(file_path(&CODEC)).arg("--voices").arg(pack::folder());
     cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
-    // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor)
+    // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor.
+    // --wait is the ceiling: each game sends its own wait with the line, SAY@<ms>, so ls-tts schedules and
+    // gives up by what that game really waits, 2.5 to 4 s; a plugin from before 2.0 gets the ceiling)
     cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &WAIT_MAX_MS.to_string()]);
     cmd.arg("--parent-stdin");
     let log = pack::dir().join("ls-tts.log");
