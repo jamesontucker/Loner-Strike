@@ -143,6 +143,34 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   fall back to English). Shots looked at (Mac ~/loner-strike-bench/r2b5-shots, PC S:\ls-agents\r2b5\work\shots-full).
   **Merge notes:** UI only; touches BotTestPanel.tsx and editor.css (one rule) beyond the review's list. EditorScene.tsx's own drags
   (vertex, texture handles, measure...) still end only on pointerup; pointerHold.ts is there for them if wanted (not in B5's scope).
+- **fix-r2-b6-120 tip 5e18a43f4 (B6 agent, review r2: editor/compile backend + MCP policy; for c13)** (4 commits on cut13-120 c60a17632;
+  app only; merges cleanly with cut13-120 075a140e9, B7's routes.rs included). **ce52dd3f2 S-015** compile_profile_save with replace,
+  and app_call /api/tools/compile/profiles/save with replace, now ask when it would save over one of the person's own profiles, naming
+  it (compileprofiles::yours_named, trimmed + any case like save_in; decide() block right after R-039; SHOWN line; the tool is Risky
+  and asks before posting). **bb1fa0b54 S-019** Try it with bots: claim() checks "running" and stores the new Run (and clears STOP)
+  under one hold of RUN, so two starts can't both pass. **f4005795a S-018** terrain write_stroke(): a drag step also rewrites every
+  piece the stroke reached, so corners back at their start height put earlier-step pieces back (callers: tools/editor.rs sculpt,
+  compile_terrain.rs, terrain tests). **5e18a43f4 S-017 (coordinator's decision):** truth first - SDHLT 1.3.1 source (csg.h
+  `DEFAULT_CLIPTYPE clip_simple //clip_legacy`) and PC compiles (S:\ls-agents\r2b6\truth): no entity -> `clip hull type [ simple ]
+  [ simple ]` (in use, default); an entity that sets only the stages -> **smallest** (a missing key is 0); the usage text's "legacy
+  (default)" is stale. The c13 code already filled cliptype 2, so collision didn't change for unset keys, but the fgd/panel/-cliptype
+  help said Legacy was the default (picking "Legacy (default)" changed collision) and other unset keys did change the compile: RAD
+  sparse 0 = no vismatrix (default sparse), verbose/estimate/noopt/wadautodetect/circus reset to 0, and the entity's smooth is read but
+  never used by RAD 1.3.1. **Fix:** param_fill gives every key a stage reads whether set or not the value that stage would use without
+  the entity (profile switch or SDHLT default; verbose "2" = each stage keeps its own; nocliphull "2" = BSP keeps its own -noclip;
+  estimate on by default only for the Linux build); the entity's smooth becomes RAD -smooth; compiler.fgd cliptype Default 2 "Simple"
+  (no choice labeled default), noclipeconomy Default 0 "No", each key's help says what Default means; -cliptype help says simple is the
+  default; new Msg key tools.compileProfiles.paramsBadSmooth (server.json). **Tests (PC slot4, -j 2, below normal, LF clone):** new
+  saving_over_your_own_compile_profile_asks, saving_over_a_profile_is_found_by_its_saved_name, only_one_bot_run_at_a_time,
+  corners_back_at_their_start_height_put_their_pieces_back, map_params_left_out_keep_the_compile_as_it_would_be,
+  map_params_smooth_reaches_rad, compiler_fgd_defaults_are_what_the_compile_uses - all ok. Full suite 2170 passed, 6 failed = the 5
+  known + safety::hooks_keep_into_the_app_store (a parallel-run race on the shared store; passes alone, safety untouched).
+  mcp_route_coverage ok; every_question_shows_what_its_route_acts_on, every_route_has_an_explicit_policy ok. **Merged with 075a140e9:**
+  mcp::/compileprofiles/fgd/terrain/bottest/career 417 passed, 0 failed; coverage ok; i18n-rust --check and us-english-check clean.
+  **Real compile** (opt-in real_compile_map_params_keep_the_compile, F:\ls-dev\hlcopy + bundled SDHLT): with and without an entity that
+  only turns VIS off, CSG/BSP/RAD print the same settings and build byte-identical clipnodes, for Normal and for
+  `-cliptype precise -clipeconomy` + `-vismatrix normal`. Found on the way: **SDHLT's BSP with 2+ threads orders clipnodes differently
+  run to run** (same map: 3 different lumps), so that test uses one thread.
 - **Installed:** cut13-120 **24b28e9a1**, package exe **E457D0A9C25B** (S:\ls-agents\integration\inst-c13), brain **brain-cut13 F5AD12AC0C71**
   (ls-120cut13 82312fc0) in the game and the tester; Play outdated [], tester running outdated [] (one core pass applied); helpers
   from inst-c13 (ls-voice-vk, ls-intent-vk, ls-tts-vk). Backup **F:\ls-dev\backup-before-c13-20261215-184949**; **rollback:**
