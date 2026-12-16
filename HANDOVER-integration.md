@@ -2275,6 +2275,24 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
     LD_LIBRARY_PATH reaches host programs (update-desktop-database fails on Arch); H2 "Can't reach Loner-Strike" during a new
     server's setup; U3 Remove everything leaves 83 files in the game (nav pack, map assets, userconfig.cfg); H1, W1, D1, U2, U4.
     The app still installs the ls30 brain (foundation.rs), not cs-c13.so.
+  - **c13 Linux round 2: every open finding fixed (for c13).** linuxapp13-120 rebased on cut13-120 b1f84211d; tip **09db37627**
+    (fad4ff4ea + 09db37627 on top of the round-1 commits). **H3** navpack runs at once when kicked (game folder added, setup of the
+    player's game done), looks every minute for a game newly set up, retries in 15 min not 6 h, only set-up games; servers::
+    send_new_navs puts new navs into running servers after SETTLE and gamemodes.sma reloads a map whose nav arrived with no bot
+    learning it. **A4** sys::host_command/command/guarded_command strip the AppImage's env (and start children in ~), 91 spawn
+    sites, LD_LIBRARY_PATH from sys::host_var. **U4/W1** linuxdesktop.rs: only the AppImage registers loner-strike:// (its own entry,
+    icon, xdg-mime) with host programs; a package start removes stale per-user handlers; Remove everything unregisters; prgname
+    Loner-Strike (packages, StartupWMClass) or loner-strike-appimage. **H2** a server being set up answers /api/state "setting
+    up" (200). **U3** map store hands shared files over; navpack.json ledger + set-aside originals; record navs_before; full removal
+    removes learned navs (stock/removed maps) and our userconfig.cfg blocks. **U2** no writes into the app's folders while removing,
+    retried, again at quit. **H1** Host "Set up Loner-Strike first". **D1** diagnostics System line. **Gates:** PC slot cargo
+    **2155 passed, only the 5 known**, mcp_route_coverage passes; tsc 0; Playwright archbench-c13 (new) + winbench-c13 **16/16**;
+    gamemodes.sma compiles; Linux release build OK. **Arch (final bundles from 09db37627, AppImage f0c19d07…, .deb f983a6ec…):** H3
+    de_dust2.nav 47 s after setup started, the running-server reload logged and 9 bots with the pack's nav; A4 browser/server/
+    amxxpc envs clean; H2, H1, U1-U4, W1 (AppImage taskbar icon; package title bar, its taskbar tile blank until plasmashell restart
+    = Plasma's icon cache), D1 verified; after Remove everything only the player's 3 files of 23,504 stay. README round 2 section in
+    ~/loner-strike-bench/linux-c13. **New, not fixed (all platforms): P1** CORE_MODES lacks "practice", so a fresh setup never lays
+    practice.cfg/practice.plugins.ini and modes.ini has no Practice line (Play > Practice starts mode practice).
 
 - **c13 review fixes: fix3-120** (Batch 3, Linux hosting/upgrade/sandbox: R-013, R-014, R-015, R-016, R-046, R-048; fix3 agent
   2026-12-14). Branch **fix3-120 4a9540ce4** off cut12-120 2d769c6f6 (11 commits, local; worktree ~/loner-strike-fix3; PC tree
