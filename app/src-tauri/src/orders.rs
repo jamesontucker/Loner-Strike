@@ -111,6 +111,35 @@ struct Runner {
     runs_on: Option<String>,
     /// the graphics card build didn't start, or found no card: the processor one until the app restarts
     no_card: bool,
+    /// when ls-intent, once ready, ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
+    deaths: Vec<Instant>,
+}
+
+/// How often a ready ls-intent that ends by itself (a card driver that lost the device) is started again
+/// within 10 minutes before it's given up on until no game wants it (as ls-tts, botvoice/live.rs)
+const RESTARTS_MAX: usize = 3;
+
+/// The running ls-intent ended by itself: a ready one is started again (the games get no order model's
+/// address meanwhile and read orders the usual way), a card build that went down twice as the processor
+/// build; one that never got ready, or kept ending, is given up on
+fn reap_ended(r: &mut Runner, now: Instant) {
+    let Some(x) = r.run.as_mut() else { return };
+    if matches!(x.child.try_wait(), Ok(None)) {
+        return;
+    }
+    let (was_ready, on_card) = (x.ready, x.on_card);
+    r.run = None;
+    r.runs_on = None;
+    r.deaths.retain(|t| now.duration_since(*t) < Duration::from_secs(600));
+    if was_ready && r.deaths.len() < RESTARTS_MAX {
+        r.deaths.push(now);
+        if on_card && r.deaths.len() >= 2 {
+            r.no_card = true;
+        }
+        crate::hostwatch::mark("ls-intent ended by itself: started again");
+    } else {
+        r.failed = true;
+    }
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -458,11 +487,9 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
             r.runs_on = None;
         }
         let mut probe = None;
+        reap_ended(r, Instant::now());
         if let Some(x) = r.run.as_mut() {
-            if !matches!(x.child.try_wait(), Ok(None)) {
-                r.run = None;
-                r.failed = true;
-            } else if !x.ready {
+            if !x.ready {
                 probe = Some((x.port, x.started));
             }
         }
@@ -746,6 +773,60 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // (a stand-in for ls-intent that waits until it's killed)
+    fn sleeper() -> Child {
+        let mut c = if cfg!(windows) {
+            let mut c = std::process::Command::new("cmd");
+            c.args(["/c", "ping -n 60 127.0.0.1 >NUL"]);
+            c
+        } else {
+            let mut c = std::process::Command::new("sleep");
+            c.arg("60");
+            c
+        };
+        c.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+        c.spawn().expect("a stand-in process")
+    }
+
+    fn killed(ready: bool, on_card: bool) -> Running {
+        let mut child = sleeper();
+        child.kill().unwrap();
+        child.wait().unwrap();
+        Running { child, port: 1, file: PathBuf::from("m.gguf"), ready, started: Instant::now(), on_card }
+    }
+
+    #[test]
+    fn ls_intent_that_dies_mid_session_is_started_again() {
+        let now = Instant::now();
+        let mut r = Runner::default();
+        // (still running: left alone)
+        let mut alive = sleeper();
+        r.run = Some(Running { child: sleeper(), port: 1, file: PathBuf::from("m.gguf"), ready: true, started: now, on_card: true });
+        reap_ended(&mut r, now);
+        assert!(r.run.is_some());
+        let _ = r.run.take().map(|mut x| x.child.kill());
+        let _ = alive.kill();
+        // ready and ended by itself (a GPU fault): started again, the card build twice down -> the processor
+        r.run = Some(killed(true, true));
+        reap_ended(&mut r, now);
+        assert!(r.run.is_none() && !r.failed && !r.no_card && r.deaths.len() == 1);
+        r.run = Some(killed(true, true));
+        reap_ended(&mut r, now);
+        assert!(!r.failed && r.no_card);
+        r.run = Some(killed(true, false));
+        reap_ended(&mut r, now);
+        assert!(!r.failed && r.deaths.len() == 3);
+        // the fourth in 10 minutes: given up on
+        r.run = Some(killed(true, false));
+        reap_ended(&mut r, now);
+        assert!(r.failed);
+        // never ready: given up on at once
+        let mut r2 = Runner::default();
+        r2.run = Some(killed(false, false));
+        reap_ended(&mut r2, now);
+        assert!(r2.failed && r2.deaths.is_empty());
+    }
 
     /// A stand-in for ls-intent (start() runs it instead of looking for the real one)
     pub(super) static STUB_EXE: Mutex<Option<PathBuf>> = Mutex::new(None);
