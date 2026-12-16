@@ -37,6 +37,15 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   count. Test voice::tests::server_voice_that_dies_mid_session_is_started_again (a stand-in killed 4 times, and 10 min on). Cargo on the
   branch: **2164 passed, only the 5 known** (all three restart tests ok). Not installed (goes in with the review fixes); NSIS waits for the
   release candidate.
+- **Review round 2 (~/loner-strike-bench/REVIEW-2.0-r2.md) fixes, merged --no-ff:** B3 fix-r2-b3-120 76f21ccc9 -> **5897fc972** (AI/voice
+  runtime: S-007, S-008, S-024, S-025 ls-tts side, S-026); **B3's CPU gates (5897fc972)**: tts-agent tests 24/24 and voice-agent 36/36
+  (c13\sidetests.cmd, release builds), plugins 36/37, install-built 105/47/0, tsc 0, cargo 2169 passed / only the 5 known, MCP + career
+  files pass, Playwright fake 906 passed (the 12 deck), deck 12/12, walkthroughs 75/75, site 24/24. Then B4 fix-r2-b4-120 774f998bd ->
+  9cfb26bb8 (plugins: S-027/S-029, S-028, S-009, S-030, S-031, S-032, S-025 plugin side), B7 fix-r2-b7-120 fa58e6f38 -> 075a140e9 (Career +
+  co-op), B1 fix-r2-b1-120 73d6b2b9c -> b7a18d75c (NSIS: its VM test still to come, no final NSIS before it), safetytest-120 ac6f69d1a ->
+  5300e2481 (safety::hooks_keep_into_the_app_store failed now and then in the full suite: the hooks use the app-wide store and other tests
+  switch it (use_game) or keep into it meanwhile; in tests store() returns a thread's own store when set, and this test sets its own), B6
+  fix-r2-b6-120 4955fd0ce -> 704947bd0 (editor backend + MCP with the entity priority cap). All clean merges.
 - **fix-r2-b3-120 tip 76f21ccc9 (B3 agent, review r2: AI and voice runtime; for c13)** (6 commits on cut13-120 c60a17632; app only, no
   plugin change). **S-007** a755ece34: only the first speed test since the owner switched Live lines on can switch them off (a fallback
   test only records its time); the card's ls-tts that stops while a game is hosted gives way to the processor build only when the
