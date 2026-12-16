@@ -726,7 +726,15 @@ struct Runs {
     pending: HashMap<String, u64>,
     /// the last waiter's number
     waiters: u64,
+    /// when each server's ls-voice ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
+    deaths: HashMap<String, Vec<Instant>>,
+    /// servers whose ls-voice ended by itself and is to be started again (watch() does it)
+    restart: std::collections::HashSet<String>,
 }
+
+/// How often a server's ls-voice that ends by itself (a card driver that lost the device, an out-of-memory
+/// kill) is started again within 10 minutes before it's left for a person to turn off and on
+const RESTARTS_MAX: usize = 3;
 
 impl Runs {
     /// A new waiter for a server's voice, unless it's running or already waited for.
@@ -766,19 +774,58 @@ fn alive(r: &mut Runs, id: &str) -> bool {
         Some(p) => match p.child.try_wait() {
             Ok(None) => true,
             _ => {
-                if let Some(p) = r.procs.remove(id) {
-                    sys::untie(p.child.id());
-                    // (the card's build gone within a minute: it couldn't use the card)
-                    if p.card && p.started.elapsed() < Duration::from_secs(60) {
-                        card_build_failed();
-                    }
-                }
-                r.errors.insert(id.into(), "Voice stopped by itself. Its log below may say why. Turn it off and on again to restart it.".into());
+                ended(r, id, Instant::now());
                 false
             }
         },
         None => false,
     }
+}
+
+/// A server's ls-voice ended by itself: started again by watch() (the card's build gone within a minute
+/// couldn't use the card: the processor's next), up to RESTARTS_MAX in 10 minutes; after that it waits for
+/// a person to turn it off and on. Meanwhile the server hears no voice and its bots take typed orders.
+fn ended(r: &mut Runs, id: &str, now: Instant) {
+    if let Some(p) = r.procs.remove(id) {
+        sys::untie(p.child.id());
+        if p.card && now.duration_since(p.started) < Duration::from_secs(60) {
+            card_build_failed();
+        }
+    }
+    let deaths = r.deaths.entry(id.into()).or_default();
+    deaths.retain(|t| now.duration_since(*t) < Duration::from_secs(600));
+    if deaths.len() < RESTARTS_MAX {
+        deaths.push(now);
+        r.restart.insert(id.into());
+        r.errors.insert(id.into(), "Voice stopped by itself and is starting again.".into());
+    } else {
+        r.restart.remove(id);
+        r.errors.insert(id.into(), "Voice stopped by itself. Its log below may say why. Turn it off and on again to restart it.".into());
+    }
+}
+
+/// Keeps the voice of the servers on this computer running: one that ended by itself is noticed (every
+/// 5 s, whether or not anyone looks at its page) and started again.
+pub fn watch() {
+    std::thread::spawn(|| loop {
+        std::thread::sleep(Duration::from_secs(5));
+        let here: Vec<Entry> = servers::load().into_iter().filter(|e| e.remote.is_none() && e.voice.enabled).collect();
+        let due: Vec<Entry> = with_runs(|r| {
+            for e in &here {
+                alive(r, &e.id);
+            }
+            // (turned off, or its server stopped: nothing to start again)
+            r.restart.retain(|id| here.iter().any(|e| e.id == *id && servers::running(id)));
+            here.iter().filter(|e| r.restart.contains(&e.id) && !r.pending.contains_key(&e.id)).cloned().collect()
+        });
+        for e in due {
+            with_runs(|r| r.restart.remove(&e.id));
+            crate::hostwatch::mark("ls-voice ended by itself: started again");
+            if let Err(err) = start(&e) {
+                with_runs(|r| r.errors.insert(e.id.clone(), err));
+            }
+        }
+    });
 }
 
 /// Called when a server on this computer has just been started: voice follows once it's up.
@@ -937,6 +984,8 @@ pub fn stop(e: &Entry) {
     let child = with_runs(|r| {
         r.errors.remove(&e.id);
         r.pending.remove(&e.id);
+        r.restart.remove(&e.id);
+        r.deaths.remove(&e.id);
         r.procs.remove(&e.id).map(|p| p.child)
     });
     // the engine stops sending voice: through gm_extras' file channel, not RCON (its password would
@@ -1365,6 +1414,53 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // (a stand-in for ls-voice that waits until it's killed)
+    fn sleeper() -> Child {
+        let mut c = if cfg!(windows) {
+            let mut c = std::process::Command::new("cmd");
+            c.args(["/c", "ping -n 60 127.0.0.1 >NUL"]);
+            c
+        } else {
+            let mut c = std::process::Command::new("sleep");
+            c.arg("60");
+            c
+        };
+        c.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        c.spawn().expect("a stand-in process")
+    }
+
+    #[test]
+    fn server_voice_that_dies_mid_session_is_started_again() {
+        let mut r = Runs::default();
+        // (running: left alone)
+        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+        assert!(alive(&mut r, "s1") && r.restart.is_empty());
+        // killed: noticed, to be started again (watch() does it), said so on its page
+        for n in 1..=RESTARTS_MAX {
+            if n > 1 {
+                r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+            }
+            let p = r.procs.get_mut("s1").unwrap();
+            p.child.kill().unwrap();
+            p.child.wait().unwrap();
+            assert!(!alive(&mut r, "s1"));
+            assert!(r.restart.contains("s1") && r.deaths["s1"].len() == n, "death {n}");
+            assert!(r.errors["s1"].contains("starting again"));
+            r.restart.remove("s1");
+        }
+        // one more within 10 minutes: left for a person to turn off and on
+        r.procs.insert("s1".into(), Proc { child: sleeper(), card: false, started: Instant::now() });
+        let p = r.procs.get_mut("s1").unwrap();
+        p.child.kill().unwrap();
+        p.child.wait().unwrap();
+        assert!(!alive(&mut r, "s1"));
+        assert!(!r.restart.contains("s1") && r.errors["s1"].contains("Turn it off and on again"));
+        // ten minutes on, a death is started again
+        let later = Instant::now() + Duration::from_secs(601);
+        ended(&mut r, "s1", later);
+        assert!(r.restart.contains("s1") && r.deaths["s1"].len() == 1);
+    }
 
     /// 2.0 security review: each speech model comes from one fixed commit of whisper.cpp's repo (its
     /// sha256 decides anyway; a moved "main" would only stop the download)

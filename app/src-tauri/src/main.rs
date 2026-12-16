@@ -230,6 +230,8 @@ fn main() {
             botvoice::linux::watch();
             // Play voice: the host's microphone, only while it's on and the game hosts a map
             playvoice::watch(state.clone());
+            // voice commands on the servers here: one whose ls-voice ended by itself is started again
+            voice::watch();
             // the overlay, asked for from inside the game (say /overlay, or a key bound to ls_overlay)
             overlay::watch(state.clone());
             // AI agents (MCP), if turned on in Settings
