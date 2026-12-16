@@ -97,7 +97,8 @@ test("sprites and sounds: decoded pictures, animated preview, play, facts, placi
   // sounds
   await tab(cb, "Sounds").click();
   await expect(tiles.first()).toBeVisible({ timeout: 20000 });
-  await cb.getByRole("searchbox", { name: "Search" }).fill("ambience");
+  // (the ambience folder: a game with mods has other files named ambience, e.g. zombie_plague/ambience.wav)
+  await cb.getByRole("searchbox", { name: "Search" }).fill("ambience/");
   await tiles.first().click();
   await expect(details).toContainText(/kHz/);
   await expect(tiles.first().getByRole("button", { name: /^Play / })).toBeVisible();

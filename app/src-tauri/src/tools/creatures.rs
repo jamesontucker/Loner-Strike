@@ -3144,10 +3144,20 @@ pub fn used_by(ini: &str, waves: &str, maps: &[(String, Vec<String>)], modes: &[
             add(t, User { kind: "mode", name: name.clone(), id: id.clone() });
         }
     }
-    for w in parse_waves(waves) {
+    let mut sets = parse_waves(waves);
+    // Last Stand with no [laststand] of its own plays its built-in round table (a new player's
+    // game: waves.ini holds only its header until Creature Studio saves a set)
+    if !sets.iter().any(|w| w.mode == "laststand") {
+        sets.push(laststand_default());
+    }
+    for w in sets {
         let mut types: BTreeSet<String> = w.rows.iter().flat_map(|r| r.mix.iter().filter(|(_, n)| *n > 0).map(|(t, _)| t.clone())).collect();
         if !w.own_rounds && !w.boss.is_empty() && w.boss_every > 0 {
             types.insert(w.boss.to_ascii_lowercase());
+        }
+        // Last Stand keeping its own rounds: its hound packs, snark swarms and bosses
+        if w.own_rounds && w.mode == "laststand" {
+            types.extend(ROUND_EXTRAS.iter().map(|r| r.0.to_string()));
         }
         let name = if w.mode == "laststand" { "Last Stand's waves".to_string() } else { format!("{}'s waves", w.mode) };
         for t in types {
@@ -4077,6 +4087,14 @@ mod tests {
         assert_eq!(names("my_runner"), vec!["map:ls_test", "waves:Last Stand's waves"]);
         assert_eq!(names("runner"), vec!["map:ls_test", "waves:Last Stand's waves"], "the chain reaches the built-in");
         assert_eq!(names("jo.ghoul"), vec!["mode:Horde"]);
+        assert!(names("hound").is_empty(), "this [laststand] has no rounds of its own");
+        // no [laststand] (a new game's waves.ini is only its header): the mode's own round table
+        let u = used_by(ini, "; waves.ini: header only\n", &[], &[]);
+        let names = |t: &str| u.get(t).map(|v| v.iter().map(|x| format!("{}:{}", x.kind, x.name)).collect::<Vec<_>>()).unwrap_or_default();
+        for t in ["zombie", "runner", "stukabat", "hound", "boss"] {
+            assert_eq!(names(t), vec!["waves:Last Stand's waves"], "{t}");
+        }
+        assert!(names("turret").is_empty() && names("headcrab").is_empty());
         // the editor: ls_creature and ls_wave_spawner names, unknown ones flagged
         let mut doc = crate::editor::doc::MapDocument::default();
         let mut e = crate::editor::doc::Entity::new("ls_creature");
