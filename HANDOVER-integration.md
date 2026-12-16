@@ -62,7 +62,14 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   playtest_refuses_a_missing_sprite. (4) spec, environment: the sounds search reads "ambience/" (hl13 has zombie_plague/ambience.wav).
   Still open: small-only right-click on a Content Browser tile (editor-content-import Show in Explorer, editor-content models Find uses):
   at 1024x680 the tile sits mostly under the dock's edge; on Windows Chromium the contextmenu lands on the section, not the tile
-  (diagnostic zz-c13-cbmenu, not committed). studio-v3 "map markers" WebKit only: HTML5 drag onto the React Flow pane (WebKit tooling).
+  (diagnostic zz-c13-cbmenu, not committed): .p5-cb-main was 4 px tall; tiles keep 150 px and the panel scrolls; both pass, screenshots checked. studio-v3 "map markers" WebKit only: HTML5 drag onto the React Flow pane (WebKit tooling).
+- **Voice gate g6 (plugins A3E94E2CC968, 11:35-11:53, NOT quiet: my cargo + Playwright overlapped Mg6/Bog6):** 0 silent in Mg6/Bog6/Rnog6;
+  first answer median 2.21 s / 2.15 s / 1.16 s, but typed first answers 1/6, 6/12, 3/7 (g5: 1/10, 1/14, 1/7). Root cause found: gm_botvoice's
+  talk credit dropped by 1 for every pack line said, the later takers' ack=2 phrases too (which never add credit), so with every taker
+  answering the credit went negative and the next first answers were typed. **voicecredit-120 e8f9a6404 -> 9208d925f** (compiles clean).
+  Mg6 AI replies also timed out at 5 s (g5: 143 ms median) - recheck in the quiet gate.
+- **Coordinator rule (2026-12-16 ~12:00):** no cargo or Playwright of mine on the PC while any voice gate runs. F:\gpu-lock left free for the
+  AI-langs agent's Full-model check. Next: AI-langs tip + B8 merged, then ONE quiet voice gate (Mg/Bo/Rno + a non-English AI reply check).
 - **fix-r2-b3-120 tip 76f21ccc9 (B3 agent, review r2: AI and voice runtime; for c13)** (6 commits on cut13-120 c60a17632; app only, no
   plugin change). **S-007** a755ece34: only the first speed test since the owner switched Live lines on can switch them off (a fallback
   test only records its time); the card's ls-tts that stops while a game is hosted gives way to the processor build only when the
