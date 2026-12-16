@@ -272,10 +272,23 @@ test("a point drag lost to another window or the system stops dragging (S-005)",
     // (the second point's handle: where it was clicked; each round puts it back)
     const at = { x: top.x + top.width * 0.7, y: top.y + top.height * 0.6 };
     const y0 = await y(2).inputValue();
-    await page.mouse.move(at.x, at.y);
-    await page.mouse.down();
-    await page.mouse.move(at.x, at.y + 40, { steps: 5 });
-    await expect(y(2)).not.toHaveValue(y0);
+    // (the handle sits on the grid point nearest the click: a pixel or two off at a small window;
+    // a press that misses it drags nothing and adds no point, so try round it)
+    let held = false;
+    for (const [dx, dy] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2], [3, 3], [-3, -3], [3, -3], [-3, 3]]) {
+      await page.mouse.move(at.x + dx, at.y + dy);
+      await page.mouse.down();
+      await page.mouse.move(at.x + dx, at.y + dy + 40, { steps: 5 });
+      await page.waitForTimeout(150);
+      if ((await y(2).inputValue()) !== y0) {
+        at.x += dx;
+        at.y += dy;
+        held = true;
+        break;
+      }
+      await page.mouse.up();
+    }
+    expect(held, "a press on the second point's handle drags it").toBe(true);
     const y1 = await y(2).inputValue();
     await page.evaluate(
       ([how, px, py]) => {

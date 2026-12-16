@@ -45,7 +45,10 @@ test("Timeline: a key drag lost mid-way stops there as one undo step", async ({ 
   const dir = process.env.LS_SHOTS;
   await page.screenshot({ path: dir ? `${dir}/lost-timeline-${page.viewportSize()!.width}.png` : info.outputPath("lost-timeline.png") });
   // one undo step puts it back
-  await page.getByRole("button", { name: "Undo", exact: true }).first().click();
+  // (a small window folds Undo into More)
+  const undo = page.getByRole("button", { name: "Undo", exact: true }).first();
+  if (!(await undo.isVisible())) await page.getByTestId("studio-more").click();
+  await undo.click();
   await expect.poll(cx).toBe(x0);
   expect(errors, errors.join("\n")).toEqual([]);
 });
