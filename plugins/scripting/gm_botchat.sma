@@ -7106,6 +7106,28 @@ bool:called_by(const msg[], const part[])
 	return equal(msg, part, l) && (msg[l] == ',' || msg[l] == ':')
 }
 
+// A line worded as an order: one of its words starts one ("some of you push mid with me")
+bool:line_is_order(const msg[])
+{
+	new w[24]
+	for (new i = 0; msg[i]; )
+	{
+		while (msg[i] && !isalnum(msg[i]))
+			i++
+		new k
+		while (msg[i] && isalnum(msg[i]))
+		{
+			if (k < charsmax(w))
+				w[k++] = tolower(msg[i])
+			i++
+		}
+		w[k] = 0
+		if (k && order_word(w))
+			return true
+	}
+	return false
+}
+
 // A word that starts an order ("pick up", "push", "hold")
 bool:order_word(const w[])
 {
@@ -8001,6 +8023,7 @@ bool:ack_section(const section[])
 		|| equal(section, "r_buy", 5) || (equal(section, "drop_", 5) && !equal(section, "drop_ask")) || equal(section, "r_util_", 7)
 		|| equal(section, "r_whohas_", 9) || equal(section, "r_nade_", 7) || equal(section, "r_money_", 8)
 		|| equal(section, "r_favor_", 8)
+		|| equal(section, "r_plan") || equal(section, "r_wait")
 }
 
 // A moment before a bot answers out loud: 0.2 to 0.6 s, each bot its own (some answer quicker)
@@ -17855,6 +17878,15 @@ Float:request(id, to, it, arg, const place[], bool:team, bool:typed, Float:extra
 		if (it == I_SAYHI)
 			say = true
 		req_set(bot, id, it, arg, place, team, say, true, 1)
+		// (a fun act - a dance, hops, a crazy one - starts once the bot gets to them, with its own line then, which
+		// may be well after the next order: the answer now; the brain's own "took it" answer then isn't a second one)
+		if (say && fun_request(it) && it != I_SAYHI)
+		{
+			new ack[24]
+			req_section(it, ack, charsmax(ack))
+			if (ack[0])
+				answer_soon(bot, ack, id, !teams_off(), extra)
+		}
 		req_extras(bot, walk, fakeTo)
 		g_ReqPush[bot] = push
 		if (it == I_LINEUP || it == I_CIRCLE || it == I_GUARD)
@@ -19560,6 +19592,10 @@ heard_line(id, const said[], bool:team, bool:typed)
 
 	new Float:chance, who, Float:second
 	reply_style(section, chance, who, second)
+	// (a plan said as an order to the team - "some of you push mid with me" - that no bot took as one: always
+	// answered, as every order is: user 2026-12-15 "always answer")
+	if ((equal(section, "r_plan") || equal(section, "r_wait")) && line_is_order(msg))
+		chance = 1.0
 	// who it's about: the bot that killed them or that they just killed, the one that got the kill
 	new prefer = to
 	if (!prefer && who == WHO_INVOLVED)
