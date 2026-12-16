@@ -484,8 +484,11 @@ pub fn tick(st: &Shared) {
         if let Some(pr) = r.main.as_mut() {
             if let Ok(Some(code)) = pr.child.try_wait() {
                 let live = pr.live();
-                // (the card's build gone before it was ready: the processor's from the next try)
-                if !live.ready && pr.sig.contains("ls-voice-vk") {
+                // (the card's build that said Whisper couldn't start on the card, or crashed before it was
+                // ready with the microphone open and no microphone error: the processor's from the next
+                // try. A game that went away, or a microphone problem, isn't the card's fault)
+                let early = !live.ready && !live.mic.is_empty() && live.error.is_none();
+                if pr.sig.contains("ls-voice-vk") && crate::voice::card_fault(code, early) {
                     crate::voice::card_build_failed();
                 }
                 let why = live.error.clone().unwrap_or_else(|| crate::i18n::Msg::new("playvoice.stopped", "Voice stopped ({{reason}}).").arg("reason", &code).en());
@@ -714,6 +717,10 @@ async fn api_save(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
             if playercfg::RESERVED.iter().any(|(r, _)| *r == k) || k == "mouse1" {
                 return Err(crate::i18n::Msg::new("playvoice.keyTaken", "That key is taken (shooting, or Loner-Strike's own menus). Pick another.").en());
             }
+        }
+        // (turned on: the graphics card is tried again for Whisper)
+        if req.mode.as_deref().is_some_and(|m| m == "always" || m == "ptt") && prefs().mode() == "off" {
+            crate::voice::card_retry();
         }
         edit(|p| {
             if let Some(m) = req.mode.as_deref() {
