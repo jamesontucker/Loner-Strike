@@ -377,6 +377,48 @@ class Registration(unittest.TestCase):
         self.assertEqual([x["name"] for x in it["creatures"]], ["gb1001.runner_x", "gb1001.boss_y"])
         self.assertNotIn("checks", it, "the section hashes stay on the server")
 
+    def test_a_carried_creature_its_creator_updated_since(self):
+        # C16: the map carries Ann's creature as it was listed; Ann updates it (other numbers, another
+        # model) before the map is registered. "Only unchanged" meant only her listed version now,
+        # so the map was refused though the app uses Ann's own version wherever she has one.
+        # A version her still-listed entry had is fine; one she never listed, or once her entry
+        # isn't listed, isn't.
+        c = self.setup(creature_zip())
+        self.assertEqual(c.submit(body(creature_item()), "ann")[0], 200)
+        c.get.pages[("Mod", 706630)] = creature_page(file_id=1789871)
+        c.get_range.files[1789871] = zip_of(ASSETS, dict(FILES, **{
+            "creatures/creatures.ini": GOOD_INI.replace(b"hp = 80", b"hp = 90"),
+            "models/gb1001/runner_x.mdl": model() + b"v2",
+            "creatures/preview.png": b"\x89PNG\r\n\x1a\n" + bytes(32),
+            "loner-strike.json": manifest({"kind": "creature", "name": "Fast One", "creatures": CREATURES})}))
+        code, ans = c.submit(body(creature_item(file=1789871)), "ann")
+        self.assertEqual((code, ans.get("state")), (200, "listed"), ans)
+        # never listed by her: still refused
+        code, ans = self.map_with(c, GOOD_INI.replace(b"hp = 80", b"hp = 9999"))
+        self.assertEqual(code, 422, ans)
+        # her entry pulled: what it once listed doesn't count
+        key = [r["key"] for r in c.store.rows() if r["gb"] == 706630][0]
+        c.store.db.execute("UPDATE entries SET state='pulled' WHERE key=?", (key,))
+        code, ans = self.map_with(c, GOOD_INI.replace(b"; <<< end", b"; carried"))
+        self.assertEqual(code, 422, ans)
+        # listed again: the version from before her update (its section and model) is accepted
+        c.store.db.execute("UPDATE entries SET state='listed' WHERE key=?", (key,))
+        code, ans = self.map_with(c, GOOD_INI.replace(b"; <<< end", b"; carried"))
+        self.assertEqual(code, 200, ans)
+
+    def test_creature_versions_are_backfilled(self):
+        # a database from before migration 6: what's listed now becomes the first known version
+        c = self.setup(creature_zip())
+        self.assertEqual(c.submit(body(creature_item()), "ann")[0], 200)
+        db = c.store.db
+        db.execute("DROP TABLE creature_versions")
+        db.execute("PRAGMA user_version=5")
+        c.store.migrate()
+        names = sorted((r["kind"], r["name"]) for r in db.execute("SELECT kind, name FROM creature_versions WHERE owner_id=1001"))
+        self.assertIn(("section", "gb1001.runner_x"), names)
+        self.assertIn(("file", "models/gb1001/runner_x.mdl"), names)
+        self.assertTrue(all(n.startswith("gb1001.") or "/gb1001/" in n for _, n in names), names)
+
     def test_own_namespace_and_remixes(self):
         # a remix of Ann's creature by Bob: in Bob's name, the credit in remixOf
         bob_ini = GOOD_INI.replace(b"gb1001", b"gb1002")

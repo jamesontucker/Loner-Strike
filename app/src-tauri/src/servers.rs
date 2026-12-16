@@ -1294,7 +1294,8 @@ fn settings_filter(rel: &Path) -> bool {
         // every server made from one had the same faces)
         | "regulars.ini" | "lastmap_people.txt"
     );
-    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg" | crate::pluginpack::LIST)
+    // (the player's own plugins: their lists come with their files, plugins::carry)
+    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg" | "my_plugins.json" | crate::pluginpack::LIST)
         && !crate::gamesecrets::is_secret(&name)
         && !history
         && !name.ends_with(".log")
@@ -1453,8 +1454,8 @@ fn ensure_bot_count(game_dir: &Path) -> Result<(), String> {
     crate::app_api::save_bots(game_dir, START_BOTS).map_err(|e| e.to_string())
 }
 
-/// local_setup's settings step: the template's settings (none of its secrets or history), the
-/// saved bases, the start mode, the name and join password, the panel's RCON password and empty
+/// local_setup's settings step: the template's settings (none of its secrets or history) and its
+/// own plugins, the saved bases, the start mode, the name and join password, the panel's RCON password and empty
 /// ban lists.
 fn local_settings(entry: &Entry, source: Option<&Path>, join_pw: &str) -> Result<(), String> {
     let gdir = entry.dir.join(&entry.game);
@@ -1463,6 +1464,8 @@ fn local_settings(entry: &Entry, source: Option<&Path>, join_pw: &str) -> Result
         // (a copy of your own game: the bases you saved in Play come as Play's, below)
         let mine = is_own_game_template(entry);
         copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
+        // and its own plugins (the Mods page's), with what their packs brought
+        crate::plugins::carry(src, &gdir)?;
     }
     let _ = std::fs::create_dir_all(&data);
     crate::savedbases::carry_quietly(entry);
@@ -2493,6 +2496,8 @@ fn remote_setup(entry: Entry, source: Option<PathBuf>, components: Vec<String>, 
                 // (a copy of your own game: the bases you saved in Play come as Play's, below)
                 let mine = is_own_game_template(&entry);
                 copy_tree(&src.join("addons/amxmodx/data/gamemodes"), &data, true, &|rel: &Path| settings_filter(rel) && !(mine && is_saved_bases(rel)))?;
+                // and its own plugins, which go up with the rest (not their sources: upload_filter)
+                crate::plugins::carry(src, &gdir)?;
             }
             let _ = std::fs::create_dir_all(&data);
             crate::savedbases::carry_quietly(&entry);
@@ -6182,6 +6187,112 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
+    /// C16: a server made as a copy of your game got your plugins' list (my_plugins.json) but none of
+    /// their files and no plugins.ini lines, so it ran without them (and an update then listed
+    /// .amxx files it hadn't got). Now the copy gets each listed plugin's .amxx and .sma, what its
+    /// plugin pack brought (settings, models), both lists and the plugins.ini block; never over a
+    /// file setup installed or one already there that's different, and never a list name it has
+    /// no file for. Running the step again (Try again) changes nothing.
+    #[test]
+    fn a_copy_of_your_game_gets_your_own_plugins() {
+        use sha2::Digest;
+        let root = std::env::temp_dir().join(format!("ls-ownplug-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let src = root.join("game/cstrike");
+        let put = |base: &PathBuf, rel: &str, body: &str| {
+            let p = base.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, body).unwrap();
+        };
+        let sum = |body: &str| format!("{:x}", sha2::Sha256::digest(body.as_bytes()));
+        let am = "addons/amxmodx";
+        // your game: two plugins of your own (one from source), one from a pack with its settings and
+        // model, a name that's Loner-Strike's own, one with no file, and two whose names the new
+        // server already has (one setup installed, one something else)
+        put(&src, &format!("{am}/data/gamemodes/my_plugins.json"), r#"["mine", "fromsource", "packed", "gm_botchat", "gone", "setupone", "clash"]"#);
+        put(&src, &format!("{am}/plugins/mine.amxx"), "MINE");
+        put(&src, &format!("{am}/plugins/fromsource.amxx"), "BUILT");
+        put(&src, &format!("{am}/scripting/fromsource.sma"), "public plugin_init() {}");
+        put(&src, &format!("{am}/plugins/gm_botchat.amxx"), "PLAYERS OLD BUILD");
+        put(&src, &format!("{am}/plugins/setupone.amxx"), "YOURS");
+        put(&src, &format!("{am}/plugins/clash.amxx"), "YOURS TOO");
+        put(&src, &format!("{am}/plugins/packed.amxx"), "PACKED");
+        put(&src, &format!("{am}/configs/packed.ini"), "speed 2");
+        put(&src, "models/packed/p.mdl", "MODEL");
+        put(&src, "sound/shared.wav", "WAV");
+        let packs = serde_json::json!([{
+            "id": "ab12", "name": "Packed plugin",
+            "plugins": ["packed"],
+            "files": {
+                format!("{am}/plugins/packed.amxx"): sum("PACKED"),
+                format!("{am}/configs/packed.ini"): sum("speed 2"),
+                "models/packed/p.mdl": sum("MODEL"),
+                // (gone from your game since: not in the copy's list)
+                "models/packed/gone.mdl": sum("NOT THERE"),
+            },
+            "uses": {"sound/shared.wav": sum("WAV")},
+        }]);
+        put(&src, &format!("{am}/data/gamemodes/plugin_packs.json"), &packs.to_string());
+        // the new server as setup leaves it: its plugins.ini and the files it installed
+        let mut e: Entry = serde_json::from_str(r#"{"id":"x","name":"copy test","game":"cstrike","port":27016,"dir":"/x","kind":"linux","bottle":null}"#).unwrap();
+        e.dir = root.join("server");
+        e.id = format!("ownplug-{}", std::process::id());
+        let g = e.dir.join("cstrike");
+        put(&g, &format!("{am}/configs/plugins.ini"), "admin.amxx\r\ngamemodes.amxx\t\t; Loner-Strike\r\n");
+        put(&g, &format!("{am}/plugins/gm_botchat.amxx"), "OURS");
+        put(&g, &format!("{am}/plugins/setupone.amxx"), "YOURS");
+        put(&g, &format!("{am}/plugins/clash.amxx"), "SOMETHING ELSE");
+        put(&g, "addons/loner-strike/record.json", &serde_json::json!({"files": {
+            format!("{am}/plugins/gm_botchat.amxx"): {"components": ["core"]},
+            format!("{am}/plugins/setupone.amxx"): {"components": ["core"]},
+        }}).to_string());
+
+        local_settings(&e, Some(&src), "").unwrap();
+        let read = |rel: &str| std::fs::read_to_string(g.join(rel)).ok();
+        let list = || serde_json::from_str::<Vec<String>>(&read(&format!("{am}/data/gamemodes/my_plugins.json")).unwrap()).unwrap();
+        assert_eq!(list(), ["mine", "fromsource", "packed"]);
+        assert_eq!(read(&format!("{am}/plugins/mine.amxx")).as_deref(), Some("MINE"));
+        assert_eq!(read(&format!("{am}/plugins/fromsource.amxx")).as_deref(), Some("BUILT"));
+        assert_eq!(read(&format!("{am}/scripting/fromsource.sma")).as_deref(), Some("public plugin_init() {}"));
+        assert_eq!(read(&format!("{am}/plugins/packed.amxx")).as_deref(), Some("PACKED"));
+        assert_eq!(read(&format!("{am}/configs/packed.ini")).as_deref(), Some("speed 2"));
+        assert_eq!(read("models/packed/p.mdl").as_deref(), Some("MODEL"));
+        assert_eq!(read("sound/shared.wav").as_deref(), Some("WAV"));
+        // never over setup's files or another file of the same name
+        assert_eq!(read(&format!("{am}/plugins/gm_botchat.amxx")).as_deref(), Some("OURS"));
+        assert_eq!(read(&format!("{am}/plugins/clash.amxx")).as_deref(), Some("SOMETHING ELSE"));
+        // they load in every mode, after what setup wrote
+        let ini = read(&format!("{am}/configs/plugins.ini")).unwrap();
+        assert!(ini.starts_with("admin.amxx\r\ngamemodes.amxx\t\t; Loner-Strike\r\n"), "{ini}");
+        let block: Vec<&str> = ini.lines().skip_while(|l| !l.contains("your own plugins")).skip(1).take_while(|l| !l.starts_with("; ---- end")).collect();
+        assert_eq!(block, ["mine.amxx", "fromsource.amxx", "packed.amxx"], "{ini}");
+        // the copy's pack list: only what's there as the pack left it
+        let carried = crate::pluginpack::load(&g.join(format!("{am}/data/gamemodes")));
+        assert_eq!(carried.len(), 1);
+        assert_eq!(carried[0].plugins, ["packed"]);
+        assert_eq!(carried[0].files.keys().collect::<Vec<_>>(), [&format!("{am}/configs/packed.ini"), &format!("{am}/plugins/packed.amxx"), &"models/packed/p.mdl".to_string()]);
+        assert_eq!(carried[0].uses.keys().collect::<Vec<_>>(), ["sound/shared.wav"]);
+        // (so the server's backups pack them as yours, and its plugin can't be removed apart from its pack)
+        assert_eq!(crate::pluginpack::pack_of(&g.join(format!("{am}/data/gamemodes")), "packed").as_deref(), Some("Packed plugin"));
+
+        // Try again: the same, the block once
+        local_settings(&e, Some(&src), "").unwrap();
+        assert_eq!(list(), ["mine", "fromsource", "packed"]);
+        assert_eq!(read(&format!("{am}/configs/plugins.ini")).unwrap(), ini);
+
+        // a game with none of its own: no list and no block in the copy
+        let plain = root.join("plain/cstrike");
+        put(&plain, &format!("{am}/data/gamemodes/presets/a.cfg"), "x");
+        e.dir = root.join("server2");
+        let g2 = e.dir.join("cstrike");
+        put(&g2, &format!("{am}/configs/plugins.ini"), "admin.amxx\r\n");
+        local_settings(&e, Some(&plain), "").unwrap();
+        assert!(!g2.join(format!("{am}/data/gamemodes/my_plugins.json")).exists());
+        assert!(!g2.join(format!("{am}/data/gamemodes/plugin_packs.json")).exists());
+        assert_eq!(std::fs::read_to_string(g2.join(format!("{am}/configs/plugins.ini"))).unwrap(), "admin.amxx\r\n");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
     /// B3 (c12 Linux build): the app started with no game; a game folder chosen on "No game
     /// found" (or a game found by Look again) becomes the app's game at once, it's kept while it's
     /// found, and let go when its folder is taken off the list and it isn't found any more.
@@ -7028,6 +7139,8 @@ mod tests {
         assert!(content_filter(Path::new("maps/de_x.bsp")) && content_filter(Path::new("halflife.wad")) && content_filter(Path::new("sound/a/b.wav")));
         assert!(!content_filter(Path::new("addons/amxmodx/x.amxx")) && !content_filter(Path::new("dlls/mp.dll")) && !content_filter(Path::new("sub/x.wad")));
         assert!(settings_filter(Path::new("presets/a.cfg")) && !settings_filter(Path::new("plugin_packs.json")) && !settings_filter(Path::new("panel_rcon.txt")) && !settings_filter(Path::new("friends.json")));
+        // (the own plugins' list comes with their files: plugins::carry)
+        assert!(!settings_filter(Path::new("my_plugins.json")));
         for f in ["panel_rcon.ini", "friends.ini", "owner_claim.ini", "owner_claimed.ini", "owner_passwords.ini", "reunion.cfg"] {
             assert!(!settings_filter(Path::new(f)), "{f}");
         }

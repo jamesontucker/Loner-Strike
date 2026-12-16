@@ -79,6 +79,67 @@ pub(crate) fn save(g: &crate::game::Game, names: &[String]) -> Result<(), String
     crate::sys::write_latin1(&ini, &rewrite_ini(&old, names)).map_err(|e| crate::i18n::Msg::new("backup.couldntUpdatePluginsIni", "Couldn't update plugins.ini ({{reason}}).").arg("reason", &e).en())
 }
 
+const DATA: &str = "addons/amxmodx/data/gamemodes";
+
+/// A server made as a copy of a game (servers.rs: the player's own game, or another server, as its
+/// template) gets that game's own plugins as well: each plugin on its list with its .amxx (and its
+/// .sma when it has one), the files its plugin packs put there, and both lists saying so in the
+/// copy, so the copy's plugins.ini, updates and backups treat them as the player's there too.
+/// Never written over in the copy: a file setup installed there (Loner-Strike's or AMX Mod X's
+/// own) or one already there with other contents. A plugin whose .amxx doesn't come is left off
+/// the list: a name with no file would be a plugins.ini line the server can't load. Safe to run
+/// again (setup's Try again). Returns the plugins carried, in the list's order.
+pub(crate) fn carry(src: &Path, dst: &Path) -> Result<Vec<String>, String> {
+    let names = std::fs::read_to_string(src.join(DATA).join("my_plugins.json")).map(|t| parse(&t)).unwrap_or_default();
+    let packs = crate::pluginpack::load(&src.join(DATA));
+    if names.is_empty() && packs.is_empty() {
+        return Ok(vec![]);
+    }
+    let setups: std::collections::HashSet<String> = crate::setup::record::Record::open(dst).data.files.keys().map(|k| k.replace('\\', "/").to_ascii_lowercase()).collect();
+    let place = |rel: &str| place(src, dst, rel, &setups);
+    let ours = |n: &str| crate::setup::core::OUR_PLUGINS.iter().chain(crate::setup::core::ALWAYS_ON).any(|p| p.eq_ignore_ascii_case(n));
+    let mut carried = vec![];
+    for n in names.iter().filter(|n| !ours(n)) {
+        if place(&format!("addons/amxmodx/plugins/{n}.amxx"))? {
+            place(&format!("addons/amxmodx/scripting/{n}.sma"))?;
+            carried.push(n.clone());
+        }
+    }
+    crate::pluginpack::carry(&packs, dst, &carried, &place)?;
+    if carried.is_empty() {
+        return Ok(carried);
+    }
+    let data = dst.join(DATA);
+    std::fs::create_dir_all(&data).map_err(|e| e.to_string())?;
+    crate::sys::write_atomic(&data.join("my_plugins.json"), serde_json::to_string_pretty(&carried).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())?;
+    // they load in every mode there as they do here (setup wrote the copy's plugins.ini before them)
+    let ini = dst.join("addons/amxmodx/configs/plugins.ini");
+    if ini.parent().is_some_and(Path::is_dir) {
+        let old = crate::sys::read_latin1(&ini).unwrap_or_default();
+        crate::sys::write_latin1(&ini, &rewrite_ini(&old, &carried)).map_err(|e| crate::i18n::Msg::new("backup.couldntUpdatePluginsIni", "Couldn't update plugins.ini ({{reason}}).").arg("reason", &e).en())?;
+    }
+    Ok(carried)
+}
+
+/// One file of game folder `src` at the same place in `dst` (`rel`, "/"-separated): true when it's
+/// there now as `src` has it. A file setup installed in `dst` (`setups`, lower case), or one already
+/// there with other contents, stays as it is (false).
+fn place(src: &Path, dst: &Path, rel: &str, setups: &std::collections::HashSet<String>) -> Result<bool, String> {
+    let from = src.join(rel);
+    if !from.is_file() {
+        return Ok(false);
+    }
+    let to = dst.join(rel);
+    if to.exists() {
+        return Ok(to.is_file() && !setups.contains(&rel.to_ascii_lowercase()) && crate::archive::same_file(&from, &to));
+    }
+    if let Some(d) = to.parent() {
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("servers.couldntMake", "Couldn't make {{folder}} ({{reason}}).").arg("folder", &d.display()).arg("reason", &e).en())?;
+    }
+    crate::sys::retry_in_use(|| std::fs::copy(&from, &to)).map_err(|e| crate::i18n::Msg::new("servers.couldntCopy", "Couldn't copy {{rel}} ({{reason}}).").arg("rel", &rel).arg("reason", &e).en())?;
+    Ok(true)
+}
+
 /// The install a game folder belongs to (for running the compiler in its bottle).
 fn install_of(g: &crate::game::Game) -> Option<crate::steam::Install> {
     crate::steam::find_installs().into_iter().find(|i| i.hl == g.hl).or_else(|| crate::servers::find_install(&g.hl))

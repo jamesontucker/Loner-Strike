@@ -1636,6 +1636,31 @@ MIGRATIONS = [
         settled_by TEXT NOT NULL DEFAULT ''
     )
     """,
+    # 6: the creature types and files each listed entry defined in its creator's own name, kept
+    # across its updates (Store._note_versions): a creation carrying another creator's creature
+    # unchanged is still accepted after that creator updates it, while the entry that listed that
+    # version is listed. Backfilled from what's listed now.
+    """
+    CREATE TABLE creature_versions (
+        owner_id INTEGER NOT NULL,
+        kind TEXT NOT NULL,
+        name TEXT NOT NULL,
+        hash TEXT NOT NULL,
+        key TEXT NOT NULL,
+        at INTEGER NOT NULL,
+        PRIMARY KEY (owner_id, kind, name, hash, key)
+    );
+    INSERT OR IGNORE INTO creature_versions (owner_id, kind, name, hash, key, at)
+        SELECT e.submitter_id, 'section', j.key, j.value, e.key, e.updated
+        FROM (SELECT * FROM entries WHERE state = 'listed' AND submitter_id > 0 AND json_valid(item)
+              AND json_type(item, '$.checks.creatureSections') = 'object') e, json_each(e.item, '$.checks.creatureSections') j
+        WHERE j.type = 'text' AND j.value <> '' AND j.key LIKE 'gb' || e.submitter_id || '.%';
+    INSERT OR IGNORE INTO creature_versions (owner_id, kind, name, hash, key, at)
+        SELECT e.submitter_id, 'file', j.key, j.value, e.key, e.updated
+        FROM (SELECT * FROM entries WHERE state = 'listed' AND submitter_id > 0 AND json_valid(item)
+              AND json_type(item, '$.checks.creatureFiles') = 'object') e, json_each(e.item, '$.checks.creatureFiles') j
+        WHERE j.type = 'text' AND j.value <> '' AND substr(j.key, instr(j.key, '/') + 1) LIKE 'gb' || e.submitter_id || '/%'
+    """,
 ]
 
 # Every way an entry's state changes, and who may do it (a creator's registration never undoes a
@@ -1766,11 +1791,46 @@ class Store:
                 self.db.execute(f"INSERT OR REPLACE INTO entries ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                                 tuple(row[c] for c in cols))
                 self.db.execute("INSERT INTO log (key, at, action, detail) VALUES (?,?,?,?)", (row["key"], now(), action, detail[:500]))
+                self._note_versions(row)
                 self.db.execute("COMMIT")
             except Exception:
                 self.db.execute("ROLLBACK")
                 raise
         return conflicts
+
+    def _note_versions(self, row):
+        """(inside a transaction) A listed entry's creature types and files in its creator's own name
+        (gb<id>.x, models|sound|sprites/gb<id>/...), each version kept with the entry's key."""
+        owner = row.get("submitter_id") or 0
+        if row.get("state") != "listed" or not isinstance(owner, int) or owner <= 0:
+            return
+        try:
+            item = _j(row.get("item")) or {}
+        except ValueError:
+            return
+        checks = (item.get("checks") if isinstance(item, dict) else None) or {}
+        for kind, field in (("section", "creatureSections"), ("file", "creatureFiles")):
+            pairs = checks.get(field)
+            if not isinstance(pairs, dict):
+                continue
+            for name, h in pairs.items():
+                if not (isinstance(name, str) and isinstance(h, str) and h):
+                    continue
+                mine = namespace_is(name, owner) if kind == "section" else name.split("/")[1:2] == [f"gb{owner}"]
+                if mine:
+                    self.db.execute("INSERT OR IGNORE INTO creature_versions (owner_id, kind, name, hash, key, at) VALUES (?,?,?,?,?,?)",
+                                    (owner, kind, name, h, row["key"], now()))
+
+    def listed_version(self, owner_id, kind, name, h):
+        """Did a still-listed entry of this creator ever list this version of their creature type
+        (kind "section") or file ("file")? (Its current version or one it was updated from.)"""
+        if not h:
+            return False
+        with self.lock:
+            r = self.db.execute("SELECT 1 FROM creature_versions v JOIN entries e ON e.key = v.key "
+                                "WHERE v.owner_id=? AND v.kind=? AND v.name=? AND v.hash=? AND e.state='listed' AND e.submitter_id=v.owner_id LIMIT 1",
+                                (owner_id, kind, name, h)).fetchone()
+        return r is not None
 
     def touch(self, key, checked, note):
         with self.lock:
@@ -2256,9 +2316,11 @@ class Community:
                 continue
             part = n.partition(".")[0]
             owner = int(part[2:]) if part.startswith("gb") and part[2:].isdigit() else 0
-            ok = owner and owner != member and any(
+            # (the creator's listed version, or one their listed entry had before an update: a
+            # creation carrying it isn't refused because its creator changed it since)
+            ok = owner and owner != member and (any(
                 ((_j(r["item"]) or {}).get("checks") or {}).get("creatureSections", {}).get(n) == h
-                for r in self.store.rows(("listed",)) if r["submitter_id"] == owner)
+                for r in self.store.rows(("listed",)) if r["submitter_id"] == owner) or self.store.listed_version(owner, "section", n, h))
             if not ok:
                 raise Reject(422, f"{n} isn't yours (yours are named gb{member}.…) and isn't the same as that creator's listed one. "
                                   "Publish your own creatures under your id, or carry the listed one unchanged.")
@@ -2722,7 +2784,7 @@ class Community:
                 if listed is None:
                     listed = [((_j(r["item"]) or {}).get("checks") or {}).get("creatureFiles") or {}
                               for r in self.store.rows(("listed",)) if r["submitter_id"] == owner]
-                if not any(x.get(p) == files.get(p) and files.get(p) for x in listed):
+                if not any(x.get(p) == files.get(p) and files.get(p) for x in listed) and not self.store.listed_version(owner, "file", p, files.get(p)):
                     raise Reject(422, f"{p} is in {ns}'s folder but isn't the same as that creator's listed file.")
                 listed = None
 

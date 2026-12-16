@@ -488,8 +488,9 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
 }
 
 /// Puts a block (id `id`) of shared classes into `game_dir` from an unpacked package `src`: only
-/// classes named for `namespace`, their files where the game has none (a different file there is
-/// kept), the block replacing one of the same id. A class another block already brings stays
+/// classes named for `namespace`, their files where the game has none (one in the maker's folder
+/// that another of their packages brought, different, gets a name of its own: weaponsend::fit_names,
+/// which changes `src`; another different file there is kept), the block replacing one of the same id. A class another block already brings stays
 /// that block's. Returns (names, kept files).
 pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> Result<(Vec<String>, Vec<String>), String> {
     if !cp::valid_id(id) {
@@ -524,6 +525,12 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
                 files.push(f);
             }
         }
+    }
+    // a file of its maker's folder that another of their packages brought here with other contents:
+    // this package's gets a name of its own (its texts follow it), and its classes are read again
+    if !super::weaponsend::fit_names(src, game_dir, &mut files, &|f: &str| weaponkind::at_home(f, namespace))?.is_empty() {
+        list = read_pack(src, namespace, &known)?.ok_or_else(|| m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."))?;
+        list.retain(|c| !elsewhere.contains(&c.name));
     }
     // (only files in its sharer's own folders, like a creature's: read_pack refused any other)
     let mut wrote: Vec<String> = Vec::new();
@@ -646,7 +653,7 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     let text = read_ini(game_dir);
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
-    let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
+    let mut rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
     let named: Vec<String> = classes::parse(&gone.body).iter().flat_map(|c| files_of(c, game_dir)).collect();
     // (your own classes count as a block that needs their files: a remix keeps the shared one's
     // model and sounds, and they stay when the package goes)
@@ -654,6 +661,7 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     own.files = classes::parse(&user).iter().flat_map(|c| files_of(c, game_dir)).collect();
     let keep: Vec<cp::Block> = rest.iter().cloned().chain(std::iter::once(own)).collect();
     super::weaponsend::remove_written(game_dir, &gone, &keep, &named, &[], TOOL, "remove a shared class's file");
+    super::weaponsend::hand_over(game_dir, &gone, &mut rest, &named, &[]);
     write_ini(&p, &cp::join_blocks(&user, &rest), "Remove a shared class")
 }
 
@@ -1331,6 +1339,66 @@ mod tests {
         assert_eq!(users(&maker, Some(&gd), &["medic".to_string()], &Except::default(), ""), vec!["the Game Mode Studio mode other"]);
         // missing ones are said
         assert_eq!(classes_missing(&maker, &["medic".to_string(), "gb7_tank".to_string()]), vec!["gb7_tank"]);
+    }
+
+    /// C16 share edge case (classes): two class packages by one maker, each with its own player model
+    /// and sound of one name. The second used to get the first one's ("kept"). Now its model gets a
+    /// folder and name of its own (gb42_guy_2/gb42_guy_2.mdl, its T file with it) and its sound
+    /// whoosh_2.wav; its classes.ini follows (the model keys only: a class called what its model is
+    /// keeps its name); the same files are shared; removing takes what only it used.
+    #[test]
+    fn a_makers_player_models_of_one_name_in_two_packages_each_come() {
+        let game = tmp("fitc-game");
+        std::fs::create_dir_all(game.join(classes::MODES_DIR)).unwrap();
+        let pkg = |tag: &str, class: &str, model: Vec<u8>, whoosh: &[u8]| -> PathBuf {
+            let src = tmp(tag);
+            let mut c = defaults(class);
+            for (k, v) in [("name", "Guy"), ("model", "gb42_guy"), ("ability1", "dash force=700 up=120"), ("ability1_name", "Dash"), ("ability1_snd", "lsc/gb42/whoosh.wav"), ("ability1_cd", "6")] {
+                c.set(k, v);
+            }
+            let t = [b"T".as_slice(), &model].concat();
+            unpack(&src, &[
+                (PACK_INI.into(), classes::write("", &[c]).into_bytes()),
+                ("models/player/gb42_guy/gb42_guy.mdl".into(), model),
+                ("models/player/gb42_guy/gb42_guyT.mdl".into(), t),
+                ("sound/lsc/gb42/whoosh.wav".into(), whoosh.to_vec()),
+            ]);
+            src
+        };
+        let installed = |name: &str| {
+            let (_, blocks) = cp::split_blocks(&read_ini(&game));
+            blocks.iter().flat_map(|b| classes::parse(&b.body)).find(|c| c.name == name).unwrap()
+        };
+        let one = mdl(&ALL_GROUPS);
+        let other = mdl(&[7, 6, 5, 4, 3, 2, 1, 0]);
+        let a = pkg("fitc-a", "gb42_a", one.clone(), b"W1");
+        install_block(&game, &a, "mod-1", "gb42").unwrap();
+        // another class, named what its model is, with another model and sound of those names
+        let b = pkg("fitc-b", "gb42_guy", other.clone(), b"W2");
+        let (names, kept) = install_block(&game, &b, "mod-2", "gb42").unwrap();
+        assert_eq!((names, kept), (vec!["gb42_guy".to_string()], vec![]));
+        let cb = installed("gb42_guy");
+        assert_eq!((cb.model.as_str(), cb.abilities[0].snd.as_str()), ("gb42_guy_2", "lsc/gb42/whoosh_2.wav"));
+        assert_eq!(std::fs::read(game.join("models/player/gb42_guy_2/gb42_guy_2.mdl")).unwrap(), other);
+        assert!(game.join("models/player/gb42_guy_2/gb42_guy_2T.mdl").is_file());
+        assert_eq!(std::fs::read(game.join("models/player/gb42_guy/gb42_guy.mdl")).unwrap(), one, "the first one's stays");
+        assert_eq!(std::fs::read(game.join("sound/lsc/gb42/whoosh_2.wav")).unwrap(), b"W2");
+        assert_eq!(installed("gb42_a").model, "gb42_guy");
+        // a third with the first one's files: shared, nothing new
+        let c = pkg("fitc-c", "gb42_c", one.clone(), b"W1");
+        install_block(&game, &c, "mod-3", "gb42").unwrap();
+        assert_eq!(installed("gb42_c").model, "gb42_guy");
+        assert!(!game.join("models/player/gb42_guy_3").exists());
+        // removing: the second's own files go; the first one's stay while the third uses them
+        uninstall(&game, "mod-2", &Except::default()).unwrap();
+        assert!(!game.join("models/player/gb42_guy_2/gb42_guy_2.mdl").exists() && !game.join("sound/lsc/gb42/whoosh_2.wav").exists());
+        uninstall(&game, "mod-1", &Except::default()).unwrap();
+        assert!(game.join("models/player/gb42_guy/gb42_guy.mdl").is_file() && game.join("sound/lsc/gb42/whoosh.wav").is_file(), "the third still uses them");
+        uninstall(&game, "mod-3", &Except::default()).unwrap();
+        assert!(!game.join("models/player/gb42_guy/gb42_guy.mdl").exists() && !game.join("sound/lsc/gb42/whoosh.wav").exists(), "and they go with the last one using them");
+        for d in [game, a, b, c] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 
     /// Class Studio across the studios (docs/CLASSES.md §7 phase 8): a class with its own player

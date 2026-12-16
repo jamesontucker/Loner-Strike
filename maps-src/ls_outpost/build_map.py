@@ -519,6 +519,9 @@ point("ls_wave_spawner", -1408, 832, 8, name="Field north drain", **wave)
 point("ls_wave_spawner", -1408, -832, 8, name="Field south drain", **wave)
 point("ls_wave_spawner", 1920, 560, 8, name="Alley drain", **wave)
 point("ls_wave_spawner", 688, -1728, 8, name="Road drain", **wave)
+# (fliers' air spawners aren't in the map: three over the firing steps are in the Last Stand components file,
+# plugins/configs/gamemodes/components/ls_outpost.laststand.ini. Adding air=1 spawners here as well doubles them;
+# the editor's "no airspace for fliers" note on this map is about the map alone)
 
 # supply drops: the open field just outside the west wall, by the ladder
 point("ls_supply_drop", -736, 384, 8, table="drop", fall_secs=12)

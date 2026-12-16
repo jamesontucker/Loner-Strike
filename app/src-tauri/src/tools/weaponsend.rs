@@ -137,6 +137,35 @@ pub fn remove_written(dir: &Path, gone: &cp::Block, rest: &[cp::Block], named: &
     }
 }
 
+/// The files block `gone` wrote that another block of the same maker still needs (it lists them):
+/// they become that block's to take away, so the last package using one removes it (they stayed
+/// behind for good once the one that wrote them went first). Only what `remove_written` would
+/// take, and only while it's still as `gone` wrote it.
+pub fn hand_over(dir: &Path, gone: &cp::Block, rest: &mut [cp::Block], named: &[String], pieces: &[String]) {
+    let has = |list: &[String], f: &str| list.iter().any(|x| x.eq_ignore_ascii_case(f));
+    if gone.owner.is_empty() {
+        return;
+    }
+    for f in &gone.wrote {
+        let summed = gone.sums.keys().any(|k| k.eq_ignore_ascii_case(f));
+        let whole = (has(named, f) && !has(pieces, f)) || summed;
+        if !whole || !super::weaponkind::at_home(f, &gone.owner) || crate::fastdl::valves(f) {
+            continue;
+        }
+        if !weapons::inside(dir, f).is_some_and(|p| p.is_file() && gone.unchanged(f, &p)) {
+            continue;
+        }
+        if let Some(b) = rest.iter_mut().find(|b| b.owner.eq_ignore_ascii_case(&gone.owner) && has(&b.files, f)) {
+            if !has(&b.wrote, f) {
+                b.wrote.push(f.clone());
+                if let Some((k, v)) = gone.sums.iter().find(|(k, _)| k.eq_ignore_ascii_case(f)) {
+                    b.sums.insert(k.clone(), v.clone());
+                }
+            }
+        }
+    }
+}
+
 /// The game files a weapon needs on a server: its models, sounds, sprites and HUD entry.
 pub fn files_of(w: &Weapon) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
@@ -247,6 +276,193 @@ pub fn copy_new(from: &Path, to: &Path, files: &[String], only: Option<&dyn Fn(&
     Ok((wrote, kept))
 }
 
+/// The files of an unpacked package `src` (`files`) that would land on a different file of the same
+/// name in its maker's folder in `game` (`home`): another package of the same maker brought one of
+/// that name (two weapons, each with its own fire.wav; or a file the maker changed between two
+/// publishes). The first one in used to stay and every later package used it ("kept"): its own
+/// file never came, and an update's never applied while another package had the old one. Now
+/// each such file gets a name of its own beside it, in `src`: `fire.wav` → `fire_2.wav` (the first
+/// number free in the game and the package, or one holding this same file), a model with its T
+/// and 01 files, a player model with its folder (`gb7_x/gb7_x.mdl` → `gb7_x_2/gb7_x_2.mdl`). Every
+/// text in the package naming it is written to match (weapons.ini, classes.ini, the HUD .txt
+/// files, the logic graphs), and `files` follows. Returns (old, new) for each file moved.
+pub fn fit_names(src: &Path, game: &Path, files: &mut [String], home: &dyn Fn(&str) -> bool) -> Result<Vec<(String, String)>, String> {
+    let is_file = |p: &Path| std::fs::symlink_metadata(p).is_ok_and(|m| m.is_file());
+    // (a link there, or anything else, is something there too)
+    let taken = |rel: &str| weapons::inside(game, rel).is_some_and(|p| std::fs::symlink_metadata(&p).is_ok());
+    let same_there = |from: &str, to: &str| match (weapons::inside(src, from), weapons::inside(game, to)) {
+        (Some(a), Some(b)) => is_file(&b) && crate::archive::same_file(&a, &b),
+        _ => false,
+    };
+    let low = |s: &str| s.to_ascii_lowercase();
+    // a model's T/01 files go with it: (the model, its companions) once each
+    let listed = |rel: &str| files.iter().any(|f| f.eq_ignore_ascii_case(rel));
+    let mut groups: Vec<(String, Vec<String>)> = Vec::new();
+    let mut grouped: BTreeSet<String> = BTreeSet::new();
+    for f in files.iter().filter(|f| low(f).ends_with(".mdl")) {
+        let comps: Vec<String> = companions(src, f).into_iter().filter(|c| listed(c)).collect();
+        if comps.is_empty() {
+            continue;
+        }
+        grouped.extend(comps.iter().map(|c| low(c)));
+        groups.push((f.clone(), comps));
+    }
+    for f in files.iter() {
+        if !grouped.contains(&low(f)) && !groups.iter().any(|(m, _)| m.eq_ignore_ascii_case(f)) {
+            groups.push((f.clone(), vec![]));
+        }
+    }
+    let mut moved: Vec<(String, String)> = Vec::new();
+    // how the package's texts name what moved: (old, new, bare)
+    let mut swaps: Vec<(String, String, bool)> = Vec::new();
+    let mut models: Vec<(String, String)> = Vec::new();
+    for (main, comps) in groups {
+        // (the HUD's text is named for its weapon, one package's own)
+        if !home(&main) || low(&main).starts_with("sprites/weapon_lsw_") || !weapons::inside(src, &main).is_some_and(|p| is_file(&p)) {
+            continue;
+        }
+        let members: Vec<&String> = std::iter::once(&main).chain(comps.iter()).collect();
+        if !members.iter().any(|m| taken(m) && !same_there(m, m)) {
+            continue;
+        }
+        let (dir, file) = main.rsplit_once('/').unwrap_or(("", main.as_str()));
+        let stem = file.rsplit_once('.').map(|(s, _)| s).unwrap_or(file);
+        // (a player model: models/player/<name>/<name>.mdl, named by its folder)
+        let player = low(dir).starts_with("models/player/") && dir.rsplit('/').next().is_some_and(|d| d.eq_ignore_ascii_case(stem));
+        let target = |m: &str, n: u32| -> String {
+            let mfile = m.rsplit('/').next().unwrap_or(m);
+            let tail = mfile.get(stem.len()..).unwrap_or("");
+            if player {
+                let parent = dir.rsplit_once('/').map(|(p, _)| p).unwrap_or("");
+                format!("{parent}/{stem}_{n}/{stem}_{n}{tail}")
+            } else {
+                format!("{dir}/{stem}_{n}{tail}")
+            }
+        };
+        let free = |n: u32| {
+            members.iter().all(|m| {
+                let t = target(m, n);
+                weapons::safe_rel(&t)
+                    && !listed(&t)
+                    && !moved.iter().any(|(_, new)| new.eq_ignore_ascii_case(&t))
+                    && !weapons::inside(src, &t).is_some_and(|p| std::fs::symlink_metadata(p).is_ok())
+                    && (!taken(&t) || same_there(m, &t))
+                    // (a player model's name: 31 characters at most)
+                    && (!player || format!("{stem}_{n}").len() <= 31)
+            })
+        };
+        let Some(n) = (2..100).find(|n| free(*n)) else { continue };
+        for m in &members {
+            let to = target(m, n);
+            let (Some(a), Some(b)) = (weapons::inside(src, m), weapons::inside(src, &to)) else { continue };
+            if let Some(d) = b.parent() {
+                std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
+            }
+            std::fs::rename(&a, &b).map_err(|e| crate::i18n::Msg::new("tools.weapons.send.cantRename", "Couldn't give {{path}} a name of its own ({{reason}}).").arg("path", m.as_str()).arg("reason", &e).en())?;
+            moved.push((m.to_string(), to));
+        }
+        // (a model's T/01 files are found by the game from the model's name: no text names them)
+        if player {
+            // its path, and a class's model keys (model, model_t, model_ct = its name): never the name
+            // alone anywhere else (a class can be called what its model is)
+            swaps.push((format!("player/{stem}/{stem}"), format!("player/{stem}_{n}/{stem}_{n}"), false));
+            models.push((stem.to_string(), format!("{stem}_{n}")));
+        } else {
+            // named with or without its top folder (sound/lsw/gb7/a.wav, lsw/gb7/a.wav); a sprite
+            // also without .spr (the HUD's text: lsw/gb7/hud)
+            let short = |p: &str| p.split_once('/').map(|(_, r)| r.to_string()).unwrap_or_else(|| p.to_string());
+            let new = target(&main, n);
+            swaps.push((short(&main), short(&new), false));
+            if low(&main).ends_with(".spr") {
+                let cut = |p: String| p[..p.len() - 4].to_string();
+                swaps.push((cut(short(&main)), cut(short(&new)), true));
+            }
+        }
+    }
+    if moved.is_empty() {
+        return Ok(moved);
+    }
+    for f in files.iter_mut() {
+        if let Some((_, new)) = moved.iter().find(|(old, _)| old.eq_ignore_ascii_case(f)) {
+            *f = new.clone();
+        }
+    }
+    for p in crate::archive::walk(src) {
+        let name = p.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+        let text = [".ini", ".txt", ".json", ".cfg"].iter().any(|e| name.ends_with(e)) && name != "loner-strike.json" && name != "readme.txt";
+        if !text || !is_file(&p) || std::fs::metadata(&p).map(|m| m.len() > 4 << 20).unwrap_or(true) {
+            continue;
+        }
+        let Ok(body) = std::fs::read(&p) else { continue };
+        let out = swap_model_keys(&swap_names(&body, &swaps), &models);
+        if out != body {
+            std::fs::write(&p, out).map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(moved)
+}
+
+/// `body` with a class's player model keys (`model`, `model_t`, `model_ct`) naming an old model
+/// naming its new one instead.
+fn swap_model_keys(body: &[u8], models: &[(String, String)]) -> Vec<u8> {
+    if models.is_empty() {
+        return body.to_vec();
+    }
+    let mut out: Vec<u8> = Vec::with_capacity(body.len());
+    for (i, line) in body.split(|&c| c == b'\n').enumerate() {
+        if i > 0 {
+            out.push(b'\n');
+        }
+        let text = String::from_utf8_lossy(line);
+        let swapped = text.split_once('=').and_then(|(k, v)| {
+            let key = k.trim().to_ascii_lowercase();
+            if !["model", "model_t", "model_ct"].contains(&key.as_str()) {
+                return None;
+            }
+            let (value, cr) = v.strip_suffix('\r').map(|v| (v, "\r")).unwrap_or((v, ""));
+            let (_, new) = models.iter().find(|(old, _)| old.eq_ignore_ascii_case(value.trim()))?;
+            let lead = &value[..value.len() - value.trim_start().len()];
+            Some(format!("{k}={lead}{new}{cr}"))
+        });
+        match swapped {
+            Some(l) => out.extend_from_slice(l.as_bytes()),
+            None => out.extend_from_slice(line),
+        }
+    }
+    out
+}
+
+/// `body` with each (old, new) name swapped where it stands as a name of its own (not part of a
+/// longer one; ASCII case ignored); `bare` ones also not followed by a dot (a sprite's name without
+/// .spr, not another file of that stem).
+fn swap_names(body: &[u8], swaps: &[(String, String, bool)]) -> Vec<u8> {
+    let part = |c: u8| c.is_ascii_alphanumeric() || c == b'_' || c == b'-';
+    let mut out = body.to_vec();
+    for (old, new, bare) in swaps {
+        let (o, n) = (old.to_ascii_lowercase().into_bytes(), new.as_bytes());
+        if o.is_empty() {
+            continue;
+        }
+        let mut res: Vec<u8> = Vec::with_capacity(out.len());
+        let mut i = 0;
+        while i < out.len() {
+            let hit = out.len() - i >= o.len()
+                && out[i..i + o.len()].eq_ignore_ascii_case(&o)
+                && (i == 0 || !part(out[i - 1]))
+                && out.get(i + o.len()).is_none_or(|&c| !part(c) && !(*bare && c == b'.'));
+            if hit {
+                res.extend_from_slice(n);
+                i += o.len();
+            } else {
+                res.push(out[i]);
+                i += 1;
+            }
+        }
+        out = res;
+    }
+    out
+}
+
 /// Takes a block off a server's weapons.ini, with the files the app wrote for it that no other
 /// block still needs.
 pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
@@ -254,9 +470,10 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let text = read_latin1(&p);
     let (user, blocks) = cp::split_blocks(&text);
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
-    let rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
+    let mut rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
     let (named, pieces) = named_files(&weapons::parse(&gone.body));
     remove_written(server_game, &gone, &rest, &named, &pieces, TOOL, "remove a weapon's file from a server");
+    hand_over(server_game, &gone, &mut rest, &named, &pieces);
     // (the weapons' logic plugins go with them, and the creature types only they brought: carry_used)
     let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
     super::studio::uninstall_logic_of(server_game, &names)?;
@@ -479,7 +696,11 @@ pub fn prune(server_game: &Path) -> Result<bool, String> {
 /// that block goes). Returns the types put there.
 fn carry_creatures(local_game: &Path, server_game: &Path, id: &str, body: &str) -> Result<Value, String> {
     let Some(cid) = creature_block_id(id) else { return Ok(json!([])) };
-    let ctypes: BTreeSet<String> = weapons::parse(body).into_iter().flat_map(|w| super::weaponlayer::creature_types(&w.more)).collect();
+    // (what their behaviors name, and what their logic spawns: the weapons' own, and the weapons
+    // they need's)
+    let names: BTreeSet<String> = weapons::parse(body).into_iter().map(|w| w.name).collect();
+    let mut ctypes: BTreeSet<String> = weapons::parse(body).into_iter().flat_map(|w| super::weaponlayer::creature_types(&w.more)).collect();
+    ctypes.extend(super::weaponkind::creature_types_of(local_game, &names));
     let game = server_game.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
     Ok(super::creaturesrv::carry_types(local_game, &game, server_game, &cid, &ctypes, "custom weapons' creatures")?["types"].clone())
 }
@@ -499,6 +720,18 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     let mut want: BTreeSet<String> = before.into_iter().filter(|n| mine.contains_key(n)).collect();
     want.extend(add.iter().map(|n| n.to_ascii_lowercase()));
     want.retain(|n| !drop.contains(n));
+    // and the weapons of yours they need (split children, mode switches, what they spawn): sent
+    // alone, a weapon needing one the server hasn't got did nothing there
+    let mut queue: Vec<String> = want.iter().cloned().collect();
+    while let Some(n) = queue.pop() {
+        let Some(s) = mine.get(&n) else { continue };
+        for need in weapons::parse(s).iter().flat_map(|w| super::weaponlayer::needs(&w.more)) {
+            let need = need.to_ascii_lowercase();
+            if mine.contains_key(&need) && !drop.contains(&need) && want.insert(need.clone()) {
+                queue.push(need);
+            }
+        }
+    }
     let mut v = if want.is_empty() {
         drop_block(server_game, ID)?;
         json!({"types": []})

@@ -267,7 +267,7 @@ pub fn readiness(dir: &Path, lib: &Path, name: &str) -> Result<Value, String> {
         }
     }
     // the creature types its behaviors spawn: packed with it (one that can't be shared stops it)
-    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(&x.name))).collect::<BTreeSet<_>>().into_iter().collect();
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(dir, &x.name))).collect::<BTreeSet<_>>().into_iter().collect();
     let game = dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let l = cp::listing(dir.parent().unwrap_or(dir), &game, &ctypes);
     if let Some(p) = l["problem"].as_str() {
@@ -323,7 +323,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     }
     // the creature types its behaviors spawn (Creature Studio) travel in its creature pack, named
     // for you as a creature shared on its own is (an installed one of someone else's as it came)
-    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(&x.name))).collect::<BTreeSet<_>>().into_iter().collect();
+    let ctypes: Vec<String> = list.iter().flat_map(|x| super::weaponlayer::creature_types(&x.more).into_iter().chain(logic_creatures(dir, &x.name))).collect::<BTreeSet<_>>().into_iter().collect();
     let hl = dir.parent().unwrap_or(dir).to_path_buf();
     let cpack = cp::pack_types(&hl, game, &ctypes, &ns)?;
     for sx in shared_list.iter_mut() {
@@ -548,8 +548,9 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
 }
 
 /// Puts a block (id `id`) of shared weapons into `game_dir` from an unpacked package `src`: only
-/// weapons named for `namespace`, their files where the game has none (a different file there is
-/// kept), the block replacing one of the same id. A weapon another block already brings stays
+/// weapons named for `namespace`, their files where the game has none (one in the maker's folder
+/// that another of their packages brought, different, gets a name of its own: weaponsend::fit_names,
+/// which changes `src`; another different file there is kept), the block replacing one of the same id. A weapon another block already brings stays
 /// that block's (a map and a mode bringing the same shared weapon: it's there once). Returns
 /// (names, kept files).
 pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> Result<(Vec<String>, Vec<String>), String> {
@@ -581,6 +582,12 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
         }
     }
     let home = |f: &str| at_home(f, namespace);
+    // a file of its maker's folder that another of their packages brought here with other contents:
+    // this package's gets a name of its own (its texts follow it), and its weapons are read again
+    if !super::weaponsend::fit_names(src, game_dir, &mut files, &home)?.is_empty() {
+        list = read_pack(src, namespace)?.ok_or_else(|| "This download has no weapon in it (weapons/weapons.ini).".to_string())?;
+        list.retain(|w| !elsewhere.contains(&w.name));
+    }
     let (wrote, kept) = super::weaponsend::copy_new(src, game_dir, &files, Some(&home))?;
     let body = weapons::write("", &list);
     let b = format!("; >>> from {id}\n; owner: {namespace}\n; types: {}\n; files: {}\n{}{}; <<< end {id}\n", names.join(" "), files.join(" "), if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
@@ -743,20 +750,37 @@ pub fn creature_types_of(game_dir: &Path, used: &BTreeSet<String>) -> Vec<String
         let Some(w) = all.iter().find(|w| w.name == n) else { continue };
         queue.extend(super::weaponlayer::needs(&w.more));
         out.extend(super::weaponlayer::creature_types(&w.more));
-        out.extend(logic_creatures(&n));
+        out.extend(logic_creatures(game_dir, &n));
     }
     out.sort();
     out.dedup();
     out
 }
 
-/// The custom creature types your weapon's logic graph spawns. (Tests never read the app's own
-/// graphs folder.)
-fn logic_creatures(weapon: &str) -> Vec<String> {
-    if cfg!(test) {
-        return vec![];
-    }
-    let g = logic_graph(&super::studio::graphs_dir(), weapon).ok().flatten();
+/// Where weapons' logic graphs are: (your own, the Studio's graphs; the library, where an install
+/// keeps an installed weapon's under `<lib>/<its block>/`). Tests read only what a test set for
+/// itself (`TEST_LOGIC_DIRS`), never the app's own folders.
+fn logic_dirs() -> Option<(PathBuf, PathBuf)> {
+    #[cfg(test)]
+    return TEST_LOGIC_DIRS.with(|d| d.borrow().clone());
+    #[allow(unreachable_code)]
+    Some((super::studio::graphs_dir(), super::communitylib::lib_dir()))
+}
+
+#[cfg(test)]
+thread_local! {
+    pub static TEST_LOGIC_DIRS: std::cell::RefCell<Option<(PathBuf, PathBuf)>> = const { std::cell::RefCell::new(None) };
+}
+
+/// The custom creature types a weapon's logic graph spawns: your own weapon's graph, or, for a
+/// shared weapon installed in `game_dir`, the one its install kept (a weapon sent to a server
+/// alone, or with a mode, took only the creatures its behaviors name, and its logic spawned
+/// nothing there).
+fn logic_creatures(game_dir: &Path, weapon: &str) -> Vec<String> {
+    let Some((own, lib)) = logic_dirs() else { return vec![] };
+    let (_, blocks) = cp::split_blocks(&read_ini(game_dir));
+    let dir = blocks.iter().find(|b| cp::valid_id(&b.id) && weapons::parse(&b.body).iter().any(|w| w.name == weapon)).map(|b| lib.join(&b.id)).unwrap_or(own);
+    let g = logic_graph(&dir, weapon).ok().flatten();
     g.map(|g| cp::types_in_graph(&g).into_iter().filter(|t| cp::has_custom(std::slice::from_ref(t))).collect()).unwrap_or_default()
 }
 
@@ -2060,6 +2084,66 @@ mod tests {
         }
     }
 
+    /// C16 share edge case: a weapon sent to a server alone (Weapon Studio's Send) took only the
+    /// creatures its behaviors name. One its logic graph spawns (your own weapon's graph, or an
+    /// installed weapon's, kept in the library) stayed behind, and the logic spawned nothing there;
+    /// a weapon of yours it needs (what it fires) didn't go either. Now both go with it.
+    #[test]
+    fn a_weapon_sent_alone_brings_what_its_logic_spawns() {
+        let hl = tmp("lc-hl");
+        let game = hl.join("cstrike");
+        std::fs::create_dir_all(game.join(weapons::MODES_DIR)).unwrap();
+        std::fs::create_dir_all(hl.join("valve")).unwrap();
+        let (graphs, lib) = (tmp("lc-graphs"), tmp("lc-lib"));
+        std::fs::write(
+            game.join(FILE_REL),
+            "[caster]\nname = Caster\non_hit = spawn proj=bolt\n[bolt]\nname = Bolt\n; >>> from mod-5\n; owner: gb7\n; types: gb7_caller\n[gb7_caller]\nname = Caller\n; <<< end mod-5\n",
+        )
+        .unwrap();
+        std::fs::write(game.join(super::super::creatures::FILE_REL), "[imp]\nbase = zombie\nhp = 50\n[gnat]\nbase = zombie\nhp = 20\n").unwrap();
+        let graph = |weapon: &str, kind: &str| {
+            json!({
+                "schema": super::super::studio::graph::SCHEMA, "version": super::super::studio::graph::VERSION,
+                "mode": {"id": logic_id(weapon), "name": "Logic", "weapon": weapon},
+                "variables": [], "comments": [],
+                "nodes": [
+                    {"id": "h", "type": "wpn.on_hit", "pos": {"x": 0, "y": 0}, "params": {"name": weapon}},
+                    {"id": "c", "type": "creature.spawn", "pos": {"x": 300, "y": 0}, "params": {"kind": kind}}
+                ],
+                "edges": [
+                    {"id": "w1", "from": {"node": "h", "pin": "then"}, "to": {"node": "c", "pin": "exec"}},
+                    {"id": "w2", "from": {"node": "h", "pin": "victim"}, "to": {"node": "c", "pin": "at_ent"}}
+                ]
+            })
+            .to_string()
+        };
+        std::fs::write(graphs.join("lsw_caster.graph.json"), graph("caster", "imp")).unwrap();
+        std::fs::create_dir_all(lib.join("mod-5")).unwrap();
+        std::fs::write(lib.join("mod-5/lsw_gb7_caller.graph.json"), graph("gb7_caller", "gnat")).unwrap();
+        TEST_LOGIC_DIRS.with(|d| *d.borrow_mut() = Some((graphs.clone(), lib.clone())));
+        let mut used = BTreeSet::new();
+        used.insert("caster".to_string());
+        assert_eq!(creature_types_of(&game, &used), vec!["imp"], "your own weapon's logic");
+        let server = tmp("lc-server");
+        std::fs::create_dir_all(server.join(weapons::MODES_DIR)).unwrap();
+        let v = super::super::weaponsend::send(&game, &server, &["caster".to_string()], &[]).unwrap();
+        assert_eq!(v["creatures"], json!(["imp"]));
+        let wini = std::fs::read_to_string(server.join(FILE_REL)).unwrap();
+        assert!(wini.contains("[caster]") && wini.contains("[bolt]"), "what it fires goes with it: {wini}");
+        assert!(std::fs::read_to_string(server.join(super::super::creatures::FILE_REL)).unwrap().contains("[imp]"));
+        assert_eq!(v["sent"], json!(["caster"]), "(only what was picked is turned on in modes)");
+        // an installed weapon's logic: the graph its install kept in the library
+        let mut one = BTreeSet::new();
+        one.insert("gb7_caller".to_string());
+        let v = super::super::weaponsend::carry_used(&game, &server, "map.lc_map", &one).unwrap();
+        assert_eq!(v["creatures"], json!(["gnat"]));
+        assert!(std::fs::read_to_string(server.join(super::super::creatures::FILE_REL)).unwrap().contains("[gnat]"));
+        TEST_LOGIC_DIRS.with(|d| *d.borrow_mut() = None);
+        for d in [hl, server, graphs, lib] {
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+
     #[test]
     fn a_prefab_carries_the_weapons_it_places() {
         use std::io::Read;
@@ -2197,6 +2281,73 @@ mod tests {
         assert_eq!(places, ["sprites/lsw/gb7/z.spr", "sprites/lsw/gb7/z_2.spr", "sprites/lsw/gb7/z_2_2.spr", "sprites/lsw/gb7/z_3.spr", "sprites/lsw/gb7/z_2.spr"]);
         assert_eq!(at.place("sprites/a/z.spr", "lsc", "gb7"), "sprites/lsc/gb7/z.spr", "a class's own");
         assert!(places.iter().all(|p| weapons::safe_rel(p) && at_home(p, "gb7")));
+    }
+
+    /// C16 share edge case: two packages by one maker, each with its own file of one name in the
+    /// maker's folder (fire.wav for two weapons; a model changed between two publishes). The first
+    /// one in stayed and the second used it ("kept"), and an update's file never applied while
+    /// another package had the old one. Now each different one gets a name of its own, the
+    /// package's texts (weapons.ini, the HUD .txt) follow, the same file is shared, and removing
+    /// takes only what nothing else uses.
+    #[test]
+    fn a_makers_files_of_one_name_in_two_packages_each_come() {
+        let game = tmp("fit-game");
+        let put = |dir: &Path, rel: &str, body: &str| {
+            std::fs::create_dir_all(dir.join(rel).parent().unwrap()).unwrap();
+            std::fs::write(dir.join(rel), body).unwrap();
+        };
+        let pkg = |tag: &str, name: &str, fire: &str, model: &str, hud: &str| -> PathBuf {
+            let src = tmp(tag);
+            let mut w = weapons::defaults(name);
+            w.model_v = "models/lsw/gb7/v_x.mdl".into();
+            w.snd_fire = "lsw/gb7/fire.wav".into();
+            w.hud = "sprites/lsw/gb7/hud.spr".into();
+            put(&src, PACK_INI, &weapons::write("", &[w.clone()]));
+            put(&src, "models/lsw/gb7/v_x.mdl", model);
+            put(&src, "models/lsw/gb7/v_xT.mdl", &format!("{model}T"));
+            put(&src, "sound/lsw/gb7/fire.wav", fire);
+            put(&src, "sprites/lsw/gb7/hud.spr", hud);
+            put(&src, &format!("sprites/weapon_lsw_{name}.txt"), &weapons::hud_txt(&w, None));
+            src
+        };
+        let read = |rel: &str| std::fs::read_to_string(game.join(rel)).unwrap_or_default();
+        let installed = |name: &str| weapons::split(&read_ini(&game)).1.into_iter().find(|(w, _)| w.name == name).unwrap().0;
+        let a = pkg("fit-a", "gb7_a", "A", "MODEL", "HUD A");
+        install_block(&game, &a, "mod-1", "gb7").unwrap();
+        // another weapon: its own fire.wav and HUD sheet, the same model
+        let b = pkg("fit-b", "gb7_b", "B", "MODEL", "HUD B");
+        let (names, kept) = install_block(&game, &b, "mod-2", "gb7").unwrap();
+        assert_eq!((names, kept), (vec!["gb7_b".to_string()], vec![]));
+        assert_eq!((read("sound/lsw/gb7/fire.wav"), read("sound/lsw/gb7/fire_2.wav")), ("A".into(), "B".into()));
+        assert_eq!((read("sprites/lsw/gb7/hud.spr"), read("sprites/lsw/gb7/hud_2.spr")), ("HUD A".into(), "HUD B".into()));
+        assert!(!game.join("models/lsw/gb7/v_x_2.mdl").exists(), "the same model is shared");
+        let wb = installed("gb7_b");
+        assert_eq!((wb.snd_fire.as_str(), wb.hud.as_str(), wb.model_v.as_str()), ("lsw/gb7/fire_2.wav", "sprites/lsw/gb7/hud_2.spr", "models/lsw/gb7/v_x.mdl"));
+        let txt = read("sprites/weapon_lsw_gb7_b.txt");
+        assert!(txt.contains(" lsw/gb7/hud_2\t") && !txt.contains(" lsw/gb7/hud\t"), "{txt}");
+        assert!(read("sprites/weapon_lsw_gb7_a.txt").contains(" lsw/gb7/hud\t"));
+        // a third: b's fire.wav (shared with it) and a changed model (with its textures file)
+        let c = pkg("fit-c", "gb7_c", "B", "MODEL 2", "HUD A");
+        install_block(&game, &c, "mod-3", "gb7").unwrap();
+        let wc = installed("gb7_c");
+        assert_eq!((wc.snd_fire.as_str(), wc.model_v.as_str(), wc.hud.as_str()), ("lsw/gb7/fire_2.wav", "models/lsw/gb7/v_x_2.mdl", "sprites/lsw/gb7/hud.spr"));
+        assert_eq!((read("models/lsw/gb7/v_x_2.mdl"), read("models/lsw/gb7/v_x_2T.mdl")), ("MODEL 2".into(), "MODEL 2T".into()));
+        assert_eq!((read("models/lsw/gb7/v_x.mdl"), read("models/lsw/gb7/v_xT.mdl")), ("MODEL".into(), "MODELT".into()));
+        // an update of the first: its new fire.wav applies (no other package has that one)
+        let a2 = pkg("fit-a2", "gb7_a", "A2", "MODEL", "HUD A");
+        install_block(&game, &a2, "mod-1", "gb7").unwrap();
+        assert_eq!(read("sound/lsw/gb7/fire.wav"), "A2");
+        assert_eq!(installed("gb7_a").snd_fire, "lsw/gb7/fire.wav");
+        // removing takes what only it used
+        uninstall(&game, "mod-2").unwrap();
+        assert!(!game.join("sprites/lsw/gb7/hud_2.spr").exists());
+        assert_eq!(read("sound/lsw/gb7/fire_2.wav"), "B", "the third still uses it");
+        uninstall(&game, "mod-3").unwrap();
+        assert!(!game.join("sound/lsw/gb7/fire_2.wav").exists() && !game.join("models/lsw/gb7/v_x_2.mdl").exists() && !game.join("models/lsw/gb7/v_x_2T.mdl").exists());
+        assert_eq!((read("sound/lsw/gb7/fire.wav"), read("models/lsw/gb7/v_x.mdl"), read("sprites/lsw/gb7/hud.spr")), ("A2".into(), "MODEL".into(), "HUD A".into()));
+        for d in [game, a, b, c, a2] {
+            let _ = std::fs::remove_dir_all(d);
+        }
     }
 
     #[test]
