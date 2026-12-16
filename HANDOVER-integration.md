@@ -73,7 +73,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
   All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
   8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
-  assistant), labels kept in the scratchpad (ailangs/labels_r*.py, got/r*.jsonl). **Grounding** (smartchat/examples.rs): 3 lines
+  assistant). **The sets, labels and scripts to reproduce the bars: ~/loner-strike-bench/ailangs/** (README.md there: got/r*.jsonl,
+  labels_r*.py, gate.py / grid2.py / pick.py, pc/ the PC scripts). **Grounding** (smartchat/examples.rs): 3 lines
   of our native botchat/<lang> (idle, round win/lose, thanks, how are you, death, tilt; 6-60 letters, Chinese 3+, no
   placeholders) as earlier [chat] lines from made-up handles, for Full's non-English languages; +40 prompt tokens, no measurable
   time (cache warm). **Sampling, measured** (good/20: no examples 0.7 | examples 0.7 | examples 0.5 | no examples 0.5 | examples 0.4):
@@ -93,7 +94,10 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   two answers side by side +~30-40% (e.g. ru 433 -> 603 ms, de 303 -> 409 ms); first reply 255 ms before, ~300 ms after.
   **Model limit:** Ukrainian and Polish stay weak whatever the prompt and sampling (uk 5-6/20 judged good in every setting); the
   gate keeps the broken ones from players, so most uk/pl lines are the written ones. A fine-tune would fix it, not more prompt:
-  see the estimate in the report (not started). **Tests (on 0a8b4fd40; the tip adds a docs line):** full cargo **2209 passed, only the 5 known**; mcp_route_coverage + the 3 MCP question tests pass; smartchat:: 66 (new examples::every_full_language_has_lines_to_show,
+  see the estimate in the report (not started; the coordinator asks the user). **Ukrainian with the 6-word cap** (uk1, 20 fresh
+  replies, 13:38 under F:\gpu-lock): used 2, judged good 1 ("пощастило? шо, я найкращий ахах"), broken 1 ("інгліш. там хоч
+  ніхто не лізе": no such map); nothing else broke (the other 18 go to the written line, longer than 6 words or unsure; a few
+  of them sound, e.g. "мені 8. ще малий, але я в кращому класі"). **Tests (on 0a8b4fd40; the tip adds a docs line):** full cargo **2209 passed, only the 5 known**; mcp_route_coverage + the 3 MCP question tests pass; smartchat:: 66 (new examples::every_full_language_has_lines_to_show,
   reply::the_coherence_check); plugins 36/37 clean on the PC (gungame's old warning), gm_botchat_selftest **1131 passed, 0
   failed** on the bench (+ model sureness), bench copy removed after.
 - **fix-ai-langs-120 round 2 (coordinator's follow-ups, same day): code tip 6f4ce2f94.** **Real Full v5 check on the GPU** (F:\gpu-lock taken as a
