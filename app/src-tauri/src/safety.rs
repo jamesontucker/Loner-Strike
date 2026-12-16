@@ -548,8 +548,24 @@ fn default_root() -> PathBuf {
     }
 }
 
+// (tests: one may keep its own store for its thread, so another test switching the app's store - use_game - or
+// keeping files in it meanwhile can't change what this one reads back)
+#[cfg(test)]
+thread_local! {
+    static THIS_TEST: std::cell::RefCell<Option<Arc<Store>>> = const { std::cell::RefCell::new(None) };
+}
+
+#[cfg(test)]
+pub(crate) fn use_store_on_this_thread(s: Option<Arc<Store>>) {
+    THIS_TEST.with(|t| *t.borrow_mut() = s);
+}
+
 /// The app's store.
 pub fn store() -> Arc<Store> {
+    #[cfg(test)]
+    if let Some(s) = THIS_TEST.with(|t| t.borrow().clone()) {
+        return s;
+    }
     STORE.get_or_init(|| RwLock::new(Arc::new(Store::new(default_root())))).read().unwrap().clone()
 }
 
@@ -1237,6 +1253,16 @@ mod tests {
     #[test]
     fn hooks_keep_into_the_app_store() {
         let f = fx("hooks", KEEP, CAP);
+        // (the hooks use the app's store: this test's own, on its thread - the suite's other tests switch the
+        // app's store with use_game and keep files in it, which made this one fail now and then in the full run)
+        use_store_on_this_thread(Some(Arc::new(Store::with_limits(f.root.join("app/hook-backups"), KEEP, CAP))));
+        struct Off;
+        impl Drop for Off {
+            fn drop(&mut self) {
+                use_store_on_this_thread(None);
+            }
+        }
+        let _off = Off;
         let p = f.hl.join("cstrike/userconfig.cfg");
         std::fs::write(&p, b"old").unwrap();
         let seq = before("Crosshair & config", "Saved userconfig.cfg", &p).unwrap();
