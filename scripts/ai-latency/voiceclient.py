@@ -23,10 +23,11 @@ import time
 
 # (the one stand-in person, scripts/career-night-tests/standin.py: imported from there, never copied beside this file)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "career-night-tests"))
-from standin import Client, say  # noqa: E402
+from standin import Client, cmd_lines, say, shown  # noqa: E402
 
 VOICE = re.compile(rb'\x35(.)(..)(.)(.)\x00\xf0\x01\x00\x10\x01', re.S)
-CHAT = re.compile(rb'#Cstrike_Chat_[A-Za-z]*\x00([^\x00]{1,40})\x00([^\x00]{1,200})\x00', re.S)
+# (SayText: the format, then the name - empty in ReGameDLL's say, which puts the sender's slot in front - then the text)
+CHAT = re.compile(rb'#Cstrike_Chat_[A-Za-z]*\x00([^\x00]{0,40})\x00([^\x00]{1,200})\x00', re.S)
 
 
 # (AIBENCH_DUMP=<file>: every packet's body as it came, for looking into what the client got)
@@ -123,6 +124,7 @@ def main():
         script.append((float(at), text.strip()))
     spawned_at = None
     pos = os.path.getsize(a.cmds) if os.path.exists(a.cmds) else 0
+    rest = b''
     last_send = 0.0
     talk = None  # [packets, step, start, next index, tag]
     last_cmds = 0.0
@@ -167,8 +169,10 @@ def main():
                     f.seek(pos)
                     new = f.read()
                 pos += len(new)
-                for line in new.decode('latin-1').splitlines():    # (bytes as they are: a UTF-8 line reaches the game as typed; standin.py sends latin-1)
-                    line = line.strip()
+                # (whole lines as their bytes: a UTF-8 line reaches the game as typed, never cut at a byte str.splitlines()
+                # takes for a line end, standin.cmd_lines)
+                lines, rest = cmd_lines(rest + new)
+                for line in lines:
                     if line == 'quit':
                         c.cmd('disconnect')
                         c.log('quit')
@@ -178,9 +182,9 @@ def main():
                         pk, step = load_pkt(path)
                         talk = [pk, step, time.time(), 0, tag]
                         c.log('talk_start', tag)
-                    elif line:
+                    else:
                         c.cmd(line)
-                        c.log('cmd', line)
+                        c.log('cmd', shown(line))
         if now - last_send >= 0.03:
             c.send()
             last_send = now

@@ -69,8 +69,36 @@ def unmunge(data, seq, table=T2):
     return bytes(out)
 
 
+def cmd_lines(buf):
+    """The whole lines in what was read from a --cmds file, and the unfinished rest (kept for the next read).
+    Split at b"\n" only and trimmed of ASCII spaces only, never decoded first: a line is typed as its UTF-8 bytes, and
+    str.splitlines() / str.strip() on those bytes read as latin-1 take 0x85 (NEL: the second byte of Russian "х") and
+    0xA0 (NBSP: "Р") for a line end and a space, which cut a Russian line in two mid-letter. Lines come back as latin-1
+    str, so cmd() sends the very bytes."""
+    *whole, rest = buf.split(b'\n')
+    out = []
+    for raw in whole:
+        line = raw.rstrip(b'\r').strip(b' \t')
+        if line:
+            out.append(line.decode('latin-1'))
+    return out, rest
+
+
+def shown(line):
+    """A command line as the log shows it (its UTF-8 read back)"""
+    return line.encode('latin-1').decode('utf-8', 'replace')
+
+
 def say(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+# (a console that can't show a letter - Windows' cp1252 and a Russian line - shows "?" for it, never stops the stand-in)
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors='replace')
+    except (AttributeError, ValueError):
+        pass
 
 
 class Client:
@@ -272,7 +300,7 @@ def main():
         at, text = part.split(':', 1)
         script.append((float(at), text.strip()))
     spawned_at = None
-    cmds_pos = 0
+    cmds_pos, cmds_rest = 0, b""
     if a.cmds and os.path.exists(a.cmds):
         cmds_pos = os.path.getsize(a.cmds)
     last_send = 0.0
@@ -306,15 +334,14 @@ def main():
                 f.seek(cmds_pos)
                 new = f.read()
             cmds_pos += len(new)
-            for line in new.decode('latin-1').splitlines():
-                line = line.strip()
+            lines, cmds_rest = cmd_lines(cmds_rest + new)
+            for line in lines:
                 if line == 'quit':
                     c.cmd('disconnect')
                     say('quit')
                     return 0
-                if line:
-                    c.cmd(line)
-                    say('sent', line)
+                c.cmd(line)
+                say('sent', shown(line))
         if now - last_send >= 0.05:
             c.send()
             last_send = now
