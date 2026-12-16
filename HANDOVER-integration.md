@@ -46,6 +46,18 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   unread) - clear $INSTDIR\resources in the NSIS pre-install hook; the exe's CompanyName still "lonerstrike". Throwaway standard
   user c13test on the VM only (coordinator OK), removed with its profile and its 9 per-user tasks; checked net user, C:\Users, task
   count 254 as before. vm.sh reaches NERV as `ssh nerv_root`.
+- **nsisfix-120 (520f2d971, merged 8fbce75f0), the two installer findings:** (1) **upgrade leftovers** - nsis/hooks.nsh PREINSTALL
+  (LS_CLEAR_OLD_RESOURCES) removes the app's own resource folders (plugins, mods, catalog, windows\hamsandwich, linux\ls-*: tauri.conf.json's
+  resources) from $INSTDIR only when it holds a Loner-Strike install (its exe and catalog\components.json), before the copy; never $INSTDIR
+  as a whole (a person's own folder), the app data or a game. And setup::core::configs lays into a game only the config files this build
+  ships (build.rs lists plugins/configs/gamemodes into OUT_DIR/shipped_configs.rs; installed app only, `left_over_config`), so its
+  stale-file step releases an old core-owned help.txt from a game (Record::release: ours only). Test
+  setup::core::tests::shipped_configs_list_what_the_bundle_copies (setup::core 7/7 on the PC). (2) **CompanyName** - tauri-build takes it
+  from bundle > publisher, which the NSIS bundler also uses as its registry folder (HKCU\Software\lonerstrike\Loner-Strike, where 1.1.0's
+  install folder is found): build.rs merges `bundle.publisher = Nanoshrine Interactive LLC` into its own TAURI_CONFIG only (Windows
+  target), so the exe's version info says the maker (checked on the PC test build: CompanyName=Nanoshrine Interactive LLC) while the
+  installer, its registry keys, the uninstall key and the app's embedded config are unchanged. NSIS rebuilding from 8fbce75f0; the VM
+  re-run (1.1.0 -> new build: the 7 leftovers gone, publisher) waits for the coordinator's VM switch after Arch.
 - Branch **cut13-120** in ~/loner-strike-120 off cut12-120 fbb0b1241 (ledger commits included). Merges (`--no-ff`), in order:
   1. fix6-120 **8909014b0** (clean: ls_plans.inc R-031, creatures.rs R-081, gm_botbuild paused-basebuilder fix). 2. linuxapp-120
   **3383a0fb9** (clean: B1-B13). 3. terrain-120 **cfe04dfdf** (clean). 4. editor-insights-120 **41b4b9e3a** (tools/editor.rs: terrain's
