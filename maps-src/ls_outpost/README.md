@@ -50,3 +50,7 @@ geometry changes, teach the bots again (nav + .lsv), redo the overview (Radar ma
 
 Components: 4 wave spawners (one per drain), 3 barricades, 3 supply drop spots, 4 loot crates (one per
 route + the keep), 4 weapon spawners (courtyard x2, a sniper rifle on the firing step, a rifle in the field).
+Fliers (controllers, stukabats) come from three air spawners over the west, east and south firing steps
+(z 330, `air=1`), which are in the Last Stand components file
+(`plugins/configs/gamemodes/components/ls_outpost.laststand.ini`) rather than the map, so the .bsp didn't change.
+Don't add `air=1` spawners in the map too (they'd double up); the editor's "no airspace" note is about the map alone.
