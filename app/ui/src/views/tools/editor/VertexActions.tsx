@@ -29,6 +29,7 @@ export function VertexActions() {
       </label>
       <button
         type="button"
+        className="btn small"
         data-testid="triangulate"
         disabled={!invalid.length || tri}
         title={invalid.length ? tr("editor:vertexActions.triangulateTip") : tr("editor:vertexActions.triangulateNone")}
@@ -51,6 +52,7 @@ export function VertexActions() {
       </button>
       <button
         type="button"
+        className="btn small"
         disabled={!can || busy}
         title={tr("editor:vertexActions.thePickedCorners")}
         onClick={async () => {

@@ -224,8 +224,10 @@ test("Animated textures play in 3D, and the toggled (+A) set shows when asked", 
 test("Rescale on replace keeps a texture's size on the face", async ({ page }) => {
   const tex = await api(page, "/api/tools/editor/textures");
   const all: { name: string; width: number; height: number }[] = (tex.wads as { textures: { name: string; width: number; height: number }[] }[]).flatMap((w) => w.textures);
-  const a = all.find((t) => t.width === 64 && t.height === 64 && !t.name.startsWith("+") && !t.name.startsWith("{"));
-  const b = all.find((t) => t.width === 128 && t.height === 128 && !t.name.startsWith("+") && !t.name.startsWith("{"));
+  // (plain wall textures: not animated, see-through, water or random tiles)
+  const plain = (t: { name: string }) => /^[a-z0-9]/i.test(t.name);
+  const a = all.find((t) => t.width === 64 && t.height === 64 && plain(t));
+  const b = all.find((t) => t.width === 128 && t.height === 128 && plain(t));
   test.skip(!a || !b, "no 64 and 128 textures in the game's WADs");
   const box = (await cmd(page, { op: "add_box", min: [3200, 0, 0], max: [3328, 128, 128], texture: a!.name }))!.brushes[0];
   await select(page, { brushes: [box] });
@@ -233,13 +235,17 @@ test("Rescale on replace keeps a texture's size on the face", async ({ page }) =
   expect(await scaleOf()).toBe(1);
   await menu(page, "Edit", "Find and replace…");
   const dlg = page.locator(".sheet").filter({ hasText: "Find and replace" }).first();
+  await expect(dlg.locator("input").nth(0)).toHaveValue(a!.name, { ignoreCase: true });
   await dlg.locator("input").nth(0).fill(a!.name);
   await dlg.locator("input").nth(1).fill(b!.name);
+  await expect(dlg.locator("input").nth(1)).toHaveValue(b!.name);
   await dlg.getByTestId("replace-rescale").check();
   await shot(page, "rescale-1-dialog");
-  await dlg.getByRole("button", { name: /^Replace/ }).last().click();
+  const replace = dlg.getByRole("button", { name: /^Replace (all|\d+)/ }).last();
+  await expect(replace).toBeEnabled();
+  await replace.click();
   await idle(page);
-  await expect.poll(() => st(page, (s) => s.brushes.get(s.sel.brushes[0])?.faces[0]?.texture?.toLowerCase())).toBe(b!.name.toLowerCase());
+  await expect.poll(() => st(page, (s) => s.brushes.get(s.sel.brushes[0])?.faces[0]?.texture?.toLowerCase()), { timeout: 15_000 }).toBe(b!.name.toLowerCase());
   expect(await scaleOf()).toBe(0.5);
   // (the setting is remembered; undo puts both back)
   await dlg.getByRole("button", { name: "Close" }).click();
