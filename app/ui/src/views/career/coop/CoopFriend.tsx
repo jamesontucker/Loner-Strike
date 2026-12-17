@@ -2,6 +2,7 @@
 // an invite, and a clan's limited view through the host's app (Team, League, Locker room, My player,
 // the ready check, tonight's join). With the host's app closed: "host offline", the next night's
 // time and your own card as of the last visit. Everything goes to /api/coop/joined* (coop/friend.rs).
+import { careerKey } from "../parts";
 import { useCallback, useEffect, useState } from "react";
 import { getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { fmtDate, tr, useT } from "../../../i18n";
@@ -306,7 +307,7 @@ function LockerView({ v, act, busy }: { v: FriendView; act: Act; busy: (k: strin
       <div className="coop-irc-lines">
         {v.clan.map((m) => {
           // (a person's line is text, never a page: React escapes it)
-          const line = tr(`career:${m.key}`, m.args as Record<string, string>);
+          const line = tr(careerKey(m.key), m.args as Record<string, string>);
           return <p key={m.n}>{line.startsWith("*") ? <i>{line}</i> : <>&lt;<b>{nick(m.who, m.name)}</b>&gt; {line}</>}</p>;
         })}
       </div>

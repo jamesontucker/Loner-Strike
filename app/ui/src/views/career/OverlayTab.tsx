@@ -139,6 +139,16 @@ export default function OverlayTab({ view }: TabProps) {
             waiting: view.waiting || 2,
             map: next?.map ?? "de_dust2",
             ...feelPreview(view, t),
+            // (the coach's half-time notes, as they'd read: the preview's own made-up half)
+            halfNotes: {
+              round: 15,
+              score: [8, 7],
+              notes: [
+                { kind: "keep", text: t("coach.keepPlan", { plan: "Fake A, go B", won: "4", of: "5" }) },
+                { kind: "cost", text: t("coach.costAhead", { count: "2", rounds: "6, 11" }) },
+                { kind: "try", text: t("coach.trySite", { site: "B", count: "6", of: "9", held: "2" }) },
+              ],
+            },
           }
         : null,
   };

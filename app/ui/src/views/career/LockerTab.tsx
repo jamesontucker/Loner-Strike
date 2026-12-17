@@ -11,6 +11,7 @@ import { hash } from "./art";
 import { Portrait } from "./models";
 import { clockOf, formWord, gk, memoryText, Mood, nickOf, slug, talkedState, talkedText } from "./parts";
 import { CHOICES, eventKey, failed, type Career as CareerData, type Fail, type Message, type Player, type View } from "./types";
+import { careerKey, choiceLabels, LockerAnswer, lockerOf, type LockerView } from "./lockerKit";
 import type { TabProps } from "./tabProps";
 import "./rooms.css";
 import { morePagesFor } from "./more/Links";
@@ -20,7 +21,7 @@ import { picked } from "./weekKit";
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
   const pickup = morePagesFor(view, "locker").includes("m-pickup") ? () => openMore(openTab as never, "m-pickup") : undefined;
-  return <Locker c={view.career} setView={setView} talk={!!view.talk} pickup={pickup} />;
+  return <Locker c={view.career} setView={setView} talk={!!view.talk} pickup={pickup} locker={lockerOf(view)} />;
 }
 
 /** the mockup's nick colors: one per person, from their id */
@@ -45,7 +46,7 @@ export function typed(text: string, who: string) {
 function topicOf(lines: Message[], chan: string) {
   for (const m of [...lines].reverse()) {
     if (m.who !== "*" && !/topic/i.test(m.key)) continue;
-    const text = tr(`career:${m.key}`, { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
+    const text = tr(careerKey(m.key), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
     const hit = /^topic(?: is| changed)?:?\s*["'“]?(.+?)["'”]?$/i.exec(text.trim());
     if (hit) return hit[1];
   }
@@ -59,16 +60,18 @@ function awayOf(p: Player | undefined, t: (k: string) => string) {
   return hasText(`rooms.locker.away.${p.id}`, "career") ? t(`rooms.locker.away.${p.id}`) : "";
 }
 
-function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View) => void; talk?: boolean; pickup?: () => void }) {
+function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: (v: View) => void; talk?: boolean; pickup?: () => void; locker?: LockerView }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
   const ask = useConfirm();
   const clanChan = `#${slug(c.clan.name)}`;
   const pending = c.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
-  // channels: the clan's, the scrim finder, then private messages
+  // channels: the clan's, the scrim finder, any other the clan is in (#findclan, the league's), then private messages
   const dms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
-  const chans = ["#clan", "#find-a-scrim", ...(c.messages.some((m) => m.chan === "#findclan") ? ["#findclan"] : []), ...dms];
+  const rooms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => ch.startsWith("#") && ch !== "#clan" && ch !== "#find-a-scrim"))];
+  const chans = ["#clan", "#find-a-scrim", ...rooms, ...dms];
+  const firstDm = 2 + rooms.length;
   // (a notification opens the channel it was about: Career.tsx's pick)
   const [chan, setChan] = useState(() => picked("locker") ?? pending[0]?.e.chan ?? "#clan");
   const [who, setWho] = useState<string | null>(null);
@@ -97,7 +100,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
       if (m.who === "you" || m.who === "*") {
         at += m.who === "you" ? 0 : 400;
       } else {
-        const text = tr(`career:${m.key}`, m.args as Record<string, string>);
+        const text = tr(careerKey(m.key), m.args as Record<string, string>);
         const sulking = (c.players.find((p) => p.id === m.who)?.morale ?? 0) <= -2;
         const jitter = ((m.n * 2654435761) >>> 0) % 600;
         let typing = Math.min(2600, 900 + text.length * 15) + jitter;
@@ -124,6 +127,10 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
   // the channel's topic: the last one set in it (a private message: their away message)
   const topic = chan.startsWith("#") ? topicOf(lines, label(chan)) : awayOf(c.players.find((p) => p.id === chan), t);
   const here = pending.find(({ e }) => e.chan === chan);
+  // (where its words are, how many answers, and what each does: deck.rs view)
+  const info = here ? locker?.pending.find((p) => p.i === here.i && p.id === here.e.id) : undefined;
+  const textKey = info?.key ?? (here ? eventKey(here.e.id) : "");
+  const count = info?.choices ?? (here ? CHOICES[here.e.id] ?? 0 : 0);
   const people = c.players.filter((p) => p.clan === c.clan.id);
   // IRC modes: @ for the one who calls (the captain's voice in the channel), + for the bench
   const caller = c.role?.caller && c.role.caller !== "you" ? c.role.caller : "";
@@ -164,9 +171,9 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
     run(`career:say:${c.id}`, async () => {
       const text = draft.trim();
       if (!text || !to) return;
-      const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(`career:${m.key}`, m.args as Record<string, string>)}`);
+      const history = lines.slice(-6).map((m) => `<${nickOf(c, m.who)}> ${tr(careerKey(m.key), m.args as Record<string, string>)}`);
       const memories = (c.players.find((p) => p.id === to)?.memories ?? []).slice(-4).map(memoryText);
-      const labels = here ? Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)) : [];
+      const labels = here ? choiceLabels(t, here.e, textKey, count) : [];
       const r = await postJson<(View & { counted?: number | null; reply?: boolean; remembered?: number }) | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/say`, { chan, to, text, event: here ? here.i : null, labels, history, memories }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       setDraft("");
@@ -185,7 +192,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
         <div className="career-irc-net">{t("locker.network")}</div>
         {chans.map((ch, i) => (
           <div key={ch}>
-            {i === 2 && <div className="career-irc-head">{t("locker.messages")}</div>}
+            {i === firstDm && <div className="career-irc-head">{t("locker.messages")}</div>}
             <button type="button" className={`career-irc-chan${pending.some(({ e }) => e.chan === ch) ? " un" : ""}`} aria-current={chan === ch ? "true" : undefined} onClick={() => { setChan(ch); setWho(null); }}>
               {label(ch)}
               {pending.some(({ e }) => e.chan === ch) ? (
@@ -211,15 +218,7 @@ function Locker({ c, setView, talk, pickup }: { c: CareerData; setView: (v: View
           )}
         </div>
         {here && (
-          <div className="career-irc-answer" aria-busy={sending || undefined}>
-            <p>{t("locker.waiting", { name: c.players.find((p) => p.id === here.e.who)?.name ?? here.e.who })}</p>
-            {Array.from({ length: CHOICES[here.e.id] ?? 0 }, (_, k) => (
-              <button key={k} type="button" className="career-irc-choice" disabled={sending} onClick={() => answer(here.i, k)}>
-                <span className="career-irc-n" aria-hidden="true">{sending ? <span className="spinner" /> : k + 1}</span>
-                {sending ? t("locker.sending") : t(gk(`${eventKey(here.e.id)}.choices.${k}.label`, here.e.args.g), here.e.args as Record<string, string>)}
-              </button>
-            ))}
-          </div>
+          <LockerAnswer c={c} e={{ ...here.e, i: here.i }} info={info} count={count} textKey={textKey} sending={sending} busyLabel={t("locker.sending")} onPick={(k) => answer(here.i, k)} />
         )}
         {to && (
           <form className="career-irc-type" onSubmit={(e) => { e.preventDefault(); say(); }}>
@@ -255,9 +254,11 @@ function LogLine({ m, c, chan, pick }: { m: Message; c: CareerData; chan: string
   const said = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
   const text = m.key.startsWith("talk.w.") ? typed(said, m.who) : said;
   if (m.who === "*") {
+    // (a server line that already reads as one: "* netsplit...")
+    const plain = text.replace(/^\*\s+/, "");
     return (
       <p className="career-irc-line system">
-        <span className="career-irc-time">[{clockOf(m.n)}]</span> * {text}
+        <span className="career-irc-time">[{clockOf(m.n)}]</span> * {plain}
       </p>
     );
   }

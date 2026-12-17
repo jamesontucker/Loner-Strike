@@ -1232,6 +1232,17 @@ fn info(m: &MapFile, game: &crate::game::Game) -> Result<Value, Fail> {
     }))
 }
 
+/// The settings the Career coach's map draws with (career/halftime.rs): the game's look, north up
+/// (the page asks preview.png with the same: `style=game&orient=north`)
+pub fn coach_options() -> Options {
+    Options { orient: Orient::NorthUp, ..Options::default() }
+}
+
+/// The frame a picture of a map drawn with `o` uses, to put world points on it (`Frame::to_pixel`)
+pub fn frame_for(m: &MapFile, o: &Options) -> Result<Frame, String> {
+    scene_of(m).map(|s| s.frame(o)).map_err(|f| f.msg)
+}
+
 fn png_answer(r: Result<Vec<u8>, Fail>) -> Response {
     match r {
         Ok(b) => ([(header::CONTENT_TYPE, "image/png"), (header::CACHE_CONTROL, "no-store")], b).into_response(),

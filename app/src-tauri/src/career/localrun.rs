@@ -210,8 +210,27 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     let g = st.game().unwrap();
     let start = Instant::now();
     let result = g.data.join(night::RESULT_FILE);
+    let mut halves = 0;
     while start.elapsed() < Duration::from_secs(45 * 60) && server_alive() && !result.exists() {
         tokio::time::sleep(Duration::from_secs(5)).await;
+        // (the Career page and the overlay ask for the career every few seconds while the night is on:
+        // that's when the coach's half-time notes come in, halftime.rs)
+        let (cid2, st2) = (cid.to_string(), st.clone());
+        halves = blocking(move || {
+            let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+            let mut c = load_open(&cid2).unwrap();
+            if c.nights.iter().any(|n| n.state == "playing" && n.extra.contains_key(super::halftime::KEY)) {
+                return 1;
+            }
+            bring_in(&st2, &mut c);
+            let got = c.nights.iter().any(|n| n.state == "playing" && n.extra.contains_key(super::halftime::KEY));
+            if got {
+                save::save_to(&save::dir(&c.id), &c).unwrap();
+            }
+            got as i32
+        })
+        .await
+        .max(halves);
     }
     let finished = result.exists();
     println!("{label}: {} after {:?}", if finished { "result" } else { "NO RESULT" }, start.elapsed());
@@ -231,6 +250,19 @@ async fn play_night(st: &crate::server::Shared, cid: &str, night_id: &str, label
     .await;
     let n = c.night(night_id).unwrap();
     println!("{label}: night {} state {} score {:?}", n.id, n.state, n.result.as_ref().map(|o| o.score));
+    // the coach: his half-time notes (taken while the night was on) and his notes after it; the
+    // Locker room's questions after it
+    let half = super::halftime::notes_of(n);
+    println!("{label}: half-time ({halves}) {:?}", n.extra.get(super::halftime::KEY).map(|h| (h["round"].clone(), h["score"].clone())));
+    for x in &half {
+        println!("  half {} {} {:?} rounds {:?}", x.kind, x.key, x.args, x.rounds);
+    }
+    for x in n.result.as_ref().map(|o| o.coach.clone()).unwrap_or_default() {
+        println!("  coach {} {} {:?} at {:?}", x.kind, x.key, x.args, x.at);
+    }
+    println!("{label}: Locker room {:?}", c.events.iter().filter(|e| e.night == n.id).map(|e| (e.id.clone(), e.who.clone(), e.chan.clone())).collect::<Vec<_>>());
+    let rounds = n.result.as_ref().map_or(0, |o| o.log.len());
+    assert!(rounds <= n.maxrounds as usize / 2 || !half.is_empty() || n.extra.contains_key(super::halftime::KEY), "{label}: the coach's half-time notes came in during the night");
     // the team check, from the server's own logs and the result
     let check = Command::new(python())
         .arg(PathBuf::from(env("LS_STANDIN")).join("teamcheck.py"))

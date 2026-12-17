@@ -67,6 +67,62 @@ Branch **skin-recolor-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-ski
   skins.json (old parts* keys removed; other locales keep stale ones until translation), playwright.config webkit list.
 - Open: other languages need the new skins.json keys (translation pass); a few cstrike rifle textures called handle.bmp span more
   than the grip and are named "Handle". PC: S:\ls-agents\skinrecolor keeps repo, game copy, scripts and the test exe (bin) for re-runs; its target was deleted.
+## career-locker-120 (Career phase B: Locker room deck + coach, 2026-12-16 20:50-): ready to merge, nothing installed or pushed
+Branch **career-locker-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-career-locker), commits faa73f5d0 (deck), c61b5130a
+(coach), 7a1ae531b (wiring), 6192f549e (coach: no repeated topic), d9ee4dcef (coach map: spinner + "Drawing the map…" over the box
+while its picture is drawn, never a blank box; a picture that fails says so). COMPLETENESS.md Tier 3 items 13-14, rows 7, 9, 12.
+- **Locker room deck as data** (career/deck.rs + deck.json; words in a NEW namespace `lockerroom` (locales/en/lockerroom.json), so
+  career.json merges stay small): **159 decision events** (7 first-deck ones moved in with their old career.json words: late, bench, dues,
+  kid, music, strat, tired; 152 new, incl. the era list ringerNeeded, disputeFiled, flashBug, rosterLock, pingComplaint, newConfig,
+  cafeClosing, lanMoney; 15 year-bound: Steam switch, Source, CZ, Xfire, MySpace, YouTube...) and **110 chatter scenes** (2-4 lines).
+  Conditions are strings over real state (deck.rs FACTS/WHO_FACTS: tonight's score/margin/OT/comeback/pistols/aces/clutches/TKs, the
+  table, tier, streak, fund, rep, rivalries/heat/h2h, grudges, roster lock, MR, who.* morale/feel/form/age/stats/pos/tonight's line);
+  `who` selectors (star, worst, clutcher, bench, cold, vet, caller, theirStar, rival, kicked, server, npc:<nick>...), `with` someone
+  else, gap / once season|career / shared `group` gaps, urgent (lineup) first, bad-luck cooldown, Living world kinds (drama, accuse,
+  gear, transfer by their switches; life off only on Focused). Per match night at most 2 (1 on Few), at most 1 not urgent; 1 after a
+  scrim/cup/LAN game; then at most 1 chatter (2 on Lots). Consequences = story::Choice (feel, morale, memory, other, fund, sit_out,
+  start) + new team morale, rivalry heat (x5), reputation (x2); `talk` leaves a lockermem moment the bots recall in matches.
+  **Unanswered deck questions take their default when the next night starts** (more::default_answers -> deck::default_answers, with a
+  "took it as" line): they never block; the first slice's reactions still do.
+- **Every question shows context + what each answer does**: view `locker {pending: [{i, id, key, ctx, choices, fx, default}]}`
+  (deck::view, also for the first slice's and more.rs' questions: lockerroom ctx.<id>); LockerTab's LockerAnswer (lockerKit.tsx) shows
+  "What's going on", chips per answer from the real numbers ("$60 out of the clan fund", "Leek likes you less"), and the default.
+  #league (and any # channel) listed. Fixed while there: story::answer's `other` now resolves with/lead/vet/joker (was taken as an id).
+- **Coach** (coach.rs rewritten): candidate notes from what happened (openings, deaths by place and untraded, trades, rounds lost
+  from 2+ up, full buys lost to ecos, eco wins, pistol + the 2 after, their T sites from plans and first-kill timing, your plans'
+  records, missed meetups/nades, clutches, caller ignored, side, best player), weighted, one per kind on different topics; Note gets
+  `at` (map point), `plain` (English facts for the model), `said`. 17 new keys under career.json coach.* with Play variants;
+  feel.rs maps the new keys to contracts. **Half-time** (halftime.rs): bring_in takes career_live.json once the first half is in
+  (local and hidden-server nights), keeps night extra `half {match, round, score, map, notes}` (api_get saves when it appears);
+  shown in the overlay's Career tab + PhoneView + MatchNight (coachLive.tsx). **AI**: POST /api/career/:id/coach-say {night, half}
+  (Change) phrases notes with smartchat::reply_now, saved; written note is the fallback. **Map**: GET /api/career/:id/coach-map/:night
+  (deaths, kills, pins in the Radar maker's pixels; tools/overview.rs coach_options/frame_for) drawn beside the notes on the result.
+- **Shared files touched**: career/mod.rs (pub mod deck/halftime; 2 routes; bring_in half-time hook; api_get's save check includes
+  the half; view out["locker"]; deck after cup/LAN games), save.rs (Note at/plain/said), story.rs, more.rs, lockermem.rs, events.rs
+  (switched_off), feel.rs, coach.rs, localrun.rs, playcoach.rs (Note init), tools/overview.rs, mcp/routes.rs (2 ROUTES, 1 CHANGES,
+  2 AREAS entries: /api/career/:id/answer and /api/career/:id/coach-), career.json (coach.*), server.json (career.coachNoMap),
+  types.ts (Note fields; eventKey/oldWaiting know the deck), parts.tsx (careerKey), LockerTab, ResultPage (Coach), MatchNight (1 line),
+  OverlayTab (preview half notes), OverlayPanel (OvCareer.halfNotes), LiveOverlay, CoopFriend. New: deck.rs, deck.json, deck_tests.rs,
+  halftime.rs, lockerroom.json, coachnotes.json, lockerKit.tsx, locker.css, coachLive.tsx, coach.css, career-locker-deck.spec.ts,
+  career-coach.spec.ts, tests/bots-webkit.config.ts.
+- **Tests (PC S:\ls-agents\locker, slot1/2, -j 2, below normal):** career:: **297 passed** (again after 6192f549e) (deck: parses/size >= 150 + 100 chatter,
+  every event whole (texts, placeholders, money in labels, roles), every event and chatter fires in 5000 fuzzed careers, 400 nights:
+  no event before its gap/once/group, answers do what the page says, defaults never block, `with` reaches them; coach: new detectors,
+  half_notes, map points; halftime: notes once the half is in), mcp:: 88, **mcp_route_coverage passes**, **full cargo 2235 passed, only
+  the 5 known**. tsc 0. i18n-rust --check ok, i18n-check clean, us-english-check clean. Playwright (bots.config) career-locker-deck +
+  career-coach **18/18 Chromium large+small, 9/9 WebKit** (bots-webkit.config.ts). Shots looked at: ~/loner-strike-bench/locker-shots. PC folders removed after (S:\ls-agents\locker keeps logs only).
+  **On d9ee4dcef (final code):** full cargo 2235 passed, only the 5 known; mcp_route_coverage passes; tsc 0; career-coach.spec 10/10
+  Chromium + 5/5 WebKit (the map's picture served 3 s late: spinner and label shown, then gone; shot coach-result-map-drawing).
+  NEEDS-A-PERSON.md: a Career section (half-time notes in the real overlay, the coach's words with a real model, the deck's default).
+- **Real local-night path (localrun local_nights_real, app_api::launch, stand-in person client, -nomaster 127.0.0.1, copy of
+  integration\game with c13 plugins/brain; LS_LOCAL_ROUNDS 12): PASS (2455 s)**, teamcheck PASS both nights. play_night now polls the
+  career like the page/overlay do and checks the half-time notes: scrim 1-11 and match 4-7 each got them at round 6 while the night was
+  still "playing" (1-5: keepBest / costPlaceAlone CT Spawn and Bombsite B / tryTrades); after the night: coach notes with map points,
+  and the deck asked (scrim: ventVsTeamspeak; match: bench + tired). Seen there and fixed (+ test): the try note repeated the cost
+  note's "nobody traded" point -> a try note never repeats a topic said already (costPlaceAlone counts as the trades' topic).
+- **Open:** never seen by a person in the real game (the half-time notes in the real overlay, the model's words with a real model);
+  the coach map's picture is the Radar maker's render (first open of a map takes a moment). Content scripts used to write and check the
+  deck (batch format, checker, merge) were scratch only; the Rust tests are the gate.
 
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,

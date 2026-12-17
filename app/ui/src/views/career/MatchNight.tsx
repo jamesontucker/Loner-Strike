@@ -14,6 +14,7 @@ import { CallBox, gk, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
 import type { Career as CareerData, Night, Player, Round, View } from "./types";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
+import { HalfTimeNotes } from "./coachLive";
 import "./week.css";
 import { StopNote } from "./stops";
 import { nightKind } from "./more/leagueKit";
@@ -349,6 +350,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
               )}
               {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
               {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+              {(n.state === "playing" || n.state === "simulating") && <HalfTimeNotes c={c} n={n} talk={!!view.talk} />}
               {n.state === "stopped" && (
                 <>
                   <StopNote n={n} hard={view.consequences?.level === "hardcore"} />
