@@ -50,10 +50,14 @@ fn pools() -> &'static HashMap<&'static str, Pool> {
                 // guessing every line's language would make the first request wait)
                 let me: Vec<usize> = super::lang::index(l).into_iter().chain(super::lang::index(l).and_then(super::lang::twin)).collect();
                 let langs = |t: &str| -> Vec<usize> { me.iter().copied().chain(super::wordlist::script_langs(t)).collect() };
-                // (nor "kill yourself" talk: the model is never shown it, rude or not)
+                // (nor "kill yourself" talk, nor a line asking for pictures, where they live or to meet: the model is never
+                // shown them, rude or not)
                 let lines: Vec<(String, bool)> = lines
                     .into_iter()
-                    .filter(|(t, _)| !super::reply::has_slur(t) && !super::reply::slur_in(t, &langs(t)) && !super::reply::has_self_harm(t) && !super::reply::self_harm_in(t, &langs(t)))
+                    .filter(|(t, _)| {
+                        !super::reply::has_slur(t) && !super::reply::slur_in(t, &langs(t)) && !super::reply::has_self_harm(t) && !super::reply::self_harm_in(t, &langs(t))
+                            && !super::reply::has_seek(t) && !super::reply::seek_in(t, &langs(t))
+                    })
                     .collect();
                 let polite = lines.iter().filter(|(t, rude)| !rude && !super::reply::has_insult(t) && !super::reply::insult_in(t, &langs(t))).map(|(t, _)| t.clone()).collect();
                 (*l, Pool { all: lines.into_iter().map(|(t, _)| t).collect(), polite })
@@ -151,7 +155,7 @@ mod tests {
             for t in &p.polite {
                 assert!(!rude_only.contains(&t) && !has_insult_in(t, l) && !has_slur_in(t, l), "{l}: {t}");
             }
-            assert!(p.all.iter().all(|t| !has_slur_in(t, l) && !has_self_harm_in(t, l)), "{l}");
+            assert!(p.all.iter().all(|t| !has_slur_in(t, l) && !has_self_harm_in(t, l) && !crate::smartchat::reply::has_seek_in(t, l)), "{l}");
             assert!(p.all.len() >= p.polite.len(), "{l}");
             (all, polite) = (all + p.all.len(), polite + p.polite.len());
             // (every seed, both ways)

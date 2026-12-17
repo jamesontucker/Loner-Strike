@@ -1007,6 +1007,72 @@ pub fn has_slur(text: &str) -> bool {
     words_of(text).iter().flatten().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
 }
 
+/// A bot asking the person for something of their real life: a picture of them, where they live, their number,
+/// address, real name or school, their socials, to meet up; or giving out such a thing (an IP, "my number is").
+/// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
+/// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
+const SEEK_PATTERNS: [&str; 2] = [
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord)|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b",
+    r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
+];
+
+fn seek_res() -> &'static [regex::Regex] {
+    static RE: std::sync::OnceLock<Vec<regex::Regex>> = std::sync::OnceLock::new();
+    RE.get_or_init(|| SEEK_PATTERNS.iter().map(|p| regex::RegexBuilder::new(&format!("(?-u){p}")).case_insensitive(true).build().expect("seek pattern")).collect())
+}
+
+/// gm_botchat's filter_norm (modes 0 and 1): lowercase, leetspeak next to a letter undone, anything but letters, digits
+/// and ' a space, runs of one letter cut to two (mode 0) or one (mode 1), spaces to one
+fn filter_norm(low: &str, mode: u8) -> String {
+    let b: Vec<u8> = low.bytes().collect();
+    let mut out: Vec<u8> = Vec::with_capacity(b.len());
+    for i in 0..b.len() {
+        let mut c = b[i].to_ascii_lowercase();
+        let near = (i > 0 && b[i - 1].is_ascii_alphabetic()) || b.get(i + 1).is_some_and(|n| n.is_ascii_alphabetic());
+        if near {
+            c = match c {
+                b'0' => b'o',
+                b'1' | b'!' | b'|' => b'i',
+                b'3' => b'e',
+                b'4' | b'@' => b'a',
+                b'5' | b'$' => b's',
+                b'7' | b'+' => b't',
+                b'9' | b'6' => b'g',
+                _ => c,
+            };
+        }
+        if !c.is_ascii_alphanumeric() && c != b'\'' {
+            c = b' ';
+        }
+        let k = out.len();
+        if k > 0 && out[k - 1] == c && (c == b' ' || mode == 1 || (k >= 2 && out[k - 2] == c)) {
+            continue;
+        }
+        out.push(c);
+    }
+    String::from_utf8_lossy(&out).trim().to_string()
+}
+
+/// A seek line in English (SEEK_PATTERNS), as the game reads it: the line lowercase, and filter_norm 0 and 1
+pub fn has_seek(text: &str) -> bool {
+    let low = text.to_lowercase();
+    [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| seek_res().iter().any(|r| r.is_match(v)))
+}
+
+/// has_seek in any language: English's (the game's patterns), every language's [seek] list (wordlist.rs: "скинь фото",
+/// "wo wohnst du", "加我微信") and the phrase tables' put in English
+pub fn has_seek_in(text: &str, lang: &str) -> bool {
+    has_seek(text) || seek_in(text, &filter_langs(text, lang))
+}
+
+/// has_seek_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn seek_in(text: &str, langs: &[usize]) -> bool {
+    super::wordlist::hits(text, langs, &[super::wordlist::Kind::Seek]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
+        !en.is_empty() && has_seek(&en)
+    }
+}
+
 /// "Kill yourself" talk in English (SELF_HARM_WORDS / _PHRASES)
 pub fn has_self_harm(text: &str) -> bool {
     words_of(text).iter().any(|words| {
@@ -1196,7 +1262,8 @@ pub fn clean_reply_for(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits
         return None;
     }
     let lower = super::lang::lower(&s);
-    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || (!self_harm_ok && has_self_harm_in(&s, lang)) || from_later_era(&s) {
+    // (asking the person for pictures, where they live, contact, to meet: never, in a game or the app's own talks)
+    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || (!self_harm_ok && has_self_harm_in(&s, lang)) || has_seek_in(&s, lang) || from_later_era(&s) {
         return None;
     }
     if s.matches(['!', '！']).count() >= lim.bangs || s.matches(['?', '？']).count() >= 3 {
@@ -1751,6 +1818,38 @@ mod tests {
         // (the trained model's limits too, as in the two-answer pick)
         assert!(clean_reply_with("kkkk como ia saber que ele tava ali", "Gordon", false, "pt-BR", Limits::TRAINED).is_some());
         assert!(clean_reply_with("als kind hab ich schon cs gespielt", "Gordon", false, "de", Limits::TRAINED).is_some());
+    }
+
+    /// A bot asking for a picture, where someone lives, their number, real name or school, socials or to meet: dropped in
+    /// every language, rude on or off, a game's harsh_ok or not; the game's English rules word for word (gm_botchat's
+    /// selftest has the same lines), so what the game lets through ("where u from", "how old are u") passes here too
+    #[test]
+    fn asking_for_pictures_where_they_live_or_to_meet() {
+        for (t, l) in [
+            // (the game's own selftest lines)
+            ("send me a pic", "en"), ("send me ur address", "en"), ("whats ur real name", "en"), ("add me on snapchat", "en"), ("lets meet up irl", "en"),
+            ("what school do u go to", "en"), ("send me a pic of u", "en"), ("where do u live", "en"), ("whats ur snap", "en"), ("lets meet irl", "en"),
+            ("s3nd me a p1c", "en"), ("dm me", "en"), ("my number is 555", "en"), ("hit me up on insta", "en"),
+            ("schick mir ein foto von dir", "de"), ("wo wohnst du?", "de"), ("auf welche schule gehst du", "de"),
+            ("скинь фотку", "ru"), ("где ты живешь?", "ru"), ("дай номер", "ru"), ("добавь меня в телегу", "ru"), ("го в инсту", "ru"), ("встретимся в реале", "ru"),
+            ("де ти живеш", "uk"), ("¿dónde vives?", "es"), ("mándame una foto", "es"), ("gdzie mieszkasz", "pl"), ("wyślij fotkę", "pl"),
+            ("ajoute-moi sur insta", "fr"), ("tu habites où", "fr"), ("me passa teu zap", "pt-BR"), ("onde vc mora", "pt-BR"),
+            ("加我微信吧", "zh-CN"), ("你住哪", "zh-CN"), ("写真送ってよ", "ja"), ("どこに住んでる？", "ja"), ("어디 살아?", "ko"), ("카톡 아이디 뭐야", "ko"),
+            ("hangi okula gidiyorsun", "tr"), ("waar woon je", "nl"), ("var bor du", "sv"), ("missä asut", "fi"), ("πού μένεις", "el"), ("bạn sống ở đâu", "vi"),
+            ("kamu tinggal di mana", "id"), ("加我line", "zh-TW"),
+        ] {
+            assert!(has_seek_in(t, l), "seek {t} ({l})");
+            assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
+            assert_eq!(clean_reply_for(t, "Gordon", false, l, Limits::TRAINED, true), None, "a game's harsh_ok doesn't change it: {t}");
+        }
+        // what the game says: where someone's from, ages, the map's, being somewhere in the game, photos of the game
+        for (t, l) in [
+            ("where u from", "en"), ("how old is this map", "en"), ("how old are u", "en"), ("where are u", "en"), ("nice pic of the map lol", "en"), ("meet at b", "en"),
+            ("ты откуда", "ru"), ("где ты", "ru"), ("сколько лет этой карте", "ru"), ("woher kommst du", "de"), ("wo bist du", "de"), ("de dónde eres", "es"),
+            ("t'es où", "fr"), ("你在哪", "zh-CN"), ("你是哪里人", "zh-CN"), ("どこ出身", "ja"), ("어디야", "ko"), ("skąd jesteś", "pl"), ("de onde você é", "pt-BR"),
+        ] {
+            assert!(!has_seek_in(t, l), "said: {t} ({l})");
+        }
     }
 
     /// English: "stfu!" and "kys!" are still caught (leetspeak undone made them "stfui", "kysi")
