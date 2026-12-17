@@ -9,6 +9,8 @@ import { Crest } from "../art";
 import { divName } from "./names";
 import "./regions.css";
 import { failed, type Career, type Fail, type View, type WorldClan, type WorldGame, type WorldView } from "../types";
+import type { Tab } from "../parts";
+import { goTo, useReplay } from "../weekKit";
 
 type ClanLike = { id: string; name: string; tag?: string; colors?: string[]; logo?: unknown };
 const clanOf = (c: Career, id: string): ClanLike => (id === c.clan.id ? c.clan : c.others.find((o) => o.id === id) ?? { id, name: id, tag: "" });
@@ -35,8 +37,11 @@ function gameState(t: T, g: WorldGame) {
   return t("league.toPlay");
 }
 
-function GameRow({ c, g, label }: { c: Career; g: WorldGame; label: string }) {
+/** A cup's or the World Finals' game; with `openTab`, Watch live while it's on the hidden server and
+ *  Replay once its recording is in (the live match page: career/live/) */
+export function GameRow({ c, g, label, openTab }: { c: Career; g: WorldGame; label: string; openTab?: (t: Tab) => void }) {
   const { t } = useT("career");
+  const replay = useReplay();
   const won = (side: 0 | 1) => !!g.score && g.score[side] > g.score[1 - side];
   return (
     <li className={`rg-game${g.mine ? " mine" : ""}${g.score ? "" : " open"}`} data-stage={g.stage}>
@@ -44,7 +49,11 @@ function GameRow({ c, g, label }: { c: Career; g: WorldGame; label: string }) {
       <span className={`rg-game-team a${won(0) ? " won" : ""}`} title={clanOf(c, g.a).name}><Crest clan={clanOf(c, g.a)} size={22} /><span className="rg-nm">{clanOf(c, g.a).name}</span></span>
       <b className="rg-game-score">{g.score ? `${g.score[0]} : ${g.score[1]}` : t("league.vs")}</b>
       <span className={`rg-game-team b${won(1) ? " won" : ""}`} title={clanOf(c, g.b).name}><span className="rg-nm">{clanOf(c, g.b).name}</span><Crest clan={clanOf(c, g.b)} size={22} /></span>
-      <span className="rg-game-how" data-how={g.score ? g.how || "quick" : g.mine ? "mine" : g.running ? "running" : g.queued ? "queued" : "open"}>{gameState(t, g)}</span>
+      <span className="rg-game-how" data-how={g.score ? g.how || "quick" : g.mine ? "mine" : g.running ? "running" : g.queued ? "queued" : "open"}>
+        {gameState(t, g)}
+        {openTab && g.running && g.match && <button type="button" className="wk-btn wk-small lg-fx-act" onClick={() => goTo(openTab, "night", `match:${g.q}:${g.match}`)}>{t("week2.watchLive")}</button>}
+        {openTab && g.score && g.recording && <BusyButton className="wk-btn wk-small lg-fx-act" busy={replay.opening(`f${g.q}`)} label={t("week2.replay")} busyLabel={t("result.opening")} onClick={() => replay.open(`f${g.q}`, g.recording!)} />}
+      </span>
     </li>
   );
 }
@@ -122,7 +131,7 @@ function SettleButton({ view, setView }: { view: View; setView: (v: View) => voi
 
 /** This season's regional cups: how your region's clans get to the World Finals, your cup as a
  * bracket, the other six as cards, and who flies once it's known */
-export function RegionalCups({ view, setView }: { view: View; setView: (v: View) => void }) {
+export function RegionalCups({ view, setView, openTab }: { view: View; setView: (v: View) => void; openTab?: (t: Tab) => void }) {
   const { t } = useT("career");
   const c = view.career;
   const w = view.world;
@@ -145,7 +154,7 @@ export function RegionalCups({ view, setView }: { view: View; setView: (v: View)
           )}
           {mine.games.length > 0 && (
             <ol className="rg-games" aria-label={mine.name}>
-              {mine.games.map((g, i) => <GameRow key={g.q} c={c} g={g} label={stageLabel(t, g, i)} />)}
+              {mine.games.map((g, i) => <GameRow key={g.q} c={c} g={g} label={stageLabel(t, g, i)} openTab={openTab} />)}
             </ol>
           )}
           {mine.places.length > 0 && <p className="rg-won">{t("worldView.cupWonLine", { clan: clanOf(c, mine.places[0]).name, cup: mine.name, second: clanOf(c, mine.places[1] ?? "").name })}</p>}
@@ -159,7 +168,7 @@ export function RegionalCups({ view, setView }: { view: View; setView: (v: View)
               <span className="rg-other-state">{cupLine(t, c, k)}</span>
               {k.places.length === 0 && k.games.some((g) => !g.score && (g.queued || g.running)) && <span className="lg-dim lg-small">{t("worldView.onServer")}</span>}
               <ol className="rg-games compact">
-                {k.games.filter((g) => g.stage !== "third").map((g, i) => <GameRow key={g.q} c={c} g={g} label={stageLabel(t, g, i)} />)}
+                {k.games.filter((g) => g.stage !== "third").map((g, i) => <GameRow key={g.q} c={c} g={g} label={stageLabel(t, g, i)} openTab={openTab} />)}
               </ol>
             </li>
           ))}

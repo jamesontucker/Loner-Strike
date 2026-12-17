@@ -257,6 +257,86 @@ test("another clan's match: Watch live from the week, Replay later, then Replay 
   expect(errors).toEqual([]);
 });
 
+test("regional cup and World Finals games: Watch live from the week and the League, Replay later, Replay once played", async ({ page }) => {
+  // (career-regions: a cup's game between two other clans running on the hidden server, another one played and recorded)
+  const v = fixture("regions-watch");
+  const q = 1048577;
+  const games = v.world.cups.flatMap((k: { games: object[] }) => k.games) as { q: number; match?: string; recording?: string; score: unknown; running: boolean }[];
+  const run = games.find((g) => g.q === q)!;
+  run.match = "c_20430_1_f1048577_1";
+  v.career.league.running = [q, run.match];
+  v.league_sim = { run: { kind: "career", phase: "playing", detail: "Round 9 of 24: 5 - 3", error: null }, active: true, elapsed: 200, left: 400, fraction: 0.35 };
+  const played = games.find((g) => g.score && !g.running)!;
+  played.recording = "career-c_20430_1_f1048585_1_de_dust2_1.csv";
+  const f = feed({ players: [], match: run.match, score: [5, 3], round: 9, speed: { own: 3, now: 1 } });
+  const c = career({ w: v }, "w", [f]);
+  const { errors } = await open(page, { section: "career", handle: c.handle });
+  const card = page.locator(".wk-bgq .wk-well").filter({ hasText: "Dial Tone Cup" }).first();
+  await expect(card).toContainText("5 : 3");
+  await card.getByRole("button", { name: "Replay later" }).click();
+  await expect.poll(() => c.posts.find(([p]) => p.endsWith("/live/keep"))?.[1]).toEqual({ fixture: q, keep: true });
+  await expect(card.getByRole("button", { name: "Kept for Replay" })).toBeVisible();
+  await card.getByRole("button", { name: "Watch live" }).click();
+  const watch = page.getByTestId("watch-match");
+  await expect(watch.locator(".wk-sb")).toContainText("Dial Tone Cup");
+  await expect(watch.locator(".wk-sc").first()).toHaveText("5");
+  await expect.poll(() => c.posts.find(([p]) => p.endsWith("/live/watch"))?.[1]).toEqual({ match: run.match, speed: 1 });
+  await expect(watch.getByTestId("live-player")).toHaveCount(10);
+  await shots(page, "career-live-cup");
+  // the League tab: the running game's row has Watch live; the played one Replay
+  await page.locator(".career-menu .career-menu-item").filter({ hasText: /^\s*League\s*$/ }).first().click();
+  const rows = page.locator(".rg-game");
+  await expect(rows.filter({ has: page.getByRole("button", { name: "Watch live" }) })).toHaveCount(1);
+  const rec = rows.filter({ has: page.getByRole("button", { name: "Replay" }) });
+  await expect(rec).toHaveCount(1);
+  await rec.getByRole("button", { name: "Replay" }).click();
+  await expect.poll(() => c.gets).toContain("/api/tools/recordings");
+  expect(errors).toEqual([]);
+  // the World Finals played without you: a recorded game has Replay
+  const away = fixture("regions-away");
+  away.world.lanGames[1].recording = "career-c_20430_1_f2097153_1_de_nuke_1.csv";
+  const c2 = career({ a: away }, "a", [{ ok: true, on: false, why: "noton" }]);
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await open(page, { section: "career", handle: c2.handle });
+  await page.locator(".career-menu .career-menu-item").filter({ hasText: /^\s*League\s*$/ }).first().click();
+  const lan = page.locator(".lv-lan-games");
+  await expect(lan.locator(".rg-game")).toHaveCount(1);
+  await expect(lan.getByRole("button", { name: "Replay" })).toBeVisible();
+  await shots(page, "career-live-lan");
+});
+
+test("half-time: the coach's notes sit under the map with the calls (career-locker's HalfTimeNotes in the page's parts)", async ({ page }) => {
+  const v = fixture("calling");
+  const n = v.career.nights.find((x: { state: string }) => x.state === "playing");
+  n.half = {
+    match: "m1", round: 6, score: [3, 3], map: "de_dust2",
+    notes: [
+      { kind: "keep", key: "coach.keepPlan", args: { plan: "Split A", won: 4, of: 5 }, rounds: [3, 7, 9, 12], replay: null },
+      { kind: "cost", key: "coach.costPlaceAlone", args: { place: "Long A", count: 5, deaths: 14, alone: 4 }, rounds: [2, 4, 5, 8, 11], replay: null, at: [900, -400, 0] },
+      { kind: "try", key: "coach.trySite", args: { site: "B", count: 6, of: 9, held: 2 }, rounds: [1, 2, 4, 6, 8, 10], replay: null },
+    ],
+  };
+  const c = career({ calling: v }, "calling", [feed({ players: [...US, ...THEM], round: 8 })]);
+  const { errors } = await open(page, { section: "career", handle: c.handle, game_open: true });
+  await page.locator(".wk-day.now").getByRole("button", { name: "Open the match" }).click();
+  const under = page.locator(".lv-under");
+  await expect(page.getByTestId("live-map").locator("svg")).toBeVisible();
+  const half = under.locator("[data-half-notes]");
+  await expect(half).toBeVisible();
+  await expect(half.locator("h4")).toContainText("3 : 3 after 6 rounds");
+  await expect(half.locator("li")).toHaveCount(3);
+  // the calls first, then the notes, both under the map, inside the middle column
+  const calls = under.locator(".career-calls");
+  await expect(calls).toBeVisible();
+  const [cb, hb, view] = await Promise.all([calls.boundingBox(), half.boundingBox(), page.locator(".wk-view").boundingBox()]);
+  expect(hb!.y).toBeGreaterThan(cb!.y + cb!.height - 1);
+  expect(hb!.x).toBeGreaterThanOrEqual(view!.x - 1);
+  expect(hb!.x + hb!.width).toBeLessThanOrEqual(view!.x + view!.width + 1);
+  expect(await noSideScroll(page)).toBe(true);
+  await shots(page, "career-live-halftime");
+  expect(errors).toEqual([]);
+});
+
 test("no recorder in your game: the score page says why there's no map", async ({ page }) => {
   const f = { ...feed({ players: [], recording: false }), recording: false, why: "norecorder" };
   const c = career({ playing: fixture("playing") }, "playing", [f]);

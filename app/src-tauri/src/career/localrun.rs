@@ -791,3 +791,119 @@ async fn local_live_real() {
     assert!(res_k.saturating_sub(page_k) <= 4, "the page's kills close to the result's at the end ({page_k} vs {res_k})");
     println!("LOCAL LIVE PASS");
 }
+
+/// The live match page's watch speed on a real hidden-server match (career/live.rs, health.rs
+/// CAREER_WATCH): a skipped night played by the night's bots on the hidden server (a server copy
+/// registered in this test's app folder, LS_COOP_SERVER, as local_coop_real does; -nomaster +sv_lan 1 on
+/// 127.0.0.1), its speed measured from its own recording (game seconds per real second) while nobody
+/// watches, while the page says "1x" every 4 s, after it stops saying so, and at 2x. Kept in
+/// live-speed/speed.json: each phase's rate and how long each change took to land.
+#[tokio::test(flavor = "multi_thread", worker_threads = 3)]
+#[ignore]
+async fn hidden_watch_speed_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let src = PathBuf::from(env("LS_COOP_SERVER"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    let dir = hl.display().to_string();
+    crate::app_api::edit_settings(|s| {
+        if !s.game_folders.contains(&dir) {
+            s.game_folders.push(dir.clone());
+        }
+    });
+    let kind = if cfg!(windows) { "windows" } else { "linux" };
+    std::fs::write(crate::sys::app_dir().join("servers.json"), json!([{"id": "speedsrc", "name": "speed source", "game": "cstrike", "port": 27998, "dir": src, "kind": kind, "ready": true}]).to_string()).unwrap();
+    let cid = format!("c-speed-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let night_id = up_to(&mut c, "scrim", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let out = out_dir("live-speed");
+    let mut headers = HeaderMap::new();
+    headers.insert("x-panel", "1".parse().unwrap());
+    let (_, Json(v)) = api_skip(State(st.clone()), UrlPath(cid.clone()), headers, Json(SkipReq { night: night_id.clone(), resume: false })).await;
+    assert!(v.get("error").is_none(), "Skip: {v}");
+    let mid = night::match_id(&load(&cid).unwrap(), load(&cid).unwrap().night(&night_id).unwrap());
+    // the run's recording, read as the page reads it: (real seconds, game seconds, the speed the run says)
+    let start = Instant::now();
+    let mut tail: Option<super::live::Tail> = None;
+    let mut samples: Vec<(f64, f64, f32)> = vec![];
+    let mut sample = |tail: &mut Option<super::live::Tail>| -> Option<(f64, f64, f32)> {
+        let l = crate::tools::health::career_live().filter(|l| l.match_id == mid)?;
+        let file = std::fs::read_dir(&l.simrec).ok()?.flatten().filter(|e| e.path().extension().is_some_and(|x| x == "csv")).max_by_key(|e| e.metadata().and_then(|m| m.modified()).ok())?.path();
+        if tail.as_ref().map_or(true, |t| t.path != file) {
+            *tail = Some(super::live::Tail::new(&file));
+        }
+        let t = tail.as_mut()?;
+        t.read_more().ok()?;
+        (t.now > 0.0).then(|| (start.elapsed().as_secs_f64(), t.now as f64, l.now))
+    };
+    // (wait for the bots to be playing: a recording that grows)
+    let deadline = Instant::now() + Duration::from_secs(6 * 60);
+    while Instant::now() < deadline {
+        tokio::time::sleep(Duration::from_secs(1)).await;
+        if let Some(s) = sample(&mut tail) {
+            if s.1 > 30.0 {
+                break;
+            }
+        }
+    }
+    assert!(tail.as_ref().is_some_and(|t| t.now > 30.0), "the hidden server is playing (recording at {:?})", tail.as_ref().map(|t| t.now));
+    // a phase: `secs` real seconds, saying `watch` every 4 s; its rate over its last `measure` seconds, and
+    // when the run's speed first read `want`
+    let mut phase = |name: &'static str, secs: u64, watch: Option<f32>, want: f32| {
+        let mut rows: Vec<(f64, f64, f32)> = vec![];
+        let began = start.elapsed().as_secs_f64();
+        let mut said = 0.0;
+        let mut landed: Option<f64> = None;
+        let end = Instant::now() + Duration::from_secs(secs);
+        while Instant::now() < end {
+            if let Some(w) = watch {
+                if start.elapsed().as_secs_f64() - said >= 4.0 || said == 0.0 {
+                    assert!(crate::tools::health::career_watch(&mid, w), "the match is the one running");
+                    said = start.elapsed().as_secs_f64();
+                }
+            }
+            std::thread::sleep(Duration::from_millis(500));
+            if let Some(s) = sample(&mut tail) {
+                if landed.is_none() && (s.2 - want).abs() < 0.01 {
+                    landed = Some(s.0 - began);
+                }
+                rows.push(s);
+            }
+        }
+        // the rate once it landed (from 3 s after, a second of recorder flush aside)
+        let from = began + landed.unwrap_or(0.0) + 3.0;
+        let r: Vec<&(f64, f64, f32)> = rows.iter().filter(|x| x.0 >= from).collect();
+        let rate = match (r.first(), r.last()) {
+            (Some(a), Some(b)) if b.0 > a.0 + 5.0 && b.1 >= a.1 => (b.1 - a.1) / (b.0 - a.0),
+            _ => f64::NAN,
+        };
+        println!("SPEED {name}: speed {want}x landed after {landed:?} s, measured {rate:.2} game s per real s over {:.0} s", r.last().map_or(0.0, |b| b.0 - r[0].0));
+        samples.extend(rows.iter().copied());
+        json!({"phase": name, "want": want, "landedAfter": landed, "rate": rate, "from": began, "secs": secs})
+    };
+    let a = phase("nobody watching", 30, None, 3.0);
+    let b = phase("watched at 1x", 45, Some(1.0), 1.0);
+    // (stops saying it: the app's hold is 12 s, then its own speed)
+    let c3 = phase("left the page", 40, None, 3.0);
+    let d = phase("watched at 2x", 30, Some(2.0), 2.0);
+    let e = phase("left again", 30, None, 3.0);
+    let summary = json!({"match": mid, "phases": [a, b, c3, d, e], "samples": samples.len()});
+    std::fs::write(out.join("speed.json"), serde_json::to_string_pretty(&summary).unwrap()).unwrap();
+    std::fs::write(out.join("samples.json"), json!(samples).to_string()).unwrap();
+    crate::tools::health::stop_career();
+    let stop = Instant::now() + Duration::from_secs(60);
+    while Instant::now() < stop && crate::tools::health::career_progress().is_some_and(|p| p["active"].as_bool().unwrap_or(false)) {
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    println!("{summary}");
+    let ok = |p: &Value, lo: f64, hi: f64| p["rate"].as_f64().is_some_and(|r| r >= lo && r <= hi);
+    assert!(ok(&summary["phases"][0], 2.4, 3.4), "3x unwatched: {}", summary["phases"][0]);
+    assert!(ok(&summary["phases"][1], 0.8, 1.2), "1x watched: {}", summary["phases"][1]);
+    assert!(summary["phases"][1]["landedAfter"].as_f64().is_some_and(|s| s <= 2.0), "1x within a second or two");
+    assert!(ok(&summary["phases"][2], 2.4, 3.4), "3x again: {}", summary["phases"][2]);
+    assert!(summary["phases"][2]["landedAfter"].as_f64().is_some_and(|s| s <= 14.0), "3x again once the hold (12 s) runs out");
+    assert!(ok(&summary["phases"][3], 1.6, 2.4), "2x watched: {}", summary["phases"][3]);
+    println!("HIDDEN WATCH SPEED PASS");
+}

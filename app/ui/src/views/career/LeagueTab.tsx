@@ -25,7 +25,7 @@ import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { divName } from "./league/names";
 import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
-import { RegionCaption, RegionalCups, WorldHistory } from "./league/Regions";
+import { GameRow, RegionCaption, RegionalCups, WorldHistory } from "./league/Regions";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -385,7 +385,7 @@ export function League({ view, setView, openTab }: TabProps) {
         {s.ended ? <Ended view={view} setView={setView} /> : <Stage view={view} openTab={openTab} nm={nm} />}
         <Road view={view} nm={nm} />
       </div>
-      {view.worlds && (view.worlds.qualified || view.worlds.lan) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} />}
+      {view.worlds && (view.worlds.qualified || view.worlds.lan) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} openTab={openTab} />}
       {c.customWorld && <OwnLeague view={view} open={() => setEditing(true)} />}
       <div className="lg-two">
         <section className="lg-box lg-mapbox">
@@ -411,7 +411,7 @@ export function League({ view, setView, openTab }: TabProps) {
         </section>
         <Table view={view} nm={nm} />
       </div>
-      <RegionalCups view={view} setView={setView} />
+      <RegionalCups view={view} setView={setView} openTab={openTab} />
       {shown.map((w) => {
         const [stage, week] = w.split(":");
         const fx = s.fixtures.map((f, i) => ({ f, i })).filter(({ f }) => f.stage === stage && String(f.week) === week);
@@ -507,7 +507,7 @@ export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: 
 
 // ---- the World Finals LAN ---------------------------------------------------------------------
 
-export function WorldFinals({ view, setView, name, tag }: { view: View; setView: (v: View) => void; name: (id: string) => string; tag: (id: string) => string }) {
+export function WorldFinals({ view, setView, name, tag, openTab }: { view: View; setView: (v: View) => void; name: (id: string) => string; tag: (id: string) => string; /** the live match page (career/live/) */ openTab?: TabProps["openTab"] }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -582,6 +582,14 @@ export function WorldFinals({ view, setView, name, tag }: { view: View; setView:
           </table>
         ))}
       </div>
+      {/* (the other clans' games on the hidden server: watch one live, or its recording once played) */}
+      {openTab && (view.world?.lanGames ?? []).some((g) => (g.running && g.match) || (g.score && g.recording)) && (
+        <ol className="rg-games compact lv-lan-games" aria-label={t("live.lanGames")}>
+          {(view.world?.lanGames ?? []).filter((g) => (g.running && g.match) || (g.score && g.recording)).map((g) => (
+            <GameRow key={g.q} c={c} g={g} label={g.stage === "group" ? t("worlds.group", { g: lan.w.groups[0].includes(g.a) ? "A" : "B" }) : t(`worlds.stage.${g.stage === "semi" ? "semi" : "final"}`)} openTab={openTab} />
+          ))}
+        </ol>
+      )}
       {lan.w.series.length > 0 && (
         <ul className="career-fixtures lg-fixtures">
           {lan.w.series.map((s) => (

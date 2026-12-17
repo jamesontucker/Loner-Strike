@@ -81,8 +81,9 @@ fn prefix(c: &Career) -> String {
     format!("career-{id}_")
 }
 
-/// Whether a recording name is one of the other clans' matches on the hidden server (a league
-/// fixture: <career>_f<i>_<try>, season::fixture_match_id)
+/// Whether a recording name is one of the other clans' matches on the hidden server: a league
+/// fixture, a regional cup's or a World Finals game (<career>_f<queue entry>_<try>,
+/// season::fixture_match_id; a cup's and the LAN's entries are regions.rs CUP_BASE / LAN_BASE codes)
 fn fixture_file(c: &Career, name: &str) -> bool {
     let Some(rest) = name.strip_prefix(&prefix(c)).and_then(|r| r.strip_prefix('f')) else { return false };
     let digits = rest.chars().take_while(|ch| ch.is_ascii_digit()).count();
@@ -94,7 +95,9 @@ fn fixture_file(c: &Career, name: &str) -> bool {
 /// kept by hand), oldest first
 pub fn others(c: &Career, dir: &std::path::Path) -> Vec<(String, u64, std::time::SystemTime, bool)> {
     let nights: std::collections::HashSet<String> = c.nights.iter().filter_map(|n| n.result.as_ref()?.recording.clone()).collect();
-    let pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
+    // (the league's fixtures, and the regional cups' and World Finals' games: regions.rs)
+    let world = super::regions::world_games(c);
+    let pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).chain(world.iter().map(|(_, f)| f)).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
     let mut v: Vec<(String, u64, std::time::SystemTime, bool)> = std::fs::read_dir(dir)
         .into_iter()
         .flatten()
@@ -178,6 +181,7 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
             names.extend(r.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
         }
         names.extend(o.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
+        names.extend(super::regions::world_games(o).into_iter().filter_map(|(_, f)| f.recording));
     }
     names
 }
@@ -224,6 +228,9 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
                 for f in s.fixtures.iter_mut().filter(|f| f.recording.as_deref() == Some(name.as_str())) {
                     f.recording = None;
                 }
+            }
+            for (code, _) in super::regions::world_games(c).into_iter().filter(|(_, f)| f.recording.as_deref() == Some(name.as_str())) {
+                super::regions::edit(c, code, |f| f.recording = None);
             }
             files.push(name);
         }

@@ -5,16 +5,43 @@
 // back to 3x when you leave. When it's over: the result, and Replay from its recording.
 import { useState } from "react";
 import { postJson, useActions } from "../../../api";
-import { useT } from "../../../i18n";
+import { useT, type T } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
 import { Crest } from "../art";
 import { Portrait } from "../models";
 import type { TabProps } from "../tabProps";
-import type { Career as CareerData, Fixture, Player, View } from "../types";
+import type { Career as CareerData, Player, View } from "../types";
 import { clanName, clanOf, useReplay } from "../weekKit";
 import { KD, LiveMap } from "./LiveMap";
 import { useLive, useWatchSpeed, type LivePlayer } from "./useLive";
 import "../week.css";
+
+/** regions.rs queue entries: a regional cup's game from CUP_BASE, a World Finals game from LAN_BASE */
+const CUP_BASE = 1 << 20;
+const LAN_BASE = 1 << 21;
+
+/** A match between two other clans by its queue entry: a league fixture, a regional cup's game or a
+ *  World Finals game (the world view's), with what the page heads it with */
+export type Game = { q: number; a: string; b: string; map: string; score: [number, number] | null; recording?: string | null; keep?: boolean; head: string };
+export function gameOf(view: View, q: number, t: T): Game | null {
+  const c = view.career;
+  if (q < CUP_BASE) {
+    const f = c.league?.fixtures[q];
+    if (!f) return null;
+    const head = f.stage === "league" ? t("week2.feedWeek", { week: f.week }) : t(`week2.stage.${f.stage === "semi" ? "semi" : "final"}`);
+    return { q, a: f.a, b: f.b, map: f.map, score: f.score, recording: f.recording, keep: f.keep, head };
+  }
+  const w = view.world;
+  if (q >= LAN_BASE) {
+    const g = w?.lanGames.find((x) => x.q === q);
+    return g ? { q, a: g.a, b: g.b, map: g.map, score: g.score, recording: g.recording, keep: g.keep, head: t("worlds.title") } : null;
+  }
+  for (const cup of w?.cups ?? []) {
+    const g = cup.games.find((x) => x.q === q);
+    if (g) return { q, a: g.a, b: g.b, map: g.map, score: g.score, recording: g.recording, keep: g.keep, head: `${cup.name}, ${g.stage === "semi" ? t("week2.stage.semi") : t(`worldView.${g.stage}`, { n: "" })}` };
+  }
+  return null;
+}
 
 /** a clan's five for a league match (season.rs five): the starters, then the bench */
 function five(c: CareerData, clan: string): Player[] {
@@ -54,7 +81,9 @@ export function KeepButton({ view, setView, fixture, night, kept }: { view: View
         if (!r.ok) return toast(r.error ?? t("errors.unreachable"), true);
         // (the page shows it at once; the next look at the career has it too)
         const next: View = structuredClone(view);
-        if (fixture !== undefined && next.career.league?.fixtures[fixture]) next.career.league.fixtures[fixture].keep = !kept;
+        if (fixture !== undefined && fixture < CUP_BASE && next.career.league?.fixtures[fixture]) next.career.league.fixtures[fixture].keep = !kept;
+        // (a cup's or the World Finals' game: the world view's)
+        for (const g of [...(next.world?.lanGames ?? []), ...(next.world?.cups ?? []).flatMap((k) => k.games)]) if (g.q === fixture) g.keep = !kept;
         const nn = night ? next.career.nights.find((n) => n.id === night) : undefined;
         if (nn) (nn as { keepRecording?: boolean }).keepRecording = !kept;
         setView(next);
@@ -68,11 +97,11 @@ export function KeepButton({ view, setView, fixture, night, kept }: { view: View
 export default function WatchMatch({ which, view, setView, openTab }: { which: string } & TabProps) {
   const { t } = useT("career");
   const c = view.career;
-  // "match:<fixture index>:<match id>"
+  // "match:<queue entry>:<match id>" (a league fixture's index, a cup's or the World Finals' code)
   const [, idx, mid] = which.split(":");
   const i = Number(idx);
   const s = c.league;
-  const f: Fixture | undefined = s?.fixtures[i];
+  const f = gameOf(view, i, t);
   const running = !!s?.running && s.running[0] === i && s.running[1] === mid;
   const { feed, kills } = useLive(c.id, { match: mid }, running);
   const [watchAt, setWatchAt] = useState(1);
@@ -86,7 +115,7 @@ export default function WatchMatch({ which, view, setView, openTab }: { which: s
   const sides = feed?.sides && feed.sides[0] ? feed.sides : (["T", "CT"] as const);
   const mapOn = running && !!feed?.on && !!feed.recording;
   const fp = (p: Player, k: number): LivePlayer | undefined => feed?.players?.find((x) => x.clan === k && x.id === p.id);
-  const head = f.stage === "league" ? t("week2.feedWeek", { week: f.week }) : t(`week2.stage.${f.stage === "semi" ? "semi" : "final"}`);
+  const head = f.head;
   const now = feed?.speed?.now ?? 3;
   const label = !running
     ? done

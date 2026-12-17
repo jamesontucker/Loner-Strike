@@ -483,3 +483,91 @@ fn the_live_maps_picture_of_a_real_map() {
         std::fs::write(PathBuf::from(&out).join(format!("live-{map}.json")), f.to_string()).unwrap();
     }
 }
+
+/// A regional cup's game between two other clans on the hidden server (career-regions): the live
+/// feed knows its clans by its queue entry, its result keeps its recording, Replay later keeps that
+/// past the career's last N, and its file name (career-<id>_f<cup code>_<try>_...) is in the trim's
+/// pattern like a league fixture's; World Finals codes too.
+#[test]
+fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
+    use super::super::regions;
+    let mut c = career("c-live-cup");
+    // (the quick model plays the league to the cut; the cups are drawn there)
+    c.league.as_mut().unwrap().level = "quick".into();
+    // (your nights until the cups are drawn at the cut)
+    for _ in 0..40 {
+        if regions::get(&c).is_some() {
+            break;
+        }
+        let Some(n) = c.nights.iter().find(|n| n.state != "done" && matches!(n.kind.as_str(), "match" | "cup" | "lan" | "scrim")).cloned() else { break };
+        super::super::finish_night(&mut c, &n, Outcome { score: [16, 9], how: "skip".into(), map: n.map.clone(), ..Default::default() });
+    }
+    let (code, mut g) = regions::world_games(&c).into_iter().find(|(q, f)| *q >= regions::CUP_BASE && f.a != c.clan.id && f.b != c.clan.id).expect("a cup game between two other clans");
+    // (as if the hidden server were playing it now)
+    regions::edit(&mut c, code, |f| {
+        f.score = None;
+        f.recording = None;
+    });
+    g.score = None;
+    assert_eq!(regions::fixture(&c, code).map(|f| (f.a, f.b)), Some((g.a.clone(), g.b.clone())));
+    // the live feed: its clans from its queue entry while it runs
+    let mid = season::fixture_match_id(&c, code, 1);
+    assert!(mid.contains(&format!("_f{code}_1")), "{mid}");
+    c.league.as_mut().unwrap().running = Some((code, mid.clone()));
+    let id = format!("c-live-cup-{}", std::process::id());
+    c.id = id.clone();
+    save::save_to(&save::dir(&id), &c).unwrap();
+    let base = std::env::temp_dir().join(format!("ls-live-cup-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(base.join("hl/cstrike")).unwrap();
+    let hidden = base.join("simrec");
+    std::fs::create_dir_all(&hidden).unwrap();
+    let pa = super::super::clan::game_name(&c, season::five(&c, &g.a)[0]);
+    std::fs::write(hidden.join("de_x_1.csv"), format!("P,4,{pa},1\n{}", s_row(3.0, 4, 1, 1.0, 2.0, 100))).unwrap();
+    let st: Shared = std::sync::Arc::new(crate::server::AppState {
+        current: std::sync::RwLock::new(Some(std::sync::Arc::new(crate::game::Game::new(&base.join("hl"), "cstrike")))),
+        hosts: std::sync::RwLock::new(vec!["127.0.0.1:1".into()]),
+        lan_hosts: std::sync::RwLock::new(vec![]),
+        token: std::sync::RwLock::new("testtoken0123456789".into()),
+        app: std::sync::OnceLock::new(),
+        phone: std::sync::Mutex::new(crate::app_api::Phone::default()),
+    });
+    crate::tools::health::set_career_live(Some(crate::tools::health::CareerLive { match_id: mid.clone(), simrec: hidden.clone(), speed: 3.0, now: 3.0 }));
+    let v = answer(&st, &id, &Ask { night: None, match_id: Some(mid.clone()), since: None }).unwrap();
+    crate::tools::health::set_career_live(None);
+    assert_eq!(v["clans"], json!([g.a, g.b]), "{v}");
+    assert_eq!((v["players"][0]["clan"].as_u64(), v["map"].is_null()), (Some(0), true));
+    // its result in, from the hidden server: the recording kept on the game; "Replay later" (the
+    // route's edit) on it
+    let pre = format!("career-{}_", id.replace('-', "_"));
+    let name = format!("{pre}f{code}_1_de_x_1.csv");
+    regions::result_in(&mut c, code, &Outcome { score: [16, 12], recording: Some(name.clone()), ..Default::default() }, "skip");
+    assert_eq!(regions::fixture(&c, code).and_then(|f| f.recording), Some(name.clone()));
+    assert!(c.league.as_ref().unwrap().running.is_none());
+    regions::edit(&mut c, code, |f| f.keep = true);
+    let dir = base.join("recs");
+    std::fs::create_dir_all(&dir).unwrap();
+    let old = SystemTime::now() - Duration::from_secs(5 * 3600);
+    let lan = format!("{pre}f{}_1_de_y_1.csv", regions::LAN_BASE + 3);
+    for (i, n) in [&name, &lan].iter().enumerate() {
+        std::fs::write(dir.join(n), vec![b'x'; 1 << 20]).unwrap();
+        std::fs::File::options().write(true).open(dir.join(n)).unwrap().set_modified(old + Duration::from_secs(i as u64)).unwrap();
+    }
+    let others = super::super::recordings::others(&c, &dir);
+    assert_eq!(others.iter().map(|o| (o.0.clone(), o.3)).collect::<Vec<_>>(), vec![(name.clone(), true), (lan.clone(), false)], "both in the pattern; the cup game's kept by hand");
+    // keep none: the World Finals' unkept one goes, the cup game's kept one stays; let go, it goes and its game loses the name
+    super::super::recordings::set(&mut c, 1, 50);
+    c.extra.insert("recordings".into(), json!({"keep": 1, "cap_mb": 50}));
+    let gone = super::super::recordings::others_to_trim(&others, 0, 50 << 20, SystemTime::now());
+    assert_eq!(gone, vec![lan.clone()]);
+    regions::edit(&mut c, code, |f| f.keep = false);
+    let all = super::super::recordings::others(&c, &dir);
+    assert_eq!(super::super::recordings::others_to_trim(&all, 0, 50 << 20, SystemTime::now()), vec![name.clone(), lan.clone()]);
+    // (trim with the career's own settings: keep 1 → the older one goes and its game forgets it)
+    c.extra.insert("recordings".into(), json!({"keep": 1, "cap_mb": 50}));
+    let gone = super::super::recordings::trim(&mut c, &dir);
+    assert!(gone.contains(&name), "{gone:?}");
+    assert!(regions::fixture(&c, code).and_then(|f| f.recording).is_none(), "trimmed: no Replay button");
+    let _ = std::fs::remove_dir_all(&base);
+    let _ = std::fs::remove_dir_all(save::dir(&id));
+}

@@ -655,6 +655,8 @@ pub fn result_in(c: &mut Career, code: usize, o: &Outcome, how: &str) {
             let mut l: Vec<super::save::Round> = f.so_far.iter().take(f.from as usize).cloned().collect();
             l.extend(log);
             f.log = l;
+            // (its recording for Replay: the live match page's "Replay later" keeps it, recordings.rs)
+            f.recording = o.recording.clone();
         }
         f.so_far.clear();
         f.from = 0;
@@ -1126,7 +1128,24 @@ fn game_view(c: &Career, code: usize, f: &Fixture) -> Value {
         "q": code, "stage": f.stage, "a": f.a, "b": f.b, "map": f.map, "score": f.score, "how": f.how, "note": f.note, "tries": f.tries,
         "queued": s.is_some_and(|s| s.queue.contains(&code)), "running": s.is_some_and(|s| s.running.as_ref().is_some_and(|r| r.0 == code)),
         "goesOn": f.so_far.len(), "mine": mine_in(c, f),
+        // (the live match page: Watch live while it's on the hidden server, Replay from its recording)
+        "match": s.and_then(|s| s.running.as_ref().filter(|r| r.0 == code).map(|r| r.1.clone())), "recording": f.recording, "keep": f.keep,
     })
+}
+
+/// Every regional cup and World Finals game of the season with its queue entry (the live match
+/// page's recordings: recordings.rs)
+pub fn world_games(c: &Career) -> Vec<(usize, Fixture)> {
+    let mut out: Vec<(usize, Fixture)> = Vec::new();
+    if let Some(w) = get(c) {
+        for (k, cup) in w.cups.iter().enumerate() {
+            out.extend(cup.games.iter().enumerate().map(|(j, f)| (cup_code(k, j), f.clone())));
+        }
+    }
+    if let Some(l) = super::worlds::get(c) {
+        out.extend(l.fixtures.iter().enumerate().map(|(j, f)| (LAN_BASE + j, f.clone())));
+    }
+    out
 }
 
 /// The page's world: every region (its league, its clans you know), this season's cups, the
