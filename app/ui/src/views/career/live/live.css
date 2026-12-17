@@ -68,3 +68,5 @@ svg.still .lv-dot, svg.still .lv-look { transition: none; }
 .wk-btn.on { box-shadow: inset 0 -2px 0 var(--signal); color: var(--signal); }
 /* League: Watch live / Replay on another clan's match */
 .lg-fx-act { margin-left: 8px; vertical-align: middle; }
+/* (a compact cup row hides its state; with Watch live or Replay it shows under the clans) */
+.rg-games.compact .rg-game-how:has(button) { display: block; grid-column: 1 / -1; text-align: center; }
