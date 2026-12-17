@@ -3,6 +3,51 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
+Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
+additions: people customize bots fully in the app without ini files.
+- **Hobbies are data** (gm_people): people.ini `[hobbies]` `id|how common|man or woman` (64 max, id a-z0-9_ 15 chars, weight 0-100, 10
+  usual; read at map change before the other sections; none = the built-in 16 as before, also when < 2 can be rolled). HOBBY_GIRLFRIEND
+  is now the `man` flag (`woman` too). **Name-roll stability:** the rnd draws are unchanged (old0/old1 in the built-in 16's places, r3
+  only on the same collision as before), `hobby_from` maps them to the list: shipped list => every bot identical (selftest 6400/6400 and
+  cargo `everyone_keeps_the_hobbies_their_names_gave_them` over all 1,600+ regular names, also for a file without [hobbies] and all
+  weights 3); a host's own list moves bots only in the weights' shares (extra pool by coin, built-in under the usual weight lets some go),
+  raising a weight keeps everyone already into it. nVault keeps only `#arch|name`, no hobbies: unaffected. Shipped people.ini gets the
+  16 at 10 (girlfriend man) after [weights]. people.rs ports it exactly (`HobbyTable`, `is_woman`, `name_hints`).
+- **botchat-user.ini** (gm_botchat): configs/gamemodes/ and botchat/<lang>/, never shipped (setup's EDITABLE/stale logic never touches
+  it), skipped by the normal loaders and read last: `[_off]` first (`section|cond|text` exact, or `section` = all shipped lines),
+  then its lines; `[_hobby]` `*|id=word` (lang_fmt now also English and last-wins; AI card says the English word). `gm_botchat_reload`
+  prints "your own lines: N, shipped lines turned off: M". botchat-lint reads people.ini's hobbies and skips the user file.
+- **App:** Bot people > **Hobbies** tab (Hobbies.tsx; add/rename/remove, how common, only men/women, words per bot language, Remove
+  first shows /hobby-uses; kind form and Never together use the edited list); save takes words / renamedHobbies / removedHobbies and
+  writes the chat files (tools/botchat.rs set_words, rename_hobby, drop_hobby_words). New tool **Bot chat** (id `botchat`, Library >
+  Yours; tools/botchat.rs, views/tools/botchat/): sections in plain words + search + filters, Loner-Strike's lines Turn off/on, Turn off
+  all, Edit a copy; your lines with a pickers-only condition builder (chatWords.ts explains every key/op/option) and a server preview
+  (60 sample regulars via `who`: who fits, what it waits on, rendered examples); per language (app language when bots type it). Checks =
+  gm_botchat limits (47-char section, 1024 sections, 95 cond, 127 B English line / 255 language, 100 chars text / 180 B, 256 candidates)
+  + lint vocabulary. User file round-trips byte for byte (every shipped botchat file in all 38 languages parsed+written identical, CRLF too).
+- **MCP:** GET /api/tools/botchat, POST /check (CHANGES, no change), /save (CHANGES, backups), /restore (Ask, SHOWN lang); GET
+  /api/tools/people/hobby-words, POST /hobby-uses (CHANGES). Areas described (people extended, new botchat). docs_read gets `bot-chat`.
+- **Tests (PC S:\ls-agents\botpeople2, slot1/2, -j 2, below normal; target seeded from integration target-base13; build folders removed):**
+  tools::people 18 (+1 ignored), tools::botchat 8 (incl. the_ui_fixtures_are_what_the_app_answers; LS_WRITE_FIXTURES=1 rewrites
+  app/ui/tests/fixtures/botchat), mcp:: 89, **mcp_route_coverage ok**, **full cargo 2327 passed / 5 failed = the 5 known**. tsc 0.
+  Plugins: every .sma with amxxpc 1.10 (38 with gungame, gm_simrec and the bp2test helper): clean but gungame's old warning. **gm_people_selftest 15/0, gm_botchat_selftest 1159/0**
+  (+5: user file loaded after shipped, [_off] line/section, nothing without the file, own hobby words last-wins / id fallback).
+  Playwright `tests/botchat.config.ts` (Vite + fixtures from the Rust side): **Chromium large+small 10/10, WebKit 5/5**, phone-width checks
+  (390) no sideways scroll; shots looked at: ~/loner-strike-bench/botpeople2/shots.
+- **Real check (PC, headless copy of F:\ls-dev\tsrv\zz-upd, -nomaster +sv_lan 1 127.0.0.1:27493, this branch's plugins + bp2test.amxx
+  helper calling botchat_say_now):** people.ini with built-ins at 0 + skate/bmx and kind `sk8_kid` (hobby=skate), botchat-user.ini with
+  `[_off] greet kill`, own [greet]/[kill] lines and `[_hobby] skate=skateboarding, bmx=bmx tricks`. gm_people: 11 bots `sk8_kid ...
+  hobbies=skate,bmx`; L*.log: `"[TaCo] Mittens<1><BOT><CT>" say "anyone up for skateboarding after this map :P"` and `"thats a bmx tricks
+  move right there"`. Then the files taken away + reloads: "your own lines: 0, off: 0", "16 hobbies (Loner-Strike's own)", bots back to
+  normal kinds/hobbies. Logs: ~/loner-strike-bench/botpeople2/real/.
+- **Merge notes:** touches gm_people.sma, gm_botchat.sma (load_lines/lang_need/lang_fmt/fill/cards + selftest), people.ini, people.rs
+  (Pair::parse/index take the hobby ids; SaveReq camelCase + 3 fields; catalog(p)), tools/mod.rs, mcp/routes.rs (ROUTES, CHANGES, SHOWN,
+  AREAS), mcp/debug.rs (DOCS), People.tsx (tab), registry.tsx/hubs.ts/icons.tsx/DocsLink.tsx, en locales people/chatlines/nav/tools,
+  site/docs.html. Rebuild gm_people.amxx and gm_botchat.amxx. i18n-rust --check was already out of date on feat14 (career regions' keys;
+  not regenerated here, this branch adds no Rust Msg keys). Needs a person: NEEDS-A-PERSON.md "Bot people › Hobbies and Bot chat".
+- **Open:** the site docs section has no screenshot yet; translations of the new en strings come with F1 like the rest.
+
 ## career-specfix-120 (follow-up on feat14, 2026-12-17 00:10-00:55): ready to merge, nothing installed or pushed
 Branch **career-specfix-120** off feat14-120 1a0182ed7 (after the career-live2 merge; worktree ~/loner-strike-specfix).
 The 18-22 Chromium failures in career.spec / career-week (result page, World Finals, round boxes, Relaxed, role, practice, coach why)
