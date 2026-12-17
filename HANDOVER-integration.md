@@ -307,6 +307,9 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   complete on cut13-120. **Early CPU gates on 583c3726a (21:40-22:43):** side 24/24 + 36/36, plugins 36/37, install-built 105/47/0, tsc 0,
   cargo 2232 / only the 5 known, MCP + night ok, fake 930 / 12 deck, deck 12, walk 75, site 24. Waits for Full v6, then cargo + PW again,
   ONE quiet voice gate (Mg/Bo/Rno/Lang on v6, mp-r2b8b.dll, selftest) and the install. (sidetests.cmd now uses slot1/slot2 only.)
+  **v6 plan (coordinator, night of 2026-12-16):** iteration 1 failed its gates; iteration 2 trains overnight under F:\gpu-lock, gated
+  result ~09:00-10:00 PC time. Then: v6 passed -> merge it; not passed -> keep v5 (no third wait). Either way the quiet voice gate +
+  install with the model that ships. No GPU use of mine before then; CPU gates on new merges are fine.
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
