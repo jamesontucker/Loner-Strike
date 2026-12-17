@@ -3663,3 +3663,48 @@ no detached waiting loops. Report at milestones, briefly, plain text. User-facin
 - c10 note (coordinator, 2026-12-11): brain must take allinone-ze (a0eed7ab) TOGETHER with allinone-fix, never allinone-fix alone (Dustwood regression: 1 escape vs 5). ZE Jurassic gap on cut9+tac-doctrine+yard-human vs cut9 being bisected by the ZE agent; don't ship c10 brain until resolved.
 - NEW GATE for c10+ (coordinator, 2026-12-11): careerteams-120 adds scripts/career-night-tests/standin.py, a protocol-48 stand-in PERSON client (server sees a real player). Every cut must run a real-person Career night on the local app path (api_play / app_api::launch with the test launcher): scrim + match + co-op (two stand-ins), checking team composition, /ready live-on-3, result back in career, HUD/voice lines. Hidden-server-only tests are no longer enough.
 - c10 (coordinator, 2026-12-11): trailfix-120 (755976441, 6b8322b2e, 6b71e9886, 69c8be475). gm_trail parser bug hits ALL branches with gm_trail incl. normal Play: cherry-pick 69c8be475. Brain: the published ls30 has NO trail support and setup reinstalls it over trail-capable cuts; c10 brain release must include career-trail and foundation.rs pin bump (release needs user OK). Conflict expected with careerteams-120 in career/mod.rs play handler (plans_into_game).
+
+## career-regions-120 (Career phase B: regions, regional cups, World Finals qualification; agent 2026-12-16)
+- **Branch career-regions-120, tip 9b7c531cc** (2 commits on cut13-120 b8139c2e1; worktree ~/loner-strike-career-regions; local, not pushed).
+- **Built** (career/regions.rs, new): seven regions (the v5 mockup's leagues and Open clans: Dial Tone, Corner Cafe, Night Bus,
+  Stairwell, Seat 14, Rooftop, High Ping). Own clan / roster: the home country places you in its region (its Open, its
+  rival, league names per division, made clans and tryout candidates from its countries; 12 more home countries, New
+  career groups them by region with a "You start in the ... League" line). Pre-made world, takeover and every save from
+  before regions: North America (extra `region`, `regionFrom: migrated`). Regional cups every season (drawn after the
+  cut, week 4 normal / 2 short; semis, then final and third place): yours = top division's table top four (you in
+  it), or its best three on paper + the division below's leader (the wild card), or its best four (you watch); the other
+  six = each region's four best (made once a career, wf1-wf6 kept and adopted into their regions; level 72-84 + region
+  bias + curve::worlds_shift, so Rival skill carries through; Gentle's soft top applies to their bots). World Finals
+  field: top-division champion + home cup winner (same clan: the runner-up), or below the top the cup's two finalists,
+  plus each other region's cup winner. Every cup/LAN game between other clans goes by the Match simulation level through
+  the league's queue (codes CUP_BASE 1<<20 / LAN_BASE 1<<21, regions::fixture/edit; runner, fixture_files, real_done,
+  settle_quick, orphans all take them). Not going: the LAN is played without you (a group day a league week; prize 0),
+  champion into `worldHistory`. Stay home sends the next of your region. "Don't wait": POST /api/career/:id/regions
+  {do: settle}; GET /api/career/:id/regions the world (MCP routes + description + CHANGES policy). worlds::holds_season
+  replaces the old checks (next season, finale, Hardcore death). Seasons from before regions keep the old rule (Invite
+  final's two + wf1-6).
+- **UI**: league/Regions.tsx + regions.css (map caption with each region's best clans and cup state, Regional cups
+  section with your bracket and six cards, who flies and how, Don't wait with spinner, World Finals without you,
+  world history), LeagueTab, NewCareer, types; en strings (worldView.*, news.cup*/worldsField/worldChampion, 12 countries).
+- **Security (review finding folded in)**: save::import refuses an imported career whose league/cup/LAN maps or custom
+  league map pool aren't plain map names (regions::check_untrusted); custom::maps drops any pool name that fails
+  clean_map + safe_map.
+- **Shared files touched**: career/mod.rs (new_own_career_with placement, finish_night_core cup branch, tick_season and
+  keep_fixture_rounds generic, api_worlds stay, api_next_season/turn_season holds, view `world`, api_world `regions`,
+  routes), season.rs (advance -> advance_league + regions::tick, start rival/name, real_done/settle_quick/orphans/
+  fixture_files, scrim partners not abroad), ladder.rs, save.rs (load migrate, import check), worlds.rs, cups.rs
+  (round_at pub(super), pool not abroad, third-place title), transfers.rs (poacher not abroad), tryouts.rs (REGIONS +12,
+  candidates' countries), past.rs, era.rs (finale_due uses holds_season), custom.rs (maps filter, pool_map_ok, doc),
+  custom_tests.rs (stay home when the top tier qualifies), mcp/routes.rs, docs/notes/Career.md; UI LeagueTab.tsx,
+  NewCareer.tsx, parts.tsx (REGIONS), types.ts, locales/en/career.json.
+- **Tests** (PC slot, -j 2): career::regions 12/12 (multi-season cups/qualifying/finals Open->Invite with the wild card,
+  draw timing, stay home, Full-sim queue + Don't wait + 4-failure settle, rival skill shifts, custom leagues 1 and 4
+  tiers, c13 saves (app/src-tauri/tests/career-c13, written by the c13 code) migrate and play two seasons, .lscareer +
+  Hardcore transfer round trip with the world mid-season, co-op friend view of a cup night, every message key worded,
+  custom pool path refused/dropped); full cargo 2232 passed / only the 5 known Windows failures; mcp_route_coverage pass;
+  tsc 0. Playwright career-regions.spec.ts (tests/regions.config.ts; fixtures by `cargo test regions_ui_fixtures --
+  --ignored`): 15/15 headless Chromium (large, small) + WebKit, on the Mac (the PC has no Playwright browsers; Edge not
+  run, GPU reserved). No plugins changed.
+- **Open / for integration**: Edge run of the spec; the full career Playwright suite wasn't rerun here (LeagueTab changed:
+  career-league*.spec views lack `world`, they fall back to the old caption). Takeover stays the Dial Tone League's
+  (mockup had a region picker for it). A season's turn settles unplayed world games from the quick model.
