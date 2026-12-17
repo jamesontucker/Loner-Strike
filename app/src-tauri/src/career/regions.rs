@@ -1151,6 +1151,19 @@ pub fn view(c: &Career) -> Value {
 /// A career file from elsewhere (save.rs import): the world's maps are map names, never paths
 pub fn check_untrusted(c: &Career) -> Result<(), String> {
     let ok = |m: &str| m.is_empty() || crate::archive::safe_map(m);
+    let refuse = |what: String| crate::i18n::Msg::new("career.unsafeCareerFile", "That career file has something in it Loner-Strike never writes ({{what}}), so it wasn't imported. Ask for a new copy of it, straight from the app.").arg("what", what).en();
+    // a custom league's pool (custom.rs maps): the regional cups', the nights' and the season's maps
+    // are drawn from it later, so every entry is a plain map name, nothing else
+    if let Some(pool) = c.extra.get(super::custom::STATE).and_then(|s| s.get("maps")) {
+        let Some(list) = pool.as_array() else { return Err(refuse("a map pool that isn't a list".into())) };
+        for m in list {
+            match m.as_str() {
+                Some(m) if super::custom::pool_map_ok(m) => {}
+                Some(m) => return Err(refuse(format!("the map name {m:?}"))),
+                None => return Err(refuse("a map pool entry that isn't a name".into())),
+            }
+        }
+    }
     let mut maps: Vec<String> = Vec::new();
     if let Some(w) = c.extra.get(WORLD).and_then(|v| serde_json::from_value::<World>(v.clone()).ok()) {
         maps.extend(w.cups.iter().flat_map(|k| k.games.iter().map(|f| f.map.clone())));
@@ -1163,7 +1176,7 @@ pub fn check_untrusted(c: &Career) -> Result<(), String> {
         maps.extend(s.fixtures.iter().map(|f| f.map.clone()));
     }
     match maps.into_iter().find(|m| !ok(m)) {
-        Some(m) => Err(crate::i18n::Msg::new("career.unsafeCareerFile", "That career file has something in it Loner-Strike never writes ({{what}}), so it wasn't imported. Ask for a new copy of it, straight from the app.").arg("what", format!("the map name {m:?}")).en()),
+        Some(m) => Err(refuse(format!("the map name {m:?}"))),
         None => Ok(()),
     }
 }
@@ -1688,6 +1701,40 @@ mod tests {
         assert_eq!(get(&there), get(&c));
         let _ = std::fs::remove_dir_all(&folder);
         let _ = std::fs::remove_dir_all(&hdir);
+    }
+
+    /// A career file whose custom league pool holds a path: refused when it comes in; one that got
+    /// in anyway (a pool written by hand into a save) never reaches a map name: the pool drops it,
+    /// and the cups drawn from it are on plain maps
+    #[test]
+    fn a_map_pool_with_a_path_never_reaches_a_map() {
+        let clan = tryouts::own_clan("Homebrew", "HB", "[tag]", "de", &COLORS.map(String::from)).unwrap();
+        let mut c = new_own_career("c-rg-pool", "cstrike", 1, clan);
+        c.extra.insert("customWorld".into(), json!(true));
+        let mut f = custom::template_small("c-rg-pool");
+        f.maps = vec!["de_nuke".into(), "de_train".into()];
+        custom::apply_new(&mut c, &f, None, &|m| m.to_string()).unwrap();
+        let file = json!({"format": "lscareer", "version": save::VERSION, "career": serde_json::to_value(&c).unwrap(), "journal": []});
+        assert!(save::import(&file.to_string(), "c-rg-pool-ok").is_ok());
+        for (what, bad) in [("a path", json!(["de_nuke", "../../cfg/x"])), ("a backslash path", json!(["..\\cfg\\x"])), ("dots", json!([".."])), ("a number", json!(["de_nuke", 7])), ("not a list", json!("de_nuke"))] {
+            let mut evil = file.clone();
+            evil["career"]["customLeague"]["maps"] = bad;
+            let e = save::import(&evil.to_string(), "c-rg-pool-evil").err().unwrap_or_else(|| panic!("{what}: imported"));
+            assert!(e.contains("never writes"), "{what}: {e}");
+        }
+        // (in a save by hand: dropped from the pool; the season's and the cups' maps stay plain)
+        c.extra.get_mut("customLeague").unwrap()["maps"] = json!(["../../cfg/x", "de_nuke"]);
+        assert_eq!(custom::maps(&c), Some(vec!["de_nuke".to_string()]));
+        c.extra.get_mut("customLeague").unwrap()["maps"] = json!(["../../cfg/x"]);
+        assert_eq!(custom::maps(&c), None);
+        let pool = super::super::era::pool_of(&c);
+        assert!(!pool.is_empty() && pool.iter().all(|m| crate::archive::safe_map(m) && !m.contains('/')), "{pool:?}");
+        c.league.as_mut().unwrap().level = "quick".into();
+        to_week(&mut c, 4);
+        let w = get(&c).expect("the cups drawn");
+        let maps: Vec<&str> = w.cups.iter().flat_map(|k| k.games.iter().map(|g| g.map.as_str())).collect();
+        assert!(!maps.is_empty() && maps.iter().all(|m| crate::archive::safe_map(m) && !m.contains('/') && !m.contains('\\')), "{maps:?}");
+        assert!(c.nights.iter().all(|n| n.map.is_empty() || crate::archive::safe_map(&n.map)));
     }
 
     /// Co-op in another region: the friend's view follows your regional cup nights (a wild card
