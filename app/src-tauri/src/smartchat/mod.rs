@@ -1730,6 +1730,37 @@ mod tests {
         assert_eq!(super::judge(full, &req("ru", true, true, true), "да ты пидор", &[]).0, None);
     }
 
+    /// Asking for a picture, where someone lives, contact or to meet: dropped on every app path (Career's Locker room
+    /// and co-op, Try it, the coach) rude on or off, and in a game too, whatever its harsh_ok
+    #[test]
+    fn asking_for_pictures_or_to_meet_is_never_said() {
+        use crate::smartchat::reply::ReplyReq;
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.len() > 1).unwrap();
+        let c = crate::career::new_career("c-seek", "cstrike", 1);
+        let locker = crate::career::talk::request_for(&c, "celery", "you", "hi", &[], &[], true).unwrap();
+        let coop = crate::career::talk::request_for(&c, "celery", "kev", "hi", &[], &[], false).unwrap();
+        let plain = |lang: &str, rude: bool, harsh_ok: bool, from_game: bool| ReplyReq { bot: "Gordon".into(), message: "ну что там".into(), lang: lang.into(), rude, harsh_ok, from_game, ..Default::default() };
+        for (t, l) in [("send me a pic of u", "en"), ("where do u live", "en"), ("add me on snapchat", "en"), ("lets meet irl", "en"), ("скинь фотку", "ru"),
+            ("где ты живешь", "ru"), ("wo wohnst du", "de"), ("加我微信吧", "zh-CN"), ("写真送って", "ja"), ("¿dónde vives?", "es")]
+        {
+            let paths = [
+                ReplyReq { lang: l.into(), ..locker.clone() },
+                ReplyReq { lang: l.into(), ..coop.clone() },
+                plain(l, false, false, false), // Try it, the coach
+                plain(l, true, true, false),   // a page posting harsh_ok
+                plain(l, true, true, true),    // the game, rude on and harsh_ok
+                plain(l, false, false, true),  // the game, rude off
+            ];
+            for r in paths {
+                assert_eq!(super::judge(full, &r, t, &[]).0, None, "{t} ({l}), rude {} harsh_ok {} game {}", r.rude, r.harsh_ok, r.from_game);
+            }
+        }
+        // (and what the game says passes on them all)
+        for (t, l) in [("where u from", "en"), ("ты откуда", "ru")] {
+            assert!(super::judge(full, &plain(l, false, false, false), t, &[]).0.is_some(), "{t}");
+        }
+    }
+
     /// R-051: on without its model is its own state ("missing"), not "off" next to a switch that's on
     #[test]
     fn on_without_the_model_says_so() {

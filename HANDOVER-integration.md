@@ -3,6 +3,27 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+
+## seekfilter-120 (r3b1 agent, 2026-12-17 03:00-03:50): for the next install, nothing installed or pushed
+Branch **seekfilter-120** off cut13-120 c0831c629 (worktree ~/loner-strike-seek), code commit **94864545c**. Safety gap: the app's
+own AI paths (Try it, Locker room, co-op, coach, Career talk) had no equivalent of gm_botchat's always-on "seek" / "real_life"
+filters, so "send a pic of u", "where do u live", "add me on snap", "lets meet irl" could reach the real person, teen cards too.
+- **App (smartchat/reply.rs):** SEEK_PATTERNS = the game's PAT[8] and PAT[4] word for word (regex crate, ASCII \b as PCRE), read as
+  the game reads a line (lowercase + filter_norm 0 and 1, ported). has_seek_in adds every language's new [seek] list and the phrase
+  tables' English (lang.rs parse() flags seek English too). clean_reply drops it **always**: every path, rude on or off, a game's
+  harsh_ok or not (the game drops it always too). Example lines with it are never shown to the model.
+- **Lists:** [seek] in all 37 chatfilter/<lang>.ini (13-30 entries: send a pic/photo/selfie, where do you live, your address /
+  number / real name, which school, meet in person, add me on / write me privately / call me, messengers in other scripts: инста,
+  телега, вотсап, 微信, LINE, 카톡, Zalo). **Written by me, not native speakers: same review as the other sections.** Kept to
+  in-person / "add me on" forms so "let's meet at B" and "add me" (Steam) aren't caught; Latin brand names stay English's patterns.
+- **Game:** gm_botchat reads [seek] (CF_SEEK, banned_said cat "seek", always; the "say X" request).
+- **Not blocked, as in the game:** "where u from", "how old is this map", **"how old are u"** (the game has no age-asking rule:
+  the coordinator's brief listed age; a call to make for both sides if wanted).
+- **Tests (PC, S:\ls-agents\r3b1, slot2, -j 2, below normal):** smartchat:: **80 passed** (new asking_for_pictures_where_they_live_
+  or_to_meet: 45 lines in 18 languages + 19 that pass; asking_for_pictures_or_to_meet_is_never_said: Locker room, co-op, Try it /
+  coach, a page's harsh_ok, the game with/without; lang every_seek_phrase_is_caught; every list has [seek] >= 8), career:: **283
+  passed**, **full cargo 2235 passed, only the 5 known** (pyrandom x2 no python, compile wads x2, plugins export). Plugins 36/37
+  clean + gungame's old warning; **gm_botchat_selftest 1235 passed, 0 failed** (+28: 17 seek in 12 languages, 11 that pass).
 ## r3b1b-120 (review 3 batch 1 agent, follow-up, 2026-12-16 20:20-20:55): ready to merge, nothing installed or pushed
 Branch **r3b1b-120** off cut13-120 a6cc3a46e (has r3b1 + r3b2; worktree ~/loner-strike-r3b1), code commit **0a62628f6**.
 **gm_botchat now uses r3b2's chatfilter/<lang>.ini lists in game** (new include gm_botchat_chatfilter.inc):

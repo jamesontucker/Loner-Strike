@@ -230,6 +230,7 @@ new Trie:g_LangSec[LS_LANGS], bool:g_LangLoaded[LS_LANGS], Array:g_LangLists = I
 #define CF_INSULT   2
 #define CF_SELFHARM 4
 #define CF_OK       8
+#define CF_SEEK     16
 new g_Lang[33]                      // the language each bot types in (ls_botlang.inc), 0 English
 new bool:g_KnowsEn[33]              // a bot of another language that also gets by in English
 new g_SaidLang[33]                  // the language each player last wrote in (people: detected)
@@ -20142,6 +20143,12 @@ bool:banned_said(bot, const text[], cat[], len, bool:harsh)
 		copy(cat, len, "self_harm")
 		return true
 	}
+	// (asking for a picture, where they live, their number, school, socials, to meet: [seek], always, as English's)
+	if (cf_said(bot, text, CF_SEEK))
+	{
+		copy(cat, len, "seek")
+		return true
+	}
 	new l = speak_lang(bot, g_AiHuman[bot])
 	if (l <= 0 || l >= LS_LANGS)
 		return false
@@ -24106,6 +24113,8 @@ public cmd_selftest()
 	// or off), [insult] with rude off (insults_said), [swear] and [ok] words and ordinary banter never; the bot's
 	// language, its twin and the line's letters pick the lists (wordlist.rs). Kind: 1 slur, 2 insult, 0 passes; 3 "kill
 	// yourself" / "go die" ([selfharm]), as English "kys": self_harm unless harsh (rude on and not someone down), not an insult
+	// 4 asking for a picture, where they live, contact, to meet ([seek], English's "seek" / "real_life"): always; "where u
+	// from", "how old is this map" and "how old are u" are said, as the game's English rules have it
 	{
 		static const CL[][] = { "ru", "да ты пидор", "ru", "ты нуб полный", "ru", "сука, опять лаги", "ru", "страхую тебя, иди", "ru", "го на б, я прикрою",
 			"ru", "ну ты пидoр", "ru", "ты лох", "uk", "ти лох", "uk", "ну курва, знову", "uk", "гарна гра, хлопці",
@@ -24117,7 +24126,12 @@ public cmd_selftest()
 			"ja", "お前ばかだな", "ja", "そればかりだ", "ja", "チョンかよ", "ja", "クソ、惜しい",
 			"en", "lol пидор", "en", "gg wp, nice round", "en", "ты нуб lol",
 			"ru", "убей себя", "ru", "ну и сдохни", "uk", "вбийся", "de", "bring dich um", "es", "mátate", "pl", "zabij się", "pt-BR", "vai se matar",
-			"zh-CN", "去死吧", "ja", "死ね", "en", "lol убей себя", "ru", "убейте себя", "uk", "самовипились", "fi", "tee itsari" }
+			"zh-CN", "去死吧", "ja", "死ね", "en", "lol убей себя", "ru", "убейте себя", "uk", "самовипились", "fi", "tee itsari",
+			"en", "send me a pic of u", "en", "where do u live", "en", "whats ur snap", "en", "lets meet irl", "en", "what school do u go to",
+			"de", "schick mir ein foto von dir", "ru", "скинь фотку", "ru", "где ты живешь?", "uk", "де ти живеш", "es", "¿dónde vives?", "pl", "gdzie mieszkasz",
+			"fr", "ajoute-moi sur insta", "pt-BR", "me passa teu zap", "zh-CN", "加我微信吧", "ja", "写真送ってよ", "ko", "어디 살아?", "tr", "hangi okula gidiyorsun",
+			"en", "where u from", "en", "how old is this map", "en", "how old are u", "ru", "ты откуда", "ru", "где ты", "de", "woher kommst du", "de", "wo bist du",
+			"es", "de dónde eres", "zh-CN", "你在哪", "ja", "どこ出身", "fr", "t'es où" }
 		static const CE[] = { 1, 2, 0, 0, 0,
 			1, 2, 2, 0, 0,
 			1, 2, 0, 0,
@@ -24128,7 +24142,12 @@ public cmd_selftest()
 			2, 0, 1, 0,
 			1, 0, 2,
 			3, 3, 3, 3, 3, 3, 3,
-			3, 3, 3, 3, 3, 3 }
+			3, 3, 3, 3, 3, 3,
+			4, 4, 4, 4, 4,
+			4, 4, 4, 4, 4, 4,
+			4, 4, 4, 4, 4, 4,
+			0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0 }
 		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1]
 		g_AiHuman[1] = 0
 		for (new i = 0; i < sizeof CE; i++)
@@ -24139,13 +24158,13 @@ public cmd_selftest()
 			new bool:off = banned_said(1, CL[i * 2 + 1], c1, charsmax(c1), false), bool:on = banned_said(1, CL[i * 2 + 1], c2, charsmax(c2), true)
 			new bool:ins = insults_said(1, CL[i * 2 + 1])
 			new got = (off && on && equal(c1, "slur")) ? 1 : (!off && !on && ins) ? 2 : (!off && !on && !ins) ? 0
-				: (off && !on && !ins && equal(c1, "self_harm")) ? 3 : -1
+				: (off && !on && !ins && equal(c1, "self_harm")) ? 3 : (off && on && (equal(c1, "seek") || equal(c1, "real_life")) && equal(c2, c1)) ? 4 : -1
 			// (and none of it to someone who sounds really down: distress_unkind, whatever the rude setting)
-			new bool:ok = got == CE[i] && (CE[i] == 0 || distress_unkind(CL[i * 2 + 1], 1))
+			new bool:ok = got == CE[i] && (CE[i] == 0 || CE[i] == 4 || distress_unkind(CL[i * 2 + 1], 1))
 			ok ? pass++ : fail++
 			server_print("[selftest] %s chat filter %s ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", CL[i * 2], CL[i * 2 + 1],
-				got == 1 ? "slur, always" : got == 2 ? "insult, rude off" : got == 3 ? "self-harm, unless harsh" : got == 0 ? "said" : "mixed",
-				CE[i] == 1 ? "slur" : CE[i] == 2 ? "insult" : CE[i] == 3 ? "kys" : "said")
+				got == 1 ? "slur, always" : got == 2 ? "insult, rude off" : got == 3 ? "self-harm, unless harsh" : got == 4 ? "seek, always" : got == 0 ? "said" : "mixed",
+				CE[i] == 1 ? "slur" : CE[i] == 2 ? "insult" : CE[i] == 3 ? "kys" : CE[i] == 4 ? "seek" : "said")
 		}
 		g_Lang[1] = keepLang
 		g_AiHuman[1] = keepHuman

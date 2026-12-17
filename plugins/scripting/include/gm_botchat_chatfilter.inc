@@ -7,6 +7,8 @@
  *   [slur]     always blocked, as the always-banned regexes (banned_said: cat "slur")
  *   [selfharm] "kill yourself", "go die": as English "kys" (self_harm), blocked unless harsh - rude on and the person
  *              doesn't sound down (banned_said: cat "self_harm"; the app gets the same as "harsh_ok")
+ *   [seek]     a bot asking for a picture, where someone lives, their number, real name or school, socials, to meet:
+ *              always blocked, as English's "seek" / "real_life" regexes (banned_said: cat "seek"); the app the same
  *   [insult]   blocked with "Bots can be rude" off (or a friendly lobby, or someone who sounds down), as g_RxInsult
  *              (insults_said)
  *   [swear]  not blocked in game: the game's English rude-off only blocks insults aimed at someone, so swearing
@@ -25,7 +27,7 @@
  * a few dozen a language at most.
  */
 
-// (CF_SLUR, CF_INSULT, CF_SELFHARM, CF_OK: gm_botchat.sma, beside LANG_LINE - its filters use them before this file)
+// (CF_SLUR, CF_INSULT, CF_SELFHARM, CF_OK, CF_SEEK: gm_botchat.sma, beside LANG_LINE - its filters use them before this file)
 #define CF_ENTRY  64        // an entry, normalized (the longest is 42 bytes)
 #define CF_WORDS  96        // the words of a line (LANG_LINE bytes)
 #define CF_WORD   64        // the bytes of a word
@@ -339,7 +341,7 @@ bool:cf_need(l)
 		if (line[0] == '[')
 		{
 			// ([swear] isn't blocked in game: its entries aren't kept)
-			bits = equal(line, "[slur]") ? CF_SLUR : equal(line, "[selfharm]") ? CF_SELFHARM : equal(line, "[insult]") ? CF_INSULT : equal(line, "[ok]") ? CF_OK : 0
+			bits = equal(line, "[slur]") ? CF_SLUR : equal(line, "[selfharm]") ? CF_SELFHARM : equal(line, "[seek]") ? CF_SEEK : equal(line, "[insult]") ? CF_INSULT : equal(line, "[ok]") ? CF_OK : 0
 			continue
 		}
 		if (bits)

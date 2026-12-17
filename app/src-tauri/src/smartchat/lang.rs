@@ -286,7 +286,7 @@ fn parse(l: usize, text: &str) -> Table {
             continue;
         }
         // (and "kill yourself" talk: the English "kys" / "go die" of "убейте себя", "самовипились"; reply::self_harm_in)
-        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) {
+        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) {
             t.flagged.push((from.clone(), to.clone()));
         }
         let short = from.chars().count() < 3 && from.chars().next().is_some_and(|c| (c as u32) < 0x800);
@@ -708,6 +708,30 @@ mod tests {
             }
         }
         assert!(n > 400, "{n}");
+    }
+
+    /// Every phrase-table phrase whose English asks for a picture, where someone lives, contact or to meet (the game's
+    /// "seek" / "real_life" rules) is caught by seek_in in its language, as the game reads it through the table
+    #[test]
+    fn every_seek_phrase_is_caught() {
+        for (l, text) in TABLES.iter().enumerate().skip(1) {
+            let mut in_words = false;
+            for line in text.lines().map(str::trim) {
+                if line.is_empty() || line.starts_with(';') {
+                    continue;
+                }
+                if line.starts_with('[') {
+                    in_words = line.eq_ignore_ascii_case("[words]");
+                    continue;
+                }
+                let Some((from, to)) = line.split_once('=').filter(|_| !in_words) else { continue };
+                let (from, to) = (from.trim(), to.trim().to_lowercase());
+                if from.is_empty() || from.contains('#') || !super::super::reply::has_seek(&to) {
+                    continue;
+                }
+                assert!(super::super::reply::seek_in(from, &[l]), "{}: {from} = {to}", LANGS[l]);
+            }
+        }
     }
 
     /// T-011: EN_WORDS is whole words (plain lowercase letters, none twice) and the game's list word for word
