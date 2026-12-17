@@ -310,6 +310,10 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   **v6 plan (coordinator, night of 2026-12-16):** iteration 1 failed its gates; iteration 2 trains overnight under F:\gpu-lock, gated
   result ~09:00-10:00 PC time. Then: v6 passed -> merge it; not passed -> keep v5 (no third wait). Either way the quiet voice gate +
   install with the model that ships. No GPU use of mine before then; CPU gates on new merges are fine.
+- **skyfix-120 -> c5293c6a4:** editor-extras-120's 63316e87a sky box fix alone (ParityScene.tsx: the box sized inside the near/far planes;
+  the fixed 30000 box's corners were past the 20000 far plane, a black triangle), its test as editor-parity 5b. Editor specs on the
+  install line (parity, ux, content, assets, content-import; large + small): 40 passed, 6 skipped (the usual), 5b passes in both;
+  screenshot checked (sky fills the view).
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
