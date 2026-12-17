@@ -20,7 +20,11 @@
 /// vs 61 (T 45: no); forge CT 75 vs 80 (T 66: no); russka T 56 vs 58 (CT 65: no); contra CT 63 vs 61 (T 52: no);
 /// retune round 2026-12-13: mirage T 64, forge T 85, contra T 60, prodigy CT 27 pass; cpl_strike T 50 (vs 61), piranesi CT 50
 /// (vs 34), russka CT 70 (vs 58) stay out; cpl_fire on the live clip-fixed nav: CT 32 vs 48 plain passes, T 39 does not)
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, true), ("de_prodigy", true, true), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", true, true), ("de_russka", true, false), ("de_contra", true, true), ("de_cpl_fire", false, true)];
+/// (round 4, 2026-12-16, bench, 120 r an arm, brain ls-120tac4 with the fixed navs of tactics-research navfix-r4: every side
+/// of every era map now proven) cpl_strike T 63 vs 48 plain (the T walkway's nav joined the pit through a player clip);
+/// cpl_fire T 51 vs 52 (the spread's finishes sent bots back to their spawn exit: brain fix; lobby nav through a func_wall);
+/// piranesi CT 30 vs 36 and russka CT 44 vs 44 (CT posts off: the CTs met at their own posts whichever site the bomb was at)
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, true), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, true), ("de_cpl_fire", true, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
