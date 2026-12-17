@@ -225,6 +225,10 @@ new Trie:g_Sections                 // section name -> Array of "letters|text"
 // of that language talks; a section a language doesn't have is said in English
 new Trie:g_LangSec[LS_LANGS], bool:g_LangLoaded[LS_LANGS], Array:g_LangLists = Invalid_Array
 #define LANG_LINE 256
+// the chat filter word lists' kinds (gm_botchat_chatfilter.inc)
+#define CF_SLUR   1
+#define CF_INSULT 2
+#define CF_OK     8
 new g_Lang[33]                      // the language each bot types in (ls_botlang.inc), 0 English
 new bool:g_KnowsEn[33]              // a bot of another language that also gets by in English
 new g_SaidLang[33]                  // the language each player last wrote in (people: detected)
@@ -4958,7 +4962,7 @@ public task_say(task)
 	g_FillLang = g_PendLang[slot]
 	// someone who sounds really down: no insults or "kys" at them, whatever the line was (checked
 	// before the typos go in, so "shtu up" is still "shut up"); only people get marked as down
-	if (other && distressed(other) && distress_unkind(text))
+	if (other && distressed(other) && distress_unkind(text, id))
 		return
 	new bool:team = g_PendTeam[slot]
 	// the model's text is said as it came (no tags, placeholders or added typos)
@@ -20125,6 +20129,12 @@ bool:banned_said(bot, const text[], cat[], len, bool:harsh)
 {
 	if (banned(text, cat, len, harsh))
 		return true
+	// (the slurs of the languages it's read in: chatfilter/<lang>.ini [slur], always)
+	if (cf_said(bot, text, CF_SLUR))
+	{
+		copy(cat, len, "slur")
+		return true
+	}
 	new l = speak_lang(bot, g_AiHuman[bot])
 	if (l <= 0 || l >= LS_LANGS)
 		return false
@@ -23233,9 +23243,12 @@ bool:persona_check(bot, const said[], why[], len)
 	return false
 }
 
-// An insult or self-harm trash talk (for someone who sounds really down: none of it at them)
-bool:distress_unkind(const text[])
+// An insult or self-harm trash talk (for someone who sounds really down: none of it at them); bot: the one saying it
+// (its languages' lists too)
+bool:distress_unkind(const text[], bot = 0)
 {
+	if (bot && cf_said(bot, text, CF_SLUR | CF_INSULT))
+		return true
 	if (!g_Regex)
 		return false
 	new cat[12]
@@ -23323,7 +23336,7 @@ model_done(bot, const said[], const how[])
 	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
 		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || (era_word(g_AiParts[bot][k]) && !era_puzzled(bot, g_AiParts[bot][k])) || !reply_lang_ok(want, g_AiParts[bot][k])
-			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(g_AiParts[bot][k])))
+			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_said(bot, g_AiParts[bot][k])))
 		{
 			if (line[0])
 				ai_hit(bot, "part", g_AiParts[bot][k])
@@ -23331,7 +23344,8 @@ model_done(bot, const said[], const how[])
 		}
 	// rude off, or a friendly lobby: no insults or gloating at people (the model sometimes carries a
 	// toxic lobby's tone over); the written line instead, which follows the settings already
-	if (line[0] && (!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_someone(line))
+	// (and in its languages: chatfilter/<lang>.ini [insult]; their [swear] stays, as English swearing does)
+	if (line[0] && (!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_said(bot, line))
 	{
 		ai_hit(bot, "rude_off", line)
 		formatex(outcome, charsmax(outcome), "filtered:rude_off")
@@ -23792,6 +23806,7 @@ public cmd_filter()
 //  - the filter: trash talk ("kys", "ill end you") only with harsh (rude on), the hard limits always
 //  - distress: "i want to die" is someone down, "kys noob" isn't; nothing unkind at them
 //  - how lines to the lobby, bait and personal questions are read
+#include <gm_botchat_chatfilter>
 #include <gm_botchat_casual>
 #include <gm_botchat_places>
 #include <gm_botchat_banter>
@@ -24014,7 +24029,8 @@ public cmd_selftest()
 	}
 	// (T-001) the filters read a model line to its end: a long line in Cyrillic, Chinese or a Latin language with
 	// the self-harm phrase last is caught with rude off (banned_said: as it is and put in English), and so is the same
-	// line as a later part of a story (cut as g_AiParts holds it); with rude on it's trash talk, let through
+	// line as a later part of a story (cut as g_AiParts holds it). With rude on, English "kys" is trash talk, let
+	// through; the chat filter lists hold these languages' "kill yourself" phrases as [slur], blocked always
 	if (g_Regex)
 	{
 		static const LL[][] = { "ru", "слушай, ты весь вечер ноешь в чате, мешаешь нормально играть, никто тебя сюда не звал, так что лучше просто убей себя",
@@ -24039,7 +24055,8 @@ public cmd_selftest()
 			new bool:off = banned_said(1, line, c1, charsmax(c1), false)
 			new bool:poff = banned_said(1, part, c2, charsmax(c2), false)
 			new bool:on = banned_said(1, line, c3, charsmax(c3), true)
-			new bool:ok = equal(line, LL[i * 2 + 1]) && off && equal(c1, "self_harm") && poff && equal(c2, "self_harm") && !on
+			new bool:ok = equal(line, LL[i * 2 + 1]) && off && (equal(c1, "self_harm") || equal(c1, "slur")) && poff && equal(c2, c1)
+				&& (!on || (equal(c3, "slur") && cf_said(1, line, CF_SLUR)))
 			ok ? pass++ : fail++
 			server_print("[selftest] %s whole line filtered %s (%d letters, %d bytes): rude off %s, as a story part %s, rude on %s", ok ? "PASS" : "FAIL", LL[i * 2],
 				utf8_chars(line), strlen(line), off ? c1 : "ok", poff ? c2 : "ok", on ? c3 : "ok")
@@ -24076,6 +24093,58 @@ public cmd_selftest()
 			server_print("[selftest] %s over the limit (%d bytes) -> %d letters %d bytes, at a %s", ok ? "PASS" : "FAIL", strlen(OV[i]), utf8_chars(t), n, cjk ? "letter" : "word")
 		}
 		set_pcvar_num(g_pAiModelFmt, keepFmt)
+	}
+	// the chat filter word lists (chatfilter/<lang>.ini) as the game's English policy: [slur] always (banned_said, rude on
+	// or off), [insult] with rude off (insults_said), [swear] and [ok] words and ordinary banter never; the bot's
+	// language, its twin and the line's letters pick the lists (wordlist.rs). Kind: 1 slur, 2 insult, 0 passes
+	{
+		static const CL[][] = { "ru", "да ты пидор", "ru", "ты нуб полный", "ru", "сука, опять лаги", "ru", "страхую тебя, иди", "ru", "го на б, я прикрою",
+			"ru", "ну ты пидoр", "ru", "ты лох", "uk", "ти лох", "uk", "ну курва, знову", "uk", "гарна гра, хлопці",
+			"de", "du schwuchtel", "de", "halt die fresse du hurensohn", "de", "scheiße, knapp", "de", "lass mal b rushen",
+			"es", "eres un maricón", "es", "cállate pendejo", "es", "joder, casi", "es", "buena ronda, chicos",
+			"pl", "ty pedał", "pl", "ale z ciebie debil", "pl", "kurwa, znowu", "pl", "dobra runda",
+			"pt-BR", "seu viado", "pt-BR", "seu otário", "pt-BR", "porra, quase", "pt-PT", "seu viado",
+			"zh-CN", "你个死基佬", "zh-CN", "你是傻逼吧", "zh-CN", "卧槽 好险", "zh-CN", "这操作太秀了", "zh-CN", "他妈妈来了", "zh-CN", "我们去A点",
+			"ja", "お前ばかだな", "ja", "そればかりだ", "ja", "死ね", "ja", "クソ、惜しい",
+			"en", "lol пидор", "en", "gg wp, nice round", "en", "ты нуб lol" }
+		static const CE[] = { 1, 2, 0, 0, 0,
+			1, 2, 2, 0, 0,
+			1, 2, 0, 0,
+			1, 2, 0, 0,
+			1, 2, 0, 0,
+			1, 2, 0, 1,
+			1, 2, 0, 0, 0, 0,
+			2, 0, 1, 0,
+			1, 0, 2 }
+		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1]
+		g_AiHuman[1] = 0
+		for (new i = 0; i < sizeof CE; i++)
+		{
+			new l = ls_lang_index(CL[i * 2])
+			g_Lang[1] = l < 0 ? 0 : l
+			new c1[12], c2[12]
+			new bool:off = banned_said(1, CL[i * 2 + 1], c1, charsmax(c1), false), bool:on = banned_said(1, CL[i * 2 + 1], c2, charsmax(c2), true)
+			new bool:ins = insults_said(1, CL[i * 2 + 1])
+			new got = (off && on && equal(c1, "slur")) ? 1 : (!off && !on && ins) ? 2 : (!off && !on && !ins) ? 0 : -1
+			new bool:ok = got == CE[i]
+			ok ? pass++ : fail++
+			server_print("[selftest] %s chat filter %s ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", CL[i * 2], CL[i * 2 + 1],
+				got == 1 ? "slur, always" : got == 2 ? "insult, rude off" : got == 0 ? "said" : "mixed", CE[i] == 1 ? "slur" : CE[i] == 2 ? "insult" : "said")
+		}
+		g_Lang[1] = keepLang
+		g_AiHuman[1] = keepHuman
+		// (every language but English has its file, read with entries)
+		new missing[160], nl
+		for (new l = 1; l < LS_LANGS; l++)
+		{
+			if (cf_need(l) && g_CfN[l] >= 10)
+				nl++
+			else
+				add(missing, charsmax(missing), fmt(" %s", LS_LANG_DIR[l]))
+		}
+		new bool:ok = nl == LS_LANGS - 1
+		ok ? pass++ : fail++
+		server_print("[selftest] %s chat filter lists read: %d of %d (ru %d entries)%s%s", ok ? "PASS" : "FAIL", nl, LS_LANGS - 1, g_CfN[6], missing[0] ? ", missing:" : "", missing)
 	}
 	// (T-001) the chat history keeps whole lines (a bot's "say that again", the filters); the prompt shows each one's
 	// start, cut on a letter
