@@ -85,7 +85,7 @@ export function SendWeapons({ own, start, onClose, shown = (n) => n }: { own: st
             {summary.results.map((r) => (
               <li key={r.id} className={r.ok ? "" : "cs-error"}>
                 <strong>{r.name ?? r.id}</strong>:{" "}
-                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).map(shown).join(", ") }) : tx("send.resultNothing"), r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", ...modesDone(r)].filter(Boolean).join("; ")}
+                {r.error ? serverText(r) : [(r.sent ?? []).length ? tx("send.resultSent", { list: (r.sent ?? []).map(shown).join(", ") }) : r.removed?.length ? "" : tx("send.resultNothing"), r.removed?.length ? tx("send.resultRemoved", { list: r.removed.map(shown).join(", ") }) : "", r.skipped?.length ? tx("send.resultTheirs", { list: r.skipped.join(", ") }) : "", r.kept?.length ? tx("send.resultKept", { list: r.kept.join(", ") }) : "", ...modesDone(r)].filter(Boolean).join("; ")}
               </li>
             ))}
           </ul>

@@ -61,7 +61,7 @@ pub fn sections(text: &str) -> BTreeMap<String, String> {
 fn is_block_note(t: &str) -> bool {
     let Some(rest) = t.strip_prefix(';') else { return false };
     let rest = rest.trim_start();
-    [">>>", "<<<", "owner:", "types:", "files:", "npc:", "wrote:", "sum:", "format:"].iter().any(|k| rest.starts_with(k))
+    [">>>", "<<<", "owner:", "types:", "files:", "npc:", "picked:", "wrote:", "sum:", "format:"].iter().any(|k| rest.starts_with(k))
 }
 
 /// The player's own weapons on this computer (their part of weapons.ini, not installed blocks).
@@ -538,6 +538,12 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
 /// copied from this computer's game with the files the server doesn't have. A weapon the
 /// server's own part defines is the server's and isn't added.
 pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<String>) -> Result<Value, String> {
+    carry_picked(local_game, server_game, id, want, None)
+}
+
+/// `carry`, noting `picked` (what the player picked of `want`; the rest came along because those
+/// need them) in the block (`; picked:`, Block::picked).
+fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<String>, picked: Option<&BTreeSet<String>>) -> Result<Value, String> {
     let mine = own(local_game);
     let (server_user, _) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
@@ -570,7 +576,12 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
     let (user, mut blocks) = cp::split_blocks(&read_latin1(&p));
     let b = format!("; >>> from {id}\n; types: {}\n{}{}{}; <<< end {id}\n", names.join(" "), if files.is_empty() { String::new() } else { format!("; files: {}\n", files.join(" ")) }, if wrote.is_empty() { String::new() } else { format!("; wrote: {}\n", wrote.join(" ")) }, body);
     let (_, mut new) = cp::split_blocks(&b);
-    new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
+    new.iter_mut().for_each(|b| {
+        b.note_sums(server_game, &wrote);
+        // (all of them, one the server has its own of too: what it needs still goes with it, the
+        // same on every send)
+        b.picked = picked.map(|p| p.iter().cloned().collect());
+    });
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -705,23 +716,33 @@ fn carry_creatures(local_game: &Path, server_game: &Path, id: &str, body: &str) 
     Ok(super::creaturesrv::carry_types(local_game, &game, server_game, &cid, &ctypes, "custom weapons' creatures")?["types"].clone())
 }
 
-/// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of
-/// what was sent before.
-pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[String]) -> Result<Value, String> {
-    let mine = own(local_game);
-    for n in add {
-        if !mine.contains_key(&n.to_ascii_lowercase()) {
-            return Err(format!("{n} isn't one of your weapons."));
-        }
-    }
-    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
-    let before: BTreeSet<String> = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body).into_keys().collect()).unwrap_or_default();
+/// What a send leaves on a server, worked out from its own:weapons block (T-015).
+struct Plan {
+    /// what was there before
+    before: BTreeSet<String>,
+    /// what the player has picked to send after it: what they picked before (a block from before
+    /// the `; picked:` line: everything in it) and `add`, less `remove`
+    picked: BTreeSet<String>,
+    /// those and the weapons of yours they need (split children, mode switches, what they spawn):
+    /// sent alone, a weapon needing one the server hasn't got did nothing there
+    want: BTreeSet<String>,
+    /// lower case
+    drop: BTreeSet<String>,
+}
+
+fn plan(mine: &BTreeMap<String, String>, blocks: &[cp::Block], add: &[String], remove: &[String]) -> Plan {
+    let blk = blocks.iter().find(|b| b.id == ID);
+    let before: BTreeSet<String> = blk.map(|b| sections(&b.body).into_keys().collect()).unwrap_or_default();
     let drop: BTreeSet<String> = remove.iter().map(|n| n.to_ascii_lowercase()).collect();
-    let mut want: BTreeSet<String> = before.into_iter().filter(|n| mine.contains_key(n)).collect();
-    want.extend(add.iter().map(|n| n.to_ascii_lowercase()));
-    want.retain(|n| !drop.contains(n));
-    // and the weapons of yours they need (split children, mode switches, what they spawn): sent
-    // alone, a weapon needing one the server hasn't got did nothing there
+    // (an older block's weapons all count as picked: an update never takes one off)
+    let mut picked: BTreeSet<String> = match blk.and_then(|b| b.picked.as_ref()) {
+        Some(p) => p.iter().map(|n| n.to_ascii_lowercase()).collect(),
+        None => before.clone(),
+    };
+    picked.retain(|n| mine.contains_key(n));
+    picked.extend(add.iter().map(|n| n.to_ascii_lowercase()));
+    picked.retain(|n| !drop.contains(n));
+    let mut want = picked.clone();
     let mut queue: Vec<String> = want.iter().cloned().collect();
     while let Some(n) = queue.pop() {
         let Some(s) = mine.get(&n) else { continue };
@@ -732,35 +753,49 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
             }
         }
     }
+    Plan { before, picked, want, drop }
+}
+
+/// Puts `add` on a server and takes `remove` off, keeping (and bringing up to date) the rest of
+/// what was sent before. A weapon that only came along because another needed it goes when nothing
+/// picked needs it any more, and is said with the removed ones (T-015).
+pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[String]) -> Result<Value, String> {
+    let mine = own(local_game);
+    for n in add {
+        if !mine.contains_key(&n.to_ascii_lowercase()) {
+            return Err(format!("{n} isn't one of your weapons."));
+        }
+    }
+    let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let Plan { before, picked, want, drop } = plan(&mine, &blocks, add, remove);
     let mut v = if want.is_empty() {
         drop_block(server_game, ID)?;
         json!({"types": []})
     } else {
-        carry(local_game, server_game, ID, &want)?
+        carry_picked(local_game, server_game, ID, &want, Some(&picked))?
     };
+    // what was asked, and what was there and isn't wanted any more (needed only by one removed)
+    let removed: BTreeSet<&String> = drop.iter().chain(before.iter().filter(|n| !want.contains(*n))).collect();
     if let Value::Object(o) = &mut v {
         o.insert("sent".into(), json!(want.iter().filter(|n| add.iter().any(|a| a.eq_ignore_ascii_case(n))).collect::<Vec<_>>()));
-        o.insert("removed".into(), json!(drop.iter().collect::<Vec<_>>()));
+        o.insert("removed".into(), json!(removed));
     }
     Ok(v)
 }
 
 /// What a send turns on and takes out in the server's mode lists: the ones sent that get there (not
-/// one the server has its own of), and the ones that aren't on it any more after it.
+/// one the server has its own of), and the ones that aren't on it any more after it (one that
+/// came along for another included, once nothing picked needs it).
 fn listed(local_game: &Path, server_game: &Path, add: &[String], remove: &[String]) -> (Vec<String>, Vec<String>) {
     let mine = own(local_game);
     let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&user);
-    let low = |l: &[String]| -> BTreeSet<String> { l.iter().map(|n| n.to_ascii_lowercase()).collect() };
-    let (add, drop) = (low(add), low(remove));
-    let (mut before, mut others): (BTreeSet<String>, BTreeSet<String>) = (BTreeSet::new(), theirs.keys().cloned().collect());
-    for b in &blocks {
-        let set = if b.id == ID { &mut before } else { &mut others };
-        set.extend(sections(&b.body).into_keys());
-    }
-    let stays = |n: &String| mine.contains_key(n) && !theirs.contains_key(n) && !drop.contains(n);
+    let add: BTreeSet<String> = add.iter().map(|n| n.to_ascii_lowercase()).collect();
+    let Plan { before, want, drop, .. } = plan(&mine, &blocks, &add.iter().cloned().collect::<Vec<_>>(), remove);
+    let others: BTreeSet<String> = theirs.keys().cloned().chain(blocks.iter().filter(|b| b.id != ID).flat_map(|b| sections(&b.body).into_keys())).collect();
+    let stays = |n: &String| want.contains(n) && !theirs.contains_key(n);
     let on = add.iter().filter(|n| stays(*n)).cloned().collect();
-    let off = before.union(&drop).filter(|n| !others.contains(*n) && !((before.contains(*n) || add.contains(*n)) && stays(*n))).cloned().collect();
+    let off = before.union(&drop).filter(|n| !others.contains(*n) && !stays(*n)).cloned().collect();
     (on, off)
 }
 
@@ -993,6 +1028,55 @@ mod tests {
         send(&local, &server, &[], &["plasma".into()]).unwrap();
         assert!(!server.join("models/lsw/v_plasma.mdl").exists());
         assert_eq!(std::fs::read_to_string(&sini).unwrap(), "[shotty]\nname = Their shotty\n");
+        let _ = std::fs::remove_dir_all(&local);
+        let _ = std::fs::remove_dir_all(&server);
+    }
+
+    /// T-015: a weapon that went only because another needs it goes when that one is removed (and is
+    /// said with it, and comes out of the mode lists); one the player picked too stays; a block from
+    /// before the picked line keeps everything in it
+    #[test]
+    fn a_weapon_sent_for_another_goes_with_it() {
+        let local = tmp("dep-local");
+        let server = tmp("dep-server");
+        for d in [&local, &server] {
+            std::fs::create_dir_all(d.join(weapons::MODES_DIR)).unwrap();
+        }
+        // (a "; picked:" line in your own text never reads as the block's)
+        std::fs::write(local.join(FILE_REL), "[caster]\nname = Caster\non_hit = spawn proj=bolt\n; picked: plasma\n[bolt]\nname = Bolt\n[plasma]\nname = Plasma\n").unwrap();
+        let at = |d: &Path| d.join(weapons::MODES_DIR).join("classic.weapons.ini");
+        std::fs::write(at(&local), "caster 900 ct buy\nbolt - - buy\nplasma - - buy\n").unwrap();
+        let block = || cp::split_blocks(&read_latin1(&server.join(FILE_REL))).1.into_iter().find(|b| b.id == ID);
+        let v = send_listed(&local, &server, &["caster".into()], &[], true, None).unwrap();
+        assert_eq!(v["types"], json!(["bolt", "caster"]), "what it fires goes with it");
+        assert_eq!(block().unwrap().picked, Some(vec!["caster".to_string()]));
+        // the next send keeps both, and plasma joins as picked
+        send(&local, &server, &["plasma".into()], &[]).unwrap();
+        assert_eq!(block().unwrap().picked, Some(vec!["caster".to_string(), "plasma".to_string()]));
+        assert_eq!(sections(&block().unwrap().body).into_keys().collect::<Vec<_>>(), ["bolt", "caster", "plasma"]);
+        // caster removed: bolt goes too, is said, and comes out of the mode lists
+        assert_eq!(listed(&local, &server, &[], &["caster".into()]).1, ["bolt", "caster"]);
+        let v = send_listed(&local, &server, &[], &["caster".into()], true, None).unwrap();
+        assert_eq!(v["removed"], json!(["bolt", "caster"]));
+        assert_eq!(sections(&block().unwrap().body).into_keys().collect::<Vec<_>>(), ["plasma"]);
+        let classic = std::fs::read_to_string(at(&server)).unwrap_or_default();
+        assert!(!classic.contains("bolt") && !classic.contains("caster"), "{classic}");
+        // picked itself: bolt stays when caster goes
+        send(&local, &server, &["caster".into(), "bolt".into()], &[]).unwrap();
+        let v = send(&local, &server, &[], &["caster".into()]).unwrap();
+        assert_eq!(v["removed"], json!(["caster"]));
+        assert_eq!(sections(&block().unwrap().body).into_keys().collect::<Vec<_>>(), ["bolt", "plasma"]);
+        // a block from before the picked line: everything in it counts as picked
+        std::fs::write(server.join(FILE_REL), "; >>> from own:weapons\n; types: bolt caster\n[caster]\nname = Caster\non_hit = spawn proj=bolt\n[bolt]\nname = Bolt\n; <<< end own:weapons\n").unwrap();
+        let v = send(&local, &server, &[], &["caster".into()]).unwrap();
+        assert_eq!(v["removed"], json!(["caster"]));
+        assert_eq!(block().unwrap().picked, Some(vec!["bolt".to_string()]));
+        // the last picked one: the block goes, with what came along
+        send(&local, &server, &["caster".into()], &["bolt".into()]).unwrap();
+        assert_eq!(sections(&block().unwrap().body).into_keys().collect::<Vec<_>>(), ["caster"], "(bolt asked off: not sent for it this time)");
+        let v = send(&local, &server, &[], &["caster".into()]).unwrap();
+        assert_eq!(v["removed"], json!(["caster"]));
+        assert!(block().is_none());
         let _ = std::fs::remove_dir_all(&local);
         let _ = std::fs::remove_dir_all(&server);
     }

@@ -149,7 +149,7 @@ export const damageAt = (w: Weapon, dist: number) => w.damage * Math.pow(w.range
 
 /** "Send my weapons to…": your servers, and which of your weapons each has. */
 export type ServerWeapons = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; weapons: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[] };
-export type SendResult = { ok?: boolean; error?: string; message?: string; results: (ModesDone & { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; skipped?: string[]; kept?: string[] })[] };
+export type SendResult = { ok?: boolean; error?: string; message?: string; results: (ModesDone & { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; removed?: string[]; skipped?: string[]; kept?: string[] })[] };
 export const weaponServers = (signal?: AbortSignal) => get<{ servers: ServerWeapons[]; error?: string }>("/api/tools/weapons/servers", signal);
 /** `modes`: also turn them on there, in the modes they're on in here; `plans`: what was said it would do
  *  to each server's modes (common/SendModes.tsx). */

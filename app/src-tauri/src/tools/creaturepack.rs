@@ -1048,6 +1048,10 @@ pub struct Block {
     pub owner: String,
     /// NPC-editor: the NPC and interactable files it needs (`; npc:`)
     pub npc: Vec<String>,
+    /// weapons.ini's own:weapons: the weapons the player picked to send (`; picked:`), apart from
+    /// the ones that came along because a picked one needs them (weaponsend::send, T-015). None:
+    /// a block from before the line (all of its weapons count as picked)
+    pub picked: Option<Vec<String>>,
 }
 
 /// A file's SHA-256, as `; sum:` lines have it.
@@ -1084,6 +1088,9 @@ impl Block {
         if !self.npc.is_empty() {
             s.push_str(&format!("; npc: {}\n", self.npc.join(" ")));
         }
+        if let Some(p) = &self.picked {
+            s.push_str(&format!("; picked: {}\n", p.join(" ")));
+        }
         if !self.wrote.is_empty() {
             s.push_str(&format!("; wrote: {}\n", self.wrote.join(" ")));
         }
@@ -1117,6 +1124,8 @@ pub fn split_blocks(text: &str) -> (String, Vec<Block>) {
                 b.files = r.split_whitespace().map(String::from).collect();
             } else if let Some(r) = t.strip_prefix("; npc:") {
                 b.npc = r.split_whitespace().map(String::from).collect();
+            } else if let Some(r) = t.strip_prefix("; picked:") {
+                b.picked = Some(r.split_whitespace().map(String::from).collect());
             } else if let Some(r) = t.strip_prefix("; wrote:") {
                 b.wrote = r.split_whitespace().map(String::from).collect();
             } else if let Some((sum, rel)) = t.strip_prefix("; sum:").and_then(|r| r.trim().split_once(' ')) {
@@ -1372,7 +1381,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
     }
     done.wrote = wrote.clone();
     let sums = prev.map(|b| b.sums).unwrap_or_default();
-    let mut block = Block { id: id.to_string(), types: own_types, files: block_files, wrote, sums, joined: false, body, owner, npc: own_npc };
+    let mut block = Block { id: id.to_string(), types: own_types, files: block_files, wrote, sums, joined: false, body, owner, npc: own_npc, picked: None };
     block.note_sums(game_dir, &fresh);
     blocks.push(block);
     let new = join_blocks(&user, &blocks);

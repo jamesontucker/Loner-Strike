@@ -383,6 +383,7 @@
     "whatWasSent": "What was sent",
     "resultSent": "sent {{list}}",
     "resultNothing": "nothing new",
+    "resultRemoved": "removed {{list}}",
     "resultTheirs": "kept the server's own {{list}}",
     "resultKept": "kept the server's own files {{list}}",
     "whatsThere": "What's on each server",
