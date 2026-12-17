@@ -4,6 +4,7 @@
 // its .res, optionally teach bots the map, and start the game on it with bots.
 // Mounted by the editor as a side tab (`<CompilePanel />`); the leak line is drawn by LeakLine.tsx.
 
+import { refreshPortals } from "./extrasStore"; // 2.0 (editor extras)
 import { mapNameProblem, mapNameProblemText } from "./mapName"; // P5
 import { goToLeak } from "./LeakTools"; // P5
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -195,7 +196,10 @@ export function CompilePanel() {
             api.useLeak.getState().set(p.job.leak.points);
             void api.useLeak.getState().refresh(); // P5: the hole and the brushes round it
           }
-          if (!p.job.running) return p.job;
+          if (!p.job.running) {
+            void refreshPortals(); // 2.0: the portals of this compile, for the portal view
+            return p.job;
+          }
         }
         await new Promise((r) => setTimeout(r, 500));
       }

@@ -416,6 +416,10 @@ fn brush_json(s: &Session, id: BrushId, b: &Brush) -> Value {
     if let Some(t) = b.terrain {
         v["terrain"] = json!([t.col, t.row, t.tri]);
     }
+    // 2.0: an invalid solid (faces not flat or not convex): Triangulate makes it valid brushes
+    if b.shape.is_some() {
+        v["invalid"] = json!(true);
+    }
     v
 }
 

@@ -7,9 +7,14 @@ import { readLsmb } from "../viewer/bundle";
 import type { Vec3 } from "../viewer/coords";
 import { tr } from "../../../i18n";
 
-export type DocState = { docId: number; revision: number; name: string; saved: boolean; dirty: boolean; undo: string | null; redo: string | null };
+export type DocState = { docId: number; revision: number; name: string; saved: boolean; dirty: boolean; undo: string | null; redo: string | null; /** 2.0: view settings agents can change too */ view?: ViewPrefs };
+/** 2.0 (editor extras): what the views show that agents can change too (the page follows `seq`). */
+export type ViewPrefs = { animate: boolean; toggled: boolean; portals: boolean; seq: number };
+export type FlatViewId = "top" | "front" | "side";
+/** 2.0: a picture behind a flat view (J.A.C.K.'s background image), saved with the project. */
+export type Background = { view: FlatViewId; picture: string; scale: number; offset: [number, number]; opacity: number; visible: boolean; name?: string | null; width?: number | null; height?: number | null };
 
-export type DocBrush = { id: number; entity: number | null; group: number | null; min: Vec3; max: Vec3 };
+export type DocBrush = { id: number; entity: number | null; group: number | null; min: Vec3; max: Vec3; /** 2.0: an invalid solid (Triangulate makes it valid) */ invalid?: boolean };
 export type DocEntity = { id: number; classname: string; keys: [string, string][]; group: number | null; brushes: number[] };
 export type DocGroup = { id: number; name: string; parent: number | null; hidden: boolean; locked: boolean; /** a surf ramp (the Ramp tool's) */ ramp?: boolean };
 export type Stats = { brushes: number; faces: number; entities: number; point_entities: number; brush_entities: number; textures: number };
@@ -18,7 +23,7 @@ export type CordonBox = { min: Vec3; max: Vec3 };
 export type Cordon = { boxes: CordonBox[]; on: boolean; seal: "sky" | "black"; keepLights: boolean };
 export type VisSet = { name: string; brushes: number[]; entities: number[] };
 /** The editor's settings kept in the project (not in the .map). */
-export type EditorSettings = { fgd: string | null; visSets: VisSet[]; cordon: Cordon; mapName?: string | null };
+export type EditorSettings = { fgd: string | null; visSets: VisSet[]; cordon: Cordon; mapName?: string | null; /** 2.0 */ backgrounds?: Background[] };
 
 export type Doc = DocState & {
   world: { wads: string[]; keys: [string, string][] };
@@ -179,8 +184,8 @@ export const getDoc = () => getJson<Doc>(`${E}/doc`);
 /** P5 (perf): only what changed since a revision (or the whole document when that's too far back). */
 export const getDocSince = (doc: number, since: number) => getJson<Doc | (DocChanges & { changes: true })>(`${E}/doc?doc=${doc}&since=${since}`);
 /** P5 (perf): answers when the document moves past `revision` (or after 25 s). */
-export const waitState = (doc: number, revision: number, signal?: AbortSignal) =>
-  fetch(`${E}/state?wait=${revision}&doc=${doc}`, { signal, headers: { "X-Panel": "1" } }).then((r) => r.json() as Promise<DocState & Err>, () => ({ error: "not reached" }) as DocState & Err);
+export const waitState = (doc: number, revision: number, signal?: AbortSignal, view?: number) =>
+  fetch(`${E}/state?wait=${revision}&doc=${doc}${view != null ? `&view=${view}` : ""}`, { signal, headers: { "X-Panel": "1" } }).then((r) => r.json() as Promise<DocState & Err>, () => ({ error: "not reached" }) as DocState & Err);
 /** Checks: the stretched-texture limits (the Checks panel's settings, kept per computer). */
 export const CHECK_LIMITS_KEY = "ls.editor.checkLimits";
 export function checkLimits(): { minScale: number; maxScale: number } {
@@ -261,7 +266,7 @@ export const savePrefab = (b: { name: string; tags: string[]; author: string; de
 export const editPrefab = (b: { id: string; name?: string; tags?: string[]; description?: string }) => post<{ ok?: boolean }>(`${E}/prefabs/edit`, b);
 export const deletePrefab = (id: string) => post<{ ok?: boolean }>(`${E}/prefabs/delete`, { id });
 export const exportPrefab = (id: string) => post<{ ok?: boolean; cancelled?: boolean; file?: string }>(`${E}/prefabs/export`, { id });
-export const importPrefab = () => post<{ ok?: boolean; cancelled?: boolean; prefabs?: string[]; wads?: string[]; skipped?: string[]; waiting?: string[]; copies?: string[] }>(`${E}/prefabs/import`);
+export const importPrefab = () => post<{ ok?: boolean; cancelled?: boolean; prefabs?: string[]; wads?: string[]; skipped?: string[]; waiting?: string[]; copies?: string[]; /** 2.0: what changed on the way in */ notes?: string[] }>(`${E}/prefabs/import`);
 export const getComponents = () => getJson<{ groups: string[]; components: ComponentDef[] }>(`${E}/components`);
 export const getPackPreview = (map: string) => getJson<{ text: string; count: number; skipped: string[] }>(`${E}/components/pack?map=${encodeURIComponent(map)}`);
 export const savePack = (map: string, mode?: string) => post<{ ok?: boolean; count?: number; file?: string; skipped?: string[] }>(`${E}/components/save-pack`, { map, mode: mode || undefined });
@@ -300,3 +305,16 @@ export async function getMeshes(docId: number | null, since: number | null): Pro
     uv: (b.get("uv") as Float32Array | null) ?? new Float32Array(),
   };
 }
+
+// ---- 2.0 (editor extras): backgrounds, portals, view settings, animated textures, export ----
+
+export type PortalsReply = { loaded: boolean; shown?: boolean; file?: string; from?: "compile" | "file"; leafs?: number; count?: number; portals?: number[][]; cancelled?: boolean };
+export const backgroundUrl = (key: string) => `${E}/background/${encodeURIComponent(key)}`;
+export const setBackground = (body: { view: FlatViewId; action: "load" | "set" | "remove"; data?: string; name?: string; scale?: number; offset?: [number, number]; opacity?: number; visible?: boolean }) =>
+  post<{ changed?: boolean; backgrounds?: Background[]; state?: DocState; cancelled?: boolean }>(`${E}/background`, body);
+export const getPortals = () => getJson<PortalsReply>(`${E}/portals`);
+export const loadPortals = () => post<PortalsReply>(`${E}/portals/load`);
+export const clearPortals = () => post<PortalsReply>(`${E}/portals/clear`);
+export const getView = () => getJson<ViewPrefs>(`${E}/view`);
+export const setView = (v: Partial<Omit<ViewPrefs, "seq">>) => post<ViewPrefs>(`${E}/view`, v);
+export const exportOther = (format: "rmf" | "jmf") => post<{ cancelled?: boolean; exported?: boolean; file?: string; notes?: string[] }>(`${E}/export-other`, { format });

@@ -389,7 +389,8 @@ export function useOutsideChanges() {
             continue;
           }
           ctl = new AbortController();
-          const st = await api.waitState(s.doc.docId, s.doc.revision, ctl.signal);
+          // (2.0: and when the view settings change: an agent turned portals or animation on)
+          const st = await api.waitState(s.doc.docId, s.doc.revision, ctl.signal, s.doc.view?.seq);
           ctl = null;
           if (stop) break;
           const now = useEditor.getState();
@@ -407,7 +408,7 @@ export function useOutsideChanges() {
             await now.syncMeshes();
             await now.catchUp();
             now.refreshChecks();
-          } else if (st.undo !== now.doc.undo || st.dirty !== now.doc.dirty) {
+          } else if (st.undo !== now.doc.undo || st.dirty !== now.doc.dirty || st.view?.seq !== now.doc.view?.seq) {
             mergeState(st);
           }
         }

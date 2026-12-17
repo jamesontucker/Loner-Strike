@@ -20,6 +20,10 @@ import type { Draw } from "../viewer/bundle";
 import { texUrl, type DocEntity } from "./editorApi";
 import { facesOf, groupMembers, keyOf, originOf, selectionBounds, snap, topGroup, useEditor, type BrushGeo, type FaceRef, type ViewId } from "./store";
 import { LeakLine } from "./LeakLine";
+import { useExtras } from "./extrasStore"; // 2.0 (editor extras)
+import { PortalLayer } from "./PortalLayer"; // 2.0 (editor extras)
+import { useTextureAnimation } from "./textureAnim"; // 2.0 (editor extras)
+import { BackgroundPicture } from "./BackgroundPictures"; // 2.0 (editor extras)
 import { CheckMarkers } from "./CheckMarkers"; // Checks
 import { InsightsOverlay } from "./InsightsOverlay"; // Try it with bots, Timings
 import { DIM_MATERIAL, P4SceneParts } from "./P4Scene"; // P4: cordon, drag and drop, 3D box select
@@ -681,7 +685,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       const n: Vec3 = view === "3d" ? [0, 0, 1] : (([0, 1, 2].map((i) => (i === axis ? 1 : 0)) as unknown) as Vec3);
       const startAt = onAnyPlane(rayAt(ev, live.current), p, n);
       const sender = pump<Vec3>(
-        (d, drag) => useEditor.getState().cmd({ op: "move_vertices", picks: picks.map((v) => [v.brush, v.p]), delta: d, drag }, { doc: false, quiet: true }),
+        (d, drag) => useEditor.getState().cmd({ op: "move_vertices", picks: picks.map((v) => [v.brush, v.p]), delta: d, drag, invalid: useExtras.getState().allowInvalid }, { doc: false, quiet: true }),
         (a, b) => sameP(a, b),
         [0, 0, 0],
       );
@@ -1107,6 +1111,7 @@ function ToolLayer({ bounds }: { bounds: [Vec3, Vec3] }) {
       <KitOverlay />
       <DropTarget />
       <LeakLine />
+      <PortalLayer /> {/* 2.0: the compiled map's portals (.prt) */}
       <CheckMarkers /> {/* Checks: the live checks' findings */}
       <InsightsOverlay /> {/* the bots' heat map and the timing routes */}
       {!gameView && <HintMarkers dim={tool !== "hint"} /> /* the map's hints for the bots (common/hints.ts) */}
@@ -1255,6 +1260,7 @@ function Materials({ docId, children }: { docId: number; children: ReactNode }) 
     mats.onChange = (remade) => remade && setVersion((v) => v + 1);
     return () => mats.dispose();
   }, [mats]);
+  useTextureAnimation(mats); // 2.0: animated textures play (and the toggled +A set) as in the game
   const value = useMemo(() => ({ mats, version }), [mats, version]);
   return (
     <MatsCtx.Provider value={value}>
@@ -1641,6 +1647,7 @@ function PaneScene({ view, bounds }: { view: ViewId; bounds: [Vec3, Vec3] }) {
       <hemisphereLight args={["#ffffff", "#5a5f50", 0.95]} />
       <directionalLight position={[0.4, 1, 0.25]} intensity={1.5} />
       {showGrid && (view === "3d" ? <GridFor view={view} grid={grid} bounds={bounds} /> : <FlatGrid view={view} grid={grid} major={gridMajor} bounds={bounds} />) /* Parity A: the flat views' grid follows the zoom */}
+      {view !== "3d" && <BackgroundPicture view={view} bounds={bounds} /> /* 2.0: J.A.C.K.'s background image */}
       {view !== "3d" && !gameView && <Crosshair view={view} />}
       {view !== "3d" && !gameView && <FlatHandles view={view} /> /* Parity A: Hammer's 8 handles */}
       <group rotation={ROOT_ROTATION}>

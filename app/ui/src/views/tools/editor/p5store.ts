@@ -152,7 +152,7 @@ export type AssetsInfo = { missing: number; toGame: number; game: boolean; saved
 export type ProjectInfo = { name: string; map: string; project: string | null; folder: string | null; game: boolean; assets?: AssetsInfo };
 export type Ids = { brushes: number[]; entities: number[] };
 export type Found = Ids & { count: number };
-export type FindSpec = { field: "texture" | "classname" | "key" | "value"; find: string; replace?: string; key?: string | null; whole?: boolean; case?: boolean; brushes?: number[] | null; entities?: number[] | null };
+export type FindSpec = { field: "texture" | "classname" | "key" | "value"; find: string; replace?: string; key?: string | null; whole?: boolean; case?: boolean; brushes?: number[] | null; entities?: number[] | null; /** 2.0: textures keep their size on the face */ rescale?: boolean };
 
 export type Cmd2Result = Err & {
   created?: Ids;

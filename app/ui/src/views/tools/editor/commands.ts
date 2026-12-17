@@ -26,6 +26,7 @@ import { budgetWarnings } from "./BudgetPanel";
 import { canPasteTransform, clipNow, copyProps, copyTransform, pasteProps, pasteTransform } from "./inspectClip"; // Inspector Copy / Paste
 import { dropToFloor } from "./dropToFloor";
 import { parityCommands } from "./ParityPanels"; // 2.0 (editor parity)
+import { extrasCommands } from "./extrasCommands"; // 2.0 (editor extras)
 import { serverText, tr } from "../../../i18n";
 
 // 1.0.1: Brush (Hammer's Tools menu) holds what shapes brushes, so Edit fits a short window
@@ -414,6 +415,7 @@ export function commands(): Command[] {
     { id: "map.textures", get label() { return tr("editor:commands.textures"); }, menu: "Map", run: () => openTab("textures") },
     { id: "map.inspect", get label() { return tr("editor:commands.propertiesOfWhatsPicked"); }, menu: "Map", run: () => openTab("inspect") },
     ...parityCommands(), // 2.0 (editor parity): detail, path chains, sky box, texture lights, decals
+    ...extrasCommands(), // 2.0 (editor extras): triangulate, .rmf/.jmf export, backgrounds, animation, portals
 
     // Help
     { id: "help.palette", get label() { return tr("editor:commands.findACommand"); }, menu: "Help", run: () => useP5.getState().set({ dialog: "palette", paletteText: "" }), fly: true },
