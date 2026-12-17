@@ -3829,3 +3829,35 @@ no detached waiting loops. Report at milestones, briefly, plain text. User-facin
 - c10 note (coordinator, 2026-12-11): brain must take allinone-ze (a0eed7ab) TOGETHER with allinone-fix, never allinone-fix alone (Dustwood regression: 1 escape vs 5). ZE Jurassic gap on cut9+tac-doctrine+yard-human vs cut9 being bisected by the ZE agent; don't ship c10 brain until resolved.
 - NEW GATE for c10+ (coordinator, 2026-12-11): careerteams-120 adds scripts/career-night-tests/standin.py, a protocol-48 stand-in PERSON client (server sees a real player). Every cut must run a real-person Career night on the local app path (api_play / app_api::launch with the test launcher): scrim + match + co-op (two stand-ins), checking team composition, /ready live-on-3, result back in career, HUD/voice lines. Hidden-server-only tests are no longer enough.
 - c10 (coordinator, 2026-12-11): trailfix-120 (755976441, 6b8322b2e, 6b71e9886, 69c8be475). gm_trail parser bug hits ALL branches with gm_trail incl. normal Play: cherry-pick 69c8be475. Brain: the published ls30 has NO trail support and setup reinstalls it over trail-capable cuts; c10 brain release must include career-trail and foundation.rs pin bump (release needs user OK). Conflict expected with careerteams-120 in career/mod.rs play handler (plans_into_game).
+
+## zpclimb (2026-12-17): Zombie Plague bots and climbing (a 1.1.0 player's report)
+"Bots are completely broken if you climb into any holes or on top of anything ... the other survivors are just running
+around on the floor." 2.0 (cut13-120 e0689ad1d, brain 461e2e94 = r2b8b) still did it. Details, root causes, per-map
+before/after: docs/notes/Tactics.md "Zombie Plague climbs".
+- **Brain ls-120zpclimb** (~/regamedll-zpclimb, off 461e2e94): tip **00961503**, 13 commits. PC build F:\ls-dev\brain-zpclimb-00961503.dll
+  sha256 **33686254cf1334a70028f528ed5e9470afe0292b321e919f9f6153ac0472af6c** (+ .pdb; MSBuild Release Win32, slot, CL_MPCount 2,
+  0 errors). **No Linux build** (testbench_ubuntu is the tactics agent's: build it there or in the cut). Files: cs_bot_ls_zombie.cpp
+  (most), cs_bot_ls_ze.cpp (LsBodyFloodMove's crouch-jump height a variable, default 56 as before; no repeated same-height
+  tries; LsZeFloodLink(cells, allLinks) - ZE's floodlink unchanged), cs_bot_ls_modes.cpp (LsModePickSpot height via
+  m_lsModeStationZ, default 250 = as before), cs_bot_ls_stuck.cpp (LsStuckWaiting: a ZP climber), cs_bot.h, game_shared/bot/bot.cpp
+  (LsZpClimbDrive after LsZeBoostDrive). Zombie Escape: climbing off, give-up timing and fallback holdouts as before.
+- **App zpclimb-120** (~/loner-strike-zpclimb, off e0689ad1d): 5aabace60, c56deab25, ec4e3e07f, + table/runner commit -
+  scripts/zp-climb/ (test kit), CHANGELOG line (Bots), Tactics.md notes. No app code, plugin or locale changes (no cargo/tsc/
+  amxxpc needed; us-english-check clean).
+- **Root causes**: the chase pathed to the floor under a human the nav doesn't reach and pushed into the wall; 2.0's "can't
+  get to" then made zombies wait 260 off to the side (also on human bots on a 41-unit block); ZE's climb help is a no-op in ZP;
+  shipped zm_ navs lack most climbed spots (`ls_mode zp climbs`: 169-1338 body spots off the nav a map) and 37-427 one-jump
+  links. Humans: holdout regions grew over jumped edges, station spots up to 250 up/down, unreachable holdouts picked.
+- **Fix**: a shared A* over player-body moves (walk/step/crouch-jump to 61/crouch/func_ladder) from nav floor the zombie walks
+  to, to beside the human; per-bot drive; people-like: a moment looking for a way, a pack on 2 ways, no jump over a person's.
+  Search bounded (48 body moves/frame, 6000 searched, 48000 held; one restart/s/human; `ls_mode zp status` prints sizes - final
+  runs held at most ~4.4k; the coordinator's flagged lost reset is fixed in bb462ac0). Humans: raised holdouts (plain jumps/
+  ladders), held on their level, short climb onto them, holdouts only where spawns reach, leave a camp about to be overrun.
+- **Numbers** (PC native hlds, stand-in person at 6 climb spots/map, all bots turned, 20 min/map/arm): zombies up to the
+  climbed person before -> after: ice 12% -> 100%, deko2 6% -> 59% (82% with new nav), labtest 30% -> 43%, silent_hill 38% ->
+  78%, tehina 52% -> 98%, dust2 71% -> 100%; median time 23-56 s -> 6-17 s. Human bots: holding/high ground/roof within noise;
+  ZP 5 smoke on ice clean (climbs, holdouts, no errors). Gaps: labtest walkways (teleporter only), deko2 crouch hole.
+- **Nav pack candidate (NOT uploaded - the user's call)**: ~/loner-strike-bench/zpclimb-navs (zm_ice_attack3/deko2/zod_labtest/
+  silent_hill .nav from `ls_mode zp floodlink` +31/111/94/414 links, the shipped .lsv unchanged and accepted; SHA256SUMS).
+  zm_tehina was tested on a nav learned on the PC (not in the pack).
+- Cleanup: S:\ls-agents\zpclimb deleted; nothing left running; slots free. NEEDS-A-PERSON.md: "Zombie Plague climbs" (3 items).
