@@ -514,6 +514,7 @@ pub enum Listener {
 
 pub fn router(state: Shared, listener: Listener) -> Router {
     crate::lists::init(&state);
+    crate::career::talk::init(&state);
     let routes = Router::new()
         .merge(crate::practice::routes())
         .merge(crate::playcoach::routes())

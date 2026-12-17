@@ -56,15 +56,35 @@ pub fn classify(text: &str, labels: &[String], feels: &[i8]) -> usize {
     0
 }
 
+/// The app's state, for the user's own game's settings (server::router sets it)
+static STATE: std::sync::OnceLock<crate::server::Shared> = std::sync::OnceLock::new();
+
+pub(crate) fn init(st: &crate::server::Shared) {
+    let _ = STATE.set(st.clone());
+}
+
+/// "Bots can be rude" as the user set it for Career's nights (gm_hb_disrespect in the match mode, the mode Career
+/// plays in: base.cfg, the mode's own, the user's global and mode settings); off when there's no game or nothing
+/// says, as the game's own default is
+pub(crate) fn rude_now() -> bool {
+    STATE.get().and_then(|s| s.local_game()).is_some_and(|g| rude_for(&g))
+}
+
+/// rude_now for one game
+pub(crate) fn rude_for(g: &crate::game::Game) -> bool {
+    crate::app_api::effective(g, crate::scrim::MODE, "gm_hb_disrespect").is_some_and(|v| v.trim().parse::<f64>().is_ok_and(|n| n != 0.0))
+}
+
 /// The prompt for one reply: who they are and how they feel, what they remember (the page sends
-/// those lines as it shows them), the last lines here
-pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: &[String]) -> Option<crate::smartchat::reply::ReplyReq> {
-    request_for(c, who, "you", text, history, memories)
+/// those lines as it shows them), the last lines here; `rude`: "Bots can be rude" as the user set it (rude_now)
+pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: &[String], rude: bool) -> Option<crate::smartchat::reply::ReplyReq> {
+    request_for(c, who, "you", text, history, memories, rude)
 }
 
 /// request, for one person ("you" the host, or a co-op friend's player id): what was said in the
-/// Locker room before (promises, plans, how they went: lockermem.rs) is theirs alone
-pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[String], memories: &[String]) -> Option<crate::smartchat::reply::ReplyReq> {
+/// Locker room before (promises, plans, how they went: lockermem.rs) is theirs alone. Never a game's request:
+/// "kill yourself" talk is dropped whatever `rude` is (ReplyReq::self_harm_ok)
+pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[String], memories: &[String], rude: bool) -> Option<crate::smartchat::reply::ReplyReq> {
     let p = c.player(who)?;
     let feel = match p.feel {
         f if f >= 3 => "likes you a lot",
@@ -96,7 +116,7 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
             traits: plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
             relation: if p.clan == c.clan.id { "clanmate".into() } else { "rival".into() },
             events,
-            rude: true,
+            rude,
             lobby: "normal".into(),
             memory: said_before(c, who, person),
             ..Default::default()
@@ -241,20 +261,47 @@ mod tests {
     #[test]
     fn the_prompt_knows_who_and_what_they_remember() {
         let c = super::super::new_career("c-talk", "cstrike", 1);
-        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()]).unwrap();
+        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
         assert_eq!((r.bot.as_str(), r.relation.as_str()), ("Celery", "clanmate"));
         assert!(r.events.iter().any(|e| e.contains("paused")) && r.events.iter().any(|e| e.contains("likes you")));
         assert_eq!(r.history, ["<Leek> gg"]);
-        assert!(request(&c, "nobody", "hi", &[], &[]).is_none());
+        assert!(request(&c, "nobody", "hi", &[], &[], false).is_none());
         // what was said in the Locker room before, with how it went (lockermem.rs)
         let mut c = c;
         super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);
         super::super::lockermem::from_typed(&mut c, "celery", "kev", "ur trash", None, None);
-        let r = request(&c, "celery", "you there?", &[], &[]).unwrap();
+        let r = request(&c, "celery", "you there?", &[], &[], false).unwrap();
         assert_eq!(r.memory, ["you promised in irc to hold b on inferno"]);
-        assert_eq!(request_for(&c, "celery", "kev", "hi", &[], &[]).unwrap().memory, ["you called him trash in irc"]);
+        assert_eq!(request_for(&c, "celery", "kev", "hi", &[], &[], false).unwrap().memory, ["you called him trash in irc"]);
         let (labels, feels) = choices_of("poach", &["a".into(), "b".into(), "c".into()]);
         assert_eq!((labels.len(), feels.len()), (2, 2));
+    }
+
+    /// The Locker room (and co-op) is as rude as the user set "Bots can be rude" for Career's nights (gm_hb_disrespect
+    /// in the match mode: the game's files, as the Rules page saves them), not always rude; off when nothing says
+    #[test]
+    fn the_rude_setting_is_the_users() {
+        let c = super::super::new_career("c-talk-rude", "cstrike", 1);
+        assert!(request(&c, "celery", "hi", &[], &[], true).unwrap().rude);
+        assert!(!request(&c, "celery", "hi", &[], &[], false).unwrap().rude);
+        assert!(!request_for(&c, "celery", "kev", "hi", &[], &[], true).unwrap().self_harm_ok());
+        let root = std::env::temp_dir().join(format!("ls-talk-rude-{}", std::process::id()));
+        let cfg = root.join("hl/cstrike/addons/amxmodx/configs/gamemodes");
+        let data = root.join("hl/cstrike/addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&cfg).unwrap();
+        std::fs::create_dir_all(&data).unwrap();
+        let g = crate::game::Game::with_app_dir(&root.join("hl"), "cstrike", &root.join("app"));
+        assert!(!rude_for(&g), "nothing says: off");
+        std::fs::write(cfg.join("base.cfg"), "gm_hb_disrespect 0\n").unwrap();
+        assert!(!rude_for(&g));
+        std::fs::write(data.join("global.cfg"), "gm_hb_disrespect \"1\"\n").unwrap();
+        assert!(rude_for(&g), "the user's global setting");
+        std::fs::write(data.join(format!("mode_{}.cfg", crate::scrim::MODE)), "gm_hb_disrespect \"0\"\n").unwrap();
+        assert!(!rude_for(&g), "the match mode's own setting wins");
+        // (another mode's setting isn't Career's)
+        std::fs::write(data.join("mode_classic.cfg"), "gm_hb_disrespect \"1\"\n").unwrap();
+        assert!(!rude_for(&g));
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     /// S-016: the Locker room's prompt keeps the language people typed in, and the bot answers in
@@ -262,18 +309,18 @@ mod tests {
     #[test]
     fn the_locker_rooms_prompt_keeps_every_language() {
         let c = super::super::new_career("c-talk-any", "cstrike", 1);
-        let r = request(&c, "celery", "привет, как дела?\nну", &["<Kev> schön gespielt".into()], &["Du hast \u{2028}gewonnen".into()]).unwrap();
+        let r = request(&c, "celery", "привет, как дела?\nну", &["<Kev> schön gespielt".into()], &["Du hast \u{2028}gewonnen".into()], false).unwrap();
         assert_eq!(r.message, "привет, как дела? ну");
         assert_eq!(r.history, ["<Kev> schön gespielt"]);
         assert!(r.events.iter().any(|e| e == "Du hast gewonnen"), "{:?}", r.events);
         let p = crate::smartchat::reply::trained_prompt(&r, 10);
         assert!(p.contains("you>Celery: привет, как дела? ну\n") && p.contains("Kev>team: schön gespielt"), "{p}");
-        assert_eq!(request(&c, "celery", &"я".repeat(300), &[], &[]).unwrap().message.chars().count(), 160);
+        assert_eq!(request(&c, "celery", &"я".repeat(300), &[], &[], false).unwrap().message.chars().count(), 160);
         // the reply's language is the line's: Russian here, told to the trained model's card
         assert_eq!(r.lang, "ru");
         assert!(p.contains("\u{b7} lang ru\n"), "{p}");
         // a line that doesn't tell ("gg") leaves it to the app's language
-        let gg = request(&c, "celery", "gg", &[], &[]).unwrap();
+        let gg = request(&c, "celery", "gg", &[], &[], false).unwrap();
         assert_eq!(gg.lang, "");
         assert_eq!(gg.with_lang("de").lang, "de");
         // a game's request (the plugin's JSON) keeps its language too, and names the bot's
@@ -289,7 +336,7 @@ mod tests {
     fn the_locker_rooms_prompt_is_the_locker_room() {
         let mut c = super::super::new_career("c-talk-prompt", "cstrike", 1);
         super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);
-        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()]).unwrap();
+        let r = request(&c, "celery", "how's the kid?", &["<Leek> gg".into()], &["You paused the match when the kid woke up".into()], false).unwrap();
         for fmt in [9, 10] {
             let p = crate::smartchat::reply::trained_prompt(&r, fmt);
             assert!(p.contains(&format!("[game] the clan's IRC channel \u{b7} clan {}\n[card] Celery: ", crate::smartchat::reply::plain(&c.clan.name, 40))), "{p}");

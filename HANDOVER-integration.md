@@ -3,6 +3,50 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## r3b1b-120 (review 3 batch 1 agent, follow-up, 2026-12-16 20:20-20:55): ready to merge, nothing installed or pushed
+Branch **r3b1b-120** off cut13-120 a6cc3a46e (has r3b1 + r3b2; worktree ~/loner-strike-r3b1), code commit **0a62628f6**.
+**gm_botchat now uses r3b2's chatfilter/<lang>.ini lists in game** (new include gm_botchat_chatfilter.inc):
+- Policy = the game's English one: **[slur] always** (banned_said -> cat "slur", so the trained path, the app path's re-check and story
+  parts); **[insult] with rude off / friendly lobby / someone down** (insults_said = insults_someone || lists, in model_done for the
+  line and its parts); **[swear] not read in game** (English rude-off only blocks insults at someone; pub swearing stays); [ok] words
+  skipped. Also: distress_unkind(text, bot) (lines to someone who sounds down) and the "say X" request (casual.inc).
+- Scope and matching as wordlist.rs: bot's language (speak_lang) + twin (zh-CN/zh-TW, pt-BR/pt-PT), reply_lang when it isn't the
+  bot's, script languages (Cyrillic ru uk be, kana ja, Han zh-CN zh-TW, Hangul ko, Greek el). utf8_lower + utf8_fold (unless
+  @keepmarks), ё->е ς->σ, ’ʼ` -> ', Latin lookalikes in Cyrillic words, a leetspeak pass (only when the line has a leet character).
+  Words split at non-letters, CJK entries by substring with [ok] phrases taken out first.
+- Cost: a language's file is read the first time a line needs it (plugins restart each map: once a map); single words and stems in
+  Tries (one lookup a word, one per letter past the shortest stem), parts/phrases/CJK entries (<= ~110 a language) in arrays; buffers
+  static. [swear] entries aren't stored.
+- **Policy note for the coordinator:** the lists put each language's "kill yourself" phrases in [slur] (always), while English "kys"
+  is self_harm, allowed with rude on. So with rude on, "убей себя" / "去死吧" / "mátate" are now blocked in game where "kys" isn't.
+  Followed the instruction ([slur] always); the T-001 selftest now accepts that.
+- **Tests (PC, S:\ls-agents\r3b1, build slot, below normal, hidden):** all 37 plugins amxxpc 1.10: 36 clean + gungame's old warning.
+  **gm_botchat_selftest 1194 passed, 0 failed** (+40: 40 lines in ru uk de es pl pt-BR pt-PT zh-CN ja + an English bot with Cyrillic
+  - slur blocked rude on and off, insult only through the rude-off check, swearing/[ok] words ("страхую", "そればかり", "这操作",
+  "他妈妈")/banter said; a Latin "o" in "пидoр"; pt-PT via its twin; all 37 lists read, ru 195 entries). The server copy got the
+  branch's chatfilter/ (the c13 install predates it). One earlier run failed "the answers to one order come close together": a
+  pre-existing random test (ans_gap(20) can reach 10.8 > 10.0), not this change; the next run passed.
+
+- **Follow-ups (same evening, coordinator + two security reviews), commits eab90c295, 8563c516e, 03e3ba025:**
+  "kill yourself" / "go die" is **its own kind, [selfharm]**, in all 37 lists (167 moved out of [slur], then 347 more: every
+  orders/<lang>.ini phrase whose English is kys / go die / kill yourself that the lists lacked). **The policy note above is
+  superseded.** App: English kys and the kill/neck/hang/cut yourself, end your life, an hero, go die phrases left DENY_WORDS for
+  SELF_HARM_*; has_self_harm_in = English + [selfharm] + the tables' English (lang.rs parse() now flags self-harm English too: the
+  second review's hole). clean_reply_with always drops it; judge keeps it only when ReplyReq::self_harm_ok() = from_game (set by
+  api_reply for a request without the panel header, never from JSON) && harsh_ok (sent by gm_botchat: rude_on() &&
+  !distressed(human)) && rude. So Career's Locker room, co-op, Try it and both coaches never say it. Example lines with it are never
+  shown to the model. Game: [selfharm] blocked unless harsh (banned_said cat self_harm), always to someone down (distress_unkind),
+  always in "say X". **career/talk.rs rude was hardcoded true** (no reason in the code, docs or the Slice 7 commit): now the user's
+  "Bots can be rude" for Career's mode, gm_hb_disrespect in the match mode (base.cfg, match.cfg, global.cfg, mode_match.cfg; off when
+  nothing says), via talk::rude_now() (talk::init(&state) in server::router).
+  **Tests (PC, S:\ls-agents\r3b1\app, slot2, -j 2, below normal, cargo test --bins):** smartchat:: **77 passed** (new:
+  kill_yourself_only_in_a_game_that_allows_it - Locker room and co-op requests with rude on, a page's request with harsh_ok, the game
+  with/without harsh_ok and rude off, a JSON body claiming from_game; lang::every_kill_yourself_phrase_is_caught - all 451 table
+  phrases; reply self-harm cases; every list has [selfharm]), career:: **283 passed** (new talk::the_rude_setting_is_the_users).
+  Plugins 36/37 clean + gungame's old warning; **gm_botchat_selftest 1207 passed, 0 failed** (13 self-harm cases incl. table-only
+  phrases, each also blocked toward a distressed player).
+  **Open for the coordinator:** the app's English "kys" was always dropped before (DENY_WORDS) and still is outside a game; in a
+  game it's now said with harsh_ok as the game's own English filter already allowed.
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
 gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.

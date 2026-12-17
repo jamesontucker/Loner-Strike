@@ -1876,7 +1876,7 @@ Float:say_heard(id, to, Float:extra)
 	if (!text[0])
 		return 0.0
 	// (the words bots never say; with rude bots off, insults too)
-	if (banned(text, cat, charsmax(cat), false) || (!rude_on() && insults_someone(text)))
+	if (banned(text, cat, charsmax(cat), false) || cf_said(b, text, CF_SLUR | CF_SELFHARM) || (!rude_on() && insults_said(b, text)))
 	{
 		answer_soon(b, "r_play_nosay", id, true, extra)
 		return 1.5
