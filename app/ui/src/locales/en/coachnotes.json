@@ -1,0 +1,27 @@
+{
+  "map": {
+    "title": "Where it happened",
+    "yourDeaths": "Your deaths",
+    "theirDeaths": "Their deaths",
+    "noMap": "The coach's map needs {{map}} in your game.",
+    "loading": "Drawing the map…",
+    "death": "Round {{round}}, {{t}} s: {{of}} killed by {{by}}",
+    "pin": "Note {{n}}",
+    "label": "The coach's map of {{map}}: your deaths, theirs, and where his notes point"
+  },
+  "words": {
+    "writing": "The coach is writing it up…",
+    "written": "Written note"
+  },
+  "half": {
+    "title": "Half-time: the coach",
+    "score": "{{us}} : {{them}} after {{round}} rounds",
+    "kind": {
+      "keep": "Working",
+      "cost": "Hurting you",
+      "try": "Next half"
+    },
+    "none": "Nothing stood out in the first half.",
+    "what": "From what happened in the first half: the money, the deaths, trades, their sites and your plans."
+  }
+}

@@ -850,7 +850,7 @@ pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Op
 fn keep_you(o: &Outcome, more: &[RoundMore], rec_name: Option<&str>) -> Option<crate::career::save::Note> {
     let me = o.teams[0].iter().find(|l| l.id == "you")?;
     let moment = |round: usize, t: f32| rec_name.zip(more.get(round)).map(|(n, m)| (n.to_string(), (m.start + t - 3.0).max(0.0)));
-    let note = |key: &str, a: Value, rounds: Vec<u32>, replay: Option<(String, f32)>| Some(crate::career::save::Note { kind: "keep".into(), key: key.into(), args: args(a), rounds, replay });
+    let note = |key: &str, a: Value, rounds: Vec<u32>, replay: Option<(String, f32)>| Some(crate::career::save::Note { kind: "keep".into(), key: key.into(), args: args(a), rounds, replay, ..Default::default() });
     // your kills of someone who had just killed a teammate
     let mut trades: Vec<(usize, f32)> = Vec::new();
     for (i, m) in more.iter().enumerate() {

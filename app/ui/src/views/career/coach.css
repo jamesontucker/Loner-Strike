@@ -1,0 +1,35 @@
+/* The coach's map and half-time notes (coachLive.tsx) */
+.cm { margin: 0; display: grid; gap: 4px; }
+.cm svg { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; background: #0e120b; box-shadow: var(--sunken); }
+.cm-us path { stroke: var(--cvd-bad, #f2b09a); fill: none; stroke-linecap: square; }
+.cm-us path.cm-us-edge { stroke: #12160e; }
+.cm-them { fill: var(--bone-dim); opacity: .55; }
+.cm-us.off, .cm-them.off { opacity: .12; }
+.cm-pin rect { fill: var(--signal); stroke: #1b1f15; stroke-width: 1; }
+.cm-pin.cost rect { fill: var(--cvd-bad, #f2b09a); }
+.cm-pin.keep rect { fill: var(--ok); }
+.cm-pin text { fill: #1b1f15; font-weight: 700; font-family: var(--text); }
+.cm-key.us { color: var(--cvd-bad, #f2b09a); font-weight: 700; }
+.cm-key.them { color: var(--bone-dim); margin-left: 8px; }
+.cm-none { display: flex; align-items: center; gap: 6px; }
+.wk-coach-box { container-type: inline-size; }
+.wk-coach-split { display: grid; gap: 10px; }
+@container (min-width: 520px) {
+  .wk-coach-split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+}
+.wk-coach li.focus { background: rgba(255, 255, 255, .05); }
+.wk-coach .cm-written { font-size: 12px; }
+
+.cm-half { display: grid; gap: 6px; background: var(--deep, #1c2017); box-shadow: var(--sunken); padding: 8px 10px; text-align: left; }
+.cm-half h4 { margin: 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.cm-half-score { color: var(--bone-dim); font-weight: 400; font-size: 13px; }
+.cm-half ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cm-half li { border-left: 3px solid var(--signal); padding-left: 8px; line-height: 1.35; font-size: 14px; }
+.cm-half li.cost { border-left-color: var(--cvd-bad, #f2b09a); }
+.cm-half li.keep { border-left-color: var(--ok); }
+.cm-half li b { color: var(--bone-dim); font-weight: 600; margin-right: 4px; }
+.cm-half .cm-dim { margin: 0; font-size: 12px; color: var(--bone-dim); display: flex; gap: 6px; align-items: center; }
+.cm-half.compact li { font-size: 13px; }
+/* (the overlay page's phone picture: a few lines a note, the real phone page scrolls) */
+.phn .cm-half li { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cm-pin { opacity: .92; }

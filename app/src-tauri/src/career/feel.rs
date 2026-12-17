@@ -323,7 +323,7 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                     let t = scale(5);
                     push(mk("opening", t, &id, name_of(&id), format!("{} opens {t} rounds", short(&id)), format!("{} opened {t} rounds", short(&id)), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
                 }
-                "coach.costPlace" => {
+                "coach.costPlace" | "coach.costPlaceAlone" => {
                     let t = scale(5);
                     push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
                 }
@@ -331,6 +331,19 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                     let site = if s("place").contains('A') { "A" } else { "B" };
                     let t = scale(3);
                     push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
+                }
+                // (the coach's newer notes: deaths nobody traded, a site they kept hitting, the pistol rounds)
+                "coach.tryTrades" => {
+                    let t = scale(5);
+                    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
+                }
+                "coach.trySite" => {
+                    let site = if s("site").contains('A') { "A" } else { "B" };
+                    let t = scale(3);
+                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
+                }
+                "coach.costPistol" => {
+                    push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, "You lost a pistol round and the two after it last time.".into()));
                 }
                 "coach.tryForce" => {
                     push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, format!("{} force buys didn't pay last time.", s("count"))));

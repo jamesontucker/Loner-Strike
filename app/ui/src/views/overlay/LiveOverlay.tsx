@@ -12,6 +12,7 @@ import { useT, type T } from "../../i18n";
 import { CallBox } from "../career/parts";
 import { failed, type Fail, type Summary, type View } from "../career/types";
 import { OverlayPanel, type OvCareer, type OvModel } from "./OverlayPanel";
+import { useHalfView, type HalfView } from "../career/coachLive";
 import { CoopOverlay } from "../career/coop/CoopOverlay";
 
 /** A night being played now: in your game, or a co-op night on the hidden server (career/coop/nights.rs) */
@@ -110,6 +111,9 @@ export function careerModel(v: View, t: T, samples: number[] = []): OvCareer | n
   };
 }
 
+/** The Career tab with the coach's half-time notes, when they're in */
+const withHalf = (m: OvCareer | null, half: HalfView | null): OvCareer | null => (m ? { ...m, halfNotes: half } : null);
+
 /** The viewer counts seen tonight (one per round), for the graph */
 function useViewerSamples(view: View | null): number[] {
   const seen = useRef<{ id: string; round: number; list: number[] }>({ id: "", round: -1, list: [] });
@@ -137,6 +141,8 @@ export default function LiveOverlay() {
   const st = online?.state;
   // (a co-op night runs on the hidden server: the game here is only a client of it, so look anyway)
   const view = useCareerNight(true);
+  // (the coach's half-time notes for tonight, in his own words with AI Conversation: halftime.rs)
+  const half = useHalfView(view?.career, view?.career.nights.find(tonight), !!view?.talk);
   const coopNight = !!view?.career.nights.some((n) => n.state === "simulating" && n.how === "coop");
   const samples = useViewerSamples(view);
   const live = (cvar: string) => online?.settings.find((s) => s.cvar === cvar)?.value;
@@ -158,7 +164,7 @@ export default function LiveOverlay() {
     style: style ?? null,
     styles: BOT_STYLES,
     botList: (online?.players ?? []).filter((p) => p.bot).map((p) => ({ uid: p.uid, name: p.name, kills: p.frags })),
-    career: view && (st?.lsc || coopNight) ? careerModel(view, t, samples) : null,
+    career: view && (st?.lsc || coopNight) ? withHalf(careerModel(view, t, samples), half) : null,
   };
   const c = view?.career;
 

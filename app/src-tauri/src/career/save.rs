@@ -157,6 +157,15 @@ pub struct Note {
     pub rounds: Vec<u32>,
     /// the recording (Replay's id) and a game time in it, when there's one
     pub replay: Option<(String, f32)>,
+    /// where on the map it happened (the coach's map: coach.rs), when it's about a place
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub at: Option<[i32; 3]>,
+    /// the same note in plain English, for AI Conversation's coach to say in his own words (never shown)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub plain: String,
+    /// the coach's own words for it (AI Conversation), once asked; the written note otherwise
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub said: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

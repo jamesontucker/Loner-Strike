@@ -9,6 +9,7 @@ import { useState, type ReactNode } from "react";
 import { useT, Trans } from "../../i18n";
 import { Menu } from "../../menu";
 import { Crest } from "../career/art";
+import { HalfTimeList, type HalfView } from "../career/coachLive";
 import "./overlay.css";
 
 export type OvTab = "career" | "game" | "bots" | "orders" | "maps";
@@ -41,6 +42,8 @@ export type OvCareer = {
   hltv?: { count: number; up: boolean; samples: number[] } | null;
   /** the coach's goals tonight, with his reason and the plugin's count */
   goals?: { text: string; why: string; count: number; target: number; done: boolean }[];
+  /** the coach's half-time notes, once the first half is in (career/halftime.rs) */
+  halfNotes?: HalfView | null;
 };
 
 /** A small line of the viewer count over the night */
@@ -249,6 +252,7 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
         <dd>{career.pos}</dd>
       </dl>
       <FeelBits c={career} />
+      {career.halfNotes && <HalfTimeList h={career.halfNotes} compact />}
       <div className="ovb">
         <button type="button" disabled={!m.online || career.pauses === 0 || a.busy("timeout")} onClick={a.timeout}>
           {spin("timeout", career.pauses === null ? t(k("timeoutPlain")) : career.pauses === 0 ? t(k("timeoutNone")) : t(k("timeout"), { count: career.pauses }))}
@@ -328,6 +332,7 @@ export function PhoneView({ m }: { m: OvModel }) {
             </div>
             <p className="ovc">{t(k("round"), { round: c.round, caller: c.caller || t("overlay2.panel.youCall"), plan: c.plan || t("overlay2.panel.noPlan") })}</p>
             <FeelBits c={c} />
+            {c.halfNotes && <HalfTimeList h={c.halfNotes} compact />}
             <div className="ovb"><button type="button" tabIndex={-1}>{t(k("timeout"))}</button><button type="button" tabIndex={-1}>{t(k("suggest"))}</button></div>
             {c.elsewhere.length > 0 && (
               <ul className="ovl">

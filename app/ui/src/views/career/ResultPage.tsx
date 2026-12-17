@@ -19,6 +19,7 @@ import { clanRef, crestImages } from "./shareCards";
 import { StopHistory } from "./stops";
 import { nightKind } from "./more/leagueKit";
 import AfterMatch from "./feel/AfterMatch";
+import { CoachMap, useCoachWords, useNoteText } from "./coachLive";
 import type { FeelNight } from "./feel/types";
 
 export default function ResultPage({ view, setView, openTab }: TabProps) {
@@ -183,7 +184,7 @@ export function Result({ view, setView, openTab }: TabProps) {
         )}
       </section>
       <section className="wk-trio">
-        {played ? <Coach c={c} n={n} openTab={openTab} /> : <div className="wk-box" />}
+        {played ? <Coach c={c} n={n} openTab={openTab} talk={!!view.talk} /> : <div className="wk-box" />}
         <Changed view={view} n={n} />
         {played ? <Scoreboard c={c} n={n} /> : <div className="wk-box" />}
       </section>
@@ -206,33 +207,47 @@ export function Result({ view, setView, openTab }: TabProps) {
 }
 
 /** The coach's three notes (career/coach.rs), each with its rounds and the moment in Replay
- *  when the night was recorded; then every round, on its own page */
-export function Coach({ c, n, openTab }: { c: CareerData; n: Night; openTab: TabProps["openTab"] }) {
+ *  when the night was recorded, beside his map of the night (where you died, where they did, a
+ *  pin where a note points: halftime.rs); then every round, on its own page. With AI
+ *  Conversation on, the notes in his own words (the written ones when the model can't). */
+export function Coach({ c, n, openTab, talk }: { c: CareerData; n: Night; openTab: TabProps["openTab"]; talk?: boolean }) {
   const { t } = useT("career");
+  const { t: tc } = useT("coachnotes");
   const replay = useReplay();
   const r = n.result!;
   const notes: Note[] = r.coach ?? [];
   const pin = (k: string) => (k === "cost" ? "bad" : k === "keep" ? "ok" : "");
+  const [focus, setFocus] = useState<number | null>(null);
+  const [said, setSaid] = useState<(string | null)[]>([]);
+  const writing = useCoachWords(c.id, n.id, false, notes, !!talk, setSaid);
+  const words = useNoteText();
   return (
     <div className="wk-box wk-coach-box">
       <h2>{t("week2.result.coachTitle", { map: r.map })}</h2>
-      {notes.length ? (
-        <ol className="career-coach wk-coach">
-          {notes.map((x, i) => (
-            <li key={i} className={`career-note ${x.kind}`}>
-              <span className={`wk-pin ${pin(x.kind)}`}>{i + 1}</span>
-              <div>
-                <span className="career-note-kind wk-sm wk-dim">{t(`result.coachKind.${x.kind}`)}</span>
-                <p>{t(x.key, x.args as Record<string, string>)}</p>
-                {x.rounds.length > 0 && <p className="wk-sm wk-dim">{t("result.coachRounds", { rounds: x.rounds.join(", ") })}</p>}
-                {x.replay && ON_THIS_COMPUTER && <BusyButton className="wk-btn wk-small" busy={replay.opening(`n${i}`)} label={t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`n${i}`, x.replay![0], x.replay![1])} />}
-              </div>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="wk-dim">{t("result.coachNone")}</p>
-      )}
+      <div className="wk-coach-split">
+        <CoachMap c={c} n={n} focus={focus !== null ? notes[focus]?.rounds : null} />
+        <div>
+          {notes.length ? (
+            <ol className="career-coach wk-coach">
+              {notes.map((x, i) => (
+                <li key={i} className={`career-note ${x.kind}${focus === i ? " focus" : ""}`} onMouseEnter={() => setFocus(i)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(i)} onBlur={() => setFocus(null)}>
+                  <span className={`wk-pin ${pin(x.kind)}`}>{i + 1}</span>
+                  <div>
+                    <span className="career-note-kind wk-sm wk-dim">{t(`result.coachKind.${x.kind}`)}</span>
+                    <p>{words(x, said[i])}</p>
+                    {(said[i] || x.said) && <p className="wk-sm wk-dim cm-written" title={tc("words.written")}>{t(x.key, x.args as Record<string, string>)}</p>}
+                    {x.rounds.length > 0 && <p className="wk-sm wk-dim">{t("result.coachRounds", { rounds: x.rounds.join(", ") })}</p>}
+                    {x.replay && ON_THIS_COMPUTER && <BusyButton className="wk-btn wk-small" busy={replay.opening(`n${i}`)} label={t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`n${i}`, x.replay![0], x.replay![1])} />}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="wk-dim">{t("result.coachNone")}</p>
+          )}
+          {writing && <p className="wk-sm wk-dim cm-none"><span className="spinner" aria-hidden="true" /> {tc("words.writing")}</p>}
+        </div>
+      </div>
       {!r.recording && <p className="wk-sm wk-dim career-coach-note">{t("result.notRecorded")}</p>}
       <button type="button" className="wk-btn wk-coach-more" onClick={() => goTo(openTab, "why", n.id)}>{t(outcomeOf(r) === "lost" ? "week2.whyLost" : "week2.result.everyRound")}</button>
     </div>
