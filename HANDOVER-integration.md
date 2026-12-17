@@ -5,7 +5,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## career-locker-120 (Career phase B: Locker room deck + coach, 2026-12-16 20:50-): ready to merge, nothing installed or pushed
 Branch **career-locker-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-career-locker), commits faa73f5d0 (deck), c61b5130a
-(coach), 7a1ae531b (wiring), 6192f549e (coach: no repeated topic). COMPLETENESS.md Tier 3 items 13-14, rows 7, 9, 12.
+(coach), 7a1ae531b (wiring), 6192f549e (coach: no repeated topic), d9ee4dcef (coach map: spinner + "Drawing the map…" over the box
+while its picture is drawn, never a blank box; a picture that fails says so). COMPLETENESS.md Tier 3 items 13-14, rows 7, 9, 12.
 - **Locker room deck as data** (career/deck.rs + deck.json; words in a NEW namespace `lockerroom` (locales/en/lockerroom.json), so
   career.json merges stay small): **159 decision events** (7 first-deck ones moved in with their old career.json words: late, bench, dues,
   kid, music, strat, tired; 152 new, incl. the era list ringerNeeded, disputeFiled, flashBug, rosterLock, pingComplaint, newConfig,
@@ -46,6 +47,9 @@ Branch **career-locker-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-ca
   half_notes, map points; halftime: notes once the half is in), mcp:: 88, **mcp_route_coverage passes**, **full cargo 2235 passed, only
   the 5 known**. tsc 0. i18n-rust --check ok, i18n-check clean, us-english-check clean. Playwright (bots.config) career-locker-deck +
   career-coach **18/18 Chromium large+small, 9/9 WebKit** (bots-webkit.config.ts). Shots looked at: ~/loner-strike-bench/locker-shots. PC folders removed after (S:\ls-agents\locker keeps logs only).
+  **On d9ee4dcef (final code):** full cargo 2235 passed, only the 5 known; mcp_route_coverage passes; tsc 0; career-coach.spec 10/10
+  Chromium + 5/5 WebKit (the map's picture served 3 s late: spinner and label shown, then gone; shot coach-result-map-drawing).
+  NEEDS-A-PERSON.md: a Career section (half-time notes in the real overlay, the coach's words with a real model, the deck's default).
 - **Real local-night path (localrun local_nights_real, app_api::launch, stand-in person client, -nomaster 127.0.0.1, copy of
   integration\game with c13 plugins/brain; LS_LOCAL_ROUNDS 12): PASS (2455 s)**, teamcheck PASS both nights. play_night now polls the
   career like the page/overlay do and checks the half-time notes: scrim 1-11 and match 4-7 each got them at round 6 while the night was
