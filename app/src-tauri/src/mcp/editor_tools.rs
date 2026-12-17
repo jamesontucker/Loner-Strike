@@ -197,8 +197,9 @@ pub fn specs() -> Vec<Spec> {
                 "action": {"type": "string", "enum": ["move", "split", "merge"], "description": "move: move corners; split: add a corner on an edge or face (at = its middle) and move it by delta; merge: join corners of one brush at their middle"},
                 "picks": {"type": "array", "items": {"type": "array"}, "description": "move: [[brush, [x,y,z]], ...] corners; merge: [[x,y,z], ...] corners of brush"},
                 "brush": {"type": "integer", "description": "split, merge: the brush"},
-                "at": vec3("split: the edge's or face's middle"), "delta": vec3("move, split: by how much")}), &["action"]),
-            description: "Vertex tool: move corners, split an edge or face with a new corner, or merge corners. Refused with a reason when the brush would stop being convex." },
+                "at": vec3("split: the edge's or face's middle"), "delta": vec3("move, split: by how much"),
+                "allow_invalid": {"type": "boolean", "description": "move: when the move would bend a face or dent the brush, do it anyway as J.A.C.K. does (the brush becomes an invalid solid; editor_triangulate then splits it into valid brushes). Default false: refused with a reason"}}), &["action"]),
+            description: "Vertex tool: move corners, split an edge or face with a new corner, or merge corners. Refused with a reason when the brush would stop being convex, unless allow_invalid (move only). Moving an invalid solid's corners keeps them as they go; once its faces are flat and it's convex again it's a plain brush." },
         Spec { name: "editor_clip", title: "Editor: clip", kind: Change,
             schema: || obj(json!({"brushes": ids("Brushes to cut"), "points": {"type": "array", "items": vec3("point"), "minItems": 3, "maxItems": 3, "description": "Three points on the cutting plane"}, "keep": {"type": "string", "enum": ["front", "back", "both"]}, "texture": tex()}), &["brushes", "points", "keep"]),
             description: "Cuts brushes with a plane through three points; keeps one side or both (both: the new pieces' ids are returned)." },
@@ -256,8 +257,9 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({"entities": ids("Entities"), "key": {"type": "string"}, "value": {"type": "string", "description": "Empty removes it"}}), &["entities", "key"]),
             description: "Sets one key on many entities at once (one undo step)." },
         Spec { name: "editor_replace", title: "Editor: find and replace", kind: Change,
-            schema: || obj(json!({"field": {"type": "string", "enum": ["texture", "classname", "key", "value"]}, "find": {"type": "string"}, "replace": {"type": "string"}, "key": {"type": "string"}, "whole": {"type": "boolean"}, "brushes": ids("Only in these"), "entities": ids("Only in these")}), &["field", "find", "replace"]),
-            description: "Replaces texture names, classnames, key names or values across the map (or in the given things)." },
+            schema: || obj(json!({"field": {"type": "string", "enum": ["texture", "classname", "key", "value"]}, "find": {"type": "string"}, "replace": {"type": "string"}, "key": {"type": "string"}, "whole": {"type": "boolean"}, "brushes": ids("Only in these"), "entities": ids("Only in these"),
+                "rescale": {"type": "boolean", "description": "Textures: a new texture of another size keeps the old one's size and place on the face (its scale and shift follow, J.A.C.K.'s rescale). Default false: drawn at its own size. Needs both textures' sizes (their WADs in the map); the note names any that weren't known"}}), &["field", "find", "replace"]),
+            description: "Replaces texture names, classnames, key names or values across the map (or in the given things). One undo step." },
         Spec { name: "editor_arrange", title: "Editor: align and distribute", kind: Change,
             schema: || obj(json!({"action": {"type": "string", "enum": ["align", "distribute"]}, "axis": {"type": "integer", "minimum": 0, "maximum": 2, "description": "0 x, 1 y, 2 z"}, "edge": {"type": "string", "enum": ["min", "centre", "max"], "description": "For align"}, "brushes": ids("Brushes"), "entities": ids("Entities"), "lock": lock()}), &["action", "axis"]),
             description: "Lines things up on an axis or spaces them evenly." },
@@ -965,7 +967,13 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "editor_extrude_face" => cmd(ctx, op("extrude_face", a, &["brush", "face", "distance"])).await,
         "editor_vertices" => async {
             match s(a, "action") {
-                Some("move") => cmd(ctx, op("move_vertices", a, &["picks", "delta"])).await,
+                Some("move") => {
+                    let mut b = op("move_vertices", a, &["picks", "delta"]);
+                    if a.get("allow_invalid").and_then(Value::as_bool) == Some(true) {
+                        b["invalid"] = json!(true);
+                    }
+                    cmd(ctx, b).await
+                }
                 Some("split") => {
                     let mut b = op("add_vertex", a, &["brush", "at", "delta"]);
                     if b.get("delta").is_none() {
@@ -1057,7 +1065,7 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         .await,
         "editor_set_keys" => cmd2(ctx, op("set_keys", a, &["entities", "key", "value"])).await,
         "editor_replace" => async {
-            let spec = pick(a, &["field", "find", "replace", "key", "whole", "brushes", "entities"]);
+            let spec = pick(a, &["field", "find", "replace", "key", "whole", "brushes", "entities", "rescale"]);
             cmd2(ctx, json!({"op": "replace", "spec": spec})).await
         }
         .await,

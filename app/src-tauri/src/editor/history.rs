@@ -3,7 +3,7 @@
 //! `Tx` (transaction) that applies as it goes and either commits to the `History` or rolls
 //! back. The `cmd_*` functions are the editor's commands, built on that.
 
-use super::doc::{Brush, BrushId, Entity, EntityId, Group, GroupId, MapDocument, TexAlign, WorldSettings};
+use super::doc::{Background, Brush, BrushId, Entity, EntityId, Group, GroupId, MapDocument, TexAlign, WorldSettings};
 use super::geom::{brush_bounds, brush_polygons};
 use super::math::{Affine, Plane, Vec3};
 use super::ops::{self, OpResult};
@@ -18,6 +18,8 @@ enum Item {
     /// Parity A: files beside the project moved (a rename, a move into a folder, a delete into the
     /// editor's deleted files folder): undo moves them back, in the same step as the references
     Files { pairs: Vec<(std::path::PathBuf, std::path::PathBuf)> },
+    /// 2.0: the flat views' background pictures (their settings; the pictures themselves are kept)
+    Backgrounds { before: Vec<Background>, after: Vec<Background> },
 }
 
 /// Moves files (from → to), making folders; never over a file. Backward: to → from, in reverse.
@@ -78,6 +80,7 @@ impl Change {
             Item::Group { id, before, after } => put(&mut doc.groups, *id, if forward { after } else { before }),
             Item::World { before, after } => doc.world = if forward { after.clone() } else { before.clone() },
             Item::Files { pairs } => move_files(pairs, forward),
+            Item::Backgrounds { before, after } => doc.editor.backgrounds = if forward { after.clone() } else { before.clone() },
         };
         if forward {
             items.iter().for_each(&mut apply);
@@ -114,6 +117,7 @@ fn unchanged(it: &Item) -> bool {
         Item::Group { before, after, .. } => before == after,
         Item::World { before, after } => before == after,
         Item::Files { pairs } => pairs.is_empty(),
+        Item::Backgrounds { before, after } => before == after,
     }
 }
 
@@ -134,6 +138,10 @@ fn record(items: &mut Vec<Item>, it: Item) {
                 return;
             }
             (Item::World { after, .. }, Item::World { after: new, .. }) => {
+                *after = new.clone();
+                return;
+            }
+            (Item::Backgrounds { after, .. }, Item::Backgrounds { after: new, .. }) => {
                 *after = new.clone();
                 return;
             }
@@ -234,6 +242,12 @@ impl<'a> Tx<'a> {
         }
         self.change.items.push(Item::Files { pairs });
         Ok(())
+    }
+
+    /// 2.0: the flat views' background pictures, all of them (undoable).
+    pub fn set_backgrounds(&mut self, b: Vec<Background>) {
+        let before = std::mem::replace(&mut self.doc.editor.backgrounds, b.clone());
+        record(&mut self.change.items, Item::Backgrounds { before, after: b });
     }
 
     pub fn set_world(&mut self, w: WorldSettings) {
@@ -924,6 +938,39 @@ pub fn cmd_place_prefab_from(doc: &mut MapDocument, h: &mut History, frag: &MapD
     Ok((out, gid))
 }
 
+/// 2.0: Triangulate: each brush (an invalid solid, or one with broken planes) becomes the valid
+/// convex brushes that fill its shape (the biggest keeps its id). One undo step; nothing changes
+/// when any of them can't be done. Returns every brush made (kept ids first).
+pub fn cmd_triangulate(doc: &mut MapDocument, h: &mut History, ids: &[BrushId]) -> OpResult<Vec<BrushId>> {
+    let mut tx = Tx::new(doc, "Triangulate");
+    let out = match triangulate_in(&mut tx, ids) {
+        Ok(o) => o,
+        Err(e) => {
+            tx.rollback();
+            return Err(e);
+        }
+    };
+    tx.commit(h);
+    Ok(out)
+}
+
+fn triangulate_in(tx: &mut Tx, ids: &[BrushId]) -> OpResult<Vec<BrushId>> {
+    let mut out = Vec::new();
+    for id in ids {
+        let b = tx.doc().brushes.get(id).cloned().ok_or_else(|| crate::i18n::Msg::new("editor.history.thatBrushNoLongerExists", "That brush no longer exists.").en())?;
+        let pieces = super::triangulate::triangulate(&b).map_err(|e| format!("Brush {}: {e}", id.0))?;
+        let mut it = pieces.into_iter();
+        if let Some(first) = it.next() {
+            tx.set_brush(*id, first);
+            out.push(*id);
+        }
+        for p in it {
+            out.push(tx.add_brush(p));
+        }
+    }
+    Ok(out)
+}
+
 /// Swap one texture for another on every face of the map (names match without case).
 pub fn cmd_replace_texture(doc: &mut MapDocument, h: &mut History, from: &str, to: &str) -> usize {
     let mut tx = Tx::new(doc, "Replace texture");
@@ -1010,6 +1057,14 @@ pub fn cmd_fix(doc: &mut MapDocument, h: &mut History, fixes: &[FixIt], with: Op
                 }
                 tx.set_world(w);
                 n += 1;
+            }
+            // 2.0: an invalid solid (or broken planes) split into valid brushes
+            "triangulate" => {
+                let Some(id) = f.brush else { continue };
+                if !tx.doc().brushes.contains_key(&id) {
+                    continue;
+                }
+                n += (!triangulate_in(&mut tx, &[id])?.is_empty()) as usize;
             }
             "replace-texture" => {
                 let (Some(from), Some(to)) = (f.texture.as_deref(), with) else { return Err(crate::i18n::Msg::new("editor.history.pickTheTextureToUse", "Pick the texture to use instead first.").en().into()) };

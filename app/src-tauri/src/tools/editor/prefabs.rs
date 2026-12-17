@@ -294,6 +294,8 @@ pub struct Installed {
     pub waiting: Vec<String>,
     /// P5: prefabs with the uid of one you have but from somewhere else: added as copies
     pub copies: Vec<String>,
+    /// 2.0: what was changed on the way in (invalid solids triangulated)
+    pub notes: Vec<String>,
 }
 
 /// Installs every prefab in an unpacked package or download: each `.map` (with the `.json`
@@ -306,6 +308,11 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
         let low = p.to_string_lossy().to_lowercase();
         if low.ends_with(".wad") {
             got.wads.push(p.clone());
+            continue;
+        }
+        // 2.0: Hammer (.ol) and J.A.C.K. (.jol) prefab libraries, and their maps as prefabs
+        if [".ol", ".jol", ".rmf", ".jmf"].iter().any(|x| low.ends_with(x)) {
+            install_other(lib, p, author_hint, origin, &mut got)?;
             continue;
         }
         if !low.ends_with(".map") {
@@ -374,6 +381,73 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
         });
     }
     Ok(got)
+}
+
+/// 2.0: the prefabs in another editor's file: every prefab of a Hammer .ol or a J.A.C.K. .jol
+/// library (named and described as there, the library's name as a tag), or a whole .rmf/.jmf as
+/// one prefab. Each is a new prefab of yours (these files have no ids to update by).
+fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origin, got: &mut Installed) -> Result<(), String> {
+    let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("prefabs").to_string();
+    let size = std::fs::metadata(p).map(|m| m.len()).unwrap_or(u64::MAX);
+    if size > 64 << 20 {
+        got.skipped.push(format!("{stem}: too big"));
+        return Ok(());
+    }
+    let Ok(bytes) = std::fs::read(p) else { return Ok(()) };
+    let mut items: Vec<(String, String, crate::editor::doc::MapDocument, Option<Vec<u8>>)> = Vec::new();
+    let tag = prefab::clean_text(&stem.replace(['_', '-'], " "), 24);
+    if crate::editor::ol::is_library(&bytes) {
+        match crate::editor::ol::read_library(&bytes) {
+            Ok(l) => {
+                got.skipped.extend(l.skipped.into_iter().map(|s| format!("{stem}: {s}")));
+                items.extend(l.prefabs.into_iter().map(|x| (x.name, x.description, x.doc, x.picture)));
+            }
+            Err(e) => {
+                got.skipped.push(format!("{stem}: {e}"));
+                return Ok(());
+            }
+        }
+    } else {
+        let im = if bytes.starts_with(b"JHMF") { crate::editor::rmf::read_jmf(&bytes) } else { crate::editor::rmf::read_rmf(&bytes) };
+        match im {
+            Ok(i) => items.push((stem.clone(), String::new(), i.doc, None)),
+            Err(e) => {
+                got.skipped.push(format!("{stem}: {e}"));
+                return Ok(());
+            }
+        }
+    }
+    for (name, desc, doc, picture) in items {
+        if got.prefabs.len() >= 200 {
+            got.skipped.push(format!("{stem}: only the first 200 prefabs were added"));
+            break;
+        }
+        match prefab::from_other(doc, &name, &desc) {
+            Ok((frag, mut meta, fixed)) => {
+                if fixed > 0 {
+                    got.notes.push(format!("{}: {fixed} invalid solid{} triangulated into valid brushes.", meta.name, if fixed == 1 { "" } else { "s" }));
+                }
+                if !tag.is_empty() {
+                    meta.tags = prefab::clean_tags(&[tag.clone()]);
+                }
+                meta.author = prefab::clean_text(author_hint, 48);
+                meta.created = now_secs();
+                meta.origin = Some(origin.clone());
+                // J.A.C.K.'s preview as the thumbnail: decoded and written again as a PNG (nothing
+                // of the file itself is kept), else drawn here
+                let png = picture.and_then(|b| crate::caps::decode_picture(&b, None, 1024).ok()).and_then(|img| {
+                    let mut out = std::io::Cursor::new(Vec::new());
+                    img.to_rgba8().write_to(&mut out, image::ImageFormat::Png).ok()?;
+                    Some(out.into_inner())
+                }).filter(|b| prefab::check_png(b).is_ok());
+                let id = save(lib, &frag, &meta, png.as_deref())?;
+                got.prefabs.push(meta.name.clone());
+                got.ids.push(id);
+            }
+            Err(e) => got.skipped.push(format!("{name}: {e}")),
+        }
+    }
+    Ok(())
 }
 
 /// Copies a package's WADs into the game folder, never over a file that's there.
@@ -488,17 +562,20 @@ fn install_file(lib: &Path, work: &Path, file: &Path, game_dir: Option<&Path>) -
             let copy = tmp.join(format!("in{}", crate::archive::ext_of(&name)));
             std::fs::copy(file, &copy).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?;
             crate::archive::extract(&copy, &src, 512 << 20)?;
+        } else if [".ol", ".jol", ".rmf", ".jmf"].iter().any(|x| name.to_lowercase().ends_with(x)) {
+            // 2.0: a Hammer / J.A.C.K. prefab library, or one of their maps as a prefab
+            std::fs::copy(file, src.join(&name)).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?;
         } else if name.to_lowercase().ends_with(".map") {
             std::fs::copy(file, src.join(&name)).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?;
             for side in ["json", "png"] {
                 let _ = std::fs::copy(file.with_extension(side), src.join(Path::new(&name).with_extension(side)));
             }
         } else {
-            return Err(crate::i18n::Msg::new("tools.editor.prefabs.pickPrefabPackageZip", "Pick a prefab package (.zip) or a .map file.").en().into());
+            return Err(crate::i18n::Msg::new("tools.editor.prefabs.pickPrefabPackageZipOl", "Pick a prefab package (.zip), a .map, a Hammer prefab library (.ol), a J.A.C.K. library (.jol), or a .rmf/.jmf.").en().into());
         }
         let got = install_dir(lib, &src, "", &prefab::Origin::file(file))?;
         let wads = game_dir.map(|g| install_wads(&got.wads, g)).unwrap_or_default();
-        Ok(json!({"ok": true, "prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies, "pending": pending(lib)}))
+        Ok(json!({"ok": true, "prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies, "notes": got.notes, "pending": pending(lib)}))
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     res
@@ -525,8 +602,9 @@ async fn api_thumb(Extension(ed): Extension<Ed>, UrlPath(id): UrlPath<String>) -
     .ok()
     .flatten();
     match r {
-        Some(b) => ([(header::CONTENT_TYPE, "image/png"), (header::CACHE_CONTROL, "no-cache")], b).into_response(),
-        None => (StatusCode::NOT_FOUND, "not found").into_response(),
+        // (2.0: a thumbnail is only ever served as a PNG that the browser mustn't sniff or run)
+        Some(b) if b.starts_with(b"\x89PNG\r\n\x1a\n") => ([(header::CONTENT_TYPE, "image/png"), (header::X_CONTENT_TYPE_OPTIONS, "nosniff"), (header::CONTENT_SECURITY_POLICY, "sandbox; default-src 'none'"), (header::CACHE_CONTROL, "no-cache")], b).into_response(),
+        _ => (StatusCode::NOT_FOUND, "not found").into_response(),
     }
 }
 
@@ -988,6 +1066,56 @@ mod tests {
         let gone = mine(&lib).len();
         std::fs::remove_file(lib.join(format!("{}.map", b.strip_prefix(MINE).unwrap()))).unwrap();
         assert_eq!(mine(&lib).len(), gone - 1);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// 2.0: a Hammer prefab library and a J.A.C.K. map become prefabs of yours: named, described
+    /// and tagged as there, centred, and with invalid solids triangulated into valid brushes.
+    #[test]
+    fn hammer_libraries_and_jack_maps_become_prefabs() {
+        use crate::editor::doc::{Entity, MapDocument};
+        use crate::editor::math::v3;
+        use crate::editor::ops::make_box;
+        let root = tmp("ol");
+        let (lib, src) = (root.join("lib"), root.join("src"));
+        std::fs::create_dir_all(&src).unwrap();
+        let mut stack = MapDocument::new();
+        stack.insert_brush(make_box(v3(500.0, 500.0, 64.0), v3(532.0, 532.0, 96.0), "CRATE01"));
+        // an invalid solid, as vertex editing in Hammer leaves it: the cube's corner pushed in
+        let mut bent = make_box(v3(500.0, 500.0, 96.0), v3(564.0, 564.0, 160.0), "CRATE02");
+        let mut s = crate::editor::geom::brush_polygons(&bent);
+        for l in &mut s {
+            for p in l.iter_mut() {
+                if p.approx_eq(v3(564.0, 564.0, 160.0), 1e-6) {
+                    *p = v3(548.0, 548.0, 128.0);
+                }
+            }
+        }
+        bent.shape = Some(s);
+        stack.insert_brush(bent);
+        let mut lamp = MapDocument::new();
+        let mut e = Entity::new("light");
+        e.set("origin", "0 0 72");
+        lamp.insert_entity(e);
+        let ol = crate::editor::ol::write_ol("Office", &[("Crate stack", "Two crates", &stack), ("Lamp", "Just the light", &lamp)]);
+        std::fs::write(src.join("office_bits.ol"), ol).unwrap();
+        std::fs::write(src.join("my_arch.jmf"), crate::editor::rmfwrite::write_jmf(&stack).bytes).unwrap();
+        let got = install_dir(&lib, &src, "Hammer fan", &prefab::Origin::file(&src.join("office_bits.ol"))).unwrap();
+        let mut names = got.prefabs.clone();
+        names.sort();
+        assert_eq!(names, ["Crate stack", "Lamp", "my_arch"]);
+        assert!(got.notes.iter().any(|s| s.contains("triangulated")), "{:?}", got.notes);
+        let all = mine(&lib);
+        let (id, meta) = all.iter().find(|(_, m)| m.name == "Crate stack").unwrap();
+        assert_eq!(meta.description, "Two crates");
+        assert_eq!(meta.tags, vec!["office bits".to_string()]);
+        assert_eq!(meta.author, "Hammer fan");
+        let (frag, _) = load(&lib, &format!("{MINE}{id}")).unwrap();
+        // centred, every brush valid (the bent one split up), filling what it did
+        let b = prefab::bounds(&frag);
+        assert_eq!((b.min.z, b.center().x.round(), b.center().y.round()), (0.0, 0.0, 0.0));
+        assert!(frag.brushes.len() >= 3);
+        assert!(frag.brushes.values().all(|x| x.shape.is_none() && crate::editor::geom::is_valid(x)));
         let _ = std::fs::remove_dir_all(&root);
     }
 }

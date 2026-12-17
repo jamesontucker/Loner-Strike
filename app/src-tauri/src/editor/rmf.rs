@@ -230,8 +230,12 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     let n = all.len() as f64;
     let mid = Vec3 { x: all.iter().map(|p| p.x).sum::<f64>() / n, y: all.iter().map(|p| p.y).sum::<f64>() / n, z: all.iter().map(|p| p.z).sum::<f64>() / n };
     let mut out = Vec::new();
+    let mut faces_corners: Vec<Vec<Vec3>> = Vec::new();
+    let mut stored: Vec<Option<[Vec3; 3]>> = Vec::new();
     for f in faces {
         let Some((points, plane)) = face_points(&f, mid) else { continue };
+        faces_corners.push(f.verts.iter().map(|p| tidy3(*p)).collect());
+        stored.push(f.points.map(|p| [tidy3(p[0]), tidy3(p[1]), tidy3(p[2])]));
         let align = match (f.align, f.standard) {
             (Some(a), _) => a,
             (None, Some([xs, ys, rot, sx, sy])) => from_standard(plane.normal, xs, ys, rot, sx, sy),
@@ -243,12 +247,51 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     if out.len() < 4 {
         return None;
     }
-    let mut b = Brush { faces: out, entity: None, group: None, terrain: None };
+    // 2.0: an invalid solid (vertex editing left a face bent, or the solid dented): kept as the
+    // editor drew it, every face with its corners, for Triangulate (the planes alone would make
+    // another shape, or none). Each face's corners counter-clockwise from outside.
+    if let Some(shape) = invalid_shape(&faces_corners) {
+        if shape.len() == out.len() {
+            // each face's plane facing the way its corners do (the middle of a dented solid can be
+            // in front of a face): Hammer's own three points when it has them, else three corners
+            for ((f, l), st) in out.iter_mut().zip(&shape).zip(&stored) {
+                let Some(want) = super::geom::polygon_plane(l) else { continue };
+                if let Some(pl) = st.and_then(|p| Plane::from_map_points(&p).map(|pl| (p, pl))) {
+                    f.points = if pl.1.normal.dot(want.normal) >= 0.0 { pl.0 } else { [pl.0[0], pl.0[2], pl.0[1]] };
+                } else if let Some(p) = super::geom::map_points_for_polygon(l) {
+                    f.points = p;
+                }
+            }
+            return Some(Brush { faces: out, entity: None, group: None, terrain: None, shape: Some(shape) });
+        }
+    }
+    let mut b = Brush { faces: out, entity: None, group: None, terrain: None, shape: None };
     super::geom::drop_unused_faces(&mut b);
     if b.faces.len() < 4 || super::geom::brush_polygons(&b).iter().filter(|p| p.len() >= 3).count() < 4 {
         return None;
     }
     Some(b)
+}
+
+/// The faces' corners when they make an invalid solid (a face not flat, or not convex), turned
+/// counter-clockwise from outside (Hammer stores them the other way; the volume says which).
+fn invalid_shape(corners: &[Vec<Vec3>]) -> Option<Vec<Vec<Vec3>>> {
+    if corners.len() < 4 || corners.iter().any(|c| c.len() < 3) {
+        return None;
+    }
+    let mut c: Vec<Vec<Vec3>> = corners.to_vec();
+    super::geom::shape_problem_eps(&c, super::geom::IMPORT_FLAT_EPS)?;
+    let all: Vec<Vec3> = c.iter().flatten().copied().collect();
+    let m = all.iter().fold(Vec3::ZERO, |a, p| a + *p) * (1.0 / all.len() as f64);
+    let signed: f64 = c.iter().map(|l| (1..l.len() - 1).map(|i| (l[0] - m).dot((l[i] - m).cross(l[i + 1] - m))).sum::<f64>()).sum();
+    if signed < 0.0 {
+        for l in &mut c {
+            l.reverse();
+        }
+    }
+    // (turned the right way, a convex shape with flat faces would have been fine all along)
+    super::geom::shape_problem_eps(&c, super::geom::IMPORT_FLAT_EPS)?;
+    Some(c)
 }
 
 fn valve(u: Vec3, us: f64, v: Vec3, vs: f64, rot: f64, su: f64, sv: f64) -> TexAlign {

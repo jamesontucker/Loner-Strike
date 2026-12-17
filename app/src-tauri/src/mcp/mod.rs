@@ -17,6 +17,7 @@ pub mod conn;
 pub mod debug;
 pub mod editor_tools;
 pub mod parity_tools; // 2.0 (editor parity)
+pub mod extras_tools; // 2.0 (editor extras)
 pub mod hints_tools;
 pub mod practice_tools;
 pub mod coach_tools;

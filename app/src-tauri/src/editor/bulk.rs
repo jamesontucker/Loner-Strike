@@ -206,6 +206,11 @@ pub struct FindSpec {
     pub brushes: Option<Vec<u64>>,
     #[serde(default)]
     pub entities: Option<Vec<u64>>,
+    /// 2.0 (J.A.C.K.'s "rescale"): textures: a new texture of another size keeps the old one's
+    /// size on the face (its scale and shift follow), so a 128 x 128 texture put over a 64 x 64
+    /// one isn't drawn half as big
+    #[serde(default)]
+    pub rescale: bool,
 }
 
 fn yes() -> bool {
@@ -353,6 +358,11 @@ pub fn cmd_replace(doc: &mut MapDocument, h: &mut History, spec: &FindSpec) -> O
                     if spec.matches(&f.texture) {
                         let t = spec.replaced(&f.texture);
                         check_text(Field::Texture, &t)?;
+                        if spec.rescale {
+                            if let (Some(old), Some(new)) = (src.material(&f.texture), src.material(&t)) {
+                                rescale(&mut f.align, (old.width, old.height), (new.width, new.height));
+                            }
+                        }
                         f.texture = t;
                         n += 1;
                     }
@@ -397,6 +407,55 @@ pub fn cmd_replace(doc: &mut MapDocument, h: &mut History, spec: &FindSpec) -> O
     }
     tx.commit(h);
     Ok(n)
+}
+
+/// 2.0: a face's alignment for a texture of another size that keeps the old one's size and
+/// place on the face: a tile is (size x scale) units across, and the shift is in texture pixels.
+pub fn rescale(a: &mut super::doc::TexAlign, old: (u32, u32), new: (u32, u32)) {
+    if old.0 == 0 || old.1 == 0 || new.0 == 0 || new.1 == 0 || old == new {
+        return;
+    }
+    let (ku, kv) = (old.0 as f64 / new.0 as f64, old.1 as f64 / new.1 as f64);
+    a.scale_u *= ku;
+    a.scale_v *= kv;
+    a.u_offset /= ku;
+    a.v_offset /= kv;
+}
+
+/// 2.0: the texture names a replace would put on (to learn their sizes first).
+pub fn replacement_names(doc: &MapDocument, spec: &FindSpec) -> Vec<String> {
+    let mut out: BTreeSet<String> = BTreeSet::new();
+    if spec.field == Field::Texture {
+        for id in find(doc, spec).brushes {
+            for f in doc.brushes[&BrushId(id)].faces.iter().filter(|f| spec.matches(&f.texture)) {
+                out.insert(spec.replaced(&f.texture));
+            }
+        }
+    }
+    out.into_iter().collect()
+}
+
+/// 2.0: the textures a rescaling replace can't rescale (their size isn't known: no WAD here has
+/// them), in plain words; None when every one can.
+pub fn rescale_unknown(doc: &MapDocument, spec: &FindSpec) -> Option<String> {
+    if !spec.rescale || spec.field != Field::Texture {
+        return None;
+    }
+    let mut unknown: BTreeSet<String> = BTreeSet::new();
+    for id in find(doc, spec).brushes {
+        for f in doc.brushes[&BrushId(id)].faces.iter().filter(|f| spec.matches(&f.texture)) {
+            let t = spec.replaced(&f.texture);
+            for name in [f.texture.as_str(), t.as_str()] {
+                if doc.material(name).is_none() {
+                    unknown.insert(name.to_ascii_uppercase());
+                }
+            }
+        }
+    }
+    (!unknown.is_empty()).then(|| {
+        let list: Vec<String> = unknown.into_iter().take(6).collect();
+        format!("Kept the scale where a texture's size isn't known ({}): add its WAD in Map properties to rescale those.", list.join(", "))
+    })
 }
 
 // ---- select similar / touching / inside ----------------------------------------------
@@ -962,7 +1021,7 @@ mod tests {
     fn find_and_replace_textures() {
         let (mut d, bs, _) = sample();
         let mut h = History::default();
-        let spec = FindSpec { field: Field::Texture, find: "crate1".into(), replace: "CRATE2".into(), key: None, whole: true, case: false, brushes: None, entities: None };
+        let spec = FindSpec { field: Field::Texture, find: "crate1".into(), replace: "CRATE2".into(), key: None, whole: true, case: false, brushes: None, entities: None, rescale: false };
         let f = find(&d, &spec);
         assert_eq!(f.brushes, vec![bs[1].0, bs[2].0]);
         assert_eq!(f.count, 7);
@@ -978,16 +1037,62 @@ mod tests {
         assert_eq!(d.brushes[&bs[2]].faces[0].texture, "crUMBe1");
         assert_eq!(d.brushes[&bs[1]].faces[0].texture, "CRATE1");
         // too long a texture name: nothing changes
-        let spec = FindSpec { field: Field::Texture, find: "WALL".into(), replace: "A_VERY_LONG_TEXTURE".into(), key: None, whole: true, case: false, brushes: None, entities: None };
+        let spec = FindSpec { field: Field::Texture, find: "WALL".into(), replace: "A_VERY_LONG_TEXTURE".into(), key: None, whole: true, case: false, brushes: None, entities: None, rescale: false };
         assert!(cmd_replace(&mut d, &mut h, &spec).is_err());
         assert_eq!(d.brushes[&bs[0]].faces[0].texture, "WALL");
+    }
+
+    /// 2.0: rescale on replace keeps a texture's size and place on the face (J.A.C.K.)
+    #[test]
+    fn replacing_with_a_bigger_texture_keeps_its_world_size() {
+        use crate::editor::doc::Material;
+        let (mut d, bs, _) = sample();
+        let mut h = History::default();
+        d.add_material(Material { name: "CRATE1".into(), width: 64, height: 64, wad: None });
+        d.add_material(Material { name: "CRATE_HD".into(), width: 256, height: 128, wad: None });
+        let face = 0;
+        {
+            let a = &mut d.brushes.get_mut(&bs[1]).unwrap().faces[face].align;
+            a.scale_u = 1.0;
+            a.scale_v = 0.5;
+            a.u_offset = 16.0;
+            a.v_offset = 8.0;
+        }
+        let before = d.brushes[&bs[1]].faces[face].clone();
+        // where on the face a texture tile starts and how big it is, in world units
+        let world = |f: &crate::editor::doc::Face, w: f64, hgt: f64| (f.align.scale_u * w, f.align.scale_v * hgt, -f.align.u_offset * f.align.scale_u, -f.align.v_offset * f.align.scale_v);
+        let spec = FindSpec { field: Field::Texture, find: "CRATE1".into(), replace: "CRATE_HD".into(), key: None, whole: true, case: false, brushes: Some(vec![bs[1].0]), entities: None, rescale: true };
+        assert_eq!(rescale_unknown(&d, &spec), None);
+        assert!(cmd_replace(&mut d, &mut h, &spec).unwrap() > 0);
+        let after = d.brushes[&bs[1]].faces[face].clone();
+        assert_eq!(after.texture, "CRATE_HD");
+        assert_eq!(world(&before, 64.0, 64.0), world(&after, 256.0, 128.0));
+        assert_eq!((after.align.scale_u, after.align.scale_v), (0.25, 0.25));
+        // the same pixel lands on the same spot
+        let p = crate::editor::math::v3(40.0, 8.0, 24.0);
+        let (u0, v0) = before.align.uv(p);
+        let (u1, v1) = after.align.uv(p);
+        assert!((u0 / 64.0 - u1 / 256.0).abs() < 1e-9 && (v0 / 64.0 - v1 / 128.0).abs() < 1e-9);
+        // undo puts the scale back too
+        h.undo(&mut d);
+        assert_eq!(d.brushes[&bs[1]].faces[face], before);
+        // without rescale, the scale stays (the texture's drawn at its own size)
+        let plain = FindSpec { rescale: false, ..spec.clone() };
+        cmd_replace(&mut d, &mut h, &plain).unwrap();
+        assert_eq!(d.brushes[&bs[1]].faces[face].align, before.align);
+        h.undo(&mut d);
+        // a texture whose size isn't known keeps its scale, and the note says which
+        let unknown = FindSpec { replace: "NOWHERE".into(), ..spec };
+        assert!(rescale_unknown(&d, &unknown).unwrap().contains("NOWHERE"));
+        cmd_replace(&mut d, &mut h, &unknown).unwrap();
+        assert_eq!(d.brushes[&bs[1]].faces[face].align, before.align);
     }
 
     #[test]
     fn find_and_replace_keys_values_and_classes() {
         let (mut d, _, es) = sample();
         let mut h = History::default();
-        let v = FindSpec { field: Field::Value, find: "door1".into(), replace: "gate".into(), key: Some("target".into()), whole: true, case: true, brushes: None, entities: None };
+        let v = FindSpec { field: Field::Value, find: "door1".into(), replace: "gate".into(), key: Some("target".into()), whole: true, case: true, brushes: None, entities: None, rescale: false };
         assert_eq!(find(&d, &v).entities, vec![es[0].0]);
         assert_eq!(cmd_replace(&mut d, &mut h, &v).unwrap(), 1);
         assert_eq!(d.entities[&es[0]].get("target"), Some("gate"));

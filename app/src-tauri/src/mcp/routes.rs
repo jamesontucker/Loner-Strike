@@ -418,6 +418,16 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/editor/sky"),
     ("GET", "/api/tools/editor/texlights"),
     ("POST", "/api/tools/editor/parity"),
+    // 2.0 (editor extras): background pictures, portals, texture animation, .rmf/.jmf export
+    ("POST", "/api/tools/editor/background"),
+    ("GET", "/api/tools/editor/background/:key"),
+    ("GET", "/api/tools/editor/portals"),
+    ("POST", "/api/tools/editor/portals/load"),
+    ("POST", "/api/tools/editor/portals/clear"),
+    ("GET", "/api/tools/editor/view"),
+    ("POST", "/api/tools/editor/view"),
+    ("GET", "/api/tools/editor/animated"),
+    ("POST", "/api/tools/editor/export-other"),
     ("POST", "/api/tools/compile/install"),
     ("GET", "/api/tools/compile/logs"),
     ("POST", "/api/tools/compile/logs/open"),
@@ -2249,6 +2259,13 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/compile/start",
     "/api/tools/compile/profiles/save", // 2.0 (editor parity): the person's own compile profiles (saving over one asks, above)
     "/api/tools/editor/parity", // 2.0 (editor parity): decal, path chain and texture light edits (undoable)
+    // 2.0 (editor extras): a background picture's settings (undoable), what the views show, the
+    // portals shown, and an export the person saves where they pick (like export-map)
+    "/api/tools/editor/background",
+    "/api/tools/editor/view",
+    "/api/tools/editor/portals/load",
+    "/api/tools/editor/portals/clear",
+    "/api/tools/editor/export-other",
     "/api/tools/demos/clip/cancel",
     "/api/tools/demos/replay",
     "/api/tools/editor/autosave",

@@ -116,8 +116,17 @@ pub fn tidy(p: Vec3) -> Vec3 {
 }
 
 /// Face polygons of a brush, one per face (empty for a face that doesn't touch the solid or
-/// whose points are in a line).
+/// whose points are in a line). An invalid solid (`Brush::shape`) gives its corners as they are
+/// (faces that may not be flat, a solid that may not be convex).
 pub fn brush_polygons(b: &Brush) -> Vec<Polygon> {
+    if let Some(s) = &b.shape {
+        return (0..b.faces.len()).map(|i| s.get(i).cloned().unwrap_or_default()).collect();
+    }
+    plane_polygons(b)
+}
+
+/// The polygons the faces' planes make (what the compiler builds), invalid solids too.
+pub fn plane_polygons(b: &Brush) -> Vec<Polygon> {
     let planes: Vec<Option<Plane>> = b.faces.iter().map(Face::plane).collect();
     let valid: Vec<Plane> = planes.iter().flatten().copied().collect();
     // corners from plane intersections drift (31.999999 for 32): tidied, so bounds, meshes,
@@ -184,6 +193,10 @@ pub enum BrushProblem {
     /// Nothing is left: the planes enclose no space at all.
     Empty,
     NotFinite,
+    /// 2.0 (Triangulate): an invalid solid: a face isn't flat
+    NotFlat(usize),
+    /// 2.0 (Triangulate): an invalid solid: its faces are flat, but it isn't convex
+    NotConvex,
 }
 
 impl BrushProblem {
@@ -196,6 +209,8 @@ impl BrushProblem {
             BrushProblem::Open => "The faces don't close the brush.".into(),
             BrushProblem::Empty => "The faces leave no space inside.".into(),
             BrushProblem::NotFinite => "The brush has coordinates that aren't numbers.".into(),
+            BrushProblem::NotFlat(i) => format!("Face {} isn't flat (an invalid solid from vertex editing). Triangulate splits it into valid brushes.", i + 1),
+            BrushProblem::NotConvex => "It isn't convex (an invalid solid from vertex editing). Triangulate splits it into valid brushes.".into(),
         }
     }
 }
@@ -206,6 +221,13 @@ pub fn validate(b: &Brush) -> Vec<BrushProblem> {
     let mut out = Vec::new();
     if b.faces.iter().any(|f| f.points.iter().any(|p| !p.is_finite())) {
         return vec![BrushProblem::NotFinite];
+    }
+    // an invalid solid: what's wrong with its corners (its planes are only a stand-in)
+    if let Some(s) = &b.shape {
+        if s.iter().flatten().any(|p| !p.is_finite()) {
+            return vec![BrushProblem::NotFinite];
+        }
+        return shape_problem(s).into_iter().collect();
     }
     if b.faces.len() < 4 {
         out.push(BrushProblem::TooFewFaces);
@@ -225,7 +247,7 @@ pub fn validate(b: &Brush) -> Vec<BrushProblem> {
             }
         }
     }
-    let polys = brush_polygons(b);
+    let polys = plane_polygons(b);
     if polys.iter().all(|p| p.is_empty()) {
         out.push(BrushProblem::Empty);
         return out;
@@ -240,6 +262,64 @@ pub fn validate(b: &Brush) -> Vec<BrushProblem> {
         }
     }
     out
+}
+
+/// How far off flat a face's corners may be and still count as flat, for corners this editor
+/// keeps (32-bit files round them a little).
+pub const FLAT_EPS: f64 = 0.01;
+/// The same when reading another editor's file: Hammer's corners drift up to 0.035 units on
+/// real maps (ReGameDLL's test map), J.A.C.K.'s up to 0.2 on brushes that compile as they look
+/// (TWHL vault 6398); a face bent by vertex editing is off by units.
+pub const IMPORT_FLAT_EPS: f64 = 0.25;
+
+/// A polygon's own plane (Newell's normal through its middle; works for corners that aren't
+/// quite flat), with the polygon's winding giving the normal's side. None when it has no area.
+pub fn polygon_plane(poly: &[Vec3]) -> Option<Plane> {
+    if poly.len() < 3 {
+        return None;
+    }
+    let mut n = Vec3::ZERO;
+    for i in 0..poly.len() {
+        let (a, c) = (poly[i], poly[(i + 1) % poly.len()]);
+        n.x += (a.y - c.y) * (a.z + c.z);
+        n.y += (a.z - c.z) * (a.x + c.x);
+        n.z += (a.x - c.x) * (a.y + c.y);
+    }
+    if n.len() < 1e-9 {
+        return None;
+    }
+    Some(Plane::from_point_normal(polygon_center(poly), n.normalized()))
+}
+
+/// How far a polygon's corners are from its own plane at most (0 for a flat face).
+pub fn off_flat(poly: &[Vec3]) -> f64 {
+    match polygon_plane(poly) {
+        None => 0.0,
+        Some(pl) => poly.iter().map(|p| pl.distance(*p).abs()).fold(0.0, f64::max),
+    }
+}
+
+/// What makes a set of face corners an invalid solid: a face that isn't flat, or a solid that
+/// isn't convex (a corner in front of a face's plane). None for a valid convex shape.
+pub fn shape_problem(faces: &[Polygon]) -> Option<BrushProblem> {
+    shape_problem_eps(faces, FLAT_EPS)
+}
+
+/// `shape_problem` with its own tolerance (`IMPORT_FLAT_EPS` for other editors' files).
+pub fn shape_problem_eps(faces: &[Polygon], eps: f64) -> Option<BrushProblem> {
+    for (i, f) in faces.iter().enumerate() {
+        if f.len() >= 3 && off_flat(f) > eps {
+            return Some(BrushProblem::NotFlat(i));
+        }
+    }
+    let all: Vec<Vec3> = faces.iter().flatten().copied().collect();
+    for f in faces {
+        let Some(pl) = polygon_plane(f) else { continue };
+        if all.iter().any(|p| pl.distance(*p) > eps) {
+            return Some(BrushProblem::NotConvex);
+        }
+    }
+    None
 }
 
 pub fn is_valid(b: &Brush) -> bool {
@@ -257,6 +337,10 @@ pub fn drop_unused_faces(b: &mut Brush) -> usize {
         i += 1;
         keep
     });
+    // (an invalid solid's corners stay one list per face)
+    if let Some(s) = &mut b.shape {
+        s.retain(|f| !f.is_empty());
+    }
     before - b.faces.len()
 }
 

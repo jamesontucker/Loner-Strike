@@ -1019,7 +1019,7 @@ fn hull_brush(pts: &[P], tags: &[Tag], g: f64, mut role: impl FnMut(&[Tag]) -> R
         out.push(face);
         roles.push(r);
     }
-    let b = Brush { faces: out, entity: None, group: None, terrain: None };
+    let b = Brush { faces: out, entity: None, group: None, terrain: None, shape: None };
     if let Some(p) = validate(&b).first() {
         return Err(Msg::new("editor.ramp.brokenPiece", "A piece of the ramp came out broken ({{why}}): try fewer pieces, a finer grid or a wider curve.").arg("why", &p.message()).en());
     }
@@ -1308,7 +1308,7 @@ fn shifted(b: &Brush, d: Vec3) -> Brush {
 }
 
 fn bare(b: &Brush) -> Brush {
-    Brush { faces: b.faces.clone(), entity: None, group: None, terrain: None }
+    Brush { faces: b.faces.clone(), entity: None, group: None, terrain: None, shape: None }
 }
 
 /// The ramp's settings as they stand (moved along when the ramp was moved as a whole), and how

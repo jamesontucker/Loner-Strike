@@ -229,6 +229,7 @@ pub fn specs() -> Vec<Spec> {
     .chain(super::class_tools::specs())
     .chain(super::ramp_tools::specs())
     .chain(super::parity_tools::specs()) // 2.0 (editor parity)
+    .chain(super::extras_tools::specs()) // 2.0 (editor extras)
     .collect()
 }
 
@@ -848,7 +849,11 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
                                                                 // 2.0 (editor parity): decals, sky, texture lights, paths, compile profiles
                                                                 None => match super::parity_tools::run(ctx, name, a).await {
                                                                     Some(r) => r,
-                                                                    None => Err(err(format!("Unknown tool: {name}"))),
+                                                                    // 2.0 (editor extras): triangulate, backgrounds, portals, export
+                                                                    None => match super::extras_tools::run(ctx, name, a).await {
+                                                                        Some(r) => r,
+                                                                        None => Err(err(format!("Unknown tool: {name}"))),
+                                                                    },
                                                                 },
                                                             },
                                                         },
