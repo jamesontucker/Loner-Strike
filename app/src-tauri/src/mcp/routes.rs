@@ -2260,11 +2260,11 @@ pub const CHANGES: &[&str] = &[
     "/api/tools/compile/profiles/save", // 2.0 (editor parity): the person's own compile profiles (saving over one asks, above)
     "/api/tools/editor/parity", // 2.0 (editor parity): decal, path chain and texture light edits (undoable)
     // 2.0 (editor extras): a background picture's settings (undoable), what the views show, the
-    // portals shown, and an export the person saves where they pick (like export-map)
+    // portals shown, and an export the person saves where they pick (like export-map); clearing
+    // the portals asks, like the leak line's clear
     "/api/tools/editor/background",
     "/api/tools/editor/view",
     "/api/tools/editor/portals/load",
-    "/api/tools/editor/portals/clear",
     "/api/tools/editor/export-other",
     "/api/tools/demos/clip/cancel",
     "/api/tools/demos/replay",

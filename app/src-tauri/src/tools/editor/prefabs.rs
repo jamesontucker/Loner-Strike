@@ -408,9 +408,12 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
             return;
         }
         match prefab::from_other(doc, &name, &desc) {
-            Ok((frag, mut meta, fixed)) => {
+            Ok((frag, mut meta, fixed, dropped)) => {
                 if fixed > 0 {
                     got.notes.push(format!("{}: {fixed} invalid solid{} triangulated into valid brushes.", meta.name, if fixed == 1 { "" } else { "s" }));
+                }
+                if dropped > 0 {
+                    got.notes.push(format!("{}: {dropped} invalid solid{} couldn't be split into valid brushes and {} left out.", meta.name, if dropped == 1 { "" } else { "s" }, if dropped == 1 { "was" } else { "were" }));
                 }
                 if !tag.is_empty() {
                     meta.tags = prefab::clean_tags(&[tag.clone()]);
@@ -563,6 +566,9 @@ pub fn package(dir: &Path, id: &str, out: &Path, credits: Option<Vec<crate::tool
 
 /// Installs a file the player picked: a package (zip/rar/7z) or a single .map.
 fn install_file(lib: &Path, work: &Path, file: &Path, game_dir: Option<&Path>) -> Result<Value, String> {
+    // (a link picked in the dialog: the kind of file it points to; the dev server's pick is one)
+    let real = std::fs::canonicalize(file).ok().filter(|r| r.is_file()).unwrap_or_else(|| file.to_path_buf());
+    let file = real.as_path();
     let name = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let tmp = crate::sys::make_temp_dir(work, "prefab-").map_err(|e| e.to_string())?;
     let res = (|| {

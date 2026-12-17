@@ -273,18 +273,21 @@ pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<
 /// 2.0: a prefab from another editor's library (Hammer .ol, J.A.C.K. .jol) or a whole .rmf/.jmf:
 /// its document made a prefab like a .map's, named and described as the library had it. Invalid
 /// solids in it (vertex editing there) are triangulated into valid brushes; how many is returned.
-pub fn from_other(mut frag: MapDocument, name: &str, description: &str) -> Result<(MapDocument, PrefabMeta, usize), String> {
+pub fn from_other(mut frag: MapDocument, name: &str, description: &str) -> Result<(MapDocument, PrefabMeta, usize, usize), String> {
     let bent: Vec<super::doc::BrushId> = frag.brushes.iter().filter(|(_, b)| b.shape.is_some()).map(|(i, _)| *i).collect();
-    let mut fixed = 0;
+    let (mut fixed, mut dropped) = (0, 0);
     for id in bent {
         let Some(b) = frag.brushes.remove(&id) else { continue };
-        if let Ok(pieces) = super::triangulate::triangulate(&b) {
-            fixed += 1;
-            for p in pieces {
-                frag.insert_brush(p);
+        match super::triangulate::triangulate(&b) {
+            Ok(pieces) => {
+                fixed += 1;
+                for p in pieces {
+                    frag.insert_brush(p);
+                }
             }
+            // (one that can't be fixed is left out, and said: a prefab must place valid brushes)
+            Err(_) => dropped += 1,
         }
-        // (one that can't be fixed is left out: a prefab must place valid brushes)
     }
     let (frag, mut meta) = from_doc(frag, None, name)?;
     meta.name = clean_text(name, 64);
@@ -292,7 +295,7 @@ pub fn from_other(mut frag: MapDocument, name: &str, description: &str) -> Resul
         meta.name = "Prefab".into();
     }
     meta.description = clean_text(description, 400);
-    Ok((frag, meta, fixed))
+    Ok((frag, meta, fixed, dropped))
 }
 
 /// A prefab from a document (a .map's, or another editor's), with its JSON when it has one.

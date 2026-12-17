@@ -294,7 +294,7 @@ mod tests {
     fn damaged_libraries_say_so_and_keep_what_they_can() {
         let bytes = write_ol("x", &[("A", "", &crate_stack()), ("B", "", &lamp())]);
         // cut short: the directory is gone
-        let e = read_library(&bytes[..bytes.len() - 600]).map(|l| l.prefabs.len());
+        let e = read_library(&bytes[..bytes.len() - 500]).map(|l| l.prefabs.len());
         assert!(matches!(e, Ok(1) | Err(_)), "{e:?}");
         // the first prefab's map broken: it's skipped with why, the second still comes
         let mut bad = bytes.clone();

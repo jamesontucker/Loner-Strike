@@ -232,10 +232,12 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     let mut out = Vec::new();
     let mut faces_corners: Vec<Vec<Vec3>> = Vec::new();
     let mut stored: Vec<Option<[Vec3; 3]>> = Vec::new();
+    let mut file_planes: Vec<Option<Plane>> = Vec::new();
     for f in faces {
         let Some((points, plane)) = face_points(&f, mid) else { continue };
         faces_corners.push(f.verts.iter().map(|p| tidy3(*p)).collect());
         stored.push(f.points.map(|p| [tidy3(p[0]), tidy3(p[1]), tidy3(p[2])]));
+        file_planes.push(f.plane.filter(|p| p.normal.len() > 0.5));
         let align = match (f.align, f.standard) {
             (Some(a), _) => a,
             (None, Some([xs, ys, rot, sx, sy])) => from_standard(plane.normal, xs, ys, rot, sx, sy),
@@ -254,10 +256,14 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
         if shape.len() == out.len() {
             // each face's plane facing the way its corners do (the middle of a dented solid can be
             // in front of a face): Hammer's own three points when it has them, else three corners
-            for ((f, l), st) in out.iter_mut().zip(&shape).zip(&stored) {
+            // (J.A.C.K.'s: the plane it keeps with each face)
+            for (((f, l), st), fp) in out.iter_mut().zip(&shape).zip(&stored).zip(&file_planes) {
                 let Some(want) = super::geom::polygon_plane(l) else { continue };
                 if let Some(pl) = st.and_then(|p| Plane::from_map_points(&p).map(|pl| (p, pl))) {
                     f.points = if pl.1.normal.dot(want.normal) >= 0.0 { pl.0 } else { [pl.0[0], pl.0[2], pl.0[1]] };
+                } else if let Some(pl) = fp {
+                    let pl = if pl.normal.dot(want.normal) >= 0.0 { *pl } else { pl.flipped() };
+                    f.points = map_points_for_plane(&pl);
                 } else if let Some(p) = super::geom::map_points_for_polygon(l) {
                     f.points = p;
                 }

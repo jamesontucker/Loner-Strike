@@ -33,6 +33,7 @@ test.beforeEach(async ({ page }) => {
 test("Triangulate: an invalid solid from the Vertex tool, fixed from Checks and from the tool", async ({ page }) => {
   const errors = consoleErrors(page);
   const X = 2000;
+  await cmd(page, { op: "add_box", min: [X - 128, -128, -16], max: [X + 256, 256, 0], texture: "CRETE3_FLR04" });
   const box = (await cmd(page, { op: "add_box", min: [X, 0, 0], max: [X + 128, 128, 128], texture: "OUT_WALL5" }))!.brushes[0];
   // the Vertex tool on it, with "Allow invalid solids"
   await select(page, { brushes: [box] });
@@ -44,15 +45,18 @@ test("Triangulate: an invalid solid from the Vertex tool, fixed from Checks and 
   expect(refused).toMatch(/dent/);
   await allow.check();
   expect(await ex(page, (s) => s.allowInvalid)).toBe(true);
-  await page.evaluate(([id, x]) => (window as any).__lsEditor.getState().set({ verts: [{ brush: id, p: [x + 128, 128, 128] }] }), [box, X] as const); // eslint-disable-line @typescript-eslint/no-explicit-any
-  // the arrow keys nudge the picked corner (with the setting on: bent faces are allowed)
-  for (const k of ["ArrowLeft", "ArrowLeft", "PageDown", "PageDown", "PageDown", "PageDown"]) {
+  await page.evaluate(([id, x]) => (window as any).__lsEditor.getState().set({ grid: 16, verts: [{ brush: id, p: [x + 128, 128, 128] }] }), [box, X] as const); // eslint-disable-line @typescript-eslint/no-explicit-any
+  // the arrow keys nudge the picked corner (with the setting on: bent faces are allowed): into
+  // the brush, a dent, past where a plain move stops
+  for (const k of ["ArrowLeft", "ArrowLeft", "ArrowLeft", "ArrowDown", "ArrowDown", "ArrowDown", "PageDown", "PageDown", "PageDown", "PageDown"]) {
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.keyboard.press(k);
     await idle(page);
   }
-  await expect.poll(() => st(page, (s) => s.doc.brushes.find((b: { id: number }) => b.id === box)?.invalid ?? false)).toBe(true);
+  await expect.poll(() => page.evaluate((id) => (window as any).__lsEditor.getState().doc.brushes.find((b: { id: number }) => b.id === id)?.invalid ?? false, box)).toBe(true); // eslint-disable-line @typescript-eslint/no-explicit-any
   await lookAt(page, [X + 64, 64, 64], 200);
+  await select(page, { brushes: [box] });
+  await expect(page.getByTestId("triangulate")).toBeEnabled();
   await shot(page, "tri-1-invalid");
   // Checks: "Invalid solid", fix Triangulate
   await menu(page, "View", "Panel: Checks");
@@ -148,7 +152,8 @@ test("Background pictures: behind the Top view, settings, undo, saved with the p
   await expect.poll(() => st(page, (s) => s.doc.editor.backgrounds[0]?.scale)).toBe(4);
   // hidden, then removed (and back with undo)
   await menu(page, "View", "Background pictures…");
-  await dlg.getByTestId("bg-visible").uncheck();
+  // (the box follows the document: set when the app has it)
+  await dlg.getByTestId("bg-visible").click();
   await expect.poll(() => st(page, (s) => s.doc.editor.backgrounds[0].visible)).toBe(false);
   await dlg.getByTestId("bg-remove").click();
   await expect.poll(() => st(page, (s) => s.doc.editor.backgrounds.length)).toBe(0);
@@ -181,6 +186,7 @@ test("Animated textures play in 3D, and the toggled (+A) set shows when asked", 
   const anim = sets.find((s) => s.frames.length >= 3) ?? sets.find((s) => s.frames.length >= 2);
   test.skip(!anim, "the game's WADs have no animated textures");
   const X = 2600;
+  await cmd(page, { op: "add_box", min: [X - 128, -128, -16], max: [X + 512, 256, 0], texture: "CRETE3_FLR04" });
   const box = (await cmd(page, { op: "add_box", min: [X, 0, 0], max: [X + 128, 128, 128], texture: anim!.frames[0] }))!.brushes[0];
   void box;
   await lookAt(page, [X + 64, 64, 64], 220);
@@ -276,21 +282,20 @@ test("Portals: a compile's portal file in the 3D and flat views", async ({ page 
 test("Export for Hammer and J.A.C.K., and an .rmf back in as a prefab", async ({ page }) => {
   test.skip(!SAVE || !PICK, "needs LS_COV_SAVE and LS_COV_PICK (the dev server's file dialogs)");
   await cmd(page, { op: "add_box", min: [5000, 0, 0], max: [5064, 64, 64], texture: "OUT_WALL5" });
-  for (const [label, magic] of [["Export for Hammer (.rmf)…", "RMF"], ["Export for J.A.C.K. (.jmf)…", "JHMF"]] as const) {
+  for (const [label, magic] of [["Export for J.A.C.K. (.jmf)…", "JHMF"], ["Export for Hammer (.rmf)…", "RMF"]] as const) {
     await menu(page, "File", label);
     await idle(page);
-    const bytes = readFileSync(SAVE);
-    expect(bytes.subarray(0, 8).toString("latin1")).toContain(magic);
+    await expect.poll(() => readFileSync(SAVE).subarray(0, 8).toString("latin1")).toContain(magic);
   }
   // the .rmf the export wrote, added to the prefab library (Prefabs > Add from a file…)
-  await menu(page, "File", "Export for Hammer (.rmf)…");
-  await idle(page);
   const rmf = join(tmpdir(), `ls-extras-${process.pid}`, "hammer_bits.rmf");
   mkdirSync(join(tmpdir(), `ls-extras-${process.pid}`), { recursive: true });
   writeFileSync(rmf, readFileSync(SAVE));
   pickFile(rmf);
-  await menu(page, "View", "Panel: Prefabs");
-  await page.getByRole("button", { name: "Add from a file…" }).click();
+  await menu(page, "View", "Content browser");
+  const cb = page.getByRole("region", { name: "Content browser" });
+  await cb.getByRole("tablist", { name: "Content" }).getByRole("tab", { name: "Prefabs" }).click();
+  await cb.getByRole("button", { name: "Add from a file…" }).click();
   await expect.poll(async () => ((await api(page, "/api/tools/editor/prefabs")).prefabs as { name: string }[]).some((p) => p.name === "hammer_bits"), { timeout: 20_000 }).toBe(true);
   await shot(page, "export-1-prefab");
 });

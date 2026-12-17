@@ -1055,9 +1055,11 @@ fn editor_extras_routes_and_tools() {
     for (m, p) in [("GET", "/api/tools/editor/portals"), ("GET", "/api/tools/editor/view"), ("GET", "/api/tools/editor/animated"), ("GET", "/api/tools/editor/background/0123456789abcdef")] {
         assert_eq!(routes::policy(m, p, &json!({})), routes::Policy::Read, "{m} {p}");
     }
-    for p in ["/api/tools/editor/background", "/api/tools/editor/view", "/api/tools/editor/portals/load", "/api/tools/editor/portals/clear", "/api/tools/editor/export-other"] {
+    for p in ["/api/tools/editor/background", "/api/tools/editor/view", "/api/tools/editor/portals/load", "/api/tools/editor/export-other"] {
         assert_eq!(routes::policy("POST", p, &json!({})), routes::Policy::Change, "{p}");
     }
+    // (forgetting the portals asks, as the leak line's clear does)
+    assert!(matches!(routes::policy("POST", "/api/tools/editor/portals/clear", &json!({})), routes::Policy::Ask(_)));
     let tools = super::catalog::specs();
     for (name, read) in [("editor_portals", true), ("editor_animated", true), ("editor_triangulate", false), ("editor_background", false), ("editor_view", false), ("editor_export", false)] {
         let s = tools.iter().find(|s| s.name == name).unwrap_or_else(|| panic!("{name}"));

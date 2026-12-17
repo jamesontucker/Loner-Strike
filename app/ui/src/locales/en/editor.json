@@ -2104,7 +2104,7 @@
     "bg": {
       "title": "Background pictures",
       "subtitle": "A picture behind a flat view to build over, like a floor plan or a screenshot. It's saved with the project and isn't part of the map.",
-      "footer": "Each change can be undone (Ctrl+Z).",
+      "footer": "Each change can be undone.",
       "whichView": "Which view",
       "view": {
         "top": "Top",

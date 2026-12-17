@@ -1,6 +1,6 @@
 // Parity A: the Vertex tool's extra actions in the tool bar: Merge corners (the picked corners
 // of a brush become one) and how to split an edge or a face.
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { mergePickedCorners } from "./extrude";
 import { useEditor } from "./store";
 import { pickedInvalid, setAllowInvalid, triangulate, useExtras } from "./extrasStore";
@@ -17,11 +17,11 @@ export function VertexActions() {
   const can = [...counts.values()].some((n) => n >= 2);
   // 2.0: J.A.C.K.'s way: moves may bend faces (an invalid solid), then Triangulate fixes it
   const allow = useExtras((s) => s.allowInvalid);
-  const doc = useEditor((s) => s.doc);
-  const sel = useEditor((s) => s.sel.brushes);
-  const invalid = doc ? pickedInvalid() : [];
+  // (asked again whenever the map's invalid solids or the picks change)
+  const invalidIds = useEditor((s) => (s.doc?.brushes ?? []).filter((b) => b.invalid).map((b) => b.id).join(","));
+  const picked = useEditor((s) => s.sel.brushes.join(",") + "|" + s.verts.map((v) => v.brush).join(","));
+  const invalid = useMemo(() => pickedInvalid(), [invalidIds, picked]); // eslint-disable-line react-hooks/exhaustive-deps
   const [tri, setTri] = useState(false);
-  void sel;
   return (
     <>
       <label className="editor-check" title={tr("editor:vertexActions.allowInvalidTip")}>

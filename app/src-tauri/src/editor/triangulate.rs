@@ -354,8 +354,9 @@ pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
             break;
         }
     }
-    // the pieces fill what the solid did
-    let want = polygons_volume(&brush_polygons(b));
+    // the pieces fill what the solid did (its surface as cut into triangles here: a bent face's
+    // two ways of folding enclose different volumes)
+    let want: f64 = tris.iter().map(|t| t.p[0].dot(t.p[1].cross(t.p[2])) / 6.0).sum();
     let got: f64 = pieces.iter().map(brush_volume).sum();
     if want > 0.0 && (got - want).abs() > 0.01 * want + 1.0 {
         return Err(tangled());
@@ -432,8 +433,11 @@ mod tests {
     fn a_corner_pushed_in_splits_into_valid_brushes_filling_the_same_space() {
         // the top corner pushed down into the cube: a dent (not convex), three faces bent
         let b = dented(v3(64.0, 64.0, 64.0), v3(48.0, 48.0, 32.0));
-        let want = polygons_volume(&brush_polygons(&b));
+        // (the volume its surface encloses as triangulated: each bent face folded the convex way
+        // where it can be)
+        let want: f64 = surface(&b).unwrap().iter().map(|t| t.p[0].dot(t.p[1].cross(t.p[2])) / 6.0).sum();
         assert!(want > 0.0 && want < 64.0f64.powi(3));
+        assert!(want > 0.9 * polygons_volume(&brush_polygons(&b)));
         let out = triangulate(&b).unwrap();
         assert!(out.len() >= 2 && out.len() <= 8, "{}", out.len());
         assert!(out.iter().all(is_valid));
