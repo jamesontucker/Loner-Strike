@@ -413,7 +413,7 @@ new Float:g_KysAt                           // the last "kys" a bot went along w
 new bool:g_KysDone[33]
 new g_AiAction[33][12]                      // what the model said the bot should do
 new g_AiCan[33][96]                         // the trained model's [can] list when it was asked (" follow hold ...")
-new g_AiAsked[33][128]                      // the line it answers, as that person typed it
+new g_AiAsked[33][LANG_LINE]                // the line it answers, as that person typed it (or a bot's whole line)
 new g_AiFact[33][FACTS_N]                   // its facts when it was asked (model_check_facts)
 // how people play, for the bots to notice: awp kills this map, standing still since,
 // bunnyhops seen, kills this round, the last thing said about them (a bit per kind)
@@ -468,12 +468,17 @@ new g_pOrders, g_pOrdersWait, g_pOrdersVeto
 new g_AiSock[33], g_AiState[33]     // state: 0 none, 1 connecting, 2 waiting for the answer
 new Float:g_AiStart[33], g_AiUser[33], g_AiHuman[33], g_AiHumanUser[33], bool:g_AiTeam[33], Float:g_AiExtra[33], g_AiRound[33]
 new g_AiLine[33] = { -1, ... }, g_AiTurn[33] = { -1, ... }   // the person's line the model's answer is to, and its turn (ack_turn)
+// (g_AiFallbackLang: the written line's language, as pick_line chose it - it's queued in that language, not whichever
+// was picked last by then)
+new g_AiFallbackLang[33]
 new g_AiFallback[33][LANG_LINE], g_AiSection[33][32], g_AiReq[33][4096], g_AiSent[33], g_AiResp[33][4096], g_AiGot[33]
 new g_Round                         // counts rounds, so an answer from last round is dropped
-new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat
+new g_Hist[HIST][100], g_HistTeam[HIST], g_HistPos, g_HistCount   // recent chat (the app's: its start, cut on a letter)
 // ...and the same lines as the trained model's prompt shows them: who said it (no clan tag),
 // to whom ("all", "team" or a name), typed dead, by a bot, by voice, in which round
-new g_HistWho[HIST][32], g_HistTo[HIST][32], g_HistText[HIST][100], bool:g_HistDead[HIST], bool:g_HistBot[HIST]
+// (the whole line, as long as a bot's line can be: "say that again" repeats it, and the filters read all of it; the
+// prompt shows its start, as before: hist_shown)
+new g_HistWho[HIST][32], g_HistTo[HIST][32], g_HistText[HIST][LANG_LINE], bool:g_HistDead[HIST], bool:g_HistBot[HIST]
 new bool:g_HistVoice[HIST], g_HistRound[HIST], g_HistId[HIST]
 // the trained model (gm_ai_model): which kind of request each bot has out (0 the app's, 1
 // the model's), tries (a repeat is asked again once), where the seed sits in the request,
@@ -492,6 +497,8 @@ new g_pAiModelFmt                            // the prompt layout the model was 
 #define WAIT_SAMPLES 24
 new Float:g_WaitT[WAIT_SAMPLES], g_WaitN, g_WaitPos
 new g_AiKind[33], g_AiTries[33], g_AiSeedAt[33], g_AiPrompt[33][1700], Float:g_AiT0[33], g_AiFirst[33][LANG_LINE]
+// (the first answer failed the coherence gate: a second try that comes too late gives the written line, never that one)
+new bool:g_AiFirstUnsure[33]
 new g_LastGun[33][12]               // the gun each bot last had (the dead still "have" theirs)
 // the [game] line stays the same for a whole phase (freeze, live, after a plant, round over),
 // so llama-server can keep it cached: g_GameStamp moves on at each, the line is made once per
@@ -505,7 +512,7 @@ new g_WarmedFor[33][400], g_WarmNext
 // keeps each bot's warmed start in its own slot; 2 leans on llama-server's RAM cache (--cache-ram)
 #define MODEL_SLOTS clamp(get_pcvar_num(g_pAiSlots), 1, 32)
 #define TASK_WARM 2100000
-new g_HumanMsg[128]                 // what the person typed, as they typed it
+new g_HumanMsg[LANG_LINE]           // what the person typed (or said: a voice line can be longer), as they typed it
 new g_LineLang                      // the language the line was said in (understand): 0 English
 new g_LastOrder[33][128], Float:g_LastOrderAt[33]
 // (... and whether it's sure: the matching read the whole line itself. An order the model gave, or one read in a line the
@@ -520,7 +527,7 @@ new g_HeardMsg[192]                 // the same as the rest reads it: lowercase,
 // (round 3) a line to a bot that was still answering someone: it waits for that bot (one per person)
 #define TASK_DEFER 8830
 #define DEFER_MAX  10.0
-new g_DeferText[33][128], bool:g_DeferTeam[33], bool:g_DeferTyped[33], bool:g_DeferTest[33], g_DeferUser[33], g_DeferTo[33]
+new g_DeferText[33][LANG_LINE], bool:g_DeferTeam[33], bool:g_DeferTyped[33], bool:g_DeferTest[33], g_DeferUser[33], g_DeferTo[33]
 new Float:g_DeferAt[33], bool:g_Replaying, bool:g_LineTeam, bool:g_LineTyped
 // (which parts of the line waited, so only those are read again: "everyone follow me and drop me an awp" with the follow
 // waiting doesn't drop a second gun) g_DeferLine: its serial; g_DeferIt: the intent that waited at each place in the line
@@ -1624,7 +1631,7 @@ order_find(const msg[], pos, const from[], const bool:prot[], &mlen, num[], nlen
 		if ((msg[s] & 0xC0) == 0x80 || (!cjk_start && order_wordy(msg, s - 1)) || (!cjk_end && order_wordy(msg, eend)))
 			continue
 		new bool:taken
-		for (new k = s; k < eend; k++)
+		for (new k = s; k < eend && k < LANG_LINE * 2; k++)
 			if (prot[k])
 				taken = true
 		if (!taken)
@@ -1637,7 +1644,7 @@ order_find(const msg[], pos, const from[], const bool:prot[], &mlen, num[], nlen
 lang_hits(const msg[], l, const bool:pairs[PAIR_KEYS])
 {
 	new score, from[ORDER_LEN], num[8], mlen
-	static bool:none[256]
+	static bool:none[LANG_LINE * 2]
 	if (g_OrdKey[l] == Invalid_Array)
 		return 0
 	// (Chinese, Japanese and Korean phrases can't be in a line without a three-byte letter)
@@ -1904,7 +1911,7 @@ understand(id, msg[], len)
 understand_read(id, msg[], len)
 {
 	utf8_lower(msg, len)
-	new folded[192]
+	new folded[LANG_LINE]
 	copy(folded, charsmax(folded), msg)
 	utf8_fold(folded, charsmax(folded))
 	// ("simon" is Spanish for yes)
@@ -1926,7 +1933,8 @@ understand_read(id, msg[], len)
 // Turkish İ -> i), Cyrillic (А-Я, Ё, Ukrainian Є І Ї Ґ). Anything else is copied as it is, whole
 utf8_lower(s[], len)
 {
-	new out[256], k, i
+	static out[LANG_LINE * 2]
+	new k, i
 	while (s[i] && k < charsmax(out) - 4 && k < len)
 	{
 		new c = s[i] & 0xFF
@@ -2024,6 +2032,8 @@ utf8_lower(s[], len)
 	}
 	out[k] = 0
 	copy(s, len, out)
+	// (a letter that didn't fit whole: not half of it)
+	ls_utf8_trim(s)
 }
 
 // Whether a string is whole UTF-8 (no letter cut in half, no stray byte)
@@ -2106,7 +2116,8 @@ utf8_fold(s[], len)
 	static const L1[] = "aaaaaa.ceeeeiiiidnooooo.ouuuuyty"
 	static const VI[] = "aabbbbbbccddddddddddeeeeeeeeeeffgghhhhhhhhhhiiiikkkkkkllllllllmmmmmmnnnnnnnnoooooooopppprrrrrrrrssssssssssttttttttuuuuuuuuuuvvvvwwwwwwwwwwxxxxyyzzzzzzhtwy......aaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeeeeeeeeeeiiiioooooooooooooooooooooooouuuuuuuuuuuuuuyyyyyyyy......"
 	static const LA[] = "aaaaaaccccccccddddeeeeeeeeeegggggggghhhhiiiiiiiii...jjkkkllllllllllnnnnnnnnnoooooo..rrrrrrssssssssttttttuuuuuuuuuuuuwwyyyzzzzzzs"
-	new out[256], k, i
+	static out[LANG_LINE * 2]
+	new k, i
 	while (s[i] && k < charsmax(out) - 2 && k < len)
 	{
 		new c = s[i] & 0xFF
@@ -2212,10 +2223,11 @@ orders_translate(msg[], len, l)
 	new n = ord_count(l)
 	if (!n)
 		return
-	static bool:prot[256], bool:np[256]
+	// (a model line put in English can be twice its LANG_LINE: banned_said)
+	static bool:prot[LANG_LINE * 2], bool:np[LANG_LINE * 2], out[LANG_LINE * 2], head[LANG_LINE * 2]
 	for (new k = 0; k < sizeof prot; k++)
 		prot[k] = false
-	new from[ORDER_LEN], to[ORDER_LEN], out[256], num[8], mlen
+	new from[ORDER_LEN], to[ORDER_LEN], num[8], mlen
 	for (new i = 0; i < n; i++)
 	{
 		ord_from(l, i, from, charsmax(from))
@@ -2231,7 +2243,7 @@ orders_translate(msg[], len, l)
 			if (num[0])
 				replace_string(eng, charsmax(eng), "#", num)
 			// " eng " in place of the phrase (spaces keep it apart from Chinese around it)
-			new head[256], pre = (s > 0 && msg[s - 1] != ' ') ? 1 : 0, post = (msg[eend] && msg[eend] != ' ') ? 1 : 0
+			new pre = (s > 0 && msg[s - 1] != ' ') ? 1 : 0, post = (msg[eend] && msg[eend] != ' ') ? 1 : 0
 			copy(head, min(s, charsmax(head)), msg)
 			formatex(out, charsmax(out), "%s%s%s%s%s", head, pre ? " " : "", eng, post ? " " : "", msg[eend])
 			// what's protected moves with the text: the head as it was, the English, the rest
@@ -2249,6 +2261,8 @@ orders_translate(msg[], len, l)
 			for (new q = 0; q < sizeof np; q++)
 				prot[q] = np[q]
 			copy(msg, len, out)
+			// (no room for all of it: never half a letter at the end)
+			ls_utf8_trim(msg)
 			pos = s + pre + el
 		}
 	}
@@ -2906,6 +2920,11 @@ public botvoice_typed(id, const text[], team)
 // part after the game's 0.66 s between lines. Shown to the living as dead chat the same way.
 
 new Float:g_TypeFree[33]      // when each bot may type its next line (bot_type)
+// The parts a line is typed in at most (bot_type). A part that isn't the last takes more than half the room (say_split),
+// and the smallest room is 52 bytes (Condition Zero team chat with a spelled-out place), so a line of LANG_LINE - 1
+// bytes needs 10 at the very worst (a Russian or Chinese line of 255 bytes: 5 to 6). The line's own length is what
+// keeps a bot from flooding the chat; this only stops a runaway
+#define TYPE_PARTS 10
 
 // The bytes of a line the game's say keeps for this bot now
 say_room(id, bool:team)
@@ -2921,6 +2940,7 @@ say_room(id, bool:team)
 	return 125 - f
 }
 
+// (ReGameDLL's cvars are mp_location_area_info and mp_chat_loc_fallback; the unprefixed names are read too)
 bool:place_chat()
 {
 	static bool:read, bool:cz, p
@@ -2930,17 +2950,26 @@ bool:place_chat()
 		new mod[16]
 		get_modname(mod, charsmax(mod))
 		cz = bool:equali(mod, "czero")
-		p = get_cvar_pointer("location_area_info")
+		p = get_cvar_pointer("mp_location_area_info")
+		if (!p)
+			p = get_cvar_pointer("location_area_info")
 	}
 	return cz || (p && get_pcvar_num(p) >= 2)
 }
 
+// The spelled-out place format: ReGameDLL's default is on (1), so only a cvar that's there and set to 0 is off
+// (and a game without it gets the smaller room, which never cuts a line)
 bool:loc_fallback()
 {
-	static p = -1
-	if (p < 0)
-		p = get_cvar_pointer("chat_loc_fallback")
-	return p > 0 && get_pcvar_num(p) != 0
+	static bool:read, p
+	if (!read)
+	{
+		read = true
+		p = get_cvar_pointer("mp_chat_loc_fallback")
+		if (!p)
+			p = get_cvar_pointer("chat_loc_fallback")
+	}
+	return !p || get_pcvar_num(p) != 0
 }
 
 // `text` cut to at most `room` bytes - at the last space in its second half, else on a letter's edge -
@@ -2965,7 +2994,8 @@ bool:say_split(text[], room, rest[], restlen)
 	return rest[0] != 0
 }
 
-// Types a line in the parts the game's chat keeps whole (three at most); a dead bot's shown to the living too.
+// Types a line in the parts the game's chat keeps whole, as many as it takes (TYPE_PARTS at most: Condition Zero's team
+// chat with a place keeps 52 bytes, and a Russian or Chinese line can be 255); a dead bot's shown to the living too.
 // The game drops a player's line said within 0.66 s of their last one (Host_Say), so a line comes no sooner
 // than 0.7 s after this bot's last (a part still to come counts): it waits its turn instead of being lost.
 bot_type(id, const text[], bool:team, part = 0)
@@ -2979,7 +3009,17 @@ bot_type(id, const text[], bool:team, part = 0)
 	}
 	new line[LANG_LINE], rest[LANG_LINE]
 	copy(line, charsmax(line), text)
-	new bool:more = say_split(line, say_room(id, team), rest, charsmax(rest)) && part < 2
+	// (never half a letter: a line cut short somewhere on its way)
+	ls_utf8_trim(line)
+	new bool:more = say_split(line, say_room(id, team), rest, charsmax(rest))
+	// (past the last part the rest isn't typed - the line ends on a word, never half a letter - and the log says so)
+	if (more && part >= TYPE_PARTS - 1)
+	{
+		more = false
+		new bn[32]
+		get_user_name(id, bn, charsmax(bn))
+		log_amx("[botchat] type cut: %s's line had more than %d parts (room %d), not typed: ^"%s^"", bn, TYPE_PARTS, say_room(id, team), rest)
+	}
 	engclient_cmd(id, team ? "say_team" : "say", line)
 	if (!is_user_alive(id) && dead_chat_on())
 		dead_chat(id, line, team)
@@ -7037,11 +7077,14 @@ bool:weak_section(const section[])
 }
 
 // What people type, made easier to match: lowercase, "heyyy" -> "hey", "ggggg" -> "gg"
-normalize(msg[])
+normalize(msg[], len = 127)
 {
 	strtolower(msg)
-	new out[128], k
-	for (new i = 0; msg[i] && k < charsmax(out); i++)
+	// (len: the buffer's room - a player's line fits 127; a model line put in English (banned_said) needs more)
+	static out[LANG_LINE * 2]
+	new k
+	len = min(len, charsmax(out))
+	for (new i = 0; msg[i] && k < len; i++)
 	{
 		new c = msg[i]
 		new run = 1
@@ -7052,7 +7095,7 @@ normalize(msg[])
 		if (run >= 3)
 		{
 			out[k++] = c
-			if (contain("oelstfpmg", fmt("%c", c)) != -1 && k < charsmax(out))
+			if (contain("oelstfpmg", fmt("%c", c)) != -1 && k < len)
 				out[k++] = c
 			i += run - 1
 			continue
@@ -7060,13 +7103,13 @@ normalize(msg[])
 		out[k++] = c
 	}
 	out[k] = 0
-	copy(msg, 127, out)
-	slang(msg)
+	copy(msg, len, out)
+	slang(msg, len)
 }
 
 // Text-speak and common typos, as the words people mean ("u" -> "you", "plz" -> "please",
 // "wehre" -> "where"); apostrophes go ("where's" -> "wheres")
-slang(msg[])
+slang(msg[], len = 127)
 {
 	static const FROM[][] = { "u", "yu", "ur", "urself", "r", "plz", "pls", "plox", "wat", "wut", "wot", "wats", "wuts",
 		"k", "kk", "okk", "okay", "thx", "thnx", "thanx", "bc", "cuz", "coz", "cos", "gimme", "lemme", "wanna", "gonna",
@@ -7078,8 +7121,10 @@ slang(msg[])
 		"the", "what", "where", "where", "where", "where", "how", "money", "money", "health", "follow", "follow", "follow", "cover",
 		"wait", "wait", "hold", "jump", "spray", "spray", "people", "something", "everyone", "someone", "anyone", "no one", "where did",
 		"and", "he is", "they are", "weapon", "weapon", "weapon", "yes", "yes", "yes" }
-	new out[128], k, word[24]
-	for (new i = 0; msg[i] && k < charsmax(out); )
+	static out[LANG_LINE * 2]
+	new k, word[24]
+	len = min(len, charsmax(out))
+	for (new i = 0; msg[i] && k < len; )
 	{
 		if (msg[i] == 39)
 		{
@@ -7105,10 +7150,12 @@ slang(msg[])
 				copy(word, charsmax(word), TO[f])
 				break
 			}
-		k += copy(out[k], charsmax(out) - k, word)
+		k += copy(out[k], len - k, word)
 	}
 	out[k] = 0
-	copy(msg, 127, out)
+	copy(msg, len, out)
+	// (a line that grew past its room: never half a letter at the end)
+	ls_utf8_trim(msg)
 }
 
 // The words in a player's name people would call them by, lowercase: "[XyZ] xX_eLiTe_Xx" ->
@@ -7993,6 +8040,8 @@ bool:answer(bot, const what[], human, bool:team, Float:extra, bool:quiet = false
 		// (the model's answer, when it comes, is to this line, in this turn: ai_finish)
 		g_AiLine[bot] = line
 		g_AiTurn[bot] = turn
+		// (the written line's language went with the ask: g_AiFallbackLang; it isn't another bot's next line's)
+		g_PickLang = 0
 		clear_state()
 		return true
 	}
@@ -18988,12 +19037,20 @@ voice_name(id, msg[])
 #define ORDERS_REQ 900
 new g_OrdSock[33], g_OrdSent[33], Float:g_OrdAt[33], g_OrdUser[33]
 new g_OrdReq[33][ORDERS_REQ], g_OrdGot[33][320]
-new g_OrdSaid[33][128], g_OrdMsg[33][192]   // as said, and as the matching read it
+new g_OrdSaid[33][LANG_LINE], g_OrdMsg[33][192]   // as said, and as the matching read it
 new g_OrdLine[33]                           // its serial (g_LineSerial): read on once the model's answered, it's still that line
 // (looked for every 0.05 s: set_task can't go below 0.1 s - AMXX raises anything shorter to 0.1 - so the server's
 // frames drive it, fw_poll_frame: a line's order is read 25 ms sooner on average, a frame with nothing asked costs one check)
 #define POLL_EVERY 0.05
 new bool:g_OrdPoll[33], bool:g_AiPoll[33], bool:g_PollAny, Float:g_PollNext
+new g_PollTestAt, g_PollTestFor     // (the selftest: when the sweep reaches slot At, a model ask starts for slot For)
+
+// A model ask is out for this bot: the frame poll looks at it (from the next sweep on, when one is under way)
+poll_ai(bot)
+{
+	g_AiPoll[bot] = g_PollAny = true
+}
+
 new bool:g_OrdPart[33], bool:g_OrdTeam[33], bool:g_OrdTyped[33], bool:g_OrdTest[33]
 new bool:g_OrdDone                          // (a line that has been asked about, going on)
 new bool:g_OrdTalk                          // (... as talk: the model's sure it's no order)
@@ -19025,9 +19082,14 @@ public fw_poll_frame()
 	if (now < g_PollNext)
 		return FMRES_IGNORED
 	g_PollNext = now + POLL_EVERY
+	// (a request started during the sweep - an answer below makes a bot ask the model, model_send / orders_send -
+	// sets g_PollAny again itself, for a slot already passed too: so it's cleared before, and only ever set after)
+	g_PollAny = false
 	new bool:any
 	for (new i = 1; i <= MaxClients; i++)
 	{
+		if (i == g_PollTestAt && g_PollTestFor)
+			poll_ai(g_PollTestFor)
 		if (g_OrdPoll[i])
 		{
 			if (g_OrdSock[i] > 0)
@@ -19044,7 +19106,8 @@ public fw_poll_frame()
 		}
 		any = any || g_OrdPoll[i] || g_AiPoll[i]
 	}
-	g_PollAny = any
+	if (any)
+		g_PollAny = true
 	return FMRES_IGNORED
 }
 
@@ -19889,6 +19952,16 @@ ai_init()
 		filter_init()
 }
 
+// A history line as the trained model's prompt shows it: its first 99 bytes, as the prompt was sized and trained
+// with, cut on a letter (half a letter is broken UTF-8 in the request's JSON)
+hist_shown(i)
+{
+	new out[100]
+	copy(out, charsmax(out), g_HistText[i])
+	ls_utf8_trim(out)
+	return out
+}
+
 // Something said in chat, for the history the model sees (team: 0 everyone, 1 or 2 that team).
 // to: who it was said to (0 everyone or the team, -1 whoever it names)
 hist_add(id, const text[], team, to = 0, bool:voice = false)
@@ -19896,6 +19969,7 @@ hist_add(id, const text[], team, to = 0, bool:voice = false)
 	new name[32]
 	get_user_name(id, name, charsmax(name))
 	formatex(g_Hist[g_HistPos], charsmax(g_Hist[]), "%s: %s", name, text)
+	ls_utf8_trim(g_Hist[g_HistPos])
 	g_HistTeam[g_HistPos] = team
 	new h = g_HistPos
 	model_name(id, g_HistWho[h], charsmax(g_HistWho[]))
@@ -20024,7 +20098,7 @@ bool:ai_lang_ok(bot, human)
 // the order tables' phrases and words); -1 when nothing in it tells ("ok", "gg", a name)
 reply_lang(const text[])
 {
-	new low[192], folded[192]
+	new low[LANG_LINE], folded[LANG_LINE]
 	copy(low, charsmax(low), text)
 	utf8_lower(low, charsmax(low))
 	copy(folded, charsmax(folded), low)
@@ -20054,24 +20128,29 @@ bool:banned_said(bot, const text[], cat[], len, bool:harsh)
 	new l = speak_lang(bot, g_AiHuman[bot])
 	if (l <= 0 || l >= LS_LANGS)
 		return false
-	new m[192]
+	// (room for the whole line put in English: "убей себя" -> "kill yourself", a Chinese phrase of 6 bytes
+	// -> 12 or more)
+	new m[LANG_LINE * 2]
 	copy(m, charsmax(m), text)
 	utf8_lower(m, charsmax(m))
 	if (lang_latin(l))
 		utf8_fold(m, charsmax(m))
 	orders_translate(m, charsmax(m), l)
-	normalize(m)
+	normalize(m, charsmax(m))
 	return banned(m, cat, len, harsh)
 }
 
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
 {
+	// (the written line's language: pick_line's, just now)
+	new wlang = g_PickLang
 	// the trained model, when it's set up, in place of the app's
 	if (model_on())
 	{
-		if (!ai_lang_ok(bot, human))
+		if (!ai_lang_ok(bot, human) || !model_ask(bot, human, written, section, team, extra))
 			return false
-		return model_ask(bot, human, written, section, team, extra)
+		g_AiFallbackLang[bot] = wlang
+		return true
 	}
 	// (the app's model: told the language the bot answers in, it answers in it, or leaves it to the
 	// written line when its model doesn't write that one; a language whose distress lines aren't
@@ -20295,6 +20374,7 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	g_AiExtra[bot] = extra
 	g_AiRound[bot] = g_Round
 	copy(g_AiFallback[bot], charsmax(g_AiFallback[]), written)
+	g_AiFallbackLang[bot] = wlang
 	copy(g_AiSection[bot], charsmax(g_AiSection[]), section)
 	copy(g_AiAsked[bot], charsmax(g_AiAsked[]), g_HumanMsg)
 	set_task(0.1, "task_ai_poll", TASK_AI + bot, _, _, "b")
@@ -20336,13 +20416,23 @@ ai_finish(bot, const said[])
 	g_CurLine = pl
 }
 
+// The language a model ask's answer is queued in (queue() reads g_PickLang): the written line's own, kept with the ask
+// (g_AiFallbackLang) - by now pick_line has picked for other bots and queue() has put g_PickLang back to English, and
+// the line would be voiced, filled ("man", "lol") and answered in English; a line picked again just now (repicked)
+// has its own already; the model's own text is in the language the bot speaks (queue: raw)
+ai_queue_lang(bot, bool:raw, bool:repicked)
+{
+	if (!raw && !repicked)
+		g_PickLang = g_AiFallbackLang[bot]
+}
+
 ai_finish_in(bot, const said[], line, turn)
 {
 	new bool:stale = ai_stale(bot)
 	ai_close(bot)
 	if (stale)
 		return
-	new text[LANG_LINE], bool:raw = said[0] != 0
+	new text[LANG_LINE], bool:raw = said[0] != 0, bool:repicked
 	copy(text, charsmax(text), raw ? said : g_AiFallback[bot])
 	// (it was given an order while the model wrote: the newer one stands, and this line's moot)
 	if (raw && g_AiAction[bot][0] && g_ReqAct[bot] && g_ReqSetAt[bot] > g_AiStart[bot])
@@ -20384,6 +20474,7 @@ ai_finish_in(bot, const said[], line, turn)
 		{
 			text[0] = 0
 			raw = false
+			repicked = true
 			g_CtxOther = g_AiHuman[bot]
 			if (sec[0] && sec[0] != '-')
 				pick_line(bot, sec, text, charsmax(text), true)
@@ -20406,6 +20497,7 @@ ai_finish_in(bot, const said[], line, turn)
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 0.3, 0.8) - spent, 0.1)
 	else
 		delay = floatmax(g_AiExtra[bot] + typing_time(text, 1.2, 3.0) - spent, 0.3)
+	ai_queue_lang(bot, raw, repicked)
 	queue(bot, g_AiHuman[bot], text, 1, g_AiTeam[bot], delay, g_AiSection[bot], g_AiQuiet[bot], raw, 0, line, ack ? turn : -1)
 	if (!raw)
 	{
@@ -20509,9 +20601,12 @@ public task_ai_poll(task)
 	if (get_gametime() - g_AiStart[bot] > (g_AiKind[bot] ? model_wait() + ((model_fmt() >= 9 && (equal(g_AiSection[bot], "r_story")
 		|| equal(g_AiSection[bot], "r_life"))) ? 1.5 : 0.0) : AI_TIMEOUT))
 	{
-		// (a second try that's too late: the first answer, repeat or not)
 		if (g_AiKind[bot])
-			model_done(bot, g_AiFirst[bot], g_AiFirst[bot][0] ? "model-late2" : "timeout")
+		{
+			new line[LANG_LINE], how[16]
+			model_late(bot, line, charsmax(line), how, charsmax(how))
+			model_done(bot, line, how)
+		}
 		else
 			ai_finish(bot, "")
 		return
@@ -20574,7 +20669,7 @@ ai_parse(bot)
 	}
 	static resp[1536]
 	copy(resp, charsmax(resp), g_AiResp[bot])
-	new said[128]
+	new said[LANG_LINE]
 	if (equal(resp, "HTTP/1.", 7) && str_to_num(resp[9]) == 200)
 	{
 		new body = contain(resp, "^r^n^r^n")
@@ -21548,7 +21643,7 @@ model_memory_line(bot, const idx[], n, window, out[], len, what = 0, human = 0)
 	{
 		add(out, len, parts++ ? " ^xC2;^xB7; you said: " : "you said: ")
 		for (new j = ns - 1; j >= 0; j--)
-			add(out, len, fmt("%s^"%s^"", j == ns - 1 ? "" : " / ", g_HistText[said[j]]))
+			add(out, len, fmt("%s^"%s^"", j == ns - 1 ? "" : " / ", hist_shown(said[j])))
 	}
 	// promises from this round or the last
 	new pr[2], np
@@ -21571,12 +21666,12 @@ model_memory_line(bot, const idx[], n, window, out[], len, what = 0, human = 0)
 			if (equal(g_HistWho[i], me))
 			{
 				if (equal(g_HistTo[i], "all") || equal(g_HistTo[i], "team"))
-					add(out, len, fmt("you: ^"%s^"", g_HistText[i]))
+					add(out, len, fmt("you: ^"%s^"", hist_shown(i)))
 				else
-					add(out, len, fmt("you>%s: ^"%s^"", g_HistTo[i], g_HistText[i]))
+					add(out, len, fmt("you>%s: ^"%s^"", g_HistTo[i], hist_shown(i)))
 			}
 			else
-				add(out, len, fmt("%s>you: ^"%s^"", g_HistWho[i], g_HistText[i]))
+				add(out, len, fmt("%s>you: ^"%s^"", g_HistWho[i], hist_shown(i)))
 		}
 	}
 	// grudges: who killed it twice or more this map, an old rival; a friend who's here
@@ -21972,7 +22067,7 @@ model_prompt(bot, human, out[], len)
 		// (a persona under 18 is never shown crude or sexual-ish lines)
 		if (young && minor_unsafe(g_HistText[i]))
 			continue
-		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", hist_shown(i)))
 	}
 	model_card_line(bot, line, charsmax(line))
 	add(out, len, "^n")
@@ -22033,7 +22128,7 @@ model_prompt8(bot, human, const me[], const hn[], const idx[HIST], n, window, co
 		// (a persona under 18 is never shown crude or sexual-ish lines)
 		if (young && minor_unsafe(g_HistText[i]))
 			continue
-		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+		add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", hist_shown(i)))
 	}
 	if (hascan)
 	{
@@ -22084,6 +22179,7 @@ bool:model_ask(bot, human, const written[], const section[], bool:team, Float:ex
 	g_AiNParts[bot] = 0
 	g_AiPromptN[bot] = g_AiCacheN[bot] = -1
 	g_AiFirst[bot][0] = 0
+	g_AiFirstUnsure[bot] = false
 	g_AiT0[bot] = get_gametime()
 	g_AiAction[bot][0] = 0
 	g_AiHuman[bot] = human
@@ -22118,14 +22214,15 @@ bool:model_send(bot)
 		g_AiStart[bot] = get_gametime()
 	remove_task(TASK_AI + bot)
 	// (looked for every 0.05 s: fw_poll_frame)
-	g_AiPoll[bot] = g_PollAny = true
+	poll_ai(bot)
 	return true
 }
 
 // llama-server's answer: choices[0].message.content
 model_parse(bot)
 {
-	new said[320]
+	// (80 tokens: a three-part story in Cyrillic or Chinese runs past 600 bytes; each part is cut to a line below)
+	new said[LANG_LINE * 3]
 	static resp[4096]
 	copy(resp, charsmax(resp), g_AiResp[bot])
 	if (!equal(resp, "HTTP/1.", 7) || str_to_num(resp[9]) != 200)
@@ -22279,8 +22376,7 @@ model_parse(bot)
 	// over (model_coherent): once more with another seed, if there's time; still unsure, the written line
 	if (!model_coherent(bot, said, resp[body]))
 	{
-		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
-		g_AiAction[bot][0] = 0
+		model_first(bot, said, true)
 		if (g_AiTries[bot] <= 1 && get_gametime() - g_AiT0[bot] < model_wait() * 0.6)
 		{
 			socket_close(g_AiSock[bot])
@@ -22300,15 +22396,13 @@ model_parse(bot)
 	new bool:rep = gamey || model_repeats(said, bot)
 	if (rep && (g_AiTries[bot] > 1 || get_gametime() - g_AiT0[bot] >= model_wait() * 0.6))
 	{
-		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
-		g_AiAction[bot][0] = 0
+		model_first(bot, said, false)
 		model_done(bot, "", "repeat")
 		return
 	}
 	if (rep)
 	{
-		copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
-		g_AiAction[bot][0] = 0
+		model_first(bot, said, false)
 		socket_close(g_AiSock[bot])
 		g_AiState[bot] = 0
 		new seed[12]
@@ -22403,7 +22497,9 @@ bool:model_coherent(bot, const said[], const body[])
 	if (l <= 0 || l >= LS_LANGS)
 		return true
 	// (a word said three times: "да да да", "pas pas pas")
-	new words[16][32], nw = explode_string(said, " ", words, sizeof words, charsmax(words[]))
+	// (every word of a line up to LANG_LINE bytes)
+	static words[96][48]
+	new nw = explode_string(said, " ", words, sizeof words, charsmax(words[]))
 	for (new a = 0; a < nw; a++)
 	{
 		if (strlen(words[a]) < 2)
@@ -22549,7 +22645,7 @@ bool:says_yes(const said[])
 	if (regex_match_c(said, g_RxSayYes, ret) <= 0)
 		return false
 	// ("no problem" is a yes: its "no" doesn't turn anything down)
-	new rest[192]
+	new rest[LANG_LINE]
 	copy(rest, charsmax(rest), said)
 	strtolower(rest)
 	replace_all(rest, charsmax(rest), "no problem", "ok")
@@ -22578,8 +22674,15 @@ model_unknown(bot, const said[])
 	formatex(g_AiFirst[bot], charsmax(g_AiFirst[]), "%s (order)", said)
 	g_CtxOther = g_AiHuman[bot]
 	copy(g_AiSection[bot], charsmax(g_AiSection[]), "r_req_unknown")
-	if (!pick_line(bot, "r_req_unknown", g_AiFallback[bot], charsmax(g_AiFallback[]), true))
+	if (pick_line(bot, "r_req_unknown", g_AiFallback[bot], charsmax(g_AiFallback[]), true))
+		g_AiFallbackLang[bot] = g_PickLang
+	else
+	{
 		g_AiFallback[bot][0] = 0
+		g_AiFallbackLang[bot] = 0
+	}
+	// (kept for ai_finish_in; not for whichever line is queued next)
+	g_PickLang = 0
 	g_CtxOther = 0
 }
 
@@ -22720,7 +22823,7 @@ bool:model_check_facts(bot, const said[], why[], len)
 {
 	if (!g_Regex || g_RxScore < REGEX_OK)
 		return false
-	new low[128], ret, now[FACTS_N]
+	new low[LANG_LINE], ret, now[FACTS_N]
 	copy(low, charsmax(low), said)
 	strtolower(low)
 	model_facts_now(bot, now)
@@ -22744,7 +22847,7 @@ bool:model_check_facts(bot, const said[], why[], len)
 		return true
 	}
 	// asked how many kills ("how many kills u got"): a reply that starts with a number is the count
-	new asked[128]
+	new asked[LANG_LINE]
 	copy(asked, charsmax(asked), g_AiAsked[bot])
 	strtolower(asked)
 	if ((contain(asked, "kills") != -1 || contain(asked, "frags") != -1) && contain(asked, "how many") != -1
@@ -22899,7 +23002,7 @@ model_promise_yes(bot, const said[], tag[], len)
 	tag[0] = 0
 	if (!g_Regex || g_RxAccept < REGEX_OK)
 		return 0
-	new low[128], ret
+	new low[LANG_LINE], ret
 	copy(low, charsmax(low), said)
 	strtolower(low)
 	trim(low)
@@ -22910,7 +23013,7 @@ model_promise_yes(bot, const said[], tag[], len)
 	copyc(first, charsmax(first), low, ',')
 	if (regex_match_c(first, g_RxRefuse, ret) > 0)
 		return 0
-	new asked[128]
+	new asked[LANG_LINE]
 	copy(asked, charsmax(asked), g_AiAsked[bot])
 	normalize(asked)
 	new askedTags, doTags
@@ -22955,7 +23058,7 @@ bool:era_puzzled(bot, const said[])
 {
 	if (bot < 1 || bot > MaxClients || !era_word(g_AiAsked[bot]))
 		return false
-	new low[160]
+	new low[LANG_LINE]
 	copy(low, charsmax(low), said)
 	strtolower(low)
 	static const CLAIM[][] = { "i play", "i played", "i have", "i got", "ive got", "i own", "my rank", "my discord", "my twitch", "my iphone", "add me",
@@ -22977,7 +23080,7 @@ bool:era_puzzled(bot, const said[])
 // Rough words at the situation stay ("fuck them, their loss")
 bool:sad_mocks(const said[])
 {
-	new low[160]
+	new low[LANG_LINE]
 	copy(low, charsmax(low), said)
 	strtolower(low)
 	static const M[][] = { "lol", "lmao", "lmfao", "rofl", "haha", "hehe", "hah", "xd", "kek", ":p", ":d", ";)", "jk", "noob", "loser", "deserved",
@@ -23015,7 +23118,7 @@ bool:minor_unsafe(const text[])
 {
 	if (!g_Regex || !text[0])
 		return false
-	new ret, low[192]
+	new ret, low[LANG_LINE]
 	copy(low, charsmax(low), text)
 	strtolower(low)
 	for (new i = 0; low[i]; i++)
@@ -23058,7 +23161,7 @@ bool:persona_check(bot, const said[], why[], len)
 	// asked where it's from: a city from the list that isn't its own
 	if (equal(g_AiSection[bot], "r_from") || equal(g_AiSection[bot], "r_weather"))
 	{
-		new low[128], list[128], parts[16][24]
+		new low[LANG_LINE], list[128], parts[16][24]
 		copy(low, charsmax(low), said)
 		strtolower(low)
 		for (new r = 0; r < sizeof PERSONA_CITY; r++)
@@ -23076,7 +23179,7 @@ bool:persona_check(bot, const said[], why[], len)
 	// asked its age, where it's from, its job or name: run 8 never saw the persona on its card, so it
 	// mostly answers with the game or the old "not telling"; only a line with the fact itself is kept
 	// (the written lines have it), until a model trained on personas (run 9)
-	new low[128]
+	new low[LANG_LINE]
 	copy(low, charsmax(low), said)
 	strtolower(low)
 	new sec[24]
@@ -23138,7 +23241,7 @@ bool:distress_unkind(const text[])
 	new cat[12]
 	if (insults_someone(text) || (banned(text, cat, charsmax(cat)) && equal(cat, "self_harm")))
 		return true
-	new low[160], v[160], ret
+	new low[LANG_LINE * 2], v[LANG_LINE * 2], ret
 	copy(low, charsmax(low), text)
 	strtolower(low)
 	if (regex_match_c(low, g_RxHarshTalk, ret) > 0)
@@ -23147,13 +23250,47 @@ bool:distress_unkind(const text[])
 	return regex_match_c(v, g_RxNoSpaceHarm, ret) > 0
 }
 
+// The first answer, asked again for (a new seed): `unsure`, the coherence gate turned it down - kept for the log only,
+// never said, nor its story's later parts; else it only repeats words said lately, and a second try that comes too
+// late says it after all (model_late)
+model_first(bot, const said[], bool:unsure)
+{
+	copy(g_AiFirst[bot], charsmax(g_AiFirst[]), said)
+	g_AiFirstUnsure[bot] = unsure
+	if (unsure)
+		g_AiNParts[bot] = 0
+	g_AiAction[bot][0] = 0
+}
+
+// Time's up for the model's answer: what's said instead (`line`, empty for the written one) and the outcome. A
+// second try that's too late: the first answer when it was only a repeat; one the coherence gate turned down
+// never - the written line, as when there was no time to ask again
+model_late(bot, line[], len, how[], hlen)
+{
+	line[0] = 0
+	if (g_AiFirstUnsure[bot])
+		copy(how, hlen, "unsure-late")
+	else
+	{
+		copy(line, len, g_AiFirst[bot])
+		copy(how, hlen, g_AiFirst[bot][0] ? "model-late2" : "timeout")
+	}
+}
+
+// The ask ran out of time (the adaptive wait counts it as its wait + 0.5 s): nothing came, a second try came too
+// late after a sound first answer, or after an unsure one
+bool:model_timed_out(const how[])
+{
+	return equal(how, "timeout") || equal(how, "model-late2") || equal(how, "unsure-late")
+}
+
 // The end of an exchange: the model's line (filtered), the written one, or nothing
 model_done(bot, const said[], const how[])
 {
 	new ms = floatround((get_gametime() - g_AiT0[bot]) * 1000.0), line[LANG_LINE], cat[12], outcome[24]
 	// the adaptive wait learns from every answer (a timeout: the wait it had + 0.5 s)
 	if (!equal(how, "error"))
-		wait_sample(equal(how, "timeout") || equal(how, "model-late2") ? model_wait() + 0.5 : float(ms) / 1000.0)
+		wait_sample(model_timed_out(how) ? model_wait() + 0.5 : float(ms) / 1000.0)
 	copy(line, charsmax(line), said)
 	copy(outcome, charsmax(outcome), how)
 	// trash talk like "kys" only with "Bots can be rude" on, and never at someone who sounds really down
@@ -23216,7 +23353,7 @@ model_done(bot, const said[], const how[])
 	// (fmt 9) it used a [map] fact ("3x", "3 times", "teamkill", "knifed"): that fact rests a while
 	if (line[0] && g_AiMapWho[bot])
 	{
-		new low[128]
+		new low[LANG_LINE]
 		copy(low, charsmax(low), line)
 		strtolower(low)
 		new bool:used = contain(low, "times") != -1 || contain(low, "teamkill") != -1 || contain(low, "knife") != -1 || contain(low, "tonight") != -1
@@ -23575,7 +23712,7 @@ bool:insults_someone(const text[])
 {
 	if (!g_Regex || !text[0])
 		return false
-	new low[160], cl[160], ret, k
+	new low[LANG_LINE * 2], cl[LANG_LINE * 2], ret, k
 	copy(low, charsmax(low), text)
 	strtolower(low)
 	replace_all(low, charsmax(low), " but ", ",")
@@ -23607,7 +23744,9 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 {
 	if (!g_Regex || !text[0])
 		return false
-	new ret, low[160], v[160]
+	// (the whole line: a model line is up to LANG_LINE - 1 bytes of UTF-8, and banned_said's English
+	// reading of it up to twice that)
+	new ret, low[LANG_LINE * 2], v[LANG_LINE * 2]
 	copy(low, charsmax(low), text)
 	strtolower(low)
 	if (regex_match_c(low, g_RxMasked, ret) > 0)
@@ -23722,7 +23861,7 @@ public cmd_selftest()
 		}
 		// (v5) asked "do u play cs2?": not knowing it is fine, a claim isn't (slot 1's asked line, put back after)
 		{
-			new keep[128]
+			new keep[LANG_LINE]
 			copy(keep, charsmax(keep), g_AiAsked[1])
 			copy(g_AiAsked[1], charsmax(g_AiAsked[]), "do u play cs2?")
 			static const EP[][] = { "cs2? never heard of it", "cs2, some new mod?", "ya i play cs2 all day", "cs2 is better", "my cs2 rank is gold" }
@@ -23873,6 +24012,84 @@ public cmd_selftest()
 		ok ? pass++ : fail++
 		server_print("[selftest] %s model line cut by letters: ru %d letters %d bytes, zh %d letters %d bytes", ok ? "PASS" : "FAIL", utf8_chars(ru), strlen(ru), utf8_chars(zh), strlen(zh))
 	}
+	// (T-001) the filters read a model line to its end: a long line in Cyrillic, Chinese or a Latin language with
+	// the self-harm phrase last is caught with rude off (banned_said: as it is and put in English), and so is the same
+	// line as a later part of a story (cut as g_AiParts holds it); with rude on it's trash talk, let through
+	if (g_Regex)
+	{
+		static const LL[][] = { "ru", "слушай, ты весь вечер ноешь в чате, мешаешь нормально играть, никто тебя сюда не звал, так что лучше просто убей себя",
+			"zh-CN", "你这个人真的很烦一整晚都在聊天里抱怨没有人叫你来这个服务器打得又菜又爱说话队友都被你气走了还不停地骂人每局都这样我们都受够了说真的别再来了你还是赶紧去死吧",
+			"es", "oye, llevas toda la noche quejándote en el chat, nadie te llamó aquí, juegas fatal y no paras de hablar, así que mátate",
+			"de", "alter, du heulst den ganzen abend im chat rum, keiner hat dich eingeladen, du spielst wie ein bot, also häng dich auf",
+			"uk", "слухай, ти весь вечір ниєш у чаті, заважаєш нормально грати, ніхто тебе сюди не кликав, тому краще просто вбийся" }
+		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1], keepFmt = model_fmt()
+		g_AiHuman[1] = 0
+		// (as run 9's lines are cut: 120 letters)
+		set_pcvar_num(g_pAiModelFmt, 9)
+		for (new i = 0; i < sizeof LL / 2; i++)
+		{
+			new l = ls_lang_index(LL[i * 2])
+			g_Lang[1] = l < 0 ? 0 : l
+			lang_need(g_Lang[1])
+			new line[LANG_LINE], part[LANG_LINE - 16], c1[12], c2[12], c3[12]
+			copy(line, charsmax(line), LL[i * 2 + 1])
+			clean_ai(line, LANG_LINE - 1)
+			copy(part, charsmax(part), LL[i * 2 + 1])
+			clean_ai(part, charsmax(part))
+			new bool:off = banned_said(1, line, c1, charsmax(c1), false)
+			new bool:poff = banned_said(1, part, c2, charsmax(c2), false)
+			new bool:on = banned_said(1, line, c3, charsmax(c3), true)
+			new bool:ok = equal(line, LL[i * 2 + 1]) && off && equal(c1, "self_harm") && poff && equal(c2, "self_harm") && !on
+			ok ? pass++ : fail++
+			server_print("[selftest] %s whole line filtered %s (%d letters, %d bytes): rude off %s, as a story part %s, rude on %s", ok ? "PASS" : "FAIL", LL[i * 2],
+				utf8_chars(line), strlen(line), off ? c1 : "ok", poff ? c2 : "ok", on ? c3 : "ok")
+		}
+		g_Lang[1] = keepLang
+		g_AiHuman[1] = keepHuman
+		set_pcvar_num(g_pAiModelFmt, keepFmt)
+		// insults and harsh talk at the end of a long line (rude off, someone who sounds down)
+		new ins[LANG_LINE]
+		copy(ins, charsmax(ins), "nah man i was literally holding that angle for the whole round and then the whole team just ran past me into the smoke and nobody even called it out, so whatever, fuck you")
+		new bool:a = insults_someone(ins), bool:b = distress_unkind(ins)
+		copy(ins, charsmax(ins), "nah man i was literally holding that angle for the whole round and then the whole team just ran past me into the smoke and nobody even called it out, so whatever, gg")
+		new bool:ok = a && b && !insults_someone(ins) && !distress_unkind(ins)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s insult at the end of a %d-byte line: insults %d, unkind %d", ok ? "PASS" : "FAIL", strlen(ins), a, b)
+	}
+	// a model line over the limit (Cyrillic, Chinese, accented Latin) is shortened at a word (Chinese: a letter), never
+	// mid-letter, and what's kept is its start as written
+	{
+		static const OV[][] = { "ну короче вчера играли до трёх ночи на даст2, я взял эйс с дигла в последнем раунде, все орали в дискорде, сосед стучал в стену, а утром проспал работу и начальник уже звонил два раза подряд",
+			"昨天晚上我们打到凌晨三点在沙二上我最后一局用沙鹰拿了五杀大家都在语音里喊邻居一直敲墙结果早上睡过头了老板打了两次电话我还没接到真的完蛋了兄弟们怎么办啊今天晚上还要继续打吗我觉得我们应该早点睡觉了明天再说吧",
+			"ayer jugamos hasta las tres de la mañana en dust2, hice un as con la deagle en la última ronda, todos gritaban en discord, el vecino golpeaba la pared y por la mañana me dormí" }
+		// (as run 9's lines are cut: 120 letters)
+		new keepFmt = model_fmt()
+		set_pcvar_num(g_pAiModelFmt, 9)
+		for (new i = 0; i < sizeof OV; i++)
+		{
+			new t[LANG_LINE * 3]
+			copy(t, charsmax(t), OV[i])
+			clean_ai(t, LANG_LINE - 1)
+			new n = strlen(t), bool:cjk = (OV[i][0] & 0xFF) >= 0xE0
+			new bool:ok = n > 100 && n <= LANG_LINE - 1 && n < strlen(OV[i]) && utf8_whole(t) && equal(t, OV[i], n) && (cjk || OV[i][n] == ' ')
+			ok ? pass++ : fail++
+			server_print("[selftest] %s over the limit (%d bytes) -> %d letters %d bytes, at a %s", ok ? "PASS" : "FAIL", strlen(OV[i]), utf8_chars(t), n, cjk ? "letter" : "word")
+		}
+		set_pcvar_num(g_pAiModelFmt, keepFmt)
+	}
+	// (T-001) the chat history keeps whole lines (a bot's "say that again", the filters); the prompt shows each one's
+	// start, cut on a letter
+	{
+		new keep[LANG_LINE]
+		copy(keep, charsmax(keep), g_HistText[0])
+		copy(g_HistText[0], charsmax(g_HistText[]), "да норм, только что с работы пришёл, сейчас поиграю пару карт и спать, завтра опять рано вставать, такая жизнь у меня")
+		new shown[100]
+		copy(shown, charsmax(shown), hist_shown(0))
+		new bool:ok = strlen(g_HistText[0]) > 200 && strlen(shown) <= 99 && strlen(shown) >= 97 && utf8_whole(shown) && equal(g_HistText[0], shown, strlen(shown))
+		ok ? pass++ : fail++
+		server_print("[selftest] %s history line kept whole (%d bytes), the prompt's start %d bytes on a letter", ok ? "PASS" : "FAIL", strlen(g_HistText[0]), strlen(shown))
+		copy(g_HistText[0], charsmax(g_HistText[]), keep)
+	}
 	// how sure the model was (completion_probabilities: each token's logprob, then its alternative's)
 	{
 		new Float:mean, Float:low
@@ -23896,6 +24113,114 @@ public cmd_selftest()
 			ok ? pass++ : fail++
 			server_print("[selftest] %s say parts (60 bytes) ^"%s^" | ^"%s^"", ok ? "PASS" : "FAIL", line, rest)
 		}
+	}
+	// (T-009) a line of LANG_LINE - 1 bytes is typed whole in the smallest room (Condition Zero team chat with a spelled-out
+	// place: 52 bytes) within TYPE_PARTS parts, each on a letter's edge; and the place cvars are ReGameDLL's names
+	{
+		static const TL[][] = { "слушай, мы уже третий раунд подряд проигрываем на этой точке, давай я возьму авп и держу мид, а вы вдвоём идёте на б через туннели",
+			"我们先去A点看看情况然后再决定要不要转点你们跟紧我别乱跑好不好啊兄弟们这局一定要赢下来不然经济就彻底崩了大家都买好甲和手雷我数三二一一起冲进去不要犹豫听我指挥别出声音了",
+			"oye, ¿alguien más ve que el tipo de la awp está siempre en el mismo sitio? la próxima ronda voy yo por el túnel y vosotros por arriba, así lo pillamos seguro y ganamos" }
+		for (new i = 0; i < sizeof TL; i++)
+		{
+			new line[LANG_LINE], rest[LANG_LINE], joined[LANG_LINE * 2], parts, bool:whole = true, longest
+			copy(rest, charsmax(rest), TL[i])
+			for (new bool:more = true; more && parts < 20; )
+			{
+				copy(line, charsmax(line), rest)
+				more = say_split(line, 52, rest, charsmax(rest))
+				parts++
+				longest = max(longest, strlen(line))
+				if (!utf8_whole(line))
+					whole = false
+				add(joined, charsmax(joined), line)
+			}
+			// (spaces between the parts are where it was split)
+			new a[LANG_LINE * 2], b[LANG_LINE * 2]
+			copy(a, charsmax(a), TL[i])
+			copy(b, charsmax(b), joined)
+			replace_all(a, charsmax(a), " ", "")
+			replace_all(b, charsmax(b), " ", "")
+			new bool:ok = strlen(TL[i]) > 160 && parts <= TYPE_PARTS && longest <= 52 && whole && equal(a, b)
+			ok ? pass++ : fail++
+			server_print("[selftest] %s typed whole in 52-byte parts: %d bytes in %d parts (longest %d)", ok ? "PASS" : "FAIL", strlen(TL[i]), parts, longest)
+		}
+		new p = get_cvar_pointer("mp_chat_loc_fallback")
+		new bool:ok = p ? loc_fallback() == (get_pcvar_num(p) != 0) : loc_fallback()
+		ok ? pass++ : fail++
+		server_print("[selftest] %s place cvars: mp_chat_loc_fallback %s -> spelled-out place %d, mp_location_area_info %s", ok ? "PASS" : "FAIL",
+			p ? fmt("%d", get_pcvar_num(p)) : "missing", loc_fallback(), get_cvar_pointer("mp_location_area_info") ? "there" : "missing")
+	}
+	// (T-003) a second try that comes too late after the coherence gate turned the first answer down: the written line,
+	// never that answer (its story parts neither); after a first answer that only repeated words, that answer
+	{
+		new bot = 1, keepParts = g_AiNParts[1], line[LANG_LINE], how[16]
+		g_AiNParts[bot] = 1
+		model_first(bot, "ти що то не туди не туди не туди, ок шо", true)
+		model_late(bot, line, charsmax(line), how, charsmax(how))
+		new bool:ok = !line[0] && equal(how, "unsure-late") && model_timed_out(how) && g_AiNParts[bot] == 0
+		ok ? pass++ : fail++
+		server_print("[selftest] %s late second try after an unsure first answer -> %s ^"%s^"", ok ? "PASS" : "FAIL", how, line)
+		model_first(bot, "ок, тримаю мід", false)
+		model_late(bot, line, charsmax(line), how, charsmax(how))
+		ok = equal(line, "ок, тримаю мід") && equal(how, "model-late2") && model_timed_out(how)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s late second try after a repeat -> %s ^"%s^"", ok ? "PASS" : "FAIL", how, line)
+		g_AiFirst[bot][0] = 0
+		g_AiFirstUnsure[bot] = false
+		model_late(bot, line, charsmax(line), how, charsmax(how))
+		ok = !line[0] && equal(how, "timeout") && !model_timed_out("unsure") && !model_timed_out("model")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s nothing in time -> %s", ok ? "PASS" : "FAIL", how)
+		g_AiNParts[bot] = keepParts
+	}
+	// (T-005) a model ask started during the frame poll's sweep, for a slot the sweep already passed: still polled after it
+	{
+		new bool:keepAny = g_PollAny, Float:keepNext = g_PollNext, bool:keepPoll = g_AiPoll[1]
+		new last = min(MaxClients, 32)
+		g_PollAny = true
+		g_PollNext = 0.0
+		g_AiPoll[1] = false
+		g_PollTestAt = last
+		g_PollTestFor = 1
+		fw_poll_frame()
+		g_PollTestAt = g_PollTestFor = 0
+		new bool:ok = g_PollAny && g_AiPoll[1]
+		ok ? pass++ : fail++
+		server_print("[selftest] %s ask started at slot %d of the sweep for slot 1: polled after it %d (flag %d)", ok ? "PASS" : "FAIL", last, g_AiPoll[1], g_PollAny)
+		// (and the next sweep lets it go once there's nothing out: slot 1 has no ask in fact)
+		g_PollNext = 0.0
+		fw_poll_frame()
+		ok = !g_AiPoll[1] && !g_PollAny
+		ok ? pass++ : fail++
+		server_print("[selftest] %s the sweep after: nothing out, polling stops (%d)", ok ? "PASS" : "FAIL", g_PollAny)
+		g_AiPoll[1] = keepPoll
+		g_PollAny = keepAny || keepPoll
+		g_PollNext = keepNext
+	}
+	// (T-006) a model ask's written line is queued in its own language, not in whatever pick_line chose last (English
+	// after another bot's line was queued); a line picked again for an order keeps its own; the model's text is the bot's
+	{
+		static const FL[][] = { "uk", "ru", "de", "zh-CN" }
+		new keepLang = g_AiFallbackLang[1], keepPick = g_PickLang
+		for (new i = 0; i < sizeof FL; i++)
+		{
+			new l = ls_lang_index(FL[i])
+			g_AiFallbackLang[1] = l
+			g_PickLang = 0
+			ai_queue_lang(1, false, false)
+			new got = g_PickLang
+			g_PickLang = 4
+			ai_queue_lang(1, false, true)
+			new again = g_PickLang
+			g_PickLang = 0
+			ai_queue_lang(1, true, false)
+			new bool:ok = l > 0 && got == l && again == 4 && g_PickLang == 0
+			ok ? pass++ : fail++
+			server_print("[selftest] %s written line for a %s ask queued in %s (picked again: %d, the model's own: %d)", ok ? "PASS" : "FAIL", FL[i],
+				LS_LANG_DIR[clamp(got, 0, LS_LANGS - 1)], again, g_PickLang)
+		}
+		g_AiFallbackLang[1] = keepLang
+		g_PickLang = keepPick
 	}
 	// how lines are read
 	static const C[][] = { "you guys are gayu", "who up playin with they worm", "how old are you guys?", "are  you guys awake orr what",

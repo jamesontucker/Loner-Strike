@@ -226,7 +226,9 @@ banter_note(id, const text[])
 			copy(g_BtSaid[id][k - 1], charsmax(g_BtSaid[][]), g_BtSaid[id][k])
 		g_BtSaidN[id]--
 	}
-	copy(g_BtSaid[id][g_BtSaidN[id]++], charsmax(g_BtSaid[][]), text)
+	copy(g_BtSaid[id][g_BtSaidN[id]], charsmax(g_BtSaid[][]), text)
+	// (the prompt's [memory] shows its start: never half a letter, which is broken UTF-8 in the request)
+	ls_utf8_trim(g_BtSaid[id][g_BtSaidN[id]++])
 }
 
 // The words of a line, lowercase, letters and digits only (24 at most)
@@ -305,7 +307,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 	{
 		add(line, charsmax(line), "you said: ")
 		for (new j = nm - 1; j >= 0; j--)
-			add(line, charsmax(line), fmt("%s^"%s^"", j == nm - 1 ? "" : " / ", g_HistText[mine[j]]))
+			add(line, charsmax(line), fmt("%s^"%s^"", j == nm - 1 ? "" : " / ", hist_shown(mine[j])))
 		parts++
 	}
 	if (human >= 1 && human <= MaxClients && g_BtSaidUser[human] == get_user_userid(human) && g_BtSaidN[human])
@@ -314,7 +316,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 		// (only what they said before the line it answers: an answer can be asked a moment after newer lines came in)
 		if (asked && ns)
 			for (new f = top; f >= 0; f--)
-				if (equal(g_BtSaid[human][f], g_HistText[shown[ns - 1]]))
+				if (equal(g_BtSaid[human][f], hist_shown(shown[ns - 1])))
 				{
 					top = f - 1
 					break
@@ -329,7 +331,7 @@ banter_memory(bot, human, const me[], const hn[], const idx[HIST], first, const 
 					continue
 				new bool:dup
 				for (new s = 0; s < ns && !dup; s++)
-					if (equal(g_HistText[shown[s]], g_BtSaid[human][f]))
+					if (equal(hist_shown(shown[s]), g_BtSaid[human][f]))
 						dup = true
 				if (dup || (young && minor_unsafe(g_BtSaid[human][f])) || (pass == 0 && !(asked && ns && banter_overlap(g_HistText[shown[ns - 1]], g_BtSaid[human][f], me))))
 					continue
@@ -418,7 +420,7 @@ banter_line(i, out[], len, bool:asked = false)
 			return
 		}
 	}
-	add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", g_HistText[i]))
+	add(out, len, fmt("^n%s>%s%s: %s", g_HistWho[i], g_HistTo[i], g_HistVoice[i] ? " (voice)" : "", hist_shown(i)))
 }
 
 // A reply to small talk that's about the numbers: kills, the score, money, hp; or a short one with

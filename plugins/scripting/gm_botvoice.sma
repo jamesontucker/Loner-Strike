@@ -66,6 +66,7 @@
 #include <fakemeta>
 #include <sockets>
 #include <ls_botlang>
+#include <ls_lang>
 
 native people_get(id, const key[])
 
@@ -81,6 +82,10 @@ native people_get(id, const key[])
 #define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
 #define MAX_PHRASES 2048
 #define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
+// a line as gm_botchat hands it over: up to 255 bytes of UTF-8 (a Russian or Chinese AI line; gm_botchat's LANG_LINE)
+#define LANG_LINE 256
+// a live line's request: "SAY@<ms>\t<voice>\t<lang>\t<line>\n" (~300 bytes with a full line)
+#define LIVE_REQ 400
 
 enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH }
 new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese" }
@@ -106,7 +111,7 @@ new g_Buf[MAX_PACKET]
 new Float:g_ChanFree, Float:g_BotRest[33], bool:g_HostTalk, Float:g_HostTalkAt, Float:g_HostQuietAt
 
 // one live line at a time
-new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, g_LiveReq[320], g_LiveSent, g_LiveText[192]
+new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, g_LiveReq[LIVE_REQ], g_LiveSent, g_LiveText[LANG_LINE]
 new g_LiveGot[LIVE_MAX], g_LiveLen, Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
 // (the request says how long this game waits for the line: "SAY@<ms>"; an ls-tts from before 2.0 answers that with
 // "bad request", and then hears plain "SAY" for the rest of the map)
@@ -838,12 +843,14 @@ new const WHY[ST_COUNT][] = { "pack", "live", "talk vs type", "the channel staye
 new g_St[ST_COUNT], Float:g_Credit
 
 // lines waiting for the channel (one speaker at a time)
-new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][192], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], bool:g_QFree[QUEUE], g_QN
+new g_QBot[QUEUE], g_QUser[QUEUE], g_QText[QUEUE][LANG_LINE], g_QLang[QUEUE][8], bool:g_QTeam[QUEUE], g_QLine[QUEUE], Float:g_QUntil[QUEUE], bool:g_QAck[QUEUE], bool:g_QFree[QUEUE], g_QN
 
 public n_say(plugin, params)
 {
-	new id = get_param(1), text[192], code[8]
+	new id = get_param(1), text[LANG_LINE], code[8]
 	get_string(2, text, charsmax(text))
+	// (a longer line is cut by get_string byte by byte: never end on half a letter)
+	ls_utf8_trim(text)
 	line_lang(id, params >= 4 ? 4 : 0, code, charsmax(code))
 	return say(id, text, get_param(3) != 0, code)
 }
@@ -867,7 +874,7 @@ line_lang(id, param, code[], len)
 // The talk-vs-type choice is made now and kept for that line, when bot chat hands it over (botvoice_say)
 // within PLAN_KEEP; who hears it, the channel and the live line are still checked then.
 #define PLAN_KEEP 15.0
-new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], g_PlanAck[33]
+new g_PlanText[33][LANG_LINE], bool:g_PlanSay[33], Float:g_PlanUntil[33], g_PlanAck[33]
 
 // (a 4th argument, ack: an answer to an order, "ok" / "omw" / "1 sec" - it goes ahead of other bots' waiting
 // lines, and with a line already being said or made it may use a close pack phrase rather than wait for a
@@ -876,8 +883,9 @@ new g_PlanText[33][192], bool:g_PlanSay[33], Float:g_PlanUntil[33], g_PlanAck[33
 // answer isn't kept waiting)
 public n_plan(plugin, params)
 {
-	new id = get_param(1), text[192], code[8]
+	new id = get_param(1), text[LANG_LINE], code[8]
 	get_string(2, text, charsmax(text))
+	ls_utf8_trim(text)
 	if (!(1 <= id <= MaxClients))
 		return 0
 	new ack = params >= 4 ? clamp(get_param(4), 0, 2) : 0
@@ -930,7 +938,7 @@ choose(id, const text[], bool:team, &line, &st, plan = -1, ack = 0, const code[]
 		return -1
 	if (g_pVoice && !get_pcvar_num(g_pVoice))
 		return -1
-	new n[192]
+	new n[LANG_LINE]
 	copy(n, charsmax(n), text)
 	norm(n)
 	if (!n[0])
@@ -986,7 +994,7 @@ pack_line(const n[], bool:exact_only = false, v = -1)
 	new l = exact_line(n, exact_only, v)
 	if (l >= 0 || exact_only)
 		return l
-	new t[192]
+	new t[LANG_LINE]
 	copy(t, charsmax(t), n)
 	strip_filler(t)
 	if (t[0] && !equal(t, n) && (l = exact_line(t, false, v)) >= 0)
@@ -1197,7 +1205,7 @@ queue_run()
 		}
 		if (now > g_QUntil[i])
 		{
-			new text[192], bool:team = g_QTeam[i]
+			new text[LANG_LINE], bool:team = g_QTeam[i]
 			copy(text, charsmax(text), g_QText[i])
 			queue_drop(i--)
 			typed_back(id, text, team)
@@ -1214,7 +1222,7 @@ queue_run()
 		new id = g_QBot[i]
 		if (now < g_BotRest[id] || g_QAck[i] != (pass == 0))
 			continue
-		new text[192], code[8], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
+		new text[LANG_LINE], code[8], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
 		copy(text, charsmax(text), g_QText[i])
 		copy(code, charsmax(code), g_QLang[i])
 		queue_drop(i)
@@ -1241,7 +1249,7 @@ typed_back(id, const text[], bool:team)
 {
 	if (!is_user_connected(id))
 		return
-	new t[192]
+	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
 	if (callfunc_begin("botvoice_typed", "gm_botchat.amxx") == 1)
 	{
@@ -1492,7 +1500,7 @@ bool:live_ask(id, const text[], bool:team, const code[])
 		g_LiveDownUntil = get_gametime() + 30.0
 		return false
 	}
-	new clean[192]
+	new clean[LANG_LINE]
 	copy(clean, charsmax(clean), text)
 	for (new i; clean[i]; i++)
 		if (clean[i] == '^t' || clean[i] == '^n' || clean[i] == '^r')
@@ -1537,7 +1545,7 @@ bool:live_plain_again()
 		return false
 	g_LiveNoMs = true
 	log_amx("[botvoice] ls-tts is from before 2.0 (it doesn't take the game's wait): lines are asked the older way")
-	new rest[320]
+	new rest[LIVE_REQ]
 	copy(rest, charsmax(rest), g_LiveReq[tab])
 	formatex(g_LiveReq, charsmax(g_LiveReq), "SAY%s", rest)
 	socket_close(g_LiveSock)
