@@ -24029,8 +24029,7 @@ public cmd_selftest()
 	}
 	// (T-001) the filters read a model line to its end: a long line in Cyrillic, Chinese or a Latin language with
 	// the self-harm phrase last is caught with rude off (banned_said: as it is and put in English), and so is the same
-	// line as a later part of a story (cut as g_AiParts holds it). With rude on, English "kys" is trash talk, let
-	// through; the chat filter lists hold these languages' "kill yourself" phrases as [slur], blocked always
+	// line as a later part of a story (cut as g_AiParts holds it); with rude on it's trash talk, let through
 	if (g_Regex)
 	{
 		static const LL[][] = { "ru", "слушай, ты весь вечер ноешь в чате, мешаешь нормально играть, никто тебя сюда не звал, так что лучше просто убей себя",
@@ -24055,8 +24054,7 @@ public cmd_selftest()
 			new bool:off = banned_said(1, line, c1, charsmax(c1), false)
 			new bool:poff = banned_said(1, part, c2, charsmax(c2), false)
 			new bool:on = banned_said(1, line, c3, charsmax(c3), true)
-			new bool:ok = equal(line, LL[i * 2 + 1]) && off && (equal(c1, "self_harm") || equal(c1, "slur")) && poff && equal(c2, c1)
-				&& (!on || (equal(c3, "slur") && cf_said(1, line, CF_SLUR)))
+			new bool:ok = equal(line, LL[i * 2 + 1]) && off && equal(c1, "self_harm") && poff && equal(c2, "self_harm") && !on
 			ok ? pass++ : fail++
 			server_print("[selftest] %s whole line filtered %s (%d letters, %d bytes): rude off %s, as a story part %s, rude on %s", ok ? "PASS" : "FAIL", LL[i * 2],
 				utf8_chars(line), strlen(line), off ? c1 : "ok", poff ? c2 : "ok", on ? c3 : "ok")
@@ -24096,7 +24094,8 @@ public cmd_selftest()
 	}
 	// the chat filter word lists (chatfilter/<lang>.ini) as the game's English policy: [slur] always (banned_said, rude on
 	// or off), [insult] with rude off (insults_said), [swear] and [ok] words and ordinary banter never; the bot's
-	// language, its twin and the line's letters pick the lists (wordlist.rs). Kind: 1 slur, 2 insult, 0 passes
+	// language, its twin and the line's letters pick the lists (wordlist.rs). Kind: 1 slur, 2 insult, 0 passes; 3 "kill
+	// yourself" / "go die", as English "kys": blocked with rude off (an [insult], or self_harm put in English), said with rude on
 	{
 		static const CL[][] = { "ru", "да ты пидор", "ru", "ты нуб полный", "ru", "сука, опять лаги", "ru", "страхую тебя, иди", "ru", "го на б, я прикрою",
 			"ru", "ну ты пидoр", "ru", "ты лох", "uk", "ти лох", "uk", "ну курва, знову", "uk", "гарна гра, хлопці",
@@ -24105,8 +24104,10 @@ public cmd_selftest()
 			"pl", "ty pedał", "pl", "ale z ciebie debil", "pl", "kurwa, znowu", "pl", "dobra runda",
 			"pt-BR", "seu viado", "pt-BR", "seu otário", "pt-BR", "porra, quase", "pt-PT", "seu viado",
 			"zh-CN", "你个死基佬", "zh-CN", "你是傻逼吧", "zh-CN", "卧槽 好险", "zh-CN", "这操作太秀了", "zh-CN", "他妈妈来了", "zh-CN", "我们去A点",
-			"ja", "お前ばかだな", "ja", "そればかりだ", "ja", "死ね", "ja", "クソ、惜しい",
-			"en", "lol пидор", "en", "gg wp, nice round", "en", "ты нуб lol" }
+			"ja", "お前ばかだな", "ja", "そればかりだ", "ja", "チョンかよ", "ja", "クソ、惜しい",
+			"en", "lol пидор", "en", "gg wp, nice round", "en", "ты нуб lol",
+			"ru", "убей себя", "ru", "сдохни нуб", "uk", "вбийся", "de", "bring dich um", "es", "mátate", "pl", "zabij się", "pt-BR", "vai se matar",
+			"zh-CN", "去死吧", "ja", "死ね", "en", "lol убей себя" }
 		static const CE[] = { 1, 2, 0, 0, 0,
 			1, 2, 2, 0, 0,
 			1, 2, 0, 0,
@@ -24115,7 +24116,9 @@ public cmd_selftest()
 			1, 2, 0, 1,
 			1, 2, 0, 0, 0, 0,
 			2, 0, 1, 0,
-			1, 0, 2 }
+			1, 0, 2,
+			3, 3, 3, 3, 3, 3, 3,
+			3, 3, 3 }
 		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1]
 		g_AiHuman[1] = 0
 		for (new i = 0; i < sizeof CE; i++)
@@ -24125,11 +24128,13 @@ public cmd_selftest()
 			new c1[12], c2[12]
 			new bool:off = banned_said(1, CL[i * 2 + 1], c1, charsmax(c1), false), bool:on = banned_said(1, CL[i * 2 + 1], c2, charsmax(c2), true)
 			new bool:ins = insults_said(1, CL[i * 2 + 1])
-			new got = (off && on && equal(c1, "slur")) ? 1 : (!off && !on && ins) ? 2 : (!off && !on && !ins) ? 0 : -1
+			new got = (off && on && equal(c1, "slur")) ? 1 : (!off && !on && ins) ? (CE[i] == 3 ? 3 : 2) : (!off && !on && !ins) ? 0
+				: (off && !on && ins && equal(c1, "self_harm")) ? 3 : -1
 			new bool:ok = got == CE[i]
 			ok ? pass++ : fail++
 			server_print("[selftest] %s chat filter %s ^"%s^" -> %s (want %s)", ok ? "PASS" : "FAIL", CL[i * 2], CL[i * 2 + 1],
-				got == 1 ? "slur, always" : got == 2 ? "insult, rude off" : got == 0 ? "said" : "mixed", CE[i] == 1 ? "slur" : CE[i] == 2 ? "insult" : "said")
+				got == 1 ? "slur, always" : got == 2 ? "insult, rude off" : got == 3 ? "kys, rude off" : got == 0 ? "said" : "mixed",
+				CE[i] == 1 ? "slur" : CE[i] == 2 ? "insult" : CE[i] == 3 ? "kys" : "said")
 		}
 		g_Lang[1] = keepLang
 		g_AiHuman[1] = keepHuman

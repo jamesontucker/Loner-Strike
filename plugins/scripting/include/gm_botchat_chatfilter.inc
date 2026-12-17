@@ -6,7 +6,8 @@
  * policy:
  *   [slur]   always blocked, as the always-banned regexes (banned_said: cat "slur")
  *   [insult] blocked with "Bots can be rude" off (or a friendly lobby, or someone who sounds down), as g_RxInsult
- *            (insults_said)
+ *            (insults_said); that's where each language's "kill yourself" / "go die" is, as English "kys" is
+ *            self_harm trash talk, said with rude on
  *   [swear]  not blocked in game: the game's English rude-off only blocks insults aimed at someone, so swearing
  *            stays, as English pub chat's does (not read)
  *   [ok]     ordinary words an entry would catch: never counted

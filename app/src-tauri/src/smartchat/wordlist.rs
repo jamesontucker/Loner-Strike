@@ -1,8 +1,9 @@
 //! The reply filter's own word lists for every language but English (plugins/configs/gamemodes/chatfilter/<lang>.ini,
 //! one file a language, written by native-level speakers; English's lists are reply.rs DENY_*/INSULT_*). The same
 //! policy as English in every language:
-//!   [slur]   always dropped: slurs and hate terms, "kill yourself"
-//!   [insult] dropped with "Bots can be rude" off: names and put-downs aimed at a player ("noob", "shut up")
+//!   [slur]   always dropped: slurs and hate terms
+//!   [insult] dropped with "Bots can be rude" off: names and put-downs aimed at a player ("noob", "shut up"), and
+//!            "kill yourself" / "go die" (as the game's English "kys": trash talk with rude on)
 //!   [swear]  dropped with "Bots can be rude" off: swearing (English's list has fuck, shit, bitch, crap)
 //!   [ok]     ordinary words an entry above would catch, never counted ("страхую" is "I've got you covered")
 //! Ordinary pub banter (English's "wtf", "damn", "bad luck") stays: the lists only hold what English blocks.

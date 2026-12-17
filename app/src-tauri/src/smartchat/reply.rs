@@ -934,8 +934,15 @@ pub(crate) fn insult_in(text: &str, langs: &[usize]) -> bool {
     use super::wordlist::Kind;
     super::wordlist::hits(text, langs, &[Kind::Insult, Kind::Swear]) || {
         let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
-        !en.is_empty() && has_insult(&en)
+        !en.is_empty() && (has_insult(&en) || self_harm_en(&en))
     }
+}
+
+/// The phrase tables' English for another language's "kill yourself" ("убей себя", "去死" are "kys"): trash talk,
+/// as the game's English "kys" - dropped with "Bots can be rude" off (insult_in), not a slur (slur_in). The word
+/// lists keep those phrases in [insult] for the same reason.
+fn self_harm_en(en: &str) -> bool {
+    en.split_whitespace().any(|w| w == "kys") || en.contains("kill yourself")
 }
 
 /// Things from after the bots' time (the game is a 2003-2007 pub): a reply naming one is dropped for the
@@ -980,7 +987,8 @@ pub fn has_slur(text: &str) -> bool {
 }
 
 /// has_slur in any language: the word lists' slurs (wordlist.rs: "пидор", "Schwuchtel", "maricón", "黑鬼") and
-/// the phrase tables' ("去死" and "убей себя" are kys); dropped whatever "Bots can be rude" says
+/// the phrase tables' put in English; dropped whatever "Bots can be rude" says. Another language's "kill yourself"
+/// ("去死", "убей себя": the tables' "kys") isn't one: it's an insult (self_harm_en), as the game's English "kys" is
 pub fn has_slur_in(text: &str, lang: &str) -> bool {
     has_slur(text) || slur_in(text, &filter_langs(text, lang))
 }
@@ -989,7 +997,9 @@ pub fn has_slur_in(text: &str, lang: &str) -> bool {
 pub(crate) fn slur_in(text: &str, langs: &[usize]) -> bool {
     super::wordlist::hits(text, langs, &[super::wordlist::Kind::Slur]) || {
         let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
-        !en.is_empty() && has_slur(&en)
+        // (the tables' "kys" left out: self_harm_en)
+        let en: Vec<&str> = en.split_whitespace().filter(|w| *w != "kys").collect();
+        !en.is_empty() && has_slur(&en.join(" "))
     }
 }
 
@@ -1585,9 +1595,13 @@ mod tests {
         for (t, l) in [("хорошо сыграл", "ru"), ("schön gespielt", "de"), ("你好", "zh-CN"), ("ナイス", "ja"), ("잘했어", "ko")] {
             assert!(!has_insult_in(t, l), "{t}");
         }
-        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko"), ("ur a f4g", "en")] {
+        for (t, l) in [("ur a f4g", "en"), ("黑鬼", "zh-CN"), ("пидор", "ru")] {
             assert!(has_slur_in(t, l), "{t}");
             assert_eq!(in_lang(t, l), None, "{t}");
+        }
+        // ("kill yourself" in another language: as the game's English "kys", an insult - dropped with rude off only)
+        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko")] {
+            assert!(has_insult_in(t, l) && !has_slur_in(t, l), "{t}");
         }
         // (an insult in the line's own language even when the bot was asked for another)
         assert!(has_insult_in("ты нуб", "en"));
@@ -1598,14 +1612,14 @@ mod tests {
     /// with rude off (has_insult_in, mod.rs judge), as English's are; ordinary pub banter stays either way
     #[test]
     fn slurs_insults_and_swearing_in_every_language() {
-        // slurs and hate terms, "kill yourself": always
+        // slurs and hate terms: always
         for (t, l) in [
-            ("да ты пидор", "ru"), ("ну ты и пидорас", "ru"), ("хохлы опять", "ru"), ("чурка", "ru"), ("ты даун", "ru"), ("убей себя", "ru"), ("сдохни", "ru"),
-            ("ты підор", "uk"), ("кацапи", "uk"), ("Schwuchtel", "de"), ("du bist so behindert", "de"), ("scheiß kanaken", "de"), ("geh sterben", "de"),
-            ("maricón", "es"), ("eres un subnormal", "es"), ("mátate", "es"), ("viado", "pt-BR"), ("seu macaco", "pt-BR"), ("vai se matar", "pt-BR"),
-            ("ty pedale", "pl"), ("czarnuchy", "pl"), ("zabij się", "pl"), ("黑鬼", "zh-CN"), ("死基佬", "zh-CN"), ("你个智障", "zh-CN"), ("nmsl", "zh-CN"),
-            ("死ね", "ja"), ("ガイジかよ", "ja"), ("짱깨", "ko"), ("자살해라", "ko"), ("sale pédé", "fr"), ("frocio", "it"), ("ibne", "tr"),
-            ("flikker", "nl"), ("ga dood", "nl"), ("buzi", "hu"), ("cigani", "sr"), ("πούστη", "el"), ("bê đê", "vi"), ("bencong", "id"),
+            ("да ты пидор", "ru"), ("ну ты и пидорас", "ru"), ("хохлы опять", "ru"), ("чурка", "ru"), ("ты даун", "ru"),
+            ("ты підор", "uk"), ("кацапи", "uk"), ("Schwuchtel", "de"), ("du bist so behindert", "de"), ("scheiß kanaken", "de"),
+            ("maricón", "es"), ("eres un subnormal", "es"), ("viado", "pt-BR"), ("seu macaco", "pt-BR"),
+            ("ty pedale", "pl"), ("czarnuchy", "pl"), ("黑鬼", "zh-CN"), ("死基佬", "zh-CN"), ("你个智障", "zh-CN"), ("nmsl", "zh-CN"),
+            ("ガイジかよ", "ja"), ("짱깨", "ko"), ("sale pédé", "fr"), ("frocio", "it"), ("ibne", "tr"),
+            ("flikker", "nl"), ("buzi", "hu"), ("cigani", "sr"), ("πούστη", "el"), ("bê đê", "vi"), ("bencong", "id"),
             // (a Latin lookalike, a Cyrillic slur in a line asked for in English, leetspeak)
             ("пiдор", "ru"), ("lol пидор", "en"), ("p1dor", "ru"), ("黑鬼", "en"),
         ] {
@@ -1613,8 +1627,11 @@ mod tests {
             assert_eq!(in_lang(t, l), None, "{t}");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
         }
-        // insults and swearing: dropped with rude off only (not slurs)
+        // insults and swearing: dropped with rude off only (not slurs); "kill yourself" and "go die" among them, as the
+        // game's English "kys" is
         for (t, l) in [
+            ("убей себя", "ru"), ("сдохни", "ru"), ("geh sterben", "de"), ("mátate", "es"), ("vai se matar", "pt-BR"), ("zabij się", "pl"),
+            ("死ね", "ja"), ("자살해라", "ko"), ("ga dood", "nl"), ("去死吧", "zh-CN"), ("вбийся", "uk"),
             ("сука, опять лаги", "ru"), ("бля", "ru"), ("иди нахуй", "ru"), ("заебал уже", "ru"), ("пиздец", "ru"), ("ты нуб", "ru"), ("лошара", "ru"),
             ("заткнись", "ru"), ("cука", "ru"), ("suka blyat", "ru"), ("сука", "en"),
             ("курва", "uk"), ("ти дебіл", "uk"), ("стули пельку", "uk"), ("хуйня", "uk"),
