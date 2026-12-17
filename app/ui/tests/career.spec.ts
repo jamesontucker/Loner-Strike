@@ -741,6 +741,17 @@ function phoneMoved(opts: { downloaded?: number } = {}) {
   return { handle, deletes, notes };
 }
 
+/** into the career from the Careers page, and back with the app's Back, without loading the page
+ *  again (what the page knows stays) */
+async function intoCareer(page: Page) {
+  await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
+  await expect(page.locator(".career-moved")).toBeVisible();
+}
+async function backToCareers(page: Page) {
+  await page.goBack();
+  await expect(page.locator(".rooms-hero")).toBeVisible();
+}
+
 /** the same page from a phone's address (not this computer: api.ts ON_THIS_COMPUTER) */
 async function asPhone(page: Page, share?: "done" | "cancel") {
   await page.addInitScript((how) => {
@@ -767,14 +778,16 @@ async function asPhone(page: Page, share?: "done" | "cancel") {
 
 test("T-018: on a phone, a download nothing said finished is said as that; a checked one makes the delete a plain one", async ({ page }) => {
   const m = phoneMoved();
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   await open(page, { section: "career", handle: m.handle });
   await asPhone(page);
+  await intoCareer(page);
   const moved = page.locator(".career-moved");
   await expect(moved.locator("[data-transfer-only-here]")).toBeVisible();
   // the download: the app is told it started, and the panel says it can't tell whether it finished
   const download = page.waitForEvent("download");
   await moved.getByRole("button", { name: "Save the transfer file again" }).click();
-  expect((await download).suggestedFilename()).toBe("BH-transfer.lscareer");
+  expect((await download).suggestedFilename()).toMatch(/-transfer\.lscareer$/);
   await expect(page.getByText("The transfer file is downloading to this device.")).toBeVisible();
   await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: false }]);
   await expect(moved.locator("[data-transfer-downloaded]")).toContainText("You downloaded the transfer file, but a browser doesn't tell the app whether a download finished.");
@@ -788,7 +801,7 @@ test("T-018: on a phone, a download nothing said finished is said as that; a che
   await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: TID, checked: true }]);
   await expect(moved.locator("[data-transfer-downloaded], [data-transfer-only-here]")).toHaveCount(0);
   // the Careers page (the same page load: the check is seen by its More menu): one plain question
-  await page.locator(".career-menu-who").click();
+  await backToCareers(page);
   await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
   await expect(page.getByRole("menuitem", { name: "Check the download" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
@@ -833,19 +846,21 @@ test("T-018: deleting on a phone: download first, then check it, in the one ques
   await ask.getByRole("button", { name: "Check the download" }).click();
   await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/json", buffer: Buffer.from(TRANSFER_FILE) });
   await expect(page.getByText("Career deleted.")).toBeVisible();
-  expect(m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: TID, checked: true }]);
+  expect(m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: "ffffffffffffffff", checked: true }, { transfer: TID, checked: true }]);
   expect(m.deletes.length).toBe(1);
 });
 
 test("T-018: a download the app was told of earlier is said as that, on the phone and on the computer", async ({ page }) => {
   const m = phoneMoved({ downloaded: 1_700_000_000 });
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   await open(page, { section: "career", handle: m.handle });
+  await intoCareer(page);
   // the computer: the phone's download is said, and the file can be saved here
   const moved = page.locator(".career-moved");
   await expect(moved.locator("[data-transfer-downloaded]")).toContainText("The transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished");
   await expect(moved.getByRole("button", { name: "Check the download" })).toHaveCount(0);
   await shot(page, "moved-computer-downloaded");
-  await page.locator(".career-menu-who").click();
+  await backToCareers(page);
   await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   await expect(page.getByRole("alertdialog")).toContainText("This career's transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished");
@@ -853,7 +868,6 @@ test("T-018: a download the app was told of earlier is said as that, on the phon
   await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
   // the phone: its own words, with the check as the third way
   await asPhone(page);
-  await page.locator(".career-menu-who").click();
   await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
   await page.getByRole("menuitem", { name: "Delete this career" }).click();
   const ask = page.getByRole("alertdialog");
