@@ -303,7 +303,8 @@
     "namePlaceholder": "Midnight Mice",
     "tag": "Tag",
     "style": "Tag style",
-    "region": "Home region",
+    "region": "Home country",
+    "regionLine": "You start in the {{league}}, {{region}}'s league. Its best clans play for the World Finals.",
     "colors": "Crest colors",
     "color": {
       "0": "Background",
@@ -521,7 +522,19 @@
     "dk": "Denmark",
     "br": "Brazil",
     "ru": "Russia",
-    "au": "Australia"
+    "au": "Australia",
+    "ca": "Canada",
+    "es": "Spain",
+    "ar": "Argentina",
+    "cl": "Chile",
+    "ua": "Ukraine",
+    "kr": "South Korea",
+    "cn": "China",
+    "jp": "Japan",
+    "za": "South Africa",
+    "tr": "Turkey",
+    "eg": "Egypt",
+    "nz": "New Zealand"
   },
   "locker": {
     "network": "irc.lonernet",
@@ -1346,7 +1359,7 @@
     },
     "topFour": "Top four of {{n}} go on",
     "playoffs": "Playoffs",
-    "flyOut": "Finalists fly out",
+    "flyOut": "The champion flies out",
     "titleDecided": "Top four play off",
     "worldFinals": "World Finals",
     "ballroom": "A ballroom in Rotterdam",
@@ -1402,7 +1415,89 @@
       "older_other": "{{count}} more seasons"
     }
   },
+  "worldView": {
+    "title": "Regional cups",
+    "info": "Every region plays a cup of its four best clans late in the season: semifinals, then the final and a third-place game. The winners fly to the World Finals with your region's top two.",
+    "path": {
+      "top": "Two from your region fly to the World Finals: the {{top}} champion and the {{cup}} winner. Win both and the runner-up goes too.",
+      "wildcard": "Lead {{division}} after week {{week}} and you're the {{cup}}'s wild card, against three of the region's best. Win it and you fly to the World Finals.",
+      "watch": "Your region's best play the {{cup}}: the {{top}}'s top four on paper. Its two finalists fly to the World Finals. One division under the top, the leader gets a wild card into it."
+    },
+    "drawnAfter": "The cups are drawn after week {{week}}. Semifinals in week {{semi}}, the finals after.",
+    "youreIn": "You're in",
+    "how": {
+      "table": "Top four",
+      "wildcard": "Wild card",
+      "paper": "Best on paper",
+      "top": "Region's best"
+    },
+    "semi": "Semifinal {{n}}",
+    "final": "Final",
+    "third": "Third place",
+    "yourNight": "Your night",
+    "star": "star: {{name}}",
+    "strengthTip": "How strong they are on paper (the five's skill, 0-100)",
+    "toBeat": "Team to beat: {{clan}}.",
+    "unknown": "Its best show up when the {{cup}} is drawn, after week {{week}}.",
+    "bestOf": "The best of {{region}}",
+    "othersLabel": "The other regions' cups",
+    "cupDrawn": "Drawn",
+    "cupSemisOn": "Semifinals",
+    "cupFinalOn": "Final next",
+    "cupWon": "{{clan}} won it",
+    "cupWonLine": "{{clan}} won the {{cup}}. {{second}} came second.",
+    "onServer": "Played by bots on the hidden server",
+    "fieldTitle": "Who flies to the World Finals",
+    "fieldSoon": "Set once every regional cup is over (and, in the top division, its final).",
+    "field": {
+      "champion": "{{top}} champion",
+      "runnerUp": "{{top}} runner-up",
+      "cup": "{{cup}} winner",
+      "cupRunnerUp": "{{cup}} runner-up",
+      "instead": "In your place"
+    },
+    "waitingField_one": "You're going, but the draw waits on {{count}} regional cup game still being played.",
+    "waitingField_other": "You're going, but the draw waits on {{count}} regional cup games still being played.",
+    "settle_one": "Don't wait: settle {{count}} game from the report",
+    "settle_other": "Don't wait: settle {{count}} games from the report",
+    "settling": "Settling…",
+    "settled": "Settled from the report.",
+    "lanAway": "Played without you, a group day a league week. Bots play it like the league's matches.",
+    "lanStayed": "You stayed home. It's played without you.",
+    "lanChampion": "{{clan}} are the world champions.",
+    "historyTitle": "World Finals",
+    "historyLine": "{{season}} {{year}}: {{clan}} world champions, {{second}} second.",
+    "historyCups": "Cups: {{cups}}.",
+    "youThere": {
+      "champions": "You won it.",
+      "final": "You were second.",
+      "semi": "You made the semifinals.",
+      "group": "You went out in the groups."
+    },
+    "irc": {
+      "cupIn": "we're in the {{cup}}!! four clans, the winner flies to the world finals",
+      "flyOut": "WORLD FINALS. we're going. somebody find the passports",
+      "cupDone": {
+        "won": "WE WON THE {{cup}}!!! ${{prize}} and a trophy, and a plane ticket",
+        "final": "lost the {{cup}} final. ${{prize}} though. gg",
+        "third": "third in the {{cup}}. ${{prize}}, could be worse",
+        "fourth": "fourth in the {{cup}}. we'll be back"
+      }
+    },
+    "money": {
+      "cupPrize": "{{name}} prize"
+    },
+    "site": {
+      "cup": "{{winner}} win the {{cup}}"
+    }
+  },
   "news": {
+    "cupDrawn": "The {{cup}} is drawn: {{clans}}. The two finalists fly to the World Finals.",
+    "cupDrawnIn": "You're in the {{cup}}: {{clans}}. Win it and you fly to the World Finals.",
+    "cupWon": "{{clan}} win the {{cup}}, {{ws}}-{{ls}} over {{l}} in the final.",
+    "cupAbroad": "{{clan}} win the {{cup}} and fly to the World Finals.",
+    "worldsField": "The World Finals' eight: {{clans}}.",
+    "worldChampion": "{{clan}} are the world champions.",
     "win": "{{w}} beat {{l}} {{ws}}-{{ls}} on {{map}}.",
     "rout": "{{w}} ran over {{l}}, {{ws}}-{{ls}}. Somebody check on {{l}}.",
     "close": "{{w}} edged {{l}} {{ws}}-{{ls}}. Nobody slept.",
@@ -3188,6 +3283,8 @@
         }
       },
       "takeNote": "The Dial Tone League, North America. Bad ping, good people, and a server password nobody remembers. Pick a clan.",
+      "takeNoteRegion": "The {{league}}, {{region}}. {{note}} Pick a clan.",
+      "takeRegion": "The region to take over a clan in",
       "premadeTag": "The story clan",
       "premadeText": "Four regulars, one on the bench, and you. First a scrim against Sauna Rush, then a match night against Night Shift.",
       "rival": "Rival:",

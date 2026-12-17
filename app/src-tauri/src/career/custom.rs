@@ -5,8 +5,8 @@
 //! - **The file** (`.lsleague`, JSON): `{format: "lsleague", version: 1, name, length, maps, tiers,
 //!   clans, sparring, start}`. Tiers go from the bottom (where a new clan starts) up, at most four;
 //!   they ride the ladder's divisions in order (open, main, premier, invite), so promotion,
-//!   relegation, prize money, sponsors and the World Finals (the fourth tier's champions and
-//!   finalists) work as in any career. A tier lists 2-40 clans; you make one more (or you are one
+//!   relegation, prize money, sponsors and the World Finals (the top tier's champion and its
+//!   region's cup winner, regions.rs) work as in any career. A tier lists 2-40 clans; you make one more (or you are one
 //!   you took over). A clan has 0-12 players (`rosters::PlayerFile`, plus an optional `real` name
 //!   and `key`); fewer than five are made up to five at its strength. `maps` empty: the era's pool.
 //! - **Checked strictly** (`check`): 1.5 MB at most, the format and version, every count above,
@@ -157,6 +157,12 @@ pub fn clean_name(s: &str, max: usize) -> String {
 pub fn clean_key(s: &str) -> Option<String> {
     let k = s.trim().to_ascii_lowercase();
     (!k.is_empty() && k.len() <= 24 && k.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_')).then_some(k)
+}
+
+/// A pool's map name as the league keeps it: plain (clean_map gives it back as it is) and a safe file
+/// name (archive.rs safe_map)
+pub fn pool_map_ok(m: &str) -> bool {
+    clean_map(m).is_ok_and(|x| x == m) && crate::archive::safe_map(m)
 }
 
 /// A map name for the pool: a plain map name (de_ or cs_, letters, digits, _ and -), never a path;
@@ -526,7 +532,9 @@ pub fn tier_label(c: &Career, division: &str) -> Option<String> {
 
 /// The custom pool (None: the era's)
 pub fn maps(c: &Career) -> Option<Vec<String>> {
-    let m: Vec<String> = state(c)?["maps"].as_array()?.iter().filter_map(|v| v.as_str().map(String::from)).collect();
+    // (never a name that isn't a plain map name: a pool from an imported career file is checked
+    // when it comes in, regions.rs check_untrusted; this keeps a path out of every map whatever)
+    let m: Vec<String> = state(c)?["maps"].as_array()?.iter().filter_map(|v| v.as_str()).filter(|m| pool_map_ok(m)).map(String::from).collect();
     (!m.is_empty()).then_some(m)
 }
 

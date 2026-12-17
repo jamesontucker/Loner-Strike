@@ -129,6 +129,9 @@ function Sec({ n, title, children, sub }: { n: number; title: string; children: 
   );
 }
 
+/** A region a home country can put a new clan in (regions.rs) */
+type RegionChoice = { id: string; league: string; countries: string[] };
+
 export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
@@ -159,28 +162,43 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const [pick, setPick] = useState("");
   const [roster, setRoster] = useState<string | null>(null);
   const [world, setWorld] = useState<TakeOption[] | null>(null);
+  // (the world's regions: a home country places a new clan in its region's league, regions.rs)
+  const [regions, setRegions] = useState<RegionChoice[]>([]);
   useEffect(() => {
-    getJson<{ clans: TakeOption[]; length?: LengthChoices }>("/api/career/world")
+    getJson<{ clans: TakeOption[]; length?: LengthChoices; regions?: RegionChoice[] }>("/api/career/world")
       .then((r) => {
         setWorld(Array.isArray(r?.clans) ? r.clans : []);
         if (r?.length?.years?.length) setChoices(r.length);
+        if (Array.isArray(r?.regions)) setRegions(r.regions);
       })
       .catch(() => setWorld([]));
   }, []);
+  // (Take over a clan: the region picked, and its Open's clans when it isn't North America's)
+  const [takeRegion, setTakeRegion] = useState("na");
+  const [regionClans, setRegionClans] = useState<Record<string, { clans: TakeOption[]; league: string }>>({});
+  useEffect(() => {
+    if (takeRegion === "na" || regionClans[takeRegion]) return;
+    getJson<{ clans: TakeOption[]; league?: string }>(`/api/career/world?region=${encodeURIComponent(takeRegion)}`)
+      .then((r) => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: Array.isArray(r?.clans) ? r.clans : [], league: r?.league ?? "" } })))
+      .catch(() => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: [], league: "" } })));
+  }, [takeRegion, regionClans]);
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
   const canMake = own.name.trim().length >= 2 && own.tag.trim().length > 0;
+  const homeRegion = regions.find((g) => g.countries.includes(own.region));
   // the clans to take over: the story clan first (the pre-made world), then the league's; a league
   // of your own: its clans, tier by tier from the top
   const league = customWorld ? ownLeague : null;
-  const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : world ? [...world.filter((o) => o.premade), ...world.filter((o) => !o.premade)] : [];
+  const inRegion = !league && takeRegion !== "na" ? regionClans[takeRegion] : undefined;
+  const takeList = takeRegion === "na" || league ? world : inRegion?.clans ?? null;
+  const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : takeList ? [...takeList.filter((o) => o.premade), ...takeList.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
   // B-W3 (c13 Windows bench): a career's nights are played in the player's own game, so without one
   // the page says so up front, with where to get it, and Start career waits for it
   const app = useAppInfo();
   const noGame = app.isSuccess && !app.data?.game;
-  const ready = !noGame && paceOk && (mode === "take" ? (league ? !!sel : !!world) : mode === "build" ? canMake : !!roster);
+  const ready = !noGame && paceOk && (mode === "take" ? (league ? !!sel : !!takeList && !!sel) : mode === "build" ? canMake : !!roster);
   const opts = (): StartOpts => ({
     consequences: level,
     pace,
@@ -202,7 +220,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     if (!ready) return;
     if (mode === "build") return begin(own, opts());
     if (mode === "file" && roster) return begin({ roster }, opts());
-    return begin(sel && !sel.premade ? { takeover: sel.id } : undefined, opts());
+    return begin(sel && !sel.premade ? { takeover: sel.id, ...(!league && takeRegion !== "na" ? { region: takeRegion } : {}) } : undefined, opts());
   };
   const curve = rivalCurve(rivals, startYear);
   const lengthLine = estimateLine(t, choices, startYear, length);
@@ -359,8 +377,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <Seg className="rooms-big2" label={t("rooms.newc.clan")} value={mode} set={setMode} options={(["take", "build", "file"] as const).map((k) => ({ v: k, name: t(`rooms.newc.starts.${k}.name`), sub: t(`rooms.newc.starts.${k}.sub`) }))} />
             {mode === "take" && (
               <>
-                <p className="rooms-small rooms-dim rooms-take-note">{league ? t("leagueEditor.takeNote") : t("rooms.newc.takeNote")}</p>
-                {!world ? <Skeleton rows={3} /> : (
+                {!league && regions.length > 0 && (
+                  <div className="rooms-take-regions" role="group" aria-label={t("rooms.newc.takeRegion")}>
+                    {regions.map((g) => (
+                      <button key={g.id} type="button" aria-pressed={g.id === takeRegion} onClick={() => (setTakeRegion(g.id), setPick(""))}>{t(`league2.regions.${g.id}.name`)}</button>
+                    ))}
+                  </div>
+                )}
+                <p className="rooms-small rooms-dim rooms-take-note" data-take-region={takeRegion}>
+                  {league ? t("leagueEditor.takeNote") : takeRegion === "na" ? t("rooms.newc.takeNote") : t("rooms.newc.takeNoteRegion", { league: inRegion?.league || regions.find((g) => g.id === takeRegion)?.league || "", region: t(`league2.regions.${takeRegion}.name`), note: t(`league2.regions.${takeRegion}.note`) })}
+                </p>
+                {!takeList ? <Skeleton rows={3} /> : (
                   <div className="rooms-tko">
                     <ul className="rooms-tlist" role="radiogroup" aria-label={t("rooms.newc.starts.take.name")}>
                       {clans.map((o) => (
@@ -407,10 +434,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 </label>
                 <label>
                   <span className="rooms-lab">{t("first.region")}</span>
-                  <select value={own.region} onChange={(e) => set("region", e.target.value)}>
-                    {REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
+                  <select value={own.region} onChange={(e) => set("region", e.target.value)} data-home-country>
+                    {regions.length
+                      ? regions.map((g) => (
+                          <optgroup key={g.id} label={t(`league2.regions.${g.id}.name`)}>
+                            {g.countries.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
+                          </optgroup>
+                        ))
+                      : REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
                   </select>
                 </label>
+                {homeRegion && <p className="rooms-small rooms-dim" style={{ gridColumn: "1 / -1", margin: 0 }} data-region-line={homeRegion.id}>{t("first.regionLine", { league: homeRegion.league, region: t(`league2.regions.${homeRegion.id}.name`) })}</p>}
                 <div className="rooms-logo">
                   <span className="rooms-lab">{t("rooms.newc.logo")}</span>
                   <div className="rooms-lslot">

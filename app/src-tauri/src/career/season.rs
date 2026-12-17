@@ -14,7 +14,7 @@
 
 use super::league::{self, Fixture};
 use super::save::{Career, Night, Outcome};
-use super::{night, quick, world};
+use super::{night, quick};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 
@@ -73,7 +73,10 @@ fn args(v: Value) -> Map<String, Value> {
 /// The season for a new career: the clans, the round-robin weeks, and your nights for them
 pub fn start(c: &mut Career, map_for: &dyn Fn(&str) -> String) {
     let others = super::ladder::clans_for(c, "open");
-    start_with(c, others, world::LEAGUE_NAME, "open", world::RIVAL.id, map_for);
+    // (your region's Open: the Dial Tone League and Night Shift in North America, regions.rs)
+    let name = super::ladder::league_name_in(c, "open");
+    let rival = super::regions::open_rival(c);
+    start_with(c, others, &name, "open", &rival, map_for);
 }
 
 /// A season in a division: you and these seven (five in a short season), the round-robin weeks
@@ -144,7 +147,8 @@ pub fn rounds(s: &Season) -> u32 {
 /// A scrim partner for a week: the sparring clan or a league clan, turning week to week, never the
 /// week's opponent
 pub fn scrim_partner(c: &Career, week: u32, opponent: &str) -> String {
-    let mut pool: Vec<String> = c.others.iter().map(|o| o.id.clone()).filter(|o| o != opponent).collect();
+    // (never another region's best: regions.rs)
+    let mut pool: Vec<String> = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| o != opponent).collect();
     pool.sort();
     if pool.is_empty() {
         return String::new();
@@ -248,6 +252,11 @@ pub fn play_week(c: &mut Career, week: u32, stage: &str) {
 
 /// A real match of the queue is in: its score
 pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
+    // (a regional cup's or the World Finals' game: regions.rs)
+    if !matches!(super::regions::at(i), super::regions::At::League(_)) {
+        super::regions::result_in(c, i, o, "skip");
+        return;
+    }
     let Some(s) = c.league.as_mut() else { return };
     if let Some(f) = s.fixtures.get_mut(i) {
         f.score = Some(o.score);
@@ -271,6 +280,10 @@ pub const MAX_TRIES: u32 = 4;
 /// A fixture between two other clans settled by the quick model (the league report): its score,
 /// out of the queue. The caller calls advance.
 pub fn settle_quick(c: &mut Career, i: usize) {
+    if !matches!(super::regions::at(i), super::regions::At::League(_)) {
+        super::regions::settle(c, i);
+        return;
+    }
     let Some(f) = c.league.as_ref().and_then(|s| s.fixtures.get(i)).cloned() else { return };
     let o = quick::play(&five(c, &f.a), &five(c, &f.b), c.league.as_ref().map_or(30, rounds), true, seed(c, i));
     let s = c.league.as_mut().expect("the season");
@@ -292,19 +305,28 @@ pub fn settle_quick(c: &mut Career, i: usize) {
 pub fn orphans(c: &Career, failed_only: bool) -> Vec<usize> {
     let Some(s) = c.league.as_ref() else { return vec![] };
     let me = &c.clan.id;
-    let Some(reached) = s.fixtures.iter().filter(|f| f.score.is_some()).map(|f| f.week).max() else { return vec![] };
+    // (the world's games that failed their tries too: regions.rs)
+    let world = super::regions::stuck(c);
+    let Some(reached) = s.fixtures.iter().filter(|f| f.score.is_some()).map(|f| f.week).max() else { return world };
     s.fixtures
         .iter()
         .enumerate()
         .filter(|(i, f)| f.score.is_none() && &f.a != me && &f.b != me && f.week <= reached && !s.queue.contains(i) && s.running.as_ref().is_none_or(|r| r.0 != *i))
         .filter(|(_, f)| !failed_only || f.tries >= MAX_TRIES)
         .map(|(i, _)| i)
+        .chain(world)
         .collect()
 }
 
 /// A week (or stage) all played: the news, then what comes next (the positional week by the
 /// table, the semifinals, the final, the end)
 pub fn advance(c: &mut Career) {
+    advance_league(c);
+    // (the regional cups and the World Finals move with the league: regions.rs)
+    super::regions::tick(c);
+}
+
+fn advance_league(c: &mut Career) {
     loop {
         let Some(s) = c.league.clone() else { return };
         if !s.ended.is_empty() {
@@ -449,17 +471,19 @@ pub fn next_real(c: &Career) -> Option<usize> {
 
 /// The files for a real league match between two other clans (nobody of yours: both fives are bots)
 pub fn fixture_files(c: &Career, i: usize, match_id: &str, personality: u32) -> Option<Vec<(String, String)>> {
-    let s = c.league.as_ref()?;
-    let f = s.fixtures.get(i)?;
+    // (a league fixture, or a regional cup's or the World Finals' game: regions.rs)
+    let f = super::regions::fixture(c, i)?;
+    let f = &f;
+    let maxrounds = super::regions::rounds_for(c, i);
     let (a, b) = (five(c, &f.a), five(c, &f.b));
     let all: Vec<&super::save::Player> = a.iter().chain(b.iter()).copied().collect();
     let names = |v: &[&super::save::Player]| v.iter().map(|p| super::clan::game_name(c, p)).collect::<Vec<_>>().join(",");
-    let resume = fixture_resume(f, rounds(s));
+    let resume = fixture_resume(f, maxrounds);
     let mut ini = vec![
         "; Written by Loner-Strike for a league match of a Career season.".to_string(),
         format!("id={match_id}"),
         "kind=match".into(),
-        format!("maxrounds={}", rounds(s)),
+        format!("maxrounds={maxrounds}"),
         "playall=0".into(),
         format!("knife={}", resume.is_none() as u8),
         "overtime=1".into(),
@@ -689,6 +713,11 @@ mod tests {
         for _ in 0..rr {
             play_mine(&mut c, 16, 10);
             while let Some(i) = c.league.as_ref().unwrap().queue.first().copied() {
+                // (a regional cup's game in the queue too since regions: played like the league's)
+                if !matches!(super::super::regions::at(i), super::super::regions::At::League(_)) {
+                    real_done(&mut c, i, &Outcome { score: [16, 12], ..Default::default() });
+                    continue;
+                }
                 let s = c.league.as_mut().unwrap();
                 if dropped.is_none() && s.fixtures[i].week == rr {
                     // (as a save from before the fix: four failures dropped it from the queue)

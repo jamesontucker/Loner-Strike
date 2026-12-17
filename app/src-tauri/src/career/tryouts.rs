@@ -55,8 +55,9 @@ pub const FEE: i32 = 15;
 /// Tag styles of the era (how the tag goes on a name)
 /// (the Clan tab offers the first six, as the v5 mockup; "(tag)" stays for clans that have it)
 pub const TAG_STYLES: &[&str] = &["[tag]", "tag|", "-=tag=-", "tag.", "{tag}", "~tag~", "(tag)"];
-/// Home regions to pick from
-pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
+/// Home countries to pick from (each in one of the world's seven regions, regions.rs; the first
+/// twelve were 1.x's, the rest came with regions)
+pub const REGIONS: &[&str] = &["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au", "ca", "es", "ar", "cl", "ua", "kr", "cn", "jp", "za", "tr", "eg", "nz"];
 
 /// Era handles for candidates (made up; the first eight not taken in this career are used)
 const HANDLES: &[&str] = &[
@@ -131,7 +132,13 @@ pub fn candidates(c: &Career) -> Vec<Player> {
                 _ => (2, 2, 4, 0, 8),
             };
             let age = 15 + (r("age") % 21) as u8;
-            let region = if r("region") % 10 < 7 { c.clan.region.clone() } else { REGIONS[(r("away") as usize) % REGIONS.len()].to_string() };
+            // (most from your country, some from elsewhere in your region, now and then from far away)
+            let home = super::regions::region(super::regions::home(c)).map_or(&["us"][..], |x| x.countries);
+            let region = match r("region") % 10 {
+                0..=6 => c.clan.region.clone(),
+                7 | 8 => home[(r("away") as usize) % home.len()].to_string(),
+                _ => REGIONS[(r("away") as usize) % 12].to_string(),
+            };
             let gun = match pos {
                 "awp" => "awp",
                 "support" => {

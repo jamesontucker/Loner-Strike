@@ -25,6 +25,7 @@ import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { divName } from "./league/names";
 import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
+import { RegionCaption, RegionalCups, WorldHistory } from "./league/Regions";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -61,7 +62,7 @@ const AT: Record<string, [number, number]> = { na: [-95, 40], sa: [-57, -12], eu
 /** The World Finals' ballroom (Rotterdam) */
 const FINALS: [number, number] = [4.5, 52];
 /** the app's home countries (gm_people regions) on the map */
-export const CONTINENT: Record<string, string> = { us: "na", br: "sa", uk: "eu", de: "eu", se: "eu", fi: "eu", fr: "eu", nl: "eu", dk: "eu", pl: "ee", ru: "ee", kr: "as", au: "oc" };
+export const CONTINENT: Record<string, string> = { us: "na", ca: "na", br: "sa", ar: "sa", cl: "sa", uk: "eu", de: "eu", se: "eu", fi: "eu", fr: "eu", nl: "eu", dk: "eu", es: "eu", pl: "ee", ru: "ee", ua: "ee", kr: "as", cn: "as", jp: "as", za: "me", tr: "me", eg: "me", au: "oc", nz: "oc" };
 const mx = (l: [number, number]) => (l[0] + 170) / 2.9;
 const my = (l: [number, number]) => (77 - l[1]) / 2.9;
 let landCache: Record<string, string> | null = null;
@@ -165,7 +166,9 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
       setView(r);
       toast(t("ladder.started"));
     }, t("ladder.starting"));
-  const canGo = view.ladder?.next && !view.era?.finale && !view.worlds?.qualified && !(view.worlds?.lan && !view.worlds.lan.w.ended && !view.worlds.lan.w.stayed);
+  // (the trip to decide, the field still being played, or your LAN on: regions.rs, worlds.rs holds_season)
+  const holds = view.worlds?.holds ?? null;
+  const canGo = view.ladder?.next && !view.era?.finale && !holds;
   return (
     <section className={`lg-stage lg-ended career-ended ${s.ended}`} style={{ backgroundImage: `url(${stageArt})` }}>
       <div className="lg-vsbox">
@@ -173,6 +176,7 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         <b className="lg-ended-title">{t(`league2.endedTitle.${s.ended}`)}</b>
         <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
         {FLAGS.share && <SeasonShare view={view} />}
+        {holds && !view.worlds?.qualified && <p className="career-next-div" role="status">{holds}</p>}
         {canGo && (
           <>
             <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder!.next!)}`, { division: divName(t, c, view.ladder!.next!) })}</p>
@@ -258,7 +262,7 @@ function Road({ view, nm }: { view: View; nm: Names }) {
   const lan = view.worlds?.lan;
   const sf = lan?.w.series.find((x) => x.id.startsWith("sf") && (x.a === me || x.b === me));
   const wfin = lan?.w.series.find((x) => x.id === "final" && (x.a === me || x.b === me));
-  const lanOn = !!lan && !lan.w.stayed;
+  const lanOn = !!lan && !lan.w.stayed && !lan.w.away;
   const side = (f: Fixture) => (f.a === me ? [f.score![0], f.score![1], f.b] as const : [f.score![1], f.score![0], f.a] as const);
   const step = (f: Fixture | undefined, label: string) => {
     if (!f) return <Step key={label} label={label} state="future" />;
@@ -345,7 +349,8 @@ export function League({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const c = view.career;
   const s = c.league;
-  const home = CONTINENT[c.clan.region] ?? "na";
+  // (your region: regions.rs; the clan's country is only a guess for a view without it)
+  const home = view.world?.home ?? CONTINENT[c.clan.region] ?? "na";
   const [sel, setSel] = useState(home);
   // (a Custom world's league editor, between seasons: custom.rs)
   const [editing, setEditing] = useState(false);
@@ -380,7 +385,7 @@ export function League({ view, setView, openTab }: TabProps) {
         {s.ended ? <Ended view={view} setView={setView} /> : <Stage view={view} openTab={openTab} nm={nm} />}
         <Road view={view} nm={nm} />
       </div>
-      {view.worlds && (view.worlds.qualified || (view.worlds.lan && !view.worlds.lan.w.stayed)) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} />}
+      {view.worlds && (view.worlds.qualified || view.worlds.lan) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} />}
       {c.customWorld && <OwnLeague view={view} open={() => setEditing(true)} />}
       <div className="lg-two">
         <section className="lg-box lg-mapbox">
@@ -392,16 +397,21 @@ export function League({ view, setView, openTab }: TabProps) {
               <button key={r} type="button" aria-pressed={r === sel} onClick={() => setSel(r)}>{t(`league2.regions.${r}.name`)}</button>
             ))}
           </div>
-          <div className="lg-wcap">
-            <p>
-              <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {t(`league2.regions.${sel}.note`)}
-              {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
-            </p>
-            {sel === home && <span className="lg-dim">{t("league2.home")}</span>}
-          </div>
+          {view.world ? (
+            <RegionCaption view={view} sel={sel} />
+          ) : (
+            <div className="lg-wcap">
+              <p>
+                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {t(`league2.regions.${sel}.note`)}
+                {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
+              </p>
+              {sel === home && <span className="lg-dim">{t("league2.home")}</span>}
+            </div>
+          )}
         </section>
         <Table view={view} nm={nm} />
       </div>
+      <RegionalCups view={view} setView={setView} />
       {shown.map((w) => {
         const [stage, week] = w.split(":");
         const fx = s.fixtures.map((f, i) => ({ f, i })).filter(({ f }) => f.stage === stage && String(f.week) === week);
@@ -427,6 +437,7 @@ export function League({ view, setView, openTab }: TabProps) {
         </section>
       )}
       <PastChampions view={view} />
+      <WorldHistory view={view} />
       <StatsExport c={c} />
       {/* (careerux: scrim reputation lives with the league now, not on Home) */}
       {/* (once there's something to say: a scrim played, or a line about how you've treated other clans) */}
@@ -522,10 +533,13 @@ export function WorldFinals({ view, setView, name, tag }: { view: View; setView:
   }
   const lan = wf.lan!;
   const me = c.clan.id;
+  // (played without you: you didn't qualify, or stayed home; regions.rs)
+  const away = !!lan.w.away;
   return (
-    <section className="lg-box career-worlds">
+    <section className="lg-box career-worlds" data-lan={away ? "away" : "you"}>
       <h2 className="lg-h2">{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
-      <p className="lg-small lg-dim">{t("worlds.note")}</p>
+      <p className="lg-small lg-dim">{away ? t(lan.w.stayed ? "worldView.lanStayed" : "worldView.lanAway") : t("worlds.note")}</p>
+      {away && lan.w.champion && <p className="panel">{t("worldView.lanChampion", { clan: lan.w.champion })}</p>}
       {lan.w.ended && <p className={`panel career-ended ${lan.w.ended}`}>{t(`worlds.ended.${lan.w.ended}`, { champion: lan.w.champion ?? "", prize: lan.w.paid ?? 0 })}</p>}
       {lan.veto && (
         <div className="panel career-veto">

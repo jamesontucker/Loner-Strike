@@ -73,7 +73,7 @@ pub fn after_week(c: &mut Career) {
 
 /// Real time: when round `r` (1-3) is, the day before `match_at` at 2, 5 or 8 pm local, never
 /// sooner than half an hour from now
-fn round_at(match_at: Option<u64>, r: u32, now: u64) -> u64 {
+pub(super) fn round_at(match_at: Option<u64>, r: u32, now: u64) -> u64 {
     let base = match_at.map(|a| a.saturating_sub(86400)).unwrap_or(now);
     let off = super::pace::offset(base as i64);
     let local = base as i64 + off;
@@ -119,7 +119,8 @@ pub fn join(c: &mut Career, id: &str, now: u64) -> Result<(), String> {
     if c.fund < entry {
         return Err(crate::i18n::Msg::new("more.cupFund", "The clan fund can't pay the entry fee.").en());
     }
-    let mut pool: Vec<String> = c.others.iter().map(|o| o.id.clone()).filter(|o| c.players.iter().any(|p| &p.clan == o)).collect();
+    // (clans of your region: never another region's best, regions.rs)
+    let mut pool: Vec<String> = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| c.players.iter().any(|p| &p.clan == o)).collect();
     pool.sort_by_key(|o| events::roll(c, &format!("cupDraw/{id}/{o}")));
     pool.truncate(7);
     if pool.is_empty() {
@@ -256,7 +257,10 @@ fn finish(c: &mut Career, v: &Value, place: &str, night: &str) {
 /// The server's name part for a cup night
 pub fn title(n: &Night) -> String {
     let name = n.extra.get("cupName").and_then(|v| v.as_str()).unwrap_or("Cup");
+    // (a regional cup's third-place game: regions.rs)
+    let third = n.extra.get("stage").and_then(|v| v.as_str()) == Some("third");
     let round = match n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1) {
+        _ if third => "third place",
         1 => "quarterfinal",
         2 => "semifinal",
         _ => "final",

@@ -103,7 +103,8 @@ pub fn after_week(c: &mut Career) -> Option<(String, Value)> {
         return None;
     }
     let warned = p.extra.get("warned").and_then(|v| v.as_u64()).map(|v| v as u32);
-    let from = c.others.iter().map(|o| o.id.clone()).filter(|o| c.players.iter().any(|x| &x.clan == o)).max_by(|a, b| {
+    // (a clan of your region: another region's best never poaches, regions.rs)
+    let from = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| c.players.iter().any(|x| &x.clan == o)).max_by(|a, b| {
         let sa = super::quick::strength(&super::season::five(c, a));
         let sb = super::quick::strength(&super::season::five(c, b));
         sa.total_cmp(&sb)
@@ -273,7 +274,7 @@ fn cool_scrims(c: &mut Career) {
     if cold.is_empty() {
         return;
     }
-    let pool: Vec<String> = c.others.iter().map(|o| o.id.clone()).filter(|o| !cold.contains(o)).collect();
+    let pool: Vec<String> = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| !cold.contains(o)).collect();
     if pool.is_empty() {
         return;
     }

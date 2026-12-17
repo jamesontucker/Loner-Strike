@@ -78,6 +78,7 @@ pub mod people;
 pub mod playbook;
 pub mod quick;
 pub mod recordings;
+pub mod regions; // 2.0.0 Career phase B: seven regions, regional cups, the World Finals' field
 pub mod reputation;
 pub mod role;
 pub mod rosters;
@@ -190,6 +191,8 @@ pub fn new_career_with(id: &str, game: &str, at: u64, start: &Start) -> Career {
     for seed in [&world::HOME].into_iter().chain(world::LEAGUE.iter().copied()).chain([&world::SPARRING]) {
         c.players.extend(seed.players.iter().map(|p| player(p, seed.id)));
     }
+    // (the pre-made world is the Dial Tone League's: North America, regions.rs)
+    regions::set_home(&mut c, "na");
     c.nights = world::NIGHTS
         .iter()
         .map(|n| Night { id: n.id.into(), kind: n.kind.into(), vs: n.vs.into(), map: map_for(game, n.map), maxrounds: n.maxrounds, playall: n.playall, knife: n.knife, overtime: n.overtime, state: "next".into(), ..Default::default() })
@@ -217,11 +220,15 @@ pub fn new_own_career_with(id: &str, game: &str, at: u64, clan: Clan, start: &St
     let mut c = new_career_with(id, game, at, start);
     c.name = clan.name.clone();
     c.clan = clan;
-    // (the pre-made clan's players and Locker room go; the league's clans stay)
+    // (the pre-made clan's players and Locker room go; your home country's region is where you
+    // play: its Open's clans, the Dial Tone League's in North America; regions.rs)
     c.players.retain(|p| p.clan != world::HOME.id);
+    regions::place(&mut c);
     c.messages.clear();
     c.events.clear();
     c.league = None;
+    // (the pre-made league's nights go with it: the season below makes your region's)
+    c.nights.retain(|n| world::NIGHTS.iter().any(|s| s.id == n.id));
     let cands = tryouts::candidates(&c);
     c.players.extend(cands);
     season::start(&mut c, &|m| map_for(game, m));
@@ -272,6 +279,10 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     out["feel"] = feel_v;
+    // the regions, this season's cups and the World Finals' field (regions.rs)
+    out["world"] = regions::view(c);
+    out["worlds"]["waitingField"] = json!(worlds::waiting_for_field(c));
+    out["worlds"]["holds"] = json!(worlds::holds_season(c));
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());
     // each player's mic habit as his card shows it (set, or worked out from him: night::player_mic)
@@ -767,15 +778,15 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         let sm = c.league.as_mut().expect("the season");
         sm.running = None;
         if failed {
-            if let Some(f) = sm.fixtures.get_mut(i) {
+            regions::edit(c, i, |f| {
                 f.tries += 1;
                 f.note = why.clone();
                 if f.tries == 3 {
                     // (three failures going on from a stop: the whole match again, once)
                     f.so_far.clear();
                 }
-            }
-            if sm.fixtures.get(i).is_some_and(|f| f.tries >= season::MAX_TRIES) {
+            });
+            if regions::fixture(c, i).is_some_and(|f| f.tries >= season::MAX_TRIES) {
                 // (the hidden server can't play it: the league report settles it, so the season
                 // never waits for good on a match nobody will play; the fixture keeps its tries)
                 season::settle_quick(c, i);
@@ -799,7 +810,14 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         return false;
     }
     let Some(i) = season::next_real(c) else { return false };
-    let mut f = s.fixtures[i].clone();
+    // (a league fixture, or a regional cup's or the World Finals' game: regions.rs; one that's gone
+    // from under the queue leaves it)
+    let Some(mut f) = regions::fixture(c, i) else {
+        if let Some(sm) = c.league.as_mut() {
+            sm.queue.retain(|&q| q != i);
+        }
+        return true;
+    };
     // (never on a map that isn't there: it downloads first; one that can't be had (offline,
     // neither GameBanana nor the backup copy can send it) is played on the stock map closest to
     // it, and the fixture says so)
@@ -810,11 +828,10 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
                 return false;
             }
             let instead = maps::instead(&c.game, &f.map);
-            let sm = c.league.as_mut().expect("the season");
-            if let Some(fx) = sm.fixtures.get_mut(i) {
+            regions::edit(c, i, |fx| {
                 fx.note = crate::i18n::Msg::new("career.mapInsteadNote", "Played on {{instead}}: {{map}} couldn't be downloaded.").arg("instead", &instead).arg("map", &fx.map).en();
                 fx.map = instead.clone();
-            }
+            });
             f.map = instead;
         }
     }
@@ -829,12 +846,13 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let run = crate::tools::health::CareerRun { match_id: mid.clone(), files, timescale: SPEED, out };
     match crate::tools::health::start_career(st, &f.map, minutes, run) {
         Ok(_) => {
-            let sm = c.league.as_mut().expect("the season");
-            let rounds = season::rounds(sm);
-            if let Some(fx) = sm.fixtures.get_mut(i) {
+            let rounds = regions::rounds_for(c, i);
+            regions::edit(c, i, |fx| {
                 fx.from = season::fixture_resume(fx, rounds).map_or(0, |r| r.2);
+            });
+            if let Some(sm) = c.league.as_mut() {
+                sm.running = Some((i, mid));
             }
-            sm.running = Some((i, mid));
             true
         }
         Err(_) => false,
@@ -1025,13 +1043,15 @@ fn yield_league(c: &mut Career) {
 fn keep_fixture_rounds(c: &mut Career, i: usize, mid: &str) {
     let out = sim_dir(c, mid);
     let rounds = std::fs::read_to_string(out.join(night::LIVE_FILE)).map(|t| season::parse_fixture_so_far(&t, mid)).unwrap_or_default();
-    let Some(f) = c.league.as_mut().and_then(|s| s.fixtures.get_mut(i)) else { return };
-    // (this try started from `from`: its rounds come after those)
-    let mut all: Vec<save::Round> = f.so_far.iter().take(f.from as usize).cloned().collect();
-    all.extend(rounds);
-    if all.len() > f.so_far.len() {
-        f.so_far = all;
-    }
+    // (a league fixture, or a regional cup's or the World Finals' game: regions.rs)
+    regions::edit(c, i, |f| {
+        // (this try started from `from`: its rounds come after those)
+        let mut all: Vec<save::Round> = f.so_far.iter().take(f.from as usize).cloned().collect();
+        all.extend(rounds);
+        if all.len() > f.so_far.len() {
+            f.so_far = all;
+        }
+    });
 }
 
 #[derive(Deserialize, Default)]
@@ -1318,11 +1338,27 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
     .await
 }
 
-/// The clans a new career could take over (a fresh world's league, the strongest first)
-async fn api_world(State(st): State<Shared>) -> Reply {
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct WorldQuery {
+    /// the region whose Open the clans to take over are from (regions.rs; empty: North America)
+    region: String,
+}
+
+/// The clans a new career could take over (a fresh world's league, the strongest first; ?region=
+/// another region's Open)
+async fn api_world(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<WorldQuery>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
-    let fresh = new_career("c-world", &game, now());
-    ok(json!({"clans": takeover::options(&fresh), "length": length::choices()}))
+    let mut fresh = new_career("c-world", &game, now());
+    if !q.region.is_empty() {
+        let g2 = game.clone();
+        if let Err(e) = regions::region_world(&mut fresh, &q.region, &|m| map_for(&g2, m)) {
+            return err(e);
+        }
+    }
+    // (the regions a home country puts a new clan in: regions.rs)
+    let regions_v: Vec<Value> = regions::REGIONS.iter().map(|r| json!({"id": r.id, "league": r.league, "countries": r.countries})).collect();
+    ok(json!({"clans": takeover::options(&fresh), "length": length::choices(), "regions": regions_v, "region": regions::home(&fresh), "league": ladder::league_name_in(&fresh, "open")}))
 }
 
 #[derive(Deserialize, Default)]
@@ -1450,6 +1486,9 @@ struct NewReq {
     roster: String,
     /// kind "takeover": the league clan you take over (takeover.rs)
     clan: String,
+    /// kind "takeover": the region whose Open it's in (regions.rs; empty: North America's)
+    #[serde(default)]
+    takeover_region: String,
     /// the Men <-> Women slider: the share of women among the players the world makes (0-100)
     women: Option<u8>,
     /// Rival skill: "gentle", "normal" (empty) or "steep" (curve.rs)
@@ -1568,6 +1607,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         let mut c = c;
         if req.kind == "takeover" && league.is_none() {
             let g2 = game.clone();
+            // (another region's Open first: its clans to take over, regions.rs)
+            if !req.takeover_region.is_empty() {
+                if let Err(e) = regions::region_world(&mut c, &req.takeover_region, &|m| map_for(&g2, m)) {
+                    return err(e);
+                }
+            }
             if let Err(e) = takeover::take_over(&mut c, &req.clan, &|m| map_for(&g2, m)) {
                 return err(e);
             }
@@ -1585,6 +1630,10 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             if let Err(e) = custom::apply_new(&mut c, f, take, &|m| map_for(&g2, m)) {
                 return err(e);
             }
+            // (a league of your own is your clan's region's: the world's cups and the World Finals
+            // around it; regions.rs)
+            let home = regions::of_country(&c.clan.region);
+            regions::set_home(&mut c, home);
         }
         if !req.world.is_empty() {
             if let Err(e) = events::set_world(&mut c, &req.world, &serde_json::Map::new()) {
@@ -2005,6 +2054,8 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
         let game = c.game.clone();
         let r = match req.what.as_str() {
             "go" => worlds::go(&mut c, &|m| map_for(&game, m)),
+            // (since regions: the next of your region goes in your place, and the LAN is played without you)
+            "stay" if worlds::qualified(&c) && regions::get(&c).is_some() => regions::stay_home(&mut c),
             "stay" if worlds::qualified(&c) => {
                 c.extra.insert("worlds".into(), json!({"stayed": true}));
                 Ok(())
@@ -2016,6 +2067,58 @@ async fn api_worlds(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
             return err(e);
         }
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "worlds", "do": req.what, "map": req.map}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct RegionsReq {
+    /// "settle": every regional cup and World Finals game still waiting played by the quick model
+    /// now ("Don't wait"); your own games are never settled
+    #[serde(rename = "do")]
+    what: String,
+}
+
+/// The regions (regions.rs): every region's league and the clans of it you know, this season's
+/// cups, the World Finals' field and games, the world's history
+async fn api_regions(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => ok(regions::view(&c)),
+        Err(e) => err(e),
+    })
+    .await
+}
+
+/// "Don't wait": the world's games still waiting (the hidden server's queue among them) settled
+/// from the report, so the World Finals' field is set now
+async fn api_regions_do(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<RegionsReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    if req.what != "settle" {
+        return err(crate::i18n::Msg::new("career.badRegions", "That isn't something the regions do.").en());
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        // (the one on the hidden server now stops first: it's settled with the rest)
+        if c.league.as_ref().and_then(|s| s.running.as_ref()).is_some_and(|r| !matches!(regions::at(r.0), regions::At::League(_))) {
+            yield_league(&mut c);
+        }
+        let n = regions::settle_all(&mut c);
+        season::advance(&mut c);
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "worldSettled", "games": n}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
             Err(e) => err(e),
@@ -2428,8 +2531,10 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         // Hardcore: the clan may die here (last in Open twice, broke all season, the roster walking out)
         if let Some(how) = consequences::death(&c, &people::wants_out(&c)) {
             if let Some(s) = c.league.as_ref() {
-                if !s.ended.is_empty() && (worlds::qualified(&c) || worlds::get(&c).is_some_and(|w| w.ended.is_empty() && w.extra.get("stayed").is_none())) {
-                    return err(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+                if !s.ended.is_empty() {
+                    if let Some(why) = worlds::holds_season(&c) {
+                        return err(why);
+                    }
                 }
             }
             if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
@@ -2465,6 +2570,13 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
 /// the clan is short)
 fn turn_season(c: &mut Career) -> Result<(), String> {
     let game = c.game.clone();
+    // (a regional cup's or the World Finals' game on the hidden server when the season can turn:
+    // stopped, then settled from the report with the rest of the world's season, regions.rs
+    // close_season)
+    let world_running = c.league.as_ref().is_some_and(|s| !s.ended.is_empty() && s.running.as_ref().is_some_and(|r| !matches!(regions::at(r.0), regions::At::League(_))));
+    if world_running && worlds::holds_season(c).is_none() {
+        yield_league(c);
+    }
     // (a clan you took over judges the season against what it expected: takeover.rs)
     let before = c.clone();
     takeover::judge(c);
@@ -3340,6 +3452,10 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
         if n.kind == "lan" {
             worlds::after_my_night(c, n, &o);
         }
+        // (a regional cup's game of yours: regions.rs)
+        if n.extra.contains_key("rcup") {
+            regions::after_my_night(c, n, &o);
+        }
         return;
     }
     if n.kind == "dryrun" {
@@ -3669,6 +3785,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/money", post(api_money))
         .route("/api/career/:id/recordings", post(api_recordings))
         .route("/api/career/:id/worlds", post(api_worlds))
+        .route("/api/career/:id/regions", get(api_regions).post(api_regions_do))
         .route("/api/career/:id/say", post(api_say))
         .route("/api/career/:id/reply", post(api_talk_reply))
         .route("/api/career/:id/roster", get(api_roster))
@@ -4368,9 +4485,10 @@ mod tests {
         assert_eq!((c.clan.id.as_str(), c.name.as_str()), ("own", "Midnight Mice"));
         assert!(!c.players.iter().any(|p| p.clan == world::HOME.id));
         assert_eq!(c.players.iter().filter(|p| p.clan == tryouts::TRIAL).count(), 8);
-        // the same league with you in it, week 1 against Night Shift
+        // your home country's region (Finland: the Night Bus League) with you in it, week 1 against
+        // its rival (Last Bus Home, as Night Shift is the Dial Tone League's; regions.rs)
         assert!(c.league.as_ref().unwrap().clans.contains(&"own".to_string()));
-        assert_eq!(c.night("w1").unwrap().vs, "ns");
+        assert_eq!((c.league.as_ref().unwrap().name.as_str(), c.night("w1").unwrap().vs.as_str()), ("Night Bus League", "euo7"));
         // the channel and #findclan
         assert!(c.messages.iter().any(|m| m.chan == "#findclan"));
         // no nights before four are signed; a tryout night is fine
