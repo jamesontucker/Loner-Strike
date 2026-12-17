@@ -241,7 +241,8 @@ export class PageBoundary extends Component<{ children: ReactNode }, { failed: b
 /** `check` (with a text box): runs on OK with what was typed; a sentence back keeps the dialog
  *  open with that error under the field and the text kept (`busy` is the button's label meanwhile,
  *  e.g. "Renaming…"). */
-type AskOpts = { /** a third way: done first, then a yes (false: it couldn't, and the question stays) */ save?: { label: string; busy: string; failed: string; run: () => Promise<boolean> }; ok?: string; danger?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
+type AskOpts = { /** a third way: done first, then a yes (false: it couldn't, and the question stays). `label` and
+ *  `failed` may be read again after each run (a third way done in steps, T-018) */ save?: { label: string | (() => string); busy: string | (() => string); failed: string | (() => string); run: () => Promise<boolean> }; ok?: string; danger?: boolean; check?: (answer: string) => Promise<string | null | undefined> | string | null | undefined; busy?: string };
 /** A text box under the question (optional unless `required`). */
 type AskInput = { label: string; placeholder?: string; max?: number; value?: string };
 type Ask = { save?: AskOpts["save"]; text: string; ok: string; danger: boolean; input?: AskInput; check?: AskOpts["check"]; busy?: string; done: (answer: string | null) => void };
@@ -373,14 +374,17 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                     setAskError(null);
                     const ok = await q.save!.run().catch(() => false);
                     setSaving(false);
+                    const failed = q.save!.failed;
                     if (ok) close(true);
-                    else setAskError(q.save!.failed);
+                    else setAskError(typeof failed === "function" ? failed() : failed);
                   }}
                 >
                   {saving ? (
                     <>
-                      <span className="spinner" aria-hidden="true" /> {q.save.busy}
+                      <span className="spinner" aria-hidden="true" /> {typeof q.save.busy === "function" ? q.save.busy() : q.save.busy}
                     </>
+                  ) : typeof q.save.label === "function" ? (
+                    q.save.label()
                   ) : (
                     q.save.label
                   )}

@@ -257,12 +257,28 @@ pub fn transfer_path(folder: &Path, tid: &str) -> std::path::PathBuf {
     folder.join(format!("transfer-{tid}.lscareer"))
 }
 
-/// The transfer file was saved where the person picked (the computer's save dialog): the copy in
-/// the career's folder isn't the only one now
+/// The transfer file was saved where the person picked (the computer's save dialog), or is known to
+/// be whole on another device (the phone's share sheet saved it, or the downloaded file was picked
+/// and read back whole: T-018): the copy in the career's folder isn't the only one now
 pub fn note_transfer_saved(c: &mut Career, at: u64) {
     if let Some(m) = c.extra.get_mut("moved").and_then(|m| m.as_object_mut()) {
         m.insert("saved".into(), json!(at));
     }
+}
+
+/// The transfer file was handed to a phone or tablet's browser as a download. A browser never says
+/// whether a download finished, so this isn't a copy the app knows of (transfer_only_here stays):
+/// it's noted so the delete question can say what happened instead of "only saved here" (T-018)
+pub fn note_transfer_downloaded(c: &mut Career, at: u64) {
+    if let Some(m) = c.extra.get_mut("moved").and_then(|m| m.as_object_mut()) {
+        m.insert("downloaded".into(), json!(at));
+    }
+}
+
+/// When the transfer file was last downloaded to a phone or tablet without the app knowing it
+/// finished (note_transfer_downloaded)
+pub fn transfer_downloaded(c: &Career) -> Option<u64> {
+    c.extra.get("moved")?.get("downloaded")?.as_u64()
 }
 
 /// A moved career whose transfer file is only in its own folder here: never saved where the

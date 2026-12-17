@@ -346,7 +346,12 @@
     "ofIn_one": "of {{count}} in {{division}}",
     "ofIn_other": "of {{count}} in {{division}}",
     "clansIn_one": "{{count}} clan in {{division}}",
-    "clansIn_other": "{{count}} clans in {{division}}"
+    "clansIn_other": "{{count}} clans in {{division}}",
+    "deleteDownloadedAsk": "You downloaded this career's transfer file, but the app can't tell whether the download finished. If it didn't, deleting {{name}} deletes the only copy, and the career can't be moved anywhere again. Check the download first, or delete {{name}} anyway?",
+    "deleteDownloadedElsewhereAsk": "This career's transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished, and it isn't saved anywhere else. If it didn't finish, deleting {{name}} deletes the only copy, and the career can't be moved anywhere again. Delete {{name}} anyway?",
+    "downloadTransferFirst": "Download the transfer file first",
+    "downloadedCheckNow": "The transfer file is downloading, so nothing was deleted. When it's done, check the download to make sure it's whole.",
+    "nothingDeleted": "Nothing was deleted."
   },
   "tabs": {
     "label": "Career",
@@ -2121,7 +2126,16 @@
     "goOn": "Go on as Standard",
     "goOnAsk": "Go on as Standard? The Hardcore badge goes for good. The memorial stays in the career.",
     "wentOn": "The clan goes on. The next season starts.",
-    "restInPeace": "Or leave it here: the memorial stays in the Graveyard on the Career page."
+    "restInPeace": "Or leave it here: the memorial stays in the Graveyard on the Career page.",
+    "downloadedUnchecked": "The transfer file is downloading to this device. A browser doesn't tell the app when a download finishes, so to be sure it's all there, use Check the download and pick the file.",
+    "checkDownload": "Check the download",
+    "checking": "Checking the file…",
+    "checkedOk": "The downloaded transfer file is whole. It counts as a saved copy now, so deleting this career won't warn about it.",
+    "checkNone": "No file was picked.",
+    "checkIncomplete": "That file isn't whole (the download may not have finished). Save the transfer file again.",
+    "checkNotTransfer": "That isn't a transfer file. Pick the .lscareer file you downloaded for this career.",
+    "movedDownloaded": "You downloaded the transfer file, but a browser doesn't tell the app whether a download finished. Check the download so the app knows it's saved, or save it again.",
+    "movedDownloadedComputer": "The transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished, and it isn't saved anywhere else. Check the download on that device, or save the file here."
   },
   "warnings": {
     "relegation": {

@@ -294,7 +294,7 @@ fn summary(c: &Career) -> Value {
         // (a night being played now, in your game or a co-op night on the hidden server: the
         // overlay window reads only that career, R-064)
         "tonight": c.nights.iter().any(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")),
-        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "transferOnlyHere": consequences::transfer_only_here(&save::dir(&c.id), c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
+        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "transferOnlyHere": consequences::transfer_only_here(&save::dir(&c.id), c), "transferDownloaded": consequences::transfer_downloaded(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
 
@@ -3131,6 +3131,49 @@ async fn api_transfer_save(State(st): State<Shared>, UrlPath(id): UrlPath<String
     .await
 }
 
+#[derive(Deserialize)]
+struct DownloadedReq {
+    /// the transfer id in the file the device has (its "transfer"): only a page holding this
+    /// career's file can say it reached the device
+    transfer: String,
+    /// the app knows the file is there whole: the device's share sheet finished saving it, or the
+    /// person picked the downloaded file and it read back whole. false: a download the browser was
+    /// told to start, which nothing reports finishing
+    #[serde(default)]
+    checked: bool,
+}
+
+/// POST: a moved career's transfer file reached a phone or tablet (T-018). `checked`: it's known
+/// to be there whole, so it counts as a copy like one saved through the computer's dialog (the
+/// delete is an ordinary one); otherwise only the download is noted (transfer_downloaded), and a
+/// delete still says the app can't tell whether it finished.
+async fn api_transfer_downloaded(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<DownloadedReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let theirs = consequences::moved_tid(&c);
+        if theirs.is_none() || theirs.as_deref() != Some(req.transfer.trim()) || kept_transfer(&id).is_err() {
+            return err(crate::i18n::Msg::new("career.notThisTransfer", "That isn't this career's transfer file.").en());
+        }
+        if req.checked {
+            consequences::note_transfer_saved(&mut c, now());
+        } else {
+            consequences::note_transfer_downloaded(&mut c, now());
+        }
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => ok(json!({"ok": true, "saved": req.checked})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
 /// After a Hardcore clan died: go on as Standard (the badge gone for good); the season turns
 async fn api_go_on(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -3639,6 +3682,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/transfer", post(api_transfer))
         .route("/api/career/:id/transfer-file", get(api_transfer_file))
         .route("/api/career/:id/transfer-file/save", post(api_transfer_save))
+        .route("/api/career/:id/transfer-file/downloaded", post(api_transfer_downloaded))
         .route("/api/career/:id/go-on", post(api_go_on))
         .route("/api/career/:id/pace", post(api_pace))
         .route("/api/career/:id/length", post(api_length))
@@ -4465,6 +4509,52 @@ mod tests {
         assert!(!consequences::transfer_only_here(&save::dir(&open.id), &open));
         let (_, Json(v)) = api_delete(UrlPath(open.id.clone()), h, None).await;
         assert_eq!(v["ok"], true, "{v}");
+    }
+
+    /// T-018: a transfer file downloaded on a phone counts as a copy once the app knows it's there
+    /// whole (checked: the share sheet saved it, or the picked download read back whole); a plain
+    /// download is only noted, and the delete still asks about the file. Only this career's file.
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_phone_download_counts_once_the_app_knows_it_finished() {
+        let mut h = HeaderMap::new();
+        h.insert("x-panel", "1".parse().unwrap());
+        let mut c = new_career("c-phonetransfer", "cstrike", 1);
+        c.consequences = "hardcore".into();
+        let dir = save::dir(&c.id);
+        let _ = std::fs::remove_dir_all(&dir);
+        save::save_to(&dir, &c).unwrap();
+        let (file, _) = make_transfer(&save::root(), &mut c, 7).unwrap();
+        let tid = file["transfer"].as_str().unwrap().to_string();
+        let post = |transfer: &str, checked: bool, h: HeaderMap| api_transfer_downloaded(UrlPath(c.id.clone()), h, Json(DownloadedReq { transfer: transfer.into(), checked }));
+        // not the panel: refused
+        let (status, _) = post(&tid, true, HeaderMap::new()).await;
+        assert_eq!(status, StatusCode::FORBIDDEN);
+        // another file's id: refused, nothing noted
+        let (_, Json(v)) = post("0123456789abcdef", true, h.clone()).await;
+        assert!(v["error"].as_str().unwrap().contains("isn't this career's transfer file"), "{v}");
+        assert!(consequences::transfer_only_here(&dir, &load(&c.id).unwrap()));
+        // a download nothing says finished: noted, still the only copy the app knows of
+        let (_, Json(v)) = post(&tid, false, h.clone()).await;
+        assert_eq!((v["ok"].as_bool(), v["saved"].as_bool()), (Some(true), Some(false)), "{v}");
+        let now = load(&c.id).unwrap();
+        assert!(consequences::transfer_only_here(&dir, &now));
+        assert!(summary(&now)["transferDownloaded"].as_u64().is_some());
+        let (_, Json(v)) = api_delete(UrlPath(c.id.clone()), h.clone(), None).await;
+        assert_eq!(v["code"], "transferOnlyHere", "{v}");
+        // known whole on the phone: an ordinary delete
+        let (_, Json(v)) = post(&tid, true, h.clone()).await;
+        assert_eq!(v["saved"], true, "{v}");
+        let now = load(&c.id).unwrap();
+        assert!(!consequences::transfer_only_here(&dir, &now));
+        assert_eq!(summary(&now)["transferOnlyHere"], false);
+        let (_, Json(v)) = api_delete(UrlPath(c.id.clone()), h.clone(), None).await;
+        assert_eq!(v["ok"], true, "{v}");
+        // a career that never moved has no transfer file to have downloaded
+        let open = new_career("c-phonetransfer-open", "cstrike", 1);
+        save::save_to(&save::dir(&open.id), &open).unwrap();
+        let (_, Json(v)) = api_transfer_downloaded(UrlPath(open.id.clone()), h, Json(DownloadedReq { transfer: tid, checked: true })).await;
+        assert!(v["error"].is_string(), "{v}");
+        let _ = std::fs::remove_dir_all(save::dir(&open.id));
     }
 
     /// R-003: the import route takes a career file past axum's 2 MB default body limit (a file
