@@ -109,6 +109,11 @@ F:\ls-dev\wt-120lf now follows feat14-120 (synclf14.sh from ~/loner-strike-feat1
 (F:\ls-dev\c13\f14gates.cmd, log f14.log): gatesb (fake suite in Edge incl. career*), editor/skin sweeps on the dev server, WebKit,
 editor coverage, regions + career-live configs in Chromium and WebKit. Still to come: tactics-r4-120 (+ ls-120tac4), botpeople2-120,
 maybe zpclimb-120 (+ ls-120zpclimb); after them a smaller incremental gate run.
+botpeople2-120 c4cd1ef6c -> a3fa36cf8 (merged while the gate run ran, so it rides the incremental run): one conflict, gm_botchat's
+definitions (the chatfilter CF_* kinds and botchat-user.ini's USER_FILE: both kept); the chatfilter loading auto-merged. Compiled clean
+on the PC (S:\ls-agents\integration\feat14); on the bench server aisrv (its gm_botchat/gm_people and configs\gamemodes replaced with
+feat14's; the old ones in S:\ls-agents\integration\feat14\aisrv-keep): **gm_botchat_selftest 1249 / 0** (1244 + botpeople2's 5),
+**gm_people_selftest 15 / 0**.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
