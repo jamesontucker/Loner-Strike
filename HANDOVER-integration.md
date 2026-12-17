@@ -123,6 +123,13 @@ MSBuild /m:1 CL_MPCount=2, a build slot); Linux as testbench_ubuntu ~/int120-c13
 apt, glibc_test.sh) - the bench through the coordinator (it may be on Windows for B1); both into ~/loner-strike-bench/feat14brain/ with
 SHA256SUMS. Then the brain gates (LS c12 vs feat14 + fliers on the bench, PC DR smoke + regc13) and the ZP/tactics checks the agents name.
 zpclimb-120 (test kit, docs) comes with its final tip.
+**Full feat14 gate run (on 5c8c5ceaa, 10:06-11:36; its step lines went to gatesb.log: gatesb.cmd sets L too, f14gates.cmd now uses F14L):**
+side 24/36, plugins 36/37, install-built 105/47/0, tsc 0, cargo 2320 / 5 known, MCP + night ok, fake (Edge, career* incl.) 976 / 12 deck,
+deck 12, walk 75, site 24, editor coverage 270 + 2, WebKit 13, regions 12 + 6 (WebKit), career-live 14 + 7 (WebKit). Editor/skin sweep 74 / 5
+failed: skin-studio-links Change look (both sizes) = environment (fails on the old UI too; needs F:\ls-dev\skins-game); skin-recolor-part
+one Undo per change (large) failed once, passed on a rerun (timing: undo grouping?); **skin-studio-fake walkthrough (both sizes) = from
+skin-recolor-120**: the texture picture (.sks-big) shows only when modelParts.length > 0 and the fake has no /api/tools/skins/parts; passes
+on the old UI. Sent to the coordinator for the skin-recolor agent.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
