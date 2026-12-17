@@ -4,7 +4,7 @@ Local only: never push test-120, sec-120 or the brain branches. Release is squas
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## editor-extras-120 (editor extras agent, 2026-12-16 20:40-23:40): ready to merge, nothing installed or pushed
-Branch **editor-extras-120 tip 6deee0992** off cut13-120 b8139c2e1 (15 commits; worktree ~/loner-strike-editor-extras). The 7
+Branch **editor-extras-120** off cut13-120 b8139c2e1 (code tip **63316e87a**; worktree ~/loner-strike-editor-extras). The 7
 approved J.A.C.K./Hammer extras (several maps open, linked groups: out). Notes: docs/notes/EditorParity.md "2.0 extras".
 - **Triangulate** (editor/triangulate.rs): invalid solids = `Brush::shape` (each face's corners as drawn; `faces` keep a stand-in
   plane each = what Hammer writes to a .map). From .rmf/.jmf (corners off flat > 0.25 u or a dent; real maps' noise is <= 0.2) and
@@ -44,8 +44,22 @@ approved J.A.C.K./Hammer extras (several maps open, linked groups: out). Notes: 
   known.** tsc 0; i18n-rust --check, i18n-check, us-english clean. **Playwright** (own serve_tools_dev + Vite 5497, own game copy):
   editor-extras.spec **12/12 Chromium large+small, 6/6 WebKit**; editor-coverage commands+keys+panels 280/282 then the 2 again
   8/8 (new coverage cases for the 9 commands; the W-key timeout was a flake). Shots: ~/loner-strike-bench/editor-extras-shots.
-- **Seen, not mine:** a black triangle behind the middle of the 3D view when its centre is open sky, in headless Chromium/WebKit;
-  the same on cut13's own binary and UI (checked side by side), so it predates this branch.
+- **Follow-ups (coordinator, 23:40-23:55):**
+  - **.jmf 115 and 119 import** (editor/rmf.rs): worked out from the 11 real old files in TWHL vault 6398 (no spec documents them;
+    TWHL's covers 121): same layout as 121 except each entity lists 4 (115) or 12 (119) of J.A.C.K.'s special attribute names
+    instead of 13, and a 115 face has 16 bytes (not 20: no surface flags) between its rotation and texture name. Every old file
+    parses to its last byte; the real round trip is now **37/37 the same map** both ways (9 v119 + 2 v115 added). Not carried
+    over, as for 121: the special names (J.A.C.K.'s own bookkeeping), cameras, cordon, colors, the recent .map export paths, and
+    115's 16 face bytes / 119's surface flags. Other versions (116-118, 120) are still refused with a clear message: no samples.
+    Export stays 121 (J.A.C.K. 1.1 opens it).
+  - **The black triangle was a real bug, not SwiftShader:** the 3D view's sky box (ParityScene SkyBackdrop) was a fixed 30000-unit
+    box, corners 26000 away, but NavCamera sets far = max(20000, 8 x map radius). Looking toward a corner of the box (the usual
+    three-quarter look down) the far plane sliced the corner off: a triangle of empty background. Proved by hiding/replacing
+    objects in the page (a plain red material on the box left the same hole; the box at 600 units closed it). Fix: a unit box
+    scaled every frame to half a side = far / 4 (corners at 0.43 far, faces past 4 x near); depth test off, so its size never
+    showed. Would show on any GPU (WebView2 too). New spec "The sky box fills the 3D view…" samples the middle of the view.
+  - Tests: editor::rmf + rmfwrite pass (hand-built 115/119 files), real round trip 37/37, tsc 0, editor-extras.spec **14/14
+    Chromium, 7/7 WebKit**. The GPU wasn't used (headless software rendering only).
 
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
