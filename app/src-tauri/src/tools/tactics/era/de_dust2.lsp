@@ -118,7 +118,7 @@ stop 800 800 0 do=hold until=45
 stop 1400 1550 2
 stop 1350 2250 2
 post 1350 2250 2
-plan t deadline=65 src=compLexity era=2005-2007 conf=well id=d2-t3 name=compLexity default split
+plan t deadline=65 src=compLexity era=2005-2007 conf=well id=d2-t3 often=often name=compLexity default split
 group 2 name=Tunnels
 stop -750 -790 127
 stop -1950 450 1
@@ -146,7 +146,7 @@ stop 800 800 0 do=hold until=42
 stop 1400 1550 2
 stop 1350 2250 2
 post 1350 2250 2
-plan t deadline=70 src=SoA era=2008 conf=well id=d2-t4 name=SoA slow mid to A
+plan t deadline=70 src=SoA era=2008 conf=well id=d2-t4 often=rarely name=SoA slow mid to A
 group 1 name=Long
 stop -750 -790 127
 stop 450 0 0
@@ -760,7 +760,7 @@ stop 1350 2250 2
 stop 1050 2500 96
 post 1420 2450 73
 post 1350 2250 2
-plan t deadline=75 src=SK era=2004 conf=well id=p5-d2-sk-b ref=GF-5914 name=SK B all five
+plan t deadline=75 src=SK era=2004 conf=well id=p5-d2-sk-b ref=GF-5914 often=often name=SK B all five
 group 3 for=bomb name=B halls
 stop -750 -790 127
 stop -1950 450 1
@@ -914,7 +914,7 @@ group 2 name=Tentpole f0rest: mid
 stop -650 -750 127
 stop -450 0 0
 stop -250 450 0 do=hold until=45
-plan t deadline=75 src=fnatic era=2006 conf=well id=p5-d2-fn2 ref=GF-33376 name=fnatic 5 long
+plan t deadline=75 src=fnatic era=2006 conf=well id=p5-d2-fn2 ref=GF-33376 often=often name=fnatic 5 long
 group 1 name=Tentpole: mid watch, joins
 stop -650 -750 127
 stop -450 0 0
@@ -1521,7 +1521,7 @@ stop -1676 1032 32 do=hold until=50
 stop -927 1339 -112
 stop -250 1350 16
 post -250 1350 16
-plan t src=fnatic era=2006 conf=well id=p5-d2-fn4 ref=GF-33376 name=fnatic 3 long 2 cat blitz
+plan t src=fnatic era=2006 conf=well id=p5-d2-fn4 ref=GF-33376 often=often name=fnatic 3 long 2 cat blitz
 group 3 name=Long: push the AWP off
 stop -750 -790 127
 stop 450 0 0
@@ -1629,7 +1629,7 @@ stop -450 1700 -128 do=hold until=30
 stop -400 1665 -128
 stop -250 1350 16 do=hold on=contact throw=flash
 post -450 1700 -128
-plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t ref=GF-5269 name=zEx 3 long rush
+plan t src=zEx era=2003 conf=well id=p4-mp-zex-d2-t ref=GF-5269 often=often name=zEx 3 long rush
 group 3 for=bomb name=Long rush
 stop -750 -790 127
 stop 450 0 0
@@ -2234,7 +2234,7 @@ stop -250 1350 16
 stop 100 1520 0 do=wait
 stop 420 2050 -128
 post 420 2050 -128
-plan t deadline=62 src=demos-2008 era=all conf=well id=demo-dust2-5 name=Demo: default, collapse B
+plan t deadline=62 src=demos-2008 era=all conf=well id=demo-dust2-5 often=often name=Demo: default, collapse B
 group 2 name=Mid, back through lower
 stop -650 -750 127
 stop -450 0 0
@@ -2265,7 +2265,7 @@ stop -927 1339 -112 do=hold until=45
 stop -1676 1032 32
 stop -1950 1800 8
 post -1950 1800 8
-plan t deadline=30 src=demos-2008 era=all conf=well id=demo-dust2-6 name=Demo: B rush
+plan t deadline=30 src=demos-2008 era=all conf=well id=demo-dust2-6 often=often name=Demo: B rush
 group 5 for=bomb name=Everyone
 stop -750 -790 127
 stop -1950 450 1
@@ -2277,7 +2277,7 @@ post -1600 2350 1
 post -2050 2700 32
 post -2016 1943 0
 post -1950 1800 8
-plan t deadline=68 src=demos-2008 era=all conf=well id=demo-dust2-7 name=Demo: B show, A short
+plan t deadline=68 src=demos-2008 era=all conf=well id=demo-dust2-7 often=rarely name=Demo: B show, A short
 group 2 job=bait name=B fake, back to cat
 stop -750 -790 127
 stop -1950 450 1
@@ -2302,7 +2302,7 @@ stop 1050 2500 96
 post 1050 2500 96
 post 1420 2450 73
 post 420 2050 -128
-plan t deadline=66 src=demos-2008 era=all conf=well id=demo-dust2-8 name=Demo: cat show, B
+plan t deadline=66 src=demos-2008 era=all conf=well id=demo-dust2-8 often=rarely name=Demo: cat show, B
 group 2 job=bait name=Cat show, back through lower
 stop -650 -750 127
 stop -450 0 0
