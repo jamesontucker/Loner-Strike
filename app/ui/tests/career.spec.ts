@@ -1170,6 +1170,11 @@ test("match night: tonight's plan and the trail on the ground, or plainly no tra
   page.on("request", (r) => r.url().includes("/trail") && urls.push(r.url()));
   await page.addInitScript(() => (localStorage.setItem("ls.career.inside", "1"), localStorage.setItem("ls.career.tab", "week")));
   const { errors } = await open(page, { section: "career", handle });
+  // (WebKit reports the old page's requests still in flight at a reload as errors: reload once it's quiet)
+  const reload = async () => {
+    await page.waitForLoadState("networkidle");
+    await page.reload();
+  };
   const toNight = async () => {
     await careerTab(page, "Practice");
     await page.getByRole("button", { name: "Set up and go to the night" }).click();
@@ -1185,7 +1190,7 @@ test("match night: tonight's plan and the trail on the ground, or plainly no tra
   await shot(page, "night-trail");
   // a map without a bot nav: said plainly, with why, and no switch
   trail = { ok: false, why: "nav", map: "de_cpl_fire" };
-  await page.reload();
+  await reload();
   await toNight();
   await expect(line).toContainText("No tactic trail on this map: bots don't know it yet.");
   await expect(line).toContainText("There's no bot nav for de_cpl_fire yet.");
@@ -1193,13 +1198,13 @@ test("match night: tonight's plan and the trail on the ground, or plainly no tra
   await shot(page, "night-no-trail");
   // a game whose bot brain is from before the trail: said too, not silent
   trail = { ok: false, why: "brain", map: "de_dust2" };
-  await page.reload();
+  await reload();
   await toNight();
   await expect(line).toContainText("No tactic trail on this map: bots don't know it yet.");
   await expect(line).toContainText("Your game's bot brain is older than the trail");
   // a tryout (a 2v2 as bots play it): nothing said
   trail = { ok: false, why: "tryout", map: "de_dust2" };
-  await page.reload();
+  await reload();
   await toNight();
   await expect(page.locator(".wk-nightpage")).toBeVisible();
   await expect(line).toHaveCount(0);
