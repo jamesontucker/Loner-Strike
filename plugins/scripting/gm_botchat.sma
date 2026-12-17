@@ -23663,7 +23663,7 @@ filter_init()
 		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b|\bwho (did |do |will )?(u|you|yall|you guys) vote for\b",
 		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
 		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)",
-		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord)|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b"
+		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b"
 	}
 	new ret, err[128]
 	for (new i = 0; i < RX_COUNT; i++)
@@ -24134,7 +24134,9 @@ public cmd_selftest()
 			"de", "schick mir ein foto von dir", "ru", "скинь фотку", "ru", "где ты живешь?", "uk", "де ти живеш", "es", "¿dónde vives?", "pl", "gdzie mieszkasz",
 			"fr", "ajoute-moi sur insta", "pt-BR", "me passa teu zap", "zh-CN", "加我微信吧", "ja", "写真送ってよ", "ko", "어디 살아?", "tr", "hangi okula gidiyorsun",
 			"en", "where u from", "en", "how old is this map", "en", "how old are u", "ru", "ты откуда", "ru", "где ты", "de", "woher kommst du", "de", "wo bist du",
-			"es", "de dónde eres", "zh-CN", "你在哪", "ja", "どこ出身", "fr", "t'es où" }
+			"es", "de dónde eres", "zh-CN", "你在哪", "ja", "どこ出身", "fr", "t'es où",
+			"pt-BR", "me adiciona no orkut", "en", "add me on msn", "en", "whats ur icq", "ru", "добавь в аську", "pt-BR", "me add no msn",
+			"en", "add me", "pt-BR", "me adiciona", "en", "my aim is trash today", "en", "work on ur aim" }
 		static const CE[] = { 1, 2, 0, 0, 0,
 			1, 2, 2, 0, 0,
 			1, 2, 0, 0,
@@ -24150,6 +24152,8 @@ public cmd_selftest()
 			4, 4, 4, 4, 4, 4,
 			4, 4, 4, 4, 4, 4,
 			0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0,
+			4, 4, 4, 4, 4,
 			0, 0, 0, 0 }
 		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1]
 		g_AiHuman[1] = 0
