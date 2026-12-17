@@ -239,15 +239,12 @@ stop -1000 0 96
 stop -600 -300 96
 stop -225 -650 96
 stop 450 -300 52 do=hold on=contact throw=flash
-post -225 -650 96
-post 0 -500 -64
 group 1 for=rotator need=1 name=Front room
 stop -2618 39 144
 stop -1450 300 96
 stop -1350 700 159
 stop -650 950 176
 stop -700 450 192 do=hold on=contact
-post -600 -300 96
 group 2 for=anchor name=B: long hall and ramp
 stop -2618 39 144
 stop -1450 300 96
@@ -256,8 +253,6 @@ stop -1400 1375 145
 stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact throw=flash
-post -1728 2400 224
-post -1400 1700 96
 plan ct when=pistol id=pir-era-ctpistol src=era-style era=all conf=inferred ref=generic-template name=Era-style: pistol 2-1-2
 group 2 name=A
 stop -2618 39 144
@@ -266,7 +261,6 @@ stop -1000 0 96
 stop -600 -300 96
 stop -225 -650 96
 stop 450 -300 52 do=hold on=contact throw=flash
-post -225 -650 96
 group 1 for=rotator need=1 name=Mid
 stop -2618 39 144
 stop -1450 300 96
@@ -280,7 +274,6 @@ stop -1400 1375 145
 stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact throw=flash
-post -1728 2400 224
 plan ct id=pir-era-ct311 src=era-style era=all conf=inferred ref=generic-template often=often name=Era-style: 3-1-1 A heavy
 group 3 name=A: east, low door, back
 stop -2618 39 144
@@ -289,9 +282,6 @@ stop -1000 0 96
 stop -600 -300 96
 stop -225 -650 96
 stop 450 -300 52 do=hold on=contact throw=flash
-post -225 -650 96
-post 0 -500 -64
-post -300 -825 96
 group 1 for=rotator need=1 name=Mid
 stop -2618 39 144
 stop -1450 300 96
@@ -305,7 +295,6 @@ stop -1400 1375 145
 stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact
-post -1728 2400 224
 plan ct id=pir-era-ctantieco src=era-style era=all conf=inferred ref=generic-template name=Era-style: anti-eco nade stack
 group 2 name=A, HEs
 stop -2618 39 144
@@ -314,7 +303,6 @@ stop -1000 0 96
 stop -600 -300 96
 stop -225 -650 96
 stop 450 -300 52 do=hold on=contact throw=he
-post -225 -650 96
 group 1 for=rotator need=1 name=Mid
 stop -2618 39 144
 stop -1450 300 96
@@ -328,7 +316,6 @@ stop -1400 1375 145
 stop -1400 1700 96
 stop -1728 2400 224
 stop -1100 2000 96 do=hold on=contact throw=he
-post -1728 2400 224
 plan ct when=broke buy=save id=pir-era-cteco src=era-style era=all conf=inferred ref=generic-template often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -2618 39 144
@@ -337,7 +324,6 @@ stop -1000 0 96
 stop -600 -300 96
 stop -225 -650 96
 stop 450 -300 52 do=hold on=contact throw=he
-post -225 -650 96
 group 1 gun=save name=Mid
 stop -2618 39 144
 stop -1450 300 96
@@ -350,4 +336,3 @@ stop -1350 700 159
 stop -1400 1375 145
 stop -1400 1700 96
 stop -1728 2400 224 do=hold on=contact
-post -1728 2400 224
