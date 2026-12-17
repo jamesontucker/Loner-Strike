@@ -4235,3 +4235,19 @@ no detached waiting loops. Report at milestones, briefly, plain text. User-facin
   career.spec + career-regions.spec 128/128 Chromium, career-regions 6/6 WebKit.
 - **Open / for integration**: Edge run of the spec (not run: GPU reserved). A season's turn settles unplayed world games
   from the quick model.
+
+## radio2k-120 (radio: 2000s rap/R&B and throwback R&B stations; agent 2026-12-17)
+- **Branch** radio2k-120 off feat14-120 (71ea3dffb), worktree ~/loner-strike-radio2k. Code commit 138da3faf.
+- **Stations** (both Generations, the Paris FM hip-hop station; Infomaniak Icecast, HTTPS, audio/mpeg, 128 kbps MP3
+  48 kHz; no login; legal notice has no ban on other players; no donate link): Generations 2000s
+  `https://generations-2000.ice.infomaniak.ch/generations-2000.mp3` (2000s US rap and R&B; ~11% Southern, ~14% French
+  rap in 198 logged tracks) and Generations R&B Classic `https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3`
+  (90s and 2000s R&B, a few 2010s). No now-playing: their on-air API has no CORS, so they show the description (like
+  TechnoBase). No dedicated Southern/crunk stream passed the checks (see the agent's report).
+- **Where**: app Radio.tsx + site/index.html (after Radio Bob, before the chill group), radio.desc keys moved up two in
+  all 45 locales (en has the two new ones), services/serverlist/radio_stations.json (tag, no kind), privacy.html,
+  llms-full.txt (twenty-three stations), CREDITS.md, CHANGELOG (The app). Saved station is now kept by name
+  (ls-radio-name); an old numeric ls-radio-station >= 11 maps +2, then is dropped.
+- **Tests (Mac only, no builds)**: tsc 0; test_radio.py 8/8; us-english-check 0. Playwright headless: radio-stations.spec.ts
+  (fake app, Chromium large + WebKit, added to the webkit list) 2/2 each; site-radio.spec.ts (site.config.ts) 2/2
+  Chromium + WebKit; both also with LS_RADIO_LIVE=1 (real streams reach Playing in both engines). No cargo/plugins touched.
