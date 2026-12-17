@@ -114,6 +114,8 @@ definitions (the chatfilter CF_* kinds and botchat-user.ini's USER_FILE: both ke
 on the PC (S:\ls-agents\integration\feat14); on the bench server aisrv (its gm_botchat/gm_people and configs\gamemodes replaced with
 feat14's; the old ones in S:\ls-agents\integration\feat14\aisrv-keep): **gm_botchat_selftest 1249 / 0** (1244 + botpeople2's 5),
 **gm_people_selftest 15 / 0**.
+radio2k-120 3f3358b8b (two Generations stations in the app and site radio, Discord board list, the station kept by name) -> clean merge.
+**Release step:** the Discord radio board's new stations go live with the list service redeploy at release.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
