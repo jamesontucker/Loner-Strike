@@ -657,3 +657,137 @@ async fn local_coach_real() {
     assert!(!amx.contains("Run time error"), "no AMX run time errors");
     println!("LOCAL COACH PASS");
 }
+
+/// The live match page on a real night (career/live.rs; the page: ui career/live/): a scrim in "your
+/// game" (the server copy, the stand-in on T) started by api_play, with the app's own routes served
+/// on 127.0.0.1:LS_LIVE_PORT (8049) so a browser can show the page (the run's Playwright script waits
+/// for live/READY, then pictures the page). The feed is read every 2 s as the page reads it, and
+/// each answer kept (live/feed.jsonl). Checked: everyone on the map and moving, kills in the feed by
+/// the career's names, each player's kills and deaths never past the result's (and the same at the
+/// end), the map's picture drawn.
+#[tokio::test(flavor = "multi_thread", worker_threads = 3)]
+#[ignore]
+async fn local_live_real() {
+    use std::io::Write;
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    let port: u16 = std::env::var("LS_LIVE_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(8049);
+    let ui_port = std::env::var("LS_LIVE_UI_PORT").unwrap_or_else(|_| "5250".into());
+    st.hosts.write().unwrap().extend([format!("127.0.0.1:{port}"), format!("localhost:{port}"), format!("localhost:{ui_port}"), format!("127.0.0.1:{ui_port}")]);
+    let listener = std::net::TcpListener::bind(("127.0.0.1", port)).expect("the page's port");
+    tokio::spawn(crate::server::serve(st.clone(), listener));
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    // (the server copy isn't a Steam install: the recorder is built here first, as Play builds it in a game)
+    let install = crate::steam::Install { hl: hl.clone(), kind: if cfg!(windows) { "windows".into() } else { "linux".into() }, bottle: None, games: vec!["cstrike".into()], dedicated: false };
+    crate::tools::health::ensure_recorder(&install, &g.dir.join("addons/amxmodx"), "the server copy").expect("the recorder builds");
+    let cid = format!("c-live-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let scrim = up_to(&mut c, "scrim", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let out = out_dir("live");
+    std::fs::write(out.join("career.txt"), format!("{cid}\n{scrim}\n")).unwrap();
+    install_launcher(out.clone());
+    *PSCRIPT.lock().unwrap() = "1:jointeam 1;1.3:joinclass 5;40:say /ready;50:say /ready".into();
+    let mut headers = HeaderMap::new();
+    headers.insert("x-panel", "1".parse().unwrap());
+    let req = PlayReq { night: scrim.clone(), how: None, resume: false, lang: None };
+    let (_, Json(v)) = api_play(State(st.clone()), UrlPath(cid.clone()), headers, Some(axum::Extension(crate::server::OnComputer)), Json(req)).await;
+    assert!(v.get("error").is_none(), "Play: {v}");
+    let start = Instant::now();
+    let result = g.data.join(night::RESULT_FILE);
+    let mut feed = std::fs::File::create(out.join("feed.jsonl")).unwrap();
+    let ask = super::live::Ask { night: Some(scrim.clone()), match_id: None, since: None };
+    let (mut ready, mut feeds, mut live_feeds, mut moved, mut most, mut last_kill, mut picture) = (false, 0, 0, 0, 0usize, 0u64, false);
+    let mut spots: std::collections::HashMap<String, (f64, f64)> = Default::default();
+    let mut last_live = Value::Null;
+    let mut named_kills = 0;
+    while start.elapsed() < Duration::from_secs(45 * 60) && server_alive() && !result.exists() {
+        tokio::time::sleep(Duration::from_secs(2)).await;
+        let (st2, cid2, ask2) = (st.clone(), cid.clone(), ask.clone());
+        let v = blocking(move || super::live::answer(&st2, &cid2, &ask2)).await.unwrap();
+        feeds += 1;
+        let _ = writeln!(feed, "{}", json!({"s": start.elapsed().as_secs_f32(), "feed": v}));
+        if v["picture"]["state"] == "ready" {
+            picture = true;
+        }
+        let players = v["players"].as_array().cloned().unwrap_or_default();
+        let on_map = players.iter().filter(|p| p["alive"] == true && p["x"].is_number()).count();
+        most = most.max(players.len());
+        for p in &players {
+            if let (Some(x), Some(y), Some(n)) = (p["x"].as_f64(), p["y"].as_f64(), p["name"].as_str()) {
+                if let Some(was) = spots.insert(n.to_string(), (x, y)) {
+                    if (was.0 - x).abs() + (was.1 - y).abs() > 16.0 {
+                        moved += 1;
+                    }
+                }
+            }
+        }
+        for k in v["kills"].as_array().into_iter().flatten() {
+            if k["n"].as_u64().unwrap_or(0) > last_kill && k["ofId"].as_str().is_some_and(|i| !i.is_empty()) {
+                named_kills += 1;
+            }
+        }
+        last_kill = last_kill.max(v["last"].as_u64().unwrap_or(0));
+        if v["phase"] == "live" {
+            live_feeds += 1;
+            last_live = v.clone();
+            if !ready && on_map >= 6 && picture {
+                ready = true;
+                std::fs::write(out.join("READY"), format!("{}\n", start.elapsed().as_secs())).unwrap();
+                println!("live page ready after {:?}: {on_map} on the map", start.elapsed());
+            }
+        }
+        if feeds % 30 == 0 {
+            println!("{:?}: phase {} round {} score {} on the map {on_map} kills {last_kill} moved {moved}", start.elapsed(), v["phase"], v["round"], v["score"], );
+        }
+    }
+    let finished = result.exists();
+    println!("live: {} after {:?}", if finished { "result" } else { "NO RESULT" }, start.elapsed());
+    tokio::time::sleep(Duration::from_secs(8)).await;
+    stop_all();
+    keep_logs(&g.dir, &out);
+    let (cid2, st2, sc) = (cid.clone(), st.clone(), scrim.clone());
+    let c = blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = load_open(&cid2).unwrap();
+        bring_in(&st2, &mut c);
+        save::save_to(&save::dir(&c.id), &c).unwrap();
+        let _ = sc;
+        c
+    })
+    .await;
+    let n = c.night(&scrim).unwrap();
+    let o = n.result.clone().expect("the night's result");
+    // each player's kills and deaths on the page never past the result's, and the last live answer close to it
+    let mut past = vec![];
+    let (mut page_k, mut res_k) = (0u64, 0u64);
+    for p in last_live["players"].as_array().into_iter().flatten() {
+        let id = p["id"].as_str().unwrap_or("");
+        // (a reconnect leaves the person two lines in the result: his numbers are both)
+        let lines: Vec<&save::Line> = o.teams.iter().flatten().filter(|l| l.id == id && !id.is_empty()).collect();
+        let (lk, ld) = lines.iter().fold((0u64, 0u64), |(k, d), l| (k + l.k as u64, d + l.d as u64));
+        if let (false, Some(k), Some(d)) = (lines.is_empty(), p["k"].as_u64(), p["d"].as_u64()) {
+            page_k += k;
+            res_k += lk;
+            if k > lk || d > ld {
+                past.push(format!("{id} page {k}/{d} result {lk}/{ld}"));
+            }
+        }
+    }
+    println!("LIVE feeds {feeds} live {live_feeds} most players {most} moved {moved} kills {last_kill} named {named_kills} picture {picture} page kills {page_k} result kills {res_k} score {:?}", o.score);
+    std::fs::write(out.join("summary.json"), json!({"feeds": feeds, "live": live_feeds, "most": most, "moved": moved, "kills": last_kill, "named": named_kills, "picture": picture, "pageK": page_k, "resultK": res_k, "past": past, "score": o.score}).to_string()).unwrap();
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    assert!(finished, "the night has a result");
+    assert!(picture, "the map's picture was drawn");
+    assert!(live_feeds > 10, "the feed followed the live match");
+    assert!(most >= 10, "five a side on the map ({most})");
+    assert!(moved > 50, "they moved ({moved})");
+    assert!(last_kill > 5 && named_kills > 5, "kills in the feed, by the career's names ({last_kill}, {named_kills})");
+    assert!(past.is_empty(), "the page's numbers never past the result's: {past:?}");
+    assert!(res_k.saturating_sub(page_k) <= 4, "the page's kills close to the result's at the end ({page_k} vs {res_k})");
+    println!("LOCAL LIVE PASS");
+}

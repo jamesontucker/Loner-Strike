@@ -12,7 +12,7 @@ import { Portrait } from "./models";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Fixture, type Memorial, type Night, type Row, type Sim, type View } from "./types";
 import { WORLD } from "./worldmap";
-import { goTo } from "./weekKit";
+import { goTo, useReplay } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import { ReputationBox, type Reputation } from "./Week";
@@ -420,7 +420,7 @@ export function League({ view, setView, openTab }: TabProps) {
             <SectionHead title={stage === "league" ? t("league.week", { week }) : t(`league.stage.${stage}`)} />
             <ul className="career-fixtures lg-fixtures">
               {fx.map(({ f, i }) => (
-                <FixtureRow key={i} f={f} i={i} s={s} you={c.clan.id} nm={nm} sim={s.running && s.running[0] === i ? view.league_sim ?? null : null} />
+                <FixtureRow key={i} f={f} i={i} s={s} you={c.clan.id} nm={nm} sim={s.running && s.running[0] === i ? view.league_sim ?? null : null} openTab={openTab} />
               ))}
             </ul>
           </section>
@@ -468,8 +468,9 @@ export function League({ view, setView, openTab }: TabProps) {
   );
 }
 
-export function FixtureRow({ f, i, s, you, nm, sim }: { f: Fixture; i: number; s: NonNullable<CareerData["league"]>; you: string; nm: Names; sim: Sim | null }) {
+export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: number; s: NonNullable<CareerData["league"]>; you: string; nm: Names; sim: Sim | null; /** the live match page (career/live/) */ openTab?: TabProps["openTab"] }) {
   const { t } = useT("career");
+  const replay = useReplay();
   const mine = f.a === you || f.b === you;
   const how = f.score
     ? t(`league.how.${f.how || "quick"}`)
@@ -491,7 +492,12 @@ export function FixtureRow({ f, i, s, you, nm, sim }: { f: Fixture; i: number; s
       <span className="career-fx-team a"><Crest clan={nm.clan(f.a)} size={26} /> {nm.name(f.a)}</span>
       <b className="career-fx-score">{f.score ? `${f.score[0]} : ${f.score[1]}` : t("league.vs")}</b>
       <span className="career-fx-team b">{nm.name(f.b)} <Crest clan={nm.clan(f.b)} size={26} /></span>
-      <span className="career-fx-how" data-how={f.score ? f.how || "quick" : "open"}>{how}</span>
+      <span className="career-fx-how" data-how={f.score ? f.how || "quick" : "open"}>
+        {how}
+        {/* (another clan's match on the hidden server: watch it live; once played, its recording in Replay) */}
+        {openTab && sim && s.running && s.running[0] === i && <button type="button" className="wk-btn wk-small lg-fx-act" onClick={() => goTo(openTab, "night", `match:${i}:${s.running![1]}`)}>{t("week2.watchLive")}</button>}
+        {f.score && f.recording && <BusyButton className="wk-btn wk-small lg-fx-act" busy={replay.opening(`f${i}`)} label={t("week2.replay")} busyLabel={t("result.opening")} onClick={() => replay.open(`f${i}`, f.recording!)} />}
+      </span>
       {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: f.note })}</span>}
       {f.score && f.how === "quick" && (f.tries ?? 0) >= 4 && <span className="muted career-fx-note">{t("league.settled")}</span>}
       <span className="muted career-fx-map">{f.map}</span>

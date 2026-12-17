@@ -989,6 +989,10 @@ struct Run {
     /// how the hidden server ended when it closed by itself: {code, signal, log, dumps}
     /// (career/crash.rs server_exit; a Career night's stop is judged from it)
     exit: Option<Value>,
+    /// a Career match watched slower on the live match page: the seconds its time limit grew by
+    /// (CAREER_WATCH), and the speed it plays at now (None: not a Career match)
+    slow_secs: u64,
+    speed: Option<f32>,
 }
 
 impl Run {
@@ -1098,6 +1102,61 @@ static COOP_EXTRA: Mutex<Option<(String, Vec<(String, Vec<u8>)>, Vec<String>)>> 
 static COOP_STARTING: AtomicBool = AtomicBool::new(false);
 /// The running Career night's console on the hidden server (password, port), for co-op's kicks
 static CAREER_RCON: Mutex<Option<(String, u16)>> = Mutex::new(None);
+/// The running Career match on the hidden server, for the live match page (career/live.rs): its
+/// match id, gm_simrec's folder in the server's game folder (the recording is read as it grows), the
+/// speed it runs at when nobody watches and the speed it runs at now
+static CAREER_LIVE: Mutex<Option<CareerLive>> = Mutex::new(None);
+/// Someone watching it on the live match page: (match id, the speed they picked, until). The page
+/// says so every few seconds; when it stops (left, closed, phone asleep) the match goes back to its
+/// own speed by itself
+static CAREER_WATCH: Mutex<Option<(String, f32, Instant)>> = Mutex::new(None);
+/// How long one "watching" lasts without being said again
+const WATCH_HOLD: Duration = Duration::from_secs(12);
+
+#[derive(Clone, Debug)]
+pub(crate) struct CareerLive {
+    pub match_id: String,
+    pub simrec: PathBuf,
+    pub speed: f32,
+    pub now: f32,
+}
+
+/// The Career match running on the hidden server now (career/live.rs)
+pub(crate) fn career_live() -> Option<CareerLive> {
+    CAREER_LIVE.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
+/// Watching the hidden server's Career match on the live match page at a speed (1x up to the
+/// match's own speed, 3x): for WATCH_HOLD, said again while the page is open. False when that
+/// match isn't the one running.
+pub(crate) fn career_watch(match_id: &str, speed: f32) -> bool {
+    let Some(live) = career_live().filter(|l| l.match_id == match_id) else { return false };
+    let speed = if speed.is_finite() { speed.clamp(1.0, live.speed.max(1.0)) } else { 1.0 };
+    *CAREER_WATCH.lock().unwrap_or_else(|e| e.into_inner()) = Some((match_id.to_string(), speed, Instant::now() + WATCH_HOLD));
+    true
+}
+
+/// (tests: a Career match "running" on the hidden server, and the speed the run would play at)
+#[cfg(test)]
+pub(crate) fn set_career_live(l: Option<CareerLive>) {
+    *CAREER_LIVE.lock().unwrap_or_else(|e| e.into_inner()) = l;
+}
+#[cfg(test)]
+pub(crate) fn speed_for(match_id: &str, own: f32) -> f32 {
+    wanted_speed(match_id, own)
+}
+
+/// The speed a Career run plays at now: the watcher's while someone watches it, else its own
+fn wanted_speed(match_id: &str, own: f32) -> f32 {
+    let mut w = CAREER_WATCH.lock().unwrap_or_else(|e| e.into_inner());
+    if w.as_ref().is_some_and(|(_, _, until)| Instant::now() >= *until) {
+        *w = None;
+    }
+    match w.as_ref() {
+        Some((id, s, _)) if id == match_id => s.min(own).max(1.0),
+        _ => own,
+    }
+}
 
 /// The co-op settings of a Career run, if it's a co-op night
 fn coop_of(c: Option<&CareerRun>) -> Option<(u16, String)> {
@@ -1638,6 +1697,19 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     }
     let simrec = gdir.join("addons/amxmodx/data/simrec");
     let _ = std::fs::remove_dir_all(&simrec);
+    // (the live match page reads the recording as it grows: career/live.rs)
+    if let Some(c) = &p.career {
+        *CAREER_LIVE.lock().unwrap_or_else(|e| e.into_inner()) = Some(CareerLive { match_id: c.match_id.clone(), simrec: simrec.clone(), speed: c.timescale, now: c.timescale });
+    }
+    // (gone with this run, however it ends)
+    struct LiveGone;
+    impl Drop for LiveGone {
+        fn drop(&mut self) {
+            *CAREER_LIVE.lock().unwrap_or_else(|e| e.into_inner()) = None;
+            *CAREER_WATCH.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        }
+    }
+    let _live_gone = p.career.as_ref().map(|_| LiveGone);
     let logs = [p.hidden.join("qconsole.log"), gdir.join("qconsole.log"), p.hidden.join("health-server.log")];
     for l in &logs {
         let _ = std::fs::remove_file(l);
@@ -1682,6 +1754,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     let (mut retries, mut hang_retries) = (0u32, 0u32);
     let mut started = started;
     let mut hold_tick = Instant::now();
+    // a Career run watched on the live match page plays slower while watched (CAREER_WATCH): the speed
+    // it was told last, and how much longer its time limit is for the slower stretch
+    let (mut speed_sent, mut slow_extra, mut speed_tick) = (p.career.as_ref().map_or(1.0, |c| c.timescale), Duration::ZERO, Instant::now());
     // 1.0.1: once up, still answering? (where the console was when it first answered, its last answer)
     let (mut up_at, mut answered) = (0u64, Instant::now());
     // (a retry: the console log gets the mark, the server's own logs start again, a new process)
@@ -1767,11 +1842,14 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             last_nudge = Instant::now();
             // (a Career night adds its own players: the speed instead)
             let nudge = match &p.career {
-                Some(c) => format!("sys_timescale {}", c.timescale),
+                Some(c) => format!("sys_timescale {}", wanted_speed(&c.match_id, c.timescale)),
                 None => format!("bot_join_after_player 0;bot_quota {}", p.asked.bots),
             };
             if rcon.send(&nudge).is_ok() {
                 nudges += 1;
+                if let Some(c) = &p.career {
+                    speed_sent = wanted_speed(&c.match_id, c.timescale);
+                }
                 if playing.is_none() {
                     playing = Some(Instant::now());
                     up_at = std::fs::metadata(&logs[2]).map(|m| m.len()).unwrap_or(0);
@@ -1809,6 +1887,24 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             let _ = rcon.send("gm_scrim holdcheck");
         }
         if let (Some(c), Some(_)) = (&p.career, playing) {
+            // watched: the speed the watcher picked (back to its own when nobody watches); the time a
+            // slower stretch costs is added to the time limit (game time it didn't get through)
+            let dt = speed_tick.elapsed();
+            speed_tick = Instant::now();
+            if speed_sent < c.timescale {
+                slow_extra = (slow_extra + dt.mul_f32(c.timescale / speed_sent.max(0.1) - 1.0)).min(Duration::from_secs(4 * 3600));
+            }
+            let want = wanted_speed(&c.match_id, c.timescale);
+            if (want - speed_sent).abs() > 0.01 && nudges > 0 && rcon.send(&format!("sys_timescale {want}")).is_ok() {
+                speed_sent = want;
+            }
+            if let Some(l) = CAREER_LIVE.lock().unwrap_or_else(|e| e.into_inner()).as_mut().filter(|l| l.match_id == c.match_id) {
+                l.now = speed_sent;
+            }
+            update(|r| {
+                r.slow_secs = slow_extra.as_secs();
+                r.speed = Some(speed_sent);
+            });
             let data = gdir.join("addons/amxmodx/data/gamemodes");
             let read = |f: &str| std::fs::read_to_string(data.join(f)).ok().and_then(|t| serde_json::from_str::<Value>(t.trim()).ok()).filter(|v| v["id"] == c.match_id.as_str());
             if read("career_result.json").is_some_and(|v| v["complete"] == 1) {
@@ -1828,7 +1924,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             } else {
                 update(|run| run.detail = "Warming up".into());
             }
-            if playing.is_some_and(|t| t.elapsed() >= total) {
+            if playing.is_some_and(|t| t.elapsed() >= total + slow_extra) {
                 break Ended::Done;
             }
             continue;
@@ -2574,7 +2670,7 @@ fn progress() -> Value {
     let Some(r) = RUN.lock().unwrap_or_else(|e| e.into_inner()).clone() else { return json!({"run": null}) };
     let now = now_ms();
     let elapsed = now.saturating_sub(r.started) / 1000;
-    let total = r.minutes as u64 * 60;
+    let total = r.minutes as u64 * 60 + r.slow_secs;
     let played = r.playing_since.map(|t| now.saturating_sub(t) / 1000).unwrap_or(0);
     // (the balance tester: the runs after this one, each about its time and a start)
     let later = r.steps.saturating_sub(r.step.max(1)) as u64;

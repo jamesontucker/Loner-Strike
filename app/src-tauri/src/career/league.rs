@@ -28,6 +28,12 @@ pub struct Fixture {
     /// round (season.rs), with `from` the rounds the try going on now started from
     pub so_far: Vec<super::save::Round>,
     pub from: u32,
+    /// a real match's recording in the recordings folder (career-<match id>_....csv) for Replay,
+    /// and whether someone asked to keep it ("Replay later" on the Week page: recordings.rs)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recording: Option<String>,
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub keep: bool,
 }
 
 /// The weeks of the round robin: every clan plays every other once (the circle method: the first

@@ -67,6 +67,71 @@ pub fn big(night_id: &str) -> bool {
     night_id == "semi" || night_id == "final" || night_id.starts_with("lan_")
 }
 
+/// A night whose recording someone asked to keep ("Replay later" on the live match page:
+/// career/live.rs): kept like a big night
+pub const KEEP_MARK: &str = "keepRecording";
+
+fn kept_by_hand(c: &Career, night_id: &str) -> bool {
+    c.night(night_id).is_some_and(|n| n.extra.get(KEEP_MARK).and_then(|v| v.as_bool()) == Some(true))
+}
+
+/// The start of this career's recording names (career-<career id>_..., night::match_id)
+fn prefix(c: &Career) -> String {
+    let id: String = c.id.chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect();
+    format!("career-{id}_")
+}
+
+/// Whether a recording name is one of the other clans' matches on the hidden server (a league
+/// fixture: <career>_f<i>_<try>, season::fixture_match_id)
+fn fixture_file(c: &Career, name: &str) -> bool {
+    let Some(rest) = name.strip_prefix(&prefix(c)).and_then(|r| r.strip_prefix('f')) else { return false };
+    let digits = rest.chars().take_while(|ch| ch.is_ascii_digit()).count();
+    digits > 0 && rest[digits..].starts_with('_') && plain_name(name)
+}
+
+/// The other clans' match recordings of this career in the folder (league fixtures played on the
+/// hidden server; also older tries and seasons nothing names any more): (name, size, modified,
+/// kept by hand), oldest first
+pub fn others(c: &Career, dir: &std::path::Path) -> Vec<(String, u64, std::time::SystemTime, bool)> {
+    let nights: std::collections::HashSet<String> = c.nights.iter().filter_map(|n| n.result.as_ref()?.recording.clone()).collect();
+    let pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
+    let mut v: Vec<(String, u64, std::time::SystemTime, bool)> = std::fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| {
+            let name = e.file_name().to_string_lossy().to_string();
+            if !fixture_file(c, &name) || nights.contains(&name) {
+                return None;
+            }
+            let md = e.metadata().ok().filter(|m| m.is_file())?;
+            Some((name.clone(), md.len(), md.modified().ok()?, pinned.contains(&name)))
+        })
+        .collect();
+    v.sort_by(|a, b| a.2.cmp(&b.2).then(a.0.cmp(&b.0)));
+    v
+}
+
+/// Which of the other clans' recordings go: past the newest `keep` (those kept by hand aside),
+/// then the oldest until they fit in what the cap leaves after your own nights. One written in
+/// the last hour never goes (it may not be in a fixture yet: tick_season brings it in).
+pub fn others_to_trim(all: &[(String, u64, std::time::SystemTime, bool)], keep: u32, room: u64, now: std::time::SystemTime) -> Vec<String> {
+    let fresh = |t: &std::time::SystemTime| now.duration_since(*t).map_or(true, |d| d < std::time::Duration::from_secs(3600));
+    let ordinary: Vec<&(String, u64, std::time::SystemTime, bool)> = all.iter().filter(|x| !x.3).collect();
+    let mut gone: Vec<String> = ordinary.iter().take(ordinary.len().saturating_sub(keep as usize)).filter(|x| !fresh(&x.2)).map(|x| x.0.clone()).collect();
+    let mut total: u64 = all.iter().filter(|x| !gone.contains(&x.0)).map(|x| x.1).sum();
+    for x in &ordinary {
+        if total <= room {
+            break;
+        }
+        if !gone.contains(&x.0) && !fresh(&x.2) {
+            gone.push(x.0.clone());
+            total = total.saturating_sub(x.1);
+        }
+    }
+    gone
+}
+
 /// The career's kept recordings: (night id, file name, size in bytes), oldest first
 pub fn kept(c: &Career, dir: &std::path::Path) -> Vec<(String, String, u64)> {
     c.nights
@@ -112,6 +177,7 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
             names.extend(r.recording.iter().cloned());
             names.extend(r.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
         }
+        names.extend(o.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
     }
     names
 }
@@ -142,13 +208,26 @@ fn release_known(dir: &std::path::Path, name: &str, elsewhere: &std::collections
 /// this computer still names stays on disk (R-035).
 pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
     let (keep, cap) = settings(c);
-    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id))).collect();
+    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id) || kept_by_hand(c, &id))).collect();
     let gone = to_trim(&all, keep, cap);
-    if gone.is_empty() {
+    // the other clans' matches: the same "last N", in what the cap leaves after your nights
+    let mine: u64 = all.iter().filter(|x| !gone.contains(&x.0)).map(|x| x.1).sum();
+    let others_gone = others_to_trim(&others(c, dir), keep, (cap * 1024 * 1024).saturating_sub(mine), std::time::SystemTime::now());
+    if gone.is_empty() && others_gone.is_empty() {
         return vec![];
     }
     let elsewhere = named_elsewhere(c, &super::save::root());
     let mut files = Vec::new();
+    for name in others_gone {
+        if release_known(dir, &name, &elsewhere) {
+            if let Some(s) = c.league.as_mut() {
+                for f in s.fixtures.iter_mut().filter(|f| f.recording.as_deref() == Some(name.as_str())) {
+                    f.recording = None;
+                }
+            }
+            files.push(name);
+        }
+    }
     for id in gone {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };

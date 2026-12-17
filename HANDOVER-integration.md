@@ -125,6 +125,52 @@ while its picture is drawn, never a blank box; a picture that fails says so). CO
 - **Open:** never seen by a person in the real game (the half-time notes in the real overlay, the model's words with a real model);
   the coach map's picture is the Radar maker's render (first open of a map takes a moment). Content scripts used to write and check the
   deck (batch format, checker, merge) were scratch only; the Rust tests are the gate.
+## career-live-120 (Career phase B: the live match page, 2026-12-16 20:45-23:50): ready to merge, nothing installed or pushed
+Branch **career-live-120 tip a419c65ae** off cut13-120 b8139c2e1 (worktree ~/loner-strike-career-live; PC S:\ls-agents\careerlive).
+COMPLETENESS Tier 3 #12 / row 56 (DIFF:22, DIFF:25): mockup v5 11-match + 06-week "Being played by bots".
+- **Feed (career/live.rs, new):** gm_simrec's recording read as it grows (only the bytes since the last poll; latest spot per
+  player, kills, round marks, the bomb) + career_live.json (score, round, half, each player's k/d to the last round). Live K/D =
+  the json's numbers + the round being played from the recording; the offset between the recording's round ends (warm-up/knife)
+  and the json's rounds is worked out only once the recording was written 2 s after the json (gm_simrec flushes once a second),
+  so nothing is counted twice. A reconnect ("(1)Tester") is one person with both names' numbers. Clans by in-game name
+  (clan::game_name / safe_name), else by side. Local night: the game's data/simrec (files since the night started); hidden
+  server (your skipped night, a league fixture): its gdir simrec via the new health::career_live(). The career is loaded only
+  every 10 s per feed, not per poll. Nothing asks the game for anything.
+- **Map:** tools/overview.rs live_picture (north up, black, bombsites/rescue marked), drawn on its own lowest-priority thread,
+  kept in localdata career/live-maps/<map>-n1-<bsp/nav stamps>.png+json (40 kept); the Match night page asks for it before the game.
+- **Watching a hidden-server match:** POST live/watch {night|match, speed 1..own} held 12 s, said every 4 s by the page (stops
+  when the page is hidden), 99 on leaving = its own speed at once. health.rs play loop sends sys_timescale only on a change, and
+  the run's time limit grows by what the slower stretch cost (Run.slow_secs, progress counts it).
+- **Recordings of other clans' matches:** Fixture.recording (set by real_done from out/recording.txt) and Fixture.keep;
+  night extra keepRecording ("Replay later" on your skipped night). recordings::trim now also trims this career's fixture
+  recordings (career-<id>_f<i>_*: they used to pile up unnamed in tools/recordings): last N like nights, kept-by-hand stay,
+  the cap after your nights, none younger than an hour. view.recordings.others {count, mb}.
+- **UI:** MatchNight.tsx MatchLive: the map (live/LiveMap.tsx: dots with view cones gliding by CSS, names, X where this round's
+  dead fell, C4, kill feed top right), roster cards with kills big/deaths small, dead dimmed, the line under each card by side,
+  score boxes by side, You first in your five, Speed 1x/2x/3x on a skipped night. live/WatchMatch.tsx ("match:<i>:<mid>" on
+  the night tab) for other clans' matches, Replay later/Kept; Week bots box: Watch live for the league card + Replay later;
+  League fixture rows: Watch live (running) and Replay (recording). Phone: same page (mockup 11-match-phone layout).
+- **MCP:** GET live, GET live/map/:map Read; POST live/watch plain Change (self-expiring, nothing lost); POST live/keep keep:true
+  Change, keep:false (or anything else) **Ask** "let go of a career recording kept for Replay, so it can then be deleted with the
+  older ones" showing night/fixture/keep (coordinator's security-review fix); area text describes all four.
+- **Tests:** live:: 17 (tail in pieces, only new bytes, K/D across round ends with recorder lag, clans/you/kill feed/fallen/bomb,
+  cups by name, reconnect, answer() for a local night and a hidden match incl. watch speeds, fixture recordings trim, keep
+  policy incl. keep:false); mcp:: 88, mcp_route_coverage; **full cargo 2230 passed, only the 5 known**; tsc 0; i18n-rust regenerated
+  (2 strings), us-english clean. Ignored: the_live_maps_picture_of_a_real_map (de_dust2 drawn in 2.0 s on the PC, the spec's
+  fixture), **local_live_real PASS** (below). Playwright career-live.spec (career-live.config.ts) **15/15 Chromium large+small +
+  WebKit** (Mac, faked requests); Career specs in Chromium (bots.config) all pass (deck.spec's 12 fail there as always: it needs
+  pw.c12deck). Earlier Edge runs on the PC before the GPU note: career-live 8/10 (a spec timing fix since), career-week/league/
+  career 146/146.
+- **Real run (PC, slot, below normal):** local_live_real = a de_dust2 scrim (MR10) in "your game" (copy of integration\game at
+  S:\ls-agents\careerlive\game, -nomaster +sv_lan 1 127.0.0.1, the stand-in on T) started by api_play, the app's routes on
+  127.0.0.1:8049, Vite 5250 in front, headless Edge (cl-livepw.mjs) picturing the page every 12 s from READY: 498 feeds (434 live),
+  10 on the map, 2508 moves, 60 kills all by career names, picture drawn, **page kills 54 = result kills 54**, no player's page
+  numbers past the result's, score 4-6, no page errors. Shots + dom.jsonl + feed.jsonl: ~/loner-strike-bench/career-live-shots/real
+  (spec shots in .../spec).
+- **Open:** the hidden-server speed change (sys_timescale while watched) is unit-tested only, not seen on a real hidden server;
+  cup matches (regions agent's) need only their match id passed (?match=) and their recording names into recordings::others' pattern.
+  Shared files touched: career/mod.rs, league.rs, season.rs, recordings.rs, localrun.rs (appended test), tools/health.rs,
+  tools/overview.rs, mcp/routes.rs, ui MatchNight.tsx, Week.tsx, LeagueTab.tsx, types.ts, locales/en/career.json + server.json.
 
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
