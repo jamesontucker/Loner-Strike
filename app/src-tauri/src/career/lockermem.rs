@@ -207,7 +207,15 @@ pub fn from_choice(c: &mut Career, e: &Event, choice: usize) {
         ("afterWin", 0) | ("kid", 0) => out.push(new(&e.who, "joke", "", "", 2, &k, &e.args)),
         // "rest. we got this"
         ("tired", 0) => out.push(new(&e.who, "promise", "win", "", 1, &k, &e.args)),
-        _ => {}
+        // the deck's (deck.json `talk`): its own words are the memory's
+        _ => {
+            if let Some(t) = super::deck::talk_of(&e.id, choice).filter(|t| KINDS.contains(&t.kind.as_str())) {
+                let key = super::deck::memory_key(&e.id).map(|m| format!("{m}.{choice}")).unwrap_or(k.clone());
+                let mut m = new(&e.who, &t.kind, &t.act, &t.what, t.w, &key, &e.args);
+                m.note = t.note.chars().take(60).collect();
+                out.push(m);
+            }
+        }
     }
     for mut t in out {
         // (an ask: agreed unless he's fed up with you)
@@ -215,7 +223,9 @@ pub fn from_choice(c: &mut Career, e: &Event, choice: usize) {
             let feel = c.player(&t.who).map_or(0, |p| p.feel);
             t.state = if feel >= -1 { "agreed".into() } else { "refused".into() };
         }
-        t.note = choice_note(&t);
+        if t.note.is_empty() {
+            t.note = choice_note(&t);
+        }
         add(c, t);
     }
 }

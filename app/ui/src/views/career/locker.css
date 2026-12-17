@@ -1,0 +1,16 @@
+/* The Locker room's waiting question (lockerKit.tsx): what's going on, and what each answer does */
+.career .lk-ctx { background: var(--deep); box-shadow: var(--sunken); padding: 8px 12px; font-size: 14px; line-height: 1.45; color: var(--bone); }
+.career .lk-ctx b { color: var(--signal); font-weight: 600; margin-right: 4px; }
+.career .lk-choice { align-items: flex-start; }
+.career .lk-choice .career-irc-n { padding-top: 1px; }
+.career .lk-choice-main { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.career .lk-label { overflow-wrap: anywhere; }
+.career .lk-fx { display: flex; flex-wrap: wrap; gap: 4px 6px; font: 12px/1.35 var(--text); }
+.career .lk-chip { color: var(--bone-dim); background: rgba(255, 255, 255, .04); padding: 1px 7px; border-left: 2px solid #7d8471; }
+.career .lk-chip.good { border-left-color: var(--ok); color: var(--bone); }
+.career .lk-chip.bad { border-left-color: var(--cvd-bad, #f2b09a); color: var(--bone); }
+.career .career-irc-answer .lk-default { font-size: 12px; margin: 2px 0 0; }
+@media (max-width: 640px) {
+  .career .lk-ctx { font-size: 13px; padding: 7px 10px; }
+  .career .lk-fx { font-size: 11.5px; }
+}

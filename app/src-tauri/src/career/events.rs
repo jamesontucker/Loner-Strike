@@ -55,6 +55,11 @@ pub fn on(c: &Career, kind: &str) -> bool {
     !st(c)["off"].as_array().is_some_and(|a| a.iter().any(|k| k.as_str() == Some(kind)))
 }
 
+/// Whether a kind was switched off by hand (whatever the preset says)
+pub fn switched_off(c: &Career, kind: &str) -> bool {
+    st(c)["off"].as_array().is_some_and(|a| a.iter().any(|k| k.as_str() == Some(kind)))
+}
+
 /// Sets the frequency and which kinds are on
 pub fn set(c: &mut Career, freq: &str, off: &[String]) -> Result<(), String> {
     if !FREQS.contains(&freq) {

@@ -163,8 +163,11 @@ export function nickOf(c: CareerData, who: string) {
   return c.players.find((p) => p.id === who)?.name ?? who;
 }
 
+/** a key in the career namespace unless it names its own (the Locker room deck's "lockerroom:ev.x.say.0") */
+export const careerKey = (k: string) => (k.includes(":") ? k : `career:${k}`);
+
 export function memoryText(m: { key: string; args: Record<string, unknown>; count: number }) {
-  const text = tr(`career:${m.key}`, m.args as Record<string, string>);
+  const text = tr(careerKey(m.key), m.args as Record<string, string>);
   return m.count > 1 ? tr("career:locker.times", { text, count: m.count }) : text;
 }
 
@@ -176,7 +179,7 @@ const GUN_NAMES: Record<string, string> = { awp: "AWP", ak47: "AK-47", m4a1: "M4
 export function talkedText(m: Talked) {
   const map = m.map.replace(/^[a-z]+_/, "");
   const args: Record<string, string> = { ...(m.args as Record<string, string>), what: m.what.length <= 2 ? m.what.toUpperCase() : m.what, gun: GUN_NAMES[m.what] ?? m.what, note: m.note, map };
-  if (m.key) return tr(`career:${m.key}`, args);
+  if (m.key) return tr(careerKey(m.key), args);
   const key = hasText(`lockermem.typed.${m.kind}.${m.act}`, "career") ? `lockermem.typed.${m.kind}.${m.act}` : `lockermem.typed.${m.kind}.other`;
   const text = tr(`career:${key}`, args);
   return map && (m.kind === "promise" || m.kind === "plan") ? tr("career:lockermem.onMap", { text, map }) : text;

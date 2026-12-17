@@ -66,8 +66,10 @@ pub fn before_start(c: &mut Career, night: &str) -> usize {
     super::rest::pass_before(c, night)
 }
 
-/// Our unanswered questions take their defaults (the lines are said as if you'd clicked)
+/// Our unanswered questions take their defaults (the lines are said as if you'd clicked), and so
+/// do the Locker room deck's (deck.rs)
 pub fn default_answers(c: &mut Career) {
+    super::deck::default_answers(c);
     for i in 0..c.events.len() {
         let e = c.events[i].clone();
         if e.answer.is_none() && ours(&e.id) {

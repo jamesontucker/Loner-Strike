@@ -1,4 +1,5 @@
 // What the app sends for Career (app/src-tauri/src/career/save.rs and mod.rs).
+import { hasText } from "../../i18n";
 import type { MoreView } from "./more/types";
 
 export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
@@ -47,7 +48,7 @@ export type Clan = { id: string; name: string; tag: string; region: string; tagS
 export type Line = { name: string; id: string; bot: number; k: number; d: number; hs: number; dmg: number; ok: number; od: number; clutch: number; k3: number; k4: number; k5: number; plant: number; defuse: number; tk: number; rounds: number };
 export type Round = { w: number; side: string; why: string; clutch: string; vs: number; buy?: [number, number]; you?: [number, string] | null; plans?: string[]; rec?: number[] };
 export type Kill = { round: number; t: number; by: string; of: string; at: [number, number, number]; fell: [number, number, number]; hs: boolean; gun: string };
-export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null };
+export type Note = { kind: "keep" | "cost" | "try"; key: string; args: Record<string, unknown>; rounds: number[]; replay: [string, number] | null; /** the coach's own words (AI Conversation), when he said it (career/halftime.rs) */ said?: string | null; /** where on the map (world units), for the coach's map */ at?: [number, number, number] };
 export type Outcome = { score: [number, number]; rounds: number; overtime: boolean; map: string; date: string; teams: [Line[], Line[]]; log: Round[]; kills?: Kill[]; how?: "play" | "watch" | "skip" | "quick" | "forfeit" | "noshow" | "coop" | ""; resumed_at?: number; coach?: Note[]; recording?: string | null; calls?: [number, number, number] };
 /** One stop of a night, judged by the app (career/crash.rs): a crash never counts as leaving, an
  *  unknown one gets the benefit of the doubt once a night */
@@ -117,9 +118,13 @@ export const CHOICES: Record<string, number> = { scrimStar: 2, scrimWorst: 3, mo
 /** where a Locker room question's texts live: ours (the Career additions) under more.events */
 /** the Career additions' Locker room questions (more.rs ours): they never block a night */
 export const MORE_EVENTS = ["pcBroke", "lifeAway", "claimDemo", "sponsorOffer", "poachOffer", "pickupFind"];
-export const eventKey = (id: string) => (MORE_EVENTS.includes(id) ? `more.events.${id}` : `events.${id}`);
-/** someone in the Locker room waits for an answer that the night needs (not one of ours, which take their default) */
-export const oldWaiting = (c: Career) => Array.isArray(c.events) && c.events.some((e) => e.answer == null && !MORE_EVENTS.includes(e.id));
+/** the first deck's questions now in the Locker room deck (deck.json, old words): they take their default too */
+export const DECK_OLD = ["late", "bench", "dues", "kid", "music", "strat", "tired"];
+/** a question from the Locker room deck (deck.rs): its words are under lockerroom:ev.<id> */
+const deckEvent = (id: string) => hasText(`lockerroom:ev.${id}.say.0`);
+export const eventKey = (id: string) => (deckEvent(id) ? `lockerroom:ev.${id}` : MORE_EVENTS.includes(id) ? `more.events.${id}` : `events.${id}`);
+/** someone in the Locker room waits for an answer that the night needs (not one of ours or the deck's, which take their default) */
+export const oldWaiting = (c: Career) => Array.isArray(c.events) && c.events.some((e) => e.answer == null && !MORE_EVENTS.includes(e.id) && !DECK_OLD.includes(e.id) && !deckEvent(e.id));
 
 /** The five numbers that are real bot settings today (night.rs): utility has no lever yet, so it isn't shown */
 export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as const;

@@ -22,10 +22,16 @@ pub struct Choice {
     pub sit_out: bool,
     /// the asker starts the next match (the starter in the coldest form sits)
     pub start: bool,
+    /// the whole clan's morale (deck.rs)
+    pub team: i8,
+    /// the rivalry it's about heats or cools (deck.rs; x5 heat)
+    pub heat: i8,
+    /// the clan's reputation (deck.rs; x2)
+    pub rep: i8,
 }
 
 const fn c(feel: i8, morale: i8, weight: i8) -> Choice {
-    Choice { feel, morale, weight, other: None, fund: 0, sit_out: false, start: false }
+    Choice { feel, morale, weight, other: None, fund: 0, sit_out: false, start: false, team: 0, heat: 0, rep: 0 }
 }
 
 const SCRIM_STAR: &[Choice] = &[c(1, 1, 1), c(-1, 0, -1)];
@@ -36,14 +42,8 @@ const AFTER_WIN: &[Choice] = &[c(3, 1, 3), c(1, 0, 1)];
 const AFTER_LOSS: &[Choice] = &[Choice { other: Some(("blamed", -3, -2)), ..c(2, 0, 2) }, Choice { other: Some(("blamed", 2, 2)), ..c(-2, -1, -2) }, Choice { other: Some(("blamed", 1, 1)), ..c(1, 0, 1) }];
 const RIVAL_TAUNT: &[Choice] = &[c(1, 0, 1), c(-1, 0, -1)];
 // the deck (Slice 4): picked after a match night by what's true in the clan now
-const BENCH: &[Choice] = &[Choice { start: true, ..c(2, 2, 2) }, c(-1, -1, -1), c(-2, -1, -2)];
-const LATE: &[Choice] = &[c(2, 1, 2), Choice { sit_out: true, ..c(-2, -1, -2) }];
+// (the rest of the first deck is in deck.json now: late, bench, dues, kid, music, strat, tired)
 const CHEAT: &[Choice] = &[c(3, 1, 3), c(-3, -2, -3)];
-const DUES: &[Choice] = &[Choice { fund: -40, ..c(2, 1, 2) }, Choice { fund: -10, ..c(0, 0, 0) }, c(-2, -1, -2)];
-const KID: &[Choice] = &[c(3, 2, 3), c(1, 0, 1)];
-const STRAT: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
-const MUSIC: &[Choice] = &[c(2, 1, 2), c(-1, 0, -1)];
-const TIRED: &[Choice] = &[c(2, 1, 2), c(0, 0, 0)];
 // the Career additions' questions (more.rs; texts under more.events.<id>)
 const PC_BROKE: &[Choice] = &[c(2, 1, 2), c(0, 0, 0), Choice { sit_out: true, ..c(-1, 0, -1) }];
 const LIFE_AWAY: &[Choice] = &[c(2, 1, 2), c(0, -1, -1)];
@@ -63,28 +63,25 @@ pub fn choices(id: &str) -> &'static [Choice] {
         "afterWin" => AFTER_WIN,
         "afterLoss" => AFTER_LOSS,
         "rivalTaunt" => RIVAL_TAUNT,
-        "bench" => BENCH,
-        "late" => LATE,
         "cheat" => CHEAT,
-        "dues" => DUES,
-        "kid" => KID,
-        "strat" => STRAT,
-        "music" => MUSIC,
-        "tired" => TIRED,
         "pcBroke" => PC_BROKE,
         "lifeAway" => LIFE_AWAY,
         "claimDemo" => CLAIM_DEMO,
         "sponsorOffer" => SPONSOR_OFFER,
         "poachOffer" => POACH_OFFER,
         "pickupFind" => PICKUP_FIND,
-        _ => &[],
+        // the deck (deck.json)
+        id => super::deck::get(id).map(|e| e.choices.as_slice()).unwrap_or(&[]),
     }
 }
 
 /// How many lines the one asking says before the choices (events.<id>.say.0..)
 pub fn lines(id: &str) -> usize {
+    if let Some(e) = super::deck::get(id) {
+        return e.spec.say;
+    }
     match id {
-        "move" | "afterWin" | "afterLoss" | "late" | "cheat" | "dues" | "kid" | "strat" | "music" | "tired" => 3,
+        "move" | "afterWin" | "afterLoss" | "cheat" => 3,
         _ => 2,
     }
 }
@@ -112,6 +109,9 @@ pub fn say(c: &mut Career, chan: &str, who: &str, key: &str, a: Value, night: &s
 
 /// Where an event's texts are: events.<id>, or more.events.<id> for the Career additions'
 pub fn ekey(id: &str) -> String {
+    if let Some(k) = super::deck::text_key(id) {
+        return k;
+    }
     if super::more::ours(id) {
         format!("more.events.{id}")
     } else {
@@ -292,77 +292,17 @@ pub fn voice(c: &Career, prefer: &str, role: &str) -> String {
     pick.map(|p| p.id.clone()).unwrap_or_else(|| "*".into())
 }
 
-/// A seeded number for this career, week and key (the deck's dice: the same save gives the same
-/// week)
-fn roll(c: &Career, key: &str) -> u32 {
-    let mut h: u32 = 2166136261;
-    for b in c.id.bytes().chain(c.week.to_le_bytes()).chain(key.bytes()) {
-        h = (h ^ b as u32).wrapping_mul(16777619);
-    }
-    h ^ (h >> 13)
-}
-
-/// When an event was last asked (its week), from the save
+/// When an event was last asked (its week), from the save (the first slice's once-a-season ones)
 fn last_asked(c: &Career, id: &str) -> Option<u32> {
     c.extra.get("asked").and_then(|a| a.get(id)).and_then(|v| v.as_u64()).map(|v| v as u32)
 }
 
-/// The deck (plan 2.4, Slice 4): after a match night, at most two events whose condition is true in
-/// the clan now (form, morale, the bench, the fund, what happened tonight), none asked again within
-/// four weeks, the once-a-season ones once. Called after people.rs has moved form and morale.
+/// The deck (plan 2.4; deck.rs, deck.json): after a match, cup, LAN or scrim night, the questions
+/// whose conditions are true in the clan now (form, morale, the bench, the fund, the era, what
+/// happened tonight), none asked again within its gap; then a little chatter. Called after
+/// people.rs has moved form and morale.
 pub fn deck(c: &mut Career, night: &Night, o: &Outcome) {
-    if night.kind != "match" {
-        return;
-    }
-    let nid = night.id.clone();
-    let me = c.clan.id.clone();
-    let week = c.week;
-    let won = o.score[0] > o.score[1];
-    let ours: Vec<super::save::Player> = c.players.iter().filter(|p| p.clan == me).cloned().collect();
-    let has = |id: &str| ours.iter().any(|p| p.id == id);
-    let mut picks: Vec<(&'static str, String, Value)> = Vec::new();
-    let fresh = |c: &Career, id: &str, gap: u32| last_asked(c, id).is_none_or(|w| week >= w + gap);
-    // someone at the bottom of their morale is late (or no-shows next time)
-    if let Some(p) = ours.iter().filter(|p| !p.bench && p.morale <= -2).min_by_key(|p| p.morale) {
-        if fresh(c, "late", 4) {
-            picks.push(("late", p.id.clone(), json!({"name": p.name})));
-        }
-    }
-    // the bench wants a start
-    if let Some(p) = ours.iter().find(|p| p.bench && p.morale <= 0) {
-        if fresh(c, "bench", 4) {
-            picks.push(("bench", p.id.clone(), json!({"name": p.name})));
-        }
-    }
-    // (a huge night in a win: cheating claims are accuse.rs now, with their own rules)
-    // the server bill, every few weeks
-    let vet = voice(c, "ethan", "vet");
-    if week >= 3 && fresh(c, "dues", 4) && vet != "*" {
-        picks.push(("dues", vet, json!({"fund": c.fund})));
-    }
-    // once a season: Celery's kid after a win, Leek's warmup CD, Squishy's spot
-    if won && has("celery") && last_asked(c, "kid").is_none() && o.teams[0].iter().any(|l| l.id == "celery") {
-        picks.push(("kid", "celery".into(), json!({})));
-    }
-    if has("leek") && last_asked(c, "music").is_none() && week >= 2 && roll(c, "music") % 3 == 0 {
-        picks.push(("music", "leek".into(), json!({})));
-    }
-    if has("squishy") && last_asked(c, "strat").is_none() && week >= 3 && roll(c, "strat") % 3 == 0 {
-        picks.push(("strat", "squishy".into(), json!({})));
-    }
-    // cold form: tired
-    if let Some(p) = ours.iter().filter(|p| !p.bench && super::people::form_word(p) == "cold").min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))) {
-        if fresh(c, "tired", 4) && roll(c, &format!("tired{}", p.id)) % 2 == 0 {
-            picks.push(("tired", p.id.clone(), json!({"name": p.name})));
-        }
-    }
-    // two at most: the ones that matter for the next match first (as listed)
-    for (id, who, a) in picks.into_iter().take(2) {
-        let chan = if matches!(id, "dues" | "kid" | "music") { "#clan".to_string() } else { who.clone() };
-        ask(c, id, &who, &chan, a, &nid);
-        let asked = c.extra.entry("asked").or_insert_with(|| json!({}));
-        asked[id] = json!(week);
-    }
+    super::deck::run(c, night, o);
 }
 
 /// Answers an event: the reply, the feelings, the memories and anything it changes
@@ -376,7 +316,7 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     c.events[index].answer = Some(choice);
     // your answer and theirs, in the channel or the private message
     let k = ekey(&e.id);
-    let mk = if super::more::ours(&e.id) { format!("more.memories.{}", e.id) } else { format!("memories.{}", e.id) };
+    let mk = super::deck::memory_key(&e.id).unwrap_or_else(|| if super::more::ours(&e.id) { format!("more.memories.{}", e.id) } else { format!("memories.{}", e.id) });
     say(c, &e.chan, "you", &format!("{k}.choices.{choice}.label"), Value::Object(e.args.clone()), &nid);
     say(c, &e.chan, &e.who, &format!("{k}.choices.{choice}.reply"), Value::Object(e.args.clone()), &nid);
     nudge(c, &e.who, ch.feel, ch.morale);
@@ -386,6 +326,11 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         let other = match role {
             "star" => e.args.get("starId").and_then(|v| v.as_str()).map(String::from),
             "blamed" => e.args.get("blamedId").and_then(|v| v.as_str()).map(String::from),
+            // (the deck's: the one an event is about, or a part of the clan: deck.rs)
+            "with" => e.args.get("withId").and_then(|v| v.as_str()).map(String::from),
+            "lead" => Some(voice(c, "celery", "lead")),
+            "vet" => Some(voice(c, "ethan", "vet")),
+            "joker" => Some(voice(c, "nap", "joker")),
             id => Some(id.to_string()),
         };
         if let Some(o) = other.filter(|o| *o != e.who) {
@@ -426,6 +371,8 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     if super::more::ours(&e.id) {
         super::more::answered(c, &e, choice);
     }
+    // (the deck's: the whole clan's morale, the rivalry, the reputation)
+    super::deck::answered(c, &e, ch);
     // (a promise, a plan, an ask, an argument...: the bots remember it in the game, lockermem.rs)
     super::lockermem::from_choice(c, &e, choice);
     Ok(())
@@ -574,44 +521,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn the_deck_picks_from_whats_true_in_the_clan() {
-        let mut c = new_career("c-deck", "cstrike", 1);
-        c.week = 4;
-        let n = Night { id: "w3".into(), kind: "match".into(), vs: "ns".into(), ..Default::default() };
-        let mut o = Outcome { score: [16, 8], ..Default::default() };
-        o.teams[0] = vec![line("leek", "Leek", 28, 8, 4, 0, 0), line("celery", "Celery", 15, 12, 1, 1, 0)];
-        for l in &mut o.teams[0] {
-            l.rounds = 24;
-        }
-        // Nap is at the bottom of his morale; Ethan on the bench is fed up
-        c.player_mut("nap").unwrap().morale = -3;
-        c.player_mut("ethan").unwrap().morale = -1;
-        deck(&mut c, &n, &o);
-        let ids: Vec<&str> = c.events.iter().map(|e| e.id.as_str()).collect();
-        assert_eq!(ids, ["late", "bench"], "the two that matter for the next match first");
-        assert_eq!((c.events[0].who.as_str(), c.events[1].who.as_str()), ("nap", "ethan"));
-        // not again within four weeks
-        c.events.clear();
-        c.week = 5;
-        deck(&mut c, &n, &o);
-        assert!(!c.events.iter().any(|e| e.id == "late" || e.id == "bench"));
-        // Leek's 28 kills in a win: no "cheat" question here anymore (accuse.rs has its own rules)
-        assert!(!c.events.iter().any(|e| e.id == "cheat"));
-        // the bench: a promised start puts Ethan in and the coldest starter out
-        c.events.clear();
-        c.week = 9;
-        c.player_mut("squishy").unwrap().extra.insert("form".into(), json!([0.3]));
-        deck(&mut c, &n, &o);
-        let i = c.events.iter().position(|e| e.id == "bench").expect("bench again after four weeks");
-        answer(&mut c, i, 0).unwrap();
-        assert!(!c.player("ethan").unwrap().bench);
-        assert!(c.player("squishy").unwrap().bench);
-        // a scrim brings no deck
-        c.events.clear();
-        deck(&mut c, &Night { kind: "scrim".into(), ..n.clone() }, &o);
-        assert!(c.events.is_empty());
-    }
+    // (the deck's own tests: deck_tests.rs)
 
     #[test]
     fn memories_merge_and_keep_the_strongest() {
