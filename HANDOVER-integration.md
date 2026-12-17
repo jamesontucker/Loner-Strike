@@ -59,6 +59,11 @@ Its sky box fix 63316e87a also went to cut13-120 alone (skyfix-120 -> c5293c6a4,
 career-live2-120 01ceff58a (cup and World Finals games live, watch speed, half-time notes placement) -> clean merge. Known: 22 Chromium
 failures in career.spec / career-week also on a clean 06b9d63f1 (result page, World Finals, round boxes, Relaxed/Standard, role, practice,
 coach why): the locker agent fixes them on feat14 (a tip to come).
+career-specfix-120 29fe13d0d -> 691a0026c. **cut13-120 ccd2def41 (the fourth c13 install) -> 5c8c5ceaa** (ledger only conflicted).
+F:\ls-dev\wt-120lf now follows feat14-120 (synclf14.sh from ~/loner-strike-feat14). **Full feat14 gate run started 2026-12-17 ~10:30**
+(F:\ls-dev\c13\f14gates.cmd, log f14.log): gatesb (fake suite in Edge incl. career*), editor/skin sweeps on the dev server, WebKit,
+editor coverage, regions + career-live configs in Chromium and WebKit. Still to come: tactics-r4-120 (+ ls-120tac4), botpeople2-120,
+maybe zpclimb-120 (+ ls-120zpclimb); after them a smaller incremental gate run.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
