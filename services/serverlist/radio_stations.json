@@ -87,6 +87,20 @@
   "tag": "Nu metal"
  },
  {
+  "name": "Generations 2000s",
+  "desc": "2000s rap and R&B, by Paris hip-hop station Generations",
+  "site": "https://generations.fr/radio/webradio/53/generations-2000-s",
+  "chill": false,
+  "tag": "2000s rap and R&B"
+ },
+ {
+  "name": "Generations R&B Classic",
+  "desc": "Throwback R&B from the 90s and 2000s",
+  "site": "https://generations.fr/radio/webradio/20/generations-r-b-classic",
+  "chill": false,
+  "tag": "Throwback R&B"
+ },
+ {
   "name": "SomaFM Groove Salad",
   "desc": "Ambient and downtempo",
   "site": "https://somafm.com/groovesalad/",

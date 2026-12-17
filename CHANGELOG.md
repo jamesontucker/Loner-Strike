@@ -145,6 +145,7 @@ The full list:
 ### The app
 - Settings › Accessibility: color vision modes (red-green and blue-yellow) change the colors and add shapes where color was the only clue. Text size moved there too.
 - The live voice model's download can be paused, resumed or canceled (Downloads, Settings and the Bots page).
+- The radio, in the app and on the website, adds two stations from Generations, the Paris hip-hop station: 2000s rap and R&B, and throwback R&B.
 
 ### Safer updates and saves
 - Updates to servers on your computer are prepared first, then go in whole or not at all.

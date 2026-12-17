@@ -150,6 +150,7 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 | [Rainwave](https://rainwave.cc/) | Streamed from Rainwave's game music channel |
 | [0nlineradio: 2000s](https://www.0nlineradio.com/) | Streamed from 0nlineradio |
 | [Radio Bob: Nu Metal](https://www.radiobob.de/) | Streamed from Radio Bob |
+| [Generations: 2000s](https://generations.fr/radio/webradio/53/generations-2000-s) and [R&B Classic](https://generations.fr/radio/webradio/20/generations-r-b-classic) | Streamed from Generations, the Paris hip-hop station |
 
 ## Fonts
 | Font | Author | License |
