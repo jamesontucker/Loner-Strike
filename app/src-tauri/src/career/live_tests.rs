@@ -392,3 +392,48 @@ fn a_finished_league_match_keeps_its_recording() {
     let s = serde_json::to_value(&c.league.as_ref().unwrap().fixtures[(i + 1) % 2]).unwrap();
     assert!(s.get("keep").is_none() && s.get("recording").is_none(), "{s}");
 }
+
+/// The live map's picture of a real map (LS_LOCAL_GAME: a Half-Life folder with cstrike; LS_LOCAL_MAP,
+/// de_dust2 by default): drawn on its own thread, kept on disk with its framing, served once it's
+/// there. LS_LOCAL_OUT: the picture and its framing are copied there (the page's test picture).
+#[test]
+#[ignore]
+fn the_live_maps_picture_of_a_real_map() {
+    let hl = PathBuf::from(std::env::var("LS_LOCAL_GAME").expect("LS_LOCAL_GAME"));
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st: Shared = std::sync::Arc::new(crate::server::AppState {
+        current: std::sync::RwLock::new(Some(std::sync::Arc::new(g.clone()))),
+        hosts: std::sync::RwLock::new(vec!["127.0.0.1:1".into()]),
+        lan_hosts: std::sync::RwLock::new(vec![]),
+        token: std::sync::RwLock::new("testtoken0123456789".into()),
+        app: std::sync::OnceLock::new(),
+        phone: std::sync::Mutex::new(crate::app_api::Phone::default()),
+    });
+    let m = crate::tools::mapinfo::locate(&g, &map).expect("the map");
+    let (png, js) = picture_files(&m).unwrap();
+    let _ = std::fs::remove_file(&png);
+    let _ = std::fs::remove_file(&js);
+    let started = Instant::now();
+    assert_eq!(picture_state(&st, &map, None)["state"], "making");
+    let mut v = Value::Null;
+    while started.elapsed() < Duration::from_secs(300) {
+        v = picture_state(&st, &map, None);
+        if v["state"] != "making" {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    println!("drawn in {:?}: {v}", started.elapsed());
+    assert_eq!(v["state"], "ready", "{v}");
+    let bytes = std::fs::read(&png).unwrap();
+    assert!(bytes.starts_with(b"\x89PNG"));
+    // (the frame puts the map's spawns inside the picture)
+    let f = &v["frame"];
+    assert!(f["zoom"].as_f64().unwrap() > 0.0);
+    if let Ok(out) = std::env::var("LS_LOCAL_OUT") {
+        std::fs::create_dir_all(&out).unwrap();
+        std::fs::copy(&png, PathBuf::from(&out).join(format!("live-{map}.png"))).unwrap();
+        std::fs::write(PathBuf::from(&out).join(format!("live-{map}.json")), f.to_string()).unwrap();
+    }
+}
