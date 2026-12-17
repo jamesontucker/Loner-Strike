@@ -801,7 +801,8 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let Some(i) = season::next_real(c) else { return false };
     let mut f = s.fixtures[i].clone();
     // (never on a map that isn't there: it downloads first; one that can't be had (offline,
-    // GameBanana down) is played on the stock map closest to it, and the fixture says so)
+    // neither GameBanana nor the backup copy can send it) is played on the stock map closest to
+    // it, and the fixture says so)
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
         if let maps::Need::Missing(m) = maps::check(&g, &f.map) {
             let gave_up = m.is_none_or(|m| maps::prefetch(&g, &[f.map.clone()]).contains(&f.map) && g.store.job_list().iter().any(|j| j.mod_id == m.mod_id && j.state == "error"));

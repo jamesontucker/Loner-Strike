@@ -32,6 +32,116 @@ const PER_PAGE: i64 = 24;
 const MAX_DOWNLOAD: u64 = 1536 * 1024 * 1024;
 const USER_AGENT: &str = "LonerStrike/1.0 (local map browser)";
 const DOWNLOAD_HOSTS: &[&str] = &["gamebanana.com", "files.gamebanana.com"];
+/// Loner-Strike's own download server, where the era maps' backup copies are (`Mirrored`)
+const MIRROR_HOSTS: &[&str] = &["dl.lonerstrike.com"];
+
+/// Where the store downloads from: GameBanana's API and file downloads, the hosts a GameBanana
+/// download may end up on, the hosts a backup copy may come from, and the waits before asking
+/// again. Always GameBanana and dl.lonerstrike.com in the app; tests point it at a stand-in server.
+#[derive(Debug, Clone)]
+pub(crate) struct Sources {
+    pub api: String,
+    pub dl: String,
+    pub gb_hosts: Vec<String>,
+    pub mirror_hosts: Vec<String>,
+    pub waits: Vec<Duration>,
+}
+
+impl Default for Sources {
+    fn default() -> Self {
+        Sources {
+            api: API.into(),
+            dl: "https://gamebanana.com/dl".into(),
+            gb_hosts: DOWNLOAD_HOSTS.iter().map(|h| h.to_string()).collect(),
+            mirror_hosts: MIRROR_HOSTS.iter().map(|h| h.to_string()).collect(),
+            waits: RETRY_WAITS.to_vec(),
+        }
+    }
+}
+
+/// A GameBanana file Loner-Strike keeps a backup copy of: the era maps (catalog/funmaps.json, an
+/// entry with "mirror"). The copy is GameBanana's file unchanged, on Loner-Strike's download
+/// server, with a README crediting its authors. GameBanana comes first; the copy is used only
+/// when GameBanana can't send that file (down, unreachable, the file removed, or a different file
+/// now). Either way the file has to be this one: its SHA-256 (and size) must match.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Mirrored {
+    pub mod_id: i64,
+    pub file_id: i64,
+    pub maps: Vec<String>,
+    /// the backup copy's address and GameBanana's file name for it
+    pub url: String,
+    pub file: String,
+    pub size: u64,
+    pub sha256: String,
+    /// who made the map (shown as the download's author) and the full credits (shown as its
+    /// credits, whichever way it came): the catalog's, which name every author even where the
+    /// GameBanana page doesn't
+    pub by: String,
+    pub uploader: String,
+    pub credits: Value,
+    pub license: String,
+}
+
+impl Mirrored {
+    /// The GameBanana page this file is from
+    pub fn page(&self) -> String {
+        format!("https://gamebanana.com/mods/{}", self.mod_id)
+    }
+
+    /// What the install keeps when GameBanana's page couldn't be read (only the copy came): the
+    /// page's name, address and terms, from the catalog
+    fn page_info(&self, kind: &str) -> Value {
+        let name = self.maps.first().cloned().unwrap_or_else(|| self.file.clone());
+        let page = json!({"_sName": name, "_aSubmitter": {"_sName": self.uploader}, "_sLicense": self.license});
+        json!({"name": name, "author": self.uploader, "url": self.page(), "images": [], "licence": crate::tools::credits::rights_of(&page, kind, self.mod_id)})
+    }
+
+    /// The install's info with the catalog's credit: the map's author, and every author in its credits
+    fn credited(&self, mut info: Value) -> Value {
+        info["author"] = json!(self.by);
+        if !info["licence"].is_object() {
+            info["licence"] = json!({});
+        }
+        info["licence"]["credits"] = self.credits.clone();
+        info
+    }
+}
+
+/// The backup copies a catalog lists (an entry with "mirror"; one that's incomplete is left out)
+pub fn mirrors_in(catalog: &Value) -> Vec<Mirrored> {
+    let s = |v: &Value| v.as_str().unwrap_or_default().to_string();
+    catalog["maps"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|e| {
+            let m = &e["mirror"];
+            let sha = s(&m["sha256"]).to_lowercase();
+            let ok = sha.len() == 64 && sha.bytes().all(|b| b.is_ascii_hexdigit()) && m["url"].as_str().is_some_and(|u| u.starts_with("https://") || cfg!(test));
+            ok.then(|| Mirrored {
+                mod_id: e["mod"].as_i64().unwrap_or(0),
+                file_id: e["file"].as_i64().unwrap_or(0),
+                maps: e["maps"].as_array().into_iter().flatten().map(s).collect(),
+                url: s(&m["url"]),
+                file: s(&m["file"]),
+                size: m["size"].as_u64().unwrap_or(0),
+                sha256: sha,
+                by: s(&e["by"]),
+                uploader: s(&e["uploader"]),
+                credits: e["credits"].clone(),
+                license: s(&m["license"]),
+            })
+        })
+        .filter(|m| m.mod_id > 0 && m.file_id > 0 && m.size > 0 && !m.file.is_empty())
+        .collect()
+}
+
+/// The backup copies this app knows: the funmaps catalog it's built with (the same one setup reads)
+pub fn mirrored_files() -> &'static [Mirrored] {
+    static M: OnceLock<Vec<Mirrored>> = OnceLock::new();
+    M.get_or_init(|| serde_json::from_str(include_str!("../../../catalog/funmaps.json")).map(|c| mirrors_in(&c)).unwrap_or_default())
+}
 
 /// GameBanana map types, in the order the panel shows them
 pub const CATEGORIES: &[(i64, &str)] = &[
@@ -81,10 +191,15 @@ fn get_json(path: &str, params: &[(&str, String)]) -> Result<Value, StoreError> 
 /// `get_json` asking again after each of `waits` (none: one try, for lookups that hold a
 /// slot others are queued for, like a map's picture).
 fn get_json_waiting(path: &str, params: &[(&str, String)], waits: &[Duration]) -> Result<Value, StoreError> {
+    get_json_from(API, path, params, waits)
+}
+
+/// `get_json_waiting` from another API base (the store's `Sources`: a stand-in server in tests)
+fn get_json_from(api: &str, path: &str, params: &[(&str, String)], waits: &[Duration]) -> Result<Value, StoreError> {
     let mut waits = waits.iter();
     loop {
         let r = sys::http()
-            .get(format!("{API}{path}"))
+            .get(format!("{api}{path}"))
             .query(params)
             .header("User-Agent", USER_AGENT)
             .header("Accept", "application/json")
@@ -273,6 +388,10 @@ pub struct MapStore {
     maps_cache: Arc<Mutex<Option<Vec<Value>>>>,
     /// Skins, sounds... installed into the game folder
     pub content: content::Records,
+    /// Where downloads come from (GameBanana; a stand-in in tests)
+    pub(crate) sources: Sources,
+    /// The files with a backup copy on Loner-Strike's download server (`mirrored_files`)
+    pub(crate) mirrors: Vec<Mirrored>,
 }
 
 impl MapStore {
@@ -291,6 +410,8 @@ impl MapStore {
             jobs: Mutex::new(HashMap::new()),
             maps_cache,
             content: content::Records::new(app_dir),
+            sources: Sources::default(),
+            mirrors: mirrored_files().to_vec(),
         };
         store.forget_old_lookups();
         store
@@ -678,7 +799,7 @@ impl MapStore {
 
     pub fn details(&self, section: &str, mod_id: i64) -> Result<Value, StoreError> {
         let sec = content::section(section).ok_or_else(|| StoreError::Bad("unknown section".into()))?;
-        let d = get_json(&format!("/{}/{mod_id}/ProfilePage", sec.kind), &[])?;
+        let d = get_json_from(&self.sources.api, &format!("/{}/{mod_id}/ProfilePage", sec.kind), &[], &self.sources.waits)?;
         let is_maps = sec.key == "maps";
         let rec = if is_maps {
             self.records().get(&mod_id.to_string()).cloned()
@@ -855,8 +976,11 @@ impl MapStore {
     fn source(&self, id: &str, section: &str, mod_id: i64, file_id: i64, tmp: &Path, single: &[&str]) -> Result<(Value, PathBuf, String), StoreError> {
         let local = self.jobs.lock().unwrap().get(id).and_then(|j| j.local.clone());
         let Some(path) = local else {
+            if let Some(m) = self.mirrors.iter().find(|m| m.mod_id == mod_id && m.file_id == file_id).cloned() {
+                return self.source_mirrored(id, section, &m, tmp, single);
+            }
             let info = self.details(section, mod_id)?;
-            let (src, fname) = self.fetch(id, &info, file_id, tmp, single)?;
+            let (src, fname) = self.fetch(id, &info, file_id, tmp, single, None)?;
             return Ok((info, src, fname));
         };
         let fname = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "file".into());
@@ -877,6 +1001,57 @@ impl MapStore {
         }
         let stem = fname.rsplit_once('.').map(|(a, _)| a.to_string()).unwrap_or_else(|| fname.clone());
         Ok((json!({"name": stem, "author": "", "url": null}), src, fname))
+    }
+
+    /// A file with a backup copy (`Mirrored`): GameBanana first, its file checked against the
+    /// copy's SHA-256; when GameBanana can't send that file (down, unreachable, the file removed,
+    /// or a different file now), the backup copy from Loner-Strike's download server, checked the
+    /// same way. Either way the credit is the catalog's (every author named).
+    fn source_mirrored(&self, id: &str, section: &str, m: &Mirrored, tmp: &Path, single: &[&str]) -> Result<(Value, PathBuf, String), StoreError> {
+        let kind = content::section(section).map_or("Mod", |s| s.kind);
+        let page = self.details(section, m.mod_id);
+        let from_gb = match &page {
+            Ok(info) => self.fetch(id, info, m.file_id, tmp, single, Some(m)),
+            Err(e) => Err(StoreError::Bad(e.message())),
+        };
+        let (info, src, fname) = match from_gb {
+            Ok((src, fname)) => (page.unwrap_or_else(|_| m.page_info(kind)), src, fname),
+            Err(why) => {
+                eprintln!("[maps] {} from GameBanana: {}; using Loner-Strike's backup copy", m.file, why.message());
+                let (src, fname) = self.fetch_mirror(id, m, tmp, single).map_err(|e| StoreError::Bad(format!("{} Loner-Strike's backup copy couldn't be used either: {}", why.message(), e.message())))?;
+                (page.unwrap_or_else(|_| m.page_info(kind)), src, fname)
+            }
+        };
+        Ok((m.credited(info), src, fname))
+    }
+
+    /// Downloads a file's backup copy from Loner-Strike's download server and unpacks it like
+    /// GameBanana's: only the whole file with the right SHA-256 is used.
+    fn fetch_mirror(&self, id: &str, m: &Mirrored, tmp: &Path, single: &[&str]) -> Result<(PathBuf, String), StoreError> {
+        self.update(id, |j| {
+            j.got = 0;
+            j.message = "GameBanana couldn't send it: downloading Loner-Strike's backup copy".into();
+        });
+        let ext = archive::ext_of(&m.file).to_lowercase();
+        let download = tmp.join(format!("download{ext}"));
+        let mut waits = self.sources.waits.iter();
+        loop {
+            let why = match self.download_from(id, &m.url, &self.sources.mirror_hosts, &download, m.size, Some("Loner-Strike's download server")) {
+                Ok((got, true)) if got == m.size => match crate::setup::fetch::sha256(&download) {
+                    Ok(h) if h == m.sha256 => break,
+                    Ok(_) => "the copy didn't match its SHA-256".to_string(),
+                    Err(e) => e.to_string(),
+                },
+                Ok((got, _)) => format!("only {got} of its {} bytes came", m.size),
+                Err(e) => e.message(),
+            };
+            let Some(w) = waits.next() else {
+                return Err(StoreError::Bad(format!("{}.", why.trim_end_matches('.'))));
+            };
+            self.update(id, |j| j.message = "Loner-Strike's download server didn't send it properly: trying again".into());
+            std::thread::sleep(*w);
+        }
+        self.unpack(id, &download, &m.file, tmp, single)
     }
 
     /// Where this store puts maps (cstrike's, or a dedicated server's own game folder).
@@ -973,8 +1148,12 @@ impl MapStore {
         // (and its custom weapons, weapons/weapons.ini: checked the same way, added as its block)
         let weapons = src.join("loner-strike.json").is_file() && src.join(crate::tools::weaponkind::BUNDLE_INI).is_file();
         // (named under the uploader's namespace: the community list's entry, else their name)
-        let idx = crate::tools::community::index_cached();
-        let ns = if pack.is_some() || weapons { crate::tools::community::install_namespace(idx.items.iter().find(|i| i.model == crate::tools::community::Model::Mod && i.gb == mod_id)).map_err(|e| bad(&e))? } else { String::new() };
+        let ns = if pack.is_some() || weapons {
+            let idx = crate::tools::community::index_cached();
+            crate::tools::community::install_namespace(idx.items.iter().find(|i| i.model == crate::tools::community::Model::Mod && i.gb == mod_id)).map_err(|e| bad(&e))?
+        } else {
+            String::new()
+        };
         if let Some(t) = &pack {
             crate::tools::creaturepack::check_pack(&self.cstrike, t, &ns).map_err(|e| bad(&format!("{e} The map wasn't installed.")))?;
         }
@@ -1096,24 +1275,30 @@ impl MapStore {
     /// Downloads a file to `out`: the bytes that came, and whether it ended properly (false:
     /// cut off part way).
     fn download(&self, id: &str, file_id: i64, out: &Path, size: u64) -> Result<(u64, bool), StoreError> {
+        self.update(id, |j| j.message = "Downloading".into());
+        self.download_from(id, &format!("{}/{file_id}", self.sources.dl), &self.sources.gb_hosts, out, size, None)
+    }
+
+    /// `download` from any address, ending up only on `hosts` (`from`: the server's name for an
+    /// error; None: GameBanana's, "couldn't reach GameBanana")
+    fn download_from(&self, id: &str, url: &str, hosts: &[String], out: &Path, size: u64, from: Option<&str>) -> Result<(u64, bool), StoreError> {
         use std::io::{Read, Write};
         self.update(id, |j| {
             j.state = "downloading".into();
-            j.message = "Downloading".into();
             j.size = size;
         });
         let mut r = sys::http()
-            .get(format!("https://gamebanana.com/dl/{file_id}"))
+            .get(url)
             .header("User-Agent", USER_AGENT)
             .timeout(Duration::from_secs(60 * 60))
             .send()
-            .map_err(|_| StoreError::Net)?;
+            .map_err(|_| from.map_or(StoreError::Net, |f| StoreError::Bad(format!("couldn't reach {f}"))))?;
         let host = r.url().host_str().unwrap_or("").to_lowercase();
-        if !DOWNLOAD_HOSTS.iter().any(|h| host == *h || host.ends_with(&format!(".{h}"))) {
+        if !hosts.iter().any(|h| host == *h || host.ends_with(&format!(".{h}"))) {
             return Err(StoreError::Bad(format!("The download was redirected somewhere unexpected ({host}).")));
         }
         if !r.status().is_success() {
-            return Err(StoreError::Net);
+            return Err(from.map_or(StoreError::Net, |f| StoreError::Bad(format!("{f} answered {}", r.status().as_u16()))));
         }
         let mut f = std::fs::File::create(out).map_err(|e| StoreError::Bad(e.to_string()))?;
         let mut buf = vec![0u8; 256 * 1024];
@@ -1149,7 +1334,8 @@ impl MapStore {
     }
 
     /// Downloads and unpacks a file into tmp/x (shared by maps and the rest).
-    fn fetch(&self, id: &str, info: &Value, file_id: i64, tmp: &Path, single: &[&str]) -> Result<(PathBuf, String), StoreError> {
+    /// `expect`: a file with a backup copy, whose SHA-256 GameBanana's file must have.
+    fn fetch(&self, id: &str, info: &Value, file_id: i64, tmp: &Path, single: &[&str], expect: Option<&Mirrored>) -> Result<(PathBuf, String), StoreError> {
         let f = info["files"]
             .as_array()
             .into_iter()
@@ -1171,7 +1357,7 @@ impl MapStore {
         // nothing ("No map found"). GameBanana's size can be a little off, so one that ended
         // properly and is nearly all there counts, and a cut-off or clearly short one is asked
         // for again.
-        let mut waits = RETRY_WAITS.iter();
+        let mut waits = self.sources.waits.iter();
         loop {
             let (got, ended) = self.download(id, file_id, &download, size)?;
             if ended && got > 0 && got >= size - size / 10 {
@@ -1183,24 +1369,37 @@ impl MapStore {
             self.update(id, |j| j.message = "GameBanana is busy: trying again".into());
             std::thread::sleep(*w);
         }
+        if let Some(m) = expect {
+            let h = crate::setup::fetch::sha256(&download).map_err(|e| StoreError::Bad(e.to_string()))?;
+            if h != m.sha256 {
+                return Err(StoreError::Bad(format!("GameBanana's {fname} isn't the file Loner-Strike checked (it changed).")));
+            }
+        }
+        self.unpack(id, &download, &fname, tmp, single)
+    }
+
+    /// Unpacks a downloaded file (`fname`: its name on GameBanana) into tmp/x.
+    fn unpack(&self, id: &str, download: &Path, fname: &str, tmp: &Path, single: &[&str]) -> Result<(PathBuf, String), StoreError> {
+        let ext = archive::ext_of(fname).to_lowercase();
         self.update(id, |j| {
             j.state = "unpacking".into();
             j.message = "Unpacking".into();
         });
         let src = tmp.join("x");
+        let _ = std::fs::remove_dir_all(&src);
         std::fs::create_dir_all(&src).map_err(|e| StoreError::Bad(e.to_string()))?;
         if single.contains(&ext.as_str()) {
             // only the file name from GameBanana, never a path
             let base = Path::new(&fname.replace('\\', "/")).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| format!("file{ext}"));
-            std::fs::rename(&download, src.join(base)).map_err(|e| StoreError::Bad(e.to_string()))?;
+            std::fs::rename(download, src.join(base)).map_err(|e| StoreError::Bad(e.to_string()))?;
         } else if self.jobs.lock().unwrap().get(id).is_some_and(|j| j.strict) {
             // a Community creation: only a zip, every name checked, nothing nested unpacked
-            archive::extract_strict(&download, &src, MAX_UNPACKED).map_err(StoreError::Bad)?;
+            archive::extract_strict(download, &src, MAX_UNPACKED).map_err(StoreError::Bad)?;
         } else {
-            archive::extract(&download, &src, MAX_UNPACKED).map_err(StoreError::Bad)?;
+            archive::extract(download, &src, MAX_UNPACKED).map_err(StoreError::Bad)?;
             archive::extract_nested(&src).map_err(StoreError::Bad)?;
         }
-        Ok((src, fname))
+        Ok((src, fname.to_string()))
     }
 
     /// A weapon skin or player model for a dedicated server: under its own names, for
@@ -1893,5 +2092,297 @@ mod tests {
         eprintln!("left in czero: {left:?}");
         assert_eq!(left.len(), 3, "only the original files are left");
         let _ = std::fs::remove_dir_all(&root);
+    }
+}
+
+/// The era maps' backup copies (`Mirrored`): GameBanana first, the copy on Loner-Strike's download
+/// server when GameBanana can't send that file, the SHA-256 checked either way. A stand-in server
+/// plays GameBanana's API, its downloads and the download server.
+#[cfg(test)]
+mod mirror_tests {
+    use super::*;
+    use std::io::{Read, Write};
+    use std::net::TcpListener;
+
+    const MOD: i64 = 9000;
+    const FILE: i64 = 9001;
+
+    /// A whole map file (GoldSrc version 30, its entities after the header); `salt` makes another
+    /// one of the same size
+    fn map_zip(salt: u8) -> Vec<u8> {
+        let ents = b"{\n\"classname\" \"worldspawn\"\n}\n";
+        let mut bsp = 30i32.to_le_bytes().to_vec();
+        bsp.extend_from_slice(&124u32.to_le_bytes());
+        bsp.extend_from_slice(&(ents.len() as u32).to_le_bytes());
+        bsp.resize(124, 0);
+        bsp.extend_from_slice(ents);
+        bsp.resize(4096, salt);
+        let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        w.start_file("maps/de_era.bsp", zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored)).unwrap();
+        w.write_all(&bsp).unwrap();
+        w.finish().unwrap().into_inner()
+    }
+
+    fn sha(b: &[u8]) -> String {
+        use sha2::{Digest, Sha256};
+        Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+    }
+
+    /// GameBanana's page for the map: its file listed (or not), its own credits naming no author
+    fn page(listed: bool, size: usize) -> Vec<u8> {
+        let files = if listed { json!([{"_idRow": FILE, "_sFile": "de_era.zip", "_nFilesize": size, "_sAvResult": "clean"}]) } else { json!([]) };
+        serde_json::to_vec(&json!({
+            "_sName": "de_era", "_aSubmitter": {"_sName": "uploader1"}, "_sProfileUrl": format!("https://gamebanana.com/mods/{MOD}"),
+            "_aFiles": files, "_aCredits": [{"_sGroupName": "Original Authors", "_aAuthors": [{"_sName": "Unknown"}]}],
+        }))
+        .unwrap()
+    }
+
+    /// Answers each path with its (status, body); counts the requests for each
+    fn serve(routes: HashMap<String, (u16, Vec<u8>)>) -> (String, Arc<Mutex<HashMap<String, usize>>>) {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let hits = Arc::new(Mutex::new(HashMap::new()));
+        let h = hits.clone();
+        std::thread::spawn(move || {
+            for mut s in l.incoming().flatten() {
+                let mut req = [0u8; 4096];
+                let got = s.read(&mut req).unwrap_or(0);
+                let line = String::from_utf8_lossy(&req[..got]).lines().next().unwrap_or("").to_string();
+                let path = line.split(' ').nth(1).unwrap_or("").split('?').next().unwrap_or("").to_string();
+                *h.lock().unwrap().entry(path.clone()).or_insert(0) += 1;
+                let (status, body) = routes.get(&path).cloned().unwrap_or((404, b"not here".to_vec()));
+                let _ = s.write_all(format!("HTTP/1.1 {status} X\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).as_bytes());
+                let _ = s.write_all(&body);
+            }
+        });
+        (base, hits)
+    }
+
+    /// A port nothing answers on (GameBanana down, or this computer offline to it)
+    fn nobody() -> String {
+        let l = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        drop(l);
+        base
+    }
+
+    struct Bench {
+        root: PathBuf,
+        store: Arc<MapStore>,
+    }
+
+    impl Drop for Bench {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.root);
+        }
+    }
+
+    /// A store whose GameBanana is `gb` (API under /api, downloads under /dl) and whose map file has
+    /// its backup copy at `mirror`/mirror/de_era.zip with the SHA-256 of `good`
+    fn bench(gb: &str, mirror: &str, good: &[u8]) -> Bench {
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "store-mirror-").unwrap();
+        let hl = root.join("hl");
+        for d in ["cstrike/maps", "valve", "app"] {
+            std::fs::create_dir_all(hl.join(d)).unwrap();
+        }
+        let mut store = MapStore::new(&hl, &hl.join("cstrike"), &hl.join("app"), Arc::new(Mutex::new(None)));
+        store.sources = Sources { api: format!("{gb}/api"), dl: format!("{gb}/dl"), gb_hosts: vec!["127.0.0.1".into()], mirror_hosts: vec!["127.0.0.1".into()], waits: vec![] };
+        let catalog = json!({"maps": [{"mod": MOD, "file": FILE, "maps": ["de_era"], "by": "Real Author", "uploader": "uploader1",
+            "credits": [{"group": "Map", "authors": [{"name": "Real Author", "role": "Map creator"}]}],
+            "mirror": {"url": format!("{mirror}/mirror/de_era.zip"), "file": "de_era.zip", "size": good.len(), "sha256": sha(good), "license": "CC BY-NC-ND 4.0"}}]});
+        store.mirrors = mirrors_in(&catalog);
+        assert_eq!(store.mirrors.len(), 1);
+        Bench { root, store: Arc::new(store) }
+    }
+
+    /// Installs the map; the finished job
+    fn install(b: &Bench) -> Job {
+        let id = b.store.start_install(MOD, FILE);
+        let until = std::time::Instant::now() + Duration::from_secs(60);
+        loop {
+            let j = b.store.job_list().into_iter().find(|j| j.id == id).expect("the job");
+            if j.state == "done" || j.state == "error" {
+                return j;
+            }
+            assert!(std::time::Instant::now() < until, "the install didn't finish: {} {}", j.state, j.message);
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    }
+
+    fn installed_bsp(b: &Bench) -> Option<Vec<u8>> {
+        std::fs::read(b.root.join("hl/cstrike/maps/de_era.bsp")).ok()
+    }
+
+    /// The map in the game is the one inside `zip`
+    fn bsp_of(zip: &[u8]) -> Vec<u8> {
+        let mut z = zip::ZipArchive::new(std::io::Cursor::new(zip.to_vec())).unwrap();
+        let mut out = Vec::new();
+        z.by_name("maps/de_era.bsp").unwrap().read_to_end(&mut out).unwrap();
+        out
+    }
+
+    /// The install record names the real author and every credit, whichever way the map came
+    fn assert_credited(b: &Bench) {
+        let rec = b.store.records()[&MOD.to_string()].clone();
+        assert_eq!(rec["author"], "Real Author");
+        assert_eq!(rec["url"], format!("https://gamebanana.com/mods/{MOD}"));
+        assert_eq!(rec["rights"]["credits"][0]["authors"][0]["name"], "Real Author");
+        assert_eq!(rec["maps"], json!(["de_era"]));
+    }
+
+    fn routes(list: &[(&str, u16, Vec<u8>)]) -> HashMap<String, (u16, Vec<u8>)> {
+        list.iter().map(|(p, s, b)| (p.to_string(), (*s, b.clone()))).collect()
+    }
+
+    #[test]
+    fn gamebananas_file_is_used_when_it_matches() {
+        let good = map_zip(0);
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, good.len())), (&format!("/dl/{FILE}"), 200, good.clone()), ("/mirror/de_era.zip", 200, good.clone())]));
+        let b = bench(&base, &base, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert_eq!(installed_bsp(&b), Some(bsp_of(&good)));
+        assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), None, "the backup copy isn't touched");
+        assert_credited(&b);
+    }
+
+    #[test]
+    fn gamebanana_down_uses_the_backup_copy() {
+        let good = map_zip(0);
+        let (mirror, hits) = serve(routes(&[("/mirror/de_era.zip", 200, good.clone())]));
+        let b = bench(&nobody(), &mirror, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert_eq!(installed_bsp(&b), Some(bsp_of(&good)));
+        assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), Some(&1));
+        assert_credited(&b);
+        let rec = b.store.records()[&MOD.to_string()].clone();
+        assert_eq!(rec["rights"]["licence"], "CC BY-NC-ND 4.0", "the terms from the catalog");
+    }
+
+    #[test]
+    fn a_missing_download_uses_the_backup_copy() {
+        // (GameBanana's page is there, its download answers 404)
+        let good = map_zip(0);
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, good.len())), ("/mirror/de_era.zip", 200, good.clone())]));
+        let b = bench(&base, &base, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert_eq!(hits.lock().unwrap().get(&format!("/dl/{FILE}")), Some(&1));
+        assert_eq!(installed_bsp(&b), Some(bsp_of(&good)));
+        assert_credited(&b);
+    }
+
+    #[test]
+    fn a_file_removed_from_gamebanana_uses_the_backup_copy() {
+        let good = map_zip(0);
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(false, 0)), ("/mirror/de_era.zip", 200, good.clone())]));
+        let b = bench(&base, &base, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert_eq!(hits.lock().unwrap().get(&format!("/dl/{FILE}")), None, "nothing to ask GameBanana for");
+        assert_eq!(installed_bsp(&b), Some(bsp_of(&good)));
+        assert_credited(&b);
+    }
+
+    #[test]
+    fn a_changed_file_on_gamebanana_uses_the_backup_copy() {
+        // (the same size, other bytes: only the SHA-256 tells)
+        let (good, changed) = (map_zip(0), map_zip(7));
+        assert_eq!(good.len(), changed.len());
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, changed.len())), (&format!("/dl/{FILE}"), 200, changed.clone()), ("/mirror/de_era.zip", 200, good.clone())]));
+        let b = bench(&base, &base, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "done", "{}", j.message);
+        assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), Some(&1));
+        assert_eq!(installed_bsp(&b), Some(bsp_of(&good)), "the checked file, not GameBanana's changed one");
+        assert_credited(&b);
+    }
+
+    #[test]
+    fn a_backup_copy_with_the_wrong_hash_is_refused() {
+        let (good, other) = (map_zip(0), map_zip(7));
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, good.len())), ("/mirror/de_era.zip", 200, other.clone())]));
+        let b = bench(&base, &base, &good);
+        let j = install(&b);
+        assert_eq!(j.state, "error");
+        assert!(j.message.contains("backup copy couldn't be used either") && j.message.contains("SHA-256"), "{}", j.message);
+        assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), Some(&1));
+        assert_eq!(installed_bsp(&b), None, "nothing went in");
+        assert!(b.store.records().get(&MOD.to_string()).is_none());
+    }
+
+    #[test]
+    fn both_down_says_so_and_installs_nothing() {
+        let good = map_zip(0);
+        let b = bench(&nobody(), &nobody(), &good);
+        let j = install(&b);
+        assert_eq!(j.state, "error");
+        assert!(j.message.contains("Couldn't reach GameBanana") && j.message.contains("couldn't reach Loner-Strike's download server"), "{}", j.message);
+        assert_eq!(installed_bsp(&b), None);
+    }
+
+    #[test]
+    fn a_backup_copy_only_comes_from_the_download_server() {
+        // (a copy's address that ends up anywhere else isn't used)
+        let good = map_zip(0);
+        let (mirror, _) = serve(routes(&[("/mirror/de_era.zip", 200, good.clone())]));
+        let mut b = bench(&nobody(), &mirror, &good);
+        Arc::get_mut(&mut b.store).unwrap().sources.mirror_hosts = vec!["dl.lonerstrike.com".into()];
+        let j = install(&b);
+        assert_eq!(j.state, "error");
+        assert!(j.message.contains("redirected somewhere unexpected"), "{}", j.message);
+        assert_eq!(installed_bsp(&b), None);
+    }
+
+    #[test]
+    fn a_file_without_a_backup_copy_has_no_fallback() {
+        let good = map_zip(0);
+        let (base, hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, good.len())), ("/mirror/de_era.zip", 200, good.clone())]));
+        let mut b = bench(&base, &base, &good);
+        Arc::get_mut(&mut b.store).unwrap().mirrors.clear();
+        let j = install(&b);
+        assert_eq!((j.state.as_str(), j.message.as_str()), ("error", "Couldn't reach GameBanana. Check your internet connection."));
+        assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), None);
+    }
+
+    /// The real backup copies (network): each era map's copy comes from dl.lonerstrike.com whole,
+    /// the catalog's size and SHA-256, and unpacks to its map. `cargo test -- --ignored live_backup_copies`
+    #[test]
+    #[ignore]
+    fn live_backup_copies_download_and_unpack() {
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "store-mirror-live-").unwrap();
+        std::fs::create_dir_all(root.join("hl/cstrike/maps")).unwrap();
+        let store = MapStore::new(&root.join("hl"), &root.join("hl/cstrike"), &root.join("app"), Arc::new(Mutex::new(None)));
+        for m in mirrored_files() {
+            let tmp = root.join(&m.maps[0]);
+            std::fs::create_dir_all(&tmp).unwrap();
+            let (src, fname) = store.fetch_mirror("live", m, &tmp, &[".bsp"]).unwrap_or_else(|e| panic!("{}: {}", m.maps[0], e.message()));
+            assert_eq!(fname, m.file);
+            let bsp = archive::walk(&src).into_iter().any(|p| p.file_name().is_some_and(|n| n.to_string_lossy().eq_ignore_ascii_case(&format!("{}.bsp", m.maps[0]))));
+            assert!(bsp, "{}: its map is in the copy", m.maps[0]);
+            eprintln!("{}: {} ({} bytes) ok", m.maps[0], m.url, m.size);
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// The catalog the app is built with: every era map has its backup copy on dl.lonerstrike.com,
+    /// with a credit naming its author
+    #[test]
+    fn the_catalogs_backup_copies() {
+        let m = mirrored_files();
+        let mut names: Vec<&str> = m.iter().flat_map(|m| m.maps.iter().map(|s| s.as_str())).collect();
+        names.sort();
+        assert_eq!(names, ["de_clan1_mill", "de_contra", "de_cpl_fire", "de_cpl_mill", "de_cpl_strike", "de_forge", "de_mirage", "de_russka", "de_tuscan"]);
+        for c in m {
+            assert_eq!(c.url, format!("https://dl.lonerstrike.com/maps/era/{}/{}", c.maps[0], c.file));
+            assert!(c.size > 1_000_000 && !c.by.is_empty() && !c.uploader.is_empty() && !c.license.is_empty(), "{c:?}");
+            assert!(!c.by.to_lowercase().contains("unknown"), "{}: every author named", c.maps[0]);
+            let authors: Vec<&str> = c.credits.as_array().unwrap().iter().flat_map(|g| g["authors"].as_array().unwrap().iter().filter_map(|a| a["name"].as_str())).collect();
+            for who in c.by.split(" and ") {
+                assert!(authors.contains(&who), "{}: {who} in the credits", c.maps[0]);
+            }
+        }
     }
 }

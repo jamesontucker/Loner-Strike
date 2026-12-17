@@ -3,6 +3,36 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## era-mirror-120 (era map backup copies agent, 2026-12-16 20:00-21:10): ready to merge, uploads done, nothing installed or pushed
+User decision: the era maps keep downloading from GameBanana; the app falls back to an unchanged, credited backup copy on
+dl.lonerstrike.com when GameBanana fails or removes a map. Branch **era-mirror-120** off cut13-120 b8139c2e1 (worktree
+~/loner-strike-era-mirror), code commit **488ca3ae3**.
+- **Files (Mac, durable):** ~/loner-strike-bench/era-mirror/<mod>/<file id>/<GameBanana name>, fetched from gamebanana.com/dl/<file id>
+  exactly as setup does; size and MD5 match GameBanana's listing for all 9 (de_cpl_mill, de_clan1_mill, de_cpl_fire, de_cpl_strike,
+  de_russka, de_forge, de_tuscan, de_mirage, de_contra). _api/ = the ProfilePage JSON they came with; stage.py builds upload/ (files +
+  README.txt per map + maps/era/README.txt + index.json); upload.sh = aws s3api put-object with If-None-Match '*' (upload-only, keys
+  from r2.env, never printed; r2-sync.sh not used).
+- **Mirror:** https://dl.lonerstrike.com/maps/era/<map>/<GameBanana file name> + README.txt (authors, uploader, GameBanana page,
+  CC BY-NC-ND 4.0, size, SHA-256, MD5, takedown contact legal@nanoshrineinteractive.com); maps/era/README.txt and index.json list them.
+  20 new keys, nothing existed under maps/ before, all 20 checked over HTTPS (size + sha256). Note: a GET before the upload got 404s
+  edge-cached for a few minutes; they had cleared by 21:00 (plain URLs 20/20 OK).
+- **App:** catalog/funmaps.json era entries gain "by", "uploader", "credits" and "mirror" {url, file, size, sha256, license}.
+  gamebanana.rs: `Mirrored` + `mirrored_files()` (built from the catalog via include_str), MapStore `sources` (API/dl/hosts/waits;
+  tests point it at a stand-in) and `mirrors`. source() -> source_mirrored for a mirrored (mod, file): GameBanana first, its download
+  checked against the SHA-256; on any failure (page unreachable, file gone from the page, 404, cut off, different bytes) fetch_mirror
+  downloads the copy (only from dl.lonerstrike.com), checks size + SHA-256 (retries with the store's waits), unpacks the same way.
+  Either way the record's author is the catalog's "by" and rights.credits the catalog's credits (names every author; de_clan1_mill and
+  de_cpl_mill now credit Chris "n@rby" Auty, per narby.net; GameBanana says unknown). install_into reads the community index only for a
+  map with creatures/weapons (it was fetched for every map install). career/maps.rs ERA_MAPS.by matches; career.json mapInsteadAsk
+  wording; CREDITS.md explains the copies.
+- **Tests (PC, slot2, -j 2, below normal; S:\ls-agents\eramirror, removed after):** gamebanana::mirror_tests 10/10 (GameBanana's file
+  used when it matches; GameBanana down; download 404; file removed from the page; changed file; bad-hash copy refused; both down;
+  copy only from the download server; no fallback without a copy; the catalog's copies + credits), live_backup_copies (ignored, network:
+  all 9 real copies download + unpack) ok, career::maps 4/4, mcp_route_coverage --ignored ok, full cargo 2230 passed / 5 failed (the 5
+  known Windows ones). us-english-check and i18n-rust --check clean. No TS changed (one en string), no routes or plugins changed.
+- **Merge notes:** touches gamebanana.rs (download -> download_from, fetch gains `expect`, unpack split out), catalog/funmaps.json,
+  career/maps.rs, career/mod.rs (comment), en career.json, CREDITS.md. The 44 other locales keep the old mapInsteadAsk text until F1.
+
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
 gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.
