@@ -303,6 +303,10 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   The 2.0 features (career-locker, career-live, career-regions, era-mirror, skin-recolor, editor-extras, tactics-r4 [+ brain ls-120tac4])
   go to **feat14-120** (made at a6cc3a46e), --no-ff as they arrive; after the next install cut13-120 is merged into it and one full gate
   run is done there; the later install comes from feat14-120.
+- **r3b1b-120 b2a151753 -> 583c3726a** (gm_botchat reads the chatfilter lists, self-harm its own kind, Career talk reads rude): review 3
+  complete on cut13-120. **Early CPU gates on 583c3726a (21:40-22:43):** side 24/24 + 36/36, plugins 36/37, install-built 105/47/0, tsc 0,
+  cargo 2232 / only the 5 known, MCP + night ok, fake 930 / 12 deck, deck 12, walk 75, site 24. Waits for Full v6, then cargo + PW again,
+  ONE quiet voice gate (Mg/Bo/Rno/Lang on v6, mp-r2b8b.dll, selftest) and the install. (sidetests.cmd now uses slot1/slot2 only.)
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
