@@ -624,6 +624,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/community/remix-weapon"),
     ("GET", "/api/tools/skins/weapons"),
     ("GET", "/api/tools/skins/model"),
+    ("GET", "/api/tools/skins/parts"),
+    ("POST", "/api/tools/skins/recolor-part"),
     ("GET", "/api/tools/skins/bundle"),
     ("POST", "/api/tools/skins/quantize"),
     ("GET", "/api/tools/skins/list"),
@@ -971,6 +973,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/community/publish-skin/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics"]),
     ("/api/tools/community/publish-drill/:id", &["title", "author", "summary", "modes", "maps", "bots", "member", "project", "source", "tactics", "changelog"]),
     ("/api/tools/skins/save", &["id", "name", "weapon"]),
+    ("/api/tools/skins/recolor-part", &["id", "name", "weapon", "slot", "part", "mode", "color", "hue", "amount"]),
     ("/api/tools/skins/send", &["id", "server", "remove"]),
     ("/api/tools/skins/apply", &["id"]),
     ("/api/tools/skins/revert", &["id", "weapon"]),
@@ -1486,6 +1489,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     // saving over one asks (it's put back into the game when it's on there)
     if route == "/api/tools/skins/save" && given("id") {
         return Policy::Ask(format!("save over the skin {} (if it's on in your game, the game's model files change too)", prompt::shown(b("name").and_then(Value::as_str).unwrap_or("?"), 60)));
+    }
+    if route == "/api/tools/skins/recolor-part" && given("id") {
+        return Policy::Ask(format!("recolor a part in the saved skin {} (if it's on in your game, the game's model files change too)", prompt::shown(b("id").and_then(Value::as_str).unwrap_or("?"), 60)));
     }
     if route == "/api/tools/skins/send" {
         return Policy::Ask(if on("remove") { "take a skin off one of your servers".into() } else { "send a skin to one of your servers (players download it when they join)".into() });
@@ -2181,6 +2187,8 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/crest",
     "/api/tools/skins/quantize",
     "/api/tools/skins/save",
+    // (a part recolored into a new saved skin: nothing in the game changes until it's applied)
+    "/api/tools/skins/recolor-part",
     "/api/tools/skins/decals",
     "/api/tools/skins/export",
     "/api/tools/skins/import",
@@ -2457,7 +2465,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/tools/people", "Bot people (Library > Bot people): who the bots are. GET the kinds of people (people.ini archetypes), how common each trait is, what never goes together, the named bots ([people]: fixed {name, arch, traits, aim, reflexes, aggression, teamwork}, the same person in every game, at most 440), the regulars' names and who has which; POST /check {people, names} (problems and who each name is), /save {people, names: {renamed, removed, added}, forget} (backups first), /restore, /shipped, /import and /export (people.ini through a file dialog). A Counter-Strike / Condition Zero BotProfile.db: POST /botprofile/preview {text} reads it and changes nothing: every bot with the game's own values (Default, then its templates, then its lines), the named bot it becomes (Skill -> aim = 60 + (Skill - 60) / 1.6; ReactionTime -> reflexes, 0.3 s = 50, 25 per 0.1 s; Aggression and Teamwork when the file gives them; a sniper / shotgun / knife first gun -> awper / weirdgun / knifer), its status (new | named: already a named bot, with was | friend: a bot friend's name, never touched | bad: a name the game can't use, with why), the notes about the file (strict: the game itself would stop reading there) and unused: the fields that don't carry over and why (Difficulty, Cost, AttackDelay, the rest of the guns, VoicePitch, Skin, Team, VoiceBank, templates); /botprofile/import {text, only: [names] (empty: every new one), replace: [names already named bots to replace; never without], names: add (default: their names join the regulars' names) | only (the regulars get only these names; needs replaceNames: true) | none, replaceNames} saves like /save"),
     ("/api/tools", "Tools: maps, viewer data, editor, nav fixer, doctor, map simulator, replay, studios, compile, radar, demos, community, people, config"),
     ("/api/tools/classes", "Class Studio: player classes (classes.ini): one class at a time (one), which modes offer them (modes), the visualizer as data (viz), the checks and the player-model check, try one in the running game, send them to servers (asks)"),
-    ("/api/tools/skins", "Skin Studio: skins for weapons, player models (player:<name>) and the hands. GET weapons (what can be skinned), model?path= (its textures), bundle, list, get?id=, spot?path=&spot= (a ready sticker place), servers?id=. POST save {name, weapon, dither, models: [{slot, path, textures, layers}]} (stickers are layers: each a PNG with its place; a new skin is a change, saving over one (with id) asks), decals and quantize (previews), export, import and export-texture (the person's save or open dialog). Asking: apply {id} (into your game), revert {id or weapon}, send {id, server, remove} (to one of your servers), delete {id}. Publishing: /api/tools/community/publish-skin/:id"),
+    ("/api/tools/skins", "Skin Studio: skins for weapons, player models (player:<name>) and the hands. GET weapons (what can be skinned), model?path= (its textures), parts?path=&weapon= (the model's parts in plain words: grip, barrel, slide, stock..., each with its textures), bundle, list, get?id=, spot?path=&spot= (a ready sticker place), servers?id=. POST recolor-part {part (id or name from parts), mode: tint|hue|color (tint: the color's hue on the part's own shading; hue: turn its colors by hue degrees, gray stays gray; color: the color itself, the texture's detail kept), color #rrggbb, hue, amount 0-100, slot (v, p, w or m; else every model of it with that part), and weapon + name for a new skin, or id to change a saved one (asks)}. POST save {name, weapon, dither, models: [{slot, path, textures, layers}]} (stickers are layers: each a PNG with its place; a new skin is a change, saving over one (with id) asks), decals and quantize (previews), export, import and export-texture (the person's save or open dialog). Asking: apply {id} (into your game), revert {id or weapon}, send {id, server, remove} (to one of your servers), delete {id}. Publishing: /api/tools/community/publish-skin/:id"),
     ("/api/tools/community/browse", "Community's list of creations: GET kind (map, mode, prefab, spray, texture, creature, weapon, class, skin, drill; empty for all), q (names, authors, modes, and the weapon a skin is for: AK-47, awp, gign), sort (new, liked, name), weapon (weapon skins for one weapon: a stock id like ak47 or awp, player:<model> like player:gign, hands, or custom for any Weapon Studio weapon; the answer's skinWeapons lists the weapons the skins found are for, with counts), refresh=1 (ask GameBanana and the list again)"),
     ("/api/tools/community/publish-skin", "Skin Studio publishing: GET whether a skin is ready to publish; POST builds its package {title, author, summary, member, preview} (asks)"),
     ("/api/tools/community/publish-drill", "Practice drill publishing (one of the person's own drills, by id: /api/practice/drills): GET whether it's ready (blockers, the custom map it needs, and update: the GameBanana page it went to before); POST builds its package {title, author, summary, screenshots, changelog: [{text, type}] for an update's Bulk Add} (asks). The form says what to paste on GameBanana (Resources > Other/Misc); then /api/tools/community/register"),

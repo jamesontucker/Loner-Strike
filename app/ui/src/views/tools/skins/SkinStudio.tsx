@@ -2,7 +2,8 @@
 // or Weapon Studio weapon, then each of its models (first person, in hands, on the ground): its
 // textures with thumbnails, a live 3D preview of exactly what the game will draw (8-bit, the
 // app's quantizer), and the tools: a picture, hue / saturation / brightness, a tint (any color,
-// or a quick one), fills by part (the model's UV pieces), export / import as PNG. Saved skins are applied
+// or a quick one), a recolor by part (the model's own parts in plain words: grip, barrel, slide,
+// stock; tools/skinparts.rs: picked on the 3D model, the texture or a list), export / import as PNG. Saved skins are applied
 // to your own game as client-side model files (tools/weaponskins.rs) and shared as .lsskin files.
 // 2.0: stickers (a picture, text or shape placed on the model in 3D and baked into the textures
 // under it: goldsrc/decal.rs), the player models and the first-person hands, and Send to a server.
@@ -20,11 +21,11 @@ import { MenuButton } from "../common/Menu";
 import { holdPointer } from "../common/pointerHold";
 import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
-import { gameLanguage, serverText, tr, type Vars } from "../../../i18n";
-import { decodeParts, fitPicture, isPlain, plainLook, render, START_COLOR, TINTS, type Look } from "./paint";
+import { gameLanguage, hasText, serverText, tr, type Vars } from "../../../i18n";
+import { decodeParts, fitPicture, glow, isPlain, plainLook, render, START_COLOR, TINTS, type Fill, type Look, type RecolorMode } from "./paint";
 import {
   applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
-  type DecalTexture, type SavedSkin, type SkinFile, type SkinLayer, type SkinTexture, type SkinWeapon,
+  type DecalTexture, type ModelTextures, type SavedSkin, type SkinFile, type SkinLayer, type SkinPart, type SkinTexture, type SkinWeapon,
 } from "./skinsApi";
 import { composite, pictureSticker, shapeSticker, textSticker, type ShapeKey } from "./stickers";
 import { StickersPanel } from "./StickerPanel";
@@ -67,9 +68,20 @@ type View3d = "game" | "360";
 /** the preview's camera this session (In game for first-person models, else 360) */
 let lastView: View3d = "game";
 
-function useModel(path: string | undefined, current: boolean) {
-  return useQuery({ queryKey: ["skins", "model", path, current], queryFn: () => modelTextures(path!, current), enabled: !!path, ...KEEP });
+function useModel(path: string | undefined, current: boolean, weapon: string) {
+  return useQuery({ queryKey: ["skins", "model", path, current], queryFn: () => modelTextures(path!, current, weapon), enabled: !!path, ...KEEP });
 }
+
+/** A part's recolor as it starts (the first change to a part makes it). */
+type PartDraft = Omit<Fill, "part">;
+const DRAFT: PartDraft = { mode: "tint", color: START_COLOR, hue: 60, amount: 100 };
+/** each texture's part labels (decoded once per model answer) */
+const labelCache = new WeakMap<SkinTexture, Uint8Array>();
+const labelsOf = (t: SkinTexture) => {
+  let l = labelCache.get(t);
+  if (!l) labelCache.set(t, (l = decodeParts(t.parts, t.width * t.height)));
+  return l;
+};
 
 export default function SkinStudio() {
   const arg = useToolArg();
@@ -88,8 +100,11 @@ export default function SkinStudio() {
   const [skinId, setSkinId] = useState<string | undefined>();
   const [dither, setDither] = useState(true);
   const [fit, setFit] = useState<"stretch" | "cover">("stretch");
-  const [partColor, setPartColor] = useState<string>(START_COLOR);
-  const [partMode, setPartMode] = useState<"tint" | "paint">("tint");
+  // the part picked (its id: grip, barrel...), the one lit up on the model and the texture, and
+  // how a part not yet recolored starts
+  const [selPart, setSelPart] = useState<string | null>(null);
+  const [lit, setLit] = useState<string | null>(null);
+  const [draft, setDraft] = useState<PartDraft>(DRAFT);
   const [busy, setBusy] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   // stickers per model path, the selected one, and what they make of the textures
@@ -117,7 +132,7 @@ export default function SkinStudio() {
   const kind = weapon?.kind ?? "weapon";
   const models = weapon?.models.filter((m) => m.exists) ?? [];
   const model = models.find((m) => m.slot === slot) ?? models[0];
-  const info = useModel(model?.path, current);
+  const info = useModel(model?.path, current, weaponId);
   const viewItem = useMemo(() => (model ? { folder: "", path: model.path } : null), [model?.path]); // eslint-disable-line react-hooks/exhaustive-deps
   const bundle = useQuery({ queryKey: ["skins", "bundle", model?.path, current], queryFn: ({ signal }) => skinBundle(model!.path, current, signal), enabled: !!model, ...KEEP });
   // a view model as you hold it in the game (its idle's first frame), not in the pose it was built
@@ -134,11 +149,19 @@ export default function SkinStudio() {
   const mine = (model && layers[model.path]) || NONE;
   const first = kind === "weapon" ? Math.max(0, textures.findIndex((t) => !isHand(t.name))) : 0;
   const tex: SkinTexture | undefined = textures[Math.min(picked ?? first, Math.max(0, textures.length - 1))];
-  const parts = useMemo(() => (tex ? decodeParts(tex.islands, tex.width * tex.height) : undefined), [tex]);
+  const parts = useMemo(() => (tex ? labelsOf(tex) : undefined), [tex]);
+  // the model's parts that are on the textures shown (the hands skin: the hands' only)
+  const modelParts: SkinPart[] = useMemo(() => {
+    const shown = new Set(textures.map((t) => t.index));
+    return (info.data?.parts ?? []).filter((p) => p.textures.some((i) => shown.has(i)));
+  }, [info.data, textures]);
+  const labelOfPart = (id: string | null) => (id ? (info.data?.parts ?? []).findIndex((p) => p.id === id) + 1 : 0);
+  // (the app's words for a part, else the name the app sent: a part this page doesn't know yet)
+  const partName = (p: SkinPart) => (hasText(`partName.${p.id}`, "skins") ? tx(`partName.${p.id}`) : p.name);
   const edit = tex && model ? edits[key(model.path, tex.index)] : undefined;
   const look = edit?.look ?? plainLook();
 
-  useEffect(() => (setPicked(null), setSel(-1)), [model?.path]);
+  useEffect(() => (setPicked(null), setSel(-1), setSelPart(null), setLit(null)), [model?.path]);
 
   // Undo / Redo: the design (every texture's look and every model's stickers) before each change.
   // Everything one press changes (a sticker dragged over the model, a slider or a color dragged) is
@@ -150,7 +173,7 @@ export default function SkinStudio() {
   const nowSnap = useRef<Snap>({ edits, layers });
   nowSnap.current = { edits, layers };
   /** the press now down in the studio, and whether it has its step yet */
-  const press = useRef<{ stepped: boolean } | null>(null);
+  const press = useRef<{ stepped: boolean; ended?: boolean } | null>(null);
   const push = () => {
     const h = hist.current;
     h.past.push(nowSnap.current);
@@ -172,16 +195,21 @@ export default function SkinStudio() {
   };
   const onPress = (e: React.PointerEvent) => {
     // (outside every view's own handlers: the press is open before a sticker drag's first move)
-    if (press.current) return;
+    if (press.current && !press.current.ended) return;
     press.current = { stepped: false };
     hist.current.at = 0;
     holdPointer(e.nativeEvent, {
       capture: false,
       early: true,
       end: () => {
-        press.current = null;
-        // (the next change is a step of its own)
-        hist.current.at = 0;
+        // (after the click the let-go makes: a button's change is this press's step too, and
+        // the next change, a moment later or not, is a step of its own)
+        const p = press.current;
+        if (p) p.ended = true;
+        window.setTimeout(() => {
+          if (press.current === p) press.current = null;
+          hist.current.at = 0;
+        }, 0);
       },
     });
   };
@@ -222,7 +250,7 @@ export default function SkinStudio() {
   const remake = async (t: SkinTexture, l: Look, k: string) => {
     const n = ++pending.current;
     try {
-      const rgba = await render(t.png, t.width, t.height, l, decodeParts(t.islands, t.width * t.height));
+      const rgba = await render(t.png, t.width, t.height, l, labelsOf(t));
       const q = await quantize({ png: rgba, width: t.width, height: t.height, masked: t.masked, dither });
       if (q.error) return toast(q.error, true);
       setEdits((e) => (e[k] && e[k].look === l ? { ...e, [k]: { look: l, png: q.png, colors: q.colors } } : e));
@@ -259,7 +287,35 @@ export default function SkinStudio() {
   const painted = useMemo(() => textures.map((t) => (model && edits[key(model.path, t.index)]?.png) || t.png), [textures, edits, model]);
   const urls = useMemo(() => textures.map((t, i) => (model && stuck.path === model.path && stuck.urls[t.index]) || painted[i]), [textures, painted, stuck, model]);
   // (the view takes one per texture of the model, the hands' others included)
-  const viewUrls = useMemo(() => (info.data?.textures ?? []).map((t) => urls[textures.findIndex((x) => x.index === t.index)] ?? t.png), [info.data, textures, urls]);
+  const baseUrls = useMemo(() => (info.data?.textures ?? []).map((t) => urls[textures.findIndex((x) => x.index === t.index)] ?? t.png), [info.data, textures, urls]);
+  // a part lit up (picked a moment ago, or under the mouse in the list): its textures with it glowing
+  const [litUrls, setLitUrls] = useState<{ key: string; urls: Record<number, string> }>({ key: "", urls: {} });
+  const urlsGen = useRef(0);
+  const gen = useMemo(() => ++urlsGen.current, [baseUrls]);
+  const litKey = lit && info.data ? `${model?.path}|${lit}|${gen}` : "";
+  useEffect(() => {
+    if (!lit || !info.data) return;
+    const label = labelOfPart(lit);
+    const part = info.data.parts?.[label - 1];
+    if (!part) return;
+    let gone = false;
+    void (async () => {
+      const out: Record<number, string> = {};
+      for (const i of part.textures) {
+        const t = info.data!.textures[i];
+        if (t) out[i] = await glow(baseUrls[i], t.width, t.height, labelsOf(t), label).catch(() => baseUrls[i]);
+      }
+      if (!gone) setLitUrls({ key: litKey, urls: out });
+    })();
+    return () => void (gone = true);
+  }, [litKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const viewUrls = useMemo(() => (litKey && litUrls.key === litKey ? baseUrls.map((u, i) => litUrls.urls[i] ?? u) : baseUrls), [baseUrls, litUrls, litKey]);
+  const flashTimer = useRef<number>();
+  const flash = (id: string) => {
+    setLit(id);
+    window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setLit((l) => (l === id ? null : l)), 1200);
+  };
 
   // the stickers on the textures: the app projects them (one ask at a time, the latest wins), the
   // page lays them over the painted textures at once, then makes those 8-bit a moment later
@@ -416,7 +472,8 @@ export default function SkinStudio() {
     }
   };
 
-  // Fill by part: the UV piece under the click
+  // Recolor by part: a part picked on the model, the texture or the list; its recolor goes on every
+  // texture of this model it's on, as one step (one Undo)
   const partUnder = (e: React.MouseEvent<HTMLElement>) => {
     if (!tex || !parts) return 0;
     const r = e.currentTarget.getBoundingClientRect();
@@ -424,29 +481,125 @@ export default function SkinStudio() {
     return parts[Math.min(tex.height - 1, Math.max(0, y)) * tex.width + Math.min(tex.width - 1, Math.max(0, x))];
   };
   const [hoverPart, setHoverPart] = useState(0);
+  const selectPart = (id: string, fromModel = false) => {
+    const p = info.data?.parts?.find((x) => x.id === id);
+    if (!p) return;
+    setSelPart(id);
+    setTab("color");
+    flash(id);
+    // (its texture in the tools, when the picked one isn't one of its)
+    if (!tex || !p.textures.includes(tex.index)) {
+      const i = textures.findIndex((t) => p.textures.includes(t.index));
+      if (i >= 0) setPicked(i);
+    }
+    if (fromModel) document.getElementById("sks-part-controls")?.scrollIntoView({ block: "nearest" });
+  };
   const partAt = (e: React.MouseEvent<HTMLElement>) => {
-    const part = partUnder(e);
-    if (!part) return toast(tx("noPartThere"));
-    setLook({ ...look, fills: [...look.fills.filter((f) => f.part !== part), { part, color: partColor, mode: partMode }] });
+    const label = partUnder(e);
+    const p = label ? info.data?.parts?.[label - 1] : undefined;
+    if (!p) return toast(tx("noPartThere"));
+    selectPart(p.id);
+  };
+  /** The part's recolor now (from the first of its textures that has one). */
+  const fillOf = (id: string | null): Fill | undefined => {
+    const label = labelOfPart(id);
+    const p = info.data?.parts?.[label - 1];
+    if (!p || !model) return undefined;
+    for (const i of p.textures) {
+      const f = edits[key(model.path, i)]?.look.fills.find((x) => x.part === label);
+      if (f) return f;
+    }
+    return undefined;
+  };
+  const partTimer = useRef<number>();
+  const partQueue = useRef<[SkinTexture, Look, string][]>([]);
+  /** Recolors a part (null: takes its recolor off), on each of its textures in this model. */
+  const setPartFill = (id: string, fill: PartDraft | null) => {
+    const label = labelOfPart(id);
+    const p = info.data?.parts?.[label - 1];
+    if (!p || !model || !info.data) return;
+    const path = model.path;
+    const list = p.textures.map((i) => info.data!.textures[i]).filter(Boolean);
+    remember();
+    setDirty(true);
+    setEdits((e) => {
+      const n = { ...e };
+      const queue: [SkinTexture, Look, string][] = [];
+      for (const t of list) {
+        const k = key(path, t.index);
+        const was = n[k]?.look ?? plainLook();
+        const l: Look = { ...was, fills: [...was.fills.filter((f) => f.part !== label), ...(fill ? [{ ...fill, part: label }] : [])] };
+        if (isPlain(l)) delete n[k];
+        else {
+          n[k] = { ...n[k], look: l };
+          queue.push([t, l, k]);
+        }
+      }
+      partQueue.current = queue;
+      return n;
+    });
+    window.clearTimeout(partTimer.current);
+    partTimer.current = window.setTimeout(() => {
+      for (const [t, l, k] of partQueue.current) void remake(t, l, k);
+    }, 180);
+  };
+  const changePart = (patch: Partial<PartDraft>) => {
+    if (!selPart) return;
+    const now = fillOf(selPart);
+    const next: PartDraft = { ...(now ? { mode: now.mode, color: now.color, hue: now.hue, amount: now.amount } : draft), ...patch };
+    setDraft(next);
+    setPartFill(selPart, next);
+  };
+  // a click on the 3D model (not a drag that turns it) picks the part under it, on the Color tab
+  const down = useRef<{ x: number; y: number; t: number } | null>(null);
+  const pickOnModel = (e: React.PointerEvent) => {
+    const d = down.current;
+    down.current = null;
+    if (!d || tab !== "color" || e.button !== 0 || !(e.target instanceof HTMLCanvasElement) || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5 || Date.now() - d.t > 700) return;
+    const hit = pickRef.current?.(e.clientX, e.clientY);
+    if (!hit) return;
+    const t = hit.texture != null ? info.data?.textures[hit.texture] : undefined;
+    const label = t && hit.texel ? labelsOf(t)[hit.texel[1] * t.width + hit.texel[0]] : 0;
+    const p = label ? info.data?.parts?.[label - 1] : undefined;
+    if (!p || !modelParts.includes(p)) return toast(tx("noPartThere"));
+    selectPart(p.id, true);
   };
 
-  // the same color changes on every texture of the weapon's three models; a picture also goes on
-  // the textures of the same name and size
+  // the same color changes on every texture of the weapon's three models (a picture also goes on
+  // the textures of the same name and size), and each recolored part on that part of the others
+  // (the grip on every model that has a grip)
+  const partFills = (): Record<string, Fill> => {
+    const out: Record<string, Fill> = {};
+    if (!model || !info.data) return out;
+    for (const t of info.data.textures) {
+      for (const f of edits[key(model.path, t.index)]?.look.fills ?? []) {
+        const id = info.data.parts?.[f.part - 1]?.id;
+        if (id && !out[id]) out[id] = f;
+      }
+    }
+    return out;
+  };
   const allModels = async () => {
     if (!tex || !model) return;
     remember();
     setBusy("all");
+    const byPart = partFills();
     try {
       for (const m of models) {
-        const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), ...KEEP });
+        const mi: ModelTextures = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current, weaponId), ...KEEP });
         for (const t of mi.textures) {
           if (m.path === model.path && t.index === tex.index) continue;
           // (the player's hands and sleeves keep their look: only the gun changes)
           if (isHand(t.name) && !isHand(tex.name)) continue;
-          const same = t.name.toLowerCase() === tex.name.toLowerCase() && t.width === tex.width && t.height === tex.height;
-          const l: Look = { hue: look.hue, saturation: look.saturation, brightness: look.brightness, tint: look.tint, fills: [], picture: same ? look.picture : undefined };
-          if (isPlain(l)) continue;
           const k = key(m.path, t.index);
+          const same = t.name.toLowerCase() === tex.name.toLowerCase() && t.width === tex.width && t.height === tex.height;
+          // (this model's parts keep their own recolors; the others get this model's, part by part)
+          const fills: Fill[] =
+            m.path === model.path
+              ? edits[k]?.look.fills ?? []
+              : (mi.parts ?? []).flatMap((p, i) => (byPart[p.id] && p.textures.includes(t.index) ? [{ ...byPart[p.id], part: i + 1 }] : []));
+          const l: Look = { hue: look.hue, saturation: look.saturation, brightness: look.brightness, tint: look.tint, fills, picture: same ? look.picture : undefined };
+          if (isPlain(l)) continue;
           setEdits((e) => ({ ...e, [k]: { look: l } }));
           await remake(t, l, k);
         }
@@ -467,7 +620,7 @@ export default function SkinStudio() {
     for (const m of weapon?.models ?? []) {
       const ml = layers[m.path] ?? [];
       if (!m.exists || (!Object.keys(edits).some((k) => k.startsWith(`${m.path}#`)) && ml.length === 0)) continue;
-      const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current), ...KEEP });
+      const mi = await qc.fetchQuery({ queryKey: ["skins", "model", m.path, current], queryFn: () => modelTextures(m.path, current, weaponId), ...KEEP });
       const list = mi.textures.filter((t) => edits[key(m.path, t.index)]);
       if (!list.length && !ml.length) continue;
       const tex: SkinFile["models"][number]["textures"] = [];
@@ -475,7 +628,7 @@ export default function SkinStudio() {
         const e = edits[key(m.path, t.index)];
         let png = e.png;
         if (!png) {
-          const q = await quantize({ png: await render(t.png, t.width, t.height, e.look, decodeParts(t.islands, t.width * t.height)), width: t.width, height: t.height, masked: t.masked, dither });
+          const q = await quantize({ png: await render(t.png, t.width, t.height, e.look, labelsOf(t)), width: t.width, height: t.height, masked: t.masked, dither });
           if (q.error) throw new Error(q.error);
           png = q.png;
         }
@@ -774,7 +927,11 @@ export default function SkinStudio() {
                 <Segmented label={tx("model")} options={models.map((m) => [m.slot, tx(`slot.${m.slot}`)] as const)} current={model.slot} onPick={(v) => setSlot(v as Slot)} />
                 {model.slot === "v" && <Segmented label={tx("view.label")} values="game 360" labels={[tx("view.game"), tx("view.360")].join("|")} current={view3d} onPick={(v) => setView3d(v as View3d)} />}
               </div>
-              <div className={firstPerson ? "sks-view sks-fp" : "sks-view"}>
+              <div
+                className={firstPerson ? "sks-view sks-fp" : "sks-view"}
+                onPointerDown={(e) => void (down.current = e.button === 0 ? { x: e.clientX, y: e.clientY, t: Date.now() } : null)}
+                onPointerUp={pickOnModel}
+              >
                 {bundle.isError ? (
                   <LoadError text={errorText(bundle.error, tx("couldntOpenModel"))} onRetry={() => bundle.refetch()} />
                 ) : !bundle.data || !info.data ? (
@@ -805,7 +962,7 @@ export default function SkinStudio() {
                 {firstPerson && bundle.data && <span className="sks-crosshair" aria-hidden="true" />}
               </div>
               <p className="muted small-note sks-viewnote">
-                {tx(firstPerson ? "view.gameNote" : "view.360Note")} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}
+                {tx(firstPerson ? "view.gameNote" : "view.360Note")} {tab === "color" && modelParts.length > 0 && tx("recolor.clickModel")} {kind !== "hands" && tx(sel >= 0 ? "stickers.dragNote" : "stickers.dropNote")}
                 {current && <> {tx("fromCurrentOn")}</>}
               </p>
               <div className="row sks-viewbar sks-share">
@@ -890,33 +1047,31 @@ export default function SkinStudio() {
                       </label>
                     </div>
                   </fieldset>
-                  <fieldset className="sks-group">
-                    <legend>
-                      {tx("parts")} <Info text={tx("partsHelp")} />
-                    </legend>
-                    <div className="sks-big-wrap">
-                      <button type="button" className="sks-big" style={{ width: `min(100%, ${Math.min(480, Math.round((360 * tex.width) / tex.height))}px)` }} onClick={partAt} onMouseMove={(e) => setHoverPart(partUnder(e))} onMouseLeave={() => setHoverPart(0)} aria-label={tx("clickPart")} title={tx("clickPart")}>
-                        <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
-                        <PartGlow parts={parts} width={tex.width} height={tex.height} part={hoverPart} />
-                      </button>
-                    </div>
-                    <div className="row">
-                      <input type="color" value={partColor} onChange={(e) => setPartColor(e.target.value)} aria-label={tx("partColor")} />
-                      <Segmented label={tx("partMode")} values="tint paint" labels={[tx("partTint"), tx("partPaint")].join("|")} current={partMode} onPick={(v) => setPartMode(v as typeof partMode)} />
-                    </div>
-                    {look.fills.length > 0 && (
-                      <ul className="sks-partlist" aria-label={tx("partsColored")}>
-                        {look.fills.map((f, i) => (
-                          <li key={f.part}>
-                            <i style={{ background: f.color }} aria-hidden="true" />
-                            {tx("partN", { n: i + 1 })}
-                            <button type="button" className="btn small" aria-label={tx("partRemove", { n: i + 1 })} title={tx("partRemove", { n: i + 1 })} onClick={() => setLook({ ...look, fills: look.fills.filter((x) => x.part !== f.part) })}>✕</button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <p className="muted small-note">{tx("partsNote", { count: look.fills.length })}</p>
-                  </fieldset>
+                  <PartsPanel
+                    parts={modelParts}
+                    name={partName}
+                    sel={selPart}
+                    fill={fillOf}
+                    draft={draft}
+                    onSelect={(id) => selectPart(id)}
+                    onHover={(id) => (id ? setLit(id) : setLit(null))}
+                    onChange={changePart}
+                    onClear={(id) => setPartFill(id, null)}
+                  />
+                  {modelParts.length > 0 && (
+                    <fieldset className="sks-group">
+                      <legend>{tx("recolor.texture", { name: tex.name.replace(/\.bmp$/i, "") })}</legend>
+                      <div className="sks-big-wrap">
+                        <button type="button" className="sks-big" style={{ width: `min(100%, ${Math.min(480, Math.round((360 * tex.width) / tex.height))}px)` }} onClick={partAt} onMouseMove={(e) => setHoverPart(partUnder(e))} onMouseLeave={() => setHoverPart(0)} aria-label={tx("clickPart")} title={tx("clickPart")}>
+                          <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
+                          <PartGlow parts={parts} width={tex.width} height={tex.height} part={hoverPart || labelOfPart(selPart)} />
+                        </button>
+                      </div>
+                      <p className="muted small-note">
+                        {hoverPart && info.data?.parts?.[hoverPart - 1] ? partName(info.data.parts[hoverPart - 1]) : tx("recolor.textureNote")}
+                      </p>
+                    </fieldset>
+                  )}
                 </>
               )}
 
@@ -967,7 +1122,7 @@ export default function SkinStudio() {
               )}
 
               <div className="row sks-foot">
-                {kind === "weapon" && models.length > 1 && <BusyButton className="btn small" busy={busy === "all"} disabled={!!busy || isPlain(look)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />}
+                {kind === "weapon" && models.length > 1 && <BusyButton className="btn small" busy={busy === "all"} disabled={!!busy || (isPlain(look) && Object.keys(partFills()).length === 0)} label={tx("allModels")} busyLabel={tx("busy.all")} onClick={() => void allModels()} />}
                 <button type="button" className="btn small" disabled={!edit} onClick={() => setLook(plainLook())}>{tx("resetTexture")}</button>
               </div>
               <p className="muted small-note">{tx("changedCount", { count: edited - stickerCount })} {stickerCount > 0 && tx("stickersOn", { count: stickerCount })} {tx("clientOnly")}</p>
@@ -981,8 +1136,8 @@ export default function SkinStudio() {
   );
 }
 
-/** The part of the texture under the mouse, lit up over the texture (Color by part). */
-function PartGlow({ parts, width, height, part }: { parts?: Uint16Array; width: number; height: number; part: number }) {
+/** The part of the texture under the mouse (else the one picked), lit up over the texture. */
+function PartGlow({ parts, width, height, part }: { parts?: Uint8Array; width: number; height: number; part: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -996,6 +1151,85 @@ function PartGlow({ parts, width, height, part }: { parts?: Uint16Array; width: 
     g.putImageData(img, 0, 0);
   }, [parts, width, height, part]);
   return <canvas ref={ref} className="sks-partglow" aria-hidden="true" />;
+}
+
+/** Recolor a part: the model's parts in plain words (pick one here, on the 3D model or on the
+ *  texture), and the picked part's recolor: Tint, Hue or Color, its color or hue turn, strength. */
+function PartsPanel(p: {
+  parts: SkinPart[];
+  name: (part: SkinPart) => string;
+  sel: string | null;
+  fill: (id: string | null) => Fill | undefined;
+  draft: PartDraft;
+  onSelect: (id: string) => void;
+  onHover: (id: string | null) => void;
+  onChange: (patch: Partial<PartDraft>) => void;
+  onClear: (id: string) => void;
+}) {
+  const picked = p.parts.find((x) => x.id === p.sel);
+  const now = p.fill(p.sel);
+  const v: PartDraft = now ?? p.draft;
+  const label = picked ? p.name(picked) : "";
+  const modes: RecolorMode[] = ["tint", "hue", "color"];
+  return (
+    <fieldset className="sks-group sks-parts">
+      <legend>
+        {tx("recolor.title")} <Info text={tx("recolor.help")} />
+      </legend>
+      {p.parts.length === 0 ? (
+        <p className="muted small-note">{tx("recolor.none")}</p>
+      ) : (
+        <>
+          <p className="muted small-note sks-tight">{tx("recolor.pick")}</p>
+          <div className="sks-partlist" role="listbox" aria-label={tx("recolor.list")} onMouseLeave={() => p.onHover(null)}>
+            {p.parts.map((x) => {
+              const f = p.fill(x.id);
+              return (
+                <button key={x.id} type="button" role="option" aria-selected={x.id === p.sel} className="sks-part" onClick={() => p.onSelect(x.id)} onMouseEnter={() => p.onHover(x.id)} onFocus={() => p.onHover(x.id)} onBlur={() => p.onHover(null)}>
+                  <i className={f ? "sks-part-swatch on" : "sks-part-swatch"} style={f && f.mode !== "hue" ? { background: f.color } : undefined} aria-hidden="true">{f?.mode === "hue" ? "↻" : ""}</i>
+                  <span>{p.name(x)}</span>
+                  {f && <span className="sr-only">{tx("recolor.recolored")}</span>}
+                </button>
+              );
+            })}
+          </div>
+          {picked ? (
+            <div id="sks-part-controls" className="sks-partctl" role="group" aria-label={tx("recolor.controls", { part: label })}>
+              <div className="row sks-partctl-head">
+                <strong>{label}</strong>
+                <span className="muted">{now ? tx(`recolor.state.${now.mode}`, { deg: now.hue > 0 ? `+${now.hue}` : String(now.hue) }) : tx("recolor.state.none")}</span>
+                <span className="sks-grow" />
+                <button type="button" className="btn small" disabled={!now} onClick={() => p.onClear(picked.id)} aria-label={tx("recolor.clearPart", { part: label })}>{tx("recolor.clear")}</button>
+              </div>
+              <Segmented label={tx("recolor.mode")} values={modes.join(" ")} labels={modes.map((m) => tx(`recolor.modes.${m}`)).join("|")} current={v.mode} onPick={(m) => p.onChange({ mode: m as RecolorMode })} />
+              {v.mode === "hue" ? (
+                <label className="cs-ctl sks-slider">
+                  <span>{tx("recolor.turn")}</span>
+                  <input type="range" min={-180} max={180} value={v.hue} onChange={(e) => p.onChange({ hue: Number(e.target.value) })} />
+                  <output>{v.hue}°</output>
+                </label>
+              ) : (
+                <div className="row sks-swatches" role="group" aria-label={tx("recolor.colors")}>
+                  {TINTS.map(([k, c]) => (
+                    <button key={k} type="button" className="sks-swatch" style={{ background: c }} aria-label={tx(`quickColor.${k}`)} title={tx(`quickColor.${k}`)} aria-pressed={!!now && now.color === c} onClick={() => p.onChange({ color: c })} />
+                  ))}
+                  <input type="color" value={v.color} onChange={(e) => p.onChange({ color: e.target.value })} aria-label={tx("recolor.color", { part: label })} title={tx("recolor.color", { part: label })} />
+                </div>
+              )}
+              <label className="cs-ctl sks-slider">
+                <span>{tx("recolor.amount")}</span>
+                <input type="range" min={0} max={100} value={v.amount} onChange={(e) => p.onChange({ amount: Number(e.target.value) })} />
+                <output>{v.amount}</output>
+              </label>
+              <p className="muted small-note">{tx(`recolor.note.${v.mode}`)}</p>
+            </div>
+          ) : (
+            <p className="muted small-note">{tx("recolor.pickFirst")}</p>
+          )}
+        </>
+      )}
+    </fieldset>
+  );
 }
 
 /** A saved skin's servers: send it to one of yours (players download it when they join), or take it off. */

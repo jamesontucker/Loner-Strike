@@ -2582,11 +2582,20 @@ fn areas_cover_their_routes_and_the_new_features_are_described() {
         ("/api/tools/skins/apply", json!({"id": "s1"})), ("/api/tools/skins/revert", json!({"weapon": "ak47"})), ("/api/tools/skins/send", json!({"id": "s1", "server": "a"})),
         ("/api/tools/skins/send", json!({"id": "s1", "server": "a", "remove": true})), ("/api/tools/skins/delete", json!({"id": "s1"})), ("/api/tools/skins/save", json!({"id": "s1", "name": "Gold"})),
         ("/api/tools/community/publish-skin/s1", json!({})),
+        ("/api/tools/skins/recolor-part", json!({"id": "s1", "part": "grip", "color": "#d4af37"})),
         ("/api/tools/community/publish-drill/my_b_hold", json!({"title": "B hold", "changelog": [{"text": "More spots", "type": "Feature"}]})),
         ("/api/practice/drills/cm-mod-5/delete", json!({})),
     ] {
         assert!(matches!(routes::policy("POST", p, &b), routes::Policy::Ask(_)), "{p} {b}");
     }
+    // a part recolored into a new skin is a change (nothing in the game changes until it's applied);
+    // the question for one into a saved skin shows the part and the color
+    assert_eq!(routes::policy("POST", "/api/tools/skins/recolor-part", &json!({"weapon": "ak47", "name": "Gold grip", "part": "grip", "color": "#d4af37"})), routes::Policy::Change);
+    match routes::policy("POST", "/api/tools/skins/recolor-part", &json!({"id": "gold-1", "part": "grip", "mode": "color", "color": "#d4af37"})) {
+        routes::Policy::Ask(q) => assert!(q.contains("gold-1") && q.contains("\"grip\"") && q.contains("#d4af37"), "{q}"),
+        p => panic!("{p:?}"),
+    }
+    assert_eq!(routes::policy("GET", "/api/tools/skins/parts", &json!({})), routes::Policy::Read);
     for p in ["/api/tools/skins/save", "/api/tools/skins/decals", "/api/tools/skins/quantize", "/api/tools/skins/export", "/api/tools/skins/import", "/api/tools/skins/export-texture", "/api/app/overlay", "/api/app/overlay/settings", "/api/botsprays/add", "/api/botsprays/set"] {
         assert_eq!(routes::policy("POST", p, &json!({"name": "New"})), routes::Policy::Change, "{p}");
     }

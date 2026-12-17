@@ -141,3 +141,30 @@ nothing pushed.
 - looks.rs: mvp_trim plan entries get `show.trim` (stock guns); sync_skins makes the trim skin and falls
   back to the MVP sticker (the page still draws it) when the trim can't be made; Weapon Studio guns
   keep the sticker. Careers that already made an MVP sticker keep it (not remade).
+
+## skin-recolor-120 (C17 recolor by part, off cut13-120 b8139c2e1; worktree ~/loner-strike-skin-recolor)
+- tools/skinparts.rs: a model's parts in plain words (NAMES: barrel, slide, grip, stock, magazine, sights, scope,
+  handguard, body, frame, blade, top and pin, case, head, chest, arms, gloves...). A texture named for a part
+  (barrel.bmp, DE_slide1.bmp, glock_mag.bmp, view_glove.bmp; `named_part`) is that part whole; one-piece textures
+  (p_/w_, Condition Zero's view models) are split per texel by where the texel sits on the gun in 3D (`Frame`: long
+  axis = the edges' main direction, muzzle = thinner end, down = where the long things hang; profile along the gun
+  gives body height, runs below it = grip then magazine (bullpup: the other way), above = sights (scope only on
+  Shape::Sniper/Bullpup/Other), thin front = barrel, behind the grip = stock, in front of the magazine = handguard);
+  pistols slide/frame/grip, knives blade/handle, grenades top/body; player models by hit box (mdl.rs now reads
+  hitboxes, non-fatal). Labels are u8 per texel, the same numbers across a model's textures (a part can span two).
+  Shapes by weapon id (`shape_of`; a Weapon Studio weapon takes its base's).
+- Recolor (`recolor`, paint.ts `recolorPx`): Tint (color's hue on the texel's lightness, = MVP trim's colorize,
+  now shared with skintrim.rs), Hue (turn), Color (the color itself; detail kept as lighter/darker than the part's
+  average, squeezed to fit but never under half: `contrast`), Strength 0-100; see-through texels untouched.
+- /api/tools/skins/model now also answers `parts` [{id,name,textures}] and per texture `parts` (base64 u8);
+  GET /api/tools/skins/parts?path=&weapon= (agents, lean); POST /api/tools/skins/recolor-part {part, mode, color,
+  hue, amount, slot?, weapon+name (new skin) | id (asks)} saves a normal skin (over what the skin already did).
+- Saving over a skin keeps its `earned` mark when the body has none (the page never sends it): an MVP gold trim
+  skin with a recolored grip stays the earned look Career tracks.
+- UI: Color tab "Recolor a part": chips of the model's parts (hover/pick lights the part on the 3D model and the
+  texture), a click on the 3D model picks the part under it (not a drag), the texture view picks too; Tint/Hue/Color,
+  swatches + color, hue turn, Strength, Clear. "Same colors on In hands and On the ground" carries part recolors by
+  part id. Undo: a press's click-made change now belongs to that press (the group closes a tick after the let-go),
+  so Gold then Color within 600 ms are two steps.
+- Ignored test real_models_get_parts (LS_TEST_GAME, LS_PARTS_SHOW=1) lists every stock model's parts.
+- Known: some cstrike rifle textures are named handle.bmp and cover more than the grip (named "Handle").
