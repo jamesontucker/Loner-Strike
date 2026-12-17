@@ -11,6 +11,8 @@ const ELSEWHERE: Record<string, string> = {
   "file.save": "editor-coverage-file", "file.saveAs": "editor-coverage-file", "file.export": "editor-coverage-file",
   "map.publish": "editor-coverage-map", "map.playtest": "editor-coverage-map", "map.goToLeak": "editor-coverage-map",
   "map.loadPointfile": "editor-coverage-map", "map.leakLine": "editor-coverage-map",
+  // 2.0 (editor extras): file dialogs
+  "file.exportRmf": "editor-extras", "file.exportJmf": "editor-extras", "map.loadPortals": "editor-extras",
 };
 
 

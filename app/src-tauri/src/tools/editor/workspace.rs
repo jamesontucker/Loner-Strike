@@ -136,8 +136,14 @@ fn run2(s: &mut Session, cmd: Cmd2) -> Result<Value, String> {
             json!({"found": f})
         }
         Cmd2::Replace { spec } => {
+            // (2.0: which textures can't be rescaled, asked before they're replaced)
+            let unknown = bulk::rescale_unknown(d, &spec);
             let n = bulk::cmd_replace(d, h, &spec)?;
-            json!({"replaced": n, "note": if n == 0 { "Nothing matched.".to_string() } else { crate::i18n::Msg::plural("tools.editor.workspace.replacedPlaces", "Replaced {{count}} place.", "Replaced {{count}} places.").count(n).en() }})
+            let mut note = if n == 0 { "Nothing matched.".to_string() } else { crate::i18n::Msg::plural("tools.editor.workspace.replacedPlaces", "Replaced {{count}} place.", "Replaced {{count}} places.").count(n).en() };
+            if let Some(u) = unknown.filter(|_| n > 0) {
+                note = format!("{note} {u}");
+            }
+            json!({"replaced": n, "note": note})
         }
         Cmd2::Similar { brushes, entities, similar } => {
             let (b, e) = bulk::similar(d, &bids(&brushes), &eids(&entities), &similar);
@@ -174,6 +180,13 @@ fn run2(s: &mut Session, cmd: Cmd2) -> Result<Value, String> {
 fn apply2(s: &mut Session, cmd: Cmd2, dirs: &[PathBuf]) -> Value {
     // P5 (perf): no whole copies per command; the change notes say what changed
     let before = (s.doc.revision, s.doc.groups.clone(), s.doc.world.clone());
+    // 2.0 (rescale on replace): the new textures' sizes, from the map's WADs, before they're put on
+    if let Cmd2::Replace { spec } = &cmd {
+        if spec.rescale && spec.field == bulk::Field::Texture {
+            let names = bulk::replacement_names(&s.doc, spec);
+            s.learn_names(dirs, &names);
+        }
+    }
     match run2(s, cmd) {
         Ok(mut v) => {
             s.learn_textures(dirs);

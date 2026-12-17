@@ -345,7 +345,7 @@ impl Terrain {
             let out = v3(d.y, -d.x, 0.0).normalized();
             faces.push(Face { points: [b[i0], t[i0], b[i1]], texture: m.side.clone(), align: scaled(world_aligned(out), m.scale) });
         }
-        Brush { faces, entity: self.entity, group: Some(self.group), terrain: Some(TerrainPart { col: c as u16, row: r as u16, tri, painted: self.painted[i] }) }
+        Brush { faces, entity: self.entity, group: Some(self.group), terrain: Some(TerrainPart { col: c as u16, row: r as u16, tri, painted: self.painted[i] }), shape: None }
     }
 
     /// The world floor under a detail terrain.

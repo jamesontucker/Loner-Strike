@@ -849,6 +849,12 @@
       "thisMapFileHasNo": "This .map file has no entities.",
       "thisMapFileIsToo": "This .map file is too big to open."
     },
+    "ol": {
+      "jolVersion": "This J.A.C.K. prefab library is version {{version}}; this editor reads version 1.",
+      "libraryDamaged": "This {{what}} prefab library is damaged or from a newer editor.",
+      "notALibrary": "That isn't a Hammer (.ol) or J.A.C.K. (.jol) prefab library.",
+      "olVersion": "This Hammer prefab library is version {{version}}; this editor reads 0.1."
+    },
     "ops": {
       "aFaceCollapsed": "A face collapsed.",
       "cylinderNeedsBetweenSides": "A cylinder needs between 3 and 64 sides.",
@@ -927,7 +933,7 @@
       "thisIsntAJA": "This isn't a J.A.C.K. .jmf file (no JHMF mark).",
       "thisJmfFileHasGroups": "This .jmf file has {{count}} groups (more than {{max}}). It may be damaged.",
       "thisJmfFileHasToo": "This .jmf file has too many entities.",
-      "thisJmfFileIsVersion": "This .jmf file is version {{version}}; this editor reads versions 121 and 122.",
+      "thisJmfFileIsVersionOld": "This .jmf file is version {{version}}; this editor reads versions 115, 119, 121 and 122.",
       "thisJmfFileListsVisgroups": "This .jmf file lists {{count}} visgroups. It may be damaged.",
       "thisRmfFileDoesntStart": "This .rmf file doesn't start with the world.",
       "thisRmfFileHasGroups": "This .rmf file has groups inside groups more than {{max}} deep, which no editor writes. It may be damaged.",
@@ -992,12 +998,22 @@
       "strength": "Strength and falloff are from 0 to 1.",
       "tooManyBrushes": "That terrain would need {{count}} brushes, more than the compiler takes with the rest of the map (32,768). Use a bigger cell size or a smaller area."
     },
+    "triangulate": {
+      "flat": "It's flat: there's nothing inside to make brushes of.",
+      "notClosed": "Its faces don't close it, so there's no shape to build brushes from.",
+      "nothingToBuildFrom": "There's no closed shape left to build brushes from.",
+      "tooBig": "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).",
+      "tooTangled": "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it."
+    },
     "vertex": {
       "cornerIsntBrushAny": "That corner isn't on the brush any more.",
+      "faceWouldLoseArea": "That would squash a face flat into a line.",
+      "insideOut": "That would turn the brush inside out.",
       "pickSomeCornersFirst": "Pick some corners first.",
       "pickTwoOrMoreCorners": "Pick two or more corners to merge.",
       "thatMoveIsntANumber": "That move isn't a number.",
-      "theresACornerThereAlready": "There's a corner there already."
+      "theresACornerThereAlready": "There's a corner there already.",
+      "triangulateFirst": "It's an invalid solid: Triangulate it first (Checks, or the Vertex tool's Triangulate)."
     }
   },
   "extras": {
@@ -2606,6 +2622,21 @@
       "couldntSaveOverFile": "Couldn't save over that file. Pick another name.",
       "couldntWriteAutosave": "Couldn't write the autosave.",
       "couldntWriteFilePick": "Couldn't write the file there. Pick another folder.",
+      "extras": {
+        "noBackground": "That view has no background picture yet: load one first.",
+        "noPicture": "Pick a picture first.",
+        "notAPicture": "That isn't a picture this editor can read (PNG, JPEG, BMP, TGA or WebP).",
+        "notAPortalFile": "That isn't a portal file (.prt) the compiler wrote.",
+        "offsetRange": "The picture's middle must be within 65536 units of the map's center.",
+        "opacityRange": "Opacity is 0 (not seen) to 1 (solid).",
+        "pickPrt": "Pick a portal file: the compiler's .prt, next to the map it compiled.",
+        "pictureTooBig": "That picture is too big (over 32 MB).",
+        "quakePrt": "That portal file is from another engine's compiler ({{kind}}).",
+        "scaleRange": "The scale is 0.01 to 64 map units per picture pixel.",
+        "tooManyPortals": "That portal file has more portals than this editor shows ({{count}}).",
+        "whichFormat": "Say which: rmf (Hammer) or jmf (J.A.C.K.).",
+        "whichView": "Say which view: top, front or side."
+      },
       "fgdFileCouldntRead": "That FGD file couldn't be read: {{reason}}",
       "fileCantUsed": "That file can't be used.",
       "fileIsntRecentList": "That file isn't in the recent list any more.",
@@ -2633,6 +2664,7 @@
         "saveTheProjectFirstImported": "Save the project first: imported files go in its folder. Or put them in the game with Create › Textures & models › Add your own.",
         "thatsMoreMbOne": "That's more than {{maxMb}} MB in one go. Import fewer files at once."
       },
+      "invalidSolidTriangulateFirst": "Brush {{id}} is an invalid solid (its faces aren't flat, or it isn't convex): Triangulate it first.",
       "keyValueTooLong": "That key or value is too long.",
       "keysValuesCantEmpty": "Keys and values can't be empty, very long or contain quotes.",
       "kits": {
@@ -2683,7 +2715,7 @@
         "noneUsableWhy": "There's no prefab (.map) in it the editor can use ({{reason}}).",
         "onlyYourOwnPrefabs": "Only your own prefabs can be replaced.",
         "onlyYourOwnPrefabs2": "Only your own prefabs can be changed. Save a copy first.",
-        "pickPrefabPackageZip": "Pick a prefab package (.zip) or a .map file.",
+        "pickPrefabPackageZipOl": "Pick a prefab package (.zip), a .map, a Hammer prefab library (.ol), a J.A.C.K. library (.jol), or a .rmf/.jmf.",
         "pickWhatGoesPrefab": "Pick what goes in the prefab first.",
         "prefabIsntMore": "That prefab isn't there any more.",
         "prefabIsntYourLibrary": "That prefab isn't in your library any more.",
@@ -2743,6 +2775,8 @@
       "theIsOutOfRange": "The {{what}} is out of range.",
       "theresNothingRecover": "There's nothing to recover.",
       "thoseClipPointsAre": "Those clip points are in a line: pick points further apart.",
+      "triangulatedInto_one": "Made {{count}} valid brush.",
+      "triangulatedInto_other": "Made {{count}} valid brushes.",
       "useMost32Cordon": "Use at most 32 cordon boxes.",
       "what": {
         "addHeight": "add height",

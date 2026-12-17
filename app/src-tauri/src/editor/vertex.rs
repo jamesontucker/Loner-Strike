@@ -19,6 +19,10 @@ pub fn find_vertex(b: &Brush, p: Vec3) -> Option<Vec3> {
 /// the old face they line up with best. Errors (nothing changes) when a picked point isn't
 /// a corner, when the brush would go flat, dent inwards or lose a corner.
 pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> {
+    // an invalid solid already: its corners move as they are (J.A.C.K.'s way)
+    if b.shape.is_some() {
+        return move_vertices_free(b, picks, delta);
+    }
     if picks.is_empty() {
         return Err(crate::i18n::Msg::new("editor.vertex.pickSomeCornersFirst", "Pick some corners first.").en().into());
     }
@@ -58,6 +62,86 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
     Ok(out)
 }
 
+/// 2.0: `move_vertices`, but a move that would bend a face or dent the brush is done anyway, as
+/// J.A.C.K. and Hammer do: every face keeps its corners, wherever they go, and the brush becomes
+/// an invalid solid (`Brush::shape`) until Triangulate splits it into valid brushes (or more
+/// corner moves make it flat and convex again, which makes it a plain brush). Refused only when a
+/// face would lose its area or the brush would turn inside out.
+pub fn move_vertices_or_bend(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> {
+    match move_vertices(b, picks, delta) {
+        Ok(nb) => Ok(nb),
+        Err(e) if e.contains("dent") || e.contains("swallow") => move_vertices_free(b, picks, delta),
+        Err(e) => Err(e),
+    }
+}
+
+/// Every face keeps its corners (moved ones moved): plain again when the result is flat and convex.
+fn move_vertices_free(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> {
+    use super::geom::{map_points_for_polygon, polygons_volume, shape_problem};
+    if picks.is_empty() {
+        return Err(crate::i18n::Msg::new("editor.vertex.pickSomeCornersFirst", "Pick some corners first.").en().into());
+    }
+    if !delta.is_finite() {
+        return Err(crate::i18n::Msg::new("editor.vertex.thatMoveIsntANumber", "That move isn't a number.").en().into());
+    }
+    let polys = super::geom::brush_polygons(b);
+    let verts = brush_vertices(b);
+    for p in picks {
+        if !verts.iter().any(|v| (*v - *p).len() <= PICK_EPS) {
+            return Err(crate::i18n::Msg::new("editor.vertex.cornerIsntBrushAny", "That corner isn't on the brush any more.").en().into());
+        }
+    }
+    let picked = |v: &Vec3| picks.iter().any(|p| (*v - *p).len() <= PICK_EPS);
+    let mut faces = Vec::with_capacity(b.faces.len());
+    let mut loops: Vec<Vec<Vec3>> = Vec::with_capacity(b.faces.len());
+    for (f, poly) in b.faces.iter().zip(&polys) {
+        if poly.is_empty() {
+            continue;
+        }
+        let mut l: Vec<Vec3> = poly.iter().map(|v| if picked(v) { tidy(*v + delta) } else { *v }).collect();
+        // corners dropped on their neighbors merge
+        l.dedup_by(|x, y| (*x - *y).len() <= POINT_EPS);
+        while l.len() > 1 && (l[0] - l[l.len() - 1]).len() <= POINT_EPS {
+            l.pop();
+        }
+        if l.len() < 3 {
+            continue; // the face shrank to an edge: gone
+        }
+        let mut nf = f.clone();
+        nf.points = map_points_for_polygon(&l).ok_or_else(|| crate::i18n::Msg::new("editor.vertex.faceWouldLoseArea", "That would squash a face flat into a line.").en())?;
+        faces.push(nf);
+        loops.push(l);
+    }
+    if super::geom::shape_too_big(&loops) {
+        return Err(crate::i18n::Msg::new("editor.triangulate.tooBig", "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).").arg("faces", &super::geom::MAX_SHAPE_FACES).arg("corners", &super::geom::MAX_SHAPE_CORNERS).en());
+    }
+    if loops.len() < 4 || polygons_volume(&loops) < 1e-3 {
+        return Err(crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en().into());
+    }
+    // inside out: the faces' windings enclose a negative volume
+    let all: Vec<Vec3> = loops.iter().flatten().copied().collect();
+    let c = all.iter().fold(Vec3::ZERO, |a, p| *p + a) * (1.0 / all.len() as f64);
+    let signed: f64 = loops.iter().map(|l| (1..l.len() - 1).map(|i| (l[0] - c).dot((l[i] - c).cross(l[i + 1] - c)) / 6.0).sum::<f64>()).sum();
+    if signed <= 0.0 {
+        return Err(crate::i18n::Msg::new("editor.vertex.insideOut", "That would turn the brush inside out.").en().into());
+    }
+    let mut out = Brush { faces, entity: b.entity, group: b.group, terrain: b.terrain, shape: None };
+    match shape_problem(&loops) {
+        // flat and convex: a plain brush again (each face's plane from its own corners, set above)
+        None => {
+            if super::geom::is_valid(&out) {
+                return Ok(out);
+            }
+            out.shape = Some(loops);
+            Ok(out)
+        }
+        Some(_) => {
+            out.shape = Some(loops);
+            Ok(out)
+        }
+    }
+}
+
 /// Rebuild `b` round `pts` (its corners after an edit), textures from the old faces. `must`:
 /// points that have to come out as corners, with the reason to give when one doesn't.
 fn rebuild(b: &Brush, pts: &[Vec3], must: &[(Vec3, &str)]) -> OpResult<Brush> {
@@ -84,6 +168,9 @@ fn rebuild(b: &Brush, pts: &[Vec3], must: &[(Vec3, &str)]) -> OpResult<Brush> {
 /// an edge or a face out). Every old corner must stay a corner and the new one must be one, so
 /// the brush stays convex; a split pushed inwards is refused.
 pub fn add_vertex(b: &Brush, at: Vec3, delta: Vec3) -> OpResult<Brush> {
+    if b.shape.is_some() {
+        return Err(crate::i18n::Msg::new("editor.vertex.triangulateFirst", "It's an invalid solid: Triangulate it first (Checks, or the Vertex tool's Triangulate).").en().into());
+    }
     if !at.is_finite() || !delta.is_finite() {
         return Err(crate::i18n::Msg::new("editor.vertex.thatMoveIsntANumber", "That move isn't a number.").en().into());
     }
@@ -102,6 +189,9 @@ pub fn add_vertex(b: &Brush, at: Vec3, delta: Vec3) -> OpResult<Brush> {
 /// Merge: the corners at `picks` become one corner at their middle (TrenchBroom: drop a corner
 /// on another). The other corners must stay corners.
 pub fn merge_vertices(b: &Brush, picks: &[Vec3]) -> OpResult<Brush> {
+    if b.shape.is_some() {
+        return Err(crate::i18n::Msg::new("editor.vertex.triangulateFirst", "It's an invalid solid: Triangulate it first (Checks, or the Vertex tool's Triangulate).").en().into());
+    }
     if picks.len() < 2 {
         return Err(crate::i18n::Msg::new("editor.vertex.pickTwoOrMoreCorners", "Pick two or more corners to merge.").en().into());
     }

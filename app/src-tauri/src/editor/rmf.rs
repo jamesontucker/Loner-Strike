@@ -230,8 +230,14 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     let n = all.len() as f64;
     let mid = Vec3 { x: all.iter().map(|p| p.x).sum::<f64>() / n, y: all.iter().map(|p| p.y).sum::<f64>() / n, z: all.iter().map(|p| p.z).sum::<f64>() / n };
     let mut out = Vec::new();
+    let mut faces_corners: Vec<Vec<Vec3>> = Vec::new();
+    let mut stored: Vec<Option<[Vec3; 3]>> = Vec::new();
+    let mut file_planes: Vec<Option<Plane>> = Vec::new();
     for f in faces {
         let Some((points, plane)) = face_points(&f, mid) else { continue };
+        faces_corners.push(f.verts.iter().map(|p| tidy3(*p)).collect());
+        stored.push(f.points.map(|p| [tidy3(p[0]), tidy3(p[1]), tidy3(p[2])]));
+        file_planes.push(f.plane.filter(|p| p.normal.len() > 0.5));
         let align = match (f.align, f.standard) {
             (Some(a), _) => a,
             (None, Some([xs, ys, rot, sx, sy])) => from_standard(plane.normal, xs, ys, rot, sx, sy),
@@ -243,12 +249,56 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
     if out.len() < 4 {
         return None;
     }
-    let mut b = Brush { faces: out, entity: None, group: None, terrain: None };
+    // 2.0: an invalid solid (vertex editing left a face bent, or the solid dented): kept as the
+    // editor drew it, every face with its corners, for Triangulate (the planes alone would make
+    // another shape, or none). Each face's corners counter-clockwise from outside.
+    if let Some(shape) = invalid_shape(&faces_corners) {
+        if shape.len() == out.len() {
+            // each face's plane facing the way its corners do (the middle of a dented solid can be
+            // in front of a face): Hammer's own three points when it has them, else three corners
+            // (J.A.C.K.'s: the plane it keeps with each face)
+            for (((f, l), st), fp) in out.iter_mut().zip(&shape).zip(&stored).zip(&file_planes) {
+                let Some(want) = super::geom::polygon_plane(l) else { continue };
+                if let Some(pl) = st.and_then(|p| Plane::from_map_points(&p).map(|pl| (p, pl))) {
+                    f.points = if pl.1.normal.dot(want.normal) >= 0.0 { pl.0 } else { [pl.0[0], pl.0[2], pl.0[1]] };
+                } else if let Some(pl) = fp {
+                    let pl = if pl.normal.dot(want.normal) >= 0.0 { *pl } else { pl.flipped() };
+                    f.points = map_points_for_plane(&pl);
+                } else if let Some(p) = super::geom::map_points_for_polygon(l) {
+                    f.points = p;
+                }
+            }
+            return Some(Brush { faces: out, entity: None, group: None, terrain: None, shape: Some(shape) });
+        }
+    }
+    let mut b = Brush { faces: out, entity: None, group: None, terrain: None, shape: None };
     super::geom::drop_unused_faces(&mut b);
     if b.faces.len() < 4 || super::geom::brush_polygons(&b).iter().filter(|p| p.len() >= 3).count() < 4 {
         return None;
     }
     Some(b)
+}
+
+/// The faces' corners when they make an invalid solid (a face not flat, or not convex), turned
+/// counter-clockwise from outside (Hammer stores them the other way; the volume says which).
+fn invalid_shape(corners: &[Vec<Vec3>]) -> Option<Vec<Vec<Vec3>>> {
+    // (more than an invalid solid may have: read by its planes, as before)
+    if corners.len() < 4 || corners.iter().any(|c| c.len() < 3) || super::geom::shape_too_big(corners) {
+        return None;
+    }
+    let mut c: Vec<Vec<Vec3>> = corners.to_vec();
+    super::geom::shape_problem_eps(&c, super::geom::IMPORT_FLAT_EPS)?;
+    let all: Vec<Vec3> = c.iter().flatten().copied().collect();
+    let m = all.iter().fold(Vec3::ZERO, |a, p| a + *p) * (1.0 / all.len() as f64);
+    let signed: f64 = c.iter().map(|l| (1..l.len() - 1).map(|i| (l[0] - m).dot((l[i] - m).cross(l[i + 1] - m))).sum::<f64>()).sum();
+    if signed < 0.0 {
+        for l in &mut c {
+            l.reverse();
+        }
+    }
+    // (turned the right way, a convex shape with flat faces would have been fine all along)
+    super::geom::shape_problem_eps(&c, super::geom::IMPORT_FLAT_EPS)?;
+    Some(c)
 }
 
 fn valve(u: Vec3, us: f64, v: Vec3, vs: f64, rot: f64, su: f64, sv: f64) -> TexAlign {
@@ -665,15 +715,37 @@ fn resolve_groups(b: &mut Builder, order: &[i32], parent_of: &HashMap<i32, i32>)
     made
 }
 
-/// Reads a J.A.C.K. .jmf (versions 121 and 122).
+/// How many of J.A.C.K.'s "special" attribute names each entity lists, by file version: 4 in
+/// 115, 12 in 119, 13 in 121 and 122 (worked out from real files: TWHL vault 6398).
+fn jmf_specials(ver: i32) -> usize {
+    match ver {
+        ..=115 => 4,
+        116..=120 => 12,
+        _ => 13,
+    }
+}
+
+/// The bytes after a face's rotation, before its texture name: 16 in 115, then 16 more and the
+/// surface flags (20) from 119 on.
+fn jmf_face_extra(ver: i32) -> usize {
+    if ver >= 119 {
+        20
+    } else {
+        16
+    }
+}
+
+/// Reads a J.A.C.K. .jmf (versions 115, 119, 121 and 122; the TWHL specification documents 121,
+/// the older two were worked out from real files and differ only as `jmf_specials` and
+/// `jmf_face_extra` say).
 pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     let mut r = R::new(bytes, ".jmf");
     if r.take(4)? != b"JHMF" {
         return Err(crate::i18n::Msg::new("editor.rmf.thisIsntAJA", "This isn't a J.A.C.K. .jmf file (no JHMF mark).").en().into());
     }
     let ver = r.i32()?;
-    if ver != 121 && ver != 122 {
-        return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileIsVersion", "This .jmf file is version {{version}}; this editor reads versions 121 and 122.").arg("version", &ver).en());
+    if ![115, 119, 121, 122].contains(&ver) {
+        return Err(crate::i18n::Msg::new("editor.rmf.thisJmfFileIsVersionOld", "This .jmf file is version {{version}}; this editor reads versions 115, 119, 121 and 122.").arg("version", &ver).en());
     }
     let mut notes = Vec::new();
     let ne = r.count("export path")?;
@@ -779,7 +851,7 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
         let group = r.i32()?;
         let _root = r.i32()?;
         r.skip(4)?;
-        for _ in 0..13 {
+        for _ in 0..jmf_specials(ver) {
             r.istr()?;
         }
         let spawnflags = r.i32()?;
@@ -824,7 +896,7 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
                 let su = r.f32()?;
                 let sv = r.f32()?;
                 let rot = r.f32()?;
-                r.skip(16 + 4)?; // unknown, surface flags
+                r.skip(jmf_face_extra(ver))?; // unknown (and the surface flags, from 119 on)
                 let texture = r.fixed(64)?;
                 let normal = r.vec()?;
                 let dist = r.f32()?;
@@ -1042,9 +1114,9 @@ pub(crate) mod tests {
         assert!(read_rmf(&huge).is_err());
     }
 
-    fn jmf_face(w: &mut W, n: [f32; 3], verts: &[[f32; 3]], tex: &str) {
+    fn jmf_face(w: &mut W, version: i32, n: [f32; 3], verts: &[[f32; 3]], tex: &str) {
         w.i(0).i(verts.len() as i32);
-        w.v([1.0, 0.0, 0.0]).f(2.0).v([0.0, 0.0, -1.0]).f(3.0).f(0.5).f(0.5).f(0.0).b(&[0; 16]).i(0).fixed(tex, 64);
+        w.v([1.0, 0.0, 0.0]).f(2.0).v([0.0, 0.0, -1.0]).f(3.0).f(0.5).f(0.5).f(0.0).b(&vec![0; jmf_face_extra(version)]).fixed(tex, 64);
         let d = n[0] * verts[0][0] + n[1] * verts[0][1] + n[2] * verts[0][2];
         w.v(n).f(d).i(0);
         for p in verts {
@@ -1052,10 +1124,11 @@ pub(crate) mod tests {
         }
     }
 
-    fn jmf_entity(w: &mut W, class: &str, origin: [f32; 3], group: i32, kv: &[(&str, &str)], vis: &[i32], solids: &[([f32; 3], [f32; 3], i32)]) {
+    fn jmf_entity(w: &mut W, version: i32, class: &str, origin: [f32; 3], group: i32, kv: &[(&str, &str)], vis: &[i32], solids: &[([f32; 3], [f32; 3], i32)]) {
         w.is(class).v(origin).i(0).i(group).i(group).b(&[0; 4]);
-        for _ in 0..13 {
-            w.is("");
+        // (J.A.C.K. 1.1 leaves them empty; older versions list attribute names)
+        for k in 0..jmf_specials(version) {
+            w.is(if version < 121 { ["spawnflags", "origin", "angles", "scale", "targetname", "target", "skyname", "model", "model", "texture", "model", "model"][k] } else { "" });
         }
         w.i(0).v([0.0, 0.0, 0.0]).i(0).b(&[0; 4]).i(0).i(0);
         w.b(&[0; 4]); // body, skin (i16 each)
@@ -1074,7 +1147,7 @@ pub(crate) mod tests {
             let faces = box_faces(*min, *max);
             w.i(faces.len() as i32);
             for (n, verts) in faces {
-                jmf_face(w, n, &verts, "BRICK");
+                jmf_face(w, version, n, &verts, "BRICK");
             }
         }
     }
@@ -1094,15 +1167,16 @@ pub(crate) mod tests {
         w.v([-4096.0, -4096.0, -4096.0]).v([4096.0, 4096.0, 4096.0]);
         w.i(1).v([0.0, 0.0, 0.0]).v([1.0, 0.0, 0.0]).i(0).b(&[0; 4]);
         w.i(0); // paths
-        jmf_entity(&mut w, "worldspawn", [0.0; 3], 0, &[("wad", "a.wad;b.wad"), ("skyname", "night")], &[], &[([0.0, 0.0, 0.0], [32.0, 32.0, 32.0], 9), ([64.0, 0.0, 0.0], [96.0, 32.0, 32.0], 0)]);
-        jmf_entity(&mut w, "info_player_start", [8.0, 8.0, 36.0], 7, &[("angle", "90")], &[5], &[]);
-        jmf_entity(&mut w, "func_wall", [0.0; 3], 0, &[("rendermode", "4")], &[], &[([0.0, 64.0, 0.0], [16.0, 80.0, 64.0], 0)]);
+        jmf_entity(&mut w, version, "worldspawn", [0.0; 3], 0, &[("wad", "a.wad;b.wad"), ("skyname", "night")], &[], &[([0.0, 0.0, 0.0], [32.0, 32.0, 32.0], 9), ([64.0, 0.0, 0.0], [96.0, 32.0, 32.0], 0)]);
+        jmf_entity(&mut w, version, "info_player_start", [8.0, 8.0, 36.0], 7, &[("angle", "90")], &[5], &[]);
+        jmf_entity(&mut w, version, "func_wall", [0.0; 3], 0, &[("rendermode", "4")], &[], &[([0.0, 64.0, 0.0], [16.0, 80.0, 64.0], 0)]);
         w.0
     }
 
     #[test]
     fn jmf_from_the_spec() {
-        for version in [121, 122] {
+        // (115 and 119: J.A.C.K.'s older files, laid out as TWHL vault 6398's real ones are)
+        for version in [115, 119, 121, 122] {
             let im = read_jmf(&sample_jmf(version)).unwrap();
             let d = &im.doc;
             assert_eq!(d.brushes.len(), 3, "v{version}");
@@ -1169,7 +1243,7 @@ pub(crate) mod tests {
         }
         w.i(0); // visgroups
         w.v([0.0; 3]).v([0.0; 3]).i(0).i(0); // cordon, cameras, paths
-        jmf_entity(&mut w, "worldspawn", [0.0; 3], 0, &[], &[], &[([0.0, 0.0, 0.0], [32.0, 32.0, 32.0], groups.last().map_or(0, |g| g.0))]);
+        jmf_entity(&mut w, 121, "worldspawn", [0.0; 3], 0, &[], &[], &[([0.0, 0.0, 0.0], [32.0, 32.0, 32.0], groups.last().map_or(0, |g| g.0))]);
         w.0
     }
 

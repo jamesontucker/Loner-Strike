@@ -6,6 +6,7 @@
 import { expect, type Page } from "@playwright/test";
 import { boundsOf, cmd, counts, entity, select, sel, st, testMap } from "./editor-coverage.helpers";
 import { PARITY_CASES } from "./editor-parity.cases"; // 2.0 (editor parity)
+import { EXTRAS_CASES } from "./editor-extras.cases"; // 2.0 (editor extras)
 
 export type TestMap = Awaited<ReturnType<typeof testMap>>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -524,6 +525,7 @@ export const CASES: Case[] = [
     await p.keyboard.press("Escape");
   } },
   ...PARITY_CASES,
+  ...EXTRAS_CASES,
 ];
 
 /** Cases by command id. */

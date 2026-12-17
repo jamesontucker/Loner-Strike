@@ -249,7 +249,7 @@ export class MapMaterials {
       m.visible = this.opts.sky;
     } else if (m instanceof SurfaceMaterial) {
       const u = m.uniforms;
-      const tex = this.opts.textures ? this.texture(name) : null;
+      const tex = this.opts.textures ? this.texture(this.frame(name)) : null;
       u.map.value = tex;
       u.hasMap.value = !!tex;
       u.diffuse.value.copy(tex ? new THREE.Color(1, 1, 1) : hashColour(name));
@@ -278,7 +278,7 @@ export class MapMaterials {
       m.depthWrite = false;
       m.visible = this.opts.triggers;
     } else {
-      const tex = this.opts.textures ? this.texture(name) : null;
+      const tex = this.opts.textures ? this.texture(this.frame(name)) : null;
       m.map = tex;
       m.color.copy(tex ? new THREE.Color(1, 1, 1) : hashColour(name));
       if (kind === "water") {
@@ -292,6 +292,39 @@ export class MapMaterials {
       if (render.mode !== 0 && kind !== "water") applyRender(m, render, !!tex);
     }
     m.needsUpdate = true;
+  }
+
+  // ---- 2.0 (editor extras): animated textures (+0name...+9name, toggled +aname...+jname) ----
+
+  /** the frame each animated texture shows now (null: every texture as it's named) */
+  private frameOf: ((name: string) => string) | null = null;
+
+  private frame(name: string) {
+    return this.frameOf && /^\+[0-9a-j]/i.test(name) ? this.frameOf(name) : name;
+  }
+
+  /** Animated textures show the frame `frameOf` gives (the editor calls it ten times a second,
+   *  as the game plays them); only those materials change, in place. */
+  setFrames(frameOf: ((name: string) => string) | null) {
+    this.frameOf = frameOf;
+    let changed = false;
+    for (const m of this.materials.values()) {
+      if (!/^\+[0-9a-j]/i.test(m.name) || m instanceof SkyMaterial) continue;
+      const tex = this.opts.textures ? this.texture(this.frame(m.name)) : null;
+      if (!tex) continue; // (still loading: shown when it arrives)
+      if (m instanceof SurfaceMaterial) {
+        if (m.uniforms.map.value !== tex) {
+          m.uniforms.map.value = tex;
+          changed = true;
+        }
+      } else if ("map" in m && m.map !== tex) {
+        const had = !!m.map;
+        m.map = tex;
+        if (!had) m.needsUpdate = true;
+        changed = true;
+      }
+    }
+    if (changed) this.redraw();
   }
 
   /** New options: materials of the wrong type are remade, the rest updated in place. */

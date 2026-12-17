@@ -53,14 +53,14 @@ pub fn brush_from_planes(planes: &[Plane], mut style: impl FnMut(&Plane) -> (Str
         let (tex, align) = style(pl);
         faces.push(face_with_align(pl, Some(poly), &tex, align));
     }
-    check(Brush { faces, entity: None, group: None, terrain: None })
+    check(Brush { faces, entity: None, group: None, terrain: None, shape: None })
 }
 
 /// An axis-aligned box between two corners.
 pub fn make_box(a: Vec3, b: Vec3, texture: &str) -> Brush {
     let (min, max) = (a.min(b), a.max(b));
     let faces = box_planes(min, max).iter().map(|p| face_on_plane(p, None, texture)).collect();
-    Brush { faces, entity: None, group: None, terrain: None }
+    Brush { faces, entity: None, group: None, terrain: None, shape: None }
 }
 
 /// A cylinder standing on `base` (centre of the bottom) along +z, with `sides` sides
@@ -141,6 +141,22 @@ pub fn transform_with(b: &Brush, t: &Affine, lock: bool, keep_scale: bool) -> Op
             (true, false) => locked(&f.align, t),
             _ => unlocked(&f.align, &plane),
         };
+    }
+    // an invalid solid's corners move with it (a mirror turns each face's winding round)
+    if let Some(s) = &mut out.shape {
+        for f in s.iter_mut() {
+            for p in f.iter_mut() {
+                *p = tidy(t.apply(*p));
+            }
+            if mirror {
+                f.reverse();
+            }
+        }
+        // (it stays an invalid solid until it's triangulated: only its numbers are checked)
+        if s.iter().flatten().any(|p| !p.is_finite()) {
+            return Err(crate::i18n::Msg::new("editor.ops.aFaceCollapsed", "A face collapsed.").en().into());
+        }
+        return Ok(out);
     }
     check(out)
 }

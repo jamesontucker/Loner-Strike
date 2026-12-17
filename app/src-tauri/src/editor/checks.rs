@@ -186,6 +186,7 @@ pub fn fix_for(code: &str) -> Option<&'static str> {
 pub fn fix_label(fix: &str) -> &'static str {
     match fix {
         "delete-brush" => "Delete the brush",
+        "triangulate" => "Triangulate (split into valid brushes)",
         "to-world" => "Make its brushes world brushes",
         "delete-entity" => "Delete it",
         "clear-target" => "Clear the target",
@@ -308,7 +309,18 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
     let mut out_of_world = 0usize;
     for (id, b) in &doc.brushes {
         if let Some(p) = validate(b).first() {
-            out.push(Issue { brush: Some(id.0), ..issue(Level::Error, "bad-brush", format!("Broken brush: {}", p.message())) });
+            // 2.0: an invalid solid from vertex editing (or broken planes round a closed shape):
+            // Triangulate splits it into valid brushes; deleting it is the other way out
+            let what = if b.shape.is_some() { "Invalid solid" } else { "Broken brush" };
+            let mut i = Issue { brush: Some(id.0), ..issue(Level::Error, "bad-brush", format!("{what}: {}", p.message())) };
+            if b.shape.is_some() {
+                i.hint = Some("The compiler would build something else from it, or nothing. Triangulate splits it into valid brushes that fill the same shape.".into());
+            }
+            if super::triangulate::can_fix(b) {
+                i.fix = Some("triangulate");
+                i.more_fixes.push(MoreFix { fix: "delete-brush", brush: Some(id.0), entity: None, data: None });
+            }
+            out.push(i);
             continue;
         }
         let bb = brush_bounds(b);

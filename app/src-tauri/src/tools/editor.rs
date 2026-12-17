@@ -57,6 +57,7 @@ pub mod insights; // Timings: run times from the spawns, from the walkable floor
 pub mod bottest; // Try it with bots: compile, teach, quick bot rounds, the heat map
 pub mod ramps; // surf ramps: the Ramp tool's preview, the map's ramps, making and editing one
 pub mod parity; // 2.0 (editor parity): decals, sky box, texture lights, path chains
+pub mod extras; // 2.0: background pictures, portals (.prt), texture animation, .rmf/.jmf export
 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
@@ -186,6 +187,19 @@ impl Session {
         Some(set)
     }
 
+    /// 2.0: learns the pixel size of these textures (ones about to be put on, for rescale on
+    /// replace) from the map's WADs, when they're there.
+    pub(crate) fn learn_names(&mut self, dirs: &[PathBuf], names: &[String]) {
+        let Some(set) = self.wads(dirs) else { return };
+        for name in names {
+            if self.doc.material(name).is_none() {
+                if let Some((w, h, from)) = texture_size(&set, &name.to_ascii_lowercase()) {
+                    self.doc.add_material(Material { name: name.to_ascii_lowercase(), width: w, height: h, wad: Some(from) });
+                }
+            }
+        }
+    }
+
     /// Learns the pixel size of textures the map uses (for alignment and drawing) from its
     /// WADs; brushes using a newly sized texture are redrawn.
     fn learn_textures(&mut self, dirs: &[PathBuf]) {
@@ -222,6 +236,8 @@ impl Session {
             "dirty": self.history.is_dirty(),
             "undo": self.history.undo_label(),
             "redo": self.history.redo_label(),
+            // 2.0: view settings agents can change too (the page follows its seq)
+            "view": {"animate": extras::view().animate, "toggled": extras::view().toggled, "portals": extras::view().portals, "seq": extras::view().seq},
         })
     }
 }
@@ -399,6 +415,10 @@ fn brush_json(s: &Session, id: BrushId, b: &Brush) -> Value {
     // Terrain: which piece it is (the page picks the whole terrain and shows the sculpt tools)
     if let Some(t) = b.terrain {
         v["terrain"] = json!([t.col, t.row, t.tri]);
+    }
+    // 2.0: an invalid solid (faces not flat or not convex): Triangulate makes it valid brushes
+    if b.shape.is_some() {
+        v["invalid"] = json!(true);
     }
     v
 }
@@ -653,7 +673,17 @@ enum Cmd {
         /// Parity A: a torus's tube sides
         #[serde(default = "eight")] tube_sides: usize,
     },
-    MoveVertices { picks: Vec<(u64, P3)>, delta: P3, drag: Option<String> },
+    MoveVertices {
+        picks: Vec<(u64, P3)>,
+        delta: P3,
+        drag: Option<String>,
+        /// 2.0: a move that would bend a face or dent the brush is done anyway (J.A.C.K.'s way):
+        /// the brush becomes an invalid solid until it's triangulated
+        #[serde(default)]
+        invalid: bool,
+    },
+    /// 2.0: invalid solids (or brushes with broken planes) split into valid convex brushes
+    Triangulate { brushes: Vec<u64> },
     /// Parity A: pull a new brush out of a face (Shift-drag); steps of one drag reshape it
     ExtrudeFace { brush: u64, face: usize, distance: f64, drag: Option<String> },
     /// Parity A: a new corner at `at` + `delta` (split an edge or a face); steps of one drag move it
@@ -880,8 +910,22 @@ fn centre_of(d: &MapDocument, brushes: &[BrushId], entities: &[EntityId]) -> Vec
     }
 }
 
+/// 2.0: the brushes a command rebuilds from their planes (clip, carve, push/pull...): an invalid
+/// solid's planes aren't its shape, so it's triangulated first.
+fn reshaped(cmd: &Cmd) -> Vec<u64> {
+    match cmd {
+        Cmd::MoveFace { brush, .. } | Cmd::ExtrudeFace { brush, .. } => vec![*brush],
+        Cmd::Clip { brushes, .. } | Cmd::Hollow { brushes, .. } | Cmd::Merge { brushes } | Cmd::Snap { brushes, .. } => brushes.clone(),
+        Cmd::Carve { cutter, targets } => std::iter::once(*cutter).chain(targets.iter().copied()).collect(),
+        _ => Vec::new(),
+    }
+}
+
 /// Runs one command: one undo step, or nothing at all when it fails.
 fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
+    if let Some(id) = reshaped(&cmd).into_iter().find(|i| s.doc.brushes.get(&BrushId(*i)).is_some_and(|b| b.shape.is_some())) {
+        return Err(crate::i18n::Msg::new("tools.editor.invalidSolidTriangulateFirst", "Brush {{id}} is an invalid solid (its faces aren't flat, or it isn't convex): Triangulate it first.").arg("id", &id).en());
+    }
     // a drag continues only while the same drag sends steps
     let drag_key = match &cmd {
         Cmd::MoveFace { drag: Some(k), .. } | Cmd::MoveVertices { drag: Some(k), .. } | Cmd::ExtrudeFace { drag: Some(k), .. } | Cmd::AddVertex { drag: Some(k), .. } => Some(k.clone()),
@@ -1044,7 +1088,15 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             tx.set_brush(id, nb);
             tx.commit(h);
         }
-        Cmd::MoveVertices { picks, delta, drag } => {
+        Cmd::Triangulate { brushes } => {
+            let bs = bids(&brushes);
+            need_brushes(d, &bs)?;
+            let made = history::cmd_triangulate(d, h, &bs)?;
+            let new: Vec<u64> = made.iter().filter(|id| !bs.contains(id)).map(|id| id.0).collect();
+            note = Some(crate::i18n::Msg::plural("tools.editor.triangulatedInto", "Made {{count}} valid brush.", "Made {{count}} valid brushes.").count(made.len()).en());
+            created.0.extend(new);
+        }
+        Cmd::MoveVertices { picks, delta, drag, invalid } => {
             if picks.is_empty() {
                 return Err(crate::i18n::Msg::new("editor.vertex.pickSomeCornersFirst", "Pick some corners first.").en().into());
             }
@@ -1075,7 +1127,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
                 tx = tx.merge_key(k);
             }
             for (id, pts) in &by_brush {
-                tx.set_brush(*id, vertex::move_vertices(&base[id], pts, delta)?);
+                tx.set_brush(*id, if invalid { vertex::move_vertices_or_bend(&base[id], pts, delta)? } else { vertex::move_vertices(&base[id], pts, delta)? });
             }
             tx.commit(h);
         }
@@ -1749,6 +1801,13 @@ enum Pick {
     Fgd,
     /// P5: a leak line from another compile
     Pointfile,
+    /// 2.0: a picture behind a flat view
+    Background,
+    /// 2.0: a compiled map's portal file
+    Portals,
+    /// 2.0: the map as a Hammer .rmf / a J.A.C.K. .jmf
+    ExportRmf,
+    ExportJmf,
 }
 
 /// Parity A: a folder from the system dialog (Export…); None when cancelled. Test builds answer
@@ -1775,7 +1834,7 @@ fn dialog(st: &Shared, kind: Pick, name: &str) -> Result<Option<PathBuf>, String
     #[cfg(test)]
     {
         // (save dialogs can answer elsewhere, so a test can import a file and save a project)
-        let save = matches!(kind, Pick::SaveProject | Pick::ExportMap);
+        let save = matches!(kind, Pick::SaveProject | Pick::ExportMap | Pick::ExportRmf | Pick::ExportJmf);
         if let Some(p) = save.then(|| std::env::var("LS_DEV_PICK_SAVE").ok()).flatten().or_else(|| std::env::var("LS_DEV_PICK").ok()) {
             return Ok(Some(PathBuf::from(p)));
         }
@@ -1788,9 +1847,13 @@ fn dialog(st: &Shared, kind: Pick, name: &str) -> Result<Option<PathBuf>, String
         Pick::SaveProject => d.set_title("Save the map project").set_file_name(format!("{name}.{PROJECT_EXT}")).add_filter("Loner-Strike map project", &[PROJECT_EXT]).blocking_save_file(),
         Pick::ExportMap => d.set_title("Export a .map file").set_file_name(format!("{name}.map")).add_filter("Map source (.map: TrenchBroom, Hammer, J.A.C.K.)", &["map"]).blocking_save_file(),
         Pick::ExportPrefab => d.set_title("Save the prefab package").set_file_name(format!("{name}.zip")).add_filter("Prefab package", &["zip"]).blocking_save_file(),
-        Pick::ImportPrefab => d.set_title("Add a prefab").add_filter("Prefab package or .map", &["zip", "rar", "7z", "map"]).blocking_pick_file(),
+        Pick::ImportPrefab => d.set_title("Add a prefab").add_filter("Prefab package, .map, or Hammer / J.A.C.K. prefabs", &["zip", "rar", "7z", "map", "ol", "jol", "rmf", "jmf"]).blocking_pick_file(),
         Pick::Fgd => d.set_title("Choose an entity definition file").add_filter("Entity definitions (FGD)", &["fgd"]).blocking_pick_file(),
         Pick::Pointfile => d.set_title("Load a leak line").add_filter("Leak line (pointfile)", &["lin", "pts"]).blocking_pick_file(),
+        Pick::Background => d.set_title("Pick a picture to show behind the view").add_filter("Picture", &["png", "jpg", "jpeg", "bmp", "tga", "webp"]).blocking_pick_file(),
+        Pick::Portals => d.set_title("Load a portal file").add_filter("Portal file (.prt)", &["prt"]).blocking_pick_file(),
+        Pick::ExportRmf => d.set_title("Export for Hammer").set_file_name(format!("{name}.rmf")).add_filter("Hammer map (.rmf)", &["rmf"]).blocking_save_file(),
+        Pick::ExportJmf => d.set_title("Export for J.A.C.K.").set_file_name(format!("{name}.jmf")).add_filter("J.A.C.K. map (.jmf)", &["jmf"]).blocking_save_file(),
     };
     match picked {
         None => Ok(None),
@@ -2375,6 +2438,8 @@ fn settings_json(d: &MapDocument) -> Value {
         "visSets": e.vis_sets.iter().map(|v| json!({"name": v.name, "brushes": v.brushes.iter().map(|b| b.0).collect::<Vec<_>>(), "entities": v.entities.iter().map(|x| x.0).collect::<Vec<_>>()})).collect::<Vec<_>>(),
         "cordon": {"boxes": e.cordon.boxes, "on": e.cordon.on, "seal": if e.cordon.seal == "black" { "black" } else { "sky" }, "keepLights": e.cordon.keep_lights},
         "mapName": e.map_name,
+        // 2.0: the flat views' background pictures (each picture is fetched by its key)
+        "backgrounds": extras::backgrounds_json(d),
     })
 }
 
@@ -2387,6 +2452,8 @@ fn settings_json(d: &MapDocument) -> Value {
 struct WaitQ {
     wait: Option<u64>,
     doc: Option<u64>,
+    /// 2.0: the view settings' seq the page has: answers when they change too
+    view: Option<u64>,
 }
 
 // Parity A (QA4 area A, idle traffic): 55 s, under WebKit's 60 s request timeout; with the
@@ -2394,7 +2461,7 @@ struct WaitQ {
 const STATE_WAIT: Duration = Duration::from_secs(55);
 
 async fn api_state(Extension(ed): Extension<Ed>, q: Option<Query<WaitQ>>) -> Response {
-    if let Some(Query(WaitQ { wait: Some(rev), doc })) = q {
+    if let Some(Query(WaitQ { wait: Some(rev), doc, view })) = q {
         let until = std::time::Instant::now() + STATE_WAIT;
         loop {
             // (never queue behind a long command: a busy lock is "not yet")
@@ -2405,7 +2472,7 @@ async fn api_state(Extension(ed): Extension<Ed>, q: Option<Query<WaitQ>>) -> Res
             };
             match now {
                 Some(None) => return Json(json!({"error": NO_DOC})).into_response(),
-                Some(Some((id, r, st))) if r != rev || doc.is_some_and(|d| d != id) || std::time::Instant::now() >= until => return Json(st).into_response(),
+                Some(Some((id, r, st))) if r != rev || doc.is_some_and(|d| d != id) || view.is_some_and(|v| v != extras::view().seq) || std::time::Instant::now() >= until => return Json(st).into_response(),
                 _ => {}
             }
             if std::time::Instant::now() >= until {
@@ -2748,6 +2815,7 @@ fn routes_with(ed: Ed) -> Router<Shared> {
         .merge(bottest::routes()) // Try it with bots
         .merge(ramps::routes()) // surf ramps
         .merge(parity::routes()) // 2.0 (editor parity)
+        .merge(extras::routes()) // 2.0 (editor extras)
         .layer(Extension(ed))
 }
 
@@ -2796,7 +2864,7 @@ pub fn routes_in(dir: PathBuf) -> Router<Shared> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// The words passed as {{what}}: each has a key (tools.editor.what.*), so the panel shows it translated.
@@ -2867,18 +2935,18 @@ mod tests {
 
     static NEXT_T: AtomicU64 = AtomicU64::new(0);
 
-    struct T {
-        st: Shared,
-        ed: Ed,
+    pub(crate) struct T {
+        pub(crate) st: Shared,
+        pub(crate) ed: Ed,
     }
 
     impl T {
-        fn new() -> T {
+        pub(crate) fn new() -> T {
             let dir = std::env::temp_dir().join(format!("ls-editor-t-{}-{}", std::process::id(), NEXT_T.fetch_add(1, Ordering::Relaxed)));
             let _ = std::fs::remove_dir_all(&dir);
             T { st: state(), ed: Arc::new(Editor::with_dir(dir)) }
         }
-        async fn raw(&self, method: &str, uri: &str, body: Option<Value>, panel: bool) -> (StatusCode, Vec<u8>) {
+        pub(crate) async fn raw(&self, method: &str, uri: &str, body: Option<Value>, panel: bool) -> (StatusCode, Vec<u8>) {
             let mut req = Request::builder().method(method).uri(uri).header("host", "127.0.0.1:8027");
             if panel {
                 req = req.header("x-panel", "1");
@@ -2894,20 +2962,20 @@ mod tests {
             let status = res.status();
             (status, axum::body::to_bytes(res.into_body(), 64 << 20).await.unwrap().to_vec())
         }
-        async fn get(&self, uri: &str) -> Value {
+        pub(crate) async fn get(&self, uri: &str) -> Value {
             let (s, b) = self.raw("GET", uri, None, false).await;
             assert_eq!(s, StatusCode::OK, "{uri}");
             serde_json::from_slice(&b).unwrap()
         }
-        async fn post(&self, uri: &str, body: Value) -> Value {
+        pub(crate) async fn post(&self, uri: &str, body: Value) -> Value {
             let (s, b) = self.raw("POST", uri, Some(body), true).await;
             assert_eq!(s, StatusCode::OK, "{uri}: {}", String::from_utf8_lossy(&b));
             serde_json::from_slice(&b).unwrap()
         }
-        async fn cmd(&self, body: Value) -> Value {
+        pub(crate) async fn cmd(&self, body: Value) -> Value {
             self.post("/api/tools/editor/cmd", body).await
         }
-        async fn meshes(&self, doc: u64, since: Option<u64>) -> (Value, HashMap<String, Vec<u8>>) {
+        pub(crate) async fn meshes(&self, doc: u64, since: Option<u64>) -> (Value, HashMap<String, Vec<u8>>) {
             let q = since.map(|s| format!("&since={s}")).unwrap_or_default();
             let (s, b) = self.raw("GET", &format!("/api/tools/editor/meshes?doc={doc}{q}"), None, false).await;
             assert_eq!(s, StatusCode::OK);

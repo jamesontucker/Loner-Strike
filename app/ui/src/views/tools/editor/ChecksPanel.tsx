@@ -37,6 +37,7 @@ const groupOf = (i: Issue) => GROUP_OF.get(i.code) ?? (i.code.startsWith("kit-")
 /** a fix's button, by its id (the text in the current language) */
 const FIX_KEY: Record<string, string> = {
   "delete-brush": "deleteBrush",
+  triangulate: "triangulate", // 2.0: invalid solids split into valid brushes
   "to-world": "toWorld",
   "delete-entity": "deleteEntity",
   "clear-target": "clearTarget",

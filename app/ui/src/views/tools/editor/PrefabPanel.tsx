@@ -81,6 +81,9 @@ export function PrefabPanel() {
     // P5: an update of one you have (same source) waits below for a yes; one with a borrowed id is a copy
     if (r.prefabs?.length) toast(r.wads?.length ? tr("editor:prefabPanel.addedWithWads", { names: r.prefabs.join(", "), wads: r.wads.join(", ") }) : tr("editor:prefabPanel.added", { names: r.prefabs.join(", ") }));
     for (const c of r.copies ?? []) toast(c);
+    // 2.0: Hammer / J.A.C.K. libraries: invalid solids triangulated, prefabs that couldn't be read
+    for (const n of r.notes ?? []) toast(n);
+    if (r.skipped?.length) toast(tr("editor:prefabPanel.someSkipped", { list: r.skipped.slice(0, 4).join("; ") }), true);
     if (r.waiting?.length) toast(tr("editor:prefabPanel.aNewerIsWaitingBelow", { name: r.waiting.join(", ") }));
     bump();
   };

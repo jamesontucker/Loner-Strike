@@ -31,3 +31,36 @@ M (a few days), L (a week or more).
 7. path_corner tools, then compile profiles, then linked groups (L).
 
 (The user approved 1-6 on 2026-11-13; they're being built in that order.)
+
+## 2.0 extras (2026-12-16, branch editor-extras-120)
+
+Approved by the user: triangulate, .prt view, background image, animated texture preview, rescale on
+replace, .ol/.rmf prefab import, .rmf/.jmf export. (Several maps open and linked groups are out.)
+
+- **Triangulate** (`editor/triangulate.rs`): an invalid solid is a brush with `shape` (each face's
+  corners as the editor that made it drew them; `faces` keep a plane each, what Hammer writes to a
+  .map). They come from .rmf/.jmf imports (corners off flat by more than 0.25 units, or a dent) and
+  from the Vertex tool with "Allow invalid solids" (J.A.C.K.'s way). Checks (bad-brush, "Invalid
+  solid") offers Triangulate first, Delete second; Brush > Triangulate invalid solids; the Vertex
+  tool's button; MCP editor_triangulate. Bent faces are cut into triangles (folds turned convex),
+  the solid's box is cut by its own face planes (a solid BSP, cell budget 4096), inside cells kept,
+  touching cells joined while the union stays convex. Limits: 128 faces, 64 corners a face, 512 in
+  all (real maps' biggest: 19 / 16 / 96). Plane tools (clip, carve, hollow, push/pull, merge, snap)
+  refuse an invalid solid until it's triangulated; moves, turns and copies carry its corners.
+- **.rmf/.jmf export** (`editor/rmfwrite.rs`): File > Export for Hammer / J.A.C.K.; MCP
+  editor_export. Hammer keeps one visgroup per object (the first; noted), values up to 254 bytes
+  (noted); TrenchBroom layers become visgroups. `real_maps_round_trip` (ignored; LS_TEST_MAPS_DIR)
+  checks import(export(x)) == x on real sources.
+- **Prefab libraries** (`editor/ol.rs`): Hammer .ol and J.A.C.K. .jol, and a whole .rmf/.jmf, via
+  Prefabs > Add from a file. Directory checked first (inside the file, no overlaps, total no bigger
+  than the file), 200 prefabs at most, one held at a time; invalid solids triangulated on the way in.
+- **Rescale on replace** (`bulk::rescale`): Find and replace's "Keep the texture's size on the face";
+  MCP editor_replace `rescale`.
+- **Background pictures** (`tools/editor/extras.rs`, `BackgroundPictures.tsx`): View > Background
+  pictures…, one per flat view, saved in the project (re-encoded PNG/JPEG, served only as an image
+  with nosniff and a sandbox CSP), settings undoable. MCP editor_background.
+- **Portals** (`extras.rs`, `PortalLayer.tsx`): the compile hands its .prt over after BSP; Map >
+  Load a portal file / Show or hide portals; MCP editor_portals (summary, or near a point).
+- **Animated textures** (`textureAnim.ts`, `MapMaterials.setFrames`): +0..+9 play at 10 a second,
+  View > Show toggled textures (+A) swaps to the +a..+j set. View settings live in the app
+  (`/api/tools/editor/view`, MCP editor_view) so an agent's change shows at once.

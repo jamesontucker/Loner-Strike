@@ -1048,6 +1048,31 @@ const TERRAIN_ROUTES: [(&str, &str); 7] = [
     ("POST", "/api/tools/editor/terrain/import"),
 ];
 
+/// 2.0 (editor extras): reads are plain reads; edits are plain changes (undoable, or only what the
+/// views show, or a file the person picks in a save dialog), and every new tool is there.
+#[test]
+fn editor_extras_routes_and_tools() {
+    for (m, p) in [("GET", "/api/tools/editor/portals"), ("GET", "/api/tools/editor/view"), ("GET", "/api/tools/editor/animated"), ("GET", "/api/tools/editor/background/0123456789abcdef")] {
+        assert_eq!(routes::policy(m, p, &json!({})), routes::Policy::Read, "{m} {p}");
+    }
+    for p in ["/api/tools/editor/background", "/api/tools/editor/view", "/api/tools/editor/portals/load", "/api/tools/editor/export-other"] {
+        assert_eq!(routes::policy("POST", p, &json!({})), routes::Policy::Change, "{p}");
+    }
+    // (forgetting the portals asks, as the leak line's clear does)
+    assert!(matches!(routes::policy("POST", "/api/tools/editor/portals/clear", &json!({})), routes::Policy::Ask(_)));
+    let tools = super::catalog::specs();
+    for (name, read) in [("editor_portals", true), ("editor_animated", true), ("editor_triangulate", false), ("editor_background", false), ("editor_view", false), ("editor_export", false)] {
+        let s = tools.iter().find(|s| s.name == name).unwrap_or_else(|| panic!("{name}"));
+        assert_eq!(matches!(s.kind, super::catalog::Kind::Read), read, "{name}");
+        assert!(s.description.len() > 80, "{name} says what it does");
+    }
+    // the vertex tool and replace take the new settings
+    let v = tools.iter().find(|s| s.name == "editor_vertices").unwrap();
+    assert!((v.schema)().to_string().contains("allow_invalid"));
+    let r = tools.iter().find(|s| s.name == "editor_replace").unwrap();
+    assert!((r.schema)().to_string().contains("rescale"));
+}
+
 /// Every route in the source is listed in routes.rs (or deliberately left out): run it after
 /// adding routes, `cargo test mcp_route_coverage -- --ignored --nocapture`.
 #[test]

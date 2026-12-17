@@ -41,6 +41,8 @@ import { FrameTimeReadout } from "./FrameTime"; // MCP: frame-time readout
 import { useHintKeys } from "./HintsDock"; // the Hint tool: its panel and keys
 import { ClipText } from "../common/ClipText";
 import { ParityDialogs } from "./ParityPanels"; // 2.0 (editor parity)
+import { useExtras } from "./extrasStore"; // 2.0 (editor extras)
+import { BackgroundDialog } from "./BackgroundPictures"; // 2.0 (editor extras)
 
 type Tab = "inspect" | "outline" | "textures" | "library" | "checks" | "compile" | "project" | "history" | "content"; // P5: project, history, content
 
@@ -279,6 +281,7 @@ function Editor({ replace }: { replace: (w: Pick) => Promise<void> }) {
       </div>
       <Dialogs />
       <ParityDialogs /> {/* 2.0 (editor parity): decals, sky box, texture lights */}
+      <BackgroundDialog /> {/* 2.0 (editor extras): pictures behind the flat views */}
       <DockFloats />
       <DockDropZones />
     </div>
@@ -515,7 +518,7 @@ function useKeys(replace: (w: Pick) => Promise<void>) {
       if (s.tool === "vertex" && s.verts.length) {
         e.preventDefault();
         const d = n.map((x) => x * s.grid);
-        void s.cmd({ op: "move_vertices", picks: s.verts.map((v) => [v.brush, v.p]), delta: d }).then((r) => {
+        void s.cmd({ op: "move_vertices", picks: s.verts.map((v) => [v.brush, v.p]), delta: d, invalid: useExtras.getState().allowInvalid }).then((r) => {
           if (!r.error) useEditor.setState({ verts: s.verts.map((v) => ({ brush: v.brush, p: v.p.map((x, i) => x + d[i]) as typeof v.p })) });
         });
         return;

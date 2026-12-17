@@ -281,7 +281,10 @@ export function SkyBackdrop() {
     m.side = THREE.BackSide;
     m.depthWrite = false;
     m.depthTest = false;
-    const box = new THREE.Mesh(new THREE.BoxGeometry(30000, 30000, 30000), m);
+    // (a unit box, sized each frame to sit well inside the camera's near and far planes: at a
+    // fixed 30000 its corners, 26000 away, were past the 3D view's far plane (20000), so looking
+    // toward a corner of the box (the usual three-quarter look down) cut a triangle out of the sky)
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), m);
     box.renderOrder = -10;
     box.frustumCulled = false;
     box.raycast = () => null;
@@ -299,6 +302,12 @@ export function SkyBackdrop() {
     mesh.geometry.dispose();
     (mesh.material as THREE.Material).dispose();
   }, [mesh]);
-  useFrame(() => mesh.position.copy(camera.position));
+  useFrame(() => {
+    mesh.position.copy(camera.position);
+    // half a side = a quarter of the far distance: corners at 0.43 x far, faces past 4 x near
+    const c = camera as THREE.PerspectiveCamera;
+    const half = Math.max((c.near || 1) * 4, (c.far || 20000) * 0.25);
+    if (mesh.scale.x !== half * 2) mesh.scale.setScalar(half * 2);
+  });
   return <primitive object={mesh} />;
 }

@@ -46,6 +46,22 @@ function FindReplace({ onClose }: { onClose: () => void }) {
   const [whole, setWhole] = useState(true);
   const [mcase, setCase] = useState(false);
   const [inSel, setInSel] = useState(false);
+  // 2.0 (J.A.C.K.'s rescale): a texture of another size keeps the old one's size on the face
+  const [rescale, setRescale] = useState(() => {
+    try {
+      return localStorage.getItem("ls.editor.replaceRescale") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const keepRescale = (on: boolean) => {
+    setRescale(on);
+    try {
+      localStorage.setItem("ls.editor.replaceRescale", on ? "1" : "0");
+    } catch {
+      /* not kept */
+    }
+  };
   const [found, setFound] = useState<Found | null>(null);
   const [busy, setBusy] = useState<"find" | "replace" | null>(null);
   const hasSel = useEditor((s) => s.sel.brushes.length + s.sel.entities.length > 0);
@@ -60,7 +76,7 @@ function FindReplace({ onClose }: { onClose: () => void }) {
   useEffect(() => setFound(null), [field, find, key, whole, mcase, inSel]);
   const spec = (): FindSpec => {
     const ids = selectionIds();
-    return { field, find: find.trim(), replace: rep.trim(), key: field === "value" && key.trim() ? key.trim() : null, whole, case: mcase, brushes: inSel ? ids.brushes : null, entities: inSel ? ids.entities : null };
+    return { field, find: find.trim(), replace: rep.trim(), key: field === "value" && key.trim() ? key.trim() : null, whole, case: mcase, brushes: inSel ? ids.brushes : null, entities: inSel ? ids.entities : null, rescale: field === "texture" && rescale };
   };
   const doFind = async () => {
     setBusy("find");
@@ -125,6 +141,11 @@ function FindReplace({ onClose }: { onClose: () => void }) {
           <label className="editor-check" title={hasSel ? "" : tr("editor:p5Dialogs.pickSomethingFirst2")}>
             <input type="checkbox" checked={inSel && hasSel} disabled={!hasSel} onChange={(e) => setInSel(e.target.checked)} /> {tr("editor:p5Dialogs.onlyInWhatsPicked")}
           </label>
+          {field === "texture" && (
+            <label className="editor-check" title={tr("editor:p5Dialogs.rescaleTip")}>
+              <input type="checkbox" data-testid="replace-rescale" checked={rescale} onChange={(e) => keepRescale(e.target.checked)} /> {tr("editor:p5Dialogs.rescale")}
+            </label>
+          )}
         </div>
       </div>
       {found && (

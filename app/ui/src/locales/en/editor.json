@@ -108,7 +108,8 @@
       "placeLight": "Place a light",
       "placeHostage": "Place a hostage",
       "placeVip": "Place the VIP start",
-      "fix": "Fix"
+      "fix": "Fix",
+      "triangulate": "Triangulate"
     },
     "level": {
       "error": "Problem",
@@ -1352,7 +1353,9 @@
       "turn": "Turn",
       "stretch": "Stretch"
     },
-    "replaced": "Done."
+    "replaced": "Done.",
+    "rescale": "Keep the texture's size on the face (rescale)",
+    "rescaleTip": "A new texture of another size gets the old one's size and place on each face, as J.A.C.K.'s rescale does (a 128 x 128 texture put over a 64 x 64 one isn't drawn half as big). Off: it's drawn at its own size."
   },
   "prefabPanel": {
     "searchPrefabs": "Search prefabs",
@@ -1425,7 +1428,8 @@
     "packingName": "Packing {{name}}…",
     "updateName": "Update {{name}}",
     "updatedName": "Updated {{name}}.",
-    "deleteAsk": "Delete…"
+    "deleteAsk": "Delete…",
+    "someSkipped": "Not added: {{list}}"
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project",
@@ -1535,7 +1539,13 @@
     "merging": "Merging…",
     "mergeCorners": "Merge corners",
     "thePickedCorners": "The picked corners of a brush become one corner, at their middle (dropping a corner on another merges them too)",
-    "keyDragToSplit": "{{key}}-drag an edge or face middle to split it."
+    "keyDragToSplit": "{{key}}-drag an edge or face middle to split it.",
+    "allowInvalid": "Allow invalid solids",
+    "allowInvalidTip": "As in J.A.C.K.: a corner move that bends a face or dents the brush is done anyway. The brush is then an invalid solid (Checks shows it) until you Triangulate it, or move its corners back so its faces are flat and it's convex.",
+    "triangulate": "Triangulate",
+    "triangulateTip": "Split the picked invalid solid into valid brushes that fill the same shape (one undo step)",
+    "triangulateNone": "Pick an invalid solid first (a brush whose faces aren't flat or that isn't convex)",
+    "triangulating": "Triangulating…"
   },
   "commands": {
     "lockedItCantBePicked": "Locked: it can't be picked in the views until you unlock it (Outline, or Shift+L for all).",
@@ -2085,8 +2095,61 @@
     "onTheFloorAlready": "It's on the floor already."
   },
   "extras": {
-    "dropItOnTheMap": "Drop it on the map in the view.",
-    "modesKitIsntInstalled": "That mode's kit isn't installed any more."
+    "portalsLoaded": "{{count}} portals between {{leafs}} leaves from {{file}}.",
+    "noInvalidPicked": "There's no invalid solid to triangulate: pick one (Checks lists them).",
+    "waitForTheFile": "Wait for the file action that's running to finish.",
+    "exportingRmf": "Exporting for Hammer…",
+    "exportingJmf": "Exporting for J.A.C.K.…",
+    "exported": "Exported {{file}}.",
+    "bg": {
+      "title": "Background pictures",
+      "subtitle": "A picture behind a flat view to build over, like a floor plan or a screenshot. It's saved with the project and isn't part of the map.",
+      "footer": "Each change can be undone.",
+      "whichView": "Which view",
+      "view": {
+        "top": "Top",
+        "front": "Front",
+        "side": "Side"
+      },
+      "none": "The {{view}} view has no picture yet. Pick a PNG, JPEG, BMP, TGA or WebP file; it starts in the middle of the map, 1 unit a pixel, half see-through.",
+      "load": "Pick a picture…",
+      "loading": "Loading…",
+      "picture": "Picture",
+      "size": "{{w}} x {{h}} pixels, {{uw}} x {{uh}} units",
+      "scale": "Units per pixel",
+      "scaleHint": "How many map units one picture pixel covers. A plan drawn at 1 pixel = 8 units needs 8.",
+      "opacity": "Strength",
+      "opacityHint": "How solid the picture is: 0% can't be seen, 100% is solid.",
+      "middle": "Middle {{axis}}",
+      "middleHint": "Where the picture's middle is, in map units.",
+      "show": "Show it",
+      "saving": "Saving…",
+      "change": "Change picture…",
+      "remove": "Remove",
+      "badNumber": "Type a number from {{min}} to {{max}}.",
+      "couldntRead": "That file couldn't be read."
+    },
+    "cmd": {
+      "exportRmf": "Export for Hammer (.rmf)…",
+      "exportRmfHint": "Brushes, entities, groups and visgroups for Hammer 3.4/3.5 (J.A.C.K. opens it too)",
+      "exportJmf": "Export for J.A.C.K. (.jmf)…",
+      "exportJmfHint": "Brushes, entities, groups and every visgroup, for J.A.C.K.",
+      "triangulate": "Triangulate invalid solids",
+      "triangulateHint": "Split the picked invalid solids (or every one in the map) into valid brushes",
+      "triangulateNeeds": "There are no invalid solids in the map.",
+      "backgrounds": "Background pictures…",
+      "backgroundsHint": "A picture behind the Top, Front or Side view to build over",
+      "animate": "Animate textures on/off",
+      "animateHint": "Textures named +0name, +1name… play in the views as in the game",
+      "toggled": "Show toggled textures (+A) on/off",
+      "toggledHint": "What buttons, doors and walls show once they're used (+aname textures)",
+      "portals": "Show or hide portals",
+      "portalsHint": "The last compile's portals: the openings VIS works with (many small ones mean slow VIS)",
+      "loadPortals": "Load a portal file (.prt)…",
+      "loadPortalsHint": "A .prt from a compile done somewhere else",
+      "clearPortals": "Forget the portals",
+      "noPortals": "No portals yet: compile the map, or load a .prt."
+    }
   },
   "cheatSheet": {
     "fixed": {

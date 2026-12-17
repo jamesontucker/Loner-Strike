@@ -82,6 +82,14 @@ pub struct Brush {
     /// Terrain: which piece of its group's terrain it is (see `terrain.rs`)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub terrain: Option<super::terrain::TerrainPart>,
+    /// 2.0 (Triangulate): an invalid solid, as the editor that made it drew it: each face's
+    /// corners (one list per face, same order as `faces`, counter-clockwise seen from outside)
+    /// when some face isn't flat or the solid isn't convex (vertex editing in J.A.C.K. or
+    /// Hammer, or here with "Allow invalid solids"). The views draw these corners; `faces` hold
+    /// a plane per face (what Hammer writes into a .map). Triangulate splits it into valid
+    /// brushes (`editor::triangulate`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shape: Option<Vec<Vec<Vec3>>>,
 }
 
 /// An entity's key-values, in file order. `classname` is one of them.
@@ -245,6 +253,108 @@ pub struct EditorSettings {
     /// remix is published
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remix_of: Option<RemixCredit>,
+    /// 2.0 (J.A.C.K.'s background image): a picture behind each flat view (a floor plan, a
+    /// screenshot to trace), with its place, size and strength. Changes are undoable.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub backgrounds: Vec<Background>,
+    /// 2.0: the pictures those use, by `Picture::key` (kept with the project, so it opens with
+    /// them anywhere; pictures no background uses any more are left out when it's saved)
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub pictures: BTreeMap<String, Picture>,
+}
+
+/// 2.0: a picture behind a flat view (Top, Front or Side).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Background {
+    /// "top", "front" or "side"
+    pub view: String,
+    /// the picture (`EditorSettings::pictures`)
+    pub picture: String,
+    /// map units per picture pixel
+    pub scale: f64,
+    /// where the picture's middle is, in the view's own across and up coordinates (Top: x y;
+    /// Front: x z; Side: y z)
+    pub offset: [f64; 2],
+    /// 0 (not seen) to 1 (solid)
+    pub opacity: f64,
+    /// shown or not (it keeps its settings while hidden)
+    #[serde(default = "shown")]
+    pub visible: bool,
+}
+
+fn shown() -> bool {
+    true
+}
+
+/// 2.0: a picture kept in the project (a PNG or JPEG, at most `MAX_PICTURE_SIDE` pixels a side).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Picture {
+    /// the file's name when it was loaded (for people)
+    pub name: String,
+    /// "image/png" or "image/jpeg"
+    pub mime: String,
+    pub width: u32,
+    pub height: u32,
+    /// the file, base64
+    pub data: String,
+}
+
+/// 2.0: the biggest a background picture is kept (bigger ones are scaled down).
+pub const MAX_PICTURE_SIDE: u32 = 4096;
+/// The biggest picture file read (a photo of a floor plan, a screenshot).
+pub const MAX_PICTURE_FILE: usize = 32 << 20;
+
+impl Picture {
+    /// A picture as the project keeps it, from any picture file: decoded (PNG, JPEG, BMP, TGA,
+    /// WebP; the size checked from its header first), scaled down to `MAX_PICTURE_SIDE`, and
+    /// written again as a plain PNG (when it has see-through parts) or JPEG. Nothing of the
+    /// original file is kept, so what's stored is always a real image of its stated type (a
+    /// shared project can't carry a page or a script dressed as a picture).
+    pub fn from_bytes(bytes: &[u8], name: &str) -> Result<Picture, String> {
+        if bytes.len() > MAX_PICTURE_FILE {
+            return Err(crate::i18n::Msg::new("tools.editor.extras.pictureTooBig", "That picture is too big (over 32 MB).").en());
+        }
+        let not = || crate::i18n::Msg::new("tools.editor.extras.notAPicture", "That isn't a picture this editor can read (PNG, JPEG, BMP, TGA or WebP).").en();
+        let img = crate::caps::decode_picture(bytes, None, 16384)
+            .or_else(|e| if e.contains("too big") { Err(e) } else { crate::caps::decode_picture(bytes, Some(image::ImageFormat::Tga), 16384) })
+            .map_err(|e| if e.contains("too big") { e } else { not() })?;
+        let img = if img.width() > MAX_PICTURE_SIDE || img.height() > MAX_PICTURE_SIDE { img.resize(MAX_PICTURE_SIDE, MAX_PICTURE_SIDE, image::imageops::FilterType::Triangle) } else { img };
+        let (w, h) = (img.width(), img.height());
+        if w == 0 || h == 0 {
+            return Err(not());
+        }
+        let rgba = img.to_rgba8();
+        let alpha = rgba.pixels().any(|p| p.0[3] < 255);
+        let mut out = std::io::Cursor::new(Vec::new());
+        let mime = if alpha {
+            rgba.write_to(&mut out, image::ImageFormat::Png).map_err(|e| e.to_string())?;
+            "image/png"
+        } else {
+            let rgb = img.to_rgb8();
+            image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, 90).encode_image(&rgb).map_err(|e| e.to_string())?;
+            "image/jpeg"
+        };
+        let name: String = name.rsplit(['/', '\\']).next().unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect();
+        use base64::Engine;
+        Ok(Picture { name, mime: mime.into(), width: w, height: h, data: base64::engine::general_purpose::STANDARD.encode(out.into_inner()) })
+    }
+
+    /// The picture's bytes when they're what it says: a PNG or a JPEG (by its type and its
+    /// first bytes). None for anything else.
+    pub fn image_bytes(&self) -> Option<(&'static str, Vec<u8>)> {
+        use base64::Engine;
+        let b = base64::engine::general_purpose::STANDARD.decode(self.data.as_bytes()).ok()?;
+        match self.mime.as_str() {
+            "image/png" if b.starts_with(b"\x89PNG\r\n\x1a\n") => Some(("image/png", b)),
+            "image/jpeg" if b.starts_with(&[0xFF, 0xD8, 0xFF]) => Some(("image/jpeg", b)),
+            _ => None,
+        }
+    }
+}
+
+/// A picture key as this editor makes them (16 hex digits); a file's other keys are dropped.
+pub fn valid_picture_key(k: &str) -> bool {
+    !k.is_empty() && k.len() <= 32 && k.bytes().all(|c| c.is_ascii_hexdigit())
 }
 
 /// P5: where a remixed map came from: the community creation's GameBanana page, its name and
@@ -362,6 +472,38 @@ impl Default for MapDocument {
 }
 
 impl MapDocument {
+    /// 2.0: background pictures from a file are decoded and written again (`Picture::from_bytes`):
+    /// one that isn't a real picture, or has a key this editor doesn't make, is dropped with the
+    /// backgrounds that show it. Run when a project is read.
+    pub fn sanitize_pictures(&mut self) {
+        // (one background per view at most, and only the pictures they use)
+        let mut views: Vec<String> = Vec::new();
+        self.editor.backgrounds.retain(|b| {
+            let ok = ["top", "front", "side"].contains(&b.view.as_str()) && !views.contains(&b.view);
+            if ok {
+                views.push(b.view.clone());
+            }
+            ok
+        });
+        let old = std::mem::take(&mut self.editor.pictures);
+        for (k, p) in old {
+            if !valid_picture_key(&k) || !self.editor.backgrounds.iter().any(|b| b.picture == k) || p.data.len() > MAX_PICTURE_FILE / 3 * 4 + 4 {
+                continue;
+            }
+            use base64::Engine;
+            let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(p.data.as_bytes()) else { continue };
+            if let Ok(clean) = Picture::from_bytes(&bytes, &p.name) {
+                self.editor.pictures.insert(k, clean);
+            }
+        }
+        let pics = &self.editor.pictures;
+        self.editor.backgrounds.retain(|b| pics.contains_key(&b.picture) && ["top", "front", "side"].contains(&b.view.as_str()) && b.scale.is_finite() && b.scale > 0.0 && b.offset.iter().all(|x| x.is_finite()));
+        for b in &mut self.editor.backgrounds {
+            b.opacity = if b.opacity.is_finite() { b.opacity.clamp(0.0, 1.0) } else { 0.5 };
+            b.scale = b.scale.clamp(0.01, 64.0);
+        }
+    }
+
     pub fn new() -> MapDocument {
         MapDocument {
             version: DOC_VERSION,
@@ -444,17 +586,64 @@ impl MapDocument {
         if let Some(o) = v.as_object_mut() {
             o.insert("saved_by".into(), serde_json::Value::String(crate::compat::APP_VERSION.into()));
         }
+        // 2.0: only the background pictures a view still uses go into the file (an undone one
+        // stays in memory for redo)
+        if let Some(p) = v.get_mut("editor").and_then(|e| e.get_mut("pictures")).and_then(|p| p.as_object_mut()) {
+            p.retain(|k, _| self.editor.backgrounds.iter().any(|b| &b.picture == k));
+            if p.is_empty() {
+                if let Some(e) = v.get_mut("editor").and_then(|e| e.as_object_mut()) {
+                    e.remove("pictures");
+                }
+            }
+        }
         serde_json::to_string_pretty(&v).unwrap_or_default()
     }
 
     pub fn from_json(s: &str) -> Result<MapDocument, String> {
-        let raw: serde_json::Value = serde_json::from_str(s).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsntValid", "This project file isn't valid JSON: {{reason}}").arg("reason", &e).en())?;
+        Self::from_json_with(s, true)
+    }
+
+    /// 2.0: a project from somewhere else (a community package to remix, projects read only for
+    /// their entities): its background pictures aren't even decoded, just left out.
+    pub fn from_json_no_pictures(s: &str) -> Result<MapDocument, String> {
+        Self::from_json_with(s, false)
+    }
+
+    fn from_json_with(s: &str, pictures: bool) -> Result<MapDocument, String> {
+        let mut raw: serde_json::Value = serde_json::from_str(s).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsntValid", "This project file isn't valid JSON: {{reason}}").arg("reason", &e).en())?;
         let version = raw.get("version").and_then(|v| v.as_u64()).unwrap_or(0);
         if version == 0 {
             return Err(crate::i18n::Msg::new("editor.doc.thisDoesntLookLikeA", "This doesn't look like a Loner-Strike map project.").en().into());
         }
         if version > DOC_VERSION as u64 {
             return Err(crate::compat::newer("map project", raw.get("saved_by").and_then(|v| v.as_str())));
+        }
+        // 2.0: the background pictures, before anything is built from them: the backgrounds
+        // checked (at most one per view), only the pictures those use kept (none when not wanted),
+        // and each one's size checked before it's decoded (`sanitize_pictures` does that)
+        if let Some(ed) = raw.get_mut("editor").and_then(|e| e.as_object_mut()) {
+            if !pictures {
+                ed.remove("pictures");
+                ed.remove("backgrounds");
+            } else {
+                let mut views: Vec<String> = Vec::new();
+                let mut used: Vec<String> = Vec::new();
+                if let Some(list) = ed.get_mut("backgrounds").and_then(|b| b.as_array_mut()) {
+                    list.retain(|b| {
+                        let view = b.get("view").and_then(|v| v.as_str()).unwrap_or("");
+                        let pic = b.get("picture").and_then(|v| v.as_str()).unwrap_or("");
+                        let ok = ["top", "front", "side"].contains(&view) && !views.iter().any(|v| v == view) && valid_picture_key(pic);
+                        if ok {
+                            views.push(view.to_string());
+                            used.push(pic.to_string());
+                        }
+                        ok
+                    });
+                }
+                if let Some(p) = ed.get_mut("pictures").and_then(|p| p.as_object_mut()) {
+                    p.retain(|k, v| used.contains(k) && v.get("data").and_then(|d| d.as_str()).is_some_and(|d| d.len() <= MAX_PICTURE_FILE / 3 * 4 + 4));
+                }
+            }
         }
         // Older versions would be upgraded here, one step at a time.
         let mut doc: MapDocument =
@@ -470,6 +659,14 @@ impl MapDocument {
             .max()
             .unwrap_or(0);
         doc.next_id = doc.next_id.max(max_id + 1);
+        doc.sanitize_pictures();
+        // 2.0: an invalid solid's corners must match its faces and stay within the limits
+        // (else it's read by its planes, as a .map would be)
+        for b in doc.brushes.values_mut() {
+            if b.shape.as_ref().is_some_and(|s| s.len() != b.faces.len() || super::geom::shape_too_big(s) || s.iter().flatten().any(|p| !p.is_finite())) {
+                b.shape = None;
+            }
+        }
         Ok(doc)
     }
 }

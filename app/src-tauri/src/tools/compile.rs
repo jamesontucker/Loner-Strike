@@ -2125,6 +2125,8 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
         // P5: past BSP without a leak: the old leak line is gone
         if stage == Stage::Bsp {
             super::editor::leak::set(None);
+            // 2.0: the portals VIS works from, for the editor's portal view (the file is cleaned up below)
+            super::editor::extras::from_compile(&base.with_extension("prt"));
         }
         done += stage.weight();
     }

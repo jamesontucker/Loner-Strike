@@ -218,7 +218,7 @@ fn parse_entities(text: &str) -> Result<Vec<RawEntity>, String> {
                             None => return Err(crate::i18n::Msg::new("editor.mapfile.fileEndsMiddleBrush", "The file ends in the middle of a brush.").en().into()),
                         }
                     }
-                    ent.brushes.push(Brush { faces, entity: None, group: None, terrain: None });
+                    ent.brushes.push(Brush { faces, entity: None, group: None, terrain: None, shape: None });
                 }
                 Some((Tok::Sym('}'), _)) => break,
                 Some((t, l)) => return Err(crate::i18n::Msg::new("editor.mapfile.lineUnexpectedInAnEntity", "Line {{line}}: unexpected {{found}} in an entity.").arg("line", &l).arg("found", &(describe(&t))).en()),
