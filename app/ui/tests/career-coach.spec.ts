@@ -174,3 +174,16 @@ test("half-time on the phone view of the overlay page (a preview with made-up no
   await expect(phone.locator("[data-half-notes] li")).toHaveCount(3);
   await shot(page, "half-phone");
 });
+
+test("a coach map answer the page can't draw: the notes stay, the map says it isn't there, nothing breaks", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.career.tab", "result"));
+  const f = fakes("after-match");
+  // (an older or broken answer: not the map's shape)
+  const handle = (path: string, post: boolean, body: unknown) => (path.includes("/coach-map/") ? { ok: true, map: "de_dust2" } : f.handle(path, post, body));
+  const { errors } = await open(page, { section: "career", handle });
+  const box = page.locator(".wk-coach-box");
+  await expect(box.locator(".cm-none")).toHaveText("The coach's map needs de_dust2 in your game.");
+  await expect(box.locator(".wk-coach li")).toHaveCount(3);
+  await expect(box.getByRole("button", { name: "Why you lost" })).toBeVisible();
+  expect(errors).toEqual([]);
+});

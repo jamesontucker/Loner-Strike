@@ -54,6 +54,12 @@ export function useNoteText() {
 
 type MapData = { ok?: boolean; error?: string; map: string; w: number; h: number; picture: string; dots: { round: number; t: number; fell: [number, number]; at: [number, number]; ours: boolean; of: string; by: string }[]; pins: { n: number; kind: string; at: [number, number] }[] };
 
+/** Whether the coach-map answer has everything the map draws (halftime.rs api_map) */
+const wholeMap = (d: unknown): d is MapData => {
+  const m = d as Partial<MapData> | null;
+  return !!m && typeof m.picture === "string" && typeof m.w === "number" && typeof m.h === "number" && Array.isArray(m.dots) && Array.isArray(m.pins);
+};
+
 /** The coach's map of a night: the map from above, your deaths (crosses), theirs (dots), and a
  *  numbered pin for each note about a place. `focus`: a note's rounds stand out. */
 export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: number[] | null }) {
@@ -65,7 +71,8 @@ export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: num
     setData(null);
     setFailed("");
     getJson<MapData>(`/api/career/${encodeURIComponent(c.id)}/coach-map/${encodeURIComponent(n.id)}`)
-      .then((d) => !gone && (d.error ? setFailed(d.error) : setData(d)))
+      // (only a whole answer is drawn: anything else, an older app's or a broken one, says the map isn't there)
+      .then((d) => !gone && (d?.error ? setFailed(d.error) : wholeMap(d) ? setData(d) : setFailed(t("map.noMap", { map: n.result?.map ?? n.map }))))
       .catch(() => !gone && setFailed(t("map.noMap", { map: n.result?.map ?? n.map })));
     return () => {
       gone = true;
