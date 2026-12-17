@@ -184,6 +184,30 @@ test("5. the sky box: picked from pictures, drawn in the 3D view", async ({ page
   await shot(page, "5-sky-in-3d");
 });
 
+test("5b. the sky box fills the 3D view looking down toward a corner of it (no triangle cut out)", async ({ page }) => {
+  // the usual three-quarter look down at open ground: the view faces a corner of the sky box, which
+  // used to reach past the far plane (a black triangle in the middle of the view)
+  await select(page, {});
+  await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/stores/tools.ts")).useTools.getState().look([2000, 0, 64], 800));
+  await idle(page);
+  await page.waitForTimeout(1200);
+  const px = await page.evaluate(() => {
+    const c = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0] as HTMLCanvasElement;
+    const r = c.getBoundingClientRect();
+    const pr = (document.querySelector(".ed-pane") as HTMLElement).getBoundingClientRect();
+    const t = document.createElement("canvas");
+    t.width = c.width;
+    t.height = c.height;
+    const g = t.getContext("2d")!;
+    g.drawImage(c, 0, 0);
+    const at = (fx: number, fy: number) => [...g.getImageData(Math.round((pr.left - r.left + pr.width * fx) * (c.width / r.width)), Math.round((pr.top - r.top + pr.height * fy) * (c.height / r.height)), 1, 1).data].slice(0, 3);
+    return [at(0.5, 0.5), at(0.5, 0.6), at(0.45, 0.55), at(0.55, 0.55)];
+  });
+  await shot(page, "5b-sky-corner");
+  // (the sky's own picture or its color there: never the empty, near-black background)
+  for (const p of px) expect(p[0] + p[1] + p[2], JSON.stringify(px)).toBeGreaterThan(40);
+});
+
 test("6. the texture browser's Used in this map filter", async ({ page }) => {
   await cmd(page, { op: "add_box", min: [0, 0, 0], max: [64, 64, 64], texture: "OUT_WALL5" });
   await showPanel(page, "Textures");
