@@ -102,7 +102,7 @@ pub fn specs() -> Vec<Spec> {
             description: "The component file the map editor would write for the open map (the ls_* entities as a component pack)." },
         Spec { name: "components_save_pack", title: "Components: write the file", kind: Risky,
             schema: || obj(json!({"map": map_prop(), "mode": {"type": "string", "description": "Only for this mode (map.mode.ini)"}}), &["map"]),
-            description: "Writes the open map's components to the game's configs/components/<map>[.<mode>].ini (an old one is kept as .bak). Asks the person first." },
+            description: "Writes the open map's components to the game's configs/components/<map>[.<mode>].ini (an old one is kept as .bak). For the open map use the name it compiles to (editor_settings' mapName, else its name in lower case with _ for spaces, Untitled = ls_newmap): the game loads the file by it, and editor_checks reads it there. Asks the person first." },
         // the safety net, radar, demos (everything else of theirs: app_call)
         Spec { name: "backups_list", title: "Safety net: changed files", kind: Read,
             schema: || obj(json!({"match": {"type": "string", "description": "Path patterns, comma-separated (e.g. *.nav,people.ini)"}}), &[]),

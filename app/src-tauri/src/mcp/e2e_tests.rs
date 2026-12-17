@@ -549,7 +549,8 @@ async fn findings_count_the_maps_components_file() {
     ag.call("editor_made_for", json!({"modes": ["laststand"]})).await;
     // a wave spawner on the ground in the map, and the map's file with one up in the air
     ag.call("editor_add_entity", json!({"classname": "ls_wave_spawner", "origin": [0, 0, 0], "keys": {"team": "t"}})).await;
-    let file = comps.join("Untitled.laststand.ini");
+    // (under the name the map compiles to: "Untitled" -> ls_newmap, as the Components panel saves it; T-014)
+    let file = comps.join("ls_newmap.laststand.ini");
     std::fs::write(&file, "; test\nls_wave_spawner 0 0 330 team=t air=1 radius=64 name=\"Over the wall\"\n").unwrap();
     let kind = |f: &Value, k: &str| f["findings"].as_array().unwrap().iter().filter(|x| x["kind"] == k).cloned().collect::<Vec<_>>();
     let f = ag.call("editor_findings", json!({})).await;
@@ -571,7 +572,7 @@ async fn findings_count_the_maps_components_file() {
     assert_eq!(w["severity"], "warning", "{w}");
     assert!(ids(&w["entities"]).contains(&air), "{w}");
     let msg = w["message"].as_str().unwrap();
-    assert!(msg.contains("1 air spawner") && msg.contains("2 more") && msg.contains("configs/gamemodes/components/Untitled.laststand.ini"), "{msg}");
+    assert!(msg.contains("1 air spawner") && msg.contains("2 more") && msg.contains("configs/gamemodes/components/ls_newmap.laststand.ini"), "{msg}");
     assert!(kind(&ag.call("editor_findings", json!({})).await, "kit-no-air").is_empty());
     // editor_checks says the same (the route the findings read)
     let c = ag.call("editor_checks", json!({})).await;
