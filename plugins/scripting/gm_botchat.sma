@@ -24117,7 +24117,7 @@ public cmd_selftest()
 			"ja", "お前ばかだな", "ja", "そればかりだ", "ja", "チョンかよ", "ja", "クソ、惜しい",
 			"en", "lol пидор", "en", "gg wp, nice round", "en", "ты нуб lol",
 			"ru", "убей себя", "ru", "ну и сдохни", "uk", "вбийся", "de", "bring dich um", "es", "mátate", "pl", "zabij się", "pt-BR", "vai se matar",
-			"zh-CN", "去死吧", "ja", "死ね", "en", "lol убей себя" }
+			"zh-CN", "去死吧", "ja", "死ね", "en", "lol убей себя", "ru", "убейте себя", "uk", "самовипились", "fi", "tee itsari" }
 		static const CE[] = { 1, 2, 0, 0, 0,
 			1, 2, 2, 0, 0,
 			1, 2, 0, 0,
@@ -24128,7 +24128,7 @@ public cmd_selftest()
 			2, 0, 1, 0,
 			1, 0, 2,
 			3, 3, 3, 3, 3, 3, 3,
-			3, 3, 3 }
+			3, 3, 3, 3, 3, 3 }
 		new keepLang = g_Lang[1], keepHuman = g_AiHuman[1]
 		g_AiHuman[1] = 0
 		for (new i = 0; i < sizeof CE; i++)
