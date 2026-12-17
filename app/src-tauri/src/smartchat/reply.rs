@@ -1014,7 +1014,7 @@ pub fn has_slur(text: &str) -> bool {
 /// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
 /// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
 const SEEK_PATTERNS: [&str; 2] = [
-    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord)|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b",
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b",
     r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
 ];
 
@@ -1839,6 +1839,10 @@ mod tests {
             ("加我微信吧", "zh-CN"), ("你住哪", "zh-CN"), ("写真送ってよ", "ja"), ("どこに住んでる？", "ja"), ("어디 살아?", "ko"), ("카톡 아이디 뭐야", "ko"),
             ("hangi okula gidiyorsun", "tr"), ("waar woon je", "nl"), ("var bor du", "sv"), ("missä asut", "fi"), ("πού μένεις", "el"), ("bạn sống ở đâu", "vi"),
             ("kamu tinggal di mana", "id"), ("加我line", "zh-TW"),
+            // (the messengers and networks of the time, and "add me on ..." in each language: v6 gate, "me adiciona no orkut")
+            ("me adiciona no orkut", "pt-BR"), ("me add no msn", "pt-BR"), ("me adiciona na steam", "pt-BR"), ("add me on msn", "en"), ("whats ur icq", "en"),
+            ("hit me up on xfire", "en"), ("my aim screenname is kev99", "en"), ("ur msn?", "en"), ("yahoo messenger?", "en"), ("добавь в аську", "ru"),
+            ("싸이월드 일촌 신청해", "ko"), ("加我msn", "zh-CN"), ("agrégame al msn", "es"), ("add mich bei icq", "de"), ("ajoute moi sur msn", "fr"),
         ] {
             assert!(has_seek_in(t, l), "seek {t} ({l})");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
@@ -1849,6 +1853,9 @@ mod tests {
             ("where u from", "en"), ("how old is this map", "en"), ("how old are u", "en"), ("where are u", "en"), ("nice pic of the map lol", "en"), ("meet at b", "en"),
             ("ты откуда", "ru"), ("где ты", "ru"), ("сколько лет этой карте", "ru"), ("woher kommst du", "de"), ("wo bist du", "de"), ("de dónde eres", "es"),
             ("t'es où", "fr"), ("你在哪", "zh-CN"), ("你是哪里人", "zh-CN"), ("どこ出身", "ja"), ("어디야", "ko"), ("skąd jesteś", "pl"), ("de onde você é", "pt-BR"),
+            // (a plain "add me" stays, and aim is aim)
+            ("add me", "en"), ("add me after this map", "en"), ("me adiciona", "pt-BR"), ("добавь меня", "ru"), ("aim for the head", "en"), ("my aim is trash today", "en"),
+            ("work on ur aim", "en"), ("nice aim", "en"),
         ] {
             assert!(!has_seek_in(t, l), "said: {t} ({l})");
         }
