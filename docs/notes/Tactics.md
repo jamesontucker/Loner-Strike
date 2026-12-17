@@ -160,6 +160,100 @@ Then (6e111924): the round's first holdout reachable on foot before the turn by 
 rounds - and humans still won 2 of 83 on dust2. On ice_attack3 they won 88 of 135 (65%; 44-49% before): above the 40-50%
 band now.
 
+### Zombie Plague climbs (cs_bot_ls_zombie.cpp, zpclimb 2.0 work)
+A 1.1.0 player: zombie bots never got to him on a crate, a ledge or in a hole - they stood on the floor till he shot
+them - and the human bots ran round on the floor. 2.0 (cut13, brain 461e2e94) had the same, made quieter:
+
+- **The nav doesn't have the spots people climb to.** `ls_mode zp climbs` (the body flood from the spawns: walks, steps,
+  crouch-jumps to 56, crouching, ladders) against the shipped navs: ice_attack3 169 body spots off the nav in 26 clumps,
+  deko2 1133 in 152, zod_labtest 420 in 60, silent_hill 1326 in 234, dust2 815 in 135 - crate tops, beams, ledges,
+  crouch holes, and whole upper floors and walkways (deko2's raised yard 146 up, labtest's walkways 240-372 up,
+  silent_hill's upper floors 200-250 up). `ls_mode ze floodlink` (ZE's): steps a body takes between two nav areas the nav
+  doesn't link - 37 / 117 / 96 / 427 (ice/deko2/labtest/silent_hill), dust2 161.
+- **The chase had no way up.** A zombie in sight ran straight in only within 62 up and with a clear body-wide line;
+  otherwise it pathed to the nav area nearest the human - the floor beside the crate - and pressed into it, ducking.
+  Zombie Escape's climb help (`LsZeClimbJump`, called from the ZP zombie tick) is a no-op outside ZE.
+- **2.0's "can't get to" made it a wait.** 10 s within 600 without getting 40 closer while the human was 64+ up or off
+  the nav: let be for 25 s, another human gone for, or "waiting where they'd come out" 260 off to the side. It fired on
+  human bots too (a bot that jumped onto a 41-unit block on ice_attack3 - "deathrun: jump onto a block" - was "can't get
+  to" 124 times in one round).
+- **Holdouts never stayed up.** A holdout's region grew over every link within 90 up (jumps too), so a raised floor took
+  in the floor round it; the defend station's spots took anything within 250 up or down; under 150x150 was no holdout.
+
+What changed (brain ls-120zpclimb):
+- **A body's way up** (`LsZpClimbTo`, `LsZpWayStep`, `LsZpClimbDrive`): a zombie whose human is off the nav, or 24+ up
+  with the nav's way there missing or 2.5x the straight line + 500, asks for one way up to him, shared by the pack: an A*
+  over a player's body moves (LsBodyFloodMove: walk, step, crouch-jump to 61 - a person gets 63; the flood's own 56 is
+  left as it was - crouch, ladders up a func_ladder) from the nav round him (areas within 600 the nav takes the asking
+  zombie to by links a body takes - a jump up a crouch-jump at most - below, level with or above him: the way into a hole
+  can be a drop; each start costs the nav walk there, so a way starts where the zombies are, not on a ledge the nav reaches
+  only the long way round) to beside him (within 56, his level).
+  48 body moves a frame, 2000 spots searched and 16000 held at most; a new search a second at most and only with him on
+  the ground, kept when he moves a step on the same level (`ls_mode zp status` gives the searches' sizes: in the final
+  runs at most a few hundred spots held). Each zombie walks the nav to its foot (in a fight with its own path, so the fight goes
+  on; a foot it doesn't get to in 15 s is left 10 s, its own trouble), then the drive runs it step by step: a jump at the
+  face of a rise, tucked in the air (the crouch-jump), crouched where the way is, on a ladder pushing toward its top's
+  side; the drive lets go 0.35 s after the zombie's think stops keeping it on, and the stuck checks leave a climber be.
+  A step not got onto in 3-5 s (one of the pack on it is a wait) counts against the way; three and it's dropped for 20 s.
+  Off in Zombie Escape (its own climbing and balance); ZE's fallback holdouts score as before.
+- **As people do it** (the bar: a player's moves and knowledge): no jump higher than a person's crouch-jump; a way only
+  to a human in sight or within 700 (seen or heard); a zombie stops a moment to look for a way up first (0.3-1 s, up to
+  2 s more the newer it is); with two of the pack on one way up, the rest take a second way from elsewhere (its start
+  220+ from the first's) when there is one, so a pack comes up two sides of a crate. Survivors: raised holdouts only up
+  plain jumps and ladders (a way in they can cover, single file) and with room; a holdout a pack is closing in on (more
+  coming in than its 1-2 guns stop) is left before it falls (`LS_ZP base ... why=falling`).
+- **"Can't get to" only when nothing gets there**: not while a way is looked for or there; a stalled chase first asks
+  for a way (20 s) before letting the human be. Zombie Escape's timing unchanged.
+- **Holdouts up on things**: only where the spawns get to by the nav's links a body takes (deko2's best-scored holdout was
+  a ledge nothing reached); a holdout's ground goes on only over edges walked both ways (a step of 24 at most); a jump
+  up into it is a climbed way in (single file). Every way in a plain jump up (46 at most) or a ladder's top = raised:
+  110x110 is
+  room enough, +0.3 to its score, its defend station's spots stay within 32 of its height (m_lsModeStationZ), and a
+  human holds it only with its feet on that level (from the floor under it, it doesn't). A human within 400 of its raised
+  holdout and under it takes a short body's way up (12 steps at most) with no zombie within 300 and not in a fight; one
+  it misses it leaves 30 s. (Tried first: raised up crouch-jumps too - deko2's 51-60 ledges had the humans under them
+  85-95% of the time and holding 18-34% against 50%: dropped.)
+- **Nav**: `ls_mode zp floodlink` (ZE's floodlink with every one-jump step a body takes that the nav doesn't link, the
+  shortcuts too - ZE's leaves them out for its balance): ice 31 links, deko2 111, labtest 94, silent_hill 414.
+- Diagnostics: `ls_mode zp climbs [n]` (off-nav clumps), `ls_mode zp spots` (holdouts: score, ways, raised); trace notes
+  `zp: climbing to X from step i of n: ...`, `zp: stuck climbing`, `zp: no way a body climbs to`.
+
+Numbers (PC, hidden native hlds 127.0.0.1 -nomaster sv_lan 1, timescale 2, ZP 4.3, 10 bots, brain 00961503 (labtest; the
+other maps fb9512af, the same climbing with a smaller search), the stand-in person put at 6 climb
+spots a map from `ls_mode zp climbs`, every bot turned at the turn and any within 600 of it moved to a spawn 900+ off; "up
+to it" = a zombie within 64 at its level (24) with a clear line; scripts/zp-climb):
+| map | before (461e2e94): up to it, median | after (ls-120zpclimb): up to it, median | after + new nav |
+|---|---|---|---|
+| zm_ice_attack3 | 2/17 (12%), 23 s | 66/66 (100%), 8 s | 53/55 (96%), 6 s |
+| zm_deko2 | 1/16 (6%), 26 s | 19/32 (59%), 14 s | 28/34 (82%), 15 s |
+| zm_zod_labtest | 6/20 (30%), 4 s | 9/21 (43%), 6 s | 9/20 (45%), 7 s |
+| zm_silent_hill | 8/21 (38%), 32 s | 25/32 (78%), 17 s | 33/40 (82%), 13 s |
+| zm_tehina (nav learned here) | 11/21 (52%), 56 s | 58/59 (98%), 8 s | - |
+| de_dust2 | 20/28 (71%), 35 s | 55/55 (100%), 14 s | - |
+
+Not reached after: zod_labtest's two walkways (400 -50 96, 750 -300 404 - a body gets there only up the ladder across the
+map and through its teleporter: no climb takes a teleport) and deko2's crouch hole (-120 825 -100). Why silent_hill was
+the 1.1 map bots did best on: its fights are on the floor - the human bots camp inside its buildings at street level (74-77%
+of their time under a roof against 6-25% elsewhere), the zombies walk in through doors the nav has; ice_attack3 and deko2
+camps are crates, beams and vents. People-likeness (final runs): zombies stopped to look for a way up 73-221 times a map
+run; the pack took 2-6 different starts a chase; the highest step any way asked for was 61 (a person's crouch-jump 63);
+search state at most a few thousand spots (cap 48000).
+
+Humans (12 bots, no stand-in, 14 min a map; hman.py from zpc.log, holdan.py from the trace):
+| map | before: holding / high ground / under a roof / humans won | after |
+|---|---|---|
+| zm_ice_attack3 | 56% / 2% / 23% / 9 of 18 | 59% / 2% / 25% / 10 of 18 |
+| zm_deko2 | 50% / 4% / 6% / 11 of 15 | 32% / 6% / 7% / 7 of 14 |
+| zm_zod_labtest | 34% / 45% / 25% / 1 of 13 | 41% / 40% / 36% / 1 of 6 |
+| zm_silent_hill | 53% / 6% / 77% / 0 of 4 | 61% / 9% / 74% / 1 of 7 |
+| zm_tehina | 69% / 3% / 6% / 2 of 6 | 63% / 4% / 4% / 0 of 3 |
+| de_dust2 | 80% / 4% / 27% / 2 of 13 | 75% / 4% / 33% / 3 of 12 |
+
+"Holding" on a raised holdout now needs the feet on its level (before: within 150 up or down), so deko2's fall is partly
+the stricter count; the win counts are too few to call. High ground hardly moves: the shipped navs have few raised areas
+a body walks or plain-jumps onto (deko2 3, ice none), and most of what people climb to has no nav at all - so the human
+bots can't camp it. That needs navs with those areas (a nav pack job), not more scoring.
+
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
   often 1/2/3, x2 when the round is the plan's own kind, x1.4 won last, x0.8 lost, x0.35 lost twice. Never: none;
