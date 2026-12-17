@@ -376,6 +376,22 @@ fn real_maps_round_trip() {
         for d in dr.iter().map(|x| format!("  rmf: {x}")).chain(dj.iter().map(|x| format!("  jmf: {x}"))) {
             println!("{d}");
         }
+        // the real invalid solids: Triangulate makes each one valid brushes filling its shape
+        for (id, b) in a.brushes.iter().filter(|(_, b)| b.shape.is_some()) {
+            match crate::editor::triangulate::triangulate(b) {
+                Ok(p) => {
+                    let ok = p.iter().all(crate::editor::geom::is_valid);
+                    println!("  invalid solid {} ({} faces): {} valid brush{}{}", id.0, b.faces.len(), p.len(), if p.len() == 1 { "" } else { "es" }, if ok { "" } else { " (NOT ALL VALID)" });
+                    if !ok {
+                        failed.push(format!("{} brush {}", f.display(), id.0));
+                    }
+                }
+                Err(e) => {
+                    println!("  invalid solid {} ({} faces): can't triangulate: {e}", id.0, b.faces.len());
+                    failed.push(format!("{} brush {}", f.display(), id.0));
+                }
+            }
+        }
         if !(dr.is_empty() && dj.is_empty()) {
             failed.push(f.display().to_string());
         }
