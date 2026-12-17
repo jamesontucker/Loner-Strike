@@ -284,6 +284,7 @@
     "claimNoLoss": "You can only claim against a clan that beat you.",
     "claimOnce": "One claim a season.",
     "closeGameFirst": "Counter-Strike is open. Close it, then start tonight from here.",
+    "coachNoMap": "The coach's map needs the map in your game.",
     "coachWatches": "You're the coach: watch the night or skip it. Your five play it.",
     "couldntCall": "Couldn't send the call ({{reason}}).",
     "couldntDelete": "Couldn't delete the career ({{reason}}).",

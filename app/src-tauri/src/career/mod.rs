@@ -88,6 +88,8 @@ pub mod tryouts;
 pub mod worlds;
 pub mod save;
 pub mod story;
+pub mod halftime; // the coach at half-time, in his own words, and his map
+pub mod deck; // the Locker room deck as data (deck.json): events, chatter, what each choice does
 pub mod takeover;
 pub mod talk;
 pub mod world;
@@ -271,6 +273,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
+    // (the Locker room's waiting questions: what each is about and what each answer does, deck.rs)
+    out["locker"] = deck::view(c);
     out["feel"] = feel_v;
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());
@@ -706,6 +710,10 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         let since = now().saturating_sub(n.started);
         let missed = n.state == "playing" && running && live_now.is_none() && since > 120;
         let game = json!({"running": running, "seen": n.seen || running, "since": since, "missed": missed});
+        // (the coach's half-time notes, once the first half is in: halftime.rs)
+        if let Some(t) = live.as_deref() {
+            halftime::take(st, c, &n, t, &id);
+        }
         let feel_now = if n.how == "coop" { feel::live(&sim_dir(c, &id), &id) } else { (n.state == "playing").then(|| game_for(st, c).ok()).flatten().and_then(|g| feel::live(&g.data, &id)) };
         return Some(json!({"live": live_now, "sim": sim, "game": game, "feel": feel_now}));
     }
@@ -1671,11 +1679,11 @@ async fn api_get(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers
         if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
             maps::prefetch(&g, &maps::wanted(&c));
         }
-        let before: Vec<(String, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect();
+        let before: Vec<(String, bool, bool)> = c.nights.iter().map(|n| (n.state.clone(), n.seen, n.extra.contains_key(halftime::KEY))).collect();
         let clocked = consequences::check_open(&c).is_ok() && clock_tick(&st, &mut c);
         let live = bring_in(&st, &mut c);
         let league = tick_season(&st, &mut c);
-        if renamed || league || clocked || c.nights.iter().map(|n| (n.state.clone(), n.seen)).collect::<Vec<_>>() != before {
+        if renamed || league || clocked || c.nights.iter().map(|n| (n.state.clone(), n.seen, n.extra.contains_key(halftime::KEY))).collect::<Vec<_>>() != before {
             if let Err(e) = save::save_to(&save::dir(&c.id), &c) {
                 return err(e);
             }
@@ -3336,6 +3344,8 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
         c.played = now();
         let changes = people::after_night(c, "match", &o, &[]);
         story::grew(c, &changes, &n.id);
+        // (the Locker room deck after a cup or LAN game too: deck.rs)
+        story::deck(c, n, &o);
         if n.kind == "lan" {
             worlds::after_my_night(c, n, &o);
         }
@@ -3697,6 +3707,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/finale", post(api_finale))
         .route("/api/career/:id/call", post(api_call))
         .route("/api/career/:id/why", post(api_why))
+        .route("/api/career/:id/coach-say", post(halftime::api_say))
+        .route("/api/career/:id/coach-map/:night", get(halftime::api_map))
         .route("/api/career/:id/clan", post(api_clan))
         .route("/api/career/:id/crest", post(api_crest))
         .route("/api/career/:id/friends", post(api_friends))

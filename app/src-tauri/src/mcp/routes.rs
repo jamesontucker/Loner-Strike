@@ -237,6 +237,9 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/finale"),
     ("POST", "/api/career/:id/call"),
     ("POST", "/api/career/:id/why"),
+    // the coach (career/halftime.rs): his notes in his own words (AI Conversation), his map
+    ("POST", "/api/career/:id/coach-say"),
+    ("GET", "/api/career/:id/coach-map/:night"),
     ("POST", "/api/career/:id/friends"),
     // what the bots remember from the Locker room (career/lockermem.rs): reading is plain, forgetting asks
     ("GET", "/api/career/:id/talked"),
@@ -2164,6 +2167,8 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/practice",
     "/api/career/:id/call",
     "/api/career/:id/why",
+    // (the coach's notes said by the local model: kept with the night, the written ones stay)
+    "/api/career/:id/coach-say",
     "/api/career/:id/import",
     "/api/career/import",
     "/api/career/:id/friends",
@@ -2400,6 +2405,9 @@ pub fn has_mask(v: &Value) -> bool {
 
 /// What each part of the app is, for app_routes.
 pub const AREAS: &[(&str, &str)] = &[
+    // (career/deck.rs, halftime.rs: the Locker room's questions and the coach, described on their own)
+    ("/api/career/:id/answer", "The Locker room's questions (career/deck.rs, deck.json: about 150 events from the clan, the scene and the league, picked after a night by what's true in the career: form, morale, the bench, the fund, the table, rivalries, the year). POST /api/career/:id/answer {event: the index in career.events, choice: 0-based} answers one: the reply, and what the choice does (feelings and morale, a memory, money from the fund, the lineup for the next match, the whole clan's morale, a rivalry's heat, the reputation, a promise or plan the bots recall in the game). The career's view has locker {pending: [{i: the event's index, id, key: where its words are, ctx: its context line's key, choices, fx: per choice what it does [{k: feelUp|feelDown|moraleUp|moraleDown|otherUp|otherDown|teamUp|teamDown|fundOut|fundIn|start|sitOut|heatUp|heatDown|repUp|repDown|remembersGood|remembersBad|hint, n, who}], default: the answer taken when the next night starts unanswered (null: it must be answered first)}]}."),
+    ("/api/career/:id/coach-", "The coach (career/coach.rs, halftime.rs). His notes come from what happened in the night (the money, deaths and where, trades, their sites, your plans and how they went, clutches, rounds lost from ahead): three after a night (the result's coach) and three at half-time (the night's half {round, score, notes}, once the first half is in, for the overlay and the phone page). POST /api/career/:id/coach-say {night, half: true for the half-time notes} has AI Conversation's local model say each note in a line, from the note's facts only, kept with the night (said per note; null where the model is off, slow or filtered: the written note stays); answers {said, talk}. GET /api/career/:id/coach-map/:night the coach's map for a night's result: {map, w, h, picture: the map from above (the Radar maker's preview, style=game&orient=north), dots: every kill [{round, t, fell, at: [x, y] in the picture's pixels, ours: one of yours died, of, by}], pins: [{n: the note's index, kind, at}]}; an error when the map isn't in your game."),
     ("/api/state", "the game being played or the server named by target: map, mode, players, settings"),
     ("/api/cmd", "the web panel's controls: {cmd, args} with gm_mode, gm_map, gm_bots, gm_set, gm_addon, gm_match, gm_player, gm_preset, gm_restartmap, gm_announce, gm_votemode...; gm_set {args: [cvar, value]} sets one of the game's settings live (e.g. gm_trail, the plan trail; settings_list and settings_set are the typed way); changing or restarting the map, changing the mode or starting a mode vote, kicking, banning or slaying, and deleting a preset ask"),
     ("/api/maps", "the game's maps"),
