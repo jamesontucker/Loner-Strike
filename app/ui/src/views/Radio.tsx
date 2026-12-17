@@ -41,6 +41,8 @@ const STATIONS: Station[] = [
   { name: "Rainwave", desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
   { name: "0N 2000s", desc: "Hits from the 2000s", stream: "https://0n-2000s.radionetz.de/0n-2000s.mp3", site: "https://www.0nlineradio.com/", credit: "0nlineradio: 2000s", now: "https://0n-2000s.radionetz.de/status-json.xsl", mount: "/0n-2000s.mp3" },
   { name: "Radio Bob Nu Metal", desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
+  { name: "Generations 2000s", desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
+  { name: "Generations R&B Classic", desc: "Throwback R&B from the 90s and 2000s", stream: "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3", site: "https://generations.fr/radio/webradio/20/generations-r-b-classic", credit: "Generations: R&B Classic" },
   { name: "SomaFM Groove Salad", desc: "Ambient and downtempo", stream: "https://ice1.somafm.com/groovesalad-128-mp3", site: "https://somafm.com/groovesalad/", credit: "SomaFM: Groove Salad", soma: true, chill: true, now: "https://somafm.com/songs/groovesalad.json" },
   { name: "SomaFM Drone Zone", desc: "Ambient textures with no beat", stream: "https://ice1.somafm.com/dronezone-128-mp3", site: "https://somafm.com/dronezone/", credit: "SomaFM: Drone Zone", soma: true, chill: true, now: "https://somafm.com/songs/dronezone.json" },
   { name: "SomaFM Fluid", desc: "Instrumental hip-hop and future soul", stream: "https://ice1.somafm.com/fluid-128-mp3", site: "https://somafm.com/fluid/", credit: "SomaFM: Fluid", soma: true, chill: true, now: "https://somafm.com/songs/fluid.json" },
@@ -110,7 +112,16 @@ const desc = (i: number) => tr(`misc:radio.desc.${i}`);
 const keep = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* private window */ } },
+  drop(k: string) { try { localStorage.removeItem(k); } catch { /* private window */ } },
 };
+/** The station picked last time, kept by name so new stations don't move anyone's pick. Older
+ *  versions kept its place in the list instead: two stations went in at 11 since, before the chill ones. */
+function savedStation(): number {
+  const byName = STATIONS.findIndex((s) => s.name === keep.get("ls-radio-name"));
+  if (byName >= 0) return byName;
+  const old = Number(keep.get("ls-radio-station")) || 0;
+  return Math.min(STATIONS.length - 1, Math.max(0, old >= 11 ? old + 2 : old));
+}
 const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 type State = "stopped" | "connecting" | "playing" | "error";
@@ -149,7 +160,7 @@ export function RadioButton() {
 }
 
 export function Radio() {
-  const [at, setAt] = useState(() => Math.min(STATIONS.length - 1, Math.max(0, Number(keep.get("ls-radio-station")) || 0)));
+  const [at, setAt] = useState(savedStation);
   const [state, setState] = useState<State>("stopped");
   const [seconds, setSeconds] = useState(0);
   const [vol, setVol] = useState(() => {
@@ -234,7 +245,8 @@ export function Radio() {
     const wasOn = stateRef.current === "playing" || stateRef.current === "connecting";
     if (wasOn) disconnect();
     setAt(next);
-    keep.set("ls-radio-station", String(next));
+    keep.set("ls-radio-name", STATIONS[next].name);
+    keep.drop("ls-radio-station");
     set("stopped");
     setSeconds(0);
     setAnnounce(`${STATIONS[next].name}, ${desc(next).toLowerCase()}`);
