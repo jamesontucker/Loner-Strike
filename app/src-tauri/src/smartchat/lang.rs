@@ -59,23 +59,31 @@ const TABLES: [&str; 38] = [
 
 /// gm_botchat.sma EN_WORDS: common English, less the words another language's table has on their own
 /// and the ones every language's players type (ok, lol, gg, awp...). 5 each, in a line of plain letters.
+/// The same list, word for word (tests: en_words_are_the_games); one whole word each, never split across lines.
 const EN_WORDS: &[&str] = &[
-    "the","it","will","love","live","laugh","wild","blind","you","your","youre","its","and","what","whats","where","wheres","which","this","that","thats",
-    "with","have","has","had","they","them","there","their","theyre","would","could","should","been","ever","about","from","because","when","who","whos","
-    how","why","our","of","did","does","just","really","think","know","want","dont","cant","wont","didnt","doesnt","isnt","gonna","wanna","gotta","night",
-    "am","are","were","being","get","got","getting","going","went","gone","came","make","made","take","took","give","gave","see","saw","seen","look","look
-    ing","said","say","says","tell","told","feel","felt","need","needs","keep","kept","let","lets","put","try","trying","use","used","find","found","all",
-    "any","some","every","each","other","another","more","most","much","many","few","lot","lots","very","too","also","only","even","again","already","alwa
-    ys","never","maybe","sure","yeah","yes","yep","nope","well","like","right","left","back","up","down","out","off","into","onto","through","after","befo
-    re","while","until","since","than","then","now","today","tonight","tomorrow","yesterday","here","something","nothing","anything","everything","someone
-    ","anyone","everyone","nobody","somebody","anybody","everybody","thing","things","stuff","time","times","day","days","week","year","way","guy","guys",
-    "dude","boys","team","round","rounds","game","games","map","maps","good","nice","great","better","worse","worst","cool","fine","pretty","little","big"
-    ,"small","long","short","new","old","first","last","next","same","different","true","whole","kill","killed","kills","killing","died","dead","shot","sh
-    oot","shooting","spray","sprayed","wall","walls","door","doors","head","heads","walk","walking","run","running","sleep","sleeping","wake","drink","foo
-    d","eat","eating","grab","cold","hot","easy","slow","quiet","loud","lost","lose","win","won","winning","play","playing","played","wait","waiting","sta
-    y","hold","follow","push","rush","watch","cover","throw","makes","sense","mean","means","talking","talk","work","works","working","home","house","phon
-    e","mom","dad","brother","sister","friend","friends","daddy","family","money","buy","bought","sell","btw","idk","imo","tbh","thanks","thank","sorry","
-    please"
+    "the", "it", "will", "love", "live", "laugh", "wild", "blind", "you", "your", "youre", "its", "and", "what",
+    "whats", "where", "wheres", "which", "this", "that", "thats", "with", "have", "has", "had", "they", "them",
+    "there", "their", "theyre", "would", "could", "should", "been", "ever", "about", "from", "because", "when", "who",
+    "whos", "how", "why", "our", "of", "did", "does", "just", "really", "think", "know", "want", "dont", "cant",
+    "wont", "didnt", "doesnt", "isnt", "gonna", "wanna", "gotta", "night", "am", "are", "were", "being", "get", "got",
+    "getting", "going", "went", "gone", "came", "make", "made", "take", "took", "give", "gave", "see", "saw", "seen",
+    "look", "looking", "said", "say", "says", "tell", "told", "feel", "felt", "need", "needs", "keep", "kept", "let",
+    "lets", "put", "try", "trying", "use", "used", "find", "found", "all", "any", "some", "every", "each", "other",
+    "another", "more", "most", "much", "many", "few", "lot", "lots", "very", "too", "also", "only", "even", "again",
+    "already", "always", "never", "maybe", "sure", "yeah", "yes", "yep", "nope", "well", "like", "right", "left",
+    "back", "up", "down", "out", "off", "into", "onto", "through", "after", "before", "while", "until", "since",
+    "than", "then", "now", "today", "tonight", "tomorrow", "yesterday", "here", "something", "nothing", "anything",
+    "everything", "someone", "anyone", "everyone", "nobody", "somebody", "anybody", "everybody", "thing", "things",
+    "stuff", "time", "times", "day", "days", "week", "year", "way", "guy", "guys", "dude", "boys", "team", "round",
+    "rounds", "game", "games", "map", "maps", "good", "nice", "great", "better", "worse", "worst", "cool", "fine",
+    "pretty", "little", "big", "small", "long", "short", "new", "old", "first", "last", "next", "same", "different",
+    "true", "whole", "kill", "killed", "kills", "killing", "died", "dead", "shot", "shoot", "shooting", "spray",
+    "sprayed", "wall", "walls", "door", "doors", "head", "heads", "walk", "walking", "run", "running", "sleep",
+    "sleeping", "wake", "drink", "food", "eat", "eating", "grab", "cold", "hot", "easy", "slow", "quiet", "loud",
+    "lost", "lose", "win", "won", "winning", "play", "playing", "played", "wait", "waiting", "stay", "hold", "follow",
+    "push", "rush", "watch", "cover", "throw", "makes", "sense", "mean", "means", "talking", "talk", "work", "works",
+    "working", "home", "house", "phone", "mom", "dad", "brother", "sister", "friend", "friends", "daddy", "family",
+    "money", "buy", "bought", "sell", "btw", "idk", "imo", "tbh", "thanks", "thank", "sorry", "please",
 ];
 
 /// Chat words players of every language type ("lol", "gg", "rush", "хаха"): they tell nothing about a line's
@@ -125,7 +133,7 @@ pub fn english_name(code: &str) -> String {
 
 /// The two languages that share their writing and most words closely enough that one line can't
 /// always be told from the other: either counts as the other (the plugin's Chinese and Portuguese pairs)
-fn twin(i: usize) -> Option<usize> {
+pub(crate) fn twin(i: usize) -> Option<usize> {
     match i {
         9 => Some(35),
         35 => Some(9),
@@ -670,5 +678,34 @@ mod tests {
         for l in ["ru", "de", "zh-CN", "ja", "ko", "pl", "uk", "es", "pt-BR"] {
             assert!(!t[index(l).unwrap()].flagged.is_empty(), "{l} has no insults");
         }
+    }
+
+    /// T-011: EN_WORDS is whole words (plain lowercase letters, none twice) and the game's list word for word
+    /// (gm_botchat.sma EN_WORDS), so a line reads as English in the app as it does in a game
+    #[test]
+    fn en_words_are_the_games() {
+        for w in EN_WORDS {
+            assert!(!w.is_empty() && w.chars().all(|c| c.is_ascii_lowercase()), "{w:?}");
+            assert_eq!(EN_WORDS.iter().filter(|x| *x == w).count(), 1, "{w} twice");
+        }
+        let sma = String::from_utf8_lossy(include_bytes!("../../../../plugins/scripting/gm_botchat.sma"));
+        let start = sma.find("new const EN_WORDS[][] = {").expect("gm_botchat.sma has EN_WORDS") + "new const EN_WORDS[][] = {".len();
+        let body = &sma[start..start + sma[start..].find('}').unwrap()];
+        let game: Vec<&str> = body.split('"').skip(1).step_by(2).collect();
+        assert!(game.len() > 250, "{}", game.len());
+        assert_eq!(EN_WORDS, game.as_slice());
+    }
+
+    /// T-011: the words that were split across lines count as English again
+    #[test]
+    fn english_words_that_were_split() {
+        for w in ["how", "please", "always", "before", "someone", "looking", "shoot", "food", "stay", "phone"] {
+            assert!(EN_WORDS.contains(&w), "{w}");
+        }
+        assert_eq!(detect_clear("stay"), Some("en"));
+        assert_eq!(detect("always stay", "de"), Some("en"));
+        assert_eq!(detect("how r u", "de"), Some("en"));
+        assert_eq!(detect("please stay", "de"), Some("en"));
+        assert!(!written_in("please stay with me", "de"));
     }
 }
