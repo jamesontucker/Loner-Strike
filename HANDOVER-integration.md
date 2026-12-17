@@ -4,6 +4,16 @@ Local only: never push test-120, sec-120 or the brain branches. Release is squas
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 
+
+## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
+Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
+orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo
+messenger / im, aol, mixi, friendster, bebo, "ur/your steam|msn|icq|skype|orkut|xfire (name|id|nick)" and an AIM screen name - never
+"aim" alone ("nice aim", "work on ur aim" pass). [seek] lists: the same in other scripts (аська, мсн, оркут, вконтакте, ミクシィ,
+싸이월드 / 일촌 / 버디버디 / 네이트온, 加我msn, 飞信, 無名小站) and more "add me on/in ..." forms (pt-BR "me adiciona na", "me add no",
+"adiciona eu no"; es, pt-PT, de, fr, it, pl, ru, uk, bg); a plain "add me" passes. **Tests (PC, slot1):** smartchat:: **80 passed**
+(+15 asks, +8 that pass in asking_for_pictures_where_they_live_or_to_meet), plugins 36/37 clean + gungame's old warning,
+**gm_botchat_selftest 1244 passed, 0 failed** (+9).
 ## seekfilter-120 (r3b1 agent, 2026-12-17 03:00-03:50): for the next install, nothing installed or pushed
 Branch **seekfilter-120** off cut13-120 c0831c629 (worktree ~/loner-strike-seek), code commit **94864545c**. Safety gap: the app's
 own AI paths (Try it, Locker room, co-op, coach, Career talk) had no equivalent of gm_botchat's always-on "seek" / "real_life"
