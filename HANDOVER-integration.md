@@ -215,6 +215,11 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   radar-tmp, dr-semi-120. **dr-semi-120's deathrun_temple fix measured worse: temple 43 % -> 36 %, crash_egypt 44 % -> 32 %.**
   **Release step (from leftovers-120 003f903f9): redeploy the list service at release** (the share edge cases need its new side).
   Then leftovers-120 0ebacf7a7 (kit-no-air reads the components files, kit-air-twice) -> 1a8682cf6, also for the next install.
+  Then review 3: r3b1-120 7a0c6f409 -> adb3eb66b; r3b345-120 dc9e57b4a -> 340e04365 (S:\ls-agents\r3b345 deleted as allowed).
+  **Brain for the next install: r2b8b** (ls-120cut13-r2 461e2e94 = 6c3138e3 + T-016): mp-r2b8b.dll 6539249a...3345 (PC
+  F:\ls-dev\r2b8\brain-r2b8b.dll, checked), cs-r2b8b.so 4f09a6fa...c87c. Toronto verdict (B8): noise. **Linux brain gates started
+  17:35 on testbench_ubuntu** (~/c11ls/gateb8.sh, log gateb8.log): LS c12 vs r2b8b 3 runs an arm on ls_lab/ls_outpost, then fliers;
+  plugins = cut13-120 340e04365 (p13b).
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
