@@ -1,0 +1,4404 @@
+{
+  "canRestore": false,
+  "catalog": {
+    "builtinHobbies": [
+      {
+        "id": "wc3",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "wow",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "halo",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "school",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "work",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "cars",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "music",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "lan",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "cz",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "source",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "awp",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "sleep",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "food",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "girlfriend",
+        "sex": "man",
+        "weight": 10
+      },
+      {
+        "id": "footy",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "metal",
+        "sex": "",
+        "weight": 10
+      }
+    ],
+    "hobbies": [
+      "wc3",
+      "wow",
+      "halo",
+      "school",
+      "work",
+      "cars",
+      "music",
+      "lan",
+      "cz",
+      "source",
+      "awp",
+      "sleep",
+      "food",
+      "girlfriend",
+      "footy",
+      "metal",
+      "skate"
+    ],
+    "letters": [
+      {
+        "desc": "friendly",
+        "letter": "f"
+      },
+      {
+        "desc": "tryhard",
+        "letter": "t"
+      },
+      {
+        "desc": "salty",
+        "letter": "s"
+      },
+      {
+        "desc": "joker",
+        "letter": "j"
+      },
+      {
+        "desc": "quiet",
+        "letter": "q"
+      },
+      {
+        "desc": "new player",
+        "letter": "n"
+      },
+      {
+        "desc": "chill",
+        "letter": "c"
+      },
+      {
+        "desc": "old-timer",
+        "letter": "o"
+      },
+      {
+        "desc": "kid",
+        "letter": "k"
+      },
+      {
+        "desc": "English isn't their first language",
+        "letter": "x"
+      },
+      {
+        "desc": "hype",
+        "letter": "h"
+      },
+      {
+        "desc": "zoomer",
+        "letter": "z"
+      },
+      {
+        "desc": "streamer wannabe",
+        "letter": "p"
+      },
+      {
+        "desc": "backseat gamer",
+        "letter": "b"
+      },
+      {
+        "desc": "the team's caller",
+        "letter": "i"
+      },
+      {
+        "desc": "half asleep",
+        "letter": "d"
+      },
+      {
+        "desc": "blames themselves",
+        "letter": "u"
+      },
+      {
+        "desc": "wholesome",
+        "letter": "w"
+      },
+      {
+        "desc": "military roleplay",
+        "letter": "r"
+      },
+      {
+        "desc": "meme lord",
+        "letter": "m"
+      },
+      {
+        "desc": "anime fan",
+        "letter": "A"
+      },
+      {
+        "desc": "Brit",
+        "letter": "B"
+      },
+      {
+        "desc": "conspiracy theorist",
+        "letter": "C"
+      },
+      {
+        "desc": "dad who games after the kids are in bed",
+        "letter": "D"
+      },
+      {
+        "desc": "esports wannabe",
+        "letter": "E"
+      },
+      {
+        "desc": "foodie",
+        "letter": "F"
+      },
+      {
+        "desc": "grammar nerd",
+        "letter": "G"
+      },
+      {
+        "desc": "sees hackers everywhere",
+        "letter": "H"
+      },
+      {
+        "desc": "lurker",
+        "letter": "L"
+      },
+      {
+        "desc": "music fan",
+        "letter": "M"
+      },
+      {
+        "desc": "stats nerd",
+        "letter": "N"
+      },
+      {
+        "desc": "overconfident",
+        "letter": "O"
+      },
+      {
+        "desc": "pacifist",
+        "letter": "P"
+      },
+      {
+        "desc": "movement nerd",
+        "letter": "S"
+      },
+      {
+        "desc": "map tourist",
+        "letter": "T"
+      },
+      {
+        "desc": "yapper",
+        "letter": "Y"
+      },
+      {
+        "desc": "works in IT",
+        "letter": "I"
+      },
+      {
+        "desc": "gym regular",
+        "letter": "J"
+      },
+      {
+        "desc": "wants the admin",
+        "letter": "K"
+      },
+      {
+        "desc": "trivia nerd",
+        "letter": "Q"
+      },
+      {
+        "desc": "patient coach",
+        "letter": "R"
+      },
+      {
+        "desc": "pirate",
+        "letter": "U"
+      },
+      {
+        "desc": "villain roleplay",
+        "letter": "V"
+      },
+      {
+        "desc": "philosopher",
+        "letter": "W"
+      },
+      {
+        "desc": "extreme 2000s gamer",
+        "letter": "X"
+      },
+      {
+        "desc": "clutch hero",
+        "letter": "Z"
+      },
+      {
+        "desc": "jokes about being a bot",
+        "letter": "0"
+      },
+      {
+        "desc": "cowboy",
+        "letter": "1"
+      },
+      {
+        "desc": "detective",
+        "letter": "2"
+      },
+      {
+        "desc": "leetspeak",
+        "letter": "3"
+      },
+      {
+        "desc": "awper",
+        "letter": "a"
+      },
+      {
+        "desc": "rusher",
+        "letter": "e"
+      },
+      {
+        "desc": "nade spammer",
+        "letter": "g"
+      },
+      {
+        "desc": "lagger",
+        "letter": "l"
+      },
+      {
+        "desc": "map voter",
+        "letter": "v"
+      },
+      {
+        "desc": "weird guns",
+        "letter": "y"
+      },
+      {
+        "desc": "camper",
+        "letter": "4"
+      },
+      {
+        "desc": "knifer",
+        "letter": "5"
+      },
+      {
+        "desc": "ninja",
+        "letter": "6"
+      },
+      {
+        "desc": "clan recruiter",
+        "letter": "7"
+      },
+      {
+        "desc": "objective player",
+        "letter": "8"
+      },
+      {
+        "desc": "spray artist",
+        "letter": "9"
+      }
+    ],
+    "traits": [
+      {
+        "key": "warmth",
+        "values": [
+          "cold",
+          "neutral",
+          "warm"
+        ]
+      },
+      {
+        "key": "ego",
+        "values": [
+          "humble",
+          "normal",
+          "showoff"
+        ]
+      },
+      {
+        "key": "temper",
+        "values": [
+          "chill",
+          "normal",
+          "tilty"
+        ]
+      },
+      {
+        "key": "talk",
+        "values": [
+          "silent",
+          "quiet",
+          "normal",
+          "chatty",
+          "spammer"
+        ]
+      },
+      {
+        "key": "humor",
+        "values": [
+          "none",
+          "dry",
+          "goofy",
+          "troll"
+        ]
+      },
+      {
+        "key": "age",
+        "values": [
+          "kid",
+          "teen",
+          "adult",
+          "old"
+        ]
+      },
+      {
+        "key": "skill",
+        "values": [
+          "newbie",
+          "average",
+          "good",
+          "pro"
+        ]
+      },
+      {
+        "key": "role",
+        "values": [
+          "regular",
+          "drifter",
+          "admin",
+          "clan",
+          "afk"
+        ]
+      },
+      {
+        "key": "region",
+        "values": [
+          "us",
+          "uk",
+          "de",
+          "se",
+          "pl",
+          "ru",
+          "br",
+          "fr",
+          "nl",
+          "es",
+          "au",
+          "fi",
+          "dk"
+        ]
+      },
+      {
+        "key": "style",
+        "values": [
+          "rusher",
+          "roamer",
+          "lurker",
+          "careful",
+          "camper",
+          "awper",
+          "knifer",
+          "nader",
+          "ninja",
+          "objective",
+          "weirdgun"
+        ]
+      }
+    ]
+  },
+  "game": "Counter-Strike 1.6",
+  "hobbyWords": {
+    "skate": "skateboarding"
+  },
+  "names": [
+    "dylan52",
+    "Crackle",
+    "anders20",
+    "Ember",
+    "Tariq K.",
+    "Moose",
+    "Lark",
+    "Queen",
+    "Parmesan",
+    "thunder123",
+    "nitro_sux",
+    "piglet007",
+    "hog69",
+    "SgtRecruit",
+    "Goose",
+    "calzone99",
+    "Private",
+    "Dodo",
+    "Dynamite",
+    "nacho",
+    "Shark",
+    "report me",
+    "marcel_se",
+    "Polar",
+    "Wolf",
+    "Pesos",
+    "Lumen",
+    "hans63",
+    "Pepperoni",
+    "Bee",
+    "raj_uk",
+    "gecko007",
+    "Baboon",
+    "boomer007",
+    "brad_1v1",
+    "toaster with wifi",
+    "Taco",
+    "Bolt",
+    "Pixel",
+    "ravi_aim",
+    ":vX: kodiakx",
+    "Celery",
+    "caleb41",
+    "[PL] Dino",
+    "dst. Prune",
+    "Gadget",
+    "Chen420",
+    "josh <3",
+    "LilPickle",
+    "Corn",
+    "Sparrow",
+    "recoil master",
+    "Albatross",
+    "Sparkles",
+    "Komodo",
+    "Professor Oak",
+    "grizzlyz",
+    "chip1337",
+    "MeatShield",
+    "Orca <3",
+    "coconutjr",
+    "TheBaboon",
+    "udonz",
+    "Adam B.",
+    "lagging pls wait",
+    "~*Donkey*~",
+    "UncleGunner",
+    "Lemon",
+    "luigi85",
+    "igor_br",
+    "tony34",
+    "Grizzly",
+    "Apricot",
+    "dont shoot im friendly",
+    "plum_ftw",
+    "Cobra",
+    "sergei_se",
+    "Nightingale",
+    "Eric F.",
+    "Broccoli",
+    "v1p3r",
+    "nils_cs",
+    "dylan",
+    "ninja",
+    "meatballz",
+    "Raven",
+    "Hammer",
+    "not ryan",
+    "Towel",
+    "Boris.exe",
+    "jackal_wtf",
+    "brisket123",
+    "Hornet",
+    "Panther",
+    "Baguette",
+    "henri_aim",
+    "Brisket.exe",
+    "crane_wtf",
+    "steve21",
+    "pG.Piglet",
+    "b1$cu17",
+    "Max L.",
+    "Koala",
+    "big_tony_irl",
+    "Spartan",
+    "Dollar",
+    "the real derek",
+    "Penguin",
+    "Major",
+    "luis_1v1",
+    "Jay",
+    "Puma *VIP*",
+    "Rogue",
+    "marco39",
+    "Rook",
+    "gadget_irl",
+    "Igor K.",
+    "puff1n",
+    "w0rm",
+    "Liam H.",
+    "Falcon",
+    "pesto_sux",
+    "chen_se",
+    "Recruit",
+    "UncleWolf",
+    "dst. Chameleon",
+    "Lucky",
+    "Dash",
+    "Gorilla",
+    "Player",
+    "jacques88",
+    "yuri42",
+    "chen38",
+    "Hassan N.",
+    "Hippo =PwN=",
+    "Squishy",
+    "xX_Polar",
+    "paolo57",
+    "(Fx) Badger",
+    "~*Dice*~",
+    "LilOcelot",
+    "Spectre",
+    "Jose",
+    "o0Blaze",
+    "henri <3",
+    "mouse broke",
+    "Piglet *VIP*",
+    "lil ali",
+    "mothx",
+    "Firefly",
+    "0l1v3",
+    "LilMule",
+    "Cherry",
+    "*RuS* Gnocchi",
+    "nick",
+    "loki_wtf",
+    "playing on a laptop",
+    "Chaos",
+    "ravi",
+    "prune_irl",
+    "Lynx.exe",
+    "derek_hs",
+    "Caleb_sux",
+    "Hermes",
+    "ethan",
+    "Gorilla {SWAT}",
+    "Salsa",
+    "Lark -=Elite=-",
+    "Maverick",
+    "owen_hs",
+    "mason_se",
+    "d1m3",
+    "Andre F.",
+    "Tariq1337",
+    "SgtSparky",
+    "otter_sux",
+    "Klaus N.",
+    "Noah_tv",
+    "Sparky",
+    "buzz",
+    "n00bslayer",
+    "zzZZzz",
+    "Cheetah",
+    "m0ng00$3",
+    "i swear im good",
+    "Wei99",
+    "Chimp",
+    "Hotdog",
+    "Kiwi",
+    "Raptor",
+    "Banana",
+    "-=WaR=- OldRattle",
+    "p3pp3r0n1",
+    "lil giovanni",
+    "Grub",
+    "chompzor",
+    "dmitri_plays",
+    "not logan",
+    "SirAlbatross",
+    "{DoA} Dutch",
+    "kebab",
+    "UncleFerret",
+    "pablo",
+    "eric",
+    "Picasso",
+    "nick22",
+    "Donut //FaZe",
+    "[ncr]Blitz",
+    "Napoleon",
+    "wheeze1337",
+    "Coyote",
+    "CaptainSushi",
+    "<PoW> Vanilla",
+    "Snore @ LAN",
+    "Evan P.",
+    "r0n1n",
+    "Ryan E.",
+    "jurgen_hs",
+    "Hawk",
+    "luis",
+    "Marcus_tv",
+    "Paprika | aXe",
+    "liam_uk",
+    "Todd V.",
+    "raj",
+    "Nemo",
+    "luke_aim",
+    "first time playing",
+    "$p1d3r",
+    "Cinnamon",
+    "MrHydra",
+    "DrDuckling",
+    "b337l3",
+    "shredder",
+    "[T] Rattle",
+    "Biscuit",
+    "Pea",
+    "r4ng3r",
+    "Chen V.",
+    "Meatball",
+    "OldVanilla",
+    "pablo_se",
+    "Bucks",
+    "Popcorn",
+    "kyle51",
+    "Jasonzor",
+    "Clank",
+    "wh4m",
+    "Greg_wtf",
+    "scrub",
+    "Papaya",
+    "Bam",
+    "Alpaca",
+    "Chip",
+    "dev",
+    "Thor",
+    "c00k13",
+    "[UK] Troll",
+    "BigBean",
+    "noodlex",
+    "cheetah_cs",
+    "dustin34",
+    "gr4mp$",
+    "arjun",
+    "wei33",
+    "todd_de",
+    "Potato",
+    "Jacques T.",
+    "Bacon",
+    "jurgen",
+    "lost my headset",
+    "Pawn",
+    "Chad N.",
+    "SaintBobcat",
+    "Ronin",
+    "SgtRavioli",
+    "hen007",
+    "Yeti",
+    "marcus_de",
+    "scorpion_irl",
+    "~*cole*~",
+    "roger that",
+    "siesta_xX",
+    "Mateo A.",
+    "carlos",
+    "Dev C.",
+    "waldo_wtf",
+    "Owl",
+    "gravy_pro",
+    "Derek S.",
+    "DJTNT",
+    "jeff_se",
+    "jason",
+    "jordan",
+    "turkey420",
+    "Chris K.",
+    "UncleKnight",
+    "radish_cs",
+    "starling_tv",
+    "TheBaguette",
+    "knife only pls",
+    "alex",
+    "Vulture",
+    "Bagel",
+    "Josh_wtf",
+    "mateo_ru",
+    "boris_de",
+    "max87",
+    "Mamba",
+    "Blaze",
+    "logan",
+    "Goblin",
+    "stromboli_pro",
+    "Apollo",
+    "Poker",
+    "lemon007",
+    "wings_sux",
+    "Tornado",
+    "Bubbles",
+    "Ocelot",
+    "LilTurbo",
+    "Puffin *VIP*",
+    "Noah E.",
+    "steve",
+    "Gouda",
+    "swiss_wtf",
+    "Pumpkin",
+    "UncleHeron",
+    "Tofu",
+    "Snore",
+    "Kratos",
+    "Cowboy",
+    "Lemur",
+    "marcel20",
+    "luke",
+    "bedtime soon",
+    "*RuS* Ranger",
+    "travis",
+    "b4dg3r",
+    "Kaboom.mTw",
+    "Veteran",
+    "$n1p3r",
+    "Austin C.",
+    "Matt N.",
+    "mateo",
+    "andre",
+    "Raj M.",
+    "outlaw007",
+    "1nf3rn0",
+    "Dr. Pepperoni",
+    "Tony Hawk",
+    "evan_plays",
+    "tyler_hs",
+    "Chriszor",
+    "Hyena @ eSaints",
+    "sven_hs",
+    "MCRaptor",
+    "Smurf",
+    "Ostrich {SWAT}",
+    "slurp_sux",
+    "matt_de",
+    "banana man",
+    "LAN party",
+    "Steve A.",
+    "adam",
+    "xCondor",
+    "Lasagna",
+    "alpaca99",
+    "g047",
+    "hammer_ftw",
+    "Dice",
+    "Mozzarella",
+    "Spark",
+    "flashbang enjoyer",
+    "big austin",
+    "[GLA] Smokey",
+    "Kyle K.",
+    "dst. Hum",
+    "owl_xX",
+    "Phantom",
+    "nightowl_ftw",
+    "Viking",
+    "n4p",
+    "fuse_xX",
+    "no scope only",
+    "Wings",
+    "Bandit",
+    "Gladiator",
+    "qu41l",
+    "squishy_xX",
+    "Yuri_cs",
+    "Feta",
+    "hotdogjr",
+    "odin69",
+    "Travis_sux",
+    "brian29",
+    "Storm",
+    "Marcel T.",
+    "ted.mTw",
+    "Wei B.",
+    "Espresso",
+    "Boomer",
+    "sarge420",
+    "Jin69",
+    "rotating...",
+    "SaintBang",
+    "CaptainCougar",
+    "dst. ravi",
+    "Snap",
+    "evan *VIP*",
+    "UncleZeus",
+    "Ethan007",
+    "Iguana",
+    "tariq_hs",
+    "Jinx",
+    "adam4",
+    "stuck on ladder",
+    "Shakespeare",
+    "cabbagex",
+    "Fury",
+    "Ozzy",
+    "moex",
+    "Sneeze -=Elite=-",
+    "Cookie",
+    "Jason T.",
+    "spamjr",
+    "Puma @ eSaints",
+    "m4ndr1ll",
+    "Hans_ftw",
+    "Mongoose",
+    "Chomp",
+    "Kilo",
+    "Viper",
+    "bolognajr",
+    "Pepper",
+    "flamingo_ftw",
+    "Drscrub",
+    "Hiccup",
+    "jinx_wtf",
+    "austin82",
+    "Cricket",
+    "TNT",
+    "Boom @ LAN",
+    "pierre",
+    "[KfC] Sheriff",
+    "alex50",
+    "MCRocket",
+    "m4mm07h",
+    "gingerzor",
+    "Hornet //FaZe",
+    "Mike M.",
+    "Gabe's Wallet",
+    "Husky",
+    "wh1z",
+    "hassan75",
+    "pG.Andre",
+    "Dentures",
+    "Doc",
+    "Ashes",
+    "frod",
+    "DJBurger",
+    "boss",
+    "[T] Hammer",
+    "bacon007",
+    "Hans R.",
+    "henri",
+    "f1zz",
+    "LordPow",
+    "Mandrill",
+    "Pizza",
+    "Pony",
+    "Jeff K.",
+    "Hog",
+    "ryan =PwN=",
+    "Slug",
+    "steve_ru",
+    "zebra69",
+    "SaintMantis",
+    "derek",
+    "school tomorrow",
+    "Warthog",
+    "[ncr]Ares",
+    "Bang",
+    "Andre99",
+    "[DE] waspz",
+    "Meerkat.fnatic.fan",
+    "not jordan",
+    "liam69",
+    "Sprocket",
+    "Warthog <3",
+    "c3n7ur10n",
+    "cole_aim",
+    "pG.Silentbob",
+    "Spider",
+    "snailjr",
+    "chad.exe",
+    "anders",
+    "gnocchi_irl",
+    "UncleNachos",
+    "not dmitri",
+    "giovanni24",
+    "~*Leek*~",
+    "Piglet",
+    "Lynx.dignitas_fan",
+    "Panda",
+    "shredderz",
+    "jin_1v1",
+    "King",
+    "Steam_Ghost",
+    "noah_hs",
+    "Da Vinci",
+    "firefly_pro",
+    "dustin_uk",
+    "hiro",
+    "tofu_irl",
+    "takeshi74",
+    "luigi",
+    "fritz",
+    "Muffin",
+    "Calzone",
+    "lil eric",
+    "Sheriff @ eSaints",
+    "venom99",
+    "[LtD] Tilted",
+    "Luke T.",
+    "Rocket.exe",
+    "huskyzor",
+    "wei",
+    "Duckling",
+    "pikachu",
+    "josh61",
+    "Pickle Rick",
+    "emberjr",
+    "Owenx",
+    "c1nn4m0n",
+    "Yawn",
+    "lars",
+    "robin_xX",
+    "Alex R.",
+    "Echo",
+    "Bull",
+    "dustin",
+    "Hyena",
+    "Sausage",
+    "Tony_xX",
+    "Ferret",
+    "Mocha",
+    "brad89",
+    "LordPenny",
+    "Liam_xX",
+    "tigerz",
+    "cr0c",
+    "nils74",
+    "70w3l",
+    "Salami",
+    "big todd",
+    "Paladin",
+    "sam40",
+    "Toxic",
+    "bunny hopper",
+    "achilles1337",
+    "Pirate",
+    "Pigeon.mTw",
+    "ryan24",
+    "hans",
+    "Jose R.",
+    "Nick123",
+    "pterojr",
+    "Jurgen_cs",
+    "celery_tv",
+    "Siesta",
+    "Dice =PwN=",
+    "lemonade_cs",
+    "kRAzy.dignitas_fan",
+    "Kowalski",
+    "Rooster",
+    "Lemonade",
+    "lynx007",
+    "Titan",
+    "marvin69",
+    "liam",
+    "kebab_sux",
+    "Buffalo",
+    "andre4",
+    "Carlos F.",
+    "dial-up connection",
+    "Gus",
+    "Snake",
+    "eric14",
+    "w34$3l",
+    "Porky",
+    "noah",
+    "Finch",
+    "LilRam",
+    "matt",
+    "dmitri",
+    "Donkey",
+    "muff1n",
+    "(2)Player",
+    "Swiss",
+    "popcorn_cs",
+    "Steve_sux",
+    "travis_cs",
+    "Spam",
+    "Meerkat",
+    "Frost",
+    "kyle_se",
+    "h04g13",
+    "MrLatte",
+    "kenji",
+    "Ramen",
+    "Spinach",
+    "Panini",
+    "Bjorn",
+    "negative",
+    "Guppy",
+    "crouch spammer",
+    "austin_se",
+    "snap123",
+    "br1ck",
+    "dst. Puffin",
+    "Olive",
+    "f0x",
+    "SaintWarthog",
+    "dynamitezor",
+    "DJOrca",
+    "Mittens",
+    "$m0k3y",
+    "Bull -RoF-",
+    "dev_aim",
+    "chad_1v1",
+    "Toaster",
+    "SirTitan",
+    "Ethan N.",
+    "$p4rk",
+    "brian",
+    "derek83",
+    "LordWasabi",
+    "lil bobby",
+    "dollar123",
+    "Onion",
+    "Takeshiz",
+    "Nils",
+    "Ivan A.",
+    "the floor",
+    "Tiger",
+    "Beethoven",
+    "tyler34",
+    "Halo",
+    "ivan",
+    "hun73r",
+    "ivan_ru",
+    "DrCrash",
+    "ch40$",
+    "porkyjr",
+    "ShadowStep",
+    "$h3r1ff",
+    "munch123",
+    "kevin from work",
+    "Logan P.",
+    "Mason_xX",
+    "MrSwan",
+    "Lime.dignitas_fan",
+    "yuki29",
+    "Paprika",
+    "SaintCrow",
+    "Marco L.",
+    "jacques",
+    "4r3$",
+    "big lars",
+    "chili_ftw",
+    "Crunch.dignitas_fan",
+    "Yuri A.",
+    "HeadHunter",
+    "SirChimp",
+    "Dmitri R.",
+    "pG.shredder",
+    "bucks99",
+    "Evan1337",
+    "Munch @ LAN",
+    "dst. Cinnamon",
+    "Coconut",
+    "Glacier",
+    "Boar",
+    "BigSneeze",
+    "Bologna",
+    "Stallion",
+    "Prune",
+    "Tracer",
+    "Burp [DnB]",
+    "Grim",
+    "Crane",
+    "The Dude",
+    "fake defuse",
+    "Lynx",
+    "Burger",
+    "chicken nugget",
+    "Gobble",
+    "not kenji",
+    "Luigi W.",
+    "General //FaZe",
+    "bandit_xX",
+    "Gibbon",
+    "tyler",
+    "omar",
+    "Fizz",
+    "1 hp hero",
+    "GrandMasterFlash",
+    "ShrekIsLove",
+    "not tyler",
+    "Cough",
+    "{DoA} Grape",
+    "~*Siesta*~",
+    "paolo_plays",
+    "LordCog",
+    "xX_Yawn",
+    "waffle99",
+    "Kale",
+    "greg_hs",
+    "hold this position",
+    "boom",
+    "hassan_cs",
+    "LordBagel",
+    "[NL] Kaboom",
+    "pumpk1n",
+    "the real kevin",
+    "brad -RoF-",
+    "Jalapeno",
+    "SgtPancake",
+    "Ace",
+    "steakz",
+    "[fr] ice",
+    "gladiator_ftw",
+    "sam_aim",
+    "alex_plays",
+    "Popcorn ^_^",
+    "BigGeneral",
+    "Uncle Pete",
+    "Jin G.",
+    "Magpie",
+    "literally a dog",
+    "Yuki J.",
+    "Lazy",
+    "ali81",
+    "jacques_se",
+    "fritz78",
+    "SgtGuppy",
+    "Nickel",
+    "Venom",
+    "ted_ftw",
+    "Donut",
+    "mic broken",
+    "Bronco",
+    "just vibing",
+    "SaintFluffy",
+    "olaf",
+    "xX_Sn1p3r_Xx",
+    "k4l3",
+    "smoke criminal",
+    "xX_Sausage",
+    "LordPretzel",
+    "pG.Leek",
+    "Beetle",
+    "jeff78",
+    "Crunch",
+    "ravenjr",
+    "arjun49",
+    "nice shot (not)",
+    "Cole L.",
+    "Ogre",
+    "caleb_uk",
+    "fritz_pl",
+    "kevin46",
+    "Sarge",
+    "kevin_de",
+    "LilKraken",
+    "DrsKid",
+    "sabre_sux",
+    "ben9",
+    "Fritz V.",
+    "paladin_sux",
+    "Zebra",
+    "LilCorn",
+    "Cheddar",
+    "ali_plays",
+    "rookz",
+    "pikachu_xX",
+    "Rocket",
+    "sergei76",
+    "Stallion | aXe",
+    "marco_gamer",
+    "Tony C.",
+    "f3nd3r",
+    "Wasabi (AFK)",
+    "andre_de",
+    "Flamingo",
+    "evan21",
+    "cole75",
+    "ninja.mTw",
+    "OldSmurf",
+    "donkey007",
+    "Luis V.",
+    "p0k3r",
+    "Cougar",
+    "Wheeze",
+    "OldSlug",
+    "spray and pray",
+    "Brad A.",
+    "Luiszor",
+    "Bishop",
+    "Giovanni H.",
+    "owen26",
+    "Pigeon",
+    "potato aim",
+    "mom said 1 more",
+    "fire in the hole",
+    "r3x",
+    "dev60",
+    "gremlinzor",
+    "Patch",
+    "Omar S.",
+    "Bjorn L.",
+    "Salsa.fnatic.fan",
+    "radio spam",
+    "yuki",
+    "rhino69",
+    "General",
+    "Sloth",
+    "onion_cs",
+    "klaus_br",
+    "pG.henri",
+    "carlos_hs",
+    "Rusty",
+    "Goat {SWAT}",
+    "gobblex",
+    "Chick",
+    "Radish",
+    "Thud",
+    "mike10",
+    "Marcus J.",
+    "Sam E.",
+    "eric_br",
+    ":vX: SirChick",
+    "tariq",
+    "bjorn_fps",
+    "door camper",
+    "Owen K.",
+    "Grape <3",
+    "Ginger",
+    "Odin",
+    "Atlas",
+    "gg ez",
+    "Lime",
+    "k1w1",
+    "Admin (not)",
+    "Robin",
+    "enemy spotted",
+    "Chad_irl",
+    "Sheep (AFK)",
+    "Achilles",
+    "Burp",
+    "dentures_cs",
+    "cr1ck37",
+    "Jordan J.",
+    "Henri G.",
+    "Pierre A.",
+    "nugg37",
+    "wei_plays",
+    "Carrot",
+    "s0nic",
+    "SgtLlama",
+    "[LtD] Legend",
+    "Arjun V.",
+    "Takeshi M.",
+    "Mason J.",
+    "Yak",
+    "Llama",
+    "ch3rry",
+    "g4rl1c",
+    "Nap {SWAT}",
+    "takeshi",
+    "matt99",
+    "tony_gamer",
+    "Freya",
+    "follow me",
+    "Burrito",
+    "pG.Burrito",
+    "josh",
+    "rush b dont stop",
+    "Luke_cs",
+    "UncleZippy",
+    "jumpman",
+    "$p1n4ch",
+    "Sven69",
+    "Heron [DnB]",
+    "$4ndw1ch",
+    "tariq67",
+    "python_pro",
+    "Ali L.",
+    "work in 5h",
+    "chad",
+    "pirate69",
+    "=TBS= Brick",
+    "[BR] Imp",
+    "Arjunx",
+    "ben_fps",
+    "Lamb",
+    "Brisket",
+    "eco round",
+    "Fuse",
+    "big alex",
+    "dove_cs",
+    "greg",
+    "not marco",
+    "Mule",
+    "Polar ^_^",
+    "Brian M.",
+    "lil boris",
+    "[UK] Outlaw",
+    "Fox",
+    "kRAzy",
+    "Whiz",
+    "p4nd4",
+    "marcus",
+    "Rex",
+    "Moth",
+    "awp or nothing",
+    "Dumpling",
+    "a chair",
+    "[BR] Crow",
+    "nade spammer",
+    "Wasabi",
+    "the real cole",
+    "Garlic",
+    "sven",
+    "chris",
+    "hiro10",
+    "Potato ~ ClanX",
+    "cant hear u",
+    "travis68",
+    "lars27",
+    "sorry for my aim",
+    "CaptainStork",
+    "Bluff",
+    "Nitro",
+    "Paolo P.",
+    "Jake K.",
+    "marcel",
+    "jordan_se",
+    "Davejr",
+    "Hiro G.",
+    "Wham",
+    "Jerky",
+    "carlos69",
+    "the real henri",
+    "max",
+    "Sneeze",
+    "full buy",
+    "Cabbage",
+    "Trex",
+    "goose99",
+    "Bigfoot",
+    "the real hiro",
+    "derek ~ ClanX",
+    "Wraith",
+    "the real sergei",
+    "boris",
+    "TheLegend",
+    "noob",
+    "Doze",
+    "o0Ashes",
+    "Heron",
+    "PC",
+    "Yukijr",
+    "Ribs",
+    "hassan",
+    "donut_cs",
+    "Mamba <3",
+    "cadetz",
+    "noah76",
+    "pr1v473",
+    "Hippo",
+    "anders_fps",
+    "Emu",
+    "Gremlin",
+    "Garlic -RoF-",
+    "gu$",
+    "Adam007",
+    "Deuce",
+    "Gravy",
+    "Diesel",
+    "lasagnax",
+    "chen",
+    "Dylan_pro",
+    "lil olaf",
+    "wtf is this map",
+    "Klaus_cs",
+    "igor78",
+    "pierre_pl",
+    "Turnip",
+    "Waldo",
+    "LordEspresso",
+    "klaus80",
+    "34gl3",
+    "Anaconda",
+    "Lars N.",
+    "$p4r74n",
+    "Dory",
+    "mu$74ng",
+    "General @ eSaints",
+    "nugget",
+    "anaconda_pro",
+    "server owner (fake)",
+    "sergei",
+    "not ben",
+    "storm_tv",
+    "DJKilo",
+    "Colonel",
+    "MrHawk",
+    "Turnip -=Elite=-",
+    "[UK] Bean",
+    "Knight",
+    "not ravi",
+    "jose [DnB]",
+    "Steak",
+    "Kodiak",
+    "Golem",
+    "[GLA] Pretzel",
+    "Josh T.",
+    "jake8",
+    "Stork",
+    "dave43",
+    "Turtle",
+    "Parrot",
+    "Fries",
+    "salsa123",
+    "dutch007",
+    "ozzy1337",
+    "pablo37",
+    "luigi_fps",
+    "Sprocket [DnB]",
+    "Kevin J.",
+    "Fluffy",
+    "CaptainJack",
+    "Starling",
+    "Gizmo",
+    "jose52",
+    "lil kyle",
+    "cooking dinner brb",
+    "Gecko =PwN=",
+    "xViking",
+    "yuki_ru",
+    "Lamb [DnB]",
+    "Crumb",
+    "gramps ~ ClanX",
+    "56k warrior",
+    "Quarter",
+    "Crash",
+    "kaz_pro",
+    "Mozart",
+    "Joker",
+    "bjorn23",
+    "giovanni",
+    "Juice",
+    "Hoagie",
+    "its called skill",
+    "SgtRaisin",
+    "~*Muffin*~",
+    "shredder | 1tap",
+    "Einstein",
+    "Worm",
+    "Sabre",
+    "c0wb0y",
+    "Rooster ^_^",
+    "Mateo_xX",
+    "ice99",
+    "BigRookie",
+    "Nightowl",
+    "Diego1337",
+    "Drumstick",
+    "kaz",
+    "m3l0n",
+    "Kenji P.",
+    "Nick N.",
+    "Pickle",
+    "Toucan",
+    "imp_xX",
+    "ted",
+    "Anderszor",
+    "chameleon_cs",
+    "b1$h0p",
+    "Wren",
+    "luis6",
+    "Mantis",
+    "dylan_br",
+    "Albatross =PwN=",
+    "corporal_wtf",
+    "SgtSeagull",
+    "koala_cs",
+    "l10n",
+    "mason",
+    "kratosx",
+    "jumpman69",
+    "ethan_aim",
+    "Cog",
+    "Bologna.mTw",
+    "Turbo",
+    "Plum",
+    "[T] Eagle",
+    "Noodle",
+    "evan",
+    "dave_gamer",
+    "Achilles.mTw",
+    "olaf_pl",
+    "Ben D.",
+    "*RuS* Ivanzor",
+    "Chili",
+    "Anders H.",
+    "ivan14",
+    "j3rky",
+    "Leopard",
+    "Cash",
+    "ethan64",
+    "Boris N.",
+    "jeff",
+    "Peach",
+    "Max_xX",
+    "(1)Player",
+    "kevin",
+    "Jackal",
+    "Abe Lincoln",
+    "clank69",
+    "Hassanz",
+    "owen",
+    "josh_cs",
+    "zeus",
+    "AFK in spawn",
+    "Captain Obvious",
+    "Hum",
+    "frag_magnet",
+    "Reaper",
+    "the real jeff",
+    "cybercafe pc 7",
+    "silver forever",
+    "BigCash",
+    "Sir Lancelot",
+    "gator_irl",
+    "Nachos",
+    "igor",
+    "mike",
+    "need backup",
+    "Default User",
+    "big_tony",
+    "SirSparrow",
+    "mike_fps",
+    "not raj",
+    "Dusty",
+    "Rattle",
+    "o0Magpie",
+    "Sheep",
+    "arjun_plays",
+    "Snail",
+    "go go go",
+    "Lion",
+    "jaguarx",
+    "todd",
+    "Hen",
+    "$p4gh3771",
+    "brian_1v1",
+    "camper_king",
+    "kenji80",
+    "74c0",
+    "Leek",
+    "Panini.dignitas_fan",
+    "ben",
+    "logan_cs",
+    "=TBS= Zap",
+    "Warthog.fnatic.fan",
+    "mateo87",
+    "not mike",
+    "chris_pl",
+    "Bison",
+    "Gecko",
+    "Puffin",
+    "Mr. Bean",
+    "sam",
+    "Croc",
+    "[DE] sKid",
+    "Dime",
+    "Nap",
+    "Wookie",
+    "Tyler L.",
+    "samuraizor",
+    "Zer0Cool",
+    "yeti007",
+    "ostrich99",
+    "Chameleon",
+    "$h33p",
+    "Cinder",
+    "bull007",
+    "Mongoose =PwN=",
+    "jake_de",
+    "where is bomb",
+    "Ram",
+    "eco again",
+    "doze_pro",
+    "klaus",
+    "Paolo_pro",
+    "todd99",
+    "SilentBob",
+    "Ostrich",
+    "headshot hank",
+    "Pow",
+    "greg83",
+    "i paid for this",
+    "SaintBolt",
+    "Ox <3",
+    "Sniper",
+    "jetz",
+    "kenji_1v1",
+    "Dollar {SWAT}",
+    "Rookie",
+    "pawnzor",
+    "jose_hs",
+    "Jake_cs",
+    "Bobcat",
+    "nick_pl",
+    "mOe",
+    "Raisin",
+    "jin",
+    "jordan32",
+    "Kraken",
+    "Dylan P.",
+    "Latte",
+    "Marvin",
+    "7r4c3r",
+    "henri72",
+    "Jaguar",
+    "apricot1337",
+    "Dustin_xX",
+    "apollojr",
+    "Spartan (AFK)",
+    "Hunter",
+    "wren_tv",
+    "Havoc",
+    "Rhino",
+    "Hydra",
+    "Dev_tv",
+    "silentbob_tv",
+    "Jackal ~ ClanX",
+    "Gordon Freeman",
+    "Sgt. Pepper",
+    "Quail",
+    "SirDusty",
+    "raj61",
+    "gramps",
+    "Udon",
+    "Samurai",
+    "Diego C.",
+    "Weasel",
+    "ryan",
+    "Macaw",
+    "jason83",
+    "Brownie",
+    "Sven C.",
+    "colonel_xX",
+    "marco",
+    "(Fx) Otter",
+    "Flash",
+    "buy awp",
+    "3mu",
+    "rusty_xX",
+    "Viper.exe",
+    "Ivan @ eSaints",
+    "Inferno",
+    "Ghost",
+    "omar29",
+    "n1nj4",
+    "Travis V.",
+    "Hammer -RoF-",
+    "Deagle Daddy",
+    "Banana *VIP*",
+    "paolo",
+    "Dustin B.",
+    "Mammoth",
+    "lil luigi",
+    "omar_plays",
+    "Jurgen P.",
+    ":vX: unnamed",
+    "<PoW> diego",
+    "puma420",
+    "ryan.dignitas_fan",
+    "Eagle",
+    "jake",
+    "papayaz",
+    "Orca",
+    "queenx",
+    "SgtBam",
+    "Ox",
+    "troll420",
+    "ur mom",
+    "ask me about my k/d",
+    "Thunder",
+    "Sushi",
+    "[fr] yuri",
+    "Seagull",
+    "diego_pl",
+    "Olaf S.",
+    "luke60",
+    "why am i T",
+    "Jet",
+    "Goat",
+    "boris5",
+    "tony",
+    "Mustang",
+    "Chuck Norris",
+    "Ares ^_^",
+    "ryan_se",
+    "yuri_se",
+    "logan60",
+    "roguejr",
+    "Thor -RoF-",
+    "i have a gf",
+    "caleb",
+    "Condor",
+    "[KfC] Python",
+    "omar.mTw",
+    "Pelican",
+    "austin",
+    "c4rr",
+    "kid next door",
+    "wallbang wizard",
+    "Melon",
+    "LilDiesel",
+    "=TBS= Spaghetti",
+    "fr0$7",
+    "Sergei G.",
+    "Jack",
+    "scrub -=Elite=-",
+    "Gunner",
+    "Slurp",
+    "MrSloth",
+    "Mango",
+    "buffalo_tv",
+    "my mom says hi",
+    "mamba_ftw",
+    "diego32",
+    "[NL] LilNickel",
+    "Pop",
+    "Sandwich [DnB]",
+    "jason_hs",
+    "hans_gamer",
+    "Orca -=Elite=-",
+    "lars_de",
+    "pixel_xX",
+    "meerkat_cs",
+    "Dove",
+    "SirPony",
+    "Dave R.",
+    "toilet break",
+    "Turkey",
+    "PlzNoKillMe",
+    "ali",
+    "Sandwich",
+    "anders -RoF-",
+    "panini1337",
+    "-=WaR=- Stromboli",
+    "Ravi V.",
+    "adam_de",
+    "Pancake",
+    "jin32",
+    "finchx",
+    "Ptero",
+    "jurgen57",
+    "Nova",
+    "Waffle",
+    "not a cop",
+    "vent dweller",
+    "sven87",
+    "p3pp3r",
+    "Cadet",
+    "Pablo N.",
+    "Gator",
+    "Caleb W.",
+    "Munch",
+    "DJ Krunk",
+    "here for the snacks",
+    "Greg S.",
+    "fritz -=Elite=-",
+    "Corporal",
+    "Brie",
+    "Loki",
+    "brad",
+    "regroup team",
+    "giovanni_gamer",
+    "n0v4",
+    "cole",
+    "hippo1337",
+    "Zippy",
+    "grandma gamer",
+    "Pesto",
+    "~*Hog*~",
+    "ravi39",
+    "Widget",
+    "boarzor",
+    "dodox",
+    "lil jacques",
+    "Fender",
+    "hiro_hs",
+    "Centurion",
+    "Medic",
+    "mason66",
+    "kyle",
+    "dave",
+    "Puma",
+    "Wasp",
+    "Nils J.",
+    "d0ry",
+    "max_hs",
+    "toasterzor",
+    "sector clear",
+    "pikachu [DnB]",
+    "save pls",
+    "takeshi_hs",
+    "Scorpion",
+    "Ravioli",
+    "Beaver",
+    "Swan",
+    "toxic420",
+    "dmitri86",
+    "Penny",
+    "=(e)= Lux",
+    "=(e)= Nova",
+    "=(e)= Echo",
+    "=(e)= Pixel",
+    "=(e)= Byte",
+    "=(e)= Glitch",
+    "<<OGs>> Munch",
+    "[SAS] Cough",
+    "[TFR] Pizza",
+    "<<OGs>> Cobra",
+    "[CT] Munch",
+    "[ZZZ] Ghost",
+    "Porky | 1tap",
+    "=DD= yuki",
+    "[NUB] Sniper",
+    "[CSN] Cricket",
+    "(KG) Nachos",
+    "~WoW~ Ogre",
+    "4fun | Pickle",
+    "GG | Glacier",
+    "[eZ] Zeus",
+    "[ICE] Mocha",
+    "[Dad] Macaw",
+    "[AwP] Shark",
+    "[NUB] chris",
+    "[BoB] Fries",
+    "[HOT] Nugget",
+    "[RIP] Turbo",
+    "[OLD] ben",
+    "[ZZZ] Ben",
+    "$h4d0w$73p",
+    "[TFR] Ranger",
+    "[TaCo] liam",
+    "[HOT] Doze",
+    "[42] Olive",
+    "[HxC] Swiss",
+    "[TFR] Tyler",
+    "Team8 | Dime",
+    "[MoB] Python",
+    "[BRB] General",
+    "[MoB] Fury",
+    "[HxC] Panther",
+    "Lamb | aXe",
+    "[SoD] Pea",
+    "[HOT] Hiccup",
+    "[NoX] Gecko",
+    "[CSN] Sloth",
+    "(KG) Ginger",
+    "[CT] mason",
+    "<GoD> Yeti",
+    "[Dad] Flash",
+    "[BRB] Burrito",
+    "4fun | Panther",
+    "[XXL] Loki",
+    "[SAS] Donut",
+    "[AwP] yuki",
+    "[XXL] Nickel",
+    "[eZ] andre",
+    "[TaCo] Mittens",
+    "[42] Lasagna",
+    "[CSN] Muffin",
+    "(KG) olaf",
+    "=DD= Medic",
+    "GG | tyler",
+    "Team8 | Cowboy",
+    "[HxC] Jack",
+    "Storm | 1tap",
+    "Gus | aXe",
+    "<GoD> Latte",
+    "[CT] ryan",
+    "<<OGs>> Ali",
+    "<GoD> Bam",
+    "|LoL| chen",
+    "~WoW~ Squishy",
+    "~WoW~ Melon",
+    "|LoL| Rooster",
+    "[ICE] Cole",
+    "[SoD] Ember",
+    "[RIP] Jerky",
+    "GG | mike",
+    "[ZZZ] Weasel",
+    "[OLD] Nightingale",
+    "[BoB] Otter",
+    "[NoX] Sergei",
+    "[XXL] henri",
+    "Vortex",
+    "Kain",
+    "[xDS] Riddle",
+    "[xDS] Spook",
+    "Zero",
+    "-=[CoC]=-Grimm",
+    "Tank",
+    "-=[CoC]=-Ozzy",
+    "Saber",
+    "{SoB} Rex",
+    "{SoB}Dingo",
+    "{SoB} Mad Max",
+    "Bones",
+    ".:FoX:. Kit",
+    ".:FoX:.Vixen",
+    ".:FoX:. Ember",
+    "Sly",
+    "|TKO|Hammer",
+    "Jab",
+    "Uppercut",
+    "Southpaw",
+    "|TKO|Rocky",
+    "~*NoS*~Turbo",
+    "|SoS| Drift",
+    "~*NoS*~ Nitro",
+    "Clutch",
+    "~*NoS*~ Gears",
+    "::CoD::Fishbone",
+    "::CoD:: Gill",
+    "Tuna",
+    "::CoD:: Kraken",
+    "Anchor",
+    "Ignite",
+    "-[HFX]- Pyro",
+    "Scorch",
+    "-[HFX]- Flint",
+    "(eLx) Shade",
+    "(eLx) Phantom",
+    "(eLx) Specter",
+    "|SoS| Hollow",
+    "[FPS] Frame",
+    "Vsync",
+    "[FPS] Tick",
+    "Lag",
+    "Ping",
+    "-=xXx=-Sniper",
+    "Shadow",
+    "-=xXx=- Venom",
+    "<<WoD>> Loki",
+    "<<WoD>> Freya",
+    "Tyr",
+    "Baldur",
+    "[dG] Doc",
+    "[dG] Medic",
+    "Stitch",
+    "Ripper",
+    "^RaW^ Fang",
+    "Claw",
+    "[PL] Howl",
+    "^RaW^Talon",
+    ".|AoS|.Monk",
+    "Abbot",
+    "Friar",
+    ".|AoS|. Bishop",
+    "-=WaR=- Deacon",
+    "Squire",
+    "Lancer",
+    "{KoS} Paladin",
+    "{KoS} Rogue",
+    "Pickles",
+    "-=PkP=- Muffin",
+    "-=PkP=- Waffle",
+    "Toast",
+    "-=PkP=-Bagel",
+    "[oW] Owl",
+    "Hoot",
+    "[oW]Night",
+    "[oW] Feather",
+    "Talon",
+    "*SR* Steel",
+    "*SR* Rivet",
+    "Anvil",
+    "*SR* Forge",
+    "Envy",
+    "Greed",
+    "]NV[ Pride",
+    "Wrath",
+    "]NV[ Sloth",
+    "noob1",
+    "(LLJK) noob2",
+    "(LLJK) the_kid",
+    "lagger",
+    "afk_dave",
+    "~eXe~ Exe",
+    "~eXe~ Dll",
+    "~eXe~Bat",
+    "Cmd",
+    "Sys",
+    "Arthur",
+    "Lancelot",
+    "[KoA] Gawain",
+    "[KoA] Percival",
+    "[KoA] Galahad",
+    "Smog",
+    "Fog",
+    "|=HaZe=|Mist",
+    "|=HaZe=| Vapor",
+    "Cloud",
+    "Kernel",
+    "=DeV=Shell",
+    "Root",
+    "Sudo",
+    "=DeV=Daemon",
+    ">GH< Ghost",
+    "Wisp",
+    ">GH< Banshee",
+    "Poltergeist",
+    "Circuit",
+    "Diode",
+    "Volt",
+    "[TeK] Ohm",
+    "[TeK] Watt",
+    "Amp",
+    "Sunny",
+    "Ray",
+    "~SoL~ Helios",
+    "~SoL~ Dawn",
+    "Flare",
+    "Glock",
+    "-[9mm]-Beretta",
+    "-[9mm]- Usp",
+    "-[9mm]-Deag",
+    "P228",
+    "unnamed",
+    "-=DoD=- Reaper",
+    "-=DoD=- Ghost",
+    "[NBK]neo",
+    "[NBK]Sk1ll",
+    "|eXo|Kaos",
+    "|eXo|Venom",
+    "{SoB} Tank",
+    "TfS*Hunter",
+    "TfS*Raven",
+    "x.Tag.x Bob",
+    "x.Tag.x Lou",
+    "~WoW~ Pickles",
+    "mTw|Ksu",
+    "mTw|Fenrir",
+    "[FTW]Sniper",
+    "[FTW]Bandit",
+    "xXx_Killer_xXx",
+    "xX_Ninja_Xx",
+    "-=Sn1p3r=-",
+    "H4x0r",
+    "l33t",
+    "pwnz0r",
+    "1337n00b",
+    "D34TH",
+    "Gh0st",
+    "n00b",
+    "^_^",
+    "TheOne",
+    "SilentAssassin",
+    "~*Angel*~",
+    "PaRaDoX",
+    "DeathBringer",
+    "Skillz",
+    "Mr.Pink",
+    "KillerBee",
+    "Frodo",
+    "bart_simpson",
+    "SpongeBob",
+    "Leeroy",
+    "DarkLord",
+    "NightHawk",
+    "Blade",
+    "Psycho",
+    "Cyber",
+    "Neo",
+    "Matrix",
+    "Morpheus",
+    "Trinity",
+    "Solid",
+    "Raiden",
+    "Sephiroth",
+    "Link",
+    "Frosty",
+    "Cheese",
+    "Dr.Evil",
+    "Mr.T",
+    "Rambo",
+    "Terminator",
+    "JohnnyB",
+    "Pizza Guy",
+    "Zombie",
+    "Mad Max",
+    "Kalle",
+    "Pedro_BR",
+    "Tomek",
+    "Jens",
+    "Piotr",
+    "Kuba",
+    "Dima",
+    "Sasha",
+    "Vovan",
+    "Joao",
+    "Tiago",
+    "Kaique",
+    "Jorge",
+    "Pepe",
+    "Matthias",
+    "Jonas",
+    "Hannes",
+    "Mikko",
+    "Pekka",
+    "Jussi",
+    "Mads",
+    "Rasmus",
+    "Bas",
+    "Jeroen",
+    "Thibaut",
+    "Kevin_FR",
+    "Nico"
+  ],
+  "newBeside": false,
+  "people": {
+    "archetypes": [
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          },
+          {
+            "key": "humor",
+            "value": "none"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "q",
+        "name": "just_plays",
+        "style": "-",
+        "weight": 60
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "silent"
+          },
+          {
+            "key": "role",
+            "value": "regular"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "q",
+        "name": "silent_regular",
+        "style": "-",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "q",
+        "name": "quiet_good_player",
+        "style": "careful",
+        "weight": 25
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "role",
+            "value": "regular"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "f",
+        "name": "polite_regular",
+        "style": "-",
+        "weight": 25
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "normal"
+          },
+          {
+            "key": "temper",
+            "value": "normal"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "c",
+        "name": "average_joe",
+        "style": "-",
+        "weight": 40
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "chill"
+          },
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "c",
+        "name": "chill_regular",
+        "style": "roamer",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "regular"
+          },
+          {
+            "key": "age",
+            "value": "adult"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "c",
+        "name": "evening_regular",
+        "style": "-",
+        "weight": 20
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "drifter"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "c",
+        "name": "drifter",
+        "style": "-",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "f",
+        "name": "nice_guy",
+        "style": "-",
+        "weight": 20
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          },
+          {
+            "key": "age",
+            "value": "adult"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "f",
+        "name": "helpful_vet",
+        "style": "careful",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "talk",
+            "value": "quiet"
+          }
+        ],
+        "group": "; ---- the everyday majority: plain players who mostly just play",
+        "letter": "f",
+        "name": "gg_every_map",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "silent"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "L",
+        "name": "lurker",
+        "style": "lurker",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "silent"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "L",
+        "name": "lurker_sniper",
+        "style": "awper",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          },
+          {
+            "key": "ego",
+            "value": "humble"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "L",
+        "name": "sneaky_flanker",
+        "style": "lurker",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "a",
+        "name": "backline_awper",
+        "style": "awper",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "silent"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "6",
+        "name": "ninja",
+        "style": "ninja",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "4",
+        "name": "camper",
+        "style": "camper",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "chill"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "4",
+        "name": "corner_camper",
+        "style": "camper",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "chill"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- quiet ones and lurkers",
+        "letter": "4",
+        "name": "patient_holder",
+        "style": "careful",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "t",
+        "name": "tryhard",
+        "style": "-",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "skill",
+            "value": "pro"
+          },
+          {
+            "key": "role",
+            "value": "regular"
+          },
+          {
+            "key": "age",
+            "value": "adult"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "t",
+        "name": "ex_clan_vet",
+        "style": "careful",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "clan"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "7",
+        "name": "clan_member",
+        "style": "-",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "clan"
+          },
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "7",
+        "name": "clan_recruiter",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "skill",
+            "value": "good"
+          },
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "E",
+        "name": "pug_player",
+        "style": "careful",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          },
+          {
+            "key": "hobby",
+            "value": "lan"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "E",
+        "name": "esports_wannabe",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "dry"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "N",
+        "name": "stats_nerd",
+        "style": "careful",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "a",
+        "name": "awp_whore",
+        "style": "awper",
+        "weight": 20
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "O",
+        "name": "deagle_cowboy",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          },
+          {
+            "key": "temper",
+            "value": "chill"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "O",
+        "name": "headshot_guy",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "chill"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "Z",
+        "name": "clutch_player",
+        "style": "careful",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "S",
+        "name": "movement_nerd",
+        "style": "rusher",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "teen"
+          },
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "S",
+        "name": "bhop_kid",
+        "style": "rusher",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          },
+          {
+            "key": "skill",
+            "value": "average"
+          }
+        ],
+        "group": "; ---- tryhards and good players",
+        "letter": "O",
+        "name": "overconfident",
+        "style": "rusher",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "salty",
+        "style": "-",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "age",
+            "value": "adult"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "salty_vet",
+        "style": "-",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "rager",
+        "style": "rusher",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "warmth",
+            "value": "cold"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "rage_quitter",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "ego",
+            "value": "normal"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "H",
+        "name": "hacker_accuser",
+        "style": "-",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "l",
+        "name": "blames_lag",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "drifter"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "l",
+        "name": "lagger_56k",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "warmth",
+            "value": "cold"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "b",
+        "name": "blames_team",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "b",
+        "name": "backseat_gamer",
+        "style": "careful",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "whiner",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "s",
+        "name": "sore_loser",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "humble"
+          },
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "u",
+        "name": "self_blamer",
+        "style": "-",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "ego",
+            "value": "humble"
+          }
+        ],
+        "group": "; ---- salty and tilty",
+        "letter": "u",
+        "name": "apologizer",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "j",
+        "name": "joker",
+        "style": "-",
+        "weight": 20
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "dry"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "j",
+        "name": "dry_wit",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "troll"
+          },
+          {
+            "key": "warmth",
+            "value": "cold"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "j",
+        "name": "troll",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "9",
+        "name": "spray_artist",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "teen"
+          },
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "3",
+        "name": "leet_kid",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "5",
+        "name": "knife_maniac",
+        "style": "knifer",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "g",
+        "name": "nade_spammer",
+        "style": "nader",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "y",
+        "name": "weird_gun_guy",
+        "style": "weirdgun",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "y",
+        "name": "shotgun_fan",
+        "style": "weirdgun",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "dry"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "y",
+        "name": "pistol_only",
+        "style": "weirdgun",
+        "weight": 3
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "spammer"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "Y",
+        "name": "yapper",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          },
+          {
+            "key": "age",
+            "value": "teen"
+          }
+        ],
+        "group": "; ---- jokers and trolls",
+        "letter": "j",
+        "name": "meme_quoter",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "kid"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "k",
+        "name": "kid",
+        "style": "rusher",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "kid"
+          },
+          {
+            "key": "temper",
+            "value": "tilty"
+          },
+          {
+            "key": "talk",
+            "value": "spammer"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "k",
+        "name": "screaming_kid",
+        "style": "rusher",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "kid"
+          },
+          {
+            "key": "ego",
+            "value": "showoff"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "h",
+        "name": "hype_kid",
+        "style": "rusher",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "teen"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "e",
+        "name": "teen_rusher",
+        "style": "rusher",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "teen"
+          },
+          {
+            "key": "hobby",
+            "value": "school"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "k",
+        "name": "school_kid",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "skill",
+            "value": "newbie"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "n",
+        "name": "newbie",
+        "style": "-",
+        "weight": 30
+      },
+      {
+        "fixed": [
+          {
+            "key": "skill",
+            "value": "newbie"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "n",
+        "name": "confused_newbie",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "skill",
+            "value": "newbie"
+          },
+          {
+            "key": "ego",
+            "value": "humble"
+          },
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- kids and teens",
+        "letter": "n",
+        "name": "humble_newbie",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "old"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "o",
+        "name": "old_timer",
+        "style": "careful",
+        "weight": 25
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "old"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "o",
+        "name": "beta_vet",
+        "style": "careful",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "old"
+          },
+          {
+            "key": "hobby",
+            "value": "cz"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "o",
+        "name": "nostalgic_15",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "adult"
+          },
+          {
+            "key": "role",
+            "value": "afk"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "D",
+        "name": "dad_gamer",
+        "style": "-",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "adult"
+          },
+          {
+            "key": "hobby",
+            "value": "work"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "D",
+        "name": "dad_after_work",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "sleep"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "d",
+        "name": "night_owl",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "chill"
+          },
+          {
+            "key": "talk",
+            "value": "quiet"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "d",
+        "name": "half_asleep",
+        "style": "-",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "afk"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "d",
+        "name": "afk_er",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "food"
+          }
+        ],
+        "group": "; ---- adults and old-timers",
+        "letter": "D",
+        "name": "brb_food",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "chatty"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "i",
+        "name": "caller",
+        "style": "-",
+        "weight": 20
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "quiet"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "i",
+        "name": "quiet_igl",
+        "style": "careful",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "8",
+        "name": "objective_guy",
+        "style": "objective",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "normal"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "8",
+        "name": "bomb_runner",
+        "style": "objective",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "8",
+        "name": "hostage_hero",
+        "style": "objective",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "f",
+        "name": "team_player",
+        "style": "careful",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "ego",
+            "value": "humble"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "w",
+        "name": "medic_type",
+        "style": "careful",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "w",
+        "name": "wholesome",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          },
+          {
+            "key": "skill",
+            "value": "good"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- the team's people",
+        "letter": "R",
+        "name": "coach",
+        "style": "careful",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "admin"
+          }
+        ],
+        "group": "; ---- rule enforcers and admin wannabes",
+        "letter": "K",
+        "name": "admin_wannabe",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "role",
+            "value": "admin"
+          },
+          {
+            "key": "humor",
+            "value": "none"
+          }
+        ],
+        "group": "; ---- rule enforcers and admin wannabes",
+        "letter": "K",
+        "name": "rule_lawyer",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- rule enforcers and admin wannabes",
+        "letter": "K",
+        "name": "fair_play_guy",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- rule enforcers and admin wannabes",
+        "letter": "K",
+        "name": "anti_camper",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- map people",
+        "letter": "v",
+        "name": "map_voter",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "awp"
+          }
+        ],
+        "group": "; ---- map people",
+        "letter": "v",
+        "name": "dust2_only",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- map people",
+        "letter": "v",
+        "name": "iceworld_fan",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- map people",
+        "letter": "v",
+        "name": "map_hater",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "br"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "brazilian",
+        "style": "rusher",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "ru"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "russian",
+        "style": "-",
+        "weight": 12
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "pl"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "polish",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "de"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "german",
+        "style": "careful",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "se"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "swede",
+        "style": "-",
+        "weight": 10
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "fi"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "finn",
+        "style": "careful",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "dk"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "dane",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "nl"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "dutch",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "fr"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "french",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "es"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "x",
+        "name": "spaniard",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "uk"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "B",
+        "name": "brit",
+        "style": "-",
+        "weight": 15
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "au"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "B",
+        "name": "aussie",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "se"
+          },
+          {
+            "key": "warmth",
+            "value": "warm"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "f",
+        "name": "polite_swede",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "ru"
+          },
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "s",
+        "name": "salty_russian",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "br"
+          },
+          {
+            "key": "talk",
+            "value": "chatty"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "h",
+        "name": "loud_brazilian",
+        "style": "rusher",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "de"
+          },
+          {
+            "key": "humor",
+            "value": "dry"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "o",
+        "name": "dry_german",
+        "style": "careful",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "region",
+            "value": "uk"
+          },
+          {
+            "key": "humor",
+            "value": "goofy"
+          }
+        ],
+        "group": "; ---- from somewhere: their English shows it, now and then a word of their own",
+        "letter": "B",
+        "name": "british_lad",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "wc3"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "wc3_player",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "wow"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "d",
+        "name": "wow_addict",
+        "style": "-",
+        "weight": 8
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "halo"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "halo_fan",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "cars"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "car_guy",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "metal"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "metalhead",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "music"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "music_guy",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "footy"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "B",
+        "name": "footy_fan",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "lan"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "t",
+        "name": "lan_rat",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "source"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "o",
+        "name": "source_beta_guy",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "girlfriend"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "c",
+        "name": "girlfriend_guy",
+        "style": "-",
+        "weight": 5
+      },
+      {
+        "fixed": [
+          {
+            "key": "hobby",
+            "value": "food"
+          }
+        ],
+        "group": "; ---- hobbies they bring up",
+        "letter": "D",
+        "name": "foodie",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "humor",
+            "value": "dry"
+          }
+        ],
+        "group": "; ---- grammar and other small types",
+        "letter": "G",
+        "name": "grammar_nerd",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "age",
+            "value": "teen"
+          }
+        ],
+        "group": "; ---- grammar and other small types",
+        "letter": "3",
+        "name": "leetspeak",
+        "style": "-",
+        "weight": 4
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- grammar and other small types",
+        "letter": "l",
+        "name": "lagger_complainer",
+        "style": "-",
+        "weight": 6
+      },
+      {
+        "fixed": [
+          {
+            "key": "temper",
+            "value": "tilty"
+          }
+        ],
+        "group": "; ---- grammar and other small types",
+        "letter": "H",
+        "name": "wallhack_paranoid",
+        "style": "lurker",
+        "weight": 5
+      }
+    ],
+    "conflicts": [
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "skill",
+          "value": "pro"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "role",
+          "value": "admin"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "old"
+        },
+        "b": {
+          "key": "humor",
+          "value": "troll"
+        }
+      },
+      {
+        "a": {
+          "key": "talk",
+          "value": "silent"
+        },
+        "b": {
+          "key": "humor",
+          "value": "troll"
+        }
+      },
+      {
+        "a": {
+          "key": "talk",
+          "value": "silent"
+        },
+        "b": {
+          "key": "role",
+          "value": "admin"
+        }
+      },
+      {
+        "a": {
+          "key": "talk",
+          "value": "spammer"
+        },
+        "b": {
+          "key": "temper",
+          "value": "chill"
+        }
+      },
+      {
+        "a": {
+          "key": "warmth",
+          "value": "warm"
+        },
+        "b": {
+          "key": "humor",
+          "value": "troll"
+        }
+      },
+      {
+        "a": {
+          "key": "skill",
+          "value": "newbie"
+        },
+        "b": {
+          "key": "style",
+          "value": "awper"
+        }
+      },
+      {
+        "a": {
+          "key": "skill",
+          "value": "newbie"
+        },
+        "b": {
+          "key": "role",
+          "value": "clan"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "work"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "old"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "school"
+        }
+      },
+      {
+        "a": {
+          "key": "age",
+          "value": "kid"
+        },
+        "b": {
+          "key": "hobby",
+          "value": "girlfriend"
+        }
+      }
+    ],
+    "fixed": [],
+    "hobbies": [
+      {
+        "id": "wc3",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "wow",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "halo",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "school",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "work",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "cars",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "music",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "lan",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "cz",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "source",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "awp",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "sleep",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "food",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "girlfriend",
+        "sex": "man",
+        "weight": 10
+      },
+      {
+        "id": "footy",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "metal",
+        "sex": "",
+        "weight": 10
+      },
+      {
+        "id": "skate",
+        "sex": "",
+        "weight": 10
+      }
+    ],
+    "weights": [
+      {
+        "trait": "warmth",
+        "weights": [
+          25,
+          50,
+          25
+        ]
+      },
+      {
+        "trait": "ego",
+        "weights": [
+          25,
+          55,
+          20
+        ]
+      },
+      {
+        "trait": "temper",
+        "weights": [
+          30,
+          45,
+          25
+        ]
+      },
+      {
+        "trait": "talk",
+        "weights": [
+          12,
+          33,
+          33,
+          17,
+          5
+        ]
+      },
+      {
+        "trait": "humor",
+        "weights": [
+          35,
+          30,
+          25,
+          10
+        ]
+      },
+      {
+        "trait": "age",
+        "weights": [
+          7,
+          35,
+          46,
+          12
+        ]
+      },
+      {
+        "trait": "skill",
+        "weights": [
+          20,
+          45,
+          25,
+          10
+        ]
+      },
+      {
+        "trait": "role",
+        "weights": [
+          68,
+          20,
+          4,
+          6,
+          2
+        ]
+      },
+      {
+        "trait": "region",
+        "weights": [
+          25,
+          12,
+          10,
+          6,
+          7,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "trait": "style",
+        "weights": [
+          14,
+          22,
+          14,
+          18,
+          6,
+          6,
+          3,
+          4,
+          3,
+          6,
+          3
+        ]
+      }
+    ]
+  },
+  "problems": [],
+  "regulars": []
+}

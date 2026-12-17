@@ -1,0 +1,315 @@
+// Bot chat: the lines bots say, by section (what happened), with a search; the person's own lines
+// added, edited and removed with pickers instead of the ini syntax; Loner-Strike's lines turned off
+// (never edited: an update replaces them; "Edit a copy" turns one off and starts one of their own).
+// Per language, like the translated bot chat files. Saved into botchat-user.ini (tools/botchat.rs).
+
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+import { Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { ActionBar } from "../common/ActionBar";
+import { Empty, Loading } from "../common";
+import { errorText, useBusy } from "../common/api";
+import { fmtLanguage, serverText, Trans, useLang } from "../../../i18n";
+import { useNav } from "../../../store";
+import { chatStatus, checkChat, restoreChat, saveChat, tokens, type Mine, type MyLine, type Problem, type Section, type Status } from "./botchatApi";
+import { explainAll, sectionGroup, sectionLabel, tc, type Ctx } from "./chatWords";
+import { LineEditor } from "./LineEditor";
+import "./botchat.css";
+import "../people/people.css";
+
+const EMPTY: Mine = { lines: [], off: [], words: [] };
+const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+const SHOW = 150;
+type Filter = "all" | "mine" | "off";
+
+function ProblemList({ list }: { list: Problem[] }) {
+  if (!list.length) return null;
+  return (
+    <ul className="pp-problems">
+      {list.map((p, i) => (
+        <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
+          {tc(p.error ? "problemFix" : "problemNote", { text: p.text })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function BotChat() {
+  const toast = useToast();
+  const ask = useConfirm();
+  const qc = useQueryClient();
+  const appLang = useLang((s) => s.lang);
+  const [lang, setLang] = useState<string | null>(null);
+  const want = lang ?? appLang;
+  const status = useQuery({ queryKey: ["tools", "botchat", want], queryFn: ({ signal }) => chatStatus(want, signal), retry: (n, e) => n < 1 && !String(e).includes("Bots don't type") });
+  // (the app's language when bots type in it; else English)
+  const english = useQuery({ queryKey: ["tools", "botchat", "en"], queryFn: ({ signal }) => chatStatus("en", signal), enabled: status.isError && lang === null });
+  const st: Status | undefined = status.data ?? (lang === null ? english.data : undefined);
+  const [mine, setMine] = useState<Mine>(EMPTY);
+  const [saved, setSaved] = useState<Mine>(EMPTY);
+  const [problems, setProblems] = useState<Problem[]>([]);
+  const [sel, setSel] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const [filter, setFilter] = useState<Filter>("all");
+  const [editing, setEditing] = useState<{ index: number | null; line: MyLine; copyOf?: string } | null>(null);
+  const [more, setMore] = useState(false);
+  const { working, run } = useBusy();
+
+  const reset = (s: Status) => {
+    setMine(clone(s.mine));
+    setSaved(clone(s.mine));
+    setProblems(s.problems);
+    setEditing(null);
+  };
+  useEffect(() => {
+    if (st) reset(st);
+  }, [st?.lang, status.dataUpdatedAt, english.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const dirty = JSON.stringify(mine) !== JSON.stringify(saved);
+  // the whole file's problems, a moment after a change
+  useEffect(() => {
+    if (!st || !dirty) {
+      if (st) setProblems(st.problems);
+      return;
+    }
+    let live = true;
+    const t = setTimeout(async () => {
+      const r = await checkChat(st.lang, mine);
+      if (live && !r.error) setProblems(r.problems ?? []);
+    }, 300);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [mine, st, dirty]);
+
+  const lower = q.trim().toLowerCase();
+  const offAll = (name: string) => mine.off.some((o) => o.section === name && !o.line);
+  const isOff = (name: string, cond: string, text: string) => offAll(name) || mine.off.some((o) => o.section === name && o.line === `${cond}|${text}`);
+  const sections = useMemo(() => {
+    if (!st) return [] as (Section & { mine: number; off: number; label: string; groupLabel: string; hit: boolean })[];
+    const names = new Set(st.sections.map((s) => s.name));
+    const extra: Section[] = [...new Set(mine.lines.map((l) => l.section))].filter((n) => !names.has(n)).map((name) => ({ name, group: "", note: "", lines: [], english: 0 }));
+    return [...st.sections, ...extra]
+      .map((s) => {
+        const label = sectionLabel(s.name);
+        const hit = !lower || label.toLowerCase().includes(lower) || s.name.includes(lower) || s.note.toLowerCase().includes(lower) || s.lines.some((l) => l.text.toLowerCase().includes(lower)) || mine.lines.some((l) => l.section === s.name && l.text.toLowerCase().includes(lower));
+        return { ...s, label, groupLabel: sectionGroup(s.name, s.group), mine: mine.lines.filter((l) => l.section === s.name).length, off: s.lines.filter((l) => isOff(s.name, l.cond, l.text)).length, hit };
+      })
+      .filter((s) => s.hit && (filter === "all" || (filter === "mine" && s.mine > 0) || (filter === "off" && s.off > 0)))
+      .sort((a, b) => a.groupLabel.localeCompare(b.groupLabel) || a.label.localeCompare(b.label));
+  }, [st, mine, lower, filter]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (status.isPending && !english.data) return <Loading text={tc("loading")} />;
+  if (!st) return <LoadError text={errorText(status.error ?? english.error, tc("couldntRead"))} onRetry={() => status.refetch()} />;
+  if (!st.sections.length) return <Empty title={tc("noLines")} text={tc("noLinesText")} />;
+
+  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords };
+  const cur = sections.find((s) => s.name === sel) ?? st.sections.find((s) => s.name === sel) ?? null;
+  const myLines = mine.lines.map((l, i) => ({ l, i })).filter(({ l }) => l.section === sel);
+  const errors = problems.filter((p) => p.error);
+  const lineProblems = (i: number) => problems.filter((p) => p.where === `line:${i}`);
+  const staleOff = problems.filter((p) => p.where.startsWith("off:") && !p.error);
+  const langs = st.langs.filter((l) => l.shipped || l.mine);
+  const bad = lang === null && status.isError;
+
+  const setOff = (section: string, line: string, off: boolean) =>
+    setMine((m) => ({ ...m, off: off ? [...m.off.filter((o) => !(o.section === section && o.line === line)), { section, line }] : m.off.filter((o) => !(o.section === section && o.line === line)) }));
+  const done = (l: MyLine) => {
+    if (!editing) return;
+    setMine((m) => {
+      const lines = editing.index === null ? [...m.lines, l] : m.lines.map((x, j) => (j === editing.index ? l : x));
+      const off = editing.copyOf && !m.off.some((o) => o.section === l.section && o.line === editing.copyOf) ? [...m.off, { section: l.section, line: editing.copyOf }] : m.off;
+      return { ...m, lines, off };
+    });
+    setEditing(null);
+  };
+  const after = (r: { error?: string; message?: string; status?: Status }, fallback: string) => {
+    if (r.error) return toast(serverText(r), true);
+    toast(r.message ? serverText(r, "message") : fallback);
+    if (r.status) qc.setQueryData(["tools", "botchat", r.status.lang], r.status);
+    else qc.invalidateQueries({ queryKey: ["tools", "botchat"] });
+  };
+  const save = () => run(tc("save.saving"), async () => after(await saveChat(st.lang, mine), tc("save.saved")));
+  const putBack = async () => {
+    if (!(await ask(tc("save.putBackAsk"), { ok: tc("save.putBack") }))) return;
+    await run(tc("save.puttingBack"), async () => after(await restoreChat(st.lang), tc("save.saved")));
+  };
+  const pickLang = async (l: string) => {
+    if (dirty && !(await ask(tc("switchAsk", { lang: fmtLanguage(l) }), { ok: tc("switch") }))) return;
+    setLang(l);
+    setSel(null);
+  };
+
+  // (a search that finds lines here shows only those; one that found the section shows them all)
+  const all = cur?.lines ?? [];
+  const lineHit = all.some((l) => lower && l.text.toLowerCase().includes(lower));
+  const shownLines = lineHit ? all.filter((l) => l.text.toLowerCase().includes(lower)) : all;
+  let lastGroup = "";
+
+  return (
+    <div className="bc tl-page">
+      <div className="tl-head bc-head">
+        <label className="bc-lang">
+          <span>{tc("langLabel")}</span>
+          <select value={st.lang} aria-label={tc("langLabel")} onChange={(e) => pickLang(e.target.value)}>
+            {langs.map((l) => (
+              <option key={l.code} value={l.code}>
+                {fmtLanguage(l.code)}
+              </option>
+            ))}
+          </select>
+          <Info text={tc("langInfo")} />
+        </label>
+        <span className="muted">
+          <Trans t={tc} k="for" vars={{ game: st.game }} />
+        </span>
+      </div>
+      {bad && <p className="muted bc-note">{tc("langNoBots", { lang: fmtLanguage(appLang) })}</p>}
+      <p className="muted pp-hint">
+        {tc("intro")}{" "}
+        <button type="button" className="pp-link" onClick={() => useNav.getState().go("tools", "people")}>
+          {tc("openPeople")}
+        </button>
+      </p>
+      {staleOff.length > 0 && (
+        <p className="pp-warning bc-note">
+          {tc("staleOff", { count: staleOff.length })}{" "}
+          <button type="button" className="pp-link" onClick={() => setMine((m) => ({ ...m, off: m.off.filter((_, i) => !staleOff.some((p) => p.where === `off:${i}`)) }))}>
+            {tc("forget")}
+          </button>
+        </p>
+      )}
+      <div className="bc-grid">
+        <div className="panel pp-list bc-list">
+          <input className="search" type="search" placeholder={tc("search")} aria-label={tc("searchLabel")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <Segmented label={tc("filter")} values="all mine off" labels={[tc("filterAll"), tc("filterMine"), tc("filterOff")]} current={filter} onPick={(v) => setFilter(v as Filter)} />
+          <ul role="listbox" aria-label={tc("sections")}>
+            {sections.map((s) => {
+              const head = s.groupLabel !== lastGroup;
+              lastGroup = s.groupLabel;
+              const errs = mine.lines.some((l, i) => l.section === s.name && lineProblems(i).some((p) => p.error));
+              return (
+                <li key={s.name}>
+                  {head && <span className="pp-group">{s.groupLabel}</span>}
+                  <button type="button" role="option" aria-selected={s.name === sel} className={`pp-item${s.name === sel ? " on" : ""}`} onClick={() => {
+                    setSel(s.name);
+                    setEditing(null);
+                    setMore(false);
+                  }}>
+                    <span className="bc-item-name">{s.label}</span>
+                    {errs ? <span className="pp-dot err" title={tc("problemFix", { text: "" })} /> : <span className="muted pp-w">{s.mine ? tc("counts", { shipped: s.lines.length - s.off, mine: s.mine }) : tc("countShipped", { shipped: s.lines.length - s.off })}</span>}
+                  </button>
+                </li>
+              );
+            })}
+            {sections.length === 0 && <li className="muted pp-none">{tc("noMatch")}</li>}
+          </ul>
+        </div>
+        <div className="bc-detail">
+          {!cur ? (
+            <div className="panel">
+              <Empty plain title={tc("pickSection")} text={tc("pickSectionText")} />
+            </div>
+          ) : (
+            <>
+              <div className="panel">
+                <h3>{sectionLabel(cur.name)}</h3>
+                <p className="muted bc-code">
+                  {tc("sectionCode", { name: cur.name })}
+                  {cur.note ? ` · ${cur.note}` : ""}
+                </p>
+                <h4 className="pp-sub">{tc("yourLines")}</h4>
+                {myLines.length === 0 && !editing && <p className="muted">{tc("noYourLines")}</p>}
+                <ul className="bc-lines">
+                  {myLines.map(({ l, i }) =>
+                    editing?.index === i ? null : (
+                      <li key={i} className="bc-line mine">
+                        <span className="bc-line-text">{l.text}</span>
+                        <span className="muted bc-line-when">{explainAll(tokens(l.cond), ctx).join("; ")}</span>
+                        <ProblemList list={lineProblems(i)} />
+                        <span className="bc-line-actions">
+                          <button type="button" className="btn small" onClick={() => setEditing({ index: i, line: l })}>
+                            {tc("edit")}
+                          </button>
+                          <button type="button" className="btn small" onClick={() => setMine((m) => ({ ...m, lines: m.lines.filter((_, j) => j !== i) }))}>
+                            {tc("remove")}
+                          </button>
+                        </span>
+                      </li>
+                    ),
+                  )}
+                </ul>
+                {editing ? (
+                  <LineEditor key={`${editing.index}-${editing.copyOf ?? ""}`} st={st} lang={st.lang} line={editing.line} mine={mine} isNew={editing.index === null} onDone={done} onCancel={() => setEditing(null)} />
+                ) : (
+                  <button type="button" className="btn" onClick={() => setEditing({ index: null, line: { section: cur.name, cond: "*", text: "" } })}>
+                    {tc("addLine")}
+                  </button>
+                )}
+              </div>
+              <div className="panel">
+                <div className="row bc-shipped-head">
+                  <h4 className="pp-sub">{tc("shippedLines")}</h4>
+                  {cur.lines.length > 0 && (
+                    <button type="button" className="btn small" onClick={() => setOff(cur.name, "", !offAll(cur.name))}>
+                      {offAll(cur.name) ? tc("turnAllOn") : tc("turnAllOff")}
+                    </button>
+                  )}
+                </div>
+                {cur.lines.length === 0 && <p className="muted">{cur.english ? tc("englishFallback", { count: cur.english }) : tc("noShipped")}</p>}
+                {offAll(cur.name) && <p className="pp-warning">{tc("allOff")}</p>}
+                <ul className="bc-lines">
+                  {shownLines.slice(0, more ? undefined : SHOW).map((l) => {
+                    const key = `${l.cond}|${l.text}`;
+                    const off = isOff(cur.name, l.cond, l.text);
+                    return (
+                      <li key={`${l.file}:${l.n}`} className={`bc-line${off ? " off" : ""}`}>
+                        <span className="bc-line-text">{l.text}</span>
+                        <span className="muted bc-line-when">
+                          {explainAll(tokens(l.cond), ctx).join("; ")}
+                          {off && <strong className="bc-off"> · {tc("off")}</strong>}
+                        </span>
+                        <span className="bc-line-actions">
+                          {!offAll(cur.name) && (
+                            <button type="button" className="btn small" aria-pressed={off} onClick={() => setOff(cur.name, key, !off)}>
+                              {off ? tc("turnOn") : tc("turnOff")}
+                            </button>
+                          )}
+                          <button type="button" className="btn small" title={tc("editCopyInfo")} onClick={() => setEditing({ index: null, line: { section: cur.name, cond: l.cond, text: l.text }, copyOf: key })}>
+                            {tc("editCopy")}
+                          </button>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {shownLines.length > SHOW && !more && (
+                  <p className="muted">
+                    {tc("shownOf", { shown: SHOW, count: shownLines.length })}{" "}
+                    <button type="button" className="pp-link" onClick={() => setMore(true)}>
+                      {tc("filterAll")}
+                    </button>
+                  </p>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <ActionBar
+        dirty={dirty}
+        errors={errors.length}
+        working={working}
+        where={tc("save.where", { lang: fmtLanguage(st.lang), game: st.game })}
+        info={tc("save.info")}
+        save={{ onClick: save, busyLabel: tc("save.saving") }}
+        undo={() => reset(st)}
+        more={[{ label: tc("save.putBack"), busyLabel: tc("save.puttingBack"), onClick: putBack, hidden: !st.canRestore }]}
+      >
+        {errors.length > 0 && <ProblemList list={errors.slice(0, 5)} />}
+      </ActionBar>
+    </div>
+  );
+}

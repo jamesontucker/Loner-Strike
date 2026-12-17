@@ -1,0 +1,178 @@
+{
+  "lang": "de",
+  "langs": [
+    {
+      "code": "en",
+      "shipped": true
+    },
+    {
+      "code": "de",
+      "shipped": true
+    },
+    {
+      "code": "es",
+      "shipped": false
+    },
+    {
+      "code": "lv",
+      "shipped": false
+    },
+    {
+      "code": "pl",
+      "shipped": false
+    },
+    {
+      "code": "pt-BR",
+      "shipped": false
+    },
+    {
+      "code": "ru",
+      "shipped": false
+    },
+    {
+      "code": "tr",
+      "shipped": false
+    },
+    {
+      "code": "uk",
+      "shipped": false
+    },
+    {
+      "code": "zh-CN",
+      "shipped": false
+    },
+    {
+      "code": "ro",
+      "shipped": false
+    },
+    {
+      "code": "bg",
+      "shipped": false
+    },
+    {
+      "code": "sr",
+      "shipped": false
+    },
+    {
+      "code": "hr",
+      "shipped": false
+    },
+    {
+      "code": "cs",
+      "shipped": false
+    },
+    {
+      "code": "sk",
+      "shipped": false
+    },
+    {
+      "code": "hu",
+      "shipped": false
+    },
+    {
+      "code": "lt",
+      "shipped": false
+    },
+    {
+      "code": "fr",
+      "shipped": false
+    },
+    {
+      "code": "it",
+      "shipped": false
+    },
+    {
+      "code": "pt-PT",
+      "shipped": false
+    },
+    {
+      "code": "kk",
+      "shipped": false
+    },
+    {
+      "code": "az",
+      "shipped": false
+    },
+    {
+      "code": "uz",
+      "shipped": false
+    },
+    {
+      "code": "vi",
+      "shipped": false
+    },
+    {
+      "code": "id",
+      "shipped": false
+    },
+    {
+      "code": "mn",
+      "shipped": false
+    },
+    {
+      "code": "el",
+      "shipped": false
+    },
+    {
+      "code": "nl",
+      "shipped": false
+    },
+    {
+      "code": "sv",
+      "shipped": false
+    },
+    {
+      "code": "fi",
+      "shipped": false
+    },
+    {
+      "code": "et",
+      "shipped": false
+    },
+    {
+      "code": "be",
+      "shipped": false
+    },
+    {
+      "code": "fil",
+      "shipped": false
+    },
+    {
+      "code": "ms",
+      "shipped": false
+    },
+    {
+      "code": "zh-TW",
+      "shipped": false
+    },
+    {
+      "code": "ja",
+      "shipped": false
+    },
+    {
+      "code": "ko",
+      "shipped": false
+    }
+  ],
+  "mine": {
+    "skate": "skaten"
+  },
+  "shipped": {
+    "awp": "awp",
+    "cars": "autos",
+    "cz": "cz",
+    "food": "essen",
+    "footy": "fußball",
+    "girlfriend": "freundin",
+    "halo": "halo",
+    "lan": "lan",
+    "metal": "metal",
+    "music": "musik",
+    "school": "schule",
+    "sleep": "pennen",
+    "source": "source",
+    "wc3": "war3",
+    "work": "arbeit",
+    "wow": "wow"
+  }
+}

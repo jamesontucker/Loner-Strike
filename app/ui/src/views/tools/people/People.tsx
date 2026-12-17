@@ -9,8 +9,9 @@ import { Banner, BusyButton, Info, LoadError, Segmented, useConfirm, useToast } 
 import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
-import { checkPeople, exportPeople, importPeople, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
-import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
+import { checkPeople, exportPeople, importPeople, NO_HOBBY_EDITS, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type HobbyEdits, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
+import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, hobbyLabel, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
+import { hobbyList, Hobbies } from "./Hobbies";
 import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { RemembersYou } from "../../botmemory/Detail";
@@ -19,7 +20,7 @@ import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from
 import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
-type Tab = "kinds" | "weights" | "never" | "names" | "named" | "friends";
+type Tab = "kinds" | "weights" | "hobbies" | "never" | "names" | "named" | "friends";
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
 const PAGE = 200;
 
@@ -51,7 +52,7 @@ function ProblemList({ list }: { list: Problem[] }) {
 }
 
 /** One kind of person's form. */
-function KindForm({ arch, index, people, catalog, groups, problems, who, onChange }: {
+function KindForm({ arch, index, people, catalog, groups, problems, who, hobbyName, onChange }: {
   arch: Arch;
   index: number;
   people: PeopleModel;
@@ -59,6 +60,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
   groups: string[];
   problems: Problem[];
   who: Who[];
+  hobbyName: (id: string) => string;
   onChange: (a: Arch) => void;
 }) {
   const total = people.archetypes.reduce((n, a) => n + a.weight, 0) || 1;
@@ -147,9 +149,9 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, onChang
         <Row name={tx("hobby")} info={tx("hobbyInfo")}>
           <select value={fixed("hobby")} aria-label={tx("hobby")} onChange={(e) => setFixed("hobby", e.target.value)}>
             <option value="">{tx("random")}</option>
-            {catalog.hobbies.map((h) => (
-              <option key={h} value={h}>
-                {word(h)}
+            {hobbyList(people, catalog).map((h) => (
+              <option key={h.id} value={h.id}>
+                {hobbyName(h.id)}
               </option>
             ))}
           </select>
@@ -207,9 +209,9 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
 }
 
 /** Pairs that never go together. */
-function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel; catalog: Catalog; problems: Problem[]; onChange: (p: PeopleModel) => void }) {
+function NeverTab({ people, catalog, problems, hobbyName, onChange }: { people: PeopleModel; catalog: Catalog; problems: Problem[]; hobbyName: (id: string) => string; onChange: (p: PeopleModel) => void }) {
   const keys = [...catalog.traits.map((t) => t.key), "hobby"];
-  const values = (k: string) => (k === "hobby" ? catalog.hobbies : (catalog.traits.find((t) => t.key === k)?.values ?? []));
+  const values = (k: string) => (k === "hobby" ? hobbyList(people, catalog).map((h) => h.id) : (catalog.traits.find((t) => t.key === k)?.values ?? []));
   const setAt = (i: number, side: "a" | "b", key: string, value: string) => onChange({ ...people, conflicts: people.conflicts.map((c, j) => (j === i ? { ...c, [side]: { key, value } } : c)) });
   const pick = (i: number, side: "a" | "b") => {
     const p = people.conflicts[i][side];
@@ -225,7 +227,7 @@ function NeverTab({ people, catalog, problems, onChange }: { people: PeopleModel
         <select value={p.value} aria-label={tx("value")} onChange={(e) => setAt(i, side, p.key, e.target.value)}>
           {values(p.key).map((v) => (
             <option key={v} value={v}>
-              {word(v)}
+              {p.key === "hobby" ? hobbyName(v) : word(v)}
             </option>
           ))}
         </select>
@@ -265,12 +267,13 @@ export default function People() {
   const [names, setNames] = useState<string[]>([]);
   const [edits, setEdits] = useState<NameEdits>(NO_EDITS);
   const [forget, setForget] = useState<string[]>([]);
+  const [hobbyEdits, setHobbyEdits] = useState<HobbyEdits>(NO_HOBBY_EDITS);
   // (Play's "Manage friends" opens the Bot friends tab)
   const [tab, setTab] = useState<Tab>(() => {
     try {
       const want = sessionStorage.getItem("ls.people.tab");
       sessionStorage.removeItem("ls.people.tab");
-      return want === "friends" ? "friends" : want === "named" ? "named" : "kinds";
+      return want === "friends" ? "friends" : want === "named" ? "named" : want === "hobbies" ? "hobbies" : "kinds";
     } catch {
       return "kinds";
     }
@@ -290,6 +293,7 @@ export default function People() {
     setNames(s.names);
     setEdits(NO_EDITS);
     setForget([]);
+    setHobbyEdits(NO_HOBBY_EDITS);
     setProblems(s.problems);
   };
   useEffect(() => {
@@ -320,7 +324,8 @@ export default function People() {
 
   const peopleDirty = !!people && !!loaded && JSON.stringify(people) !== JSON.stringify(loaded);
   const namesDirty = edits.added.length + edits.removed.length + edits.renamed.length > 0;
-  const dirty = peopleDirty || namesDirty || forget.length > 0;
+  const hobbiesDirty = hobbyEdits.words.length + hobbyEdits.renamedHobbies.length + hobbyEdits.removedHobbies.length > 0;
+  const dirty = peopleDirty || namesDirty || forget.length > 0 || hobbiesDirty;
   const errors = problems.filter((p) => p.error);
 
   if (status.isPending) return <Loading text={tx("readingBots")} />;
@@ -400,7 +405,7 @@ export default function People() {
     if (r.status) qc.setQueryData(["tools", "people"], r.status);
     else qc.invalidateQueries({ queryKey: ["tools", "people"] });
   };
-  const save = () => run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget), tx("saved")));
+  const save = () => run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget, hobbyEdits), tx("saved")));
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
     if (r.error || !r.people) return toast(r.error ? serverText(r) : tx("couldntRead"), true);
@@ -426,6 +431,10 @@ export default function People() {
   };
 
   const whoOf = (n: string) => who.find((w) => w.name === n);
+  // (a hobby's name: what they call it in English chat, unsaved changes too, else Loner-Strike's name)
+  const ownWords: Record<string, string> = { ...(st.hobbyWords ?? {}) };
+  for (const w of hobbyEdits.words) if (w.lang === "en") ownWords[w.hobby] = w.word;
+  const hobbyName = (id: string) => hobbyLabel(id, ownWords);
   const archProblems = (i: number) => problems.filter((p) => p.where === `arch:${i}`);
 
   return (
@@ -434,7 +443,7 @@ export default function People() {
         <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights never names named friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabNever"), tx("tabNames"), tx("tabNamed"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
+        <Segmented label={tx("part")} values="kinds weights hobbies never names named friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabHobbies"), tx("tabNever"), tx("tabNames"), tx("tabNamed"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
 
@@ -470,7 +479,7 @@ export default function People() {
             {arch ? (
               <>
                 <h3>{archLabel(arch.name)}</h3>
-                <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} onChange={(a) => setArch(sel, a)} />
+                <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} hobbyName={hobbyName} onChange={(a) => setArch(sel, a)} />
               </>
             ) : (
               <Empty plain title={tx("noKindsPeople")} text={tx("addOneStartLoner")} />
@@ -480,7 +489,21 @@ export default function People() {
       )}
 
       {tab === "weights" && <WeightsTab people={people} catalog={catalog} problems={problems} onChange={setPeople} />}
-      {tab === "never" && <NeverTab people={people} catalog={catalog} problems={problems} onChange={setPeople} />}
+      {tab === "hobbies" && (
+        <Hobbies
+          people={people}
+          catalog={catalog}
+          problems={problems}
+          saved={(loaded?.hobbies ?? catalog.builtinHobbies ?? []).map((h) => h.id)}
+          ownWords={st.hobbyWords ?? {}}
+          edits={hobbyEdits}
+          onChange={(p, e) => {
+            setPeople(p);
+            setHobbyEdits(e);
+          }}
+        />
+      )}
+      {tab === "never" && <NeverTab people={people} catalog={catalog} problems={problems} hobbyName={hobbyName} onChange={setPeople} />}
 
       {tab === "names" && (
         <div className="pp-names-grid">

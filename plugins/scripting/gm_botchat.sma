@@ -93,7 +93,11 @@
 	{map} the map, {tag} the bot's clan tag; in answers {money}, {gun}, {hp}, {left},
 	{ago}, {site}, {place}. Conditions also take mode=<mode id> (a prefix: mode=csdm is both
 	deathmatches), round=pistol|eco|force|full|last, enemies<n> (enemies alive),
-	clanmate=1. Edit botchat.ini to add your own; gm_botchat_reload re-reads it.
+	clanmate=1. gm_botchat_reload re-reads the files.
+	Your own lines: botchat-user.ini beside botchat.ini (and in each language's folder), which
+	Loner-Strike never ships or replaces (the app's Bot chat page writes it; docs/bot-chat-style.md,
+	"Your own lines"). It's read after Loner-Strike's: [_off] turns shipped lines off ("section" or
+	"section|conditions|text"), its sections add lines, [_hobby] "*|id=word" names a hobby ({hobby}).
 */
 
 #include <amxmodx>
@@ -225,6 +229,11 @@ new Trie:g_Sections                 // section name -> Array of "letters|text"
 // of that language talks; a section a language doesn't have is said in English
 new Trie:g_LangSec[LS_LANGS], bool:g_LangLoaded[LS_LANGS], Array:g_LangLists = Invalid_Array
 #define LANG_LINE 256
+// the host's own lines, in configs/gamemodes and in each language's folder (docs/bot-chat-style.md,
+// "Your own lines"): its sections add to the shipped ones; [_off] "section" or "section|conditions|text"
+// turns shipped lines off; [_hobby] "*|id=word" is what bots call a hobby in that language
+#define USER_FILE "botchat-user.ini"
+new g_UserLines, g_UserOff            // (gm_botchat_reload says how many of each, English and every language read)
 new g_Lang[33]                      // the language each bot types in (ls_botlang.inc), 0 English
 new bool:g_KnowsEn[33]              // a bot of another language that also gets by in English
 new g_SaidLang[33]                  // the language each player last wrote in (people: detected)
@@ -2275,12 +2284,16 @@ public cmd_reload()
 		ArrayDestroy(g_Lists[i])
 	g_ListCount = 0
 	lang_unload()
+	g_UserLines = g_UserOff = 0
 	load_lines()
 	server_print("[botchat] %d sections", g_ListCount)
+	server_print("[botchat] your own lines: %d, shipped lines turned off: %d", g_UserLines, g_UserOff)
 	return PLUGIN_HANDLED
 }
 
-// botchat.ini, then every botchat-*.ini beside it (sections in them add to the same ones)
+// botchat.ini, then every botchat-*.ini beside it (sections in them add to the same ones), then
+// the host's own lines (USER_FILE, which Loner-Strike never ships or replaces: the Bot chat page
+// writes it): its [_off] first turns shipped lines off, then its lines are added
 load_lines()
 {
 	load_lines_from(fmt("%s/gamemodes/botchat.ini", g_CfgDir), g_Sections, true)
@@ -2292,12 +2305,13 @@ load_lines()
 	{
 		do
 		{
-			if (equali(file, "botchat-", 8) && strlen(file) > 12 && equali(file[strlen(file) - 4], ".ini"))
+			if (equali(file, "botchat-", 8) && strlen(file) > 12 && equali(file[strlen(file) - 4], ".ini") && !equali(file, USER_FILE))
 				load_lines_from(fmt("%s/%s", dir, file), g_Sections, true)
 		}
 		while (next_file(h, file, charsmax(file)))
 		close_dir(h)
 	}
+	load_user(fmt("%s/%s", dir, USER_FILE), g_Sections, true)
 	// the languages the bots speak now are read up front (others the first time they're needed)
 	lang_need(ls_main_lang())
 	new code[8]
@@ -2331,6 +2345,12 @@ load_lines_from(const path[], Trie:into, bool:eng)
 			new name[48]
 			copyc(name, charsmax(name), line[1], ']')
 			strtolower(name)
+			// (a host's own file's list of shipped lines to turn off: read by user_off, never said)
+			if (equal(name, "_off"))
+			{
+				cur = Invalid_Array
+				continue
+			}
 			if (!TrieGetCell(into, name, cur))
 			{
 				if (eng)
@@ -2379,13 +2399,99 @@ bool:lang_need(l)
 	do
 	{
 		new n = strlen(file)
-		if (n > 4 && equali(file[n - 4], ".ini"))
+		if (n > 4 && equali(file[n - 4], ".ini") && !equali(file, USER_FILE))
 			load_lines_from(fmt("%s/%s", dir, file), g_LangSec[l], false)
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
+	load_user(fmt("%s/%s", dir, USER_FILE), g_LangSec[l], false)
 	server_print("[botchat] %s: %d sections", LS_LANG_DIR[l], TrieGetSize(g_LangSec[l]))
 	return true
+}
+
+// The host's own file (USER_FILE) into what was read: its [_off] first, then its lines
+load_user(const path[], Trie:into, bool:eng)
+{
+	if (!file_exists(path))
+		return
+	g_UserOff += user_off(path, into)
+	new before = sections_lines(into)
+	load_lines_from(path, into, eng)
+	g_UserLines += sections_lines(into) - before
+}
+
+// Every line read into a table (for the count above)
+sections_lines(Trie:into)
+{
+	new n, Array:list
+	if (into == g_Sections)
+	{
+		for (new i = 0; i < g_ListCount; i++)
+			n += ArraySize(g_Lists[i])
+		return n
+	}
+	new Snapshot:snap = TrieSnapshotCreate(into), key[48]
+	for (new i = 0; i < TrieSnapshotLength(snap); i++)
+	{
+		TrieSnapshotGetKey(snap, i, key, charsmax(key))
+		if (TrieGetCell(into, key, list))
+			n += ArraySize(list)
+	}
+	TrieSnapshotDestroy(snap)
+	return n
+}
+
+// A host's own file's [_off]: "section" turns every line read for it so far off (Loner-Strike's), and
+// "section|conditions|text" the line written exactly so. Returns how many lines went
+user_off(const path[], Trie:into)
+{
+	new f = fopen(path, "rt")
+	if (!f)
+		return 0
+	new line[320], bool:in, n, want[320], raw[LANG_LINE], sec[48]
+	while (!feof(f))
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if ((line[0] & 0xFF) == 0xEF && (line[1] & 0xFF) == 0xBB && (line[2] & 0xFF) == 0xBF)
+			copy(line, charsmax(line), line[3])
+		if (!line[0] || line[0] == ';')
+			continue
+		if (line[0] == '[')
+		{
+			copyc(sec, charsmax(sec), line[1], ']')
+			in = bool:equali(sec, "_off")
+			continue
+		}
+		if (!in)
+			continue
+		new bar = contain(line, "|")
+		copy(sec, bar < 0 ? charsmax(sec) : min(bar, charsmax(sec)), line)
+		trim(sec)
+		strtolower(sec)
+		new Array:list
+		if (!sec[0] || !TrieGetCell(into, sec, list))
+			continue
+		if (bar < 0)
+		{
+			n += ArraySize(list)
+			ArrayClear(list)
+			continue
+		}
+		copy(want, charsmax(want), line[bar + 1])
+		trim(want)
+		for (new i = ArraySize(list) - 1; i >= 0; i--)
+		{
+			ArrayGetString(list, i, raw, charsmax(raw))
+			if (equal(raw, want))
+			{
+				ArrayDeleteItem(list, i)
+				n++
+			}
+		}
+	}
+	fclose(f)
+	return n
 }
 
 lang_unload()
@@ -2457,17 +2563,18 @@ bool:lang_style_sex(l, const section[], n, bool:woman, out[], len)
 	return false
 }
 
-// A key=value style line of a language ([_fmt], [_hobby]): the value, or `def`
+// A key=value style line of a language ([_fmt], [_hobby]; English too: a host's own [_hobby]): the
+// value, or `def`. The last line for a key wins: the host's own file is read after Loner-Strike's
 lang_fmt(l, const section[], const key[], out[], len, const def[])
 {
 	copy(out, len, def)
-	if (l <= 0)
+	if (l < 0)
 		return
 	new Array:list = lang_list(l, section)
 	if (list == Invalid_Array)
 		return
 	new raw[LANG_LINE], kl = strlen(key)
-	for (new i = 0; i < ArraySize(list); i++)
+	for (new i = ArraySize(list) - 1; i >= 0; i--)
 	{
 		ArrayGetString(list, i, raw, charsmax(raw))
 		new bar = contain(raw, "|")
@@ -2475,9 +2582,17 @@ lang_fmt(l, const section[], const key[], out[], len, const def[])
 		{
 			copy(out, len, raw[bar + 2 + kl])
 			trim(out)
-			return
+			if (out[0])
+				return
+			copy(out, len, def)
 		}
 	}
+}
+
+// What bots call a hobby in a language ([_hobby]), else its id
+hobby_word(l, const id[], out[], len)
+{
+	lang_fmt(l, "_hobby", id, out, len, id)
 }
 
 // A [_fmt] line with # for a number ("# sec ago")
@@ -5128,9 +5243,10 @@ fill(id, other, text[], len, const section[] = "")
 			people_hobby(id, random_num(0, 1), hobby, charsmax(hobby))
 		if (!hobby[0])
 			copy(hobby, charsmax(hobby), "wc3")
-		// (what players of its language call it: [_hobby] wc3=варик)
-		new word[32]
-		lang_fmt(g_FillLang, "_hobby", hobby, word, charsmax(word), hobby)
+		// (what players of its language call it: [_hobby] wc3=варик; a host's own hobby's words
+		// in their botchat-user.ini, English too; else the id)
+		new word[48]
+		hobby_word(g_FillLang, hobby, word, charsmax(word))
 		replace_string(text, len, "{hobby}", word)
 	}
 	if (contain(text, "{name}") != -1)
@@ -18457,11 +18573,13 @@ traits_text(bot, out[], len)
 			}
 		}
 	}
-	new h1[16], h2[16]
+	new h1[16], h2[16], w1[48], w2[48]
 	people_hobby(bot, 0, h1, charsmax(h1))
 	people_hobby(bot, 1, h2, charsmax(h2))
+	hobby_word(0, h1, w1, charsmax(w1))
+	hobby_word(0, h2, w2, charsmax(w2))
 	if (h1[0])
-		add(out, len, fmt(", into %s%s%s", h1, h2[0] ? " and " : "", h2))
+		add(out, len, fmt(", into %s%s%s", w1, h2[0] ? " and " : "", h2[0] ? w2 : ""))
 }
 
 // How the bot knows the person: "clanmate", "rival", "friend", "regular", "dislikes them", "stranger"
@@ -21816,11 +21934,17 @@ model_card_line(bot, out[], len)
 	for (new i = 0; i < sizeof NAT_R; i++)
 		if (equal(reg, NAT_R[i]))
 			add(reg, charsmax(reg), fmt(" (%s)", NAT_W[i]))
-	new h1[16], h2[16]
+	new h1[48], h2[48]
 	if (g_PeopleLib)
 	{
-		people_hobby(bot, 0, h1, charsmax(h1))
-		people_hobby(bot, 1, h2, charsmax(h2))
+		new id1[16], id2[16]
+		people_hobby(bot, 0, id1, charsmax(id1))
+		people_hobby(bot, 1, id2, charsmax(id2))
+		// (a host's own hobby by its English words: the model knows "skateboarding", not "skate_b")
+		if (id1[0])
+			hobby_word(0, id1, h1, charsmax(h1))
+		if (id2[0])
+			hobby_word(0, id2, h2, charsmax(h2))
 	}
 	// typing: as the card's typing line reads once the obvious is left out
 	new typ[64], hash = model_hash(bot)
@@ -25249,8 +25373,105 @@ public cmd_selftest()
 				server_print("[selftest] FAIL warden ^"%s^" -> %d (called %d, ^"%s^"), not %d", W[i], got, called, body, WE[i])
 		}
 	}
+	selftest_user(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
+}
+
+// A test file in data/gamemodes ("^n" between the lines)
+st_write(const name[], const text[], path[], len)
+{
+	get_datadir(path, len)
+	add(path, len, "/gamemodes/")
+	add(path, len, name)
+	new f = fopen(path, "wt")
+	if (f)
+	{
+		fputs(f, text)
+		fclose(f)
+	}
+}
+
+st_list(Trie:t, const sec[], i, out[], len)
+{
+	out[0] = 0
+	new Array:list
+	if (TrieGetCell(t, sec, list) && i < ArraySize(list))
+		ArrayGetString(list, i, out, len)
+}
+
+st_size(Trie:t, const sec[])
+{
+	new Array:list
+	return TrieGetCell(t, sec, list) ? ArraySize(list) : -1
+}
+
+// The host's own lines (botchat-user.ini): read after the shipped ones, [_off] turns shipped lines off,
+// none of it without the file; a host's own [_hobby] words, the last one for a hobby winning
+selftest_user(&pass, &fail)
+{
+	new keepLines = g_UserLines, keepOff = g_UserOff
+	// (a language's tables are kept on this list, emptied at the next reload)
+	if (g_LangLists == Invalid_Array)
+		g_LangLists = ArrayCreate()
+	new shipped[192], user[192], line[LANG_LINE]
+	st_write("_st_botchat_shipped.ini", "[greet]^n*|hi^n*|hey^nf|hey everyone^n[kill]^n*|nice^n*|ns^n[death]^n*|ugh^n*|again^n", shipped, charsmax(shipped))
+	st_write("_st_botchat_user.ini", "; mine^n[_off]^ngreet|*|hey^ndeath^nkill|*|not shipped^nnosuch|*|x^n[greet]^narch=sk8 hobby=skate|yo dudes^n[_hobby]^n*|skate=skateboarding^n[kill]^nhobby=skate !odds=50|sick {hobby} kill^n", user, charsmax(user))
+	// without the host's file: the shipped lines alone
+	new Trie:t = TrieCreate()
+	load_lines_from(shipped, t, false)
+	load_user("_st_no_such_file.ini", t, false)
+	new bool:ok = st_size(t, "greet") == 3 && st_size(t, "death") == 2 && st_size(t, "_off") == -1
+	ok ? pass++ : fail++
+	server_print("[selftest] %s user lines: no botchat-user.ini, only the shipped lines (greet %d, death %d)", ok ? "PASS" : "FAIL", st_size(t, "greet"), st_size(t, "death"))
+	TrieDestroy(t)
+	// with it
+	t = TrieCreate()
+	load_lines_from(shipped, t, false)
+	g_UserLines = g_UserOff = 0
+	load_user(user, t, false)
+	new g0[64], g1[64], g2[64]
+	st_list(t, "greet", 0, g0, charsmax(g0))
+	st_list(t, "greet", 1, g1, charsmax(g1))
+	st_list(t, "greet", 2, g2, charsmax(g2))
+	ok = st_size(t, "greet") == 3 && equal(g0, "*|hi") && equal(g1, "f|hey everyone") && equal(g2, "arch=sk8 hobby=skate|yo dudes")
+	ok ? pass++ : fail++
+	server_print("[selftest] %s user lines: one shipped line off, the host's line after the shipped ones (%s / %s / %s)", ok ? "PASS" : "FAIL", g0, g1, g2)
+	st_list(t, "kill", 2, line, charsmax(line))
+	ok = st_size(t, "death") == 0 && st_size(t, "kill") == 3 && equal(line, "hobby=skate !odds=50|sick {hobby} kill")
+	ok ? pass++ : fail++
+	server_print("[selftest] %s user lines: a whole section off, a line that isn't shipped turns nothing off (death %d, kill %d)", ok ? "PASS" : "FAIL", st_size(t, "death"), st_size(t, "kill"))
+	ok = st_size(t, "_off") == -1 && st_size(t, "_hobby") == 1 && g_UserOff == 3 && g_UserLines == 3
+	ok ? pass++ : fail++
+	server_print("[selftest] %s user lines: [_off] is never said; counted %d off, %d lines", ok ? "PASS" : "FAIL", g_UserOff, g_UserLines)
+	TrieDestroy(t)
+	delete_file(shipped)
+	delete_file(user)
+	g_UserLines = keepLines
+	g_UserOff = keepOff
+	// what bots call a hobby: the id without words, the host's words (the last for an id) in English too
+	new Array:had, bool:made
+	if (!TrieGetCell(g_Sections, "_hobby", had))
+	{
+		had = ArrayCreate(128)
+		TrieSetCell(g_Sections, "_hobby", had)
+		made = true
+	}
+	new before = ArraySize(had), w[48], w2[48]
+	hobby_word(0, "zz_none", w2, charsmax(w2))
+	ArrayPushString(had, "*|zz_test=first")
+	ArrayPushString(had, "*|zz_test=second word")
+	hobby_word(0, "zz_test", w, charsmax(w))
+	ok = equal(w, "second word") && equal(w2, "zz_none")
+	ok ? pass++ : fail++
+	server_print("[selftest] %s hobby words: own English words (%s), the id without (%s)", ok ? "PASS" : "FAIL", w, w2)
+	while (ArraySize(had) > before)
+		ArrayDeleteItem(had, ArraySize(had) - 1)
+	if (made)
+	{
+		TrieDeleteKey(g_Sections, "_hobby")
+		ArrayDestroy(had)
+	}
 }
 
 // gm_botchat_langs: each player's language (bots: theirs and whether they get by in English;

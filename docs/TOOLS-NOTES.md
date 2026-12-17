@@ -1308,6 +1308,26 @@ browser context so it doesn't disturb other agents' pages.
   back. Shown when present: the "people.ini.new beside yours" notice from setup's EDITABLE handling. It edits the
   app's current game (or a dedicated server on this computer); a remote server is refused.
 
+**2.0 (botpeople2-120): Hobbies and Bot chat.**
+- Bot people › **Hobbies** edits people.ini's `[hobbies]` (`id|how common|man or woman`; none: Loner-Strike's
+  16, as gm_people reads it): Add (an id from the name, the name what bots type), Rename (Loner-Strike's 16 keep
+  their ids, only the English word changes; a host's own gets a new id and kinds, pairs, named bots, their
+  chat lines and words follow on save), how common (0-100, "about N in every 100 bots"), who's into it
+  (anyone / only men / only women), what bots call it per language (their botchat-user.ini `[_hobby]`),
+  Remove (first lists what names it: /api/tools/people/hobby-uses). The kind form, Never together and the
+  who-is-who use the list as edited. `who` ports gm_people's hobby_from: the old draws in the built-in 16's
+  places, then the list's hobbies (docs/bot-people.md, Hobbies).
+- **Bot chat** (`tools/botchat.rs`, `views/tools/botchat/`, id `botchat`, Library › Yours): every section of
+  the language's lines in plain words with a search, Loner-Strike's lines turned off or on, the person's own
+  added, edited and removed in botchat-user.ini (one per language; gm_botchat reads it last, `[_off]` first).
+  Conditions from pickers, each said in words (chatWords.ts); the app checks every line against gm_botchat's
+  limits and previews it with 60 sample regulars (`who`, `is_woman`). The file round-trips byte for byte
+  (every shipped bot chat file in every language is parsed and written back unchanged in the tests), and an
+  edit keeps comments, unknown lines and where each kept line was. docs/bot-chat-style.md, "Your own lines".
+- Tests: `cargo test tools::people tools::botchat` (round trips on the real files, every regular keeps their
+  hobbies, own hobbies, checks, previews, saving words, the UI fixtures); Playwright `tests/botchat.config.ts`
+  (Chromium large + small, WebKit); `gm_people_selftest`, `gm_botchat_selftest`.
+
 **Try it:** `cargo test tools::playercfg tools::people` (12 tests: writer round trip without touching their lines, bad
 binds, save/backup/restore, people.ini round trip + edits on the real file, checks, names, regulars, who). In the app:
 Tools > Customize > Crosshair & config / Bot people. Checked in Chromium against a copy of the real game files: the Pro

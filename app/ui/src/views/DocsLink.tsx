@@ -22,6 +22,7 @@ export const TOOL_DOCS: Record<string, string> = {
   radar: "radar-maker",
   playercfg: "crosshair-config",
   people: "bot-people",
+  botchat: "bot-chat",
   spray: "spray-maker",
   map: "map-viewer",
   replay: "replay",

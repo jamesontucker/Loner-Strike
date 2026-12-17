@@ -1,0 +1,15 @@
+{
+  "chat": {
+    "mine": [],
+    "shipped": {
+      "de": 10,
+      "en": 10
+    },
+    "words": []
+  },
+  "kinds": [
+    "wow_addict"
+  ],
+  "named": [],
+  "pairs": []
+}

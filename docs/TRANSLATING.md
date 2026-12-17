@@ -60,12 +60,16 @@ Bots type and understand every language above. Three things per language, all in
 - **What bots say:** `botchat/<lang>/` holds a file per English `botchat*.ini`, same name, same
   `[sections]` and the same conditions before the `|`, the text written as a native pub player
   of that country would type it (not translated word for word; local slang, crude where the
-  English is). A section or line a language doesn't have falls back to English. UTF-8, up to
+  English is). A section or line a language doesn't have falls back to English. `botchat-user.ini` in
+  the folder is the host's own lines (the app's Bot chat page; docs/bot-chat-style.md, "Your own
+  lines"): never shipped, read last. UTF-8, up to
   100 characters and 180 bytes a line (the game's chat takes about 104 bytes of a bot's line, so a
   longer one is typed in two parts, split at a space). Check with `python3 scripts/botchat-lint.py --lang <lang>`.
 - **How bots of that language type:** `botchat/<lang>/style.ini`: `[_laugh]` (their "lol"),
   `[_word]` ("bro"), `[_short]` text-speak (`спасибо=спс`), `[_city]` and `[_job_kid|teen|young|mid|old]`
-  (the made-up life a bot answers "where u from" with), `[_hobby]` (`wc3=варик`) and `[_fmt]`
+  (the made-up life a bot answers "where u from" with), `[_hobby]` (`wc3=варик`: Loner-Strike's 16 hobbies;
+  a host's own hobbies are named in their `botchat-user.ini`, which Bot people › Hobbies writes, and theirs
+  win) and `[_fmt]`
   (bits the plugin writes: `just_now`, `sec_ago` with `#`, `min`, `and`, `man`, `hs`...).
 - **What bots understand:** `orders/<lang>.ini`: `phrase = english` lines that put what players
   type into the English the parser reads (orders, fun asks, "for 2 minutes" with `#` for the

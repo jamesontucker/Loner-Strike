@@ -36,7 +36,20 @@ TRAITS = {
     "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr",
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
-HOBBIES = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
+# people.ini's [hobbies] (gm_people; Loner-Strike's 16 when it has none)
+def _hobbies():
+    ids, on = [], False
+    for raw in open(os.path.join(DIR, "people.ini"), encoding="latin-1"):
+        t = raw.strip()
+        if not t or t.startswith(";"):
+            continue
+        if t.startswith("["):
+            on = t.lower().startswith("[hobbies]")
+            continue
+        if on:
+            ids.append(t.split("|")[0].strip().lower())
+    return ids or "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal".split()
+HOBBIES = _hobbies()
 WORDS = {"mkind": "clutch trade knife kept tk knifed rude broke", "phase": "dead freeze live end", "other": "human bot none", "team": "t ct spec",
          # a man or a woman (the Bots page's Men / Women slider): lines only one of them would say
          "sex": "man woman",
@@ -268,7 +281,7 @@ if __name__ == "__main__":
     lang = None
     if args[:1] == ["--lang"] and len(args) >= 2:
         lang = args[1]
-        files = args[2:] or sorted(glob.glob(os.path.join(DIR, "botchat", lang, "*.ini")))
+        files = args[2:] or sorted(p for p in glob.glob(os.path.join(DIR, "botchat", lang, "*.ini")) if not p.endswith("botchat-user.ini"))
     else:
-        files = args or sorted(glob.glob(os.path.join(DIR, "botchat*.ini")))
+        files = args or sorted(p for p in glob.glob(os.path.join(DIR, "botchat*.ini")) if not p.endswith("botchat-user.ini"))
     sys.exit(1 if check(files, lang) else 0)
