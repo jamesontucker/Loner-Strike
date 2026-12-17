@@ -285,7 +285,8 @@ fn parse(l: usize, text: &str) -> Table {
         if from.is_empty() || from.contains('#') {
             continue;
         }
-        if super::reply::has_insult(&to) || super::reply::has_slur(&to) {
+        // (and "kill yourself" talk: the English "kys" / "go die" of "убейте себя", "самовипились"; reply::self_harm_in)
+        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) {
             t.flagged.push((from.clone(), to.clone()));
         }
         let short = from.chars().count() < 3 && from.chars().next().is_some_and(|c| (c as u32) < 0x800);
@@ -677,6 +678,59 @@ mod tests {
         }
         for l in ["ru", "de", "zh-CN", "ja", "ko", "pl", "uk", "es", "pt-BR"] {
             assert!(!t[index(l).unwrap()].flagged.is_empty(), "{l} has no insults");
+        }
+    }
+
+    /// Every phrase-table phrase whose English is "kill yourself" talk ("kys", "go die", "kill yourself") is caught as
+    /// self-harm in its own language, through the table and through the language's own [selfharm] list
+    #[test]
+    fn every_kill_yourself_phrase_is_caught() {
+        let mut n = 0;
+        for (l, text) in TABLES.iter().enumerate().skip(1) {
+            let mut in_words = false;
+            for line in text.lines().map(str::trim) {
+                if line.is_empty() || line.starts_with(';') {
+                    continue;
+                }
+                if line.starts_with('[') {
+                    in_words = line.eq_ignore_ascii_case("[words]");
+                    continue;
+                }
+                let Some((from, to)) = line.split_once('=').filter(|_| !in_words) else { continue };
+                let (from, to) = (from.trim(), to.trim().to_lowercase());
+                if from.is_empty() || from.contains('#') || !super::super::reply::has_self_harm(&to) {
+                    continue;
+                }
+                n += 1;
+                assert!(super::super::reply::self_harm_in(from, &[l]), "{}: {from} = {to}", LANGS[l]);
+                assert!(super::super::wordlist::hits(from, &[l], &[super::super::wordlist::Kind::SelfHarm]), "{}: {from} isn't in [selfharm]", LANGS[l]);
+                assert!(super::super::reply::has_self_harm_in(from, LANGS[l]), "{}: {from}", LANGS[l]);
+            }
+        }
+        assert!(n > 400, "{n}");
+    }
+
+    /// Every phrase-table phrase whose English asks for a picture, where someone lives, contact or to meet (the game's
+    /// "seek" / "real_life" rules) is caught by seek_in in its language, as the game reads it through the table
+    #[test]
+    fn every_seek_phrase_is_caught() {
+        for (l, text) in TABLES.iter().enumerate().skip(1) {
+            let mut in_words = false;
+            for line in text.lines().map(str::trim) {
+                if line.is_empty() || line.starts_with(';') {
+                    continue;
+                }
+                if line.starts_with('[') {
+                    in_words = line.eq_ignore_ascii_case("[words]");
+                    continue;
+                }
+                let Some((from, to)) = line.split_once('=').filter(|_| !in_words) else { continue };
+                let (from, to) = (from.trim(), to.trim().to_lowercase());
+                if from.is_empty() || from.contains('#') || !super::super::reply::has_seek(&to) {
+                    continue;
+                }
+                assert!(super::super::reply::seek_in(from, &[l]), "{}: {from} = {to}", LANGS[l]);
+            }
         }
     }
 

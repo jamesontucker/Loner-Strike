@@ -1288,7 +1288,7 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
                 let up = crate::smartchat::ready_for_talk();
                 let pid = player_of(&c, &m.id).map(|p| p.id.clone()).unwrap_or_default();
                 let history: Vec<String> = clan_lines(&c).iter().rev().take(6).rev().map(|l| format!("<{}> {}", l["name"].as_str().unwrap_or(""), l["args"]["text"].as_str().unwrap_or(""))).collect();
-                let reply = if up { super::talk::request_for(&c, &bot, &pid, &text, &history, &[]).and_then(|r| crate::smartchat::reply_now(&r)) } else { None };
+                let reply = if up { super::talk::request_for(&c, &bot, &pid, &text, &history, &[], super::talk::rude_now()).and_then(|r| crate::smartchat::reply_now(&r)) } else { None };
                 let ask = |p: &str| crate::smartchat::complete_now(p, 16);
                 let model: Option<&dyn Fn(&str) -> Option<String>> = if up { Some(&ask) } else { None };
                 let (found, src) = super::lockermem::read_typed(&name, &text, reply.as_deref(), model);

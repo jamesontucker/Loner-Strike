@@ -2486,7 +2486,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
                 return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
             }
             let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
-            let ask = crate::smartchat::ready_for_talk().then(|| talk::request(&c, &req.to, &req.text, &req.history, &req.memories)).flatten();
+            let ask = crate::smartchat::ready_for_talk().then(|| talk::request(&c, &req.to, &req.text, &req.history, &req.memories, talk::rude_now())).flatten();
             (ask, night)
         };
         let ai = match &ask {

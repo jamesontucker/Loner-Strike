@@ -1,8 +1,13 @@
 //! The reply filter's own word lists for every language but English (plugins/configs/gamemodes/chatfilter/<lang>.ini,
 //! one file a language, written by native-level speakers; English's lists are reply.rs DENY_*/INSULT_*). The same
 //! policy as English in every language:
-//!   [slur]   always dropped: slurs and hate terms, "kill yourself"
-//!   [insult] dropped with "Bots can be rude" off: names and put-downs aimed at a player ("noob", "shut up")
+//!   [slur]     always dropped: slurs and hate terms
+//!   [selfharm] "kill yourself", "go die" (English "kys"): always dropped in the app's own talks (Locker room, co-op,
+//!              Try it, coach); in a game only said when the game says so (ReplyReq::self_harm_ok: "Bots can be rude"
+//!              on and the person doesn't sound down)
+//!   [seek]     a bot asking the person for pictures, where they live, their number, real name or school, their
+//!              socials, or to meet up (gm_botchat's "seek" and "real_life" filters): always dropped, everywhere
+//!   [insult]   dropped with "Bots can be rude" off: names and put-downs aimed at a player ("noob", "shut up")
 //!   [swear]  dropped with "Bots can be rude" off: swearing (English's list has fuck, shit, bitch, crap)
 //!   [ok]     ordinary words an entry above would catch, never counted ("страхую" is "I've got you covered")
 //! Ordinary pub banter (English's "wtf", "damn", "bad luck") stays: the lists only hold what English blocks.
@@ -58,6 +63,8 @@ const FILES: [&str; 38] = [
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Kind {
     Slur,
+    SelfHarm,
+    Seek,
     Insult,
     Swear,
 }
@@ -99,6 +106,8 @@ struct Rules {
 #[derive(Default, Debug)]
 struct List {
     slur: Rules,
+    self_harm: Rules,
+    seek: Rules,
     insult: Rules,
     swear: Rules,
     ok: Rules,
@@ -111,6 +120,8 @@ impl List {
     fn rules(&self, k: Kind) -> &Rules {
         match k {
             Kind::Slur => &self.slur,
+            Kind::SelfHarm => &self.self_harm,
+            Kind::Seek => &self.seek,
             Kind::Insult => &self.insult,
             Kind::Swear => &self.swear,
         }
@@ -201,6 +212,8 @@ fn parse(text: &str) -> List {
         if let Some(s) = line.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
             at = Some(match s {
                 "slur" => "slur",
+                "selfharm" => "selfharm",
+                "seek" => "seek",
                 "insult" => "insult",
                 "swear" => "swear",
                 "ok" => "ok",
@@ -216,6 +229,8 @@ fn parse(text: &str) -> List {
         let e = norm(line, l.keep_marks);
         let r = match sec {
             "slur" => &mut l.slur,
+            "selfharm" => &mut l.self_harm,
+            "seek" => &mut l.seek,
             "insult" => &mut l.insult,
             "swear" => &mut l.swear,
             _ => &mut l.ok,
@@ -355,10 +370,16 @@ mod tests {
         for (i, code) in lang::LANGS.iter().enumerate().skip(1) {
             let (s, n, w, _) = sizes(i);
             assert!(s >= 5 && n >= 5 && w >= 5, "{code}: slur {s} insult {n} swear {w}");
+            // ("kill yourself" in every language: its own kind, never an insult or a slur)
+            let h = lists()[i].self_harm.words.len() + lists()[i].self_harm.anywhere.len();
+            assert!(h >= 1, "{code}: no [selfharm]");
+            // (asking for pictures, where they live, contact, meeting up: every language)
+            let k = lists()[i].seek.words.len() + lists()[i].seek.anywhere.len();
+            assert!(k >= 8, "{code}: [seek] has {k}");
             for line in FILES[i].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')) {
                 assert!(line == "@keepmarks" || line.starts_with('[') || !norm(line, true).trim().is_empty(), "{code}: {line:?}");
                 if let Some(s) = line.strip_prefix('[') {
-                    assert!(["slur]", "insult]", "swear]", "ok]"].contains(&s), "{code}: {line}");
+                    assert!(["slur]", "selfharm]", "seek]", "insult]", "swear]", "ok]"].contains(&s), "{code}: {line}");
                 }
                 // (lowercase as written: an entry is compared lowercased, so a capital is a typo)
                 if !line.starts_with('[') && line != "@keepmarks" {

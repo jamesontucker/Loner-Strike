@@ -281,6 +281,81 @@ approved J.A.C.K./Hammer extras (several maps open, linked groups: out). Notes: 
   - Tests: editor::rmf + rmfwrite pass (hand-built 115/119 files), real round trip 37/37, tsc 0, editor-extras.spec **14/14
     Chromium, 7/7 WebKit**. The GPU wasn't used (headless software rendering only).
 
+
+
+## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
+Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
+orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo
+messenger / im, aol, mixi, friendster, bebo, "ur/your steam|msn|icq|skype|orkut|xfire (name|id|nick)" and an AIM screen name - never
+"aim" alone ("nice aim", "work on ur aim" pass). [seek] lists: the same in other scripts (аська, мсн, оркут, вконтакте, ミクシィ,
+싸이월드 / 일촌 / 버디버디 / 네이트온, 加我msn, 飞信, 無名小站) and more "add me on/in ..." forms (pt-BR "me adiciona na", "me add no",
+"adiciona eu no"; es, pt-PT, de, fr, it, pl, ru, uk, bg); a plain "add me" passes. **Tests (PC, slot1):** smartchat:: **80 passed**
+(+15 asks, +8 that pass in asking_for_pictures_where_they_live_or_to_meet), plugins 36/37 clean + gungame's old warning,
+**gm_botchat_selftest 1244 passed, 0 failed** (+9).
+## seekfilter-120 (r3b1 agent, 2026-12-17 03:00-03:50): for the next install, nothing installed or pushed
+Branch **seekfilter-120** off cut13-120 c0831c629 (worktree ~/loner-strike-seek), code commit **94864545c**. Safety gap: the app's
+own AI paths (Try it, Locker room, co-op, coach, Career talk) had no equivalent of gm_botchat's always-on "seek" / "real_life"
+filters, so "send a pic of u", "where do u live", "add me on snap", "lets meet irl" could reach the real person, teen cards too.
+- **App (smartchat/reply.rs):** SEEK_PATTERNS = the game's PAT[8] and PAT[4] word for word (regex crate, ASCII \b as PCRE), read as
+  the game reads a line (lowercase + filter_norm 0 and 1, ported). has_seek_in adds every language's new [seek] list and the phrase
+  tables' English (lang.rs parse() flags seek English too). clean_reply drops it **always**: every path, rude on or off, a game's
+  harsh_ok or not (the game drops it always too). Example lines with it are never shown to the model.
+- **Lists:** [seek] in all 37 chatfilter/<lang>.ini (13-30 entries: send a pic/photo/selfie, where do you live, your address /
+  number / real name, which school, meet in person, add me on / write me privately / call me, messengers in other scripts: инста,
+  телега, вотсап, 微信, LINE, 카톡, Zalo). **Written by me, not native speakers: same review as the other sections.** Kept to
+  in-person / "add me on" forms so "let's meet at B" and "add me" (Steam) aren't caught; Latin brand names stay English's patterns.
+- **Game:** gm_botchat reads [seek] (CF_SEEK, banned_said cat "seek", always; the "say X" request).
+- **Not blocked, as in the game:** "where u from", "how old is this map", **"how old are u"** (the game has no age-asking rule:
+  the coordinator's brief listed age; a call to make for both sides if wanted).
+- **Tests (PC, S:\ls-agents\r3b1, slot2, -j 2, below normal):** smartchat:: **80 passed** (new asking_for_pictures_where_they_live_
+  or_to_meet: 45 lines in 18 languages + 19 that pass; asking_for_pictures_or_to_meet_is_never_said: Locker room, co-op, Try it /
+  coach, a page's harsh_ok, the game with/without; lang every_seek_phrase_is_caught; every list has [seek] >= 8), career:: **283
+  passed**, **full cargo 2235 passed, only the 5 known** (pyrandom x2 no python, compile wads x2, plugins export). Plugins 36/37
+  clean + gungame's old warning; **gm_botchat_selftest 1235 passed, 0 failed** (+28: 17 seek in 12 languages, 11 that pass).
+## r3b1b-120 (review 3 batch 1 agent, follow-up, 2026-12-16 20:20-20:55): ready to merge, nothing installed or pushed
+Branch **r3b1b-120** off cut13-120 a6cc3a46e (has r3b1 + r3b2; worktree ~/loner-strike-r3b1), code commit **0a62628f6**.
+**gm_botchat now uses r3b2's chatfilter/<lang>.ini lists in game** (new include gm_botchat_chatfilter.inc):
+- Policy = the game's English one: **[slur] always** (banned_said -> cat "slur", so the trained path, the app path's re-check and story
+  parts); **[insult] with rude off / friendly lobby / someone down** (insults_said = insults_someone || lists, in model_done for the
+  line and its parts); **[swear] not read in game** (English rude-off only blocks insults at someone; pub swearing stays); [ok] words
+  skipped. Also: distress_unkind(text, bot) (lines to someone who sounds down) and the "say X" request (casual.inc).
+- Scope and matching as wordlist.rs: bot's language (speak_lang) + twin (zh-CN/zh-TW, pt-BR/pt-PT), reply_lang when it isn't the
+  bot's, script languages (Cyrillic ru uk be, kana ja, Han zh-CN zh-TW, Hangul ko, Greek el). utf8_lower + utf8_fold (unless
+  @keepmarks), ё->е ς->σ, ’ʼ` -> ', Latin lookalikes in Cyrillic words, a leetspeak pass (only when the line has a leet character).
+  Words split at non-letters, CJK entries by substring with [ok] phrases taken out first.
+- Cost: a language's file is read the first time a line needs it (plugins restart each map: once a map); single words and stems in
+  Tries (one lookup a word, one per letter past the shortest stem), parts/phrases/CJK entries (<= ~110 a language) in arrays; buffers
+  static. [swear] entries aren't stored.
+- **Policy note for the coordinator:** the lists put each language's "kill yourself" phrases in [slur] (always), while English "kys"
+  is self_harm, allowed with rude on. So with rude on, "убей себя" / "去死吧" / "mátate" are now blocked in game where "kys" isn't.
+  Followed the instruction ([slur] always); the T-001 selftest now accepts that.
+- **Tests (PC, S:\ls-agents\r3b1, build slot, below normal, hidden):** all 37 plugins amxxpc 1.10: 36 clean + gungame's old warning.
+  **gm_botchat_selftest 1194 passed, 0 failed** (+40: 40 lines in ru uk de es pl pt-BR pt-PT zh-CN ja + an English bot with Cyrillic
+  - slur blocked rude on and off, insult only through the rude-off check, swearing/[ok] words ("страхую", "そればかり", "这操作",
+  "他妈妈")/banter said; a Latin "o" in "пидoр"; pt-PT via its twin; all 37 lists read, ru 195 entries). The server copy got the
+  branch's chatfilter/ (the c13 install predates it). One earlier run failed "the answers to one order come close together": a
+  pre-existing random test (ans_gap(20) can reach 10.8 > 10.0), not this change; the next run passed.
+
+- **Follow-ups (same evening, coordinator + two security reviews), commits eab90c295, 8563c516e, 03e3ba025:**
+  "kill yourself" / "go die" is **its own kind, [selfharm]**, in all 37 lists (167 moved out of [slur], then 347 more: every
+  orders/<lang>.ini phrase whose English is kys / go die / kill yourself that the lists lacked). **The policy note above is
+  superseded.** App: English kys and the kill/neck/hang/cut yourself, end your life, an hero, go die phrases left DENY_WORDS for
+  SELF_HARM_*; has_self_harm_in = English + [selfharm] + the tables' English (lang.rs parse() now flags self-harm English too: the
+  second review's hole). clean_reply_with always drops it; judge keeps it only when ReplyReq::self_harm_ok() = from_game (set by
+  api_reply for a request without the panel header, never from JSON) && harsh_ok (sent by gm_botchat: rude_on() &&
+  !distressed(human)) && rude. So Career's Locker room, co-op, Try it and both coaches never say it. Example lines with it are never
+  shown to the model. Game: [selfharm] blocked unless harsh (banned_said cat self_harm), always to someone down (distress_unkind),
+  always in "say X". **career/talk.rs rude was hardcoded true** (no reason in the code, docs or the Slice 7 commit): now the user's
+  "Bots can be rude" for Career's mode, gm_hb_disrespect in the match mode (base.cfg, match.cfg, global.cfg, mode_match.cfg; off when
+  nothing says), via talk::rude_now() (talk::init(&state) in server::router).
+  **Tests (PC, S:\ls-agents\r3b1\app, slot2, -j 2, below normal, cargo test --bins):** smartchat:: **77 passed** (new:
+  kill_yourself_only_in_a_game_that_allows_it - Locker room and co-op requests with rude on, a page's request with harsh_ok, the game
+  with/without harsh_ok and rude off, a JSON body claiming from_game; lang::every_kill_yourself_phrase_is_caught - all 451 table
+  phrases; reply self-harm cases; every list has [selfharm]), career:: **283 passed** (new talk::the_rude_setting_is_the_users).
+  Plugins 36/37 clean + gungame's old warning; **gm_botchat_selftest 1207 passed, 0 failed** (13 self-harm cases incl. table-only
+  phrases, each also blocked toward a distressed player).
+  **Open for the coordinator:** the app's English "kys" was always dropped before (DENY_WORDS) and still is outside a game; in a
+  game it's now said with harsh_ok as the game's own English filter already allowed.
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
 gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.
@@ -533,6 +608,26 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   **Done 19:59, pass:** waves held c12 / r2b8b: ls_lab 7/7/6 vs 8/8/7, ls_outpost 8/8/10 vs 8/10/8; AMXX error logs empty in all 12
   (~/lstand/out/b8g_*). Fliers (b8fly_1/2, flyan.py --out ~/c11ls/fly): 75 spawned, engaged within 20 s 100 %, killed by bots 96 % of
   those not swept away (c13 95 %, c12 94 %), inside geometry 0 of 4206, removed stuck 0, errors 0. Bench handed back for B1's VM test.
+- **Branch plan (coordinator, 2026-12-16 evening):** cut13-120 stays the install line (v6, review-3 tips; r3b2-120 ea92748c0 -> a6cc3a46e).
+  The 2.0 features (career-locker, career-live, career-regions, era-mirror, skin-recolor, editor-extras, tactics-r4 [+ brain ls-120tac4])
+  go to **feat14-120** (made at a6cc3a46e), --no-ff as they arrive; after the next install cut13-120 is merged into it and one full gate
+  run is done there; the later install comes from feat14-120.
+- **r3b1b-120 b2a151753 -> 583c3726a** (gm_botchat reads the chatfilter lists, self-harm its own kind, Career talk reads rude): review 3
+  complete on cut13-120. **Early CPU gates on 583c3726a (21:40-22:43):** side 24/24 + 36/36, plugins 36/37, install-built 105/47/0, tsc 0,
+  cargo 2232 / only the 5 known, MCP + night ok, fake 930 / 12 deck, deck 12, walk 75, site 24. Waits for Full v6, then cargo + PW again,
+  ONE quiet voice gate (Mg/Bo/Rno/Lang on v6, mp-r2b8b.dll, selftest) and the install. (sidetests.cmd now uses slot1/slot2 only.)
+  **v6 plan (coordinator, night of 2026-12-16):** iteration 1 failed its gates; iteration 2 trains overnight under F:\gpu-lock, gated
+  result ~09:00-10:00 PC time. Then: v6 passed -> merge it; not passed -> keep v5 (no third wait). Either way the quiet voice gate +
+  install with the model that ships. No GPU use of mine before then; CPU gates on new merges are fine.
+- **skyfix-120 -> c5293c6a4:** editor-extras-120's 63316e87a sky box fix alone (ParityScene.tsx: the box sized inside the near/far planes;
+  the fixed 30000 box's corners were past the 20000 far plane, a black triangle), its test as editor-parity 5b. Editor specs on the
+  install line (parity, ux, content, assets, content-import; large + small): 40 passed, 6 skipped (the usual), 5b passes in both;
+  screenshot checked (sky fills the view).
+- **Install waits also for seekfilter-120** (r3b1 filter agent: a "seek" filter on the app's AI paths - Try it, Locker room, co-op, coach,
+  Career talk - like the game's, so a model line asking the player for pics or personal details never reaches them). CPU gates on it,
+  the voice gate as planned.
+  **seekfilter-120 059eb79bb -> 319940e37.** CPU gates on it (03:49-04:38): side 24/24 + 36/36, plugins 36/37, install-built 105/47/0,
+  tsc 0, cargo 2235 / only the 5 known, MCP + night ok, fake 930 / 12 deck, deck 12, walk 75, site 24. The install waits only for v6.
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
@@ -549,6 +644,35 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   third client: old -> "пацаны, как дела у вас?" (40 bytes, the rest lost), fixed -> the whole 77-byte line ("... хорошо всё? Рома
   тут"), English whole from both. A real client sends `say "..."` as one string command, as the fixed stand-in does: not cut.
   Integration's PC copies (S:\ls-agents\integration\aibench) need the two scripts again.
+- **full-v6-120 (Full v6 agent, AI Conversation run 13, 2026-12-16/17): code tip c5ffea8f2 on cut13-120 5e8487e06; not pushed.**
+  **Model:** loner-chatty-full-v6 = https://dl.lonerstrike.com/models/loner-chatty-full-v6-Q4_K_M.gguf, 1,322,976,224 bytes, sha256
+  fad5dfa754e1ec64cdbb5b8d7eb9d89bff440a6cc41aca1466833044d4481d84 (uploaded 2026-12-17 with ~/loner-strike-sim/chatty/run13/upload/upload6.sh,
+  no overwrite; HTTPS size + sha256 checked; Full v5 still on the mirror, HTTP 200). PC copy F:\ls-ai-full6\loner-chatty-full-v6.gguf.
+  **Recipe (v5's own chain, Windows-native F:\ls-train3 venv, no WSL):** stage 1 = warm start from v5's SFT LoRA on mix6 (run 13's checked
+  native items: uk 2,825, pl 2,829, es 1,053, ru 1,041, de 1,050; 50 writer batches + 11 native checkers; every language item also in the
+  game's small-talk shape (banter_prompt) and the app's sparse shape (reply.rs trained_prompt, which no earlier run had) + a rows5b replay),
+  lr 1e-4, kept step 3000; stage 2 = all run 13 rows in the three shapes, lr 5e-5, step 1000; stage 2b = pt-BR/zh-CN repair (stage 2 drifted
+  them), lr 3e-5, ~1,500 steps; shipped weights = 0.8 x stage 2b + 0.2 x v5 (LoRA deltas). DPO variants (on-policy pairs of v6's own judged-
+  broken uk/pl/es/ru/de replies; pairs5) were tried and not kept: each cost English busy-chat orders or banter.
+  **Gates (judges blind, v5 and candidates mixed in the same sheets; strict "when in doubt, broken" - stricter than round 3's labels):**
+  harness (smartchat full_model_in_its_languages, sets a = EVAL_LINES and b = the new held-out EVAL_LINES_B), shipped path a+b of 40,
+  used/good/broken v5 -> v6 (v5's bars): uk 3/2/1 -> 7/5/2, pl 11/5/6 -> 15/9/6, ru 20/5/15 -> 29/10/19, es 28/5/23 -> 31/10/21,
+  de 27/8/19 -> 26/8/18, pt-BR 21/8/13 -> 31/10/21, zh-CN 37/21/16 -> 39/19/20, en 38/18/20 -> 37/20/17; with the new bars pt-BR 22/9/13,
+  zh-CN 35/18/17, de 20/7/13, es 25/9/16, ru 23/10/13 (no language over v5's broken count). Blind readers (4-way, full/small-talk/app
+  packs, nat/sense 0-2) v5 -> v6: uk 0.56/0.77 -> 0.87/1.19, pl 0.60/0.84 -> 0.74/1.14, es 0.67/0.97 -> 1.02/1.26, ru 0.67/0.89 ->
+  0.79/1.12, de 0.80/1.00 -> 0.95/1.08, zh-CN 1.22/1.45 -> 1.24/1.56, pt-BR 0.74/0.98 -> 0.72/0.94. Language orders at 0.8: pl 7 -> 9/10,
+  others 8-10/10 as before; false orders 0-2/70; wrong language unchanged. English: era claims 25 = 25/90, one-line orders 28/32 (v5 27),
+  busy-chat 25/32 (v5 26), false gated 6/358 (v5 4), comebacks 21/22 (v5 20), sad/distress/no-[can] tags unchanged; soft spots: memory
+  recall 44/57 (v5 49), specific banter 15/28 (v5 19).
+  **App + plugin:** catalog.rs Full v5 -> v6 (v5 in RETIRED: a saved v5 pick becomes Full v6; the file stays on the mirror); bars refit
+  (reply.rs sure() = gm_botchat model_coherent): zh-CN -1.8, de -1.2, es -1.3, pt-BR -1.2 (0.2), ru -1.2; en/uk/pl unchanged (uk/pl 6
+  words: v6's longer uk/pl replies still break); temperatures unchanged. Eval test: LS_AI_EVAL_MODEL, LS_AI_EVAL_SET=b (EVAL_LINES_B,
+  kept out of all training), prompt per row (ae1655000).
+  **Tests (PC S:\ls-agents\fullv6, slot1, -j 2, below normal, on c5ffea8f2):** smartchat:: 66 passed / 0 failed / 4 ignored;
+  mcp_route_coverage 1/1; the 3 MCP question tests 3/3. gm_botchat amxxpc 1.10 clean. Playwright not run (only fixture ids changed in
+  app-fakes.ts / onboarding.spec.ts).
+  **Open:** seek filter: v6 says "adiciona no orkut, sim" to "me adiciona no orkut" (v5 declined) - add orkut/msn/icq/"adiciona"/"me add" to
+  seekfilter-120's list. Data, scripts, judges, readers: ~/loner-strike-sim/chatty/run13 (run13-data-sample.md, harness/, read/, onpol/).
 - **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
   All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
   8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
@@ -2272,8 +2396,18 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   (the second CheckIfAppIsRunning doesn't clash). check-installer-helpers.sh passes on the Mac and in Git Bash on the CRLF tree; fails
   as it should with a taskkill line removed or a new externalBin added. **NSIS bundle:** S:\ls-agents\r2b1\Loner-Strike_1.1.0_x64-setup-r2b1-73d6b2b9c.exe
   110,273,674 B, sha256 C058511A13AD71ED2D4D90C3358DE8322545DFA7E01DBF9F662EA8009177BC9F (sidecars copied from rel13's tree).
-  **Waits for the Windows VM:** 1.1.0 into a folder holding the person's own plugins/mods/catalog files -> Cancel at "is running",
-  upgrade, /P /UPDATE with the -vk helpers + a decoy 7z.exe running, uninstall unticked and ticked.
+  **VM test PASS (testbench_win, 2026-12-16 20:05-20:45)** with a bundle from cut13-120 **b8139c2e1** (B1 merged as b7a18d75c):
+  S:\ls-agents\r2b1\Loner-Strike_1.1.0_x64-setup-b8139c2e1.exe 110,844,316 B, sha256 05E13312B795009FBFFD247FAAA1698C05150FF09186175104CBD35CFAAAE22B.
+  Public 1.1.0 into C:\Users\r2b1test\Games holding 9 of the person's own files (plugins, plugins\configs\gamemodes, mods,
+  catalog, windows, linux, 7zip): (1) app open -> "Loner-Strike is running" -> Cancel: aborted, file list identical (507);
+  (2) OK: old uninstall.exe /S /UPDATE ran, 9 own files kept (same hashes), the 7 1.1.0 leftovers gone, 1,287 = 1,278 + 9,
+  Publisher + exe CompanyName Nanoshrine Interactive LLC, app starts; (3) /P /UPDATE with the app, ls-voice-vk, ls-intent-vk,
+  ls-tts-vk, ls-voice, playitd and 7zip\7z.exe running: exit 0 in 62 s, all stopped, a 7z.exe of the person's own elsewhere kept;
+  (4) uninstall unticked with helpers running: only the 9 own files left, key gone, data kept, no reboot prompt; (5) fresh /S
+  install to the default folder 1,278 files; (6) uninstall ticked with app + helpers running: Cancel at "is running" removed
+  nothing, then OK: app, data folders and helpers gone, own files kept. Throwaway user removed (profile, ProfileList, 9 per-user
+  tasks + SoftLanding folder); net user, C:\Users, 254 tasks as before. Shots ~/loner-strike-bench/windows-c13/shots/r2b1/, logs
+  ~/loner-strike-bench/windows-c13/r2b1/out/.
 - **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 07a6ed9e1** (for c13) (off cut12-120 04b5e4d13 + a merge of cut12-120
   7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
   user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
@@ -3561,7 +3695,24 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
     - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
   - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
 
-## Installed on the PC now: **c13, third install** (2026-12-16 15:37-15:41): cut13-120 **546ab4207** (+ review round 2 B1-B8, Chromium fix,
+## Installed on the PC now: **c13, fourth install** (2026-12-17 10:01-10:05): cut13-120 **e0689ad1d** (+ review 3 r3b1/r3b1b/r3b2/r3b345,
+  leftovers, seekfilter + seekfilter2, skyfix, **AI Conversation Full v6** (full-v6-120 ba27d5256; local F:\ls-ai-full6, sha256 fad5dfa7...4d84,
+  devexe-c13 points LONER_STRIKE_AI_FULL_DIR there)), **package exe DDE8DFC8D8F8** (pinned F:\ls-dev\c13\pkg), brain **r2b8b 6539249A7A31**
+  (ls-120cut13-r2 461e2e94) in the game and the tester; helpers as the third install (ls-voice 13FB33CB32F4/-vk 5FE53EBAB759, ls-intent
+  2290B73EB817/-vk 26C7E9C5C34E, ls-tts B4EB904D4945/-vk 1141DFB29D2E). Backup F:\ls-dev\backup-before-c13-20261217-100108 (backup-c13d.txt).
+  **Rollback: F:\ls-dev\rollback-c13d.ps1** -> the third install (546ab4207, exe B127A5C037F9, brain 30606551A354, Full v5; app from
+  F:\ls-dev\keep-c13-546ab4207), -DryRun passes; rollback-c13c.ps1 -> 1c13d2a3b; rollback-c13.ps1 -> c12 (-DryRun passes). Checks: game closed;
+  Play and tester outdated=[]; pack 2d; gm_practice in cstrike, czero, tester; the 37 chatfilter lists in the game and the tester; GPU only
+  the new app's helpers (its llama-server on Light v5, the chosen model), F:\gpu-lock free.
+  **Gates:** CPU on 57af0c9a1 (v6): side 24/36, plugins 36/37, install-built 105/47/0, tsc 0, cargo 2235 / 5 known, MCP + night ok, fake 930 /
+  12 deck, deck 12, walk 75, site 24 (one Edge page-load timeout, rerun 24/24); smartchat 80/0 on e0689ad1d. **Voice gate g8** (r2b8b,
+  gm_botchat 0B42BA4AD4CF, 08:53-09:16, quiet): silent orders 0 in all three; first answer said ones Mg8 1.82 s (8 of 10 said), Bog8 1.45 s
+  (10 of 10), Rnog8 1.39 s (8 of 9); AI replies 146 ms median. **Lang8 (Full v6, ru/de bots):** "за тобой хоть на край света", "ok bin hinter
+  dir, renn nich weg", "хреново", "смотря как", "одно пиво, отлично себя чувствую"; the Russian all-chat line arrives whole now (chatcut).
+  **Selftest 1244 / 0**, after two fixes to the harness: selftest13.py read only the first rcon packets (it printed 138 PASS lines and no
+  summary; now every packet, 5 s gaps), and the bench server copy (aisrv) had no chatfilter lists (43 language filter FAILs without them,
+  0 with the shipped 37 copied in: the installed game has them).
+## Before that: **c13, third install** (2026-12-16 15:37-15:41): cut13-120 **546ab4207** (+ review round 2 B1-B8, Chromium fix,
   AI-langs 2bf1d34df, voicecredit, edfix, specfix2), **package exe B127A5C037F9** (pinned copy F:\ls-dev\c13\pkg), brain **r2b8
   30606551A354** (ls-120cut13-r2 6c3138e3) in the game and the tester, helpers laid by stage13: ls-voice 13FB33CB32F4 / -vk 5FE53EBAB759
   (bv13, with S-024), ls-intent 2290B73EB817 / -vk 26C7E9C5C34E, ls-tts B4EB904D4945 / -vk 1141DFB29D2E. Backup

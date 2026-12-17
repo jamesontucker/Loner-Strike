@@ -17,11 +17,11 @@ const SCAN = { installs: [{ hl: "/fake/hl", kind: "steam", games: [{ id: "cstrik
 
 const DOWNLOADING = {
   items: [
-    { id: "loner-chatty-full-v5.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
+    { id: "loner-chatty-full-v6.gguf", label: "Loner-Strike Conversation Full", got: 900e6, total: 1.323e9, percent: 68, wait: null },
     { id: "ggml-small-q5_1.bin", label: "the speech model", got: 0, total: 190e6, percent: 0, wait: { kind: "paused" } },
     { id: "live", label: "the live lines voice model", got: 0, total: 2.334e9, percent: 0, wait: { kind: "space", need: 3.1e9, free: 1.1e9, place: "C:" }, key: "live", cancel: true },
   ],
-  percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-v5", "speech", "live"],
+  percent: 26, all_paused: false, wanted: ["ai:loner-chatty-full-v6", "speech", "live"],
 };
 
 /** What the rest of the Settings page needs answered */
@@ -158,7 +158,7 @@ test("the download icon: progress, the panel, Pause, and why one waits", async (
   expect(await fits(page)).toBe(true);
   await shot(page, "onboarding-downloads");
   await panel.locator(".dl-item").nth(0).getByRole("button", { name: "Pause" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-v5.gguf" });
+  await expect.poll(() => posts.find(([p]) => p === "/api/downloads/pause")?.[1]).toEqual({ id: "loner-chatty-full-v6.gguf" });
   await panel.getByRole("button", { name: "Downloads & features" }).click();
   await expect(page.locator("#settings-downloads")).toBeVisible();
 });
@@ -222,7 +222,7 @@ test("Settings › Downloads & features: each model, its size and how it runs he
   const dialog = page.getByRole("alertdialog");
   await expect(dialog).toContainText(/Remove Loner-\S*Strike Conversation Full \(1\.3\sGB\) from this computer\?/);
   await dialog.getByRole("button", { name: "Remove" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-v5" });
+  await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-v6" });
   await sec.locator(".dl-row", { hasText: "Live lines voice model" }).getByRole("button", { name: /Download/ }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/features/get")?.[1]).toEqual({ live: true });
 });

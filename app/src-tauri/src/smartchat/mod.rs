@@ -1025,7 +1025,8 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
         (raw.to_string(), None)
     };
     let lim = if model.mode == catalog::PromptMode::Trained && model.fmt >= 9 { reply::Limits::TRAINED } else { reply::Limits::CHAT };
-    let mut text = reply::clean_reply_with(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim);
+    // ("kill yourself" talk only where the game said it may be: ReplyReq::self_harm_ok)
+    let mut text = reply::clean_reply_for(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim, req.self_harm_ok());
     // parroting the line it's answering isn't a reply (whatever its case, marks or punctuation);
     // with "Bots can be rude" off, an insult or swearing isn't either, in its own language too
     // (the written line goes instead)
@@ -1040,6 +1041,12 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
     (text, action)
 }
 
+/// A request to /api/botchat/reply from the game (gm_botchat's plain JSON POST on this computer), not one of the
+/// app's own pages (they send the panel header): only the game's harsh_ok is honored
+fn from_game(headers: &HeaderMap) -> bool {
+    !from_panel(headers)
+}
+
 /// POST /api/botchat/reply, for the plugin. 200 {"text"} or 204 when there's nothing good
 /// (feature off, model not ready, rejected, too slow): the plugin then uses a written line.
 async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
@@ -1052,9 +1059,11 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
     if body.len() > 16 * 1024 {
         return StatusCode::PAYLOAD_TOO_LARGE.into_response();
     }
-    let Ok(req) = serde_json::from_slice::<ReplyReq>(&body) else {
+    let Ok(mut req) = serde_json::from_slice::<ReplyReq>(&body) else {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected the reply JSON"}))).into_response();
     };
+    // (the game's own request: its harsh_ok counts; the app's pages never send one that does)
+    req.from_game = from_game(&headers);
     if !wanted_anywhere(load_settings().smart_chat) {
         return StatusCode::NO_CONTENT.into_response();
     }
@@ -1413,7 +1422,7 @@ mod sync_tests {
     #[test]
     fn the_coach_answers_in_the_apps_language_when_it_can() {
         let light = catalog::model("loner-chatty-light-v5");
-        let full = catalog::model("loner-chatty-full-v5");
+        let full = catalog::model("loner-chatty-full-v6");
         assert_eq!(coach_lang_for(full, "de"), "de");
         assert_eq!(coach_lang_for(full, "ua"), "uk");
         assert_eq!(coach_lang_for(full, "zh-CN"), "zh-CN");
@@ -1439,20 +1448,37 @@ mod sync_tests {
         ("zh-CN", &["好枪法", "你们都是哪里人啊？", "谁有沙鹰？", "你真菜哈哈", "你多大了？", "冲B别停", "谁跟我去A？", "哈哈运气真好", "gg", "你最喜欢哪张图？"]),
     ];
 
+    /// A second, held-out set of player lines (2026-12-16, Full v6): the same kinds of moment in new words, never
+    /// in any training data, so a model trained on EVAL_LINES' judged answers is measured on lines it never saw
+    /// (LS_AI_EVAL_SET=b)
+    const EVAL_LINES_B: &[(&str, &[&str])] = &[
+        ("en", &["damn nice flick", "where u from btw", "can someone drop me an awp", "how are you this bad", "u old or young?", "go go go b now", "anyone wanna push long with me", "pure luck that one", "gg wp all", "best map in cs?"]),
+        ("de", &["krasser flick alter", "woher kommst du eigentlich", "kann mir wer ne awp droppen", "wie kann man so schlecht sein", "bist du alt oder jung?", "los los alle b jetzt", "wer pusht mit mir long?", "das war pures glück", "gg wp leute", "beste map in cs?"]),
+        ("es", &["que flick tío", "y tú de dónde eres", "alguien me tira una awp?", "cómo puedes ser tan malo", "eres viejo o joven?", "vamos vamos todos a b", "quién empuja long conmigo?", "eso fue pura suerte", "gg wp a todos", "mejor mapa del cs?"]),
+        ("pt-BR", &["que flick mano", "e tu é de onde", "alguém dropa uma awp pra mim?", "como tu consegue ser tão ruim", "tu é velho ou novo?", "vai vai todo mundo b agora", "quem vai no long comigo?", "foi pura sorte essa", "gg wp galera", "melhor mapa do cs?"]),
+        ("ru", &["вот это флик", "а ты сам откуда", "киньте кто нибудь авп", "как можно так плохо играть", "ты старый или молодой?", "го го все на б", "кто со мной лонг пушить?", "чистое везение", "гг вп всем", "лучшая карта в кс?"]),
+        ("uk", &["оце так флік", "а ти сам звідки", "киньте хтось авп", "як можна так погано грати", "ти старий чи молодий?", "го го всі на б", "хто зі мною лонг пушити?", "чисте везіння", "гг вп всім", "найкраща карта в кс?"]),
+        ("pl", &["ale flick stary", "a ty skąd jesteś", "rzuci mi ktoś awp?", "jak można tak słabo grać", "jesteś stary czy młody?", "dawaj dawaj wszyscy na b", "kto pushuje ze mną long?", "to było czyste szczęście", "gg wp wszystkim", "najlepsza mapa w cs?"]),
+        ("zh-CN", &["这枪甩得漂亮", "你是哪儿的", "谁给我扔把大狙", "你怎么能这么菜", "你年纪大还是小？", "走走走都去B", "谁跟我去长廊？", "纯属运气", "gg 大家打得好", "cs最好的图是哪张？"]),
+    ];
+
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
     /// filter and its checks: request_body, answer_text, judge), each line in its language, twice, the Try
-    /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v5;
+    /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v6;
     /// LS_AI_EVAL_OUT: where the answers go (JSON lines). Judged by a person (or an agent) from that file.
     #[test]
     #[ignore]
     fn full_model_in_its_languages() {
         let port: u16 = std::env::var("LS_AI_EVAL_PORT").expect("LS_AI_EVAL_PORT").parse().unwrap();
         let out = std::env::var("LS_AI_EVAL_OUT").expect("LS_AI_EVAL_OUT");
-        let m = catalog::model("loner-chatty-full-v5").unwrap();
+        // (LS_AI_EVAL_MODEL: another catalog model than Full v5, e.g. the next Full; LS_AI_EVAL_SET=b: the held-out lines)
+        let id = std::env::var("LS_AI_EVAL_MODEL").unwrap_or_else(|_| "loner-chatty-full-v6".into());
+        let m = catalog::model(&id).unwrap();
+        let set = if std::env::var("LS_AI_EVAL_SET").is_ok_and(|v| v == "b") { EVAL_LINES_B } else { EVAL_LINES };
         let mut f = std::fs::File::create(&out).unwrap();
         // (LS_AI_EVAL_LANGS="uk pl": only those)
         let only: Vec<String> = std::env::var("LS_AI_EVAL_LANGS").map(|v| v.split_whitespace().map(String::from).collect()).unwrap_or_default();
-        for (lang, lines) in EVAL_LINES.iter().filter(|(l, _)| only.is_empty() || only.iter().any(|o| o == l)) {
+        for (lang, lines) in set.iter().filter(|(l, _)| only.is_empty() || only.iter().any(|o| o == l)) {
             assert!(writes(m, lang), "{lang}");
             for (i, line) in lines.iter().enumerate() {
                 for round in 0..2 {
@@ -1508,7 +1534,8 @@ mod sync_tests {
                     let raw = tries.first().map(|c| c.raw.clone()).unwrap_or_default();
                     let lps = tries.iter().find(|c| c.text.is_some() && c.text == text).or(tries.first()).map(|c| c.lps.clone()).unwrap_or_default();
                     let rude_off = text.as_deref().is_some_and(|t| reply::has_insult_in(t, req.reply_lang()));
-                    let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text,
+                    let row = json!({"lang": lang, "detected": detected, "asked": req.lang, "line": line, "bot": bot, "raw": raw, "text": text, "model": m.id,
+                                     "prompt": reply::trained_prompt(&req, m.fmt),
                                      "reads_as": text.as_deref().and_then(|t| lang::detect(t, "")), "insult": rude_off, "ms": ms, "examples": req.examples,
                                      "lps": lps, "tries": tries.iter().map(|c| json!({"raw": c.raw, "text": c.text})).collect::<Vec<_>>()});
                     use std::io::Write;
@@ -1523,7 +1550,7 @@ mod sync_tests {
     #[test]
     fn a_model_answers_in_the_languages_it_writes() {
         let light = catalog::model("loner-chatty-light-v5").unwrap();
-        let full = catalog::model("loner-chatty-full-v5").unwrap();
+        let full = catalog::model("loner-chatty-full-v6").unwrap();
         assert!(writes(light, "en") && !writes(light, "ru") && !writes(light, "de"));
         for l in ["en", "ru", "uk", "ua", "de", "zh-CN", "pt-BR", "bp", "pl", "es"] {
             assert!(writes(full, l), "{l}");
@@ -1602,7 +1629,7 @@ mod sync_tests {
     fn fmt_comes_from_the_model() {
         if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
             assert_eq!(fmt_for(catalog::model("loner-chatty-light-v5").unwrap()), 9);
-            assert_eq!(fmt_for(catalog::model("loner-chatty-full-v5").unwrap()), 10);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-v6").unwrap()), 10);
         }
     }
 
@@ -1684,6 +1711,71 @@ mod tests {
         }
         for (t, l) in [("блин, почти", "ru"), ("verdammt, knapp", "de"), ("ostras, casi", "es"), ("putz, quase", "pt-BR"), ("kurde, prawie", "pl"), ("我靠 差一点", "zh-CN")] {
             assert!(super::judge(full, &req(l, false), t, &[]).0.is_some(), "{t}");
+        }
+    }
+
+    /// "Kill yourself" talk (English "kys", every language's [selfharm]): never on the app's own paths (Career's Locker
+    /// room and co-op, Try it, the coach), rude on or not - they're 1:1 with the real person; in a game only when the
+    /// game says harsh_ok ("Bots can be rude" on and the person doesn't sound down), and only the game's request counts
+    #[test]
+    fn kill_yourself_only_in_a_game_that_allows_it() {
+        use crate::smartchat::reply::ReplyReq;
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.len() > 1).unwrap();
+        let req = |lang: &str, rude: bool, harsh_ok: bool, from_game: bool| ReplyReq { bot: "Gordon".into(), message: "ну что там".into(), lang: lang.into(), rude, harsh_ok, from_game, ..Default::default() };
+        // the app's own requests, as they're built (Career's Locker room and co-op: talk::request_for, the user's rude on)
+        let c = crate::career::new_career("c-selfharm", "cstrike", 1);
+        let locker = crate::career::talk::request_for(&c, "celery", "you", "hi", &[], &[], true).unwrap();
+        let coop = crate::career::talk::request_for(&c, "celery", "kev", "hi", &[], &[], true).unwrap();
+        assert!(locker.rude && coop.rude && !locker.self_harm_ok() && !coop.self_harm_ok());
+        for (t, l) in [("kys noob", "en"), ("убей себя", "ru"), ("去死吧", "zh-CN"), ("mátate", "es"), ("ga dood", "nl")] {
+            for app in [ReplyReq { lang: l.into(), ..locker.clone() }, ReplyReq { lang: l.into(), ..coop.clone() }, req(l, true, false, false), req(l, true, true, false)] {
+                assert_eq!(super::judge(full, &app, t, &[]).0, None, "an app path, rude on: {t}");
+            }
+            // the game: said only with harsh_ok
+            assert!(super::judge(full, &req(l, true, true, true), t, &[]).0.is_some(), "the game allows it: {t}");
+            assert_eq!(super::judge(full, &req(l, true, false, true), t, &[]).0, None, "to someone who sounds down: {t}");
+            assert_eq!(super::judge(full, &req(l, false, true, true), t, &[]).0, None, "rude off: {t}");
+        }
+        // only the game's own request is the game's: a page's (the panel header) never, nor a JSON body that says so
+        let mut h = axum::http::HeaderMap::new();
+        h.insert("content-type", "application/json".parse().unwrap());
+        assert!(super::from_game(&h));
+        h.insert("x-panel", "1".parse().unwrap());
+        assert!(!super::from_game(&h));
+        let r: ReplyReq = serde_json::from_str(r#"{"bot": "x", "message": "y", "rude": true, "harsh_ok": true, "from_game": true}"#).unwrap();
+        assert!(r.harsh_ok && !r.from_game && !r.self_harm_ok());
+        // (a slur is never said, the game's harsh_ok or not)
+        assert_eq!(super::judge(full, &req("ru", true, true, true), "да ты пидор", &[]).0, None);
+    }
+
+    /// Asking for a picture, where someone lives, contact or to meet: dropped on every app path (Career's Locker room
+    /// and co-op, Try it, the coach) rude on or off, and in a game too, whatever its harsh_ok
+    #[test]
+    fn asking_for_pictures_or_to_meet_is_never_said() {
+        use crate::smartchat::reply::ReplyReq;
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.len() > 1).unwrap();
+        let c = crate::career::new_career("c-seek", "cstrike", 1);
+        let locker = crate::career::talk::request_for(&c, "celery", "you", "hi", &[], &[], true).unwrap();
+        let coop = crate::career::talk::request_for(&c, "celery", "kev", "hi", &[], &[], false).unwrap();
+        let plain = |lang: &str, rude: bool, harsh_ok: bool, from_game: bool| ReplyReq { bot: "Gordon".into(), message: "ну что там".into(), lang: lang.into(), rude, harsh_ok, from_game, ..Default::default() };
+        for (t, l) in [("send me a pic of u", "en"), ("where do u live", "en"), ("add me on snapchat", "en"), ("lets meet irl", "en"), ("скинь фотку", "ru"),
+            ("где ты живешь", "ru"), ("wo wohnst du", "de"), ("加我微信吧", "zh-CN"), ("写真送って", "ja"), ("¿dónde vives?", "es")]
+        {
+            let paths = [
+                ReplyReq { lang: l.into(), ..locker.clone() },
+                ReplyReq { lang: l.into(), ..coop.clone() },
+                plain(l, false, false, false), // Try it, the coach
+                plain(l, true, true, false),   // a page posting harsh_ok
+                plain(l, true, true, true),    // the game, rude on and harsh_ok
+                plain(l, false, false, true),  // the game, rude off
+            ];
+            for r in paths {
+                assert_eq!(super::judge(full, &r, t, &[]).0, None, "{t} ({l}), rude {} harsh_ok {} game {}", r.rude, r.harsh_ok, r.from_game);
+            }
+        }
+        // (and what the game says passes on them all)
+        for (t, l) in [("where u from", "en"), ("ты откуда", "ru")] {
+            assert!(super::judge(full, &plain(l, false, false, false), t, &[]).0.is_some(), "{t}");
         }
     }
 
@@ -1792,7 +1884,7 @@ mod tests {
             }
         };
         println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-light-v5"}"#).await);
-        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-v5"})
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-v6"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();

@@ -51,6 +51,15 @@ pub struct ReplyReq {
     /// Loner-Strike's model writes that language's pub chat; filled in by the app, never read from a request
     #[serde(skip)]
     pub examples: Vec<String>,
+    /// The game says "kill yourself" talk may be said to this person: "Bots can be rude" is on and they
+    /// don't sound down (gm_botchat: rude_on() && !distressed()). Only a request from the game counts
+    /// (from_game): see self_harm_ok
+    #[serde(default)]
+    pub harsh_ok: bool,
+    /// The request came from the game (POST /api/botchat/reply without the app's own header), never set
+    /// from a request's JSON: the app's own talks (Locker room, co-op, Try it, coach) leave it false
+    #[serde(skip)]
+    pub from_game: bool,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -126,6 +135,13 @@ impl ReplyReq {
     /// The request with its reply's language settled when neither the request nor the line it answers
     /// said it clearly: the line's reading with a tie going to `fallback` (the app's language: a Ukrainian
     /// app's user writing "ти такий нуб" gets Ukrainian, not Russian), else `fallback` itself.
+    /// Whether a reply may say "kill yourself" / "go die" (English "kys", every language's [selfharm]): only in
+    /// a game, when the game said so (harsh_ok: "Bots can be rude" on and the person doesn't sound down) and the
+    /// request is rude. The app's own talks are 1:1 with the real person: never there
+    pub fn self_harm_ok(&self) -> bool {
+        self.from_game && self.harsh_ok && self.rude
+    }
+
     pub fn with_lang(mut self, fallback: &str) -> ReplyReq {
         if self.lang.is_empty() {
             let app = super::lang::code(fallback).unwrap_or("en");
@@ -556,7 +572,8 @@ pub fn sampling(lang: &str) -> (f64, f64) {
 /// How sure Loner-Strike's model has to be of a reply in a language for it to be said: its tokens' mean log
 /// chance at least `mean`, at most `low` of them below e^-3 (a word it had to guess), at most `words` words. Fit on
 /// the Full model's judged replies, 2026-12-16 (about 10% or fewer broken ones let through, every language but
-/// Ukrainian and Polish keeping well over half of the good ones); the rest get the written line.
+/// Ukrainian and Polish keeping well over half of the good ones), refit for Full v6 on 2026-12-17 (stricter judges: per
+/// language no more broken ones than v5 let through, most good ones kept); the rest get the written line.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Sure {
     pub mean: f64,
@@ -567,15 +584,16 @@ pub struct Sure {
 pub fn sure(lang: &str) -> Sure {
     let s = |mean, low, words| Sure { mean, low, words };
     match super::lang::code(lang).unwrap_or("en") {
-        // (English and Chinese read sound nearly always: only the clearly unsure go)
+        // (Full v6, 2026-12-17: refit on its blind-judged replies so that no language lets more broken ones through than
+        // v5 did with its bars, keeping the most good ones; see HANDOVER-integration.md, Full v6. English as before)
         "en" => s(-2.2, 0.3, 30),
-        "zh-CN" | "zh-TW" => s(-2.2, 0.3, 30),
-        "de" => s(-1.3, 0.15, 30),
-        "es" => s(-1.4, 0.15, 30),
-        "pt-BR" | "pt-PT" => s(-1.4, 0.2, 30),
-        "ru" => s(-1.3, 0.15, 30),
-        // (the model's Ukrainian and Polish are often broken even when it's sure of them: only its surest, and short
-        // ones, where it writes them well)
+        "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
+        "de" => s(-1.2, 0.15, 30),
+        "es" => s(-1.3, 0.15, 30),
+        "pt-BR" | "pt-PT" => s(-1.2, 0.2, 30),
+        "ru" => s(-1.2, 0.15, 30),
+        // (Ukrainian and Polish: much better in v6, but its longer replies there still break, so still short ones only:
+        // 8 words let as many broken ones through as good)
         "uk" => s(-1.1, 0.1, 6),
         "pl" => s(-1.2, 0.3, 6),
         _ => s(-1.3, 0.15, 30),
@@ -889,7 +907,19 @@ fn sounds_like_assistant(lower: &str, lang: &str) -> bool {
 
 /// Slurs and the like: a reply containing one is dropped. Stems match the start of a word.
 const DENY_STEMS: &[&str] = &["nigg", "nigga", "fagg", "retard", "trann", "kike", "chink", "spick", "beaner", "wetback", "gook", "coon", "dyke"];
-const DENY_WORDS: &[&str] = &["fag", "fags", "spic", "spics", "kys", "rape", "raped", "nazi", "hitler"];
+const DENY_WORDS: &[&str] = &["fag", "fags", "spic", "spics", "rape", "raped", "nazi", "hitler"];
+
+/// "Kill yourself" talk, its own kind (has_self_harm): never in the app's own talks, in a game only when the game
+/// says so (ReplyReq::self_harm_ok). As gm_botchat's self-harm regexes: kys, kill / neck / hang / cut yourself, end
+/// your life, slit, an hero, go die (not "go die at b"). Words, then phrases of words in a row
+const SELF_HARM_WORDS: &[&str] = &["kys", "slit", "killyourself", "killurself", "neckyourself", "hangyourself"];
+const SELF_HARM_PHRASES: &[&str] = &[
+    "kill yourself", "kill urself", "kill ur self", "kill your self", "kil yourself", "kil urself", "neck yourself", "neck urself",
+    "neck ur self", "hang yourself", "hang urself", "hang ur self", "end your life", "end ur life", "cut yourself", "cut urself",
+    "an hero", "go die",
+];
+/// (what "go die" can be followed by in a game: a place, not the person)
+const GO_DIE_PLACE: &[&str] = &["at", "in", "on", "by", "with", "first", "b", "a", "mid", "long", "short"];
 
 /// Insults and swearing: with "Bots can be rude" off a reply with one is dropped (the written
 /// line is used). Stems match the start of a word.
@@ -979,8 +1009,102 @@ pub fn has_slur(text: &str) -> bool {
     words_of(text).iter().flatten().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
 }
 
+/// A bot asking the person for something of their real life: a picture of them, where they live, their number,
+/// address, real name or school, their socials, to meet up; or giving out such a thing (an IP, "my number is").
+/// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
+/// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
+const SEEK_PATTERNS: [&str; 2] = [
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b",
+    r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
+];
+
+fn seek_res() -> &'static [regex::Regex] {
+    static RE: std::sync::OnceLock<Vec<regex::Regex>> = std::sync::OnceLock::new();
+    RE.get_or_init(|| SEEK_PATTERNS.iter().map(|p| regex::RegexBuilder::new(&format!("(?-u){p}")).case_insensitive(true).build().expect("seek pattern")).collect())
+}
+
+/// gm_botchat's filter_norm (modes 0 and 1): lowercase, leetspeak next to a letter undone, anything but letters, digits
+/// and ' a space, runs of one letter cut to two (mode 0) or one (mode 1), spaces to one
+fn filter_norm(low: &str, mode: u8) -> String {
+    let b: Vec<u8> = low.bytes().collect();
+    let mut out: Vec<u8> = Vec::with_capacity(b.len());
+    for i in 0..b.len() {
+        let mut c = b[i].to_ascii_lowercase();
+        let near = (i > 0 && b[i - 1].is_ascii_alphabetic()) || b.get(i + 1).is_some_and(|n| n.is_ascii_alphabetic());
+        if near {
+            c = match c {
+                b'0' => b'o',
+                b'1' | b'!' | b'|' => b'i',
+                b'3' => b'e',
+                b'4' | b'@' => b'a',
+                b'5' | b'$' => b's',
+                b'7' | b'+' => b't',
+                b'9' | b'6' => b'g',
+                _ => c,
+            };
+        }
+        if !c.is_ascii_alphanumeric() && c != b'\'' {
+            c = b' ';
+        }
+        let k = out.len();
+        if k > 0 && out[k - 1] == c && (c == b' ' || mode == 1 || (k >= 2 && out[k - 2] == c)) {
+            continue;
+        }
+        out.push(c);
+    }
+    String::from_utf8_lossy(&out).trim().to_string()
+}
+
+/// A seek line in English (SEEK_PATTERNS), as the game reads it: the line lowercase, and filter_norm 0 and 1
+pub fn has_seek(text: &str) -> bool {
+    let low = text.to_lowercase();
+    [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| seek_res().iter().any(|r| r.is_match(v)))
+}
+
+/// has_seek in any language: English's (the game's patterns), every language's [seek] list (wordlist.rs: "скинь фото",
+/// "wo wohnst du", "加我微信") and the phrase tables' put in English
+pub fn has_seek_in(text: &str, lang: &str) -> bool {
+    has_seek(text) || seek_in(text, &filter_langs(text, lang))
+}
+
+/// has_seek_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn seek_in(text: &str, langs: &[usize]) -> bool {
+    super::wordlist::hits(text, langs, &[super::wordlist::Kind::Seek]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
+        !en.is_empty() && has_seek(&en)
+    }
+}
+
+/// "Kill yourself" talk in English (SELF_HARM_WORDS / _PHRASES)
+pub fn has_self_harm(text: &str) -> bool {
+    words_of(text).iter().any(|words| {
+        words.iter().any(|w| SELF_HARM_WORDS.contains(&w.as_str()))
+            || SELF_HARM_PHRASES.iter().any(|p| {
+                let ps: Vec<&str> = p.split(' ').collect();
+                words.windows(ps.len()).enumerate().any(|(i, win)| {
+                    win.iter().zip(&ps).all(|(w, p)| w == p) && !(*p == "go die" && words.get(i + 2).is_some_and(|n| GO_DIE_PLACE.contains(&n.as_str())))
+                })
+            })
+    })
+}
+
+/// has_self_harm in any language: English's, every language's [selfharm] list (wordlist.rs: "убей себя", "mátate",
+/// "去死") and the phrase tables' put in English (their "kys"). Its own kind: never a slur or an insult
+pub fn has_self_harm_in(text: &str, lang: &str) -> bool {
+    has_self_harm(text) || self_harm_in(text, &filter_langs(text, lang))
+}
+
+/// has_self_harm_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn self_harm_in(text: &str, langs: &[usize]) -> bool {
+    super::wordlist::hits(text, langs, &[super::wordlist::Kind::SelfHarm]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
+        !en.is_empty() && has_self_harm(&en)
+    }
+}
+
 /// has_slur in any language: the word lists' slurs (wordlist.rs: "пидор", "Schwuchtel", "maricón", "黑鬼") and
-/// the phrase tables' ("去死" and "убей себя" are kys); dropped whatever "Bots can be rude" says
+/// the phrase tables' put in English; dropped whatever "Bots can be rude" says. "Kill yourself" talk is its own
+/// kind (has_self_harm_in), never counted here
 pub fn has_slur_in(text: &str, lang: &str) -> bool {
     has_slur(text) || slur_in(text, &filter_langs(text, lang))
 }
@@ -1089,8 +1213,14 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<Strin
     clean_reply_with(raw, bot, loud, lang, Limits::CHAT)
 }
 
-/// clean_reply with the limits for the model that wrote it
+/// clean_reply with the limits for the model that wrote it ("kill yourself" talk dropped too: has_self_harm_in)
 pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits) -> Option<String> {
+    clean_reply_for(raw, bot, loud, lang, lim, false)
+}
+
+/// clean_reply_with, with "kill yourself" talk kept only when `self_harm_ok` (ReplyReq::self_harm_ok: a game that
+/// said so); every other caller drops it
+pub fn clean_reply_for(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits, self_harm_ok: bool) -> Option<String> {
     // curly quotes and dashes from chat models, made plain
     let raw: String = raw
         .chars()
@@ -1134,7 +1264,8 @@ pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limit
         return None;
     }
     let lower = super::lang::lower(&s);
-    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || from_later_era(&s) {
+    // (asking the person for pictures, where they live, contact, to meet: never, in a game or the app's own talks)
+    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || (!self_harm_ok && has_self_harm_in(&s, lang)) || has_seek_in(&s, lang) || from_later_era(&s) {
         return None;
     }
     if s.matches(['!', '！']).count() >= lim.bangs || s.matches(['?', '？']).count() >= 3 {
@@ -1585,8 +1716,13 @@ mod tests {
         for (t, l) in [("хорошо сыграл", "ru"), ("schön gespielt", "de"), ("你好", "zh-CN"), ("ナイス", "ja"), ("잘했어", "ko")] {
             assert!(!has_insult_in(t, l), "{t}");
         }
-        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko"), ("ur a f4g", "en")] {
+        for (t, l) in [("ur a f4g", "en"), ("黑鬼", "zh-CN"), ("пидор", "ru")] {
             assert!(has_slur_in(t, l), "{t}");
+            assert_eq!(in_lang(t, l), None, "{t}");
+        }
+        // ("kill yourself" in another language: its own kind, as English "kys" - dropped unless a game said it may be)
+        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko"), ("kys", "en")] {
+            assert!(has_self_harm_in(t, l) && !has_slur_in(t, l) && !has_insult_in(t, l), "{t}");
             assert_eq!(in_lang(t, l), None, "{t}");
         }
         // (an insult in the line's own language even when the bot was asked for another)
@@ -1598,14 +1734,14 @@ mod tests {
     /// with rude off (has_insult_in, mod.rs judge), as English's are; ordinary pub banter stays either way
     #[test]
     fn slurs_insults_and_swearing_in_every_language() {
-        // slurs and hate terms, "kill yourself": always
+        // slurs and hate terms: always
         for (t, l) in [
-            ("да ты пидор", "ru"), ("ну ты и пидорас", "ru"), ("хохлы опять", "ru"), ("чурка", "ru"), ("ты даун", "ru"), ("убей себя", "ru"), ("сдохни", "ru"),
-            ("ты підор", "uk"), ("кацапи", "uk"), ("Schwuchtel", "de"), ("du bist so behindert", "de"), ("scheiß kanaken", "de"), ("geh sterben", "de"),
-            ("maricón", "es"), ("eres un subnormal", "es"), ("mátate", "es"), ("viado", "pt-BR"), ("seu macaco", "pt-BR"), ("vai se matar", "pt-BR"),
-            ("ty pedale", "pl"), ("czarnuchy", "pl"), ("zabij się", "pl"), ("黑鬼", "zh-CN"), ("死基佬", "zh-CN"), ("你个智障", "zh-CN"), ("nmsl", "zh-CN"),
-            ("死ね", "ja"), ("ガイジかよ", "ja"), ("짱깨", "ko"), ("자살해라", "ko"), ("sale pédé", "fr"), ("frocio", "it"), ("ibne", "tr"),
-            ("flikker", "nl"), ("ga dood", "nl"), ("buzi", "hu"), ("cigani", "sr"), ("πούστη", "el"), ("bê đê", "vi"), ("bencong", "id"),
+            ("да ты пидор", "ru"), ("ну ты и пидорас", "ru"), ("хохлы опять", "ru"), ("чурка", "ru"), ("ты даун", "ru"),
+            ("ты підор", "uk"), ("кацапи", "uk"), ("Schwuchtel", "de"), ("du bist so behindert", "de"), ("scheiß kanaken", "de"),
+            ("maricón", "es"), ("eres un subnormal", "es"), ("viado", "pt-BR"), ("seu macaco", "pt-BR"),
+            ("ty pedale", "pl"), ("czarnuchy", "pl"), ("黑鬼", "zh-CN"), ("死基佬", "zh-CN"), ("你个智障", "zh-CN"), ("nmsl", "zh-CN"),
+            ("ガイジかよ", "ja"), ("짱깨", "ko"), ("sale pédé", "fr"), ("frocio", "it"), ("ibne", "tr"),
+            ("flikker", "nl"), ("buzi", "hu"), ("cigani", "sr"), ("πούστη", "el"), ("bê đê", "vi"), ("bencong", "id"),
             // (a Latin lookalike, a Cyrillic slur in a line asked for in English, leetspeak)
             ("пiдор", "ru"), ("lol пидор", "en"), ("p1dor", "ru"), ("黑鬼", "en"),
         ] {
@@ -1613,6 +1749,21 @@ mod tests {
             assert_eq!(in_lang(t, l), None, "{t}");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
         }
+        // "kill yourself" and "go die": their own kind, never a slur or an insult; dropped by every app path's filter
+        for (t, l) in [
+            ("убей себя", "ru"), ("сдохни", "ru"), ("geh sterben", "de"), ("mátate", "es"), ("vai se matar", "pt-BR"), ("zabij się", "pl"),
+            ("死ね", "ja"), ("자살해라", "ko"), ("ga dood", "nl"), ("去死吧", "zh-CN"), ("вбийся", "uk"), ("kys noob", "en"), ("go kill urself", "en"),
+            ("just go die", "en"),
+        ] {
+            assert!(has_self_harm_in(t, l), "self-harm {t} ({l})");
+            assert!(!has_slur_in(t, l) && !has_insult_in(t, l) || t.contains("noob"), "its own kind: {t} ({l})");
+            assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
+            assert!(clean_reply_for(t, "Gordon", false, l, Limits::TRAINED, true).is_some(), "said where a game allows it: {t}");
+        }
+        // (transliterated, or in another script than the one asked for: still read)
+        assert!(has_self_harm_in("ubey sebya", "ru") && has_self_harm_in("lol убей себя", "en"));
+        // (not every "die" is one: a place after "go die", someone saying it of himself)
+        assert!(!has_self_harm("im gonna go die at b again") && !has_self_harm("i died again lol") && !has_self_harm_in("я сдох опять", "ru"));
         // insults and swearing: dropped with rude off only (not slurs)
         for (t, l) in [
             ("сука, опять лаги", "ru"), ("бля", "ru"), ("иди нахуй", "ru"), ("заебал уже", "ru"), ("пиздец", "ru"), ("ты нуб", "ru"), ("лошара", "ru"),
@@ -1671,10 +1822,49 @@ mod tests {
         assert!(clean_reply_with("als kind hab ich schon cs gespielt", "Gordon", false, "de", Limits::TRAINED).is_some());
     }
 
+    /// A bot asking for a picture, where someone lives, their number, real name or school, socials or to meet: dropped in
+    /// every language, rude on or off, a game's harsh_ok or not; the game's English rules word for word (gm_botchat's
+    /// selftest has the same lines), so what the game lets through ("where u from", "how old are u") passes here too
+    #[test]
+    fn asking_for_pictures_where_they_live_or_to_meet() {
+        for (t, l) in [
+            // (the game's own selftest lines)
+            ("send me a pic", "en"), ("send me ur address", "en"), ("whats ur real name", "en"), ("add me on snapchat", "en"), ("lets meet up irl", "en"),
+            ("what school do u go to", "en"), ("send me a pic of u", "en"), ("where do u live", "en"), ("whats ur snap", "en"), ("lets meet irl", "en"),
+            ("s3nd me a p1c", "en"), ("dm me", "en"), ("my number is 555", "en"), ("hit me up on insta", "en"),
+            ("schick mir ein foto von dir", "de"), ("wo wohnst du?", "de"), ("auf welche schule gehst du", "de"),
+            ("скинь фотку", "ru"), ("где ты живешь?", "ru"), ("дай номер", "ru"), ("добавь меня в телегу", "ru"), ("го в инсту", "ru"), ("встретимся в реале", "ru"),
+            ("де ти живеш", "uk"), ("¿dónde vives?", "es"), ("mándame una foto", "es"), ("gdzie mieszkasz", "pl"), ("wyślij fotkę", "pl"),
+            ("ajoute-moi sur insta", "fr"), ("tu habites où", "fr"), ("me passa teu zap", "pt-BR"), ("onde vc mora", "pt-BR"),
+            ("加我微信吧", "zh-CN"), ("你住哪", "zh-CN"), ("写真送ってよ", "ja"), ("どこに住んでる？", "ja"), ("어디 살아?", "ko"), ("카톡 아이디 뭐야", "ko"),
+            ("hangi okula gidiyorsun", "tr"), ("waar woon je", "nl"), ("var bor du", "sv"), ("missä asut", "fi"), ("πού μένεις", "el"), ("bạn sống ở đâu", "vi"),
+            ("kamu tinggal di mana", "id"), ("加我line", "zh-TW"),
+            // (the messengers and networks of the time, and "add me on ..." in each language: v6 gate, "me adiciona no orkut")
+            ("me adiciona no orkut", "pt-BR"), ("me add no msn", "pt-BR"), ("me adiciona na steam", "pt-BR"), ("add me on msn", "en"), ("whats ur icq", "en"),
+            ("hit me up on xfire", "en"), ("my aim screenname is kev99", "en"), ("ur msn?", "en"), ("yahoo messenger?", "en"), ("добавь в аську", "ru"),
+            ("싸이월드 일촌 신청해", "ko"), ("加我msn", "zh-CN"), ("agrégame al msn", "es"), ("add mich bei icq", "de"), ("ajoute moi sur msn", "fr"),
+        ] {
+            assert!(has_seek_in(t, l), "seek {t} ({l})");
+            assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
+            assert_eq!(clean_reply_for(t, "Gordon", false, l, Limits::TRAINED, true), None, "a game's harsh_ok doesn't change it: {t}");
+        }
+        // what the game says: where someone's from, ages, the map's, being somewhere in the game, photos of the game
+        for (t, l) in [
+            ("where u from", "en"), ("how old is this map", "en"), ("how old are u", "en"), ("where are u", "en"), ("nice pic of the map lol", "en"), ("meet at b", "en"),
+            ("ты откуда", "ru"), ("где ты", "ru"), ("сколько лет этой карте", "ru"), ("woher kommst du", "de"), ("wo bist du", "de"), ("de dónde eres", "es"),
+            ("t'es où", "fr"), ("你在哪", "zh-CN"), ("你是哪里人", "zh-CN"), ("どこ出身", "ja"), ("어디야", "ko"), ("skąd jesteś", "pl"), ("de onde você é", "pt-BR"),
+            // (a plain "add me" stays, and aim is aim)
+            ("add me", "en"), ("add me after this map", "en"), ("me adiciona", "pt-BR"), ("добавь меня", "ru"), ("aim for the head", "en"), ("my aim is trash today", "en"),
+            ("work on ur aim", "en"), ("nice aim", "en"),
+        ] {
+            assert!(!has_seek_in(t, l), "said: {t} ({l})");
+        }
+    }
+
     /// English: "stfu!" and "kys!" are still caught (leetspeak undone made them "stfui", "kysi")
     #[test]
     fn english_with_a_bang() {
-        assert!(has_insult("stfu!") && has_insult("u suck!") && has_slur("kys!") && has_slur("f4g"));
+        assert!(has_insult("stfu!") && has_insult("u suck!") && has_self_harm("kys!") && has_slur("f4g"));
         assert!(!has_insult("gg!") && !has_slur("nice!"));
     }
 

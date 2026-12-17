@@ -107,15 +107,15 @@ pub const MODELS: &[Model] = &[
         local_env: Some("LONER_STRIKE_AI_LIGHT_DIR"),
     },
     Model {
-        id: "loner-chatty-full-v5",
+        id: "loner-chatty-full-v6",
         name: "Loner-Strike Conversation Full",
         size: 1_322_976_224,
         speed: "Medium",
         good_at: "Better stories and conversation, needs a strong PC.",
-        credit: "Loner-Strike's fine-tune (AI Conversation v5) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        credit: "Loner-Strike's fine-tune (AI Conversation v6) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
-        url: "https://dl.lonerstrike.com/models/loner-chatty-full-v5-Q4_K_M.gguf",
-        sha256: "ae5eac95b5997c7e7aea281b062bf425ab41e08e937940fc25509eb4b3d9a93a",
+        url: "https://dl.lonerstrike.com/models/loner-chatty-full-v6-Q4_K_M.gguf",
+        sha256: "fad5dfa754e1ec64cdbb5b8d7eb9d89bff440a6cc41aca1466833044d4481d84",
         mode: PromptMode::Trained,
         tier: Tier::Full,
         fmt: 10,
@@ -129,13 +129,15 @@ pub fn model(id: &str) -> Option<&'static Model> {
     MODELS.iter().find(|m| m.id == id)
 }
 
-/// Models taken out of the catalog (and off the mirror) when v5 came: a pick saved as one of their ids means that
-/// tier, so it moves to v5 of the same tier (Full stays Full), never just to Light
+/// Models taken out of the catalog when a newer one came (the run 8 to 12b ones also off the mirror; Full v5 stays on it,
+/// 2026-12-17): a pick saved as one of their ids means that tier, so it moves to the current model of the same tier (Full
+/// stays Full), never just to Light
 pub const RETIRED: &[(&str, Tier)] = &[
     ("loner-chatty-8", Tier::Light),
     ("loner-chatty-light-11", Tier::Light),
     ("loner-chatty-full-11", Tier::Full),
     ("loner-chatty-full-12b", Tier::Full),
+    ("loner-chatty-full-v5", Tier::Full),
 ];
 
 pub fn retired_tier(id: &str) -> Option<Tier> {
@@ -381,8 +383,8 @@ mod tests {
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
         assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
-        // v5 only: the older models are retired (off the mirror), never listed again
-        assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v5"]);
+        // Light v5 and Full v6 only: the older models are retired, never listed again
+        assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v6"]);
         for (id, _) in RETIRED {
             assert!(model(id).is_none(), "{id}");
         }
@@ -395,7 +397,7 @@ mod tests {
         let light = for_tier(Tier::Light, true).expect("an uploaded Light");
         assert!(light.uploaded() && light.tier == Tier::Light);
         assert_eq!(trained().id, "loner-chatty-light-v5");
-        assert_eq!(for_tier(Tier::Full, true).map(|m| m.id), Some("loner-chatty-full-v5"));
+        assert_eq!(for_tier(Tier::Full, true).map(|m| m.id), Some("loner-chatty-full-v6"));
         for m in MODELS.iter().filter(|m| m.tier == Tier::Full) {
             assert!(m.size > 1_000_000_000 && [9, 10].contains(&m.fmt), "{}", m.id);
         }
@@ -407,8 +409,10 @@ mod tests {
         assert_eq!(tier_of(Some("loner-chatty-light-11")), Some(Tier::Light));
         assert_eq!(tier_of(Some("loner-chatty-full-11")), Some(Tier::Full));
         assert_eq!(tier_of(Some("loner-chatty-full-12b")), Some(Tier::Full));
-        assert_eq!(picked(Some("loner-chatty-full-12b")).id, "loner-chatty-full-v5");
-        assert_eq!(picked(Some("loner-chatty-full-11")).id, "loner-chatty-full-v5");
+        assert_eq!(picked(Some("loner-chatty-full-12b")).id, "loner-chatty-full-v6");
+        assert_eq!(picked(Some("loner-chatty-full-11")).id, "loner-chatty-full-v6");
+        assert_eq!(tier_of(Some("loner-chatty-full-v5")), Some(Tier::Full));
+        assert_eq!(picked(Some("loner-chatty-full-v5")).id, "loner-chatty-full-v6");
         assert_eq!(picked(Some("loner-chatty-8")).id, "loner-chatty-light-v5");
         assert_eq!(picked(Some("loner-chatty-light-11")).id, "loner-chatty-light-v5");
         assert_eq!(tier_of(Some("llama32-1b")), None);
