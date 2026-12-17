@@ -59,8 +59,9 @@ type Props = {
   outline?: number[][] | null;
 };
 
-/** A point of the model's surface in model space (GoldSrc axes), with its outward normal. */
-export type SurfaceHit = { point: [number, number, number]; normal: [number, number, number] };
+/** A point of the model's surface in model space (GoldSrc axes), with its outward normal, and
+ *  the texture there (its index and texel: Skin Studio picks the part under a click). */
+export type SurfaceHit = { point: [number, number, number]; normal: [number, number, number]; texture?: number; texel?: [number, number] };
 export type Pick = (clientX: number, clientY: number) => SurfaceHit | null;
 
 const BACKGROUND = raw(0x3a4136);
@@ -191,7 +192,7 @@ function loadTexture(url: string, done: () => void) {
 }
 
 /** Sets `pickRef` to a function finding the model's surface under a point of the page. */
-function Picker({ pickRef, mesh, map }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null>; map: SurfaceMap }) {
+function Picker({ pickRef, mesh, map, bundle }: { pickRef: MutableRefObject<Pick | null>; mesh: MutableRefObject<THREE.Mesh | null>; map: SurfaceMap; bundle: ModelBundle }) {
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
   const controls = useThree((s) => s.controls) as unknown as { enabled: boolean } | null;
@@ -215,12 +216,17 @@ function Picker({ pickRef, mesh, map }: { pickRef: MutableRefObject<Pick | null>
       // (where that is in the model's own pose, the same side out)
       const { point: p, normal: n } = map.toModel(hit.face.a, hit.face.b, hit.face.c, shown);
       if (back) n.negate();
-      return { point: [p.x, p.y, p.z], normal: [n.x, n.y, n.z] };
+      // the texture drawn there (skin 0's, whose size the uvs were divided by) and its texel
+      const d = bundle.draws[hit.face.materialIndex];
+      const ti = d ? bundle.skins[0]?.[d.skinRef] ?? d.skinRef : -1;
+      const t = bundle.textures[ti];
+      const texel: [number, number] | undefined = t && hit.uv ? [(((Math.floor(hit.uv.x * t.width) % t.width) + t.width) % t.width), (((Math.floor(hit.uv.y * t.height) % t.height) + t.height) % t.height)] : undefined;
+      return { point: [p.x, p.y, p.z], normal: [n.x, n.y, n.z], ...(t && texel ? { texture: ti, texel } : {}) };
     };
     return () => {
       pickRef.current = null;
     };
-  }, [camera, gl, mesh, pickRef, map]);
+  }, [camera, gl, mesh, pickRef, map, bundle]);
   return null;
 }
 
@@ -452,7 +458,7 @@ function ModelMesh({ item, bundle, skin, body, anim, playing, wire, loop, speed,
   return (
     <>
       <mesh ref={meshRef} geometry={geometry} material={materials} frustumCulled={false} visible={ready} />
-      {pickRef && <Picker pickRef={pickRef} mesh={meshRef} map={map} />}
+      {pickRef && <Picker pickRef={pickRef} mesh={meshRef} map={map} bundle={bundle} />}
       {shellMats && <mesh geometry={geometry} material={shellMats} frustumCulled={false} renderOrder={1} visible={ready} />}
     </>
   );

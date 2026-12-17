@@ -22,15 +22,20 @@ export type SkinLayer = {
 };
 export type DecalTexture = { index: number; x: number; y: number; w: number; h: number; png: string };
 export type SkinServer = { id: string; name: string; remote: boolean; game: string; on: boolean; /** false: a Condition Zero class's skin and a 1.6 server (nobody plays that class there) */ fits?: boolean };
-export type SkinTexture = { index: number; name: string; width: number; height: number; flags: number; masked: boolean; chrome: boolean; png: string; islands: string };
-export type ModelTextures = { path: string; name: string; textures: SkinTexture[] };
+/** `parts`: each texel's part (base64 bytes: 0 none, k = the model's parts[k - 1]; tools/skinparts.rs) */
+export type SkinTexture = { index: number; name: string; width: number; height: number; flags: number; masked: boolean; chrome: boolean; png: string; islands: string; parts?: string };
+/** A part of a model in plain words (grip, barrel, slide...) and the textures it's on. */
+export type SkinPart = { id: string; name: string; textures: number[] };
+export type ModelTextures = { path: string; name: string; textures: SkinTexture[]; parts?: SkinPart[] };
 export type SavedSkin = { id: string; name: string; weapon: string; created: number; applied: boolean; textures: number; stickers?: number; thumb?: string; earned?: { label?: string } | null };
 export type SkinFileTexture = { index: number; name: string; width: number; height: number; masked: boolean; png: string };
 export type SkinFile = { id?: string; name: string; weapon: string; dither: boolean; created?: number; models: { slot: string; path: string; textures: SkinFileTexture[]; layers?: SkinLayer[] }[]; earned?: { label?: string } | null };
 
 const q = (path: string, current: boolean) => `path=${encodeURIComponent(path)}${current ? "&current=1" : ""}`;
 export const skinWeapons = () => get<{ game: string; weapons: SkinWeapon[] }>("/api/tools/skins/weapons");
-export const modelTextures = (path: string, current: boolean) => get<ModelTextures>(`/api/tools/skins/model?${q(path, current)}`);
+/** `weapon`: a Weapon Studio weapon's id, so its own model's parts are named like its base's */
+export const modelTextures = (path: string, current: boolean, weapon?: string) =>
+  get<ModelTextures>(`/api/tools/skins/model?${q(path, current)}${weapon?.startsWith("custom:") ? `&weapon=${encodeURIComponent(weapon)}` : ""}`);
 export const skinBundle = (path: string, current: boolean, signal?: AbortSignal): Promise<ModelBundle> => getModel({ folder: "", path }, signal, `/api/tools/skins/bundle?${q(path, current)}`);
 export const quantize = (b: { png: string; width: number; height: number; masked: boolean; dither: boolean }) => post<{ png: string; colors: number }>("/api/tools/skins/quantize", b);
 export const listSkins = () => get<{ skins: SavedSkin[]; game: string }>("/api/tools/skins/list");

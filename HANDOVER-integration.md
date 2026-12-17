@@ -32,6 +32,36 @@ dl.lonerstrike.com when GameBanana fails or removes a map. Branch **era-mirror-1
   known Windows ones). us-english-check and i18n-rust --check clean. No TS changed (one en string), no routes or plugins changed.
 - **Merge notes:** touches gamebanana.rs (download -> download_from, fetch gains `expect`, unpack split out), catalog/funmaps.json,
   career/maps.rs, career/mod.rs (comment), en career.json, CREDITS.md. The 44 other locales keep the old mapInsteadAsk text until F1.
+## skin-recolor-120 (Skin Studio recolor-by-part agent, 2026-12-16 20:45-22:30): ready to merge, nothing installed or pushed
+Branch **skin-recolor-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-skin-recolor), code commit **6a6e7e0ab**. C17's last piece
+(the user approved it). Details: HANDOVER-skins.md "skin-recolor-120".
+- **Parts** (tools/skinparts.rs): texture named for a part = that part whole (barrel.bmp, DE_slide1, glock_mag, view_glove...);
+  one-piece textures split per texel by where the texel sits on the gun in 3D (long axis from the edges, muzzle = thinner end,
+  down = where grip/magazine hang; profile -> grip, magazine, sights/scope, barrel, stock, handguard, body; pistols slide/frame/
+  grip; knife blade/handle; grenades top/body); player models by hit box (mdl.rs reads hitboxes, non-fatal). Plain names, en
+  locale partName.*. Checked by eye on side-view renders (AK, M4, AWP, MP5, AUG, FAMAS, M249, pistols, knives, CZ views).
+- **Recolor**: Tint / Hue / Color (+ Strength) keeps each texel's shading and detail (Color squeezes contrast to fit, never under
+  half); same math in Rust (`recolor`) and paint.ts. skintrim.rs now uses skinparts' colorize/hex (same result).
+- **UI** (Color tab "Recolor a part"): part chips, click on the 3D model or the texture picks a part (it lights up), Tint/Hue/Color,
+  swatches, hue turn, Strength, Clear; "Same colors on In hands and On the ground" carries parts by id. **Undo fix**: a button's
+  change made by a click (after pointerup) was outside its press group, so two changes < 600 ms apart merged; the press group now
+  closes a tick after the let-go (ended presses don't block a new one). Saving over a skin keeps its `earned` mark (an MVP gold trim
+  skin with a recolored part stays Career's earned look).
+- **MCP**: GET /api/tools/skins/parts (read), POST /api/tools/skins/recolor-part (new skin = CHANGES; `id` = Ask, SHOWN lists every
+  field), area text updated; /api/tools/skins/model also answers parts.
+- **Tests (PC S:\ls-agents\skinrecolor, slot1/2, -j 2, target seeded from integration target-base13):** skinparts 8 + ignored
+  real_models_get_parts (all 29 stock v/p/w in cstrike + czero get parts, <150 ms each), skintrim, weaponskins, mcp:: 88,
+  **mcp_route_coverage ok**, **full cargo 2228 passed / 5 failed = the 5 known** (pyrandom x2, wad_list_tricks, wads_beside_the_project,
+  export_carries_own_includes). tsc 0. Playwright against this branch's serve_tools_dev (copy of skins-game, headless):
+  **skin-recolor-part (new) Chromium large+small 4/4, WebKit 2/2**; skin-studio 4/4 (its part step updated), skin-stickers 4/4,
+  skin-sticker-undo 1/1; fake suites skin-studio-fake + skins2-fake 16 passed / 4 skipped. us-english-check, i18n-rust --check OK.
+  Screenshots looked at (gold magazine first person, pink stock in hands, hue mode at 1024, WebKit).
+- **Merge notes:** new skinparts.rs; mdl.rs Model gets `hitboxes`; weaponskins.rs (model_info parts, two routes, target_models,
+  stock(), decode_png pub(super), save keeps earned); mcp routes/tests; SkinStudio.tsx, paint.ts (Fill type changed: mode
+  tint|hue|color, hue, amount; "paint" gone; parts are u8 labels), ModelView.tsx (SurfaceHit texture/texel), skins.css, en
+  skins.json (old parts* keys removed; other locales keep stale ones until translation), playwright.config webkit list.
+- Open: other languages need the new skins.json keys (translation pass); a few cstrike rifle textures called handle.bmp span more
+  than the grip and are named "Handle". PC: S:\ls-agents\skinrecolor keeps repo, game copy, scripts and the test exe (bin) for re-runs; its target was deleted.
 
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,

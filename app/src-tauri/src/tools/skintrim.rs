@@ -32,65 +32,9 @@ pub fn has_trim(weapon: &str) -> bool {
     ["cstrike", "czero"].iter().any(|g| data()[g][weapon].is_object())
 }
 
-fn rgb_hsl(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
-    let (r, g, b) = (r / 255.0, g / 255.0, b / 255.0);
-    let (max, min) = (r.max(g).max(b), r.min(g).min(b));
-    let l = (max + min) / 2.0;
-    if max == min {
-        return (0.0, 0.0, l);
-    }
-    let d = max - min;
-    let s = if l > 0.5 { d / (2.0 - max - min) } else { d / (max + min) };
-    let h = if max == r {
-        (g - b) / d + if g < b { 6.0 } else { 0.0 }
-    } else if max == g {
-        (b - r) / d + 2.0
-    } else {
-        (r - g) / d + 4.0
-    };
-    (h * 60.0, s, l)
-}
-
-fn hsl_rgb(h: f32, s: f32, l: f32) -> [u8; 3] {
-    let h = (h.rem_euclid(360.0)) / 360.0;
-    if s <= 0.0 {
-        let v = (l * 255.0).round() as u8;
-        return [v, v, v];
-    }
-    let q = if l < 0.5 { l * (1.0 + s) } else { l + s - l * s };
-    let p = 2.0 * l - q;
-    let f = |t: f32| {
-        let t = (t + 1.0) % 1.0;
-        let v = if t < 1.0 / 6.0 {
-            p + (q - p) * 6.0 * t
-        } else if t < 0.5 {
-            q
-        } else if t < 2.0 / 3.0 {
-            p + (q - p) * (2.0 / 3.0 - t) * 6.0
-        } else {
-            p
-        };
-        (v.clamp(0.0, 1.0) * 255.0).round() as u8
-    };
-    [f(h + 1.0 / 3.0), f(h), f(h - 1.0 / 3.0)]
-}
-
-/// A pixel recolored as `color` with its own lightness, a little lifted so dark metal still shows
-/// the color (paint.ts `colorize`).
-pub fn colorize(px: [u8; 3], color: [u8; 3]) -> [u8; 3] {
-    let (h, s, _) = rgb_hsl(color[0] as f32, color[1] as f32, color[2] as f32);
-    let (_, _, l) = rgb_hsl(px[0] as f32, px[1] as f32, px[2] as f32);
-    hsl_rgb(h, s, (l * 0.85 + 0.08).min(1.0))
-}
-
-fn hex(c: &str) -> Option<[u8; 3]> {
-    let c = c.trim().strip_prefix('#').unwrap_or(c.trim());
-    if c.len() != 6 {
-        return None;
-    }
-    let n = u32::from_str_radix(c, 16).ok()?;
-    Some([(n >> 16) as u8, (n >> 8) as u8, n as u8])
-}
+/// A pixel recolored as `color` with its own lightness (skinparts.rs, paint.ts `colorize`).
+pub use super::skinparts::colorize;
+use super::skinparts::hex;
 
 /// The trim of one model: (texture index, labels of its trim islands), when the model's textures
 /// are the ones the data names (name and size). The player's game's own data first, then the

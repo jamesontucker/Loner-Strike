@@ -39,6 +39,7 @@ const WHAT: &str = "model file";
 pub const MAX_MDL: u64 = 64 << 20;
 const MAX_BONES: usize = 256;
 const MAX_CONTROLLERS: usize = 64;
+const MAX_HITBOXES: usize = 1024;
 const MAX_SEQUENCES: usize = 4096;
 const MAX_TEXTURES: usize = 512;
 const MAX_SKIN_REFS: usize = 512;
@@ -149,6 +150,9 @@ pub struct Model {
     /// skin families × skin refs → texture index
     pub skins: Vec<Vec<u16>>,
     pub bodyparts: Vec<BodyPart>,
+    /// the hit boxes: (bone, hit group: 1 head, 2 chest, 3 stomach, 4 left arm, 5 right arm,
+    /// 6 left leg, 7 right leg; Skin Studio names a player model's parts by them)
+    pub hitboxes: Vec<(usize, i32)>,
     /// the file, for reading animations on demand
     bytes: Vec<u8>,
 }
@@ -220,6 +224,16 @@ impl Model {
             bones.push(Bone { name: cname(r.bytes(o, 32)?), parent, value, scale });
         }
         table(&r, 148, 152, 24, MAX_CONTROLLERS, "bone controllers")?;
+        // (only names parts: a model whose hit box table is off still opens, without them)
+        let (nh, oh) = table(&r, 156, 160, 32, MAX_HITBOXES, "hit boxes").unwrap_or((0, 0));
+        let mut hitboxes = Vec::with_capacity(nh);
+        for i in 0..nh {
+            let (Ok(bone), Ok(group)) = (r.i32(oh + i * 32), r.i32(oh + i * 32 + 4)) else { break };
+            // (one on a bone that isn't there is left out)
+            if bone >= 0 && (bone as usize) < nb {
+                hitboxes.push((bone as usize, group));
+            }
+        }
 
         let (ns, os) = table(&r, 164, 168, 176, MAX_SEQUENCES, "sequences")?;
         let (ng, _) = table(&r, 172, 176, 104, 1000, "sequence groups")?;
@@ -300,7 +314,7 @@ impl Model {
             bodyparts.push(BodyPart { name: cname(r.bytes(o, 64)?), base, models });
         }
 
-        Ok(Model { name, flags, eye, bbox, bones, sequences, groups: ng as u32, textures, skins, bodyparts, bytes })
+        Ok(Model { name, flags, eye, bbox, bones, sequences, groups: ng as u32, textures, skins, bodyparts, hitboxes, bytes })
     }
 
     /// Takes the textures and skins of a textures-only companion file (`<name>T.mdl`).

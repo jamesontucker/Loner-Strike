@@ -1,4 +1,4 @@
-// Skin Studio (2.0): pick a weapon and model, recolor a texture (the Pink quick tint), color a part,
+// Skin Studio (2.0): pick a weapon and model, recolor a texture (the Pink quick tint), recolor a part,
 // use a picture, save and apply it to the (test) game, revert, then delete. Runs against the dev
 // server's LS_TEST_GAME: use a copy of the game's models, never your own game (applying writes
 // model files there). Screenshots at both window sizes land in test-results/.
@@ -76,13 +76,17 @@ test("Skin Studio: recolor, part fill, picture, save, apply and revert", async (
   await page.waitForTimeout(600);
   await shots("2-pink");
 
-  // color a part: click the middle of the big texture until a part takes it
+  // recolor a part: click the big texture until a part is picked there, then Gold on it
+  await page.locator(".sks-big").scrollIntoViewIfNeeded();
   const box = (await page.locator(".sks-big").boundingBox())!;
+  const partControls = page.getByRole("group", { name: /^Recolor: / });
   for (const [fx, fy] of [[0.5, 0.5], [0.3, 0.4], [0.7, 0.6], [0.2, 0.2], [0.8, 0.8]]) {
     await page.mouse.click(box.x + box.width * fx, box.y + box.height * fy);
-    if (await page.getByText(/1 part colored/).isVisible()) break;
+    if (await partControls.isVisible()) break;
   }
-  await expect(page.getByText(/1 part colored/)).toBeVisible();
+  await expect(partControls).toBeVisible();
+  await partControls.getByRole("button", { name: "Gold" }).click();
+  await expect(page.getByRole("listbox", { name: "Parts of this model" }).getByRole("option", { name: /\(recolored\)/ })).toHaveCount(1);
 
   // a picture, fitted to the texture
   const png = await page.evaluate(() => {

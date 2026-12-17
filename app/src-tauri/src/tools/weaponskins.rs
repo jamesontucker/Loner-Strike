@@ -277,6 +277,19 @@ pub fn weapon_models(g: &crate::game::Game, weapon: &str) -> Option<Vec<(String,
     Some(found["models"].as_array()?.iter().filter_map(|m| Some((m["slot"].as_str()?.to_string(), m["path"].as_str()?.to_string(), m["exists"] == true))).collect())
 }
 
+/// The models of anything Skin Studio skins (a weapon, a player model, the hands): (slot, path,
+/// in the game).
+pub fn target_models(g: &crate::game::Game, id: &str) -> Option<Vec<(String, String, bool)>> {
+    let w = weapons(g);
+    let found = w["weapons"].as_array()?.iter().find(|x| x["id"] == id)?.clone();
+    Some(found["models"].as_array()?.iter().filter_map(|m| Some((m["slot"].as_str()?.to_string(), m["path"].as_str()?.to_string(), m["exists"] == true))).collect())
+}
+
+/// The stock weapons: (id, label).
+pub fn stock() -> &'static [(&'static str, &'static str)] {
+    STOCK
+}
+
 /// Each weapon's first-person model that's in the game: (weapon id, path), one weapon per file
 /// (a custom weapon on its base's model shares it).
 fn view_models(g: &crate::game::Game) -> Vec<(String, String)> {
@@ -412,7 +425,7 @@ pub fn png_bytes(bytes: &[u8]) -> Result<image::RgbaImage, String> {
     Ok(img)
 }
 
-fn decode_png(s: &str, w: u32, h: u32) -> Result<image::RgbaImage, String> {
+pub(super) fn decode_png(s: &str, w: u32, h: u32) -> Result<image::RgbaImage, String> {
     let b64 = s.strip_prefix("data:image/png;base64,").unwrap_or(s);
     if b64.len() > (MAX_SKIN as usize) {
         return Err("That picture is too big.".into());
@@ -436,13 +449,20 @@ struct ModelQ {
     path: String,
     #[serde(default)]
     current: bool,
+    /// what it's a model of (ak47, custom:<name>, player:<name>, hands): names its parts
+    #[serde(default)]
+    weapon: Option<String>,
 }
 
+/// A model's textures, with each texture's UV pieces (`islands`, u16 per texel) and its parts
+/// (`parts`, u8 per texel: 0 none, k = the model's `parts`[k - 1], skinparts.rs).
 fn model_info(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
     let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
     let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
     let l = load(&path)?;
     let isl = islands(&l.model);
+    let parts = super::skinparts::part_map(&l.model, super::skinparts::shape_for(Some(g), &rel, q.weapon.as_deref()));
+    let b64 = base64::engine::general_purpose::STANDARD;
     let mut tex = Vec::new();
     for (i, t) in l.model.textures.iter().enumerate() {
         let masked = t.flags & mdl::TEX_MASKED != 0;
@@ -451,10 +471,69 @@ fn model_info(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
         tex.push(json!({
             "index": i, "name": t.name, "width": t.width, "height": t.height, "flags": t.flags, "masked": masked,
             "chrome": t.flags & mdl::TEX_CHROME != 0, "png": data_png(t.width, t.height, &rgba)?,
-            "islands": base64::engine::general_purpose::STANDARD.encode(labels),
+            "islands": b64.encode(labels), "parts": b64.encode(&parts.labels[i]),
         }));
     }
-    Ok(json!({"path": rel, "name": l.model.name, "textures": tex}))
+    Ok(json!({"path": rel, "name": l.model.name, "textures": tex, "parts": parts.json()}))
+}
+
+/// A model's parts in plain words, for agents: [{id, name, textures: [{index, name}], texels}].
+fn model_parts(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
+    let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
+    let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+    let l = load(&path)?;
+    let map = super::skinparts::part_map(&l.model, super::skinparts::shape_for(Some(g), &rel, q.weapon.as_deref()));
+    let parts: Vec<Value> = map
+        .parts
+        .iter()
+        .enumerate()
+        .map(|(i, (id, texs))| {
+            let texels: usize = map.labels.iter().map(|l| l.iter().filter(|x| **x as usize == i + 1).count()).sum();
+            let textures: Vec<Value> = texs.iter().map(|&t| json!({"index": t, "name": l.model.textures[t].name})).collect();
+            json!({"id": id, "name": super::skinparts::name_of(id), "textures": textures, "texels": texels})
+        })
+        .collect();
+    Ok(json!({"path": rel, "parts": parts}))
+}
+
+async fn api_parts(State(st): State<Shared>, Query(q): Query<ModelQ>) -> Response {
+    match game(&st) {
+        Ok(g) => blocking(move || model_parts(&g, &q)).await,
+        Err(e) => fail(e),
+    }
+}
+
+/// Recolors one part (agents; the page does it live and saves the skin): skinparts::recolor_part.
+#[derive(Deserialize)]
+struct RecolorReq {
+    #[serde(default)]
+    id: Option<String>,
+    #[serde(default)]
+    name: Option<String>,
+    #[serde(default)]
+    weapon: Option<String>,
+    #[serde(default)]
+    slot: Option<String>,
+    part: String,
+    #[serde(default)]
+    mode: Option<String>,
+    #[serde(default)]
+    color: Option<String>,
+    #[serde(default)]
+    hue: Option<f64>,
+    #[serde(default)]
+    amount: Option<f64>,
+}
+
+async fn api_recolor_part(State(st): State<Shared>, h: HeaderMap, Json(q): Json<RecolorReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let v = json!({"id": q.id, "name": q.name, "weapon": q.weapon, "slot": q.slot, "part": q.part, "mode": q.mode, "color": q.color, "hue": q.hue, "amount": q.amount});
+    match game(&st) {
+        Ok(g) => blocking(move || super::skinparts::recolor_part(&g, &v)).await,
+        Err(e) => fail(e),
+    }
 }
 
 async fn api_weapons(State(st): State<Shared>) -> Response {
@@ -721,6 +800,15 @@ pub(super) fn save(g: &crate::game::Game, mut v: Value) -> Result<Value, String>
         Some(id) if valid_id(id) => id.to_string(),
         _ => new_id(v["name"].as_str().unwrap_or("")),
     };
+    // an earned look (Career's MVP gold trim...) changed in the studio (a part recolored, a
+    // sticker) stays that earned look: the page doesn't send the mark back
+    if v.get("earned").is_none_or(Value::is_null) {
+        if let Ok(old) = skin_path(g, &id).and_then(|p| read_skin(&p)) {
+            if old["earned"].is_object() && old["weapon"] == v["weapon"] {
+                v["earned"] = old["earned"].clone();
+            }
+        }
+    }
     v["format"] = json!(FORMAT);
     v["version"] = json!(VERSION);
     v["game"] = json!(g.name);
@@ -1782,6 +1870,8 @@ pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/skins/weapons", get(api_weapons))
         .route("/api/tools/skins/model", get(api_model))
+        .route("/api/tools/skins/parts", get(api_parts))
+        .route("/api/tools/skins/recolor-part", post(api_recolor_part))
         .route("/api/tools/skins/bundle", get(api_bundle))
         .route("/api/tools/skins/quantize", post(api_quantize))
         .route("/api/tools/skins/list", get(api_list))
