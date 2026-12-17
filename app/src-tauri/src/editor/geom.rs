@@ -209,8 +209,8 @@ impl BrushProblem {
             BrushProblem::Open => "The faces don't close the brush.".into(),
             BrushProblem::Empty => "The faces leave no space inside.".into(),
             BrushProblem::NotFinite => "The brush has coordinates that aren't numbers.".into(),
-            BrushProblem::NotFlat(i) => format!("Face {} isn't flat (an invalid solid from vertex editing). Triangulate splits it into valid brushes.", i + 1),
-            BrushProblem::NotConvex => "It isn't convex (an invalid solid from vertex editing). Triangulate splits it into valid brushes.".into(),
+            BrushProblem::NotFlat(i) => format!("face {} isn't flat (vertex editing bent it).", i + 1),
+            BrushProblem::NotConvex => "it isn't convex (vertex editing dented it).".into(),
         }
     }
 }

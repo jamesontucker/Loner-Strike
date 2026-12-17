@@ -313,6 +313,9 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
             // Triangulate splits it into valid brushes; deleting it is the other way out
             let what = if b.shape.is_some() { "Invalid solid" } else { "Broken brush" };
             let mut i = Issue { brush: Some(id.0), ..issue(Level::Error, "bad-brush", format!("{what}: {}", p.message())) };
+            if b.shape.is_some() {
+                i.hint = Some("The compiler would build something else from it, or nothing. Triangulate splits it into valid brushes that fill the same shape.".into());
+            }
             if super::triangulate::can_fix(b) {
                 i.fix = Some("triangulate");
                 i.more_fixes.push(MoreFix { fix: "delete-brush", brush: Some(id.0), entity: None, data: None });
