@@ -12,7 +12,7 @@ additions both kept, checked piece by piece), types.ts View (both sides' fields)
 HalfTimeNotes inside it after CallBox). tsc 0 on the merged head (PC, S:\ls-agents\integration\feat14).
 editor-extras-120 47d43815f -> merged (playwright.config.ts: WebKit list takes both skin-recolor-part and editor-extras specs).
 Its sky box fix 63316e87a also went to cut13-120 alone (skyfix-120 -> c5293c6a4, test as editor-parity 5b). **Gate run: full cargo.**
-**feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; expect
+**feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
 ## era-mirror-120 (era map backup copies agent, 2026-12-16 20:00-21:10): ready to merge, uploads done, nothing installed or pushed
