@@ -70,6 +70,35 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   Mg6 AI replies also timed out at 5 s (g5: 143 ms median) - recheck in the quiet gate.
 - **Coordinator rule (2026-12-16 ~12:00):** no cargo or Playwright of mine on the PC while any voice gate runs. F:\gpu-lock left free for the
   AI-langs agent's Full-model check. Next: AI-langs tip + B8 merged, then ONE quiet voice gate (Mg/Bo/Rno + a non-English AI reply check).
+- **full-v6-120 (Full v6 agent, AI Conversation run 13, 2026-12-16/17): code tip c5ffea8f2 on cut13-120 5e8487e06; not pushed.**
+  **Model:** loner-chatty-full-v6 = https://dl.lonerstrike.com/models/loner-chatty-full-v6-Q4_K_M.gguf, 1,322,976,224 bytes, sha256
+  fad5dfa754e1ec64cdbb5b8d7eb9d89bff440a6cc41aca1466833044d4481d84 (uploaded 2026-12-17 with ~/loner-strike-sim/chatty/run13/upload/upload6.sh,
+  no overwrite; HTTPS size + sha256 checked; Full v5 still on the mirror, HTTP 200). PC copy F:\ls-ai-full6\loner-chatty-full-v6.gguf.
+  **Recipe (v5's own chain, Windows-native F:\ls-train3 venv, no WSL):** stage 1 = warm start from v5's SFT LoRA on mix6 (run 13's checked
+  native items: uk 2,825, pl 2,829, es 1,053, ru 1,041, de 1,050; 50 writer batches + 11 native checkers; every language item also in the
+  game's small-talk shape (banter_prompt) and the app's sparse shape (reply.rs trained_prompt, which no earlier run had) + a rows5b replay),
+  lr 1e-4, kept step 3000; stage 2 = all run 13 rows in the three shapes, lr 5e-5, step 1000; stage 2b = pt-BR/zh-CN repair (stage 2 drifted
+  them), lr 3e-5, ~1,500 steps; shipped weights = 0.8 x stage 2b + 0.2 x v5 (LoRA deltas). DPO variants (on-policy pairs of v6's own judged-
+  broken uk/pl/es/ru/de replies; pairs5) were tried and not kept: each cost English busy-chat orders or banter.
+  **Gates (judges blind, v5 and candidates mixed in the same sheets; strict "when in doubt, broken" - stricter than round 3's labels):**
+  harness (smartchat full_model_in_its_languages, sets a = EVAL_LINES and b = the new held-out EVAL_LINES_B), shipped path a+b of 40,
+  used/good/broken v5 -> v6 (v5's bars): uk 3/2/1 -> 7/5/2, pl 11/5/6 -> 15/9/6, ru 20/5/15 -> 29/10/19, es 28/5/23 -> 31/10/21,
+  de 27/8/19 -> 26/8/18, pt-BR 21/8/13 -> 31/10/21, zh-CN 37/21/16 -> 39/19/20, en 38/18/20 -> 37/20/17; with the new bars pt-BR 22/9/13,
+  zh-CN 35/18/17, de 20/7/13, es 25/9/16, ru 23/10/13 (no language over v5's broken count). Blind readers (4-way, full/small-talk/app
+  packs, nat/sense 0-2) v5 -> v6: uk 0.56/0.77 -> 0.87/1.19, pl 0.60/0.84 -> 0.74/1.14, es 0.67/0.97 -> 1.02/1.26, ru 0.67/0.89 ->
+  0.79/1.12, de 0.80/1.00 -> 0.95/1.08, zh-CN 1.22/1.45 -> 1.24/1.56, pt-BR 0.74/0.98 -> 0.72/0.94. Language orders at 0.8: pl 7 -> 9/10,
+  others 8-10/10 as before; false orders 0-2/70; wrong language unchanged. English: era claims 25 = 25/90, one-line orders 28/32 (v5 27),
+  busy-chat 25/32 (v5 26), false gated 6/358 (v5 4), comebacks 21/22 (v5 20), sad/distress/no-[can] tags unchanged; soft spots: memory
+  recall 44/57 (v5 49), specific banter 15/28 (v5 19).
+  **App + plugin:** catalog.rs Full v5 -> v6 (v5 in RETIRED: a saved v5 pick becomes Full v6; the file stays on the mirror); bars refit
+  (reply.rs sure() = gm_botchat model_coherent): zh-CN -1.8, de -1.2, es -1.3, pt-BR -1.2 (0.2), ru -1.2; en/uk/pl unchanged (uk/pl 6
+  words: v6's longer uk/pl replies still break); temperatures unchanged. Eval test: LS_AI_EVAL_MODEL, LS_AI_EVAL_SET=b (EVAL_LINES_B,
+  kept out of all training), prompt per row (ae1655000).
+  **Tests (PC S:\ls-agents\fullv6, slot1, -j 2, below normal, on c5ffea8f2):** smartchat:: 66 passed / 0 failed / 4 ignored;
+  mcp_route_coverage 1/1; the 3 MCP question tests 3/3. gm_botchat amxxpc 1.10 clean. Playwright not run (only fixture ids changed in
+  app-fakes.ts / onboarding.spec.ts).
+  **Open:** seek filter: v6 says "adiciona no orkut, sim" to "me adiciona no orkut" (v5 declined) - add orkut/msn/icq/"adiciona"/"me add" to
+  seekfilter-120's list. Data, scripts, judges, readers: ~/loner-strike-sim/chatty/run13 (run13-data-sample.md, harness/, read/, onpol/).
 - **fix-ai-langs-120 round 3 (coordinator: keep uk/pl, raise quality; on 375c663a7 = merged d21688e2f): code tip a49f1c4db.**
   All measured on Full v5 under F:\gpu-lock (released after each run) with smartchat::sync_tests::full_model_in_its_languages,
   8 languages x 10 lines x 2 bots, every used reply judged by me (good = right language, sound, in character, short, not
