@@ -709,6 +709,9 @@ pub fn feed_json(tail: Option<&Tail>, live: Option<&Value>, sides: Option<&Sides
 /// Maps being drawn now, and ones that couldn't be (with when: tried again after a while)
 static MAKING: Mutex<Vec<(String, Option<Instant>)>> = Mutex::new(Vec::new());
 
+/// The picture's look (overview.rs live_picture): part of its file name
+const PICTURE_LOOK: &str = "n1";
+
 fn pictures_dir() -> PathBuf {
     crate::localdata::dir("career/live-maps")
 }
@@ -721,7 +724,8 @@ fn picture_files(m: &crate::tools::mapinfo::MapFile) -> Option<(PathBuf, PathBuf
     if !crate::maps::safe_arg(&m.name) {
         return None;
     }
-    let base = format!("{}-{size}-{time}-{nav}", m.name.to_ascii_lowercase());
+    // (PICTURE_LOOK: a new look of the picture draws it again)
+    let base = format!("{}-{PICTURE_LOOK}-{size}-{time}-{nav}", m.name.to_ascii_lowercase());
     let d = pictures_dir();
     Some((d.join(format!("{base}.png")), d.join(format!("{base}.json"))))
 }

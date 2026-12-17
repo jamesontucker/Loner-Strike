@@ -2185,6 +2185,10 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/lineup",
     "/api/career/:id/clan",
     "/api/career/:id/crest",
+    // (the live match page: a hidden-server match slower while watched, back to 3x by itself; a
+    // recording kept for Replay or let go again)
+    "/api/career/:id/live/watch",
+    "/api/career/:id/live/keep",
     "/api/tools/skins/quantize",
     "/api/tools/skins/save",
     "/api/tools/skins/decals",

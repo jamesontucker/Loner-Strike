@@ -1168,12 +1168,13 @@ fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
     Ok(scene)
 }
 
-/// Career's live match page (career/live.rs): the map from above with the radar maker's usual
+/// Career's live match page (career/live.rs): the map from above with the radar maker's
 /// choices (the game's look, roofs left out by the nav, the bombsites and rescue zones marked) as
 /// PNG, and the framing the players are drawn in
 pub(crate) fn live_picture(m: &MapFile) -> Result<(Vec<u8>, Frame), String> {
     let s = scene_of(m).map_err(|f| f.msg)?;
-    let o = Options { marks: "bomb,rescue".into(), ..Options::default() };
+    // (north up, as players know their maps from above; black around it, not the game's green)
+    let o = Options { marks: "bomb,rescue".into(), orient: Orient::NorthUp, background: Background::Black, ..Options::default() };
     let f = s.frame(&o);
     Ok((to_png(&render(&s, &f, &o)).map_err(|f| f.msg)?, f))
 }
