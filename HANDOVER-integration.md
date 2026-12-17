@@ -3,6 +3,50 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## editor-extras-120 (editor extras agent, 2026-12-16 20:40-23:40): ready to merge, nothing installed or pushed
+Branch **editor-extras-120 tip 6deee0992** off cut13-120 b8139c2e1 (15 commits; worktree ~/loner-strike-editor-extras). The 7
+approved J.A.C.K./Hammer extras (several maps open, linked groups: out). Notes: docs/notes/EditorParity.md "2.0 extras".
+- **Triangulate** (editor/triangulate.rs): invalid solids = `Brush::shape` (each face's corners as drawn; `faces` keep a stand-in
+  plane each = what Hammer writes to a .map). From .rmf/.jmf (corners off flat > 0.25 u or a dent; real maps' noise is <= 0.2) and
+  from the Vertex tool's new **Allow invalid solids** (J.A.C.K.'s way; moving the corners back makes a plain brush again). Views
+  draw the corners (mesh = shape loops). Fix: Checks bad-brush "Invalid solid" (+hint) offers **Triangulate** first, Delete
+  second; Brush > Triangulate invalid solids; the Vertex tool's button; Cmd `triangulate`; one undo step. Algorithm: bent faces
+  ear-clipped and folds turned convex, the solid's box cut by its own face planes (solid BSP, cell budget 4096), inside cells kept,
+  touching cells joined while still convex, textures/alignment from the face each lies on. Limits 128 faces / 64 corners a face /
+  512 corners (real maps' max 19/16/96), checked before any work, on import and on project load. Plane tools (clip, carve, hollow,
+  push/pull, extrude, merge, snap) refuse an invalid solid until triangulated; move/turn/copy carry its corners.
+- **.rmf (2.2) / .jmf (121) export** (editor/rmfwrite.rs): File > Export for Hammer / J.A.C.K.; route export-other; MCP
+  editor_export. Brushes (corners + Hammer's plane points + Valve 220 axes; invalid solids as they are), entities, spawnflags,
+  origins, nested groups, visgroups (Hammer: first one per thing, noted; layers -> visgroups), Windows code page, Hammer's 254-byte
+  values (noted). **Real round trip** (`real_maps_round_trip`, ignored, LS_TEST_MAPS_DIR): ReGameDLL test map, TWHL vault 6452 pmk
+  x3, vault 6398 J.A.C.K. maps x22: **26/26 the same map both ways** (brushes by geometry to 0.05 u, faces, alignment, entities,
+  groups, visgroups); the 2 real invalid solids in de_kobbl_v102 triangulate into 2 valid brushes each. (47 skipped: macOS ._ files
+  and JMF 115/119, which the reader never took.) Samples kept at S:\ls-agents\edextras\samples (MIT / CC BY sources).
+- **Prefab libraries** (editor/ol.rs): Hammer .ol and J.A.C.K. .jol (+ a whole .rmf/.jmf) via Prefabs > Add from a file: named,
+  described, tagged with the library's name, invalid solids triangulated (notes say so, and any left out). Directory checked first
+  (inside the file, no overlaps, total <= file), 200 prefabs max, saved one at a time. A linked file picked is read as its target.
+- **Rescale on replace** (bulk::rescale): Find and replace's "Keep the texture's size on the face (rescale)" (remembered); sizes
+  learned from the map's WADs first; unknown sizes keep their scale and the note names them. MCP editor_replace `rescale`.
+- **Background pictures** (tools/editor/extras.rs, BackgroundPictures.tsx): View > Background pictures…, one per flat view
+  (scale, middle, strength, show), drawn behind the grid unmirrored, saved in the project, settings undoable (Item::Backgrounds).
+  Security (review): pictures always decoded with size limits and written again as PNG/JPEG (on load only those the <= 3
+  backgrounds use; base64 length checked first; Remix and used_by read projects without pictures); the route serves only a real
+  PNG/JPEG with nosniff + CSP sandbox, else 404; J.A.C.K. prefab previews re-encoded too, prefab thumbs served the same way.
+- **Portals** (.prt): the compile hands BSP's .prt to the editor before cleanup; Map > Load a portal file / Show or hide portals /
+  Forget the portals; outlines in every view, faint fills in 3D (PortalLayer.tsx). MCP editor_portals (summary, or near a point).
+- **Animated textures**: +0..+9 play at 10/s in the views, View > Show toggled textures (+A) swaps to the +a..+j set
+  (MapMaterials.setFrames, textureAnim.ts). View settings live in the app (GET/POST /api/tools/editor/view, state.view, the
+  page's state wait follows view.seq), so MCP editor_view changes show at once. MCP editor_animated lists them.
+- **MCP**: editor_triangulate, editor_background, editor_view, editor_export (Change), editor_portals, editor_animated (Read);
+  editor_vertices `allow_invalid`; portals/clear asks (like leak/clear). mcp_route_coverage passes; test editor_extras_routes_and_tools.
+- **Tests (PC, slot1, -j 2, below normal; S:\ls-agents\edextras):** editor:: 257, tools::editor::extras 11 (incl. the review's
+  XSS and bounds cases), prefabs 3, mcp:: 89, mcp_route_coverage, real round trip: pass. **Full cargo 2248 passed, only the 5
+  known.** tsc 0; i18n-rust --check, i18n-check, us-english clean. **Playwright** (own serve_tools_dev + Vite 5497, own game copy):
+  editor-extras.spec **12/12 Chromium large+small, 6/6 WebKit**; editor-coverage commands+keys+panels 280/282 then the 2 again
+  8/8 (new coverage cases for the 9 commands; the W-key timeout was a flake). Shots: ~/loner-strike-bench/editor-extras-shots.
+- **Seen, not mine:** a black triangle behind the middle of the 3D view when its centre is open sky, in headless Chromium/WebKit;
+  the same on cut13's own binary and UI (checked side by side), so it predates this branch.
+
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
 gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.
