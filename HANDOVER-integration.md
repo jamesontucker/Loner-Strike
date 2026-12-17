@@ -3,6 +3,44 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
+Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
+gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.
+- **T-001 filters read the whole line.** banned/insults_someone/distress_unkind LANG_LINE*2; banned_said's English reading
+  LANG_LINE*2 and **normalize()/slang() now take a length** (they cut everything at 127 bytes, so the translated line was cut
+  there even before this round); orders_translate (out/head/prot/np static LANG_LINE*2), order_find bound, lang_hits, utf8_lower/
+  utf8_fold (were 256, ~251 usable), reply_lang, era_puzzled, sad_mocks, minor_unsafe, model_check_facts, model_promise_yes,
+  persona_check, says_yes, model_coherent (96 words), the app's reply (ai_parse said[128] -> LANG_LINE), model_parse said[320] ->
+  LANG_LINE*3 (a three-part Cyrillic story). Whole lines also in g_HistText (was 100, cut mid-letter: broken UTF-8 in the
+  request JSON, and "say that again" repeated it cut), g_AiAsked (a bot-to-bot ask is another bot's model line), g_HumanMsg,
+  g_DeferText, g_OrdSaid; the prompt still shows a history line's first 99 bytes, now on a letter (hist_shown, banter [memory] too).
+- **T-004 gm_botvoice:** every line buffer LANG_LINE (n_say, n_plan, g_QText, g_PlanText, g_LiveText, choose, pack_line,
+  queue_run x2, typed_back, live_ask), g_LiveReq and live_plain_again's rest 400, get_string results ls_utf8_trim'd
+  (#include ls_lang); gm_botchat bot_type trims too.
+- **T-009:** bot_type types as many parts as needed: TYPE_PARTS 10 = the worst case for 255 bytes in the 52-byte room (a non-last
+  part takes > half the room); past it the rest is logged (log_amx "type cut"), never silent. place_chat reads
+  mp_location_area_info, loc_fallback mp_chat_loc_fallback (unprefixed names as fallback; missing = on, the smaller room).
+- **T-003:** model_first(bot, said, unsure) records the first answer; an unsure one clears its story parts; model_late: a late
+  second try after an unsure first -> "" + outcome **unsure-late** (written line), after a repeat -> the first (model-late2);
+  model_timed_out counts unsure-late for the adaptive wait. (Optional parts-clear on the repeat retry not done: that first
+  answer is sound and its parts were checked.)
+- **T-005:** fw_poll_frame sets g_PollAny = false before the sweep, true after only if anything's pending; poll_ai() used by
+  model_send (and the selftest hook g_PollTestAt/For).
+- **T-006:** g_AiFallbackLang set in ai_ask (both paths, from g_PickLang at entry) and model_unknown; ai_finish_in queues the
+  written line with it (ai_queue_lang; a line re-picked for an order keeps its own); answer() and model_unknown reset g_PickLang.
+- **Tests (PC, S:\ls-agents\r3b1, build slot, below normal, hidden):** all 37 plugins with amxxpc 1.10: 36 clean + gungame's old
+  deprecation warning. **gm_botchat_selftest 1154 passed, 0 failed** (+23: whole-line filter ru/uk/zh-CN/es/de with "kys" phrase
+  last as line and story part, rude on lets it through; insult after 160 bytes; history whole/prompt start on a letter; over the
+  limit ru 340 B / zh 306 B / es -> word or letter cut; 52-byte parts for 233/250/173-byte ru/zh/es lines (5/5/4 parts); place
+  cvars; unsure-late / model-late2 / timeout; mid-sweep ask; uk/ru/de/zh fallback language) on a headless copy of zz-upd
+  (-nomaster +sv_lan 1, 127.0.0.1:27491, maxplayers 20; rcon needs lsrcon.cfg, friends.cfg and data/gamemodes/panel_rcon.ini
+  overridden in the copy, selftest output comes back over rcon, not in qconsole.log). **End to end** on the same copy with a
+  stand-in llama-server (r3b1_fake.py :27498; ru -> a sure 215-byte line, uk -> unsure, retry answered after 9 s), gm_botlang ru
+  + mix 50 uk set by rcon + sv_restart, bots asked with gm_botchat_ask: the Russian line typed whole in all chat (2 parts) and in
+  team chat with a place (mp_location_area_info 2, "@ BombsiteA": **5 parts, all on words** - the old cap stopped after 3);
+  Ukrainian asks -> outcome unsure-late, the written Ukrainian line typed ("чого ми такі", "норм"); no AMXX error log. Copies and
+  slot removed after. Not checked live: the voice path (the copy has no voice pack; T-004 is buffers + trim, compiled).
+
 ## leftovers-120 (fix agent, 2026-12-16 13:20-15:00): ready to merge, nothing installed or pushed
 Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftovers). Items from 2.0-STATUS-2026-12-16.md:
 - **C6 ls_outpost fliers - bb2c33c20.** Three `air=1` spawners in `components/ls_outpost.laststand.ini` over the firing steps (z 330:
