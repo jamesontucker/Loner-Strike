@@ -380,6 +380,21 @@ fn the_other_clans_recordings_keep_the_last_n_and_the_ones_kept_by_hand() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// MCP: the feed and the map's picture are plain reads; watching slower and keeping a recording are
+/// plain changes (nothing spent, deleted or sent), and app_routes describes all four
+#[test]
+fn the_live_routes_follow_the_policy() {
+    use crate::mcp::routes::{area_of, policy, Policy};
+    assert_eq!(policy("GET", "/api/career/c-1/live", &json!({})), Policy::Read);
+    assert_eq!(policy("GET", "/api/career/c-1/live/map/de_dust2", &json!({})), Policy::Read);
+    assert_eq!(policy("POST", "/api/career/c-1/live/watch", &json!({"match": "c_1_f3_1", "speed": 1})), Policy::Change);
+    assert_eq!(policy("POST", "/api/career/c-1/live/keep", &json!({"fixture": 3, "keep": true})), Policy::Change);
+    let area = area_of("/api/career/c-1/live");
+    for w in ["/:id/live {night | match, since}", "/:id/live/map/:map", "POST /:id/live/watch", "POST /:id/live/keep", "Replay later"] {
+        assert!(area.contains(w), "{w}");
+    }
+}
+
 #[test]
 fn a_finished_league_match_keeps_its_recording() {
     let mut c = career("c-live-done");
