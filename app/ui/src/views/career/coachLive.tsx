@@ -71,6 +71,22 @@ export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: num
       gone = true;
     };
   }, [c.id, n.id]);
+  // (the map picture is drawn on the first open of a map, which takes a moment: a spinner and
+  // a label over the box until it's in, never a blank box; the deaths and pins show already)
+  const picture = data?.picture ?? "";
+  const [pic, setPic] = useState<"loading" | "ready" | "failed">("loading");
+  useEffect(() => {
+    if (!picture) return;
+    let gone = false;
+    setPic("loading");
+    const img = new Image();
+    img.onload = () => !gone && setPic("ready");
+    img.onerror = () => !gone && setPic("failed");
+    img.src = picture;
+    return () => {
+      gone = true;
+    };
+  }, [picture]);
   if (failed) return <p className="wk-sm wk-dim cm-none">{failed}</p>;
   if (!data) return <p className="wk-sm wk-dim cm-none"><span className="spinner" aria-hidden="true" /> {t("map.loading")}</p>;
   // (the part of the picture the map is on: the dots and pins with some room, at least a quarter of it)
@@ -89,9 +105,14 @@ export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: num
   const on = (r: number) => !focus || focus.includes(r);
   const s = vb[2] / 300;
   return (
-    <figure className="cm" aria-label={t("map.label", { map: data.map })}>
+    <figure className="cm" aria-label={t("map.label", { map: data.map })} aria-busy={pic === "loading" || undefined}>
+      {pic !== "ready" && (
+        <p className="cm-wait" role="status">
+          {pic === "loading" ? <><span className="spinner" aria-hidden="true" /> {t("map.drawing")}</> : t("map.noPicture")}
+        </p>
+      )}
       <svg viewBox={vb.join(" ")} role="img">
-        <image href={data.picture} x={0} y={0} width={data.w} height={data.h} />
+        {pic === "ready" && <image href={data.picture} x={0} y={0} width={data.w} height={data.h} />}
         {data.dots.filter((d) => !d.ours).map((d, i) => (
           <circle key={`t${i}`} className={`cm-them${on(d.round) ? "" : " off"}`} cx={d.fell[0]} cy={d.fell[1]} r={3.2 * s}>
             <title>{t("map.death", { round: String(d.round), t: String(d.t), of: nickOf(c, d.of), by: nickOf(c, d.by) })}</title>

@@ -34,6 +34,9 @@ const MAP = {
   pins: [{ n: 1, kind: "cost", at: [615, 305] }],
 };
 
+/** a small map picture (the Radar maker's preview stands in) */
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAEUlEQVR4nGPQsJHDihgGUgIAJv8YYStMPGgAAAAASUVORK5CYII=", "base64");
+
 function fakes(viewName: string, opts: { talk?: boolean; half?: boolean } = {}) {
   const view = fixture(viewName) as { talk?: boolean; career: { id: string; nights: Night[] } };
   view.talk = !!opts.talk;
@@ -56,6 +59,7 @@ function fakes(viewName: string, opts: { talk?: boolean; half?: boolean } = {}) 
         return l;
       }
       if (path.includes("/coach-map/")) return MAP;
+      if (path.endsWith("/preview.png")) return PNG;
       if (path.endsWith("/coach-say")) {
         const half = (body as { half: boolean }).half;
         return { ok: true, talk: true, said: half ? ["Split A works. Keep it.", "Long A eats us alive alone.", "They love B. Stack it."] : ["Split A is our bread and butter.", null, "Two on B, from the start."] };
@@ -75,10 +79,19 @@ test.beforeEach(async ({ page }) => {
 test("the result: the coach's map beside his notes, a pin where a note points, the deaths of the night", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.tab", "result"));
   const f = fakes("after-match");
-  const { errors } = await open(page, { section: "career", handle: f.handle });
+  // (the map's picture is drawn on its first open: a few seconds here)
+  const { errors } = await open(page, { section: "career", handle: f.handle, slow: { "/api/tools/overview/de_dust2/preview.png": 3000 } });
   const box = page.locator(".wk-coach-box");
   const map = box.locator("figure.cm");
   await expect(map).toBeVisible();
+  // while it's drawn: a spinner and what's happening over the box, never a blank box
+  const wait = map.locator(".cm-wait");
+  await expect(wait).toHaveText("Drawing the map…");
+  await expect(wait.locator(".spinner")).toBeVisible();
+  await expect(map).toHaveAttribute("aria-busy", "true");
+  await shot(page, "result-map-drawing");
+  await expect(wait).toHaveCount(0, { timeout: 10000 });
+  await expect(map).not.toHaveAttribute("aria-busy", "true");
   await expect(map.locator(".cm-us")).toHaveCount(2);
   await expect(map.locator(".cm-them")).toHaveCount(1);
   await expect(map.locator(".cm-pin")).toHaveCount(1);

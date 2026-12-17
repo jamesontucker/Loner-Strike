@@ -1,5 +1,7 @@
 /* The coach's map and half-time notes (coachLive.tsx) */
-.cm { margin: 0; display: grid; gap: 4px; }
+.cm { margin: 0; display: grid; gap: 4px; position: relative; }
+/* (over the map box while its picture is drawn: the spinner and what's happening) */
+.cm-wait { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 4 / 3; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--bone); font-size: 14px; z-index: 1; pointer-events: none; }
 .cm svg { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; background: #0e120b; box-shadow: var(--sunken); }
 .cm-us path { stroke: var(--cvd-bad, #f2b09a); fill: none; stroke-linecap: square; }
 .cm-us path.cm-us-edge { stroke: #12160e; }
