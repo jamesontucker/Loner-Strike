@@ -142,7 +142,7 @@ pub fn write(c: &mut Career) {
     }
     // the league as it was: its clans (a clan you took over among them, Basement Heroes not yet; in
     // another region, its Open's clans: regions.rs)
-    let clans: Vec<String> = super::regions::open_known(c).into_iter().filter(|id| c.others.iter().any(|o| o.id == *id)).collect();
+    let clans: Vec<String> = super::regions::open_known(c).into_iter().filter(|id| *id == c.clan.id || c.others.iter().any(|o| o.id == *id)).collect();
     if clans.len() < 4 {
         return;
     }

@@ -3283,6 +3283,8 @@
         }
       },
       "takeNote": "The Dial Tone League, North America. Bad ping, good people, and a server password nobody remembers. Pick a clan.",
+      "takeNoteRegion": "The {{league}}, {{region}}. {{note}} Pick a clan.",
+      "takeRegion": "The region to take over a clan in",
       "premadeTag": "The story clan",
       "premadeText": "Four regulars, one on the bench, and you. First a scrim against Sauna Rush, then a match night against Night Shift.",
       "rival": "Rival:",

@@ -95,6 +95,57 @@ test("new career: the home country picks the region and its league", async ({ pa
   expect(errors).toEqual([]);
 });
 
+test("new career: take over a clan in another region", async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem("ls.career.inside"));
+  const world = fixture("world");
+  const regions = fixture("regions-eu-new").world.regions.map((r: V) => ({ id: r.id, league: r.league, countries: r.countries }));
+  const posts: [string, unknown][] = [];
+  const asked: string[] = [];
+  const { errors } = await open(page, {
+    section: "career",
+    handle: (path: string, post: boolean, body: unknown, q?: URLSearchParams) => {
+      if (!path.startsWith("/api/career")) return undefined;
+      if (post) posts.push([path, body]);
+      if (path === "/api/career") return fixture("rooms-list");
+      if (path === "/api/career/world") {
+        const r = q?.get("region") ?? "";
+        asked.push(r);
+        return r === "eu" ? fixture("regions-takeover-eu") : { ...world, regions };
+      }
+      if (path === "/api/career/hall") return { careers: [] };
+      return fixture("regions-eu-new");
+    },
+  });
+  await page.getByRole("button", { name: "New career" }).click();
+  await newCareerStep(page, "Your clan");
+  const picker = page.getByRole("group", { name: "The region to take over a clan in" });
+  await expect(picker.getByRole("button")).toHaveCount(7);
+  await expect(picker.getByRole("button", { name: "North America" })).toHaveAttribute("aria-pressed", "true");
+  // North America: the Dial Tone League with the story clan
+  const list = page.locator(".rooms-tlist");
+  await expect(list).toContainText("Basement Heroes");
+  await expect(page.locator("[data-take-region]")).toContainText("The Dial Tone League, North America.");
+  // Western Europe: its seven, the strongest first, what each expects
+  await picker.getByRole("button", { name: "Western Europe" }).click();
+  await expect(page.locator("[data-take-region]")).toHaveText("The Night Bus League, Western Europe. Nine languages on one vent server. All of them are swearing. Pick a clan.");
+  await expect(list.getByRole("radio")).toHaveCount(7);
+  await expect(list).not.toContainText("Basement Heroes");
+  await expect(list.getByRole("radio").first()).toContainText("Last Bus Home");
+  await expect(list.getByRole("radio").first()).toContainText("Top team");
+  expect(asked).toContain("eu");
+  const pick = list.getByRole("radio").nth(6);
+  await pick.click();
+  await expect(pick).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator(".rooms-tdet")).toContainText("Struggling");
+  await shots(page, "takeover-eu");
+  await page.locator(".rooms-ncr").getByRole("button", { name: "Start career" }).click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/career/new").length).toBe(1);
+  const sent = posts.find(([p]) => p === "/api/career/new")![1] as V;
+  expect(sent).toMatchObject({ kind: "takeover", takeover_region: "eu" });
+  expect(String(sent.clan)).toMatch(/^euo\d$/);
+  expect(errors).toEqual([]);
+});
+
 test("league: your region on the map, the others' best clans, the cups on the hidden server", async ({ page }) => {
   const c = career("watch");
   const { errors } = await open(page, { section: "career", handle: c.handle });

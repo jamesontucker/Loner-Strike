@@ -213,7 +213,8 @@ fn handle(c: &Career, region_id: &str, key: &str) -> String {
 
 /// A clan of five made for this career (none when it's there already)
 fn make_clan(c: &mut Career, id: &str, name: &str, tag: &str, country: &str, style: &str, level: u32, division: &str, region_id: &str, handles: Option<&[&str]>) {
-    if c.others.iter().any(|o| o.id == id) {
+    // (made once; and never again as someone else when it's the clan you took over)
+    if c.clan.id == id || c.others.iter().any(|o| o.id == id) {
         return;
     }
     let mut clan = Clan { id: id.into(), name: name.into(), tag: tag.into(), region: country.into(), ..Default::default() };
@@ -273,6 +274,41 @@ pub fn open_known(c: &Career) -> Vec<String> {
 /// Your region's Open rival (the strongest, written last: Night Shift in North America)
 pub fn open_rival(c: &Career) -> String {
     open_known(c).last().cloned().unwrap_or_else(|| super::world::RIVAL.id.to_string())
+}
+
+/// The newcomer to your region's Open (another region's): a clan you took over leaves its eighth
+/// place to it, as Basement Heroes take it in North America. A made-up name, a new clan's level.
+pub fn newcomer(c: &mut Career) -> String {
+    let home = home(c);
+    let id = format!("{home}o8");
+    if c.clan.id != id && !c.others.iter().any(|o| o.id == id) {
+        let taken: Vec<String> = c.others.iter().map(|o| o.name.clone()).chain([c.clan.name.clone()]).collect();
+        let (adj, noun) = (super::ladder::ADJ, super::ladder::NOUN);
+        let k = roll(c, "newcomer") as usize;
+        let name = (0..400).map(|i| format!("{} {}", adj[(k + i * 7) % adj.len()], noun[(k / 3 + i * 3) % noun.len()])).find(|n| !taken.contains(n)).unwrap_or_else(|| "Fresh Start".into());
+        let tag: String = name.split(' ').filter_map(|w| w.chars().next()).collect();
+        let country = country_for(c, home, &id);
+        make_clan(c, &id, &name, &tag, &country, "plain", 56, "open", home, None);
+    }
+    id
+}
+
+/// A fresh world in another region for taking over one of its clans (New career, Take over a
+/// clan): that region's Open, Basement Heroes standing in until you pick (they go home when you
+/// do: takeover.rs). North America's is the pre-made world as it is.
+pub fn region_world(c: &mut Career, region_id: &str, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
+    let Some(r) = region(region_id) else { return Err(crate::i18n::Msg::new("career.badRegion", "That isn't one of the regions.").en()) };
+    if r.id == "na" {
+        return Ok(());
+    }
+    set_home(c, r.id);
+    let dial: Vec<&str> = super::world::LEAGUE.iter().map(|s| s.id).collect();
+    c.others.retain(|o| !dial.contains(&o.id.as_str()));
+    c.players.retain(|p| !dial.contains(&p.clan.as_str()));
+    c.league = None;
+    c.nights.retain(|n| super::world::NIGHTS.iter().any(|s| s.id == n.id));
+    season::start(c, map_for);
+    Ok(())
 }
 
 /// A new career with your own clan placed in its home country's region: another region's Open
@@ -1805,6 +1841,10 @@ mod tests {
             c.events.clear();
             c.messages.retain(|m| m.chan != "#clan" || m.who == "*");
         };
+        // New career's Take over in Western Europe (GET /api/career/world?region=eu)
+        let mut tk = new_career("c-world", "cstrike", 1_765_000_000);
+        region_world(&mut tk, "eu", &|m| m.to_string()).unwrap();
+        put("takeover-eu", json!({"clans": super::super::takeover::options(&tk), "region": home(&tk), "league": ladder::league_name_in(&tk, "open")}));
         // a Finnish clan just made: the Night Bus League
         let mut fi = own("c-20440-1", "fi");
         tidy(&mut fi);

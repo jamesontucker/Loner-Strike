@@ -413,3 +413,9 @@
 .nc-quick .rooms-row { align-items: center; gap: 12px; }
 .nc-quick .rooms-start-btn { width: auto; min-width: 260px; }
 @media (max-width: 600px) { .nc-quick .rooms-start-btn { width: 100%; } }
+/* New career, Take over a clan: the region picker (regions.rs; the League map's region buttons' look) */
+.rooms-take-regions { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 6px; }
+.rooms-take-regions button { font: 600 14px/1.2 var(--text); color: var(--bone); background: var(--panel); border: 0; border-radius: 0; box-shadow: var(--raised); padding: 6px 10px; cursor: pointer; }
+.rooms-take-regions button:hover { background: var(--panel-2); }
+.rooms-take-regions [aria-pressed="true"] { background: var(--deep, #262b20); box-shadow: var(--sunken); color: var(--ct); }
+@media (max-width: 760px) { .rooms-take-regions button { min-height: 44px; } }

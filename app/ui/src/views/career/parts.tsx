@@ -14,7 +14,7 @@ import { NumInput } from "../../numInput";
 
 export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
 
-export type StartWith = NewClan | { roster: string } | { takeover: string };
+export type StartWith = NewClan | { roster: string } | { takeover: string; /** the region whose Open it's in (regions.rs; none: North America) */ region?: string };
 export type TakeOption = { id: string; name: string; tag: string; strength: number; rank: number; goal: string; style: string; premade: boolean; stars: { id: string; name: string; pos: string; aim: number; age: number }[] };
 export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string; /** the Living world preset (events.rs) and a Custom world (budget.rs; never Hardcore) */ world?: string; custom_world?: boolean; /** the start year (2003-2007) and season length (length.rs); left out: 2004, normal */ start_year?: number; length?: string; /** the Match simulation level (season.rs; careerux: More options); left out: Balanced */ level?: string ; /** a league of your own (league/, career/custom.rs; a Custom world only) */ league?: unknown };
 export type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };

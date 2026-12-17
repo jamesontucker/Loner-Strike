@@ -279,7 +279,7 @@ export default function Career() {
   /** a new career: the pre-made clan, or your own (the creation form's answers) */
   const start = (own?: StartWith, opts: StartOpts = { consequences: "standard", pace: "own" }) =>
     run("career:new", async () => {
-      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : "takeover" in own ? { kind: "takeover", clan: own.takeover } : { kind: "own", ...own }), ...opts };
+      const body = { ...(!own ? {} : "roster" in own ? { kind: "roster", roster: own.roster } : "takeover" in own ? { kind: "takeover", clan: own.takeover, ...(own.region ? { takeover_region: own.region } : {}) } : { kind: "own", ...own }), ...opts };
       const r = await postJson<View | { ok: false; error: string }>("/api/career/new", body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.started"));

@@ -113,7 +113,11 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     if division == "open" {
         // (another region's Open: its own clans, its rival always in; regions.rs)
         if super::regions::home(c) != "na" {
-            let all = super::regions::open_ids(c);
+            let mut all = super::regions::open_ids(c);
+            // (a clan you took over is you: the region's newcomer plays in its place, takeover.rs)
+            if let Some(i) = all.iter().position(|id| *id == c.clan.id) {
+                all[i] = super::regions::newcomer(c);
+            }
             let rival = super::regions::open_rival(c);
             return fit(all, need, &[rival.as_str()]);
         }

@@ -1337,13 +1337,27 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
     .await
 }
 
-/// The clans a new career could take over (a fresh world's league, the strongest first)
-async fn api_world(State(st): State<Shared>) -> Reply {
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct WorldQuery {
+    /// the region whose Open the clans to take over are from (regions.rs; empty: North America)
+    region: String,
+}
+
+/// The clans a new career could take over (a fresh world's league, the strongest first; ?region=
+/// another region's Open)
+async fn api_world(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<WorldQuery>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
-    let fresh = new_career("c-world", &game, now());
+    let mut fresh = new_career("c-world", &game, now());
+    if !q.region.is_empty() {
+        let g2 = game.clone();
+        if let Err(e) = regions::region_world(&mut fresh, &q.region, &|m| map_for(&g2, m)) {
+            return err(e);
+        }
+    }
     // (the regions a home country puts a new clan in: regions.rs)
     let regions_v: Vec<Value> = regions::REGIONS.iter().map(|r| json!({"id": r.id, "league": r.league, "countries": r.countries})).collect();
-    ok(json!({"clans": takeover::options(&fresh), "length": length::choices(), "regions": regions_v}))
+    ok(json!({"clans": takeover::options(&fresh), "length": length::choices(), "regions": regions_v, "region": regions::home(&fresh), "league": ladder::league_name_in(&fresh, "open")}))
 }
 
 #[derive(Deserialize, Default)]
@@ -1471,6 +1485,9 @@ struct NewReq {
     roster: String,
     /// kind "takeover": the league clan you take over (takeover.rs)
     clan: String,
+    /// kind "takeover": the region whose Open it's in (regions.rs; empty: North America's)
+    #[serde(default)]
+    takeover_region: String,
     /// the Men <-> Women slider: the share of women among the players the world makes (0-100)
     women: Option<u8>,
     /// Rival skill: "gentle", "normal" (empty) or "steep" (curve.rs)
@@ -1589,6 +1606,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
         let mut c = c;
         if req.kind == "takeover" && league.is_none() {
             let g2 = game.clone();
+            // (another region's Open first: its clans to take over, regions.rs)
+            if !req.takeover_region.is_empty() {
+                if let Err(e) = regions::region_world(&mut c, &req.takeover_region, &|m| map_for(&g2, m)) {
+                    return err(e);
+                }
+            }
             if let Err(e) = takeover::take_over(&mut c, &req.clan, &|m| map_for(&g2, m)) {
                 return err(e);
             }
