@@ -386,6 +386,7 @@
     "notQualified": "Only the Invite division's finalists go to the World Finals.",
     "notRealtime": "Only a Real time career has times to move.",
     "notScheduled": "That night isn't on the clock.",
+    "notThisTransfer": "That isn't this career's transfer file.",
     "notTonight": "That night isn't the next one.",
     "notYet": "That night isn't on yet: it opens 15 minutes before its time.",
     "notYours": "That player isn't in your clan.",
@@ -420,7 +421,6 @@
     "tagStyleBad": "That's not a way to wear a tag.",
     "transferBusy": "Finish or stop the night that's on first.",
     "transferHardcore": "Only a Hardcore career moves with a transfer file. Export this one instead.",
-    "notThisTransfer": "That isn't this career's transfer file.",
     "transferOnlyHere": "This career's transfer file is only saved here. Deleting the career deletes it too, and the career can't be moved anywhere again. Save the transfer file first, or confirm that it goes too.",
     "transferSaveFailed": "Couldn't save the file ({{reason}}). The transfer file is still in the career's folder.",
     "transferTooBig": "This career is too big for a transfer file, so it stays on this computer.",
@@ -3245,6 +3245,9 @@
       "saved": "Saved.",
       "savedNextMap": "Saved. New weapons and models load with the next map.",
       "savedOne": "Saved {{name}}. It loads with the next map.",
+      "send": {
+        "cantRename": "Couldn't give {{path}} a name of its own ({{reason}})."
+      },
       "shownBytes": "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.",
       "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }
