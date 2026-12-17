@@ -877,7 +877,7 @@ pub mod tests {
         e.set("team", "1");
         d.insert_entity(e);
         d.world.keys.push((MODES_KEY.into(), kit.mode.id.clone()));
-        let no_air = |d: &MapDocument, name: &str| issues_in_game(d, name, std::slice::from_ref(&kit), Some(&g)).iter().any(|i| i.code == "kit-no-air");
+        let no_air = |d: &MapDocument, name: &str| issues_in_game(d, name, std::slice::from_ref(&kit), Some(g.as_path())).iter().any(|i| i.code == "kit-no-air");
         assert!(no_air(&d, "My Outpost"), "no file yet");
         put("my_outpost");
         assert!(!no_air(&d, "My Outpost"), "the panel's my_outpost.<mode>.ini counts");

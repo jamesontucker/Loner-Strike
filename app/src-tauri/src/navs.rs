@@ -1641,7 +1641,7 @@ mod tests {
         e.remote = Some(serde_json::from_value(json!({"host": "203.0.113.9", "key": "k"})).unwrap());
         let ours = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap().as_secs_f64() - 2.0 * 3600.0;
         // the machine learned de_a itself (older than ours) and de_c later than ours; no de_b
-        let machine = |_: &crate::remote::RemoteInfo| Ok(HashMap::from([("de_a".to_string(), ours - 3600.0), ("de_c".to_string(), ours + 60.0)]));
+        let machine = |_: &crate::remote::RemoteInfo| -> Result<HashMap<String, f64>, String> { Ok(HashMap::from([("de_a".to_string(), ours - 3600.0), ("de_c".to_string(), ours + 60.0)])) };
         let local = local_navs(&hl, SystemTime::now());
         let smaps = srv.join("cstrike/maps");
         let s = copy_listing(&e, &hl, &local, Some("de_a"), true, &|| Loaded::Map("de_a".into()), &machine);
