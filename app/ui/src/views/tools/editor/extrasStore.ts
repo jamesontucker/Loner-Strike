@@ -6,7 +6,7 @@
 
 import { create } from "zustand";
 import * as api from "./editorApi";
-import type { Background, FlatViewId, PortalsReply, ViewPrefs } from "./editorApi";
+import type { Background, EditorSettings, FlatViewId, PortalsReply, ViewPrefs } from "./editorApi";
 import { useEditor } from "./store";
 import { serverList, serverText, tr } from "../../../i18n";
 
@@ -153,7 +153,7 @@ export async function editBackground(body: Parameters<typeof api.setBackground>[
   }
   if (r.cancelled) return r;
   const d = useEditor.getState().doc;
-  if (d && r.backgrounds) useEditor.setState({ doc: { ...d, ...(r.state ?? {}), editor: { ...d.editor, backgrounds: r.backgrounds } } });
+  if (d && r.backgrounds) useEditor.setState({ doc: { ...d, ...(r.state ?? {}), editor: { ...(d.editor as EditorSettings), backgrounds: r.backgrounds } } });
   return r;
 }
 

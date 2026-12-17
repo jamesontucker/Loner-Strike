@@ -91,7 +91,7 @@ async fn background_pictures_are_undoable_and_saved_with_the_project() {
     d.insert_brush(make_box(v3(1000.0, 1000.0, 0.0), v3(1064.0, 1064.0, 64.0), "CRATE"));
     t.ed.install(d, "bg_test".into(), None, &[]);
     let data = base64::engine::general_purpose::STANDARD.encode(png(200, 100, false));
-    // load into Top: centred on the map, scale 1, half strength
+    // load into Top: centered on the map, scale 1, half strength
     let v = t.post("/api/tools/editor/background", json!({"view": "top", "action": "load", "data": data, "name": "plan.png"})).await;
     assert_eq!(v["changed"].as_bool(), Some(true), "{v}");
     let b = &v["backgrounds"][0];

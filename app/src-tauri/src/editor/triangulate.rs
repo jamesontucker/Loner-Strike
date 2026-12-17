@@ -510,7 +510,7 @@ mod tests {
         let mut s = brush_polygons(&d);
         for (k, l) in s.iter_mut().enumerate() {
             for p in l.iter_mut() {
-                *p = *p + v3(((k * 37) % 11) as f64 * 9.0, ((k * 53) % 7) as f64 * 13.0, -((k * 29) % 5) as f64 * 17.0);
+                *p = *p + v3(((k * 37) % 11) as f64 * 9.0, ((k * 53) % 7) as f64 * 13.0, -(((k * 29) % 5) as f64) * 17.0);
             }
         }
         d.shape = Some(s);

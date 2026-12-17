@@ -132,8 +132,8 @@ impl Text {
     }
 }
 
-/// A steady colour per object (the editors draw wireframes in it).
-fn colour(id: u64) -> [u8; 3] {
+/// A steady color per object (the editors draw wireframes in it).
+fn color(id: u64) -> [u8; 3] {
     let h = id.wrapping_mul(0x9E37_79B9_7F4A_7C15);
     let pick = |s: u32| 96 + ((h >> s) & 0x7f) as u8;
     [pick(8), pick(24), pick(40)]
@@ -312,7 +312,7 @@ pub fn write_rmf(doc: &MapDocument) -> Exported {
     w.i32(plan.vis.len() as i32);
     for (i, name) in plan.vis.iter().enumerate() {
         tx.fixed(&mut w, name, 128);
-        let c = colour(i as u64 + 1);
+        let c = color(i as u64 + 1);
         w.bytes(&[c[0], c[1], c[2], 255]);
         w.i32(i as i32 + 1);
         w.u8(1);
@@ -369,7 +369,7 @@ fn rmf_children(doc: &MapDocument, plan: &Plan, t: &Tree, at: Option<GroupId>, w
         let point = solids.is_empty();
         tx.bstr(w, "CMapEntity");
         w.i32(first_vis(plan.entity_vis.get(&id), several));
-        w.bytes(&colour(id.0));
+        w.bytes(&color(id.0));
         w.i32(solids.len() as i32);
         for (bid, b) in &solids {
             rmf_solid(b, bid.0, first_vis(plan.brush_vis.get(bid), several), w, tx);
@@ -383,7 +383,7 @@ fn rmf_children(doc: &MapDocument, plan: &Plan, t: &Tree, at: Option<GroupId>, w
     for g in groups {
         tx.bstr(w, "CMapGroup");
         w.i32(0);
-        w.bytes(&colour(g.0));
+        w.bytes(&color(g.0));
         rmf_children(doc, plan, t, Some(g), w, tx, several, first_vis);
     }
 }
@@ -403,7 +403,7 @@ fn rmf_entity_data(w: &mut W, tx: &mut Text, class: &str, flags: i32, keys: &[(S
 fn rmf_solid(b: &Brush, id: u64, vis: i32, w: &mut W, tx: &mut Text) {
     tx.bstr(w, "CMapSolid");
     w.i32(vis);
-    w.bytes(&colour(id));
+    w.bytes(&color(id));
     w.i32(0);
     let faces = faces_of(b);
     w.i32(faces.len() as i32);
@@ -476,14 +476,14 @@ pub fn write_jmf(doc: &MapDocument) -> Exported {
         w.i32(fid(plan.parent.get(g).copied().flatten()));
         w.i32(0); // flags
         w.i32(count.get(g).copied().unwrap_or(0));
-        let c = colour(g.0);
+        let c = color(g.0);
         w.bytes(&[c[0], c[1], c[2], 255]);
     }
     w.i32(plan.vis.len() as i32);
     for (i, name) in plan.vis.iter().enumerate() {
         tx.istr(&mut w, name);
         w.i32(i as i32 + 1);
-        let c = colour(i as u64 + 1);
+        let c = color(i as u64 + 1);
         w.bytes(&[c[0], c[1], c[2], 255]);
         w.u8(1);
     }
@@ -499,7 +499,7 @@ pub fn write_jmf(doc: &MapDocument) -> Exported {
     }
     world_keys.extend(doc.world.keys.iter().filter(|(k, _)| k != "classname" && k != "mapversion" && k != "wad").cloned());
     let world_brushes: Vec<(BrushId, &Brush)> = doc.brushes.iter().filter(|(_, b)| b.entity.is_none() || !b.entity.is_some_and(|e| doc.entities.contains_key(&e))).map(|(i, b)| (*i, b)).collect();
-    jmf_entity(&mut w, &mut tx, JmfEnt { class: "worldspawn", flags: 0x20, group: 0, root: 0, spawnflags: 0, keys: &world_keys, origin: Vec3::ZERO, vis: &[], colour: [255, 255, 255], angles: Vec3::ZERO });
+    jmf_entity(&mut w, &mut tx, JmfEnt { class: "worldspawn", flags: 0x20, group: 0, root: 0, spawnflags: 0, keys: &world_keys, origin: Vec3::ZERO, vis: &[], color: [255, 255, 255], angles: Vec3::ZERO });
     w.i32(world_brushes.len() as i32);
     for (id, b) in &world_brushes {
         let g = plan.group(doc, b.group);
@@ -528,7 +528,7 @@ pub fn write_jmf(doc: &MapDocument) -> Exported {
             let v: Vec<f64> = a.split_whitespace().filter_map(|x| x.parse().ok()).collect();
             if v.len() == 3 { Vec3 { x: v[0], y: v[1], z: v[2] } } else { Vec3::ZERO }
         });
-        jmf_entity(&mut w, &mut tx, JmfEnt { class, flags, group: fid(g), root: fid(root(g)), spawnflags, keys: &keys, origin, vis: plan.entity_vis.get(id).map(Vec::as_slice).unwrap_or(&[]), colour: colour(id.0), angles: angles.unwrap_or(Vec3::ZERO) });
+        jmf_entity(&mut w, &mut tx, JmfEnt { class, flags, group: fid(g), root: fid(root(g)), spawnflags, keys: &keys, origin, vis: plan.entity_vis.get(id).map(Vec::as_slice).unwrap_or(&[]), color: color(id.0), angles: angles.unwrap_or(Vec3::ZERO) });
         w.i32(solids.len() as i32);
         for (bid, b) in &solids {
             // (J.A.C.K. keeps a brush entity's brushes in the entity's group)
@@ -548,7 +548,7 @@ struct JmfEnt<'a> {
     keys: &'a [(String, String)],
     origin: Vec3,
     vis: &'a [i32],
-    colour: [u8; 3],
+    color: [u8; 3],
     angles: Vec3,
 }
 
@@ -559,7 +559,7 @@ fn jmf_entity(w: &mut W, tx: &mut Text, e: JmfEnt) {
     w.i32(e.flags);
     w.i32(e.group);
     w.i32(e.root);
-    w.bytes(&[e.colour[0], e.colour[1], e.colour[2], 255]);
+    w.bytes(&[e.color[0], e.color[1], e.color[2], 255]);
     for _ in 0..13 {
         w.i32(0); // (13 empty texts J.A.C.K. keeps)
     }
@@ -568,7 +568,7 @@ fn jmf_entity(w: &mut W, tx: &mut Text, e: JmfEnt) {
     let get = |k: &str| e.keys.iter().find(|(x, _)| x == k).map(|(_, v)| v.trim());
     let int = |k: &str| get(k).and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let mode = int("rendermode") as i32;
-    // J.A.C.K.'s rendering kind: normal, colour/texture (translucent), glow/additive, solid
+    // J.A.C.K.'s rendering kind: normal, color/texture (translucent), glow/additive, solid
     w.i32(match mode {
         1 | 2 => 0x0004_0065,
         3 | 5 => 0x0000_0025,
@@ -607,7 +607,7 @@ fn jmf_solid(w: &mut W, tx: &mut Text, doc: &MapDocument, b: &Brush, id: u64, gr
     w.i32(0); // flags
     w.i32(group);
     w.i32(root);
-    let c = colour(id);
+    let c = color(id);
     w.bytes(&[c[0], c[1], c[2], 255]);
     w.i32(vis.len() as i32);
     for v in vis {
