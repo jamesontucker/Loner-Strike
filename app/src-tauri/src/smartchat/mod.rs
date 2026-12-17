@@ -1025,7 +1025,8 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
         (raw.to_string(), None)
     };
     let lim = if model.mode == catalog::PromptMode::Trained && model.fmt >= 9 { reply::Limits::TRAINED } else { reply::Limits::CHAT };
-    let mut text = reply::clean_reply_with(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim);
+    // ("kill yourself" talk only where the game said it may be: ReplyReq::self_harm_ok)
+    let mut text = reply::clean_reply_for(&said, &req.bot, reply::is_loud(&req.persona), req.reply_lang(), lim, req.self_harm_ok());
     // parroting the line it's answering isn't a reply (whatever its case, marks or punctuation);
     // with "Bots can be rude" off, an insult or swearing isn't either, in its own language too
     // (the written line goes instead)
@@ -1040,6 +1041,12 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
     (text, action)
 }
 
+/// A request to /api/botchat/reply from the game (gm_botchat's plain JSON POST on this computer), not one of the
+/// app's own pages (they send the panel header): only the game's harsh_ok is honored
+fn from_game(headers: &HeaderMap) -> bool {
+    !from_panel(headers)
+}
+
 /// POST /api/botchat/reply, for the plugin. 200 {"text"} or 204 when there's nothing good
 /// (feature off, model not ready, rejected, too slow): the plugin then uses a written line.
 async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
@@ -1052,9 +1059,11 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
     if body.len() > 16 * 1024 {
         return StatusCode::PAYLOAD_TOO_LARGE.into_response();
     }
-    let Ok(req) = serde_json::from_slice::<ReplyReq>(&body) else {
+    let Ok(mut req) = serde_json::from_slice::<ReplyReq>(&body) else {
         return (StatusCode::BAD_REQUEST, Json(json!({"error": "expected the reply JSON"}))).into_response();
     };
+    // (the game's own request: its harsh_ok counts; the app's pages never send one that does)
+    req.from_game = from_game(&headers);
     if !wanted_anywhere(load_settings().smart_chat) {
         return StatusCode::NO_CONTENT.into_response();
     }
@@ -1685,6 +1694,40 @@ mod tests {
         for (t, l) in [("блин, почти", "ru"), ("verdammt, knapp", "de"), ("ostras, casi", "es"), ("putz, quase", "pt-BR"), ("kurde, prawie", "pl"), ("我靠 差一点", "zh-CN")] {
             assert!(super::judge(full, &req(l, false), t, &[]).0.is_some(), "{t}");
         }
+    }
+
+    /// "Kill yourself" talk (English "kys", every language's [selfharm]): never on the app's own paths (Career's Locker
+    /// room and co-op, Try it, the coach), rude on or not - they're 1:1 with the real person; in a game only when the
+    /// game says harsh_ok ("Bots can be rude" on and the person doesn't sound down), and only the game's request counts
+    #[test]
+    fn kill_yourself_only_in_a_game_that_allows_it() {
+        use crate::smartchat::reply::ReplyReq;
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.len() > 1).unwrap();
+        let req = |lang: &str, rude: bool, harsh_ok: bool, from_game: bool| ReplyReq { bot: "Gordon".into(), message: "ну что там".into(), lang: lang.into(), rude, harsh_ok, from_game, ..Default::default() };
+        // the app's own requests, as they're built (Career's Locker room and co-op: talk::request_for, the user's rude on)
+        let c = crate::career::new_career("c-selfharm", "cstrike", 1);
+        let locker = crate::career::talk::request_for(&c, "celery", "you", "hi", &[], &[], true).unwrap();
+        let coop = crate::career::talk::request_for(&c, "celery", "kev", "hi", &[], &[], true).unwrap();
+        assert!(locker.rude && coop.rude && !locker.self_harm_ok() && !coop.self_harm_ok());
+        for (t, l) in [("kys noob", "en"), ("убей себя", "ru"), ("去死吧", "zh-CN"), ("mátate", "es"), ("ga dood", "nl")] {
+            for app in [ReplyReq { lang: l.into(), ..locker.clone() }, ReplyReq { lang: l.into(), ..coop.clone() }, req(l, true, false, false), req(l, true, true, false)] {
+                assert_eq!(super::judge(full, &app, t, &[]).0, None, "an app path, rude on: {t}");
+            }
+            // the game: said only with harsh_ok
+            assert!(super::judge(full, &req(l, true, true, true), t, &[]).0.is_some(), "the game allows it: {t}");
+            assert_eq!(super::judge(full, &req(l, true, false, true), t, &[]).0, None, "to someone who sounds down: {t}");
+            assert_eq!(super::judge(full, &req(l, false, true, true), t, &[]).0, None, "rude off: {t}");
+        }
+        // only the game's own request is the game's: a page's (the panel header) never, nor a JSON body that says so
+        let mut h = axum::http::HeaderMap::new();
+        h.insert("content-type", "application/json".parse().unwrap());
+        assert!(super::from_game(&h));
+        h.insert("x-panel", "1".parse().unwrap());
+        assert!(!super::from_game(&h));
+        let r: ReplyReq = serde_json::from_str(r#"{"bot": "x", "message": "y", "rude": true, "harsh_ok": true, "from_game": true}"#).unwrap();
+        assert!(r.harsh_ok && !r.from_game && !r.self_harm_ok());
+        // (a slur is never said, the game's harsh_ok or not)
+        assert_eq!(super::judge(full, &req("ru", true, true, true), "да ты пидор", &[]).0, None);
     }
 
     /// R-051: on without its model is its own state ("missing"), not "off" next to a switch that's on

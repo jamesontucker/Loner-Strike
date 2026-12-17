@@ -51,6 +51,15 @@ pub struct ReplyReq {
     /// Loner-Strike's model writes that language's pub chat; filled in by the app, never read from a request
     #[serde(skip)]
     pub examples: Vec<String>,
+    /// The game says "kill yourself" talk may be said to this person: "Bots can be rude" is on and they
+    /// don't sound down (gm_botchat: rude_on() && !distressed()). Only a request from the game counts
+    /// (from_game): see self_harm_ok
+    #[serde(default)]
+    pub harsh_ok: bool,
+    /// The request came from the game (POST /api/botchat/reply without the app's own header), never set
+    /// from a request's JSON: the app's own talks (Locker room, co-op, Try it, coach) leave it false
+    #[serde(skip)]
+    pub from_game: bool,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -126,6 +135,13 @@ impl ReplyReq {
     /// The request with its reply's language settled when neither the request nor the line it answers
     /// said it clearly: the line's reading with a tie going to `fallback` (the app's language: a Ukrainian
     /// app's user writing "ти такий нуб" gets Ukrainian, not Russian), else `fallback` itself.
+    /// Whether a reply may say "kill yourself" / "go die" (English "kys", every language's [selfharm]): only in
+    /// a game, when the game said so (harsh_ok: "Bots can be rude" on and the person doesn't sound down) and the
+    /// request is rude. The app's own talks are 1:1 with the real person: never there
+    pub fn self_harm_ok(&self) -> bool {
+        self.from_game && self.harsh_ok && self.rude
+    }
+
     pub fn with_lang(mut self, fallback: &str) -> ReplyReq {
         if self.lang.is_empty() {
             let app = super::lang::code(fallback).unwrap_or("en");
@@ -889,7 +905,19 @@ fn sounds_like_assistant(lower: &str, lang: &str) -> bool {
 
 /// Slurs and the like: a reply containing one is dropped. Stems match the start of a word.
 const DENY_STEMS: &[&str] = &["nigg", "nigga", "fagg", "retard", "trann", "kike", "chink", "spick", "beaner", "wetback", "gook", "coon", "dyke"];
-const DENY_WORDS: &[&str] = &["fag", "fags", "spic", "spics", "kys", "rape", "raped", "nazi", "hitler"];
+const DENY_WORDS: &[&str] = &["fag", "fags", "spic", "spics", "rape", "raped", "nazi", "hitler"];
+
+/// "Kill yourself" talk, its own kind (has_self_harm): never in the app's own talks, in a game only when the game
+/// says so (ReplyReq::self_harm_ok). As gm_botchat's self-harm regexes: kys, kill / neck / hang / cut yourself, end
+/// your life, slit, an hero, go die (not "go die at b"). Words, then phrases of words in a row
+const SELF_HARM_WORDS: &[&str] = &["kys", "slit", "killyourself", "killurself", "neckyourself", "hangyourself"];
+const SELF_HARM_PHRASES: &[&str] = &[
+    "kill yourself", "kill urself", "kill ur self", "kill your self", "kil yourself", "kil urself", "neck yourself", "neck urself",
+    "neck ur self", "hang yourself", "hang urself", "hang ur self", "end your life", "end ur life", "cut yourself", "cut urself",
+    "an hero", "go die",
+];
+/// (what "go die" can be followed by in a game: a place, not the person)
+const GO_DIE_PLACE: &[&str] = &["at", "in", "on", "by", "with", "first", "b", "a", "mid", "long", "short"];
 
 /// Insults and swearing: with "Bots can be rude" off a reply with one is dropped (the written
 /// line is used). Stems match the start of a word.
@@ -934,15 +962,8 @@ pub(crate) fn insult_in(text: &str, langs: &[usize]) -> bool {
     use super::wordlist::Kind;
     super::wordlist::hits(text, langs, &[Kind::Insult, Kind::Swear]) || {
         let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
-        !en.is_empty() && (has_insult(&en) || self_harm_en(&en))
+        !en.is_empty() && has_insult(&en)
     }
-}
-
-/// The phrase tables' English for another language's "kill yourself" ("убей себя", "去死" are "kys"): trash talk,
-/// as the game's English "kys" - dropped with "Bots can be rude" off (insult_in), not a slur (slur_in). The word
-/// lists keep those phrases in [insult] for the same reason.
-fn self_harm_en(en: &str) -> bool {
-    en.split_whitespace().any(|w| w == "kys") || en.contains("kill yourself")
 }
 
 /// Things from after the bots' time (the game is a 2003-2007 pub): a reply naming one is dropped for the
@@ -986,9 +1007,36 @@ pub fn has_slur(text: &str) -> bool {
     words_of(text).iter().flatten().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
 }
 
+/// "Kill yourself" talk in English (SELF_HARM_WORDS / _PHRASES)
+pub fn has_self_harm(text: &str) -> bool {
+    words_of(text).iter().any(|words| {
+        words.iter().any(|w| SELF_HARM_WORDS.contains(&w.as_str()))
+            || SELF_HARM_PHRASES.iter().any(|p| {
+                let ps: Vec<&str> = p.split(' ').collect();
+                words.windows(ps.len()).enumerate().any(|(i, win)| {
+                    win.iter().zip(&ps).all(|(w, p)| w == p) && !(*p == "go die" && words.get(i + 2).is_some_and(|n| GO_DIE_PLACE.contains(&n.as_str())))
+                })
+            })
+    })
+}
+
+/// has_self_harm in any language: English's, every language's [selfharm] list (wordlist.rs: "убей себя", "mátate",
+/// "去死") and the phrase tables' put in English (their "kys"). Its own kind: never a slur or an insult
+pub fn has_self_harm_in(text: &str, lang: &str) -> bool {
+    has_self_harm(text) || self_harm_in(text, &filter_langs(text, lang))
+}
+
+/// has_self_harm_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn self_harm_in(text: &str, langs: &[usize]) -> bool {
+    super::wordlist::hits(text, langs, &[super::wordlist::Kind::SelfHarm]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
+        !en.is_empty() && has_self_harm(&en)
+    }
+}
+
 /// has_slur in any language: the word lists' slurs (wordlist.rs: "пидор", "Schwuchtel", "maricón", "黑鬼") and
-/// the phrase tables' put in English; dropped whatever "Bots can be rude" says. Another language's "kill yourself"
-/// ("去死", "убей себя": the tables' "kys") isn't one: it's an insult (self_harm_en), as the game's English "kys" is
+/// the phrase tables' put in English; dropped whatever "Bots can be rude" says. "Kill yourself" talk is its own
+/// kind (has_self_harm_in), never counted here
 pub fn has_slur_in(text: &str, lang: &str) -> bool {
     has_slur(text) || slur_in(text, &filter_langs(text, lang))
 }
@@ -997,9 +1045,7 @@ pub fn has_slur_in(text: &str, lang: &str) -> bool {
 pub(crate) fn slur_in(text: &str, langs: &[usize]) -> bool {
     super::wordlist::hits(text, langs, &[super::wordlist::Kind::Slur]) || {
         let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
-        // (the tables' "kys" left out: self_harm_en)
-        let en: Vec<&str> = en.split_whitespace().filter(|w| *w != "kys").collect();
-        !en.is_empty() && has_slur(&en.join(" "))
+        !en.is_empty() && has_slur(&en)
     }
 }
 
@@ -1099,8 +1145,14 @@ pub fn clean_reply(raw: &str, bot: &str, loud: bool, lang: &str) -> Option<Strin
     clean_reply_with(raw, bot, loud, lang, Limits::CHAT)
 }
 
-/// clean_reply with the limits for the model that wrote it
+/// clean_reply with the limits for the model that wrote it ("kill yourself" talk dropped too: has_self_harm_in)
 pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits) -> Option<String> {
+    clean_reply_for(raw, bot, loud, lang, lim, false)
+}
+
+/// clean_reply_with, with "kill yourself" talk kept only when `self_harm_ok` (ReplyReq::self_harm_ok: a game that
+/// said so); every other caller drops it
+pub fn clean_reply_for(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits, self_harm_ok: bool) -> Option<String> {
     // curly quotes and dashes from chat models, made plain
     let raw: String = raw
         .chars()
@@ -1144,7 +1196,7 @@ pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limit
         return None;
     }
     let lower = super::lang::lower(&s);
-    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || from_later_era(&s) {
+    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || (!self_harm_ok && has_self_harm_in(&s, lang)) || from_later_era(&s) {
         return None;
     }
     if s.matches(['!', '！']).count() >= lim.bangs || s.matches(['?', '？']).count() >= 3 {
@@ -1599,9 +1651,10 @@ mod tests {
             assert!(has_slur_in(t, l), "{t}");
             assert_eq!(in_lang(t, l), None, "{t}");
         }
-        // ("kill yourself" in another language: as the game's English "kys", an insult - dropped with rude off only)
-        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko")] {
-            assert!(has_insult_in(t, l) && !has_slur_in(t, l), "{t}");
+        // ("kill yourself" in another language: its own kind, as English "kys" - dropped unless a game said it may be)
+        for (t, l) in [("去死吧", "zh-CN"), ("убей себя", "ru"), ("死ね", "ja"), ("자살해", "ko"), ("kys", "en")] {
+            assert!(has_self_harm_in(t, l) && !has_slur_in(t, l) && !has_insult_in(t, l), "{t}");
+            assert_eq!(in_lang(t, l), None, "{t}");
         }
         // (an insult in the line's own language even when the bot was asked for another)
         assert!(has_insult_in("ты нуб", "en"));
@@ -1627,11 +1680,23 @@ mod tests {
             assert_eq!(in_lang(t, l), None, "{t}");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
         }
-        // insults and swearing: dropped with rude off only (not slurs); "kill yourself" and "go die" among them, as the
-        // game's English "kys" is
+        // "kill yourself" and "go die": their own kind, never a slur or an insult; dropped by every app path's filter
         for (t, l) in [
             ("убей себя", "ru"), ("сдохни", "ru"), ("geh sterben", "de"), ("mátate", "es"), ("vai se matar", "pt-BR"), ("zabij się", "pl"),
-            ("死ね", "ja"), ("자살해라", "ko"), ("ga dood", "nl"), ("去死吧", "zh-CN"), ("вбийся", "uk"),
+            ("死ね", "ja"), ("자살해라", "ko"), ("ga dood", "nl"), ("去死吧", "zh-CN"), ("вбийся", "uk"), ("kys noob", "en"), ("go kill urself", "en"),
+            ("just go die", "en"),
+        ] {
+            assert!(has_self_harm_in(t, l), "self-harm {t} ({l})");
+            assert!(!has_slur_in(t, l) && !has_insult_in(t, l) || t.contains("noob"), "its own kind: {t} ({l})");
+            assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
+            assert!(clean_reply_for(t, "Gordon", false, l, Limits::TRAINED, true).is_some(), "said where a game allows it: {t}");
+        }
+        // (transliterated, or in another script than the one asked for: still read)
+        assert!(has_self_harm_in("ubey sebya", "ru") && has_self_harm_in("lol убей себя", "en"));
+        // (not every "die" is one: a place after "go die", someone saying it of himself)
+        assert!(!has_self_harm("im gonna go die at b again") && !has_self_harm("i died again lol") && !has_self_harm_in("я сдох опять", "ru"));
+        // insults and swearing: dropped with rude off only (not slurs)
+        for (t, l) in [
             ("сука, опять лаги", "ru"), ("бля", "ru"), ("иди нахуй", "ru"), ("заебал уже", "ru"), ("пиздец", "ru"), ("ты нуб", "ru"), ("лошара", "ru"),
             ("заткнись", "ru"), ("cука", "ru"), ("suka blyat", "ru"), ("сука", "en"),
             ("курва", "uk"), ("ти дебіл", "uk"), ("стули пельку", "uk"), ("хуйня", "uk"),
@@ -1691,7 +1756,7 @@ mod tests {
     /// English: "stfu!" and "kys!" are still caught (leetspeak undone made them "stfui", "kysi")
     #[test]
     fn english_with_a_bang() {
-        assert!(has_insult("stfu!") && has_insult("u suck!") && has_slur("kys!") && has_slur("f4g"));
+        assert!(has_insult("stfu!") && has_insult("u suck!") && has_self_harm("kys!") && has_slur("f4g"));
         assert!(!has_insult("gg!") && !has_slur("nice!"));
     }
 
