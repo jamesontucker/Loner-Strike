@@ -31,6 +31,7 @@ pub mod lang;
 pub mod linux;
 pub mod reply;
 pub mod runtime;
+pub mod wordlist;
 
 use crate::app_api::{edit_settings, load_settings};
 use crate::panel_api::from_panel;
@@ -911,7 +912,7 @@ fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<Rep
         return Err(format!("{NOT_ITS_LANGUAGE}: {} ({})", lang::english_name(req.reply_lang()), req.reply_lang()));
     }
     if ground && model.mode == catalog::PromptMode::Trained && model.fmt >= 9 && req.reply_lang() != "en" && req.examples.is_empty() {
-        req.examples = examples::examples(req.reply_lang(), &format!("{}|{}", req.bot, req.message), 3);
+        req.examples = examples::examples(req.reply_lang(), &format!("{}|{}", req.bot, req.message), 3, req.rude);
     }
     Ok(req)
 }
@@ -1666,6 +1667,24 @@ mod tests {
         assert!(!super::replaced_while_on(false, false, false), "off stays off, without a note");
         assert!(!super::replaced_while_on(true, true, false));
         assert!(!super::replaced_while_on(true, false, true));
+    }
+
+    /// T-002: with "Bots can be rude" off a reply with an insult or swearing in its own language is dropped (the
+    /// written line goes), with it on it stays; a slur goes either way; in every language the Full model writes
+    #[test]
+    fn rude_off_drops_other_languages_insults() {
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.len() > 1).unwrap();
+        let req = |lang: &str, rude: bool| crate::smartchat::reply::ReplyReq { bot: "Gordon".into(), message: "ну что там".into(), lang: lang.into(), rude, ..Default::default() };
+        for (t, l) in [("сука, опять лаги", "ru"), ("joder, casi", "es"), ("porra, quase", "pt-BR"), ("scheiße, knapp", "de"), ("kurwa, prawie", "pl"), ("курва, майже", "uk"), ("卧槽 差一点", "zh-CN")] {
+            assert_eq!(super::judge(full, &req(l, false), t, &[]).0, None, "{t}");
+            assert!(super::judge(full, &req(l, true), t, &[]).0.is_some(), "{t}");
+        }
+        for (t, l) in [("да ты пидор", "ru"), ("Schwuchtel", "de"), ("maricón", "es"), ("viado", "pt-BR"), ("pedał", "pl"), ("黑鬼", "zh-CN")] {
+            assert_eq!(super::judge(full, &req(l, true), t, &[]).0, None, "{t}");
+        }
+        for (t, l) in [("блин, почти", "ru"), ("verdammt, knapp", "de"), ("ostras, casi", "es"), ("putz, quase", "pt-BR"), ("kurde, prawie", "pl"), ("我靠 差一点", "zh-CN")] {
+            assert!(super::judge(full, &req(l, false), t, &[]).0.is_some(), "{t}");
+        }
     }
 
     /// R-051: on without its model is its own state ("missing"), not "off" next to a switch that's on

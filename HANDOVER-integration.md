@@ -81,6 +81,38 @@ S:\ls-agents\r3b345: repo (LF), warm target, game copy hl (from integration hl13
   S-014/T-018 10/10 (bots.config); editor-popout-hold + editor-ramp **16/16 Chromium large+small, 8/8 WebKit**; editor-coverage keys +
   panels 120/120 (Chromium); the new T-008/T-017 specs fail on cut13's UI files (3/3). Edge not run (GPU reserved). Shots looked at
   (~/loner-strike-bench/r3b345-shots: phone delete steps, moved panels, popped-out Inspect/Outline, ramp after removing the last point).
+## r3b2-120 (review 3 batch 2 agent, 2026-12-16): tip d039ba896 on cut13-120 4e33ae10a, ready to merge, nothing installed or pushed
+One commit, app smartchat + new data files only (worktree ~/loner-strike-r3b2, PC S:\ls-agents\r3b2). REVIEW-2.0-r3.md T-002, T-007, T-010, T-011.
+- **T-002** new smartchat/wordlist.rs + **plugins/configs/gamemodes/chatfilter/<lang>.ini** (37 files, every language but English, which keeps
+  reply.rs's lists; they ship with the game config, so gm_botchat can read the same files). Sections: [slur] always dropped, [insult] and [swear]
+  dropped with rude off (as English's list drops fuck/shit/crap/noob/stfu), [ok] false friends never counted. Entry forms: word, stem*,
+  *part*, several words in a row; CJK entries match anywhere ([ok] CJK phrases cut out first: 操作, ばかり, 시발점); lines read lowercase,
+  Latin accents folded (vi keeps them: @keepmarks), ё=е, Latin lookalikes in Cyrillic words made Cyrillic, leetspeak read both ways.
+  Languages read: asked + twin, the detected one only when the line isn't plainly the asked one (Portuguese "nosso" was read as Finnish
+  "nössö"), plus the line's letters (Cyrillic: ru/uk/be; Han without kana: zh-CN/zh-TW; kana: ja; Hangul: ko; Greek: el). has_insult_in /
+  has_slur_in use the lists and the order tables (flagged tables now also skip [ok] phrases). English words_of reads leetspeak both ways
+  ("stfu!", "kys!" were missed as "stfui", "kysi"). examples.rs keeps each line's condition: rude off never shows rude=1 lines or anything
+  the filter drops; slurs never (mod.rs prepare passes req.rude).
+  Entries per language (slur/insult/swear/ok): ru 88/108/125/4, uk 64/71/71/3, de 45/61/12/0, es 42/50/48/0, pt-BR 31/34/34/0, pl 38/40/21/0,
+  zh-CN 34/50/33/20, zh-TW 28/24/19/10, ja 38/53/11/18, ko 25/33/22/4, fr 36/26/21, it 22/29/17, pt-PT 19/24/13, tr 15/22/29, nl 17/23/6,
+  sv 19/22/10, fi 15/18/10, et 10/17/8, lv 11/16/15, lt 11/15/13, cs 20/19/14, sk 16/15/12, hu 16/15/16/1, ro 17/19/14, bg 19/22/19,
+  sr 26/28/18 (Latin + Cyrillic), hr 14/14/9, el 19/24/26/1, be 22/34/23/2, kk 10/15/13, mn 7/9/7, az 7/12/11, uz 8/14/9, vi 18/27/25,
+  id 12/17/24, ms 10/7/12, fil 12/12/11.
+  **Plugin side (not done here, gm_botchat.sma belongs to batch 1):** gm_botchat's filter_init is still English only. To match, it should read
+  configs/gamemodes/chatfilter/<lang>.ini for the bot's speak_lang (+ twin) and the line's script languages, normalize as the file header says,
+  treat [slur] like g_Rx banned (always) and [insult]+[swear] like g_RxInsult with rude off, and skip [ok] matches. Note the plugin's English
+  rude-off check is "aimed at someone" (g_RxInsult + g_RxSelf); [insult] is that kind, [swear] is the app's stricter English policy.
+- **T-007** reply.rs coherent(): the "3 words or fewer" support-line check and the reply-length check use word_count (CJK runs ~2 letters a
+  word; halfwidth kana counted). "我今天真的很难过，没人理我" is 6 words, so the support reply stays; "gg" still drops it. No distress detector.
+- **T-010** ASSISTANT's short entries moved to ASSISTANT_WORDS, whole words via lang::has_phrase, with per-language exceptions: "als ki",
+  "come ia", "jako ai", "как ии", "я ии", "як ші", "я ші", "gemma", "como ia" (not in pt-BR/pt-PT: "how was I going to"; still Spanish
+  "as an AI"), "llama" (not in es: "como se llama").
+- **T-011** lang.rs EN_WORDS rewritten from gm_botchat.sma's list, no word split across lines; tests en_words_are_the_games (the .sma list,
+  word for word) and english_words_that_were_split ("how r u", "please stay", "always stay" read as English with the app in German).
+- **Tests (PC slot1, -j 2, below normal):** smartchat:: 75 passed (new: slurs_insults_and_swearing_in_every_language, assistant_phrases_are_
+  whole_words, english_with_a_bang, rude_off_drops_other_languages_insults, rude_off_examples_are_clean, wordlist every_language_has_its_lists,
+  entry_forms; coherence check extended); lang:: 10 passed; full suite 2224 passed, 5 failed = the 5 known Windows ones (pyrandom x2,
+  compile wads x2, plugins export). Note: in the order tables nl "verdomme = shit" and fi "perkele"/"nössö" are flagged; kept as they were.
 
 ## leftovers-120 (fix agent, 2026-12-16 13:20-15:00): ready to merge, nothing installed or pushed
 Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftovers). Items from 2.0-STATUS-2026-12-16.md:

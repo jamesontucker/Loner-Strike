@@ -24,15 +24,45 @@ const SECTIONS: &[&str] = &["idle", "round_win", "round_lose", "nice_shot", "r_n
 /// Who said them: made-up handles, none a bot's or person's name in the game
 const NAMES: &[&str] = &["n1k", "Frost", "ded", "Oxy", "Tank", "zz"];
 
-fn pools() -> &'static HashMap<&'static str, Vec<String>> {
-    static P: OnceLock<HashMap<&'static str, Vec<String>>> = OnceLock::new();
-    P.get_or_init(|| FILES.iter().map(|(l, a, b)| (*l, [*a, *b].iter().flat_map(|t| lines(t)).collect())).collect())
+/// A language's lines: every one (for "Bots can be rude" on), and the ones for rude off
+struct Pool {
+    all: Vec<String>,
+    polite: Vec<String>,
 }
 
-/// A file's lines in SECTIONS, as typed: the condition before "|" and a leading "@" (team chat) off; none with a
-/// placeholder, an answer asked for or a mark the plugin reads; 6 to 60 letters (Chinese 3), all shown by the game
-fn lines(text: &str) -> Vec<String> {
-    let mut out = Vec::new();
+fn pools() -> &'static HashMap<&'static str, Pool> {
+    static P: OnceLock<HashMap<&'static str, Pool>> = OnceLock::new();
+    P.get_or_init(|| {
+        FILES
+            .iter()
+            .map(|(l, a, b)| {
+                // (one line written both with rude=1 and without it: fit for rude off)
+                let every: Vec<(String, bool)> = [*a, *b].iter().flat_map(|t| lines(t)).collect();
+                let mut lines: Vec<(String, bool)> = Vec::new();
+                for (t, rude) in &every {
+                    if !lines.iter().any(|(u, _)| u == t) {
+                        lines.push((t.clone(), *rude && every.iter().all(|(u, r)| u != t || *r)));
+                    }
+                }
+                // never a slur; with rude off none the game says only with rude on (rude=1), and none the reply filter
+                // would drop from a reply with rude off: read in the language, its twin and the line's own letters'
+                // languages (wordlist::scope without guessing the language: the line is known to be this one, and
+                // guessing every line's language would make the first request wait)
+                let me: Vec<usize> = super::lang::index(l).into_iter().chain(super::lang::index(l).and_then(super::lang::twin)).collect();
+                let langs = |t: &str| -> Vec<usize> { me.iter().copied().chain(super::wordlist::script_langs(t)).collect() };
+                let lines: Vec<(String, bool)> = lines.into_iter().filter(|(t, _)| !super::reply::has_slur(t) && !super::reply::slur_in(t, &langs(t))).collect();
+                let polite = lines.iter().filter(|(t, rude)| !rude && !super::reply::has_insult(t) && !super::reply::insult_in(t, &langs(t))).map(|(t, _)| t.clone()).collect();
+                (*l, Pool { all: lines.into_iter().map(|(t, _)| t).collect(), polite })
+            })
+            .collect()
+    })
+}
+
+/// A file's lines in SECTIONS, as typed, and whether the game says it only with "Bots can be rude" on (its
+/// condition has rude=1): the condition before "|" and a leading "@" (team chat) off; none with a placeholder,
+/// an answer asked for or a mark the plugin reads; 6 to 60 letters (Chinese 3), all shown by the game
+fn lines(text: &str) -> Vec<(String, bool)> {
+    let mut out: Vec<(String, bool)> = Vec::new();
     let mut keep = false;
     for l in text.trim_start_matches('\u{feff}').lines() {
         let l = l.trim();
@@ -43,7 +73,9 @@ fn lines(text: &str) -> Vec<String> {
         if !keep || l.is_empty() || l.starts_with(';') {
             continue;
         }
-        let t = l.split_once('|').map_or(l, |(_, t)| t).trim().trim_start_matches('@').trim();
+        let (cond, t) = l.split_once('|').unwrap_or(("", l));
+        let rude = cond.split_whitespace().any(|c| c == "rude=1");
+        let t = t.trim().trim_start_matches('@').trim();
         let n = t.chars().count();
         // (Chinese says in 3 letters what takes 6 elsewhere)
         let least = if t.chars().any(|c| (0x3400..=0x9FFF).contains(&(c as u32))) { 3 } else { 6 };
@@ -51,18 +83,18 @@ fn lines(text: &str) -> Vec<String> {
             continue;
         }
         if let Some(t) = super::reply::game_text(t) {
-            if !out.contains(&t) {
-                out.push(t);
-            }
+            // (duplicates stay: pools() keeps one, fit for rude off when any copy is)
+            out.push((t, rude));
         }
     }
     out
 }
 
 /// `n` lines of the language for a moment (`seed`: the same moment gets the same lines), as "Who>all: text"
-/// chat lines; none for a language without our lines here
-pub fn examples(lang: &str, seed: &str, n: usize) -> Vec<String> {
-    let Some(pool) = super::lang::code(lang).and_then(|l| pools().get(l)).filter(|p| p.len() >= n) else { return Vec::new() };
+/// chat lines; none for a language without our lines here. With `rude` off, only lines fit for rude off: the
+/// model writes like the lines it's shown.
+pub fn examples(lang: &str, seed: &str, n: usize, rude: bool) -> Vec<String> {
+    let Some(pool) = super::lang::code(lang).and_then(|l| pools().get(l)).map(|p| if rude { &p.all } else { &p.polite }).filter(|p| p.len() >= n) else { return Vec::new() };
     // (FNV-1a of the seed: no randomness, so a request asked twice reads the same)
     let mut h: u64 = 0xcbf29ce484222325;
     for b in seed.bytes() {
@@ -89,15 +121,44 @@ mod tests {
     fn every_full_language_has_lines_to_show() {
         for (l, _, _) in FILES {
             let p = &pools()[l];
-            assert!(p.len() >= 100, "{l}: {}", p.len());
-            assert!(p.iter().all(|t| !t.contains(['{', '>', '|']) && t.chars().count() <= 60), "{l}");
+            assert!(p.all.len() >= 100 && p.polite.len() >= 100, "{l}: {} {}", p.all.len(), p.polite.len());
+            assert!(p.all.iter().all(|t| !t.contains(['{', '>', '|']) && t.chars().count() <= 60), "{l}");
         }
-        let a = examples("ru", "Gordon|привет", 3);
+        let a = examples("ru", "Gordon|привет", 3, true);
         assert_eq!(a.len(), 3);
-        assert_eq!(a, examples("ru", "Gordon|привет", 3));
+        assert_eq!(a, examples("ru", "Gordon|привет", 3, true));
         assert!(a.iter().all(|l| l.contains(">all: ")), "{a:?}");
         assert!(a.iter().all(|l| crate::smartchat::lang::written_in(l.split_once(": ").unwrap().1, "ru")), "{a:?}");
-        assert!(examples("en", "x", 3).is_empty() && examples("ja", "x", 3).is_empty());
-        assert_eq!(examples("ua", "x", 2).len(), 2);
+        assert!(examples("en", "x", 3, true).is_empty() && examples("ja", "x", 3, false).is_empty());
+        assert_eq!(examples("ua", "x", 2, false).len(), 2);
+    }
+
+    /// With "Bots can be rude" off the model is never shown a line the game keeps for rude on, nor one the reply
+    /// filter would drop; with it on it sees the crude ones too; never a slur
+    #[test]
+    fn rude_off_examples_are_clean() {
+        use crate::smartchat::reply::{has_insult_in, has_slur_in};
+        let (mut all, mut polite) = (0, 0);
+        for (l, a, b) in FILES {
+            let p = &pools()[l];
+            // (a line written both with rude=1 and without it is fit for rude off)
+            let every: Vec<(String, bool)> = [a, b].iter().flat_map(|t| lines(t)).collect();
+            let rude_only: Vec<&String> = every.iter().filter(|(t, r)| *r && !every.iter().any(|(u, q)| u == t && !q)).map(|(t, _)| t).collect();
+            for t in &p.polite {
+                assert!(!rude_only.contains(&t) && !has_insult_in(t, l) && !has_slur_in(t, l), "{l}: {t}");
+            }
+            assert!(p.all.iter().all(|t| !has_slur_in(t, l)), "{l}");
+            assert!(p.all.len() >= p.polite.len(), "{l}");
+            (all, polite) = (all + p.all.len(), polite + p.polite.len());
+            // (every seed, both ways)
+            for seed in ["Gordon|hi", "Mira|gg", "x|y", "Sven|ну и лаги", "Kev|rush b"] {
+                for line in examples(l, seed, 3, false) {
+                    let t = line.split_once(": ").unwrap().1;
+                    assert!(p.polite.iter().any(|x| x == t), "{l}: {t}");
+                }
+            }
+        }
+        // (some lines are for rude on only)
+        assert!(all > polite, "{all} {polite}");
     }
 }

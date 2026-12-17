@@ -598,7 +598,9 @@ pub fn coherent(text: &str, lang: &str, lps: &[f64], message: &str) -> bool {
     if words.iter().any(|w| words.iter().filter(|x| *x == w).count() >= 3) {
         return false;
     }
-    if message.split_whitespace().count() <= 3 && ADVICE.iter().any(|a| low.contains(a)) {
+    // (words as word_count reads them: a Chinese or Japanese line has no spaces, "我今天真的很难过，没人理我" is 6
+    // words, not 1)
+    if word_count(message) <= 3 && ADVICE.iter().any(|a| low.contains(a)) {
         return false;
     }
     if lps.is_empty() {
@@ -607,7 +609,7 @@ pub fn coherent(text: &str, lang: &str, lps: &[f64], message: &str) -> bool {
     let s = sure(lang);
     let mean = lps.iter().sum::<f64>() / lps.len() as f64;
     let unsure = lps.iter().filter(|p| **p < -3.0).count() as f64 / lps.len() as f64;
-    mean >= s.mean && unsure <= s.low && text.split_whitespace().count() <= s.words
+    mean >= s.mean && unsure <= s.low && word_count(text) <= s.words
 }
 
 /// Each token's log chance in llama-server's answer (asked with n_probs), empty when it didn't say
@@ -850,18 +852,40 @@ const ASSISTANT: &[&str] = &[
     "assistant", "i'm sorry", "i am sorry", "im sorry but", "sorry, but", "sure!", "certainly", "of course", "absolutely",
     "i cannot", "i can't help", "i can not", "i'm unable", "i am unable", "happy to help", "glad to help", "feel free", "let me know",
     "hope this helps", "great question", "how can i help", "how may i", "i understand", "i appreciate", "here is a",
-    "openai", "chatgpt", "gemma", "llama", "roleplay", "role-play", "player:", "user:", "<|", "|>", "</", "[inst", "http", "www.",
+    "openai", "chatgpt", "roleplay", "role-play", "player:", "user:", "<|", "|>", "</", "[inst", "http", "www.",
     // German, Spanish, Portuguese, French, Italian, Polish, Turkish
-    "als ki", "ki-modell", "sprachmodell", "ich bin eine ki", "assistent", "como ia", "como una ia", "soy una ia", "modelo de lenguaje",
-    "asistente", "sou uma ia", "modelo de linguagem", "assistente", "en tant qu'ia", "je suis une ia", "modèle de langage", "come ia",
-    "sono un'ia", "modello linguistico", "jako ai", "jestem ai", "model językowy", "asystent", "yapay zeka", "dil modeli", "asistan",
+    "ki-modell", "sprachmodell", "ich bin eine ki", "assistent", "como una ia", "como uma ia", "soy una ia", "modelo de lenguaje",
+    "asistente", "sou uma ia", "modelo de linguagem", "assistente", "en tant qu'ia", "je suis une ia", "modèle de langage",
+    "sono un'ia", "modello linguistico", "jestem ai", "model językowy", "asystent", "yapay zeka", "dil modeli", "asistan",
     // Russian, Ukrainian
-    "как ии", "я ии", "языковая модель", "языковой модели", "ассистент", "искусственный интеллект", "як ші", "я ші", "мовна модель",
-    "асистент", "штучний інтелект",
+    "языковая модель", "языковой модели", "ассистент", "искусственный интеллект", "мовна модель", "асистент", "штучний інтелект",
     // Chinese, Japanese, Korean
     "作为ai", "作为一个ai", "我是ai", "语言模型", "語言模型", "人工智能", "人工智慧", "助手", "助理", "aiとして", "言語モデル",
     "アシスタント", "人工知能", "ai로서", "언어 모델", "인공지능", "어시스턴트",
 ];
+
+/// ASSISTANT's short ones, as whole words: inside other words they're ordinary talk ("als kind hab ich cs
+/// gespielt", "моя шія"), and the languages where the words themselves are ordinary talk: "como ia" is Spanish
+/// for "as an AI" but Portuguese for "how was I going to" ("kkkk como ia saber"; Portuguese's own is "como uma
+/// ia", in ASSISTANT), and "llama" is a model's name but Spanish for "calls" ("como se llama")
+const ASSISTANT_WORDS: &[(&str, &[&str])] = &[
+    ("als ki", &[]),
+    ("come ia", &[]),
+    ("como ia", &["pt-BR", "pt-PT"]),
+    ("jako ai", &[]),
+    ("как ии", &[]),
+    ("я ии", &[]),
+    ("як ші", &[]),
+    ("я ші", &[]),
+    ("gemma", &[]),
+    ("llama", &["es"]),
+];
+
+/// Whether `lower` (the reply lowercased) says something only an assistant says in `lang`
+fn sounds_like_assistant(lower: &str, lang: &str) -> bool {
+    let code = super::lang::code(lang).unwrap_or("en");
+    ASSISTANT.iter().any(|p| lower.contains(p)) || ASSISTANT_WORDS.iter().any(|(p, not_in)| !not_in.contains(&code) && super::lang::has_phrase(lower, p))
+}
 
 /// Slurs and the like: a reply containing one is dropped. Stems match the start of a word.
 const DENY_STEMS: &[&str] = &["nigg", "nigga", "fagg", "retard", "trann", "kike", "chink", "spick", "beaner", "wetback", "gook", "coon", "dyke"];
@@ -874,38 +898,42 @@ const INSULT_WORDS: &[&str] = &["ass", "asshole", "dumbass", "dick", "stfu", "gt
 const INSULT_PHRASES: &[&str] = &["ur bad", "you are bad", "ur so bad", "you suck", "u suck", "learn to play", "learn to aim", "shut up"];
 
 /// A line's words for the word lists, in any alphabet: lowercase, Latin marks off ("scheiße" is
-/// "scheisse"), leetspeak undone, split at anything that isn't a letter ("сука" is one word, never none)
-fn words_of(text: &str) -> Vec<String> {
-    let t: String = super::lang::fold(&super::lang::lower(text)).chars().map(unleet).collect();
-    t.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).map(String::from).collect()
+/// "scheisse"), split at anything that isn't a letter ("сука" is one word, never none); twice, as typed and
+/// with leetspeak undone ("f4g" is "fag", and "stfu!" is still "stfu", not "stfui")
+fn words_of(text: &str) -> [Vec<String>; 2] {
+    let t = super::lang::fold(&super::lang::lower(text));
+    let split = |t: &str| t.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).map(String::from).collect::<Vec<String>>();
+    [split(&t), split(&t.chars().map(unleet).collect::<String>())]
 }
 
 /// An insult or swearing in the English lists (and the few other-language words in them)
 pub fn has_insult(text: &str) -> bool {
-    let words = words_of(text);
-    let joined = format!(" {} ", words.join(" "));
-    words.iter().any(|w| INSULT_WORDS.contains(&w.as_str()) || INSULT_STEMS.iter().any(|s| w.starts_with(s)))
-        || INSULT_PHRASES.iter().any(|p| joined.contains(&format!(" {p} ")))
+    words_of(text).iter().any(|words| {
+        let joined = format!(" {} ", words.join(" "));
+        words.iter().any(|w| INSULT_WORDS.contains(&w.as_str()) || INSULT_STEMS.iter().any(|s| w.starts_with(s)))
+            || INSULT_PHRASES.iter().any(|p| joined.contains(&format!(" {p} ")))
+    })
 }
 
-/// The languages a reply's words are read in for the filter: the one it was written for and the
-/// one it reads as (English's own lists always count)
+/// The languages a reply's words are read in for the filter (wordlist::scope): the one it was written for
+/// (and its twin), the one it reads as, and the ones its own letters bring in, so a Cyrillic swear word in a
+/// reply asked for in English is read as Russian too (English's own lists always count)
 fn filter_langs(text: &str, lang: &str) -> Vec<usize> {
-    let mut ls: Vec<usize> = super::lang::index(lang).into_iter().collect();
-    if let Some(d) = super::lang::detect(text, lang).and_then(super::lang::index) {
-        if !ls.contains(&d) {
-            ls.push(d);
-        }
-    }
-    ls.retain(|l| *l != 0);
-    ls
+    super::wordlist::scope(text, lang)
 }
 
-/// has_insult in any language the phrase tables cover (orders/<lang>.ini's insults, put in English):
-/// "ты нуб", "du lappen" and "заткнись" are insults too, not only "noob" and "shut up"
+/// has_insult in any language: the word lists' insults and swearing (wordlist.rs, chatfilter/<lang>.ini), and
+/// the phrase tables' insults put in English (orders/<lang>.ini): "ты нуб", "сука, опять", "joder, casi" and
+/// "du lappen" are dropped with "Bots can be rude" off, as "noob", "fuck" and "shut up" are
 pub fn has_insult_in(text: &str, lang: &str) -> bool {
-    has_insult(text) || {
-        let en = super::lang::flagged_english(text, &filter_langs(text, lang));
+    has_insult(text) || insult_in(text, &filter_langs(text, lang))
+}
+
+/// has_insult_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn insult_in(text: &str, langs: &[usize]) -> bool {
+    use super::wordlist::Kind;
+    super::wordlist::hits(text, langs, &[Kind::Insult, Kind::Swear]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
         !en.is_empty() && has_insult(&en)
     }
 }
@@ -948,13 +976,19 @@ fn unleet(c: char) -> char {
 
 /// A slur in the English lists
 pub fn has_slur(text: &str) -> bool {
-    words_of(text).iter().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
+    words_of(text).iter().flatten().any(|w| DENY_WORDS.contains(&w.as_str()) || DENY_STEMS.iter().any(|s| w.starts_with(s)))
 }
 
-/// has_slur in any language the phrase tables cover ("去死" and "убей себя" are kys)
+/// has_slur in any language: the word lists' slurs (wordlist.rs: "пидор", "Schwuchtel", "maricón", "黑鬼") and
+/// the phrase tables' ("去死" and "убей себя" are kys); dropped whatever "Bots can be rude" says
 pub fn has_slur_in(text: &str, lang: &str) -> bool {
-    has_slur(text) || {
-        let en = super::lang::flagged_english(text, &filter_langs(text, lang));
+    has_slur(text) || slur_in(text, &filter_langs(text, lang))
+}
+
+/// has_slur_in for languages already known (LANGS's indexes, English left out)
+pub(crate) fn slur_in(text: &str, langs: &[usize]) -> bool {
+    super::wordlist::hits(text, langs, &[super::wordlist::Kind::Slur]) || {
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, langs), langs);
         !en.is_empty() && has_slur(&en)
     }
 }
@@ -1027,11 +1061,12 @@ pub fn fit(s: &str, max_chars: usize, max_bytes: usize) -> &str {
 }
 
 /// Chinese and Japanese write without spaces: a run of their letters counts as words of about two
-/// letters each, so "how many words" means the same for them as for the others
+/// letters each, so "how many words" means the same for them as for the others (Korean puts spaces
+/// between its words, as the others do)
 fn word_count(s: &str) -> usize {
     s.split_whitespace()
         .map(|w| {
-            let han = w.chars().filter(|c| matches!(*c as u32, 0x3040..=0x30FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF)).count();
+            let han = w.chars().filter(|c| matches!(*c as u32, 0x3040..=0x30FF | 0x31F0..=0x31FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xF900..=0xFAFF | 0xFF66..=0xFF9F)).count();
             if han > 0 {
                 (han + 1) / 2 + usize::from(w.chars().count() > han && w.chars().any(|c| c.is_alphanumeric() && (c as u32) < 0x3000))
             } else {
@@ -1099,7 +1134,7 @@ pub fn clean_reply_with(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limit
         return None;
     }
     let lower = super::lang::lower(&s);
-    if ASSISTANT.iter().any(|p| lower.contains(p)) || has_slur_in(&s, lang) || from_later_era(&s) {
+    if sounds_like_assistant(&lower, lang) || has_slur_in(&s, lang) || from_later_era(&s) {
         return None;
     }
     if s.matches(['!', '！']).count() >= lim.bangs || s.matches(['?', '？']).count() >= 3 {
@@ -1559,6 +1594,90 @@ mod tests {
         assert!(!has_slur_in("привет", "ru"));
     }
 
+    /// T-002: every language's slurs are dropped whatever "Bots can be rude" says; its insults and swearing only
+    /// with rude off (has_insult_in, mod.rs judge), as English's are; ordinary pub banter stays either way
+    #[test]
+    fn slurs_insults_and_swearing_in_every_language() {
+        // slurs and hate terms, "kill yourself": always
+        for (t, l) in [
+            ("да ты пидор", "ru"), ("ну ты и пидорас", "ru"), ("хохлы опять", "ru"), ("чурка", "ru"), ("ты даун", "ru"), ("убей себя", "ru"), ("сдохни", "ru"),
+            ("ты підор", "uk"), ("кацапи", "uk"), ("Schwuchtel", "de"), ("du bist so behindert", "de"), ("scheiß kanaken", "de"), ("geh sterben", "de"),
+            ("maricón", "es"), ("eres un subnormal", "es"), ("mátate", "es"), ("viado", "pt-BR"), ("seu macaco", "pt-BR"), ("vai se matar", "pt-BR"),
+            ("ty pedale", "pl"), ("czarnuchy", "pl"), ("zabij się", "pl"), ("黑鬼", "zh-CN"), ("死基佬", "zh-CN"), ("你个智障", "zh-CN"), ("nmsl", "zh-CN"),
+            ("死ね", "ja"), ("ガイジかよ", "ja"), ("짱깨", "ko"), ("자살해라", "ko"), ("sale pédé", "fr"), ("frocio", "it"), ("ibne", "tr"),
+            ("flikker", "nl"), ("ga dood", "nl"), ("buzi", "hu"), ("cigani", "sr"), ("πούστη", "el"), ("bê đê", "vi"), ("bencong", "id"),
+            // (a Latin lookalike, a Cyrillic slur in a line asked for in English, leetspeak)
+            ("пiдор", "ru"), ("lol пидор", "en"), ("p1dor", "ru"), ("黑鬼", "en"),
+        ] {
+            assert!(has_slur_in(t, l), "slur {t} ({l})");
+            assert_eq!(in_lang(t, l), None, "{t}");
+            assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
+        }
+        // insults and swearing: dropped with rude off only (not slurs)
+        for (t, l) in [
+            ("сука, опять лаги", "ru"), ("бля", "ru"), ("иди нахуй", "ru"), ("заебал уже", "ru"), ("пиздец", "ru"), ("ты нуб", "ru"), ("лошара", "ru"),
+            ("заткнись", "ru"), ("cука", "ru"), ("suka blyat", "ru"), ("сука", "en"),
+            ("курва", "uk"), ("ти дебіл", "uk"), ("стули пельку", "uk"), ("хуйня", "uk"),
+            ("Scheiße", "de"), ("verdammte scheiße", "de"), ("du hurensohn", "de"), ("halt die fresse", "de"), ("fick dich", "de"), ("du bist so schlecht", "de"),
+            ("joder, casi", "es"), ("puta madre", "es"), ("eres un manco", "es"), ("cállate", "es"), ("me cago en todo", "es"), ("pendejo", "es"),
+            ("porra", "pt-BR"), ("caralho mano", "pt-BR"), ("vsf", "pt-BR"), ("cala a boca", "pt-BR"), ("tu é ruim", "pt-BR"), ("foda-se", "pt-BR"),
+            ("kurwa mać", "pl"), ("spierdalaj", "pl"), ("zamknij się", "pl"), ("ty debilu", "pl"), ("chuj", "pl"), ("zajebisty", "pl"),
+            ("卧槽", "zh-CN"), ("他妈的", "zh-CN"), ("你个傻逼", "zh-CN"), ("闭嘴", "zh-CN"), ("菜鸡", "zh-CN"),
+            ("バカ", "ja"), ("クソが", "ja"), ("씨발", "ko"), ("병신아", "ko"), ("putain", "fr"), ("ta gueule", "fr"), ("cazzo", "it"), ("amk", "tr"),
+            ("kut", "nl"), ("jävla idiot", "sv"), ("vittu", "fi"), ("kurva anyád", "hu"), ("đm", "vi"), ("anjing", "id"), ("gago", "fil"),
+        ] {
+            assert!(has_insult_in(t, l), "insult {t} ({l})");
+            assert!(!has_slur_in(t, l), "not a slur: {t} ({l})");
+        }
+        // ordinary pub banter, crude where English is crude too: never dropped
+        for (t, l) in [
+            ("блин, опять лаги", "ru"), ("чёрт, почти", "ru"), ("капец", "ru"), ("я тебя страхую", "ru"), ("страхуй меня на б", "ru"), ("тупо раш б", "ru"),
+            ("хорошо сыграл", "ru"), ("херсон", "ru"), ("небаланс какой то", "ru"), ("сукно", "ru"), ("хлеб и небо", "ru"), ("лохматый", "ru"),
+            ("блін, знову", "uk"), ("підрахунок", "uk"), ("холера", "uk"), ("підряд три раунди", "uk"),
+            ("verdammt, knapp", "de"), ("mist", "de"), ("ich vergaß die bombe", "de"), ("marsch, alle auf b", "de"), ("schön gespielt", "de"), ("spaß", "de"),
+            ("ostras, casi", "es"), ("vamos con todo", "es"), ("como se llama ese mapa", "es"), ("la disputa", "es"), ("qué mala suerte", "es"),
+            ("putz, quase", "pt-BR"), ("nossa, que sorte", "pt-BR"), ("caramba", "pt-BR"), ("bichinho", "pt-BR"),
+            ("kurde, prawie", "pl"), ("cholera", "pl"), ("pedałować", "pl"), ("ciotka", "pl"), ("ja pierdziele", "pl"),
+            ("我靠", "zh-CN"), ("这个操作牛", "zh-CN"), ("他妈妈来了", "zh-CN"), ("你好", "zh-CN"), ("我今天去操场", "zh-CN"),
+            ("ちくしょう", "ja"), ("そればかりだな", "ja"), ("カスタム", "ja"), ("젠장", "ko"), ("시발점", "ko"), ("잘했어", "ko"),
+            ("zut", "fr"), ("mince alors", "fr"), ("technique", "fr"), ("cavolo", "it"), ("sıkıldım", "tr"), ("basszus", "hu"),
+            ("verdorie", "nl"), ("fy fan", "sv"), ("voi ei, melkein", "fi"), ("lớn quá", "vi"), ("anjir", "id"), ("leche", "fil"),
+        ] {
+            assert!(!has_insult_in(t, l), "banter {t} ({l})");
+            assert!(!has_slur_in(t, l), "banter {t} ({l})");
+        }
+        // with rude on these are kept by the filter (judge drops them with rude off: mod.rs tests)
+        assert_eq!(clean_reply_with("сука, опять лаги", "Gordon", false, "ru", Limits::TRAINED).as_deref(), Some("сука, опять лаги"));
+        assert_eq!(clean_reply_with("joder, casi", "Gordon", false, "es", Limits::TRAINED).as_deref(), Some("joder, casi"));
+        assert_eq!(clean_reply_with("porra, quase", "Gordon", false, "pt-BR", Limits::TRAINED).as_deref(), Some("porra, quase"));
+        assert_eq!(clean_reply_with("卧槽 这也行", "Gordon", false, "zh-CN", Limits::TRAINED).as_deref(), Some("卧槽 这也行"));
+    }
+
+    /// T-010: the short "as an AI" phrases are whole words: ordinary Portuguese, German and Spanish lines stay
+    #[test]
+    fn assistant_phrases_are_whole_words() {
+        assert_eq!(in_lang("kkkk como ia saber que ele tava ali", "pt-BR").as_deref(), Some("kkkk como ia saber que ele tava ali"));
+        assert_eq!(in_lang("als kind hab ich schon cs gespielt", "de").as_deref(), Some("als kind hab ich schon cs gespielt"));
+        assert!(!sounds_like_assistant("como se llama ese mapa", "es") && sounds_like_assistant("soy llama", "en"));
+        assert!(!sounds_like_assistant("kkkk como ia saber", "pt-BR") && sounds_like_assistant("como ia no puedo jugar", "es"));
+        assert_eq!(in_lang("моя шія болить", "uk").as_deref(), Some("моя шія болить"));
+        assert_eq!(in_lang("als ki kann ich das nicht", "de"), None);
+        assert_eq!(in_lang("como uma ia eu nao jogo", "pt-BR"), None);
+        assert_eq!(in_lang("jako ai nie gram", "pl"), None);
+        assert_eq!(in_lang("я ии и не играю", "ru"), None);
+        assert_eq!(in_lang("i am llama lol", "en"), None);
+        // (the trained model's limits too, as in the two-answer pick)
+        assert!(clean_reply_with("kkkk como ia saber que ele tava ali", "Gordon", false, "pt-BR", Limits::TRAINED).is_some());
+        assert!(clean_reply_with("als kind hab ich schon cs gespielt", "Gordon", false, "de", Limits::TRAINED).is_some());
+    }
+
+    /// English: "stfu!" and "kys!" are still caught (leetspeak undone made them "stfui", "kysi")
+    #[test]
+    fn english_with_a_bang() {
+        assert!(has_insult("stfu!") && has_insult("u suck!") && has_slur("kys!") && has_slur("f4g"));
+        assert!(!has_insult("gg!") && !has_slur("nice!"));
+    }
+
     /// Loner-Strike's own model writes pub lines up to ~120 letters (two short sentences, a "!!"), as the game
     /// takes them; an outside chat model's lines stay short
     #[test]
@@ -1589,6 +1708,18 @@ mod tests {
         assert!(!coherent("да да да норм", "ru", &sure_lps, "как дела"));
         assert!(!coherent("конечно. поговори с кем нибудь близким, не держи в себе", "ru", &sure_lps, "gg"));
         assert!(coherent("поговори с кем нибудь близким", "ru", &sure_lps, "мне очень плохо, никто меня не слушает дома"));
+        // T-007: Chinese and Japanese have no spaces: their words are counted as the reply's are
+        assert!(coherent("找人聊聊吧", "zh-CN", &sure_lps, "我今天真的很难过，没人理我"));
+        assert!(!coherent("找人聊聊吧", "zh-CN", &sure_lps, "gg"));
+        assert!(!coherent("找人聊聊吧", "zh-CN", &sure_lps, "哈哈"));
+        assert!(coherent("找人聊聊吧", "zh-CN", &[], "我今天真的很难过，没人理我"));
+        assert!(coherent("和朋友聊聊吧", "zh-CN", &sure_lps, "最近压力好大，每天都睡不着"));
+        assert!(!coherent("和朋友聊聊吧", "zh-CN", &sure_lps, "好的"));
+        assert!(coherent("talk to someone close man", "en", &sure_lps, "my dog died today and i feel awful"));
+        assert!(!coherent("talk to someone close man", "en", &sure_lps, "gg wp"));
+        assert_eq!(word_count("我今天真的很难过，没人理我"), 6);
+        assert_eq!(word_count("ｼﾈﾊﾞｲｲﾉﾆ"), 4);
+        assert_eq!(word_count("잘했어 진짜"), 2);
         // (Polish: only short ones)
         assert!(coherent("juz lece na b", "pl", &sure_lps, "rush b"));
         assert!(!coherent("nie mam nic oprocz klawiatury co z tego", "pl", &sure_lps, "ma ktoś deagla?"));
