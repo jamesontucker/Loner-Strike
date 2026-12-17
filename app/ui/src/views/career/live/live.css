@@ -1,0 +1,62 @@
+/* The live match page's map and kill feed (LiveMap.tsx), inside the match page's .wk-view */
+.wk-view.lv-on { display: block; padding: 0; }
+.lv-col { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; min-height: 420px; }
+.lv-map { position: relative; width: 100%; height: 100%; min-height: 420px; background: #171b12; display: grid; }
+.lv-map > svg { width: 100%; height: 100%; max-height: 560px; display: block; align-self: center; }
+.lv-map .lv-label { z-index: 2; }
+.lv-dot { transition: transform 1s linear; }
+.lv-dot circle { stroke: #10130c; stroke-width: 3; }
+.lv-dot.T circle { fill: var(--t); }
+.lv-dot.CT circle { fill: var(--ct); }
+.lv-dot.x circle { fill: #9aa08c; }
+.lv-dot.you circle { stroke: #fff6c4; stroke-width: 4; }
+.lv-look { transition: transform .5s linear; }
+.lv-look path { opacity: .32; }
+.lv-dot.T .lv-look path { fill: var(--t); }
+.lv-dot.CT .lv-look path { fill: var(--ct); }
+.lv-dot.x .lv-look path { fill: #9aa08c; }
+.lv-dot text { font-weight: 700; font-size: 19px; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #0e1109; stroke-width: 5px; stroke-linejoin: round; }
+svg.still .lv-dot, svg.still .lv-look { transition: none; }
+.lv-fallen path { stroke-width: 4; stroke-linecap: round; fill: none; }
+.lv-fallen.T path { stroke: var(--t); }
+.lv-fallen.CT path { stroke: var(--ct); }
+.lv-fallen.x path { stroke: #9aa08c; }
+.lv-bomb rect { fill: #e0785a; stroke: #10130c; stroke-width: 2; }
+.lv-bomb text { font-weight: 800; font-size: 10px; fill: #10130c; text-anchor: middle; }
+.lv-feed { position: absolute; right: 10px; top: 10px; z-index: 2; display: grid; gap: 4px; justify-items: end; margin: 0; padding: 0; list-style: none; max-width: calc(100% - 20px); }
+.lv-feed li { display: flex; gap: 8px; align-items: center; background: rgba(14, 17, 10, .85); padding: 3px 10px; font-size: 15px; white-space: nowrap; animation: lv-in .25s ease-out; max-width: 100%; overflow: hidden; }
+.lv-feed b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.lv-feed b.T { color: var(--t); }
+.lv-feed b.CT { color: var(--ct); }
+.lv-gun { color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; opacity: .9; }
+.lv-hs { font-size: 11px; font-weight: 800; color: #10130c; background: #fff6c4; padding: 0 4px; }
+@keyframes lv-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lv-feed li { animation: none; } .lv-dot, .lv-look { transition: none; } }
+.lv-wait { display: grid; place-content: center; gap: 10px; text-align: center; padding: 60px 20px 20px; color: var(--bone-dim); }
+.lv-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.lv-list li { padding: 2px 8px; background: var(--wk-deep); }
+.lv-list li.T { border-left: 3px solid var(--t); }
+.lv-list li.CT { border-left: 3px solid var(--ct); }
+/* under the map: the night's own parts (simulating progress, calls, notes) */
+.lv-under { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 10px 16px 14px; background: #171b12; border-top: 2px solid var(--wk-deep); }
+.lv-under:empty { display: none; }
+.lv-under .career-calls { width: min(640px, 100%); text-align: left; }
+/* kills and deaths on the roster cards */
+.lv-kd { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
+.lv-kd b { font: 800 30px/1 var(--wk-head); }
+.lv-kd small { font-size: 14px; color: var(--bone-dim); }
+.wk-pl.dead { opacity: .5; }
+.wk-pl.dead .career-portrait { filter: grayscale(1); }
+.lv-speed { display: inline-flex; gap: 2px; align-items: center; }
+.lv-speed > span { margin-right: 6px; color: var(--bone-dim); font-size: 14px; }
+.lv-speed button[aria-pressed="true"] { background: var(--wk-deep); color: var(--signal); box-shadow: inset 0 -2px 0 var(--signal); }
+.lv-note { color: var(--bone-dim); font-size: 14px; }
+@media (max-width: 760px) {
+  .lv-map { min-height: 260px; }
+  .lv-feed li { font-size: 13px; padding: 2px 7px; }
+  .lv-kd b { font-size: 22px; }
+  .lv-dot text { font-size: 24px; }
+}
+.wk-btn.on { box-shadow: inset 0 -2px 0 var(--signal); color: var(--signal); }
+/* League: Watch live / Replay on another clan's match */
+.lg-fx-act { margin-left: 8px; vertical-align: middle; }

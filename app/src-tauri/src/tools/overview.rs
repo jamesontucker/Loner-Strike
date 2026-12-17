@@ -1168,6 +1168,16 @@ fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
     Ok(scene)
 }
 
+/// Career's live match page (career/live.rs): the map from above with the radar maker's usual
+/// choices (the game's look, roofs left out by the nav, the bombsites and rescue zones marked) as
+/// PNG, and the framing the players are drawn in
+pub(crate) fn live_picture(m: &MapFile) -> Result<(Vec<u8>, Frame), String> {
+    let s = scene_of(m).map_err(|f| f.msg)?;
+    let o = Options { marks: "bomb,rescue".into(), ..Options::default() };
+    let f = s.frame(&o);
+    Ok((to_png(&render(&s, &f, &o)).map_err(|f| f.msg)?, f))
+}
+
 // ---- what's installed -------------------------------------------------------------------
 
 /// The overview folder the game reads this map's files from first (the map's own game).

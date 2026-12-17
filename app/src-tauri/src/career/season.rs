@@ -258,6 +258,8 @@ pub fn real_done(c: &mut Career, i: usize, o: &Outcome) {
         f.log = log;
         f.so_far.clear();
         f.from = 0;
+        // (its recording, for Replay: the try that finished it)
+        f.recording = o.recording.clone();
     }
     s.queue.retain(|&q| q != i);
     s.running = None;

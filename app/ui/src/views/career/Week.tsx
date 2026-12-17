@@ -18,6 +18,7 @@ import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
 import { NeedsYou, readyStart, useGuide, waiter } from "./home";
 import { startReady } from "./nav";
+import { KeepButton } from "./live/WatchMatch";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -118,7 +119,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
       {/* (careerux: only what has something in it: no empty boxes in week 1) */}
       <section className="wk-three">
         {feed(c).length > 0 && <ResultsFeed c={c} openTab={openTab} />}
-        {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running) && <BotsPlaying view={view} openTab={openTab} />}
+        {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running) && <BotsPlaying view={view} setView={setView} openTab={openTab} />}
         {/* (scrim reputation: League's page now) */}
       </section>
       {realtime && view.clock && <RealTime c={c} clock={view.clock} setView={setView} />}
@@ -389,12 +390,12 @@ function ResultsFeed({ c, openTab }: { c: CareerData; openTab?: TabProps["openTa
 
 /** What bots are playing now on the hidden server: the league's match, or your skipped night;
  *  what's waiting after it */
-function BotsPlaying({ view, openTab }: { view: View; openTab: TabProps["openTab"] }) {
+function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProps["setView"]; openTab: TabProps["openTab"] }) {
   const { t } = useT("career");
   const c = view.career;
   const s = c.league;
   const speed = view.speed ?? 3;
-  const cards: { key: string; head: string; a: string; b: string; score: [number, number] | null; detail: string; fraction: number; round: number | null; left: number; mine?: Night }[] = [];
+  const cards: { key: string; head: string; a: string; b: string; score: [number, number] | null; detail: string; fraction: number; round: number | null; left: number; mine?: Night; fixture?: number; mid?: string }[] = [];
   const parse = (d: string) => {
     const m = /(\d+)\D+(\d+)\D+?(\d+)\s*[-:]\s*(\d+)/.exec(d);
     return m ? { round: Number(m[1]), score: [Number(m[3]), Number(m[4])] as [number, number] } : null;
@@ -411,7 +412,7 @@ function BotsPlaying({ view, openTab }: { view: View; openTab: TabProps["openTab
     const f = s.fixtures[s.running[0]];
     const ls = view.league_sim;
     const p = parse(ls?.run.detail ?? "");
-    if (f) cards.push({ key: `f${s.running[0]}`, head: `${f.stage === "league" ? t("week2.feedWeek", { week: f.week }) : t(`week2.stage.${f.stage === "semi" ? "semi" : "final"}`)}, ${f.map}`, a: f.a, b: f.b, score: p?.score ?? null, detail: ls?.run.detail ?? "", fraction: ls?.fraction ?? 0, round: p?.round ?? null, left: ls?.left ?? 0 });
+    if (f) cards.push({ key: `f${s.running[0]}`, head: `${f.stage === "league" ? t("week2.feedWeek", { week: f.week }) : t(`week2.stage.${f.stage === "semi" ? "semi" : "final"}`)}, ${f.map}`, a: f.a, b: f.b, score: p?.score ?? null, detail: ls?.run.detail ?? "", fraction: ls?.fraction ?? 0, round: p?.round ?? null, left: ls?.left ?? 0, fixture: s.running[0], mid: s.running[1] });
   }
   const waiting = (s?.queue ?? []).filter((i) => !s?.running || i !== s.running[0]).map((i) => s!.fixtures[i]).filter(Boolean);
   const named = waiting.slice(0, 2).map((f) => t("week2.fixtureVs", { a: clanName(c, f.a), b: clanName(c, f.b) }));
@@ -440,7 +441,13 @@ function BotsPlaying({ view, openTab }: { view: View; openTab: TabProps["openTab
               <span className="wk-sm wk-dim">
                 {x.round ? t("week2.roundLeft", { round: x.round, count: Math.max(1, Math.round(x.left / 60)) }) : x.detail || t("night.simPreparing")}
               </span>
-              {x.mine && <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", x.mine!.id)}>{t("week2.watchLive")}</button>}
+              {/* (Watch live: the match page with the map; Replay later: its recording kept for Replay) */}
+              <span className="wk-row wk-bgbtns">
+                {x.mine && <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", x.mine!.id)}>{t("week2.watchLive")}</button>}
+                {x.fixture !== undefined && x.mid && <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", `match:${x.fixture}:${x.mid}`)}>{t("week2.watchLive")}</button>}
+                {setView && x.mine && <KeepButton view={view} setView={setView} night={x.mine.id} kept={!!x.mine.keepRecording} />}
+                {setView && x.fixture !== undefined && <KeepButton view={view} setView={setView} fixture={x.fixture} kept={!!c.league?.fixtures[x.fixture]?.keep} />}
+              </span>
             </div>
           </li>
         ))}

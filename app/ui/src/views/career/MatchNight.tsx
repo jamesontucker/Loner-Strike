@@ -1,7 +1,9 @@
 // Match night (mockup v5 10-match-night) and the match while it's on (11-match), reached from the
 // week ("Get ready", "Open the match", "Watch live"). The match itself is played in the real game;
 // this page follows it with what the app gets back: the live score and round, the hidden
-// server's progress, and the rounds as they come in.
+// server's progress, the rounds as they come in, and (live/) the map with everyone on it, the
+// kill feed and each player's kills and deaths. Another clan's match on the hidden server opens
+// here too (Week's "Watch live": live/WatchMatch.tsx).
 import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER } from "../../api";
 import { tr, useT, type T } from "../../i18n";
@@ -18,10 +20,15 @@ import "./week.css";
 import { StopNote } from "./stops";
 import { nightKind } from "./more/leagueKit";
 import { TrailSwitch } from "../TrailSwitch";
+import { KD, LiveMap } from "./live/LiveMap";
+import { useLive, useWatchSpeed, warmMapPicture, type LivePlayer } from "./live/useLive";
+import WatchMatch, { SpeedPick } from "./live/WatchMatch";
 
 export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const c = view.career;
   const [id] = useState(() => picked("night"));
+  // (another clan's match on the hidden server: "match:<fixture>:<match id>")
+  if (id?.startsWith("match:")) return <WatchMatch which={id} view={view} setView={setView} openTab={openTab} />;
   const n = c.nights.find((x) => x.id === id) ?? c.nights.find((x) => x.state !== "done") ?? c.nights[c.nights.length - 1];
   if (!n) return null;
   const on = n.state === "playing" || n.state === "simulating" || n.state === "stopped";
@@ -81,6 +88,10 @@ function MatchNight({ n, view, setView, openTab }: P) {
     { done: false, title: t("week2.night.steps.half"), sub: t("week2.night.steps.halfSub") },
   ];
   const nowStep = steps.findIndex((s) => !s.done);
+  // (the live page's map picture, drawn now while nothing runs: live/useLive.ts)
+  useEffect(() => {
+    if (isNext && n.state === "next") warmMapPicture(c.id, n.map);
+  }, [c.id, n.map, n.state, isNext]);
   return (
     <div className="wk-page wk-nightpage">
       <section className="wk-stage wk-pre">
@@ -278,12 +289,27 @@ function MatchLive({ n, view, setView, openTab }: P) {
   const speed = view.speed ?? 3;
   const vs = clanOf(c, n.vs);
   const posName = (p: Player) => (p.pos ? t(`lineup.pos.${p.pos}`) : "");
+  // the map, the kill feed, kills and deaths (live/): while the night is on
+  const on = n.state === "playing" || n.state === "simulating";
+  const which = { night: n.id };
+  const { feed, kills } = useLive(c.id, which, on);
+  // (bots playing it on the hidden server: slower while you watch, 1x unless you pick more; not a co-op night, played in real time)
+  const hidden = n.state === "simulating" && n.how !== "coop";
+  const [watchAt, setWatchAt] = useState(1);
+  useWatchSpeed(c.id, which, hidden, watchAt);
+  const mapOn = !!feed?.on && !!feed.recording;
+  const fp = (p: Player, us: boolean): LivePlayer | undefined => feed?.players?.find((x) => x.clan === (us ? 0 : 1) && (x.id === p.id || (p.id === "you" && x.id === "you")));
+  // each clan's side now, from the game (the score boxes take their colors)
+  const sides = feed?.sides && feed.sides[0] ? feed.sides : (["T", "CT"] as const);
+  const nowSpeed = feed?.speed?.now ?? speed;
   const phase =
     n.state === "stopped"
       ? t("night.stoppedAt", { round: so?.log.length ?? 0, us: score[0], them: score[1] })
       : live?.phase === "live"
         ? n.state === "simulating"
-          ? t("night.simulating", { speed })
+          ? hidden && feed?.speed && feed.speed.now < feed.speed.own
+            ? t("live.watchingAt", { speed: nowSpeed })
+            : t("night.simulating", { speed })
           : n.how === "watch"
             ? t("night.watching")
             : t("night.playing")
@@ -308,11 +334,30 @@ function MatchLive({ n, view, setView, openTab }: P) {
     .slice(-4)
     .map(({ w, i }) => t("week2.match.roundTo", { n: i + 1, clan: w === 0 ? c.clan.name : clanName(c, n.vs) }));
   const before = from > 0 ? t("week2.match.before", { count: from }) : "";
-  const side = (p: Player, us: boolean) => (
-    <div key={p.id} className={`wk-pl ${us ? "us" : "them"}`}>
-      <Portrait id={p.id} name={p.name} game={c.game} size={52} />
-      <span className="wk-nm"><b>{p.id === "you" ? t("lineup.you") : p.name}</b><span className="wk-sm wk-dim">{posName(p)}</span></span>
-    </div>
+  const side = (p: Player, us: boolean) => {
+    const lp = fp(p, us);
+    return (
+      <div key={p.id} className={`wk-pl ${us ? "us" : "them"}${mapOn && lp && !lp.alive ? " dead" : ""}`} data-testid="live-player">
+        <Portrait id={p.id} name={p.name} game={c.game} size={52} />
+        <span className="wk-nm"><b>{p.id === "you" ? t("lineup.you") : p.name}</b><span className="wk-sm wk-dim">{posName(p)}</span></span>
+        <KD p={lp} />
+      </div>
+    );
+  };
+  // what the page says under the map, or in the middle without it
+  const parts = (
+    <>
+      {sim && sim.active && (
+        <>
+          <div className="wk-prog wk-prog-big" role="progressbar" aria-label={t("night.simulating", { speed })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((sim.fraction ?? 0) * 100)}>
+            <i style={{ width: `${Math.round((sim.fraction ?? 0) * 100)}%` }} />
+          </div>
+          <p className="wk-sm wk-dim">{t("week2.match.left", { count: Math.max(1, Math.round(sim.left / 60)) })}</p>
+        </>
+      )}
+      {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
+      {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+    </>
   );
   return (
     <div className="wk-page wk-matchpage">
@@ -323,9 +368,9 @@ function MatchLive({ n, view, setView, openTab }: P) {
             <div><b>{c.clan.name}</b><span className="wk-T">{t(half >= 2 ? "week2.match.second" : "week2.match.first")}</span></div>
           </div>
           <div className="wk-mid">
-            <div className="wk-sc T">{score[0]}</div>
+            <div className={`wk-sc ${sides[0] || "T"}`} data-testid="score-us">{score[0]}</div>
             <div className="wk-ck"><b>{t("week2.match.round", { n: Math.min(round, total) })}</b><span className="wk-dim">{n.map}</span></div>
-            <div className="wk-sc CT">{score[1]}</div>
+            <div className={`wk-sc ${sides[1] || "CT"}`} data-testid="score-them">{score[1]}</div>
           </div>
           <div className="wk-cl r">
             {vs && <Crest clan={vs} size={62} />}
@@ -334,21 +379,20 @@ function MatchLive({ n, view, setView, openTab }: P) {
         </div>
         <div className="wk-arena">
           <div className="wk-ros">{home.map((p) => side(p, true))}</div>
-          <div className="wk-view">
+          <div className={`wk-view${mapOn ? " lv-on" : ""}`}>
+            {mapOn && feed ? (
+              <div className="lv-col">
+                <LiveMap career={c.id} feed={feed} kills={kills} label={phase} />
+                <div className="lv-under">{parts}</div>
+              </div>
+            ) : (
+            <>
             <div className="wk-hltv">{phase}</div>
             <div className="wk-view-body">
               <p className="wk-view-score">{score[0]} : {score[1]}</p>
               {live?.phase === "live" && <p className="career-live-score wk-dim">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p>}
-              {sim && sim.active && (
-                <>
-                  <div className="wk-prog wk-prog-big" role="progressbar" aria-label={t("night.simulating", { speed })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((sim.fraction ?? 0) * 100)}>
-                    <i style={{ width: `${Math.round((sim.fraction ?? 0) * 100)}%` }} />
-                  </div>
-                  <p className="wk-sm wk-dim">{t("week2.match.left", { count: Math.max(1, Math.round(sim.left / 60)) })}</p>
-                </>
-              )}
-              {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
-              {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+              {parts}
+              {on && feed?.why === "norecorder" && <p className="wk-sm career-warn" data-testid="live-norecorder">{t("live.noRecorder")}</p>}
               {n.state === "stopped" && (
                 <>
                   <StopNote n={n} hard={view.consequences?.level === "hardcore"} />
@@ -361,6 +405,8 @@ function MatchLive({ n, view, setView, openTab }: P) {
                 </>
               )}
             </div>
+            </>
+            )}
           </div>
           <div className="wk-ros r">{away.map((p) => side(p, false))}</div>
         </div>
@@ -395,6 +441,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
         </div>
         <div className="wk-ctl">
           {n.state === "simulating" && <BusyButton className="wk-btn" busy={a.stopping} label={t("night.stop")} busyLabel={t("night.stopping")} onClick={a.stop} />}
+          {hidden && feed?.speed && <SpeedPick own={feed.speed.own} value={watchAt} set={setWatchAt} />}
           {/* (careerux: during a night too, what the overlay looks like over the game) */}
           <button type="button" className="wk-btn" onClick={() => setLooks(true)}>{t("week2.night.overlay")}</button>
           {looks && (

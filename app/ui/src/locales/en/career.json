@@ -5109,5 +5109,30 @@
     "savedFolder": "Saved in the folder \"{{folder}}\": open players.csv or matches.csv to start.",
     "savedFile": "Saved as {{file}}.",
     "menu": "Save stats for a spreadsheet…"
+  },
+  "live": {
+    "mapLabel": "{{map}} from above, with everyone on it",
+    "noPicture": "There's no picture of {{map}} on this computer, so no map tonight. Who's alive:",
+    "drawing": "Drawing the map…",
+    "died": "died",
+    "kd": "{{k}} kills, {{d}} deaths",
+    "watchingAt": "Bots are playing it, at {{speed}}x while you watch",
+    "noRecorder": "No live map tonight: the app couldn't put its recorder (gm_simrec) in your game. The score still comes in after every round.",
+    "speed": "Speed",
+    "speedNote": "Bots play at {{speed}}x again when nobody watches.",
+    "replayLater": "Replay later",
+    "replayLaterTitle": "Keep this match's recording to watch in Replay, however many newer ones come",
+    "kept": "Kept for Replay",
+    "keptTitle": "This match's recording is kept. Click to let it go with the older ones.",
+    "keeping": "Saving…",
+    "keptToast": "Kept. Watch it later in Replay at any speed.",
+    "unkeptToast": "It goes with the older recordings now.",
+    "over": "Match over",
+    "overLine": "Match over: {{a}} {{sa}} : {{sb}} {{b}}.",
+    "noReplay": "There's no recording of this one: it was settled without bots, or its recording was trimmed (Career settings, Storage).",
+    "notOn": "Not on now",
+    "notOnLine": "This match isn't being played right now. It plays when the hidden server gets to it.",
+    "waiting": "Waiting for the bots to spawn…",
+    "botsPlay": "Bots playing it"
   }
 }

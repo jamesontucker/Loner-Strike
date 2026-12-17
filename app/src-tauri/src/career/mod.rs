@@ -91,6 +91,7 @@ pub mod story;
 pub mod takeover;
 pub mod talk;
 pub mod world;
+pub mod live; // the live match page: the map, the kill feed, K/D (2.0 Career phase B)
 
 use crate::panel_api::from_panel;
 use crate::server::Shared;
@@ -262,7 +263,10 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let recs = {
         let (keep, cap) = recordings::settings(c);
         let k = recordings::kept(c, &crate::localdata::dir("tools/recordings"));
-        json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": (k.iter().map(|x| x.2).sum::<u64>() as f64 / 1048576.0 * 10.0).round() / 10.0})
+        // (the other clans' matches the hidden server recorded: Replay from the League and Week pages)
+        let o = recordings::others(c, &crate::localdata::dir("tools/recordings"));
+        let mb = |b: u64| (b as f64 / 1048576.0 * 10.0).round() / 10.0;
+        json!({"keep": keep, "cap_mb": cap, "count": k.len(), "mb": mb(k.iter().map(|x| x.2).sum::<u64>()), "others": {"count": o.len(), "mb": mb(o.iter().map(|x| x.1).sum::<u64>())}})
     };
     let fate = consequences::view(&save::dir(&c.id), c);
     let takeover_v = takeover::taken_over(c).then(|| json!({"goal": takeover::goal(c), "judged": c.extra["takeover"]["judged"].clone()}));
@@ -752,7 +756,9 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
     let active = progress.as_ref().is_some_and(|p| p["active"].as_bool().unwrap_or(false));
     if let Some((i, mid)) = s.running.clone() {
         let out = sim_dir(c, &mid);
-        if let Some(o) = std::fs::read_to_string(out.join(night::RESULT_FILE)).ok().and_then(|t| season::parse_fixture_score(&t, &mid)) {
+        if let Some(mut o) = std::fs::read_to_string(out.join(night::RESULT_FILE)).ok().and_then(|t| season::parse_fixture_score(&t, &mid)) {
+            // (its recording for Replay, from the run: the live match page's "Replay later" keeps it)
+            o.recording = std::fs::read_to_string(out.join("recording.txt")).ok().map(|s| s.trim().to_string()).filter(|s| recordings::plain_name(s));
             season::real_done(c, i, &o);
             save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "fixture": i, "match": mid, "score": o.score}));
             return true;
@@ -3704,6 +3710,8 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/talked/forget", post(api_talked_forget))
         // co-op Career: the host's panel and the friend's own side (coop/)
         .merge(coop::routes())
+        // the live match page (live.rs)
+        .merge(live::routes())
 }
 
 #[derive(Deserialize)]
