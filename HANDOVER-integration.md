@@ -10,6 +10,8 @@ types.ts, parts.tsx; only the ledger conflicted; to be proven by the feat14 gate
 career-live-120 128f6349f -> c895e6c2a: conflicts resolved by hand: mcp/routes.rs's /api/career description (regions' and live's
 additions both kept, checked piece by piece), types.ts View (both sides' fields), MatchNight.tsx (live's `parts` block + locker's
 HalfTimeNotes inside it after CallBox). tsc 0 on the merged head (PC, S:\ls-agents\integration\feat14).
+editor-extras-120 47d43815f -> merged (playwright.config.ts: WebKit list takes both skin-recolor-part and editor-extras specs).
+Its sky box fix 63316e87a also went to cut13-120 alone (skyfix-120 -> c5293c6a4, test as editor-parity 5b). **Gate run: full cargo.**
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
