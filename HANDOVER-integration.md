@@ -220,6 +220,9 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   F:\ls-dev\r2b8\brain-r2b8b.dll, checked), cs-r2b8b.so 4f09a6fa...c87c. Toronto verdict (B8): noise. **Linux brain gates started
   17:35 on testbench_ubuntu** (~/c11ls/gateb8.sh, log gateb8.log): LS c12 vs r2b8b 3 runs an arm on ls_lab/ls_outpost, then fliers;
   plugins = cut13-120 340e04365 (p13b).
+  **Done 19:59, pass:** waves held c12 / r2b8b: ls_lab 7/7/6 vs 8/8/7, ls_outpost 8/8/10 vs 8/10/8; AMXX error logs empty in all 12
+  (~/lstand/out/b8g_*). Fliers (b8fly_1/2, flyan.py --out ~/c11ls/fly): 75 spawned, engaged within 20 s 100 %, killed by bots 96 % of
+  those not swept away (c13 95 %, c12 94 %), inside geometry 0 of 4206, removed stuck 0, errors 0. Bench handed back for B1's VM test.
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
