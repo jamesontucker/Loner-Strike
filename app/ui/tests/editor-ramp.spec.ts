@@ -374,24 +374,24 @@ test("taking away the last point puts Path Z back at the new last point; a middl
   await clickTop(page, [0.5, 0.55]);
   await expect(pointZ(page, 2)).toHaveValue("512");
   // the table's remove button on the last row: the same
-  await pathZ(page).fill("900");
+  await pathZ(page).fill("896");
   await pathZ(page).press("Tab");
   await clickTop(page, [0.7, 0.4]);
-  await expect(pointZ(page, 3)).toHaveValue("900");
+  await expect(pointZ(page, 3)).toHaveValue("896");
   await rows.nth(2).getByRole("button", { name: "Remove this point" }).click();
   await expect(rows).toHaveCount(2);
   await expect(pathZ(page)).toHaveValue("512");
   await shot(page, "13-ramp-remove-last");
   // a middle point (the first here): a height typed for the next point stays
-  await pathZ(page).fill("700");
+  await pathZ(page).fill("704");
   await pathZ(page).press("Tab");
   await rows.nth(0).getByRole("button", { name: "Remove this point" }).click();
   await expect(rows).toHaveCount(1);
-  await expect(pathZ(page)).toHaveValue("700");
+  await expect(pathZ(page)).toHaveValue("704");
   // the only point: nothing to go back to, so it stays as well
   await noFocus();
   await page.keyboard.press("Backspace");
   await expect(rows).toHaveCount(0);
-  await expect(pathZ(page)).toHaveValue("700");
+  await expect(pathZ(page)).toHaveValue("704");
   expect(errors).toEqual([]);
 });
