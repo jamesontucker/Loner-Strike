@@ -3665,7 +3665,7 @@ no detached waiting loops. Report at milestones, briefly, plain text. User-facin
 - c10 (coordinator, 2026-12-11): trailfix-120 (755976441, 6b8322b2e, 6b71e9886, 69c8be475). gm_trail parser bug hits ALL branches with gm_trail incl. normal Play: cherry-pick 69c8be475. Brain: the published ls30 has NO trail support and setup reinstalls it over trail-capable cuts; c10 brain release must include career-trail and foundation.rs pin bump (release needs user OK). Conflict expected with careerteams-120 in career/mod.rs play handler (plans_into_game).
 
 ## career-regions-120 (Career phase B: regions, regional cups, World Finals qualification; agent 2026-12-16)
-- **Branch career-regions-120, tip 9b7c531cc** (2 commits on cut13-120 b8139c2e1; worktree ~/loner-strike-career-regions; local, not pushed).
+- **Branch career-regions-120** (on cut13-120 b8139c2e1; tip in the last commit's message below; worktree ~/loner-strike-career-regions; local, not pushed).
 - **Built** (career/regions.rs, new): seven regions (the v5 mockup's leagues and Open clans: Dial Tone, Corner Cafe, Night Bus,
   Stairwell, Seat 14, Rooftop, High Ping). Own clan / roster: the home country places you in its region (its Open, its
   rival, league names per division, made clans and tryout candidates from its countries; 12 more home countries, New
@@ -3705,6 +3705,17 @@ no detached waiting loops. Report at milestones, briefly, plain text. User-facin
   tsc 0. Playwright career-regions.spec.ts (tests/regions.config.ts; fixtures by `cargo test regions_ui_fixtures --
   --ignored`): 15/15 headless Chromium (large, small) + WebKit, on the Mac (the PC has no Playwright browsers; Edge not
   run, GPU reserved). No plugins changed.
-- **Open / for integration**: Edge run of the spec; the full career Playwright suite wasn't rerun here (LeagueTab changed:
-  career-league*.spec views lack `world`, they fall back to the old caption). Takeover stays the Dial Tone League's
-  (mockup had a region picker for it). A season's turn settles unplayed world games from the quick model.
+- **Takeover in any region** (follow-up, 0da42f82c+): New career's Take over a clan has the mockup's region picker (seven
+  buttons, the region's note, its Open's seven by strength with what each expects); GET /api/career/world?region=,
+  /new {kind: takeover, clan, takeover_region}; regions::region_world (that region's Open, Basement Heroes stand in until
+  you pick and then go home), regions::newcomer (the eighth place, as Basement Heroes in North America), clans_for keeps
+  it season to season, make_clan never remakes the clan you took over; past.rs counts it. Test
+  takeover::taking_over_a_clan_in_another_region (two seasons on), Playwright "take over a clan in another region".
+- **Re-run after it**: cargo career:: 295/295 (incl. 13 regions + the takeover test), full 2233 passed / 5 known Windows
+  failures, mcp_route_coverage pass, tsc 0 (Mac). Playwright headless on the Mac: the whole fake suite (bots.config.ts,
+  Chromium large+small) 854 passed / 16 failed before fixes: career.spec "your own clan" (label now Home country: spec
+  fixed) and the 2 new takeover runs (fixture not fetched yet: fixed); deck.spec 6 x 2 fail the same on the base commit
+  b8139c2e1 (checked in a scratch worktree: pre-existing, '.shell' not shown), not this branch. After fixes:
+  career.spec + career-regions.spec 128/128 Chromium, career-regions 6/6 WebKit.
+- **Open / for integration**: Edge run of the spec (not run: GPU reserved). A season's turn settles unplayed world games
+  from the quick model.

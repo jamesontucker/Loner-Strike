@@ -348,7 +348,7 @@ test("your own clan: make it, then tryouts", async ({ page }) => {
   await form.getByLabel("Clan name").fill("Midnight Mice");
   await form.getByLabel("Tag", { exact: true }).fill("MM");
   await form.getByLabel("Tag style").selectOption("tag|");
-  await form.getByLabel("Home region").selectOption("fi");
+  await form.getByLabel("Home country").selectOption("fi");
   await begin.click();
   const made = c.posts.find(([p]) => p === "/api/career/new");
   expect(made?.[1]).toMatchObject({ kind: "own", name: "Midnight Mice", tag: "MM", style: "tag|", region: "fi" });

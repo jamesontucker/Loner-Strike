@@ -1,0 +1,195 @@
+{
+  "clans": [
+    {
+      "goal": "win",
+      "id": "euo7",
+      "name": "Last Bus Home",
+      "premade": false,
+      "rank": 1,
+      "region": "fr",
+      "stars": [
+        {
+          "age": 16,
+          "aim": 84,
+          "id": "euo7p2",
+          "name": "dr1ft",
+          "pos": "awp"
+        },
+        {
+          "age": 20,
+          "aim": 81,
+          "id": "euo7p1",
+          "name": "H4zard",
+          "pos": "entry"
+        }
+      ],
+      "strength": 76.69999694824219,
+      "style": "slow",
+      "tag": "LBH"
+    },
+    {
+      "goal": "playoffs",
+      "id": "euo6",
+      "name": "Fika Break",
+      "premade": false,
+      "rank": 2,
+      "region": "se",
+      "stars": [
+        {
+          "age": 26,
+          "aim": 74,
+          "id": "euo6p5",
+          "name": "Br33ze",
+          "pos": "anchor"
+        },
+        {
+          "age": 20,
+          "aim": 73,
+          "id": "euo6p2",
+          "name": "z4p",
+          "pos": "awp"
+        }
+      ],
+      "strength": 69.80000305175781,
+      "style": "fakes",
+      "tag": "FB"
+    },
+    {
+      "goal": "playoffs",
+      "id": "euo5",
+      "name": "Kein Ping",
+      "premade": false,
+      "rank": 3,
+      "region": "se",
+      "stars": [
+        {
+          "age": 19,
+          "aim": 70,
+          "id": "euo5p5",
+          "name": "st4mppot",
+          "pos": "anchor"
+        },
+        {
+          "age": 20,
+          "aim": 68,
+          "id": "euo5p1",
+          "name": "b4guette",
+          "pos": "entry"
+        }
+      ],
+      "strength": 66.4000015258789,
+      "style": "awp",
+      "tag": "KP"
+    },
+    {
+      "goal": "playoffs",
+      "id": "euo4",
+      "name": "Pasta B",
+      "premade": false,
+      "rank": 4,
+      "region": "fi",
+      "stars": [
+        {
+          "age": 28,
+          "aim": 68,
+          "id": "euo4p3",
+          "name": "fr1kandel",
+          "pos": "support"
+        },
+        {
+          "age": 16,
+          "aim": 67,
+          "id": "euo4p2",
+          "name": "m4ckerel",
+          "pos": "awp"
+        }
+      ],
+      "strength": 63.79999923706055,
+      "style": "slow",
+      "tag": "PB"
+    },
+    {
+      "goal": "playoffs",
+      "id": "euo3",
+      "name": "Les Campeurs",
+      "premade": false,
+      "rank": 5,
+      "region": "uk",
+      "stars": [
+        {
+          "age": 25,
+          "aim": 67,
+          "id": "euo3p2",
+          "name": "t0ad",
+          "pos": "awp"
+        },
+        {
+          "age": 22,
+          "aim": 63,
+          "id": "euo3p4",
+          "name": "R1vet",
+          "pos": "lurk"
+        }
+      ],
+      "strength": 61.20000076293945,
+      "style": "plain",
+      "tag": "LC"
+    },
+    {
+      "goal": "surprise",
+      "id": "euo2",
+      "name": "Grey Weather",
+      "premade": false,
+      "rank": 6,
+      "region": "fr",
+      "stars": [
+        {
+          "age": 17,
+          "aim": 61,
+          "id": "euo2p3",
+          "name": "M0rtar",
+          "pos": "support"
+        },
+        {
+          "age": 29,
+          "aim": 59,
+          "id": "euo2p4",
+          "name": "w4ffle",
+          "pos": "lurk"
+        }
+      ],
+      "strength": 57.5,
+      "style": "rush",
+      "tag": "GW"
+    },
+    {
+      "goal": "notLast",
+      "id": "euo1",
+      "name": "Toast Rush",
+      "premade": false,
+      "rank": 7,
+      "region": "de",
+      "stars": [
+        {
+          "age": 19,
+          "aim": 57,
+          "id": "euo1p5",
+          "name": "g4lette",
+          "pos": "anchor"
+        },
+        {
+          "age": 20,
+          "aim": 55,
+          "id": "euo1p2",
+          "name": "f1zz",
+          "pos": "awp"
+        }
+      ],
+      "strength": 53.5,
+      "style": "slow",
+      "tag": "TR"
+    }
+  ],
+  "league": "Night Bus League",
+  "region": "eu"
+}
