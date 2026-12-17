@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## feat14-120 (integration, 2026-12-16/17): the 2.0 features for the install after the v6 one
+Merged --no-ff: era-mirror-120 b41b756ba -> 669f08b70; skin-recolor-120 7460a88de -> 9afb6dab1; career-regions-120 677ee56d7 -> 3d940f6b9.
+**feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; expect
+conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
+
 ## era-mirror-120 (era map backup copies agent, 2026-12-16 20:00-21:10): ready to merge, uploads done, nothing installed or pushed
 User decision: the era maps keep downloading from GameBanana; the app falls back to an unchanged, credited backup copy on
 dl.lonerstrike.com when GameBanana fails or removes a map. Branch **era-mirror-120** off cut13-120 b8139c2e1 (worktree
