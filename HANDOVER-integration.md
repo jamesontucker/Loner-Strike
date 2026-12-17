@@ -338,6 +338,8 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
 - **Install waits also for seekfilter-120** (r3b1 filter agent: a "seek" filter on the app's AI paths - Try it, Locker room, co-op, coach,
   Career talk - like the game's, so a model line asking the player for pics or personal details never reaches them). CPU gates on it,
   the voice gate as planned.
+  **seekfilter-120 059eb79bb -> 319940e37.** CPU gates on it (03:49-04:38): side 24/24 + 36/36, plugins 36/37, install-built 105/47/0,
+  tsc 0, cargo 2235 / only the 5 known, MCP + night ok, fake 930 / 12 deck, deck 12, walk 75, site 24. The install waits only for v6.
 - **DR smoke + regc13 on r2b8 (PC, 13:50-14:51; old = cut12b):** deathrace_simple 2 rounds (535/5061 stuck bot-s), toronto 1 (824/5057),
   seaside 2 (186/4161), error logs none; ls_outpost 442/4797 vs 501/4981, ls_lab 620/4797 vs 759/4612, de_dust2 24/3008 vs 23/3264,
   deathrun_temple 27/1581 vs 271/1163 (this morning's run 302 vs 345: the old arm's 27 is the odd one; stuck spots 2 vs 21).
