@@ -66,8 +66,12 @@ def run(q):
         if q.get('standin'):
             sp = subprocess.Popen([sys.executable, R + r'\standin.py', str(PORT), 'Person', '--script', '1:jointeam 2;1.5:joinclass 5', '--secs', str(q['secs'] + 60)], cwd=R, stdout=open(res + r'\standin.out', 'w'), stderr=subprocess.STDOUT, startupinfo=si, creationflags=0x4000 | 0x08000000)
         g0 = time.time()
+        pollAt = time.time()
         while not STOP.is_set() and p.poll() is None and time.time() - g0 < q['secs']:
             STOP.wait(10)
+            if q.get('poll') and time.time() - pollAt > 60:
+                pollAt = time.time(); o = rcon(pw, q['poll'])
+                open(res + r'\poll.txt', 'a').write(time.strftime('%H:%M:%S ') + o.replace('\n', ' | ')[:900] + '\n')
             if sp is not None and sp.poll() is not None and time.time() - g0 < q['secs'] - 30:
                 say(q['label'], 'stand-in gone: rejoin')
                 sp = subprocess.Popen([sys.executable, R + r'\standin.py', str(PORT), 'Person', '--script', '1:jointeam 2;1.5:joinclass 5', '--secs', str(q['secs'] + 60)], cwd=R, stdout=open(res + r'\standin.out', 'a'), stderr=subprocess.STDOUT, startupinfo=si, creationflags=0x4000 | 0x08000000)

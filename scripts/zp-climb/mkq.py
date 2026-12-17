@@ -22,6 +22,7 @@ for m in maps:
               'cvars': ['mp_roundtime 2.5', 'zpc_endafter 8', 'zpc_allzombie 1'],
               'cmds': ['sys_timescale 2', 'zp_nem_enabled 0', 'zp_surv_enabled 0', 'zp_swarm_enabled 0', 'zp_plague_enabled 0', 'zp_multi_enabled 0', 'mp_roundtime 2.5', 'zpc_allzombie 1', 'zpc_spots']})
 for j in q:
+    j['poll'] = 'ls_mode zp status'	# (every minute: the climb searches stay bounded)
     if newnav and j['map'].startswith('zm_'):
         j['navs'] = [['navnew\\%s.nav' % j['map'], '%s.nav' % j['map']]]
         j['navs_restore'] = [['navbak\\%s.nav' % j['map'], '%s.nav' % j['map']], ['navbak\\%s.lsv' % j['map'], '%s.lsv' % j['map']]]
