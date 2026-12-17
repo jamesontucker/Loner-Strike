@@ -159,14 +159,17 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
             .vis_sets
             .iter()
             .map(|s| {
-                let mut m: Vec<String> = s
-                    .brushes
-                    .iter()
-                    .filter(|i| !first_only || seen.insert((true, i.0)))
-                    .filter_map(|i| d.brushes.get(i))
-                    .map(|x| format!("b{}{:?}", textures(x), crate::editor::geom::brush_bounds(x).center().snapped(8.0)))
-                    .chain(s.entities.iter().filter(|i| !first_only || seen.insert((false, i.0))).filter_map(|i| d.entities.get(i)).map(entity_sig))
-                    .collect();
+                let mut m: Vec<String> = Vec::new();
+                for i in &s.brushes {
+                    if let Some(x) = d.brushes.get(i).filter(|_| !first_only || seen.insert((true, i.0))) {
+                        m.push(format!("b{}{:?}", textures(x), crate::editor::geom::brush_bounds(x).center().snapped(8.0)));
+                    }
+                }
+                for i in &s.entities {
+                    if let Some(e) = d.entities.get(i).filter(|_| !first_only || seen.insert((false, i.0))) {
+                        m.push(entity_sig(e));
+                    }
+                }
                 m.sort();
                 (s.name.clone(), m)
             })
