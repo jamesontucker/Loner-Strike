@@ -1412,7 +1412,7 @@ mod sync_tests {
     #[test]
     fn the_coach_answers_in_the_apps_language_when_it_can() {
         let light = catalog::model("loner-chatty-light-v5");
-        let full = catalog::model("loner-chatty-full-v5");
+        let full = catalog::model("loner-chatty-full-v6");
         assert_eq!(coach_lang_for(full, "de"), "de");
         assert_eq!(coach_lang_for(full, "ua"), "uk");
         assert_eq!(coach_lang_for(full, "zh-CN"), "zh-CN");
@@ -1454,7 +1454,7 @@ mod sync_tests {
 
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
     /// filter and its checks: request_body, answer_text, judge), each line in its language, twice, the Try
-    /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v5;
+    /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v6;
     /// LS_AI_EVAL_OUT: where the answers go (JSON lines). Judged by a person (or an agent) from that file.
     #[test]
     #[ignore]
@@ -1462,7 +1462,7 @@ mod sync_tests {
         let port: u16 = std::env::var("LS_AI_EVAL_PORT").expect("LS_AI_EVAL_PORT").parse().unwrap();
         let out = std::env::var("LS_AI_EVAL_OUT").expect("LS_AI_EVAL_OUT");
         // (LS_AI_EVAL_MODEL: another catalog model than Full v5, e.g. the next Full; LS_AI_EVAL_SET=b: the held-out lines)
-        let id = std::env::var("LS_AI_EVAL_MODEL").unwrap_or_else(|_| "loner-chatty-full-v5".into());
+        let id = std::env::var("LS_AI_EVAL_MODEL").unwrap_or_else(|_| "loner-chatty-full-v6".into());
         let m = catalog::model(&id).unwrap();
         let set = if std::env::var("LS_AI_EVAL_SET").is_ok_and(|v| v == "b") { EVAL_LINES_B } else { EVAL_LINES };
         let mut f = std::fs::File::create(&out).unwrap();
@@ -1538,7 +1538,7 @@ mod sync_tests {
     #[test]
     fn a_model_answers_in_the_languages_it_writes() {
         let light = catalog::model("loner-chatty-light-v5").unwrap();
-        let full = catalog::model("loner-chatty-full-v5").unwrap();
+        let full = catalog::model("loner-chatty-full-v6").unwrap();
         assert!(writes(light, "en") && !writes(light, "ru") && !writes(light, "de"));
         for l in ["en", "ru", "uk", "ua", "de", "zh-CN", "pt-BR", "bp", "pl", "es"] {
             assert!(writes(full, l), "{l}");
@@ -1617,7 +1617,7 @@ mod sync_tests {
     fn fmt_comes_from_the_model() {
         if std::env::var_os("LONER_STRIKE_AI_FMT").is_none() {
             assert_eq!(fmt_for(catalog::model("loner-chatty-light-v5").unwrap()), 9);
-            assert_eq!(fmt_for(catalog::model("loner-chatty-full-v5").unwrap()), 10);
+            assert_eq!(fmt_for(catalog::model("loner-chatty-full-v6").unwrap()), 10);
         }
     }
 
@@ -1789,7 +1789,7 @@ mod tests {
             }
         };
         println!("start: {}", call("/api/smartchat/try/start", r#"{"model":"loner-chatty-light-v5"}"#).await);
-        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-v5"})
+        // (LONER_STRIKE_AI_FULL_DIR=<folder> tries Full the same way: {"model":"loner-chatty-full-v6"})
         let t = std::time::Instant::now();
         loop {
             let st2 = st.clone();
