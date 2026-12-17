@@ -206,9 +206,9 @@ fn the_answer_for_a_night_in_your_game_and_a_hidden_server_match() {
     let hl = base.join("hl");
     std::fs::create_dir_all(hl.join("cstrike/addons/amxmodx/data/simrec")).unwrap();
     std::fs::create_dir_all(hl.join("cstrike/addons/amxmodx/data/gamemodes")).unwrap();
-    let g = crate::game::Game::new(&hl, "cstrike");
+    let g = std::sync::Arc::new(crate::game::Game::new(&hl, "cstrike"));
     let st: Shared = std::sync::Arc::new(crate::server::AppState {
-        current: std::sync::RwLock::new(Some(std::sync::Arc::new(g.clone()))),
+        current: std::sync::RwLock::new(Some(g.clone())),
         hosts: std::sync::RwLock::new(vec!["127.0.0.1:1".into()]),
         lan_hosts: std::sync::RwLock::new(vec![]),
         token: std::sync::RwLock::new("testtoken0123456789".into()),
@@ -416,9 +416,9 @@ fn a_finished_league_match_keeps_its_recording() {
 fn the_live_maps_picture_of_a_real_map() {
     let hl = PathBuf::from(std::env::var("LS_LOCAL_GAME").expect("LS_LOCAL_GAME"));
     let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
-    let g = crate::game::Game::new(&hl, "cstrike");
+    let g = std::sync::Arc::new(crate::game::Game::new(&hl, "cstrike"));
     let st: Shared = std::sync::Arc::new(crate::server::AppState {
-        current: std::sync::RwLock::new(Some(std::sync::Arc::new(g.clone()))),
+        current: std::sync::RwLock::new(Some(g.clone())),
         hosts: std::sync::RwLock::new(vec!["127.0.0.1:1".into()]),
         lan_hosts: std::sync::RwLock::new(vec![]),
         token: std::sync::RwLock::new("testtoken0123456789".into()),
