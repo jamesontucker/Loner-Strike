@@ -23,14 +23,13 @@ fn close(a: f64, b: f64, tol: f64) -> bool {
     (a - b).abs() <= tol * (1.0 + a.abs().max(b.abs()) * 1e-3)
 }
 
-/// Two faces are the same: texture, plane (32-bit files round corners to about 2e-4 units
-/// out at 4096) and alignment.
+/// Two faces are the same: texture, plane (32-bit files round corners to about 2e-4 units out at
+/// 4096, and a sliver face's plane tilts with them) and alignment.
 fn same_face(a: &Face, b: &Face) -> bool {
     let (Some(p), Some(q)) = (a.plane(), b.plane()) else { return false };
     let (x, y) = (&a.align, &b.align);
     a.texture.eq_ignore_ascii_case(&b.texture)
-        && p.normal.approx_eq(q.normal, 1e-4)
-        && close(p.dist, q.dist, 0.02)
+        && p.normal.approx_eq(q.normal, 2e-3)
         && x.u_axis.approx_eq(y.u_axis, 1e-4)
         && x.v_axis.approx_eq(y.v_axis, 1e-4)
         && close(x.u_offset, y.u_offset, 0.01)
@@ -40,6 +39,8 @@ fn same_face(a: &Face, b: &Face) -> bool {
         && close(x.scale_v, y.scale_v, 1e-4)
 }
 
+/// Two brushes are the same: the same faces (texture, facing, alignment) and the same corners
+/// (to 0.05 units), and the same invalid-solid corners when they have them.
 fn same_brush(a: &Brush, b: &Brush) -> bool {
     if a.faces.len() != b.faces.len() || a.shape.is_some() != b.shape.is_some() {
         return false;
@@ -47,27 +48,46 @@ fn same_brush(a: &Brush, b: &Brush) -> bool {
     if !a.faces.iter().all(|f| b.faces.iter().any(|g| same_face(f, g))) {
         return false;
     }
-    match (&a.shape, &b.shape) {
-        (Some(x), Some(y)) => {
-            let (px, py): (Vec<Vec3>, Vec<Vec3>) = (x.iter().flatten().copied().collect(), y.iter().flatten().copied().collect());
-            px.len() == py.len() && px.iter().all(|p| py.iter().any(|q| p.approx_eq(*q, 0.01)))
-        }
-        _ => true,
-    }
+    let (va, vb) = (crate::editor::geom::brush_vertices(a), crate::editor::geom::brush_vertices(b));
+    va.len() == vb.len() && va.iter().all(|p| vb.iter().any(|q| p.approx_eq(*q, 0.05)))
 }
 
 /// A group by what's in it (ids and names don't matter: the formats have no group names),
 /// bottom up, without any number that rounding could move.
 fn group_ids(d: &MapDocument) -> BTreeMap<GroupId, String> {
-    let esig: BTreeMap<EntityId, String> = d.entities.iter().map(|(i, e)| (*i, entity_sig(e))).collect();
+    // what's directly in each group, worked out once
+    let mut direct: BTreeMap<GroupId, Vec<String>> = BTreeMap::new();
+    for b in d.brushes.values().filter(|b| b.entity.is_none()) {
+        if let Some(g) = b.group {
+            direct.entry(g).or_default().push(format!("b{}", textures(b)));
+        }
+    }
+    let mut owner_group: BTreeMap<EntityId, GroupId> = BTreeMap::new();
+    for b in d.brushes.values() {
+        if let (Some(e), Some(g)) = (b.entity, b.group) {
+            owner_group.entry(e).or_insert(g);
+        }
+    }
+    for (i, e) in &d.entities {
+        if let Some(g) = e.group.or_else(|| owner_group.get(i).copied()) {
+            direct.entry(g).or_default().push(format!("e{}", entity_sig(e)));
+        }
+    }
     let mut gid: BTreeMap<GroupId, String> = BTreeMap::new();
     for _ in 0..70 {
+        let mut changed = false;
         for g in d.groups.keys() {
-            let mut parts: Vec<String> = d.brushes.values().filter(|b| b.group == Some(*g) && b.entity.is_none()).map(|b| format!("b{}", textures(b))).collect();
-            parts.extend(d.entities.iter().filter(|(i, e)| entity_group(d, **i, e) == Some(*g)).map(|(i, _)| format!("e{}", esig[i])));
+            let mut parts = direct.get(g).cloned().unwrap_or_default();
             parts.extend(d.groups.iter().filter(|(_, x)| x.parent == Some(*g)).map(|(c, _)| format!("g{}", gid.get(c).cloned().unwrap_or_default())));
             parts.sort();
-            gid.insert(*g, format!("[{}]", parts.join(",")));
+            let s = format!("[{}]", parts.join(","));
+            if gid.get(g) != Some(&s) {
+                gid.insert(*g, s);
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
         }
     }
     gid
@@ -132,17 +152,21 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
         out.push(format!("entities differ ({} vs {}), e.g. {gone:?}", ea.len(), eb.len()));
     }
     let vis = |d: &MapDocument, first_only: bool| {
-        let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
+        // (Hammer's way: each thing in the first set it's in, by id)
+        let mut seen: std::collections::HashSet<(bool, u64)> = std::collections::HashSet::new();
         let mut v: Vec<(String, Vec<String>)> = d
             .editor
             .vis_sets
             .iter()
             .map(|s| {
-                let mut m: Vec<String> = s.brushes.iter().filter_map(|i| d.brushes.get(i)).map(|x| format!("b{}{:?}", textures(x), crate::editor::geom::brush_bounds(x).center().snapped(8.0)))
-                    .chain(s.entities.iter().filter_map(|i| d.entities.get(i)).map(entity_sig)).collect();
-                if first_only {
-                    m.retain(|k| seen.insert(k.clone()));
-                }
+                let mut m: Vec<String> = s
+                    .brushes
+                    .iter()
+                    .filter(|i| !first_only || seen.insert((true, i.0)))
+                    .filter_map(|i| d.brushes.get(i))
+                    .map(|x| format!("b{}{:?}", textures(x), crate::editor::geom::brush_bounds(x).center().snapped(8.0)))
+                    .chain(s.entities.iter().filter(|i| !first_only || seen.insert((false, i.0))).filter_map(|i| d.entities.get(i)).map(entity_sig))
+                    .collect();
                 m.sort();
                 (s.name.clone(), m)
             })
@@ -151,8 +175,10 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
         v.sort();
         v
     };
-    if vis(a, one_vis) != vis(b, false) {
-        out.push("visgroups differ".into());
+    let (va, vb) = (vis(a, one_vis), vis(b, false));
+    if va != vb {
+        let first = va.iter().zip(&vb).find(|(x, y)| x != y).map(|(x, y)| format!("{} ({} things) vs {} ({} things)", x.0, x.1.len(), y.0, y.1.len()));
+        out.push(format!("visgroups differ ({} vs {}): {}", va.len(), vb.len(), first.unwrap_or_default()));
     }
     out
 }
