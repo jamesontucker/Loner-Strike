@@ -21,6 +21,8 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path });
 }
 
+// (WebKit says "access control checks" for a fetch cut off by a reload or a closing window: not ours, as in
+// editor-ramp.spec.ts)
 type Brush = { id: number; min: number[]; max: number[]; group?: number | null };
 
 /** A new map with two boxes (the first in a folder "Crates"), the editor read again. */
@@ -75,11 +77,11 @@ async function wander(page: Page) {
 
 test("scrubbing Location in a popped-out Inspect moves the pick, and ends there", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("pageerror", (e) => !/access control checks/.test(String(e)) && errors.push(String(e)));
   const { b } = await openWithBoxes(page);
   await page.evaluate((id) => (window as unknown as { __lsEditor: { getState: () => { select: (s: object) => void } } }).__lsEditor.getState().select({ brushes: [id], entities: [], face: null }), b);
   const w = await popOut(page, "Inspect");
-  w.on("pageerror", (e) => errors.push(String(e)));
+  w.on("pageerror", (e) => !/access control checks/.test(String(e)) && errors.push(String(e)));
   const x = w.locator(".p5-xf-row", { hasText: "Location" }).locator(".p5-xf-axis").first();
   await x.waitFor();
   const before = await at(page, b);
@@ -124,10 +126,10 @@ test("scrubbing Location in a popped-out Inspect moves the pick, and ends there"
 
 test("dragging a row onto a folder in a popped-out Outline puts it there", async ({ page }) => {
   const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("pageerror", (e) => !/access control checks/.test(String(e)) && errors.push(String(e)));
   const { b } = await openWithBoxes(page);
   const w = await popOut(page, "Outline");
-  w.on("pageerror", (e) => errors.push(String(e)));
+  w.on("pageerror", (e) => !/access control checks/.test(String(e)) && errors.push(String(e)));
   const folder = w.locator(".ed-ol-row.ed-ol-group", { hasText: "Crates" });
   await folder.waitFor();
   // (the world's brushes are folded at first)
