@@ -16,11 +16,11 @@ def watch():
         if os.path.exists(R + r'\stop.flag') or os.path.exists(Q + '.stop'): say('stop.flag'); STOP.set()
         if time.time() - T0 > MAXT: say('too long: stopping'); STOP.set()
         STOP.wait(5)
-def rcon(pw, cmd):
+def rcon(pw, cmd, wait=.8):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(.8); a = ('127.0.0.1', PORT)
     try:
         s.sendto(b'\xff\xff\xff\xffchallenge rcon\n', a); c = s.recv(1024).split()[2].strip(b'\x00\n').decode()
-        s.sendto(b'\xff\xff\xff\xffrcon %s "%s" %s\n' % (c.encode(), pw.encode(), cmd.encode()), a); out = b''
+        s.sendto(b'\xff\xff\xff\xffrcon %s "%s" %s\n' % (c.encode(), pw.encode(), cmd.encode()), a); out = b''; s.settimeout(wait)
         try:
             while True: out += s.recv(8192)[5:]
         except socket.timeout: pass
@@ -59,7 +59,7 @@ def run(q):
         while time.time() - t0 < 60 and 'zpclimb' not in rcon(pw, 'hostname') and not STOP.is_set(): STOP.wait(2)
         STOP.wait(10)
         for c in q.get('cmds', []):
-            o = rcon(pw, c)
+            o = rcon(pw, c, 30 if ('climbs' in c or 'floodlink' in c) else .8)
             if 'climbs' in c or 'floodlink' in c:
                 STOP.wait(3); o += rcon(pw, 'echo')
             open(res + r'\cmds.txt', 'a').write('> ' + c + '\n' + o + '\n'); say(q['label'], c, '->', o.strip()[-200:]); STOP.wait(1)
