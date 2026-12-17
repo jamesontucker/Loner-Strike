@@ -3,6 +3,33 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-live2-120 (follow-up on feat14, 2026-12-16 23:30 - 12-17 00:30): ready to merge, nothing installed or pushed
+Branch **career-live2-120** off feat14-120 06b9d63f1 (worktree ~/loner-strike-career-live2; PC S:\ls-agents\careerlive).
+- **Regional cup and World Finals games (career-regions):** regions::result_in keeps the run's recording on the game
+  (Fixture.recording), regions::world_games lists every cup/LAN game with its queue entry; recordings::others pins kept ones,
+  trim clears a trimmed game's name, named_elsewhere counts them; their files (career-<id>_f<CUP_BASE/LAN_BASE code>_<try>_...)
+  were already in the trim pattern (now said, and tested). live.rs: the hidden match's clans by regions::fixture (any queue
+  entry); live/keep takes any queue entry (regions::edit). game_view sends match/recording/keep. UI: WatchMatch/Week box/
+  KeepButton by gameOf(view, q) (league fixture, cup game, World Finals game); Regions.tsx GameRow gets Watch live (running)
+  and Replay (recording) on the League tab (also on the other regions' compact rows); World Finals: a row list of the other
+  clans' games on the hidden server or recorded (lv-lan-games). The Week box's waiting line names cup/LAN games too.
+- **Hidden-server watch speed, real (PC):** hidden_watch_speed_real (localrun.rs): a skipped scrim on the hidden server (copy of
+  integration\coopsrc registered as the source, copy of integration\game as the game; -nomaster +sv_lan 1 127.0.0.1), speed
+  measured from its own recording: **nobody watching 2.97x; watched at 1x: landed 0.5 s after the first say, 1.00x over 42 s;
+  page left: back to 3x 11.5 s after (the 12 s hold), 3.01x; watched at 2x: landed 0.5 s, 1.99x; left again: 3x after 10.5 s, 3.00x**.
+  PASS. ~/loner-strike-bench/career-live-shots/live2/speed.json + samples.json.
+- **Locker's HalfTimeNotes:** in the parts block after CallBox (as integration placed it), under the map: .lv-under gives it the
+  calls' width and left alignment. New spec checks it's below the calls inside the middle column; shots live2/career-live-halftime-*.
+- **Tests:** live:: 18 (+ cup_and_world_finals_games_watch_keep_and_trim_like_fixtures); **career:: 321**; mcp:: 88;
+  mcp_route_coverage; **full cargo 2286 passed, only the 5 known**; tsc 0. Playwright career-live.spec **21/21 Chromium
+  large+small + WebKit** (Mac); career-regions 6/6 (Chromium). **Pre-existing on feat14, not this branch:** career.spec /
+  career-week result-page, World Finals, round-box, Relaxed/Standard, role, practice and coach-why specs fail (22 in Chromium
+  large+small) on 06b9d63f1 itself (same run on a base checkout), likely fixtures behind the locker/coach merge. No Edge/GPU.
+- Shared files touched: career/regions.rs, recordings.rs, live.rs, live_tests.rs, localrun.rs (appended test), mcp/routes.rs
+  (area text); ui live/WatchMatch.tsx, live/live.css, Week.tsx, LeagueTab.tsx, league/Regions.tsx, types.ts, en/career.json.
+- Note (coordinator asked): an earlier accidental `git stash pop` of graduate2's stash@{0} "grad2-tmp-cap" conflicted, so git
+  kept the entry; my worktree file was put back to HEAD and the stash entry is still there, unchanged. Nothing to re-apply.
+
 ## feat14-120 (integration, 2026-12-16/17): the 2.0 features for the install after the v6 one
 Merged --no-ff: era-mirror-120 b41b756ba -> 669f08b70; skin-recolor-120 7460a88de -> 9afb6dab1; career-regions-120 677ee56d7 -> 3d940f6b9.
 career-locker-120 7b1d2e249 -> fe74b366f (code auto-merged with career-regions in career/mod.rs, save.rs, mcp/routes.rs, career.json,
