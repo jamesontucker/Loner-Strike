@@ -47,7 +47,9 @@ fn same_brush(a: &Brush, b: &Brush) -> bool {
     if a.faces.len() != b.faces.len() || a.shape.is_some() != b.shape.is_some() {
         return false;
     }
-    let polys = crate::editor::geom::brush_polygons(a);
+    // (an invalid solid's planes are stand-ins its bent corners aren't on: its corners are
+    // compared below, its faces by facing)
+    let polys = if a.shape.is_some() { vec![Vec::new(); a.faces.len()] } else { crate::editor::geom::brush_polygons(a) };
     if !a.faces.iter().zip(&polys).all(|(f, poly)| b.faces.iter().any(|g| same_face(f, poly, g))) {
         return false;
     }
@@ -159,7 +161,19 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
         let gone: Vec<&&String> = sa.iter().filter(|x| !sb.contains(x)).take(2).collect();
         out.push(format!("entities differ ({} vs {}), e.g. {gone:?}", ea.len(), eb.len()));
     }
-    let epairs: BTreeMap<EntityId, EntityId> = ea.iter().zip(&eb).map(|(x, y)| (x.1, y.1)).collect();
+    // (a brush entity is the one its brushes went to; alike point entities pair in order)
+    let mut epairs: BTreeMap<EntityId, EntityId> = BTreeMap::new();
+    for (ai, bi) in &pairs {
+        if let (Some(x), Some(y)) = (a.brushes[ai].entity, b.brushes[bi].entity) {
+            epairs.entry(x).or_insert(y);
+        }
+    }
+    let taken: std::collections::HashSet<EntityId> = epairs.values().copied().collect();
+    let rest_a: Vec<&(String, EntityId)> = ea.iter().filter(|x| !epairs.contains_key(&x.1)).collect();
+    let rest_b: Vec<&(String, EntityId)> = eb.iter().filter(|x| !taken.contains(&x.1)).collect();
+    for (x, y) in rest_a.iter().zip(&rest_b) {
+        epairs.insert(x.1, y.1);
+    }
     // visgroups: each of `a`'s by name, its members as `b`'s ids (Hammer: each thing in its first)
     let mut seen: std::collections::HashSet<(bool, u64)> = std::collections::HashSet::new();
     let want: Vec<(String, Vec<(bool, u64)>)> = a
