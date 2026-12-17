@@ -19,7 +19,7 @@ export type TakeOption = { id: string; name: string; tag: string; strength: numb
 export type StartOpts = { consequences: string; pace: string; nights?: number[]; minute?: number; women?: number; rivals?: string; seed?: string; role?: string; pos?: string; caller?: string; /** the Living world preset (events.rs) and a Custom world (budget.rs; never Hardcore) */ world?: string; custom_world?: boolean; /** the start year (2003-2007) and season length (length.rs); left out: 2004, normal */ start_year?: number; length?: string; /** the Match simulation level (season.rs; careerux: More options); left out: Balanced */ level?: string ; /** a league of your own (league/, career/custom.rs; a Custom world only) */ league?: unknown };
 export type NewClan = { name: string; tag: string; style: string; region: string; colors: string[] };
 export const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
-export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au"];
+export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au", "ca", "es", "ar", "cl", "ua", "kr", "cn", "jp", "za", "tr", "eg", "nz"];
 
 export const gk = (key: string, g?: unknown) => (g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key);
 

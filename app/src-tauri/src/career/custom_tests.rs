@@ -84,6 +84,11 @@ fn play(c: &mut Career, nights: usize) {
 fn play_season(c: &mut Career) {
     play(c, 200);
     assert!(!c.league.as_ref().unwrap().ended.is_empty(), "the season ends: {:?}", c.nights.iter().filter(|n| n.state != "done").map(|n| &n.id).collect::<Vec<_>>());
+    // (the top tier's champion goes to the World Finals since regions: stayed home, these seasons
+    // are about the league; regions.rs)
+    if cr::worlds::qualified(c) {
+        cr::regions::stay_home(c).unwrap();
+    }
 }
 
 #[test]
@@ -355,6 +360,10 @@ fn four_tiers_up_and_down_the_ladder_with_their_names() {
         }
         assert_eq!(c.league.as_ref().unwrap().ended, "champions");
         let _ = me;
+        // (the third tier's leader won its region's cup as the wild card: stayed home; regions.rs)
+        if cr::worlds::qualified(&c) {
+            cr::regions::stay_home(&mut c).unwrap();
+        }
         cr::turn_season(&mut c).unwrap();
         let s = c.league.as_ref().unwrap();
         assert_eq!(s.division, cr::ladder::DIVISIONS[i]);

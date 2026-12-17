@@ -357,6 +357,8 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     }
     // (an older save: its calendar's number and the scrapbook its earlier seasons lost, calendar.rs)
     super::calendar::migrate(&mut c, folder);
+    // (a save from before regions: placed in North America, where its leagues are; regions.rs)
+    super::regions::migrate(&mut c);
     Some((c, copy))
 }
 
@@ -425,6 +427,8 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     check_untrusted(&v["career"])?;
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
     check_nights(&c)?;
+    // (the league's, the regional cups' and the World Finals' maps: names, never paths; regions.rs)
+    super::regions::check_untrusted(&c)?;
     c.id = id.into();
     sanitize_clans(&mut c);
     // (skin ids are this computer's Skin Studio skins: never taken from a file)

@@ -3,12 +3,13 @@
 //! once (Bo1), the top two of each go to the semifinals, then a final: both best of three, the maps
 //! by thumbs-down veto (each side strikes one of the five, you first; the three left are played in
 //! a drawn order, era-true to WCG). The trip costs the fund flights and the entry; prize money at
-//! the end. Your games are nights like any (play, watch, skip); the others are played by the
-//! quick model.
+//! the end. Your games are nights like any (play, watch, skip); the others (and the whole LAN
+//! when you're not there) are played by the league's own sim, the Match simulation level
+//! (regions.rs play_or_queue: the hidden server or the quick model).
 
 use super::league::{self, Fixture};
 use super::save::{Career, Clan, Night, Outcome, Player, Stats};
-use super::{quick, season};
+use super::season;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 
@@ -69,7 +70,8 @@ fn roll(c: &Career, key: &str) -> u32 {
     (h ^ (h >> 15)).wrapping_mul(2246822519) >> 3
 }
 
-/// The other regions' clans (made once a career, strong): (id, name, tag, region)
+/// The other regions' clans of before regions (made once a career, strong): (id, name, tag, region).
+/// Since regions they're their regions' best (regions.rs top), kept by these ids.
 const WORLD: &[(&str, &str, &str, &str)] = &[
     ("wf1", "Frostbyte Five", "fb5", "se"),
     ("wf2", "Kebab Shop Kings", "KSK", "de"),
@@ -78,9 +80,10 @@ const WORLD: &[(&str, &str, &str, &str)] = &[
     ("wf5", "Seoul Static", "SST", "kr"),
     ("wf6", "Kvass", "kvs", "ru"),
 ];
-const HANDLES: &[&str] = &["fr0zt", "byt3r", "sn0wbird", "k4l1", "v1king", "d0ner", "schn1tzel", "k4ffee", "blitzk", "s4mba", "g4to", "farof4", "p1ranha", "tup1", "revont", "s4una", "kaam0s", "lumi5", "p0hj0la", "h4n", "j1nbo", "s3oul", "k1mchi", "b4duk", "v0dka", "medv3d", "bors4", "t0lstoy", "sp4tnik", "kv4s"];
+pub(super) const HANDLES: &[&str] = &["fr0zt", "byt3r", "sn0wbird", "k4l1", "v1king", "d0ner", "schn1tzel", "k4ffee", "blitzk", "s4mba", "g4to", "farof4", "p1ranha", "tup1", "revont", "s4una", "kaam0s", "lumi5", "p0hj0la", "h4n", "j1nbo", "s3oul", "k1mchi", "b4duk", "v0dka", "medv3d", "bors4", "t0lstoy", "sp4tnik", "kv4s"];
 
-/// The six from the other regions, with their players (level 74-86)
+/// The six from the other regions, with their players (level 74-86): a season from before regions
+/// (no world drawn) goes to the World Finals against these
 pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
     let mut out = Vec::new();
     for (k, (id, name, tag, region)) in WORLD.iter().enumerate() {
@@ -92,6 +95,7 @@ pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
         let level = (74 + (roll(c, id) % 13) as i32 + super::curve::worlds_shift(c)) as u32;
         let mut clan = Clan { id: id.to_string(), name: name.to_string(), tag: tag.to_string(), region: region.to_string(), ..Default::default() };
         clan.extra.insert("division".into(), json!("world"));
+        clan.extra.insert("zone".into(), json!(super::regions::of_country(region)));
         clan.extra.insert("style".into(), json!(["awp", "slow", "fakes", "rush", "plain", "slow"][k]));
         for (j, pos) in ["entry", "awp", "support", "lurk", "anchor"].iter().enumerate() {
             let pid = format!("{id}p{}", j + 1);
@@ -117,28 +121,72 @@ pub(super) fn world_clans(c: &mut Career) -> Vec<String> {
     out
 }
 
-/// Whether you're going: you were in the Invite final this season and haven't been yet
+/// This season's call on the trip is yours: you're one of the World Finals' eight (regions.rs; a
+/// season from before regions: the Invite final's two), and you haven't gone or stayed yet
 pub fn qualified(c: &Career) -> bool {
-    c.league.as_ref().is_some_and(|s| s.division == "invite" && (s.ended == "champions" || s.ended == "final")) && c.extra.get("worlds").is_none()
+    if c.extra.get("worlds").is_some() {
+        return false;
+    }
+    match super::regions::get(c) {
+        Some(w) => w.field.len() == 8 && w.field.iter().any(|e| e.clan == c.clan.id),
+        None => c.league.as_ref().is_some_and(|s| s.division == "invite" && (s.ended == "champions" || s.ended == "final")),
+    }
+}
+
+/// You're through to the World Finals but the field isn't set yet (another region's cup is still
+/// being played): the trip waits on it
+pub fn waiting_for_field(c: &Career) -> bool {
+    c.extra.get("worlds").is_none() && super::regions::going(c) && !qualified(c)
+}
+
+/// The season can't turn yet: the trip's to decide, or your LAN is on
+pub fn holds_season(c: &Career) -> Option<String> {
+    if qualified(c) {
+        return Some(crate::i18n::Msg::new("career.lanDecide", "You're going to the World Finals: go, or stay home, first.").en());
+    }
+    if waiting_for_field(c) {
+        return Some(crate::i18n::Msg::new("career.lanField", "The World Finals' field waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.").en());
+    }
+    if get(c).is_some_and(|w| w.ended.is_empty() && w.extra.get("stayed").is_none() && w.extra.get("away").is_none()) {
+        return Some(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
+    }
+    None
 }
 
 /// Going (the fund pays the trip) or not. Going: the field, the groups, the group days' nights.
 pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
     if !qualified(c) {
-        return Err(crate::i18n::Msg::new("career.notQualified", "Only the Invite division's finalists go to the World Finals.").en());
+        return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en());
     }
     let cost = TRAVEL + ENTRY;
     if c.fund < cost {
         return Err(crate::i18n::Msg::new("career.tripShort", "The trip costs ${{cost}} and the fund has ${{fund}}.").arg("cost", cost).arg("fund", c.fund).en());
     }
     c.fund -= cost;
-    let s = c.league.clone().expect("the season");
-    // the other finalist of the Invite final
-    let fin = s.fixtures.iter().find(|f| f.stage == "final");
-    let other = fin.map(|f| if f.a == c.clan.id { f.b.clone() } else { f.a.clone() }).unwrap_or_default();
-    let mut field = vec![c.clan.id.clone(), other];
-    field.extend(world_clans(c));
-    // the groups: you and the other finalist apart, the rest drawn
+    let field: Vec<String> = match super::regions::get(c) {
+        // (your region's two first: they're drawn into different groups)
+        Some(w) => w.field.iter().map(|e| e.clan.clone()).collect(),
+        None => {
+            // (a season from before regions: the other finalist of the Invite final, and the six)
+            let s = c.league.clone().expect("the season");
+            let fin = s.fixtures.iter().find(|f| f.stage == "final");
+            let other = fin.map(|f| if f.a == c.clan.id { f.b.clone() } else { f.a.clone() }).unwrap_or_default();
+            let mut field = vec![c.clan.id.clone(), other];
+            field.extend(world_clans(c));
+            field
+        }
+    };
+    start(c, &field, true, map_for);
+    Ok(())
+}
+
+/// The World Finals of these eight (the first two, your region's, in different groups): with you
+/// (your group nights), or without you (`with_me` false: played a group day a league week)
+pub fn start(c: &mut Career, field: &[String], with_me: bool, map_for: &dyn Fn(&str) -> String) {
+    if field.len() < 8 {
+        return;
+    }
+    // the groups: your region's two apart, the rest drawn
     let mut rest: Vec<String> = field[2..].to_vec();
     rest.sort_by_key(|id| roll(c, id));
     let groups = [vec![field[0].clone(), rest[0].clone(), rest[1].clone(), rest[2].clone()], vec![field[1].clone(), rest[3].clone(), rest[4].clone(), rest[5].clone()]];
@@ -151,35 +199,85 @@ pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String
             }
         }
     }
-    let w = Worlds { year: c.year, groups, fixtures, ..Default::default() };
-    c.extra.insert("worlds".into(), serde_json::to_value(&w).unwrap_or_default());
-    // your three group nights
-    let me = c.clan.id.clone();
-    let rounds = super::era::maxrounds_now(c);
-    for f in w.fixtures.iter().filter(|f| f.a == me || f.b == me) {
-        let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
-        c.nights.push(Night { id: format!("lan_g{}", f.week), kind: "lan".into(), vs, map: f.map.clone(), maxrounds: rounds, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+    let mut w = Worlds { year: c.year, groups, fixtures, ..Default::default() };
+    if !with_me {
+        w.extra.insert("away".into(), json!(true));
+        if c.extra.get("worldsStayed").and_then(|v| v.as_str()) == Some(&format!("{}-{}", c.season, c.year)) {
+            w.extra.insert("stayed".into(), json!(true));
+        }
     }
-    Ok(())
+    put(c, &w);
+    if with_me {
+        // your three group nights
+        let me = c.clan.id.clone();
+        let rounds = super::era::maxrounds_now(c);
+        for f in w.fixtures.iter().filter(|f| f.a == me || f.b == me) {
+            let vs = if f.a == me { f.b.clone() } else { f.a.clone() };
+            c.nights.push(Night { id: format!("lan_g{}", f.week), kind: "lan".into(), vs, map: f.map.clone(), maxrounds: rounds, knife: true, overtime: true, state: "next".into(), ..Default::default() });
+        }
+    }
+    play_due(c, false);
 }
 
 pub fn get(c: &Career) -> Option<Worlds> {
     c.extra.get("worlds").and_then(|v| serde_json::from_value(v.clone()).ok())
 }
 
-fn put(c: &mut Career, w: &Worlds) {
+pub(super) fn put(c: &mut Career, w: &Worlds) {
     c.extra.insert("worlds".into(), serde_json::to_value(w).unwrap_or_default());
 }
 
-/// A group's table
+/// A group's table (the group games only)
 pub fn table(w: &Worlds, g: usize) -> Vec<league::Row> {
-    let fx: Vec<Fixture> = w.fixtures.iter().filter(|f| w.groups[g].contains(&f.a)).map(|f| Fixture { stage: "league".into(), ..f.clone() }).collect();
+    let fx: Vec<Fixture> = w.fixtures.iter().filter(|f| f.stage == "group" && w.groups[g].contains(&f.a)).map(|f| Fixture { stage: "league".into(), ..f.clone() }).collect();
     league::standings(&w.groups[g], &fx)
 }
 
-fn quick_game(c: &Career, a: &str, b: &str, key: &str) -> Outcome {
-    let seed = roll(c, key) as u64;
-    quick::play(&season::five(c, a), &season::five(c, b), 30, true, seed)
+/// A LAN game of yours (played as a night, never in the queue)
+pub fn mine(c: &Career, f: &Fixture) -> bool {
+    f.a == c.clan.id || f.b == c.clan.id
+}
+
+/// The LAN's games between two other clans that are due, played or queued (season.rs's sim): the
+/// group days you've played (without you: a day a league week since it began; `all`, or your
+/// season over: every day), then the playoffs' games as their series need them
+pub fn play_due(c: &mut Career, all: bool) {
+    let Some(w) = get(c) else { return };
+    if w.fixtures.is_empty() {
+        return;
+    }
+    let me = c.clan.id.clone();
+    let away = w.extra.get("away").is_some();
+    let season_over = c.league.as_ref().is_some_and(|s| !s.ended.is_empty());
+    let days = if all || (away && season_over) {
+        3
+    } else if away {
+        let from = super::regions::get(c).map_or(0, |x| x.lan_from);
+        super::regions::reached(c).saturating_sub(from) + 1
+    } else {
+        w.fixtures.iter().filter(|f| f.stage == "group" && (f.a == me || f.b == me) && f.score.is_some()).count() as u32
+    };
+    let due: Vec<usize> = w.fixtures.iter().enumerate().filter(|(_, f)| f.score.is_none() && !mine(c, f) && (f.stage != "group" || f.week <= days)).map(|(j, _)| j).collect();
+    for j in due {
+        super::regions::play_or_queue(c, super::regions::LAN_BASE + j);
+    }
+    advance(c);
+}
+
+/// A LAN game between two other clans is in (regions.rs result_in): its series, then on
+pub fn game_in(c: &mut Career, j: usize) {
+    let Some(mut w) = get(c) else { return };
+    let Some(f) = w.fixtures.get(j).cloned() else { return };
+    if f.stage != "group" {
+        if let (Some(s), Some(score)) = (w.series.iter_mut().find(|s| s.id == f.stage), f.score) {
+            if s.games.len() + 1 == f.week as usize && s.winner().is_none() {
+                s.games.push(score);
+                s.wins[if score[0] > score[1] { 0 } else { 1 }] += 1;
+            }
+        }
+        put(c, &w);
+    }
+    play_due(c, false);
 }
 
 /// After one of your LAN nights: the game in, the day's other games, the next stage
@@ -187,16 +285,9 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
     let Some(mut w) = get(c) else { return };
     let me = c.clan.id.clone();
     if let Some(day) = n.id.strip_prefix("lan_g").and_then(|d| d.parse::<u32>().ok()) {
-        if let Some(f) = w.fixtures.iter_mut().find(|f| f.week == day && (f.a == me || f.b == me)) {
+        if let Some(f) = w.fixtures.iter_mut().find(|f| f.stage == "group" && f.week == day && (f.a == me || f.b == me)) {
             f.score = Some(if f.a == me { o.score } else { [o.score[1], o.score[0]] });
             f.how = o.how.clone();
-        }
-        // the day's other games
-        let others: Vec<(usize, String, String)> = w.fixtures.iter().enumerate().filter(|(_, f)| f.week == day && f.score.is_none()).map(|(i, f)| (i, f.a.clone(), f.b.clone())).collect();
-        for (i, a, b) in others {
-            let q = quick_game(c, &a, &b, &format!("g{i}"));
-            w.fixtures[i].score = Some(q.score);
-            w.fixtures[i].how = "quick".into();
         }
     } else if let Some(rest) = n.id.strip_prefix("lan_") {
         // "lan_<series>_<game>"
@@ -212,67 +303,82 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
             }
         }
     }
-    advance(c, &mut w);
     put(c, &w);
+    play_due(c, false);
 }
 
-/// The semifinals once the groups are done, the final once both semis are, the end
-fn advance(c: &mut Career, w: &mut Worlds) {
+/// The semifinals once the groups are done, the final once both semis are, the end. A series
+/// between two other clans gets its next game as a LAN game (played or queued by play_due).
+fn advance(c: &mut Career) {
+    let Some(mut w) = get(c) else { return };
     let me = c.clan.id.clone();
-    // the other series' games (no veto needed for theirs: three maps drawn from the pool)
+    let away = w.extra.get("away").is_some();
+    let groups_done = w.fixtures.iter().any(|f| f.stage == "group") && w.fixtures.iter().filter(|f| f.stage == "group").all(|f| f.score.is_some());
+    if groups_done && w.series.is_empty() {
+        let (ta, tb) = (table(&w, 0), table(&w, 1));
+        w.series.push(Series { id: "sf1".into(), a: ta[0].clan.clone(), b: tb[1].clan.clone(), ..Default::default() });
+        w.series.push(Series { id: "sf2".into(), a: tb[0].clan.clone(), b: ta[1].clan.clone(), ..Default::default() });
+        if !away && !w.series.iter().any(|s| s.a == me || s.b == me) {
+            w.ended = "group".into();
+        }
+    }
+    let semis: Vec<&Series> = w.series.iter().filter(|s| s.id.starts_with("sf")).collect();
+    if semis.len() == 2 && semis.iter().all(|s| s.winner().is_some()) && !w.series.iter().any(|s| s.id == "final") {
+        let (a, b) = (semis[0].winner().unwrap().to_string(), semis[1].winner().unwrap().to_string());
+        if !away && w.ended.is_empty() && a != me && b != me {
+            w.ended = "semi".into();
+        }
+        w.series.push(Series { id: "final".into(), a, b, ..Default::default() });
+    }
+    // the other series' next games (no veto for theirs: three maps drawn from the pool)
+    let mut made = false;
     for i in 0..w.series.len() {
         let s = w.series[i].clone();
         if s.a == me || s.b == me || s.winner().is_some() || s.a.is_empty() {
             continue;
         }
-        let mut s2 = s.clone();
-        if s2.maps.is_empty() {
-            s2.maps = drawn(c, &s2.id, &[]);
+        if s.maps.is_empty() {
+            w.series[i].maps = drawn(c, &s.id, &[]);
         }
-        while s2.winner().is_none() && s2.games.len() < 3 {
-            let q = quick_game(c, &s2.a, &s2.b, &format!("{}{}", s2.id, s2.games.len()));
-            s2.games.push(q.score);
-            s2.wins[if q.score[0] > q.score[1] { 0 } else { 1 }] += 1;
+        let g = w.series[i].games.len();
+        if g < 3 && !w.fixtures.iter().any(|f| f.stage == s.id && f.week == g as u32 + 1) {
+            let map = super::map_for(&c.game, &w.series[i].maps[g]);
+            w.fixtures.push(Fixture { week: g as u32 + 1, stage: s.id.clone(), a: s.a.clone(), b: s.b.clone(), map, ..Default::default() });
+            made = true;
         }
-        w.series[i] = s2;
-    }
-    let groups_done = !w.fixtures.is_empty() && w.fixtures.iter().all(|f| f.score.is_some());
-    if groups_done && w.series.is_empty() {
-        let (ta, tb) = (table(w, 0), table(w, 1));
-        w.series.push(Series { id: "sf1".into(), a: ta[0].clan.clone(), b: tb[1].clan.clone(), ..Default::default() });
-        w.series.push(Series { id: "sf2".into(), a: tb[0].clan.clone(), b: ta[1].clan.clone(), ..Default::default() });
-        if !w.series.iter().any(|s| s.a == me || s.b == me) {
-            w.ended = "group".into();
-        }
-        return advance(c, w);
-    }
-    let semis: Vec<&Series> = w.series.iter().filter(|s| s.id.starts_with("sf")).collect();
-    if semis.len() == 2 && semis.iter().all(|s| s.winner().is_some()) && !w.series.iter().any(|s| s.id == "final") {
-        let (a, b) = (semis[0].winner().unwrap().to_string(), semis[1].winner().unwrap().to_string());
-        if w.ended.is_empty() && a != me && b != me {
-            w.ended = "semi".into();
-        }
-        w.series.push(Series { id: "final".into(), a, b, ..Default::default() });
-        return advance(c, w);
     }
     if let Some(f) = w.series.iter().find(|s| s.id == "final") {
         if let Some(win) = f.winner() {
+            let win = win.to_string();
             if f.a == me || f.b == me {
                 w.ended = if win == me { "champions".into() } else { "final".into() };
             }
             if w.extra.get("paid").is_none() {
-                let prize = match w.ended.as_str() {
-                    "champions" => 1000,
-                    "final" => 500,
-                    "semi" => 250,
-                    _ => 0,
+                let prize = if away {
+                    0
+                } else {
+                    match w.ended.as_str() {
+                        "champions" => 1000,
+                        "final" => 500,
+                        "semi" => 250,
+                        _ => 0,
+                    }
                 };
                 c.fund += prize;
                 w.extra.insert("paid".into(), json!(prize));
-                let name = c.clan_name(win);
+                let name = c.clan_name(&win);
                 w.extra.insert("champion".into(), json!(name));
+                w.extra.insert("championId".into(), json!(win));
+                let week = super::regions::reached(c);
+                if let Some(s) = c.league.as_mut() {
+                    s.news.push(season::News { week, key: "news.worldChampion".into(), args: json!({"clan": name}).as_object().cloned().unwrap_or_default() });
+                }
             }
         }
+    }
+    put(c, &w);
+    if made {
+        play_due(c, false);
     }
 }
 
@@ -335,6 +441,8 @@ mod tests {
     fn finalist() -> Career {
         let mut c = super::super::new_career("c-worlds", "cstrike", 1);
         let s = c.league.as_mut().unwrap();
+        // (Quick: the others' games at once; on Balanced or Full they'd wait on the hidden server)
+        s.level = "quick".into();
         s.division = "invite".into();
         s.ended = "final".into();
         s.fixtures.push(Fixture { week: 10, stage: "final".into(), a: "ns".into(), b: "bh".into(), score: Some([16, 12]), map: "de_inferno".into(), ..Default::default() });
@@ -366,7 +474,7 @@ mod tests {
         assert_eq!(c.nights.iter().filter(|n| n.kind == "lan").count(), 3);
         assert!(!qualified(&c), "once");
         // the six world clans are strong
-        assert!(quick::strength(&season::five(&c, "wf1")) > 72.0);
+        assert!(super::super::quick::strength(&season::five(&c, "wf1")) > 72.0);
         // win the group: the semifinal waits for your veto
         for _ in 0..3 {
             play_mine(&mut c, 16, 4);

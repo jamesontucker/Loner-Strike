@@ -170,8 +170,8 @@ pub(super) fn new_talent(c: &mut Career, clan: &str, old: &str) {
 /// The era's finale is on: 2007's last season ended (and the World Finals, if you went)
 pub fn finale_due(c: &Career) -> bool {
     c.year == FINALE_YEAR && c.season == "winter" && c.league.as_ref().is_some_and(|s| !s.ended.is_empty()) && c.extra.get("legacy").is_none()
-        && super::worlds::get(c).is_none_or(|w| !w.ended.is_empty() || w.extra.get("stayed").is_some())
-        && !super::worlds::qualified(c)
+        // (your LAN over or not yours, the trip decided: worlds.rs; a World Finals played without you never waits)
+        && super::worlds::holds_season(c).is_none()
 }
 
 /// The legacy written up (the memorial's record, as a finale) and kept in the career and the Hall of Fame

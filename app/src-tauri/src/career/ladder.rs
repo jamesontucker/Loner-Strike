@@ -43,10 +43,10 @@ pub fn entry(division: &str) -> i32 {
 
 /// The league's name in a division of this career (a custom league's own: custom.rs)
 pub fn league_name_in(c: &Career, division: &str) -> String {
-    super::custom::tier_name(c, division).unwrap_or_else(|| league_name(division))
+    super::custom::tier_name(c, division).unwrap_or_else(|| super::regions::league_name(super::regions::home(c), division))
 }
 
-/// The league's name in a division
+/// The Dial Tone League's name in a division (North America's; another region's: regions.rs)
 pub fn league_name(division: &str) -> String {
     match division {
         "main" => "Dial Tone League Main",
@@ -111,6 +111,12 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     }
     let need = super::length::division_size(c) - 1;
     if division == "open" {
+        // (another region's Open: its own clans, its rival always in; regions.rs)
+        if super::regions::home(c) != "na" {
+            let all = super::regions::open_ids(c);
+            let rival = super::regions::open_rival(c);
+            return fit(all, need, &[rival.as_str()]);
+        }
         // (a clan you took over is you: Basement Heroes plays in its place, takeover.rs)
         let all: Vec<String> = world::LEAGUE.iter().map(|s| if s.id == c.clan.id { world::HOME.id.to_string() } else { s.id.to_string() }).collect();
         // (a short season: the rival and Basement Heroes always in, the rest in the league's order)
@@ -146,11 +152,15 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
     let pool: Vec<&str> = if free.is_empty() { HANDLES.to_vec() } else { free };
     let mut hx = roll(c, division) as usize % HANDLES.len();
     let mut ids = have;
+    // (its clans and people from your region's countries: your own country when it's one of them)
+    let home = super::regions::home(c);
+    let home_country = c.clan.region.clone();
     for (i, name) in names.iter().enumerate().skip(made_before) {
         let id = format!("{}{}", &division[..1], i + 1);
         let tag: String = name.split(' ').filter_map(|w| w.chars().next()).collect();
         let clan_level = lo + roll(c, &format!("{id}/level")) % (hi - lo + 1);
-        let mut clan = Clan { id: id.clone(), name: name.clone(), tag, region: c.clan.region.clone(), ..Default::default() };
+        let country = if super::regions::of_country(&home_country) == home { home_country.clone() } else { super::regions::country_for(c, home, &id) };
+        let mut clan = Clan { id: id.clone(), name: name.clone(), tag, region: country.clone(), ..Default::default() };
         clan.extra.insert("division".into(), json!(division));
         clan.extra.insert("style".into(), json!(styles[roll(c, &format!("{id}/style")) as usize % styles.len()]));
         for (j, pos) in POS.iter().enumerate() {
@@ -164,7 +174,7 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
                 n += 1;
             }
             taken.push(name.to_lowercase());
-            let p = made_player(c.seed(), &pid, &id, pos, clan_level, &name, &c.clan.region);
+            let p = made_player(c.seed(), &pid, &id, pos, clan_level, &name, &country);
             c.players.push(p);
         }
         c.others.push(clan);
@@ -220,16 +230,13 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     if s.ended.is_empty() {
         return Err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
     }
-    // (the World Finals first, when you're there; a year's LAN goes into the history)
-    if let Some(w) = super::worlds::get(c) {
-        if w.ended.is_empty() && w.extra.get("stayed").is_none() {
-            return Err(crate::i18n::Msg::new("career.lanOn", "Finish the World Finals first.").en());
-        }
+    // (the World Finals first, when you're there or deciding; a year's LAN goes into the history)
+    if let Some(why) = super::worlds::holds_season(c) {
+        return Err(why);
     }
-    let lan = super::worlds::get(c).map(|w| if w.extra.get("stayed").is_some() { "stayed".to_string() } else { w.ended });
-    if super::worlds::qualified(c) {
-        return Err(crate::i18n::Msg::new("career.lanDecide", "You're going to the World Finals: go, or stay home, first.").en());
-    }
+    // (the world's season played out: what's left settled, the champions into its history; regions.rs)
+    super::regions::close_season(c);
+    let lan = super::worlds::get(c).and_then(|w| if w.extra.get("stayed").is_some() { Some("stayed".to_string()) } else if w.extra.get("away").is_some() { None } else { Some(w.ended) });
     let div = if s.division.is_empty() { "open".to_string() } else { s.division.clone() };
     let next = next_division(c);
     let table = league::standings(&s.clans, &s.fixtures);
@@ -279,8 +286,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         }
     }
     c.extra.remove("joining");
-    let rival = if next == "open" && world::RIVAL.id != c.clan.id && !super::custom::on(c) {
-        world::RIVAL.id.to_string()
+    let open_rival = super::regions::open_rival(c);
+    let rival = if next == "open" && open_rival != c.clan.id && !super::custom::on(c) && others.contains(&open_rival) {
+        open_rival
     } else {
         // (the strongest of them)
         others.iter().max_by_key(|id| (super::quick::strength(&season::five(c, id)) * 10.0) as i64).cloned().unwrap_or_default()

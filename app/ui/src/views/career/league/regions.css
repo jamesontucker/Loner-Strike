@@ -1,0 +1,47 @@
+/* The world on the League tab (league/Regions.tsx): a region's caption under the map, the
+   regional cups, who flies to the World Finals, the world's history. */
+.rg-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.rg-cap > .rg-clans { grid-column: 1 / -1; }
+.rg-clans { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.rg-clan { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; background: var(--deep); padding: 5px 8px; min-height: 36px; }
+.rg-clan svg { display: block; }
+.rg-clan.you b { color: var(--signal); }
+.rg-clan-name { display: grid; min-width: 0; line-height: 1.15; }
+.rg-clan-name b, .rg-clan-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-clan-name span { font-size: 13px; }
+.rg-str { font: 700 16px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--bone-dim); min-width: 2ch; text-align: right; }
+.rg-how { font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 2px 7px; background: #3b4435; color: var(--bone); white-space: nowrap; }
+.rg-how-wildcard, .rg-how-champion { background: var(--signal); color: var(--signal-ink); }
+.rg-how-cup, .rg-how-table { background: var(--ct); color: #10161c; }
+.rg-cups h3, .rg-field h3 { font: 700 18px/1.2 var(--text); margin: 14px 0 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rg-cups > p { margin: 4px 0; }
+.rg-games { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; }
+.rg-game { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto minmax(0, 1fr) 130px; gap: 8px; align-items: center; background: var(--panel-2, #39412f); padding: 5px 8px; font-size: 14px; }
+.rg-game.mine { box-shadow: inset 3px 0 0 var(--signal); }
+.rg-game-lab { color: var(--bone-dim); font-size: 13px; }
+.rg-game-team { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.rg-game-team.a { justify-content: flex-end; }
+.rg-game-team svg { flex: none; }
+.rg-nm { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rg-game-team.won { font-weight: 700; }
+.rg-game-score { font-variant-numeric: tabular-nums; text-align: center; min-width: 54px; }
+.rg-game-how { text-align: right; color: var(--bone-dim); font-size: 13px; }
+.rg-game-how[data-how="mine"] { color: var(--signal); font-weight: 700; }
+.rg-game-how[data-how="running"], .rg-game-how[data-how="queued"] { color: var(--ct); }
+.rg-won { margin: 8px 0 0; font-weight: 600; }
+.rg-others { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.rg-other { background: var(--deep); padding: 8px 10px; display: grid; gap: 4px; align-content: start; }
+.rg-other header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.rg-other-state { font-weight: 600; }
+.rg-games.compact .rg-game { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); font-size: 13px; padding: 4px 6px; background: var(--panel); }
+.rg-games.compact .rg-game-lab, .rg-games.compact .rg-game-how { display: none; }
+.rg-field { margin-top: 6px; }
+.rg-field .btn { margin-top: 8px; }
+.rg-history { margin-top: 0; }
+@container (max-width: 700px) {
+  .rg-game { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "lab lab lab" "a s b" "how how how"; }
+  .rg-game-lab { grid-area: lab; }
+  .rg-game-how { grid-area: how; text-align: center; }
+  .rg-cap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) { .rg-field .btn { min-height: 44px; } }

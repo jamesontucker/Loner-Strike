@@ -21,7 +21,7 @@
 //! [a's rounds, b's], table: [[clan, won, lost]], before: true while it's from before the start}]}.
 
 use super::save::Career;
-use super::{league, world};
+use super::league;
 use serde_json::{json, Value};
 
 /// The league's first season
@@ -140,8 +140,12 @@ pub fn write(c: &mut Career) {
             p.age = p.age.saturating_sub((2004 - start) as u8).max(15);
         }
     }
-    // the league as it was: its clans (a clan you took over among them, Basement Heroes not yet)
-    let clans: Vec<String> = world::LEAGUE.iter().map(|s| s.id.to_string()).collect();
+    // the league as it was: its clans (a clan you took over among them, Basement Heroes not yet; in
+    // another region, its Open's clans: regions.rs)
+    let clans: Vec<String> = super::regions::open_known(c).into_iter().filter(|id| c.others.iter().any(|o| o.id == *id)).collect();
+    if clans.len() < 4 {
+        return;
+    }
     let mut retired: Vec<(String, String, String, u32)> = Vec::new();
     for year in FOUNDED..start {
         if year >= 2005 {
@@ -206,10 +210,10 @@ fn news(c: &mut Career, retired: &[(String, String, String, u32)]) {
         items.push(("news.past.lastFinal", json!({"w": c.clan_name(a), "l": c.clan_name(b), "ws": last["final"][0], "ls": last["final"][1], "season": last["season"], "year": last["year"]})));
         // a dynasty: the most titles, two or more
         let mut best: Option<(String, usize)> = None;
-        for o in world::LEAGUE {
-            let (t, _) = record_of(c, o.id);
+        for o in super::regions::open_known(c) {
+            let (t, _) = record_of(c, &o);
             if t >= 2 && best.as_ref().is_none_or(|b| t > b.1) {
-                best = Some((o.id.to_string(), t));
+                best = Some((o, t));
             }
         }
         if let Some((clan, t)) = best {
@@ -270,12 +274,12 @@ pub fn view(c: &Career) -> Value {
             json!({"season": s["season"], "year": s["year"], "division": s["division"], "league": s["league"], "champion": ch, "championName": c.clan_name(ch), "runnerUp": ru, "runnerUpName": c.clan_name(ru), "final": s["final"], "before": s["before"].as_bool().unwrap_or(false)})
         })
         .collect();
-    json!({"seasons": list, "founded": FOUNDED, "rivalry": rivalry(c).map(|(a, b, n)| json!({"a": a, "b": b, "aName": c.clan_name(&a), "bName": c.clan_name(&b), "finals": n}))})
+    json!({"seasons": list, "founded": FOUNDED, "league": super::ladder::league_name_in(c, "open"), "rivalry": rivalry(c).map(|(a, b, n)| json!({"a": a, "b": b, "aName": c.clan_name(&a), "bName": c.clan_name(&b), "finals": n}))})
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::{new_career_with, Start};
+    use super::super::{new_career_with, world, Start};
     use super::*;
 
     fn at(year: u32, id: &str) -> Career {

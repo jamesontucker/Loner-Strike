@@ -107,10 +107,24 @@ fund, the World Finals.
   Premier and Invite; `/:id/next-season`; the history.
 - `money.rs`: each match week chip-ins ($2 a content member) and a sponsor from Main in; the server
   ($8) and Vent ($2) out, or going without (morale); `/:id/money` {what, on}; a ledger.
-- `worlds.rs`: the Invite finalists go to the World Finals with six clans from other regions (travel
-  and entry from the fund): two groups of four (Bo1), semis and final best of three with a strike
-  each from the five-map pool, your games as `lan_*` nights, the rest from the quick model, prize
-  money. `/:id/worlds` {what: go|stay|strike, map}.
+- `regions.rs` (2.0.0, Career phase B): seven regions (North America's Dial Tone League, South
+  America's Corner Cafe League, Western Europe's Night Bus League, Eastern Europe's Stairwell League,
+  Asia's Seat 14 League, Africa and Middle East's Rooftop League, Oceania's High Ping League). Your
+  clan's home country puts you in its region (extra `region`; the pre-made world, a takeover and a
+  save from before regions are North America's). Every region plays a four-clan cup in weeks 5-8
+  (short seasons 3-5), drawn after the cut: yours between the top division's top four (you in it),
+  its three best and the division below's leader (the wild card), or its four best (you watch); the
+  others between each region's four best (made once a career, Rival skill moves them). The World
+  Finals' eight: your region's top-division champion and cup winner (the champion won both: the
+  runner-up), or below the top the cup's two finalists, plus each other region's cup winner. Every
+  game between two other clans goes by the Match simulation level, in the league's queue (entries
+  CUP_BASE / LAN_BASE + index); "Don't wait" (`POST /:id/regions {do: settle}`) settles what's left.
+  `GET /:id/regions` the world. Not going: the LAN is played without you, a group day a league week.
+- `worlds.rs`: the eight (regions.rs; a season from before regions: the Invite final's two and six
+  clans from other regions) at the World Finals (travel and entry from the fund): two groups of four
+  (Bo1), semis and final best of three with a strike each from the five-map pool, your games as
+  `lan_*` nights, the rest by the Match simulation level, prize money. `/:id/worlds` {what:
+  go|stay|strike, map}; stay sends your region's next one in your place.
 
 ## Consequences (plan 9.4)
 Picked on the first page (Relaxed / Standard / Hardcore); consequences.rs.

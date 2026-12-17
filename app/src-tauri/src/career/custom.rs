@@ -5,8 +5,8 @@
 //! - **The file** (`.lsleague`, JSON): `{format: "lsleague", version: 1, name, length, maps, tiers,
 //!   clans, sparring, start}`. Tiers go from the bottom (where a new clan starts) up, at most four;
 //!   they ride the ladder's divisions in order (open, main, premier, invite), so promotion,
-//!   relegation, prize money, sponsors and the World Finals (the fourth tier's champions and
-//!   finalists) work as in any career. A tier lists 2-40 clans; you make one more (or you are one
+//!   relegation, prize money, sponsors and the World Finals (the top tier's champion and its
+//!   region's cup winner, regions.rs) work as in any career. A tier lists 2-40 clans; you make one more (or you are one
 //!   you took over). A clan has 0-12 players (`rosters::PlayerFile`, plus an optional `real` name
 //!   and `key`); fewer than five are made up to five at its strength. `maps` empty: the era's pool.
 //! - **Checked strictly** (`check`): 1.5 MB at most, the format and version, every count above,

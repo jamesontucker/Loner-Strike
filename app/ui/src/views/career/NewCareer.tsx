@@ -129,6 +129,9 @@ function Sec({ n, title, children, sub }: { n: number; title: string; children: 
   );
 }
 
+/** A region a home country can put a new clan in (regions.rs) */
+type RegionChoice = { id: string; league: string; countries: string[] };
+
 export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
@@ -159,11 +162,14 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const [pick, setPick] = useState("");
   const [roster, setRoster] = useState<string | null>(null);
   const [world, setWorld] = useState<TakeOption[] | null>(null);
+  // (the world's regions: a home country places a new clan in its region's league, regions.rs)
+  const [regions, setRegions] = useState<RegionChoice[]>([]);
   useEffect(() => {
-    getJson<{ clans: TakeOption[]; length?: LengthChoices }>("/api/career/world")
+    getJson<{ clans: TakeOption[]; length?: LengthChoices; regions?: RegionChoice[] }>("/api/career/world")
       .then((r) => {
         setWorld(Array.isArray(r?.clans) ? r.clans : []);
         if (r?.length?.years?.length) setChoices(r.length);
+        if (Array.isArray(r?.regions)) setRegions(r.regions);
       })
       .catch(() => setWorld([]));
   }, []);
@@ -171,6 +177,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
   const canMake = own.name.trim().length >= 2 && own.tag.trim().length > 0;
+  const homeRegion = regions.find((g) => g.countries.includes(own.region));
   // the clans to take over: the story clan first (the pre-made world), then the league's; a league
   // of your own: its clans, tier by tier from the top
   const league = customWorld ? ownLeague : null;
@@ -407,10 +414,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 </label>
                 <label>
                   <span className="rooms-lab">{t("first.region")}</span>
-                  <select value={own.region} onChange={(e) => set("region", e.target.value)}>
-                    {REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
+                  <select value={own.region} onChange={(e) => set("region", e.target.value)} data-home-country>
+                    {regions.length
+                      ? regions.map((g) => (
+                          <optgroup key={g.id} label={t(`league2.regions.${g.id}.name`)}>
+                            {g.countries.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
+                          </optgroup>
+                        ))
+                      : REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
                   </select>
                 </label>
+                {homeRegion && <p className="rooms-small rooms-dim" style={{ gridColumn: "1 / -1", margin: 0 }} data-region-line={homeRegion.id}>{t("first.regionLine", { league: homeRegion.league, region: t(`league2.regions.${homeRegion.id}.name`) })}</p>}
                 <div className="rooms-logo">
                   <span className="rooms-lab">{t("rooms.newc.logo")}</span>
                   <div className="rooms-lslot">
