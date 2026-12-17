@@ -735,12 +735,14 @@ async fn local_live_real() {
     let (mut page_k, mut res_k) = (0u64, 0u64);
     for p in last_live["players"].as_array().into_iter().flatten() {
         let id = p["id"].as_str().unwrap_or("");
-        let line = o.teams.iter().flatten().find(|l| l.id == id && !id.is_empty());
-        if let (Some(l), Some(k), Some(d)) = (line, p["k"].as_u64(), p["d"].as_u64()) {
+        // (a reconnect leaves the person two lines in the result: his numbers are both)
+        let lines: Vec<&save::Line> = o.teams.iter().flatten().filter(|l| l.id == id && !id.is_empty()).collect();
+        let (lk, ld) = lines.iter().fold((0u64, 0u64), |(k, d), l| (k + l.k as u64, d + l.d as u64));
+        if let (false, Some(k), Some(d)) = (lines.is_empty(), p["k"].as_u64(), p["d"].as_u64()) {
             page_k += k;
-            res_k += l.k as u64;
-            if k > l.k as u64 || d > l.d as u64 {
-                past.push(format!("{id} page {k}/{d} result {}/{}", l.k, l.d));
+            res_k += lk;
+            if k > lk || d > ld {
+                past.push(format!("{id} page {k}/{d} result {lk}/{ld}"));
             }
         }
     }

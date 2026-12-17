@@ -185,6 +185,25 @@ fn the_feed_names_everyone_by_clan_with_the_kill_feed() {
     assert_eq!(feed_json(None, None, None, &mut None, 0)["on"], false);
 }
 
+/// The person reconnected (the game named him "(1)Tester" while his old slot was still there):
+/// one "you", the slot sampled last, with the kills and deaths of both names
+#[test]
+fn a_reconnect_is_one_person_with_both_names_numbers() {
+    let c = career("c-live-again");
+    let n = c.night("scrim1").unwrap();
+    let sides = night_sides(&c, n);
+    let mut t = Tail::default();
+    t.bytes(b"P,1,Tester,0\nP,6,(1)Tester,0\nR,10.00,start\n");
+    t.bytes((s_row(10.0, 1, 1, 5.0, 5.0, 100) + &s_row(20.0, 6, 1, 7.0, 8.0, 90)).as_bytes());
+    let live = json!({"id": "m", "phase": "live", "rounds": 4, "ts": 0, "side": "T", "teams": [{"name": "x", "players": [{"name": "Tester", "bot": 0, "k": 2, "d": 3}, {"name": "(1)Tester", "bot": 0, "k": 1, "d": 0}]}, {"name": "y", "players": []}]});
+    t.mtime = 100;
+    let v = feed_json(Some(&t), Some(&live), Some(&sides), &mut None, 0);
+    let you: Vec<&Value> = v["players"].as_array().unwrap().iter().filter(|p| p["id"] == "you").collect();
+    assert_eq!(you.len(), 1, "{v}");
+    assert_eq!((you[0]["k"].as_u64(), you[0]["d"].as_u64(), you[0]["x"].as_f64(), you[0]["alive"].as_bool()), (Some(3), Some(3), Some(7.0), Some(true)));
+    assert!(you[0].get("gameName").is_none() && you[0].get("t").is_none());
+}
+
 #[test]
 fn a_cups_clans_come_from_the_live_files_names() {
     let c = career("c-live-named");

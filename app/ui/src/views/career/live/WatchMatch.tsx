@@ -100,7 +100,7 @@ export default function WatchMatch({ which, view, setView, openTab }: { which: s
   const side = (p: Player, k: number) => {
     const lp = fp(p, k);
     return (
-      <div key={p.id} className={`wk-pl ${k === 0 ? "us" : "them"}${mapOn && lp && !lp.alive ? " dead" : ""}`} data-testid="live-player">
+      <div key={p.id} className={`wk-pl ${k === 0 ? "us" : "them"}${mapOn && lp && !lp.alive ? " dead" : ""}${lp?.side ? ` s${lp.side}` : ""}`} data-testid="live-player">
         <Portrait id={p.id} name={p.name} game={c.game} size={52} />
         <span className="wk-nm"><b>{p.name}</b><span className="wk-sm wk-dim">{p.pos ? t(`lineup.pos.${p.pos}`) : ""}</span></span>
         <KD p={lp} />

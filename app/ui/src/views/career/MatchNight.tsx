@@ -339,7 +339,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
   const side = (p: Player, us: boolean) => {
     const lp = fp(p, us);
     return (
-      <div key={p.id} className={`wk-pl ${us ? "us" : "them"}${mapOn && lp && !lp.alive ? " dead" : ""}`} data-testid="live-player">
+      <div key={p.id} className={`wk-pl ${us ? "us" : "them"}${mapOn && lp && !lp.alive ? " dead" : ""}${lp?.side ? ` s${lp.side}` : ""}`} data-testid="live-player">
         <Portrait id={p.id} name={p.name} game={c.game} size={52} />
         <span className="wk-nm"><b>{p.id === "you" ? t("lineup.you") : p.name}</b><span className="wk-sm wk-dim">{posName(p)}</span></span>
         <KD p={lp} />

@@ -633,7 +633,7 @@ pub fn feed_json(tail: Option<&Tail>, live: Option<&Value>, sides: Option<&Sides
                 "n": id, "id": pid, "name": shown, "clan": clan, "bot": bot, "side": match team { 1 => "T", 2 => "CT", _ => "" },
                 "alive": alive, "hp": sp.map_or(0, |s| if alive { s.hp.clamp(0, 999) } else { 0 }),
                 "x": sp.map(|s| s.x.round()), "y": sp.map(|s| s.y.round()), "z": sp.map(|s| s.z.round()), "yaw": sp.map(|s| s.yaw.round()),
-                "k": k, "d": d,
+                "k": k, "d": d, "t": sp.map(|s| s.t), "gameName": name,
             }));
         }
     }
@@ -647,9 +647,10 @@ pub fn feed_json(tail: Option<&Tail>, live: Option<&Value>, sides: Option<&Sides
             let found = sides.and_then(|s| s.who(name)).cloned();
             let (clan, pid, shown) = found.unwrap_or((ci, if p["bot"].as_u64() == Some(0) && ci == 0 { "you".into() } else { String::new() }, name.to_string()));
             let (k, d) = kd_now.get(name).copied().map_or((Value::Null, Value::Null), |(k, d)| (json!(k), json!(d)));
-            players.push(json!({"n": null, "id": pid, "name": shown, "clan": clan, "bot": p["bot"].as_u64() != Some(0), "side": "", "alive": false, "hp": 0, "x": null, "y": null, "z": null, "yaw": null, "k": k, "d": d}));
+            players.push(json!({"n": null, "id": pid, "name": shown, "clan": clan, "bot": p["bot"].as_u64() != Some(0), "side": "", "alive": false, "hp": 0, "x": null, "y": null, "z": null, "yaw": null, "k": k, "d": d, "t": null, "gameName": name}));
         }
     }
+    let players = one_each(players);
     // the kill feed: the last few after `since`
     let shown = |id: u8| -> (String, String, Value) {
         let Some(tl) = tail else { return (String::new(), String::new(), Value::Null) };
@@ -702,6 +703,44 @@ pub fn feed_json(tail: Option<&Tail>, live: Option<&Value>, sides: Option<&Sides
         "recording": tail.is_some(),
         "t": tail.map(|t| t.now),
     })
+}
+
+/// One entry per person: a reconnect (the game then names him "(1)Tester") or a slot used again
+/// leaves two. The one sampled last stays, with the kills and deaths of each in-game name he had.
+fn one_each(players: Vec<Value>) -> Vec<Value> {
+    let mut out: Vec<(Value, Vec<String>)> = Vec::new();
+    for p in players {
+        let pid = p["id"].as_str().unwrap_or("").to_string();
+        let name = p["gameName"].as_str().unwrap_or("").to_string();
+        let same = |q: &Value| !pid.is_empty() && q["id"] == pid.as_str() && q["clan"] == p["clan"];
+        match out.iter_mut().find(|(q, _)| same(q)) {
+            None => out.push((p, vec![name])),
+            Some((q, names)) => {
+                let add = !names.contains(&name);
+                let sum = |k: &str| match (q[k].as_u64(), p[k].as_u64()) {
+                    (None, None) => Value::Null,
+                    (a, b) if add => json!(a.unwrap_or(0) + b.unwrap_or(0)),
+                    (a, b) => json!(a.max(b).unwrap_or(0)),
+                };
+                let (k, d) = (sum("k"), sum("d"));
+                if p["t"].as_f64().unwrap_or(f64::MIN) > q["t"].as_f64().unwrap_or(f64::MIN) {
+                    *q = p;
+                }
+                q["k"] = k;
+                q["d"] = d;
+                names.push(name);
+            }
+        }
+    }
+    out.into_iter()
+        .map(|(mut p, _)| {
+            if let Some(o) = p.as_object_mut() {
+                o.remove("t");
+                o.remove("gameName");
+            }
+            p
+        })
+        .collect()
 }
 
 // ---- the map's picture ------------------------------------------------------------------------

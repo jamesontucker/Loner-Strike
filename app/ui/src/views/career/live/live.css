@@ -46,6 +46,9 @@ svg.still .lv-dot, svg.still .lv-look { transition: none; }
 .lv-kd b { font: 800 30px/1 var(--wk-head); }
 .lv-kd small { font-size: 14px; color: var(--bone-dim); }
 .wk-pl.dead { opacity: .5; }
+/* (the line under each card: the side he's on now, which swaps at half time) */
+.wk-pl.sT { border-color: var(--t); }
+.wk-pl.sCT { border-color: var(--ct); }
 .wk-pl.dead .career-portrait { filter: grayscale(1); }
 .lv-speed { display: inline-flex; gap: 2px; align-items: center; }
 .lv-speed > span { margin-right: 6px; color: var(--bone-dim); font-size: 14px; }
