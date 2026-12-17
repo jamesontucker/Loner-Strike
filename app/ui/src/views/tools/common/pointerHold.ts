@@ -9,7 +9,8 @@
 // may turn out to be a drag of the view, or a press the pointer lock may take: they capture it
 // themselves). `early`: the window hears the moves and the let-go before anything on the page can
 // stop them (capture phase). `end` runs once: with the pointerup when the button was let go, null
-// when the press was lost. Every editor and studio canvas drag goes through here.
+// when the press was lost. Every editor and studio canvas drag goes through here. The press's own
+// window hears it: the main one, or a panel's popped-out window (T-008).
 
 export type Hold = {
   /** ends the drag now, as a lost press (no pointerup) */
@@ -18,9 +19,22 @@ export type Hold = {
 
 export type HoldOptions = { move?: (e: PointerEvent) => void; end: (up: PointerEvent | null) => void; capture?: boolean; early?: boolean };
 
+/** The window and document a press happened in: a panel popped out into its own window (Dock)
+ *  has its own, and its moves and let-go never reach the main window (T-008). Elements there come
+ *  from that window's realm, so they're told by what they can do, not `instanceof`. */
+function whereOf(target: EventTarget | null): { el: Element | null; doc: Document; win: Window } {
+  const node = target as (Partial<Element> & { ownerDocument?: Document | null }) | null;
+  const doc = node?.ownerDocument ?? document;
+  const win = doc.defaultView ?? window;
+  const el = node && typeof node.setPointerCapture === "function" ? (node as Element) : null;
+  return { el, doc, win };
+}
+
 export function holdPointer(down: PointerEvent | { pointerId: number; target: EventTarget | null }, h: HoldOptions): Hold {
   const id = down.pointerId;
-  const el = h.capture !== false && down.target instanceof Element ? down.target : null;
+  const where = whereOf(down.target);
+  const { doc, win } = where;
+  const el = h.capture !== false ? where.el : null;
   const phase = !!h.early;
   let over = false;
   const mine = (e: PointerEvent) => e.pointerId === id;
@@ -35,16 +49,16 @@ export function holdPointer(down: PointerEvent | { pointerId: number; target: Ev
   };
   const blur = () => finish(null);
   const hidden = () => {
-    if (document.visibilityState === "hidden") finish(null);
+    if (doc.visibilityState === "hidden") finish(null);
   };
   function finish(e: PointerEvent | null) {
     if (over) return;
     over = true;
-    window.removeEventListener("pointermove", move, phase);
-    window.removeEventListener("pointerup", up, phase);
-    window.removeEventListener("pointercancel", lost, phase);
-    window.removeEventListener("blur", blur);
-    document.removeEventListener("visibilitychange", hidden);
+    win.removeEventListener("pointermove", move, phase);
+    win.removeEventListener("pointerup", up, phase);
+    win.removeEventListener("pointercancel", lost, phase);
+    win.removeEventListener("blur", blur);
+    doc.removeEventListener("visibilitychange", hidden);
     el?.removeEventListener("lostpointercapture", lost as EventListener);
     try {
       if (el?.hasPointerCapture(id)) el.releasePointerCapture(id);
@@ -60,11 +74,11 @@ export function holdPointer(down: PointerEvent | { pointerId: number; target: Ev
   } catch {
     /* see above */
   }
-  window.addEventListener("pointermove", move, phase);
-  window.addEventListener("pointerup", up, phase);
-  window.addEventListener("pointercancel", lost, phase);
-  window.addEventListener("blur", blur);
-  document.addEventListener("visibilitychange", hidden);
+  win.addEventListener("pointermove", move, phase);
+  win.addEventListener("pointerup", up, phase);
+  win.addEventListener("pointercancel", lost, phase);
+  win.addEventListener("blur", blur);
+  doc.addEventListener("visibilitychange", hidden);
   el?.addEventListener("lostpointercapture", lost as EventListener);
   return { cancel: () => finish(null) };
 }
