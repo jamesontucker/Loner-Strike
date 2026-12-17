@@ -164,7 +164,7 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
       enabled: false, supported: true, model: "loner-chatty-light-v5", download: null,
       choice: { current: pc ? "full" : "light", tiers: [
         { tier: "light", model: "loner-chatty-light-v5", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
-        { tier: "full", model: "loner-chatty-full-v5", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
+        { tier: "full", model: "loner-chatty-full-v6", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
       ] },
     },
     orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },

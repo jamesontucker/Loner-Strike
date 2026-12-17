@@ -472,12 +472,12 @@ mod tests {
     fn removing_the_runtime_keeps_the_models_folder() {
         let d = std::env::temp_dir().join(format!("ls-runtime-rm-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
-        for f in ["models/loner-chatty-full-v5.gguf.part", "llama.cpp-b1/llama-server", "llama.cpp-b1.unpacking/x", "download/llama.zip.part"] {
+        for f in ["models/loner-chatty-full-v6.gguf.part", "llama.cpp-b1/llama-server", "llama.cpp-b1.unpacking/x", "download/llama.zip.part"] {
             std::fs::create_dir_all(d.join(f).parent().unwrap()).unwrap();
             std::fs::write(d.join(f), b"x").unwrap();
         }
         remove_runtime_in(&d);
-        assert!(d.join("models/loner-chatty-full-v5.gguf.part").is_file());
+        assert!(d.join("models/loner-chatty-full-v6.gguf.part").is_file());
         assert!(!d.join("llama.cpp-b1").exists() && !d.join("llama.cpp-b1.unpacking").exists() && !d.join("download").exists());
         let _ = std::fs::remove_dir_all(&d);
     }
@@ -492,7 +492,7 @@ mod tests {
         assert_eq!(threads(light, 32), (2, 4));
         assert_eq!(threads(light, 16), (2, 4));
         // Full: 4 and 8 on 16+, less on smaller machines
-        let full = catalog::model("loner-chatty-full-v5").unwrap();
+        let full = catalog::model("loner-chatty-full-v6").unwrap();
         assert_eq!(threads(full, 32), (4, 8));
         assert_eq!(threads(full, 16), (4, 8));
         assert_eq!(threads(full, 12), (4, 6));
@@ -511,7 +511,7 @@ mod tests {
     fn the_model_goes_on_the_card_only_beside_everything_else() {
         let gb = 1024 * MB;
         let light = catalog::model("loner-chatty-light-v5").unwrap().size;
-        let full = catalog::model("loner-chatty-full-v5").unwrap().size;
+        let full = catalog::model("loner-chatty-full-v6").unwrap().size;
         let (small, big) = (crate::orders::SMALL.bytes, crate::orders::BIG.bytes);
         // the measured PC: 11 GB, live lines, the big order model and speech on the card, Full too
         assert!(fits_card(full, 11 * gb, true, big, true));

@@ -572,7 +572,8 @@ pub fn sampling(lang: &str) -> (f64, f64) {
 /// How sure Loner-Strike's model has to be of a reply in a language for it to be said: its tokens' mean log
 /// chance at least `mean`, at most `low` of them below e^-3 (a word it had to guess), at most `words` words. Fit on
 /// the Full model's judged replies, 2026-12-16 (about 10% or fewer broken ones let through, every language but
-/// Ukrainian and Polish keeping well over half of the good ones); the rest get the written line.
+/// Ukrainian and Polish keeping well over half of the good ones), refit for Full v6 on 2026-12-17 (stricter judges: per
+/// language no more broken ones than v5 let through, most good ones kept); the rest get the written line.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Sure {
     pub mean: f64,
@@ -583,15 +584,16 @@ pub struct Sure {
 pub fn sure(lang: &str) -> Sure {
     let s = |mean, low, words| Sure { mean, low, words };
     match super::lang::code(lang).unwrap_or("en") {
-        // (English and Chinese read sound nearly always: only the clearly unsure go)
+        // (Full v6, 2026-12-17: refit on its blind-judged replies so that no language lets more broken ones through than
+        // v5 did with its bars, keeping the most good ones; see HANDOVER-integration.md, Full v6. English as before)
         "en" => s(-2.2, 0.3, 30),
-        "zh-CN" | "zh-TW" => s(-2.2, 0.3, 30),
-        "de" => s(-1.3, 0.15, 30),
-        "es" => s(-1.4, 0.15, 30),
-        "pt-BR" | "pt-PT" => s(-1.4, 0.2, 30),
-        "ru" => s(-1.3, 0.15, 30),
-        // (the model's Ukrainian and Polish are often broken even when it's sure of them: only its surest, and short
-        // ones, where it writes them well)
+        "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
+        "de" => s(-1.2, 0.15, 30),
+        "es" => s(-1.3, 0.15, 30),
+        "pt-BR" | "pt-PT" => s(-1.2, 0.2, 30),
+        "ru" => s(-1.2, 0.15, 30),
+        // (Ukrainian and Polish: much better in v6, but its longer replies there still break, so still short ones only:
+        // 8 words let as many broken ones through as good)
         "uk" => s(-1.1, 0.1, 6),
         "pl" => s(-1.2, 0.3, 6),
         _ => s(-1.3, 0.15, 30),

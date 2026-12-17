@@ -671,7 +671,7 @@ mod tests {
         if m.tier == catalog::Tier::Full {
             assert!(on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 1700 + 70 * 10)));
         } else {
-            assert!(!catalog::model("loner-chatty-full-v5").unwrap().uploaded());
+            assert!(!catalog::model("loner-chatty-full-v6").unwrap().uploaded());
             assert!(!on.contains(FULL_THREADS_SH) && on.contains(&format!("MemoryMax={}M", 900 + 70 * 10)));
         }
         // an old servers.json without the field still loads, and saves without it

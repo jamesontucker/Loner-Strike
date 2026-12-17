@@ -22541,19 +22541,22 @@ bool:model_coherent(bot, const said[], const body[])
 	new Float:mean, Float:low
 	if (!model_sureness(body, mean, low))
 		return true
+	// (the app's smartchat/reply.rs sure(): refit for Full v6, 2026-12-17)
 	new Float:need = -1.3, Float:most = 0.15, maxw = 30
 	new code[8]
 	copy(code, charsmax(code), LS_LANG_DIR[l])
 	if (equal(code, "zh", 2))
 	{
-		need = -2.2
+		need = -1.8
 		most = 0.3
 	}
 	else if (equal(code, "es"))
-		need = -1.4
+		need = -1.3
+	else if (equal(code, "de") || equal(code, "ru"))
+		need = -1.2
 	else if (equal(code, "pt", 2))
 	{
-		need = -1.4
+		need = -1.2
 		most = 0.2
 	}
 	else if (equal(code, "uk"))
