@@ -5,6 +5,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## feat14-120 (integration, 2026-12-16/17): the 2.0 features for the install after the v6 one
 Merged --no-ff: era-mirror-120 b41b756ba -> 669f08b70; skin-recolor-120 7460a88de -> 9afb6dab1; career-regions-120 677ee56d7 -> 3d940f6b9.
+career-locker-120 7b1d2e249 -> fe74b366f (code auto-merged with career-regions in career/mod.rs, save.rs, mcp/routes.rs, career.json,
+types.ts, parts.tsx; only the ledger conflicted; to be proven by the feat14 gate run).
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
