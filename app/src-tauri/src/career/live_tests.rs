@@ -492,7 +492,8 @@ fn the_live_maps_picture_of_a_real_map() {
 fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
     use super::super::regions;
     let mut c = career("c-live-cup");
-    c.league.as_mut().unwrap().level = "full".into();
+    // (the quick model plays the league to the cut; the cups are drawn there)
+    c.league.as_mut().unwrap().level = "quick".into();
     // (your nights until the cups are drawn at the cut)
     for _ in 0..40 {
         if regions::get(&c).is_some() {
@@ -501,7 +502,13 @@ fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
         let Some(n) = c.nights.iter().find(|n| n.state != "done" && matches!(n.kind.as_str(), "match" | "cup" | "lan" | "scrim")).cloned() else { break };
         super::super::finish_night(&mut c, &n, Outcome { score: [16, 9], how: "skip".into(), map: n.map.clone(), ..Default::default() });
     }
-    let (code, g) = regions::world_games(&c).into_iter().find(|(q, f)| *q >= regions::CUP_BASE && f.score.is_none() && f.a != c.clan.id && f.b != c.clan.id).expect("a cup game between two other clans");
+    let (code, mut g) = regions::world_games(&c).into_iter().find(|(q, f)| *q >= regions::CUP_BASE && f.a != c.clan.id && f.b != c.clan.id).expect("a cup game between two other clans");
+    // (as if the hidden server were playing it now)
+    regions::edit(&mut c, code, |f| {
+        f.score = None;
+        f.recording = None;
+    });
+    g.score = None;
     assert_eq!(regions::fixture(&c, code).map(|f| (f.a, f.b)), Some((g.a.clone(), g.b.clone())));
     // the live feed: its clans from its queue entry while it runs
     let mid = season::fixture_match_id(&c, code, 1);

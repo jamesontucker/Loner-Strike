@@ -5,7 +5,7 @@
 // back to 3x when you leave. When it's over: the result, and Replay from its recording.
 import { useState } from "react";
 import { postJson, useActions } from "../../../api";
-import { useT } from "../../../i18n";
+import { useT, type T } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
 import { Crest } from "../art";
 import { Portrait } from "../models";
@@ -23,7 +23,7 @@ const LAN_BASE = 1 << 21;
 /** A match between two other clans by its queue entry: a league fixture, a regional cup's game or a
  *  World Finals game (the world view's), with what the page heads it with */
 export type Game = { q: number; a: string; b: string; map: string; score: [number, number] | null; recording?: string | null; keep?: boolean; head: string };
-export function gameOf(view: View, q: number, t: (k: string, v?: Record<string, unknown>) => string): Game | null {
+export function gameOf(view: View, q: number, t: T): Game | null {
   const c = view.career;
   if (q < CUP_BASE) {
     const f = c.league?.fixtures[q];
