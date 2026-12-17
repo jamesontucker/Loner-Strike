@@ -212,7 +212,18 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
     w.sort();
     g.sort();
     if w != g {
-        let first = w.iter().zip(&g).find(|(x, y)| x != y).map(|(x, y)| format!("{} ({} things) vs {} ({} things)", x.0, x.1.len(), y.0, y.1.len()));
+        let say = |k: &(bool, u64)| -> String {
+            if k.0 {
+                b.brushes.get(&BrushId(k.1)).map(|x| format!("brush {} [{}] at {:?}{}", k.1, textures(x), crate::editor::geom::brush_bounds(x).center(), x.entity.and_then(|e| b.entities.get(&e)).map(|e| format!(" of {}", e.classname())).unwrap_or_default())).unwrap_or(format!("brush {} (unmatched)", k.1))
+            } else {
+                b.entities.get(&EntityId(k.1)).map(|e| format!("entity {} {} {:?}", k.1, e.classname(), e.get("origin"))).unwrap_or(format!("entity {} (unmatched)", k.1))
+            }
+        };
+        let first = w.iter().zip(&g).find(|(x, y)| x != y).map(|(x, y)| {
+            let gone: Vec<String> = x.1.iter().filter(|k| !y.1.contains(k)).take(3).map(say).collect();
+            let new: Vec<String> = y.1.iter().filter(|k| !x.1.contains(k)).take(3).map(say).collect();
+            format!("{} ({} things) vs {} ({} things); expected but not there: {gone:?}; there but not expected: {new:?}", x.0, x.1.len(), y.0, y.1.len())
+        });
         out.push(format!("visgroups differ ({} vs {}): {}", w.len(), g.len(), first.unwrap_or_default()));
     }
     out
