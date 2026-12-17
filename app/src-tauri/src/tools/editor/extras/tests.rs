@@ -1,7 +1,7 @@
 use super::*;
 use crate::editor::geom::{brush_polygons, is_valid};
 use crate::editor::doc::MAX_PICTURE_SIDE;
-use crate::editor::math::v3;
+use crate::editor::math::{v3, Vec3};
 use crate::editor::ops::make_box;
 use crate::tools::editor::tests::T;
 
@@ -266,29 +266,29 @@ async fn stored_pictures_are_only_ever_served_as_real_images() {
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>"#.to_vec();
     let mut polyglot = png(8, 8, false);
     polyglot.extend_from_slice(b"<script>alert(1)</script>");
-    let mut d = crate::tools::editor::starter_map();
-    let cases: Vec<(&str, &str, Vec<u8>)> = vec![
-        ("00000000000000a1", "image/png", html.clone()),   // a page dressed as a picture
-        ("00000000000000a2", "image/jpeg", svg.clone()),   // an SVG dressed as a JPEG
-        ("00000000000000a3", "text/html", png(8, 8, false)), // a real picture with a page's type
-        ("00000000000000a4", "image/svg+xml", svg),
-        ("00000000000000a5", "image/png", polyglot),      // a picture with a script stuck on
-        ("not-a-key<script>", "image/png", png(8, 8, false)),
+    let cases: Vec<(&str, &str, Vec<u8>, bool)> = vec![
+        ("00000000000000a1", "image/png", html.clone(), false),   // a page dressed as a picture
+        ("00000000000000a2", "image/jpeg", svg.clone(), false),   // an SVG dressed as a JPEG
+        ("00000000000000a3", "text/html", png(8, 8, false), true), // a real picture with a page's type
+        ("00000000000000a4", "image/svg+xml", svg, false),
+        ("00000000000000a5", "image/png", polyglot, true),      // a picture with a script stuck on
+        ("not-a-key<script>", "image/png", png(8, 8, false), false),
     ];
-    for (i, (k, mime, bytes)) in cases.iter().enumerate() {
-        d.editor.pictures.insert(k.to_string(), Picture { name: format!("p{i}.png"), mime: mime.to_string(), width: 8, height: 8, data: b64(bytes) });
-        d.editor.backgrounds.push(Background { view: ["top", "front", "side"][i % 3].into(), picture: k.to_string(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
-    }
-    // as a shared project file would bring them
-    let back = MapDocument::from_json(&serde_json::to_string(&d).unwrap()).unwrap();
-    let keys: Vec<&String> = back.editor.pictures.keys().collect();
-    // the page and the SVGs are gone (with their backgrounds); real pictures were written again
-    assert_eq!(keys, vec!["00000000000000a3", "00000000000000a5"], "{keys:?}");
-    assert!(back.editor.backgrounds.iter().all(|b| back.editor.pictures.contains_key(&b.picture)));
-    for p in back.editor.pictures.values() {
-        let (mime, bytes) = p.image_bytes().expect("a real picture");
-        assert_eq!(mime, "image/jpeg");
-        assert!(!String::from_utf8_lossy(&bytes).contains("<script"), "nothing of the file is kept");
+    for (k, mime, bytes, kept) in cases {
+        // as a shared project file would bring it
+        let mut d = crate::tools::editor::starter_map();
+        d.editor.pictures.insert(k.to_string(), Picture { name: "p.png".into(), mime: mime.to_string(), width: 8, height: 8, data: b64(&bytes) });
+        d.editor.backgrounds.push(Background { view: "top".into(), picture: k.to_string(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
+        let back = MapDocument::from_json(&serde_json::to_string(&d).unwrap()).unwrap();
+        assert_eq!(back.editor.pictures.contains_key(k), kept, "{k}");
+        // a dropped picture takes its background with it
+        assert!(back.editor.backgrounds.iter().all(|b| back.editor.pictures.contains_key(&b.picture)));
+        for p in back.editor.pictures.values() {
+            // written again: a real JPEG, nothing of the file kept
+            let (m, out) = p.image_bytes().expect("a real picture");
+            assert_eq!(m, "image/jpeg");
+            assert!(!String::from_utf8_lossy(&out).contains("<script"), "{k}");
+        }
     }
     // the route: whatever is in memory, it serves only a PNG or JPEG matching its bytes, with
     // nosniff and a sandbox; anything else is a 404
@@ -314,4 +314,43 @@ async fn stored_pictures_are_only_ever_served_as_real_images() {
     t.ed.install(crate::tools::editor::starter_map(), "xss_load".into(), None, &[]);
     let r = t.post("/api/tools/editor/background", json!({"view": "top", "action": "load", "data": b64(&html), "name": "evil.html"})).await;
     assert!(r["error"].is_string(), "{r}");
+}
+
+/// Security: a project's backgrounds are checked before any picture is decoded: one per view at
+/// most, only the pictures those use, each no bigger than a picture file may be; a package to
+/// remix brings none at all.
+#[test]
+fn project_pictures_are_bounded_before_decoding() {
+    use crate::editor::doc::{Background, Picture, MAX_PICTURE_FILE};
+    let b64 = |b: &[u8]| base64::engine::general_purpose::STANDARD.encode(b);
+    let mut d = crate::tools::editor::starter_map();
+    let good = Picture { name: "a.png".into(), mime: "image/png".into(), width: 8, height: 8, data: b64(&png(8, 8, false)) };
+    for (i, k) in ["00000000000000c1", "00000000000000c2", "00000000000000c3", "00000000000000c4"].iter().enumerate() {
+        d.editor.pictures.insert(k.to_string(), good.clone());
+        // two for Top: only the first counts
+        let view = ["top", "top", "front", "side"][i];
+        d.editor.backgrounds.push(Background { view: view.into(), picture: k.to_string(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
+    }
+    // a picture no background uses, and garbage in it: never decoded, just gone
+    d.editor.pictures.insert("00000000000000c9".into(), Picture { data: "!".repeat(1000), ..good.clone() });
+    // a background whose picture is bigger than any picture file: dropped unread
+    d.editor.pictures.insert("00000000000000ca".into(), Picture { data: "A".repeat(MAX_PICTURE_FILE / 3 * 4 + 400), ..good.clone() });
+    let text = serde_json::to_string(&d).unwrap();
+    let back = MapDocument::from_json(&text).unwrap();
+    let views: Vec<&str> = back.editor.backgrounds.iter().map(|b| b.view.as_str()).collect();
+    assert_eq!(views, vec!["top", "front", "side"]);
+    let mut keys: Vec<&String> = back.editor.pictures.keys().collect();
+    keys.sort();
+    assert_eq!(keys, vec!["00000000000000c1", "00000000000000c3", "00000000000000c4"]);
+    // a remix (a community package) brings no pictures and no backgrounds
+    let r = MapDocument::from_json_no_pictures(&text).unwrap();
+    assert!(r.editor.pictures.is_empty() && r.editor.backgrounds.is_empty());
+    assert_eq!(r.brushes.len(), d.brushes.len());
+    // an invalid solid with more corners than allowed is read by its planes
+    let mut big = crate::tools::editor::starter_map();
+    let id = *big.brushes.keys().next().unwrap();
+    let faces = big.brushes[&id].faces.len();
+    big.brushes.get_mut(&id).unwrap().shape = Some(vec![vec![v3(0.0, 0.0, 0.0); 100]; faces]);
+    let back = MapDocument::from_json(&serde_json::to_string(&big).unwrap()).unwrap();
+    assert!(back.brushes[&id].shape.is_none());
 }

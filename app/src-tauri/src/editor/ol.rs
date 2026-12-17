@@ -9,10 +9,13 @@ use super::doc::MapDocument;
 use super::rmf::{decode_text, read_jmf, read_rmf};
 
 const OL_HEADER: &[u8] = b"Worldcraft Prefab Library\r\n\x1a";
-/// More prefabs than any library holds.
+/// The most prefabs taken from one library (the library keeps 200 of anyone's own a file too).
+pub const MAX_PREFABS: usize = 200;
+/// More entries than any library holds: refused as damaged.
 const MAX_ENTRIES: usize = 4096;
 
 /// One prefab from a library.
+#[derive(Debug)]
 pub struct LibPrefab {
     pub name: String,
     pub description: String,
@@ -22,6 +25,7 @@ pub struct LibPrefab {
 }
 
 /// What a library held: its prefabs, its own description, and entries that couldn't be read.
+#[derive(Debug)]
 pub struct Library {
     pub description: String,
     pub prefabs: Vec<LibPrefab>,
@@ -52,19 +56,45 @@ pub fn is_library(b: &[u8]) -> bool {
     b.starts_with(OL_HEADER) || b.starts_with(b"JHOL")
 }
 
-/// Reads a Hammer .ol or a J.A.C.K. .jol (by its first bytes).
+/// Reads a Hammer .ol or a J.A.C.K. .jol (by its first bytes) whole (tests; the library takes
+/// them one at a time with `each_prefab`).
 pub fn read_library(b: &[u8]) -> Result<Library, String> {
+    let mut prefabs = Vec::new();
+    let (description, skipped) = each_prefab(b, |p| prefabs.push(p))?;
+    Ok(Library { description, prefabs, skipped })
+}
+
+/// Reads a library's prefabs one at a time, handing each to `take` before the next is read (so
+/// only one is ever held), at most `MAX_PREFABS`. The directory is checked first: every entry
+/// inside the file, none overlapping another, all of them together no bigger than the file.
+/// Returns the library's description and what was skipped.
+pub fn each_prefab(b: &[u8], take: impl FnMut(LibPrefab)) -> Result<(String, Vec<String>), String> {
     if b.starts_with(OL_HEADER) {
-        read_ol(b)
+        read_ol(b, take)
     } else if b.starts_with(b"JHOL") {
-        read_jol(b)
+        read_jol(b, take)
     } else {
         Err(crate::i18n::Msg::new("editor.ol.notALibrary", "That isn't a Hammer (.ol) or J.A.C.K. (.jol) prefab library.").en())
     }
 }
 
+/// Checks a library's spans (offset, length): each inside the file, none overlapping, all
+/// together no bigger than the file.
+fn spans_ok(spans: &[(usize, usize)], file: usize) -> bool {
+    let mut total = 0usize;
+    let mut s: Vec<(usize, usize)> = spans.to_vec();
+    for (o, l) in &s {
+        total = total.saturating_add(*l);
+        if o.checked_add(*l).is_none_or(|end| end > file) || total > file {
+            return false;
+        }
+    }
+    s.sort();
+    s.windows(2).all(|w| w[0].0 + w[0].1 <= w[1].0)
+}
+
 /// A Hammer / Worldcraft .ol.
-pub fn read_ol(b: &[u8]) -> Result<Library, String> {
+fn read_ol(b: &[u8], mut take: impl FnMut(LibPrefab)) -> Result<(String, Vec<String>), String> {
     let at = OL_HEADER.len();
     let version = b.get(at..at + 4).map(|s| f32::from_le_bytes([s[0], s[1], s[2], s[3]])).ok_or_else(|| damaged("Hammer"))?;
     if (version - 0.1).abs() > 0.01 {
@@ -76,25 +106,37 @@ pub fn read_ol(b: &[u8]) -> Result<Library, String> {
         return Err(damaged("Hammer"));
     }
     let description = text_at(b, at + 12, 500).unwrap_or_default();
-    let mut lib = Library { description, prefabs: Vec::new(), skipped: Vec::new() };
+    let mut skipped = Vec::new();
     const ENTRY: usize = 4 + 4 + 31 + 500 + 5;
+    // the directory first, whole: every entry readable and its map inside the file
+    let mut entries = Vec::new();
     for i in 0..n {
-        let e = dir + i * ENTRY;
+        let e = dir.checked_add(i * ENTRY).ok_or_else(|| damaged("Hammer"))?;
         let (Some(off), Some(len), Some(name), Some(desc)) = (u32_at(b, e), u32_at(b, e + 4), text_at(b, e + 8, 31), text_at(b, e + 39, 500)) else {
-            lib.skipped.push(format!("prefab {}: {}", i + 1, damaged("Hammer")));
+            skipped.push(format!("prefab {}: {}", i + 1, damaged("Hammer")));
             break;
         };
+        entries.push((off as usize, len as usize, name, desc));
+    }
+    if !spans_ok(&entries.iter().map(|e| (e.0, e.1)).collect::<Vec<_>>(), b.len()) {
+        return Err(damaged("Hammer"));
+    }
+    if entries.len() > MAX_PREFABS {
+        skipped.push(format!("only the first {MAX_PREFABS} of {} prefabs", entries.len()));
+        entries.truncate(MAX_PREFABS);
+    }
+    for (i, (off, len, name, desc)) in entries.into_iter().enumerate() {
         let name = if name.is_empty() { format!("Prefab {}", i + 1) } else { name };
-        match slice(b, off as usize, len as usize).ok_or_else(|| damaged("Hammer")).and_then(read_rmf) {
-            Ok(im) => lib.prefabs.push(LibPrefab { name, description: desc, doc: im.doc, picture: None }),
-            Err(why) => lib.skipped.push(format!("{name}: {why}")),
+        match slice(b, off, len).ok_or_else(|| damaged("Hammer")).and_then(read_rmf) {
+            Ok(im) => take(LibPrefab { name, description: desc, doc: im.doc, picture: None }),
+            Err(why) => skipped.push(format!("{name}: {why}")),
         }
     }
-    Ok(lib)
+    Ok((description, skipped))
 }
 
 /// A J.A.C.K. .jol.
-pub fn read_jol(b: &[u8]) -> Result<Library, String> {
+fn read_jol(b: &[u8], mut take: impl FnMut(LibPrefab)) -> Result<(String, Vec<String>), String> {
     let h = |k: usize| i32_at(b, 4 + k * 4).ok_or_else(|| damaged("J.A.C.K."));
     if h(0)? != 1 {
         return Err(crate::i18n::Msg::new("editor.ol.jolVersion", "This J.A.C.K. prefab library is version {{version}}; this editor reads version 1.").arg("version", h(0)?).en());
@@ -106,15 +148,15 @@ pub fn read_jol(b: &[u8]) -> Result<Library, String> {
     let (img_off, _img_size) = (h(9)?, h(10)?);
     let str_off = h(11)?;
     let bad = |x: i32| x < 0 || x as usize > b.len();
-    if [entry_len, entry_off, entry_size, map_off, img_off, str_off].into_iter().any(bad) || entry_len < 72 {
+    if [entry_len, entry_off, entry_size, map_off, img_off, str_off].into_iter().any(bad) || entry_len < 72 || entry_off as usize + entry_size as usize > b.len() {
         return Err(damaged("J.A.C.K."));
     }
     // the texts: a count, their offsets (not needed), then each as a length and its characters;
-    // numbered from 1
+    // numbered from 1 (all of them inside the file)
     let mut strings = vec![String::new()];
     let mut at = str_off as usize;
     let count = i32_at(b, at).ok_or_else(|| damaged("J.A.C.K."))?;
-    if count < 0 || count as usize > MAX_ENTRIES * 4 {
+    if count < 0 || count as usize > MAX_ENTRIES * 4 || at + 4 + count as usize * 4 > b.len() {
         return Err(damaged("J.A.C.K."));
     }
     at += 4 + count as usize * 4;
@@ -127,34 +169,54 @@ pub fn read_jol(b: &[u8]) -> Result<Library, String> {
         at += 4 + len as usize;
     }
     let text = |i: i32| strings.get(i.max(0) as usize).cloned().unwrap_or_default();
-    let mut lib = Library { description: text(desc_no), prefabs: Vec::new(), skipped: Vec::new() };
     let n = (entry_size / entry_len) as usize;
     if n > MAX_ENTRIES {
         return Err(damaged("J.A.C.K."));
     }
+    // the directory first, whole: maps and pictures inside the file, none overlapping
+    let mut entries = Vec::new();
+    let (mut maps, mut pics) = (Vec::new(), Vec::new());
     for i in 0..n {
         let e = entry_off as usize + i * entry_len as usize;
         let get = |k: usize| i32_at(b, e + k);
         let (Some(name_no), Some(desc_no), Some(moff), Some(mlen), Some(ioff), Some(ilen)) = (get(0), get(4), get(16), get(20), get(28), get(32)) else {
-            lib.skipped.push(format!("prefab {}: {}", i + 1, damaged("J.A.C.K.")));
-            break;
+            return Err(damaged("J.A.C.K."));
         };
-        let kind = b.get(e + 24..e + 28).unwrap_or_default();
+        if moff < 0 || mlen <= 0 || ioff < 0 || ilen < 0 {
+            return Err(damaged("J.A.C.K."));
+        }
+        let kind = b.get(e + 24..e + 28).unwrap_or_default() == b"JHMF";
+        let m = (map_off as usize + moff as usize, mlen as usize);
+        maps.push(m);
+        let p = (img_off as usize + ioff as usize, ilen as usize);
+        if ilen > 0 {
+            pics.push(p);
+        }
+        entries.push((name_no, desc_no, kind, m, p));
+    }
+    if !spans_ok(&maps, b.len()) || !spans_ok(&pics, b.len()) || maps.iter().chain(&pics).map(|s| s.1).fold(0usize, usize::saturating_add) > b.len() {
+        return Err(damaged("J.A.C.K."));
+    }
+    let mut skipped = Vec::new();
+    if entries.len() > MAX_PREFABS {
+        skipped.push(format!("only the first {MAX_PREFABS} of {} prefabs", entries.len()));
+        entries.truncate(MAX_PREFABS);
+    }
+    for (i, (name_no, desc_no, kind, m, p)) in entries.into_iter().enumerate() {
         let name = Some(text(name_no)).filter(|s| !s.is_empty()).unwrap_or_else(|| format!("Prefab {}", i + 1));
-        if kind != b"JHMF" {
-            lib.skipped.push(format!("{name}: not a J.A.C.K. map inside"));
+        if !kind {
+            skipped.push(format!("{name}: not a J.A.C.K. map inside"));
             continue;
         }
-        let map = (moff >= 0 && mlen > 0).then(|| slice(b, map_off as usize + moff as usize, mlen as usize)).flatten();
-        match map.ok_or_else(|| damaged("J.A.C.K.")).and_then(read_jmf) {
+        match slice(b, m.0, m.1).ok_or_else(|| damaged("J.A.C.K.")).and_then(read_jmf) {
             Ok(im) => {
-                let pic = (ioff >= 0 && ilen > 0).then(|| slice(b, img_off as usize + ioff as usize, ilen as usize)).flatten().filter(|p| p.starts_with(b"\x89PNG") || p.starts_with(b"BM")).map(<[u8]>::to_vec);
-                lib.prefabs.push(LibPrefab { name, description: text(desc_no), doc: im.doc, picture: pic });
+                let pic = slice(b, p.0, p.1).filter(|x| !x.is_empty()).filter(|x| x.starts_with(b"\x89PNG") || x.starts_with(b"BM")).map(<[u8]>::to_vec);
+                take(LibPrefab { name, description: text(desc_no), doc: im.doc, picture: pic });
             }
-            Err(why) => lib.skipped.push(format!("{name}: {why}")),
+            Err(why) => skipped.push(format!("{name}: {why}")),
         }
     }
-    Ok(lib)
+    Ok((text(desc_no), skipped))
 }
 
 /// A Hammer .ol of these prefabs (what Hammer's prefab library writes; the tests build
@@ -258,7 +320,7 @@ mod tests {
         const ENTRY: usize = 4 * 10 + 24 + 8 * 4;
         let mut strings: Vec<String> = vec![desc.to_string()];
         let mut entries = Vec::new();
-        let (mut maps, mut pics) = (Vec::new(), Vec::new());
+        let (mut maps, mut pics): (Vec<u8>, Vec<u8>) = (Vec::new(), Vec::new());
         for (name, d, map, pic) in prefabs {
             strings.push(name.to_string());
             let ni = strings.len() as i32;
@@ -301,6 +363,47 @@ mod tests {
         out.extend(pics);
         out.extend(st);
         out
+    }
+
+    /// Security: a crafted library can't make the reader take more than the file holds: entries
+    /// pointing outside it, overlapping (the same map listed over and over) or adding up to more
+    /// than the file are refused before any map is read; past 200 prefabs the rest are left out.
+    #[test]
+    fn crafted_libraries_are_refused_before_reading() {
+        let a = crate_stack();
+        let bytes = write_ol("x", &[("A", "", &a), ("B", "", &a)]);
+        let dir = u32::from_le_bytes(bytes[OL_HEADER.len() + 4..OL_HEADER.len() + 8].try_into().unwrap()) as usize;
+        const ENTRY: usize = 4 + 4 + 31 + 500 + 5;
+        let put = |b: &mut Vec<u8>, at: usize, v: u32| b[at..at + 4].copy_from_slice(&v.to_le_bytes());
+        // the second entry overlapping the first (the same map twice)
+        let mut overlap = bytes.clone();
+        let first = u32::from_le_bytes(bytes[dir..dir + 4].try_into().unwrap());
+        put(&mut overlap, dir + ENTRY, first + 4);
+        assert!(read_library(&overlap).is_err());
+        // a length past the end of the file
+        let mut long = bytes.clone();
+        put(&mut long, dir + 4, u32::MAX / 2);
+        assert!(read_library(&long).is_err());
+        // 4000 entries all naming the one map: refused at the directory, quickly
+        let mut many = bytes[..dir].to_vec();
+        let (off, len) = (u32::from_le_bytes(bytes[dir..dir + 4].try_into().unwrap()), u32::from_le_bytes(bytes[dir + 4..dir + 8].try_into().unwrap()));
+        let n = 4000u32;
+        put(&mut many, OL_HEADER.len() + 8, n);
+        for _ in 0..n {
+            many.extend_from_slice(&off.to_le_bytes());
+            many.extend_from_slice(&len.to_le_bytes());
+            many.extend(std::iter::repeat_n(0u8, ENTRY - 8));
+        }
+        let t = std::time::Instant::now();
+        assert!(read_library(&many).is_err());
+        assert!(t.elapsed().as_secs() < 2);
+        // 205 real prefabs: the first 200 come, and it says so
+        let list: Vec<(String, MapDocument)> = (0..205).map(|i| (format!("P{i}"), crate_stack())).collect();
+        let refs: Vec<(&str, &str, &MapDocument)> = list.iter().map(|(n, d)| (n.as_str(), "", d)).collect();
+        let mut got = 0;
+        let (_, skipped) = each_prefab(&write_ol("big", &refs), |_| got += 1).unwrap();
+        assert_eq!(got, MAX_PREFABS);
+        assert!(skipped.iter().any(|s| s.contains("first 200")), "{skipped:?}");
     }
 
     #[test]

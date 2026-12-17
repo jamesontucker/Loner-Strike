@@ -276,7 +276,8 @@ fn make_brush(faces: Vec<RawFace>) -> Option<Brush> {
 /// The faces' corners when they make an invalid solid (a face not flat, or not convex), turned
 /// counter-clockwise from outside (Hammer stores them the other way; the volume says which).
 fn invalid_shape(corners: &[Vec<Vec3>]) -> Option<Vec<Vec<Vec3>>> {
-    if corners.len() < 4 || corners.iter().any(|c| c.len() < 3) {
+    // (more than an invalid solid may have: read by its planes, as before)
+    if corners.len() < 4 || corners.iter().any(|c| c.len() < 3) || super::geom::shape_too_big(corners) {
         return None;
     }
     let mut c: Vec<Vec<Vec3>> = corners.to_vec();

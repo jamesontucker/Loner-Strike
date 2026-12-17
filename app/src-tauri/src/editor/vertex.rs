@@ -112,6 +112,9 @@ fn move_vertices_free(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush>
         faces.push(nf);
         loops.push(l);
     }
+    if super::geom::shape_too_big(&loops) {
+        return Err(crate::i18n::Msg::new("editor.triangulate.tooBig", "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).").arg("faces", &super::geom::MAX_SHAPE_FACES).arg("corners", &super::geom::MAX_SHAPE_CORNERS).en());
+    }
     if loops.len() < 4 || polygons_volume(&loops) < 1e-3 {
         return Err(crate::i18n::Msg::new("editor.ops.thatWouldFlattenTheBrush", "That would flatten the brush.").en().into());
     }

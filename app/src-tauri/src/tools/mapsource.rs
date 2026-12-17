@@ -227,7 +227,8 @@ pub fn read_package(src: &Path) -> Result<(MapDocument, Option<(String, Vec<u8>)
     }
     let Some(project) = project else { return refuse("it has no project (.lsmap).") };
     let text = std::fs::read_to_string(&project).map_err(|_| crate::i18n::Msg::new("tools.mapsource.mapsEditableSourceCant", "This map's editable source can't be used: its project isn't text.").en())?;
-    let mut doc = MapDocument::from_json(&text).map_err(|e| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant", "This map's editable source can't be used: {{reason}}").arg("reason", &e).en())?;
+    // (2.0: a package's background pictures are left out before anything decodes them)
+    let mut doc = MapDocument::from_json_no_pictures(&text).map_err(|e| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant", "This map's editable source can't be used: {{reason}}").arg("reason", &e).en())?;
     // (nothing from the package may point outside: no FGD path, no WAD folder, no UNC share)
     sanitize(&mut doc);
     if doc.brushes.len() > MAX_BRUSHES || doc.entities.len() > MAX_ENTITIES {

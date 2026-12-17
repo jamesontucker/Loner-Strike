@@ -476,9 +476,18 @@ impl MapDocument {
     /// one that isn't a real picture, or has a key this editor doesn't make, is dropped with the
     /// backgrounds that show it. Run when a project is read.
     pub fn sanitize_pictures(&mut self) {
+        // (one background per view at most, and only the pictures they use)
+        let mut views: Vec<String> = Vec::new();
+        self.editor.backgrounds.retain(|b| {
+            let ok = ["top", "front", "side"].contains(&b.view.as_str()) && !views.contains(&b.view);
+            if ok {
+                views.push(b.view.clone());
+            }
+            ok
+        });
         let old = std::mem::take(&mut self.editor.pictures);
         for (k, p) in old {
-            if !valid_picture_key(&k) {
+            if !valid_picture_key(&k) || !self.editor.backgrounds.iter().any(|b| b.picture == k) || p.data.len() > MAX_PICTURE_FILE / 3 * 4 + 4 {
                 continue;
             }
             use base64::Engine;
@@ -591,13 +600,50 @@ impl MapDocument {
     }
 
     pub fn from_json(s: &str) -> Result<MapDocument, String> {
-        let raw: serde_json::Value = serde_json::from_str(s).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsntValid", "This project file isn't valid JSON: {{reason}}").arg("reason", &e).en())?;
+        Self::from_json_with(s, true)
+    }
+
+    /// 2.0: a project from somewhere else (a community package to remix, projects read only for
+    /// their entities): its background pictures aren't even decoded, just left out.
+    pub fn from_json_no_pictures(s: &str) -> Result<MapDocument, String> {
+        Self::from_json_with(s, false)
+    }
+
+    fn from_json_with(s: &str, pictures: bool) -> Result<MapDocument, String> {
+        let mut raw: serde_json::Value = serde_json::from_str(s).map_err(|e| crate::i18n::Msg::new("editor.doc.thisProjectFileIsntValid", "This project file isn't valid JSON: {{reason}}").arg("reason", &e).en())?;
         let version = raw.get("version").and_then(|v| v.as_u64()).unwrap_or(0);
         if version == 0 {
             return Err(crate::i18n::Msg::new("editor.doc.thisDoesntLookLikeA", "This doesn't look like a Loner-Strike map project.").en().into());
         }
         if version > DOC_VERSION as u64 {
             return Err(crate::compat::newer("map project", raw.get("saved_by").and_then(|v| v.as_str())));
+        }
+        // 2.0: the background pictures, before anything is built from them: the backgrounds
+        // checked (at most one per view), only the pictures those use kept (none when not wanted),
+        // and each one's size checked before it's decoded (`sanitize_pictures` does that)
+        if let Some(ed) = raw.get_mut("editor").and_then(|e| e.as_object_mut()) {
+            if !pictures {
+                ed.remove("pictures");
+                ed.remove("backgrounds");
+            } else {
+                let mut views: Vec<String> = Vec::new();
+                let mut used: Vec<String> = Vec::new();
+                if let Some(list) = ed.get_mut("backgrounds").and_then(|b| b.as_array_mut()) {
+                    list.retain(|b| {
+                        let view = b.get("view").and_then(|v| v.as_str()).unwrap_or("");
+                        let pic = b.get("picture").and_then(|v| v.as_str()).unwrap_or("");
+                        let ok = ["top", "front", "side"].contains(&view) && !views.iter().any(|v| v == view) && valid_picture_key(pic);
+                        if ok {
+                            views.push(view.to_string());
+                            used.push(pic.to_string());
+                        }
+                        ok
+                    });
+                }
+                if let Some(p) = ed.get_mut("pictures").and_then(|p| p.as_object_mut()) {
+                    p.retain(|k, v| used.contains(k) && v.get("data").and_then(|d| d.as_str()).is_some_and(|d| d.len() <= MAX_PICTURE_FILE / 3 * 4 + 4));
+                }
+            }
         }
         // Older versions would be upgraded here, one step at a time.
         let mut doc: MapDocument =
@@ -614,6 +660,13 @@ impl MapDocument {
             .unwrap_or(0);
         doc.next_id = doc.next_id.max(max_id + 1);
         doc.sanitize_pictures();
+        // 2.0: an invalid solid's corners must match its faces and stay within the limits
+        // (else it's read by its planes, as a .map would be)
+        for b in doc.brushes.values_mut() {
+            if b.shape.as_ref().is_some_and(|s| s.len() != b.faces.len() || super::geom::shape_too_big(s) || s.iter().flatten().any(|p| !p.is_finite())) {
+                b.shape = None;
+            }
+        }
         Ok(doc)
     }
 }

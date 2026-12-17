@@ -299,6 +299,19 @@ pub fn off_flat(poly: &[Vec3]) -> f64 {
     }
 }
 
+/// 2.0: the most an invalid solid may have (checked before any work on one, and when one is
+/// read from a file): the compilers' own 128 sides a brush, 64 corners a face, 512 in all. Real
+/// maps' biggest brushes have 19 faces of up to 16 corners (96 in all; TWHL vault 6398 and the
+/// ReGameDLL test map), so nothing a mapper made is refused.
+pub const MAX_SHAPE_FACES: usize = 128;
+pub const MAX_FACE_CORNERS: usize = 64;
+pub const MAX_SHAPE_CORNERS: usize = 512;
+
+/// Whether face corners are more than an invalid solid may have.
+pub fn shape_too_big(faces: &[Polygon]) -> bool {
+    faces.len() > MAX_SHAPE_FACES || faces.iter().any(|f| f.len() > MAX_FACE_CORNERS) || faces.iter().map(Vec::len).sum::<usize>() > MAX_SHAPE_CORNERS
+}
+
 /// What makes a set of face corners an invalid solid: a face that isn't flat, or a solid that
 /// isn't convex (a corner in front of a face's plane). None for a valid convex shape.
 pub fn shape_problem(faces: &[Polygon]) -> Option<BrushProblem> {

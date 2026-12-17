@@ -3173,7 +3173,7 @@ fn users_here(game_dir: &Path) -> (Vec<(String, Vec<String>)>, Vec<(String, Stri
     let mut maps: Vec<(String, Vec<String>)> = Vec::new();
     for p in super::editor::recent_projects().into_iter().take(200) {
         let Ok(text) = crate::caps::read_text(&p, "map project", 64 << 20) else { continue };
-        let Ok(doc) = crate::editor::doc::MapDocument::from_json(&text) else { continue };
+        let Ok(doc) = crate::editor::doc::MapDocument::from_json_no_pictures(&text) else { continue };
         let name = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
         let types: Vec<String> = doc.entities.values().flat_map(|e| entity_types(e.classname(), &|k| e.get(k).map(String::from))).collect();
         maps.push((name, types));

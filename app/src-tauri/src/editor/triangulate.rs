@@ -17,7 +17,7 @@
 //! rebuilt from its corners the same way.
 
 use super::doc::{Brush, Face, TexAlign};
-use super::geom::{brush_polygons, brush_vertices, brush_volume, convex_hull_planes, polygon_plane, polygons_volume};
+use super::geom::{brush_bounds, brush_polygons, brush_vertices, brush_volume, off_flat, polygon_plane, polygons_volume, shape_too_big, FLAT_EPS, MAX_SHAPE_CORNERS, MAX_SHAPE_FACES};
 use super::math::{Plane, Vec3};
 use super::ops::{brush_from_planes, clip, OpResult};
 use super::texture::world_aligned;
@@ -27,7 +27,10 @@ const EPS: f64 = 0.01;
 /// A piece smaller than this (cubic units) is a sliver from rounding, not part of the solid.
 const MIN_PIECE: f64 = 0.5;
 /// More pieces than this: the shape is a tangle, not something vertex editing made.
-const MAX_PIECES: usize = 256;
+const MAX_PIECES: usize = 64;
+/// How many cells the cutting may look at in all (a shape within the size limits needs far
+/// fewer; a crafted one stops here with a message instead of running on).
+const CELL_BUDGET: usize = 4096;
 /// Far past the GoldSrc world: a "corner" out here means the brush isn't closed.
 const FAR: f64 = 32768.0;
 
@@ -95,8 +98,10 @@ fn face_triangles(poly: &[Vec3]) -> Vec<[usize; 3]> {
         out.push([ring[0], ring[1], ring[2]]);
     }
     // turn concave folds convex: two triangles sharing an inner edge (a, b), the other's far
-    // corner in front of this one's plane, swapped for the edge between the far corners
-    for _ in 0..n * 4 {
+    // corner in front of this one's plane, swapped for the edge between the far corners (a flat
+    // face has no folds)
+    let flips = if off_flat(poly) > FLAT_EPS { n } else { 0 };
+    for _ in 0..flips {
         let mut flipped = false;
         'pairs: for i in 0..out.len() {
             for j in i + 1..out.len() {
@@ -135,6 +140,10 @@ fn face_triangles(poly: &[Vec3]) -> Vec<[usize; 3]> {
 /// The brush's surface as triangles facing out, and the corners' list.
 fn surface(b: &Brush) -> OpResult<Vec<Tri>> {
     let polys = brush_polygons(b);
+    // (the size checked before any work: a crafted shape can't make this run on)
+    if shape_too_big(&polys) {
+        return Err(too_big());
+    }
     let mut tris = Vec::new();
     for (i, poly) in polys.iter().enumerate() {
         for t in face_triangles(poly) {
@@ -161,6 +170,14 @@ fn surface(b: &Brush) -> OpResult<Vec<Tri>> {
         }
     }
     Ok(tris)
+}
+
+fn too_big() -> String {
+    crate::i18n::Msg::new("editor.triangulate.tooBig", "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).").arg("faces", &MAX_SHAPE_FACES).arg("corners", &MAX_SHAPE_CORNERS).en()
+}
+
+fn tangled() -> String {
+    crate::i18n::Msg::new("editor.triangulate.tooTangled", "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it.").en()
 }
 
 /// How many times the surface winds round a point: about 1 inside, 0 outside (the solid
@@ -208,11 +225,12 @@ fn cell_planes(b: &Brush) -> Vec<Plane> {
 }
 
 /// Cut `cell` along the surface's planes until no face of the solid runs through a piece; keep
-/// the pieces inside.
-fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Vec<Brush>, depth: usize) -> OpResult<()> {
-    if out.len() > MAX_PIECES || depth > 200 {
-        return Err(crate::i18n::Msg::new("editor.triangulate.tooTangled", "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it.").en().into());
+/// the pieces inside. `budget`: cells left to look at, shared by the whole cut.
+fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Vec<Brush>, budget: &mut usize) -> OpResult<()> {
+    if *budget == 0 || out.len() > MAX_PIECES {
+        return Err(tangled());
     }
+    *budget -= 1;
     let cp = cell_planes(&cell);
     let verts = brush_vertices(&cell);
     // the plane with the most of the solid's faces running through this piece
@@ -247,11 +265,33 @@ fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Ve
             let tex = cell.faces.first().map(|f| f.texture.clone()).unwrap_or_default();
             let (back, front) = clip(&cell, pl, &tex);
             for piece in [back, front].into_iter().flatten() {
-                split(piece, tris, planes, out, depth + 1)?;
+                split(piece, tris, planes, out, budget)?;
             }
             Ok(())
         }
     }
+}
+
+/// Two touching convex pieces as one, when that's still convex: they lie on two sides of one
+/// plane, and every corner of each is behind every other plane of the other (then the union is
+/// exactly those other planes). None otherwise.
+fn join(a: &Brush, b: &Brush) -> Option<Vec<Plane>> {
+    let (pa, pb) = (cell_planes(a), cell_planes(b));
+    let same = |p: &Plane, q: &Plane| p.normal.dot(q.normal) > 1.0 - 1e-6 && (p.dist - q.dist).abs() < EPS;
+    let shared = pa.iter().find(|p| pb.iter().any(|q| same(&q.flipped(), p)))?;
+    let (va, vb) = (brush_vertices(a), brush_vertices(b));
+    let others_a: Vec<Plane> = pa.iter().filter(|p| !same(p, shared)).copied().collect();
+    let others_b: Vec<Plane> = pb.iter().filter(|q| !same(&q.flipped(), shared)).copied().collect();
+    if vb.iter().any(|v| others_a.iter().any(|p| p.distance(*v) > EPS)) || va.iter().any(|v| others_b.iter().any(|q| q.distance(*v) > EPS)) {
+        return None;
+    }
+    let mut out = others_a;
+    for q in others_b {
+        if !out.iter().any(|p| same(p, &q)) {
+            out.push(q);
+        }
+    }
+    Some(out)
 }
 
 /// The texture and alignment for a face of a piece: the face of the solid it lies on, else
@@ -278,36 +318,36 @@ fn style(b: &Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], pl: &Plane) ->
 pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
     let tris = surface(b)?;
     let planes = surface_planes(&tris);
-    let all: Vec<Vec3> = tris.iter().flat_map(|t| t.p).collect();
-    let hull = convex_hull_planes(&all);
-    if hull.len() < 4 {
-        return Err(crate::i18n::Msg::new("editor.triangulate.flat", "It's flat: there's nothing inside to make brushes of.").en().into());
+    // the solid's box to start from (cut down to the solid by its own faces' planes)
+    let mut bb = crate::editor::math::Bounds::empty();
+    for t in &tris {
+        for p in t.p {
+            bb.add(p);
+        }
+    }
+    let s = bb.size();
+    if s.x < EPS || s.y < EPS || s.z < EPS {
+        return Err(crate::i18n::Msg::new("editor.triangulate.flat", "It's flat: there's nothing inside to make brushes of.").en());
     }
     let restyle = |pl: &Plane| style(b, &tris, &planes, pl);
-    let start = brush_from_planes(&hull, restyle)?;
+    let start = brush_from_planes(&super::geom::box_planes(bb.min, bb.max), restyle)?;
     let mut pieces = Vec::new();
-    split(start, &tris, &planes, &mut pieces, 0)?;
+    let mut budget = CELL_BUDGET;
+    split(start, &tris, &planes, &mut pieces, &mut budget)?;
     if pieces.is_empty() {
-        return Err(crate::i18n::Msg::new("editor.triangulate.nothingToBuildFrom", "There's no closed shape left to build brushes from.").en().into());
+        return Err(crate::i18n::Msg::new("editor.triangulate.nothingToBuildFrom", "There's no closed shape left to build brushes from.").en());
     }
-    // join pieces whose union is convex (the hull holds nothing more than the two)
-    let mut vols: Vec<f64> = pieces.iter().map(brush_volume).collect();
+    // join touching pieces whose union is convex, until none can be
     loop {
         let mut joined = false;
         'outer: for i in 0..pieces.len() {
             for j in i + 1..pieces.len() {
-                let pts: Vec<Vec3> = brush_vertices(&pieces[i]).into_iter().chain(brush_vertices(&pieces[j])).collect();
-                let hp = convex_hull_planes(&pts);
-                let Ok(h) = brush_from_planes(&hp, restyle) else { continue };
-                let hv = brush_volume(&h);
-                if (hv - vols[i] - vols[j]).abs() <= 1e-4 * hv.max(1.0) + 0.05 {
-                    pieces[i] = h;
-                    vols[i] = hv;
-                    pieces.remove(j);
-                    vols.remove(j);
-                    joined = true;
-                    break 'outer;
-                }
+                let Some(pl) = join(&pieces[i], &pieces[j]) else { continue };
+                let Ok(h) = brush_from_planes(&pl, restyle) else { continue };
+                pieces[i] = h;
+                pieces.remove(j);
+                joined = true;
+                break 'outer;
             }
         }
         if !joined {
@@ -316,13 +356,13 @@ pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
     }
     // the pieces fill what the solid did
     let want = polygons_volume(&brush_polygons(b));
-    let got: f64 = vols.iter().sum();
+    let got: f64 = pieces.iter().map(brush_volume).sum();
     if want > 0.0 && (got - want).abs() > 0.01 * want + 1.0 {
-        return Err(crate::i18n::Msg::new("editor.triangulate.tooTangled", "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it.").en().into());
+        return Err(tangled());
     }
     let mut out = Vec::with_capacity(pieces.len());
     for p in pieces {
-        // every face from the solid it lies on (the hull's and the cuts' faces were placeholders)
+        // every face from the solid it lies on (the box's and the cuts' faces were placeholders)
         let pl: Vec<Plane> = cell_planes(&p);
         let mut nb = brush_from_planes(&pl, restyle)?;
         nb.entity = b.entity;
@@ -334,10 +374,16 @@ pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
     Ok(out)
 }
 
-/// Whether Triangulate can fix this brush (an invalid solid, or broken planes round a closed
-/// shape), for the Checks' one-click fix.
+/// Whether Triangulate is the fix to offer for this broken brush (the Checks ask it for every
+/// broken brush on every run, so it's cheap: the fix itself says when a shape can't be split):
+/// an invalid solid within the size limits, or broken planes round a closed shape.
 pub fn can_fix(b: &Brush) -> bool {
-    triangulate(b).is_ok()
+    let polys = brush_polygons(b);
+    if shape_too_big(&polys) {
+        return false;
+    }
+    let real: Vec<&Vec<Vec3>> = polys.iter().filter(|p| p.len() >= 3).collect();
+    real.len() >= 4 && real.iter().all(|p| p.iter().all(|q| q.abs().max_elem() < FAR)) && polygons_volume(&polys) >= MIN_PIECE
 }
 
 #[cfg(test)]
@@ -440,6 +486,36 @@ mod tests {
         open.faces.pop();
         assert!(triangulate(&open).is_err());
         assert!(!can_fix(&open));
+    }
+
+    /// Security: a crafted invalid solid (too many faces or corners) is refused at once with a
+    /// message, never worked on; a tangle stops at the cell budget.
+    #[test]
+    fn oversized_and_tangled_shapes_are_refused_quickly() {
+        let start = std::time::Instant::now();
+        // 200 faces
+        let mut b = make_box(Vec3::ZERO, v3(64.0, 64.0, 64.0), "X");
+        let tri = vec![v3(0.0, 0.0, 0.0), v3(1.0, 0.0, 0.0), v3(0.0, 1.0, 0.0)];
+        b.faces = (0..200).map(|_| b.faces[0].clone()).collect();
+        b.shape = Some(vec![tri.clone(); 200]);
+        assert!(triangulate(&b).unwrap_err().contains("too many"));
+        assert!(!can_fix(&b));
+        // one face of 100 corners
+        let ring: Vec<Vec3> = (0..100).map(|i| v3((i as f64 * 0.0628).cos() * 64.0, (i as f64 * 0.0628).sin() * 64.0, 0.0)).collect();
+        let mut c = make_box(Vec3::ZERO, v3(64.0, 64.0, 64.0), "X");
+        c.shape = Some(vec![ring.clone(), tri.clone(), tri.clone(), tri.clone(), tri.clone(), tri.clone()]);
+        assert!(triangulate(&c).unwrap_err().contains("too many"));
+        // crossing faces (a self-intersecting tangle within the limits): refused, not hung
+        let mut d = make_box(Vec3::ZERO, v3(64.0, 64.0, 64.0), "X");
+        let mut s = brush_polygons(&d);
+        for (k, l) in s.iter_mut().enumerate() {
+            for p in l.iter_mut() {
+                *p = *p + v3(((k * 37) % 11) as f64 * 9.0, ((k * 53) % 7) as f64 * 13.0, -((k * 29) % 5) as f64 * 17.0);
+            }
+        }
+        d.shape = Some(s);
+        let _ = triangulate(&d);
+        assert!(start.elapsed().as_secs() < 20, "{:?}", start.elapsed());
     }
 
     #[test]

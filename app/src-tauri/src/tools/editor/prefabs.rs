@@ -394,33 +394,18 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
         return Ok(());
     }
     let Ok(bytes) = std::fs::read(p) else { return Ok(()) };
-    let mut items: Vec<(String, String, crate::editor::doc::MapDocument, Option<Vec<u8>>)> = Vec::new();
     let tag = prefab::clean_text(&stem.replace(['_', '-'], " "), 24);
-    if crate::editor::ol::is_library(&bytes) {
-        match crate::editor::ol::read_library(&bytes) {
-            Ok(l) => {
-                got.skipped.extend(l.skipped.into_iter().map(|s| format!("{stem}: {s}")));
-                items.extend(l.prefabs.into_iter().map(|x| (x.name, x.description, x.doc, x.picture)));
-            }
-            Err(e) => {
-                got.skipped.push(format!("{stem}: {e}"));
-                return Ok(());
-            }
+    // each prefab made one of yours and saved before the next is read (only one held at a time)
+    let mut failed: Option<String> = None;
+    let mut add = |name: String, desc: String, doc: crate::editor::doc::MapDocument, picture: Option<Vec<u8>>, got: &mut Installed| {
+        if failed.is_some() {
+            return;
         }
-    } else {
-        let im = if bytes.starts_with(b"JHMF") { crate::editor::rmf::read_jmf(&bytes) } else { crate::editor::rmf::read_rmf(&bytes) };
-        match im {
-            Ok(i) => items.push((stem.clone(), String::new(), i.doc, None)),
-            Err(e) => {
-                got.skipped.push(format!("{stem}: {e}"));
-                return Ok(());
+        if got.prefabs.len() >= crate::editor::ol::MAX_PREFABS {
+            if !got.skipped.iter().any(|s| s.starts_with(&format!("{stem}: only"))) {
+                got.skipped.push(format!("{stem}: only the first {} prefabs were added", crate::editor::ol::MAX_PREFABS));
             }
-        }
-    }
-    for (name, desc, doc, picture) in items {
-        if got.prefabs.len() >= 200 {
-            got.skipped.push(format!("{stem}: only the first 200 prefabs were added"));
-            break;
+            return;
         }
         match prefab::from_other(doc, &name, &desc) {
             Ok((frag, mut meta, fixed)) => {
@@ -440,14 +425,39 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
                     img.to_rgba8().write_to(&mut out, image::ImageFormat::Png).ok()?;
                     Some(out.into_inner())
                 }).filter(|b| prefab::check_png(b).is_ok());
-                let id = save(lib, &frag, &meta, png.as_deref())?;
-                got.prefabs.push(meta.name.clone());
-                got.ids.push(id);
+                match save(lib, &frag, &meta, png.as_deref()) {
+                    Ok(id) => {
+                        got.prefabs.push(meta.name.clone());
+                        got.ids.push(id);
+                    }
+                    Err(e) => failed = Some(e),
+                }
             }
             Err(e) => got.skipped.push(format!("{name}: {e}")),
         }
+    };
+    if crate::editor::ol::is_library(&bytes) {
+        let mut pending: Vec<String> = Vec::new();
+        let r = {
+            let got_ref = &mut *got;
+            crate::editor::ol::each_prefab(&bytes, |x| add(x.name, x.description, x.doc, x.picture, got_ref))
+        };
+        match r {
+            Ok((_, skipped)) => pending.extend(skipped.into_iter().map(|s| format!("{stem}: {s}"))),
+            Err(e) => pending.push(format!("{stem}: {e}")),
+        }
+        got.skipped.extend(pending);
+    } else {
+        let im = if bytes.starts_with(b"JHMF") { crate::editor::rmf::read_jmf(&bytes) } else { crate::editor::rmf::read_rmf(&bytes) };
+        match im {
+            Ok(i) => add(stem.clone(), String::new(), i.doc, None, got),
+            Err(e) => got.skipped.push(format!("{stem}: {e}")),
+        }
     }
-    Ok(())
+    match failed {
+        Some(e) => Err(e),
+        None => Ok(()),
+    }
 }
 
 /// Copies a package's WADs into the game folder, never over a file that's there.
