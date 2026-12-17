@@ -39,6 +39,9 @@ additions both kept, checked piece by piece), types.ts View (both sides' fields)
 HalfTimeNotes inside it after CallBox). tsc 0 on the merged head (PC, S:\ls-agents\integration\feat14).
 editor-extras-120 47d43815f -> merged (playwright.config.ts: WebKit list takes both skin-recolor-part and editor-extras specs).
 Its sky box fix 63316e87a also went to cut13-120 alone (skyfix-120 -> c5293c6a4, test as editor-parity 5b). **Gate run: full cargo.**
+career-live2-120 01ceff58a (cup and World Finals games live, watch speed, half-time notes placement) -> clean merge. Known: 22 Chromium
+failures in career.spec / career-week also on a clean 06b9d63f1 (result page, World Finals, round boxes, Relaxed/Standard, role, practice,
+coach why): the locker agent fixes them on feat14 (a tip to come).
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
