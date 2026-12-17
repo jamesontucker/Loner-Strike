@@ -446,7 +446,7 @@
     "mapGot": "{{map}} is in. Starting the night…",
     "mapGetFailed": "Couldn't download {{map}} ({{reason}}).",
     "mapGetSlow": "{{map}} is taking too long to download.",
-    "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or GameBanana is down). Play tonight on {{instead}} instead? The night says so afterward.",
+    "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or both GameBanana and our backup copy failed). Play tonight on {{instead}} instead? The night says so afterward.",
     "mapInsteadOk": "Play on {{map}}",
     "mapWas": "Instead of {{was}}, which couldn't be downloaded"
   },

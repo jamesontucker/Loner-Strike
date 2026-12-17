@@ -3,14 +3,17 @@
 //! The year's pools (era.rs) and the World Finals' (worlds.rs) are the stock maps plus the 1.6
 //! era's competition maps, which are core content: setup's core-funmaps step downloads them
 //! from GameBanana with the rest of the fun and popular maps (catalog/funmaps.json), unchanged,
-//! and the nav pack (navpack.rs) puts their bot navs next to them. Condition Zero plays them
+//! and the nav pack (navpack.rs) puts their bot navs next to them. When GameBanana can't send one
+//! (down, the file removed or changed), the map store takes the same file from its backup copy on
+//! Loner-Strike's download server (gamebanana.rs `Mirrored`), checked by its SHA-256 either way. Condition Zero plays them
 //! from cstrike/maps (its fallback_dir); it has its own _cz versions of only dust, dust2,
 //! inferno, aztec and cbble (mod.rs `map_for`), and plays nuke and train from cstrike with
 //! Valve's own Condition Zero navs.
 //!
 //! A night never starts on a map that isn't there: `check` says so first, `fetch` downloads it
 //! again (the map store's job, with its progress at /api/gb/jobs), and when it can't be had
-//! (offline, GameBanana down) `instead` is the stock map the night is played on, said so.
+//! (offline, or neither GameBanana nor the backup copy can send it) `instead` is the stock map the
+//! night is played on, said so.
 
 use crate::game::Game;
 use std::collections::HashMap;
@@ -38,8 +41,8 @@ pub struct EraMap {
 
 /// Every non-stock map in Career's pools (CREDITS.md has the same list with the terms).
 pub const ERA_MAPS: &[EraMap] = &[
-    EraMap { name: "de_cpl_mill", mod_id: 83491, file_id: 317605, pick: true, bsp: 3683868, sha256: "2e4fa701b75cab18a54e2010a07372a241b9fefdd18ebd071d2b34873d9d6898", by: "unknown (GameBanana names no author)", instead: "de_train" },
-    EraMap { name: "de_clan1_mill", mod_id: 83420, file_id: 310978, pick: false, bsp: 3683868, sha256: "2e4fa701b75cab18a54e2010a07372a241b9fefdd18ebd071d2b34873d9d6898", by: "unknown (GameBanana names no author)", instead: "de_train" },
+    EraMap { name: "de_cpl_mill", mod_id: 83491, file_id: 317605, pick: true, bsp: 3683868, sha256: "2e4fa701b75cab18a54e2010a07372a241b9fefdd18ebd071d2b34873d9d6898", by: "Chris \"n@rby\" Auty", instead: "de_train" },
+    EraMap { name: "de_clan1_mill", mod_id: 83420, file_id: 310978, pick: false, bsp: 3683868, sha256: "2e4fa701b75cab18a54e2010a07372a241b9fefdd18ebd071d2b34873d9d6898", by: "Chris \"n@rby\" Auty", instead: "de_train" },
     EraMap { name: "de_cpl_fire", mod_id: 83489, file_id: 447685, pick: true, bsp: 5192228, sha256: "6770138414fd0d50a65f30abae56b194a9d154a455dfda2c34998f50eb481660", by: "Chris \"n@rby\" Auty", instead: "de_inferno" },
     EraMap { name: "de_cpl_strike", mod_id: 83493, file_id: 318354, pick: true, bsp: 4913404, sha256: "32dbc6966731724bcba8b9835d3215b377b4b4fed47bbe0ea1b70b315ab64da3", by: "BubkeZ", instead: "de_dust2" },
     EraMap { name: "de_russka", mod_id: 84906, file_id: 316613, pick: false, bsp: 6032868, sha256: "980b2efde08a1d7c8a119a6fd2724e52e0d72f74b699adc340925497b03b3a81", by: "Colin \"Brute\" Volrath", instead: "de_nuke" },
@@ -180,9 +183,16 @@ mod tests {
     use super::*;
     use serde_json::Value;
 
-    /// The same files setup's core-funmaps step downloads
+    /// The same files setup's core-funmaps step downloads, each with its backup copy and the
+    /// same author credit
     #[test]
     fn era_maps_are_core_maps() {
+        let copies = crate::gamebanana::mirrored_files();
+        for m in ERA_MAPS {
+            let c = copies.iter().find(|c| c.mod_id == m.mod_id && c.file_id == m.file_id).unwrap_or_else(|| panic!("{} has no backup copy", m.name));
+            assert_eq!(c.by, m.by, "{}", m.name);
+            assert!(c.url.starts_with("https://dl.lonerstrike.com/maps/era/"), "{}", c.url);
+        }
         let fun: Value = serde_json::from_str(include_str!("../../../../catalog/funmaps.json")).unwrap();
         let list = fun["maps"].as_array().unwrap();
         for m in ERA_MAPS {
