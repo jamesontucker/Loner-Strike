@@ -180,9 +180,15 @@ pub fn half_notes(o: &Outcome, half: usize, ours: &[String], places: Places, rec
 pub fn notes_in(o: &Outcome, ours: &[String], places: Places, rec: RoundStarts, v: Voice) -> Vec<Note> {
     let mine = |id: &str| ours.iter().any(|x| x == id);
     let all = candidates(o, &mine, places, rec);
+    // (the heaviest of a kind on something not said yet; a "try" never repeats what was said: no
+    // try note is better than the same point twice)
     let best = |kind: &str, not: &[&str]| -> Option<&Cand> {
         let of_kind = all.iter().filter(|c| c.note.kind == kind);
-        of_kind.clone().filter(|c| !not.contains(&c.topic)).max_by(|a, b| a.weight.total_cmp(&b.weight)).or_else(|| of_kind.max_by(|a, b| a.weight.total_cmp(&b.weight)))
+        let fresh = of_kind.clone().filter(|c| !not.contains(&c.topic)).max_by(|a, b| a.weight.total_cmp(&b.weight));
+        if kind == "try" {
+            return fresh;
+        }
+        fresh.or_else(|| of_kind.max_by(|a, b| a.weight.total_cmp(&b.weight)))
     };
     let mut out = Vec::new();
     let mut topics: Vec<&str> = Vec::new();
@@ -339,7 +345,9 @@ fn candidates(o: &Outcome, mine: &dyn Fn(&str) -> bool, places: Places, rec: Rou
             let alone = ks.iter().filter(|k| untraded.iter().any(|u| std::ptr::eq(*u, **k as *const Kill))).count();
             let key = if alone * 2 >= ks.len() && alone >= 2 { "coach.costPlaceAlone" } else { "coach.costPlace" };
             let pw = place_words(place);
-            out.push(cand("cost", "deaths", ks.len() as f32, key, json!({"place": pw, "count": ks.len(), "deaths": deaths.len(), "alone": alone}), rounds, replay_at(rec, ks[0].round, ks[0].t), middle(&ks.iter().map(|k| k.fell).collect::<Vec<_>>()), format!("{} of our {} deaths were at {pw}, {alone} of them with nobody there to trade", ks.len(), deaths.len())));
+            // (dying there alone is the trades' story: the try note then says something else)
+            let topic = if key == "coach.costPlaceAlone" { "trades" } else { "deaths" };
+            out.push(cand("cost", topic, ks.len() as f32, key, json!({"place": pw, "count": ks.len(), "deaths": deaths.len(), "alone": alone}), rounds, replay_at(rec, ks[0].round, ks[0].t), middle(&ks.iter().map(|k| k.fell).collect::<Vec<_>>()), format!("{} of our {} deaths were at {pw}, {alone} of them with nobody there to trade", ks.len(), deaths.len())));
         }
     }
     if untraded.len() >= 4 && untraded.len() * 2 >= deaths.len() {
@@ -579,8 +587,9 @@ mod tests {
         let starts = [10.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0];
         let n = notes(&o, &ours, &places, Some(("rec-1", &starts)));
         assert_eq!(n.iter().map(|x| (x.kind.as_str(), x.key.as_str())).collect::<Vec<_>>(), [("keep", "coach.keepOpenings"), ("cost", "coach.costPlaceAlone"), ("try", "coach.tryTiming")]);
-        // (Nap's four deaths at B: nobody traded one)
+        // (Nap's four deaths at B: nobody traded one; so "go in pairs" isn't said twice)
         assert_eq!(n[1].args["alone"], 4);
+        assert!(n.iter().all(|x| x.key != "coach.tryTrades"), "{n:?}");
         // (a pin on the coach's map where it happened, and plain words for the coach's own)
         assert_eq!(n[1].at, Some([150, 0, 0]));
         assert!(n[1].plain.contains("Bombsite B"), "{}", n[1].plain);
