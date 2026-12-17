@@ -257,6 +257,38 @@ test("another clan's match: Watch live from the week, Replay later, then Replay 
   expect(errors).toEqual([]);
 });
 
+test("half-time: the coach's notes sit under the map with the calls (career-locker's HalfTimeNotes in the page's parts)", async ({ page }) => {
+  const v = fixture("calling");
+  const n = v.career.nights.find((x: { state: string }) => x.state === "playing");
+  n.half = {
+    match: "m1", round: 6, score: [3, 3], map: "de_dust2",
+    notes: [
+      { kind: "keep", key: "coach.keepPlan", args: { plan: "Split A", won: 4, of: 5 }, rounds: [3, 7, 9, 12], replay: null },
+      { kind: "cost", key: "coach.costPlaceAlone", args: { place: "Long A", count: 5, deaths: 14, alone: 4 }, rounds: [2, 4, 5, 8, 11], replay: null, at: [900, -400, 0] },
+      { kind: "try", key: "coach.trySite", args: { site: "B", count: 6, of: 9, held: 2 }, rounds: [1, 2, 4, 6, 8, 10], replay: null },
+    ],
+  };
+  const c = career({ calling: v }, "calling", [feed({ players: [...US, ...THEM], round: 8 })]);
+  const { errors } = await open(page, { section: "career", handle: c.handle, game_open: true });
+  await page.locator(".wk-day.now").getByRole("button", { name: "Open the match" }).click();
+  const under = page.locator(".lv-under");
+  await expect(page.getByTestId("live-map").locator("svg")).toBeVisible();
+  const half = under.locator("[data-half-notes]");
+  await expect(half).toBeVisible();
+  await expect(half.locator("h4")).toContainText("3 : 3 after 6 rounds");
+  await expect(half.locator("li")).toHaveCount(3);
+  // the calls first, then the notes, both under the map, inside the middle column
+  const calls = under.locator(".career-calls");
+  await expect(calls).toBeVisible();
+  const [cb, hb, view] = await Promise.all([calls.boundingBox(), half.boundingBox(), page.locator(".wk-view").boundingBox()]);
+  expect(hb!.y).toBeGreaterThan(cb!.y + cb!.height - 1);
+  expect(hb!.x).toBeGreaterThanOrEqual(view!.x - 1);
+  expect(hb!.x + hb!.width).toBeLessThanOrEqual(view!.x + view!.width + 1);
+  expect(await noSideScroll(page)).toBe(true);
+  await shots(page, "career-live-halftime");
+  expect(errors).toEqual([]);
+});
+
 test("no recorder in your game: the score page says why there's no map", async ({ page }) => {
   const f = { ...feed({ players: [], recording: false }), recording: false, why: "norecorder" };
   const c = career({ playing: fixture("playing") }, "playing", [f]);

@@ -444,9 +444,10 @@ fn target(st: &Shared, c: &Career, ask: &Ask) -> Result<Target, Off> {
     let mid = ask.match_id.as_deref().ok_or(Off::NotOn)?;
     let l = crate::tools::health::career_live().filter(|l| l.match_id == mid).ok_or(Off::NotOn)?;
     // (a league fixture: its clans; else the clans career_live.json names, once it's there)
-    let fixture = c.league.as_ref().and_then(|s| s.running.as_ref().filter(|r| r.1 == mid).and_then(|r| s.fixtures.get(r.0)));
-    let sides = fixture.map(|f| fixture_sides(c, &f.a, &f.b));
-    let map = fixture.map(|f| f.map.clone()).unwrap_or_default();
+    // (a league fixture, a regional cup's or the World Finals' game: regions.rs)
+    let fixture = c.league.as_ref().and_then(|s| s.running.as_ref().filter(|r| r.1 == mid)).and_then(|r| super::regions::fixture(c, r.0));
+    let sides = fixture.as_ref().map(|f| fixture_sides(c, &f.a, &f.b));
+    let map = fixture.as_ref().map(|f| f.map.clone()).unwrap_or_default();
     Ok(Target { match_id: mid.to_string(), map, src: Src::Hidden { dir: l.simrec, live: sim_dir(c, mid).join(night::LIVE_FILE) }, sides, speed: Some((l.speed, l.now)), started: 0 })
 }
 
@@ -960,7 +961,8 @@ async fn api_keep(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
                     n.extra.remove(super::recordings::KEEP_MARK);
                 }
             }),
-            (_, Some(i)) => c.league.as_mut().and_then(|s| s.fixtures.get_mut(i)).map(|f| f.keep = req.keep),
+            // (a league fixture, a regional cup's or the World Finals' game: its queue entry, regions.rs)
+            (_, Some(i)) => super::regions::fixture(&c, i).map(|_| super::regions::edit(&mut c, i, |f| f.keep = req.keep)),
             _ => None,
         };
         if done.is_none() {

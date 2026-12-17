@@ -18,7 +18,7 @@ import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
 import { NeedsYou, readyStart, useGuide, waiter } from "./home";
 import { startReady } from "./nav";
-import { KeepButton } from "./live/WatchMatch";
+import { gameOf, KeepButton } from "./live/WatchMatch";
 
 export type Reputation = { level: string; score: number; lines: { good: boolean; key: string; args: Record<string, string | number> }[] };
 
@@ -409,12 +409,13 @@ function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProp
   }
   // the league's match being played
   if (s?.running) {
-    const f = s.fixtures[s.running[0]];
+    // (a league fixture, a regional cup's or a World Finals game: live/WatchMatch.tsx gameOf)
+    const f = gameOf(view, s.running[0], t);
     const ls = view.league_sim;
     const p = parse(ls?.run.detail ?? "");
-    if (f) cards.push({ key: `f${s.running[0]}`, head: `${f.stage === "league" ? t("week2.feedWeek", { week: f.week }) : t(`week2.stage.${f.stage === "semi" ? "semi" : "final"}`)}, ${f.map}`, a: f.a, b: f.b, score: p?.score ?? null, detail: ls?.run.detail ?? "", fraction: ls?.fraction ?? 0, round: p?.round ?? null, left: ls?.left ?? 0, fixture: s.running[0], mid: s.running[1] });
+    if (f) cards.push({ key: `f${s.running[0]}`, head: `${f.head}, ${f.map}`, a: f.a, b: f.b, score: p?.score ?? null, detail: ls?.run.detail ?? "", fraction: ls?.fraction ?? 0, round: p?.round ?? null, left: ls?.left ?? 0, fixture: s.running[0], mid: s.running[1] });
   }
-  const waiting = (s?.queue ?? []).filter((i) => !s?.running || i !== s.running[0]).map((i) => s!.fixtures[i]).filter(Boolean);
+  const waiting = (s?.queue ?? []).filter((i) => !s?.running || i !== s.running[0]).map((i) => gameOf(view, i, t)).filter((g): g is NonNullable<typeof g> => !!g);
   const named = waiting.slice(0, 2).map((f) => t("week2.fixtureVs", { a: clanName(c, f.a), b: clanName(c, f.b) }));
   return (
     <div className="wk-box">
@@ -446,7 +447,7 @@ function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProp
                 {x.mine && <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", x.mine!.id)}>{t("week2.watchLive")}</button>}
                 {x.fixture !== undefined && x.mid && <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "night", `match:${x.fixture}:${x.mid}`)}>{t("week2.watchLive")}</button>}
                 {setView && x.mine && <KeepButton view={view} setView={setView} night={x.mine.id} kept={!!x.mine.keepRecording} />}
-                {setView && x.fixture !== undefined && <KeepButton view={view} setView={setView} fixture={x.fixture} kept={!!c.league?.fixtures[x.fixture]?.keep} />}
+                {setView && x.fixture !== undefined && <KeepButton view={view} setView={setView} fixture={x.fixture} kept={!!gameOf(view, x.fixture, t)?.keep} />}
               </span>
             </div>
           </li>

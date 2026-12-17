@@ -41,6 +41,8 @@ svg.still .lv-dot, svg.still .lv-look { transition: none; }
 .lv-under { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 10px 16px 14px; background: #171b12; border-top: 2px solid var(--wk-deep); }
 .lv-under:empty { display: none; }
 .lv-under .career-calls { width: min(640px, 100%); text-align: left; }
+/* (career-locker's half-time notes, after the calls) */
+.lv-under > [data-half-notes] { width: min(640px, 100%); text-align: left; }
 /* kills and deaths on the roster cards */
 .lv-kd { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
 .lv-kd b { font: 800 30px/1 var(--wk-head); }

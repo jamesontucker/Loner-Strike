@@ -96,7 +96,7 @@ export type Money = { keep: { server: boolean; vent: boolean }; costs: { server:
 export type Series = { id: string; a: string; b: string; bans: [string, string][]; maps: string[]; games: [number, number][]; wins: [number, number] };
 export type Lan = { w: { year: number; groups: [string[], string[]]; fixtures: Fixture[]; series: Series[]; ended: string; paid?: number; champion?: string; championId?: string; stayed?: boolean; /** played without you (regions.rs) */ away?: boolean }; tables: [Row[], Row[]]; veto: Series | null };
 /** The world (regions.rs): a game of a regional cup or the World Finals between two clans, its queue entry `q` */
-export type WorldGame = { q: number; stage: string; a: string; b: string; map: string; score: [number, number] | null; how: string; note?: string; tries?: number; queued: boolean; running: boolean; goesOn: number; mine: boolean };
+export type WorldGame = { q: number; stage: string; a: string; b: string; map: string; score: [number, number] | null; how: string; note?: string; tries?: number; queued: boolean; running: boolean; goesOn: number; mine: boolean; /** on the hidden server now: its match id (the live match page); its recording for Replay, kept by hand */ match?: string | null; recording?: string | null; keep?: boolean };
 export type WorldClan = { id: string; name: string; tag: string; country: string; strength: number; star?: { id: string; name: string; pos: string } | null };
 export type WorldEntry = { clan: string; name: string; region: string; how: "champion" | "cup" | "cupRunnerUp" | "runnerUp" | "instead" };
 export type WorldView = {

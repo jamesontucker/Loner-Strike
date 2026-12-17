@@ -5259,6 +5259,7 @@
     "notOn": "Not on now",
     "notOnLine": "This match isn't being played right now. It plays when the hidden server gets to it.",
     "waiting": "Waiting for the bots to spawn…",
-    "botsPlay": "Bots playing it"
+    "botsPlay": "Bots playing it",
+    "lanGames": "The other clans' World Finals games"
   }
 }
