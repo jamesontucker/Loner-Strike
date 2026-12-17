@@ -116,12 +116,14 @@ test("your night in your game: the map with everyone on it, the kill feed, kills
   const us2 = moved(US, 60, 120).map((p) => (p.id === "nap" ? { ...p, alive: false, d: 4 } : p));
   const them2 = moved(THEM, -40, -60).map((p) => (p.id === "tonttu" ? { ...p, k: 6 } : p));
   const f2 = feed({ players: [...us2, ...them2], kills: [kill(16, "tonttu", "tonttu", 1, "CT", "Nap", "nap", 0, "T", "m4a1")], last: 16, fallen: [{ at: [-1450, 1950], side: "T" }, { at: [250, 2300], side: "CT" }, { at: [440, 450], side: "T" }], bomb: [1150, 2500] });
-  const c = career({ playing: fixture("playing") }, "playing", [f1, f1, f2]);
+  // (the first answers for 4 s, then the next second's)
+  const c = career({ playing: fixture("playing") }, "playing", [f1, f1, f1, f1, f2]);
   const { errors } = await open(page, { section: "career", handle: c.handle, game_open: true });
   await page.locator(".wk-day.now").getByRole("button", { name: "Open the match" }).click();
   const map = page.getByTestId("live-map");
   await expect(map.locator("svg")).toBeVisible();
   await expect(map.locator("svg")).toHaveAttribute("aria-label", "de_dust2 from above, with everyone on it");
+  const before = await map.locator('.lv-dot[data-name="Tester"]').evaluate((e) => (e as SVGGElement).style.transform);
   // the living on the map (Leek and sisu are dead), you marked out
   await expect(map.locator(".lv-dot")).toHaveCount(8);
   await expect(map.locator(".lv-dot.you text")).toHaveText("You");
@@ -141,8 +143,7 @@ test("your night in your game: the map with everyone on it, the kill feed, kills
   await expect(page.getByTestId("live-player").filter({ hasText: "kiuas" }).locator(".lv-kd b")).toHaveText("7");
   await shots(page, "career-live-night");
   // a second later: Nap down, the trade in the feed, the bomb, dots moved
-  const before = await map.locator('.lv-dot[data-name="Tester"]').evaluate((e) => (e as SVGGElement).style.transform);
-  await expect(rows).toHaveCount(3, { timeout: 5000 });
+  await expect(rows).toHaveCount(3, { timeout: 10_000 });
   await expect(rows.nth(2)).toHaveText(/tonttu\s*M4A1\s*Nap/);
   await expect(page.getByTestId("live-player").filter({ hasText: "Nap" })).toHaveClass(/dead/);
   await expect(page.getByTestId("live-player").filter({ hasText: "tonttu" }).locator(".lv-kd b")).toHaveText("6");

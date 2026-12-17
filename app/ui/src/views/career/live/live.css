@@ -53,6 +53,9 @@ svg.still .lv-dot, svg.still .lv-look { transition: none; }
 .lv-note { color: var(--bone-dim); font-size: 14px; }
 @media (max-width: 760px) {
   .lv-map { min-height: 260px; }
+  /* (the label on its own line, the kill feed under it) */
+  .lv-map .lv-label { right: 10px; font-size: 13px; }
+  .lv-feed { top: 40px; }
   .lv-feed li { font-size: 13px; padding: 2px 7px; }
   .lv-kd b { font-size: 22px; }
   .lv-dot text { font-size: 24px; }

@@ -42,7 +42,9 @@ function fives(c: CareerData, n: Night, view: View): [Player[], Player[]] {
   const you = { id: "you", name: tr("career:lineup.you"), pos: view.you_pos || "anchor" } as Player;
   const by = (id: string) => c.players.find((p) => p.id === id) ?? (id === "you" ? you : undefined);
   if (view.next && view.next.id === n.id) {
-    return [view.next.home.map(by).filter(Boolean) as Player[], view.next.away.map(by).filter(Boolean) as Player[]];
+    // (you're one of the five when you play: first, as the mockup has it)
+    const home = view.next.you_play !== false && !view.next.home.includes("you") ? ["you", ...view.next.home] : view.next.home;
+    return [home.map(by).filter(Boolean) as Player[], view.next.away.map(by).filter(Boolean) as Player[]];
   }
   const start = (clan: string) => c.players.filter((p) => p.clan === clan && !p.bench).slice(0, 5);
   return [start(c.clan.id), start(n.vs)];
