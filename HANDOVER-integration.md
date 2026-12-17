@@ -1998,8 +1998,18 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
   (the second CheckIfAppIsRunning doesn't clash). check-installer-helpers.sh passes on the Mac and in Git Bash on the CRLF tree; fails
   as it should with a taskkill line removed or a new externalBin added. **NSIS bundle:** S:\ls-agents\r2b1\Loner-Strike_1.1.0_x64-setup-r2b1-73d6b2b9c.exe
   110,273,674 B, sha256 C058511A13AD71ED2D4D90C3358DE8322545DFA7E01DBF9F662EA8009177BC9F (sidecars copied from rel13's tree).
-  **Waits for the Windows VM:** 1.1.0 into a folder holding the person's own plugins/mods/catalog files -> Cancel at "is running",
-  upgrade, /P /UPDATE with the -vk helpers + a decoy 7z.exe running, uninstall unticked and ticked.
+  **VM test PASS (testbench_win, 2026-12-16 20:05-20:45)** with a bundle from cut13-120 **b8139c2e1** (B1 merged as b7a18d75c):
+  S:\ls-agents\r2b1\Loner-Strike_1.1.0_x64-setup-b8139c2e1.exe 110,844,316 B, sha256 05E13312B795009FBFFD247FAAA1698C05150FF09186175104CBD35CFAAAE22B.
+  Public 1.1.0 into C:\Users\r2b1test\Games holding 9 of the person's own files (plugins, plugins\configs\gamemodes, mods,
+  catalog, windows, linux, 7zip): (1) app open -> "Loner-Strike is running" -> Cancel: aborted, file list identical (507);
+  (2) OK: old uninstall.exe /S /UPDATE ran, 9 own files kept (same hashes), the 7 1.1.0 leftovers gone, 1,287 = 1,278 + 9,
+  Publisher + exe CompanyName Nanoshrine Interactive LLC, app starts; (3) /P /UPDATE with the app, ls-voice-vk, ls-intent-vk,
+  ls-tts-vk, ls-voice, playitd and 7zip\7z.exe running: exit 0 in 62 s, all stopped, a 7z.exe of the person's own elsewhere kept;
+  (4) uninstall unticked with helpers running: only the 9 own files left, key gone, data kept, no reboot prompt; (5) fresh /S
+  install to the default folder 1,278 files; (6) uninstall ticked with app + helpers running: Cancel at "is running" removed
+  nothing, then OK: app, data folders and helpers gone, own files kept. Throwaway user removed (profile, ProfileList, 9 per-user
+  tasks + SoftLanding folder); net user, C:\Users, 254 tasks as before. Shots ~/loner-strike-bench/windows-c13/shots/r2b1/, logs
+  ~/loner-strike-bench/windows-c13/r2b1/out/.
 - **AI chain latency (aispeed agent, 2026-12-15): aispeed-120 tip 07a6ed9e1** (for c13) (off cut12-120 04b5e4d13 + a merge of cut12-120
   7851afd22; worktree ~/loner-strike-aispeed; PC S:\ls-agents\aispeed). Results: ~/loner-strike-bench/AI-LATENCY-2.0.md (everything on,
   user's PC, stand-in player talking through the real voice feed, 15 bots): **you speak -> a bot acts 1.85 -> 0.51 s; you ask -> a bot
