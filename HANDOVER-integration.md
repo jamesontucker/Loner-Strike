@@ -116,6 +116,13 @@ feat14's; the old ones in S:\ls-agents\integration\feat14\aisrv-keep): **gm_botc
 **gm_people_selftest 15 / 0**.
 radio2k-120 3f3358b8b (two Generations stations in the app and site radio, Discord board list, the station kept by name) -> clean merge.
 **Release step:** the Discord radio board's new stations go live with the list service redeploy at release.
+**feat14 brain plan (coordinator 2026-12-17):** ls-120tac4 (tactics: CT retake, plan switch) and ls-120zpclimb (ZP climbs, holdouts;
+more coming) both off ls-120cut13-r2 461e2e94; merged after their final reports into **ls-120feat14** (--no-ff, in ~/regamedll-r2; today's
+tips c972e971 / 00961503 touch no common file, git merge-tree clean). Builds: Windows dll on the PC as F:\ls-dev\r2b8\rgnb8b.cmd (bundle,
+MSBuild /m:1 CL_MPCount=2, a build slot); Linux as testbench_ubuntu ~/int120-c13/bldso13.sh (debian:11-slim, archive + security snapshot
+apt, glibc_test.sh) - the bench through the coordinator (it may be on Windows for B1); both into ~/loner-strike-bench/feat14brain/ with
+SHA256SUMS. Then the brain gates (LS c12 vs feat14 + fliers on the bench, PC DR smoke + regc13) and the ZP/tactics checks the agents name.
+zpclimb-120 (test kit, docs) comes with its final tip.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
