@@ -3417,7 +3417,24 @@ Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftov
     - New en strings: downloads cancel/cancelling/cancelAsk/pausedAt; bots liveDownloadPaused/modelPaused/unsupportedLinux; setup noGame.store. English only.
   - Linux-only checks: ~/loner-strike-bench/linux-c12/ARCH-TESTS.md (c13 items under B1/B2/B3/B4/B7/B8/B11/B12/B13, plus "Build checks for the c13 Linux build").
 
-## Installed on the PC now: **c13, third install** (2026-12-16 15:37-15:41): cut13-120 **546ab4207** (+ review round 2 B1-B8, Chromium fix,
+## Installed on the PC now: **c13, fourth install** (2026-12-17 10:01-10:05): cut13-120 **e0689ad1d** (+ review 3 r3b1/r3b1b/r3b2/r3b345,
+  leftovers, seekfilter + seekfilter2, skyfix, **AI Conversation Full v6** (full-v6-120 ba27d5256; local F:\ls-ai-full6, sha256 fad5dfa7...4d84,
+  devexe-c13 points LONER_STRIKE_AI_FULL_DIR there)), **package exe DDE8DFC8D8F8** (pinned F:\ls-dev\c13\pkg), brain **r2b8b 6539249A7A31**
+  (ls-120cut13-r2 461e2e94) in the game and the tester; helpers as the third install (ls-voice 13FB33CB32F4/-vk 5FE53EBAB759, ls-intent
+  2290B73EB817/-vk 26C7E9C5C34E, ls-tts B4EB904D4945/-vk 1141DFB29D2E). Backup F:\ls-dev\backup-before-c13-20261217-100108 (backup-c13d.txt).
+  **Rollback: F:\ls-dev\rollback-c13d.ps1** -> the third install (546ab4207, exe B127A5C037F9, brain 30606551A354, Full v5; app from
+  F:\ls-dev\keep-c13-546ab4207), -DryRun passes; rollback-c13c.ps1 -> 1c13d2a3b; rollback-c13.ps1 -> c12 (-DryRun passes). Checks: game closed;
+  Play and tester outdated=[]; pack 2d; gm_practice in cstrike, czero, tester; the 37 chatfilter lists in the game and the tester; GPU only
+  the new app's helpers (its llama-server on Light v5, the chosen model), F:\gpu-lock free.
+  **Gates:** CPU on 57af0c9a1 (v6): side 24/36, plugins 36/37, install-built 105/47/0, tsc 0, cargo 2235 / 5 known, MCP + night ok, fake 930 /
+  12 deck, deck 12, walk 75, site 24 (one Edge page-load timeout, rerun 24/24); smartchat 80/0 on e0689ad1d. **Voice gate g8** (r2b8b,
+  gm_botchat 0B42BA4AD4CF, 08:53-09:16, quiet): silent orders 0 in all three; first answer said ones Mg8 1.82 s (8 of 10 said), Bog8 1.45 s
+  (10 of 10), Rnog8 1.39 s (8 of 9); AI replies 146 ms median. **Lang8 (Full v6, ru/de bots):** "за тобой хоть на край света", "ok bin hinter
+  dir, renn nich weg", "хреново", "смотря как", "одно пиво, отлично себя чувствую"; the Russian all-chat line arrives whole now (chatcut).
+  **Selftest 1244 / 0**, after two fixes to the harness: selftest13.py read only the first rcon packets (it printed 138 PASS lines and no
+  summary; now every packet, 5 s gaps), and the bench server copy (aisrv) had no chatfilter lists (43 language filter FAILs without them,
+  0 with the shipped 37 copied in: the installed game has them).
+## Before that: **c13, third install** (2026-12-16 15:37-15:41): cut13-120 **546ab4207** (+ review round 2 B1-B8, Chromium fix,
   AI-langs 2bf1d34df, voicecredit, edfix, specfix2), **package exe B127A5C037F9** (pinned copy F:\ls-dev\c13\pkg), brain **r2b8
   30606551A354** (ls-120cut13-r2 6c3138e3) in the game and the tester, helpers laid by stage13: ls-voice 13FB33CB32F4 / -vk 5FE53EBAB759
   (bv13, with S-024), ls-intent 2290B73EB817 / -vk 26C7E9C5C34E, ls-tts B4EB904D4945 / -vk 1141DFB29D2E. Backup
