@@ -174,54 +174,48 @@ fn differences(a: &MapDocument, b: &MapDocument, one_vis: bool) -> Vec<String> {
     for (x, y) in rest_a.iter().zip(&rest_b) {
         epairs.insert(x.1, y.1);
     }
-    // visgroups: each of `a`'s by name, its members as `b`'s ids (Hammer: each thing in its first)
-    let mut seen: std::collections::HashSet<(bool, u64)> = std::collections::HashSet::new();
-    let want: Vec<(String, Vec<(bool, u64)>)> = a
-        .editor
-        .vis_sets
-        .iter()
-        .map(|s| {
-            let mut m: Vec<(bool, u64)> = Vec::new();
-            for i in &s.brushes {
-                if (!one_vis || seen.insert((true, i.0))) && a.brushes.contains_key(i) {
-                    m.push((true, pairs.get(i).map_or(0, |x| x.0)));
+    // visgroups: each by name, its members described by what they are and where (maps keep
+    // duplicates of one thing in two visgroups, a day and a night version: described, not
+    // paired, so either copy counts). Hammer: each thing in the first visgroup it's in.
+    let _ = &epairs;
+    let r8 = |v: Vec3| [(v.x * 8.0).round() as i64, (v.y * 8.0).round() as i64, (v.z * 8.0).round() as i64];
+    let bdesc = |x: &Brush| format!("b{}@{:?}", textures(x), r8(crate::editor::geom::brush_bounds(x).center()));
+    let edesc = |d: &MapDocument, i: EntityId, e: &Entity| {
+        let mut bs: Vec<String> = d.brushes_of(Some(i)).map(|(_, x)| bdesc(x)).collect();
+        bs.sort();
+        format!("e{}#{}", entity_sig(e), bs.join(";"))
+    };
+    let vis = |d: &MapDocument, first_only: bool| {
+        let mut seen: std::collections::HashSet<(bool, u64)> = std::collections::HashSet::new();
+        let mut v: Vec<(String, Vec<String>)> = d
+            .editor
+            .vis_sets
+            .iter()
+            .map(|s| {
+                let mut m: Vec<String> = Vec::new();
+                for i in &s.brushes {
+                    if let Some(x) = d.brushes.get(i).filter(|_| !first_only || seen.insert((true, i.0))) {
+                        m.push(bdesc(x));
+                    }
                 }
-            }
-            for i in &s.entities {
-                if (!one_vis || seen.insert((false, i.0))) && a.entities.contains_key(i) {
-                    m.push((false, epairs.get(i).map_or(0, |x| x.0)));
+                for i in &s.entities {
+                    if let Some(e) = d.entities.get(i).filter(|_| !first_only || seen.insert((false, i.0))) {
+                        m.push(edesc(d, *i, e));
+                    }
                 }
-            }
-            m.sort();
-            (s.name.clone(), m)
-        })
-        .filter(|(_, m)| !m.is_empty())
-        .collect();
-    let got: Vec<(String, Vec<(bool, u64)>)> = b
-        .editor
-        .vis_sets
-        .iter()
-        .map(|s| {
-            let mut m: Vec<(bool, u64)> = s.brushes.iter().map(|i| (true, i.0)).chain(s.entities.iter().map(|i| (false, i.0))).collect();
-            m.sort();
-            (s.name.clone(), m)
-        })
-        .filter(|(_, m)| !m.is_empty())
-        .collect();
-    let (mut w, mut g) = (want, got);
-    w.sort();
-    g.sort();
+                m.sort();
+                (s.name.clone(), m)
+            })
+            .filter(|(_, m)| !m.is_empty())
+            .collect();
+        v.sort();
+        v
+    };
+    let (w, g) = (vis(a, one_vis), vis(b, false));
     if w != g {
-        let say = |k: &(bool, u64)| -> String {
-            if k.0 {
-                b.brushes.get(&BrushId(k.1)).map(|x| format!("brush {} [{}] at {:?}{}", k.1, textures(x), crate::editor::geom::brush_bounds(x).center(), x.entity.and_then(|e| b.entities.get(&e)).map(|e| format!(" of {}", e.classname())).unwrap_or_default())).unwrap_or(format!("brush {} (unmatched)", k.1))
-            } else {
-                b.entities.get(&EntityId(k.1)).map(|e| format!("entity {} {} {:?}", k.1, e.classname(), e.get("origin"))).unwrap_or(format!("entity {} (unmatched)", k.1))
-            }
-        };
         let first = w.iter().zip(&g).find(|(x, y)| x != y).map(|(x, y)| {
-            let gone: Vec<String> = x.1.iter().filter(|k| !y.1.contains(k)).take(3).map(say).collect();
-            let new: Vec<String> = y.1.iter().filter(|k| !x.1.contains(k)).take(3).map(say).collect();
+            let gone: Vec<&String> = x.1.iter().filter(|k| !y.1.contains(k)).take(3).collect();
+            let new: Vec<&String> = y.1.iter().filter(|k| !x.1.contains(k)).take(3).collect();
             format!("{} ({} things) vs {} ({} things); expected but not there: {gone:?}; there but not expected: {new:?}", x.0, x.1.len(), y.0, y.1.len())
         });
         out.push(format!("visgroups differ ({} vs {}): {}", w.len(), g.len(), first.unwrap_or_default()));
