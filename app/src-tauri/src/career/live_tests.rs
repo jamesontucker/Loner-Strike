@@ -389,6 +389,18 @@ fn the_live_routes_follow_the_policy() {
     assert_eq!(policy("GET", "/api/career/c-1/live/map/de_dust2", &json!({})), Policy::Read);
     assert_eq!(policy("POST", "/api/career/c-1/live/watch", &json!({"match": "c_1_f3_1", "speed": 1})), Policy::Change);
     assert_eq!(policy("POST", "/api/career/c-1/live/keep", &json!({"fixture": 3, "keep": true})), Policy::Change);
+    // letting a kept recording go (it can then be trimmed away) asks, saying which match; so does a
+    // body that doesn't plainly say keep: true
+    match policy("POST", "/api/career/c-1/live/keep", &json!({"fixture": 3, "keep": false})) {
+        Policy::Ask(why) => assert!(why.contains("let go of a career recording kept for Replay") && why.contains("fixture 3") && why.contains("keep false"), "{why}"),
+        p => panic!("{p:?}"),
+    }
+    match policy("POST", "/api/career/c-1/live/keep", &json!({"night": "w3", "keep": false})) {
+        Policy::Ask(why) => assert!(why.contains("night") && why.contains("w3"), "{why}"),
+        p => panic!("{p:?}"),
+    }
+    assert!(matches!(policy("POST", "/api/career/c-1/live/keep", &json!({"fixture": 3, "keep": "yes"})), Policy::Ask(_)));
+    assert!(matches!(policy("POST", "/api/career/c-1/live/keep", &json!({"fixture": 3})), Policy::Ask(_)));
     let area = area_of("/api/career/c-1/live");
     for w in ["/:id/live {night | match, since}", "/:id/live/map/:map", "POST /:id/live/watch", "POST /:id/live/keep", "Replay later"] {
         assert!(area.contains(w), "{w}");
