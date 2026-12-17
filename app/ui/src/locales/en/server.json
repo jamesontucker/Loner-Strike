@@ -930,7 +930,7 @@
       "thisIsntAJA": "This isn't a J.A.C.K. .jmf file (no JHMF mark).",
       "thisJmfFileHasGroups": "This .jmf file has {{count}} groups (more than {{max}}). It may be damaged.",
       "thisJmfFileHasToo": "This .jmf file has too many entities.",
-      "thisJmfFileIsVersion": "This .jmf file is version {{version}}; this editor reads versions 121 and 122.",
+      "thisJmfFileIsVersionOld": "This .jmf file is version {{version}}; this editor reads versions 115, 119, 121 and 122.",
       "thisJmfFileListsVisgroups": "This .jmf file lists {{count}} visgroups. It may be damaged.",
       "thisRmfFileDoesntStart": "This .rmf file doesn't start with the world.",
       "thisRmfFileHasGroups": "This .rmf file has groups inside groups more than {{max}} deep, which no editor writes. It may be damaged.",
