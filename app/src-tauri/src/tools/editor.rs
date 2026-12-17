@@ -576,9 +576,9 @@ fn checks_json(c: &CheckSnap, places: Option<&assets::Places>, opts: &checks::Op
         issues.extend(assets::issues(&assets::locate(assets::named_files(&c.doc), p), p.hl.is_some()));
         // and what each mode the map is made for still needs (mode map kits)
         // (with the map's components packs for each mode in the game here: what they place counts too)
+        // (under the name the map compiles to, as the Components panel saves them: T-014)
         let game_dir = p.hl.as_ref().map(|hl| hl.join(&p.game));
-        let packs = |mode: &str| game_dir.as_ref().map(|g| kits::packs_in(g, &opts.map, mode)).unwrap_or_default();
-        issues.extend(kits::issues_with(&c.doc, &kits::cached(), &packs));
+        issues.extend(kits::issues_in_game(&c.doc, &c.name, &kits::cached(), game_dir.as_deref()));
         // creature types this game doesn't have (shared creatures, CP-ui)
         issues.extend(super::creatures::editor_issues(&c.doc, super::creatures::game_ini(p.hl.as_deref(), &p.game).as_deref()));
     }

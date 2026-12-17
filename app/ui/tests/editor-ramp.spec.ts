@@ -350,3 +350,48 @@ test("a ramp being edited is let go when another map opens; Apply never touches 
   await shot(page, "12-ramp-other-map");
   expect(errors).toEqual([]);
 });
+
+// ---- third review, batch 5 (REVIEW-2.0-r3.md T-017) ----------------------------------------
+
+test("taking away the last point puts Path Z back at the new last point; a middle one or a typed height stays (T-017)", async ({ page }) => {
+  const errors = await openFloor(page);
+  await page.locator('.editor-tool[data-cmd="tool.ramp"]').click();
+  const rows = page.getByTestId("ramp-panel").locator(".ramp-points tbody tr");
+  const noFocus = () => page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // A in the air at 512, B on top of a crate at 1200
+  await pathZ(page).fill("512");
+  await pathZ(page).press("Tab");
+  await clickTop(page, [0.22, 0.55]);
+  await pathZ(page).fill("1200");
+  await pathZ(page).press("Tab");
+  await clickTop(page, [0.45, 0.55]);
+  await expect(pointZ(page, 2)).toHaveValue("1200");
+  // B was wrong: Backspace takes it away, and the next point carries on from A
+  await noFocus();
+  await page.keyboard.press("Backspace");
+  await expect(rows).toHaveCount(1);
+  await expect(pathZ(page)).toHaveValue("512");
+  await clickTop(page, [0.5, 0.55]);
+  await expect(pointZ(page, 2)).toHaveValue("512");
+  // the table's remove button on the last row: the same
+  await pathZ(page).fill("896");
+  await pathZ(page).press("Tab");
+  await clickTop(page, [0.7, 0.4]);
+  await expect(pointZ(page, 3)).toHaveValue("896");
+  await rows.nth(2).getByRole("button", { name: "Remove this point" }).click();
+  await expect(rows).toHaveCount(2);
+  await expect(pathZ(page)).toHaveValue("512");
+  await shot(page, "13-ramp-remove-last");
+  // a middle point (the first here): a height typed for the next point stays
+  await pathZ(page).fill("704");
+  await pathZ(page).press("Tab");
+  await rows.nth(0).getByRole("button", { name: "Remove this point" }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(pathZ(page)).toHaveValue("704");
+  // the only point: nothing to go back to, so it stays as well
+  await noFocus();
+  await page.keyboard.press("Backspace");
+  await expect(rows).toHaveCount(0);
+  await expect(pathZ(page)).toHaveValue("704");
+  expect(errors).toEqual([]);
+});

@@ -1798,6 +1798,17 @@ fn career_transfer_file_routes_follow_the_policy() {
         routes::Policy::Ask(q) => assert!(q.contains("transfer file") && q.contains("can't be moved anywhere again"), "{q}"),
         p => panic!("{p:?}"),
     }
+    // T-018: noting a phone's download is a change; counting it as a safe copy (a delete then
+    // doesn't ask about the file) is the person's to say
+    let dl = "/api/career/c-1/transfer-file/downloaded";
+    assert_eq!(routes::policy("POST", dl, &json!({"transfer": "0123456789abcdef", "checked": false})), routes::Policy::Change);
+    assert_eq!(routes::policy("POST", dl, &json!({"transfer": "0123456789abcdef"})), routes::Policy::Change);
+    for body in [json!({"transfer": "0123456789abcdef", "checked": true}), json!({"checked": "yes"})] {
+        match routes::policy("POST", dl, &body) {
+            routes::Policy::Ask(q) => assert!(q.contains("transfer file") && q.contains("no longer warns"), "{q}"),
+            p => panic!("{p:?}"),
+        }
+    }
 }
 
 /// Weapon Studio (docs/WEAPONS.md §7.8): reading and the visualizer are free, saving one weapon

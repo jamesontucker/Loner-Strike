@@ -386,6 +386,7 @@
     "notQualified": "Only the Invite division's finalists go to the World Finals.",
     "notRealtime": "Only a Real time career has times to move.",
     "notScheduled": "That night isn't on the clock.",
+    "notThisTransfer": "That isn't this career's transfer file.",
     "notTonight": "That night isn't the next one.",
     "notYet": "That night isn't on yet: it opens 15 minutes before its time.",
     "notYours": "That player isn't in your clan.",
@@ -3244,6 +3245,9 @@
       "saved": "Saved.",
       "savedNextMap": "Saved. New weapons and models load with the next map.",
       "savedOne": "Saved {{name}}. It loads with the next map.",
+      "send": {
+        "cantRename": "Couldn't give {{path}} a name of its own ({{reason}})."
+      },
       "shownBytes": "That's too long for the game. It has room for {{max}} plain letters (A to Z), or about {{half}} with accents or in Cyrillic or Greek, or {{third}} in Chinese, Japanese or Korean.",
       "shownUndrawn": "The game can't draw some of these letters: players see boxes, or the letters in the wrong order. English, accented, Greek, Cyrillic, Chinese, Japanese and Korean letters work."
     }

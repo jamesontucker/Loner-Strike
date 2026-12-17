@@ -706,6 +706,196 @@ test("S-014: when the page didn't know the file is only here, the app's answer a
   expect(m.deletes).toEqual([{}, {}, { lose_transfer: true }]);
 });
 
+// ---- third review, batch 4 (REVIEW-2.0-r3.md T-018) ----------------------------------------
+
+const TID = "ab12cd34ab12cd34";
+const TRANSFER_FILE = JSON.stringify({ format: "lscareer", version: 1, transfer: TID, clan: { name: "Basement Heroes" } });
+
+/** a moved career seen from a phone (or tablet): its transfer file downloads, `/transfer-file/
+ *  downloaded` notes it, and a checked one counts as a copy (the delete is then an ordinary one) */
+function phoneMoved(opts: { downloaded?: number } = {}) {
+  const views = VIEWS();
+  const v = structuredClone(views["hardcore-warn"]) as { consequences: Record<string, unknown> };
+  v.consequences.moved = { at: 5, tid: TID, ...(opts.downloaded ? { downloaded: opts.downloaded } : {}) };
+  v.consequences.transferOnlyHere = true;
+  views["hardcore-warn"] = v;
+  const c = career(views, "hardcore-warn");
+  const deletes: unknown[] = [];
+  const notes: unknown[] = [];
+  let saved = false;
+  const handle = (path: string, post: boolean, body: unknown) => {
+    if (path.endsWith("/transfer-file") && !post) return JSON.parse(TRANSFER_FILE);
+    if (path.endsWith("/transfer-file/downloaded")) {
+      notes.push(body);
+      const b = body as { transfer?: string; checked?: boolean };
+      if (b.transfer !== TID) return { ok: false, error: "That isn't this career's transfer file." };
+      if (b.checked) saved = true;
+      return { ok: true, saved: !!b.checked };
+    }
+    if (path.endsWith("/delete")) {
+      deletes.push(body);
+      return saved || (body as { lose_transfer?: boolean }).lose_transfer ? { ok: true } : { ok: false, code: "transferOnlyHere", error: "This career's transfer file is only saved here." };
+    }
+    return c.handle(path, post, body);
+  };
+  return { handle, deletes, notes };
+}
+
+/** into the career from the Careers page, and back with the app's Back, without loading the page
+ *  again (what the page knows stays) */
+async function intoCareer(page: Page) {
+  await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
+  await expect(page.locator(".career-moved")).toBeVisible();
+}
+async function backToCareers(page: Page) {
+  await page.goBack();
+  await expect(page.locator(".rooms-hero")).toBeVisible();
+}
+
+/** the same page from a phone's address (not this computer: api.ts ON_THIS_COMPUTER) */
+async function asPhone(page: Page, share?: "done" | "cancel") {
+  await page.addInitScript((how) => {
+    const n = navigator as unknown as Record<string, unknown>;
+    if (!how) {
+      // (a plain-http phone page has no share sheet)
+      Object.defineProperty(navigator, "canShare", { value: undefined, configurable: true });
+      Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+      return;
+    }
+    n.__shared = 0;
+    Object.defineProperty(navigator, "canShare", { value: () => true, configurable: true });
+    Object.defineProperty(navigator, "share", {
+      value: async () => {
+        n.__shared = (n.__shared as number) + 1;
+        if (how === "cancel") throw new DOMException("closed", "AbortError");
+      },
+      configurable: true,
+    });
+  }, share);
+  const url = new URL(page.url());
+  await page.goto(`${url.protocol}//phone.localhost:${url.port}/`);
+}
+
+test("T-018: on a phone, a download nothing said finished is said as that; a checked one makes the delete a plain one", async ({ page }) => {
+  const m = phoneMoved();
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await open(page, { section: "career", handle: m.handle });
+  await asPhone(page);
+  await intoCareer(page);
+  const moved = page.locator(".career-moved");
+  await expect(moved.locator("[data-transfer-only-here]")).toBeVisible();
+  // the download: the app is told it started, and the panel says it can't tell whether it finished
+  const download = page.waitForEvent("download");
+  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
+  expect((await download).suggestedFilename()).toMatch(/-transfer\.lscareer$/);
+  await expect(page.getByText("The transfer file is downloading to this device.")).toBeVisible();
+  await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: false }]);
+  await expect(moved.locator("[data-transfer-downloaded]")).toContainText("You downloaded the transfer file, but a browser doesn't tell the app whether a download finished.");
+  await expect(moved.locator("[data-transfer-only-here]")).toHaveCount(0);
+  await shot(page, "moved-phone-downloaded");
+  // checked: the downloaded file picked and read back whole
+  const chooser = page.waitForEvent("filechooser");
+  await moved.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/json", buffer: Buffer.from(TRANSFER_FILE) });
+  await expect(page.getByText("The downloaded transfer file is whole.")).toBeVisible();
+  await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: TID, checked: true }]);
+  await expect(moved.locator("[data-transfer-downloaded], [data-transfer-only-here]")).toHaveCount(0);
+  // the Careers page (the same page load: the check is seen by its More menu): one plain question
+  await backToCareers(page);
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await expect(page.getByRole("menuitem", { name: "Check the download" })).toHaveCount(0);
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("Delete Basement Heroes and everything saved in it? This can't be undone.");
+  await expect(ask).not.toContainText("transfer file");
+  await ask.getByRole("button", { name: "Delete it", exact: true }).click();
+  await expect(page.getByText("Career deleted.")).toBeVisible();
+  expect(m.deletes).toEqual([{}]);
+});
+
+test("T-018: deleting on a phone: download first, then check it, in the one question; a file cut short deletes nothing", async ({ page }) => {
+  const m = phoneMoved();
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await open(page, { section: "career", handle: m.handle });
+  await asPhone(page);
+  const more = () => page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await more();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("This career's transfer file is only saved here.");
+  // the download: nothing deleted, and the third way is the check now
+  const download = page.waitForEvent("download");
+  await ask.getByRole("button", { name: "Download the transfer file first" }).click();
+  await download;
+  await expect(ask).toContainText("The transfer file is downloading, so nothing was deleted.");
+  expect(m.deletes).toEqual([]);
+  await shot(page, "delete-phone-downloading");
+  // a file cut short (a download that didn't finish): not counted, nothing deleted
+  let chooser = page.waitForEvent("filechooser");
+  await ask.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/json", buffer: Buffer.from(TRANSFER_FILE.slice(0, 30)) });
+  await expect(ask).toContainText("That file isn't whole (the download may not have finished). Save the transfer file again. Nothing was deleted.");
+  // another career's file: the app says so
+  chooser = page.waitForEvent("filechooser");
+  await ask.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "other.lscareer", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ format: "lscareer", transfer: "ffffffffffffffff" })) });
+  await expect(ask).toContainText("That isn't this career's transfer file.");
+  expect(m.deletes).toEqual([]);
+  // the whole file: checked, then deleted
+  chooser = page.waitForEvent("filechooser");
+  await ask.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/json", buffer: Buffer.from(TRANSFER_FILE) });
+  await expect(page.getByText("Career deleted.")).toBeVisible();
+  expect(m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: "ffffffffffffffff", checked: true }, { transfer: TID, checked: true }]);
+  expect(m.deletes.length).toBe(1);
+});
+
+test("T-018: a download the app was told of earlier is said as that, on the phone and on the computer", async ({ page }) => {
+  const m = phoneMoved({ downloaded: 1_700_000_000 });
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await open(page, { section: "career", handle: m.handle });
+  await intoCareer(page);
+  // the computer: the phone's download is said, and the file can be saved here
+  const moved = page.locator(".career-moved");
+  await expect(moved.locator("[data-transfer-downloaded]")).toContainText("The transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished");
+  await expect(moved.getByRole("button", { name: "Check the download" })).toHaveCount(0);
+  await shot(page, "moved-computer-downloaded");
+  await backToCareers(page);
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  await expect(page.getByRole("alertdialog")).toContainText("This career's transfer file was downloaded to a phone or tablet, but the app can't tell whether that download finished");
+  await expect(page.getByRole("alertdialog").getByRole("button", { name: "Save the transfer file first" })).toBeVisible();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
+  // the phone: its own words, with the check as the third way
+  await asPhone(page);
+  await page.locator(".rooms-hero").getByRole("button", { name: "More for Basement Heroes" }).click();
+  await page.getByRole("menuitem", { name: "Delete this career" }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("You downloaded this career's transfer file, but the app can't tell whether the download finished. If it didn't, deleting Basement Heroes deletes the only copy");
+  await expect(ask.getByRole("button", { name: "Check the download" })).toBeVisible();
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "delete-phone-downloaded");
+  await ask.getByRole("button", { name: "Delete it and the file" }).click();
+  await expect(page.getByText("Career deleted.")).toBeVisible();
+  expect(m.deletes).toEqual([{ lose_transfer: true }]);
+});
+
+test("T-018: a phone's share sheet says when the file is saved: that counts at once; closed, nothing is noted", async ({ page }) => {
+  const m = phoneMoved();
+  await open(page, { section: "career", handle: m.handle });
+  await asPhone(page, "cancel");
+  const moved = page.locator(".career-moved");
+  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
+  await expect(page.getByText("The transfer file is kept in this career's folder.")).toBeVisible();
+  expect(m.notes).toEqual([]);
+  await asPhone(page, "done");
+  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
+  await expect(page.getByText("Transfer file saved.")).toBeVisible();
+  await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: true }]);
+  await expect(moved.locator("[data-transfer-downloaded], [data-transfer-only-here]")).toHaveCount(0);
+  expect(await page.evaluate(() => (navigator as unknown as { __shared: number }).__shared)).toBe(1);
+});
+
 test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standard", async ({ page }) => {
   const c = career(VIEWS(), "dead");
   await open(page, { section: "career", handle: c.handle });

@@ -358,7 +358,7 @@ export default function Career() {
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
-  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} /></div>;
+  if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} downloaded={fate.moved.downloaded} /></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);

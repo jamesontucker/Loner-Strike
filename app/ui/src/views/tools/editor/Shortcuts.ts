@@ -14,6 +14,7 @@ import { useP5 } from "./p5store";
 import { useEditor } from "./store";
 import { blenderFly, NAV_KEYS, useNav } from "./navigation";
 import { navWantsKey } from "./NavCamera";
+import { rampWantsKey } from "./RampTool";
 import { tr } from "../../../i18n";
 import { shortcut } from "../../../i18n/keys";
 
@@ -340,8 +341,9 @@ export function useShortcuts() {
   useKeyTitles();
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      // the camera's keys while looking round (navigation presets)
-      if (navWantsKey(e)) return;
+      // the camera's keys while looking round (navigation presets), and the Ramp tool's while it
+      // has points (Enter, Escape, Delete: RampTool.tsx useRampKeys)
+      if (navWantsKey(e) || rampWantsKey(e)) return;
       const held = keyName(e);
       if (e.repeat && held && keyMap().has(held) && !isField(e.target)) {
         // a held key runs its command once (the grid keys may step on)

@@ -13,13 +13,24 @@ import { COMPONENT_MIME } from "./P4Scene";
 import { useEditor } from "./store";
 import "./p4.css";
 import { serverText, tr } from "../../../i18n";
+import { mapNameProblem } from "./mapName";
 
 const norm = (s: string) => s.toLowerCase().replace(/[_-]+/g, " ");
 
-/** The compiler's name for the open map (as tools/compile.rs map_name). */
+/** The compiler's name for a document name (as tools/compile.rs map_name). */
 export function mapNameOf(name: string) {
   const n = name.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "").slice(0, 31);
-  return !n || n === "untitled" ? "ls_newmap" : n;
+  if (!n || n === "untitled") return "ls_newmap";
+  // (a name Windows or the compiler can't take: "con", "-")
+  return mapNameProblem(n) ? `ls_${n}`.slice(0, 31).replace(/-/g, "_") : n;
+}
+
+/** The name the open map compiles to (as tools/compile.rs project_map_name): the project's own map
+ *  name when it has a good one, else its document name as the compiler writes it. Component files
+ *  are saved under it, the game loads them by it and the editor's checks read them by it (T-014). */
+export function projectMapNameOf(doc: { name?: string; editor?: { mapName?: string | null } | null } | null | undefined) {
+  const own = doc?.editor?.mapName;
+  return own && !mapNameProblem(own) ? own : mapNameOf(doc?.name ?? "");
 }
 
 export function ComponentPanel() {
@@ -27,7 +38,7 @@ export function ComponentPanel() {
   const doc = useEditor((s) => s.doc);
   const [lib, setLib] = useState<{ groups: string[]; components: ComponentDef[] } | null>(null);
   const [q, setQ] = useState("");
-  const [map, setMap] = useState(() => mapNameOf(doc?.name ?? ""));
+  const [map, setMap] = useState(() => projectMapNameOf(doc));
   const [mode, setMode] = useState("");
   const [busy, setBusy] = useState<"save" | "load" | null>(null);
   useEffect(() => {

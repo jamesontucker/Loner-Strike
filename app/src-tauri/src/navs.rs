@@ -278,11 +278,27 @@ pub fn copy_to_server(e: &Entry, only: Option<&str>, quiet: bool) -> Sent {
 
 /// `loaded`: what the server is playing (asked only when a map it has a nav for would change).
 pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, quiet: bool, loaded: &dyn Fn() -> Loaded) -> Sent {
+    copy_listing(e, hl, local, only, quiet, loaded, &|r| machine_navs(r, &e.id, &e.game))
+}
+
+/// copy_with, with `machine` listing the navs on a server's machine (machine_navs).
+fn copy_listing(
+    e: &Entry,
+    hl: &Path,
+    local: &LocalNavs,
+    only: Option<&str>,
+    quiet: bool,
+    loaded: &dyn Fn() -> Loaded,
+    machine: &dyn Fn(&crate::remote::RemoteInfo) -> Result<HashMap<String, f64>, String>,
+) -> Sent {
     let _g = PLACING.lock().unwrap_or_else(|e| e.into_inner());
     let dest_dir = e.dir.join(&e.game).join("maps");
     let there = navs_in(&dest_dir);
+    // maps a server on another machine has a nav of its own for (older than ours, so ours would
+    // go up): its bots may be playing on it, the same as a nav in this computer's copy (T-012)
+    let mut machine_has: HashSet<String> = HashSet::new();
     let asked = std::cell::OnceCell::new();
-    let holds = |stem: &str| asked.get_or_init(loaded).holds(stem, there.contains_key(stem));
+    let holds = |stem: &str, machine_has: &HashSet<String>| asked.get_or_init(loaded).holds(stem, there.contains_key(stem) || machine_has.contains(stem));
     let mut out = Sent::default();
     let mut copy: Vec<(&String, &Nav)> = Vec::new();
     let mut ask: Vec<(&String, &Nav)> = Vec::new();
@@ -321,7 +337,7 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
         }
         if !ask.is_empty() {
             // (can't tell: nothing sent now, asked again next time)
-            if let Ok(on_machine) = machine_navs(r, &e.id, &e.game) {
+            if let Ok(on_machine) = machine(r) {
                 for (stem, nav) in ask {
                     let ours = nav.modified.duration_since(SystemTime::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0);
                     match on_machine.get(stem.as_str()) {
@@ -329,14 +345,20 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
                             newer.insert(key(stem), nav.modified);
                             out.had.push(stem.clone());
                         }
-                        _ => copy.push((stem, nav)),
+                        Some(_) => {
+                            machine_has.insert(stem.clone());
+                            copy.push((stem, nav));
+                        }
+                        None => copy.push((stem, nav)),
                     }
                 }
             }
         }
     }
     for (stem, nav) in copy {
-        if holds(stem) {
+        // (for a server on another machine, nothing reaches it until the next upload: a map held
+        // here isn't put in the copy, so the sync after it plays another map, or stops, sends it)
+        if holds(stem, &machine_has) {
             out.waiting.push(stem.clone());
             continue;
         }
@@ -362,10 +384,11 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
             let size = bsp_size(&game_dirs(&e.dir, &e.game), stem).or_else(|| bsp_size(&game_dirs(hl, &e.game), stem));
             let Some(nav) = pick(navs, &e.game, size) else { continue };
             let Some((name, _)) = there.get(stem.as_str()) else { continue };
-            if !same_file(&nav.path, &dest_dir.join(name)) || !knowledge_due(nav, &dest_dir) {
+            // (the cheap check first: comparing navs reads both files, for every map; T-013)
+            if !knowledge_due(nav, &dest_dir) || !same_file(&nav.path, &dest_dir.join(name)) {
                 continue;
             }
-            if holds(stem) {
+            if holds(stem, &machine_has) {
                 out.waiting.push(stem.clone());
             } else {
                 send_knowledge(nav, &dest_dir);
@@ -375,11 +398,31 @@ pub fn copy_with(e: &Entry, hl: &Path, local: &LocalNavs, only: Option<&str>, qu
     out
 }
 
-/// Whether two files hold the same bytes.
+/// Whether two files hold the same bytes. One this app placed keeps its source's time (place), so
+/// the same length and the same modified time count as the same file without reading either;
+/// otherwise they're compared a block at a time, stopping at the first difference (T-013).
 fn same_file(a: &Path, b: &Path) -> bool {
-    match (std::fs::metadata(a), std::fs::metadata(b)) {
-        (Ok(x), Ok(y)) if x.len() == y.len() => matches!((std::fs::read(a), std::fs::read(b)), (Ok(x), Ok(y)) if x == y),
-        _ => false,
+    let (Ok(x), Ok(y)) = (std::fs::metadata(a), std::fs::metadata(b)) else { return false };
+    if x.len() != y.len() {
+        return false;
+    }
+    if matches!((x.modified(), y.modified()), (Ok(p), Ok(q)) if p == q) {
+        return true;
+    }
+    let (Ok(mut fa), Ok(mut fb)) = (std::fs::File::open(a), std::fs::File::open(b)) else { return false };
+    let (mut ba, mut bb) = (vec![0u8; 64 * 1024], vec![0u8; 64 * 1024]);
+    loop {
+        let n = match fa.read(&mut ba) {
+            Ok(n) => n,
+            Err(_) => return false,
+        };
+        if n == 0 {
+            // (the other one must end here too)
+            return matches!(fb.read(&mut bb[..1]), Ok(0));
+        }
+        if fb.read_exact(&mut bb[..n]).is_err() || ba[..n] != bb[..n] {
+            return false;
+        }
     }
 }
 
@@ -460,8 +503,12 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     for e in list {
         let s = copy_with(&e, hl, &local, Some(map), false, &|| servers::loaded_map(&e));
         if !s.waiting.is_empty() {
-            // (it goes in at the server's next map change: servers::send_new_navs)
-            servers::navs_wait(&e.id, &s.waiting);
+            // it goes in at the server's next map change: one on this computer is tried again
+            // every few seconds (servers::navs_wait); one on another machine isn't in the copy
+            // yet, and the background upload (servers::sync_loop, once a minute) asks again (T-012)
+            if e.remote.is_none() {
+                servers::navs_wait(&e.id, &s.waiting);
+            }
             waiting.push(e.name);
         } else if !s.sent.is_empty() {
             match e.remote.is_some().then(|| servers::sync(&e, false)) {
@@ -1572,6 +1619,66 @@ mod tests {
         assert!(again.sent.is_empty() && again.waiting.is_empty());
         assert!(Loaded::Map("de_a".into()).holds("de_a", true) && !Loaded::Map("de_a".into()).holds("de_a", false));
         assert!(!Loaded::Stopped.holds("de_a", true) && Loaded::Unknown.holds("de_x", true));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// T-012: a server on another machine with a nav of its own (one this computer's copy doesn't
+    /// have, older than ours) that's playing that map: ours waits (not put in the copy, so the
+    /// upload doesn't send it) and goes in once it plays another map. A map it has no nav for goes
+    /// at once, and one it has a newer nav for is left alone.
+    #[test]
+    fn a_machines_own_nav_waits_while_it_plays_the_map() {
+        let root = temp("navs-remote-");
+        let (hl, srv) = (root.join("game"), root.join("srv"));
+        let maps = hl.join("cstrike/maps");
+        for m in ["de_a", "de_b", "de_c"] {
+            write_at(&maps.join(format!("{m}.bsp")), &[0u8; 10], 3 * HOUR);
+            write_at(&maps.join(format!("{m}.nav")), &nav_bytes(5, 10, 3000), 2 * HOUR);
+            write_at(&maps.join(format!("{m}.lsv")), &lsv(true, 100), 2 * HOUR);
+        }
+        let mut e = server(&srv, "cstrike");
+        e.id = format!("t012-{}", std::process::id());
+        e.remote = Some(serde_json::from_value(json!({"host": "203.0.113.9", "key": "k"})).unwrap());
+        let ours = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap().as_secs_f64() - 2.0 * 3600.0;
+        // the machine learned de_a itself (older than ours) and de_c later than ours; no de_b
+        let machine = |_: &crate::remote::RemoteInfo| -> Result<HashMap<String, f64>, String> { Ok(HashMap::from([("de_a".to_string(), ours - 3600.0), ("de_c".to_string(), ours + 60.0)])) };
+        let local = local_navs(&hl, SystemTime::now());
+        let smaps = srv.join("cstrike/maps");
+        let s = copy_listing(&e, &hl, &local, Some("de_a"), true, &|| Loaded::Map("de_a".into()), &machine);
+        assert_eq!((s.sent.len(), s.waiting.clone()), (0, vec!["de_a".to_string()]));
+        assert!(!smaps.join("de_a.nav").exists() && !smaps.join("de_a.lsv").exists(), "nothing in the copy to upload");
+        assert_eq!(copy_listing(&e, &hl, &local, Some("de_a"), true, &|| Loaded::Unknown, &machine).waiting, ["de_a"]);
+        // playing de_b, which it has no nav for: de_b goes at once, de_a still not (another map now: it goes)
+        let mut s = copy_listing(&e, &hl, &local, None, true, &|| Loaded::Map("de_b".into()), &machine);
+        s.sent.sort();
+        assert_eq!((s.sent, s.had, s.waiting.len()), (vec!["de_a".to_string(), "de_b".to_string()], vec!["de_c".to_string()], 0));
+        assert_eq!(std::fs::metadata(smaps.join("de_a.lsv")).unwrap().len(), 100, "the knowledge goes with it");
+        assert!(!smaps.join("de_c.nav").exists(), "the machine's newer one stays");
+        // a machine that doesn't answer: nothing goes, nothing waits (asked again next time)
+        std::fs::remove_dir_all(&srv).unwrap();
+        let s = copy_listing(&e, &hl, &local, Some("de_a"), false, &|| Loaded::Stopped, &|_| Err("down".into()));
+        assert!(s.sent.is_empty() && s.waiting.is_empty() && !smaps.join("de_a.nav").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// T-013: two navs are the same file by their bytes; a copy this app placed (same length and
+    /// time) is known without reading it
+    #[test]
+    fn same_file_compares_bytes_and_trusts_a_placed_copy() {
+        let root = temp("navs-same-");
+        let big: Vec<u8> = (0..200_000u32).map(|i| (i % 251) as u8).collect();
+        let mut late = big.clone();
+        late[150_000] ^= 1;
+        write_at(&root.join("a.nav"), &big, HOUR);
+        write_at(&root.join("b.nav"), &big, 2 * HOUR);
+        write_at(&root.join("c.nav"), &late, 2 * HOUR);
+        write_at(&root.join("d.nav"), &big[..199_999], 2 * HOUR);
+        assert!(same_file(&root.join("a.nav"), &root.join("b.nav")), "same bytes, other times");
+        assert!(!same_file(&root.join("a.nav"), &root.join("c.nav")), "a difference past the first block");
+        assert!(!same_file(&root.join("a.nav"), &root.join("d.nav")), "another length");
+        assert!(!same_file(&root.join("a.nav"), &root.join("none.nav")));
+        place(&root.join("a.nav"), &root.join("e.nav"), std::fs::metadata(root.join("a.nav")).unwrap().modified().unwrap()).unwrap();
+        assert!(same_file(&root.join("a.nav"), &root.join("e.nav")), "placed with the source's time");
         let _ = std::fs::remove_dir_all(&root);
     }
 

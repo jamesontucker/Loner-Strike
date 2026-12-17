@@ -297,6 +297,18 @@ export function clearRamp() {
   });
 }
 
+/** Takes point `i` off the path. Path Z is where the next point goes: with the last point taken
+ *  away it goes back to the new last point's height (the next point carries on from there, not
+ *  from the one removed); a middle point, or the only one, leaves it as it is (a typed height is
+ *  kept). T-017 */
+export function removeRampPoint(i: number) {
+  const st = useRamp.getState();
+  if (i < 0 || i >= st.points.length) return;
+  const points = st.points.filter((_, k) => k !== i);
+  const last = i === st.points.length - 1 ? points[points.length - 1] : undefined;
+  useRamp.setState(last ? { points, picked: null, z: last.at[2] } : { points, picked: null });
+}
+
 /** Make the ramp (or apply the changes to the one being edited). */
 export async function finishRamp() {
   const st = useRamp.getState();
@@ -598,26 +610,29 @@ function Handles({ points, picked }: { points: RampPoint[]; picked: number | nul
   );
 }
 
-/** Enter makes the ramp, Escape clears the points, Delete takes away the picked point (only
- *  while the Ramp tool has points, so the editor's own keys work otherwise). */
+/** The Ramp tool's own keys: Enter makes the ramp, Escape clears the points, Delete or Backspace
+ *  takes away the picked point (else the last), only while the Ramp tool has points and not in a
+ *  field, so the editor's own keys work otherwise. The editor's shortcuts leave these keys to it
+ *  (Shortcuts.ts asks here first, as it asks the camera): Delete is also the editor's delete,
+ *  which would otherwise take the key and delete the map's picked brushes instead (T-017). */
+export function rampWantsKey(e: KeyboardEvent): boolean {
+  if (useEditor.getState().tool !== "ramp" || !useRamp.getState().points.length) return false;
+  const t = e.target as HTMLElement | null;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return false;
+  if (e.key === "Enter" || e.key === "Escape") return true;
+  return (e.key === "Delete" || e.key === "Backspace") && !e.metaKey && !e.ctrlKey;
+}
+
 export function useRampKeys() {
   const tool = useEditor((s) => s.tool);
   useEffect(() => {
     if (tool !== "ramp") return;
     const key = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (!rampWantsKey(e)) return;
       const st = useRamp.getState();
-      if (!st.points.length) return;
       if (e.key === "Enter") void finishRamp();
       else if (e.key === "Escape") clearRamp();
-      else if ((e.key === "Delete" || e.key === "Backspace") && !e.metaKey && !e.ctrlKey) {
-        const i = st.picked ?? st.points.length - 1;
-        useRamp.setState({
-          points: st.points.filter((_, k) => k !== i),
-          picked: null,
-        });
-      } else return;
+      else removeRampPoint(st.picked ?? st.points.length - 1);
       e.preventDefault();
       e.stopPropagation();
     };
@@ -838,13 +853,7 @@ export function RampPanel() {
                     className="btn small"
                     title={tr("editor:rampTool.removePoint")}
                     aria-label={tr("editor:rampTool.removePoint")}
-                    onClick={(e) => (
-                      e.stopPropagation(),
-                      s.set({
-                        points: s.points.filter((_, k) => k !== i),
-                        picked: null,
-                      })
-                    )}
+                    onClick={(e) => (e.stopPropagation(), removeRampPoint(i))}
                   >
                     ×
                   </button>

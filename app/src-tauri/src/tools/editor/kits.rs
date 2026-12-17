@@ -533,6 +533,15 @@ pub fn packs_in(game_dir: &Path, map: &str, mode: &str) -> Vec<Pack> {
     out
 }
 
+/// The live checks with the map's components packs from the game in `game_dir`. The packs are
+/// looked up under the name the map compiles to (compile::project_map_name: the project's own map
+/// name, else its name as the compiler writes it), which the Components panel saves under and the
+/// game loads, not the document's name ("My Outpost" compiles to my_outpost) (T-014).
+pub fn issues_in_game(doc: &MapDocument, doc_name: &str, kits: &[Kit], game_dir: Option<&Path>) -> Vec<Issue> {
+    let map = crate::tools::compile::project_map_name(doc, doc_name);
+    issues_with(doc, kits, &|mode: &str| game_dir.map(|g| packs_in(g, &map, mode)).unwrap_or_default())
+}
+
 /// The live checks for every mode the map is made for.
 pub fn issues(doc: &MapDocument, kits: &[Kit]) -> Vec<Issue> {
     issues_with(doc, kits, &|_: &str| vec![])
@@ -846,6 +855,42 @@ pub mod tests {
         let found: Vec<String> = packs_in(&g, "ls_x", "laststand").into_iter().map(|p| p.file).collect();
         assert_eq!(found, ["addons/amxmodx/configs/gamemodes/components/ls_x.laststand.ini", "addons/amxmodx/configs/components/ls_x.ini"]);
         assert!(packs_in(&g, "../ls_x", "laststand").is_empty() && packs_in(&g, "ls_x", "a/b").is_empty());
+        let _ = std::fs::remove_dir_all(&g);
+    }
+
+    /// T-014: the components file is looked up under the name the map compiles to, the one the
+    /// Components panel saves under: "My Outpost" -> my_outpost, or the project's own map name
+    #[test]
+    fn components_files_are_found_under_the_compiled_map_name() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let kit = parse(&std::fs::read_to_string(root.join("plugins/game/kits/laststand.kit.json")).unwrap()).unwrap();
+        let g = std::env::temp_dir().join(format!("ls-kitpacks-name-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&g);
+        let put = |map: &str| {
+            let p = g.join(format!("addons/amxmodx/configs/components/{map}.{}.ini", kit.mode.id));
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, "ls_wave_spawner 0 0 330 team=t air=1\n").unwrap();
+        };
+        let mut d = MapDocument::new();
+        let mut e = Entity::new("ls_wave_spawner");
+        e.set("origin", "0 0 8");
+        e.set("team", "1");
+        d.insert_entity(e);
+        d.world.keys.push((MODES_KEY.into(), kit.mode.id.clone()));
+        let no_air = |d: &MapDocument, name: &str| issues_in_game(d, name, std::slice::from_ref(&kit), Some(g.as_path())).iter().any(|i| i.code == "kit-no-air");
+        assert!(no_air(&d, "My Outpost"), "no file yet");
+        put("my_outpost");
+        assert!(!no_air(&d, "My Outpost"), "the panel's my_outpost.<mode>.ini counts");
+        // a mixed-case name compiles to lower case (ls_outpost.bsp), and the file is looked for so on Linux too
+        assert!(no_air(&d, "LS_Outpost"));
+        put("ls_outpost");
+        assert!(!no_air(&d, "LS_Outpost"));
+        // a project with its own map name: that name's file, not the document's
+        d.editor.map_name = Some("LS_Base_edit".into());
+        assert!(no_air(&d, "My Outpost"), "my_outpost isn't the map the game loads");
+        put("LS_Base_edit");
+        assert!(!no_air(&d, "My Outpost"));
+        assert!(issues_in_game(&d, "My Outpost", std::slice::from_ref(&kit), None).iter().any(|i| i.code == "kit-no-air"), "no game: no files");
         let _ = std::fs::remove_dir_all(&g);
     }
 }

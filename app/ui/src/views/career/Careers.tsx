@@ -1,7 +1,7 @@
 // Careers, the start page (mockup v5 01-careers, 02-careers-first-time): Continue the last
 // career, your other careers with Open and More, New career, import a career file, the Hall of
 // Fame and graveyard with a memorial. With no career yet: the first-time hero and Quick start.
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { fmtDate, fmtFixed, Trans, useT, type T } from "../../i18n";
 import { Menu } from "../../menu";
@@ -259,49 +259,161 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
   );
 }
 
+// ---- where a moved career's transfer file is, besides its folder (S-014, T-018) ----------------
+/** "saved": a copy the app knows of (the computer's save dialog, the phone's share sheet, or a
+ *  download picked and read back whole); "downloaded": a phone or tablet download nothing said
+ *  finished (a browser never does). By career id, for every panel and menu of it on the page: a
+ *  save in one is seen by the delete in another. */
+type TransferCopy = "saved" | "downloaded";
+const transferCopies = new Map<string, TransferCopy>();
+const copyListeners = new Set<() => void>();
+function setTransferCopy(id: string, copy: TransferCopy) {
+  if (transferCopies.get(id) === "saved" && copy === "downloaded") return;
+  transferCopies.set(id, copy);
+  copyListeners.forEach((f) => f());
+}
+function useTransferCopy(id: string): TransferCopy | undefined {
+  return useSyncExternalStore(
+    (f) => (copyListeners.add(f), () => void copyListeners.delete(f)),
+    () => transferCopies.get(id),
+  );
+}
+
+/** The downloaded transfer file, picked on the device it went to (null: none picked). A browser
+ *  without the picker's cancel event: given up a few seconds after the page has its focus back. */
+function pickDownload(): Promise<File | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".lscareer,application/json";
+    input.hidden = true;
+    // (in the page: some phone browsers open no picker for one that isn't)
+    document.body.appendChild(input);
+    let done = false;
+    const finish = (f: File | null) => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("focus", back);
+      input.remove();
+      resolve(f);
+    };
+    const back = () => setTimeout(() => finish(input.files?.[0] ?? null), 3000);
+    input.addEventListener("change", () => finish(input.files?.[0] ?? null));
+    input.addEventListener("cancel", () => finish(null));
+    window.addEventListener("focus", back);
+    input.click();
+  });
+}
+
 /** A Hardcore career's transfer file, kept in the career's folder by the app (R-006): saved where
- *  the person picks through the computer's file dialog, or as a download on a phone. `save(file)`
- *  right after the transfer (the file it answered with), `again()` for a career that moved. */
+ *  the person picks through the computer's file dialog, or on a phone through its share sheet
+ *  (Save to Files: the app knows when it's done) or as a download (it doesn't: `check()` reads the
+ *  downloaded file back). `save(file)` right after the transfer (the file it answered with),
+ *  `again()` for a career that moved. */
 export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
-  // (saved here since the page loaded: the copy in the career's folder isn't the only one now)
-  const [saved, setSaved] = useState(false);
+  const copy = useTransferCopy(s.id);
   const id = encodeURIComponent(s.id);
   const name = `${s.tag.replace(/[^A-Za-z0-9_-]/g, "") || "career"}-transfer.lscareer`;
-  /** true when the file was saved (or handed to the phone's downloads) */
-  const save = async (file?: unknown): Promise<boolean> => {
+  /** tells the app the file reached this device: `checked` when it's known to be there whole */
+  const note = (transfer: unknown, checked: boolean) =>
+    typeof transfer === "string"
+      ? postJson<{ ok: true; saved: boolean } | Fail>(`/api/career/${id}/transfer-file/downloaded`, { transfer, checked }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }))
+      : Promise.resolve({ ok: false as const, error: t("fate.checkNotTransfer") });
+  /** "saved" when the app knows there's a copy now, "downloaded" when a download started that
+   *  nothing will say finished, false when nothing was saved */
+  const save = async (file?: unknown): Promise<TransferCopy | false> => {
     if (ON_THIS_COMPUTER) {
       const r = await postJson<{ ok: true; file: string } | { cancelled: true } | Fail>(`/api/career/${id}/transfer-file/save`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if ("cancelled" in r) return (toast(t("fate.transferKept")), false);
       if (failed(r)) return (toast(`${r.error} ${t("fate.transferKept")}`, true), false);
       toast(t("fate.transferredTo", { file: r.file }));
-      setSaved(true);
-      return true;
+      setTransferCopy(s.id, "saved");
+      return "saved";
     }
     const f = file ?? (await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/transfer-file`).catch(() => ({ ok: false as const, error: t("errors.unreachable") })));
     if (failed(f)) return (toast(`${f.error} ${t("fate.transferKept")}`, true), false);
+    const transfer = (f as Record<string, unknown>).transfer;
+    // the share sheet (a secure page only): it says when the file was saved, or that it wasn't
+    const shared = new File([JSON.stringify(f)], name, { type: "application/json" });
+    if (typeof navigator.canShare === "function" && navigator.canShare({ files: [shared] })) {
+      try {
+        await navigator.share({ files: [shared], title: name });
+        const r = await note(transfer, true);
+        if (failed(r)) {
+          // (saved on the phone, but the app couldn't note it: its delete still asks)
+          setTransferCopy(s.id, "downloaded");
+          return (toast(r.error, true), "downloaded");
+        }
+        setTransferCopy(s.id, "saved");
+        toast(t("fate.transferred"));
+        return "saved";
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") return (toast(t("fate.transferKept")), false);
+        // (sharing refused: a download instead)
+      }
+    }
     saveFile(name, f, true);
-    toast(t("fate.transferred"));
-    setSaved(true);
+    void note(transfer, false);
+    setTransferCopy(s.id, "downloaded");
+    toast(t("fate.downloadedUnchecked"));
+    return "downloaded";
+  };
+  /** the downloaded file, picked and read back: true when it's whole and this career's (the app
+   *  counts it as a copy now), else what's wrong */
+  const check = async (): Promise<true | string> => {
+    const picked = await pickDownload();
+    if (!picked) return t("fate.checkNone");
+    let transfer: unknown;
+    try {
+      transfer = (JSON.parse(await picked.text()) as Record<string, unknown>)?.transfer;
+    } catch {
+      // (cut short: a download that didn't finish doesn't read as a whole file)
+      return t("fate.checkIncomplete");
+    }
+    const r = await note(transfer, true);
+    if (failed(r)) return r.error;
+    setTransferCopy(s.id, "saved");
     return true;
   };
   const key = `career:transfer-file:${s.id}`;
-  return { save, saved, again: () => run(key, () => save(), t("fate.savingFile")), busy: busy(key) };
+  const checkKey = `career:transfer-check:${s.id}`;
+  return {
+    save,
+    check,
+    saved: copy === "saved",
+    downloaded: copy === "downloaded",
+    again: () => run(key, () => save(), t("fate.savingFile")),
+    busy: busy(key),
+    checkAgain: () =>
+      run(checkKey, async () => {
+        const r = await check();
+        toast(r === true ? t("fate.checkedOk") : r, r !== true);
+      }, t("fate.checking")),
+    checking: busy(checkKey),
+  };
 }
 
 /** A career that moved to another computer: locked here, with its transfer file to save again.
- *  `onlyHere`: the file was never saved anywhere else (S-014). */
-export function MovedPanel({ s, onlyHere }: { s: Pick<Summary, "id" | "tag">; onlyHere?: boolean }) {
+ *  `onlyHere`: the file was never saved anywhere else (S-014); `downloaded`: when it went to a
+ *  phone or tablet as a download nothing said finished (T-018). */
+export function MovedPanel({ s, onlyHere, downloaded }: { s: Pick<Summary, "id" | "tag">; onlyHere?: boolean; downloaded?: number | null }) {
   const { t } = useT("career");
   const saveTransfer = useSaveTransfer(s);
+  const unsure = onlyHere && !saveTransfer.saved && (saveTransfer.downloaded || !!downloaded);
   return (
     <section className="panel career-moved">
       <h2>{t("fate.movedTitle")}</h2>
       <p>{t("fate.movedText")}</p>
-      {onlyHere && !saveTransfer.saved && <p className="rooms-bad" data-transfer-only-here>{t("fate.movedOnlyHere")}</p>}
-      <BusyButton className="btn" busy={saveTransfer.busy} label={t("fate.saveAgain")} busyLabel={t("fate.savingFile")} onClick={() => void saveTransfer.again()} />
+      {onlyHere && !saveTransfer.saved && !unsure && <p className="rooms-bad" data-transfer-only-here>{t("fate.movedOnlyHere")}</p>}
+      {unsure && <p className="rooms-bad" data-transfer-downloaded>{t(ON_THIS_COMPUTER ? "fate.movedDownloadedComputer" : "fate.movedDownloaded")}</p>}
+      <div className="row">
+        <BusyButton className="btn" busy={saveTransfer.busy} label={t("fate.saveAgain")} busyLabel={t("fate.savingFile")} onClick={() => void saveTransfer.again()} />
+        {/* (the check reads the file on the device it was downloaded to) */}
+        {!ON_THIS_COMPUTER && onlyHere && !saveTransfer.saved && <BusyButton className="btn" busy={saveTransfer.checking} label={t("fate.checkDownload")} busyLabel={t("fate.checking")} onClick={() => void saveTransfer.checkAgain()} />}
+      </div>
     </section>
   );
 }
@@ -357,14 +469,41 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
     }, t("fate.transferring"));
   };
   // S-014: a moved career whose transfer file was never saved anywhere else loses its only copy
-  // with it, so that's asked on its own, with a way to save the file first
+  // with it, so that's asked on its own, with a way to save the file first. T-018: a copy the app
+  // knows of (the computer's dialog, the phone's share sheet, a download read back whole) makes it
+  // an ordinary delete; a phone download nothing said finished is said as that, with its check.
   const onlyHere = !saveTransfer.saved && (view ? !!view.consequences?.transferOnlyHere : !!s.transferOnlyHere);
-  const askLoseTransfer = () =>
-    ask(t("header.deleteTransferAsk", { name: s.clan }), {
+  const downloaded = saveTransfer.downloaded || !!(view ? view.consequences?.moved?.downloaded : s.transferDownloaded);
+  const askLoseTransfer = () => {
+    if (ON_THIS_COMPUTER) {
+      return ask(t(downloaded ? "header.deleteDownloadedElsewhereAsk" : "header.deleteTransferAsk", { name: s.clan }), {
+        ok: t("header.deleteTransferOk"),
+        danger: true,
+        save: { label: t("header.saveTransferFirst"), busy: t("fate.savingFile"), failed: t("header.saveTransferFailed"), run: async () => (await saveTransfer.save()) === "saved" },
+      });
+    }
+    // on a phone: download it (or share it) first, then check the download, in the one question
+    let step: "download" | "check" = downloaded ? "check" : "download";
+    let why = "";
+    const run = async () => {
+      if (step === "download") {
+        const r = await saveTransfer.save();
+        if (r === "saved") return true;
+        if (r === "downloaded") step = "check";
+        why = t(r === "downloaded" ? "header.downloadedCheckNow" : "header.saveTransferFailed");
+        return false;
+      }
+      const r = await saveTransfer.check();
+      if (r === true) return true;
+      why = `${r} ${t("header.nothingDeleted")}`;
+      return false;
+    };
+    return ask(t(downloaded ? "header.deleteDownloadedAsk" : "header.deleteTransferAsk", { name: s.clan }), {
       ok: t("header.deleteTransferOk"),
       danger: true,
-      save: { label: t("header.saveTransferFirst"), busy: t("fate.savingFile"), failed: t("header.saveTransferFailed"), run: () => saveTransfer.save() },
+      save: { label: () => t(step === "check" ? "fate.checkDownload" : "header.downloadTransferFirst"), busy: () => t(step === "check" ? "fate.checking" : "fate.savingFile"), failed: () => why, run },
     });
+  };
   const remove = async () => {
     if (!(await (onlyHere ? askLoseTransfer() : ask(t("header.deleteAsk", { name: s.clan }), { ok: t("header.deleteOk"), danger: true })))) return;
     type Deleted = { ok: boolean; error?: string; code?: string };
@@ -400,6 +539,8 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
         ...(ON_THIS_COMPUTER ? [{ label: t("stats.menu"), on: () => void exportStats(), busy: busy(`career:stats:csv:${s.id}`), busyLabel: t("stats.saving") }] : []),
         ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
         ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [{ label: t("fate.saveAgain"), on: () => void saveTransfer.again(), busy: saveTransfer.busy, busyLabel: t("fate.savingFile") }] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
+        // (T-018: a phone's download read back, so the app knows it's there)
+        ...(moved && onlyHere && !ON_THIS_COMPUTER ? [{ label: t("fate.checkDownload"), on: () => void saveTransfer.checkAgain(), busy: saveTransfer.checking, busyLabel: t("fate.checking") }] : []),
         { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy(`career:delete:${s.id}`), busyLabel: t("header.deleting") },
       ]}
     />

@@ -272,7 +272,9 @@ export function OutlinePanel({ extra }: { extra?: ReactNode }) {
     const payload = r.kind === "group" ? { brushes: [] as number[], entities: [] as number[], groups: [r.g.id] } : isOn(r) ? { brushes: s.sel.brushes, entities: s.sel.entities, groups: [] as number[] } : { ...idsOf(r), groups: [] as number[] };
     const label = r.kind === "group" ? r.g.name : payload.brushes.length + payload.entities.length > 1 ? tr("editor:outlinePanel.things", { count: payload.brushes.length + payload.entities.length }) : r.kind === "entity" ? nameOfE(r.e) || r.e.classname : tr("editor:outlinePanel.brushN", { id: r.kind === "brush" ? r.b.id : "" });
     let on = false;
-    const targetAt = (x: number, y: number) => (document.elementFromPoint(x, y) as HTMLElement | null)?.closest<HTMLElement>("[data-ol-drop]") ?? null;
+    // (the panel's own page: a popped-out Outline window has its own, T-008)
+    const page = (ev.currentTarget as Element).ownerDocument ?? document;
+    const targetAt = (x: number, y: number) => (page.elementFromPoint(x, y) as HTMLElement | null)?.closest<HTMLElement>("[data-ol-drop]") ?? null;
     const move = (m: PointerEvent) => {
       if (!on && Math.hypot(m.clientX - start.x, m.clientY - start.y) < 6) return;
       on = true;

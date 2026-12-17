@@ -18,7 +18,7 @@ import { applyDockPreset, DOCK_PRESETS, showPanel, type DockPresetId } from "./d
 import { DOCK_PANELS } from "./dockPanels";
 import { EMPTY_SEL, selectionBounds, useEditor, type ViewId } from "./store";
 import { useNav } from "../../../store";
-import { mapNameOf } from "./ComponentPanel";
+import { projectMapNameOf } from "./ComponentPanel";
 import { startTour } from "./Tour";
 import { useBrowser } from "./contentApi";
 import { toggleFrameTime } from "./FrameTime"; // MCP: frame-time readout
@@ -99,7 +99,7 @@ export async function publishMap() {
   if (!d) return;
   const over = await budgetWarnings();
   if (over.length && !(await askHooks.ask(tr("editor:commands.nearTheEnginesLimitsPlayers", { over: over.join("; ") }), tr("editor:commands.publishAnyway")))) return;
-  useNav.getState().go("tools", `community:publish:${mapNameOf(d.name)}`);
+  useNav.getState().go("tools", `community:publish:${projectMapNameOf(d)}`);
 }
 
 /** Playtest from anywhere (F5, Map > Playtest, the editor bar): the Compile panel opens and starts it. */

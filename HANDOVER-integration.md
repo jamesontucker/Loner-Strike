@@ -40,6 +40,47 @@ gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme
   team chat with a place (mp_location_area_info 2, "@ BombsiteA": **5 parts, all on words** - the old cap stopped after 3);
   Ukrainian asks -> outcome unsure-late, the written Ukrainian line typed ("чого ми такі", "норм"); no AMXX error log. Copies and
   slot removed after. Not checked live: the voice path (the copy has no voice pack; T-004 is buffers + trim, compiled).
+## r3b345-120 (review r3 batches 3-5 fix agent, 2026-12-16 16:00-17:10): ready to merge, nothing installed or pushed
+Branch **r3b345-120 tip 8645b6a35** off cut13-120 4e33ae10a (12 commits; app only; worktree ~/loner-strike-r3b345; PC tree
+S:\ls-agents\r3b345: repo (LF), warm target, game copy hl (from integration hl13), all mine, can go after the merge). REVIEW-2.0-r3.md:
+- **T-012** d2db31236: navs::copy_with (now copy_listing, the machine's listing injectable) notes the stems a server's machine has a
+  nav of its own for (older than ours) and holds them like a nav in the copy here (`there || machine_has`): not put in the copy, so
+  not uploaded while it plays that map; the next sync (copy_navs, once a minute) asks again. send_map reports a remote one as waiting
+  and calls navs_wait only for servers on this computer. Test a_machines_own_nav_waits_while_it_plays_the_map.
+- **T-013** d2db31236: knowledge_due runs before same_file; same_file trusts same length + same modified time (place() keeps the
+  source time), else compares 64 KB blocks and stops at the first difference. Test same_file_compares_bytes_and_trusts_a_placed_copy.
+- **T-014** 47954b4a5: kits::issues_in_game looks packs up under compile::project_map_name (editor.map_name, else map_name(doc)); the
+  editor checks use it. Same root in the UI: the Components panel's default name and File > Publish now use the project's map name
+  (projectMapNameOf; mapNameOf mirrors map_name's ls_ prefix for device names). MCP components_save_pack description says which name.
+  Test components_files_are_found_under_the_compiled_map_name (My Outpost, LS_Outpost, editor.map_name); the e2e test
+  findings_count_the_maps_components_file now writes ls_newmap.laststand.ini (what the panel saves for Untitled).
+- **T-015** 62a22950e: `; picked:` note in own:weapons (cp::Block.picked, split_blocks/render; is_block_note skips it in your text).
+  weaponsend::plan: picked = (block's picked, or every section of an old block) - gone here + add - remove; want = picked + needs;
+  removed = remove + what was there and isn't wanted; listed()'s off follows want. Send's summary shows "removed ..." (en weapons
+  send.resultRemoved). Test a_weapon_sent_for_another_goes_with_it (old block keeps everything).
+- **T-018** 778a4c8fb (+99d8771b3, 82fd52ab6), the coordinator's call: a phone download counts once the app knows it's whole.
+  A plain-http phone page can't know a browser download finished, so: POST /api/career/:id/transfer-file/downloaded {transfer
+  (the file's own tid, checked against the career's), checked}. checked true (the share sheet finished: navigator.share, secure pages
+  only; or the person picked the downloaded file in "Check the download" and it parsed whole with this tid) -> note_transfer_saved,
+  delete is the plain question; checked false -> moved.downloaded noted (summary transferDownloaded), and the delete/moved panel say
+  "downloaded, but the app can't tell whether it finished" with Check the download (phone) / Save the transfer file first (computer).
+  Phone delete question: Download the transfer file first, then the same button becomes Check the download (ui.tsx ask save
+  label/busy/failed may be functions). State lifted to a per-career store in Careers.tsx (MovedPanel and CareerMore share it).
+  MCP: route listed; Policy Change for checked false, **Ask** for checked true (it lifts the delete's transfer-file warning, so an
+  agent can't claim a copy alone); SHOWN checked, NOT_SHOWN transfer; /api/career area text. Tests
+  a_phone_download_counts_once_the_app_knows_it_finished, career_transfer_file_routes_follow_the_policy (extended), 4 career.spec T-018 specs.
+- **T-008** c57c17067: pointerHold attaches to the pressed element's own window/document (popped-out Dock windows), duck-typed
+  setPointerCapture; OutlinePanel's drop lookup uses the row's ownerDocument. New editor-popout-hold.spec.ts (in the webkit list).
+- **T-017** 5bb795c94 + 15b7211b7: removeRampPoint (key + table) puts Path Z at the new last point when the last is removed. Found
+  while testing: Delete/Backspace never reached the Ramp tool (the editor's edit.delete shortcut took it first: "pick something" or
+  it deleted the map's picked brushes); Shortcuts.ts now asks rampWantsKey first, like navWantsKey (Enter/Escape/Delete/Backspace
+  while the tool has points, not in a field).
+- **Tests (PC, slot1/slot2, -j 2, below normal, S:\ls-agents\r3b345):** navs:: 19, kits 7, weaponsend 7, creaturepack 29, weaponkind
+  22, career:: 282, mcp:: 88, **mcp_route_coverage passes**, the 3 MCP question tests pass; **full cargo 2220 passed, only the 5 known**.
+  tsc 0; i18n-rust --check, i18n-check clean (us-english flags only Models.tsx's GLSL `colour`, old). Playwright: career.spec transfer/
+  S-014/T-018 10/10 (bots.config); editor-popout-hold + editor-ramp **16/16 Chromium large+small, 8/8 WebKit**; editor-coverage keys +
+  panels 120/120 (Chromium); the new T-008/T-017 specs fail on cut13's UI files (3/3). Edge not run (GPU reserved). Shots looked at
+  (~/loner-strike-bench/r3b345-shots: phone delete steps, moved panels, popped-out Inspect/Outline, ramp after removing the last point).
 
 ## leftovers-120 (fix agent, 2026-12-16 13:20-15:00): ready to merge, nothing installed or pushed
 Branch **leftovers-120** off cut13-120 5e8487e06 (worktree ~/loner-strike-leftovers). Items from 2.0-STATUS-2026-12-16.md:
