@@ -431,8 +431,13 @@ mod tests {
 
     #[test]
     fn a_corner_pushed_in_splits_into_valid_brushes_filling_the_same_space() {
-        // the top corner pushed down into the cube: a dent (not convex), three faces bent
-        let b = dented(v3(64.0, 64.0, 64.0), v3(48.0, 48.0, 32.0));
+        // the top corner pushed down into the cube, past the plane of its three neighbors: a dent
+        // (not convex), three faces bent. (To (48 48 32), on that plane, the shape is the cube with
+        // the corner cut off, one brush.)
+        let b = dented(v3(64.0, 64.0, 64.0), v3(40.0, 40.0, 24.0));
+        let cut = triangulate(&dented(v3(64.0, 64.0, 64.0), v3(48.0, 48.0, 32.0))).unwrap();
+        assert_eq!(cut.len(), 1);
+        assert!(is_valid(&cut[0]));
         // (the volume its surface encloses as triangulated: each bent face folded the convex way
         // where it can be)
         let want: f64 = surface(&b).unwrap().iter().map(|t| t.p[0].dot(t.p[1].cross(t.p[2])) / 6.0).sum();

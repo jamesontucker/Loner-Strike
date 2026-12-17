@@ -175,7 +175,7 @@ fn bent_cube() -> crate::editor::doc::Brush {
     for l in &mut s {
         for p in l.iter_mut() {
             if p.approx_eq(v3(64.0, 64.0, 64.0), 1e-6) {
-                *p = v3(48.0, 48.0, 32.0);
+                *p = v3(40.0, 40.0, 24.0);
             }
         }
     }

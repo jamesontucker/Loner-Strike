@@ -1103,7 +1103,7 @@ mod tests {
         for l in &mut s {
             for p in l.iter_mut() {
                 if p.approx_eq(v3(564.0, 564.0, 160.0), 1e-6) {
-                    *p = v3(548.0, 548.0, 128.0);
+                    *p = v3(540.0, 540.0, 120.0);
                 }
             }
         }
