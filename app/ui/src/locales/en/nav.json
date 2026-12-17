@@ -247,7 +247,8 @@
       "overview": "Every tool to make maps, modes, weapons and more, as cards.",
       "skins": "The editor: your own look for weapons, player models and hands. What you have is in Library › Skins & models.",
       "people": "Who the bots are: kinds of people, how they play and talk, and the regulars' names. How many and how hard is in Play › Bots.",
-      "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get maps & more."
+      "community": "Find and share what's made with Loner-Strike, and try it in a click. Downloads from GameBanana are in Library › Get maps & more.",
+      "botchat": "What bots say in chat: every line by what happened, yours added and Loner-Strike's turned off. Who the bots are is in Bot people."
     },
     "yourgame": "Your own game when it hosts: who's on, moderation, admins, stats and the welcome page, with links to its game and library pages.",
     "botMemory": "Bots › Memory: what bots remember about you in Play (moments, nicknames, how they feel), and turning it off."
@@ -290,7 +291,8 @@
     "bots_memory": "memory remember privacy forget nickname moments bot friends",
     "settings": "preferences options language",
     "yourgame": "my game own local host people",
-    "ofYourGame": "{{page}} (your game)"
+    "ofYourGame": "{{page}} (your game)",
+    "tools_botchat": "chat lines messages say talk words write own custom"
   },
   "backTo": "Back to {{page}}",
   "crossLink": {

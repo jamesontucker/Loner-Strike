@@ -153,6 +153,10 @@
     "balance": {
       "label": "Mode balance",
       "blurb": "Bots play a mode a few times at each skill; see which side wins more, and by how much."
+    },
+    "botchat": {
+      "label": "Bot chat",
+      "blurb": "What bots say: browse every line, turn lines off and write your own, with who says them and when."
     }
   },
   "replaysComeMapSimulator": "Replays come from the Map simulator: bots play a map and you watch where they went.",

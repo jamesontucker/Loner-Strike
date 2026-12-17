@@ -33,13 +33,13 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 | skill | 0 newbie, 1 average, 2 good, 3 ex-clan |
 | region | us, uk, de, se, pl, ru, br, fr, nl, es, au, fi, dk |
 | role | 0 regular, 1 drifter, 2 admin-wannabe, 3 clan member, 4 afk-er |
-| hobby | two of: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal |
+| hobby | two of people.ini's `[hobbies]` (Loner-Strike's 16: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal; see Hobbies below) |
 
 Plus a man or a woman: not rolled with the rest but from the name's own number against the
 Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
 the same every game and moving the slider only ever makes more of them women. A name that says
-who someone is (people.ini `[names]`: Dave, Queen) keeps that; someone into "girlfriend" is a
-man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and
+who someone is (people.ini `[names]`: Dave, Queen) keeps that; someone into "girlfriend" (a hobby
+marked `man` in `[hobbies]`; `woman` the other way) is a man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and
 AI Conversation is told.
 
 Plus a playstyle (rusher, roamer, lurker, careful, camper, awper, knifer, nader, ninja,
@@ -170,6 +170,64 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
 - **Routes**: `GET /api/botmemory` (adds `on`, `servers`, each bot's `numbers`), `POST /forget
   {bot, kind, first}` (asks), `POST /clear {bot?, server?}` (asks; with `server`, on that hosted
   server), `POST /switch {on, server?}` (a change).
+
+## Hobbies (2.0)
+
+What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how common|man or woman`:
+
+    [hobbies]
+    wc3|10|-
+    girlfriend|10|man
+    skate|20|-
+
+- **id**: a letter, then small letters, digits and `_`, 15 at most (gm_people's HOBBY_LEN). It's what
+  kinds (`hobby=skate`), never-together pairs, named bots and chat lines (`hobby=skate`) name. A later
+  line for the same id is skipped; 64 hobbies at most (MAX_HOBBIES).
+- **how common**: 0-100, 10 is usual (an empty one is 10). 0: never rolled, only a kind or a named bot
+  that names it is into it.
+- **man / woman**: someone into it is one (the Men / Women slider at 0 makes no one a woman); `-` anyone.
+- Read at every map change (and `gm_people_reload`). **No section** (every people.ini before 2.0, and a
+  host's own that kept theirs): Loner-Strike's 16, all 10, girlfriend marked man, as before. A section
+  with fewer than two hobbies that can be rolled is logged and the 16 are used instead.
+- **Bots keep their hobbies.** The draws from a bot's name are the ones made before 2.0, in the built-in
+  16's places (so the rest of who someone is, which comes from the same random stream, never moves);
+  `hobby_from` turns a draw into one of the list's hobbies. With the shipped list (the 16, all equally
+  common) every bot is into exactly what it was. With a host's own list, in the shares the weights say:
+  the "extra" (their own hobbies, and how much more common than the usual weight some built-in ones
+  are) takes some bots, the same ones as more is added (raising one keeps everyone already into it); a
+  built-in hobby made less common than usual or taken out lets some or all of its bots go to the
+  others. Everyone else keeps theirs. Nothing about hobbies is in nVault (only a name's kind is), so a
+  changed list takes effect for every bot at the next map. The app's `who` (tools/people.rs) repeats it
+  exactly (`everyone_keeps_the_hobbies_their_names_gave_them` compares it with the old roll on every
+  regular's name).
+- **What bots call it in chat** (`{hobby}`): `[_hobby]` lines `*|id=word` in the bot chat files. A
+  language's own (botchat/<lang>/style.ini) names Loner-Strike's 16; the host's go in their own
+  botchat-user.ini for that language (English too: `*|skate=skateboarding`), read after Loner-Strike's,
+  the last line for an id winning. Without a word, the id itself (so a new hobby needs one when its id
+  isn't a word). AI Conversation's card says the English word.
+- **Bot people › Hobbies** edits it: the list with each hobby's name (what bots type in English), how
+  common (and about how many in 100 bots are into it), who's into it (anyone, only men, only women),
+  Rename (Loner-Strike's 16 keep their ids, which its lines name: only what bots type changes; a host's
+  own hobby gets a new id, and kinds, pairs, named bots, their chat lines and words follow), Remove (first
+  shows what names it: kinds and named bots, which then roll another; pairs, which go; Loner-Strike's
+  lines about it per language and their own, never said while it's gone; their words, which go), Add, and
+  "What bots call them in" a language. Save writes people.ini and the botchat-user.ini files the words
+  are in (backups first; a running game re-reads both).
+- Routes: GET /api/tools/people (people.hobbies: the section or null; catalog.hobbies as the game reads
+  it, catalog.builtinHobbies; hobbyWords: their English words), POST /save takes `words [{lang, hobby, word}]`,
+  `renamedHobbies [[from, to]]` and `removedHobbies [ids]`, GET /hobby-words?lang=, POST /hobby-uses {id,
+  people?}. `gm_people_selftest` checks the list (none, the shipped one, a host's own, too few) and that
+  every bot keeps its hobbies with the 16.
+
+## Your own bot chat lines (2.0)
+
+The lines Loner-Strike ships are replaced by every update; a host's own go in **botchat-user.ini**, one
+per language (configs/gamemodes/ for English, botchat/<lang>/ for the rest), which Loner-Strike never
+ships or touches. gm_botchat reads it last: its sections add to the shipped ones, `[_off]` turns shipped
+lines off first, `[_hobby]` names hobbies. The format and the page are in docs/bot-chat-style.md, "Your
+own lines". The app's **Bot chat** page (Library › Yours) browses every line by section with a search,
+turns Loner-Strike's lines off (and on), and adds, edits and removes the person's own, conditions picked
+and said in plain words, with a preview of which regulars would say a line and how it reads.
 
 ## Named bots and BotProfile.db import (2.0)
 

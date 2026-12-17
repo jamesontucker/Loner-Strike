@@ -55,7 +55,7 @@ A Tools section in the app for making things:
 - Test & fix: Map simulator (bots play a match on a map and a report says where they fight, fall or get stuck), Mode balance, Map doctor, Nav fixer.
 - Map extras: Callouts, Radar maker, Map viewer (with the bots' nav and what they learned), Textures & models.
 - Watch: Replay, Demos.
-- Customize: Crosshair & config, Bot people, Spray maker.
+- Customize: Crosshair & config, Bot people, Bot chat, Spray maker.
 
 ## New in 1.0: Community and AI agents
 

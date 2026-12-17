@@ -53,7 +53,7 @@ const tool = (id: string, group?: string): PageDef | null => {
   return { key: `tools:${id}`, section: "tools", tool: id, icon: t.icon ?? "tools", label: () => t.label, desc: () => (DESC_TOOLS.has(id) ? tr(`nav:desc.tools.${id}`) : t.blurb), group };
 };
 /** tools whose one line says how they differ from a page that sounds alike (the "overlaps") */
-const DESC_TOOLS = new Set(["skins", "people", "community"]);
+const DESC_TOOLS = new Set(["skins", "people", "botchat", "community"]);
 
 const real = (xs: (PageDef | null)[]) => xs.filter((x): x is PageDef => !!x);
 const createGroup = (g: string) => ({ "Studios": "studios", "Test & fix": "testFix", "Map extras": "mapExtras" })[g] ?? g;
@@ -127,6 +127,7 @@ export const HUBS: HubDef[] = [
       tool("playercfg", "yours"),
       tool("spray", "yours"),
       tool("people", "yours"),
+      tool("botchat", "yours"),
       tool("demos", "yours"),
     ]),
   },

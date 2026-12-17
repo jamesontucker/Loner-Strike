@@ -67,7 +67,8 @@ Conditions, space separated (all must hold; more of them = more specific = chose
   `age=kid|teen|adult|old`, `skill=newbie|average|good|pro`,
   `role=regular|drifter|admin|clan|afk`, `region=us|uk|de|se|pl|ru|br|fr|nl|es|au|fi|dk|lv|tr|ua|cn` (a bot of another language is from where it's spoken), `lang=en|de|es|lv|pl|bp|ru|tr|ua|cn` (the language it types in),
   `style=rusher|roamer|lurker|careful|camper|awper|knifer|nader|ninja|objective|weirdgun`,
-  `hobby=wc3|wow|halo|school|work|cars|music|lan|cz|source|awp|sleep|food|girlfriend|footy|metal`,
+  `hobby=wc3|wow|halo|school|work|cars|music|lan|cz|source|awp|sleep|food|girlfriend|footy|metal` (and the
+  host's own in people.ini's `[hobbies]`),
   `arch=<archetype name from people.ini>`; with >= <= != for the ordered ones
 - what's going on: `kills>=2` (this round), `deaths>=3` (in a row), `frags`, `kd>=1.5`,
   `alive<=1` (its team), `diff<=-3` (score), `vs>=3` (it killed the other one this map),
@@ -76,9 +77,69 @@ Conditions, space separated (all must hold; more of them = more specific = chose
 - memory (once gm_people remembers): `rel>=2` / `rel<=-2` (how it feels about the other one,
   -5..5), `fam>=3` (sessions together), `days>=7` (since it last saw them), `rival=1`
 - options: `!odds=30` (only that often, percent), `!cd=300` (not again for that many
-  seconds), `!once=map`, `!set=name/120` (raise a flag for 120 s that `flag=name` can check)
+  seconds), `!once=map` (or `!once=session`), `!set=name/120` (raise a flag for 120 s that `flag=name` can check)
 
 Text: placeholders {name} {other} {map} {place} {weapon} {hs} {carrier} {us} {them} {diff}
 {timeleft} {nextmap} {tag} {hobby}; inline choices {nice|ns|good one}; `@` at the start =
 team chat; ` >tag` at the end asks the one it's about (or another bot) for a reply from
 [r_tag]. Plain ASCII, no | outside {a|b}, under 100 characters (aim for under 40).
+
+## Your own lines
+
+Loner-Strike's own files are replaced by every update, so lines of your own go in **botchat-user.ini**,
+one per language: `configs/gamemodes/botchat-user.ini` for English, `configs/gamemodes/botchat/<lang>/botchat-user.ini`
+for a language (UTF-8 there, plain ASCII in English). Loner-Strike never ships that file and never writes
+over it. gm_botchat reads it after its own files (at every map change, and on `gm_botchat_reload`):
+
+    ; my lines
+    [greet]
+    arch=sk8_kid hobby=skate|anyone up for {hobby} after this map
+    [kill]
+    *|{nice|sick} one
+
+    [_off]
+    greet|*|hey
+    death
+
+    [_hobby]
+    *|skate=skateboarding
+
+- **Sections** add to Loner-Strike's (the same names, the same format and conditions as above). A section
+  nothing in the game asks for is never said; a reply section of your own (`[r_mytag]`, asked for with
+  ` >mytag`) works.
+- **`[_off]`** turns Loner-Strike's lines off before yours are read: `section|conditions|text` the line
+  written exactly so (as the shipped file has it), `section` alone every shipped line of that section (only
+  yours are said there then). A line an update has changed isn't matched any more and is said again; the
+  page tells you. To change one of Loner-Strike's lines, turn it off and add your own.
+- **`[_hobby]`** is what bots call a hobby in that language for `{hobby}` (people.ini's `[hobbies]`;
+  docs/bot-people.md, Hobbies): `*|id=word`. Yours win over Loner-Strike's (`style.ini`'s `[_hobby]`); in
+  English there's no shipped one, so a hobby is its id until you name it.
+- The game's limits: a section name of 47 characters, 1024 sections in all, 95 characters of conditions,
+  127 bytes a line in English (255 in a language), 100 characters of text (180 bytes in a language), and a bot
+  picks from the first 256 lines of a section that fit.
+
+**The Bot chat page** (Library › Yours › Bot chat; tools/botchat.rs, views/tools/botchat) does all of this
+without the syntax:
+
+- Every section in plain words ("Joining the server", "It died", "Answer: money") under the files' headings,
+  with how many of Loner-Strike's lines are on and how many are yours; a search over section names, notes
+  and the lines themselves; filters for sections with your lines and with lines turned off.
+- A section's lines with what each condition means ("is into skateboarding; it's dead; only 40% of the
+  times it fits"). Loner-Strike's lines: **Turn off** / **Turn on**, **Turn off all of Loner-Strike's lines
+  here**, and **Edit a copy** (turns the line off and starts one of yours from it). Yours: **Edit**, **Remove**.
+- The line editor: what the bot types, with placeholders to put in and a choice `{a|b}`, **Team chat only**
+  (`@`) and **Ask for a reply** (`>tag`); conditions added from pickers grouped as *Who says it* (kind of
+  person, traits, hobby, man or woman, language, old personality letters and moods), *What's going on*
+  (dead or alive, kills, deaths, the round, the side, the map, the mode...), *The one it's said to or about*
+  (a person or a bot, how it feels about them, days together, moments...) and *How often* (`!odds`, `!cd`,
+  `!once`), each said in words, with the line as the file writes it underneath. The preview: which of 60
+  sample regulars (your named bots, then the regulars' names) could say it, what it waits on, and the line
+  with its placeholders filled in for a few of them.
+- Per language: the app's language when bots type in it, else English; **Lines in** picks another. A
+  language without a section says English's (the page says how many).
+- Problems are checked against the game's limits as you go (errors stop a save). **Save** backs the old file
+  up (the app's botchat/backups, 10 kept) and makes a running game read it again; **More › Put back the
+  previous file** restores it.
+- Agents: GET /api/tools/botchat?lang=, POST /check {lang, mine?, line?}, /save {lang, mine}, /restore {lang}
+  (asks). `gm_botchat_selftest` checks the file is read after Loner-Strike's, `[_off]`, and that nothing
+  changes without it.

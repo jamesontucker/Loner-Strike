@@ -46,6 +46,7 @@ export const TOOLS: ToolEntry[] = [
   { id: "demos", label: "Demos", group: "Customize", icon: "tool-demos", blurb: "Your recorded demos and your servers' HLTV ones: what's in them, rename, delete, watch.", load: () => import("./demos/Demos") },
   { id: "playercfg", label: "Crosshair & config", group: "Customize", icon: "tool-playercfg", blurb: "Make your crosshair, keys, mouse and connection settings, with the crosshair drawn live.", load: () => import("./playercfg/PlayerConfig") },
   { id: "people", label: "Bot people", group: "Customize", icon: "tool-people", blurb: "Decide who the bots are: kinds of people, how they play and talk, and the regulars' names.", load: () => import("./people/People") },
+  { id: "botchat", label: "Bot chat", group: "Customize", icon: "tool-botchat", blurb: "What bots say: browse every line, turn lines off and write your own, with who says them and when.", load: () => import("./botchat/BotChat") },
   { id: "spray", label: "Spray maker", group: "Customize", icon: "tool-spray", blurb: "Make your in-game spray from pictures, words and stickers, and see it as the game draws it.", load: () => import("./spray/SprayMaker") },
   { id: "community", label: "Community", group: "Share", icon: "tool-community", blurb: "Find maps, modes and more made with Loner-Strike and try them in a click; publish your own.", load: () => import("./community/Community") },
 ];

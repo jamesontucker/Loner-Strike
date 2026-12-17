@@ -89,6 +89,7 @@ const P: Record<string, string> = {
   "tool-spray": '<rect x="6.5" y="9" width="8" height="12" rx="1.5"/><path d="M8.5 9V6.5h4V9M10.5 6.5V4.5h2.5"/><path d="M17 4.5h.01M19.5 3h.01M19.5 6h.01M17.5 8h.01M21 4.5h.01" stroke-width="2.2"/><path d="M6.5 13.5h8"/>',
   "tool-playercfg": '<path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/><path d="M12 12h.01" stroke-width="2.6"/>',
   "tool-people": '<rect x="2.5" y="5" width="19" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2.2"/><path d="M5 16.5c.7-1.8 2-2.8 3.5-2.8s2.8 1 3.5 2.8"/><path d="M14.5 10h4M14.5 13.5h3"/>',
+  "tool-botchat": '<path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3v-3H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 12.5h6"/>',
   // a speech bubble with a heart: What bots remember
   memory: '<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M12 14l-2.7-2.6a1.6 1.6 0 0 1 2.7-2 1.6 1.6 0 0 1 2.7 2z"/>',
   "tool-community": '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',

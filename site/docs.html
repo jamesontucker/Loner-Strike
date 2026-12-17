@@ -439,7 +439,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><a href="#map-editor">Map editor</a> with <a href="#compile-playtest">compile and playtest</a>, <a href="#map-import">Hammer, J.A.C.K. and TrenchBroom import</a> and a <a href="#content-browser">Content browser</a>.</li>
     <li><a href="#game-mode-studio">Game Mode Studio</a> with five <a href="#studio-examples">example modes</a>, a tour, <a href="#studio-help">node help</a>, <a href="#studio-checks">three checks</a> (Quick check, Compile, Test run), <a href="#studio-timelines">Timelines</a>, <a href="#studio-tables">data tables</a> and <a href="#studio-live-tweaks">live tweaks</a>; <a href="#plugin-studio">Plugin Studio</a> and <a href="#creature-studio">Creature Studio</a>.</li>
     <li><a href="#map-doctor">Map doctor</a>, <a href="#map-simulator">Map simulator</a>, <a href="#nav-fixer">Nav fixer</a>, <a href="#callouts">Callouts</a>, <a href="#radar-maker">Radar maker</a>.</li>
-    <li><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#spray-maker">Spray maker</a>.</li>
+    <li><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#bot-chat">Bot chat</a>, <a href="#spray-maker">Spray maker</a>.</li>
     <li><a href="#map-viewer">Map viewer</a>, <a href="#replay">Replay</a>, <a href="#demos">Demos</a>, <a href="#textures-models">Textures &amp; models</a>.</li>
   </ul>
   <h2 id="new-host">Host</h2>
@@ -1175,7 +1175,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
       <tr><td><b>Test &amp; fix</b></td><td><a href="#map-simulator">Map simulator</a>, <a href="#mode-balance">Mode balance</a>, <a href="#map-doctor">Map doctor</a>, <a href="#nav-fixer">Nav fixer</a></td></tr>
       <tr><td><b>Map extras</b></td><td><a href="#callouts">Callouts</a>, <a href="#tactics">Tactics</a>, <a href="#radar-maker">Radar maker</a>, <a href="#map-viewer">Map viewer</a>, <a href="#textures-models">Textures &amp; models</a></td></tr>
       <tr><td><b>Watch</b></td><td><a href="#replay">Replay</a>, <a href="#demos">Demos</a></td></tr>
-      <tr><td><b>Customize</b></td><td><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#spray-maker">Spray maker</a></td></tr>
+      <tr><td><b>Customize</b></td><td><a href="#crosshair-config">Crosshair &amp; config</a>, <a href="#bot-people">Bot people</a>, <a href="#bot-chat">Bot chat</a>, <a href="#spray-maker">Spray maker</a></td></tr>
       <tr><td><b>Share</b></td><td><a href="#community">Community</a></td></tr>
     </tbody>
   </table></div>
@@ -2139,9 +2139,23 @@ public on_spawn(id)
   <ul>
     <li><b>Kinds of people</b>: name, how common (per 100 new bots), how it chats and plays, and fixed or rolled traits. <b>Add</b>, <b>Duplicate</b>, <b>Remove</b>.</li>
     <li><b>How common traits are</b>: a slider each, and <b>Never together</b> for pairs.</li>
+    <li><b>Hobbies</b>: what bots can be into (two each) and bring up in chat. <b>Add</b>, <b>Rename</b>, <b>Remove</b> (it first says what uses the hobby), how common, whether only men or women are into it, and what bots call it in each language. Bots keep the hobbies they had; a new one goes to some of them.</li>
     <li><b>Regulars' names</b>: who has which. <b>Fresh names for everyone</b> starts over.</li>
   </ul>
-  <p><b>Save</b> applies straight away; name changes show from the next map. <b>More</b> has <b>Import…</b>, <b>Export…</b> and <b>Start from Loner-Strike's</b>.</p>
+  <p><b>Save</b> applies straight away; name changes show from the next map. <b>More</b> has <b>Import…</b>, <b>Export…</b> and <b>Start from Loner-Strike's</b>. What bots say is in <a href="#bot-chat">Bot chat</a>.</p>
+</section>
+
+<section class="topic" id="bot-chat" data-group="Customize">
+  <p class="crumb">Customize</p>
+  <h1>Bot chat</h1>
+  <p class="lead">What bots say: every line, by what happened. Turn Loner-Strike's lines off and write your own.</p>
+  <ul>
+    <li>Pick a <b>section</b> (joining, a kill, a round won, an answer to "money?"), or <b>search</b> the lines. Each line says who says it and when, in plain words.</li>
+    <li>Loner-Strike's lines: <b>Turn off</b>, or <b>Edit a copy</b> to turn one off and start your own from it.</li>
+    <li><b>Add a line</b>: what the bot types (placeholders like the map or its hobby, team chat, a reply), then <b>Add a condition</b>: who says it (a kind of person, a trait, a hobby), what's going on (dead, a pistol round) and how often. <b>Who would say it</b> shows which regulars fit and how the line reads.</li>
+    <li><b>Lines in</b> picks a language: bots type in theirs, and each has its own lines.</li>
+  </ul>
+  <p><b>Save</b> applies straight away. Your lines live in their own file (botchat-user.ini), so updates never touch them.</p>
 </section>
 
 <section class="topic" id="spray-maker" data-group="Customize">

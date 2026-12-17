@@ -81,3 +81,17 @@ export const cheatWord = (c: string) => {
   const id = c.replace(/ (\w)/g, (_, x: string) => x.toUpperCase());
   return hasText(`people:cheat.${id}`) ? tx(`cheat.${id}`) : c;
 };
+
+/** A hobby's name on the page: what the person calls it in English chat (their [_hobby]), else
+ *  Loner-Strike's name for one of its own, else its id ("skate_park" -> "skate park"). */
+export const hobbyLabel = (id: string, own?: Record<string, string>) => own?.[id] || (VALUE_WORDS()[id] ?? id.replace(/_/g, " "));
+
+/** A hobby id from a name ("Magic: The Gathering" -> "magic_the_gatheri"): small letters, digits and _,
+ *  starting with a letter, 15 at most, not one of `taken` */
+export function hobbyId(name: string, taken: string[]): string {
+  let base = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^[^a-z]+/, "").replace(/_+$/, "").slice(0, 15).replace(/_+$/, "");
+  if (!base) base = "hobby";
+  let id = base;
+  for (let n = 2; taken.includes(id); n++) id = `${base.slice(0, 15 - String(n).length - 1)}_${n}`;
+  return id;
+}

@@ -9,9 +9,12 @@ export type Weight = { trait: string; weights: number[] };
 export type Conflict = { a: Pair; b: Pair };
 /** A named bot ([people]): the same person in every game. null: worked out as for anyone. */
 export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; other: string[] };
-export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[] };
+/** A hobby ([hobbies]): its id, how common (0-100, 10 usual), and who someone into it is ("man" | "woman" | "" anyone) */
+export type Hobby = { id: string; weight: number; sex: string };
+/** hobbies: people.ini's [hobbies]; null/absent: the file has none and the game uses Loner-Strike's 16 */
+export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[]; hobbies?: Hobby[] | null };
 export type Problem = { where: string; text: string; error: boolean };
-export type Catalog = { traits: { key: string; values: string[] }[]; hobbies: string[]; letters: { letter: string; desc: string }[] };
+export type Catalog = { traits: { key: string; values: string[] }[]; hobbies: string[]; builtinHobbies?: Hobby[]; letters: { letter: string; desc: string }[] };
 export type Regular = { profile: string; name: string };
 export type Who = { name: string; arch?: string; archIndex?: number; traits?: Record<string, string>; hobbies?: string[]; hacker?: { level: string; cheats: string[] }; named?: boolean };
 
@@ -24,6 +27,8 @@ export type Status = {
   newBeside: boolean;
   canRestore: boolean;
   catalog: Catalog;
+  /** what the person calls hobbies in English chat (their botchat-user.ini [_hobby]) */
+  hobbyWords?: Record<string, string>;
 };
 
 export type NameEdits = { renamed: [string, string][]; removed: string[]; added: string[] };
@@ -32,7 +37,22 @@ type Loaded = { people?: People; problems?: Problem[]; cancelled?: boolean };
 
 export const peopleStatus = (signal?: AbortSignal) => get<Status>("/api/tools/people", signal);
 export const checkPeople = (people: People, names: string[]) => post<{ problems?: Problem[]; who?: Who[] }>("/api/tools/people/check", { people, names });
-export const savePeople = (people: People | null, names: NameEdits, forget: string[]) => post<Done>("/api/tools/people/save", { people, names, forget });
+/** What bots call a hobby in a bot language ("" takes theirs out) */
+export type WordChange = { lang: string; hobby: string; word: string };
+export type HobbyEdits = { words: WordChange[]; renamedHobbies: [string, string][]; removedHobbies: string[] };
+export const NO_HOBBY_EDITS: HobbyEdits = { words: [], renamedHobbies: [], removedHobbies: [] };
+export const savePeople = (people: People | null, names: NameEdits, forget: string[], hobbies: HobbyEdits = NO_HOBBY_EDITS) => post<Done>("/api/tools/people/save", { people, names, forget, ...hobbies });
+/** Loner-Strike's words for the hobbies in a bot language and the person's own */
+export type HobbyWords = { lang: string; shipped: Record<string, string>; mine: Record<string, string>; langs: { code: string; shipped: boolean }[] };
+export const hobbyWords = (lang: string, signal?: AbortSignal) => get<HobbyWords>(`/api/tools/people/hobby-words?lang=${encodeURIComponent(lang)}`, signal);
+/** What names a hobby: kinds, pairs, named bots, chat lines and the person's words for it */
+export type HobbyUses = {
+  kinds: string[];
+  pairs: { index: number; a: Pair; b: Pair }[];
+  named: string[];
+  chat: { shipped: Record<string, number>; mine: { lang: string; section: string; cond: string; text: string }[]; words: { lang: string; word: string }[] };
+};
+export const hobbyUses = (id: string, people: People) => post<HobbyUses>("/api/tools/people/hobby-uses", { id, people });
 export const restorePeople = () => post<Done>("/api/tools/people/restore");
 export const shippedPeople = () => post<Loaded>("/api/tools/people/shipped");
 export const exportPeople = (people: People) => post<{ ok?: boolean; message?: string; cancelled?: boolean }>("/api/tools/people/export", { people });

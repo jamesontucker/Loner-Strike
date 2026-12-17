@@ -39,6 +39,7 @@ pub mod credits;
 pub mod playercfg;
 pub mod people;
 pub mod botprofile_db; // Bot people: importing a CS / CZ BotProfile.db as named bots
+pub mod botchat; // Bot chat: the lines bots say, and the person's own (botchat-user.ini)
 pub mod studio;
 pub mod requirements; // MCP: what a Studio mode plays on and needs
 pub mod playshots; // MCP: playtest screenshots for publishing a mode
@@ -366,6 +367,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(credits::routes())
         .merge(playercfg::routes())
         .merge(people::routes())
+        .merge(botchat::routes())
         .merge(studio::routes())
         .merge(requirements::routes()) // MCP
         .merge(playshots::routes()) // MCP
