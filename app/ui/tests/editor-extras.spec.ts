@@ -305,3 +305,28 @@ test("Export for Hammer and J.A.C.K., and an .rmf back in as a prefab", async ({
   await expect.poll(async () => ((await api(page, "/api/tools/editor/prefabs")).prefabs as { name: string }[]).some((p) => p.name === "hammer_bits"), { timeout: 20_000 }).toBe(true);
   await shot(page, "export-1-prefab");
 });
+
+test("The sky box fills the 3D view looking down toward a corner of it (no triangle cut out)", async ({ page }) => {
+  // the usual three-quarter look down at open ground: the view faces a corner of the sky box, which
+  // used to reach past the far plane (a black triangle in the middle of the view)
+  await select(page, {});
+  await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/stores/tools.ts")).useTools.getState().look([2000, 0, 64], 800));
+  await idle(page);
+  await page.waitForTimeout(1200);
+  const px = await page.evaluate(() => {
+    const c = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0] as HTMLCanvasElement;
+    const r = c.getBoundingClientRect();
+    const pr = (document.querySelector(".ed-pane") as HTMLElement).getBoundingClientRect();
+    const t = document.createElement("canvas");
+    t.width = c.width;
+    t.height = c.height;
+    const g = t.getContext("2d")!;
+    g.drawImage(c, 0, 0);
+    const at = (fx: number, fy: number) => [...g.getImageData(Math.round((pr.left - r.left + pr.width * fx) * (c.width / r.width)), Math.round((pr.top - r.top + pr.height * fy) * (c.height / r.height)), 1, 1).data].slice(0, 3);
+    return [at(0.5, 0.5), at(0.5, 0.6), at(0.45, 0.55), at(0.55, 0.55)];
+  });
+  await shot(page, "sky-corner");
+  // (the sky's own picture or its color there: never the empty, near-black background)
+  for (const p of px) expect(p[0] + p[1] + p[2], JSON.stringify(px)).toBeGreaterThan(40);
+});
+
