@@ -130,6 +130,8 @@ test("dragging a row onto a folder in a popped-out Outline puts it there", async
   w.on("pageerror", (e) => errors.push(String(e)));
   const folder = w.locator(".ed-ol-row.ed-ol-group", { hasText: "Crates" });
   await folder.waitFor();
+  // (the world's brushes are folded at first)
+  await w.locator(".ed-ol-head").filter({ hasText: "World brushes" }).getByRole("button", { name: /^Unfold/ }).click();
   const row = w.locator(`.ed-ol-row[data-key="b${b}"]`);
   await row.scrollIntoViewIfNeeded();
   expect((await brush(page, b)).group ?? null).toBeNull();
