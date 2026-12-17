@@ -297,6 +297,18 @@ export function clearRamp() {
   });
 }
 
+/** Takes point `i` off the path. Path Z is where the next point goes: with the last point taken
+ *  away it goes back to the new last point's height (the next point carries on from there, not
+ *  from the one removed); a middle point, or the only one, leaves it as it is (a typed height is
+ *  kept). T-017 */
+export function removeRampPoint(i: number) {
+  const st = useRamp.getState();
+  if (i < 0 || i >= st.points.length) return;
+  const points = st.points.filter((_, k) => k !== i);
+  const last = i === st.points.length - 1 ? points[points.length - 1] : undefined;
+  useRamp.setState(last ? { points, picked: null, z: last.at[2] } : { points, picked: null });
+}
+
 /** Make the ramp (or apply the changes to the one being edited). */
 export async function finishRamp() {
   const st = useRamp.getState();
@@ -612,11 +624,7 @@ export function useRampKeys() {
       if (e.key === "Enter") void finishRamp();
       else if (e.key === "Escape") clearRamp();
       else if ((e.key === "Delete" || e.key === "Backspace") && !e.metaKey && !e.ctrlKey) {
-        const i = st.picked ?? st.points.length - 1;
-        useRamp.setState({
-          points: st.points.filter((_, k) => k !== i),
-          picked: null,
-        });
+        removeRampPoint(st.picked ?? st.points.length - 1);
       } else return;
       e.preventDefault();
       e.stopPropagation();
@@ -838,13 +846,7 @@ export function RampPanel() {
                     className="btn small"
                     title={tr("editor:rampTool.removePoint")}
                     aria-label={tr("editor:rampTool.removePoint")}
-                    onClick={(e) => (
-                      e.stopPropagation(),
-                      s.set({
-                        points: s.points.filter((_, k) => k !== i),
-                        picked: null,
-                      })
-                    )}
+                    onClick={(e) => (e.stopPropagation(), removeRampPoint(i))}
                   >
                     ×
                   </button>
