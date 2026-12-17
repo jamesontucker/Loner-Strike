@@ -3,6 +3,23 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-specfix-120 (follow-up on feat14, 2026-12-17 00:10-00:55): ready to merge, nothing installed or pushed
+Branch **career-specfix-120** off feat14-120 1a0182ed7 (after the career-live2 merge; worktree ~/loner-strike-specfix).
+The 18-22 Chromium failures in career.spec / career-week (result page, World Finals, round boxes, Relaxed, role, practice, coach why)
+had **one cause, an app bug**: the result page's coach map (career-locker's coachLive.tsx CoachMap) drew whatever its route answered;
+these specs' fakes answer any /api/career/... path with the whole career view, so `data.dots` was undefined, the page threw and the
+result page went away (later clicks on it timed out or found nothing). A real app always answers the right shape, but an older app or a
+broken answer must not take the page down either.
+- **493596c86 (app):** CoachMap checks the answer is whole (picture, w, h, dots, pins); otherwise it says "The coach's map needs <map>
+  in your game." and the notes, rounds and buttons stay. New career-coach spec case for it (no page error).
+- **Specs, out of date / racy (WebKit):** the World Finals test now waits for the result page the "Go" opens (as a player sees it)
+  before going back to League (WebKit clicked League first and the result page then covered it); the plan-trail test reloads only
+  once the network is quiet (WebKit reported the old page's in-flight model/crest requests as page errors at each reload; same on a
+  clean 1a0182ed7, not an app fault: the page being left).
+- **Tests (PC S:\ls-agents\specfix, slot, -j 2, below normal):** career-coach + career.spec + career-week: **150/150 Chromium large+small,
+  75/75 WebKit** on the tip a835e358a; career:: **321 passed**; tsc 0. PC folders removed after.
+- Shared files: app/ui/src/views/career/coachLive.tsx; tests career.spec.ts, career-coach.spec.ts.
+
 ## career-live2-120 (follow-up on feat14, 2026-12-16 23:30 - 12-17 00:30): ready to merge, nothing installed or pushed
 Branch **career-live2-120** off feat14-120 06b9d63f1 (worktree ~/loner-strike-career-live2; PC S:\ls-agents\careerlive).
 - **Regional cup and World Finals games (career-regions):** regions::result_in keeps the run's recording on the game
