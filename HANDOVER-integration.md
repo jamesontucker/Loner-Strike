@@ -556,6 +556,32 @@ only), `navpack.rs` (get -> get_paced/whole, start_loop's next run, again_after,
   by_path/by_sha, an old record put back), an_era_maps_page_names_its_author; navpack a_slow_connection_gets_the_whole_file (each part
   slower than its wait), a_download_that_stalls_carries_on, a_server_without_parts_sends_it_whole, a_silent_server_fails_soon (+
   again_after). No UI change (no tsc/Playwright). Full suite left to integration. Scratch folder deleted.
+## r4b11-120 (review 4 batch B11: editor brushes, prefabs and native dialogs, 2026-12-18 02:56-07:30): ready to merge, nothing installed or pushed
+Branch **r4b11-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b11); code 33a1efeff + f2f1eed9f + 80bafa91f (coordinator's
+  follow-up: Ramp Apply isn't busy while the question is open; busy again only after Make it again, Cancel restores it at once; spec asserts both).
+  Rerun 07:22-07:31 on 80bafa91f: tsc 0, editor-ramp + editor-r4b11 6/6 each in Chromium large, small and WebKit; u023 shots retaken. Merges clean into feat14-120 (git merge-tree). Not in the 07:00 install.
+- **U-025** prefab::triangulate_bent (shared with library imports): Copy/Cut (tools/editor.rs **api_copy only**: fragment taken, lock dropped, then
+  triangulated) and Save as prefab (prefabs.rs api_save) write invalid solids as Triangulate's valid brushes; copy answers triangulated/dropped,
+  Cut keeps the originals when one can't be split, Save refuses it; toasts + a Save dialog note say so (en editor.json mapEditor.*, prefabPanel.pickedInvalid).
+- **U-071** triangulate::Budget (20,000 cells / 10 s per import call, on top of the per-brush CELL_BUDGET) drawn by every split(); 500 invalid solids
+  per prefab at most; one note "library is very large" for what was left out; a prefab left with nothing says why. triangulate() itself unchanged.
+- **U-069** install_other: unreadable file / library with no prefabs pushed to skipped; PrefabPanel: "Nothing in that file could be added", busy is the
+  button's own state (no "Adding…" sentinel). **U-023** RampTool finishRamp(ask) with useConfirm ("Make it again", danger), busy kept while asking,
+  no red toast under the question, Ramp keys ignored while a sheet is open (Esc no longer drops the edit). **U-068** ViewerTools Rename via useAskText
+  (empty keeps the name). **U-070** ComponentPanel Map field follows projectMapNameOf(doc) until typed; another docId resets it.
+- **Native dialog guard:** there is no ESLint in app/ui, so the rule is a spec guard (editor-r4b11.spec.ts first test: no window/globalThis.confirm|alert|prompt,
+  no bare call without a local of that name). Rust Msg keys added to server.json by hand (only mine; i18n-rust --check was already out of date on feat14).
+- **Tests (PC S:\ls-agents\r4b11, slot1, -j 2, below normal, target seeded from target-base13):** cargo `editor::prefab editor::triangulate
+  tools::editor::extras shapes_vertices_arrays_and_paste` **31/31** (new: a_shared_budget_runs_out_and_says_so, invalid_solids_are_written_as_valid_brushes,
+  an_empty_or_unreadable_library_says_so, copies_and_prefabs_keep_invalid_solids_shape), **mcp_route_coverage ok** (no routes changed). tsc 0;
+  us-english + i18n-check clean. Playwright (headless Chromium + WebKit, own browsers copy, dev server = this branch's test binary over a game copy,
+  LS_DEV_PICK_SAVE ".../My Outpost.lsmap"): **editor-r4b11 6/6 large, 6/6 small, 6/6 WebKit**; editor-ramp 6/6 large. Shots looked at:
+  ~/loner-strike-bench/r4b11-shots. Full cargo suite not run (integration runs it on the merged head).
+- **Files:** editor/prefab.rs, editor/triangulate.rs, tools/editor.rs (api_copy), tools/editor/prefabs.rs, MapEditor.tsx (copySelection), PrefabPanel.tsx,
+  ComponentPanel.tsx, RampTool.tsx, common/ViewerTools.tsx, editorApi.ts (two response types only), en editor.json + server.json (own keys),
+  playwright.config.ts (WebKit list += editor-r4b11.spec.ts), tests/editor-r4b11.spec.ts.
+- **Open:** a person check of Copy/Paste and Save as prefab on a real J.A.C.K. map with invalid solids (NEEDS-A-PERSON candidate).
+
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.

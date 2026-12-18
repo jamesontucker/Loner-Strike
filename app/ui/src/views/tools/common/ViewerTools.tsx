@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { copyText } from "../../../api";
 import { useTools } from "../../../stores/tools";
-import { Info, useToast } from "../../../ui";
+import { Info, useAskText, useToast } from "../../../ui";
 import { gsToThree, threeToGs, type Vec3 } from "../viewer/coords";
 import { parseAddress, parsePoint, spotAddress } from "./address";
 import { post } from "./api";
@@ -100,6 +100,7 @@ const round = (v: Vec3) => v.map((n) => Math.round(n)) as Vec3;
 /** The panel, for the map viewer's side column. */
 export function ViewerTools({ map }: { map: string }) {
   const toast = useToast();
+  const askText = useAskText();
   const [text, setText] = useState("");
   const [bad, setBad] = useState(false);
   const [marks, setMarks] = useState<Bookmark[]>(() => loadBookmarks(map));
@@ -253,9 +254,11 @@ export function ViewerTools({ map }: { map: string }) {
               <button
                 className="link inline muted"
                 aria-label={tx("rename", { name: b.name })}
-                onClick={() => {
-                  const name = window.prompt(tx("nameView"), b.name);
-                  if (name !== null) rename(i, name.trim());
+                // r4 U-068: the app's own question (window.prompt does nothing in the Mac app);
+                // an empty answer keeps the name
+                onClick={async () => {
+                  const name = await askText(tx("rename", { name: b.name }), { label: tx("nameView"), value: b.name, max: 40 }, { ok: tx("renameAlt") });
+                  if (name !== null && name.trim()) rename(i, name.trim());
                 }}
               >
                 {tx("renameAlt")}

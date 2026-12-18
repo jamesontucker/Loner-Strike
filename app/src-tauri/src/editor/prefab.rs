@@ -270,24 +270,74 @@ pub fn from_files(map: &str, json: Option<&str>, fallback_name: &str) -> Result<
     from_doc(frag, json, fallback_name)
 }
 
-/// 2.0: a prefab from another editor's library (Hammer .ol, J.A.C.K. .jol) or a whole .rmf/.jmf:
-/// its document made a prefab like a .map's, named and described as the library had it. Invalid
-/// solids in it (vertex editing there) are triangulated into valid brushes; how many is returned.
-pub fn from_other(mut frag: MapDocument, name: &str, description: &str) -> Result<(MapDocument, PrefabMeta, usize, usize), String> {
+/// What `triangulate_bent` did to a fragment's invalid solids.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct Bent {
+    /// invalid solids replaced by valid brushes
+    pub fixed: usize,
+    /// invalid solids left out (they couldn't be split, or the budget ran out)
+    pub dropped: usize,
+    /// of `dropped`, the ones never tried: the shared budget was spent, or past `max`
+    pub cut_short: usize,
+}
+
+/// Most invalid solids triangulated in one prefab of a library (more: it's mostly broken; the
+/// rest are left out and said).
+pub const MAX_BENT_PER_PREFAB: usize = 500;
+
+/// r4 U-025: every invalid solid (a brush with `shape`: vertex editing here with "Allow invalid
+/// solids", or in J.A.C.K. / Hammer) in a fragment about to be written out (a copy, a prefab)
+/// replaced by Triangulate's valid brushes. Written as it is, a .map only has its stand-in
+/// planes: pasted or placed, it would come back as another (smaller, or broken) brush. One that
+/// can't be split, or that the shared `budget` (or `max` per fragment) doesn't reach, is left out
+/// (a brush entity left with no brushes goes too); the counts say what happened.
+pub fn triangulate_bent(frag: &mut MapDocument, budget: &mut super::triangulate::Budget, max: usize) -> Bent {
     let bent: Vec<super::doc::BrushId> = frag.brushes.iter().filter(|(_, b)| b.shape.is_some()).map(|(i, _)| *i).collect();
-    let (mut fixed, mut dropped) = (0, 0);
-    for id in bent {
+    let mut got = Bent::default();
+    let mut emptied: Vec<super::doc::EntityId> = Vec::new();
+    for (n, id) in bent.into_iter().enumerate() {
         let Some(b) = frag.brushes.remove(&id) else { continue };
-        match super::triangulate::triangulate(&b) {
-            Ok(pieces) => {
-                fixed += 1;
+        let tried = if n < max && !budget.spent() { Some(super::triangulate::triangulate_within(&b, budget)) } else { None };
+        match tried {
+            Some(Ok(pieces)) => {
+                got.fixed += 1;
                 for p in pieces {
                     frag.insert_brush(p);
                 }
             }
-            // (one that can't be fixed is left out, and said: a prefab must place valid brushes)
-            Err(_) => dropped += 1,
+            other => {
+                got.dropped += 1;
+                if other.is_none() || budget.spent() {
+                    got.cut_short += 1;
+                }
+                emptied.extend(b.entity);
+            }
         }
+    }
+    for e in emptied {
+        if !frag.brushes.values().any(|b| b.entity == Some(e)) {
+            frag.entities.remove(&e);
+        }
+    }
+    got
+}
+
+/// 2.0: a prefab from another editor's library (Hammer .ol, J.A.C.K. .jol) or a whole .rmf/.jmf:
+/// its document made a prefab like a .map's, named and described as the library had it. Invalid
+/// solids in it (vertex editing there) are triangulated into valid brushes, drawing on `budget`
+/// (one for the whole import, r4 U-071); what was done is returned.
+pub fn from_other(mut frag: MapDocument, name: &str, description: &str, budget: &mut super::triangulate::Budget) -> Result<(MapDocument, PrefabMeta, Bent), String> {
+    // (the limits first: one too big is refused before any triangulating)
+    if frag.brushes.len() > 50_000 || frag.entities.len() > 10_000 {
+        return Err(crate::i18n::Msg::new("editor.prefab.prefabTooBig", "That prefab is too big.").en().into());
+    }
+    let bent = triangulate_bent(&mut frag, budget, MAX_BENT_PER_PREFAB);
+    if bent.dropped > 0 && frag.brushes.is_empty() && frag.entities.is_empty() {
+        return Err(if bent.cut_short > 0 {
+            crate::i18n::Msg::new("editor.prefab.bentNotTried", "its invalid solids weren't triangulated because the library is very large, so it was left out").en()
+        } else {
+            crate::i18n::Msg::new("editor.prefab.bentAllBroken", "it's all invalid solids that couldn't be split into valid brushes").en()
+        });
     }
     let (frag, mut meta) = from_doc(frag, None, name)?;
     meta.name = clean_text(name, 64);
@@ -295,7 +345,7 @@ pub fn from_other(mut frag: MapDocument, name: &str, description: &str) -> Resul
         meta.name = "Prefab".into();
     }
     meta.description = clean_text(description, 400);
-    Ok((frag, meta, fixed, dropped))
+    Ok((frag, meta, bent))
 }
 
 /// A prefab from a document (a .map's, or another editor's), with its JSON when it has one.
@@ -702,7 +752,7 @@ pub fn check_png(bytes: &[u8]) -> Result<(), String> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::editor::geom::is_valid;
     use crate::editor::history::{self, History};
@@ -867,5 +917,87 @@ mod tests {
         assert_eq!(slug(&"a".repeat(80)).len(), 48);
         assert!(valid_id("crate_stack_2") && !valid_id("../x") && !valid_id("A") && !valid_id(""));
         assert!(check_png(b"nope").is_err());
+    }
+
+    /// A cube with its top corner pushed in (J.A.C.K.'s invalid solid), `at` its low corner.
+    pub(crate) fn bent_cube(at: Vec3, tex: &str) -> Brush {
+        let mut b = crate::editor::ops::make_box(at, at + v3(64.0, 64.0, 64.0), tex);
+        let mut s = crate::editor::geom::brush_polygons(&b);
+        for l in &mut s {
+            for p in l.iter_mut() {
+                if p.approx_eq(at + v3(64.0, 64.0, 64.0), 1e-6) {
+                    *p = at + v3(40.0, 40.0, 24.0);
+                }
+            }
+        }
+        b.shape = Some(s);
+        b
+    }
+
+    /// An invalid solid Triangulate refuses (a face with more corners than one may have).
+    pub(crate) fn unfixable(at: Vec3) -> Brush {
+        let mut b = bent_cube(at, "BROKEN");
+        let s = b.shape.as_mut().unwrap();
+        let first = s[0][0];
+        s[0].extend(std::iter::repeat(first).take(crate::editor::geom::MAX_FACE_CORNERS));
+        b
+    }
+
+    /// r4 U-025: what's written out (a copy, a prefab) has invalid solids as the valid brushes
+    /// Triangulate makes, filling the same space; one that can't be split is left out and
+    /// counted, and a brush entity it leaves empty goes with it. U-071: a spent budget (or the
+    /// per-prefab cap) leaves the rest untried, counted as cut short.
+    #[test]
+    fn invalid_solids_are_written_as_valid_brushes() {
+        use crate::editor::geom::{brush_volume, polygons_volume};
+        use crate::editor::triangulate::Budget;
+        let mut f = MapDocument::new();
+        f.insert_brush(crate::editor::ops::make_box(v3(-64.0, 0.0, 0.0), v3(0.0, 64.0, 64.0), "PLAIN"));
+        let dent = bent_cube(Vec3::ZERO, "CRATE");
+        // what Triangulate makes of it in the editor (a bent face's two folds hold different volumes)
+        let want: f64 = crate::editor::triangulate::triangulate(&dent).unwrap().iter().map(brush_volume).sum();
+        assert!(want > 0.5 * polygons_volume(dent.shape.as_ref().unwrap()));
+        f.insert_brush(dent);
+        let wall = f.insert_entity(Entity::new("func_wall"));
+        let mut broken = unfixable(v3(200.0, 0.0, 0.0));
+        broken.entity = Some(wall);
+        f.insert_brush(broken);
+        let got = triangulate_bent(&mut f, &mut Budget::one_call(), usize::MAX);
+        assert_eq!(got, Bent { fixed: 1, dropped: 1, cut_short: 0 });
+        assert!(f.brushes.values().all(|b| b.shape.is_none() && is_valid(b)));
+        let crate_vol: f64 = f.brushes.values().filter(|b| b.faces.iter().all(|x| x.texture == "CRATE")).map(brush_volume).sum();
+        assert!((crate_vol - want).abs() < 1.0, "{crate_vol} vs {want}");
+        assert!(f.brushes.len() >= 3, "the dent is more than one brush");
+        assert!(f.entities.get(&wall).is_none(), "the func_wall with nothing left in it is gone");
+        // written and read back: the same brushes (nothing stands in for a shape any more)
+        let text = mapfile::write_map(&f, &mapfile::WriteOptions::default()).unwrap();
+        let back = mapfile::read_map(&text).unwrap();
+        assert_eq!(back.brushes.len(), f.brushes.len());
+        let back_vol: f64 = back.brushes.values().map(brush_volume).sum();
+        let vol: f64 = f.brushes.values().map(brush_volume).sum();
+        assert!((back_vol - vol).abs() < 1.0);
+
+        // a spent budget: nothing tried, all counted as cut short
+        let mut g = MapDocument::new();
+        g.insert_brush(bent_cube(Vec3::ZERO, "CRATE"));
+        g.insert_brush(bent_cube(v3(100.0, 0.0, 0.0), "CRATE"));
+        let mut none = Budget::new(0, std::time::Duration::from_secs(10));
+        assert_eq!(triangulate_bent(&mut g.clone(), &mut none, usize::MAX), Bent { fixed: 0, dropped: 2, cut_short: 2 });
+        assert!(none.spent());
+        // the per-prefab cap: the first one done, the second left out untried
+        let mut h = g.clone();
+        assert_eq!(triangulate_bent(&mut h, &mut Budget::one_call(), 1), Bent { fixed: 1, dropped: 1, cut_short: 1 });
+        assert!(h.brushes.values().all(|b| b.shape.is_none()));
+        // from_other draws on the budget it's handed (one for a whole import)
+        let (frag, _, bent) = from_other(g.clone(), "Two dents", "", &mut Budget::one_call()).unwrap();
+        assert_eq!((bent.fixed, bent.dropped), (2, 0));
+        assert!(frag.brushes.values().all(is_valid));
+        // nothing left of it once the budget is spent: said so, not "empty"
+        let e = from_other(g, "Two dents", "", &mut Budget::new(0, std::time::Duration::from_secs(10))).unwrap_err();
+        assert!(e.contains("very large"), "{e}");
+        let mut only = MapDocument::new();
+        only.insert_brush(unfixable(Vec3::ZERO));
+        let e = from_other(only, "Broken", "", &mut Budget::one_call()).unwrap_err();
+        assert!(e.contains("couldn't be split"), "{e}");
     }
 }

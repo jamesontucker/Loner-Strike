@@ -51,6 +51,8 @@ export function PrefabPanel() {
   const [saving, setSaving] = useState(false);
   const [editing, setEditing] = useState<Prefab | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  // (Add from a file shows its busy state on its own button, not in the status line)
+  const [adding, setAdding] = useState(false);
 
   const load = useCallback(async () => {
     const r = await api.getPrefabs();
@@ -73,11 +75,12 @@ export function PrefabPanel() {
   const bump = () => useP4.getState().set({ prefabRev: useP4.getState().prefabRev + 1 });
 
   const doImport = async () => {
-    setBusy("Adding…");
-    const r = await api.importPrefab();
-    setBusy(null);
+    setAdding(true);
+    const r = await api.importPrefab().finally(() => setAdding(false));
     if (r.error) return toast(serverText(r), true);
     if (r.cancelled) return;
+    // r4 U-069: a file with nothing usable in it says so (it used to just stop being busy)
+    if (!r.prefabs?.length && !r.copies?.length && !r.waiting?.length && !r.skipped?.length && !r.notes?.length) return toast(tr("editor:prefabPanel.nothingAdded"), true);
     // P5: an update of one you have (same source) waits below for a yes; one with a borrowed id is a copy
     if (r.prefabs?.length) toast(r.wads?.length ? tr("editor:prefabPanel.addedWithWads", { names: r.prefabs.join(", "), wads: r.wads.join(", ") }) : tr("editor:prefabPanel.added", { names: r.prefabs.join(", ") }));
     for (const c of r.copies ?? []) toast(c);
@@ -110,10 +113,10 @@ export function PrefabPanel() {
         <button type="button" className="btn small primary" disabled={!hasSel} title={hasSel ? tr("editor:prefabPanel.saveThePickedBrushes") : tr("editor:prefabPanel.pickSomeBrushesOrEntities")} onClick={() => setSaving(true)}>
           {tr("editor:prefabPanel.saveWhatsPicked")}
         </button>
-        <BusyButton className="btn small" busy={busy === "Adding…"} label={tr("editor:prefabPanel.addFromAFile")} busyLabel={tr("editor:prefabPanel.adding")} onClick={() => void doImport()} />
+        <BusyButton className="btn small" busy={adding} label={tr("editor:prefabPanel.addFromAFile")} busyLabel={tr("editor:prefabPanel.adding")} onClick={() => void doImport()} />
         <CommunityLink kind="prefab" label={tr("editor:prefabPanel.communityPrefabs")} />{/* (community) */}
       </div>
-      {busy && busy !== "Adding…" && (
+      {busy && (
         <p className="small-note muted" role="status">
           <span className="spinner" aria-hidden="true" />
           {busy}
@@ -320,6 +323,11 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const ids = useMemo(() => selectionIds(), []);
+  // r4 U-025: picked invalid solids are saved as Triangulate's valid brushes: said before saving
+  const invalid = useMemo(() => {
+    const picked = new Set(ids.brushes);
+    return (useEditor.getState().doc?.brushes ?? []).filter((b) => b.invalid && picked.has(b.id)).length;
+  }, [ids]);
   // the thumbnail: what's picked, from the 3D view's direction, drawn without the pick highlight
   const [thumb, setThumb] = useState<string | null>(null);
   useEffect(() => {
@@ -358,7 +366,7 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
     const r = await api.savePrefab({ name: saveAs, tags: splitList(tags), author, description: desc, brushes: ids.brushes, entities: ids.entities, thumb, replace });
     setBusy(false);
     if (r.error) return setError(serverText(r));
-    toast(tr(same && clash === "replace" ? "editor:prefabPanel.replacedPrefab" : "editor:prefabPanel.savedPrefab", { name: r.name }));
+    toast([tr(same && clash === "replace" ? "editor:prefabPanel.replacedPrefab" : "editor:prefabPanel.savedPrefab", { name: r.name }), r.note ?? ""].filter(Boolean).join(" "));
     useP4.getState().set({ prefabRev: useP4.getState().prefabRev + 1 });
     onSaved();
     onClose();
@@ -395,6 +403,11 @@ function SaveDialog({ taken, onClose, onSaved }: { taken: Prefab[]; onClose: () 
           </Field>
         </DialogSection>
       </div>
+      {invalid > 0 && (
+        <p className="small-note muted" role="note">
+          {tr("editor:prefabPanel.pickedInvalid", { count: invalid })}
+        </p>
+      )}
       <DialogSection cols={2}>
         <Field label={tr("editor:prefabPanel.about")} wide>{(id) => <input id={id} value={desc} maxLength={400} placeholder={tr("editor:prefabPanel.oneLine")} onChange={(e) => setDesc(e.target.value)} />}</Field>
         <Field label={tr("editor:prefabPanel.yourName")} hint={tr("editor:prefabPanel.shownWhenYouShare")}>{(id) => <input id={id} value={author} maxLength={48} onChange={(e) => setAuthor(e.target.value)} />}</Field>

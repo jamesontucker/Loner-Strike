@@ -8,7 +8,7 @@ import { create } from "zustand";
 import * as THREE from "three";
 import { useFrame, type ThreeEvent, type RootState } from "@react-three/fiber";
 import { postJsonAt } from "../../../api";
-import { BusyButton } from "../../../ui";
+import { BusyButton, sheetOpen, useConfirm } from "../../../ui";
 import { NumInput } from "../../../numInput";
 import type { Vec3 } from "../viewer/coords";
 import { tr, serverText } from "../../../i18n";
@@ -183,7 +183,7 @@ type RampResult = {
 };
 
 /** Make, edit or keep a ramp as brushes; the view catches up like after any edit. */
-export async function rampCmd(body: Record<string, unknown>): Promise<RampResult> {
+export async function rampCmd(body: Record<string, unknown>, quietIf?: RegExp): Promise<RampResult> {
   const s = useEditor.getState();
   s.set({ working: s.working + 1 });
   try {
@@ -195,7 +195,8 @@ export async function rampCmd(body: Record<string, unknown>): Promise<RampResult
     }
     if (r.state) mergeState(r.state);
     if (r.error) {
-      s.notify(serverText(r as { error: string }), true);
+      // (quietIf: an error the caller asks about instead, e.g. "changed by hand")
+      if (!quietIf?.test(r.error)) s.notify(serverText(r as { error: string }), true);
       return r;
     }
     if (r.changed) await useEditor.getState().syncMeshes();
@@ -309,8 +310,13 @@ export function removeRampPoint(i: number) {
   useRamp.setState(last ? { points, picked: null, z: last.at[2] } : { points, picked: null });
 }
 
-/** Make the ramp (or apply the changes to the one being edited). */
-export async function finishRamp() {
+/** The app's own question (ui.tsx useConfirm): never window.confirm, which Tauri's dialog plugin
+ *  makes async, so its answer was always "yes" (r4 U-023). */
+export type RampAsk = ReturnType<typeof useConfirm>;
+
+/** Make the ramp (or apply the changes to the one being edited). A ramp changed by hand since it
+ *  was made is made again only after `ask` gets a yes (the hand edits are lost). */
+export async function finishRamp(ask: RampAsk) {
   const st = useRamp.getState();
   if (st.points.length < 2 || st.busy) return;
   if (st.editing != null && st.editingDoc !== openDocId()) {
@@ -322,8 +328,16 @@ export async function finishRamp() {
   useRamp.setState({ busy: true });
   try {
     const spec = rampSpec(st);
-    let r = await rampCmd(st.editing != null ? { op: "edit", group: st.editing, spec } : { op: "add", spec });
-    if (r.error && st.editing != null && /by hand/.test(r.error) && window.confirm(tr("editor:rampTool.replaceHandEdits"))) {
+    const byHand = /by hand/;
+    let r = await rampCmd(st.editing != null ? { op: "edit", group: st.editing, spec } : { op: "add", spec }, st.editing != null ? byHand : undefined);
+    if (r.error && st.editing != null && byHand.test(r.error)) {
+      // nothing is saving while the question waits: the button isn't busy then (a second Apply
+      // can't start meanwhile: the question is modal and the Ramp keys leave it alone); it's busy
+      // again only once Make it again is picked
+      useRamp.setState({ busy: false });
+      const yes = await ask(tr("editor:rampTool.replaceHandEdits"), { ok: tr("editor:rampTool.replace"), danger: true });
+      if (!yes || openDocId() !== st.editingDoc) return;
+      useRamp.setState({ busy: true });
       r = await rampCmd({
         op: "edit",
         group: st.editing,
@@ -617,6 +631,8 @@ function Handles({ points, picked }: { points: RampPoint[]; picked: number | nul
  *  which would otherwise take the key and delete the map's picked brushes instead (T-017). */
 export function rampWantsKey(e: KeyboardEvent): boolean {
   if (useEditor.getState().tool !== "ramp" || !useRamp.getState().points.length) return false;
+  // (a question is open, "lose the hand edits?": Enter and Esc are its keys)
+  if (sheetOpen()) return false;
   const t = e.target as HTMLElement | null;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return false;
   if (e.key === "Enter" || e.key === "Escape") return true;
@@ -625,12 +641,13 @@ export function rampWantsKey(e: KeyboardEvent): boolean {
 
 export function useRampKeys() {
   const tool = useEditor((s) => s.tool);
+  const ask = useConfirm();
   useEffect(() => {
     if (tool !== "ramp") return;
     const key = (e: KeyboardEvent) => {
       if (!rampWantsKey(e)) return;
       const st = useRamp.getState();
-      if (e.key === "Enter") void finishRamp();
+      if (e.key === "Enter") void finishRamp(ask);
       else if (e.key === "Escape") clearRamp();
       else removeRampPoint(st.picked ?? st.points.length - 1);
       e.preventDefault();
@@ -638,7 +655,7 @@ export function useRampKeys() {
     };
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
-  }, [tool]);
+  }, [tool, ask]);
 }
 
 // ---- the options bar and the Inspector --------------------------------------------------
@@ -655,6 +672,7 @@ function Num({ label, title, value, min, max, step = 1, onChange }: { label: Rea
 /** The tool options bar while the Ramp tool is on. */
 export function RampOptions() {
   const s = useRamp();
+  const ask = useConfirm();
   const n = s.points.length;
   useRampKeys();
   return (
@@ -716,7 +734,7 @@ export function RampOptions() {
           disabled={!!s.error}
           label={s.editing != null ? tr("editor:rampTool.apply") : tr("editor:rampTool.make")}
           busyLabel={tr("editor:rampTool.saving")}
-          onClick={() => void finishRamp()}
+          onClick={() => void finishRamp(ask)}
         />
       )}
       {(n > 0 || s.editing != null) && (
