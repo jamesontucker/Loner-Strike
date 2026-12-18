@@ -1495,20 +1495,6 @@ pub fn set_words(f: &Files, changes: &[(String, String, String)]) -> Result<Vec<
     Ok(write_planned(f, &plan)?.into_iter().map(|w| w.lang).collect())
 }
 
-/// A hobby's id changed (Bot people's Hobbies): their lines' hobby= conditions and their words for it
-/// follow, in every language. Returns the languages written.
-pub fn rename_hobby(f: &Files, from: &str, to: &str) -> Result<Vec<String>, String> {
-    let plan = plan_hobby_edits(f, &[(from.to_string(), to.to_string())], &[], &[])?;
-    Ok(write_planned(f, &plan)?.into_iter().map(|w| w.lang).collect())
-}
-
-/// A hobby was taken out: their words for it go, in every language (lines that name it stay, and the
-/// page said they'd never be said)
-pub fn drop_hobby_words(f: &Files, id: &str) -> Result<Vec<String>, String> {
-    let plan = plan_hobby_edits(f, &[], &[id.to_string()], &[])?;
-    Ok(write_planned(f, &plan)?.into_iter().map(|w| w.lang).collect())
-}
-
 pub fn restore(f: &Files, lang: &str) -> Result<(), String> {
     let lang = norm_lang(lang)?;
     let Some(newest) = backups(&f.app, &backup_name(&lang)).into_iter().next() else { return Err(format!("There's no earlier copy of your {lang} lines kept.")) };
@@ -1777,11 +1763,12 @@ mod tests {
         for ok in ["*", "ts", "-s", "temper>=normal hobby=wow !odds=40", "arch=just_plays phase=dead kd>=1.5", "!once=map !cd=60 sex=woman", "mode=csdm lang=ru other=human", "rel<=-2 mkind=clutch flag=x !set=x/120"] {
             assert!(errs(ok).is_empty(), "{ok}: {:?}", errs(ok));
         }
-        for bad in ["", "colour=red", "temper=angry", "hobby=chess", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode"] {
+        for bad in ["", "colour=red", "temper=angry", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode"] {
             assert!(!errs(bad).is_empty(), "{bad} passed");
         }
-        // a kind there isn't: a note, not an error
+        // a kind or a hobby there isn't: a note, not an error (U-040)
         assert!(check_cond("arch=nobody", &k).iter().any(|x| !x.1));
+        assert!(errs("hobby=chess").is_empty() && check_cond("hobby=chess", &k).iter().any(|x| !x.1));
         let terr = |t: &str, l: &str| check_text(t, l, &k).into_iter().filter(|x| x.1).map(|x| x.0).collect::<Vec<_>>();
         for ok in ["hi", "nice {weapon} shot", "{nice|ns|good one}", "@go b", "ns {other} >ns_thanks", "into {hobby} lol"] {
             assert!(terr(ok, "en").is_empty(), "{ok}: {:?}", terr(ok, "en"));

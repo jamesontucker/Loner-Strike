@@ -1562,7 +1562,8 @@ impl Files {
 
 /// What bots call a hobby in a message: its English word (theirs, else Loner-Strike's), else its id
 fn hobby_name_for(f: &Files, req: &SaveReq, id: &str) -> String {
-    if let Some(w) = req.words.iter().rev().find(|w| w.lang.eq_ignore_ascii_case("en") && w.hobby == id && !w.word.trim().is_empty()) {
+    // (their new English word, when it's one the game can use)
+    if let Some(w) = req.words.iter().rev().find(|w| w.lang.eq_ignore_ascii_case("en") && w.hobby == id && !w.word.trim().is_empty() && super::botchat::word_problem("en", id, &w.word).is_none()) {
         return w.word.trim().to_string();
     }
     super::botchat::hobby_words(&f.chat(), "en").ok().and_then(|(ship, mine)| mine.get(id).or_else(|| ship.get(id)).cloned()).unwrap_or_else(|| id.replace('_', " "))
