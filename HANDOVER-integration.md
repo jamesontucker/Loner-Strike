@@ -15,6 +15,37 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
+## r4b16-120 (review r4 batch B16 "Host and servers", 2026-12-18 02:57-): ready to merge, nothing installed or pushed
+Branch **r4b16-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b16; PC S:\ls-agents\r4b16: repo, target seed, shots; mine,
+can go after the merge). REVIEW-2.0-r4.md U-036 (decision as recommended), U-104..U-109. **U-103 skipped on purpose** (wording left
+unchanged, the owner decides; server.json:1538 / friends.json untouched).
+- **U-036 timed bans** (admins.rs): the engine keeps `banid <min>` only in memory, so a restart (daily, update, crash) let the griefer back.
+  Now api_ban with minutes > 0 keeps `{id, until, by}` in <data>/timed_bans.json (by = the shared-control helper's name, empty = owner),
+  works with the game stopped too (it's applied when it's up), and refuses a timed ban for someone banned for good (it would shorten it:
+  "admins.alreadyBannedForGood"). A ban for good or an Unban drops the entry. **admins::keep_timed_bans** (main.rs, one thread): every
+  15 s for the player's own game and servers here, every 60 s for Linux servers (SSH), for each game with a timed_bans.json: drop expired,
+  ask `listid`, send `banid <ceil minutes left> <id> kick` for the ones the game doesn't list (never for an ID banned for good). The file
+  lock is held only for the file, not across RCON. listing()/api_bans list them as bans with `left` (minutes) and `by`.
+  UI (Admins.tsx): Bans shows "47 h left · by pocket_aces" with Unban; footnote and the ban questions (Admins, Players.tsx banNote.timedKept,
+  Community.tsx moderation:useBan.timedBanKept) say it lasts through restarts and updates while Loner-Strike is open.
+  **MCP:** GET /api/admins and /api/admins/bans stay plain reads (asserted); POST /api/admins/unban moved from CHANGES to **Ask**
+  ("lift a ban (for good or for a set time): SteamID ..." / "lift a ban: IP address ..."; bad kind/value UserOnly), SHOWN/NOT_SHOWN lines.
+- **U-104** Player history: Unban (shared useUnbanAsk, posts the real {kind, value}) for a banned player (not for Moderators); Give a role
+  disabled while banned ("Unban them first..."); badge "Banned · 47 h left" for timed ones.
+- **U-105** Chat messages "How often": a saved interval that isn't one of the six buttons gets its own button, picked.
+- **U-106** Your game: "Hosting de_dust2 · Classic · 1 person + 9 bots of 16", "Who's on (1 person)" (nav who.*, whoOn in YourGame.tsx);
+  sidebar Play hint names the people only ("de_dust2 · 1 person": with bots it truncated in the sidebar).
+- **U-107** "FastDL" -> fast downloads (community.json mapsGameModeStudioAlt, skins.json sharingNote + :196 note); Community content shows
+  "Game mode" with "Its id on the server: ctf" as tooltip, and the "map" fallback translated.
+- **U-108** stopped server: Modes says to pick the mode here or in "Start in" and shows the modes as buttons (setStartMode, same pick as
+  the header), Start the server below them; Rules/Effects/Add-ons: "These settings are read from the running server. Start it to see and
+  change them."; Bots adds "It starts with the bots it had last time (a new server starts with 9)." (START_BOTS). Players keeps the old line.
+- **U-109** Health: Backup, Daily restart (panel) and Repair lead lines are `muted small-note` like Updates/Crashes/Security.
+- Files: admins.rs, main.rs (1 line), mcp/routes.rs, mcp/tests.rs, App.tsx (hubStatus play hint only), Admins.tsx, Players.tsx (1 line),
+  Community.tsx (1 line), ServerExtras.tsx, Servers.tsx, YourGame.tsx, tools/community/ServerContent.tsx, styles.css (1 line), locales en
+  admins/community/moderation/nav/players/server (admins.alreadyBannedForGood only)/servers/skins, tests/host-r4b16.spec.ts, bots.config.ts.
+  Note: `i18n-rust.py --check` already fails on feat14 (career region keys not regenerated); I added only my key by hand.
+TESTS_PLACEHOLDER
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.

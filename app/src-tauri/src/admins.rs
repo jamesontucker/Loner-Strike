@@ -1530,7 +1530,7 @@ mod tests {
         let listed = listed_ids("UserID filter list: 1 entries\n1 STEAM_0:0:7 : 100.000 min\n");
         assert_eq!(reapply_lines(&live, &listed, &["VALVE_1:0:8".into()], now), vec!["banid 10 STEAM_0:1:5 kick"]);
         assert!(listed_ids("UserID filter list: empty\n").is_empty());
-        assert_eq!(reapply_lines(&live, &listed_ids(""), &[], now + 600).len(), 2, "the one that ran out isn't sent");
+        assert_eq!(reapply_lines(&live, &listed_ids(""), &[], now + 300), vec!["banid 5 STEAM_0:1:5 kick", "banid 95 STEAM_0:0:7 kick"], "the one that ran out isn't sent");
     }
 
     #[test]
