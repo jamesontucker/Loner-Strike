@@ -266,6 +266,8 @@
     "badPaceAction": "That isn't something Real time does.",
     "badPosition": "That isn't a position.",
     "badPractice": "That isn't a kind of practice.",
+    "badRegion": "That isn't one of the regions.",
+    "badRegions": "That isn't something the regions do.",
     "badRivals": "That isn't a Rival skill setting.",
     "badRole": "That isn't a role.",
     "badRosterFile": "That isn't a Loner-Strike player or roster file.",
@@ -311,6 +313,7 @@
     "hasGear": "He already has one.",
     "hasLook": "Your clan already has that.",
     "lanDecide": "You're going to the World Finals: go, or stay home, first.",
+    "lanField": "The World Finals' field waits on the regional cups still being played. Wait for them, or settle the rest from the report on the League page.",
     "lanOn": "Finish the World Finals first.",
     "league": {
       "badFile": "That isn't a Loner-Strike league file.",
@@ -370,6 +373,7 @@
     "noRest": "The next night isn't a rest night.",
     "noRingerNight": "A ringer is for the next scrim or match, before it starts.",
     "noSeason": "This career has no season.",
+    "noSimProblem": "No league match is stuck right now.",
     "noSuchChoice": "That isn't one of the answers.",
     "noSuchClan": "That clan isn't in the league.",
     "noSuchEvent": "That message isn't there anymore.",
@@ -386,7 +390,7 @@
     "notDead": "This clan is still alive.",
     "notFound": "That career isn't on this computer.",
     "notMember": "He isn't in your clan.",
-    "notQualified": "Only the Invite division's finalists go to the World Finals.",
+    "notQualified": "Only the clans that qualified go to the World Finals.",
     "notRealtime": "Only a Real time career has times to move.",
     "notScheduled": "That night isn't on the clock.",
     "notThisTransfer": "That isn't this career's transfer file.",
@@ -416,6 +420,7 @@
     "rosterSize": "A roster has 1 to 7 players.",
     "seasonOn": "The season isn't over yet.",
     "simBusy": "Bots are playing a night right now. Stop them first, or wait for the result.",
+    "simNoFiles": "The match's lineups couldn't be put together.",
     "swapBench": "Both are on the bench. Pick one of the five.",
     "swapCoach": "You coach this clan: you don't have a position to swap.",
     "swapSame": "Pick two different people to swap.",
@@ -435,9 +440,7 @@
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
     "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
-    "whoSitsOut": "Pick who sits this night out.",
-    "simNoFiles": "The match's lineups couldn't be put together.",
-    "noSimProblem": "No league match is stuck right now."
+    "whoSitsOut": "Pick who sits this night out."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",
