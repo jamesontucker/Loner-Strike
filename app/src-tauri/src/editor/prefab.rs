@@ -954,7 +954,9 @@ pub(crate) mod tests {
         let mut f = MapDocument::new();
         f.insert_brush(crate::editor::ops::make_box(v3(-64.0, 0.0, 0.0), v3(0.0, 64.0, 64.0), "PLAIN"));
         let dent = bent_cube(Vec3::ZERO, "CRATE");
-        let want = polygons_volume(dent.shape.as_ref().unwrap());
+        // what Triangulate makes of it in the editor (a bent face's two folds hold different volumes)
+        let want: f64 = crate::editor::triangulate::triangulate(&dent).unwrap().iter().map(brush_volume).sum();
+        assert!(want > 0.5 * polygons_volume(dent.shape.as_ref().unwrap()));
         f.insert_brush(dent);
         let wall = f.insert_entity(Entity::new("func_wall"));
         let mut broken = unfixable(v3(200.0, 0.0, 0.0));

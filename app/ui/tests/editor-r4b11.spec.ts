@@ -15,7 +15,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { cmd, consoleErrors, idle, menu, openEditor, SAVE, select, showPanel, st } from "./editor-coverage.helpers";
+import { cmd, consoleErrors, idle, menu, openEditor, SAVE, select, showPanel, st, undo } from "./editor-coverage.helpers";
 
 const SHOTS = process.env.LS_B11_SHOTS ?? "test-results/b11";
 const shot = (page: Page, name: string) => page.screenshot({ path: join(SHOTS, `${name}-${page.viewportSize()?.width}-${test.info().project.name}.png`) });
@@ -63,7 +63,7 @@ test.describe("map editor", () => {
       void d.dismiss();
     });
     await cmd(page, { op: "add_box", min: [-1536, -1536, -16], max: [1536, 1536, 0], texture: "CRATE01" });
-    const spec = { points: [{ at: [-512, 0, 512], bank: 0, radius: 0 }, { at: [512, 0, 512], bank: 0, radius: 0 }], curve: "spline", angle: 55, width: 512, height: 384, lip: 0, sides: "both", segments: 4, grid: 1, clip: false, clip_lift: 1, cap: "none", cap_length: 0, textures: { surf: "CRATE01", lip: "CRATE01", under: "CRATE01", ends: "CRATE01" } };
+    const spec = { points: [{ at: [-512, 0, 512], bank: 0, radius: 0 }, { at: [512, 0, 512], bank: 0, radius: 0 }], curve: "spline", angle: 55, width: 512, height: 768, lip: 0, sides: "both", segments: 4, grid: 1, clip: false, clip_lift: 1, cap: "none", cap_length: 0, textures: { surf: "CRATE01", lip: "CRATE01", under: "CRATE01", ends: "CRATE01" } };
     const made = await page.evaluate(async (spec) => (await import(/* @vite-ignore */ "/src/views/tools/editor/RampTool.tsx")).rampCmd({ op: "add", spec }), spec);
     expect(made.error ?? null).toBeNull();
     const ramp = (await api(page, "/api/tools/editor/ramps")).ramps[0] as { group: number; brushes: number[] };
@@ -90,7 +90,12 @@ test.describe("map editor", () => {
     expect(await st(page, (s) => s.doc.undo)).toBe(handUndo);
     expect((await api(page, "/api/tools/editor/ramps")).ramps[0].spec.width).toBe(512);
     await expect(panel).toContainText("Editing surf ramp");
-    // Enter while asking is the question's (not a second Apply under it)
+    // Esc while asking is the question's (it used to be the Ramp tool's too: the edit was dropped)
+    await page.getByRole("button", { name: "Apply changes" }).click();
+    await expect(q).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(q).toHaveCount(0);
+    await expect(panel).toContainText("Editing surf ramp");
     await page.getByRole("button", { name: "Apply changes" }).click();
     await expect(q).toBeVisible();
     await shot(page, "u023-2-ask-again");
@@ -119,15 +124,12 @@ test.describe("map editor", () => {
     await menu(page, "Edit", "Copy");
     await expect(toast(page, /1 invalid solid went as valid brushes \(triangulated\)/)).toBeVisible();
     const clip = await st(page, (s) => s.clip as string);
-    const pasted = await api(page, "/api/tools/editor/cmd", { op: "paste", text: clip, offset: [0, 512, 0] });
-    expect(pasted.error ?? null).toBeNull();
-    const made = pasted.created.brushes as number[];
+    const made = (await cmd(page, { op: "paste", text: clip, offset: [0, 512, 0] }))!.brushes;
     expect(made.length).toBeGreaterThan(1);
     await idle(page);
-    await expect.poll(() => page.evaluate((ids) => (window as unknown as { __lsEditor: { getState: () => { doc: { brushes: { id: number; invalid?: boolean }[] } } } }).__lsEditor.getState().doc.brushes.filter((b) => ids.includes(b.id) && !b.invalid).length, made)).toBe(made.length);
+    expect(await page.evaluate((ids) => (window as unknown as { __lsEditor: { getState: () => { doc: { brushes: { id: number; invalid?: boolean }[] } } } }).__lsEditor.getState().doc.brushes.filter((b) => ids.includes(b.id) && !b.invalid).length, made)).toBe(made.length);
     await shot(page, "u025-1-copied");
-    await api(page, "/api/tools/editor/undo", {});
-    await idle(page);
+    await undo(page);
 
     // Save as prefab: the dialog says what happens to it before saving; the toast after
     await select(page, { brushes: [box] });
@@ -137,7 +139,7 @@ test.describe("map editor", () => {
     await cb.getByRole("button", { name: "Save what's picked…" }).click();
     const dlg = page.getByRole("dialog", { name: /Save as a prefab/ });
     await expect(dlg).toContainText("1 picked brush is an invalid solid");
-    await dlg.getByLabel("Name").fill(`Dent ${Date.now() % 100000}`);
+    await dlg.getByLabel("Name", { exact: true }).fill(`Dent ${Date.now() % 100000}`);
     await shot(page, "u025-2-save-dialog");
     await dlg.getByRole("button", { name: "Save prefab" }).click();
     await expect(toast(page, /1 invalid solid was saved as valid brushes/)).toBeVisible({ timeout: 20_000 });
@@ -208,6 +210,7 @@ test.describe("map editor", () => {
     };
     await set("de_outpost");
     await expect(field).toHaveValue("de_outpost");
+    await field.scrollIntoViewIfNeeded();
     await shot(page, "u070-1-project-name");
     await set("");
     await expect(field).toHaveValue("ls_newmap");
@@ -217,6 +220,7 @@ test.describe("map editor", () => {
       await idle(page);
       await expect.poll(() => st(page, (s) => s.doc.name)).toBe("My Outpost");
       await expect(field).toHaveValue("my_outpost");
+      await field.scrollIntoViewIfNeeded();
       await shot(page, "u070-2-save-as");
     }
     // typed: kept through a name change
@@ -228,6 +232,7 @@ test.describe("map editor", () => {
     await api(page, "/api/tools/editor/new", {});
     await expect.poll(() => st(page, (s) => s.doc?.docId ?? null), { timeout: 20_000 }).not.toBe(docA);
     await expect(field).toHaveValue("ls_newmap");
+    await field.scrollIntoViewIfNeeded();
     await shot(page, "u070-3-another-map");
     expect(errors).toEqual([]);
   });
