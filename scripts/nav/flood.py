@@ -82,6 +82,10 @@ def snap(p):
             if d is not None: return (x,y,d,1)
 seeds=[] if os.environ.get('NOSPAWN') else [snap(tuple(map(float,k['origin'].split()))) for k in b.ents if k.get('classname') in ('info_player_start','info_player_deathmatch')][:int(os.environ.get('NSEED','8'))]
 a=list(map(float,sys.argv[3:])); seeds+= [snap(a[i:i+3]) for i in range(0,len(a),3)]
+# LIMIT="x0,y0,z0,x1,y1,z1": spots outside the box aren't gone on from (a part of a map flooded on its own, from a seed in
+# it, to merge into the nav it has: he_kart-race's lower course past the ramp's kart jump)
+LIM=tuple(map(float,os.environ['LIMIT'].split(','))) if os.environ.get('LIMIT') else None
+def inside(c): return LIM is None or (LIM[0]<=c[0]<=LIM[3] and LIM[1]<=c[1]<=LIM[4] and LIM[2]<=c[2]<=LIM[5])
 idx={};cells=[];mv=[]
 def add(c):
     key=(c[0],c[1],round(c[2]/12))
@@ -91,6 +95,7 @@ def add(c):
 q0=q=[add(s) for s in seeds if s]; i=0
 while i<len(cells) and len(cells)<int(os.environ.get('MAXC','60000')):
     x,y,f,h=cells[i]
+    if not inside(cells[i]): i+=1; continue
     hit=[t for t in tele if t[0][0]-16<=x<=t[1][0]+16 and t[0][1]-16<=y<=t[1][1]+16 and f<=t[1][2] and f+72>=t[0][2]]
     if hit:
         s=snap(hit[0][2])

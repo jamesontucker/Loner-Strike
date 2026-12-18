@@ -56,6 +56,42 @@ now puts one bot on the server first: gm_botchat **1366 / 0** with the live {hob
   gm_botchat 1365/0 (the live {hobby} case needs a bot: queued), gm_people 20/0; Practice check all ok, no refusals, weapon modes clean;
   stand-in nights (dust2, co-op, coach, inferno) 0; **voice gate g11** (gm_botchat 74C139138A9D): silent orders 0 (Mg11 7 of 9 said 1.33 s,
   Bog11 6 of 6 1.38 s, Rnog11 10 of 14 1.30 s), AI replies 140-205 ms, Lang11 replies in ru ("прикрою Jamie").
+## Racing fix M-004 (race agent, 2026-12-18 09:15-11:00): brain ls-120race 98ed9486 + plugin/tooling race-120 8188711cb
+**What was wrong (he_kart-race, smoke M-004: nobody finished, best at checkpoint 3/18, 44% stuck).** The karts, not the course:
+(1) the drive steered at each route point in turn and had to touch it: the first point was the start room's big area's middle, beside
+the kart, and it circled it at full lock for minutes (the -2500 600 cluster); (2) a teammate at the wheel of another kart was taken for
+a teammate on foot: karts beside each other at the start held still and wouldn't back away from each other (the -3250 0..1000 cluster),
+then gave up their karts ("wedged, out and on foot") - the few finishers ran it on foot; (3) karts turned inside their start stalls
+and wedged their noses in the wall; (4) a pinned kart backed for 0.9-1.5 s, too short to get off the gas from 300-400 u/s; (5) the
+inside of the bend into the tunnel was cut into. Also the course: the finish was a 32-unit item box trigger ("grenade7") 3/4 along,
+two stretches short of the track's end (16306 units, 18 checkpoints). And (gm_race) the game's 150 crush, with the vehicle as the
+attacker, killed racers two at a time where karts met, though a race without fights is meant to have bumps, not deaths.
+**Fix (brain ls-120race, off e5c630a2; every change has a bot_ls_race_off bit for A/B, 0 = all on):** e2611acc the drive follows the
+way (nearest point on the next stretch, then a look ahead; bit 1), 28a20baa drivers of other vehicles aren't teammates on foot (bit 2)
++ a pinned kart backs off long enough to get the gas off (bit 4), 5fadb245 the finish is a line trigger (an area under it, >= 96 units
+across) 3/4 along or more, never a pickup's (bit 8; he_kart-race now 22910 units, 25 checkpoints, to the line before the ramp's kart
+jump, like ka_kart-race), 0226a94f boxed in on the turn side: straight out first (bit 16), 04d76d13 a wall closing in ahead is eased
+away from (bit 32), 98ed9486 the nearest-stretch pick never creeps round a hairpin. **Plugin/tools (race-120 off feat14-120 c54667964):**
+bdedc5964 gm_race logs each racer's result every round (`"Name<uid><id><TEAM>" triggered "race_result" (checkpoints "N") (of "M") (lap ..)
+(laps ..) (place "P") (time "T")` + `World triggered "race_round" (racers ..) (finished ..)`), scripts/race-gate.py reads them from L*.log or
+a console log (exit 1 when bots don't race: median bot < 50% of the course, a finish in < half the rounds, < 20% of bot-rounds finished);
+c1f327c26 no-fights races block a func_vehicle's DMG_CRUSH (a trap's crush still kills); 8188711cb gate default.
+**Build:** testbench_ubuntu ~/race/bld.sh (ls-rgd11:outpost Debian 11 image, 2 cpus, glibc_test rc 0): cs-race.so a3d30921...92e0,
+5.30.0.2524-dev, in ~/loner-strike-bench/racebrain with gm_race.amxx and SHA256SUMS. **No Windows dll** (PC not used this round): build
+ls-120race 98ed9486 the usual way (rgnr4.cmd pattern) when the brain is next built on the PC.
+**Measured (testbench_ubuntu, -nomaster +sv_lan 1 127.0.0.1, 10 bots, 300 s runs, zz_reg stuck counter, ~/race/racerun.py + racepool.py):**
+he_kart-race before (r4 brain, 5 runs, 6 rounds): checkpoints per bot per round mean 6.1 / median 1, median bot 6% of the course, stuck
+30.3% of bot-seconds, 1.8 finishers a round (mostly bots that had left their karts), winner 125 s. After (cs-race.so + new gm_race, 4 runs,
+6 rounds, on the 25-checkpoint course): mean 20.2 / median 20, median bot 78%, stuck 4.2%, 3.2 finishers a round (the round ends 30 s after
+the winner, gm_race_wait), winner 98 s, deaths 1.8 a run (10.8 before the crush fix). ka_kart-race before (2 runs): median bot 4%, stuck
+33.0%, winner 162 s; after (2 runs): median 72%, stuck 4.0%, winner 110 s. race-gate.py: before FAIL, every after run PASS.
+Fun on de_crazytank (driving outside a race, same .so, bot_ls_race_off 0 vs 63, 2 x 240 s each, 10 bots): no crash, no AMXX errors,
+stuck 0 and 46 vs 10 and 34 bot-seconds, kills 12/18 vs 14/12, 3 drives a run vs 4-5 (too few drives to compare the driving itself).
+**Left:** the map's real end (end_scene, z -1472, past the ramp's kart jump over the pool) has no nav in either kart map's nav pack file,
+so the race ends at the line before the jump; racing the rest needs nav for the lower levels plus a kart-jump link (nav pack + brain).
+Some karts still fall through the glass lanes on the bottom straight (a few a run; the map's trap, human). The PC harness gate:
+~/loner-strike-bench/racebrain/ord13-race-gate.patch adds race-gate.py to ord13.mjs's reg() race row (bad++ when the new brain fails).
+
 ## Round-4 brain ls-120r4 e5c630a2 (integration, 2026-12-18 05:00-05:45) = ls-120feat14 131ede29 + ls-120r4zp de44a0c2 + ls-120prac fad99146
 (~/regamedll-feat14 worktree, branch ls-120r4; both merges clean). Windows (PC F:\ls-dev\r4brain\rgnr4.cmd, Release): brain-r4.dll
 4027e7a5...abaf. Linux (testbench_ubuntu ~/int120-f14/bldsor4.sh, debian:11-slim, --cpu-shares 256, glibc_test rc 0: GLIBC 2.7 < 2.11,
@@ -5385,3 +5421,71 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
 - **1.1.0:** has no ZE mode and no gm_zpbots; its zombie (4.3) and zp5 are healed by Game_Commencing when bots join both
   sides, and zp50_gamemodes/zombie_plague40 round-start code is the same. So 1.1.0 likely does not have this stall in normal
   play; the Discord "broken" report needs its own look.
+## Racing M-004 round 2 (race agent, 2026-12-18 11:00-13:50): the whole kart course, past the jump, to the real finish
+Brain **ls-120race 5f3a088a** (ls-120r5 913a09d0 merged in at e1fa8794: r4 + surf) + race-120 c3ba37d73 (nav tools) + bf7de205a (gate).
+**What was wrong.** Round 1's race ended at the line before he/ka_kart-race's kart jump because the pack's navs stop at the ramp's
+lip. The pool below is ~24 units deep: landing in it is the course. After it come the corridor, the room, the track over the lava
+and the map's real finish pad (end_scene's trigger_multiple; the map kills everyone 7 s after the winner: one finisher a round).
+**Nav (UPLOADED 2026-12-18 after the owner's OK: 4 kart files + list.json, 0 deletes; live list.json c7cd103a8341, surf entries + .lss intact; all checked back over HTTPS by sha256).** race-120 scripts/nav/kart_race_lower.sh: flood.py from the ramp's end (LIMIT box),
+floodcut.py leaves out the pits and the lava, navmerge adds 1076 areas to the live navs (old areas unchanged) and links the lip's
+drop into the pool; .lsv rebuilt by the brain. Karts to the real pad: 32924 units over 38 checkpoints (was 22910). Staged in
+~/loner-strike-sim/navpack-kart-20261218 (README, sha256s) + navpack/fixes/. Upload folder ~/loner-strike-sim/navpack-kart-upload-20261218,
+built on the CURRENT live pack (list.json a53d39eff72a, 144 maps, surf's entries + .lss): surf-120's r2-navs.sh --dry-run shows
+he/ka .nav + .lsv + list.json up, 286 unchanged, 0 deletes. **Upload only with surf-120's r2-navs.sh** (older copies delete surf's
+.lss). A first staging from the 142-map mirror would have deleted surf's 6 files; kept unused as ...-STALE-pre-surf (safe to delete).
+**Brain (each change has a bot_ls_race_off bit; 0 = all on):** 4ba11b05 kart jumps: lined up and on the gas off a lip, straight in
+the air (64); the finish can be the very end's small trigger, won by getting in it. bca28835 jumps counted (ls_ride stats).
+d342751d an open edge ahead eased away from (128); a racer in a pit with no way out restarts after a few seconds (kill; 256).
+5d471862 a kart's half-width off walls and drops (512); no checkpoint where a jump lands. 42e3084e df586a91 e450c654 ecfbae8d
+dd511709: what is a jump, an edge (a 48+ step: the ring lane's lip) and the air. a32bdadc a jump's landing with someone stopped
+in it waited for at the top; no backing up just after landing (1024). 06d80a2a + 5f3a088a a kart hung on a seam or lip (three
+tries, gas and back, never 16 units from where it stuck, no kart against it) is left at once for another (4096); a kart nobody
+could get into, or hung, is passed over by everyone for a minute (2048).
+**Build:** testbench_ubuntu ~/race/bld.sh n17 (ls-rgd11:outpost, glibc_test rc 0), 5.30.0.2550-dev: cs-race.so
+a204330ff94658fb3ae624ca68b0f962eb2f3c282bfb24be221faea376fde9ef in ~/loner-strike-bench/racebrain with gm_race.amxx (unchanged
+from round 1), SHA256SUMS and the analysis scripts. **No Windows dll:** build ls-120race 5f3a088a on the PC the usual way.
+**Measured (testbench_ubuntu, -nomaster +sv_lan 1 127.0.0.1, 10 bots, 360 s runs; ~/race/racepool.py, jumpok.py, ringjam.py,
+jamspots.py, holds.py, race-gate.py; results ~/race/res/H_* final, F_* = a32bdadc on r4, j6_* = dd511709):**
+| | before (r4 brain, live nav, early finish) | after: 5f3a088a on r5, new nav, real finish (4 runs a map) |
+|---|---|---|
+| he: course reached, median / mean | 6% / 34% | 86% / 80% |
+| he: checkpoints per bot-round, median | 1 of 18 | 32 of 38 |
+| he: rounds with a finish | 6/6 at the early line | 8/8 at the real pad |
+| he: stuck bot-seconds (zz_reg) | 30.3% | 1.9% |
+| he: winner | 125 s (22.9k-unit course) | 160 s (32.9k) |
+| ka: course reached, median / mean | 4% / - | 86% / 78% |
+| ka: stuck bot-seconds | 33% | 4.4% |
+| ka: rounds with a finish / winner | - / 162 s | 6/6 / 164 s |
+| jumps landed at the wheel (he / ka) | no jump | 61/61 / 63/65 |
+| out of the pool by its east exit in 30 s | - | 93% (53/57) / 88% (51/58) |
+race-gate.py: all 8 runs PASS. No crash, no fatal in any log.
+**The ring's straight** (the narrow raised lane at y -762 beside the valley; ringjam.py: a racer there that moved < 100 units a
+poll for 15 s+; not "no checkpoint", which a racer re-driving it after a pit restart also shows): jams a run n12 2.5, n13 0.8,
+n14 (48-step edge) 0 (4 runs), n15 0.4 (8), **final 0.25 (8)**. The spread-out jam along the lane is gone; what was left is one
+spot, the lane's west start (-1440 -790, where the lip begins and the way from cp3 crosses it): a kart hung on the seam. Those are
+now left in ~8 s for another kart instead of 20-27 s.
+**Other repeat spot (same fix):** the trapdoor (trap_dr1, a func_door over a water pit) in the connector at cp 18 (-512 -3328) has no
+nav on it; the way runs down 50-unit strips beside it and karts hung on its edges: n15 8 jams / 114 s held in 8 runs, final 2 / 56 s.
+**Mixed / watch:** ka's stuck share 4.4% vs n15's 2.9% and 6 rounds in 4 runs vs 8, mostly one racer in H_ka_1 failing to get into
+karts 13 times (start room, "17 too high": standing on a kart's hull, not in its seat). That boarding failure is the next root cause
+(cs_bot_ls_ride.cpp P_GETIN: a bot over the controls but on the hull never steps down into the seat); not fixed this round.
+A first try of the shunning (06d80a2a, one kart per bot) made it worse (n16: 34 failed get-ins in one run, two tilted karts tried
+in turn); 5f3a088a makes it everyone's and the hung test strict.
+**Gate:** race-gate.py --min-finishers default 0.1 (bf7de205a): these maps allow one finisher a round, so 0.2 failed every
+real-finish run. 0.1 is exactly one finisher in 10 bots: a 10-bot run with a round nobody finished fails it.
+**Left:** the nav upload (user's OK; surf-120's r2-navs.sh); the Windows dll; the hull boarding failure above; a person to watch a
+he_kart-race race to the end (jump, pool, lava track, pad).
+## Racing M-004 round 2b (race agent, 2026-12-18 13:55-14:25): racers on a kart's body couldn't get into its seat
+Brain **ls-120race e2fb231a** (on 5f3a088a). **Cause:** getting in, a racer that was on the kart and over its controls' box but
+too high for them (standing on the body beside the seat well, 11-28 units off the controls' middle) stopped walking and crouched
+there (the old "too tall: crouched" step set move off). Crouched on the body its origin is still ~17 over the controls' top, so it
+timed out after 15 s, every time, on every kart it tried (H_ka_1: one racer 13 times). Not the approach angle, the use key or how
+the seat is found (ControlsSpot/OnControls read the right box; the seat floor is -499 on a parked kart). **Fix (bit 8192):** over
+the controls but too high, it keeps walking, crouched, to the seat's middle (that drops it into the well); after 1.5 s still too
+high, it slides down into the seat crouched if a crouched body fits there and sits on the controls. A failed get-in's trace now
+gives where it stood in the vehicle's frame. **Build** n18 (glibc_test rc 0): cs-race.so 0ba89e671ba37d5e126be8f2ec9b1942e54720770813d74713a46687d0f73a78
+in ~/loner-strike-bench/racebrain (+ SHA256SUMS). **Measured** (4 runs a map, ~/race/res/I_* vs H_* = 5f3a088a): ka stuck 4.4% -> 1.2%,
+ka rounds 6 -> 8 (all finished), failed get-ins ka 23 -> 4 and he 5 -> 4, none of them the hull case any more (the rest: karts down
+in pits, and two on the seat at the controls' edge); he stuck 1.9% -> 2.2%, median course 86%/84%; jams on the course 20 -> 8; the
+ring's straight 0.25 -> 0.4 jams a run (3 in 8, noise level); jumps 59/59 + 60/60 at the wheel; all 8 runs pass race-gate; no crash.
+Slide-ins used 4 times: the walk to the seat's middle does most of it. Windows dll: build e2fb231a on the PC.
