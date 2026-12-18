@@ -3,6 +3,18 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
+- Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
+  Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
+  plugins. rollback-c13.ps1 -> c12 -DryRun passes. Backup F:\ls-dev\backup-before-c13-20261218-005809 (backup-c13e.txt; appdata\careers
+  c-20798-1, game addons with people.ini).
+- Checks: game closed; Play and tester outdated=[]; pack 2d; gm_practice in cstrike, czero, tester; 37 chatfilter lists; GPU only the new
+  app's helpers; F:\gpu-lock free. Helpers as before (ls-voice 13FB33CB32F4/-vk 5FE53EBAB759, ls-intent 2290B73EB817/-vk 26C7E9C5C34E, ls-tts
+  B4EB904D4945/-vk 1141DFB29D2E).
+- Gates: incremental run on e6eb35a51 (above) + planfix: selftest 1258/0; **voice gate g10** (DA6271730131's plugins, gm_botchat 0C81BD51D49A,
+  feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
+  answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
+  streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
