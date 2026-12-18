@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round 6 (integration, 2026-12-18 ~14:30): race-120 3d177789e -> a0326de68 (ledger conflict only, both kept); brain **ls-120r6 494bc249** = ls-120r5 913a09d0 + ls-120race e2fb231a
+(same tree as ls-120race). Windows dll: F:\ls-dev\r6brain\rgnr6.cmd -> brain-r6.dll. Linux .so: the race agent's build, ~/loner-strike-bench/r6brain/cs-r6.so
+(= racebrain/cs-race.so 0ba89e67...). ord13-race-gate.patch applied to F:\ls-dev\c13\ord13.mjs (before: ord13-before-race.mjs) with python's full path
+(no python on the PC's PATH) and a step `regrace` (he/ka_kart-race, 300 s, old r4 / new r6). Gate run F:\ls-dev\c13\f14r8.cmd: plugins + tsc,
+selftests on r6, race-gate (zz-upd gets the merged gm_race.amxx and the live kart navs; its old files in F:\ls-dev\c13\zzupd-before-r8), Practice
+with the person's real throw, stand-in nights on r6. Pending: bw6-120 (Map editor crumb question, B-W6) verification; util-120 + ls-120util after.
+
 ## f14r6 results (b88412f79 = fd3490bb8 + surf-120 + answers-120 + answers2-120 + surf2-120, 13:22-14:20): green apart from the known
 Plugins 152 entries: clean 105, warn 47, fail 0; tsc 0. Selftests on brain-r5 (1CAD2CB8F5A6): gm_botchat 1366 / 0, people 20 / 0 (answers2's gm_people).
 cargo 2396 passed / the 5 known Windows ones; MCP coverage, MCP questions, night 0. `cargo test --bin loner-strike career::` 3 x 353 passed / 0 (answers' lock
