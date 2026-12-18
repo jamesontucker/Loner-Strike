@@ -2,7 +2,7 @@
 // the last match week's ledger, what it pays for (the server and Vent, kept or dropped here),
 // and where more comes from.
 import { postJson, useActions } from "../../api";
-import { Trans, useT } from "../../i18n";
+import { hasText, Trans, useT } from "../../i18n";
 import { useToast } from "../../ui";
 import { Term } from "./glossary";
 import { gk } from "./parts";
@@ -33,7 +33,13 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
   const line = (l: Ledger["lines"][number]) =>
     l.label
       ? t(l.key, { what: t(gk(l.label, l.args?.g), l.args as Record<string, string>) })
-      : t(l.key, { count: l.count ?? 0, who: l.who ? (l.key.startsWith("money.") ? t(`money.sponsors.${l.who}`) : l.who) : "", name: l.name ?? "", item: l.item ?? "" });
+      : t(l.key, {
+          count: l.count ?? 0,
+          // (the week's sponsor by its key; a player by name: gear, a repair, a transfer)
+          who: l.who ? (l.key.startsWith("money.") ? t(`money.sponsors.${l.who}`) : c.players.find((p) => p.id === l.who)?.name ?? l.who) : "",
+          name: l.name ?? "",
+          item: l.item ? (hasText(`career:morePeople.gear.items.${l.item}.name`) ? t(`morePeople.gear.items.${l.item}.name`) : l.item) : "",
+        });
   return (
     <section className="rooms-fund career-fund-panel" aria-labelledby="rooms-fund-title">
       <h2 id="rooms-fund-title">{t("rooms.fund.title", { fund: money(c.fund) })}</h2>

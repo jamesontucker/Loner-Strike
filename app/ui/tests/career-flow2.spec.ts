@@ -129,7 +129,7 @@ test("League: week 8 is on the road from week 1, the region's league in its hist
   const road = page.locator(".lg-road .lg-leg").first();
   await expect(road.locator(".lg-step")).toHaveCount(8);
   await expect(road.locator(".lg-step").last()).toContainText("Week 8: by the table");
-  await expect(page.locator(".lg-stage, .career-league")).toContainText("of 8");
+  await expect(page.locator(".lg-stage")).toContainText("Week 1 of 8");
   await expect(page.locator(".career-past")).toContainText("The Night Bus League since spring 2003.");
   await expect(page.locator(".career-past")).not.toContainText("Dial Tone");
   await shot(page, "league-road");
@@ -189,7 +189,7 @@ test("the fund: a Locker room spend is a line of the week (C-024)", async ({ pag
   await expect(led.locator("tr")).toHaveCount(5);
   await expect(led).toContainText("Locker room:");
   await expect(led).toContainText("−$15");
-  await expect(led).toContainText("Server");
+  await expect(led).toContainText("The server");
   await shot(page, "fund");
   expect(errors).toEqual([]);
 });
