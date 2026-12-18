@@ -685,7 +685,6 @@
     "readEntityClasses": "Iš jo perskaityta esybių klasių: {{count}}.",
     "showing500OfNarrow": "Rodoma 500 iš {{count}}. Susiaurink paiešką, kad pamatytum kitus.",
     "turnsRoundTheMiddle": "Suka aplink pažymėtų objektų vidurį. Z suka kaip kompasą; suk ir stumk kartu, kad gautum sraigtinius laiptus.",
-    "sunNoneYetOne": "Saulė (dar nėra: bus pridėta)",
     "pickN": "Pažymėti {{n}}",
     "pickName": "Pažymėti {{name}}",
     "removeName": "Pašalinti {{name}}"

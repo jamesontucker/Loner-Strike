@@ -619,7 +619,6 @@
     "readEntityClasses": "エンティティクラスを{{count}}個読み込みました。",
     "showing500OfNarrow": "{{count}}件中500件を表示しています。残りを見るには検索を絞り込んでください。",
     "turnsRoundTheMiddle": "選択したものの中心を軸に回転します。Zはコンパスのように回します。回転と移動を組み合わせるとらせん階段になります。",
-    "sunNoneYetOne": "太陽（まだないため1つ追加します）",
     "pickN": "{{n}}を選択",
     "pickName": "{{name}}を選択",
     "removeName": "{{name}}を外す"

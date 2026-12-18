@@ -685,7 +685,6 @@
     "readEntityClasses": "Se leyeron {{count}} clases de entidades.",
     "showing500OfNarrow": "Mostrando 500 de {{count}}. Afina la búsqueda para ver el resto.",
     "turnsRoundTheMiddle": "Gira alrededor del centro de la selección. Z lo gira como una brújula; gira y mueve a la vez para una escalera de caracol.",
-    "sunNoneYetOne": "Sol (todavía no hay: se agrega uno)",
     "pickN": "Seleccionar {{n}}",
     "pickName": "Seleccionar {{name}}",
     "removeName": "Quitar {{name}}"

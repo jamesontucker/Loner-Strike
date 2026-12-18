@@ -652,7 +652,6 @@
     "readEntityClasses": "Läste {{count}} entitetsklasser från den.",
     "showing500OfNarrow": "Visar 500 av {{count}}. Smalna av sökningen för att se resten.",
     "turnsRoundTheMiddle": "Vrider runt mitten av det markerade. Z vrider som en kompass; vrid och flytta samtidigt för en spiraltrappa.",
-    "sunNoneYetOne": "Sol (ingen än: en läggs till)",
     "pickN": "Markera {{n}}",
     "pickName": "Markera {{name}}",
     "removeName": "Ta bort {{name}}"

@@ -652,7 +652,6 @@
     "readEntityClasses": "{{count}} entitásosztály beolvasva belőle.",
     "showing500OfNarrow": "500 látszik ennyiből: {{count}}. Szűkítsd a keresést a többihez.",
     "turnsRoundTheMiddle": "A kijelölés közepe körül forgat. A Z úgy forgatja, mint egy iránytű; forgass és mozgass egyszerre egy csigalépcsőhöz.",
-    "sunNoneYetOne": "Nap (még nincs: hozzáadunk egyet)",
     "pickN": "{{n}} kijelölése",
     "pickName": "{{name}} kijelölése",
     "removeName": "{{name}} eltávolítása"

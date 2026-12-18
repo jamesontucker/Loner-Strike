@@ -1,10 +1,10 @@
 // P5: the editor's one bar: the menus (File, Edit, Brush, View, Select, Map, Tools, Help) and Find a
 // command on the left, the map's name, then the layout and view pickers and the real buttons
-// (Save, Playtest, Publish) on the right; everything the old button row had is in a menu with
+// (Save, Test in Play, Publish) on the right; everything the old button row had is in a menu with
 // its keys (Recent files in File). Also the pieces that hang off it: keys (Shortcuts.ts), the
 // command palette, the cheat sheet, the key editor, the P5 dialogs and the first-map tour.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useConfirm } from "../../../ui";
 import { CommandPalette, CheatSheet, KeyEditor } from "./CommandPalette";
 import { askHooks, commands, fileHooks, importOther, menuName, playtestNow, publishMap, type Command, type Menu } from "./commands";
@@ -144,6 +144,7 @@ export function MenuBar() {
 
 function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: Menu; onDone: () => void; recent: RecentFile[]; openRecent: (f: RecentFile) => void; removeMissing: () => void }) {
   useKeySet((s) => s.mine); // keys shown follow your changes
+  const ul = useFitToWindow();
   const list = commands().filter((c) => c.menu === menu && !c.hidden);
   const extra: Command[] =
     menu === "Brush"
@@ -166,7 +167,7 @@ function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: M
     items.splice(at, 0, { id: "file.recent.head", get label() { return tr("editor:menuBar.recentFiles"); }, menu: "File", sep: true, run: () => {}, when: () => false }, ...rec, ...gone);
   }
   return (
-    <ul className="ed-menu-list" role="menu" aria-label={menu}>
+    <ul ref={ul} className="ed-menu-list" role="menu" aria-label={menu}>
       {items.map((c) => {
         const ok = !c.when || c.when();
         const k = keysOf(c.id)[0];
@@ -176,7 +177,8 @@ function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: M
               type="button"
               role="menuitem"
               disabled={!ok}
-              title={c.hint}
+              // (a dimmed item says why it's off when it knows: "Pick something first.")
+              title={ok ? c.hint : (c.needs ?? c.hint)}
               onClick={() => {
                 onDone();
                 void c.run();
@@ -190,6 +192,25 @@ function MenuList({ menu, onDone, recent, openRecent, removeMissing }: { menu: M
       })}
     </ul>
   );
+}
+
+/** 2.0: a menu is as tall as the room below it in the window, measured: the bar isn't at the top
+ *  (the app's header, the breadcrumbs, Focus or not), so a fixed allowance let View's and Map's last
+ *  items (Background pictures…, the portals) sit under the window's edge. Past that it scrolls. */
+function useFitToWindow() {
+  const ref = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const win = el?.ownerDocument.defaultView;
+    if (!el || !win) return;
+    const fit = () => {
+      el.style.maxHeight = `${Math.max(160, Math.floor(win.innerHeight - el.getBoundingClientRect().top - 8))}px`;
+    };
+    fit();
+    win.addEventListener("resize", fit);
+    return () => win.removeEventListener("resize", fit);
+  }, []);
+  return ref;
 }
 
 function LayoutIcon({ id }: { id: string }) {

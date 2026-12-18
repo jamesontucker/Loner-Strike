@@ -652,7 +652,6 @@
     "readEntityClasses": "Ondan {{count}} entity sinfi oxundu.",
     "showing500OfNarrow": "{{count}} nəticədən 500-ü göstərilir. Qalanını görmək üçün axtarışı daraldın.",
     "turnsRoundTheMiddle": "Seçilənin ortası ətrafında döndərir. Z onu kompas kimi döndərir; spiral pilləkən üçün döndərmə ilə sürüşdürməni birlikdə işlədin.",
-    "sunNoneYetOne": "Günəş (hələ yoxdur: biri əlavə olunur)",
     "pickN": "Seç: {{n}}",
     "pickName": "Seç: {{name}}",
     "removeName": "Çıxar: {{name}}"

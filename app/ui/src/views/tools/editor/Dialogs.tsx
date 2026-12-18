@@ -171,7 +171,8 @@ function MapProperties({ onClose }: { onClose: () => void }) {
       const sunValue = `${hexToRgb(sunColour)} ${sunBright || "200"}`;
       if (sun) {
         for (const [k, v] of [["_light", sunValue], ["pitch", sunPitch], ["angle", sunAngle]] as const) if ((keyOf(sun.keys, k) ?? "") !== v) await s.cmd({ op: "set_key", entity: sun.id, key: k, value: v });
-      } else if (sunValue !== "255 255 128 200" || sunPitch !== "-60" || sunAngle !== "45") {
+      } else {
+        // (2.0: a map without a sun gets one on Save, with the settings shown: the section says so)
         const c = selectionBounds({ ...s, sel: { brushes: [...s.brushes.keys()], entities: [], face: null } });
         const o = c ? [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2, c[1][2] - 32].map(Math.round) : [0, 0, 128];
         await s.cmd({ op: "add_entity", classname: "light_environment", origin: o, keys: [["_light", sunValue], ["pitch", sunPitch], ["angle", sunAngle]] });
@@ -225,7 +226,8 @@ function MapProperties({ onClose }: { onClose: () => void }) {
           {(id) => <input id={id} type="number" min={0} max={255} value={light} onChange={(e) => setLight(e.target.value)} placeholder="0" />}
         </Field>
       </DialogSection>
-      <DialogSection title={sun ? tr("editor:dialogs.sun") : tr("editor:dialogs.sunNoneYetOne")} cols={2}>
+      <DialogSection title={tr("editor:dialogs.sun")} cols={2}>
+        {!sun && <p className="ed-dlg-note muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tr("editor:dialogs.noSunYet")}</p>}
         <Field label={tr("editor:dialogs.color")}>{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.brightness")} error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.heightPitch")} hint={tr("editor:dialogs.n90ShinesStraightDown30")} error={errors.pitch}>

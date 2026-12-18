@@ -619,7 +619,6 @@
     "readEntityClasses": "从中读取了 {{count}} 个实体类。",
     "showing500OfNarrow": "显示 {{count}} 个中的 500 个。缩小搜索范围以查看其余的。",
     "turnsRoundTheMiddle": "围绕所选内容的中心旋转。Z 像指南针一样转；旋转加移动就是螺旋楼梯。",
-    "sunNoneYetOne": "太阳（还没有：会添加一个）",
     "pickN": "选中 {{n}} 个",
     "pickName": "选中 {{name}}",
     "removeName": "移除 {{name}}"

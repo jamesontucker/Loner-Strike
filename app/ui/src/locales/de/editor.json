@@ -652,7 +652,6 @@
     "readEntityClasses": "{{count}} Entity-Klassen daraus gelesen.",
     "showing500OfNarrow": "500 von {{count}} angezeigt. Grenz die Suche ein, um den Rest zu sehen.",
     "turnsRoundTheMiddle": "Dreht um die Mitte der Auswahl. Z dreht wie ein Kompass; drehen und verschieben zusammen ergibt eine Wendeltreppe.",
-    "sunNoneYetOne": "Sonne (noch keine: eine wird hinzugefügt)",
     "pickN": "{{n}} auswählen",
     "pickName": "{{name}} auswählen",
     "removeName": "{{name}} entfernen"

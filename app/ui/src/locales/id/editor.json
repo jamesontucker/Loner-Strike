@@ -619,7 +619,6 @@
     "readEntityClasses": "{{count}} class entity dibaca dari file itu.",
     "showing500OfNarrow": "Menampilkan 500 dari {{count}}. Persempit pencarian untuk melihat sisanya.",
     "turnsRoundTheMiddle": "Berputar di sekitar titik tengah yang dipilih. Z memutarnya seperti kompas; putar dan geser bersamaan untuk tangga spiral.",
-    "sunNoneYetOne": "Matahari (belum ada: akan ditambahkan satu)",
     "pickN": "Pilih {{n}}",
     "pickName": "Pilih {{name}}",
     "removeName": "Lepas {{name}}"

@@ -652,7 +652,6 @@
     "readEntityClasses": "Classi di entità lette: {{count}}.",
     "showing500OfNarrow": "Ne vengono mostrate 500 su {{count}}. Restringi la ricerca per vedere il resto.",
     "turnsRoundTheMiddle": "Ruota attorno al centro della selezione. Z ruota come una bussola; ruota e sposta insieme per una scala a chiocciola.",
-    "sunNoneYetOne": "Sole (ancora nessuno: ne viene aggiunto uno)",
     "pickN": "Seleziona {{n}}",
     "pickName": "Seleziona {{name}}",
     "removeName": "Rimuovi {{name}}"

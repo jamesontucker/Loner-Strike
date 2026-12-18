@@ -784,7 +784,6 @@
     "readEntityClasses": "قُرئت منه فئات كيانات: {{count}}.",
     "showing500OfNarrow": "يُعرض 500 من {{count}}. ضيّق البحث لرؤية البقية.",
     "turnsRoundTheMiddle": "يدور حول منتصف المحدد. المحور Z يديره مثل البوصلة؛ ودوّر وانقل معًا لصنع درج حلزوني.",
-    "sunNoneYetOne": "الشمس (لا توجد بعد: ستُضاف واحدة)",
     "pickN": "تحديد {{n}}",
     "pickName": "تحديد {{name}}",
     "removeName": "إزالة {{name}}"

@@ -652,7 +652,6 @@
     "readEntityClasses": "{{count}} entity-classes eruit gelezen.",
     "showing500OfNarrow": "500 van {{count}} getoond. Verfijn de zoekopdracht om de rest te zien.",
     "turnsRoundTheMiddle": "Draait rond het midden van de selectie. Z draait als een kompas; draai en verschuif tegelijk voor een wenteltrap.",
-    "sunNoneYetOne": "Zon (nog geen: er wordt er een toegevoegd)",
     "pickN": "{{n}} selecteren",
     "pickName": "{{name}} selecteren",
     "removeName": "{{name}} verwijderen"
