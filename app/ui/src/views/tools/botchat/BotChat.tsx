@@ -16,7 +16,7 @@ import { fmtLanguage, serverText, Trans, useLang } from "../../../i18n";
 import { useDirty, useSaveOnQuit } from "../../../store";
 import { useLeaveFor } from "../common/shell";
 import { chatStatus, checkChat, restoreChat, saveChat, tokens, type Mine, type MyLine, type Problem, type Section, type Status } from "./botchatApi";
-import { explainAll, sectionGroup, sectionLabel, tc, type Ctx } from "./chatWords";
+import { explainAll, sectionGroup, sectionLabel, splitReply, tc, type Ctx } from "./chatWords";
 import { LineEditor } from "./LineEditor";
 import "./botchat.css";
 import "../people/people.css";
@@ -36,6 +36,17 @@ function ProblemList({ list }: { list: Problem[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** A line as bots type it; a trailing ">tag" said as the reply it asks for, in plain words */
+function LineText({ text }: { text: string }) {
+  const r = splitReply(text);
+  return (
+    <span className="bc-line-text">
+      {r.text}
+      {r.reply && <span className="muted bc-reply"> ({tc("asksReply")}: {r.reply})</span>}
+    </span>
   );
 }
 
@@ -136,7 +147,7 @@ export default function BotChat() {
   if (!st) return <LoadError text={errorText(status.error ?? english.error, tc("couldntRead"))} onRetry={() => status.refetch()} />;
   if (!st.sections.length) return <Empty title={tc("noLines")} text={tc("noLinesText")} />;
 
-  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords };
+  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords, modes: st.modes };
   const cur = sections.find((s) => s.name === sel) ?? st.sections.find((s) => s.name === sel) ?? null;
   const myLines = mine.lines.map((l, i) => ({ l, i })).filter(({ l }) => l.section === sel);
   const errors = problems.filter((p) => p.error);
@@ -284,17 +295,20 @@ export default function BotChat() {
             <>
               <div className="panel">
                 <h3>{sectionLabel(cur.name)}</h3>
-                <p className="muted bc-code">
-                  {tc("sectionCode", { name: cur.name })}
-                  {cur.note ? ` · ${cur.note}` : ""}
-                </p>
+                <details className="bc-advanced">
+                  <summary>{tc("sectionAdvanced")}</summary>
+                  <p className="muted bc-code">
+                    {tc("sectionCode", { name: cur.name })}
+                    {cur.note ? ` · ${cur.note}` : ""}
+                  </p>
+                </details>
                 <h4 className="pp-sub">{tc("yourLines")}</h4>
                 {myLines.length === 0 && !editing && <p className="muted">{tc("noYourLines")}</p>}
                 <ul className="bc-lines">
                   {myLines.map(({ l, i }) =>
                     editing?.index !== null && editing?.line === l ? null : (
                       <li key={i} className="bc-line mine">
-                        <span className="bc-line-text">{l.text}</span>
+                        <LineText text={l.text} />
                         <span className="muted bc-line-when">{explainAll(tokens(l.cond), ctx).join("; ")}</span>
                         <ProblemList list={lineProblems(i)} />
                         <span className="bc-line-actions">
@@ -334,7 +348,7 @@ export default function BotChat() {
                     const off = isOff(cur.name, l.cond, l.text);
                     return (
                       <li key={`${l.file}:${l.n}`} className={`bc-line${off ? " off" : ""}`}>
-                        <span className="bc-line-text">{l.text}</span>
+                        <LineText text={l.text} />
                         <span className="muted bc-line-when">
                           {explainAll(tokens(l.cond), ctx).join("; ")}
                           {off && <strong className="bc-off"> · {tc("off")}</strong>}

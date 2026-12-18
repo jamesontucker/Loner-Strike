@@ -75,6 +75,9 @@ test("Bot chat: browse by section, search, your own lines in plain words, Loner-
   await expect(list.getByRole("option")).toHaveCount(1);
   await list.getByRole("option", { name: /Joining the server/ }).click();
   await expect(page.getByRole("heading", { name: "Joining the server" })).toBeVisible();
+  // where it is in the files: only under Advanced
+  await expect(page.getByText("In the files: [greet]")).toBeHidden();
+  await page.getByText("Advanced: where it is in the files").click();
   await expect(page.getByText("In the files: [greet]")).toBeVisible();
   const mine = page.locator(".bc-line.mine");
   await expect(mine).toHaveCount(1);
@@ -163,6 +166,9 @@ test("Bot chat: every section, list and reply in plain words; modes by their nam
   const heads = await list.locator(".pp-group").allTextContents();
   expect(heads.filter((h) => /tag\)|gm_|\{other\}|\[r_|run 9/.test(h))).toEqual([]);
   expect(heads).toContain("Bots answering bots");
+  // a line's ">tag" said as the reply it asks for
+  await list.locator(".pp-item", { has: page.locator(".bc-item-name", { hasText: /^It died$/ }) }).click();
+  await expect(page.locator(".bc-line-text", { hasText: /^ns \{other\}/ }).first()).toHaveText('ns {other} (asks for a reply: Someone says "ns" after its kill)');
   await list.getByRole("option", { name: /Someone asks what the map is/ }).click();
   await expect(page.getByRole("heading", { name: "Someone asks what the map is" })).toBeVisible();
   // the editor: its title and the reply picker in plain words

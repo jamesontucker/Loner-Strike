@@ -24,6 +24,7 @@
   "pickSection": "Pick a section",
   "pickSectionText": "Each section is something that happens in a game (a kill, a round won, someone saying hi). Bots pick one of its lines that fits who they are and what's going on.",
   "sectionCode": "In the files: [{{name}}]",
+  "sectionAdvanced": "Advanced: where it is in the files",
   "yourLines": "Your lines",
   "noYourLines": "None of your own here yet.",
   "shippedLines": "Loner-Strike's lines",
