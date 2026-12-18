@@ -12,7 +12,7 @@ import { Portrait } from "./models";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Fixture, type Memorial, type Night, type Row, type Sim, type View } from "./types";
 import { WORLD } from "./worldmap";
-import { goTo, useReplay } from "./weekKit";
+import { goTo, howLabel, useReplay } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import { ReputationBox, type Reputation } from "./Week";
@@ -25,7 +25,7 @@ import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { divName } from "./league/names";
 import { CareerLeagueEditor, OwnLeague } from "./league/CareerLeague";
-import { GameRow, RegionCaption, RegionalCups, WorldHistory } from "./league/Regions";
+import { GameRow, RegionCaption, RegionalCups, WorldHistory, type WorldsMore } from "./league/Regions";
 
 export default function LeagueTab({ view, setView, openTab }: TabProps) {
   return <League view={view} setView={setView} openTab={openTab} />;
@@ -473,7 +473,7 @@ export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: 
   const replay = useReplay();
   const mine = f.a === you || f.b === you;
   const how = f.score
-    ? t(`league.how.${f.how || "quick"}`)
+    ? howLabel(f.how)
     : sim
       ? sim.run.detail || t("league.playingNow")
       : s.queue.includes(i)
@@ -507,12 +507,16 @@ export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: 
 
 // ---- the World Finals LAN ---------------------------------------------------------------------
 
+/** The invite card's words by how you got into the field (regions.rs Entry.how) */
+const INVITED: Record<string, string> = { champion: "worlds.invitedChampion", cup: "worlds.invitedCup", cupRunnerUp: "worlds.invitedCupRunnerUp", runnerUp: "worlds.invitedRunnerUp" };
+
 export function WorldFinals({ view, setView, name, tag, openTab }: { view: View; setView: (v: View) => void; name: (id: string) => string; tag: (id: string) => string; /** the live match page (career/live/) */ openTab?: TabProps["openTab"] }) {
   const { t } = useT("career");
   const toast = useToast();
+  const ask = useConfirm();
   const { run, busy } = useActions();
   const c = view.career;
-  const wf = view.worlds!;
+  const wf = view.worlds! as NonNullable<View["worlds"]> & WorldsMore;
   const clan = names(c).clan;
   void tag;
   const post = (what: string, map = "") =>
@@ -525,14 +529,23 @@ export function WorldFinals({ view, setView, name, tag, openTab }: { view: View;
   const working = busy(`career:worlds:${c.id}`);
   const last = view.career.year === (view.era?.lastYear ?? 2007);
   if (wf.qualified) {
+    // (worded from how you got into the field; the Invite final only for a career without regions)
+    const how = view.world?.drawn ? (wf.how && INVITED[wf.how]) || "worlds.invitedField" : "";
+    const invited = how ? `${t(how, { top: wf.top ?? "", cup: wf.cup ?? "" })} ${t("worlds.invitedCost", { cost: wf.cost })}` : t("worlds.invited", { cost: wf.cost });
+    // (staying home gives your place away for good: asked first, naming who goes instead)
+    const stay = async () => {
+      const q = wf.instead ? t("worlds.stayAskInstead", { clan: wf.instead }) : t("worlds.stayAsk");
+      if (await ask(q, { ok: t("worlds.stayOk"), danger: true })) post("stay");
+    };
     return (
       <section className="lg-box career-worlds-go">
         <h2 className="lg-h2">{t(last ? "worlds.titleLast" : "worlds.title")}</h2>
-        <p>{t("worlds.invited", { cost: wf.cost })}</p>
+        <p>{invited}</p>
         <div className="row">
           <BusyButton className="lg-go" busy={working} label={t("worlds.go", { cost: wf.cost })} busyLabel={t("night.saving")} disabled={c.fund < wf.cost} onClick={() => post("go")} />
-          <button type="button" className="btn" disabled={working} onClick={() => post("stay")}>{t("worlds.stay")}</button>
+          <button type="button" className="btn" disabled={working} onClick={stay}>{t("worlds.stay")}</button>
         </div>
+        <p className="muted lg-small">{wf.instead ? t("worlds.stayNoteInstead", { clan: wf.instead }) : t("worlds.stayNote")}</p>
         {c.fund < wf.cost && <p className="career-warn">{t("worlds.short", { fund: c.fund, cost: wf.cost })}</p>}
       </section>
     );
@@ -586,7 +599,7 @@ export function WorldFinals({ view, setView, name, tag, openTab }: { view: View;
       {openTab && (view.world?.lanGames ?? []).some((g) => (g.running && g.match) || (g.score && g.recording)) && (
         <ol className="rg-games compact lv-lan-games" aria-label={t("live.lanGames")}>
           {(view.world?.lanGames ?? []).filter((g) => (g.running && g.match) || (g.score && g.recording)).map((g) => (
-            <GameRow key={g.q} c={c} g={g} label={g.stage === "group" ? t("worlds.group", { g: lan.w.groups[0].includes(g.a) ? "A" : "B" }) : t(`worlds.stage.${g.stage === "semi" ? "semi" : "final"}`)} openTab={openTab} />
+            <GameRow key={g.q} c={c} g={g} label={g.stage === "group" ? t("worlds.group", { g: lan.w.groups[0].includes(g.a) ? "A" : "B" }) : t(`worlds.stage.${g.stage.startsWith("sf") ? "semi" : "final"}`)} openTab={openTab} />
           ))}
         </ol>
       )}

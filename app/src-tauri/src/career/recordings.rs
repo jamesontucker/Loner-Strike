@@ -75,6 +75,46 @@ fn kept_by_hand(c: &Career, night_id: &str) -> bool {
     c.night(night_id).is_some_and(|n| n.extra.get(KEEP_MARK).and_then(|v| v.as_bool()) == Some(true))
 }
 
+/// The other clans' recordings kept by hand, by file name, at the career's level (U-015): a league
+/// fixture, a regional cup's or a World Finals game goes when the season turns, and its kept
+/// recording must not go with it
+pub const KEPT_OTHERS: &str = "keptRecordings";
+
+/// The names kept by hand (plain names only: a save from elsewhere could say anything there)
+pub fn kept_others(c: &Career) -> Vec<String> {
+    c.extra.get(KEPT_OTHERS).and_then(|v| v.as_array()).map(|a| a.iter().filter_map(|v| v.as_str()).filter(|n| plain_name(n)).map(String::from).collect()).unwrap_or_default()
+}
+
+/// Keeps (or lets go of) one of the other clans' recordings by name
+pub fn keep_other(c: &mut Career, name: &str, keep: bool) {
+    if !plain_name(name) {
+        return;
+    }
+    let mut v = kept_others(c);
+    v.retain(|n| n != name);
+    if keep {
+        v.push(name.to_string());
+    }
+    if v.is_empty() {
+        c.extra.remove(KEPT_OTHERS);
+    } else {
+        c.extra.insert(KEPT_OTHERS.into(), json!(v));
+    }
+}
+
+/// Every fixture kept by hand whose recording is in now gets its name kept at the career's level
+/// (a fixture kept while it was still being played has no recording yet; trim and the season's
+/// turn call this before the fixtures can go)
+pub fn note_kept(c: &mut Career) {
+    let world = super::regions::world_games(c);
+    let names: Vec<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).chain(world.iter().map(|(_, f)| f)).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
+    for n in names {
+        if !kept_others(c).contains(&n) {
+            keep_other(c, &n, true);
+        }
+    }
+}
+
 /// The start of this career's recording names (career-<career id>_..., night::match_id)
 fn prefix(c: &Career) -> String {
     let id: String = c.id.chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect();
@@ -97,7 +137,9 @@ pub fn others(c: &Career, dir: &std::path::Path) -> Vec<(String, u64, std::time:
     let nights: std::collections::HashSet<String> = c.nights.iter().filter_map(|n| n.result.as_ref()?.recording.clone()).collect();
     // (the league's fixtures, and the regional cups' and World Finals' games: regions.rs)
     let world = super::regions::world_games(c);
-    let pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).chain(world.iter().map(|(_, f)| f)).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
+    let mut pinned: std::collections::HashSet<String> = c.league.iter().flat_map(|s| s.fixtures.iter()).chain(world.iter().map(|(_, f)| f)).filter(|f| f.keep).filter_map(|f| f.recording.clone()).collect();
+    // (and the ones kept from seasons before: their fixtures are gone)
+    pinned.extend(kept_others(c));
     let mut v: Vec<(String, u64, std::time::SystemTime, bool)> = std::fs::read_dir(dir)
         .into_iter()
         .flatten()
@@ -182,6 +224,7 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
         }
         names.extend(o.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
         names.extend(super::regions::world_games(o).into_iter().filter_map(|(_, f)| f.recording));
+        names.extend(kept_others(o));
     }
     names
 }
@@ -211,6 +254,12 @@ fn release_known(dir: &std::path::Path, name: &str, elsewhere: &std::collections
 /// cap (big nights aside). Returns the files this career let go of; a file another career on
 /// this computer still names stays on disk (R-035).
 pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
+    note_kept(c);
+    // (a kept name whose file isn't there any more is let go)
+    let gone_by_hand: Vec<String> = kept_others(c).into_iter().filter(|n| file_in(dir, n).is_none()).collect();
+    for n in gone_by_hand {
+        keep_other(c, &n, false);
+    }
     let (keep, cap) = settings(c);
     let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id) || kept_by_hand(c, &id))).collect();
     let gone = to_trim(&all, keep, cap);

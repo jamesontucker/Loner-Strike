@@ -962,7 +962,14 @@ async fn api_keep(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
                 }
             }),
             // (a league fixture, a regional cup's or the World Finals' game: its queue entry, regions.rs)
-            (_, Some(i)) => super::regions::fixture(&c, i).map(|_| super::regions::edit(&mut c, i, |f| f.keep = req.keep)),
+            // (its recording's name kept at the career's level too, so it outlives the season: U-015;
+            // one still being played gets its name when it's in, recordings::note_kept)
+            (_, Some(i)) => super::regions::fixture(&c, i).map(|f| {
+                super::regions::edit(&mut c, i, |f| f.keep = req.keep);
+                if let Some(name) = f.recording {
+                    super::recordings::keep_other(&mut c, &name, req.keep);
+                }
+            }),
             _ => None,
         };
         if done.is_none() {

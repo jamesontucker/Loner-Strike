@@ -290,6 +290,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // the regions, this season's cups and the World Finals' field (regions.rs)
     out["world"] = regions::view(c);
     out["worlds"]["waitingField"] = json!(worlds::waiting_for_field(c));
+    // (how you got in, who goes if you stay home, whether the trip is sure yet: regions.rs)
+    regions::worlds_view(c, &mut out["worlds"]);
     out["worlds"]["holds"] = json!(worlds::holds_season(c));
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());

@@ -10,7 +10,13 @@ import { divName } from "./names";
 import "./regions.css";
 import { failed, type Career, type Fail, type View, type WorldClan, type WorldGame, type WorldView } from "../types";
 import type { Tab } from "../parts";
-import { goTo, useReplay } from "../weekKit";
+import { goTo, howLabel, useReplay } from "../weekKit";
+
+/** The career view's World Finals extras (regions.rs worlds_view): how you got into the field, your
+ *  top division's and your region's cup's names, who goes if you stay home, and whether a trip
+ *  waiting on the field is sure (else it hangs on your region's cup: the champion's name, and
+ *  whether you can still win the cup yourself) */
+export type WorldsMore = { how?: string | null; top?: string; cup?: string; instead?: string | null; waitingSure?: { sure: boolean; champion?: string; inCup?: boolean } | null };
 
 type ClanLike = { id: string; name: string; tag?: string; colors?: string[]; logo?: unknown };
 const clanOf = (c: Career, id: string): ClanLike => (id === c.clan.id ? c.clan : c.others.find((o) => o.id === id) ?? { id, name: id, tag: "" });
@@ -30,7 +36,7 @@ export function pathLine(t: T, view: View) {
 
 /** A world game's state: its score and how, or where it is now */
 function gameState(t: T, g: WorldGame) {
-  if (g.score) return t(`league.how.${g.how || "quick"}`);
+  if (g.score) return howLabel(g.how);
   if (g.mine) return t("worldView.yourNight");
   if (g.running) return t("league.playingNow");
   if (g.queued) return g.goesOn > 0 ? t("league.goesOn", { round: g.goesOn }) : t("league.queued");
@@ -186,6 +192,9 @@ function Field({ view, setView }: { view: View; setView: (v: View) => void }) {
   const w = view.world;
   if (!w) return null;
   const waitingField = !!view.worlds?.waitingField;
+  // (lost the top division's final while your region's cup is still on: maybe, not sure, U-055)
+  const maybe = (view.worlds as WorldsMore | undefined)?.waitingSure;
+  const cupName = (view.worlds as WorldsMore | undefined)?.cup ?? w.regions.find((r) => r.home)?.cup ?? "";
   return (
     <div className="rg-field" data-field={w.field.length}>
       <h3>{t("worldView.fieldTitle")}</h3>
@@ -202,7 +211,11 @@ function Field({ view, setView }: { view: View; setView: (v: View) => void }) {
       ) : (
         <p className="lg-dim lg-small">{t("worldView.fieldSoon")}</p>
       )}
-      {waitingField && <p className="career-warn" role="status">{t("worldView.waitingField", { count: w.waiting })}</p>}
+      {waitingField && maybe && !maybe.sure ? (
+        <p className="career-warn" role="status">{t(maybe.inCup ? "worldView.waitingFieldMaybeInCup" : "worldView.waitingFieldMaybe", { champion: maybe.champion ?? "", cup: cupName })}</p>
+      ) : (
+        waitingField && <p className="career-warn" role="status">{t("worldView.waitingField", { count: w.waiting })}</p>
+      )}
       {w.waiting > 0 && (waitingField || (c.league?.ended && !w.away)) && <SettleButton view={view} setView={setView} />}
     </div>
   );
