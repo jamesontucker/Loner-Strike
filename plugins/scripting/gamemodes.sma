@@ -58,6 +58,7 @@ native gm_chat_blocked(id, const text[])
 #define TASK_SELFRESPAWN 4400
 #define TASK_MONEY       4500
 #define TASK_EDICTS   4900
+#define TASK_WEAPCHECK 5400
 #define TASK_PAUSE    5000
 #define TASK_RECLAIM  5100
 #define TASK_CLAIMNOTE 5200
@@ -502,6 +503,14 @@ new bool:g_ClaimWait[MAX_PLAYERS + 1]    // an Owner claim waiting for Reunion's
 new bool:g_ClaimListed[MAX_PLAYERS + 1]  // ...and whether the claim file listed this ID
 new g_ClaimNote[MAX_PLAYERS + 1][16]
 new g_pWeapons, g_pBotWeapons, g_pInfAmmo, g_pHsOnly, g_pLoadout
+// gm_weapons' guns (apply_weapons): the CSW_ bits a weapon-restricted preset lets anyone hold, 0 = no limit.
+// amx_restrict only stops buying, so a map's own guns (armoury_entity), a dropped gun and a
+// game_player_equip are stopped here (fy_pool_day in Pistols Only: 24 of 33 kills were rifles, 2026-12-18)
+new g_WeapAllow
+const WA_PISTOLS = (1<<CSW_GLOCK18)|(1<<CSW_USP)|(1<<CSW_P228)|(1<<CSW_DEAGLE)|(1<<CSW_ELITE)|(1<<CSW_FIVESEVEN)
+const WA_NADES = (1<<CSW_HEGRENADE)|(1<<CSW_FLASHBANG)|(1<<CSW_SMOKEGRENADE)
+const WA_ALWAYS = (1<<CSW_KNIFE)|(1<<CSW_C4)
+new bool:g_MapPlacedForced, g_MapPlacedWas[8]
 new g_pGGOrder, g_pZPSpecials, g_pNoBomb, g_pImpacts, g_pNadeTrail
 new bool:g_Recording, g_DemoName[64]
 new g_pBhop, g_pTracers, g_pDmgNumbers
@@ -715,6 +724,15 @@ public plugin_init()
 	register_forward(FM_SetModel, "fw_setmodel_post", 1)
 	register_event("CurWeapon", "ev_curweapon", "be", "1=1")
 	set_task(1.5, "task_bot_ammo", _, _, _, "b")   // bots get no CurWeapon messages
+	// a weapon-restricted preset: no picking up, being handed or keeping a gun outside it (weapon_allowed)
+	RegisterHam(Ham_Touch, "armoury_entity", "fw_armoury_touch")
+	RegisterHam(Ham_Touch, "weaponbox", "fw_weaponbox_touch")
+	new wname[32]
+	for (new csw = CSW_P228; csw <= CSW_P90; csw++)
+	{
+		if (get_weaponname(csw, wname, charsmax(wname)) && wname[0])
+			RegisterHam(Ham_Item_AddToPlayer, wname, "fw_weapon_added_post", 1)
+	}
 	g_HudSync[0] = CreateHudSyncObj()
 	g_HudSync[1] = CreateHudSyncObj()
 	g_HudNav = CreateHudSyncObj()
@@ -1356,6 +1374,8 @@ apply_cfg_now(const path[])
 apply_all(bool:restart)
 {
 	new path[192], quota = get_cvar_num("bot_quota")
+	// (base.cfg and the mode's cfg set mp_weapons_allow_map_placed again: nothing of ours to put back)
+	g_MapPlacedForced = false
 	formatex(path, charsmax(path), "%s/gamemodes/base.cfg", g_CfgDir)
 	apply_cfg_now(path)
 	formatex(path, charsmax(path), "%s/gamemodes/%s.cfg", g_CfgDir, g_ModeId[g_Cur])
@@ -2497,7 +2517,142 @@ apply_weapons()
 		case 6: { server_cmd("amx_restrict on;amx_restrict off hegrenade");          set_pcvar_string(g_pLoadout, "hegrenade"); set_pcvar_num(g_pBotWeapons, 0); }
 		default:{ server_cmd("amx_restrict off");                                    set_pcvar_string(g_pLoadout, ""); }
 	}
+	apply_weapon_limit()
 	apply_bot_weapons()
+}
+
+// What gm_weapons lets anyone hold, kept the same as its amx_restrict lines above ("equip" lets the
+// grenades through; Grenade War only the HE). The knife and the bomb always.
+weapon_allow_bits()
+{
+	switch (get_pcvar_num(g_pWeapons))
+	{
+		case 1: return WA_ALWAYS
+		case 2: return WA_ALWAYS | WA_NADES | WA_PISTOLS
+		case 3: return WA_ALWAYS | WA_NADES | (1<<CSW_DEAGLE)
+		case 4: return WA_ALWAYS | WA_NADES | (1<<CSW_AWP)
+		case 5:
+		{
+			new map[32]
+			get_mapname(map, charsmax(map))
+			return WA_ALWAYS | WA_NADES | (1<<CSW_SCOUT) | (equali(map, "scoutzdeaglez", 13) ? (1<<CSW_DEAGLE) : 0)
+		}
+		case 6: return WA_ALWAYS | (1<<CSW_HEGRENADE)
+	}
+	return 0
+}
+
+// A weapon-restricted preset turns the map's own guns off (mp_weapons_allow_map_placed 0: the game
+// hides every armoury_entity at the next round's start; the touch hook covers the rest of this round),
+// and puts the setting back when the menu picks All again
+apply_weapon_limit()
+{
+	g_WeapAllow = weapon_allow_bits()
+	new p = get_cvar_pointer("mp_weapons_allow_map_placed")
+	if (!p)
+		return
+	if (g_WeapAllow)
+	{
+		if (!g_MapPlacedForced)
+		{
+			get_pcvar_string(p, g_MapPlacedWas, charsmax(g_MapPlacedWas))
+			g_MapPlacedForced = true
+		}
+		set_pcvar_num(p, 0)
+	}
+	else if (g_MapPlacedForced)
+	{
+		g_MapPlacedForced = false
+		set_pcvar_string(p, g_MapPlacedWas)
+	}
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id) && !task_exists(id + TASK_WEAPCHECK))
+			set_task(0.1, "task_weapcheck", id + TASK_WEAPCHECK)
+}
+
+bool:weapon_allowed(csw)
+{
+	return !g_WeapAllow || csw <= 0 || csw > CSW_P90 || (g_WeapAllow & (1<<csw)) != 0
+}
+
+// a map's gun on the floor (armoury_entity): not picked up when the preset doesn't allow it
+public fw_armoury_touch(ent, id)
+{
+	if (!g_WeapAllow || !(1 <= id <= MaxClients) || !pev_valid(ent))
+		return HAM_IGNORED
+	// (armor gives CSW_VEST/CSW_VESTHELM, past the guns: weapon_allowed lets it through)
+	return weapon_allowed(cs_get_armoury_type(ent)) ? HAM_IGNORED : HAM_SUPERCEDE
+}
+
+// a dropped gun (weaponbox, m_rgpPlayerItems at 34..39): not picked up if anything in it isn't allowed
+public fw_weaponbox_touch(box, id)
+{
+	if (!g_WeapAllow || !(1 <= id <= MaxClients) || !pev_valid(box))
+		return HAM_IGNORED
+	for (new slot = 0; slot < 6; slot++)
+	{
+		new item = get_pdata_cbase(box, 34 + slot, 4)
+		while (item > 0 && pev_valid(item))
+		{
+			if (!weapon_allowed(cs_get_weapon_id(item)))
+				return HAM_SUPERCEDE
+			item = get_pdata_cbase(item, 42, 4)	// m_pNext
+		}
+	}
+	return HAM_IGNORED
+}
+
+// any other way a gun reaches a player (a map's game_player_equip, a plugin's give): taken back
+// right after, so nothing outside the preset is ever held
+public fw_weapon_added_post(weapon, id)
+{
+	if (g_WeapAllow && 1 <= id <= MaxClients && pev_valid(weapon) && !weapon_allowed(cs_get_weapon_id(weapon))
+		&& !task_exists(id + TASK_WEAPCHECK))
+		set_task(0.1, "task_weapcheck", id + TASK_WEAPCHECK)
+}
+
+public task_weapcheck(taskid)
+{
+	new id = taskid - TASK_WEAPCHECK
+	if (!g_WeapAllow || !is_user_alive(id))
+		return
+	new weapons[32], n, name[32], bool:stripped
+	get_user_weapons(id, weapons, n)
+	for (new i = 0; i < n; i++)
+	{
+		if (weapon_allowed(weapons[i]))
+			continue
+		get_weaponname(weapons[i], name, charsmax(name))
+		if (drop_banned_weapon(id, name, weapons[i]))
+			stripped = true
+	}
+	if (!stripped)
+		return
+	// Pistols Only on a map whose equip handed out only rifles: the side's usual pistol, as a spawn without one gives
+	if (get_pcvar_num(g_pWeapons) == 2 && !(pev(id, pev_weapons) & WA_PISTOLS))
+		give_full(id, cs_get_user_team(id) == CS_TEAM_CT ? "weapon_usp" : "weapon_glock18")
+	if (!user_has_weapon(id, CSW_KNIFE))
+		give_item(id, "weapon_knife")
+}
+
+// one gun out of a player's hands and gone (not dropped: it would be on the floor for the next one)
+bool:drop_banned_weapon(id, const name[], csw)
+{
+	new item = -1
+	while ((item = engfunc(EngFunc_FindEntityByString, item, "classname", name)) > 0)
+	{
+		if (pev(item, pev_owner) == id)
+			break
+	}
+	if (item <= 0)
+		return false
+	if (held_weapon(id) == csw)
+		ExecuteHamB(Ham_Weapon_RetireWeapon, item)
+	if (!ExecuteHamB(Ham_RemovePlayerItem, id, item))
+		return false
+	ExecuteHamB(Ham_Item_Kill, item)
+	set_pev(id, pev_weapons, pev(id, pev_weapons) & ~(1<<csw))
+	return true
 }
 
 apply_bot_weapons()
