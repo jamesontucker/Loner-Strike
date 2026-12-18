@@ -2453,6 +2453,7 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .idle section.jump { padding-top: 16px; }
 .idle section.jump > .section-title { margin-bottom: 12px; }
 .idle section.jump h2 { margin: 0; }
+.idle section.jump .jump-none { margin: 0; }
 /* in a game: the mode being played */
 .now-mode-what { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .now-mode-what .mode-icon { margin: 0; }
