@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
+**careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
+"Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
+drop careerflow2's `watching` ref and `watchesOther`.
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
