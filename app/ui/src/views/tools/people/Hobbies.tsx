@@ -282,7 +282,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         })}
       </ul>
       <div className="row pp-add">
-        <input className="search pp-newname" value={newName} maxLength={40} placeholder={tx("newHobby")} aria-label={tx("newHobby")} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+        <input className="search pp-newname" value={newName} maxLength={40} placeholder={tx("newHobbyShort")} aria-label={tx("newHobby")} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
         <button type="button" className="btn" disabled={!!nameProblem(newName) || list.length >= MAX_HOBBIES} onClick={add}>
           {tx("add")}
         </button>
@@ -319,7 +319,7 @@ function RemoveSheet({ name, uses }: { name: string; uses: HobbyUses }) {
           {uses.kinds.length > 0 && <li>{tx("usedByKinds", { count: uses.kinds.length, list: fmtList(uses.kinds.map(archLabel)) })}</li>}
           {uses.pairs.length > 0 && <li>{tx("usedByPairs", { count: uses.pairs.length, list: fmtList(uses.pairs.map((p) => `${pair(p.a)} + ${pair(p.b)}`)) })}</li>}
           {uses.named.length > 0 && <li>{tx("usedByNamed", { count: uses.named.length, list: fmtList(uses.named) })}</li>}
-          {shipped.length > 0 && <li>{tx("usedByShipped", { list: fmtList(shipped.map(([l, n]) => tx("linesIn", { count: n, lang: fmtLanguage(l) }))) })}</li>}
+          {shipped.length > 0 && <li>{tx(uses.builtin && (career.length > 0 || friends.length > 0) ? "usedByShippedKept" : "usedByShipped", { list: fmtList(shipped.map(([l, n]) => tx("linesIn", { count: n, lang: fmtLanguage(l) }))) })}</li>}
           {uses.chat.mine.length > 0 && (
             <li>
               {tx("usedByMine", { count: uses.chat.mine.length })}
