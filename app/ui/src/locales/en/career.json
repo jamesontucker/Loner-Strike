@@ -372,6 +372,9 @@
     "browser": "Browser"
   },
   "night": {
+    "needFour_one": "A clan needs five, you and four. Sign 1 more player in Tryouts before this one plays.",
+    "needFour_other": "A clan needs five, you and four. Sign {{count}} more players in Tryouts before this one plays.",
+    "openTryouts": "Open Tryouts",
     "scrim": "Scrim",
     "match": "Match night",
     "cup": "Cup match",
@@ -4910,6 +4913,7 @@
     "make": "Make a player",
     "life": "Real life",
     "pickup": "#pickup",
+    "watching": "Watching",
     "getReady": "Get ready",
     "result": "Result",
     "why": "Why you lost",

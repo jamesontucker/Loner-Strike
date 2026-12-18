@@ -185,13 +185,15 @@ export function Help({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
 
 /** What waits for you this week, at most a few lines, each with its one button. Nothing: no box. */
 /** the clanmate who walks you through your first week: the bot caller, else the clan's most
- *  team-minded player */
+ *  team-minded player. Your own clan with nobody signed yet (U-022): a #findclan candidate who
+ *  wants in, else the clan's tag, never an empty "<>" */
 export function mate(view: View) {
   const c = view.career;
   const mine = c.players.filter((p) => p.clan === c.clan.id && p.id !== "you");
   const caller = mine.find((p) => p.id === view.role?.caller);
   const best = [...mine].sort((a, b) => b.stats.teamwork - a.stats.teamwork)[0];
-  return (caller ?? best)?.name ?? "";
+  const trial = c.players.find((p) => p.clan === "trial");
+  return (caller ?? best ?? trial)?.name || c.clan.tag || c.clan.name;
 }
 
 /** who waits in the Locker room first ("Answer Ethan007") */

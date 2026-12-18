@@ -95,6 +95,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
     { done: false, title: t("week2.night.steps.half"), sub: t("week2.night.steps.halfSub") },
   ];
   const nowStep = steps.findIndex((s) => !s.done);
+  const short = !!view.tryouts && !view.tryouts.ready && n.kind !== "tryout";
   // (the live page's map picture, drawn now while nothing runs: live/useLive.ts)
   useEffect(() => {
     if (isNext && n.state === "next") warmMapPicture(c.id, n.map);
@@ -140,14 +141,22 @@ function MatchNight({ n, view, setView, openTab }: P) {
               ) : (
                 <>
                   {!gameReady && <NoGameLine />}
-                  {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={t("night.playIt")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play")} />}
-                  <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch")}>{t("night.watch")}</button>
-                  <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip")}>{t("week2.skip")}</button>
+                  {/* (U-022: your own clan short of four: no night but a tryout plays until they're
+                      signed (career/mod.rs ready_to_start), so the way to Tryouts comes first) */}
+                  {short && (
+                    <>
+                      <p className="career-warn wk-sm" data-need-four>{t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}</p>
+                      <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
+                    </>
+                  )}
+                  {!(coachRole && n.kind !== "tryout") && <BusyButton className={short ? "wk-btn" : "wk-go"} busy={a.starting} label={t("night.playIt")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play")} />}
+                  <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch")}>{t("night.watch")}</button>
+                  <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("skip")}>{t("week2.skip")}</button>
                 </>
               )}
             </div>
           )}
-          {isNext && n.state === "next" && view.waiting === 0 && !closed && <p className="wk-sm wk-dim wk-golive-note">{t("night.playNote")}</p>}
+          {isNext && n.state === "next" && view.waiting === 0 && !closed && !short && <p className="wk-sm wk-dim wk-golive-note">{t("night.playNote")}</p>}
         </div>
         <div className="wk-box">
           <h2>{t("week2.night.caller")}</h2>

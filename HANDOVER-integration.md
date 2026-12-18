@@ -4551,3 +4551,29 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
   still ice 3.6% -> 2.9%, deko2 2.5% -> 4.5%, silent_hill 3.7% -> 14.7% (ls30 zombies under human bots now camping its raised
   spots - ls30 can't climb); rounds human bots held deko2 6/13 -> 15/16, silent_hill 4/11 -> 6/9. 1.1.0's downloader: 64 MB cap,
   60 s per file (deko2's 13 MB needs ~2 Mbit/s).
+
+- **r4b8-120 (round 4, B8 Career: Home and the guide; agent r4b8, 2026-12-18)** off feat14-120 6f410704f, worktree ~/loner-strike-r4b8.
+  UI only (no Rust, no cargo). Coordinated with careerflow-120 (C-001/C-013/C-014 in home.tsx), no overlapping hunks.
+  - **U-018 (Decision, owner's call: drop the rail):** Career.tsx keeps the night the match night page was opened for
+    (`nightPick`, taken from weekKit `picked("night")` in `go`, since a pick goes stale after 5 s). Another clan's match
+    ("match:...", Watch live) is `watching`: no Get ready rail, no Get ready start, trail "Clan › League › Watching"
+    (new key career `menu.watching`), the sidebar lights League. MatchNightPage is keyed by the pick, so a new Watch live or
+    Get ready from that page remounts it on the right night.
+  - **U-022 (rest of it; the guide's Tryouts step and Week's "Sign N first" are careerflow's C-013):** home.tsx `mate()` falls
+    back to a #findclan candidate, then the clan tag, so the guide never shows an empty "<>". Week.tsx Tonight and
+    MatchNight.tsx: while tryouts aren't ready and the night isn't a tryout, Play it / Watch / Let bots play are disabled with
+    the reason (career `night.needFour_one/_other`) and an Open Tryouts link/button (`night.openTryouts`), as the server's
+    ready_to_start refuses them. No NeedsYou row: careerflow's Next up branch already says it on Home (would repeat).
+  - **U-064:** week.css: the two fives share the stage width (grid tracks up to 112 px, clamp gap, 12 px inline padding),
+    portraits fill their track at aspect-ratio 1; the fixed 80 px (1180 query) and 32 px (phone) overrides are gone.
+  - **U-020 / U-060:** same root cause as careerflow's C-001 / C-014; left to careerflow-120 (it also took the GuideBar lock
+    `!x.done && i > g.at` leftover).
+  - Tests (PC, S:\ls-agents\r4b8, Edge for Chromium + WebKit from F:\ls-dev\pw-wk, headless, Vite only): tsc 0;
+    new tests/career-home-r4.spec.ts 18/18 (large, small, webkit: own clan nobody signed; all ten portraits inside the stage
+    at 1440/1180/1024/820; watching under League with no rail, still so after the pick went stale). Screenshots looked at.
+    Regression (Edge large+small): career, career-ux, career-week, career-live, career-rooms, career-coach, career-team 228/228.
+    On the merge with feat14 6716309bc (careerflow in; clean merge): tsc 0, career-home-r4 18/18 incl. WebKit.
+  - **Merge note:** careerflow2-120 (WIP, another agent) also drops the rail for "match:" in Career.tsx (ref + watchesOther)
+    and conflicts textually with this branch there. Keep this branch's version (state set in `go`, trail, menu, key) and
+    careerflow2's careers-side query invalidation; drop its `watching` ref / `watchesOther`.
+  - PC scratch S:\ls-agents\r4b8 deleted; nothing of mine running; no slot held (no cargo).
