@@ -468,6 +468,7 @@ async fn an_agent_finds_the_leak() {
     // the compile's line: from the spawn, up to the gap, out
     // (U-026: a leak line belongs to one map: loaded here as a pointfile, it's the open map's)
     let line: Vec<[f64; 3]> = vec![[256.0, 256.0, 64.0], [400.0, 256.0, 210.0], [504.0, 256.0, 220.0], [600.0, 256.0, 220.0]];
+    std::fs::create_dir_all(&ag.dir).unwrap();
     let lin = ag.dir.join("ls_agent_room.lin");
     std::fs::write(&lin, line.windows(2).map(|w| format!("{} {} {} - {} {} {}\n", w[0][0], w[0][1], w[0][2], w[1][0], w[1][1], w[1][2])).collect::<String>()).unwrap();
     super::catalog::post(&ag.ctx, "/api/tools/editor/leak/load", json!({"path": lin.to_string_lossy()})).await.unwrap();
