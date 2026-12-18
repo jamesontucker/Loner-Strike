@@ -3861,3 +3861,27 @@ before/after: docs/notes/Tactics.md "Zombie Plague climbs".
   silent_hill .nav from `ls_mode zp floodlink` +31/111/94/414 links, the shipped .lsv unchanged and accepted; SHA256SUMS).
   zm_tehina was tested on a nav learned on the PC (not in the pack).
 - Cleanup: S:\ls-agents\zpclimb deleted; nothing left running; slots free. NEEDS-A-PERSON.md: "Zombie Plague climbs" (3 items).
+
+## zpclimb round 2 (2026-12-17): final brain, 2.0 zm_ navs live, numbers
+Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.md "Zombie Plague climbs".
+- **Brain ls-120zpclimb tip 6c8e856f** (21 commits off 461e2e94). Release builds in ~/loner-strike-bench/zpclimb/ with SHA256SUMS:
+  cs-zpclimb-6c8e856f.so **f334079560d48db854202358a434870e69372c12d501921fde651d19c3080a32** (5.30.0.2497-dev, debian:11-slim as B8,
+  testbench_ubuntu window 17:30-17:35), mp-zpclimb-6c8e856f.dll **31c98ff157ef432b05b55c80ec72becabd9258f2ebd79496c47a0eb06fd6df20**
+  (+ .pdb; also F:\ls-dev\brain-zpclimb-6c8e856f.*). Since 00961503: climbs through teleports, `bot_ls_zp_climb` (1 ZP default,
+  2 ZE too, 0 off), close climbs (40+ up within 500) by the body's own moves even where the nav has a way, ways start from
+  the zombie's own level, raised holdouts up crouch-jumps too, `ls_mode zp navadd` (nav areas where a body gets and the nav
+  has none). ZE unchanged (climbing off there; ZE check: nothing to port - 4 rotation maps 75-85% human wins, 0 clock wins,
+  zombies stalled <2.2% of their time).
+- **App zpclimb-120** adds 027e01f6e, ddd1d254a, fea53ef1a, b8a9b6b90: CHANGELOG line (teleporters, the navs), runner sync, nav tools
+  scripts/zp-climb/{upclass,unlink,uplinks,elev,nav}.py, wins.py counts rounds held to the clock, notes. No app code/plugin/locale.
+- **Nav pack (uploaded, approved)**: zm_ice_attack3, zm_deko2, zm_zod_labtest, zm_silent_hill replaced (replaces = old nav hashes)
+  and zm_tehina added (bsp 8014860); list.json changed only in those 5 entries; every file verified over HTTPS by size + sha256.
+  Navs learned afresh (course learner) + floodlink + navadd + bot_nav_analyze, .lsv rebuilt, then the learner's impossible up-links
+  (140/1560/413/505/398) taken out with upclass/unlink (another agent now owns that learner bug and the ZE/jail/deathrun navs).
+  Before copies: ~/loner-strike-bench/zpclimb-navs/before/; uploaded set + SHA256SUMS: ~/loner-strike-bench/zpclimb-navs/final2/.
+  nav sha256: ice a44c34d5…47e9, deko2 c62ae60b…6983, labtest f229d70c…1026, silent efa67f76…1cf0, tehina dc1bbddc…64ea.
+- **Numbers** (zombies up to a climbed stand-in person, before 461e2e94 + 1.x navs -> final): ice 12% -> 98% (10 s), deko2 6% -> 77%
+  (23 s), labtest 30% -> 43% (5 s), silent_hill 38% -> 82% (19 s), tehina 52% -> 96% (15 s), dust2 71% -> 100% (14 s). Search held
+  at most 4,432 spots (caps 6000/48000). Human bots: rounds held ice 9/16, deko2 7/13, labtest 6/12, silent 5/10, tehina 9/10, dust2 2/11.
+- Gaps: labtest 400 -50 96 / 750 -300 404 and deko2 roof -1200 -612 289 - no body way up found (boost spots?). NEEDS-A-PERSON updated.
+- Cleanup: S:\ls-agents\zpclimb deleted, bench ~/zpclimb removed, nothing of mine running, no slot held.
