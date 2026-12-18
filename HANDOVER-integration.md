@@ -5020,3 +5020,31 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
   258/258 (career-flow2, -week, -coach, -regions, -league, -locker-deck, -ux, -more-league, career.spec); WebKit 36/36
   (career-flow2, -week, -coach, -regions, -locker-deck). Screenshots checked (week strip, result, half-time, season-end road).
   No plugins changed. S:\ls-agents\cflow2 removed after the run.
+## zpjoin-120 (zombie modes: no zombie in a round people joined after it began; agent zpjoin, 2026-12-18)
+- Off feat14-120 22f20827a, worktree ~/loner-strike-zpjoin. Fix commit 6d9eb6454 (gm_zpbots.sma, docs/GAMEMODES-PLAN.md §4.6,
+  new scripts/zp-firstround/check.py). Plugins only; no brain, app or locale change.
+- **Cause (ZE, and any ZP 5.0 round on one side):** zp50_gamemodes picks the round's game mode once, 0.1 s after the round
+  starts, from whoever is alive; nobody alive -> no mode, and start_game_mode_task never looks again. The app's real path
+  (map loads, round starts on an empty server, person + bots join after) hit exactly that. zp5 and ZP 4.3 were rescued by
+  the game's own Game_Commencing restart (bots join both sides); ZE's bots all join CT, so it never came: a whole 9-min round
+  without an infection (smoke M-002). ZP 4.3 itself re-asks every 2 s and started fine in my repro (first zombie 12 s after
+  joining); the smoke's ZP 4.3 run 1 did infect (Sly, 5385 HP, at 01:34:32) but that zombie bot never landed a hit in
+  4 minutes on zm_tehina - a brain/climb matter, not the round start (told to the main session for ls-120r4zp).
+- **Fix (gm_zpbots, loaded in zombie, zp5 and ze; works with or without the brain):** `gm_zpstart` 1. Once the mode's own
+  countdown is over (+3 s), a round with no game mode yet (4.3 zp_has_round_started 0; 5.0 zp_gamemodes_get_current none)
+  and 2+ players on T/CT for 3 s in a row is restarted once (sv_restartround 1, logged "[zpstart] ..."). Never a round that
+  had its mode; never twice in a row (logged instead); counter resets when a round gets its mode. `gm_zpstart_debug 1` logs
+  each stalled second. Base Builder: same round-start-only pattern (roundGood at Round_Start) but its bots join both sides,
+  so Game_Commencing restarts it (smoke: 8 releases, kills); gm_zpbots isn't loaded there, left as is.
+- **Tests (PC, S:\ls-agents\zpjoin: robocopy of the installed tester server, hidden hlds -nomaster +sv_lan 1 127.0.0.1:27531,
+  below normal, standin.py as the person, gm_mode as the app, person joins 18 s after the round is live, then bot_quota 10):**
+  amxxpc 1.10 gm_zpbots clean. Before (installed plugin): ZE ze_dustwood_lb 0 infections in 135 s after joining (smoke: 0 in
+  9 min, twice). After: ZE person+bots: restart at 30 s, first zombies 20 s after joining (ze: infection started, 2 first
+  zombies), more infections follow; ZE bots only: restart at 31 s, first zombie 25 s after the first bot; ZP 4.3 zm_tehina:
+  no restart needed (Game_Commencing), first zombie 12 s after joining, next round (players present at start) 9 s;
+  zp5 zm_ice_attack3: no restart, first zombie 10 s after joining, 12 zombies within 35 s. No [zpstart] line in zombie/zp5
+  (never touched a round that had its mode). AMXX error logs: none new in any run. No cargo/tsc (no app change).
+  Results: ~/loner-strike-bench/zpjoin. PC scratch deleted; all my PIDs gone. No brain change, so no coordination needed.
+- **1.1.0:** has no ZE mode and no gm_zpbots; its zombie (4.3) and zp5 are healed by Game_Commencing when bots join both
+  sides, and zp50_gamemodes/zombie_plague40 round-start code is the same. So 1.1.0 likely does not have this stall in normal
+  play; the Discord "broken" report needs its own look.
