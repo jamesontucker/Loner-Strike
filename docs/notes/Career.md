@@ -83,7 +83,9 @@ fund, the World Finals.
   cheat, dues, kid, music, strat, tired), none again within four weeks, the once-a-season ones once.
   `voice(c, prefer, role)`: the pre-made person if they're yours, else who fits (lead, joker, vet).
 - Weekly scrims: `s2`..`s7` before each league week's match, on its map, against a partner who isn't
-  that week's opponent; `/:id/decline` turns one down. On Match simulation Quick a skip is the quick
+  that week's opponent (season::scrim_partner: a turn through the pool, leaned one place weaker when
+  your reputation is shady, one place stronger when it's respected or famous); `/:id/decline` turns
+  one down. On Match simulation Quick a skip is the quick
   model at once (`how: quick`).
 - `tryouts.rs`: `/new` with `kind: own` (name, tag, style, region, colors) makes clan `own` in Basement
   Heroes' place, with eight candidates (clan `trial`) and nights blocked until four are signed.
