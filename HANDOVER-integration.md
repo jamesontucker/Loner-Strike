@@ -3,6 +3,16 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## f14r5 results (full gates on fd3490bb8, 09:48-13:18): green apart from the known
+cargo 2389 passed / 5 failed = the 5 known Windows ones (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes); MCP coverage,
+MCP questions, night 0. Fixtures written again: no change. Fake 1050 / 12 deck (as every cut), deck 12, walk 75, site 26 + 24. botchat 16 + WebKit 8,
+bot-unsaved 26 + 13, creator-tools 20 + 10, radio 4, r4b15 11 + small 11 + WebKit 11, global-look 15 + 15, onboarding 18, host-r4b16 14. Editor sweep r4s
+127 / 7 skipped, WebKit r4w 14 / 1 skipped. gm_botchat selftest 1366 / 0, people 20 / 0. Practice r4b: same brain answers as r4 plus plant/place ok, weapon
+kills only the modes' own, ls_cmd_lines [] amx_errors [], no refusals. Stand-in nights: NIGHTS/COOP/COACH/INFERNO 0.
+Brain r5 Windows dll built: F:\ls-dev\r5brain\brain-r5.dll sha256 1CAD2CB8F5A6... (1cad2cb8f5a622b6fadd04edd5116d0c944cc12ff635d8d1ac3f617d5f09d0af).
+Baseline for answers2's Mac failures (fd3490bb8, no answers2): editor-parity passes on the PC (also in r4s); winbench-c13-editor large passes,
+[small] B-W6 fails (winbench only ever ran large before), 27 passed / 2 skipped. f14r6 started 13:2x on the synced head b88412f79.
+
 ## Round 5 merges, part 2 (integration, 2026-12-18 ~13:10): answers-120 545874f52 -> 0c916a477, answers2-120 d2539c85d -> f752f24ad, surf2-120 bb50ffc62 -> e8c15f9b9
 (all clean). Owner rule: no heavy work on the Mac; every cargo/Playwright run goes to the PC through this agent. Gates for these, all in F:\ls-dev\c13\f14r6.cmd (log r6.log):
 plugins + tsc (g13a), gm_botchat + gm_people selftests (answers2 changes gm_people), gn13, `cargo test --bin loner-strike career::` three times (answers' live-test lock),
