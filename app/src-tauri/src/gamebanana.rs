@@ -99,13 +99,55 @@ impl Mirrored {
 
     /// The install's info with the catalog's credit: the map's author, and every author in its credits
     fn credited(&self, mut info: Value) -> Value {
-        info["author"] = json!(self.by);
-        if !info["licence"].is_object() {
-            info["licence"] = json!({});
-        }
-        info["licence"]["credits"] = self.credits.clone();
+        let (mut author, mut terms) = (info["author"].take(), info["licence"].take());
+        self.credit(&mut author, &mut terms, || json!({}));
+        info["author"] = author;
+        info["licence"] = terms;
         info
     }
+
+    /// The one rule for the catalog's credit, at install (`credited`) and on a map installed
+    /// before the catalog named every author (`credit_records`): `author` becomes the map's
+    /// author and `terms` (made by `fresh` when there are none) get the catalog's credits. True
+    /// when that changed something. (A catalog entry without them changes nothing.)
+    fn credit(&self, author: &mut Value, terms: &mut Value, fresh: impl FnOnce() -> Value) -> bool {
+        let mut changed = false;
+        if !self.by.is_empty() && author.as_str() != Some(self.by.as_str()) {
+            *author = json!(self.by);
+            changed = true;
+        }
+        if self.credits.is_array() {
+            if !terms.is_object() {
+                *terms = fresh();
+                changed = true;
+            }
+            if terms["credits"] != self.credits {
+                terms["credits"] = self.credits.clone();
+                changed = true;
+            }
+        }
+        changed
+    }
+}
+
+/// Install records (installed_maps.json: GameBanana id -> record) with the catalog's credit on
+/// every era map (`mirrors`). Maps installed before the catalog named every author (1.1.0, or
+/// before this build) were recorded with GameBanana's uploader as the author and without the
+/// full credits; this puts the map's real author and every credit on them, the same rule as a
+/// fresh install (`Mirrored::credit`). True when a record changed.
+pub(crate) fn credit_records(mirrors: &[Mirrored], rec: &mut Map<String, Value>) -> bool {
+    let mut changed = false;
+    for m in mirrors {
+        let Some(r) = rec.get_mut(&m.mod_id.to_string()).filter(|r| r.is_object()) else { continue };
+        let (mut author, mut terms) = (r["author"].clone(), r["rights"].clone());
+        // (an install from before the terms were kept: the page's name, address and terms from the catalog)
+        if m.credit(&mut author, &mut terms, || m.page_info(content::section("maps").map_or("Mod", |s| s.kind))["licence"].clone()) {
+            r["author"] = author;
+            r["rights"] = terms;
+            changed = true;
+        }
+    }
+    changed
 }
 
 /// The backup copies a catalog lists (an entry with "mirror"; one that's incomplete is left out)
@@ -414,6 +456,7 @@ impl MapStore {
             mirrors: mirrored_files().to_vec(),
         };
         store.forget_old_lookups();
+        store.credit_old_installs();
         store
     }
 
@@ -425,12 +468,43 @@ impl MapStore {
         store.cstrike = game_dir.to_path_buf();
         store.record_path = hl.join(".installed_maps.json");
         store.server = true;
+        store.credit_old_installs();
         store
     }
 
         // ---- install record -------------------------------------------------
+    /// The install record, the era maps credited as the catalog says (`credit_records`)
     pub fn records(&self) -> Map<String, Value> {
-        sys::read_json_map(&self.record_path)
+        let mut rec = sys::read_json_map(&self.record_path);
+        credit_records(&self.mirrors, &mut rec);
+        rec
+    }
+
+    /// Once per record file a run (at start for the game's store, and for each dedicated
+    /// server's the first time it's opened): era maps installed before the catalog named every
+    /// author get the catalog's credit written into the record, so the file itself (backups,
+    /// the Credits page's checks, a copy of the record) says it too. `records` already reads them
+    /// that way; this only saves it.
+    fn credit_old_installs(&self) {
+        static DONE: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+        {
+            let mut done = DONE.lock().unwrap_or_else(|e| e.into_inner());
+            if done.contains(&self.record_path) {
+                return;
+            }
+            done.push(self.record_path.clone());
+        }
+        let changed = {
+            let _g = RECORDS.lock().unwrap_or_else(|e| e.into_inner());
+            let mut rec = sys::read_json_map(&self.record_path);
+            if !credit_records(&self.mirrors, &mut rec) {
+                return;
+            }
+            self.save_records(&rec).is_ok()
+        };
+        if changed {
+            *self.maps_cache.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        }
     }
 
     fn save_records(&self, rec: &Map<String, Value>) -> std::io::Result<()> {
@@ -873,7 +947,7 @@ impl MapStore {
                 v
             })
             .collect();
-        Ok(json!({
+        let out = json!({
             "id": mod_id, "section": sec.key, "name": s(&d["_sName"]), "author": s(&d["_aSubmitter"]["_sName"]),
             "type": s(&d["_aCategory"]["_sName"]), "text": plain(&s(&d["_sText"]), 1200),
             "images": images, "audio": d["_aPreviewMedia"]["_aMetadata"]["_sAudioUrl"].as_str(),
@@ -882,7 +956,12 @@ impl MapStore {
             "installed": rec,
             // (credits: the page's terms and Credits module, shown before download and kept at install)
             "licence": crate::tools::credits::rights_of(&d, sec.kind, mod_id),
-        }))
+        });
+        // (an era map: by its real author, with every credit, before download as after)
+        Ok(match self.mirrors.iter().find(|m| is_maps && m.mod_id == mod_id) {
+            Some(m) => m.credited(out),
+            None => out,
+        })
     }
 
     fn installed_map_names(&self) -> Vec<String> {
@@ -2345,6 +2424,81 @@ mod mirror_tests {
         let j = install(&b);
         assert_eq!((j.state.as_str(), j.message.as_str()), ("error", "Couldn't reach GameBanana. Check your internet connection."));
         assert_eq!(hits.lock().unwrap().get("/mirror/de_era.zip"), None);
+    }
+
+    /// U-032: an era map installed before the catalog named every author (1.1.0: the uploader as
+    /// the author, no terms kept) gets the map's real author and every credit, in the game's
+    /// record and a dedicated server's, on disk and in the Credits page's checks; other maps and
+    /// what else the record says stay as they were.
+    #[test]
+    fn era_maps_installed_before_get_the_catalogs_credit() {
+        let root = sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "store-credit-").unwrap();
+        let (hl, app) = (root.join("hl"), root.join("app"));
+        std::fs::create_dir_all(hl.join("cstrike/maps")).unwrap();
+        std::fs::create_dir_all(&app).unwrap();
+        let mirage = mirrored_files().iter().find(|m| m.maps == ["de_mirage"]).expect("de_mirage in the catalog").clone();
+        let tuscan = mirrored_files().iter().find(|m| m.maps == ["de_tuscan"]).expect("de_tuscan in the catalog").clone();
+        assert_eq!((mirage.mod_id, mirage.by.as_str(), mirage.uploader.as_str()), (84487, "BubkeZ", "Deuxbag"));
+        let old = json!({
+            // 1.1.0: no terms kept
+            "84487": {"name": "de_mirage", "author": "Deuxbag", "url": "https://gamebanana.com/mods/84487", "file": "de_mirage.zip", "date": 1,
+                "maps": ["de_mirage"], "files": ["maps/de_mirage.bsp"], "shared": []},
+            // terms from GameBanana's page, without the catalog's credits
+            tuscan.mod_id.to_string(): {"name": "de_tuscan", "author": tuscan.uploader, "url": tuscan.page(), "file": "de_tuscan.zip", "date": 2,
+                "maps": ["de_tuscan"], "files": ["maps/de_tuscan.bsp"], "shared": [], "hashes": {"maps/de_tuscan.bsp": "ab12"},
+                "rights": {"page": tuscan.page(), "name": "de_tuscan", "submitter": {"name": tuscan.uploader}, "credits": [], "licence": "page terms", "checklist": {"sell": "no"}}},
+            "42": {"name": "Beta", "author": "Someone", "maps": ["aim_beta"], "files": ["maps/aim_beta.bsp"], "shared": []},
+        });
+        std::fs::write(app.join("installed_maps.json"), old.to_string()).unwrap();
+        std::fs::write(hl.join(".installed_maps.json"), json!({"84487": old["84487"].clone()}).to_string()).unwrap();
+        let check = |rec: &Map<String, Value>, why: &str| {
+            assert_eq!(rec["84487"]["author"], "BubkeZ", "{why}");
+            assert_eq!(rec["84487"]["rights"]["credits"], mirage.credits, "{why}");
+            assert_eq!(rec["84487"]["rights"]["page"], "https://gamebanana.com/mods/84487", "{why}: the page, from the catalog");
+            assert_eq!(rec["84487"]["rights"]["submitter"]["name"], "Deuxbag", "{why}: the uploader stays the uploader");
+            assert_eq!(rec["84487"]["maps"], json!(["de_mirage"]), "{why}");
+        };
+        let cache: Arc<Mutex<Option<Vec<Value>>>> = Arc::new(Mutex::new(Some(vec![])));
+        let store = MapStore::new(&hl, &hl.join("cstrike"), &app, cache.clone());
+        // written into the file once
+        let on_disk = sys::read_json_map(&app.join("installed_maps.json"));
+        check(&on_disk, "the game's record file");
+        assert_eq!(on_disk[&tuscan.mod_id.to_string()]["author"], json!(tuscan.by));
+        let t = &on_disk[&tuscan.mod_id.to_string()]["rights"];
+        assert_eq!(t["credits"], tuscan.credits, "Tuscan's full credits (CEVO's thanks)");
+        assert_eq!((t["licence"].as_str(), t["checklist"]["sell"].as_str()), (Some("page terms"), Some("no")), "the page's terms stay");
+        assert_eq!(on_disk[&tuscan.mod_id.to_string()]["hashes"], json!({"maps/de_tuscan.bsp": "ab12"}));
+        assert_eq!(on_disk["42"], old["42"], "a map without a backup copy is left alone");
+        assert!(cache.lock().unwrap().is_none(), "the map list is read again");
+        check(&store.records(), "records()");
+        assert_eq!(store.authors().get("de_mirage").map(String::as_str), Some("BubkeZ"));
+        // the Credits page's checks
+        let ctx = crate::tools::credits::Ctx::load(&app);
+        assert_eq!(ctx.by_path["maps/de_tuscan.bsp"]["credits"], tuscan.credits);
+        assert_eq!(ctx.by_sha["ab12"]["credits"], tuscan.credits);
+        // a dedicated server's record
+        let server = MapStore::new_server(&hl, &hl.join("cstrike"), &app, Arc::new(Mutex::new(None)));
+        check(&sys::read_json_map(&hl.join(".installed_maps.json")), "a server's record file");
+        check(&server.records(), "a server's records()");
+        // a record from before (a backup put back) still reads right, and Ctx sees it too
+        std::fs::write(app.join("installed_maps.json"), old.to_string()).unwrap();
+        check(&store.records(), "an old record put back");
+        assert_eq!(crate::tools::credits::Ctx::load(&app).by_path["maps/de_mirage.bsp"]["credits"], mirage.credits);
+        // and a credited record isn't written again
+        let mut fixed = store.records();
+        assert!(!credit_records(mirrored_files(), &mut fixed), "nothing more to change");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A map's page before download: an era map is by its real author, with every credit
+    #[test]
+    fn an_era_maps_page_names_its_author() {
+        let good = map_zip(0);
+        let (base, _hits) = serve(routes(&[(&format!("/api/Mod/{MOD}/ProfilePage"), 200, page(true, good.len()))]));
+        let b = bench(&base, &base, &good);
+        let d = b.store.details("maps", MOD).unwrap();
+        assert_eq!(d["author"], "Real Author");
+        assert_eq!(d["licence"]["credits"][0]["authors"][0]["name"], "Real Author");
     }
 
     /// The real backup copies (network): each era map's copy comes from dl.lonerstrike.com whole,
