@@ -5234,7 +5234,7 @@ Brain **ls-120race 5f3a088a** (ls-120r5 913a09d0 merged in at e1fa8794: r4 + sur
 **What was wrong.** Round 1's race ended at the line before he/ka_kart-race's kart jump because the pack's navs stop at the ramp's
 lip. The pool below is ~24 units deep: landing in it is the course. After it come the corridor, the room, the track over the lava
 and the map's real finish pad (end_scene's trigger_multiple; the map kills everyone 7 s after the winner: one finisher a round).
-**Nav (NOT uploaded; needs the user's OK).** race-120 scripts/nav/kart_race_lower.sh: flood.py from the ramp's end (LIMIT box),
+**Nav (UPLOADED 2026-12-18 after the owner's OK: 4 kart files + list.json, 0 deletes; live list.json c7cd103a8341, surf entries + .lss intact; all checked back over HTTPS by sha256).** race-120 scripts/nav/kart_race_lower.sh: flood.py from the ramp's end (LIMIT box),
 floodcut.py leaves out the pits and the lava, navmerge adds 1076 areas to the live navs (old areas unchanged) and links the lip's
 drop into the pool; .lsv rebuilt by the brain. Karts to the real pad: 32924 units over 38 checkpoints (was 22910). Staged in
 ~/loner-strike-sim/navpack-kart-20261218 (README, sha256s) + navpack/fixes/. Upload folder ~/loner-strike-sim/navpack-kart-upload-20261218,
