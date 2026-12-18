@@ -287,7 +287,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
   const liveLine = live && live.phase === "live" ? <p className="career-live-score wk-live-score">{t("night.liveScore", { round: live.round + 1, max: live.maxrounds, us: live.score[0], them: live.score[1] })}</p> : null;
   return (
     <div className="wk-tonight-box">
-      {n.state === "next" && <p className="wk-sm career-rules">{n.practice || n.kind === "dryrun" ? rulesLine(n) : rulesShort(n)}</p>}
+      {n.state === "next" && <p className="wk-sm career-rules">{n.practice || n.kind === "dryrun" ? rulesLine(n, c) : rulesShort(n)}</p>}
       {clock?.pace === "realtime" && n.at && n.state !== "done" && (
         <p className="wk-sm career-at">
           <b>{when(n.at)}</b> <span className="wk-dim">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}</span>

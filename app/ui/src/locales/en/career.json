@@ -2526,7 +2526,17 @@
     "onNow": "There's a practice night on: play it, watch it, let bots play it or call it off first.",
     "callOff": "Call it off",
     "dryRunRules": "{{rounds}} rounds walking your plans, the other side standing still.",
-    "sparRules": "{{rounds}} rounds, all played, against {{style}}.",
+    "sparRules": "{{rounds}} rounds, all played: {{line}}.",
+    "sparClan": "the sparring clan",
+    "sparLine": {
+      "rush": "{{clan}} rushing every round",
+      "awp": "{{clan}} on AWPs",
+      "slow": "{{clan}} playing slow defaults",
+      "fakes": "{{clan}} faking every other round",
+      "plain": "{{clan}} playing it by the book",
+      "rival": "{{clan}} playing like your rival, {{rival}}",
+      "rivalNone": "{{clan}} playing like your rival"
+    },
     "knowsTitle": "How well they know each plan",
     "knowsNone": "Nobody's run a plan yet. Each one starts at {{start}} of 100 until it's practiced.",
     "recordTitle": "Plans tonight",
@@ -3360,7 +3370,7 @@
         "clan": "Clan",
         "clanStory": "the story clan: four players, a basement, big plans",
         "you": "You",
-        "results": "Results",
+        "results": "Consequences",
         "pace": "Pace",
         "world": "Living world",
         "rivals": "Rival skill",
@@ -4526,7 +4536,9 @@
       "unknown": "The game closed without saying why.",
       "serverStopped": "The bots' night on the hidden server was stopped.",
       "serverCrash": "The hidden server crashed.",
-      "serverUnknown": "The hidden server closed without saying why."
+      "serverUnknown": "The hidden server closed without saying why.",
+      "serverBusyGame": "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open.",
+      "serverBusyServer": "Paused: one of your servers started, and bots don't play on the hidden server while it runs."
     },
     "count": {
       "crash": "This doesn't count as leaving.",
@@ -4537,7 +4549,11 @@
     },
     "next": {
       "round": "The night goes on from round {{round}}.",
-      "start": "The night starts again from the beginning."
+      "start": "The night starts again from the beginning.",
+      "roundBusyGame": "Close the game and press Let bots play: bots go on from round {{round}}. Or press Go on: play and finish it yourself.",
+      "roundBusyServer": "Stop that server and press Let bots play: bots go on from round {{round}}.",
+      "startBusyGame": "Close the game and press Let bots play to start it again.",
+      "startBusyServer": "Stop that server and press Let bots play to start it again."
     },
     "history": "Stops",
     "after": "After round {{round}}",
@@ -4550,7 +4566,9 @@
       "unknown": "closed without a reason",
       "serverStopped": "stopped",
       "serverCrash": "the hidden server crashed",
-      "serverUnknown": "the hidden server closed"
+      "serverUnknown": "the hidden server closed",
+      "serverBusyGame": "paused: you opened the game",
+      "serverBusyServer": "paused: one of your servers started"
     },
     "counted": "counted as leaving",
     "notCounted": "didn't count",
@@ -5243,7 +5261,7 @@
     "died": "died",
     "kd": "{{k}} kills, {{d}} deaths",
     "watchingAt": "Bots are playing it, at {{speed}}x while you watch",
-    "noRecorder": "No live map tonight: the app couldn't put its recorder (gm_simrec) in your game. The score still comes in after every round.",
+    "noRecorder": "No live map tonight: the app couldn't add its match recorder to your game. The score still comes in after every round. The app tries again when your next night starts; if the map stays away, click Repair under Repair Loner-Strike on the Mods page first.",
     "speed": "Speed",
     "speedNote": "Bots play at {{speed}}x again when nobody watches.",
     "replayLater": "Replay later",

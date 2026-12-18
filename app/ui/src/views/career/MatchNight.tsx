@@ -104,7 +104,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
         </div>
         <div className="wk-vsbox">
           <p className="wk-ritn">{t(n.kind === "match" ? "week2.night.title" : "week2.night.titleOther", { kind: nightKind(t, n) })}</p>
-          <p className="wk-vsline">{nightLine(c, n, t)} {rulesLine(n)}</p>
+          <p className="wk-vsline">{nightLine(c, n, t)} {rulesLine(n, c)}</p>
         </div>
         {clock?.pace === "realtime" && n.at && n.state === "next" && <div className="wk-shotc">{n.at > clock.now ? until(n.at, clock.now) : t("clock.onNow")}<small>{when(n.at)}</small></div>}
       </section>

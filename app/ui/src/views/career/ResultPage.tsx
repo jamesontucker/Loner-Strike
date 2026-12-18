@@ -184,7 +184,7 @@ export function Result({ view, setView, openTab }: TabProps) {
         )}
       </section>
       <section className="wk-trio">
-        {played ? <Coach c={c} n={n} openTab={openTab} talk={!!view.talk} /> : <div className="wk-box" />}
+        {played ? <Coach key={n.id} c={c} n={n} openTab={openTab} talk={!!view.talk} /> : <div className="wk-box" />}
         <Changed view={view} n={n} />
         {played ? <Scoreboard c={c} n={n} /> : <div className="wk-box" />}
       </section>

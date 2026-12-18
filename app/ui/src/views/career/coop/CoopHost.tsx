@@ -2,7 +2,7 @@
 // invites, how friends reach this computer, the night's rules, balance, votes and suggestions)
 // and the ready check on tonight's card. Everything goes to /api/career/:id/coop (coop/mod.rs).
 import { useCallback, useEffect, useState } from "react";
-import { copyText, getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
+import { copyText, getJson, isSignedOut, postJson, SIGNED_OUT, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { useT, type T } from "../../../i18n";
 import { BusyButton, Info, useConfirm, useToast } from "../../../ui";
 import type { Night, View } from "../types";
@@ -13,16 +13,32 @@ import "./coop.css";
 const api = (id: string) => `/api/career/${encodeURIComponent(id)}/coop`;
 type Res = { ok?: boolean; error?: string; [k: string]: unknown };
 
-/** The host's co-op panel, polled while it's open (friends coming online, answering) */
+/** The host's co-op panel, polled while it's open (friends coming online, answering). `err`:
+ *  why the last ask got no panel (the route's own error, signed out, or no answer); U-065 */
 export function useHost(id: string, every = 5000) {
+  const { t } = useT("coop");
   const [v, setV] = useState<HostView | null>(null);
-  const load = useCallback(() => getJson<HostView>(api(id)).then((r) => r && "on" in r && setV(r)).catch(() => {}), [id]);
+  const [err, setErr] = useState("");
+  const load = useCallback(
+    () =>
+      getJson<unknown>(api(id))
+        .then((r) => {
+          const a = (r && typeof r === "object" ? r : {}) as Partial<HostView> & { error?: unknown };
+          if ("on" in a) {
+            setV(a as HostView);
+            setErr("");
+          } else setErr(typeof a.error === "string" && a.error ? a.error : t("unreachable"));
+        })
+        .catch((e) => setErr(isSignedOut(e) ? SIGNED_OUT : t("unreachable"))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [id],
+  );
   useEffect(() => {
     load();
     const t = window.setInterval(load, every);
     return () => window.clearInterval(t);
   }, [load, every]);
-  return { v, load };
+  return { v, err, load };
 }
 
 function useDo(id: string, load: () => void) {
@@ -64,8 +80,9 @@ const ago = (s: number | null | undefined, t: T) => {
 export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "openTab">) {
   const { t } = useT("coop");
   const id = view.career.id;
-  const { v, load } = useHost(id);
+  const { v, err, load } = useHost(id);
   const { act, busy } = useDo(id, load);
+  const { run, busy: loading } = useActions();
   const ask = useConfirm();
   const toast = useToast();
   const [invite, setInvite] = useState<string | null>(null);
@@ -80,6 +97,14 @@ export default function CoopHost({ view }: Pick<TabProps, "view" | "setView" | "
     act("check", { do: "check" }, t("reach.checking"), (r) => setChecks((r.results as { address: string; ok: boolean }[]) ?? []));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [v?.on]);
+  if (!v && err)
+    return (
+      <section className="rooms-box coop-box" data-coop-host>
+        <h3>{t("title")}</h3>
+        <p className="career-warn" role="alert" data-testid="coop-host-error">{err}</p>
+        <BusyButton className="btn" busy={loading(`coop:${id}:load`)} label={t("tryAgain")} busyLabel={t("trying")} onClick={() => run(`coop:${id}:load`, load, t("trying"))} />
+      </section>
+    );
   if (!v) return <section className="rooms-box coop-box" data-coop-host><h3>{t("title")}</h3><p className="rooms-dim"><span className="spinner" aria-hidden="true" /> {t("loading")}</p></section>;
 
   const remove = async (f: Friend) => {

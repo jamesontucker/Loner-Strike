@@ -5,7 +5,11 @@ import type { Night, Stop } from "./types";
 
 const WHAT: Record<string, string> = { power: "power", hang: "hang", restart: "restart", engine_error: "engineError", killed: "killed", app_crashed: "appCrashed" };
 
+/** The hidden server paused for the game you opened or a server you started (crash.rs, U-062) */
+const BUSY: Record<string, string> = { busy_game: "BusyGame", busy_server: "BusyServer" };
+
 function whatKey(s: Stop) {
+  if (s.server && BUSY[s.reason]) return `server${BUSY[s.reason]}`;
   if (s.server) return s.reason === "stopped" ? "serverStopped" : s.kind === "crash" ? "serverCrash" : "serverUnknown";
   if (s.reason === "power" || s.reason === "hang") return WHAT[s.reason];
   if (s.kind === "crash") return "crash";
@@ -17,7 +21,8 @@ function whatKey(s: Stop) {
 export function stopText(t: T, s: Stop, hard: boolean) {
   const what = t(`stop.what.${whatKey(s)}`);
   const count = s.server ? "" : s.forfeit ? t("stop.count.forfeit") : s.kind === "crash" ? t("stop.count.crash") : s.lenient && hard ? t("stop.count.lenient") : s.counts && hard && s.kind === "unknown" ? t("stop.count.unknownCounts") : s.counts && hard ? t("stop.count.quitHardcore") : "";
-  const next = s.forfeit ? "" : s.from_round ? t("stop.next.round", { round: s.from_round }) : t("stop.next.start");
+  const busy = s.server ? BUSY[s.reason] : undefined;
+  const next = s.forfeit ? "" : busy ? (s.from_round ? t(`stop.next.round${busy}`, { round: s.from_round }) : t(`stop.next.start${busy}`)) : s.from_round ? t("stop.next.round", { round: s.from_round }) : t("stop.next.start");
   return [what, count, next].filter(Boolean).join(" ");
 }
 
