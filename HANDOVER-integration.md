@@ -3,6 +3,36 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## r4b15-120 (review 4 batch B15 "First run and Settings", 2026-12-18 02:56-03:40): ready to merge, nothing installed or pushed
+Branch **r4b15-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b15), code commits 6a5070f68, ce207a862. UI only (no Rust,
+no plugins). Decisions as given: U-090 voice pack as its own "Bot voices" line; U-097 badges clear once seen + Privacy new; U-098 a card
+click in Everything switches to Let me pick with that mode off.
+- **U-090** Setup.tsx: aiDownloads returns {what, bytes, pack}; "AI models" total = AI only ("No AI models" true for Just play), the
+  pack is a "Bot voices" row beside basics/modes (setup:choose.sumPack now "Bot voices"); the space check and bar still count every
+  byte ("The downloads need ..."); modes row ~85 MB x picked/usable; time line and done tip say voices/game when no AI is picked.
+- **U-098** modes sheet: no disabled cards; a click in Everything = Let me pick minus that mode; Done/Esc set Pick only if the chosen ids
+  changed; picked cards show a check (.check) and a --signal edge (styles.css `.pick:has(> .check)` 3 lines after `.pick:disabled`).
+- **U-099** NoGameHelp + Setup's NoGame: Look again awaits the scan/app refetch; still none -> warnbox "Still no Counter-Strike 1.6 or
+  Condition Zero found ..." (common:noGameHelp.stillNone) and focus on Choose the game folder.
+- **U-095/U-097** hubs.ts SETTINGS_PARTS (+settingsParts, settingsPartWords, useSettingsSeen, openSettingsPart) feeds both the chips and
+  Jump to. Jump to: `set:<part>` items, ranked with pages by name match (same/starts/has), part first on a tie; synonym-only parts after
+  the pages ("forget" still gives Bot memory first). nav.json jump.settings_<part>. Badges: overlay, accessibility, privacy, downloads;
+  seen ids in localStorage ls.settings.seenNew (try/catch), set when any way focuses that part. About chip (#settings-about).
+  Downloads chip now only on the computer (its section always was).
+- **U-092/U-093** OverlaySettings: "moved" note only with a career; phoneNote/phoneLink reworded ("Use on your phone →"); menu switch
+  "Open the in-game menu instead of the overlay" + overlay2.menuKeyNote with {{key}} (menuKeySub removed), overlay2.values says
+  "in-game menu"; line under the key row while menu + key are on (settings:overlay.keyMenu).
+- **U-100** setup.json "Library › Mods" x3. **U-101** practice recordBest "closest N units off" + recordBestTip (title). **U-102**
+  downloads page.switchesIn with a <bots> link (switches/openBots removed from en; stale in other languages, not a problem).
+- **Tests (PC S:\ls-agents\r4b15: own clone, node_modules junction to ailangs', pw browsers junctions; Vite 5415, LS_API closed):**
+  tsc 0; new tests/firstrun-settings-r4.spec.ts + tests/r4b15.config.ts (Chromium 1440, WebKit 1440, Chromium 1024): **33/33**;
+  onboarding.config 18/18 (2 expectations updated: Just play total, Recommended 4.2 GB); bots.config server-sections, career-overlay,
+  botmemory, nav-hubs, hub-keys **94/94** (server-sections/career-overlay strings updated; botmemory's "forget" caught the ranking,
+  fixed). Some early runs were cut short or failed ("This page didn't load") when r4b1's
+  cleanup (03:09, 03:28 PC time) killed processes under S:\ls-agents\r4b1*; every suite was rerun clean after that.
+  i18n-check 0 problems, us-english clean.
+  Shots looked at: ~/loner-strike-bench/r4b15-shots (PC S:\ls-agents\r4b15\shots).
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
