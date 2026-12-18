@@ -14,6 +14,11 @@ Chain A green after specr4-120 (bot-unsaved hobby label from B2, onboarding "AI 
 Test in Play log" from B12) -> 1b579763f. Chain B ran on the earlier plugins (its wait matched the last run's "G13A done" line in gatesb.log):
 rerun as f14r4b2.cmd. Practice's sfprac.py reads the builtin drills from <W>\repo (copied in). **Left out of the round-4 install (coordinator):
 B7, B11, careerflow3; B17 (r4b17-120 6e158ed51, ready 07:xx) merges after the install.**
+**Chain B rerun (f14r4b2.cmd, new plugins, brain-r4):** gm_botchat selftest **1365 / 0**, gm_people **20 / 0**. **Practice check (sfprac.py,
+S:\ls-agents\integration\prac\run\r4b):** break ok, preview on, trail 20, mark ok, show ok, rethrow ok, back ok (the bot's; the stand-in's
+.rethrow/.back none, expected), open ok, goto ok, plant ok, place ok; retake planted 1; ls_cmd_lines [], amx_errors [], no "[ls_cmd]" /
+"not a brain command" in the logs. Weapon modes, mp_weapons_allow_map_placed 0, kills only with their weapons: Pistols glock18 12 / usp 9 /
+knife 7, Deagle deagle 10, AWP awp 20, Scoutz scout 14. Package 168CF4CE0895 (feat14 1b579763f) pinned.
 **After the install, merge (queue: ~/loner-strike-bench/audit4/AFTER-INSTALL-QUEUE.md):** r4b17-120 6e158ed51, careerflow3-120 865404731 (story.rs only) and r4b11-120 **1cb6a5d63** (the newer B11 tip: the Ramp Apply button not busy while its question is open).
 
 ## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
