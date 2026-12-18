@@ -15,6 +15,42 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
+## r4b2-120 (review r4 batch 2, "Hobby saves: validate first, keep chat files in step", 2026-12-18 02:56-04:20): ready to merge, nothing installed or pushed
+Branch **r4b2-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b2, PC S:\ls-agents\r4b2), code tip **1a39e8553**. REVIEW-2.0-r4.md
+U-005, U-007, U-038 (recommended), U-040, U-041 (recommended), U-042 (recommended), plus U-045's control-character part.
+- **All-or-nothing hobby saves (U-005):** botchat.rs `word_problem(lang, hobby, word)` (control chars, `| { } >`, English plain ASCII,
+  40 bytes = MAX_WORD) used by people::save before any write (message names the hobby by its English word and the limit), by
+  set_words and by Bot chat's own check() for [_hobby] rows. `plan_hobby_edits` reads and checks every language first (removed
+  words, then all renames at once so a chain/reused id comes out right, then words); `write_planned` writes with backups and puts
+  back what it wrote if a later file fails; people::save also puts people.ini/names/regulars back on a later failure.
+  rename_hobby/drop_hobby_words removed (unused now). UI: add/rename boxes are the English name (plain letters, whatever language
+  is picked; hint points to the "In <lang>" box), per-language words checked as typed (TextEncoder bytes) with an inline warning,
+  and People.tsx's Save is off while one shows (`hobbyWordProblems`: People.tsx import line + the `errors` line only).
+- **U-007:** rename()/remove() follow a hobby through unsaved renames (one rename from the id in the file; `inFile` ignores ids
+  renamed away or taken out).
+- **U-040:** check_cond: unknown hobby = note ("so no bot would say it"); Loner-Strike's 16 always count as known.
+- **U-041:** people::save writes `people/backups/save-<people.ini copy>.json` (chat languages written: kept copy + SHA-256, the
+  renames); restore puts each language back exactly when unchanged since (no file before: removed), else only renames the
+  hobby ids back; route message says which. Confirm text updated (putBackPeopleIni).
+- **U-038 (gm_people + people.rs port):** sex decided by decide_woman (name hint, [people]/kind hobby flag, rolled built-in
+  girlfriend = man as 1.x, else seed vs gm_women), after the conflicts; then `hobby_fit` swaps a rolled hobby the bot can't be into
+  (salt 0x51E6A9B7). Shipped list: every bot identical (selftest 6400/6400, cargo everyone_keeps...). g_Woman stored per person;
+  gm_women is part of the person cache key (changing it re-rolls). `gm_people <name>` prints " woman".
+- **U-042:** gm_people keeps the built-in 16 a list leaves out after it at weight 0 (HOBBY_SLOTS = 64+16, g_HobbyListed for
+  counts); people.rs `known_hobbies`/`known_hobby_ids` (who, check pairs/named). hobby-uses answers `career` (saved careers'
+  players, else world.rs seeds), `friends` (botfriends.json) and `builtin`; RemoveSheet lists them and says they keep it
+  (built-in) or suggests weight 0. MCP people area description updated (routes.rs, one string).
+- **Tests (PC, slot1/2, -j 2, below normal):** tools::botchat 10/0, tools::people 20/0 (+1 ignored), mcp_route_coverage ok,
+  UI fixtures regenerated (hobby-uses-wow.json). tsc 0. Playwright tests/botchat.config.ts: Chromium large+small 12/12, WebKit 6/6
+  (new spec: one rename after two, word too long turns Save off, Career/friends in the remove sheet); shots looked at
+  (~/loner-strike-bench/r4b2/shots). gm_people.sma amxxpc 1.10 clean; headless test server 127.0.0.1:27497 (-nomaster
+  +sv_lan 1, copy of zz-upd, this gm_people + people.ini with knitting|60|woman and work left out): **gm_people_selftest 20/0**;
+  13 bots at gm_women 50/10/0: 4/1/0 women, 3/1/0 into knitting, 0 men into knitting (~/loner-strike-bench/r4b2).
+- **Merge notes:** botchat.rs shared with B3 (I touched check_cond's hobby branch, check()'s word loop, samples() for who_is,
+  the saving section and tests; not modes()/known()/headings; my test builds Known with `modes: Default::default()`).
+  Hobbies.tsx lines 246/276 (B1) untouched. People.tsx: 2 lines (B1's file). Rebuild gm_people.amxx. Not done: check_text
+  warnings for a leading # / %s (U-045 is B4's; botchat.rs check_text not in my functions).
+
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
