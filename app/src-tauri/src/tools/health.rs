@@ -1179,6 +1179,15 @@ pub(crate) fn career_watch(match_id: &str, speed: f32) -> bool {
     true
 }
 
+/// (tests: CAREER_LIVE and CAREER_WATCH are one slot for the whole process, as the hidden server
+/// runs one match at a time; a test that sets them holds this for as long as it uses them, or a
+/// test on another thread clears or replaces its match halfway)
+#[cfg(test)]
+pub(crate) fn career_live_test_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: Mutex<()> = Mutex::new(());
+    LOCK.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 /// (tests: a Career match "running" on the hidden server, and the speed the run would play at)
 #[cfg(test)]
 pub(crate) fn set_career_live(l: Option<CareerLive>) {
