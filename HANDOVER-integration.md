@@ -62,6 +62,33 @@ click in Everything switches to Let me pick with that mode off.
   cleanup (03:09, 03:28 PC time) killed processes under S:\ls-agents\r4b1*; every suite was rerun clean after that.
   i18n-check 0 problems, us-english clean.
   Shots looked at: ~/loner-strike-bench/r4b15-shots (PC S:\ls-agents\r4b15\shots).
+## r4b14-120 (round 4 batch B14 "Global look", 2026-12-18 02:56-04:10): ready to merge, nothing installed or pushed
+Branch **r4b14-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b14), code commit **dad3dabf5**. REVIEW-2.0-r4.md U-034, U-091,
+U-094, U-096. UI only (no cargo). Files: app/ui/src/styles.css, App.tsx (OverlayButton, the Waiting call + Waiting), new
+public/fonts/counter-strike-hyphen.ttf, new tests/global-look.spec.ts + global-look.config.ts. Friends.tsx/Addons.tsx untouched.
+- **U-034 (decision U-034: gunman only in the logo and wordmark):** --stencil is now "Counter-Strike Text" = the CS font without
+  U+002D plus counter-strike-hyphen.ttf (664 bytes, one glyph: the CS font's own en dash, 30 units lower so it sits mid-height on its
+  small capitals; same hhea/OS2 metrics, so line boxes don't change). New --logo (the whole CS font) for .brand and .setup-pane
+  h1.brand-name. En/em dashes in the CS font were already plain. Not changed: the Spray maker's canvas text (uses "Counter-Strike"
+  directly), share cards (src-tauri share/text.rs) and the website: they still draw "-" as the gunman (other batches/owner call).
+- **U-091:** @media (max-width: 1000px): strip gap 12, map column shrinks (name ellipsis, meta >= 9ch), thumb 52x32, score without
+  the T/rounds/CT row at 18px (3ch columns), Overlay = icon (svg, name kept in a clipped span), Radio = icon via CSS mask (text at
+  font-size 0 keeps its accessible name), Working label max 12vw and shrinks, .live never shrinks, .strip-actions min-width auto.
+  Wider than 1000 px nothing changes (diffed).
+- **U-094:** Waiting gets noGame={!!app && !app.game} and then renders <NoGameHelp compact /> (Steam links, Look again, Choose the
+  game folder) instead of "Start a game"; Bots keeps its AI & voice and Memory tabs (NoGameHelp is its waiting element).
+- **U-096:** .address = 600 30px/1.1 monospace, letter-spacing 0 (phone 26px and .qr-row unchanged).
+- **Tests (PC S:\ls-agents\r4b14, own node_modules copy + own Playwright browsers in S:\ls-agents\r4b14\pw, headless, below normal,
+  no Edge):** tsc 0. global-look.spec **15/15 Chromium + 15/15 WebKit** (hyphen width in a title < 0.5 em, logo and setup name
+  > 0.6 em; Pick modes dialog title; address monospace; no-game Rules/Players/Effects/Bots + AI & voice tab; strip at 820/900/1000 live
+  with a long map name + download + busy label, and idle: badge whole and inside; 1440 keeps labels). Related existing fake specs
+  (bots.config, large): play-page, nav-hubs, bots-tabs, small-screens, career-ux **140 passed, 30 skipped, 0 failed**.
+- **Screens:** whole fake app (tests/fake-app) every section + server Dust2 only (Overview, Game > Add-ons) + Stats 5v5, 1440x900 and
+  820x600, base vs branch pixel-diffed: at 1440 only the "Add-ons" title's hyphen changed; at 820 only the strip (Live was cut off
+  before, whole now) and the Add-ons titles. Looked at: strip live/idle 820/900/1000, Setup Pick modes, Add-ons, Friends address,
+  no-game Rules and Bots.
+- Note: my first runs used the Edge channel + F:\ls-dev\pw-wk before the coordinator's no-Edge rule; everything above was rerun on
+  headless Chromium + WebKit. Some of my processes were killed by r4b1's cleanup at ~03:28; the affected capture was redone.
 
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
