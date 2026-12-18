@@ -3,6 +3,14 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round 5 so far (integration, 2026-12-18 ~12:50): surf-120 9e9397cd1 -> a300ec290 (no conflict); brain **ls-120r5 913a09d0** = ls-120r4 e5c630a2 + ls-120surf f4d5b844
+(~/regamedll-feat14; same tree as ls-120surf). Windows dll: F:\ls-dev\r5brain\rgnr5.cmd (slot, -j 2 below normal) -> F:\ls-dev\r5brain\brain-r5.dll.
+Linux .so: the surf agent's build of the same tree, ~/loner-strike-bench/r5brain/cs-r5.so sha256 9ff57efe...98f2ed (GLIBC_2.7 floor), SHA256SUMS there.
+Gates: f14r5 (full) runs on fd3490bb8; then F:\ls-dev\c13\f14r6.cmd on a300ec290 (waits for hl.exe to close; gn13 full cargo + MCP + night,
+the surf agent's filters navpack/navs/gamebanana/mcp::tests::surf_switches/career::maps/setup::tests, bots.config incl. play-surf large+small; log r6.log).
+us-english-check rc 0 on the Mac. **From now on nav pack uploads must use surf-120's scripts/r2-navs.sh** (older copies delete navs/surf_*.lss;
+uploads are not this agent's job). Not installed; no install until the coordinator says so.
+
 ## After the round-4 install (2026-12-18 ~10:00): merged careerflow3-120 865404731 -> 7c6659d6e, r4b17-120 6e158ed51 -> 310792985, r4b11-120
 1cb6a5d63 -> e87a140f6, r4b7-120 04c7d411a -> fd3490bb8 (B7 already had feat14 c54667964 merged: no conflict). Low items: the careers-side
 query invalidation is already in (careerflow2's sideKey effect, views/career/Career.tsx); the selftest harness (F:\ls-dev\c13\selftest13c.py)
