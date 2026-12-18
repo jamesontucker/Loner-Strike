@@ -47,6 +47,35 @@ export function renameHobby(people: People, list: Hobby[], from: string, to: str
 
 const BUILTIN = ["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "metal"];
 
+/** The most a hobby's word can be, in bytes (gm_botchat's buffer; botchat.rs MAX_WORD) */
+export const MAX_WORD_BYTES = 40;
+
+/** What's wrong with a word for a hobby in a bot language, as the save would refuse it (botchat.rs
+ *  word_problem), or null. Empty is fine: Loner-Strike's word, or the English name, is used. */
+export function wordProblem(lang: string, word: string): string | null {
+  const w = word.trim();
+  if (!w) return null;
+  // eslint-disable-next-line no-control-regex
+  if (/[\u0000-\u001f\u007f-\u009f]/.test(w)) return tx("wordControl");
+  if (/[|{}>]/.test(w)) return tx("wordMarks");
+  if (lang === "en" && /[^\x20-\x7e]/.test(w)) return tx("wordPlainEnglish");
+  const n = new TextEncoder().encode(w).length;
+  if (n > MAX_WORD_BYTES) return tx("wordLong", { n, max: MAX_WORD_BYTES });
+  return null;
+}
+
+/** The unsaved hobby words the save would refuse, as problems (Bot people turns Save off while any shows) */
+export function hobbyWordProblems(edits: HobbyEdits): Problem[] {
+  const own: Record<string, string> = {};
+  for (const w of edits.words) if (w.lang === "en" && w.word.trim()) own[w.hobby] = w.word.trim();
+  const out: Problem[] = [];
+  for (const w of edits.words) {
+    const why = wordProblem(w.lang, w.word);
+    if (why) out.push({ where: `hobby-word:${w.lang}:${w.hobby}`, text: tx("wordProblemFor", { name: hobbyLabel(w.hobby, own), lang: fmtLanguage(w.lang), why }), error: true });
+  }
+  return out;
+}
+
 export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onChange }: {
   people: People;
   catalog: Catalog;
@@ -86,12 +115,17 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   };
   const setWord = (l: string, id: string, w: string, base: HobbyEdits = edits) => ({ ...base, words: [...base.words.filter((x) => !(x.lang === l && x.hobby === id)), { lang: l, hobby: id, word: w }] });
   const setHobby = (id: string, h: Partial<Hobby>) => onChange({ ...people, hobbies: list.map((x) => (x.id === id ? { ...x, ...h } : x)) }, edits);
+  /** whether an id is the file's own hobby still (not one renamed away or taken out, whose id a new one took) */
+  const inFile = (id: string) => saved.includes(id) && !edits.renamedHobbies.some(([from]) => from === id) && !edits.removedHobbies.includes(id);
   const taken = list.map((h) => h.id);
+  // (the add and rename boxes are a hobby's English name, whatever language the words are shown in: plain
+  // letters, or the save would refuse it; another language's word goes in that language's box)
   const nameProblem = (n: string, except?: string): string | null => {
     const t = n.trim();
     if (!t) return tx("typeName");
-    if (/[|{}>]/.test(t) || (pick === "en" && /[^\x20-\x7e]/.test(t))) return tx("plainName");
-    if (t.length > 40) return tx("shortName");
+    if (/[^\x20-\x7e]/.test(t)) return pick === "en" ? tx("plainName") : tx("plainNameLang", { lang: fmtLanguage(pick) });
+    if (/[|{}>]/.test(t)) return tx("plainName");
+    if (t.length > MAX_WORD_BYTES) return tx("shortName");
     if (list.some((h) => h.id !== except && label(h.id).toLowerCase() === t.toLowerCase())) return tx("haveIt");
     return null;
   };
@@ -112,7 +146,12 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
     if (BUILTIN.includes(id)) return onChange(people, setWord("en", id, n === id ? "" : n));
     const nid = hobbyId(n, taken.filter((x) => x !== id));
     let e: HobbyEdits = { ...edits, words: edits.words.map((w) => (w.hobby === id ? { ...w, hobby: nid } : w)) };
-    if (nid !== id && saved.includes(id)) e = { ...e, renamedHobbies: [...e.renamedHobbies, [id, nid]] };
+    // (renamed again before a save: still one rename, from the id in the file, so the chat lines follow)
+    const pending = e.renamedHobbies.find(([, to]) => to === id);
+    if (pending) {
+      const rest = e.renamedHobbies.filter((r) => r !== pending);
+      e = { ...e, renamedHobbies: pending[0] === nid ? rest : [...rest, [pending[0], nid]] };
+    } else if (nid !== id && inFile(id)) e = { ...e, renamedHobbies: [...e.renamedHobbies, [id, nid]] };
     e = setWord("en", nid, nid === n ? "" : n, e);
     onChange(nid === id ? people : renameHobby(people, list, id, nid), e);
   };
@@ -124,7 +163,15 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   };
   const remove = (id: string) => {
     setRemoving(null);
-    const e: HobbyEdits = { ...edits, words: edits.words.filter((w) => w.hobby !== id), removedHobbies: saved.includes(id) ? [...edits.removedHobbies, id] : edits.removedHobbies };
+    // (one renamed before the save goes by its id in the file)
+    const pending = edits.renamedHobbies.find(([, to]) => to === id);
+    const origin = pending ? pending[0] : inFile(id) ? id : null;
+    const e: HobbyEdits = {
+      ...edits,
+      words: edits.words.filter((w) => w.hobby !== id),
+      renamedHobbies: edits.renamedHobbies.filter((r) => r !== pending),
+      removedHobbies: origin ? [...edits.removedHobbies, origin] : edits.removedHobbies,
+    };
     onChange(withoutHobby(people, list, id), e);
   };
 
@@ -207,7 +254,8 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
               {pick !== "en" && (
                 <label className="pp-hob-word">
                   <span className="muted">{tx("callIt", { lang: fmtLanguage(pick) })}</span>
-                  <input className="search" value={wordIn(h.id)} maxLength={40} placeholder={shown?.shipped[h.id] ?? label(h.id)} aria-label={tx("callItFor", { name: label(h.id), lang: fmtLanguage(pick) })} onChange={(e) => onChange(people, setWord(pick, h.id, e.target.value))} />
+                  <input className="search" value={wordIn(h.id)} maxLength={80} placeholder={shown?.shipped[h.id] ?? label(h.id)} aria-label={tx("callItFor", { name: label(h.id), lang: fmtLanguage(pick) })} aria-invalid={!!wordProblem(pick, wordIn(h.id))} onChange={(e) => onChange(people, setWord(pick, h.id, e.target.value))} />
+                  {wordProblem(pick, wordIn(h.id)) && <span className="pp-warning pp-hob-wordwarn">{wordProblem(pick, wordIn(h.id))}</span>}
                 </label>
               )}
               <span className="pp-hob-actions">
@@ -241,6 +289,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         {newName && nameProblem(newName) && <span className="pp-warning">{nameProblem(newName)}</span>}
         {list.length >= MAX_HOBBIES && <span className="pp-warning">{tx("full", { n: MAX_HOBBIES })}</span>}
       </div>
+      {pick !== "en" && <p className="muted pp-hint">{tx("addEnglishHint", { lang: fmtLanguage(pick) })}</p>}
       <p className="muted pp-hint">
         {tx("keepTheirs")}{" "}
         <button type="button" className="pp-link" onClick={() => useNav.getState().go("tools", "botchat")}>
@@ -254,7 +303,11 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
 /** What taking a hobby out does, in plain words */
 function RemoveSheet({ name, uses }: { name: string; uses: HobbyUses }) {
   const shipped = Object.entries(uses.chat.shipped);
-  const nothing = !uses.kinds.length && !uses.pairs.length && !uses.named.length && !shipped.length && !uses.chat.mine.length && !uses.chat.words.length;
+  const career = uses.career ?? [];
+  const friends = uses.friends ?? [];
+  const nothing = !uses.kinds.length && !uses.pairs.length && !uses.named.length && !shipped.length && !uses.chat.mine.length && !uses.chat.words.length && !career.length && !friends.length;
+  /** a long list of names: the first few, then how many more */
+  const some = (names: string[]) => (names.length > 6 ? tx("namesAndMore", { list: fmtList(names.slice(0, 6)), n: names.length - 6 }) : fmtList(names));
   const pair = (p: { key: string; value: string }) => (p.key === "hobby" ? hobbyLabel(p.value) : `${TRAIT_WORDS()[p.key]?.label ?? p.key}: ${word(p.value)}`);
   return (
     <div className="pp-hob-uses">
@@ -280,6 +333,9 @@ function RemoveSheet({ name, uses }: { name: string; uses: HobbyUses }) {
             </li>
           )}
           {uses.chat.words.length > 0 && <li>{tx("usedByWords", { list: fmtList(uses.chat.words.map((w) => `${fmtLanguage(w.lang)}: ${w.word}`)) })}</li>}
+          {career.length > 0 && <li>{tx("usedByCareer", { count: career.length, list: some(career) })}</li>}
+          {friends.length > 0 && <li>{tx("usedByFriends", { count: friends.length, list: some(friends) })}</li>}
+          {(career.length > 0 || friends.length > 0) && <li className="muted">{uses.builtin ? tx("elsewhereKeep") : tx("elsewhereLose")}</li>}
         </ul>
       )}
     </div>

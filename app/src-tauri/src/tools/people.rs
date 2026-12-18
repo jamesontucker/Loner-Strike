@@ -106,9 +106,27 @@ pub fn game_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
     out
 }
 
-/// The hobby ids a model's pairs are checked against (as the game reads the file).
+/// The hobby ids of the list as the game reads the file (what bots roll, what the page lists).
 pub fn hobby_ids(p: &People) -> Vec<String> {
     game_hobbies(p.hobbies.as_deref()).into_iter().map(|h| h.id).collect()
+}
+
+/// Every hobby the game knows (gm_people keep_builtin_ids): the list, then any of the built-in 16 it
+/// left out at "how common" 0, never rolled but still there for a [people] line, a kind, a Career
+/// player or a bot friend written into one. A bot's hobbies (who) are places in this.
+pub fn known_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
+    let mut out = game_hobbies(list);
+    for (i, id) in HOBBIES.iter().enumerate() {
+        if !out.iter().any(|h| h.id == *id) {
+            out.push(Hobby { id: id.to_string(), weight: 0, sex: if i == BUILTIN_GIRLFRIEND { "man".into() } else { String::new() } });
+        }
+    }
+    out
+}
+
+/// The ids of known_hobbies: what hobby= in a kind, a pair or [people] can name.
+pub fn known_hobby_ids(p: &People) -> Vec<String> {
+    known_hobbies(p.hobbies.as_deref()).into_iter().map(|h| h.id).collect()
 }
 /// gm_botchat's personality letters (PERSONAS) and what each one is (PERSONA_DESC).
 pub const LETTERS: &str = "ftsjqncokxhzpbiduwrmABCDEFGHLMNOPSTYIJKQRUVWXZ0123aeglvy456789";
@@ -578,7 +596,7 @@ pub fn check(p: &People) -> Vec<Problem> {
     if let Some(list) = &p.hobbies {
         check_hobbies(list, &mut out);
     }
-    let hob = hobby_ids(p);
+    let hob = known_hobby_ids(p);
     if p.archetypes.is_empty() {
         out.push(problem("", "There are no kinds of people: every bot would be a plain player.", true));
     }
@@ -1002,6 +1020,57 @@ impl HobbyTable {
         }
         h
     }
+    /// hobby_fits: whether a man (woman false) or a woman can be into it
+    fn fits(&self, h: usize, woman: bool) -> bool {
+        match self.hobbies[h].sex.as_str() {
+            "man" => !woman,
+            "woman" => woman,
+            _ => true,
+        }
+    }
+    /// hobby_step_for: the next one this bot can be into
+    fn step_for(&self, from: usize, woman: bool) -> usize {
+        let n = self.hobbies.len();
+        let mut h = from;
+        for _ in 0..n {
+            h = (h + 1) % n;
+            if self.w(h) > 0 && self.fits(h, woman) {
+                return h;
+            }
+        }
+        self.step(from)
+    }
+    /// hobby_fit: a rolled hobby this bot can be into (another by how common, never `avoid`, when only
+    /// the others are into it)
+    fn fit(&self, seed: i32, h: usize, slot: i32, woman: bool, avoid: usize) -> usize {
+        let n = self.hobbies.len();
+        if h >= n || self.fits(h, woman) {
+            return h;
+        }
+        let total: i32 = (0..n).filter(|&i| i != avoid && self.fits(i, woman)).map(|i| self.w(i)).sum();
+        if total <= 0 {
+            return h;
+        }
+        let mut r = hobby_hash(seed, 0x51E6A9B7 + slot) * total / 65536;
+        for i in 0..n {
+            if i == avoid || !self.fits(i, woman) {
+                continue;
+            }
+            if r < self.w(i) {
+                return i;
+            }
+            r -= self.w(i);
+        }
+        h
+    }
+    /// hobby_sex: Some(woman) for a hobby only men or only women are into (at 0% nobody is a woman)
+    fn sex(&self, h: i32, pct: i32) -> Option<bool> {
+        match self.hobbies.get(usize::try_from(h).ok()?).map(|x| x.sex.as_str()) {
+            Some("man") => Some(false),
+            Some("woman") => Some(pct > 0),
+            _ => None,
+        }
+    }
 }
 
 /// The model in gm_people's numbers: archetypes' fixed traits (-1 rolled) and the weights.
@@ -1020,7 +1089,7 @@ const HOBBY_T: usize = 10;
 impl Rules {
     fn new(p: &People) -> Rules {
         let take = p.archetypes.len().min(MAX_ARCH);
-        let table = HobbyTable::new(game_hobbies(p.hobbies.as_deref()));
+        let table = HobbyTable::new(known_hobbies(p.hobbies.as_deref()));
         let hob: Vec<String> = table.hobbies.iter().map(|h| h.id.clone()).collect();
         let mut r = Rules { weight: Vec::new(), total: 0, fixed: Vec::new(), hobby: Vec::new(), weights: vec![Vec::new(); 10], conflicts: Vec::new(), hobbies: table };
         for a in &p.archetypes[..take] {
@@ -1085,8 +1154,48 @@ impl Rules {
     }
 }
 
-/// Who a name is in a plain lobby: (archetype index, traits, hobbies).
+/// Who a name is in a plain lobby: (archetype index, traits, hobbies: places in known_hobbies), with
+/// the game's usual share of women (10%) and no [names] hints.
 pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
+    who_is(p, &[], 10, name).map(|(a, t, h, _)| (a, t, h))
+}
+
+/// A word of the name that people.ini's [names] knows (gm_people name_hint): Some(woman)
+fn name_hint(hints: &[(String, bool)], bare: &str) -> Option<bool> {
+    bare.split(|c: char| !c.is_ascii_lowercase()).filter(|w| !w.is_empty()).find_map(|w| hints.iter().find(|(h, _)| h == w).map(|(_, woman)| *woman))
+}
+
+/// gm_people's decide_woman: a name that says so, a hobby [people] (`fixed`) or the kind gives that only
+/// men or only women are into, a rolled "girlfriend" (a man, as before 2.0), else the name's own number
+/// against the share of women
+fn decide_woman(ht: &HobbyTable, hints: &[(String, bool)], pct: i32, name: &str, fixed: [i32; 2], arch_hobby: i32, rolled: [i32; 2]) -> bool {
+    let bare = bare_name(name).to_ascii_lowercase();
+    if let Some(w) = name_hint(hints, &bare) {
+        return w && pct > 0;
+    }
+    if let Some(w) = fixed.iter().find_map(|&h| ht.sex(h, pct)) {
+        return w;
+    }
+    if let Some(w) = ht.sex(arch_hobby, pct) {
+        return w;
+    }
+    for k in 0..2 {
+        if fixed[k] >= 0 || rolled[k] < 0 {
+            continue;
+        }
+        let h = rolled[k] as usize;
+        if ht.builtin.get(h) == Some(&(BUILTIN_GIRLFRIEND as i32)) && ht.hobbies[h].sex == "man" {
+            return false;
+        }
+    }
+    (name_seed(&bare) ^ 0x6A09E667) % 100 < pct
+}
+
+/// Who a name is in a plain lobby and whether it's a woman (gm_people person): (archetype index,
+/// traits, hobbies: places in known_hobbies, woman). `hints`: people.ini's [names] (name_hints);
+/// `pct`: the share of women (gm_women, percent).
+pub fn who_is(p: &People, hints: &[(String, bool)], pct: u32, name: &str) -> Option<(usize, [usize; 10], [usize; 2], bool)> {
+    let pct = pct.min(100) as i32;
     let r = Rules::new(p);
     if r.weight.is_empty() {
         return None;
@@ -1142,6 +1251,26 @@ pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
         }
         traits[t] = r.roll(t, &mut rnd);
     }
+    // a man or a woman, then a rolled hobby only the others are into swapped (gm_people: after the
+    // conflicts, so with Loner-Strike's own hobbies nothing changes)
+    let ids: Vec<String> = ht.hobbies.iter().map(|h| h.id.clone()).collect();
+    let mut fixed_h = [-1i32; 2];
+    if let Some(f) = fix {
+        let mut n = 0;
+        for t in &f.traits {
+            if let Some((None, v)) = t.index(&ids) {
+                if n < 2 {
+                    fixed_h[n] = v as i32;
+                    n += 1;
+                }
+            }
+        }
+    }
+    let woman = decide_woman(ht, hints, pct, name, fixed_h, arch_hobby, hob);
+    if arch_hobby < 0 {
+        hob[0] = ht.fit(seed, hob[0] as usize, 0, woman, hob[1] as usize) as i32;
+    }
+    hob[1] = ht.fit(seed, hob[1] as usize, 1, woman, hob[0] as usize) as i32;
     // a clan tag: in a clan, most of the time; no tag: not a clan player
     if r.fixed[a][7] < 0 {
         // (the bare name as the plugin has it here, "#2" and all: "(1)Dave" counts as tagged there too)
@@ -1161,7 +1290,6 @@ pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
             traits[6] = if aim < 50 { 0 } else if aim < 65 { 1 } else if aim < 78 { 2 } else { 3 };
         }
         let mut hobbies = 0;
-        let ids: Vec<String> = ht.hobbies.iter().map(|h| h.id.clone()).collect();
         for t in &f.traits {
             match t.index(&ids) {
                 Some((Some(i), v)) => traits[i] = v,
@@ -1173,10 +1301,10 @@ pub fn who(p: &People, name: &str) -> Option<(usize, [usize; 10], [usize; 2])> {
             }
         }
         if hob[0] == hob[1] && hobbies < 2 {
-            hob[1] = ht.step(hob[1] as usize) as i32;
+            hob[1] = ht.step_for(hob[1] as usize, woman) as i32;
         }
     }
-    Some((a, traits, [hob[0] as usize, hob[1] as usize]))
+    Some((a, traits, [hob[0] as usize, hob[1] as usize], woman))
 }
 
 /// people.ini's [names] (gm_people read_hints): (word, woman) for names that say who someone is.
@@ -1196,27 +1324,6 @@ pub fn name_hints(d: &Doc) -> Vec<(String, bool)> {
         }
     }
     out
-}
-
-/// gm_people's is_woman: a name that says so ([names]), a hobby only one of them has ([hobbies] man /
-/// woman), else the name's own number against the share of women (gm_women, percent).
-pub fn is_woman(p: &People, hints: &[(String, bool)], name: &str, hobbies: [usize; 2], pct: u32) -> bool {
-    let pct = pct.min(100) as i32;
-    let bare = bare_name(name).to_ascii_lowercase();
-    for w in bare.split(|c: char| !c.is_ascii_lowercase()).filter(|w| !w.is_empty()) {
-        if let Some((_, woman)) = hints.iter().find(|(h, _)| h == w) {
-            return *woman && pct > 0;
-        }
-    }
-    let list = game_hobbies(p.hobbies.as_deref());
-    for h in hobbies {
-        match list.get(h).map(|x| x.sex.as_str()) {
-            Some("man") => return false,
-            Some("woman") => return pct > 0,
-            _ => {}
-        }
-    }
-    (name_seed(&bare) ^ 0x6A09E667) % 100 < pct
 }
 
 /// gm_humanbots' name_hash: the bare name, h = h * 131 + c (24 bits).
@@ -1281,7 +1388,7 @@ fn who_json(p: &People, name: &str) -> Value {
             let hacker = json!({"level": level, "cheats": kit});
             let bare = bare_name(name);
             let named = p.fixed.iter().any(|f| bare_name(&f.name).eq_ignore_ascii_case(&bare));
-            let ids = hobby_ids(p);
+            let ids = known_hobby_ids(p);
             let id = |i: usize| ids.get(i).cloned().unwrap_or_default();
             json!({"name": name, "arch": p.archetypes[a].name, "archIndex": a, "traits": traits, "hobbies": [id(h[0]), id(h[1])], "hacker": hacker, "named": named})
         }
@@ -1337,18 +1444,37 @@ fn backups(app: &Path, file: &str) -> Vec<PathBuf> {
     v
 }
 
-/// Writes a file whole, the old one kept in the app's folder first (when `backup`).
-fn put(app: &Path, path: &Path, text: &str, backup: bool) -> Result<(), String> {
+/// Writes a file whole, the old one kept in the app's folder first (when `backup`). Returns the copy
+/// kept, if one was.
+fn put(app: &Path, path: &Path, text: &str, backup: bool) -> Result<Option<PathBuf>, String> {
     let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     crate::safety::before("Bot people", &if backup { format!("Saved {file}") } else { format!("Put back the previous {file}") }, path);
+    let mut kept = None;
     if backup && path.is_file() {
         let b = backup_dir(app);
         std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
-        std::fs::copy(path, b.join(format!("{file}-{ms:015}"))).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
+        let mut at = b.join(format!("{file}-{ms:015}"));
+        let mut n = 1;
+        while at.exists() {
+            at = b.join(format!("{file}-{ms:015}-{n}"));
+            n += 1;
+        }
+        std::fs::copy(path, &at).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
         for old in backups(app, &file).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
+        // (what a save changed in the bot chat files goes with its people.ini copy: SaveUndo)
+        let kept_names: Vec<String> = backups(app, &file).iter().filter_map(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned()).collect();
+        for m in std::fs::read_dir(&b).into_iter().flatten().flatten() {
+            let n = m.file_name().to_string_lossy().into_owned();
+            if let Some(of) = n.strip_prefix("save-").and_then(|x| x.strip_suffix(".json")) {
+                if of.starts_with(&format!("{file}-")) && !kept_names.iter().any(|k| k == of) {
+                    let _ = std::fs::remove_file(m.path());
+                }
+            }
+        }
+        kept = Some(at);
     }
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
@@ -1357,7 +1483,23 @@ fn put(app: &Path, path: &Path, text: &str, backup: bool) -> Result<(), String> 
     crate::sys::write_latin1_atomic(path, text).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
         _ => format!("Couldn't save {file}: {e}"),
-    })
+    })?;
+    Ok(kept)
+}
+
+/// What a Bot people save changed in the bot chat files, kept beside its people.ini copy
+/// (backups/save-<that copy's name>.json), so "Put back the previous file" puts both back
+#[derive(Debug, Serialize, Deserialize, Default)]
+#[serde(default)]
+struct SaveUndo {
+    chat: Vec<super::botchat::Written>,
+    /// the hobbies renamed in that save ([from, to]): when a chat file changed since, its lines get the
+    /// old ids back at least
+    renamed: Vec<(String, String)>,
+}
+
+fn undo_path(app: &Path, kept: &Path) -> PathBuf {
+    backup_dir(app).join(format!("save-{}.json", kept.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()))
 }
 
 fn catalog(p: &People) -> Value {
@@ -1418,11 +1560,20 @@ impl Files {
     }
 }
 
-/// Saves what changed. Returns which files were written.
+/// What bots call a hobby in a message: its English word (theirs, else Loner-Strike's), else its id
+fn hobby_name_for(f: &Files, req: &SaveReq, id: &str) -> String {
+    if let Some(w) = req.words.iter().rev().find(|w| w.lang.eq_ignore_ascii_case("en") && w.hobby == id && !w.word.trim().is_empty()) {
+        return w.word.trim().to_string();
+    }
+    super::botchat::hobby_words(&f.chat(), "en").ok().and_then(|(ship, mine)| mine.get(id).or_else(|| ship.get(id)).cloned()).unwrap_or_else(|| id.replace('_', " "))
+}
+
+/// Saves what changed: everything is checked and read first, then written; if a file can't be written,
+/// the ones written before it are put back, so a save is all or nothing. Returns which files were
+/// written.
 pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
-    let mut wrote = Vec::new();
     // check everything before writing anything
-    let people_text = match &req.people {
+    let people = match &req.people {
         Some(p) => {
             let problems: Vec<String> = check(p).into_iter().filter(|x| x.error).map(|x| x.text).collect();
             if let Some(first) = problems.first() {
@@ -1430,63 +1581,140 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
             }
             let Some(old) = read_text(&f.people())? else { return Err(NOT_SET_UP.into()) };
             let new = parse(&old).write(p);
-            (new != old).then_some(new)
+            (new != old).then_some((old, new))
         }
         None => None,
     };
-    let names_text = if req.names.is_empty() {
+    let names = if req.names.is_empty() {
         None
     } else {
-        let old = read_text(&f.names())?.unwrap_or_default();
-        Some(edit_names(&old, &req.names)?)
+        let old = read_text(&f.names())?;
+        let new = edit_names(old.as_deref().unwrap_or_default(), &req.names)?;
+        (old.as_deref().unwrap_or_default() != new).then_some((old, new))
     };
-    for (from, to) in &req.renamed_hobbies {
+    // (what bots call each hobby: named as the page names it, with the limit it went over)
+    for w in &req.words {
+        if let Some(why) = super::botchat::word_problem(&w.lang, &w.hobby, &w.word) {
+            let lang = crate::smartchat::lang::english_name(&w.lang);
+            return Err(format!("Not saved: what bots call {} in {lang} (\"{}\"): {why}.", hobby_name_for(f, req, &w.hobby), w.word.trim()));
+        }
+    }
+    for (_, to) in &req.renamed_hobbies {
         if !hobby_id_ok(to) {
             return Err(format!("Not saved: \"{to}\" isn't a hobby id."));
         }
-        let _ = from;
     }
-    if let Some(t) = people_text {
-        put(&f.app, &f.people(), &t, true)?;
+    let chat = f.chat();
+    let changes: Vec<(String, String, String)> = req.words.iter().map(|w| (w.lang.clone(), w.hobby.clone(), w.word.clone())).collect();
+    let plan = super::botchat::plan_hobby_edits(&chat, &req.renamed_hobbies, &req.removed_hobbies, &changes).map_err(|e| format!("Not saved: {e}"))?;
+    let regulars = if req.forget.is_empty() {
+        None
+    } else {
+        let old = read_text(&f.regulars())?;
+        let new = forget_regulars(old.as_deref().unwrap_or_default(), &req.forget);
+        (old.as_deref().unwrap_or_default() != new).then_some((old, new))
+    };
+
+    // then write, in order; a failure puts back what was written before it
+    let mut done: Vec<(PathBuf, Option<String>, Option<PathBuf>)> = vec![];
+    let mut wrote = Vec::new();
+    fn undo(done: &[(PathBuf, Option<String>, Option<PathBuf>)]) {
+        for (path, old, kept) in done.iter().rev() {
+            match old {
+                Some(t) => {
+                    let _ = crate::sys::write_latin1_atomic(path, t);
+                }
+                None => {
+                    let _ = std::fs::remove_file(path);
+                }
+            }
+            if let Some(k) = kept {
+                let _ = std::fs::remove_file(k);
+            }
+        }
+    }
+    let mut people_kept = None;
+    if let Some((old, new)) = &people {
+        let kept = put(&f.app, &f.people(), new, true)?;
+        people_kept = kept.clone();
+        done.push((f.people(), Some(old.clone()), kept));
         wrote.push("people");
     }
     // (the hobbies' words and the chat lines that name them: the person's own bot chat files)
-    let chat = f.chat();
-    let mut chat_wrote = false;
-    for (from, to) in &req.renamed_hobbies {
-        chat_wrote |= !super::botchat::rename_hobby(&chat, from, to)?.is_empty();
-    }
-    for id in &req.removed_hobbies {
-        chat_wrote |= !super::botchat::drop_hobby_words(&chat, id)?.is_empty();
-    }
-    if !req.words.is_empty() {
-        let changes: Vec<(String, String, String)> = req.words.iter().map(|w| (w.lang.clone(), w.hobby.clone(), w.word.clone())).collect();
-        chat_wrote |= !super::botchat::set_words(&chat, &changes)?.is_empty();
-    }
-    if chat_wrote {
+    let written = match super::botchat::write_planned(&chat, &plan) {
+        Ok(w) => w,
+        Err(e) => {
+            undo(&done);
+            return Err(e);
+        }
+    };
+    if !written.is_empty() {
         wrote.push("words");
     }
-    if let Some(t) = names_text {
-        put(&f.app, &f.names(), &t, true)?;
-        wrote.push("names");
-    }
-    if !req.forget.is_empty() {
-        let old = read_text(&f.regulars())?.unwrap_or_default();
-        let new = forget_regulars(&old, &req.forget);
-        if new != old {
-            put(&f.app, &f.regulars(), &new, true)?;
+    let mut rest = || -> Result<(), String> {
+        if let Some((old, new)) = &names {
+            let kept = put(&f.app, &f.names(), new, true)?;
+            done.push((f.names(), old.clone(), kept));
+            wrote.push("names");
+        }
+        if let Some((old, new)) = &regulars {
+            let kept = put(&f.app, &f.regulars(), new, true)?;
+            done.push((f.regulars(), old.clone(), kept));
             wrote.push("regulars");
+        }
+        Ok(())
+    };
+    if let Err(e) = rest() {
+        super::botchat::unwrite(&chat, &plan, &written);
+        undo(&done);
+        return Err(e);
+    }
+    // Put back goes by the people.ini copy: the chat files this save changed go back with it
+    if let (Some(kept), false) = (&people_kept, written.is_empty()) {
+        let u = SaveUndo { chat: written, renamed: req.renamed_hobbies.clone() };
+        if let Ok(t) = serde_json::to_string_pretty(&u) {
+            let _ = crate::sys::write_atomic(&undo_path(&f.app, kept), t.as_bytes());
         }
     }
     Ok(wrote)
 }
 
-pub fn restore(f: &Files) -> Result<(), String> {
+/// What "Put back the previous file" did: the bot chat languages put back with people.ini, and those
+/// whose lines changed since that save (only their hobby names went back)
+#[derive(Debug, Default, PartialEq)]
+pub struct Restored {
+    pub chat: Vec<String>,
+    pub changed_since: Vec<String>,
+}
+
+/// Puts back the people.ini before the last save, with what that save changed in the bot chat files
+/// (hobbies renamed or taken out, their words): each language's file as it was, unless it changed
+/// since (Bot chat saved more lines), then only its hobby names go back.
+pub fn restore(f: &Files) -> Result<Restored, String> {
     let Some(newest) = backups(&f.app, "people.ini").into_iter().next() else { return Err(crate::i18n::Msg::new("tools.people.theresNoEarlierPeopleIni", "There's no earlier people.ini kept.").en().into()) };
     let text = crate::sys::read_latin1(&newest).map_err(|e| crate::i18n::Msg::new("tools.people.couldntReadTheKeptCopy", "Couldn't read the kept copy: {{reason}}").arg("reason", &e).en())?;
+    let up = undo_path(&f.app, &newest);
+    let undo: Option<SaveUndo> = std::fs::read_to_string(&up).ok().and_then(|t| serde_json::from_str(&t).ok());
     put(&f.app, &f.people(), &text, false)?;
     let _ = std::fs::remove_file(&newest);
-    Ok(())
+    let mut r = Restored::default();
+    if let Some(u) = undo {
+        let chat = f.chat();
+        for w in &u.chat {
+            if super::botchat::undo_written(&chat, w)? {
+                r.chat.push(w.lang.clone());
+            } else {
+                r.changed_since.push(w.lang.clone());
+            }
+        }
+        if !r.changed_since.is_empty() && !u.renamed.is_empty() {
+            let back: Vec<(String, String)> = u.renamed.iter().map(|(a, b)| (b.clone(), a.clone())).collect();
+            let plan: Vec<_> = super::botchat::plan_hobby_edits(&chat, &back, &[], &[])?.into_iter().filter(|p| r.changed_since.contains(&p.lang)).collect();
+            super::botchat::write_planned(&chat, &plan)?;
+        }
+        let _ = std::fs::remove_file(&up);
+    }
+    Ok(r)
 }
 
 // ---- routes ----------------------------------------------------------------------------
@@ -1588,9 +1816,20 @@ async fn api_restore(State(st): State<Shared>, h: HeaderMap) -> Response {
         Err(e) => return answer(Err(e)),
     };
     blocking(move || {
-        restore(&f)?;
+        let r = restore(&f)?;
         let live = reload(&g);
-        Ok(json!({"ok": true, "message": if live { "Your previous people.ini is back, and the game is using it." } else { "Your previous people.ini is back." }, "status": status(&f)?}))
+        if !r.chat.is_empty() || !r.changed_since.is_empty() {
+            super::botchat::reload(&g);
+        }
+        let mut msg = String::from(if live { "Your previous people.ini is back, and the game is using it." } else { "Your previous people.ini is back." });
+        if !r.chat.is_empty() {
+            msg.push_str(" So are your bot chat lines and hobby words from before that save.");
+        }
+        if !r.changed_since.is_empty() {
+            let langs: Vec<String> = r.changed_since.iter().map(|l| crate::smartchat::lang::english_name(l)).collect();
+            msg.push_str(&format!(" Your {} bot chat lines changed since that save, so only the hobby names in them went back.", langs.join(", ")));
+        }
+        Ok(json!({"ok": true, "message": msg, "status": status(&f)?}))
     })
     .await
 }
@@ -1947,7 +2186,46 @@ pub fn hobby_uses_answer(f: &Files, id: &str, people: Option<People>) -> Result<
     };
     let mut v = hobby_uses_in(&p, id);
     v["chat"] = super::botchat::hobby_uses(&f.chat(), id)?;
+    // (Career and bot friends keep their files in the app's folder, as the game's app does)
+    let careers = f.app.join(crate::career::save::root().file_name().unwrap_or_default());
+    let friends = f.app.join(crate::botfriends::store_path().file_name().unwrap_or_default());
+    let (career, friends) = hobby_uses_elsewhere(id, &careers, &friends);
+    v["career"] = json!(career);
+    v["friends"] = json!(friends);
+    // (Loner-Strike's own stay known to the game when taken out: those people keep it)
+    v["builtin"] = json!(HOBBIES.contains(&id));
     Ok(v)
+}
+
+/// Who outside people.ini is written into a hobby: Career's people ("Leek (Basement Heroes)": its
+/// world's clans, and every saved career's players) and bot friends (their names). `careers`: the
+/// careers' folder; `friends`: botfriends.json.
+pub fn hobby_uses_elsewhere(id: &str, careers: &Path, friends: &Path) -> (Vec<String>, Vec<String>) {
+    let into = |traits: &str| traits.split_whitespace().any(|t| t.split_once('=').is_some_and(|(k, v)| k == "hobby" && v.eq_ignore_ascii_case(id)));
+    let mut career: Vec<String> = vec![];
+    let mut add = |s: String| {
+        if !career.contains(&s) {
+            career.push(s);
+        }
+    };
+    let named = |name: &str, clan: &str| if clan.is_empty() { name.to_string() } else { format!("{name} ({clan})") };
+    for c in crate::career::save::list_in(careers) {
+        for p in c.players.iter().filter(|p| into(&p.traits)) {
+            add(named(&p.name, &c.clan_name(&p.clan)));
+        }
+    }
+    // (and the people a new career starts with, when no saved one has them)
+    use crate::career::world;
+    for c in [&world::HOME, &world::SPARRING].into_iter().chain(world::LEAGUE.iter().copied()) {
+        for p in c.players.iter().filter(|p| into(p.traits)) {
+            if !career.iter().any(|x| x == p.name || x.starts_with(&format!("{} (", p.name))) {
+                career.push(named(p.name, c.name));
+            }
+        }
+    }
+    let store = crate::botfriends::load(friends);
+    let friends = store.friends.iter().filter(|f| into(&f.card.traits)).map(|f| f.card.name.clone()).collect();
+    (career, friends)
 }
 
 async fn api_hobby_uses(State(st): State<Shared>, h: HeaderMap, Json(r): Json<UsesReq>) -> Response {
@@ -2350,7 +2628,7 @@ mod tests {
     fn own_hobbies_change_as_few_bots_as_they_can() {
         let base = parse(&real("people.ini")).people;
         let names = names(&real("regular_names.ini"));
-        let ids = |p: &People| hobby_ids(p);
+        let ids = |p: &People| known_hobby_ids(p);
         let mut p = base.clone();
         let list = p.hobbies.as_mut().unwrap();
         list.retain(|h| h.id != "metal");
@@ -2397,15 +2675,42 @@ mod tests {
             }
         }
         assert!(had > 100, "{had}");
-        // someone into knitting is a woman (the slider not at 0); girlfriend a man
+        // a man or a woman first (U-038): only women are into knitting ("Only women"), and it doesn't
+        // raise the share of women; at 0% nobody is a woman or into it; girlfriend is only ever a man's
         let hints = name_hints(&parse(&real("people.ini")));
         let knit = pi.iter().position(|x| x == "knitting").unwrap();
         let gf = pi.iter().position(|x| x == "girlfriend").unwrap();
-        assert!(is_woman(&p, &hints, "Zorblax", [knit, 0], 10));
-        assert!(!is_woman(&p, &hints, "Zorblax", [knit, 0], 0));
-        assert!(!is_woman(&p, &hints, "Zorblax", [gf, 0], 100));
-        // a name that says so wins
-        assert!(!is_woman(&p, &hints, "[XyZ] Dave", [knit, 0], 100));
+        for pct in [10, 0] {
+            let (mut women, mut knitters, mut base_women) = (0usize, 0usize, 0usize);
+            for n in &names {
+                let (_, _, h, w) = who_is(&p, &hints, pct, n).unwrap();
+                assert_ne!(h[0], h[1], "{n}");
+                if h.contains(&knit) {
+                    knitters += 1;
+                    assert!(w, "{n} is into knitting");
+                }
+                assert!(!(w && h.contains(&gf)), "{n}: a woman into girlfriend");
+                women += w as usize;
+                base_women += who_is(&base, &hints, pct, n).unwrap().3 as usize;
+            }
+            if pct == 0 {
+                assert_eq!((women, knitters, base_women), (0, 0, 0));
+            } else {
+                assert!(knitters > 0, "{knitters}");
+                // (the same share as with Loner-Strike's own list, give or take the girlfriend rolls)
+                assert!(women * 100 >= base_women * 85 && women * 100 <= base_women * 115, "{women} vs {base_women}");
+            }
+        }
+        // a hobby a kind gives that only women are into makes a woman (the slider not at 0); girlfriend a
+        // man; a name that says so wins
+        let ht = HobbyTable::new(known_hobbies(p.hobbies.as_deref()));
+        let (k, g) = (knit as i32, gf as i32);
+        assert!(decide_woman(&ht, &hints, 10, "Zorblax", [-1, -1], k, [0, 1]));
+        assert!(!decide_woman(&ht, &hints, 0, "Zorblax", [-1, -1], k, [0, 1]));
+        assert!(!decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], g, [0, 1]));
+        assert!(!decide_woman(&ht, &hints, 100, "[XyZ] Dave", [-1, -1], k, [0, 1]));
+        assert!(decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], -1, [0, 1]), "the share at 100");
+        assert!(!decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], -1, [g, 1]), "a rolled girlfriend: a man, as before 2.0");
     }
 
     #[test]
@@ -2432,8 +2737,15 @@ mod tests {
         assert_eq!(u["kinds"], json!(["school_kid"]));
         assert_eq!(u["pairs"].as_array().unwrap().len(), 1);
         assert_eq!(u["named"], json!(["Kid"]));
+        // (one of Loner-Strike's own stays known to the game, so a named bot into it keeps it; one of
+        // the host's own taken out is gone)
         let errs: Vec<String> = check(&r).into_iter().filter(|x| x.error).map(|x| x.text).collect();
-        assert!(errs.iter().any(|e| e.contains("no hobby called \"school\"")), "{errs:?}");
+        assert!(!errs.iter().any(|e| e.contains("school")), "{errs:?}");
+        r.fixed.push(Fixed { name: "Sk8".into(), arch: "-".into(), traits: vec![Pair { key: "hobby".into(), value: "skate".into() }], ..Default::default() });
+        let errs: Vec<String> = check(&r).into_iter().filter(|x| x.error).map(|x| x.text).collect();
+        assert!(errs.iter().any(|e| e.contains("no hobby called \"skate\"")), "{errs:?}");
+        let (_, _, h) = who(&r, "Kid").unwrap();
+        assert_eq!(known_hobby_ids(&r)[h[0]], "school");
     }
 
     #[test]
@@ -2469,6 +2781,88 @@ mod tests {
         assert_eq!(wrote, vec!["people", "words"]);
         let chat = std::fs::read_to_string(f.cfg.join("botchat-user.ini")).unwrap();
         assert!(!chat.contains("heavy metal") && chat.contains("hobby=heavy_metal|yo"), "{chat}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// U-005, U-007, U-041: a word the game can't use stops the whole save before anything is written
+    /// (named by the hobby's English name, with the limit); renames in a chain come out right; Put back
+    /// takes the chat files back with people.ini, or only the hobby names when they changed since.
+    #[test]
+    fn hobby_saves_are_all_or_nothing_and_put_back_covers_the_chat_files() {
+        let root = std::env::temp_dir().join(format!("ls-people-allornothing-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let f = Files { cfg: root.join("cfg"), data: root.join("data"), app: root.join("app"), label: "test".into() };
+        std::fs::create_dir_all(f.cfg.join("botchat/ru")).unwrap();
+        let text = real("people.ini").replace("metal|10|-\n", "metal|10|-\nskate|10|-\nbmx|10|-\n");
+        std::fs::write(f.people(), &text).unwrap();
+        std::fs::write(f.cfg.join("botchat.ini"), "[greet]\n*|hi\n").unwrap();
+        let chat0 = "[greet]\nhobby=skate|yo skaters\nhobby=bmx|bmx crew\n[_hobby]\n*|skate=skateboarding\n";
+        std::fs::write(f.cfg.join("botchat-user.ini"), chat0).unwrap();
+        let p0 = parse(&text).people;
+        // skate -> boarding (the page renamed it twice: one rename from the id on disk), bmx -> skate
+        let mut p = p0.clone();
+        for h in p.hobbies.as_mut().unwrap().iter_mut() {
+            if h.id == "skate" {
+                h.id = "boarding".into();
+            } else if h.id == "bmx" {
+                h.id = "skate".into();
+            }
+        }
+        let renamed = vec![("bmx".to_string(), "skate".to_string()), ("skate".to_string(), "boarding".to_string())];
+        // a word the game can't use: nothing written, and the message says whose word and the limit
+        for (lang, word, says) in [("ru", "скейтбординг и всякие трюки на рампе", "at most 40 bytes"), ("en", "café", "plain letters"), ("de", "a\u{2}b", "control characters")] {
+            let req = SaveReq { people: Some(p.clone()), renamed_hobbies: renamed.clone(), words: vec![WordChange { lang: lang.into(), hobby: "boarding".into(), word: word.into() }], ..Default::default() };
+            let e = save(&f, &req).unwrap_err();
+            assert!(e.starts_with("Not saved: what bots call boarding in ") && e.contains(says), "{e}");
+            assert_eq!(std::fs::read_to_string(f.people()).unwrap(), text, "people.ini untouched");
+            assert_eq!(std::fs::read_to_string(f.cfg.join("botchat-user.ini")).unwrap(), chat0, "the chat file untouched");
+            assert!(!f.cfg.join("botchat/ru/botchat-user.ini").exists());
+            assert!(backups(&f.app, "people.ini").is_empty());
+        }
+        // (the English word names it when there is one)
+        let req = SaveReq { people: Some(p.clone()), words: vec![WordChange { lang: "en".into(), hobby: "boarding".into(), word: "boarding".into() }, WordChange { lang: "ru".into(), hobby: "boarding".into(), word: "{x}".into() }], ..Default::default() };
+        assert!(save(&f, &req).unwrap_err().contains("what bots call boarding in Russian"));
+        // a good save: people.ini, the chat lines follow both renames at once, Russian's file new
+        let req = SaveReq { people: Some(p.clone()), renamed_hobbies: renamed.clone(), words: vec![WordChange { lang: "ru".into(), hobby: "boarding".into(), word: "скейт".into() }], ..Default::default() };
+        assert_eq!(save(&f, &req).unwrap(), vec!["people", "words"]);
+        let chat1 = std::fs::read_to_string(f.cfg.join("botchat-user.ini")).unwrap();
+        assert!(chat1.contains("hobby=boarding|yo skaters") && chat1.contains("hobby=skate|bmx crew") && chat1.contains("*|boarding=skateboarding"), "{chat1}");
+        assert!(std::fs::read_to_string(f.cfg.join("botchat/ru/botchat-user.ini")).unwrap().contains("*|boarding=скейт"));
+        // Put back: people.ini, English's lines and words as they were, Russian's file gone again
+        let r = restore(&f).unwrap();
+        assert_eq!(r, Restored { chat: vec!["en".into(), "ru".into()], changed_since: vec![] });
+        assert_eq!(std::fs::read_to_string(f.people()).unwrap(), text);
+        assert_eq!(std::fs::read_to_string(f.cfg.join("botchat-user.ini")).unwrap(), chat0);
+        assert!(!f.cfg.join("botchat/ru/botchat-user.ini").exists());
+        // again, then Bot chat saves more lines before Put back: only the hobby names go back
+        save(&f, &req).unwrap();
+        let mut mine = super::super::botchat::read_user(&f.chat(), "en").unwrap().mine;
+        mine.lines.push(super::super::botchat::MyLine { section: "greet".into(), cond: "*".into(), text: "sup".into() });
+        super::super::botchat::write_mine(&f.chat(), "en", &mine).unwrap();
+        let r = restore(&f).unwrap();
+        assert_eq!(r.changed_since, vec!["en".to_string()]);
+        let chat2 = std::fs::read_to_string(f.cfg.join("botchat-user.ini")).unwrap();
+        assert!(chat2.contains("hobby=skate|yo skaters") && chat2.contains("hobby=bmx|bmx crew") && chat2.contains("*|sup"), "{chat2}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// U-042: Career's people and bot friends written into a hobby are listed before it's taken out
+    #[test]
+    fn hobby_uses_name_career_players_and_bot_friends() {
+        let root = std::env::temp_dir().join(format!("ls-people-elsewhere-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        let friends = root.join("botfriends.json");
+        std::fs::write(&friends, r#"{"version":1,"friends":[{"id":"f1","card":{"name":"Pip","traits":"talk=chatty hobby=work"}},{"id":"f2","card":{"name":"Zed","traits":"hobby=cars"}}]}"#).unwrap();
+        let (career, fr) = hobby_uses_elsewhere("work", &root.join("careers"), &friends);
+        for want in ["Celery", "Nap", "Ethan007"] {
+            assert!(career.iter().any(|c| c.starts_with(&format!("{want} ("))), "{want} in {career:?}");
+        }
+        assert_eq!(fr, vec!["Pip".to_string()]);
+        let (career, _) = hobby_uses_elsewhere("music", &root.join("careers"), &friends);
+        assert!(career.iter().any(|c| c.starts_with("Leek (")), "{career:?}");
+        let (career, fr) = hobby_uses_elsewhere("knitting", &root.join("careers"), &friends);
+        assert!(career.is_empty() && fr.is_empty());
         std::fs::remove_dir_all(&root).ok();
     }
 
