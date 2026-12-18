@@ -3541,10 +3541,11 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
         // (the other clans get better over the season: curve.rs)
         curve::after_week(c, &n.id);
     }
-    story::deck(c, n, &o);
     // the league: your score in the calendar, and the week's other matches (after the night is
-    // done, so the next opponent is the next one)
+    // done, so the next opponent is the next one); before the deck, so its words about the next
+    // match and the table see the playoff nights it draws and tonight's result (U-012)
     season::after_my_night(c, n, &o);
+    story::deck(c, n, &o);
     consequences::post_warnings(c, &n.id);
     kick::taunts(c);
 }

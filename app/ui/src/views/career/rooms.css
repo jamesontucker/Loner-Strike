@@ -305,6 +305,11 @@
 .career .career-irc-type { background: var(--side); border: 0; }
 .career .career-irc-hint { background: var(--side); margin: 0; padding: 0 12px 8px; font-size: 12px; }
 .career .career-irc-typing { display: flex; align-items: center; gap: 6px; }
+.career .career-irc-topic .career-irc-topic-go { margin-left: auto; white-space: nowrap; flex: none; }
+/* a Locker room answer the clan fund can't pay (lockerKit.tsx; U-014) */
+.career .career-irc-choice.lk-short:disabled { opacity: 1; cursor: not-allowed; }
+.career .lk-short .lk-label, .career .lk-short .lk-fx, .career .lk-short .career-irc-n { opacity: .55; }
+.career .lk-short-why { font: 12px/1.35 var(--text); color: var(--cvd-bad, #f2b09a); }
 .career .career-irc-side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3px; min-height: 0; padding: 0; border: 0; max-height: none; overflow: hidden; }
 .career .career-irc-nicks { background: var(--deep); padding: 8px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; margin: 0; font: 14px var(--mono); }
 .career .career-irc-nick { background: none; box-shadow: none; padding: 4px 8px; font: 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0; color: var(--bone); }
@@ -332,17 +337,18 @@
 .career .rooms-tl li.good::before { background: var(--ok); }
 .career .rooms-tl li.bad::before { background: var(--cvd-bad, #f2b09a); border-radius: 50%; }
 .career .rooms-tl small { display: block; color: var(--bone-dim); font-size: 13px; }
-@media (max-width: 1180px) { .career .career-irc { grid-template-columns: 170px minmax(0, 1fr) 270px; } }
+/* (the Locker room from 761 to 1200px is career.css's two columns: no three-column step here
+   that fights it; U-002) */
 @media (max-width: 760px) {
   .career .career-irc { grid-template-columns: minmax(0, 1fr); height: auto; max-height: none; margin-inline: -16px; }
   .career .career-irc-chans { display: flex; overflow-x: auto; padding: 5px; flex-wrap: nowrap; }
   .career .career-irc-chans > div { flex: none; }
   .career .career-irc-net, .career .career-irc-head { display: none; }
   .career .career-irc-chan { width: auto; padding: 8px 11px; white-space: nowrap; gap: 6px; }
-  .career .career-irc-main { grid-template-rows: auto 330px auto auto; }
+  .career .career-irc-main { grid-column: 1; grid-template-rows: auto 330px auto auto; }
   .career .career-irc-log { font-size: 13px; padding: 10px 16px; }
   .career .career-irc-topic span { display: none; }
-  .career .career-irc-side { grid-column: auto; }
+  .career .career-irc-side { grid-column: 1; }
   .career .career-irc-nicks { grid-template-columns: 1fr 1fr 1fr; }
   .career .career-irc-nick { font-size: 13px; padding: 8px 6px; }
 }

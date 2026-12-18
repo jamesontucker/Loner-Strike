@@ -177,6 +177,12 @@ test("#pickup: this week's PUG, a find to invite, who got noticed; reachable fro
     v.career.messages.push({ n: n + 1, chan: "#pickup", who: "nap", key: "more.irc.pug.0", args: {}, night: "w4" }, { n: n + 2, chan: "#pickup", who: "leek", key: "more.irc.pug.1", args: {}, night: "w4" });
   });
   const { errors } = await openMore(page, c, "locker");
+  // (one #pickup: a channel like the others, its page a link in its topic; U-061)
+  const pickup = page.locator(".career-irc-chans").getByRole("button", { name: "#pickup" });
+  await expect(pickup).toHaveCount(1);
+  await expect(page.locator('[data-more-link="m-pickup"]')).toHaveCount(0);
+  await pickup.click();
+  await expect(page.locator(".career-irc-log")).toContainText("<Leek>");
   await page.locator('[data-more-link="m-pickup"]').click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "m-pickup");
   await expect(careerMenuItem(page, "Locker room")).toHaveAttribute("data-open", "true");
