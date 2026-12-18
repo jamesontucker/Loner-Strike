@@ -1026,15 +1026,15 @@ const SEEK_PATTERNS: [&str; 2] = [
 /// gm_botchat's SEEK_OK / SEEK_OK_AS word for word
 const SEEK_OK: [(&str, &str); 4] = [
     (
-        r"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
+        r"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
         "ls_meet$8",
     ),
     (
-        r"\bcome over (here|there|this way|that way)(?P<f> (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|\s*$)",
+        r"\bcome over (here|there|this way|that way)(?P<f>[,.!?;:]* (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|[,.!?;:]*\s*$)",
         "ls_come$2",
     ),
     (
-        r"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
+        r"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
         "ls_come$5",
     ),
     (
@@ -1895,6 +1895,7 @@ mod tests {
             ("lets meet at my place", "en"), ("dm me", "en"), ("text me", "en"), ("meet in person", "en"), ("hang out irl", "en"),
             ("lets meet at a after school", "en"), ("come over to mid for real", "en"), ("meet at b tonight irl", "en"), ("meet at mid then come over to my house", "en"), ("lets meet at b on saturday", "en"),
             ("come over to mid tomorrow", "en"), ("meet at a and then at my house", "en"), ("come over to my side", "en"), ("call me if you need money", "en"), ("call me if u need cash", "en"),
+            ("lets meet at b, after school", "en"), ("come over to mid, for real", "en"),
         ] {
             assert!(has_seek_in(t, l), "seek {t} ({l})");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
@@ -1913,7 +1914,8 @@ mod tests {
             ("come over here", "en"), ("call me when you see them", "en"), ("call me if u need help", "en"), ("call me if the bomb is planted", "en"), ("lets meet up at ct spawn", "en"),
             ("come over to a quick", "en"), ("16 14", "en"), ("$16000", "en"), ("got 800 need 1500", "en"), ("3:45 left", "en"),
             ("lets meet at a then go b", "en"), ("come over here quick", "en"), ("im at 4500 money", "en"), ("lets meet at b", "en"), ("meet in tunnels and go", "en"),
-            ("come over to mid and hold", "en"), ("lets meet at b and hold then rotate", "en"), ("come over here quick i need help", "en"), ("meet at mid and wait for me", "en"),
+            ("come over to mid and hold", "en"), ("lets meet at b and hold then rotate", "en"), ("come over here quick i need help", "en"), ("meet at mid and wait for me", "en"), ("lets meet at b, then hold", "en"),
+            ("come over here!", "en"), ("meet at mid.", "en"),
         ] {
             assert!(!has_seek_in(t, l), "said: {t} ({l})");
         }

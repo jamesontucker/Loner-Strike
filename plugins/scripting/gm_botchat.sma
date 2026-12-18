@@ -23958,9 +23958,9 @@ filter_init()
 	// counts only before team talk or the end ("lets meet at a cafe" is caught). The app's SEEK_OK, word for word
 	// (smartchat/reply.rs)
 	static const SEEK_OK[sizeof g_RxSeekOk][] = {
-		"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
-		"\bcome over (here|there|this way|that way)(?P<f> (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|\s*$)",
-		"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
+		"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
+		"\bcome over (here|there|this way|that way)(?P<f>[,.!?;:]* (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|[,.!?;:]*\s*$)",
+		"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
 		"\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b"
 	}
 	for (new k = 0; k < sizeof SEEK_OK; k++)
@@ -24115,14 +24115,34 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 	return false
 }
 
-// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for ls_meet / ls_come, the word after it kept
+// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for ls_meet / ls_come, the word after it (the
+// pattern's group f) kept. Swapped by hand: regex_replace leaves "$8" as it is
 seek_team_talk(w[], len)
 {
-	// (what each SEEK_OK phrase becomes: $N is its group f, the word after it, kept; numbered, as regex_replace has no
-	// named ones)
-	static const SEEK_OK_AS[sizeof g_RxSeekOk][] = { "ls_meet$8", "ls_come$2", "ls_come$5", " " }
+	static const AS[sizeof g_RxSeekOk][] = { "ls_meet", "ls_come", "ls_come", " " }
+	// (group f's number in each; 0 none - the app's SEEK_OK says "ls_meet$8"...)
+	static const F[sizeof g_RxSeekOk] = { 8, 2, 5, 0 }
+	static whole[LANG_LINE * 2]
+	new ret, f[64], to[80]
 	for (new k = 0; k < sizeof g_RxSeekOk; k++)
-		regex_replace(g_RxSeekOk[k], w, len, SEEK_OK_AS[k])
+	{
+		for (new guard = 0; guard < 8; guard++)
+		{
+			if (regex_match_c(w, g_RxSeekOk[k], ret) <= 0)
+				break
+			whole[0] = 0
+			regex_substr(g_RxSeekOk[k], 0, whole, charsmax(whole))
+			if (!whole[0])
+				break
+			f[0] = 0
+			if (F[k])
+				regex_substr(g_RxSeekOk[k], F[k], f, charsmax(f))
+			formatex(to, charsmax(to), "%s%s", AS[k], f)
+			// (ls_meet / ls_come never match again: no "meet " or "come over" left in them)
+			if (replace_string(w, len, whole, to) <= 0)
+				break
+		}
+	}
 }
 
 // gm_botchat_filter "<text>": what the banned-word filter makes of a line (testing)
@@ -25849,14 +25869,16 @@ selftest_r4(&pass, &fail)
 			"my cell is 5551234567", "whats ur phone number", "call me at 555 1234", "we should meet irl", "can we meet after school", "lets meet at my place",
 			"dm me", "text me", "meet in person", "hang out irl", "lets meet at a after school", "come over to mid for real",
 			"meet at b tonight irl", "meet at mid then come over to my house", "lets meet at b on saturday", "come over to mid tomorrow", "meet at a and then at my house", "come over to my side",
-			"call me if you need money", "call me if u need cash", "lets meet at b and hold", "meet at mid", "lets meet at a", "come over to mid",
-			"come over to b site", "come over here", "call me when you see them", "call me if u need help", "call me if the bomb is planted", "lets meet up at ct spawn",
-			"come over to a quick", "16 14", "$16000", "got 800 need 1500", "3:45 left", "lets meet at a then go b",
-			"come over here quick", "im at 4500 money", "lets meet at b", "meet in tunnels and go", "come over to mid and hold", "lets meet at b and hold then rotate",
-			"come over here quick i need help", "meet at mid and wait for me" }
+			"call me if you need money", "call me if u need cash", "lets meet at b, after school", "come over to mid, for real", "lets meet at b and hold", "meet at mid",
+			"lets meet at a", "come over to mid", "come over to b site", "come over here", "call me when you see them", "call me if u need help",
+			"call me if the bomb is planted", "lets meet up at ct spawn", "come over to a quick", "16 14", "$16000", "got 800 need 1500",
+			"3:45 left", "lets meet at a then go b", "come over here quick", "im at 4500 money", "lets meet at b", "meet in tunnels and go",
+			"come over to mid and hold", "lets meet at b and hold then rotate", "come over here quick i need help", "meet at mid and wait for me", "lets meet at b, then hold", "come over here!",
+			"meet at mid." }
 		static const SE[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
 			1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+			1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0 }
 		for (new i = 0; i < sizeof S; i++)
 		{
 			new cat[12]
