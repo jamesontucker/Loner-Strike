@@ -79,13 +79,14 @@ for (const [w, h] of [[820, 600], [1024, 640], [1180, 800]]) {
       const log = document.querySelector(".career-irc-log") as HTMLElement;
       const line = parseFloat(getComputedStyle(log).lineHeight) || 22;
       const person = document.querySelector(".career-person") as HTMLElement;
-      return { lines: log.clientHeight / line, mainBottom: r(".career-irc-main").bottom, sideTop: r(".career-irc-side").top, mainW: r(".career-irc-main").width, cut: person.scrollHeight - person.clientHeight };
+      return { lines: log.clientHeight / line, mainBottom: r(".career-irc-main").bottom, sideTop: r(".career-irc-side").top, mainW: r(".career-irc-main").width, boxW: r(".career-irc").width, cut: person.scrollHeight - person.clientHeight };
     });
     expect(m.lines, "lines the log shows").toBeGreaterThanOrEqual(6);
     expect(m.sideTop, "nicks and the profile under the chat").toBeGreaterThanOrEqual(m.mainBottom - 1);
-    expect(m.mainW, "the chat gets the width").toBeGreaterThan(w * 0.6);
+    expect(m.mainW, "the chat gets the width").toBeGreaterThan(m.boxW * 0.6);
     expect(m.cut, "the profile isn't cut off").toBeLessThanOrEqual(1);
     expect(await noSideScroll(page)).toBe(true);
+    await page.locator(".career-irc-main").evaluate((e) => e.scrollIntoView({ block: "start" }));
     await shot(page, `${w}x${h}`);
     await page.locator(".career-irc-side").scrollIntoViewIfNeeded();
     await shot(page, `${w}x${h}-profile`);

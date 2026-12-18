@@ -451,22 +451,12 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-fund-page .rooms-fund h2 { font: 800 34px/1.05 var(--head, "Big Shoulders Stencil Display", Impact, sans-serif); letter-spacing: .02em; margin: 0 0 4px; }
 .career-fund-page .rooms-fund h3 { margin-top: 20px; }
 .career-fund-page .career-fund-intro { margin: 0 0 12px; }
-/* careerux: the Locker room's chat gets the width below 1200px; nicks and the profile go under it.
-   (U-002: as specific as rooms.css's page rules, and down to 761px only, so its phone layout
-   below 760px stays its own; the box grows with the question instead of squeezing the log, which
-   keeps 8 lines or more at 820x600) */
+/* careerux: the Locker room's chat gets the width below 1200px; nicks and the profile go under it
+   (the Career page's own layout from 761 to 1200px is in rooms.css, after its base rules: U-002) */
 @media (max-width: 1200px) {
   .career-irc { grid-template-columns: 170px minmax(0, 1fr); }
   .career-irc-main { grid-column: 2; min-width: 0; width: auto; max-width: none; }
   .career-irc-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); max-height: none; }
-}
-@media (min-width: 761px) and (max-width: 1200px) {
-  .career .career-irc { grid-template-columns: 170px minmax(0, 1fr); grid-template-rows: auto auto; height: auto; max-height: none; }
-  .career .career-irc-main { grid-column: 2; grid-template-rows: auto auto auto auto; }
-  .career .career-irc-log { height: clamp(200px, calc(100vh - 400px), 560px); }
-  .career .career-irc-side { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); max-height: none; overflow: visible; }
-  .career .career-irc-nicks { align-content: start; }
-  .career .career-person { overflow: visible; }
 }
 @media (max-width: 700px) {
   .career-irc { grid-template-columns: 1fr; }

@@ -337,8 +337,19 @@
 .career .rooms-tl li.good::before { background: var(--ok); }
 .career .rooms-tl li.bad::before { background: var(--cvd-bad, #f2b09a); border-radius: 50%; }
 .career .rooms-tl small { display: block; color: var(--bone-dim); font-size: 13px; }
-/* (the Locker room from 761 to 1200px is career.css's two columns: no three-column step here
-   that fights it; U-002) */
+/* U-002: from 761 to 1200px the Locker room is two columns (channels, chat) with the nicks and the
+   profile under them; the box grows with the question instead of squeezing the log, which keeps 8
+   lines or more at 820x600. Here, after the base rules above, so it wins; below 760px the phone
+   layout is its own. */
+@media (min-width: 761px) and (max-width: 1200px) {
+  .career .career-irc { grid-template-columns: 170px minmax(0, 1fr); grid-template-rows: auto auto; height: auto; max-height: none; }
+  .career .career-irc-chans { grid-column: 1; grid-row: 1; }
+  .career .career-irc-main { grid-column: 2; grid-row: 1; grid-template-rows: auto auto auto auto; }
+  .career .career-irc-log { height: clamp(200px, calc(100vh - 400px), 560px); }
+  .career .career-irc-side { grid-column: 1 / -1; grid-row: 2; grid-template-rows: none; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); max-height: none; overflow: visible; }
+  .career .career-irc-nicks { align-content: start; }
+  .career .career-person { overflow: visible; }
+}
 @media (max-width: 760px) {
   .career .career-irc { grid-template-columns: minmax(0, 1fr); height: auto; max-height: none; margin-inline: -16px; }
   .career .career-irc-chans { display: flex; overflow-x: auto; padding: 5px; flex-wrap: nowrap; }
