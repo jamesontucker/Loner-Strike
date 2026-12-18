@@ -5283,3 +5283,17 @@ in turn); 5f3a088a makes it everyone's and the hung test strict.
 real-finish run. 0.1 is exactly one finisher in 10 bots: a 10-bot run with a round nobody finished fails it.
 **Left:** the nav upload (user's OK; surf-120's r2-navs.sh); the Windows dll; the hull boarding failure above; a person to watch a
 he_kart-race race to the end (jump, pool, lava track, pad).
+## Racing M-004 round 2b (race agent, 2026-12-18 13:55-14:25): racers on a kart's body couldn't get into its seat
+Brain **ls-120race e2fb231a** (on 5f3a088a). **Cause:** getting in, a racer that was on the kart and over its controls' box but
+too high for them (standing on the body beside the seat well, 11-28 units off the controls' middle) stopped walking and crouched
+there (the old "too tall: crouched" step set move off). Crouched on the body its origin is still ~17 over the controls' top, so it
+timed out after 15 s, every time, on every kart it tried (H_ka_1: one racer 13 times). Not the approach angle, the use key or how
+the seat is found (ControlsSpot/OnControls read the right box; the seat floor is -499 on a parked kart). **Fix (bit 8192):** over
+the controls but too high, it keeps walking, crouched, to the seat's middle (that drops it into the well); after 1.5 s still too
+high, it slides down into the seat crouched if a crouched body fits there and sits on the controls. A failed get-in's trace now
+gives where it stood in the vehicle's frame. **Build** n18 (glibc_test rc 0): cs-race.so 0ba89e671ba37d5e126be8f2ec9b1942e54720770813d74713a46687d0f73a78
+in ~/loner-strike-bench/racebrain (+ SHA256SUMS). **Measured** (4 runs a map, ~/race/res/I_* vs H_* = 5f3a088a): ka stuck 4.4% -> 1.2%,
+ka rounds 6 -> 8 (all finished), failed get-ins ka 23 -> 4 and he 5 -> 4, none of them the hull case any more (the rest: karts down
+in pits, and two on the seat at the controls' edge); he stuck 1.9% -> 2.2%, median course 86%/84%; jams on the course 20 -> 8; the
+ring's straight 0.25 -> 0.4 jams a run (3 in 8, noise level); jumps 59/59 + 60/60 at the wheel; all 8 runs pass race-gate; no crash.
+Slide-ins used 4 times: the walk to the seat's middle does most of it. Windows dll: build e2fb231a on the PC.
