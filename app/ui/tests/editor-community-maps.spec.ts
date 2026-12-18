@@ -39,7 +39,7 @@ test("a Community map's name: refused with Save as <name>_edit and Remix it", as
   });
   await open(page);
   await dock(page, "Compile");
-  await page.locator(".compile-playtest").getByRole("button", { name: "Test in Play", exact: true }).click();
+  await page.locator(".compile-playtest").getByRole("button", { name: "Playtest", exact: true }).click();
   const box = page.getByRole("alertdialog");
   await expect(box).toContainText("de_lonely came from Community.");
   await expect(box).toContainText("Its updates would replace your changes.");
@@ -157,7 +157,7 @@ test("Save as <name>_edit is kept in the project: opened again, it compiles to t
   await dock(page, "Compile");
   const nameBox = page.locator(".compile-panel").getByRole("textbox", { name: /^Map name/ });
   await expect(nameBox).toHaveValue("ls_newmap");
-  await page.locator(".compile-playtest").getByRole("button", { name: "Test in Play", exact: true }).click();
+  await page.locator(".compile-playtest").getByRole("button", { name: "Playtest", exact: true }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Save as ls_newmap_edit" }).click();
   await expect.poll(() => starts).toBe(2);
   // the project holds it (and counts as changed until saved)

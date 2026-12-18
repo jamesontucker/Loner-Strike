@@ -269,7 +269,7 @@ async function openHobbies(page: Page, posts: Post[], uses = fx("hobby-uses-wow"
   return errors;
 }
 
-test("Hobbies: add, set how common and who, name it in German, then save", async ({ page }) => {
+test("Hobbies: add, set how common, name it in German, then save", async ({ page }) => {
   const posts: Post[] = [];
   const errors = await openHobbies(page, posts);
   const rows = page.locator(".pp-hob-row");
@@ -282,7 +282,8 @@ test("Hobbies: add, set how common and who, name it in German, then save", async
   await expect(rows).toHaveCount(18);
   const magic = rows.filter({ hasText: "magic cards" });
   await magic.getByRole("spinbutton", { name: "How common magic cards is, as a number" }).fill("25");
-  await magic.getByRole("combobox", { name: "Who's into magic cards" }).selectOption("woman");
+  // (hobbies are anyone's: no "Who's into it" choice, U-038)
+  await expect(page.getByRole("combobox", { name: /Who's into/ })).toHaveCount(0);
   // German words
   await page.getByRole("combobox", { name: "What bots call them in" }).selectOption("de");
   await expect(rows.filter({ hasText: "skateboarding" }).getByRole("textbox", { name: /in German/ })).toHaveValue("skaten");
@@ -290,8 +291,8 @@ test("Hobbies: add, set how common and who, name it in German, then save", async
   await shots(page, "hobbies-de");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Saved. Used from the next game.")).toBeVisible();
-  const saved = posts.filter(([p]) => p === "/api/tools/people/save").at(-1)![1] as { people: { hobbies: { id: string; weight: number; sex: string }[] }; words: { lang: string; hobby: string; word: string }[] };
-  expect(saved.people.hobbies.at(-1)).toEqual({ id: "magic_cards", weight: 25, sex: "woman" });
+  const saved = posts.filter(([p]) => p === "/api/tools/people/save").at(-1)![1] as { people: { hobbies: { id: string; weight: number }[] }; words: { lang: string; hobby: string; word: string }[] };
+  expect(saved.people.hobbies.at(-1)).toEqual({ id: "magic_cards", weight: 25 });
   expect(saved.words).toContainEqual({ lang: "en", hobby: "magic_cards", word: "magic cards" });
   expect(saved.words).toContainEqual({ lang: "de", hobby: "magic_cards", word: "Magic-Karten" });
   expect(errors).toEqual([]);

@@ -19,7 +19,7 @@ export type CompileStatus = {
   folder: string;
   canRun: boolean;
   cantRun: string | null;
-  /** no game on this computer (what cantRun says): compiling and Test in Play need it first */
+  /** no game on this computer (what cantRun says): compiling and Playtest need it first */
   noGame?: boolean;
   suggestName: string | null;
   busy: boolean;

@@ -90,12 +90,12 @@ for (const via of ["the bar's Playtest button", "Map > Playtest", "F5", "the Com
     await page.locator(".compile-playtest").getByRole("spinbutton", { name: "Bots" }).fill("6");
     await page.locator(".compile-playtest").getByLabel("Teach bots the map first").check();
     await menu(page, "View", "Panel: Content");
-    if (via === "the bar's Playtest button") await page.locator(".ed-bar-actions").getByRole("button", { name: "Test in Play" }).click();
-    else if (via === "Map > Playtest") await menu(page, "Map", "Test in Play");
+    if (via === "the bar's Playtest button") await page.locator(".ed-bar-actions").getByRole("button", { name: "Playtest", exact: true }).click();
+    else if (via === "Map > Playtest") await menu(page, "Map", "Playtest");
     else if (via === "F5") await key(page, "F5");
     else {
       await menu(page, "Map", "Compile and play…");
-      await page.locator(".compile-playtest").getByRole("button", { name: "Test in Play" }).click();
+      await page.locator(".compile-playtest").getByRole("button", { name: "Playtest" }).click();
     }
     await expect.poll(() => sent.map((s) => s.url), { timeout: 20_000 }).toContain("/api/app/launch");
     const start = sent.find((s) => s.url.endsWith("/start"))!.body!;

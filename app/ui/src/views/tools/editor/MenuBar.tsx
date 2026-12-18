@@ -1,6 +1,6 @@
 // P5: the editor's one bar: the menus (File, Edit, Brush, View, Select, Map, Tools, Help) and Find a
 // command on the left, the map's name, then the layout and view pickers and the real buttons
-// (Save, Test in Play, Publish) on the right; everything the old button row had is in a menu with
+// (Save, Playtest, Publish) on the right; everything the old button row had is in a menu with
 // its keys (Recent files in File). Also the pieces that hang off it: keys (Shortcuts.ts), the
 // command palette, the cheat sheet, the key editor, the P5 dialogs and the first-map tour.
 
@@ -122,9 +122,10 @@ export function MenuBar() {
           <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title={tr("editor:menuBar.saveTheProject")} onClick={() => void useEditor.getState().file("save")}>
             {tr("editor:menuBar.save")}
           </button>
-          {/* (2.0: the editor's Test in Play, the one way to play in every studio; the header's is left out) */}
+          {/* (2.0: the editor's Playtest, its one way to play, so the header's Test in Play is left out; U-077: the
+              editor calls it Playtest everywhere, the bar, the menus, F5 and the Compile panel) */}
           <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPut")} onClick={() => playtestNow()}>
-            {tr("nav:crossLink.testInPlay")}
+            {tr("editor:menuBar.playtest")}
           </button>
           <button type="button" className="btn small" data-cmd="map.publish" title={tr("editor:menuBar.makeAPackageToShare")} onClick={() => void publishMap()}>
             {tr("editor:menuBar.publish")}

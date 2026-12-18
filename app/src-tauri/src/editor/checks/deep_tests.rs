@@ -235,7 +235,9 @@ fn lighting_basics() {
     let mut b = d.brushes[&ceiling].clone();
     b.faces.iter_mut().for_each(|f| f.texture = "sky".into());
     d.brushes.insert(ceiling, b);
-    assert!(codes(&deeper(&d, &opts("ls_test"))).contains(&"no-sun"));
+    let sunless = deeper(&d, &opts("ls_test"));
+    let no_sun = sunless.iter().find(|i| i.code == "no-sun").expect("no-sun note");
+    assert_eq!(no_sun.level, Level::Info, "a dark map is a valid choice: a note, not a warning");
     ent(&mut d, "light_environment", v3(0.0, 0.0, 128.0));
     assert!(!codes(&deeper(&d, &opts("ls_test"))).contains(&"no-sun"));
     // a room with no light at all

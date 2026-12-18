@@ -63,7 +63,7 @@ export default function MapEditor(_: ToolProps) {
     if (atStart && startedWith.current !== undefined && doc && doc.docId !== startedWith.current) setAtStart(false);
   }, [atStart, doc]);
   const showing = !!doc && !atStart;
-  // Test in Play: the bar's button (beside Save) with a map open; off in the header without one
+  // the header's Test in Play: the bar's Playtest (beside Save) with a map open; off in the header without one
   useRegisterStudioPlay("editor", showing ? { run: playtestNow, inPage: true } : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoMap") });
   useReportAddress("editor", showing ? `editor:${doc.name.replace(/[^A-Za-z0-9_.-]+/g, "_") || "map"}` : "editor");
   // P4 (P6's request): the open map's name in the breadcrumb, and a check before leaving with unsaved changes
