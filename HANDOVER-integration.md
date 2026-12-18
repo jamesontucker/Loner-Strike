@@ -133,6 +133,9 @@ on the old UI. Sent to the coordinator for the skin-recolor agent.
 skin-recolor2-120 876efbe12 (texture picture always, part picking when parts are known; undo without the 600 ms merge; fakes for the parts
 route) -> merged for the incremental run. The feat14 brain will merge three branches: ls-120tac4, ls-120zpclimb and ls-120navfix (learned navs
 without impossible vertical links).
+zpclimb-120 c415f2052 (test kit, nav scripts, docs; no app code) -> 6ab26886b. Brain tips for the feat14 brain: ls-120tac4 c972e971
+(final unless its last runs change it; report ~19:30-20:00), ls-120zpclimb 6c8e856f (final; its own builds in ~/loner-strike-bench/zpclimb/
+for reference), ls-120navfix (pending). The 5 zm_ navs are live in the nav pack.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
