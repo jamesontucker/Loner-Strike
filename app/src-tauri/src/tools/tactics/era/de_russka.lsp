@@ -342,13 +342,11 @@ stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact throw=flash
-post -1454 -1700 -256
 group 1 for=rotator need=1 name=Mid entrance to A
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1150 -1625 -224
 stop -1050 -1050 -224 do=hold on=contact
-post -1150 -1625 -224
 group 2 for=anchor name=B
 stop -750 -1300 -384
 stop -100 -1300 -384
@@ -356,22 +354,18 @@ stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
 stop 1200 -1250 -378 do=hold on=contact throw=flash
-post 1144 -1600 -360
-post 1325 -1600 -256
 plan ct id=p4-russka-ct-b src=CSS era=2005-2006 conf=well ref=CSS-russka often=rarely name=CSS B setup: two mid
 group 1 for=anchor need=1 name=A: valley
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact
-post -1454 -1700 -256
 group 2 for=rotator name=Mid entrance to A
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1150 -1625 -224
 stop -1050 -1050 -224
 stop -450 -1050 -144 do=hold on=contact throw=flash
-post -1050 -1050 -224
 group 2 for=anchor name=B
 stop -750 -1300 -384
 stop -100 -1300 -384
@@ -379,15 +373,12 @@ stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
 stop 1200 -1250 -378 do=hold on=contact throw=flash
-post 1144 -1600 -360
-post 1325 -1600 -256
 plan ct id=p4-russka-ct-c src=CSS era=2005-2006 conf=well ref=CSS-russka often=rarely name=CSS C setup: mid on the B side
 group 2 name=A: valley
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact throw=flash
-post -1454 -1700 -256
 group 2 for=anchor name=B, flash down the ramp
 stop -750 -1300 -384
 stop -100 -1300 -384
@@ -395,8 +386,6 @@ stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
 stop 1200 -1250 -378 do=hold on=contact throw=flash
-post 1144 -1600 -360
-post 1325 -1600 -256
 group 1 for=rotator need=1 name=Mid, B side: fast
 stop -750 -1300 -384
 stop -100 -1300 -384
@@ -405,14 +394,12 @@ stop 900 -1350 -378
 stop 1000 -1150 -386
 stop 950 -900 -450
 stop 900 -650 -320 do=hold on=contact
-post 950 -900 -450
 plan ct when=pistol id=russka-era-ctpistol src=era-style era=2005-2006 conf=inferred name=Era-style: pistol 2-1-2
 group 2 name=A
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact throw=flash
-post -1454 -1700 -256
 group 1 for=rotator need=1 name=Mid
 stop -750 -1300 -384
 stop -1075 -1300 -224
@@ -425,14 +412,12 @@ stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
 stop 1200 -1250 -378 do=hold on=contact throw=flash
-post 1144 -1600 -360
 plan ct id=russka-era-ctantieco src=era-style era=2005-2006 conf=inferred name=Era-style: anti-eco nade stack
 group 2 name=A, HEs
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact throw=he
-post -1454 -1700 -256
 group 1 for=rotator need=1 name=Mid
 stop -750 -1300 -384
 stop -1075 -1300 -224
@@ -445,14 +430,12 @@ stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360
 stop 1200 -1250 -378 do=hold on=contact throw=he
-post 1144 -1600 -360
 plan ct when=broke buy=save id=russka-era-cteco src=era-style era=2005-2006 conf=inferred often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -750 -1300 -384
 stop -1075 -1300 -224
 stop -1454 -1700 -256
 stop -1550 -1625 -256 do=hold on=contact throw=he
-post -1454 -1700 -256
 group 1 gun=save name=Mid
 stop -750 -1300 -384
 stop -1075 -1300 -224
@@ -464,4 +447,3 @@ stop -100 -1300 -384
 stop 550 -1350 -384
 stop 900 -1350 -378
 stop 1144 -1600 -360 do=hold on=contact
-post 1144 -1600 -360

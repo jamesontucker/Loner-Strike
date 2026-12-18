@@ -25,12 +25,12 @@ book ct won name=compLexity anti-eco 2-1-2 (mill)
 book ct gun name=CSS default (mill)
 book ct gun name=CSS setup C: sewer man (mill)
 book ct gun name=compLexity mid push (mill)
-book ct gun name=compLexity standard 2-1-2 (mill)
 book ct gun name=Community: B banana AWP, link held
 book ct gun name=Era-style: eco stack A
 book ct gun name=Demo 3-0-2
-book ct gun name=compLexity standard 2-1-2 (mill)
 book ct gun name=Demo 4-0-1
+book ct gun name=compLexity standard 2-1-2 (mill)
+book ct gun name=Demo 3-0-2
 plan t when=pistol src=CSS id=tusc-t1 era=2005-2012 conf=inferred ref=mill-reuse name=CSS pistol A at 0:40 (mill)
 group 2 for=bomb name=Kitty pair
 stop 300 2300 192
@@ -516,7 +516,7 @@ stop 100 -200 192 throw=flash
 stop 100 300 136 do=hold until=30 on=contact
 stop -120 -540 192 do=hold on=contact
 post 150 -450 192
-plan ct often=often src=compLexity id=tusc-ct6 era=2005-2012 conf=inferred ref=mill-reuse name=compLexity standard 2-1-2 (mill)
+plan ct often=normal src=compLexity id=tusc-ct6 era=2005-2012 conf=inferred ref=mill-reuse name=compLexity standard 2-1-2 (mill)
 group 2 for=anchor name=B: site and banana
 stop -113 -1689 240
 stop 0 -1150 216
@@ -539,7 +539,7 @@ stop 300 -650 192
 stop 576 -420 192
 stop 820 -430 192 do=hold on=contact throw=flash
 post 576 -420 192
-plan ct src=community era=2005-2012 conf=common id=tusc-community ref=M:625 name=Community: B banana AWP, link held
+plan ct src=community era=2005-2012 conf=common id=tusc-community ref=M:625 often=often name=Community: B banana AWP, link held
 group 1 for=awp gun=awp need=1 name=B AWP on the banana
 stop -113 -1689 240
 stop 0 -1150 216
@@ -756,7 +756,7 @@ stop -600 -1050 238
 stop -1300 -1050 241
 stop -1784 -492 240 do=hold on=contact throw=flash
 post -1784 -492 240
-plan ct src=demos-2008 era=all conf=well id=demo-tuscan-c2 name=Demo 3-0-2
+plan ct src=demos-2008 era=all conf=well id=demo-tuscan-c2 often=often name=Demo 3-0-2
 group 1 name=A east: kitty exit
 stop -113 -1689 240
 stop 0 -1150 216

@@ -495,6 +495,60 @@ Branch **r3b1b-120** off cut13-120 a6cc3a46e (has r3b1 + r3b2; worktree ~/loner-
   phrases, each also blocked toward a distressed player).
   **Open for the coordinator:** the app's English "kys" was always dropped before (DENY_WORDS) and still is outside a game; in a
   game it's now said with harsh_ok as the game's own English filter already allowed.
+## tactics-r4-120, part 2 (Tactics round 4 agent, 2026-12-17 07:00-22:15): ready to merge, nothing installed or pushed
+**App tactics-r4-120 tip after this ledger commit; book/PROVEN tip 751dfc9f3. Brain ls-120tac4 tip d3ea0c4d** (1f568d3f JoinStop,
+c972e971 CT posts only on the planted site's side, d3ea0c4d investigate-noise null read). Supersedes the part-1 entry below where they differ.
+- **Release builds (final brain d3ea0c4d):** ~/loner-strike-bench/tac4/ mp.dll d16f1ef05fd3...1bbd (PC build slot, MSBuild as
+  rgnb8b), cs.so 1f1f3a308c8d...2401 (Debian 11 Docker = B8's bldso2, glibc_test rc 0, 5.30.0.2479-dev), SHA256SUMS + BUILD.txt.
+  The crash fix came from a PC test server's minidump (mp.dll+0x3052bf = InvestigateNoiseState::AttendCurrentNoise, stock code).
+- **Navs uploaded (user-approved):** scripts/r2-navs.sh with a full copy of the live pack, only the 4 navs + list.json changed (dry
+  run: 278 unchanged, nothing deleted; old nav shas in "replaces"); verified over HTTPS by size + sha256: de_cpl_strike.nav 358976
+  5359a7a9..., de_cpl_fire.nav 554385 3fd589e5..., de_russka.nav 346414 ed343c0d..., de_piranesi.nav 1160091 98fa5e89..., list.json
+  40161 6e944488.... Before-copies: ~/loner-strike-bench/tactics-research/navpack-before-r4/. Upload folder:
+  ~/loner-strike-sim/navpack/tactics-r4-upload/.
+- **CT meeting spots:** brain fix in; A/B with the fix: posts back in the three books don't help (russka 59 vs 44 without, strike 61
+  vs 55, piranesi equal) - they stay out. piranesi snag: already gone with nav v3 (stuck near the walkway 235-252 -> 0-15 an arm).
+- **Core re-check on this brain (bench + PC as second bench, pairs never mixed):** dust2 T re-weighted (70.8 vs 67.2, 360/360);
+  tuscan CT, forge CT and prodigy CT re-weighted and pass; inferno, cbble, nuke, aztec, dust, cpl_mill both sides, mirage T,
+  contra T, train CT, tuscan T, forge T, prodigy T pass unchanged. **Not proven any more (false in both PROVEN lists, play as plain bots):
+  train T, mirage CT, contra CT** - 3 re-tune rounds each, numbers in tactics-research HANDOVER-playbook.md "Round 4, part 2".
+- **Tests (PC S:\ls-agents\tactics-r4, build slot, -j 2):** on 751dfc9f3 full cargo **2220 passed, only the 5 known**; mcp_route_coverage
+  passes (--ignored); tactics:: 10, career:: 282. Brain: Windows smoke 60 rounds (mirage/inferno CT books), no crash.
+- **Clean-up:** PC lanes/target/repo removed (scripts, logs and test dlls left in S:\ls-agents\tactics-r4); bench ~/t4 game copies
+  removed (results/scripts left); no servers, watchers or chains of mine running.
+
+## tactics-r4-120 (Tactics round 4 agent, 2026-12-16 20:40 - 12-17 07:00): ready to merge, nothing installed or pushed
+Branch **tactics-r4-120 tip 0c7d039d9** off cut13-120 b8139c2e1 (4 commits, app only; worktree ~/loner-strike-tactics-r4) + brain
+**ls-120tac4 1f568d3f** off ls-120cut13-r2 461e2e94 (worktree ~/regamedll-tac4) + **new navs** for de_cpl_strike, de_cpl_fire, de_russka,
+de_piranesi. **All three must ship together**: the four sides were proven only with the new navs and the brain fix.
+- **Goal met: piranesi CT, cpl_strike T, russka CT, cpl_fire T proven** (both PROVEN lists: tools/tactics/era.rs and career/playbook.rs now
+  have every side of every era map). Bench testbench_ubuntu (~/t4), playbook protocol (fixed Career roster, startmoney 16000, roundtime 2,
+  4 x (15+swap+15)), brain defaults; arms side by side; rounds pooled over replicates (120-round replicates of one arm swung 48-71%).
+  T win plain vs book: strike T 59 (480 r) vs 63; fire T 51 vs 53 (240/240); russka CT 45 vs 44 (240/240); piranesi CT 55 vs 56 (240/240).
+  Re-checks on the new navs: strike CT failed (75 vs 48) and was re-tuned (59 vs 55, 480/240); fire CT 52 vs 46; russka T 44 vs 66;
+  piranesi T 55 vs 59. Details: ~/loner-strike-bench/tactics-research/HANDOVER-playbook.md "Tactics round 4"; results ab-r4/res.
+- **Causes found:** strike T - the learned nav joined the T walkway to the pit through a full-height player clip (bots stood 15 s at
+  (1020,-180), 130-150 times an arm). fire T - a finish sent every bot to stop 1 of its new group (back to its spawn exit) and the deadline
+  dropped it on the way (spread rounds 14%); lobby nav through a func_wall. piranesi/russka CT - the brain walks each CT group to its own
+  posts after the plant, whichever site the bomb is at (T wins once planted 56->86%, 69->94%): CT posts taken out of those books (and
+  strike's). piranesi - 4 of 16 T spawns stand on a walkway whose 38 nav areas had no way out (plain T 34% -> 52-57% once joined).
+- **Brain ls-120tac4 1f568d3f** (cs_bot_ls_plans.cpp JoinStop): one sent on mid-round (finish, switch) joins its group's way where the rest
+  is shortest (a stop is skipped only to save 150 u); round-start assignment unchanged. Test builds: Linux ~/t4/cs-tac4a.so on the bench
+  (Debian 11 Docker, glibc_test rc 0, sha256 051f3c51...7024; version string reads 5.30.0.0-dev because the build clone was --shared),
+  Windows S:\ls-agents\tactics-r4\brain-tac4a.dll 485b18cf...2c51. The cut needs its own release builds. Checked on proven books:
+  inferno T 64 vs 69 (pass). **dust2 T is at the bar on today's brain with or without it**: 72 vs 62 (tac4a), 68 vs 65 (r2b8b), pooled
+  69.6 vs 63.7 - a drift since Dec 10 (finishes are ~3 of 120 dust2 rounds); dust2 T needs its own re-tune (not done here).
+- **Navs (coordinator: nav pack upload, needs the user's OK):** staged ~/loner-strike-sim/navpack/tactics-r4-20261217/ (nav + the same
+  .lsv: link-only edits keep LsNavKey): de_cpl_strike 5359a7a9 (26 links out), de_cpl_fire 3fd589e5 (8), de_russka ed343c0d (6),
+  de_piranesi 98fa5e89 (27 out, 10 in). Tools: tactics-research tools/navaudit.py, dropaudit.py, spawncheck.py, simstuck.py, stuckfix.py,
+  navfix.py; spawncheck run on all 18 era maps: only piranesi had cut-off spawns.
+- **Tests (PC S:\ls-agents\tactics-r4, build slot, -j 2, below normal):** full cargo **2220 passed, only the 5 known** (on bf6760fd1;
+  later commits change only .lsp books and doc comments), mcp_route_coverage passes (--ignored), tactics:: 10 and career:: 282 pass on the tip
+  0c7d039d9. No UI, plugin or route changes (tsc/plugins not needed).
+- **Open:** dust2 T re-tune (above); the site-blind CT posts are a brain issue (books dropped them instead; fire's CT book still has them
+  and passes); a short piranesi T stall at the walkway corner (1920,1424) right after spawn. Bench ~/t4 cleaned (game copies removed,
+  scripts/results kept); bench free. PC folder holds only scripts/logs and the test dll.
+
 ## r3b1-120 (review 3 batch 1 agent, 2026-12-16 15:30-16:35): ready to merge, nothing installed or pushed
 Branch **r3b1-120** off cut13-120 4e33ae10a (worktree ~/loner-strike-r3b1), code commit **8863d7b2b** (gm_botchat.sma,
 gm_botvoice.sma, include/gm_botchat_banter.inc). REVIEW-2.0-r3.md batch 1, theme: model lines are UTF-8 and up to 255 bytes.

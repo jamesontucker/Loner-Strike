@@ -17,6 +17,7 @@ book ct gun name=Era-style: crate AWP, guard the A vents
 book ct gun name=Era-style: pipe AWP, B heavy
 book ct gun name=Era-style: eco stack B
 book ct gun name=Era-style: pipe AWP, B heavy
+book ct gun name=Era-style: crate AWP, guard the A vents
 plan t when=pistol id=prod-era-pistolb src=era-style era=all conf=inferred ref=Fandom-prodigy name=Era-style: pistol long hall to B
 group 4 for=bomb name=Windows, long hall
 stop 2100 700 -391
@@ -223,7 +224,7 @@ post 1968 -200 -416
 post 2350 -250 -352
 post 1750 -300 -416
 post 1850 -500 -288
-plan ct often=normal id=prod-era-ctdef src=era-style era=all conf=inferred ref=Fandom-prodigy name=Era-style: crate AWP, guard the A vents
+plan ct often=often id=prod-era-ctdef src=era-style era=all conf=inferred ref=Fandom-prodigy name=Era-style: crate AWP, guard the A vents
 group 1 for=awp gun=awp name=AWP: crate tunnel
 stop 1562 -1420 -480
 stop 2050 -1250 -480

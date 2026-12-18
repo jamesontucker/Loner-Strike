@@ -20,7 +20,18 @@
 /// vs 61 (T 45: no); forge CT 75 vs 80 (T 66: no); russka T 56 vs 58 (CT 65: no); contra CT 63 vs 61 (T 52: no);
 /// retune round 2026-12-13: mirage T 64, forge T 85, contra T 60, prodigy CT 27 pass; cpl_strike T 50 (vs 61), piranesi CT 50
 /// (vs 34), russka CT 70 (vs 58) stay out; cpl_fire on the live clip-fixed nav: CT 32 vs 48 plain passes, T 39 does not)
-pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", true, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, true), ("de_prodigy", true, true), ("de_piranesi", true, false), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", false, true), ("de_forge", true, true), ("de_russka", true, false), ("de_contra", true, true), ("de_cpl_fire", false, true)];
+/// (round 4, 2026-12-16/17, bench, brain ls-120tac4 + the fixed navs of tactics-research navfix-r4, T win %, plain vs book,
+/// rounds pooled over replicate runs: every side of every era map proven) cpl_strike T 59 (480 r) vs 63 (the T walkway nav
+/// ran into a player clip), CT re-tuned 59 vs 55 (240); cpl_fire T 51 vs 53 (240/240: a finish sent bots back to their
+/// spawn exit - brain fix; lobby nav through a func_wall), CT 52 vs 46; russka CT 45 vs 44 (240/240, CT posts off), T 44 vs
+/// 66; piranesi (nav v3: 4 T spawns had no nav way out) CT re-tuned 55 vs 56 (240/240), T 55 vs 59
+/// (round 4, part 2, 2026-12-17: every core side re-checked on brain ls-120tac4 d3ea0c4d, 120-480 r an arm, bench + PC, T win
+/// plain vs book) dust2 T re-weighted 70.8 vs 67.2 (360/360), CT 70.8 vs 70.0; tuscan CT re-weighted 60.8 vs 59.2; forge CT
+/// 58.8 vs 56.7, contra CT, prodigy CT 31.9 vs 25.9 re-weighted (eco stacks rarely); inferno, cbble, nuke, aztec, dust,
+/// cpl_mill, prodigy T, forge T, mirage T, contra T, train CT, tuscan T pass as they were. NOT proven any more on this brain,
+/// after three re-tune rounds each: train T (61.3 vs 55-56 PC, 64 vs 51-55 bench), mirage CT (PC 56.1 vs 60.8, bench 52 vs
+/// 65), contra CT (PC 55.0 vs 61-62, bench 50 vs 64-66) - those sides play as plain bots do
+pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", false, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, false), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, false), ("de_cpl_fire", true, true)];
 
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {

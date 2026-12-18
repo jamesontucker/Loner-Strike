@@ -379,7 +379,7 @@ stop -1000 150 1
 stop -900 -200 -64
 stop -950 -850 -64 do=hold on=contact throw=he
 post -1008 -1384 -64
-plan ct when=broke buy=save id=forge-era-cteco src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble name=Era-style: eco stack B
+plan ct when=broke buy=save id=forge-era-cteco src=era-style era=2006-2008 conf=inferred ref=HLTV-2006-forge+cbble often=rarely name=Era-style: eco stack B
 group 3 gun=save name=B
 stop -1300 1050 64
 stop -1000 500 64
