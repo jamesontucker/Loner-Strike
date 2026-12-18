@@ -121,6 +121,18 @@ function PasteSpecial({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** U-078: a map needs no sun (a dark map is fine), so Map properties adds one only from these buttons,
+ *  each one undo step. Day: the editor's usual sun, warm and high. Moonlight: a cool, desaturated blue
+ *  (150 170 220) at brightness 60, about a fifth of the day sun's light, so a night map reads as night but
+ *  floors and players still show without turning gamma up (much under ~40, GoldSrc's untonemapped
+ *  lightmaps leave open ground black); pitch -45, lower than the day sun's -60, for longer shadows that
+ *  still reach the floor between typical CS walls; angle 45 like the day sun, so swapping one for the
+ *  other keeps shadows falling the way the mapper already checked. */
+const SUN_PRESETS = {
+  day: { light: "255 255 128 200", pitch: "-60", angle: "45" },
+  moon: { light: "150 170 220 60", pitch: "-45", angle: "45" },
+} as const;
+
 const SKIES = ["desert", "night", "city", "cliff", "office", "snow", "space", "morning", "dusk", "black", "neb1", "trainyard", "2desert", "backalley", "de_storm", "green", "hav", "cx", "tornsky"];
 
 function MapProperties({ onClose }: { onClose: () => void }) {
@@ -134,11 +146,31 @@ function MapProperties({ onClose }: { onClose: () => void }) {
   const [wads, setWads] = useState(doc.world.wads);
   const [adding, setAdding] = useState("");
   const sun = doc.entities.find((e) => e.classname === "light_environment");
-  const sunLight = (sun && keyOf(sun.keys, "_light")) || "255 255 128 200";
+  const sunLight = (sun && keyOf(sun.keys, "_light")) || SUN_PRESETS.day.light;
   const [sunColour, setSunColour] = useState(rgbToHex(sunLight));
   const [sunBright, setSunBright] = useState(sunLight.split(/\s+/)[3] ?? "200");
-  const [sunPitch, setSunPitch] = useState((sun && keyOf(sun.keys, "pitch")) || "-60");
-  const [sunAngle, setSunAngle] = useState((sun && keyOf(sun.keys, "angle")) || "45");
+  const [sunPitch, setSunPitch] = useState((sun && keyOf(sun.keys, "pitch")) || SUN_PRESETS.day.pitch);
+  const [sunAngle, setSunAngle] = useState((sun && keyOf(sun.keys, "angle")) || SUN_PRESETS.day.angle);
+  const [addingSun, setAddingSun] = useState<"day" | "moon" | null>(null);
+  // U-078: a sun only when the mapper asks for one (one undo step); the fields then show its values
+  const addSun = async (kind: "day" | "moon") => {
+    const p = SUN_PRESETS[kind];
+    const s = useEditor.getState();
+    setAddingSun(kind);
+    setError(null);
+    try {
+      const c = selectionBounds({ ...s, sel: { brushes: [...s.brushes.keys()], entities: [], face: null } });
+      const o = c ? [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2, c[1][2] - 32].map(Math.round) : [0, 0, 128];
+      const r = await s.cmd({ op: "add_entity", classname: "light_environment", origin: o, keys: [["_light", p.light], ["pitch", p.pitch], ["angle", p.angle]] }, { quiet: true });
+      if (r.error) return setError(serverText(r));
+      setSunColour(rgbToHex(p.light));
+      setSunBright(p.light.split(/\s+/)[3]);
+      setSunPitch(p.pitch);
+      setSunAngle(p.angle);
+    } finally {
+      setAddingSun(null);
+    }
+  };
   const rules = doc.entities.find((e) => e.classname === "info_map_parameters");
   const [buying, setBuying] = useState((rules && keyOf(rules.keys, "buying")) || "0");
   const [bomb, setBomb] = useState((rules && keyOf(rules.keys, "bombradius")) || "");
@@ -171,12 +203,8 @@ function MapProperties({ onClose }: { onClose: () => void }) {
       const sunValue = `${hexToRgb(sunColour)} ${sunBright || "200"}`;
       if (sun) {
         for (const [k, v] of [["_light", sunValue], ["pitch", sunPitch], ["angle", sunAngle]] as const) if ((keyOf(sun.keys, k) ?? "") !== v) await s.cmd({ op: "set_key", entity: sun.id, key: k, value: v });
-      } else {
-        // (2.0: a map without a sun gets one on Save, with the settings shown: the section says so)
-        const c = selectionBounds({ ...s, sel: { brushes: [...s.brushes.keys()], entities: [], face: null } });
-        const o = c ? [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2, c[1][2] - 32].map(Math.round) : [0, 0, 128];
-        await s.cmd({ op: "add_entity", classname: "light_environment", origin: o, keys: [["_light", sunValue], ["pitch", sunPitch], ["angle", sunAngle]] });
       }
+      // (no sun: Save never adds one, U-078; the section's buttons do)
       const wantRules = buying !== "0" || bomb.trim() !== "";
       if (rules) {
         if ((keyOf(rules.keys, "buying") ?? "0") !== buying) await s.cmd({ op: "set_key", entity: rules.id, key: "buying", value: buying === "0" ? "" : buying });
@@ -226,8 +254,17 @@ function MapProperties({ onClose }: { onClose: () => void }) {
           {(id) => <input id={id} type="number" min={0} max={255} value={light} onChange={(e) => setLight(e.target.value)} placeholder="0" />}
         </Field>
       </DialogSection>
-      <DialogSection title={tr("editor:dialogs.sun")} cols={2}>
-        {!sun && <p className="ed-dlg-note muted" style={{ gridColumn: "1 / -1", margin: 0 }}>{tr("editor:dialogs.noSunYet")}</p>}
+      <DialogSection title={tr("editor:dialogs.sun")} cols={sun ? 2 : undefined}>
+        {!sun ? (
+          <div className="ed-no-sun">
+            <p className="ed-dlg-note muted">{tr("editor:dialogs.noSunYet")}</p>
+            <div className="ed-inline">
+              <BusyButton className="btn small" busy={addingSun === "day"} disabled={!!addingSun} label={tr("editor:dialogs.addDaySun")} busyLabel={tr("editor:dialogs.addingSun")} title={tr("editor:dialogs.addDaySunTip")} onClick={() => void addSun("day")} />
+              <BusyButton className="btn small" busy={addingSun === "moon"} disabled={!!addingSun} label={tr("editor:dialogs.addMoonlight")} busyLabel={tr("editor:dialogs.addingSun")} title={tr("editor:dialogs.addMoonlightTip")} onClick={() => void addSun("moon")} />
+            </div>
+          </div>
+        ) : (
+          <>
         <Field label={tr("editor:dialogs.color")}>{(id) => <input id={id} type="color" value={sunColour} onChange={(e) => setSunColour(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.brightness")} error={errors.bright}>{(id) => <input id={id} type="number" min={0} max={5000} value={sunBright} onChange={(e) => setSunBright(e.target.value)} />}</Field>
         <Field label={tr("editor:dialogs.heightPitch")} hint={tr("editor:dialogs.n90ShinesStraightDown30")} error={errors.pitch}>
@@ -236,6 +273,8 @@ function MapProperties({ onClose }: { onClose: () => void }) {
         <Field label={tr("editor:dialogs.fromAngle")} hint={tr("editor:dialogs.whichWayTheSunlightTravels")} error={errors.angle}>
           {(id) => <input id={id} type="number" min={0} max={359} value={sunAngle} onChange={(e) => setSunAngle(e.target.value)} />}
         </Field>
+          </>
+        )}
       </DialogSection>
       <DialogSection title={tr("editor:dialogs.rules")} cols={2}>
         <Field label={tr("editor:dialogs.buying")}>

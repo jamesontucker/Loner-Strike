@@ -6,7 +6,8 @@
 //   U-030  at the 820x600 smallest window the 3D view shows: the side panels fold to tabs that open over it
 //   U-076  Grid and snapping: each checkbox sits beside its own words
 //   U-077  the command is "Playtest" everywhere in the editor: the bar, the menus (F5)
-//   U-078  Map properties: "Sun", and a map without one says Save adds it, then has one
+//   U-078  Map properties: a sun is optional; without one, a note and Add a day sun / Add moonlight
+//          (each one undo step); Save never adds one
 // Screenshots (LS_SHOTS, default test-results/b12) for a person to look at.
 import { expect, test, type Page } from "@playwright/test";
 import * as fs from "node:fs";
@@ -215,20 +216,26 @@ test("U-077: Map › Playtest (F5), the same name as the bar's button", async ({
   await shot(page, "bar-playtest");
 });
 
-test("U-078: Map properties says a map without a sun gets one on Save, and then has one", async ({ page }) => {
+test("U-078: a sun is optional: Map properties offers a day sun or moonlight, each one undo step; Save never adds one", async ({ page }) => {
   await open(page);
+  type Sun = { id: number; light: string; pitch: string; angle: string };
   const suns = () =>
     page.evaluate(async () => {
       const d = await (await fetch("/api/tools/editor/doc", { headers: { "X-Panel": "1" } })).json();
-      return (d.entities as { id: number; classname: string }[]).filter((e) => e.classname === "light_environment").map((e) => e.id);
-    });
+      const key = (e: { keys: [string, string][] }, k: string) => e.keys.find(([x]) => x === k)?.[1] ?? "";
+      return (d.entities as { id: number; classname: string; keys: [string, string][] }[])
+        .filter((e) => e.classname === "light_environment")
+        .map((e) => ({ id: e.id, light: key(e, "_light"), pitch: key(e, "pitch"), angle: key(e, "angle") }));
+    }) as Promise<Sun[]>;
+  const post = (url: string, body?: unknown) =>
+    page.evaluate(
+      async ([u, b]) => (await fetch(u as string, { method: "POST", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: b === undefined ? undefined : JSON.stringify(b) })).json(),
+      [url, body] as const,
+    );
   // the starter map has a sun: take it out, as a map made elsewhere may not have one (the page follows)
   const had = await suns();
   expect(had.length).toBe(1);
-  const r = await page.evaluate(
-    async (ids) => (await fetch("/api/tools/editor/cmd", { method: "POST", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify({ op: "delete", entities: ids }) })).json(),
-    had,
-  );
+  const r = await post("/api/tools/editor/cmd", { op: "delete", entities: had.map((x) => x.id) });
   expect(r.error ?? null).toBeNull();
   await expect.poll(async () => (await suns()).length).toBe(0);
   await expect(page.locator(".editor-page .tools-status")).toContainText("4 entities", { timeout: 10_000 });
@@ -241,16 +248,38 @@ test("U-078: Map properties says a map without a sun gets one on Save, and then 
   };
   let dialog = await props();
   await expect(dialog.locator("h3", { hasText: /^Sun$/ })).toBeVisible();
-  await expect(dialog).not.toContainText("none yet");
-  await expect(dialog).toContainText("This map has no sun yet. Save properties to add one with these settings.");
-  await shot(page, "dialog-map-properties");
-  // nothing changed: Save still adds the sun, as the note says
+  await expect(dialog).toContainText("No sun: the sky won't light anything. Fine for a dark map.");
+  await expect(dialog.getByRole("button", { name: "Add a day sun" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Add moonlight" })).toBeVisible();
+  // no sun fields to change while there's no sun (Save wouldn't keep them)
+  await expect(dialog.getByLabel("Brightness", { exact: true })).toHaveCount(0);
+  await shot(page, "dialog-map-properties-no-sun");
+  // Save never adds a sun on its own
   await dialog.getByRole("button", { name: "Save properties" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect.poll(async () => (await suns()).length).toBe(1);
+  await page.waitForTimeout(500);
+  expect(await suns()).toEqual([]);
+  // Add moonlight: dim, cool blue, one undo step; the fields then show it
   dialog = await props();
-  await expect(dialog.locator("h3", { hasText: /^Sun$/ })).toBeVisible();
-  await expect(dialog).not.toContainText("no sun yet");
-  await shot(page, "dialog-map-properties-sun");
+  await dialog.getByRole("button", { name: "Add moonlight" }).click();
+  await expect.poll(async () => (await suns()).map(({ light, pitch, angle }) => ({ light, pitch, angle }))).toEqual([{ light: "150 170 220 60", pitch: "-45", angle: "45" }]);
+  await expect(dialog).not.toContainText("No sun");
+  await expect(dialog.getByLabel("Brightness", { exact: true })).toHaveValue("60");
+  await shot(page, "dialog-map-properties-moonlight");
   await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await post("/api/tools/editor/undo");
+  await expect.poll(async () => (await suns()).length).toBe(0);
+  await expect(page.locator(".editor-page .tools-status")).toContainText("4 entities", { timeout: 10_000 });
+  // Add a day sun: the usual one, one undo step too
+  dialog = await props();
+  await expect(dialog).toContainText("No sun");
+  await dialog.getByRole("button", { name: "Add a day sun" }).click();
+  await expect.poll(async () => (await suns()).map(({ light, pitch, angle }) => ({ light, pitch, angle }))).toEqual([{ light: "255 255 128 200", pitch: "-60", angle: "45" }]);
+  await expect(dialog.getByLabel("Brightness", { exact: true })).toHaveValue("200");
+  await shot(page, "dialog-map-properties-day-sun");
+  // with a sun, Save keeps it as the fields say
+  await dialog.getByRole("button", { name: "Save properties" }).click();
+  await expect(dialog).toHaveCount(0);
+  expect((await suns()).length).toBe(1);
 });

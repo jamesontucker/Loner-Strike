@@ -229,7 +229,7 @@ pub fn ladders(scan: &Scan, out: &mut Vec<Issue>) {
     }
 }
 
-/// Sky with no light_environment.
+/// Sky with no light_environment: a note, not a warning, since a dark map is a valid choice (U-078).
 pub fn sky_light(scan: &Scan, out: &mut Vec<Issue>) {
     let sky = scan.brushes.iter().find(|b| b.drawn && b.b.faces.iter().any(|f| super::scan::is_sky(&f.texture)));
     let env = scan.doc.entities.values().any(|e| e.classname() == "light_environment");
@@ -237,8 +237,8 @@ pub fn sky_light(scan: &Scan, out: &mut Vec<Issue>) {
         out.push(Issue {
             brush: Some(b.id.0),
             at: Some(at(b.bounds.center())),
-            hint: Some("light_environment is the sun: it lights everything under the sky. Place one anywhere inside the map.".into()),
-            ..issue(Level::Warning, "no-sun", "The map has sky but no light_environment, so nothing outdoors is lit by the sky.".into())
+            hint: Some("Fine for a dark map. For daylight or moonlight, place a light_environment anywhere inside the map, or use Map properties > Sun.".into()),
+            ..issue(Level::Info, "no-sun", "No sun: the map has sky but no light_environment, so the sky lights nothing.".into())
         });
     }
 }

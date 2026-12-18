@@ -662,7 +662,12 @@
     "readEntityClasses": "Read {{count}} entity classes from it.",
     "showing500OfNarrow": "Showing 500 of {{count}}. Narrow the search to see the rest.",
     "turnsRoundTheMiddle": "Turns round the middle of what's picked. Z turns it like a compass; turn and move together for a spiral staircase.",
-    "noSunYet": "This map has no sun yet. Save properties to add one with these settings.",
+    "noSunYet": "No sun: the sky won't light anything. Fine for a dark map.",
+    "addDaySun": "Add a day sun",
+    "addMoonlight": "Add moonlight",
+    "addingSun": "Adding…",
+    "addDaySunTip": "A warm, bright sun high in the sky (brightness 200). One undo step.",
+    "addMoonlightTip": "Dim, cool blue moonlight, about a fifth as bright as the day sun, with longer shadows. One undo step.",
     "pickN": "Pick {{n}}",
     "pickName": "Pick {{name}}",
     "removeName": "Remove {{name}}"
