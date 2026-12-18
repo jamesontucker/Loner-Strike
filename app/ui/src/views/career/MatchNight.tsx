@@ -126,7 +126,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
           <h2>{t("week2.night.server")}</h2>
           <div className="wk-con" role="log">
             <div className="sys">{t("week2.night.conVs", { us: c.clan.name, them: clanName(c, n.vs), map: n.map })}</div>
-            <div className="sys">{rulesLine(n)}</div>
+            <div className="sys">{rulesLine(n, c)}</div>
             {/* (the clan's channel under the server's lines, said as such: not server chat; C-025) */}
             {chat.length > 0 && <div className="sys wk-con-chan">{t("week2.night.conChan", { chan: `#${slug(c.clan.name)}` })}</div>}
             {chat.map((m) => (
