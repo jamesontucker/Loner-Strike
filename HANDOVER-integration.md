@@ -15,6 +15,54 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass (the ls_outpost dip, c12 9/10/10 vs feat14 8/8/8, was noise: 8 pairs on the bench, feat14 76 waves vs 461e2e94 70).
+## ls-120r4zp (round 4 batch B18, brain: zombie climbing + the smoke's ZP 4.3 tehina zombie, 2026-12-18 02:57-05:30): ready to merge, nothing installed or pushed
+Brain branch **ls-120r4zp** off ls-120feat14 131ede29 (worktree ~/regamedll-r4zp), tip **de44a0c2** (3 commits, one file:
+cs_bot_ls_zombie.cpp; all Zombie Plague code - s_zpOn; the new hop also skips Zombie Escape). This ledger entry is on app branch
+r4zp-120 (sparse worktree ~/loner-strike-r4zp, ledger only).
+- **Builds** (~/loner-strike-bench/r4zp/ with SHA256SUMS): mp-r4zp-de44a0c2.dll **d4364dca6660052922de425f55a2bf85e39b55731f4a5ed768dcd2041f872ca2**
+  (+ .pdb; PC slot1, MSBuild Release Win32 v143 /m:1 CL_MPCount 2, 0 errors; copy F:\ls-dev\brain-r4zp-de44a0c2.dll/.pdb);
+  cs-r4zp-de44a0c2.so **cdfb3278afcd010420b5559ffc83dc0a9432925f31d0d0c3b16e64b13af86c2e** (testbench_ubuntu, the release Debian 11 image
+  ls-rgd11:outpost, glibc_test rc 0: GLIBC 2.7 / GLIBCXX 3.4.15 / CXXABI 1.3).
+- **U-033 give-up:** LsZpWayLiveFor(me, h, feet) at the stall check (a way this zombie left after missing its foot, or one for where the
+  human no longer stands, doesn't hold its give-up); second foot miss on the same way = that human given up 25 s (StopAttacking, new
+  target); LsZpWay.failedAt - a way three gave up on is searched again 20 s after the third, not at once.
+- **U-086:** per-human last standing feet (ground/ladder, every frame) - mid-jump he's where he jumped from; a way is used only when its
+  goal fits where he stands (2D < 96, -20 < dz < 80); ways, climbers, give-ups and dead teleports reset each round; a way remembers its
+  human's userid (someone new in the slot starts clean).
+- **U-087:** a new search drops everyone off the old way; climbers keep the search they boarded (wayAt) and re-board a new one from where
+  they stand (think and drive both check).
+- **U-088:** teleports only when switched on (SOLID_TRIGGER), not no-clients, master triggered for the asking bot (holdout ways ask with
+  the human bot); a zombie standing ~1.2 s in a teleport's box without being sent drops the way and that teleport is left out 60 s.
+  The drive walks into the box's middle.
+- **U-089:** one new search start a frame; the start's nav Dijkstra stops once every area within 700 of the human is settled or past
+  max(6000, 3 x straight + 2000); slide and ladder-top traces count against the per-frame budget. Polls: most held 5,033 spots (cap 48,000).
+- **Climb test** (zpclimb's kit ported to Linux: ~/r4zp/zrl.py on testbench_ubuntu, hlds_linux 127.0.0.1 -nomaster +sv_lan 1, feat14
+  plugins, the 5 live zm_ navs, stand-in person at the 6 spots/map, all bots zombie, timescale 2, 20 min a run; base = feat14 131ede29's .so
+  side by side; r4zp = ce7c4207 build, 2 runs - the later commits don't touch this path): zombies up to the person
+  | map | zpclimb (PC) | base here | r4zp |
+  |---|---|---|---|
+  | ice_attack3 | 98% | 98% (62/63) | 99% (121/122) |
+  | deko2 | 77% | 79% (22/28) | 75% (49/65) |
+  | silent_hill | 82% | 82% (28/34) | 81% (54/67) |
+  | tehina | 96% | 87% (39/45) | 94% (44/47, 1 run) |
+  | de_dust2 | 100% | 100% (59/59) | 100% (106/106) |
+  | zod_labtest | 43% | 37% (7/19) | 34% (13/38) |
+  deko2/labtest within noise of the same-bench base. **Gaps now give up**: zombie time under deko2's roof (-1200 -612 289) 83% -> 65%,
+  labtest (400 -50 96) 85% -> 78%, (1075 100 324) 84% -> 74% ((750 -300 404) 53% -> 57%); trace: foot give-ups 0 -> 394 (deko2) / 372
+  (labtest), stall give-ups 41 -> 198 / 6 -> 259. Still 0 reaches at those gaps (no body way up exists, as before).
+- **Smoke finding (coordinator, tehina "Sly" 01:34-01:38):** not ZP 4.3 role detection - gm_zpbots syncs roles and the brain chases
+  (92% of zombie samples attacking, "going for them"). Cause: a lone zombie under fire from grouped human bots crawls (ReGameDLL's pain
+  slowdown applies only on the ground; the chase's "duck and push" at < 60 speed ducked it further) and never closes the last 20-40 units
+  on a backpedaling gunner: one sat 48-92 from a human for 30 s, 1,100 HP lost, no infection. ZP 4.3 infections log no "attacked" line,
+  so "0 knife hits" alone doesn't mean no contact. Fix (de44a0c2, in LsZpChase): shot (< 0.8 s) and slowed below 60% speed on the ground
+  with the human seen 40-420 away -> a hop at them, skill-scaled (35-95% of chances, every 0.5-1.5 s), as zombie players jump through the
+  bullets; no duck-and-push while it's only the hits slowing it. Measured (ZP 4.3, 15 bots, no person, 10 min runs side by side):
+  zm_tehina base 33 infections in 28 zombie-min (1.2/min, 0 zombie wins of 10 rounds, 0 knife kills) -> r4zp without the hop 49 in 18
+  (2.7/min, 3 wins) -> **r4zp 96 in 28 (3.4/min, 6 wins of 11, 6 knife kills)**. zm_ice_attack3 (humans camp raised spots; same setup, 1 run): base 39 in 8 zombie-min (5.0/min, 2 zombie wins of 9) -> r4zp 51 (6.5/min, 3 wins). No crash or AMXX error in any run.
+  With the stand-in person too (one 9 min run each): ice_attack3 5.5 vs 5.4 infections/min (no change).
+- Not done: U-033's optional re-search from the asking zombie's own area. The bench tehina needed tm_pine.mdl/tm_pine_ns.mdl (copied
+  from the Mac server backup) - the first r4zp run there died on the missing model, not the brain.
+- Cleanup: S:\ls-agents\r4zp deleted, slot released; bench ~/r4zp (servers, results res/, zrl.py, cmp.py, zpgame.py) kept, nothing running.
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
