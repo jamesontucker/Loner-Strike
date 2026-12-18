@@ -734,6 +734,7 @@
       "walkout": "what's left of the clan is still here. tryouts are open"
     },
     "noShow": "{{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
+    "forfeited": "we left the {{vs}} game twice. league gave it to them {{them}}-{{us}}. not a word about it in here",
     "scrimFellThrough": "the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
     "moveYes": "np, that works for us",
     "moveNo": "can't do that time, half our guys work. play it when it's set",
@@ -4015,7 +4016,9 @@
         "won": "{{us}} : {{them}} against {{vs}} on {{map}}. {{star}} was on fire. Thanks to the {{viewers}} who watched!",
         "wonQuiet": "{{us}} : {{them}} against {{vs}} on {{map}}. {{star}} was on fire. GG!",
         "lost": "Lost {{us}} : {{them}} to {{vs}} on {{map}}. We'll be back.",
-        "tied": "{{us}} : {{them}} against {{vs}} on {{map}}. A draw, but a good one."
+        "tied": "{{us}} : {{them}} against {{vs}} on {{map}}. A draw, but a good one.",
+        "noShow": "Nobody made it to the server against {{vs}}. The league gave it to them {{them}} : {{us}}.",
+        "forfeit": "Forfeit against {{vs}} on {{map}}: we left twice and the league gave it to them {{them}} : {{us}}."
       },
       "vandal": {
         "0": "[{{tag}}] = lucky noobs",

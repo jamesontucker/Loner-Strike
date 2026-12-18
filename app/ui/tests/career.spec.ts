@@ -1012,6 +1012,13 @@ test("Real time: a no-show is a forfeit", async ({ page }) => {
   await expect(page.locator(".career-hero")).toContainText("never played");
   await expect(page.getByRole("heading", { name: "Scoreboard" })).toHaveCount(0);
   await shot(page, "clock-noshow");
+  // the Locker room says it was a no-show, and doesn't talk about a 0:13 as if it was played
+  await tab(page, "Locker room").click();
+  const log = page.locator(".career-irc-log");
+  await expect(log).toContainText("waited 15 minutes on the server. forfeit.");
+  await expect(log).not.toContainText("close enough to hurt");
+  await expect(log).not.toContainText("its ok we all have nights");
+  await shot(page, "locker-noshow");
 });
 
 test("kicking a clan member from the Locker room: how he finds out, then he's back in another clan", async ({ page }) => {

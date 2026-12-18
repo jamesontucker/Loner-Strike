@@ -685,7 +685,8 @@ fn args_for(c: &Career, n: &Night, o: &Outcome, e: &EvSpec, who: &Pick, with: Op
 /// after a scrim, cup or LAN game, and only the room the night has left (story.rs room); then a
 /// little chatter. Returns the events asked.
 pub fn run(c: &mut Career, n: &Night, o: &Outcome) -> Vec<String> {
-    if !AFTER.contains(&n.kind.as_str()) {
+    // (a no-show or a forfeit isn't a night played: nothing to ask about it, story::given)
+    if !AFTER.contains(&n.kind.as_str()) || story::given(o) {
         return vec![];
     }
     let f = facts(c, n, o);

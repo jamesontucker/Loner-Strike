@@ -23,26 +23,7 @@
     },
     "consequences": "standard",
     "created": 1765000000,
-    "events": [
-      {
-        "answer": null,
-        "args": {
-          "name": "Ethan007"
-        },
-        "chan": "ethan",
-        "id": "bench",
-        "night": "w1",
-        "who": "ethan"
-      },
-      {
-        "answer": null,
-        "args": {},
-        "chan": "#clan",
-        "id": "music",
-        "night": "w1",
-        "who": "leek"
-      }
-    ],
+    "events": [],
     "fate": {
       "broke": 0,
       "weeks": 1
@@ -636,63 +617,6 @@
         "n": 17,
         "night": "",
         "who": "sofa"
-      },
-      {
-        "args": {
-          "map": "de_dust2",
-          "them": 13,
-          "us": 0,
-          "vs": "Night Shift"
-        },
-        "chan": "#clan",
-        "key": "irc.matchLost",
-        "n": 18,
-        "night": "w1",
-        "who": "celery"
-      },
-      {
-        "args": {
-          "name": "Ethan007"
-        },
-        "chan": "ethan",
-        "key": "events.bench.say.0",
-        "n": 19,
-        "night": "w1",
-        "who": "ethan"
-      },
-      {
-        "args": {
-          "name": "Ethan007"
-        },
-        "chan": "ethan",
-        "key": "events.bench.say.1",
-        "n": 20,
-        "night": "w1",
-        "who": "ethan"
-      },
-      {
-        "args": {},
-        "chan": "#clan",
-        "key": "events.music.say.0",
-        "n": 21,
-        "night": "w1",
-        "who": "leek"
-      },
-      {
-        "args": {},
-        "chan": "#clan",
-        "key": "events.music.say.1",
-        "n": 22,
-        "night": "w1",
-        "who": "leek"
-      },
-      {
-        "args": {},
-        "chan": "#clan",
-        "key": "events.music.say.2",
-        "n": 23,
-        "night": "w1",
-        "who": "leek"
       },
       {
         "args": {
@@ -2442,7 +2366,7 @@
   "takeover": null,
   "talk": false,
   "tryouts": null,
-  "waiting": 2,
+  "waiting": 0,
   "worlds": {
     "cost": 160,
     "lan": null,

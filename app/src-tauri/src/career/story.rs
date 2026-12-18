@@ -195,12 +195,29 @@ fn nudge(c: &mut Career, who: &str, feel: i8, morale: i8) {
     }
 }
 
+/// A night given to the other clan, not played out: a no-show (nobody on the server at its time,
+/// pace.rs) or a forfeit (left twice on Hardcore, consequences.rs). Its score is the league's, so
+/// nothing is judged from it: no star, no worst, no memories of a 0:13, no deck question.
+pub fn given(o: &Outcome) -> bool {
+    matches!(o.how.as_str(), "noshow" | "forfeit")
+}
+
 /// What the clan says and asks after a night, from what really happened in it
 pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
     let nid = night.id.clone();
     let us = o.score[0];
     let them = o.score[1];
     let vs = c.clan_name(&night.vs);
+    // (a no-show or a forfeit: the channel says that, and only that)
+    if given(o) {
+        if o.how == "noshow" {
+            say(c, "#clan", "*", "irc.noShow", json!({"vs": vs}), &nid);
+        } else {
+            let lead = voice(c, "celery", "lead");
+            say(c, "#clan", &lead, "irc.forfeited", json!({"vs": vs, "us": us, "them": them}), &nid);
+        }
+        return;
+    }
     let bots = our_bots(o);
     let won = us > them;
     let you = o.teams[0].iter().find(|l| l.id == "you").cloned();

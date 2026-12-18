@@ -886,7 +886,8 @@ fn line_of<'a>(o: &'a Outcome, person: &str) -> Option<&'a super::save::Line> {
 /// (`judged`, career_talk_result.txt) and the night's numbers; each one he says something about in
 /// #clan, how he feels about you moves a step, and the moment keeps the outcome for next time.
 pub fn after_night(c: &mut Career, n: &Night, o: &Outcome, judged: &[Judged]) {
-    if !matches!(n.kind.as_str(), "match" | "scrim" | "lan" | "cup") || matches!(o.how.as_str(), "skip" | "watch" | "quick") {
+    // (a no-show or a forfeit wasn't played out either: its moments wait too, story::given)
+    if !matches!(n.kind.as_str(), "match" | "scrim" | "lan" | "cup") || matches!(o.how.as_str(), "skip" | "watch" | "quick") || super::story::given(o) {
         // (nights without you: an agreed ask still played out, the rest waits for a night you play)
         let mut v = list(c);
         for t in v.iter_mut().filter(|t| t.kind == "ask" && for_night(t, n) && o.teams[0].iter().any(|l| l.id == t.who)) {
