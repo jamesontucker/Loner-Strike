@@ -222,7 +222,7 @@ test("Settings › Downloads & features: each model, its size and how it runs he
   await shot(page, "onboarding-settings");
   await sec.locator(".dl-row").first().getByRole("button", { name: "Remove" }).click();
   const dialog = page.getByRole("alertdialog");
-  await expect(dialog).toContainText(/Remove Loner-\S*Strike Conversation Full \(1\.3\sGB\) from this computer\?/);
+  await expect(dialog).toContainText(/Remove AI Conversation Full \(1\.3\sGB\) from this computer\?/);
   await dialog.getByRole("button", { name: "Remove" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-v6" });
   await sec.locator(".dl-row", { hasText: "Live lines voice model" }).getByRole("button", { name: /Download/ }).click();

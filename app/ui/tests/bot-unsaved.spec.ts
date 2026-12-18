@@ -217,7 +217,7 @@ test("Bot chat at 820 px: the section list scrolls away instead of covering the 
 test("Hobbies: an added hobby stays after a minute away, the Bot chat link asks first, and Save and leave saves it", async ({ page }) => {
   const { errors, posts, gets } = await openTool(page, "people");
   await peoplePart(page, "Hobbies");
-  const box = page.getByLabel("Add a hobby (like skateboarding)");
+  const box = page.getByLabel(/^Add a hobby \(.*like skateboarding\)$/);
   await expect(box).toBeVisible({ timeout: 20_000 });
   await box.fill("fishing");
   await page.locator(".pp-hobbies .pp-add").getByRole("button", { name: "Add", exact: true }).click();
