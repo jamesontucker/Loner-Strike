@@ -176,7 +176,7 @@ test("Bot chat: Edit a copy turns the shipped line off and starts yours; another
 
 // ---- Bot people › Hobbies ----------------------------------------------------------------------
 
-async function openHobbies(page: Page, posts: Post[]) {
+async function openHobbies(page: Page, posts: Post[], uses = fx("hobby-uses-wow")) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const status = fx("people-status");
@@ -187,7 +187,7 @@ async function openHobbies(page: Page, posts: Post[]) {
     if (post) posts.push([url.pathname, body]);
     if (url.pathname === "/api/tools/people") return r.fulfill({ json: status });
     if (url.pathname === "/api/tools/people/hobby-words") return r.fulfill({ json: fx(url.searchParams.get("lang") === "de" ? "hobby-words-de" : "hobby-words-en") });
-    if (url.pathname === "/api/tools/people/hobby-uses") return r.fulfill({ json: fx("hobby-uses-wow") });
+    if (url.pathname === "/api/tools/people/hobby-uses") return r.fulfill({ json: uses });
     if (url.pathname === "/api/tools/people/check") return r.fulfill({ json: { problems: [], who: [] } });
     if (url.pathname === "/api/tools/people/save") return r.fulfill({ json: { ok: true, message: "Saved. Used from the next game.", status } });
     return r.fulfill({ json: {} });
@@ -206,7 +206,7 @@ test("Hobbies: add, set how common and who, name it in German, then save", async
   await expect(rows.filter({ hasText: "skateboarding" })).toContainText("bots type “skateboarding”");
   await shots(page, "hobbies");
   // a new one: its id from the name, what bots type the name
-  await page.getByRole("textbox", { name: "Add a hobby (like skateboarding)" }).fill("magic cards");
+  await page.getByRole("textbox", { name: "Add a hobby (its English name, like skateboarding)" }).fill("magic cards");
   await page.getByRole("button", { name: "Add", exact: true }).click();
   await expect(rows).toHaveCount(18);
   const magic = rows.filter({ hasText: "magic cards" });
@@ -258,5 +258,54 @@ test("Hobbies: taking one out says what names it first; renaming Loner-Strike's 
   for (const k of uses.kinds as string[]) expect(saved.people.archetypes.find((a) => a.name === k)!.fixed.some((f) => f.key === "hobby" && f.value === "wow")).toBe(false);
   expect(saved.removedHobbies).toEqual(["wow"]);
   expect(saved.words).toContainEqual({ lang: "en", hobby: "wc3", word: "warcraft" });
+  expect(errors).toEqual([]);
+});
+
+// review r4 B2: a hobby renamed twice before a save is one rename from the id in the file (U-007); the add
+// box is the English name and other languages' words are checked as they're typed, Save off while one is
+// wrong (U-005); taking out one Career players and bot friends are into says so (U-042)
+test("Hobbies: renamed twice is one rename; words checked as typed; Career players and bot friends named", async ({ page }) => {
+  const posts: Post[] = [];
+  const uses = { ...fx("hobby-uses-wow"), kinds: [], pairs: [], named: [], chat: { shipped: { en: 3 }, mine: [], words: [] }, career: ["Celery (Basement Heroes)", "Nap (Basement Heroes)", "Ethan007 (Basement Heroes)"], friends: ["Pip"], builtin: true };
+  const errors = await openHobbies(page, posts, uses);
+  const rows = page.locator(".pp-hob-row");
+  // skate (its own word "skateboarding") -> skating -> boarding
+  for (const [from, to] of [["skateboarding", "skating"], ["skating", "boarding"]]) {
+    await rows.filter({ hasText: `bots type “${from}”` }).getByRole("button", { name: "Rename" }).click();
+    await page.getByRole("textbox", { name: /New name for/ }).fill(to);
+    await page.getByRole("textbox", { name: /New name for/ }).press("Enter");
+    await expect(rows.filter({ hasText: `bots type “${to}”` })).toHaveCount(1);
+  }
+  // German: the add box takes the English name only; a word too long for the game is caught as it's typed
+  await page.getByRole("combobox", { name: "What bots call them in" }).selectOption("de");
+  await expect(page.getByText("New hobbies get their English name here.")).toBeVisible();
+  const add = page.getByRole("textbox", { name: "Add a hobby (its English name, like skateboarding)" });
+  await add.fill("Fußball");
+  await expect(page.getByText("Type its English name here, in plain letters (A to Z).")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Add", exact: true })).toBeDisabled();
+  await add.fill("");
+  const box = rows.filter({ hasText: "bots type “boarding”" }).getByRole("textbox", { name: /in German/ });
+  await box.fill("Ü".repeat(21));
+  await expect(rows.filter({ hasText: "bots type “boarding”" }).locator(".pp-hob-wordwarn")).toContainText("Too long: 42 bytes, the game keeps 40");
+  await expect(box).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByRole("button", { name: "Save", exact: true })).toBeDisabled();
+  await shots(page, "hobbies-word-too-long", ".pp-hob-wordwarn");
+  await box.fill("Ü".repeat(20));
+  await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+  // taking out work: Career's players and a bot friend into it keep it (one of Loner-Strike's own)
+  await rows.filter({ hasText: "bots type “work”" }).getByRole("button", { name: "Remove" }).click();
+  const sheet = page.getByRole("group", { name: /Taking out/ });
+  await expect(sheet).toContainText("3 Career players are into it (Celery (Basement Heroes), Nap (Basement Heroes), and Ethan007 (Basement Heroes))");
+  await expect(sheet).toContainText("1 bot friend is into it (Pip)");
+  await expect(sheet).toContainText("They keep it: the game always knows Loner-Strike's own hobbies.");
+  await expect(sheet).not.toContainText("Nothing names it");
+  await shots(page, "hobby-remove-career", ".pp-hob-remove");
+  await sheet.getByRole("button", { name: "Keep it" }).click();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText("Saved. Used from the next game.")).toBeVisible();
+  const saved = posts.filter(([p]) => p === "/api/tools/people/save").at(-1)![1] as { renamedHobbies: [string, string][]; words: { lang: string; hobby: string; word: string }[]; people: { hobbies: { id: string }[] } };
+  expect(saved.renamedHobbies).toEqual([["skate", "boarding"]]);
+  expect(saved.people.hobbies.map((h) => h.id)).toContain("boarding");
+  expect(saved.words).toContainEqual({ lang: "de", hobby: "boarding", word: "Ü".repeat(20) });
   expect(errors).toEqual([]);
 });

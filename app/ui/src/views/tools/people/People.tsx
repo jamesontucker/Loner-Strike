@@ -14,7 +14,7 @@ import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
 import { checkPeople, exportPeople, importPeople, NO_HOBBY_EDITS, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type HobbyEdits, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
 import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, hobbyLabel, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
-import { hobbyList, Hobbies } from "./Hobbies";
+import { hobbyList, hobbyWordProblems, Hobbies } from "./Hobbies";
 import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { RemembersYou } from "../../botmemory/Detail";
@@ -367,7 +367,7 @@ export default function People() {
     };
   }, [people, nameMatches, names]);
 
-  const errors = problems.filter((p) => p.error);
+  const errors = [...problems.filter((p) => p.error), ...hobbyWordProblems(hobbyEdits)];
 
   if (status.isPending) return <Loading text={tx("readingBots")} />;
   if (status.isError) return <LoadError text={errorText(status.error, tx("couldntReadBotsPeople"))} onRetry={() => status.refetch()} />;
