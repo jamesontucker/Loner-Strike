@@ -334,13 +334,13 @@ function JumpSheet({ onClose, label }: { onClose: () => void; label: string }) {
     acts.push({ id: "act:updates", label: t("jump.updates"), note: t("jump.updatesNote"), side: t("group.app"), run: () => window.dispatchEvent(new CustomEvent("ls-menu", { detail: "updates" })) });
     const actsShown = w.length ? acts.filter((a) => w.every((x) => `${a.label} ${a.note}`.toLowerCase().includes(x))) : [];
     // Settings' parts (U-095: "text size", "backup", "phone"): with the pages, ranked by how well the
-    // name matches (the same name, starts with it, has it, only other words), a part ahead of a page
-    // that matches as well
+    // name matches (the same name, starts with it, has it), a part ahead of a page that matches as
+    // well; a part found only by its other words comes after the pages
     const ql = q.trim().toLowerCase();
     const rank = (label: string) => { const l = label.toLowerCase(); return l === ql ? 0 : l.startsWith(ql) ? 1 : l.includes(ql) ? 2 : 3; };
     const parts = w.length ? settingsParts().filter((p) => w.every((x) => settingsPartWords(p).includes(x))) : [];
     const ranked = [
-      ...parts.map((p, i) => ({ r: rank(p.label()), part: 0, i, it: { id: `set:${p.id}`, label: p.label(), note: tr("nav:section.settings"), side: t("group.app"), run: () => void openSettingsPart(p.id, ask) } as JumpItem })),
+      ...parts.map((p, i) => ({ r: rank(p.label()) < 3 ? rank(p.label()) : 4, part: 0, i, it: { id: `set:${p.id}`, label: p.label(), note: tr("nav:section.settings"), side: t("group.app"), run: () => void openSettingsPart(p.id, ask) } as JumpItem })),
       ...pages.map((it, i) => ({ r: w.length ? rank(it.label) : 0, part: 1, i, it })),
     ].sort((a, b) => a.r - b.r || a.part - b.part || a.i - b.i);
     return [...ranked.map((x) => x.it), ...tabs, ...srv, ...actsShown];

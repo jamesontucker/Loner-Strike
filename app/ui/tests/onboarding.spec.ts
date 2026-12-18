@@ -94,7 +94,7 @@ test("the chooser: one Steam skips the game step; recommended for this computer,
   await page.getByRole("button", { name: "Just play" }).click();
   await expect(page.getByRole("checkbox", { name: "AI Conversation" })).not.toBeChecked();
   await expect(page.locator(".sum-total")).toHaveText(/AI models\s*No AI models/);
-  await expect(page.locator(".sum-voices")).toHaveText(/Bot voices\s*47 MB/);
+  await expect(page.locator(".sum-voices")).toHaveText(/Bot voices\s*47\sMB/);
   expect(errors).toEqual([]);
 });
 

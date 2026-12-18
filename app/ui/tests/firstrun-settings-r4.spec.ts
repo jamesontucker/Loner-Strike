@@ -17,10 +17,12 @@ const CATALOG = [
 const SCAN = { installs: [{ hl: "/fake/hl", kind: "steam", games: [{ id: "cstrike", name: "Counter-Strike 1.6", installed: false, components: [], foreign: false }, { id: "czero", name: "Condition Zero", installed: false, components: [], foreign: false }] }], catalog: CATALOG, native_mac: false };
 const NO_SCAN = { installs: [], catalog: [], native_mac: false };
 
-async function shot(page: Page, name: string) {
+async function shot(page: Page, name: string, part?: ReturnType<Page["locator"]>) {
   if (!process.env.LS_SHOTS) return;
   await page.waitForTimeout(300);
-  await page.screenshot({ path: `${process.env.LS_SHOTS}/r4b15-${name}-${test.info().project.name}.png`, fullPage: true });
+  const path = `${process.env.LS_SHOTS}/r4b15-${name}-${test.info().project.name}.png`;
+  if (part) await part.screenshot({ path });
+  else await page.screenshot({ path, fullPage: true });
 }
 
 /** First run: no game set up yet, so the app opens on setup. */
@@ -77,13 +79,13 @@ test("U-090/U-100: Just play says No AI models, the bot voices are their own lin
   await expect(page.locator(".chooser .ch-plain")).toContainText("Add or remove any later under Library › Mods.");
   // Recommended: the AI models' total leaves the voice pack out; the pack has its own line
   const sum = page.locator(".chooser-sum");
-  await expect(sum.locator(".sum-voices")).toHaveText(/Bot voices\s*47 MB/);
+  await expect(sum.locator(".sum-voices")).toHaveText(/Bot voices\s*47\sMB/);
   await expect(sum.locator(".sum-total")).toContainText("4.2 GB");
   await expect(sum.locator("li", { hasText: "Game modes and add-ons (5)" })).toContainText("~85 MB");
   await page.getByRole("button", { name: "Just play" }).click();
   await expect(page.locator(".chooser-how")).toContainText("No AI models.");
   await expect(sum.locator(".sum-total")).toHaveText(/AI models\s*No AI models/);
-  await expect(sum.locator(".sum-voices")).toHaveText(/Bot voices\s*47 MB/);
+  await expect(sum.locator(".sum-voices")).toHaveText(/Bot voices\s*47\sMB/);
   await expect(sum).toContainText("The bot voices keep downloading after that");
   await expect(sum).not.toContainText("The AI models keep downloading");
   await shot(page, "setup-just-play");
@@ -203,8 +205,13 @@ test("U-095: Jump to finds Settings' parts by name and by the words people use",
     await page.keyboard.press("Escape");
     await expect(sheet).toHaveCount(0);
   }
+  // a part found only by its other words comes after the pages ("forget": Bots › Memory first)
+  let sheet = await jump("forget");
+  await expect(first(sheet)).toContainText("Bot memory");
+  await expect(sheet.getByRole("option", { name: /^Privacy · Settings/ })).toHaveCount(1);
+  await page.keyboard.press("Escape");
   // downloads: Settings' Downloads & features, first
-  let sheet = await jump("downloads");
+  sheet = await jump("downloads");
   await expect(first(sheet)).toContainText("Downloads & features · Settings");
   await shot(page, "jump-downloads");
   await page.keyboard.press("Escape");
@@ -225,9 +232,9 @@ test("U-092/U-093: Settings › Overlay without a career, and the in-game menu s
   await expect(ov).toContainText("Open the overlay on your phone: turn on phone access in Use on your phone below, then scan its QR code.");
   const menu = ov.getByRole("switch", { name: "Open the in-game menu instead of the overlay" });
   await expect(menu).toHaveAttribute("aria-checked", "true");
-  await expect(ov).toContainText("When this is on, the overlay key (F9) and /overlay open Loner-Strike's numbered menu in the game, not the overlay window.");
+  await expect(ov).toContainText(/For true fullscreen, where the overlay window can't show\. When this is on, the overlay key \(F9\) and \/overlay open Loner-.?Strike's numbered menu in the game, not the overlay window\./);
   await expect(ov.locator(".overlay-key-menu")).toHaveText("The in-game menu is on, so this key opens the menu.");
-  await shot(page, "settings-overlay-nocareer");
+  await shot(page, "settings-overlay-nocareer", ov);
   await menu.click();
   await expect(menu).toHaveAttribute("aria-checked", "false");
   await expect(ov.locator(".overlay-key-menu")).toHaveCount(0);
@@ -244,14 +251,15 @@ test("U-092: with a career, What it looks like and its note are there", async ({
 });
 
 test("U-102: Downloads & features names the place once, as a link to it", async ({ page }) => {
-  const { errors } = await app(page, "settings");
+  const { errors } = await app(page, "settings", { "/api/features": features() });
   const sec = page.locator("#settings-downloads");
   await expect(sec).toContainText("Switch them on or off and change their settings in Play › Bots › AI & voice.");
   await expect(sec).not.toContainText("AI & voice. Bots › AI & voice");
-  await sec.scrollIntoViewIfNeeded();
+  await sec.getByRole("button", { name: "Play › Bots › AI & voice" }).scrollIntoViewIfNeeded();
   await shot(page, "settings-downloads");
   await sec.getByRole("button", { name: "Play › Bots › AI & voice" }).click();
-  await expect(page.getByRole("tab", { name: "AI & voice" })).toHaveAttribute("aria-selected", "true");
+  // (the Bots page's chunk: slow the first time a cold Vite serves it)
+  await expect(page.getByRole("tab", { name: "AI & voice" })).toHaveAttribute("aria-selected", "true", { timeout: 15_000 });
   expect(errors).toEqual([]);
 });
 
