@@ -5229,3 +5229,57 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
 - **1.1.0:** has no ZE mode and no gm_zpbots; its zombie (4.3) and zp5 are healed by Game_Commencing when bots join both
   sides, and zp50_gamemodes/zombie_plague40 round-start code is the same. So 1.1.0 likely does not have this stall in normal
   play; the Discord "broken" report needs its own look.
+## Racing M-004 round 2 (race agent, 2026-12-18 11:00-13:50): the whole kart course, past the jump, to the real finish
+Brain **ls-120race 5f3a088a** (ls-120r5 913a09d0 merged in at e1fa8794: r4 + surf) + race-120 c3ba37d73 (nav tools) + bf7de205a (gate).
+**What was wrong.** Round 1's race ended at the line before he/ka_kart-race's kart jump because the pack's navs stop at the ramp's
+lip. The pool below is ~24 units deep: landing in it is the course. After it come the corridor, the room, the track over the lava
+and the map's real finish pad (end_scene's trigger_multiple; the map kills everyone 7 s after the winner: one finisher a round).
+**Nav (NOT uploaded; needs the user's OK).** race-120 scripts/nav/kart_race_lower.sh: flood.py from the ramp's end (LIMIT box),
+floodcut.py leaves out the pits and the lava, navmerge adds 1076 areas to the live navs (old areas unchanged) and links the lip's
+drop into the pool; .lsv rebuilt by the brain. Karts to the real pad: 32924 units over 38 checkpoints (was 22910). Staged in
+~/loner-strike-sim/navpack-kart-20261218 (README, sha256s) + navpack/fixes/. Upload folder ~/loner-strike-sim/navpack-kart-upload-20261218,
+built on the CURRENT live pack (list.json a53d39eff72a, 144 maps, surf's entries + .lss): surf-120's r2-navs.sh --dry-run shows
+he/ka .nav + .lsv + list.json up, 286 unchanged, 0 deletes. **Upload only with surf-120's r2-navs.sh** (older copies delete surf's
+.lss). A first staging from the 142-map mirror would have deleted surf's 6 files; kept unused as ...-STALE-pre-surf (safe to delete).
+**Brain (each change has a bot_ls_race_off bit; 0 = all on):** 4ba11b05 kart jumps: lined up and on the gas off a lip, straight in
+the air (64); the finish can be the very end's small trigger, won by getting in it. bca28835 jumps counted (ls_ride stats).
+d342751d an open edge ahead eased away from (128); a racer in a pit with no way out restarts after a few seconds (kill; 256).
+5d471862 a kart's half-width off walls and drops (512); no checkpoint where a jump lands. 42e3084e df586a91 e450c654 ecfbae8d
+dd511709: what is a jump, an edge (a 48+ step: the ring lane's lip) and the air. a32bdadc a jump's landing with someone stopped
+in it waited for at the top; no backing up just after landing (1024). 06d80a2a + 5f3a088a a kart hung on a seam or lip (three
+tries, gas and back, never 16 units from where it stuck, no kart against it) is left at once for another (4096); a kart nobody
+could get into, or hung, is passed over by everyone for a minute (2048).
+**Build:** testbench_ubuntu ~/race/bld.sh n17 (ls-rgd11:outpost, glibc_test rc 0), 5.30.0.2550-dev: cs-race.so
+a204330ff94658fb3ae624ca68b0f962eb2f3c282bfb24be221faea376fde9ef in ~/loner-strike-bench/racebrain with gm_race.amxx (unchanged
+from round 1), SHA256SUMS and the analysis scripts. **No Windows dll:** build ls-120race 5f3a088a on the PC the usual way.
+**Measured (testbench_ubuntu, -nomaster +sv_lan 1 127.0.0.1, 10 bots, 360 s runs; ~/race/racepool.py, jumpok.py, ringjam.py,
+jamspots.py, holds.py, race-gate.py; results ~/race/res/H_* final, F_* = a32bdadc on r4, j6_* = dd511709):**
+| | before (r4 brain, live nav, early finish) | after: 5f3a088a on r5, new nav, real finish (4 runs a map) |
+|---|---|---|
+| he: course reached, median / mean | 6% / 34% | 86% / 80% |
+| he: checkpoints per bot-round, median | 1 of 18 | 32 of 38 |
+| he: rounds with a finish | 6/6 at the early line | 8/8 at the real pad |
+| he: stuck bot-seconds (zz_reg) | 30.3% | 1.9% |
+| he: winner | 125 s (22.9k-unit course) | 160 s (32.9k) |
+| ka: course reached, median / mean | 4% / - | 86% / 78% |
+| ka: stuck bot-seconds | 33% | 4.4% |
+| ka: rounds with a finish / winner | - / 162 s | 6/6 / 164 s |
+| jumps landed at the wheel (he / ka) | no jump | 61/61 / 63/65 |
+| out of the pool by its east exit in 30 s | - | 93% (53/57) / 88% (51/58) |
+race-gate.py: all 8 runs PASS. No crash, no fatal in any log.
+**The ring's straight** (the narrow raised lane at y -762 beside the valley; ringjam.py: a racer there that moved < 100 units a
+poll for 15 s+; not "no checkpoint", which a racer re-driving it after a pit restart also shows): jams a run n12 2.5, n13 0.8,
+n14 (48-step edge) 0 (4 runs), n15 0.4 (8), **final 0.25 (8)**. The spread-out jam along the lane is gone; what was left is one
+spot, the lane's west start (-1440 -790, where the lip begins and the way from cp3 crosses it): a kart hung on the seam. Those are
+now left in ~8 s for another kart instead of 20-27 s.
+**Other repeat spot (same fix):** the trapdoor (trap_dr1, a func_door over a water pit) in the connector at cp 18 (-512 -3328) has no
+nav on it; the way runs down 50-unit strips beside it and karts hung on its edges: n15 8 jams / 114 s held in 8 runs, final 2 / 56 s.
+**Mixed / watch:** ka's stuck share 4.4% vs n15's 2.9% and 6 rounds in 4 runs vs 8, mostly one racer in H_ka_1 failing to get into
+karts 13 times (start room, "17 too high": standing on a kart's hull, not in its seat). That boarding failure is the next root cause
+(cs_bot_ls_ride.cpp P_GETIN: a bot over the controls but on the hull never steps down into the seat); not fixed this round.
+A first try of the shunning (06d80a2a, one kart per bot) made it worse (n16: 34 failed get-ins in one run, two tilted karts tried
+in turn); 5f3a088a makes it everyone's and the hung test strict.
+**Gate:** race-gate.py --min-finishers default 0.1 (bf7de205a): these maps allow one finisher a round, so 0.2 failed every
+real-finish run. 0.1 is exactly one finisher in 10 bots: a 10-bot run with a round nobody finished fails it.
+**Left:** the nav upload (user's OK; surf-120's r2-navs.sh); the Windows dll; the hull boarding failure above; a person to watch a
+he_kart-race race to the end (jump, pool, lava track, pad).
