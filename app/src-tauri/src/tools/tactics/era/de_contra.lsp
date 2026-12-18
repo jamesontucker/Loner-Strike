@@ -402,7 +402,7 @@ stop -1050 1000 -292
 stop -1486 926 -256
 stop -1450 600 -232 do=hold on=contact throw=he
 post -1486 926 -256
-plan ct when=broke buy=save id=contra-era-cteco src=era-style era=2005-2007 conf=inferred name=Era-style: eco stack B
+plan ct when=broke buy=save id=contra-era-cteco src=era-style era=2005-2007 conf=inferred often=rarely name=Era-style: eco stack B
 group 3 gun=save name=B, HEs
 stop 100 1150 -340
 stop -650 1150 -340
