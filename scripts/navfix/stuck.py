@@ -13,7 +13,7 @@ for ln in open(sys.argv[1], encoding='latin-1', errors='replace'):
 spots = []
 if len(sys.argv) > 2:
     for r in json.load(open(sys.argv[2])):
-        if r['kind'] == 'none': spots.append(r['pa'])
+        if r['kind'] in ('none', 'fall-deadly'): spots.append(r['pa'])
 stuck = near = alive = 0.0
 for i, rs in rows.items():
     rs.sort()

@@ -231,10 +231,16 @@ ice_attack3 203 -> 206. Navs learn a little differently run to run (doors, break
 | ze_mario_tower_lg | 245 | 161 | 161 | 0 | 22 | ladder 43, mover 1, teleport 18 | 16 |
 | **141 maps (19 with any)** | 532 | 217 | **211** | 6 | 100 | | 78 |
 
-The other 122 maps have none. The 6 kept on ze_blackmesa_cave: its pool floor (area 2) lies under a func_wall slab (top 1104)
-the nav has almost no areas on (71 of 816 spots); 38 links drop into the pool area and these 6 climb out, and together they
-stand for walking across the slab. Taken out, the humans lasted 264 s a round against 357 - so they stay
-(scripts/navfix/keep/ze_blackmesa_cave.txt) until the slab gets areas of its own. In Zombie Escape the brain already cuts most
+The other maps have none. ze_blackmesa_cave's pool: its floor (area 2, 928) lies under a func_wall grate (x 1302..1888,
+y -3853..-3020, 1088..1104, drawn alpha-tested). The grate is mostly holes (16% of it solid, the bars and frame), so a player
+falls through into the water and climbs out onto a bar or the frame: the 6 links out of the pool are real swim-outs. They
+first read as none because the face to climb against was looked for only in the world and only under the surface; a bar is a
+brush entity and its face is at the waist of a swimmer (8 over the surface). With both looked at they're `water` and stay -
+taken out, the humans lasted 264 s a round against 357. The learner had the same blind spot: its fixed version refused the
+swim-outs (a fresh learn's pool had 62 links in and none out); its water check now sees entity faces at the waist, and a
+learn makes the way out again (below). The learner also now takes a brush entity's top for ground where a line passes it and a
+crouched body doesn't (a grate's bars: the compile tools leave {-textures out of the point hull), so the bars get areas.
+In Zombie Escape the brain already cuts most
 of these at load (ZeCutClimbs, links up more than 132 a hull can't climb): jurassicpark4 14 cut at load before, 4 after - the
 same nav in play; mario 204 -> 49 (2 left by ZE's cut, #84 -> #3991/#3995, 176 up off a platform's edge, now out too);
 keep_surviving 14 -> 0 (5 left by ZE's cut now out). Outside ZE nothing cut them.
