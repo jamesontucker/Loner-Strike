@@ -80,7 +80,8 @@ Conditions, space separated (all must hold; more of them = more specific = chose
   seconds), `!once=map` (or `!once=session`), `!set=name/120` (raise a flag for 120 s that `flag=name` can check)
 
 Text: placeholders {name} {other} {map} {place} {weapon} {hs} {carrier} {us} {them} {diff}
-{timeleft} {nextmap} {tag} {hobby}; inline choices {nice|ns|good one}; `@` at the start =
+{timeleft} {nextmap} {tag} {hobby} (the hobby the line's `hobby=` names, else one of the bot's two at
+random); inline choices {nice|ns|good one}; `@` at the start =
 team chat; ` >tag` at the end asks the one it's about (or another bot) for a reply from
 [r_tag]. Plain ASCII, no | outside {a|b}, under 100 characters (aim for under 40).
 
@@ -109,8 +110,11 @@ over it. gm_botchat reads it after its own files (at every map change, and on `g
   ` >mytag`) works.
 - **`[_off]`** turns Loner-Strike's lines off before yours are read: `section|conditions|text` the line
   written exactly so (as the shipped file has it), `section` alone every shipped line of that section (only
-  yours are said there then). A line an update has changed isn't matched any more and is said again; the
-  page tells you. To change one of Loner-Strike's lines, turn it off and add your own.
+  yours are said there then). In a language's own file, `section` alone also keeps English out of it: bots
+  typing that language say only your lines there, and nothing when none of yours fit (a single line turned
+  off still lets English stand in when nothing else in the language fits). A line an update has changed isn't
+  matched any more and is said again; the page tells you. To change one of Loner-Strike's lines, turn it off
+  and add your own.
 - **`[_hobby]`** is what bots call a hobby in that language for `{hobby}` (people.ini's `[hobbies]`;
   docs/bot-people.md, Hobbies): `*|id=word`. Yours win over Loner-Strike's (`style.ini`'s `[_hobby]`); in
   English there's no shipped one, so a hobby is its id until you name it.

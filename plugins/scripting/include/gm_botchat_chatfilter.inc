@@ -5,8 +5,9 @@
  * with the rules of the app's AI reply filter (app/src-tauri/src/smartchat/wordlist.rs), under the game's own English
  * policy:
  *   [slur]     always blocked, as the always-banned regexes (banned_said: cat "slur")
- *   [selfharm] "kill yourself", "go die": as English "kys" (self_harm), blocked unless harsh - rude on and the person
- *              doesn't sound down (banned_said: cat "self_harm"; the app gets the same as "harsh_ok")
+ *   [selfharm] "kill yourself", "go die": as English "kys" (self_harm), blocked unless harsh_ok() - rude on, a lobby
+ *              that isn't friendly or a LAN party, and the person doesn't sound down (banned_said: cat "self_harm";
+ *              the app gets the same as "harsh_ok")
  *   [seek]     a bot asking for a picture, where someone lives, their number, real name or school, socials, to meet:
  *              always blocked, as English's "seek" / "real_life" regexes (banned_said: cat "seek"); the app the same
  *   [insult]   blocked with "Bots can be rude" off (or a friendly lobby, or someone who sounds down), as g_RxInsult

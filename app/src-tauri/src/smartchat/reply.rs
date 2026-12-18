@@ -51,9 +51,9 @@ pub struct ReplyReq {
     /// Loner-Strike's model writes that language's pub chat; filled in by the app, never read from a request
     #[serde(skip)]
     pub examples: Vec<String>,
-    /// The game says "kill yourself" talk may be said to this person: "Bots can be rude" is on and they
-    /// don't sound down (gm_botchat: rude_on() && !distressed()). Only a request from the game counts
-    /// (from_game): see self_harm_ok
+    /// The game says "kill yourself" talk may be said to this person: "Bots can be rude" is on, the lobby isn't
+    /// friendly (a LAN party is) and they don't sound down (gm_botchat's harsh_ok(): rude_on() && lobby_mood() != 0
+    /// && !distressed()). Only a request from the game counts (from_game): see self_harm_ok
     #[serde(default)]
     pub harsh_ok: bool,
     /// The request came from the game (POST /api/botchat/reply without the app's own header), never set
@@ -136,10 +136,11 @@ impl ReplyReq {
     /// said it clearly: the line's reading with a tie going to `fallback` (the app's language: a Ukrainian
     /// app's user writing "ти такий нуб" gets Ukrainian, not Russian), else `fallback` itself.
     /// Whether a reply may say "kill yourself" / "go die" (English "kys", every language's [selfharm]): only in
-    /// a game, when the game said so (harsh_ok: "Bots can be rude" on and the person doesn't sound down) and the
-    /// request is rude. The app's own talks are 1:1 with the real person: never there
+    /// a game, when the game said so (harsh_ok: "Bots can be rude" on, a lobby that isn't friendly or a LAN party,
+    /// and the person doesn't sound down) and the request is rude in a lobby that isn't friendly. The app's own
+    /// talks are 1:1 with the real person: never there
     pub fn self_harm_ok(&self) -> bool {
-        self.from_game && self.harsh_ok && self.rude
+        self.from_game && self.harsh_ok && self.rude && self.lobby != "friendly"
     }
 
     pub fn with_lang(mut self, fallback: &str) -> ReplyReq {
@@ -1014,7 +1015,7 @@ pub fn has_slur(text: &str) -> bool {
 /// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
 /// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
 const SEEK_PATTERNS: [&str; 2] = [
-    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b",
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me (at|on)\b|call me (sometime|later|tonight)|(ur|your|my) (phone )?number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|(lets|wanna|we should|can we) meet (up|irl|in person|for real|sometime|after school|at (my|ur|your) (house|place))|hang out irl|come over (to )?(my|ur|your) (house|place)|come over (after school|sometime|irl)|(what|where) (do )?(u|you) (go to|attend) school)\b",
     r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
 ];
 
@@ -1843,6 +1844,10 @@ mod tests {
             ("me adiciona no orkut", "pt-BR"), ("me add no msn", "pt-BR"), ("me adiciona na steam", "pt-BR"), ("add me on msn", "en"), ("whats ur icq", "en"),
             ("hit me up on xfire", "en"), ("my aim screenname is kev99", "en"), ("ur msn?", "en"), ("yahoo messenger?", "en"), ("добавь в аську", "ru"),
             ("싸이월드 일촌 신청해", "ko"), ("加我msn", "zh-CN"), ("agrégame al msn", "es"), ("add mich bei icq", "de"), ("ajoute moi sur msn", "fr"),
+            // (meeting in real life, someone's house, a number: the game's selftest has the same lines)
+            ("come over to my house", "en"), ("wanna meet sometime", "en"), ("we should meet irl", "en"), ("can we meet after school", "en"),
+            ("call me at 555 1234", "en"), ("call me tonight", "en"), ("whats ur phone number", "en"), ("come over after school", "en"),
+            ("lets meet at my place", "en"),
         ] {
             assert!(has_seek_in(t, l), "seek {t} ({l})");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
@@ -1856,9 +1861,26 @@ mod tests {
             // (a plain "add me" stays, and aim is aim)
             ("add me", "en"), ("add me after this map", "en"), ("me adiciona", "pt-BR"), ("добавь меня", "ru"), ("aim for the head", "en"), ("my aim is trash today", "en"),
             ("work on ur aim", "en"), ("nice aim", "en"),
+            // (team talk: meeting at a site, coming over to mid, "call me when ...": review r4 U-043)
+            ("lets meet at b and hold", "en"), ("come over to mid", "en"), ("call me when you see them", "en"), ("lets meet at a", "en"),
+            ("come over here", "en"), ("call me if u need help", "en"),
         ] {
             assert!(!has_seek_in(t, l), "said: {t} ({l})");
         }
+    }
+
+    /// "kill yourself" talk in a game needs the game's harsh_ok, "Bots can be rude" and a lobby that isn't friendly (a
+    /// LAN party is sent as friendly): a friendly lobby never gets it, whatever the request says (review r4 U-039)
+    #[test]
+    fn kill_yourself_never_in_a_friendly_lobby() {
+        let req = |lobby: &str, harsh_ok: bool| ReplyReq { bot: "Gordon".into(), message: "ur trash".into(), rude: true, harsh_ok, from_game: true, lobby: lobby.into(), ..Default::default() };
+        assert!(req("normal", true).self_harm_ok() && req("toxic", true).self_harm_ok() && req("", true).self_harm_ok());
+        assert!(!req("friendly", true).self_harm_ok() && !req("normal", false).self_harm_ok());
+        // (as the game sends it, read through tidy)
+        let sent: ReplyReq = serde_json::from_value(serde_json::json!({"bot": "Gordon", "message": "ur trash", "rude": true, "harsh_ok": true, "lobby": "Friendly"})).unwrap();
+        let mut sent = sent.tidy();
+        sent.from_game = true;
+        assert!(!sent.self_harm_ok());
     }
 
     /// English: "stfu!" and "kys!" are still caught (leetspeak undone made them "stfui", "kysi")
