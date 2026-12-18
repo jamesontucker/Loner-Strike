@@ -251,7 +251,10 @@ test("a stopped night goes on from its last round, or starts over", async ({ pag
   await open(page, { section: "career", handle: c.handle });
   const night = page.locator(".career-night").first();
   await expect(night).toContainText("Stopped after round 7");
-  await expect(night).toContainText("Close the game first");
+  // (U-062: the pause in Career's words, with the button and the round; never "map simulator")
+  await expect(night).toContainText("Paused: you opened Counter-Strike");
+  await expect(night).toContainText("press Let bots play: bots go on from round 8");
+  await expect(night).not.toContainText("map simulator");
   await shot(page, "stopped");
   await night.getByRole("button", { name: "Go on: play" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
@@ -905,7 +908,11 @@ test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standa
   await expect(m.locator("h1")).toHaveText("Basement Heroes");
   await expect(m).toContainText("Three of the four who played with you left in one off-season.");
   await expect(m.locator(".career-memorial-record")).toContainText("Seasons");
-  await expect(m.locator(".career-memorial-moments")).toContainText("16 - 14 against Dial-Up Demons on de_inferno");
+  // (U-067: the Hall of Fame's look: the crest greyed, the five with portraits, numbered moments)
+  await expect(m.locator(".career-memorial-hero .rooms-gs")).toHaveCount(1);
+  await expect(m.locator(".rooms-five li")).toHaveCount(6);
+  await expect(m.locator(".rooms-moments")).toContainText("16 - 14 against Dial-Up Demons on de_inferno");
+  await expect(m.locator(".rooms-moments .rooms-pin").first()).toHaveText("1");
   await expect(page.locator(".career-menu")).toHaveCount(0);
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-memorial");
@@ -1215,7 +1222,8 @@ test("practice: what they know, a practice match on, the plans on the result", a
   const c = career(VIEWS(), "practice");
   await open(page, { section: "career", handle: c.handle });
   const night = page.locator(".career-night.next").first();
-  await expect(night).toContainText("12 rounds, all played, against Your rival.");
+  // (U-063: a sentence that names who you play and how they play)
+  await expect(night).toContainText("12 rounds, all played: Sauna Rush playing like your rival, Night Shift.");
   await expect(night.getByRole("button", { name: "Call it off" })).toBeVisible();
   await tab(page, "Practice").click();
   const table = page.getByRole("table", { name: "How well they know each plan" });

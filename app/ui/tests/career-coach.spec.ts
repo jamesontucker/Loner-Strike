@@ -128,6 +128,39 @@ test("with AI Conversation the coach says his notes in his own words, the writte
   await shot(page, "result-words");
 });
 
+test("the coach's own words stay with their night: another night under Other nights shows its own notes (U-058)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ls.career.tab", "result"));
+  const f = fakes("after-match", { talk: true });
+  const scrim = f.view.career.nights.find((n) => n.id === "scrim1")!;
+  scrim.result!.coach = [{ kind: "keep", key: "coach.keepPlan", args: { plan: "Rush B", won: 3, of: 4 }, rounds: [1, 2, 5], replay: null }];
+  // (the model says w1's notes; scrim1's it can't: nothing said, so a later look asks again)
+  const handle = f.handle;
+  f.handle = (path: string, post: boolean, body: unknown) => {
+    if (path.endsWith("/coach-say") && (body as { night: string }).night === "scrim1") {
+      f.posts.push([path, body]);
+      return { ok: true, talk: true, said: [null] };
+    }
+    return handle(path, post, body);
+  };
+  await open(page, { section: "career", handle: (p, post, body) => f.handle(p, post, body) });
+  const notes = page.locator(".wk-coach-box .wk-coach li");
+  await expect(notes.nth(0)).toContainText("Split A is our bread and butter.");
+  const chips = page.locator(".wk-other-results");
+  await chips.getByRole("button", { name: /Sauna Rush/ }).click();
+  await expect(notes).toHaveCount(1);
+  await expect(notes.nth(0)).toContainText("Rush B won 3 of 4 rounds. Keep calling it.");
+  await expect(page.locator(".wk-coach-box")).not.toContainText("bread and butter");
+  await expect.poll(() => f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "scrim1").length).toBe(1);
+  // back to the match night: its words again, from the first answer (asked once)
+  await chips.getByRole("button", { name: /Night Shift/ }).click();
+  await expect(notes.nth(0)).toContainText("Split A is our bread and butter.");
+  expect(f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "w1").length).toBe(1);
+  // and the scrim again: nothing was said last time, so it's asked again
+  await chips.getByRole("button", { name: /Sauna Rush/ }).click();
+  await expect.poll(() => f.posts.filter(([p, b]) => p.endsWith("/coach-say") && (b as { night: string }).night === "scrim1").length).toBe(2);
+  await expect(page.locator(".wk-coach-box")).not.toContainText("bread and butter");
+});
+
 test("half-time: the match page shows the coach's notes from the first half", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.tab", "night"));
   const f = fakes("calling", { half: true });

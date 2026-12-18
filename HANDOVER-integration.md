@@ -7,6 +7,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 **careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
 "Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
 drop careerflow2's `watching` ref and `watchesOther`.
+**After careerflow2 merges (from r4b9):** MatchNight.tsx's sys line `rulesLine(n)` (about line 124) becomes `rulesLine(n, c)`.
+**Gates (from r4b12):** add `python3 scripts/i18n-keys-check.py` to the i18n checks; run editor-compile-101, community-maps, coverage-map, parity.
 ## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
 Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
 no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
@@ -89,6 +91,41 @@ public/fonts/counter-strike-hyphen.ttf, new tests/global-look.spec.ts + global-l
   no-game Rules and Bots.
 - Note: my first runs used the Edge channel + F:\ls-dev\pw-wk before the coordinator's no-Edge rule; everything above was rerun on
   headless Chromium + WebKit. Some of my processes were killed by r4b1's cleanup at ~03:28; the affected capture was redone.
+## r4b9-120 (review 4 batch 9 agent, 2026-12-18 03:00-04:00): Career other pages, ready to merge, nothing installed or pushed
+Branch **r4b9-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b9), code commit **4e8a3d7ba**. Findings U-058, U-059, U-062,
+U-063, U-065, U-066, U-067 (REVIEW-2.0-r4.md B9). **U-056 skipped:** same root cause as careerflow2-120's C-016 ({{league}} in
+league2.past.founded, rooms.newc.worldTextYear / pastNone, pastKit and NewCareer's startLeague), already fixed there.
+- U-058 coachLive.tsx useCoachWords: cache key = career:night:part:notesTag(notes) (a replayed night / another half asks again);
+  an answer with nothing said is dropped so a later look asks again; onSaid([]) whenever the key changes (Coach and useHalfView);
+  ResultPage `<Coach key={n.id}>`.
+- U-059 live.noRecorder: "couldn't add its match recorder" + the real next step (the next night retries recorder_in_game; Mods >
+  Repair Loner-Strike puts AMX Mod X's compiler back). career-live spec updated.
+- U-062 tools/health.rs: Busy {Game, Server} + busy_words(Tools | Career | YourNight). A Career run stopped for the game or a server
+  sets Run.busy ("game"/"server"); crash.rs gather_server reads it, classify -> quit/busy_game|busy_server, words() and stops.tsx
+  say "Paused: you opened Counter-Strike ... Close the game and press Let bots play: bots go on from round 8. Or press Go on: play
+  ..." (the note isn't suffixed with the raw reason). start_career answers in Career words; **career/mod.rs skip_now (one line)**
+  starts through new start_your_night ("Counter-Strike is open. Close it, then press Let bots play."). Tools keeps "map simulator".
+  New en server.json keys tools.health.{careerBusyGame,careerBusyServer,yourNightBusyGame,yourNightBusyServer}. stopped.json and
+  hardcore-warn.json fixtures carry the busy stop (career_ui_fixtures generator in mod.rs tests makes the same).
+- U-063 parts.tsx sparLine/rulesLine(n, c?): practice.sparRules "{{rounds}} rounds, all played: {{line}}." with practice.sparLine.*
+  ("Sauna Rush playing like your rival, Night Shift."); Week.tsx:290, MatchNight.tsx:107 and PracticeTab pass the career.
+  **MatchNight.tsx:124 (the console's sys line) left as rulesLine(n)** to avoid a conflict with careerflow2-120's edit right under
+  it: after both are in, change it to rulesLine(n, c) (without c it says "the sparring clan").
+- U-065 CoopHost useHost: {v, err, load}; error + Try again (BusyButton "Trying…") instead of a spinner; the 5 s poll stays.
+  coop.json tryAgain/trying.
+- U-066 NewCareer Sec n optional, step 3's four sections unnumbered; rooms.newc.quick.results = "Consequences".
+- U-067 parts.tsx MemorialBody (rooms-five + rooms-moments), used by Careers.tsx MemorialCard and MemorialPage; greyed Crest 96 in the
+  hero (career.css .career-memorial-crest; the unused .career-memorial-players/moments rule removed).
+- **Tests (PC S:\ls-agents\r4b9, slot1, -j 2, below normal):** career::crash:: 11/11 (busy classify, gather_server, words),
+  tools::health::tests::busy_words_for_career_and_tools 1/1. tsc 0. Playwright (vite fakes, Edge 1440 + WebKit 1440):
+  career-coach + career-coop + career-rooms 56 (55 + the coach-map first test, which timed out only as the first test on a cold
+  vite and passed 4/4 on rerun), career.spec + career-live targeted 16/16; new specs: coach words per night (U-058), co-op error +
+  Try again (U-065), step 3 unnumbered + quick "Consequences" (U-066), memorial look (U-067), stopped-night words (U-062),
+  practice line (U-063), no gm_simrec (U-059). Screenshots checked: stopped night, co-op error, step 3, memorial, Hall card.
+  i18n-rust: my keys match (the script's other diffs - badRegion(s), lanField, notQualified - predate this branch).
+  After the last test run the two Busy::Server messages switched from \u{201c} escapes to the literal quotes (same text) so
+  i18n-rust extracts them as in server.json; not re-run in cargo.
+- Merge check (git merge-tree): clean with careerflow-120, careerflow2-120 and every r4bN-120 with commits at 04:00.
 
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;

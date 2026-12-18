@@ -329,7 +329,8 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-memorial-record .panel { display: flex; flex-direction: column; gap: 2px; }
 .career-memorial-record span { color: var(--bone-dim); font-size: 13px; }
 .career-memorial-record b { color: var(--signal); font-size: 20px; }
-.career-memorial-players, .career-memorial-moments { margin: 0; padding-left: 18px; line-height: 1.6; }
+/* (U-067: the crest greyed above the name; the five and the moments as the Hall of Fame's memorial: parts.tsx MemorialBody) */
+.career-memorial-crest { display: block; margin: 0 auto 10px; }
 .career-memorial-choice { border-left: 4px solid var(--signal); }
 .career-first-fate .career-warn { margin: 8px 0 0; }
 .career-memorial-choice .row { margin: 4px 0 10px; }

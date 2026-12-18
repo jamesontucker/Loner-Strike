@@ -993,6 +993,10 @@ struct Run {
     /// (CAREER_WATCH), and the speed it plays at now (None: not a Career match)
     slow_secs: u64,
     speed: Option<f32>,
+    /// a Career match stopped because you opened the game ("game") or started one of your
+    /// servers ("server"): its stop says so (career/crash.rs)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    busy: Option<&'static str>,
 }
 
 impl Run {
@@ -1026,13 +1030,52 @@ fn user_busy() -> Option<String> {
 
 /// The same, for a co-op Career night: the host's game joins that server, so it may run
 fn user_busy_with(game_ok: bool) -> Option<String> {
+    busy_kind(game_ok).map(|b| busy_words(&b, Words::Tools))
+}
+
+/// What keeps the hidden server from running now (U-062: Career says it in its own words)
+enum Busy {
+    /// the game is open
+    Game,
+    /// one of your servers on this computer is running (its name)
+    Server(String),
+}
+
+impl Busy {
+    /// the key a Career stop keeps (crash.rs gather_server: "busy_game" / "busy_server")
+    fn key(&self) -> &'static str {
+        match self {
+            Busy::Game => "game",
+            Busy::Server(_) => "server",
+        }
+    }
+}
+
+/// Who the words are for: the map simulator in Tools, a Career match on the hidden server (yours
+/// or another clan's: it goes on by itself or from the page), or your night as you press Let bots play
+#[derive(Clone, Copy, PartialEq)]
+enum Words {
+    Tools,
+    Career,
+    YourNight,
+}
+
+fn busy_kind(game_ok: bool) -> Option<Busy> {
     if !game_ok && crate::sys::game_running() {
-        return Some("Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into());
+        return Some(Busy::Game);
     }
-    if let Some(e) = crate::servers::load().into_iter().filter(|e| e.remote.is_none()).find(|e| crate::servers::running(&e.id)) {
-        return Some(format!("Stop your server \u{201c}{}\u{201d} first. The map simulator doesn't run while one of your servers is running on this computer.", e.name));
+    crate::servers::load().into_iter().filter(|e| e.remote.is_none()).find(|e| crate::servers::running(&e.id)).map(|e| Busy::Server(e.name))
+}
+
+fn busy_words(b: &Busy, w: Words) -> String {
+    match (b, w) {
+        (Busy::Game, Words::Tools) => "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into(),
+        (Busy::Server(name), Words::Tools) => format!("Stop your server \u{201c}{name}\u{201d} first. The map simulator doesn't run while one of your servers is running on this computer."),
+        (Busy::Game, Words::Career) => crate::i18n::Msg::new("tools.health.careerBusyGame", "Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.").en(),
+        (Busy::Server(name), Words::Career) => crate::i18n::Msg::new("tools.health.careerBusyServer", "Your server “{{name}}” is running, and bots don't play on the hidden server while it is. Stop it to go on.").arg("name", name).en(),
+        (Busy::Game, Words::YourNight) => crate::i18n::Msg::new("tools.health.yourNightBusyGame", "Counter-Strike is open. Close it, then press Let bots play.").en(),
+        (Busy::Server(name), Words::YourNight) => crate::i18n::Msg::new("tools.health.yourNightBusyServer", "Your server “{{name}}” is running. Stop it, then press Let bots play.").arg("name", name).en(),
     }
-    None
 }
 
 fn setup_busy() -> Option<String> {
@@ -1814,8 +1857,13 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
         }
         if last_check.elapsed() >= Duration::from_secs(10) {
             last_check = Instant::now();
-            if let Some(why) = user_busy_with(coop.is_some()) {
-                break Ended::Busy(why);
+            if let Some(b) = busy_kind(coop.is_some()) {
+                // (a Career night keeps what stopped it, so its stop says "paused: you opened the game")
+                if p.career.is_some() {
+                    update(|r| r.busy = Some(b.key()));
+                    break Ended::Busy(busy_words(&b, Words::Career));
+                }
+                break Ended::Busy(busy_words(&b, Words::Tools));
             }
             // 1.0.1: hung on a map change after it came up (the SDL3.dll line): started again once
             if playing.is_some() {
@@ -2406,9 +2454,22 @@ fn run_career(p: Plan) -> Result<Option<String>, String> {
     }
 }
 
+/// Your own night, as you press Let bots play (career/mod.rs skip_now): as start_career, and when
+/// the game or one of your servers is in the way, the words say what to do and which button
+pub(crate) fn start_your_night(st: &Shared, map: &str, minutes: u32, career: CareerRun) -> Result<Value, String> {
+    if let Some(b) = busy_kind(COOP_STARTING.load(Ordering::SeqCst)) {
+        return Err(busy_words(&b, Words::YourNight));
+    }
+    start_career(st, map, minutes, career)
+}
+
 /// Starts a Career night on the hidden server (career/mod.rs): one run at a time with the map
 /// simulator, never while the game or one of your servers runs (it stops if either starts)
 pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerRun) -> Result<Value, String> {
+    // (in Career's words: "map simulator" means nothing there)
+    if let Some(b) = busy_kind(COOP_STARTING.load(Ordering::SeqCst)) {
+        return Err(busy_words(&b, Words::Career));
+    }
     let req = StartReq { map: map.into(), mode: "match".into(), minutes: Some(minutes), bots: Some(0), server: None, runs: None, skills: vec![], weapon: None, against: vec![], plan_t: None, plan_ct: None, rounds: None };
     let mut p = plan(st, req)?;
     // (the plugin adds the night's players; minutes past the simulator's own limit for a long night)
@@ -2464,7 +2525,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
                 run.detail = "Stopped".into();
             }
             Err(e) => {
-                run.phase = if e.starts_with("Close the game") || e.starts_with("Stop your server") { "stopped" } else { "failed" };
+                run.phase = if run.busy.is_some() || e.starts_with("Close the game") || e.starts_with("Stop your server") { "stopped" } else { "failed" };
                 run.detail = String::new();
                 run.error = Some(e);
             }
@@ -2912,6 +2973,25 @@ pub fn routes() -> Router<Shared> {
 #[cfg(test)]
 mod tests {
     use std::time::Duration as D;
+
+    // U-062: Career says what's in the way in its own words, and which button goes on; Tools keeps
+    // the map simulator's
+    #[test]
+    fn busy_words_for_career_and_tools() {
+        use super::{busy_words, Busy, Words};
+        let srv = Busy::Server("Friday".into());
+        for w in [Words::Career, Words::YourNight] {
+            for b in [&Busy::Game, &srv] {
+                let s = busy_words(b, w);
+                assert!(!s.contains("map simulator") && !s.contains("Close the game first"), "{s}");
+            }
+        }
+        assert_eq!(busy_words(&Busy::Game, Words::YourNight), "Counter-Strike is open. Close it, then press Let bots play.");
+        assert_eq!(busy_words(&srv, Words::YourNight), "Your server \u{201c}Friday\u{201d} is running. Stop it, then press Let bots play.");
+        assert!(busy_words(&Busy::Game, Words::Tools).starts_with("Close the game first"));
+        assert!(busy_words(&srv, Words::Tools).starts_with("Stop your server"));
+        assert_eq!((Busy::Game.key(), srv.key()), ("game", "server"));
+    }
 
     // the user's Windows test: the firewall blocked the first start, the retry worked; the report
     // must not call the first attempt a crash (only what came after the restart is read)

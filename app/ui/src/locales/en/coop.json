@@ -7,6 +7,8 @@
   "loading": "Loading…",
   "saving": "Saving…",
   "unreachable": "Loner-Strike didn't answer. Try again.",
+  "tryAgain": "Try again",
+  "trying": "Trying…",
   "turnOn": "Turn co-op on",
   "turnOff": "Turn co-op off",
   "offAsk_one": "Turn co-op off? Your friend loses access at once. Their player stays on the roster as a bot.",

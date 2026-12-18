@@ -120,10 +120,12 @@ function Seg<V extends string>({ label, value, set, options, disabled, className
   );
 }
 
-function Sec({ n, title, children, sub }: { n: number; title: string; children: ReactNode; sub?: string }) {
+/** A step's section; `n` its step's number when the step is one section (U-066: a step of several
+ *  sections numbers none of them, the step bar above has the number) */
+function Sec({ n, title, children, sub }: { n?: number; title: string; children: ReactNode; sub?: string }) {
   return (
     <section className="rooms-box rooms-ncs">
-      <h2><span className="rooms-pin">{n}</span>{title}{sub && <span className="rooms-dim"> {sub}</span>}</h2>
+      <h2>{n !== undefined && <span className="rooms-pin">{n}</span>}{title}{sub && <span className="rooms-dim"> {sub}</span>}</h2>
       {children}
     </section>
   );
@@ -278,7 +280,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             {customWorld && <LeaguePick value={ownLeague} set={(v) => (setOwnLeague(v), setPick(""))} open={() => setEditing(true)} busy={busy} />}
           </Sec>
   );
-  const secFate = (n: number) => (
+  const secFate = (n?: number) => (
           <Sec n={n} title={t("rooms.newc.fate")}>
             <div className="rooms-opts" role="radiogroup" aria-label={t("fate.title")}>
               {["relaxed", "standard", "hardcore"].map((l) => (
@@ -293,7 +295,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             {level === "hardcore" && <p className="career-warn rooms-small">{t("fate.hardcoreWarn")}</p>}
           </Sec>
   );
-  const secPace = (n: number) => (
+  const secPace = (n?: number) => (
           <Sec n={n} title={t("rooms.newc.pace")}>
             <div className="rooms-opts two" role="radiogroup" aria-label={t("clock.title")}>
               {["own", "realtime"].map((p) => (
@@ -334,7 +336,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             )}
           </Sec>
   );
-  const secRivals = (n: number) => (
+  const secRivals = (n?: number) => (
           <Sec n={n} title={t("rooms.newc.rivals")}>
             <Seg radio label={t("rivals.title")} value={rivals} set={setRivals} disabled={busy} options={["gentle", "normal", "steep"].map((r) => ({ v: r, name: t(`rivals.${r}.name`), sub: t(`rooms.newc.rivalsSub.${r}`) }))} />
             <p className="rooms-small rooms-rivals-text">{t("rooms.newc.rivalsText")} {t(`rivals.${rivals}.text`)}</p>
@@ -491,10 +493,10 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const STEPS = ["clan", "you", "plays", "more"] as const;
   const body = door === "quick" ? null : door === 1 ? secClan(1) : door === 2 ? secYou(2) : door === 3 ? (
     <>
-      {secFate(3)}
+      {secFate()}
       <section className="rooms-box rooms-ncs">{secLiving()}</section>
-      {secPace(3)}
-      {secRivals(3)}
+      {secPace()}
+      {secRivals()}
     </>
   ) : secWhen(4);
   const row = (k: string, value: ReactNode, step: number) => (

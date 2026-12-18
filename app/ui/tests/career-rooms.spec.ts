@@ -202,6 +202,8 @@ test("the first time: the hero, Quick start with the recommended settings", asyn
   await expect(quick.locator('[data-quick="world"]')).toContainText("Lively");
   await expect(quick.locator('[data-quick="you"]')).toContainText("Captain, Anchor");
   await expect(quick.locator('[data-quick="results"]')).toContainText("Standard");
+  // (U-066: the same name as the setting on How it plays)
+  await expect(quick.locator('[data-quick="results"] .rooms-lab')).toHaveText("Consequences");
   await expect(quick.getByRole("button", { name: "Change" })).toHaveCount(7);
   await shot(page, "quick-start");
   await phone(page, "quick-start");
@@ -224,6 +226,10 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await expect(sum).toContainText("Basement Heroes");
   await expect(sum).toContainText("Normal, 50–66 rising");
   await steps.getByRole("button", { name: "3. How it plays" }).click();
+  // (U-066: a step of several sections numbers none of them: no row of "3"s)
+  await expect(page.locator(".rooms-ncs h2", { hasText: "Consequences" })).toBeVisible();
+  await expect(page.locator(".rooms-ncs h2 .rooms-pin")).toHaveCount(0);
+  await shot(page, "new-how-it-plays");
   // Rival skill moves the range
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Steep/ }).click();
   await expect(sum).toContainText("Steep, 52–68 rising");

@@ -3747,7 +3747,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
     let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
     yield_league(c);
-    crate::tools::health::start_career(st, &n.map, minutes, run)?;
+    crate::tools::health::start_your_night(st, &n.map, minutes, run)?;
     crash::mark_start(&save::dir(&c.id), &n.id, &match_id, "skip", None, None);
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "simulating".into();
@@ -4349,7 +4349,13 @@ mod tests {
             let n = sim.night_mut("scrim1").unwrap();
             n.state = "stopped".into();
             n.so_far = Some(so);
-            n.note = "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into();
+            // (paused: the player opened the game while bots played it; crash.rs judges it so, U-062)
+            let text = crash::words("quit", "busy_game", false, false, false, false, true, Some(8));
+            let error = Some("Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.".to_string());
+            let evidence = crash::Evidence { server: true, end: "stopped".into(), busy: Some("game".into()), error, ..Default::default() };
+            let stop = crash::Stop { at: 1_765_000_600, kind: "quit".into(), reason: "busy_game".into(), counts: false, lenient: false, forfeit: false, from_round: Some(8), rounds: Some(7), server: true, text: text.clone(), evidence };
+            n.note = text;
+            n.extra.insert("stoplog".into(), json!([stop]));
         }
         put("stopped", view(&sim, None));
         play(&mut c, "scrim1", "scrim1.json");

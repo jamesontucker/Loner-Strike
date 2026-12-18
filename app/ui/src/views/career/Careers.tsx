@@ -9,7 +9,7 @@ import { BusyButton, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Term } from "./glossary";
 import { Portrait } from "./models";
-import { FilePick, saveFile, type Tab } from "./parts";
+import { FilePick, MemorialBody, saveFile, type Tab } from "./parts";
 import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
 import "./rooms.css";
 import CareerReminders from "../notify/CareerReminders";
@@ -625,28 +625,9 @@ function MemorialCard({ h, open, moment }: { h: HallEntry; open?: () => void; mo
       </div>
       {h.startYear && <p className="rooms-small rooms-dim rooms-setup">{t("rooms.careers.setupLine", { year: h.startYear, length: t(`rooms.newc.lengths.${h.length === "short" ? "short" : "normal"}.season`) })}</p>}
       <p className="rooms-how"><b>{legacy ? t("rooms.careers.sawEra") + "." : t("rooms.careers.howEnded")}</b> {legacy ? t("era.hallLegacy", { year: h.year }) : t(`fate.how.${h.how}.text`, { clan: h.clan ?? "", place: h.place, clans: h.clans })}</p>
-      <div className="rooms-mcols">
-        <div>
-          <h3>{t("rooms.careers.theFive")}</h3>
-          <ul className="rooms-five">
-            <li><Portrait id="you" name={t("lineup.you")} game="cstrike" size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>
-            {h.players.slice(0, 5).map((p) => (
-              <li key={p.id}><Portrait id={p.id} name={p.name} game="cstrike" size={48} className="rooms-gsb" /><span><b>{p.name}</b><small>{t(`lineup.pos.${p.pos}`)}</small></span></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3>{t("rooms.careers.bestMoments")}</h3>
-          {h.moments.length ? (
-            <ul className="rooms-moments">
-              {h.moments.slice(0, 6).map((m, i) => <li key={i}><span className="rooms-pin">{i + 1}</span><span>{moment(m)}{m.map && <small className="rooms-dim">{m.map}</small>}</span></li>)}
-            </ul>
-          ) : (
-            <p className="rooms-dim rooms-small">{t("rooms.careers.noMoments")}</p>
-          )}
-          {open && <button type="button" className="btn rooms-memo-open" onClick={open}>{t("rooms.careers.openMemorial")}</button>}
-        </div>
-      </div>
+      <MemorialBody players={h.players} moments={h.moments} moment={moment} game="cstrike" max={6}>
+        {open && <button type="button" className="btn rooms-memo-open" onClick={open}>{t("rooms.careers.openMemorial")}</button>}
+      </MemorialBody>
     </article>
   );
 }

@@ -634,6 +634,10 @@ pub struct Evidence {
     /// the hidden server's run failed to start or finish (its own words)
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub error: Option<String>,
+    /// the hidden server was stopped because you opened the game ("game") or started one of your
+    /// servers ("server"): a pause, said as one (tools/health.rs Run.busy)
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub busy: Option<String>,
 }
 
 /// A Windows exit code that only a fault gives: NTSTATUS errors (0xC0000005 access violation,
@@ -823,6 +827,7 @@ pub fn gather(folder: &Path, hl: Option<&Path>, game_dir: Option<&Path>, live: O
         app_crashed: m.as_ref().is_some_and(app_crashed_since),
         restart,
         error: None,
+        busy: None,
     }
 }
 
@@ -856,6 +861,7 @@ pub fn gather_server(folder: &Path, run: Option<&Value>, match_id: &str) -> Evid
         dumps: list(exit.map(|e| &e["dumps"])),
         app_crashed: run.is_none() && m.as_ref().is_some_and(app_crashed_since),
         error: run.and_then(|r| r["error"].as_str()).map(|s| s.chars().take(200).collect()),
+        busy: run.and_then(|r| r["busy"].as_str()).filter(|b| matches!(*b, "game" | "server")).map(String::from),
         ..Default::default()
     }
 }
@@ -866,6 +872,14 @@ pub fn gather_server(folder: &Path, run: Option<&Value>, match_id: &str) -> Evid
 pub fn classify(e: &Evidence) -> (&'static str, &'static str) {
     if e.fatal.is_some() {
         return ("crash", "fatal_error");
+    }
+    // the hidden server stopped for the game you opened or a server you started: a pause
+    if e.server {
+        match e.busy.as_deref() {
+            Some("game") => return ("quit", "busy_game"),
+            Some("server") => return ("quit", "busy_server"),
+            _ => {}
+        }
     }
     // the server shut down cleanly: the person left (a crash on the way out was already leaving)
     if !e.end.is_empty() {
@@ -981,9 +995,9 @@ pub fn judge(c: &mut Career, night: &str, e: Evidence) -> Option<Stop> {
     // (a long run of tries keeps its last 20)
     let cut = log.len().saturating_sub(20);
     n.extra.insert("stoplog".into(), Value::Array(log.split_off(cut)));
-    // (the hidden server's run says what went wrong in its own words)
+    // (the hidden server's run says what went wrong in its own words; a pause has said it already)
     n.note = match (&stop.evidence.error, stop.server) {
-        (Some(why), true) => format!("{} ({why})", stop.text),
+        (Some(why), true) if stop.evidence.busy.is_none() => format!("{} ({why})", stop.text),
         _ => stop.text.clone(),
     };
     save::journal(&save::dir(&c.id), json!({"at": stop.at, "what": "stop", "night": night, "kind": stop.kind, "reason": stop.reason, "counts": counts, "lenient": lenient, "forfeit": forfeit, "from": from_round, "evidence": stop.evidence}));
@@ -995,6 +1009,8 @@ pub fn judge(c: &mut Career, night: &str, e: Evidence) -> Option<Stop> {
 #[allow(clippy::too_many_arguments)]
 pub fn words(kind: &str, reason: &str, counts: bool, lenient: bool, forfeit: bool, hard: bool, server: bool, from_round: Option<u32>) -> String {
     let what = match (kind, reason, server) {
+        (_, "busy_game", true) => "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open.",
+        (_, "busy_server", true) => "Paused: one of your servers started, and bots don't play on the hidden server while it runs.",
         (_, "stopped", true) => "The bots' night on the hidden server was stopped.",
         ("crash", _, true) => "The hidden server crashed.",
         (_, _, true) => "The hidden server closed without saying why.",
@@ -1023,10 +1039,14 @@ pub fn words(kind: &str, reason: &str, counts: bool, lenient: bool, forfeit: boo
     } else {
         ""
     };
-    let next = match (forfeit, from_round) {
-        (true, _) => String::new(),
-        (false, Some(r)) => format!(" The night goes on from round {r}."),
-        (false, None) => " The night starts again from the beginning.".into(),
+    let next = match (forfeit, from_round, reason) {
+        (true, _, _) => String::new(),
+        (false, Some(r), "busy_game") => format!(" Close the game and press Let bots play: bots go on from round {r}. Or press Go on: play and finish it yourself."),
+        (false, Some(r), "busy_server") => format!(" Stop that server and press Let bots play: bots go on from round {r}."),
+        (false, None, "busy_game") => " Close the game and press Let bots play to start it again.".into(),
+        (false, None, "busy_server") => " Stop that server and press Let bots play to start it again.".into(),
+        (false, Some(r), _) => format!(" The night goes on from round {r}."),
+        (false, None, _) => " The night starts again from the beginning.".into(),
     };
     format!("{what}{count}{next}")
 }
@@ -1106,6 +1126,12 @@ mod tests {
         assert_eq!(s(Evidence { code: Some(1), ..ev() }), ("unknown", "killed"));
         assert_eq!(s(Evidence { code: Some(0), ..ev() }), ("unknown", "closed"));
         assert_eq!(s(Evidence { app_crashed: true, ..Default::default() }), ("unknown", "app_crashed"));
+        // (U-062) stopped for the game you opened or a server you started: a pause, said as one
+        assert_eq!(s(Evidence { end: "stopped".into(), busy: Some("game".into()), error: Some("x".into()), ..ev() }), ("quit", "busy_game"));
+        assert_eq!(s(Evidence { end: "stopped".into(), busy: Some("server".into()), ..ev() }), ("quit", "busy_server"));
+        let run = json!({"phase": "stopped", "busy": "game", "error": "Counter-Strike is open"});
+        assert_eq!(gather_server(Path::new("/nonexistent"), Some(&run), "m1").busy.as_deref(), Some("game"));
+        assert_eq!(gather_server(Path::new("/nonexistent"), Some(&json!({"phase": "stopped", "busy": "other"})), "m1").busy, None);
     }
 
     #[test]
@@ -1205,5 +1231,10 @@ mod tests {
         assert!(words("unknown", "killed", false, true, false, true, false, Some(3)).contains("benefit of the doubt"));
         assert!(words("unknown", "killed", true, false, false, true, false, Some(3)).contains("counts as leaving"));
         assert_eq!(words("crash", "signal", false, false, false, false, true, Some(5)), "The hidden server crashed. The night goes on from round 5.");
+        // (U-062) a pause: what to press, and the round bots go on from; never "map simulator"
+        let w = words("quit", "busy_game", false, false, false, true, true, Some(8));
+        assert_eq!(w, "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open. Close the game and press Let bots play: bots go on from round 8. Or press Go on: play and finish it yourself.");
+        assert!(words("quit", "busy_server", false, false, false, false, true, Some(3)).contains("Stop that server and press Let bots play: bots go on from round 3."));
+        assert!(!words("quit", "busy_game", false, false, false, false, true, None).contains("map simulator"));
     }
 }

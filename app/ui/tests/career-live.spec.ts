@@ -342,7 +342,8 @@ test("no recorder in your game: the score page says why there's no map", async (
   const c = career({ playing: fixture("playing") }, "playing", [f]);
   await open(page, { section: "career", handle: c.handle, game_open: true });
   await page.locator(".wk-day.now").getByRole("button", { name: "Open the match" }).click();
-  await expect(page.getByTestId("live-norecorder")).toContainText("couldn't put its recorder (gm_simrec) in your game");
+  await expect(page.getByTestId("live-norecorder")).toContainText("couldn't add its match recorder to your game");
+  await expect(page.getByTestId("live-norecorder")).not.toContainText("gm_simrec");
   await expect(page.getByTestId("live-map")).toHaveCount(0);
   await expect(page.locator(".wk-view-score")).toHaveText("4 : 3");
 });

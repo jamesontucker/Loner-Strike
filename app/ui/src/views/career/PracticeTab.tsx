@@ -7,7 +7,7 @@ import { fmtDate, useT } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
-import { clockOf, gk, when } from "./parts";
+import { clockOf, gk, rulesLine, when } from "./parts";
 import { goTo, nightOf, weekDays } from "./weekKit";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Night, type View } from "./types";
@@ -244,7 +244,7 @@ function Offer({ c, n, clan }: { c: CareerData; n: Night; clan: { id: string; na
       <div>
         <b>{n.practice ? t(`practice2.kinds.${n.practice === "spar" ? "spar" : "dryrun"}.name`) : clan.name}</b>
         <span className="lg-small lg-dim">
-          {n.practice ? (n.style ? t("practice.sparRules", { rounds: n.maxrounds, style: t(`practice.styles.${n.style}`) }) : t("practice2.dryOn", { map: n.map })) : t("practice2.offerLine", { region: clan.region ? t(`regions.${clan.region}`) : "", map: n.map, rounds: n.maxrounds })}
+          {n.practice ? (n.style ? rulesLine(n, c) : t("practice2.dryOn", { map: n.map })) : t("practice2.offerLine", { region: clan.region ? t(`regions.${clan.region}`) : "", map: n.map, rounds: n.maxrounds })}
         </span>
         {fx && <span className="lg-small lg-sig">{t("practice2.sameClan", { week: fx.week })}</span>}
       </div>

@@ -2829,6 +2829,8 @@
     "health": {
       "aSimulationIsAlreadyRunning": "A simulation is already running. Wait for it, or stop it first.",
       "botsDontKnowNo": "Bots don't know {{name}} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.",
+      "careerBusyGame": "Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.",
+      "careerBusyServer": "Your server “{{name}}” is running, and bots don't play on the hidden server while it is. Stop it to go on.",
       "couldntClearTheOldHidden": "Couldn't clear the old hidden server ({{reason}}).",
       "couldntCopyIntoTheHidden": "Couldn't copy {{path}} into the hidden server ({{reason}}).",
       "couldntMakeHiddenServers": "Couldn't make the hidden server's maps folder ({{reason}}).",
@@ -2848,7 +2850,9 @@
       "thatIsntAReport": "That isn't a report.",
       "thatReportCouldntBeRead": "That report couldn't be read.",
       "theMapCouldntBeCopied": "The map couldn't be copied ({{reason}}).",
-      "theresNoSimulationRunning": "There's no simulation running."
+      "theresNoSimulationRunning": "There's no simulation running.",
+      "yourNightBusyGame": "Counter-Strike is open. Close it, then press Let bots play.",
+      "yourNightBusyServer": "Your server “{{name}}” is running. Stop it, then press Let bots play."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Couldn't make the maps folder ({{reason}}).",
