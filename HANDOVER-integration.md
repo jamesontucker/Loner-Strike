@@ -273,7 +273,12 @@ Branch **r4b7-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b7); cod
   (real backend, not only the fixture). season.rs write_news + regions.rs cup_over now say news.forfeit/forfeitFinal/noShow/noShowFinal and
   cupWonForfeit/cupWonNoShow; no rivalry from a given score; weekKit feed knows the keys. regions-maybe's final is a real forfeit now.
   Rerun: cargo career:: **328/0** (new a_forfeit_or_no_show_reads_as_one_in_the_news), tsc 0, career-regions + career-week 38/38 Chromium + 19/19 WebKit.
-  Not touched (B6's file): lockermem::after_night still judges Locker moments on a no-show night (it skips only skip/watch/quick).
+- Follow-up 2 (coordinator, B6 merged): feat14-120 c54667964 merged into r4b7-120 (ledger both sides kept); **a6bb059f7**: story::given (noshow/forfeit)
+  = not judged as played: #clan says only irc.noShow / irc.forfeited, no deck question, Locker moments wait (lockermem), no form/morale/growth,
+  rep, rivalry heat, looks or bench grumbling; site posts more.site.post.noShow/forfeit. Test a_no_show_or_forfeit_is_not_judged_as_played.
+  realtime-noshow.json edited by hand to the new output (career_ui_fixtures needs LS_CAREER_RESULTS bench files, not on hand).
+  Rerun: cargo career:: **349/0** (on the merged head), tsc 0, career + regions + week + locker-deck + lockermem specs 168/168 Chromium + 84/84 WebKit;
+  shot career-locker-noshow-1440.
 - Person check: a Real time career with a weekend cup round and a regional semifinal the same week (times 90 min apart, both playable);
   Replay later on a rival's match, then next season, then still in Replay.
 ## r4b6-120 (round 4 batch B6, Career: Locker room, 2026-12-18 03:00-04:05): ready to merge, nothing installed or pushed
