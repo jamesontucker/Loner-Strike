@@ -141,20 +141,36 @@ test("B-W4: Playtest with no game says the game is missing, and where to get it"
 test("B-W6: back to the editor after leaving a changed map: it's still open, no crash wording", async ({ page }) => {
   await open(page);
   await newMap(page);
-  await api(page, "/api/tools/editor/cmd", { op: "add_box", min: [0, 0, 0], max: [64, 64, 64], texture: "CRATE01" });
+  // made the way the page makes a change (its store, as a tool's button does), so the page knows the map has
+  // unsaved changes, as it does for a person (a change made over /api/tools/editor/cmd reaches the page only
+  // with its next answer: whether the page knew, and asked below, came down to timing and window size)
+  const made = await page.evaluate(async () => {
+    const s = (window as unknown as { __lsEditor: { getState: () => { cmd: (b: unknown) => Promise<{ error?: string }> } } }).__lsEditor.getState();
+    return (await s.cmd({ op: "add_box", min: [0, 0, 0], max: [64, 64, 64], texture: "CRATE01" })).error ?? null;
+  });
+  expect(made).toBeNull();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __lsEditor: { getState: () => { doc: { dirty: boolean } } } }).__lsEditor.getState().doc.dirty)).toBe(true);
   // the autosave written while it was open (every 3 minutes in the app)
   expect((await api(page, "/api/tools/editor/autosave", {})).saved).toBe(true);
   expect((await api(page, "/api/tools/editor/recovery")).open).toBe(true);
   // away and back: the trail's "Map editor" (the editor's start screen, as Create › Map editor is in the app),
   // the map still open in the app
   await page.getByRole("navigation", { name: "Where you are" }).getByRole("button", { name: "Map editor" }).click();
+  // nothing is lost going to the start screen: no "Leave without saving your changes?"
   await expect(page.getByRole("button", { name: /^Back to/ })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(page.getByText(/is still open \(with unsaved changes\)/)).toBeVisible();
   await expect(page.getByText(/was kept/)).toHaveCount(0);
   await expect(page.getByText(/may have closed before it was saved/)).toHaveCount(0);
   await shots(page, "editor-back");
   await page.getByRole("button", { name: /^Back to/ }).click();
   await page.locator(".ed-pane").first().waitFor();
+  // and the crumb's Back from the map's start screen, then Forward to the map: still no question
+  await page.getByRole("navigation", { name: "Where you are" }).getByRole("button", { name: "Map editor" }).click();
+  await expect(page.getByRole("button", { name: /^Back to/ })).toBeVisible();
+  await page.goBack();
+  await page.locator(".ed-pane").first().waitFor();
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await api(page, "/api/tools/editor/discard-recovery", {});
 });
 
