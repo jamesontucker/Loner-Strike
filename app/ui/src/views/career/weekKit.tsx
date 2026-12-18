@@ -302,6 +302,12 @@ export function weekDays(c: CareerData, clock: Clock | undefined): { days: Day[]
 
 // ---- the league feed ---------------------------------------------------------------------
 
+/** How a played game came about (league.how): yours played, watched, skipped or with friends, the
+ *  league report, a no-show or a forfeit. Anything else (a newer outcome) reads as the league
+ *  report, never a raw key (U-019). */
+const HOWS = ["play", "watch", "skip", "quick", "coop", "noshow", "forfeit"];
+export const howLabel = (how?: string | null) => tr(`career:league.how.${how && HOWS.includes(how) ? how : "quick"}`);
+
 export type FeedItem = { key: string; when: string; title: string; text: string; tone: "" | "ok" | "bad" };
 /** Results coming in: the league's results (newest first; a result's news line under it) and the
  *  rest of the league news */
@@ -311,7 +317,7 @@ export function feed(c: CareerData, limit = 6): FeedItem[] {
   const name = (id: string) => clanName(c, id);
   const used = new Set<number>();
   const items: (FeedItem & { week: number; order: number })[] = [];
-  const RESULT = ["news.win", "news.rout", "news.close", "news.upset", "news.draw", "news.rivalWin", "news.rivalLoss"];
+  const RESULT = ["news.win", "news.rout", "news.close", "news.upset", "news.draw", "news.forfeit", "news.forfeitFinal", "news.noShow", "news.noShowFinal", "news.rivalWin", "news.rivalLoss"];
   s.fixtures.forEach((f: Fixture, i) => {
     if (!f.score) return;
     const mine = f.a === c.clan.id || f.b === c.clan.id;
@@ -322,7 +328,7 @@ export function feed(c: CareerData, limit = 6): FeedItem[] {
     const ni = s.news.findIndex((x, j) => !used.has(j) && x.week === f.week && RESULT.includes(x.key) && ((x.args.w === name(f.a) && x.args.l === name(f.b)) || (x.args.w === name(f.b) && x.args.l === name(f.a)) || (x.args.clan && (x.args.clan === name(f.a) || x.args.clan === name(f.b)))));
     if (ni >= 0) used.add(ni);
     const stage = f.stage === "league" ? tr("career:week2.feedWeek", { week: f.week }) : tr(`career:week2.stage.${f.stage === "semi" ? "semi" : "final"}`);
-    const how = mine && f.how === "play" ? tr("career:week2.feedYouPlayed") : tr(`career:league.how.${f.how || "quick"}`);
+    const how = mine && f.how === "play" ? tr("career:week2.feedYouPlayed") : howLabel(f.how);
     const text = ni >= 0 ? tr(`career:${s.news[ni].key}`, s.news[ni].args as Record<string, string>) : `${f.map}. ${how}.`;
     items.push({ key: `f${i}`, when: stage, title: `${name(f.a)} ${f.score[0]} : ${f.score[1]} ${name(f.b)}`, text, tone: won ? "ok" : lost ? "bad" : "", week: f.week, order: i + 1000 });
   });

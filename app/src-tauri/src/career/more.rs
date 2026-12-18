@@ -94,11 +94,18 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
         super::rest::after_night(c, n, o);
     }
     super::gear::after_night(c);
-    grow_into_potential(c, n, o);
+    // (a no-show or a forfeit wasn't played out: no growth, crowd rating, rivalry heat, star or
+    // bench grumbling from it; the site says what it was; the week and the cup go on: story::given)
+    let given = super::story::given(o);
+    if !given {
+        grow_into_potential(c, n, o);
+    }
     if matches!(n.kind.as_str(), "match" | "cup" | "lan") {
-        let sponsor_due = events::feature(c, "hltv") && super::rep::after_night(c, n, o);
-        super::rivalry::after_night(c, n, o);
-        super::looks::after_night(c, n, o);
+        let sponsor_due = !given && events::feature(c, "hltv") && super::rep::after_night(c, n, o);
+        if !given {
+            super::rivalry::after_night(c, n, o);
+            super::looks::after_night(c, n, o);
+        }
         if events::feature(c, "site") {
             super::site::after_night(c, n, o);
         }
@@ -106,7 +113,9 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
             super::cups::after_my_night(c, n, o);
         }
         if n.kind == "match" {
-            restless_bench(c, n, o);
+            if !given {
+                restless_bench(c, n, o);
+            }
             match_week(c, n, o, sponsor_due);
         }
     }

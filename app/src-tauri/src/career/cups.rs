@@ -53,6 +53,10 @@ pub fn after_week(c: &mut Career) {
     if !events::feature(c, "cups") || on_now(c).is_some() || cup(c).is_some_and(|v| v["state"] == json!("offer")) {
         return;
     }
+    // (your regional cup comes first: no weekend cup from its draw to your last game in it, U-017)
+    if super::regions::cup_pending_for_me(c) {
+        return;
+    }
     let last = c.extra.get("cupLast").and_then(|v| v.as_u64()).unwrap_or(0) as u32;
     if last > 0 && w < last + super::length::span(c, EVERY) {
         return;
@@ -82,6 +86,39 @@ pub(super) fn round_at(match_at: Option<u64>, r: u32, now: u64) -> u64 {
     t.max(now + 1800 + (r as u64 - 1) * 3 * 3600)
 }
 
+/// Real time: the least time between two nights' starts (a night runs about 40 minutes, with
+/// GRACE to start it late), so no night sits on another's slot and turns into a no-show (U-017)
+pub(super) const SPACING: u64 = 90 * 60;
+
+/// Real time: the first time from `want` that's at least SPACING from every night not played yet
+pub(super) fn free_at(c: &Career, want: u64) -> u64 {
+    let taken: Vec<u64> = c.nights.iter().filter(|n| n.state != "done").filter_map(super::pace::at).collect();
+    let mut t = want;
+    for _ in 0..=taken.len() {
+        match taken.iter().filter(|a| a.abs_diff(t) < SPACING).max() {
+            Some(a) => t = a + SPACING,
+            None => break,
+        }
+    }
+    t
+}
+
+/// A cup night (a weekend cup's or a regional cup's, regions.rs) among the nights not played yet:
+/// before the next match night, and with a time (Real time) before the first night due after it,
+/// so the nights come in the order of their times
+pub(super) fn insert_night(c: &mut Career, n: Night) {
+    let at_match = c.nights.iter().position(|x| x.kind == "match" && x.state != "done");
+    let later = super::pace::at(&n).and_then(|t| c.nights.iter().position(|x| x.state != "done" && super::pace::at(x).is_some_and(|a| a > t)));
+    let pos = match (later, at_match) {
+        (Some(l), Some(m)) => Some(l.min(m)),
+        (l, m) => l.or(m),
+    };
+    match pos {
+        Some(i) => c.nights.insert(i, n),
+        None => c.nights.push(n),
+    }
+}
+
 /// A map for a round: one of the season's maps, seeded by the cup
 fn cup_map(c: &Career, id: &str, r: u32) -> String {
     let mut maps: Vec<String> = c.nights.iter().filter(|n| n.kind == "match" && !n.map.is_empty()).map(|n| n.map.clone()).collect();
@@ -101,15 +138,11 @@ fn add_night(c: &mut Career, v: &Value, r: u32, vs: &str, now: u64) {
     n.extra.insert("cup".into(), v["id"].clone());
     n.extra.insert("cupName".into(), v["name"].clone());
     n.extra.insert("round".into(), json!(r));
-    let at_match = c.nights.iter().position(|x| x.kind == "match" && x.state != "done");
     if super::pace::realtime(c) {
-        let ma = at_match.and_then(|i| super::pace::at(&c.nights[i]));
-        n.extra.insert("at".into(), json!(round_at(ma, r, now)));
+        let ma = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").and_then(super::pace::at);
+        n.extra.insert("at".into(), json!(free_at(c, round_at(ma, r, now))));
     }
-    match at_match {
-        Some(i) => c.nights.insert(i, n),
-        None => c.nights.push(n),
-    }
+    insert_night(c, n);
 }
 
 /// Join the offered cup: the entry fee from the fund, the bracket drawn, your first night added
@@ -118,6 +151,10 @@ pub fn join(c: &mut Career, id: &str, now: u64) -> Result<(), String> {
     let entry = v["entry"].as_i64().unwrap_or(ENTRY as i64) as i32;
     if c.fund < entry {
         return Err(crate::i18n::Msg::new("more.cupFund", "The clan fund can't pay the entry fee.").en());
+    }
+    // (your regional cup comes first: its nights and a weekend cup's would fight over one evening, U-017)
+    if super::regions::cup_pending_for_me(c) {
+        return Err(crate::i18n::Msg::new("more.cupRegional", "Your regional cup comes first. No weekend cup until you've played your last game in it.").en());
     }
     // (clans of your region: never another region's best, regions.rs)
     let mut pool: Vec<String> = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| c.players.iter().any(|p| &p.clan == o)).collect();
@@ -343,6 +380,41 @@ mod tests {
         after_week(&mut c);
         assert_ne!(cup(&c).unwrap()["state"], json!("offer"));
         assert!(skip(&mut c, "nope").is_err());
+    }
+
+    /// U-017: Real time cup nights never share a slot with another night not played yet, and the
+    /// nights come in the order of their times
+    #[test]
+    fn two_cup_nights_never_share_a_slot() {
+        let mut c = career();
+        let m = c.nights.iter().position(|n| n.kind == "match" && n.state != "done").unwrap();
+        let match_at = 1_800_000_000u64;
+        c.nights[m].extra.insert("at".into(), json!(match_at));
+        let night = |id: &str, at: u64| {
+            let mut n = Night { id: id.into(), kind: KIND.into(), state: "next".into(), ..Default::default() };
+            n.extra.insert("at".into(), json!(at));
+            n
+        };
+        // a weekend cup's round 2 at 5 pm the day before
+        let five = round_at(Some(match_at), 2, 1000);
+        assert_eq!(free_at(&c, five), five, "nothing there yet");
+        insert_night(&mut c, night("wk2", five));
+        // the regional semifinal wants the same 5 pm: it goes an hour and a half later
+        let semi = free_at(&c, five);
+        assert_eq!(semi, five + SPACING);
+        insert_night(&mut c, night("rc", semi));
+        // a third wanting 5:30: past both
+        assert_eq!(free_at(&c, five + 1800), semi + SPACING);
+        // one wanting the morning is fine where it is, and goes first
+        let early = five - 6 * 3600;
+        assert_eq!(free_at(&c, early), early);
+        insert_night(&mut c, night("am", early));
+        let pos = |id: &str| c.nights.iter().position(|n| n.id == id).unwrap();
+        let first_match = c.nights.iter().position(|n| n.kind == "match" && n.state != "done").unwrap();
+        assert!(pos("am") < pos("wk2") && pos("wk2") < pos("rc") && pos("rc") < first_match, "in the order of their times, before the match");
+        // (a night already played doesn't hold its slot)
+        c.night_mut("wk2").unwrap().state = "done".into();
+        assert_eq!(free_at(&c, five - 600), five - 600, "wk2 played: its slot is free again");
     }
 
     #[test]

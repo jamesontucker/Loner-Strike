@@ -288,12 +288,11 @@ pub fn no_show(n: &Night) -> Outcome {
     Outcome { score: [0, win], map: n.map.clone(), how: "noshow".into(), ..Default::default() }
 }
 
-/// After a no-show: counted (Hardcore shows it as a warning) and the channel says so
-pub fn after_no_show(c: &mut Career, n: &Night) {
+/// After a no-show: counted (Hardcore shows it as a warning; the channel's line is story::after_night's)
+pub fn after_no_show(c: &mut Career, _n: &Night) {
     let cl = clock_mut(c);
     cl["noShows"] = json!(cl["noShows"].as_u64().unwrap_or(0) + 1);
-    let vs = c.clan_name(&n.vs);
-    super::story::say(c, "#clan", "*", "irc.noShow", json!({"vs": vs}), &n.id);
+    // (the line in #clan: story::after_night, the only thing the Locker room says about it)
 }
 
 pub fn no_shows(c: &Career) -> u64 {

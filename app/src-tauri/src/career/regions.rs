@@ -808,16 +808,13 @@ fn my_night(c: &mut Career, cup: &Cup, j: usize) {
     n.extra.insert("cupName".into(), json!(cup.name));
     n.extra.insert("round".into(), json!(if f.stage == "semi" { 2 } else { 3 }));
     n.extra.insert("stage".into(), json!(f.stage));
-    let at_match = c.nights.iter().position(|x| x.kind == "match" && x.state != "done");
     if super::pace::realtime(c) {
-        let ma = at_match.and_then(|i| super::pace::at(&c.nights[i]));
+        let ma = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").and_then(super::pace::at);
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-        n.extra.insert("at".into(), json!(super::cups::round_at(ma, if f.stage == "semi" { 2 } else { 3 }, now)));
+        // (never on another night's slot, a weekend cup's round included: U-017)
+        n.extra.insert("at".into(), json!(super::cups::free_at(c, super::cups::round_at(ma, if f.stage == "semi" { 2 } else { 3 }, now))));
     }
-    match at_match {
-        Some(i) => c.nights.insert(i, n),
-        None => c.nights.push(n),
-    }
+    super::cups::insert_night(c, n);
 }
 
 /// A cup's semifinals made: yours a night, the others played or queued
@@ -956,7 +953,13 @@ fn cup_over(c: &mut Career, cup: &Cup, places: &[String]) {
     let home = home(c);
     let second = c.clan_name(&places[1]);
     if cup.region == home {
-        news(c, week, "news.cupWon", json!({"clan": champ, "cup": cup.name, "l": second, "ws": ws, "ls": ls}));
+        // (a final given by a forfeit or a no-show says so, U-019)
+        let key = match final_game.how.as_str() {
+            "forfeit" => "news.cupWonForfeit",
+            "noshow" => "news.cupWonNoShow",
+            _ => "news.cupWon",
+        };
+        news(c, week, key, json!({"clan": champ, "cup": cup.name, "l": second, "ws": ws, "ls": ls}));
     } else {
         let rn = cup.region.clone();
         news(c, week, "news.cupAbroad", json!({"clan": champ, "cup": cup.name, "region": rn}));
@@ -1010,17 +1013,54 @@ fn home_slots(c: &Career, w: &World) -> Option<Vec<Entry>> {
     Some(vec![e(&hc.places[0], "cup"), e(&hc.places[1], "cupRunnerUp")])
 }
 
+/// Whether you're going to the World Finals (going_how)
+#[derive(Clone, Debug, PartialEq)]
+pub enum Going {
+    /// one of your region's two for sure (in the field, named by home_slots, or the top division's champion)
+    Sure,
+    /// the top division's runner-up while your region's cup is still played: you go when its
+    /// champion wins the cup too, or when you win it yourself (`in_cup`)
+    Maybe { champion: String, in_cup: bool },
+}
+
+/// Still able to win the cup: in it, and not beaten in a semifinal or the final
+fn can_win(cup: &Cup, id: &str) -> bool {
+    cup.places.is_empty() && cup.clans.iter().any(|x| x == id) && !cup.games.iter().filter(|f| f.stage != "third" && f.score.is_some() && (f.a == id || f.b == id)).any(|f| knockout_winner(f) != id)
+}
+
 /// You're one of your region's two for the World Finals (known before the rest of the field is)
-/// (also when it may be you and your region's cup is still being played: you're in the top
-/// division's final and its champion may win the cup too)
+/// (also when it may be you and your region's cup is still being played: you lost the top
+/// division's final and its champion, or you, may still win the cup)
 pub fn going(c: &Career) -> bool {
-    let Some(w) = get(c) else { return false };
+    going_how(c).is_some()
+}
+
+/// going, with how sure it is (U-055)
+pub fn going_how(c: &Career) -> Option<Going> {
+    let w = get(c)?;
     let me = &c.clan.id;
     if w.field.iter().any(|e| e.clan == *me) || home_slots(c, &w).is_some_and(|v| v.iter().any(|e| e.clan == *me)) {
-        return true;
+        return Some(Going::Sure);
     }
-    let Some(s) = c.league.as_ref().filter(|s| !s.ended.is_empty()) else { return false };
-    division_of(c) == top_division(c) && w.field.is_empty() && s.fixtures.iter().filter(|f| f.stage == "final").last().is_some_and(|f| f.a == *me || f.b == *me)
+    let s = c.league.as_ref().filter(|s| !s.ended.is_empty())?;
+    if division_of(c) != top_division(c) || !w.field.is_empty() {
+        return None;
+    }
+    let fin = s.fixtures.iter().filter(|f| f.stage == "final").last().filter(|f| f.a == *me || f.b == *me)?;
+    let champion = knockout_winner(fin);
+    if champion == *me {
+        return Some(Going::Sure);
+    }
+    let cup = w.cups.iter().find(|k| k.region == home(c))?;
+    let in_cup = can_win(cup, me);
+    if !in_cup && !can_win(cup, &champion) {
+        return None;
+    }
+    // (only you and the champion can still win it: you go either way)
+    if cup.clans.iter().filter(|x| can_win(cup, x)).all(|x| *x == *me || *x == champion) {
+        return Some(Going::Sure);
+    }
+    Some(Going::Maybe { champion, in_cup })
 }
 
 /// The World Finals' eight, once every slot is known: your region's two, then each other region's
@@ -1061,12 +1101,10 @@ pub fn in_field(c: &Career) -> bool {
     get(c).is_some_and(|w| w.field.iter().any(|e| e.clan == c.clan.id))
 }
 
-/// You stay home: the next of your region's goes in your place (the top division's runner-up, the
-/// cup's runner-up, then the cup's third), and the World Finals begin without you
-pub fn stay_home(c: &mut Career) -> Result<(), String> {
-    let Some(mut w) = get(c) else { return Err(crate::i18n::Msg::new("career.noWorlds", "There's no LAN on.").en()) };
+/// Who goes in your place when you stay home: the next of your region's (the top division's
+/// runner-up, the cup's runner-up, then the cup's third) not in the field already
+fn instead_of_me(c: &Career, w: &World) -> Option<String> {
     let me = c.clan.id.clone();
-    let Some(slot) = w.field.iter().position(|e| e.clan == me) else { return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en()) };
     let home = home(c);
     let hc = w.cups.iter().find(|k| k.region == home).cloned().unwrap_or_default();
     // (your league's playoffs only count when it's the top division)
@@ -1082,8 +1120,55 @@ pub fn stay_home(c: &mut Career) -> Result<(), String> {
             next.push(loser(f));
         }
     }
-    let instead = next.into_iter().find(|id| *id != me && !id.is_empty() && !w.field.iter().any(|e| e.clan == *id));
-    match instead {
+    next.into_iter().find(|id| *id != me && !id.is_empty() && !w.field.iter().any(|e| e.clan == *id))
+}
+
+/// The career view's World Finals extras (mod.rs view's "worlds"): how you got into the field
+/// (the invite card's words, U-016), who'd go in your place if you stay home, and whether a trip
+/// waiting on the field is sure or still hangs on your region's cup (U-055)
+pub fn worlds_view(c: &Career, out: &mut Value) {
+    let w = get(c);
+    let me = &c.clan.id;
+    let home = home(c);
+    let cup = w.as_ref().and_then(|w| w.cups.iter().find(|k| k.region == home)).map(|k| k.name.clone()).unwrap_or_else(|| cup_name(home));
+    out["how"] = json!(w.as_ref().and_then(|w| w.field.iter().find(|e| e.clan == *me)).map(|e| e.how.clone()));
+    out["cup"] = json!(cup);
+    out["top"] = json!(super::ladder::league_name_in(c, top_division(c)));
+    out["instead"] = json!(w.as_ref().filter(|w| w.field.iter().any(|e| e.clan == *me)).and_then(|w| instead_of_me(c, w)).map(|id| c.clan_name(&id)));
+    out["waitingSure"] = json!(match going_how(c) {
+        Some(Going::Maybe { champion, in_cup }) => json!({"sure": false, "champion": c.clan_name(&champion), "inCup": in_cup}),
+        Some(Going::Sure) => json!({"sure": true}),
+        None => Value::Null,
+    });
+}
+
+/// A regional cup night of yours is still to come (U-017): one not played yet, you're in your
+/// region's cup and it isn't over, or the draw is near and you may be in it. No weekend cup is
+/// offered or joined then, so the two never fight over one evening (cups.rs).
+pub fn cup_pending_for_me(c: &Career) -> bool {
+    if c.nights.iter().any(|n| n.state != "done" && n.extra.contains_key("rcup")) {
+        return true;
+    }
+    let me = &c.clan.id;
+    if let Some(w) = get(c) {
+        return w.cups.iter().find(|k| k.region == home(c)).is_some_and(|k| k.clans.contains(me) && k.places.is_empty());
+    }
+    // (not drawn yet: from the week before the cut, when you're in the top division or the one under it)
+    let Some(s) = c.league.as_ref().filter(|s| s.ended.is_empty()) else { return false };
+    let (cut, _, _) = weeks(s);
+    let mine = division_of(c);
+    let top = top_division(c);
+    (mine == top || div_index(mine) + 1 == div_index(top)) && reached(c) + 1 >= cut
+}
+
+/// You stay home: the next of your region's goes in your place (the top division's runner-up, the
+/// cup's runner-up, then the cup's third), and the World Finals begin without you
+pub fn stay_home(c: &mut Career) -> Result<(), String> {
+    let Some(mut w) = get(c) else { return Err(crate::i18n::Msg::new("career.noWorlds", "There's no LAN on.").en()) };
+    let me = c.clan.id.clone();
+    let Some(slot) = w.field.iter().position(|e| e.clan == me) else { return Err(crate::i18n::Msg::new("career.notQualified", "Only the clans that qualified go to the World Finals.").en()) };
+    let home = home(c);
+    match instead_of_me(c, &w) {
         Some(id) => w.field[slot] = Entry { clan: id, region: home.into(), how: "instead".into() },
         None => {
             w.field.remove(slot);
@@ -1103,6 +1188,8 @@ pub fn stay_home(c: &mut Career) -> Result<(), String> {
 /// The season turns: what the world hasn't played is settled, the World Finals' champion and the
 /// cups go into the world's history, and the world goes (ladder.rs next_season calls it first)
 pub fn close_season(c: &mut Career) {
+    // (the recordings kept by hand outlive their fixtures: recordings.rs, U-015)
+    super::recordings::note_kept(c);
     if get(c).is_none() {
         return;
     }
@@ -1900,6 +1987,191 @@ mod tests {
         assert!(n >= 10);
     }
 
+    /// U-016: the invite card's words come from how you got in; staying home names who goes instead
+    #[test]
+    fn the_invite_says_how_you_got_in_and_who_goes_instead() {
+        let mut c = in_division("c-rg-invite-how", "premier");
+        for _ in 0..120 {
+            if worlds::qualified(&c) {
+                break;
+            }
+            if veto(&mut c) {
+                continue;
+            }
+            match next_mine(&c) {
+                Some(n) => play(&mut c, &n, 16, 3),
+                None => break,
+            }
+        }
+        assert!(worlds::qualified(&c), "won everything from Premier: the cup's finalists go");
+        let mut v = json!({});
+        worlds_view(&c, &mut v);
+        // (below the top both of the cup's finalists go: you won it)
+        assert_eq!(v["how"], "cup");
+        assert!(v["cup"].as_str().is_some_and(|s| s.contains("Cup")) && v["top"].as_str().is_some_and(|s| !s.is_empty()), "{v}");
+        let w = get(&c).unwrap();
+        let third = w.cups.iter().find(|k| k.region == home(&c)).unwrap().places[2].clone();
+        assert_eq!(v["instead"], json!(c.clan_name(&third)));
+        stay_home(&mut c).unwrap();
+        assert!(get(&c).unwrap().field.iter().any(|e| e.clan == third && e.how == "instead"), "the one the card named");
+        let mut v = json!({});
+        worlds_view(&c, &mut v);
+        assert!(v["how"].is_null() && v["instead"].is_null());
+    }
+
+    /// Invite on Full: everything won but the league's final (lost 3-16, `final_how`: skip, forfeit...),
+    /// and your region's cup made plain (you v one, the champion v another, both semifinals to play).
+    /// The champion's id and the cup's index.
+    fn lost_top_final(id: &str, final_how: &str) -> (Career, String, usize) {
+        let mut c = in_division(id, "invite");
+        c.league.as_mut().unwrap().level = "full".into();
+        for _ in 0..200 {
+            if let Some(n) = next_mine(&c) {
+                // (the league's final lost, everything else won)
+                let me = c.clan.id.clone();
+                let fin = n.kind == "match" && c.league.as_ref().is_some_and(|s| s.fixtures.iter().any(|f| f.stage == "final" && f.score.is_none() && (f.a == me || f.b == me)));
+                if fin {
+                    finish_night(&mut c, &n, Outcome { score: [3, 16], how: final_how.into(), map: n.map.clone(), ..Default::default() });
+                } else {
+                    play(&mut c, &n, 16, 3);
+                }
+                continue;
+            }
+            let q: Vec<usize> = c.league.as_ref().unwrap().queue.clone();
+            let Some(i) = q.into_iter().find(|i| matches!(at(*i), At::League(_))) else { break };
+            season::real_done(&mut c, i, &Outcome { score: [16, 11], ..Default::default() });
+        }
+        let me = c.clan.id.clone();
+        assert_eq!(c.league.as_ref().unwrap().ended, "final", "lost the final");
+        let fin = c.league.as_ref().unwrap().fixtures.iter().filter(|f| f.stage == "final").last().cloned().unwrap();
+        let champion = knockout_winner(&fin);
+        let mut w = get(&c).unwrap();
+        assert!(w.field.is_empty());
+        // (your region's cup made plain: you v one, the champion v another)
+        let k = w.cups.iter().position(|k| k.region == home(&c)).unwrap();
+        let rest: Vec<String> = c.league.as_ref().unwrap().clans.iter().filter(|x| **x != me && **x != champion).take(2).cloned().collect();
+        let semi = |a: &str, b: &str| Fixture { stage: "semi".into(), a: a.into(), b: b.into(), ..Default::default() };
+        w.cups[k] = Cup { region: w.cups[k].region.clone(), name: w.cups[k].name.clone(), clans: vec![me.clone(), champion.clone(), rest[0].clone(), rest[1].clone()], how: vec!["table".into(); 4], games: vec![semi(&me, &rest[1]), semi(&champion, &rest[0])], places: vec![] };
+        put(&mut c, &w);
+        (c, champion, k)
+    }
+
+    /// U-055: the top division's final lost while your region's cup is on: maybe, not sure
+    #[test]
+    fn losing_the_top_final_is_a_maybe_until_the_cup_says() {
+        let (mut c, champion, k) = lost_top_final("c-rg-maybe", "skip");
+        let mut w = get(&c).unwrap();
+        assert_eq!(going_how(&c), Some(Going::Maybe { champion: champion.clone(), in_cup: true }));
+        assert!(worlds::waiting_for_field(&c));
+        let mut v = json!({});
+        worlds_view(&c, &mut v);
+        assert_eq!(v["waitingSure"], json!({"sure": false, "champion": c.clan_name(&champion), "inCup": true}));
+        // you lose your semifinal: it hangs on the champion
+        w.cups[k].games[0].score = Some([5, 13]);
+        put(&mut c, &w);
+        assert_eq!(going_how(&c), Some(Going::Maybe { champion: champion.clone(), in_cup: false }));
+        // the champion out too: you aren't going, and nothing waits on it
+        w.cups[k].games[1].score = Some([5, 13]);
+        put(&mut c, &w);
+        assert_eq!(going_how(&c), None);
+        assert!(!worlds::waiting_for_field(&c));
+        // you and the champion both through to the cup's final: you go either way
+        w.cups[k].games[0].score = Some([13, 5]);
+        w.cups[k].games[1].score = Some([13, 5]);
+        put(&mut c, &w);
+        assert_eq!(going_how(&c), Some(Going::Sure));
+        let mut v = json!({});
+        worlds_view(&c, &mut v);
+        assert_eq!(v["waitingSure"], json!({"sure": true}));
+    }
+
+    /// U-017: no weekend cup from your regional cup's draw to your last game in it
+    #[test]
+    fn no_weekend_cup_while_your_regional_cup_is_on() {
+        let mut c = in_division("c-rg-wkcup", "invite");
+        let (cut, _, _) = weeks(c.league.as_ref().unwrap());
+        assert!(cut > 1 && !cup_pending_for_me(&c), "early in the season a weekend cup is fine");
+        for _ in 0..60 {
+            if c.night(NIGHT_SEMI).is_some() {
+                break;
+            }
+            let Some(n) = next_mine(&c) else { break };
+            play(&mut c, &n, 16, 9);
+        }
+        assert!(c.night(NIGHT_SEMI).is_some_and(|n| n.state != "done"), "your semifinal is a night to come");
+        assert!(cup_pending_for_me(&c));
+        // an offer from before the draw can't be joined now
+        let wk = super::super::events::abs_week(&c);
+        c.extra.insert("cup".into(), json!({"id": "cx", "name": "Sunday Frag Cup", "state": "offer", "entry": 5, "prize": 30, "offered": wk}));
+        let fund = c.fund;
+        assert!(super::super::cups::join(&mut c, "cx", 1000).unwrap_err().contains("regional cup"));
+        assert_eq!(c.fund, fund, "nothing paid");
+        // and none is offered, however often the week turns
+        c.extra.remove("cup");
+        c.extra.remove("cupLast");
+        for _ in 0..20 {
+            super::super::cups::after_week(&mut c);
+        }
+        assert!(c.extra.get("cup").is_none());
+        // the semifinal played (won): still in it until the final and third-place game are over
+        let n = c.night(NIGHT_SEMI).cloned().unwrap();
+        play(&mut c, &n, 16, 9);
+        assert!(cup_pending_for_me(&c));
+        for _ in 0..60 {
+            if get(&c).unwrap().cups.iter().find(|k| k.region == home(&c)).is_some_and(|k| !k.places.is_empty()) {
+                break;
+            }
+            let Some(n) = next_mine(&c) else { break };
+            play(&mut c, &n, 16, 9);
+        }
+        assert!(get(&c).unwrap().cups.iter().find(|k| k.region == home(&c)).is_some_and(|k| !k.places.is_empty()));
+        assert!(!cup_pending_for_me(&c), "your cup's over: weekend cups again");
+    }
+
+    /// U-015: a recording kept by hand ("Replay later") outlives its fixture's season
+    #[test]
+    fn a_kept_recording_outlives_the_season() {
+        use std::time::{Duration, SystemTime};
+        let mut c = in_division("c-rg-keeprec", "premier");
+        season_out(&mut c, 16, 3, false);
+        let dir = std::env::temp_dir().join(format!("ls-rg-keeprec-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let pre = format!("career-{}_", c.id.replace('-', "_"));
+        let at = |i: u64| SystemTime::now() - Duration::from_secs(10 * 3600) + Duration::from_secs(i);
+        let write = |name: &str, t: SystemTime| {
+            std::fs::write(dir.join(name), vec![b'x'; 1 << 10]).unwrap();
+            std::fs::File::options().write(true).open(dir.join(name)).unwrap().set_modified(t).unwrap();
+        };
+        // another clans' league game kept by hand, its recording in after the keep
+        let me = c.clan.id.clone();
+        let i = c.league.as_ref().unwrap().fixtures.iter().position(|f| f.a != me && f.b != me && f.score.is_some()).unwrap();
+        let kept = format!("{pre}f{i}_1_de_x_1.csv");
+        write(&kept, at(0));
+        {
+            let f = &mut c.league.as_mut().unwrap().fixtures[i];
+            f.keep = true;
+            f.recording = Some(kept.clone());
+        }
+        turn_season(&mut c).unwrap();
+        assert!(!c.league.as_ref().unwrap().fixtures.iter().any(|f| f.recording.as_deref() == Some(kept.as_str())), "a new season: its fixture is gone");
+        assert_eq!(super::super::recordings::kept_others(&c), vec![kept.clone()]);
+        // eleven newer ones; keep the last one
+        for j in 0..11u64 {
+            write(&format!("{pre}f{}_1_de_y_1.csv", 500 + j), at(10 + j));
+        }
+        super::super::recordings::set(&mut c, 1, 500);
+        let gone = super::super::recordings::trim(&mut c, &dir);
+        assert_eq!(gone.len(), 10, "{gone:?}");
+        assert!(dir.join(&kept).exists(), "kept however many newer ones came");
+        // let go of: it goes with the older ones
+        super::super::recordings::keep_other(&mut c, &kept, false);
+        super::super::recordings::trim(&mut c, &dir);
+        assert!(!dir.join(&kept).exists());
+        assert!(super::super::recordings::kept_others(&c).is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     /// The League page's fixtures for the regions spec (app/ui/tests/fixtures/career/regions-*.json):
     /// `cargo test regions_ui_fixtures -- --ignored`
     #[test]
@@ -1979,6 +2251,15 @@ mod tests {
         }
         tidy(&mut i);
         put("invited", super::super::view(&i, None));
+        // Invite, the league's final forfeited (left twice) and your cup semifinal a no-show: you
+        // go only if the league's champion wins the cup (U-055, U-019)
+        let (mut m, _, k) = lost_top_final("c-20440-6", "forfeit");
+        let mut mw = get(&m).unwrap();
+        mw.cups[k].games[0].score = Some([0, 13]);
+        mw.cups[k].games[0].how = "noshow".into();
+        super::put(&mut m, &mw);
+        tidy(&mut m);
+        put("maybe", super::super::view(&m, None));
         // still in Open in a third season, the World Finals without you begun, two seasons of history
         let mut a = premade("c-20440-5");
         season_out(&mut a, 4, 16, false);

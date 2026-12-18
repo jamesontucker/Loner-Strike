@@ -298,7 +298,19 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
     // (rep::after_night keeps the crowd on the career's copy of the night, not on `n`)
     let viewers = c.night(&n.id).unwrap_or(n).extra.get("viewers").and_then(|v| v.as_u64()).unwrap_or(0);
     // (no "thanks to the 0 who watched": the HLTV line only when someone did)
-    let key = if won && viewers > 0 { "more.site.post.won" } else if won { "more.site.post.wonQuiet" } else if us < them { "more.site.post.lost" } else { "more.site.post.tied" };
+    let key = if o.how == "noshow" {
+        "more.site.post.noShow"
+    } else if o.how == "forfeit" {
+        "more.site.post.forfeit"
+    } else if won && viewers > 0 {
+        "more.site.post.won"
+    } else if won {
+        "more.site.post.wonQuiet"
+    } else if us < them {
+        "more.site.post.lost"
+    } else {
+        "more.site.post.tied"
+    };
     post(c, &by, key, json!({"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": viewers}));
     let lab = super::rivalry::label(c, &n.vs);
     if won && !lab.is_empty() && super::events::on(c, "drama") {

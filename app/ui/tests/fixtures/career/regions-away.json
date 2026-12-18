@@ -1,12 +1,5 @@
 {
   "career": {
-    "asked": {
-      "bench": 6,
-      "dues": 7,
-      "late": 9,
-      "music": 4,
-      "strat": 4
-    },
     "calendar": 3,
     "clan": {
       "id": "bh",
@@ -47,6 +40,208 @@
       "state": "skipped"
     },
     "cupLast": 367,
+    "deck": {
+      "bench": {
+        "season": "2004-spring",
+        "week": 326
+      },
+      "benchVsCold": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "blowoutLoss": {
+        "season": "2004-summer",
+        "week": 326
+      },
+      "chat:accuseRule": {
+        "season": "2004-fall",
+        "week": 368
+      },
+      "chat:awperDrop": {
+        "season": "2004-fall",
+        "week": 362
+      },
+      "chat:awperSpot": {
+        "season": "2004-spring",
+        "week": 326
+      },
+      "chat:benchSnacks": {
+        "season": "2004-fall",
+        "week": 367
+      },
+      "chat:blowoutLoss": {
+        "season": "2004-spring",
+        "week": 328
+      },
+      "chat:czBotsJoke": {
+        "season": "2004-fall",
+        "week": 363
+      },
+      "chat:fanMoment": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "chat:findRingerChan": {
+        "season": "2004-spring",
+        "week": 324
+      },
+      "chat:lostQuiet": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "chat:lowMoodChat": {
+        "season": "2004-summer",
+        "week": 323
+      },
+      "chat:lurkJoke": {
+        "season": "2004-summer",
+        "week": 326
+      },
+      "chat:openSmurfChat": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "chat:pistolsLost": {
+        "season": "2004-summer",
+        "week": 325
+      },
+      "chat:pistolsLostChat": {
+        "season": "2004-summer",
+        "week": 324
+      },
+      "chat:practiceNote": {
+        "season": "2004-summer",
+        "week": 329
+      },
+      "chat:predictionsUp": {
+        "season": "2004-fall",
+        "week": 364
+      },
+      "chat:ratesArgument": {
+        "season": "2004-summer",
+        "week": 328
+      },
+      "chat:ringerAd": {
+        "season": "2004-spring",
+        "week": 327
+      },
+      "chat:scrimBeg": {
+        "season": "2004-summer",
+        "week": 327
+      },
+      "chat:skinBan": {
+        "season": "2004-summer",
+        "week": 322
+      },
+      "chat:tableCheck": {
+        "season": "2004-fall",
+        "week": 366
+      },
+      "chat:ventPassword": {
+        "season": "2004-fall",
+        "week": 365
+      },
+      "customSkin": {
+        "season": "2004-fall",
+        "week": 364
+      },
+      "demoHomework": {
+        "season": "2004-spring",
+        "week": 327
+      },
+      "dialUp": {
+        "season": "2004-spring",
+        "week": 328
+      },
+      "duoRequest": {
+        "season": "2004-summer",
+        "week": 325
+      },
+      "examWeek": {
+        "season": "2004-spring",
+        "week": 326
+      },
+      "flashThanks": {
+        "season": "2004-fall",
+        "week": 365
+      },
+      "fundFlush": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "group:benchStart": {
+        "season": "2004-spring",
+        "week": 326
+      },
+      "ladderChallenge": {
+        "season": "2004-summer",
+        "week": 328
+      },
+      "lanPartyHouse": {
+        "season": "2004-summer",
+        "week": 322
+      },
+      "late": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "magicRates": {
+        "season": "2004-summer",
+        "week": 324
+      },
+      "mapOfTheWeek": {
+        "season": "2004-summer",
+        "week": 329
+      },
+      "movingHouse": {
+        "season": "2004-summer",
+        "week": 323
+      },
+      "music": {
+        "season": "2004-fall",
+        "week": 362
+      },
+      "netcodePatch": {
+        "season": "2004-summer",
+        "week": 327
+      },
+      "openSmurfs": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "pcwRequest": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "pistolsLost": {
+        "season": "2004-summer",
+        "week": 323
+      },
+      "rosterLock": {
+        "season": "2004-fall",
+        "week": 366
+      },
+      "shoutcastOffer": {
+        "season": "2004-fall",
+        "week": 363
+      },
+      "soundboard": {
+        "season": "2004-fall",
+        "week": 367
+      },
+      "strat": {
+        "season": "2004-spring",
+        "week": 329
+      },
+      "wantMeHere": {
+        "season": "2004-spring",
+        "week": 324
+      },
+      "winStreak": {
+        "season": "2004-fall",
+        "week": 368
+      }
+    },
     "events": [],
     "fate": {
       "broke": 0,
@@ -1428,6 +1623,9 @@
       }
     ],
     "length": "normal",
+    "living": {
+      "bad": 328
+    },
     "messages": [
       {
         "args": {},
@@ -1479,77 +1677,171 @@
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "ns"
         },
         "chan": "ethan",
-        "key": "events.bench.say.0",
+        "key": "lockerroom:ev.benchVsCold.say.0",
         "n": 19,
         "night": "w1",
         "who": "ethan"
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "ns"
         },
         "chan": "ethan",
-        "key": "events.bench.say.1",
+        "key": "lockerroom:ev.benchVsCold.say.1",
         "n": 20,
         "night": "w1",
         "who": "ethan"
       },
       {
-        "args": {},
-        "chan": "squishy",
-        "key": "events.strat.say.0",
-        "n": 34,
-        "night": "w3",
-        "who": "squishy"
-      },
-      {
-        "args": {},
-        "chan": "squishy",
-        "key": "events.strat.say.1",
-        "n": 35,
-        "night": "w3",
-        "who": "squishy"
-      },
-      {
-        "args": {},
-        "chan": "squishy",
-        "key": "events.strat.say.2",
-        "n": 36,
-        "night": "w3",
-        "who": "squishy"
+        "args": {
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "ns"
+        },
+        "chan": "ethan",
+        "key": "lockerroom:ev.benchVsCold.say.2",
+        "n": 21,
+        "night": "w1",
+        "who": "ethan"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "xX_Pande_Xx",
+          "vsId": "ns"
         },
-        "chan": "leek",
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.pcwRequest.say.0",
+        "n": 22,
+        "night": "w1",
+        "who": "xX_Pande_Xx"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "xX_Pande_Xx",
+          "vsId": "ns"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.pcwRequest.say.1",
+        "n": 23,
+        "night": "w1",
+        "who": "xX_Pande_Xx"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "pr"
+        },
+        "chan": "ethan",
+        "key": "lockerroom:ev.wantMeHere.say.0",
+        "n": 38,
+        "night": "w3",
+        "who": "ethan"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "pr"
+        },
+        "chan": "ethan",
+        "key": "lockerroom:ev.wantMeHere.say.1",
+        "n": 39,
+        "night": "w3",
+        "who": "ethan"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "pr"
+        },
+        "chan": "ethan",
+        "key": "lockerroom:ev.wantMeHere.say.2",
+        "n": 40,
+        "night": "w3",
+        "who": "ethan"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "ringer_steve",
+          "vsId": "pr"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.findRingerChan.0",
+        "n": 41,
+        "night": "w3",
+        "who": "ringer_steve"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Muppetz",
+          "vsId": "pr"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.findRingerChan.1",
+        "n": 42,
+        "night": "w3",
+        "who": "Muppetz"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "ringer_steve",
+          "vsId": "pr"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.findRingerChan.2",
+        "n": 43,
+        "night": "w3",
+        "who": "ringer_steve"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
+        },
+        "chan": "celery",
         "key": "events.late.say.0",
-        "n": 44,
+        "n": 51,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
         },
-        "chan": "leek",
+        "chan": "celery",
         "key": "events.late.say.1",
-        "n": 45,
+        "n": 52,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
         },
-        "chan": "leek",
+        "chan": "celery",
         "key": "events.late.say.2",
-        "n": 46,
+        "n": 53,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
@@ -1559,59 +1851,329 @@
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 47,
+        "n": 59,
         "night": "",
         "who": "*"
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "nsn"
         },
         "chan": "ethan",
         "key": "events.bench.say.0",
-        "n": 49,
+        "n": 61,
         "night": "w5",
         "who": "ethan"
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "nsn"
         },
         "chan": "ethan",
         "key": "events.bench.say.1",
-        "n": 50,
+        "n": 62,
         "night": "w5",
         "who": "ethan"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "nsn"
         },
-        "chan": "leek",
-        "key": "events.late.say.0",
-        "n": 69,
-        "night": "w8",
-        "who": "leek"
+        "chan": "squishy",
+        "key": "lockerroom:ev.examWeek.say.0",
+        "n": 63,
+        "night": "w5",
+        "who": "squishy"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "nsn"
         },
-        "chan": "leek",
-        "key": "events.late.say.1",
-        "n": 70,
-        "night": "w8",
-        "who": "leek"
+        "chan": "squishy",
+        "key": "lockerroom:ev.examWeek.say.1",
+        "n": 64,
+        "night": "w5",
+        "who": "squishy"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "nsn"
         },
-        "chan": "leek",
-        "key": "events.late.say.2",
-        "n": 71,
+        "chan": "squishy",
+        "key": "lockerroom:ev.examWeek.say.2",
+        "n": 65,
+        "night": "w5",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Tw1tchy",
+          "vsId": "duh"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.ringerAd.0",
+        "n": 79,
+        "night": "w6",
+        "who": "Tw1tchy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Tw1tchy",
+          "vsId": "duh"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.ringerAd.1",
+        "n": 80,
+        "night": "w6",
+        "who": "Tw1tchy"
+      },
+      {
+        "args": {
+          "cost": 30,
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "56k"
+        },
+        "chan": "squishy",
+        "key": "lockerroom:ev.dialUp.say.0",
+        "n": 82,
+        "night": "w7",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "cost": 30,
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "56k"
+        },
+        "chan": "squishy",
+        "key": "lockerroom:ev.dialUp.say.1",
+        "n": 83,
+        "night": "w7",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "cost": 30,
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "56k"
+        },
+        "chan": "squishy",
+        "key": "lockerroom:ev.dialUp.say.2",
+        "n": 84,
+        "night": "w7",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "duh"
+        },
+        "chan": "squishy",
+        "key": "events.strat.say.0",
+        "n": 94,
         "night": "w8",
-        "who": "leek"
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "duh"
+        },
+        "chan": "squishy",
+        "key": "events.strat.say.1",
+        "n": 95,
+        "night": "w8",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Squishy",
+          "vsId": "duh"
+        },
+        "chan": "squishy",
+        "key": "events.strat.say.2",
+        "n": 96,
+        "night": "w8",
+        "who": "squishy"
+      },
+      {
+        "args": {
+          "g": "m",
+          "league": "Dial Tone League",
+          "name": "",
+          "vsId": "ns"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.skinBan.0",
+        "n": 103,
+        "night": "w1",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.movingHouse.say.0",
+        "n": 111,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.movingHouse.say.1",
+        "n": 112,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.movingHouse.say.2",
+        "n": 113,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "duh"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.0",
+        "n": 149,
+        "night": "w6",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "duh"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.1",
+        "n": 150,
+        "night": "w6",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "duh"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.2",
+        "n": 151,
+        "night": "w6",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "carl0s",
+          "vsId": "duh"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.scrimBeg.0",
+        "n": 152,
+        "night": "w6",
+        "who": "carl0s"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "carl0s",
+          "vsId": "duh"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:chat.scrimBeg.1",
+        "n": 153,
+        "night": "w6",
+        "who": "carl0s"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "tH3_k1NgZ",
+          "vsId": "56k"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.ladderChallenge.say.0",
+        "n": 155,
+        "night": "w7",
+        "who": "tH3_k1NgZ"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "tH3_k1NgZ",
+          "vsId": "56k"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.ladderChallenge.say.1",
+        "n": 156,
+        "night": "w7",
+        "who": "tH3_k1NgZ"
+      },
+      {
+        "args": {
+          "g": "m",
+          "league": "Dial Tone League",
+          "name": "",
+          "nextMap": "",
+          "vsId": "duh"
+        },
+        "chan": "#league",
+        "key": "lockerroom:ev.mapOfTheWeek.say.0",
+        "n": 166,
+        "night": "w8",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "league": "Dial Tone League",
+          "name": "",
+          "nextMap": "",
+          "vsId": "duh"
+        },
+        "chan": "#league",
+        "key": "lockerroom:ev.mapOfTheWeek.say.1",
+        "n": 167,
+        "night": "w8",
+        "who": "*"
       },
       {
         "args": {
@@ -1621,9 +2183,84 @@
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 109,
+        "n": 181,
         "night": "",
         "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Pixel Reapers",
+          "vsId": "lb"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.0",
+        "n": 191,
+        "night": "w2",
+        "who": "caster_rob"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Pixel Reapers",
+          "vsId": "lb"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.1",
+        "n": 192,
+        "night": "w2",
+        "who": "caster_rob"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Pixel Reapers",
+          "vsId": "lb"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.2",
+        "n": 193,
+        "night": "w2",
+        "who": "caster_rob"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "pr"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.customSkin.say.0",
+        "n": 200,
+        "night": "w3",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "pr"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.customSkin.say.1",
+        "n": 201,
+        "night": "w3",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "pr"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.customSkin.say.2",
+        "n": 202,
+        "night": "w3",
+        "who": "nap"
       },
       {
         "args": {
@@ -1633,9 +2270,45 @@
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 147,
+        "n": 244,
         "night": "",
         "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "admin_Kestrel",
+          "vsId": "56k"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.accuseRule.0",
+        "n": 252,
+        "night": "w7",
+        "who": "admin_Kestrel"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "n00bsaibot",
+          "vsId": "56k"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.accuseRule.1",
+        "n": 253,
+        "night": "w7",
+        "who": "n00bsaibot"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "admin_Kestrel",
+          "vsId": "56k"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.accuseRule.2",
+        "n": 254,
+        "night": "w7",
+        "who": "admin_Kestrel"
       }
     ],
     "name": "Basement Heroes",
@@ -3009,7 +3682,7 @@
         }
       ]
     },
-    "played": 1797489841,
+    "played": 1797609998,
     "players": [
       {
         "age": 19,
@@ -10826,7 +11499,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1797489841,
+    "now": 1797609998,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -11133,6 +11806,9 @@
     "full"
   ],
   "live": null,
+  "locker": {
+    "pending": []
+  },
   "money": {
     "costs": {
       "chipIn": 2,
@@ -13335,7 +14011,11 @@
     "cap_mb": 500,
     "count": 0,
     "keep": 10,
-    "mb": 0.0
+    "mb": 0.0,
+    "others": {
+      "count": 0,
+      "mb": 0.0
+    }
   },
   "regions": [
     "us",
@@ -13544,11 +14224,14 @@
             "b": "i7",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048576,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13562,11 +14245,14 @@
             "b": "i3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cpl_mill",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048577,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13580,11 +14266,14 @@
             "b": "i2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cpl_fire",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048578,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13598,11 +14287,14 @@
             "b": "i3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_nuke",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048579,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               5,
@@ -13684,11 +14376,14 @@
             "b": "wsa2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048584,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               7,
@@ -13702,11 +14397,14 @@
             "b": "wsa4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048585,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               14,
@@ -13720,11 +14418,14 @@
             "b": "wsa4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048586,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13738,11 +14439,14 @@
             "b": "wsa3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048587,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               17,
@@ -13824,11 +14528,14 @@
             "b": "wf2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048592,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -13842,11 +14549,14 @@
             "b": "weu4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048593,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13860,11 +14570,14 @@
             "b": "wf1",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048594,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -13878,11 +14591,14 @@
             "b": "weu4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048595,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -13964,11 +14680,14 @@
             "b": "wee4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048600,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -13982,11 +14701,14 @@
             "b": "wee3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048601,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -14000,11 +14722,14 @@
             "b": "wee3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048602,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               4,
@@ -14018,11 +14743,14 @@
             "b": "wf6",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cpl_mill",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048603,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -14104,11 +14832,14 @@
             "b": "was3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048608,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               25,
@@ -14122,11 +14853,14 @@
             "b": "wf5",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048609,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               8,
@@ -14140,11 +14874,14 @@
             "b": "wf5",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048610,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -14158,11 +14895,14 @@
             "b": "was4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048611,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -14244,11 +14984,14 @@
             "b": "wme1",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048616,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -14262,11 +15005,14 @@
             "b": "wme4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048617,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -14280,11 +15026,14 @@
             "b": "wme2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048618,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               2,
@@ -14298,11 +15047,14 @@
             "b": "wme4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048619,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               10,
@@ -14384,11 +15136,14 @@
             "b": "woc3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048624,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               14,
@@ -14402,11 +15157,14 @@
             "b": "woc2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_nuke",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048625,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -14420,11 +15178,14 @@
             "b": "woc4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048626,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               10,
@@ -14438,11 +15199,14 @@
             "b": "woc2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_nuke",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048627,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -14732,11 +15496,14 @@
         "b": "woc4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_nuke",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097152,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14750,11 +15517,14 @@
         "b": "wee3",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_train",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097153,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           19,
@@ -14768,11 +15538,14 @@
         "b": "i4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_aztec",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097154,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           6,
@@ -14786,11 +15559,14 @@
         "b": "wee3",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_train",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097155,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14804,11 +15580,14 @@
         "b": "wee3",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_inferno",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097156,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           7,
@@ -14822,11 +15601,14 @@
         "b": "was2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_dust2",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097157,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           9,
@@ -14840,11 +15622,14 @@
         "b": "wme2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_nuke",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097158,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14858,11 +15643,14 @@
         "b": "wf1",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_nuke",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097159,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14876,11 +15664,14 @@
         "b": "i2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_aztec",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097160,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           6,
@@ -14894,11 +15685,14 @@
         "b": "wf1",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_inferno",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097161,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14912,11 +15706,14 @@
         "b": "wf1",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_inferno",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097162,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14930,11 +15727,14 @@
         "b": "wsa2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_train",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097163,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           11,
@@ -14948,11 +15748,14 @@
         "b": "wsa2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_aztec",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097164,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -14966,11 +15769,14 @@
         "b": "i4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_nuke",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097165,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           9,
@@ -14984,11 +15790,14 @@
         "b": "wsa2",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_inferno",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097166,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           13,
@@ -15002,11 +15811,14 @@
         "b": "i4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_train",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097167,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           8,
@@ -15020,11 +15832,14 @@
         "b": "i4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_nuke",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097168,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           6,
@@ -15038,11 +15853,14 @@
         "b": "i4",
         "goesOn": 0,
         "how": "quick",
+        "keep": false,
         "map": "de_train",
+        "match": null,
         "mine": false,
         "note": "",
         "q": 2097169,
         "queued": false,
+        "recording": null,
         "running": false,
         "score": [
           15,
@@ -15546,7 +16364,10 @@
   },
   "worlds": {
     "cost": 160,
+    "cup": "Dial Tone Cup",
     "holds": null,
+    "how": null,
+    "instead": null,
     "lan": {
       "tables": [
         [
@@ -16043,7 +16864,9 @@
       "de_aztec"
     ],
     "qualified": false,
-    "waitingField": false
+    "top": "Dial Tone Invite",
+    "waitingField": false,
+    "waitingSure": null
   },
   "you_pos": "anchor"
 }

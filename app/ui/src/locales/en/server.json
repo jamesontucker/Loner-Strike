@@ -1143,6 +1143,7 @@
     "cupFund": "The clan fund can't pay the entry fee.",
     "cupGone": "That cup isn't open anymore.",
     "cupNoClans": "Not enough clans signed up for that cup.",
+    "cupRegional": "Your regional cup comes first. No weekend cup until you've played your last game in it.",
     "customHardcore": "A Custom world career can't be Hardcore.",
     "noFind": "Nobody from #pickup is waiting for an invite.",
     "noSuchTarget": "That player isn't in another clan.",

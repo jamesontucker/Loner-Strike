@@ -1,11 +1,5 @@
 {
   "career": {
-    "asked": {
-      "bench": 2,
-      "dues": 3,
-      "late": 5,
-      "music": 4
-    },
     "clan": {
       "id": "bh",
       "name": "Basement Heroes",
@@ -23,6 +17,52 @@
       "state": "offer"
     },
     "cupLast": 325,
+    "deck": {
+      "bench": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "chat:benchSnacks": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "chat:cfgBackup": {
+        "season": "2004-spring",
+        "week": 324
+      },
+      "chat:nervesBefore": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "chat:streakWin": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "group:benchStart": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "ladderChallenge": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "lanMoney": {
+        "season": "2004-spring",
+        "week": 324
+      },
+      "late": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "netcodePatch": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "rosterLock": {
+        "season": "2004-spring",
+        "week": 325
+      }
+    },
     "events": [],
     "fate": {
       "broke": 0,
@@ -914,7 +954,9 @@
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "ns"
         },
         "chan": "ethan",
         "key": "events.bench.say.0",
@@ -924,7 +966,9 @@
       },
       {
         "args": {
-          "name": "Ethan007"
+          "g": "m",
+          "name": "Ethan007",
+          "vsId": "ns"
         },
         "chan": "ethan",
         "key": "events.bench.say.1",
@@ -934,45 +978,111 @@
       },
       {
         "args": {
+          "g": "m",
+          "name": "tH3_k1NgZ",
+          "vsId": "ns"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.ladderChallenge.say.0",
+        "n": 24,
+        "night": "w1",
+        "who": "tH3_k1NgZ"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "tH3_k1NgZ",
+          "vsId": "ns"
+        },
+        "chan": "#find-a-scrim",
+        "key": "lockerroom:ev.ladderChallenge.say.1",
+        "n": 25,
+        "night": "w1",
+        "who": "tH3_k1NgZ"
+      },
+      {
+        "args": {
           "entry": 5,
           "name": "Respawn Weekend Open",
           "prize": 30
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 24,
+        "n": 29,
         "night": "",
         "who": "*"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
         },
-        "chan": "leek",
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.0",
+        "n": 39,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.1",
+        "n": 40,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Nap",
+          "vsId": "lb"
+        },
+        "chan": "nap",
+        "key": "lockerroom:ev.netcodePatch.say.2",
+        "n": 41,
+        "night": "w2",
+        "who": "nap"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
+        },
+        "chan": "celery",
         "key": "events.late.say.0",
-        "n": 54,
+        "n": 63,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
         },
-        "chan": "leek",
+        "chan": "celery",
         "key": "events.late.say.1",
-        "n": 55,
+        "n": 64,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
-          "name": "Leek"
+          "g": "m",
+          "name": "Celery",
+          "vsId": "cad"
         },
-        "chan": "leek",
+        "chan": "celery",
         "key": "events.late.say.2",
-        "n": 56,
+        "n": 65,
         "night": "w4",
-        "who": "leek"
+        "who": "celery"
       },
       {
         "args": {
@@ -982,7 +1092,7 @@
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 57,
+        "n": 71,
         "night": "",
         "who": "*"
       }
@@ -1859,7 +1969,7 @@
       }
     ],
     "pace": "own",
-    "played": 1797489841,
+    "played": 1797609997,
     "players": [
       {
         "age": 19,
@@ -7750,7 +7860,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1797489841,
+    "now": 1797609997,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -8028,6 +8138,9 @@
     "full"
   ],
   "live": null,
+  "locker": {
+    "pending": []
+  },
   "money": {
     "costs": {
       "chipIn": 2,
@@ -9527,7 +9640,11 @@
     "cap_mb": 500,
     "count": 0,
     "keep": 10,
-    "mb": 0.0
+    "mb": 0.0,
+    "others": {
+      "count": 0,
+      "mb": 0.0
+    }
   },
   "regions": [
     "us",
@@ -9736,11 +9853,14 @@
             "b": "i1",
             "goesOn": 0,
             "how": "skip",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048576,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -9754,11 +9874,14 @@
             "b": "i7",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_inferno",
+            "match": "m",
             "mine": false,
             "note": "",
             "q": 1048577,
             "queued": true,
+            "recording": null,
             "running": true,
             "score": null,
             "stage": "semi",
@@ -9832,11 +9955,14 @@
             "b": "wsa3",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048584,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -9847,11 +9973,14 @@
             "b": "wf3",
             "goesOn": 0,
             "how": "skip",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048585,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -9928,11 +10057,14 @@
             "b": "wf1",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048592,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -9943,11 +10075,14 @@
             "b": "wf4",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_nuke",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048593,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10021,11 +10156,14 @@
             "b": "wee4",
             "goesOn": 0,
             "how": "skip",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048600,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -10039,11 +10177,14 @@
             "b": "wee3",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_nuke",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048601,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10117,11 +10258,14 @@
             "b": "was4",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048608,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10132,11 +10276,14 @@
             "b": "was2",
             "goesOn": 0,
             "how": "skip",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048609,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -10213,11 +10360,14 @@
             "b": "wme4",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048616,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10228,11 +10378,14 @@
             "b": "wme3",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_cpl_fire",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048617,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10306,11 +10459,14 @@
             "b": "woc4",
             "goesOn": 0,
             "how": "skip",
+            "keep": false,
             "map": "de_cpl_mill",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048624,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               16,
@@ -10324,11 +10480,14 @@
             "b": "woc3",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_cpl_fire",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048625,
             "queued": true,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -10845,7 +11004,10 @@
   },
   "worlds": {
     "cost": 160,
+    "cup": "Dial Tone Cup",
     "holds": null,
+    "how": null,
+    "instead": null,
     "lan": null,
     "pool": [
       "de_dust2",
@@ -10855,7 +11017,9 @@
       "de_aztec"
     ],
     "qualified": false,
-    "waitingField": false
+    "top": "Dial Tone Invite",
+    "waitingField": false,
+    "waitingSure": null
   },
   "you_pos": "anchor"
 }

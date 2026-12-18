@@ -293,6 +293,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     // the regions, this season's cups and the World Finals' field (regions.rs)
     out["world"] = regions::view(c);
     out["worlds"]["waitingField"] = json!(worlds::waiting_for_field(c));
+    // (how you got in, who goes if you stay home, whether the trip is sure yet: regions.rs)
+    regions::worlds_view(c, &mut out["worlds"]);
     out["worlds"]["holds"] = json!(worlds::holds_season(c));
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());
@@ -3575,7 +3577,8 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
             nn.note.clear();
         }
         c.played = now();
-        let changes = people::after_night(c, "match", &o, &[]);
+        // (form, morale and growth only from a night played out: story::given)
+        let changes = if story::given(&o) { vec![] } else { people::after_night(c, "match", &o, &[]) };
         story::grew(c, &changes, &n.id);
         // (the Locker room deck after a cup or LAN game too: deck.rs)
         story::deck(c, n, &o);
@@ -3637,7 +3640,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
         c.week = week_after(c, n, &o);
     }
     let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
-    let changes = people::after_night(c, &n.kind, &o, &asked);
+    let changes = if story::given(&o) { vec![] } else { people::after_night(c, &n.kind, &o, &asked) };
     if n.kind == "match" {
         for p in c.players.iter_mut() {
             p.extra.remove("askedToSit");
@@ -4015,6 +4018,51 @@ mod localrun;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A night given away (a Real time no-show, or a forfeit on Hardcore) isn't judged as played:
+    /// the Locker room says what it was and nothing else (no star, worst, blame, taunt, deck
+    /// question or memory of the 0:13 line), nobody's form or growth moves, the clan site says it
+    #[test]
+    fn a_no_show_or_forfeit_is_not_judged_as_played() {
+        for how in ["noshow", "forfeit"] {
+            let mut c = new_career(&format!("c-given-{how}"), "cstrike", 1);
+            let me = c.clan.id.clone();
+            let n = c.night("w1").unwrap().clone();
+            let o = if how == "noshow" {
+                pace::no_show(&n)
+            } else {
+                // (left twice after a few rounds: the lines so far are a rout, and must not count)
+                let line = |p: &save::Player, k: u32, d: u32| save::Line { id: p.id.clone(), name: p.name.clone(), bot: 1, k, d, od: d / 2, ..Default::default() };
+                let ours: Vec<save::Line> = c.players.iter().filter(|p| p.clan == me && !p.bench).take(5).enumerate().map(|(i, p)| line(p, i as u32, 9 + i as u32)).collect();
+                let theirs: Vec<save::Line> = c.players.iter().filter(|p| p.clan == n.vs).take(5).map(|p| line(p, 14, 1)).collect();
+                let mut nn = n.clone();
+                nn.so_far = Some(Outcome { score: [0, 9], rounds: 9, map: n.map.clone(), teams: [ours, theirs], ..Default::default() });
+                consequences::forfeit(&nn)
+            };
+            assert_eq!(o.how, how);
+            let forms: Vec<(String, Option<Value>)> = c.players.iter().map(|p| (p.id.clone(), p.extra.get("form").cloned())).collect();
+            finish_night(&mut c, &n, o.clone());
+            let said: Vec<&str> = c.messages.iter().filter(|m| m.night == n.id && m.chan == "#clan").map(|m| m.key.as_str()).collect();
+            assert!(said.contains(&if how == "noshow" { "irc.noShow" } else { "irc.forfeited" }), "{how}: {said:?}");
+            for k in ["irc.matchLost", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
+                assert!(!said.contains(&k), "{how}: {k} in {said:?}");
+            }
+            let asked: Vec<&str> = c.events.iter().filter(|e| e.night == n.id).map(|e| e.id.as_str()).collect();
+            for k in ["scrimStar", "scrimWorst", "afterWin", "afterLoss", "rivalTaunt", "rivalSalty"] {
+                assert!(!asked.contains(&k), "{how}: {k} asked: {asked:?}");
+            }
+            assert!(deck::run(&mut c.clone(), &n, &o).is_empty(), "{how}: no deck question");
+            for (id, form) in &forms {
+                let p = c.player(id).unwrap();
+                assert_eq!(&p.extra.get("form").cloned(), form, "{how}: {id}'s form");
+                assert!(!p.memories.iter().any(|m| m.night == n.id), "{how}: {id} remembers the night: {:?}", p.memories);
+            }
+            // (the night is done, the league has the score; the site says what it was)
+            assert_eq!(c.night(&n.id).unwrap().state, "done");
+            let extra = serde_json::to_string(&c.extra).unwrap_or_default();
+            assert!(!extra.contains("more.site.post.lost"), "{how}: the site calls it a loss");
+        }
+    }
 
     /// C-012: a played semifinal stays in its week when you're out; a won one moves to the final's
     #[test]
