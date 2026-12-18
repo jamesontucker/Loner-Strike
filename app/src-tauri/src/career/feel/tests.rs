@@ -118,12 +118,17 @@ fn contracts_come_from_the_coach_and_milestones_from_real_counts() {
     assert_eq!((k[0].kind, k[0].who.as_str(), k[0].target), ("siteheld", "B", ((3 * n.maxrounds.max(10)) / 30).max(1)));
     assert!(k[0].why.contains("Bombsite B"));
     assert_eq!(k[1].kind, "opening");
+    // C-015: each says which night set it (the result page shows "set after …", not tonight's)
+    assert!(k.iter().all(|x| x.after == "old"), "{k:?}");
+    assert_eq!(plan(&tonight(&c, &n, false, None), "m")["contracts"][0]["after"], json!("old"));
     assert!(k.iter().all(|x| CONTRACT_KINDS.contains(&x.kind)));
     assert_eq!(contracts(&c, &n, 1).len(), 1);
     assert!(contracts(&c, &n, 0).is_empty());
     // no notes at all: the coach's standing goals
     let fresh = career();
-    assert_eq!(contracts(&fresh, fresh.night("w1").unwrap(), 2).len(), 2);
+    let standing = contracts(&fresh, fresh.night("w1").unwrap(), 2);
+    assert_eq!(standing.len(), 2);
+    assert!(standing.iter().all(|x| x.after.is_empty()));
 
     // milestones: a player 3 kills short of 100 gets the 100th; Focused only the big ones
     let mut c = career();
@@ -350,4 +355,24 @@ fn career_feel_fixtures() {
     set_quake(Some(json!({"installed": true, "announcer": "classic"})));
     put("feel-settings", &crate::career::view(&s, None));
     set_quake(None);
+}
+
+/// C-025: "Done: 1 trades" read wrong: one is one
+#[test]
+fn goal_words_count_one_and_more() {
+    assert_eq!(plural(1, "trade", "trades"), "1 trade");
+    assert_eq!(plural(3, "trade", "trades"), "3 trades");
+    // a 12-round scrim: the scaled targets can be 1
+    let mut c = career();
+    let mut prev = c.night("w1").unwrap().clone();
+    prev.id = "old".into();
+    prev.state = "done".into();
+    let mut a = serde_json::Map::new();
+    a.insert("count".into(), json!(5));
+    prev.result = Some(Outcome { coach: vec![Note { kind: "try".into(), key: "coach.tryTrades".into(), args: a, ..Default::default() }], ..Default::default() });
+    c.nights.insert(0, prev);
+    let mut n12 = c.night("w1").unwrap().clone();
+    n12.maxrounds = 12;
+    let k = contracts(&c, &n12, 1);
+    assert_eq!((k[0].target, k[0].done.as_str(), k[0].text.as_str()), (2, "2 trades", "trade 2 deaths"));
 }

@@ -173,18 +173,45 @@ pub fn half_notes(o: &Outcome, half: usize, ours: &[String], places: Places, rec
     first.log.truncate(half);
     first.kills.retain(|k| (k.round as usize) < half);
     first.rounds = first.log.len() as u32;
-    notes_in(&first, ours, places, rec, Voice::Career)
+    let mine = |id: &str| ours.iter().any(|x| x == id);
+    let all = candidates(&first, &mine, places, rec);
+    let mut out = pick(&first, &all, Voice::Career, true);
+    // (a "try" about the side you just left can't be used in the next half: sides swap. It's
+    // kept, under "when you're <side> again", only when nothing for the coming half was found)
+    let left = first.log.iter().rev().find_map(our_side);
+    for n in out.iter_mut().filter(|n| n.kind == "try") {
+        if let (Some(side), true) = (left, SIDE_BOUND.contains(&topic_of(&all, &n.key))) {
+            n.kind = "later".into();
+            n.args.insert("again".into(), json!(side));
+        }
+    }
+    out
+}
+
+/// The "try" topics about one side of the map: their T side's sites and timings, your plans on
+/// the side you played (at half-time they wait for that side to come back)
+const SIDE_BOUND: &[&str] = &["sites", "plans"];
+
+fn topic_of(all: &[Cand], key: &str) -> &'static str {
+    all.iter().find(|c| c.note.key == key).map(|c| c.topic).unwrap_or("")
 }
 
 /// The notes in a voice: Career's three, or Play's "this cost your team" and "try next time"
 pub fn notes_in(o: &Outcome, ours: &[String], places: Places, rec: RoundStarts, v: Voice) -> Vec<Note> {
     let mine = |id: &str| ours.iter().any(|x| x == id);
     let all = candidates(o, &mine, places, rec);
+    pick(o, &all, v, false)
+}
+
+/// The notes picked from what the night could say. `half`: half-time, where a "try" for the
+/// coming half (any side) beats a heavier one about the side being left
+fn pick(o: &Outcome, all: &[Cand], v: Voice, half: bool) -> Vec<Note> {
     // (the heaviest of a kind on something not said yet; a "try" never repeats what was said: no
     // try note is better than the same point twice)
     let best = |kind: &str, not: &[&str]| -> Option<&Cand> {
         let of_kind = all.iter().filter(|c| c.note.kind == kind);
-        let fresh = of_kind.clone().filter(|c| !not.contains(&c.topic)).max_by(|a, b| a.weight.total_cmp(&b.weight));
+        let heaviest = |a: &&Cand, b: &&Cand| (half && kind == "try" && !SIDE_BOUND.contains(&a.topic)).cmp(&(half && kind == "try" && !SIDE_BOUND.contains(&b.topic))).then(a.weight.total_cmp(&b.weight));
+        let fresh = of_kind.clone().filter(|c| !not.contains(&c.topic)).max_by(heaviest);
         if kind == "try" {
             return fresh;
         }
@@ -731,6 +758,35 @@ mod tests {
         // half-time: only the half's rounds count
         let h = half_notes(&o, 4, &ours, &none, None);
         assert!(h.iter().all(|x| x.rounds.iter().all(|r| *r <= 4)), "{h:?}");
+    }
+
+    /// C-007: at half-time the "try" is for the coming half; one about the side just left waits,
+    /// labelled for when that side comes back
+    #[test]
+    fn half_time_try_is_for_the_coming_half() {
+        let ours: Vec<String> = ["leek", "nap", "you"].iter().map(|s| s.to_string()).collect();
+        let none = |_: [i32; 3]| String::new();
+        let lines = vec![line("leek", 0, 2, 2, 6), line("nap", 0, 2, 2, 6), line("you", 0, 2, 1, 6)];
+        // six rounds on CT, they went B every time and won five
+        let log: Vec<Round> = (0..6u32).map(|r| Round { w: if r == 2 { 0 } else { 1 }, side: if r == 2 { "CT".into() } else { "T".into() }, plans: vec!["Rush B".into(), String::new()], ..Default::default() }).collect();
+        let o = Outcome { log: log.clone(), teams: [lines.clone(), vec![]], ..Default::default() };
+        let h = half_notes(&o, 6, &ours, &none, None);
+        let site = h.iter().find(|n| n.key == "coach.trySite").expect("the site note is kept");
+        assert_eq!((site.kind.as_str(), site.args["again"].as_str()), ("later", Some("CT")), "{h:?}");
+        assert!(!h.iter().any(|n| n.kind == "try"), "{h:?}");
+        // after the night it's an ordinary "try" (next time)
+        assert!(notes(&o, &ours, &none, None).iter().any(|n| n.key == "coach.trySite" && n.kind == "try"));
+        // deaths nobody traded: a note for any side, so that one is the half's "try"
+        let mut kills = Vec::new();
+        for r in 0..6u32 {
+            kills.push(kill_t(r, 10.0 + r as f32, "kevin", if r % 2 == 0 { "leek" } else { "nap" }));
+        }
+        let o2 = Outcome { log, kills, teams: [lines, vec![line("kevin", 0, 0, 6, 0)]], ..Default::default() };
+        let h2 = half_notes(&o2, 6, &ours, &none, None);
+        let tr: Vec<_> = h2.iter().filter(|n| n.kind == "try").collect();
+        assert_eq!(tr.len(), 1, "{h2:?}");
+        assert_eq!(tr[0].key, "coach.tryTrades");
+        assert!(!h2.iter().any(|n| n.kind == "later"), "{h2:?}");
     }
 
     #[test]

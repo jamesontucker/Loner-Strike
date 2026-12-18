@@ -31,8 +31,9 @@ export default function Week({ view, setView, openTab }: TabProps) {
   const dayName = (d: Day | undefined) => (d?.date ? fmtDate(d.date, { weekday: "long" }) : "");
   const realtime = view.clock?.pace === "realtime";
   const guide = useGuide(view);
-  // (free days: narrow date chips, so the week strip is about the nights)
-  const cols = days.map((d) => (d.items[0]?.kind === "night" ? "minmax(0, 1fr)" : "minmax(0, .42fr)")).join(" ");
+  // (free days in a row: one narrow card for the run of them, so the week strip is about the nights)
+  const shown = stripOf(days);
+  const cols = shown.map((x) => (x.kind === "free" ? "minmax(0, .5fr)" : x.d.items[0]?.kind === "night" ? "minmax(0, 1fr)" : "minmax(0, .42fr)")).join(" ");
   return (
     <div className="wk-page wk-week">
       <MoreLinks view={view} openTab={openTab} tab="week" />
@@ -102,9 +103,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
         </section>
       )}
       <ol className="wk-days hm-days" style={{ ["--wk-cols" as string]: cols }} aria-label={t("week2.daysLabel")}>
-        {days.map((d) => (
-          <DayCard key={d.dow} d={d} view={view} tonight={tonight} setView={setView} openTab={openTab} />
-        ))}
+        {shown.map((x) => (x.kind === "free" ? <FreeDays key={x.days[0].dow} days={x.days} /> : <DayCard key={x.d.dow} d={x.d} view={view} tonight={tonight} setView={setView} openTab={openTab} />))}
       </ol>
       {!tonight && (
         // (the season's over: one clear way on, to the League's end of season and Start next season)
@@ -151,6 +150,38 @@ function Rhythm({ days, clock }: { days: Day[]; clock?: Clock }) {
       {clock && (clock.pace === "realtime" ? t("week2.yourNights", { days: list(mine), time: minuteTime(clock.minute) }) : t("week2.ownNights"))}
       {clock?.pace === "realtime" && moved && <> {t("week2.movedDefault", { time: minuteTime(19 * 60 + 30) })}</>}
     </p>
+  );
+}
+
+/** The strip's cards: each day with something on it, and each run of plain free days as one */
+type Shown = { kind: "day"; d: Day } | { kind: "free"; days: Day[] };
+function stripOf(days: Day[]): Shown[] {
+  const out: Shown[] = [];
+  for (const d of days) {
+    const free = d.items.length === 1 && d.items[0].kind === "rest" && !d.items[0].text;
+    const last = out[out.length - 1];
+    if (free && last?.kind === "free") last.days.push(d);
+    else out.push(free ? { kind: "free", days: [d] } : { kind: "day", d });
+  }
+  return out;
+}
+
+/** A run of free days ("Mon - Tue, Feb 16 - 17: free days, nothing on") */
+function FreeDays({ days }: { days: Day[] }) {
+  const { t } = useT("career");
+  const first = days[0], last = days[days.length - 1];
+  const wd = (d: Day) => (d.date ? fmtDate(d.date, { weekday: "short" }) : "");
+  const md = (d: Day) => (d.date ? fmtDate(d.date, { month: "short", day: "numeric" }) : "");
+  const many = days.length > 1;
+  return (
+    <li className="wk-day rest wk-free" data-days={days.length}>
+      <header>
+        <b>{many ? t("week2.dayRange", { from: wd(first), to: wd(last) }) : wd(first)}</b>
+        <span className="wk-dim">{many ? t("week2.dayRange", { from: md(first), to: md(last) }) : md(first)}</span>
+      </header>
+      <span className="wk-kind">{t("week2.freeDays", { count: days.length })}</span>
+      <p className="wk-sm wk-dim">{t("week2.freeText")}</p>
+    </li>
   );
 }
 
@@ -237,7 +268,7 @@ function NightBlock({ n, view, isNext, setView, openTab }: { n: Night; view: Vie
           {outcomeOf(r) === "lost" && r.log.length > 0 ? (
             <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "why", n.id)}>{t("week2.whyLost")}</button>
           ) : r.recording && ON_THIS_COMPUTER ? (
-            <BusyButton className="wk-btn wk-small" busy={replay.opening(n.id)} label={t("week2.replay")} busyLabel={t("result.opening")} onClick={() => replay.open(n.id, r.recording!)} />
+            <BusyButton className="wk-btn wk-small" busy={replay.opening(n.id)} label={t("week2.replay")} busyLabel={t("result.opening")} onClick={() => replay.open(n.id, r.recording!, undefined, t("result.replayNight", { vs: clanName(c, n.vs), map: r.map, us: r.score[0], them: r.score[1] }))} />
           ) : (
             <button type="button" className="wk-btn wk-small" onClick={() => goTo(openTab, "result", n.id)}>{t("night.seeResult")}</button>
           )}

@@ -2,10 +2,11 @@
 // the last match week's ledger, what it pays for (the server and Vent, kept or dropped here),
 // and where more comes from.
 import { postJson, useActions } from "../../api";
-import { Trans, useT } from "../../i18n";
+import { hasText, Trans, useT } from "../../i18n";
 import { useToast } from "../../ui";
 import { Term } from "./glossary";
-import { failed, type View } from "./types";
+import { gk } from "./parts";
+import { failed, type Ledger, type View } from "./types";
 import "./rooms.css";
 
 const money = (n: number) => (n < 0 ? `-$${-n}` : `$${n}`);
@@ -17,7 +18,11 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
   const c = view.career;
   const m = view.money!;
   const last = m.ledger[m.ledger.length - 1];
-  const net = last ? last.lines.reduce((n, l) => n + l.amount, 0) : 0;
+  // (everything the fund did that week: the week's money, and the cup, gear and Locker room spends
+  // around it, each its own ledger entry; C-024)
+  const lines = last ? m.ledger.filter((x) => x.week === last.week).flatMap((x) => x.lines) : [];
+  const weekly = m.ledger.filter((x) => x.night).pop();
+  const net = weekly ? weekly.lines.reduce((n, l) => n + l.amount, 0) : 0;
   const set = (what: "server" | "vent", on: boolean) =>
     run(`career:money:${c.id}:${what}`, async () => {
       const r = await postJson<View | { ok: false; error: string }>(`/api/career/${encodeURIComponent(c.id)}/money`, { what, on }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
@@ -25,7 +30,16 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
       setView(r);
       toast(t(`money.${on ? "kept" : "dropped"}.${what}`));
     }, t("night.saving"));
-  const line = (key: string, count?: number, who?: string) => t(key, { count: count ?? 0, who: who ? t(`money.sponsors.${who}`) : "" });
+  const line = (l: Ledger["lines"][number]) =>
+    l.label
+      ? t(l.key, { what: t(gk(l.label, l.args?.g), l.args as Record<string, string>) })
+      : t(l.key, {
+          count: l.count ?? 0,
+          // (the week's sponsor by its key; a player by name: gear, a repair, a transfer)
+          who: l.who ? (l.key.startsWith("money.") ? t(`money.sponsors.${l.who}`) : c.players.find((p) => p.id === l.who)?.name ?? l.who) : "",
+          name: l.name ?? "",
+          item: l.item ? (hasText(`career:morePeople.gear.items.${l.item}.name`) ? t(`morePeople.gear.items.${l.item}.name`) : l.item) : "",
+        });
   return (
     <section className="rooms-fund career-fund-panel" aria-labelledby="rooms-fund-title">
       <h2 id="rooms-fund-title">{t("rooms.fund.title", { fund: money(c.fund) })}</h2>
@@ -38,12 +52,12 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
         <>
           <table className="rooms-led" aria-label={t("money.lastWeek")}>
             <tbody>
-              {last.lines.map((l, i) => {
+              {lines.map((l, i) => {
                 const kind = l.amount > 0 ? "in" : l.amount < 0 ? "out" : "owes";
                 return (
                   <tr key={i} className={l.amount < 0 ? "out" : l.amount > 0 ? "in" : "none"}>
                     <td><span className={`rooms-lt ${kind}`}>{t(`rooms.fund.${kind}`)}</span></td>
-                    <td>{line(l.key, l.count, l.who)}{l.broke ? ` ${t("money.broke")}` : ""}</td>
+                    <td>{line(l)}{l.broke ? ` ${t("money.broke")}` : ""}</td>
                     <td className="n">{l.amount > 0 ? `+$${l.amount}` : l.amount < 0 ? `−$${-l.amount}` : ""}</td>
                   </tr>
                 );

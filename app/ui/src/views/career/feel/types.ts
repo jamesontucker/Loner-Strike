@@ -5,7 +5,7 @@ import type { Night, View } from "../types";
 export type Level = "off" | "light" | "on" | "full";
 export type FeelRow = { id: string; presets: [Level, Level, Level]; light: boolean; value: Level; locked: boolean; own: boolean };
 export type QuakeInfo = { installed: boolean; announcer: string } | null;
-export type Contract = { kind: string; target: number; who: string; text: string; done: string; reward: string; rewardText: string; from: string; why: string };
+export type Contract = { kind: string; target: number; who: string; text: string; done: string; reward: string; rewardText: string; from: string; why: string; /** the night whose coach notes set it (career/feel.rs; "" for a standing goal) */ after?: string };
 export type Milestone = { who: string; kind: string; before: number; mark: number; title: string; sub: string };
 export type Plan = { match: string; features: Record<string, Level>; contracts: Contract[]; milestones: Milestone[]; hltv: { base: number; record: number }; ladder: [number, number]; report: boolean };
 export type LiveFeel = { id: string; round: number; hltv: number; hltv_up: number; contracts: { kind: string; who: string; text: string; count: number; target: number; done: number }[] };

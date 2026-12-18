@@ -3,6 +3,7 @@
 // Careers, and inside a career the clan's rooms are tabs: Week, Team, League, Practice,
 // Scouting, Locker room, Clan; Overlay and Settings sit next to the clan fund.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { useNav } from "../../store";
@@ -77,6 +78,13 @@ export default function Career() {
   // the start page (Careers) until a career is picked: Continue, Open or New career
   const [inside, setInside] = useState(() => saved("ls.career.inside", "") === "1");
   const [view, setView] = useState<View | null>(null);
+  // (the side menu's "Week N · clan" and the Locker room count come from the careers list: fetched
+  // again when the week or what's waiting changes here, so the two never read different weeks)
+  const qc = useQueryClient();
+  const sideKey = view ? `${view.career.id}:${view.career.week}:${view.waiting}` : "";
+  useEffect(() => {
+    if (sideKey) void qc.invalidateQueries({ queryKey: ["careers-side"] });
+  }, [sideKey, qc]);
   const [tab, setTabState] = useState<Tab>(() => {
     const s = saved("ls.career.tab", "week") as Tab;
     return [...TABS, ...PAGES].includes(s) ? s : "week";

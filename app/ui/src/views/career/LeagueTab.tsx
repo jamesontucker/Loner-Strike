@@ -112,7 +112,9 @@ function Stage({ view, openTab, nm }: { view: View; openTab: TabProps["openTab"]
   const n = nextMatch(c);
   if (!n) return null;
   const table = view.table ?? [];
-  const leagueWeeks = Math.max(0, ...s.fixtures.filter((f) => f.stage === "league").map((f) => f.week));
+  // (the season's league weeks: the round robin and the positional week "by the table", drawn
+  // only once the round robin is played: length.rs season_weeks)
+  const leagueWeeks = Math.max(view.length?.weeks ?? 0, ...s.fixtures.filter((f) => f.stage === "league").map((f) => f.week));
   const fx = s.fixtures.find((f) => !f.score && (f.a === c.clan.id || f.b === c.clan.id) && (f.a === n.vs || f.b === n.vs));
   const where =
     n.kind === "lan"
@@ -242,10 +244,12 @@ function SeasonShare({ view }: { view: View }) {
 
 // ---- the season road --------------------------------------------------------------------------
 
-function Step({ clan, label, state, score }: { clan?: ClanLike; label: string; state: "past" | "now" | "future"; score?: "won" | "lost" | "" }) {
+/** A step of the road. "without": played without you (the winner's crest when there's one, else a
+ *  dash, never the "?" of something still to come) */
+function Step({ clan, label, state, score, title }: { clan?: ClanLike; label: string; state: "past" | "now" | "future" | "without"; score?: "won" | "lost" | ""; title?: string }) {
   return (
-    <li className={`lg-step ${state}`} title={clan?.name}>
-      <span className="lg-step-lg">{clan ? <Crest clan={clan} size={34} /> : <span className="lg-q">?</span>}</span>
+    <li className={`lg-step ${state}`} title={title ?? clan?.name}>
+      <span className="lg-step-lg">{clan ? <Crest clan={clan} size={34} /> : <span className="lg-q">{state === "without" ? "\u2013" : "?"}</span>}</span>
       <span className={score ? `lg-step-score ${score}` : ""}>{label}{score && <span className="cvd-only" aria-hidden="true">{score === "won" ? " \u2713" : " \u2715"}</span>}</span>
     </li>
   );
@@ -276,28 +280,59 @@ function Road({ view, nm }: { view: View; nm: Names }) {
   const semi = mine.find((f) => f.stage === "semi");
   const fin = mine.find((f) => f.stage === "final");
   const inPlayoffs = !!(semi || fin) && s.fixtures.every((f) => f.stage !== "league" || !!f.score);
+  // (a stage played without you: its winner, or a dash; C-027)
+  const played = (stage: string) => {
+    const fx = s.fixtures.filter((f) => f.stage === stage);
+    return fx.length > 0 && fx.every((f) => !!f.score);
+  };
+  const winnerOf = (f: Fixture) => (f.score![0] >= f.score![1] ? f.a : f.b);
+  const without = (label: string, winner?: string) => {
+    const clan = winner ? nm.clan(winner) : undefined;
+    return <Step key={label} clan={clan} label={clan ? t("league2.wonIt", { stage: label, clan: clan.tag || clan.name }) : label} state="without" title={clan ? t("league2.withoutYouWon", { clan: clan.name }) : t("league2.withoutYou")} />;
+  };
+  const leagueFinal = s.fixtures.find((f) => f.stage === "final" && !!f.score);
+  const playoff = (f: Fixture | undefined, stage: "semi" | "final", label: string) =>
+    f ? step(f, label) : played(stage) ? without(label, stage === "final" && leagueFinal ? winnerOf(leagueFinal) : undefined) : step(undefined, label);
+  const lanWithout = !!lan && (!!lan.w.away || !!lan.w.stayed);
+  const lanOver = !!lan && (!!lan.w.ended || !!lan.w.championId);
   const series = (x: typeof sf, label: string) =>
     x ? <Step key={label} clan={nm.clan(x.a === me ? x.b : x.a)} label={x.wins[0] + x.wins[1] > 0 ? `${x.a === me ? x.wins[0] : x.wins[1]} : ${x.a === me ? x.wins[1] : x.wins[0]}` : label} state={x.wins[0] + x.wins[1] > 0 ? "past" : "now"} score={x.wins[0] + x.wins[1] > 0 ? ((x.a === me ? x.wins[0] > x.wins[1] : x.wins[1] > x.wins[0]) ? "won" : "lost") : ""} /> : <Step key={label} label={label} state="future" />;
   const clans = s.clans.length || 8;
+  // (the weeks not drawn yet: the positional week, first against second, from the table)
+  const drawn = Math.max(0, ...leagueFx.map((f) => f.week));
+  const toDraw = Array.from({ length: Math.max(0, (view.length?.weeks ?? drawn) - drawn) }, (_, i) => drawn + i + 1);
   return (
     <div className="lg-road">
       <section className={`lg-leg${!inPlayoffs && !lanOn ? " on" : ""}`} aria-label={s.name}>
         <header><b>{s.name}</b><span>{t("league2.topFour", { n: clans })}</span></header>
-        <ol className="lg-steps">{leagueFx.map((f) => step(f, t("league.week", { week: f.week })))}</ol>
+        <ol className="lg-steps">
+          {leagueFx.map((f) => step(f, t("league.week", { week: f.week })))}
+          {toDraw.map((w) => <Step key={`w${w}`} label={t("league2.weekByTable", { week: w })} state="future" />)}
+        </ol>
       </section>
       <section className={`lg-leg${inPlayoffs && !lanOn ? " on" : ""}`} aria-label={t("league2.playoffs")}>
         <header><b>{t("league2.playoffs")}</b><span>{t(s.division === "invite" ? "league2.flyOut" : "league2.titleDecided")}</span></header>
         <ol className="lg-steps">
-          {step(semi, t("league2.semi"))}
-          {step(fin, t("league2.final"))}
+          {playoff(semi, "semi", t("league2.semi"))}
+          {playoff(fin, "final", t("league2.final"))}
         </ol>
       </section>
       <section className={`lg-leg${lanOn ? " on" : ""}`} aria-label={t("league2.worldFinals")}>
         <header><b>{t("league2.worldFinals")}</b><span>{t("league2.ballroom")}</span></header>
         <ol className="lg-steps">
-          <Step label={t("league2.groups")} state={lanOn && lan ? (lan.w.series.length ? "past" : "now") : "future"} />
-          {series(sf, t("league2.semi"))}
-          {series(wfin, t("league2.grandFinal"))}
+          {lanWithout && lanOver ? (
+            <>
+              {without(t("league2.groups"))}
+              {without(t("league2.semi"))}
+              {without(t("league2.grandFinal"), lan?.w.championId)}
+            </>
+          ) : (
+            <>
+              <Step label={t("league2.groups")} state={lanOn && lan ? (lan.w.series.length ? "past" : "now") : "future"} />
+              {series(sf, t("league2.semi"))}
+              {series(wfin, t("league2.grandFinal"))}
+            </>
+          )}
         </ol>
       </section>
     </div>

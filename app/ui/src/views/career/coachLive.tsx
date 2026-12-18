@@ -167,7 +167,7 @@ export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: num
 }
 
 /** Half-time notes ready to show: the score at the half and each note's words */
-export type HalfView = { round: number; score: [number, number]; notes: { kind: string; text: string }[]; writing?: boolean };
+export type HalfView = { round: number; score: [number, number]; notes: { kind: string; text: string; /** "later": the side it waits for (career/coach.rs half_notes) */ again?: string }[]; writing?: boolean };
 
 /** The half-time notes as the overlay, the phone page and the match page show them */
 export function HalfTimeList({ h, compact }: { h: HalfView; compact?: boolean }) {
@@ -183,7 +183,7 @@ export function HalfTimeList({ h, compact }: { h: HalfView; compact?: boolean })
         <ol>
           {h.notes.map((x, i) => (
             <li key={i} className={x.kind}>
-              <b>{t(`half.kind.${x.kind}`)}</b> {x.text}
+              <b>{t(`half.kind.${x.kind}`, { side: x.again ?? "" })}</b> {x.text}
             </li>
           ))}
         </ol>
@@ -201,7 +201,7 @@ export function useHalfView(c: CareerData | undefined, n: Night | undefined | nu
   const [said, setSaid] = useState<(string | null)[]>([]);
   const writing = useCoachWords(c?.id ?? "", n?.id ?? "", true, half?.notes ?? [], talk && !!c && !!n, setSaid);
   if (!half) return null;
-  return { round: half.round, score: half.score, notes: half.notes.map((x, i) => ({ kind: x.kind, text: words(x, said[i]) })), writing };
+  return { round: half.round, score: half.score, notes: half.notes.map((x, i) => ({ kind: x.kind, text: words(x, said[i]), again: typeof x.args?.again === "string" ? x.args.again : undefined })), writing };
 }
 
 /** The coach's half-time notes for a night (the match page) */

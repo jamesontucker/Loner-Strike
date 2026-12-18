@@ -29,6 +29,7 @@
 .cm-half li { border-left: 3px solid var(--signal); padding-left: 8px; line-height: 1.35; font-size: 14px; }
 .cm-half li.cost { border-left-color: var(--cvd-bad, #f2b09a); }
 .cm-half li.keep { border-left-color: var(--ok); }
+.cm-half li.later { border-left-color: var(--bone-dim); opacity: 0.9; }
 .cm-half li b { color: var(--bone-dim); font-weight: 600; margin-right: 4px; }
 .cm-half .cm-dim { margin: 0; font-size: 12px; color: var(--bone-dim); display: flex; gap: 6px; align-items: center; }
 .cm-half.compact li { font-size: 13px; }

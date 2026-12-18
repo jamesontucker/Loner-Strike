@@ -12,7 +12,7 @@ import { BusyButton, Sheet } from "../../ui";
 import OverlayTab from "./OverlayTab";
 import { Crest } from "./art";
 import { Portrait } from "./models";
-import { CallBox, gk, rulesLine, until, when } from "./parts";
+import { CallBox, gk, rulesLine, slug, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
 import type { Career as CareerData, Night, Player, Round, View } from "./types";
 import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNightActions } from "./weekKit";
@@ -127,8 +127,10 @@ function MatchNight({ n, view, setView, openTab }: P) {
           <div className="wk-con" role="log">
             <div className="sys">{t("week2.night.conVs", { us: c.clan.name, them: clanName(c, n.vs), map: n.map })}</div>
             <div className="sys">{rulesLine(n)}</div>
+            {/* (the clan's channel under the server's lines, said as such: not server chat; C-025) */}
+            {chat.length > 0 && <div className="sys wk-con-chan">{t("week2.night.conChan", { chan: `#${slug(c.clan.name)}` })}</div>}
             {chat.map((m) => (
-              <div key={m.n}>&lt;{m.who === "you" ? t("lineup.you") : c.players.find((p) => p.id === m.who)?.name ?? m.who}&gt; {t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: "clan" })}</div>
+              <div key={m.n} className="wk-con-irc">&lt;{m.who === "you" ? t("lineup.you") : c.players.find((p) => p.id === m.who)?.name ?? m.who}&gt; {t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: slug(c.clan.name) })}</div>
             ))}
             {view.recordings && view.recordings.keep !== 0 && <div className="sys">* {t("week2.night.conRecorded")}</div>}
           </div>
@@ -266,7 +268,21 @@ function useRounds(n: Night, view: View) {
   const [seen, setSeen] = useState<Seen>(read);
   const live = n.state === "playing" || n.state === "simulating" ? view.live : null;
   useEffect(() => {
-    if (!live || live.phase !== "live") return;
+    if (!live) return;
+    // (open before the rounds began, in warmup or the knife round: every round is seen from 0:0,
+    // not "before you opened this page"; C-025)
+    if (live.phase !== "live") {
+      if (!seen.last) {
+        const next = { rounds: [], last: [0, 0] as [number, number] };
+        setSeen(next);
+        try {
+          sessionStorage.setItem(key, JSON.stringify(next));
+        } catch {
+          /* private window */
+        }
+      }
+      return;
+    }
     const [us, them] = live.score;
     const last = seen.last;
     if (last && last[0] === us && last[1] === them) return;

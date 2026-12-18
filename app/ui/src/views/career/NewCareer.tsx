@@ -178,12 +178,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // (Take over a clan: the region picked, and its Open's clans when it isn't North America's)
   const [takeRegion, setTakeRegion] = useState("na");
   const [regionClans, setRegionClans] = useState<Record<string, { clans: TakeOption[]; league: string }>>({});
+  // (another region's clans are made from the world's seed: the preview and the career it starts
+  // use the same one, the world code when one is typed, so the stars shown are the ones you get; C-023)
+  const [previewSeed] = useState(() => `w${Math.random().toString(36).slice(2, 10)}`);
+  const worldSeed = code.trim() || previewSeed;
+  const regionKey = `${takeRegion}|${worldSeed}`;
   useEffect(() => {
-    if (takeRegion === "na" || regionClans[takeRegion]) return;
-    getJson<{ clans: TakeOption[]; league?: string }>(`/api/career/world?region=${encodeURIComponent(takeRegion)}`)
-      .then((r) => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: Array.isArray(r?.clans) ? r.clans : [], league: r?.league ?? "" } })))
-      .catch(() => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: [], league: "" } })));
-  }, [takeRegion, regionClans]);
+    if (takeRegion === "na" || regionClans[regionKey]) return;
+    getJson<{ clans: TakeOption[]; league?: string }>(`/api/career/world?region=${encodeURIComponent(takeRegion)}&seed=${encodeURIComponent(worldSeed)}`)
+      .then((r) => setRegionClans((m) => ({ ...m, [regionKey]: { clans: Array.isArray(r?.clans) ? r.clans : [], league: r?.league ?? "" } })))
+      .catch(() => setRegionClans((m) => ({ ...m, [regionKey]: { clans: [], league: "" } })));
+  }, [takeRegion, regionClans, regionKey, worldSeed]);
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -192,10 +197,16 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // the clans to take over: the story clan first (the pre-made world), then the league's; a league
   // of your own: its clans, tier by tier from the top
   const league = customWorld ? ownLeague : null;
-  const inRegion = !league && takeRegion !== "na" ? regionClans[takeRegion] : undefined;
+  const inRegion = !league && takeRegion !== "na" ? regionClans[regionKey] : undefined;
   const takeList = takeRegion === "na" || league ? world : inRegion?.clans ?? null;
   const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : takeList ? [...takeList.filter((o) => o.premade), ...takeList.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
+  // the league this career starts in (your own league, your home country's region, the region of
+  // the clan you take over; the Dial Tone League in North America), for the world's lines (C-016)
+  const startLeague =
+    league?.league.name ||
+    (mode === "build" ? homeRegion?.league : mode === "take" && takeRegion !== "na" ? inRegion?.league || regions.find((g) => g.id === takeRegion)?.league : "") ||
+    t("rooms.newc.premadeLeague");
   // B-W3 (c13 Windows bench): a career's nights are played in the player's own game, so without one
   // the page says so up front, with where to get it, and Start career waits for it
   const app = useAppInfo();
@@ -207,7 +218,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     ...(pace === "realtime" ? { nights, minute } : {}),
     women,
     rivals,
-    ...(code.trim() ? { seed: code.trim() } : {}),
+    ...(code.trim() ? { seed: code.trim() } : mode === "take" && takeRegion !== "na" && !league ? { seed: previewSeed } : {}),
     role: kind,
     pos,
     caller,
@@ -246,11 +257,11 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <p className="rooms-small rooms-dim">{t(`league.levels.${sim}.text`)}</p>
             </div>
 
-            <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale })}</p>
+            <p className="rooms-small rooms-dim">{t("rooms.newc.worldTextYear", { year: startYear, finale: choices.finale, league: startLeague })}</p>
             <div className="rooms-rl rooms-when">
               <span className="rooms-lab">{t("rooms.newc.startYear")}</span>
               <Seg radio label={t("rooms.newc.startYear")} value={String(startYear)} set={(v) => setStartYear(Number(v))} disabled={busy} className="rooms-years" options={choices.years.map((y) => ({ v: String(y), name: t("rooms.newc.springYear", { year: y }), sub: t(`rooms.newc.yearSub.${y}`, { rounds: y <= 2004 ? 12 : 15 }) }))} />
-              <p className="rooms-small rooms-dim">{pastSeasons > 0 ? t("rooms.newc.pastText", { count: pastSeasons, year: startYear }) : t("rooms.newc.pastNone")}</p>
+              <p className="rooms-small rooms-dim">{pastSeasons > 0 ? t("rooms.newc.pastText", { count: pastSeasons, year: startYear }) : t("rooms.newc.pastNone", { league: startLeague })}</p>
             </div>
             <div className="rooms-rl rooms-length">
               <span className="rooms-lab">{t("rooms.newc.seasonLength")}</span>
@@ -359,7 +370,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                   {POSITIONS.map((p) => (
                     <button key={p} type="button" role="radio" aria-checked={pos === p} className="rooms-opt" onClick={() => setPos(p)}>
                       <b>{posName(p)}</b>
-                      <span><Trans t={t} k={`rooms.newc.posText.${p}.text`} components={{ 0: <Term k="awp" /> }} /></span>
+                      <span><Trans t={t} k={`rooms.newc.posText.${p}.text`} components={{ 0: <Term k="awp" plain /> }} /></span>
                       <small>{t(`rooms.newc.posText.${p}.sides`)}</small>
                     </button>
                   ))}

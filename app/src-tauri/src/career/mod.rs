@@ -1436,6 +1436,13 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
 struct WorldQuery {
     /// the region whose Open the clans to take over are from (regions.rs; empty: North America)
     region: String,
+    /// the world's seed the career will start with (New career sends the same one: C-023)
+    seed: String,
+}
+
+/// A world code as a career keeps it (letters, digits and dashes, 40 at most)
+fn world_code(raw: &str) -> String {
+    raw.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect()
 }
 
 /// The clans a new career could take over (a fresh world's league, the strongest first; ?region=
@@ -1443,6 +1450,10 @@ struct WorldQuery {
 async fn api_world(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<WorldQuery>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
     let mut fresh = new_career("c-world", &game, now());
+    let code = world_code(&q.seed);
+    if !code.is_empty() {
+        fresh.extra.insert("seed".into(), json!(code));
+    }
     if !q.region.is_empty() {
         let g2 = game.clone();
         if let Err(e) = regions::region_world(&mut fresh, &q.region, &|m| map_for(&g2, m)) {
@@ -1698,7 +1709,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             None => new_career_with(&id, &game, now(), &start),
         };
         let mut c = c;
+        let code = world_code(&req.seed);
         if req.kind == "takeover" && league.is_none() {
+            // (another region's clans are made from the world's seed: the one the preview used)
+            if !code.is_empty() {
+                c.extra.insert("seed".into(), json!(code));
+            }
             let g2 = game.clone();
             // (another region's Open first: its clans to take over, regions.rs)
             if !req.takeover_region.is_empty() {
@@ -1753,7 +1769,6 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
             }
         }
-        let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
         if !code.is_empty() {
             c.extra.insert("seed".into(), json!(code));
             // (your own clan's candidates come from the world too)
@@ -3529,6 +3544,22 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     friends::tidy(c);
     // (a night ends with a question or two, not a queue: story.rs)
     story::trim_asks(c, &n.id);
+    // (your season is over: tonight's questions say "next season", not "sunday"; deck.rs)
+    deck::season_over_words(c, &n.id);
+}
+
+/// The week after a match night: the next league week (a bye week before it is skipped:
+/// custom.rs's odd counts); after a playoff night, the final's week when you won the semifinal,
+/// else the season stays on the week it ended in (C-012: no week past your last night)
+fn week_after(c: &Career, n: &Night, o: &Outcome) -> u32 {
+    if let Some(w) = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()) {
+        return (c.week + 1).max(w + 1);
+    }
+    let fw = c.league.as_ref().and_then(|s| s.fixtures.iter().find(|f| season::night_id(f) == n.id && (f.a == c.clan.id || f.b == c.clan.id)).map(|f| f.week));
+    let Some(fw) = fw else { return c.week + 1 };
+    // (the final comes the week after the semifinals: rr + 3, season.rs)
+    let plays_on = n.id == "semi" && o.score[0] > o.score[1];
+    c.week.max(if plays_on { fw + 1 } else { fw })
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
@@ -3603,9 +3634,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     c.played = now();
     if n.kind == "match" {
-        // (the week after this one; a bye week before it is skipped: custom.rs's odd counts)
-        let w = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()).unwrap_or(0);
-        c.week = (c.week + 1).max(w + 1);
+        c.week = week_after(c, n, &o);
     }
     let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
     let changes = people::after_night(c, &n.kind, &o, &asked);
@@ -3986,6 +4015,26 @@ mod localrun;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// C-012: a played semifinal stays in its week when you're out; a won one moves to the final's
+    #[test]
+    fn the_week_never_moves_past_your_last_night() {
+        let mut c = new_career("c-weekafter", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let w3 = c.night("w3").unwrap().clone();
+        c.week = 3;
+        assert_eq!(week_after(&c, &w3, &Outcome::default()), 4);
+        let s = c.league.as_mut().unwrap();
+        s.fixtures.push(league::Fixture { week: 9, stage: "semi".into(), a: me.clone(), b: "x".into(), score: Some([8, 13]), ..Default::default() });
+        let semi = Night { id: "semi".into(), kind: "match".into(), ..c.night("w3").unwrap().clone() };
+        c.week = 9;
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [8, 13], ..Default::default() }), 9, "out: the season ends on the semifinal's week");
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [13, 8], ..Default::default() }), 10, "through: the final's week");
+        c.league.as_mut().unwrap().fixtures.push(league::Fixture { week: 10, stage: "final".into(), a: me, b: "y".into(), score: Some([13, 10]), ..Default::default() });
+        c.week = 10;
+        let fin = Night { id: "final".into(), ..semi };
+        assert_eq!(week_after(&c, &fin, &Outcome { score: [13, 10], ..Default::default() }), 10);
+    }
 
     /// The Locker room never leaves you talking to nobody: with AI Conversation off (a test build's
     /// settings), talk outside an event gets reply: true from /say and a written line from /reply
