@@ -593,7 +593,7 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                     "marks" => {
                         let bsp = crate::goldsrc::bsp::Bsp::open(&m.bsp, false)?;
                         let ents = crate::goldsrc::entities::parse(&bsp.entities);
-                        (names_from_marks(&n, &super::overview::find_marks(&bsp, &ents)), "the map's bomb sites, spawns and zones")
+                        (names_from_marks(&n, &super::overview::find_marks(&m.name, &bsp, &ents)), "the map's bomb sites, spawns and zones")
                     }
                     _ => return Err(Fail::new(StatusCode::BAD_REQUEST, "Ask for from=usual, from=other or from=marks.")),
                 };
@@ -693,10 +693,10 @@ mod tests {
         let mut n = row();
         n.areas[0].place = 0;
         let marks = vec![
-            Mark { kind: "bomb", lo: [10.0, 10.0, -10.0], hi: [90.0, 90.0, 60.0], label: Some("A".into()) },
-            Mark { kind: "bomb", lo: [100.0, 0.0, 0.0], hi: [200.0, 100.0, 60.0], label: Some("B".into()) },
-            Mark { kind: "ct", lo: [250.0, 50.0, 36.0], hi: [250.0, 50.0, 36.0], label: None },
-            Mark { kind: "t", lo: [5000.0, 0.0, 36.0], hi: [5000.0, 0.0, 36.0], label: None },
+            Mark { kind: "bomb", lo: [10.0, 10.0, -10.0], hi: [90.0, 90.0, 60.0], label: Some("A".into()), sure: false },
+            Mark { kind: "bomb", lo: [100.0, 0.0, 0.0], hi: [200.0, 100.0, 60.0], label: Some("B".into()), sure: false },
+            Mark { kind: "ct", lo: [250.0, 50.0, 36.0], hi: [250.0, 50.0, 36.0], label: None, sure: false },
+            Mark { kind: "t", lo: [5000.0, 0.0, 36.0], hi: [5000.0, 0.0, 36.0], label: None, sure: false },
         ];
         let c = names_from_marks(&n, &marks);
         assert_eq!(c, vec![(10, "BombsiteA".to_string()), (12, "CTSpawn".to_string())]);

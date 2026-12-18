@@ -19,7 +19,7 @@ import { clanName, clanOf, NoGameLine, picked, roundName, useGameReady, useNight
 import { HalfTimeNotes } from "./coachLive";
 import "./week.css";
 import { StopNote } from "./stops";
-import { nightKind } from "./more/leagueKit";
+import { kindOf, nextReal, nightKind } from "./more/leagueKit";
 import { TrailSwitch } from "../TrailSwitch";
 import { KD, LiveMap } from "./live/LiveMap";
 import { useLive, useWatchSpeed, warmMapPicture, type LivePlayer } from "./live/useLive";
@@ -30,7 +30,10 @@ export default function MatchNightPage({ view, setView, openTab }: TabProps) {
   const [id] = useState(() => picked("night"));
   // (another clan's match on the hidden server: "match:<fixture>:<match id>")
   if (id?.startsWith("match:")) return <WatchMatch which={id} view={view} setView={setView} openTab={openTab} />;
-  const n = c.nights.find((x) => x.id === id) ?? c.nights.find((x) => x.state !== "done") ?? c.nights[c.nights.length - 1];
+  // (a rest night is passed, never played (rest.rs): Play is for the night after it, also when
+  // the page opens with no night picked, as after reopening the app)
+  const asked = c.nights.find((x) => x.id === id);
+  const n = (asked && kindOf(asked) !== "rest" ? asked : undefined) ?? nextReal(c) ?? [...c.nights].reverse().find((x) => kindOf(x) !== "rest");
   if (!n) return null;
   const on = n.state === "playing" || n.state === "simulating" || n.state === "stopped";
   return on ? <MatchLive n={n} view={view} setView={setView} openTab={openTab} /> : <MatchNight n={n} view={view} setView={setView} openTab={openTab} />;
@@ -66,8 +69,9 @@ function MatchNight({ n, view, setView, openTab }: P) {
   const c = view.career;
   const a = useNightActions(c, n, setView);
   const [home, away] = fives(c, n, view);
-  const isNext = c.nights.find((x) => x.state !== "done") === n;
   const clock = view.clock;
+  // (rest nights before it pass by themselves when it starts; in Real time they pass on the clock)
+  const isNext = clock?.pace === "realtime" ? c.nights.find((x) => x.state !== "done") === n : nextReal(c) === n;
   const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
   const coachRole = view.role?.kind === "coach";
   const gameReady = useGameReady().ready;

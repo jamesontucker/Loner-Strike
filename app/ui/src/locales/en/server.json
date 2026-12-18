@@ -435,7 +435,9 @@
     "vacationAhead": "A vacation is announced at least two days ahead.",
     "vacationLonger": "That's more than the {{max}} days of vacation a season ({{left}} left).",
     "wantsAwp": "{{name}} only joins as the AWPer, and you have one.",
-    "whoSitsOut": "Pick who sits this night out."
+    "whoSitsOut": "Pick who sits this night out.",
+    "simNoFiles": "The match's lineups couldn't be put together.",
+    "noSimProblem": "No league match is stuck right now."
   },
   "chatwords": {
     "couldntSave": "Couldn't save the chat commands ({{reason}}).",

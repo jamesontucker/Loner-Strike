@@ -61,6 +61,28 @@ pub fn round_robin(clans: &[String]) -> Vec<Vec<(String, String)>> {
     weeks
 }
 
+/// Home and away made fair over the round robin (`round_robin` alternates by week and slot, which
+/// leaves a clan with six home weeks and another with none): week by week, each game's home goes
+/// to the clan with fewer home weeks so far, else to the one that was away last week. Every clan
+/// ends within one home week of every other; the pairings stay as they were.
+pub fn balance_home(weeks: &mut [Vec<(String, String)>]) {
+    use std::collections::HashMap;
+    let mut home: HashMap<String, u32> = HashMap::new();
+    let mut last_home: HashMap<String, bool> = HashMap::new();
+    for games in weeks.iter_mut() {
+        for g in games.iter_mut() {
+            let (ha, hb) = (home.get(&g.0).copied().unwrap_or(0), home.get(&g.1).copied().unwrap_or(0));
+            let (la, lb) = (last_home.get(&g.0).copied().unwrap_or(false), last_home.get(&g.1).copied().unwrap_or(false));
+            if hb < ha || (ha == hb && la && !lb) {
+                std::mem::swap(&mut g.0, &mut g.1);
+            }
+            *home.entry(g.0.clone()).or_default() += 1;
+            last_home.insert(g.0.clone(), true);
+            last_home.insert(g.1.clone(), false);
+        }
+    }
+}
+
 #[derive(Serialize, Clone, Debug, PartialEq, Default)]
 pub struct Row {
     pub clan: String,
