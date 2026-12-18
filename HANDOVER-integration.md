@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## After the round-4 install (2026-12-18 ~10:00): merged careerflow3-120 865404731 -> 7c6659d6e, r4b17-120 6e158ed51 -> 310792985, r4b11-120
+1cb6a5d63 -> e87a140f6, r4b7-120 04c7d411a -> fd3490bb8 (B7 already had feat14 c54667964 merged: no conflict). Low items: the careers-side
+query invalidation is already in (careerflow2's sideKey effect, views/career/Career.tsx); the selftest harness (F:\ls-dev\c13\selftest13c.py)
+now puts one bot on the server first: gm_botchat **1366 / 0** with the live {hobby} case. Full gate run on fd3490bb8 started (F:\ls-dev\c13\f14r5.cmd
+= f14r4a + f14r4b2). **No install until the coordinator says so (the user is testing the round-4 install).**
+
 ## INSTALLED 2026-12-18 09:43-09:47 on the PC: **feat14-120 1b579763f** (round 4), package exe **168CF4CE0895**, brain **ls-120r4 e5c630a2 = 4027E7A5112B** (game + tester)
 - In it: careerflow, careerflow2, r4b1, r4b2, r4b3(b), r4b4, r4b5, r4b6, r4b8, r4b9, r4b10, r4b12, r4b13, r4b14, r4b15, r4b16, zpjoin, smokefix,
   the spec fixes, the brain's r4zp + prac. **Not in it:** B7, B11, B17, careerflow3 (after-install queue).
