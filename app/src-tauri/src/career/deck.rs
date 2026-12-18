@@ -223,14 +223,18 @@ pub fn memory_key(id: &str) -> Option<String> {
 
 /// Facts a condition can test. Night: match scrim cup lan won lost tied us them margin close
 /// blowout ot comeback pistols tks aces theirAce clutches theirClutches youK youD youPlayed
-/// rivalNight heat h2hW h2hL. Career: year week fall tier place clans lastPlace streak fund rep
-/// roster benchCount low happy rivals grudges lock mr coop. Who: who.* (morale feel form age k d
+/// rivalNight heat h2hW h2hL; cups: regionalCup cupFinal cupThird. Career: year week fall tier top
+/// bottom place clans lastPlace streak fund rep roster benchCount low happy rivals grudges lock mr
+/// coop nextMatch. Who: who.* (morale feel form age k d
 /// ok od clutch tk hs bench benchRun mems aim reflexes nerve teamwork aggression utility, and
 /// who.trait.<word> / who.pos.<pos> / who.gun.<gun> as 1 or 0).
 pub const FACTS: &[&str] = &[
     "match", "scrim", "cup", "lan", "won", "lost", "tied", "us", "them", "margin", "close", "blowout", "ot", "comeback", "pistols", "tks", "aces", "theirAce", "clutches",
     "theirClutches", "youK", "youD", "youPlayed", "rivalNight", "heat", "h2hW", "h2hL", "year", "week", "fall", "tier", "place", "clans", "lastPlace", "streak", "fund", "rep",
     "roster", "benchCount", "low", "happy", "rivals", "grudges", "lock", "mr", "coop",
+    // (U-012, U-013, U-057: a match of yours still to play; your ladder's top and bottom tier,
+    // a custom league's too; a regional cup, a cup's final and its third-place game)
+    "nextMatch", "top", "bottom", "regionalCup", "cupFinal", "cupThird",
 ];
 pub const WHO_FACTS: &[&str] = &["morale", "feel", "form", "age", "k", "d", "ok", "od", "clutch", "tk", "hs", "bench", "benchRun", "mems", "aim", "reflexes", "nerve", "teamwork", "aggression", "utility"];
 
@@ -328,8 +332,33 @@ pub fn facts(c: &Career, n: &Night, o: &Outcome) -> BTreeMap<&'static str, i64> 
     let (w, l) = h2h(c, &n.vs);
     f.insert("h2hW", w);
     f.insert("h2hL", l);
+    // (a cup night: a regional cup's (regions.rs: its stage), or a weekend cup's (cups.rs: round 3
+    // is the final))
+    let stage = n.extra.get("stage").and_then(|v| v.as_str()).unwrap_or("");
+    let round = n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1);
+    f.insert("regionalCup", b(n.extra.contains_key("rcup")));
+    f.insert("cupFinal", b(n.kind == super::cups::KIND && (stage == "final" || (stage.is_empty() && round >= 3))));
+    f.insert("cupThird", b(n.kind == super::cups::KIND && stage == "third"));
     career_facts(c, &mut f);
+    // (tonight is done by now, but never counts as the next one)
+    f.insert("nextMatch", b(next_match(c, Some(&n.id)).is_some()));
     f
+}
+
+/// Your next league match night still to play (not `not`, tonight)
+fn next_match<'a>(c: &'a Career, not: Option<&str>) -> Option<&'a Night> {
+    c.nights.iter().find(|x| x.kind == "match" && x.state != "done" && Some(x.id.as_str()) != not)
+}
+
+/// Whether the words an event or chatter uses about the next match (nextVs, nextMap) have
+/// something to say: a match still to play, with its clan and map known
+fn next_known(c: &Career, n: &Night, uses: &[String]) -> bool {
+    let vs = uses.iter().any(|u| u == "nextVs");
+    let map = uses.iter().any(|u| u == "nextMap");
+    if !vs && !map {
+        return true;
+    }
+    next_match(c, Some(&n.id)).is_some_and(|x| (!vs || !c.clan_name(&x.vs).is_empty()) && (!map || !x.map.is_empty()))
 }
 
 fn career_facts(c: &Career, f: &mut BTreeMap<&'static str, i64>) {
@@ -338,7 +367,13 @@ fn career_facts(c: &Career, f: &mut BTreeMap<&'static str, i64>) {
     f.insert("week", c.week as i64);
     f.insert("fall", b(c.season.eq_ignore_ascii_case("fall")));
     let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
-    f.insert("tier", super::ladder::DIVISIONS.iter().position(|d| *d == div).unwrap_or(0) as i64);
+    let tier = super::ladder::DIVISIONS.iter().position(|d| *d == div).unwrap_or(0);
+    f.insert("tier", tier as i64);
+    // (the top of your ladder, a custom league's top tier too: regions.rs; the bottom is Open's place)
+    let top = super::ladder::DIVISIONS.iter().position(|d| *d == super::regions::top_division(c)).unwrap_or(0);
+    f.insert("top", b(tier >= top));
+    f.insert("bottom", b(tier == 0));
+    f.insert("nextMatch", b(next_match(c, None).is_some()));
     let (place, clans) = place(c);
     f.insert("place", place as i64);
     f.insert("clans", clans as i64);
@@ -593,7 +628,7 @@ fn mark(c: &mut Career, id: &str) {
 fn args_for(c: &Career, n: &Night, o: &Outcome, e: &EvSpec, who: &Pick, with: Option<&Pick>) -> Map<String, Value> {
     let mut all = Map::new();
     let line = line_of(o, &who.id);
-    let next = c.nights.iter().find(|x| x.kind == "match" && x.state != "done" && x.id != n.id);
+    let next = next_match(c, Some(&n.id));
     let (place, clans) = place(c);
     let rival = super::rivalry::active(c).into_iter().max_by_key(|(_, h)| *h).map(|(id, _)| id).or_else(|| c.league.as_ref().map(|s| s.rival.clone())).unwrap_or_default();
     let v: Vec<(&str, Value)> = vec![
@@ -722,6 +757,10 @@ pub fn eligible(c: &Career, n: &Night, o: &Outcome, e: &Ev, f: &BTreeMap<&'stati
     if c.events.iter().any(|x| x.id == s.id && x.answer.is_none()) {
         return None;
     }
+    // (words about the next match only when there is one: never "against ," U-012)
+    if !next_known(c, n, &s.uses) {
+        return None;
+    }
     let who = select(c, o, &s.who, &e.when, &n.id, not)?;
     let with = match &s.with {
         Some(w) => Some(select(c, o, w, &[], &format!("{}w", n.id), &[who.id.clone()])?),
@@ -783,7 +822,7 @@ pub fn chat_ok(c: &Career, n: &Night, o: &Outcome, ch: &Chat, f: &BTreeMap<&'sta
     if !s.after.iter().any(|a| *a == n.kind) || s.years.is_some_and(|(a, b)| c.year < a || c.year > b) || !fresh(c, &format!("chat:{}", s.id), s.gap, "") {
         return None;
     }
-    if !ch.when.iter().filter(|x| !x.about_who()).all(|x| x.holds(*f.get(x.fact.as_str()).unwrap_or(&0))) {
+    if !ch.when.iter().filter(|x| !x.about_who()).all(|x| x.holds(*f.get(x.fact.as_str()).unwrap_or(&0))) || !next_known(c, n, &s.uses) {
         return None;
     }
     let mut out: Vec<Pick> = Vec::new();
@@ -817,8 +856,24 @@ pub fn default_answers(c: &mut Career) {
             Some(name) => story::say(c, &e.chan, "*", "lockerroom:noAnswer", json!({"name": name}), &e.night),
             None => story::say(c, &e.chan, "*", "lockerroom:noAnswerAll", json!({}), &e.night),
         }
-        let _ = story::answer(c, i, ev.spec.default.min(ev.choices.len().saturating_sub(1)));
+        let _ = story::answer(c, i, default_choice(c, ev));
     }
+}
+
+/// The answer a deck question takes when you don't give one: its own default, unless the fund
+/// can't pay it (then the first one that costs nothing; U-014: a default never spends money the
+/// clan doesn't have)
+pub fn default_choice(c: &Career, ev: &Ev) -> usize {
+    let d = ev.spec.default.min(ev.choices.len().saturating_sub(1));
+    if ev.choices.get(d).is_none_or(|ch| affordable(c, ch)) {
+        return d;
+    }
+    ev.choices.iter().position(|ch| ch.fund >= 0).unwrap_or(d)
+}
+
+/// Whether the clan fund can pay what a choice costs
+pub fn affordable(c: &Career, ch: &Choice) -> bool {
+    ch.fund >= 0 || c.fund + ch.fund >= 0
 }
 
 /// What a deck answer changes beyond story::answer's own (feelings, memories, money, lineup):
@@ -938,7 +993,13 @@ pub fn view(c: &Career) -> Value {
             Some(ev) if ev.spec.text != "old" => format!("lockerroom:ev.{}.context", e.id),
             _ => format!("lockerroom:ctx.{}", e.id),
         };
-        out.push(json!({"i": i, "id": e.id, "key": key, "ctx": ctx, "choices": chs.len(), "fx": fx, "default": default, "deck": ev.is_some()}));
+        // (what the fund can't pay is greyed out on the page, and refused: story::answer)
+        let affordable: Vec<bool> = chs.iter().map(|ch| affordable(c, ch)).collect();
+        let default = match ev {
+            Some(ev) => Some(default_choice(c, ev)),
+            None => default,
+        };
+        out.push(json!({"i": i, "id": e.id, "key": key, "ctx": ctx, "choices": chs.len(), "fx": fx, "default": default, "deck": ev.is_some(), "affordable": affordable}));
     }
     json!({"pending": out})
 }
@@ -946,3 +1007,7 @@ pub fn view(c: &Career) -> Value {
 #[cfg(test)]
 #[path = "deck_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "deck_locker_tests.rs"]
+mod locker_tests;

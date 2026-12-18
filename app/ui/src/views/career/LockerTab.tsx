@@ -17,6 +17,7 @@ import "./rooms.css";
 import { morePagesFor } from "./more/Links";
 import { openMore } from "./more/pages";
 import { picked } from "./weekKit";
+import { divName } from "./league/names";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
@@ -66,12 +67,16 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   const { run, busy } = useActions();
   const ask = useConfirm();
   const clanChan = `#${slug(c.clan.name)}`;
-  const pending = c.events.map((e, i) => ({ e, i })).filter(({ e }) => e.answer === null);
-  // channels: the clan's, the scrim finder, any other the clan is in (#findclan, the league's), then private messages
+  // (a division in the words by its name, a league of your own's tier names too: never "main")
+  const named = <X extends { args: Record<string, unknown> }>(x: X): X => (typeof x.args?.division === "string" ? { ...x, args: { ...x.args, division: divName(t, c, String(x.args.division)) } } : x);
+  const pending = c.events.map((e, i) => ({ e: named(e), i })).filter(({ e }) => e.answer === null);
+  // channels: the clan's, the scrim finder, #pickup when PUGs are on (its page a link in its topic),
+  // any other the clan is in (#findclan, the league's), then private messages
   const dms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
-  const rooms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => ch.startsWith("#") && ch !== "#clan" && ch !== "#find-a-scrim"))];
-  const chans = ["#clan", "#find-a-scrim", ...rooms, ...dms];
-  const firstDm = 2 + rooms.length;
+  const fixed = pickup ? ["#clan", "#find-a-scrim", "#pickup"] : ["#clan", "#find-a-scrim"];
+  const rooms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => ch.startsWith("#") && !fixed.includes(ch)))];
+  const chans = [...fixed, ...rooms, ...dms];
+  const firstDm = fixed.length + rooms.length;
   // (a notification opens the channel it was about: Career.tsx's pick)
   const [chan, setChan] = useState(() => picked("locker") ?? pending[0]?.e.chan ?? "#clan");
   const [who, setWho] = useState<string | null>(null);
@@ -123,7 +128,7 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
     }
   }, [c.messages.length]);
   useEffect(() => setUnread((u) => u.filter((x) => x !== chan)), [chan]);
-  const lines = c.messages.filter((m) => m.chan === chan && (m.n <= shownUpTo || m.who === "you"));
+  const lines = c.messages.filter((m) => m.chan === chan && (m.n <= shownUpTo || m.who === "you")).map(named);
   // the channel's topic: the last one set in it (a private message: their away message)
   const topic = chan.startsWith("#") ? topicOf(lines, label(chan)) : awayOf(c.players.find((p) => p.id === chan), t);
   const here = pending.find(({ e }) => e.chan === chan);
@@ -201,14 +206,17 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
                 unread.includes(ch) && <span className="career-irc-bang" aria-hidden="true">!</span>
               )}
             </button>
-            {i === 1 && pickup && (
-              <button type="button" className="career-irc-chan" data-more-link="m-pickup" onClick={pickup}>#pickup</button>
-            )}
           </div>
         ))}
       </nav>
       <div className="career-irc-main">
-        <div className="career-irc-topic"><b>{label(chan)}</b>{topic && <span>{topic}</span>}</div>
+        <div className="career-irc-topic">
+          <b>{label(chan)}</b>
+          {topic && <span>{topic}</span>}
+          {chan === "#pickup" && pickup && (
+            <button type="button" className="link inline career-irc-topic-go" data-more-link="m-pickup" onClick={pickup}>{t("rooms.locker.pickupGo")}</button>
+          )}
+        </div>
         <div className="career-irc-log" ref={log} role="log" aria-label={label(chan)}>
           {lines.length === 0 && <p className="muted">{t("locker.empty")}</p>}
           {lines.map((m) => <LogLine key={m.n} m={m} c={c} chan={label(chan)} pick={setWho} />)}

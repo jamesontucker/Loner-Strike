@@ -840,7 +840,7 @@
     "rivalTaunt": {
       "say": {
         "0": "{{them}}-{{us}}. bring a pillow next time",
-        "1": "basement heroes lol. more like daycare"
+        "1": "{{clan}} lol. more like daycare"
       },
       "choices": {
         "0": {
@@ -850,6 +850,22 @@
         "1": {
           "label": "your whole team is bots",
           "reply": "so is yours, they're just worse"
+        }
+      }
+    },
+    "rivalSalty": {
+      "say": {
+        "0": "{{them}}-{{us}}. lucky. rematch?",
+        "1": "our awper was lagging, whatever"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. rematch whenever you want",
+          "reply": "next week. no lag. you'll see"
+        },
+        "1": {
+          "label": "lag. sure. check the scoreboard",
+          "reply": "enjoy it. it won't happen twice"
         }
       }
     },
@@ -1036,6 +1052,10 @@
     "rivalTaunt": {
       "0": "You asked for a rematch",
       "1": "You called their team bots"
+    },
+    "rivalSalty": {
+      "0": "You offered a rematch after beating them",
+      "1": "You laughed at their lag excuse"
     },
     "bench": {
       "0": "You promised a start",
@@ -3447,7 +3467,8 @@
         "hot": "on fire",
         "steady": "steady",
         "cold": "a bit cold"
-      }
+      },
+      "pickupGo": "Pickup games ›"
     },
     "settings": {
       "title": "Career settings",
@@ -3590,6 +3611,8 @@
         "afterLoss_2": "you sent them to eat",
         "rivalTaunt_0": "you asked for a rematch",
         "rivalTaunt_1": "you called them bots",
+        "rivalSalty_0": "you offered them a rematch",
+        "rivalSalty_1": "you laughed at their lag",
         "bench_0": "you promised a start",
         "bench_1": "you said earn it",
         "bench_2": "you left them on read",
@@ -5193,6 +5216,9 @@
       },
       "rivalTaunt": {
         "1": "You called their whole team bots"
+      },
+      "rivalSalty": {
+        "1": "You laughed at their lag excuse after beating them"
       },
       "cheat": {
         "0": "You stood by them when {{vs}} yelled cheater",

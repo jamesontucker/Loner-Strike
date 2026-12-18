@@ -41,6 +41,8 @@ const POACH: &[Choice] = &[Choice { fund: -20, ..c(2, 1, 2) }, c(-3, -2, -3)];
 const AFTER_WIN: &[Choice] = &[c(3, 1, 3), c(1, 0, 1)];
 const AFTER_LOSS: &[Choice] = &[Choice { other: Some(("blamed", -3, -2)), ..c(2, 0, 2) }, Choice { other: Some(("blamed", 2, 2)), ..c(-2, -1, -2) }, Choice { other: Some(("blamed", 1, 1)), ..c(1, 0, 1) }];
 const RIVAL_TAUNT: &[Choice] = &[c(1, 0, 1), c(-1, 0, -1)];
+// (their best after they lost: "lucky. rematch?"; U-021)
+const RIVAL_SALTY: &[Choice] = &[c(1, 0, 1), c(-1, 0, -1)];
 // the deck (Slice 4): picked after a match night by what's true in the clan now
 // (the rest of the first deck is in deck.json now: late, bench, dues, kid, music, strat, tired)
 const CHEAT: &[Choice] = &[c(3, 1, 3), c(-3, -2, -3)];
@@ -63,6 +65,7 @@ pub fn choices(id: &str) -> &'static [Choice] {
         "afterWin" => AFTER_WIN,
         "afterLoss" => AFTER_LOSS,
         "rivalTaunt" => RIVAL_TAUNT,
+        "rivalSalty" => RIVAL_SALTY,
         "cheat" => CHEAT,
         "pcBroke" => PC_BROKE,
         "lifeAway" => LIFE_AWAY,
@@ -120,11 +123,26 @@ pub fn ekey(id: &str) -> String {
 }
 
 pub(crate) fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) {
+    let (id, a) = rival_word(c, id, a);
     let k = ekey(id);
     for i in 0..lines(id) {
         say(c, chan, who, &format!("{k}.say.{i}"), a.clone(), night);
     }
     c.events.push(Event { id: id.into(), who: who.into(), chan: chan.into(), night: night.into(), args: args(a), answer: None });
+}
+
+/// The other clan's best after a match (after_night asks "rivalTaunt" with how it went for them):
+/// a taunt when they won, salt when they lost ("rivalSalty": "lucky. rematch?", never "bring a
+/// pillow" from the losers; U-021); both call your clan by its name
+fn rival_word<'a>(c: &Career, id: &'a str, mut a: Value) -> (&'a str, Value) {
+    if id != "rivalTaunt" {
+        return (id, a);
+    }
+    let they_lost = a.get("result").and_then(|v| v.as_str()) == Some("lost");
+    if let Some(m) = a.as_object_mut() {
+        m.insert("clan".into(), json!(c.clan.name.to_lowercase()));
+    }
+    (if they_lost { "rivalSalty" } else { id }, a)
 }
 
 /// After a night's form, morale and growth (people.rs): a line in the channel for each of your
@@ -287,7 +305,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         let theirs = o.teams[1].iter().find(|l| !l.id.is_empty()).cloned();
         let taunt_turn = asked_lately(c, "afterWin", &nid, 2) || asked_lately(c, "afterLoss", &nid, 2) || result_q.is_none();
         match (result_q, &theirs) {
-            (_, Some(t)) if taunt_turn && !asked_lately(c, "rivalTaunt", &nid, 2) => {
+            // (the taunt after a loss and the salt after a win are one turn: rival_word, U-021)
+            (_, Some(t)) if taunt_turn && !asked_lately(c, "rivalTaunt", &nid, 2) && !asked_lately(c, "rivalSalty", &nid, 2) => {
                 let k = if won { "lost" } else { "won" };
                 ask(c, "rivalTaunt", &t.id, "#find-a-scrim", json!({"us": us, "them": them, "result": k, "k": t.k}), &nid);
             }
@@ -422,6 +441,10 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         return Err(crate::i18n::Msg::new("career.alreadyAnswered", "You already answered that.").en());
     }
     let ch = choices(&e.id).get(choice).ok_or_else(|| crate::i18n::Msg::new("career.noSuchChoice", "That isn't one of the answers.").en())?;
+    // (money the clan doesn't have isn't spent: the page greys it out, deck.rs view)
+    if !super::deck::affordable(c, ch) {
+        return Err(crate::i18n::Msg::new("career.fundShort", "The clan fund doesn't have that much.").en());
+    }
     let nid = e.night.clone();
     c.events[index].answer = Some(choice);
     // your answer and theirs, in the channel or the private message
@@ -667,7 +690,7 @@ mod tests {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src");
         let words: Value = serde_json::from_str(&std::fs::read_to_string(dir.join("locales/en/career.json")).unwrap()).unwrap();
         let page = std::fs::read_to_string(dir.join("views/career/types.ts")).unwrap();
-        for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "bench", "late", "cheat", "dues", "kid", "strat", "music", "tired"] {
+        for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "rivalSalty", "bench", "late", "cheat", "dues", "kid", "strat", "music", "tired"] {
             let n = choices(id).len();
             assert!(n > 0, "{id}");
             assert_eq!(words["events"][id]["choices"].as_object().map(|o| o.len()), Some(n), "{id} choices");

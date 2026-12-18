@@ -9,7 +9,8 @@
     "mustAnswer": "Answer this before the next night starts.",
     "showEffects": "Show what each answer does",
     "hideEffects": "Hide what each answer does",
-    "waiting": "Waiting for your answer"
+    "waiting": "Waiting for your answer",
+    "cantAfford": "The clan fund has ${{fund}}: not enough for this one."
   },
   "fx": {
     "feelUp": "{{who}} likes you more",
@@ -43,6 +44,7 @@
     "afterWin": "You beat {{vs}} {{us}}-{{them}}. {{asker}} is in a good mood: this is a free moment to build the clan's spirit.",
     "afterLoss": "You lost {{us}}-{{them}} and {{asker}} blames {{blamed}}, who died first {{od}} times. Whoever you back likes you more; the other likes you less.",
     "rivalTaunt": "A player from the clan you just played is talking in #find-a-scrim. A polite answer keeps it calm; trash talk heats the rivalry.",
+    "rivalSalty": "A player from the clan you just beat is making excuses in #find-a-scrim. A gracious answer keeps it calm; rubbing it in heats the rivalry.",
     "bench": "{{asker}} sits on the bench and wants a start. Promising one swaps them in for the starter in the coldest form at the next match.",
     "late": "{{asker}}'s morale is at the bottom and they're running late. Waiting keeps them happy; a ringer means they sit out the next match.",
     "cheat": "Someone called {{asker}} a cheater after a big night. Standing by them builds trust; doubting them hurts it.",
@@ -2538,7 +2540,7 @@
       }
     },
     "invitePressure": {
-      "context": "You're in Invite, the top division. Every clan here has a sponsor, a website with a forum, and a reason to beat you. The pressure is part of it.",
+      "context": "You're in {{division}}, the top division. Every clan here has a sponsor, a website with a forum, and a reason to beat you. The pressure is part of it.",
       "say": {
         "0": "invite division. we made it",
         "1": "the other clans have mousepads with their own logo on them",
@@ -2592,7 +2594,7 @@
       }
     },
     "cupRun": {
-      "context": "You knocked {{vs}} out of the weekend cup. Cups are short and wild, and a good run brings reputation and viewers.",
+      "context": "You knocked {{vs}} out of the cup. Cups are short and wild, and a good run brings reputation and viewers.",
       "say": {
         "0": "cup run baby",
         "1": "how many more rounds until we win something shiny"
@@ -3876,7 +3878,7 @@
       "2": "good. means you cared"
     },
     "inviteFridge": {
-      "0": "invite division. the real deal",
+      "0": "made it to {{division}}. the real deal",
       "1": "they have sponsors. we have a fridge"
     },
     "openSmurfChat": {

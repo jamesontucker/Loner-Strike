@@ -143,6 +143,36 @@ league2.past.founded, rooms.newc.worldTextYear / pastNone, pastKit and NewCareer
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass (the ls_outpost dip, c12 9/10/10 vs feat14 8/8/8, was noise: 8 pairs on the bench, feat14 76 waves vs 461e2e94 70).
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
+## r4b6-120 (round 4 batch B6, Career: Locker room, 2026-12-18 03:00-04:05): ready to merge, nothing installed or pushed
+Branch **r4b6-120** off feat14-120 6f410704f, feat14-120 6716309bc (careerflow) merged in (worktree ~/loner-strike-r4b6). REVIEW-2.0-r4.md B6:
+- **U-002 layout:** 761-1200px is now two columns (channels, chat) with nicks + profile under them, in rooms.css after its base rules
+  (career.css's unprefixed 1200px rule lost to them on order); the 1180px three-column rule is gone; the log keeps
+  clamp(200px, 100vh-400px, 560px), the box grows with the question; the 760px phone layout pins main/side to column 1.
+- **U-012 next match:** deck facts `nextMatch` (a match night still to play, never tonight); eligible()/chat_ok() refuse anything that
+  uses nextVs/nextMap without one (next_known); nextMatch in ringerNeeded, hltvSlots, predictionLow, lunchBet, playoffPush, mapOfTheWeek,
+  nervesBefore, predictionsUp (shoutcastOffer is covered by the backstop: its deck.json line sits next to careerflow2's ladderChallenge
+  edit). finish_night_core: season::after_my_night now runs before story::deck.
+- **U-013 tiers:** facts `top` (regions::top_division, a custom league's top tier too) and `bottom`; promotionRace/goingUpChat `!top`,
+  invitePressure/inviteFridge `top` (+ division in their words), relegationFear `!bottom`. The Locker room shows `division` by divName
+  (custom tier names; "Main", never "main") in waiting questions and chat lines (LockerTab named()).
+- **U-014 money:** story::answer refuses a choice the fund can't pay (career.fundShort); deck view sends `affordable` per choice and its
+  default as deck::default_choice (the first free one when the default costs more than the fund); default_answers uses it. LockerAnswer
+  greys it out with "The clan fund has $N: not enough for this one." pingComplaint fund>=25, ventVsTeamspeak fund>=10. The ledger line
+  (fix step 4) is NOT here: careerflow2-120 adds it in deck::answered (C-024); merge that, not two.
+- **U-021 (decision):** rivalSalty ("{{them}}-{{us}}. lucky. rematch?" / "our awper was lagging, whatever") when their best lost:
+  story::ask maps rivalTaunt with result "lost" to it (rival_word) and gives both the clan's name; rivalTaunt says "{{clan}} lol. more
+  like daycare". Choices, memories, team2 ties, lockermem (rivalSalty.1 argument), alerts (career.notify.salty), CHOICES. careerflow's
+  after_night gap counts rivalSalty too.
+- **U-057 cups:** facts regionalCup, cupFinal (stage final or weekend round 3), cupThird; cupRun/cupRunChat `!cupFinal && !cupThird`,
+  cupExit/cupOutChat `!cupThird`, qualifierBrackets `!regionalCup`; cupRun's context says "the cup".
+- **U-061 #pickup:** one channel after #find-a-scrim (badges like the others); its page is "Pickup games ›" in the topic bar.
+- **Tests (PC, slot1, -j 2):** cargo `career::` on the merged tree (with careerflow) **333 passed, 0 failed** (first run before the
+  merge: 1 failure, deck an_answer_does_what_the_page_says paying $15 from a random fund under $15, fixed). New deck_locker_tests.rs
+  (5 tests). tsc 0. Playwright Chromium + WebKit on the merged tree (bots.config fake app; a PC-only config): career-locker-r4 (new),
+  career-locker-deck, career-more-people (pickup spec updated), career-rooms, career-lockermem: **74/74**. Screenshots at 820x600,
+  1024x640 and 1180x800 checked. us-english-check clean. Merges cleanly with careerflow2-120 (git merge-tree).
+- **Open:** openSmurfs still says "Open"/"Main" by name (not in B6's list).
+
 ## careerflow-120 (Career flow fixes from the season walkthrough, 2026-12-18 02:05-03:15): ready to merge, nothing installed or pushed
 Branch **careerflow-120** off feat14-120 6f410704f (worktree ~/loner-strike-careerflow), code commit **7e219caea**. CAREER-FLOW.md
 C-001..C-006, C-009..C-011, C-013, C-014 (+ from careerflow2's list, already done here: C-008 keepBest, C-017 text, C-025 three bullets).

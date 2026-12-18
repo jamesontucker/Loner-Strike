@@ -160,7 +160,7 @@ fn every_effect_and_first_slice_question_has_its_words() {
         assert!(lr["fx"][&k].is_string(), "fx.{k}");
         assert!(lr["fx"][format!("{k}Big")].is_string() || !k.starts_with("feel"), "fx.{k}Big");
     }
-    for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "cheat"].iter().chain(super::super::more::OURS) {
+    for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "rivalSalty", "cheat"].iter().chain(super::super::more::OURS) {
         assert!(lr["ctx"][id].is_string(), "ctx.{id}");
     }
     assert!(lr["noAnswer"].is_string() && lr["noAnswerAll"].is_string());
@@ -356,8 +356,13 @@ fn no_event_comes_back_too_soon() {
         // (answered at once, like a player would)
         for i in 0..c.events.len() {
             if c.events[i].answer.is_none() {
-                let n = story::choices(&c.events[i].id).len();
-                story::answer(&mut c, i, r.n(n as u64) as usize).unwrap();
+                let chs = story::choices(&c.events[i].id);
+                let mut k = r.n(chs.len() as u64) as usize;
+                // (what the fund can't pay is refused: the first one it can, like the page offers)
+                if !affordable(&c, &chs[k]) {
+                    k = chs.iter().position(|ch| affordable(&c, ch)).expect("one answer costs nothing");
+                }
+                story::answer(&mut c, i, k).unwrap();
             }
         }
     }
@@ -391,6 +396,8 @@ fn no_event_comes_back_too_soon() {
 #[test]
 fn an_answer_does_what_the_page_says() {
     let (mut c, n, o) = random_world(7);
+    // (enough in the fund to pay it: what it can't pay is refused, U-014)
+    c.fund = c.fund.max(15);
     let fund = c.fund;
     // the café's overnight session: money out, they like you more and remember it
     let e = get("cafeClosing").unwrap();
