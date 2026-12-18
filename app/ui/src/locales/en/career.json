@@ -735,6 +735,7 @@
     },
     "noShow": "{{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
     "forfeited": "we left the {{vs}} game twice. league gave it to them {{them}}-{{us}}. not a word about it in here",
+    "smallKnock": "the team took a small knock: everyone's a bit down, and the clan's name slipped a little in the league",
     "scrimFellThrough": "the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
     "moveYes": "np, that works for us",
     "moveNo": "can't do that time, half our guys work. play it when it's set",
@@ -1257,7 +1258,7 @@
     "pausedNote": "Paused: the table waits for them."
   },
   "scout2": {
-    "lead": "Numbers are real bot settings. What you’ve seen is exact; the rest is a range from scouting.",
+    "lead": "Numbers are the players’ real ratings. What you’ve seen is exact; the rest is a range from scouting.",
     "people": "People to scout",
     "looking": "Looking for a clan",
     "nobody": "Nobody's looking for a clan right now. Candidates turn up in #findclan at tryouts.",
@@ -1292,7 +1293,8 @@
       "reflexes": "reaction time",
       "nerve": "tilt, panic, clutches",
       "teamwork": "trades, follows the plan",
-      "aggression": "peeks and pushes"
+      "aggression": "peeks and pushes",
+      "utility": "how well the grenades land"
     },
     "words": {
       "aim": {
@@ -1324,6 +1326,12 @@
         "1": "patient",
         "2": "picks the moments",
         "3": "always first in"
+      },
+      "utility": {
+        "0": "buys flashes, forgets them",
+        "1": "one good flash",
+        "2": "smokes land where they should",
+        "3": "every grenade counts"
       }
     },
     "form": "Form",
@@ -2079,6 +2087,7 @@
     "sponsorText": "Pays ${{pays}} a week. Wants results.",
     "lastWeek": "Last week",
     "chipIn": "{{count}} members chipped in",
+    "drift": "Spare change and small donations",
     "sponsor": "{{who}}",
     "server": "The server",
     "vent": "Vent",

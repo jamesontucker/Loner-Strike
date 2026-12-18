@@ -17,7 +17,8 @@ fund, the World Finals.
   back to the newest good one), `journal.jsonl` (what happened, appended). Unknown fields are kept;
   a newer version is never written over. Text is keys and values (the panel's `career` namespace).
 - `world.rs`: the pre-made clans and the two nights. Stats are 0-100: aim, reflexes, nerve,
-  teamwork, aggression (utility is kept but has no lever yet, so the page doesn't show it).
+  teamwork, aggression; utility (grenades) has no lever in the game yet, so only Scouting shows it,
+  as its own row ranged like the rest (tryouts.rs masked).
 - `night.rs`: the files a night is played from (below) and the result read back.
 - `story.rs`: the Locker room. After a night: the score in the channel, your night as the clan saw
   it, clutches (and who remembers them), then events picked from the real numbers: `scrimStar`,
@@ -82,7 +83,9 @@ fund, the World Finals.
   cheat, dues, kid, music, strat, tired), none again within four weeks, the once-a-season ones once.
   `voice(c, prefer, role)`: the pre-made person if they're yours, else who fits (lead, joker, vet).
 - Weekly scrims: `s2`..`s7` before each league week's match, on its map, against a partner who isn't
-  that week's opponent; `/:id/decline` turns one down. On Match simulation Quick a skip is the quick
+  that week's opponent (season::scrim_partner: a turn through the pool, leaned one place weaker when
+  your reputation is shady, one place stronger when it's respected or famous); `/:id/decline` turns
+  one down. On Match simulation Quick a skip is the quick
   model at once (`how: quick`).
 - `tryouts.rs`: `/new` with `kind: own` (name, tag, style, region, colors) makes clan `own` in Basement
   Heroes' place, with eight candidates (clan `trial`) and nights blocked until four are signed.
@@ -106,7 +109,9 @@ fund, the World Finals.
   year; seven made clans a division (seeded, distinct words); prizes doubling each step, entry for
   Premier and Invite; `/:id/next-season`; the history.
 - `money.rs`: each match week chip-ins ($2 a content member) and a sponsor from Main in; the server
-  ($8) and Vent ($2) out, or going without (morale); `/:id/money` {what, on}; a ledger.
+  ($8) and Vent ($2) out, or going without (morale); spare change and small donations, +$2 to +$5
+  a week by itself (`drift`, its own ledger line); `/:id/money` {what, on}; a ledger (Locker room
+  answers that move the fund get their own line too, deck.rs).
 - `regions.rs` (2.0.0, Career phase B): seven regions (North America's Dial Tone League, South
   America's Corner Cafe League, Western Europe's Night Bus League, Eastern Europe's Stairwell League,
   Asia's Seat 14 League, Africa and Middle East's Rooftop League, Oceania's High Ping League). Your
@@ -156,7 +161,9 @@ default Sunday and Wednesday, 7:30 pm); pace.rs.
   one before (`at` on the night; local time with summer time: localtime_r / Windows
   SystemTimeToTzSpecificLocalTime). An in-world week goes by every half real week.
 - A match night opens 15 minutes before its time and must be started within 15 minutes after, or
-  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). "Let the bots
+  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). A no-show or
+  a forfeit is a small knock and nothing more (story::knock): the starters' morale -1, reputation
+  -2, a line in #clan; skill, form, growth, the crowd and the rivalry don't move. "Let the bots
   play it at the time" starts it on the hidden server by itself (or as soon as the app runs again).
 - The scrim is played any time before the match night; unplayed when the match night opens, it
   falls through.

@@ -220,6 +220,8 @@ fn a_cups_clans_come_from_the_live_files_names() {
 /// the route's own answer: the recording, the live json and the career on disk
 #[test]
 fn the_answer_for_a_night_in_your_game_and_a_hidden_server_match() {
+    // (the hidden server's one running match is the process's: tools::health career_live_test_lock)
+    let _live = crate::tools::health::career_live_test_lock();
     let base = std::env::temp_dir().join(format!("ls-live-answer-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&base);
     let hl = base.join("hl");
@@ -490,6 +492,8 @@ fn the_live_maps_picture_of_a_real_map() {
 /// pattern like a league fixture's; World Finals codes too.
 #[test]
 fn cup_and_world_finals_games_watch_keep_and_trim_like_fixtures() {
+    // (the hidden server's one running match is the process's: tools::health career_live_test_lock)
+    let _live = crate::tools::health::career_live_test_lock();
     use super::super::regions;
     let mut c = career("c-live-cup");
     // (the quick model plays the league to the cut; the cups are drawn there)

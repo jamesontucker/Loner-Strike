@@ -5,8 +5,12 @@
 //! - **Out**: your server ($8 a week) and Vent ($2). Off, or when the fund can't pay, they're gone
 //!   for the week: no server and someone complains about the ping (morale -1); no Vent and the
 //!   clan types its calls (everyone's morale -1, so nerve and a little aim, people.rs).
+//! - **By itself**: spare change and small donations, +$2 to +$5 a match week (`drift`, the same
+//!   for a career and week every time), its own line in the ledger. Without it a five-member clan
+//!   in Open nets exactly $0 a week (chip-ins $10, server and Vent $10) and the fund never moves
+//!   (C-024).
 //! - Prize money and entry fees come with the season (ladder.rs); jerseys and dues with the
-//!   Locker room (story.rs).
+//!   Locker room (story.rs), each answer that moves the fund its own ledger line (deck.rs).
 //!
 //! Every week's lines are kept (the last 12) for the page. In a short season every weekly amount
 //! is raised by 8/6 (length.rs `per_week`), so a season's money in and out adds up the same.
@@ -17,6 +21,13 @@ use serde_json::{json, Value};
 pub const SERVER: i32 = 8;
 pub const VENT: i32 = 2;
 pub const CHIP_IN: i32 = 2;
+/// The fund's weekly drift: +DRIFT.0 to +DRIFT.1 dollars, by itself
+pub const DRIFT: (i32, i32) = (2, 5);
+
+/// This week's spare change and small donations: $2-5, from the career's seed and the week
+pub fn drift(c: &Career) -> i32 {
+    DRIFT.0 + (super::events::roll(c, "fundDrift") % (DRIFT.1 - DRIFT.0 + 1) as u32) as i32
+}
 
 /// The sponsor and what it pays a week, by division
 pub fn sponsor(division: &str) -> Option<(&'static str, i32)> {
@@ -94,6 +105,11 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
             }
         }
     }
+    // (spare change and small donations: the fund moves a little by itself, after the bills so it
+    // never decides whether they're paid; C-024)
+    let d = drift(c);
+    c.fund += d;
+    lines.push(json!({"key": "money.drift", "amount": d}));
     let entry = json!({"week": c.week, "night": night, "lines": lines.clone(), "fund": c.fund});
     let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
     if let Some(a) = ledger.as_array_mut() {
@@ -126,25 +142,29 @@ mod tests {
     #[test]
     fn a_week_in_and_out_and_going_without() {
         let mut c = super::super::new_career("c-money", "cstrike", 1);
-        // Open: five members chip in $2 (all content), no sponsor; server $8 and Vent $2 out
+        // (the week's drift: the same all through this test, c.week doesn't move)
+        let d = drift(&c);
+        assert!((2..=5).contains(&d), "{d}");
+        // Open: five members chip in $2 (all content), no sponsor; server $8 and Vent $2 out; the drift in
         let fund = c.fund;
         let lines = week(&mut c, "w1");
-        assert_eq!(c.fund, fund + 10 - 8 - 2);
-        assert_eq!(lines.len(), 3);
+        assert_eq!(c.fund, fund + 10 - 8 - 2 + d);
+        assert_eq!(lines.len(), 4);
+        assert_eq!(lines[3], json!({"key": "money.drift", "amount": d}), "its own line, last");
         // a sulking member doesn't pay
         c.player_mut("nap").unwrap().morale = -2;
         let fund = c.fund;
         week(&mut c, "w2");
-        assert_eq!(c.fund, fund + 8 - 10);
+        assert_eq!(c.fund, fund + 8 - 10 + d);
         // Vent turned off: no cost, everyone's morale -1, a line in the channel
         set_wants(&mut c, "vent", false);
         let leek = c.player("leek").unwrap().morale;
         let fund = c.fund;
         week(&mut c, "w3");
-        assert_eq!(c.fund, fund + 8 - 8);
+        assert_eq!(c.fund, fund + 8 - 8 + d);
         assert_eq!(c.player("leek").unwrap().morale, (leek - 1).clamp(-5, 5));
         assert!(c.messages.iter().any(|m| m.key == "irc.noVent"));
-        // broke: the server goes too (not wanted off: broke)
+        // broke: the server goes too (not wanted off: broke); the drift comes after the bills
         set_wants(&mut c, "vent", true);
         c.fund = 0;
         for p in c.players.iter_mut() {
@@ -152,11 +172,39 @@ mod tests {
         }
         let lines = week(&mut c, "w4");
         assert!(lines.iter().any(|l| l["key"] == "money.no_server" && l["broke"] == true));
-        assert_eq!(c.fund, 0);
+        assert!(lines.iter().any(|l| l["key"] == "money.no_vent" && l["broke"] == true));
+        assert_eq!(c.fund, d);
         // Main: a sponsor
         c.league.as_mut().unwrap().division = "main".into();
         let lines = week(&mut c, "w5");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 10));
         assert_eq!(c.extra["ledger"].as_array().unwrap().len(), 5);
+    }
+
+    /// C-024: the fund moves by itself, +$2 to +$5 a week, the same for a career and week every
+    /// time, and not the same every week
+    #[test]
+    fn the_fund_drifts_a_little_each_week() {
+        let mut c = super::super::new_career("c-drift", "cstrike", 1);
+        let mut seen = std::collections::BTreeSet::new();
+        for w in 1..=12 {
+            c.week = w;
+            let d = drift(&c);
+            assert!((DRIFT.0..=DRIFT.1).contains(&d), "week {w}: {d}");
+            assert_eq!(d, drift(&c.clone()), "week {w}: the same every time");
+            seen.insert(d);
+        }
+        assert!(seen.len() > 1, "it changes week to week: {seen:?}");
+        // (the Playwright fixtures' weeks, edited in by hand: role.json +5, realtime-noshow.json +3)
+        for (id, d) in [("c-20430-1", 5), ("c-20430-6", 3)] {
+            let mut f = super::super::new_career(id, "cstrike", 1_765_000_000);
+            f.week = 2;
+            assert_eq!(drift(&f), d, "{id}");
+        }
+        // a five-member Open clan no longer sits still: the week nets the drift
+        c.week = 3;
+        let fund = c.fund;
+        week(&mut c, "w3");
+        assert_eq!(c.fund - fund, drift(&c));
     }
 }

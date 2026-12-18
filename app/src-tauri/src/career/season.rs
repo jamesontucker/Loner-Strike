@@ -215,7 +215,22 @@ pub fn rounds(s: &Season) -> u32 {
 }
 
 /// A scrim partner for a week: the sparring clan or a league clan, turning week to week, never the
-/// week's opponent
+/// week's opponent, lightly shaped by your reputation (rep.rs).
+///
+/// The turn picks a clan from the pool in a fixed order (week x 3, as before); your reputation
+/// then moves that pick one place along the pool sorted by strength (quick::strength of its five):
+///
+/// | reputation (rep.rs word) | the week's partner              |
+/// |--------------------------|---------------------------------|
+/// | 0-19 (shady)             | the next weaker clan            |
+/// | 20-44 (unknown, a start) | the turn's pick, as it is       |
+/// | 45-100 (respected, famous)| the next stronger clan         |
+///
+/// Only one place, and never past the strongest or the weakest, so it's a lean, not a ladder: the
+/// rotation still goes through the pool. Nothing random: the same career (seed, rosters) and
+/// reputation always give the same partner. A shift that would give last week's partner again
+/// keeps the turn's pick. The season's scrims are drawn with its fixtures (add_my_nights), so the
+/// reputation they see is the one you start the season with.
 pub fn scrim_partner(c: &Career, week: u32, opponent: &str) -> String {
     // (never another region's best: regions.rs)
     let mut pool: Vec<String> = c.others.iter().filter(|o| !super::regions::abroad(o)).map(|o| o.id.clone()).filter(|o| o != opponent).collect();
@@ -223,7 +238,33 @@ pub fn scrim_partner(c: &Career, week: u32, opponent: &str) -> String {
     if pool.is_empty() {
         return String::new();
     }
-    pool[(week as usize * 3) % pool.len()].clone()
+    let pick = pool[(week as usize * 3) % pool.len()].clone();
+    let lean = scrim_lean(super::rep::word(c));
+    if lean == 0 {
+        return pick;
+    }
+    // (weakest first; a tie by id, so the order is fixed)
+    let mut by_strength: Vec<(f32, String)> = pool.iter().map(|id| (super::quick::strength(&five(c, id)), id.clone())).collect();
+    by_strength.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    let at = by_strength.iter().position(|(_, id)| *id == pick).unwrap_or(0) as i64;
+    let to = (at + lean).clamp(0, by_strength.len() as i64 - 1) as usize;
+    let moved = by_strength[to].1.clone();
+    // (not the same partner two weeks running)
+    let last = week.checked_sub(1).and_then(|w| c.night(&format!("s{w}"))).map(|n| n.vs.clone());
+    if last.as_deref() == Some(moved.as_str()) {
+        return pick;
+    }
+    moved
+}
+
+/// How far your reputation moves the week's scrim partner along the pool by strength: -1 shady,
+/// 0 unknown, +1 respected or famous (rep.rs words; the table on scrim_partner)
+pub fn scrim_lean(word: &str) -> i64 {
+    match word {
+        "shady" => -1,
+        "unknown" => 0,
+        _ => 1,
+    }
 }
 
 /// The players of a clan, in the night's order: its starters, then the bench to make five (your
@@ -649,6 +690,40 @@ mod tests {
         let o = Outcome { score: [us, them], how: "play".into(), ..Default::default() };
         c.night_mut(&n.id).unwrap().state = "done".into();
         after_my_night(c, &n, &o);
+    }
+
+    /// Reputation lightly shapes scrim partners: shady leans a place weaker, respected or famous a
+    /// place stronger, unknown (a new career) as the turn picks; never the week's opponent; the
+    /// same every time
+    #[test]
+    fn reputation_leans_the_scrim_partner() {
+        let mut c = new_career("c-season-lean", "cstrike", 1);
+        let strength = |c: &Career, id: &str| quick::strength(&five(c, id));
+        let with = |c: &Career, rep: i64| {
+            let mut c = c.clone();
+            c.extra.insert("rep".into(), json!(rep));
+            c
+        };
+        assert_eq!((scrim_lean("shady"), scrim_lean("unknown"), scrim_lean("respected"), scrim_lean("famous")), (-1, 0, 1, 1));
+        // (no scrims drawn yet: last week's partner doesn't come into it here)
+        c.nights.retain(|n| !n.id.starts_with('s'));
+        let (mut weaker, mut stronger) = (0, 0);
+        for week in 2..=8 {
+            let opp = "ns";
+            let plain = scrim_partner(&with(&c, 30), week, opp);
+            let shady = scrim_partner(&with(&c, 10), week, opp);
+            let famous = scrim_partner(&with(&c, 80), week, opp);
+            assert_eq!(scrim_partner(&with(&c, 30), week, opp), plain, "the same every time");
+            assert_eq!(scrim_partner(&with(&c, 50), week, opp), famous, "respected leans as famous does");
+            for p in [&plain, &shady, &famous] {
+                assert!(!p.is_empty() && p != opp, "week {week}: {p}");
+            }
+            assert!(strength(&c, &shady) <= strength(&c, &plain), "week {week}: shady {shady} vs {plain}");
+            assert!(strength(&c, &famous) >= strength(&c, &plain), "week {week}: famous {famous} vs {plain}");
+            weaker += (shady != plain) as u32;
+            stronger += (famous != plain) as u32;
+        }
+        assert!(weaker > 0 && stronger > 0, "it leans some weeks: {weaker} {stronger}");
     }
 
     /// A forfeit or a no-show in the news: its own words, never "ran over" or a rivalry born of it
