@@ -3,6 +3,19 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## INSTALLED 2026-12-18 09:43-09:47 on the PC: **feat14-120 1b579763f** (round 4), package exe **168CF4CE0895**, brain **ls-120r4 e5c630a2 = 4027E7A5112B** (game + tester)
+- In it: careerflow, careerflow2, r4b1, r4b2, r4b3(b), r4b4, r4b5, r4b6, r4b8, r4b9, r4b10, r4b12, r4b13, r4b14, r4b15, r4b16, zpjoin, smokefix,
+  the spec fixes, the brain's r4zp + prac. **Not in it:** B7, B11, B17, careerflow3 (after-install queue).
+- Rollback: **F:\ls-dev\rollback-c13f.ps1** -> feat14-120 e28ffd577 (exe DA6271730131, brain 9AA193FE90D4; app from F:\ls-dev\keep-c13-e28ffd577;
+  Career saves put back after "yes" / -Yes): -DryRun passes (1 Career save c-20798-1, people.ini back with the plugins). rollback-c13.ps1 -> c12
+  -DryRun passes. Backup F:\ls-dev\backup-before-c13-20261218-094310 (backup-c13f.txt).
+- Checks: game closed; Play and tester outdated=[]; pack 2d; gm_practice in cstrike, czero, tester; 37 chatfilter lists; pistols.cfg
+  mp_weapons_allow_map_placed 0; GPU only the new app's helpers; F:\gpu-lock free.
+- Gates (all on 1b579763f / brain-r4): cargo 2371 / 5 known, MCP + night ok, tsc 0, plugins 36/37 + 105/47/0, Playwright fake 1044 + the spec
+  fixes (12 deck known), deck 12, walk 75, site 26, round-4 configs green in Chromium + WebKit, editor/skin sweep + compile-101 green; selftests
+  gm_botchat 1365/0 (the live {hobby} case needs a bot: queued), gm_people 20/0; Practice check all ok, no refusals, weapon modes clean;
+  stand-in nights (dust2, co-op, coach, inferno) 0; **voice gate g11** (gm_botchat 74C139138A9D): silent orders 0 (Mg11 7 of 9 said 1.33 s,
+  Bog11 6 of 6 1.38 s, Rnog11 10 of 14 1.30 s), AI replies 140-205 ms, Lang11 replies in ru ("прикрою Jamie").
 ## Round-4 brain ls-120r4 e5c630a2 (integration, 2026-12-18 05:00-05:45) = ls-120feat14 131ede29 + ls-120r4zp de44a0c2 + ls-120prac fad99146
 (~/regamedll-feat14 worktree, branch ls-120r4; both merges clean). Windows (PC F:\ls-dev\r4brain\rgnr4.cmd, Release): brain-r4.dll
 4027e7a5...abaf. Linux (testbench_ubuntu ~/int120-f14/bldsor4.sh, debian:11-slim, --cpu-shares 256, glibc_test rc 0: GLIBC 2.7 < 2.11,
