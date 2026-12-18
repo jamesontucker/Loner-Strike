@@ -11,7 +11,7 @@ import { offSurface, skinsAnswer } from "./skin-fakes";
 type Win = { __texLoads: number };
 
 /** Opens Skin Studio on the AK-47 (the game open: the app checks its state every 2 seconds). */
-async function openStudio(page: Page) {
+async function openStudio(page: Page, opts: { noParts?: boolean } = {}) {
   // (each texture the 3D view loads is an <img> that's never put on the page: counted here)
   await page.addInitScript(() => {
     const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src")!;
@@ -33,6 +33,11 @@ async function openStudio(page: Page) {
     posts,
     handle: (path, _post, body, query) => {
       const a = skinsAnswer(path, query, body as Record<string, unknown> | null, saved);
+      // (an answer without the model's parts)
+      if (opts.noParts && path === "/api/tools/skins/model" && a?.json) {
+        const { parts: _, ...rest } = a.json as { parts?: unknown; textures: Record<string, unknown>[] };
+        return { ...rest, textures: rest.textures.map(({ parts: __, ...t }) => t) };
+      }
       return a ? a.bytes ?? a.json : undefined;
     },
   });
@@ -167,6 +172,17 @@ test("Skin Studio: a sticker dragged in the In game view lands on the model's ow
   expect(hits.length, "some drags landed on the gun").toBeGreaterThan(0);
 });
 
+// A model whose parts aren't known (an older app answer, a model nothing could be named on): the
+// texture picture still shows, and the parts box says so.
+test("Skin Studio: the texture picture shows without parts", async ({ page }) => {
+  await openStudio(page, { noParts: true });
+  await expect(page.locator(".sks-big img")).toBeVisible();
+  await expect(page.locator(".sks-big-plain")).toHaveCount(1);
+  await expect(page.getByText(/couldn.t find this model.s parts/)).toBeVisible();
+  await page.locator(".sks-big").click({ position: { x: 20, y: 10 } });
+  await expect(page.getByRole("group", { name: /^Recolor: / })).toHaveCount(0);
+});
+
 // The first-time walkthrough in pictures (LS_SHOTS only): open, pick, design, stickers, save, the
 // saved skin's actions, a player model and the hands.
 test("Skin Studio walkthrough pictures", async ({ page }) => {
@@ -189,8 +205,14 @@ test("Skin Studio walkthrough pictures", async ({ page }) => {
   await page.getByRole("group", { name: "Model" }).getByRole("button", { name: "First person" }).click();
   await page.getByRole("group", { name: "View" }).getByRole("button", { name: "In game (first person)" }).click();
   await page.waitForTimeout(1200);
+  // a tint on the texture, then a part picked on the texture picture and recolored
+  await page.getByRole("group", { name: "Quick tint" }).getByRole("button", { name: "Desert tan" }).click();
+  await expect(page.locator(".sks-big img")).toBeVisible();
   await page.locator(".sks-big").click({ position: { x: 30, y: 20 } });
-  await page.getByRole("button", { name: "Desert tan" }).click();
+  const part = page.getByRole("group", { name: /^Recolor: / });
+  await expect(part).toBeVisible();
+  await part.getByRole("button", { name: "Olive drab" }).click();
+  await expect(part.locator(".sks-partctl-head .muted")).toHaveText("Tinted");
   await page.waitForTimeout(800);
   await shot(page, "walk-2-tint-and-part");
   await page.getByRole("tab", { name: "Picture" }).click();
