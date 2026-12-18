@@ -918,7 +918,13 @@ fn cup_over(c: &mut Career, cup: &Cup, places: &[String]) {
     let home = home(c);
     let second = c.clan_name(&places[1]);
     if cup.region == home {
-        news(c, week, "news.cupWon", json!({"clan": champ, "cup": cup.name, "l": second, "ws": ws, "ls": ls}));
+        // (a final given by a forfeit or a no-show says so, U-019)
+        let key = match final_game.how.as_str() {
+            "forfeit" => "news.cupWonForfeit",
+            "noshow" => "news.cupWonNoShow",
+            _ => "news.cupWon",
+        };
+        news(c, week, key, json!({"clan": champ, "cup": cup.name, "l": second, "ws": ws, "ls": ls}));
     } else {
         let rn = cup.region.clone();
         news(c, week, "news.cupAbroad", json!({"clan": champ, "cup": cup.name, "region": rn}));
@@ -1962,9 +1968,10 @@ mod tests {
         assert!(v["how"].is_null() && v["instead"].is_null());
     }
 
-    /// Invite on Full: everything won but the league's final, and your region's cup made plain (you
-    /// v one, the champion v another, both semifinals to play). The champion's id and the cup's index.
-    fn lost_top_final(id: &str) -> (Career, String, usize) {
+    /// Invite on Full: everything won but the league's final (lost 3-16, `final_how`: skip, forfeit...),
+    /// and your region's cup made plain (you v one, the champion v another, both semifinals to play).
+    /// The champion's id and the cup's index.
+    fn lost_top_final(id: &str, final_how: &str) -> (Career, String, usize) {
         let mut c = in_division(id, "invite");
         c.league.as_mut().unwrap().level = "full".into();
         for _ in 0..200 {
@@ -1973,7 +1980,7 @@ mod tests {
                 let me = c.clan.id.clone();
                 let fin = n.kind == "match" && c.league.as_ref().is_some_and(|s| s.fixtures.iter().any(|f| f.stage == "final" && f.score.is_none() && (f.a == me || f.b == me)));
                 if fin {
-                    play(&mut c, &n, 3, 16);
+                    finish_night(&mut c, &n, Outcome { score: [3, 16], how: final_how.into(), map: n.map.clone(), ..Default::default() });
                 } else {
                     play(&mut c, &n, 16, 3);
                 }
@@ -2001,7 +2008,7 @@ mod tests {
     /// U-055: the top division's final lost while your region's cup is on: maybe, not sure
     #[test]
     fn losing_the_top_final_is_a_maybe_until_the_cup_says() {
-        let (mut c, champion, k) = lost_top_final("c-rg-maybe");
+        let (mut c, champion, k) = lost_top_final("c-rg-maybe", "skip");
         let mut w = get(&c).unwrap();
         assert_eq!(going_how(&c), Some(Going::Maybe { champion: champion.clone(), in_cup: true }));
         assert!(worlds::waiting_for_field(&c));
@@ -2193,9 +2200,9 @@ mod tests {
         }
         tidy(&mut i);
         put("invited", super::super::view(&i, None));
-        // Invite, the league's final lost and your cup semifinal a no-show: you go only if the
-        // league's champion wins the cup (U-055, U-019)
-        let (mut m, _, k) = lost_top_final("c-20440-6");
+        // Invite, the league's final forfeited (left twice) and your cup semifinal a no-show: you
+        // go only if the league's champion wins the cup (U-055, U-019)
+        let (mut m, _, k) = lost_top_final("c-20440-6", "forfeit");
         let mut mw = get(&m).unwrap();
         mw.cups[k].games[0].score = Some([0, 13]);
         mw.cups[k].games[0].how = "noshow".into();

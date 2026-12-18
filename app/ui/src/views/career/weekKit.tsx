@@ -314,7 +314,7 @@ export function feed(c: CareerData, limit = 6): FeedItem[] {
   const name = (id: string) => clanName(c, id);
   const used = new Set<number>();
   const items: (FeedItem & { week: number; order: number })[] = [];
-  const RESULT = ["news.win", "news.rout", "news.close", "news.upset", "news.draw", "news.rivalWin", "news.rivalLoss"];
+  const RESULT = ["news.win", "news.rout", "news.close", "news.upset", "news.draw", "news.forfeit", "news.forfeitFinal", "news.noShow", "news.noShowFinal", "news.rivalWin", "news.rivalLoss"];
   s.fixtures.forEach((f: Fixture, i) => {
     if (!f.score) return;
     const mine = f.a === c.clan.id || f.b === c.clan.id;

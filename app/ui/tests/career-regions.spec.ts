@@ -248,10 +248,10 @@ test("league: lost the league's final, the trip hangs on the cup; a no-show and 
   const v = c.view;
   const champion = String(v.worlds.waitingSure.champion);
   expect(v.worlds.waitingSure).toEqual({ sure: false, champion, inCup: false });
-  // (a forfeit in the league's final, and an outcome this page doesn't know yet)
+  // (the league's final was forfeited: the Rust side's fixture; and an outcome this page doesn't know yet)
   const fx = v.career.league.fixtures as V[];
   const fin = fx.filter((f) => f.stage === "final").pop()!;
-  fin.how = "forfeit";
+  expect(fin.how).toBe("forfeit");
   const semi = fx.find((f) => f.stage === "semi" && f.score)!;
   semi.how = "someday";
   const { errors } = await open(page, { section: "career", handle: c.handle });
@@ -264,6 +264,11 @@ test("league: lost the league's final, the trip hangs on the cup; a no-show and 
   const mine = page.locator("[data-regional-cups] .rg-home");
   await expect(mine.locator('.rg-game-how[data-how="noshow"]')).toHaveText("No-show: given to the other clan");
   await expect(page.locator('.career-fx-how[data-how="forfeit"]')).toContainText("Forfeit: left a second time");
+  // the league news says it was a forfeit, not a rout
+  const names = (id: string) => (id === v.career.clan.id ? v.career.clan.name : v.career.others.find((o: V) => o.id === id).name);
+  const [lose, win] = fin.score[0] < fin.score[1] ? [fin.a, fin.b] : [fin.b, fin.a];
+  await expect(page.locator(".career-league")).toContainText(`${names(win)} won the final after ${names(lose)} forfeited, ${Math.max(...fin.score)}-${Math.min(...fin.score)}.`);
+  await expect(page.locator(".career-league")).not.toContainText("ran over");
   await expect(page.locator('.career-fx-how[data-how="someday"]')).toContainText("League report");
   await expect(page.locator(".career-league")).not.toContainText("career:league.how");
   await field.scrollIntoViewIfNeeded();

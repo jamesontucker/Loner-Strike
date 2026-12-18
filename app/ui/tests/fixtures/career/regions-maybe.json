@@ -724,7 +724,7 @@
           "a": "bh",
           "b": "i2",
           "from": 0,
-          "how": "skip",
+          "how": "forfeit",
           "log": [],
           "map": "de_inferno",
           "note": "",
@@ -1375,7 +1375,7 @@
             "w": "Crooked Toasters",
             "ws": 16
           },
-          "key": "news.rout",
+          "key": "news.forfeitFinal",
           "week": 10
         },
         {
@@ -2978,7 +2978,7 @@
           ],
           "coach": [],
           "date": "",
-          "how": "skip",
+          "how": "forfeit",
           "kills": [],
           "log": [],
           "map": "de_inferno",
@@ -3341,7 +3341,7 @@
       }
     ],
     "pace": "own",
-    "played": 1797608649,
+    "played": 1797609998,
     "players": [
       {
         "age": 19,
@@ -9371,7 +9371,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1797608649,
+    "now": 1797609998,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,

@@ -198,10 +198,11 @@ pub fn after_my_night(c: &mut Career, night: &Night, o: &Outcome) {
     f.how = o.how.clone();
     let week = f.week;
     let stage = f.stage.clone();
-    // a close one makes a rival
     let vs = night.vs.clone();
     let (us, them) = (o.score[0] as i64, o.score[1] as i64);
-    if vs != s.rival && !s.rivals.contains(&vs) && ((them > us && them - us <= 3) || (us > them && us - them <= 2)) {
+    // (a close one makes a rival: a forfeit's or a no-show's score was never played out)
+    let given = matches!(o.how.as_str(), "forfeit" | "noshow");
+    if !given && vs != s.rival && !s.rivals.contains(&vs) && ((them > us && them - us <= 3) || (us > them && us - them <= 2)) {
         s.rivals.push(vs.clone());
         if s.rivals.len() > 2 {
             s.rivals.remove(0);
@@ -436,7 +437,13 @@ fn write_news(c: &mut Career, week: u32, stage: &str) {
     for f in &played {
         let [x, y] = f.score.unwrap();
         let (w, l, ws, ls) = if x >= y { (&f.a, &f.b, x, y) } else { (&f.b, &f.a, y, x) };
-        let key = if ws == ls {
+        // (a forfeit or a no-show isn't a game won on the server: never a rout or an edge)
+        let fin = stage == "final";
+        let key = if f.how == "forfeit" {
+            if fin { "news.forfeitFinal" } else { "news.forfeit" }
+        } else if f.how == "noshow" {
+            if fin { "news.noShowFinal" } else { "news.noShow" }
+        } else if ws == ls {
             "news.draw"
         } else if ws - ls >= 10 {
             "news.rout"
@@ -570,6 +577,31 @@ mod tests {
         let o = Outcome { score: [us, them], how: "play".into(), ..Default::default() };
         c.night_mut(&n.id).unwrap().state = "done".into();
         after_my_night(c, &n, &o);
+    }
+
+    /// A forfeit or a no-show in the news: its own words, never "ran over" or a rivalry born of it
+    #[test]
+    fn a_forfeit_or_no_show_reads_as_one_in_the_news() {
+        let mut c = new_career("c-season-ff", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        let me = c.clan.id.clone();
+        let given = |c: &mut Career, how: &str, score: [u32; 2]| {
+            let n = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned().unwrap();
+            c.night_mut(&n.id).unwrap().state = "done".into();
+            after_my_night(c, &n, &Outcome { score, how: how.into(), ..Default::default() });
+            n
+        };
+        // week 1 forfeited 11-13 (close: would make a rival), week 2 a no-show 0-13 (would be a rout)
+        let n1 = given(&mut c, "forfeit", [11, 13]);
+        let n2 = given(&mut c, "noshow", [0, 13]);
+        let s = c.league.clone().unwrap();
+        let line = |week: u32, vs: &str| s.news.iter().find(|x| x.week == week && x.args.get("l").and_then(|v| v.as_str()) == Some(c.clan_name(&me).as_str()) && x.args.get("w").and_then(|v| v.as_str()) == Some(c.clan_name(vs).as_str())).map(|x| x.key.clone());
+        assert_eq!(line(1, &n1.vs).as_deref(), Some("news.forfeit"), "{:?}", s.news);
+        assert_eq!(line(2, &n2.vs).as_deref(), Some("news.noShow"), "{:?}", s.news);
+        assert!(!s.news.iter().any(|x| x.key == "news.rivalLoss" || x.key == "news.rivalWin"), "no rivalry from a forfeit");
+        assert!(!s.rivals.contains(&n1.vs));
+        // the other clans' games that week still read as played
+        assert!(s.news.iter().any(|x| x.week == 1 && matches!(x.key.as_str(), "news.win" | "news.rout" | "news.close" | "news.upset" | "news.draw")));
     }
 
     #[test]
