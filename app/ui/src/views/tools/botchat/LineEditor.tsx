@@ -8,7 +8,8 @@ import { BusyButton, Info } from "../../../ui";
 import { fmtLanguage, fmtList, type Vars } from "../../../i18n";
 import { archLabel, hobbyLabel, TRAIT_WORDS, word } from "../people/words";
 import { checkChat, tokens, tokenText, type Checked, type Fact, type Mine, type MyLine, type Status, type Token } from "./botchatApi";
-import { explain, factLabel, tc, type Ctx } from "./chatWords";
+import { errorText } from "../common/api";
+import { explain, factLabel, replyLabel, sectionLabel, tc, type Ctx } from "./chatWords";
 const te = (k: string, v?: Vars) => tc(`editor.${k}`, v);
 
 const OPS_ORDERED = [">=", "<=", "=", "!=", ">", "<"];
@@ -39,7 +40,7 @@ function AddCondition({ st, ctx, onAdd }: { st: Status; ctx: Ctx; onAdd: (t: str
       : fact.type === "hobby"
         ? st.hobbies.map((h) => ({ v: h, label: hobbyLabel(h, ctx.hobbyWords) }))
         : fact.type === "mode"
-          ? st.modes.map((m) => ({ v: m, label: m }))
+          ? st.modes.map((m) => ({ v: m.id, label: m.name || m.id }))
           : fact.type === "lang"
             ? fact.values.map((l) => ({ v: l, label: fmtLanguage(l) }))
             : fact.values.map((v) => ({ v, label: key === "phase" || ["round", "team", "time", "other", "mkind", "sex"].includes(key) ? tc(`value.${v}`) : word(v) }));
@@ -157,38 +158,59 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
   const [team, setTeam] = useState(parts.team);
   const [reply, setReply] = useState(parts.reply);
   const [checked, setChecked] = useState<Checked | null>(null);
+  // what the shown check was for (problems and preview only count while it's this line's), and why
+  // the last one failed
+  const [checkedKey, setCheckedKey] = useState("");
+  const [checkError, setCheckError] = useState("");
+  const [retry, setRetry] = useState(0);
   const [checking, setChecking] = useState(false);
-  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords };
+  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords, modes: st.modes };
   const text = joinText(body, team, reply);
   const toks = tokens(cond);
   const now: MyLine = { section: line.section, cond: cond.trim() || "*", text };
-  const replies = useMemo(() => st.sections.filter((s) => s.name.startsWith("r_")).map((s) => s.name.slice(2)), [st.sections]);
+  const key = JSON.stringify([lang, now.cond, now.text]);
+  const fresh = !!checked && checkedKey === key;
+  const replies = useMemo(
+    () => st.sections.filter((s) => s.name.startsWith("r_")).map((s) => ({ tag: s.name.slice(2), label: sectionLabel(s.name) })).sort((a, b) => a.label.localeCompare(b.label)),
+    [st.sections],
+  );
+  const title = te(isNew ? "newTitle" : "editTitle", { section: sectionLabel(line.section) });
 
   // the app's checks and preview, a moment after a change
   useEffect(() => {
     let live = true;
     setChecking(true);
+    setCheckError("");
     const t = setTimeout(async () => {
-      const r = await checkChat(lang, mine, now);
+      let r: Checked;
+      try {
+        r = await checkChat(lang, mine, now);
+      } catch (e) {
+        r = { error: errorText(e) };
+      }
       if (!live) return;
       setChecking(false);
-      if (!r.error) setChecked(r);
+      if (r.error) setCheckError(r.error);
+      else {
+        setChecked(r);
+        setCheckedKey(key);
+      }
     }, 350);
     return () => {
       live = false;
       clearTimeout(t);
     };
-  }, [cond, text, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [key, retry]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const problems = checked?.line?.problems ?? [];
+  const problems = fresh ? (checked?.line?.problems ?? []) : [];
   const errors = problems.filter((p) => p.error);
-  const pv = checked?.line?.preview;
+  const pv = fresh ? checked?.line?.preview : undefined;
   const setTokens = (list: Token[]) => setCond(list.map(tokenText).join(" "));
   const insert = (ph: string) => setBody((b) => `${b}${b && !b.endsWith(" ") ? " " : ""}${ph}`);
 
   return (
-    <div className="panel bc-editor" role="group" aria-label={isNew ? te("newTitle", { section: line.section }) : te("editTitle", { section: line.section })}>
-      <h4>{isNew ? te("newTitle", { section: line.section }) : te("editTitle", { section: line.section })}</h4>
+    <div className="panel bc-editor" role="group" aria-label={title}>
+      <h4>{title}</h4>
       <label className="bc-field">
         <span>
           {te("text")} <Info text={te("textInfo")} />
@@ -213,9 +235,10 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
           <span>{te("reply")}</span>
           <select value={reply} aria-label={te("reply")} onChange={(e) => setReply(e.target.value)}>
             <option value="">{te("replyNone")}</option>
+            {reply && !replies.some((r) => r.tag === reply) && <option value={reply}>{replyLabel(reply)}</option>}
             {replies.map((r) => (
-              <option key={r} value={r}>
-                {r.replace(/_/g, " ")}
+              <option key={r.tag} value={r.tag}>
+                {r.label}
               </option>
             ))}
           </select>
@@ -243,9 +266,12 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
         )}
       </ul>
       <AddCondition st={st} ctx={ctx} onAdd={(t) => setTokens([...toks.filter((x) => x.kind !== "any"), ...tokens(t)])} />
-      <p className="muted bc-raw">
-        {te("asWritten")} <code>{`${now.cond}|${now.text}`}</code>
-      </p>
+      <details className="bc-advanced">
+        <summary>{te("advanced")}</summary>
+        <p className="muted bc-raw">
+          {te("asWritten")} <code>{`${now.cond}|${now.text}`}</code>
+        </p>
+      </details>
       {problems.length > 0 && (
         <ul className="pp-problems">
           {problems.map((p, i) => (
@@ -257,8 +283,15 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
       )}
       <div className="bc-preview" aria-live="polite">
         <h5 className="bc-sub">{te("preview")}</h5>
-        {!pv ? (
-          <p className="muted">{te("previewWaiting")}</p>
+        {checkError && !fresh ? (
+          <p className="pp-warning bc-checkerr" role="alert">
+            {te("checkFailed", { reason: checkError })}{" "}
+            <button type="button" className="btn small" onClick={() => setRetry((n) => n + 1)}>
+              {te("retry")}
+            </button>
+          </p>
+        ) : !pv ? (
+          !fresh && <p className="muted">{te("previewWaiting")}</p>
         ) : (
           <>
             <p>
@@ -296,7 +329,7 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
         )}
       </div>
       <div className="row bc-editor-actions">
-        <BusyButton className="btn primary" busy={checking && !checked} busyLabel={te("previewWaiting")} label={te("done")} disabled={!body.trim() || errors.length > 0} title={errors.length ? te("fixFirst") : undefined} onClick={() => onDone(now)} />
+        <BusyButton className="btn primary" busy={checking || (!fresh && !checkError)} busyLabel={te("previewWaiting")} label={te("done")} disabled={!body.trim() || (fresh && errors.length > 0)} title={fresh && errors.length ? te("fixFirst") : undefined} onClick={() => onDone(now)} />
         <button type="button" className="btn" onClick={onCancel}>
           {te("cancel")}
         </button>

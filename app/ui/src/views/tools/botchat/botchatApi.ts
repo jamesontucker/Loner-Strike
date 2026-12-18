@@ -25,7 +25,8 @@ export type Status = {
   hobbyWords: Record<string, string>;
   kinds: { name: string; letter: string }[];
   letters: { letter: string; desc: string }[];
-  modes: string[];
+  /** modes.ini: each mode's id and its menu name */
+  modes: { id: string; name: string }[];
   facts: Fact[];
   placeholders: string[];
   samples: number;

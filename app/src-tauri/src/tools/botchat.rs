@@ -247,6 +247,123 @@ fn strip_bom(t: &str) -> &str {
     t.strip_prefix('\u{feff}').or_else(|| t.strip_prefix("\u{ef}\u{bb}\u{bf}")).unwrap_or(t)
 }
 
+/// The lists the Bot chat page puts sections under (chatlines.json group.<id>), by the English files'
+/// "; ---- heading" a section is first under. A heading not here shows as itself, less its "(notes)".
+const GROUPS: &[(&str, &[&str])] = &[
+    ("comingGoing", &["coming and going", "a person back within half an hour of leaving"]),
+    ("kills", &["kills"]),
+    ("rounds", &["rounds", "the round coming", "a match: half-time and overtime"]),
+    ("dying", &["dying"]),
+    ("teamkills", &["teamkills"]),
+    ("friendlyFire", &["a teammate's flash", "a teammate keeps shooting this bot (friendly fire on): more each time"]),
+    ("bomb", &["the bomb"]),
+    ("mapEnd", &["the end of a map", "voting for the next map"]),
+    ("rivals", &["rivals, clans"]),
+    ("server", &["other plugins"]),
+    ("unlucky", &["in the way", "a whiffed spray: ten shots, nothing hit (said once out of the fight)"]),
+    ("hackers", &["hackers"]),
+    ("modes", &["gun game: someone is on the knife (the last level)"]),
+    ("person", &["a person's kill, said by a teammate", "how a person plays"]),
+    ("callouts", &["spotted: what a bot first sees this round (team chat)", "callouts (dead, to the team)", "callouts from people (\"two long\", \"awp mid\", \"they are b\")"]),
+    ("drops", &["drops (gm_botfun)", "drops when broke"]),
+    ("answers", &[
+        "answers to people",
+        "someone typing a lot",
+        "a line to everyone, no clear topic (\"who up playin with they worm\", \"who wants pizza\")",
+        "\"you guys awake\", \"is this server dead\", \"can you hear me\"",
+        "the map, the server",
+        "the team",
+        "anyone here",
+        "nice round, gj all",
+    ]),
+    ("gameState", &[
+        "answers with game state",
+        "who killed me",
+        "where to go",
+        "how the round was lost",
+        "enemies left",
+        "where (more lines for [r_where], which botchat-replies.ini starts)",
+        "what they have (\"are they eco\", \"what do they have\")",
+    ]),
+    ("selfAsk", &["money", "guns", "health", "kills and armor (\"how many kills u got\", \"do u have armor\")"]),
+    ("mates", &["\"what is pickle doing\", \"wheres pickle\", \"is pickle alive\": a teammate (often dead, watching)"]),
+    ("botAnswers", &[
+        "answers between bots (asked for with >tag)",
+        "bots answering each other ({other} is the bot it answers)",
+        "follow-ups between bots: {other} is the bot that just spoke",
+    ]),
+    ("t", &["threads: carrying on with a person who answers back"]),
+    ("smallTalk", &["small talk: the rest of 2004"]),
+    ("personal", &[
+        "\"how old are you guys\", \"are you 12\"",
+        "\"where are you guys from\", \"anyone from cali\"",
+        "\"hows the weather\"",
+        "\"what do you guys do for work\", \"you in school\"",
+        "personal small talk, by topic (anything else personal: [r_irl])",
+    ]),
+    ("irl", &["small talk (gm_botchat_banter.inc): nothing here is about the game", "someone who sounds really down: plain and kind, never preachy"]),
+    ("stories", &["ai conversation (run 9): asked for a story, a life story, a fun thing, the lobby's vibe"]),
+    ("rude", &["crude bait: \"send nudes\", \"any girls here\", \"be my gf\"", "harsh gamer trash talk, only with \"bots can be rude\" on", "kys"]),
+    ("reqDo", &["requests: doing it", "\"go hostages\""]),
+    ("reqNo", &["requests: not now, won't, can't"]),
+    ("reqOther", &["more lines for the small answers"]),
+    ("bombAsks", &["the bomb, asked of the one carrying it (\"plant\", \"plant b\", \"give me the bomb\")"]),
+    ("buying", &["buy calls (\"eco\", \"force\", \"full buy\")", "grenades asked for (\"flash for me\", \"smoke mid\", \"nade them\")", "\"someone buy me an awp\""]),
+    ("orders", &["orders: fake, flank, fall back, defuse", "the everyday orders and the rest of the fun (gm_botchat_casual.inc)"]),
+    ("fun", &["fun asks: \"do something crazy\", \"shoot each other\", \"conga line\""]),
+    ("games", &["teamwork and games: trade, boost, knife duel, race, hide and seek, roast"]),
+    ("jb", &["jailbreak (gm_jail says when)"]),
+    ("friend", &[
+        "a friend joins and you're here",
+        "you join and a friend is here",
+        "talking to you (dead, freeze time, the round's end)",
+        "to another of your friends",
+        "someone trash-talks you ({other} is them)",
+        "sticking with you this round (team chat)",
+        "you added this bot with /friend",
+        "unfriended: you kept teamkilling it / insulting it",
+    ]),
+    ("memory", &[
+        "you join (or a friend says hi), and it remembers something from another day",
+        "a friend talks to you about a shared moment (dead, freeze time, the round's end)",
+        "it happens again (said by the bot it happens to, when the first time was another day)",
+    ]),
+    ("locker", &[
+        "a promise to hold a spot (a ct round)",
+        "a promise to drop him a gun",
+        "the gun reached him",
+        "another promise: to carry, to entry, a start, \"we win this one\"",
+        "the plan agreed for tonight",
+        "an ask he took (stop rushing: he slows down tonight)",
+        "an ask he turned down",
+        "an argument in the locker room (a rival brings it up too)",
+        "praise",
+        "a joke",
+        "the nickname you gave him",
+        "the promise broken in the match (twice: called out once)",
+        "the promise kept three rounds",
+    ]),
+];
+
+/// A "; ---- heading" as the list it goes under: its id in GROUPS, else the heading less "(...)" notes
+fn group_id(heading: &str) -> String {
+    let h = heading.trim().to_lowercase();
+    if let Some((id, _)) = GROUPS.iter().find(|(_, hs)| hs.contains(&h.as_str())) {
+        return id.to_string();
+    }
+    let mut out = String::new();
+    let mut depth = 0usize;
+    for c in heading.chars() {
+        match c {
+            '(' => depth += 1,
+            ')' if depth > 0 => depth -= 1,
+            _ if depth == 0 => out.push(c),
+            _ => {}
+        }
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// Every shipped section of a language (English group headings and notes; a language's own sections)
 pub fn read_shipped(f: &Files, lang: &str) -> Result<BTreeMap<String, Section>, String> {
     let mut out: BTreeMap<String, Section> = BTreeMap::new();
@@ -274,7 +391,7 @@ pub fn read_shipped(f: &Files, lang: &str) -> Result<BTreeMap<String, Section>, 
                 let name = t[1..].split(']').next().unwrap_or("").to_ascii_lowercase();
                 let s = out.entry(name.clone()).or_insert_with(|| Section { name: name.clone(), ..Default::default() });
                 if s.group.is_empty() {
-                    s.group = group.clone();
+                    s.group = group_id(&group);
                 }
                 if s.note.is_empty() && !note.is_empty() {
                     s.note = note.join(" ");
@@ -1108,9 +1225,17 @@ pub fn read_user(f: &Files, lang: &str) -> Result<UserDoc, String> {
     Ok(read_file(&f.user(lang), lang)?.map(|t| parse_user(&t)).unwrap_or_default())
 }
 
-fn modes(f: &Files) -> Vec<String> {
+/// The game modes in modes.ini: each one's id and its quoted menu name ("csdm", "Deathmatch"); a line
+/// without a quoted name goes by its id
+fn modes(f: &Files) -> Vec<(String, String)> {
+    let read = |l: &str| {
+        let id = l.split_whitespace().next()?.to_string();
+        let rest = l[id.len()..].trim_start();
+        let name = rest.strip_prefix('"').and_then(|r| r.split('"').next()).map(str::trim).filter(|n| !n.is_empty()).unwrap_or(&id).to_string();
+        Some((id, name))
+    };
     crate::sys::read_latin1(&f.cfg.join("modes.ini"))
-        .map(|t| t.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).filter_map(|l| l.split_whitespace().next().map(String::from)).collect())
+        .map(|t| t.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).filter_map(read).collect())
         .unwrap_or_default()
 }
 
@@ -1125,7 +1250,7 @@ fn people_of(f: &Files) -> (People, Vec<(String, bool)>) {
 fn known(f: &Files, p: &People, english: &BTreeMap<String, Section>, mine: &Mine) -> Known {
     let mut sections: std::collections::HashSet<String> = english.keys().cloned().collect();
     sections.extend(mine.lines.iter().map(|l| l.section.clone()));
-    Known { hobbies: people::hobby_ids(p), kinds: p.archetypes.iter().map(|a| a.name.clone()).collect(), modes: modes(f), sections }
+    Known { hobbies: people::hobby_ids(p), kinds: p.archetypes.iter().map(|a| a.name.clone()).collect(), modes: modes(f).into_iter().map(|(id, _)| id).collect(), sections }
 }
 
 /// The languages bots type in, with what each has
@@ -1184,7 +1309,7 @@ pub fn status(f: &Files, lang: &str) -> Result<Value, String> {
         "hobbyWords": ship_words,
         "kinds": p.archetypes.iter().map(|a| json!({"name": a.name, "letter": a.letter})).collect::<Vec<_>>(),
         "letters": people::LETTERS.chars().zip(people::LETTER_DESC.iter()).map(|(l, d)| json!({"letter": l.to_string(), "desc": d})).collect::<Vec<_>>(),
-        "modes": modes(f),
+        "modes": modes(f).iter().map(|(id, name)| json!({"id": id, "name": name})).collect::<Vec<_>>(),
         "facts": FACTS.iter().map(|(k, g, kind)| json!({"key": k, "group": g, "type": kind_name(*kind), "values": kind_values(*kind, k)})).collect::<Vec<_>>(),
         "placeholders": PLACEHOLDERS,
         "samples": samples_v.len(),
@@ -1711,7 +1836,7 @@ mod tests {
         let s = read_shipped(&files(), "en").unwrap();
         assert!(s.len() > 500, "{}", s.len());
         let greet = &s["greet"];
-        assert_eq!(greet.group, "coming and going");
+        assert_eq!(greet.group, "comingGoing");
         assert!(greet.lines.iter().any(|l| l.cond == "*" && l.text == "hi"));
         assert_eq!(greet.lines[0].file, "botchat.ini");
         assert!(s["noscope"].note.contains("without the scope"), "{}", s["noscope"].note);
@@ -1719,6 +1844,24 @@ mod tests {
         let ru = read_shipped(&files(), "ru").unwrap();
         assert!(ru["_hobby"].lines.iter().any(|l| l.text.starts_with("wc3=")));
         assert!(!f_has_user(&files()), "no botchat-user.ini is shipped");
+    }
+
+    /// Every section in the English files has a plain label on the Bot chat page (chatlines.json
+    /// section.<name>), and goes under a list with its own heading (group.<id>): no file names or
+    /// developer notes shown. (sectionLabel's made-up label is only for sections a person adds.)
+    #[test]
+    fn every_shipped_section_has_a_plain_label() {
+        let en: Value = serde_json::from_str(&std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src/locales/en/chatlines.json")).unwrap()).unwrap();
+        let s = read_shipped(&files(), "en").unwrap();
+        let unlabeled: Vec<&String> = s.keys().filter(|n| !n.starts_with('_') && en["section"][n.as_str()].as_str().map_or(true, |t| t.trim().is_empty())).collect();
+        assert!(unlabeled.is_empty(), "add chatlines.json section.<name> for {} sections: {unlabeled:?}", unlabeled.len());
+        let ungrouped: Vec<String> = s.values().filter(|x| !x.name.starts_with('_') && !x.group.is_empty() && !GROUPS.iter().any(|(id, _)| *id == x.group)).map(|x| format!("{}: {}", x.name, x.group)).collect();
+        assert!(ungrouped.is_empty(), "map these headings in GROUPS: {ungrouped:?}");
+        for (id, _) in GROUPS {
+            assert!(en["group"][*id].as_str().is_some_and(|t| !t.trim().is_empty()), "chatlines.json group.{id}");
+        }
+        assert_eq!(group_id("answers between bots (asked for with >tag)"), "botAnswers");
+        assert_eq!(group_id("new ones (a note) here"), "new ones here");
     }
 
     fn f_has_user(f: &Files) -> bool {

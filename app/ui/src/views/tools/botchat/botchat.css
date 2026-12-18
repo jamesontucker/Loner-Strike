@@ -18,6 +18,10 @@
 .bc-detail { display: grid; gap: 16px; min-width: 0; }
 .bc-detail h3 { margin-bottom: 2px; }
 .bc-code { margin: 0 0 8px; font-size: 13px; overflow-wrap: anywhere; }
+.bc-advanced { margin: 0 0 8px; }
+.bc-advanced > summary { cursor: pointer; font-size: 13px; color: var(--bone-faint); }
+.bc-advanced .bc-code { margin: 4px 0 0; }
+.bc-reply { font-weight: 400; }
 .bc-lines { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 1px; }
 .bc-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 7px 4px; border-bottom: 1px solid var(--bevel-lo); align-items: start; }
 .bc-line-text { font-weight: 600; overflow-wrap: anywhere; }
