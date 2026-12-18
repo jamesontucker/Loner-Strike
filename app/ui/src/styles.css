@@ -3,6 +3,23 @@
   src: url("/fonts/counter-strike.ttf") format("truetype");
   font-display: swap;
 }
+/* the same font for titles and names with a plain hyphen: the font draws "-" as the gunman from
+   the logo, so "Add-ons" read "Add[gunman]ons" (U-034). Its hyphen comes from
+   counter-strike-hyphen.ttf instead: one glyph, the font's own en dash a little lower, so it sits
+   mid-height on the small capitals. Only the logo and the setup screen's name (--logo) keep the
+   gunman. */
+@font-face {
+  font-family: "Counter-Strike Text";
+  src: url("/fonts/counter-strike.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+0000-002C, U+002E-10FFFF;
+}
+@font-face {
+  font-family: "Counter-Strike Text";
+  src: url("/fonts/counter-strike-hyphen.ttf") format("truetype");
+  font-display: swap;
+  unicode-range: U+002D;
+}
 :root {
   /* Steam's original (2003-2007) skin: olive panels, mustard highlight, raised bevels */
   --bg: #3e4637;
@@ -34,7 +51,9 @@
   --khaki: var(--signal);
   --raised: inset 1px 1px 0 var(--bevel-hi), inset -1px -1px 0 var(--bevel-lo);
   --sunken: inset 1px 1px 0 var(--bevel-lo), inset -1px -1px 0 var(--bevel-hi);
-  --stencil: "Counter-Strike", "Big Shoulders Stencil Display", Impact, sans-serif;
+  --stencil: "Counter-Strike Text", "Big Shoulders Stencil Display", Impact, sans-serif;
+  /* the logo and the name: the Counter-Strike font whole, its gunman hyphen too */
+  --logo: "Counter-Strike", "Big Shoulders Stencil Display", Impact, sans-serif;
   /* (Roboto Condensed only has Cyrillic and Greek here: Barlow has neither) */
   --text: "Barlow Semi Condensed", "Roboto Condensed", "Bahnschrift SemiCondensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
   --side-w: 224px;
@@ -44,7 +63,7 @@
 }
 /* the Counter-Strike font has English letters only: a translation's headings would mix it
    with a fallback letter by letter (docs/TRANSLATING.md, Scripts other than Latin). Names
-   (the logo, maps, addresses) keep it. */
+   (the logo, maps) keep it. */
 html:not(:lang(en)) :is(h1, h2, .game-title) { font-family: "Play", "Big Shoulders Stencil Display", Impact, sans-serif; font-weight: 700; }
 /* Play has no schwa (ə), which Azerbaijani uses everywhere: its headings use Barlow's bold instead of
    mixing fonts letter by letter */
@@ -108,7 +127,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand {
   padding: 0 0 14px;
   text-align: center;
-  font: 400 24px/1 var(--stencil);
+  font: 400 24px/1 var(--logo);
   color: var(--bone);
   letter-spacing: .01em;
   white-space: nowrap;
@@ -286,6 +305,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bone-faint); }
 .live.on { color: var(--ok); }
 .live.on::before { background: var(--ok); box-shadow: 0 0 0 3px rgba(157,176,98,.22); }
+/* a small laptop or a half-width window (U-091): the Live / Not running badge always shows whole.
+   Overlay and Radio turn to icons (their names stay as the tooltip and for screen readers), the
+   score loses its label row, and the map's name trims before the buttons give way */
+.strip-icon { display: none; }
+@media (max-width: 1000px) {
+  .strip { gap: 12px; }
+  .strip-map { flex: 1 1 auto; min-width: 0; }
+  .strip-map .map-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .strip-map .strip-meta { min-width: min(9ch, 100%); }
+  .strip-actions { min-width: auto; }
+  .strip-actions > .live { flex-shrink: 0; }
+  .strip-actions > .working { flex-shrink: 1; max-width: 12vw; margin-inline-end: 4px; }
+  .strip-map .thumb { width: 52px; height: 32px; }
+  .score { grid-template-columns: 3ch 10px 3ch; column-gap: 3px; row-gap: 0; padding: 5px 8px; font-size: 18px; }
+  .score > :is(.score-side, .score-kind) { display: none; }
+  .strip-actions .qb.strip-overlay { position: relative; display: grid; place-items: center; width: 34px; height: 30px; padding: 0; }
+  .strip-overlay .strip-icon { display: block; }
+  .strip-overlay .strip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* (Radio's name is its text: font-size 0 hides it and keeps it its name; the light stays) */
+  .strip-actions .radio-toggle { font-size: 0; gap: 5px; padding: 0 8px; }
+  .strip-actions .radio-toggle::before {
+    content: ""; width: 16px; height: 16px; background: currentColor;
+    -webkit-mask: var(--radio-icon) center / contain no-repeat; mask: var(--radio-icon) center / contain no-repeat;
+  }
+}
+:root { --radio-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='12' rx='2'/%3E%3Cpath d='M7 8l10-5'/%3E%3Ccircle cx='15.5' cy='14' r='2.5'/%3E%3Cpath d='M6.5 12h4M6.5 16h4'/%3E%3C/svg%3E"); }
 
 /* which game the page controls (App.tsx Where): your own, or an open server */
 .where {
@@ -657,7 +702,9 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .field small { color: var(--bone-faint); font-size: 14px; }
 .field small.same-as { font-size: 13px; margin-top: -2px; }
 .field .search { max-width: none; }
-.address { font: 400 34px/1 var(--stencil); letter-spacing: .02em; margin: 10px 0 8px; word-break: break-all; }
+/* the join address is read out and typed by hand: a monospace face, where 1, 4 and 7 (and 0 and O)
+   can't be mixed up as they could in the stencil font (U-096) */
+.address { font: 600 30px/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; margin: 10px 0 8px; word-break: break-all; }
 .address.small { font-size: 22px; }
 .invite { width: 100%; min-height: 180px; resize: vertical; background: var(--bg); color: var(--bone); border: 0; box-shadow: var(--sunken); border-radius: 2px; padding: 10px 12px; font: 500 14px/1.45 var(--text); margin-bottom: 8px; }
 
@@ -1420,7 +1467,7 @@ a.btn.primary { color: var(--signal-ink); }
 .setup-lang .stack-tight { display: contents; }
 .setup-lang .small-note { flex-basis: 100%; max-width: none; margin: 0; font-size: 13px; }
 /* the name stays in the Counter-Strike font in every language (only English letters) */
-.setup-pane h1.brand-name { font-family: var(--stencil); }
+.setup-pane h1.brand-name { font-family: var(--logo); }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .setup-steps { padding-inline-end: 0; padding-top: 30px; } }
 
 /* ---- server extras: map rotation, chat messages, kickers, fast downloads -------------- */

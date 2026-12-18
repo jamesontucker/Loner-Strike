@@ -14,6 +14,7 @@ import { FilesUpdate } from "./views/FilesUpdate";
 import { Addons } from "./views/Addons";
 import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
+import { NoGameHelp } from "./views/NoGameHelp";
 import { useVoiceAppLang } from "./views/VoiceChoice";
 import { Radio, RadioButton } from "./views/Radio";
 import { DownloadsButton } from "./views/Downloads";
@@ -184,7 +185,7 @@ function OverlayButton() {
   return (
     <button
       type="button"
-      className="qb"
+      className="qb strip-overlay"
       style={away ? { visibility: "hidden" } : undefined}
       aria-hidden={away || undefined}
       tabIndex={away ? -1 : undefined}
@@ -195,7 +196,12 @@ function OverlayButton() {
         else if (r.open) toast(t("overlay.opened"));
       }}
     >
-      {t("overlay.button")}
+      {/* (a narrow window shows only the icon: styles.css, U-091) */}
+      <svg className="strip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.5" y="4" width="15" height="11" rx="1.5" />
+        <rect x="10" y="10" width="11.5" height="9" rx="1.5" fill="var(--panel)" />
+      </svg>
+      <span className="strip-label">{t("overlay.button")}</span>
     </button>
   );
 }
@@ -632,7 +638,7 @@ function Shell() {
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
             (() => {
-              const waiting = <Waiting label={section === "bots" ? undefined : t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} />;
+              const waiting = <Waiting label={section === "bots" ? undefined : t(`section.${section}`)} game={gameName} gameOpen={gameOpen} reason={state.online || state.reason_key === "game.offline" ? "" : serverText(state, "reason")} onPlay={() => go("play")} setUp={!app?.game || !!app.game.installed?.includes("core")} openSetup={openSetup} noGame={!!app && !app.game} />;
               // (voice and AI Conversation can be set up before a game is)
               return section === "bots" ? <Bots data={null} refresh={refresh} waiting={waiting} /> : waiting;
             })()
@@ -1224,12 +1230,14 @@ function BackPill() {
   );
 }
 
-function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup }: { /** left out: the page has its heading already */ label?: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void }) {
+function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup, noGame }: { /** left out: the page has its heading already */ label?: string; game: string; gameOpen: boolean; reason: string; onPlay: () => void; setUp: boolean; openSetup: () => void; /** no CS 1.6 or Condition Zero found: where to get it, not "Start a game" (which would only say the same) */ noGame?: boolean }) {
   const { t } = useT("nav");
   return (
     <div className="waiting">
       {label && <h2>{label}</h2>}
-      {setUp ? (
+      {noGame ? (
+        <NoGameHelp compact />
+      ) : setUp ? (
         <>
           <p className="muted">
             {gameOpen
