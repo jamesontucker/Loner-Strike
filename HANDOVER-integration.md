@@ -14,7 +14,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Gates: incremental run on e6eb35a51 (above) + planfix: selftest 1258/0; **voice gate g10** (DA6271730131's plugins, gm_botchat 0C81BD51D49A,
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
-  streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
+  streams" passes on the Mac (2/2). Linux brain gates (release): pass (the ls_outpost dip, c12 9/10/10 vs feat14 8/8/8, was noise: 8 pairs on the bench, feat14 76 waves vs 461e2e94 70).
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
