@@ -202,13 +202,35 @@ pub fn given(o: &Outcome) -> bool {
     matches!(o.how.as_str(), "noshow" | "forfeit")
 }
 
+/// What a night given away costs the clan (the owner's call, 2026-12-18): a small knock, felt but
+/// back in a week or two of normal play. Nothing else moves: skill, form, growth, the crowd and
+/// the rivalry stay as they are (mod.rs, more.rs).
+/// - Morale: -1 for the clan's starters (the ones who'd have played it). That's what a lost match
+///   costs the five who play it (people.rs: -1), and one win (+1) puts them back. Not the bench:
+///   a win doesn't lift the bench, so a knock there would stay.
+/// - Reputation: -2 (rep.rs, 0-100). The smallest step the Locker room moves it by (deck.rs: a
+///   choice's rep 1 is 2 points); two wins (+1 each) or one big crowd (+3) earn it back. It's
+///   a tenth of a word's band or less (shady, unknown, respected, famous: 20 points or more each).
+pub const GIVEN_MORALE: i8 = 1;
+pub const GIVEN_REP: i64 = 2;
+
+/// A night given away: the small knock (GIVEN_MORALE, GIVEN_REP) and a plain line saying so
+fn knock(c: &mut Career, nid: &str) {
+    let me = c.clan.id.clone();
+    for p in c.players.iter_mut().filter(|p| p.clan == me && !p.bench) {
+        p.morale = (p.morale - GIVEN_MORALE).clamp(-5, 5);
+    }
+    super::rep::add(c, -GIVEN_REP);
+    say(c, "#clan", "*", "irc.smallKnock", json!({}), nid);
+}
+
 /// What the clan says and asks after a night, from what really happened in it
 pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
     let nid = night.id.clone();
     let us = o.score[0];
     let them = o.score[1];
     let vs = c.clan_name(&night.vs);
-    // (a no-show or a forfeit: the channel says that, and only that)
+    // (a no-show or a forfeit: the channel says that, and that the team took a small knock)
     if given(o) {
         if o.how == "noshow" {
             say(c, "#clan", "*", "irc.noShow", json!({"vs": vs}), &nid);
@@ -216,6 +238,7 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
             let lead = voice(c, "celery", "lead");
             say(c, "#clan", &lead, "irc.forfeited", json!({"vs": vs, "us": us, "them": them}), &nid);
         }
+        knock(c, &nid);
         return;
     }
     let bots = our_bots(o);

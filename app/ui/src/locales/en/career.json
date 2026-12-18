@@ -735,6 +735,7 @@
     },
     "noShow": "{{vs}} waited 15 minutes on the server. forfeit. the admins posted it in the league thread",
     "forfeited": "we left the {{vs}} game twice. league gave it to them {{them}}-{{us}}. not a word about it in here",
+    "smallKnock": "the team took a small knock: everyone's a bit down, and the clan's name slipped a little in the league",
     "scrimFellThrough": "the scrim vs {{vs}} never happened. nobody's sure whose fault it was",
     "moveYes": "np, that works for us",
     "moveNo": "can't do that time, half our guys work. play it when it's set",

@@ -28,7 +28,7 @@
       "broke": 0,
       "weeks": 1
     },
-    "fund": 60,
+    "fund": 55,
     "game": "cstrike",
     "id": "c-20430-6",
     "league": {
@@ -461,11 +461,11 @@
     },
     "ledger": [
       {
-        "fund": 60,
+        "fund": 55,
         "lines": [
           {
-            "amount": 10,
-            "count": 5,
+            "amount": 2,
+            "count": 1,
             "key": "money.chipIn"
           },
           {
@@ -475,6 +475,10 @@
           {
             "amount": -2,
             "key": "money.vent"
+          },
+          {
+            "amount": 3,
+            "key": "money.drift"
           }
         ],
         "night": "w1",
@@ -625,6 +629,14 @@
         "chan": "#clan",
         "key": "irc.noShow",
         "n": 24,
+        "night": "w1",
+        "who": "*"
+      },
+      {
+        "args": {},
+        "chan": "#clan",
+        "key": "irc.smallKnock",
+        "n": 25,
         "night": "w1",
         "who": "*"
       }
@@ -978,7 +990,7 @@
         "gun": "ak47",
         "id": "leek",
         "memories": [],
-        "morale": 0,
+        "morale": -1,
         "name": "Leek",
         "pitch": 105,
         "pos": "entry",
@@ -1003,7 +1015,7 @@
         "gun": "awp",
         "id": "nap",
         "memories": [],
-        "morale": 0,
+        "morale": -1,
         "name": "Nap",
         "pitch": 95,
         "pos": "awp",
@@ -1028,7 +1040,7 @@
         "gun": "m4a1",
         "id": "celery",
         "memories": [],
-        "morale": 0,
+        "morale": -1,
         "name": "Celery",
         "pitch": 90,
         "pos": "support",
@@ -1053,7 +1065,7 @@
         "gun": "ak47",
         "id": "squishy",
         "memories": [],
-        "morale": 0,
+        "morale": -1,
         "name": "Squishy",
         "pitch": 110,
         "pos": "lurk",
@@ -2058,7 +2070,8 @@
     "season": "spring",
     "version": 1,
     "week": 2,
-    "year": 2004
+    "year": 2004,
+    "rep": 28
   },
   "clock": {
     "asked": 0,
@@ -2165,11 +2178,11 @@
     },
     "ledger": [
       {
-        "fund": 60,
+        "fund": 55,
         "lines": [
           {
-            "amount": 10,
-            "count": 5,
+            "amount": 2,
+            "count": 1,
             "key": "money.chipIn"
           },
           {
@@ -2179,6 +2192,10 @@
           {
             "amount": -2,
             "key": "money.vent"
+          },
+          {
+            "amount": 3,
+            "key": "money.drift"
           }
         ],
         "night": "w1",

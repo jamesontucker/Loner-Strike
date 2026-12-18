@@ -158,7 +158,9 @@ default Sunday and Wednesday, 7:30 pm); pace.rs.
   one before (`at` on the night; local time with summer time: localtime_r / Windows
   SystemTimeToTzSpecificLocalTime). An in-world week goes by every half real week.
 - A match night opens 15 minutes before its time and must be started within 15 minutes after, or
-  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). "Let the bots
+  it's a no-show (0-16 forfeit; Hardcore shows no-shows as a warning, never a death). A no-show or
+  a forfeit is a small knock and nothing more (story::knock): the starters' morale -1, reputation
+  -2, a line in #clan; skill, form, growth, the crowd and the rivalry don't move. "Let the bots
   play it at the time" starts it on the hidden server by itself (or as soon as the app runs again).
 - The scrim is played any time before the match night; unplayed when the match night opens, it
   falls through.

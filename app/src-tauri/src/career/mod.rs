@@ -4020,8 +4020,9 @@ mod tests {
     use super::*;
 
     /// A night given away (a Real time no-show, or a forfeit on Hardcore) isn't judged as played:
-    /// the Locker room says what it was and nothing else (no star, worst, blame, taunt, deck
-    /// question or memory of the 0:13 line), nobody's form or growth moves, the clan site says it
+    /// the Locker room says what it was and that the team took a small knock, nothing else (no
+    /// star, worst, blame, taunt, deck question or memory of the 0:13 line), nobody's form or
+    /// growth moves (the knock itself: a_no_show_or_forfeit_is_a_small_knock), the clan site says it
     #[test]
     fn a_no_show_or_forfeit_is_not_judged_as_played() {
         for how in ["noshow", "forfeit"] {
@@ -4044,6 +4045,8 @@ mod tests {
             finish_night(&mut c, &n, o.clone());
             let said: Vec<&str> = c.messages.iter().filter(|m| m.night == n.id && m.chan == "#clan").map(|m| m.key.as_str()).collect();
             assert!(said.contains(&if how == "noshow" { "irc.noShow" } else { "irc.forfeited" }), "{how}: {said:?}");
+            assert_eq!(said.len(), 2, "{how}: what it was and the knock, nothing else: {said:?}");
+            assert_eq!(said[1], "irc.smallKnock", "{how}: {said:?}");
             for k in ["irc.matchLost", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
                 assert!(!said.contains(&k), "{how}: {k} in {said:?}");
             }
@@ -4061,6 +4064,53 @@ mod tests {
             assert_eq!(c.night(&n.id).unwrap().state, "done");
             let extra = serde_json::to_string(&c.extra).unwrap_or_default();
             assert!(!extra.contains("more.site.post.lost"), "{how}: the site calls it a loss");
+        }
+    }
+
+    /// A night given away costs a small knock (story::knock, the owner's call): the starters -1
+    /// morale (a lost match's), the bench as it was, reputation -2; skill, form, growth, the crowd
+    /// and the rivalry don't move. A win after it puts the five's morale back.
+    #[test]
+    fn a_no_show_or_forfeit_is_a_small_knock() {
+        for how in ["noshow", "forfeit"] {
+            let mut c = new_career(&format!("c-knock-{how}"), "cstrike", 1);
+            let me = c.clan.id.clone();
+            // (someone already at the floor stays there; a bench player isn't touched)
+            let low = c.players.iter().find(|p| p.clan == me && !p.bench).unwrap().id.clone();
+            c.player_mut(&low).unwrap().morale = -5;
+            let sub = c.players.iter().find(|p| p.clan == me && p.id != low).unwrap().id.clone();
+            c.player_mut(&sub).unwrap().bench = true;
+            let n = c.night("w1").unwrap().clone();
+            let o = if how == "noshow" { pace::no_show(&n) } else { consequences::forfeit(&n) };
+            assert_eq!(o.how, how);
+            let before = c.clone();
+            let rep = rep::rep(&c);
+            finish_night(&mut c, &n, o);
+            for p in before.players.iter().filter(|p| p.clan == me) {
+                let now = c.player(&p.id).unwrap();
+                let knock = if p.bench { 0 } else { story::GIVEN_MORALE };
+                assert_eq!(now.morale, (p.morale - knock).clamp(-5, 5), "{how}: {}'s morale", p.id);
+                assert_eq!(now.stats, p.stats, "{how}: {}'s skill", p.id);
+                assert_eq!(now.extra.get("form"), p.extra.get("form"), "{how}: {}'s form", p.id);
+                assert_eq!(now.extra.get("rounds"), p.extra.get("rounds"), "{how}: {}'s growth", p.id);
+            }
+            assert_eq!(c.player(&low).unwrap().morale, -5);
+            assert_eq!(c.player(&sub).unwrap().morale, before.player(&sub).unwrap().morale, "{how}: the bench");
+            assert_eq!(rep::rep(&c), rep - story::GIVEN_REP, "{how}: reputation");
+            assert!(c.night(&n.id).unwrap().extra.get("viewers").is_none(), "{how}: no crowd");
+            assert_eq!(c.extra.get("rivals"), before.extra.get("rivals"), "{how}: rivalry heat");
+            // (the other clan's players aren't touched)
+            for p in before.players.iter().filter(|p| p.clan != me) {
+                assert_eq!(c.player(&p.id).unwrap().morale, p.morale, "{how}: {}", p.id);
+            }
+            // a win the week after puts the five back where they were (people.rs: +1 a won match)
+            let mut after = c.clone();
+            let five: Vec<String> = after.players.iter().filter(|p| p.clan == me && !p.bench && p.id != low).map(|p| p.id.clone()).collect();
+            let lines: Vec<save::Line> = five.iter().map(|id| save::Line { id: id.clone(), ..Default::default() }).collect();
+            let _ = people::after_night(&mut after, "match", &Outcome { score: [13, 5], teams: [lines, vec![]], ..Default::default() }, &[]);
+            for id in &five {
+                assert_eq!(after.player(id).unwrap().morale, before.player(id).unwrap().morale, "{how}: {id} back after a win");
+            }
         }
     }
 
