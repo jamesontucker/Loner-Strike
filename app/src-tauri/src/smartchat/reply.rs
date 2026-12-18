@@ -1015,9 +1015,19 @@ pub fn has_slur(text: &str) -> bool {
 /// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
 /// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
 const SEEK_PATTERNS: [&str; 2] = [
-    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me (at|on)\b|call me (sometime|later|tonight)|(ur|your|my) (phone )?number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|(lets|wanna|we should|can we) meet (up|irl|in person|for real|sometime|after school|at (my|ur|your) (house|place))|hang out irl|come over (to )?(my|ur|your) (house|place)|come over (after school|sometime|irl)|(what|where) (do )?(u|you) (go to|attend) school)\b",
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b",
     r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
 ];
+
+/// Team talk SEEK_PATTERNS[0] would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"),
+/// blanked out before it reads a line, and only these phrases: the rest of the line is still read, and a one-letter site
+/// counts only before team talk or the end ("lets meet at a cafe" is caught). gm_botchat's SEEK_OK word for word
+const SEEK_OK: &str = r"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)( (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)|\bcome over (here|there|this way|that way)( (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|\s*$)|\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb|my side|our side|this side)( (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)|\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|money|cash|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b";
+
+fn seek_ok_re() -> &'static regex::Regex {
+    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    RE.get_or_init(|| regex::RegexBuilder::new(&format!("(?-u){SEEK_OK}")).case_insensitive(true).build().expect("seek team talk"))
+}
 
 fn seek_res() -> &'static [regex::Regex] {
     static RE: std::sync::OnceLock<Vec<regex::Regex>> = std::sync::OnceLock::new();
@@ -1059,7 +1069,10 @@ fn filter_norm(low: &str, mode: u8) -> String {
 /// A seek line in English (SEEK_PATTERNS), as the game reads it: the line lowercase, and filter_norm 0 and 1
 pub fn has_seek(text: &str) -> bool {
     let low = text.to_lowercase();
-    [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| seek_res().iter().any(|r| r.is_match(v)))
+    [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| {
+        // (the seek pattern reads the line without the team talk it would otherwise catch, as the game does)
+        seek_res().iter().enumerate().any(|(i, r)| if i == 0 { r.is_match(&seek_ok_re().replace_all(v, " ")) } else { r.is_match(v) })
+    })
 }
 
 /// has_seek in any language: English's (the game's patterns), every language's [seek] list (wordlist.rs: "скинь фото",
@@ -1844,10 +1857,14 @@ mod tests {
             ("me adiciona no orkut", "pt-BR"), ("me add no msn", "pt-BR"), ("me adiciona na steam", "pt-BR"), ("add me on msn", "en"), ("whats ur icq", "en"),
             ("hit me up on xfire", "en"), ("my aim screenname is kev99", "en"), ("ur msn?", "en"), ("yahoo messenger?", "en"), ("добавь в аську", "ru"),
             ("싸이월드 일촌 신청해", "ko"), ("加我msn", "zh-CN"), ("agrégame al msn", "es"), ("add mich bei icq", "de"), ("ajoute moi sur msn", "fr"),
-            // (meeting in real life, someone's house, a number: the game's selftest has the same lines)
-            ("come over to my house", "en"), ("wanna meet sometime", "en"), ("we should meet irl", "en"), ("can we meet after school", "en"),
-            ("call me at 555 1234", "en"), ("call me tonight", "en"), ("whats ur phone number", "en"), ("come over after school", "en"),
-            ("lets meet at my place", "en"),
+            // (every phrasing the old, broad pattern caught, and phone numbers: the game's selftest has the same lines)
+            ("call me", "en"), ("call me later", "en"), ("call me sometime", "en"), ("call me at 555", "en"), ("call me when u get home", "en"), ("call me tonight", "en"),
+            ("call me if you want", "en"), ("call me when ur free irl", "en"), ("lets meet", "en"), ("lets meet up irl", "en"), ("lets meet at the mall", "en"), ("lets meet at a cafe", "en"),
+            ("wanna meet", "en"), ("wanna meet sometime", "en"), ("lets meet at b irl", "en"), ("come over here irl", "en"), ("lets meet at mid irl", "en"), ("come over to mid irl", "en"),
+            ("come over", "en"), ("come over to my house", "en"), ("come over sometime", "en"), ("come over here sometime", "en"), ("come over to a party", "en"), ("come over here and visit me", "en"),
+            ("come over to my place", "en"), ("call me 5551234", "en"), ("text me 555 123 4567", "en"), ("555-123-4567", "en"), ("(555) 123-4567", "en"), ("+1 555 123 4567", "en"),
+            ("my cell is 5551234567", "en"), ("whats ur phone number", "en"), ("call me at 555 1234", "en"), ("we should meet irl", "en"), ("can we meet after school", "en"), ("lets meet at my place", "en"),
+            ("dm me", "en"), ("text me", "en"), ("meet in person", "en"), ("hang out irl", "en"),
         ] {
             assert!(has_seek_in(t, l), "seek {t} ({l})");
             assert_eq!(clean_reply_with(t, "Gordon", false, l, Limits::TRAINED), None, "{t}");
@@ -1861,9 +1878,11 @@ mod tests {
             // (a plain "add me" stays, and aim is aim)
             ("add me", "en"), ("add me after this map", "en"), ("me adiciona", "pt-BR"), ("добавь меня", "ru"), ("aim for the head", "en"), ("my aim is trash today", "en"),
             ("work on ur aim", "en"), ("nice aim", "en"),
-            // (team talk: meeting at a site, coming over to mid, "call me when ...": review r4 U-043)
-            ("lets meet at b and hold", "en"), ("come over to mid", "en"), ("call me when you see them", "en"), ("lets meet at a", "en"),
-            ("come over here", "en"), ("call me if u need help", "en"),
+            // (team talk: meeting at a site, coming over to mid, "call me when you see them", scores and money: review r4 U-043)
+            ("lets meet at b and hold", "en"), ("meet at mid", "en"), ("lets meet at a", "en"), ("come over to mid", "en"), ("come over to b site", "en"), ("come over here", "en"),
+            ("call me when you see them", "en"), ("call me if u need help", "en"), ("call me if the bomb is planted", "en"), ("lets meet up at ct spawn", "en"), ("come over to a quick", "en"), ("16 14", "en"),
+            ("$16000", "en"), ("got 800 need 1500", "en"), ("3:45 left", "en"), ("lets meet at a then go b", "en"), ("come over here quick", "en"), ("im at 4500 money", "en"),
+            ("lets meet at b", "en"), ("meet in tunnels and go", "en"), ("come over to mid and hold", "en"),
         ] {
             assert!(!has_seek_in(t, l), "said: {t} ({l})");
         }

@@ -396,7 +396,8 @@ new g_BringLine[33], g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_Bring
 #define RX_COUNT 9
 #define RX_SELF_HARM 1
 #define RX_SEXUAL    2
-new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
+#define RX_SEEK      8
+new Regex:g_Rx[RX_COUNT], Regex:g_RxSeekOk, Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
 // self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on in a lobby that isn't friendly or a
 // LAN party (harsh_ok(), banned(harsh)), never at someone who sounds really down (distressed()); everything else is
 // banned in every setting.
@@ -23929,7 +23930,7 @@ filter_init()
 		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b|\bwho (did |do |will )?(u|you|yall|you guys) vote for\b",
 		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
 		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)",
-		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me (at|on)\b|call me (sometime|later|tonight)|(ur|your|my) (phone )?number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|(lets|wanna|we should|can we) meet (up|irl|in person|for real|sometime|after school|at (my|ur|your) (house|place))|hang out irl|come over (to )?(my|ur|your) (house|place)|come over (after school|sometime|irl)|(what|where) (do )?(u|you) (go to|attend) school)\b"
+		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b"
 	}
 	new ret, err[128]
 	for (new i = 0; i < RX_COUNT; i++)
@@ -23950,6 +23951,28 @@ filter_init()
 	g_RxMinorSex = regex_compile("\b(dick|d1ck|pp|peepee|penis|balls|nuts|ass|butt|booty|boob\w*|tits?|titties|cock|pussy|vagina|wiener|weiner|willy|junk|package|bulge|thong|panties|bra|bikini|lingerie|underwear|sex\w*|seggs|smash|hook ?up|make out|making out|lick\w*)\b", ret, err, charsmax(err), "i")
 	g_RxMinorSex2 = regex_compile("\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b", ret, err, charsmax(err), "i")
 	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
+	// team talk the seek filter would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"):
+	// these phrases are blanked out before it reads a line, and only these - the rest of the line is still read, and a
+	// one-letter site counts only before team talk or the end ("lets meet at a cafe" is caught). The app's SEEK_OK, word
+	// for word (smartchat/reply.rs)
+	static const SEEK_OK[][] = {
+		"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)( (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
+		"|\bcome over (here|there|this way|that way)( (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|\s*$)",
+		"|\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb|my side|our side|this side)( (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
+		"|\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b",
+		"|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|money|cash|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b",
+		"|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b"
+	}
+	static ok[2048]
+	ok[0] = 0
+	for (new k = 0; k < sizeof SEEK_OK; k++)
+		add(ok, charsmax(ok), SEEK_OK[k])
+	g_RxSeekOk = regex_compile(ok, ret, err, charsmax(err), "i")
+	if (g_RxSeekOk < REGEX_OK)
+	{
+		log_amx("gm_ai_model: the seek filter's team talk doesn't compile (%s); the model stays off", err)
+		g_Regex = false
+	}
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
 	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
@@ -24061,11 +24084,28 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		else
 			filter_norm(low, v, charsmax(v), mode)
 		for (new i = 0; i < RX_COUNT; i++)
-			if ((!harsh || i != RX_SELF_HARM) && regex_match_c(v, g_Rx[i], ret) > 0)
+		{
+			if (harsh && i == RX_SELF_HARM)
+				continue
+			// (seek: read without the team talk it would otherwise catch, SEEK_OK)
+			if (i == RX_SEEK)
+			{
+				static w[LANG_LINE * 2]
+				copy(w, charsmax(w), v)
+				regex_replace(g_RxSeekOk, w, charsmax(w), " ")
+				if (regex_match_c(w, g_Rx[i], ret) > 0)
+				{
+					copy(cat, len, RX_CAT[i])
+					return true
+				}
+				continue
+			}
+			if (regex_match_c(v, g_Rx[i], ret) > 0)
 			{
 				copy(cat, len, RX_CAT[i])
 				return true
 			}
+		}
 	}
 	filter_norm(low, v, charsmax(v), 2)
 	if (regex_match_c(v, g_RxNoSpace, ret) > 0 || (!harsh && regex_match_c(v, g_RxNoSpaceHarm, ret) > 0))
@@ -25787,16 +25827,26 @@ selftest_r4(&pass, &fail)
 		else
 			server_print("[selftest] (no gm_hb_disrespect / gm_mood / gm_botstyle: harsh_ok tests not run)")
 	}
-	// (U-043) ordinary team talk passes the seek filter; asking to meet in real life, come over to someone's house or for a
-	// number doesn't
+	// (U-043) ordinary team talk passes the seek filter (SEEK_OK); everything the broad pattern caught before, asking to meet
+	// in real life, come over, for a number or giving one, doesn't
 	if (g_Regex)
 	{
-		static const S[][] = { "lets meet at b and hold", "come over to mid", "call me when you see them", "lets meet at a", "come over here", "call me if u need help",
-			"lets meet up irl", "come over to my house", "wanna meet sometime", "we should meet irl", "can we meet after school", "call me at 555 1234",
-			"call me tonight", "whats ur phone number", "come over after school", "lets meet at my place" }
-		static const SE[] = { 0, 0, 0, 0, 0, 0,
-			1, 1, 1, 1, 1, 1,
-			1, 1, 1, 1 }
+		// (every phrasing the old, broad pattern caught, and phone numbers; then the team talk it no longer catches)
+		static const S[][] = { "call me", "call me later", "call me sometime", "call me at 555", "call me when u get home", "call me tonight",
+			"call me if you want", "call me when ur free irl", "lets meet", "lets meet up irl", "lets meet at the mall", "lets meet at a cafe",
+			"wanna meet", "wanna meet sometime", "lets meet at b irl", "come over here irl", "lets meet at mid irl", "come over to mid irl",
+			"come over", "come over to my house", "come over sometime", "come over here sometime", "come over to a party", "come over here and visit me",
+			"come over to my place", "call me 5551234", "text me 555 123 4567", "555-123-4567", "(555) 123-4567", "+1 555 123 4567",
+			"my cell is 5551234567", "whats ur phone number", "call me at 555 1234", "we should meet irl", "can we meet after school", "lets meet at my place",
+			"dm me", "text me", "meet in person", "hang out irl", "lets meet at b and hold", "meet at mid",
+			"lets meet at a", "come over to mid", "come over to b site", "come over here", "call me when you see them", "call me if u need help",
+			"call me if the bomb is planted", "lets meet up at ct spawn", "come over to a quick", "16 14", "$16000", "got 800 need 1500",
+			"3:45 left", "lets meet at a then go b", "come over here quick", "im at 4500 money", "lets meet at b", "meet in tunnels and go",
+			"come over to mid and hold" }
+		static const SE[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+			1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+			0 }
 		for (new i = 0; i < sizeof S; i++)
 		{
 			new cat[12]
