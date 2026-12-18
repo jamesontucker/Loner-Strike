@@ -143,6 +143,11 @@ navfix-120 ccafd5710 -> 99087a1d5. **Brain ls-120feat14 131ede29** (~/regamedll-
 ls-120zpclimb 6c8e856f -> 68451107, ls-120navfix 06a9ca6a -> 131ede29; all clean). **Windows dll** (PC F:\ls-dev\feat14brain\rgnf14.cmd,
 Release, MSBuild /m:1): brain-feat14.dll 9aa193fe...751f, copy + pdb in ~/loner-strike-bench/feat14brain/ with SHA256SUMS. PC brain gates
 (drinst + regc13, old = r2b8b) started ~21:55 (ordf14.cmd). Linux: bldsof14.sh + feat14brain-lin.bundle (82312fc0..) staged for the bench.
+**Linux .so** (testbench_ubuntu ~/int120-f14/bldsof14.sh, debian:11-slim, glibc_test.sh rc 0: GLIBC 2.7 < 2.11, GLIBCXX 3.4.15, CXXABI 1.3):
+cs-feat14.so bc0bf018...a82a, version 5.30.0.2512-dev; in ~/loner-strike-bench/feat14brain/ with SHA256SUMS. Linux brain gates started ~22:15
+(~/c11ls/gatef14.sh: LS c12 vs feat14 3 runs an arm on ls_lab/ls_outpost, then fliers; plugins = feat14-120 5b59f4992 as ~/c11ls/p14).
+tactics-r4-120 e192de389 -> 5b59f4992. Incremental feat14 run staged (F:\ls-dev\c13\f14inc.cmd, log variable F14I): starts after the PC
+brain gates.
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
