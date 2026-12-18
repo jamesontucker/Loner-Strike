@@ -69,6 +69,9 @@ async function newMap(page: Page) {
   const leave = page.getByRole("button", { name: "Leave them" });
   if (await leave.waitFor({ timeout: 1500 }).then(() => true, () => false)) await leave.click();
   await page.locator(".ed-pane").first().waitFor();
+  // (the question's sheet fades out; while it's there the editor's keys wait, as they should: WebKit
+  // still had it up when B-W2 pressed K straight after a "Leave them", run after a spec that left changes)
+  await expect(page.locator(".sheet-backdrop")).toHaveCount(0);
 }
 
 test.beforeEach(async ({ page }) => {
