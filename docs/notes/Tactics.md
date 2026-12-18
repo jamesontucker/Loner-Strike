@@ -250,37 +250,41 @@ Numbers (PC, hidden native hlds 127.0.0.1 -nomaster sv_lan 1, timescale 2, ZP 4.
 other maps fb9512af, the same climbing with a smaller search), the stand-in person put at 6 climb
 spots a map from `ls_mode zp climbs`, every bot turned at the turn and any within 600 of it moved to a spawn 900+ off; "up
 to it" = a zombie within 64 at its level (24) with a clear line; scripts/zp-climb):
-| map | before (461e2e94): up to it, median | after (ls-120zpclimb): up to it, median | after + new nav |
+| map | before (461e2e94, 1.x nav) | first fix (1.x nav) | final (6c8e856f, 2.0 nav pack) |
 |---|---|---|---|
-| zm_ice_attack3 | 2/17 (12%), 23 s | 66/66 (100%), 8 s | 53/55 (96%), 6 s |
-| zm_deko2 | 1/16 (6%), 26 s | 19/32 (59%), 14 s | 28/34 (82%), 15 s |
-| zm_zod_labtest | 6/20 (30%), 4 s | 9/21 (43%), 6 s | 9/20 (45%), 7 s |
-| zm_silent_hill | 8/21 (38%), 32 s | 25/32 (78%), 17 s | 33/40 (82%), 13 s |
-| zm_tehina (nav learned here) | 11/21 (52%), 56 s | 58/59 (98%), 8 s | - |
-| de_dust2 | 20/28 (71%), 35 s | 55/55 (100%), 14 s | - |
+| zm_ice_attack3 | 2/17 (12%), 23 s | 66/66 (100%), 8 s | 58/59 (98%), 10 s |
+| zm_deko2 | 1/16 (6%), 26 s | 19/32 (59%), 14 s | 23/30 (77%), 23 s |
+| zm_zod_labtest | 6/20 (30%), 4 s | 9/21 (43%), 6 s | 9/21 (43%), 5 s |
+| zm_silent_hill | 8/21 (38%), 32 s | 25/32 (78%), 17 s | 32/39 (82%), 19 s |
+| zm_tehina (no nav shipped before) | 11/21 (52%), 56 s | 58/59 (98%), 8 s | 44/46 (96%), 15 s |
+| de_dust2 (nav unchanged) | 20/28 (71%), 35 s | 55/55 (100%), 14 s | 54/54 (100%), 14 s |
 
-Not reached after: zod_labtest's two walkways (400 -50 96, 750 -300 404 - a body gets there only up the ladder across the
-map and through its teleporter: no climb takes a teleport) and deko2's crouch hole (-120 825 -100). Why silent_hill was
-the 1.1 map bots did best on: its fights are on the floor - the human bots camp inside its buildings at street level (74-77%
-of their time under a roof against 6-25% elsewhere), the zombies walk in through doors the nav has; ice_attack3 and deko2
-camps are crates, beams and vents. People-likeness (final runs): zombies stopped to look for a way up 73-221 times a map
-run; the pack took 2-6 different starts a chase; the highest step any way asked for was 61 (a person's crouch-jump 63);
-search state at most a few thousand spots (cap 48000).
+Not reached in the final runs: zod_labtest's 400 -50 96 and 750 -300 404 and deko2's roof (-1200 -612 289): the body
+search from the floor runs out (4,400-4,800 spots, under the 6000 cap) with no way up a person's jumps and the map's
+func_ladders give - a boost or a placement only. deko2's crouch hole (-120 825 -100) is reached now: 5/5, 59 s median (the
+long walk round to its mouth). labtest's 1075 100 324 / 492 -617 320 walkways: 2/4 and 1/3. Why silent_hill was the 1.1
+map bots did best on: its fights are on the floor - the human bots camp inside its buildings at street level (63-77% of
+their time under a roof against 4-28% elsewhere), the zombies walk in through doors the nav has; ice_attack3 and deko2
+camps are crates, beams and vents. People-likeness (final runs): zombies stopped to look for a way up 127-689 times a map
+run (5 s samples); the pack took 2.0-6.1 different ways up a chase on average; the highest step any way asked for was 61
+(a person's crouch-jump 63); search state at most 4,432 spots and 208 open (caps 6000 / 48000).
 
-Humans (12 bots, no stand-in, 14 min a map; hman.py from zpc.log, holdan.py from the trace):
-| map | before: holding / high ground / under a roof / humans won | after |
+Humans (12 bots, no stand-in, 14 min a map; hman.py from zpc.log, holdan.py from the trace; "held" = won, or alive when
+the round clock ran out - ZP logs that as the map's own end, not CTs_Win):
+| map | before: holding / high ground / under a roof / held | final (6c8e856f, 2.0 navs) |
 |---|---|---|
-| zm_ice_attack3 | 56% / 2% / 23% / 9 of 18 | 59% / 2% / 25% / 10 of 18 |
-| zm_deko2 | 50% / 4% / 6% / 11 of 15 | 32% / 6% / 7% / 7 of 14 |
-| zm_zod_labtest | 34% / 45% / 25% / 1 of 13 | 41% / 40% / 36% / 1 of 6 |
-| zm_silent_hill | 53% / 6% / 77% / 0 of 4 | 61% / 9% / 74% / 1 of 7 |
-| zm_tehina | 69% / 3% / 6% / 2 of 6 | 63% / 4% / 4% / 0 of 3 |
-| de_dust2 | 80% / 4% / 27% / 2 of 13 | 75% / 4% / 33% / 3 of 12 |
+| zm_ice_attack3 | 56% / 2% / 23% / 9 of 18 | 59% / 2% / 14% / 9 of 16 |
+| zm_deko2 | 50% / 4% / 6% / 12 of 16 | 54% / 6% / 4% / 7 of 13 |
+| zm_zod_labtest | 34% / 45% / 25% / 2 of 14 | 12% / 32% / 23% / 6 of 12 |
+| zm_silent_hill | 53% / 6% / 77% / 5 of 9 | 35% / 18% / 63% / 5 of 10 |
+| zm_tehina | 69% / 3% / 6% / 7 of 11 | 53% / 10% / 7% / 9 of 10 |
+| de_dust2 | 80% / 4% / 27% / 3 of 14 | 71% / 4% / 28% / 2 of 11 |
 
-"Holding" on a raised holdout now needs the feet on its level (before: within 150 up or down), so deko2's fall is partly
-the stricter count; the win counts are too few to call. High ground hardly moves: the shipped navs have few raised areas
-a body walks or plain-jumps onto (deko2 3, ice none), and most of what people climb to has no nav at all - so the human
-bots can't camp it. That needs navs with those areas (a nav pack job), not more scoring.
+Holdouts left before they fell (`why=falling`), final: ice 2, deko2 5, silent_hill 6, dust2 12 (against 24-59 overrun).
+"Holding" on a raised holdout needs the feet on its level (before: within 150 up or down), so the holding share reads
+lower; high ground rose where the 2.0 navs have the raised spots (silent_hill 6% -> 18%, tehina 3% -> 10%). The win
+counts are too few to call. On the learner's navs before their impossible links were taken out, labtest's humans held
+8 of 9 rounds on walkways the zombies' paths then broke on: those links matter for both sides.
 
 ## The brain (cs_bot_ls_plans.cpp)
 - **Pick** at round start, per side: forced (simulator) > a person's call > playbook > weights. Weight =
