@@ -208,28 +208,28 @@ the nav's links, the impossible ones left out and the func_ladders joined as the
 ice_attack3 203 -> 206. Navs learn a little differently run to run (doors, breakables), so area counts differ by a few.
 
 **Live nav pack** (dl.lonerstrike.com/navs, 141 maps, every file's sha checked against list.json):
-| map | links up > 66 | nothing a player does | taken out | kept (measured: stands for a real move) | ZE boost (kept) | made by ladder/teleport/water/... (kept) | falls that kill, nothing catches (reported only) |
-|---|---|---|---|---|---|---|---|
-| blahhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
-| deathrun_crash_egypt | 0 | 0 | 0 | 0 | 0 | - | 0 |
-| deathrun_death | 0 | 0 | 0 | 0 | 0 | - | 0 |
-| deathrun_dojo | 18 | 0 | 0 | 0 | 0 | teleport 13, water 5 | 0 |
-| deathrun_jigsaw2 | 11 | 1 | 1 | 0 | 0 | mover 1, teleport 9 | 6 |
-| deathrun_starwars | 3 | 0 | 0 | 0 | 0 | teleport 3 | 0 |
-| deathrun_temple | 1 | 1 | 1 | 0 | 0 | - | 0 |
-| duhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
-| fun_allinone | 20 | 4 | 4 | 0 | 0 | teleport 16 | 0 |
-| huhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
-| jail_healbrake | 3 | 0 | 0 | 0 | 0 | teleport 3 | 0 |
-| jail_rehab | 11 | 11 | 11 | 0 | 0 | - | 0 |
-| jb_oasis | 37 | 0 | 0 | 0 | 0 | ladder 1, teleport 36 | 0 |
-| jb_snow | 17 | 0 | 0 | 0 | 0 | teleport 17 | 0 |
-| ze_atix_apocalyptic_dp | 8 | 0 | 0 | 0 | 0 | ladder 8 | 56 |
-| ze_blackmesa_cave | 88 | 10 | 4 | 6 | 71 | ladder 7 | 0 |
-| ze_jurassicpark4 | 23 | 10 | 10 | 0 | 0 | ladder 2, mover 2, water 9 | 0 |
-| ze_keep_surviving_dp_v2 | 44 | 19 | 19 | 0 | 7 | water 18 | 0 |
-| ze_mario_tower_lg | 245 | 161 | 161 | 0 | 22 | ladder 43, mover 1, teleport 18 | 16 |
-| **141 maps (19 with any)** | 532 | 217 | **211** | 6 | 100 | | 78 |
+| map | links up > 66 | nothing a player does (taken out) | ZE boost (kept) | made by ladder/teleport/water/lift (kept) | falls that kill, nothing catches (taken out) | falls caught (kept) |
+|---|---|---|---|---|---|---|
+| blahhhh | 1 | 0 | 0 | teleport 1 | 0 | - |
+| deathrun_crash_egypt | 0 | 0 | 0 | - | 0 | teleport 1 |
+| deathrun_death | 0 | 0 | 0 | - | 0 | teleport 63 |
+| deathrun_dojo | 18 | 0 | 0 | teleport 13, water 5 | 0 | - |
+| deathrun_jigsaw2 | 11 | 2 | 0 | teleport 9 | 6 | teleport 8 |
+| deathrun_starwars | 3 | 0 | 0 | teleport 3 | 0 | teleport 2 |
+| deathrun_temple | 1 | 1 | 0 | - | 0 | - |
+| duhhh | 1 | 0 | 0 | teleport 1 | 0 | - |
+| fun_allinone | 20 | 4 | 0 | teleport 16 | 0 | teleport 12 |
+| huhhh | 1 | 0 | 0 | teleport 1 | 0 | - |
+| jail_healbrake | 3 | 0 | 0 | teleport 3 | 0 | - |
+| jail_rehab | 11 | 11 | 0 | - | 0 | - |
+| jb_oasis | 37 | 0 | 0 | ladder 1, teleport 36 | 0 | - |
+| jb_snow | 17 | 0 | 0 | teleport 17 | 0 | - |
+| ze_atix_apocalyptic_dp | 8 | 0 | 0 | ladder 8 | 56 | ladder 7 |
+| ze_blackmesa_cave | 88 | 4 | 71 | ladder 7, water 6 | 0 | - |
+| ze_jurassicpark4 | 23 | 10 | 0 | ladder 2, mover 2, water 9 | 0 | water 46 |
+| ze_keep_surviving_dp_v2 | 44 | 19 | 7 | water 18 | 0 | - |
+| ze_mario_tower_lg | 245 | 162 | 22 | ladder 43, teleport 18 | 17 | teleport 26, water 68 |
+| **141 maps** | 532 | **213** | 100 | | **79** | |
 
 The other maps have none. ze_blackmesa_cave's pool: its floor (area 2, 928) lies under a func_wall grate (x 1302..1888,
 y -3853..-3020, 1088..1104, drawn alpha-tested). The grate is mostly holes (16% of it solid, the bars and frame), so a player
@@ -259,7 +259,10 @@ bot-minute, from the brain trace (scripts/navfix/stuck.py); "by the links" = the
 | ze_mario_tower_lg (ZE, 16, 25) | humans lasted 402 / 458 s a round; stuck 7.0 | 538 / 326; 8.2 |
 | ze_keep_surviving_dp_v2 (ZE, 16, 25) | lasted 428 | 460 |
 | ze_jurassicpark4 (ZE, 16, 25) | lasted 464 / 408; stuck 17.1 | 369 / 420; 22.3 |
-| ze_blackmesa_cave (ZE, 16, 25) | lasted 357 | 264 with its pool links out - kept (above) |
+| ze_blackmesa_cave (ZE, 16, 25) | lasted 357 | 264 with its pool links out - they're swim-outs, kept (above) |
+| ze_atix_apocalyptic_dp, its 56 falls (ZE, 16, 25) | lasted 192; stuck 11.3 | 177; 9.6 |
+| ze_mario_tower_lg, 162 + its 17 falls (ZE, 16, 25) | lasted 463; stuck 10.1 | 538; 8.9 |
+| deathrun_jigsaw2, 2 + its 6 falls (Deathrun, 10, 10) | stuck 13.2; finishes 0 | 16.5; 0 (the falls' tops never stood at: 0 s) |
 
 No escapes in any ZE arm, live or cleaned (ZE.md's bar for these maps: mario 0/10, blackmesa about 1 in 30). How much is
 noise: jurassicpark4's two navs are the same nav in Zombie Escape (its load-time cut takes the same 10 links out of the live
@@ -269,10 +272,28 @@ it), so its spread is the same noise. jail_rehab is the clear one: the prisoners
 wall") taking the floor-to-cage links; with them out that time halved. An earlier cut that left 4 of them in (counted then as
 the cage ladder's, 200 off) did no better - why the ladder rule asks for the ladder by the near area.
 
-Every cleaned nav loads the map's unchanged .lsv (`map knowledge for <map> loaded`, all 8).
+Every cleaned nav loads the map's unchanged .lsv (`map knowledge for <map> loaded`). jigsaw2's two pairs went 16.8 -> 15.0
+and 13.2 -> 16.5: noise (no bot ever stood at a taken-out link's foot; the map isn't a bot map since 1.0).
 
-Fresh learns of ze_blackmesa_cave with the fix: 0 links nothing climbs, 1950 areas walked to from the spawns against the
-live nav's 1197 - but its pool slab (a func_wall floor, top 1104) still gets next to no areas (44 of 816 spots), so the
-learned way over the pool is missing either way. Follow-up: why the learner leaves that slab bare (not the link fix).
-Falls that kill (78 in the live pack: ze_atix_apocalyptic_dp 56, mario 16, jigsaw2 6) are reported, not taken out; the learner
-no longer makes them (its check finds and takes out any).
+Fresh learns of ze_blackmesa_cave on the final brain (ZE settings, bot_ls_nav_boost 1): the learner's check 0; the grate's bars
+get areas (98 spots against the live nav's 71 and the first fix's 44: the rest of it is holes); the pool gets its swim-outs
+back (9 links out, 70 in; the first fix had none out); 2289 of 2298 areas walked to from the spawns (the live nav: 1200).
+
+**Falls that kill** (79 in the live pack, all taken out: ze_atix_apocalyptic_dp 56, ze_mario_tower_lg 17, deathrun_jigsaw2 6; a link down
+more than 756 - a fall that kills from full health - that no water, teleport, ladder or lift catches). Each one checked with
+scripts/navfix/falls.py (scan/<map>.falls.txt): a landing in a trap - a trigger_hurt on from the start, or one a button turns
+on there - would be deliberate (a deathrun trap, a ZE suicide pit) and stay; a landing on a floor the map is walked on is the
+learner's mistake. All 79 are mistakes: they land on main floors (4-27 links in and out of each landing area); the only hurts
+over them are the round-end kills as big as the map (atix 'hurtend', mario 'a1hurt', both off from the start). They came from
+the same bad end look-up (an end taken at any height, the drop back from a link that went up). The 2.0 path cost already
+refuses a fall a bot wouldn't live through, so they misled the other searches (the ZE route, reach, the climbs) more than the
+paths; a zombie's health takes the fall, but ZE navs are learned with drops of 450 at most on purpose. Taken out (clean.py
+--falls). The learner doesn't make them: its own drops stop at bot_ls_nav_drop (450 for ZE) or DeathDrop, ends are taken at
+their height, and its check takes out and lists any fall that kills with nothing to catch it - fresh learns: 0 (mario's old
+learner made 32).
+
+**Uploaded 2026-12-17 ~21:55 (the user's OK via the coordinator)**: the 9 cleaned navs (292 links out: 213 that nothing climbs,
+79 falls that kill) with their unchanged .lsv, list.json re-downloaded first and only these 9 entries changed (nav_sha256 and the
+old sha added to "replaces"; today's zm_ and tactics entries as they were), scripts/r2-navs.sh: 9 navs + list.json up, 275
+unchanged, nothing deleted. Every one of the 284 files then checked over HTTPS by size and sha256: 0 bad. The pre-upload
+copies: ~/loner-strike-bench/navfix/live-before/.
