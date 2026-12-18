@@ -3,7 +3,7 @@
 // and shows its credit, and the pick is kept by name. A pick saved by an older version (its place
 // in the list, before these two went in at 11) still opens on the same station.
 // The streams are cut off here; LS_RADIO_LIVE=1 lets them through and waits for Playing.
-//   npx playwright test radio-stations
+//   LS_API=http://127.0.0.1:9 npx playwright test -c tests/radio.config.ts   (Chromium at two sizes and WebKit, Vite only)
 import { expect, test, type Page } from "@playwright/test";
 import { open } from "./app-fakes";
 

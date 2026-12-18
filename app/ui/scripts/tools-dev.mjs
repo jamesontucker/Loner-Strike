@@ -70,7 +70,8 @@ async function rust() {
 }
 
 if (!flag("--no-rust")) await rust();
-const vite = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["vite"], { cwd: ui, env: { ...process.env, LS_API: api }, stdio: "inherit" });
+// (Vite's own script through this node: Node 18.20+/20.12+ refuses to spawn a .cmd such as npx.cmd without a shell, EINVAL)
+const vite = spawn(process.execPath, [join(ui, "node_modules", "vite", "bin", "vite.js")], { cwd: ui, env: { ...process.env, LS_API: api }, stdio: "inherit" });
 kids.push(vite);
 vite.on("exit", (c) => stop(c ?? 0));
 const vport = Number(process.env.LS_VITE_PORT) || 5173;
