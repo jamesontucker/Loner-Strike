@@ -176,12 +176,17 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // (Take over a clan: the region picked, and its Open's clans when it isn't North America's)
   const [takeRegion, setTakeRegion] = useState("na");
   const [regionClans, setRegionClans] = useState<Record<string, { clans: TakeOption[]; league: string }>>({});
+  // (another region's clans are made from the world's seed: the preview and the career it starts
+  // use the same one, the world code when one is typed, so the stars shown are the ones you get; C-023)
+  const [previewSeed] = useState(() => `w${Math.random().toString(36).slice(2, 10)}`);
+  const worldSeed = code.trim() || previewSeed;
+  const regionKey = `${takeRegion}|${worldSeed}`;
   useEffect(() => {
-    if (takeRegion === "na" || regionClans[takeRegion]) return;
-    getJson<{ clans: TakeOption[]; league?: string }>(`/api/career/world?region=${encodeURIComponent(takeRegion)}`)
-      .then((r) => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: Array.isArray(r?.clans) ? r.clans : [], league: r?.league ?? "" } })))
-      .catch(() => setRegionClans((m) => ({ ...m, [takeRegion]: { clans: [], league: "" } })));
-  }, [takeRegion, regionClans]);
+    if (takeRegion === "na" || regionClans[regionKey]) return;
+    getJson<{ clans: TakeOption[]; league?: string }>(`/api/career/world?region=${encodeURIComponent(takeRegion)}&seed=${encodeURIComponent(worldSeed)}`)
+      .then((r) => setRegionClans((m) => ({ ...m, [regionKey]: { clans: Array.isArray(r?.clans) ? r.clans : [], league: r?.league ?? "" } })))
+      .catch(() => setRegionClans((m) => ({ ...m, [regionKey]: { clans: [], league: "" } })));
+  }, [takeRegion, regionClans, regionKey, worldSeed]);
   const [own, setOwn] = useState<NewClan>({ name: "", tag: "", style: TAG_STYLES[0], region: "us", colors: ["#24395c", "#1a2740", "#d9cf8d"] });
   const set = (k: keyof NewClan, v: string) => setOwn((o) => ({ ...o, [k]: v }));
   const setColor = (i: number, v: string) => setOwn((o) => ({ ...o, colors: o.colors.map((c, j) => (j === i ? v : c)) }));
@@ -190,7 +195,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // the clans to take over: the story clan first (the pre-made world), then the league's; a league
   // of your own: its clans, tier by tier from the top
   const league = customWorld ? ownLeague : null;
-  const inRegion = !league && takeRegion !== "na" ? regionClans[takeRegion] : undefined;
+  const inRegion = !league && takeRegion !== "na" ? regionClans[regionKey] : undefined;
   const takeList = takeRegion === "na" || league ? world : inRegion?.clans ?? null;
   const clans = league ? [...league.options].sort((a, b) => b.tier - a.tier || a.rank - b.rank) : takeList ? [...takeList.filter((o) => o.premade), ...takeList.filter((o) => !o.premade)] : [];
   const sel = clans.find((o) => o.id === pick) ?? clans[0];
@@ -211,7 +216,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     ...(pace === "realtime" ? { nights, minute } : {}),
     women,
     rivals,
-    ...(code.trim() ? { seed: code.trim() } : {}),
+    ...(code.trim() ? { seed: code.trim() } : mode === "take" && takeRegion !== "na" && !league ? { seed: previewSeed } : {}),
     role: kind,
     pos,
     caller,
@@ -363,7 +368,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                   {POSITIONS.map((p) => (
                     <button key={p} type="button" role="radio" aria-checked={pos === p} className="rooms-opt" onClick={() => setPos(p)}>
                       <b>{posName(p)}</b>
-                      <span><Trans t={t} k={`rooms.newc.posText.${p}.text`} components={{ 0: <Term k="awp" /> }} /></span>
+                      <span><Trans t={t} k={`rooms.newc.posText.${p}.text`} components={{ 0: <Term k="awp" plain /> }} /></span>
                       <small>{t(`rooms.newc.posText.${p}.sides`)}</small>
                     </button>
                   ))}

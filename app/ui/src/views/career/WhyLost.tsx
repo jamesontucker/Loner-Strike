@@ -57,7 +57,7 @@ export default function WhyLost({ view, openTab }: TabProps) {
         </div>
       </section>
       {notes.length > 0 ? (
-        <CoachNotes notes={notes} />
+        <CoachNotes notes={notes} numbered />
       ) : (
         <p className="panel muted">{t("result.coachNone")}</p>
       )}
@@ -107,7 +107,7 @@ export default function WhyLost({ view, openTab }: TabProps) {
 }
 
 /** A round of the table, with the coach's answer to "why?" under it when asked (career/coach.rs why) */
-function RoundRow({ c, n, r, i, side, first, note, name, clock }: { c: CareerData; n: Night; r: Outcome; i: number; side: string; first?: { by: string; of: string; t: number }; note?: { text: string; kind: string }; name: (id: string) => string; clock: (s: number) => string }) {
+function RoundRow({ c, n, r, i, side, first, note, name, clock }: { c: CareerData; n: Night; r: Outcome; i: number; side: string; first?: { by: string; of: string; t: number }; note?: { text: string; kind: string; n: number }; name: (id: string) => string; clock: (s: number) => string }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -131,7 +131,7 @@ function RoundRow({ c, n, r, i, side, first, note, name, clock }: { c: CareerDat
         <td className="nw"><b className={x.w === 0 ? "wk-ok" : x.w === 1 ? "wk-bad" : ""}>{t(x.w === 0 ? "week2.why.won" : x.w === 1 ? "week2.why.lost" : "week2.why.draw")}</b> <span className="wk-dim">{us} : {them}</span></td>
         <td>{t(`week2.why.ended.${x.why || "elim"}`)}{x.clutch ? <span className="wk-dim">. {t("result.roundClutch", { name: x.clutch, vs: x.vs })}</span> : null}</td>
         <td className="wk-dim">{first ? t("week2.why.firstDeath", { of: name(first.of), by: name(first.by), t: clock(first.t) }) : "-"}</td>
-        <td>{note?.text ?? ""}</td>
+        <td>{note ? <span className={`wk-note-ref ${note.kind}`} title={note.text}>{t("week2.why.noteRef", { n: note.n, kind: t(`week2.why.kind.${note.kind}`) })}</span> : ""}</td>
         <td><BusyButton className="wk-btn wk-small" busy={busy(key)} label={t("week2.why.ask")} busyLabel={t("why.asking")} onClick={ask} /></td>
       </tr>
       {ans && (

@@ -1357,6 +1357,13 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
 struct WorldQuery {
     /// the region whose Open the clans to take over are from (regions.rs; empty: North America)
     region: String,
+    /// the world's seed the career will start with (New career sends the same one: C-023)
+    seed: String,
+}
+
+/// A world code as a career keeps it (letters, digits and dashes, 40 at most)
+fn world_code(raw: &str) -> String {
+    raw.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect()
 }
 
 /// The clans a new career could take over (a fresh world's league, the strongest first; ?region=
@@ -1364,6 +1371,10 @@ struct WorldQuery {
 async fn api_world(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<WorldQuery>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
     let mut fresh = new_career("c-world", &game, now());
+    let code = world_code(&q.seed);
+    if !code.is_empty() {
+        fresh.extra.insert("seed".into(), json!(code));
+    }
     if !q.region.is_empty() {
         let g2 = game.clone();
         if let Err(e) = regions::region_world(&mut fresh, &q.region, &|m| map_for(&g2, m)) {
@@ -1619,7 +1630,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             None => new_career_with(&id, &game, now(), &start),
         };
         let mut c = c;
+        let code = world_code(&req.seed);
         if req.kind == "takeover" && league.is_none() {
+            // (another region's clans are made from the world's seed: the one the preview used)
+            if !code.is_empty() {
+                c.extra.insert("seed".into(), json!(code));
+            }
             let g2 = game.clone();
             // (another region's Open first: its clans to take over, regions.rs)
             if !req.takeover_region.is_empty() {
@@ -1674,7 +1690,6 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
             }
         }
-        let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
         if !code.is_empty() {
             c.extra.insert("seed".into(), json!(code));
             // (your own clan's candidates come from the world too)

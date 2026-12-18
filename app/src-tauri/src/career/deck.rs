@@ -816,6 +816,12 @@ pub fn default_answers(c: &mut Career) {
 /// What a deck answer changes beyond story::answer's own (feelings, memories, money, lineup):
 /// the whole clan's morale, the rivalry, the reputation
 pub fn answered(c: &mut Career, e: &Event, ch: &Choice) {
+    // (the fund it moved, in the fund's ledger with the answer that did it: C-024)
+    if ch.fund != 0 {
+        let k = story::choices(&e.id).iter().position(|x| std::ptr::eq(x, ch)).unwrap_or(0);
+        let label = format!("{}.choices.{k}.label", story::ekey(&e.id));
+        super::money::ledger(c, json!({"key": "more.money.locker", "label": label, "args": e.args, "amount": ch.fund}));
+    }
     if ch.team != 0 {
         let me = c.clan.id.clone();
         for p in c.players.iter_mut().filter(|p| p.clan == me && p.id != e.who) {

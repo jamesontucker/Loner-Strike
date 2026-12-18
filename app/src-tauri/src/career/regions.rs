@@ -194,9 +194,10 @@ fn roll(c: &Career, key: &str) -> u32 {
     super::ladder::roll_in(c.seed(), &format!("regions/{key}"))
 }
 
-/// A handle nobody in the career has: the region's own first, then the ladder's, numbered when
-/// every one is taken
-fn handle(c: &Career, region_id: &str, key: &str) -> String {
+/// A handle nobody in the career has: the region's own first, then the ladder's, then ones made
+/// from words the way people wrote them ("v3lvet", "s0cket"); numbered only when every one of
+/// those is taken (C-022: a "2" read like the same person twice on a scoreboard)
+pub fn handle(c: &Career, region_id: &str, key: &str) -> String {
     let r = region(region_id).unwrap_or(&REGIONS[0]);
     let taken = |h: &str| c.players.iter().any(|p| p.name.eq_ignore_ascii_case(h));
     let start = roll(c, &format!("handle/{key}")) as usize;
@@ -207,8 +208,42 @@ fn handle(c: &Career, region_id: &str, key: &str) -> String {
             return h.to_string();
         }
     }
+    let made = made_handles();
+    for i in 0..made.len() {
+        let h = &made[(start + i) % made.len()];
+        if !taken(h) {
+            return h.clone();
+        }
+    }
     let base = all[start % all.len()];
     (2..).map(|n| format!("{base}{n}")).find(|h| !taken(h)).unwrap_or_else(|| base.to_string())
+}
+
+/// More handles: words with a vowel swapped for its number (first or last vowel), as 2004 wrote them
+fn made_handles() -> Vec<String> {
+    const MORE: &[&str] = &["frost", "viper", "pulse", "glitch", "shadow", "nova", "rogue", "drone", "flux", "venom", "blade", "spark", "havoc", "ripper", "mojo", "gecko", "pickle", "noodle", "waffle", "biscuit", "rocket", "turbo", "cobra", "falcon", "panda", "lemon", "pepper", "rascal", "goblin", "walrus"];
+    let leet = |ch: char| match ch {
+        'a' => Some('4'),
+        'e' => Some('3'),
+        'i' => Some('1'),
+        'o' => Some('0'),
+        _ => None,
+    };
+    let mut out: Vec<String> = Vec::new();
+    for w in super::ladder::ADJ.iter().chain(super::ladder::NOUN.iter()).chain(MORE.iter()) {
+        let mut w = w.to_lowercase();
+        if w.len() > 4 && w.ends_with('s') {
+            w.pop();
+        }
+        let vowels: Vec<usize> = w.char_indices().filter(|(_, ch)| leet(*ch).is_some()).map(|(i, _)| i).collect();
+        for at in [vowels.first(), vowels.last()].into_iter().flatten() {
+            let h: String = w.char_indices().map(|(i, ch)| if i == *at { leet(ch).unwrap_or(ch) } else { ch }).collect();
+            if !out.contains(&h) {
+                out.push(h);
+            }
+        }
+    }
+    out
 }
 
 /// A clan of five made for this career (none when it's there already)
@@ -1332,6 +1367,22 @@ mod tests {
         s.sort();
         s.dedup();
         s.len() == v.len()
+    }
+
+    /// C-022: a German career's made clans come from all over the region, and their players' handles
+    /// are fresh ones (no "gvst2" beside the league's gvst)
+    #[test]
+    fn made_clans_spread_over_the_region_with_fresh_handles() {
+        let mut c = own("c-rg-de", "de");
+        let mut made = ladder::clans_for(&mut c, "main");
+        made.extend(ladder::clans_for(&mut c, "premier"));
+        let countries: std::collections::BTreeSet<String> = made.iter().map(|id| c.others.iter().find(|o| o.id == *id).unwrap().region.clone()).collect();
+        assert!(countries.len() >= 3, "{countries:?}");
+        assert!(countries.iter().all(|k| of_country(k) == "eu"), "{countries:?}");
+        let names: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
+        assert!(unique(&names), "every handle once");
+        let numbered: Vec<&String> = names.iter().filter(|n| n.ends_with('2') && names.contains(&n[..n.len() - 1].to_string())).collect();
+        assert!(numbered.is_empty(), "{numbered:?}");
     }
 
     #[test]

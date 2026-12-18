@@ -18,21 +18,23 @@ export const sortNotes = (notes: Note[]) => [...notes].sort((a, b) => ["cost", "
 
 /** Each round's first note (1-based round -> its text and kind), for the strip and the table */
 export function notedRounds(notes: Note[], t: (k: string, v?: Record<string, string>) => string) {
-  const noted = new Map<number, { text: string; kind: string }>();
-  for (const x of notes) for (const rn of x.rounds) if (!noted.has(rn)) noted.set(rn, { text: t(x.key, x.args as Record<string, string>), kind: x.kind });
+  const noted = new Map<number, { text: string; kind: string; n: number }>();
+  notes.forEach((x, i) => {
+    for (const rn of x.rounds) if (!noted.has(rn)) noted.set(rn, { text: t(x.key, x.args as Record<string, string>), kind: x.kind, n: i + 1 });
+  });
   return noted;
 }
 
 /** The coach's three notes: keep doing this, this cost you, try next time; each with its rounds
  *  and, when the game was recorded, a button to watch them in Replay */
-export function CoachNotes({ notes, words }: { notes: Note[]; words?: (n: Note) => string }) {
+export function CoachNotes({ notes, words, numbered }: { notes: Note[]; words?: (n: Note) => string; /** "Note 1"...: the round table points at them (Why you lost) */ numbered?: boolean }) {
   const { t } = useT("career");
   const replay = useReplay();
   return (
     <section className="wk-whyn">
       {notes.map((x, i) => (
         <div key={i} className={`wk-box wk-wn ${pinKind(x.kind)}`}>
-          <h3>{t(`week2.why.kind.${x.kind}`)}</h3>
+          <h3>{numbered ? <span className="wk-wn-n">{t("week2.why.noteN", { n: i + 1 })}</span> : null}{t(`week2.why.kind.${x.kind}`)}</h3>
           <p>{words ? words(x) : t(x.key, x.args as Record<string, string>)}</p>
           {x.replay && ON_THIS_COMPUTER ? (
             <BusyButton className="wk-btn wk-small" busy={replay.opening(`w${i}`)} label={x.rounds.length ? t("week2.why.watchRounds", { count: x.rounds.length, rounds: x.rounds.join(", ") }) : t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`w${i}`, x.replay![0], x.replay![1])} />

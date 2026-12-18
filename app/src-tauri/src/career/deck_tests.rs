@@ -619,3 +619,20 @@ fn questions_after_your_season_ends_say_next_season() {
     s.fixtures.last_mut().unwrap().score = Some([13, 8]);
     assert!(season_left(&c));
 }
+
+/// C-024: a Locker room answer that spends the fund is a line in the fund's ledger, with its words
+#[test]
+fn fund_answers_are_in_the_ledger() {
+    let mut c = new_career("c-ledger", "cstrike", 1);
+    let k = story::choices("dues").iter().position(|x| x.fund < 0).expect("dues has a spend");
+    let spend = story::choices("dues")[k].fund;
+    c.events.push(Event { id: "dues".into(), who: "leek".into(), chan: "#clan".into(), ..Default::default() });
+    let before = c.fund;
+    story::answer(&mut c, 0, k).unwrap();
+    assert_eq!(c.fund, before + spend);
+    let l = c.extra["ledger"].as_array().unwrap().last().unwrap().clone();
+    assert_eq!(l["lines"][0]["key"], "more.money.locker", "{l}");
+    assert_eq!(l["lines"][0]["amount"], json!(spend));
+    assert_eq!(l["lines"][0]["label"], json!(format!("{}.choices.{k}.label", story::ekey("dues"))));
+    assert_eq!(l["fund"], json!(c.fund));
+}

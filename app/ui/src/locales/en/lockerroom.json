@@ -494,7 +494,7 @@
       }
     },
     "hotHand": {
-      "context": "{{name}} is in hot form: a few great nights in a row. Form changes how well a bot aims tonight. Feeding a hot player builds them up; a reality check keeps the clan level.",
+      "context": "{{name}} is in hot form: their last nights went great. Form changes how well a bot aims tonight. Feeding a hot player builds them up; a reality check keeps the clan level.",
       "say": {
         "0": "i can't miss lately",
         "1": "i shot at a wall yesterday and someone died behind it"

@@ -8,6 +8,7 @@ import { Suspense, useEffect } from "react";
 import { ON_THIS_COMPUTER } from "../../api";
 import { useNav } from "../../store";
 import { useToolPage } from "../../stores/toolPage";
+import { useTools } from "../../stores/tools";
 import type { MapInfo } from "../../types";
 import { Icon } from "../../icons";
 import { lazyPage, SectionHead, Skeleton } from "../../ui";
@@ -31,6 +32,9 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
   const tool = useToolPage((s) => s.tool);
   const entry = TOOLS.find((t) => t.id === tool);
   const Page = entry && PAGES.get(entry.id);
+  // (a recording opened from Career says what it is: weekKit useReplay)
+  const careerReplay = useTools((s) => s.careerReplay);
+  const openRecording = useTools((s) => s.replay);
   // bumped to start the page over (a crumb, Back)
   const n = useShell((s) => s.n);
   // the docs section for the header's Docs button (Community's Publish has its own)
@@ -85,7 +89,7 @@ export default function Tools({ maps }: { maps: MapInfo[] }) {
           </div>
         </div>
         <p>
-          {entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
+          {entry.id === "replay" && careerReplay && careerReplay.id === openRecording ? careerReplay.title : entry.blurb} <SeeAlso from={`tools:${entry.id}`} />
         </p>
       </div>
       <FocusPill label={entry.label} actions={entry.group === "Studios" ? <TestInPlay tool={entry.id} /> : undefined} />

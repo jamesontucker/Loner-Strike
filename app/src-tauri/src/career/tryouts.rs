@@ -301,12 +301,18 @@ pub fn sign(c: &mut Career, who: &str) -> Result<(), String> {
     }
     if cond == "fee" {
         c.fund -= FEE;
+        super::money::ledger(c, json!({"key": "more.money.signFee", "who": p.name, "amount": -FEE}));
     }
+    let was_ready = ready(c);
     // (the candidate himself: never someone signed before under the same id, R-005)
     let q = c.players.iter_mut().find(|q| q.id == who && q.clan == TRIAL).expect("the candidate");
     q.clan = me;
     q.bench = bench;
     q.feel = 1;
+    // (the channel's "tryouts this week. need 4" topic changes once the five are there)
+    if !was_ready && ready(c) {
+        super::story::say(c, "#clan", "*", "tryouts.irc.topicFull", json!({}), "");
+    }
     Ok(())
 }
 

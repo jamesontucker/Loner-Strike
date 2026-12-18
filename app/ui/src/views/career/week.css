@@ -54,6 +54,8 @@
 .wk-day.scrim, .wk-day.tryout { border-color: var(--ct); }
 .wk-day.dryrun { border-color: var(--signal); }
 .wk-day.rest { opacity: .75; }
+.wk-day.wk-free header { flex-direction: column; align-items: flex-start; gap: 2px; }
+.wk-day.wk-free header b { font-size: 18px; }
 .wk-day.now { box-shadow: inset 0 0 0 2px var(--signal); background: #2d3326; }
 .wk-night { display: grid; gap: 6px; align-content: start; min-width: 0; }
 .wk-night + .wk-night { border-top: 1px solid #3b4435; padding-top: 8px; }
@@ -147,6 +149,8 @@
 .wk-three-night { grid-template-columns: 1fr 1.35fr 1fr; }
 .wk-con { font: 13px/1.6 var(--wk-mono); background: var(--wk-deep); box-shadow: var(--sunken); padding: 10px 12px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; overflow-wrap: anywhere; }
 .wk-con .sys { color: #93a783; }
+.wk-con .wk-con-chan { margin-top: 6px; border-top: 1px dashed #4b5542; padding-top: 4px; }
+.wk-con .wk-con-irc { color: var(--bone-dim, #c9cfbf); }
 .wk-golive { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .wk-golive .wk-go { flex: 1; }
 .wk-golive-note { margin-top: 8px !important; }

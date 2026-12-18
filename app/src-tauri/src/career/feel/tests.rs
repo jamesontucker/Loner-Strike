@@ -356,3 +356,23 @@ fn career_feel_fixtures() {
     put("feel-settings", &crate::career::view(&s, None));
     set_quake(None);
 }
+
+/// C-025: "Done: 1 trades" read wrong: one is one
+#[test]
+fn goal_words_count_one_and_more() {
+    assert_eq!(n(1, "trade", "trades"), "1 trade");
+    assert_eq!(n(3, "trade", "trades"), "3 trades");
+    // a 12-round scrim: the scaled targets can be 1
+    let mut c = career();
+    let mut prev = c.night("w1").unwrap().clone();
+    prev.id = "old".into();
+    prev.state = "done".into();
+    let mut a = serde_json::Map::new();
+    a.insert("count".into(), json!(5));
+    prev.result = Some(Outcome { coach: vec![Note { kind: "try".into(), key: "coach.tryTrades".into(), args: a, ..Default::default() }], ..Default::default() });
+    c.nights.insert(0, prev);
+    let mut n12 = c.night("w1").unwrap().clone();
+    n12.maxrounds = 12;
+    let k = contracts(&c, &n12, 1);
+    assert_eq!((k[0].target, k[0].done.as_str(), k[0].text.as_str()), (2, "2 trades", "trade 2 deaths"));
+}

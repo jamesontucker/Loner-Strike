@@ -77,7 +77,7 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
           <button type="button" role="radio" aria-checked={!all} className="rooms-opt" onClick={() => (all ? (setKeep(r.keep >= ALL_KEEP ? 10 : r.keep), setCap(r.cap_mb >= ALL_CAP ? 500 : r.cap_mb)) : undefined)}>
             <b>{t("rooms.settings.lastN", { n: lastN })} <Rec /></b>
             <span>{t("rooms.settings.lastNSub")}</span>
-            <Chip text={t("choose.keepLastTime")} />
+            <Chip text={t("choose.keepLastTime", { size: diskSize(all ? 500 : cap) })} />
           </button>
           <button type="button" role="radio" aria-checked={all} className="rooms-opt" onClick={() => (setKeep(ALL_KEEP), setCap(ALL_CAP))}>
             <b>{t("rooms.settings.all")}</b>
@@ -278,7 +278,7 @@ function ThisCareer({ view, setView }: { view: View; setView: (v: View) => void 
               </button>
             ))}
           </div>
-          <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : `${t("choose.rivalsScale")} ${t("rivals.later")}`}</p>
+          <p className="rooms-small rooms-dim">{busy(`career:rivals:${c.id}`) ? <span role="status"><span className="spinner" aria-hidden="true" /> {t("league.saving")}</span> : `${rivalRange(view) ? t("choose.rivalsNow", { league: c.league.name, lo: rivalRange(view)![0], hi: rivalRange(view)![1] }) + " " : ""}${t("choose.rivalsScale")} ${t("rivals.later")}`}</p>
         </div>
       )}
       {view.seed && (
@@ -374,4 +374,13 @@ function Rec() {
 /** what an option costs in time or computer (careerux) */
 function Chip({ text }: { text: string }) {
   return <small className="rooms-time-chip">{text}</small>;
+}
+
+/** Your league's other clans, weakest and strongest, in the strength the takeover list shows
+ *  (regions.rs clan_card: quick::strength of their five), so Rival skill's numbers match it (C-021) */
+function rivalRange(view: View): [number, number] | null {
+  const mine = view.world?.regions.find((r) => r.home)?.clans.filter((x) => x.id !== view.career.clan.id && x.strength > 0) ?? [];
+  if (!mine.length) return null;
+  const s = mine.map((x) => Math.round(x.strength));
+  return [Math.min(...s), Math.max(...s)];
 }

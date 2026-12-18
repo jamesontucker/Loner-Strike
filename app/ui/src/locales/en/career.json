@@ -592,7 +592,20 @@
     "half": "Half",
     "changed": "What it changed",
     "remembersLine": "{{name}} remembers: {{text}}",
+    "rememberTogether": "{{names}} remember: {{text}}",
+    "rememberNight": "{{names}} remember it: {{text}}",
+    "night": {
+      "ScrimWon": "won the scrim {{us}}-{{them}} against {{vsName}}",
+      "ScrimLost": "lost the scrim {{us}}-{{them}} against {{vsName}}",
+      "ScrimTied": "tied the scrim {{us}}-{{them}} with {{vsName}}",
+      "MatchWon": "beat {{vsName}} {{us}}-{{them}}",
+      "MatchLost": "lost to {{vsName}} {{us}}-{{them}}",
+      "MatchTied": "tied {{us}}-{{them}} with {{vsName}}"
+    },
     "nothingChanged": "Nobody took anything from it. Yet.",
+    "replayCareer": "A match from your Career: where everyone went, and where they fell.",
+    "replayYours": "{{title}}: where everyone went, and where they fell.",
+    "replayNight": "Your night against {{vs}} on {{map}} ({{us}}-{{them}}): where everyone went, and where they fell.",
     "toLocker": "Open the Locker room",
     "back": "Back home",
     "you": "you",
@@ -1602,9 +1615,10 @@
     },
     "irc": {
       "open": {
-        "0": "Now talking in #{{tag}}",
+        "0": "Now talking in #{{chan}}",
         "1": "Topic is 'tryouts this week. need 4. bring your own mouse'"
       },
+      "topicFull": "Topic changed to 'roster full. scrims wanted, pm the captain'",
       "joined": "{{name}} has joined the clan",
       "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
@@ -2645,6 +2659,10 @@
     "tonight": "tonight",
     "rest": "Free day",
     "restText": "Nothing on tonight.",
+    "freeDays_one": "Free day",
+    "freeDays_other": "{{count}} free days",
+    "dayRange": "{{from}} - {{to}}",
+    "freeText": "Nothing on: rest, or a pub game if you like.",
     "practiceMatch": "Practice match",
     "mapAt": "{{map}}, {{time}}",
     "won": "Won {{us}} : {{them}}",
@@ -2740,6 +2758,7 @@
         "halfSub": "sides switch"
       },
       "server": "Server",
+      "conChan": "Meanwhile in {{chan}} (the Locker room):",
       "conVs": "{{us}} vs {{them}}, {{map}}",
       "conRecorded": "every round is recorded for the coach",
       "caller": "Your caller",
@@ -2801,7 +2820,7 @@
         "honest": "A good, honest, slightly lucky win.",
         "routLoss": "We do not need to talk about it. We will, though, for hours.",
         "closeLoss": "So close that everyone has a reason and all of them are {{name}}.",
-        "better": "They were better. Do not type that."
+        "better": "They were better. Nobody says that in #clan."
       },
       "toWeek": "Back home"
     },
@@ -2810,6 +2829,8 @@
       "titleWon": "How you won, {{us}} : {{them}} against {{clan}}",
       "titleTied": "How it went, {{us}} : {{them}} against {{clan}}",
       "fromLog": "From the rounds, not a guess.",
+      "noteN": "Note {{n}} · ",
+      "noteRef": "Note {{n}}: {{kind}}",
       "kind": {
         "cost": "This cost you",
         "try": "Try next time",
@@ -3938,6 +3959,8 @@
       "cupPrize": "{{name}} prize",
       "gear": "Gear: {{item}}",
       "keepStar": "Paid {{who}} to stay",
+      "signFee": "Signing fee for {{who}}",
+      "locker": "Locker room: \"{{what}}\"",
       "looks": "Looks: {{item}}",
       "repair": "PC repair",
       "transferFee": "Transfer fee for {{who}}"
@@ -5060,16 +5083,17 @@
     }
   },
   "choose": {
-    "keepLastTime": "About 2 GB at most; results, scoreboards and coach's notes are always kept",
+    "keepLastTime": "Up to {{size}}; results, scoreboards and coach's notes are always kept",
     "keepAllTime": "Every full replay, forever: watch your disk",
     "paceOwn": "Picked at career start: your own pace can't switch to Real time.",
     "paceRealtime": "Real time can switch to your own pace, once; its badge is gone for good.",
     "rivals": {
-      "gentle": "Open clans about 47-63: the top stays in reach",
-      "normal": "Open clans about 50-66, rising up the ladder",
-      "steep": "Open clans about 52-68, improving faster"
+      "gentle": "Softer clans: the top stays in reach",
+      "normal": "As written, rising up the ladder",
+      "steep": "Tougher clans, improving faster"
     },
     "rivalsScale": "For scale: the game's own bots on Hard are about 50.",
+    "rivalsNow": "The {{league}}'s other clans now: strength {{lo}} to {{hi}}, the same numbers as the takeover list.",
     "sim": {
       "quick": "No CPU: instant. Laptops",
       "light": "Only your skipped nights use CPU",

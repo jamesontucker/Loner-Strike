@@ -65,14 +65,18 @@ export function tiesOf(c: Career, ids: string[], posOf: (id: string) => string):
     const [a, b] = key.split("|");
     out.push({ a, b, v: -Math.min(3, t.n), key: "team2.tie.tk", args: { map: t.map }, w: 3 + t.n });
   }
-  // duo partners: each one's nearest in age in the clan, when it's close
+  // duo partners: each one's nearest in age in the clan, when it's close, and only once they've
+  // played together (three nights in one five; a clan you took over or started with has its history:
+  // a clan you just built from tryouts doesn't, C-025)
   const nearest = (p: Player) => mine.filter((q) => q.id !== p.id).sort((x, y) => Math.abs(x.age - p.age) - Math.abs(y.age - p.age) || x.id.localeCompare(y.id))[0];
+  const together = (a: string, b: string) => c.nights.filter((n) => { const ids = (n.result?.teams[0] ?? []).map((l) => l.id); return ids.includes(a) && ids.includes(b); }).length;
+  const history = (a: string, b: string) => together(a, b) >= 3 || c.clan.id !== "own";
   for (let i = 0; i < on.length; i++) {
     for (let j = i + 1; j < on.length; j++) {
       const p = on[i], q = on[j];
       const both = hobbies(p).filter((h) => hobbies(q).includes(h));
       const hobby = both.find((h) => hasText(`team2.tie.hobby.${h}`, "career"));
-      const duo = (nearest(p)?.id === q.id || nearest(q)?.id === p.id) && Math.abs(p.age - q.age) <= 4;
+      const duo = (nearest(p)?.id === q.id || nearest(q)?.id === p.id) && Math.abs(p.age - q.age) <= 4 && history(p.id, q.id);
       if (duo) out.push({ a: p.id, b: q.id, v: 1, key: hobby ? `team2.tie.hobby.${hobby}` : "team2.tie.duo", args: {}, w: hobby ? 2.5 : 2 });
       else if (hobby) out.push({ a: p.id, b: q.id, v: 1, key: `team2.tie.hobby.${hobby}`, args: {}, w: 1.2 });
       else if (p.region === q.region && p.region !== c.clan.region) out.push({ a: p.id, b: q.id, v: 1, key: "team2.tie.region", args: { region: p.region }, w: 1 });

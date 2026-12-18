@@ -149,36 +149,24 @@ pub fn clans_for(c: &mut Career, division: &str) -> Vec<String> {
         i += 1;
     }
     let styles = ["rush", "awp", "slow", "fakes", "plain"];
-    // (the handles nobody has, in turn from a seeded start; one taken by then, or every one taken
-    // after a few divisions, gets a number: never two players with one name, never "anon")
-    let mut taken: Vec<String> = c.players.iter().map(|p| p.name.to_lowercase()).collect();
-    let free: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
-    let pool: Vec<&str> = if free.is_empty() { HANDLES.to_vec() } else { free };
-    let mut hx = roll(c, division) as usize % HANDLES.len();
     let mut ids = have;
-    // (its clans and people from your region's countries: your own country when it's one of them)
+    // (its clans and people from your region's countries, spread over them: C-022, every one of a
+    // division was your own country before)
     let home = super::regions::home(c);
-    let home_country = c.clan.region.clone();
     for (i, name) in names.iter().enumerate().skip(made_before) {
         let id = format!("{}{}", &division[..1], i + 1);
         let tag: String = name.split(' ').filter_map(|w| w.chars().next()).collect();
         let clan_level = lo + roll(c, &format!("{id}/level")) % (hi - lo + 1);
-        let country = if super::regions::of_country(&home_country) == home { home_country.clone() } else { super::regions::country_for(c, home, &id) };
+        let country = super::regions::country_for(c, home, &format!("{division}/{id}"));
         let mut clan = Clan { id: id.clone(), name: name.clone(), tag, region: country.clone(), ..Default::default() };
         clan.extra.insert("division".into(), json!(division));
         clan.extra.insert("style".into(), json!(styles[roll(c, &format!("{id}/style")) as usize % styles.len()]));
         for (j, pos) in POS.iter().enumerate() {
             let pid = format!("{id}p{}", j + 1);
-            let handle = pool[hx % pool.len()];
-            hx += 1;
-            let mut name = handle.to_string();
-            let mut n = 2;
-            while taken.contains(&name.to_lowercase()) {
-                name = format!("{handle}{n}");
-                n += 1;
-            }
-            taken.push(name.to_lowercase());
-            let p = made_player(c.seed(), &pid, &id, pos, clan_level, &name, &country);
+            // (the region's handles first, then the ladder's and made ones: regions.rs handle)
+            let name = super::regions::handle(c, home, &pid);
+            let from = if roll(c, &format!("{pid}/away")) % 10 < 8 { country.clone() } else { super::regions::country_for(c, home, &pid) };
+            let p = made_player(c.seed(), &pid, &id, pos, clan_level, &name, &from);
             c.players.push(p);
         }
         c.others.push(clan);

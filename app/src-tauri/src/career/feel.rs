@@ -295,6 +295,11 @@ fn last_notes<'a>(c: &'a Career, before: &Night) -> Option<&'a Night> {
     c.nights.iter().filter(|x| x.id != before.id && x.state == "done").filter(|x| x.result.as_ref().is_some_and(|o| !o.coach.is_empty())).last()
 }
 
+/// "1 trade", "3 trades" (C-025: "Done: 1 trades")
+fn n(count: u32, one: &str, many: &str) -> String {
+    format!("{count} {}", if count == 1 { one } else { many })
+}
+
 /// One or two goals (0 off, 1 light, 2 on), from the coach's notes of the last night
 pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
     if count == 0 {
@@ -321,31 +326,31 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
             match note.key.as_str() {
                 "coach.costOpenings" => {
                     let t = scale(8);
-                    push(mk("opening", t, "", String::new(), format!("win {t} opening duels"), format!("{t} opening duels won"), "morale", "your five +morale".into(), &note.key, format!("Last time you lost {} of {} opening duels.", s("lost"), s("of"))));
+                    push(mk("opening", t, "", String::new(), format!("win {}", n(t, "opening duel", "opening duels")), format!("{} won", n(t, "opening duel", "opening duels")), "morale", "your five +morale".into(), &note.key, format!("Last time you lost {} of {} opening duels.", s("lost"), s("of"))));
                 }
                 "coach.keepOpenings" => {
                     let id = s("id");
                     let t = scale(5);
-                    push(mk("opening", t, &id, name_of(&id), format!("{} opens {t} rounds", short(&id)), format!("{} opened {t} rounds", short(&id)), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
+                    push(mk("opening", t, &id, name_of(&id), format!("{} opens {}", short(&id), n(t, "round", "rounds")), format!("{} opened {}", short(&id), n(t, "round", "rounds")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
                 }
                 "coach.costPlace" | "coach.costPlaceAlone" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
+                    push(mk("trade", t, "", String::new(), format!("trade {}", n(t, "death", "deaths")), n(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
                 }
                 "coach.tryTiming" => {
                     let site = if s("place").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
+                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", n(t, "time", "times")), format!("{site} held {}", n(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
                 }
                 // (the coach's newer notes: deaths nobody traded, a site they kept hitting, the pistol rounds)
                 "coach.tryTrades" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
+                    push(mk("trade", t, "", String::new(), format!("trade {}", n(t, "death", "deaths")), n(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
                 }
                 "coach.trySite" => {
                     let site = if s("site").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
+                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", n(t, "time", "times")), format!("{site} held {}", n(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
                 }
                 "coach.costPistol" => {
                     push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, "You lost a pistol round and the two after it last time.".into()));
@@ -358,13 +363,13 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                         push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds last time: finish them.", s("won"), s("of"))));
                     } else {
                         let t = scale(6);
-                        push(mk("plant", t, "", String::new(), format!("plant {t} bombs"), format!("{t} plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds last time: get the bomb down.", s("won"), s("of"))));
+                        push(mk("plant", t, "", String::new(), format!("plant {}", n(t, "bomb", "bombs")), n(t, "plant", "plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds last time: get the bomb down.", s("won"), s("of"))));
                     }
                 }
                 "coach.keepBest" => {
                     let id = s("id");
                     let t = scale(8);
-                    push(mk("hs", t, &id, name_of(&id), format!("{} hits {t} headshots", short(&id)), format!("{} hit {t} headshots", short(&id)), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} went {}-{} last time.", short(&id), s("k"), s("d"))));
+                    push(mk("hs", t, &id, name_of(&id), format!("{} hits {}", short(&id), n(t, "headshot", "headshots")), format!("{} hit {}", short(&id), n(t, "headshot", "headshots")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} went {}-{} last time.", short(&id), s("k"), s("d"))));
                 }
                 _ => {}
             }
@@ -372,7 +377,7 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
     }
     // (no notes yet, or not enough: the coach's standing goals)
     let t = scale(4);
-    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), "", "Nobody dies alone tonight.".into()));
+    push(mk("trade", t, "", String::new(), format!("trade {}", n(t, "death", "deaths")), n(t, "trade", "trades"), "trust", "your caller trusts you more".into(), "", "Nobody dies alone tonight.".into()));
     push(mk("flashkill", 2, "", String::new(), "kill 2 flashed enemies".into(), "2 kills on flashed enemies".into(), "site", "a line on your clan site".into(), "", "Flash before you peek.".into()));
     out.truncate(count.min(2));
     out
@@ -628,13 +633,13 @@ fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) 
                 continue;
             }
             let (t, text, done) = match kind {
-                "opening" => (scale(5), format!("{short} opens {} rounds", scale(5)), format!("{short} opened {} rounds", scale(5))),
-                "multi" => (scale(3), format!("{short} gets 3+ kills in {} rounds", scale(3)), format!("{short} had {} big rounds", scale(3))),
-                "hs" => (scale(10), format!("{short} lands {} headshot kills", scale(10)), format!("{short} landed {} headshots", scale(10))),
-                "trade" => (scale(4), format!("{short} trades {} deaths", scale(4)), format!("{short} traded {} deaths", scale(4))),
-                "flashkill" => (scale(3), format!("{short} sets up {} kills on flashed enemies", scale(3)), format!("{} kills on flashed enemies", scale(3))),
-                "plant" => (scale(4), format!("{short} plants {} bombs", scale(4)), format!("{short} planted {} bombs", scale(4))),
-                _ => (scale(2), format!("{short} defuses {} bombs", scale(2)), format!("{short} defused {} bombs", scale(2))),
+                "opening" => (scale(5), format!("{short} opens {}", n(scale(5), "round", "rounds")), format!("{short} opened {}", n(scale(5), "round", "rounds"))),
+                "multi" => (scale(3), format!("{short} gets 3+ kills in {}", n(scale(3), "round", "rounds")), format!("{short} had {}", n(scale(3), "big round", "big rounds"))),
+                "hs" => (scale(10), format!("{short} lands {}", n(scale(10), "headshot kill", "headshot kills")), format!("{short} landed {}", n(scale(10), "headshot", "headshots"))),
+                "trade" => (scale(4), format!("{short} trades {}", n(scale(4), "death", "deaths")), format!("{short} traded {}", n(scale(4), "death", "deaths"))),
+                "flashkill" => (scale(3), format!("{short} sets up {} on flashed enemies", n(scale(3), "kill", "kills")), format!("{} on flashed enemies", n(scale(3), "kill", "kills"))),
+                "plant" => (scale(4), format!("{short} plants {}", n(scale(4), "bomb", "bombs")), format!("{short} planted {}", n(scale(4), "bomb", "bombs"))),
+                _ => (scale(2), format!("{short} defuses {}", n(scale(2), "bomb", "bombs")), format!("{short} defused {}", n(scale(2), "bomb", "bombs"))),
             };
             out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into(), after: String::new() });
             given += 1;

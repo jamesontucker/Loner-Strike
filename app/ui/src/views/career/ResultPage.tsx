@@ -3,7 +3,7 @@
 // from a night on the week.
 import { useState } from "react";
 import { ON_THIS_COMPUTER, postJson, useActions } from "../../api";
-import { useT } from "../../i18n";
+import { fmtList, useT } from "../../i18n";
 import { BusyButton, Info, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
@@ -237,7 +237,7 @@ export function Coach({ c, n, openTab, talk }: { c: CareerData; n: Night; openTa
                     <p>{words(x, said[i])}</p>
                     {(said[i] || x.said) && <p className="wk-sm wk-dim cm-written" title={tc("words.written")}>{t(x.key, x.args as Record<string, string>)}</p>}
                     {x.rounds.length > 0 && <p className="wk-sm wk-dim">{t("result.coachRounds", { rounds: x.rounds.join(", ") })}</p>}
-                    {x.replay && ON_THIS_COMPUTER && <BusyButton className="wk-btn wk-small" busy={replay.opening(`n${i}`)} label={t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`n${i}`, x.replay![0], x.replay![1])} />}
+                    {x.replay && ON_THIS_COMPUTER && <BusyButton className="wk-btn wk-small" busy={replay.opening(`n${i}`)} label={t("result.watchReplay")} busyLabel={t("result.opening")} onClick={() => replay.open(`n${i}`, x.replay![0], x.replay![1], t("result.replayNight", { vs: clanName(c, n.vs), map: r.map, us: r.score[0], them: r.score[1] }))} />}
                   </div>
                 </li>
               ))}
@@ -254,6 +254,30 @@ export function Coach({ c, n, openTab, talk }: { c: CareerData; n: Night; openTa
   );
 }
 
+/** the night's own result memory, one per player who played (story.rs after_night) */
+const NIGHT_KEYS = ["memories.nightScrimWon", "memories.nightScrimLost", "memories.nightScrimTied", "memories.nightMatchWon", "memories.nightMatchLost", "memories.nightMatchTied"];
+
+/** What tonight's people took from it: only tonight's players and tonight's opponents (someone who
+ *  left isn't one, C-028), and the same memory shared by several of them as one line (each one's
+ *  K-D beside the name for the night's result) */
+function changedLines(c: CareerData, n: Night) {
+  const r = n.result;
+  const played = new Set([...(r?.teams[0] ?? []), ...(r?.teams[1] ?? [])].map((l) => l.id).filter(Boolean));
+  const tonight = (p: CareerData["players"][number]) => played.has(p.id) || p.clan === n.vs;
+  const groups = new Map<string, { ps: CareerData["players"]; m: CareerData["players"][number]["memories"][number]; kd: string[] }>();
+  for (const p of c.players.filter(tonight)) {
+    for (const m of p.memories.filter((x) => x.night === n.id)) {
+      const shared = NIGHT_KEYS.includes(m.key) ? { ...m.args, k: 0, d: 0 } : m.args;
+      const key = `${m.key}|${m.count}|${JSON.stringify(shared)}`;
+      const g = groups.get(key) ?? { ps: [], m, kd: [] };
+      g.ps.push(p);
+      g.kd.push(NIGHT_KEYS.includes(m.key) ? `${p.name} ${String(m.args.k ?? 0)}-${String(m.args.d ?? 0)}` : p.name);
+      groups.set(key, g);
+    }
+  }
+  return [...groups.values()].map((g) => ({ ps: g.ps, m: g.m, names: fmtList(g.kd) }));
+}
+
 /** What it changed: the table, people's memories of the night, the money, the head-to-head, what's next */
 function Changed({ view, n }: { view: View; n: Night }) {
   const { t } = useT("career");
@@ -261,7 +285,7 @@ function Changed({ view, n }: { view: View; n: Night }) {
   const vs = clanOf(c, n.vs);
   const table = view.table ?? [];
   const place = table.findIndex((x) => x.clan === c.clan.id);
-  const changed = c.players.flatMap((p) => p.memories.filter((m) => m.night === n.id).map((m) => ({ p, m })));
+  const changed = changedLines(c, n);
   const ledger = (view.money?.ledger ?? []).find((l) => l.night === n.id);
   const h2h = c.nights.filter((x) => x.vs === n.vs && x.state === "done" && x.result && x.result.log.length + x.result.teams[0].length > 0 && c.nights.indexOf(x) <= c.nights.indexOf(n));
   const won = h2h.filter((x) => x.result!.score[0] > x.result!.score[1]).length;
@@ -274,10 +298,16 @@ function Changed({ view, n }: { view: View; n: Night }) {
         {place >= 0 && n.kind === "match" && (
           <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t("week2.result.place", { place: t("header.ord", { count: place + 1, ordinal: true, n: place + 1 }), league: c.league?.name || t(`ladder.divisions.${division}`) })}</span></li>
         )}
-        {changed.map(({ p, m }, i) => (
-          <li key={i} className={m.weight > 0 ? "good" : m.weight < 0 ? "bad" : ""}>
-            <Portrait id={p.id} name={p.name} game={c.game} size={40} />
-            <span className={m.weight > 0 ? "wk-ok" : m.weight < 0 ? "wk-bad" : ""}>{t("result.remembersLine", { name: p.name, text: memoryText(m) })}</span>
+        {changed.map(({ ps, m, names }, i) => (
+          <li key={i} className={m.weight > 0 ? "good" : m.weight < 0 ? "bad" : ""} data-changed={ps.length > 1 ? "many" : "one"}>
+            <Portrait id={ps[0].id} name={ps[0].name} game={c.game} size={40} />
+            <span className={m.weight > 0 ? "wk-ok" : m.weight < 0 ? "wk-bad" : ""}>
+              {ps.length === 1
+                ? t("result.remembersLine", { name: ps[0].name, text: memoryText(m) })
+                : NIGHT_KEYS.includes(m.key)
+                  ? t("result.rememberNight", { names, text: t(`result.night.${m.key.slice("memories.night".length)}`, m.args as Record<string, string>) })
+                  : t("result.rememberTogether", { names, text: memoryText(m) })}
+            </span>
           </li>
         ))}
         {!changed.length && <li><span className="wk-lg" /><span className="wk-dim">{t("result.nothingChanged")}</span></li>}
