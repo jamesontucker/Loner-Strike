@@ -17,6 +17,10 @@
 	The bots race themselves (the brain: at the wheel if there are vehicles, on foot if not).
 
 	say /race: the standings.
+	The server log gets each racer's result when a round ends (for the regression gate,
+	scripts/race-gate.py): "Name<uid><id><TEAM>" triggered "race_result" (checkpoints "N") (of "M")
+	(lap "L") (laps "K") (place "P") (time "T"), checkpoints counted over every lap, place 0 for
+	not finished; then World triggered "race_round" (racers "R") (finished "F") (checkpoints "M") (laps "K").
 	Cvars: gm_race 1, gm_race_laps 3, gm_race_pvp 0, gm_race_wait 30, gm_race_debug 0
 */
 
@@ -48,6 +52,7 @@ new Float:g_time[33]
 new g_finishers
 new Float:g_startAt
 new bool:g_racing, bool:g_ended
+new bool:g_raced[33], bool:g_logged
 new g_hud
 
 public plugin_init()
@@ -62,6 +67,7 @@ public plugin_init()
 	register_cvar("gm_race_version", VERSION, FCVAR_SERVER | FCVAR_SPONLY)
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
 	register_logevent("ev_round_start", 2, "1=Round_Start")
+	register_logevent("ev_round_end", 2, "1=Round_End")
 	// (RegisterHamPlayer: Condition Zero bots are another class, a "player" hook misses them, and
 	// "no fights" kept only the bots from hurting people)
 	RegisterHamPlayer(Ham_TakeDamage, "fw_takedamage")
@@ -145,11 +151,15 @@ public task_read()
 public ev_new_round()
 {
 	remove_task(TASK_END)
+	// (a round that ended without its Round_End line - a restart, a map change's last round - logged now)
+	log_results()
 	g_racing = false
 	g_ended = false
+	g_logged = false
 	g_finishers = 0
 	for (new i = 1; i <= 32; i++)
 	{
+		g_raced[i] = false
 		g_next[i] = 0
 		g_lap[i] = 0
 		g_place[i] = 0
@@ -164,6 +174,7 @@ public ev_new_round()
 public ev_round_start()
 {
 	g_racing = get_pcvar_num(g_pOn) != 0
+	g_logged = false
 	g_startAt = get_gametime()
 	// rams that hurt and vehicles that wreck only in a race with fights (a bump in a plain race is a bump)
 	set_cvar_num("mp_ls_vehicles", get_pcvar_num(g_pPvp) ? 1 : 0)
@@ -203,6 +214,7 @@ public task_tick()
 		if (!is_user_alive(id))
 			continue
 		players++
+		g_raced[id] = true
 		if (g_place[id])
 		{
 			done++
@@ -285,6 +297,36 @@ end_race(const why[])
 	}
 	else
 		server_cmd("endround draw")
+}
+
+public ev_round_end()
+{
+	log_results()
+}
+
+// Each racer's result in the server log, once a round: checkpoints through (over every lap), the lap
+// they were on, their place and time (0: not finished)
+log_results()
+{
+	if (g_logged || !g_cps || g_startAt <= 0.0)
+		return
+	g_logged = true
+	new racers = 0
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!g_raced[id] || !is_user_connected(id))
+			continue
+		racers++
+		new name[32], auth[36], team[16]
+		get_user_name(id, name, charsmax(name))
+		get_user_authid(id, auth, charsmax(auth))
+		get_user_team(id, team, charsmax(team))
+		new through = g_place[id] ? g_laps * g_cps : g_lap[id] * g_cps + g_next[id]
+		log_message("^"%s<%d><%s><%s>^" triggered ^"race_result^" (checkpoints ^"%d^") (of ^"%d^") (lap ^"%d^") (laps ^"%d^") (place ^"%d^") (time ^"%.1f^")",
+			name, get_user_userid(id), auth, team, through, g_laps * g_cps, min(g_lap[id] + 1, g_laps), g_laps, g_place[id], g_place[id] ? g_time[id] : 0.0)
+	}
+	if (racers)
+		log_message("World triggered ^"race_round^" (racers ^"%d^") (finished ^"%d^") (checkpoints ^"%d^") (laps ^"%d^")", racers, g_finishers, g_laps * g_cps, g_laps)
 }
 
 // how far along: laps, checkpoints, and how near the next one
