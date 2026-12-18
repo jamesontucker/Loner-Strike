@@ -130,6 +130,9 @@ failed: skin-studio-links Change look (both sizes) = environment (fails on the o
 one Undo per change (large) failed once, passed on a rerun (timing: undo grouping?); **skin-studio-fake walkthrough (both sizes) = from
 skin-recolor-120**: the texture picture (.sks-big) shows only when modelParts.length > 0 and the fake has no /api/tools/skins/parts; passes
 on the old UI. Sent to the coordinator for the skin-recolor agent.
+skin-recolor2-120 876efbe12 (texture picture always, part picking when parts are known; undo without the 600 ms merge; fakes for the parts
+route) -> merged for the incremental run. The feat14 brain will merge three branches: ls-120tac4, ls-120zpclimb and ls-120navfix (learned navs
+without impossible vertical links).
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
