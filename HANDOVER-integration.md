@@ -3,6 +3,39 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## r4b3-120 (round 4 batch B3 agent, 2026-12-18 02:56-04:10): bot chat labels and the line editor; nothing installed or pushed
+Branch **r4b3-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b3), code commit **83b4afcb3**. Findings U-009, U-044, U-049
+(REVIEW-2.0-r4.md B3).
+- **U-009 labels:** chatlines.json `section.*` for all 401 sections that had none (530/530 English sections now; r_* replies first,
+  then t_/jb/jbw/locker/memory), each saying the moment in plain words with the CS slang kept ("Someone asks what the map is",
+  "\"Do something crazy\": no-scope", "Jailbreak warden: asked for a freeday, says no", "Told \"kys\", fires back"). Group headings:
+  botchat.rs `GROUPS` + `group_id()` (read_shipped's group line only) map every English "; ---- heading" to an id
+  (comingGoing, answers, reqDo, jb, locker, ...), named in chatlines.json `group.*`; 37 named lists instead of ~95 file headings
+  (no more "(asked for with >tag)", "(gm_botchat_banter.inc)", "AI Conversation (run 9)"). An unmapped future heading shows itself
+  without "(notes)". botchat-requests.ini: 2 comment-only headings so r_crazy_* / r_req_trade.. no longer sit under
+  "someone buy me an awp". Line editor: title "A new line in <plain label>" (no brackets), reply picker by plain label (sorted),
+  "In the file:" moved into a collapsed "Advanced: the line as the file has it". chatWords.ts: `replyLabel`, `splitReply`.
+  New Rust test `every_shipped_section_has_a_plain_label` (every [header] has section.<name>, every group is mapped and named).
+- **U-044:** modes() returns (id, menu name); status `modes` is now [{id, name}] (Known still ids); the condition picker and
+  "in the Deathmatch mode" use the name (Ctx.modes). people.json hobbyWord.* capitalized (School, Work, ..., Football, Metal);
+  only mid-sentence use is "is into Music", which reads fine.
+- **U-049:** LineEditor tracks the checked key + check error: a failed check shows "Couldn't check this line: <reason>" with
+  Try again; problems/preview only when fresh; Done busy while a check is pending, blocked only by fresh errors.
+- MCP: /api/tools/botchat description says what group and modes are now (mcp/routes.rs, that one string).
+- Fixtures: ui/tests/fixtures/botchat/status-en/de.json regenerated (LS_WRITE_FIXTURES=1). botchat-lint.py: 0 errors (warnings as before).
+- **Tests (PC, S:\ls-agents\r4b3, slot1/slot2, -j 2, below normal):** cargo test tools::botchat 9/9 (incl. the new label test and
+  the fixtures test), mcp:: 89 passed, --ignored mcp_route_coverage ok; tsc 0. Playwright botchat.config (headless): Chromium
+  large+small 14/14, WebKit 7/7 (new specs: plain words + modes; failed check + Try again + Done waiting). Screenshots checked
+  (S:\ls-agents\r4b3\shots).
+- **BotChat.tsx part (B1's file): branch r4b3b-120** = r4b3-120 + merge of r4b1-120 (d756fceb9, clean) + **b10748b37**: the
+  page's Ctx gets modes (shipped/your lines say "in the Deathmatch mode"), "In the files: [name] · note" under a collapsed
+  "Advanced: where it is in the files", a line's trailing ">tag" shown as "(asks for a reply: <plain label>)" (LineText +
+  splitReply), botchat.css 4 lines. Tested on b10748b37: tsc 0; botchat.config Chromium 14/14 + WebKit 7/7; B1's
+  bot-unsaved.config Chromium 26/26 + WebKit 13/13. **Merge r4b3b-120 (it has r4b3-120 and r4b1-120); r4b3-120 alone works without it.**
+- Shared botchat.rs (B2): I touched only GROUPS/group_id (new, above read_shipped), read_shipped's one group line, modes(), the
+  modes field in known() and status(), and tests (greet.group, the new label test). PC: S:\ls-agents\r4b3 keeps only scripts,
+  logs and shots (target and checkout deleted).
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
