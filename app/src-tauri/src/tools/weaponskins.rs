@@ -10,7 +10,9 @@
 //! ("loner-strike-skin": the weapon, each model's path and its replaced textures as PNGs of 256
 //! colours or fewer; version 2 adds each model's stickers, `layers`, kept editable: a picture
 //! and its place on the model, baked into the textures under it when the skin is applied,
-//! goldsrc/decal.rs. Version 1 files read as before).
+//! goldsrc/decal.rs; and each texture's `look`, the colors and part recolors it was made with, so
+//! Skin Studio changes them again instead of painting over the baked PNG. Version 1 files, and
+//! version 2 ones without looks, read as before).
 //!
 //! 2.0 also: player models (`player:<name>`, models/player/<name>/<name>.mdl, the same editor)
 //! and the first-person hands (`hands`: the hand textures of every view model, which go into
@@ -670,6 +672,58 @@ pub fn check_layer(l: &Value) -> Result<Value, String> {
     Ok(out)
 }
 
+/// A texture's editable look (2.0), kept beside its baked PNG so Skin Studio can open the skin and
+/// change it again instead of painting over the baked colors: hue / saturation / brightness, a
+/// tint, each recolored part (by the model's part id: grip, barrel...), the picture it was given
+/// and the texture it started from when that wasn't the game's own ("Start from what I have now"),
+/// both the texture's size. `baked`: a skin saved before looks were kept, its colors in the picture.
+/// None: no look (a 1.x or early 2.0 skin), which still opens with its colors baked in.
+pub fn check_look(l: &Value, w: u32, h: u32) -> Result<Option<Value>, String> {
+    if l.is_null() {
+        return Ok(None);
+    }
+    let bad = || "That skin has a texture look that isn't readable.".to_string();
+    if !l.is_object() {
+        return Err(bad());
+    }
+    let int = |k: &str, lim: f64| -> Result<i64, String> {
+        match &l[k] {
+            Value::Null => Ok(0),
+            v => num(v, -lim, lim).map(|x| x.round() as i64).ok_or_else(bad),
+        }
+    };
+    let mut out = json!({"hue": int("hue", 180.0)?, "saturation": int("saturation", 100.0)?, "brightness": int("brightness", 100.0)?, "fills": []});
+    if !l["tint"].is_null() {
+        let t = &l["tint"];
+        out["tint"] = json!({"color": color_of(&t["color"]).ok_or_else(bad)?, "amount": num(&t["amount"], 0.0, 100.0).ok_or_else(bad)?.round() as i64});
+    }
+    let mut fills = Vec::new();
+    for f in l["fills"].as_array().into_iter().flatten() {
+        if fills.len() >= 64 {
+            return Err(bad());
+        }
+        let part = f["part"].as_str().filter(|p| (1..=48).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')).ok_or_else(bad)?;
+        let mode = f["mode"].as_str().filter(|m| ["tint", "hue", "color"].contains(m)).ok_or_else(bad)?;
+        fills.push(json!({
+            "part": part, "mode": mode, "color": color_of(&f["color"]).ok_or_else(bad)?,
+            "hue": num(&f["hue"], -180.0, 180.0).ok_or_else(bad)?.round() as i64, "amount": num(&f["amount"], 0.0, 100.0).ok_or_else(bad)?.round() as i64,
+        }));
+    }
+    out["fills"] = json!(fills);
+    for k in ["picture", "base"] {
+        if l[k].is_null() {
+            continue;
+        }
+        let png = l[k].as_str().ok_or_else(bad)?;
+        decode_png(png, w, h)?;
+        out[k] = json!(png);
+    }
+    if l["baked"].as_bool() == Some(true) {
+        out["baked"] = json!(true);
+    }
+    Ok(Some(out))
+}
+
 /// A skin file checked: format, version (1 or 2), name, what it's for, and each model's path,
 /// textures (PNG data the right size) and stickers. Returns it tidied as version 2 (unknown
 /// fields dropped).
@@ -712,7 +766,11 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
             if target == Target::Hands && !is_hand_texture(&tname) {
                 return Err("A hands skin can only change hand textures.".into());
             }
-            tex.push(json!({"index": t["index"].as_u64().unwrap_or(0).min(511), "name": tname, "width": w, "height": h, "masked": t["masked"].as_bool().unwrap_or(false), "png": png}));
+            let mut row = json!({"index": t["index"].as_u64().unwrap_or(0).min(511), "name": tname, "width": w, "height": h, "masked": t["masked"].as_bool().unwrap_or(false), "png": png});
+            if let Some(look) = check_look(&t["look"], w, h)? {
+                row["look"] = look;
+            }
+            tex.push(row);
         }
         let mut layers = Vec::new();
         if target != Target::Hands {
@@ -1987,6 +2045,48 @@ mod tests {
         let mut b = v2.clone();
         b["models"][1]["layers"][0]["png"] = json!(png_of(1100, 4, [0, 0, 0, 255]));
         assert!(check_skin(&b).is_err());
+    }
+
+    /// A texture's look (its colors and part recolors) is kept in the file so the skin opens
+    /// editable; skins without one still read; a bad look is refused like a bad sticker.
+    #[test]
+    fn looks_round_trip_in_the_skin_file() {
+        let tex = |look: Value| json!({"index": 0, "name": "skin.bmp", "width": 8, "height": 8, "png": png_of(8, 8, [255, 105, 180, 255]), "look": look});
+        let skin = |look: Value| json!({"format": FORMAT, "version": 2, "name": "Grip", "weapon": "ak47", "models": [{"slot": "v", "path": "models/v_ak47.mdl", "textures": [tex(look)]}]});
+        let look = json!({"hue": 30, "saturation": -20, "brightness": 5, "tint": {"color": "#C2A36B", "amount": 70},
+            "fills": [{"part": "grip", "mode": "hue", "color": "#c2a36b", "hue": 60, "amount": 100, "junk": 1}],
+            "picture": png_of(8, 8, [1, 2, 3, 255]), "base": png_of(8, 8, [4, 5, 6, 255]), "baked": true, "junk": 2});
+        let a = check_skin(&skin(look)).unwrap();
+        let l = &a["models"][0]["textures"][0]["look"];
+        assert_eq!(l["hue"], 30);
+        assert_eq!(l["tint"]["color"], "#c2a36b");
+        assert_eq!(l["fills"][0]["part"], "grip");
+        assert_eq!(l["fills"][0]["hue"], 60);
+        assert!(l["fills"][0].get("junk").is_none() && l.get("junk").is_none());
+        assert!(l["picture"].is_string() && l["base"].is_string() && l["baked"] == true);
+        let b = check_skin(&serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap()).unwrap();
+        assert_eq!(a, b, "round trip");
+        // only the fields given: the rest as plain
+        let a = check_skin(&skin(json!({"fills": [{"part": "barrel", "mode": "color", "color": "#1d1d1f", "hue": 0, "amount": 40}]}))).unwrap();
+        let l = &a["models"][0]["textures"][0]["look"];
+        assert_eq!((l["hue"].clone(), l["saturation"].clone()), (json!(0), json!(0)));
+        assert!(l.get("tint").is_none() && l.get("picture").is_none() && l.get("baked").is_none());
+        // no look (a skin saved before looks were kept): reads as before, without one
+        let a = check_skin(&skin(Value::Null)).unwrap();
+        assert!(a["models"][0]["textures"][0].get("look").is_none());
+        // bad looks
+        for bad in [
+            json!("hue"),
+            json!({"hue": 999}),
+            json!({"tint": {"color": "red", "amount": 50}}),
+            json!({"fills": [{"part": "../grip", "mode": "hue", "color": "#000000", "hue": 0, "amount": 1}]}),
+            json!({"fills": [{"part": "grip", "mode": "paint", "color": "#000000", "hue": 0, "amount": 1}]}),
+            json!({"fills": [{"part": "grip", "mode": "tint", "color": "#000000", "hue": 0, "amount": 101}]}),
+            json!({"picture": png_of(16, 8, [0, 0, 0, 255])}),
+            json!({"base": "!!"}),
+        ] {
+            assert!(check_skin(&skin(bad.clone())).is_err(), "{bad}");
+        }
     }
 
     #[test]

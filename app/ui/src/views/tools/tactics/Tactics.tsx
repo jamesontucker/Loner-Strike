@@ -12,7 +12,7 @@ import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { useReportAddress } from "../common/address";
 import { discardDraft, DraftBanner, useDraft } from "../common/drafts";
-import { MapBrowser, rememberMap } from "../common/MapBrowser";
+import { MapBrowser, NAV_MAP_FILTERS, rememberMap } from "../common/MapBrowser";
 import { NewSheet } from "../common/StudioKit";
 import type { Nav } from "../overlays";
 import type { ToolProps } from "../registry";
@@ -48,7 +48,7 @@ export default function Tactics({ maps }: ToolProps) {
   useEffect(() => {
     if (map) rememberMap("tactics", map);
   }, [map]);
-  if (!map) return <MapBrowser tool="tactics" maps={maps} onPick={setMap} title={tx("pickMap")} note={tx("pickMapNote")} action={tx("makePlans")} filter={(m, f) => !!(f ? f.nav : m.nav)} none={tx("noNavMaps")} />;
+  if (!map) return <MapBrowser tool="tactics" maps={maps} onPick={setMap} title={tx("pickMap")} note={tx("pickMapNote")} action={tx("makePlans")} filter={(m, f) => !!(f ? f.nav : m.nav)} filters={NAV_MAP_FILTERS()} none={tx("noNavMaps")} />;
   return <Open key={map} map={map} onMap={setMap} />;
 }
 

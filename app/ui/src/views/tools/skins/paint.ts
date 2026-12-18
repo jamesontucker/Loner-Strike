@@ -12,6 +12,9 @@ export type Fill = { part: number; mode: RecolorMode; color: string; hue: number
 export type Look = {
   /** a picture (data URL) fitted to the texture's size; none = the game's texture */
   picture?: string;
+  /** the texture this look starts from when it isn't the game's own (a saved skin made from what
+   *  you had in the game then: "Start from what I have now"), the texture's size */
+  base?: string;
   /** degrees */
   hue: number;
   /** -100..100 */
@@ -37,7 +40,7 @@ export const TINTS = [
 ] as const;
 export const START_COLOR = TINTS[0][1];
 export const plainLook = (): Look => ({ hue: 0, saturation: 0, brightness: 0, fills: [] });
-export const isPlain = (l: Look | undefined) => !l || (!l.picture && !l.hue && !l.saturation && !l.brightness && !l.tint && l.fills.length === 0);
+export const isPlain = (l: Look | undefined) => !l || (!l.picture && !l.base && !l.hue && !l.saturation && !l.brightness && !l.tint && l.fills.length === 0);
 
 export function hexRgb(hex: string): [number, number, number] {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
@@ -175,7 +178,7 @@ export async function fitPicture(src: string, w: number, h: number, how: "stretc
 
 /** The texture's look as a PNG data URL (before it becomes 8-bit). */
 export async function render(base: string, w: number, h: number, look: Look, parts?: Uint8Array): Promise<string> {
-  const img = await loadImage(look.picture || base);
+  const img = await loadImage(look.picture || look.base || base);
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const x = c.getContext("2d", { willReadFrequently: true })!;

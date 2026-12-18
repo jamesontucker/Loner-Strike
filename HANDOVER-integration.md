@@ -264,6 +264,32 @@ unchanged, the owner decides; server.json:1538 / friends.json untouched).
   Bans typed in the game console (banid/amx_ban with a time, incl. Moderators' console bans) and ones through a Linux server's
   ls-control aren't tracked. Unrelated, seen while reading: apply_bans/copy_bans send ";"-joined RCON lines, which reload()'s comment
   says the server console doesn't split (only matters for a running game; the files are right).
+## r4b13-120 (review 4 batch 13 "Other creator tools", 2026-12-18 02:56-04:00): ready to merge, nothing installed or pushed
+Branch **r4b13-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b13; PC S:\ls-agents\r4b13), code commit **a068987c6**.
+REVIEW-2.0-r4.md U-027, U-031, U-079, U-081, U-082, U-083, U-084.
+- **U-027** Skin Studio: each saved texture now carries `look` (hue/saturation/brightness, tint, part recolors by part id,
+  the fitted picture, `base` = the texture it started from when made with "Start from what I have now", `baked`).
+  weaponskins.rs `check_look` validates it (bad look = refused like a bad sticker; no look = reads as before; format
+  version stays 2). SkinStudio open() rebuilds the look (part ids -> the model's part numbers) and keeps the saved PNG for
+  display; any change re-renders from the game texture (or `base`), so recolors replace each other and Clear works.
+  Old skins (or a part id the model no longer has): baked as before + note skins.json `bakedNote`. Outside the plan's
+  file list, skins-only: paint.ts (Look.base in render/isPlain), skinsApi.ts (SkinFileLook type), skins.css (3 rules).
+- **U-082** PartsPanel: unrecolored part = no mode pressed, "Custom…" over the color picker (same input element either
+  way), Strength disabled "–", note recolor.pickColor; a color/mode starts it at the last strength (Hue last -> Tint).
+- **U-031** tactics.css @820px: grid flex none, rows max-content 460px auto, .content scrolls.
+- **U-079/U-084** MapBrowser NAV_MAP_FILTERS() used by NavFixer/Callouts/Tactics; toolsCommon noNavYet -> "No bot nav";
+  new toolsCommon navAnotherVersion for defaultProblem; NavFixer's own duplicate "Nav for another version" badge dropped.
+  docs/TOOLS-NOTES.md MapBrowser lines updated.
+- **U-081** Hooks.tsx Rows asks first (removeServersCarryingItDrop; sprays: new community.json removeSprayAsk).
+- **U-083** creatures.json typesOfMax "{{count}} type(s) (up to {{max}})", studioModesGameItself reworded (en only).
+- **Tests (PC, below normal, own Vite port 5913, browsers via junctions in S:\ls-agents\r4b13\pwb):** tsc 0; new
+  tests/creator-tools.config.ts (Vite only): skin-reopen-look.spec + creator-tools-r4.spec **30/30** (Chromium 1440 +
+  1024, WebKit); the same specs on the old UI source fail 10/10. Existing faked skin-studio-fake, skins2-fake, tactics,
+  tactics-limits: **61 passed, 1 skipped** (Chromium + WebKit). us-english-check 0, i18n-check 0.
+  cargo (slot2, -j 2, below normal, warm target copy): `cargo test --bins weaponskins` **11 passed, 4 ignored** (new
+  looks_round_trip_in_the_skin_file). No MCP route added (save/get carry the new field), no plugins touched.
+  Shots looked at: ~/loner-strike-bench/r4b13-shots. PC folder S:\ls-agents\r4b13 deleted. Not run: skin-recolor-part.spec (needs the Rust tools-dev server + game).
+
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.

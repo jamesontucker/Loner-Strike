@@ -66,6 +66,12 @@
 .sks-partctl-head { align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
 .sks-partctl .sks-swatches { flex-wrap: wrap; }
 .sks-partctl input[type="color"] { width: 34px; height: 24px; padding: 0 2px; }
+/* a part not recolored yet: "Custom…" with the color picker over it, unseen (nothing looks picked) */
+.sks-color { display: inline-flex; }
+.sks-custom { position: relative; height: 24px; display: inline-flex; align-items: center; }
+.sks-partctl .sks-custom input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.sks-custom:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sks-baked { margin: 0 0 4px; }
 .sks-tight { margin: 0; }
 .sks-foot { border-top: 1px solid var(--line); padding-top: 10px; }
 .sks-group { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px 10px; margin: 0; display: grid; gap: 8px; min-width: 0; }
