@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round 5 merges, part 2 (integration, 2026-12-18 ~13:10): answers-120 545874f52 -> 0c916a477, answers2-120 d2539c85d -> f752f24ad, surf2-120 bb50ffc62 -> e8c15f9b9
+(all clean). Owner rule: no heavy work on the Mac; every cargo/Playwright run goes to the PC through this agent. Gates for these, all in F:\ls-dev\c13\f14r6.cmd (log r6.log):
+plugins + tsc (g13a), gm_botchat + gm_people selftests (answers2 changes gm_people), gn13, `cargo test --bin loner-strike career::` three times (answers' live-test lock),
+the surf filters, bots.config Chromium large+small (play-jump in it), bots-webkit play-jump/page/maps/pickers/surf, botchat Chromium + WebKit, editor sweep r6s
+(incl. editor-ux, winbench-c13-editor) + WebKit r6w. answers2's 3 Mac-only failures (editor-parity #1 sdhlt.wad, winbench-c13-editor B-W4/B-W8) get a baseline run
+before the sync (f14r6base.cmd, tree fd3490bb8, log S:\ls-agents\integration\ed13\pwr6base.log) and run again in r6s. Still to come: util-120 + ls-120util.
+
 ## Round 5 so far (integration, 2026-12-18 ~12:50): surf-120 9e9397cd1 -> a300ec290 (no conflict); brain **ls-120r5 913a09d0** = ls-120r4 e5c630a2 + ls-120surf f4d5b844
 (~/regamedll-feat14; same tree as ls-120surf). Windows dll: F:\ls-dev\r5brain\rgnr5.cmd (slot, -j 2 below normal) -> F:\ls-dev\r5brain\brain-r5.dll.
 Linux .so: the surf agent's build of the same tree, ~/loner-strike-bench/r5brain/cs-r5.so sha256 9ff57efe...98f2ed (GLIBC_2.7 floor), SHA256SUMS there.
