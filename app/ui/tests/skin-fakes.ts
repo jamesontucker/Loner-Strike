@@ -357,9 +357,41 @@ export function skinWeapons() {
     ],
   };
 }
+/** A model's parts as the app names them (tools/skinparts.rs), made up from its texture names: each
+ *  texture is one part (body.bmp: Body, magazine.bmp: Magazine, view_glove.bmp: Gloves...). */
+const PART_WORDS: [RegExp, string, string][] = [
+  [/glove/i, "gloves", "Gloves"], [/finger/i, "fingers", "Fingers"], [/view_skin|wrist/i, "skin", "Bare skin"], [/sleeve/i, "sleeves", "Sleeves"],
+  [/silenc|supress/i, "silencer", "Silencer"], [/barrel/i, "barrel", "Barrel"], [/slide/i, "slide", "Slide"], [/scope/i, "scope", "Scope"],
+  [/sight|reticle/i, "sights", "Sights"], [/mag|clip/i, "magazine", "Magazine"], [/stock/i, "stock", "Stock"], [/forearm|handguard/i, "handguard", "Handguard"],
+  [/wood/i, "wood", "Wood"], [/handle|grip/i, "grip", "Grip"],
+];
+function modelParts(path: string) {
+  const m = model(path);
+  const parts: { id: string; name: string; textures: number[] }[] = [];
+  const labels = m.textures.map((t, i) => {
+    const [, id, name] = PART_WORDS.find(([r]) => r.test(t.name)) ?? [null, "body", "Body"];
+    let k = parts.findIndex((p) => p.id === id);
+    if (k < 0) k = parts.push({ id, name, textures: [] }) - 1;
+    parts[k].textures.push(i);
+    return Buffer.alloc(t.width * t.height, k + 1).toString("base64");
+  });
+  return { parts, labels };
+}
 export function modelTextures(path: string) {
   const m = model(path);
-  return { path, name: m.name, textures: m.textures.map((t, index) => ({ index, name: t.name, width: t.width, height: t.height, flags: t.flags, masked: t.masked, chrome: false, png: pngUrl(t.width, t.height, t.rgba), islands: islands(t, m.tris[index]) })) };
+  const p = modelParts(path);
+  return {
+    path,
+    name: m.name,
+    parts: p.parts,
+    textures: m.textures.map((t, index) => ({ index, name: t.name, width: t.width, height: t.height, flags: t.flags, masked: t.masked, chrome: false, png: pngUrl(t.width, t.height, t.rgba), islands: islands(t, m.tris[index]), parts: p.labels[index] })),
+  };
+}
+/** GET /api/tools/skins/parts: the parts in plain words, for agents */
+export function partsAnswer(path: string) {
+  const m = model(path);
+  const p = modelParts(path);
+  return { path, parts: p.parts.map((x) => ({ ...x, textures: x.textures.map((i) => ({ index: i, name: m.textures[i].name })), texels: x.textures.reduce((n, i) => n + m.textures[i].width * m.textures[i].height, 0) })) };
 }
 export const modelBundle = (path: string) => lsmb(model(path));
 
@@ -416,6 +448,7 @@ export function skinsAnswer(path: string, search: URLSearchParams, body: Record<
   switch (what) {
     case "weapons": return { json: skinWeapons() };
     case "model": return { json: modelTextures(search.get("path") ?? "") };
+    case "parts": return { json: partsAnswer(search.get("path") ?? "") };
     case "bundle": return { bytes: modelBundle(search.get("path") ?? "") };
     // (the page's own colors as the 8-bit result: close enough for the page)
     case "quantize": return { json: { png: body?.png, colors: 211 } };

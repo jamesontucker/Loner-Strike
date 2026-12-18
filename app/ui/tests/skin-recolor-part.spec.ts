@@ -141,6 +141,27 @@ test("Recolor a part: pick it in the list, Tint, Color and Strength, one Undo pe
   await expect(state(page)).toHaveText(/^Hue [+-]?\d+°$/);
   await page.waitForTimeout(600);
   await shot(page, "3-hue");
+
+  // changes right after each other, with no pause at all, are still one step each
+  await partList(page).getByRole("option", { name: "Barrel" }).click();
+  await expect(controls(page)).toHaveAttribute("aria-label", "Recolor: Barrel");
+  const how = controls(page).getByRole("group", { name: "How" });
+  // (a new part starts from the last recolor's settings: Hue here, so Tint first)
+  await how.getByRole("button", { name: "Tint", exact: true }).click({ delay: 0 });
+  await how.getByRole("button", { name: "Color", exact: true }).click({ delay: 0 });
+  await controls(page).getByLabel("Color for Barrel").fill("#203040");
+  await how.getByRole("button", { name: "Hue", exact: true }).click({ delay: 0 });
+  await expect(state(page)).toHaveText(/^Hue/);
+  await undo.click();
+  await expect(state(page)).toHaveText("Recolored");
+  await expect(controls(page).getByLabel("Color for Barrel")).toHaveValue("#203040");
+  await undo.click();
+  await expect(controls(page).getByLabel("Color for Barrel")).not.toHaveValue("#203040");
+  await expect(state(page)).toHaveText("Recolored");
+  await undo.click();
+  await expect(state(page)).toHaveText("Tinted");
+  await undo.click();
+  await expect(state(page)).toHaveText("Its own color");
   expect(problems).toEqual([]);
 });
 

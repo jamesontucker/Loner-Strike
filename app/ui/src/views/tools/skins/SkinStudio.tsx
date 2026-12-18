@@ -164,16 +164,20 @@ export default function SkinStudio() {
   useEffect(() => (setPicked(null), setSel(-1), setSelPart(null), setLit(null)), [model?.path]);
 
   // Undo / Redo: the design (every texture's look and every model's stickers) before each change.
-  // Everything one press changes (a sticker dragged over the model, a slider or a color dragged) is
-  // one step, from the press to its let-go (or the press lost), however long it pauses on the way;
-  // changes with no press (typing, a slider's arrow keys) a moment apart are one step.
+  // One step per change, never by the clock: everything one press changes while it's down (a sticker
+  // dragged over the model, a slider dragged) is one step, from the press to its let-go (or the press
+  // lost), however long it pauses; a click's change (it comes after the let-go) is a step of its own;
+  // typing in one field, or one color picker's session, is one step until that field is left or its
+  // value is set (the native change event); anything else (a slider's arrow key, a list pick) is one.
   type Snap = { edits: Record<string, Edit>; layers: Record<string, SkinLayer[]> };
-  const hist = useRef<{ past: Snap[]; future: Snap[]; at: number }>({ past: [], future: [], at: 0 });
+  const hist = useRef<{ past: Snap[]; future: Snap[] }>({ past: [], future: [] });
   const [, histTick] = useState(0);
   const nowSnap = useRef<Snap>({ edits, layers });
   nowSnap.current = { edits, layers };
   /** the press now down in the studio, and whether it has its step yet */
-  const press = useRef<{ stepped: boolean; ended?: boolean } | null>(null);
+  const press = useRef<{ stepped: boolean } | null>(null);
+  /** the field being typed in (or color picker open) whose changes are one step so far */
+  const field = useRef<Element | null>(null);
   const push = () => {
     const h = hist.current;
     h.past.push(nowSnap.current);
@@ -182,35 +186,37 @@ export default function SkinStudio() {
     histTick((n) => n + 1);
   };
   const remember = () => {
-    const h = hist.current;
     const p = press.current;
     if (p) {
       if (!p.stepped) push();
       p.stepped = true;
       return;
     }
-    const t = Date.now();
-    if (t - h.at > 600) push();
-    h.at = t;
+    const a = document.activeElement;
+    const typing = (a instanceof HTMLInputElement && /^(text|search|color|number)$/.test(a.type)) || a instanceof HTMLTextAreaElement;
+    if (typing && field.current === a) return;
+    push();
+    field.current = typing ? a : null;
   };
+  // (a field left, or its value set, ends its step)
+  useEffect(() => {
+    const done = () => void (field.current = null);
+    window.addEventListener("focusout", done, true);
+    window.addEventListener("change", done, true);
+    return () => {
+      window.removeEventListener("focusout", done, true);
+      window.removeEventListener("change", done, true);
+    };
+  }, []);
   const onPress = (e: React.PointerEvent) => {
     // (outside every view's own handlers: the press is open before a sticker drag's first move)
-    if (press.current && !press.current.ended) return;
+    if (press.current) return;
     press.current = { stepped: false };
-    hist.current.at = 0;
+    field.current = null;
     holdPointer(e.nativeEvent, {
       capture: false,
       early: true,
-      end: () => {
-        // (after the click the let-go makes: a button's change is this press's step too, and
-        // the next change, a moment later or not, is a step of its own)
-        const p = press.current;
-        if (p) p.ended = true;
-        window.setTimeout(() => {
-          if (press.current === p) press.current = null;
-          hist.current.at = 0;
-        }, 0);
-      },
+      end: () => void (press.current = null),
     });
   };
   const travel = (back: boolean) => {
@@ -218,7 +224,7 @@ export default function SkinStudio() {
     const to = (back ? h.past : h.future).pop();
     if (!to) return;
     (back ? h.future : h.past).push(nowSnap.current);
-    h.at = 0;
+    field.current = null;
     if (press.current) press.current.stepped = false;
     setEdits(to.edits);
     setLayers(to.layers);
@@ -227,7 +233,7 @@ export default function SkinStudio() {
     histTick((n) => n + 1);
   };
   const forget = () => {
-    hist.current = { past: [], future: [], at: 0 };
+    hist.current = { past: [], future: [] };
     histTick((n) => n + 1);
   };
   useEffect(() => {
@@ -374,10 +380,11 @@ export default function SkinStudio() {
     void project();
   }, [mine, painted, current, dither]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const setMine = (f: (l: SkinLayer[]) => SkinLayer[]) => {
+  /** `follow`: the rest of a change already in its step (a text sticker's picture, made after its words) */
+  const setMine = (f: (l: SkinLayer[]) => SkinLayer[], follow = false) => {
     if (!model) return;
     const path = model.path;
-    remember();
+    if (!follow) remember();
     setDirty(true);
     setLayers((all) => ({ ...all, [path]: f(all[path] ?? []) }));
   };
@@ -429,7 +436,7 @@ export default function SkinStudio() {
   const setText = async (i: number, text: NonNullable<SkinLayer["text"]>) => {
     changeLayer(i, { text });
     const pic = await textSticker(text);
-    setMine((l) => l.map((x, k) => (k === i && x.text === text ? { ...x, png: pic.png, height: (x.width * pic.height) / pic.width } : x)));
+    setMine((l) => l.map((x, k) => (k === i && x.text === text ? { ...x, png: pic.png, height: (x.width * pic.height) / pic.width } : x)), true);
   };
   const setShape = (i: number, shape: NonNullable<SkinLayer["shape"]>) => {
     const pic = shapeSticker(shape);
@@ -481,6 +488,7 @@ export default function SkinStudio() {
     return parts[Math.min(tex.height - 1, Math.max(0, y)) * tex.width + Math.min(tex.width - 1, Math.max(0, x))];
   };
   const [hoverPart, setHoverPart] = useState(0);
+  const bigWidth = tex ? `min(100%, ${Math.min(480, Math.round((360 * tex.width) / tex.height))}px)` : undefined;
   const selectPart = (id: string, fromModel = false) => {
     const p = info.data?.parts?.find((x) => x.id === id);
     if (!p) return;
@@ -1058,20 +1066,27 @@ export default function SkinStudio() {
                     onChange={changePart}
                     onClear={(id) => setPartFill(id, null)}
                   />
-                  {modelParts.length > 0 && (
-                    <fieldset className="sks-group">
-                      <legend>{tx("recolor.texture", { name: tex.name.replace(/\.bmp$/i, "") })}</legend>
-                      <div className="sks-big-wrap">
-                        <button type="button" className="sks-big" style={{ width: `min(100%, ${Math.min(480, Math.round((360 * tex.width) / tex.height))}px)` }} onClick={partAt} onMouseMove={(e) => setHoverPart(partUnder(e))} onMouseLeave={() => setHoverPart(0)} aria-label={tx("clickPart")} title={tx("clickPart")}>
+                  {/* the texture, always; picking a part on it when the model's parts are known */}
+                  <fieldset className="sks-group">
+                    <legend>{tx("recolor.texture", { name: tex.name.replace(/\.bmp$/i, "") })}</legend>
+                    <div className="sks-big-wrap">
+                      {modelParts.length > 0 ? (
+                        <button type="button" className="sks-big" style={{ width: bigWidth }} onClick={partAt} onMouseMove={(e) => setHoverPart(partUnder(e))} onMouseLeave={() => setHoverPart(0)} aria-label={tx("clickPart")} title={tx("clickPart")}>
                           <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
                           <PartGlow parts={parts} width={tex.width} height={tex.height} part={hoverPart || labelOfPart(selPart)} />
                         </button>
-                      </div>
+                      ) : (
+                        <div className="sks-big sks-big-plain" style={{ width: bigWidth }}>
+                          <img src={urls[textures.indexOf(tex)]} alt={tex.name} style={{ aspectRatio: `${tex.width} / ${tex.height}` }} />
+                        </div>
+                      )}
+                    </div>
+                    {modelParts.length > 0 && (
                       <p className="muted small-note">
                         {hoverPart && info.data?.parts?.[hoverPart - 1] ? partName(info.data.parts[hoverPart - 1]) : tx("recolor.textureNote")}
                       </p>
-                    </fieldset>
-                  )}
+                    )}
+                  </fieldset>
                 </>
               )}
 
