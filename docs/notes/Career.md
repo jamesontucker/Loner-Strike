@@ -17,7 +17,8 @@ fund, the World Finals.
   back to the newest good one), `journal.jsonl` (what happened, appended). Unknown fields are kept;
   a newer version is never written over. Text is keys and values (the panel's `career` namespace).
 - `world.rs`: the pre-made clans and the two nights. Stats are 0-100: aim, reflexes, nerve,
-  teamwork, aggression (utility is kept but has no lever yet, so the page doesn't show it).
+  teamwork, aggression; utility (grenades) has no lever in the game yet, so only Scouting shows it,
+  as its own row ranged like the rest (tryouts.rs masked).
 - `night.rs`: the files a night is played from (below) and the result read back.
 - `story.rs`: the Locker room. After a night: the score in the channel, your night as the clan saw
   it, clutches (and who remembers them), then events picked from the real numbers: `scrimStar`,

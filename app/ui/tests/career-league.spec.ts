@@ -181,13 +181,13 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   const leek = v.career.players.find((p: V) => p.id === "leek");
   v.career.players.push(
     { ...structuredClone(leek), id: "wei", name: "Wei99", clan: "trial", pos: "entry", known: "seen", stats: { aim: 80, reflexes: 78, nerve: 72, teamwork: 66, aggression: 74, utility: 58 }, form: [0.9, 1.1, 1.3], memories: [], line: 1 },
-    { ...structuredClone(leek), id: "toxic", name: "Toxic", clan: "trial", pos: "awp", known: "report", range: { aim: [88, 96], reflexes: [85, 95], nerve: [72, 88], teamwork: [20, 40], aggression: [70, 90] }, report: { best: "aim", worst: "teamwork" }, form: [], memories: [], line: 2 },
+    { ...structuredClone(leek), id: "toxic", name: "Toxic", clan: "trial", pos: "awp", known: "report", range: { aim: [88, 96], reflexes: [85, 95], nerve: [72, 88], teamwork: [20, 40], aggression: [70, 90], utility: [35, 55] }, report: { best: "aim", worst: "teamwork" }, form: [], memories: [], line: 2 },
   );
   v.scout = { clan: "cad", t_rounds: 24, ct_rounds: 22, t: [{ plan: "Fake A, go B", runs: 11, won: 6 }, { plan: "Rush B", runs: 8, won: 3 }], ct: [{ plan: "2-1-2", runs: 14, won: 8 }], t_site: "B", nights: 0, matches: 3 };
   const c = career(v);
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "Scouting").click();
-  await expect(page.locator(".sc-hdr")).toContainText("Numbers are real bot settings.");
+  await expect(page.locator(".sc-hdr")).toContainText("Numbers are the players’ real ratings.");
   const people = page.getByRole("navigation", { name: "People to scout" });
   await expect(people.locator(".sc-pers")).toHaveCount(7);
   await expect(people).toContainText("Ctrl Alt Defeat's five");
@@ -200,6 +200,11 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   // Wei99 next to your entry, Leek: exact numbers, the legend above the bars, the deciding gap
   const cmp = page.getByRole("region", { name: "Wei99 next to Leek" });
   await expect(cmp.getByRole("meter", { name: "Wei99: Aim" })).toHaveAttribute("aria-valuetext", "80");
+  // Utility (grenades): its own row, the same bars and words as the rest
+  await expect(cmp.locator(".sc-sl").filter({ hasText: "Utility" })).toContainText("how well the grenades land");
+  await expect(cmp.getByRole("meter", { name: "Wei99: Utility" })).toHaveAttribute("aria-valuetext", "58");
+  await expect(cmp.getByRole("meter", { name: "Leek: Utility" })).toHaveCount(1);
+  await expect(cmp.locator(".sc-row")).toHaveCount(7);
   const legend = await cmp.locator(".sc-legend").boundingBox();
   const bar = await cmp.getByRole("meter").first().boundingBox();
   expect(legend!.y).toBeLessThan(bar!.y);
@@ -212,7 +217,8 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   await people.locator(".sc-pers").filter({ hasText: "Toxic" }).click();
   const cmp2 = page.getByRole("region", { name: "Toxic next to Nap" });
   await expect(cmp2.getByRole("meter", { name: "Toxic: Teamwork" })).toHaveAttribute("aria-valuetext", "20–40");
-  await expect(cmp2.locator(".sc-strk .sc-rng")).toHaveCount(5);
+  await expect(cmp2.locator(".sc-strk .sc-rng")).toHaveCount(6);
+  await expect(cmp2.getByRole("meter", { name: "Toxic: Utility" })).toHaveAttribute("aria-valuetext", "35–55");
   await cmp2.getByRole("button", { name: "Invite to a tryout night" }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-1/tryout", { player: "toxic", what: "night" }]);

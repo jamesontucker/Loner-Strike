@@ -203,6 +203,8 @@ pub fn masked(c: &Career) -> Career {
         let range = json!({
             "aim": shown(p, s.aim, "aim"), "reflexes": shown(p, s.reflexes, "reflexes"), "nerve": shown(p, s.nerve, "nerve"),
             "teamwork": shown(p, s.teamwork, "teamwork"), "aggression": shown(p, s.aggression, "aggression"),
+            // (Scouting's Utility row: grenades, ranged like the rest)
+            "utility": shown(p, s.utility, "utility"),
         });
         p.extra.insert("range".into(), range);
         // his best and worst, from a report
@@ -421,6 +423,11 @@ mod tests {
         let truth = c.player("t1").unwrap().stats.aim as i64;
         assert!(r[0].as_i64().unwrap() <= truth && truth <= r[1].as_i64().unwrap() && r[1].as_i64().unwrap() - r[0].as_i64().unwrap() <= 20);
         assert_eq!(p.stats.aim, 0, "the number isn't sent");
+        // (Scouting's Utility row: ranged the same way)
+        let u = &p.extra["range"]["utility"];
+        let util = c.player("t1").unwrap().stats.utility as i64;
+        assert!(u[0].as_i64().unwrap() <= util && util <= u[1].as_i64().unwrap() && u[1].as_i64().unwrap() - u[0].as_i64().unwrap() <= 20, "{u} {util}");
+        assert_eq!(p.stats.utility, 0, "the number isn't sent");
         let mut c2 = c.clone();
         report(&mut c2, "t1").unwrap();
         let m = masked(&c2);

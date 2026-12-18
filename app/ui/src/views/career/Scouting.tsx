@@ -15,7 +15,9 @@ import "./league.css";
 import "./scouting.css";
 import { inReady } from "./nav";
 
-type Stat = (typeof STATS)[number];
+/** The rows here: the five bot settings, and Utility (grenades), ranged and worded the same way */
+const ROWS = [...STATS, "utility"] as const;
+type Stat = (typeof ROWS)[number];
 /** What each spot needs (the mockup's role needs): a number to reach */
 export const NEED: Record<string, Partial<Record<Stat, number>>> = {
   entry: { aim: 75, reflexes: 75, aggression: 70 },
@@ -110,7 +112,7 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
   const k = (p.known ?? "unknown") as "unknown" | "report" | "seen";
   // what decides: the biggest gap, counting double where the spot needs it
   const gap = (s: Stat) => (o ? Math.abs(mid(known(p, s)) - o.stats[s]) * (need[s] ? 2 : 1) : 0);
-  const deciding = [...STATS].sort((a, b) => gap(b) - gap(a))[0];
+  const deciding = [...ROWS].sort((a, b) => gap(b) - gap(a))[0];
   const tryoutOn = c.nights.some((n) => n.kind === "tryout" && n.state !== "done");
   const info = view.tryouts;
   const act = (what: "report" | "night" | "sign") =>
@@ -190,7 +192,7 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
         <span className="sc-sh" />
         <span className="sc-sh">{p.name}</span>
         {o && <span className="sc-sh">{o.name}</span>}
-        {STATS.map((s) => {
+        {ROWS.map((s) => {
           const hi = !!o && s === deciding;
           return (
             <div key={s} className="sc-row">
