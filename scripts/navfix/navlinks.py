@@ -165,7 +165,8 @@ def classify(navp, bspp, ze=None):
                         kind = 'mover'; rec['mover'] = cls; break
             if not kind:
                 # (swum up: water (slime, lava) over the source end, and a player at its surface climbs out onto a floor up to
-                # about 36 over it - PM_CheckWaterJump: a wall at the waist, clear at the head - or the target end wet too;
+                # about 36 over it - PM_CheckWaterJump: a wall at the waist (8 over the origin, at the surface: a face just under
+                # or just over the water - a grate's bar over a pool counts), clear at the head - or the target end wet too;
                 # 40 taken, a func_water's top being its surface give or take a few units)
                 if wet((qa[0], qa[1], fa_ + 8)):
                     s = fa_ + 8
@@ -177,7 +178,12 @@ def classify(navp, bspp, ze=None):
                     # under the surface at the target's spot or just in from it; a deck over the water on posts -
                     # ze_jurassicpark4's pier - has none, and nobody gets back on it)
                     ins = [qb] + [(qb[0] + ox, qb[1] + oy) for ox, oy in ((8, 0), (-8, 0), (0, 8), (0, -8), (16, 0), (-16, 0), (0, 16), (0, -16))]
-                    face = any(bsp.contents((q[0], q[1], s - 6)) == -2 for q in ins)
+                    face = any(bsp.solid_any((q[0], q[1], z)) for q in ins for z in (s - 6, s + 8))
+                    if not face:
+                        # (or a face between: the line from the near spot toward the far one meets something solid at the waist
+                        # - a grate's bar, a beam, as the brain's own check traces: ze_blackmesa_cave's pool under its grate)
+                        dx, dy = qb[0] - qa[0], qb[1] - qa[1]; L = math.hypot(dx, dy) or 1.0
+                        face = any(bsp.solid_any((qa[0] + dx / L * t, qa[1] + dy / L * t, z)) for t in range(0, 81, 4) for z in (s - 6, s + 8))
                     if wet((qb[0], qb[1], fb_ + 8)) or (fb_ <= s + 40 and face): kind = 'water'
             if not kind and fb_ - fa_ <= JUMP + 1: kind = 'navz'
             if not kind and ze and fb_ - fa_ <= BOOST: kind = 'boost'

@@ -91,6 +91,29 @@ class Bsp:
             n = c0 if a * p[0] + b * p[1] + c * p[2] - dist >= 0 else c1
         return self.leafs[-(n + 1)] if -(n + 1) < len(self.leafs) else -2
 
+    def model_contents(self, p, model):
+        # point contents of a brush model (hull 0), its origin taken as 0 (brush entities in the BSP sit in world space)
+        n = self.models[model]['heads'][0]
+        while n >= 0:
+            pl, c0, c1 = self.nodes[n]
+            a, b, c, dist, = self.planes[pl][:4]
+            n = c0 if a * p[0] + b * p[1] + c * p[2] - dist >= 0 else c1
+        return self.leafs[-(n + 1)] if -(n + 1) < len(self.leafs) else -2
+
+    def solid_any(self, p, classes=('func_wall', 'func_breakable', 'func_door', 'func_door_rotating', 'func_wall_toggle', 'func_plat', 'func_train')):
+        # solid at p in the world or in a solid brush entity (lines hit those too: a beam, a grate's bar, a wall entity)
+        if self.contents(p) == -2: return True
+        if not hasattr(self, '_solids'):
+            self._solids = []
+            for e in self.ents:
+                if e.get('classname') in classes and e.get('model', '').startswith('*') and not e.get('origin'):
+                    try: mi = int(e['model'][1:])
+                    except ValueError: continue
+                    m = self.models[mi]; self._solids.append((mi, m['mins'], m['maxs']))
+        for mi, lo, hi in self._solids:
+            if lo[0] <= p[0] <= hi[0] and lo[1] <= p[1] <= hi[1] and lo[2] <= p[2] <= hi[2] and self.model_contents(p, mi) == -2: return True
+        return False
+
     def hull_solid(self, p, hull=1, model=0):
         # player hull point test (hull 1 standing 32x32x72, 3 crouched 32x32x36): True if a player's center can't be there
         n = self.models[model]['heads'][hull]

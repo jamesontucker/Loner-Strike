@@ -379,50 +379,44 @@ approved J.A.C.K./Hammer extras (several maps open, linked groups: out). Notes: 
 
 
 
-## navfix (2026-12-17 16:30-19:50): nav links no player climbs - learner root cause fixed, live nav pack cleaned (NOT uploaded)
+## navfix (2026-12-17 16:30-22:00): nav links no player climbs + falls that kill - learner fixed, nav pack cleaned and UPLOADED
 The zpclimb agent's find: navs from our learner had links 70-880 straight up; bots took them as the short way and stood under
-the wall. Rules, root cause and all numbers: docs/notes/Nav.md "6. Links no player climbs". Measured on the 2.0 brain only
-(461e2e94 + this fix), per the coordinator's rule.
-- **Brain ls-120navfix** (~/regamedll-navfix, off ls-120cut13-r2 461e2e94): tip **ae9b8a82**, 7 commits, 3 files
-  (cs_bot_ls_deathrun.cpp LsCourseLinkAreas; cs_bot_learn.cpp LsNavLinkCheck + carriers; cs_bot_manager.cpp `bot_nav_check`).
-  Merges clean with ls-120tac4 and ls-120zpclimb (git merge-tree). **Windows** F:\ls-dev\brain-navfix-ae9b8a82.dll (+ .pdb)
-  sha256 **015e6e48198f0e14bbb64993f0d24a6f4563dbd33aca437217b36e509fa5b9a9** (MSBuild Release Win32 v143, build slot,
-  CL_MPCount 2, 0 errors; copy ~/loner-strike-bench/navfix/brain/). **Linux not built**: needs the Debian 11 docker build on a
-  testbench_ubuntu window (not taken) or the feat14 cut's own build; run glibc_test.sh on it (floors GLIBC 2.11 / GLIBCXX 3.4.15).
-- **Root cause**: LsCourseLinkAreas joined each course move's ends to areas looked up badly - the start never height-checked
-  (the grid takes the highest area up to 120 under the point: the floor under a crate's edge) and a missing end fell back on
-  GetNearestNavArea at any height. Fix: an end's area must have its floor within a step of the end; an end with no such area
-  takes the grid's area as before only where a body makes the move between those areas (crouch-jump up at most, the learner's
-  drop down, no further apart than the move + 48); a link up more than a crouch-jump only where a ladder by its foot spanning
-  the climb, a teleport, a push or a lift (not a crusher) carries the body. The learner checks its own nav before the analysis
-  and save (LsNavLinkCheck: should print 0; takes out and lists any, and falls that kill from full health); `bot_nav_check`
-  lists them in a loaded nav (read only).
-- **Fresh learns (PC, same cvars as the navs that had them), before -> after**: impossible links / falls that kill:
-  zm_ice_attack3 140/0 -> 0/0, zm_deko2 1558/0 -> 0/0, ze_mario_tower_lg 714/32 -> 0/0, fun_allinone 440/1 -> 0/0,
-  deathrun_temple 63/0 -> 0/0; jail_rehab (no course learning) byte for byte the same. The learner's own check printed 0 on
-  every final-brain learn. Reached from the spawns (impossible links left out): deko2 507 -> 515, blackmesa 1197 -> 1950.
-- **App navfix-120** (~/loner-strike-navfix, off cut13-120 ccd2def41): scripts/navfix (navbsp.py reader, navlinks.py classifier,
-  clean.py byte-exact cleaner + checks, unlink.py, reach.py, runs.py, stuck.py, keep/ze_blackmesa_cave.txt), Nav.md section 6,
-  CHANGELOG line (Maps; its second sentence marked "confirm after the navfix nav pack upload"). No app code, plugins or locale
-  (no cargo/tsc/amxxpc needed); us-english-check clean.
-- **Live pack** (141 maps, every sha checked): 217 links nothing a player does makes on 8 maps - ze_mario_tower_lg 162,
-  ze_keep_surviving_dp_v2 19, jail_rehab 11, ze_blackmesa_cave 10, ze_jurassicpark4 10, fun_allinone 4, deathrun_jigsaw2 2,
-  deathrun_temple 1; 211 taken out, 6 kept (blackmesa's pool: they stand for walking its func_wall slab, which has no nav).
-  Kept as made by something: 100 ZE boosts, ladders/teleports/water/lifts. 78 falls that kill reported, not touched
-  (ze_atix_apocalyptic_dp 56, mario 16, jigsaw2 6). Table: ~/loner-strike-bench/navfix/scan/TABLE.md.
-- **Measured** (PC native hlds 127.0.0.1 -nomaster sv_lan 1, timescale 2, live vs cleaned, same .lsv): jail_rehab stuck 9.8/10.5
-  -> 8.3 s a bot-minute, by the links 1061/1114 -> 599 s; ZE no escapes either way (bar: rare), humans lasted mario 402/458 ->
-  538/326, keep 428 -> 460, jurassic 464/408 -> 369/420 (the same nav in ZE play: the noise), blackmesa 357 -> 264 with the pool
-  links out (kept, so its ZE graph is now the live one's); temple/jigsaw2/fun within noise (temple's link leaves a pit nothing
-  leads into). All 8 cleaned navs load their unchanged .lsv ("map knowledge ... loaded").
-- **Staged, NOT uploaded** (the user's OK first): ~/loner-strike-bench/navfix/clean/ (8 .nav + unchanged .lsv, SHA256SUMS) and
-  ~/loner-strike-bench/navfix/pack/ (the whole live pack with them in: 141 maps, list.json "replaces" = old sha; only the 8
-  navs and list.json differ; navpack-next.py). zpclimb's zm_ candidate (~/loner-strike-bench/zpclimb-navs/final2) is separate
-  and goes up the same way. Upload with scripts/r2-navs.sh <dir> --dry-run first.
-- **Open**: Linux build (above); ze_blackmesa_cave's pool slab gets no nav from the learner (fresh learn 44 of 816 spots) - a
-  learner follow-up, its live links kept meanwhile; the 78 deadly falls in the pack (not measured, not touched).
-- Cleanup: S:\ls-agents\navfix deleted (srv..srv5, runs); kept: F:\ls-dev\brain-navfix-ae9b8a82.*, results on the Mac in
-  ~/loner-strike-bench/navfix (runs/, learn/, scan/). Slots free, nothing left running.
+the wall. Rules, root cause, every number: docs/notes/Nav.md "6. Links no player climbs". Measured on the 2.0 brain only.
+- **Brain ls-120navfix** (~/regamedll-navfix, off ls-120cut13-r2 461e2e94): tip **06a9ca6a**, 9 commits, 4 files
+  (cs_bot_ls_deathrun.cpp LsCourseLinkAreas; cs_bot_learn.cpp LsNavLinkCheck + carriers; cs_bot_manager.cpp `bot_nav_check`;
+  nav_area.cpp GetGroundHeight while learning). Merges clean with ls-120tac4 and ls-120zpclimb. **Windows**
+  F:\ls-dev\brain-navfix-06a9ca6a.dll (+ .pdb) sha256 **28b6cd571ae3011156b1f1ea5c267d0a8d871a2f4627a7656c4b89047507c340**
+  (MSBuild Release Win32 v143, 0 errors; copy ~/loner-strike-bench/navfix/brain/). **Linux: the feat14 cut's build** (+ glibc check).
+- **Root cause**: LsCourseLinkAreas joined each course move's ends to areas looked up at any height (the start never
+  height-checked: the floor under a crate's edge; a missing end: the nearest area anywhere). Fix: ends at their own height; an end
+  with no area there takes the grid's area only where a body makes the move between those areas; a link up more than a
+  crouch-jump only where a carrier takes the body up (a ladder by its foot spanning the climb, a teleport, a push, a lift - not a
+  crusher - or water with a face at a swimmer's waist, a brush entity's too). The learner checks its own nav before saving
+  (should print 0; takes out and lists anything up nothing climbs and any fall that kills from full health with nothing to catch
+  it); `bot_nav_check` lists them in a loaded nav. While learning, a brush entity's top a line passes and a body doesn't (grate
+  bars) is ground.
+- **Fresh learns on the final brain**: 0 impossible links and 0 deadly falls on zm_ice_attack3, zm_deko2, ze_mario_tower_lg,
+  fun_allinone, deathrun_temple, ze_blackmesa_cave (old learner: 140 / 1558 / 714 + 32 falls / 440 / 63); jail_rehab byte for byte
+  as before. ze_blackmesa_cave: the "slab" over the pool is a grate, 84% holes - players fall through and swim out; the fresh nav
+  gets its bars (98 spots) and the swim-outs (9 out of the pool), 2289/2298 areas walked to (live: 1200); its 6 live pool links
+  are swim-outs and stay (no keep list now: the classifiers see entity faces at the waist).
+- **Live pack**: 213 links nothing climbs + 79 falls that kill (each checked: all land on walked floors, no trap; atix 56, mario 17,
+  jigsaw2 6) on 9 maps, all taken out: mario 179, atix 56, keep_surviving 19, jail_rehab 11, jurassicpark4 10, jigsaw2 8,
+  blackmesa 4, fun_allinone 4, temple 1. Kept: 100 ZE boosts, ladders/teleports/water/lifts. Table: ~/loner-strike-bench/navfix/scan/TABLE.md.
+- **Measured** (PC native hlds, 127.0.0.1 -nomaster sv_lan 1, timescale 2): jail_rehab stuck 9.8/10.5 -> 8.3 s a bot-minute;
+  atix lasted 192 -> 177, stuck 11.3 -> 9.6; mario lasted 463 -> 538, stuck 10.1 -> 8.9; keep 428 -> 460; jurassic, temple, jigsaw2,
+  fun within noise; no ZE escapes either way. All cleaned navs load their unchanged .lsv.
+- **UPLOADED 2026-12-17 ~21:55** (the user's OK via the coordinator): list.json re-downloaded first and unchanged since the mirror
+  (today's zm_/tactics entries kept as they were), navpack-next.py on that fresh mirror (~/loner-strike-bench/navfix/pack-final),
+  scripts/r2-navs.sh dry-run then upload: 9 navs + list.json, 275 unchanged, 0 deleted. All 284 files checked over HTTPS by size
+  and sha256: 0 bad. list.json sha256 prefix 315ee794bcce4113. New navs (sha256 prefixes): jigsaw2 69815604e5d9, temple
+  bca519159a2f, fun_allinone 4adaa45a734f, jail_rehab 7a073890fb43, atix d788e4a7b1ba, blackmesa 8f65431820d0, jurassicpark4
+  235439fd1b99, keep_surviving 77c5c8bb27e5, mario 2622d589237c (full: ~/loner-strike-bench/navfix/clean/SHA256SUMS). Old copies:
+  ~/loner-strike-bench/navfix/live-before/ (their shas are in each entry's "replaces").
+- **App navfix-120** (~/loner-strike-navfix, off cut13-120 ccd2def41): scripts/navfix (navbsp, navlinks, clean --falls, falls,
+  unlink, reach, runs, stuck), Nav.md section 6, CHANGELOG line (Maps). No app code/plugins/locale; us-english-check clean.
+- Cleanup: S:\ls-agents\navfix deleted; nothing of mine running; kept F:\ls-dev\brain-navfix-*.dll/pdb and the Mac results in
+  ~/loner-strike-bench/navfix (runs/, learn/, scan/).
 
 ## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
 Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
