@@ -37,7 +37,7 @@ async fn api_marks(State(st): State<Shared>, Path(name): Path<String>) -> Respon
             blocking(move || {
                 let m = locate(&game, &name)?;
                 let bsp = Bsp::open(&m.bsp, false)?;
-                Ok(json!({"marks": super::overview::find_marks(&bsp, &entities::parse(&bsp.entities))}))
+                Ok(json!({"marks": super::overview::find_marks(&name, &bsp, &entities::parse(&bsp.entities))}))
             })
             .await
         }

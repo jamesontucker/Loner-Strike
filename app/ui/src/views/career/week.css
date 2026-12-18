@@ -453,3 +453,7 @@
 .lu-card.off { opacity: .45; }
 .lu-page .wk-box h2 { margin: 0 0 10px; }
 .lu-page .wk-box h2.lu-gap { margin-top: 18px; }
+
+/* a league match the hidden server couldn't start (Week.tsx SimProblemBox) */
+.wk-simproblem { border-left: 4px solid var(--wk-red); grid-column: 1 / -1; }
+.wk-simproblem p { margin: 0 0 8px; overflow-wrap: anywhere; }

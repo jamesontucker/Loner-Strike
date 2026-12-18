@@ -338,9 +338,27 @@ pub fn places(g: &Graph, nav: &Nav, marks: &[Mark]) -> Option<Places> {
     // (a spawn: its spawn points, else the nav's name for it, else that team's buy zone)
     let buy = |team: &str| mean(&marks.iter().filter(|m| m.kind == "buy" && m.label.as_deref() == Some(team)).map(middle).collect::<Vec<_>>());
     let spot = |kind: &str, name: &str, team: &str| mean(&all(kind)).map(on).or_else(|| named(name).map(on)).or_else(|| buy(team).map(on));
-    let mut sites: Vec<(String, [f32; 3])> = marks.iter().filter(|m| m.kind == "bomb").enumerate().map(|(i, m)| (m.label.clone().unwrap_or_else(|| ((b'A' + i as u8) as char).to_string()), on(middle(m)))).collect();
-    // (the names people know, when the nav has them: A is the one called A)
-    if let (Some(a), Some(b)) = (named("BombsiteA"), named("BombsiteB")) {
+    // (a site's zones together: one site can be several bomb zones, prodigy's A is three)
+    let mut sites: Vec<(String, [f32; 3])> = Vec::new();
+    let mut parts: Vec<(String, Vec<[f32; 3]>)> = Vec::new();
+    for (i, m) in marks.iter().filter(|m| m.kind == "bomb").enumerate() {
+        let l = m.label.clone().unwrap_or_else(|| ((b'A' + i as u8) as char).to_string());
+        match parts.iter_mut().find(|p| p.0 == l) {
+            Some(p) => p.1.push(middle(m)),
+            None => parts.push((l, vec![middle(m)])),
+        }
+    }
+    parts.sort_by(|a, b| a.0.cmp(&b.0));
+    for (l, pts) in parts {
+        if let Some(p) = mean(&pts) {
+            sites.push((l, on(p)));
+        }
+    }
+    // (the map's sites lettered as people call them: the map knowledge or the targets' own names,
+    // overview.rs find_marks. The nav's names only when the zones' letters are just their order:
+    // the Condition Zero navs call inferno's and train's B "BombsiteA")
+    let sure = marks.iter().any(|m| m.kind == "bomb") && marks.iter().filter(|m| m.kind == "bomb").all(|m| m.sure);
+    if let (false, Some(a), Some(b)) = (sure, named("BombsiteA"), named("BombsiteB")) {
         // (the zone nearest the name, when there's one near it and the other site hasn't taken it)
         let flat = |x: [f32; 3], p: [f32; 3]| (x[0] - p[0]).hypot(x[1] - p[1]);
         let nearest = |p: [f32; 3], not: Option<[f32; 3]>| sites.iter().filter(|s| flat(s.1, p) < 1200.0 && Some(s.1) != not).min_by(|x, y| flat(x.1, p).total_cmp(&flat(y.1, p))).map(|s| s.1);
@@ -932,7 +950,7 @@ mod tests {
     }
 
     fn marks() -> Vec<Mark> {
-        let m = |kind: &'static str, lo: [f32; 3], hi: [f32; 3], label: Option<&str>| Mark { kind, lo, hi, label: label.map(String::from) };
+        let m = |kind: &'static str, lo: [f32; 3], hi: [f32; 3], label: Option<&str>| Mark { kind, lo, hi, label: label.map(String::from), sure: label.is_some() };
         vec![
             m("bomb", [2800.0, 0.0, 0.0], [3100.0, 300.0, 0.0], Some("A")),
             m("bomb", [2800.0, 1700.0, 0.0], [3100.0, 1990.0, 0.0], Some("B")),
@@ -979,7 +997,7 @@ mod tests {
             a.place = if x >= 2800.0 && y < 400.0 { 1 } else if x >= 2800.0 && y >= 1600.0 { 2 } else { 0 };
         }
         let g = Graph::new(&n);
-        let m = |kind: &'static str, lo: [f32; 3], hi: [f32; 3], label: Option<&str>| Mark { kind, lo, hi, label: label.map(String::from) };
+        let m = |kind: &'static str, lo: [f32; 3], hi: [f32; 3], label: Option<&str>| Mark { kind, lo, hi, label: label.map(String::from), sure: label.is_some() };
         // no bomb zones and no spawn points: the nav's two sites, the buy zones for the spawns
         let only_buy = vec![m("buy", [0.0, 800.0, 0.0], [300.0, 1200.0, 0.0], Some("T")), m("buy", [3000.0, 800.0, 0.0], [3199.0, 1200.0, 0.0], Some("CT"))];
         let at = places(&g, &n, &only_buy).expect("places from the nav and buy zones");

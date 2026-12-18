@@ -28,7 +28,7 @@ pub fn load(g: &crate::game::Game, map: &str) -> Option<MapCtx> {
     let nav = m.sibling("nav").and_then(|p| std::fs::read(p).ok()).and_then(|b| Nav::parse(&b).ok())?;
     let bytes = std::fs::read(&m.bsp).ok()?;
     let bsp = crate::goldsrc::bsp::Bsp::open(&m.bsp, false).ok()?;
-    let marks = crate::tools::overview::find_marks(&bsp, &crate::goldsrc::entities::parse(&bsp.entities));
+    let marks = crate::tools::overview::find_marks(map, &bsp, &crate::goldsrc::entities::parse(&bsp.entities));
     let mut graph = playbook::Graph::new(&nav);
     let first = playbook::places(&graph, &nav, &marks)?;
     graph.keep_reachable(&[first.t, first.ct]);

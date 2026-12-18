@@ -17,7 +17,7 @@ import { card } from "../../share/cards";
 import { FLAGS } from "./more/flags";
 import { clanRef, crestImages } from "./shareCards";
 import { StopHistory } from "./stops";
-import { nightKind } from "./more/leagueKit";
+import { nextReal, nightKind } from "./more/leagueKit";
 import AfterMatch from "./feel/AfterMatch";
 import { CoachMap, useCoachWords, useNoteText } from "./coachLive";
 import type { FeelNight } from "./feel/types";
@@ -265,7 +265,8 @@ function Changed({ view, n }: { view: View; n: Night }) {
   const ledger = (view.money?.ledger ?? []).find((l) => l.night === n.id);
   const h2h = c.nights.filter((x) => x.vs === n.vs && x.state === "done" && x.result && x.result.log.length + x.result.teams[0].length > 0 && c.nights.indexOf(x) <= c.nights.indexOf(n));
   const won = h2h.filter((x) => x.result!.score[0] > x.result!.score[1]).length;
-  const next = c.nights.find((x) => x.state !== "done");
+  // (next up: the next night that's played, past a rest night)
+  const next = nextReal(c);
   const division = c.league?.division || "open";
   return (
     <div className="wk-box">
@@ -390,7 +391,8 @@ export function PlanRecord({ r }: { r: Outcome }) {
             <b>{plan}</b>
             <span>{t("practice.recordRounds", { rounds: e[0], won: e[1] })}</span>
             {e[2] + e[3] > 0 && <span className={e[3] > e[2] ? "career-warn" : ""}>{t("practice.recordMeets", { met: e[2], meets: e[2] + e[3] })}</span>}
-            {e[4] > 0 && <span>{t("practice.recordThrows", { good: e[4] - e[5], thrown: e[4] })}</span>}
+            {/* (the brain's record: throws made and throws called off, never both for one grenade) */}
+            {e[4] + e[5] > 0 && <span className={e[5] > e[4] ? "career-warn" : ""}>{t("practice.recordThrows", { good: e[4], thrown: e[4] + e[5] })}</span>}
           </li>
         ))}
       </ul>

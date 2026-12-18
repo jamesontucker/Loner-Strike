@@ -162,6 +162,12 @@ pub fn deck() -> &'static Deck {
     D.get_or_init(|| build(include_str!("deck.json")).unwrap_or(Deck { events: vec![], chatter: vec![] }))
 }
 
+/// Whether a deck question is an urgent one (it changes the clan: story.rs trim_asks keeps it
+/// before small talk)
+pub fn urgent(id: &str) -> bool {
+    deck().events.iter().any(|e| e.spec.id == id && e.spec.urgent)
+}
+
 fn role(r: &str) -> Option<&'static str> {
     ROLES.iter().find(|x| **x == r).copied()
 }
@@ -676,14 +682,16 @@ fn args_for(c: &Career, n: &Night, o: &Outcome, e: &EvSpec, who: &Pick, with: Op
 
 /// The deck after one of your nights (story.rs calls it after people.rs has moved form and
 /// morale): at most two questions after a match (one on Few; at most one that isn't urgent), one
-/// after a scrim, cup or LAN game; then a little chatter. Returns the events asked.
+/// after a scrim, cup or LAN game, and only the room the night has left (story.rs room); then a
+/// little chatter. Returns the events asked.
 pub fn run(c: &mut Career, n: &Night, o: &Outcome) -> Vec<String> {
     if !AFTER.contains(&n.kind.as_str()) {
         return vec![];
     }
     let f = facts(c, n, o);
     let few = events::freq(c) == "few";
-    let slots = if n.kind == "match" && !few { 2 } else { 1 };
+    // (and never past the night's cap with what the clan already asked: story.rs ASKS_PER_NIGHT)
+    let slots = (if n.kind == "match" && !few { 2 } else { 1 }).min(story::room(c, &n.id));
     let mut asked: Vec<String> = Vec::new();
     let mut whos: Vec<String> = Vec::new();
     let mut flavor = 0;
