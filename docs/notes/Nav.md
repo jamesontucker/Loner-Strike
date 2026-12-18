@@ -163,3 +163,110 @@ shows for an unknown `#Name` on the scoreboard.
 
 - Owner of app/src-tauri/src/mcp/routes.rs: line ~725's route list says "health check"; it can
   say "map simulator" when you next commit that file.
+
+## 6. Links no player climbs (navfix, 2.0, 2026-12-17)
+
+Found by the zpclimb agent: navs our learner made had links going 70-880 units straight up (zpclimb's relearned zm_ navs
+140-1560 each; the shipped 1.x zm_/de_ navs none). The bots took them as the short way and stood under the wall.
+
+**Root cause (brain, cs_bot_ls_deathrun.cpp LsCourseLinkAreas).** The course learner (bot_ls_nav_course, the body seeds
+of bot_ls_nav_drop, gap jumps, slides) keeps each move it finds as a link between two points and joins the areas at its
+ends once the mesh is made. Those areas were looked up badly: the start was never height-checked (the grid's look-up
+takes the highest area up to 120 under the point - the floor under a crate's edge), and an end with no area fell back on
+the nearest area at any height. So a body's step along a crate top became a link from the floor up onto the crate, a gap
+jump between two ledges one from the pit floor up to the far ledge (and the way back, a fall that kills). Fix
+(ls-120navfix): each end's area must have its floor there within a step of the end, else no link; and no course link is
+made whose far area no part of is a crouch-jump from the near one's. The learner then checks its own nav before the
+analysis and the save (LsNavLinkCheck: it should find none; any it finds are taken out and the line says so), and
+`bot_nav_check` lists any in the nav loaded.
+
+What makes a link up more than a crouch-jump real (the same rules in the brain and scripts/navfix/navlinks.py): the far
+area's lowest corner over the near one's highest more than 66, and then a ladder by the near area (within 40: where you get on;
+jail_rehab's floor under its cage wall, 200 off the cage ladder, was linked up to the cage) that spans the climb (its foot
+within 110 of the near floor, its top within 64 of the far one), the near area by a trigger_teleport or a
+trigger_push, a lift/door/platform/train/vehicle whose travel takes in both ends, water up to within 40 of the far floor
+with a solid face under its edge (PM_CheckWaterJump; not a deck on posts), a player's hull set down at each end standing
+within 63 of each other (the nav's heights off), or on ze_ maps (and learning with bot_ls_nav_boost) a boost up to 132.
+Anything else is `none`. navlinks.py also reports falls of more than 756 (a fall that kills from full health) by what
+catches them; those are reported, not taken out.
+
+Learned afresh on the PC (hidden native hlds, the zpclimb settings `bot_ls_nav_drop 1`, `bot_ls_nav_course 2`):
+| map (learn settings) | before the fix: links up nothing climbs / falls that kill | after (ls-120navfix) | learner's own check |
+|---|---|---|---|
+| zm_ice_attack3 (`bot_ls_nav_drop 1`, `bot_ls_nav_course 2`) | 140 / 0 | 0 / 0 | 0 |
+| zm_deko2 (same) | 1558 / 0 | 0 / 0 | 0 |
+| ze_mario_tower_lg (`bot_ls_nav_drop 450`, course 2, `bot_ls_mapio 1`) | 714 / 32 | 0 / 0 | 0 |
+| fun_allinone (course 2, mapio 1) | 440 / 1 | 0 / 0 | 0 |
+| deathrun_temple (deathrun course learning, the default) | 63 / 0 | 0 / 0 | 0 |
+| jail_rehab (mapio 1, no course learning) | 0 / 0 | 0 / 0, the nav byte for byte the same | 0 |
+
+Ends with no area at their own height (a body spot on a crate top with no area) still get the grid's area as before, but
+only where a body makes the move between those two areas as they stand (a crouch-jump up at most, the learner's own drop
+down, no further apart than the move and a step or two), and a course link up more than a crouch-jump is made only where a
+ladder, teleport, push or lift takes the body up (the body flood climbs ladders foot to top). Reached from the spawns by
+the nav's links, the impossible ones left out and the func_ladders joined as the game's nav ladders do: deko2 507 -> 515,
+ice_attack3 203 -> 206. Navs learn a little differently run to run (doors, breakables), so area counts differ by a few.
+
+**Live nav pack** (dl.lonerstrike.com/navs, 141 maps, every file's sha checked against list.json):
+| map | links up > 66 | nothing a player does | taken out | kept (measured: stands for a real move) | ZE boost (kept) | made by ladder/teleport/water/... (kept) | falls that kill, nothing catches (reported only) |
+|---|---|---|---|---|---|---|---|
+| blahhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
+| deathrun_crash_egypt | 0 | 0 | 0 | 0 | 0 | - | 0 |
+| deathrun_death | 0 | 0 | 0 | 0 | 0 | - | 0 |
+| deathrun_dojo | 18 | 0 | 0 | 0 | 0 | teleport 13, water 5 | 0 |
+| deathrun_jigsaw2 | 11 | 1 | 1 | 0 | 0 | mover 1, teleport 9 | 6 |
+| deathrun_starwars | 3 | 0 | 0 | 0 | 0 | teleport 3 | 0 |
+| deathrun_temple | 1 | 1 | 1 | 0 | 0 | - | 0 |
+| duhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
+| fun_allinone | 20 | 4 | 4 | 0 | 0 | teleport 16 | 0 |
+| huhhh | 1 | 0 | 0 | 0 | 0 | teleport 1 | 0 |
+| jail_healbrake | 3 | 0 | 0 | 0 | 0 | teleport 3 | 0 |
+| jail_rehab | 11 | 11 | 11 | 0 | 0 | - | 0 |
+| jb_oasis | 37 | 0 | 0 | 0 | 0 | ladder 1, teleport 36 | 0 |
+| jb_snow | 17 | 0 | 0 | 0 | 0 | teleport 17 | 0 |
+| ze_atix_apocalyptic_dp | 8 | 0 | 0 | 0 | 0 | ladder 8 | 56 |
+| ze_blackmesa_cave | 88 | 10 | 4 | 6 | 71 | ladder 7 | 0 |
+| ze_jurassicpark4 | 23 | 10 | 10 | 0 | 0 | ladder 2, mover 2, water 9 | 0 |
+| ze_keep_surviving_dp_v2 | 44 | 19 | 19 | 0 | 7 | water 18 | 0 |
+| ze_mario_tower_lg | 245 | 161 | 161 | 0 | 22 | ladder 43, mover 1, teleport 18 | 16 |
+| **141 maps (19 with any)** | 532 | 217 | **211** | 6 | 100 | | 78 |
+
+The other 122 maps have none. The 6 kept on ze_blackmesa_cave: its pool floor (area 2) lies under a func_wall slab (top 1104)
+the nav has almost no areas on (71 of 816 spots); 38 links drop into the pool area and these 6 climb out, and together they
+stand for walking across the slab. Taken out, the humans lasted 264 s a round against 357 - so they stay
+(scripts/navfix/keep/ze_blackmesa_cave.txt) until the slab gets areas of its own. In Zombie Escape the brain already cuts most
+of these at load (ZeCutClimbs, links up more than 132 a hull can't climb): jurassicpark4 14 cut at load before, 4 after - the
+same nav in play; mario 204 -> 49 (2 left by ZE's cut, #84 -> #3991/#3995, 176 up off a platform's edge, now out too);
+keep_surviving 14 -> 0 (5 left by ZE's cut now out). Outside ZE nothing cut them.
+
+**Measured** (PC, hidden native hlds 127.0.0.1 -nomaster sv_lan 1, timescale 2, brain ls-120navfix, the live nav against the
+cleaned one, same .lsv):
+Stuck = seconds a live bot meaning to go somewhere (Hunt, MoveTo, InvestigateNoise, ...) moved under 30 units in 5 s, per
+bot-minute, from the brain trace (scripts/navfix/stuck.py); "by the links" = the part within 250 of a taken-out link's foot.
+
+| map (mode, bots, minutes an arm) | live nav | cleaned |
+|---|---|---|
+| jail_rehab (Jailbreak, 12, 15) | stuck 9.8 / 10.5 s a bot-minute, by the links 1061 / 1114 s; prisoners won 1 of 8, 4 of 9 | 8.3, by the links 599 s; 3 of 8 |
+| deathrun_temple (Deathrun, 10, 15) | stuck 17.4 / 19.9; finishes 1 of 9, 1 of 8 | 24.3 / 21.4; 0 of 9, 0 of 8 |
+| deathrun_jigsaw2 (Deathrun, 10, 10; not a bot map since 1.0) | stuck 16.8; finishes 0 | 15.0; 0 |
+| fun_allinone (Fun, 10, 10) | stuck 6.3, by the links 36 s | 6.5, by the links 0 s |
+| ze_mario_tower_lg (ZE, 16, 25) | humans lasted 402 / 458 s a round; stuck 7.0 | 538 / 326; 8.2 |
+| ze_keep_surviving_dp_v2 (ZE, 16, 25) | lasted 428 | 460 |
+| ze_jurassicpark4 (ZE, 16, 25) | lasted 464 / 408; stuck 17.1 | 369 / 420; 22.3 |
+| ze_blackmesa_cave (ZE, 16, 25) | lasted 357 | 264 with its pool links out - kept (above) |
+
+No escapes in any ZE arm, live or cleaned (ZE.md's bar for these maps: mario 0/10, blackmesa about 1 in 30). How much is
+noise: jurassicpark4's two navs are the same nav in Zombie Escape (its load-time cut takes the same 10 links out of the live
+one), and its pairs still went 464 -> 369 and 408 -> 420 lasted, 17.1 -> 22.3 stuck. Temple's one link climbs out of a pit
+no link leads into (areas 454/33/39/453 at -480, only reached by falling in; 1-2 trace rows there per run, nobody stalled by
+it), so its spread is the same noise. jail_rehab is the clear one: the prisoners stood under the cage wall (MoveTo, "off the
+wall") taking the floor-to-cage links; with them out that time halved. An earlier cut that left 4 of them in (counted then as
+the cage ladder's, 200 off) did no better - why the ladder rule asks for the ladder by the near area.
+
+Every cleaned nav loads the map's unchanged .lsv (`map knowledge for <map> loaded`, all 8).
+
+Fresh learns of ze_blackmesa_cave with the fix: 0 links nothing climbs, 1950 areas walked to from the spawns against the
+live nav's 1197 - but its pool slab (a func_wall floor, top 1104) still gets next to no areas (44 of 816 spots), so the
+learned way over the pool is missing either way. Follow-up: why the learner leaves that slab bare (not the link fix).
+Falls that kill (78 in the live pack: ze_atix_apocalyptic_dp 56, mario 16, jigsaw2 6) are reported, not taken out; the learner
+no longer makes them (its check finds and takes out any).

@@ -1,0 +1,9 @@
+# ze_blackmesa_cave: area 2 is the pool floor under a func_wall slab (x 1302..1888, y -3853..-3020, top 1104) the nav has
+# almost no areas on (71 of 816 spots); 38 links drop into it and these 6 climb out - together they stand for walking across
+# the slab. Taken out, the humans lasted 264 s a round against 357 (ZE, 26 min each). Kept until the slab gets nav areas.
+2 350
+2 237
+2 351
+2 894
+2 280
+2 876
