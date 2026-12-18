@@ -10,6 +10,10 @@ GLIBCXX 3.4.15, CXXABI 1.3): cs-r4.so 834b32b6...65c1, 5.30.0.2518-dev. Both + p
 agent: the ZP 4.3 tehina no-hit fix is de44a0c2 (in). en server.json regenerated (i18n-rust --check passes now): 2e4844768.
 Round-4 gate run started ~05:35 on feat14 2e4844768: F:\ls-dev\c13\f14r4a.cmd (fixtures, gatesb, round-4 configs Chromium + WebKit,
 editor/skin sweep) and f14r4b.cmd (selftests, Practice check, stand-in nights; brain-r4).
+Chain A green after specr4-120 (bot-unsaved hobby label from B2, onboarding "AI Conversation Full" from B5, editor-compile-101's "Open the
+Test in Play log" from B12) -> 1b579763f. Chain B ran on the earlier plugins (its wait matched the last run's "G13A done" line in gatesb.log):
+rerun as f14r4b2.cmd. Practice's sfprac.py reads the builtin drills from <W>\repo (copied in). **Left out of the round-4 install (coordinator):
+B7, B11, careerflow3; B17 (r4b17-120 6e158ed51, ready 07:xx) merges after the install.**
 
 ## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
 **careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
