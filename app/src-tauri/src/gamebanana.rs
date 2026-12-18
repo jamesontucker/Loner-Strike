@@ -32,7 +32,7 @@ const PER_PAGE: i64 = 24;
 const MAX_DOWNLOAD: u64 = 1536 * 1024 * 1024;
 const USER_AGENT: &str = "LonerStrike/1.0 (local map browser)";
 const DOWNLOAD_HOSTS: &[&str] = &["gamebanana.com", "files.gamebanana.com"];
-/// Loner-Strike's own download server, where the era maps' backup copies are (`Mirrored`)
+/// Loner-Strike's own download server, where the era and surf maps' backup copies are (`Mirrored`)
 const MIRROR_HOSTS: &[&str] = &["dl.lonerstrike.com"];
 
 /// Where the store downloads from: GameBanana's API and file downloads, the hosts a GameBanana
@@ -59,7 +59,7 @@ impl Default for Sources {
     }
 }
 
-/// A GameBanana file Loner-Strike keeps a backup copy of: the era maps (catalog/funmaps.json, an
+/// A GameBanana file Loner-Strike keeps a backup copy of: the era and surf maps (catalog/funmaps.json, an
 /// entry with "mirror"). The copy is GameBanana's file unchanged, on Loner-Strike's download
 /// server, with a README crediting its authors. GameBanana comes first; the copy is used only
 /// when GameBanana can't send that file (down, unreachable, the file removed, or a different file
@@ -2521,17 +2521,18 @@ mod mirror_tests {
         let _ = std::fs::remove_dir_all(&root);
     }
 
-    /// The catalog the app is built with: every era map has its backup copy on dl.lonerstrike.com,
-    /// with a credit naming its author
+    /// The catalog the app is built with: every era map and both surf maps have their backup copy
+    /// on dl.lonerstrike.com, with a credit naming its author
     #[test]
     fn the_catalogs_backup_copies() {
         let m = mirrored_files();
         let mut names: Vec<&str> = m.iter().flat_map(|m| m.maps.iter().map(|s| s.as_str())).collect();
         names.sort();
-        assert_eq!(names, ["de_clan1_mill", "de_contra", "de_cpl_fire", "de_cpl_mill", "de_cpl_strike", "de_forge", "de_mirage", "de_russka", "de_tuscan"]);
+        assert_eq!(names, ["de_clan1_mill", "de_contra", "de_cpl_fire", "de_cpl_mill", "de_cpl_strike", "de_forge", "de_mirage", "de_russka", "de_tuscan", "surf_ski_2", "surf_water-run"]);
         for c in m {
-            assert_eq!(c.url, format!("https://dl.lonerstrike.com/maps/era/{}/{}", c.maps[0], c.file));
-            assert!(c.size > 1_000_000 && !c.by.is_empty() && !c.uploader.is_empty() && !c.license.is_empty(), "{c:?}");
+            let kind = if c.maps[0].starts_with("surf_") { "surf" } else { "era" };
+            assert_eq!(c.url, format!("https://dl.lonerstrike.com/maps/{kind}/{}/{}", c.maps[0], c.file));
+            assert!(c.size > 500_000 && !c.by.is_empty() && !c.uploader.is_empty() && !c.license.is_empty(), "{c:?}");
             assert!(!c.by.to_lowercase().contains("unknown"), "{}: every author named", c.maps[0]);
             let authors: Vec<&str> = c.credits.as_array().unwrap().iter().flat_map(|g| g["authors"].as_array().unwrap().iter().filter_map(|a| a["name"].as_str())).collect();
             for who in c.by.split(" and ") {

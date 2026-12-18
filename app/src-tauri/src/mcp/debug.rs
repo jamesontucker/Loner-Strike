@@ -22,7 +22,8 @@ fn server_only() -> Value {
 /// The bot brain's switches (ReGameDLL fork, cs_bot_ls.cpp / cs_bot_surf.cpp / creature.cpp).
 pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("bot_ls_trace", "0/1. Testing: twice a second every bot's state (task, enemy, goal, why, speed, aim, position, hp, weapon) goes to lstrace.csv in the server's folder; ls_mark adds notes. Read it with brain_trace_read."),
-    ("bot_ls_surf", "0 off, 1 the brain steers surf bots, 2 also reports every 10 s to the console (LSSURF <map>: floor, starts, lines kept, steering, landings...). Read with console_log filter LSSURF."),
+    ("bot_ls_surf", "0 off, 1 the brain steers surf bots, 2 also reports every 10 s to the console (LSSURF <map>: floor, starts, lines kept, steering, landings...), 3 also says what each surf bot does twice a second (LSSURFB <time> <bot> <W walking off | G/g standing | h the game's own bot walking (no way off) | L on a line | P hopping back onto it | S slow on a ramp, letting it run | R/A no line on a ramp / in the air> o <pos> v <velocity> g <on ground> line <at>/<of> off <units> move <n>). Read with console_log filter LSSURF. The lines it rides are kept in maps/<map>.lss (the nav pack has them for the surf maps setup brings)."),
+    ("bot_ls_surf_build", "0/1 (0). Testing: making the surf lines a map ships with (maps/<map>.lss) on a test server - explores four times as long with a bigger share of each frame, then saves over the file. Off, a server never writes over an .lss that's there."),
     ("bot_ls_surf_land", "0/1 (0). Landing-aware air control for surf bots. Off by default: side by side on surf_ski_2 it halved the long runs."),
     ("bot_ls_fight", "0/1 (1). Human-like fighting; 0 lets a mode's plugin drive the bots."),
     ("bot_ls_match", "0/1 (0). Disciplined match habits (5v5 match mode sets it)."),

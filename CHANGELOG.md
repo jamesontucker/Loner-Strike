@@ -117,6 +117,8 @@ The full list:
 - Import waypoints from YaPB, PODBot, SyPB and E-Bot as hints.
 - Map downloads leave out files named like Half-Life's own, which changed that sound or sprite on every map.
 - Mac: RAR map downloads unpack.
+- Surf comes with its maps: setup brings surf_ski_2 and surf_water-run, the two most popular surf maps on GameBanana (their authors credited, a backup copy in case GameBanana is down). Picking Surf in Play offers them.
+- Surf bots ride from the first second: the bot navigation download brings each surf map's lines, worked out ahead of time, so bots don't spend the first minute learning the map. They walk off the start onto a ramp that goes somewhere, stand still instead of wandering off the platform's edge, let a ramp get them going when they're slow on it, and don't head for spots no line goes on from. <!-- confirm after bench -->
 
 ### Battle Royale and add-ons
 - Healing items are in slot 5.

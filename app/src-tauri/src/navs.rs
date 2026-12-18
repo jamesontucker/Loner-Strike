@@ -368,6 +368,7 @@ fn copy_listing(
             // what the bot brain worked out from that nav goes with it, always: whatever
             // knowledge the server had was for the nav just replaced
             send_knowledge(nav, &dest_dir);
+            send_lines(nav, &dest_dir);
             // and its place names into the server's BotChatter.db, or the game drops any it doesn't list
             crate::tools::callouts::teach_server(&e.dir, &e.game, &nav.path);
         }
@@ -383,6 +384,8 @@ fn copy_listing(
             }
             let size = bsp_size(&game_dirs(&e.dir, &e.game), stem).or_else(|| bsp_size(&game_dirs(hl, &e.game), stem));
             let Some(nav) = pick(navs, &e.game, size) else { continue };
+            // (a surf map's lines: for the map, not the nav - whichever nav the server has)
+            send_lines(nav, &dest_dir);
             let Some((name, _)) = there.get(stem.as_str()) else { continue };
             // (the cheap check first: comparing navs reads both files, for every map; T-013)
             if !knowledge_due(nav, &dest_dir) || !same_file(&nav.path, &dest_dir.join(name)) {
@@ -441,6 +444,19 @@ fn send_knowledge(nav: &Nav, dest_dir: &Path) {
     let src = nav.path.with_extension("lsv");
     let Ok(modified) = std::fs::metadata(&src).and_then(|m| m.modified()) else { return };
     let _ = place(&src, &dest_dir.join(Path::new(&nav.file).with_extension("lsv")), modified);
+}
+
+/// A surf map's lines (<map>.lss, from the nav pack or worked out here by the bot brain) to the
+/// server: where it has none, or ours are newer. The brain reads them when the map starts and never
+/// writes over a file that's there, so they can go in whatever the server's playing (no wait).
+fn send_lines(nav: &Nav, dest_dir: &Path) {
+    let src = nav.path.with_extension("lss");
+    let Ok(modified) = std::fs::metadata(&src).and_then(|m| m.modified()) else { return };
+    let dest = dest_dir.join(Path::new(&nav.file).with_extension("lss"));
+    if std::fs::metadata(&dest).and_then(|m| m.modified()).is_ok_and(|theirs| theirs >= modified) {
+        return;
+    }
+    let _ = place(&src, &dest, modified);
 }
 
 /// Whether our knowledge should go next to our nav the server already has: where it has none,
@@ -1764,5 +1780,29 @@ mod tests {
         let t = summary(&[], &[("de_b".into(), "it took longer than 45 minutes.".into())], &[("de_c".into(), KNOWN.into())], false, 1);
         assert_eq!(t, "Couldn't learn de_b: it took longer than 45 minutes. Skipped de_c: bots know it already.");
         assert_eq!(names(&s(&["a", "b", "c", "d", "e"])), "a, b and 3 more");
+    }
+
+    /// A surf map's lines go to a server that has none or older ones, never over newer ones
+    #[test]
+    fn surf_lines_go_to_servers() {
+        let root = temp("navs-lss-");
+        let (maps, smaps) = (root.join("hl/cstrike/maps"), root.join("srv/cstrike/maps"));
+        write_at(&maps.join("surf_a.nav"), &nav_bytes(5, 100, 50), 2 * HOUR);
+        write_at(&maps.join("surf_a.lss"), b"pack lines", HOUR);
+        std::fs::create_dir_all(&smaps).unwrap();
+        let nav = Nav { path: maps.join("surf_a.nav"), file: "surf_a.nav".into(), game: "cstrike".into(), modified: SystemTime::now() - 2 * HOUR, bsp_size: Some(100) };
+        send_lines(&nav, &smaps);
+        assert_eq!(std::fs::read(smaps.join("surf_a.lss")).unwrap(), b"pack lines", "none there: ours go");
+        write_at(&smaps.join("surf_a.lss"), b"older", 3 * HOUR);
+        send_lines(&nav, &smaps);
+        assert_eq!(std::fs::read(smaps.join("surf_a.lss")).unwrap(), b"pack lines", "older ones replaced");
+        write_at(&smaps.join("surf_a.lss"), b"the server's own, newer", HOUR / 2);
+        send_lines(&nav, &smaps);
+        assert_eq!(std::fs::read(smaps.join("surf_a.lss")).unwrap(), b"the server's own, newer");
+        std::fs::remove_file(maps.join("surf_a.lss")).unwrap();
+        std::fs::remove_file(smaps.join("surf_a.lss")).unwrap();
+        send_lines(&nav, &smaps);
+        assert!(!smaps.join("surf_a.lss").exists(), "none here: nothing sent");
+        let _ = std::fs::remove_dir_all(&root);
     }
 }

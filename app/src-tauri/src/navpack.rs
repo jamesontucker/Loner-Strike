@@ -17,6 +17,12 @@
 //! wait six hours, so its servers started on maps without a nav. What came in goes to the servers
 //! running here at once (servers::send_new_navs), and the plugin loads a map again that had none.
 //!
+//! A surf map's entry also has the lines its bots ride (<map>.lss: where surfing gets you, flown
+//! robustly ahead of time by the bot brain on a test server, for these maps and Surf's physics).
+//! Those go in beside the pair, and on their own where the pair is there already; the brain reads
+//! them when the map starts (and never writes over them), so its bots surf on lines from the first
+//! second instead of after a minute of working them out.
+//!
 //! Undone (U3): every file the pack puts in a game is noted in the game's addons/loner-strike/
 //! navpack.json, and a nav the player had before Loner-Strike is copied aside first; removing
 //! Loner-Strike from the game (undo) puts those back and takes the rest away.
@@ -49,6 +55,9 @@ pub struct PackMap {
     /// though it has place names (ours do, on the stock maps; a hand-made one never matches)
     #[serde(default)]
     pub replaces: Vec<String>,
+    /// the surf lines for this map (<map>.lss), on surf maps; empty: none
+    #[serde(default)]
+    pub lss_sha256: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -66,6 +75,8 @@ pub enum Step {
     /// the pack's nav is there but its map knowledge is missing, unfinished or broken: only that
     /// goes in (the nav keeps its date, so it isn't sent to every server again)
     Knowledge,
+    /// the pair's there and whole, but not the pack's surf lines: only those go in
+    Lines,
 }
 
 /// A map knowledge file the brain finished (any version: the brain itself rebuilds one written
@@ -99,8 +110,20 @@ fn find(dir: &Path, stem: &str, ext: &str) -> Option<PathBuf> {
     })
 }
 
-/// What the pack would do for this map in this maps folder (None: nothing).
+/// What the pack would do for this map in this maps folder (None: nothing). A surf map's lines go
+/// in on their own too wherever the pair doesn't (they're for the map and its physics, not a nav:
+/// next to a hand-made nav as well).
 pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
+    pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && lines_due(maps_dir, m)).then_some(Step::Lines))
+}
+
+/// The map file there is the version the pack's files were made from
+fn bsp_matches(maps_dir: &Path, m: &PackMap) -> bool {
+    find(maps_dir, &m.map, "bsp").and_then(|p| std::fs::metadata(p).ok()).is_some_and(|md| md.len() == m.bsp)
+}
+
+/// What the pack would do with the nav and its map knowledge
+fn pair_step(maps_dir: &Path, m: &PackMap) -> Option<Step> {
     let bsp = find(maps_dir, &m.map, "bsp")?;
     // (only the exact version it was made from)
     if std::fs::metadata(&bsp).ok()?.len() != m.bsp {
@@ -125,6 +148,13 @@ pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
         Some(n) if n > 0 => None,
         _ => Some(Step::Replace),
     }
+}
+
+/// Whether the pack's surf lines should go in: it has some for this map and the map's .lss isn't
+/// them (missing, or lines the brain worked out here itself - the pack's are flown longer and
+/// checked; the brain never writes over a file that's there, so this happens once).
+fn lines_due(maps_dir: &Path, m: &PackMap) -> bool {
+    !m.lss_sha256.is_empty() && !find(maps_dir, &m.map, "lss").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| sha_hex(&x).eq_ignore_ascii_case(&m.lss_sha256))
 }
 
 /// How a pack file comes down: in parts (HTTP ranges), each part asked for with its own wait, so a
@@ -254,14 +284,27 @@ fn write_whole(dest: &Path, bytes: &[u8]) -> std::io::Result<()> {
 /// whether the game still has Loner-Strike (checked again just before writing, under PASS, so a
 /// removal running at the same time never leaves a file behind): Ok(false) when it doesn't.
 fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>, keep_going: &dyn Fn(&Path) -> bool) -> Result<bool, String> {
-    let nav = if *step == Step::Knowledge { Vec::new() } else { fetch(&format!("{FILE_BASE}{}.nav", m.map))? };
-    if *step != Step::Knowledge && sha_hex(&nav) != m.nav_sha256 {
+    let pair = matches!(step, Step::Add | Step::Replace);
+    let nav = if pair { fetch(&format!("{FILE_BASE}{}.nav", m.map))? } else { Vec::new() };
+    if pair && sha_hex(&nav) != m.nav_sha256 {
         return Err(format!("{}.nav didn't download whole", m.map));
     }
-    let lsv = fetch(&format!("{FILE_BASE}{}.lsv", m.map))?;
-    if sha_hex(&lsv) != m.lsv_sha256 {
+    let lsv = if *step == Step::Lines { Vec::new() } else { fetch(&format!("{FILE_BASE}{}.lsv", m.map))? };
+    if *step != Step::Lines && sha_hex(&lsv) != m.lsv_sha256 {
         return Err(format!("{}.lsv didn't download whole", m.map));
     }
+    // (a surf map's lines, with the pair or on their own. With the pair, lines that didn't come
+    // don't hold it up: the brain works lines out in-game meanwhile, and they're tried again next run)
+    let lss = if lines_due(maps_dir, m) {
+        match fetch(&format!("{FILE_BASE}{}.lss", m.map)) {
+            Ok(x) if sha_hex(&x).eq_ignore_ascii_case(&m.lss_sha256) => Some(x),
+            Ok(_) if *step == Step::Lines => return Err(format!("{}.lss didn't download whole", m.map)),
+            Err(e) if *step == Step::Lines => return Err(e),
+            _ => None,
+        }
+    } else {
+        None
+    };
     let _pass = PASS.lock().unwrap_or_else(|p| p.into_inner());
     if !keep_going(game_dir) {
         return Ok(false);
@@ -272,10 +315,18 @@ fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &d
     // (not while a server sync is copying navs: it would send half a pair)
     let _placing = crate::navs::PLACING.lock().unwrap_or_else(|p| p.into_inner());
     let mut ledger = Ledger::open(game_dir);
+    // (the lines first: the brain reads them when the map starts, and a nav coming in makes the plugin start it again)
+    if let Some(lss) = &lss {
+        let lss_dest = find(maps_dir, &m.map, "lss").unwrap_or_else(|| maps_dir.join(format!("{}.lss", m.map)));
+        ledger.note(game_dir, &lss_dest)?;
+        write_whole(&lss_dest, lss).map_err(|e| format!("couldn't save {}.lss ({e})", m.map))?;
+    }
     // (map knowledge first: a nav without its own knowledge would have the brain rebuild it)
-    ledger.note(game_dir, &lsv_dest)?;
-    write_whole(&lsv_dest, &lsv).map_err(|e| format!("couldn't save {}.lsv ({e})", m.map))?;
-    if *step != Step::Knowledge {
+    if *step != Step::Lines {
+        ledger.note(game_dir, &lsv_dest)?;
+        write_whole(&lsv_dest, &lsv).map_err(|e| format!("couldn't save {}.lsv ({e})", m.map))?;
+    }
+    if pair {
         ledger.note(game_dir, &nav_dest)?;
         write_whole(&nav_dest, &nav).map_err(|e| format!("couldn't save {}.nav ({e})", m.map))?;
     }
@@ -395,7 +446,7 @@ fn run_games(hl: &Path, games: &[&str], list: &PackList, fetch: &dyn Fn(&str) ->
             match install(&game_dir, &dir, m, &step, fetch, keep_going) {
                 Ok(true) => match step {
                     Step::Add => out.added.push(m.map.clone()),
-                    Step::Replace | Step::Knowledge => out.replaced.push(m.map.clone()),
+                    Step::Replace | Step::Knowledge | Step::Lines => out.replaced.push(m.map.clone()),
                 },
                 // (Loner-Strike was taken out of the game meanwhile: nothing more for it)
                 Ok(false) => break,
@@ -579,7 +630,7 @@ mod tests {
         let maps = hl.join("cstrike/maps");
         std::fs::write(maps.join("de_x.bsp"), vec![0u8; 500]).unwrap();
         let packed = nav(5, 500, 12);
-        let m = PackMap { map: "de_x".into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![] };
+        let m = PackMap { map: "de_x".into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new() };
         assert_eq!(step_for(&maps, &m), Some(Step::Add), "no nav yet");
         std::fs::write(maps.join("de_x.nav"), nav(5, 500, 0)).unwrap();
         assert_eq!(step_for(&maps, &m), Some(Step::Replace), "a learned nav without names");
@@ -667,7 +718,7 @@ mod tests {
         assert!(crate::setup::record::was_there_before(&game, "maps/de_z.nav"));
         assert!(!crate::setup::record::was_there_before(&game, "maps/de_y.nav"));
         let packed = nav(5, 300, 6);
-        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![] };
+        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() };
         let list = PackList { maps: vec![pair("de_y"), pair("de_z")] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
@@ -740,7 +791,7 @@ mod tests {
         removal.join().unwrap().unwrap();
         assert!(!game.join(crate::setup::record::RECORD_DIR).exists());
         let packed = nav(5, 300, 6);
-        let list = PackList { maps: vec![PackMap { map: "de_r".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![] }] };
+        let list = PackList { maps: vec![PackMap { map: "de_r".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() }] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
         assert_eq!(run_games(&hl, &["cstrike"], &list, &fetch, &set_up), Outcome::default());
@@ -883,7 +934,7 @@ mod tests {
         std::fs::write(maps.join("DE_Y.bsp"), vec![0u8; 300]).unwrap();
         set_up_here(&hl.join("cstrike"));
         let packed = nav(5, 300, 4);
-        let good = PackMap { map: "de_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![] };
+        let good = PackMap { map: "de_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: String::new() };
         let list = PackList { maps: vec![good.clone()] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"knowledge".to_vec() }) };
@@ -901,5 +952,72 @@ mod tests {
         assert_eq!(out.failed.len(), 1);
         assert!(find(&maps, "de_y", "nav").is_none() && find(&maps, "de_y", "lsv").is_none());
         let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// A surf map's lines: with the pair, then on their own (missing, or the brain's own from playing
+    /// here), checked like the pair, left alone once they're the pack's, next to a hand-made nav too,
+    /// and noted for undoing
+    #[test]
+    fn a_surf_maps_lines_come_with_it() {
+        let hl = dir("lines");
+        let maps = hl.join("cstrike/maps");
+        std::fs::write(maps.join("surf_y.bsp"), vec![0u8; 300]).unwrap();
+        set_up_here(&hl.join("cstrike"));
+        let packed = nav(5, 300, 0);
+        let m = PackMap { map: "surf_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: sha_hex(b"lines") };
+        let list = PackList { maps: vec![m.clone()] };
+        let p2 = packed.clone();
+        let fetch = move |url: &str| -> Result<Vec<u8>, String> {
+            Ok(if url.ends_with(".nav") { p2.clone() } else if url.ends_with(".lss") { b"lines".to_vec() } else { b"knowledge".to_vec() })
+        };
+        assert_eq!(run_with(&hl, &list, &fetch).added, vec!["surf_y".to_string()]);
+        assert_eq!(std::fs::read(maps.join("surf_y.lss")).unwrap(), b"lines");
+        assert_eq!(step_for(&maps, &m), None, "all there");
+        assert_eq!(run_with(&hl, &list, &fetch), Outcome::default());
+        // (the brain's own lines from playing here, before the pack had any: the pack's go in, only them)
+        std::fs::write(maps.join("surf_y.lss"), b"explored here").unwrap();
+        assert_eq!(step_for(&maps, &m), Some(Step::Lines));
+        let nav_before = std::fs::metadata(maps.join("surf_y.nav")).unwrap().modified().unwrap();
+        let only_lines = |url: &str| -> Result<Vec<u8>, String> { if url.ends_with(".lss") { Ok(b"lines".to_vec()) } else { Err("only the lines".into()) } };
+        assert_eq!(run_with(&hl, &list, &only_lines).replaced, vec!["surf_y".to_string()]);
+        assert_eq!(std::fs::read(maps.join("surf_y.lss")).unwrap(), b"lines");
+        assert_eq!(std::fs::metadata(maps.join("surf_y.nav")).unwrap().modified().unwrap(), nav_before, "the nav isn't touched");
+        // (a hand-made nav stays, the lines go in beside it)
+        std::fs::write(maps.join("surf_y.nav"), nav(5, 300, 6)).unwrap();
+        std::fs::remove_file(maps.join("surf_y.lss")).unwrap();
+        assert_eq!(step_for(&maps, &m), Some(Step::Lines));
+        // (a damaged download is refused, nothing written; another version of the map gets none)
+        let bad = |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".lss") { b"garbage".to_vec() } else { b"knowledge".to_vec() }) };
+        assert_eq!(run_with(&hl, &list, &bad).failed.len(), 1);
+        assert!(find(&maps, "surf_y", "lss").is_none());
+        // (with the pair, lines that don't come don't hold the pair up: they're tried again on their own)
+        let hl2 = dir("lines-missing");
+        let maps2 = hl2.join("cstrike/maps");
+        std::fs::write(maps2.join("surf_y.bsp"), vec![0u8; 300]).unwrap();
+        set_up_here(&hl2.join("cstrike"));
+        let p3 = packed.clone();
+        let no_lines = move |url: &str| -> Result<Vec<u8>, String> {
+            if url.ends_with(".lss") { Err("404".into()) } else { Ok(if url.ends_with(".nav") { p3.clone() } else { b"knowledge".to_vec() }) }
+        };
+        assert_eq!(run_with(&hl2, &list, &no_lines).added, vec!["surf_y".to_string()]);
+        assert!(find(&maps2, "surf_y", "nav").is_some() && find(&maps2, "surf_y", "lss").is_none());
+        assert_eq!(step_for(&maps2, &m), Some(Step::Lines));
+        assert_eq!(run_with(&hl2, &list, &no_lines).failed.len(), 1, "on their own, a missing file is a failure (tried again later)");
+        let _ = std::fs::remove_dir_all(&hl2);
+        assert_eq!(step_for(&maps, &PackMap { bsp: 301, ..m.clone() }), None);
+        // (an older list without lines: nothing about them)
+        assert_eq!(step_for(&maps, &PackMap { lss_sha256: String::new(), ..m.clone() }), None);
+        // (undone with the rest)
+        assert_eq!(run_with(&hl, &list, &fetch).replaced, vec!["surf_y".to_string()]);
+        assert!(undo(&hl.join("cstrike")).is_empty());
+        assert!(find(&maps, "surf_y", "lss").is_none(), "the pack's lines go when Loner-Strike does");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// The published list's entries read with or without surf lines (an older app reads a newer list too)
+    #[test]
+    fn reads_lists_with_and_without_lines() {
+        let l: PackList = serde_json::from_str(r#"{"maps": [{"map": "de_a", "bsp": 1, "nav_sha256": "a", "lsv_sha256": "b", "replaces": []}, {"map": "surf_b", "bsp": 2, "nav_sha256": "c", "lsv_sha256": "d", "replaces": [], "lss_sha256": "e"}]}"#).unwrap();
+        assert_eq!((l.maps[0].lss_sha256.as_str(), l.maps[1].lss_sha256.as_str()), ("", "e"));
     }
 }

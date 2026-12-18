@@ -109,6 +109,13 @@ So these maps stay playable if GameBanana is down or a file is removed, Loner-St
 | [de_mirage](https://gamebanana.com/mods/84487) (the 1.6 map) | BubkeZ; uploaded by Deuxbag | de_mirage.7z, 3,043,983 bytes, MD5 4affcc665fc85229fc81c05bc656b999 |
 | [de_contra](https://gamebanana.com/mods/83477) | Designed by Sov.Ps, built by SuperJer (superjer.com); thanks to team aznstyle, midway, alchemist and the GotFrag staff | 3,135,370 bytes, MD5 2656e4fc2ad34b9ddc96c291371416cb |
 
+Surf's maps, core content: Surf is a core mode, so setup gets the two most popular surf maps on GameBanana with the fun and popular maps, straight from GameBanana and unchanged. Loner-Strike adds only its own bot files for them (the nav pack: bot navigation, map knowledge and the surf lines bots ride). Both pages carry GameBanana's CC BY-NC-ND 4.0 license. Checked whole: every texture is in the .bsp or the game's own halflife.wad/cstrike.wad, the skies (office, cliff) and surf_water-run's sprite are in the game or the download. surf_water-run names four sounds of its own (pipewarp.wav, m_thanks.wav, kaboom.WAV, m_fall.wav) that its download never had: those moments are silent, as on any server that has the map. Each has a backup copy like the era maps', at `https://dl.lonerstrike.com/maps/surf/<map>/` (`maps/surf/README.txt` lists them), used only when GameBanana can't send that exact file.
+
+| Map | By (from the map's own text and the GameBanana page) | Download |
+|---|---|---|
+| [surf_ski_2](https://gamebanana.com/mods/95619) | Super Mario (the map's own sign: "Map made by Super Mario"); uploaded by supermario | surf_ski_4_2.rar, 873,944 bytes, MD5 c40dc3ffb643bc23696cfa74d356e4ae |
+| [surf_water-run](https://gamebanana.com/mods/95643) | Made by *Mario, designed by Nutz (the map's own text: "Map designed by Nutz and created by *Mario"); uploaded by natko | surf_water-run_2.zip, 804,019 bytes, MD5 fb2154455452c3b88fe458013a40f113 |
+
 ## From your own game
 Setup's music (Half-Life's menu theme and pieces of its soundtrack) and the app's button sounds are played from your own copy of Half-Life; Loner-Strike doesn't include them. The game and its files are Valve's.
 
