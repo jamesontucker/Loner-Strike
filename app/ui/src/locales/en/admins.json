@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Couldn't load the bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " A timed ban also ends if the server restarts.",
+    "timedBanKept": " It lasts through restarts and updates: Loner-Strike puts it back while it's open.",
     "ban": "Ban",
     "banned": "Banned",
     "banForMinutes_one": "Ban {{player}} for {{count}} minute? They're kicked if they're playing.",
@@ -124,13 +124,22 @@
     "unban": "Unban",
     "unbanning": "Unbanning…",
     "unban2": "Unban {{player}}?",
-    "nobodyIsBannedForGood": "Nobody is banned for good.",
-    "bansForASetTime": "Bans for a set time last until they run out or the server restarts, so they aren't listed here. To lift one early, restart the game or server.",
+    "nobodyIsBanned": "Nobody is banned.",
+    "timedBansListed": "Bans for a set time show the time left. A restart, an update or a crash doesn't end them: Loner-Strike puts them back while it's open.",
+    "leftMinutes_one": "{{count}} min left",
+    "leftMinutes_other": "{{count}} min left",
+    "leftHours_one": "{{count}} h left",
+    "leftHours_other": "{{count}} h left",
+    "leftDays_one": "{{count}} day left",
+    "leftDays_other": "{{count}} days left",
+    "byName": " · by {{name}}",
     "moderatorsBanForUpTo": " Moderators ban for up to a week; an Admin or the owner lifts bans for good.",
     "unbanned": "Unbanned"
   },
   "playerHistory": {
     "playerHistory": "Player history",
+    "bannedLeft": "Banned · {{left}}",
+    "unbanFirst": "Unban them first to give them a role.",
     "everyoneWhosJoinedNewestFirst": "Everyone who's joined, newest first.",
     "everyoneWhosJoinedNewestFirst2": "Everyone who's joined, newest first. Give someone a role, or ban them, in one click.",
     "makeAnOwnerOwnersCan": "Make {{name}} an owner? Owners can change server settings and run console commands.",

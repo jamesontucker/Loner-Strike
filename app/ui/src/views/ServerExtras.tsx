@@ -492,7 +492,7 @@ function Messages({ d, saveSettings, onShared, onDirty }: { d: Data; saveSetting
         <div className="setting">
           <span className="name"><Trans t={tr} k="serverExtras:messages.howOftenOneMessageEach" components={{ span: <span className="note" /> }} /></span>
           <div className="seg" role="group" aria-label={tr("serverExtras:messages.howOften")}>
-            {MINUTES.map((m) => (
+            {(MINUTES.includes(ads.minutes) ? MINUTES : [...MINUTES, ads.minutes].sort((a, b) => a - b)).map((m) => (
               <button key={m} type="button" aria-pressed={ads.minutes === m} disabled={busy(xk("ads:minutes"))} onClick={() => pick("minutes", { minutes: m }, tr("serverExtras:messages.savingHowOftenMessagesShow"))}>{tr("serverExtras:messages.min", { minutes: m })}</button>
             ))}
           </div>
@@ -795,7 +795,7 @@ function DailyRestartSection({ sched, send, panel }: { sched: NonNullable<Data["
       {panel ? (
         <>
           <h3>{tr("serverExtras:dailyRestartSection.dailyRestart")}</h3>
-          <p className="muted measure">{RESTART_NOTE()}</p>
+          <p className="muted small-note measure">{RESTART_NOTE()}</p>
         </>
       ) : (
         <SectionHead title={tr("serverExtras:dailyRestartSection.dailyRestart")} note={RESTART_NOTE()} />

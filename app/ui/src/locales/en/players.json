@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "An Admin or the owner can lift it under Moderation, Bans.",
     "liftYou": "You can lift it under Moderation, Bans.",
-    "timed": "A timed ban also ends if the game or server restarts."
+    "timedKept": "It lasts through restarts and updates: Loner-Strike puts it back while it's open."
   },
   "banning": "Banning…",
   "bringing": "Bringing…",

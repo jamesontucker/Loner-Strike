@@ -1,6 +1,6 @@
 {
   "admins": {
-    "bansForASetTime": "Bans for a set time need the game running. A permanent ban works any time.",
+    "alreadyBannedForGood": "They're already banned for good. Unban them first to ban them for a set time.",
     "couldntRead": "Couldn't read {{kind}} ({{reason}}).",
     "couldntReadTheServersUsers": "Couldn't read the server's users.ini ({{reason}}).",
     "couldntSaveTheAdminList": "Couldn't save the admin list ({{reason}}).",

@@ -26,7 +26,7 @@ import { QuickBar } from "./views/QuickBar";
 import { Sounds } from "./views/Sounds";
 import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage } from "./views/Settings";
 import { Welcome } from "./views/Welcome";
-import { isYourGamePage, YourGame } from "./views/YourGame";
+import { isYourGamePage, whoOn, YourGame } from "./views/YourGame";
 import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
@@ -575,7 +575,7 @@ function Shell() {
     />
   );
   // what the folded hubs say (hubStatus below)
-  const status = hubStatus({ t, last: hubLast, localOnline, myPlayers, servers: servers?.servers ?? [], attention, careers: careersQ.data?.careers });
+  const status = hubStatus({ t, last: hubLast, localOnline, servers: servers?.servers ?? [], attention, careers: careersQ.data?.careers });
 
   return (
     <div className="shell">
@@ -954,7 +954,7 @@ function ServersNav({ servers, section, openId, pill, onOverview, onNew, onOpen,
 /** What each folded hub says under its name, and its pill: Career's week and clan (and who waits
  *  in the Locker room), Play's game going, Host's servers running, and the page Create or
  *  Library reopens on. */
-function hubStatus({ t, last, localOnline, myPlayers, servers, attention, careers }: { t: T; last: Partial<Record<string, string>>; localOnline: Online | null; myPlayers: number; servers: ServerInfo[]; attention: Partial<Record<Section, { n: number; why: string }>>; careers?: CareerSummary[] }): HubStatus {
+function hubStatus({ t, last, localOnline, servers, attention, careers }: { t: T; last: Partial<Record<string, string>>; localOnline: Online | null; servers: ServerInfo[]; attention: Partial<Record<Section, { n: number; why: string }>>; careers?: CareerSummary[] }): HubStatus {
   const lastLabel = (hub: string, first: string) => {
     const k = last[hub]?.split("@")[0];
     return k && k !== first ? pageOf(k)?.label() : undefined;
@@ -978,7 +978,7 @@ function hubStatus({ t, last, localOnline, myPlayers, servers, attention, career
       pill: count(waiting, t("hint.lockerRoom", { count: waiting })),
     },
     play: {
-      hint: localOnline ? t("hint.playing", { map: localOnline.state.map, count: myPlayers }) : lastLabel("play", "play"),
+      hint: localOnline ? t("hint.playing", { map: localOnline.state.map, who: whoOn(localOnline.state.humans, localOnline.state.bots) }) : lastLabel("play", "play"),
       dot: localOnline ? "on" : undefined,
     },
     host: {

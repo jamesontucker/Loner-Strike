@@ -827,6 +827,7 @@ fn what_agents_may_do_with_each_route() {
     for (m, p, b) in [
         ("POST", "/api/servers/abc/delete", none.clone()), ("POST", "/api/servers/abc/stop", none.clone()), ("POST", "/api/servers/abc/restart", none.clone()),
         ("POST", "/api/servers/abc/join", json!({"restart": true})), ("POST", "/api/admins/kick", json!({"uid": 7})), ("POST", "/api/admins/ban", json!({"id": "STEAM_0:1:12345"})),
+        ("POST", "/api/admins/unban", json!({"kind": "id", "value": "STEAM_0:1:12345"})),
         ("POST", "/api/gb/uninstall", none.clone()), ("POST", "/api/gb/install", none.clone()), ("POST", "/api/app/launch", json!({"map": "de_dust2"})),
         ("POST", "/api/app/storage/clear", none.clone()), ("POST", "/api/tools/demos/delete", none.clone()), ("POST", "/api/tools/plugins/delete", none.clone()),
         ("POST", "/api/tools/editor/prefabs/delete", none.clone()), ("POST", "/api/tools/community/register", none.clone()), ("POST", "/api/tools/community/report", none.clone()), ("POST", "/api/tools/community/publish/de_x", none.clone()),
@@ -840,9 +841,12 @@ fn what_agents_may_do_with_each_route() {
         assert!(asks(m, p, b.clone()), "{m} {p} {b} -> {:?}", policy(m, p, &b));
     }
     // a kick or ban that doesn't say whom has nothing to ask about: refused
-    for p in ["/api/admins/kick", "/api/admins/ban"] {
+    for p in ["/api/admins/kick", "/api/admins/ban", "/api/admins/unban"] {
         assert!(matches!(policy("POST", p, &none), Policy::UserOnly(_)), "{p}");
     }
+    // the ban list (timed bans with their minutes left too) is a plain read
+    assert_eq!(policy("GET", "/api/admins", &none), Policy::Read);
+    assert_eq!(policy("GET", "/api/admins/bans", &none), Policy::Read);
     // plain changes and reads
     assert!(matches!(policy("POST", "/api/cmd", &json!({"cmd": "gm_map", "args": ["de_dust2"]})), Policy::Ask(_)), "people may be playing");
     assert_eq!(policy("POST", "/api/cmd", &json!({"cmd": "gm_bots", "args": ["count", "4"]})), Policy::Change);
@@ -1945,6 +1949,12 @@ async fn roles_and_imports_ask_naming_the_target() {
     let q = said_of("/api/admins/person", json!({"role": "admin", "id": "  steam_0:1:5 ", "was": " steam_0:1:6", "name": format!("{}STEAM_0:1:9", " ".repeat(90))}));
     assert_eq!(q, "give the role admin to \"STEAM_0:1:9\", STEAM_0:1:5 in place of STEAM_0:1:6");
     assert_eq!(said_of("/api/admins/ban", json!({"id": " steam_0:1:5", "minutes": 9999999})), "ban a player: STEAM_0:1:5 for 525600 minutes");
+    // lifting one says whose: the SteamID or address exactly as the route reads it
+    assert!(said_of("/api/admins/unban", json!({"kind": "id", "value": " STEAM_0:1:5 "})).starts_with("lift a ban (for good or for a set time): SteamID STEAM_0:1:5"));
+    assert!(said_of("/api/admins/unban", json!({"kind": "ip", "value": "1.2.3.4"})).starts_with("lift a ban: IP address 1.2.3.4"));
+    for b in [json!({"kind": "id", "value": "STEAM_ID_LAN"}), json!({"kind": "ip", "value": "STEAM_0:1:5"}), json!({"kind": "x", "value": "1.2.3.4"}), json!({"value": "STEAM_0:1:5"})] {
+        assert!(matches!(routes::policy("POST", "/api/admins/unban", &b), routes::Policy::UserOnly(_)), "{b}");
+    }
     for b in [json!({"id": "STEAM_0:1:5", "minutes": "0"}), json!({"id": "STEAM_0:1:5", "minutes": -1}), json!({"id": "x"}), json!({})] {
         assert!(matches!(routes::policy("POST", "/api/admins/ban", &b), routes::Policy::UserOnly(_)), "{b}");
     }
