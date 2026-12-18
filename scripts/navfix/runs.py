@@ -9,7 +9,7 @@ for a in sys.argv[1:]:
     if a.startswith('--pairs='):
         m, f = a[8:].split('=', 1)
         pairs[m] = {tuple(map(int, l.split())) for l in open(f) if l.strip()}
-print('| run | minutes | rounds | CT / T wins | ZE humans / zombies won, escapes | world deaths | stuck cuts (on taken-out links) | bots still 30 s+ (lines) |')
+print('| run | minutes | rounds | CT / T wins | ZE humans / zombies won, escapes, humans lasted (mean s) | world deaths | stuck cuts (on taken-out links) | bots still 30 s+ (lines) |')
 print('|---|---|---|---|---|---|---|---|')
 for d in args:
     txt = ''
@@ -24,8 +24,10 @@ for d in args:
     ct = len(re.findall(r'Team "CT" triggered "', txt)); tt = len(re.findall(r'Team "TERRORIST" triggered "', txt))
     zh = len(re.findall(r'ze: round over, humans win', txt)); zz = len(re.findall(r'ze: round over, zombies win', txt))
     esc = len(re.findall(r'ze: the escape went off', txt))
+    lasted = [int(x) for x in re.findall(r'ze: round over, .*? (\d+) s in', txt)]
+    last = ', %.0f' % (sum(lasted) / len(lasted)) if lasted else ''
     world = len(re.findall(r'committed suicide with "(world|worldspawn|trigger_hurt)"', txt)) + len(re.findall(r'killed .* with "(trigger_hurt|world)"', txt))
     cuts = re.findall(r'ls_stuck_cut (\d+) (\d+)', txt)
     on = sum(1 for a, b in cuts if (int(a), int(b)) in pairs.get(mp, set()))
     still = len(re.findall(r'ls_stuck_still', txt))
-    print('| %s | %.0f | %d | %d / %d | %d / %d, %d | %d | %d (%d) | %d |' % (lab, mins, rounds, ct, tt, zh, zz, esc, world, len(cuts), on, still))
+    print('| %s | %.0f | %d | %d / %d | %d / %d, %d%s | %d | %d (%d) | %d |' % (lab, mins, rounds, ct, tt, zh, zz, esc, last, world, len(cuts), on, still))

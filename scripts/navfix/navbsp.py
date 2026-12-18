@@ -92,7 +92,7 @@ class Bsp:
         return self.leafs[-(n + 1)] if -(n + 1) < len(self.leafs) else -2
 
     def hull_solid(self, p, hull=1, model=0):
-        # player hull point test (hull 1 standing 32x32x72, 3 crouched 32x32x36): True if a player's centre can't be there
+        # player hull point test (hull 1 standing 32x32x72, 3 crouched 32x32x36): True if a player's center can't be there
         n = self.models[model]['heads'][hull]
         while n >= 0:
             pl, c0, c1 = self.clip[n]
@@ -102,7 +102,7 @@ class Bsp:
 
     def hull_floor(self, x, y, ztop, zbot, hull=1, step=1.0):
         # the feet height a player's hull comes to rest at dropping straight down from ztop (feet) to zbot: None if it
-        # starts in solid or falls through. Hull 1's centre is 36 over the feet, hull 3's 18
+        # starts in solid or falls through. Hull 1's center is 36 over the feet, hull 3's 18
         off = 36.0 if hull == 1 else 18.0
         z = ztop
         if self.hull_solid((x, y, z + off), hull): return None
@@ -114,7 +114,7 @@ class Bsp:
         return None
 
     def hull_clear_line(self, a, b, hull=1, step=4.0):
-        # a player's hull moved along a straight line (centres) touches nothing solid
+        # a player's hull moved along a straight line (centers) touches nothing solid
         dist = math.dist(a, b); n = max(1, int(dist / step))
         for i in range(n + 1):
             t = i / n

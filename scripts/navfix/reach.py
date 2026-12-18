@@ -15,8 +15,9 @@ for p in sys.argv[2:]:
     for e in bsp.ents:
         if e.get('classname') == 'func_ladder' and bsp.ent_box(e):
             lo, hi = bsp.ent_box(e)
-            by = [a['id'] for a in A.values() if a['lo'][0] - 32 <= hi[0] and lo[0] <= a['hi'][0] + 32 and a['lo'][1] - 32 <= hi[1]
-                  and lo[1] <= a['hi'][1] + 32 and lo[2] - 48 <= max(a['zs']) and min(a['zs']) <= hi[2] + 16]
+            # (the game's BuildLadders takes the area at the ladder's foot and the ones off its top, a step or two out)
+            by = [a['id'] for a in A.values() if a['lo'][0] - 64 <= hi[0] and lo[0] <= a['hi'][0] + 64 and a['lo'][1] - 64 <= hi[1]
+                  and lo[1] <= a['hi'][1] + 64 and lo[2] - 64 <= max(a['zs']) and min(a['zs']) <= hi[2] + 64]
             for i in by: lad.setdefault(i, set()).update(by)
     seen = set(); st = []
     for s in spawns:

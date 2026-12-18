@@ -38,6 +38,9 @@ def movers(bsp):
         if not box: continue
         lo, hi = list(box[0]), list(box[1])
         size = [hi[k] - lo[k] for k in range(3)]
+        # (a crusher carries nobody: ze_mario_tower_lg's 'trampa_mario', a func_door with dmg 9999, stood beside learned links
+        # 760 up)
+        if float(e.get('dmg', 0) or 0) >= 100: continue
         if cls in ('func_door', 'func_door_rotating'):
             ang = [float(x) for x in e.get('angles', '0 0 0').split()[:3]] if e.get('angles') else [0, float(e.get('angle', 0) or 0), 0]
             if cls == 'func_door_rotating':
@@ -150,10 +153,10 @@ def classify(navp, bspp, ze=None):
             fa_ = fa if fa is not None else za; fb_ = fb if fb is not None else zb
             rec['hull_rise'] = round(fb_ - fa_)
             kind = None
-            # (a ladder by either end that spans the climb: its foot within a player's reach over the near area's floor (a standing hull is 72 tall, and a jump), its top near the far one's -
+            # (a ladder by the near area - where you get on it - that spans the climb (jail_rehab's floor under its cage wall, 200 off the cage ladder, was linked up to the cage; the game's own nav ladders, built at load, take the bots up a ladder anyway): its foot within a player's reach over the near area's floor (a standing hull is 72 tall, and a jump), its top near the far one's -
             # not a ladder that starts at the far floor and goes on up, zm_deko2's at (-2130 -708), which a learned link
             # 312 up from the floor under that floor stood beside)
-            if any((touches(a, l, 40) or touches(b, l, 40)) and l[0][2] <= max(a['zs']) + 110 and l[1][2] >= min(b['zs']) - 64 for l in boxes['func_ladder']): kind = 'ladder'
+            if any(touches(a, l, 40) and l[0][2] <= max(a['zs']) + 110 and l[1][2] >= min(b['zs']) - 64 for l in boxes['func_ladder']): kind = 'ladder'
             elif any(touches(a, t) for t in boxes['trigger_teleport']): kind = 'teleport'
             elif any(touches(a, t) for t in boxes['trigger_push']): kind = 'push'
             else:
