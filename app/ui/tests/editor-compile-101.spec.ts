@@ -238,7 +238,7 @@ test("the map's last compile and playtest: errors shown, and the full logs open"
   await expect(box).toContainText("Last Test in Play: stopped 4 min ago.");
   await shot(page, "08-last-logs", "[data-testid=compile-last]");
   await box.getByRole("button", { name: "Open the full log" }).click();
-  await box.getByRole("button", { name: "Open the playtest log" }).click();
+  await box.getByRole("button", { name: "Open the Test in Play log" }).click();
   await expect.poll(() => calls.filter((c) => c.name === "open").map((c) => c.body)).toEqual([{ map: "qa_room", which: "compile" }, { map: "qa_room", which: "playtest" }]);
 });
 
