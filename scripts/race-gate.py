@@ -11,7 +11,8 @@ does at 10 bots, with room for a bad round; see M-004 in the 2.0 smoke audit):
   --min-rounds 1       rounds with bots in them (a run shorter than one race says nothing: fails)
   --min-finish-rounds 0.5   share of rounds in which at least one bot finished
   --min-median 0.5     the median bot's share of the course reached, over every bot-round
-  --min-finishers 0.2  share of bot-rounds that finished (gm_race_wait 30 ends the round 30 s after the winner)
+  --min-finishers 0.1  share of bot-rounds that finished (gm_race_wait 30 ends the round 30 s after the winner, and
+                       he/ka_kart-race's own finish kills everyone 7 s after the winner: one finisher a round there)
 Only bots count (STEAM ids of people are left out). --json prints the numbers as one JSON line too.
 """
 import argparse, glob, json, os, re, statistics, sys
@@ -52,7 +53,7 @@ def main():
     ap.add_argument('--min-rounds', type=int, default=1)
     ap.add_argument('--min-finish-rounds', type=float, default=0.5)
     ap.add_argument('--min-median', type=float, default=0.5)
-    ap.add_argument("--min-finishers", type=float, default=0.2)
+    ap.add_argument("--min-finishers", type=float, default=0.1)
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--quiet', action='store_true', help='summary only')
     a = ap.parse_args()
