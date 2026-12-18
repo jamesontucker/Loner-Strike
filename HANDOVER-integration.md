@@ -53,6 +53,50 @@ Branch **r4b3-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b3), cod
 - Shared botchat.rs (B2): I touched only GROUPS/group_id (new, above read_shipped), read_shipped's one group line, modes(), the
   modes field in known() and status(), and tests (greet.group, the new label test). PC: S:\ls-agents\r4b3 keeps only scripts,
   logs and shots (target and checkout deleted).
+## smokefix-120 + brain ls-120prac (all-modes smoke fixes agent, 2026-12-18 04:00-05:10): ready to merge, nothing installed or pushed
+App **smokefix-120** off feat14-120 6800ef33f (worktree ~/loner-strike-smokefix), code commit **97d85998d**. Brain **ls-120prac fad99146** off
+ls-120feat14 131ede29 (worktree ~/regamedll-prac; only cs_bot_manager.cpp, cs_bot_ls_api.cpp, cs_bot.h - nothing in cs_bot_ls_zombie.cpp, so it
+merges cleanly beside ls-120r4zp). Builds (~/loner-strike-bench/prac/ + SHA256SUMS): **Windows brain-prac.dll D07A9373A958** (PC
+S:\ls-agents\smokefix\sfbrain.cmd, MSBuild Release Win32 v143 /m:1 CL_MPCount=2, slot3, RGDONE 0; pdb 2D288FB6CCB8), **Linux cs-prac.so
+E0A2DED5E93E** (bench ~/smokefix-prac/bldprac.sh = bldsof14.sh's debian:11-slim Docker steps, glibc_test rc 0, 5.30.0.2513-dev).
+- **1. Practice's brain commands were refused (serious).** Cause: the brain's ls_cmd KeyValue dispatcher (LsDirectKeyValue) had its own
+  copy of the brain's command names (BOT_CMDS), apart from the list AddServerCommands registers and the FStrEq chain ServerCommand runs;
+  that copy never got ls_prac. So with ls_cmd_direct 1 every ls_brain_now("ls_prac ...") in gm_practice (break, open, preview, trail,
+  mark, goto, place, plant, clear, tap, nospread, pen, ev, rethrow, back, show) was turned down as "not a brain command", and ls_cmd.inc
+  dropped it (said once per map per plugin). rcon/console worked because they go through the engine's command table.
+  **Brain fix:** one table, g_LsBotCommands {name, handler} in cs_bot_manager.cpp (13 commands: ls_bot ls_plan ls_prac ls_dr ls_drace
+  ls_air ls_ride ls_io ls_mode ls_weapon ls_sj ls_mark ls_light); AddServerCommands registers from it, ServerCommand runs from it
+  (LsFindBotCommand, case-insensitive like the engine), LsDirectKeyValue takes exactly it (+ ls_creature, ls_veh as before). They can't
+  drift again. **Audit** of every ls_brain_now in plugins/scripting and mods/ (gm_practice, gm_botapi, gm_botbuild, gm_tactics' ask(),
+  gm_trail, gm_components, gm_jail, hns hidenseek + hns_bot_stealth): ls_bot, ls_plan, ls_creature, ls_light, ls_prac. ls_prac was the
+  only one missing; nothing else broken. **ls_cmd.inc:** a refusal "not a brain command" (a brain that has the command but an older ls_cmd)
+  now falls back to server_cmd (runs next frame, returns false = no answer now; a command nobody registered gets the engine's Unknown
+  command, loud), other refusals (map changing, busy, ...) are not queued (a queued command could land on the next map). Every refusal
+  is logged once per command (first two words) and reason, not once per map. Pairing: feat14 brain + new plugins = practice works via
+  the queue (task_ev/rethrow answers need the new brain); new brain + old plugins = works (ls_prac taken directly).
+- **2. Pistols/Deagle/AWP/Scoutz let map guns through.** pistols.cfg, deagle.cfg, awp.cfg, scoutz.cfg now set
+  mp_weapons_allow_map_placed 0 (knife/grenadewar already did; every other mode in configs/gamemodes and mods/ checked: GunGame blocks
+  pickups itself, hns/kreedz/paintball/soccerjam/basebuilder set 0, jailbreak/br/fun want 1). **gamemodes.sma** (apply_weapons ->
+  apply_weapon_limit and new hooks; nothing else touched): g_WeapAllow = what the gm_weapons preset allows (same sets as its amx_restrict
+  lines; knife + C4 always); a preset also forces mp_weapons_allow_map_placed 0 (put back when the menu picks All; apply_all resets the
+  flag since base.cfg sets it again); Ham_Touch armoury_entity (cs_get_armoury_type) and weaponbox (m_rgpPlayerItems 34+, m_pNext 42)
+  blocked for a disallowed gun; Ham_Item_AddToPlayer post on every weapon class -> task_weapcheck strips anything outside the preset
+  (game_player_equip, a plugin's give); Pistols Only gives the side's pistol back if the equip left none.
+- **Tests (PC, my own hlds copy S:\ls-agents\smokefix\srv of F:\ls-smoke4\srv, 127.0.0.1:27611 -nomaster +sv_lan 1, below normal,
+  hidden, stand-in PracTester as the person; runner S:\ls-agents\smokefix\run\sfprac.py):** plugins amxxpc 1.10: all 41 (plugins/ +
+  gungame, hns x2, shero, basebuilder, gm_simrec) build, only the 3 old warnings (gungame, hidenseek, superheromodnvault).
+  New brain + new plugins: grenades drill on de_inferno via prac_do/chat: break *74 -> brk dead=1 ("break ok"), preview on, trail 20,
+  mark ok, goto ok, show ok (T bot threw lineup 5029, "shown"), prac_do #bot rethrow -> "rethrow ok flash", back -> "back ok flash
+  run", clear, ev polled every tick (serial climbing, land/shown events); de_nuke door *60 "open ok", held open after a doorclose;
+  retake de_dust2 "plant ok" + Planted_The_Bomb; prefire de_dust2 long "place ok" x7. **AMXX logs: no [ls_cmd] lines, no errors.**
+  fy_pool_day, 10 bots, kills by weapon from the closed HL logs: **Pistols usp 15 / glock18 8 / knife 9; Deagle deagle 40; AWP awp 9;
+  Scoutz scout 32** (was 24 of 33 rifles), mp_weapons_allow_map_placed 0 in all four.
+  **Pairings:** feat14 brain 9AA193FE90D4 + new plugins: every ls_prac call logged once ("didn't take ... queued to the console
+  instead"), and it still works through the queue (show ok, rethrow ok, back ok, break ok, preview/trail/mark); new brain + feat14's
+  gm_practice/gamemodes (D760879A9E4E / 1251A0629377): show ok, rethrow ok flash, back ok flash run, no [ls_cmd] lines.
+  The server copy and build clones are deleted; scripts, logs and the compiled .amxx stay in S:\ls-agents\smokefix.
+- **For integration:** merge ls-120prac fad99146 with ls-120r4zp (different files) and build once; ship the brain together with these
+  plugins (old brain + new plugins is safe, just no ev/rethrow answers).
 ## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
 Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
 no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.

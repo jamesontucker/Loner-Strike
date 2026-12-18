@@ -14,10 +14,14 @@
  *                                          ls_cmd channel: the game DLL's KeyValue entry).
  *                                          true: it ran, its answer is in the cvar it writes
  *                                          (ls_bot_q, ls_plan_ev, ls_creature_last).
- *                                          false: no answer now - a brain without ls_cmd
- *                                          (it's queued instead, so it still happens), or
- *                                          the brain turned it down (ls_cmd_err says why:
- *                                          the map changing, a call from inside another...)
+ *                                          false: no answer now - a brain without ls_cmd, or
+ *                                          a brain whose ls_cmd doesn't take that command
+ *                                          ("not a brain command": the feat14 brain and older
+ *                                          turned ls_prac down): it's queued instead, so it
+ *                                          still happens. Or the brain turned it down for now
+ *                                          (ls_cmd_err says why: the map changing, a call from
+ *                                          inside another...). Every refusal is logged, once
+ *                                          per command and reason.
  *   ls_apply_cfg(path)                     a .cfg's cvars set now, its other commands queued
  *                                          (the engine runs them at the next frame's start)
  *
@@ -68,6 +72,30 @@ stock bool:ls_brain_direct()
 	return p && get_pcvar_num(p) >= 1
 }
 
+// A refusal, logged once per command (its first two words: "ls_prac rethrow") and reason, so one
+// refused command can't hide another. (A refusal while the map changes is expected, not a fault.)
+stock ls_cmd_said(const cmd[], const why[], bool:queued)
+{
+	// (the ones said so far, each on its own line: "\nls_prac ev|not a brain command\n...")
+	static said[1536]
+	new key[128], w1[32], w2[32]
+	new pos = argparse(cmd, 0, w1, charsmax(w1))
+	if (pos >= 0)
+		argparse(cmd, pos, w2, charsmax(w2))
+	formatex(key, charsmax(key), "^n%s %s|%s^n", w1, w2, why)
+	if (contain(said, key) >= 0)
+		return
+	if (!said[0] || strlen(said) + strlen(key) >= charsmax(said))
+		copy(said, charsmax(said), "^n")
+	add(said, charsmax(said), key[1])
+	new shown[128]
+	ls_cmd_shown(cmd, shown, charsmax(shown))
+	if (queued)
+		log_amx("[ls_cmd] the brain's ls_cmd didn't take ^"%s^" (%s): queued to the console instead, so it runs with no answer now (an older brain)", shown, why)
+	else
+		log_amx("[ls_cmd] the brain didn't take ^"%s^": %s", shown, why)
+}
+
 stock bool:ls_brain_now(const fmt[], any:...)
 {
 	static cmd[512]
@@ -97,18 +125,19 @@ stock bool:ls_brain_now(const fmt[], any:...)
 	free_kvd(kvd)
 	if (!ran)
 	{
-		// (said once per map per plugin: a refusal while the map changes is expected, not a fault)
-		static said
-		if (!said)
-		{
-			said = 1
-			new why[96]
-			get_cvar_string("ls_cmd_err", why, charsmax(why))
-			log_amx("[ls_cmd] the brain didn't take ^"%s^": %s", cmd, why)
-		}
+		new why[96]
+		get_cvar_string("ls_cmd_err", why, charsmax(why))
+		// a brain that has the command but whose ls_cmd doesn't route it (a brain from before the
+		// one list of its commands): the console still runs it, one frame later, with no answer now.
+		// A command no brain has gets the engine's "Unknown command" there, not silence.
+		new bool:queued = equal(why, "not a brain command", 19) != 0
+		if (queued)
+			server_cmd("%s", cmd)
+		ls_cmd_said(cmd, why, queued)
 	}
 	return ran
 }
+
 
 // One command of a .cfg line (no ; in it): a cvar with a value is set now, an exec is
 // followed (a few deep), anything else is queued
