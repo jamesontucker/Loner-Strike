@@ -2468,7 +2468,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1797489841,
+    "now": 1797608649,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -2720,6 +2720,9 @@
     "full"
   ],
   "live": null,
+  "locker": {
+    "pending": []
+  },
   "money": {
     "costs": {
       "chipIn": 2,
@@ -3162,7 +3165,11 @@
     "cap_mb": 500,
     "count": 0,
     "keep": 10,
-    "mb": 0.0
+    "mb": 0.0,
+    "others": {
+      "count": 0,
+      "mb": 0.0
+    }
   },
   "regions": [
     "us",
@@ -3522,7 +3529,10 @@
   },
   "worlds": {
     "cost": 160,
+    "cup": "Night Bus Cup",
     "holds": null,
+    "how": null,
+    "instead": null,
     "lan": null,
     "pool": [
       "de_dust2",
@@ -3532,7 +3542,9 @@
       "de_aztec"
     ],
     "qualified": false,
-    "waitingField": false
+    "top": "Night Bus Invite",
+    "waitingField": false,
+    "waitingSure": null
   },
   "you_pos": "anchor"
 }

@@ -1,9 +1,5 @@
 {
   "career": {
-    "asked": {
-      "dues": 3,
-      "late": 5
-    },
     "calendar": 1,
     "clan": {
       "colors": [
@@ -21,13 +17,55 @@
     "created": 1765000000,
     "cup": {
       "entry": 5,
-      "id": "c325",
-      "name": "Double Door Cup",
-      "offered": 325,
+      "id": "c322",
+      "name": "Respawn Weekend Open",
+      "offered": 322,
       "prize": 30,
-      "state": "offer"
+      "state": "skipped"
     },
-    "cupLast": 325,
+    "cupLast": 322,
+    "deck": {
+      "chat:entryCount": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "chat:leagueSchedule": {
+        "season": "2004-spring",
+        "week": 324
+      },
+      "chat:nameChange": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "chat:pugAfter": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "flashThanks": {
+        "season": "2004-spring",
+        "week": 323
+      },
+      "late": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "ringerNeeded": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "shoutcastOffer": {
+        "season": "2004-spring",
+        "week": 325
+      },
+      "ventHostGone": {
+        "season": "2004-spring",
+        "week": 322
+      },
+      "ventVsTeamspeak": {
+        "season": "2004-spring",
+        "week": 324
+      }
+    },
     "events": [],
     "fate": {
       "broke": 0,
@@ -891,6 +929,9 @@
       }
     ],
     "length": "normal",
+    "living": {
+      "bad": 322
+    },
     "looks": [
       {
         "args": {
@@ -993,45 +1034,155 @@
       },
       {
         "args": {
+          "g": "m",
+          "name": "eXo",
+          "nextVs": "Loud Antennas",
+          "vsId": "p7"
+        },
+        "chan": "t5",
+        "key": "lockerroom:ev.ringerNeeded.say.0",
+        "n": 15,
+        "night": "w1",
+        "who": "t5"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "eXo",
+          "nextVs": "Loud Antennas",
+          "vsId": "p7"
+        },
+        "chan": "t5",
+        "key": "lockerroom:ev.ringerNeeded.say.1",
+        "n": 16,
+        "night": "w1",
+        "who": "t5"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "eXo",
+          "nextVs": "Loud Antennas",
+          "vsId": "p7"
+        },
+        "chan": "t5",
+        "key": "lockerroom:ev.ringerNeeded.say.2",
+        "n": 17,
+        "night": "w1",
+        "who": "t5"
+      },
+      {
+        "args": {
           "entry": 5,
           "name": "Respawn Weekend Open",
           "prize": 30
         },
         "chan": "#clan",
         "key": "more.irc.cupOffer",
-        "n": 15,
+        "n": 24,
         "night": "",
         "who": "*"
       },
       {
         "args": {
-          "name": "k3bab"
+          "g": "m",
+          "league": "Night Bus Premier",
+          "name": "",
+          "vsId": "p5"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.leagueSchedule.0",
+        "n": 46,
+        "night": "w3",
+        "who": "*"
+      },
+      {
+        "args": {
+          "g": "m",
+          "league": "Night Bus Premier",
+          "name": "admin_Grim",
+          "vsId": "p5"
+        },
+        "chan": "#league",
+        "key": "lockerroom:chat.leagueSchedule.1",
+        "n": 47,
+        "night": "w3",
+        "who": "admin_Grim"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "k3bab",
+          "vsId": "p4"
         },
         "chan": "t1",
         "key": "events.late.say.0",
-        "n": 42,
+        "n": 58,
         "night": "w4",
         "who": "t1"
       },
       {
         "args": {
-          "name": "k3bab"
+          "g": "m",
+          "name": "k3bab",
+          "vsId": "p4"
         },
         "chan": "t1",
         "key": "events.late.say.1",
-        "n": 43,
+        "n": 59,
         "night": "w4",
         "who": "t1"
       },
       {
         "args": {
-          "name": "k3bab"
+          "g": "m",
+          "name": "k3bab",
+          "vsId": "p4"
         },
         "chan": "t1",
         "key": "events.late.say.2",
-        "n": 44,
+        "n": 60,
         "night": "w4",
         "who": "t1"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Quiet Ghosts",
+          "vsId": "p4"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.0",
+        "n": 61,
+        "night": "w4",
+        "who": "caster_rob"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Quiet Ghosts",
+          "vsId": "p4"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.1",
+        "n": 62,
+        "night": "w4",
+        "who": "caster_rob"
+      },
+      {
+        "args": {
+          "g": "m",
+          "name": "caster_rob",
+          "nextVs": "Quiet Ghosts",
+          "vsId": "p4"
+        },
+        "chan": "caster_rob",
+        "key": "lockerroom:ev.shoutcastOffer.say.2",
+        "n": 63,
+        "night": "w4",
+        "who": "caster_rob"
       },
       {
         "args": {
@@ -1039,19 +1190,7 @@
         },
         "chan": "#clan",
         "key": "worldView.irc.cupIn",
-        "n": 45,
-        "night": "",
-        "who": "*"
-      },
-      {
-        "args": {
-          "entry": 5,
-          "name": "Double Door Cup",
-          "prize": 30
-        },
-        "chan": "#clan",
-        "key": "more.irc.cupOffer",
-        "n": 46,
+        "n": 66,
         "night": "",
         "who": "*"
       }
@@ -2009,7 +2148,7 @@
       }
     ],
     "pace": "own",
-    "played": 1797489841,
+    "played": 1797608649,
     "players": [
       {
         "age": 23,
@@ -9032,7 +9171,7 @@
     "lost": null,
     "minute": 1170,
     "noShows": 0,
-    "now": 1797489841,
+    "now": 1797608649,
     "openEarly": 900,
     "pace": "own",
     "vacationDays": 0,
@@ -9310,6 +9449,9 @@
     "full"
   ],
   "live": null,
+  "locker": {
+    "pending": []
+  },
   "money": {
     "costs": {
       "chipIn": 2,
@@ -9429,11 +9571,11 @@
     "cups": {
       "cup": {
         "entry": 5,
-        "id": "c325",
-        "name": "Double Door Cup",
-        "offered": 325,
+        "id": "c322",
+        "name": "Respawn Weekend Open",
+        "offered": 322,
         "prize": 30,
-        "state": "offer"
+        "state": "skipped"
       },
       "entry": 5,
       "every": 3,
@@ -11155,7 +11297,11 @@
     "cap_mb": 500,
     "count": 0,
     "keep": 10,
-    "mb": 0.0
+    "mb": 0.0,
+    "others": {
+      "count": 0,
+      "mb": 0.0
+    }
   },
   "regions": [
     "us",
@@ -11371,11 +11517,14 @@
             "b": "wna3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048576,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -11389,11 +11538,14 @@
             "b": "wna4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048577,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               8,
@@ -11470,11 +11622,14 @@
             "b": "wsa3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_inferno",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048584,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -11488,11 +11643,14 @@
             "b": "wsa4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048585,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -11569,11 +11727,14 @@
             "b": "own",
             "goesOn": 0,
             "how": "",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": true,
             "note": "",
             "q": 1048592,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": null,
             "stage": "semi",
@@ -11584,11 +11745,14 @@
             "b": "i4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048593,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -11665,11 +11829,14 @@
             "b": "wee2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048600,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -11683,11 +11850,14 @@
             "b": "wee4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048601,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               12,
@@ -11764,11 +11934,14 @@
             "b": "wf5",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cpl_mill",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048608,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -11782,11 +11955,14 @@
             "b": "was2",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_aztec",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048609,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -11863,11 +12039,14 @@
             "b": "wme1",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048616,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               4,
@@ -11881,11 +12060,14 @@
             "b": "wme3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_dust2",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048617,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -11962,11 +12144,14 @@
             "b": "woc3",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_cbble",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048624,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               11,
@@ -11980,11 +12165,14 @@
             "b": "woc4",
             "goesOn": 0,
             "how": "quick",
+            "keep": false,
             "map": "de_train",
+            "match": null,
             "mine": false,
             "note": "",
             "q": 1048625,
             "queued": false,
+            "recording": null,
             "running": false,
             "score": [
               13,
@@ -12504,7 +12692,10 @@
   },
   "worlds": {
     "cost": 160,
+    "cup": "Night Bus Cup",
     "holds": null,
+    "how": null,
+    "instead": null,
     "lan": null,
     "pool": [
       "de_dust2",
@@ -12514,7 +12705,9 @@
       "de_aztec"
     ],
     "qualified": false,
-    "waitingField": false
+    "top": "Night Bus Invite",
+    "waitingField": false,
+    "waitingSure": null
   },
   "you_pos": "anchor"
 }
