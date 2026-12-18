@@ -106,7 +106,7 @@ export function Players({ data, refresh }: { data: Online; refresh: () => void }
   const ban = async (p: Player, minutes: number) => {
     const id = p.steamid!;
     const how = BANS.find(([m]) => m === minutes)?.[1] ?? "forever";
-    const more = minutes ? t("banNote.timed") : isSharedId(targetKey()) ? t("banNote.lift") : t("banNote.liftYou");
+    const more = minutes ? t("banNote.timedKept") : isSharedId(targetKey()) ? t("banNote.lift") : t("banNote.liftYou");
     if (!(await ask(t(`banAsk.${how}`, { name: p.name, more }), { ok: t("ban"), danger: true }))) return;
     once(adminKey(`ban:${id}`), async () => {
       if (!(await sendAdmin("/api/admins/ban", { id, minutes }))) return;

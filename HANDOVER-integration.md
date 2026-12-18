@@ -9,6 +9,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 drop careerflow2's `watching` ref and `watchesOther`.
 **After careerflow2 merges (from r4b9):** MatchNight.tsx's sys line `rulesLine(n)` (about line 124) becomes `rulesLine(n, c)`.
 **Gates (from r4b12):** add `python3 scripts/i18n-keys-check.py` to the i18n checks; run editor-compile-101, community-maps, coverage-map, parity.
+**From r4b16:** `i18n-rust --check` already fails on feat14 for the career region keys (pre-existing; check and fix in the gate run).
 ## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
 Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
 no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
@@ -224,6 +225,45 @@ Branch **r4b5-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b5). Fin
   fallback only), coach/Reviews.tsx, BotSprays.tsx, en bots/botfriends/coach.json (own keys), app-fakes.ts, site/docs.html (one li), specs.
   No routes, no plugins. Other languages keep the old smartchat/tier strings until translations.
 
+## r4b16-120 (review r4 batch B16 "Host and servers", 2026-12-18 02:57-03:55): ready to merge, nothing installed or pushed
+Branch **r4b16-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b16; PC S:\ls-agents\r4b16: repo, target seed, shots; mine,
+can go after the merge). REVIEW-2.0-r4.md U-036 (decision as recommended), U-104..U-109. **U-103 skipped on purpose** (wording left
+unchanged, the owner decides; server.json:1538 / friends.json untouched).
+- **U-036 timed bans** (admins.rs): the engine keeps `banid <min>` only in memory, so a restart (daily, update, crash) let the griefer back.
+  Now api_ban with minutes > 0 keeps `{id, until, by}` in <data>/timed_bans.json (by = the shared-control helper's name, empty = owner),
+  works with the game stopped too (it's applied when it's up), and refuses a timed ban for someone banned for good (it would shorten it:
+  "admins.alreadyBannedForGood"). A ban for good or an Unban drops the entry. **admins::keep_timed_bans** (main.rs, one thread): every
+  15 s for the player's own game and servers here, every 60 s for Linux servers (SSH), for each game with a timed_bans.json: drop expired,
+  ask `listid`, send `banid <ceil minutes left> <id> kick` for the ones the game doesn't list (never for an ID banned for good). The file
+  lock is held only for the file, not across RCON. listing()/api_bans list them as bans with `left` (minutes) and `by`.
+  UI (Admins.tsx): Bans shows "47 h left · by pocket_aces" with Unban; footnote and the ban questions (Admins, Players.tsx banNote.timedKept,
+  Community.tsx moderation:useBan.timedBanKept) say it lasts through restarts and updates while Loner-Strike is open.
+  **MCP:** GET /api/admins and /api/admins/bans stay plain reads (asserted); POST /api/admins/unban moved from CHANGES to **Ask**
+  ("lift a ban (for good or for a set time): SteamID ..." / "lift a ban: IP address ..."; bad kind/value UserOnly), SHOWN/NOT_SHOWN lines.
+- **U-104** Player history: Unban (shared useUnbanAsk, posts the real {kind, value}) for a banned player (not for Moderators); Give a role
+  disabled while banned ("Unban them first..."); badge "Banned · 47 h left" for timed ones.
+- **U-105** Chat messages "How often": a saved interval that isn't one of the six buttons gets its own button, picked.
+- **U-106** Your game: "Hosting de_dust2 · Classic · 1 person + 9 bots of 16", "Who's on (1 person)" (nav who.*, whoOn in YourGame.tsx);
+  sidebar Play hint names the people only ("de_dust2 · 1 person": with bots it truncated in the sidebar).
+- **U-107** "FastDL" -> fast downloads (community.json mapsGameModeStudioAlt, skins.json sharingNote + :196 note); Community content shows
+  "Game mode" with "Its id on the server: ctf" as tooltip, and the "map" fallback translated.
+- **U-108** stopped server: Modes says to pick the mode here or in "Start in" and shows the modes as buttons (setStartMode, same pick as
+  the header), Start the server below them; Rules/Effects/Add-ons: "These settings are read from the running server. Start it to see and
+  change them."; Bots adds "It starts with the bots it had last time (a new server starts with 9)." (START_BOTS). Players keeps the old line.
+- **U-109** Health: Backup, Daily restart (panel) and Repair lead lines are `muted small-note` like Updates/Crashes/Security.
+- Files: admins.rs, main.rs (1 line), mcp/routes.rs, mcp/tests.rs, App.tsx (hubStatus play hint only), Admins.tsx, Players.tsx (1 line),
+  Community.tsx (1 line), ServerExtras.tsx, Servers.tsx, YourGame.tsx, tools/community/ServerContent.tsx, styles.css (1 line), locales en
+  admins/community/moderation/nav/players/server (admins.alreadyBannedForGood only)/servers/skins, tests/host-r4b16.spec.ts, bots.config.ts.
+  Note: `i18n-rust.py --check` already fails on feat14 (career region keys not regenerated); I added only my key by hand.
+- **Tests (PC S:\ls-agents\r4b16, slot1/slot2, -j 2, below normal):** admins:: **15/15** (new timed_bans_outlast_a_restart,
+  timed_bans_are_kept_and_listed), mcp:: **89 passed** (unban Ask + reads asserted), **mcp_route_coverage passes**. tsc 0 on the tip.
+  Playwright tests/host-r4b16.spec.ts (bots.config, fake app): **Chromium large+small 14/14, WebKit 7/7** (bots-webkit.config).
+  Shots looked at: ~/loner-strike-bench/r4b16-shots (bans with time left, history Unban, stopped Modes picks, your game, health,
+  community content, chat interval; 1440 and 1024). us-english-check and i18n-check clean. Full cargo not run (integration's gate).
+- **Open:** timed bans come back only while the app is open (a Linux server restarted with the app closed gets them when it opens).
+  Bans typed in the game console (banid/amx_ban with a time, incl. Moderators' console bans) and ones through a Linux server's
+  ls-control aren't tracked. Unrelated, seen while reading: apply_bans/copy_bans send ";"-joined RCON lines, which reload()'s comment
+  says the server console doesn't split (only matters for a running game; the files are right).
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.

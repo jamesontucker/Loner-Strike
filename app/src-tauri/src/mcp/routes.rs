@@ -912,6 +912,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/admins/remove", &[]),
     ("/api/admins/kick", &["reason"]),
     ("/api/admins/ban", &[]),
+    ("/api/admins/unban", &[]),
     ("/api/app/direct", &["on"]),
     ("/api/app/game", &["hl", "game"]),
     ("/api/app/launch", &["map", "mode", "bots", "menu", "restart", "settings", "lang"]),
@@ -1099,6 +1100,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/cards/os-share", &["x", "y"], "where the sheet opens in the window"),
     ("/api/cards/copy", &["data", "size", "show_name", "images"], "the card's words are in the question's own words (card_question); its size and the name switch add none; a picture is refused"),
     ("/api/admins/ban", &["id", "minutes"], "in the question's own words"),
+    ("/api/admins/unban", &["kind", "value"], "in the question's own words"),
     ("/api/admins/kick", &["uid"], "in the question's own words, with the player's name"),
     ("/api/admins/person", &["id", "name", "role", "was"], "in the question's own words"),
     ("/api/admins/remove", &["id"], "in the question's own words"),
@@ -2120,6 +2122,15 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         };
         return Policy::Ask(format!("ban a player: {id} {}", if mins == 0 { "for good".to_string() } else { format!("for {mins} minutes") }));
     }
+    if route == "/api/admins/unban" {
+        // as the route reads it (admins.rs api_unban): lets someone back in, so the person says yes
+        let value = b("value").and_then(Value::as_str).map(str::trim).unwrap_or("");
+        return match b("kind").and_then(Value::as_str) {
+            Some("id") if crate::admins::valid_playerid(value) => Policy::Ask(format!("lift a ban (for good or for a set time): SteamID {value}")),
+            Some("ip") if value.parse::<std::net::Ipv4Addr>().is_ok() => Policy::Ask(format!("lift a ban: IP address {value}")),
+            _ => Policy::UserOnly("kind is \"id\" (value: the SteamID) or \"ip\" (value: the IP address), as GET /api/admins lists the bans.".into()),
+        };
+    }
     if route == "/api/cmd" {
         let cmd = b("cmd").and_then(Value::as_str).unwrap_or("");
         let args: Vec<&str> = b("args").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
@@ -2244,7 +2255,6 @@ pub const CHANGES: &[&str] = &[
     "/api/cards/render",
     "/api/cards/save",
     "/api/admins/settings",
-    "/api/admins/unban",
     "/api/app/prefs",
     "/api/app/saved-settings",
     "/api/app/saved-settings/addon",

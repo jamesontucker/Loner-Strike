@@ -18,7 +18,7 @@
   "sharedFile": "Saved the skin file. Anyone with Loner-Strike can open it in Skin Studio.",
   "openFile": "Open a skin file",
   "imported": "Added the skin to your skins.",
-  "sharingNote": "Save a skin as a file to send, or Publish it to Community. A server shows skins to its players only if it sends the models (Send to my server; FastDL helps).",
+  "sharingNote": "Save a skin as a file to send, or Publish it to Community. A server shows skins to its players only if it sends the models (Send to my server; fast downloads help).",
   "preview": "Preview",
   "weapon": "Weapon or model",
   "stockWeapons": "Game weapons",
@@ -193,7 +193,7 @@
     "removing": "Taking off…",
     "sent": "Sent to {{server}}. It loads from the next map.",
     "removed": "Taken off {{server}} from the next map.",
-    "note": "On a server the skin goes in under its own name. Players download it when they join (and from FastDL when it's set up). A weapon skin is for everyone; a player model is worn only by its own class (a GIGN skin by GIGN players).",
+    "note": "On a server the skin goes in under its own name. Players download it when they join (faster with fast downloads, when they're set up). A weapon skin is for everyone; a player model is worn only by its own class (a GIGN skin by GIGN players).",
     "menu": "Send to my server…",
     "czOnly": "Condition Zero class",
     "czOnlyWhy": "This server runs Counter-Strike 1.6, where nobody plays this Condition Zero class."

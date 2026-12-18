@@ -33,6 +33,12 @@ let lastPeople: YgTab = "players";
 const GAME_LINKS: Section[] = ["play", "bots", "match", "fun", "addons", "extras", "friends"];
 const LIBRARY_LINKS: Section[] = ["maps", "mods", "skins", "sounds", "more"];
 
+/** "3 people + 6 bots": people and bots counted apart, so no line mixes them into one number */
+export function whoOn(humans: number, bots: number): string {
+  const people = tr("nav:who.people", { count: humans });
+  return bots > 0 ? tr("nav:who.both", { people, bots: tr("nav:who.bots", { count: bots }) }) : people;
+}
+
 export function YourGame({ section, online, gameName, reports, modsOutdated, players, children }: {
   section: Section;
   online: Online | null;
@@ -102,7 +108,7 @@ export function YourGame({ section, online, gameName, reports, modsOutdated, pla
   const st = online?.state;
   const mode = st ? online!.modes.find((m) => m.id === st.mode) : undefined;
   const stateLine = st
-    ? t("yourGamePage.hosting", { map: st.map, mode: mode ? modeName(mode) : st.mode, count: st.humans + st.bots, max: st.maxplayers })
+    ? t("yourGamePage.hosting", { map: st.map, mode: mode ? modeName(mode) : st.mode, who: whoOn(st.humans, st.bots), max: st.maxplayers })
     : t("yourGamePage.notHosting");
 
   const linkRows = (ids: Section[]) => (
