@@ -1059,7 +1059,7 @@ fn editor_extras_routes_and_tools() {
     for (m, p) in [("GET", "/api/tools/editor/portals"), ("GET", "/api/tools/editor/view"), ("GET", "/api/tools/editor/animated"), ("GET", "/api/tools/editor/background/0123456789abcdef")] {
         assert_eq!(routes::policy(m, p, &json!({})), routes::Policy::Read, "{m} {p}");
     }
-    for p in ["/api/tools/editor/background", "/api/tools/editor/view", "/api/tools/editor/portals/load", "/api/tools/editor/export-other"] {
+    for p in ["/api/tools/editor/background", "/api/tools/editor/background-upload", "/api/tools/editor/view", "/api/tools/editor/portals/load", "/api/tools/editor/export-other"] {
         assert_eq!(routes::policy("POST", p, &json!({})), routes::Policy::Change, "{p}");
     }
     // (forgetting the portals asks, as the leak line's clear does)

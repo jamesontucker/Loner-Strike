@@ -306,6 +306,28 @@ pub async fn call(ctx: &Ctx, method: Method, path: &str, target: Option<&str>, b
             None => Body::empty(),
         })
         .map_err(|_| err("Couldn't make that request."))?;
+    answer(ctx, req).await
+}
+
+/// U-003: a file sent to a route as it is (a background picture), the way the page sends one:
+/// no base64 on the way in, so the route's own size cap is the file's.
+pub(super) async fn post_bytes(ctx: &Ctx, path: &str, bytes: Vec<u8>) -> Done {
+    let req = Request::builder()
+        .method(Method::POST)
+        .uri(path)
+        .header(header::HOST, &ctx.host)
+        .header("x-panel", "1")
+        .header(header::CONTENT_TYPE, "application/octet-stream")
+        .header(header::CONTENT_LENGTH, bytes.len())
+        .header(crate::share::AGENT_HEADER, "1")
+        .extension(crate::server::InProcess)
+        .body(Body::from(bytes))
+        .map_err(|_| err("Couldn't make that request."))?;
+    answer(ctx, req).await
+}
+
+/// A route's answer, as an agent gets it (JSON, a picture, or the route's error).
+async fn answer(ctx: &Ctx, req: Request<Body>) -> Done {
     let res = ctx.app.clone().oneshot(req).await.map_err(|_| err("The app didn't answer."))?;
     let status = res.status();
     let bytes = axum::body::to_bytes(res.into_body(), 512 << 20).await.map_err(|_| err("The app's answer was too big."))?;

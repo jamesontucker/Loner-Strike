@@ -308,10 +308,26 @@ export async function getMeshes(docId: number | null, since: number | null): Pro
 
 // ---- 2.0 (editor extras): backgrounds, portals, view settings, animated textures, export ----
 
-export type PortalsReply = { loaded: boolean; shown?: boolean; file?: string; from?: "compile" | "file"; leafs?: number; count?: number; portals?: number[][]; cancelled?: boolean };
+export type PortalsReply = { loaded: boolean; shown?: boolean; file?: string; from?: "compile" | "file"; map?: string; leafs?: number; count?: number; portals?: number[][]; cancelled?: boolean };
 export const backgroundUrl = (key: string) => `${E}/background/${encodeURIComponent(key)}`;
-export const setBackground = (body: { view: FlatViewId; action: "load" | "set" | "remove"; data?: string; name?: string; scale?: number; offset?: [number, number]; opacity?: number; visible?: boolean }) =>
-  post<{ changed?: boolean; backgrounds?: Background[]; state?: DocState; cancelled?: boolean }>(`${E}/background`, body);
+export type BackgroundReply = { changed?: boolean; backgrounds?: Background[]; state?: DocState; cancelled?: boolean };
+export const setBackground = (body: { view: FlatViewId; action: "load" | "set" | "remove"; scale?: number; offset?: [number, number]; opacity?: number; visible?: boolean }) => post<BackgroundReply>(`${E}/background`, body);
+/** The biggest picture file the app takes (MAX_PICTURE_FILE). */
+export const MAX_PICTURE_BYTES = 32 << 20;
+/** U-003: a picture file sent as it is (no base64: a 20 MB photo is 20 MB), one undo step. */
+export async function uploadBackground(view: FlatViewId, file: Blob, name: string): Promise<BackgroundReply & Err> {
+  try {
+    const r = await fetch(`${E}/background-upload?view=${encodeURIComponent(view)}&name=${encodeURIComponent(name)}`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/octet-stream", "X-Panel": "1" },
+      body: file,
+    });
+    return (await r.json()) as BackgroundReply & Err;
+  } catch {
+    return { error: tr("common:errors.unreachable") };
+  }
+}
 export const getPortals = () => getJson<PortalsReply>(`${E}/portals`);
 export const loadPortals = () => post<PortalsReply>(`${E}/portals/load`);
 export const clearPortals = () => post<PortalsReply>(`${E}/portals/clear`);

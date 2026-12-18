@@ -8,8 +8,8 @@ import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { ROOT_ROTATION, type Vec3 } from "../viewer/coords";
 import { DialogSection, EditorDialog, Field } from "./EditorDialog";
-import { backgroundUrl, type Background, type FlatViewId } from "./editorApi";
-import { editBackground, fileToBase64, useExtras } from "./extrasStore";
+import { backgroundUrl, MAX_PICTURE_BYTES, type Background, type FlatViewId } from "./editorApi";
+import { editBackground, useExtras } from "./extrasStore";
 import { flatAxes } from "./FlatHandles";
 import { useEditor } from "./store";
 import { tr } from "../../../i18n";
@@ -90,7 +90,9 @@ export function BackgroundDialog() {
   return <BackgroundEditor onClose={() => useExtras.getState().set({ bgOpen: false })} />;
 }
 
-function NumberField({ label, hint, value, onCommit, step, min, max, testid }: { label: string; hint?: string; value: number; onCommit: (n: number) => void; step: number; min?: number; max?: number; testid: string }) {
+/** `inputMin`: the spinner's own floor, when it isn't `min` (U-073: steps count from it, so a
+ *  scale's 0.01 floor would make 1 step to 1.01; the field still refuses below `min`). */
+function NumberField({ label, hint, value, onCommit, step, min, max, inputMin, testid }: { label: string; hint?: string; value: number; onCommit: (n: number) => void; step: number; min?: number; max?: number; inputMin?: number; testid: string }) {
   const [text, setText] = useState(String(value));
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => setText(String(Math.round(value * 1000) / 1000)), [value]);
@@ -109,7 +111,7 @@ function NumberField({ label, hint, value, onCommit, step, min, max, testid }: {
           type="number"
           inputMode="decimal"
           step={step}
-          min={min}
+          min={inputMin ?? min}
           max={max}
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -152,11 +154,16 @@ function BackgroundEditor({ onClose }: { onClose: () => void }) {
   };
   const pick = async (f: File | undefined) => {
     if (!f) return;
-    setBusy("load");
     setError(null);
+    // (said at once: a picture over the app's limit isn't sent at all)
+    if (f.size > MAX_PICTURE_BYTES) {
+      setError(tr("editor:extras.bg.tooBig", { size: Math.round(f.size / (1 << 20)) }));
+      if (file.current) file.current.value = "";
+      return;
+    }
+    setBusy("load");
     try {
-      const data = await fileToBase64(f);
-      const r = await editBackground({ view, action: "load", data, name: f.name });
+      const r = await editBackground({ view, action: "load" }, f);
       if (r.error) setError(r.error);
     } catch {
       setError(tr("editor:extras.bg.couldntRead"));
@@ -206,7 +213,7 @@ function BackgroundEditor({ onClose }: { onClose: () => void }) {
             <img className="bg-thumb" src={backgroundUrl(bg.picture)} alt="" style={{ maxWidth: "100%", maxHeight: 140, objectFit: "contain", opacity: bg.visible ? 1 : 0.4 }} />
           </DialogSection>
           <DialogSection cols={2}>
-            <NumberField label={tr("editor:extras.bg.scale")} hint={tr("editor:extras.bg.scaleHint")} value={bg.scale} step={0.25} min={0.01} max={64} testid="bg-scale" onCommit={(n) => set({ scale: n })} />
+            <NumberField label={tr("editor:extras.bg.scale")} hint={tr("editor:extras.bg.scaleHint")} value={bg.scale} step={0.25} min={0.01} inputMin={0} max={64} testid="bg-scale" onCommit={(n) => set({ scale: n })} />
             <Field label={tr("editor:extras.bg.opacity")} hint={tr("editor:extras.bg.opacityHint")}>
               {(id) => (
                 <span className="row">

@@ -2131,7 +2131,8 @@
       "change": "Change picture…",
       "remove": "Remove",
       "badNumber": "Type a number from {{min}} to {{max}}.",
-      "couldntRead": "That file couldn't be read."
+      "couldntRead": "That file couldn't be read.",
+      "tooBig": "That picture is {{size}} MB; the most is 32 MB. Save it smaller (or as a JPEG) and pick it again."
     },
     "cmd": {
       "exportRmf": "Export for Hammer (.rmf)…",
@@ -2152,6 +2153,7 @@
       "loadPortals": "Load a portal file (.prt)…",
       "loadPortalsHint": "A .prt from a compile done somewhere else",
       "clearPortals": "Forget the portals",
+      "clearPortalsOf": "Forget the portals ({{file}})",
       "noPortals": "No portals yet: compile the map, or load a .prt."
     }
   },

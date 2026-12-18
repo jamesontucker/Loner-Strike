@@ -32,6 +32,11 @@ pub struct Leak {
     pub pointfile: String,
     /// "compile" or "file"
     pub from: &'static str,
+    /// U-026: the map it's from (the compiled map's name, or the pointfile's), for people
+    pub map: String,
+    /// U-026: the document it belongs to (its uid): only that document shows it, so its "the hole
+    /// is near…" never points at another map's brushes
+    pub doc: Option<String>,
 }
 
 static LEAK: Mutex<Option<Leak>> = Mutex::new(None);
@@ -46,6 +51,23 @@ pub fn set(leak: Option<Leak>) {
 
 pub fn current() -> Option<Leak> {
     LEAK.lock().unwrap_or_else(|e| e.into_inner()).clone()
+}
+
+/// The compile of document `doc` found a leak: kept while that document is the open one
+/// (another map opened while it compiled keeps what it shows).
+pub fn from_compile(leak: Leak) {
+    if leak.doc.is_some() && super::open_uid() == leak.doc {
+        set(Some(leak));
+    }
+}
+
+/// The compile of document `doc` got past BSP without a leak: its old leak line is gone (another
+/// document's, such as a pointfile loaded for the map open now, stays).
+pub fn sealed(doc: Option<&str>) {
+    let mut g = LEAK.lock().unwrap_or_else(|e| e.into_inner());
+    if g.as_ref().is_some_and(|l| l.doc.as_deref() == doc) {
+        *g = None;
+    }
 }
 
 /// The biggest pointfile read (SDHLT's .pts has a point every couple of units).
@@ -126,11 +148,13 @@ pub fn analyze(doc: &MapDocument, points: &[[f64; 3]]) -> Value {
     })
 }
 
+/// The leak line of the open document (`doc`); U-026: another map's is `leaked: false`.
 fn report(doc: Option<&MapDocument>) -> Value {
-    match current() {
+    let open = doc.and_then(|d| d.editor.uid.as_deref());
+    match current().filter(|l| l.doc.is_some() && l.doc.as_deref() == open) {
         None => json!({"leaked": false}),
         Some(l) => {
-            let mut v = json!({"leaked": true, "pointfile": l.pointfile, "from": l.from, "points": l.points});
+            let mut v = json!({"leaked": true, "pointfile": l.pointfile, "from": l.from, "map": l.map, "points": l.points});
             if let Some(d) = doc {
                 let a = analyze(d, &l.points);
                 for k in ["hole", "nearest", "brushEntitiesNear", "start", "length", "advice"] {
@@ -163,9 +187,7 @@ async fn api_load(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
         None
     };
     blocking(move || {
-        if ed.lock().is_none() {
-            return Err(NO_DOC.into());
-        }
+        let doc = ed.lock().as_ref().map(|s| s.doc.editor.uid.clone()).ok_or(NO_DOC)?;
         let picked = match given {
             Some(p) => Some(p),
             None => dialog(&st, Pick::Pointfile, "")?,
@@ -185,7 +207,8 @@ async fn api_load(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: Hea
             return Err(crate::i18n::Msg::new("tools.editor.leak.theresNoLeakLine", "There's no leak line in that file.").en().into());
         }
         let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        set(Some(Leak { points, pointfile: name, from: "file" }));
+        let map = path.file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        set(Some(Leak { points, pointfile: name, from: "file", map, doc }));
         let g = ed.lock();
         Ok(report(g.as_ref().map(|s| &s.doc)))
     })
@@ -250,9 +273,21 @@ mod tests {
     #[test]
     fn the_last_leak_is_kept_and_cleared() {
         let _turn = TEST_LOCK.blocking_lock();
-        set(Some(Leak { points: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], pointfile: "x.lin".into(), from: "compile" }));
-        let v = report(None);
-        assert_eq!((v["leaked"].clone(), v["pointfile"].clone()), (json!(true), json!("x.lin")));
+        let mut d = MapDocument::default();
+        d.editor.uid = Some("u-leak-a".into());
+        set(Some(Leak { points: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], pointfile: "x.lin".into(), from: "compile", map: "de_x".into(), doc: Some("u-leak-a".into()) }));
+        let v = report(Some(&d));
+        assert_eq!((v["leaked"].clone(), v["pointfile"].clone(), v["map"].clone()), (json!(true), json!("x.lin"), json!("de_x")));
+        // U-026: another map (or none) doesn't show it
+        let mut other = MapDocument::default();
+        other.editor.uid = Some("u-leak-b".into());
+        assert_eq!(report(Some(&other))["leaked"], false);
+        assert_eq!(report(None)["leaked"], false);
+        // a clean compile of the other map leaves it; one of its own map clears it
+        sealed(Some("u-leak-b"));
+        assert_eq!(report(Some(&d))["leaked"], true);
+        sealed(Some("u-leak-a"));
+        assert_eq!(report(Some(&d))["leaked"], false);
         set(None);
         assert_eq!(report(None)["leaked"], false);
     }
