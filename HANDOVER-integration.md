@@ -105,6 +105,31 @@ C-001..C-006, C-009..C-011, C-013, C-014 (+ from careerflow2's list, already don
   {home,Week,MatchNight,ResultPage,types}.tsx/ts, live/WatchMatch.tsx, week.css, en career.json + server.json, tests career-flow
   (new) + career-coach (picture URL). find_marks and Scene::build take the map's name now.
 - **Open:** the Get ready rail over another clan's watch page (C-017's second half) left to careerflow2.
+## r4b5-120 (round 4 fix batch B5: AI Conversation naming and Bots tab bits, 2026-12-18 02:56-03:45): ready to merge, nothing installed or pushed
+Branch **r4b5-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b5). Findings U-035, U-046 (Decision), U-048, U-051, U-052, U-053.
+- **U-035:** catalog names "AI Conversation Light/Full" (remove confirm, downloads panel, start errors); app-fakes.ts names and sizes match.
+- **U-052:** linux.rs `fail` lines + known_failure name AI Conversation ("AI Conversation needs a newer processor on this machine (AVX2).",
+  "Couldn't download the program AI Conversation runs on (llama.cpp).", "AI Conversation didn't start on the server (...), so it's off again."
+  ...); en server.json smartchat.linux* updated by hand (same text i18n-rust.py writes; the file was already out of date on feat14 for other
+  keys, not regenerated). Not wrapped again in linuxSetUpFailed: each reason names the feature already, and "Try again" is wrong for AVX2.
+- **U-046 (Decision, recommended answer):** Light/Full (ModelChoice, new `flat` prop) is the Model row, with Try it beside it; the fold
+  ("Model files") keeps download/Remove and OrderFiles. Card words: Light "Fast, and works on most PCs. Writes English only."; Full "Better
+  replies, in other languages too. A bigger download, and slower on the processor." (tierLightInfo/tierFullInfo, also on server tabs). A pick
+  that has to download asks first (pickAsk, OK = "Download (1.3 GB)"). site/docs.html AI Conversation tip 1 updated.
+- **U-048:** Bot friends "Reading your bot friends…", an error or list-less answer shows its reason + Try again (refetch); Memory tab
+  "Opening Memory…"; Match reviews "Reading your match reviews…", a review "Opening the review…" and, when unreachable, "Couldn't open this
+  review." + Retry. New en keys: botfriends people.loading, bots openingMemory, coach page.loading/review.loading/review.loadFailed.
+- **U-051:** own spray Remove asks (bots sprays.removeAsk). **U-053:** friend cards and the Make-a-friend kind list use archLabel.
+- **Tests (PC S:\ls-agents\r4b5, slot2, -j 2, below normal, target seeded from integration target-base13; folder removed after):**
+  cargo test smartchat:: **80 passed / 4 ignored**; tsc 0; us-english-check + i18n-check clean. Playwright (bots.config specs bots-tabs,
+  bot-sprays, botfriends, coach-reviews; Edge channel): **large 39/39, small 39/39**, narrow 820 model row 1/1; **WebKit 38/39**: the one
+  failure is bots-tabs "Try it: kept up while open..." (page.clock + hidden window), which fails the same on feat14's SmarterChat.tsx.
+  New specs: model row + pick asks, a model that's here switches at once, Memory loading label, spray Remove asks, friend kind names,
+  Bot friends loading/error/retry, Match reviews loading + review Retry. The spray specs now answer through open()'s handle (a reload
+  after open() left fetches WebKit reports as page errors). Shots looked at: ~/loner-strike-bench/r4b5-shots/.
+- **Merge notes:** files catalog.rs, linux.rs, en server.json (smartchat.linux* only), SmarterChat.tsx, PeopleFriends.tsx, Bots.tsx (Suspense
+  fallback only), coach/Reviews.tsx, BotSprays.tsx, en bots/botfriends/coach.json (own keys), app-fakes.ts, site/docs.html (one li), specs.
+  No routes, no plugins. Other languages keep the old smartchat/tier strings until translations.
 
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0

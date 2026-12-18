@@ -17,6 +17,7 @@
     "toQuickPlay": "Go to Quick play",
     "recording": "Recording your game now. Its review shows up here when the map ends.",
     "loadFailed": "Couldn't load the reviews.",
+    "loading": "Reading your match reviews…",
     "retry": "Retry",
     "disk_other": "{{count}} reviews, recordings {{mb}} MB of {{cap}} MB",
     "disk_one": "1 review, recordings {{mb}} MB of {{cap}} MB",
@@ -34,6 +35,8 @@
   },
   "review": {
     "back": "All reviews",
+    "loading": "Opening the review…",
+    "loadFailed": "Couldn't open this review.",
     "titleLost": "Why you lost, {{us}} : {{them}}",
     "titleWon": "How you won, {{us}} : {{them}}",
     "titleTied": "How it went, {{us}} : {{them}}",

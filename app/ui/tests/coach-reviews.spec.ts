@@ -168,3 +168,24 @@ test("a review that's gone says so", async ({ page }) => {
   await page.getByRole("button", { name: "All reviews" }).click();
   await expect(page.locator(".coach-card")).toHaveCount(1);
 });
+
+// The spinners say what they read; a review that can't be reached says so with Retry (U-048)
+test("loading says what it reads, and an unreachable review offers Retry", async ({ page }) => {
+  const c = coach();
+  let down = true;
+  const { errors } = await open(page, {
+    section: "reviews",
+    slow: { "/api/coach": 1200, [`/api/coach/reviews/${REVIEW.id}`]: 800 },
+    handle: (path, post, body) => (path === `/api/coach/reviews/${REVIEW.id}` && down ? Buffer.alloc(0) : c.handle(path, post, body)),
+  });
+  await expect(page.getByText("Reading your match reviews…")).toBeVisible();
+  await expect(page.locator(".coach-card")).toHaveCount(2);
+  await page.locator(".coach-card").first().click();
+  await expect(page.getByText("Opening the review…")).toBeVisible();
+  // (an answer that isn't JSON: the request fails)
+  await expect(page.getByText("Couldn't open this review.")).toBeVisible({ timeout: 10_000 });
+  down = false;
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.getByRole("button", { name: "Watch in Replay" }).or(page.getByText("The recording was trimmed")).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

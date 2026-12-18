@@ -22,8 +22,8 @@ const STATE = { mode: "classic", map: "de_dust2", nav: 1, career: 0, navbatch: 0
 const LIVE = { online: true, state: STATE, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], players: [], presets: [], events: [], me: {} };
 export const ai = (have: boolean, o: object = {}) => ({
   enabled: false, model: "full", supported: true, download: null, status: { state: "off", reason: null, running: null, trial: false },
-  models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "Qwen 4B" : "Qwen 1.5B", size: id === "full" ? 2.6e9 : 1.1e9, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id, langs: id === "full" ? ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"] : ["en"] })),
-  choice: { current: "full", tiers: ["light", "full"].map((tier) => ({ tier, model: tier, name: tier, size: tier === "full" ? 2.6e9 : 1.1e9, downloaded: have, recommended: tier === "full", slow: false })) },
+  models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "AI Conversation Full" : "AI Conversation Light", size: id === "full" ? 1.323e9 : 547e6, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id, langs: id === "full" ? ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"] : ["en"] })),
+  choice: { current: "full", tiers: ["light", "full"].map((tier) => ({ tier, model: tier, name: tier === "full" ? "AI Conversation Full" : "AI Conversation Light", size: tier === "full" ? 1.323e9 : 547e6, downloaded: have, recommended: tier === "full", slow: false })) },
   ...o,
 });
 export const voice = (have: boolean, o: object = {}) => ({
@@ -163,8 +163,8 @@ export function features(m: Machine = "pc", o: { downloads?: object; free?: numb
     ai: {
       enabled: false, supported: true, model: "loner-chatty-light-v5", download: null,
       choice: { current: pc ? "full" : "light", tiers: [
-        { tier: "light", model: "loner-chatty-light-v5", name: "Loner-Strike Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
-        { tier: "full", model: "loner-chatty-full-v6", name: "Loner-Strike Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
+        { tier: "light", model: "loner-chatty-light-v5", name: "AI Conversation Light", size: 547e6, downloaded: false, recommended: !pc, slow: false },
+        { tier: "full", model: "loner-chatty-full-v6", name: "AI Conversation Full", size: 1.323e9, downloaded: false, recommended: pc, slow: !pc },
       ] },
     },
     orders: { shown: true, current: "small", sizes: [{ size: "small", bytes: 397e6, downloaded: false, recommended: true, slow: false }, { size: "big", bytes: 1.282e9, downloaded: false, recommended: false, slow: !pc }], downloaded: false, local: false, size: 397e6, percent: null },

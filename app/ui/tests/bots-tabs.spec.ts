@@ -230,3 +230,67 @@ test.describe("on Linux", () => {
     expect(errors).toEqual([]);
   });
 });
+
+// Light or Full in the Model row, not folded (U-046): what each is good at, its size, the one for this
+// PC; a pick that has to download asks first. The fold keeps the download, Remove and the order model.
+test("AI Conversation: Light or Full in the Model row, with what each is, a download asked first", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const tiers = [
+    { tier: "light", model: "light", name: "AI Conversation Light", size: 547e6, downloaded: true, recommended: false, slow: false },
+    { tier: "full", model: "full", name: "AI Conversation Full", size: 1.323e9, downloaded: false, recommended: true, slow: false },
+  ];
+  const info = ai(true, { model: "light", choice: { current: "light", tiers } });
+  const { errors } = await open(page, { posts, ai: info, answers: { "/api/smartchat/set": info } });
+  await tab(page, "AI & voice").click();
+  const conv = block(page, "AI Conversation");
+  const pick = conv.getByRole("radiogroup", { name: "Model" });
+  await expect(pick).toBeVisible();
+  await expect(conv.locator("details.advanced").getByRole("radiogroup")).toHaveCount(0);
+  await expect(conv.locator("details.advanced > summary")).toHaveText("Model files");
+  await expect(pick.getByRole("radio", { name: /^Light/ })).toBeChecked();
+  const full = pick.getByRole("radio", { name: /^Full/ });
+  await expect(full).toHaveAccessibleName(/1\.3\sGB/);
+  await expect(full).toHaveAccessibleName(/in other languages too/);
+  await expect(full).toHaveAccessibleName(/slower on the processor/);
+  await expect(full).toHaveAccessibleName(/Recommended for this PC/);
+  await expect(pick.getByRole("radio", { name: /^Light/ })).toHaveAccessibleName(/Writes English only/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await shot(page, "ai-model-row");
+  // Full isn't here yet: asked first; Cancel sends nothing
+  await full.click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toContainText(/Full is a 1\.3\sGB download\./);
+  await shot(page, "ai-model-pick-ask");
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([]);
+  await expect(pick.getByRole("radio", { name: /^Light/ })).toBeChecked();
+  await full.click();
+  await page.getByRole("alertdialog").getByRole("button", { name: /^Download \(1\.3\sGB\)$/ }).click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([["/api/smartchat/set", { model: "full" }]]);
+  expect(errors).toEqual([]);
+});
+
+test("AI Conversation: a model that's here switches at once, nothing asked", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const tiers = ["light", "full"].map((tier) => ({ tier, model: tier, name: `AI Conversation ${tier}`, size: tier === "full" ? 1.323e9 : 547e6, downloaded: true, recommended: tier === "full", slow: false }));
+  const info = ai(true, { choice: { current: "full", tiers } });
+  const { errors } = await open(page, { posts, ai: info, answers: { "/api/smartchat/set": info } });
+  await tab(page, "AI & voice").click();
+  await block(page, "AI Conversation").getByRole("radiogroup", { name: "Model" }).getByRole("radio", { name: /^Light/ }).click();
+  await expect.poll(() => posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([["/api/smartchat/set", { model: "light" }]]);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("Memory says what it's opening while it loads", async ({ page }) => {
+  await page.route((u) => u.pathname.includes("/views/botmemory/BotMemory"), async (r) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await r.continue();
+  });
+  const { errors } = await open(page);
+  await tab(page, "Memory").click();
+  await expect(page.getByText("Opening Memory…")).toBeVisible();
+  await expect(page.getByText("Opening Memory…")).toHaveCount(0, { timeout: 10_000 });
+  expect(errors).toEqual([]);
+});

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tr } from "../i18n";
 import { getJson, postJson } from "../api";
-import { BusyButton } from "../ui";
+import { BusyButton, useConfirm } from "../ui";
 
 type Spray = { file: string; name: string; sample: boolean; on: boolean; preview?: string | null };
 type SprayList = { items: Spray[]; max?: number; maxOwn?: number; side?: number; error?: string };
@@ -25,6 +25,7 @@ export function BotSprays() {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ text: string; err: boolean } | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const ask = useConfirm();
   const load = () => getJson<SprayList>("/api/botsprays").then(setD).catch(() => setD({ items: [], error: tr("bots:sprays.loadFailed") }));
   useEffect(() => {
     load();
@@ -99,7 +100,10 @@ export function BotSprays() {
                   disabled={busy !== null}
                   label={tr("bots:sprays.remove")}
                   busyLabel={tr("bots:sprays.removing")}
-                  onClick={() => act(`rm:${s.file}`, () => postJson("/api/botsprays/remove", { file: s.file }))}
+                  onClick={async () => {
+                    // (the converted picture is gone for good: it has to be added again)
+                    if (await ask(tr("bots:sprays.removeAsk", { name: s.name }), { ok: tr("bots:sprays.remove"), danger: true })) act(`rm:${s.file}`, () => postJson("/api/botsprays/remove", { file: s.file }));
+                  }}
                 />
               )}
             </div>
