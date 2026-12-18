@@ -148,6 +148,12 @@ cs-feat14.so bc0bf018...a82a, version 5.30.0.2512-dev; in ~/loner-strike-bench/f
 (~/c11ls/gatef14.sh: LS c12 vs feat14 3 runs an arm on ls_lab/ls_outpost, then fliers; plugins = feat14-120 5b59f4992 as ~/c11ls/p14).
 tactics-r4-120 e192de389 -> 5b59f4992. Incremental feat14 run staged (F:\ls-dev\c13\f14inc.cmd, log variable F14I): starts after the PC
 brain gates.
+**PC brain gates on feat14 (old = r2b8b; 21:55-22:55; stuck bot-seconds):** Death Race the app's way: simple 2 rounds 220/5061, toronto 1
+681/4919, seaside 2 111/4707 (r2b8 this week: 535, 824, 186); ls_outpost 481 vs 590, ls_lab 746 vs 733, de_dust2 11 vs 30 (3 rounds each),
+deathrun_temple 754/2030 r1 vs 205/1218 r0; error logs none. **Features install prep started 23:0x** (F:\ls-dev\c13\f14all.cmd: f14inc,
+keep-c13-e0689ad1d, package, voice gate g9 on brain-feat14 + Full v6). Career saves: none on this PC now; install backs up appdata (careers)
+and game addons; rollback-c13e.ps1 lists and (after "yes" / -Yes) puts them back; the e0689ad1d app reads a migrated save (same version 1,
+unknown keys kept; only the coach notes' new optional fields dropped on its next save).
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
