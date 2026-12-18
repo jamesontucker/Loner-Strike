@@ -8,8 +8,9 @@ export const tc = (k: string, v?: Vars) => tr(k, v, "chatlines");
 
 const firstUp = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
-/** A section's name on the page: Loner-Strike's words for the common ones, else its name made
- *  readable ("r_money_rich" -> "Answer: money rich") */
+/** A section's name on the page. Every one Loner-Strike ships has its own (chatlines.json
+ *  section.<name>, botchat.rs every_shipped_section_has_a_plain_label); a section a person adds goes
+ *  by its name made readable ("r_money_rich" -> "Answer: money rich") */
 export function sectionLabel(name: string): string {
   if (hasText(`chatlines:section.${name}`)) return tc(`section.${name}`);
   const m = /^(r|t)_(.+)$/.exec(name);
@@ -17,9 +18,14 @@ export function sectionLabel(name: string): string {
   return firstUp(name.replace(/_/g, " "));
 }
 
-/** The list a section goes under: its file heading ("kills"), else by its name */
+/** A reply section asked for with ">tag" (the r_<tag> section) in plain words */
+export const replyLabel = (tag: string) => sectionLabel(`r_${tag}`);
+
+/** The list a section goes under: its file heading as botchat.rs GROUPS names it ("comingGoing"),
+ *  else that heading itself, else by its name */
 export function sectionGroup(name: string, group: string): string {
-  if (group) return firstUp(group);
+  if (group) return hasText(`chatlines:group.${group}`) ? tc(`group.${group}`) : firstUp(group);
+  if (/^voice(_|$)/.test(name)) return tc("group.voice");
   if (/^r_/.test(name)) return tc("group.r");
   if (/^t_/.test(name)) return tc("group.t");
   if (/^jbw?_/.test(name)) return tc("group.jb");
@@ -29,10 +35,22 @@ export function sectionGroup(name: string, group: string): string {
   return tc("group.other");
 }
 
+/** A line's text without a trailing ">tag", and the reply it asks for in plain words ("" for none) */
+export function splitReply(text: string): { text: string; reply: string } {
+  const at = text.lastIndexOf(">");
+  const tag = at >= 0 ? text.slice(at + 1).trim() : "";
+  if (!tag || /\s/.test(tag)) return { text, reply: "" };
+  return { text: text.slice(0, at).trimEnd(), reply: replyLabel(tag) };
+}
+
 const valueWord = (v: string) => (hasText(`chatlines:value.${v}`) ? tc(`value.${v}`) : word(v));
 export const factLabel = (key: string) => (hasText(`chatlines:fact.${key}`) ? tc(`fact.${key}`) : key);
 
-export type Ctx = { letters: { letter: string; desc: string }[]; hobbyWords?: Record<string, string> };
+export type Ctx = { letters: { letter: string; desc: string }[]; hobbyWords?: Record<string, string>; modes?: { id: string; name: string }[] };
+
+/** A mode condition's value: the mode's menu name when it names one ("csdm" -> "Deathmatch"), else as
+ *  written (a start of several ids: "gungame" is every Gun Game) */
+const modeName = (v: string, ctx: Ctx) => ctx.modes?.find((m) => m.id === v)?.name || v;
 
 /** One condition in plain words */
 export function explain(t: Token, ctx: Ctx): string {
@@ -65,7 +83,8 @@ export function explain(t: Token, ctx: Ctx): string {
       if (k === "sex") return tc(`say.sex${neg ? "Not" : ""}${t.value === "woman" ? "Woman" : "Man"}`);
       if (k === "lang") return tc(neg ? "say.langNot" : "say.lang", { value: fmtLanguage(t.value) });
       if (k === "phase") return neg ? tc("say.phaseNot", { value: valueWord(t.value) }) : hasText(`chatlines:say.phase_${t.value}`) ? tc(`say.phase_${t.value}`) : tc("say.bad", { value: `${k}=${t.value}` });
-      if (k === "map" || k === "mode" || k === "flag") return tc(`say.${k}${neg ? "Not" : ""}`, { value: t.value });
+      if (k === "mode") return tc(`say.mode${neg ? "Not" : ""}`, { value: modeName(t.value, ctx) });
+      if (k === "map" || k === "flag") return tc(`say.${k}${neg ? "Not" : ""}`, { value: t.value });
       if (["round", "team", "time", "other", "mkind"].includes(k)) return tc(neg ? "say.wordsNot" : "say.words", { what: factLabel(k), value: valueWord(t.value) });
       if (hasText(`chatlines:fact.${k}`)) return tc("say.number", { what: factLabel(k), op: tc(`numOp.${t.op}`), value: t.value });
       return tc("say.bad", { value: `${k}${t.op}${t.value}` });

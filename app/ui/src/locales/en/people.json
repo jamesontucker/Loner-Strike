@@ -406,14 +406,14 @@
     "9": "Spray artist"
   },
   "hobbyWord": {
-    "school": "school",
-    "work": "work",
-    "cars": "cars",
-    "music": "music",
-    "sleep": "sleep",
-    "food": "food",
-    "footy": "football",
-    "metal": "metal"
+    "school": "School",
+    "work": "Work",
+    "cars": "Cars",
+    "music": "Music",
+    "sleep": "Sleep",
+    "food": "Food",
+    "footy": "Football",
+    "metal": "Metal"
   },
   "styleAwper": "AWPer",
   "problemFix": "Fix: {{text}}",

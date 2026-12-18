@@ -113,7 +113,7 @@ test("Bot chat: a new line built from pickers, previewed with who'd say it, then
   const check = fx("check-line");
   await page.getByRole("listbox", { name: "Sections" }).getByRole("option", { name: /Joining the server/ }).click();
   await page.getByRole("button", { name: "Add a line" }).click();
-  const ed = page.getByRole("group", { name: "A new line in [greet]" });
+  const ed = page.getByRole("group", { name: "A new line in Joining the server" });
   await expect(ed).toBeVisible();
   await ed.getByRole("textbox", { name: "What the bot types" }).fill("brb,");
   await ed.getByRole("combobox", { name: "Put in a placeholder" }).selectOption("{hobby}");
@@ -133,6 +133,9 @@ test("Bot chat: a new line built from pickers, previewed with who'd say it, then
   await expect(ed.locator(".bc-cond")).toHaveCount(2);
   await expect(ed.locator(".bc-conds")).toContainText("is into skateboarding");
   await expect(ed.locator(".bc-conds")).toContainText("it's dead");
+  // the file's own syntax only under Advanced
+  await expect(ed.locator(".bc-raw")).toBeHidden();
+  await ed.getByText("Advanced: the line as the file has it").click();
   await expect(ed.locator(".bc-raw")).toContainText("hobby=skate phase=dead|brb, {hobby} {time|break}");
   // the app's preview: who of the sample regulars, what it waits on, how it reads
   const pv = check.line.preview as { of: number; fit: { name: string }[]; examples: { name: string; says: string }[] };
@@ -149,13 +152,75 @@ test("Bot chat: a new line built from pickers, previewed with who'd say it, then
   expect(errors).toEqual([]);
 });
 
+test("Bot chat: every section, list and reply in plain words; modes by their names", async ({ page }) => {
+  const posts: Post[] = [];
+  const errors = await openChat(page, posts);
+  const list = page.getByRole("listbox", { name: "Sections" });
+  // (round 4 U-009) no made-up "Answer: ..." labels, ids or file notes in the list
+  const names = await list.locator(".bc-item-name").allTextContents();
+  expect(names.length).toBeGreaterThan(100);
+  expect(names.filter((n) => /^Answer:|^In a thread:|_/.test(n))).toEqual([]);
+  const heads = await list.locator(".pp-group").allTextContents();
+  expect(heads.filter((h) => /tag\)|gm_|\{other\}|\[r_|run 9/.test(h))).toEqual([]);
+  expect(heads).toContain("Bots answering bots");
+  await list.getByRole("option", { name: /Someone asks what the map is/ }).click();
+  await expect(page.getByRole("heading", { name: "Someone asks what the map is" })).toBeVisible();
+  // the editor: its title and the reply picker in plain words
+  await page.getByRole("button", { name: "Add a line" }).click();
+  const ed = page.getByRole("group", { name: "A new line in Someone asks what the map is" });
+  await expect(ed.getByRole("heading", { name: "A new line in Someone asks what the map is" })).toBeVisible();
+  const replies = await ed.getByRole("combobox", { name: "Ask for a reply" }).locator("option").allTextContents();
+  expect(replies).toContain("Someone asks what the map is");
+  expect(replies.filter((r) => /_|^[a-z]/.test(r))).toEqual([]);
+  await ed.getByRole("combobox", { name: "Ask for a reply" }).selectOption({ label: "Someone says gg" });
+  await expect(ed.getByRole("combobox", { name: "Ask for a reply" })).toHaveValue("gg");
+  // (U-044) a game mode by its menu name
+  const add = ed.locator(".bc-addcond");
+  await add.getByRole("combobox", { name: "Add a condition" }).selectOption("mode");
+  const modes = await add.getByRole("combobox", { name: "Value" }).locator("option").allTextContents();
+  expect(modes).toContain("Deathmatch");
+  expect(modes).not.toContain("csdm");
+  await add.getByRole("combobox", { name: "Value" }).selectOption("csdm");
+  await expect(add).toContainText("in the Deathmatch mode");
+  await shots(page, "plain-words", ".bc-editor");
+  expect(errors).toEqual([]);
+});
+
+test("Bot chat: a check that fails says why, can be tried again, and Done waits for a fresh check", async ({ page }) => {
+  const posts: Post[] = [];
+  const errors = await openChat(page, posts);
+  let fail = true;
+  let unknown = false;
+  await page.route("**/api/tools/botchat/check", async (r) => {
+    if (fail) return r.fulfill({ json: { error: "The app is busy." } });
+    const l = (r.request().postDataJSON() as { line?: { text: string } }).line;
+    if (unknown && l?.text.includes("{nope}")) return r.fulfill({ json: { problems: [], line: { problems: [{ where: "line", text: "{nope} isn't a placeholder the game knows.", error: true }], tokens: [], preview: { of: 10, fit: [], waits: [], examples: [], team: false, reply: null, choices: false } } } });
+    return r.fulfill({ json: { problems: [] } });
+  });
+  await page.getByRole("listbox", { name: "Sections" }).getByRole("option", { name: /Joining the server/ }).click();
+  await page.getByRole("button", { name: "Add a line" }).click();
+  const ed = page.getByRole("group", { name: "A new line in Joining the server" });
+  await ed.getByRole("textbox", { name: "What the bot types" }).fill("hey all");
+  await expect(ed.locator(".bc-checkerr")).toContainText("Couldn't check this line: The app is busy.");
+  await expect(ed.getByRole("button", { name: "Done" })).toBeEnabled();
+  fail = false;
+  await ed.getByRole("button", { name: "Try again" }).click();
+  await expect(ed.locator(".bc-checkerr")).toHaveCount(0);
+  // a problem typed just before Done: Done waits for the check, then is blocked by what it found
+  unknown = true;
+  await ed.getByRole("textbox", { name: "What the bot types" }).fill("hey {nope}");
+  await expect(ed.locator(".pp-problems")).toContainText("{nope} isn't a placeholder");
+  await expect(ed.getByRole("button", { name: "Done" })).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
 test("Bot chat: Edit a copy turns the shipped line off and starts yours; another language has its own lines", async ({ page }) => {
   const posts: Post[] = [];
   const errors = await openChat(page, posts);
   await page.getByRole("listbox", { name: "Sections" }).getByRole("option", { name: /Joining the server/ }).click();
   const yo = page.locator(".bc-line:not(.mine)").filter({ has: page.locator(".bc-line-text", { hasText: /^yo$/ }) }).filter({ has: page.locator(".bc-line-when", { hasText: /^anyone/ }) });
   await yo.getByRole("button", { name: "Edit a copy" }).click();
-  const ed = page.getByRole("group", { name: "A new line in [greet]" });
+  const ed = page.getByRole("group", { name: "A new line in Joining the server" });
   await expect(ed.getByRole("textbox", { name: "What the bot types" })).toHaveValue("yo");
   await ed.getByRole("textbox", { name: "What the bot types" }).fill("yo yo");
   await ed.getByRole("button", { name: "Done" }).click();
