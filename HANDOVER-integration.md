@@ -294,6 +294,14 @@ Branch **r4b6-120** off feat14-120 6f410704f, feat14-120 6716309bc (careerflow) 
   1024x640 and 1180x800 checked. us-english-check clean. Merges cleanly with careerflow2-120 (git merge-tree).
 - **Open:** openSmurfs still says "Open"/"Main" by name (not in B6's list).
 
+## careerflow3-120 (follow-up, 2026-12-18 04:10-04:25): ready to merge, nothing installed or pushed
+Branch **careerflow3-120** off feat14-120 71787243d (worktree ~/loner-strike-careerflow), code commit **800c440fb**. careerflow2's C-025
+leftover: the Locker room's scrimWorst ("had the roughest scrim of the clan (10 kills, 7 deaths)") came after a 10-2 win. story.rs
+after_night's scrim block asks it only after a really bad night (`bad_night`: more deaths than kills, four or more); else the star's
+turn or nothing. Test story::the_worst_is_asked_only_after_a_really_bad_scrim (10-7 and 5-5: no; 3-10: yes).
+- **Tests (PC S:\ls-agents\cflowfix, slot1, -j 2, below normal):** career::story 8 passed; career:: **343 passed, 0 failed**;
+  a_season_of_nights passes. Not in the morning install (after its cut-off); not merged.
+
 ## careerflow-120 (Career flow fixes from the season walkthrough, 2026-12-18 02:05-03:15): ready to merge, nothing installed or pushed
 Branch **careerflow-120** off feat14-120 6f410704f (worktree ~/loner-strike-careerflow), code commit **7e219caea**. CAREER-FLOW.md
 C-001..C-006, C-009..C-011, C-013, C-014 (+ from careerflow2's list, already done here: C-008 keepBest, C-017 text, C-025 three bullets).
