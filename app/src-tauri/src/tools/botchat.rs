@@ -912,6 +912,14 @@ pub fn check_text(text: &str, lang: &str, k: &Known) -> Vec<(String, bool)> {
     if outside.contains('|') {
         out.push(("A | in the text only goes inside a choice like {nice|ns|good one}.".into(), true));
     }
+    // (the game's chat: a # at the start would be looked up as one of the game's own texts, and % starts a format;
+    // the game and gm_botchat's dead-bot chat change them, so the line shows differently than written)
+    if body.trim_start_matches('@').trim_start().starts_with('#') {
+        out.push(("It starts with #, which the game shows as ＃ (a # there could pass for one of the game's own messages).".into(), false));
+    }
+    if body.as_bytes().windows(2).any(|w| w[0] == b'%' && w[1] != b' ') {
+        out.push(("A % right before a letter, number or sign shows as a space in game chat (\"50% hp\" is fine).".into(), false));
+    }
     out
 }
 
@@ -1897,6 +1905,20 @@ mod tests {
         let p = people::parse(&std::fs::read_to_string(gamemodes().join("people.ini")).unwrap()).people;
         let english = read_shipped(&files(), "en").unwrap();
         known(&files(), &p, &english, &Mine::default())
+    }
+
+    /// A line starting with # or with a % format in it: a note (the game's chat changes them), never an error (review r4 U-045)
+    #[test]
+    fn hash_and_percent_are_notes() {
+        let k = k();
+        let notes = |t: &str| check_text(t, "en", &k);
+        for t in ["#Cstrike_Chat_All hi", "@#1 noob", "%s owned", "100%%"] {
+            let n = notes(t);
+            assert!(n.iter().any(|x| !x.1) && n.iter().all(|x| !x.1), "{t}: {n:?}");
+        }
+        for t in ["hp 50% left", "100%", "we're #1", "nice"] {
+            assert!(notes(t).is_empty(), "{t}: {:?}", notes(t));
+        }
     }
 
     #[test]

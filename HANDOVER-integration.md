@@ -916,6 +916,36 @@ U-003, U-026, U-072, U-073, U-074, U-075. tools/editor.rs: only a new `open_uid(
 - Note: `python3 scripts/i18n-rust.py --check` already fails on feat14 for career keys (badRegion(s), lanField, notQualified) that
   aren't mine; my keys match.
 
+## r4b4-120 (review r4 batch 4, bot chat in game, 2026-12-18 02:56-04:35): for the next merge, nothing installed or pushed
+Branch **r4b4-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b4), code tip **964fac0eb**. REVIEW-2.0-r4.md B4, decisions as
+recommended (U-008, U-037, U-039). Files: gm_botchat.sma (+ include/gm_botchat_chatfilter.inc comment), smartchat/reply.rs,
+tools/botchat.rs (check_text + one new test only), botchat-social.ini (one comment line), docs/bot-chat-style.md. planfix's r_plan untouched.
+- **U-008** {hobby} in a line with hobby=X is X (fill_named_hobby/named_hobby in pick_from, the line's language; the bot really has
+  it), else one of the two at random as before. ini comment + docs say so.
+- **U-037** [_off] "section" in a language's botchat-user.ini is noted (g_LangOff[l], user_off's `whole`): pick_line then says only
+  the host's lines in that language there, never the English ones (lang_all_off). One line off keeps the fallback. Docs updated.
+- **U-039** harsh_ok(human) = rude_on() && lobby_mood() != 0 && !distressed(human), used in model_done, ai_parse and ai_ask's
+  "harsh_ok"; the app's self_harm_ok() also needs lobby != "friendly". LAN party (gm_botstyle 9 + mood normal) counts as friendly.
+- **U-043 + two security reviews (coordinator):** PAT[8] / SEEK_PATTERNS[0] back to the old broad "call me", "lets/wanna meet",
+  "come over", plus "we should/can we meet", "my number", "ur phone", phone numbers (3-3-4 with separators, 555-1234, 7-12 digit runs)
+  and "meet/come over ... after school|for real|irl|in person|tonight|tomorrow|weekend|<weekday>|at my house|at home". Team talk by a
+  narrow pass, SEEK_OK (4 patterns, word for word in both): the place phrase only ("lets meet at b", "come over to mid", "come over
+  here", a one-letter site only before team talk or the end) becomes lsmeet / lscome **and the word after it plus the rest of the line
+  stay and are read**; "call me when you see them / if u need help (not money/cash) / if the bomb is planted" blanked. Swapped in the
+  line as written, then normalized (else "here!" reads "herei"). The game swaps by hand (regex_substr + replace_string: AMXX's
+  regex_replace leaves "$8" as is). No "my/our/this side". Caught: every phrasing the old pattern caught, "lets meet at a after
+  school", "come over to mid for real", "meet at b tonight irl", "meet at mid then come over to my house"; said: "lets meet at b and
+  hold", "lets meet at b, then hold", "come over here!", "call me when you see them", "16 14", "$16000". App paths: seek and
+  self-harm stay always blocked.
+- **U-045** dead_chat cleans as Host_Say (chat_clean: leading '#' -> fullwidth, '%' before anything but a space -> space, control
+  bytes -> spaces, trimmed, never half a letter); check_text notes (not errors) a leading # and a % format.
+- **Tests (PC, S:\ls-agents\r4b4, slot1/slot2, below normal, hidden):** plugins 36/37 clean + gungame's old warning;
+  **gm_botchat_selftest 1366 passed, 0 failed** (headless copy of zz-upd, 127.0.0.1:27493, -nomaster +sv_lan 1, no bots; +108: named
+  hobby 8, whole-off 2, harsh_ok 9 incl. LAN party, seek 79 both ways, dead chat 9). With 4 bots: the live {hobby} test passed (a bot
+  into food and school, line names school: always "school"). Earlier runs had one random failure each ("answers to one order come
+  close together", known; "everybody crouch spam" once), gone on rerun. cargo smartchat:: **81 passed, 0 failed** (4 ignored), tools::botchat:: 9/0 (fixtures).
+  Not run: full cargo (integration), tsc (no UI change).
+- Open: B2 still owns set_words' control-character refusal (U-045 defense in depth).
 ## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
 Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
 orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo
