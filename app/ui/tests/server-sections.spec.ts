@@ -368,6 +368,19 @@ test("phone: the sections scroll sideways, the tabs wrap, nothing is wider than 
   expect(errors).toEqual([]);
 });
 
+// U-103: the Who can join tab's top line says what friends need in plain words; the switch keeps its name
+test("Who can join: friends need Counter-Strike installed, the own-copy switch as it was", async ({ page }) => {
+  const { errors } = await app(page);
+  await openServer(page, "My first server");
+  await section(page, "Overview").click();
+  await tabs(page).getByRole("tab", { name: "Who can join", exact: true }).click();
+  await expect(page.getByText("Friends join My first server. They need Counter-Strike installed. Pick how they connect.")).toBeVisible();
+  await expect(page.getByText("own copy of Counter-Strike")).toHaveCount(0);
+  await expect(page.getByRole("switch", { name: "Allow players with their own copy of the game" })).toBeVisible();
+  await shot(page, "who-can-join");
+  expect(errors).toEqual([]);
+});
+
 test("a new server's Overview: next steps, ticked from what it has, each a link to its tab; gone once all are done", async ({ page }) => {
   const { errors } = await app(page);
   await openServer(page, "My first server");
