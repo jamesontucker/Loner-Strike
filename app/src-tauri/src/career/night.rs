@@ -5,7 +5,8 @@
 //!   reflexes, their aggression, teamwork, guns and voice). gamemodes.amxx keeps this file
 //!   loaded on a Career night instead of the bot style's.
 //! - addons/amxmodx/data/gamemodes/people_fixed.ini: who each one is for gm_people (archetype,
-//!   traits, temper from nerve) and the numbers gm_humanbots and the bot brain play them by.
+//!   traits, temper from nerve) and the numbers gm_humanbots and the bot brain play them by
+//!   (aim and reflexes; aggression, teamwork and utility, how well they use grenades).
 //! - addons/amxmodx/data/gamemodes/career_match.ini: the night for gm_scrim (clans, players by
 //!   side, rounds, knife, overtime, play all).
 //! The game is started with +localinfo ls_career <match id>; the plugins only read these
@@ -238,7 +239,8 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         let arch = word(&p.arch);
         let arch = if arch.is_empty() { "-" } else { &arch };
         out.push(format!(
-            "{}|{}|{}{} aim={} reflexes={} aggression={} teamwork={}",
+            // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
+            "{}|{}|{}{} aim={} reflexes={} aggression={} teamwork={} utility={}",
             // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
             // with a bar in it, "bH|Leek", as the fields before the last two)
             super::clan::game_name(c, p),
@@ -248,7 +250,8 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
             p.stats.aim,
             p.stats.reflexes,
             p.stats.aggression,
-            p.stats.teamwork
+            p.stats.teamwork,
+            p.stats.utility.min(100)
         ));
     }
     out.join("\r\n") + "\r\n"
@@ -670,10 +673,35 @@ mod tests {
         assert!(db.contains("\r\nCareer \"[bH]Nap\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&c, &all);
-        assert!(people.contains("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
+        let leek_util = home[0].stats.utility;
+        assert!(people.contains(&format!("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52 utility={leek_util}\r\n")), "{people}");
         assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
         // a style in the traits wins over the position's
         assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
+    }
+
+    #[test]
+    fn every_player_tonight_carries_their_utility_for_the_brain() {
+        let mut c = career();
+        // (two of yours rated far apart: the brain plays their grenades by these numbers)
+        c.players.iter_mut().find(|p| p.name == "Leek").unwrap().stats.utility = 10;
+        c.players.iter_mut().find(|p| p.name == "Nap").unwrap().stats.utility = 90;
+        let n = c.night("scrim1").unwrap().clone();
+        let [home, away] = lineup(&c, &n);
+        let all: Vec<&Player> = home.iter().chain(away.iter()).copied().collect();
+        let people = people_ini_for(&c, Some(&n), &all);
+        let lines: Vec<&str> = people.split("\r\n").filter(|l| l.contains('|')).collect();
+        assert_eq!(lines.len(), all.len(), "{people}");
+        for p in &all {
+            let name = super::super::clan::game_name(&c, p);
+            let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
+            assert!(line.ends_with(&format!(" utility={}", p.stats.utility)), "{line}");
+        }
+        for (who, want) in [("Leek", 10), ("Nap", 90)] {
+            let name = super::super::clan::game_name(&c, c.players.iter().find(|p| p.name == who).unwrap());
+            let line = lines.iter().find(|l| l.starts_with(&format!("{name}|"))).unwrap_or_else(|| panic!("{name}\n{people}"));
+            assert!(line.ends_with(&format!(" utility={want}")), "{line}");
+        }
     }
 
     #[test]

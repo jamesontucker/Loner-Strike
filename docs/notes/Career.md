@@ -17,8 +17,9 @@ fund, the World Finals.
   back to the newest good one), `journal.jsonl` (what happened, appended). Unknown fields are kept;
   a newer version is never written over. Text is keys and values (the panel's `career` namespace).
 - `world.rs`: the pre-made clans and the two nights. Stats are 0-100: aim, reflexes, nerve,
-  teamwork, aggression; utility (grenades) has no lever in the game yet, so only Scouting shows it,
-  as its own row ranged like the rest (tryouts.rs masked).
+  teamwork, aggression; utility (grenades) is played by the bot brain too (people_fixed.ini
+  `utility=`, below); the player cards don't show it, Scouting has it as its own row ranged like
+  the rest (tryouts.rs masked).
 - `night.rs`: the files a night is played from (below) and the result read back.
 - `story.rs`: the Locker room. After a night: the score in the channel, your night as the clan saw
   it, clutches (and who remembers them), then events picked from the real numbers: `scrimStar`,
@@ -305,7 +306,11 @@ In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
 - `career_match.ini` (gm_scrim): `id kind maxrounds playall knife overtime side0 human team0 team1 bots0 bots1`
 - `people_fixed.ini` (gm_people `[people]`): archetype, traits, temper from nerve (72+ chill, 55 and
-  below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork=`.
+  below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork= utility=`.
+  gm_people sends `utility` to the brain (`ls_bot <i> utility <0-100>`): how often a player uses
+  grenades and buys them, forgets a plan's throw, how far off they land, and looking away from his
+  own flash go by it instead of skill, also in a match (bot_ls_match). Brain ls-120util and up;
+  an older brain ignores it.
 - `career_talk.ini` (gm_botchat): what was said in the Locker room (above); gm_botchat writes
   `career_talk_result.txt` back.
 

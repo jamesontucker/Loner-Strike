@@ -357,7 +357,8 @@ pub fn parse_events(text: &str) -> Vec<Event> {
 }
 
 /// A bot's card from what gm_people says about it: the archetype, its traits (style= gives the
-/// position), and aim= reflexes= aggression= teamwork= as its numbers (nerve from its temper);
+/// position), and aim= reflexes= aggression= teamwork= (and a Career player's utility=) as its
+/// numbers (nerve from its temper);
 /// made fair like any card
 pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
     let mut stats = Stats { aim: 60, reflexes: 60, nerve: 62, teamwork: 60, aggression: 50, utility: 60 };
@@ -370,6 +371,7 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
             "reflexes" => stats.reflexes = n().unwrap_or(stats.reflexes),
             "aggression" => stats.aggression = n().unwrap_or(stats.aggression),
             "teamwork" => stats.teamwork = n().unwrap_or(stats.teamwork),
+            "utility" => stats.utility = n().unwrap_or(stats.utility),
             _ => {
                 if k == "temper" {
                     stats.nerve = match v {

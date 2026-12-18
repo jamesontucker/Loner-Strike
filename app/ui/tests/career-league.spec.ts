@@ -187,7 +187,7 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   const c = career(v);
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await tab(page, "Scouting").click();
-  await expect(page.locator(".sc-hdr")).toContainText("Numbers are the players’ real ratings.");
+  await expect(page.locator(".sc-hdr")).toContainText("Numbers are real bot settings.");
   const people = page.getByRole("navigation", { name: "People to scout" });
   await expect(people.locator(".sc-pers")).toHaveCount(7);
   await expect(people).toContainText("Ctrl Alt Defeat's five");
