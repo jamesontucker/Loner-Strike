@@ -4344,3 +4344,10 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
   at most 4,432 spots (caps 6000/48000). Human bots: rounds held ice 9/16, deko2 7/13, labtest 6/12, silent 5/10, tehina 9/10, dust2 2/11.
 - Gaps: labtest 400 -50 96 / 750 -300 404 and deko2 roof -1200 -612 289 - no body way up found (boost spots?). NEEDS-A-PERSON updated.
 - Cleanup: S:\ls-agents\zpclimb deleted, bench ~/zpclimb removed, nothing of mine running, no slot held.
+- **1.1.0 (ls30) on the new zm_ navs** (coordinator's check, 2026-12-17; the user's call: keep them live, no restore, no versioned
+  pack): pinned regamedll-bin-5.30.0.814-ls30 (reports 5.30.0.1523-dev), PC native hlds, old vs new nav. No crashes, no nav or
+  knowledge load errors; ls30 takes the new .lsv (deko2 1027 areas, 13 MB). Zombie bots up to a climbing stand-in person, old ->
+  new: ice 38% -> 81%, deko2 27% -> 42%, silent_hill 75% -> 60% (knifed at all 81% -> 80%). 12 bots alone: moving bots standing
+  still ice 3.6% -> 2.9%, deko2 2.5% -> 4.5%, silent_hill 3.7% -> 14.7% (ls30 zombies under human bots now camping its raised
+  spots - ls30 can't climb); rounds human bots held deko2 6/13 -> 15/16, silent_hill 4/11 -> 6/9. 1.1.0's downloader: 64 MB cap,
+  60 s per file (deko2's 13 MB needs ~2 Mbit/s).
