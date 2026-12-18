@@ -68,7 +68,7 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   const ask = useConfirm();
   const clanChan = `#${slug(c.clan.name)}`;
   // (a division in the words by its name, a league of your own's tier names too: never "main")
-  const named = <X extends { args: Record<string, unknown> }>(x: X): X => (typeof x.args?.division === "string" ? { ...x, args: { ...x.args, division: divName(t, c, x.args.division) } } : x);
+  const named = <X extends { args: Record<string, unknown> }>(x: X): X => (typeof x.args?.division === "string" ? { ...x, args: { ...x.args, division: divName(t, c, String(x.args.division)) } } : x);
   const pending = c.events.map((e, i) => ({ e: named(e), i })).filter(({ e }) => e.answer === null);
   // channels: the clan's, the scrim finder, #pickup when PUGs are on (its page a link in its topic),
   // any other the clan is in (#findclan, the league's), then private messages

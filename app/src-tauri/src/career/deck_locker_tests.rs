@@ -32,10 +32,10 @@ fn no_words_about_a_next_match_that_isnt_there() {
     let f = facts(&c, &n, &o);
     assert_eq!(f["nextMatch"], 0);
     let about_next = |uses: &[String]| uses.iter().any(|u| u == "nextVs" || u == "nextMap");
-    for e in deck().events.iter().filter(|e| about_next(&e.spec.uses)) {
+    for e in deck().events.iter().filter(|e| about_next(e.spec.uses.as_slice())) {
         assert!(eligible(&c, &n, &o, e, &f, &[]).is_none(), "{} asked with no next match", e.spec.id);
     }
-    for ch in deck().chatter.iter().filter(|x| about_next(&x.spec.uses)) {
+    for ch in deck().chatter.iter().filter(|x| about_next(x.spec.uses.as_slice())) {
         assert!(chat_ok(&c, &n, &o, ch, &f).is_none(), "{} said with no next match", ch.spec.id);
     }
     // and through the deck, many nights over: never an empty name or map
@@ -53,7 +53,7 @@ fn no_words_about_a_next_match_that_isnt_there() {
         }
     }
     for e in &c.events {
-        assert!(!about_next(&get(&e.id).map(|x| x.spec.uses.clone()).unwrap_or_default()), "{} asked with no next match", e.id);
+        assert!(!about_next(get(&e.id).map(|x| x.spec.uses.clone()).unwrap_or_default().as_slice()), "{} asked with no next match", e.id);
     }
 }
 
