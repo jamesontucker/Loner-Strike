@@ -16,7 +16,7 @@ import { selectionIds } from "./EditorScene";
 import { Dialogs } from "./Dialogs";
 // P4: prefab library, outside changes (MCP agents), Publish
 import { useOutsideChanges } from "./extras";
-import { useToolCrumbs } from "../common/shell";
+import { useToolCrumbs, useToolSteps } from "../common/shell";
 import { useReportAddress } from "../common/address";
 import { useDirty, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
@@ -63,9 +63,25 @@ export default function MapEditor(_: ToolProps) {
     if (atStart && startedWith.current !== undefined && doc && doc.docId !== startedWith.current) setAtStart(false);
   }, [atStart, doc]);
   const showing = !!doc && !atStart;
+  // B-W6: the start screen and the open map are one page here, so the "Map editor" crumb, Back and Forward
+  // go between them without the shell starting the page over, and without asking "Leave without saving
+  // your changes?": the map stays open in the app with its changes (the start screen says so).
+  useToolSteps("editor", (to) => {
+    const d = useEditor.getState().doc;
+    if (to === "") {
+      startedWith.current = d?.docId ?? null;
+      setAtStart(true);
+      return true;
+    }
+    if (d && to === addressName(d.name)) {
+      setAtStart(false);
+      return true;
+    }
+    return false;
+  });
   // the header's Test in Play: the bar's Playtest (beside Save) with a map open; off in the header without one
   useRegisterStudioPlay("editor", showing ? { run: playtestNow, inPage: true } : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoMap") });
-  useReportAddress("editor", showing ? `editor:${doc.name.replace(/[^A-Za-z0-9_.-]+/g, "_") || "map"}` : "editor");
+  useReportAddress("editor", showing ? `editor:${addressName(doc.name)}` : "editor");
   // P4 (P6's request): the open map's name in the breadcrumb, and a check before leaving with unsaved changes
   useToolCrumbs("editor", showing ? [{ label: doc.name }] : null);
   useDirty("editor", showing && !!doc?.dirty);
@@ -117,6 +133,9 @@ export default function MapEditor(_: ToolProps) {
   if (doc === null || atStart) return <Start onPick={replace} busy={fileBusy} error={loadError} open={doc ? { name: doc.name, dirty: doc.dirty, go: () => setAtStart(false) } : null} />;
   return <Editor replace={replace} />;
 }
+
+/** The open map in the editor's address ("editor:<this>"). */
+const addressName = (name: string) => name.replace(/[^A-Za-z0-9_.-]+/g, "_") || "map";
 
 type Pick = "new" | "open" | "import" | "recover" | number;
 
