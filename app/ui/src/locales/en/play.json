@@ -93,7 +93,8 @@
   },
   "jump": {
     "title": "Jump straight in",
-    "note": "Starts right away with the settings above."
+    "note": "Starts right away with the settings above.",
+    "noneForMode": "No maps for {{mode}} yet. <link>Get maps</link> made for it."
   },
   "live": {
     "changingMap": "Changing the map to {{map}}…",

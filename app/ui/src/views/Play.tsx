@@ -289,6 +289,12 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   const mapInfo = maps.find((m) => m.name === map);
   const suits = !mode || !MODE_PREFIX[mode.id] || fitsMode(mode.id, mapInfo ?? ({ name: map } as MapInfo), zmOn);
   const suggest = suits || !mode ? null : ([...recent, ...favs, ...maps].find((m) => !m.hidden && fitsMode(mode.id, m, zmOn))?.name ?? null);
+  // Jump straight in: in a mode that plays on its own maps, only those (the same test as the hint
+  // above and the map list's "Maps for {mode}"): recent first, then favorites, then the rest by name
+  const ownMaps = !!mode && !!MODE_PREFIX[mode.id];
+  const jumpMaps = !ownMaps
+    ? (recent.length > 0 ? recent : favs).slice(0, 6)
+    : [...new Map([...recent, ...favs, ...[...maps].sort((a, b) => COLLATOR.compare(a.name, b.name))].filter((m) => !m.hidden && fitsMode(mode.id, m, zmOn)).map((m) => [m.name, m] as const)).values()].slice(0, 6);
   // what needs a mode shows greyed while the modes load, so the form doesn't jump
   const withMode = !!mode || optsQ.isLoading;
   const noBots = !mode || botCount === 0;
@@ -450,17 +456,23 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
         </PlayLinks>
         {targetKey() === "local" && <DeckControls />}
       </div>
-      {(recent.length > 0 || favs.length > 0) && (
+      {(ownMaps ? maps.length > 0 : recent.length > 0 || favs.length > 0) && (
         <section className="jump">
           <div className="section-title">
             <h2>{t("jump.title")}</h2>
             <span className="muted small-note">{t("jump.note")}</span>
           </div>
-          <div className="maps">
-            {(recent.length > 0 ? recent.slice(0, 6) : favs.slice(0, 6)).map((m) => (
-              <MapCard key={m.name} map={m} onClick={() => launch(m.name, botCount)} />
-            ))}
-          </div>
+          {jumpMaps.length > 0 ? (
+            <div className="maps">
+              {jumpMaps.map((m) => (
+                <MapCard key={m.name} map={m} onClick={() => launch(m.name, botCount)} />
+              ))}
+            </div>
+          ) : (
+            <p className="muted jump-none">
+              <Trans t={t} k="jump.noneForMode" vars={{ mode: modeName(mode!) }} components={{ link: <button type="button" className="link inline" onClick={() => useNav.getState().go("more", "maps")} /> }} />
+            </p>
+          )}
         </section>
       )}
       {/* (after Jump straight in: starting a game comes first, so it stays in view) */}
