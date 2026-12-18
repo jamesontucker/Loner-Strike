@@ -251,7 +251,7 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
 
 function LogLine({ m, c, chan, pick }: { m: Message; c: CareerData; chan: string; pick: (id: string) => void }) {
   const { t } = useT("career");
-  const said = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
+  const said = t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: chan.replace(/^#/, "") });
   const text = m.key.startsWith("talk.w.") ? typed(said, m.who) : said;
   if (m.who === "*") {
     // (a server line that already reads as one: "* netsplit...")

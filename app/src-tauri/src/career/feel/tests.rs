@@ -118,12 +118,17 @@ fn contracts_come_from_the_coach_and_milestones_from_real_counts() {
     assert_eq!((k[0].kind, k[0].who.as_str(), k[0].target), ("siteheld", "B", ((3 * n.maxrounds.max(10)) / 30).max(1)));
     assert!(k[0].why.contains("Bombsite B"));
     assert_eq!(k[1].kind, "opening");
+    // C-015: each says which night set it (the result page shows "set after …", not tonight's)
+    assert!(k.iter().all(|x| x.after == "old"), "{k:?}");
+    assert_eq!(plan(&tonight(&c, &n, false, None), "m")["contracts"][0]["after"], json!("old"));
     assert!(k.iter().all(|x| CONTRACT_KINDS.contains(&x.kind)));
     assert_eq!(contracts(&c, &n, 1).len(), 1);
     assert!(contracts(&c, &n, 0).is_empty());
     // no notes at all: the coach's standing goals
     let fresh = career();
-    assert_eq!(contracts(&fresh, fresh.night("w1").unwrap(), 2).len(), 2);
+    let standing = contracts(&fresh, fresh.night("w1").unwrap(), 2);
+    assert_eq!(standing.len(), 2);
+    assert!(standing.iter().all(|x| x.after.is_empty()));
 
     // milestones: a player 3 kills short of 100 gets the 100th; Focused only the big ones
     let mut c = career();

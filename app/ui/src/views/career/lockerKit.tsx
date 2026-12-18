@@ -52,7 +52,7 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
   const asker = e.who === "*" ? "" : c.players.find((p) => p.id === e.who)?.name ?? e.who;
   const args = { ...(e.args as Record<string, string>), asker };
   const ctx = info?.ctx && hasText(info.ctx) ? t(info.ctx, args) : "";
-  const label = (k: number) => t(gk(`${textKey}.choices.${k}.label`, e.args.g), e.args as Record<string, string>);
+  const label = (k: number) => t(gk(`${textKey}.choices.${k}.label`, e.args.g, e.args.off), e.args as Record<string, string>);
   return (
     <div className="career-irc-answer" aria-busy={sending || undefined} data-event={e.id}>
       <p>{asker ? t("locker.waiting", { name: asker }) : tl("ui.waiting")}</p>
@@ -94,5 +94,5 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
 
 /** the choices' labels (for a typed answer: it counts as the nearest one) */
 export function choiceLabels(t: (k: string, v?: Record<string, string>) => string, e: Event, textKey: string, count: number) {
-  return Array.from({ length: count }, (_, k) => t(gk(`${textKey}.choices.${k}.label`, e.args.g), e.args as Record<string, string>));
+  return Array.from({ length: count }, (_, k) => t(gk(`${textKey}.choices.${k}.label`, e.args.g, e.args.off), e.args as Record<string, string>));
 }

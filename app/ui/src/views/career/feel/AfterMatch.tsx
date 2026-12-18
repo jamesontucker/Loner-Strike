@@ -12,7 +12,8 @@ import { openMore } from "../more/pages";
 import type { TabProps } from "../tabProps";
 import { failed, type Fail, type View } from "../types";
 import { useReplay } from "../weekKit";
-import { reportUrl, scrapUrl, type FeelNight, type Highlight } from "./types";
+import { nightKind } from "../more/leagueKit";
+import { reportUrl, scrapUrl, type Contract, type FeelNight, type Highlight } from "./types";
 import "./feel.css";
 
 const K = (s: string) => `gameFeel.after.${s}`;
@@ -38,6 +39,13 @@ export default function AfterMatch({ view, setView, openTab, night }: TabProps &
   const crossed = (n.feelResult?.milestones ?? []).filter((m) => m.crossed?.length);
   const rewards = n.feelRewards ?? [];
   const goals = plan?.contracts ?? [];
+  // (a goal's reason is about the night that set it, not tonight: say which night that was)
+  const setAfter = (g: Contract) => {
+    const from = g.after ? c.nights.find((x) => x.id === g.after) : undefined;
+    if (!from) return g.why;
+    const vs = c.others.find((o) => o.id === from.vs)?.name ?? from.vs;
+    return t(K("goalSetAfter"), { night: nightKind(t, from), vs, why: g.why });
+  };
   const got = n.feelResult?.contracts ?? [];
   const pics = n.scrapbook ?? [];
   const hof = view.feel?.hof ? n.hof ?? [] : [];
@@ -130,7 +138,7 @@ export default function AfterMatch({ view, setView, openTab, night }: TabProps &
                 return (
                   <li key={i} className={done ? "done" : ""}>
                     <b>{done ? t(K("goalDone"), { text: g.done }) : t(K("goalMissed"), { text: g.text, got: back?.count ?? 0, target: g.target })}</b>
-                    <small>{done && reward ? reward.rewardText : g.why}</small>
+                    <small>{done && reward ? reward.rewardText : setAfter(g)}</small>
                   </li>
                 );
               })}

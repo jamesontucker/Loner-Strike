@@ -21,7 +21,9 @@ export type NewClan = { name: string; tag: string; style: string; region: string
 export const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au", "ca", "es", "ar", "cl", "ua", "kr", "cn", "jp", "za", "tr", "eg", "nz"];
 
-export const gk = (key: string, g?: unknown) => (g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key);
+export const gk = (key: string, g?: unknown, off?: unknown) =>
+  // (after your season ended: "next season" where the line says "sunday"; deck.rs season_over_words)
+  off === true && hasText(`${key}_off`, "career") ? `${key}_off` : g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key;
 
 /** Rival skill: Gentle / Normal / Steep (curve.rs) */
 export function RivalPick({ value, set, disabled }: { value: string; set: (v: string) => void; disabled?: boolean }) {

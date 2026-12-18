@@ -285,7 +285,7 @@ function FindScrim({ view, setView, booked, map, day }: { view: View; setView: (
       <div className="pr-ttl"><b>{chan}</b><span>{t("practice2.topic")}</span></div>
       <div className="pr-log" ref={log} role="log">
         {lines.map((m, i) => {
-          const text = t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: chan.slice(1) });
+          const text = t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: chan.slice(1) });
           return (
             <div key={i} className="pr-ln">
               <time>[{clockOf(m.n)}]</time>

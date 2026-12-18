@@ -885,11 +885,50 @@ pub fn effects(ch: &Choice, has_hint: bool) -> Vec<Value> {
     v
 }
 
+/// Whether a league match night of yours is still to come this season: one waiting, a table
+/// that's still being decided with you in the top places, or a playoff you're still in (C-020)
+pub fn season_left(c: &Career) -> bool {
+    if c.nights.iter().any(|x| x.kind == "match" && x.state != "done") {
+        return true;
+    }
+    let Some(s) = c.league.as_ref() else { return false };
+    if !s.ended.is_empty() {
+        return false;
+    }
+    let me = c.clan.id.as_str();
+    let playoffs: Vec<&super::league::Fixture> = s.fixtures.iter().filter(|f| f.stage != "league").collect();
+    if playoffs.is_empty() {
+        // (the positional week not drawn yet, or the table still open: you may go on)
+        if !s.fixtures.iter().any(|f| f.stage == "league" && f.week > super::season::rr(s)) {
+            return true;
+        }
+        let table = super::league::standings(&s.clans, &s.fixtures);
+        let place = table.iter().position(|r| r.clan == me).unwrap_or(usize::MAX);
+        let through = if table.len() < 4 { 2 } else { 4 };
+        return place < through || s.fixtures.iter().any(|f| f.stage == "league" && f.score.is_none());
+    }
+    let Some(last) = playoffs.iter().filter(|f| f.a == me || f.b == me).max_by_key(|f| (f.week, f.stage == "final")) else { return false };
+    last.score.is_none() || (last.stage == "semi" && super::league::winner(last) == me)
+}
+
+/// After a night that ended your season: its questions still waiting are marked `off`, so their
+/// answers say "next season" where they'd say "sunday" (the page's `_off` texts, parts.tsx gk)
+pub fn season_over_words(c: &mut Career, night: &str) {
+    if season_left(c) {
+        return;
+    }
+    for e in c.events.iter_mut().filter(|e| e.night == night && e.answer.is_none()) {
+        e.args.insert("off".into(), json!(true));
+    }
+}
+
 /// The Locker room's waiting questions for the page: where their words are, what each choice
 /// does, the context line, and the answer each takes if you don't (deck events and the Career
 /// additions' questions; the first slice's own reactions wait for you)
 pub fn view(c: &Career) -> Value {
     let mut out = Vec::new();
+    // (nobody on the bench: a "sits out" answer can't bench anyone, so it says so; C-019)
+    let bench = c.players.iter().any(|p| p.clan == c.clan.id && p.bench);
     for (i, e) in c.events.iter().enumerate().filter(|(_, e)| e.answer.is_none()) {
         let ev = get(&e.id);
         let key = story::ekey(&e.id);
@@ -919,6 +958,9 @@ pub fn view(c: &Career) -> Value {
                 let hint = ev.is_some_and(|ev| ev.spec.choices.get(k).is_some_and(|x| x.hint));
                 let mut list = effects(ch, hint);
                 for x in list.iter_mut() {
+                    if !bench && x["k"] == "sitOut" {
+                        x["k"] = json!("sitOutNoBench");
+                    }
                     if let Some(r) = x.get("role").and_then(|v| v.as_str()).map(String::from) {
                         x["who"] = json!(role_name(&r));
                     }

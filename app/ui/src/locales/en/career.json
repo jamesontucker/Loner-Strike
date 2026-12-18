@@ -733,10 +733,12 @@
       "choices": {
         "0": {
           "label": "that was disgusting. do it again sunday",
+          "label_off": "that was disgusting. do it again next season",
           "reply": "already practicing the face i make"
         },
         "1": {
           "label": "its a scrim. sunday counts",
+          "label_off": "its a scrim. next season counts",
           "reply": "ok. wow. ok"
         }
       }
@@ -753,6 +755,7 @@
         },
         "1": {
           "label": "fix it before sunday",
+          "label_off": "fix it before next season",
           "reply": "yeah. ok"
         },
         "2": {
@@ -821,6 +824,7 @@
       "choices": {
         "0": {
           "label": "{{blamed}}, slow down sunday",
+          "label_off": "{{blamed}}, slow down next season",
           "reply": "thank you. justice"
         },
         "1": {
@@ -1387,6 +1391,10 @@
       "missed": "Missed the playoffs"
     },
     "topFour": "Top four of {{n}} go on",
+    "weekByTable": "Week {{week}}: by the table",
+    "wonIt": "{{stage}}: {{clan}}",
+    "withoutYou": "Played without you.",
+    "withoutYouWon": "Played without you. {{clan}} won it.",
     "playoffs": "Playoffs",
     "flyOut": "The champion flies out",
     "titleDecided": "Top four play off",
@@ -1438,7 +1446,7 @@
       "line": "{{season}} {{year}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
       "lineLeague": "{{season}} {{year}}, {{league}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
       "before": "before you",
-      "founded": "The Dial Tone League since spring {{year}}.",
+      "founded": "The {{league}} since spring {{year}}.",
       "rivalry": "{{a}} and {{b}} have met in {{finals}} finals.",
       "older_one": "{{count}} more season",
       "older_other": "{{count}} more seasons"
@@ -3165,7 +3173,8 @@
       "sub": "Four short steps. The summary on the side shows what you'll get, and Start works from any step.",
       "world": "The world",
       "worldText": "A fresh world: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
-      "worldTextYear": "A world from {{year}}: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
+      "worldTextYear": "A world from {{year}}: the {{league}}, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
+      "premadeLeague": "Dial Tone League",
       "startYear": "Starts in",
       "springYear": "Spring {{year}}",
       "yearSub": {
@@ -3177,7 +3186,7 @@
       },
       "pastText_one": "The league already has {{count}} season behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
       "pastText_other": "The league already has {{count}} seasons behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
-      "pastNone": "The Dial Tone League's first season: no past yet, everyone starts even.",
+      "pastNone": "The {{league}}'s first season: no past yet, everyone starts even.",
       "seasonLength": "Season length",
       "lengths": {
         "normal": {
@@ -4668,6 +4677,7 @@
       "goals": "Coach's goals",
       "goalDone": "Done: {{text}}",
       "goalMissed": "Missed: {{text}} ({{got}} of {{target}})",
+      "goalSetAfter": "Set after {{night}} vs {{vs}}. {{why}}",
       "scrapbook": "Scrapbook",
       "toScrapbook": "Open the scrapbook",
       "scrapAlt": "The final scoreboard on {{map}}",

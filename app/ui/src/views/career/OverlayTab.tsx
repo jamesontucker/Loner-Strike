@@ -146,7 +146,7 @@ export default function OverlayTab({ view }: TabProps) {
               notes: [
                 { kind: "keep", text: t("coach.keepPlan", { plan: "Fake A, go B", won: "4", of: "5" }) },
                 { kind: "cost", text: t("coach.costAhead", { count: "2", rounds: "6, 11" }) },
-                { kind: "try", text: t("coach.trySite", { site: "B", count: "6", of: "9", held: "2" }) },
+                { kind: "try", text: t("coach.tryTrades", { count: "5", deaths: "9" }) },
               ],
             },
           }

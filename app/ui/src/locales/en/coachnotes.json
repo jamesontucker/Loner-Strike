@@ -21,7 +21,8 @@
     "kind": {
       "keep": "Working",
       "cost": "Hurting you",
-      "try": "Next half"
+      "try": "Next half",
+      "later": "When you're {{side}} again"
     },
     "none": "Nothing stood out in the first half.",
     "what": "From what happened in the first half: the money, the deaths, trades, their sites and your plans."

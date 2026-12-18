@@ -3446,6 +3446,22 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     }
     // (a bot friend who was a ringer tonight goes home: friends.rs)
     friends::tidy(c);
+    // (your season is over: tonight's questions say "next season", not "sunday"; deck.rs)
+    deck::season_over_words(c, &n.id);
+}
+
+/// The week after a match night: the next league week (a bye week before it is skipped:
+/// custom.rs's odd counts); after a playoff night, the final's week when you won the semifinal,
+/// else the season stays on the week it ended in (C-012: no week past your last night)
+fn week_after(c: &Career, n: &Night, o: &Outcome) -> u32 {
+    if let Some(w) = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()) {
+        return (c.week + 1).max(w + 1);
+    }
+    let fw = c.league.as_ref().and_then(|s| s.fixtures.iter().find(|f| season::night_id(f) == n.id && (f.a == c.clan.id || f.b == c.clan.id)).map(|f| f.week));
+    let Some(fw) = fw else { return c.week + 1 };
+    // (the final comes the week after the semifinals: rr + 3, season.rs)
+    let plays_on = n.id == "semi" && o.score[0] > o.score[1];
+    c.week.max(if plays_on { fw + 1 } else { fw })
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
@@ -3520,9 +3536,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     c.played = now();
     if n.kind == "match" {
-        // (the week after this one; a bye week before it is skipped: custom.rs's odd counts)
-        let w = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()).unwrap_or(0);
-        c.week = (c.week + 1).max(w + 1);
+        c.week = week_after(c, n, &o);
     }
     let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
     let changes = people::after_night(c, &n.kind, &o, &asked);
@@ -3898,6 +3912,26 @@ mod localrun;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// C-012: a played semifinal stays in its week when you're out; a won one moves to the final's
+    #[test]
+    fn the_week_never_moves_past_your_last_night() {
+        let mut c = new_career("c-weekafter", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let w3 = c.night("w3").unwrap().clone();
+        c.week = 3;
+        assert_eq!(week_after(&c, &w3, &Outcome::default()), 4);
+        let s = c.league.as_mut().unwrap();
+        s.fixtures.push(league::Fixture { week: 9, stage: "semi".into(), a: me.clone(), b: "x".into(), score: Some([8, 13]), ..Default::default() });
+        let semi = Night { id: "semi".into(), kind: "match".into(), ..c.night("w3").unwrap().clone() };
+        c.week = 9;
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [8, 13], ..Default::default() }), 9, "out: the season ends on the semifinal's week");
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [13, 8], ..Default::default() }), 10, "through: the final's week");
+        c.league.as_mut().unwrap().fixtures.push(league::Fixture { week: 10, stage: "final".into(), a: me, b: "y".into(), score: Some([13, 10]), ..Default::default() });
+        c.week = 10;
+        let fin = Night { id: "final".into(), ..semi };
+        assert_eq!(week_after(&c, &fin, &Outcome { score: [13, 10], ..Default::default() }), 10);
+    }
 
     /// The Locker room never leaves you talking to nobody: with AI Conversation off (a test build's
     /// settings), talk outside an event gets reply: true from /say and a written line from /reply

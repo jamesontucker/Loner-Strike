@@ -285,6 +285,9 @@ pub struct Contract {
     /// the coach's note it comes from (its key) and why, in words
     pub from: String,
     pub why: String,
+    /// the night whose notes set it ("" for the standing goals): the result page says "set after
+    /// the scrim vs …", as `why` is about that night, not tonight
+    pub after: String,
 }
 
 /// Your clan's last played night with coach notes (the recording that explains losses)
@@ -307,8 +310,10 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
             out.push(k);
         }
     };
-    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: String, done: String, reward: &'static str, reward_text: String, from: &str, why: String| Contract { kind, target, who: who.into(), who_name, text, done, reward, reward_text, from: from.into(), why };
-    if let Some(prev) = last_notes(c, n) {
+    let prev = last_notes(c, n);
+    let after = prev.map(|p| p.id.clone()).unwrap_or_default();
+    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: String, done: String, reward: &'static str, reward_text: String, from: &str, why: String| Contract { kind, target, who: who.into(), who_name, text, done, reward, reward_text, after: if from.is_empty() { String::new() } else { after.clone() }, from: from.into(), why };
+    if let Some(prev) = prev {
         let o = prev.result.as_ref().unwrap();
         for note in &o.coach {
             let a = &note.args;
@@ -350,10 +355,10 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                 }
                 "coach.keepSide" => {
                     if s("side").contains("CT") {
-                        push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds: finish them.", s("won"), s("of"))));
+                        push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds last time: finish them.", s("won"), s("of"))));
                     } else {
                         let t = scale(6);
-                        push(mk("plant", t, "", String::new(), format!("plant {t} bombs"), format!("{t} plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds: get the bomb down.", s("won"), s("of"))));
+                        push(mk("plant", t, "", String::new(), format!("plant {t} bombs"), format!("{t} plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds last time: get the bomb down.", s("won"), s("of"))));
                     }
                 }
                 "coach.keepBest" => {
@@ -631,7 +636,7 @@ fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) 
                 "plant" => (scale(4), format!("{short} plants {} bombs", scale(4)), format!("{short} planted {} bombs", scale(4))),
                 _ => (scale(2), format!("{short} defuses {} bombs", scale(2)), format!("{short} defused {} bombs", scale(2))),
             };
-            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into() });
+            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into(), after: String::new() });
             given += 1;
         }
     }
@@ -772,7 +777,7 @@ pub fn plan(t: &Tonight, id: &str) -> Value {
     json!({
         "match": id,
         "features": t.features,
-        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why})).collect::<Vec<_>>(),
+        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why, "after": k.after})).collect::<Vec<_>>(),
         "milestones": t.milestones.iter().map(|m| json!({"who": m.who, "kind": m.kind, "before": m.before, "mark": m.mark, "title": m.title, "sub": m.sub})).collect::<Vec<_>>(),
         "hltv": {"base": t.hltv.0, "record": t.hltv.1},
         "ladder": t.ladder,

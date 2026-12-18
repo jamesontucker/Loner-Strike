@@ -123,7 +123,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
             <div className="sys">{t("week2.night.conVs", { us: c.clan.name, them: clanName(c, n.vs), map: n.map })}</div>
             <div className="sys">{rulesLine(n)}</div>
             {chat.map((m) => (
-              <div key={m.n}>&lt;{m.who === "you" ? t("lineup.you") : c.players.find((p) => p.id === m.who)?.name ?? m.who}&gt; {t(gk(m.key, m.args?.g), { ...(m.args as Record<string, string>), chan: "clan" })}</div>
+              <div key={m.n}>&lt;{m.who === "you" ? t("lineup.you") : c.players.find((p) => p.id === m.who)?.name ?? m.who}&gt; {t(gk(m.key, m.args?.g, m.args?.off), { ...(m.args as Record<string, string>), chan: "clan" })}</div>
             ))}
             {view.recordings && view.recordings.keep !== 0 && <div className="sys">* {t("week2.night.conRecorded")}</div>}
           </div>
