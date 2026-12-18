@@ -4582,3 +4582,52 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
     and conflicts textually with this branch there. Keep this branch's version (state set in `go`, trail, menu, key) and
     careerflow2's careers-side query invalidation; drop its `watching` ref / `watchesOther`.
   - PC scratch S:\ls-agents\r4b8 deleted; nothing of mine running; no slot held (no cargo).
+
+## careerflow2-120 (12-18 Career walkthrough, second half: C-007, C-012, C-015..C-029 + two 12-11 open items; agent 2026-12-18)
+- **Branch** careerflow2-120 off feat14-120 (6f410704f), merged with feat14-120 at 4812bfb3d (Career.tsx: B8's watch-page rail
+  hiding kept, mine dropped; the careers-list refresh kept). Worktree ~/loner-strike-careerflow2. PC scratch S:\ls-agents\cflow2.
+- **Fixed** (root causes):
+  - C-007 coach.rs `half_notes`/`pick` (outside `candidates()`): at half-time the "try" is one for the coming half (trades,
+    money, practice); a site/plan note about the side just left becomes kind "later", labelled "When you're CT again".
+  - C-015 feel.rs: a goal keeps the night that set it (`after`); the result says "Set after Scrim vs Sauna Rush. ..." ; the
+    keepSide reasons say "last time". C-025 goal words count one ("1 trade", "hold A 1 time"), co-op contracts too.
+  - C-012 mod.rs `week_after`: a semifinal you lose (or a final) no longer moves the week on; the side menu's careers list
+    is refetched when the week or the waiting count changes (Career.tsx), so "Week N" matches the card.
+  - C-018 League road: the positional week shows from week 1 ("Week 8: by the table"), "Week 1 of 8" from length.weeks.
+  - C-027 League road: playoffs and World Finals played without you show the winner's crest ("Final: LBH") or a dash.
+  - C-016 NewCareer world/past lines and League history heading use the region's league (past.rs `league`).
+  - C-019 deck.json `late` needs benchCount>=1; a "sits out" answer with an empty bench says "Nobody's on the bench, so X
+    still plays" (deck::view chip sitOutNoBench).
+  - C-020 deck::season_over_words (end of finish_night, after trim_asks): when no league night of yours is left, tonight's
+    questions get args.off and the UI's gk picks `_off` texts ("next season" for "sunday"; 15 labels/replies).
+  - C-021 Settings: Rival skill shows the league's other clans in the takeover list's strength ("strength 58 to 77"), the
+    per-setting numbers dropped; storage chip "Up to 500 MB" from the real cap.
+  - C-022 ladder::clans_for: made clans spread over the region's countries (80% of a clan's players from its country);
+    handles from regions::handle (region's, ladder's, then made "v3lvet"-style), a number only when all are taken.
+  - C-023 takeover preview and the career share a seed: NewCareer sends `seed` to /api/career/world and /new; new career
+    applies the code before region_world (a world code typed now also shapes a takeover's region clans).
+  - C-024 deck::answered writes a ledger line for any fund answer (more.money.locker with the answer's words), tryout signing
+    fee too (more.money.signFee); the Fund shows every ledger entry of the last week and names players/gear by name.
+  - C-025: "Do not type that" reworded; live page counts rounds from warmup/knife (no "1 round before you opened");
+    "hot form" context; IRC "Now talking in #frag-kitchen" + topic change when the roster is full; Get ready's Server box
+    labels the #clan lines; duo partners need 3 nights together in a built clan; glossary term inside an option is plain.
+  - C-026 ladderChallenge: a one-map match "right now", no heat (the heat went to the wrong clan).
+  - C-028 calendar::fresh re-keys people's memories of the old calendar's nights ("w1" -> "w1_c1"); What it changed lists
+    tonight's players and opponents only. 12-11 item: the five's same memory is one line ("Leek 4-18, Nap 15-16 ... remember
+    it: lost to Night Shift 4-16").
+  - C-029 Why you lost: rows show "Note 1: This cost you", notes numbered once; Replay opened from Career says "Your night
+    against X on map (a-b)" and labels the one person "You (name)" (stores/tools careerReplay).
+  - 12-11 item: the week strip collapses runs of free days into one card ("Mon - Tue, 2 free days").
+- **Tests**: Rust new: coach half_time_try_is_for_the_coming_half, tests::the_week_never_moves_past_your_last_night,
+  deck sitting_out_needs_a_bench / questions_after_your_season_ends_say_next_season / fund_answers_are_in_the_ledger,
+  calendar memories_keep_their_own_seasons_night, regions made_clans_spread_over_the_region_with_fresh_handles, takeover
+  the_preview_shows_the_stars_you_get, feel goal_words_count_one_and_more (+ contracts test). Playwright career-flow2.spec.ts
+  (new, 9 tests) + career-week.spec.ts updated (4 cards).
+- **Left / decisions** (not built): C-024 "the fund never moves by itself" (chip-in = server + Vent with five) is a balance
+  call; C-025 scrimWorst after a winning scrim (story.rs after_night scrim block is careerflow-120's: ask it only when the
+  worst had more deaths than kills); C-021's "Hard bots are about 50" scale line kept as written.
+- **Gates on 2ad0df911** (PC, slot1, -j 2): cargo career:: 337/337; full 2350 passed / only the 5 known Windows failures;
+  mcp_route_coverage pass (no new routes; /api/career/world takes `seed`); tsc 0. Playwright fake suite: Chromium large+small
+  258/258 (career-flow2, -week, -coach, -regions, -league, -locker-deck, -ux, -more-league, career.spec); WebKit 36/36
+  (career-flow2, -week, -coach, -regions, -locker-deck). Screenshots checked (week strip, result, half-time, season-end road).
+  No plugins changed. S:\ls-agents\cflow2 removed after the run.
