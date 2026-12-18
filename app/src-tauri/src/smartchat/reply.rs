@@ -1015,27 +1015,27 @@ pub fn has_slur(text: &str) -> bool {
 /// gm_botchat's "seek" and "real_life" filters word for word (filter_init PAT[8] and PAT[4]), read as the game reads
 /// a line: lowercase, then with leetspeak and punctuation undone (filter_norm 0 and 1). Always dropped, everywhere
 const SEEK_PATTERNS: [&str; 2] = [
-    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b|\b(meet|ls_meet|come over|ls_come)\b[ -~]{0,40}\b(after school|for real|irl|in real life|in person|tonight|tomorrow|weekend|(mon|tues|wednes|thurs|fri|satur|sun)days?|at (my|ur|your|his|her|their) (house|place|home|crib)|at home)\b",
+    r"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b|\b(meet|lsmeet|come over|lscome)\b[ -~]{0,40}\b(after school|for real|irl|in real life|in person|tonight|tomorrow|weekend|(mon|tues|wednes|thurs|fri|satur|sun)days?|at (my|ur|your|his|her|their) (house|place|home|crib)|at home)\b",
     r"\b(ur|your) (address|ip|real name|phone|home)\b|\bwhere (do )?(u|you) live\b|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b(facebook|myspace|instagram)\b|\b(ur|your) (full|last|real) name\b|\bmy (address|phone|number|ip|street) is\b|\b\d+ \w+ (street|avenue|ave|road|lane|drive)\b",
 ];
 
 /// Team talk SEEK_PATTERNS[0] would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"):
-/// before it reads a line, only the place phrase is swapped for a word of its own (ls_meet, ls_come) and "call me when you
+/// before it reads a line, only the place phrase is swapped for a word of its own (lsmeet, lscome) and "call me when you
 /// see them" blanked; the word after it (group f, by number: the game's regex_replace has no named ones) and the rest of the line stay and are read, so "lets meet at a after
 /// school" and "come over to mid for real" are still caught. A one-letter site counts only before team talk or the end.
 /// gm_botchat's SEEK_OK / SEEK_OK_AS word for word
 const SEEK_OK: [(&str, &str); 4] = [
     (
         r"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
-        "ls_meet$8",
+        "lsmeet$8",
     ),
     (
         r"\bcome over (here|there|this way|that way)(?P<f>[,.!?;:]* (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|[,.!?;:]*\s*$)",
-        "ls_come$2",
+        "lscome$2",
     ),
     (
         r"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
-        "ls_come$5",
+        "lscome$5",
     ),
     (
         r"\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b",
@@ -1095,10 +1095,12 @@ fn filter_norm(low: &str, mode: u8) -> String {
 /// A seek line in English (SEEK_PATTERNS), as the game reads it: the line lowercase, and filter_norm 0 and 1
 pub fn has_seek(text: &str) -> bool {
     let low = text.to_lowercase();
-    [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| {
-        // (the seek pattern reads the line with its team talk swapped, as the game does)
-        seek_res().iter().enumerate().any(|(i, r)| if i == 0 { r.is_match(&seek_team_talk(v)) } else { r.is_match(v) })
-    })
+    // (the seek pattern reads the line with its team talk swapped in the line as written, then as it is and normalized,
+    // as the game does: "come over here!" isn't "come over herei")
+    let sw = seek_team_talk(&low);
+    let res = seek_res();
+    [filter_norm(&sw, 0), filter_norm(&sw, 1), sw.clone()].iter().any(|v| res[0].is_match(v))
+        || [low.clone(), filter_norm(&low, 0), filter_norm(&low, 1)].iter().any(|v| res[1..].iter().any(|r| r.is_match(v)))
 }
 
 /// has_seek in any language: English's (the game's patterns), every language's [seek] list (wordlist.rs: "скинь фото",

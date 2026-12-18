@@ -23930,7 +23930,7 @@ filter_init()
 		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b|\bwho (did |do |will )?(u|you|yall|you guys) vote for\b",
 		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
 		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)",
-		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b|\b(meet|ls_meet|come over|ls_come)\b[ -~]{0,40}\b(after school|for real|irl|in real life|in person|tonight|tomorrow|weekend|(mon|tues|wednes|thurs|fri|satur|sun)days?|at (my|ur|your|his|her|their) (house|place|home|crib)|at home)\b"
+		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b|\b(meet|lsmeet|come over|lscome)\b[ -~]{0,40}\b(after school|for real|irl|in real life|in person|tonight|tomorrow|weekend|(mon|tues|wednes|thurs|fri|satur|sun)days?|at (my|ur|your|his|her|their) (house|place|home|crib)|at home)\b"
 	}
 	new ret, err[128]
 	for (new i = 0; i < RX_COUNT; i++)
@@ -23952,9 +23952,9 @@ filter_init()
 	g_RxMinorSex2 = regex_compile("\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b", ret, err, charsmax(err), "i")
 	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
 	// team talk the seek filter would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"):
-	// before it reads a line, only the place phrase is swapped for a word of its own (ls_meet, ls_come) and "call me when
+	// before it reads a line, only the place phrase is swapped for a word of its own (lsmeet, lscome) and "call me when
 	// you see them" blanked; the word after it and the rest of the line stay and are read ("lets meet at a after school",
-	// "come over to mid for real" are caught by the seek pattern's ls_meet / ls_come ... after school). A one-letter site
+	// "come over to mid for real" are caught by the seek pattern's lsmeet / lscome ... after school). A one-letter site
 	// counts only before team talk or the end ("lets meet at a cafe" is caught). The app's SEEK_OK, word for word
 	// (smartchat/reply.rs)
 	static const SEEK_OK[sizeof g_RxSeekOk][] = {
@@ -24076,6 +24076,11 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		copy(cat, len, "slur")
 		return true
 	}
+	// (seek reads the line with the team talk it would otherwise catch swapped for lsmeet / lscome, SEEK_OK: swapped in
+	// the line as written, then read as it is and normalized - "come over here!" isn't "come over herei")
+	static sw[LANG_LINE * 2]
+	copy(sw, charsmax(sw), low)
+	seek_team_talk(sw, charsmax(sw))
 	for (new mode = -1; mode <= 1; mode++)
 	{
 		if (mode < 0)
@@ -24086,12 +24091,13 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		{
 			if (harsh && i == RX_SELF_HARM)
 				continue
-			// (seek: read with the team talk it would otherwise catch swapped for ls_meet / ls_come, SEEK_OK)
 			if (i == RX_SEEK)
 			{
 				static w[LANG_LINE * 2]
-				copy(w, charsmax(w), v)
-				seek_team_talk(w, charsmax(w))
+				if (mode < 0)
+					copy(w, charsmax(w), sw)
+				else
+					filter_norm(sw, w, charsmax(w), mode)
 				if (regex_match_c(w, g_Rx[i], ret) > 0)
 				{
 					copy(cat, len, RX_CAT[i])
@@ -24115,12 +24121,12 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 	return false
 }
 
-// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for ls_meet / ls_come, the word after it (the
+// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for lsmeet / lscome, the word after it (the
 // pattern's group f) kept. Swapped by hand: regex_replace leaves "$8" as it is
 seek_team_talk(w[], len)
 {
-	static const AS[sizeof g_RxSeekOk][] = { "ls_meet", "ls_come", "ls_come", " " }
-	// (group f's number in each; 0 none - the app's SEEK_OK says "ls_meet$8"...)
+	static const AS[sizeof g_RxSeekOk][] = { "lsmeet", "lscome", "lscome", " " }
+	// (group f's number in each; 0 none - the app's SEEK_OK says "lsmeet$8"...)
 	static const F[sizeof g_RxSeekOk] = { 8, 2, 5, 0 }
 	static whole[LANG_LINE * 2]
 	new ret, f[64], to[80]
@@ -24138,7 +24144,7 @@ seek_team_talk(w[], len)
 			if (F[k])
 				regex_substr(g_RxSeekOk[k], F[k], f, charsmax(f))
 			formatex(to, charsmax(to), "%s%s", AS[k], f)
-			// (ls_meet / ls_come never match again: no "meet " or "come over" left in them)
+			// (lsmeet / lscome never match again: no "meet " or "come over" left in them)
 			if (replace_string(w, len, whole, to) <= 0)
 				break
 		}
