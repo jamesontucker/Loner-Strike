@@ -265,20 +265,17 @@ stop 0 -1050 128
 stop -150 -950 0
 stop -700 -1170 0
 post -150 -950 0
-plan ct often=often id=mirage-plan-ct src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: site-heavy, light mid
+plan ct often=rarely id=mirage-plan-ct src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: site-heavy, light mid
 group 1 name=Pit: meet them in the smoke
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=smoke
-post -300 -1000 0
 group 2 name=A: facing balcony, ladder
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -150 -950 0 do=hold on=contact throw=flash
-post -950 -900 0
-post -150 -950 0
 group 1 name=B, aggressive
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -286,14 +283,12 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -2000 1675 0 do=hold on=contact throw=flash
-post -2300 1290 0
 group 1 for=anchor need=1 name=B back, basement exit
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0
 stop -2250 775 0
 stop -2600 1000 0 do=hold on=contact
-post -2700 1200 0
 plan ct when=pistol id=mirage-era-ctpistol src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: pistol A crossfire
 group 1 name=Balcony
 stop -2146 -950 -96
@@ -301,19 +296,15 @@ stop -1300 -1200 0
 stop -700 -1170 0
 stop -150 -950 0
 stop 0 -1050 128 do=hold on=contact
-post -150 -950 0
 group 1 name=Pit, watching the A entrance
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=flash
-post -300 -1000 0
 group 1 for=rotator need=1 name=Windows
 stop -2146 -950 -96
 stop -1750 -150 -83
-stop -1075 0 0
-stop -1100 525 0 do=hold on=contact
-post -800 -650 0
+stop -1075 0 0 do=hold on=contact
 group 2 for=anchor name=B
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -321,7 +312,6 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1550 1200 0 do=hold on=contact throw=flash
-post -2300 1290 0
 plan ct id=mirage-era-ctmid src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: aggressive mid
 group 2 name=HE into mid, hold it
 stop -2146 -950 -96
@@ -329,21 +319,18 @@ stop -1750 -150 -83
 stop -1075 0 0
 stop -1100 525 0 throw=he
 stop -600 350 -95 do=hold on=contact throw=he
-post -900 -150 -25
 group 1 for=rotator need=1 name=Link: mid to A
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -800 -650 0
 stop -900 -150 -25 do=hold on=contact
-post -800 -650 0
 group 1 name=Balcony
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -150 -950 0
 stop 0 -1050 128 do=hold on=contact
-post -150 -950 0
 group 1 for=anchor need=1 name=B, basement exit
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -351,20 +338,16 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1250 1250 0 do=hold on=contact
-post -2300 1290 0
-plan ct id=mirage-era-ct212 src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: 2-1-2
+plan ct id=mirage-era-ct212 src=era-style era=2010-2012 conf=inferred ref=strike-derived often=often name=Era-style: 2-1-2
 group 2 name=A
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=flash
-post -700 -1170 0
-post -300 -1000 0
 group 1 for=rotator need=1 name=Mid
 stop -2146 -950 -96
 stop -1750 -150 -83
-stop -1075 0 0
-stop -1100 525 0 do=hold on=contact
+stop -1075 0 0 do=hold on=contact
 group 2 for=anchor name=B
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -372,8 +355,6 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1550 1200 0 do=hold on=contact throw=flash
-post -2300 1290 0
-post -2000 1675 0
 plan ct id=mirage-era-ctantieco src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: anti-eco passive
 group 1 for=rotator name=Parapet walk
 stop -2146 -950 -96
@@ -382,7 +363,6 @@ stop -1075 0 0
 stop -1100 525 0
 stop -900 650 0
 stop -300 550 0 do=hold on=contact throw=he
-post -900 650 0
 group 1 for=anchor need=1 name=Basement exit
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -390,13 +370,11 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1250 1250 0 do=hold on=contact
-post -2300 1290 0
 group 2 name=Passive A, pit and balcony
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -300 -1000 0 do=hold on=contact throw=he
-post -700 -1170 0
 group 1 name=Windows check
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -404,14 +382,12 @@ stop -1075 0 0
 stop -1100 525 0 do=hold until=30
 stop -900 -150 -25
 stop -800 -650 0 do=hold on=contact
-post -800 -650 0
 plan ct buy=force id=mirage-era-ctforce src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: force, A-to-mid link
 group 1 for=rotator need=1 name=A-to-mid link
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -800 -650 0 do=hold on=contact
-post -700 -1170 0
 group 1 name=Parapet, B approach
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -419,13 +395,11 @@ stop -1075 0 0
 stop -1100 525 0
 stop -900 650 0
 stop -300 550 0 do=hold on=contact
-post -900 650 0
 group 2 name=A: pit and ladder
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=flash
-post -300 -1000 0
 group 1 for=anchor name=B
 stop -2146 -950 -96
 stop -1750 -150 -83
@@ -433,23 +407,19 @@ stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1550 1200 0 do=hold on=contact
-post -2300 1290 0
-plan ct when=broke buy=save id=mirage-era-cteco src=era-style era=2010-2012 conf=inferred ref=strike-derived name=Era-style: eco stack A
+plan ct when=broke buy=save id=mirage-era-cteco src=era-style era=2010-2012 conf=inferred ref=strike-derived often=rarely name=Era-style: eco stack A
 group 3 gun=save name=A, HEs
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=he
-post -700 -1170 0
 group 1 gun=save name=Mid
 stop -2146 -950 -96
 stop -1750 -150 -83
-stop -1075 0 0
-stop -1100 525 0 do=hold on=contact
+stop -1075 0 0 do=hold on=contact
 group 1 gun=save name=B
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0 do=hold on=contact
-post -2300 1290 0
