@@ -305,7 +305,8 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         let theirs = o.teams[1].iter().find(|l| !l.id.is_empty()).cloned();
         let taunt_turn = asked_lately(c, "afterWin", &nid, 2) || asked_lately(c, "afterLoss", &nid, 2) || result_q.is_none();
         match (result_q, &theirs) {
-            (_, Some(t)) if taunt_turn && !asked_lately(c, "rivalTaunt", &nid, 2) => {
+            // (the taunt after a loss and the salt after a win are one turn: rival_word, U-021)
+            (_, Some(t)) if taunt_turn && !asked_lately(c, "rivalTaunt", &nid, 2) && !asked_lately(c, "rivalSalty", &nid, 2) => {
                 let k = if won { "lost" } else { "won" };
                 ask(c, "rivalTaunt", &t.id, "#find-a-scrim", json!({"us": us, "them": them, "result": k, "k": t.k}), &nid);
             }
