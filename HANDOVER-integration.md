@@ -13,6 +13,11 @@ drop careerflow2's `watching` ref and `watchesOther`.
 **From r4b16:** `i18n-rust --check` already fails on feat14 for the career region keys (pre-existing; check and fix in the gate run).
 **Also coming: zpjoin-120** (~06:45): ZP 4.3 / ZE never infect in a round players or bots joined mid-way (smoke run); plugin fix, maybe
 gamemodes glue; brain change, if any, with ls-120r4zp. The final gates wait for it unless it's later than ~07:00.
+**Also coming (~06:45): smokefix-120** (app/plugins) + **ls-120prac** (brain, if needed): Practice's brain commands go through ls_cmd's
+KeyValue dispatch, which doesn't take ls_prac (refused silently: none of the 19 Practice features work on the feat14 brain; every other
+plugin->brain command audited); Pistols/Deagle/AWP configs lack mp_weapons_allow_map_placed 0. **The round-4 brain = ls-120feat14 +
+ls-120r4zp + ls-120prac (+ any zpjoin brain change), built once** (dll on the PC, .so in Debian 11 Docker + glibc_test.sh).
+**Final gate addition:** a Practice run whose AMXX log shows no "not a brain command" refusal.
 ## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
 Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
 no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
