@@ -24,9 +24,22 @@
 	zombie badly hurt in a fight buys Zombie Madness. ZP's own random bot buys stand aside while
 	this is on (gm_zpbots_buy).
 
-	Without the brain (no ls_mode_ver 5) it does nothing but the buying.
+	Without the brain (no ls_mode_ver 5) it does nothing but the buying and the first round's start.
 
-	Cvars: gm_zpbots 1 (on), gm_zpbots_buy 1 (the buying), gm_zpbots_debug 0 (log what it sends)
+	The first round's start (gm_zpstart): ZP picks its game mode once, at the start of the round
+	(5.0: 0.1 s in, with whoever is alive then). A game started from the app loads the map, the
+	round starts on an empty server, and the person and the bots join after that: 5.0 found
+	nobody alive, picked no mode, and never looked again - the whole round went by without a
+	zombie (Zombie Escape, whose bots all join one side, so the game's own "Game Commencing"
+	restart never came). 4.3 keeps asking every 2 s, but a player who joins too late to spawn
+	(both sides filled and 20 s gone) isn't alive for it either. So: once the mode's countdown is
+	over, a round with no game mode yet and two or more players on the teams is restarted, once,
+	as the game does when a match commences; everyone spawns and ZP counts down as at any round
+	start. A round that has had a zombie is never touched; a second restart in a row never
+	happens (logged instead).
+
+	Cvars: gm_zpbots 1 (on), gm_zpbots_buy 1 (the buying), gm_zpbots_debug 0 (log what it sends),
+	gm_zpstart 1 (the first round's start), gm_zpstart_debug 0
 */
 
 #include <amxmodx>
@@ -46,6 +59,7 @@ native zp_get_user_last_human(id)
 native zp_get_user_ammo_packs(id)
 native zp_get_extra_item_id(const name[])
 native zp_force_buy_extra_item(id, itemid, ignorecost = 0)
+native zp_has_round_started()
 // ZP 5.0 (zp50_core.inc, zp50_class_*.inc, zp50_items.inc, zp50_ammopacks.inc)
 native zp_core_is_zombie(id)
 native zp_core_is_first_zombie(id)
@@ -59,6 +73,8 @@ native zp_ammopacks_get(id)
 native zp_items_get_id(const real_name[])
 native zp_items_get_cost(itemid)
 native zp_items_force_buy(id, itemid, ignorecost = false)
+native zp_gamemodes_get_current()
+#define ZP_NO_GAME_MODE -2
 
 enum { ZP_NONE, ZP_43, ZP_50 }
 enum { R_NONE, R_HUMAN, R_SURVIVOR, R_SNIPER, R_ZOMBIE, R_NEMESIS, R_ASSASSIN }
@@ -86,6 +102,15 @@ new g_clipItem = -2	// the server's unlimited clip item (-1 none, -2 not looked 
 #define AMMO_KEEP 2		// packs a human keeps for ammo (ZP refills a bot's ammo for a pack when it runs low)
 new Trie:g_costs		// ZP 4.3's item prices, read from zombieplague.ini (5.0 says them itself)
 
+// the first round's start (gm_zpstart)
+new g_pStart, g_pStartDebug
+new Float:g_roundAt		// when this round began (HLTV)
+new bool:g_roundOver	// it ended (or the game restarts it)
+new bool:g_hadMode		// this round's game mode started
+new g_stalled			// seconds in a row it has looked stalled
+new g_kicks				// restarts since a round last got its game mode (at most 1)
+new bool:g_saidStuck
+
 // (the extra-item guns a holdout wants: a hundred-round machine gun or an auto-sniper - a rifle
 // from the spawn menu runs dry with a zombie on top of it)
 #define ZOMBIE_GUNS ((1<<CSW_M249)|(1<<CSW_SG550)|(1<<CSW_G3SG1))
@@ -107,7 +132,11 @@ public plugin_init()
 	g_pOn = register_cvar("gm_zpbots", "1")
 	g_pBuy = register_cvar("gm_zpbots_buy", "1")
 	g_pDebug = register_cvar("gm_zpbots_debug", "0")
+	g_pStart = register_cvar("gm_zpstart", "1")
+	g_pStartDebug = register_cvar("gm_zpstart_debug", "0")
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
+	register_logevent("ev_round_end", 2, "1=Round_End")
+	register_event("TextMsg", "ev_round_end", "a", "2=#Game_will_restart_in")
 }
 
 public plugin_cfg()
@@ -125,6 +154,8 @@ public plugin_cfg()
 	}
 	log_amx("Zombie Plague %s, bots: %s", g_zp == ZP_50 ? "5.0" : "4.3", g_brain ? "the brain plays it" : "no brain (buying only)")
 	hint("zp on")
+	g_roundAt = get_gametime()
+	set_task(1.0, "start_check", 0, _, _, "b")
 	set_task(1.0, "sync_all", 0, _, _, "b")
 	set_task(2.0, "buy_tick", 0, _, _, "b")
 }
@@ -174,6 +205,10 @@ public client_disconnected(id)
 
 public ev_new_round()
 {
+	g_roundAt = get_gametime()
+	g_roundOver = false
+	g_hadMode = false
+	g_stalled = 0
 	if (g_zp == ZP_NONE)
 		return
 	// (a plugin's ls_mode reset all, or a mode change, turns it off: on again each round)
@@ -184,6 +219,84 @@ public ev_new_round()
 		g_clip[id] = false
 	}
 	set_task(0.5, "sync_all")
+}
+
+public ev_round_end()
+{
+	g_roundOver = true
+}
+
+/* ---- the first round's start ---- */
+
+// ZP's game mode is on (4.3: started or starting; 5.0: a mode is running)
+bool:mode_running()
+{
+	if (g_zp == ZP_50)
+		return zp_gamemodes_get_current() != ZP_NO_GAME_MODE
+	return zp_has_round_started() != 0
+}
+
+// when the mode's own countdown from the round's start is over (+ a little)
+Float:mode_due()
+{
+	new p = get_cvar_pointer(g_zp == ZP_50 ? "zp_gamemode_delay" : "zp_delay")
+	new Float:delay = (g_zp == ZP_50 ? 0.2 : 2.0) + (p ? get_pcvar_float(p) : 10.0)
+	return g_roundAt + delay + 3.0
+}
+
+public start_check()
+{
+	if (g_zp == ZP_NONE || g_roundOver)
+		return
+	if (mode_running())
+	{
+		g_hadMode = true
+		g_kicks = 0
+		g_saidStuck = false
+		return
+	}
+	// (a round that had its mode keeps it, whatever happens to its zombies: ZP ends that one)
+	if (g_hadMode || !get_pcvar_num(g_pStart) || get_gametime() < mode_due())
+	{
+		g_stalled = 0
+		return
+	}
+	new players, alive
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id) || is_user_hltv(id))
+			continue
+		new team = get_user_team(id)
+		if (team != 1 && team != 2)
+			continue
+		players++
+		if (is_user_alive(id))
+			alive++
+	}
+	if (players < 2)
+	{
+		g_stalled = 0
+		return
+	}
+	new secs = floatround(get_gametime() - g_roundAt)
+	if (get_pcvar_num(g_pStartDebug))
+		log_amx("[zpstart] no game mode %d s into the round, %d players (%d alive), %d s so", secs, players, alive, g_stalled + 1)
+	// (a few seconds in a row: the rest of a group joining gets into the restarted round too)
+	if (++g_stalled < 3)
+		return
+	if (g_kicks >= 1)
+	{
+		if (!g_saidStuck)
+		{
+			g_saidStuck = true
+			log_amx("[zpstart] still no game mode %d s into the round after a restart (%d players, %d alive): not restarting again", secs, players, alive)
+		}
+		return
+	}
+	g_kicks++
+	g_roundOver = true
+	log_amx("[zpstart] no game mode %d s into the round with %d players (%d alive): they joined after it began; restarting the round once", secs, players, alive)
+	server_cmd("sv_restartround 1")
 }
 
 /* ---- ZP's forwards: a change right away ---- */
