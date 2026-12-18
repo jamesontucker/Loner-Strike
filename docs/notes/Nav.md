@@ -344,7 +344,7 @@ get past the turn at the bottom of the ski (the one from 'outs', above the ski, 
 
 **Measured** (testbench_ubuntu, hlds_linux 127.0.0.1 -nomaster sv_lan 1, Surf mode, 10 bots, 6 min a run, recorded 10 times a
 second by a test-only plugin; ~/loner-strike-bench/surf-results). Before: the 2.0 brain (ls-120r4) with the map's learned nav and
-no lines file; after: ls-120surf with the nav pack's nav, .lsv and .lss. "Stuck" is zz_reg's (as the smoke run); "places" the
+no lines file; after: ls-120surf (a10/a10b 2e6893c5, a11 the tip f4d5b844) with the nav pack's nav, .lsv and .lss. "Stuck" is zz_reg's (as the smoke run); "places" the
 128x128x256 cells bots were in; a life runs from a spawn to a fall (the floor's jail teleport on ski_2, a hurt on water-run).
 
 | run | brain, files | stuck (zz_reg) | standing at spawn 8 s+ | places | life: median distance / past 3000 u | falls (per round) | biggest fall cluster |
@@ -353,19 +353,21 @@ no lines file; after: ls-120surf with the nav pack's nav, .lsv and .lss. "Stuck"
 | base_ski2_b | r4 (before) | 25/2240 | 40 s of 2192 | 318 | 1121 / 3% | 76 (5.8) | 15 |
 | a10_ski2 | surf (after) | 15/2599 | 108 s of 2533 | 350 | 2691 / 10% | 106 (7.6) | 22 |
 | a10b_ski2 | surf (after) | 543/1660 | 17 s of 1600 | 189 | 2457 / 6% | 14 (7.0) | 4 |
+| a11_ski2 | surf (after) | 0/2649 | 94 s of 2544 | 338 | 2728 / 11% | 113 (8.1) | 23 |
 | base_wr_a | r4 (before) | 0/2188 | 11 s of 2103 | 831 | 1254 / 18% | 135 (9.0) | 16 |
 | base_wr_b | r4 (before) | 49/1887 | 6 s of 1825 | 842 | 937 / 20% | 115 (9.6) | 11 |
 | a10_wr | surf (after) | 0/2202 | 5 s of 2120 | 687 | 2624 / 24% | 110 (7.9) | 8 |
 | a10b_wr | surf (after) | 12/2365 | 19 s of 2232 | 676 | 2638 / 29% | 114 (8.1) | 8 |
+| a11_wr | surf (after) | 0/2325 | 50 s of 2248 | 692 | 2664 / 31% | 111 (7.9) | 7 |
 
 - **At the start:** the smoke run's "Ts stuck at spawn 46%" (PC, older harness) didn't show on the bench with the 2.0 brain
   either way (stuck 25-29 of 2,200-2,500 bot-seconds before, 15 after). Bots stand 2-3 s, then walk off onto the ski. Falls
   right after the walk-off on ski_2: 1.4-1.6 a round before, 1.4 after (in between, some versions made it worse: fixed).
 - **From the first second:** with the .lss a map's bots have 6,500 (ski_2) / 6,400 (water-run) places of lines when it starts;
   without, 17 at 10 s and the first minute is exploring.
-- **water-run:** a life goes about twice as far (median 2,624-2,638 u vs 937-1,254), 24-29% get past 3,000 u (18-20%), falls
+- **water-run:** a life goes about twice as far (median 2,624-2,664 u vs 937-1,254), 24-31% get past 3,000 u (18-20%), falls
   7.9-8.1 a round (9.0-9.6), and no fall spot repeats more than 8 times a run (11-16).
-- **ski_2:** lives get as far or further (2,457-2,691 vs 1,121-2,591) and 6-10% pass the turn at the bottom of the ski (0-3%),
+- **ski_2:** lives get as far or further (2,457-2,728 vs 1,121-2,591) and 6-11% pass the turn at the bottom of the ski (0-3%),
   but that turn is still where most bots fall (4-5 a round before and after): the repeat pattern left. The spawns' lines don't
   get through it (above); a bot that does is on a line from higher up. a10b's 543 "stuck" seconds are bots waiting in the jail
   (where the map sends a fall) through one 5-minute round.
