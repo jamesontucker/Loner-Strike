@@ -154,6 +154,23 @@ deathrun_temple 754/2030 r1 vs 205/1218 r0; error logs none. **Features install 
 keep-c13-e0689ad1d, package, voice gate g9 on brain-feat14 + Full v6). Career saves: none on this PC now; install backs up appdata (careers)
 and game addons; rollback-c13e.ps1 lists and (after "yes" / -Yes) puts them back; the e0689ad1d app reads a migrated save (same version 1,
 unknown keys kept; only the coach notes' new optional fields dropped on its next save).
+**Incremental feat14 run (e6eb35a51):** side 24/36, plugins 36/37, install-built 105/47/0, tsc 0, cargo 2333 / 5 known, MCP + night ok,
+fake 978 / 12 deck, deck 12, walk 75, site 26 (site-radio in), botchat 10 + 5 (WebKit), skin sweep 23 / 1 skipped + WebKit 9 / 1 skipped
+(their logs: pwf14i.log / pw-sweepf14i.out; the .txt files are only the runner's stdout), gm_botchat selftest 1249/0, gm_people 15/0.
+Radio: the default config's webServer (scripts/tools-dev.mjs) spawned npx.cmd, which Node 18.20+/24 refuses without a shell (EINVAL), and
+would have started cargo + the Rust dev server over the real game: radiofix-120 1ae4abe4d (tests/radio.config.ts Vite only; tools-dev
+starts vite.js through node) -> ae5e0b052. radio-stations: large 2/2, small 2/2, WebKit 1/2: "start their streams" waits for the stream
+request, and Playwright's WebKit on Windows never makes a media request (probe: Audio(src) + play() -> 0 requests in WebKit, 1 in
+Chromium; canPlayType says "probably") - WebKit-only tooling on the PC; it passed in WebKit on the Mac (radio2k agent).
+**g9 (package AF2B9A2B861C plugins, feat14 brain, Full v6):** Mg9 0 silent (5 of 7 said, 2.21 s), Rnog9 0 silent (6 of 8, 1.39 s), Lang9
+replies in ru/de ("иду", "веди", "ich folge dir bis ans ende der welt", "ct spawn, держу", "dust2, seit ich klein war"), **Bog9 one silent
+order**: "Some of you push mid with me." heard as "...put mid..." (the same clip was "push" in g8). Cause: same ls-voice-vk, model, greedy
+settings and audio path, but Whisper's prompt ends with the server's player names (voice-agent lang.rs hint_as), and each run's bots differ:
+another prompt, another greedy decode; nothing in feat14 changed the speech side, and botpeople2's gm_botchat changes don't touch r_plan or
+the decision path. The order model got no intents, the line read as r_plan, and continue_thread took it ("thread": a chat thread the model
+stayed silent in). **planfix-120 1f6b3dd30 -> e28ffd577:** plan_named / plan_is_order: a team r_plan/r_wait line naming a place (goto_target's
+places) with a cue (an order word or "with me") is answered as an order and never goes to a thread; a place said in passing isn't forced;
+selftest 9 new cases -> 1258/0. Package rebuilt + voice gate g10 (Mg/Bog/Rnog/Lang) running (F:\ls-dev\c13\f14b.cmd).
 **feat14 gate run to-do:** the regions spec (tests/regions.config.ts) in Edge (msedge channel) as well as Chromium/WebKit; (the edge project uses the GPU: only after v6 has released F:\gpu-lock; headless Chromium/WebKit render with SwiftShader and are fine any time); expect
 conflicts from career-live/career-locker in career/mod.rs, NewCareer.tsx, Career.tsx, career.json, mcp/routes.rs.
 
