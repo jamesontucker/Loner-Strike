@@ -2830,6 +2830,12 @@ pub fn open_document() -> Option<(MapDocument, String)> {
     global().lock().as_ref().map(|s| (s.doc.clone(), s.name.clone()))
 }
 
+/// U-026: the open document's uid (None: no map open), for what belongs to one map (the last
+/// compile's portals and leak line).
+pub fn open_uid() -> Option<String> {
+    global().lock().as_ref().and_then(|s| s.doc.editor.uid.clone())
+}
+
 /// P5 (share and remix): opens a project file in the editor as Open does, and puts it in Recent.
 pub fn open_project_path(st: &Shared, path: &Path) -> Result<Value, String> {
     let ed = global();

@@ -57,7 +57,7 @@ html[data-tools-focus] .content:has(.tl-actionbar) { padding-bottom: 0; }
 }
 .tl-menu-item:hover:not(:disabled), .tl-menu-item:focus-visible { background: var(--panel-2); outline: none; }
 .tl-menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--signal); }
-.tl-menu-item:disabled { color: var(--bone-faint); cursor: default; }
+.tl-menu-item:disabled { color: var(--bone-faint); opacity: .45; cursor: default; }
 .tl-menu-item.danger { color: #f0b9a6; }
 .tl-menu-note { font-weight: 500; font-size: 13px; color: var(--bone-faint); }
 .tl-menu-sep { border-top: 1px solid var(--bevel-lo); box-shadow: inset 0 1px 0 rgba(136, 145, 128, .2); margin-top: 4px; padding-top: 4px; }

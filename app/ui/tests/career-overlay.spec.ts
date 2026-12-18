@@ -80,7 +80,7 @@ test("the Overlay page: a normal game, the window on top, the panel's Game tab a
   await expect(box).toContainText("for the whole app");
   // (ux4: their home is Settings › Overlay; here, their values and a link there; server-sections.spec.ts
   // switches them in Settings)
-  await expect(box.locator(".ovsetline")).toContainText("Borderless window off · menu key on · phone page off");
+  await expect(box.locator(".ovsetline")).toContainText("Borderless window off · in-game menu on · phone page off");
   await expect(box.getByRole("button", { name: "Change in Settings › Overlay →" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "18-normal");

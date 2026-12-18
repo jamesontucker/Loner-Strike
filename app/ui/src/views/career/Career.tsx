@@ -3,6 +3,7 @@
 // Careers, and inside a career the clan's rooms are tabs: Week, Team, League, Practice,
 // Scouting, Locker room, Clan; Overlay and Settings sit next to the clan fund.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { getJson, isAbort, postJson, useActions } from "../../api";
 import { useT } from "../../i18n";
 import { useNav } from "../../store";
@@ -34,7 +35,7 @@ import CoopHost from "./coop/CoopHost";
 import { GetReadyRail, GuideBar, Help, markSeen } from "./home";
 import { buildMenu, crumbs, endReady, inReady, markReady, menuParent, READY, startReady, WEB_PAGES } from "./nav";
 import { useNav as useAppNav } from "../../store";
-import { pick } from "./weekKit";
+import { pick, picked } from "./weekKit";
 import "./career.css";
 import { divName } from "./league/names";
 
@@ -77,22 +78,35 @@ export default function Career() {
   // the start page (Careers) until a career is picked: Continue, Open or New career
   const [inside, setInside] = useState(() => saved("ls.career.inside", "") === "1");
   const [view, setView] = useState<View | null>(null);
+  // (the side menu's "Week N · clan" and the Locker room count come from the careers list: fetched
+  // again when the week or what's waiting changes here, so the two never read different weeks)
+  const qc = useQueryClient();
+  const sideKey = view ? `${view.career.id}:${view.career.week}:${view.waiting}` : "";
+  useEffect(() => {
+    if (sideKey) void qc.invalidateQueries({ queryKey: ["careers-side"] });
+  }, [sideKey, qc]);
   const [tab, setTabState] = useState<Tab>(() => {
     const s = saved("ls.career.tab", "week") as Tab;
     return [...TABS, ...PAGES].includes(s) ? s : "week";
   });
   // a part of a page ("settings#storage": Career settings, scrolled to its Storage)
   const [anchor, setAnchor] = useState("");
+  // the night the match night page was opened for (weekKit pick): another clan's match on the
+  // hidden server ("match:<fixture>:<match id>", Watch live) is watched, not Get ready's last step
+  const [nightPick, setNightPick] = useState<string | null>(null);
   /** Moves to a page (or a part of one): the Browser's window, the guide's ticks, Get ready's
    *  steps, a history entry (so the app's Back goes back a page in Career), and the top. */
   const go = (raw: string, o: { back?: boolean } = {}) => {
     const [v0, a = ""] = raw.split("#");
     const v = v0 as Tab;
+    const night = v === "night" ? picked("night") : null;
+    if (v === "night") setNightPick(night);
     // (a page of the 2004 web: it opens in the Browser's window, on top of its history)
     if (WEB_PAGES.includes(v)) pushBrowser(v, moreArg());
     if (id) markSeen(id, v);
     // (a night's steps: Get ready runs until you go elsewhere from the menu)
-    if (READY.includes(v) && !inReady()) startReady();
+    // (watching another clan's match isn't one of your night's steps)
+    if (READY.includes(v) && !inReady() && !night?.startsWith("match:")) startReady();
     keep("ls.career.tab", v);
     setTabState(v);
     setAnchor(a);
@@ -352,9 +366,12 @@ export default function Career() {
   const c = view.career;
   const waiting = view.waiting;
   const fate = view.consequences;
-  const readyStep = READY.includes(tab) ? READY.indexOf(tab) : -1;
+  // (U-018: another clan's match, opened from Watch live, sits under League, not under your own
+  // night's Get ready: no steps rail, no Play now that would be for a different match)
+  const watching = tab === "night" && !!nightPick?.startsWith("match:");
+  const readyStep = READY.includes(tab) && !watching ? READY.indexOf(tab) : -1;
   if (readyStep >= 0) markReady(tab);
-  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} go={go} />;
+  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} watching={watching} go={go} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
@@ -364,7 +381,8 @@ export default function Career() {
   const browserPage = WEB_PAGES.includes(shown);
   return (
     <div className="career" data-tab={shown}>
-      <CareerMenuSync view={view} tab={shown} anchor={anchor} go={go} switchCareer={leave} openFund={() => setTab("fund")} />
+      {/* (watching another clan's match: the menu lights League, where the trail puts it) */}
+      <CareerMenuSync view={view} tab={watching ? "league" : shown} anchor={anchor} go={go} switchCareer={leave} openFund={() => setTab("fund")} />
       {top}
       <GuideBar view={view} tab={shown} openTab={setTab} />
       {readyStep >= 0 && <GetReadyRail view={view} tab={shown} openTab={setTab} />}
@@ -379,7 +397,9 @@ export default function Career() {
       {shown === "clan" && <ClanTab view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "settings" && <SettingsTab view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "result" && <ResultPage view={view} setView={setOpenView} openTab={setTab} />}
-      {shown === "night" && <MatchNightPage view={view} setView={setOpenView} openTab={setTab} />}
+      {/* (keyed by the night it was opened for: it reads that once, so another Watch live or
+          Get ready from here opens the new one) */}
+      {shown === "night" && <MatchNightPage key={nightPick ?? ""} view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "why" && <WhyLost view={view} setView={setOpenView} openTab={setTab} />}
       {shown === "coop" && (
         <div className="wk-page coop-part-friends">
@@ -474,12 +494,16 @@ function CareerMenuSync({ view, tab, anchor, go, switchCareer, openFund }: { vie
 
 /** The career's page header (careerux): where you are, with each step a link, the career's badges,
  *  and on a phone the career's menu (the same as the sidebar's). */
-function CareerHead({ view, tab, anchor = "", readyStep = -1, go, bare }: { view: View; tab: Tab; anchor?: string; readyStep?: number; go?: (to: string) => void; bare?: boolean }) {
+function CareerHead({ view, tab, anchor = "", readyStep = -1, watching, go, bare }: { view: View; tab: Tab; anchor?: string; readyStep?: number; /** another clan's match (Watch live) */ watching?: boolean; go?: (to: string) => void; bare?: boolean }) {
   const { t } = useT("career");
   const fate = view.consequences;
   const inWindow = useBrowserPage();
   const whyOutcome = useCareerMenu((s) => s.whyOutcome);
-  const trail = crumbs(view, tab, buildMenu(view, t), t, inWindow, readyStep, anchor, whyOutcome);
+  const menu = buildMenu(view, t);
+  // (watching another clan's match: Clan › League › Watching)
+  const trail = watching
+    ? [{ label: view.career.clan.name, go: "week" }, { label: menu.find((i) => i.id === "league")?.label ?? t("tabs.league"), go: "league" }, { label: t("menu.watching") }]
+    : crumbs(view, tab, menu, t, inWindow, readyStep, anchor, whyOutcome);
   return (
     <header className="career-head">
       <button type="button" className="btn career-menu-btn" aria-label={t("menu.open")} onClick={() => useAppNav.getState().setMoreOpen(true)}>☰ {view.career.clan.name}</button>

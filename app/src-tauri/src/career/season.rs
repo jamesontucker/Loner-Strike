@@ -85,18 +85,26 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     let mut clans = vec![c.clan.id.clone()];
     clans.extend(others);
     let mut fixtures = Vec::new();
+    // (every calendar after a career's first draws its own schedule: seeded by the
+    // career and the calendar's number, so a save gives the same season again)
+    let draw = Draw::of(c);
     // (a custom league's tier bigger than the season: the round robin's first weeks, every clan
     // the same count; custom.rs)
-    let mut rr_weeks = league::round_robin(&clans);
+    let mut rr_weeks = league::round_robin(&draw.order(&clans));
     if let Some(cap) = super::custom::rr_cap(c) {
         rr_weeks.truncate(cap as usize);
     }
+    // (fair at home and away: every clan within one home week of every other)
+    league::balance_home(&mut rr_weeks);
     let rr = rr_weeks.len() as u32;
     let weeks = rr + 1;
     let pool = super::era::pool_of(c);
+    let maps = draw.maps(pool.len(), super::length::short(c));
     for (w, games) in rr_weeks.into_iter().enumerate() {
-        let map = map_for(&pool[super::length::map_slot(&c.season, w, weeks) % pool.len()]);
+        let map = map_for(&pool[maps[super::length::map_slot(&c.season, w, weeks) % pool.len()]]);
         for (a, b) in games {
+            // (home and away still alternate week to week; a drawn season may turn them all round)
+            let (a, b) = if draw.flip { (b, a) } else { (a, b) };
             fixtures.push(Fixture { week: w as u32 + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() });
         }
     }
@@ -107,6 +115,68 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     season.extra.insert("rr".into(), json!(rr));
     c.league = Some(season);
     add_my_nights(c);
+}
+
+/// A season's draw: the order the clans go into the round robin (who meets whom which week),
+/// the order of the map pool's weeks, and whether home and away turn round. A career's first
+/// calendar keeps the authored season (you first, the pool in order: the first week's guide and
+/// the opening weeks are written for it); every later one is shuffled from the career's seed and
+/// the calendar's number, so no two seasons play the same weeks on the same maps.
+pub struct Draw {
+    seed: Option<u64>,
+    pub flip: bool,
+}
+
+impl Draw {
+    pub fn of(c: &Career) -> Draw {
+        let cal = super::calendar::calendar(c);
+        if cal <= 1 {
+            return Draw { seed: None, flip: false };
+        }
+        let mut h: u64 = 1469598103934665603;
+        for b in c.seed().bytes().chain(b"/draw/".iter().copied()).chain(cal.to_le_bytes()) {
+            h = (h ^ b as u64).wrapping_mul(1099511628211);
+        }
+        Draw { seed: Some(h), flip: (h >> 61) & 1 == 1 }
+    }
+
+    /// A seeded shuffle (Fisher-Yates on a splitmix64 stream)
+    fn shuffle<T>(&self, salt: u64, v: &mut [T]) {
+        let Some(seed) = self.seed else { return };
+        let mut x = seed ^ salt.wrapping_mul(0x9E3779B97F4A7C15);
+        let mut next = || {
+            x = x.wrapping_add(0x9E3779B97F4A7C15);
+            let mut z = x;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+            z ^ (z >> 31)
+        };
+        for i in (1..v.len()).rev() {
+            let j = (next() % (i as u64 + 1)) as usize;
+            v.swap(i, j);
+        }
+    }
+
+    /// The clans in round-robin order: yours stays first (your home and away alternate week to
+    /// week), the others drawn
+    pub fn order(&self, clans: &[String]) -> Vec<String> {
+        let mut v = clans.to_vec();
+        if v.len() > 2 {
+            self.shuffle(1, &mut v[1..]);
+        }
+        v
+    }
+
+    /// The pool slots in the order the season's weeks take them. A normal season plays the whole
+    /// pool, drawn; a short one keeps the pool's order, since its seasons already start at
+    /// different slots so a year goes through every map (length.rs map_slot)
+    pub fn maps(&self, pool: usize, short: bool) -> Vec<usize> {
+        let mut v: Vec<usize> = (0..pool.max(1)).collect();
+        if !short {
+            self.shuffle(2, &mut v);
+        }
+        v
+    }
 }
 
 /// Your nights for fixtures that don't have one yet; each league week from the second also gets a
@@ -357,7 +427,9 @@ fn advance_league(c: &mut Career) {
         };
         let made: Vec<Fixture> = match (last.stage.as_str(), last.week) {
             ("league", w) if w == rr => {
-                let map = super::map_for(&c.game, &pool[super::length::map_slot(&c.season, rr as usize, rr + 1) % pool.len()]);
+                // (the week the season's draw left for it: start_with's Draw)
+                let maps = Draw::of(c).maps(pool.len(), super::length::short(c));
+                let map = super::map_for(&c.game, &pool[maps[super::length::map_slot(&c.season, rr as usize, rr + 1) % pool.len()]]);
                 league::positional(&table).into_iter().map(|(a, b)| Fixture { week: rr + 1, stage: "league".into(), a, b, map: map.clone(), ..Default::default() }).collect()
             }
             // (three clans: no semifinals, the top two play the final)

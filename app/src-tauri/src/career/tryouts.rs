@@ -255,7 +255,13 @@ pub fn reopen(c: &mut Career) -> bool {
     c.players.extend(fresh);
     super::people::assign_genders(c);
     let posts: Vec<(String, u32)> = c.players.iter().filter(|p| p.clan == TRIAL).map(|p| (p.id.clone(), p.extra.get("line").and_then(|v| v.as_u64()).unwrap_or(0) as u32)).collect();
-    super::story::say(c, "#clan", "*", "tryouts.irc.reopen", json!({"need": NEED.saturating_sub(signed(c))}), "");
+    // (four signed already: the room left on the bench, not "need 0")
+    let need = NEED.saturating_sub(signed(c));
+    if need == 0 {
+        super::story::say(c, "#clan", "*", "tryouts.irc.reopenBench", json!({"room": max(c).saturating_sub(signed(c)).max(1)}), "");
+    } else {
+        super::story::say(c, "#clan", "*", "tryouts.irc.reopen", json!({"need": need}), "");
+    }
     for (id, line) in posts {
         super::story::say(c, "#findclan", &id, &format!("tryouts.lines.{line}"), json!({}), "");
     }
@@ -301,12 +307,18 @@ pub fn sign(c: &mut Career, who: &str) -> Result<(), String> {
     }
     if cond == "fee" {
         c.fund -= FEE;
+        super::money::ledger(c, json!({"key": "more.money.signFee", "who": p.name, "amount": -FEE}));
     }
+    let was_ready = ready(c);
     // (the candidate himself: never someone signed before under the same id, R-005)
     let q = c.players.iter_mut().find(|q| q.id == who && q.clan == TRIAL).expect("the candidate");
     q.clan = me;
     q.bench = bench;
     q.feel = 1;
+    // (the channel's "tryouts this week. need 4" topic changes once the five are there)
+    if !was_ready && ready(c) {
+        super::story::say(c, "#clan", "*", "tryouts.irc.topicFull", json!({}), "");
+    }
     Ok(())
 }
 

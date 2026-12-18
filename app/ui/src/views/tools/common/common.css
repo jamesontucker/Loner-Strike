@@ -30,7 +30,7 @@
 
 /* ---- a checkbox with its label, kept on one line ---- */
 .tl-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-.tl-check:has(input:disabled) { cursor: default; color: var(--bone-faint); }
+.tl-check:has(input:disabled) { cursor: default; color: var(--bone-faint); opacity: .45; }
 .tl-checks { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 /* ---- empty, loading and error states ---- */

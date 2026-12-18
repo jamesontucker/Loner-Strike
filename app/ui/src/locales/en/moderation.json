@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "{{player}} is banned",
     "banning": "Banning {{player}}…",
-    "aTimedBanAlsoEnds": "A timed ban also ends if the server restarts.",
+    "timedBanKept": "It lasts through restarts and updates: Loner-Strike puts it back while it's open.",
     "banWeek": "Ban {{player}} for a week? They're kicked if they're playing. {{note}}",
     "banGood": "Ban {{player}} for good? They're kicked if they're playing. {{note}}"
   },

@@ -38,6 +38,7 @@
   "findLikeSpawnDoor": "Find, like “spawn” or “door”",
   "follow": "Follow",
   "following": "Following",
+  "you": "You ({{name}})",
   "go": "Go to {{classname}}",
   "gravityZones": "Gravity zones",
   "greenAreasShelteredRed": "Green areas are sheltered, red ones open. Pick an area for how far it's open in 16 directions (yellow crouched, blue standing).",

@@ -26,7 +26,8 @@
 .ed-menu { position: relative; }
 .ed-menu-title { border: 0; background: none; color: var(--bone); padding: 4px 9px; font-size: 13px; border-radius: 2px; cursor: default; }
 .ed-menu-title:hover, .ed-menu-title[aria-expanded="true"] { background: var(--panel-2); color: var(--signal); }
-/* 1.0.1: as tall as the window allows (the bar sits at the top); a menu that still scrolls shows a
+/* 2.0: as tall as the room below it in the window (MenuBar's useFitToWindow measures it: the bar isn't
+   at the window's top; the max-height here only holds until then); a menu that still scrolls shows a
    shadow at the edge that has more (background-attachment: local keeps the covers with the content) */
 .ed-menu-list {
   position: absolute; top: 100%; left: 0; min-width: 270px; max-height: calc(100vh - 56px); overflow-y: auto; margin: 2px 0 0; padding: 4px; list-style: none;
@@ -41,7 +42,8 @@
 .ed-menu-list li.sep { border-top: 1px solid var(--line); margin-top: 3px; padding-top: 3px; }
 .ed-menu-list button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; border: 0; background: none; color: var(--bone); padding: 4px 8px; font-size: 13px; text-align: left; border-radius: 2px; }
 .ed-menu-list button:hover:not(:disabled), .ed-menu-list button:focus-visible { background: var(--panel-2); color: var(--signal); }
-.ed-menu-list button:disabled { color: var(--bone-faint); }
+/* 2.0: color alone barely differs from an enabled item (--bone-faint is close to --bone for contrast): dim it */
+.ed-menu-list button:disabled { color: var(--bone-faint); opacity: 0.45; cursor: default; }
 .ed-menubar kbd, .ed-palette kbd, .ed-cheats kbd, .ed-keyedit kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; white-space: nowrap; }
 .ed-menu-find { margin-left: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--bone-dim); border-radius: 3px; padding: 2px 8px; font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
 .ed-menu-find:hover { color: var(--bone); }
@@ -89,6 +91,8 @@
 .sheet.ed-dialog { width: min(560px, 94vw); }
 .ed-form { display: grid; gap: 8px; margin: 10px 0; }
 .ed-form > label { display: grid; gap: 3px; font-size: 13px; color: var(--bone-dim); }
+/* a checkbox beside its own words (the grid rule above put each box on its own line, nearer the next caption) */
+.ed-form > label.editor-check { display: flex; align-items: center; gap: 6px; }
 .ed-form .row input { flex: 1 1 auto; min-width: 0; }
 .ed-vec3 { display: flex; gap: 6px; }
 .ed-vec3 label { display: flex; align-items: center; gap: 4px; flex: 1 1 0; }
@@ -339,6 +343,7 @@ body.ed-popped { margin: 0; padding: 8px; background: var(--bg, #22271e); overfl
 .ed-views button { padding: 3px 9px; font-size: 12px; }
 .ed-bar-actions { display: inline-flex; gap: 4px; margin-left: 6px; }
 .ed-menu-head > button span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.ed-menu-head > button:disabled { opacity: 1; color: var(--bone-dim); } /* a heading, not a dimmed item */
 .ed-menu-recent > button span { padding-left: 10px; }
 /* P5: the first-map tour: a slim strip under the bar, in the flow (never over the views) */
 .p5-tour { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; padding: 5px 10px; margin: 0; }
@@ -548,3 +553,15 @@ body.ed-popped { margin: 0; padding: 8px; background: var(--bg, #22271e); overfl
 .ed-pane-legend li { display: flex; align-items: center; gap: 5px; line-height: 1.5; }
 .ed-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .ed-swatch-wire { background: none; border: 1px solid #ff8c1a; outline: 1px solid #e53935; outline-offset: 1px; }
+
+/* 2.0: a side folded to its tabs in a narrow window (Dock.tsx FoldedSide): the names read top to bottom,
+   and a tab opens its panel over the view, against that side */
+.ed-dock-folded { overflow: visible; }
+.ed-dock-strip { display: flex; flex-direction: column; gap: 2px; padding: 2px; min-height: 0; overflow-y: auto; scrollbar-width: none; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
+.ed-dock-strip [role="tab"] { writing-mode: vertical-rl; flex: none; border: 0; background: none; color: var(--bone-dim); padding: 8px 3px; font-size: 12.5px; line-height: 1.2; white-space: nowrap; border-radius: 2px; cursor: pointer; }
+.ed-dock-folded.left .ed-dock-strip [role="tab"] { transform: rotate(180deg); }
+.ed-dock-strip [role="tab"]:hover:not([aria-selected="true"]) { color: var(--bone); background: rgba(255, 255, 255, 0.04); }
+.ed-dock-strip [role="tab"][aria-selected="true"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.ed-dock-peek { position: absolute; top: 0; bottom: 0; z-index: 15; display: flex; flex-direction: column; min-height: 0; padding: 4px; background: var(--side, var(--panel)); border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.ed-dock-peek.right { right: calc(100% + 4px); }
+.ed-dock-peek.left { left: calc(100% + 4px); }

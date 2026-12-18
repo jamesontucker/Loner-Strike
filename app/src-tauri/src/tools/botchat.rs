@@ -247,6 +247,123 @@ fn strip_bom(t: &str) -> &str {
     t.strip_prefix('\u{feff}').or_else(|| t.strip_prefix("\u{ef}\u{bb}\u{bf}")).unwrap_or(t)
 }
 
+/// The lists the Bot chat page puts sections under (chatlines.json group.<id>), by the English files'
+/// "; ---- heading" a section is first under. A heading not here shows as itself, less its "(notes)".
+const GROUPS: &[(&str, &[&str])] = &[
+    ("comingGoing", &["coming and going", "a person back within half an hour of leaving"]),
+    ("kills", &["kills"]),
+    ("rounds", &["rounds", "the round coming", "a match: half-time and overtime"]),
+    ("dying", &["dying"]),
+    ("teamkills", &["teamkills"]),
+    ("friendlyFire", &["a teammate's flash", "a teammate keeps shooting this bot (friendly fire on): more each time"]),
+    ("bomb", &["the bomb"]),
+    ("mapEnd", &["the end of a map", "voting for the next map"]),
+    ("rivals", &["rivals, clans"]),
+    ("server", &["other plugins"]),
+    ("unlucky", &["in the way", "a whiffed spray: ten shots, nothing hit (said once out of the fight)"]),
+    ("hackers", &["hackers"]),
+    ("modes", &["gun game: someone is on the knife (the last level)"]),
+    ("person", &["a person's kill, said by a teammate", "how a person plays"]),
+    ("callouts", &["spotted: what a bot first sees this round (team chat)", "callouts (dead, to the team)", "callouts from people (\"two long\", \"awp mid\", \"they are b\")"]),
+    ("drops", &["drops (gm_botfun)", "drops when broke"]),
+    ("answers", &[
+        "answers to people",
+        "someone typing a lot",
+        "a line to everyone, no clear topic (\"who up playin with they worm\", \"who wants pizza\")",
+        "\"you guys awake\", \"is this server dead\", \"can you hear me\"",
+        "the map, the server",
+        "the team",
+        "anyone here",
+        "nice round, gj all",
+    ]),
+    ("gameState", &[
+        "answers with game state",
+        "who killed me",
+        "where to go",
+        "how the round was lost",
+        "enemies left",
+        "where (more lines for [r_where], which botchat-replies.ini starts)",
+        "what they have (\"are they eco\", \"what do they have\")",
+    ]),
+    ("selfAsk", &["money", "guns", "health", "kills and armor (\"how many kills u got\", \"do u have armor\")"]),
+    ("mates", &["\"what is pickle doing\", \"wheres pickle\", \"is pickle alive\": a teammate (often dead, watching)"]),
+    ("botAnswers", &[
+        "answers between bots (asked for with >tag)",
+        "bots answering each other ({other} is the bot it answers)",
+        "follow-ups between bots: {other} is the bot that just spoke",
+    ]),
+    ("t", &["threads: carrying on with a person who answers back"]),
+    ("smallTalk", &["small talk: the rest of 2004"]),
+    ("personal", &[
+        "\"how old are you guys\", \"are you 12\"",
+        "\"where are you guys from\", \"anyone from cali\"",
+        "\"hows the weather\"",
+        "\"what do you guys do for work\", \"you in school\"",
+        "personal small talk, by topic (anything else personal: [r_irl])",
+    ]),
+    ("irl", &["small talk (gm_botchat_banter.inc): nothing here is about the game", "someone who sounds really down: plain and kind, never preachy"]),
+    ("stories", &["ai conversation (run 9): asked for a story, a life story, a fun thing, the lobby's vibe"]),
+    ("rude", &["crude bait: \"send nudes\", \"any girls here\", \"be my gf\"", "harsh gamer trash talk, only with \"bots can be rude\" on", "kys"]),
+    ("reqDo", &["requests: doing it", "\"go hostages\""]),
+    ("reqNo", &["requests: not now, won't, can't"]),
+    ("reqOther", &["more lines for the small answers"]),
+    ("bombAsks", &["the bomb, asked of the one carrying it (\"plant\", \"plant b\", \"give me the bomb\")"]),
+    ("buying", &["buy calls (\"eco\", \"force\", \"full buy\")", "grenades asked for (\"flash for me\", \"smoke mid\", \"nade them\")", "\"someone buy me an awp\""]),
+    ("orders", &["orders: fake, flank, fall back, defuse", "the everyday orders and the rest of the fun (gm_botchat_casual.inc)"]),
+    ("fun", &["fun asks: \"do something crazy\", \"shoot each other\", \"conga line\""]),
+    ("games", &["teamwork and games: trade, boost, knife duel, race, hide and seek, roast"]),
+    ("jb", &["jailbreak (gm_jail says when)"]),
+    ("friend", &[
+        "a friend joins and you're here",
+        "you join and a friend is here",
+        "talking to you (dead, freeze time, the round's end)",
+        "to another of your friends",
+        "someone trash-talks you ({other} is them)",
+        "sticking with you this round (team chat)",
+        "you added this bot with /friend",
+        "unfriended: you kept teamkilling it / insulting it",
+    ]),
+    ("memory", &[
+        "you join (or a friend says hi), and it remembers something from another day",
+        "a friend talks to you about a shared moment (dead, freeze time, the round's end)",
+        "it happens again (said by the bot it happens to, when the first time was another day)",
+    ]),
+    ("locker", &[
+        "a promise to hold a spot (a ct round)",
+        "a promise to drop him a gun",
+        "the gun reached him",
+        "another promise: to carry, to entry, a start, \"we win this one\"",
+        "the plan agreed for tonight",
+        "an ask he took (stop rushing: he slows down tonight)",
+        "an ask he turned down",
+        "an argument in the locker room (a rival brings it up too)",
+        "praise",
+        "a joke",
+        "the nickname you gave him",
+        "the promise broken in the match (twice: called out once)",
+        "the promise kept three rounds",
+    ]),
+];
+
+/// A "; ---- heading" as the list it goes under: its id in GROUPS, else the heading less "(...)" notes
+fn group_id(heading: &str) -> String {
+    let h = heading.trim().to_lowercase();
+    if let Some((id, _)) = GROUPS.iter().find(|(_, hs)| hs.contains(&h.as_str())) {
+        return id.to_string();
+    }
+    let mut out = String::new();
+    let mut depth = 0usize;
+    for c in heading.chars() {
+        match c {
+            '(' => depth += 1,
+            ')' if depth > 0 => depth -= 1,
+            _ if depth == 0 => out.push(c),
+            _ => {}
+        }
+    }
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// Every shipped section of a language (English group headings and notes; a language's own sections)
 pub fn read_shipped(f: &Files, lang: &str) -> Result<BTreeMap<String, Section>, String> {
     let mut out: BTreeMap<String, Section> = BTreeMap::new();
@@ -274,7 +391,7 @@ pub fn read_shipped(f: &Files, lang: &str) -> Result<BTreeMap<String, Section>, 
                 let name = t[1..].split(']').next().unwrap_or("").to_ascii_lowercase();
                 let s = out.entry(name.clone()).or_insert_with(|| Section { name: name.clone(), ..Default::default() });
                 if s.group.is_empty() {
-                    s.group = group.clone();
+                    s.group = group_id(&group);
                 }
                 if s.note.is_empty() && !note.is_empty() {
                     s.note = note.join(" ");
@@ -687,8 +804,13 @@ pub fn check_cond(cond: &str, k: &Known) -> Vec<(String, bool)> {
                         }
                     }
                     Kind::Hobby => {
-                        if !k.hobbies.iter().any(|x| x.eq_ignore_ascii_case(&t.value)) {
-                            out.push((format!("There's no hobby called {} (Bot people › Hobbies).", t.value), true));
+                        // (Loner-Strike's own 16 are always known to the game, taken out or not: Career's
+                        // players and bot friends can still be into them. Another unknown one is only a
+                        // note, like an unknown kind: the game never says the line, and a hobby taken
+                        // out in Bot people mustn't stop every later save of the language)
+                        let builtin = people::HOBBIES.iter().any(|x| x.eq_ignore_ascii_case(&t.value));
+                        if !builtin && !k.hobbies.iter().any(|x| x.eq_ignore_ascii_case(&t.value)) {
+                            out.push((format!("There's no hobby called {} (Bot people › Hobbies), so no bot would say it.", t.value), false));
                         }
                     }
                     Kind::Mode => {
@@ -790,6 +912,14 @@ pub fn check_text(text: &str, lang: &str, k: &Known) -> Vec<(String, bool)> {
     if outside.contains('|') {
         out.push(("A | in the text only goes inside a choice like {nice|ns|good one}.".into(), true));
     }
+    // (the game's chat: a # at the start would be looked up as one of the game's own texts, and % starts a format;
+    // the game and gm_botchat's dead-bot chat change them, so the line shows differently than written)
+    if body.trim_start_matches('@').trim_start().starts_with('#') {
+        out.push(("It starts with #, which the game shows as ＃ (a # there could pass for one of the game's own messages).".into(), false));
+    }
+    if body.as_bytes().windows(2).any(|w| w[0] == b'%' && w[1] != b' ') {
+        out.push(("A % right before a letter, number or sign shows as a space in game chat (\"50% hp\" is fine).".into(), false));
+    }
     out
 }
 
@@ -877,18 +1007,48 @@ pub fn check(mine: &Mine, lang: &str, shipped: &BTreeMap<String, Section>, engli
         let at = format!("word:{i}");
         if !people::hobby_id_ok(&w.hobby) {
             out.push(problem(&at, format!("\"{}\" isn't a hobby id.", w.hobby), true));
+            continue;
         } else if !seen_word.insert(w.hobby.clone()) {
             out.push(problem(&at, format!("{} has two names here; the game uses the last.", w.hobby), false));
         }
-        if w.word.trim().is_empty() || w.word.contains(['|', '{', '}', '>']) || w.word.chars().any(char::is_control) {
-            out.push(problem(&at, format!("{}: write what bots call it, without | {{ }} or >.", w.hobby), true));
-        } else if lang == "en" && w.word.chars().any(|c| (c as u32) > 126) {
-            out.push(problem(&at, format!("{}: English words are plain letters.", w.hobby), true));
-        } else if w.word.len() > 40 {
-            out.push(problem(&at, format!("{}: keep it to a few words (40 bytes).", w.hobby), true));
+        if w.word.trim().is_empty() {
+            out.push(problem(&at, format!("{}: write what bots call it.", w.hobby), true));
+        } else if let Some(why) = word_problem(lang, &w.hobby, &w.word) {
+            out.push(problem(&at, format!("{}: {why}.", w.hobby), true));
         }
     }
     out
+}
+
+/// The most a hobby's word can be (gm_botchat's and gm_people's buffers), in bytes
+pub const MAX_WORD: usize = 40;
+
+/// What's wrong with `word` as what bots call `hobby` in `lang` (their [_hobby]), or None when the game
+/// can use it. An empty word is fine: theirs goes. The reason alone ("too long: …"), for the caller to
+/// say whose word it is. Bot people's save and Bot chat's checks both go by it.
+pub fn word_problem(lang: &str, hobby: &str, word: &str) -> Option<String> {
+    let lang = match norm_lang(lang) {
+        Ok(l) => l,
+        Err(e) => return Some(e.trim_end_matches('.').to_string()),
+    };
+    if !people::hobby_id_ok(hobby) {
+        return Some(format!("\"{hobby}\" isn't a hobby id"));
+    }
+    let w = word.trim();
+    // (a control character would garble the chat line, or end it: \x02-\x04 are colors in the game's chat)
+    if w.chars().any(char::is_control) {
+        return Some("no line breaks or other control characters".into());
+    }
+    if w.contains(['|', '{', '}', '>']) {
+        return Some("no | { } or >".into());
+    }
+    if lang == "en" && w.chars().any(|c| !(' '..='~').contains(&c)) {
+        return Some("English is plain letters only (no accents or other alphabets)".into());
+    }
+    if w.len() > MAX_WORD {
+        return Some(format!("too long: at most {MAX_WORD} bytes (about 20 Cyrillic or Greek letters, or 13 Chinese, Japanese or Korean ones)"));
+    }
+    None
 }
 
 // ---- preview ------------------------------------------------------------------------------------------
@@ -905,11 +1065,11 @@ pub struct Sample {
 }
 
 pub fn samples(p: &People, hints: &[(String, bool)], names: &[String], women: u32) -> Vec<Sample> {
-    let ids = people::hobby_ids(p);
+    let ids = people::known_hobby_ids(p);
     names
         .iter()
         .filter_map(|n| {
-            let (a, t, h) = people::who(p, n)?;
+            let (a, t, h, woman) = people::who_is(p, hints, women, n)?;
             let arch = &p.archetypes[a];
             Some(Sample {
                 name: n.clone(),
@@ -917,7 +1077,7 @@ pub fn samples(p: &People, hints: &[(String, bool)], names: &[String], women: u3
                 letter: arch.letter.clone(),
                 traits: people::TRAITS.iter().enumerate().map(|(i, (k, v))| (k.to_string(), v.get(t[i]).copied().unwrap_or("").to_string())).collect(),
                 hobbies: [ids.get(h[0]).cloned().unwrap_or_default(), ids.get(h[1]).cloned().unwrap_or_default()],
-                woman: people::is_woman(p, hints, n, h, women),
+                woman,
             })
         })
         .collect()
@@ -1073,9 +1233,17 @@ pub fn read_user(f: &Files, lang: &str) -> Result<UserDoc, String> {
     Ok(read_file(&f.user(lang), lang)?.map(|t| parse_user(&t)).unwrap_or_default())
 }
 
-fn modes(f: &Files) -> Vec<String> {
+/// The game modes in modes.ini: each one's id and its quoted menu name ("csdm", "Deathmatch"); a line
+/// without a quoted name goes by its id
+fn modes(f: &Files) -> Vec<(String, String)> {
+    let read = |l: &str| {
+        let id = l.split_whitespace().next()?.to_string();
+        let rest = l[id.len()..].trim_start();
+        let name = rest.strip_prefix('"').and_then(|r| r.split('"').next()).map(str::trim).filter(|n| !n.is_empty()).unwrap_or(&id).to_string();
+        Some((id, name))
+    };
     crate::sys::read_latin1(&f.cfg.join("modes.ini"))
-        .map(|t| t.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).filter_map(|l| l.split_whitespace().next().map(String::from)).collect())
+        .map(|t| t.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')).filter_map(read).collect())
         .unwrap_or_default()
 }
 
@@ -1090,7 +1258,7 @@ fn people_of(f: &Files) -> (People, Vec<(String, bool)>) {
 fn known(f: &Files, p: &People, english: &BTreeMap<String, Section>, mine: &Mine) -> Known {
     let mut sections: std::collections::HashSet<String> = english.keys().cloned().collect();
     sections.extend(mine.lines.iter().map(|l| l.section.clone()));
-    Known { hobbies: people::hobby_ids(p), kinds: p.archetypes.iter().map(|a| a.name.clone()).collect(), modes: modes(f), sections }
+    Known { hobbies: people::hobby_ids(p), kinds: p.archetypes.iter().map(|a| a.name.clone()).collect(), modes: modes(f).into_iter().map(|(id, _)| id).collect(), sections }
 }
 
 /// The languages bots type in, with what each has
@@ -1149,7 +1317,7 @@ pub fn status(f: &Files, lang: &str) -> Result<Value, String> {
         "hobbyWords": ship_words,
         "kinds": p.archetypes.iter().map(|a| json!({"name": a.name, "letter": a.letter})).collect::<Vec<_>>(),
         "letters": people::LETTERS.chars().zip(people::LETTER_DESC.iter()).map(|(l, d)| json!({"letter": l.to_string(), "desc": d})).collect::<Vec<_>>(),
-        "modes": modes(f),
+        "modes": modes(f).iter().map(|(id, name)| json!({"id": id, "name": name})).collect::<Vec<_>>(),
         "facts": FACTS.iter().map(|(k, g, kind)| json!({"key": k, "group": g, "type": kind_name(*kind), "values": kind_values(*kind, k)})).collect::<Vec<_>>(),
         "placeholders": PLACEHOLDERS,
         "samples": samples_v.len(),
@@ -1225,20 +1393,29 @@ fn backups(app: &Path, name: &str) -> Vec<PathBuf> {
     v
 }
 
-/// Writes their file for a language (the old one kept first when `backup`); an empty model with no
-/// file writes nothing
-fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<(), String> {
+/// Writes their file for a language (the old one kept first when `backup`). Returns the copy kept, if
+/// one was (there was a file and `backup`).
+fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<Option<PathBuf>, String> {
     let path = f.user(lang);
     crate::safety::before("Bot chat", &if backup { format!("Saved your {lang} bot chat lines") } else { format!("Put back your previous {lang} bot chat lines") }, &path);
+    let mut kept = None;
     if backup && path.is_file() {
         let b = backup_dir(&f.app);
         std::fs::create_dir_all(&b).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
         let name = backup_name(lang);
-        std::fs::copy(&path, b.join(format!("{name}-{ms:015}"))).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
+        // (two saves in the same millisecond, Bot people's languages one after another: never the same name)
+        let mut at = b.join(format!("{name}-{ms:015}"));
+        let mut n = 1;
+        while at.exists() {
+            at = b.join(format!("{name}-{ms:015}-{n}"));
+            n += 1;
+        }
+        std::fs::copy(&path, &at).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
         for old in backups(&f.app, &name).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
+        kept = Some(at);
     }
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {USER_FILE}: {e}"))?;
@@ -1247,7 +1424,8 @@ fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<(), String> {
     crate::sys::write_atomic(&path, &file_bytes(text, lang)).map_err(|e| match e.kind() {
         std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {USER_FILE}."),
         _ => format!("Couldn't save {USER_FILE}: {e}"),
-    })
+    })?;
+    Ok(kept)
 }
 
 /// Saves their lines for a language: checked first (errors stop it). Ok(true) when the file changed.
@@ -1267,93 +1445,187 @@ pub fn save(f: &Files, lang: &str, mine: &Mine) -> Result<bool, String> {
 /// Writes a language's model into their file as it is (no checks: hobby words from Bot people's
 /// save, checked there). Ok(true) when the file changed.
 pub fn write_mine(f: &Files, lang: &str, mine: &Mine) -> Result<bool, String> {
-    let path = f.user(lang);
-    let old = read_file(&path, lang)?;
+    match plan_mine(f, lang, mine)? {
+        Some(p) => write_planned(f, &[p]).map(|_| true),
+        None => Ok(false),
+    }
+}
+
+/// One language's file as a save will write it: what it was (None: no file) and what it becomes
+#[derive(Debug, Clone)]
+pub struct Planned {
+    pub lang: String,
+    pub old: Option<String>,
+    pub new: String,
+}
+
+/// What writing a planned file did, so it can be undone: the copy kept of what was there (None: there was
+/// no file) and the SHA-256 of what was written
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+#[serde(default)]
+pub struct Written {
+    pub lang: String,
+    pub kept: Option<String>,
+    pub sha256: String,
+}
+
+fn sha256_hex(b: &[u8]) -> String {
+    use sha2::Digest;
+    sha2::Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+}
+
+/// A language's file with `mine` in it, or None when that changes nothing
+fn plan_mine(f: &Files, lang: &str, mine: &Mine) -> Result<Option<Planned>, String> {
+    let old = read_file(&f.user(lang), lang)?;
     if old.is_none() && *mine == Mine::default() {
-        return Ok(false);
+        return Ok(None);
     }
     let doc = old.as_deref().map(parse_user).unwrap_or_default();
     let new = doc.write(mine);
     if old.as_deref() == Some(new.as_str()) {
+        return Ok(None);
+    }
+    Ok(Some(Planned { lang: lang.to_string(), old, new }))
+}
+
+/// Writes planned files, each one's old file kept first. If one can't be written, the ones before it
+/// are put back as they were (and their copies dropped), so it's all or nothing.
+pub fn write_planned(f: &Files, plan: &[Planned]) -> Result<Vec<Written>, String> {
+    let mut done: Vec<(&Planned, Option<PathBuf>)> = vec![];
+    for p in plan {
+        match put(f, &p.lang, &p.new, true) {
+            Ok(kept) => done.push((p, kept)),
+            Err(e) => {
+                undo_planned(f, &done);
+                return Err(e);
+            }
+        }
+    }
+    Ok(done
+        .iter()
+        .map(|(p, kept)| Written { lang: p.lang.clone(), kept: kept.as_ref().and_then(|k| k.file_name()).map(|n| n.to_string_lossy().into_owned()), sha256: sha256_hex(&file_bytes(&p.new, &p.lang)) })
+        .collect())
+}
+
+/// Puts files written by write_planned back as they were (a save that failed further on)
+fn undo_planned(f: &Files, done: &[(&Planned, Option<PathBuf>)]) {
+    for (p, kept) in done.iter().rev() {
+        let path = f.user(&p.lang);
+        match &p.old {
+            Some(old) => {
+                let _ = crate::sys::write_atomic(&path, &file_bytes(old, &p.lang));
+            }
+            None => {
+                let _ = std::fs::remove_file(&path);
+            }
+        }
+        if let Some(k) = kept {
+            let _ = std::fs::remove_file(k);
+        }
+    }
+}
+
+/// Puts back what write_planned wrote (a later file of the same save couldn't be written)
+pub fn unwrite(f: &Files, plan: &[Planned], written: &[Written]) {
+    let done: Vec<(&Planned, Option<PathBuf>)> = written.iter().filter_map(|w| plan.iter().find(|p| p.lang == w.lang).map(|p| (p, w.kept.as_ref().map(|k| backup_dir(&f.app).join(k))))).collect();
+    undo_planned(f, &done);
+}
+
+/// Puts back what a Bot people save wrote into a language's file (people::restore): the copy kept
+/// before it, when the file is still exactly what that save wrote. Ok(false) when it changed since
+/// (Bot chat saved more lines): then it's left as it is.
+pub fn undo_written(f: &Files, w: &Written) -> Result<bool, String> {
+    let lang = norm_lang(&w.lang)?;
+    let path = f.user(&lang);
+    let now = std::fs::read(&path).ok();
+    if now.as_deref().map(sha256_hex).as_deref() != Some(w.sha256.as_str()) {
         return Ok(false);
     }
-    put(f, lang, &new, true)?;
+    match &w.kept {
+        Some(name) => {
+            // (only a copy of this language's file, in the copies' folder)
+            if name.contains(['/', '\\']) || !name.starts_with(&format!("{}-", backup_name(&lang))) {
+                return Ok(false);
+            }
+            let kept = backup_dir(&f.app).join(name);
+            let Ok(bytes) = std::fs::read(&kept) else { return Ok(false) };
+            let text = if lang == "en" { bytes.iter().map(|&b| b as char).collect() } else { String::from_utf8_lossy(&bytes).into_owned() };
+            put(f, &lang, &text, false)?;
+            let _ = std::fs::remove_file(&kept);
+        }
+        None => {
+            crate::safety::before("Bot chat", &format!("Put back your previous {lang} bot chat lines"), &path);
+            std::fs::remove_file(&path).map_err(|e| format!("Couldn't put back {USER_FILE}: {e}"))?;
+        }
+    }
     Ok(true)
 }
 
-/// Their hobby words changed in some languages (Bot people's Hobbies): (lang, hobby, word; "" takes
-/// theirs out). Returns the languages written.
-pub fn set_words(f: &Files, changes: &[(String, String, String)]) -> Result<Vec<String>, String> {
-    let mut by_lang: BTreeMap<String, Vec<(&str, &str)>> = BTreeMap::new();
-    for (l, h, w) in changes {
-        by_lang.entry(norm_lang(l)?).or_default().push((h, w));
+/// Bot people's hobby changes, as their bot chat files will have them: hobbies taken out (their words
+/// go; lines that name them stay, and are never said), hobbies whose id changed ([from, to], from the
+/// ids in the file: their lines' hobby= and their words follow, all at once, so a chain of renames or
+/// an id given to another hobby comes out right), then words per language (lang, hobby, word; "" takes
+/// theirs out). Every word is checked and every file read first; nothing is written. The languages
+/// that change, in LANGS order.
+pub fn plan_hobby_edits(f: &Files, renamed: &[(String, String)], removed: &[String], words: &[(String, String, String)]) -> Result<Vec<Planned>, String> {
+    let mut by_lang: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();
+    for (l, h, w) in words {
+        if let Some(why) = word_problem(l, h, w) {
+            return Err(format!("\"{}\" can't be what bots call {h} in {}: {why}.", w.trim(), crate::smartchat::lang::english_name(l)));
+        }
+        by_lang.entry(norm_lang(l)?).or_default().push((h.clone(), w.trim().to_string()));
     }
-    let mut wrote = vec![];
-    for (lang, list) in by_lang {
-        let mut mine = read_user(f, &lang)?.mine;
-        for (h, w) in list {
-            let w = w.trim();
-            if !people::hobby_id_ok(h) || w.contains(['|', '{', '}', '>', '\r', '\n']) || w.len() > 40 || (lang == "en" && w.chars().any(|c| (c as u32) > 126)) {
-                return Err(format!("\"{w}\" can't be what bots call {h} in {lang}: a few words, no | {{ }} or >{}.", if lang == "en" { ", plain letters" } else { "" }));
+    for (from, to) in renamed {
+        if !people::hobby_id_ok(to) {
+            return Err(format!("\"{to}\" isn't a hobby id."));
+        }
+        let _ = from;
+    }
+    let to_of = |id: &str| renamed.iter().find(|(from, _)| from.eq_ignore_ascii_case(id)).map(|(_, to)| to.clone());
+    let mut plan = vec![];
+    for l in crate::smartchat::lang::LANGS {
+        let changes = by_lang.get(l);
+        if changes.is_none() && !f.user(l).is_file() {
+            continue;
+        }
+        let mut mine = read_user(f, l)?.mine;
+        mine.words.retain(|w| !removed.contains(&w.hobby));
+        if !renamed.is_empty() {
+            for line in mine.lines.iter_mut() {
+                line.cond = line
+                    .cond
+                    .split_whitespace()
+                    .map(|t| match t.split_once('=') {
+                        Some((k, v)) if k == "hobby" || k == "hobby!" => to_of(v).map_or_else(|| t.to_string(), |to| format!("{k}={to}")),
+                        _ => t.to_string(),
+                    })
+                    .collect::<Vec<_>>()
+                    .join(" ");
             }
-            mine.words.retain(|x| x.hobby != h);
+            for w in mine.words.iter_mut() {
+                if let Some(to) = to_of(&w.hobby) {
+                    w.hobby = to;
+                }
+            }
+        }
+        for (h, w) in changes.into_iter().flatten() {
+            mine.words.retain(|x| &x.hobby != h);
             if !w.is_empty() {
-                mine.words.push(Word { hobby: h.to_string(), word: w.to_string() });
+                mine.words.push(Word { hobby: h.clone(), word: w.clone() });
             }
         }
-        if write_mine(f, &lang, &mine)? {
-            wrote.push(lang);
+        if let Some(p) = plan_mine(f, l, &mine)? {
+            plan.push(p);
         }
     }
-    Ok(wrote)
+    Ok(plan)
 }
 
-/// A hobby's id changed (Bot people's Hobbies): their lines' hobby= conditions and their words for it
-/// follow, in every language. Returns the languages written.
-pub fn rename_hobby(f: &Files, from: &str, to: &str) -> Result<Vec<String>, String> {
-    let mut wrote = vec![];
-    for l in crate::smartchat::lang::LANGS {
-        if !f.user(l).is_file() {
-            continue;
-        }
-        let mut mine = read_user(f, l)?.mine;
-        for line in mine.lines.iter_mut() {
-            line.cond = line
-                .cond
-                .split_whitespace()
-                .map(|t| match t.split_once('=') {
-                    Some((k, v)) if (k == "hobby" || k == "hobby!") && v.eq_ignore_ascii_case(from) => format!("{k}={to}"),
-                    _ => t.to_string(),
-                })
-                .collect::<Vec<_>>()
-                .join(" ");
-        }
-        for w in mine.words.iter_mut().filter(|w| w.hobby == from) {
-            w.hobby = to.to_string();
-        }
-        if write_mine(f, l, &mine)? {
-            wrote.push(l.to_string());
-        }
-    }
-    Ok(wrote)
-}
-
-/// A hobby was taken out: their words for it go, in every language (lines that name it stay, and the
-/// page said they'd never be said)
-pub fn drop_hobby_words(f: &Files, id: &str) -> Result<Vec<String>, String> {
-    let mut wrote = vec![];
-    for l in crate::smartchat::lang::LANGS {
-        if !f.user(l).is_file() {
-            continue;
-        }
-        let mut mine = read_user(f, l)?.mine;
-        let n = mine.words.len();
-        mine.words.retain(|w| w.hobby != id);
-        if mine.words.len() != n && write_mine(f, l, &mine)? {
-            wrote.push(l.to_string());
-        }
-    }
-    Ok(wrote)
+/// Their hobby words changed in some languages (Bot people's Hobbies): (lang, hobby, word; "" takes
+/// theirs out). Every change is checked before any file is written. Returns the languages written.
+pub fn set_words(f: &Files, changes: &[(String, String, String)]) -> Result<Vec<String>, String> {
+    let plan = plan_hobby_edits(f, &[], &[], changes)?;
+    Ok(write_planned(f, &plan)?.into_iter().map(|w| w.lang).collect())
 }
 
 pub fn restore(f: &Files, lang: &str) -> Result<(), String> {
@@ -1572,7 +1844,7 @@ mod tests {
         let s = read_shipped(&files(), "en").unwrap();
         assert!(s.len() > 500, "{}", s.len());
         let greet = &s["greet"];
-        assert_eq!(greet.group, "coming and going");
+        assert_eq!(greet.group, "comingGoing");
         assert!(greet.lines.iter().any(|l| l.cond == "*" && l.text == "hi"));
         assert_eq!(greet.lines[0].file, "botchat.ini");
         assert!(s["noscope"].note.contains("without the scope"), "{}", s["noscope"].note);
@@ -1580,6 +1852,24 @@ mod tests {
         let ru = read_shipped(&files(), "ru").unwrap();
         assert!(ru["_hobby"].lines.iter().any(|l| l.text.starts_with("wc3=")));
         assert!(!f_has_user(&files()), "no botchat-user.ini is shipped");
+    }
+
+    /// Every section in the English files has a plain label on the Bot chat page (chatlines.json
+    /// section.<name>), and goes under a list with its own heading (group.<id>): no file names or
+    /// developer notes shown. (sectionLabel's made-up label is only for sections a person adds.)
+    #[test]
+    fn every_shipped_section_has_a_plain_label() {
+        let en: Value = serde_json::from_str(&std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../ui/src/locales/en/chatlines.json")).unwrap()).unwrap();
+        let s = read_shipped(&files(), "en").unwrap();
+        let unlabeled: Vec<&String> = s.keys().filter(|n| !n.starts_with('_') && en["section"][n.as_str()].as_str().map_or(true, |t| t.trim().is_empty())).collect();
+        assert!(unlabeled.is_empty(), "add chatlines.json section.<name> for {} sections: {unlabeled:?}", unlabeled.len());
+        let ungrouped: Vec<String> = s.values().filter(|x| !x.name.starts_with('_') && !x.group.is_empty() && !GROUPS.iter().any(|(id, _)| *id == x.group)).map(|x| format!("{}: {}", x.name, x.group)).collect();
+        assert!(ungrouped.is_empty(), "map these headings in GROUPS: {ungrouped:?}");
+        for (id, _) in GROUPS {
+            assert!(en["group"][*id].as_str().is_some_and(|t| !t.trim().is_empty()), "chatlines.json group.{id}");
+        }
+        assert_eq!(group_id("answers between bots (asked for with >tag)"), "botAnswers");
+        assert_eq!(group_id("new ones (a note) here"), "new ones here");
     }
 
     fn f_has_user(f: &Files) -> bool {
@@ -1617,6 +1907,20 @@ mod tests {
         known(&files(), &p, &english, &Mine::default())
     }
 
+    /// A line starting with # or with a % format in it: a note (the game's chat changes them), never an error (review r4 U-045)
+    #[test]
+    fn hash_and_percent_are_notes() {
+        let k = k();
+        let notes = |t: &str| check_text(t, "en", &k);
+        for t in ["#Cstrike_Chat_All hi", "@#1 noob", "%s owned", "100%%"] {
+            let n = notes(t);
+            assert!(n.iter().any(|x| !x.1) && n.iter().all(|x| !x.1), "{t}: {n:?}");
+        }
+        for t in ["hp 50% left", "100%", "we're #1", "nice"] {
+            assert!(notes(t).is_empty(), "{t}: {:?}", notes(t));
+        }
+    }
+
     #[test]
     fn checks_follow_the_game() {
         let k = k();
@@ -1624,11 +1928,12 @@ mod tests {
         for ok in ["*", "ts", "-s", "temper>=normal hobby=wow !odds=40", "arch=just_plays phase=dead kd>=1.5", "!once=map !cd=60 sex=woman", "mode=csdm lang=ru other=human", "rel<=-2 mkind=clutch flag=x !set=x/120"] {
             assert!(errs(ok).is_empty(), "{ok}: {:?}", errs(ok));
         }
-        for bad in ["", "colour=red", "temper=angry", "hobby=chess", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode"] {
+        for bad in ["", "colour=red", "temper=angry", "!odds=abc", "!once=round", "!then=x", "phase>=dead", "kills=lots", "qQ!", "lang=xx", "mode=nosuchmode"] {
             assert!(!errs(bad).is_empty(), "{bad} passed");
         }
-        // a kind there isn't: a note, not an error
+        // a kind or a hobby there isn't: a note, not an error (U-040)
         assert!(check_cond("arch=nobody", &k).iter().any(|x| !x.1));
+        assert!(errs("hobby=chess").is_empty() && check_cond("hobby=chess", &k).iter().any(|x| !x.1));
         let terr = |t: &str, l: &str| check_text(t, l, &k).into_iter().filter(|x| x.1).map(|x| x.0).collect::<Vec<_>>();
         for ok in ["hi", "nice {weapon} shot", "{nice|ns|good one}", "@go b", "ns {other} >ns_thanks", "into {hobby} lol"] {
             assert!(terr(ok, "en").is_empty(), "{ok}: {:?}", terr(ok, "en"));
@@ -1746,6 +2051,51 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// U-005 / U-045: what a hobby's word can be; U-040: a hobby that isn't there is only a note
+    #[test]
+    fn hobby_words_and_unknown_hobbies() {
+        assert_eq!(word_problem("en", "skate", "skateboarding"), None);
+        assert_eq!(word_problem("en", "skate", ""), None, "empty: theirs goes");
+        assert_eq!(word_problem("ru", "skate", "скейтборд"), None);
+        assert!(word_problem("ru", "skate", &"ы".repeat(21)).unwrap().contains("at most 40 bytes"));
+        assert_eq!(word_problem("ru", "skate", &"ы".repeat(20)), None);
+        assert!(word_problem("en", "skate", "Fußball").unwrap().contains("plain letters"));
+        assert!(word_problem("de", "skate", "a\u{4}b").unwrap().contains("control"));
+        assert!(word_problem("de", "skate", "a\tb").unwrap().contains("control"));
+        assert!(word_problem("de", "skate", "a|b").is_some() && word_problem("de", "skate", "{x}").is_some());
+        assert!(word_problem("xx", "skate", "a").is_some() && word_problem("en", "Bad Id", "a").is_some());
+        let k = Known { hobbies: vec!["skate".into()], kinds: vec![], modes: Default::default(), sections: Default::default() };
+        assert!(check_cond("hobby=skate", &k).is_empty());
+        // (Loner-Strike's own are always known to the game, even out of the list)
+        assert!(check_cond("hobby=wow", &k).is_empty() && check_cond("hobby!=metal", &k).is_empty());
+        let p = check_cond("hobby=bmx", &k);
+        assert_eq!(p.len(), 1);
+        assert!(!p[0].1 && p[0].0.contains("no bot would say it"), "{p:?}");
+    }
+
+    /// Renames all at once (a chain, an id freed and taken by another), words removed, then set
+    #[test]
+    fn hobby_edits_follow_every_rename_at_once() {
+        let root = std::env::temp_dir().join(format!("ls-botchat-plan-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("cfg")).unwrap();
+        let f = Files { cfg: root.join("cfg"), app: root.join("app"), label: "test".into() };
+        std::fs::write(f.user("en"), "[greet]\nhobby=a|one\nhobby!=b|two\nhobby=c lang=en|three\n[_hobby]\n*|a=alpha\n*|b=bravo\n*|gone=x\n").unwrap();
+        let plan = plan_hobby_edits(&f, &[("b".into(), "a".into()), ("a".into(), "z".into())], &["gone".into()], &[("en".into(), "c".into(), "charlie".into())]).unwrap();
+        assert_eq!(plan.len(), 1);
+        let t = &plan[0].new;
+        assert!(t.contains("hobby=z|one") && t.contains("hobby!=a|two") && t.contains("hobby=c lang=en|three"), "{t}");
+        assert!(t.contains("*|z=alpha") && t.contains("*|a=bravo") && t.contains("*|c=charlie") && !t.contains("gone"), "{t}");
+        // nothing written yet
+        assert!(std::fs::read_to_string(f.user("en")).unwrap().contains("hobby=a|one"));
+        let w = write_planned(&f, &plan).unwrap();
+        assert_eq!(w.len(), 1);
+        assert!(w[0].kept.is_some());
+        assert!(undo_written(&f, &w[0]).unwrap());
+        assert!(std::fs::read_to_string(f.user("en")).unwrap().contains("hobby=a|one"));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     #[test]
     fn save_words_and_restore() {
         let root = std::env::temp_dir().join(format!("ls-botchat-{}", std::process::id()));
@@ -1777,6 +2127,12 @@ mod tests {
         let (ship, own) = hobby_words(&f, "ru").unwrap();
         assert_eq!((ship.get("wc3").map(String::as_str), own.get("skate").map(String::as_str)), (Some("варик"), Some("скейт")));
         assert!(set_words(&f, &[("en".into(), "skate".into(), "café".into())]).is_err());
+        // every change is checked before any file is written (U-005): a good Russian word with a bad German one
+        let before = std::fs::read(f.user("ru")).unwrap();
+        let e = set_words(&f, &[("ru".into(), "skate".into(), "доска".into()), ("de".into(), "skate".into(), "x".repeat(41))]).unwrap_err();
+        assert!(e.contains("German") && e.contains("at most 40 bytes"), "{e}");
+        assert_eq!(std::fs::read(f.user("ru")).unwrap(), before);
+        assert!(!f.user("de").exists());
         assert_eq!(read_user(&f, "en").unwrap().mine.lines, mine.lines, "the lines stay");
         // put back the one before the words
         restore(&f, "en").unwrap();

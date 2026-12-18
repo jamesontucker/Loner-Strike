@@ -1462,40 +1462,142 @@
     ]
   },
   "modes": [
-    "classic",
-    "csdm",
-    "csdm_ffa",
-    "gungame",
-    "gungame_team",
-    "gungame_solo",
-    "zombie",
-    "match",
-    "knife",
-    "pistols",
-    "deagle",
-    "awp",
-    "scoutz",
-    "grenadewar",
-    "surf",
-    "war3",
-    "hns",
-    "paintball",
-    "practice",
-    "kreedz",
-    "deathrun",
-    "jailbreak",
-    "fun",
-    "basebuilder",
-    "soccerjam",
-    "zp5",
-    "ze",
-    "deathrace",
-    "race",
-    "shero",
-    "laststand",
-    "br",
-    "br_duo",
-    "br_squads"
+    {
+      "id": "classic",
+      "name": "Classic"
+    },
+    {
+      "id": "csdm",
+      "name": "Deathmatch"
+    },
+    {
+      "id": "csdm_ffa",
+      "name": "Free for all"
+    },
+    {
+      "id": "gungame",
+      "name": "Gun Game"
+    },
+    {
+      "id": "gungame_team",
+      "name": "Gun Game (Teams)"
+    },
+    {
+      "id": "gungame_solo",
+      "name": "Gun Game (Solo)"
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie Plague"
+    },
+    {
+      "id": "match",
+      "name": "Match (5v5)"
+    },
+    {
+      "id": "knife",
+      "name": "Knife Arena"
+    },
+    {
+      "id": "pistols",
+      "name": "Pistols Only"
+    },
+    {
+      "id": "deagle",
+      "name": "Deagle Only"
+    },
+    {
+      "id": "awp",
+      "name": "AWP Only"
+    },
+    {
+      "id": "scoutz",
+      "name": "Scoutz & Knivez"
+    },
+    {
+      "id": "grenadewar",
+      "name": "Grenade War"
+    },
+    {
+      "id": "surf",
+      "name": "Surf"
+    },
+    {
+      "id": "war3",
+      "name": "Warcraft 3"
+    },
+    {
+      "id": "hns",
+      "name": "Hide and Seek"
+    },
+    {
+      "id": "paintball",
+      "name": "Paintball"
+    },
+    {
+      "id": "practice",
+      "name": "Practice"
+    },
+    {
+      "id": "kreedz",
+      "name": "Kreedz (climb)"
+    },
+    {
+      "id": "deathrun",
+      "name": "Deathrun"
+    },
+    {
+      "id": "jailbreak",
+      "name": "Jailbreak"
+    },
+    {
+      "id": "fun",
+      "name": "Fun"
+    },
+    {
+      "id": "basebuilder",
+      "name": "Base Builder"
+    },
+    {
+      "id": "soccerjam",
+      "name": "SoccerJam"
+    },
+    {
+      "id": "zp5",
+      "name": "Zombie Plague Advanced"
+    },
+    {
+      "id": "ze",
+      "name": "Zombie Escape"
+    },
+    {
+      "id": "deathrace",
+      "name": "Death Race"
+    },
+    {
+      "id": "race",
+      "name": "Racing"
+    },
+    {
+      "id": "shero",
+      "name": "SuperHero"
+    },
+    {
+      "id": "laststand",
+      "name": "Last Stand"
+    },
+    {
+      "id": "br",
+      "name": "Battle Royale"
+    },
+    {
+      "id": "br_duo",
+      "name": "Battle Royale: Duos"
+    },
+    {
+      "id": "br_squads",
+      "name": "Battle Royale: Squads"
+    }
   ],
   "placeholders": [
     "name",
@@ -1608,7 +1710,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -1760,7 +1862,7 @@
     },
     {
       "english": 0,
-      "group": "the bomb",
+      "group": "bomb",
       "lines": [
         {
           "cond": "*",
@@ -1840,7 +1942,7 @@
     },
     {
       "english": 0,
-      "group": "other plugins",
+      "group": "server",
       "lines": [
         {
           "cond": "*",
@@ -1926,7 +2028,7 @@
     },
     {
       "english": 0,
-      "group": "rivals, clans",
+      "group": "rivals",
       "lines": [
         {
           "cond": "*",
@@ -2024,7 +2126,7 @@
     },
     {
       "english": 0,
-      "group": "rivals, clans",
+      "group": "rivals",
       "lines": [
         {
           "cond": "*",
@@ -2128,7 +2230,7 @@
     },
     {
       "english": 0,
-      "group": "rivals, clans",
+      "group": "rivals",
       "lines": [
         {
           "cond": "*",
@@ -3104,7 +3206,7 @@
     },
     {
       "english": 0,
-      "group": "the bomb",
+      "group": "bomb",
       "lines": [
         {
           "cond": "*",
@@ -3178,7 +3280,7 @@
     },
     {
       "english": 0,
-      "group": "the bomb",
+      "group": "bomb",
       "lines": [
         {
           "cond": "*",
@@ -3326,7 +3428,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -3940,7 +4042,7 @@
     },
     {
       "english": 0,
-      "group": "a person's kill, said by a teammate",
+      "group": "person",
       "lines": [
         {
           "cond": "*",
@@ -4032,7 +4134,7 @@
     },
     {
       "english": 0,
-      "group": "a person's kill, said by a teammate",
+      "group": "person",
       "lines": [
         {
           "cond": "*",
@@ -4130,7 +4232,7 @@
     },
     {
       "english": 0,
-      "group": "a person's kill, said by a teammate",
+      "group": "person",
       "lines": [
         {
           "cond": "*",
@@ -4180,7 +4282,7 @@
     },
     {
       "english": 0,
-      "group": "a person's kill, said by a teammate",
+      "group": "person",
       "lines": [
         {
           "cond": "*",
@@ -4218,7 +4320,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -6650,7 +6752,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -6862,7 +6964,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -7468,7 +7570,7 @@
     },
     {
       "english": 0,
-      "group": "the end of a map",
+      "group": "mapEnd",
       "lines": [
         {
           "cond": "*",
@@ -7764,7 +7866,7 @@
     },
     {
       "english": 0,
-      "group": "the end of a map",
+      "group": "mapEnd",
       "lines": [
         {
           "cond": "*",
@@ -8204,7 +8306,7 @@
     },
     {
       "english": 0,
-      "group": "the end of a map",
+      "group": "mapEnd",
       "lines": [
         {
           "cond": "*",
@@ -8470,7 +8572,7 @@
     },
     {
       "english": 0,
-      "group": "rivals, clans",
+      "group": "rivals",
       "lines": [
         {
           "cond": "*",
@@ -8550,7 +8652,7 @@
     },
     {
       "english": 0,
-      "group": "rivals, clans",
+      "group": "rivals",
       "lines": [
         {
           "cond": "*",
@@ -8754,7 +8856,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -8804,7 +8906,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -8848,7 +8950,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -8886,7 +8988,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -8930,7 +9032,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -8980,7 +9082,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -9036,7 +9138,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -9074,7 +9176,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -9318,7 +9420,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -9440,7 +9542,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -9568,7 +9670,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -9648,7 +9750,7 @@
     },
     {
       "english": 0,
-      "group": "answers between bots (asked for with >tag)",
+      "group": "botAnswers",
       "lines": [
         {
           "cond": "*",
@@ -9824,7 +9926,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10030,7 +10132,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -10176,7 +10278,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10286,7 +10388,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10408,7 +10510,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10502,7 +10604,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10630,7 +10732,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -10680,7 +10782,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -10712,7 +10814,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -10852,7 +10954,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11028,7 +11130,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11164,7 +11266,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11318,7 +11420,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11476,7 +11578,7 @@
     },
     {
       "english": 0,
-      "group": "answers between bots (asked for with >tag)",
+      "group": "botAnswers",
       "lines": [
         {
           "cond": "*",
@@ -11538,7 +11640,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11594,7 +11696,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -11656,7 +11758,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -11724,7 +11826,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -11768,7 +11870,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -11916,7 +12018,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -11960,7 +12062,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -11992,7 +12094,7 @@
     },
     {
       "english": 0,
-      "group": "answers between bots (asked for with >tag)",
+      "group": "botAnswers",
       "lines": [
         {
           "cond": "*",
@@ -12060,7 +12162,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -12146,7 +12248,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -12196,7 +12298,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -12234,7 +12336,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -12326,7 +12428,7 @@
     },
     {
       "english": 0,
-      "group": "answers with game state",
+      "group": "gameState",
       "lines": [
         {
           "cond": "*",
@@ -12406,7 +12508,7 @@
     },
     {
       "english": 0,
-      "group": "answers to people",
+      "group": "answers",
       "lines": [
         {
           "cond": "*",
@@ -12622,7 +12724,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -12792,7 +12894,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -13094,7 +13196,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -13660,7 +13762,7 @@
     },
     {
       "english": 0,
-      "group": "other plugins",
+      "group": "server",
       "lines": [
         {
           "cond": "*",
@@ -13942,7 +14044,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14010,7 +14112,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14042,7 +14144,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14134,7 +14236,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14172,7 +14274,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14204,7 +14306,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14254,7 +14356,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14298,7 +14400,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14324,7 +14426,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14392,7 +14494,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14454,7 +14556,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14498,7 +14600,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14554,7 +14656,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14592,7 +14694,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14630,7 +14732,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14674,7 +14776,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14706,7 +14808,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14738,7 +14840,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14776,7 +14878,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14850,7 +14952,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14876,7 +14978,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14920,7 +15022,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14958,7 +15060,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -14984,7 +15086,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -15016,7 +15118,7 @@
     },
     {
       "english": 0,
-      "group": "threads: carrying on with a person who answers back",
+      "group": "t",
       "lines": [
         {
           "cond": "*",
@@ -15348,7 +15450,7 @@
     },
     {
       "english": 0,
-      "group": "the bomb",
+      "group": "bomb",
       "lines": [
         {
           "cond": "*",
@@ -15520,7 +15622,7 @@
     },
     {
       "english": 0,
-      "group": "voting for the next map",
+      "group": "mapEnd",
       "lines": [
         {
           "cond": "*",
@@ -15600,7 +15702,7 @@
     },
     {
       "english": 0,
-      "group": "voting for the next map",
+      "group": "mapEnd",
       "lines": [
         {
           "cond": "*",
@@ -15662,7 +15764,7 @@
     },
     {
       "english": 0,
-      "group": "other plugins",
+      "group": "server",
       "lines": [
         {
           "cond": "*",
@@ -15766,7 +15868,7 @@
     },
     {
       "english": 0,
-      "group": "other plugins",
+      "group": "server",
       "lines": [
         {
           "cond": "*",
@@ -15864,7 +15966,7 @@
     },
     {
       "english": 0,
-      "group": "coming and going",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",
@@ -16154,7 +16256,7 @@
     },
     {
       "english": 0,
-      "group": "a person back within half an hour of leaving",
+      "group": "comingGoing",
       "lines": [
         {
           "cond": "*",

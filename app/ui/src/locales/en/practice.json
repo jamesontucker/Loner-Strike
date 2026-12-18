@@ -19,7 +19,8 @@
   "removing": "Removing…",
   "notTried": "not tried yet",
   "record": "{{landed}} of {{tries}} landed",
-  "recordBest": "{{landed}} of {{tries}} landed · best {{best}} u",
+  "recordBest": "{{landed}} of {{tries}} landed · closest {{best}} units off",
+  "recordBestTip": "How close your best throw landed to the lineup's spot, in game units (lower is better; about 40 units is one player width)",
   "modes": {
     "label": "Drills",
     "grenades": { "name": "Grenades", "line": "Lineups with path preview, rethrow and flash check" },

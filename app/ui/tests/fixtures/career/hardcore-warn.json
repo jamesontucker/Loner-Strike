@@ -580,7 +580,7 @@
         "knife": false,
         "map": "de_dust2",
         "maxrounds": 12,
-        "note": "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.",
+        "note": "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open. Close the game and press Let bots play: bots go on from round 8. Or press Go on: play and finish it yourself.",
         "overtime": false,
         "playall": true,
         "result": null,
@@ -2273,6 +2273,27 @@
         "started": 0,
         "starts": 1,
         "state": "stopped",
+        "stoplog": [
+          {
+            "at": 1765000600,
+            "counts": false,
+            "evidence": {
+              "busy": "game",
+              "end": "stopped",
+              "error": "Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.",
+              "server": true,
+              "watched": false
+            },
+            "forfeit": false,
+            "from_round": 8,
+            "kind": "quit",
+            "lenient": false,
+            "reason": "busy_game",
+            "rounds": 7,
+            "server": true,
+            "text": "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open. Close the game and press Let bots play: bots go on from round 8. Or press Go on: play and finish it yourself."
+          }
+        ],
         "stops": 1,
         "vs": "sr"
       },

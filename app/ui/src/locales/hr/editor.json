@@ -685,7 +685,6 @@
     "readEntityClasses": "Iz nje pročitano klasa entiteta: {{count}}.",
     "showing500OfNarrow": "Prikazuje se 500 od {{count}}. Suzi pretragu da vidiš ostalo.",
     "turnsRoundTheMiddle": "Okreće oko sredine odabranog. Z ga okreće kao kompas; okreni i pomakni zajedno za spiralno stubište.",
-    "sunNoneYetOne": "Sunce (još nema: dodaje se jedno)",
     "pickN": "Odaberi {{n}}",
     "pickName": "Odaberi {{name}}",
     "removeName": "Ukloni {{name}}"

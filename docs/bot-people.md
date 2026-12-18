@@ -38,9 +38,12 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 Plus a man or a woman: not rolled with the rest but from the name's own number against the
 Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
 the same every game and moving the slider only ever makes more of them women. A name that says
-who someone is (people.ini `[names]`: Dave, Queen) keeps that; someone into "girlfriend" (a hobby
-marked `man` in `[hobbies]`; `woman` the other way) is a man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and
-AI Conversation is told.
+who someone is (people.ini `[names]`: Dave, Queen) keeps that; so does a hobby a kind or a named bot
+gives that only men or only women are into (`man` / `woman` in `[hobbies]`), and a rolled "girlfriend"
+makes a man, as before 2.0. A bot is a man or a woman before its rolled hobbies count: one it rolled
+that only the others are into is swapped for another (`hobby_fit`), so "Only women" never changes how
+many bots are women, and at 0 nobody is into it. Lines only one of them would say carry `sex=man` or
+`sex=woman`. Her voice follows, and AI Conversation is told.
 
 Plus a playstyle (rusher, roamer, lurker, careful, camper, awper, knifer, nader, ninja,
 objective, weirdgun) that gm_humanbots and the bot profiles act on.
@@ -185,7 +188,11 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   line for the same id is skipped; 64 hobbies at most (MAX_HOBBIES).
 - **how common**: 0-100, 10 is usual (an empty one is 10). 0: never rolled, only a kind or a named bot
   that names it is into it.
-- **man / woman**: someone into it is one (the Men / Women slider at 0 makes no one a woman); `-` anyone.
+- **man / woman**: only men or only women are into it (a bot that rolls it and isn't one gets another;
+  the Men / Women slider at 0 makes no one a woman); `-` anyone.
+- **Loner-Strike's 16 stay known.** One a list leaves out is kept after it at how common 0: never rolled,
+  but a named bot, a Career player (people_fixed.ini) or a bot friend written into it keeps it, and chat
+  lines about it still find it. A host's own hobby taken out is gone for them too: set it to 0 instead.
 - Read at every map change (and `gm_people_reload`). **No section** (every people.ini before 2.0, and a
   host's own that kept theirs): Loner-Strike's 16, all 10, girlfriend marked man, as before. A section
   with fewer than two hobbies that can be rolled is logged and the 16 are used instead.
@@ -210,9 +217,15 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   Rename (Loner-Strike's 16 keep their ids, which its lines name: only what bots type changes; a host's
   own hobby gets a new id, and kinds, pairs, named bots, their chat lines and words follow), Remove (first
   shows what names it: kinds and named bots, which then roll another; pairs, which go; Loner-Strike's
-  lines about it per language and their own, never said while it's gone; their words, which go), Add, and
-  "What bots call them in" a language. Save writes people.ini and the botchat-user.ini files the words
-  are in (backups first; a running game re-reads both).
+  lines about it per language and their own, never said while it's gone; their words, which go; Career
+  players and bot friends into it), Add (the English name, plain letters), and "What bots call them in" a
+  language (checked as typed: 40 bytes, no `| { } >` or control characters; Save is off while one is
+  wrong). Save checks every word and reads every file first, then writes people.ini and the
+  botchat-user.ini files the words are in (backups first; a running game re-reads both); if one can't be
+  written the others are put back, so it's all or nothing. A hobby renamed twice before a save is one
+  rename from the id in the file. "Put back the previous file" puts back the people.ini from before the
+  last save and what that save changed in the chat files (a file Bot chat changed since only gets its
+  hobby ids back).
 - Routes: GET /api/tools/people (people.hobbies: the section or null; catalog.hobbies as the game reads
   it, catalog.builtinHobbies; hobbyWords: their English words), POST /save takes `words [{lang, hobby, word}]`,
   `renamedHobbies [[from, to]]` and `removedHobbies [ids]`, GET /hobby-words?lang=, POST /hobby-uses {id,

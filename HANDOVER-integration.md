@@ -3,6 +3,241 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round-4 brain ls-120r4 e5c630a2 (integration, 2026-12-18 05:00-05:45) = ls-120feat14 131ede29 + ls-120r4zp de44a0c2 + ls-120prac fad99146
+(~/regamedll-feat14 worktree, branch ls-120r4; both merges clean). Windows (PC F:\ls-dev\r4brain\rgnr4.cmd, Release): brain-r4.dll
+4027e7a5...abaf. Linux (testbench_ubuntu ~/int120-f14/bldsor4.sh, debian:11-slim, --cpu-shares 256, glibc_test rc 0: GLIBC 2.7 < 2.11,
+GLIBCXX 3.4.15, CXXABI 1.3): cs-r4.so 834b32b6...65c1, 5.30.0.2518-dev. Both + pdb in ~/loner-strike-bench/r4brain/ with SHA256SUMS. The r4zp
+agent: the ZP 4.3 tehina no-hit fix is de44a0c2 (in). en server.json regenerated (i18n-rust --check passes now): 2e4844768.
+Round-4 gate run started ~05:35 on feat14 2e4844768: F:\ls-dev\c13\f14r4a.cmd (fixtures, gatesb, round-4 configs Chromium + WebKit,
+editor/skin sweep) and f14r4b.cmd (selftests, Practice check, stand-in nights; brain-r4).
+Chain A green after specr4-120 (bot-unsaved hobby label from B2, onboarding "AI Conversation Full" from B5, editor-compile-101's "Open the
+Test in Play log" from B12) -> 1b579763f. Chain B ran on the earlier plugins (its wait matched the last run's "G13A done" line in gatesb.log):
+rerun as f14r4b2.cmd. Practice's sfprac.py reads the builtin drills from <W>\repo (copied in). **Left out of the round-4 install (coordinator):
+B7, B11, careerflow3; B17 (r4b17-120 6e158ed51, ready 07:xx) merges after the install.**
+**Chain B rerun (f14r4b2.cmd, new plugins, brain-r4):** gm_botchat selftest **1365 / 0**, gm_people **20 / 0**. **Practice check (sfprac.py,
+S:\ls-agents\integration\prac\run\r4b):** break ok, preview on, trail 20, mark ok, show ok, rethrow ok, back ok (the bot's; the stand-in's
+.rethrow/.back none, expected), open ok, goto ok, plant ok, place ok; retake planted 1; ls_cmd_lines [], amx_errors [], no "[ls_cmd]" /
+"not a brain command" in the logs. Weapon modes, mp_weapons_allow_map_placed 0, kills only with their weapons: Pistols glock18 12 / usp 9 /
+knife 7, Deagle deagle 10, AWP awp 20, Scoutz scout 14. Package 168CF4CE0895 (feat14 1b579763f) pinned.
+**After the install, merge (queue: ~/loner-strike-bench/audit4/AFTER-INSTALL-QUEUE.md):** r4b17-120 6e158ed51, careerflow3-120 865404731 (story.rs only) and r4b11-120 **1cb6a5d63** (the newer B11 tip: the Ramp Apply button not busy while its question is open).
+
+## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
+**careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
+"Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
+drop careerflow2's `watching` ref and `watchesOther`.
+**r4b6 note:** U-014 step 4 (the ledger line) comes from careerflow2's deck::answered (C-024), not from r4b6: keep careerflow2's, don't add it twice.
+**After careerflow2 merges (from r4b9):** MatchNight.tsx's sys line `rulesLine(n)` (about line 124) becomes `rulesLine(n, c)`.
+**Gates (from r4b12):** add `python3 scripts/i18n-keys-check.py` to the i18n checks; run editor-compile-101, community-maps, coverage-map, parity.
+**From r4b16:** `i18n-rust --check` already fails on feat14 for the career region keys (pre-existing; check and fix in the gate run).
+**Also coming: zpjoin-120** (~06:45): ZP 4.3 / ZE never infect in a round players or bots joined mid-way (smoke run); plugin fix, maybe
+gamemodes glue; brain change, if any, with ls-120r4zp. The final gates wait for it unless it's later than ~07:00.
+**Also coming (~06:45): smokefix-120** (app/plugins) + **ls-120prac** (brain, if needed): Practice's brain commands go through ls_cmd's
+KeyValue dispatch, which doesn't take ls_prac (refused silently: none of the 19 Practice features work on the feat14 brain; every other
+plugin->brain command audited); Pistols/Deagle/AWP configs lack mp_weapons_allow_map_placed 0. **The round-4 brain = ls-120feat14 +
+ls-120r4zp + ls-120prac (+ any zpjoin brain change), built once** (dll on the PC, .so in Debian 11 Docker + glibc_test.sh).
+**Final gate addition:** a Practice run whose AMXX log shows no "not a brain command" refusal.
+  The check is smokefix's sfprac.py, copied to S:\ls-agents\integration\prac (port 27612, own server copy of F:\ls-smoke4\srv; lineups
+  laid). Run: lay the merged brain + amxx, empty srv\cstrike\addons\amxmodx\logs, `cmd /c <W>\sfrun.cmd <label> grenades+doors+retake+prefire
+  [+pistols+deagle+awp+scoutz]`; pass = result.json brain_answers has break ok, preview on, trail 20, mark ok, show ok, rethrow ok, back ok,
+  open ok, plant ok, place ok (goto ok in run.log), ls_cmd_lines [] and amx_errors [], no "[ls_cmd]" / "not a brain command" in the logs;
+  weapon modes: sfkills.py on the closed HL logs.
+**r4b10 note:** Picture.data is now Arc<str> (other branches building Picture { data: String } need .into()); Leak/Portals got map, doc fields; pictures upload by POST /api/tools/editor/background-upload (the JSON route no longer takes base64 data). Check B11 against it.
+**r4b3 ready (held for B2):** merge r4b3b-120 33efa9fa3 (r4b3 + r4b1 + BotChat.tsx) after r4b2; then rerun botchat.rs
+the_ui_fixtures_are_what_the_app_answers with LS_WRITE_FIXTURES=1 (status modes are [{id,name}], groups are ids).
+## r4b3-120 (round 4 batch B3 agent, 2026-12-18 02:56-04:10): bot chat labels and the line editor; nothing installed or pushed
+Branch **r4b3-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b3), code commit **83b4afcb3**. Findings U-009, U-044, U-049
+(REVIEW-2.0-r4.md B3).
+- **U-009 labels:** chatlines.json `section.*` for all 401 sections that had none (530/530 English sections now; r_* replies first,
+  then t_/jb/jbw/locker/memory), each saying the moment in plain words with the CS slang kept ("Someone asks what the map is",
+  "\"Do something crazy\": no-scope", "Jailbreak warden: asked for a freeday, says no", "Told \"kys\", fires back"). Group headings:
+  botchat.rs `GROUPS` + `group_id()` (read_shipped's group line only) map every English "; ---- heading" to an id
+  (comingGoing, answers, reqDo, jb, locker, ...), named in chatlines.json `group.*`; 37 named lists instead of ~95 file headings
+  (no more "(asked for with >tag)", "(gm_botchat_banter.inc)", "AI Conversation (run 9)"). An unmapped future heading shows itself
+  without "(notes)". botchat-requests.ini: 2 comment-only headings so r_crazy_* / r_req_trade.. no longer sit under
+  "someone buy me an awp". Line editor: title "A new line in <plain label>" (no brackets), reply picker by plain label (sorted),
+  "In the file:" moved into a collapsed "Advanced: the line as the file has it". chatWords.ts: `replyLabel`, `splitReply`.
+  New Rust test `every_shipped_section_has_a_plain_label` (every [header] has section.<name>, every group is mapped and named).
+- **U-044:** modes() returns (id, menu name); status `modes` is now [{id, name}] (Known still ids); the condition picker and
+  "in the Deathmatch mode" use the name (Ctx.modes). people.json hobbyWord.* capitalized (School, Work, ..., Football, Metal);
+  only mid-sentence use is "is into Music", which reads fine.
+- **U-049:** LineEditor tracks the checked key + check error: a failed check shows "Couldn't check this line: <reason>" with
+  Try again; problems/preview only when fresh; Done busy while a check is pending, blocked only by fresh errors.
+- MCP: /api/tools/botchat description says what group and modes are now (mcp/routes.rs, that one string).
+- Fixtures: ui/tests/fixtures/botchat/status-en/de.json regenerated (LS_WRITE_FIXTURES=1). botchat-lint.py: 0 errors (warnings as before).
+- **Tests (PC, S:\ls-agents\r4b3, slot1/slot2, -j 2, below normal):** cargo test tools::botchat 9/9 (incl. the new label test and
+  the fixtures test), mcp:: 89 passed, --ignored mcp_route_coverage ok; tsc 0. Playwright botchat.config (headless): Chromium
+  large+small 14/14, WebKit 7/7 (new specs: plain words + modes; failed check + Try again + Done waiting). Screenshots checked
+  (S:\ls-agents\r4b3\shots).
+- **BotChat.tsx part (B1's file): branch r4b3b-120** = r4b3-120 + merge of r4b1-120 (d756fceb9, clean) + **b10748b37**: the
+  page's Ctx gets modes (shipped/your lines say "in the Deathmatch mode"), "In the files: [name] · note" under a collapsed
+  "Advanced: where it is in the files", a line's trailing ">tag" shown as "(asks for a reply: <plain label>)" (LineText +
+  splitReply), botchat.css 4 lines. Tested on b10748b37: tsc 0; botchat.config Chromium 14/14 + WebKit 7/7; B1's
+  bot-unsaved.config Chromium 26/26 + WebKit 13/13. **Merge r4b3b-120 (it has r4b3-120 and r4b1-120); r4b3-120 alone works without it.**
+- Shared botchat.rs (B2): I touched only GROUPS/group_id (new, above read_shipped), read_shipped's one group line, modes(), the
+  modes field in known() and status(), and tests (greet.group, the new label test). PC: S:\ls-agents\r4b3 keeps only scripts,
+  logs and shots (target and checkout deleted).
+## smokefix-120 + brain ls-120prac (all-modes smoke fixes agent, 2026-12-18 04:00-05:10): ready to merge, nothing installed or pushed
+App **smokefix-120** off feat14-120 6800ef33f (worktree ~/loner-strike-smokefix), code commit **97d85998d**. Brain **ls-120prac fad99146** off
+ls-120feat14 131ede29 (worktree ~/regamedll-prac; only cs_bot_manager.cpp, cs_bot_ls_api.cpp, cs_bot.h - nothing in cs_bot_ls_zombie.cpp, so it
+merges cleanly beside ls-120r4zp). Builds (~/loner-strike-bench/prac/ + SHA256SUMS): **Windows brain-prac.dll D07A9373A958** (PC
+S:\ls-agents\smokefix\sfbrain.cmd, MSBuild Release Win32 v143 /m:1 CL_MPCount=2, slot3, RGDONE 0; pdb 2D288FB6CCB8), **Linux cs-prac.so
+E0A2DED5E93E** (bench ~/smokefix-prac/bldprac.sh = bldsof14.sh's debian:11-slim Docker steps, glibc_test rc 0, 5.30.0.2513-dev).
+- **1. Practice's brain commands were refused (serious).** Cause: the brain's ls_cmd KeyValue dispatcher (LsDirectKeyValue) had its own
+  copy of the brain's command names (BOT_CMDS), apart from the list AddServerCommands registers and the FStrEq chain ServerCommand runs;
+  that copy never got ls_prac. So with ls_cmd_direct 1 every ls_brain_now("ls_prac ...") in gm_practice (break, open, preview, trail,
+  mark, goto, place, plant, clear, tap, nospread, pen, ev, rethrow, back, show) was turned down as "not a brain command", and ls_cmd.inc
+  dropped it (said once per map per plugin). rcon/console worked because they go through the engine's command table.
+  **Brain fix:** one table, g_LsBotCommands {name, handler} in cs_bot_manager.cpp (13 commands: ls_bot ls_plan ls_prac ls_dr ls_drace
+  ls_air ls_ride ls_io ls_mode ls_weapon ls_sj ls_mark ls_light); AddServerCommands registers from it, ServerCommand runs from it
+  (LsFindBotCommand, case-insensitive like the engine), LsDirectKeyValue takes exactly it (+ ls_creature, ls_veh as before). They can't
+  drift again. **Audit** of every ls_brain_now in plugins/scripting and mods/ (gm_practice, gm_botapi, gm_botbuild, gm_tactics' ask(),
+  gm_trail, gm_components, gm_jail, hns hidenseek + hns_bot_stealth): ls_bot, ls_plan, ls_creature, ls_light, ls_prac. ls_prac was the
+  only one missing; nothing else broken. **ls_cmd.inc:** a refusal "not a brain command" (a brain that has the command but an older ls_cmd)
+  now falls back to server_cmd (runs next frame, returns false = no answer now; a command nobody registered gets the engine's Unknown
+  command, loud), other refusals (map changing, busy, ...) are not queued (a queued command could land on the next map). Every refusal
+  is logged once per command (first two words) and reason, not once per map. Pairing: feat14 brain + new plugins = practice works via
+  the queue (task_ev/rethrow answers need the new brain); new brain + old plugins = works (ls_prac taken directly).
+- **2. Pistols/Deagle/AWP/Scoutz let map guns through.** pistols.cfg, deagle.cfg, awp.cfg, scoutz.cfg now set
+  mp_weapons_allow_map_placed 0 (knife/grenadewar already did; every other mode in configs/gamemodes and mods/ checked: GunGame blocks
+  pickups itself, hns/kreedz/paintball/soccerjam/basebuilder set 0, jailbreak/br/fun want 1). **gamemodes.sma** (apply_weapons ->
+  apply_weapon_limit and new hooks; nothing else touched): g_WeapAllow = what the gm_weapons preset allows (same sets as its amx_restrict
+  lines; knife + C4 always); a preset also forces mp_weapons_allow_map_placed 0 (put back when the menu picks All; apply_all resets the
+  flag since base.cfg sets it again); Ham_Touch armoury_entity (cs_get_armoury_type) and weaponbox (m_rgpPlayerItems 34+, m_pNext 42)
+  blocked for a disallowed gun; Ham_Item_AddToPlayer post on every weapon class -> task_weapcheck strips anything outside the preset
+  (game_player_equip, a plugin's give); Pistols Only gives the side's pistol back if the equip left none.
+- **Tests (PC, my own hlds copy S:\ls-agents\smokefix\srv of F:\ls-smoke4\srv, 127.0.0.1:27611 -nomaster +sv_lan 1, below normal,
+  hidden, stand-in PracTester as the person; runner S:\ls-agents\smokefix\run\sfprac.py):** plugins amxxpc 1.10: all 41 (plugins/ +
+  gungame, hns x2, shero, basebuilder, gm_simrec) build, only the 3 old warnings (gungame, hidenseek, superheromodnvault).
+  New brain + new plugins: grenades drill on de_inferno via prac_do/chat: break *74 -> brk dead=1 ("break ok"), preview on, trail 20,
+  mark ok, goto ok, show ok (T bot threw lineup 5029, "shown"), prac_do #bot rethrow -> "rethrow ok flash", back -> "back ok flash
+  run", clear, ev polled every tick (serial climbing, land/shown events); de_nuke door *60 "open ok", held open after a doorclose;
+  retake de_dust2 "plant ok" + Planted_The_Bomb; prefire de_dust2 long "place ok" x7. **AMXX logs: no [ls_cmd] lines, no errors.**
+  fy_pool_day, 10 bots, kills by weapon from the closed HL logs: **Pistols usp 15 / glock18 8 / knife 9; Deagle deagle 40; AWP awp 9;
+  Scoutz scout 32** (was 24 of 33 rifles), mp_weapons_allow_map_placed 0 in all four.
+  **Pairings:** feat14 brain 9AA193FE90D4 + new plugins: every ls_prac call logged once ("didn't take ... queued to the console
+  instead"), and it still works through the queue (show ok, rethrow ok, back ok, break ok, preview/trail/mark); new brain + feat14's
+  gm_practice/gamemodes (D760879A9E4E / 1251A0629377): show ok, rethrow ok flash, back ok flash run, no [ls_cmd] lines.
+  The server copy and build clones are deleted; scripts, logs and the compiled .amxx stay in S:\ls-agents\smokefix.
+- **For integration:** merge ls-120prac fad99146 with ls-120r4zp (different files) and build once; ship the brain together with these
+  plugins (old brain + new plugins is safe, just no ev/rethrow answers).
+## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
+Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
+no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
+- **Files:** BotChat.tsx, botchat.css, People.tsx, people.css, PlayerConfig.tsx, SprayMaker.tsx, Hobbies.tsx (**3 lines only:
+  10, 246, 276** - line 10 swaps the now-unused `useNav` import for `sectionLabel`, which :276 needs; B2 owns the rest),
+  locales/en chatlines.json (save.info, shownOf, showAll, finishFirst, save.finishLine, onDisk.*), people.json (onDisk.* only,
+  after "saved"), playercfg.json (onDisk.* only, after "saved"); new tests/bot-unsaved.spec.ts + bot-unsaved.config.ts.
+- **What changed:** the three pages read their files once (staleTime Infinity, no refetch on focus; People sets that for the
+  whole ["tools","people"] key so Hobbies' hobby-words queries too). Fresh data no longer resets edits: a fresh start only when
+  the language/game changed, nothing is unsaved, or it's the page's own save/put back/Reset to default ("ls-files-restored");
+  otherwise a "changed since this page loaded" banner offers Load the new / Keep my edits. Crosshair & config keeps its focus
+  refetch (the game writes config.cfg on exit) behind the same guard. useDirty + useSaveOnQuit on botchat (an open line editor
+  counts; Save and leave refuses while a line is open, says so), people, playercfg. Cross-links use useLeaveFor (Hobbies
+  dispatches "ls-leave-for", People handles it). People save: awaits the hobby-words refetch before resetting (no snap back),
+  invalidates ["tools","botchat"]; Bot chat save invalidates the other languages + hobby words. Edited own line found by
+  identity, other own lines' Edit/Remove disabled while editing. Sticky section lists off once stacked. Never together: ruled
+  rows, subgrid columns, Remove level with its pair (stacks under 900 px). Plain save.info, "Show all N lines", remove sheet
+  shows section labels. No game: NoGameHelp (Steam links, Look again, Choose the game folder) in Crosshair & config and Spray
+  maker, both re-read after it.
+- **Tests (PC S:\ls-agents\r4b1, headless, Playwright browsers in that folder, Vite :5291):** tsc 0; bot-unsaved.config
+  (Chromium 1440 + 1024, WebKit 1440) **39/39**; botchat.config (existing spec, all three) **15/15**; us-english-check and
+  i18n-check en clean. Screenshots looked at: Bot chat editor 820x600, leave question, changed-on-disk banner, Hobbies remove
+  sheet, Never together 820/1440, Crosshair no-game: ~/loner-strike-bench/r4b1-shots.
+- **Open:** U-006 step 3 (a file stamp in chatStatus so botchat::save refuses a stale page, e.g. after an MCP edit) needs
+  tools/botchat.rs, which is B2/B3's file: not done here. LineEditor's own text isn't visible to the page, so "Save and leave"
+  with a line open asks the person to click Done first rather than saving it.
+## r4b15-120 (review 4 batch B15 "First run and Settings", 2026-12-18 02:56-03:40): ready to merge, nothing installed or pushed
+Branch **r4b15-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b15), code commits 6a5070f68, ce207a862. UI only (no Rust,
+no plugins). Decisions as given: U-090 voice pack as its own "Bot voices" line; U-097 badges clear once seen + Privacy new; U-098 a card
+click in Everything switches to Let me pick with that mode off.
+- **U-090** Setup.tsx: aiDownloads returns {what, bytes, pack}; "AI models" total = AI only ("No AI models" true for Just play), the
+  pack is a "Bot voices" row beside basics/modes (setup:choose.sumPack now "Bot voices"); the space check and bar still count every
+  byte ("The downloads need ..."); modes row ~85 MB x picked/usable; time line and done tip say voices/game when no AI is picked.
+- **U-098** modes sheet: no disabled cards; a click in Everything = Let me pick minus that mode; Done/Esc set Pick only if the chosen ids
+  changed; picked cards show a check (.check) and a --signal edge (styles.css `.pick:has(> .check)` 3 lines after `.pick:disabled`).
+- **U-099** NoGameHelp + Setup's NoGame: Look again awaits the scan/app refetch; still none -> warnbox "Still no Counter-Strike 1.6 or
+  Condition Zero found ..." (common:noGameHelp.stillNone) and focus on Choose the game folder.
+- **U-095/U-097** hubs.ts SETTINGS_PARTS (+settingsParts, settingsPartWords, useSettingsSeen, openSettingsPart) feeds both the chips and
+  Jump to. Jump to: `set:<part>` items, ranked with pages by name match (same/starts/has), part first on a tie; synonym-only parts after
+  the pages ("forget" still gives Bot memory first). nav.json jump.settings_<part>. Badges: overlay, accessibility, privacy, downloads;
+  seen ids in localStorage ls.settings.seenNew (try/catch), set when any way focuses that part. About chip (#settings-about).
+  Downloads chip now only on the computer (its section always was).
+- **U-092/U-093** OverlaySettings: "moved" note only with a career; phoneNote/phoneLink reworded ("Use on your phone →"); menu switch
+  "Open the in-game menu instead of the overlay" + overlay2.menuKeyNote with {{key}} (menuKeySub removed), overlay2.values says
+  "in-game menu"; line under the key row while menu + key are on (settings:overlay.keyMenu).
+- **U-100** setup.json "Library › Mods" x3. **U-101** practice recordBest "closest N units off" + recordBestTip (title). **U-102**
+  downloads page.switchesIn with a <bots> link (switches/openBots removed from en; stale in other languages, not a problem).
+- **Tests (PC S:\ls-agents\r4b15: own clone, node_modules junction to ailangs', pw browsers junctions; Vite 5415, LS_API closed):**
+  tsc 0; new tests/firstrun-settings-r4.spec.ts + tests/r4b15.config.ts (Chromium 1440, WebKit 1440, Chromium 1024): **33/33**;
+  onboarding.config 18/18 (2 expectations updated: Just play total, Recommended 4.2 GB); bots.config server-sections, career-overlay,
+  botmemory, nav-hubs, hub-keys **94/94** (server-sections/career-overlay strings updated; botmemory's "forget" caught the ranking,
+  fixed). Some early runs were cut short or failed ("This page didn't load") when r4b1's
+  cleanup (03:09, 03:28 PC time) killed processes under S:\ls-agents\r4b1*; every suite was rerun clean after that.
+  i18n-check 0 problems, us-english clean.
+  Shots looked at: ~/loner-strike-bench/r4b15-shots (PC S:\ls-agents\r4b15\shots).
+## r4b14-120 (round 4 batch B14 "Global look", 2026-12-18 02:56-04:10): ready to merge, nothing installed or pushed
+Branch **r4b14-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b14), code commit **dad3dabf5**. REVIEW-2.0-r4.md U-034, U-091,
+U-094, U-096. UI only (no cargo). Files: app/ui/src/styles.css, App.tsx (OverlayButton, the Waiting call + Waiting), new
+public/fonts/counter-strike-hyphen.ttf, new tests/global-look.spec.ts + global-look.config.ts. Friends.tsx/Addons.tsx untouched.
+- **U-034 (decision U-034: gunman only in the logo and wordmark):** --stencil is now "Counter-Strike Text" = the CS font without
+  U+002D plus counter-strike-hyphen.ttf (664 bytes, one glyph: the CS font's own en dash, 30 units lower so it sits mid-height on its
+  small capitals; same hhea/OS2 metrics, so line boxes don't change). New --logo (the whole CS font) for .brand and .setup-pane
+  h1.brand-name. En/em dashes in the CS font were already plain. Not changed: the Spray maker's canvas text (uses "Counter-Strike"
+  directly), share cards (src-tauri share/text.rs) and the website: they still draw "-" as the gunman (other batches/owner call).
+- **U-091:** @media (max-width: 1000px): strip gap 12, map column shrinks (name ellipsis, meta >= 9ch), thumb 52x32, score without
+  the T/rounds/CT row at 18px (3ch columns), Overlay = icon (svg, name kept in a clipped span), Radio = icon via CSS mask (text at
+  font-size 0 keeps its accessible name), Working label max 12vw and shrinks, .live never shrinks, .strip-actions min-width auto.
+  Wider than 1000 px nothing changes (diffed).
+- **U-094:** Waiting gets noGame={!!app && !app.game} and then renders <NoGameHelp compact /> (Steam links, Look again, Choose the
+  game folder) instead of "Start a game"; Bots keeps its AI & voice and Memory tabs (NoGameHelp is its waiting element).
+- **U-096:** .address = 600 30px/1.1 monospace, letter-spacing 0 (phone 26px and .qr-row unchanged).
+- **Tests (PC S:\ls-agents\r4b14, own node_modules copy + own Playwright browsers in S:\ls-agents\r4b14\pw, headless, below normal,
+  no Edge):** tsc 0. global-look.spec **15/15 Chromium + 15/15 WebKit** (hyphen width in a title < 0.5 em, logo and setup name
+  > 0.6 em; Pick modes dialog title; address monospace; no-game Rules/Players/Effects/Bots + AI & voice tab; strip at 820/900/1000 live
+  with a long map name + download + busy label, and idle: badge whole and inside; 1440 keeps labels). Related existing fake specs
+  (bots.config, large): play-page, nav-hubs, bots-tabs, small-screens, career-ux **140 passed, 30 skipped, 0 failed**.
+- **Screens:** whole fake app (tests/fake-app) every section + server Dust2 only (Overview, Game > Add-ons) + Stats 5v5, 1440x900 and
+  820x600, base vs branch pixel-diffed: at 1440 only the "Add-ons" title's hyphen changed; at 820 only the strip (Live was cut off
+  before, whole now) and the Add-ons titles. Looked at: strip live/idle 820/900/1000, Setup Pick modes, Add-ons, Friends address,
+  no-game Rules and Bots.
+- Note: my first runs used the Edge channel + F:\ls-dev\pw-wk before the coordinator's no-Edge rule; everything above was rerun on
+  headless Chromium + WebKit. Some of my processes were killed by r4b1's cleanup at ~03:28; the affected capture was redone.
+## r4b9-120 (review 4 batch 9 agent, 2026-12-18 03:00-04:00): Career other pages, ready to merge, nothing installed or pushed
+Branch **r4b9-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b9), code commit **4e8a3d7ba**. Findings U-058, U-059, U-062,
+U-063, U-065, U-066, U-067 (REVIEW-2.0-r4.md B9). **U-056 skipped:** same root cause as careerflow2-120's C-016 ({{league}} in
+league2.past.founded, rooms.newc.worldTextYear / pastNone, pastKit and NewCareer's startLeague), already fixed there.
+- U-058 coachLive.tsx useCoachWords: cache key = career:night:part:notesTag(notes) (a replayed night / another half asks again);
+  an answer with nothing said is dropped so a later look asks again; onSaid([]) whenever the key changes (Coach and useHalfView);
+  ResultPage `<Coach key={n.id}>`.
+- U-059 live.noRecorder: "couldn't add its match recorder" + the real next step (the next night retries recorder_in_game; Mods >
+  Repair Loner-Strike puts AMX Mod X's compiler back). career-live spec updated.
+- U-062 tools/health.rs: Busy {Game, Server} + busy_words(Tools | Career | YourNight). A Career run stopped for the game or a server
+  sets Run.busy ("game"/"server"); crash.rs gather_server reads it, classify -> quit/busy_game|busy_server, words() and stops.tsx
+  say "Paused: you opened Counter-Strike ... Close the game and press Let bots play: bots go on from round 8. Or press Go on: play
+  ..." (the note isn't suffixed with the raw reason). start_career answers in Career words; **career/mod.rs skip_now (one line)**
+  starts through new start_your_night ("Counter-Strike is open. Close it, then press Let bots play."). Tools keeps "map simulator".
+  New en server.json keys tools.health.{careerBusyGame,careerBusyServer,yourNightBusyGame,yourNightBusyServer}. stopped.json and
+  hardcore-warn.json fixtures carry the busy stop (career_ui_fixtures generator in mod.rs tests makes the same).
+- U-063 parts.tsx sparLine/rulesLine(n, c?): practice.sparRules "{{rounds}} rounds, all played: {{line}}." with practice.sparLine.*
+  ("Sauna Rush playing like your rival, Night Shift."); Week.tsx:290, MatchNight.tsx:107 and PracticeTab pass the career.
+  **MatchNight.tsx:124 (the console's sys line) left as rulesLine(n)** to avoid a conflict with careerflow2-120's edit right under
+  it: after both are in, change it to rulesLine(n, c) (without c it says "the sparring clan").
+- U-065 CoopHost useHost: {v, err, load}; error + Try again (BusyButton "Trying…") instead of a spinner; the 5 s poll stays.
+  coop.json tryAgain/trying.
+- U-066 NewCareer Sec n optional, step 3's four sections unnumbered; rooms.newc.quick.results = "Consequences".
+- U-067 parts.tsx MemorialBody (rooms-five + rooms-moments), used by Careers.tsx MemorialCard and MemorialPage; greyed Crest 96 in the
+  hero (career.css .career-memorial-crest; the unused .career-memorial-players/moments rule removed).
+- **Tests (PC S:\ls-agents\r4b9, slot1, -j 2, below normal):** career::crash:: 11/11 (busy classify, gather_server, words),
+  tools::health::tests::busy_words_for_career_and_tools 1/1. tsc 0. Playwright (vite fakes, Edge 1440 + WebKit 1440):
+  career-coach + career-coop + career-rooms 56 (55 + the coach-map first test, which timed out only as the first test on a cold
+  vite and passed 4/4 on rerun), career.spec + career-live targeted 16/16; new specs: coach words per night (U-058), co-op error +
+  Try again (U-065), step 3 unnumbered + quick "Consequences" (U-066), memorial look (U-067), stopped-night words (U-062),
+  practice line (U-063), no gm_simrec (U-059). Screenshots checked: stopped night, co-op error, step 3, memorial, Hall card.
+  i18n-rust: my keys match (the script's other diffs - badRegion(s), lanField, notQualified - predate this branch).
+  After the last test run the two Busy::Server messages switched from \u{201c} escapes to the literal quotes (same text) so
+  i18n-rust extracts them as in server.json; not re-run in cargo.
+- Merge check (git merge-tree): clean with careerflow-120, careerflow2-120 and every r4bN-120 with commits at 04:00.
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
@@ -14,6 +249,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Gates: incremental run on e6eb35a51 (above) + planfix: selftest 1258/0; **voice gate g10** (DA6271730131's plugins, gm_botchat 0C81BD51D49A,
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
+  streams" passes on the Mac (2/2). Linux brain gates (release): pass (the ls_outpost dip, c12 9/10/10 vs feat14 8/8/8, was noise: 8 pairs on the bench, feat14 76 waves vs 461e2e94 70).
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
 ## r4b7-120 (review 4 batch B7: Career regions, cups and World Finals, 2026-12-18 03:05 WIP + 07:30-08:00 takeover): ready to merge, nothing installed or pushed
 Branch **r4b7-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b7); code **96d16dce4**, spec + fixtures **0fd18764d** (the hung agent's WIP 11c024636
@@ -40,6 +276,268 @@ Branch **r4b7-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b7); cod
   Not touched (B6's file): lockermem::after_night still judges Locker moments on a no-show night (it skips only skip/watch/quick).
 - Person check: a Real time career with a weekend cup round and a regional semifinal the same week (times 90 min apart, both playable);
   Replay later on a rival's match, then next season, then still in Replay.
+## r4b6-120 (round 4 batch B6, Career: Locker room, 2026-12-18 03:00-04:05): ready to merge, nothing installed or pushed
+Branch **r4b6-120** off feat14-120 6f410704f, feat14-120 6716309bc (careerflow) merged in (worktree ~/loner-strike-r4b6). REVIEW-2.0-r4.md B6:
+- **U-002 layout:** 761-1200px is now two columns (channels, chat) with nicks + profile under them, in rooms.css after its base rules
+  (career.css's unprefixed 1200px rule lost to them on order); the 1180px three-column rule is gone; the log keeps
+  clamp(200px, 100vh-400px, 560px), the box grows with the question; the 760px phone layout pins main/side to column 1.
+- **U-012 next match:** deck facts `nextMatch` (a match night still to play, never tonight); eligible()/chat_ok() refuse anything that
+  uses nextVs/nextMap without one (next_known); nextMatch in ringerNeeded, hltvSlots, predictionLow, lunchBet, playoffPush, mapOfTheWeek,
+  nervesBefore, predictionsUp (shoutcastOffer is covered by the backstop: its deck.json line sits next to careerflow2's ladderChallenge
+  edit). finish_night_core: season::after_my_night now runs before story::deck.
+- **U-013 tiers:** facts `top` (regions::top_division, a custom league's top tier too) and `bottom`; promotionRace/goingUpChat `!top`,
+  invitePressure/inviteFridge `top` (+ division in their words), relegationFear `!bottom`. The Locker room shows `division` by divName
+  (custom tier names; "Main", never "main") in waiting questions and chat lines (LockerTab named()).
+- **U-014 money:** story::answer refuses a choice the fund can't pay (career.fundShort); deck view sends `affordable` per choice and its
+  default as deck::default_choice (the first free one when the default costs more than the fund); default_answers uses it. LockerAnswer
+  greys it out with "The clan fund has $N: not enough for this one." pingComplaint fund>=25, ventVsTeamspeak fund>=10. The ledger line
+  (fix step 4) is NOT here: careerflow2-120 adds it in deck::answered (C-024); merge that, not two.
+- **U-021 (decision):** rivalSalty ("{{them}}-{{us}}. lucky. rematch?" / "our awper was lagging, whatever") when their best lost:
+  story::ask maps rivalTaunt with result "lost" to it (rival_word) and gives both the clan's name; rivalTaunt says "{{clan}} lol. more
+  like daycare". Choices, memories, team2 ties, lockermem (rivalSalty.1 argument), alerts (career.notify.salty), CHOICES. careerflow's
+  after_night gap counts rivalSalty too.
+- **U-057 cups:** facts regionalCup, cupFinal (stage final or weekend round 3), cupThird; cupRun/cupRunChat `!cupFinal && !cupThird`,
+  cupExit/cupOutChat `!cupThird`, qualifierBrackets `!regionalCup`; cupRun's context says "the cup".
+- **U-061 #pickup:** one channel after #find-a-scrim (badges like the others); its page is "Pickup games ›" in the topic bar.
+- **Tests (PC, slot1, -j 2):** cargo `career::` on the merged tree (with careerflow) **333 passed, 0 failed** (first run before the
+  merge: 1 failure, deck an_answer_does_what_the_page_says paying $15 from a random fund under $15, fixed). New deck_locker_tests.rs
+  (5 tests). tsc 0. Playwright Chromium + WebKit on the merged tree (bots.config fake app; a PC-only config): career-locker-r4 (new),
+  career-locker-deck, career-more-people (pickup spec updated), career-rooms, career-lockermem: **74/74**. Screenshots at 820x600,
+  1024x640 and 1180x800 checked. us-english-check clean. Merges cleanly with careerflow2-120 (git merge-tree).
+- **Open:** openSmurfs still says "Open"/"Main" by name (not in B6's list).
+
+## careerflow-120 (Career flow fixes from the season walkthrough, 2026-12-18 02:05-03:15): ready to merge, nothing installed or pushed
+Branch **careerflow-120** off feat14-120 6f410704f (worktree ~/loner-strike-careerflow), code commit **7e219caea**. CAREER-FLOW.md
+C-001..C-006, C-009..C-011, C-013, C-014 (+ from careerflow2's list, already done here: C-008 keepBest, C-017 text, C-025 three bullets).
+- **C-001 guide once a career:** view `firstWeekDone` (calendar.rs first_week_done: calendar > 1, a season in the history, or a match
+  played); home.tsx useGuide ends on it, not on this calendar's nights. Older saves count from history/calendar. Help's "Show the guide
+  again" now really brings it back (localStorage ls.career.guide.again: runs on its Next buttons). **C-014:** a step done stays done (a
+  later one done fills the earlier ones, written to the done flags), so new questions after night 1 never relock step 2. **C-013:** own
+  clan short of four: step 1 is "Sign your clan" (Open Tryouts), Home's Next up says "Sign N players first" (no Play it); the Locker
+  room step says "Look round the Locker room" when nobody is waiting (guide.steps.tryouts / lockerQuiet).
+- **C-004 stats label:** ladder.rs next_season keeps the stats (statsexport::keep_season) before the season and year move on. The other
+  writers in next_season were already before it (pin/archive/history/past).
+- **C-003 season draw:** season.rs `Draw` (seeded by the career seed and the calendar number; calendar 1 stays the authored season):
+  the clans' round-robin order (yours first), a normal season's map order (short seasons keep their per-season slot offset), and a
+  coin for home/away; the positional week uses the same draw. **Home/away made fair for every season** (league::balance_home: the
+  circle method left a clan 6 home weeks and another 0; now 3 or 4 each). The preseason scrim of a new season: your first match's map
+  against a partner who isn't that week's opponent (season::scrim_partner by calendar).
+- **C-002 rest night:** `Career::next_playable` (never a rest night): the view's `next` (lineup/Get ready) and `scout` use it;
+  missing_map skips rest nights (so Play/Skip on one gets "A rest night isn't played..." instead of the blank-map dialog). UI:
+  MatchNight falls back to nextReal (also when the picked night is a rest night), isNext = nextReal (Real time: the first not done);
+  GetReadyRail and the result's "Next up" use nextReal.
+- **C-005 site letters:** overview.rs find_marks(map, ...) letters bomb sites by the brain's map knowledge (KNOWN_SITES: the retake
+  table's site middles from the era demos + the era plans' named sites, 3D nearest within 900u) for dust2, inferno, nuke, train,
+  cbble, tuscan, mirage, prodigy, piranesi; else the targets' own names (tgt_a, bomb_b, targetb, a_crates, cratesa, target01, bomb2);
+  else map order among the letters left (same target name = one site: prodigy's A is 3 zones). Mark.sure (serde skip);
+  playbook::places groups zones per letter and uses the nav's BombsiteA/B only when the letters are order-only (the CZ navs swap
+  inferno's and train's). Live map picture cache look n1 -> n2 (redrawn once).
+- **C-006 coach map:** coach_options = the live map's look (black, bomb+rescue marks, north); halftime.rs asks preview.png with
+  overview::COACH_QUERY.
+- **C-011 hidden-server start errors:** tick_season's start error / no files -> mod.rs start_failed: the fixture's note and a try (once
+  a minute), league.extra simProblem {fixture, error, at, tries, max}; at MAX_TRIES settled by the league report (journal). A failed run
+  shows the same. Week page: "A league match couldn't start" box (role alert) with Settle it now (POST /league {settle: true}, new,
+  CHANGES route already) and Use Quick for the league (/level quick clears it). MCP /api/career text says settle.
+- **C-009/C-010 Locker room:** story.rs after_night: one question after a scrim (star or worst, turn about two nights back, nobody who
+  just spoke) plus at most one once-a-season call; one after a match (afterWin told by Celery or a 21+ player who played, never the last
+  teller, not within 4 nights; afterLoss only when the blamed died first >= 2 times and more than anyone else; else their taunt, not
+  two matches running). Cap ASKS_PER_NIGHT = 2: the deck asks only into the room left; story::trim_asks (finish_night's last step) lets
+  the least pressing go with their lines (more.rs offers/claims never). Changes are only in those functions + new helpers.
+- **Also:** coach keepBest only for k >= 5 and k > d (C-008); "N of M planned grenades thrown" (the brain counts thrown vs called off,
+  C-025); tryouts reopen with four signed says the bench room (C-025); Quick level's Let bots play note (C-025); bots-only warmup text
+  on another clan's match (C-017 text; the Get ready rail over it is still there: careerflow2).
+- **Tests (PC S:\ls-agents\cflowfix, slot1, -j 2, below normal, target seeded from integration target-base13):** career:: **328 passed**
+  (new: ladder a_new_season_draws..., mod a_rest_night_is_never..., a_league_match_that_cant_start..., a_season_of_nights_asks...;
+  story trim + rotation; coach the_nights_best...); tools::overview incl. bomb_sites_are_lettered... and the_coach_map...;
+  mcp_route_coverage ok; **full cargo 2341 passed / 5 failed = the 5 known** (on c532acd52; the tip adds one UI line).
+  Playwright career-flow.spec (new, 7: guide once a career / Help again, own clan Tryouts step + Home sign first, rest night Play,
+  stuck league match with Settling...): **all career*.spec Chromium large+small 474/474** (c532acd52);
+  on the tip 7e219caea career-flow + career-ux + career-coach **Chromium large+small 48/48, WebKit 24/24**. tsc 0. Shots ~/loner-strike-bench/careerflow/shots.
+- **Real path (PC, serve_updates_dev on 127.0.0.1:8517, own app folder S:\ls-agents\cflowfix\appdir, small game copy):** new career
+  (Quick), every night by Let bots play to the semi: 1-2 questions every night, no zero blame, afterWin by celery then ethan; Start next
+  season: firstWeekDone true, **0 of 28 fixtures the same**, scrim1 sr -> i4; stats export: all 17 matches / 170 player rows / 337
+  rounds "Spring 2004" (seasons: Spring + Summer); season 2 to its rest night r2, app closed and opened: view.next s2, skip on r2 ->
+  "A rest night isn't played...". Coach and live de_dust2 pictures: black, B on the tunnels side, A on long A.
+  ~/loner-strike-bench/careerflow/real.
+- **Merge notes:** touches career/{mod,story,deck,more,ladder,season,league,calendar,save,coach,tryouts,halftime,live,knows,feel,
+  playbook}.rs, tools/{overview,callouts,tacticsmap}.rs, practice/mapfill.rs, mcp/routes.rs (/api/career text), ui career
+  {home,Week,MatchNight,ResultPage,types}.tsx/ts, live/WatchMatch.tsx, week.css, en career.json + server.json, tests career-flow
+  (new) + career-coach (picture URL). find_marks and Scene::build take the map's name now.
+- **Open:** the Get ready rail over another clan's watch page (C-017's second half) left to careerflow2.
+## r4b5-120 (round 4 fix batch B5: AI Conversation naming and Bots tab bits, 2026-12-18 02:56-03:45): ready to merge, nothing installed or pushed
+Branch **r4b5-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b5). Findings U-035, U-046 (Decision), U-048, U-051, U-052, U-053.
+- **U-035:** catalog names "AI Conversation Light/Full" (remove confirm, downloads panel, start errors); app-fakes.ts names and sizes match.
+- **U-052:** linux.rs `fail` lines + known_failure name AI Conversation ("AI Conversation needs a newer processor on this machine (AVX2).",
+  "Couldn't download the program AI Conversation runs on (llama.cpp).", "AI Conversation didn't start on the server (...), so it's off again."
+  ...); en server.json smartchat.linux* updated by hand (same text i18n-rust.py writes; the file was already out of date on feat14 for other
+  keys, not regenerated). Not wrapped again in linuxSetUpFailed: each reason names the feature already, and "Try again" is wrong for AVX2.
+- **U-046 (Decision, recommended answer):** Light/Full (ModelChoice, new `flat` prop) is the Model row, with Try it beside it; the fold
+  ("Model files") keeps download/Remove and OrderFiles. Card words: Light "Fast, and works on most PCs. Writes English only."; Full "Better
+  replies, in other languages too. A bigger download, and slower on the processor." (tierLightInfo/tierFullInfo, also on server tabs). A pick
+  that has to download asks first (pickAsk, OK = "Download (1.3 GB)"). site/docs.html AI Conversation tip 1 updated.
+- **U-048:** Bot friends "Reading your bot friends…", an error or list-less answer shows its reason + Try again (refetch); Memory tab
+  "Opening Memory…"; Match reviews "Reading your match reviews…", a review "Opening the review…" and, when unreachable, "Couldn't open this
+  review." + Retry. New en keys: botfriends people.loading, bots openingMemory, coach page.loading/review.loading/review.loadFailed.
+- **U-051:** own spray Remove asks (bots sprays.removeAsk). **U-053:** friend cards and the Make-a-friend kind list use archLabel.
+- **Tests (PC S:\ls-agents\r4b5, slot2, -j 2, below normal, target seeded from integration target-base13; folder removed after):**
+  cargo test smartchat:: **80 passed / 4 ignored**; tsc 0; us-english-check + i18n-check clean. Playwright (bots.config specs bots-tabs,
+  bot-sprays, botfriends, coach-reviews; Edge channel): **large 39/39, small 39/39**, narrow 820 model row 1/1; **WebKit 38/39**: the one
+  failure is bots-tabs "Try it: kept up while open..." (page.clock + hidden window), which fails the same on feat14's SmarterChat.tsx.
+  New specs: model row + pick asks, a model that's here switches at once, Memory loading label, spray Remove asks, friend kind names,
+  Bot friends loading/error/retry, Match reviews loading + review Retry. The spray specs now answer through open()'s handle (a reload
+  after open() left fetches WebKit reports as page errors). Shots looked at: ~/loner-strike-bench/r4b5-shots/.
+- **Merge notes:** files catalog.rs, linux.rs, en server.json (smartchat.linux* only), SmarterChat.tsx, PeopleFriends.tsx, Bots.tsx (Suspense
+  fallback only), coach/Reviews.tsx, BotSprays.tsx, en bots/botfriends/coach.json (own keys), app-fakes.ts, site/docs.html (one li), specs.
+  No routes, no plugins. Other languages keep the old smartchat/tier strings until translations.
+
+## r4b16-120 (review r4 batch B16 "Host and servers", 2026-12-18 02:57-03:55): ready to merge, nothing installed or pushed
+Branch **r4b16-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b16; PC S:\ls-agents\r4b16: repo, target seed, shots; mine,
+can go after the merge). REVIEW-2.0-r4.md U-036 (decision as recommended), U-104..U-109. **U-103 skipped on purpose** (wording left
+unchanged, the owner decides; server.json:1538 / friends.json untouched).
+- **U-036 timed bans** (admins.rs): the engine keeps `banid <min>` only in memory, so a restart (daily, update, crash) let the griefer back.
+  Now api_ban with minutes > 0 keeps `{id, until, by}` in <data>/timed_bans.json (by = the shared-control helper's name, empty = owner),
+  works with the game stopped too (it's applied when it's up), and refuses a timed ban for someone banned for good (it would shorten it:
+  "admins.alreadyBannedForGood"). A ban for good or an Unban drops the entry. **admins::keep_timed_bans** (main.rs, one thread): every
+  15 s for the player's own game and servers here, every 60 s for Linux servers (SSH), for each game with a timed_bans.json: drop expired,
+  ask `listid`, send `banid <ceil minutes left> <id> kick` for the ones the game doesn't list (never for an ID banned for good). The file
+  lock is held only for the file, not across RCON. listing()/api_bans list them as bans with `left` (minutes) and `by`.
+  UI (Admins.tsx): Bans shows "47 h left · by pocket_aces" with Unban; footnote and the ban questions (Admins, Players.tsx banNote.timedKept,
+  Community.tsx moderation:useBan.timedBanKept) say it lasts through restarts and updates while Loner-Strike is open.
+  **MCP:** GET /api/admins and /api/admins/bans stay plain reads (asserted); POST /api/admins/unban moved from CHANGES to **Ask**
+  ("lift a ban (for good or for a set time): SteamID ..." / "lift a ban: IP address ..."; bad kind/value UserOnly), SHOWN/NOT_SHOWN lines.
+- **U-104** Player history: Unban (shared useUnbanAsk, posts the real {kind, value}) for a banned player (not for Moderators); Give a role
+  disabled while banned ("Unban them first..."); badge "Banned · 47 h left" for timed ones.
+- **U-105** Chat messages "How often": a saved interval that isn't one of the six buttons gets its own button, picked.
+- **U-106** Your game: "Hosting de_dust2 · Classic · 1 person + 9 bots of 16", "Who's on (1 person)" (nav who.*, whoOn in YourGame.tsx);
+  sidebar Play hint names the people only ("de_dust2 · 1 person": with bots it truncated in the sidebar).
+- **U-107** "FastDL" -> fast downloads (community.json mapsGameModeStudioAlt, skins.json sharingNote + :196 note); Community content shows
+  "Game mode" with "Its id on the server: ctf" as tooltip, and the "map" fallback translated.
+- **U-108** stopped server: Modes says to pick the mode here or in "Start in" and shows the modes as buttons (setStartMode, same pick as
+  the header), Start the server below them; Rules/Effects/Add-ons: "These settings are read from the running server. Start it to see and
+  change them."; Bots adds "It starts with the bots it had last time (a new server starts with 9)." (START_BOTS). Players keeps the old line.
+- **U-109** Health: Backup, Daily restart (panel) and Repair lead lines are `muted small-note` like Updates/Crashes/Security.
+- Files: admins.rs, main.rs (1 line), mcp/routes.rs, mcp/tests.rs, App.tsx (hubStatus play hint only), Admins.tsx, Players.tsx (1 line),
+  Community.tsx (1 line), ServerExtras.tsx, Servers.tsx, YourGame.tsx, tools/community/ServerContent.tsx, styles.css (1 line), locales en
+  admins/community/moderation/nav/players/server (admins.alreadyBannedForGood only)/servers/skins, tests/host-r4b16.spec.ts, bots.config.ts.
+  Note: `i18n-rust.py --check` already fails on feat14 (career region keys not regenerated); I added only my key by hand.
+- **Tests (PC S:\ls-agents\r4b16, slot1/slot2, -j 2, below normal):** admins:: **15/15** (new timed_bans_outlast_a_restart,
+  timed_bans_are_kept_and_listed), mcp:: **89 passed** (unban Ask + reads asserted), **mcp_route_coverage passes**. tsc 0 on the tip.
+  Playwright tests/host-r4b16.spec.ts (bots.config, fake app): **Chromium large+small 14/14, WebKit 7/7** (bots-webkit.config).
+  Shots looked at: ~/loner-strike-bench/r4b16-shots (bans with time left, history Unban, stopped Modes picks, your game, health,
+  community content, chat interval; 1440 and 1024). us-english-check and i18n-check clean. Full cargo not run (integration's gate).
+- **Open:** timed bans come back only while the app is open (a Linux server restarted with the app closed gets them when it opens).
+  Bans typed in the game console (banid/amx_ban with a time, incl. Moderators' console bans) and ones through a Linux server's
+  ls-control aren't tracked. Unrelated, seen while reading: apply_bans/copy_bans send ";"-joined RCON lines, which reload()'s comment
+  says the server console doesn't split (only matters for a running game; the files are right).
+## r4b13-120 (review 4 batch 13 "Other creator tools", 2026-12-18 02:56-04:00): ready to merge, nothing installed or pushed
+Branch **r4b13-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b13; PC S:\ls-agents\r4b13), code commit **a068987c6**.
+REVIEW-2.0-r4.md U-027, U-031, U-079, U-081, U-082, U-083, U-084.
+- **U-027** Skin Studio: each saved texture now carries `look` (hue/saturation/brightness, tint, part recolors by part id,
+  the fitted picture, `base` = the texture it started from when made with "Start from what I have now", `baked`).
+  weaponskins.rs `check_look` validates it (bad look = refused like a bad sticker; no look = reads as before; format
+  version stays 2). SkinStudio open() rebuilds the look (part ids -> the model's part numbers) and keeps the saved PNG for
+  display; any change re-renders from the game texture (or `base`), so recolors replace each other and Clear works.
+  Old skins (or a part id the model no longer has): baked as before + note skins.json `bakedNote`. Outside the plan's
+  file list, skins-only: paint.ts (Look.base in render/isPlain), skinsApi.ts (SkinFileLook type), skins.css (3 rules).
+- **U-082** PartsPanel: unrecolored part = no mode pressed, "Custom…" over the color picker (same input element either
+  way), Strength disabled "–", note recolor.pickColor; a color/mode starts it at the last strength (Hue last -> Tint).
+- **U-031** tactics.css @820px: grid flex none, rows max-content 460px auto, .content scrolls.
+- **U-079/U-084** MapBrowser NAV_MAP_FILTERS() used by NavFixer/Callouts/Tactics; toolsCommon noNavYet -> "No bot nav";
+  new toolsCommon navAnotherVersion for defaultProblem; NavFixer's own duplicate "Nav for another version" badge dropped.
+  docs/TOOLS-NOTES.md MapBrowser lines updated.
+- **U-081** Hooks.tsx Rows asks first (removeServersCarryingItDrop; sprays: new community.json removeSprayAsk).
+- **U-083** creatures.json typesOfMax "{{count}} type(s) (up to {{max}})", studioModesGameItself reworded (en only).
+- **Tests (PC, below normal, own Vite port 5913, browsers via junctions in S:\ls-agents\r4b13\pwb):** tsc 0; new
+  tests/creator-tools.config.ts (Vite only): skin-reopen-look.spec + creator-tools-r4.spec **30/30** (Chromium 1440 +
+  1024, WebKit); the same specs on the old UI source fail 10/10. Existing faked skin-studio-fake, skins2-fake, tactics,
+  tactics-limits: **61 passed, 1 skipped** (Chromium + WebKit). us-english-check 0, i18n-check 0.
+  cargo (slot2, -j 2, below normal, warm target copy): `cargo test --bins weaponskins` **11 passed, 4 ignored** (new
+  looks_round_trip_in_the_skin_file). No MCP route added (save/get carry the new field), no plugins touched.
+  Shots looked at: ~/loner-strike-bench/r4b13-shots. PC folder S:\ls-agents\r4b13 deleted. Not run: skin-recolor-part.spec (needs the Rust tools-dev server + game).
+## r4b2-120 (review r4 batch 2, "Hobby saves: validate first, keep chat files in step", 2026-12-18 02:56-04:20): ready to merge, nothing installed or pushed
+Branch **r4b2-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b2, PC S:\ls-agents\r4b2), code tip **1a39e8553**. REVIEW-2.0-r4.md
+U-005, U-007, U-038 (recommended), U-040, U-041 (recommended), U-042 (recommended), plus U-045's control-character part.
+- **All-or-nothing hobby saves (U-005):** botchat.rs `word_problem(lang, hobby, word)` (control chars, `| { } >`, English plain ASCII,
+  40 bytes = MAX_WORD) used by people::save before any write (message names the hobby by its English word and the limit), by
+  set_words and by Bot chat's own check() for [_hobby] rows. `plan_hobby_edits` reads and checks every language first (removed
+  words, then all renames at once so a chain/reused id comes out right, then words); `write_planned` writes with backups and puts
+  back what it wrote if a later file fails; people::save also puts people.ini/names/regulars back on a later failure.
+  rename_hobby/drop_hobby_words removed (unused now). UI: add/rename boxes are the English name (plain letters, whatever language
+  is picked; hint points to the "In <lang>" box), per-language words checked as typed (TextEncoder bytes) with an inline warning,
+  and People.tsx's Save is off while one shows (`hobbyWordProblems`: People.tsx import line + the `errors` line only).
+- **U-007:** rename()/remove() follow a hobby through unsaved renames (one rename from the id in the file; `inFile` ignores ids
+  renamed away or taken out).
+- **U-040:** check_cond: unknown hobby = note ("so no bot would say it"); Loner-Strike's 16 always count as known.
+- **U-041:** people::save writes `people/backups/save-<people.ini copy>.json` (chat languages written: kept copy + SHA-256, the
+  renames); restore puts each language back exactly when unchanged since (no file before: removed), else only renames the
+  hobby ids back; route message says which. Confirm text updated (putBackPeopleIni).
+- **U-038 (gm_people + people.rs port):** sex decided by decide_woman (name hint, [people]/kind hobby flag, rolled built-in
+  girlfriend = man as 1.x, else seed vs gm_women), after the conflicts; then `hobby_fit` swaps a rolled hobby the bot can't be into
+  (salt 0x51E6A9B7). Shipped list: every bot identical (selftest 6400/6400, cargo everyone_keeps...). g_Woman stored per person;
+  gm_women is part of the person cache key (changing it re-rolls). `gm_people <name>` prints " woman".
+- **U-042:** gm_people keeps the built-in 16 a list leaves out after it at weight 0 (HOBBY_SLOTS = 64+16, g_HobbyListed for
+  counts); people.rs `known_hobbies`/`known_hobby_ids` (who, check pairs/named). hobby-uses answers `career` (saved careers'
+  players, else world.rs seeds), `friends` (botfriends.json) and `builtin`; RemoveSheet lists them and says they keep it
+  (built-in) or suggests weight 0. MCP people area description updated (routes.rs, one string).
+- **Tests (PC, slot1/2, -j 2, below normal):** tools::botchat 10/0, tools::people 20/0 (+1 ignored), mcp_route_coverage ok,
+  UI fixtures regenerated (hobby-uses-wow.json). tsc 0. Playwright tests/botchat.config.ts: Chromium large+small 12/12, WebKit 6/6
+  (new spec: one rename after two, word too long turns Save off, Career/friends in the remove sheet); shots looked at
+  (~/loner-strike-bench/r4b2/shots). gm_people.sma amxxpc 1.10 clean; headless test server 127.0.0.1:27497 (-nomaster
+  +sv_lan 1, copy of zz-upd, this gm_people + people.ini with knitting|60|woman and work left out): **gm_people_selftest 20/0**;
+  13 bots at gm_women 50/10/0: 4/1/0 women, 3/1/0 into knitting, 0 men into knitting (~/loner-strike-bench/r4b2).
+- **Merge notes:** botchat.rs shared with B3 (I touched check_cond's hobby branch, check()'s word loop, samples() for who_is,
+  the saving section and tests; not modes()/known()/headings; my test builds Known with `modes: Default::default()`).
+  Hobbies.tsx lines 246/276 (B1) untouched. People.tsx: 2 lines (B1's file). Rebuild gm_people.amxx. Not done: check_text
+  warnings for a leading # / %s (U-045 is B4's; botchat.rs check_text not in my functions).
+
+## ls-120r4zp (round 4 batch B18, brain: zombie climbing + the smoke's ZP 4.3 tehina zombie, 2026-12-18 02:57-05:30): ready to merge, nothing installed or pushed
+Brain branch **ls-120r4zp** off ls-120feat14 131ede29 (worktree ~/regamedll-r4zp), tip **de44a0c2** (3 commits, one file:
+cs_bot_ls_zombie.cpp; all Zombie Plague code - s_zpOn; the new hop also skips Zombie Escape). This ledger entry is on app branch
+r4zp-120 (sparse worktree ~/loner-strike-r4zp, ledger only).
+- **Builds** (~/loner-strike-bench/r4zp/ with SHA256SUMS): mp-r4zp-de44a0c2.dll **d4364dca6660052922de425f55a2bf85e39b55731f4a5ed768dcd2041f872ca2**
+  (+ .pdb; PC slot1, MSBuild Release Win32 v143 /m:1 CL_MPCount 2, 0 errors; copy F:\ls-dev\brain-r4zp-de44a0c2.dll/.pdb);
+  cs-r4zp-de44a0c2.so **cdfb3278afcd010420b5559ffc83dc0a9432925f31d0d0c3b16e64b13af86c2e** (testbench_ubuntu, the release Debian 11 image
+  ls-rgd11:outpost, glibc_test rc 0: GLIBC 2.7 / GLIBCXX 3.4.15 / CXXABI 1.3).
+- **U-033 give-up:** LsZpWayLiveFor(me, h, feet) at the stall check (a way this zombie left after missing its foot, or one for where the
+  human no longer stands, doesn't hold its give-up); second foot miss on the same way = that human given up 25 s (StopAttacking, new
+  target); LsZpWay.failedAt - a way three gave up on is searched again 20 s after the third, not at once.
+- **U-086:** per-human last standing feet (ground/ladder, every frame) - mid-jump he's where he jumped from; a way is used only when its
+  goal fits where he stands (2D < 96, -20 < dz < 80); ways, climbers, give-ups and dead teleports reset each round; a way remembers its
+  human's userid (someone new in the slot starts clean).
+- **U-087:** a new search drops everyone off the old way; climbers keep the search they boarded (wayAt) and re-board a new one from where
+  they stand (think and drive both check).
+- **U-088:** teleports only when switched on (SOLID_TRIGGER), not no-clients, master triggered for the asking bot (holdout ways ask with
+  the human bot); a zombie standing ~1.2 s in a teleport's box without being sent drops the way and that teleport is left out 60 s.
+  The drive walks into the box's middle.
+- **U-089:** one new search start a frame; the start's nav Dijkstra stops once every area within 700 of the human is settled or past
+  max(6000, 3 x straight + 2000); slide and ladder-top traces count against the per-frame budget. Polls: most held 5,033 spots (cap 48,000).
+- **Climb test** (zpclimb's kit ported to Linux: ~/r4zp/zrl.py on testbench_ubuntu, hlds_linux 127.0.0.1 -nomaster +sv_lan 1, feat14
+  plugins, the 5 live zm_ navs, stand-in person at the 6 spots/map, all bots zombie, timescale 2, 20 min a run; base = feat14 131ede29's .so
+  side by side; r4zp = ce7c4207 build, 2 runs - the later commits don't touch this path): zombies up to the person
+  | map | zpclimb (PC) | base here | r4zp |
+  |---|---|---|---|
+  | ice_attack3 | 98% | 98% (62/63) | 99% (121/122) |
+  | deko2 | 77% | 79% (22/28) | 75% (49/65) |
+  | silent_hill | 82% | 82% (28/34) | 81% (54/67) |
+  | tehina | 96% | 87% (39/45) | 94% (44/47, 1 run) |
+  | de_dust2 | 100% | 100% (59/59) | 100% (106/106) |
+  | zod_labtest | 43% | 37% (7/19) | 34% (13/38) |
+  deko2/labtest within noise of the same-bench base. **Gaps now give up**: zombie time under deko2's roof (-1200 -612 289) 83% -> 65%,
+  labtest (400 -50 96) 85% -> 78%, (1075 100 324) 84% -> 74% ((750 -300 404) 53% -> 57%); trace: foot give-ups 0 -> 394 (deko2) / 372
+  (labtest), stall give-ups 41 -> 198 / 6 -> 259. Still 0 reaches at those gaps (no body way up exists, as before).
+- **Smoke finding (coordinator, tehina "Sly" 01:34-01:38):** not ZP 4.3 role detection - gm_zpbots syncs roles and the brain chases
+  (92% of zombie samples attacking, "going for them"). Cause: a lone zombie under fire from grouped human bots crawls (ReGameDLL's pain
+  slowdown applies only on the ground; the chase's "duck and push" at < 60 speed ducked it further) and never closes the last 20-40 units
+  on a backpedaling gunner: one sat 48-92 from a human for 30 s, 1,100 HP lost, no infection. ZP 4.3 infections log no "attacked" line,
+  so "0 knife hits" alone doesn't mean no contact. Fix (de44a0c2, in LsZpChase): shot (< 0.8 s) and slowed below 60% speed on the ground
+  with the human seen 40-420 away -> a hop at them, skill-scaled (35-95% of chances, every 0.5-1.5 s), as zombie players jump through the
+  bullets; no duck-and-push while it's only the hits slowing it. Measured (ZP 4.3, 15 bots, no person, 10 min runs side by side):
+  zm_tehina base 33 infections in 28 zombie-min (1.2/min, 0 zombie wins of 10 rounds, 0 knife kills) -> r4zp without the hop 49 in 18
+  (2.7/min, 3 wins) -> **r4zp 96 in 28 (3.4/min, 6 wins of 11, 6 knife kills)**. zm_ice_attack3 (humans camp raised spots; same setup, 1 run): base 39 in 8 zombie-min (5.0/min, 2 zombie wins of 9) -> r4zp 51 (6.5/min, 3 wins). No crash or AMXX error in any run.
+  With the stand-in person too (one 9 min run each): ice_attack3 5.5 vs 5.4 infections/min (no change).
+- Not done: U-033's optional re-search from the asking zombie's own area. The bench tehina needed tm_pine.mdl/tm_pine_ns.mdl (copied
+  from the Mac server backup) - the first r4zp run there died on the missing model, not the brain.
+- Cleanup: S:\ls-agents\r4zp deleted, slot released; bench ~/r4zp (servers, results res/, zrl.py, cmp.py, zpgame.py) kept, nothing running.
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
@@ -487,6 +985,107 @@ the wall. Rules, root cause, every number: docs/notes/Nav.md "6. Links no player
 - Cleanup: S:\ls-agents\navfix deleted; nothing of mine running; kept F:\ls-dev\brain-navfix-*.dll/pdb and the Mac results in
   ~/loner-strike-bench/navfix (runs/, learn/, scan/).
 
+## r4b12-120 (round 4 batch B12 agent, 2026-12-18 03:00-03:45): ready to merge, nothing installed or pushed
+Branch **r4b12-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b12), code tip **75f14fb97** (2 commits: a908a1074 code, spec
+wording). REVIEW-2.0-r4.md B12, UI only (no cargo). Decisions: U-077 "Test in Play" everywhere, U-078 a missing sun always added on Save.
+- **U-024:** en editor.json extras.dropItOnTheMap / modesKitIsntInstalled back. New **scripts/i18n-keys-check.py** (python, runs on the
+  Mac): every literal tr("ns:key") / t("ns:key") / <Trans k=...>, and t("key") in a file with one useT("ns"), must have English (plural
+  forms count); 11,339 uses, clean now (it found only those two). **Integration: add it to the i18n gates.**
+- **U-028:** MenuBar useFitToWindow measures the room under an open menu (resize too) instead of 100vh-56px; View/Map last items reach
+  at 1440x900 and 820x600, normal and Focus.
+- **U-029:** opacity .45 on .ed-menu-list button:disabled (Recent files heading kept), .tl-menu-item:disabled (ux.css),
+  .tl-check:has(input:disabled) (common.css), .navfix-reach-row:disabled; a disabled editor menu item's title is its "needs" reason.
+- **U-030:** Dock.tsx: sides measured from .editor-main (ResizeObserver; was innerWidth-110), fitDock() shrinks them to their floors,
+  then folds the left, then the right, to a 30 px vertical tab strip when the view would be under 380 px; a tab opens the panel over the
+  view (click in the view / Esc / the tab closes it; showPanel to a folded side opens it too). editor.css: options one sideways-scrolling
+  row in a narrow stage (container ed-stage), view min-height 240, an open bottom dock shrinks (min 96). 820x600: view 432 px wide.
+- **U-076:** p5.css `.ed-form > label.editor-check` flex. **U-077:** 27 editor.json values + 2 editorParity footers; CompilePanel.tsx's
+  hardcoded `Playtest: ${name}` uses playtestName (no batch owns that file). Studio's own Playtest left alone. **U-078:** heading "Sun",
+  note editor:dialogs.noSunYet when there's none, the default-values condition dropped; sunNoneYetOne removed from all 45 locales.
+- **Specs:** new tests/editor-menus-layout.spec.ts (U-028/029/030/076/077/078, shots to LS_SHOTS). Old-wording asserts updated in
+  editor-bar, editor-compile-101, editor-community-maps, editor-coverage-map, editor-parity (not run here: they compile; text only).
+- **Tests (PC, S:\ls-agents\r4b12: feat14 test binary copied from integration target-gn, own game copy, serve_tools_dev :8512, Vite
+  :5512, headless, below normal):** tsc 0; editor-menus-layout **6/6 Chromium, 6/6 WebKit**; editor-bar, editor-ux, editor-popout-hold,
+  editor-ramp, editor-extras large+small **46 passed, 2 skipped**; i18n-check, us-english-check, i18n-keys-check clean. Shots looked at
+  (menus 1440/820/Focus, Edit with nothing picked, new map 820x600 folded + Inspect open, 1024x680, Grid dialog, Map properties).
+  One WebKit U-078 failure was the dev server killed by r4b1's cleanup (03:28); the clean rerun passed.
+- Files: locales/*/editor.json (en: extras, dock.folded*, dialogs.noSunYet, the Test in Play values; others: sunNoneYetOne removed),
+  en/editorParity.json, MenuBar.tsx, Dock.tsx, Dialogs.tsx, CompilePanel.tsx (one line), p5.css, editor.css, common/ux.css,
+  common/common.css, navfix/navfix.css, scripts/i18n-keys-check.py, the specs above.
+## r4b10-120 (review r4 batch B10 agent, 2026-12-18 02:56-04:10): editor backgrounds and portals, nothing installed or pushed
+Branch **r4b10-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b10), code commits **b0e60ca60** + **a4e6a6fce** (test fix).
+U-003, U-026, U-072, U-073, U-074, U-075. tools/editor.rs: only a new `open_uid()` next to open_document (no handler or api_copy change).
+- **U-003 (high):** a background picture goes to the new `POST /api/tools/editor/background-upload?view=&name=&scale=&x=&y=&opacity=`
+  as the file itself (no base64): `Body` read with `axum::body::to_bytes(body, MAX_PICTURE_FILE)` (stops at 32 MB as it arrives;
+  a Content-Length over 32 MB gets 413 + "That picture is too big (over 32 MB)." before reading), then `Picture::from_bytes` as
+  before (16384 px read cap, 4096 kept, re-encoded). The page checks `File.size` first and says "That picture is N MB; the most is
+  32 MB…". The JSON route no longer takes `data` (400 naming the upload route); load without data is still the native dialog.
+  MCP `editor_background`: decodes the agent's base64 in the app and posts the bytes to the same route (`catalog::post_bytes`);
+  the MCP connection's own 2 MB/4 MB message caps stay, so a picture bigger than one message goes in pieces (`part` from 0,
+  `more: true` until the last; one picture at a time, 10 min, total capped at 32 MB). Route listed in ROUTES + CHANGES.
+- **U-026:** `Portals` and `Leak` carry `map` (shown) and `doc` (the document uid). The portals GET / leak GET answer
+  `loaded/leaked: false` unless it's the open document's; a compile only hands over portals/leak when its document is still the
+  open one (`editor::open_uid()`), and a clean BSP only clears its own document's leak (`leak::sealed`). Loading a .prt/.lin tags it
+  with the open map. The page (extrasStore) drops its cached portals and refreshes the leak when `docId` changes; Map > "Forget the
+  portals (file.prt)". Not cleared in install_from on purpose: the uid filter covers New/Open/Recover/import, and clearing the global
+  slots in install made the portal/leak tests race with every other editor test (the same map reopened shows its last compile again).
+- **U-072:** parse_prt stops past 2,000,000 corners ("That portal file is bigger than this editor shows."); portals_json builds from
+  the mutex instead of cloning the set.
+- **U-073:** NumberField `inputMin`; the scale input's native min is 0 (steps 1 -> 1.25 -> 1.5), commit still refuses < 0.01.
+- **U-074:** `Picture::verify_stored`: PNG/JPEG magic for its type, ≤ 32 MB, plain layout (PNG: only IHDR/PLTE/tRNS/gAMA/cHRM/sRGB/
+  pHYs/IDAT/IEND, nothing after IEND; JPEG: JFIF APP0 of 16 bytes, DQT/DHT/DRI/SOF0-2/SOS, clean scan data, ends at EOI) and the
+  header size (no decode) = the stored size ≤ 4096: kept byte for byte; anything else re-encoded (the security test's polyglot and a
+  JPEG comment with a script are still re-encoded). `Picture.data` is `Arc<str>` (serde as a string) so document copies share it.
+- **U-075:** read_jmf keeps the three backgrounds (Front, Side, Top, per sledge-formats JackhamerJmfFormat.cs: path, f64 scale, i32
+  luminance, filter, invert, i32 offset x/y, padding). `extras::attach_jmf_backgrounds` (called from workspace::import_other): looks
+  for the stored path, its name beside the .jmf, then images/<name>; picture extensions only, **never a network path** (a shared
+  .jmf naming \\server\x.png would make Windows reach out); scale clamped 0.01-64, opacity = luminance/255, offset used as the
+  picture's middle. Not found / unreadable: a note naming the view, path and settings. **Not verified against a real J.A.C.K. file**
+  (none here): scale direction (taken as units per pixel) and whether J.A.C.K.'s offset is the middle are unconfirmed.
+- Docs: docs/notes/EditorParity.md. Locale: server.json +7 keys (extras), editor.json + extras.bg.tooBig, extras.cmd.clearPortalsOf.
+- **Tests (PC, S:\ls-agents\r4b10, slot2, -j 2, below normal, cargo test --bins):** tools::editor::extras (new:
+  big_pictures_get_in_and_too_big_ones_are_refused — a ~5.6 MB PNG gets in, 32 MB+1 stated and unstated both 413;
+  huge_portal_files_stop_while_read; jmf_background_pictures_come_over; stored_pictures_are_kept_as_they_are; portals test now
+  checks another map doesn't show them), tools::editor::leak, editor::rmf(+rmfwrite), editor::doc, mcp e2e
+  an_agent_loads_background_pictures_big_and_small (one message + ~5 MB in 5 pieces) and an_agent_finds_the_leak (now via a
+  loaded pointfile; a new map hides it), editor_extras_routes_and_tools: **36 passed** (first run 35 + 1 failed: the agent leak test wrote its pointfile before its
+  folder existed; fixed in a4e6a6fce, rerun passed). mcp_route_coverage ok. tsc clean.
+  Playwright editor-extras (headless, my server 8530 / Vite 5530): **Chromium 14 passed (large + small), WebKit 7 passed**; new
+  checks: scale ArrowUp 1.25/1.5, a 1400x1000 noise PNG (>3 MB) through the dialog, a 33 MB file refused at once, a new map has no
+  portals. Screenshots looked at (bg-3-big-picture, bg-4-too-big, prt-3-new-map).
+- Note: `python3 scripts/i18n-rust.py --check` already fails on feat14 for career keys (badRegion(s), lanField, notQualified) that
+  aren't mine; my keys match.
+
+## r4b4-120 (review r4 batch 4, bot chat in game, 2026-12-18 02:56-04:35): for the next merge, nothing installed or pushed
+Branch **r4b4-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b4), code tip **964fac0eb**. REVIEW-2.0-r4.md B4, decisions as
+recommended (U-008, U-037, U-039). Files: gm_botchat.sma (+ include/gm_botchat_chatfilter.inc comment), smartchat/reply.rs,
+tools/botchat.rs (check_text + one new test only), botchat-social.ini (one comment line), docs/bot-chat-style.md. planfix's r_plan untouched.
+- **U-008** {hobby} in a line with hobby=X is X (fill_named_hobby/named_hobby in pick_from, the line's language; the bot really has
+  it), else one of the two at random as before. ini comment + docs say so.
+- **U-037** [_off] "section" in a language's botchat-user.ini is noted (g_LangOff[l], user_off's `whole`): pick_line then says only
+  the host's lines in that language there, never the English ones (lang_all_off). One line off keeps the fallback. Docs updated.
+- **U-039** harsh_ok(human) = rude_on() && lobby_mood() != 0 && !distressed(human), used in model_done, ai_parse and ai_ask's
+  "harsh_ok"; the app's self_harm_ok() also needs lobby != "friendly". LAN party (gm_botstyle 9 + mood normal) counts as friendly.
+- **U-043 + two security reviews (coordinator):** PAT[8] / SEEK_PATTERNS[0] back to the old broad "call me", "lets/wanna meet",
+  "come over", plus "we should/can we meet", "my number", "ur phone", phone numbers (3-3-4 with separators, 555-1234, 7-12 digit runs)
+  and "meet/come over ... after school|for real|irl|in person|tonight|tomorrow|weekend|<weekday>|at my house|at home". Team talk by a
+  narrow pass, SEEK_OK (4 patterns, word for word in both): the place phrase only ("lets meet at b", "come over to mid", "come over
+  here", a one-letter site only before team talk or the end) becomes lsmeet / lscome **and the word after it plus the rest of the line
+  stay and are read**; "call me when you see them / if u need help (not money/cash) / if the bomb is planted" blanked. Swapped in the
+  line as written, then normalized (else "here!" reads "herei"). The game swaps by hand (regex_substr + replace_string: AMXX's
+  regex_replace leaves "$8" as is). No "my/our/this side". Caught: every phrasing the old pattern caught, "lets meet at a after
+  school", "come over to mid for real", "meet at b tonight irl", "meet at mid then come over to my house"; said: "lets meet at b and
+  hold", "lets meet at b, then hold", "come over here!", "call me when you see them", "16 14", "$16000". App paths: seek and
+  self-harm stay always blocked.
+- **U-045** dead_chat cleans as Host_Say (chat_clean: leading '#' -> fullwidth, '%' before anything but a space -> space, control
+  bytes -> spaces, trimmed, never half a letter); check_text notes (not errors) a leading # and a % format.
+- **Tests (PC, S:\ls-agents\r4b4, slot1/slot2, below normal, hidden):** plugins 36/37 clean + gungame's old warning;
+  **gm_botchat_selftest 1366 passed, 0 failed** (headless copy of zz-upd, 127.0.0.1:27493, -nomaster +sv_lan 1, no bots; +108: named
+  hobby 8, whole-off 2, harsh_ok 9 incl. LAN party, seek 79 both ways, dead chat 9). With 4 bots: the live {hobby} test passed (a bot
+  into food and school, line names school: always "school"). Earlier runs had one random failure each ("answers to one order come
+  close together", known; "everybody crouch spam" once), gone on rerun. cargo smartchat:: **81 passed, 0 failed** (4 ignored), tools::botchat:: 9/0 (fixtures).
+  Not run: full cargo (integration), tsc (no UI change).
+- Open: B2 still owns set_words' control-character refusal (U-045 defense in depth).
 ## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
 Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
 orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo
@@ -4516,3 +5115,106 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
   still ice 3.6% -> 2.9%, deko2 2.5% -> 4.5%, silent_hill 3.7% -> 14.7% (ls30 zombies under human bots now camping its raised
   spots - ls30 can't climb); rounds human bots held deko2 6/13 -> 15/16, silent_hill 4/11 -> 6/9. 1.1.0's downloader: 64 MB cap,
   60 s per file (deko2's 13 MB needs ~2 Mbit/s).
+
+- **r4b8-120 (round 4, B8 Career: Home and the guide; agent r4b8, 2026-12-18)** off feat14-120 6f410704f, worktree ~/loner-strike-r4b8.
+  UI only (no Rust, no cargo). Coordinated with careerflow-120 (C-001/C-013/C-014 in home.tsx), no overlapping hunks.
+  - **U-018 (Decision, owner's call: drop the rail):** Career.tsx keeps the night the match night page was opened for
+    (`nightPick`, taken from weekKit `picked("night")` in `go`, since a pick goes stale after 5 s). Another clan's match
+    ("match:...", Watch live) is `watching`: no Get ready rail, no Get ready start, trail "Clan › League › Watching"
+    (new key career `menu.watching`), the sidebar lights League. MatchNightPage is keyed by the pick, so a new Watch live or
+    Get ready from that page remounts it on the right night.
+  - **U-022 (rest of it; the guide's Tryouts step and Week's "Sign N first" are careerflow's C-013):** home.tsx `mate()` falls
+    back to a #findclan candidate, then the clan tag, so the guide never shows an empty "<>". Week.tsx Tonight and
+    MatchNight.tsx: while tryouts aren't ready and the night isn't a tryout, Play it / Watch / Let bots play are disabled with
+    the reason (career `night.needFour_one/_other`) and an Open Tryouts link/button (`night.openTryouts`), as the server's
+    ready_to_start refuses them. No NeedsYou row: careerflow's Next up branch already says it on Home (would repeat).
+  - **U-064:** week.css: the two fives share the stage width (grid tracks up to 112 px, clamp gap, 12 px inline padding),
+    portraits fill their track at aspect-ratio 1; the fixed 80 px (1180 query) and 32 px (phone) overrides are gone.
+  - **U-020 / U-060:** same root cause as careerflow's C-001 / C-014; left to careerflow-120 (it also took the GuideBar lock
+    `!x.done && i > g.at` leftover).
+  - Tests (PC, S:\ls-agents\r4b8, Edge for Chromium + WebKit from F:\ls-dev\pw-wk, headless, Vite only): tsc 0;
+    new tests/career-home-r4.spec.ts 18/18 (large, small, webkit: own clan nobody signed; all ten portraits inside the stage
+    at 1440/1180/1024/820; watching under League with no rail, still so after the pick went stale). Screenshots looked at.
+    Regression (Edge large+small): career, career-ux, career-week, career-live, career-rooms, career-coach, career-team 228/228.
+    On the merge with feat14 6716309bc (careerflow in; clean merge): tsc 0, career-home-r4 18/18 incl. WebKit.
+  - **Merge note:** careerflow2-120 (WIP, another agent) also drops the rail for "match:" in Career.tsx (ref + watchesOther)
+    and conflicts textually with this branch there. Keep this branch's version (state set in `go`, trail, menu, key) and
+    careerflow2's careers-side query invalidation; drop its `watching` ref / `watchesOther`.
+  - PC scratch S:\ls-agents\r4b8 deleted; nothing of mine running; no slot held (no cargo).
+
+## careerflow2-120 (12-18 Career walkthrough, second half: C-007, C-012, C-015..C-029 + two 12-11 open items; agent 2026-12-18)
+- **Branch** careerflow2-120 off feat14-120 (6f410704f), merged with feat14-120 at 4812bfb3d (Career.tsx: B8's watch-page rail
+  hiding kept, mine dropped; the careers-list refresh kept). Worktree ~/loner-strike-careerflow2. PC scratch S:\ls-agents\cflow2.
+- **Fixed** (root causes):
+  - C-007 coach.rs `half_notes`/`pick` (outside `candidates()`): at half-time the "try" is one for the coming half (trades,
+    money, practice); a site/plan note about the side just left becomes kind "later", labelled "When you're CT again".
+  - C-015 feel.rs: a goal keeps the night that set it (`after`); the result says "Set after Scrim vs Sauna Rush. ..." ; the
+    keepSide reasons say "last time". C-025 goal words count one ("1 trade", "hold A 1 time"), co-op contracts too.
+  - C-012 mod.rs `week_after`: a semifinal you lose (or a final) no longer moves the week on; the side menu's careers list
+    is refetched when the week or the waiting count changes (Career.tsx), so "Week N" matches the card.
+  - C-018 League road: the positional week shows from week 1 ("Week 8: by the table"), "Week 1 of 8" from length.weeks.
+  - C-027 League road: playoffs and World Finals played without you show the winner's crest ("Final: LBH") or a dash.
+  - C-016 NewCareer world/past lines and League history heading use the region's league (past.rs `league`).
+  - C-019 deck.json `late` needs benchCount>=1; a "sits out" answer with an empty bench says "Nobody's on the bench, so X
+    still plays" (deck::view chip sitOutNoBench).
+  - C-020 deck::season_over_words (end of finish_night, after trim_asks): when no league night of yours is left, tonight's
+    questions get args.off and the UI's gk picks `_off` texts ("next season" for "sunday"; 15 labels/replies).
+  - C-021 Settings: Rival skill shows the league's other clans in the takeover list's strength ("strength 58 to 77"), the
+    per-setting numbers dropped; storage chip "Up to 500 MB" from the real cap.
+  - C-022 ladder::clans_for: made clans spread over the region's countries (80% of a clan's players from its country);
+    handles from regions::handle (region's, ladder's, then made "v3lvet"-style), a number only when all are taken.
+  - C-023 takeover preview and the career share a seed: NewCareer sends `seed` to /api/career/world and /new; new career
+    applies the code before region_world (a world code typed now also shapes a takeover's region clans).
+  - C-024 deck::answered writes a ledger line for any fund answer (more.money.locker with the answer's words), tryout signing
+    fee too (more.money.signFee); the Fund shows every ledger entry of the last week and names players/gear by name.
+  - C-025: "Do not type that" reworded; live page counts rounds from warmup/knife (no "1 round before you opened");
+    "hot form" context; IRC "Now talking in #frag-kitchen" + topic change when the roster is full; Get ready's Server box
+    labels the #clan lines; duo partners need 3 nights together in a built clan; glossary term inside an option is plain.
+  - C-026 ladderChallenge: a one-map match "right now", no heat (the heat went to the wrong clan).
+  - C-028 calendar::fresh re-keys people's memories of the old calendar's nights ("w1" -> "w1_c1"); What it changed lists
+    tonight's players and opponents only. 12-11 item: the five's same memory is one line ("Leek 4-18, Nap 15-16 ... remember
+    it: lost to Night Shift 4-16").
+  - C-029 Why you lost: rows show "Note 1: This cost you", notes numbered once; Replay opened from Career says "Your night
+    against X on map (a-b)" and labels the one person "You (name)" (stores/tools careerReplay).
+  - 12-11 item: the week strip collapses runs of free days into one card ("Mon - Tue, 2 free days").
+- **Tests**: Rust new: coach half_time_try_is_for_the_coming_half, tests::the_week_never_moves_past_your_last_night,
+  deck sitting_out_needs_a_bench / questions_after_your_season_ends_say_next_season / fund_answers_are_in_the_ledger,
+  calendar memories_keep_their_own_seasons_night, regions made_clans_spread_over_the_region_with_fresh_handles, takeover
+  the_preview_shows_the_stars_you_get, feel goal_words_count_one_and_more (+ contracts test). Playwright career-flow2.spec.ts
+  (new, 9 tests) + career-week.spec.ts updated (4 cards).
+- **Left / decisions** (not built): C-024 "the fund never moves by itself" (chip-in = server + Vent with five) is a balance
+  call; C-025 scrimWorst after a winning scrim (story.rs after_night scrim block is careerflow-120's: ask it only when the
+  worst had more deaths than kills); C-021's "Hard bots are about 50" scale line kept as written.
+- **Gates on 2ad0df911** (PC, slot1, -j 2): cargo career:: 337/337; full 2350 passed / only the 5 known Windows failures;
+  mcp_route_coverage pass (no new routes; /api/career/world takes `seed`); tsc 0. Playwright fake suite: Chromium large+small
+  258/258 (career-flow2, -week, -coach, -regions, -league, -locker-deck, -ux, -more-league, career.spec); WebKit 36/36
+  (career-flow2, -week, -coach, -regions, -locker-deck). Screenshots checked (week strip, result, half-time, season-end road).
+  No plugins changed. S:\ls-agents\cflow2 removed after the run.
+## zpjoin-120 (zombie modes: no zombie in a round people joined after it began; agent zpjoin, 2026-12-18)
+- Off feat14-120 22f20827a, worktree ~/loner-strike-zpjoin. Fix commit 6d9eb6454 (gm_zpbots.sma, docs/GAMEMODES-PLAN.md §4.6,
+  new scripts/zp-firstround/check.py). Plugins only; no brain, app or locale change.
+- **Cause (ZE, and any ZP 5.0 round on one side):** zp50_gamemodes picks the round's game mode once, 0.1 s after the round
+  starts, from whoever is alive; nobody alive -> no mode, and start_game_mode_task never looks again. The app's real path
+  (map loads, round starts on an empty server, person + bots join after) hit exactly that. zp5 and ZP 4.3 were rescued by
+  the game's own Game_Commencing restart (bots join both sides); ZE's bots all join CT, so it never came: a whole 9-min round
+  without an infection (smoke M-002). ZP 4.3 itself re-asks every 2 s and started fine in my repro (first zombie 12 s after
+  joining); the smoke's ZP 4.3 run 1 did infect (Sly, 5385 HP, at 01:34:32) but that zombie bot never landed a hit in
+  4 minutes on zm_tehina - a brain/climb matter, not the round start (told to the main session for ls-120r4zp).
+- **Fix (gm_zpbots, loaded in zombie, zp5 and ze; works with or without the brain):** `gm_zpstart` 1. Once the mode's own
+  countdown is over (+3 s), a round with no game mode yet (4.3 zp_has_round_started 0; 5.0 zp_gamemodes_get_current none)
+  and 2+ players on T/CT for 3 s in a row is restarted once (sv_restartround 1, logged "[zpstart] ..."). Never a round that
+  had its mode; never twice in a row (logged instead); counter resets when a round gets its mode. `gm_zpstart_debug 1` logs
+  each stalled second. Base Builder: same round-start-only pattern (roundGood at Round_Start) but its bots join both sides,
+  so Game_Commencing restarts it (smoke: 8 releases, kills); gm_zpbots isn't loaded there, left as is.
+- **Tests (PC, S:\ls-agents\zpjoin: robocopy of the installed tester server, hidden hlds -nomaster +sv_lan 1 127.0.0.1:27531,
+  below normal, standin.py as the person, gm_mode as the app, person joins 18 s after the round is live, then bot_quota 10):**
+  amxxpc 1.10 gm_zpbots clean. Before (installed plugin): ZE ze_dustwood_lb 0 infections in 135 s after joining (smoke: 0 in
+  9 min, twice). After: ZE person+bots: restart at 30 s, first zombies 20 s after joining (ze: infection started, 2 first
+  zombies), more infections follow; ZE bots only: restart at 31 s, first zombie 25 s after the first bot; ZP 4.3 zm_tehina:
+  no restart needed (Game_Commencing), first zombie 12 s after joining, next round (players present at start) 9 s;
+  zp5 zm_ice_attack3: no restart, first zombie 10 s after joining, 12 zombies within 35 s. No [zpstart] line in zombie/zp5
+  (never touched a round that had its mode). AMXX error logs: none new in any run. No cargo/tsc (no app change).
+  Results: ~/loner-strike-bench/zpjoin. PC scratch deleted; all my PIDs gone. No brain change, so no coordination needed.
+- **1.1.0:** has no ZE mode and no gm_zpbots; its zombie (4.3) and zp5 are healed by Game_Commencing when bots join both
+  sides, and zp50_gamemodes/zombie_plague40 round-start code is the same. So 1.1.0 likely does not have this stall in normal
+  play; the Discord "broken" report needs its own look.

@@ -189,6 +189,8 @@ fn main() {
             connect::renew_loop();
             // dedicated servers' daily restarts (Server extras, Schedule)
             servers::schedule_restarts();
+            // bans for a set time, put back after restarts, updates and crashes (admins.rs)
+            admins::keep_timed_bans(state.clone());
             servers::sync_loop();
             // P5 (QA4-F F5): servers made before 1.0 get the panel's RCON password file
             servers::migrate_panel_rcon();

@@ -2,10 +2,13 @@
 //! the flat views, the compiled map's portals (.prt) to see what VIS works with, the 3D view's
 //! texture animation, animated textures the map uses, and .rmf/.jmf export. A child of
 //! tools/editor.rs so it shares the open session.
-//!   POST /api/tools/editor/background         {view, action: load | set | remove, data?, name?,
-//!                                              scale?, offset?, opacity?, visible?}: one undo step
+//!   POST /api/tools/editor/background         {view, action: load | set | remove, scale?, offset?,
+//!                                              opacity?, visible?}: one undo step (load without
+//!                                              a picture: the file dialog, read from its path)
+//!   POST /api/tools/editor/background-upload  ?view=&name=&scale=&x=&y=&opacity=, the picture
+//!                                              file itself as the body (no base64): one undo step
 //!   GET  /api/tools/editor/background/:key    a background picture (PNG or JPEG)
-//!   GET  /api/tools/editor/portals            the portals shown (?summary=1: counts, the biggest)
+//!   GET  /api/tools/editor/portals            the open map's portals (?summary=1: counts, the biggest)
 //!   POST /api/tools/editor/portals/load       a .prt picked in the file dialog
 //!   POST /api/tools/editor/portals/clear
 //!   GET  /api/tools/editor/view               the view settings agents can change too
@@ -17,12 +20,12 @@ use super::{blocking, dialog, forbidden, wad_dirs, Ed, Pick, Session, NOT_UNDERS
 use crate::editor::doc::{Background, MapDocument, Picture, MAX_PICTURE_FILE};
 use crate::editor::history::Tx;
 use crate::server::Shared;
+use axum::body::Body;
 use axum::extract::{Path as UrlPath, Query, State};
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Extension, Json, Router};
-use base64::Engine;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -128,9 +131,8 @@ fn map_middle(doc: &MapDocument, view: &str) -> [f64; 2] {
 struct BgReq {
     view: String,
     action: String,
-    /// load: the picture itself (base64), instead of the file dialog
-    data: Option<String>,
-    name: Option<String>,
+    /// (no longer taken: a picture's bytes go to background-upload as they are, U-003)
+    data: Option<Value>,
     scale: Option<f64>,
     offset: Option<[f64; 2]>,
     opacity: Option<f64>,
@@ -222,44 +224,90 @@ async fn api_background(State(st): State<Shared>, Extension(ed): Extension<Ed>, 
         return forbidden();
     }
     let Ok(req) = serde_json::from_value::<BgReq>(body) else { return super::bad(NOT_UNDERSTOOD) };
+    if req.data.is_some() {
+        return super::bad(crate::i18n::Msg::new("tools.editor.extras.sendTheFile", "Send the picture file itself to /api/tools/editor/background-upload (not as base64 here).").en());
+    }
     blocking(move || {
         if ed.lock().is_none() {
             return Err(NO_DOC.into());
         }
         check_settings(&req)?;
-        // a picture to load: the page's or an agent's bytes, else the file dialog (off the lock)
+        // a picture to load: the file dialog's, read from its path (off the lock)
         let picture = if req.action == "load" {
-            let (bytes, name) = match &req.data {
-                Some(d) => {
-                    if d.len() > MAX_PICTURE_FILE * 4 / 3 + 16 {
-                        return Err(crate::i18n::Msg::new("tools.editor.extras.pictureTooBig", "That picture is too big (over 32 MB).").en());
-                    }
-                    let b = base64::engine::general_purpose::STANDARD.decode(d.trim()).map_err(|_| crate::i18n::Msg::new("tools.editor.extras.notAPicture", "That isn't a picture this editor can read (PNG, JPEG, BMP, TGA or WebP).").en())?;
-                    (b, req.name.clone().unwrap_or_else(|| "picture".into()))
-                }
-                None => {
-                    #[cfg(test)]
-                    let given = req.path.clone().map(PathBuf::from);
-                    #[cfg(not(test))]
-                    let given: Option<PathBuf> = None;
-                    let path = match given {
-                        Some(p) => p,
-                        None => match dialog(&st, Pick::Background, "")? {
-                            Some(p) => p,
-                            None => return Ok(json!({"cancelled": true})),
-                        },
-                    };
-                    let b = crate::caps::read_file(&path, "picture", MAX_PICTURE_FILE as u64).map_err(|e| e.to_string())?;
-                    (b, path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())
-                }
+            #[cfg(test)]
+            let given = req.path.clone().map(PathBuf::from);
+            #[cfg(not(test))]
+            let given: Option<PathBuf> = None;
+            let path = match given {
+                Some(p) => p,
+                None => match dialog(&st, Pick::Background, "")? {
+                    Some(p) => p,
+                    None => return Ok(json!({"cancelled": true})),
+                },
             };
-            Some(picture_from(&bytes, &name)?)
+            let bytes = crate::caps::read_file(&path, "picture", MAX_PICTURE_FILE as u64).map_err(|e| e.to_string())?;
+            Some(picture_from(&bytes, &path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())?)
         } else {
             None
         };
         let mut g = ed.lock();
         let s = g.as_mut().ok_or(NO_DOC)?;
         edit_background(s, &req.view, &req.action, picture, req.scale, req.offset, req.opacity, req.visible)
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct UploadQ {
+    view: String,
+    name: Option<String>,
+    scale: Option<f64>,
+    x: Option<f64>,
+    y: Option<f64>,
+    opacity: Option<f64>,
+}
+
+/// "That picture is too big (over 32 MB)." with 413.
+fn picture_too_big() -> Response {
+    (StatusCode::PAYLOAD_TOO_LARGE, Json(json!({"error": crate::i18n::Msg::new("tools.editor.extras.pictureTooBig", "That picture is too big (over 32 MB).").en()}))).into_response()
+}
+
+/// U-003: a picture file sent as it is (the page's file picker, an agent's picture through MCP):
+/// read as it arrives and stopped at `MAX_PICTURE_FILE` (a bigger stated size is refused before
+/// anything is read), then decoded and written again like any picture (`Picture::from_bytes`:
+/// at most 16384 pixels a side read, kept at most 4096). No base64, so a 32 MB photo is 32 MB.
+async fn api_background_upload(Extension(ed): Extension<Ed>, h: HeaderMap, q: Option<Query<UploadQ>>, body: Body) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let Some(Query(q)) = q else { return super::bad(NOT_UNDERSTOOD) };
+    let said = h.get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.trim().parse::<u64>().ok());
+    if said.is_some_and(|n| n > MAX_PICTURE_FILE as u64) {
+        return picture_too_big();
+    }
+    let Ok(bytes) = axum::body::to_bytes(body, MAX_PICTURE_FILE).await else { return picture_too_big() };
+    blocking(move || {
+        if ed.lock().is_none() {
+            return Err(NO_DOC.into());
+        }
+        let offset = match (q.x, q.y) {
+            (Some(x), Some(y)) => Some([x, y]),
+            (None, None) => None,
+            _ => return Err(crate::i18n::Msg::new("tools.editor.extras.offsetBoth", "Give both of the picture's middle coordinates (x and y), or neither.").en()),
+        };
+        let req = BgReq { view: q.view.clone(), action: "load".into(), scale: q.scale, offset, opacity: q.opacity, ..Default::default() };
+        if !VIEWS.contains(&req.view.as_str()) {
+            return Err(crate::i18n::Msg::new("tools.editor.extras.whichView", "Say which view: top, front or side.").en());
+        }
+        check_settings(&req)?;
+        if bytes.is_empty() {
+            return Err(crate::i18n::Msg::new("tools.editor.extras.noPicture", "Pick a picture first.").en());
+        }
+        let picture = picture_from(&bytes, q.name.as_deref().unwrap_or("picture"))?;
+        drop(bytes);
+        let mut g = ed.lock();
+        let s = g.as_mut().ok_or(NO_DOC)?;
+        edit_background(s, &req.view, "load", Some(picture), req.scale, req.offset, req.opacity, None)
     })
     .await
 }
@@ -292,6 +340,54 @@ pub(super) fn picture_response(mime: &'static str, bytes: Vec<u8>) -> Response {
         .into_response()
 }
 
+/// U-075: a J.A.C.K. .jmf's background pictures, after it's read (`jmf`: the file): each picture
+/// file is looked for where the .jmf says, then by its name beside the .jmf and in an "images"
+/// folder there (J.A.C.K. on Windows writes backslashes), and put behind its view with its scale,
+/// offset and strength (luminance 0-255 as opacity). One that isn't found (or can't be read) is
+/// named in the notes with its settings, so it can be added again by hand.
+pub fn attach_jmf_backgrounds(im: &mut crate::editor::rmf::Imported, jmf: &Path) {
+    let folder = jmf.parent().map(Path::to_path_buf).unwrap_or_default();
+    for bg in std::mem::take(&mut im.backgrounds) {
+        let shown = match bg.view {
+            "top" => "Top",
+            "front" => "Front",
+            _ => "Side",
+        };
+        let flat = bg.path.replace('\\', "/");
+        let name = flat.rsplit('/').next().unwrap_or("").to_string();
+        // (only picture files, and never a network path: a shared .jmf naming \\server\x.png
+        // mustn't make this computer reach out to another one)
+        let picture_name = Path::new(&name).extension().and_then(|e| e.to_str()).is_some_and(|e| ["png", "jpg", "jpeg", "bmp", "tga", "webp"].contains(&e.to_ascii_lowercase().as_str()));
+        let mut look: Vec<PathBuf> = Vec::new();
+        if picture_name {
+            if !flat.starts_with("//") {
+                look.push(PathBuf::from(&bg.path));
+                look.push(PathBuf::from(&flat));
+            }
+            look.push(folder.join(&name));
+            look.push(folder.join("images").join(&name));
+        }
+        let scale = if bg.scale.is_finite() && bg.scale > 0.0 { bg.scale.clamp(0.01, 64.0) } else { 1.0 };
+        let offset = [bg.offset[0].clamp(-65536.0, 65536.0), bg.offset[1].clamp(-65536.0, 65536.0)];
+        let opacity = (bg.luminance as f64 / 255.0).clamp(0.0, 1.0);
+        let settings = format!("scale {}, offset {} {}", scale, offset[0], offset[1]);
+        let Some(file) = look.iter().find(|p| p.is_file()) else {
+            im.notes.push(crate::i18n::Msg::new("tools.editor.extras.jmfPictureMissing", "The {{view}} view's background picture ({{path}}, {{settings}}) wasn't found; add it again in View › Background pictures.").arg("view", &shown).arg("path", &bg.path).arg("settings", &settings).en());
+            continue;
+        };
+        let picture = crate::caps::read_file(file, "picture", MAX_PICTURE_FILE as u64).and_then(|b| picture_from(&b, &name));
+        match picture {
+            Ok(p) => {
+                let key = picture_key(&p);
+                im.doc.editor.pictures.entry(key.clone()).or_insert(p);
+                im.doc.editor.backgrounds.retain(|b| b.view != bg.view);
+                im.doc.editor.backgrounds.push(Background { view: bg.view.into(), picture: key, scale, offset, opacity, visible: true });
+            }
+            Err(why) => im.notes.push(crate::i18n::Msg::new("tools.editor.extras.jmfPictureUnread", "The {{view}} view's background picture ({{path}}, {{settings}}) couldn't be used: {{reason}} Add it again in View › Background pictures.").arg("view", &shown).arg("path", &bg.path).arg("settings", &settings).arg("reason", &why).en()),
+        }
+    }
+}
+
 // ---- portals (.prt) -----------------------------------------------------------------------------
 
 /// The portal file shown: what VIS works from (each portal joins two leaves of the compiled map).
@@ -300,6 +396,11 @@ pub struct Portals {
     pub file: String,
     /// "compile" or "file"
     pub from: &'static str,
+    /// U-026: the map they're from (the compiled map's name, or the loaded file's), for people
+    pub map: String,
+    /// U-026: the document they belong to (its uid): only that document shows them, so another
+    /// map opened after a compile (or while one runs) never has them drawn over it
+    pub doc: Option<String>,
     pub leafs: usize,
     /// each portal's corners, and the two leaves it joins
     pub polys: Vec<(Vec<[f64; 3]>, [i64; 2])>,
@@ -319,6 +420,9 @@ pub fn portals() -> Option<Portals> {
 
 /// The most portals read (a big CS map has a few thousand).
 const MAX_PORTALS: usize = 200_000;
+/// U-072: the most portal corners read in all (a big CS map has some tens of thousands; this
+/// keeps the page's copy to tens of MB however the file is made).
+const MAX_CORNERS: usize = 2_000_000;
 const MAX_PRT: u64 = 64 << 20;
 
 /// Reads a portal file: SDHLT/ZHLT's (the leaf count, the portal count, then one portal a line:
@@ -338,12 +442,17 @@ pub fn parse_prt(text: &str) -> Result<(usize, Vec<(Vec<[f64; 3]>, [i64; 2])>), 
         return Err(crate::i18n::Msg::new("tools.editor.extras.tooManyPortals", "That portal file has more portals than this editor shows ({{count}}).").arg("count", &count).en());
     }
     let mut out = Vec::with_capacity(count.min(MAX_PORTALS));
+    let mut corners = 0usize;
     for line in lines.take(count) {
         let flat = line.replace(['(', ')'], " ");
         let nums: Vec<&str> = flat.split_whitespace().collect();
         let n: usize = nums.first().and_then(|x| x.parse().ok()).ok_or_else(bad)?;
         if !(3..=256).contains(&n) || nums.len() < 3 + n * 3 {
             return Err(bad());
+        }
+        corners += n;
+        if corners > MAX_CORNERS {
+            return Err(crate::i18n::Msg::new("tools.editor.extras.portalFileTooBig", "That portal file is bigger than this editor shows.").en());
         }
         let l0: i64 = nums[1].parse().map_err(|_| bad())?;
         let l1: i64 = nums[2].parse().map_err(|_| bad())?;
@@ -363,8 +472,13 @@ pub fn parse_prt(text: &str) -> Result<(usize, Vec<(Vec<[f64; 3]>, [i64; 2])>), 
     Ok((leafs, out))
 }
 
-/// The compile hands its portal file here after BSP (compile.rs), before it cleans up.
-pub fn from_compile(prt: &Path) {
+/// The compile hands its portal file here after BSP (compile.rs), before it cleans up, with the
+/// compiled document's uid and the map's name. U-026: kept only while that document is the open
+/// one (another map opened while it compiled keeps what it shows).
+pub fn from_compile(prt: &Path, doc: Option<&str>, map: &str) {
+    if doc.is_none() || super::open_uid().as_deref() != doc {
+        return;
+    }
     let Ok(meta) = std::fs::metadata(prt) else { return };
     if meta.len() > MAX_PRT {
         return;
@@ -372,7 +486,7 @@ pub fn from_compile(prt: &Path) {
     let Ok(text) = std::fs::read_to_string(prt) else { return };
     if let Ok((leafs, polys)) = parse_prt(&text) {
         let file = prt.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        set_portals(Some(Portals { file, from: "compile", leafs, polys }));
+        set_portals(Some(Portals { file, from: "compile", map: map.to_string(), doc: doc.map(str::to_string), leafs, polys }));
     }
 }
 
@@ -393,16 +507,19 @@ fn middle(p: &[[f64; 3]]) -> [f64; 3] {
     [(s[0] / n).round(), (s[1] / n).round(), (s[2] / n).round()]
 }
 
-/// The portals for the page (`summary`: counts and the biggest ones, for agents).
-pub fn portals_json(summary: bool) -> Value {
+/// The portals for the page (`summary`: counts and the biggest ones, for agents), when they're
+/// the open document's (`open`: its uid); U-026: another map's are `loaded: false`. Read in
+/// place (U-072: a big portal set isn't copied first).
+pub fn portals_json(summary: bool, open: Option<&str>) -> Value {
     let v = view();
-    match portals() {
+    let g = PORTALS.lock().unwrap_or_else(|e| e.into_inner());
+    match g.as_ref().filter(|p| p.doc.is_some() && p.doc.as_deref() == open) {
         None => json!({"loaded": false, "shown": v.portals}),
         Some(p) => {
             let mut big: Vec<(f64, usize)> = p.polys.iter().enumerate().map(|(i, (q, _))| (area(q), i)).collect();
             big.sort_by(|a, b| b.0.total_cmp(&a.0));
             let biggest: Vec<Value> = big.iter().take(20).map(|(a, i)| json!({"at": middle(&p.polys[*i].0), "area": a.round(), "leaves": p.polys[*i].1})).collect();
-            let mut out = json!({"loaded": true, "shown": v.portals, "file": p.file, "from": p.from, "leafs": p.leafs, "count": p.polys.len(), "biggest": biggest});
+            let mut out = json!({"loaded": true, "shown": v.portals, "file": p.file, "from": p.from, "map": p.map, "leafs": p.leafs, "count": p.polys.len(), "biggest": biggest});
             if !summary {
                 // (each portal's corners as one flat list, to a tenth of a unit)
                 let r = |x: f64| (x * 10.0).round() / 10.0;
@@ -413,17 +530,22 @@ pub fn portals_json(summary: bool) -> Value {
     }
 }
 
+/// The open document's uid (None: no map open).
+fn open_uid_of(ed: &Ed) -> Option<String> {
+    ed.lock().as_ref().and_then(|s| s.doc.editor.uid.clone())
+}
+
 #[derive(Deserialize)]
 struct PortalQ {
     summary: Option<u8>,
 }
 
-async fn api_portals(q: Option<Query<PortalQ>>) -> Response {
+async fn api_portals(Extension(ed): Extension<Ed>, q: Option<Query<PortalQ>>) -> Response {
     let summary = q.and_then(|Query(x)| x.summary).unwrap_or(0) != 0;
-    blocking(move || Ok(portals_json(summary))).await
+    blocking(move || Ok(portals_json(summary, open_uid_of(&ed).as_deref()))).await
 }
 
-async fn api_portals_load(State(st): State<Shared>, h: HeaderMap, body: Option<Json<Value>>) -> Response {
+async fn api_portals_load(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: HeaderMap, body: Option<Json<Value>>) -> Response {
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
@@ -436,6 +558,8 @@ async fn api_portals_load(State(st): State<Shared>, h: HeaderMap, body: Option<J
         None
     };
     blocking(move || {
+        // (they're the open map's: U-026)
+        let doc = open_uid_of(&ed).ok_or(NO_DOC)?;
         let path = match given {
             Some(p) => p,
             None => match dialog(&st, Pick::Portals, "")? {
@@ -449,14 +573,15 @@ async fn api_portals_load(State(st): State<Shared>, h: HeaderMap, body: Option<J
         let text = String::from_utf8_lossy(&crate::caps::read_file(&path, "portal file", MAX_PRT).map_err(|e| e.to_string())?).to_string();
         let (leafs, polys) = parse_prt(&text)?;
         let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        set_portals(Some(Portals { file, from: "file", leafs, polys }));
+        let map = path.file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        set_portals(Some(Portals { file, from: "file", map, doc: Some(doc.clone()), leafs, polys }));
         let mut v = VIEW.lock().unwrap_or_else(|e| e.into_inner());
         if !v.portals {
             v.portals = true;
             v.seq += 1;
         }
         drop(v);
-        Ok(portals_json(false))
+        Ok(portals_json(false, Some(&doc)))
     })
     .await
 }
@@ -568,6 +693,7 @@ async fn api_export_other(State(st): State<Shared>, Extension(ed): Extension<Ed>
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/editor/background", post(api_background))
+        .route("/api/tools/editor/background-upload", post(api_background_upload))
         .route("/api/tools/editor/background/:key", get(api_background_picture))
         .route("/api/tools/editor/portals", get(api_portals))
         .route("/api/tools/editor/portals/load", post(api_portals_load))

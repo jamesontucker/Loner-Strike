@@ -685,7 +685,6 @@
     "readEntityClasses": "Načteno tříd entit: {{count}}.",
     "showing500OfNarrow": "Zobrazeno 500 z {{count}}. Zúž hledání a uvidíš zbytek.",
     "turnsRoundTheMiddle": "Otáčí kolem středu výběru. Z otáčí jako kompas; otočení a posun dohromady udělají točité schodiště.",
-    "sunNoneYetOne": "Slunce (zatím žádné: jedno se přidá)",
     "pickN": "Vybrat {{n}}",
     "pickName": "Vybrat {{name}}",
     "removeName": "Odebrat {{name}}"

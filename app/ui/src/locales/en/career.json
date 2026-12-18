@@ -372,6 +372,9 @@
     "browser": "Browser"
   },
   "night": {
+    "needFour_one": "A clan needs five, you and four. Sign 1 more player in Tryouts before this one plays.",
+    "needFour_other": "A clan needs five, you and four. Sign {{count}} more players in Tryouts before this one plays.",
+    "openTryouts": "Open Tryouts",
     "scrim": "Scrim",
     "match": "Match night",
     "cup": "Cup match",
@@ -592,7 +595,20 @@
     "half": "Half",
     "changed": "What it changed",
     "remembersLine": "{{name}} remembers: {{text}}",
+    "rememberTogether": "{{names}} remember: {{text}}",
+    "rememberNight": "{{names}} remember it: {{text}}",
+    "night": {
+      "ScrimWon": "won the scrim {{us}}-{{them}} against {{vsName}}",
+      "ScrimLost": "lost the scrim {{us}}-{{them}} against {{vsName}}",
+      "ScrimTied": "tied the scrim {{us}}-{{them}} with {{vsName}}",
+      "MatchWon": "beat {{vsName}} {{us}}-{{them}}",
+      "MatchLost": "lost to {{vsName}} {{us}}-{{them}}",
+      "MatchTied": "tied {{us}}-{{them}} with {{vsName}}"
+    },
     "nothingChanged": "Nobody took anything from it. Yet.",
+    "replayCareer": "A match from your Career: where everyone went, and where they fell.",
+    "replayYours": "{{title}}: where everyone went, and where they fell.",
+    "replayNight": "Your night against {{vs}} on {{map}} ({{us}}-{{them}}): where everyone went, and where they fell.",
     "toLocker": "Open the Locker room",
     "back": "Back home",
     "you": "you",
@@ -733,10 +749,12 @@
       "choices": {
         "0": {
           "label": "that was disgusting. do it again sunday",
+          "label_off": "that was disgusting. do it again next season",
           "reply": "already practicing the face i make"
         },
         "1": {
           "label": "its a scrim. sunday counts",
+          "label_off": "its a scrim. next season counts",
           "reply": "ok. wow. ok"
         }
       }
@@ -753,6 +771,7 @@
         },
         "1": {
           "label": "fix it before sunday",
+          "label_off": "fix it before next season",
           "reply": "yeah. ok"
         },
         "2": {
@@ -821,6 +840,7 @@
       "choices": {
         "0": {
           "label": "{{blamed}}, slow down sunday",
+          "label_off": "{{blamed}}, slow down next season",
           "reply": "thank you. justice"
         },
         "1": {
@@ -837,7 +857,7 @@
     "rivalTaunt": {
       "say": {
         "0": "{{them}}-{{us}}. bring a pillow next time",
-        "1": "basement heroes lol. more like daycare"
+        "1": "{{clan}} lol. more like daycare"
       },
       "choices": {
         "0": {
@@ -847,6 +867,22 @@
         "1": {
           "label": "your whole team is bots",
           "reply": "so is yours, they're just worse"
+        }
+      }
+    },
+    "rivalSalty": {
+      "say": {
+        "0": "{{them}}-{{us}}. lucky. rematch?",
+        "1": "our awper was lagging, whatever"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. rematch whenever you want",
+          "reply": "next week. no lag. you'll see"
+        },
+        "1": {
+          "label": "lag. sure. check the scoreboard",
+          "reply": "enjoy it. it won't happen twice"
         }
       }
     },
@@ -1033,6 +1069,10 @@
     "rivalTaunt": {
       "0": "You asked for a rematch",
       "1": "You called their team bots"
+    },
+    "rivalSalty": {
+      "0": "You offered a rematch after beating them",
+      "1": "You laughed at their lag excuse"
     },
     "bench": {
       "0": "You promised a start",
@@ -1389,6 +1429,10 @@
       "missed": "Missed the playoffs"
     },
     "topFour": "Top four of {{n}} go on",
+    "weekByTable": "Week {{week}}: by the table",
+    "wonIt": "{{stage}}: {{clan}}",
+    "withoutYou": "Played without you.",
+    "withoutYouWon": "Played without you. {{clan}} won it.",
     "playoffs": "Playoffs",
     "flyOut": "The champion flies out",
     "titleDecided": "Top four play off",
@@ -1440,7 +1484,7 @@
       "line": "{{season}} {{year}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
       "lineLeague": "{{season}} {{year}}, {{league}}: {{w}} beat {{l}} {{ws}}-{{ls}} in the final",
       "before": "before you",
-      "founded": "The Dial Tone League since spring {{year}}.",
+      "founded": "The {{league}} since spring {{year}}.",
       "rivalry": "{{a}} and {{b}} have met in {{finals}} finals.",
       "older_one": "{{count}} more season",
       "older_other": "{{count}} more seasons"
@@ -1604,14 +1648,16 @@
     },
     "irc": {
       "open": {
-        "0": "Now talking in #{{tag}}",
+        "0": "Now talking in #{{chan}}",
         "1": "Topic is 'tryouts this week. need 4. bring your own mouse'"
       },
+      "topicFull": "Topic changed to 'roster full. scrims wanted, pm the captain'",
       "joined": "{{name}} has joined the clan",
       "great": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign him before somebody else does.",
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
       "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
       "reopen": "tryouts are open again. need {{need}}. #findclan is busy",
+      "reopenBench": "tryouts are open again. room for {{room}} more on the bench. #findclan is busy",
       "great_f": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign her before somebody else does.",
       "rough_f": "{{name}} went {{k}}-{{d}} in the tryout. She blamed her mouse. It was a nice mouse."
     },
@@ -2547,14 +2593,24 @@
     "onNow": "There's a practice night on: play it, watch it, let bots play it or call it off first.",
     "callOff": "Call it off",
     "dryRunRules": "{{rounds}} rounds walking your plans, the other side standing still.",
-    "sparRules": "{{rounds}} rounds, all played, against {{style}}.",
+    "sparRules": "{{rounds}} rounds, all played: {{line}}.",
+    "sparClan": "the sparring clan",
+    "sparLine": {
+      "rush": "{{clan}} rushing every round",
+      "awp": "{{clan}} on AWPs",
+      "slow": "{{clan}} playing slow defaults",
+      "fakes": "{{clan}} faking every other round",
+      "plain": "{{clan}} playing it by the book",
+      "rival": "{{clan}} playing like your rival, {{rival}}",
+      "rivalNone": "{{clan}} playing like your rival"
+    },
     "knowsTitle": "How well they know each plan",
     "knowsNone": "Nobody's run a plan yet. Each one starts at {{start}} of 100 until it's practiced.",
     "recordTitle": "Plans tonight",
     "recordNote": "Your rounds by plan: how they went, the meetings they made, the grenades that landed.",
     "recordRounds": "{{won}} of {{rounds}} rounds won",
     "recordMeets": "met up {{met}} of {{meets}} times",
-    "recordThrows": "{{good}} of {{thrown}} grenades landed",
+    "recordThrows": "{{good}} of {{thrown}} planned grenades thrown",
     "irc": {
       "dryRun": "dry run done. {{plans}} plans walked, met up {{met}} of {{meets}} times, {{throws}} of {{thrown}} nades landed"
     }
@@ -2658,6 +2714,10 @@
     "tonight": "tonight",
     "rest": "Free day",
     "restText": "Nothing on tonight.",
+    "freeDays_one": "Free day",
+    "freeDays_other": "{{count}} free days",
+    "dayRange": "{{from}} - {{to}}",
+    "freeText": "Nothing on: rest, or a pub game if you like.",
     "practiceMatch": "Practice match",
     "mapAt": "{{map}}, {{time}}",
     "won": "Won {{us}} : {{them}}",
@@ -2684,6 +2744,8 @@
     "rulesMatch": "First to {{win}} of {{rounds}}",
     "waysNote": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNoteQuick": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
+    "waysNoteQuickNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "openMatch": "Open the match",
     "watchLive": "Watch live",
     "and": "{{list}} and {{last}}",
@@ -2753,6 +2815,7 @@
         "halfSub": "sides switch"
       },
       "server": "Server",
+      "conChan": "Meanwhile in {{chan}} (the Locker room):",
       "conVs": "{{us}} vs {{them}}, {{map}}",
       "conRecorded": "every round is recorded for the coach",
       "caller": "Your caller",
@@ -2814,7 +2877,7 @@
         "honest": "A good, honest, slightly lucky win.",
         "routLoss": "We do not need to talk about it. We will, though, for hours.",
         "closeLoss": "So close that everyone has a reason and all of them are {{name}}.",
-        "better": "They were better. Do not type that."
+        "better": "They were better. Nobody says that in #clan."
       },
       "toWeek": "Back home"
     },
@@ -2823,6 +2886,8 @@
       "titleWon": "How you won, {{us}} : {{them}} against {{clan}}",
       "titleTied": "How it went, {{us}} : {{them}} against {{clan}}",
       "fromLog": "From the rounds, not a guess.",
+      "noteN": "Note {{n}} · ",
+      "noteRef": "Note {{n}}: {{kind}}",
       "kind": {
         "cost": "This cost you",
         "try": "Try next time",
@@ -2871,7 +2936,17 @@
     "setUp": "Set up the game",
     "answerFirst": "Answer the Locker room first",
     "toSeasonEnd": "See the season's end",
-    "restPass": "Rest nights pass when you start the next night."
+    "restPass": "Rest nights pass when you start the next night.",
+    "simProblem": {
+      "title": "A league match couldn't start",
+      "text": "{{match}} couldn't start on the hidden server: {{why}}",
+      "aMatch": "A league match",
+      "tries": "Tried {{tries}} of {{max}} times. After that the league report settles it, so your week never waits on it.",
+      "settle": "Settle it now",
+      "settling": "Settling…",
+      "quick": "Use Quick for the league",
+      "saving": "Saving…"
+    }
   },
   "overlay2": {
     "title": "The overlay",
@@ -2916,8 +2991,8 @@
     "settingsFor": "for the whole app",
     "borderless": "Start the game as a borderless window",
     "borderlessSub": "so the overlay window can sit on top",
-    "menuKey": "Loner-Strike menu key in the game",
-    "menuKeySub": "for fullscreen: /overlay opens the menu",
+    "menuKey": "Open the in-game menu instead of the overlay",
+    "menuKeyNote": "For true fullscreen, where the overlay window can't show. When this is on, the overlay key ({{key}}) and /overlay open Loner-Strike's numbered menu in the game, not the overlay window.",
     "phonePage": "Phone page",
     "phonePageSub": "scan the QR code in App settings",
     "saving": "Saving…",
@@ -3036,7 +3111,7 @@
     "chatCareer": "{{name}}: you hold mid doors",
     "on": "on",
     "off": "off",
-    "values": "Borderless window {{borderless}} · menu key {{menu}} · phone page {{phone}}",
+    "values": "Borderless window {{borderless}} · in-game menu {{menu}} · phone page {{phone}}",
     "change": "Change in Settings › Overlay →",
     "noCareer": "Start a career to see your next night in the overlay."
   },
@@ -3186,7 +3261,8 @@
       "sub": "Four short steps. The summary on the side shows what you'll get, and Start works from any step.",
       "world": "The world",
       "worldText": "A fresh world: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to 2007 and beyond. It's played in the game the app is set to now.",
-      "worldTextYear": "A world from {{year}}: the Dial Tone League, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
+      "worldTextYear": "A world from {{year}}: the {{league}}, its clans, made-up players and their rivalries. The years move on to {{finale}} and beyond. It's played in the game the app is set to now.",
+      "premadeLeague": "Dial Tone League",
       "startYear": "Starts in",
       "springYear": "Spring {{year}}",
       "yearSub": {
@@ -3198,7 +3274,7 @@
       },
       "pastText_one": "The league already has {{count}} season behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
       "pastText_other": "The league already has {{count}} seasons behind it: past champions, older veterans and rivalries, and {{year}}'s rules and maps from the first night.",
-      "pastNone": "The Dial Tone League's first season: no past yet, everyone starts even.",
+      "pastNone": "The {{league}}'s first season: no past yet, everyone starts even.",
       "seasonLength": "Season length",
       "lengths": {
         "normal": {
@@ -3381,7 +3457,7 @@
         "clan": "Clan",
         "clanStory": "the story clan: four players, a basement, big plans",
         "you": "You",
-        "results": "Results",
+        "results": "Consequences",
         "pace": "Pace",
         "world": "Living world",
         "rivals": "Rival skill",
@@ -3442,7 +3518,8 @@
         "hot": "on fire",
         "steady": "steady",
         "cold": "a bit cold"
-      }
+      },
+      "pickupGo": "Pickup games ›"
     },
     "settings": {
       "title": "Career settings",
@@ -3585,6 +3662,8 @@
         "afterLoss_2": "you sent them to eat",
         "rivalTaunt_0": "you asked for a rematch",
         "rivalTaunt_1": "you called them bots",
+        "rivalSalty_0": "you offered them a rematch",
+        "rivalSalty_1": "you laughed at their lag",
         "bench_0": "you promised a start",
         "bench_1": "you said earn it",
         "bench_2": "you left them on read",
@@ -3950,6 +4029,8 @@
       "cupPrize": "{{name}} prize",
       "gear": "Gear: {{item}}",
       "keepStar": "Paid {{who}} to stay",
+      "signFee": "Signing fee for {{who}}",
+      "locker": "Locker room: \"{{what}}\"",
       "looks": "Looks: {{item}}",
       "repair": "PC repair",
       "transferFee": "Transfer fee for {{who}}"
@@ -4547,7 +4628,9 @@
       "unknown": "The game closed without saying why.",
       "serverStopped": "The bots' night on the hidden server was stopped.",
       "serverCrash": "The hidden server crashed.",
-      "serverUnknown": "The hidden server closed without saying why."
+      "serverUnknown": "The hidden server closed without saying why.",
+      "serverBusyGame": "Paused: you opened Counter-Strike, and bots don't play on the hidden server while it's open.",
+      "serverBusyServer": "Paused: one of your servers started, and bots don't play on the hidden server while it runs."
     },
     "count": {
       "crash": "This doesn't count as leaving.",
@@ -4558,7 +4641,11 @@
     },
     "next": {
       "round": "The night goes on from round {{round}}.",
-      "start": "The night starts again from the beginning."
+      "start": "The night starts again from the beginning.",
+      "roundBusyGame": "Close the game and press Let bots play: bots go on from round {{round}}. Or press Go on: play and finish it yourself.",
+      "roundBusyServer": "Stop that server and press Let bots play: bots go on from round {{round}}.",
+      "startBusyGame": "Close the game and press Let bots play to start it again.",
+      "startBusyServer": "Stop that server and press Let bots play to start it again."
     },
     "history": "Stops",
     "after": "After round {{round}}",
@@ -4571,7 +4658,9 @@
       "unknown": "closed without a reason",
       "serverStopped": "stopped",
       "serverCrash": "the hidden server crashed",
-      "serverUnknown": "the hidden server closed"
+      "serverUnknown": "the hidden server closed",
+      "serverBusyGame": "paused: you opened the game",
+      "serverBusyServer": "paused: one of your servers started"
     },
     "counted": "counted as leaving",
     "notCounted": "didn't count",
@@ -4689,6 +4778,7 @@
       "goals": "Coach's goals",
       "goalDone": "Done: {{text}}",
       "goalMissed": "Missed: {{text}} ({{got}} of {{target}})",
+      "goalSetAfter": "Set after {{night}} vs {{vs}}. {{why}}",
       "scrapbook": "Scrapbook",
       "toScrapbook": "Open the scrapbook",
       "scrapAlt": "The final scoreboard on {{map}}",
@@ -4918,6 +5008,7 @@
     "make": "Make a player",
     "life": "Real life",
     "pickup": "#pickup",
+    "watching": "Watching",
     "getReady": "Get ready",
     "result": "Result",
     "why": "Why you lost",
@@ -5006,7 +5097,10 @@
     "guideStep": "first-week guide, step {{n}}",
     "answer": "Answer {{name}}",
     "allResults": "All results ›",
-    "lockerFirst": "After the Locker room."
+    "lockerFirst": "After the Locker room.",
+    "signFirst_one": "Sign 1 more player first",
+    "signFirst_other": "Sign {{count}} players first",
+    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}."
   },
   "guide": {
     "title": "First week",
@@ -5019,11 +5113,23 @@
         "go": "Open Team",
         "here": "that's us. click a card to see who's who and what they think of you. hit Next when you're done"
       },
+      "tryouts": {
+        "title": "Sign your clan",
+        "text": "no clan without five. tryouts are open, go sign {{need}} players",
+        "go": "Open Tryouts",
+        "here": "these guys answered in #findclan. check their numbers, sign {{need}}, then we're a clan"
+      },
       "locker": {
         "title": "Answer the Locker room",
         "text": "someone's waiting on you in the locker room. go say something",
         "go": "Open the Locker room",
         "here": "{{name}} is waiting on you. pick one of the numbered replies under the chat. no wrong answer"
+      },
+      "lockerQuiet": {
+        "title": "Look round the Locker room",
+        "text": "the locker room is where we talk. go say hi, nobody bites",
+        "go": "Open the Locker room",
+        "here": "this is us on irc. after every night people talk here and ask you stuff. click a name to see what they think. hit Next when you're done"
       },
       "ready": {
         "title": "Get ready for your first scrim",
@@ -5071,16 +5177,17 @@
     }
   },
   "choose": {
-    "keepLastTime": "About 2 GB at most; results, scoreboards and coach's notes are always kept",
+    "keepLastTime": "Up to {{size}}; results, scoreboards and coach's notes are always kept",
     "keepAllTime": "Every full replay, forever: watch your disk",
     "paceOwn": "Picked at career start: your own pace can't switch to Real time.",
     "paceRealtime": "Real time can switch to your own pace, once; its badge is gone for good.",
     "rivals": {
-      "gentle": "Open clans about 47-63: the top stays in reach",
-      "normal": "Open clans about 50-66, rising up the ladder",
-      "steep": "Open clans about 52-68, improving faster"
+      "gentle": "Softer clans: the top stays in reach",
+      "normal": "As written, rising up the ladder",
+      "steep": "Tougher clans, improving faster"
     },
     "rivalsScale": "For scale: the game's own bots on Hard are about 50.",
+    "rivalsNow": "The {{league}}'s other clans now: strength {{lo}} to {{hi}}, the same numbers as the takeover list.",
     "sim": {
       "quick": "No CPU: instant. Laptops",
       "light": "Only your skipped nights use CPU",
@@ -5164,6 +5271,9 @@
       },
       "rivalTaunt": {
         "1": "You called their whole team bots"
+      },
+      "rivalSalty": {
+        "1": "You laughed at their lag excuse after beating them"
       },
       "cheat": {
         "0": "You stood by them when {{vs}} yelled cheater",
@@ -5264,7 +5374,7 @@
     "died": "died",
     "kd": "{{k}} kills, {{d}} deaths",
     "watchingAt": "Bots are playing it, at {{speed}}x while you watch",
-    "noRecorder": "No live map tonight: the app couldn't put its recorder (gm_simrec) in your game. The score still comes in after every round.",
+    "noRecorder": "No live map tonight: the app couldn't add its match recorder to your game. The score still comes in after every round. The app tries again when your next night starts; if the map stays away, click Repair under Repair Loner-Strike on the Mods page first.",
     "speed": "Speed",
     "speedNote": "Bots play at {{speed}}x again when nobody watches.",
     "replayLater": "Replay later",
@@ -5278,6 +5388,7 @@
     "overLine": "Match over: {{a}} {{sa}} : {{sb}} {{b}}.",
     "noReplay": "There's no recording of this one: it was settled without bots, or its recording was trimmed (Career settings, Storage).",
     "notOn": "Not on now",
+    "botsWarmup": "The bots are warming up. It starts in a moment.",
     "notOnLine": "This match isn't being played right now. It plays when the hidden server gets to it.",
     "waiting": "Waiting for the bots to spawn…",
     "botsPlay": "Bots playing it",

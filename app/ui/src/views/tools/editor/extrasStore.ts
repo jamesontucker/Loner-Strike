@@ -6,6 +6,7 @@
 
 import { create } from "zustand";
 import * as api from "./editorApi";
+import { useLeak } from "./compileApi";
 import type { Background, EditorSettings, FlatViewId, PortalsReply, ViewPrefs } from "./editorApi";
 import { useEditor } from "./store";
 import { serverList, serverText, tr } from "../../../i18n";
@@ -64,6 +65,14 @@ function applyView(v: ViewPrefs | undefined) {
 useEditor.subscribe((s, prev) => {
   const v = (s.doc as { view?: ViewPrefs } | null)?.view;
   if (v && v !== (prev.doc as { view?: ViewPrefs } | null)?.view) applyView(v);
+  // U-026: another map opened (New, Open, Recover…): the portals and the leak line are the last
+  // compile's of one map, so they're asked for again (the app answers for the open map only)
+  const id = s.doc?.docId;
+  if (id != null && id !== prev.doc?.docId) {
+    useExtras.getState().set({ portals: null });
+    if (useExtras.getState().view.portals) void refreshPortals();
+    void useLeak.getState().refresh();
+  }
 });
 
 /** Changes a view setting (in the app, so agents and other windows see it too). */
@@ -134,19 +143,10 @@ export async function triangulate(ids: number[]) {
 
 export const backgroundOf = (view: FlatViewId): Background | null => (useEditor.getState().doc?.editor?.backgrounds ?? []).find((b) => b.view === view) ?? null;
 
-/** A picture file read as base64 (the app keeps it with the project). */
-export function fileToBase64(f: File): Promise<string> {
-  return new Promise((ok, fail) => {
-    const r = new FileReader();
-    r.onload = () => ok(String(r.result).replace(/^data:[^,]*,/, ""));
-    r.onerror = () => fail(r.error);
-    r.readAsDataURL(f);
-  });
-}
-
-/** One background change, undoable; the document is brought up to date with it. */
-export async function editBackground(body: Parameters<typeof api.setBackground>[0]) {
-  const r = await api.setBackground(body);
+/** One background change, undoable; the document is brought up to date with it. A picture
+ *  (`file`) goes to the app as the file itself (U-003). */
+export async function editBackground(body: Parameters<typeof api.setBackground>[0], file?: File) {
+  const r = file ? await api.uploadBackground(body.view, file, file.name) : await api.setBackground(body);
   if (r.error) {
     useEditor.getState().notify(serverText(r), true);
     return r;

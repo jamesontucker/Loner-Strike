@@ -28,7 +28,7 @@ export function PastChampions({ view }: { view: View }) {
       <SectionHead title={t("league2.past.title")} />
       <div className="panel">
         <p className="muted">
-          {t("league2.past.founded", { year: past.founded })}
+          {t("league2.past.founded", { year: past.founded, league: past.league || view.career.league?.name || "" })}
           {past.rivalry && <> {t("league2.past.rivalry", { a: past.rivalry.aName, b: past.rivalry.bName, finals: past.rivalry.finals })}</>}
         </p>
         <ul className="career-history">

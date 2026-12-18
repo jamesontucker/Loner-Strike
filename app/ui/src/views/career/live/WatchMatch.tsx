@@ -125,7 +125,8 @@ export default function WatchMatch({ which, view, setView, openTab }: { which: s
       ? feed.speed && feed.speed.now < feed.speed.own
         ? t("live.watchingAt", { speed: now })
         : t("night.simulating", { speed: now })
-      : t("night.liveWarmup");
+      : // (another clan's match, bots only: nobody types /ready; they warm up and knife by themselves)
+        t("live.botsWarmup");
   const side = (p: Player, k: number) => {
     const lp = fp(p, k);
     return (

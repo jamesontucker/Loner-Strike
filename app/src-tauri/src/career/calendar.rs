@@ -23,6 +23,14 @@ pub fn calendar(c: &Career) -> u32 {
     c.extra.get(KEY).and_then(Value::as_u64).map(|n| n as u32).unwrap_or_else(|| super::ladder::history(c).len() as u32 + 1).max(1)
 }
 
+/// Whether the career's first week is behind it: a match night played in this calendar, or any
+/// season or calendar before this one. The first-week guide runs once a career, not once a
+/// season (a new season's fresh calendar has nothing played yet); older saves count from their
+/// history and calendar number, so a career that already finished a season never sees it again.
+pub fn first_week_done(c: &Career) -> bool {
+    calendar(c) > 1 || !super::ladder::history(c).is_empty() || c.nights.iter().any(|n| n.kind == "match" && n.state == "done")
+}
+
 /// The calendar's number written down (before anything changes what an older save's is counted from)
 pub fn pin(c: &mut Career) {
     if c.extra.get(KEY).is_none() {
@@ -100,11 +108,25 @@ pub fn archive(c: &mut Career) {
 pub fn fresh(c: &mut Career) {
     pin(c);
     archive(c);
+    archive_memories(c);
     if c.nights.iter().any(|n| n.result.is_some() || n.starts > 0 || n.state == "done") {
         let n = calendar(c) + 1;
         c.extra.insert(KEY.into(), json!(n));
     }
     c.nights.clear();
+}
+
+/// People's memories of this calendar's nights keep the night as "<id>_c<n>", so the new
+/// calendar's night with the same id ("scrim1") isn't taken for theirs (the result page's "What it
+/// changed" lists the memories of its night, C-028)
+fn archive_memories(c: &mut Career) {
+    let cal = calendar(c);
+    let ids: Vec<String> = c.nights.iter().map(|n| n.id.clone()).collect();
+    for p in c.players.iter_mut() {
+        for m in p.memories.iter_mut().filter(|m| ids.contains(&m.night)) {
+            m.night = format!("{}_c{cal}", m.night);
+        }
+    }
 }
 
 /// A past scrapbook night's pictures removed (the files go with the list); whether it was one
@@ -214,6 +236,19 @@ mod tests {
         crate::career::feel::scrapbook_delete(&mut c, "w1").unwrap();
         assert!(past(&c).is_empty());
         assert!(crate::career::feel::scrapbook_delete(&mut c, "w1").is_err());
+    }
+
+    /// C-028: a memory of last season's "scrim1" isn't one of the new season's "scrim1"
+    #[test]
+    fn memories_keep_their_own_seasons_night() {
+        let mut c = crate::career::new_career("cal-mem", "cstrike", 1);
+        played(&mut c, "w1", &[]);
+        let who = c.players.iter().find(|p| p.clan == c.clan.id).unwrap().id.clone();
+        crate::career::story::remember(&mut c, &who, "memories.nightMatchWon", json!({"us": 13, "them": 4}), 1, "w1");
+        fresh(&mut c);
+        let m = &c.player(&who).unwrap().memories;
+        assert!(m.iter().any(|m| m.night == "w1_c1"), "{m:?}");
+        assert!(!m.iter().any(|m| m.night == "w1"), "{m:?}");
     }
 
     #[test]

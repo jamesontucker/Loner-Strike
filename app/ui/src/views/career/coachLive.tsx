@@ -13,23 +13,43 @@ import "./coach.css";
 export type HalfTime = { match: string; round: number; score: [number, number]; map: string; notes: Note[] };
 export const halfOf = (n: Night | undefined | null) => (n as (Night & { half?: HalfTime }) | undefined | null)?.half ?? null;
 
-// (asked once per career, night and part in this window: the overlay, the phone page and the match
-// page may all show the same notes, and a page shown again reads the same answer)
+// (asked once per career, night, part and set of notes in this window: the overlay, the phone page
+// and the match page may all show the same notes, and a page shown again reads the same answer. A
+// replayed night or the next match's half has other notes, so it asks again; U-058)
 const asked = new Map<string, Promise<(string | null)[]>>();
 
+/** What identifies a set of notes: their keys and facts, short (a replayed night writes new ones) */
+export function notesTag(notes: Note[]) {
+  const s = JSON.stringify(notes.map((x) => [x.key, x.args]));
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return `${notes.length}.${h.toString(36)}`;
+}
+
 /** With AI Conversation on, the coach says notes in his own words once (kept with the night);
- *  returns whether he's writing now. `onSaid` gets the lines when they come. */
+ *  returns whether he's writing now. `onSaid` gets the lines when they come, and [] first whenever
+ *  the night or its notes change, so words for another night or try never stay on screen. */
 export function useCoachWords(careerId: string, night: string, half: boolean, notes: Note[], talk: boolean, onSaid: (said: (string | null)[]) => void) {
   const [writing, setWriting] = useState(false);
   const need = talk && !!careerId && !!night && notes.length > 0 && notes.some((x) => !x.said);
+  const key = `${careerId}:${night}:${half ? "half" : "result"}:${notesTag(notes)}`;
   useEffect(() => {
-    if (!need) return;
-    const key = `${careerId}:${night}:${half ? "half" : "result"}`;
+    onSaid([]);
+    if (!need) {
+      setWriting(false);
+      return;
+    }
     let p = asked.get(key);
     if (!p) {
-      p = postJson<{ ok?: boolean; said?: (string | null)[] }>(`/api/career/${encodeURIComponent(careerId)}/coach-say`, { night, half })
-        .then((r) => r.said ?? [])
-        .catch(() => []);
+      const mine: Promise<(string | null)[]> = postJson<{ ok?: boolean; said?: (string | null)[] }>(`/api/career/${encodeURIComponent(careerId)}/coach-say`, { night, half })
+        .then((r) => (Array.isArray(r?.said) ? r.said : []))
+        .catch(() => [] as (string | null)[])
+        .then((said) => {
+          // (nothing said, the model off, slow or filtered: a later page may ask again)
+          if (!said.some(Boolean) && asked.get(key) === mine) asked.delete(key);
+          return said;
+        });
+      p = mine;
       asked.set(key, p);
     }
     let gone = false;
@@ -42,7 +62,7 @@ export function useCoachWords(careerId: string, night: string, half: boolean, no
     return () => {
       gone = true;
     };
-  }, [careerId, night, half, need]);
+  }, [key, need]);
   return writing;
 }
 
@@ -147,7 +167,7 @@ export function CoachMap({ c, n, focus }: { c: CareerData; n: Night; focus?: num
 }
 
 /** Half-time notes ready to show: the score at the half and each note's words */
-export type HalfView = { round: number; score: [number, number]; notes: { kind: string; text: string }[]; writing?: boolean };
+export type HalfView = { round: number; score: [number, number]; notes: { kind: string; text: string; /** "later": the side it waits for (career/coach.rs half_notes) */ again?: string }[]; writing?: boolean };
 
 /** The half-time notes as the overlay, the phone page and the match page show them */
 export function HalfTimeList({ h, compact }: { h: HalfView; compact?: boolean }) {
@@ -163,7 +183,7 @@ export function HalfTimeList({ h, compact }: { h: HalfView; compact?: boolean })
         <ol>
           {h.notes.map((x, i) => (
             <li key={i} className={x.kind}>
-              <b>{t(`half.kind.${x.kind}`)}</b> {x.text}
+              <b>{t(`half.kind.${x.kind}`, { side: x.again ?? "" })}</b> {x.text}
             </li>
           ))}
         </ol>
@@ -181,7 +201,7 @@ export function useHalfView(c: CareerData | undefined, n: Night | undefined | nu
   const [said, setSaid] = useState<(string | null)[]>([]);
   const writing = useCoachWords(c?.id ?? "", n?.id ?? "", true, half?.notes ?? [], talk && !!c && !!n, setSaid);
   if (!half) return null;
-  return { round: half.round, score: half.score, notes: half.notes.map((x, i) => ({ kind: x.kind, text: words(x, said[i]) })), writing };
+  return { round: half.round, score: half.score, notes: half.notes.map((x, i) => ({ kind: x.kind, text: words(x, said[i]), again: typeof x.args?.again === "string" ? x.args.again : undefined })), writing };
 }
 
 /** The coach's half-time notes for a night (the match page) */

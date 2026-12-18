@@ -37,10 +37,10 @@
     "title": "Overlay",
     "note": "Loner-Strike over your game: Career, bots, orders and maps without leaving it.",
     "onComputer": "The overlay's settings are on the computer running Loner-Strike.",
-    "phoneNote": "Open the overlay on your phone by scanning the QR code below. Phone access is {{state}}.",
+    "phoneNote": "Open the overlay on your phone: turn on phone access in Use on your phone below, then scan its QR code. Phone access is {{state}}.",
     "on": "on",
     "off": "off",
-    "phoneLink": "Settings › Phone →",
+    "phoneLink": "Use on your phone →",
     "looks": "What it looks like",
     "looksNote": "A preview of the overlay in a game, and what works where (Windows, Mac, Linux).",
     "looksLink": "What it looks like →",
@@ -49,6 +49,7 @@
     "keyPick": "The overlay key",
     "keyNote": "Press {{key}} in a game you started from Loner-Strike: the overlay opens with your mouse free. Press it again, or Back to game, and you're playing again. Loner-Strike binds the key for you in the game's userconfig.cfg; your other binds stay as they are.",
     "keyOff": "Off: no key is bound for the overlay. Say /overlay in the game, or bind a key to ls_overlay yourself.",
+    "keyMenu": "The in-game menu is on, so this key opens the menu.",
     "keyTaken": "{{key}} already does “{{cmd}}” in your game, so it isn't used for the overlay. Pick another key."
   },
   "jump": {

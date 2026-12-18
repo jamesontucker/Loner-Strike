@@ -115,6 +115,24 @@ test.describe("the host", () => {
     expect(errors).toEqual([]);
   });
 
+  test("the co-op panel that can't load says why, with Try again, never a spinner forever (U-065)", async ({ page }) => {
+    const h = host();
+    let broken = true;
+    const handle = (path: string, post: boolean, body: unknown) => (broken && !post && path.endsWith("/coop") ? { ok: false, error: "The co-op panel couldn't be read." } : h.handle(path, post, body));
+    const { errors } = await open(page, { section: "career", handle });
+    await careerTab(page, "Team");
+    await page.locator(".career-menu-subs .career-menu-sub").filter({ hasText: "Friends" }).click();
+    const panel = page.locator("[data-coop-host]");
+    await expect(panel.getByTestId("coop-host-error")).toHaveText("The co-op panel couldn't be read.");
+    await expect(panel.locator(".spinner")).toHaveCount(0);
+    await shot(page, "host-error");
+    broken = false;
+    await panel.getByRole("button", { name: "Try again" }).click();
+    await expect(panel).toContainText("Friends play on your clan as themselves");
+    await expect(panel.getByTestId("coop-host-error")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test("the ready check: friends answer, a late one gets the swap prompt, then the co-op night starts", async ({ page }) => {
     const h = host();
     h.hv.on = true;

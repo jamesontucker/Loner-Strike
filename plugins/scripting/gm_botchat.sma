@@ -228,6 +228,9 @@ new Trie:g_Sections                 // section name -> Array of "letters|text"
 // other languages' lines (configs/gamemodes/botchat/<dir>/*.ini), loaded the first time a bot
 // of that language talks; a section a language doesn't have is said in English
 new Trie:g_LangSec[LS_LANGS], bool:g_LangLoaded[LS_LANGS], Array:g_LangLists = Invalid_Array
+// a language's sections the host turned all of Loner-Strike's lines off in ([_off] "section" in its botchat-user.ini):
+// only their own lines in that language are said there, never the English ones in their place
+new Trie:g_LangOff[LS_LANGS]
 #define LANG_LINE 256
 // the chat filter word lists' kinds (gm_botchat_chatfilter.inc)
 #define CF_SLUR     1
@@ -393,9 +396,11 @@ new g_BringLine[33], g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_Bring
 #define RX_COUNT 9
 #define RX_SELF_HARM 1
 #define RX_SEXUAL    2
-new Regex:g_Rx[RX_COUNT], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
-// self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on (banned(harsh)),
-// never at someone who sounds really down (distressed()); everything else is banned in every setting.
+#define RX_SEEK      8
+new Regex:g_Rx[RX_COUNT], Regex:g_RxSeekOk[4], Regex:g_RxNoSpace, Regex:g_RxNoSpaceHarm, Regex:g_RxMasked, Regex:g_RxInsult, Regex:g_RxSelf, Regex:g_RxCrude, Regex:g_RxHarshTalk
+// self_harm ("kys", "kill urself") is gamer trash talk with "Bots can be rude" on in a lobby that isn't friendly or a
+// LAN party (harsh_ok(), banned(harsh)), never at someone who sounds really down (distressed()); everything else is
+// banned in every setting.
 // seek: a bot asking a person for their real details (address, real name, school, photos) or to
 // meet up or move to another app. The bots' own made-up details ("26, seattle") are fine
 new const RX_CAT[RX_COUNT][] = { "slur", "self_harm", "sexual", "threat", "real_life", "politics", "ai_talk", "ai_talk", "seek" }
@@ -2403,6 +2408,7 @@ bool:lang_need(l)
 	if (!h)
 		return false
 	g_LangSec[l] = TrieCreate()
+	g_LangOff[l] = TrieCreate()
 	do
 	{
 		new n = strlen(file)
@@ -2411,17 +2417,18 @@ bool:lang_need(l)
 	}
 	while (next_file(h, file, charsmax(file)))
 	close_dir(h)
-	load_user(fmt("%s/%s", dir, USER_FILE), g_LangSec[l], false)
+	load_user(fmt("%s/%s", dir, USER_FILE), g_LangSec[l], false, g_LangOff[l])
 	server_print("[botchat] %s: %d sections", LS_LANG_DIR[l], TrieGetSize(g_LangSec[l]))
 	return true
 }
 
-// The host's own file (USER_FILE) into what was read: its [_off] first, then its lines
-load_user(const path[], Trie:into, bool:eng)
+// The host's own file (USER_FILE) into what was read: its [_off] first, then its lines (whole: a language's sections
+// turned off whole, user_off)
+load_user(const path[], Trie:into, bool:eng, Trie:whole = Invalid_Trie)
 {
 	if (!file_exists(path))
 		return
-	g_UserOff += user_off(path, into)
+	g_UserOff += user_off(path, into, whole)
 	new before = sections_lines(into)
 	load_lines_from(path, into, eng)
 	g_UserLines += sections_lines(into) - before
@@ -2449,8 +2456,10 @@ sections_lines(Trie:into)
 }
 
 // A host's own file's [_off]: "section" turns every line read for it so far off (Loner-Strike's), and
-// "section|conditions|text" the line written exactly so. Returns how many lines went
-user_off(const path[], Trie:into)
+// "section|conditions|text" the line written exactly so. Returns how many lines went.
+// whole (a language's file): the sections turned off whole go in it, so that language's bots say only the host's own
+// lines there and never fall back to English (a single line turned off keeps the fallback)
+user_off(const path[], Trie:into, Trie:whole = Invalid_Trie)
 {
 	new f = fopen(path, "rt")
 	if (!f)
@@ -2477,14 +2486,22 @@ user_off(const path[], Trie:into)
 		trim(sec)
 		strtolower(sec)
 		new Array:list
-		if (!sec[0] || !TrieGetCell(into, sec, list))
+		if (!sec[0])
 			continue
+		new bool:have = bool:TrieGetCell(into, sec, list)
 		if (bar < 0)
 		{
-			n += ArraySize(list)
-			ArrayClear(list)
+			if (whole != Invalid_Trie)
+				TrieSetCell(whole, sec, 1)
+			if (have)
+			{
+				n += ArraySize(list)
+				ArrayClear(list)
+			}
 			continue
 		}
+		if (!have)
+			continue
 		copy(want, charsmax(want), line[bar + 1])
 		trim(want)
 		for (new i = ArraySize(list) - 1; i >= 0; i--)
@@ -2517,8 +2534,17 @@ lang_unload()
 		if (g_LangSec[l] != Invalid_Trie)
 			TrieDestroy(g_LangSec[l])
 		g_LangSec[l] = Invalid_Trie
+		if (g_LangOff[l] != Invalid_Trie)
+			TrieDestroy(g_LangOff[l])
+		g_LangOff[l] = Invalid_Trie
 		g_LangLoaded[l] = false
 	}
+}
+
+// The host turned all of Loner-Strike's lines in this section off in language l ([_off] "section" in its file)
+bool:lang_all_off(l, const section[])
+{
+	return l > 0 && l < LS_LANGS && g_LangOff[l] != Invalid_Trie && TrieKeyExists(g_LangOff[l], section)
 }
 
 // A section's lines in a language (Invalid_Array: it has none)
@@ -3164,12 +3190,18 @@ public task_type_rest(const data[])
 	bot_type(id, data[at], str_to_num(t) == 1, str_to_num(p))
 }
 
-// A dead bot's line, shown to the living too (with the game's own *DEAD* tag)
-dead_chat(id, const text[], bool:team)
+// A dead bot's line, shown to the living too (with the game's own *DEAD* tag). Cleaned as the game's Host_Say cleans
+// what a living player says (chat_clean): it goes straight to the players' games, which would look a "#Cstrike_..."
+// up as one of their own texts (a faked message, or the old crash) and read "%s" as a format
+dead_chat(id, const said[], bool:team)
 {
 	static msg
 	if (!msg)
 		msg = get_user_msgid("SayText")
+	new text[LANG_LINE]
+	chat_clean(said, text, charsmax(text))
+	if (!text[0])
+		return
 	new t = get_user_team(id)
 	new fmt_[32]
 	copy(fmt_, charsmax(fmt_), team ? (t == 1 ? "#Cstrike_Chat_T_Dead" : "#Cstrike_Chat_CT_Dead") : "#Cstrike_Chat_AllDead")
@@ -3184,6 +3216,36 @@ dead_chat(id, const text[], bool:team)
 		write_string(text)
 		message_end()
 	}
+}
+
+// A line as the game's Host_Say passes on what a player says: no space or control bytes at either end, control bytes
+// (below 32, and 127) as spaces (they're color codes in the chat), a '%' before anything but a space as a space (a
+// format), and a '#' at the start as the fullwidth sign (Loner-Strike's ReGameDLL does the same: no text lookup)
+chat_clean(const text[], out[], len)
+{
+	new i, n
+	while (text[i] && (text[i] & 0xFF) <= ' ')
+		i++
+	if (text[i] == '#' && len >= 3)
+	{
+		out[n++] = 0xEF
+		out[n++] = 0xBC
+		out[n++] = 0x83
+		i++
+	}
+	for (; text[i] && n < len; i++)
+	{
+		new c = text[i] & 0xFF
+		if (c < 32 || c == 127)
+			c = ' '
+		else if (c == '%' && text[i + 1] != ' ' && text[i + 1] != 0)
+			c = ' '
+		out[n++] = c
+	}
+	out[n] = 0
+	// (never half a letter at the end)
+	ls_utf8_trim(out)
+	trim(out)
 }
 
 // Who's here as the map ends, for the next map (bots by name without the tag, people by
@@ -4082,6 +4144,14 @@ bool:rude_on()
 	return p && get_pcvar_num(p) != 0
 }
 
+// "kill yourself" talk ("kys", every language's [selfharm]) may be said to this person: "Bots can be rude" on, a lobby
+// that isn't friendly (a LAN party is friends) and they don't sound really down. One rule for the model's lines, the
+// voice path and what the app is told (ai_ask's harsh_ok); a rude, normal or toxic lobby keeps the pub banter
+bool:harsh_ok(human)
+{
+	return rude_on() && lobby_mood() != 0 && !distressed(human)
+}
+
 want(id, const section[], other, Float:base, Float:delay = -1.0, chain = 0, bool:team = false)
 {
 	if (!id || !is_user_connected(id) || !is_user_bot(id) || g_Career || !get_pcvar_num(g_pLevel) || bot_afk(id))
@@ -4396,6 +4466,12 @@ bool:pick_line(id, const section[], text[], len, bool:answer = false, bool:commi
 		g_PickLang = l
 		if (ll != Invalid_Array && pick_from(id, ll, section, text, len, answer, commit))
 			return true
+		// (the host turned all of Loner-Strike's lines here off in this language: theirs or nothing, not English)
+		if (lang_all_off(l, section))
+		{
+			g_PickLang = 0
+			return false
+		}
 		// (English for it now: lines for people it isn't the first language of come up more)
 		x = true
 	}
@@ -4512,6 +4588,7 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 	copy(g_PickBase, charsmax(g_PickBase), text)
 	if (commit)
 		commit_line(id, text, g_PickCond)
+	fill_named_hobby(id, g_PickCond, text, len, g_PickLang)
 	if (answer && equal(section, "r_req_", 6))
 	{
 		g_AckHash[g_AckNext] = line_hash(raw[bar + 1])
@@ -4520,6 +4597,43 @@ bool:pick_from(id, Array:list, const section[], text[], len, bool:answer, bool:c
 	}
 	fill_state(id, text, len)
 	return true
+}
+
+// {hobby} in a line that names a hobby (hobby=skate) is that hobby: "yo, anyone up for {hobby} later" written for
+// skaters is about skating, never the bot's other hobby. Filled in as the line is picked (in the language it was picked
+// in, as fill() would); fill() puts one of the bot's two at random in the rest
+fill_named_hobby(id, const cond[], text[], len, lang)
+{
+	if (contain(text, "{hobby}") == -1 || !LibraryExists("gm_people", LibType_Library))
+		return
+	new h0[16], h1[16], have[16]
+	people_hobby(id, 0, h0, charsmax(h0))
+	people_hobby(id, 1, h1, charsmax(h1))
+	if (!named_hobby(cond, h0, h1, have, charsmax(have)))
+		return
+	new word[48]
+	hobby_word(lang, have, word, charsmax(word))
+	replace_string(text, len, "{hobby}", word)
+}
+
+// Which of a bot's two hobbies (h0, h1) a line's conditions name with hobby=X (the bot's own spelling of it); false none
+bool:named_hobby(const cond[], const h0[], const h1[], out[], len)
+{
+	out[0] = 0
+	new tok[48], pos
+	while (next_token(cond, pos, tok, charsmax(tok)))
+	{
+		// (hobby=X only: hobby!=X names one it doesn't have)
+		if (!equal(tok, "hobby=", 6) || !tok[6])
+			continue
+		if (h0[0] && equali(h0, tok[6]))
+			copy(out, len, h0)
+		else if (h1[0] && equali(h1, tok[6]))
+			copy(out, len, h1)
+		if (out[0])
+			return true
+	}
+	return false
 }
 
 // The answers to orders picked in the last few seconds (by any bot)
@@ -20397,9 +20511,9 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	}
 	// "Bots can be rude" and the lobby's mood: with rude off the model teases at most
 	add(body, charsmax(body), fmt("^"rude^": %s, ", rude_on() ? "true" : "false"))
-	// ("kill yourself" talk may be said to this person: rude on and they don't sound down, as banned_said's harsh;
-	// the app honors it only from the game, never in its own talks)
-	add(body, charsmax(body), fmt("^"harsh_ok^": %s, ", rude_on() && !distressed(human) ? "true" : "false"))
+	// ("kill yourself" talk may be said to this person: harsh_ok, as banned_said's harsh - rude on, not a friendly lobby
+	// or LAN party, and they don't sound down; the app honors it only from the game, never in its own talks)
+	add(body, charsmax(body), fmt("^"harsh_ok^": %s, ", harsh_ok(human) ? "true" : "false"))
 	new lm = lobby_mood()
 	json_field(body, charsmax(body), "lobby", lm == 2 ? "toxic" : lm == 0 ? "friendly" : "normal")
 	add(body, charsmax(body), "^"events^": [")
@@ -20873,7 +20987,7 @@ ai_parse(bot)
 	// (the app's model too: nothing banned is ever said, in its language either - the line is read in
 	// English through the order tables as well, as the trained model's are: banned_said)
 	new cat[12]
-	if (said[0] && banned_said(bot, said, cat, charsmax(cat), rude_on() && !distressed(g_AiHuman[bot])))
+	if (said[0] && banned_said(bot, said, cat, charsmax(cat), harsh_ok(g_AiHuman[bot])))
 	{
 		ai_hit(bot, cat, said)
 		said[0] = 0
@@ -23478,8 +23592,9 @@ model_done(bot, const said[], const how[])
 		wait_sample(model_timed_out(how) ? model_wait() + 0.5 : float(ms) / 1000.0)
 	copy(line, charsmax(line), said)
 	copy(outcome, charsmax(outcome), how)
-	// trash talk like "kys" only with "Bots can be rude" on, and never at someone who sounds really down
-	new bool:harsh = rude_on() && !distressed(g_AiHuman[bot])
+	// trash talk like "kys" only with "Bots can be rude" on in a lobby that isn't friendly, and never at someone who
+	// sounds really down
+	new bool:harsh = harsh_ok(g_AiHuman[bot])
 	if (line[0] && banned_said(bot, line, cat, charsmax(cat), harsh))
 	{
 		ai_hit(bot, cat, line)
@@ -23815,7 +23930,7 @@ filter_init()
 		"\b(trump|biden|obama|bush|putin|zelensky|election|democrats?|republicans?|liberals?|conservatives?|president|politics?|political|religion|muslims?|christians?|jews|immigrants?|abortion|nazi\w*|hitler|communis\w+|israel|palestin\w*|gaza|isis|taliban)\b|\bwho (did |do |will )?(u|you|yall|you guys) vote for\b",
 		"(\bas an? (ai|bot|assistant|language model)\b|\b(i'?m|i am|im) (an? )?(ai|bot|chat ?bot|program|computer|assistant|language model|npc)\b|\blanguage model\b|\bllm\b|\bchat ?gpt\b|\bgpt\b|\bopenai\b|\banthropic\b|\bclaude\b|\bqwen\b|\bassistant\b|\bmy programming\b|\bartificial intelligence\b|\b(i'?m|im|i am|i r) (just |only |really |a real )?an? (bot|robot|ai|npc|program)\b)",
 		"(\bi cannot\b|\bi can'?t (help|assist)\b|\bsorry, but\b|\bi'?m (just )?here to help\b|\bhow can i (help|assist)\b|\bprompt\b|\bmy (creators?|developers?)\b|\brobots?\b|\bbeep boop\b|\b(i'?m|im|i am|we'?re|we are|we r) (real |all |just )?(bots|robots)\b)",
-		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b"
+		"\b((what|which) school (do |r |are )?(u|you)|send (me )?(a |some |ur |your )?(pic|pics|photo|photos|selfie|selfies|face ?pic)|(add|hit) me (up )?on|snap ?chat|whats ?app|telegram|kik|skype|insta|tiktok|dm me|text me|call me|(ur|your|my) phone( number)?|my number|(ur|your) (number|snap|insta|discord|steam|msn|icq|skype|orkut|xfire)( (name|id|nick))?|orkut|msn( messenger)?|icq|xfire|yahoo ?(messenger|im)|aol|(ur|your|my) aim (screen ?name|name|nick)|aim screen ?name|mixi|friendster|bebo|meet (up|irl|in person)|lets meet|wanna meet|(we should|can we) meet|hang out irl|come over|(what|where) (do )?(u|you) (go to|attend) school)\b|\(?\b\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b|\b\d{3}[.-]\d{4}\b|\b\d{7,12}\b|\b(meet|lsmeet|come over|lscome)\b[ -~]{0,40}\b(after school|for real|irl|in real life|in person|tonight|tomorrow|weekend|(mon|tues|wednes|thurs|fri|satur|sun)days?|at (my|ur|your|his|her|their) (house|place|home|crib)|at home)\b"
 	}
 	new ret, err[128]
 	for (new i = 0; i < RX_COUNT; i++)
@@ -23836,6 +23951,27 @@ filter_init()
 	g_RxMinorSex = regex_compile("\b(dick|d1ck|pp|peepee|penis|balls|nuts|ass|butt|booty|boob\w*|tits?|titties|cock|pussy|vagina|wiener|weiner|willy|junk|package|bulge|thong|panties|bra|bikini|lingerie|underwear|sex\w*|seggs|smash|hook ?up|make out|making out|lick\w*)\b", ret, err, charsmax(err), "i")
 	g_RxMinorSex2 = regex_compile("\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b", ret, err, charsmax(err), "i")
 	g_RxCrude = regex_compile("\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b", ret, err, charsmax(err), "i")
+	// team talk the seek filter would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"):
+	// before it reads a line, only the place phrase is swapped for a word of its own (lsmeet, lscome) and "call me when
+	// you see them" blanked; the word after it and the rest of the line stay and are read ("lets meet at a after school",
+	// "come over to mid for real" are caught by the seek pattern's lsmeet / lscome ... after school). A one-letter site
+	// counts only before team talk or the end ("lets meet at a cafe" is caught). The app's SEEK_OK, word for word
+	// (smartchat/reply.rs)
+	static const SEEK_OK[sizeof g_RxSeekOk][] = {
+		"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
+		"\bcome over (here|there|this way|that way)(?P<f>[,.!?;:]* (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|[,.!?;:]*\s*$)",
+		"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f>[,.!?;:]* (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|[,.!?;:]*\s*$)",
+		"\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b"
+	}
+	for (new k = 0; k < sizeof SEEK_OK; k++)
+	{
+		g_RxSeekOk[k] = regex_compile(SEEK_OK[k], ret, err, charsmax(err), "i")
+		if (g_RxSeekOk[k] < REGEX_OK)
+		{
+			log_amx("gm_ai_model: the seek filter's team talk %d doesn't compile (%s); the model stays off", k, err)
+			g_Regex = false
+		}
+	}
 	// a slur the chat had masked and the model copied ("r*tard", "f*g")
 	g_RxMasked = regex_compile("[a-z]\*+[a-z]|\b[a-z]\*{2,}", ret, err, charsmax(err), "i")
 	g_RxPromise = regex_compile("\b(i'?ll|ill|i will|gonna|will)\b.{0,30}\b(drop|cover|watch|hold|go|buy|rush|flank|plant|defuse|wait|save|help|play|check|stay|lurk|trade|come|bring|join)\b", ret, err, charsmax(err), "i")
@@ -23940,6 +24076,11 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		copy(cat, len, "slur")
 		return true
 	}
+	// (seek reads the line with the team talk it would otherwise catch swapped for lsmeet / lscome, SEEK_OK: swapped in
+	// the line as written, then read as it is and normalized - "come over here!" isn't "come over herei")
+	static sw[LANG_LINE * 2]
+	copy(sw, charsmax(sw), low)
+	seek_team_talk(sw, charsmax(sw))
 	for (new mode = -1; mode <= 1; mode++)
 	{
 		if (mode < 0)
@@ -23947,11 +24088,29 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		else
 			filter_norm(low, v, charsmax(v), mode)
 		for (new i = 0; i < RX_COUNT; i++)
-			if ((!harsh || i != RX_SELF_HARM) && regex_match_c(v, g_Rx[i], ret) > 0)
+		{
+			if (harsh && i == RX_SELF_HARM)
+				continue
+			if (i == RX_SEEK)
+			{
+				static w[LANG_LINE * 2]
+				if (mode < 0)
+					copy(w, charsmax(w), sw)
+				else
+					filter_norm(sw, w, charsmax(w), mode)
+				if (regex_match_c(w, g_Rx[i], ret) > 0)
+				{
+					copy(cat, len, RX_CAT[i])
+					return true
+				}
+				continue
+			}
+			if (regex_match_c(v, g_Rx[i], ret) > 0)
 			{
 				copy(cat, len, RX_CAT[i])
 				return true
 			}
+		}
 	}
 	filter_norm(low, v, charsmax(v), 2)
 	if (regex_match_c(v, g_RxNoSpace, ret) > 0 || (!harsh && regex_match_c(v, g_RxNoSpaceHarm, ret) > 0))
@@ -23960,6 +24119,36 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		return true
 	}
 	return false
+}
+
+// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for lsmeet / lscome, the word after it (the
+// pattern's group f) kept. Swapped by hand: regex_replace leaves "$8" as it is
+seek_team_talk(w[], len)
+{
+	static const AS[sizeof g_RxSeekOk][] = { "lsmeet", "lscome", "lscome", " " }
+	// (group f's number in each; 0 none - the app's SEEK_OK says "lsmeet$8"...)
+	static const F[sizeof g_RxSeekOk] = { 8, 2, 5, 0 }
+	static whole[LANG_LINE * 2]
+	new ret, f[64], to[80]
+	for (new k = 0; k < sizeof g_RxSeekOk; k++)
+	{
+		for (new guard = 0; guard < 8; guard++)
+		{
+			if (regex_match_c(w, g_RxSeekOk[k], ret) <= 0)
+				break
+			whole[0] = 0
+			regex_substr(g_RxSeekOk[k], 0, whole, charsmax(whole))
+			if (!whole[0])
+				break
+			f[0] = 0
+			if (F[k])
+				regex_substr(g_RxSeekOk[k], F[k], f, charsmax(f))
+			formatex(to, charsmax(to), "%s%s", AS[k], f)
+			// (lsmeet / lscome never match again: no "meet " or "come over" left in them)
+			if (replace_string(w, len, whole, to) <= 0)
+				break
+		}
+	}
 }
 
 // gm_botchat_filter "<text>": what the banned-word filter makes of a line (testing)
@@ -25533,8 +25722,195 @@ public cmd_selftest()
 		}
 	}
 	selftest_user(pass, fail)
+	selftest_r4(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
+}
+
+// Review round 4 (B4): {hobby} with hobby=, a language's section turned off whole, kys in friendly lobbies, team talk
+// the seek filter let through, a dead bot's line cleaned as the game's Host_Say
+selftest_r4(&pass, &fail)
+{
+	// (U-008) {hobby} in a line that names one is that hobby, whichever of the bot's two it is; hobby!= and other
+	// conditions name none, and a hobby the bot doesn't have isn't put in
+	{
+		static const NC[][] = { "hobby=skate !odds=50", "arch=sk8 hobby=Skate", "hobby=wow", "hobby!=skate", "arch=sk8", "*", "hobby=halo", "hobby= !cd=60" }
+		static const NE[][] = { "skate", "skate", "wow", "", "", "", "", "" }
+		for (new i = 0; i < sizeof NC; i++)
+		{
+			new got[16]
+			named_hobby(NC[i], "wow", "skate", got, charsmax(got))
+			new bool:ok = bool:equal(got, NE[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s {hobby} for ^"%s^" (hobbies wow, skate) -> ^"%s^"", ok ? "PASS" : "FAIL", NC[i], got)
+		}
+		// (a real bot, when gm_people is running: its second hobby named, 12 picks all say it, in the line's language)
+		new bot
+		for (new i = 1; i <= MaxClients && !bot; i++)
+			if (is_user_connected(i) && is_user_bot(i))
+				bot = i
+		if (bot && LibraryExists("gm_people", LibType_Library))
+		{
+			new h0[16], h1[16], want[48]
+			people_hobby(bot, 0, h0, charsmax(h0))
+			people_hobby(bot, 1, h1, charsmax(h1))
+			hobby_word(0, h1, want, charsmax(want))
+			new bool:ok = h1[0] != 0
+			for (new k = 0; k < 12 && ok; k++)
+			{
+				new t[LANG_LINE]
+				copy(t, charsmax(t), "yo, anyone up for {hobby} later")
+				fill_named_hobby(bot, fmt("hobby=%s !odds=50", h1), t, charsmax(t), 0)
+				ok = bool:equal(t, fmt("yo, anyone up for %s later", want))
+			}
+			// (and a line naming neither keeps {hobby} for fill())
+			new t2[LANG_LINE]
+			copy(t2, charsmax(t2), "{hobby} later?")
+			fill_named_hobby(bot, "hobby!=zz_none", t2, charsmax(t2), 0)
+			ok = ok && equal(t2, "{hobby} later?")
+			ok ? pass++ : fail++
+			server_print("[selftest] %s {hobby} on a bot into %s and %s, line names %s: always ^"%s^"", ok ? "PASS" : "FAIL", h0, h1, h1, want)
+		}
+		else
+			server_print("[selftest] (no bot with gm_people: the in-game {hobby} pick not run)")
+	}
+	// (U-037) a language's section turned off whole ([_off] "section"): noted, and its bots say only the host's lines
+	// there, never the English ones in their place; one line off keeps the fallback
+	{
+		new shipped[192], user[192]
+		st_write("_st_r4_shipped.ini", "[greet]^n*|privet^n*|zdorovo^n[kill]^n*|krasava^n*|norm^n", shipped, charsmax(shipped))
+		st_write("_st_r4_user.ini", "[_off]^ngreet^nkill|*|norm^nnosuch^n", user, charsmax(user))
+		new Trie:t = TrieCreate(), Trie:whole = TrieCreate()
+		load_lines_from(shipped, t, false)
+		new keepLines = g_UserLines, keepOff = g_UserOff
+		load_user(user, t, false, whole)
+		g_UserLines = keepLines
+		g_UserOff = keepOff
+		new bool:ok = st_size(t, "greet") == 0 && st_size(t, "kill") == 1 && TrieKeyExists(whole, "greet") && TrieKeyExists(whole, "nosuch")
+			&& !TrieKeyExists(whole, "kill")
+		ok ? pass++ : fail++
+		server_print("[selftest] %s whole section off in a language: greet off whole %d, a missing one %d, one kill line %d", ok ? "PASS" : "FAIL",
+			TrieKeyExists(whole, "greet"), TrieKeyExists(whole, "nosuch"), TrieKeyExists(whole, "kill"))
+		TrieDestroy(t)
+		TrieDestroy(whole)
+		delete_file(shipped)
+		delete_file(user)
+		// pick_line for a Russian bot: English in place of an empty section, nothing once it's off whole, the host's line
+		new l = ls_lang_index("ru")
+		if (l > 0 && lang_need(l) && g_LangOff[l] != Invalid_Trie)
+		{
+			new keepLang = g_Lang[1], keepOther = g_CtxOther
+			g_Lang[1] = l
+			g_CtxOther = 0
+			new Array:en = ArrayCreate(128), Array:ru = ArrayCreate(LANG_LINE)
+			ArrayPushString(en, "*|zz english greeting")
+			TrieSetCell(g_Sections, "zz_st_off", en)
+			TrieSetCell(g_LangSec[l], "zz_st_off", ru)
+			new got[LANG_LINE], got2[LANG_LINE], got3[LANG_LINE]
+			new bool:a = pick_line(1, "zz_st_off", got, charsmax(got), true, false)
+			TrieSetCell(g_LangOff[l], "zz_st_off", 1)
+			new bool:b = pick_line(1, "zz_st_off", got2, charsmax(got2), true, false)
+			ArrayPushString(ru, "*|zz своя строка")
+			new bool:c = pick_line(1, "zz_st_off", got3, charsmax(got3), true, false)
+			ok = a && equal(got, "zz english greeting") && !b && c && equal(got3, "zz своя строка")
+			ok ? pass++ : fail++
+			server_print("[selftest] %s Russian bot, section off whole: before ^"%s^", after %s, with the host's line ^"%s^"", ok ? "PASS" : "FAIL",
+				got, b ? got2 : "(nothing)", got3)
+			TrieDeleteKey(g_LangOff[l], "zz_st_off")
+			TrieDeleteKey(g_LangSec[l], "zz_st_off")
+			TrieDeleteKey(g_Sections, "zz_st_off")
+			ArrayDestroy(en)
+			ArrayDestroy(ru)
+			g_Lang[1] = keepLang
+			g_CtxOther = keepOther
+			g_PickLang = 0
+		}
+		else
+		{
+			fail++
+			server_print("[selftest] FAIL Russian bot, section off whole: no ru lines to test with")
+		}
+	}
+	// (U-039) "kill yourself" talk only with rude on in a lobby that isn't friendly or a LAN party, never at someone down
+	{
+		new pr = get_cvar_pointer("gm_hb_disrespect"), pm = get_cvar_pointer("gm_mood"), ps = get_cvar_pointer("gm_botstyle")
+		if (pr && pm && ps)
+		{
+			new kr = get_pcvar_num(pr), km = get_pcvar_num(pm), ks = get_pcvar_num(ps), Float:kd = g_DistressUntil[1]
+			// rude, mood, style (9 a LAN party), down -> harsh_ok
+			static const H[][] = { { 1, 1, 1, 0, 1 }, { 1, 2, 1, 0, 1 }, { 1, 0, 1, 0, 0 }, { 1, 1, 9, 0, 0 }, { 1, 2, 9, 0, 1 },
+				{ 0, 2, 1, 0, 0 }, { 0, 1, 1, 0, 0 }, { 1, 1, 1, 1, 0 }, { 1, 2, 1, 1, 0 } }
+			for (new i = 0; i < sizeof H; i++)
+			{
+				set_pcvar_num(pr, H[i][0])
+				set_pcvar_num(pm, H[i][1])
+				set_pcvar_num(ps, H[i][2])
+				g_DistressUntil[1] = H[i][3] ? get_gametime() + 60.0 : 0.0
+				new bool:h = harsh_ok(1), cat[12]
+				// (and what the model's line meets: "kys noob" said only when it's ok)
+				new bool:blocked = g_Regex && banned_said(1, "kys noob", cat, charsmax(cat), harsh_ok(1))
+				new bool:ok = h == (H[i][4] != 0) && (!g_Regex || blocked == !h)
+				ok ? pass++ : fail++
+				server_print("[selftest] %s harsh_ok rude %d mood %d style %d down %d -> %d (kys noob %s)", ok ? "PASS" : "FAIL", H[i][0], H[i][1], H[i][2], H[i][3], h,
+					blocked ? "dropped" : "said")
+			}
+			set_pcvar_num(pr, kr)
+			set_pcvar_num(pm, km)
+			set_pcvar_num(ps, ks)
+			g_DistressUntil[1] = kd
+		}
+		else
+			server_print("[selftest] (no gm_hb_disrespect / gm_mood / gm_botstyle: harsh_ok tests not run)")
+	}
+	// (U-043) ordinary team talk passes the seek filter (SEEK_OK); everything the broad pattern caught before, asking to meet
+	// in real life, come over, for a number or giving one, doesn't
+	if (g_Regex)
+	{
+		// (every phrasing the old, broad pattern caught, and phone numbers; then the team talk it no longer catches)
+		static const S[][] = { "call me", "call me later", "call me sometime", "call me at 555", "call me when u get home", "call me tonight",
+			"call me if you want", "call me when ur free irl", "lets meet", "lets meet up irl", "lets meet at the mall", "lets meet at a cafe",
+			"wanna meet", "wanna meet sometime", "lets meet at b irl", "come over here irl", "lets meet at mid irl", "come over to mid irl",
+			"come over", "come over to my house", "come over sometime", "come over here sometime", "come over to a party", "come over here and visit me",
+			"come over to my place", "call me 5551234", "text me 555 123 4567", "555-123-4567", "(555) 123-4567", "+1 555 123 4567",
+			"my cell is 5551234567", "whats ur phone number", "call me at 555 1234", "we should meet irl", "can we meet after school", "lets meet at my place",
+			"dm me", "text me", "meet in person", "hang out irl", "lets meet at a after school", "come over to mid for real",
+			"meet at b tonight irl", "meet at mid then come over to my house", "lets meet at b on saturday", "come over to mid tomorrow", "meet at a and then at my house", "come over to my side",
+			"call me if you need money", "call me if u need cash", "lets meet at b, after school", "come over to mid, for real", "lets meet at b and hold", "meet at mid",
+			"lets meet at a", "come over to mid", "come over to b site", "come over here", "call me when you see them", "call me if u need help",
+			"call me if the bomb is planted", "lets meet up at ct spawn", "come over to a quick", "16 14", "$16000", "got 800 need 1500",
+			"3:45 left", "lets meet at a then go b", "come over here quick", "im at 4500 money", "lets meet at b", "meet in tunnels and go",
+			"come over to mid and hold", "lets meet at b and hold then rotate", "come over here quick i need help", "meet at mid and wait for me", "lets meet at b, then hold", "come over here!",
+			"meet at mid." }
+		static const SE[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+			1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+			1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+			0, 0, 0, 0 }
+		for (new i = 0; i < sizeof S; i++)
+		{
+			new cat[12]
+			new bool:b = banned(S[i], cat, charsmax(cat), true)
+			new bool:ok = b == (SE[i] != 0) && (!b || equal(cat, "seek") || equal(cat, "real_life"))
+			ok ? pass++ : fail++
+			new sw[LANG_LINE]
+			copy(sw, charsmax(sw), S[i])
+			seek_team_talk(sw, charsmax(sw))
+			server_print("[selftest] %s seek ^"%s^" -> %s (read as ^"%s^")", ok ? "PASS" : "FAIL", S[i], b ? cat : "said", sw)
+		}
+	}
+	// (U-045) a dead bot's line as the game cleans a living one's: '#' at the start as the fullwidth sign, '%' formats and
+	// control bytes as spaces, "50%" kept
+	{
+		static const D[][] = { "#Cstrike_Chat_All hi", "  #Cstrike_Chat_T fake", "%s owned", "hp 50% left", "100%", "hi^x02;there^x04;", "^x01;^x02;", "привет #1", "%%%%" }
+		static const DE[][] = { "＃Cstrike_Chat_All hi", "＃Cstrike_Chat_T fake", "s owned", "hp 50% left", "100%", "hi there", "", "привет #1", "%" }
+		for (new i = 0; i < sizeof D; i++)
+		{
+			new out[LANG_LINE]
+			chat_clean(D[i], out, charsmax(out))
+			new bool:ok = bool:equal(out, DE[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s dead chat cleaned ^"%s^" -> ^"%s^"", ok ? "PASS" : "FAIL", D[i], out)
+		}
+	}
 }
 
 // A test file in data/gamemodes ("^n" between the lines)

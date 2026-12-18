@@ -259,7 +259,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         f["scrapbook"] = json!(feel::scrapbook(c));
         f
     };
-    let next = c.next_night().map(|n| {
+    // (the night Get ready and Play are for: never a rest night, which is passed, not played)
+    let next = c.next_playable().map(|n| {
         let [home, away] = night::lineup(c, n);
         json!({"id": n.id, "home": home.iter().map(|p| &p.id).collect::<Vec<_>>(), "away": away.iter().map(|p| &p.id).collect::<Vec<_>>(), "you_play": night::you_play(n)})
     });
@@ -267,7 +268,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let table = c.league.as_ref().map(|s| league::standings(&s.clans, &s.fixtures));
     let league_sim = c.league.as_ref().and_then(|s| s.running.as_ref()).and_then(|_| crate::tools::health::career_progress());
     // what the next opponent ran before (scouting.rs)
-    let scout = c.next_night().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
+    let scout = c.next_playable().filter(|n| n.kind == "match").map(|n| scouting::report(c, &n.vs)).filter(|r| r.t_rounds + r.ct_rounds > 0);
     // the recordings kept, and the settings (recordings.rs)
     let recs = {
         let (keep, cap) = recordings::settings(c);
@@ -284,6 +285,8 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
+    // (the first-week guide runs once a career, not once a season: calendar.rs)
+    out["firstWeekDone"] = json!(calendar::first_week_done(c));
     // (the Locker room's waiting questions: what each is about and what each answer does, deck.rs)
     out["locker"] = deck::view(c);
     out["feel"] = feel_v;
@@ -407,7 +410,7 @@ fn plan_places(g: &crate::game::Game, map: &str) -> Result<(playbook::Graph, pla
     let m = crate::tools::mapinfo::locate(g, map).ok_or(NoPlans::Map)?;
     let nav = game_nav(g, &m).and_then(|p| std::fs::read(p).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok()).ok_or(NoPlans::Nav)?;
     let bsp = crate::goldsrc::bsp::Bsp::open(&m.bsp, false).map_err(|_| NoPlans::Map)?;
-    let marks = crate::tools::overview::find_marks(&bsp, &crate::goldsrc::entities::parse(&bsp.entities));
+    let marks = crate::tools::overview::find_marks(map, &bsp, &crate::goldsrc::entities::parse(&bsp.entities));
     let mut graph = playbook::Graph::new(&nav);
     // (only what's walkable from the spawns: no stop on a box top or a ledge island)
     let first = playbook::places(&graph, &nav, &marks).ok_or(NoPlans::Sites)?;
@@ -807,7 +810,16 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
                 // never waits for good on a match nobody will play; the fixture keeps its tries)
                 season::settle_quick(c, i);
                 save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "fixture": i, "match": mid, "settled": "quick", "why": why}));
+                if let Some(sm) = c.league.as_mut() {
+                    sm.extra.remove(SIM_PROBLEM);
+                }
                 season::advance(c);
+            } else if !why.is_empty() {
+                // (shown on the Week page with a way on, as a start that failed: start_failed)
+                let tries = regions::fixture(c, i).map_or(0, |f| f.tries);
+                if let Some(sm) = c.league.as_mut() {
+                    sm.extra.insert(SIM_PROBLEM.into(), json!({"fixture": i, "error": why, "at": now(), "tries": tries, "max": season::MAX_TRIES}));
+                }
             }
         }
         return true;
@@ -852,7 +864,11 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         }
     }
     let mid = season::fixture_match_id(c, i, f.tries + 1);
-    let Some(mut files) = season::fixture_files(c, i, &mid, night::personality(st.game().as_deref())) else { return false };
+    let Some(mut files) = season::fixture_files(c, i, &mid, night::personality(st.game().as_deref())) else {
+        // (its night files can't be made (a clan without players): never a silent wait)
+        let why = crate::i18n::Msg::new("career.simNoFiles", "The match's lineups couldn't be put together.").en();
+        return start_failed(c, i, &why, now());
+    };
     if let Some(g) = st.game().filter(|g| g.name == c.game && g.remote.is_none() && !g.dedicated) {
         with_plans(&mut files, plan_files(&g, c, &f.map, &f.a, &f.b, "match"));
     }
@@ -868,11 +884,65 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
             });
             if let Some(sm) = c.league.as_mut() {
                 sm.running = Some((i, mid));
+                sm.extra.remove(SIM_PROBLEM);
             }
             true
         }
-        Err(_) => false,
+        Err(e) => start_failed(c, i, &e, now()),
     }
+}
+
+/// The league's match that couldn't start on the hidden server, for the Week page (season extra):
+/// {fixture, error, at, tries, max}
+pub(crate) const SIM_PROBLEM: &str = "simProblem";
+
+/// A league match the hidden server couldn't start (start_career's error: no game set up, no nav
+/// for the map, Loner-Strike's files missing; or its files couldn't be made). Never a silent wait:
+/// the fixture's note says why, the league's problem shows it on the Week page with a way on
+/// (settle it now, or Match simulation Quick), and each try counts (at most one a minute: the
+/// page asks often). After `season::MAX_TRIES` the league report settles it, as with a run that
+/// failed, so the season never waits on a match nobody will play. Whether anything changed.
+pub(crate) fn start_failed(c: &mut Career, i: usize, why: &str, at: u64) -> bool {
+    let Some(s) = c.league.as_ref() else { return false };
+    let before = s.extra.get(SIM_PROBLEM).cloned();
+    let same = before.as_ref().is_some_and(|p| p["fixture"].as_u64() == Some(i as u64) && p["error"].as_str() == Some(why));
+    if same && before.as_ref().and_then(|p| p["at"].as_u64()).is_some_and(|t| at < t + 60) {
+        return false;
+    }
+    regions::edit(c, i, |f| {
+        f.tries += 1;
+        f.note = why.to_string();
+    });
+    let tries = regions::fixture(c, i).map_or(0, |f| f.tries);
+    if tries >= season::MAX_TRIES {
+        season::settle_quick(c, i);
+        if let Some(sm) = c.league.as_mut() {
+            sm.extra.remove(SIM_PROBLEM);
+        }
+        save::journal(&save::dir(&c.id), json!({"at": at, "what": "league", "fixture": i, "settled": "quick", "why": why}));
+        season::advance(c);
+        return true;
+    }
+    if let Some(sm) = c.league.as_mut() {
+        sm.extra.insert(SIM_PROBLEM.into(), json!({"fixture": i, "error": why, "at": at, "tries": tries, "max": season::MAX_TRIES}));
+    }
+    save::journal(&save::dir(&c.id), json!({"at": at, "what": "league", "fixture": i, "couldntStart": why, "tries": tries}));
+    true
+}
+
+/// The league's match that couldn't start, settled now by the league report (the Week page's
+/// "Settle it now"). Whether there was one.
+pub(crate) fn settle_problem(c: &mut Career) -> bool {
+    let Some(i) = c.league.as_ref().and_then(|s| s.extra.get(SIM_PROBLEM)).and_then(|p| p["fixture"].as_u64()).map(|i| i as usize) else { return false };
+    if c.league.as_ref().is_some_and(|s| s.running.as_ref().is_some_and(|r| r.0 == i)) {
+        return false;
+    }
+    season::settle_quick(c, i);
+    if let Some(sm) = c.league.as_mut() {
+        sm.extra.remove(SIM_PROBLEM);
+    }
+    season::advance(c);
+    true
 }
 
 /// Real time (pace.rs): times for new match nights, a scrim falling through, a no-show, a night
@@ -1074,6 +1144,9 @@ fn keep_fixture_rounds(c: &mut Career, i: usize, mid: &str) {
 #[serde(default)]
 struct LeagueReq {
     paused: Option<bool>,
+    /// the league's match that couldn't start on the hidden server: settled now by the league report
+    #[serde(default)]
+    settle: bool,
     /// Rival skill from now on (curve.rs)
     rivals: Option<String>,
 }
@@ -1107,6 +1180,12 @@ async fn api_league(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
                 s.paused = paused;
             }
             save::journal(&save::dir(&c.id), json!({"at": now(), "what": if paused { "leaguePaused" } else { "leagueResumed" }}));
+        }
+        if req.settle {
+            if !settle_problem(&mut c) {
+                return err(crate::i18n::Msg::new("career.noSimProblem", "No league match is stuck right now.").en());
+            }
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "league", "settled": "quick", "by": "you"}));
         }
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => ok(view(&c, None)),
@@ -1359,6 +1438,13 @@ async fn api_finale(State(st): State<Shared>, UrlPath(id): UrlPath<String>, head
 struct WorldQuery {
     /// the region whose Open the clans to take over are from (regions.rs; empty: North America)
     region: String,
+    /// the world's seed the career will start with (New career sends the same one: C-023)
+    seed: String,
+}
+
+/// A world code as a career keeps it (letters, digits and dashes, 40 at most)
+fn world_code(raw: &str) -> String {
+    raw.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect()
 }
 
 /// The clans a new career could take over (a fresh world's league, the strongest first; ?region=
@@ -1366,6 +1452,10 @@ struct WorldQuery {
 async fn api_world(State(st): State<Shared>, axum::extract::Query(q): axum::extract::Query<WorldQuery>) -> Reply {
     let game = st.game().map(|g| g.name.clone()).unwrap_or_else(|| "cstrike".into());
     let mut fresh = new_career("c-world", &game, now());
+    let code = world_code(&q.seed);
+    if !code.is_empty() {
+        fresh.extra.insert("seed".into(), json!(code));
+    }
     if !q.region.is_empty() {
         let g2 = game.clone();
         if let Err(e) = regions::region_world(&mut fresh, &q.region, &|m| map_for(&g2, m)) {
@@ -1621,7 +1711,12 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
             None => new_career_with(&id, &game, now(), &start),
         };
         let mut c = c;
+        let code = world_code(&req.seed);
         if req.kind == "takeover" && league.is_none() {
+            // (another region's clans are made from the world's seed: the one the preview used)
+            if !code.is_empty() {
+                c.extra.insert("seed".into(), json!(code));
+            }
             let g2 = game.clone();
             // (another region's Open first: its clans to take over, regions.rs)
             if !req.takeover_region.is_empty() {
@@ -1676,7 +1771,6 @@ async fn api_new(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<N
                 }
             }
         }
-        let code: String = req.seed.trim().chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '-').take(40).collect();
         if !code.is_empty() {
             c.extra.insert("seed".into(), json!(code));
             // (your own clan's candidates come from the world too)
@@ -1885,7 +1979,9 @@ fn missing_map(st: &Shared, id: &str, night: &str, how: &str) -> Option<Reply> {
         return None;
     }
     let g = game_for(st, &c).ok()?;
-    let map = c.night(night)?.map.clone();
+    // (a rest night has no map: it's passed, never played, and Play's own check says so)
+    let n = c.night(night).filter(|n| n.kind != rest::KIND && !n.map.is_empty())?;
+    let map = n.map.clone();
     let maps::Need::Missing(m) = maps::check(&g, &map) else { return None };
     let instead = maps::instead(&c.game, &map);
     let error = match m {
@@ -3448,6 +3544,24 @@ fn finish_night(c: &mut Career, n: &Night, o: Outcome) {
     }
     // (a bot friend who was a ringer tonight goes home: friends.rs)
     friends::tidy(c);
+    // (a night ends with a question or two, not a queue: story.rs)
+    story::trim_asks(c, &n.id);
+    // (your season is over: tonight's questions say "next season", not "sunday"; deck.rs)
+    deck::season_over_words(c, &n.id);
+}
+
+/// The week after a match night: the next league week (a bye week before it is skipped:
+/// custom.rs's odd counts); after a playoff night, the final's week when you won the semifinal,
+/// else the season stays on the week it ended in (C-012: no week past your last night)
+fn week_after(c: &Career, n: &Night, o: &Outcome) -> u32 {
+    if let Some(w) = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()) {
+        return (c.week + 1).max(w + 1);
+    }
+    let fw = c.league.as_ref().and_then(|s| s.fixtures.iter().find(|f| season::night_id(f) == n.id && (f.a == c.clan.id || f.b == c.clan.id)).map(|f| f.week));
+    let Some(fw) = fw else { return c.week + 1 };
+    // (the final comes the week after the semifinals: rr + 3, season.rs)
+    let plays_on = n.id == "semi" && o.score[0] > o.score[1];
+    c.week.max(if plays_on { fw + 1 } else { fw })
 }
 
 fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
@@ -3522,9 +3636,7 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     }
     c.played = now();
     if n.kind == "match" {
-        // (the week after this one; a bye week before it is skipped: custom.rs's odd counts)
-        let w = n.id.strip_prefix('w').and_then(|x| x.parse::<u32>().ok()).unwrap_or(0);
-        c.week = (c.week + 1).max(w + 1);
+        c.week = week_after(c, n, &o);
     }
     let asked: Vec<String> = c.players.iter().filter(|p| p.extra.get("askedToSit").is_some()).map(|p| p.id.clone()).collect();
     let changes = people::after_night(c, &n.kind, &o, &asked);
@@ -3543,10 +3655,11 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
         // (the other clans get better over the season: curve.rs)
         curve::after_week(c, &n.id);
     }
-    story::deck(c, n, &o);
     // the league: your score in the calendar, and the week's other matches (after the night is
-    // done, so the next opponent is the next one)
+    // done, so the next opponent is the next one); before the deck, so its words about the next
+    // match and the table see the playoff nights it draws and tonight's result (U-012)
     season::after_my_night(c, n, &o);
+    story::deck(c, n, &o);
     consequences::post_warnings(c, &n.id);
     kick::taunts(c);
 }
@@ -3666,7 +3779,7 @@ fn skip_now(st: &Shared, c: &mut Career, night: &str, resume: bool) -> Result<()
     let minutes = (rounds * ROUND_SECS / SPEED / 60.0).ceil() as u32 + 10;
     let run = crate::tools::health::CareerRun { match_id: match_id.clone(), files, timescale: SPEED, out };
     yield_league(c);
-    crate::tools::health::start_career(st, &n.map, minutes, run)?;
+    crate::tools::health::start_your_night(st, &n.map, minutes, run)?;
     crash::mark_start(&save::dir(&c.id), &n.id, &match_id, "skip", None, None);
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "simulating".into();
@@ -3700,6 +3813,10 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
         };
         let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
         s.level = req.level.clone();
+        if req.level == "quick" || req.level == "light" {
+            // (no more real matches: nothing waits on the hidden server)
+            s.extra.remove(SIM_PROBLEM);
+        }
         // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
         // (and any fixture of a week already played that nothing would play: R-004)
         if req.level == "quick" || req.level == "light" {
@@ -3900,6 +4017,26 @@ mod localrun;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// C-012: a played semifinal stays in its week when you're out; a won one moves to the final's
+    #[test]
+    fn the_week_never_moves_past_your_last_night() {
+        let mut c = new_career("c-weekafter", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let w3 = c.night("w3").unwrap().clone();
+        c.week = 3;
+        assert_eq!(week_after(&c, &w3, &Outcome::default()), 4);
+        let s = c.league.as_mut().unwrap();
+        s.fixtures.push(league::Fixture { week: 9, stage: "semi".into(), a: me.clone(), b: "x".into(), score: Some([8, 13]), ..Default::default() });
+        let semi = Night { id: "semi".into(), kind: "match".into(), ..c.night("w3").unwrap().clone() };
+        c.week = 9;
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [8, 13], ..Default::default() }), 9, "out: the season ends on the semifinal's week");
+        assert_eq!(week_after(&c, &semi, &Outcome { score: [13, 8], ..Default::default() }), 10, "through: the final's week");
+        c.league.as_mut().unwrap().fixtures.push(league::Fixture { week: 10, stage: "final".into(), a: me, b: "y".into(), score: Some([13, 10]), ..Default::default() });
+        c.week = 10;
+        let fin = Night { id: "final".into(), ..semi };
+        assert_eq!(week_after(&c, &fin, &Outcome { score: [13, 10], ..Default::default() }), 10);
+    }
 
     /// The Locker room never leaves you talking to nobody: with AI Conversation off (a test build's
     /// settings), talk outside an event gets reply: true from /say and a written line from /reply
@@ -4264,7 +4401,13 @@ mod tests {
             let n = sim.night_mut("scrim1").unwrap();
             n.state = "stopped".into();
             n.so_far = Some(so);
-            n.note = "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into();
+            // (paused: the player opened the game while bots played it; crash.rs judges it so, U-062)
+            let text = crash::words("quit", "busy_game", false, false, false, false, true, Some(8));
+            let error = Some("Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.".to_string());
+            let evidence = crash::Evidence { server: true, end: "stopped".into(), busy: Some("game".into()), error, ..Default::default() };
+            let stop = crash::Stop { at: 1_765_000_600, kind: "quit".into(), reason: "busy_game".into(), counts: false, lenient: false, forfeit: false, from_round: Some(8), rounds: Some(7), server: true, text: text.clone(), evidence };
+            n.note = text;
+            n.extra.insert("stoplog".into(), json!([stop]));
         }
         put("stopped", view(&sim, None));
         play(&mut c, "scrim1", "scrim1.json");
@@ -4793,6 +4936,110 @@ mod tests {
                 .unwrap();
             let res = crate::server::router(st.clone(), crate::server::Listener::Lan).oneshot(req).await.unwrap();
             assert_eq!(res.status(), StatusCode::FORBIDDEN, "{format}");
+        }
+    }
+
+    /// careerflow: after reopening the app, Get ready's Play pointed at a rest night ("Rest night
+    /// against , . First to 1 of 0 rounds") and Let bots play asked to play it on de_dust2
+    #[test]
+    fn a_rest_night_is_never_the_night_to_play() {
+        let mut c = new_career("c-restplay", "cstrike", 1);
+        c.nights.insert(0, rest::night_for(1));
+        assert_eq!(c.next_night().unwrap().kind, rest::KIND, "the rest night is next in the calendar");
+        assert_eq!(c.next_playable().unwrap().id, "scrim1");
+        // the view's night for Get ready, the lineup and Play: the scrim, never the rest night
+        let v = view(&c, None);
+        assert_eq!(v["next"]["id"], "scrim1", "{}", v["next"]);
+        assert!(!v["next"]["away"].as_array().unwrap().is_empty(), "a real opponent's five");
+        // starting the rest night itself is refused with why; the scrim starts (the rest passes by itself)
+        let e = ready_to_start(&mut c.clone(), "r1", "skip", false).unwrap_err();
+        assert!(e.contains("rest night"), "{e}");
+        ready_to_start(&mut c, "scrim1", "skip", false).unwrap();
+        assert_eq!(c.night("r1").unwrap().state, "done");
+    }
+
+    /// careerflow: a league match the hidden server couldn't start ("Set up the game on this
+    /// computer first.") was a silent `false`: it never settled and never showed
+    #[test]
+    fn a_league_match_that_cant_start_says_why_and_never_hangs() {
+        let mut c = new_career("c-simfail", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let i = c.league.as_ref().unwrap().fixtures.iter().position(|f| f.week == 1 && f.a != me && f.b != me).unwrap();
+        c.league.as_mut().unwrap().queue.push(i);
+        let why = "Set up the game on this computer first.";
+        assert!(start_failed(&mut c, i, why, 1000));
+        let p = c.league.as_ref().unwrap().extra[SIM_PROBLEM].clone();
+        assert_eq!((p["fixture"].as_u64(), p["error"].as_str(), p["tries"].as_u64(), p["max"].as_u64()), (Some(i as u64), Some(why), Some(1), Some(season::MAX_TRIES as u64)));
+        assert_eq!(c.league.as_ref().unwrap().fixtures[i].note, why, "the League page's note says why too");
+        // the page asks often: a try counts once a minute
+        assert!(!start_failed(&mut c, i, why, 1030));
+        assert_eq!(c.league.as_ref().unwrap().fixtures[i].tries, 1);
+        // the view carries it for the Week page
+        assert_eq!(view(&c, None)["career"]["league"][SIM_PROBLEM]["error"], why);
+        // left alone, the league report settles it after its tries: the week never waits on it
+        for (k, at) in [1100u64, 1200, 1300].iter().enumerate() {
+            assert!(start_failed(&mut c, i, why, *at));
+            assert_eq!(c.league.as_ref().unwrap().fixtures[i].score.is_some(), k == 2);
+        }
+        let s = c.league.as_ref().unwrap();
+        assert_eq!((s.fixtures[i].how.as_str(), s.queue.contains(&i), s.extra.contains_key(SIM_PROBLEM)), ("quick", false, false));
+        // or settled at once from the Week page
+        let mut c = new_career("c-simfail2", "cstrike", 1);
+        c.league.as_mut().unwrap().queue.push(i);
+        assert!(!settle_problem(&mut c), "nothing stuck yet");
+        start_failed(&mut c, i, "Bots don't know de_x yet: it has no nav.", 5);
+        assert!(settle_problem(&mut c));
+        let s = c.league.as_ref().unwrap();
+        assert!(s.fixtures[i].score.is_some() && !s.queue.contains(&i) && !s.extra.contains_key(SIM_PROBLEM));
+    }
+
+    /// careerflow: 3-4 Locker room questions a night, the same win story from the same player every
+    /// win, and blame for "dying first 0 times" after every quick-model loss
+    #[test]
+    fn a_season_of_nights_asks_a_question_or_two_each_and_never_blames_on_nothing() {
+        let mut c = new_career("c-locker", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        let mut per_night: Vec<(String, Vec<String>)> = Vec::new();
+        for _ in 0..40 {
+            // (the Locker room answered: the first choice)
+            for i in 0..c.events.len() {
+                if c.events[i].answer.is_none() {
+                    let _ = story::answer(&mut c, i, 0);
+                }
+            }
+            let Some(n) = c.next_night().cloned() else { break };
+            if n.kind == rest::KIND {
+                rest::pass(&mut c, &n.id);
+                continue;
+            }
+            if ready_to_start(&mut c, &n.id, "skip", false).is_err() {
+                break;
+            }
+            let n = c.night(&n.id).unwrap().clone();
+            let o = quick_night(&c, &n);
+            let before = c.events.len();
+            finish_night(&mut c, &n, o);
+            let asked: Vec<String> = c.events[before..].iter().map(|e| e.id.clone()).collect();
+            let open = c.events[before..].iter().filter(|e| e.answer.is_none()).count();
+            assert!(open <= story::ASKS_PER_NIGHT, "{}: {asked:?}", n.id);
+            per_night.push((n.id.clone(), asked));
+            if c.league.as_ref().is_some_and(|s| !s.ended.is_empty()) {
+                break;
+            }
+        }
+        assert!(per_night.len() >= 10, "{per_night:?}");
+        let all: Vec<&save::Event> = c.events.iter().collect();
+        // the quick model counts no first deaths: no blame on a zero count
+        assert!(all.iter().filter(|e| e.id == "afterLoss").all(|e| e.args["od"].as_u64().unwrap_or(0) >= 2), "{all:?}");
+        // a win's story isn't told on two match nights running, nor by the same one twice running
+        let wins: Vec<(usize, &str)> = per_night.iter().enumerate().filter(|(_, (_, a))| a.iter().any(|x| x == "afterWin")).map(|(i, (id, _))| (i, id.as_str())).collect();
+        let tellers: Vec<&str> = all.iter().filter(|e| e.id == "afterWin").map(|e| e.who.as_str()).collect();
+        assert!(tellers.windows(2).all(|w| w[0] != w[1]), "{tellers:?}");
+        assert!(wins.windows(2).all(|w| w[1].0 > w[0].0 + 1), "{wins:?}");
+        // the same question isn't asked after two nights running (the star, the worst, a taunt)
+        for id in ["scrimStar", "scrimWorst", "rivalTaunt", "afterWin", "afterLoss"] {
+            let nights: Vec<usize> = per_night.iter().enumerate().filter(|(_, (_, a))| a.iter().any(|x| x == id)).map(|(i, _)| i).collect();
+            assert!(nights.windows(2).all(|w| w[1] > w[0] + 1), "{id} on {nights:?}");
         }
     }
 }

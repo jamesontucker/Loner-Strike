@@ -945,7 +945,15 @@ export function ServerPage(props: {
           <h2>{TABS().find((t) => t.id === tab)!.label}</h2>
           {!running ? (
             <>
-              <p className="muted">{s.state === "checking" ? tr("servers:serverPage.checkingWhetherTheServerIs") : off ? tr("servers:serverPage.thisNeedsTheServerRunning", { host: s.host ?? tr("servers:serverPage.itsOwnersLonerStrike") }) : role === "moderator" ? tr("servers:serverPage.thisNeedsTheServerRunning2") : tr("servers:serverPage.thisNeedsTheServerRunning3")}</p>
+              <p className="muted">{s.state === "checking" ? tr("servers:serverPage.checkingWhetherTheServerIs") : off ? tr("servers:serverPage.thisNeedsTheServerRunning", { host: s.host ?? tr("servers:serverPage.itsOwnersLonerStrike") }) : role === "moderator" ? tr("servers:serverPage.thisNeedsTheServerRunning2") : stoppedNote(tab)}</p>
+              {/* a stopped server's Modes tab picks the mode it starts in (the same pick as "Start in" in the header) */}
+              {tab === "modes" && !off && role !== "moderator" && s.state !== "checking" && startModes && (
+                <div className="seg start-mode-cards" role="group" aria-label={tr("servers:serverPage.startsInMode")}>
+                  {startModes.modes.map((m) => (
+                    <button key={m.id} type="button" title={modeDescOf(m.id)} aria-pressed={(startMode ?? startModes.mode) === m.id} onClick={() => setStartMode(m.id)}>{modeName(m)}</button>
+                  ))}
+                </div>
+              )}
               {role !== "moderator" && s.state !== "checking" && <BusyButton className="btn primary" busy={busy("start")} disabled={off} label={tr("servers:serverPage.startTheServer")} busyLabel={tr("servers:servers.starting")} onClick={() => act("start")} />}
             </>
           ) : !slow ? (
@@ -1623,13 +1631,21 @@ function CopyMods({ server, others, onStarted }: { server: ServerInfo; others: S
   );
 }
 
+/** What a stopped server's live-only tab says: why it's empty, and what to do (U-108) */
+function stoppedNote(tab: string): string {
+  if (tab === "modes") return tr("servers:serverPage.stoppedModes");
+  if (tab === "bots") return tr("servers:serverPage.stoppedBots");
+  if (tab === "match" || tab === "fun" || tab === "addons") return tr("servers:serverPage.stoppedSettings");
+  return tr("servers:serverPage.thisNeedsTheServerRunning3");
+}
+
 /** Backing this server up to a file, and restoring one over it (Backup.tsx). */
 function BackupPanel({ server, others, onChanged }: { server: ServerInfo; others: ServerInfo[]; onChanged: () => void }) {
   const [open, setOpen] = useState<"backup" | "restore" | null>(null);
   return (
     <div className="panel">
       <h3>{tr("servers:backupPanel.backup")}</h3>
-      <p className="muted measure">
+      <p className="muted small-note measure">
         {tr("servers:backupPanel.savesThisServersSettingsAdmins")}
       </p>
       <div className="row">
@@ -1736,7 +1752,7 @@ function Maintenance({ server, installed, act, rebuild, wipeRebuild, busy }: { s
   return (
     <div className="panel">
       <h3>{tr("servers:maintenance.repairOrRemove")}</h3>
-      {server.updating ? <p className="muted">{tr("servers:maintenance.itsLonerStrikeUpdatesAre")}</p> : running && (server.host || server.loner) && <p className="muted">{server.host ? tr("servers:maintenance.stopToRebuild") : tr("servers:maintenance.stopToReinstall")}</p>}
+      {server.updating ? <p className="muted small-note">{tr("servers:maintenance.itsLonerStrikeUpdatesAre")}</p> : running && (server.host || server.loner) && <p className="muted small-note">{server.host ? tr("servers:maintenance.stopToRebuild") : tr("servers:maintenance.stopToReinstall")}</p>}
       <ul className="upkeep">
         {server.loner && !server.host && (
           <li>

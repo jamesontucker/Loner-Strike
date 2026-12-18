@@ -160,7 +160,7 @@ fn every_effect_and_first_slice_question_has_its_words() {
         assert!(lr["fx"][&k].is_string(), "fx.{k}");
         assert!(lr["fx"][format!("{k}Big")].is_string() || !k.starts_with("feel"), "fx.{k}Big");
     }
-    for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "cheat"].iter().chain(super::super::more::OURS) {
+    for id in ["scrimStar", "scrimWorst", "move", "poach", "afterWin", "afterLoss", "rivalTaunt", "rivalSalty", "cheat"].iter().chain(super::super::more::OURS) {
         assert!(lr["ctx"][id].is_string(), "ctx.{id}");
     }
     assert!(lr["noAnswer"].is_string() && lr["noAnswerAll"].is_string());
@@ -356,8 +356,13 @@ fn no_event_comes_back_too_soon() {
         // (answered at once, like a player would)
         for i in 0..c.events.len() {
             if c.events[i].answer.is_none() {
-                let n = story::choices(&c.events[i].id).len();
-                story::answer(&mut c, i, r.n(n as u64) as usize).unwrap();
+                let chs = story::choices(&c.events[i].id);
+                let mut k = r.n(chs.len() as u64) as usize;
+                // (what the fund can't pay is refused: the first one it can, like the page offers)
+                if !affordable(&c, &chs[k]) {
+                    k = chs.iter().position(|ch| affordable(&c, ch)).expect("one answer costs nothing");
+                }
+                story::answer(&mut c, i, k).unwrap();
             }
         }
     }
@@ -391,6 +396,8 @@ fn no_event_comes_back_too_soon() {
 #[test]
 fn an_answer_does_what_the_page_says() {
     let (mut c, n, o) = random_world(7);
+    // (enough in the fund to pay it: what it can't pay is refused, U-014)
+    c.fund = c.fund.max(15);
     let fund = c.fund;
     // the café's overnight session: money out, they like you more and remember it
     let e = get("cafeClosing").unwrap();
@@ -560,4 +567,79 @@ fn a_choice_about_someone_else_reaches_them() {
     let v = view(&c);
     let p = v["pending"].as_array().unwrap().last().unwrap().clone();
     assert!(p["fx"][2].as_array().unwrap().iter().any(|x| x["k"] == "otherDown" && x["who"] == json!(b.name)), "{p}");
+}
+
+/// C-019: with nobody on the bench, "late" isn't asked (its ringer answer benches the asker), and a
+/// "sits out" answer elsewhere says the player still plays instead of promising the bench
+#[test]
+fn sitting_out_needs_a_bench() {
+    let mut c = new_career("c-nobench", "cstrike", 1);
+    c.week = 4;
+    let me = c.clan.id.clone();
+    for p in c.players.iter_mut().filter(|p| p.clan == me) {
+        p.bench = false;
+        p.morale = 0;
+    }
+    c.player_mut("nap").unwrap().morale = -3;
+    let n = Night { id: "w3".into(), kind: "match".into(), vs: "ns".into(), ..Default::default() };
+    let mut o = Outcome { score: [16, 8], ..Default::default() };
+    o.teams[0] = vec![Line { id: "leek".into(), name: "Leek".into(), k: 28, d: 8, ok: 4, rounds: 24, ..Default::default() }];
+    run(&mut c, &n, &o);
+    assert!(!c.events.iter().any(|e| e.id == "late"), "{:?}", c.events.iter().map(|e| &e.id).collect::<Vec<_>>());
+    c.events.clear();
+    c.events.push(Event { id: "move".into(), who: "squishy".into(), chan: "squishy".into(), ..Default::default() });
+    let v = view(&c);
+    let fx = &v["pending"][0]["fx"][1];
+    assert!(fx.as_array().unwrap().iter().any(|x| x["k"] == "sitOutNoBench"), "{v}");
+    assert!(!fx.as_array().unwrap().iter().any(|x| x["k"] == "sitOut"), "{v}");
+    // with a bench player it's the bench that plays
+    c.player_mut("ethan").unwrap().bench = true;
+    let v = view(&c);
+    assert!(v["pending"][0]["fx"][1].as_array().unwrap().iter().any(|x| x["k"] == "sitOut"), "{v}");
+}
+
+/// C-020: questions asked after the night your season ended are marked `off` ("next season"
+/// wording); while a match night is still to come they aren't
+#[test]
+fn questions_after_your_season_ends_say_next_season() {
+    let mut c = new_career("c-seasonover", "cstrike", 1);
+    let me = c.clan.id.clone();
+    c.events.push(Event { id: "warmupRoutine".into(), who: "nap".into(), chan: "#clan".into(), night: "semi".into(), ..Default::default() });
+    // a league week still to play: as it was
+    assert!(season_left(&c));
+    season_over_words(&mut c, "semi");
+    assert!(c.events[0].args.get("off").is_none());
+    // every match night played, the semifinal lost
+    for n in c.nights.iter_mut().filter(|n| n.kind == "match") {
+        n.state = "done".into();
+    }
+    let s = c.league.as_mut().unwrap();
+    for f in s.fixtures.iter_mut() {
+        f.score = Some([13, 5]);
+    }
+    s.fixtures.push(super::super::league::Fixture { week: 9, stage: "semi".into(), a: me.clone(), b: "x".into(), score: Some([8, 13]), ..Default::default() });
+    assert!(!season_left(&c));
+    season_over_words(&mut c, "semi");
+    assert_eq!(c.events[0].args.get("off"), Some(&json!(true)));
+    // a semifinal won: the final is still to come
+    let s = c.league.as_mut().unwrap();
+    s.fixtures.last_mut().unwrap().score = Some([13, 8]);
+    assert!(season_left(&c));
+}
+
+/// C-024: a Locker room answer that spends the fund is a line in the fund's ledger, with its words
+#[test]
+fn fund_answers_are_in_the_ledger() {
+    let mut c = new_career("c-ledger", "cstrike", 1);
+    let k = story::choices("dues").iter().position(|x| x.fund < 0).expect("dues has a spend");
+    let spend = story::choices("dues")[k].fund;
+    c.events.push(Event { id: "dues".into(), who: "leek".into(), chan: "#clan".into(), ..Default::default() });
+    let before = c.fund;
+    story::answer(&mut c, 0, k).unwrap();
+    assert_eq!(c.fund, before + spend);
+    let l = c.extra["ledger"].as_array().unwrap().last().unwrap().clone();
+    assert_eq!(l["lines"][0]["key"], "more.money.locker", "{l}");
+    assert_eq!(l["lines"][0]["amount"], json!(spend));
+    assert_eq!(l["lines"][0]["label"], json!(format!("{}.choices.{k}.label", story::ekey("dues"))));
+    assert_eq!(l["fund"], json!(c.fund));
 }

@@ -162,11 +162,13 @@ export function useReplay() {
   const toast = useToast();
   const { run, busy } = useActions();
   const go = useNav((s) => s.go);
-  const open = (key: string, file: string, at?: number) =>
+  /** `title`: the line under Replay's title (your night: "Your night against …"); a Career match otherwise */
+  const open = (key: string, file: string, at?: number, title?: string) =>
     run(`career:replay:${key}`, async () => {
       const r = await getJson<{ recordings?: { id: string; file: string }[] }>("/api/tools/recordings").catch(() => null);
       const rid = r?.recordings?.find((x) => x.file === file || x.file.endsWith(`/${file}`) || x.file.endsWith(`\\${file}`))?.id;
       if (!rid) return toast(t("result.noRecordingNow"), true);
+      useTools.getState().setCareerReplay({ id: rid, title: title ?? t("result.replayCareer") });
       go("tools", at === undefined ? `replay:${rid}` : `replay:${rid}@${at.toFixed(1)}`);
     }, t("result.opening"));
   /** a list of moments (Career highlights) as Replay's playlist, opened at the first one */
@@ -176,6 +178,7 @@ export function useReplay() {
       const rid = r?.recordings?.find((x) => x.file === file || x.file.endsWith(`/${file}`) || x.file.endsWith(`\\${file}`))?.id;
       if (!rid || !clips.length) return toast(t("result.noRecordingNow"), true);
       useTools.getState().setPlaylist({ id: rid, title, clips });
+      useTools.getState().setCareerReplay({ id: rid, title: t("result.replayYours", { title }) });
       go("tools", `replay:${rid}@${clips[0].t.toFixed(1)}`);
     }, t("result.opening"));
   return { open, openList, opening: (key: string) => busy(`career:replay:${key}`) };

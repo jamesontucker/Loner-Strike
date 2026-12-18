@@ -116,7 +116,8 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
           <>
             <OverlayKeySetting o={o} />
             {sw("borderless", tr("career:overlay2.borderless"), tr("career:overlay2.borderlessSub"))}
-            {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeySub"))}
+            {/* (U-093: it takes the overlay key's place, so it says so) */}
+            {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeyNote", { key: keyLabel(o.ovs?.key ?? "f9") }))}
           </>
         ) : (
           <p className="muted">{t("overlay.onComputer")}</p>
@@ -147,7 +148,8 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
             )}
           </div>
         )}
-        <p className="muted small-note">{t("overlay.moved")}</p>
+        {/* (U-092: only when What it looks like is there, which needs a career) */}
+        {hasCareer && <p className="muted small-note">{t("overlay.moved")}</p>}
       </div>
     </>
   );
@@ -167,6 +169,8 @@ function OverlayKeySetting({ o }: { o: ReturnType<typeof useOverlaySettings> }) 
         <p className="muted" aria-live="polite">
           {saving ? <><span className="spinner" aria-hidden="true" /> {tr("career:overlay2.saving")}</> : v?.key_on && v.conflict ? <span className="warn-text">{t("overlay.keyTaken", { key, cmd: v.conflict })}</span> : t(v?.key_on === false ? "overlay.keyOff" : "overlay.keyNote", { key })}
         </p>
+        {/* (U-093: with the in-game menu on, this key opens the menu, not the overlay) */}
+        {!saving && v?.key_on && v.menu && !v.conflict && <p className="muted overlay-key-menu">{t("overlay.keyMenu")}</p>}
       </div>
       <div className="row nowrap overlay-key-pick">
         <select aria-label={t("overlay.keyPick")} value={v?.key ?? "f9"} disabled={!v || saving || !v.key_on} onChange={(e) => o.setKey(e.target.value)}>

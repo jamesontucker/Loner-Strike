@@ -718,7 +718,6 @@
     "readEntityClasses": "Odczytano z niego klasy encji: {{count}}.",
     "showing500OfNarrow": "Pokazano 500 z {{count}}. Zawęź wyszukiwanie, aby zobaczyć resztę.",
     "turnsRoundTheMiddle": "Obraca wokół środka zaznaczenia. Z obraca jak kompas; obrót i przesunięcie razem dają kręte schody.",
-    "sunNoneYetOne": "Słońce (jeszcze go nie ma: zostanie dodane)",
     "pickN": "Zaznacz {{n}}",
     "pickName": "Zaznacz {{name}}",
     "removeName": "Usuń {{name}}"

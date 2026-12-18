@@ -2,10 +2,10 @@
 // (a card like Career's custom player, with a kind of person and a few traits).
 import { useState } from "react";
 import { useActions } from "../../api";
-import { tr, useT } from "../../i18n";
+import { serverText, tr, useT } from "../../i18n";
 import { BusyButton, Info, useConfirm, useToast } from "../../ui";
 import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS, useBotFriends, useFriendsPost, when, type BotFriend, type Card } from "./api";
-import { TRAIT_WORDS, word } from "../tools/people/words";
+import { archLabel, TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
 import { MemoryLink } from "../botmemory/MemoryLink";
 import { RemembersYou } from "../botmemory/Detail";
@@ -60,7 +60,7 @@ function FriendCard({ f }: { f: BotFriend }) {
         <h4>{f.card.name}</h4>
         <span className="muted">{t(`kinds.${f.kind}`)}</span>
       </div>
-      <p className="muted">{t(`pos.${f.card.pos}`)} · {f.card.gun}{f.card.arch ? ` · ${f.card.arch.replace(/_/g, " ")}` : ""}</p>
+      <p className="muted">{t(`pos.${f.card.pos}`)} · {f.card.gun}{f.card.arch ? ` · ${archLabel(f.card.arch)}` : ""}</p>
       <div className="bf-stats">
         {[...SKILLS, "aggression" as const].map((k) => <span key={k}>{t(`stats.${k}`)} <b>{f.card.stats[k]}</b></span>)}
       </div>
@@ -140,7 +140,7 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
         <label><span>{t("make.arch")}</span>
           <select aria-label={t("make.arch")} value={arch} onChange={(e) => setArch(e.target.value)}>
             <option value="">{t("make.archNone")}</option>
-            {archetypes.map((a) => <option key={a} value={a}>{a.replace(/_/g, " ")}</option>)}
+            {archetypes.map((a) => <option key={a} value={a}>{archLabel(a)}</option>)}
           </select>
         </label>
         <label><span>{t("make.pos")}</span>
@@ -193,7 +193,17 @@ export function PeopleFriends({ archetypes, catalog }: { archetypes: string[]; c
   const { run, busy } = useActions();
   const [making, setMaking] = useState(false);
   const v = q.data;
-  if (!v || !Array.isArray(v.friends)) return <p className="muted">{q.isError ? t("errors.unreachable") : <span className="spinner" aria-hidden="true" />}</p>;
+  if (!v && !q.isError) return <p className="muted" aria-live="polite"><span className="spinner" aria-hidden="true" />{t("people.loading")}</p>;
+  // (no answer, or one without the list: an app error says what it was, and Retry asks again)
+  if (!v || !Array.isArray(v.friends)) {
+    const why = (v && serverText(v)) || t("errors.unreachable");
+    return (
+      <p className="muted" role="alert">
+        {why}{" "}
+        <BusyButton className="btn small" busy={q.isFetching} label={tr("common:retry")} busyLabel={t("people.loading")} onClick={() => void q.refetch()} />
+      </p>
+    );
+  }
   const full = v.friends.length >= v.max;
   const doImport = (text: string) =>
     run("botfriends:import", async () => {

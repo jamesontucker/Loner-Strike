@@ -6,7 +6,7 @@
 // the panel floats instead.
 
 import { holdPointer } from "../common/pointerHold";
-import { Component, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Component, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { create } from "zustand";
 import { dropChanges, resolveDrop, targetBoxes, type AreaKey, type Box, type Drop, type Geometry } from "./dockDrag";
 import { createPortal } from "react-dom";
@@ -36,27 +36,147 @@ class PanelBoundary extends Component<{ title: string; children: ReactNode }, { 
   }
 }
 
-/** The editor's grid columns for the open side areas (MapEditor's `editor-main`). */
-export function useDockColumns(): CSSProperties {
+// ---- fitting the sides around the view (2.0) ----
+// The view keeps at least MIN_VIEW px. The sides give way first (in proportion, down to their
+// floors); when that still leaves the view too narrow (the 820x600 smallest window, a half-screen
+// window, the app's side bar open) a side folds to a strip of its tabs, the left first: a tab opens
+// its panel over the view (a click in the view, Esc or the tab again closes it). Measured from the
+// editor's own middle column (MapEditor's `.editor-main`), not the window: the app's side bar and
+// Focus change how much of the window it gets.
+const MIN_VIEW = 380;
+const STRIP = 30;
+const FLOOR = { left: 170, right: 200 };
+type Side = "left" | "right";
+type Peek = { side: Side; area: AreaId };
+const useFit = create<{ main: number; rail: number; gap: number; peek: Peek | null }>(() => ({ main: 0, rail: 0, gap: 10, peek: null }));
+const setPeek = (peek: Peek | null) => useFit.setState({ peek });
+
+export type DockFit = { lw: number; rw: number; foldLeft: boolean; foldRight: boolean };
+/** The sides' widths and which fold, for `avail` px beside the tool rail (pure). */
+export function fitDock(avail: number, gap: number, left: boolean, right: boolean, lw: number, rw: number): DockFit {
+  const states: [boolean, boolean][] = [[false, false]];
+  if (left) states.push([true, false]);
+  if (right) states.push([left, true]);
+  let out: DockFit = { lw, rw, foldLeft: false, foldRight: false };
+  for (const [foldLeft, foldRight] of states) {
+    const openL = left && !foldLeft;
+    const openR = right && !foldRight;
+    // (one gap between each two columns: rail | left | view | right)
+    const fixed = (left ? gap + (foldLeft ? STRIP : 0) : 0) + (right ? gap + (foldRight ? STRIP : 0) : 0) + gap;
+    const room = avail - fixed - MIN_VIEW;
+    const want = (openL ? lw : 0) + (openR ? rw : 0);
+    let l = lw;
+    let r = rw;
+    if (want > room && want > 0) {
+      const k = Math.max(room, 0) / want;
+      l = Math.max(FLOOR.left, Math.round(lw * k));
+      r = Math.max(FLOOR.right, Math.round(rw * k));
+    }
+    out = { lw: l, rw: r, foldLeft, foldRight };
+    const view = avail - fixed - (openL ? l : 0) - (openR ? r : 0);
+    if (view >= MIN_VIEW) break;
+  }
+  return out;
+}
+
+function useDockFit(): DockFit & { left: boolean; right: boolean } {
   const left = useDock((s) => s.areas.left.tabs.length > 0);
   const right = useDock((s) => s.areas.right.tabs.length + s.areas.right2.tabs.length > 0);
-  let lw = useDock((s) => s.sizes.left);
-  let rw = useDock((s) => s.sizes.right);
-  // the view keeps at least ~380 px: on a narrow window the sides give way (in proportion)
-  const [width, setWidth] = useState(() => window.innerWidth);
-  useEffect(() => {
-    const on = () => setWidth(window.innerWidth);
-    window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
+  const lw = useDock((s) => s.sizes.left);
+  const rw = useDock((s) => s.sizes.right);
+  const main = useFit((s) => s.main);
+  const rail = useFit((s) => s.rail);
+  const gap = useFit((s) => s.gap);
+  // (before the first measure: the window less the app's side bar, about)
+  const avail = main > 0 ? main - rail : window.innerWidth - 110 - 66;
+  return { ...fitDock(avail, gap, left, right, lw, rw), left, right };
+}
+
+/** The editor's grid columns for the open side areas (MapEditor's `editor-main`). */
+export function useDockColumns(): CSSProperties {
+  const f = useDockFit();
+  // the middle column's width, as it changes (the window, the app's side bar, Focus)
+  useLayoutEffect(() => {
+    const main = document.querySelector<HTMLElement>(".editor-page .editor-main");
+    if (!main) return;
+    const measure = () => {
+      const rail = main.querySelector<HTMLElement>(".editor-tools");
+      const gap = parseFloat(getComputedStyle(main).columnGap);
+      useFit.setState({ main: main.clientWidth, rail: rail ? rail.getBoundingClientRect().width : 66, gap: Number.isFinite(gap) ? gap : 10 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(main);
+    return () => ro.disconnect();
   }, []);
-  const room = Math.max(0, width - 110 - 380);
-  const want = (left ? lw : 0) + (right ? rw : 0);
-  if (want > room && want > 0) {
-    const k = Math.max(room, 0) / want;
-    lw = Math.max(170, Math.round(lw * k));
-    rw = Math.max(200, Math.round(rw * k));
-  }
-  return { gridTemplateColumns: `auto ${left ? `${lw}px ` : ""}minmax(0, 1fr)${right ? ` ${rw}px` : ""}` };
+  const col = (open: boolean, fold: boolean, w: number) => (open ? `${fold ? STRIP : w}px` : "");
+  return { gridTemplateColumns: ["auto", col(f.left, f.foldLeft, f.lw), "minmax(0, 1fr)", col(f.right, f.foldRight, f.rw)].filter(Boolean).join(" ") };
+}
+
+/** A side folded to its tabs (the window is too narrow for it beside the view): a tab opens its
+ *  panel over the view. */
+function FoldedSide({ side, width }: { side: Side; width: number }) {
+  const areas = useDock((s) => s.areas);
+  const peek = useFit((s) => (s.peek?.side === side ? s.peek : null));
+  const main = useFit((s) => s.main);
+  const own: AreaId[] = side === "left" ? ["left"] : ["right", "right2"];
+  // closes when the side unfolds (a wider window) or goes away
+  useEffect(() => () => {
+    if (useFit.getState().peek?.side === side) setPeek(null);
+  }, [side]);
+  // a panel asked for elsewhere (View > Panels, a link, "Map properties…" in Inspect's place) opens
+  // over the view: showPanel makes its area anew with the same tabs
+  useEffect(
+    () =>
+      useDock.subscribe((s, was) => {
+        for (const a of own) {
+          if (s.areas[a] !== was.areas[a] && s.areas[a].tabs === was.areas[a].tabs && s.areas[a].active && !useDock.getState().dragging) setPeek({ side, area: a });
+        }
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [side],
+  );
+  // a click in the view or Esc closes it
+  useEffect(() => {
+    if (!peek) return;
+    const away = (e: PointerEvent) => (e.target as Element | null)?.closest?.(".tools-canvas") && setPeek(null);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setPeek(null);
+    window.addEventListener("pointerdown", away, true);
+    window.addEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("pointerdown", away, true);
+      window.removeEventListener("keydown", esc);
+    };
+  }, [peek]);
+  const open = (a: AreaId, id: string) => {
+    if (peek?.area === a && areas[a].active === id) return setPeek(null);
+    useDock.getState().set({ areas: { ...areas, [a]: { ...areas[a], active: id } } });
+    setPeek({ side, area: a });
+  };
+  return (
+    <aside className={`ed-dock-area ed-dock-side ${side} ed-dock-folded`}>
+      <div className="ed-dock-strip" role="tablist" aria-orientation="vertical" aria-label={tr("editor:dock.foldedPanels")}>
+        {own.flatMap((a) =>
+          areas[a].tabs.map((id) => {
+            const p = panelById(id);
+            if (!p) return null;
+            const name = p.label?.() ?? p.title;
+            const on = peek?.area === a && areas[a].active === id;
+            return (
+              <button key={id} type="button" role="tab" aria-selected={on} className={p.bad?.() ? "editor-tab-bad" : undefined} title={tr("editor:dock.foldedTab", { name })} onClick={() => open(a, id)}>
+                {name}
+              </button>
+            );
+          }),
+        )}
+      </div>
+      {peek && (
+        <div className={`ed-dock-peek ${side}`} style={{ width: Math.max(220, Math.min(width, main - STRIP - 140)) }}>
+          <Stack area={peek.area} />
+        </div>
+      )}
+    </aside>
+  );
 }
 
 /** Folds the bottom panels to their tab strip, or opens them (remembered). */
@@ -296,7 +416,9 @@ export function DockArea({ side }: { side: "left" | "right" | "bottom" }) {
   const folded = useDock((s) => !!s.bottomFolded);
   const resize = useResize(side, side === "left" ? 1 : -1);
   const box = useRef<HTMLDivElement>(null);
+  const fit = useDockFit();
   if (!has) return null;
+  if (side !== "bottom" && (side === "left" ? fit.foldLeft : fit.foldRight)) return <FoldedSide side={side} width={side === "left" ? useDock.getState().sizes.left : useDock.getState().sizes.right} />;
   if (side === "bottom") {
     return (
       <div className={`ed-dock-area ed-dock-bottom-area${folded ? " folded" : ""}`} style={folded ? undefined : { height: bottomH }}>

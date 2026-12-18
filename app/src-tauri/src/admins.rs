@@ -8,6 +8,9 @@
 //!   link go to <data>/vip.cfg, which gm_vip.amxx runs.
 //!   Donations happen outside the app (Ko-fi, PayPal...); the host grants VIP here.
 //! - Bans are the engine's own: banned.cfg (banid) and listip.cfg (addip) in the game folder.
+//!   The engine keeps a ban for a set time only in memory, so the app keeps those in
+//!   <data>/timed_bans.json and puts them back after a restart, an update or a crash
+//!   (keep_timed_bans).
 //!
 //! Everything sent to the game is built from validated SteamIDs / IPs and fixed words.
 
@@ -600,6 +603,12 @@ pub struct Ban {
     /// "id" (SteamID, banned.cfg) or "ip" (listip.cfg)
     pub kind: &'static str,
     pub value: String,
+    /// a ban for a set time: whole minutes left (None: for good)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub left: Option<u32>,
+    /// a ban for a set time: who made it (a helper's name; empty: this app's owner)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub by: String,
 }
 
 fn ban_file(kind: &str) -> &'static str {
@@ -615,7 +624,7 @@ pub fn parse_bans(text: &str, kind: &'static str) -> Vec<Ban> {
             (t.len() >= 3 && t[0].eq_ignore_ascii_case(word)).then(|| t[2].to_string())
         })
         .filter(|v| if kind == "ip" { v.parse::<Ipv4Addr>().is_ok() } else { valid_playerid(v) })
-        .map(|value| Ban { kind, value })
+        .map(|value| Ban { kind, value, left: None, by: String::new() })
         .collect()
 }
 
@@ -662,6 +671,160 @@ fn edit_ban_file(g: &Game, kind: &str, f: impl FnOnce(&str) -> String) -> Result
         crate::sys::write_latin1(&path, &new).map_err(|e| crate::i18n::Msg::new("admins.couldntWrite", "Couldn't write {{kind}} ({{reason}}).").arg("kind", &(ban_file(kind))).arg("reason", &e).en())?;
     }
     Ok(())
+}
+
+// ---- bans for a set time (U-036) ----------------------------------------------------------
+//
+// "banid 10080 STEAM_..." lives only in the running game: a restart (the daily one too), an
+// update or a crash forgot it, and the griefer walked back in. The app keeps each one with its
+// end time and puts it back whenever the game is up without it.
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct TimedBan {
+    pub id: String,
+    /// when it ends (unix seconds)
+    pub until: i64,
+    /// who made it: a helper's name (shared control); empty: this app's owner
+    #[serde(default)]
+    pub by: String,
+}
+
+const TIMED_FILE: &str = "timed_bans.json";
+
+fn now_unix() -> i64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0)
+}
+
+fn load_timed(data: &Path) -> Vec<TimedBan> {
+    let list: Vec<TimedBan> = std::fs::read_to_string(data.join(TIMED_FILE)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+    // (only what the app would write: these go into console commands)
+    list.into_iter().filter(|b| valid_playerid(&b.id)).collect()
+}
+
+fn save_timed(data: &Path, list: &[TimedBan]) -> Result<(), String> {
+    let path = data.join(TIMED_FILE);
+    if list.is_empty() {
+        return match std::fs::remove_file(&path) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+            _ => Ok(()),
+        };
+    }
+    std::fs::create_dir_all(data).map_err(|e| e.to_string())?;
+    let text = serde_json::to_string_pretty(list).map_err(|e| e.to_string())?;
+    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("admins.couldntWrite", "Couldn't write {{kind}} ({{reason}}).").arg("kind", &TIMED_FILE).arg("reason", &e).en())
+}
+
+/// Whole minutes left, rounded up (a ban never ends early), at least 1.
+pub fn minutes_left(until: i64, now: i64) -> u32 {
+    ((until - now).max(1) + 59).div_euclid(60).min(525_600) as u32
+}
+
+/// The ones still running.
+pub fn live_timed(mut list: Vec<TimedBan>, now: i64) -> Vec<TimedBan> {
+    list.retain(|b| b.until > now);
+    list
+}
+
+/// The list with `id` banned `minutes` from now (an earlier ban of theirs replaced).
+pub fn with_timed(list: Vec<TimedBan>, id: &str, minutes: u32, by: &str, now: i64) -> Vec<TimedBan> {
+    let mut list = live_timed(list, now);
+    list.retain(|b| b.id != id);
+    list.push(TimedBan { id: id.to_string(), until: now + minutes as i64 * 60, by: by.to_string() });
+    list
+}
+
+/// The IDs in the game's answer to listid ("1 STEAM_0:1:2 : 10080.000 min").
+pub fn listed_ids(reply: &str) -> std::collections::HashSet<String> {
+    reply.split_whitespace().map(str::to_uppercase).filter(|w| valid_playerid(w)).collect()
+}
+
+/// What puts the timed bans the game doesn't have back: "banid <minutes left> <id> kick" (kick:
+/// someone who got in before it was back). A ban for good wins: never turned into a timed one.
+pub fn reapply_lines(live: &[TimedBan], listed: &std::collections::HashSet<String>, for_good: &[String], now: i64) -> Vec<String> {
+    live.iter()
+        .filter(|b| b.until > now && !listed.contains(&b.id) && !for_good.contains(&b.id))
+        .map(|b| format!("banid {} {} kick", minutes_left(b.until, now), b.id))
+        .collect()
+}
+
+/// Every ban, the ones for a set time with the minutes left.
+fn all_bans(g: &Game) -> Result<Vec<Ban>, String> {
+    let mut bans = read_bans(g)?;
+    let now = now_unix();
+    for t in live_timed(load_timed(&g.data), now) {
+        if !bans.iter().any(|b| b.kind == "id" && b.value == t.id) {
+            bans.push(Ban { kind: "id", value: t.id, left: Some(minutes_left(t.until, now)), by: t.by });
+        }
+    }
+    Ok(bans)
+}
+
+/// Puts this game's timed bans back if it's up without them (asked with listid). The number sent.
+pub(crate) fn reapply_timed_bans(g: &Game) -> Result<usize, String> {
+    let now = now_unix();
+    let live = {
+        // (only the file under the lock: the game is asked after, so the Admins page isn't held up
+        // by a slow console, as one on another machine over SSH can be)
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let all = load_timed(&g.data);
+        let live = live_timed(all.clone(), now);
+        if live != all {
+            save_timed(&g.data, &live)?;
+        }
+        live
+    };
+    if live.is_empty() {
+        return Ok(0);
+    }
+    let reply = match g.rcon.send("listid") {
+        Ok(r) => r,
+        Err(RconError::Offline) => return Ok(0),
+        Err(e) => return Err(format!("{e:?}")),
+    };
+    let listed = listed_ids(&reply);
+    if live.iter().all(|b| listed.contains(&b.id)) {
+        return Ok(0);
+    }
+    let for_good: Vec<String> = read_bans(g)?.into_iter().filter(|b| b.kind == "id").map(|b| b.value).collect();
+    // (one lifted meanwhile stays lifted)
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let kept = load_timed(&g.data);
+    let still: Vec<TimedBan> = live.into_iter().filter(|b| kept.iter().any(|k| k.id == b.id)).collect();
+    let lines = reapply_lines(&still, &listed, &for_good, now);
+    for l in &lines {
+        tell_game(g, l)?;
+    }
+    Ok(lines.len())
+}
+
+/// While the app is open: every game with bans for a set time (the player's own and each server)
+/// gets them back after a restart, the daily restart, an update or a crash. Servers on this
+/// computer are asked every 15 seconds, ones on another machine (over SSH) once a minute.
+pub fn keep_timed_bans(st: Shared) {
+    static STARTED: std::sync::Once = std::sync::Once::new();
+    STARTED.call_once(|| {
+        std::thread::spawn(move || {
+            let mut tick: u64 = 0;
+            loop {
+                std::thread::sleep(std::time::Duration::from_secs(15));
+                tick += 1;
+                let mut games: Vec<std::sync::Arc<Game>> = st.local_game().into_iter().collect();
+                for e in crate::servers::load().into_iter().filter(|e| e.ready) {
+                    if e.remote.is_some() && tick % 4 != 0 {
+                        continue;
+                    }
+                    games.extend(crate::servers::game_for(&e.id, || None));
+                }
+                for g in games.iter().filter(|g| g.data.join(TIMED_FILE).is_file()) {
+                    match reapply_timed_bans(g) {
+                        Ok(0) => {}
+                        Ok(n) => eprintln!("bans: {n} ban(s) for a set time put back in {}", g.dir.display()),
+                        Err(why) => crate::diagnostics::log_error("timed bans", &why),
+                    }
+                }
+            }
+        });
+    });
 }
 
 // ---- API ------------------------------------------------------------------------------
@@ -756,7 +919,7 @@ fn listing(g: &Game) -> Value {
             v
         })
         .collect();
-    json!({"people": people, "donate": a.donate, "perks": a.perks, "abilities": a.abilities, "bans": read_bans(g).unwrap_or_default(), "today": today,
+    json!({"people": people, "donate": a.donate, "perks": a.perks, "abilities": a.abilities, "bans": all_bans(g).unwrap_or_default(), "today": today,
            "users_ini": g.dir.join("addons/amxmodx/configs").is_dir(), "seen": seen_of(g)})
 }
 
@@ -795,7 +958,7 @@ async fn api_bans(State(st): State<Shared>, helper: Option<axum::Extension<crate
     let helper = helper.is_some();
     answer(
         with_game(&st, move |g| {
-            let bans: Vec<Ban> = read_bans(g)?.into_iter().filter(|b| !helper || b.kind != "ip").collect();
+            let bans: Vec<Ban> = all_bans(g)?.into_iter().filter(|b| !helper || b.kind != "ip").collect();
             Ok(json!({"bans": bans, "seen": seen_of(g), "today": today()}))
         })
         .await,
@@ -1049,6 +1212,7 @@ struct BanReq {
 
 async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<axum::Extension<crate::control::Helper>>, Json(req): Json<BanReq>) -> Reply {
     // someone helping run it (shared control) gets no copy of the owner's Admins list
+    let by = helper.as_ref().map(|h| h.0 .0.name.clone()).unwrap_or_default();
     let helper = helper.is_some();
     if !from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
@@ -1061,12 +1225,23 @@ async fn api_ban(State(st): State<Shared>, headers: HeaderMap, helper: Option<ax
     answer(
         with_game(&st, move |g| {
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
-            let online = tell_game(g, &format!("banid {minutes} {id} kick"))?;
             if minutes > 0 {
-                if !online {
-                    return Err(crate::i18n::Msg::new("admins.bansForASetTime", "Bans for a set time need the game running. A permanent ban works any time.").en().into());
+                // (sent as a timed one, the game would shorten a ban for good)
+                if read_bans(g)?.iter().any(|b| b.kind == "id" && b.value == id) {
+                    return Err(crate::i18n::Msg::new("admins.alreadyBannedForGood", "They're already banned for good. Unban them first to ban them for a set time.").en().into());
                 }
+                // kept here too: the game forgets it at a restart (keep_timed_bans puts it back),
+                // and a game that isn't running gets it when it starts
+                let list = with_timed(load_timed(&g.data), &id, minutes, &by, now_unix());
+                save_timed(&g.data, &list)?;
+                tell_game(g, &format!("banid {minutes} {id} kick"))?;
             } else {
+                tell_game(g, &format!("banid 0 {id} kick"))?;
+                // for good now: a timed one of theirs is over
+                let list = load_timed(&g.data);
+                if list.iter().any(|b| b.id == id) {
+                    save_timed(&g.data, &list.into_iter().filter(|b| b.id != id).collect::<Vec<_>>())?;
+                }
                 // saved by hand instead of "writeid", which would overwrite bans the game hasn't loaded
                 edit_ban_file(g, "id", |t| {
                     if parse_bans(t, "id").iter().any(|b| b.value == id) {
@@ -1105,6 +1280,11 @@ async fn api_unban(State(st): State<Shared>, headers: HeaderMap, helper: Option<
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
             tell_game(g, &format!("{} {value}", if kind == "ip" { "removeip" } else { "removeid" }))?;
             edit_ban_file(g, kind, |t| remove_ban_line(t, &value))?;
+            // a ban for a set time: not put back any more
+            let list = load_timed(&g.data);
+            if kind == "id" && list.iter().any(|b| b.id == value) {
+                save_timed(&g.data, &list.into_iter().filter(|b| b.id != value).collect::<Vec<_>>())?;
+            }
             Ok(if helper { json!({"ok": true}) } else { listing(g) })
         })
         .await,
@@ -1325,6 +1505,64 @@ pub(crate) fn copy_bans(from: &Game, to: &Game) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn timed_bans_outlast_a_restart() {
+        let now = 1_000_000;
+        // a week's ban, replaced by a new one for the same player; one that ran out goes
+        let list = vec![TimedBan { id: "STEAM_0:1:9".into(), until: now - 1, by: String::new() }];
+        let list = with_timed(list, "STEAM_0:1:5", 10080, "", now);
+        let list = with_timed(list, "STEAM_0:1:5", 60, "Ann", now);
+        assert_eq!(list, vec![TimedBan { id: "STEAM_0:1:5".into(), until: now + 3600, by: "Ann".into() }]);
+        // minutes left round up: never ends early
+        assert_eq!(minutes_left(now + 3600, now), 60);
+        assert_eq!(minutes_left(now + 3599, now), 60);
+        assert_eq!(minutes_left(now + 61, now), 2);
+        assert_eq!(minutes_left(now + 1, now), 1);
+        assert_eq!(minutes_left(now - 5, now), 1);
+        // the game came back from a restart without it: put back with the time left, and kicked
+        // if they got in first; one it still has (or a ban for good) isn't sent
+        let live = vec![
+            TimedBan { id: "STEAM_0:1:5".into(), until: now + 600, by: String::new() },
+            TimedBan { id: "STEAM_0:0:7".into(), until: now + 6000, by: String::new() },
+            TimedBan { id: "VALVE_1:0:8".into(), until: now + 90, by: String::new() },
+        ];
+        let listed = listed_ids("UserID filter list: 1 entries\n1 STEAM_0:0:7 : 100.000 min\n");
+        assert_eq!(reapply_lines(&live, &listed, &["VALVE_1:0:8".into()], now), vec!["banid 10 STEAM_0:1:5 kick"]);
+        assert!(listed_ids("UserID filter list: empty\n").is_empty());
+        assert_eq!(reapply_lines(&live, &listed_ids(""), &[], now + 300), vec!["banid 5 STEAM_0:1:5 kick", "banid 95 STEAM_0:0:7 kick"], "the one that ran out isn't sent");
+    }
+
+    #[test]
+    fn timed_bans_are_kept_and_listed() {
+        let dir = std::env::temp_dir().join(format!("ls-timedbans-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let data = dir.join("cstrike/addons/amxmodx/data/gamemodes");
+        assert!(load_timed(&data).is_empty(), "no file: none");
+        let now = now_unix();
+        let list = with_timed(Vec::new(), "STEAM_0:1:5", 10080, "Ann", now);
+        save_timed(&data, &list).unwrap();
+        assert_eq!(load_timed(&data), list);
+        // (only what the app writes goes into console commands)
+        std::fs::write(data.join(TIMED_FILE), r#"[{"id":"STEAM_0:1:5;quit","until":9999999999},{"id":"STEAM_0:1:6","until":9999999999}]"#).unwrap();
+        assert_eq!(load_timed(&data).iter().map(|b| b.id.as_str()).collect::<Vec<_>>(), ["STEAM_0:1:6"]);
+        save_timed(&data, &[]).unwrap();
+        assert!(!data.join(TIMED_FILE).exists(), "the last one lifted: no file");
+        save_timed(&data, &[]).unwrap();
+        // listed with the time left and who, next to the bans for good (a game folder with neither ban file)
+        let g = Game::with_app_dir(&dir, "cstrike", &dir.join("app"));
+        let gdata = g.data.clone();
+        save_timed(&gdata, &with_timed(Vec::new(), "STEAM_0:1:5", 90, "Ann", now)).unwrap();
+        let bans = all_bans(&g).unwrap();
+        assert_eq!(bans, vec![Ban { kind: "id", value: "STEAM_0:1:5".into(), left: Some(90), by: "Ann".into() }]);
+        let v = serde_json::to_value(&bans[0]).unwrap();
+        assert_eq!(v, json!({"kind": "id", "value": "STEAM_0:1:5", "left": 90, "by": "Ann"}));
+        // a ban for good of the same player wins
+        std::fs::write(dir.join("cstrike/banned.cfg"), "banid 0.0 STEAM_0:1:5\r\n").unwrap();
+        let bans = all_bans(&g).unwrap();
+        assert_eq!(serde_json::to_value(&bans).unwrap(), json!([{"kind": "id", "value": "STEAM_0:1:5"}]));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn player_ids_for_moderation() {

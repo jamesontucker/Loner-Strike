@@ -2,17 +2,21 @@
 // added, edited and removed with pickers instead of the ini syntax; Loner-Strike's lines turned off
 // (never edited: an update replaces them; "Edit a copy" turns one off and starts one of their own).
 // Per language, like the translated bot chat files. Saved into botchat-user.ini (tools/botchat.rs).
+// Unsaved work stays: the file is read once (not again when the window comes back), fresh data
+// that arrives while there are edits waits behind a "changed since" note, and leaving asks first
+// (useDirty, with Save and leave).
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
-import { Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Banner, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading } from "../common";
 import { errorText, useBusy } from "../common/api";
 import { fmtLanguage, serverText, Trans, useLang } from "../../../i18n";
-import { useNav } from "../../../store";
+import { useDirty, useSaveOnQuit } from "../../../store";
+import { useLeaveFor } from "../common/shell";
 import { chatStatus, checkChat, restoreChat, saveChat, tokens, type Mine, type MyLine, type Problem, type Section, type Status } from "./botchatApi";
-import { explainAll, sectionGroup, sectionLabel, tc, type Ctx } from "./chatWords";
+import { explainAll, sectionGroup, sectionLabel, splitReply, tc, type Ctx } from "./chatWords";
 import { LineEditor } from "./LineEditor";
 import "./botchat.css";
 import "../people/people.css";
@@ -35,6 +39,17 @@ function ProblemList({ list }: { list: Problem[] }) {
   );
 }
 
+/** A line as bots type it; a trailing ">tag" said as the reply it asks for, in plain words */
+function LineText({ text }: { text: string }) {
+  const r = splitReply(text);
+  return (
+    <span className="bc-line-text">
+      {r.text}
+      {r.reply && <span className="muted bc-reply"> ({tc("asksReply")}: {r.reply})</span>}
+    </span>
+  );
+}
+
 export default function BotChat() {
   const toast = useToast();
   const ask = useConfirm();
@@ -42,9 +57,11 @@ export default function BotChat() {
   const appLang = useLang((s) => s.lang);
   const [lang, setLang] = useState<string | null>(null);
   const want = lang ?? appLang;
-  const status = useQuery({ queryKey: ["tools", "botchat", want], queryFn: ({ signal }) => chatStatus(want, signal), retry: (n, e) => n < 1 && !String(e).includes("Bots don't type") });
+  // (read once: a window coming back to the front doesn't read it again; saves here and in Bot
+  // people refresh it)
+  const status = useQuery({ queryKey: ["tools", "botchat", want], queryFn: ({ signal }) => chatStatus(want, signal), retry: (n, e) => n < 1 && !String(e).includes("Bots don't type"), staleTime: Infinity, refetchOnWindowFocus: false });
   // (the app's language when bots type in it; else English)
-  const english = useQuery({ queryKey: ["tools", "botchat", "en"], queryFn: ({ signal }) => chatStatus("en", signal), enabled: status.isError && lang === null });
+  const english = useQuery({ queryKey: ["tools", "botchat", "en"], queryFn: ({ signal }) => chatStatus("en", signal), enabled: status.isError && lang === null, staleTime: Infinity, refetchOnWindowFocus: false });
   const st: Status | undefined = status.data ?? (lang === null ? english.data : undefined);
   const [mine, setMine] = useState<Mine>(EMPTY);
   const [saved, setSaved] = useState<Mine>(EMPTY);
@@ -52,21 +69,46 @@ export default function BotChat() {
   const [sel, setSel] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  // (the line being edited is found by itself, not by where it was: other lines can't move under it)
   const [editing, setEditing] = useState<{ index: number | null; line: MyLine; copyOf?: string } | null>(null);
   const [more, setMore] = useState(false);
   const { working, run } = useBusy();
+  /** the file the page's edits started from (its language and game) */
+  const base = useRef<{ lang: string; game: string } | null>(null);
+  /** the next answer is this page's own save or put back (or Reset to default): taken as it is */
+  const take = useRef(false);
+  /** the file changed while there were edits here: shown, not loaded over them */
+  const [onDisk, setOnDisk] = useState<Status | null>(null);
 
   const reset = (s: Status) => {
+    base.current = { lang: s.lang, game: s.game };
     setMine(clone(s.mine));
     setSaved(clone(s.mine));
     setProblems(s.problems);
     setEditing(null);
+    setOnDisk(null);
   };
-  useEffect(() => {
-    if (st) reset(st);
-  }, [st?.lang, status.dataUpdatedAt, english.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
-
   const dirty = JSON.stringify(mine) !== JSON.stringify(saved);
+  // a fresh start when the language or the game changes, or nothing here is unsaved; otherwise
+  // the edits stay and a note offers the new file
+  useEffect(() => {
+    if (!st) return;
+    const b = base.current;
+    if (take.current || !b || b.lang !== st.lang || b.game !== st.game || (!dirty && !editing)) {
+      take.current = false;
+      reset(st);
+    } else if (JSON.stringify(st.mine) !== JSON.stringify(saved)) setOnDisk(st);
+  }, [st?.lang, status.dataUpdatedAt, english.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const restored = () => (take.current = true);
+    window.addEventListener("ls-files-restored", restored);
+    return () => window.removeEventListener("ls-files-restored", restored);
+  }, []);
+  // (an open line editor counts: what's typed in it isn't one of your lines until Done)
+  useDirty("botchat", dirty || !!editing);
+  const saveRef = useRef<() => Promise<boolean>>(async () => false);
+  useSaveOnQuit("botchat", () => saveRef.current());
+  const leaveFor = useLeaveFor();
   // the whole file's problems, a moment after a change
   useEffect(() => {
     if (!st || !dirty) {
@@ -105,7 +147,7 @@ export default function BotChat() {
   if (!st) return <LoadError text={errorText(status.error ?? english.error, tc("couldntRead"))} onRetry={() => status.refetch()} />;
   if (!st.sections.length) return <Empty title={tc("noLines")} text={tc("noLinesText")} />;
 
-  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords };
+  const ctx: Ctx = { letters: st.letters, hobbyWords: st.hobbyWords, modes: st.modes };
   const cur = sections.find((s) => s.name === sel) ?? st.sections.find((s) => s.name === sel) ?? null;
   const myLines = mine.lines.map((l, i) => ({ l, i })).filter(({ l }) => l.section === sel);
   const errors = problems.filter((p) => p.error);
@@ -119,25 +161,43 @@ export default function BotChat() {
   const done = (l: MyLine) => {
     if (!editing) return;
     setMine((m) => {
-      const lines = editing.index === null ? [...m.lines, l] : m.lines.map((x, j) => (j === editing.index ? l : x));
+      const at = editing.index === null ? -1 : m.lines.indexOf(editing.line);
+      const lines = at < 0 ? [...m.lines, l] : m.lines.map((x, j) => (j === at ? l : x));
       const off = editing.copyOf && !m.off.some((o) => o.section === l.section && o.line === editing.copyOf) ? [...m.off, { section: l.section, line: editing.copyOf }] : m.off;
       return { ...m, lines, off };
     });
     setEditing(null);
   };
   const after = (r: { error?: string; message?: string; status?: Status }, fallback: string) => {
-    if (r.error) return toast(serverText(r), true);
+    if (r.error) {
+      toast(serverText(r), true);
+      return false;
+    }
     toast(r.message ? serverText(r, "message") : fallback);
+    take.current = true;
+    const now = r.status?.lang ?? st.lang;
     if (r.status) qc.setQueryData(["tools", "botchat", r.status.lang], r.status);
-    else qc.invalidateQueries({ queryKey: ["tools", "botchat"] });
+    // the other languages' copies (they show this file's hobby words) and Bot people's hobby words
+    // (Hobbies reads them from these files) are read again when next shown
+    void qc.invalidateQueries({ queryKey: ["tools", "botchat"], predicate: (q) => !r.status || q.queryKey[2] !== now });
+    void qc.invalidateQueries({ queryKey: ["tools", "people", "hobby-words"] });
+    return true;
   };
-  const save = () => run(tc("save.saving"), async () => after(await saveChat(st.lang, mine), tc("save.saved")));
+  const save = async () => (await run(tc("save.saving"), async () => after(await saveChat(st.lang, mine), tc("save.saved")))) === true;
+  // (Save and leave: a line still open in the editor isn't in the file yet, so that waits for Done)
+  saveRef.current = async () => {
+    if (editing) {
+      toast(tc("save.finishLine"), true);
+      return false;
+    }
+    return save();
+  };
   const putBack = async () => {
     if (!(await ask(tc("save.putBackAsk"), { ok: tc("save.putBack") }))) return;
     await run(tc("save.puttingBack"), async () => after(await restoreChat(st.lang), tc("save.saved")));
   };
   const pickLang = async (l: string) => {
-    if (dirty && !(await ask(tc("switchAsk", { lang: fmtLanguage(l) }), { ok: tc("switch") }))) return;
+    if ((dirty || editing) && !(await ask(tc("switchAsk", { lang: fmtLanguage(l) }), { ok: tc("switch") }))) return;
     setLang(l);
     setSel(null);
   };
@@ -169,10 +229,29 @@ export default function BotChat() {
       {bad && <p className="muted bc-note">{tc("langNoBots", { lang: fmtLanguage(appLang) })}</p>}
       <p className="muted pp-hint">
         {tc("intro")}{" "}
-        <button type="button" className="pp-link" onClick={() => useNav.getState().go("tools", "people")}>
+        <button type="button" className="pp-link" onClick={() => void leaveFor("people")}>
           {tc("openPeople")}
         </button>
       </p>
+      {onDisk && (
+        <Banner
+          action={
+            <span className="row bc-ondisk">
+              <button type="button" className="btn" onClick={() => reset(onDisk)}>
+                {tc("onDisk.reload")}
+              </button>
+              <button type="button" className="btn" onClick={() => {
+                setSaved(clone(onDisk.mine));
+                setOnDisk(null);
+              }}>
+                {tc("onDisk.keep")}
+              </button>
+            </span>
+          }
+        >
+          {tc("onDisk.text")}
+        </Banner>
+      )}
       {staleOff.length > 0 && (
         <p className="pp-warning bc-note">
           {tc("staleOff", { count: staleOff.length })}{" "}
@@ -216,24 +295,27 @@ export default function BotChat() {
             <>
               <div className="panel">
                 <h3>{sectionLabel(cur.name)}</h3>
-                <p className="muted bc-code">
-                  {tc("sectionCode", { name: cur.name })}
-                  {cur.note ? ` · ${cur.note}` : ""}
-                </p>
+                <details className="bc-advanced">
+                  <summary>{tc("sectionAdvanced")}</summary>
+                  <p className="muted bc-code">
+                    {tc("sectionCode", { name: cur.name })}
+                    {cur.note ? ` · ${cur.note}` : ""}
+                  </p>
+                </details>
                 <h4 className="pp-sub">{tc("yourLines")}</h4>
                 {myLines.length === 0 && !editing && <p className="muted">{tc("noYourLines")}</p>}
                 <ul className="bc-lines">
                   {myLines.map(({ l, i }) =>
-                    editing?.index === i ? null : (
+                    editing?.index !== null && editing?.line === l ? null : (
                       <li key={i} className="bc-line mine">
-                        <span className="bc-line-text">{l.text}</span>
+                        <LineText text={l.text} />
                         <span className="muted bc-line-when">{explainAll(tokens(l.cond), ctx).join("; ")}</span>
                         <ProblemList list={lineProblems(i)} />
                         <span className="bc-line-actions">
-                          <button type="button" className="btn small" onClick={() => setEditing({ index: i, line: l })}>
+                          <button type="button" className="btn small" disabled={!!editing} title={editing ? tc("finishFirst") : undefined} onClick={() => setEditing({ index: i, line: l })}>
                             {tc("edit")}
                           </button>
-                          <button type="button" className="btn small" onClick={() => setMine((m) => ({ ...m, lines: m.lines.filter((_, j) => j !== i) }))}>
+                          <button type="button" className="btn small" disabled={!!editing} title={editing ? tc("finishFirst") : undefined} onClick={() => setMine((m) => ({ ...m, lines: m.lines.filter((x) => x !== l) }))}>
                             {tc("remove")}
                           </button>
                         </span>
@@ -266,7 +348,7 @@ export default function BotChat() {
                     const off = isOff(cur.name, l.cond, l.text);
                     return (
                       <li key={`${l.file}:${l.n}`} className={`bc-line${off ? " off" : ""}`}>
-                        <span className="bc-line-text">{l.text}</span>
+                        <LineText text={l.text} />
                         <span className="muted bc-line-when">
                           {explainAll(tokens(l.cond), ctx).join("; ")}
                           {off && <strong className="bc-off"> · {tc("off")}</strong>}
@@ -289,7 +371,7 @@ export default function BotChat() {
                   <p className="muted">
                     {tc("shownOf", { shown: SHOW, count: shownLines.length })}{" "}
                     <button type="button" className="pp-link" onClick={() => setMore(true)}>
-                      {tc("filterAll")}
+                      {tc("showAll", { count: shownLines.length })}
                     </button>
                   </p>
                 )}

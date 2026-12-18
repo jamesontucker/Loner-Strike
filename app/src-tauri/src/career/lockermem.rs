@@ -199,6 +199,8 @@ pub fn from_choice(c: &mut Career, e: &Event, choice: usize) {
         ("scrimStar", 0) => out.push(new(&e.who, "praise", "", "", 2, &k, &e.args)),
         // "your whole team is bots" (a rival remembers it when you play them)
         ("rivalTaunt", 1) => out.push(new(&e.who, "argument", "", "", -2, &k, &e.args)),
+        // "lag. sure." (after they lost: he remembers you rubbed it in)
+        ("rivalSalty", 1) => out.push(new(&e.who, "argument", "", "", -2, &k, &e.args)),
         ("cheat", 0) => out.push(new(&e.who, "praise", "", "", 2, &k, &e.args)),
         ("cheat", 1) => out.push(new(&e.who, "argument", "", "", -2, &k, &e.args)),
         // "show me": his secret spot is the plan for the next night
@@ -244,6 +246,7 @@ fn choice_note(t: &Talked) -> String {
         "scrimWorst.1" => "told him to fix it before sunday".into(),
         "scrimStar.0" => "said his scrim was disgusting, the good way".into(),
         "rivalTaunt.1" => "called your whole team bots".into(),
+        "rivalSalty.1" => "laughed at your lag excuse after beating you".into(),
         "cheat.0" => "stood by him when he got called a cheater".into(),
         "cheat.1" => "asked him if he cheated".into(),
         "strat.0" => "learned his secret spot".into(),

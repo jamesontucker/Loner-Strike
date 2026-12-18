@@ -685,7 +685,6 @@
     "readEntityClasses": "No tā nolasītas {{count}} entītiju klases.",
     "showing500OfNarrow": "Rāda 500 no {{count}}. Sašaurini meklēšanu, lai redzētu pārējās.",
     "turnsRoundTheMiddle": "Griež ap atlasītā vidu. Z griež kā kompasu; griez un pārvieto kopā, lai iegūtu vītņu kāpnes.",
-    "sunNoneYetOne": "Saule (vēl nav: tiks pievienota)",
     "pickN": "Atlasīt ({{n}})",
     "pickName": "Atlasīt {{name}}",
     "removeName": "Noņemt {{name}}"

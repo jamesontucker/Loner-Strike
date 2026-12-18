@@ -122,6 +122,10 @@
   .tc-plans-note { flex: none; align-self: center; white-space: nowrap; margin: 0 4px; }
 }
 @media (max-width: 820px) {
-  .tc-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 460px auto; }
+  /* (one column: the grid keeps its full height and the page scrolls, so the plans row, the map
+     and the form each get theirs instead of the plans squeezed to a sliver) */
+  .content:has(> .tc-page) { overflow-y: auto; }
+  .tc-grid { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: max-content 460px auto; }
+  .tc-plans { min-height: max-content; }
   .tc-form { overflow: visible; }
 }

@@ -65,6 +65,10 @@ type ToolsState = {
   /** a list of moments to watch in a recording (Career highlights): shown while that recording is open */
   playlist: Playlist | null;
   setPlaylist: (p: Playlist | null) => void;
+  /** a recording opened from Career (weekKit useReplay): its line under the title, and the one
+   *  person in it shown as "You" (C-029); only while that recording is open */
+  careerReplay: { id: string; title: string } | null;
+  setCareerReplay: (c: { id: string; title: string } | null) => void;
   time: number;
   playing: boolean;
   speed: number;
@@ -131,6 +135,8 @@ export const useTools = create<ToolsState>((set, get) => ({
   replay: null,
   playlist: null,
   setPlaylist: (playlist) => set({ playlist }),
+  careerReplay: null,
+  setCareerReplay: (careerReplay) => set({ careerReplay }),
   time: 0,
   playing: false,
   speed: 4,

@@ -25,7 +25,7 @@ import { gameLanguage, hasText, serverText, tr, type Vars } from "../../../i18n"
 import { decodeParts, fitPicture, glow, isPlain, plainLook, render, START_COLOR, TINTS, type Fill, type Look, type RecolorMode } from "./paint";
 import {
   applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
-  type DecalTexture, type ModelTextures, type SavedSkin, type SkinFile, type SkinLayer, type SkinPart, type SkinTexture, type SkinWeapon,
+  type DecalTexture, type ModelTextures, type SavedSkin, type SkinFile, type SkinFileLook, type SkinFileTexture, type SkinLayer, type SkinPart, type SkinTexture, type SkinWeapon,
 } from "./skinsApi";
 import { composite, pictureSticker, shapeSticker, textSticker, type ShapeKey } from "./stickers";
 import { StickersPanel } from "./StickerPanel";
@@ -43,8 +43,9 @@ type Slot = "v" | "p" | "w" | "m";
 const NONE: SkinLayer[] = [];
 /** textures of the hands in first-person models (tools/weaponskins.rs is_hand_texture) */
 const isHand = (n: string) => /glove|finger|hand|sleeve|wrist|view_skin/i.test(n) && !/forearm|handle/i.test(n);
-/** per texture (path#index): its look, and what that look is as the game's 8-bit texture */
-type Edit = { look: Look; png?: string; colors?: number };
+/** per texture (path#index): its look, and what that look is as the game's 8-bit texture;
+ *  `baked`: opened from a skin saved before looks were kept (its colors are in its picture) */
+type Edit = { look: Look; png?: string; colors?: number; baked?: boolean };
 
 /** A model's files only change when a skin is applied or reverted (those refresh them), so the
  *  page never reads them again on its own: a new answer would set the 3D view up again. */
@@ -82,6 +83,34 @@ const labelsOf = (t: SkinTexture) => {
   if (!l) labelCache.set(t, (l = decodeParts(t.parts, t.width * t.height)));
   return l;
 };
+
+/** A texture's look as the skin file keeps it: its parts by id (grip, barrel), not the page's
+ *  numbers; `base`: the texture it started from when that was what you had in the game. */
+function fileLook(e: Edit, mi: ModelTextures, base?: string): SkinFileLook {
+  const l = e.look;
+  const fills = l.fills.flatMap((f) => {
+    const id = mi.parts?.[f.part - 1]?.id;
+    return id ? [{ part: id, mode: f.mode, color: f.color, hue: f.hue, amount: f.amount }] : [];
+  });
+  return { hue: l.hue, saturation: l.saturation, brightness: l.brightness, tint: l.tint, fills, picture: l.picture, base: l.base ?? base, ...(e.baked ? { baked: true } : {}) };
+}
+
+/** A saved texture opened to edit: its look again (changes start over from the game's texture, so
+ *  a recolor replaces the last instead of going on top of it), or, for a skin saved before looks
+ *  were kept (or a part this model no longer has), its picture with the colors baked in. */
+function editOf(t: SkinFileTexture, mi: ModelTextures | null): Edit {
+  const baked: Edit = { look: { ...plainLook(), picture: t.png }, png: t.png, baked: true };
+  const l = t.look;
+  if (!l || !mi) return baked;
+  const fills: Fill[] = [];
+  for (const f of l.fills) {
+    const label = (mi.parts ?? []).findIndex((p) => p.id === f.part) + 1;
+    if (!label) return baked;
+    fills.push({ part: label, mode: f.mode, color: f.color, hue: f.hue, amount: f.amount });
+  }
+  const look: Look = { hue: l.hue, saturation: l.saturation, brightness: l.brightness, tint: l.tint, fills, picture: l.picture, base: l.base };
+  return { look, png: t.png, ...(l.baked ? { baked: true } : {}) };
+}
 
 export default function SkinStudio() {
   const arg = useToolArg();
@@ -606,7 +635,7 @@ export default function SkinStudio() {
             m.path === model.path
               ? edits[k]?.look.fills ?? []
               : (mi.parts ?? []).flatMap((p, i) => (byPart[p.id] && p.textures.includes(t.index) ? [{ ...byPart[p.id], part: i + 1 }] : []));
-          const l: Look = { hue: look.hue, saturation: look.saturation, brightness: look.brightness, tint: look.tint, fills, picture: same ? look.picture : undefined };
+          const l: Look = { hue: look.hue, saturation: look.saturation, brightness: look.brightness, tint: look.tint, fills, picture: same ? look.picture : undefined, base: edits[k]?.look.base };
           if (isPlain(l)) continue;
           setEdits((e) => ({ ...e, [k]: { look: l } }));
           await remake(t, l, k);
@@ -640,7 +669,7 @@ export default function SkinStudio() {
           if (q.error) throw new Error(q.error);
           png = q.png;
         }
-        tex.push({ index: t.index, name: t.name, width: t.width, height: t.height, masked: t.masked, png });
+        tex.push({ index: t.index, name: t.name, width: t.width, height: t.height, masked: t.masked, png, look: fileLook(e, mi, current ? t.png : undefined) });
       }
       out.models.push({ slot: m.slot, path: m.path, textures: tex, layers: ml });
     }
@@ -730,7 +759,11 @@ export default function SkinStudio() {
     const next: Record<string, Edit> = {};
     const nextLayers: Record<string, SkinLayer[]> = {};
     for (const m of f.models) {
-      for (const t of m.textures) next[key(m.path, t.index)] = { look: { ...plainLook(), picture: t.png }, png: t.png };
+      // (the model's parts, to turn the file's part ids back into the page's part numbers)
+      const mi = m.textures.some((t) => t.look)
+        ? await qc.fetchQuery({ queryKey: ["skins", "model", m.path, false], queryFn: () => modelTextures(m.path, false, f.weapon), ...KEEP }).catch(() => null)
+        : null;
+      for (const t of m.textures) next[key(m.path, t.index)] = editOf(t, mi);
       if (m.layers?.length) nextLayers[m.path] = m.layers;
     }
     setEdits(next);
@@ -1018,6 +1051,7 @@ export default function SkinStudio() {
                   {edit?.colors != null && <> · {tx("colors", { count: edit.colors })}</>}
                 </span>
               </div>
+              {edit?.baked && <p className="muted small-note sks-baked" role="note">{tx("bakedNote")}</p>}
               <div className="chips sks-tabs" role="tablist" aria-label={tx("tools")}>
                 {(["color", "picture", ...(kind !== "hands" ? ["stickers"] : [])] as const).map((t) => (
                   <button key={t} type="button" role="tab" className="chip" aria-selected={tab === t || (t === "color" && tab === "stickers" && kind === "hands")} onClick={() => setTab(t as typeof tab)}>
@@ -1186,6 +1220,11 @@ function PartsPanel(p: {
   const v: PartDraft = now ?? p.draft;
   const label = picked ? p.name(picked) : "";
   const modes: RecolorMode[] = ["tint", "hue", "color"];
+  // (a part not recolored yet shows nothing as picked: no mode, no color, no strength; a color
+  // picked then starts it, in the last mode used unless that was Hue, which takes no color)
+  const startMode: RecolorMode = p.draft.mode === "hue" ? "tint" : p.draft.mode;
+  const start = { amount: p.draft.amount || 100 };
+  const pickColor = (color: string) => p.onChange(now ? { color } : { ...start, color, mode: startMode });
   return (
     <fieldset className="sks-group sks-parts">
       <legend>
@@ -1216,8 +1255,8 @@ function PartsPanel(p: {
                 <span className="sks-grow" />
                 <button type="button" className="btn small" disabled={!now} onClick={() => p.onClear(picked.id)} aria-label={tx("recolor.clearPart", { part: label })}>{tx("recolor.clear")}</button>
               </div>
-              <Segmented label={tx("recolor.mode")} values={modes.join(" ")} labels={modes.map((m) => tx(`recolor.modes.${m}`)).join("|")} current={v.mode} onPick={(m) => p.onChange({ mode: m as RecolorMode })} />
-              {v.mode === "hue" ? (
+              <Segmented label={tx("recolor.mode")} values={modes.join(" ")} labels={modes.map((m) => tx(`recolor.modes.${m}`)).join("|")} current={now?.mode ?? ""} onPick={(m) => p.onChange(now ? { mode: m as RecolorMode } : { ...start, mode: m as RecolorMode })} />
+              {now?.mode === "hue" ? (
                 <label className="cs-ctl sks-slider">
                   <span>{tx("recolor.turn")}</span>
                   <input type="range" min={-180} max={180} value={v.hue} onChange={(e) => p.onChange({ hue: Number(e.target.value) })} />
@@ -1226,17 +1265,22 @@ function PartsPanel(p: {
               ) : (
                 <div className="row sks-swatches" role="group" aria-label={tx("recolor.colors")}>
                   {TINTS.map(([k, c]) => (
-                    <button key={k} type="button" className="sks-swatch" style={{ background: c }} aria-label={tx(`quickColor.${k}`)} title={tx(`quickColor.${k}`)} aria-pressed={!!now && now.color === c} onClick={() => p.onChange({ color: c })} />
+                    <button key={k} type="button" className="sks-swatch" style={{ background: c }} aria-label={tx(`quickColor.${k}`)} title={tx(`quickColor.${k}`)} aria-pressed={!!now && now.color === c} onClick={() => pickColor(c)} />
                   ))}
-                  <input type="color" value={v.color} onChange={(e) => p.onChange({ color: e.target.value })} aria-label={tx("recolor.color", { part: label })} title={tx("recolor.color", { part: label })} />
+                  {/* (not recolored: a plain "Custom…" over the color picker, not a color that looks
+                      picked; the same input either way, so a picker open when the recolor starts stays open) */}
+                  <span className={now ? "sks-color" : "btn small sks-custom"}>
+                    {!now && tx("recolor.custom")}
+                    <input type="color" value={v.color} onChange={(e) => pickColor(e.target.value)} aria-label={tx("recolor.color", { part: label })} title={tx("recolor.color", { part: label })} />
+                  </span>
                 </div>
               )}
               <label className="cs-ctl sks-slider">
                 <span>{tx("recolor.amount")}</span>
-                <input type="range" min={0} max={100} value={v.amount} onChange={(e) => p.onChange({ amount: Number(e.target.value) })} />
-                <output>{v.amount}</output>
+                <input type="range" min={0} max={100} value={now ? v.amount : 0} disabled={!now} onChange={(e) => p.onChange({ amount: Number(e.target.value) })} />
+                <output>{now ? v.amount : "–"}</output>
               </label>
-              <p className="muted small-note">{tx(`recolor.note.${v.mode}`)}</p>
+              <p className="muted small-note">{now ? tx(`recolor.note.${now.mode}`) : tx("recolor.pickColor")}</p>
             </div>
           ) : (
             <p className="muted small-note">{tx("recolor.pickFirst")}</p>

@@ -685,7 +685,6 @@
     "readEntityClasses": "S-au citit clase de entități din el: {{count}}.",
     "showing500OfNarrow": "Se arată 500 din {{count}}. Restrânge căutarea ca să le vezi pe celelalte.",
     "turnsRoundTheMiddle": "Se rotește în jurul mijlocului selecției. Z o rotește ca o busolă; rotește și mută odată pentru o scară în spirală.",
-    "sunNoneYetOne": "Soare (încă niciunul: se adaugă unul)",
     "pickN": "Selectează {{n}}",
     "pickName": "Selectează {{name}}",
     "removeName": "Elimină {{name}}"

@@ -620,6 +620,8 @@ async fn api_project_action(State(st): State<Shared>, Extension(ed): Extension<E
 /// found (Hammer and J.A.C.K. keep the WAD list in their own settings, not in the map).
 pub fn import_other(path: &Path, game_dirs: &[PathBuf]) -> Result<crate::editor::rmf::Imported, String> {
     let mut im = read_other(path)?;
+    // U-075: a .jmf's background pictures, found beside it
+    super::extras::attach_jmf_backgrounds(&mut im, path);
     let mut dirs: Vec<PathBuf> = path.parent().map(|p| vec![p.to_path_buf()]).unwrap_or_default();
     dirs.extend(game_dirs.iter().cloned());
     let note = find_wads(&mut im.doc, &dirs);

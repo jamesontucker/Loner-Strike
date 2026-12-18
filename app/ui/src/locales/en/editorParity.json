@@ -92,7 +92,7 @@
     "save": "Save texture lights",
     "saving": "Saving…",
     "fixRed": "Fix the fields in red: each light needs a texture and a brightness (a number).",
-    "footer": "One undo step. Compile (or Playtest) to see the light.",
+    "footer": "One undo step. Compile (or Test in Play) to see the light.",
     "howBright": "How bright?",
     "guideText": "A small lamp is a few hundred to 1,000; a ceiling light panel 2,000 to 10,000; a strong flood or a big sky light 20,000 or more. Bigger faces give off more light, so a large panel needs less."
   },
@@ -159,6 +159,6 @@
     "deleting": "Deleting…",
     "deleteAsk": "Delete the compile profile \"{{name}}\"?",
     "fixRed": "Fix the switches in red: they're checked against the compiler's own list.",
-    "footer": "The profile picked in the Compile panel is used by Compile and by Playtest."
+    "footer": "The profile picked in the Compile panel is used by Compile and by Test in Play."
   }
 }

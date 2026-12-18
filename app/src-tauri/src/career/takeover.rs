@@ -280,6 +280,25 @@ mod tests {
     /// Heroes; the one taken over is yours, the region's newcomer takes its place, and it stays so
     /// season after season
     #[test]
+    fn the_preview_shows_the_stars_you_get() {
+        // C-023: the preview (a "c-world" career) and the new career (its own id) made from one seed
+        let made = |id: &str| {
+            let mut c = super::super::new_career(id, "cstrike", 1);
+            c.extra.insert("seed".into(), json!("wseed1"));
+            super::super::regions::region_world(&mut c, "eu", &|m| m.to_string()).unwrap();
+            c
+        };
+        let o = options(&made("c-world"));
+        let mut c = made("c-123-1");
+        let top = o[0]["id"].as_str().unwrap().to_string();
+        take_over(&mut c, o[6]["id"].as_str().unwrap(), &|m| m.to_string()).unwrap();
+        for star in o[0]["stars"].as_array().unwrap() {
+            let p = c.player(star["id"].as_str().unwrap()).expect("the star");
+            assert_eq!((p.name.as_str(), p.clan.as_str()), (star["name"].as_str().unwrap(), top.as_str()));
+        }
+    }
+
+    #[test]
     fn taking_over_a_clan_in_another_region() {
         let fresh_in = |r: &str| {
             let mut c = fresh();

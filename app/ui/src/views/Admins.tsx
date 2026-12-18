@@ -15,7 +15,8 @@ type Person = { id: string; name: string; role: Role; expires: string | null; no
 type Perks = { armor: boolean; defuse: boolean; nades: boolean; money: number; tag: boolean; chat: boolean; host: boolean };
 type AbilityKey = "gear" | "hook" | "jump" | "respawn" | "noclip" | "god" | "tp" | "tag";
 type Abilities = Record<AbilityKey, Role[]> & { every_mode: boolean };
-type Ban = { kind: "id" | "ip"; value: string };
+/** A ban: for good, or for a set time with the minutes left (the app puts those back after a restart) */
+type Ban = { kind: "id" | "ip"; value: string; left?: number; by?: string };
 type Seen = { id: string; name: string; aka: string[]; first: number; last: number; visits: number };
 type RoleSettings = { donate: string; perks: Perks; abilities: Abilities };
 type Data = { people: Person[]; donate: string; perks: Perks; abilities: Abilities; bans: Ban[]; today: string; users_ini: boolean; seen: Seen[] };
@@ -505,7 +506,7 @@ function useBanAsk(send: (path: string, body: unknown, done?: string) => Promise
     const per: Record<string, number> = { Weeks: 10080, Days: 1440, Hours: 60 };
     const count = minutes / (per[unit] ?? 1);
     const question = minutes ? tr(`admins:useBanAsk.banFor${unit}`, { player, count }) : tr("admins:useBanAsk.banForGood", { player });
-    const timed = minutes ? tr("admins:useBanAsk.aTimedBanAlsoEnds") : "";
+    const timed = minutes ? tr("admins:useBanAsk.timedBanKept") : "";
     if (!(await ask(question + timed, { ok: tr("admins:useBanAsk.ban"), danger: true }))) return;
     await act(`ban:${id.trim()}`, async () => {
       if (await send("/api/admins/ban", { id: id.trim(), minutes }, tr("admins:useBanAsk.banned"))) after?.();
@@ -513,12 +514,30 @@ function useBanAsk(send: (path: string, body: unknown, done?: string) => Promise
   };
 }
 
+/** Lifting a ban (for good or for a set time), asked first: Bans and Player history. */
+function useUnbanAsk(send: (path: string, body: unknown, done?: string) => Promise<boolean>) {
+  const ask = useConfirm();
+  const { act } = useAdminActions();
+  return async (b: Ban, name?: string) => {
+    const player = name || b.value;
+    if (!(await ask(tr("admins:banList.unban2", { player }), { ok: tr("admins:banList.unban") }))) return;
+    await act(`unban:${b.value}`, () => send("/api/admins/unban", { kind: b.kind, value: b.value }, tr("admins:banList.unbanned")), tr("admins:unbanningName", { name: player }));
+  };
+}
+
+/** How long a ban for a set time has left: "45 min left", "3 h left", "6 days left" */
+function timeLeft(min: number): string {
+  if (min < 60) return tr("admins:banList.leftMinutes", { count: min });
+  if (min < 2 * 1440) return tr("admins:banList.leftHours", { count: Math.ceil(min / 60) });
+  return tr("admins:banList.leftDays", { count: Math.ceil(min / 1440) });
+}
+
 /** Moderation, Bans: who can't join, banning by SteamID, and lifting a ban. */
 export function BanList() {
-  const ask = useConfirm();
   const { d, failed, load, send } = useModList();
-  const { act, busy } = useAdminActions();
+  const { busy } = useAdminActions();
   const ban = useBanAsk(send);
+  const unban = useUnbanAsk(send);
   const mod = sharedRole() === "moderator";
   // a Moderator bans for up to a week (the owner's app holds them to it)
   const times = mod ? BAN_TIMES().filter(([m]) => m > 0) : BAN_TIMES();
@@ -551,23 +570,27 @@ export function BanList() {
             <li key={b.kind + b.value}>
               <div className="person">
                 <span className="person-name">{who?.name || <span className="mono">{b.value}</span>}</span>
-                <span className="person-sub">{b.kind === "ip" ? tr("admins:banList.ipAddress") : tr("admins:banList.steamid")}{who ? <> · <span className="mono">{b.value}</span></> : null} {tr("admins:banList.forGood")}</span>
+                <span className="person-sub">
+                  {b.kind === "ip" ? tr("admins:banList.ipAddress") : tr("admins:banList.steamid")}{who ? <> · <span className="mono">{b.value}</span></> : null}{" "}
+                  {b.left != null ? `· ${timeLeft(b.left)}` : tr("admins:banList.forGood")}
+                  {b.by ? tr("admins:banList.byName", { name: b.by }) : ""}
+                </span>
               </div>
               {!mod && (
                 <BusyButton
                   busy={busy(`unban:${b.value}`)}
                   label={tr("admins:banList.unban")}
                   busyLabel={tr("admins:banList.unbanning")}
-                  onClick={async () => (await ask(tr("admins:banList.unban2", { player: who?.name || b.value }), { ok: tr("admins:banList.unban") })) && act(`unban:${b.value}`, () => send("/api/admins/unban", b, tr("admins:banList.unbanned")), tr("admins:unbanningName", { name: who?.name || b.value }))}
+                  onClick={() => unban(b, who?.name)}
                 />
               )}
             </li>
           );
         })}
-        {!d.bans.length && <li className="empty">{tr("admins:banList.nobodyIsBannedForGood")}</li>}
+        {!d.bans.length && <li className="empty">{tr("admins:banList.nobodyIsBanned")}</li>}
       </ul>
       <p className="muted small-note">
-        {tr("admins:banList.bansForASetTime")}
+        {tr("admins:banList.timedBansListed")}
         {mod ? tr("admins:banList.moderatorsBanForUpTo") : ""}
       </p>
     </section>
@@ -580,6 +603,7 @@ export function PlayerHistory() {
   const { d, failed, load, send } = useModList();
   const { act, busy } = useAdminActions();
   const ban = useBanAsk(send);
+  const unban = useUnbanAsk(send);
   const live = useGameState().state;
   const data = live?.online ? live : null;
   const role = sharedRole();
@@ -624,7 +648,8 @@ export function PlayerHistory() {
           .slice(0, 200)
           .map((pl) => {
             const listed = d.people.find((p) => p.id === pl.id);
-            const banned = d.bans.some((b) => b.value === pl.id);
+            const banEntry = d.bans.find((b) => b.kind === "id" && b.value === pl.id);
+            const banned = !!banEntry;
             return (
               <li key={pl.id}>
                 <div className="person">
@@ -632,7 +657,7 @@ export function PlayerHistory() {
                     <bdi>{pl.name}</bdi>
                     {pl.online && <i className="role-badge online">{tr("admins:playerHistory.playingNow")}</i>}
                     {listed && <i className={`role-badge ${listed.role}`}>{roleName(listed.role)}</i>}
-                    {banned && <i className="role-badge banned">{tr("admins:playerHistory.banned")}</i>}
+                    {banEntry && <i className="role-badge banned">{banEntry.left != null ? tr("admins:playerHistory.bannedLeft", { left: timeLeft(banEntry.left) }) : tr("admins:playerHistory.banned")}</i>}
                   </span>
                   <span className="person-sub">
                     <span className="mono">{pl.id}</span>
@@ -641,11 +666,12 @@ export function PlayerHistory() {
                   </span>
                 </div>
                 <div className="row">
-                  {/* roles on a shared server are its owner's */}
+                  {/* roles on a shared server are its owner's (a banned player can't use one: Unban first) */}
                   {!role && (
                     <select
                       value=""
-                      disabled={busy(`grant:${pl.id}`)}
+                      disabled={banned || busy(`grant:${pl.id}`)}
+                      title={banned ? tr("admins:playerHistory.unbanFirst") : undefined}
                       aria-busy={busy(`grant:${pl.id}`)}
                       aria-label={tr("admins:busy.giveRole", { player: pl.name })}
                       onChange={(e) => {
@@ -656,6 +682,9 @@ export function PlayerHistory() {
                       <option value="">{listed ? tr("admins:playerHistory.changeRole") : tr("admins:playerHistory.giveARole")}</option>
                       {GIVE().map((g) => <option key={g.key} value={g.key}>{g.label}</option>)}
                     </select>
+                  )}
+                  {banEntry && role !== "moderator" && (
+                    <BusyButton busy={busy(`unban:${pl.id}`)} label={tr("admins:banList.unban")} busyLabel={tr("admins:banList.unbanning")} onClick={() => unban(banEntry, pl.name)} />
                   )}
                   {!banned && (
                     <BusyButton

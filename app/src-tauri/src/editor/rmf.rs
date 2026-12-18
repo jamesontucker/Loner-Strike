@@ -6,8 +6,10 @@
 //! Quake-style for RMF before 2.2), entities with their keys and spawnflags, point entity
 //! origins, brush entities with their brushes, groups (nested), visgroups as visibility sets,
 //! RMF/JMF paths as path_corner/path_track entities linked by target.
-//! What doesn't (said in the notes): cameras, background images, the cordon box, JMF patch
-//! meshes (Jackhammer's curved surfaces), per-object colours, hidden visgroups stay shown.
+//! What doesn't (said in the notes): cameras, the cordon box, JMF patch meshes (Jackhammer's
+//! curved surfaces), per-object colours, hidden visgroups stay shown. A .jmf's background
+//! pictures come back as `JmfBackground`s: the picture files are found beside the file
+//! (tools/editor/extras.rs `attach_jmf_backgrounds`).
 
 use super::doc::{Brush, BrushId, Entity, EntityId, Face, GroupId, Group, MapDocument, TexAlign, VisSet};
 use super::geom::map_points_for_plane;
@@ -26,6 +28,20 @@ const MAX_GROUPS: usize = 10_000;
 pub struct Imported {
     pub doc: MapDocument,
     pub notes: Vec<String>,
+    /// U-075: a .jmf's background pictures (the files they name are looked for after reading)
+    pub backgrounds: Vec<JmfBackground>,
+}
+
+/// U-075: a J.A.C.K. background picture as the .jmf keeps it (version 122): the picture file's
+/// path, map units per picture pixel, luminance 0-255 and the offset, for one flat view.
+#[derive(Debug, Clone, PartialEq)]
+pub struct JmfBackground {
+    /// "top", "front" or "side"
+    pub view: &'static str,
+    pub path: String,
+    pub scale: f64,
+    pub luminance: i32,
+    pub offset: [f64; 2],
 }
 
 struct R<'a> {
@@ -395,7 +411,7 @@ impl Builder {
         }
         self.doc.editor.vis_sets.retain(|v| !v.brushes.is_empty() || !v.entities.is_empty());
         self.doc.revision += 1;
-        Imported { doc: self.doc, notes }
+        Imported { doc: self.doc, notes, backgrounds: Vec::new() }
     }
 }
 
@@ -752,15 +768,21 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     for _ in 0..ne {
         r.istr()?;
     }
+    // U-075: the background pictures, Front, Side, Top (as J.A.C.K. writes them: sledge-formats'
+    // JackhamerJmfFormat.cs): path, scale (double), luminance, filter, invert, offset x/y (ints),
+    // padding
+    let mut backgrounds = Vec::new();
     if ver >= 122 {
-        let mut any = false;
-        for _ in 0..3 {
-            any |= !r.istr()?.is_empty();
-            r.f64()?;
-            r.skip(4 * 5 + 4)?; // luminance, filter, invert, offset x/y, padding
-        }
-        if any {
-            notes.push("Background pictures in the flat views aren't brought over.".into());
+        for view in ["front", "side", "top"] {
+            let path = r.istr()?;
+            let scale = r.f64()?;
+            let luminance = r.i32()?;
+            r.skip(8)?; // filter, invert
+            let offset = [r.i32()? as f64, r.i32()? as f64];
+            r.skip(4)?; // padding
+            if !path.trim().is_empty() {
+                backgrounds.push(JmfBackground { view, path: path.chars().filter(|c| !c.is_control()).take(1024).collect(), scale, luminance, offset });
+            }
         }
     }
     let mut b = Builder::new();
@@ -935,7 +957,9 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
     if patches > 0 {
         notes.push(crate::i18n::Msg::plural("editor.rmf.curvedSurfacesJCK", "{{count}} curved surface (J.A.C.K. patches) can't be used in GoldSrc maps and was left out.", "{{count}} curved surfaces (J.A.C.K. patches) can't be used in GoldSrc maps and were left out.").count(patches).en());
     }
-    Ok(b.finish(notes))
+    let mut im = b.finish(notes);
+    im.backgrounds = backgrounds;
+    Ok(im)
 }
 
 #[cfg(test)]
@@ -1156,9 +1180,10 @@ pub(crate) mod tests {
         let mut w = W::default();
         w.b(b"JHMF").i(version).i(1).is("C:\\maps\\x.map");
         if version >= 122 {
-            for _ in 0..3 {
-                w.is("").0.extend_from_slice(&1.0f64.to_le_bytes());
-                w.i(0).i(0).i(0).i(0).i(0).b(&[0; 4]);
+            // Front and Side none; Top: a floor plan at 2 units a pixel, luminance 128, offset 64 -32
+            for (path, scale, lum, off) in [("", 1.0f64, 0, [0, 0]), ("", 1.0, 0, [0, 0]), ("C:\\maps\\ref\\plan.png", 2.0, 128, [64, -32])] {
+                w.is(path).0.extend_from_slice(&scale.to_le_bytes());
+                w.i(lum).i(0).i(0).i(off[0]).i(off[1]).b(&[0; 4]);
             }
         }
         // groups: 7 at the top, 9 inside 7
@@ -1197,6 +1222,12 @@ pub(crate) mod tests {
             let b = d.brushes.values().find(|b| b.entity.is_none() && b.group.is_some()).unwrap();
             assert_eq!(b.faces[0].align.scale_u, 0.5);
             assert!(im.notes.iter().any(|n| n.contains("cameras")));
+            // U-075: the Top view's background picture (only 122 keeps them)
+            if version >= 122 {
+                assert_eq!(im.backgrounds, vec![JmfBackground { view: "top", path: "C:\\maps\\ref\\plan.png".into(), scale: 2.0, luminance: 128, offset: [64.0, -32.0] }]);
+            } else {
+                assert!(im.backgrounds.is_empty());
+            }
         }
     }
 

@@ -285,11 +285,19 @@ pub struct Contract {
     /// the coach's note it comes from (its key) and why, in words
     pub from: String,
     pub why: String,
+    /// the night whose notes set it ("" for the standing goals): the result page says "set after
+    /// the scrim vs …", as `why` is about that night, not tonight
+    pub after: String,
 }
 
 /// Your clan's last played night with coach notes (the recording that explains losses)
 fn last_notes<'a>(c: &'a Career, before: &Night) -> Option<&'a Night> {
     c.nights.iter().filter(|x| x.id != before.id && x.state == "done").filter(|x| x.result.as_ref().is_some_and(|o| !o.coach.is_empty())).last()
+}
+
+/// "1 trade", "3 trades" (C-025: "Done: 1 trades")
+fn plural(count: u32, one: &str, many: &str) -> String {
+    format!("{count} {}", if count == 1 { one } else { many })
 }
 
 /// One or two goals (0 off, 1 light, 2 on), from the coach's notes of the last night
@@ -307,8 +315,10 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
             out.push(k);
         }
     };
-    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: String, done: String, reward: &'static str, reward_text: String, from: &str, why: String| Contract { kind, target, who: who.into(), who_name, text, done, reward, reward_text, from: from.into(), why };
-    if let Some(prev) = last_notes(c, n) {
+    let prev = last_notes(c, n);
+    let after = prev.map(|p| p.id.clone()).unwrap_or_default();
+    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: String, done: String, reward: &'static str, reward_text: String, from: &str, why: String| Contract { kind, target, who: who.into(), who_name, text, done, reward, reward_text, after: if from.is_empty() { String::new() } else { after.clone() }, from: from.into(), why };
+    if let Some(prev) = prev {
         let o = prev.result.as_ref().unwrap();
         for note in &o.coach {
             let a = &note.args;
@@ -316,31 +326,31 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
             match note.key.as_str() {
                 "coach.costOpenings" => {
                     let t = scale(8);
-                    push(mk("opening", t, "", String::new(), format!("win {t} opening duels"), format!("{t} opening duels won"), "morale", "your five +morale".into(), &note.key, format!("Last time you lost {} of {} opening duels.", s("lost"), s("of"))));
+                    push(mk("opening", t, "", String::new(), format!("win {}", plural(t, "opening duel", "opening duels")), format!("{} won", plural(t, "opening duel", "opening duels")), "morale", "your five +morale".into(), &note.key, format!("Last time you lost {} of {} opening duels.", s("lost"), s("of"))));
                 }
                 "coach.keepOpenings" => {
                     let id = s("id");
                     let t = scale(5);
-                    push(mk("opening", t, &id, name_of(&id), format!("{} opens {t} rounds", short(&id)), format!("{} opened {t} rounds", short(&id)), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
+                    push(mk("opening", t, &id, name_of(&id), format!("{} opens {}", short(&id), plural(t, "round", "rounds")), format!("{} opened {}", short(&id), plural(t, "round", "rounds")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
                 }
                 "coach.costPlace" | "coach.costPlaceAlone" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
+                    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
                 }
                 "coach.tryTiming" => {
                     let site = if s("place").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
+                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", plural(t, "time", "times")), format!("{site} held {}", plural(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
                 }
                 // (the coach's newer notes: deaths nobody traded, a site they kept hitting, the pistol rounds)
                 "coach.tryTrades" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
+                    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
                 }
                 "coach.trySite" => {
                     let site = if s("site").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {t} times"), format!("{site} held {t} times"), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
+                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", plural(t, "time", "times")), format!("{site} held {}", plural(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
                 }
                 "coach.costPistol" => {
                     push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, "You lost a pistol round and the two after it last time.".into()));
@@ -350,16 +360,16 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                 }
                 "coach.keepSide" => {
                     if s("side").contains("CT") {
-                        push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds: finish them.", s("won"), s("of"))));
+                        push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds last time: finish them.", s("won"), s("of"))));
                     } else {
                         let t = scale(6);
-                        push(mk("plant", t, "", String::new(), format!("plant {t} bombs"), format!("{t} plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds: get the bomb down.", s("won"), s("of"))));
+                        push(mk("plant", t, "", String::new(), format!("plant {}", plural(t, "bomb", "bombs")), plural(t, "plant", "plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds last time: get the bomb down.", s("won"), s("of"))));
                     }
                 }
                 "coach.keepBest" => {
                     let id = s("id");
                     let t = scale(8);
-                    push(mk("hs", t, &id, name_of(&id), format!("{} hits {t} headshots", short(&id)), format!("{} hit {t} headshots", short(&id)), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} went {}-{} last time.", short(&id), s("k"), s("d"))));
+                    push(mk("hs", t, &id, name_of(&id), format!("{} hits {}", short(&id), plural(t, "headshot", "headshots")), format!("{} hit {}", short(&id), plural(t, "headshot", "headshots")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} went {}-{} last time.", short(&id), s("k"), s("d"))));
                 }
                 _ => {}
             }
@@ -367,7 +377,7 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
     }
     // (no notes yet, or not enough: the coach's standing goals)
     let t = scale(4);
-    push(mk("trade", t, "", String::new(), format!("trade {t} deaths"), format!("{t} trades"), "trust", "your caller trusts you more".into(), "", "Nobody dies alone tonight.".into()));
+    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), "", "Nobody dies alone tonight.".into()));
     push(mk("flashkill", 2, "", String::new(), "kill 2 flashed enemies".into(), "2 kills on flashed enemies".into(), "site", "a line on your clan site".into(), "", "Flash before you peek.".into()));
     out.truncate(count.min(2));
     out
@@ -623,15 +633,15 @@ fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) 
                 continue;
             }
             let (t, text, done) = match kind {
-                "opening" => (scale(5), format!("{short} opens {} rounds", scale(5)), format!("{short} opened {} rounds", scale(5))),
-                "multi" => (scale(3), format!("{short} gets 3+ kills in {} rounds", scale(3)), format!("{short} had {} big rounds", scale(3))),
-                "hs" => (scale(10), format!("{short} lands {} headshot kills", scale(10)), format!("{short} landed {} headshots", scale(10))),
-                "trade" => (scale(4), format!("{short} trades {} deaths", scale(4)), format!("{short} traded {} deaths", scale(4))),
-                "flashkill" => (scale(3), format!("{short} sets up {} kills on flashed enemies", scale(3)), format!("{} kills on flashed enemies", scale(3))),
-                "plant" => (scale(4), format!("{short} plants {} bombs", scale(4)), format!("{short} planted {} bombs", scale(4))),
-                _ => (scale(2), format!("{short} defuses {} bombs", scale(2)), format!("{short} defused {} bombs", scale(2))),
+                "opening" => (scale(5), format!("{short} opens {}", plural(scale(5), "round", "rounds")), format!("{short} opened {}", plural(scale(5), "round", "rounds"))),
+                "multi" => (scale(3), format!("{short} gets 3+ kills in {}", plural(scale(3), "round", "rounds")), format!("{short} had {}", plural(scale(3), "big round", "big rounds"))),
+                "hs" => (scale(10), format!("{short} lands {}", plural(scale(10), "headshot kill", "headshot kills")), format!("{short} landed {}", plural(scale(10), "headshot", "headshots"))),
+                "trade" => (scale(4), format!("{short} trades {}", plural(scale(4), "death", "deaths")), format!("{short} traded {}", plural(scale(4), "death", "deaths"))),
+                "flashkill" => (scale(3), format!("{short} sets up {} on flashed enemies", plural(scale(3), "kill", "kills")), format!("{} on flashed enemies", plural(scale(3), "kill", "kills"))),
+                "plant" => (scale(4), format!("{short} plants {}", plural(scale(4), "bomb", "bombs")), format!("{short} planted {}", plural(scale(4), "bomb", "bombs"))),
+                _ => (scale(2), format!("{short} defuses {}", plural(scale(2), "bomb", "bombs")), format!("{short} defused {}", plural(scale(2), "bomb", "bombs"))),
             };
-            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into() });
+            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into(), after: String::new() });
             given += 1;
         }
     }
@@ -772,7 +782,7 @@ pub fn plan(t: &Tonight, id: &str) -> Value {
     json!({
         "match": id,
         "features": t.features,
-        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why})).collect::<Vec<_>>(),
+        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why, "after": k.after})).collect::<Vec<_>>(),
         "milestones": t.milestones.iter().map(|m| json!({"who": m.who, "kind": m.kind, "before": m.before, "mark": m.mark, "title": m.title, "sub": m.sub})).collect::<Vec<_>>(),
         "hltv": {"base": t.hltv.0, "record": t.hltv.1},
         "ladder": t.ladder,
@@ -811,7 +821,7 @@ pub fn bomb_sites(g: &crate::game::Game, map: &str) -> Vec<(String, [f32; 3])> {
     let Some(mf) = crate::tools::mapinfo::locate(g, map) else { return vec![] };
     let Ok(bsp) = Bsp::open(&mf.bsp, false) else { return vec![] };
     let ents = entities::parse(&bsp.entities);
-    crate::tools::overview::find_marks(&bsp, &ents)
+    crate::tools::overview::find_marks(map, &bsp, &ents)
         .into_iter()
         .filter(|m| m.kind == "bomb")
         .filter_map(|m| Some((m.label?, [(m.lo[0] + m.hi[0]) / 2.0, (m.lo[1] + m.hi[1]) / 2.0, (m.lo[2] + m.hi[2]) / 2.0])))

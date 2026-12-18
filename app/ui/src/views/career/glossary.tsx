@@ -10,7 +10,7 @@ import "./glossary.css";
 export const TERMS = ["scrim", "lo3", "ringer", "vent", "mr15", "open", "roster", "igl", "awp"] as const;
 export type TermKey = (typeof TERMS)[number];
 
-export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
+export function Term({ k, children, plain }: { k: TermKey; children?: ReactNode; /** inside a button (an option): the word with its meaning as a tooltip, not a button of its own (no button in a button) */ plain?: boolean }) {
   const { t } = useT("career");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
@@ -45,6 +45,7 @@ export function Term({ k, children }: { k: TermKey; children?: ReactNode }) {
       document.removeEventListener("keydown", esc);
     };
   }, [open]);
+  if (plain) return <abbr className="gl-word gl-plain" title={text}>{children ?? t(`glossary.${k}.word`)}</abbr>;
   return (
     <span className="gl-term" ref={box}>
       <button type="button" className="gl-word" title={text} aria-expanded={open} aria-describedby={open ? id : undefined} onClick={() => setOpen((o) => !o)}>

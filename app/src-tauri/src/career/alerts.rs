@@ -193,6 +193,8 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
                 base("transfer", id, "transfer", chan, body, to)
             }
             "rivalTaunt" => base("taunt", id, "taunt", chan.clone(), msg("career.notify.taunt", "{{who}} is talking trash in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
+            // (their best after they lost to you: U-021)
+            "rivalSalty" => base("taunt", id, "taunt", chan.clone(), msg("career.notify.salty", "{{who}} is making excuses in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
             _ => {
                 let body = if e.chan.starts_with('#') {
                     msg("career.notify.message", "{{who}} in {{chan}} wants an answer.").arg("who", &who).arg("chan", &chan).en()

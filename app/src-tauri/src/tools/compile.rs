@@ -2105,7 +2105,8 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
                 let shown = file.to_string_lossy().to_string();
                 // P5: the editor's leak tracing (Go to leak, the hole, MCP editor_leak)
                 let name = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| shown.clone());
-                super::editor::leak::set(Some(super::editor::leak::Leak { points: pts.clone(), pointfile: name, from: "compile" }));
+                // (U-026: the compiled document's, shown only while it's the open one)
+                super::editor::leak::from_compile(super::editor::leak::Leak { points: pts.clone(), pointfile: name, from: "compile", map: p.name.clone(), doc: p.doc.editor.uid.clone() });
                 with_job(|j| {
                     j.leak = Some(json!({"points": pts, "pointfile": shown}));
                     if let Some(l) = j.problems.iter_mut().find(|x| x.kind == "leak") {
@@ -2124,9 +2125,9 @@ fn run_compile(p: Plan) -> Result<Option<Value>, String> {
         }
         // P5: past BSP without a leak: the old leak line is gone
         if stage == Stage::Bsp {
-            super::editor::leak::set(None);
+            super::editor::leak::sealed(p.doc.editor.uid.as_deref());
             // 2.0: the portals VIS works from, for the editor's portal view (the file is cleaned up below)
-            super::editor::extras::from_compile(&base.with_extension("prt"));
+            super::editor::extras::from_compile(&base.with_extension("prt"), p.doc.editor.uid.as_deref(), &p.name);
         }
         done += stage.weight();
     }

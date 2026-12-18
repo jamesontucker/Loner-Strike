@@ -162,6 +162,12 @@ pub fn deck() -> &'static Deck {
     D.get_or_init(|| build(include_str!("deck.json")).unwrap_or(Deck { events: vec![], chatter: vec![] }))
 }
 
+/// Whether a deck question is an urgent one (it changes the clan: story.rs trim_asks keeps it
+/// before small talk)
+pub fn urgent(id: &str) -> bool {
+    deck().events.iter().any(|e| e.spec.id == id && e.spec.urgent)
+}
+
 fn role(r: &str) -> Option<&'static str> {
     ROLES.iter().find(|x| **x == r).copied()
 }
@@ -217,14 +223,18 @@ pub fn memory_key(id: &str) -> Option<String> {
 
 /// Facts a condition can test. Night: match scrim cup lan won lost tied us them margin close
 /// blowout ot comeback pistols tks aces theirAce clutches theirClutches youK youD youPlayed
-/// rivalNight heat h2hW h2hL. Career: year week fall tier place clans lastPlace streak fund rep
-/// roster benchCount low happy rivals grudges lock mr coop. Who: who.* (morale feel form age k d
+/// rivalNight heat h2hW h2hL; cups: regionalCup cupFinal cupThird. Career: year week fall tier top
+/// bottom place clans lastPlace streak fund rep roster benchCount low happy rivals grudges lock mr
+/// coop nextMatch. Who: who.* (morale feel form age k d
 /// ok od clutch tk hs bench benchRun mems aim reflexes nerve teamwork aggression utility, and
 /// who.trait.<word> / who.pos.<pos> / who.gun.<gun> as 1 or 0).
 pub const FACTS: &[&str] = &[
     "match", "scrim", "cup", "lan", "won", "lost", "tied", "us", "them", "margin", "close", "blowout", "ot", "comeback", "pistols", "tks", "aces", "theirAce", "clutches",
     "theirClutches", "youK", "youD", "youPlayed", "rivalNight", "heat", "h2hW", "h2hL", "year", "week", "fall", "tier", "place", "clans", "lastPlace", "streak", "fund", "rep",
     "roster", "benchCount", "low", "happy", "rivals", "grudges", "lock", "mr", "coop",
+    // (U-012, U-013, U-057: a match of yours still to play; your ladder's top and bottom tier,
+    // a custom league's too; a regional cup, a cup's final and its third-place game)
+    "nextMatch", "top", "bottom", "regionalCup", "cupFinal", "cupThird",
 ];
 pub const WHO_FACTS: &[&str] = &["morale", "feel", "form", "age", "k", "d", "ok", "od", "clutch", "tk", "hs", "bench", "benchRun", "mems", "aim", "reflexes", "nerve", "teamwork", "aggression", "utility"];
 
@@ -322,8 +332,33 @@ pub fn facts(c: &Career, n: &Night, o: &Outcome) -> BTreeMap<&'static str, i64> 
     let (w, l) = h2h(c, &n.vs);
     f.insert("h2hW", w);
     f.insert("h2hL", l);
+    // (a cup night: a regional cup's (regions.rs: its stage), or a weekend cup's (cups.rs: round 3
+    // is the final))
+    let stage = n.extra.get("stage").and_then(|v| v.as_str()).unwrap_or("");
+    let round = n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1);
+    f.insert("regionalCup", b(n.extra.contains_key("rcup")));
+    f.insert("cupFinal", b(n.kind == super::cups::KIND && (stage == "final" || (stage.is_empty() && round >= 3))));
+    f.insert("cupThird", b(n.kind == super::cups::KIND && stage == "third"));
     career_facts(c, &mut f);
+    // (tonight is done by now, but never counts as the next one)
+    f.insert("nextMatch", b(next_match(c, Some(&n.id)).is_some()));
     f
+}
+
+/// Your next league match night still to play (not `not`, tonight)
+fn next_match<'a>(c: &'a Career, not: Option<&str>) -> Option<&'a Night> {
+    c.nights.iter().find(|x| x.kind == "match" && x.state != "done" && Some(x.id.as_str()) != not)
+}
+
+/// Whether the words an event or chatter uses about the next match (nextVs, nextMap) have
+/// something to say: a match still to play, with its clan and map known
+fn next_known(c: &Career, n: &Night, uses: &[String]) -> bool {
+    let vs = uses.iter().any(|u| u == "nextVs");
+    let map = uses.iter().any(|u| u == "nextMap");
+    if !vs && !map {
+        return true;
+    }
+    next_match(c, Some(&n.id)).is_some_and(|x| (!vs || !c.clan_name(&x.vs).is_empty()) && (!map || !x.map.is_empty()))
 }
 
 fn career_facts(c: &Career, f: &mut BTreeMap<&'static str, i64>) {
@@ -332,7 +367,13 @@ fn career_facts(c: &Career, f: &mut BTreeMap<&'static str, i64>) {
     f.insert("week", c.week as i64);
     f.insert("fall", b(c.season.eq_ignore_ascii_case("fall")));
     let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
-    f.insert("tier", super::ladder::DIVISIONS.iter().position(|d| *d == div).unwrap_or(0) as i64);
+    let tier = super::ladder::DIVISIONS.iter().position(|d| *d == div).unwrap_or(0);
+    f.insert("tier", tier as i64);
+    // (the top of your ladder, a custom league's top tier too: regions.rs; the bottom is Open's place)
+    let top = super::ladder::DIVISIONS.iter().position(|d| *d == super::regions::top_division(c)).unwrap_or(0);
+    f.insert("top", b(tier >= top));
+    f.insert("bottom", b(tier == 0));
+    f.insert("nextMatch", b(next_match(c, None).is_some()));
     let (place, clans) = place(c);
     f.insert("place", place as i64);
     f.insert("clans", clans as i64);
@@ -587,7 +628,7 @@ fn mark(c: &mut Career, id: &str) {
 fn args_for(c: &Career, n: &Night, o: &Outcome, e: &EvSpec, who: &Pick, with: Option<&Pick>) -> Map<String, Value> {
     let mut all = Map::new();
     let line = line_of(o, &who.id);
-    let next = c.nights.iter().find(|x| x.kind == "match" && x.state != "done" && x.id != n.id);
+    let next = next_match(c, Some(&n.id));
     let (place, clans) = place(c);
     let rival = super::rivalry::active(c).into_iter().max_by_key(|(_, h)| *h).map(|(id, _)| id).or_else(|| c.league.as_ref().map(|s| s.rival.clone())).unwrap_or_default();
     let v: Vec<(&str, Value)> = vec![
@@ -641,14 +682,16 @@ fn args_for(c: &Career, n: &Night, o: &Outcome, e: &EvSpec, who: &Pick, with: Op
 
 /// The deck after one of your nights (story.rs calls it after people.rs has moved form and
 /// morale): at most two questions after a match (one on Few; at most one that isn't urgent), one
-/// after a scrim, cup or LAN game; then a little chatter. Returns the events asked.
+/// after a scrim, cup or LAN game, and only the room the night has left (story.rs room); then a
+/// little chatter. Returns the events asked.
 pub fn run(c: &mut Career, n: &Night, o: &Outcome) -> Vec<String> {
     if !AFTER.contains(&n.kind.as_str()) {
         return vec![];
     }
     let f = facts(c, n, o);
     let few = events::freq(c) == "few";
-    let slots = if n.kind == "match" && !few { 2 } else { 1 };
+    // (and never past the night's cap with what the clan already asked: story.rs ASKS_PER_NIGHT)
+    let slots = (if n.kind == "match" && !few { 2 } else { 1 }).min(story::room(c, &n.id));
     let mut asked: Vec<String> = Vec::new();
     let mut whos: Vec<String> = Vec::new();
     let mut flavor = 0;
@@ -714,6 +757,10 @@ pub fn eligible(c: &Career, n: &Night, o: &Outcome, e: &Ev, f: &BTreeMap<&'stati
     if c.events.iter().any(|x| x.id == s.id && x.answer.is_none()) {
         return None;
     }
+    // (words about the next match only when there is one: never "against ," U-012)
+    if !next_known(c, n, &s.uses) {
+        return None;
+    }
     let who = select(c, o, &s.who, &e.when, &n.id, not)?;
     let with = match &s.with {
         Some(w) => Some(select(c, o, w, &[], &format!("{}w", n.id), &[who.id.clone()])?),
@@ -775,7 +822,7 @@ pub fn chat_ok(c: &Career, n: &Night, o: &Outcome, ch: &Chat, f: &BTreeMap<&'sta
     if !s.after.iter().any(|a| *a == n.kind) || s.years.is_some_and(|(a, b)| c.year < a || c.year > b) || !fresh(c, &format!("chat:{}", s.id), s.gap, "") {
         return None;
     }
-    if !ch.when.iter().filter(|x| !x.about_who()).all(|x| x.holds(*f.get(x.fact.as_str()).unwrap_or(&0))) {
+    if !ch.when.iter().filter(|x| !x.about_who()).all(|x| x.holds(*f.get(x.fact.as_str()).unwrap_or(&0))) || !next_known(c, n, &s.uses) {
         return None;
     }
     let mut out: Vec<Pick> = Vec::new();
@@ -809,13 +856,35 @@ pub fn default_answers(c: &mut Career) {
             Some(name) => story::say(c, &e.chan, "*", "lockerroom:noAnswer", json!({"name": name}), &e.night),
             None => story::say(c, &e.chan, "*", "lockerroom:noAnswerAll", json!({}), &e.night),
         }
-        let _ = story::answer(c, i, ev.spec.default.min(ev.choices.len().saturating_sub(1)));
+        let _ = story::answer(c, i, default_choice(c, ev));
     }
+}
+
+/// The answer a deck question takes when you don't give one: its own default, unless the fund
+/// can't pay it (then the first one that costs nothing; U-014: a default never spends money the
+/// clan doesn't have)
+pub fn default_choice(c: &Career, ev: &Ev) -> usize {
+    let d = ev.spec.default.min(ev.choices.len().saturating_sub(1));
+    if ev.choices.get(d).is_none_or(|ch| affordable(c, ch)) {
+        return d;
+    }
+    ev.choices.iter().position(|ch| ch.fund >= 0).unwrap_or(d)
+}
+
+/// Whether the clan fund can pay what a choice costs
+pub fn affordable(c: &Career, ch: &Choice) -> bool {
+    ch.fund >= 0 || c.fund + ch.fund >= 0
 }
 
 /// What a deck answer changes beyond story::answer's own (feelings, memories, money, lineup):
 /// the whole clan's morale, the rivalry, the reputation
 pub fn answered(c: &mut Career, e: &Event, ch: &Choice) {
+    // (the fund it moved, in the fund's ledger with the answer that did it: C-024)
+    if ch.fund != 0 {
+        let k = story::choices(&e.id).iter().position(|x| std::ptr::eq(x, ch)).unwrap_or(0);
+        let label = format!("{}.choices.{k}.label", story::ekey(&e.id));
+        super::money::ledger(c, json!({"key": "more.money.locker", "label": label, "args": e.args, "amount": ch.fund}));
+    }
     if ch.team != 0 {
         let me = c.clan.id.clone();
         for p in c.players.iter_mut().filter(|p| p.clan == me && p.id != e.who) {
@@ -885,11 +954,50 @@ pub fn effects(ch: &Choice, has_hint: bool) -> Vec<Value> {
     v
 }
 
+/// Whether a league match night of yours is still to come this season: one waiting, a table
+/// that's still being decided with you in the top places, or a playoff you're still in (C-020)
+pub fn season_left(c: &Career) -> bool {
+    if c.nights.iter().any(|x| x.kind == "match" && x.state != "done") {
+        return true;
+    }
+    let Some(s) = c.league.as_ref() else { return false };
+    if !s.ended.is_empty() {
+        return false;
+    }
+    let me = c.clan.id.as_str();
+    let playoffs: Vec<&super::league::Fixture> = s.fixtures.iter().filter(|f| f.stage != "league").collect();
+    if playoffs.is_empty() {
+        // (the positional week not drawn yet, or the table still open: you may go on)
+        if !s.fixtures.iter().any(|f| f.stage == "league" && f.week > super::season::rr(s)) {
+            return true;
+        }
+        let table = super::league::standings(&s.clans, &s.fixtures);
+        let place = table.iter().position(|r| r.clan == me).unwrap_or(usize::MAX);
+        let through = if table.len() < 4 { 2 } else { 4 };
+        return place < through || s.fixtures.iter().any(|f| f.stage == "league" && f.score.is_none());
+    }
+    let Some(last) = playoffs.iter().filter(|f| f.a == me || f.b == me).max_by_key(|f| (f.week, f.stage == "final")) else { return false };
+    last.score.is_none() || (last.stage == "semi" && super::league::winner(last) == me)
+}
+
+/// After a night that ended your season: its questions still waiting are marked `off`, so their
+/// answers say "next season" where they'd say "sunday" (the page's `_off` texts, parts.tsx gk)
+pub fn season_over_words(c: &mut Career, night: &str) {
+    if season_left(c) {
+        return;
+    }
+    for e in c.events.iter_mut().filter(|e| e.night == night && e.answer.is_none()) {
+        e.args.insert("off".into(), json!(true));
+    }
+}
+
 /// The Locker room's waiting questions for the page: where their words are, what each choice
 /// does, the context line, and the answer each takes if you don't (deck events and the Career
 /// additions' questions; the first slice's own reactions wait for you)
 pub fn view(c: &Career) -> Value {
     let mut out = Vec::new();
+    // (nobody on the bench: a "sits out" answer can't bench anyone, so it says so; C-019)
+    let bench = c.players.iter().any(|p| p.clan == c.clan.id && p.bench);
     for (i, e) in c.events.iter().enumerate().filter(|(_, e)| e.answer.is_none()) {
         let ev = get(&e.id);
         let key = story::ekey(&e.id);
@@ -919,6 +1027,9 @@ pub fn view(c: &Career) -> Value {
                 let hint = ev.is_some_and(|ev| ev.spec.choices.get(k).is_some_and(|x| x.hint));
                 let mut list = effects(ch, hint);
                 for x in list.iter_mut() {
+                    if !bench && x["k"] == "sitOut" {
+                        x["k"] = json!("sitOutNoBench");
+                    }
                     if let Some(r) = x.get("role").and_then(|v| v.as_str()).map(String::from) {
                         x["who"] = json!(role_name(&r));
                     }
@@ -930,7 +1041,13 @@ pub fn view(c: &Career) -> Value {
             Some(ev) if ev.spec.text != "old" => format!("lockerroom:ev.{}.context", e.id),
             _ => format!("lockerroom:ctx.{}", e.id),
         };
-        out.push(json!({"i": i, "id": e.id, "key": key, "ctx": ctx, "choices": chs.len(), "fx": fx, "default": default, "deck": ev.is_some()}));
+        // (what the fund can't pay is greyed out on the page, and refused: story::answer)
+        let affordable: Vec<bool> = chs.iter().map(|ch| affordable(c, ch)).collect();
+        let default = match ev {
+            Some(ev) => Some(default_choice(c, ev)),
+            None => default,
+        };
+        out.push(json!({"i": i, "id": e.id, "key": key, "ctx": ctx, "choices": chs.len(), "fx": fx, "default": default, "deck": ev.is_some(), "affordable": affordable}));
     }
     json!({"pending": out})
 }
@@ -938,3 +1055,7 @@ pub fn view(c: &Career) -> Value {
 #[cfg(test)]
 #[path = "deck_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "deck_locker_tests.rs"]
+mod locker_tests;

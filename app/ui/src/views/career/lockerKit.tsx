@@ -8,7 +8,7 @@ import type { Career as CareerData, Event, View } from "./types";
 import "./locker.css";
 
 export type Fx = { k: string; n?: number; role?: string; who?: string };
-export type LockerPending = { i: number; id: string; key: string; ctx: string; choices: number; fx: Fx[][]; default: number | null; deck: boolean };
+export type LockerPending = { i: number; id: string; key: string; ctx: string; choices: number; fx: Fx[][]; default: number | null; deck: boolean; /** what the clan fund can pay (deck.rs view; an older app's view has none) */ affordable?: boolean[] };
 export type LockerView = { pending: LockerPending[] };
 
 /** the view's Locker room part (an older app's view has none) */
@@ -52,7 +52,7 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
   const asker = e.who === "*" ? "" : c.players.find((p) => p.id === e.who)?.name ?? e.who;
   const args = { ...(e.args as Record<string, string>), asker };
   const ctx = info?.ctx && hasText(info.ctx) ? t(info.ctx, args) : "";
-  const label = (k: number) => t(gk(`${textKey}.choices.${k}.label`, e.args.g), e.args as Record<string, string>);
+  const label = (k: number) => t(gk(`${textKey}.choices.${k}.label`, e.args.g, e.args.off), e.args as Record<string, string>);
   return (
     <div className="career-irc-answer" aria-busy={sending || undefined} data-event={e.id}>
       <p>{asker ? t("locker.waiting", { name: asker }) : tl("ui.waiting")}</p>
@@ -63,8 +63,10 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
       )}
       {Array.from({ length: count }, (_, k) => {
         const fx = info?.fx[k] ?? [];
+        // (money the clan fund doesn't have: greyed out with why, never spent; story.rs answer)
+        const short = info?.affordable?.[k] === false;
         return (
-          <button key={k} type="button" className="career-irc-choice lk-choice" disabled={sending} onClick={() => onPick(k)} data-choice={k}>
+          <button key={k} type="button" className={`career-irc-choice lk-choice${short ? " lk-short" : ""}`} disabled={sending || short} aria-describedby={short ? `lk-short-${e.i}-${k}` : undefined} onClick={() => onPick(k)} data-choice={k}>
             <span className="career-irc-n" aria-hidden="true">{sending ? <span className="spinner" /> : k + 1}</span>
             <span className="lk-choice-main">
               <span className="lk-label">{sending ? busyLabel : label(k)}</span>
@@ -81,6 +83,7 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
                   )}
                 </span>
               )}
+              {short && !sending && <span className="lk-short-why" id={`lk-short-${e.i}-${k}`}>{tl("ui.cantAfford", { fund: String(c.fund) })}</span>}
             </span>
           </button>
         );
@@ -94,5 +97,5 @@ export function LockerAnswer({ c, e, info, count, textKey, sending, busyLabel, o
 
 /** the choices' labels (for a typed answer: it counts as the nearest one) */
 export function choiceLabels(t: (k: string, v?: Record<string, string>) => string, e: Event, textKey: string, count: number) {
-  return Array.from({ length: count }, (_, k) => t(gk(`${textKey}.choices.${k}.label`, e.args.g), e.args as Record<string, string>));
+  return Array.from({ length: count }, (_, k) => t(gk(`${textKey}.choices.${k}.label`, e.args.g, e.args.off), e.args as Record<string, string>));
 }

@@ -686,6 +686,15 @@ and a check every second:
 - extra items through ZP's own buying: a human with no zombie within 700 buys a better gun when
   its gun is weak, then a frost and a fire grenade; a zombie down to a third of its health in a fight
   buys Zombie Madness. ZP's own random bot buys stand aside while `gm_zpbots_buy` is 1
+- the first round's start (`gm_zpstart` 1, also in `ze`, brain or not): ZP picks its game mode once,
+  at the round's start (5.0: 0.1 s in, with whoever is alive). A game started from the app has the
+  round start on an empty server and the person and bots join after it, so 5.0 picked no mode and
+  the round went by without a zombie (ZE: its bots join one side, so the game's own "Game
+  Commencing" restart never came). Once the mode's countdown is over (+3 s), a round with no game
+  mode yet (4.3: `zp_has_round_started` 0; 5.0: `zp_gamemodes_get_current` none) and 2+ players
+  on the teams for 3 s in a row is restarted once (`sv_restartround 1`, logged `[zpstart]`). Never a
+  round that had its mode; never twice in a row (logged instead). Regression:
+  `scripts/zp-firstround/check.py`
 
 The brain (`cs_bot_ls_zombie.cpp`):
 

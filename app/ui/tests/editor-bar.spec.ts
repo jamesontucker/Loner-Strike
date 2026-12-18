@@ -51,7 +51,7 @@ test("one bar: menus left, Save / Playtest / Publish right, the old row's action
   await expect(view.getByRole("menuitem", { name: /^Top view/ }).locator("kbd")).toBeVisible();
   await page.keyboard.press("Escape");
   const map = await menu(page, "Map");
-  await expect(map.getByRole("menuitem", { name: /^Playtest/ }).locator("kbd")).toHaveText("F5");
+  await expect(map.getByRole("menuitem", { name: /^Test in Play/ }).locator("kbd")).toHaveText("F5");
   await expect(map.getByRole("menuitem", { name: /^Publish…/ })).toBeVisible();
   await page.keyboard.press("Escape");
   // the view buttons work from the bar

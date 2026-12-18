@@ -99,18 +99,18 @@ pub fn remote_sh(e: &Entry, on: bool) -> String {
     let off_now = off_now_sh(&u, &cfg);
     format!(
         r#"{head}umask 077
-grep -qw avx2 /proc/cpuinfo || [ "$(uname -m)" = aarch64 ] || fail "This machine's processor is too old for the chat model: it needs AVX2."
+grep -qw avx2 /proc/cpuinfo || [ "$(uname -m)" = aarch64 ] || fail "AI Conversation needs a newer processor on this machine (AVX2)."
 case "$(uname -m)" in
-{rt}  *) fail "The chat model doesn't run on this kind of machine ($(uname -m))." ;;
+{rt}  *) fail "AI Conversation doesn't run on this kind of machine ($(uname -m))." ;;
 esac
 D="$HOME/{dir}"; mkdir -p "$D"
 L="$D/llama-{tag}"
 if [ ! -x "$L/llama-server" ]; then
   echo "@@STEP llama"
-  curl -fsSL --retry 3 -o "$D/llama.part" "$RT_URL" || fail "Couldn't download llama.cpp."
-  [ "$(sha256sum "$D/llama.part" | cut -c1-64)" = "$RT_SHA" ] || {{ rm -f "$D/llama.part"; fail "llama.cpp didn't download whole."; }}
+  curl -fsSL --retry 3 -o "$D/llama.part" "$RT_URL" || fail "Couldn't download the program AI Conversation runs on (llama.cpp)."
+  [ "$(sha256sum "$D/llama.part" | cut -c1-64)" = "$RT_SHA" ] || {{ rm -f "$D/llama.part"; fail "The program AI Conversation runs on (llama.cpp) didn't download whole."; }}
   rm -rf "$L.tmp"; mkdir -p "$L.tmp"; tar xzf "$D/llama.part" -C "$L.tmp" --no-same-owner; rm -f "$D/llama.part"
-  S="$(find "$L.tmp" -name llama-server -type f | head -1)"; [ -n "$S" ] || fail "llama.cpp's archive has no llama-server."
+  S="$(find "$L.tmp" -name llama-server -type f | head -1)"; [ -n "$S" ] || fail "The download of the program AI Conversation runs on (llama.cpp) has no server in it."
   rm -rf "$L"; mv "$(dirname "$S")" "$L"; rm -rf "$L.tmp"; chmod 755 "$L/llama-server"
   # (older builds of ours, now unused)
   find "$D" -maxdepth 1 -name 'llama-*' -type d ! -name "llama-{tag}" -exec rm -rf {{}} +
@@ -121,8 +121,8 @@ if [ "$(sha256sum "$M" 2>/dev/null | cut -c1-64)" != "{sha}" ]; then
   # (in the background, so the app can show how far it got: @@PCT every second)
   rm -f "$M.part"; curl -fsSL -C - --retry 8 --retry-all-errors -o "$M.part" "{url}" & CP=$!
   while kill -0 "$CP" 2>/dev/null; do echo "@@PCT $(( $(stat -c %s "$M.part" 2>/dev/null || echo 0) * 100 / {size} ))"; sleep 1; done
-  wait "$CP" || fail "Couldn't download the chat model."
-  [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "The chat model didn't download whole."; }}
+  wait "$CP" || fail "Couldn't download AI Conversation's model."
+  [ "$(sha256sum "$M.part" | cut -c1-64)" = "{sha}" ] || {{ rm -f "$M.part"; fail "AI Conversation's model didn't download whole."; }}
   mv -f "$M.part" "$M"
 fi
 {threads}{full_threads}sudo tee /etc/systemd/system/{u}.service >/dev/null <<EOF
@@ -185,7 +185,7 @@ done
 if [ -z "$UP" ]; then
   WHY="$(sudo -n journalctl _SYSTEMD_UNIT={u}.service --since "$T0" --no-pager -o cat 2>/dev/null | grep -iE 'error|fail|cannot|unable' | tail -1 | cut -c1-200 || true)"
 {off_now}  ls /etc/systemd/system/lonerstrike-*-chatty.service >/dev/null 2>&1 || rm -rf "$D"
-  fail "llama-server didn't start${{WHY:+ ($WHY)}}. The chat model is off again."
+  fail "AI Conversation didn't start on the server${{WHY:+ ($WHY)}}, so it's off again."
 fi
 systemctl is-active --quiet {server} || sudo systemctl stop {u}
 # (the game reads it at every map start)
@@ -231,12 +231,12 @@ if command -v ldd >/dev/null; then
   NF="$(missing)"
   case " $NF " in *" libgomp.so.1 "*)
     echo "@@STEP libs"
-    command -v apt-get >/dev/null || fail "llama.cpp needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."
+    command -v apt-get >/dev/null || fail "AI Conversation needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."
     APT="sudo -n env DEBIAN_FRONTEND=noninteractive apt-get -q -o DPkg::Lock::Timeout=300"
-    $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1 || { $APT update >/dev/null 2>&1; $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1; } || fail "Couldn't install libgomp1, which llama.cpp needs (sudo apt-get install libgomp1)."
+    $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1 || { $APT update >/dev/null 2>&1; $APT install -y --no-install-recommends libgomp1 >/dev/null 2>&1; } || fail "Couldn't install libgomp1, which AI Conversation needs (sudo apt-get install libgomp1)."
     NF="$(missing)" ;;
   esac
-  [ -z "$NF" ] || fail "llama.cpp can't run on this machine: it's missing $NF."
+  [ -z "$NF" ] || fail "AI Conversation can't run on this machine: it's missing $NF."
 fi
 "#;
 
@@ -349,28 +349,28 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
 fn known_failure(why: &str) -> Option<String> {
     use crate::i18n::Msg;
     let fixed = [
-        Msg::new("smartchat.linuxNoAvx2", "This machine's processor is too old for the chat model: it needs AVX2."),
-        Msg::new("smartchat.linuxRuntimeDownloadFailed", "Couldn't download llama.cpp."),
-        Msg::new("smartchat.linuxRuntimeNotWhole", "llama.cpp didn't download whole."),
-        Msg::new("smartchat.linuxRuntimeNoServer", "llama.cpp's archive has no llama-server."),
-        Msg::new("smartchat.linuxModelDownloadFailed", "Couldn't download the chat model."),
-        Msg::new("smartchat.linuxModelNotWhole", "The chat model didn't download whole."),
-        Msg::new("smartchat.linuxDidntStart", "llama-server didn't start. The chat model is off again."),
-        Msg::new("smartchat.linuxNoLibgomp", "llama.cpp needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."),
-        Msg::new("smartchat.linuxLibgompInstallFailed", "Couldn't install libgomp1, which llama.cpp needs (sudo apt-get install libgomp1)."),
+        Msg::new("smartchat.linuxNoAvx2", "AI Conversation needs a newer processor on this machine (AVX2)."),
+        Msg::new("smartchat.linuxRuntimeDownloadFailed", "Couldn't download the program AI Conversation runs on (llama.cpp)."),
+        Msg::new("smartchat.linuxRuntimeNotWhole", "The program AI Conversation runs on (llama.cpp) didn't download whole."),
+        Msg::new("smartchat.linuxRuntimeNoServer", "The download of the program AI Conversation runs on (llama.cpp) has no server in it."),
+        Msg::new("smartchat.linuxModelDownloadFailed", "Couldn't download AI Conversation's model."),
+        Msg::new("smartchat.linuxModelNotWhole", "AI Conversation's model didn't download whole."),
+        Msg::new("smartchat.linuxDidntStart", "AI Conversation didn't start on the server, so it's off again."),
+        Msg::new("smartchat.linuxNoLibgomp", "AI Conversation needs the system library libgomp.so.1 (OpenMP), which this machine doesn't have. Install it with the system's package manager (the package is usually called libgomp or libgomp1), then turn it on again."),
+        Msg::new("smartchat.linuxLibgompInstallFailed", "Couldn't install libgomp1, which AI Conversation needs (sudo apt-get install libgomp1)."),
     ];
     if let Some(m) = fixed.iter().find(|m| m.en() == why) {
         return Some(m.en());
     }
     let between = |pre: &str, post: &str| why.strip_prefix(pre).and_then(|r| r.strip_suffix(post)).filter(|v| !v.is_empty()).map(str::to_string);
-    if let Some(v) = between("The chat model doesn't run on this kind of machine (", ").") {
-        return Some(Msg::new("smartchat.linuxWrongMachine", "The chat model doesn't run on this kind of machine ({{arch}}).").arg("arch", v).en());
+    if let Some(v) = between("AI Conversation doesn't run on this kind of machine (", ").") {
+        return Some(Msg::new("smartchat.linuxWrongMachine", "AI Conversation doesn't run on this kind of machine ({{arch}}).").arg("arch", v).en());
     }
-    if let Some(v) = between("llama-server didn't start (", "). The chat model is off again.") {
-        return Some(Msg::new("smartchat.linuxDidntStartWhy", "llama-server didn't start ({{reason}}). The chat model is off again.").arg("reason", v).en());
+    if let Some(v) = between("AI Conversation didn't start on the server (", "), so it's off again.") {
+        return Some(Msg::new("smartchat.linuxDidntStartWhy", "AI Conversation didn't start on the server ({{reason}}), so it's off again.").arg("reason", v).en());
     }
-    if let Some(v) = between("llama.cpp can't run on this machine: it's missing ", ".") {
-        return Some(Msg::new("smartchat.linuxMissingLibs", "llama.cpp can't run on this machine: it's missing {{libs}}.").arg("libs", v).en());
+    if let Some(v) = between("AI Conversation can't run on this machine: it's missing ", ".") {
+        return Some(Msg::new("smartchat.linuxMissingLibs", "AI Conversation can't run on this machine: it's missing {{libs}}.").arg("libs", v).en());
     }
     if let Some(v) = between("The user ", " can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.") {
         return Some(Msg::new("smartchat.linuxNoSudo", "The user {{user}} can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.").arg("user", v).en());
@@ -527,9 +527,9 @@ mod tests {
 
     #[test]
     fn failure_reasons_are_messages() {
-        assert_eq!(known_failure("Couldn't download the chat model.").as_deref(), Some("Couldn't download the chat model."));
-        assert_eq!(known_failure("The chat model doesn't run on this kind of machine (riscv64).").as_deref(), Some("The chat model doesn't run on this kind of machine (riscv64)."));
-        assert_eq!(known_failure("llama.cpp can't run on this machine: it's missing libfoo.so.2.").as_deref(), Some("llama.cpp can't run on this machine: it's missing libfoo.so.2."));
+        assert_eq!(known_failure("Couldn't download AI Conversation's model.").as_deref(), Some("Couldn't download AI Conversation's model."));
+        assert_eq!(known_failure("AI Conversation doesn't run on this kind of machine (riscv64).").as_deref(), Some("AI Conversation doesn't run on this kind of machine (riscv64)."));
+        assert_eq!(known_failure("AI Conversation can't run on this machine: it's missing libfoo.so.2.").as_deref(), Some("AI Conversation can't run on this machine: it's missing libfoo.so.2."));
         assert!(known_failure("tar: something odd").is_none());
         // every fail "..." in the script is one of them
         let sh = remote_sh(&server("a", 27016, 12), true);
@@ -603,7 +603,7 @@ mod tests {
         assert!(fail.contains(&off_now_sh(&unit("a"), &cfg_path(&server("a", 27017, 11)))), "{fail}");
         assert!(fail.contains("disable --now lonerstrike-a-chatty") && fail.contains("rm -f /etc/systemd/system/lonerstrike-a-chatty.service"));
         assert!(fail.contains("printf 'gm_ai_model \"\"\\n'"));
-        assert!(fail.contains("fail \"llama-server didn't start${WHY:+ ($WHY)}. The chat model is off again.\""), "{fail}");
+        assert!(fail.contains("fail \"AI Conversation didn't start on the server${WHY:+ ($WHY)}, so it's off again.\""), "{fail}");
         // a restart loop ends the wait early
         assert!(on.contains("-p NRestarts --value lonerstrike-a-chatty"));
     }
@@ -620,8 +620,8 @@ mod tests {
         assert!(LIBS_SH.contains("*\" libgomp.so.1 \"*)"));
         assert!(LIBS_SH.contains("DEBIAN_FRONTEND=noninteractive apt-get") && LIBS_SH.contains("install -y --no-install-recommends libgomp1"));
         assert!(LIBS_SH.contains("$APT update"), "a server that never ran apt update has no package lists");
-        assert!(LIBS_SH.contains("command -v apt-get >/dev/null || fail \"llama.cpp needs the system library libgomp.so.1"));
-        assert!(LIBS_SH.contains("[ -z \"$NF\" ] || fail \"llama.cpp can't run on this machine: it's missing $NF.\""));
+        assert!(LIBS_SH.contains("command -v apt-get >/dev/null || fail \"AI Conversation needs the system library libgomp.so.1"));
+        assert!(LIBS_SH.contains("[ -z \"$NF\" ] || fail \"AI Conversation can't run on this machine: it's missing $NF.\""));
     }
 
     /// Runs `sh` in bash (Git's on Windows) and gives what it wrote; None when there's no bash.
@@ -695,9 +695,9 @@ mod tests {
         let Some(gomp) = run("\\tlibgomp.so.1 => not found\\n\\tlibc.so.6 => /lib/libc.so.6\\n", true) else { return };
         assert!(gomp.contains("@@STEP libs") && gomp.contains("OK\nRAN env DEBIAN_FRONTEND=noninteractive apt-get -q -o DPkg::Lock::Timeout=300 install -y --no-install-recommends libgomp1"), "{gomp}");
         let other = run("\\tlibfoo.so.2 => not found\\n", true).unwrap();
-        assert!(other.contains("@@FAIL llama.cpp can't run on this machine: it's missing libfoo.so.2.") && !other.contains("OK"), "{other}");
+        assert!(other.contains("@@FAIL AI Conversation can't run on this machine: it's missing libfoo.so.2.") && !other.contains("OK"), "{other}");
         let no_apt = run("\\tlibgomp.so.1 => not found\\n", false).unwrap();
-        assert!(no_apt.contains("@@FAIL llama.cpp needs the system library libgomp.so.1"), "{no_apt}");
+        assert!(no_apt.contains("@@FAIL AI Conversation needs the system library libgomp.so.1"), "{no_apt}");
         let fine = run("\\tlibc.so.6 => /lib/libc.so.6\\n", true).unwrap();
         assert!(!fine.contains("@@STEP libs") && !fine.contains("RAN") && fine.trim_end().ends_with("OK"), "{fine}");
     }

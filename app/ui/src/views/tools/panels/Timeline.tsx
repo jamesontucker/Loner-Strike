@@ -68,6 +68,10 @@ export function Timeline({ replay }: { replay: Replay }) {
   const name = useMemo(() => new Map(replay.players.map((p) => [p.id, p.name])), [replay]);
   const recent = replay.kills.filter((k) => k.t <= time && k.t > time - 20).slice(-5).reverse();
   const players = [...replay.players].sort((a, b) => a.team - b.team || a.name.localeCompare(b.name));
+  // (opened from Career: the one person among the bots is you)
+  const career = useTools((s) => s.careerReplay);
+  const people = players.filter((p) => !p.bot);
+  const you = career?.id === replay.id && people.length === 1 ? people[0].id : null;
 
   return (
     <section className="tools-panel" aria-label={tx("replay")}>
@@ -101,7 +105,7 @@ export function Timeline({ replay }: { replay: Replay }) {
           const picked = sel?.kind === "bot" && sel.id === p.id;
           return (
             <li key={p.id} className={alive ? "" : "muted"}>
-              <button type="button" className="link inline" style={{ color: TEAM_COLOUR[p.team] }} aria-pressed={picked} onClick={() => select({ kind: "bot", id: p.id })}>{p.name}</button>
+              <button type="button" className="link inline" style={{ color: TEAM_COLOUR[p.team] }} aria-pressed={picked} onClick={() => select({ kind: "bot", id: p.id })}>{p.id === you ? tx("you", { name: p.name }) : p.name}</button>
               {alive && (
                 <button type="button" className={`chip tools-follow${follow === p.id ? " on" : ""}`} aria-pressed={follow === p.id} title={tx("keepCameraPlayerOrbit")} onClick={() => {
                   setFollow(follow === p.id ? null : p.id);

@@ -10,6 +10,9 @@ import "./career.css";
 import type { MoreTab } from "./more/pages";
 import { TrailSwitch } from "../TrailSwitch";
 import { NumInput } from "../../numInput";
+import { Crest } from "./art";
+import { Portrait } from "./models";
+import "./rooms.css";
 
 
 export type Tab = "tryouts" | "lineup" | "week" | "team" | "league" | "practice" | "scouting" | "locker" | "clan" | "result" | "settings" | "overlay" | "night" | "why" | "browser" | "coop" | "coop-rules" | "help" | "fund" | "m-news" | MoreTab;
@@ -21,7 +24,9 @@ export type NewClan = { name: string; tag: string; style: string; region: string
 export const TAG_STYLES = ["[tag]", "tag|", "-=tag=-", "tag.", "(tag)"];
 export const REGIONS = ["us", "uk", "de", "se", "fi", "pl", "fr", "nl", "dk", "br", "ru", "au", "ca", "es", "ar", "cl", "ua", "kr", "cn", "jp", "za", "tr", "eg", "nz"];
 
-export const gk = (key: string, g?: unknown) => (g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key);
+export const gk = (key: string, g?: unknown, off?: unknown) =>
+  // (after your season ended: "next season" where the line says "sunday"; deck.rs season_over_words)
+  off === true && hasText(`${key}_off`, "career") ? `${key}_off` : g === "f" && (hasText(`${key}_f`, "career") || hasText(`${key}_f_other`, "career")) ? `${key}_f` : key;
 
 /** Rival skill: Gentle / Normal / Steep (curve.rs) */
 export function RivalPick({ value, set, disabled }: { value: string; set: (v: string) => void; disabled?: boolean }) {
@@ -52,9 +57,19 @@ export function until(at: number, now: number) {
 
 // ---- This week ---------------------------------------------------------------------------
 
-export function rulesLine(n: Night) {
+/** A practice match's sparring clan and how it plays, as a sentence: "Sauna Rush on AWPs",
+ *  "Sauna Rush playing like your rival (Night Shift)" (U-063: the picker's labels stay labels) */
+export function sparLine(n: Night, c?: CareerData) {
+  const name = (id: string) => (id === c?.clan.id ? c.clan.name : c?.others.find((o) => o.id === id)?.name);
+  const clan = (n.vs && name(n.vs)) || tr("career:practice.sparClan");
+  const rival = c?.league?.rival ? name(c.league.rival) ?? "" : "";
+  const style = n.style && hasText(`practice.sparLine.${n.style}`, "career") ? n.style : "plain";
+  return style === "rival" && !rival ? tr("career:practice.sparLine.rivalNone", { clan }) : tr(`career:practice.sparLine.${style}`, { clan, rival });
+}
+
+export function rulesLine(n: Night, c?: CareerData) {
   if (n.kind === "dryrun") return tr("career:practice.dryRunRules", { rounds: n.maxrounds });
-  if (n.style) return tr("career:practice.sparRules", { rounds: n.maxrounds, style: tr(`career:practice.styles.${n.style}`) });
+  if (n.style) return tr("career:practice.sparRules", { rounds: n.maxrounds, line: sparLine(n, c) });
   return n.playall ? tr("career:night.rulesScrim", { rounds: n.maxrounds }) : tr("career:night.rulesMatch", { rounds: n.maxrounds, win: n.maxrounds / 2 + 1 });
 }
 
@@ -533,6 +548,36 @@ export function HallOfFame() {
   );
 }
 
+/** A fallen clan's five and its best moments, as the Hall of Fame's memorial shows them: the
+ *  Careers page's card and the career's own memorial page (U-067). `children` go under the moments. */
+export function MemorialBody({ players, moments, moment, game, max, children }: { players: { id: string; name: string; pos: string }[]; moments: Moment[]; moment: (m: Moment) => string; game: string; max?: number; children?: ReactNode }) {
+  const { t } = useT("career");
+  return (
+    <div className="rooms-start rooms-mcols">
+      <div>
+        <h3>{t("rooms.careers.theFive")}</h3>
+        <ul className="rooms-five">
+          <li><Portrait id="you" name={t("lineup.you")} game={game} size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>
+          {players.slice(0, 5).map((p) => (
+            <li key={p.id}><Portrait id={p.id} name={p.name} game={game} size={48} className="rooms-gsb" /><span><b>{p.name}</b><small>{t(`lineup.pos.${p.pos}`)}</small></span></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>{t("rooms.careers.bestMoments")}</h3>
+        {moments.length ? (
+          <ul className="rooms-moments">
+            {moments.slice(0, max ?? moments.length).map((m, i) => <li key={i}><span className="rooms-pin">{i + 1}</span><span>{moment(m)}{m.map && <small className="rooms-dim">{m.map}</small>}</span></li>)}
+          </ul>
+        ) : (
+          <p className="rooms-dim rooms-small">{t("rooms.careers.noMoments")}</p>
+        )}
+        {children}
+      </div>
+    </div>
+  );
+}
+
 /** A dead Hardcore clan's memorial: how it ended, the record, the players, the moments; then the
  *  end, or going on as Standard */
 export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<Fate["dead"]>; setView: (v: View) => void }) {
@@ -553,6 +598,7 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
   return (
     <div className="stack career-memorial">
       <section className="panel career-memorial-hero">
+        <Crest clan={c.clan} size={96} className="rooms-gs career-memorial-crest" />
         <p className="career-sub">{t("fate.memorial")}</p>
         <h1>{c.clan.name}</h1>
         <p className="career-memorial-years">{t("fate.ended", { season: t(`seasons.${m.season || "spring"}`), year: m.year })}</p>
@@ -564,16 +610,8 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
         <div className="panel"><span>{t("fate.titles")}</span><b>{m.titles}</b></div>
         <div className="panel"><span>{t("fate.best")}</span><b>{m.best ? t("fate.bestLine", { division: t(`ladder.divisions.${m.best.division}`), place: m.best.place }) : "-"}</b></div>
       </section>
-      <section>
-        <SectionHead title={t("fate.players")} />
-        <ul className="career-memorial-players">
-          <li><b>{t("lineup.you")}</b></li>
-          {m.players.map((p) => <li key={p.id}><b>{p.name}</b> <span className="muted">{t(`lineup.pos.${p.pos}`)}, {p.age}</span></li>)}
-        </ul>
-      </section>
-      <section>
-        <SectionHead title={t("fate.moments.title")} />
-        {m.moments.length ? <ul className="career-memorial-moments">{m.moments.map((x, i) => <li key={i}>{moment(x)}</li>)}</ul> : <p className="muted">{t("fate.moments.none")}</p>}
+      <section className="rooms-box rooms-memo">
+        <MemorialBody players={m.players} moments={m.moments} moment={moment} game={c.game} />
       </section>
       <section className="panel career-memorial-choice">
         <h2>{t("fate.whatNow")}</h2>

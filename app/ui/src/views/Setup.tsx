@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
 import { getJsonAt, postJson, useActions } from "../api";
 import { BOT_NOTE, BOT_RATING, BOT_RATING_INFO, gameShort, gameTitle } from "../games";
 import { Icon } from "../icons";
-import { useSetupJob, waitForSetupJob } from "../queries";
+import { queryClient, useSetupJob, waitForSetupJob } from "../queries";
 import { useNav } from "../store";
 import { BusyButton, Info, Sheet, SteamProgress, useToast } from "../ui";
 import { FitTag, machineParts, useFeatures, type Features } from "./Downloads";
@@ -61,6 +61,8 @@ export function recommendedPicks(f: Features): Picks {
 }
 const JUST_PLAY: Picks = { ai: null, speech: null, voices: true, live: false };
 const GIB = 1073741824;
+/** About how big every game mode and add-on is together (MB) */
+const MODES_MB = 85;
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac/.test(navigator.platform);
 
@@ -118,6 +120,17 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
   // mode picker's sheet, and the AI features (sizes and how well each runs here, from features.rs)
   const [how, setHow] = useState<"play" | "rec" | "pick">("rec");
   const [modesOpen, setModesOpen] = useState(false);
+  // (the modes picked when the sheet opened: Done makes it "Pick" only when they changed, U-098)
+  const modesAtOpen = useRef("");
+  const chosenKey = () => chosen.map((c) => c.id).sort().join(",");
+  const openModes = () => {
+    modesAtOpen.current = chosenKey();
+    setModesOpen(true);
+  };
+  const closeModes = () => {
+    setModesOpen(false);
+    if (chosenKey() !== modesAtOpen.current) setHow("pick");
+  };
   const featQ = useFeatures(install?.hl);
   const feat = featQ.data;
   const [picks, setPicks] = useState<Picks | null>(null);
@@ -142,10 +155,15 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
     setHow("pick");
     setPicks((cur) => ({ ...(cur ?? JUST_PLAY), ...p }));
   };
-  const aiList = feat && picks ? aiDownloads(feat, picks) : [];
-  const aiBytes = aiList.reduce((n, [, b]) => n + b, 0);
+  // (U-090: the bot voice pack isn't an AI model: its own "Bot voices" line beside the game's, so
+  // Just play's "No AI models" stays true; its bytes still count for the space check)
+  const dlList = feat && picks ? aiDownloads(feat, picks) : [];
+  const dlBytes = dlList.reduce((n, d) => n + d.bytes, 0);
+  const aiList = dlList.filter((d) => !d.pack);
+  const aiBytes = aiList.reduce((n, d) => n + d.bytes, 0);
+  const packBytes = dlBytes - aiBytes;
   const modelsFree = feat?.space.models.free ?? null;
-  const short = aiBytes > 0 && modelsFree != null && modelsFree < aiBytes + GIB;
+  const short = dlBytes > 0 && modelsFree != null && modelsFree < dlBytes + GIB;
   // (setup also brings the fun and popular maps the game doesn't have yet: up to 24, from GameBanana)
 
   const { run, busy } = useActions();
@@ -309,7 +327,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                 <div className={`ch-card ch-plain${chosen.length ? " on" : ""}`}>
                   <span className="ch-name">{preset === "all" ? `${t("choose.modesAll")} (${usable.length})` : preset === "basics" ? t("choose.modesBasics") : t("choose.modesPicked", { count: chosen.length, total: usable.length })}</span>
                   <span className="ch-desc">{t("choose.modesText")}</span>
-                  <span className="ch-meta"><button type="button" className="link small" onClick={() => setModesOpen(true)}>{t("choose.pickModes")}</button></span>
+                  <span className="ch-meta"><button type="button" className="link small" onClick={openModes}>{t("choose.pickModes")}</button></span>
                 </div>
 
                 {feat && picks && (feat.ai.supported || feat.speech.supported || feat.voices.built) && (
@@ -324,21 +342,23 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                 <h3>{t("choose.summary")}</h3>
                 <ul className="sum-list">
                   <li><span>{t("choose.sumBasics")}</span><span>{t("choose.basicsSize")}</span></li>
-                  {chosen.length > 0 && <li><span>{t("choose.sumModes", { count: chosen.length })}</span><span>{preset === "all" ? "~85 MB" : ""}</span></li>}
-                  {aiList.map(([what, b]) => <li key={what}><span>{what}</span><span>{fmtSize(b)}</span></li>)}
+                  {/* (about 85 MB for all of them; a picked few, their share of it) */}
+                  {chosen.length > 0 && <li><span>{t("choose.sumModes", { count: chosen.length })}</span><span>~{tr("common:units.mb", { n: Math.max(1, Math.round((MODES_MB * chosen.length) / Math.max(1, usable.length))) })}</span></li>}
+                  {packBytes > 0 && <li className="sum-voices"><span>{t("choose.sumPack")}</span><span>{fmtSize(packBytes)}</span></li>}
+                  {aiList.map((d) => <li key={d.what}><span>{d.what}</span><span>{fmtSize(d.bytes)}</span></li>)}
                 </ul>
                 <div className="sum-total"><span>{t("choose.total")}</span><span>{aiBytes > 0 ? fmtSize(aiBytes) : t("choose.nothingAi")}</span></div>
                 {feat && modelsFree != null && (
                   <div className="sum-disk">
                     <span><Trans t={t} k="choose.free" vars={{ free: fmtSize(modelsFree), place: feat.space.models.place }} components={{ b: <b /> }} /></span>
-                    <progress max={modelsFree} value={Math.min(aiBytes, modelsFree)} className={short ? "short" : ""} aria-label={t("choose.total")} />
+                    <progress max={modelsFree} value={Math.min(dlBytes, modelsFree)} className={short ? "short" : ""} aria-label={t("choose.summary")} />
                     {feat.space.game && feat.space.game.free != null && feat.space.game.place !== feat.space.models.place && <span className="muted small">{t("choose.freeGame", { free: fmtSize(feat.space.game.free), place: feat.space.game.place })}</span>}
                     <span className="muted small">{t("choose.spare")}</span>
                   </div>
                 )}
                 {short && feat && picks && (
                   <div className="warnbox" role="alert">
-                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(aiBytes + GIB), free: fmtSize(modelsFree ?? 0), place: feat.space.models.place }} components={{ b: <b /> }} />{" "}
+                    <Trans t={t} k="choose.short" vars={{ need: fmtSize(dlBytes + GIB), free: fmtSize(modelsFree ?? 0), place: feat.space.models.place }} components={{ b: <b /> }} />{" "}
                     <button type="button" className="link small" onClick={() => { setHow("pick"); setPicks(fitTo(feat, picks, (modelsFree ?? 0) - GIB)); }}>{t("choose.fit")}</button>
                   </div>
                 )}
@@ -347,7 +367,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                     <input type="checkbox" checked={autoOn ?? feat.auto_on} onChange={(e) => setAutoOn(e.target.checked)} /> {t("choose.autoOn")}
                   </label>
                 )}
-                <p className="muted small">{t("choose.time")}</p>
+                <p className="muted small">{t(aiBytes > 0 ? "choose.time" : packBytes > 0 ? "choose.timeVoices" : "choose.timeGame")}</p>
               </aside>
             </div>
             {gameOpen && (
@@ -366,7 +386,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
               skip={fromSettings ? undefined : onClose}
             />
             {modesOpen && (
-              <Sheet label={t("choose.modes")} onClose={() => setModesOpen(false)} className="sheet wide modes-sheet">
+              <Sheet label={t("choose.modes")} onClose={closeModes} className="sheet wide modes-sheet">
                 <div className="sheet-body">
                   <h2>{t("choose.modes")}</h2>
                   <div className="seg presets-seg" role="group" aria-label={t("content.howMuch")}>
@@ -393,20 +413,26 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
                             key={c.id}
                             className="pick"
                             aria-pressed={on}
-                            disabled={preset === "all"}
-                            onClick={() => setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })}
+                            onClick={() => {
+                              // in Everything, a click on a mode is "everything but this one": Let me pick, with it off
+                              if (preset === "all") {
+                                setPreset("pick");
+                                setPicked(new Set(usable.filter((x) => x.id !== c.id).map((x) => x.id)));
+                              } else setPicked((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; });
+                            }}
                           >
                             <Icon name={c.id.replace(/^(mode|addon)-/, "")} size={22} />
                             <span className="pick-name">{catalogName(c)}<small>{c.kind === "addon" ? t("content.addon") : t("content.mode")}</small></span>
                             {c.description && <span className="pick-desc">{catalogDesc(c)}</span>}
                             {ratingOf(c) && <span className={`bots-note ${ratingOf(c)}`} title={BOT_RATING_INFO}>{BOT_NOTE[ratingOf(c)!]}</span>}
+                            <span className="check" aria-hidden="true">{on ? "✓" : ""}</span>
                           </button>
                         );
                       })}
                     </div>
                   )}
                   <div className="row end">
-                    <button type="button" className="btn primary" onClick={() => { setModesOpen(false); setHow("pick"); }}>{t("choose.modesDone")}</button>
+                    <button type="button" className="btn primary" onClick={closeModes}>{t("choose.modesDone")}</button>
                   </div>
                 </div>
               </Sheet>
@@ -473,6 +499,7 @@ export function Setup({ scan, fromSettings, onClose, onDone, onRescan }: { scan:
               <li><span className="kbd">{t("done.makeKey")}</span><span>{t("done.make")}</span></li>
               <li><span className="kbd">{t("done.phoneKey")}</span><span>{t("done.phone")}</span></li>
               {aiBytes > 0 && <li><span className="kbd">{t("done.ai")}</span><span>{t("done.aiText")}</span></li>}
+              {aiBytes === 0 && packBytes > 0 && <li><span className="kbd">{t("done.voicesKey")}</span><span>{t("done.voicesText")}</span></li>}
               {new Set([...games, ...(install?.games.filter((g) => g.installed).map((g) => g.id) ?? [])]).size > 1 && (
                 <li><span className="kbd">{t("done.gamesKey")}</span><span>{t("done.games")}</span></li>
               )}
@@ -537,8 +564,24 @@ function Nav({ back, backLabel, next, canNext = true, nextLabel, busy = false, b
 function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan: () => void; onClose: () => void }) {
   const [looking, setLooking] = useState(false);
   const [choosing, setChoosing] = useState(false);
+  // Look again found nothing (U-099): said, and the folder button is next
+  const [still, setStill] = useState(false);
+  const chooseRef = useRef<HTMLSpanElement>(null);
   const { t } = useT("setup");
   const toast = useToast();
+  // look again: a game found turns this screen into setup's (onRescan brings the rest); none, and it says so
+  const lookAgain = async () => {
+    setLooking(true);
+    setStill(false);
+    try {
+      await queryClient.refetchQueries({ queryKey: ["scan"] });
+      if (queryClient.getQueryData<Scan>(["scan"])?.installs.length) return onRescan();
+      setStill(true);
+      chooseRef.current?.querySelector("button")?.focus();
+    } finally {
+      setLooking(false);
+    }
+  };
   // a game somewhere Loner-Strike doesn't look (another Steam library, another bottle):
   // the player points at its Half-Life folder, and it's looked for again
   const choose = async () => {
@@ -581,11 +624,12 @@ function NoGame({ nativeMac, onRescan, onClose }: { nativeMac: boolean; onRescan
             </p>
           )}
           <div className="row">
-            <BusyButton className="btn primary" busy={looking} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => { setLooking(true); onRescan(); setTimeout(() => setLooking(false), 1500); }} />
+            <BusyButton className="btn primary" busy={looking} label={t("noGame.lookAgain")} busyLabel={t("noGame.looking")} onClick={() => void lookAgain()} />
             {/* (also with the Mac Half-Life: the CrossOver one may be in a bottle Loner-Strike didn't look in: QA4-CORE UX 13) */}
-            <BusyButton className="btn" busy={choosing} label={t("noGame.choose")} busyLabel={t("noGame.choosing")} onClick={choose} />
+            <span ref={chooseRef} style={{ display: "contents" }}><BusyButton className="btn" busy={choosing} label={t("noGame.choose")} busyLabel={t("noGame.choosing")} onClick={choose} /></span>
             <button className="btn" onClick={onClose}>{t("noGame.continue")}</button>
           </div>
+          {still && <p className="warnbox no-game-still" role="status">{tr("common:noGameHelp.stillNone")}</p>}
           <p className="muted small-note">
             {nativeMac
               ? t("noGame.hintMac")
@@ -609,18 +653,21 @@ function SetupLanguage() {
   );
 }
 
-/** What the picks download that isn't here yet: [what, bytes], the order model once. */
-function aiDownloads(f: Features, p: Picks): [string, number][] {
-  const out: [string, number][] = [];
+/** One download the picks bring: what, its size, and whether it's the bot voice pack (not an AI model). */
+type Dl = { what: string; bytes: number; pack?: boolean };
+/** What the picks download that isn't here yet, the order model once. */
+function aiDownloads(f: Features, p: Picks): Dl[] {
+  const out: Dl[] = [];
+  const add = (what: string, bytes: number, pack?: boolean) => out.push({ what, bytes, ...(pack ? { pack } : {}) });
   const tr2 = (k: string, v?: Record<string, string | number>) => trSetup(k, v);
   const tier = f.ai.choice?.tiers.find((x) => x.tier === p.ai);
-  if (p.ai && tier && !tier.downloaded) out.push([tr2("choose.sumAi", { tier: tr2(`choose.tier.${tier.tier}`) }), tier.size]);
+  if (p.ai && tier && !tier.downloaded) add(tr2("choose.sumAi", { tier: tr2(`choose.tier.${tier.tier}`) }), tier.size);
   const sp = f.speech.choice.sizes.find((x) => x.size === p.speech);
-  if (p.speech && sp && !sp.downloaded) out.push([tr2("choose.sumSpeech", { size: tr2(`choose.tier.${sp.size}`) }), sp.bytes]);
+  if (p.speech && sp && !sp.downloaded) add(tr2("choose.sumSpeech", { size: tr2(`choose.tier.${sp.size}`) }), sp.bytes);
   const ord = f.orders.sizes.find((x) => x.size === f.orders.current);
-  if ((p.ai || p.speech) && ord && !f.orders.downloaded) out.push([tr2("choose.sumOrders", { size: tr2(`choose.tier.${ord.size}`) }), ord.bytes]);
-  if (p.voices && f.voices.pack.offered && !f.voices.pack.here && f.voices.pack.bytes > 0) out.push([tr2("choose.sumPack"), f.voices.pack.bytes]);
-  if (p.live && !f.voices.live.downloaded) out.push([tr2("choose.sumLive"), f.voices.live.bytes]);
+  if ((p.ai || p.speech) && ord && !f.orders.downloaded) add(tr2("choose.sumOrders", { size: tr2(`choose.tier.${ord.size}`) }), ord.bytes);
+  if (p.voices && f.voices.pack.offered && !f.voices.pack.here && f.voices.pack.bytes > 0) add(tr2("choose.sumPack"), f.voices.pack.bytes, true);
+  if (p.live && !f.voices.live.downloaded) add(tr2("choose.sumLive"), f.voices.live.bytes);
   return out;
 }
 
@@ -628,7 +675,7 @@ function aiDownloads(f: Features, p: Picks): [string, number][] {
  *  then AI Conversation, Talk to the bots, the voice pack). */
 function fitTo(f: Features, p: Picks, budget: number): Picks {
   let n = { ...p };
-  const total = () => aiDownloads(f, n).reduce((a, [, b]) => a + b, 0);
+  const total = () => aiDownloads(f, n).reduce((a, d) => a + d.bytes, 0);
   const steps: ((x: Picks) => Picks)[] = [(x) => ({ ...x, live: false }), (x) => (x.ai === "full" ? { ...x, ai: "light" } : x), (x) => ({ ...x, ai: null }), (x) => ({ ...x, speech: null }), (x) => ({ ...x, voices: false })];
   for (const s of steps) {
     if (total() <= budget) break;

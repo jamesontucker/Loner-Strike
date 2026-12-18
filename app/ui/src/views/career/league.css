@@ -46,6 +46,8 @@
 .lg-step-lg { width: 46px; height: 46px; display: grid; place-items: center; background: var(--deep); padding: 0 2px; }
 .lg-step.future .lg-step-lg > * { filter: saturate(.35) brightness(.75); }
 .lg-step.future .lg-step-lg > .lg-q { filter: none; }
+.lg-step.without { color: var(--bone-dim); }
+.lg-step.without .lg-q { border-style: solid; border-color: #4b5542; color: #7d8671; }
 .lg-step.now .lg-step-lg { outline: 2px solid var(--signal); outline-offset: 1px; }
 .lg-step > span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lg-step-score.lost { color: var(--cvd-bad, #e9a066); }

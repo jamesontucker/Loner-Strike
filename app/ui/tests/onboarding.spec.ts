@@ -86,13 +86,15 @@ test("the chooser: one Steam skips the game step; recommended for this computer,
   // no "what this means", no hosting section, no "only the essentials hold up the app"
   await expect(page.getByText("What this means")).toHaveCount(0);
   await expect(page.getByText(/Hosting and studios/)).toHaveCount(0);
-  await expect(page.locator(".sum-total")).toContainText("4.3 GB");
+  // (Full 1.32 GB + Small 190 MB + the order model 397 MB + live lines 2.33 GB; the voice pack is its own line)
+  await expect(page.locator(".sum-total")).toContainText("4.2 GB");
   expect(await fits(page)).toBe(true);
   await shot(page, "onboarding-choose");
-  // Just play: no AI models
+  // Just play: no AI models (U-090: the bot voice pack is its own line, not an AI model)
   await page.getByRole("button", { name: "Just play" }).click();
   await expect(page.getByRole("checkbox", { name: "AI Conversation" })).not.toBeChecked();
-  await expect(page.locator(".sum-total")).toContainText("47 MB");
+  await expect(page.locator(".sum-total")).toHaveText(/AI models\s*No AI models/);
+  await expect(page.locator(".sum-voices")).toHaveText(/Bot voices\s*47\sMB/);
   expect(errors).toEqual([]);
 });
 
@@ -220,7 +222,7 @@ test("Settings › Downloads & features: each model, its size and how it runs he
   await shot(page, "onboarding-settings");
   await sec.locator(".dl-row").first().getByRole("button", { name: "Remove" }).click();
   const dialog = page.getByRole("alertdialog");
-  await expect(dialog).toContainText(/Remove Loner-\S*Strike Conversation Full \(1\.3\sGB\) from this computer\?/);
+  await expect(dialog).toContainText(/Remove AI Conversation Full \(1\.3\sGB\) from this computer\?/);
   await dialog.getByRole("button", { name: "Remove" }).click();
   await expect.poll(() => posts.find(([p]) => p === "/api/smartchat/remove")?.[1]).toEqual({ id: "loner-chatty-full-v6" });
   await sec.locator(".dl-row", { hasText: "Live lines voice model" }).getByRole("button", { name: /Download/ }).click();

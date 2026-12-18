@@ -9,7 +9,8 @@
     "mustAnswer": "Answer this before the next night starts.",
     "showEffects": "Show what each answer does",
     "hideEffects": "Hide what each answer does",
-    "waiting": "Waiting for your answer"
+    "waiting": "Waiting for your answer",
+    "cantAfford": "The clan fund has ${{fund}}: not enough for this one."
   },
   "fx": {
     "feelUp": "{{who}} likes you more",
@@ -26,6 +27,7 @@
     "fundIn": "${{n}} into the clan fund",
     "start": "{{who}} starts the next match (the starter in the coldest form sits)",
     "sitOut": "{{who}} sits out the next match (the bench plays)",
+    "sitOutNoBench": "Nobody's on the bench, so {{who}} still plays the next match",
     "heatUp": "The rivalry heats up",
     "heatDown": "The rivalry cools down",
     "repUp": "Your clan's reputation goes up",
@@ -43,6 +45,7 @@
     "afterWin": "You beat {{vs}} {{us}}-{{them}}. {{asker}} is in a good mood: this is a free moment to build the clan's spirit.",
     "afterLoss": "You lost {{us}}-{{them}} and {{asker}} blames {{blamed}}, who died first {{od}} times. Whoever you back likes you more; the other likes you less.",
     "rivalTaunt": "A player from the clan you just played is talking in #find-a-scrim. A polite answer keeps it calm; trash talk heats the rivalry.",
+    "rivalSalty": "A player from the clan you just beat is making excuses in #find-a-scrim. A gracious answer keeps it calm; rubbing it in heats the rivalry.",
     "bench": "{{asker}} sits on the bench and wants a start. Promising one swaps them in for the starter in the coldest form at the next match.",
     "late": "{{asker}}'s morale is at the bottom and they're running late. Waiting keeps them happy; a ringer means they sit out the next match.",
     "cheat": "Someone called {{asker}} a cheater after a big night. Standing by them builds trust; doubting them hurts it.",
@@ -461,7 +464,8 @@
       "choices": {
         "0": {
           "label": "nobody opens like you. keep kicking that door",
-          "reply": "kicking it off the hinges sunday"
+          "reply": "kicking it off the hinges sunday",
+          "reply_off": "kicking it off the hinges next season"
         },
         "1": {
           "label": "great. now wait one second so we can trade you",
@@ -492,7 +496,7 @@
       }
     },
     "hotHand": {
-      "context": "{{name}} is in hot form: a few great nights in a row. Form changes how well a bot aims tonight. Feeding a hot player builds them up; a reality check keeps the clan level.",
+      "context": "{{name}} is in hot form: their last nights went great. Form changes how well a bot aims tonight. Feeding a hot player builds them up; a reality check keeps the clan level.",
       "say": {
         "0": "i can't miss lately",
         "1": "i shot at a wall yesterday and someone died behind it"
@@ -500,6 +504,7 @@
       "choices": {
         "0": {
           "label": "ride it. you carry us sunday",
+          "label_off": "ride it. you carry us next season",
           "reply": "carrying. bring snacks for the passengers"
         },
         "1": {
@@ -733,6 +738,7 @@
         },
         "1": {
           "label": "test it on a pub before sunday",
+          "label_off": "test it on a pub before next season",
           "reply": "testing on pubs all week. pubs beware"
         },
         "2": {
@@ -995,6 +1001,7 @@
       "choices": {
         "0": {
           "label": "a double fake. i love it. we try it sunday",
+          "label_off": "a double fake. i love it. we try it next season",
           "reply": "really? ok. ok! i'll draw it in paint"
         },
         "1": {
@@ -1020,7 +1027,9 @@
         },
         "2": {
           "label": "save it for sunday",
-          "reply": "boooo. fine. sunday then"
+          "label_off": "save it for next season",
+          "reply": "boooo. fine. sunday then",
+          "reply_off": "boooo. fine. next season then"
         }
       }
     },
@@ -1191,6 +1200,7 @@
       "choices": {
         "0": {
           "label": "warmup is mandatory. starting sunday",
+          "label_off": "warmup is mandatory. starting next season",
           "reply": "* topic changed: \"DM 8:40. BE THERE\""
         },
         "1": {
@@ -1208,7 +1218,8 @@
       "choices": {
         "0": {
           "label": "take it. come back fresh",
-          "reply": "thanks. back sunday, promise"
+          "reply": "thanks. back sunday, promise",
+          "reply_off": "thanks. back next season, promise"
         },
         "1": {
           "label": "come anyway. it helps more than you think",
@@ -1238,6 +1249,7 @@
         },
         "2": {
           "label": "rest the wrist before sunday",
+          "label_off": "rest the wrist till next season",
           "reply": "the wrist agrees with you"
         }
       }
@@ -1979,15 +1991,15 @@
       }
     },
     "ladderChallenge": {
-      "context": "A clan on an online ladder site challenged you to a ladder match. Ladders were the scene's side game: ranked, public, and full of trash talk. Taking it builds your name; ignoring it is fine.",
+      "context": "A clan on an online ladder site challenged you to a ladder match: one map on their server, right after tonight. Ladders were the scene's side game: ranked, public, and full of trash talk. Taking it (and winning) builds your name; ignoring it is fine.",
       "say": {
         "0": "challenged ur clan on the ladder site",
         "1": "accept or u r scared. those r the rules"
       },
       "choices": {
         "0": {
-          "label": "accepted. bring your best five",
-          "reply": "we only have four but ok"
+          "label": "fine. one map, right now",
+          "reply": "gg. ladder says ur ahead of us now. rematch soon"
         },
         "1": {
           "label": "we're busy with the league",
@@ -2045,6 +2057,7 @@
         },
         "1": {
           "label": "let them talk. we answer on sunday",
+          "label_off": "let them talk. we answer next season",
           "reply": "* topic changed: \"WE'RE NOT SPLITTING (we're losing, it's different)\""
         },
         "2": {
@@ -2538,7 +2551,7 @@
       }
     },
     "invitePressure": {
-      "context": "You're in Invite, the top division. Every clan here has a sponsor, a website with a forum, and a reason to beat you. The pressure is part of it.",
+      "context": "You're in {{division}}, the top division. Every clan here has a sponsor, a website with a forum, and a reason to beat you. The pressure is part of it.",
       "say": {
         "0": "invite division. we made it",
         "1": "the other clans have mousepads with their own logo on them",
@@ -2592,7 +2605,7 @@
       }
     },
     "cupRun": {
-      "context": "You knocked {{vs}} out of the weekend cup. Cups are short and wild, and a good run brings reputation and viewers.",
+      "context": "You knocked {{vs}} out of the cup. Cups are short and wild, and a good run brings reputation and viewers.",
       "say": {
         "0": "cup run baby",
         "1": "how many more rounds until we win something shiny"
@@ -3876,7 +3889,7 @@
       "2": "good. means you cared"
     },
     "inviteFridge": {
-      "0": "invite division. the real deal",
+      "0": "made it to {{division}}. the real deal",
       "1": "they have sponsors. we have a fridge"
     },
     "openSmurfChat": {

@@ -1,4 +1,6 @@
 {
+  "builtin": true,
+  "career": [],
   "chat": {
     "mine": [],
     "shipped": {
@@ -7,6 +9,7 @@
     },
     "words": []
   },
+  "friends": [],
   "kinds": [
     "wow_addict"
   ],

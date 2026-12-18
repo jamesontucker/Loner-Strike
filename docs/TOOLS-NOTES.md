@@ -2467,7 +2467,8 @@ Builds on W1's plugin change (holders + free roamers). What was wrong in the bra
     filter={(m, f) => !!f?.nav}                     // optional: only these maps at all (+ none="…")
     badges={(m, f) => [{ text: `${f?.nav?.places ?? 0} places`, tone: "info" }]}   // tone ok|warn|bad|info
     problem={(m, f) => …}                           // default: missing WADs / nav made for another version
-    filters={[...MAP_FILTERS, { id, label, test }]} // default chips: Recently used, Has bot nav, No nav yet, Has overview, Has callouts, Problems found
+    filters={[...MAP_FILTERS(), { id, label, test }]} // default chips: Recently used, Has bot nav, No bot nav, Has overview, Has callouts, Problems found
+                                                    // (NAV_MAP_FILTERS(): without the two nav chips, for nav-only pickers)
     extra={<button className="btn">Open a file…</button>} current={lastMap} />
   ```
   Search as you type, map-type chips (de_, cs_, surf_… from the maps you have), cards with the map's picture (the app's

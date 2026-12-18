@@ -239,7 +239,7 @@ function useBan() {
     if (!STEAMID.test(id)) return toast(tr("moderation:useBan.onlyPlayersWithASteamid"), true);
     const mod = sharedRole() === "moderator";
     const lift = isSharedId(targetKey()) ? tr("moderation:useBan.anAdminOrTheOwner") : tr("moderation:useBan.youCanLiftItUnder");
-    if (!(await ask(tr(mod ? "moderation:useBan.banWeek" : "moderation:useBan.banGood", { player: name || id, note: mod ? tr("moderation:useBan.aTimedBanAlsoEnds") : lift }), { ok: tr("moderation:useBan.ban"), danger: true }))) return;
+    if (!(await ask(tr(mod ? "moderation:useBan.banWeek" : "moderation:useBan.banGood", { player: name || id, note: mod ? tr("moderation:useBan.timedBanKept") : lift }), { ok: tr("moderation:useBan.ban"), danger: true }))) return;
     await run(ck(`ban:${id}`), async () => {
       const r = await postJson<{ error?: string }>("/api/admins/ban", { id, minutes: mod ? 10080 : 0 }).catch(() => OFFLINE);
       if (failed(r)) toast(serverText({ ...r }), true);

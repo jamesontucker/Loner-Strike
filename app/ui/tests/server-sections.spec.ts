@@ -301,7 +301,7 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   await borderless.click();
   await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay/settings")?.[1]).toEqual({ borderless: true });
   await expect(borderless).toHaveAttribute("aria-checked", "true");
-  await expect(ov.getByRole("switch", { name: "Loner-Strike menu key in the game" })).toHaveAttribute("aria-checked", "true");
+  await expect(ov.getByRole("switch", { name: "Open the in-game menu instead of the overlay" })).toHaveAttribute("aria-checked", "true");
   await expect(ov).toContainText("Phone access is on");
   // the overlay key: on by default (F9), another key, said plainly; off
   const key = ov.getByRole("switch", { name: "Overlay key" });
@@ -320,7 +320,7 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   await expect.poll(() => posts.some(([p]) => p === "/api/app/overlay")).toBe(true);
   await shot(page, "settings-overlay");
   // the phone page's switch is Settings › Phone's
-  await ov.getByRole("button", { name: "Settings › Phone →" }).click();
+  await ov.getByRole("button", { name: "Use on your phone →" }).click();
   await expect(page.locator(".settings-lit")).toContainText("Use on your phone");
   // the "On this page" row
   await page.locator(".settings-jump").getByRole("button", { name: /Overlay/ }).click();
@@ -329,7 +329,7 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   // values, and its Change link closes it on Settings › Overlay
   await ov.getByRole("button", { name: "What it looks like →" }).click();
   const line = page.locator(".ovsetline");
-  await expect(line).toContainText("Borderless window on · menu key on · phone page on");
+  await expect(line).toContainText("Borderless window on · in-game menu on · phone page on");
   await expect(page.locator(".ovs .ck")).toHaveCount(0);
   await line.getByRole("button", { name: "Change in Settings › Overlay →" }).click();
   await expect(page.locator(".settings-lit")).toContainText("Overlay");

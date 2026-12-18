@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { getJson, ON_THIS_COMPUTER, currentTarget } from "../../../api";
 import { useNav } from "../../../store";
-import { useToast } from "../../../ui";
+import { useConfirm, useToast } from "../../../ui";
 import { post } from "../common/api";
 import { CommunityLink, originText, useOrigins } from "./chip";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
@@ -28,8 +28,12 @@ function useRows(kind: string) {
 function Rows({ rows, what }: { rows: Row[]; what: string }) {
   const toast = useToast();
   const qc = useQueryClient();
+  const ask = useConfirm();
   const [busy, setBusy] = useState<string | null>(null);
   const remove = async (r: Row) => {
+    // (asked first, as the Installed tab does: a slip off Details shouldn't uninstall it)
+    const question = r.kind === "spray" ? tx("removeSprayAsk", { name: r.name }) : tx("removeServersCarryingItDrop", { name: r.name, files: "" });
+    if (!(await ask(question, { ok: tx("remove"), danger: true }))) return;
     setBusy(r.key);
     const res = await post<{ ok: boolean }>("/api/tools/community/uninstall", { key: r.key });
     setBusy(null);

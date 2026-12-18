@@ -652,7 +652,6 @@
     "readEntityClasses": "Classes d'entités lues dans ce fichier : {{count}}.",
     "showing500OfNarrow": "500 affichées sur {{count}}. Affine la recherche pour voir le reste.",
     "turnsRoundTheMiddle": "Tourne autour du centre de la sélection. Z la fait tourner comme une boussole ; tourne et déplace en même temps pour un escalier en colimaçon.",
-    "sunNoneYetOne": "Soleil (aucun pour l'instant : un sera ajouté)",
     "pickN": "Sélectionner {{n}}",
     "pickName": "Sélectionner {{name}}",
     "removeName": "Retirer {{name}}"

@@ -46,12 +46,15 @@ export const MAP_FILTERS = (): MapFilter[] => ([
   { id: "callouts", label: tx("callouts"), test: (_m, f) => (f?.nav?.places ?? 0) > 0 },
   { id: "problems", label: tx("problemsFound"), test: (m, f) => !!defaultProblem(m, f) },
 ]);
+/** The filters for a tool that only lists maps with a bot nav (nav fixer, callouts, tactics):
+ *  "Has bot nav" would do nothing there and "No bot nav" always show none. */
+export const NAV_MAP_FILTERS = (): MapFilter[] => MAP_FILTERS().filter((f) => f.id !== "nav" && f.id !== "nonav");
 
 /** Missing textures or a nav made for another version of the map. */
 export function defaultProblem(_m: MapInfo, f: MapFacts | undefined): string | null {
   if (!f) return null;
   if (f.missingWads?.length) return tx("textureFilesMissing", { count: f.missingWads.length });
-  if (f.nav && f.nav.matchesMap === false) return "nav made for another version";
+  if (f.nav && f.nav.matchesMap === false) return tx("navAnotherVersion");
   return null;
 }
 
