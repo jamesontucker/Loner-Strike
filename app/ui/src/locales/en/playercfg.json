@@ -194,5 +194,10 @@
     "saving": "Saving…"
   },
   "saved": "Saved.",
+  "onDisk": {
+    "text": "{{label}}'s settings changed since this page read them (the game saves its config when it closes). Start over from the new settings, or keep your choices? Saving your choices replaces what changed.",
+    "reload": "Use the new settings",
+    "keep": "Keep my choices"
+  },
   "seeThrough": "See-through"
 }

@@ -12,6 +12,8 @@
 .pp-kinds { display: grid; gap: 16px; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: start; }
 @media (max-width: 860px) { .pp-kinds { grid-template-columns: minmax(0, 1fr); } }
 .pp-list { display: grid; gap: 8px; position: sticky; top: 8px; }
+/* stacked above the kind's form (a small window): scrolls away with the page, not over the form */
+@media (max-width: 860px) { .pp-kinds .pp-list { position: static; } }
 .pp-list .search { width: 100%; }
 .pp-list ul { list-style: none; margin: 0; padding: 0; max-height: min(55vh, 600px); overflow: auto; display: grid; gap: 1px; }
 .pp-group { display: block; margin: 10px 4px 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--bone-faint); }
@@ -44,9 +46,20 @@
 .pp-weight-name { overflow-wrap: break-word; min-width: 0; }
 .pp-pct { text-align: right; font-size: 13px; }
 
-.pp-never { display: grid; gap: 6px; margin-bottom: 12px; }
-.pp-never-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.pp-pair { display: inline-flex; gap: 4px; }
+/* one rule per row, ruled off, so each Remove plainly belongs to its pair */
+/* (the rows share the list's columns, so "never with" lines up down the list) */
+.pp-never { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 0; margin-bottom: 12px; border-top: 1px solid var(--bevel-lo); }
+.pp-never-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 12px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--bevel-lo); }
+.pp-pair { display: inline-flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.pp-pair select { max-width: 100%; min-width: 0; }
+.pp-never-row > .btn { justify-self: end; }
+@media (max-width: 900px) {
+  .pp-never { grid-template-columns: minmax(0, 1fr); }
+  .pp-never-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .pp-never-row > .pp-pair { grid-column: 1; }
+  .pp-never-row > .muted { grid-column: 1; }
+  .pp-never-row > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
 
 .pp-names-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 1000px) { .pp-names-grid { grid-template-columns: minmax(0, 1fr); } }

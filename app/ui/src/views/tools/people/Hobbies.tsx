@@ -7,7 +7,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { BusyButton, Info } from "../../../ui";
-import { useNav } from "../../../store";
+import { sectionLabel } from "../botchat/chatWords";
 import { errorText } from "../common/api";
 import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
@@ -243,7 +243,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
       </div>
       <p className="muted pp-hint">
         {tx("keepTheirs")}{" "}
-        <button type="button" className="pp-link" onClick={() => useNav.getState().go("tools", "botchat")}>
+        <button type="button" className="pp-link" onClick={() => window.dispatchEvent(new CustomEvent("ls-leave-for", { detail: "botchat" }))}>
           {tx("openChat")}
         </button>
       </p>
@@ -273,7 +273,7 @@ function RemoveSheet({ name, uses }: { name: string; uses: HobbyUses }) {
               <ul className="pp-hob-mine">
                 {uses.chat.mine.slice(0, 5).map((m, i) => (
                   <li key={i}>
-                    <q>{m.text}</q> <span className="muted">({fmtLanguage(m.lang)}, [{m.section}])</span>
+                    <q>{m.text}</q> <span className="muted">({fmtLanguage(m.lang)}, {sectionLabel(m.section)})</span>
                   </li>
                 ))}
               </ul>
