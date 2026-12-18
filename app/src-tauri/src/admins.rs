@@ -761,13 +761,18 @@ fn all_bans(g: &Game) -> Result<Vec<Ban>, String> {
 
 /// Puts this game's timed bans back if it's up without them (asked with listid). The number sent.
 pub(crate) fn reapply_timed_bans(g: &Game) -> Result<usize, String> {
-    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let now = now_unix();
-    let all = load_timed(&g.data);
-    let live = live_timed(all.clone(), now);
-    if live != all {
-        save_timed(&g.data, &live)?;
-    }
+    let live = {
+        // (only the file under the lock: the game is asked after, so the Admins page isn't held up
+        // by a slow console, as one on another machine over SSH can be)
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let all = load_timed(&g.data);
+        let live = live_timed(all.clone(), now);
+        if live != all {
+            save_timed(&g.data, &live)?;
+        }
+        live
+    };
     if live.is_empty() {
         return Ok(0);
     }
@@ -781,7 +786,11 @@ pub(crate) fn reapply_timed_bans(g: &Game) -> Result<usize, String> {
         return Ok(0);
     }
     let for_good: Vec<String> = read_bans(g)?.into_iter().filter(|b| b.kind == "id").map(|b| b.value).collect();
-    let lines = reapply_lines(&live, &listed, &for_good, now);
+    // (one lifted meanwhile stays lifted)
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let kept = load_timed(&g.data);
+    let still: Vec<TimedBan> = live.into_iter().filter(|b| kept.iter().any(|k| k.id == b.id)).collect();
+    let lines = reapply_lines(&still, &listed, &for_good, now);
     for l in &lines {
         tell_game(g, l)?;
     }

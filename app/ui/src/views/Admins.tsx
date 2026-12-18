@@ -657,7 +657,7 @@ export function PlayerHistory() {
                     <bdi>{pl.name}</bdi>
                     {pl.online && <i className="role-badge online">{tr("admins:playerHistory.playingNow")}</i>}
                     {listed && <i className={`role-badge ${listed.role}`}>{roleName(listed.role)}</i>}
-                    {banned && <i className="role-badge banned">{banEntry.left != null ? tr("admins:playerHistory.bannedLeft", { left: timeLeft(banEntry.left) }) : tr("admins:playerHistory.banned")}</i>}
+                    {banEntry && <i className="role-badge banned">{banEntry.left != null ? tr("admins:playerHistory.bannedLeft", { left: timeLeft(banEntry.left) }) : tr("admins:playerHistory.banned")}</i>}
                   </span>
                   <span className="person-sub">
                     <span className="mono">{pl.id}</span>
