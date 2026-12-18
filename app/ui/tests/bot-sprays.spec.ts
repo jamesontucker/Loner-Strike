@@ -8,25 +8,24 @@ const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAK0lEQVR4nGNgIAAYYYx
 const PREVIEW = `data:image/png;base64,${PNG}`;
 
 test("the spray pool: what's in use, turning one off, adding a picture", async ({ page }) => {
-  const { errors } = await open(page);
   const posts: [string, Record<string, unknown>][] = [];
   let items = [
     { file: "sprites/lonerstrike/spray.spr", name: "Loner-Strike logo", sample: true, on: true, preview: PREVIEW },
     { file: "sprites/lonerstrike/sprays/u_0a1b2c3d4e.spr", name: "My old clan logo", sample: false, on: true, preview: PREVIEW },
     { file: "sprites/lonerstrike/sprays/u_99aa88bb77.spr", name: "Retro tag", sample: false, on: false, preview: PREVIEW },
   ];
-  await page.route((u) => u.pathname.startsWith("/api/botsprays"), async (r) => {
-    const path = new URL(r.request().url()).pathname;
-    if (r.request().method() === "POST") {
-      const body = r.request().postDataJSON();
+  // (answered from the start: a reload after open() left fetches that WebKit reports as page errors)
+  const { errors } = await open(page, {
+    handle: (path, post, b) => {
+      if (!path.startsWith("/api/botsprays")) return undefined;
+      if (!post) return { items, max: 12, maxOwn: 48, side: 64, server: false };
+      const body = b as Record<string, unknown>;
       posts.push([path, body]);
-      if (path.endsWith("/set")) items = items.map((i) => (i.file === body.file ? { ...i, on: body.on } : i));
-      if (path.endsWith("/add")) items = [...items, { file: "sprites/lonerstrike/sprays/u_ffff000011.spr", name: body.name, sample: false, on: true, preview: PREVIEW }];
-      return r.fulfill({ json: { ok: true, on: true } });
-    }
-    return r.fulfill({ json: { items, max: 12, maxOwn: 48, side: 64, server: false } });
+      if (path.endsWith("/set")) items = items.map((i) => (i.file === body.file ? { ...i, on: body.on as boolean } : i));
+      if (path.endsWith("/add")) items = [...items, { file: "sprites/lonerstrike/sprays/u_ffff000011.spr", name: body.name as string, sample: false, on: true, preview: PREVIEW }];
+      return { ok: true, on: true };
+    },
   });
-  await page.reload();
   const pool = page.locator(".bot-sprays");
   await expect(pool.getByRole("heading", { name: "Spray pool" })).toBeVisible();
   await expect(pool.locator(".bot-spray-name")).toHaveText([/Loner-\W?Strike logo/, "My old clan logo", "Retro tag"]);
@@ -53,23 +52,21 @@ test("the spray pool: what's in use, turning one off, adding a picture", async (
 
 // Remove deletes the converted picture: asked first, Cancel keeps it (U-051)
 test("the spray pool: Remove asks first", async ({ page }) => {
-  const { errors } = await open(page);
   const posts: [string, Record<string, unknown>][] = [];
   let items = [
     { file: "sprites/lonerstrike/spray.spr", name: "Loner-Strike logo", sample: true, on: true, preview: PREVIEW },
     { file: "sprites/lonerstrike/sprays/u_0a1b2c3d4e.spr", name: "My old clan logo", sample: false, on: true, preview: PREVIEW },
   ];
-  await page.route((u) => u.pathname.startsWith("/api/botsprays"), async (r) => {
-    const path = new URL(r.request().url()).pathname;
-    if (r.request().method() === "POST") {
-      const body = r.request().postDataJSON();
+  const { errors } = await open(page, {
+    handle: (path, post, b) => {
+      if (!path.startsWith("/api/botsprays")) return undefined;
+      if (!post) return { items, max: 12, maxOwn: 48, side: 64, server: false };
+      const body = b as Record<string, unknown>;
       posts.push([path, body]);
       if (path.endsWith("/remove")) items = items.filter((i) => i.file !== body.file);
-      return r.fulfill({ json: { ok: true } });
-    }
-    return r.fulfill({ json: { items, max: 12, maxOwn: 48, side: 64, server: false } });
+      return { ok: true };
+    },
   });
-  await page.reload();
   const pool = page.locator(".bot-sprays");
   const mine = pool.locator(".bot-spray").nth(1);
   await mine.getByRole("button", { name: "Remove" }).click();

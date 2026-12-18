@@ -249,7 +249,7 @@ test("AI Conversation: Light or Full in the Model row, with what each is, a down
   await expect(conv.locator("details.advanced > summary")).toHaveText("Model files");
   await expect(pick.getByRole("radio", { name: /^Light/ })).toBeChecked();
   const full = pick.getByRole("radio", { name: /^Full/ });
-  await expect(full).toHaveAccessibleName(/1\.3 GB/);
+  await expect(full).toHaveAccessibleName(/1\.3\sGB/);
   await expect(full).toHaveAccessibleName(/in other languages too/);
   await expect(full).toHaveAccessibleName(/slower on the processor/);
   await expect(full).toHaveAccessibleName(/Recommended for this PC/);
@@ -259,19 +259,23 @@ test("AI Conversation: Light or Full in the Model row, with what each is, a down
   // Full isn't here yet: asked first; Cancel sends nothing
   await full.click();
   const dialog = page.getByRole("alertdialog");
-  await expect(dialog).toContainText("Full is a 1.3 GB download.");
+  await expect(dialog).toContainText(/Full is a 1\.3\sGB download\./);
   await shot(page, "ai-model-pick-ask");
   await dialog.getByRole("button", { name: "Cancel" }).click();
   await expect(dialog).toHaveCount(0);
   expect(posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([]);
   await expect(pick.getByRole("radio", { name: /^Light/ })).toBeChecked();
   await full.click();
-  await page.getByRole("alertdialog").getByRole("button", { name: "Download (1.3 GB)" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: /^Download \(1\.3\sGB\)$/ }).click();
   await expect.poll(() => posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([["/api/smartchat/set", { model: "full" }]]);
-  // Light is here: switched at once, nothing asked
-  posts.length = 0;
-  info.choice.current = "full";
-  await page.reload();
+  expect(errors).toEqual([]);
+});
+
+test("AI Conversation: a model that's here switches at once, nothing asked", async ({ page }) => {
+  const posts: [string, Record<string, unknown>][] = [];
+  const tiers = ["light", "full"].map((tier) => ({ tier, model: tier, name: `AI Conversation ${tier}`, size: tier === "full" ? 1.323e9 : 547e6, downloaded: true, recommended: tier === "full", slow: false }));
+  const info = ai(true, { choice: { current: "full", tiers } });
+  const { errors } = await open(page, { posts, ai: info, answers: { "/api/smartchat/set": info } });
   await tab(page, "AI & voice").click();
   await block(page, "AI Conversation").getByRole("radiogroup", { name: "Model" }).getByRole("radio", { name: /^Light/ }).click();
   await expect.poll(() => posts.filter(([p]) => p === "/api/smartchat/set")).toEqual([["/api/smartchat/set", { model: "light" }]]);
