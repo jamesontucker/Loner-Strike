@@ -7,6 +7,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 **careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
 "Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
 drop careerflow2's `watching` ref and `watchesOther`.
+**r4b6 note:** U-014 step 4 (the ledger line) comes from careerflow2's deck::answered (C-024), not from r4b6: keep careerflow2's, don't add it twice.
 **After careerflow2 merges (from r4b9):** MatchNight.tsx's sys line `rulesLine(n)` (about line 124) becomes `rulesLine(n, c)`.
 **Gates (from r4b12):** add `python3 scripts/i18n-keys-check.py` to the i18n checks; run editor-compile-101, community-maps, coverage-map, parity.
 **From r4b16:** `i18n-rust --check` already fails on feat14 for the career region keys (pre-existing; check and fix in the gate run).
