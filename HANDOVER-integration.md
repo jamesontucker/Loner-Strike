@@ -3,6 +3,15 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## f14r6 results (b88412f79 = fd3490bb8 + surf-120 + answers-120 + answers2-120 + surf2-120, 13:22-14:20): green apart from the known
+Plugins 152 entries: clean 105, warn 47, fail 0; tsc 0. Selftests on brain-r5 (1CAD2CB8F5A6): gm_botchat 1366 / 0, people 20 / 0 (answers2's gm_people).
+cargo 2396 passed / the 5 known Windows ones; MCP coverage, MCP questions, night 0. `cargo test --bin loner-strike career::` 3 x 353 passed / 0 (answers' lock
+holds). Surf filters: navpack 14, navs 22, gamebanana 24, mcp::tests::surf_switches 1, career::maps 4, setup::tests 18, all 0 failed.
+Playwright: bots.config large+small 986 passed / 12 deck (as every cut) / 82 skipped; botchat 16 + WebKit 8; bots-webkit play-jump/page/maps/pickers/surf
+22 passed / 10 skipped (play-pickers' size and picture tests run in the "large" project only, by design). Editor sweep r6s (with editor-ux and
+winbench-c13-editor large+small) 143 / 7 skipped, WebKit r6w 14 / 1 skipped. answers2's 3 Mac failures (editor-parity sdhlt.wad, winbench B-W4, B-W8)
+pass on the PC; B-W6 small passed this time (timing: see bw6-120).
+
 ## f14r5 results (full gates on fd3490bb8, 09:48-13:18): green apart from the known
 cargo 2389 passed / 5 failed = the 5 known Windows ones (pyrandom x2, wad_list_tricks, wads_beside_the_project, export_carries_own_includes); MCP coverage,
 MCP questions, night 0. Fixtures written again: no change. Fake 1050 / 12 deck (as every cut), deck 12, walk 75, site 26 + 24. botchat 16 + WebKit 8,
