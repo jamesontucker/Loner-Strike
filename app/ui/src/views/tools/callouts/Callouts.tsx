@@ -12,7 +12,7 @@ import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { Banner, BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
 import { Empty, Loading } from "../common";
-import { MapBrowser, rememberMap } from "../common/MapBrowser";
+import { MapBrowser, NAV_MAP_FILTERS, rememberMap } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import type { ToolProps } from "../registry";
 import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, type Area, type CalloutNav, type Change } from "./calloutsApi";
@@ -42,6 +42,7 @@ export default function Callouts({ maps }: ToolProps) {
         note={<>{tx("mapsBotNav")} <Info text={tx("botsSayNamesRadio")} /></>}
         action={tx("namePlaces")}
         filter={(m, f) => !!(f ? f.nav : m.nav)}
+        filters={NAV_MAP_FILTERS()}
         none={tx("noNavMaps")}
         badges={(_m, f) => (!f?.nav ? [] : f.nav.places ? [{ text: tx("placeCount", { count: f.nav.places }), tone: "ok" }] : [{ text: tx("noPlacesYet"), tone: "warn" }])}
       />

@@ -28,7 +28,19 @@ export type SkinTexture = { index: number; name: string; width: number; height: 
 export type SkinPart = { id: string; name: string; textures: number[] };
 export type ModelTextures = { path: string; name: string; textures: SkinTexture[]; parts?: SkinPart[] };
 export type SavedSkin = { id: string; name: string; weapon: string; created: number; applied: boolean; textures: number; stickers?: number; thumb?: string; earned?: { label?: string } | null };
-export type SkinFileTexture = { index: number; name: string; width: number; height: number; masked: boolean; png: string };
+/** A texture's editable look in the file (tools/weaponskins.rs check_look): its recolors by the
+ *  model's part ids, so the skin opens again with them changeable. None in older skins. */
+export type SkinFileLook = {
+  hue: number;
+  saturation: number;
+  brightness: number;
+  tint?: { color: string; amount: number };
+  fills: { part: string; mode: "tint" | "hue" | "color"; color: string; hue: number; amount: number }[];
+  picture?: string;
+  base?: string;
+  baked?: boolean;
+};
+export type SkinFileTexture = { index: number; name: string; width: number; height: number; masked: boolean; png: string; look?: SkinFileLook };
 export type SkinFile = { id?: string; name: string; weapon: string; dither: boolean; created?: number; models: { slot: string; path: string; textures: SkinFileTexture[]; layers?: SkinLayer[] }[]; earned?: { label?: string } | null };
 
 const q = (path: string, current: boolean) => `path=${encodeURIComponent(path)}${current ? "&current=1" : ""}`;

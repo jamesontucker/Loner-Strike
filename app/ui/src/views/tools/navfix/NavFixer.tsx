@@ -11,7 +11,7 @@ import { useTools, useToolArg } from "../../../stores/tools";
 import { Banner, BusyButton, Info, LoadError, Segmented, Skeleton, useAskText, useConfirm, useToast } from "../../../ui";
 import { JobProgress } from "../../JobProgress";
 import { Check, Loading } from "../common";
-import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
+import { MapBrowser, NAV_MAP_FILTERS, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import type { NavArea } from "../overlays";
 import type { ToolProps } from "../registry";
@@ -50,11 +50,12 @@ export default function NavFixer({ maps }: ToolProps) {
         note={<>{tx("mapsBotNav")} <Info text={tx("addWalkableSpotsBots")} /></>}
         action={tx("fixNavAction")}
         filter={(m, f) => !!(f ? f.nav : m.nav)}
+        filters={NAV_MAP_FILTERS()}
         none={tx("noNavMaps")}
         badges={(_m, f) => {
           if (!f?.nav) return [];
+          // (a nav for another version of the map: the browser's own problem badge says so)
           const b: MapBadge[] = [];
-          if (f.nav.matchesMap === false) b.push({ text: tx("navAnotherVersion"), tone: "bad" });
           if (f.lsv?.done) b.push({ text: tx("botsKnow"), tone: "ok" });
           return b;
         }}
