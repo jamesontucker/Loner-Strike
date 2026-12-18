@@ -58,8 +58,6 @@ const T_STYLE: usize = 9;
 /// gm_people's own hobbies (BUILTIN_HOBBIES): what the game uses without a [hobbies] section, and the
 /// places the hobby draws are made in (a bot keeps the hobbies its name gave it before 2.0).
 pub const HOBBIES: [&str; 16] = ["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "metal"];
-/// "girlfriend": someone into it is a man
-const BUILTIN_GIRLFRIEND: usize = 13;
 /// how common each built-in hobby is (HOBBY_WEIGHT), the most one can be (HOBBY_MAX_WEIGHT)
 pub const HOBBY_WEIGHT: u32 = 10;
 pub const HOBBY_MAX_WEIGHT: u32 = 100;
@@ -67,20 +65,19 @@ pub const HOBBY_MAX_WEIGHT: u32 = 100;
 pub const MAX_HOBBIES: usize = 64;
 pub const HOBBY_ID_LEN: usize = 15;
 
-/// A hobby ([hobbies] "id|how common|man or woman"): what bots can be into, two each.
+/// A hobby ([hobbies] "id|how common"): what bots can be into, two each. Hobbies aren't for men or
+/// women (2.0, U-038): they never decide who is a woman (gm_women and [names] do), and an older file's third field
+/// ("man", "woman", "-") is read past and not written again.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Hobby {
     pub id: String,
     /// how common, 0-100 (10 is usual; 0: only a kind or a named bot that names it is into it)
     pub weight: u32,
-    /// "man" or "woman": someone into it is one; "" anyone
-    #[serde(default)]
-    pub sex: String,
 }
 
-/// The built-in 16 as a [hobbies] section has them (girlfriend: a man's).
+/// The built-in 16 as a [hobbies] section has them.
 pub fn builtin_hobbies() -> Vec<Hobby> {
-    HOBBIES.iter().enumerate().map(|(i, id)| Hobby { id: id.to_string(), weight: HOBBY_WEIGHT, sex: if i == BUILTIN_GIRLFRIEND { "man".into() } else { String::new() } }).collect()
+    HOBBIES.iter().map(|id| Hobby { id: id.to_string(), weight: HOBBY_WEIGHT }).collect()
 }
 
 /// Whether an id is one gm_people reads (read_hobby): a letter, then letters, digits or _, 15 at most.
@@ -98,7 +95,7 @@ pub fn game_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
         if out.len() >= MAX_HOBBIES || !hobby_id_ok(&id) || out.iter().any(|x| x.id == id) {
             continue;
         }
-        out.push(Hobby { id, weight: h.weight.min(HOBBY_MAX_WEIGHT), sex: h.sex.clone() });
+        out.push(Hobby { id, weight: h.weight.min(HOBBY_MAX_WEIGHT) });
     }
     if out.iter().filter(|h| h.weight > 0).count() < 2 {
         return builtin_hobbies();
@@ -116,9 +113,9 @@ pub fn hobby_ids(p: &People) -> Vec<String> {
 /// player or a bot friend written into one. A bot's hobbies (who) are places in this.
 pub fn known_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
     let mut out = game_hobbies(list);
-    for (i, id) in HOBBIES.iter().enumerate() {
-        if !out.iter().any(|h| h.id == *id) {
-            out.push(Hobby { id: id.to_string(), weight: 0, sex: if i == BUILTIN_GIRLFRIEND { "man".into() } else { String::new() } });
+    for id in HOBBIES {
+        if !out.iter().any(|h| h.id == id) {
+            out.push(Hobby { id: id.to_string(), weight: 0 });
         }
     }
     out
@@ -334,22 +331,19 @@ struct Section {
 
 const KNOWN: [&str; 3] = ["weights", "conflicts", "archetypes"];
 
-/// "id|how common|man or woman" (read_hobby: an empty weight is 10, anything but man / woman is anyone)
+/// "id|how common" (read_hobby: an empty weight is 10; anything after, an older file's "|man",
+/// "|woman" or "|-", is read past)
 fn parse_hobby(t: &str) -> Hobby {
     let f: Vec<&str> = t.splitn(3, '|').map(str::trim).collect();
     let weight = match f.get(1).copied().unwrap_or("") {
         "" => HOBBY_WEIGHT,
         w => w.parse::<i64>().unwrap_or(0).clamp(0, HOBBY_MAX_WEIGHT as i64) as u32,
     };
-    let sex = match f.get(2).map(|s| s.to_ascii_lowercase()) {
-        Some(s) if s == "man" || s == "woman" => s,
-        _ => String::new(),
-    };
-    Hobby { id: f[0].to_string(), weight, sex }
+    Hobby { id: f[0].to_string(), weight }
 }
 
 fn hobby_line(h: &Hobby) -> String {
-    format!("{}|{}|{}", h.id, h.weight, if h.sex.is_empty() { "-" } else { &h.sex })
+    format!("{}|{}", h.id, h.weight)
 }
 
 /// The hobby ids the game reads from a file's text (its [hobbies], wherever it is), before the rest:
@@ -584,9 +578,6 @@ fn check_hobbies(list: &[Hobby], out: &mut Vec<Problem>) {
         }
         if h.weight > HOBBY_MAX_WEIGHT {
             out.push(problem(&at, format!("{}: \"how common\" goes up to {HOBBY_MAX_WEIGHT}.", h.id), true));
-        }
-        if !h.sex.is_empty() && h.sex != "man" && h.sex != "woman" {
-            out.push(problem(&at, format!("{}: who's into it is anyone, a man or a woman.", h.id), true));
         }
     }
 }
@@ -1020,57 +1011,6 @@ impl HobbyTable {
         }
         h
     }
-    /// hobby_fits: whether a man (woman false) or a woman can be into it
-    fn fits(&self, h: usize, woman: bool) -> bool {
-        match self.hobbies[h].sex.as_str() {
-            "man" => !woman,
-            "woman" => woman,
-            _ => true,
-        }
-    }
-    /// hobby_step_for: the next one this bot can be into
-    fn step_for(&self, from: usize, woman: bool) -> usize {
-        let n = self.hobbies.len();
-        let mut h = from;
-        for _ in 0..n {
-            h = (h + 1) % n;
-            if self.w(h) > 0 && self.fits(h, woman) {
-                return h;
-            }
-        }
-        self.step(from)
-    }
-    /// hobby_fit: a rolled hobby this bot can be into (another by how common, never `avoid`, when only
-    /// the others are into it)
-    fn fit(&self, seed: i32, h: usize, slot: i32, woman: bool, avoid: usize) -> usize {
-        let n = self.hobbies.len();
-        if h >= n || self.fits(h, woman) {
-            return h;
-        }
-        let total: i32 = (0..n).filter(|&i| i != avoid && self.fits(i, woman)).map(|i| self.w(i)).sum();
-        if total <= 0 {
-            return h;
-        }
-        let mut r = hobby_hash(seed, 0x51E6A9B7 + slot) * total / 65536;
-        for i in 0..n {
-            if i == avoid || !self.fits(i, woman) {
-                continue;
-            }
-            if r < self.w(i) {
-                return i;
-            }
-            r -= self.w(i);
-        }
-        h
-    }
-    /// hobby_sex: Some(woman) for a hobby only men or only women are into (at 0% nobody is a woman)
-    fn sex(&self, h: i32, pct: i32) -> Option<bool> {
-        match self.hobbies.get(usize::try_from(h).ok()?).map(|x| x.sex.as_str()) {
-            Some("man") => Some(false),
-            Some("woman") => Some(pct > 0),
-            _ => None,
-        }
-    }
 }
 
 /// The model in gm_people's numbers: archetypes' fixed traits (-1 rolled) and the weights.
@@ -1165,28 +1105,12 @@ fn name_hint(hints: &[(String, bool)], bare: &str) -> Option<bool> {
     bare.split(|c: char| !c.is_ascii_lowercase()).filter(|w| !w.is_empty()).find_map(|w| hints.iter().find(|(h, _)| h == w).map(|(_, woman)| *woman))
 }
 
-/// gm_people's decide_woman: a name that says so, a hobby [people] (`fixed`) or the kind gives that only
-/// men or only women are into, a rolled "girlfriend" (a man, as before 2.0), else the name's own number
-/// against the share of women
-fn decide_woman(ht: &HobbyTable, hints: &[(String, bool)], pct: i32, name: &str, fixed: [i32; 2], arch_hobby: i32, rolled: [i32; 2]) -> bool {
+/// gm_people's decide_woman: a name that says so ([names]), else the name's own number against the
+/// share of women. Hobbies have no say, and are rolled without regard to it.
+fn decide_woman(hints: &[(String, bool)], pct: i32, name: &str) -> bool {
     let bare = bare_name(name).to_ascii_lowercase();
     if let Some(w) = name_hint(hints, &bare) {
         return w && pct > 0;
-    }
-    if let Some(w) = fixed.iter().find_map(|&h| ht.sex(h, pct)) {
-        return w;
-    }
-    if let Some(w) = ht.sex(arch_hobby, pct) {
-        return w;
-    }
-    for k in 0..2 {
-        if fixed[k] >= 0 || rolled[k] < 0 {
-            continue;
-        }
-        let h = rolled[k] as usize;
-        if ht.builtin.get(h) == Some(&(BUILTIN_GIRLFRIEND as i32)) && ht.hobbies[h].sex == "man" {
-            return false;
-        }
     }
     (name_seed(&bare) ^ 0x6A09E667) % 100 < pct
 }
@@ -1251,26 +1175,9 @@ pub fn who_is(p: &People, hints: &[(String, bool)], pct: u32, name: &str) -> Opt
         }
         traits[t] = r.roll(t, &mut rnd);
     }
-    // a man or a woman, then a rolled hobby only the others are into swapped (gm_people: after the
-    // conflicts, so with Loner-Strike's own hobbies nothing changes)
+    // a man or a woman: the name and the share only (the hobbies have no say, nor the other way round)
     let ids: Vec<String> = ht.hobbies.iter().map(|h| h.id.clone()).collect();
-    let mut fixed_h = [-1i32; 2];
-    if let Some(f) = fix {
-        let mut n = 0;
-        for t in &f.traits {
-            if let Some((None, v)) = t.index(&ids) {
-                if n < 2 {
-                    fixed_h[n] = v as i32;
-                    n += 1;
-                }
-            }
-        }
-    }
-    let woman = decide_woman(ht, hints, pct, name, fixed_h, arch_hobby, hob);
-    if arch_hobby < 0 {
-        hob[0] = ht.fit(seed, hob[0] as usize, 0, woman, hob[1] as usize) as i32;
-    }
-    hob[1] = ht.fit(seed, hob[1] as usize, 1, woman, hob[0] as usize) as i32;
+    let woman = decide_woman(hints, pct, name);
     // a clan tag: in a clan, most of the time; no tag: not a clan player
     if r.fixed[a][7] < 0 {
         // (the bare name as the plugin has it here, "#2" and all: "(1)Dave" counts as tagged there too)
@@ -1301,7 +1208,7 @@ pub fn who_is(p: &People, hints: &[(String, bool)], pct: u32, name: &str) -> Opt
             }
         }
         if hob[0] == hob[1] && hobbies < 2 {
-            hob[1] = ht.step_for(hob[1] as usize, woman) as i32;
+            hob[1] = ht.step(hob[1] as usize) as i32;
         }
     }
     Some((a, traits, [hob[0] as usize, hob[1] as usize], woman))
@@ -2604,9 +2511,20 @@ mod tests {
         let mut p = d.people.clone();
         p.hobbies = Some(builtin_hobbies());
         let out = d.write(&p);
-        assert!(out.contains("style|14 22 14 18 6 6 3 4 3 6 3\n\n[hobbies]\nwc3|10|-\n"), "{}", &out[..1600]);
-        assert!(out.contains("girlfriend|10|man\nfooty|10|-\nmetal|10|-\n\n[conflicts]"));
+        assert!(out.contains("style|14 22 14 18 6 6 3 4 3 6 3\n\n[hobbies]\nwc3|10\n"), "{}", &out[..1600]);
+        assert!(out.contains("girlfriend|10\nfooty|10\nmetal|10\n\n[conflicts]"));
         assert_eq!(parse(&out).people, p);
+        // a file saved before hobbies stopped being for men or women (U-038): its "|man", "|woman" and
+        // "|-" are read past, every hobby is kept, and the next save writes them without
+        let older = text.replace("wc3|10\n", "wc3|10|-\n").replace("girlfriend|10\n", "girlfriend|10|man\n").replace("metal|10\n", "metal|10|woman\nknitting|25|woman\n");
+        assert!(older.contains("girlfriend|10|man\n") && older.contains("knitting|25|woman\n"));
+        let d3 = parse(&older);
+        let mut want = builtin_hobbies();
+        want.push(Hobby { id: "knitting".into(), weight: 25 });
+        assert_eq!(d3.people.hobbies, Some(want));
+        assert!(check(&d3.people).iter().all(|x| !x.error), "{:?}", check(&d3.people));
+        let again = d3.write(&d3.people);
+        assert!(again.contains("\ngirlfriend|10\n") && again.contains("\nknitting|25\n") && !again.contains("|man") && !again.contains("|woman"), "{again}");
         // a hobby given by number in an older file reads as its id
         let d2 = parse(&old.replace("hobby=wow\n", "hobby=1\n"));
         assert!(d2.people.archetypes.iter().any(|a| a.fixed.contains(&Pair { key: "hobby".into(), value: "wow".into() })));
@@ -2634,9 +2552,9 @@ mod tests {
         let list = p.hobbies.as_mut().unwrap();
         list.retain(|h| h.id != "metal");
         list.iter_mut().find(|h| h.id == "wow").unwrap().weight = 20;
-        list.push(Hobby { id: "skate".into(), weight: 20, sex: String::new() });
-        list.push(Hobby { id: "knitting".into(), weight: 10, sex: "woman".into() });
-        list.push(Hobby { id: "never".into(), weight: 0, sex: String::new() });
+        list.push(Hobby { id: "skate".into(), weight: 20 });
+        list.push(Hobby { id: "knitting".into(), weight: 10 });
+        list.push(Hobby { id: "never".into(), weight: 0 });
         // (as the page does when one is taken out: the metalhead kind rolls its hobbies now)
         for a in p.archetypes.iter_mut() {
             a.fixed.retain(|f| !(f.key == "hobby" && f.value == "metal"));
@@ -2676,42 +2594,37 @@ mod tests {
             }
         }
         assert!(had > 100, "{had}");
-        // a man or a woman first (U-038): only women are into knitting ("Only women"), and it doesn't
-        // raise the share of women; at 0% nobody is a woman or into it; girlfriend is only ever a man's
+        // hobbies aren't for men or women (U-038): the share of women is the same as with Loner-Strike's
+        // own list, bots' hobbies are the same whatever the share, and both men and women are into
+        // knitting and girlfriend; at 0% nobody is a woman
         let hints = name_hints(&parse(&real("people.ini")));
         let knit = pi.iter().position(|x| x == "knitting").unwrap();
         let gf = pi.iter().position(|x| x == "girlfriend").unwrap();
-        for pct in [10, 0] {
-            let (mut women, mut knitters, mut base_women) = (0usize, 0usize, 0usize);
+        for pct in [10, 0, 100] {
+            let (mut women, mut base_women, mut knit_w, mut knit_m, mut gf_w, mut gf_m) = (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
             for n in &names {
                 let (_, _, h, w) = who_is(&p, &hints, pct, n).unwrap();
-                assert_ne!(h[0], h[1], "{n}");
+                assert_eq!(h, who_is(&p, &hints, 50, n).unwrap().2, "{n}: hobbies don't follow the share");
                 if h.contains(&knit) {
-                    knitters += 1;
-                    assert!(w, "{n} is into knitting");
+                    if w { knit_w += 1 } else { knit_m += 1 }
                 }
-                assert!(!(w && h.contains(&gf)), "{n}: a woman into girlfriend");
+                if h.contains(&gf) {
+                    if w { gf_w += 1 } else { gf_m += 1 }
+                }
                 women += w as usize;
                 base_women += who_is(&base, &hints, pct, n).unwrap().3 as usize;
             }
-            if pct == 0 {
-                assert_eq!((women, knitters, base_women), (0, 0, 0));
-            } else {
-                assert!(knitters > 0, "{knitters}");
-                // (the same share as with Loner-Strike's own list, give or take the girlfriend rolls)
-                assert!(women * 100 >= base_women * 85 && women * 100 <= base_women * 115, "{women} vs {base_women}");
+            assert_eq!(women, base_women, "{pct}%: the same women whatever hobbies there are");
+            match pct {
+                0 => assert!(women == 0 && knit_m > 0 && gf_m > 0, "{women} {knit_m} {gf_m}"),
+                10 => assert!(knit_w > 0 && knit_m > 0 && gf_w > 0 && gf_m > 0, "{knit_w} {knit_m} {gf_w} {gf_m}"),
+                // (a [names] word that says "man" still makes a man)
+                _ => assert!(knit_w > 0 && gf_w > 0, "{women} {knit_w} {gf_w}"),
             }
         }
-        // a hobby a kind gives that only women are into makes a woman (the slider not at 0); girlfriend a
-        // man; a name that says so wins
-        let ht = HobbyTable::new(known_hobbies(p.hobbies.as_deref()));
-        let (k, g) = (knit as i32, gf as i32);
-        assert!(decide_woman(&ht, &hints, 10, "Zorblax", [-1, -1], k, [0, 1]));
-        assert!(!decide_woman(&ht, &hints, 0, "Zorblax", [-1, -1], k, [0, 1]));
-        assert!(!decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], g, [0, 1]));
-        assert!(!decide_woman(&ht, &hints, 100, "[XyZ] Dave", [-1, -1], k, [0, 1]));
-        assert!(decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], -1, [0, 1]), "the share at 100");
-        assert!(!decide_woman(&ht, &hints, 100, "Zorblax", [-1, -1], -1, [g, 1]), "a rolled girlfriend: a man, as before 2.0");
+        // a name that says so wins; else the share
+        assert!(!decide_woman(&hints, 100, "[XyZ] Dave"));
+        assert!(decide_woman(&hints, 100, "Zorblax") && !decide_woman(&hints, 0, "Zorblax"));
     }
 
     #[test]
@@ -2719,16 +2632,16 @@ mod tests {
         let base = parse(&real("people.ini")).people;
         let mut p = base.clone();
         let list = p.hobbies.as_mut().unwrap();
-        list.push(Hobby { id: "Bad Id".into(), weight: 5, sex: String::new() });
-        list.push(Hobby { id: "wc3".into(), weight: 5, sex: String::new() });
-        list.push(Hobby { id: "loud".into(), weight: 101, sex: "robot".into() });
+        list.push(Hobby { id: "Bad Id".into(), weight: 5 });
+        list.push(Hobby { id: "wc3".into(), weight: 5 });
+        list.push(Hobby { id: "loud".into(), weight: 101 });
         let errs: Vec<String> = check(&p).into_iter().filter(|x| x.error).map(|x| x.at).collect();
         for want in ["hobby:16", "hobby:17", "hobby:18"] {
             assert!(errs.iter().any(|e| e == want), "{want} in {errs:?}");
         }
         // fewer than two to roll
         let mut q = base.clone();
-        q.hobbies = Some(vec![Hobby { id: "one".into(), weight: 5, sex: String::new() }, Hobby { id: "two".into(), weight: 0, sex: String::new() }]);
+        q.hobbies = Some(vec![Hobby { id: "one".into(), weight: 5 }, Hobby { id: "two".into(), weight: 0 }]);
         assert!(check(&q).iter().any(|x| x.error && x.at == "hobbies"));
         // wow taken out while kinds, a pair and a named bot name it
         let mut r = base.clone();
@@ -2794,7 +2707,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
         let f = Files { cfg: root.join("cfg"), data: root.join("data"), app: root.join("app"), label: "test".into() };
         std::fs::create_dir_all(f.cfg.join("botchat/ru")).unwrap();
-        let text = real("people.ini").replace("metal|10|-\n", "metal|10|-\nskate|10|-\nbmx|10|-\n");
+        let text = real("people.ini").replace("metal|10\n", "metal|10\nskate|10\nbmx|10\n");
         std::fs::write(f.people(), &text).unwrap();
         std::fs::write(f.cfg.join("botchat.ini"), "[greet]\n*|hi\n").unwrap();
         let chat0 = "[greet]\nhobby=skate|yo skaters\nhobby=bmx|bmx crew\n[_hobby]\n*|skate=skateboarding\n";

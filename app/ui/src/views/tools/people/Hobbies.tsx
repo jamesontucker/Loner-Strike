@@ -18,7 +18,7 @@ const tx = (k: string, v?: Vars) => tr(`hobbies.${k}`, v, "people");
 export const MAX_HOBBIES = 64;
 
 /** The hobby list the page edits: the file's, or Loner-Strike's 16 for a file without one */
-export const hobbyList = (people: People, catalog: Catalog): Hobby[] => people.hobbies ?? catalog.builtinHobbies ?? catalog.hobbies.map((id) => ({ id, weight: 10, sex: id === "girlfriend" ? "man" : "" }));
+export const hobbyList = (people: People, catalog: Catalog): Hobby[] => people.hobbies ?? catalog.builtinHobbies ?? catalog.hobbies.map((id) => ({ id, weight: 10 }));
 
 /** The model with a hobby taken out, and everything that named it: kinds roll theirs instead, pairs
  *  with it go, named bots lose it */
@@ -135,7 +135,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
     if (nameProblem(n) || list.length >= MAX_HOBBIES) return;
     const id = hobbyId(n, taken);
     const next: HobbyEdits = id === n ? edits : setWord("en", id, n);
-    onChange({ ...people, hobbies: [...list, { id, weight: 10, sex: "" }] }, next);
+    onChange({ ...people, hobbies: [...list, { id, weight: 10 }] }, next);
     setNewName("");
   };
   const rename = (id: string, to: string) => {
@@ -242,14 +242,6 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
                   <NumInput className="search pp-numbox" min={0} max={100} whole value={h.weight} aria-label={tx("howCommonNumber", { name: label(h.id) })} onChange={(weight) => setHobby(h.id, { weight })} />
                 </span>
                 <span className="muted pp-hob-share">{h.weight === 0 ? tx("onlyFixed") : tx("aboutIn100", { n: fmtNumber(share, { maximumFractionDigits: share < 1 ? 1 : 0 }) })}</span>
-              </label>
-              <label className="pp-hob-who">
-                <span className="muted">{tx("whosInto")}</span>
-                <select value={h.sex} aria-label={tx("whosIntoFor", { name: label(h.id) })} onChange={(e) => setHobby(h.id, { sex: e.target.value })}>
-                  <option value="">{tx("anyone")}</option>
-                  <option value="man">{tx("onlyMen")}</option>
-                  <option value="woman">{tx("onlyWomen")}</option>
-                </select>
               </label>
               {pick !== "en" && (
                 <label className="pp-hob-word">

@@ -38,12 +38,10 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 Plus a man or a woman: not rolled with the rest but from the name's own number against the
 Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
 the same every game and moving the slider only ever makes more of them women. A name that says
-who someone is (people.ini `[names]`: Dave, Queen) keeps that; so does a hobby a kind or a named bot
-gives that only men or only women are into (`man` / `woman` in `[hobbies]`), and a rolled "girlfriend"
-makes a man, as before 2.0. A bot is a man or a woman before its rolled hobbies count: one it rolled
-that only the others are into is swapped for another (`hobby_fit`), so "Only women" never changes how
-many bots are women, and at 0 nobody is into it. Lines only one of them would say carry `sex=man` or
-`sex=woman`. Her voice follows, and AI Conversation is told.
+who someone is (people.ini `[names]`: Dave, Queen) keeps that. Hobbies have no say (2.0): none is
+for men or women, a bot's hobbies are rolled without regard to it, and "girlfriend" no longer makes a
+man. Lines only one of them would say carry `sex=man` or `sex=woman`. Her voice follows, and AI
+Conversation is told.
 
 Plus a playstyle (rusher, roamer, lurker, careful, camper, awper, knifer, nader, ninja,
 objective, weirdgun) that gm_humanbots and the bot profiles act on.
@@ -176,25 +174,27 @@ next to the numbers (vault key `m|<bot>|<person>`, a few hundred bytes):
 
 ## Hobbies (2.0)
 
-What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how common|man or woman`:
+What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how common`:
 
     [hobbies]
-    wc3|10|-
-    girlfriend|10|man
-    skate|20|-
+    wc3|10
+    girlfriend|10
+    skate|20
 
 - **id**: a letter, then small letters, digits and `_`, 15 at most (gm_people's HOBBY_LEN). It's what
   kinds (`hobby=skate`), never-together pairs, named bots and chat lines (`hobby=skate`) name. A later
   line for the same id is skipped; 64 hobbies at most (MAX_HOBBIES).
 - **how common**: 0-100, 10 is usual (an empty one is 10). 0: never rolled, only a kind or a named bot
   that names it is into it.
-- **man / woman**: only men or only women are into it (a bot that rolls it and isn't one gets another;
-  the Men / Women slider at 0 makes no one a woman); `-` anyone.
+- **Hobbies are anyone's.** There's no "only men" or "only women": the Men / Women slider (`gm_women`)
+  decides who is a woman (with `[names]` for a name that says so), and hobbies are rolled without regard to it. A file written before
+  this has a third field (`|man`, `|woman`, `|-`): it's read past, the hobby is kept, and the app's next
+  save writes the line without it.
 - **Loner-Strike's 16 stay known.** One a list leaves out is kept after it at how common 0: never rolled,
   but a named bot, a Career player (people_fixed.ini) or a bot friend written into it keeps it, and chat
   lines about it still find it. A host's own hobby taken out is gone for them too: set it to 0 instead.
 - Read at every map change (and `gm_people_reload`). **No section** (every people.ini before 2.0, and a
-  host's own that kept theirs): Loner-Strike's 16, all 10, girlfriend marked man, as before. A section
+  host's own that kept theirs): Loner-Strike's 16, all 10, as before. A section
   with fewer than two hobbies that can be rolled is logged and the 16 are used instead.
 - **Bots keep their hobbies.** The draws from a bot's name are the ones made before 2.0, in the built-in
   16's places (so the rest of who someone is, which comes from the same random stream, never moves);
@@ -213,7 +213,7 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   the last line for an id winning. Without a word, the id itself (so a new hobby needs one when its id
   isn't a word). AI Conversation's card says the English word.
 - **Bot people › Hobbies** edits it: the list with each hobby's name (what bots type in English), how
-  common (and about how many in 100 bots are into it), who's into it (anyone, only men, only women),
+  common (and about how many in 100 bots are into it),
   Rename (Loner-Strike's 16 keep their ids, which its lines name: only what bots type changes; a host's
   own hobby gets a new id, and kinds, pairs, named bots, their chat lines and words follow), Remove (first
   shows what names it: kinds and named bots, which then roll another; pairs, which go; Loner-Strike's

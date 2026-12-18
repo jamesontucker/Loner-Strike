@@ -2009,7 +2009,7 @@ mod tests {
         for n in ["botchat.ini", "botchat-social.ini", "modes.ini", "regular_names.ini"] {
             std::fs::copy(gamemodes().join(n), cfg.join(n)).unwrap();
         }
-        let people = std::fs::read_to_string(gamemodes().join("people.ini")).unwrap().replace("metal|10|-\n", "metal|10|-\nskate|10|-\n");
+        let people = std::fs::read_to_string(gamemodes().join("people.ini")).unwrap().replace("metal|10\n", "metal|10\nskate|10\n");
         std::fs::write(cfg.join("people.ini"), people).unwrap();
         for n in ["style.ini", "botchat.ini", "botchat-social.ini"] {
             std::fs::copy(gamemodes().join("botchat/de").join(n), cfg.join("botchat/de").join(n)).unwrap();

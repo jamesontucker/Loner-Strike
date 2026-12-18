@@ -9,8 +9,9 @@ export type Weight = { trait: string; weights: number[] };
 export type Conflict = { a: Pair; b: Pair };
 /** A named bot ([people]): the same person in every game. null: worked out as for anyone. */
 export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; other: string[] };
-/** A hobby ([hobbies]): its id, how common (0-100, 10 usual), and who someone into it is ("man" | "woman" | "" anyone) */
-export type Hobby = { id: string; weight: number; sex: string };
+/** A hobby ([hobbies]): its id and how common (0-100, 10 usual). Hobbies are anyone's: they
+ *  never decide who is a woman (gm_women and [names] do). */
+export type Hobby = { id: string; weight: number };
 /** hobbies: people.ini's [hobbies]; null/absent: the file has none and the game uses Loner-Strike's 16 */
 export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[]; hobbies?: Hobby[] | null };
 export type Problem = { where: string; text: string; error: boolean };

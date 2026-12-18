@@ -1309,11 +1309,11 @@ browser context so it doesn't disturb other agents' pages.
   app's current game (or a dedicated server on this computer); a remote server is refused.
 
 **2.0 (botpeople2-120): Hobbies and Bot chat.**
-- Bot people › **Hobbies** edits people.ini's `[hobbies]` (`id|how common|man or woman`; none: Loner-Strike's
+- Bot people › **Hobbies** edits people.ini's `[hobbies]` (`id|how common`; none: Loner-Strike's
   16, as gm_people reads it): Add (an id from the name, the name what bots type), Rename (Loner-Strike's 16 keep
   their ids, only the English word changes; a host's own gets a new id and kinds, pairs, named bots, their
-  chat lines and words follow on save), how common (0-100, "about N in every 100 bots"), who's into it
-  (anyone / only men / only women), what bots call it per language (their botchat-user.ini `[_hobby]`),
+  chat lines and words follow on save), how common (0-100, "about N in every 100 bots"; hobbies are
+  anyone's, 2.0 U-038: an older file's man / woman field is read past), what bots call it per language (their botchat-user.ini `[_hobby]`),
   Remove (first lists what names it: /api/tools/people/hobby-uses). The kind form, Never together and the
   who-is-who use the list as edited. `who` ports gm_people's hobby_from: the old draws in the built-in 16's
   places, then the list's hobbies (docs/bot-people.md, Hobbies).

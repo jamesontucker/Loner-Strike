@@ -42,12 +42,13 @@
 	aggression= teamwork= (0-100) aren't traits: aim and reflexes go to gm_humanbots
 	(people_get), which plays the bot by them instead of by its name; aggression and teamwork are
 	what the bot brain is told (send_persona) instead of what the traits make of them.
-	Hobbies: people.ini's [hobbies] lists them ("id|how common|man or woman"; Bot people > Hobbies);
+	Hobbies: people.ini's [hobbies] lists them ("id|how common"; Bot people > Hobbies);
 	without one, Loner-Strike's own 16. Bots keep the hobbies their names gave them before 2.0
 	(hobby_from). Loner-Strike's own 16 stay known (not rolled) when a [hobbies] list leaves them
-	out, so Career's written players and bot friends into one keep it. A bot is a man or a woman
-	first (its name, a hobby its kind or [people] gives, else gm_women), and a rolled hobby only
-	the others are into is swapped for another (hobby_fit). What bots call a hobby in chat
+	out, so Career's written players and bot friends into one keep it. Hobbies aren't for men or
+	women: whether a bot is a woman is its name's own number against gm_women (or a name that says
+	so, [names]), and its hobbies are rolled without regard to it. (A third field an older
+	[hobbies] line has, "man" / "woman" / "-", is skipped.) What bots call a hobby in chat
 	({hobby}) is [_hobby] in the bot chat files.
 	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
 	gm_people_reload re-reads people.ini and people_fixed.ini; gm_people_selftest checks the
@@ -92,24 +93,21 @@ new const TRAIT_VALUES[T_COUNT][] = {
 	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr",
 	"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun"
 }
-// Hobbies: people.ini's [hobbies] ("id|how common|man or woman"), read at each map; without the
+// Hobbies: people.ini's [hobbies] ("id|how common"), read at each map; without the
 // section (an older people.ini), Loner-Strike's own 16 below, as before 2.0. A bot's two hobbies
 // come from its name: the same draws as before (BUILTIN_HOBBIES' places), so with these 16 every bot
 // is into what it always was; a host's own hobbies and how common each is change who's into what as
 // little as they can (hobby_from)
 new const BUILTIN_HOBBIES[] = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal"
 #define BUILTIN_COUNT 16
-#define BUILTIN_GIRLFRIEND 13    // (its place in BUILTIN_HOBBIES: someone into it is a man)
 #define MAX_HOBBIES  64
 #define HOBBY_LEN    16          // an id: 15 letters, digits or _ at most
 #define HOBBY_WEIGHT 10          // how common each of the built-in ones is
 #define HOBBY_MAX_WEIGHT 100
-#define HF_MAN   1               // only men are into it ("girlfriend")
-#define HF_WOMAN 2               // only women are
 // (the list, then any of the built-in 16 it left out, known at "how common" 0: never rolled, but a
 // Career player or bot friend written into one keeps it)
 #define HOBBY_SLOTS (MAX_HOBBIES + BUILTIN_COUNT)
-new g_HobbyName[HOBBY_SLOTS][HOBBY_LEN], g_HobbyWeight[HOBBY_SLOTS], g_HobbyFlag[HOBBY_SLOTS], g_HobbyCount
+new g_HobbyName[HOBBY_SLOTS][HOBBY_LEN], g_HobbyWeight[HOBBY_SLOTS], g_HobbyCount
 new g_HobbyListed                    // how many of them the list has (the rest: built-in ones it left out)
 new g_HobbyBuiltin[HOBBY_SLOTS]      // its place among the built-in 16 (-1: one of the host's own)
 new g_HobbyOf[BUILTIN_COUNT]         // each built-in one's place in the list (-1: taken out)
@@ -160,7 +158,7 @@ new g_TogDay[33][33], g_TogSecs[33][33], Float:g_CountedTo[33][33]
 new g_For[33][32]
 new g_ForMood[33]                    // the lobby mood the person was worked out for
 new g_ForWomen[33]                   // ... and the share of women (gm_women)
-new bool:g_Woman[33]                 // a woman (worked out before the hobbies: hobby_fit)
+new bool:g_Woman[33]                 // a woman (decide_woman: the name and gm_women only)
 new g_pMood, g_pWomen
 // names that say who someone is (people.ini [names]: "man|dave mike" / "woman|queen mom"): the
 // first word of a name, or any word of it, matched whole and without case
@@ -641,28 +639,11 @@ name_hint(const bare[])
 	return -1
 }
 
-// A hobby only men or only women are into: 0 for a man, 1 for a woman, -1 anyone (pct: gm_women; at 0
-// nobody is a woman)
-hobby_sex(h, pct)
-{
-	if (h < 0 || h >= g_HobbyCount)
-		return -1
-	if (g_HobbyFlag[h] == HF_MAN)
-		return 0
-	if (g_HobbyFlag[h] == HF_WOMAN)
-		return pct > 0 ? 1 : 0
-	return -1
-}
-
-// Whether this bot is a woman, worked out before its rolled hobbies count: a name that says so
-// (people.ini [names]); a hobby [people] or its kind gives it that only men or only women are into;
-// a rolled "girlfriend" (Loner-Strike's own, a man's: as before 2.0, so a regular stays who they
-// were); else her name's own number against the share of women (gm_women). The number comes from
-// the name alone, so a bot is the same every game, and moving the slider up only ever makes more of
-// them women (never swaps who is who). A rolled hobby that doesn't fit is swapped after (hobby_fit),
-// so "Only women" never changes the share of women. name: the name it has; h0, h1: its rolled
-// hobbies; fix: its [people] entry (-1 none); archHobby: its kind's hobby (-1 none)
-bool:decide_woman(const name[], pct, fix, archHobby, h0, h1)
+// Whether this bot is a woman: a name that says so (people.ini [names]), else her name's own number
+// against the share of women (gm_women). Hobbies have no say, and a bot's hobbies are rolled without
+// regard to it. The number comes from the name alone, so a bot is the same every game, and moving the
+// slider up only ever makes more of them women (never swaps who is who)
+bool:decide_woman(const name[], pct)
 {
 	new bare[32]
 	bare_name(name, bare, charsmax(bare))
@@ -670,23 +651,6 @@ bool:decide_woman(const name[], pct, fix, archHobby, h0, h1)
 	new hint = name_hint(bare)
 	if (hint >= 0)
 		return hint == 1 && pct > 0
-	for (new k = 0; k < 2 && fix >= 0; k++)
-	{
-		new s = hobby_sex(g_FixHobby[fix][k], pct)
-		if (s >= 0)
-			return s == 1
-	}
-	new sa = hobby_sex(archHobby, pct)
-	if (sa >= 0)
-		return sa == 1
-	for (new k = 0; k < 2; k++)
-	{
-		if (fix >= 0 && g_FixHobby[fix][k] >= 0)
-			continue
-		new h = k ? h1 : h0
-		if (h >= 0 && h < g_HobbyCount && g_HobbyBuiltin[h] == BUILTIN_GIRLFRIEND && g_HobbyFlag[h] == HF_MAN)
-			return false
-	}
 	return ((name_seed(bare) ^ 0x6A09E667) % 100) < pct
 }
 
@@ -881,13 +845,13 @@ load_hobbies(const path[])
 	hobby_tables()
 }
 
-// The built-in 16 a list left out, after it at "how common" 0 (girlfriend still a man's): never
+// The built-in 16 a list left out, after it at "how common" 0: never
 // rolled, but a [people] line, a Career player or a bot friend written into one still has it, and
 // chat lines about it still find it. (A list can't take them away from people written into them:
 // Bot people's Hobbies only takes one out of the rolls.)
 keep_builtin_ids()
 {
-	new tok[HOBBY_LEN], p, b
+	new tok[HOBBY_LEN], p
 	while (next_word(BUILTIN_HOBBIES, p, tok, charsmax(tok)))
 	{
 		new bool:have = false
@@ -899,9 +863,7 @@ keep_builtin_ids()
 			new h = g_HobbyCount++
 			copy(g_HobbyName[h], charsmax(g_HobbyName[]), tok)
 			g_HobbyWeight[h] = 0
-			g_HobbyFlag[h] = b == BUILTIN_GIRLFRIEND ? HF_MAN : 0
 		}
-		b++
 	}
 }
 
@@ -914,22 +876,20 @@ builtin_hobbies()
 	{
 		copy(g_HobbyName[g_HobbyCount], charsmax(g_HobbyName[]), tok)
 		g_HobbyWeight[g_HobbyCount] = HOBBY_WEIGHT
-		g_HobbyFlag[g_HobbyCount] = g_HobbyCount == BUILTIN_GIRLFRIEND ? HF_MAN : 0
 		g_HobbyCount++
 	}
 }
 
-// "id|how common|man or woman": an id of letters, digits and _ (a later line for the same id is
-// skipped), how common 0-100 (0: only a kind or a named bot is into it; empty: 10), and "man" or
-// "woman" when someone into it is that ("-" or nothing: either)
+// "id|how common": an id of letters, digits and _ (a later line for the same id is skipped), how
+// common 0-100 (0: only a kind or a named bot is into it; empty: 10). Anything after (an older
+// file's "|man", "|woman" or "|-": who was into it) is skipped: hobbies are anyone's
 read_hobby(const line[])
 {
 	if (g_HobbyCount >= MAX_HOBBIES)
 		return
-	new id[32], weight[8], flag[16]
+	new id[32], weight[8]
 	new pos = split_field(line, 0, id, charsmax(id))
-	pos = split_field(line, pos, weight, charsmax(weight))
-	split_field(line, pos, flag, charsmax(flag))
+	split_field(line, pos, weight, charsmax(weight))
 	strtolower(id)
 	new n = strlen(id)
 	if (!n || n >= HOBBY_LEN)
@@ -956,7 +916,6 @@ read_hobby(const line[])
 	new h = g_HobbyCount++
 	copy(g_HobbyName[h], charsmax(g_HobbyName[]), id)
 	g_HobbyWeight[h] = weight[0] ? clamp(str_to_num(weight), 0, HOBBY_MAX_WEIGHT) : HOBBY_WEIGHT
-	g_HobbyFlag[h] = equali(flag, "man") ? HF_MAN : equali(flag, "woman") ? HF_WOMAN : 0
 }
 
 // Which list entry each built-in one is, and the usual "how common" (the weight most of the
@@ -1121,49 +1080,6 @@ hobby_step(h)
 	return h
 }
 
-// Whether a man (woman false) or a woman can be into a hobby
-bool:hobby_fits(h, bool:woman)
-{
-	return g_HobbyFlag[h] == 0 || (g_HobbyFlag[h] == HF_WOMAN) == woman
-}
-
-// The next hobby this bot can be into (hobby_step, skipping one only the others are into)
-hobby_step_for(h, bool:woman)
-{
-	new from = h
-	for (new k = 0; k < g_HobbyCount; k++)
-	{
-		h = (h + 1) % g_HobbyCount
-		if (g_HobbyWeight[h] > 0 && hobby_fits(h, woman))
-			return h
-	}
-	return hobby_step(from)
-}
-
-// A rolled hobby this bot can be into: h, or (only men or only women are into h, and this bot isn't
-// one) another one by how common each is, from the name, never `avoid` (its other hobby)
-hobby_fit(seed, h, slot, bool:woman, avoid)
-{
-	if (h < 0 || h >= g_HobbyCount || hobby_fits(h, woman))
-		return h
-	new total
-	for (new i = 0; i < g_HobbyCount; i++)
-		if (i != avoid && hobby_fits(i, woman))
-			total += g_HobbyWeight[i]
-	if (total <= 0)
-		return h
-	new r = hobby_hash(seed, 0x51E6A9B7 + slot) * total / 65536
-	for (new i = 0; i < g_HobbyCount; i++)
-	{
-		if (i == avoid || !hobby_fits(i, woman))
-			continue
-		if (r < g_HobbyWeight[i])
-			return i
-		r -= g_HobbyWeight[i]
-	}
-	return h
-}
-
 // ---- who someone is ---------------------------------------------------------------------
 
 // A small random sequence of its own, from the name
@@ -1294,14 +1210,8 @@ bool:person(id)
 	if (g_Hobby[id][1] == g_Hobby[id][0])
 		g_Hobby[id][1] = hobby_other(seed, g_Hobby[id][0])
 	person_rest(id, a, rnd, mood, style, name, bare, seed)
-	// a man or a woman (not from a rolled hobby only women are into: "Only women" never makes anyone
-	// a woman), then a rolled hobby only the others are into is swapped. (After the conflicts, as the
-	// hobbies were before 2.0: with Loner-Strike's own nothing is swapped, so every regular stays who
-	// they were)
-	g_Woman[id] = decide_woman(name, pct, fix, archHobby, g_Hobby[id][0], g_Hobby[id][1])
-	if (archHobby < 0)
-		g_Hobby[id][0] = hobby_fit(seed, g_Hobby[id][0], 0, g_Woman[id], g_Hobby[id][1])
-	g_Hobby[id][1] = hobby_fit(seed, g_Hobby[id][1], 1, g_Woman[id], g_Hobby[id][0])
+	// a man or a woman: the name and gm_women only (the hobbies have no say, nor the other way round)
+	g_Woman[id] = decide_woman(name, pct)
 	if (fix >= 0)
 	{
 		for (new t = 0; t < T_COUNT; t++)
@@ -1311,7 +1221,7 @@ bool:person(id)
 			if (g_FixHobby[fix][h] >= 0)
 				g_Hobby[id][h] = g_FixHobby[fix][h]
 		if (g_Hobby[id][0] == g_Hobby[id][1] && g_FixHobby[fix][1] < 0)
-			g_Hobby[id][1] = hobby_step_for(g_Hobby[id][1], g_Woman[id])
+			g_Hobby[id][1] = hobby_step(g_Hobby[id][1])
 	}
 	return true
 }
@@ -2167,7 +2077,7 @@ public cmd_selftest()
 	st_file("_st_people_old.ini", "[weights]^nwarmth|25 50 25^n[archetypes]^njust_plays|60|q|-|talk=quiet hobby=wow^n", path, charsmax(path))
 	load_hobbies(path)
 	st_check(g_HobbyCount == 16 && !g_HobbyCustom, fmt("no [hobbies]: the built-in 16 (%d, custom %d)", g_HobbyCount, g_HobbyCustom))
-	st_check(g_HobbyFlag[st_index("girlfriend")] == HF_MAN && g_HobbyBase == HOBBY_WEIGHT, "no [hobbies]: girlfriend is a man's, all equally common")
+	st_check(st_index("girlfriend") >= 0 && g_HobbyBase == HOBBY_WEIGHT, "no [hobbies]: all equally common")
 	new same = 0, tries = 0
 	for (new k = 0; k < 400; k++)
 	{
@@ -2182,7 +2092,8 @@ public cmd_selftest()
 	st_check(same == tries, fmt("no [hobbies]: every bot keeps the hobby the old roll gave it (%d/%d)", same, tries))
 	delete_file(path)
 
-	// 2. the shipped [hobbies] (the same 16, 10 each, girlfriend marked man), and the same at 3 each
+	// 2. the shipped [hobbies] (the same 16, 10 each), written as before: an older file's third field
+	// ("|-", girlfriend's "|man") is skipped, no hobby lost
 	st_file("_st_people_ship.ini", "[hobbies]^nwc3|10|-^nwow|10^nhalo|10^nschool|10^nwork|10^ncars|10^nmusic|10^nlan|10^ncz|10^nsource|10^nawp|10^nsleep|10^nfood|10^ngirlfriend|10|man^nfooty|10^nmetal|10^n", path, charsmax(path))
 	load_hobbies(path)
 	same = tries = 0
@@ -2197,7 +2108,7 @@ public cmd_selftest()
 		}
 	}
 	st_check(g_HobbyCustom && g_HobbyCount == 16 && same == tries, fmt("shipped [hobbies]: the same hobbies as before (%d/%d)", same, tries))
-	st_check(g_HobbyFlag[st_index("girlfriend")] == HF_MAN, "shipped [hobbies]: girlfriend man")
+	st_check(st_index("girlfriend") >= 0 && g_HobbyWeight[st_index("girlfriend")] == 10 && g_HobbyWeight[st_index("wc3")] == 10, "shipped [hobbies]: an older line's |man or |- is skipped, the hobby kept")
 	delete_file(path)
 
 	// 3. a host's own: metal taken out, wow twice as common, skate and knitting added, a bad id and a repeat skipped
@@ -2205,7 +2116,7 @@ public cmd_selftest()
 	load_hobbies(path)
 	new skate = st_index("skate"), knit = st_index("knitting"), wow = st_index("wow"), cars = st_index("cars"), never = st_index("never_rolled")
 	st_check(g_HobbyCustom && g_HobbyListed == 18 && skate >= 0 && knit >= 0 && knit < g_HobbyListed && st_index("metal") >= g_HobbyListed && st_index("bad id!") < 0, fmt("own [hobbies]: read (%d hobbies, %d known)", g_HobbyListed, g_HobbyCount))
-	st_check(g_HobbyWeight[st_index("wc3")] == 10 && g_HobbyBase == 10 && g_HobbyFlag[knit] == HF_WOMAN && g_HobbyFlag[skate] == 0, "own [hobbies]: the first line for an id counts, flags, the usual weight")
+	st_check(g_HobbyWeight[st_index("wc3")] == 10 && g_HobbyBase == 10 && g_HobbyWeight[knit] == 10 && g_HobbyWeight[skate] == 20, "own [hobbies]: the first line for an id counts, an older |woman or |- skipped, the usual weight")
 	new t, v
 	st_check(parse_pair("hobby=skate", t, v) && t == T_COUNT && v == skate, "own [hobbies]: a kind's hobby=skate is the new one")
 	new count[HOBBY_SLOTS], keptCars, wasCars, n = 6000
@@ -2264,15 +2175,16 @@ public cmd_selftest()
 	// written into it keeps it, and never rolled
 	new metal = st_index("metal")
 	st_check(metal >= 0 && g_HobbyWeight[metal] == 0 && count[metal] == 0 && hobby_index("Metal") == metal && parse_pair("hobby=metal", t, v) && v == metal, "own [hobbies]: one of the built-in ones taken out is still known, never rolled")
-	st_check(g_HobbyFlag[st_index("girlfriend")] == HF_MAN && keep_ok(), "own [hobbies]: every built-in one known once")
-	// a man or a woman first: "Only women" (knitting) never changes the share of women and only women
-	// are into it; at 0 nobody is; a rolled girlfriend is a man, as before 2.0
+	st_check(keep_ok(), "own [hobbies]: every built-in one known once")
+	// hobbies aren't for men or women: the share of women is gm_women's whatever they're into (an
+	// older file's knitting|10|woman is anyone's), and both men and women are into knitting and
+	// girlfriend; at 0 nobody is a woman and knitting is still rolled
 	new oldPct = get_pcvar_num(g_pWomen), gf = st_index("girlfriend")
 	for (new pass = 0; pass < 2; pass++)
 	{
 		new pct = pass ? 0 : 10
 		set_pcvar_num(g_pWomen, pct)
-		new women, knitMen, knitters, gfWomen, same2, m = 4000
+		new women, knitMen, knitWomen, gfWomen, gfMen, m = 4000
 		for (new k = 0; k < m; k++)
 		{
 			new nm[16]
@@ -2281,30 +2193,31 @@ public cmd_selftest()
 			new h0 = hobby_from(seed, k % BUILTIN_COUNT, 0), h1 = hobby_from(seed, (k / BUILTIN_COUNT) % BUILTIN_COUNT, 1)
 			if (h1 == h0)
 				h1 = hobby_other(seed, h0)
-			new bool:w = decide_woman(nm, pct, -1, -1, h0, h1)
-			h0 = hobby_fit(seed, h0, 0, w, h1)
-			h1 = hobby_fit(seed, h1, 1, w, h0)
+			new bool:w = decide_woman(nm, pct)
 			if (w)
 				women++
 			if (h0 == knit || h1 == knit)
 			{
-				knitters++
-				if (!w)
+				if (w)
+					knitWomen++
+				else
 					knitMen++
 			}
-			if (w && (h0 == gf || h1 == gf))
-				gfWomen++
-			if (h0 == h1)
-				same2++
+			if (h0 == gf || h1 == gf)
+			{
+				if (w)
+					gfWomen++
+				else
+					gfMen++
+			}
 		}
 		if (pct)
-			st_check(women * 100 >= m * 7 && women * 100 <= m * 12 && knitters > 0 && knitMen == 0 && gfWomen == 0 && !same2, fmt("own [hobbies], 10%% women: %d of %d women, %d into knitting (men %d), girlfriend women %d", women, m, knitters, knitMen, gfWomen))
+			st_check(women * 100 >= m * 8 && women * 100 <= m * 12 && knitWomen > 0 && knitMen > 0 && gfWomen > 0 && gfMen > 0, fmt("own [hobbies], 10%% women: %d of %d women; knitting %d women %d men; girlfriend %d women %d men", women, m, knitWomen, knitMen, gfWomen, gfMen))
 		else
-			st_check(!women && !knitters && !same2, fmt("own [hobbies], no women: %d women, %d into knitting", women, knitters))
+			st_check(!women && knitMen > 0 && gfMen > 0, fmt("own [hobbies], no women: %d women, %d into knitting", women, knitMen))
 	}
-	// a kind or [people] that gives knitting: a woman (the share not 0); girlfriend: a man
-	set_pcvar_num(g_pWomen, 10)
-	st_check(decide_woman("Zorblax", 10, -1, knit, 0, 1) && !decide_woman("Zorblax", 10, -1, gf, 0, 1) && !decide_woman("Zorblax", 0, -1, knit, 0, 1), "own [hobbies]: a kind's only-women hobby makes a woman, girlfriend a man")
+	// the name's number against the share decides, not a hobby: the same bot at 0 and at 100
+	st_check(!decide_woman("Zorblax", 0) && decide_woman("Zorblax", 100), "own [hobbies]: gm_women decides who is a woman")
 	set_pcvar_num(g_pWomen, oldPct)
 	delete_file(path)
 

@@ -4,82 +4,66 @@
     "builtinHobbies": [
       {
         "id": "wc3",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "wow",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "halo",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "school",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "work",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "cars",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "music",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "lan",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "cz",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "source",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "awp",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "sleep",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "food",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "girlfriend",
-        "sex": "man",
         "weight": 10
       },
       {
         "id": "footy",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "metal",
-        "sex": "",
         "weight": 10
       }
     ],
@@ -4207,87 +4191,70 @@
     "hobbies": [
       {
         "id": "wc3",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "wow",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "halo",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "school",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "work",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "cars",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "music",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "lan",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "cz",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "source",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "awp",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "sleep",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "food",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "girlfriend",
-        "sex": "man",
         "weight": 10
       },
       {
         "id": "footy",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "metal",
-        "sex": "",
         "weight": 10
       },
       {
         "id": "skate",
-        "sex": "",
         "weight": 10
       }
     ],
