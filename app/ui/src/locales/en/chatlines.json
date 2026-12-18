@@ -41,7 +41,14 @@
   "off": "Off",
   "teamChat": "team chat",
   "asksReply": "asks for a reply",
-  "shownOf": "Showing {{shown}} of {{count}} lines. Search to find others.",
+  "shownOf": "Showing {{shown}} of {{count}} lines.",
+  "showAll": "Show all {{count}} lines",
+  "finishFirst": "Finish the line you're editing first (Done or Cancel).",
+  "onDisk": {
+    "text": "Your bot chat lines for this language changed since this page loaded them (saved from another page or tool). Load the new lines, or keep your edits? Saving your edits replaces the new lines.",
+    "reload": "Load the new lines",
+    "keep": "Keep my edits"
+  },
   "staleOff_one": "{{count}} line you turned off isn't one of Loner-Strike's any more (an update changed it).",
   "staleOff_other": "{{count}} lines you turned off aren't Loner-Strike's any more (an update changed them).",
   "forget": "Forget them",
@@ -49,7 +56,8 @@
   "problemNote": "Note: {{text}}",
   "save": {
     "where": "your own lines ({{lang}}) for {{game}}",
-    "info": "Saved into botchat-user.ini (one per language), which gm_botchat reads after Loner-Strike's lines. Updates never touch it. A running game reads it again at once.",
+    "info": "Saved in your own bot chat file, one for each language. Updates never touch it, and a running game reads it again at once.",
+    "finishLine": "Finish the line you're writing first: click Done to add it, or Cancel.",
     "saving": "Saving…",
     "saved": "Saved.",
     "putBack": "Put back the previous file",

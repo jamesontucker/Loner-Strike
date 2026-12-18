@@ -2,11 +2,13 @@
 // Zero (crosshair, keys, mouse, connection, HUD), with the crosshair drawn live as the game
 // draws it. Saved in userconfig.cfg, which the game runs after its own config.cfg every time it
 // starts; the player's own lines there stay as they are, and the old file is kept first.
+// Unsaved choices stay: what's read again (the window coming back, the game writing its config)
+// starts the page over only when nothing here is unsaved, else a note offers it; leaving asks first.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Banner, Info, LoadError, Segmented, Sheet, Switch, useConfirm, useToast } from "../../../ui";
-import { Empty, Loading, Row, Rows } from "../common";
+import { Loading, Row, Rows } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { ACTIONS, ALL_ACTIONS, COLOURS, commandWords, keyFromCode, keyLabel, MOUSE, NET, PRESETS, RESERVED } from "./catalog";
@@ -14,6 +16,9 @@ import { CrosshairPreview, CrosshairSwatch, type Motion } from "./Crosshair";
 import { cfgStatus, previewCfg, removeCfg, restoreCfg, saveCfg, type Bind, type Choice, type GameCfg } from "./playercfgApi";
 import "./playercfg.css";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
+import { useDirty, useSaveOnQuit } from "../../../store";
+import { useAppInfo } from "../../../queries";
+import { NoGameHelp } from "../../NoGameHelp";
 const tx = (k: string, v?: Vars) => tr(k, v, "playercfg");
 
 const toHex = (c: string) =>
@@ -152,13 +157,39 @@ export default function PlayerConfig() {
     document.getElementById(`pc-tab-${t}`)?.focus();
   };
 
-  // a fresh start whenever the game (or what's on disk) changes
+  /** the game the page's choices started from */
+  const base = useRef<string | null>(null);
+  /** the next answer is this page's own save, take out or put back (or Reset to default) */
+  const take = useRef(false);
+  /** what's on disk changed while there were unsaved choices: shown, not loaded over them */
+  const [onDisk, setOnDisk] = useState<Choice | null>(null);
+  const begin = (c: Choice, g: string) => {
+    base.current = g;
+    setChoice(c);
+    setStart(c);
+    setOnDisk(null);
+  };
+  // a fresh start when the game changes, or what's on disk changes and nothing here is unsaved
   useEffect(() => {
     if (!game) return;
     const c = startChoice(game);
-    setChoice(c);
-    setStart(c);
+    const unsaved = !!choice && !!start && !same(choice, start);
+    if (take.current || base.current !== game.game || !unsaved) {
+      take.current = false;
+      begin(c, game.game);
+    } else if (start && !same(c, start)) setOnDisk(c);
   }, [game?.game, status.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const restored = () => (take.current = true);
+    window.addEventListener("ls-files-restored", restored);
+    return () => window.removeEventListener("ls-files-restored", restored);
+  }, []);
+  // no game found: Look again or Choose the game folder (NoGameHelp) reads it again here too
+  const app = useAppInfo();
+  const noGame = status.isSuccess && games.length === 0;
+  useEffect(() => {
+    if (noGame && app.dataUpdatedAt) void status.refetch();
+  }, [app.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the lines a save would write, a moment after a change
   useEffect(() => {
@@ -177,6 +208,9 @@ export default function PlayerConfig() {
   }, [game, choice]);
 
   const dirty = !!choice && !!start && !same(choice, start);
+  useDirty("playercfg", dirty);
+  const saveRef = useRef<() => Promise<boolean>>(async () => false);
+  useSaveOnQuit("playercfg", () => saveRef.current());
 
   // shooting in the preview: the crosshair opens, then settles
   useEffect(() => {
@@ -187,8 +221,7 @@ export default function PlayerConfig() {
 
   if (status.isPending) return <Loading text={tx("readingGamesSettings")} />;
   if (status.isError) return <LoadError text={errorText(status.error, tx("couldntReadSettings"))} onRetry={() => status.refetch()} />;
-  if (!game || !choice)
-    return <Empty title={tx("noGameFound")} text={tx("couldntFindCounterStrike")} />;
+  if (!game || !choice) return <NoGameHelp title={tx("noGameFound")} need={tx("couldntFindCounterStrike")} />;
 
   const s = choice.settings;
   const set = (k: string, v: string) => setChoice((c) => (c ? { ...c, settings: { ...c.settings, [k]: v } } : c));
@@ -208,11 +241,17 @@ export default function PlayerConfig() {
   const netOn = NET().find((p) => Object.entries(p.values).every(([k, v]) => Number(s[k]) === Number(v)))?.id ?? "";
 
   const after = (r: { error?: string; message?: string; status?: GameCfg }, fallback: string) => {
-    if (r.error) return toast(serverText(r), true);
+    if (r.error) {
+      toast(serverText(r), true);
+      return false;
+    }
     toast(serverText(r, "message") || fallback);
-    qc.invalidateQueries({ queryKey: ["tools", "playercfg"] });
+    take.current = true;
+    void qc.invalidateQueries({ queryKey: ["tools", "playercfg"] });
+    return true;
   };
-  const save = () => run(tx("busy.saving"), async () => after(await saveCfg(game.game, choice), tx("saved")));
+  const save = async () => (await run(tx("busy.saving"), async () => after(await saveCfg(game.game, choice), tx("saved")))) === true;
+  saveRef.current = save;
   const takeOut = async () => {
     if (!(await ask(tx("takeBuildersSettingsOwn", { label: game.label }), { ok: tx("take") }))) return;
     await run(tx("taking"), async () => after(await removeCfg(game.game), tx("taken")));
@@ -373,6 +412,25 @@ export default function PlayerConfig() {
   return (
     <div className="pc tl-page">
       {status.data?.running && <Banner>{tx("gameOpenReadsSettings")}</Banner>}
+      {onDisk && (
+        <Banner
+          action={
+            <span className="row pc-ondisk">
+              <button type="button" className="btn" onClick={() => begin(onDisk, game.game)}>
+                {tx("onDisk.reload")}
+              </button>
+              <button type="button" className="btn" onClick={() => {
+                setStart(onDisk);
+                setOnDisk(null);
+              }}>
+                {tx("onDisk.keep")}
+              </button>
+            </span>
+          }
+        >
+          {tx("onDisk.text", { label: game.label })}
+        </Banner>
+      )}
       {game.overridden.length > 0 && <Banner><Trans t={tx} k="aLineOfYourOwn" vars={{ join: game.overridden.join(", ") }} /></Banner>}
 
       <div className="pc-layout">

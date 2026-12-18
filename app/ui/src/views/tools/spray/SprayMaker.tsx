@@ -12,8 +12,10 @@ const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDirty } from "../../../store";
+import { useAppInfo } from "../../../queries";
+import { NoGameHelp } from "../../NoGameHelp";
 import { BusyButton, Info, LoadError, Segmented, Skeleton, Switch, useConfirm, useToast } from "../../../ui";
-import { Check, Empty } from "../common";
+import { Check } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { CommunitySprays } from "../community/Hooks";
@@ -61,6 +63,11 @@ export function SprayMaker() {
   const qc = useQueryClient();
   const status = useQuery({ queryKey: ["tools", "spray"], queryFn: sprayStatus });
   const designs = useQuery({ queryKey: ["tools", "spray", "designs"], queryFn: listDesigns });
+  // no game found: Look again or Choose the game folder (NoGameHelp) reads it again here too
+  const app = useAppInfo();
+  useEffect(() => {
+    if (status.isSuccess && !status.data?.error && (status.data?.games ?? []).length === 0 && app.dataUpdatedAt) void status.refetch();
+  }, [app.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
   const first = useMemo(() => (TEMPLATES().find((t) => t.id === "graffiti") ?? TEMPLATES()[0]).make(), []);
   const h = useHistory(first);
   const doc = h.doc;
@@ -319,8 +326,7 @@ export function SprayMaker() {
   if (status.isPending) return <Skeleton rows={4} />;
   if (status.isError) return <LoadError text={tx("couldntLoadSprayMaker")} onRetry={() => status.refetch()} />;
   if (status.data?.error) return <LoadError text={status.data.error} onRetry={() => status.refetch()} />;
-  if (games.length === 0)
-    return <Empty title={tx("noGameFound")} text={tx("couldntFindCounterStrike")} />;
+  if (games.length === 0) return <NoGameHelp title={tx("noGameFound")} need={tx("couldntFindCounterStrike")} />;
 
   const [gw, gh] = fitSize(SHAPES()[doc.shape].w, SHAPES()[doc.shape].h, SIZE_PIXELS[choice.size]);
   const wallTex = WALLS().find((w) => w.id === wall && !badWalls.includes(w.id))?.tex;

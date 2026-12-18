@@ -8,6 +8,12 @@
 @media (max-width: 900px) { .bc-grid { grid-template-columns: minmax(0, 1fr); } }
 .bc-list .segmented { flex-wrap: wrap; }
 .bc-list ul { max-height: min(62vh, 680px); }
+/* stacked above the lines (a small window): it scrolls away with the page instead of following
+   it over the line editor */
+@media (max-width: 900px) {
+  .bc-list.pp-list { position: static; }
+  .bc-list ul { max-height: min(40vh, 420px); }
+}
 .bc-item-name { min-width: 0; overflow-wrap: anywhere; }
 .bc-detail { display: grid; gap: 16px; min-width: 0; }
 .bc-detail h3 { margin-bottom: 2px; }
