@@ -24089,12 +24089,9 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 			// (seek: read with the team talk it would otherwise catch swapped for ls_meet / ls_come, SEEK_OK)
 			if (i == RX_SEEK)
 			{
-				// (what each SEEK_OK phrase becomes: ${f} is the word after it, kept)
-				static const SEEK_OK_AS[sizeof g_RxSeekOk][] = { "ls_meet${f}", "ls_come${f}", "ls_come${f}", " " }
 				static w[LANG_LINE * 2]
 				copy(w, charsmax(w), v)
-				for (new k = 0; k < sizeof g_RxSeekOk; k++)
-					regex_replace(g_RxSeekOk[k], w, charsmax(w), SEEK_OK_AS[k])
+				seek_team_talk(w, charsmax(w))
 				if (regex_match_c(w, g_Rx[i], ret) > 0)
 				{
 					copy(cat, len, RX_CAT[i])
@@ -24116,6 +24113,16 @@ bool:banned(const text[], cat[], len, bool:harsh = false)
 		return true
 	}
 	return false
+}
+
+// A line as the seek pattern reads it: its team talk (SEEK_OK) swapped for ls_meet / ls_come, the word after it kept
+seek_team_talk(w[], len)
+{
+	// (what each SEEK_OK phrase becomes: $N is its group f, the word after it, kept; numbered, as regex_replace has no
+	// named ones)
+	static const SEEK_OK_AS[sizeof g_RxSeekOk][] = { "ls_meet$8", "ls_come$2", "ls_come$5", " " }
+	for (new k = 0; k < sizeof g_RxSeekOk; k++)
+		regex_replace(g_RxSeekOk[k], w, len, SEEK_OK_AS[k])
 }
 
 // gm_botchat_filter "<text>": what the banned-word filter makes of a line (testing)
@@ -25856,7 +25863,10 @@ selftest_r4(&pass, &fail)
 			new bool:b = banned(S[i], cat, charsmax(cat), true)
 			new bool:ok = b == (SE[i] != 0) && (!b || equal(cat, "seek") || equal(cat, "real_life"))
 			ok ? pass++ : fail++
-			server_print("[selftest] %s seek ^"%s^" -> %s", ok ? "PASS" : "FAIL", S[i], b ? cat : "said")
+			new sw[LANG_LINE]
+			copy(sw, charsmax(sw), S[i])
+			seek_team_talk(sw, charsmax(sw))
+			server_print("[selftest] %s seek ^"%s^" -> %s (read as ^"%s^")", ok ? "PASS" : "FAIL", S[i], b ? cat : "said", sw)
 		}
 	}
 	// (U-045) a dead bot's line as the game cleans a living one's: '#' at the start as the fullwidth sign, '%' formats and

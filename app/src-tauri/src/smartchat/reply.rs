@@ -1021,21 +1021,21 @@ const SEEK_PATTERNS: [&str; 2] = [
 
 /// Team talk SEEK_PATTERNS[0] would catch ("lets meet at b and hold", "come over to mid", "call me when you see them"):
 /// before it reads a line, only the place phrase is swapped for a word of its own (ls_meet, ls_come) and "call me when you
-/// see them" blanked; the word after it (${f}) and the rest of the line stay and are read, so "lets meet at a after
+/// see them" blanked; the word after it (group f, by number: the game's regex_replace has no named ones) and the rest of the line stay and are read, so "lets meet at a after
 /// school" and "come over to mid for real" are still caught. A one-letter site counts only before team talk or the end.
 /// gm_botchat's SEEK_OK / SEEK_OK_AS word for word
 const SEEK_OK: [(&str, &str); 4] = [
     (
         r"\b(lets |let's |wanna |we should |can we |gonna |ill |i'll |we'll |just |all )?meet (up )?(at|in|on|by|near|around) (the )?((a|b|c)( site| bombsite| main| long| short| ramp| apps| door| doors| plat| heaven| halls?)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
-        "ls_meet${f}",
+        "ls_meet$8",
     ),
     (
         r"\bcome over (here|there|this way|that way)(?P<f> (quick|fast|now|asap|pls|plz|guys|bro|bros|i need|i got|theres|there's|hes|he's|theyre|they're|its|it's)\b|\s*$)",
-        "ls_come${f}",
+        "ls_come$2",
     ),
     (
         r"\bcome over to (the )?((a|b|c)( site| bombsite| main| long| short| ramp| side)?|mid|top mid|bombsite|site|ct spawn|t spawn|spawn|our spawn|their spawn|long|short|cat|catwalk|tunnels?|tuns|lower tuns|upper tuns|ramp|apps|banana|connector|palace|jungle|goose|xbox|heaven|vents?|hostages|hosties|the bomb|rescue zone|double doors|ct|t|bomb)(?P<f> (and|then|now|asap|after|with|guys|boys|pls|plz|ok|okay|quick|fast|go|bro|bros|everyone|team|on|for|to|when|i|we|its|it's|they)\b|\s*$)",
-        "ls_come${f}",
+        "ls_come$5",
     ),
     (
         r"\bcall me (when|if) (u|you|ya|they|someone|somebody|anyone|any1|he|she) (see|sees|spot|spots|hear|hears|find|finds) (them|him|her|it|one|someone|anyone|the bomb|bomb|the carrier|carrier|a guy|em|the awp|an awp|awp|footsteps|steps|the hostages|hostages|a t|a ct|ts|cts)\b|\bcall me (when|if) (u|you|ya) (need|want) (help|backup|back up|a drop|ammo|a hand|a flash|flashes|a smoke|a nade|nades|cover|a boost|a gun|an awp|a rifle|a kit|a defuse kit)\b|\bcall me (when|if) (the )?(bomb|c4) (is |s |gets |got )?(planted|down|dropped|spotted|seen)\b",
