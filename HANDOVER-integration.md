@@ -16,7 +16,9 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
 ## r4b11-120 (review 4 batch B11: editor brushes, prefabs and native dialogs, 2026-12-18 02:56-07:30): ready to merge, nothing installed or pushed
-Branch **r4b11-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b11); code 33a1efeff + f2f1eed9f. Merges clean into feat14-120 (git merge-tree). Not in the 07:00 install.
+Branch **r4b11-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b11); code 33a1efeff + f2f1eed9f + 80bafa91f (coordinator's
+  follow-up: Ramp Apply isn't busy while the question is open; busy again only after Make it again, Cancel restores it at once; spec asserts both).
+  Rerun 07:22-07:31 on 80bafa91f: tsc 0, editor-ramp + editor-r4b11 6/6 each in Chromium large, small and WebKit; u023 shots retaken. Merges clean into feat14-120 (git merge-tree). Not in the 07:00 install.
 - **U-025** prefab::triangulate_bent (shared with library imports): Copy/Cut (tools/editor.rs **api_copy only**: fragment taken, lock dropped, then
   triangulated) and Save as prefab (prefabs.rs api_save) write invalid solids as Triangulate's valid brushes; copy answers triangulated/dropped,
   Cut keeps the originals when one can't be split, Save refuses it; toasts + a Save dialog note say so (en editor.json mapEditor.*, prefabPanel.pickedInvalid).
