@@ -2,9 +2,12 @@
 // Every bot is someone, worked out from its name: a kind of person (picked by how common each
 // kind is) fixes a few traits, the rest are rolled. Here: the kinds, how common each trait
 // is, what never goes together, and the regulars' names (with who each name turns out to be).
+// Unsaved work stays: the files are read once (not again when the window comes back), fresh data
+// that arrives while there are edits waits behind a "changed since" note, and leaving asks first
+// (useDirty, with Save and leave), from the sidebar and from the page's own links too.
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Banner, BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
 import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
@@ -18,6 +21,8 @@ import { RemembersYou } from "../../botmemory/Detail";
 import { NamedBots } from "./NamedBots";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
+import { useDirty, useSaveOnQuit } from "../../../store";
+import { useLeaveFor } from "../common/shell";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "hobbies" | "never" | "names" | "named" | "friends";
@@ -261,7 +266,10 @@ export default function People() {
   const toast = useToast();
   const ask = useConfirm();
   const qc = useQueryClient();
-  const status = useQuery({ queryKey: ["tools", "people"], queryFn: ({ signal }) => peopleStatus(signal) });
+  // people.ini, the regulars' names and the hobby words (Hobbies.tsx) are read once: a window coming
+  // back to the front doesn't read them again over unsaved edits. Saves here and in Bot chat refresh them.
+  qc.setQueryDefaults(["tools", "people"], { staleTime: Infinity, refetchOnWindowFocus: false });
+  const status = useQuery({ queryKey: ["tools", "people"], queryFn: ({ signal }) => peopleStatus(signal), staleTime: Infinity, refetchOnWindowFocus: false });
   const [people, setPeople] = useState<PeopleModel | null>(null);
   const [loaded, setLoaded] = useState<PeopleModel | null>(null);
   const [names, setNames] = useState<string[]>([]);
@@ -286,8 +294,15 @@ export default function People() {
   const [problems, setProblems] = useState<Problem[]>([]);
   const [who, setWho] = useState<Who[]>([]);
   const { working, run } = useBusy();
+  /** what the page's edits started from */
+  const base = useRef<Status | null>(null);
+  /** the next answer is this page's own save or put back (or Reset to default): taken as it is */
+  const take = useRef(false);
+  /** the files changed while there were edits here: shown, not loaded over them */
+  const [onDisk, setOnDisk] = useState<Status | null>(null);
 
   const reset = (s: Status) => {
+    base.current = s;
     setPeople(clone(s.people));
     setLoaded(clone(s.people));
     setNames(s.names);
@@ -295,10 +310,40 @@ export default function People() {
     setForget([]);
     setHobbyEdits(NO_HOBBY_EDITS);
     setProblems(s.problems);
+    setOnDisk(null);
   };
+  const peopleDirty = !!people && !!loaded && JSON.stringify(people) !== JSON.stringify(loaded);
+  const namesDirty = edits.added.length + edits.removed.length + edits.renamed.length > 0;
+  const hobbiesDirty = hobbyEdits.words.length + hobbyEdits.renamedHobbies.length + hobbyEdits.removedHobbies.length > 0;
+  const dirty = peopleDirty || namesDirty || forget.length > 0 || hobbiesDirty;
+  // a fresh start when the game changes or nothing here is unsaved; otherwise the edits stay and a
+  // note offers the new files
   useEffect(() => {
-    if (status.data) reset(status.data);
+    const s = status.data;
+    if (!s) return;
+    const b = base.current;
+    if (take.current || !b || b.game !== s.game || !dirty) {
+      take.current = false;
+      reset(s);
+    } else if (JSON.stringify([s.people, s.names, s.hobbyWords]) !== JSON.stringify([b.people, b.names, b.hobbyWords])) setOnDisk(s);
   }, [status.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const restored = () => (take.current = true);
+    window.addEventListener("ls-files-restored", restored);
+    return () => window.removeEventListener("ls-files-restored", restored);
+  }, []);
+  useDirty("people", dirty);
+  const saveRef = useRef<() => Promise<boolean>>(async () => false);
+  useSaveOnQuit("people", () => saveRef.current());
+  // (a link to another page, here or in Hobbies: asks first about unsaved edits)
+  const leaveFor = useLeaveFor();
+  const leaveRef = useRef(leaveFor);
+  leaveRef.current = leaveFor;
+  useEffect(() => {
+    const open = (e: Event) => void leaveRef.current((e as CustomEvent<string>).detail);
+    window.addEventListener("ls-leave-for", open);
+    return () => window.removeEventListener("ls-leave-for", open);
+  }, []);
 
   const nameMatches = useMemo(() => {
     const n = nameQ.trim().toLowerCase();
@@ -322,10 +367,6 @@ export default function People() {
     };
   }, [people, nameMatches, names]);
 
-  const peopleDirty = !!people && !!loaded && JSON.stringify(people) !== JSON.stringify(loaded);
-  const namesDirty = edits.added.length + edits.removed.length + edits.renamed.length > 0;
-  const hobbiesDirty = hobbyEdits.words.length + hobbyEdits.renamedHobbies.length + hobbyEdits.removedHobbies.length > 0;
-  const dirty = peopleDirty || namesDirty || forget.length > 0 || hobbiesDirty;
   const errors = problems.filter((p) => p.error);
 
   if (status.isPending) return <Loading text={tx("readingBots")} />;
@@ -399,13 +440,23 @@ export default function People() {
     setRenaming(null);
   };
 
-  const after = (r: { error?: string; message?: string; status?: Status }, fallback: string) => {
-    if (r.error) return toast(serverText(r), true);
-    toast(r.message ? serverText(r, "message") : fallback);
+  const after = async (r: { error?: string; message?: string; status?: Status }, fallback: string) => {
+    if (r.error) {
+      toast(serverText(r), true);
+      return false;
+    }
+    // the hobby words are read again first, so a word just saved shows as saved (not the old one
+    // for a moment); Bot chat's copies (hobby names and words, renamed hobbies in your lines) too
+    await qc.invalidateQueries({ queryKey: ["tools", "people", "hobby-words"] });
+    void qc.invalidateQueries({ queryKey: ["tools", "botchat"] });
+    take.current = true;
     if (r.status) qc.setQueryData(["tools", "people"], r.status);
-    else qc.invalidateQueries({ queryKey: ["tools", "people"] });
+    else void qc.invalidateQueries({ queryKey: ["tools", "people"] });
+    toast(r.message ? serverText(r, "message") : fallback);
+    return true;
   };
-  const save = () => run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget, hobbyEdits), tx("saved")));
+  const save = async () => (await run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget, hobbyEdits), tx("saved")))) === true;
+  saveRef.current = save;
   const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
     if (r.cancelled) return;
     if (r.error || !r.people) return toast(r.error ? serverText(r) : tx("couldntRead"), true);
@@ -430,6 +481,15 @@ export default function People() {
     await run(tx("puttingBack"), async () => after(await restorePeople(), tx("putBackAlt")));
   };
 
+  /** "Keep my edits" over files that changed: they're compared with (and saved over) the new ones */
+  const keepMine = (s: Status) => {
+    base.current = s;
+    setLoaded(clone(s.people));
+    const renamed = new Map(edits.renamed);
+    const kept = s.names.filter((n) => !edits.removed.includes(n)).map((n) => renamed.get(n) ?? n);
+    setNames([...kept, ...edits.added.filter((n) => !kept.includes(n))]);
+    setOnDisk(null);
+  };
   const whoOf = (n: string) => who.find((w) => w.name === n);
   // (a hobby's name: what they call it in English chat, unsaved changes too, else Loner-Strike's name)
   const ownWords: Record<string, string> = { ...(st.hobbyWords ?? {}) };
@@ -441,6 +501,22 @@ export default function People() {
     <div className="pp tl-page">
       {st.newBeside && (
         <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
+      )}
+      {onDisk && (
+        <Banner
+          action={
+            <span className="row pp-ondisk">
+              <button type="button" className="btn" onClick={() => reset(onDisk)}>
+                {tx("onDisk.reload")}
+              </button>
+              <button type="button" className="btn" onClick={() => keepMine(onDisk)}>
+                {tx("onDisk.keep")}
+              </button>
+            </span>
+          }
+        >
+          {tx("onDisk.text")}
+        </Banner>
       )}
       <div className="tl-head">
         <Segmented label={tx("part")} values="kinds weights hobbies never names named friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabHobbies"), tx("tabNever"), tx("tabNames"), tx("tabNamed"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />

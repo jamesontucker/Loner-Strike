@@ -103,6 +103,11 @@
   "role": "Role",
   "savePeopleFile": "Save these people to a file",
   "saved": "Saved.",
+  "onDisk": {
+    "text": "The bot people files changed since this page loaded them (saved from another page or tool). Load the new files, or keep your edits? Saving your edits replaces what changed.",
+    "reload": "Load the new files",
+    "keep": "Keep my edits"
+  },
   "searchKinds": "Search kinds",
   "searchKindsPeople": "Search kinds of people",
   "searchNames": "Search names",
