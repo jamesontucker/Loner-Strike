@@ -534,6 +534,28 @@ r4zp-120 (sparse worktree ~/loner-strike-r4zp, ledger only).
 - Not done: U-033's optional re-search from the asking zombie's own area. The bench tehina needed tm_pine.mdl/tm_pine_ns.mdl (copied
   from the Mac server backup) - the first r4zp run there died on the missing model, not the brain.
 - Cleanup: S:\ls-agents\r4zp deleted, slot released; bench ~/r4zp (servers, results res/, zrl.py, cmp.py, zpgame.py) kept, nothing running.
+## r4b17-120 (round 4 batch B17: era map credits + nav pack downloads, 2026-12-18 03:00-07:00): ready to merge, nothing installed or pushed
+Branch **r4b17-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b17). Files: `gamebanana.rs` (Mirrored::credited/credit,
+new credit_records, MapStore::new/new_server/records/credit_old_installs, details() end, mirror_tests), `tools/credits.rs` (Ctx::load
+only), `navpack.rs` (get -> get_paced/whole, start_loop's next run, again_after, tests).
+- **U-032** era maps installed before the catalog named every author (1.1.0, or before c13): `Mirrored::credit` is the one rule
+  (author = catalog `by`, rights.credits = catalog credits; rights missing -> page_info's terms from the catalog; a catalog entry
+  without by/credits changes nothing). Used by install (`credited`), by `credit_records` on every read of a MapStore's record
+  (`records()`, so authors(), the maps list, details' "installed", mapcopy, doctor all see it, also after a backup puts an old
+  record back), by `Ctx::load` (Credits checks read installed_maps.json directly), and written to disk once per record file a run
+  (`credit_old_installs` from MapStore::new and new_server, under RECORDS, clears maps_cache). details() of an era map shows the real
+  author and credits before download too (U-032 optional item).
+- **U-085** nav pack files come in 1 MB HTTP ranges (dl.lonerstrike.com answers 206 + Content-Range, checked), each part 30 s; a
+  part that runs out of time keeps what came and the next starts there; 3 parts in a row with nothing = stalled; whole file allowed
+  60 s + size at 8 KB/s; unreachable before any byte fails at once as before; a server answering 200 gets a whole-file read with a
+  wait for its size; MAX_FILE from Content-Range. start_loop: a run with any failed file runs again in 15 min (RETRY_AFTER), not 6 h.
+  No mirror uploads (48 missing catalog files: owner's call, see audit4/SMOKE.md).
+- **Tests (PC, S:\ls-agents\r4b17, slot2, -j 2, below normal, `cargo test --bins -- gamebanana navpack tools::credits`):** 44 passed,
+  0 failed, 4 ignored (network/live ones). New: mirror_tests::era_maps_installed_before_get_the_catalogs_credit (1.1.0-style 84487
+  "Deuxbag" without rights -> BubkeZ + catalog credits, Tuscan's credits with the page's terms kept, game + server record files, Ctx
+  by_path/by_sha, an old record put back), an_era_maps_page_names_its_author; navpack a_slow_connection_gets_the_whole_file (each part
+  slower than its wait), a_download_that_stalls_carries_on, a_server_without_parts_sends_it_whole, a_silent_server_fails_soon (+
+  again_after). No UI change (no tsc/Playwright). Full suite left to integration. Scratch folder deleted.
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.

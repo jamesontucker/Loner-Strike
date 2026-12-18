@@ -127,8 +127,111 @@ pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
     }
 }
 
+/// How a pack file comes down: in parts (HTTP ranges), each part asked for with its own wait, so a
+/// slow connection gets a 13 MB nav (zm_deko2's) as long as bytes keep coming. A part that brings
+/// nothing `idle_tries` times in a row is a stalled download; one that brings some carries on from
+/// where it stopped. The whole file may take a minute plus its size at `min_rate`.
+#[derive(Clone, Copy, Debug)]
+struct Pace {
+    part: u64,
+    part_wait: Duration,
+    idle_tries: u32,
+    /// bytes a second
+    min_rate: u64,
+}
+
+/// 1 MB parts of 30 s each: every connection from about 300 kbit/s up gets each part in one go,
+/// a slower one in several; a stall is given up on after about a minute and a half.
+const PACE: Pace = Pace { part: 1024 * 1024, part_wait: Duration::from_secs(30), idle_tries: 3, min_rate: 8 * 1024 };
+
 fn get(url: &str) -> Result<Vec<u8>, String> {
-    let r = sys::http().get(url).timeout(Duration::from_secs(60)).send().map_err(|e| format!("couldn't reach the download server ({e})"))?;
+    get_paced(url, &PACE)
+}
+
+/// The longest a whole file of `size` bytes may take
+fn allowed(size: u64, p: &Pace) -> Duration {
+    Duration::from_secs(60) + Duration::from_secs(size / p.min_rate.max(1))
+}
+
+/// "bytes 0-99/13006320" -> (0, 13006320)
+fn content_range(r: &reqwest::blocking::Response) -> Option<(u64, u64)> {
+    let v = r.headers().get(reqwest::header::CONTENT_RANGE)?.to_str().ok()?;
+    let (span, total) = v.strip_prefix("bytes ")?.split_once('/')?;
+    Some((span.split_once('-')?.0.trim().parse().ok()?, total.trim().parse().ok()?))
+}
+
+fn get_paced(url: &str, p: &Pace) -> Result<Vec<u8>, String> {
+    let started = Instant::now();
+    let mut out: Vec<u8> = Vec::new();
+    let mut total: Option<u64> = None;
+    let mut idle = 0;
+    loop {
+        if let Some(t) = total {
+            if out.len() as u64 >= t {
+                return Ok(out);
+            }
+            if started.elapsed() > allowed(t, p) {
+                return Err(format!("the download was too slow ({} of {} KB in {} s)", out.len() / 1024, t / 1024, started.elapsed().as_secs()));
+            }
+        }
+        let from = out.len() as u64;
+        let ask = sys::http().get(url).header(reqwest::header::RANGE, format!("bytes={from}-{}", from + p.part - 1)).timeout(p.part_wait).send();
+        let r = match ask {
+            Ok(r) => r,
+            // (unreachable before anything came: offline, or the server's down; tried again later)
+            Err(e) if out.is_empty() && idle == 0 => return Err(format!("couldn't reach the download server ({e})")),
+            Err(e) => {
+                idle += 1;
+                if idle >= p.idle_tries {
+                    return Err(format!("the download stopped ({e})"));
+                }
+                continue;
+            }
+        };
+        let status = r.status();
+        if status == reqwest::StatusCode::OK {
+            // (a server that sends the whole file whatever part is asked for)
+            return whole(r, url, p);
+        }
+        if status != reqwest::StatusCode::PARTIAL_CONTENT {
+            return Err(format!("the download server said {status}"));
+        }
+        let Some((at, size)) = content_range(&r) else {
+            return Err("the download server sent a part without saying which".into());
+        };
+        if at != from || size > MAX_FILE || total.is_some_and(|t| t != size) {
+            return Err("the file changed on the download server while it came".into());
+        }
+        total = Some(size);
+        let before = out.len();
+        // (what came before a slow part ran out of time is kept: the next part starts after it)
+        let read = r.take((size - from).min(p.part)).read_to_end(&mut out);
+        if out.len() > before {
+            idle = 0;
+        } else {
+            idle += 1;
+            if idle >= p.idle_tries {
+                let why = read.err().map(|e| e.to_string()).unwrap_or_else(|| "nothing came".into());
+                return Err(format!("the download stalled ({why})"));
+            }
+        }
+    }
+}
+
+/// A whole-file answer: read under a wait for its size (asked again with that wait when the part's
+/// wait is too short for it).
+fn whole(r: reqwest::blocking::Response, url: &str, p: &Pace) -> Result<Vec<u8>, String> {
+    let size = r.content_length();
+    if size.is_some_and(|n| n > MAX_FILE) {
+        return Err("the file is bigger than a pack file can be".into());
+    }
+    let r = if size.is_some_and(|n| n <= p.part) {
+        r
+    } else {
+        drop(r);
+        let wait = allowed(size.unwrap_or(MAX_FILE), p);
+        sys::http().get(url).timeout(wait).send().map_err(|e| format!("couldn't reach the download server ({e})"))?
+    };
     if !r.status().is_success() {
         return Err(format!("the download server said {}", r.status()));
     }
@@ -337,6 +440,12 @@ const RETRY_AFTER: Duration = Duration::from_secs(15 * 60);
 /// How often it looks for a game newly found or set up.
 const LOOK_EVERY: Duration = Duration::from_secs(60);
 
+/// After a run: the next one in six hours, or in a quarter of an hour when a file didn't come (a
+/// slow or broken connection: tried again soon, not left for six hours).
+fn again_after(out: &Outcome) -> Duration {
+    if out.failed.is_empty() { AGAIN_AFTER } else { RETRY_AFTER }
+}
+
 /// What the pack is for right now: the game and its set-up games (None: no game with Loner-Strike).
 type Target = (PathBuf, Vec<&'static str>);
 
@@ -354,7 +463,8 @@ pub fn due(kicked: bool, now: Instant, quiet_until: Instant, next: Instant, targ
 /// In the background: the first run a few minutes after the app starts, or at once when kicked;
 /// then whenever a game is found or set up (looked for every minute), every six hours (new maps
 /// from a mod or Get maps are picked up then; nothing is written while the game is running a map
-/// that's being replaced, as the files go in whole), and a quarter of an hour after a failed try.
+/// that's being replaced, as the files go in whole), and a quarter of an hour after a failed try
+/// (the list, or any file in it).
 /// Quiet when the list can't be reached.
 pub fn start_loop() {
     std::thread::spawn(|| {
@@ -375,7 +485,7 @@ pub fn start_loop() {
             match run(&hl) {
                 Ok(out) => {
                     done_for = Some((hl, games));
-                    next = now + AGAIN_AFTER;
+                    next = now + again_after(&out);
                     if !out.added.is_empty() || !out.replaced.is_empty() || !out.failed.is_empty() {
                         eprintln!("nav pack: added {:?}, replaced {:?}, failed {:?}", out.added, out.replaced, out.failed);
                         for (map, why) in &out.failed {
@@ -639,6 +749,131 @@ mod tests {
         assert!(Ledger::open(&game).note(&game, &maps.join("de_r.nav")).is_err());
         assert!(!game.join(crate::setup::record::RECORD_DIR).exists());
         let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// How the stand-in download server answers
+    #[derive(Clone, Copy)]
+    enum Serve {
+        /// the parts asked for, `per_tick` bytes every `tick_ms`
+        Parts { per_tick: usize, tick_ms: u64 },
+        /// the parts asked for, but the first one past `at` stops there and hangs
+        StallOnce { at: usize },
+        /// the whole file whatever part is asked for
+        Whole,
+        /// never answers
+        Silent,
+    }
+
+    /// A stand-in for dl.lonerstrike.com serving `body`; the Range of every request it got
+    fn serve(body: Vec<u8>, how: Serve) -> (String, std::sync::Arc<Mutex<Vec<String>>>) {
+        use std::io::Write;
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/navs/zm_big.nav", l.local_addr().unwrap());
+        let asked = std::sync::Arc::new(Mutex::new(Vec::new()));
+        let (a, stalled) = (asked.clone(), std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)));
+        std::thread::spawn(move || {
+            for c in l.incoming().flatten() {
+                let (body, a, stalled) = (body.clone(), a.clone(), stalled.clone());
+                std::thread::spawn(move || {
+                    let mut c = c;
+                    let mut req = Vec::new();
+                    let mut b = [0u8; 1024];
+                    while !req.windows(4).any(|w| w == b"\r\n\r\n") {
+                        match c.read(&mut b) {
+                            Ok(0) | Err(_) => return,
+                            Ok(n) => req.extend_from_slice(&b[..n]),
+                        }
+                    }
+                    let text = String::from_utf8_lossy(&req).to_lowercase();
+                    let range = text.lines().find_map(|l| l.strip_prefix("range: bytes=")).unwrap_or("").trim().to_string();
+                    a.lock().unwrap().push(range.clone());
+                    let (from, to) = range.split_once('-').map(|(f, t)| (f.parse::<usize>().unwrap_or(0), t.parse::<usize>().unwrap_or(usize::MAX))).unwrap_or((0, usize::MAX));
+                    let to = to.min(body.len() - 1);
+                    let part = |c: &mut std::net::TcpStream| {
+                        let _ = c.write_all(format!("HTTP/1.1 206 Partial\r\nContent-Range: bytes {from}-{to}/{}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len(), to + 1 - from).as_bytes());
+                    };
+                    match how {
+                        Serve::Silent => std::thread::sleep(Duration::from_secs(5)),
+                        Serve::Whole => {
+                            let _ = c.write_all(format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len()).as_bytes());
+                            let _ = c.write_all(&body);
+                        }
+                        Serve::Parts { per_tick, tick_ms } => {
+                            part(&mut c);
+                            for chunk in body[from..=to].chunks(per_tick) {
+                                if c.write_all(chunk).is_err() {
+                                    return;
+                                }
+                                std::thread::sleep(Duration::from_millis(tick_ms));
+                            }
+                        }
+                        Serve::StallOnce { at } => {
+                            part(&mut c);
+                            if from < at && at <= to && !stalled.swap(true, std::sync::atomic::Ordering::SeqCst) {
+                                let _ = c.write_all(&body[from..at]);
+                                let _ = c.flush();
+                                std::thread::sleep(Duration::from_secs(3));
+                                return;
+                            }
+                            let _ = c.write_all(&body[from..=to]);
+                        }
+                    }
+                });
+            }
+        });
+        (url, asked)
+    }
+
+    fn big(n: usize) -> Vec<u8> {
+        (0..n).map(|i| (i * 7 % 251) as u8).collect()
+    }
+
+    const TEST_PACE: Pace = Pace { part: 8192, part_wait: Duration::from_millis(500), idle_tries: 3, min_rate: 1024 };
+
+    /// U-085: a connection too slow for any one request to bring a part still gets the file, a
+    /// part at a time, each carrying on where the last stopped
+    #[test]
+    fn a_slow_connection_gets_the_whole_file() {
+        let body = big(40 * 1024);
+        // (about 10 KB/s: a part of 8 KB takes 0.8 s, longer than its 0.5 s wait)
+        let (url, asked) = serve(body.clone(), Serve::Parts { per_tick: 1024, tick_ms: 100 });
+        let started = Instant::now();
+        assert_eq!(get_paced(&url, &TEST_PACE).map(|b| b == body), Ok(true));
+        assert!(started.elapsed() < Duration::from_secs(30));
+        let asked = asked.lock().unwrap().clone();
+        assert_eq!(asked[0], "0-8191");
+        assert!(asked.len() > 5, "more parts than 40 KB / 8 KB: each slow one carried on where it stopped ({asked:?})");
+        assert!(asked.iter().any(|r| !r.starts_with("0-") && r.split('-').next().unwrap().parse::<usize>().unwrap() % 8192 != 0), "{asked:?}");
+    }
+
+    #[test]
+    fn a_download_that_stalls_carries_on() {
+        let body = big(30 * 1024);
+        let (url, asked) = serve(body.clone(), Serve::StallOnce { at: 12_000 });
+        assert_eq!(get_paced(&url, &TEST_PACE).map(|b| b == body), Ok(true));
+        let asked = asked.lock().unwrap().clone();
+        assert!(asked.contains(&"12000-20191".to_string()), "after the stall it asks from the byte it got to: {asked:?}");
+    }
+
+    #[test]
+    fn a_server_without_parts_sends_it_whole() {
+        let body = big(30 * 1024);
+        let (url, _) = serve(body.clone(), Serve::Whole);
+        assert_eq!(get_paced(&url, &TEST_PACE).map(|b| b == body), Ok(true));
+        let small = big(1000);
+        let (url, _) = serve(small.clone(), Serve::Whole);
+        assert_eq!(get_paced(&url, &TEST_PACE).map(|b| b == small), Ok(true));
+    }
+
+    #[test]
+    fn a_silent_server_fails_soon() {
+        let (url, _) = serve(big(1000), Serve::Silent);
+        let started = Instant::now();
+        assert!(get_paced(&url, &TEST_PACE).is_err());
+        assert!(started.elapsed() < Duration::from_secs(4), "{:?}", started.elapsed());
+        // (and a file that didn't come is tried again in a quarter of an hour, not six hours)
+        assert_eq!(again_after(&Outcome { failed: vec![("zm_deko2".into(), "stalled".into())], ..Default::default() }), RETRY_AFTER);
+        assert_eq!(again_after(&Outcome { added: vec!["de_x".into()], ..Default::default() }), AGAIN_AFTER);
     }
 
     #[test]

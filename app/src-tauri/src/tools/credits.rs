@@ -251,7 +251,11 @@ impl Ctx {
     pub fn load(app: &Path) -> Ctx {
         let mut c = Ctx { noted: load_noted(app), ..Default::default() };
         let read = |p: PathBuf| std::fs::read(p).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()).unwrap_or(Value::Null);
-        let maps = read(app.join("installed_maps.json"));
+        let mut maps = read(app.join("installed_maps.json"));
+        // (era maps installed before the catalog named every author: credited as a new install is)
+        if let Some(rec) = maps.as_object_mut() {
+            crate::gamebanana::credit_records(crate::gamebanana::mirrored_files(), rec);
+        }
         let content = read(app.join("content").join("record.json"));
         for (_k, r) in maps.as_object().into_iter().flatten().chain(content.as_object().into_iter().flatten()) {
             c.add_record(r);
