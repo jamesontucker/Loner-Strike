@@ -9273,6 +9273,32 @@ bool:site_named(const c[], const letter[])
 	return any_in(c, AFTER, sizeof AFTER)
 }
 
+// A plan to the team that names a place with a cue to go there ("some of you push mid with me"): an order to a
+// person on voice even when speech recognition gets the verb wrong ("some of you put mid with me", g9's Bog9).
+// A line naming a place with no cue ("mid is so boring", "nice shot on long") isn't one.
+bool:plan_named(id, const msg[])
+{
+	if (!line_is_order(msg) && !word_in(msg, "with me"))
+		return false
+	new probe[200], arg, place[32]
+	// (goto_target wants a verb before it reads the place: the cue above is that verb)
+	formatex(probe, charsmax(probe), "go %s", msg)
+	new was = g_ParseId
+	g_ParseId = id
+	new bool:named = goto_target(probe, arg, place, charsmax(place)) && arg != SPOT_THERE && arg != SPOT_HOST
+	g_ParseId = was
+	return named
+}
+
+// A plan or wait line that's an order to answer (always, user 2026-12-15): worded as one, or (on the team's
+// chat or voice) a place with a cue
+bool:plan_is_order(id, const msg[], const section[], bool:team)
+{
+	if (!equal(section, "r_plan") && !equal(section, "r_wait"))
+		return false
+	return line_is_order(msg) || (team && plan_named(id, msg))
+}
+
 // Where "go ..." is about, if anywhere
 bool:goto_target(const c[], &arg, place[], plen)
 {
@@ -19842,8 +19868,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 	}
 	else
 		classify(msg, section, charsmax(section))
-	// answering the bot that was just talking to them
-	if (continue_thread(id, msg, section, to, team))
+	// answering the bot that was just talking to them (not a plan to the team naming a place: that is answered as an
+	// order, g9's Bog9 "some of you put mid with me" went to a thread and nobody answered)
+	if (!plan_is_order(id, msg, section, team) && continue_thread(id, msg, section, to, team))
 	{
 		trace_add(g_TrSection, charsmax(g_TrSection), section)
 		trace_add(g_TrDecision, charsmax(g_TrDecision), "thread")
@@ -19900,7 +19927,7 @@ heard_line(id, const said[], bool:team, bool:typed)
 	reply_style(section, chance, who, second)
 	// (a plan said as an order to the team - "some of you push mid with me" - that no bot took as one: always
 	// answered, as every order is: user 2026-12-15 "always answer")
-	if ((equal(section, "r_plan") || equal(section, "r_wait")) && line_is_order(msg))
+	if (plan_is_order(id, msg, section, team))
 		chance = 1.0
 	// who it's about: the bot that killed them or that they just killed, the one that got the kill
 	new prefer = to
@@ -25360,6 +25387,26 @@ public cmd_selftest()
 		ok = crowd_words("two of you go mid and hold it") && crowd_words("some of you watch b") && crowd_words("one of you go long") && !crowd_words("you go mid")
 		ok ? pass++ : fail++
 		server_print("[selftest] %s ^"two of you^" is the team, not the last one talking", ok ? "PASS" : "FAIL")
+	}
+	// a plan to the team naming a place with a cue is an order (speech can get the verb wrong); a place said in
+	// passing isn't, and neither is a plan line off the team chat
+	{
+		static const PL[][] = { "some of you put mid with me", "some of you push mid with me", "come b with me", "two of you hold mid",
+			"mid is so boring lol", "nice shot on long", "with me guys", "lets go b" }
+		static const PS[][] = { "r_plan", "r_plan", "r_plan", "r_wait", "r_plan", "r_plan", "r_plan", "r_plan" }
+		static const PT[] = { 1, 1, 1, 1, 1, 1, 1, 0 }
+		static const PE[] = { 1, 1, 1, 1, 0, 0, 0, 1 }
+		for (new i = 0; i < sizeof PL; i++)
+		{
+			new bool:got = plan_is_order(0, PL[i], PS[i], PT[i] != 0)
+			got == (PE[i] != 0) ? pass++ : fail++
+			server_print("[selftest] %s plan order ^"%s^" (%s, %s) -> %d", got == (PE[i] != 0) ? "PASS" : "FAIL", PL[i], PS[i], PT[i] ? "team" : "all", got)
+		}
+		// (and what the line is read as: the mishear is still a plan)
+		new sec[24]
+		classify("some of you put mid with me", sec, charsmax(sec))
+		equal(sec, "r_plan") ? pass++ : fail++
+		server_print("[selftest] %s ^"some of you put mid with me^" reads as %s", equal(sec, "r_plan") ? "PASS" : "FAIL", sec)
 	}
 	// gm_botchat_obey 3 and the Chatty level: everyone does it if it can, and a "no" is said
 	new lv = get_pcvar_num(g_pLevel), ob = get_pcvar_num(g_pObey)
