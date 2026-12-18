@@ -113,7 +113,7 @@
       "broke": 0,
       "weeks": 1
     },
-    "fund": 38,
+    "fund": 43,
     "game": "cstrike",
     "id": "c-20430-1",
     "league": {
@@ -546,7 +546,7 @@
     },
     "ledger": [
       {
-        "fund": 38,
+        "fund": 43,
         "lines": [
           {
             "amount": 8,
@@ -560,6 +560,10 @@
           {
             "amount": -2,
             "key": "money.vent"
+          },
+          {
+            "amount": 5,
+            "key": "money.drift"
           }
         ],
         "night": "w1",
@@ -7418,7 +7422,7 @@
     },
     "ledger": [
       {
-        "fund": 38,
+        "fund": 43,
         "lines": [
           {
             "amount": 8,
@@ -7432,6 +7436,10 @@
           {
             "amount": -2,
             "key": "money.vent"
+          },
+          {
+            "amount": 5,
+            "key": "money.drift"
           }
         ],
         "night": "w1",

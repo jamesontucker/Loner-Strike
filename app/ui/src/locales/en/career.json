@@ -2079,6 +2079,7 @@
     "sponsorText": "Pays ${{pays}} a week. Wants results.",
     "lastWeek": "Last week",
     "chipIn": "{{count}} members chipped in",
+    "drift": "Spare change and small donations",
     "sponsor": "{{who}}",
     "server": "The server",
     "vent": "Vent",

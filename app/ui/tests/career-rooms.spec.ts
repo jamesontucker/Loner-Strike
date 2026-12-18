@@ -295,13 +295,16 @@ test("the clan fund: the ledger, what it pays for, keeping Vent", async ({ page 
   // (careerux: the fund is a page, opened from the menu's fund line)
   await page.locator(".career-menu-fund").click();
   const fund = page.locator(".career");
-  await expect(fund.getByRole("heading", { name: "Clan fund: $38" })).toBeVisible();
+  await expect(fund.getByRole("heading", { name: "Clan fund: $43" })).toBeVisible();
   const led = fund.locator(".rooms-led");
-  await expect(led.locator("tr")).toHaveCount(4);
+  await expect(led.locator("tr")).toHaveCount(5);
   await expect(led.locator("tr").first()).toContainText("In");
   await expect(led.locator("tr").first()).toContainText("+$8");
-  await expect(led.locator("tr.tot")).toContainText("$38");
-  await expect(fund).toContainText("At this rate it lasts about 19 more weeks.");
+  // (the fund moves by itself, +$2 to +$5 a week, its own line: money.rs drift, C-024)
+  await expect(led.locator("tr").nth(3)).toContainText("Spare change and small donations");
+  await expect(led.locator("tr").nth(3)).toContainText("+$5");
+  await expect(led.locator("tr.tot")).toContainText("$43");
+  await expect(fund).toContainText("At this rate it grows every week.");
   await expect(fund.locator(".rooms-dots")).toContainText("Your server ($8 a week)");
   await shot(page, "fund");
   await phone(page, "fund", undefined, ".rooms-fund");

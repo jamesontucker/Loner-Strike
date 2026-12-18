@@ -106,7 +106,9 @@ fund, the World Finals.
   year; seven made clans a division (seeded, distinct words); prizes doubling each step, entry for
   Premier and Invite; `/:id/next-season`; the history.
 - `money.rs`: each match week chip-ins ($2 a content member) and a sponsor from Main in; the server
-  ($8) and Vent ($2) out, or going without (morale); `/:id/money` {what, on}; a ledger.
+  ($8) and Vent ($2) out, or going without (morale); spare change and small donations, +$2 to +$5
+  a week by itself (`drift`, its own ledger line); `/:id/money` {what, on}; a ledger (Locker room
+  answers that move the fund get their own line too, deck.rs).
 - `regions.rs` (2.0.0, Career phase B): seven regions (North America's Dial Tone League, South
   America's Corner Cafe League, Western Europe's Night Bus League, Eastern Europe's Stairwell League,
   Asia's Seat 14 League, Africa and Middle East's Rooftop League, Oceania's High Ping League). Your
