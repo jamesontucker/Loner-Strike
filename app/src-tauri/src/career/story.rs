@@ -259,7 +259,9 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         // the one asked after the last scrim: two nights back, a match between), from someone who
         // hasn't just asked
         let star = bots.first().filter(|s| !spoke_lately(c, &s.id, &nid));
-        let worst = bots.last().filter(|w| bots.len() > 1 && rating(w) < rating(bots[0]) && !spoke_lately(c, &w.id, &nid));
+        // (the worst only when it really was a bad night: more deaths than kills, a few of them; the
+        // clan's lowest line on a 10-2 win, "10 kills, 7 deaths", is no "sorry about tonight")
+        let worst = bots.last().filter(|w| bots.len() > 1 && rating(w) < rating(bots[0]) && bad_night(w) && !spoke_lately(c, &w.id, &nid));
         let worst_turn = asked_lately(c, "scrimStar", &nid, 2) || star.is_none();
         match (star, worst) {
             (_, Some(w)) if worst_turn || star.is_none() => {
@@ -318,6 +320,11 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
             remember(c, &t.id, if won { "memories.lostTo" } else { "memories.beat" }, json!({"us": us, "them": them}), if won { -1 } else { 1 }, &nid);
         }
     }
+}
+
+/// A night someone of yours would say sorry for: more deaths than kills, and at least four deaths
+fn bad_night(l: &Line) -> bool {
+    l.d > l.k && l.d >= 4
 }
 
 /// The Locker room's questions a night at most: the clan's (story.rs), the deck's (deck.rs) and
@@ -667,6 +674,32 @@ mod tests {
         let tellers: Vec<(&str, &str)> = c.events.iter().filter(|e| e.id == "afterWin").map(|e| (e.who.as_str(), e.night.as_str())).collect();
         assert!(tellers.len() >= 2 && tellers[1].0 != "celery", "{tellers:?}");
         assert!(!tellers.iter().any(|t| t.1 == "w2"), "not two wins running: {tellers:?}");
+    }
+
+    /// careerflow3: "b4ndaid had the roughest scrim of the clan (10 kills, 7 deaths)" after a 10-2 win:
+    /// the worst's question only for a night that really was bad
+    #[test]
+    fn the_worst_is_asked_only_after_a_really_bad_scrim() {
+        let n = new_career("c-bad0", "cstrike", 1).night("scrim1").unwrap().clone();
+        let scrim = |id: &str, lines: Vec<Line>| {
+            let mut c = new_career(id, "cstrike", 1);
+            // (the star was asked last scrim: the worst's turn tonight)
+            ask(&mut c, "scrimStar", "nap", "#clan", json!({"k": 20, "d": 3, "vs": "x"}), "s0");
+            c.events[0].answer = Some(0);
+            let o = Outcome { score: [10, 2], rounds: 12, map: "de_dust2".into(), teams: [lines, vec![line("kiuas", "kiuas", 4, 10, 0, 0, 0)]], ..Default::default() };
+            after_night(&mut c, &n, &o);
+            c.events.iter().filter(|e| e.night == "scrim1").map(|e| e.id.clone()).collect::<Vec<_>>()
+        };
+        // a 10-2 win: everyone's line is good, the lowest went 10-7: no "sorry about tonight"
+        let good = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("celery", "Celery", 14, 6, 1, 0, 0), line("squishy", "Squishy", 10, 7, 0, 1, 0)];
+        let asked = scrim("c-bad1", good);
+        assert!(!asked.contains(&"scrimWorst".to_string()), "{asked:?}");
+        // even, a 5-5 night: not a bad one either
+        let even = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("squishy", "Squishy", 5, 5, 0, 1, 0)];
+        assert!(!scrim("c-bad2", even).contains(&"scrimWorst".to_string()));
+        // 3-10: that one says sorry
+        let bad = vec![line("leek", "Leek", 22, 4, 4, 0, 0), line("squishy", "Squishy", 3, 10, 0, 4, 0)];
+        assert!(scrim("c-bad3", bad).contains(&"scrimWorst".to_string()));
     }
 
     /// A night's questions past the cap: the small talk goes, with its lines; an offer stays
