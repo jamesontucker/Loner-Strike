@@ -2395,9 +2395,14 @@ async fn api_copy(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Co
         if req.brushes.is_empty() && req.entities.is_empty() {
             return Err(crate::i18n::Msg::new("editor.history.pickSomethingToCopyFirst", "Pick something to copy first.").en().into());
         }
-        let frag = history::fragment(&s.doc, &bids(&req.brushes), &eids(&req.entities));
+        let mut frag = history::fragment(&s.doc, &bids(&req.brushes), &eids(&req.entities));
+        drop(g);
+        // r4 U-025: invalid solids go on the clipboard as the valid brushes Triangulate makes of
+        // them (as plain .map text they'd paste back as their stand-in planes: another brush);
+        // one that can't be split is left out and counted (Cut then keeps the originals)
+        let bent = crate::editor::prefab::triangulate_bent(&mut frag, &mut crate::editor::triangulate::Budget::one_call(), usize::MAX);
         let text = mapfile::write_map(&frag, &mapfile::WriteOptions::default())?;
-        Ok(json!({"text": text, "brushes": frag.brushes.len(), "entities": frag.entities.len()}))
+        Ok(json!({"text": text, "brushes": frag.brushes.len(), "entities": frag.entities.len(), "triangulated": bent.fixed, "dropped": bent.dropped}))
     })
     .await
 }

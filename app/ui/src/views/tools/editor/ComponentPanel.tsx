@@ -4,7 +4,7 @@
 // writes the map's components as a pack (configs/components/<map>.ini) to try a mode on any
 // map, stock ones too, without compiling; "Load" brings a pack in to edit.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BusyButton, useToast } from "../../../ui";
 import * as api from "./editorApi";
 import type { ComponentDef } from "./editorApi";
@@ -39,6 +39,19 @@ export function ComponentPanel() {
   const [lib, setLib] = useState<{ groups: string[]; components: ComponentDef[] } | null>(null);
   const [q, setQ] = useState("");
   const [map, setMap] = useState(() => projectMapNameOf(doc));
+  // r4 U-070 (T-014): the Map field follows the open map's compile name (Save As, the Project's
+  // map name, another map opened) until you type your own; another map opened starts it over
+  const wanted = projectMapNameOf(doc);
+  const docId = doc?.docId ?? null;
+  const typed = useRef(false);
+  const typedOn = useRef(docId);
+  useEffect(() => {
+    if (typedOn.current !== docId) {
+      typedOn.current = docId;
+      typed.current = false;
+    }
+    if (!typed.current) setMap(wanted);
+  }, [docId, wanted]);
   const [mode, setMode] = useState("");
   const [busy, setBusy] = useState<"save" | "load" | null>(null);
   useEffect(() => {
@@ -122,7 +135,15 @@ export function ComponentPanel() {
         <div className="editor-row wrap">
           <label className="editor-field compile-inline">
             {tr("editor:componentPanel.map")}
-            <input value={map} maxLength={31} spellCheck={false} onChange={(e) => setMap(e.target.value.replace(/\s/g, "_"))} />
+            <input
+              value={map}
+              maxLength={31}
+              spellCheck={false}
+              onChange={(e) => {
+                typed.current = true;
+                setMap(e.target.value.replace(/\s/g, "_"));
+              }}
+            />
           </label>
           <label className="editor-field compile-inline" title={tr("editor:componentPanel.onlyForThisGameMode")}>
             {tr("editor:componentPanel.mode")}

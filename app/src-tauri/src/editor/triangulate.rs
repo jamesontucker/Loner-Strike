@@ -176,6 +176,55 @@ fn too_big() -> String {
     crate::i18n::Msg::new("editor.triangulate.tooBig", "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).").arg("faces", &MAX_SHAPE_FACES).arg("corners", &MAX_SHAPE_CORNERS).en()
 }
 
+fn out_of_time() -> String {
+    crate::i18n::Msg::new("editor.triangulate.outOfTime", "There were too many invalid solids to triangulate at once; this one was left as it was.").en()
+}
+
+/// A budget shared by many triangulations in one go (r4 U-071: a big Hammer / J.A.C.K. prefab
+/// library used to triangulate every invalid solid in it, for minutes, with no way to stop):
+/// cells looked at in all, and a deadline, on top of each brush's own `CELL_BUDGET`.
+#[derive(Debug, Clone)]
+pub struct Budget {
+    cells: usize,
+    until: Option<std::time::Instant>,
+    spent: bool,
+}
+
+impl Budget {
+    /// About 20,000 cells or 10 seconds, whichever comes first: hundreds of dents (a dent takes
+    /// tens of cells), and a library that's mostly broken can't hold the panel for long.
+    pub const CELLS: usize = 20_000;
+    pub const TIME: std::time::Duration = std::time::Duration::from_secs(10);
+
+    pub fn new(cells: usize, time: std::time::Duration) -> Budget {
+        Budget { cells, until: std::time::Instant::now().checked_add(time), spent: false }
+    }
+    /// One import, copy or prefab save.
+    pub fn one_call() -> Budget {
+        Budget::new(Self::CELLS, Self::TIME)
+    }
+    /// No shared limit (one brush on its own: Triangulate in the editor).
+    pub fn unlimited() -> Budget {
+        Budget { cells: usize::MAX, until: None, spent: false }
+    }
+    /// Whether it ran out (every triangulation from then on is refused).
+    pub fn spent(&self) -> bool {
+        self.spent
+    }
+    /// One cell's worth; false once the cells or the time are gone.
+    fn take(&mut self) -> bool {
+        if self.spent {
+            return false;
+        }
+        if self.cells == 0 || self.until.is_some_and(|t| std::time::Instant::now() >= t) {
+            self.spent = true;
+            return false;
+        }
+        self.cells -= 1;
+        true
+    }
+}
+
 fn tangled() -> String {
     crate::i18n::Msg::new("editor.triangulate.tooTangled", "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it.").en()
 }
@@ -225,10 +274,14 @@ fn cell_planes(b: &Brush) -> Vec<Plane> {
 }
 
 /// Cut `cell` along the surface's planes until no face of the solid runs through a piece; keep
-/// the pieces inside. `budget`: cells left to look at, shared by the whole cut.
-fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Vec<Brush>, budget: &mut usize) -> OpResult<()> {
+/// the pieces inside. `budget`: cells left to look at, shared by the whole cut; `shared`: what's
+/// left of the budget of many triangulations together (an import, a copy).
+fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Vec<Brush>, budget: &mut usize, shared: &mut Budget) -> OpResult<()> {
     if *budget == 0 || out.len() > MAX_PIECES {
         return Err(tangled());
+    }
+    if !shared.take() {
+        return Err(out_of_time());
     }
     *budget -= 1;
     let cp = cell_planes(&cell);
@@ -265,7 +318,7 @@ fn split(cell: Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], out: &mut Ve
             let tex = cell.faces.first().map(|f| f.texture.clone()).unwrap_or_default();
             let (back, front) = clip(&cell, pl, &tex);
             for piece in [back, front].into_iter().flatten() {
-                split(piece, tris, planes, out, budget)?;
+                split(piece, tris, planes, out, budget, shared)?;
             }
             Ok(())
         }
@@ -316,6 +369,15 @@ fn style(b: &Brush, tris: &[Tri], planes: &[(Plane, Vec<usize>)], pl: &Plane) ->
 /// Splits an invalid solid (or a brush with broken planes) into valid convex brushes that fill
 /// the same space. They keep its entity and group; one brush when the shape is convex after all.
 pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
+    triangulate_within(b, &mut Budget::unlimited())
+}
+
+/// `triangulate` drawing from a budget shared by many brushes (a whole prefab library, a copy):
+/// once it's spent, this and every later brush stop with an error (`Budget::spent` says why).
+pub fn triangulate_within(b: &Brush, shared: &mut Budget) -> OpResult<Vec<Brush>> {
+    if !shared.take() {
+        return Err(out_of_time());
+    }
     let tris = surface(b)?;
     let planes = surface_planes(&tris);
     // the solid's box to start from (cut down to the solid by its own faces' planes)
@@ -333,7 +395,7 @@ pub fn triangulate(b: &Brush) -> OpResult<Vec<Brush>> {
     let start = brush_from_planes(&super::geom::box_planes(bb.min, bb.max), restyle)?;
     let mut pieces = Vec::new();
     let mut budget = CELL_BUDGET;
-    split(start, &tris, &planes, &mut pieces, &mut budget)?;
+    split(start, &tris, &planes, &mut pieces, &mut budget, shared)?;
     if pieces.is_empty() {
         return Err(crate::i18n::Msg::new("editor.triangulate.nothingToBuildFrom", "There's no closed shape left to build brushes from.").en());
     }
@@ -412,6 +474,25 @@ mod tests {
         }
         b.shape = Some(s);
         b
+    }
+
+    /// r4 U-071: a budget shared by many brushes stops them once its cells or its time are gone
+    /// (with a message), and stays spent; a brush on its own isn't held to it.
+    #[test]
+    fn a_shared_budget_runs_out_and_says_so() {
+        let b = dented(v3(64.0, 64.0, 64.0), v3(40.0, 40.0, 24.0));
+        let mut plenty = Budget::one_call();
+        assert!(triangulate_within(&b, &mut plenty).is_ok());
+        assert!(!plenty.spent());
+        // a few cells: enough to start, not to finish
+        let mut few = Budget::new(3, std::time::Duration::from_secs(10));
+        let e = triangulate_within(&b, &mut few).unwrap_err();
+        assert!(few.spent() && e.contains("too many invalid solids"), "{e}");
+        assert!(triangulate_within(&b, &mut few).is_err(), "spent stays spent");
+        // out of time
+        let mut late = Budget::new(usize::MAX, std::time::Duration::ZERO);
+        assert!(triangulate_within(&b, &mut late).is_err() && late.spent());
+        assert!(triangulate(&b).is_ok());
     }
 
     #[test]

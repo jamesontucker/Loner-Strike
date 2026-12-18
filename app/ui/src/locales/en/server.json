@@ -879,6 +879,8 @@
       "thatPlaceIsOutside": "That place is outside the map's limits."
     },
     "prefab": {
+      "bentAllBroken": "it's all invalid solids that couldn't be split into valid brushes",
+      "bentNotTried": "its invalid solids weren't triangulated because the library is very large, so it was left out",
       "prefabTooBig": "That prefab is too big.",
       "prefabsDetailsCouldntRead": "That prefab's details couldn't be read: {{reason}}",
       "prefabsMapCouldntRead": "That prefab's .map couldn't be read: {{reason}}",
@@ -1002,6 +1004,7 @@
       "flat": "It's flat: there's nothing inside to make brushes of.",
       "notClosed": "Its faces don't close it, so there's no shape to build brushes from.",
       "nothingToBuildFrom": "There's no closed shape left to build brushes from.",
+      "outOfTime": "There were too many invalid solids to triangulate at once; this one was left as it was.",
       "tooBig": "This brush has too many faces or corners to be an invalid solid (at most {{faces}} faces, {{corners}} corners).",
       "tooTangled": "This shape is too tangled to split into brushes (its faces may cross each other). Undo the last corner moves, or rebuild it."
     },
@@ -2708,9 +2711,16 @@
       "pickSomethingToShearFirst": "Pick something to shear first.",
       "pointOutsideMap": "That point is outside the map.",
       "prefabs": {
+        "bentNotSaved_one": "{{count}} of the picked brushes is an invalid solid that couldn't be made into valid brushes, so the prefab wasn't saved. Use Edit › Triangulate invalid solids on it first: it says what's wrong.",
+        "bentNotSaved_other": "{{count}} of the picked brushes are invalid solids that couldn't be made into valid brushes, so the prefab wasn't saved. Use Edit › Triangulate invalid solids on them first: it says what's wrong.",
+        "bentSaved_one": "{{count}} invalid solid was saved as valid brushes (triangulated), so it places as the shape you see.",
+        "bentSaved_other": "{{count}} invalid solids were saved as valid brushes (triangulated), so they place as the shapes you see.",
+        "bigLibraryLeftOut": "Some invalid solids weren't triangulated because the library is very large; they were left out.",
         "couldntKeepTheUpdate": "Couldn't keep the update ({{reason}}).",
         "couldntMakeThePrefabFolder": "Couldn't make the prefab folder ({{reason}}).",
+        "couldntReadIt": "{{file}}: couldn't be read ({{reason}})",
         "givePrefabName": "Give the prefab a name.",
+        "libraryHasNoPrefabs": "{{file}}: this library has no prefabs",
         "noneUsable": "There's no prefab (.map) in it the editor can use.",
         "noneUsableWhy": "There's no prefab (.map) in it the editor can use ({{reason}}).",
         "onlyYourOwnPrefabs": "Only your own prefabs can be replaced.",

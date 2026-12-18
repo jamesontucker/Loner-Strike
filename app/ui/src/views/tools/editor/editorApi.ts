@@ -212,7 +212,8 @@ export const newMap = () => post<DocState>(`${E}/new`);
 export const openProject = () => post<DocState & { cancelled?: boolean }>(`${E}/open`);
 export const importMap = () => post<DocState & { cancelled?: boolean }>(`${E}/import-map`);
 export const saveProject = (as = false) => post<{ cancelled?: boolean; saved?: boolean; file?: string; state?: DocState }>(`${E}/save`, { as });
-export const copySelection = (brushes: number[], entities: number[]) => post<{ text: string; brushes: number; entities: number }>(`${E}/copy`, { brushes, entities });
+/** r4 U-025: `triangulated` invalid solids went as valid brushes, `dropped` couldn't be split and were left out */
+export const copySelection = (brushes: number[], entities: number[]) => post<{ text: string; brushes: number; entities: number; triangulated?: number; dropped?: number }>(`${E}/copy`, { brushes, entities });
 export const getFgd = () => getJson<{ classes: FgdClass[]; source: string; custom?: { file: string; path: string; error?: string } }>(`${E}/fgd`);
 export const getRecent = () => getJson<{ files: RecentFile[] }>(`${E}/recent`);
 
@@ -262,7 +263,7 @@ export type PrefabUpdate = { uid: string; id: string; name: string; changes: str
 export const getPrefabs = () => getJson<{ prefabs: Prefab[]; folder: string; pending?: PrefabUpdate[] }>(`${E}/prefabs`);
 export const settlePrefabUpdate = (uid: string, apply: boolean) => post<{ ok?: boolean; updated?: string; name?: string }>(`${E}/prefabs/update`, { uid, apply });
 export const savePrefab = (b: { name: string; tags: string[]; author: string; description: string; brushes: number[]; entities: number[]; thumb?: string | null; /** P5: the id of your prefab this replaces (keeps its uid) */ replace?: string }) =>
-  post<{ ok?: boolean; id?: string; name?: string }>(`${E}/prefabs/save`, b);
+  post<{ ok?: boolean; id?: string; name?: string; /** r4 U-025: invalid solids saved as valid brushes */ triangulated?: number; note?: string | null }>(`${E}/prefabs/save`, b);
 export const editPrefab = (b: { id: string; name?: string; tags?: string[]; description?: string }) => post<{ ok?: boolean }>(`${E}/prefabs/edit`, b);
 export const deletePrefab = (id: string) => post<{ ok?: boolean }>(`${E}/prefabs/delete`, { id });
 export const exportPrefab = (id: string) => post<{ ok?: boolean; cancelled?: boolean; file?: string }>(`${E}/prefabs/export`, { id });

@@ -304,6 +304,9 @@ pub struct Installed {
 pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::Origin) -> Result<Installed, String> {
     let mut got = Installed::default();
     let files = crate::archive::walk(src);
+    // r4 U-071: one triangulating budget for everything this import brings
+    let mut budget = crate::editor::triangulate::Budget::one_call();
+    let mut cut_short = 0;
     for p in &files {
         let low = p.to_string_lossy().to_lowercase();
         if low.ends_with(".wad") {
@@ -312,7 +315,7 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
         }
         // 2.0: Hammer (.ol) and J.A.C.K. (.jol) prefab libraries, and their maps as prefabs
         if [".ol", ".jol", ".rmf", ".jmf"].iter().any(|x| low.ends_with(x)) {
-            install_other(lib, p, author_hint, origin, &mut got)?;
+            cut_short += install_other(lib, p, author_hint, origin, &mut got, &mut budget)?;
             continue;
         }
         if !low.ends_with(".map") {
@@ -374,6 +377,9 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
             Err(e) => got.skipped.push(format!("{stem}: {e}")),
         }
     }
+    if cut_short > 0 {
+        got.notes.push(crate::i18n::Msg::new("tools.editor.prefabs.bigLibraryLeftOut", "Some invalid solids weren't triangulated because the library is very large; they were left out.").en());
+    }
     if got.prefabs.is_empty() && got.waiting.is_empty() {
         return Err(match got.skipped.first() {
             Some(why) => crate::i18n::Msg::new("tools.editor.prefabs.noneUsableWhy", "There's no prefab (.map) in it the editor can use ({{reason}}).").arg("reason", why).en(),
@@ -385,15 +391,27 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
 
 /// 2.0: the prefabs in another editor's file: every prefab of a Hammer .ol or a J.A.C.K. .jol
 /// library (named and described as there, the library's name as a tag), or a whole .rmf/.jmf as
-/// one prefab. Each is a new prefab of yours (these files have no ids to update by).
-fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origin, got: &mut Installed) -> Result<(), String> {
+/// one prefab. Each is a new prefab of yours (these files have no ids to update by). Answers how
+/// many invalid solids were left out untried (the import's triangulating `budget` was spent).
+fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origin, got: &mut Installed, budget: &mut crate::editor::triangulate::Budget) -> Result<usize, String> {
     let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("prefabs").to_string();
     let size = std::fs::metadata(p).map(|m| m.len()).unwrap_or(u64::MAX);
     if size > 64 << 20 {
         got.skipped.push(format!("{stem}: too big"));
-        return Ok(());
+        return Ok(0);
     }
-    let Ok(bytes) = std::fs::read(p) else { return Ok(()) };
+    // r4 U-069: a file that can't be read, or a library with nothing in it, is said (the panel
+    // showed nothing at all)
+    let bytes = match std::fs::read(p) {
+        Ok(b) => b,
+        Err(e) => {
+            got.skipped.push(crate::i18n::Msg::new("tools.editor.prefabs.couldntReadIt", "{{file}}: couldn't be read ({{reason}})").arg("file", &stem).arg("reason", &e).en());
+            return Ok(0);
+        }
+    };
+    let added_before = got.prefabs.len();
+    let skipped_before = got.skipped.len();
+    let mut cut_short = 0;
     let tag = prefab::clean_text(&stem.replace(['_', '-'], " "), 24);
     // each prefab made one of yours and saved before the next is read (only one held at a time)
     let mut failed: Option<String> = None;
@@ -407,8 +425,10 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
             }
             return;
         }
-        match prefab::from_other(doc, &name, &desc) {
-            Ok((frag, mut meta, fixed, dropped)) => {
+        match prefab::from_other(doc, &name, &desc, budget) {
+            Ok((frag, mut meta, bent)) => {
+                let (fixed, dropped) = (bent.fixed, bent.dropped - bent.cut_short);
+                cut_short += bent.cut_short;
                 if fixed > 0 {
                     got.notes.push(format!("{}: {fixed} invalid solid{} triangulated into valid brushes.", meta.name, if fixed == 1 { "" } else { "s" }));
                 }
@@ -457,10 +477,13 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
             Err(e) => got.skipped.push(format!("{stem}: {e}")),
         }
     }
-    match failed {
-        Some(e) => Err(e),
-        None => Ok(()),
+    if let Some(e) = failed {
+        return Err(e);
     }
+    if got.prefabs.len() == added_before && got.skipped.len() == skipped_before && got.prefabs.len() < crate::editor::ol::MAX_PREFABS {
+        got.skipped.push(crate::i18n::Msg::new("tools.editor.prefabs.libraryHasNoPrefabs", "{{file}}: this library has no prefabs").arg("file", &stem).en());
+    }
+    Ok(cut_short)
 }
 
 /// Copies a package's WADs into the game folder, never over a file that's there.
@@ -676,6 +699,13 @@ async fn api_save(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Sa
         if frag.brushes.is_empty() && frag.entities.is_empty() {
             return Err(crate::i18n::Msg::new("tools.editor.prefabs.thosePiecesArentMap", "Those pieces aren't in the map any more.").en().into());
         }
+        // r4 U-025: invalid solids saved as the valid brushes Triangulate makes of them (the .map
+        // only has their stand-in planes: placed, they'd be other brushes); one that can't be
+        // split stops the save, so the library never holds something else than what you saw
+        let bent = prefab::triangulate_bent(&mut frag, &mut crate::editor::triangulate::Budget::one_call(), usize::MAX);
+        if bent.dropped > 0 {
+            return Err(crate::i18n::Msg::plural("tools.editor.prefabs.bentNotSaved", "{{count}} of the picked brushes is an invalid solid that couldn't be made into valid brushes, so the prefab wasn't saved. Use Edit › Triangulate invalid solids on it first: it says what's wrong.", "{{count}} of the picked brushes are invalid solids that couldn't be made into valid brushes, so the prefab wasn't saved. Use Edit › Triangulate invalid solids on them first: it says what's wrong.").count(bent.dropped).en().into());
+        }
         prefab::centre(&mut frag)?;
         let mut meta = prefab::describe(&frag, &name, &req.tags, &req.author, now_secs());
         // only the WADs the prefab's textures come from, when that's known
@@ -691,7 +721,8 @@ async fn api_save(Extension(ed): Extension<Ed>, h: HeaderMap, Json(req): Json<Sa
             Some(r) => save_over(&dir, r.strip_prefix(MINE).filter(|x| prefab::valid_id(x)).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.onlyYourOwnPrefabs", "Only your own prefabs can be replaced.").en())?, &frag, &meta, thumb.as_deref())?,
             None => save(&dir, &frag, &meta, thumb.as_deref())?,
         };
-        Ok(json!({"ok": true, "id": id, "name": meta.name}))
+        let note = (bent.fixed > 0).then(|| crate::i18n::Msg::plural("tools.editor.prefabs.bentSaved", "{{count}} invalid solid was saved as valid brushes (triangulated), so it places as the shape you see.", "{{count}} invalid solids were saved as valid brushes (triangulated), so they place as the shapes you see.").count(bent.fixed).en());
+        Ok(json!({"ok": true, "id": id, "name": meta.name, "triangulated": bent.fixed, "note": note}))
     })
     .await
 }
@@ -1133,5 +1164,81 @@ mod tests {
         assert!(frag.brushes.len() >= 3);
         assert!(frag.brushes.values().all(|x| x.shape.is_none() && crate::editor::geom::is_valid(x)));
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// r4 U-069: a library with no prefabs in it, or one that can't be read, says so (it used to
+    /// add nothing and say nothing).
+    #[test]
+    fn an_empty_or_unreadable_library_says_so() {
+        let root = tmp("olempty");
+        let (lib, src) = (root.join("lib"), root.join("src"));
+        std::fs::create_dir_all(&src).unwrap();
+        std::fs::write(src.join("nothing_here.ol"), crate::editor::ol::write_ol("Empty", &[])).unwrap();
+        let e = install_dir(&lib, &src, "", &prefab::Origin::file(&src.join("nothing_here.ol"))).unwrap_err();
+        assert!(e.contains("nothing_here: this library has no prefabs"), "{e}");
+        // beside a usable prefab: that one is added, the empty library listed as skipped
+        let mut d = crate::editor::doc::MapDocument::new();
+        d.insert_brush(crate::editor::ops::make_box(crate::editor::math::Vec3::ZERO, crate::editor::math::v3(32.0, 32.0, 32.0), "CRATE"));
+        std::fs::write(src.join("box.map"), crate::editor::mapfile::write_map(&d, &crate::editor::mapfile::WriteOptions::default()).unwrap()).unwrap();
+        let got = install_dir(&lib, &src, "", &prefab::Origin::file(&src)).unwrap();
+        assert_eq!(got.prefabs, ["box"]);
+        assert!(got.skipped.iter().any(|s| s == "nothing_here: this library has no prefabs"), "{:?}", got.skipped);
+        // a library that can't be read (a folder by that name here)
+        let src2 = root.join("src2");
+        std::fs::create_dir_all(src2.join("locked.ol")).unwrap();
+        let mut got = Installed::default();
+        let n = install_other(&lib, &src2.join("locked.ol"), "", &prefab::Origin::local(), &mut got, &mut crate::editor::triangulate::Budget::one_call()).unwrap();
+        assert_eq!(n, 0);
+        assert!(got.skipped.iter().any(|s| s.starts_with("locked: couldn't be read")), "{:?}", got.skipped);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// r4 U-025: Copy (and Cut) and Save as prefab write invalid solids as the valid brushes
+    /// Triangulate makes, so a paste or a placed prefab is the shape you saw; one that can't be
+    /// split is left out of a copy (and counted: Cut then keeps the originals) and stops a save.
+    #[tokio::test]
+    async fn copies_and_prefabs_keep_invalid_solids_shape() {
+        use crate::editor::geom::{brush_volume, is_valid, polygons_volume};
+        use crate::editor::math::{v3, Vec3};
+        use crate::editor::prefab::tests::{bent_cube, unfixable};
+        let t = crate::tools::editor::tests::T::new();
+        let mut d = MapDocument::new();
+        let plain = d.insert_brush(crate::editor::ops::make_box(v3(-64.0, 0.0, 0.0), v3(0.0, 64.0, 64.0), "PLAIN"));
+        let dent = bent_cube(Vec3::ZERO, "CRATE");
+        let want = polygons_volume(dent.shape.as_ref().unwrap());
+        let bent = d.insert_brush(dent);
+        let broken = d.insert_brush(unfixable(v3(200.0, 0.0, 0.0)));
+        t.ed.install(d, "copy_bent".into(), None, &[]);
+
+        // Copy: the dent as valid brushes filling what it did; pasted back, the same
+        let c = t.post("/api/tools/editor/copy", json!({"brushes": [plain.0, bent.0]})).await;
+        assert_eq!((c["triangulated"].as_u64(), c["dropped"].as_u64()), (Some(1), Some(0)), "{c}");
+        let back = crate::editor::mapfile::read_map(c["text"].as_str().unwrap()).unwrap();
+        assert!(back.brushes.values().all(is_valid));
+        let vol: f64 = back.brushes.values().filter(|b| b.faces.iter().all(|f| f.texture == "CRATE")).map(brush_volume).sum();
+        assert!((vol - want).abs() < 1.0, "{vol} vs {want}");
+        // the map itself is untouched (copying changes nothing)
+        assert!(t.ed.lock().as_ref().unwrap().doc.brushes[&bent].shape.is_some());
+        // one that can't be split: left out and counted
+        let c = t.post("/api/tools/editor/copy", json!({"brushes": [bent.0, broken.0]})).await;
+        assert_eq!((c["triangulated"].as_u64(), c["dropped"].as_u64()), (Some(1), Some(1)), "{c}");
+        assert!(!c["text"].as_str().unwrap().contains("BROKEN"));
+
+        // Save as prefab: refused while one can't be split; saved with a note otherwise
+        let r = t.post("/api/tools/editor/prefabs/save", json!({"name": "Dents", "brushes": [bent.0, broken.0]})).await;
+        assert!(r["error"].as_str().unwrap().contains("Triangulate invalid solids"), "{r}");
+        assert!(mine(&lib_dir(&t.ed.dir)).is_empty());
+        let r = t.post("/api/tools/editor/prefabs/save", json!({"name": "Dent", "brushes": [plain.0, bent.0]})).await;
+        assert_eq!(r["triangulated"].as_u64(), Some(1), "{r}");
+        assert!(r["note"].as_str().unwrap().starts_with("1 invalid solid was saved as valid brushes"), "{r}");
+        let id = r["id"].as_str().unwrap().to_string();
+        let (frag, meta) = load(&lib_dir(&t.ed.dir), &id).unwrap();
+        assert!(frag.brushes.values().all(|b| b.shape.is_none() && is_valid(b)));
+        assert!(meta.brushes >= 3);
+        let vol: f64 = frag.brushes.values().filter(|b| b.faces.iter().all(|f| f.texture == "CRATE")).map(brush_volume).sum();
+        assert!((vol - want).abs() < 1.0, "{vol} vs {want}");
+        // nothing bent: no note
+        let r = t.post("/api/tools/editor/prefabs/save", json!({"name": "Plain", "brushes": [plain.0]})).await;
+        assert!(r["note"].is_null() && r["triangulated"].as_u64() == Some(0), "{r}");
     }
 }

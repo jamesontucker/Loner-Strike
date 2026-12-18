@@ -375,16 +375,26 @@ export async function copySelection(cut = false) {
   if (!ids.brushes.length && !ids.entities.length) return;
   const r = await api.copySelection(ids.brushes, ids.entities);
   if (r.error) return s.notify(serverText(r), true);
+  // r4 U-025: invalid solids go on the clipboard as valid brushes (Triangulate's); one that
+  // can't be split is left out, so Cut keeps the originals rather than lose it
+  const dropped = r.dropped ?? 0;
+  if (cut && dropped) return s.notify(tr("editor:mapEditor.cutKeptInvalid", { count: dropped }), true);
   s.set({ clip: r.text });
   try {
     await navigator.clipboard.writeText(r.text);
   } catch {
     /* the editor keeps its own copy */
   }
+  const fixed = r.triangulated ? tr("editor:mapEditor.copiedTriangulated", { count: r.triangulated }) : "";
   if (cut) {
     const d = await s.cmd({ op: "delete", brushes: s.sel.brushes, entities: s.sel.entities });
     if (!d.error) s.select(EMPTY_SEL);
-  } else s.notify(tr("editor:mapEditor.copied", { what: r.entities ? tr("editor:mapEditor.brushesAndEntities", { brushes: tr("editor:count.brushes", { count: r.brushes }), entities: tr("editor:count.entities", { count: r.entities }) }) : tr("editor:count.brushes", { count: r.brushes }) }));
+    if (fixed) s.notify(fixed);
+  } else {
+    const what = r.entities ? tr("editor:mapEditor.brushesAndEntities", { brushes: tr("editor:count.brushes", { count: r.brushes }), entities: tr("editor:count.entities", { count: r.entities }) }) : tr("editor:count.brushes", { count: r.brushes });
+    const left = dropped ? tr("editor:mapEditor.copyLeftOutInvalid", { count: dropped }) : "";
+    s.notify([tr("editor:mapEditor.copied", { what }), fixed, left].filter(Boolean).join(" "), !!dropped);
+  }
 }
 
 export async function paste() {

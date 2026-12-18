@@ -1064,6 +1064,12 @@
     "stats": "{{brushes}} · {{entities}}",
     "statsAutosaved": "{{brushes}} · {{entities}} · autosaved {{time}}",
     "copied": "Copied {{what}}. Paste into this map or another.",
+    "copiedTriangulated_one": "{{count}} invalid solid went as valid brushes (triangulated), so it pastes as the shape you see.",
+    "copiedTriangulated_other": "{{count}} invalid solids went as valid brushes (triangulated), so they paste as the shapes you see.",
+    "copyLeftOutInvalid_one": "{{count}} invalid solid couldn't be made into valid brushes and was left out. Use Edit › Triangulate invalid solids on it first: it says what's wrong.",
+    "copyLeftOutInvalid_other": "{{count}} invalid solids couldn't be made into valid brushes and were left out. Use Edit › Triangulate invalid solids on them first: it says what's wrong.",
+    "cutKeptInvalid_one": "Nothing was cut: {{count}} picked invalid solid couldn't be made into valid brushes for the clipboard, so it would be lost. Use Edit › Triangulate invalid solids on it first: it says what's wrong.",
+    "cutKeptInvalid_other": "Nothing was cut: {{count}} picked invalid solids couldn't be made into valid brushes for the clipboard, so they would be lost. Use Edit › Triangulate invalid solids on them first: it says what's wrong.",
     "brushesAndEntities": "{{brushes}} and {{entities}}",
     "buildCounterStrikeMaps": "Draw boxes, push and pull their faces, place spawns and lights, paint textures. Your map is checked as you go. Save it as a project, or export a .map for any GoldSrc compiler.",
     "recover": "Recover it",
@@ -1429,7 +1435,10 @@
     "updateName": "Update {{name}}",
     "updatedName": "Updated {{name}}.",
     "deleteAsk": "Delete…",
-    "someSkipped": "Not added: {{list}}"
+    "someSkipped": "Not added: {{list}}",
+    "nothingAdded": "Nothing in that file could be added as a prefab.",
+    "pickedInvalid_one": "{{count}} picked brush is an invalid solid: it's saved as the valid brushes Triangulate makes of it, so it places as the shape you see.",
+    "pickedInvalid_other": "{{count}} picked brushes are invalid solids: they're saved as the valid brushes Triangulate makes of them, so they place as the shapes you see."
   },
   "projectPanel": {
     "pickAFolderTheMaps": "Pick a folder (the map's download, another game's cstrike folder…): the missing files found there are copied into the game and next to the project",
@@ -2593,6 +2602,7 @@
     "otherMap": "That ramp was in the map you had open before, so nothing was changed here.",
     "changedByHand": "This ramp's brushes were changed by hand since it was made. Applying makes it again from these settings.",
     "replaceHandEdits": "This ramp was changed by hand since it was made. Make it again from these settings and lose those changes?",
+    "replace": "Make it again",
     "editingHidden": "The ramp as it is now is hidden while you edit it: what you see is the new one. Apply makes it, Cancel brings the old one back."
   }
 }
