@@ -3,6 +3,33 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
+Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
+no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
+- **Files:** BotChat.tsx, botchat.css, People.tsx, people.css, PlayerConfig.tsx, SprayMaker.tsx, Hobbies.tsx (**3 lines only:
+  10, 246, 276** - line 10 swaps the now-unused `useNav` import for `sectionLabel`, which :276 needs; B2 owns the rest),
+  locales/en chatlines.json (save.info, shownOf, showAll, finishFirst, save.finishLine, onDisk.*), people.json (onDisk.* only,
+  after "saved"), playercfg.json (onDisk.* only, after "saved"); new tests/bot-unsaved.spec.ts + bot-unsaved.config.ts.
+- **What changed:** the three pages read their files once (staleTime Infinity, no refetch on focus; People sets that for the
+  whole ["tools","people"] key so Hobbies' hobby-words queries too). Fresh data no longer resets edits: a fresh start only when
+  the language/game changed, nothing is unsaved, or it's the page's own save/put back/Reset to default ("ls-files-restored");
+  otherwise a "changed since this page loaded" banner offers Load the new / Keep my edits. Crosshair & config keeps its focus
+  refetch (the game writes config.cfg on exit) behind the same guard. useDirty + useSaveOnQuit on botchat (an open line editor
+  counts; Save and leave refuses while a line is open, says so), people, playercfg. Cross-links use useLeaveFor (Hobbies
+  dispatches "ls-leave-for", People handles it). People save: awaits the hobby-words refetch before resetting (no snap back),
+  invalidates ["tools","botchat"]; Bot chat save invalidates the other languages + hobby words. Edited own line found by
+  identity, other own lines' Edit/Remove disabled while editing. Sticky section lists off once stacked. Never together: ruled
+  rows, subgrid columns, Remove level with its pair (stacks under 900 px). Plain save.info, "Show all N lines", remove sheet
+  shows section labels. No game: NoGameHelp (Steam links, Look again, Choose the game folder) in Crosshair & config and Spray
+  maker, both re-read after it.
+- **Tests (PC S:\ls-agents\r4b1, headless, Playwright browsers in that folder, Vite :5291):** tsc 0; bot-unsaved.config
+  (Chromium 1440 + 1024, WebKit 1440) **39/39**; botchat.config (existing spec, all three) **15/15**; us-english-check and
+  i18n-check en clean. Screenshots looked at: Bot chat editor 820x600, leave question, changed-on-disk banner, Hobbies remove
+  sheet, Never together 820/1440, Crosshair no-game: ~/loner-strike-bench/r4b1-shots.
+- **Open:** U-006 step 3 (a file stamp in chatStatus so botchat::save refuses a stale page, e.g. after an MCP edit) needs
+  tools/botchat.rs, which is B2/B3's file: not done here. LineEditor's own text isn't visible to the page, so "Save and leave"
+  with a line open asks the person to click Done first rather than saving it.
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
