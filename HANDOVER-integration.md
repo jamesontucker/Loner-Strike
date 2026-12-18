@@ -162,6 +162,22 @@ dl.lonerstrike.com when GameBanana fails or removes a map. Branch **era-mirror-1
   known Windows ones). us-english-check and i18n-rust --check clean. No TS changed (one en string), no routes or plugins changed.
 - **Merge notes:** touches gamebanana.rs (download -> download_from, fetch gains `expect`, unpack split out), catalog/funmaps.json,
   career/maps.rs, career/mod.rs (comment), en career.json, CREDITS.md. The 44 other locales keep the old mapInsteadAsk text until F1.
+## skin-recolor2-120 (Skin Studio recolor-by-part agent, 2026-12-17): fixes for feat14's gate, ready to merge, nothing installed or pushed
+Branch **skin-recolor2-120** off feat14-120 3baca604a (worktree ~/loner-strike-skin-recolor2), code commit **a70264277** (UI + specs only).
+- **Texture picture always shows** (regression from skin-recolor-120): the .sks-big texture is shown whatever the parts; with parts
+  it's the click-to-pick button, without (an answer with no parts, a model nothing was named on) a plain picture and the parts box
+  says it couldn't find them. skin-fakes.ts answers `parts` on /model (per texture, from its name) and GET /api/tools/skins/parts.
+  New fake test "the texture picture shows without parts"; the walkthrough's tint step is scoped to Quick tint and recolors a part.
+- **Undo, one step per change whatever the timing:** the cause was the 600 ms time merge for changes made outside a press: a click's
+  change comes after the let-go, so Color then a color fill a moment later were one step. The clock is gone: a press's changes while
+  down = one step; a click's change = its own step; typing in one field / one color picker session = one step until it's left or
+  its native change event; a text sticker's picture made after its words joins that step (setMine follow). New spec segment: four
+  changes with no pause, four Undos.
+- **Tests (PC S:\ls-agents\skinrecolor, this branch's test exe, slot2 -j 2):** tsc 0. skin-recolor-part **10x at large + small: 40/40**,
+  WebKit 3x 6/6; skin-studio, skin-stickers, skin-sticker-undo Chromium large+small all pass; fakes (bots.config, LS_SHOTS on):
+  skin-studio-fake + skins2-fake **21 passed, 1 skipped (layout pictures at small, by design)**, walkthrough pictures pass at both
+  sizes (looked at walk-2: texture and part both shown).
+
 ## skin-recolor-120 (Skin Studio recolor-by-part agent, 2026-12-16 20:45-22:30): ready to merge, nothing installed or pushed
 Branch **skin-recolor-120** off cut13-120 b8139c2e1 (worktree ~/loner-strike-skin-recolor), code commit **6a6e7e0ab**. C17's last piece
 (the user approved it). Details: HANDOVER-skins.md "skin-recolor-120".
