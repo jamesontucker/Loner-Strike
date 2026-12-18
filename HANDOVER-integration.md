@@ -3,6 +3,42 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Racing fix M-004 (race agent, 2026-12-18 09:15-11:00): brain ls-120race 98ed9486 + plugin/tooling race-120 8188711cb
+**What was wrong (he_kart-race, smoke M-004: nobody finished, best at checkpoint 3/18, 44% stuck).** The karts, not the course:
+(1) the drive steered at each route point in turn and had to touch it: the first point was the start room's big area's middle, beside
+the kart, and it circled it at full lock for minutes (the -2500 600 cluster); (2) a teammate at the wheel of another kart was taken for
+a teammate on foot: karts beside each other at the start held still and wouldn't back away from each other (the -3250 0..1000 cluster),
+then gave up their karts ("wedged, out and on foot") - the few finishers ran it on foot; (3) karts turned inside their start stalls
+and wedged their noses in the wall; (4) a pinned kart backed for 0.9-1.5 s, too short to get off the gas from 300-400 u/s; (5) the
+inside of the bend into the tunnel was cut into. Also the course: the finish was a 32-unit item box trigger ("grenade7") 3/4 along,
+two stretches short of the track's end (16306 units, 18 checkpoints). And (gm_race) the game's 150 crush, with the vehicle as the
+attacker, killed racers two at a time where karts met, though a race without fights is meant to have bumps, not deaths.
+**Fix (brain ls-120race, off e5c630a2; every change has a bot_ls_race_off bit for A/B, 0 = all on):** e2611acc the drive follows the
+way (nearest point on the next stretch, then a look ahead; bit 1), 28a20baa drivers of other vehicles aren't teammates on foot (bit 2)
++ a pinned kart backs off long enough to get the gas off (bit 4), 5fadb245 the finish is a line trigger (an area under it, >= 96 units
+across) 3/4 along or more, never a pickup's (bit 8; he_kart-race now 22910 units, 25 checkpoints, to the line before the ramp's kart
+jump, like ka_kart-race), 0226a94f boxed in on the turn side: straight out first (bit 16), 04d76d13 a wall closing in ahead is eased
+away from (bit 32), 98ed9486 the nearest-stretch pick never creeps round a hairpin. **Plugin/tools (race-120 off feat14-120 c54667964):**
+bdedc5964 gm_race logs each racer's result every round (`"Name<uid><id><TEAM>" triggered "race_result" (checkpoints "N") (of "M") (lap ..)
+(laps ..) (place "P") (time "T")` + `World triggered "race_round" (racers ..) (finished ..)`), scripts/race-gate.py reads them from L*.log or
+a console log (exit 1 when bots don't race: median bot < 50% of the course, a finish in < half the rounds, < 20% of bot-rounds finished);
+c1f327c26 no-fights races block a func_vehicle's DMG_CRUSH (a trap's crush still kills); 8188711cb gate default.
+**Build:** testbench_ubuntu ~/race/bld.sh (ls-rgd11:outpost Debian 11 image, 2 cpus, glibc_test rc 0): cs-race.so a3d30921...92e0,
+5.30.0.2524-dev, in ~/loner-strike-bench/racebrain with gm_race.amxx and SHA256SUMS. **No Windows dll** (PC not used this round): build
+ls-120race 98ed9486 the usual way (rgnr4.cmd pattern) when the brain is next built on the PC.
+**Measured (testbench_ubuntu, -nomaster +sv_lan 1 127.0.0.1, 10 bots, 300 s runs, zz_reg stuck counter, ~/race/racerun.py + racepool.py):**
+he_kart-race before (r4 brain, 5 runs, 6 rounds): checkpoints per bot per round mean 6.1 / median 1, median bot 6% of the course, stuck
+30.3% of bot-seconds, 1.8 finishers a round (mostly bots that had left their karts), winner 125 s. After (cs-race.so + new gm_race, 4 runs,
+6 rounds, on the 25-checkpoint course): mean 20.2 / median 20, median bot 78%, stuck 4.2%, 3.2 finishers a round (the round ends 30 s after
+the winner, gm_race_wait), winner 98 s, deaths 1.8 a run (10.8 before the crush fix). ka_kart-race before (2 runs): median bot 4%, stuck
+33.0%, winner 162 s; after (2 runs): median 72%, stuck 4.0%, winner 110 s. race-gate.py: before FAIL, every after run PASS.
+Fun on de_crazytank (driving outside a race, same .so, bot_ls_race_off 0 vs 63, 2 x 240 s each, 10 bots): no crash, no AMXX errors,
+stuck 0 and 46 vs 10 and 34 bot-seconds, kills 12/18 vs 14/12, 3 drives a run vs 4-5 (too few drives to compare the driving itself).
+**Left:** the map's real end (end_scene, z -1472, past the ramp's kart jump over the pool) has no nav in either kart map's nav pack file,
+so the race ends at the line before the jump; racing the rest needs nav for the lower levels plus a kart-jump link (nav pack + brain).
+Some karts still fall through the glass lanes on the bottom straight (a few a run; the map's trap, human). The PC harness gate:
+~/loner-strike-bench/racebrain/ord13-race-gate.patch adds race-gate.py to ord13.mjs's reg() race row (bad++ when the new brain fails).
+
 ## Round-4 brain ls-120r4 e5c630a2 (integration, 2026-12-18 05:00-05:45) = ls-120feat14 131ede29 + ls-120r4zp de44a0c2 + ls-120prac fad99146
 (~/regamedll-feat14 worktree, branch ls-120r4; both merges clean). Windows (PC F:\ls-dev\r4brain\rgnr4.cmd, Release): brain-r4.dll
 4027e7a5...abaf. Linux (testbench_ubuntu ~/int120-f14/bldsor4.sh, debian:11-slim, --cpu-shares 256, glibc_test rc 0: GLIBC 2.7 < 2.11,
