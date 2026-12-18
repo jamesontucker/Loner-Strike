@@ -14,6 +14,7 @@ Chain A green after specr4-120 (bot-unsaved hobby label from B2, onboarding "AI 
 Test in Play log" from B12) -> 1b579763f. Chain B ran on the earlier plugins (its wait matched the last run's "G13A done" line in gatesb.log):
 rerun as f14r4b2.cmd. Practice's sfprac.py reads the builtin drills from <W>\repo (copied in). **Left out of the round-4 install (coordinator):
 B7, B11, careerflow3; B17 (r4b17-120 6e158ed51, ready 07:xx) merges after the install.**
+**After the install, merge:** r4b17-120 6e158ed51 and r4b11-120 **1cb6a5d63** (the newer B11 tip: the Ramp Apply button not busy while its question is open).
 
 ## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
 **careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
