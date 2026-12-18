@@ -1,14 +1,14 @@
 // The Week tab (mockup v5 06-week): the week's seven days with tonight's night, how the week
 // goes, the league's results coming in, what bots are playing now, and your scrim reputation.
-import { ON_THIS_COMPUTER } from "../../api";
+import { ON_THIS_COMPUTER, postJson, useActions } from "../../api";
 import { fmtDate, useT } from "../../i18n";
 import { useGameState } from "../../queries";
-import { BusyButton } from "../../ui";
+import { BusyButton, useToast } from "../../ui";
 import { CoopRejoin, CoopTonight } from "./coop/CoopHost";
 import { Crest } from "./art";
 import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
-import { oldWaiting, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
+import { failed, oldWaiting, type Fail, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
 import { clanName, clanOf, feed, goTo, pick, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
 import "./week.css";
 import MoreLinks from "./more/Links";
@@ -16,7 +16,7 @@ import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
-import { NeedsYou, readyStart, useGuide, waiter } from "./home";
+import { NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
 import { startReady } from "./nav";
 import { gameOf, KeepButton } from "./live/WatchMatch";
 
@@ -62,8 +62,14 @@ export default function Week({ view, setView, openTab }: TabProps) {
                 that comes first; the Career additions' questions never block: they take their default) */}
             {guide.cur ? (
               <span className="hm-go">
-                <button type="button" className="wk-go" onClick={() => (guide.cur!.id === "ready" || guide.cur!.id === "match" ? (startReady(), pick("night", tonight.id), openTab(readyStart(tonight))) : openTab(guide.cur!.page))}>{t(`guide.steps.${guide.cur.id}.go`)}</button>
+                <button type="button" className="wk-go" onClick={() => (guide.cur!.id === "ready" || guide.cur!.id === "match" ? (startReady(), pick("night", tonight.id), openTab(readyStart(tonight))) : openTab(guide.cur!.page))}>{t(`guide.steps.${stepKey(guide.cur)}.go`)}</button>
                 <small className="wk-dim">{t("home.guideStep", { n: guide.at + 1 })}</small>
+              </span>
+            ) : view.tryouts && !view.tryouts.ready && tonight.kind !== "tryout" && tonight.state === "next" ? (
+              /* (your own clan short of four: no night starts until they're signed, so that's the next thing) */
+              <span className="hm-go">
+                <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("home.signFirst", { count: Math.max(1, view.tryouts.need - view.tryouts.signed) })}</button>
+                <small className="wk-dim">{t("home.signFirstNote", { day: dayName(tonightDay) })}</small>
               </span>
             ) : oldWaiting(c) && tonight.state === "next" ? (
               <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
@@ -118,6 +124,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
       {/* (careerux: only what has something in it: no empty boxes in week 1) */}
       <section className="wk-three">
         {feed(c).length > 0 && <ResultsFeed c={c} openTab={openTab} />}
+        {c.league?.simProblem && <SimProblemBox view={view} setView={setView} />}
         {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running) && <BotsPlaying view={view} setView={setView} openTab={openTab} />}
         {/* (scrim reputation: League's page now) */}
       </section>
@@ -304,14 +311,23 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
   const gameReady = useGameReady().ready;
   // Real time: a match night opens 15 minutes before its time
   const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
+  // (U-022: your own clan short of four: only a tryout night plays until they're signed, as the
+  // server says (career/mod.rs ready_to_start); the buttons say why instead of erroring)
+  const short = !!view.tryouts && !view.tryouts.ready && n.kind !== "tryout";
   const ways = (resume: boolean) => (
     <>
       {!gameReady && <NoGameLine />}
+      {short && (
+        <p className="career-warn wk-sm" data-need-four>
+          {t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}{" "}
+          <button type="button" className="link inline" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
+        </p>
+      )}
       <CoopTonight view={view} n={n} setView={setView} openTab={openTab} />
       <div className="wk-row wk-dact career-ways">
-        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
-        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
-        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
+        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play", resume)} />}
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
       </div>
     </>
   );
@@ -383,7 +399,8 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
             <>
               {n.note && <p className="career-warn wk-sm">{n.note}</p>}
               {closed ? <p className="career-warn wk-sm">{t("clock.opensAt", { time: when(n.at! - clock!.openEarly) })}</p> : ways(false)}
-              <p className="wk-sm wk-dim career-ways-note">{bench ? t("week2.waysNote", { speed, bench: bench.name }) : t("week2.waysNoteNoBench", { speed })}</p>
+              {/* (Match simulation Quick: Let bots play is the league report's numbers at once, no hidden server) */}
+              <p className="wk-sm wk-dim career-ways-note">{t(`week2.waysNote${view.career.league?.level === "quick" ? "Quick" : ""}${bench ? "" : "NoBench"}`, { speed, bench: bench?.name })}</p>
               {(n.kind === "scrim" || n.kind === "dryrun") && <BusyButton className="wk-btn wk-small" busy={a.declining} label={n.practice ? t("practice.callOff") : t("night.decline")} busyLabel={t("night.saving")} disabled={a.starting} onClick={a.decline} />}
             </>
           )}
@@ -415,6 +432,42 @@ function ResultsFeed({ c, openTab }: { c: CareerData; openTab?: TabProps["openTa
         <p className="wk-sm wk-dim">{t("week2.feedNone")}</p>
       )}
       {all.length > items.length && openTab && <button type="button" className="link wk-sm" onClick={() => openTab("league")}>{t("home.allResults")}</button>}
+    </div>
+  );
+}
+
+/** A league match the hidden server couldn't start (career/mod.rs start_failed): why, and the
+ *  ways on: settle it now by the league report, or play the league by the quick model from now on.
+ *  Left alone it's settled by itself after its tries, so the week never waits on it. */
+function SimProblemBox({ view, setView }: { view: View; setView?: TabProps["setView"] }) {
+  const { t } = useT("career");
+  const toast = useToast();
+  const { run, busy } = useActions();
+  const c = view.career;
+  const p = c.league?.simProblem;
+  if (!p) return null;
+  const f = gameOf(view, p.fixture, t);
+  const post = (path: string, body: Record<string, unknown>, key: string, label: string) =>
+    run(
+      key,
+      async () => {
+        const r = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/${path}`, body).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+        if (failed(r)) return toast(r.error);
+        setView?.(r);
+      },
+      label,
+    );
+  return (
+    <div className="wk-box wk-simproblem" role="alert">
+      <h2>{t("week2.simProblem.title")}</h2>
+      <p>{t("week2.simProblem.text", { match: f ? t("week2.fixtureVs", { a: clanName(c, f.a), b: clanName(c, f.b) }) : t("week2.simProblem.aMatch"), why: p.error })}</p>
+      <p className="wk-sm wk-dim">{t("week2.simProblem.tries", { tries: p.tries, max: p.max })}</p>
+      {setView && (
+        <div className="wk-row">
+          <BusyButton className="wk-go" busy={busy("sim:settle")} label={t("week2.simProblem.settle")} busyLabel={t("week2.simProblem.settling")} onClick={() => post("league", { settle: true }, "sim:settle", t("week2.simProblem.settling"))} />
+          <BusyButton className="wk-btn" busy={busy("sim:quick")} label={t("week2.simProblem.quick")} busyLabel={t("week2.simProblem.saving")} onClick={() => post("level", { level: "quick" }, "sim:quick", t("week2.simProblem.saving"))} />
+        </div>
+      )}
     </div>
   );
 }

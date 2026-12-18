@@ -25,7 +25,7 @@ const NOTES: Note[] = [
 
 /** the coach's map as halftime.rs answers it: deaths and kills in the picture's pixels, one pin */
 const MAP = {
-  ok: true, map: "de_dust2", w: 1024, h: 768, picture: "/api/tools/overview/de_dust2/preview.png?style=game&orient=north",
+  ok: true, map: "de_dust2", w: 1024, h: 768, picture: "/api/tools/overview/de_dust2/preview.png?style=game&orient=north&marks=bomb,rescue&background=black",
   dots: [
     { round: 2, t: 41.2, fell: [610, 300], at: [640, 280], ours: true, of: "nap", by: "Kevin" },
     { round: 4, t: 55, fell: [620, 310], at: [640, 290], ours: true, of: "leek", by: "Kevin" },

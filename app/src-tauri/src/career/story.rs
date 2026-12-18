@@ -237,43 +237,153 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         nudge(c, &id, 0, 1);
     }
     if night.kind == "scrim" {
-        // the star and the one who had a bad night; then the week before the match
-        if let Some(star) = bots.first() {
-            ask(c, "scrimStar", &star.id, "#clan", json!({"k": star.k, "d": star.d, "vs": vs}), &nid);
-        }
-        if let (Some(star), Some(worst)) = (bots.first(), bots.last().filter(|w| bots.len() > 1 && rating(w) < rating(bots[0]))) {
-            ask(c, "scrimWorst", &worst.id, worst.id.as_str(), json!({"k": worst.k, "d": worst.d, "star": star.name, "starId": star.id}), &nid);
+        // one question from the scrim: the star or the one who had a bad night, turn about (not
+        // the one asked after the last scrim: two nights back, a match between), from someone who
+        // hasn't just asked
+        let star = bots.first().filter(|s| !spoke_lately(c, &s.id, &nid));
+        let worst = bots.last().filter(|w| bots.len() > 1 && rating(w) < rating(bots[0]) && !spoke_lately(c, &w.id, &nid));
+        let worst_turn = asked_lately(c, "scrimStar", &nid, 2) || star.is_none();
+        match (star, worst) {
+            (_, Some(w)) if worst_turn || star.is_none() => {
+                let s = bots[0];
+                ask(c, "scrimWorst", &w.id, w.id.as_str(), json!({"k": w.k, "d": w.d, "star": s.name, "starId": s.id}), &nid);
+            }
+            (Some(s), _) if !asked_lately(c, "scrimStar", &nid, 2) => ask(c, "scrimStar", &s.id, "#clan", json!({"k": s.k, "d": s.d, "vs": vs}), &nid),
+            _ => {}
         }
         // (next up: the first match night still to play)
         let rival = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").map(|x| c.clan_name(&x.vs)).unwrap_or_default();
-        // (once a season: the phone call and the jerseys)
+        // (once a season: the phone call and the jerseys; one a night, the other on a later scrim)
         let week = c.week;
         for (id, who) in [("move", "squishy"), ("poach", "leek")] {
-            if c.player(who).is_some_and(|p| p.clan == c.clan.id) && last_asked(c, id).is_none() {
+            if room(c, &nid) > 0 && c.player(who).is_some_and(|p| p.clan == c.clan.id) && last_asked(c, id).is_none() {
                 ask(c, id, who, who, json!({"vs": rival}), &nid);
                 c.extra.entry("asked").or_insert_with(|| json!({}))[id] = json!(week);
+                break;
             }
         }
     } else {
-        if won {
-            let lead = voice(c, "celery", "lead");
-            ask(c, "afterWin", &lead, "#clan", json!({"us": us, "them": them, "vs": vs}), &nid);
+        // one question from the match, turn about: the result (a win's story from one who played
+        // and hasn't told one lately; a loss's blame only on a true count), else their best's taunt
+        let result_q: Option<(&'static str, String, Value)> = if won {
+            win_teller(c, &bots, &nid).map(|who| ("afterWin", who, json!({"us": us, "them": them, "vs": vs})))
         } else if let Some(best) = bots.first() {
-            // the one who died first most often takes the blame from the night's best
-            let blamed = bots.iter().filter(|b| b.id != best.id).max_by_key(|b| (b.od, b.d)).copied();
-            if let Some(b) = blamed {
-                let g = c.player(&b.id).map(|p| super::people::gender(p).to_string()).unwrap_or_default();
-                ask(c, "afterLoss", &best.id, "#clan", json!({"blamed": b.name, "blamedId": b.id, "od": b.od, "us": us, "them": them, "g": g}), &nid);
+            // the one who died first most often takes the blame from the night's best: only when
+            // it really happened (the quick model counts no first deaths: 0 is no story) and
+            // clearly more than anyone else
+            let others: Vec<&&Line> = bots.iter().filter(|b| b.id != best.id).collect();
+            let blamed = others.iter().max_by_key(|b| (b.od, b.d)).copied().copied();
+            let next_od = blamed.map(|b| others.iter().filter(|x| x.id != b.id).map(|x| x.od).max().unwrap_or(0));
+            match (blamed, next_od) {
+                (Some(b), Some(n)) if b.od >= 2 && b.od > n => {
+                    let g = c.player(&b.id).map(|p| super::people::gender(p).to_string()).unwrap_or_default();
+                    Some(("afterLoss", best.id.clone(), json!({"blamed": b.name, "blamedId": b.id, "od": b.od, "us": us, "them": them, "g": g})))
+                }
+                _ => None,
             }
+        } else {
+            None
+        };
+        let theirs = o.teams[1].iter().find(|l| !l.id.is_empty()).cloned();
+        let taunt_turn = asked_lately(c, "afterWin", &nid, 2) || asked_lately(c, "afterLoss", &nid, 2) || result_q.is_none();
+        match (result_q, &theirs) {
+            (_, Some(t)) if taunt_turn && !asked_lately(c, "rivalTaunt", &nid, 2) => {
+                let k = if won { "lost" } else { "won" };
+                ask(c, "rivalTaunt", &t.id, "#find-a-scrim", json!({"us": us, "them": them, "result": k, "k": t.k}), &nid);
+            }
+            (Some((id, who, a)), _) => ask(c, id, &who, "#clan", a, &nid),
+            _ => {}
         }
-        // their best in #find-a-scrim
-        if let Some(theirs) = o.teams[1].iter().find(|l| !l.id.is_empty()) {
-            let k = if won { "lost" } else { "won" };
-            ask(c, "rivalTaunt", &theirs.id, "#find-a-scrim", json!({"us": us, "them": them, "result": k, "k": theirs.k}), &nid);
-            let id = theirs.id.clone();
-            remember(c, &id, if won { "memories.lostTo" } else { "memories.beat" }, json!({"us": us, "them": them}), if won { -1 } else { 1 }, &nid);
+        // their best remembers the night either way
+        if let Some(t) = theirs {
+            remember(c, &t.id, if won { "memories.lostTo" } else { "memories.beat" }, json!({"us": us, "them": them}), if won { -1 } else { 1 }, &nid);
         }
     }
+}
+
+/// The Locker room's questions a night at most: the clan's (story.rs), the deck's (deck.rs) and
+/// the Career additions' (more.rs) together, so a night ends with a word or two, not a queue
+pub const ASKS_PER_NIGHT: usize = 2;
+
+/// How many more questions tonight may bring (`ASKS_PER_NIGHT` less those asked after it so far;
+/// tonight's are the newest): the deck asks only into it
+pub fn room(c: &Career, night: &str) -> usize {
+    ASKS_PER_NIGHT.saturating_sub(c.events.iter().rev().take_while(|e| e.night == night).count())
+}
+
+/// Tonight's questions down to `ASKS_PER_NIGHT`, the least pressing let go (finish_night calls it
+/// last): the Career additions' (more.rs: an offer, a claim, someone away; each waits on its
+/// answer) are never let go, then the once-a-season calls and the deck's urgent ones, and the
+/// small talk of the night (the star, the blame, a taunt, the deck's flavor) goes first, newest
+/// first. A question let go takes its lines with it, as if it was never asked.
+pub fn trim_asks(c: &mut Career, night: &str) {
+    let tonight: Vec<usize> = (0..c.events.len()).rev().take_while(|&i| c.events[i].night == night).collect();
+    let open: Vec<usize> = tonight.iter().copied().filter(|&i| c.events[i].answer.is_none()).collect();
+    if open.len() <= ASKS_PER_NIGHT {
+        return;
+    }
+    let rank = |e: &Event| -> u8 {
+        if super::more::ours(&e.id) {
+            3
+        } else if matches!(e.id.as_str(), "move" | "poach") || super::deck::urgent(&e.id) {
+            2
+        } else {
+            1
+        }
+    };
+    // (the least pressing, newest first: `open` is newest first)
+    let mut order = open.clone();
+    order.sort_by_key(|&i| rank(&c.events[i]));
+    let mut gone: Vec<usize> = order.into_iter().filter(|&i| rank(&c.events[i]) < 3).take(open.len() - ASKS_PER_NIGHT).collect();
+    gone.sort_unstable_by(|a, b| b.cmp(a));
+    for i in gone {
+        let e = c.events.remove(i);
+        let says = format!("{}.say.", ekey(&e.id));
+        c.messages.retain(|m| !(m.night == night && m.who == e.who && m.key.starts_with(&says)));
+    }
+}
+
+/// The questions of the last `nights` nights before tonight that had any (newest first)
+fn lately<'a>(c: &'a Career, night: &str, nights: usize) -> Vec<&'a Event> {
+    let mut seen: Vec<&str> = Vec::new();
+    let mut out = Vec::new();
+    for e in c.events.iter().rev().skip_while(|e| e.night == night) {
+        if !seen.contains(&e.night.as_str()) {
+            if seen.len() == nights {
+                break;
+            }
+            seen.push(&e.night);
+        }
+        out.push(e);
+    }
+    out
+}
+
+/// Whether that question was asked after one of the last `nights` nights
+fn asked_lately(c: &Career, id: &str, night: &str, nights: usize) -> bool {
+    lately(c, night, nights).iter().any(|e| e.id == id)
+}
+
+/// Whether someone asked something after one of the last two nights (a face that just spoke
+/// waits a night or two)
+fn spoke_lately(c: &Career, who: &str, night: &str) -> bool {
+    lately(c, night, 2).iter().any(|e| e.who == who)
+}
+
+/// Who tells a win's story ("my kid watched the last round"): the pre-made clan's dad (Celery)
+/// when he played, else one of yours who played tonight old enough to have a kid, the best of
+/// them first; never the one who told it last, and nobody when it was told after the last four
+/// nights, two weeks (a story told every win is no story)
+fn win_teller(c: &Career, bots: &[&Line], night: &str) -> Option<String> {
+    if asked_lately(c, "afterWin", night, 4) {
+        return None;
+    }
+    let last = c.events.iter().rev().find(|e| e.id == "afterWin").map(|e| e.who.clone());
+    let fits = |id: &str| Some(id) != last.as_deref() && !spoke_lately(c, id, night);
+    if bots.iter().any(|b| b.id == "celery") && c.player("celery").is_some_and(|p| p.clan == c.clan.id) && fits("celery") {
+        return Some("celery".into());
+    }
+    bots.iter().filter(|b| c.player(&b.id).is_some_and(|p| p.age >= 21)).map(|b| b.id.clone()).find(|id| fits(id))
 }
 
 /// Who says it: the pre-made clan's person when they're in your clan, else whoever of yours fits
@@ -422,20 +532,35 @@ mod tests {
         let n = c.night("scrim1").unwrap().clone();
         after_night(&mut c, &n, &outcome(7, 5));
         let ev: Vec<(&str, &str)> = c.events.iter().map(|e| (e.id.as_str(), e.who.as_str())).collect();
-        assert_eq!(ev, [("scrimStar", "leek"), ("scrimWorst", "squishy"), ("move", "squishy"), ("poach", "leek")]);
-        // the worst's line has his own deaths (Squishy 10), not someone else's
-        let worst = c.events.iter().find(|e| e.id == "scrimWorst").unwrap();
+        // (one about the scrim and one of the season's calls: two questions, not four)
+        assert_eq!(ev, [("scrimStar", "leek"), ("move", "squishy")]);
+        // the next scrim (a match between): the other one turns up: the worst, with his own deaths
+        // (Squishy 10)... once Squishy hasn't just been asked something; and the other call
+        let mut n2 = n.clone();
+        n2.id = "w1".into();
+        n2.kind = "match".into();
+        after_night(&mut c, &n2, &outcome(16, 4));
+        let mut n3 = n.clone();
+        n3.id = "s2".into();
+        after_night(&mut c, &n3, &outcome(7, 5));
+        let ev: Vec<(&str, &str)> = c.events.iter().filter(|e| e.night == "s2").map(|e| (e.id.as_str(), e.who.as_str())).collect();
+        assert_eq!(ev, [("poach", "leek")], "Squishy spoke two nights ago, Leek was the star last time: no small talk tonight");
+        let mut n4 = n.clone();
+        n4.id = "s3".into();
+        after_night(&mut c, &n4, &outcome(7, 5));
+        let worst = c.events.iter().find(|e| e.id == "scrimWorst").expect("the worst's turn");
+        assert_eq!((worst.who.as_str(), worst.night.as_str()), ("squishy", "s3"));
         assert_eq!(worst.args["d"], 10);
+        assert_eq!(worst.args["star"], "Leek");
         // everyone who played remembers the scrim with their own numbers
         let m = &c.player("celery").unwrap().memories;
         assert!(m.iter().any(|x| x.key == "memories.nightScrimWon" && x.args["d"] == 9), "{m:?}");
         assert_eq!(c.events[0].args["k"], 12);
-        assert_eq!(c.events[1].args["star"], "Leek");
         // the score in the channel, and Nap's 1v2 remembered by Nap
         assert!(c.messages.iter().any(|m| m.key == "irc.scrimWon" && m.args["us"] == 7 && m.args["vs"] == "Sauna Rush"));
         assert!(c.messages.iter().any(|m| m.key == "irc.clutched" && m.args["name"] == "Nap" && m.args["vs"] == 2));
-        assert_eq!(c.player("nap").unwrap().memories[0].key, "memories.clutched");
-        assert_eq!(waiting(&c), 4);
+        assert!(c.player("nap").unwrap().memories.iter().any(|m| m.key == "memories.clutched"));
+        assert_eq!(waiting(&c), c.events.len());
     }
 
     #[test]
@@ -443,6 +568,9 @@ mod tests {
         let mut c = new_career("c-a", "cstrike", 1);
         let n = c.night("scrim1").unwrap().clone();
         after_night(&mut c, &n, &outcome(5, 7));
+        // (the season's other call and the worst, as later scrims ask them)
+        ask(&mut c, "poach", "leek", "leek", json!({"vs": "Night Shift"}), "scrim1");
+        ask(&mut c, "scrimWorst", "squishy", "squishy", json!({"k": 3, "d": 10, "star": "Leek", "starId": "leek"}), "scrim1");
         let squishy = c.player("squishy").unwrap().feel;
         let move_at = c.events.iter().position(|e| e.id == "move").unwrap();
         answer(&mut c, move_at, 1).unwrap();
@@ -478,13 +606,60 @@ mod tests {
         after_night(&mut c, &n, &o);
         let e = c.events.iter().find(|e| e.id == "afterLoss").unwrap();
         assert_eq!((e.who.as_str(), e.args["blamed"].as_str(), e.args["od"].as_u64()), ("leek", Some("Squishy"), Some(4)));
-        let t = c.events.iter().find(|e| e.id == "rivalTaunt").unwrap();
-        assert_eq!((t.who.as_str(), t.chan.as_str(), t.args["result"].as_str()), ("lawnchair", "#find-a-scrim", Some("won")));
+        // one question a match: the rival's taunt waits for the next one; he remembers tonight anyway
+        assert!(!c.events.iter().any(|e| e.id == "rivalTaunt"));
         assert_eq!(c.player("lawnchair").unwrap().memories[0].key, "memories.beat");
-        // a win asks something else
+        let mut n2 = n.clone();
+        n2.id = "w2".into();
+        after_night(&mut c, &n2, &o);
+        let t = c.events.iter().find(|e| e.id == "rivalTaunt").unwrap();
+        assert_eq!((t.who.as_str(), t.chan.as_str(), t.args["result"].as_str(), t.night.as_str()), ("lawnchair", "#find-a-scrim", Some("won"), "w2"));
+        // the quick model counts no first deaths: nobody "died first 0 times"; the taunt instead
+        let mut c = new_career("c-q", "cstrike", 1);
+        let mut q = o.clone();
+        for l in q.teams[0].iter_mut() {
+            l.od = 0;
+        }
+        after_night(&mut c, &n, &q);
+        assert!(!c.events.iter().any(|e| e.id == "afterLoss"));
+        assert!(c.events.iter().any(|e| e.id == "rivalTaunt"));
+        // one first death more than the next isn't a story either
+        let mut c = new_career("c-q2", "cstrike", 1);
+        let mut q = o.clone();
+        for l in q.teams[0].iter_mut() {
+            l.od = if l.id == "squishy" { 2 } else if l.id == "nap" { 2 } else { 0 };
+        }
+        after_night(&mut c, &n, &q);
+        assert!(!c.events.iter().any(|e| e.id == "afterLoss"));
+        // a win asks something else: Celery's kid, once in a while, never by the same one twice running
         let mut c = new_career("c-w", "cstrike", 1);
         after_night(&mut c, &n, &outcome(16, 9));
         assert!(c.events.iter().any(|e| e.id == "afterWin" && e.who == "celery"));
+        for (k, id) in ["s2", "w2", "s3", "w3", "s4", "w4"].iter().enumerate() {
+            let mut nn = n.clone();
+            nn.id = id.to_string();
+            nn.kind = if k % 2 == 0 { "scrim".into() } else { "match".into() };
+            after_night(&mut c, &nn, &outcome(16, 9));
+        }
+        let tellers: Vec<(&str, &str)> = c.events.iter().filter(|e| e.id == "afterWin").map(|e| (e.who.as_str(), e.night.as_str())).collect();
+        assert!(tellers.len() >= 2 && tellers[1].0 != "celery", "{tellers:?}");
+        assert!(!tellers.iter().any(|t| t.1 == "w2"), "not two wins running: {tellers:?}");
+    }
+
+    /// A night's questions past the cap: the small talk goes, with its lines; an offer stays
+    #[test]
+    fn a_nights_questions_are_trimmed_to_the_cap_small_talk_first() {
+        let mut c = new_career("c-trim", "cstrike", 1);
+        c.events.clear();
+        ask(&mut c, "scrimStar", "leek", "#clan", json!({"k": 20, "d": 3, "vs": "x"}), "w1");
+        ask(&mut c, "rivalTaunt", "lawnchair", "#find-a-scrim", json!({"us": 1, "them": 2, "result": "won", "k": 3}), "w1");
+        ask(&mut c, "sponsorOffer", "ethan", "#clan", json!({"pays": 5}), "w1");
+        assert_eq!(room(&c, "w1"), 0);
+        trim_asks(&mut c, "w1");
+        let ids: Vec<&str> = c.events.iter().map(|e| e.id.as_str()).collect();
+        assert_eq!(ids, ["scrimStar", "sponsorOffer"], "the newest small talk goes first");
+        assert!(!c.messages.iter().any(|m| m.key.starts_with("events.rivalTaunt.say.")), "its lines with it");
+        assert!(c.messages.iter().any(|m| m.key.starts_with("events.scrimStar.say.")));
     }
 
     #[test]

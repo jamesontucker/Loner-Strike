@@ -531,7 +531,9 @@ fn candidates(o: &Outcome, mine: &dyn Fn(&str) -> bool, places: Places, rec: Rou
             break;
         }
     }
-    if let Some(best) = us.max_by_key(|l| (l.k as i64 * 2 - l.d as i64, l.k)).filter(|l| l.k > 0) {
+    // (only a night worth building around: more kills than deaths, and enough of them; "went 2-6"
+    // or "5-5" on a lost night is no praise)
+    if let Some(best) = us.max_by_key(|l| (l.k as i64 * 2 - l.d as i64, l.k)).filter(|l| l.k >= 5 && l.k > l.d) {
         out.push(cand("keep", "player", 0.5, "coach.keepBest", json!({"id": best.id, "name": best.name, "k": best.k, "d": best.d}), vec![], None, None, format!("{} went {}-{}", best.name, best.k, best.d)));
     }
     out
@@ -636,7 +638,7 @@ mod tests {
     fn plays_voice_leaves_careers_words_alone() {
         let ours = vec!["nap".to_string()];
         let kills: Vec<Kill> = (0..5).map(|r| kill(r, 10.0, "kevin", "nap", 999)).chain([kill(5, 10.0, "nap", "kevin", 999)]).collect();
-        let o = Outcome { kills, teams: [vec![line("nap", 1, 5, 4, 5)], vec![]], ..Default::default() };
+        let o = Outcome { kills, teams: [vec![line("nap", 1, 5, 6, 5)], vec![]], ..Default::default() };
         let none = |_: [i32; 3]| String::new();
         let career = notes(&o, &ours, &none, None);
         assert_eq!(career, notes_in(&o, &ours, &none, None, Voice::Career));
@@ -645,6 +647,21 @@ mod tests {
         let play = notes_in(&o, &ours, &none, None, Voice::Play);
         assert!(play.iter().all(|n| n.kind != "keep" && n.key.starts_with("coach.play.") && n.args.contains_key("them")), "{play:?}");
         assert_eq!(play.len(), career.len() - 1);
+    }
+
+    /// careerflow: "Working: lazer went 2-6. Build around that." after a 0:6, "5-5" on a 1-7
+    #[test]
+    fn the_nights_best_is_praised_only_for_a_night_worth_it() {
+        let ours = vec!["nap".to_string(), "leek".to_string()];
+        let none = |_: [i32; 3]| String::new();
+        let best = |k: u32, d: u32| {
+            let o = Outcome { teams: [vec![line("nap", 0, 0, k, d), line("leek", 0, 0, 1, 7)], vec![]], ..Default::default() };
+            candidates(&o, &|id: &str| ours.iter().any(|x| x == id), &none, None).into_iter().any(|c| c.note.key == "coach.keepBest")
+        };
+        assert!(!best(2, 6), "2-6 is no night to build around");
+        assert!(!best(5, 5));
+        assert!(!best(4, 1), "too few to say");
+        assert!(best(8, 5));
     }
 
     #[test]

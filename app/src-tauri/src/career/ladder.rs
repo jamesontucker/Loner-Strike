@@ -250,6 +250,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         a.push(entry_line);
     }
     c.fund += won;
+    // (the season's matches kept for the stats export under this season and year, before they
+    // move on: statsexport.rs)
+    super::statsexport::keep_season(c);
     // the season and year on
     let si = SEASONS.iter().position(|x| *x == c.season).unwrap_or(0);
     if si + 1 >= SEASONS.len() {
@@ -285,15 +288,23 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         // (the strongest of them)
         others.iter().max_by_key(|id| (super::quick::strength(&season::five(c, id)) * 10.0) as i64).cloned().unwrap_or_default()
     };
-    // a fresh calendar: the preseason scrim, then the season's weeks (the season's matches kept
-    // for the stats export first)
-    super::statsexport::keep_season(c);
+    // a fresh calendar: the season's weeks (drawn for this calendar: season.rs Draw), then the
+    // preseason scrim before them, on the map of your first match against a partner who isn't
+    // that week's opponent
     super::calendar::fresh(c);
-    let scrim = &world::NIGHTS[0];
-    let scrim_map = super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string());
-    c.nights.push(super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim.vs.into(), map: map_for(&scrim_map), maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
     let next_name = league_name_in(c, &next);
     season::start_with(c, others, &next_name, &next, &rival, map_for);
+    let scrim = &world::NIGHTS[0];
+    let first = c.nights.iter().find(|n| n.kind == "match").map(|n| (n.map.clone(), n.vs.clone()));
+    let (scrim_map, scrim_vs) = match first {
+        Some((map, vs)) if !map.is_empty() => {
+            let cal = super::calendar::calendar(c);
+            let partner = season::scrim_partner(c, cal, &vs);
+            (map, if partner.is_empty() { scrim.vs.to_string() } else { partner })
+        }
+        _ => (map_for(&super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string())), scrim.vs.to_string()),
+    };
+    c.nights.insert(0, super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim_vs, map: scrim_map, maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
     c.fund -= entry(&next);
     let key = match DIVISIONS.iter().position(|d| *d == next).cmp(&DIVISIONS.iter().position(|d| *d == div.as_str())) {
         std::cmp::Ordering::Greater => "news.promoted",
@@ -402,5 +413,86 @@ mod tests {
         // not before the season's over
         assert!(next_season(&mut c, &|m| m.to_string()).is_err());
         assert_eq!((prize("invite", "champions"), entry("invite"), prize("open", "missed")), (800, 80, 0));
+    }
+
+    /// A league week's fixtures as (week, a, b, map)
+    fn weeks(c: &Career) -> Vec<(u32, String, String, String)> {
+        c.league.as_ref().unwrap().fixtures.iter().filter(|f| f.stage == "league").map(|f| (f.week, f.a.clone(), f.b.clone(), f.map.clone())).collect()
+    }
+
+    /// The careerflow walkthrough: season 2 was season 1 again (the same 28 fixtures on the same
+    /// maps, the same first scrim), its stats export called season 1 by season 2's name, and the
+    /// first-week guide came back
+    #[test]
+    fn a_new_season_draws_its_own_weeks_keeps_its_stats_named_and_the_first_week_stays_behind() {
+        let mut c = super::super::new_career("c-flow", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        // the first calendar is the authored one: you first, the pool in order
+        let clans = c.league.as_ref().unwrap().clans.clone();
+        let mut authored = league::round_robin(&clans);
+        league::balance_home(&mut authored);
+        let authored: Vec<(String, String)> = authored.into_iter().flatten().collect();
+        let s1 = weeks(&c);
+        assert_eq!(s1.iter().map(|f| (f.1.clone(), f.2.clone())).collect::<Vec<_>>(), authored);
+        // (fair at home and away from the first season on)
+        for a in &clans {
+            let home = s1.iter().filter(|f| &f.1 == a).count();
+            assert!((3..=4).contains(&home), "season 1, {a}: {home} home weeks");
+        }
+        let pool = super::super::era::pool_of(&c);
+        assert_eq!(s1.iter().find(|f| f.0 == 1).unwrap().3, pool[0]);
+        let scrim1 = (c.nights[0].map.clone(), c.nights[0].vs.clone());
+        assert!(!super::super::calendar::first_week_done(&c), "a new career: the guide's first week");
+        let (season, year) = (c.season.clone(), c.year);
+        // a match of the season with a result, for the stats export
+        let w1 = c.nights.iter().find(|n| n.kind == "match").unwrap().id.clone();
+        c.night_mut(&w1).unwrap().result = Some(super::super::save::Outcome { score: [16, 4], map: "de_dust2".into(), ..Default::default() });
+        finish(&mut c, 5, 16);
+        assert!(super::super::calendar::first_week_done(&c));
+        next_season(&mut c, &|m| m.to_string()).unwrap();
+        assert_ne!(c.season, season);
+        // the first week is behind the career: a new season's calendar has nothing played, the
+        // guide still doesn't come back (calendar 2, and the season in the history)
+        assert!(c.nights.iter().all(|n| n.state != "done"));
+        assert!(super::super::calendar::first_week_done(&c), "the first-week guide is once a career");
+        // the stats export keeps the season under its own name
+        let kept = c.extra["statsSeasons"].as_array().unwrap();
+        assert_eq!(kept.len(), 1);
+        assert_eq!((kept[0]["season"].as_str().unwrap(), kept[0]["year"].as_u64().unwrap() as u32), (season.as_str(), year), "kept under the season it was");
+        assert_eq!(kept[0]["matches"].as_array().unwrap().len(), 1);
+        // a fresh draw: other pairings week to week, the pool's maps in another order
+        let s2 = weeks(&c);
+        assert_eq!(s2.len(), s1.len(), "every clan still plays every other once");
+        assert_ne!(s1, s2, "season 2 isn't season 1 again");
+        let by_week = |s: &[(u32, String, String, String)]| (1..=7).map(|w| s.iter().find(|f| f.0 == w).unwrap().3.clone()).collect::<Vec<_>>();
+        let (m1, m2) = (by_week(&s1), by_week(&s2));
+        assert_ne!(m1, m2, "the maps come in another order");
+        let me = c.clan.id.clone();
+        let mine = |s: &[(u32, String, String, String)]| s.iter().filter(|f| f.1 == me || f.2 == me).map(|f| if f.1 == me { f.2.clone() } else { f.1.clone() }).collect::<Vec<_>>();
+        assert_ne!(mine(&s1), mine(&s2), "your opponents come in another order");
+        // still a round robin, fair at home and away: everyone meets everyone once, 3 or 4 home weeks
+        let s = c.league.as_ref().unwrap();
+        for a in &s.clans {
+            let met: std::collections::BTreeSet<&String> = s2.iter().filter(|f| &f.1 == a || &f.2 == a).map(|f| if &f.1 == a { &f.2 } else { &f.1 }).collect();
+            assert_eq!(met.len(), s.clans.len() - 1, "{a} meets everyone");
+            let home = s2.iter().filter(|f| &f.1 == a).count();
+            assert!((3..=4).contains(&home), "{a}: {home} home weeks");
+        }
+        // the preseason scrim is on your first match's map, against someone who isn't its opponent
+        let first = c.nights.iter().find(|n| n.kind == "match").unwrap().clone();
+        assert_eq!(c.nights[0].id, "scrim1");
+        assert_eq!(c.nights[0].map, first.map);
+        assert_ne!(c.nights[0].vs, first.vs);
+        assert_ne!((c.nights[0].map.clone(), c.nights[0].vs.clone()), scrim1, "not the same first scrim");
+        // the same save draws the same season (a reload doesn't reshuffle it)
+        let d1 = season::Draw::of(&c);
+        let d2 = season::Draw::of(&c.clone());
+        assert_eq!((d1.order(&s.clans), d1.maps(8, false), d1.flip), (d2.order(&s.clans), d2.maps(8, false), d2.flip));
+        // and the next season another again
+        let s2c = c.clone();
+        let mut c3 = s2c;
+        finish(&mut c3, 5, 16);
+        next_season(&mut c3, &|m| m.to_string()).unwrap();
+        assert_ne!(weeks(&c3), s2);
     }
 }

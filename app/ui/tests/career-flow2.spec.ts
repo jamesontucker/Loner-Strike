@@ -3,8 +3,8 @@
 // result's "What it changed" in one line per shared memory, Why you lost's note markers, the
 // League road's eighth week and the stages played without you, the region's league in the
 // texts, Rival skill and storage numbers that match, the fund's ledger, the Locker room after
-// your season ended, a "sits out" with nobody on the bench, the watch page outside Get ready,
-// the takeover preview's seed. Every request faked (bots.config.ts).
+// your season ended, a "sits out" with nobody on the bench, the takeover preview's seed (the
+// watch page outside Get ready is B8's: r4b8-120). Every request faked (bots.config.ts).
 // LS_SHOTS=<folder>: a picture of each.
 import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
@@ -210,20 +210,6 @@ test("the Locker room after your season ended says next season; sitting out with
   await expect(ans).not.toContainText("sunday");
   await expect(ans.locator('[data-choice="1"]')).toContainText("Nobody's on the bench, so");
   await shot(page, "locker-off");
-  expect(errors).toEqual([]);
-});
-
-test("watching another clan's match: no Get ready steps above it (C-017)", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem("ls.career.tab", "night");
-    sessionStorage.setItem("ls.career.pick", JSON.stringify({ tab: "night", night: "match:0:m-x", at: Date.now() }));
-  });
-  const v = fixture("league");
-  const f = fake(v);
-  const { errors } = await open(page, { section: "career", handle: f.handle });
-  await expect(page.locator(".career[data-tab='night']")).toBeVisible();
-  await expect(page.locator(".hm-rail")).toHaveCount(0);
-  await shot(page, "watch-other");
   expect(errors).toEqual([]);
 });
 

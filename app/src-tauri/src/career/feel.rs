@@ -821,7 +821,7 @@ pub fn bomb_sites(g: &crate::game::Game, map: &str) -> Vec<(String, [f32; 3])> {
     let Some(mf) = crate::tools::mapinfo::locate(g, map) else { return vec![] };
     let Ok(bsp) = Bsp::open(&mf.bsp, false) else { return vec![] };
     let ents = entities::parse(&bsp.entities);
-    crate::tools::overview::find_marks(&bsp, &ents)
+    crate::tools::overview::find_marks(map, &bsp, &ents)
         .into_iter()
         .filter(|m| m.kind == "bomb")
         .filter_map(|m| Some((m.label?, [(m.lo[0] + m.hi[0]) / 2.0, (m.lo[1] + m.hi[1]) / 2.0, (m.lo[2] + m.hi[2]) / 2.0])))

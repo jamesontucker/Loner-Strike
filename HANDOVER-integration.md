@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
+**careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
+"Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
+drop careerflow2's `watching` ref and `watchesOther`.
+
 ## INSTALLED 2026-12-18 00:58-01:02 on the PC: **feat14-120 e28ffd577** (the 2.0 features install), package exe **DA6271730131**, brain **ls-120feat14 131ede29 = 9AA193FE90D4** (game + tester)
 - Rollback: **F:\ls-dev\rollback-c13e.ps1** -> cut13-120 e0689ad1d (exe DDE8DFC8D8F8, brain 6539249A7A31, Full v6; app from F:\ls-dev\keep-c13-e0689ad1d;
   Career saves put back after "yes" / -Yes): -DryRun passes, lists 1 Career save (c-20798-1) in the backup and now, people.ini back with the
@@ -14,7 +19,67 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 - Gates: incremental run on e6eb35a51 (above) + planfix: selftest 1258/0; **voice gate g10** (DA6271730131's plugins, gm_botchat 0C81BD51D49A,
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
+  streams" passes on the Mac (2/2). Linux brain gates (release): pass (the ls_outpost dip, c12 9/10/10 vs feat14 8/8/8, was noise: 8 pairs on the bench, feat14 76 waves vs 461e2e94 70).
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
+## careerflow-120 (Career flow fixes from the season walkthrough, 2026-12-18 02:05-03:15): ready to merge, nothing installed or pushed
+Branch **careerflow-120** off feat14-120 6f410704f (worktree ~/loner-strike-careerflow), code commit **7e219caea**. CAREER-FLOW.md
+C-001..C-006, C-009..C-011, C-013, C-014 (+ from careerflow2's list, already done here: C-008 keepBest, C-017 text, C-025 three bullets).
+- **C-001 guide once a career:** view `firstWeekDone` (calendar.rs first_week_done: calendar > 1, a season in the history, or a match
+  played); home.tsx useGuide ends on it, not on this calendar's nights. Older saves count from history/calendar. Help's "Show the guide
+  again" now really brings it back (localStorage ls.career.guide.again: runs on its Next buttons). **C-014:** a step done stays done (a
+  later one done fills the earlier ones, written to the done flags), so new questions after night 1 never relock step 2. **C-013:** own
+  clan short of four: step 1 is "Sign your clan" (Open Tryouts), Home's Next up says "Sign N players first" (no Play it); the Locker
+  room step says "Look round the Locker room" when nobody is waiting (guide.steps.tryouts / lockerQuiet).
+- **C-004 stats label:** ladder.rs next_season keeps the stats (statsexport::keep_season) before the season and year move on. The other
+  writers in next_season were already before it (pin/archive/history/past).
+- **C-003 season draw:** season.rs `Draw` (seeded by the career seed and the calendar number; calendar 1 stays the authored season):
+  the clans' round-robin order (yours first), a normal season's map order (short seasons keep their per-season slot offset), and a
+  coin for home/away; the positional week uses the same draw. **Home/away made fair for every season** (league::balance_home: the
+  circle method left a clan 6 home weeks and another 0; now 3 or 4 each). The preseason scrim of a new season: your first match's map
+  against a partner who isn't that week's opponent (season::scrim_partner by calendar).
+- **C-002 rest night:** `Career::next_playable` (never a rest night): the view's `next` (lineup/Get ready) and `scout` use it;
+  missing_map skips rest nights (so Play/Skip on one gets "A rest night isn't played..." instead of the blank-map dialog). UI:
+  MatchNight falls back to nextReal (also when the picked night is a rest night), isNext = nextReal (Real time: the first not done);
+  GetReadyRail and the result's "Next up" use nextReal.
+- **C-005 site letters:** overview.rs find_marks(map, ...) letters bomb sites by the brain's map knowledge (KNOWN_SITES: the retake
+  table's site middles from the era demos + the era plans' named sites, 3D nearest within 900u) for dust2, inferno, nuke, train,
+  cbble, tuscan, mirage, prodigy, piranesi; else the targets' own names (tgt_a, bomb_b, targetb, a_crates, cratesa, target01, bomb2);
+  else map order among the letters left (same target name = one site: prodigy's A is 3 zones). Mark.sure (serde skip);
+  playbook::places groups zones per letter and uses the nav's BombsiteA/B only when the letters are order-only (the CZ navs swap
+  inferno's and train's). Live map picture cache look n1 -> n2 (redrawn once).
+- **C-006 coach map:** coach_options = the live map's look (black, bomb+rescue marks, north); halftime.rs asks preview.png with
+  overview::COACH_QUERY.
+- **C-011 hidden-server start errors:** tick_season's start error / no files -> mod.rs start_failed: the fixture's note and a try (once
+  a minute), league.extra simProblem {fixture, error, at, tries, max}; at MAX_TRIES settled by the league report (journal). A failed run
+  shows the same. Week page: "A league match couldn't start" box (role alert) with Settle it now (POST /league {settle: true}, new,
+  CHANGES route already) and Use Quick for the league (/level quick clears it). MCP /api/career text says settle.
+- **C-009/C-010 Locker room:** story.rs after_night: one question after a scrim (star or worst, turn about two nights back, nobody who
+  just spoke) plus at most one once-a-season call; one after a match (afterWin told by Celery or a 21+ player who played, never the last
+  teller, not within 4 nights; afterLoss only when the blamed died first >= 2 times and more than anyone else; else their taunt, not
+  two matches running). Cap ASKS_PER_NIGHT = 2: the deck asks only into the room left; story::trim_asks (finish_night's last step) lets
+  the least pressing go with their lines (more.rs offers/claims never). Changes are only in those functions + new helpers.
+- **Also:** coach keepBest only for k >= 5 and k > d (C-008); "N of M planned grenades thrown" (the brain counts thrown vs called off,
+  C-025); tryouts reopen with four signed says the bench room (C-025); Quick level's Let bots play note (C-025); bots-only warmup text
+  on another clan's match (C-017 text; the Get ready rail over it is still there: careerflow2).
+- **Tests (PC S:\ls-agents\cflowfix, slot1, -j 2, below normal, target seeded from integration target-base13):** career:: **328 passed**
+  (new: ladder a_new_season_draws..., mod a_rest_night_is_never..., a_league_match_that_cant_start..., a_season_of_nights_asks...;
+  story trim + rotation; coach the_nights_best...); tools::overview incl. bomb_sites_are_lettered... and the_coach_map...;
+  mcp_route_coverage ok; **full cargo 2341 passed / 5 failed = the 5 known** (on c532acd52; the tip adds one UI line).
+  Playwright career-flow.spec (new, 7: guide once a career / Help again, own clan Tryouts step + Home sign first, rest night Play,
+  stuck league match with Settling...): **all career*.spec Chromium large+small 474/474** (c532acd52);
+  on the tip 7e219caea career-flow + career-ux + career-coach **Chromium large+small 48/48, WebKit 24/24**. tsc 0. Shots ~/loner-strike-bench/careerflow/shots.
+- **Real path (PC, serve_updates_dev on 127.0.0.1:8517, own app folder S:\ls-agents\cflowfix\appdir, small game copy):** new career
+  (Quick), every night by Let bots play to the semi: 1-2 questions every night, no zero blame, afterWin by celery then ethan; Start next
+  season: firstWeekDone true, **0 of 28 fixtures the same**, scrim1 sr -> i4; stats export: all 17 matches / 170 player rows / 337
+  rounds "Spring 2004" (seasons: Spring + Summer); season 2 to its rest night r2, app closed and opened: view.next s2, skip on r2 ->
+  "A rest night isn't played...". Coach and live de_dust2 pictures: black, B on the tunnels side, A on long A.
+  ~/loner-strike-bench/careerflow/real.
+- **Merge notes:** touches career/{mod,story,deck,more,ladder,season,league,calendar,save,coach,tryouts,halftime,live,knows,feel,
+  playbook}.rs, tools/{overview,callouts,tacticsmap}.rs, practice/mapfill.rs, mcp/routes.rs (/api/career text), ui career
+  {home,Week,MatchNight,ResultPage,types}.tsx/ts, live/WatchMatch.tsx, week.css, en career.json + server.json, tests career-flow
+  (new) + career-coach (picture URL). find_marks and Scene::build take the map's name now.
+- **Open:** the Get ready rail over another clan's watch page (C-017's second half) left to careerflow2.
+
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
@@ -4491,3 +4556,29 @@ Supersedes the zpclimb entry above where they differ. Notes: docs/notes/Tactics.
   still ice 3.6% -> 2.9%, deko2 2.5% -> 4.5%, silent_hill 3.7% -> 14.7% (ls30 zombies under human bots now camping its raised
   spots - ls30 can't climb); rounds human bots held deko2 6/13 -> 15/16, silent_hill 4/11 -> 6/9. 1.1.0's downloader: 64 MB cap,
   60 s per file (deko2's 13 MB needs ~2 Mbit/s).
+
+- **r4b8-120 (round 4, B8 Career: Home and the guide; agent r4b8, 2026-12-18)** off feat14-120 6f410704f, worktree ~/loner-strike-r4b8.
+  UI only (no Rust, no cargo). Coordinated with careerflow-120 (C-001/C-013/C-014 in home.tsx), no overlapping hunks.
+  - **U-018 (Decision, owner's call: drop the rail):** Career.tsx keeps the night the match night page was opened for
+    (`nightPick`, taken from weekKit `picked("night")` in `go`, since a pick goes stale after 5 s). Another clan's match
+    ("match:...", Watch live) is `watching`: no Get ready rail, no Get ready start, trail "Clan › League › Watching"
+    (new key career `menu.watching`), the sidebar lights League. MatchNightPage is keyed by the pick, so a new Watch live or
+    Get ready from that page remounts it on the right night.
+  - **U-022 (rest of it; the guide's Tryouts step and Week's "Sign N first" are careerflow's C-013):** home.tsx `mate()` falls
+    back to a #findclan candidate, then the clan tag, so the guide never shows an empty "<>". Week.tsx Tonight and
+    MatchNight.tsx: while tryouts aren't ready and the night isn't a tryout, Play it / Watch / Let bots play are disabled with
+    the reason (career `night.needFour_one/_other`) and an Open Tryouts link/button (`night.openTryouts`), as the server's
+    ready_to_start refuses them. No NeedsYou row: careerflow's Next up branch already says it on Home (would repeat).
+  - **U-064:** week.css: the two fives share the stage width (grid tracks up to 112 px, clamp gap, 12 px inline padding),
+    portraits fill their track at aspect-ratio 1; the fixed 80 px (1180 query) and 32 px (phone) overrides are gone.
+  - **U-020 / U-060:** same root cause as careerflow's C-001 / C-014; left to careerflow-120 (it also took the GuideBar lock
+    `!x.done && i > g.at` leftover).
+  - Tests (PC, S:\ls-agents\r4b8, Edge for Chromium + WebKit from F:\ls-dev\pw-wk, headless, Vite only): tsc 0;
+    new tests/career-home-r4.spec.ts 18/18 (large, small, webkit: own clan nobody signed; all ten portraits inside the stage
+    at 1440/1180/1024/820; watching under League with no rail, still so after the pick went stale). Screenshots looked at.
+    Regression (Edge large+small): career, career-ux, career-week, career-live, career-rooms, career-coach, career-team 228/228.
+    On the merge with feat14 6716309bc (careerflow in; clean merge): tsc 0, career-home-r4 18/18 incl. WebKit.
+  - **Merge note:** careerflow2-120 (WIP, another agent) also drops the rail for "match:" in Career.tsx (ref + watchesOther)
+    and conflicts textually with this branch there. Keep this branch's version (state set in `go`, trail, menu, key) and
+    careerflow2's careers-side query invalidation; drop its `watching` ref / `watchesOther`.
+  - PC scratch S:\ls-agents\r4b8 deleted; nothing of mine running; no slot held (no cargo).

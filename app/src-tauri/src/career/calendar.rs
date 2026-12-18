@@ -23,6 +23,14 @@ pub fn calendar(c: &Career) -> u32 {
     c.extra.get(KEY).and_then(Value::as_u64).map(|n| n as u32).unwrap_or_else(|| super::ladder::history(c).len() as u32 + 1).max(1)
 }
 
+/// Whether the career's first week is behind it: a match night played in this calendar, or any
+/// season or calendar before this one. The first-week guide runs once a career, not once a
+/// season (a new season's fresh calendar has nothing played yet); older saves count from their
+/// history and calendar number, so a career that already finished a season never sees it again.
+pub fn first_week_done(c: &Career) -> bool {
+    calendar(c) > 1 || !super::ladder::history(c).is_empty() || c.nights.iter().any(|n| n.kind == "match" && n.state == "done")
+}
+
 /// The calendar's number written down (before anything changes what an older save's is counted from)
 pub fn pin(c: &mut Career) {
     if c.extra.get(KEY).is_none() {

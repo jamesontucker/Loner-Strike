@@ -9,8 +9,9 @@
 //! - **What it changes in the game**: the night's maps/career.knows (bot, plan, level) for the brain
 //!   (bot_ls_knows): a plan less known throws further off, waits less at its meetings and keeps its
 //!   timed waits less exactly (regamedll career-plans).
-//! - **The record**: each round your side's meetings made and missed, throws and misses (gm_scrim's
-//!   "rec"), shown per plan after a night.
+//! - **The record**: each round your side's meetings made and missed, the plan's grenades thrown and
+//!   the ones called off (a fight came first; gm_scrim's "rec": the brain counts each grenade once,
+//!   as one or the other), shown per plan after a night.
 
 use super::save::{Career, Night, Outcome, Round};
 use serde_json::{json, Value};
