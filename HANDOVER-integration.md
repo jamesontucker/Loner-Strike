@@ -10,6 +10,8 @@ drop careerflow2's `watching` ref and `watchesOther`.
 **After careerflow2 merges (from r4b9):** MatchNight.tsx's sys line `rulesLine(n)` (about line 124) becomes `rulesLine(n, c)`.
 **Gates (from r4b12):** add `python3 scripts/i18n-keys-check.py` to the i18n checks; run editor-compile-101, community-maps, coverage-map, parity.
 **From r4b16:** `i18n-rust --check` already fails on feat14 for the career region keys (pre-existing; check and fix in the gate run).
+**Also coming: zpjoin-120** (~06:45): ZP 4.3 / ZE never infect in a round players or bots joined mid-way (smoke run); plugin fix, maybe
+gamemodes glue; brain change, if any, with ls-120r4zp. The final gates wait for it unless it's later than ~07:00.
 ## r4b1-120 (review 4 batch 1 agent, 2026-12-18 02:55-04:00): ready to merge, nothing installed or pushed
 Branch **r4b1-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b1), code commit **7e9a0a8a2**. UI only (no cargo,
 no plugins). REVIEW-2.0-r4.md B1: U-001, U-004, U-006, U-010, U-011, U-047, U-050, U-080.
