@@ -338,6 +338,10 @@ pub struct Mark {
     pub lo: [f32; 3],
     pub hi: [f32; 3],
     pub label: Option<String>,
+    /// a bomb site's letter is the one people call it by (the map knowledge, or the map's own
+    /// target names), not just its place in the map's entity order
+    #[serde(skip)]
+    pub sure: bool,
 }
 
 pub struct Scene {
@@ -367,11 +371,110 @@ fn skip_entity(e: &Entity) -> bool {
     c.starts_with("trigger_") || c == "func_ladder" || c == "func_escapezone" || ZONES.iter().any(|z| z.0 == c) || invisible
 }
 
-/// The zones and spots worth marking: bomb sites (A, B... in the game's order), buy zones
-/// (by team), rescue zones, VIP escape, spawns, hostages.
-pub(crate) fn find_marks(bsp: &Bsp, ents: &[Entity]) -> Vec<Mark> {
+/// The stock maps' bomb sites as people call them, from real rounds: the bot brain's map
+/// knowledge (regamedll cs_bot_ls_retake_data.h, the site middles of the era demos' plants) and
+/// the era plans' named sites (tools/tactics/era: where "... A" plans plant). The map's entity
+/// order isn't it (dust2 lists B first), and neither are the Condition Zero navs' place names on
+/// every map (inferno's and train's BombsiteA is the site everyone calls B). (map, letter, middle)
+const KNOWN_SITES: &[(&str, char, [f32; 3])] = &[
+    ("de_dust2", 'A', [1104.0, 2525.0, 123.0]),
+    ("de_dust2", 'B', [-1406.0, 2585.0, 50.0]),
+    ("de_inferno", 'A', [2027.0, 255.0, 189.0]),
+    ("de_inferno", 'B', [310.0, 2837.0, 191.0]),
+    ("de_nuke", 'A', [728.0, -833.0, -392.0]),
+    ("de_nuke", 'B', [630.0, -912.0, -742.0]),
+    ("de_train", 'A', [1135.0, -153.0, -205.0]),
+    ("de_train", 'B', [-64.0, -1284.0, -342.0]),
+    ("de_cbble", 'A', [-2700.0, -1660.0, 78.0]),
+    ("de_cbble", 'B', [1009.0, -1021.0, -98.0]),
+    ("de_tuscan", 'A', [547.0, -322.0, 224.0]),
+    ("de_tuscan", 'B', [-1913.0, -474.0, 272.0]),
+    ("de_mirage", 'A', [-700.0, -1170.0, 0.0]),
+    ("de_mirage", 'B', [-2300.0, 1290.0, 0.0]),
+    ("de_prodigy", 'A', [1968.0, -200.0, -416.0]),
+    ("de_prodigy", 'B', [1660.0, -1300.0, -480.0]),
+    ("de_piranesi", 'A', [-225.0, -650.0, 96.0]),
+    ("de_piranesi", 'B', [-1728.0, 2400.0, 224.0]),
+];
+
+/// The letter the map knowledge gives a site with this middle (3D: nuke's two sites are one above
+/// the other), when it's one of the known maps' and near a known site
+fn known_site(map: &str, mid: [f32; 3]) -> Option<char> {
+    let map = map.to_ascii_lowercase();
+    let d = |p: [f32; 3]| ((p[0] - mid[0]).powi(2) + (p[1] - mid[1]).powi(2) + (p[2] - mid[2]).powi(2)).sqrt();
+    KNOWN_SITES.iter().filter(|k| k.0 == map).map(|k| (k.1, d(k.2))).filter(|k| k.1 < 900.0).min_by(|a, b| a.1.total_cmp(&b.1)).map(|k| k.0)
+}
+
+/// The letter a bomb target's own name gives it: "tgt_a", "bomb_b", "targetb", "cratesa",
+/// "a_crates", "BombsiteA" (a letter after a separator or a site word, or before a separator),
+/// else "target01", "bomb2" (a digit: 1 is A). None for names that say nothing ("bomb", "pot").
+fn named_site(name: &str) -> Option<char> {
+    let n = name.trim().to_ascii_lowercase();
+    if n.is_empty() {
+        return None;
+    }
+    let letter = |c: char| matches!(c, 'a'..='c').then(|| c.to_ascii_uppercase());
+    let b = n.as_bytes();
+    // (a letter at the end, after a separator or a site word)
+    if let Some(last) = n.chars().last() {
+        let head = &n[..n.len() - last.len_utf8()];
+        let after_sep = head.ends_with(['_', '-', ' ', '.']);
+        let after_word = ["site", "target", "tgt", "bomb", "crates", "zone", "spot", "plant"].iter().any(|w| head.ends_with(w));
+        if after_sep || after_word {
+            if let Some(l) = letter(last) {
+                return Some(l);
+            }
+        }
+    }
+    // (a letter at the start, before a separator: "a_crates")
+    if b.len() > 2 && matches!(b[1], b'_' | b'-' | b' ') {
+        if let Some(l) = letter(b[0] as char) {
+            return Some(l);
+        }
+    }
+    // (a number at the end, after a site word: "target01", "bomb2")
+    let digits = n.trim_end_matches(|c: char| c.is_ascii_digit()).trim_end_matches(['_', '-']);
+    let number = n[digits.len()..].trim_start_matches(['_', '-']);
+    if !number.is_empty() && number.bytes().all(|c| c.is_ascii_digit()) && ["site", "target", "tgt", "bomb", "zone", "spot"].iter().any(|w| digits.ends_with(w)) {
+        if let Ok(k @ 1..=3) = number.parse::<u8>() {
+            return Some((b'A' + k - 1) as char);
+        }
+    }
+    None
+}
+
+/// The bomb sites' letters (`label`, `sure`): the map knowledge for a known map, else the
+/// targets' own names, else the map's order among the letters left (zones with the same target
+/// name are one site: prodigy's A is three)
+fn letter_sites(map: &str, ents: &[(Mark, String)]) -> Vec<(String, bool)> {
+    let mid = |m: &Mark| [(m.lo[0] + m.hi[0]) / 2.0, (m.lo[1] + m.hi[1]) / 2.0, (m.lo[2] + m.hi[2]) / 2.0];
+    let mut out: Vec<Option<(char, bool)>> = ents.iter().map(|(m, name)| known_site(map, mid(m)).or_else(|| named_site(name)).map(|l| (l, true))).collect();
+    let mut used: Vec<char> = out.iter().flatten().map(|x| x.0).collect();
+    let mut groups: Vec<(String, char)> = Vec::new();
+    for (i, (_, name)) in ents.iter().enumerate() {
+        if out[i].is_some() {
+            continue;
+        }
+        let shared = (!name.is_empty()).then(|| groups.iter().find(|g| g.0 == *name).map(|g| g.1)).flatten();
+        let l = shared.unwrap_or_else(|| {
+            let l = ('A'..='Z').find(|c| !used.contains(c)).unwrap_or('Z');
+            used.push(l);
+            if !name.is_empty() {
+                groups.push((name.clone(), l));
+            }
+            l
+        });
+        out[i] = Some((l, false));
+    }
+    out.into_iter().map(|x| x.map(|(l, sure)| (l.to_string(), sure)).unwrap_or_default()).collect()
+}
+
+/// The zones and spots worth marking: bomb sites (A, B... as people call them: `letter_sites`),
+/// buy zones (by team), rescue zones, VIP escape, spawns, hostages. `map` is the map's name.
+pub(crate) fn find_marks(map: &str, bsp: &Bsp, ents: &[Entity]) -> Vec<Mark> {
     let mut out = Vec::new();
-    let mut sites = 0u8;
+    // (the bomb sites' marks, and each one's target name, lettered once they're all known)
+    let mut sites: Vec<(usize, String)> = Vec::new();
     for e in ents {
         let c = e.classname();
         if let Some((_, kind)) = ZONES.iter().find(|z| z.0 == c) {
@@ -385,8 +488,9 @@ pub(crate) fn find_marks(bsp: &Bsp, ents: &[Entity]) -> Vec<Mark> {
             };
             let label = match *kind {
                 "bomb" => {
-                    sites += 1;
-                    Some(((b'A' + sites - 1).min(b'Z') as char).to_string())
+                    let name = e.get("targetname").filter(|n| !n.trim().is_empty()).or_else(|| e.get("target")).unwrap_or("").trim().to_string();
+                    sites.push((out.len(), name));
+                    None
                 }
                 "buy" => match e.get("team").map(str::trim) {
                     Some("1") => Some("T".into()),
@@ -395,7 +499,7 @@ pub(crate) fn find_marks(bsp: &Bsp, ents: &[Entity]) -> Vec<Mark> {
                 },
                 _ => None,
             };
-            out.push(Mark { kind, lo, hi, label });
+            out.push(Mark { kind, lo, hi, label, sure: false });
             continue;
         }
         let kind = match c {
@@ -406,8 +510,13 @@ pub(crate) fn find_marks(bsp: &Bsp, ents: &[Entity]) -> Vec<Mark> {
             _ => continue,
         };
         if let Some(o) = e.origin() {
-            out.push(Mark { kind, lo: o, hi: o, label: None });
+            out.push(Mark { kind, lo: o, hi: o, label: None, sure: false });
         }
+    }
+    let named: Vec<(Mark, String)> = sites.iter().map(|(i, n)| (out[*i].clone(), n.clone())).collect();
+    for ((i, _), (label, sure)) in sites.iter().zip(letter_sites(map, &named)) {
+        out[*i].label = Some(label);
+        out[*i].sure = sure;
     }
     out
 }
@@ -505,7 +614,7 @@ impl<'a> NavGrid<'a> {
 
 impl Scene {
     /// Everything needed to draw a map, read once (the BSP, its floors, textures, marks).
-    pub fn build(bsp: Bsp, wads: &wad::WadSet, nav: Option<&nav::Nav>) -> Scene {
+    pub fn build(map: &str, bsp: Bsp, wads: &wad::WadSet, nav: Option<&nav::Nav>) -> Scene {
         let ents = entities::parse(&bsp.entities);
         let grid = nav.map(|n| NavGrid::new(&n.areas));
         // which entity owns each brush model; world is model 0
@@ -583,7 +692,7 @@ impl Scene {
                 rec.and_then(|r| wad::decode_miptex(&r, &mt.name).ok()).map(|rgba| make_tex(&rgba))
             })
             .collect();
-        let marks = find_marks(&bsp, &ents);
+        let marks = find_marks(map, &bsp, &ents);
         let used: Vec<&Poly> = polys.iter().filter(|p| p.on_nav).collect();
         let zlo = used.iter().map(|p| p.zlo).fold(f32::MAX, f32::min);
         let zhi = used.iter().map(|p| p.zhi).fold(f32::MIN, f32::max);
@@ -1159,7 +1268,7 @@ fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
     let wads = m.wads(&Finder::default(), &entities::wad_list(&ents));
     // a nav for another version of the map would leave out the wrong floors
     let nav = nav_path.and_then(|p| crate::caps::read_file(&p, "nav", nav::MAX_NAV).ok()).and_then(|b| nav::Nav::parse(&b).ok()).filter(|n| n.bsp_size == 0 || n.bsp_size as u64 == stamp.size); // [Caps]
-    let scene = Arc::new(Scene::build(bsp, &wads, nav.as_ref()));
+    let scene = Arc::new(Scene::build(&m.name, bsp, &wads, nav.as_ref()));
     let mut list = memo.lock().unwrap_or_else(|e| e.into_inner());
     list.push(Memo { bsp: m.bsp.clone(), stamp, nav_stamp, scene: scene.clone(), at: Instant::now() });
     if list.len() > 2 {
@@ -1243,11 +1352,16 @@ fn info(m: &MapFile, game: &crate::game::Game) -> Result<Value, Fail> {
     }))
 }
 
-/// The settings the Career coach's map draws with (career/halftime.rs): the game's look, north up
-/// (the page asks preview.png with the same: `style=game&orient=north`)
+/// The settings the Career coach's map draws with (career/halftime.rs): the live map's look
+/// (`live_picture`: the game's look, north up, the bomb sites and rescue zones marked, black
+/// around it, not the stock overviews' chroma-key green); the page asks preview.png with
+/// `COACH_QUERY`, the same settings
 pub fn coach_options() -> Options {
-    Options { orient: Orient::NorthUp, ..Options::default() }
+    Options { marks: "bomb,rescue".into(), orient: Orient::NorthUp, background: Background::Black, ..Options::default() }
 }
+
+/// `coach_options` as preview.png's query
+pub const COACH_QUERY: &str = "style=game&orient=north&marks=bomb,rescue&background=black";
 
 /// The frame a picture of a map drawn with `o` uses, to put world points on it (`Frame::to_pixel`)
 pub fn frame_for(m: &MapFile, o: &Options) -> Result<Frame, String> {
@@ -1434,7 +1548,7 @@ mod tests {
         assert!(wads.missing().is_empty(), "WADs not found: {:?}", wads.missing());
         let nav_bytes = std::fs::read(bsp_path.with_extension("nav")).ok();
         let nav = nav_bytes.as_deref().and_then(|b| nav::Nav::parse(b).ok());
-        let scene = Scene::build(bsp, &wads, nav.as_ref());
+        let scene = Scene::build(&name, bsp, &wads, nav.as_ref());
         let o = Options::default();
         let fr = scene.frame(&o);
         let rgb = render(&scene, &fr, &o);
@@ -1529,10 +1643,62 @@ mod tests {
         assert_eq!(img.get_pixel(300, 700).0, [44, 188, 0]);
     }
 
+    /// careerflow: on de_dust2 the live map's "A" sat on B (its func_bomb_target "tgt_b" comes
+    /// first) while the coach's notes, from the plans, said A for A. The letters people use, from
+    /// the map knowledge, else the targets' own names, else the order
+    #[test]
+    fn bomb_sites_are_lettered_as_people_call_them() {
+        let zone = |c: [f32; 3]| Mark { kind: "bomb", lo: [c[0] - 100.0, c[1] - 100.0, c[2] - 40.0], hi: [c[0] + 100.0, c[1] + 100.0, c[2] + 40.0], label: None, sure: false };
+        let letters = |map: &str, z: &[([f32; 3], &str)]| letter_sites(map, &z.iter().map(|(c, n)| (zone(*c), n.to_string())).collect::<Vec<_>>());
+        // the stock maps' bomb targets as their .bsp lists them (entity order, target names, middles)
+        let maps: &[(&str, &[([f32; 3], &str)], &[&str])] = &[
+            ("de_dust2", &[([-1536.0, 2688.0, 48.0], "tgt_b"), ([1152.0, 2464.0, 144.0], "tgt_a")], &["B", "A"]),
+            ("de_inferno", &[([1984.0, 456.0, 193.0], ""), ([288.0, 2784.0, 192.0], "")], &["A", "B"]),
+            ("de_nuke", &[([680.0, -776.0, -368.0], ""), ([648.0, -904.0, -720.0], "")], &["A", "B"]),
+            ("de_train", &[([1296.0, -160.0, -164.0], "target01"), ([264.0, -1280.0, -292.0], "target02")], &["A", "B"]),
+            ("de_mirage", &[([-688.0, -1168.0, 4.0], "bomb"), ([-2312.0, 1288.0, 4.0], "bomb2")], &["A", "B"]),
+            ("de_cbble", &[([-2800.0, -1744.0, 128.0], "bomb_a"), ([1072.0, -1040.0, -160.0], "bomb_b")], &["A", "B"]),
+            ("de_prodigy", &[([1968.0, -84.0, -400.0], "target1"), ([1660.0, -1272.0, -464.0], "target2"), ([1736.0, -156.0, -400.0], "target1"), ([2216.0, -154.0, -400.0], "target1")], &["A", "B", "A", "A"]),
+            // (no knowledge: the names, then the order)
+            ("de_dust", &[([1952.0, 608.0, 80.0], "targetb"), ([352.0, -1656.0, 128.0], "targeta")], &["B", "A"]),
+            ("de_aztec", &[([-536.0, -1512.0, -192.0], "a_crates"), ([-2048.0, 1056.0, -192.0], "b_crates")], &["A", "B"]),
+            ("de_chateau", &[([2232.0, 1220.0, 32.0], "pot"), ([128.0, 152.0, -8.0], "glass")], &["A", "B"]),
+            ("de_somecustom", &[([0.0, 0.0, 0.0], "siteB"), ([900.0, 0.0, 0.0], "x"), ([1800.0, 0.0, 0.0], "x")], &["B", "A", "A"]),
+        ];
+        for (map, zones, want) in maps {
+            let got: Vec<String> = letters(map, zones).into_iter().map(|x| x.0).collect();
+            assert_eq!(got, *want, "{map}");
+        }
+        // sure: the knowledge's and the names' letters, not the order's
+        assert!(letters("de_dust2", maps[0].1).iter().all(|x| x.1));
+        assert!(letters("de_chateau", maps[9].1).iter().all(|x| !x.1));
+        // a renamed copy of a known map isn't guessed at; a site far from the known ones neither
+        assert_eq!(known_site("de_dust2", [-1536.0, 2688.0, 48.0]), Some('B'));
+        assert_eq!(known_site("de_dust2_new", [-1536.0, 2688.0, 48.0]), None);
+        assert_eq!(known_site("de_dust2", [-5000.0, -5000.0, 0.0]), None);
+        for (n, l) in [("tgt_a", Some('A')), ("BombsiteB", Some('B')), ("cratesa", Some('A')), ("a_crates", Some('A')), ("target02", Some('B')), ("bomb", None), ("bomb2", Some('B')), ("pot", None), ("", None), ("tuba", None)] {
+            assert_eq!(named_site(n), l, "{n}");
+        }
+    }
+
+    /// careerflow: the result page's coach map came on chroma-key green; it's the live map's look
+    #[test]
+    fn the_coach_map_is_drawn_on_black_with_the_sites() {
+        let o = coach_options();
+        assert_eq!((o.background, o.orient, o.mark("bomb"), o.mark("rescue")), (Background::Black, Orient::NorthUp, true, true));
+        let q: Options = serde_urlencoded_like(COACH_QUERY);
+        assert_eq!((q.style, q.orient, q.background, q.marks.as_str()), (o.style, o.orient, o.background, o.marks.as_str()), "the page asks what the frame is made for");
+    }
+
+    fn serde_urlencoded_like(q: &str) -> Options {
+        let m: serde_json::Map<String, Value> = q.split('&').filter_map(|kv| kv.split_once('=')).map(|(k, v)| (k.to_string(), json!(v))).collect();
+        serde_json::from_value(Value::Object(m)).unwrap()
+    }
+
     #[test]
     fn draws_the_cube_room_from_above() {
         let bsp = Bsp::parse(&crate::goldsrc::bsp::fixture::build(), true).unwrap();
-        let s = Scene::build(bsp, &wad::WadSet { wads: Vec::new() }, None);
+        let s = Scene::build("fixture", bsp, &wad::WadSet { wads: Vec::new() }, None);
         assert!(!s.polys.is_empty(), "no floors found");
         assert!(s.marks.iter().any(|m| m.kind == "ct") && s.marks.iter().any(|m| m.kind == "t"), "{:?}", s.marks);
         let o = Options { marks: "spawns".into(), background: Background::Black, ..Options::default() };
@@ -1667,7 +1833,7 @@ mod look {
         assert!(wads.missing().is_empty(), "WADs not in {}: {:?}", hl.display(), wads.missing());
         let nav = nav::Nav::parse(&std::fs::read(shipped.join(format!("{map}.nav"))).unwrap()).unwrap();
         assert!(nav.bsp_size == 0 || nav.bsp_size as u64 == size, "the nav is for another build of the map");
-        let s = Scene::build(bsp, &wads, Some(&nav));
+        let s = Scene::build(&map, bsp, &wads, Some(&nav));
         let o = Options::default();
         let fr = s.frame(&o);
         let rgb = render(&s, &fr, &o);

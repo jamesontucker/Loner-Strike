@@ -1,12 +1,13 @@
 // Home (careerux): the first-week guide, "Needs you" and Get ready's steps. Home itself is the old
 // Week page (Week.tsx) with the next night up top; these are its new parts.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useT } from "../../i18n";
 import { useConfirm } from "../../ui";
 import type { Tab } from "./parts";
 import type { TabProps } from "./tabProps";
 import { oldWaiting, type Night, type View } from "./types";
 import { featureOn } from "./more/Links";
+import { nextReal } from "./more/leagueKit";
 import { openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
 
@@ -36,6 +37,7 @@ export function markSeen(career: string, tab: string) {
 export const readyStart = (_n: Night): Tab => "lineup";
 
 const DONE = "ls.career.guide.done";
+const AGAIN = "ls.career.guide.again";
 const write = (key: string, v: string[]) => {
   try {
     localStorage.setItem(key, JSON.stringify(v.slice(-300)));
@@ -44,29 +46,45 @@ const write = (key: string, v: string[]) => {
   }
 };
 
-export type GuideStep = { id: string; page: Tab; done: boolean };
+export type GuideStep = { id: string; page: Tab; done: boolean; /** the first step while Tryouts still need players */ signing?: boolean; /** the Locker room step with nobody waiting for an answer */ quiet?: boolean };
 /** The first-week guide (careerux): six steps you do anyway. A step is done when you've done it
  *  (answered, played) or pressed Next on its page; the ones after the current step are locked.
- *  It runs until the first match night is played, or until Skip (Career settings › Help brings it
- *  back). */
+ *  It runs once a career, until its first match night is played (not again in a later season),
+ *  or until Skip (Career settings › Help brings it back, then it runs on its Next buttons). */
 export function useGuide(view: View) {
   const c = view.career;
   const [, bump] = useState(0);
   const off = read(OFF).includes(c.id);
+  // (brought back from Career settings › Help: it runs again on its Next buttons alone)
+  const again = read(AGAIN).includes(c.id);
   const flag = (step: string) => read(DONE).includes(`${c.id}:${step}`);
   const seen = (tab: string) => read(SEEN).includes(`${c.id}:${tab}`);
-  const played = c.nights.some((n) => n.state === "done");
+  // (the career's first week behind it: its first match played, or a season before this one;
+  // career/calendar.rs first_week_done. A new season's calendar has nothing played yet, so the
+  // nights alone would bring the guide back every season)
+  const past = !!view.firstWeekDone || c.nights.some((n) => n.state === "done" && n.kind === "match");
+  const played = !again && c.nights.some((n) => n.state === "done");
+  // (your own clan with nobody signed yet: the first step is Tryouts, not meeting nobody)
+  const signing = !!view.tryouts && !view.tryouts.ready;
   const steps: GuideStep[] = [
-    { id: "team", page: "team", done: flag("team") },
-    { id: "locker", page: "locker", done: flag("locker") || (seen("locker") && !oldWaiting(c)) },
+    { id: "team", page: signing ? "tryouts" : "team", done: !signing && flag("team"), signing },
+    // (nobody waiting there yet: the step says so, and a look round does it)
+    { id: "locker", page: "locker", done: flag("locker") || (seen("locker") && !oldWaiting(c)), quiet: !oldWaiting(c) },
     { id: "ready", page: "practice", done: flag("ready") || played },
     { id: "play", page: "night", done: flag("play") || played },
     { id: "result", page: "result", done: flag("result") || (played && seen("result")) },
-    { id: "match", page: "scouting", done: c.nights.some((n) => n.state === "done" && n.kind === "match") },
+    { id: "match", page: "scouting", done: again ? flag("match") : past },
   ];
+  // (a step done stays done: a later one done means every one before it is, and new questions
+  // after the first night never lock the Locker room step again)
+  for (let i = steps.length - 2; i >= 0; i--) if (steps[i + 1].done && !steps[i].signing) steps[i].done = true;
+  const kept = steps.filter((x) => x.done && !flag(x.id) && x.id !== "match").map((x) => `${c.id}:${x.id}`);
+  useEffect(() => {
+    if (kept.length) write(DONE, [...read(DONE), ...kept.filter((k) => !read(DONE).includes(k))]);
+  }, [kept.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
   const at = steps.findIndex((x) => !x.done);
-  // (only a career's first week: until its first match night is played)
-  const active = !off && at >= 0 && !steps[5].done;
+  // (once a career: its first week, until its first match night is played)
+  const active = !off && at >= 0 && (again || !past);
   return {
     steps,
     at,
@@ -79,13 +97,19 @@ export function useGuide(view: View) {
     },
     skip: () => {
       write(OFF, [...read(OFF), c.id]);
+      write(AGAIN, read(AGAIN).filter((x) => x !== c.id));
       bump((n) => n + 1);
     },
   };
 }
+/** a step's words: the first step's are Tryouts' while nobody is signed yet; the Locker room's
+ *  don't say someone's waiting when nobody is */
+export const stepKey = (x: GuideStep) => (x.signing ? "tryouts" : x.quiet ? "lockerQuiet" : x.id);
+
 /** The guide again, from the start (Career settings › Help) */
 export function restartGuide(career: string) {
   write(OFF, read(OFF).filter((x) => x !== career));
+  write(AGAIN, [...read(AGAIN).filter((x) => x !== career), career]);
   write(DONE, read(DONE).filter((x) => !x.startsWith(`${career}:`)));
   write(SEEN, read(SEEN).filter((x) => !x.startsWith(`${career}:`)));
 }
@@ -106,15 +130,15 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
   return (
     <section className="hm-guide" aria-label={t("guide.title")} data-guide-step={cur.id}>
       <div className="hm-guide-now">
-        <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${cur.id}.title`)}</span>
+        <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${stepKey(cur)}.title`)}</span>
         {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
-        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${cur.id}.here`, { name: waiter(view.career) || mate(view) }) : t(`guide.steps.${cur.id}.text`)}</p>
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${stepKey(cur)}.here`, { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4 }) : t(`guide.steps.${stepKey(cur)}.text`, { need: view.tryouts?.need ?? 4 })}</p>
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
-            cur.id !== "play" && cur.id !== "match" && <button type="button" className="btn primary small" onClick={g.next}>{t("guide.next")}</button>
+            cur.id !== "play" && cur.id !== "match" && !cur.signing && <button type="button" className="btn primary small" onClick={g.next}>{t("guide.next")}</button>
           ) : (
-            !home && <button type="button" className="btn primary small" onClick={() => openTab(cur.page)}>{t(`guide.steps.${cur.id}.go`)}</button>
+            !home && <button type="button" className="btn primary small" onClick={() => openTab(cur.page)}>{t(`guide.steps.${stepKey(cur)}.go`)}</button>
           )}
           <button type="button" className="link hm-guide-skip" onClick={skip}>{t("guide.skip")}</button>
         </div>
@@ -122,9 +146,10 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
       <ol className="hm-guide-steps">
         {g.steps.map((x, i) => (
           <li key={x.id} className={x.done ? "done" : i === g.at ? "cur" : "locked"}>
-            <button type="button" disabled={i > g.at} title={i > g.at ? t("guide.after", { n: i }) : undefined} onClick={() => openTab(x.page)}>
-              {i > g.at && <span aria-hidden="true">🔒 </span>}
-              {t(`guide.steps.${x.id}.title`)}
+            {/* (a step done is never shown locked, also past a first step still open: signing) */}
+            <button type="button" disabled={!x.done && i > g.at} title={!x.done && i > g.at ? t("guide.after", { n: i }) : undefined} onClick={() => openTab(x.page)}>
+              {!x.done && i > g.at && <span aria-hidden="true">🔒 </span>}
+              {t(`guide.steps.${stepKey(x)}.title`)}
             </button>
           </li>
         ))}
@@ -208,7 +233,8 @@ export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | 
  *  ticked only once you've opened it. */
 export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "openTab"> & { tab: Tab }) {
   const { t } = useT("career");
-  const next = view.career.nights.find((n) => n.state !== "done");
+  // (Get ready is for the next night that's played: a rest night before it is passed, not played)
+  const next = nextReal(view.career);
   const i = READY.indexOf(tab);
   if (i < 0 || !next) return null;
   const seen = readySeen();

@@ -312,6 +312,12 @@ impl Career {
     pub fn next_night(&self) -> Option<&Night> {
         self.nights.iter().find(|n| n.state != "done")
     }
+    /// The first night that's played: the next night not done that isn't a rest night (rest.rs:
+    /// a rest night is passed, never played; it passes by itself when a later night starts). What
+    /// Get ready, the lineup and Play are for.
+    pub fn next_playable(&self) -> Option<&Night> {
+        self.nights.iter().find(|n| n.state != "done" && n.kind != super::rest::KIND)
+    }
     /// The next free message number
     pub fn next_n(&self) -> u32 {
         self.messages.iter().map(|m| m.n).max().map_or(1, |n| n + 1)

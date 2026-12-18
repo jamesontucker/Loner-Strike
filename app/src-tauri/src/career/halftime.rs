@@ -10,7 +10,7 @@
 //!   written note stays as it is when the model isn't up, is slow, or writes something filtered.
 //! - **The coach's map**: `GET /api/career/:id/coach-map/:night`: the map picture's frame, every
 //!   death and kill of the night, and a pin for each note about a place, in the picture's
-//!   pixels (the page draws them over `/api/tools/overview/<map>/preview.png?style=game&orient=north`).
+//!   pixels (the page draws them over `/api/tools/overview/<map>/preview.png?style=game&orient=north&marks=bomb,rescue&background=black`: the live map's look, not the green).
 
 use super::save::{Career, Night, Note};
 use super::{blocking, coach, err, forbidden, load, load_open, night, ok, ours, save, Reply, Shared, LOCK};
@@ -203,7 +203,7 @@ pub async fn api_map(State(st): State<Shared>, UrlPath((id, night_id)): UrlPath<
             p["at"] = px(&p["at"]);
             p
         }).collect();
-        let picture = format!("/api/tools/overview/{map}/preview.png?style=game&orient=north");
+        let picture = format!("/api/tools/overview/{map}/preview.png?{}", crate::tools::overview::COACH_QUERY);
         ok(json!({"ok": true, "map": map, "w": crate::tools::overview::WIDTH, "h": crate::tools::overview::HEIGHT, "picture": picture, "dots": dots, "pins": pins}))
     })
     .await

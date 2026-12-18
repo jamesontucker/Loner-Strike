@@ -1602,6 +1602,7 @@
       "fine": "{{name}} went {{k}}-{{d}} in the tryout. Solid. Not scary, not bad.",
       "rough": "{{name}} went {{k}}-{{d}} in the tryout. He blamed his mouse. It was a nice mouse.",
       "reopen": "tryouts are open again. need {{need}}. #findclan is busy",
+      "reopenBench": "tryouts are open again. room for {{room}} more on the bench. #findclan is busy",
       "great_f": "{{name}} went {{k}}-{{d}} in the tryout. Somebody sign her before somebody else does.",
       "rough_f": "{{name}} went {{k}}-{{d}} in the tryout. She blamed her mouse. It was a nice mouse."
     },
@@ -2533,7 +2534,7 @@
     "recordNote": "Your rounds by plan: how they went, the meetings they made, the grenades that landed.",
     "recordRounds": "{{won}} of {{rounds}} rounds won",
     "recordMeets": "met up {{met}} of {{meets}} times",
-    "recordThrows": "{{good}} of {{thrown}} grenades landed",
+    "recordThrows": "{{good}} of {{thrown}} planned grenades thrown",
     "irc": {
       "dryRun": "dry run done. {{plans}} plans walked, met up {{met}} of {{meets}} times, {{throws}} of {{thrown}} nades landed"
     }
@@ -2663,6 +2664,8 @@
     "rulesMatch": "First to {{win}} of {{rounds}}",
     "waysNote": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNoteQuick": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
+    "waysNoteQuickNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "openMatch": "Open the match",
     "watchLive": "Watch live",
     "and": "{{list}} and {{last}}",
@@ -2850,7 +2853,17 @@
     "setUp": "Set up the game",
     "answerFirst": "Answer the Locker room first",
     "toSeasonEnd": "See the season's end",
-    "restPass": "Rest nights pass when you start the next night."
+    "restPass": "Rest nights pass when you start the next night.",
+    "simProblem": {
+      "title": "A league match couldn't start",
+      "text": "{{match}} couldn't start on the hidden server: {{why}}",
+      "aMatch": "A league match",
+      "tries": "Tried {{tries}} of {{max}} times. After that the league report settles it, so your week never waits on it.",
+      "settle": "Settle it now",
+      "settling": "Settling…",
+      "quick": "Use Quick for the league",
+      "saving": "Saving…"
+    }
   },
   "overlay2": {
     "title": "The overlay",
@@ -4985,7 +4998,10 @@
     "guideStep": "first-week guide, step {{n}}",
     "answer": "Answer {{name}}",
     "allResults": "All results ›",
-    "lockerFirst": "After the Locker room."
+    "lockerFirst": "After the Locker room.",
+    "signFirst_one": "Sign 1 more player first",
+    "signFirst_other": "Sign {{count}} players first",
+    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}."
   },
   "guide": {
     "title": "First week",
@@ -4998,11 +5014,23 @@
         "go": "Open Team",
         "here": "that's us. click a card to see who's who and what they think of you. hit Next when you're done"
       },
+      "tryouts": {
+        "title": "Sign your clan",
+        "text": "no clan without five. tryouts are open, go sign {{need}} players",
+        "go": "Open Tryouts",
+        "here": "these guys answered in #findclan. check their numbers, sign {{need}}, then we're a clan"
+      },
       "locker": {
         "title": "Answer the Locker room",
         "text": "someone's waiting on you in the locker room. go say something",
         "go": "Open the Locker room",
         "here": "{{name}} is waiting on you. pick one of the numbered replies under the chat. no wrong answer"
+      },
+      "lockerQuiet": {
+        "title": "Look round the Locker room",
+        "text": "the locker room is where we talk. go say hi, nobody bites",
+        "go": "Open the Locker room",
+        "here": "this is us on irc. after every night people talk here and ask you stuff. click a name to see what they think. hit Next when you're done"
       },
       "ready": {
         "title": "Get ready for your first scrim",
@@ -5257,6 +5285,7 @@
     "overLine": "Match over: {{a}} {{sa}} : {{sb}} {{b}}.",
     "noReplay": "There's no recording of this one: it was settled without bots, or its recording was trimmed (Career settings, Storage).",
     "notOn": "Not on now",
+    "botsWarmup": "The bots are warming up. It starts in a moment.",
     "notOnLine": "This match isn't being played right now. It plays when the hidden server gets to it.",
     "waiting": "Waiting for the bots to spawn…",
     "botsPlay": "Bots playing it",

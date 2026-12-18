@@ -750,7 +750,8 @@ fn one_each(players: Vec<Value>) -> Vec<Value> {
 static MAKING: Mutex<Vec<(String, Option<Instant>)>> = Mutex::new(Vec::new());
 
 /// The picture's look (overview.rs live_picture): part of its file name
-const PICTURE_LOOK: &str = "n1";
+// (n2: bomb sites lettered as people call them, not by entity order: dust2 had A on B)
+const PICTURE_LOOK: &str = "n2";
 
 fn pictures_dir() -> PathBuf {
     crate::localdata::dir("career/live-maps")

@@ -27,6 +27,7 @@ pub fn ours(id: &str) -> bool {
 /// Asks one of our questions if nothing was asked this week (at most one a week). Returns
 /// whether it was asked.
 fn ask(c: &mut Career, id: &str, who: &str, chan: &str, a: Value, night: &str) -> bool {
+    // (the most pressing of the night's questions: story.rs trim_asks makes room for it)
     if !events::may_ask(c) {
         return false;
     }
