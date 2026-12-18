@@ -59,29 +59,34 @@ test.beforeEach(async ({ page }) => {
   await guideOff(page);
 });
 
-test("the week: seven days, tonight's scrim with its three ways, rest days, the rhythm", async ({ page }) => {
+test("the week: tonight's scrim with its three ways, the free days in a row as one card, the rhythm", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   await expect(page.getByRole("heading", { name: "The week" })).toBeVisible();
+  // (the 12-11 audit: five equal "Free day" columns; now Mon-Tue and Thu-Sat are one card each)
   const days = page.locator(".wk-day");
-  await expect(days).toHaveCount(7);
+  await expect(days).toHaveCount(4);
   // own pace: the in-world week (spring 2004 week 1 starts Mon Feb 16); the scrim on Wed, the match on Sun
+  await expect(days.nth(0)).toContainText("Mon - Tue");
   await expect(days.nth(0)).toContainText("Feb 16");
-  await expect(days.nth(2)).toContainText("Scrim");
-  await expect(days.nth(2)).toContainText("Sauna Rush");
-  await expect(days.nth(2)).toContainText("tonight");
-  await expect(days.nth(6)).toContainText("Match night");
-  await expect(days.nth(6)).toContainText("Night Shift");
-  await expect(days.nth(6)).toContainText("League round 1");
-  await expect(days.nth(0)).toContainText("Free day");
-  await expect(page.locator(".wk-day.rest")).toHaveCount(5);
+  await expect(days.nth(0)).toContainText("2 free days");
+  await expect(days.nth(1)).toContainText("Scrim");
+  await expect(days.nth(1)).toContainText("Sauna Rush");
+  await expect(days.nth(1)).toContainText("tonight");
+  await expect(days.nth(2)).toContainText("Thu - Sat");
+  await expect(days.nth(2)).toContainText("3 free days");
+  await expect(days.nth(3)).toContainText("Match night");
+  await expect(days.nth(3)).toContainText("Night Shift");
+  await expect(days.nth(3)).toContainText("League round 1");
+  await expect(page.locator(".wk-day.rest")).toHaveCount(2);
+  await expect(page.locator(".wk-day.wk-free[data-days='3']")).toHaveCount(1);
   const tonight = page.locator(".wk-day.now");
   await expect(tonight.getByRole("button", { name: "Play it", exact: true })).toBeEnabled();
   await expect(tonight.getByRole("button", { name: "Watch" })).toBeEnabled();
   await expect(tonight.getByRole("button", { name: "Let bots play" })).toBeEnabled();
   await expect(tonight.getByRole("button", { name: "Turn it down" })).toBeVisible();
   await expect(tonight).toContainText("Ethan007 plays for you");
-  await expect(days.nth(6).getByRole("button", { name: "Get ready" })).toBeVisible();
+  await expect(days.nth(3).getByRole("button", { name: "Get ready" })).toBeVisible();
   // (careerux: Home's one next thing, with one main button; on your own pace no rhythm line)
   await expect(page.locator(".hm-next")).toContainText("Wednesday");
   await expect(page.locator(".hm-next")).toContainText("Sauna Rush");
@@ -108,7 +113,7 @@ test("the week mid-season: results with how they went, Why you lost, the feed an
   const c = career(views, "league");
   const { errors } = await open(page, { section: "career", handle: c.handle });
   // done nights: score and how; a lost one with rounds: Why you lost
-  const sun = page.locator(".wk-day").nth(6);
+  const sun = page.locator(".wk-day").last();
   await expect(sun).toContainText("Lost 4 : 16");
   await expect(sun).toContainText("League round 2. You played");
   await expect(sun.getByRole("button", { name: "Why you lost" })).toBeVisible();

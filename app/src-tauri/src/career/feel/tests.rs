@@ -360,8 +360,8 @@ fn career_feel_fixtures() {
 /// C-025: "Done: 1 trades" read wrong: one is one
 #[test]
 fn goal_words_count_one_and_more() {
-    assert_eq!(n(1, "trade", "trades"), "1 trade");
-    assert_eq!(n(3, "trade", "trades"), "3 trades");
+    assert_eq!(plural(1, "trade", "trades"), "1 trade");
+    assert_eq!(plural(3, "trade", "trades"), "3 trades");
     // a 12-round scrim: the scaled targets can be 1
     let mut c = career();
     let mut prev = c.night("w1").unwrap().clone();
