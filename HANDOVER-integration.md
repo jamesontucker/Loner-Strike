@@ -33,6 +33,11 @@ Branch **r4b7-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b7); cod
   the_invite_says_how_you_got_in_and_who_goes_instead); regions_ui_fixtures regenerated (stale since live watch/locker; +regions-maybe).
   tsc 0; us-english-check, i18n-rust --check ok. Playwright headless (no Edge): career-regions 16/16 Chromium (large+small) + 8/8 WebKit;
   career-league + career-week + career.spec 146/146 Chromium + 73/73 WebKit. Shots ~/loner-strike-bench/r4b7-shots (invited, stay-ask, maybe, lan-games).
+- Follow-up **4b3425169** (coordinator's check of regions-maybe): league result news ignored the outcome, so a forfeit or no-show read as "ran over"
+  (real backend, not only the fixture). season.rs write_news + regions.rs cup_over now say news.forfeit/forfeitFinal/noShow/noShowFinal and
+  cupWonForfeit/cupWonNoShow; no rivalry from a given score; weekKit feed knows the keys. regions-maybe's final is a real forfeit now.
+  Rerun: cargo career:: **328/0** (new a_forfeit_or_no_show_reads_as_one_in_the_news), tsc 0, career-regions + career-week 38/38 Chromium + 19/19 WebKit.
+  Not touched (B6's file): lockermem::after_night still judges Locker moments on a no-show night (it skips only skip/watch/quick).
 - Person check: a Real time career with a weekend cup round and a regional semifinal the same week (times 90 min apart, both playable);
   Replay later on a rival's match, then next season, then still in Replay.
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
