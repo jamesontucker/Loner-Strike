@@ -90,7 +90,7 @@ const shot = async (page: Page, name: string, el = ".compile-panel") => {
   await page.locator(el).first().scrollIntoViewIfNeeded();
   await page.screenshot({ path: `${SHOTS}/${name}-${size}.png` });
 };
-const playtest = (page: Page) => page.locator(".compile-playtest").getByRole("button", { name: "Test in Play", exact: true }).click();
+const playtest = (page: Page) => page.locator(".compile-playtest").getByRole("button", { name: "Playtest", exact: true }).click();
 const step = (page: Page, label: string) => page.locator(".compile-step", { hasText: label });
 
 test("compile stages show their times, and that each can take minutes", async ({ page }) => {
@@ -140,7 +140,7 @@ test("playtest on a map bots don't know: teaching shows its time, Skip teaching 
   await expect(teach).toContainText("Skipped: bots will wander until they learn the map.");
   await expect.poll(() => calls.some((c) => c.name === "launch"), { timeout: 15_000 }).toBe(true);
   await expect(step(page, "Start the game")).toContainText("Done");
-  await expect(page.locator(".compile-steps-box")).toContainText("Test in Play steps", { timeout: 10_000 });
+  await expect(page.locator(".compile-steps-box")).toContainText("Playtest steps", { timeout: 10_000 });
   await expect(live).toHaveCount(0);
   const log = calls.find((c) => c.name === "playtest-log")?.body as { map: string; outcome: string; lines: string[]; learner: boolean };
   expect(log.map).toBe("qa_room");
@@ -235,10 +235,10 @@ test("the map's last compile and playtest: errors shown, and the full logs open"
   await expect(box).toContainText("Brush 12 is inside out");
   await expect(box).toContainText("The map leaks, so it can't be finished.");
   await expect(box).not.toContainText("A texture is missing");
-  await expect(box).toContainText("Last Test in Play: stopped 4 min ago.");
+  await expect(box).toContainText("Last playtest: stopped 4 min ago.");
   await shot(page, "08-last-logs", "[data-testid=compile-last]");
   await box.getByRole("button", { name: "Open the full log" }).click();
-  await box.getByRole("button", { name: "Open the Test in Play log" }).click();
+  await box.getByRole("button", { name: "Open the playtest log" }).click();
   await expect.poll(() => calls.filter((c) => c.name === "open").map((c) => c.body)).toEqual([{ map: "qa_room", which: "compile" }, { map: "qa_room", which: "playtest" }]);
 });
 

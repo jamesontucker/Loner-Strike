@@ -37,8 +37,8 @@ test("buttons show their keys from the key set in use", async ({ page }) => {
   const top = page.locator('.seg[aria-label="View"] button', { hasText: /^Top$/ });
   await top.hover();
   await expect(top).toHaveAttribute("title", /^Top view \(/);
-  // (the bar's button is "Test in Play" since 2.0: the one way to play in every studio)
-  const play = page.getByRole("button", { name: "Test in Play", exact: true });
+  // (the bar's button is Playtest, as the editor names it everywhere: U-077)
+  const play = page.getByRole("button", { name: "Playtest", exact: true });
   await play.hover();
   await expect(play).toHaveAttribute("title", /\(F5\)$/);
 });

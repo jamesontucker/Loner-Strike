@@ -5,7 +5,7 @@
 //   U-029  disabled menu items look dimmed next to enabled ones, and say why they're off
 //   U-030  at the 820x600 smallest window the 3D view shows: the side panels fold to tabs that open over it
 //   U-076  Grid and snapping: each checkbox sits beside its own words
-//   U-077  the command is "Test in Play" in the menus too (F5)
+//   U-077  the command is "Playtest" everywhere in the editor: the bar, the menus (F5)
 //   U-078  Map properties: "Sun", and a map without one says Save adds it, then has one
 // Screenshots (LS_SHOTS, default test-results/b12) for a person to look at.
 import { expect, test, type Page } from "@playwright/test";
@@ -200,15 +200,19 @@ test("U-076: Grid and snapping puts each checkbox beside its own words", async (
   await page.keyboard.press("Escape");
 });
 
-test("U-077: Map › Test in Play (F5), the same name as the bar's button", async ({ page }) => {
+test("U-077: Map › Playtest (F5), the same name as the bar's button", async ({ page }) => {
   await open(page);
   const map = await openMenu(page, "Map");
-  const item = map.getByRole("menuitem", { name: /^Test in Play/ });
+  const item = map.getByRole("menuitem", { name: /^Playtest/ });
   await expect(item).toBeVisible();
   await expect(item.locator("kbd")).toHaveText("F5");
-  await expect(map).not.toContainText("Playtest");
+  await expect(map).not.toContainText("Test in Play");
+  await shot(page, "menu-map-playtest");
   await page.keyboard.press("Escape");
-  await expect(page.locator(".ed-bar-actions").getByRole("button", { name: "Test in Play", exact: true })).toBeVisible();
+  const bar = page.locator(".ed-bar-actions");
+  await expect(bar.getByRole("button", { name: "Playtest", exact: true })).toBeVisible();
+  await expect(bar).not.toContainText("Test in Play");
+  await shot(page, "bar-playtest");
 });
 
 test("U-078: Map properties says a map without a sun gets one on Save, and then has one", async ({ page }) => {

@@ -36,7 +36,7 @@ test("one bar: menus left, Save / Playtest / Publish right, the old row's action
   await expect(page.locator(".editor-bar")).toHaveCount(0);
   const bar = page.getByRole("menubar", { name: "Editor menu" });
   for (const m of ["File", "Edit", "Brush", "View", "Select", "Map", "Tools", "Help"]) await expect(bar.locator(".ed-menu-title", { hasText: new RegExp(`^${m}$`) })).toBeVisible();
-  for (const b of ["Save", "Test in Play", "Publish…"]) await expect(bar.getByRole("button", { name: b, exact: true })).toBeVisible();
+  for (const b of ["Save", "Playtest", "Publish…"]) await expect(bar.getByRole("button", { name: b, exact: true })).toBeVisible();
   await expect(bar.getByRole("group", { name: "View", exact: true })).toBeVisible();
   // everything the old row had
   const file = await menu(page, "File");
@@ -51,7 +51,7 @@ test("one bar: menus left, Save / Playtest / Publish right, the old row's action
   await expect(view.getByRole("menuitem", { name: /^Top view/ }).locator("kbd")).toBeVisible();
   await page.keyboard.press("Escape");
   const map = await menu(page, "Map");
-  await expect(map.getByRole("menuitem", { name: /^Test in Play/ }).locator("kbd")).toHaveText("F5");
+  await expect(map.getByRole("menuitem", { name: /^Playtest/ }).locator("kbd")).toHaveText("F5");
   await expect(map.getByRole("menuitem", { name: /^Publish…/ })).toBeVisible();
   await page.keyboard.press("Escape");
   // the view buttons work from the bar

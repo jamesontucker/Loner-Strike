@@ -161,7 +161,7 @@ test("4. compile profiles: switches checked as you type, saved, used by Compile 
   await page.getByRole("button", { name: /^Compile$/ }).first().click();
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0].profile).toBe("Parity test");
-  await menu(page, "Map", "Test in Play");
+  await menu(page, "Map", "Playtest");
   await expect.poll(() => sent.length, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
   expect(sent[sent.length - 1]).toMatchObject({ profile: "Parity test", install: true });
   await api(page, "/api/tools/compile/profiles/delete", { name: "Parity test" });

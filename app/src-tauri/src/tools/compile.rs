@@ -65,7 +65,7 @@ const LICENCE: &str = if crate::gamebin::LINUX {
 
 const INTERNAL: &str = "Loner-Strike hit an internal error with the map compiler. Try again, and copy the diagnostics from Settings if it keeps happening.";
 /// (also Try it with bots': editor/bottest.rs)
-pub(crate) const NO_GAME: &str = "Compiling and Test in Play need Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. The Compile panel says where to get it.";
+pub(crate) const NO_GAME: &str = "Compiling and Playtest need Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. The Compile panel says where to get it.";
 const NO_DOC: &str = "No map is open in the editor.";
 const BUSY: &str = "The compiler is already busy. Wait for it to finish, or stop it.";
 const NEEDS_SDHLT: &str = "Compiling maps needs SDHLT, a free GoldSrc map compiler. Download it first.";

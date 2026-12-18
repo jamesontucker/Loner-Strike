@@ -2,7 +2,7 @@
 // dev server (docs/TOOLS-DEV.md) whose LS_TEST_GAME is a folder with an empty cstrike in it: the editor has
 // a document to work on, and the computer has no Counter-Strike (servers::client finds none).
 //   B-W2  number fields take a typed minus sign, a cleared field and a number on its way (Terrain's corners)
-//   B-W4  Test in Play with no game names the game, not the map compiler; the Compile panel says where to get it
+//   B-W4  Playtest with no game names the game, not the map compiler; the Compile panel says where to get it
 //   B-W6  after leaving a map with unsaved changes, coming back says it's still open (no crash wording)
 //   B-W8  at 1280×800 (the Steam Deck's size, a maximized window) the 3D view is usable and every tool shows
 // Screenshots (LS_SHOTS, default test-results/c13) at 1440×900 and at a maximized 1280×800 window.
@@ -122,13 +122,13 @@ test("B-W2: Terrain's numbers take a typed minus sign and a cleared field", asyn
   expect(errors).toEqual([]);
 });
 
-test("B-W4: Test in Play with no game says the game is missing, and where to get it", async ({ page }) => {
+test("B-W4: Playtest with no game says the game is missing, and where to get it", async ({ page }) => {
   await open(page);
   await newMap(page);
   const status = await api(page, "/api/tools/compile/status");
   expect(status.noGame, "the dev server's game folder isn't a real install").toBe(true);
-  await page.getByRole("button", { name: "Test in Play" }).first().click();
-  const toast = page.locator(".toast, [role=status]").filter({ hasText: "Compiling and Test in Play need Counter-Strike 1.6 or Condition Zero" });
+  await page.getByRole("button", { name: "Playtest", exact: true }).first().click();
+  const toast = page.locator(".toast, [role=status]").filter({ hasText: "Compiling and Playtest need Counter-Strike 1.6 or Condition Zero" });
   await expect(toast.first()).toBeVisible({ timeout: 15000 });
   await expect(page.getByText("Compiling maps needs SDHLT, a free GoldSrc map compiler. Download it first.")).toHaveCount(0);
   const help = page.getByTestId("no-game-help");
@@ -174,9 +174,9 @@ test("B-W8: a maximized 1280×800 window: a usable 3D view and every tool on the
   expect(first.view).toBeGreaterThan(300);
   expect(first.railScrolls, "all 15 tools on the rail").toBe(false);
   await shots(page, "editor-first");
-  // Test in Play (no game here) opens the Compile panel: the view keeps most of the column
+  // Playtest (no game here) opens the Compile panel: the view keeps most of the column
   await sized(page, SIZES[1]);
-  await page.getByRole("button", { name: "Test in Play" }).first().click();
+  await page.getByRole("button", { name: "Playtest", exact: true }).first().click();
   await expect(page.getByTestId("no-game-help")).toBeVisible({ timeout: 15000 });
   await page.waitForTimeout(500);
   const docked = await measure();
