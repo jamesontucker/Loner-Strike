@@ -462,6 +462,50 @@ the wall. Rules, root cause, every number: docs/notes/Nav.md "6. Links no player
 - Cleanup: S:\ls-agents\navfix deleted; nothing of mine running; kept F:\ls-dev\brain-navfix-*.dll/pdb and the Mac results in
   ~/loner-strike-bench/navfix (runs/, learn/, scan/).
 
+## r4b10-120 (review r4 batch B10 agent, 2026-12-18 02:56-04:10): editor backgrounds and portals, nothing installed or pushed
+Branch **r4b10-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b10), code commits **b0e60ca60** + **a4e6a6fce** (test fix).
+U-003, U-026, U-072, U-073, U-074, U-075. tools/editor.rs: only a new `open_uid()` next to open_document (no handler or api_copy change).
+- **U-003 (high):** a background picture goes to the new `POST /api/tools/editor/background-upload?view=&name=&scale=&x=&y=&opacity=`
+  as the file itself (no base64): `Body` read with `axum::body::to_bytes(body, MAX_PICTURE_FILE)` (stops at 32 MB as it arrives;
+  a Content-Length over 32 MB gets 413 + "That picture is too big (over 32 MB)." before reading), then `Picture::from_bytes` as
+  before (16384 px read cap, 4096 kept, re-encoded). The page checks `File.size` first and says "That picture is N MB; the most is
+  32 MB…". The JSON route no longer takes `data` (400 naming the upload route); load without data is still the native dialog.
+  MCP `editor_background`: decodes the agent's base64 in the app and posts the bytes to the same route (`catalog::post_bytes`);
+  the MCP connection's own 2 MB/4 MB message caps stay, so a picture bigger than one message goes in pieces (`part` from 0,
+  `more: true` until the last; one picture at a time, 10 min, total capped at 32 MB). Route listed in ROUTES + CHANGES.
+- **U-026:** `Portals` and `Leak` carry `map` (shown) and `doc` (the document uid). The portals GET / leak GET answer
+  `loaded/leaked: false` unless it's the open document's; a compile only hands over portals/leak when its document is still the
+  open one (`editor::open_uid()`), and a clean BSP only clears its own document's leak (`leak::sealed`). Loading a .prt/.lin tags it
+  with the open map. The page (extrasStore) drops its cached portals and refreshes the leak when `docId` changes; Map > "Forget the
+  portals (file.prt)". Not cleared in install_from on purpose: the uid filter covers New/Open/Recover/import, and clearing the global
+  slots in install made the portal/leak tests race with every other editor test (the same map reopened shows its last compile again).
+- **U-072:** parse_prt stops past 2,000,000 corners ("That portal file is bigger than this editor shows."); portals_json builds from
+  the mutex instead of cloning the set.
+- **U-073:** NumberField `inputMin`; the scale input's native min is 0 (steps 1 -> 1.25 -> 1.5), commit still refuses < 0.01.
+- **U-074:** `Picture::verify_stored`: PNG/JPEG magic for its type, ≤ 32 MB, plain layout (PNG: only IHDR/PLTE/tRNS/gAMA/cHRM/sRGB/
+  pHYs/IDAT/IEND, nothing after IEND; JPEG: JFIF APP0 of 16 bytes, DQT/DHT/DRI/SOF0-2/SOS, clean scan data, ends at EOI) and the
+  header size (no decode) = the stored size ≤ 4096: kept byte for byte; anything else re-encoded (the security test's polyglot and a
+  JPEG comment with a script are still re-encoded). `Picture.data` is `Arc<str>` (serde as a string) so document copies share it.
+- **U-075:** read_jmf keeps the three backgrounds (Front, Side, Top, per sledge-formats JackhamerJmfFormat.cs: path, f64 scale, i32
+  luminance, filter, invert, i32 offset x/y, padding). `extras::attach_jmf_backgrounds` (called from workspace::import_other): looks
+  for the stored path, its name beside the .jmf, then images/<name>; picture extensions only, **never a network path** (a shared
+  .jmf naming \\server\x.png would make Windows reach out); scale clamped 0.01-64, opacity = luminance/255, offset used as the
+  picture's middle. Not found / unreadable: a note naming the view, path and settings. **Not verified against a real J.A.C.K. file**
+  (none here): scale direction (taken as units per pixel) and whether J.A.C.K.'s offset is the middle are unconfirmed.
+- Docs: docs/notes/EditorParity.md. Locale: server.json +7 keys (extras), editor.json + extras.bg.tooBig, extras.cmd.clearPortalsOf.
+- **Tests (PC, S:\ls-agents\r4b10, slot2, -j 2, below normal, cargo test --bins):** tools::editor::extras (new:
+  big_pictures_get_in_and_too_big_ones_are_refused — a ~5.6 MB PNG gets in, 32 MB+1 stated and unstated both 413;
+  huge_portal_files_stop_while_read; jmf_background_pictures_come_over; stored_pictures_are_kept_as_they_are; portals test now
+  checks another map doesn't show them), tools::editor::leak, editor::rmf(+rmfwrite), editor::doc, mcp e2e
+  an_agent_loads_background_pictures_big_and_small (one message + ~5 MB in 5 pieces) and an_agent_finds_the_leak (now via a
+  loaded pointfile; a new map hides it), editor_extras_routes_and_tools: **36 passed** (first run 35 + 1 failed: the agent leak test wrote its pointfile before its
+  folder existed; fixed in a4e6a6fce, rerun passed). mcp_route_coverage ok. tsc clean.
+  Playwright editor-extras (headless, my server 8530 / Vite 5530): **Chromium 14 passed (large + small), WebKit 7 passed**; new
+  checks: scale ArrowUp 1.25/1.5, a 1400x1000 noise PNG (>3 MB) through the dialog, a 33 MB file refused at once, a new map has no
+  portals. Screenshots looked at (bg-3-big-picture, bg-4-too-big, prt-3-new-map).
+- Note: `python3 scripts/i18n-rust.py --check` already fails on feat14 for career keys (badRegion(s), lanField, notQualified) that
+  aren't mine; my keys match.
+
 ## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
 Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
 orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo
