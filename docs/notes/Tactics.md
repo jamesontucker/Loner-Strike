@@ -218,6 +218,14 @@ What changed (brain ls-120zpclimb):
   tehina 2070. Reached from the spawns by the nav's links, old -> new: deko2 381 of 465 -> 1018 of 1027, labtest 175 of 584
   (most of it cut off) -> 769 of 785, silent_hill 1313 of 1510 -> 1923 of 2042, ice all -> 246 of 247. Sizes grow with the analysis data: deko2 13.0 MB, silent_hill 9.8 MB (br_valley 6.7 MB). The shipped
   .lsv files were rebuilt and load as valid (`map knowledge ... loaded`).
+- **The learner's impossible links taken out**: the course learner links where it was to where it's put or lands, so
+  its navs had links up 70-880 units that no body walks (ice 140, deko2 1560, labtest 413, silent_hill 505, tehina 398;
+  the shipped 1.x zm_ navs and de_ navs have none). The path follower took them as the short way and stuck under the
+  wall - the zombies' "can't get to the foot" on labtest's walkways and deko2's roof. `upclass.py` sorts a nav's links
+  up more than a crouch-jump (lowest corner over highest) into a teleport's (the source area by a trigger_teleport -
+  kept), a ladder's (by a func_ladder - kept: the learner climbed it) and none (taken out with `unlink.py`, byte for byte
+  the same otherwise; the .lsv's key is the areas' ids and centers, so it stays valid). Some shipped ZE/jail/deathrun
+  navs have a few too (ze_mario_tower_lg 245, ze_blackmesa_cave 88) - not touched here.
 - **Survivors' high ground** (fb9512af, 55580af2): raised (every way in a jump or crouch-jump up, or a ladder top) is
   marked up only with the climb in their sights (seen 350+ down its ways in) and a way off it (a drop), +0.35; one with
   neither -0.2 and not held as raised; a small one not worth holding is no holdout. A holdout a pack is closing in on is
