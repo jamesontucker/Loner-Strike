@@ -396,6 +396,8 @@ fn no_event_comes_back_too_soon() {
 #[test]
 fn an_answer_does_what_the_page_says() {
     let (mut c, n, o) = random_world(7);
+    // (enough in the fund to pay it: what it can't pay is refused, U-014)
+    c.fund = c.fund.max(15);
     let fund = c.fund;
     // the café's overnight session: money out, they like you more and remember it
     let e = get("cafeClosing").unwrap();
