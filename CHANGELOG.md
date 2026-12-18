@@ -95,6 +95,7 @@ The full list:
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
 - Base Builder bots build neater, stronger bases, faster, and don't crowd the barrier before the round. <!-- confirm after bench -->
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
+- Zombie Plague: zombie bots climb up to you. They jump and crouch-jump onto crates and ledges, crawl into holes and vents, take ladders and teleporters, where they used to wait on the floor below. The zombie maps' bot navigation now covers the crates, beams, ledges and walkways people climb to.
 - Zombie Escape: the first zombies go back to their spawn, bots and people alike.
 - Bots cross the canyon beams on ze_jurassicpark4. <!-- ships with the nav pack's ze_jurassicpark4 nav 37421df9 (upload at release, HANDOVER-integration.md c12 ZE entry) -->
 - SoccerJam: more goals and passes. Hide and Seek: hiders sneak and flee, seekers follow what they see.
