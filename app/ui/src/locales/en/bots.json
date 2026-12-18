@@ -1,5 +1,6 @@
 {
   "title": "Bots",
+  "openingMemory": "Opening Memory…",
   "countSaving": "Saving the bot count…",
   "learning": "Starting to learn {{map}}…",
   "resetAsk": "Reset bot and fun settings? This puts every bot and fun setting shared by all modes back to its default. The bot count stays, and so do each mode's own settings.",
@@ -143,8 +144,9 @@
     "modelChoice": "Model",
     "tierLight": "Light",
     "tierFull": "Full",
-    "tierLightInfo": "Fast, and works on most PCs.",
-    "tierFullInfo": "Better stories and conversation, but needs a strong PC.",
+    "tierLightInfo": "Fast, and works on most PCs. Writes English only.",
+    "pickAsk": "{{name}} is a {{size}} download. It's downloaded once for this computer, and AI Conversation switches to it when that's done.",
+    "tierFullInfo": "Better replies, in other languages too. A bigger download, and slower on the processor.",
     "recommended": "Recommended for this PC",
     "recommendedServer": "Recommended for this server",
     "notDownloaded": "Not downloaded yet",
@@ -154,7 +156,7 @@
     "fullSlowServer": "Replies may be slow on this server.",
     "needsFull": "Needs about 3 GB of free memory and several CPU cores while bots reply.",
     "localFile": "Local test file",
-    "modelAndDownload": "Model and download"
+    "modelAndDownload": "Model files"
   },
   "orderFiles": {
     "line": "Understanding what you ask: {{size}}.",
@@ -239,6 +241,7 @@
     "saving": "Saving…",
     "remove": "Remove",
     "removing": "Removing…",
+    "removeAsk": "Remove {{name}} from the spray pool? Bots stop spraying it from the next map, and you'd need to add the picture again to get it back.",
     "add": "Add pictures",
     "adding": "Adding…",
     "inUse": "{{count}} of {{max}} in use"

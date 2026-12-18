@@ -91,7 +91,7 @@ pub const MODELS: &[Model] = &[
     // models (run 8, run 11 Light/Full, run 12b Full) are gone from the catalog and the mirror: see RETIRED.
     Model {
         id: "loner-chatty-light-v5",
-        name: "Loner-Strike Conversation Light",
+        name: "AI Conversation Light",
         size: 547_308_512,
         speed: "Fast",
         good_at: "Fast, works on most PCs.",
@@ -108,7 +108,7 @@ pub const MODELS: &[Model] = &[
     },
     Model {
         id: "loner-chatty-full-v6",
-        name: "Loner-Strike Conversation Full",
+        name: "AI Conversation Full",
         size: 1_322_976_224,
         speed: "Medium",
         good_at: "Better stories and conversation, needs a strong PC.",

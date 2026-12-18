@@ -354,3 +354,48 @@ test("Career: a friend as a ringer for the next night", async ({ page }) => {
   await expect(ringer.getByRole("button", { name: "Bring a ringer" })).toBeVisible();
   expect(await noSideScroll(page)).toBe(true);
 });
+
+// The cards and the form name each kind of person as Bot people's Kinds tab does (U-053)
+test("People: a friend's kind of person by its name", async ({ page }) => {
+  const f = friends();
+  const errors = await openPeople(page, f);
+  const cards = page.locator(".bf-card");
+  await expect(cards.nth(0)).toContainText(" · Joker");
+  await expect(cards.nth(1)).toContainText(" · Polite regular");
+  await page.getByRole("button", { name: "Make a friend" }).click();
+  const kinds = page.getByRole("region", { name: "Make a friend" }).getByRole("combobox", { name: "Kind of person" }).locator("option");
+  await expect(kinds).toContainText(["Just plays", "Joker", "Salty vet", "Polite regular"]);
+  expect(errors).toEqual([]);
+});
+
+// Loading says what it reads; an answer without the list says why, and Try again asks again (U-048)
+test("People: Bot friends while loading, and an answer without the list", async ({ page }) => {
+  const f = friends();
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  let broken = true;
+  await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+    const path = new URL(r.request().url()).pathname;
+    if (path === "/api/botfriends") {
+      await new Promise((done) => setTimeout(done, 800));
+      if (broken) return r.fulfill({ json: { ok: false, error: "Couldn't save your bot friends (the disk is full)." } });
+    }
+    const post = r.request().method() === "POST";
+    const own = f.handle(path, post, post ? r.request().postDataJSON() : null);
+    if (own !== undefined) return r.fulfill({ json: own });
+    if (path === "/api/tools/people") return r.fulfill({ json: PEOPLE });
+    return r.fulfill({ json: {} });
+  });
+  await page.goto("/tools-dev.html?open=people");
+  await page.getByRole("button", { name: "Bot friends", exact: true }).click();
+  await expect(page.getByText("Reading your bot friends…")).toBeVisible();
+  await shot(page, "people-loading");
+  const alert = page.getByRole("alert").filter({ hasText: "the disk is full" });
+  await expect(alert).toContainText("Couldn't save your bot friends (the disk is full).");
+  await shot(page, "people-error");
+  broken = false;
+  await alert.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { name: "Your bot friends" })).toBeVisible();
+  await expect(page.locator(".bf-card")).toHaveCount(4);
+  expect(errors).toEqual([]);
+});

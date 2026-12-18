@@ -80,7 +80,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
         ))}
       </div>
       {tab === "memory" ? (
-        <Suspense fallback={<p className="muted"><span className="spinner" aria-hidden="true" /></p>}>
+        <Suspense fallback={<p className="muted" aria-live="polite"><span className="spinner" aria-hidden="true" />{tr("bots:openingMemory")}</p>}>
           <MemoryTab />
         </Suspense>
       ) : tab === "ai" ? (

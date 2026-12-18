@@ -37,6 +37,7 @@
   },
   "people": {
     "tab": "Bot friends",
+    "loading": "Reading your bot friends…",
     "title": "Your bot friends",
     "note": "{{count}} of {{max}} friends. Friends play at their own level: no better than anyone else with the same numbers.",
     "empty": "No bot friends yet. Add bots after a game in Play, type /friend <name> in a game, or make one here.",

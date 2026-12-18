@@ -1,8 +1,8 @@
 // AI Conversation: a small model on this computer writes bots' replies.
 // One block, the same everywhere it's switched on: your own game (the Bots page's AI & voice
 // tab, here) and each server's (ServerChatty.tsx). The block holds the switch, the Light/Full choice (with
-// the one recommended for this PC), the model (with its download and progress right there), the
-// status, and Try it. Nothing sends you to another page.
+// the one recommended for this PC, in the Model row so a new player sees there are two), the model (with
+// its download and progress right there), the status, and Try it. Nothing sends you to another page.
 
 import { AiSpecs } from "./AiSpecs";
 import { useQuery } from "@tanstack/react-query";
@@ -52,8 +52,9 @@ const tierNote = (t: string) => (t === "full" ? tr("bots:smartChat.tierFullInfo"
 /** Light or Full for one place (`target`: "play" or a server's id), the one recommended for this
  *  PC tagged, with an (i) that says what each is. Picking one that isn't downloaded downloads it
  *  (its progress here) and switches when that's done; `busy` while a pick is being saved.
- *  Nothing when only one model is offered. `machine`: a Linux server's tag says "this server". */
-export function ModelChoice({ choice, target, download, busy, disabled, machine, onPick }: { choice?: Choice; target: string; download?: Download; busy?: boolean; disabled?: boolean; machine?: boolean; onPick: (tier: string) => void }) {
+ *  Nothing when only one model is offered. `machine`: a Linux server's tag says "this server".
+ *  `flat`: no rule above it (it heads a row that has its own). */
+export function ModelChoice({ choice, target, download, busy, disabled, machine, flat, onPick }: { choice?: Choice; target: string; download?: Download; busy?: boolean; disabled?: boolean; machine?: boolean; flat?: boolean; onPick: (tier: string) => void }) {
   if (!choice || choice.tiers.length < 2) return null;
   const dl = download && !download.done && download.choose?.includes(target) ? download : null;
   const waiting = dl ? choice.tiers.find((t) => t.model === dl.id) : undefined;
@@ -62,7 +63,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
   const label = tr("bots:smartChat.modelChoice");
   const head = `sc-choice-${target}`;
   return (
-    <div className="sc-choice">
+    <div className="sc-choice" style={flat ? { borderTop: 0, paddingTop: 0 } : undefined}>
       <div className="sc-choice-head">
         <b id={head}>{label}</b>
         <OptionsInfo name={label} options={choice.tiers.map((t) => ({ value: t.tier, label: tierName(t.tier), note: tierNote(t.tier) }))} current={selected} />
@@ -259,9 +260,11 @@ export function useDownloadThenOn() {
 }
 
 /** Your own game's AI Conversation, on the Bots page's AI & voice tab: the switch with its
- *  status, the model in use and Try it; picking and downloading a model is folded. */
+ *  status, Light or Full (what each is good at, its size, the one for this PC) and Try it;
+ *  the model's download, Remove and the order model's files are folded. */
 export function SmarterChat() {
   const toast = useToast();
+  const ask = useConfirm();
   const { run: act, busy } = useActions();
   const [trying, setTrying] = useState(false);
   const q = useSmartChat(trying);
@@ -294,14 +297,19 @@ export function SmarterChat() {
         ? { text: tr("bots:smartChat.replaced", { size: size(m.size) }), tone: "" }
         : statusLine(d.status, d.enabled);
   const tier = d.choice?.tiers.find((t) => t.tier === d.choice!.current);
+  const hasChoice = (d.choice?.tiers.length ?? 0) > 1;
 
-  const pick = (tier: string) =>
-    act("smartchat:pick", async () => {
+  const pick = async (tier: string) => {
+    // (one that isn't here yet is a download: asked first, so a curious click doesn't start 1.3 GB)
+    const t = d.choice?.tiers.find((x) => x.tier === tier);
+    if (t && !t.downloaded && !t.local && !(await ask(tr("bots:smartChat.pickAsk", { name: tierName(t.tier), size: size(t.size) }), { ok: tr("bots:smartChat.downloadSize", { size: size(t.size) }) }))) return;
+    await act("smartchat:pick", async () => {
       const r = await postJson<ScInfo>("/api/smartchat/set", { model: tier });
       if (r.error) toast(serverText(r), true);
       else queryClient.setQueryData(KEY, r);
       await reload();
     }, tr("bots:smartChat.switching"));
+  };
 
   const toggle = (v: boolean) => {
     if (v && !m.downloaded) return downloadThenOn(d, "play");
@@ -323,11 +331,17 @@ export function SmarterChat() {
         percent={pending ? d.download?.percent : undefined}
         model={
           <div className="row between setting-line">
-            <div>
-              <b>{tr("bots:smartChat.model")}</b>
-              <p className="muted">
-                {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
-              </p>
+            <div style={{ flex: 1 }}>
+              {hasChoice ? (
+                <ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} flat onPick={pick} />
+              ) : (
+                <>
+                  <b>{tr("bots:smartChat.model")}</b>
+                  <p className="muted">
+                    {tier ? tierName(tier.tier) : m.name} ({size((tier ?? m).size)}) · {(tier ?? m).local ? tr("bots:smartChat.localFile") : (tier ?? m).downloaded ? tr("bots:smartChat.downloadedTag") : tr("bots:smartChat.notDownloaded")}
+                  </p>
+                </>
+              )}
               <AiSpecs k={(tier?.tier ?? m.tier) === "full" ? "ai_full" : "ai_light"} bare />
               <ModelLangs langs={m.langs} />
             </div>
@@ -340,7 +354,7 @@ export function SmarterChat() {
           <>
             <details className="advanced">
               <summary>{tr("bots:smartChat.modelAndDownload")}</summary>
-              <LocalModel d={d} choice={<ModelChoice choice={d.choice} target="play" download={d.download} busy={busy("smartchat:pick")} onPick={pick} />} />
+              <LocalModel d={d} />
               <OrderFiles at="ai" />
             </details>
             <p className="muted small-note">{tr("bots:smartChat.playNote")}</p>

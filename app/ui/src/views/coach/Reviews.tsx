@@ -50,7 +50,7 @@ export default function Reviews() {
       {q.isError && !v ? (
         <p className="panel">{t("page.loadFailed")} <button type="button" className="link inline" onClick={() => void q.refetch()}>{t("page.retry")}</button></p>
       ) : !v ? (
-        <p className="panel muted" aria-live="polite"><span className="spinner" aria-hidden="true" /></p>
+        <p className="panel muted" aria-live="polite"><span className="spinner" aria-hidden="true" />{t("page.loading")}</p>
       ) : (
         <>
           <div className="wk-box coach-settings">
@@ -143,7 +143,8 @@ function ReviewPage({ id, back }: { id: string; back: () => void }) {
       <button type="button" className="wk-btn" onClick={back}>{t("review.back")}</button>
     </div>
   );
-  if (!q.data) return <div className="wk-page coach-page"><section className="wk-hdr"><div />{head}</section><p className="panel muted" aria-live="polite"><span className="spinner" aria-hidden="true" /></p></div>;
+  if (!q.data && q.isError) return <div className="wk-page coach-page"><section className="wk-hdr"><div />{head}</section><p className="panel">{t("review.loadFailed")} <button type="button" className="link inline" onClick={() => void q.refetch()}>{t("page.retry")}</button></p></div>;
+  if (!q.data) return <div className="wk-page coach-page"><section className="wk-hdr"><div />{head}</section><p className="panel muted" aria-live="polite"><span className="spinner" aria-hidden="true" />{t("review.loading")}</p></div>;
   if (failed(q.data)) return <div className="wk-page coach-page"><section className="wk-hdr"><div />{head}</section><p className="panel">{t("review.notFound")}</p></div>;
   const rv = q.data.review;
   const r = rv.outcome;
