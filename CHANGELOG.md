@@ -111,6 +111,7 @@ The full list:
 - Base spots: a map hint that says where bots build.
 
 ### Maps
+- Bots no longer try to climb straight up walls. When you teach the bots a map, its nav only links places a player can really get between: a walk, a step, a jump or crouch-jump, a fall you live through, a ladder or a teleport. The downloaded navs that had such links (ze_mario_tower_lg, ze_keep_surviving_dp_v2, ze_jurassicpark4, ze_blackmesa_cave, jail_rehab, deathrun_temple, deathrun_jigsaw2, fun_allinone) are fixed too. <!-- second sentence: confirm after the navfix nav pack upload (HANDOVER-integration.md navfix entry) -->
 - Map hints for camp, sniper and hold spots, buttons, jumps, routes and areas to avoid: in the Nav fixer (H) and the map editor (Y). Send to my servers takes them along.
 - Import waypoints from YaPB, PODBot, SyPB and E-Bot as hints.
 - Map downloads leave out files named like Half-Life's own, which changed that sound or sprite on every map.
