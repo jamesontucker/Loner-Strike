@@ -24,10 +24,19 @@
 #include <fakemeta>
 #include <hamsandwich>
 
+// (ZP 4.3, or ZP 5.0 with ZP5 defined - Zombie Escape runs on 5.0: amxxpc zpc.sma ZP5=1)
+#if defined ZP5
+native zp_core_is_zombie(id)
+native zp_core_infect(id, attacker = 0)
+native zp_core_cure(id, attacker = 0)
+#define zp_get_user_zombie(%1) zp_core_is_zombie(%1)
+#define zp_infect_user(%1,%2,%3,%4) zp_core_infect(%1, %2)
+#define zp_disinfect_user(%1,%2) zp_core_cure(%1, 0)
+#else
 native zp_get_user_zombie(id)
 native zp_infect_user(id, infector = 0, silent = 0, rewards = 0)
 native zp_disinfect_user(id, silent = 0)
-native zp_has_round_started()
+#endif
 
 #define ZP_PLUGIN_HANDLED 97
 #define MAXSPOTS 32
@@ -172,7 +181,11 @@ public ev_round_end()
 }
 
 // (the first zombie: if it's the person, a bot turns instead and the person is made human again)
+#if defined ZP5
+public zp_fw_gamemodes_start(gamemode)
+#else
 public zp_round_started(gamemode, id)
+#endif
 {
 	g_turnAt = get_gametime()
 	log_to_file(g_log, "ZPC turn %.1f mode %d", g_turnAt - g_roundAt, gamemode)
@@ -241,10 +254,18 @@ public all_turn()
 	log_to_file(g_log, "ZPC allzombie (%d moved off)", moved)
 }
 
+#if defined ZP5
+public zp_fw_core_infect_pre(id, infector)
+#else
 public zp_user_infect_attempt(id, infector, nemesis)
+#endif
 {
 	if (id == person())
+#if defined ZP5
+		return PLUGIN_HANDLED
+#else
 		return ZP_PLUGIN_HANDLED
+#endif
 	return PLUGIN_CONTINUE
 }
 

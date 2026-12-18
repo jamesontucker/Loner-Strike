@@ -202,6 +202,26 @@ What changed (brain ls-120zpclimb):
   220+ from the first's) when there is one, so a pack comes up two sides of a crate. Survivors: raised holdouts only up
   plain jumps and ladders (a way in they can cover, single file) and with room; a holdout a pack is closing in on (more
   coming in than its 1-2 guns stop) is left before it falls (`LS_ZP base ... why=falling`).
+- **Climbs through teleports** (8a4cef7a): a trigger_teleport whose landing is within 1400 of the human is a step of the
+  search (cost 32), and the search's guess heads for its box when the way up is through it (labtest's walkways). Close
+  climbs (one up 40+ within 500) use the body's way even where the nav has a way up - the path follower misses the
+  nav's new crouch-jumps (tehina fell from 98% to 50% reached on its new nav before this). `bot_ls_zp_climb` 1 Zombie
+  Plague (default), 2 Zombie Escape too, 0 off.
+- **Navs with the climbed spots (2.0 nav pack)**: each zm_ nav learned afresh with the course learner seeding where a
+  body gets (`bot_ls_nav_drop 1`, `bot_ls_nav_course 2`: the walk's areas, crate tops it can, teleport landings), then
+  `ls_mode zp floodlink` (every one-jump step the nav doesn't link), then `ls_mode zp navadd` (areas where a body gets
+  and the nav still has none: the flood's spots in level rectangles of up to 8x8 steps, crouched ones NAV_CROUCH, linked
+  by the flood's own steps up to a crouch-jump, down any drop it took; the nav's own areas untouched), then
+  `bot_nav_analyze` (hiding spots, approach and encounter data) and a fresh visit for the .lsv. Body spots off the nav,
+  shipped -> new: ice_attack3 169 -> 30, deko2 1133 -> 258, zod_labtest 420 -> 24, silent_hill 1326 -> 259, tehina
+  (none shipped; a plain learned nav) 3510 -> 348. Areas: 129 -> 247, 465 -> 1027, 584 -> 785, 1510 -> 2042,
+  tehina 2070. Reached from the spawns by the nav's links, old -> new: deko2 381 of 465 -> 1018 of 1027, labtest 175 of 584
+  (most of it cut off) -> 769 of 785, silent_hill 1313 of 1510 -> 1923 of 2042, ice all -> 246 of 247. Sizes grow with the analysis data: deko2 13.0 MB, silent_hill 9.8 MB (br_valley 6.7 MB). The shipped
+  .lsv files were rebuilt and load as valid (`map knowledge ... loaded`).
+- **Survivors' high ground** (fb9512af, 55580af2): raised (every way in a jump or crouch-jump up, or a ladder top) is
+  marked up only with the climb in their sights (seen 350+ down its ways in) and a way off it (a drop), +0.35; one with
+  neither -0.2 and not held as raised; a small one not worth holding is no holdout. A holdout a pack is closing in on is
+  left before it falls (`why=falling`).
 - **"Can't get to" only when nothing gets there**: not while a way is looked for or there; a stalled chase first asks
   for a way (20 s) before letting the human be. Zombie Escape's timing unchanged.
 - **Holdouts up on things**: only where the spawns get to by the nav's links a body takes (deko2's best-scored holdout was

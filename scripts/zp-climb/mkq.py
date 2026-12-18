@@ -25,9 +25,10 @@ for m in maps:
 for j in q:
     j['poll'] = 'ls_mode zp status'	# (every minute: the climb searches stay bounded)
     if newnav and j['map'].startswith('zm_'):
-        j['navs'] = [['navnew\\%s.nav' % j['map'], '%s.nav' % j['map']]]
+        j['navs'] = [['navnew\\%s.nav' % j['map'], '%s.nav' % j['map']], ['navnew\\%s.lsv' % j['map'], '%s.lsv' % j['map']]]
         j['navs_restore'] = [['navbak\\%s.nav' % j['map'], '%s.nav' % j['map']], ['navbak\\%s.lsv' % j['map'], '%s.lsv' % j['map']]]
-        j['keepnav'] = ['%s.lsv' % j['map']]
+        j['keepnav'] = []
+        if j['map'] == 'zm_tehina': j.pop('navs_restore', None)
     if humans:
         j.update(quota=12, standin=False, secs=840, spots='')
         j['cvars'] = ['mp_roundtime 3', 'zpc_on 0']
