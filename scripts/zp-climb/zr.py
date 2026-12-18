@@ -1,9 +1,6 @@
-# zr.py <queue.json> [server dir] [port]: Zombie Plague climb tests on the PC (zpclimb agent, 2026-12-17). One hidden native
-# hlds per queue, 127.0.0.1 -nomaster +sv_lan 1, below normal priority, in its own copy of a test server under
-# S:\ls-agents\zpclimb; the stand-in person (scripts/career-night-tests/standin.py) joins and zpc.amxx (scripts/zp-climb/zpc.sma)
-# puts it at the job's climb spots. Jobs: {label,map,mode,quota,brain,cvars[],spots,secs,standin,trace,cmds[],navs,navs_restore,
-# keepnav} (mkq.py writes them). Stops on stop.flag / <queue>.stop, the user's own hl.exe, or after 4 h. Start it detached
-# with zl.ps1; results in S:\ls-agents\zpclimb\res\<label>; zpcan.py / hman.py / holdan.py / wins.py read them.
+# zr.py <queue.json>: Zombie Plague climb tests on the PC (zpclimb agent). One hidden native hlds at a time,
+# 127.0.0.1 -nomaster +sv_lan 1, below normal priority; the stand-in person (standin.py) joins and zpc.amxx puts it at
+# the job's climb spots. Jobs: {label,map,mode,quota,brain,cvars[],spots,secs,standin,trace,cmds[]}. Ends by itself.
 import sys, os, subprocess, threading, time, shutil, glob, socket, json, secrets
 R = r'S:\ls-agents\zpclimb'; D = R + '\\' + (sys.argv[2] if len(sys.argv) > 2 else 'srv'); C = D + r'\cstrike'; A = C + r'\addons\amxmodx'; G = A + r'\data\gamemodes'
 PORT = int(sys.argv[3]) if len(sys.argv) > 3 else 27661; Q = sys.argv[1]; STOP = threading.Event(); T0 = time.time(); MAXT = float(os.environ.get('ZR_MAXT', 4 * 3600))
@@ -39,7 +36,7 @@ def run(q):
     w(G + r'\current.txt', mode + '\n'); w(G + r'\modestart.txt', mode + ' x ok 0\n'); w(A + r'\configs\gamemodes\mappresets.ini', '')
     extra = '\nzpc.amxx\n'
     w(A + r'\configs\plugins-gamemode.ini', '; zpclimb\n' + open(A + r'\configs\gamemodes\\' + mode + '.plugins.ini', encoding='latin-1').read() + extra)
-    shutil.copy(R + r'\zpc.amxx', A + r'\plugins\zpc.amxx')
+    shutil.copy(R + '\\' + q.get('helper', 'zpc.amxx'), A + r'\plugins\zpc.amxx')
     pw = secrets.token_hex(8)
     w(G + r'\friends.cfg', '\n'.join(['hostname "zpclimb"', 'sv_lan 1', 'log on', 'mp_logdetail 3', 'bot_join_after_player 0', 'bot_quota %d' % q['quota'], 'mp_timelimit 0', 'mp_maxrounds 0', 'mp_winlimit 0', 'gm_rtv 0', 'gm_modevote 0', 'gm_modevote_every 0', 'gm_empty 0', 'gm_churn 0', 'rcon_password ' + pw, 'zpc_spots "%s"' % q.get('spots', ''), 'bot_ls_trace %d' % (1 if q.get('trace') else 0)] + q.get('cvars', [])) + '\n')
     w(C + r'\lsrcon.cfg', 'rcon_password "%s"\n' % pw)
@@ -48,6 +45,8 @@ def run(q):
     for d in (A + r'\logs', C + r'\logs'):
         os.makedirs(d, exist_ok=True)
         for f in glob.glob(d + r'\*.log'): os.remove(f)
+    for nav in q.get('delnav', []):   # (a nav learned afresh: the old one out first)
+        if os.path.exists(C + r'\maps\\' + nav): os.remove(C + r'\maps\\' + nav)
     if os.path.exists(D + r'\lstrace.csv'): os.remove(D + r'\lstrace.csv')
     if os.path.exists(D + r'\qconsole.log'): os.remove(D + r'\qconsole.log')
     if STOP.is_set(): return
@@ -59,7 +58,7 @@ def run(q):
         while time.time() - t0 < 60 and 'zpclimb' not in rcon(pw, 'hostname') and not STOP.is_set(): STOP.wait(2)
         STOP.wait(10)
         for c in q.get('cmds', []):
-            o = rcon(pw, c, 30 if ('climbs' in c or 'floodlink' in c) else .8)
+            o = rcon(pw, c, 30 if ('climbs' in c or 'floodlink' in c or 'navadd' in c) else .8)
             if 'climbs' in c or 'floodlink' in c:
                 STOP.wait(3); o += rcon(pw, 'echo')
             open(res + r'\cmds.txt', 'a').write('> ' + c + '\n' + o + '\n'); say(q['label'], c, '->', o.strip()[-200:]); STOP.wait(1)
@@ -69,6 +68,10 @@ def run(q):
         pollAt = time.time()
         while not STOP.is_set() and p.poll() is None and time.time() - g0 < q['secs']:
             STOP.wait(10)
+            if q.get('until'):   # (done early once the console says so: a learned nav's map knowledge written)
+                try:
+                    if q['until'] in open(D + r'\qconsole.log', encoding='latin-1').read(): say(q['label'], 'until seen'); STOP.wait(15); break
+                except OSError: pass
             if q.get('poll') and time.time() - pollAt > 60:
                 pollAt = time.time(); o = rcon(pw, q['poll'])
                 open(res + r'\poll.txt', 'a').write(time.strftime('%H:%M:%S ') + o.replace('\n', ' | ')[:900] + '\n')
