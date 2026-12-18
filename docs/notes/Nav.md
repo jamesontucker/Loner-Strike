@@ -297,3 +297,76 @@ learner made 32).
 old sha added to "replaces"; today's zm_ and tactics entries as they were), scripts/r2-navs.sh: 9 navs + list.json up, 275
 unchanged, nothing deleted. Every one of the 284 files then checked over HTTPS by size and sha256: 0 bad. The pre-upload
 copies: ~/loner-strike-bench/navfix/live-before/.
+
+## 7. Surf maps and their lines (surf-120, 2.0, 2026-12-18; M-005)
+
+Surf is a core mode but no surf map shipped: picking Surf said "Get maps". Now setup's core install brings the two most popular
+surf maps on GameBanana's CS 1.6 Surf category (5501), picked the way the app's store lists them (apiv11 Mod/Index, most
+downloaded and most liked; download counts from each ProfilePage, 2026-12-18):
+
+| Map | GameBanana | Downloads | Likes | Views | Why |
+|---|---|---|---|---|---|
+| surf_water-run | 95643, file 297769 (surf_water-run_2.zip) | 17,108 (1st) | 5 | 39,554 | the most downloaded |
+| surf_ski_2 | 95619, file 317220 (surf_ski_4_2.rar, the map only) | 8,802 (9th) | 11 (the most of the 10 most downloaded) | 104,434 (the most of any, 2.6x the next) | the classic, and Play's Surf preset already named it |
+
+(2nd by downloads, surf_ninja: 14,733 and 3 likes. The most liked overall are 2020s maps with few downloads: surf_cyberwave 21
+likes / 1,031, surf_utopia 12 / 2,719.)
+
+Both pinned in catalog/funmaps.json with a backup copy on dl.lonerstrike.com/maps/surf/<map>/ (upload-only, as the era maps:
+~/loner-strike-bench/surf-mirror/{stage.py,upload.sh}) and full credits (CREDITS.md, the app's credits). Checked whole:
+textures in the .bsp or halflife.wad/cstrike.wad, skies office/cliff in the game, water-run's sprite in its download; its four
+own sounds were never in its download (silent there, harmless).
+
+**Bots.** The 2.0 brain explores a surf map in-game (Go-Explore, cs_bot_surf.cpp) and only has lines after its first minute.
+New in ls-120surf: the explored lines are kept in maps/<map>.lss (read when the map starts if it's for this .bsp and these
+physics; written once exploring's done, never over a file that's there; `bot_ls_surf_build 1` makes the file a map ships with:
+4x the tries). The nav pack carries <map>.lss for surf maps (list.json `lss_sha256`; navpack.rs puts it in with the pair or on
+its own, a missing one doesn't hold the pair up; navs.rs sends it to local servers; r2-navs.sh uploads it).
+
+`bot_ls_surf 3` says what each bot does twice a second (LSSURFB); that found the repeat-pattern falls:
+- walking off the start at a slant onto the side of the first ramp (surf_ski_2's west walkway, water-run's CT corner): the
+  walk-off now picks a ramp that goes on that way and has room either side;
+- lines picked toward dead ends (a place nothing flown on from survives): a target's lines must go on 2 s more;
+- the stock bot wandering a platform until it walked off the far edge into the drop (a fifth of water-run's early deaths):
+  surf bots stand and look for the way off; the stock bot walks only when there isn't one;
+- slow on a ramp (landed on its crest, stalled): pressing into it along the level line kept a bot there until it slipped off;
+  now it dives down the face the way the ramp runs longer, unless the edge is close;
+- no line: riding with a 20 degree dive took riders off a ridge's outer edge; now the middle of the face (climb near the edge);
+- re-picks: well off a line (160 u) a fresh line sooner, and a hop back onto it sooner the faster it goes;
+- with no line on a ramp, its own way unless the ramp ends just ahead (ski_2: bounced off the crest toward the ski's top end).
+
+**The exploring's tries, by start** (scripts: the .lss read back per start). On surf_ski_2 one start - a teleport's destination
+high on the map (-2986 3663 1808) - took 96% of the archive (14,851 of 15,403 lines) and the spawns' lines stopped at the bottom
+of the ski; on surf_water-run one spawn start took 84%. The exploring now picks a start first (by the square root of its places:
+each start alike let one stuck start, bouncing in a corner of water-run, fill the archive), then a place of its lines; and a
+place's better state has to be 5% better. Each spawn is its own start (160 u apart). Even so the spawns' lines on ski_2 don't
+get past the turn at the bottom of the ski (the one from 'outs', above the ski, does): that turn stays ski_2's main fall.
+
+**Measured** (testbench_ubuntu, hlds_linux 127.0.0.1 -nomaster sv_lan 1, Surf mode, 10 bots, 6 min a run, recorded 10 times a
+second by a test-only plugin; ~/loner-strike-bench/surf-results). Before: the 2.0 brain (ls-120r4) with the map's learned nav and
+no lines file; after: ls-120surf with the nav pack's nav, .lsv and .lss. "Stuck" is zz_reg's (as the smoke run); "places" the
+128x128x256 cells bots were in; a life runs from a spawn to a fall (the floor's jail teleport on ski_2, a hurt on water-run).
+
+| run | brain, files | stuck (zz_reg) | standing at spawn 8 s+ | places | life: median distance / past 3000 u | falls (per round) | biggest fall cluster |
+|---|---|---|---|---|---|---|---|
+| base_ski2_a | r4 (before) | 29/2514 | 126 s of 2415 | 371 | 2591 / 0% | 99 (9.0) | 20 |
+| base_ski2_b | r4 (before) | 25/2240 | 40 s of 2192 | 318 | 1121 / 3% | 76 (5.8) | 15 |
+| a10_ski2 | surf (after) | 15/2599 | 108 s of 2533 | 350 | 2691 / 10% | 106 (7.6) | 22 |
+| a10b_ski2 | surf (after) | 543/1660 | 17 s of 1600 | 189 | 2457 / 6% | 14 (7.0) | 4 |
+| base_wr_a | r4 (before) | 0/2188 | 11 s of 2103 | 831 | 1254 / 18% | 135 (9.0) | 16 |
+| base_wr_b | r4 (before) | 49/1887 | 6 s of 1825 | 842 | 937 / 20% | 115 (9.6) | 11 |
+| a10_wr | surf (after) | 0/2202 | 5 s of 2120 | 687 | 2624 / 24% | 110 (7.9) | 8 |
+| a10b_wr | surf (after) | 12/2365 | 19 s of 2232 | 676 | 2638 / 29% | 114 (8.1) | 8 |
+
+- **At the start:** the smoke run's "Ts stuck at spawn 46%" (PC, older harness) didn't show on the bench with the 2.0 brain
+  either way (stuck 25-29 of 2,200-2,500 bot-seconds before, 15 after). Bots stand 2-3 s, then walk off onto the ski. Falls
+  right after the walk-off on ski_2: 1.4-1.6 a round before, 1.4 after (in between, some versions made it worse: fixed).
+- **From the first second:** with the .lss a map's bots have 6,500 (ski_2) / 6,400 (water-run) places of lines when it starts;
+  without, 17 at 10 s and the first minute is exploring.
+- **water-run:** a life goes about twice as far (median 2,624-2,638 u vs 937-1,254), 24-29% get past 3,000 u (18-20%), falls
+  7.9-8.1 a round (9.0-9.6), and no fall spot repeats more than 8 times a run (11-16).
+- **ski_2:** lives get as far or further (2,457-2,691 vs 1,121-2,591) and 6-10% pass the turn at the bottom of the ski (0-3%),
+  but that turn is still where most bots fall (4-5 a round before and after): the repeat pattern left. The spawns' lines don't
+  get through it (above); a bot that does is on a line from higher up. a10b's 543 "stuck" seconds are bots waiting in the jail
+  (where the map sends a fall) through one 5-minute round.
+
