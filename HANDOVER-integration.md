@@ -3,6 +3,14 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Round-4 brain ls-120r4 e5c630a2 (integration, 2026-12-18 05:00-05:45) = ls-120feat14 131ede29 + ls-120r4zp de44a0c2 + ls-120prac fad99146
+(~/regamedll-feat14 worktree, branch ls-120r4; both merges clean). Windows (PC F:\ls-dev\r4brain\rgnr4.cmd, Release): brain-r4.dll
+4027e7a5...abaf. Linux (testbench_ubuntu ~/int120-f14/bldsor4.sh, debian:11-slim, --cpu-shares 256, glibc_test rc 0: GLIBC 2.7 < 2.11,
+GLIBCXX 3.4.15, CXXABI 1.3): cs-r4.so 834b32b6...65c1, 5.30.0.2518-dev. Both + pdb in ~/loner-strike-bench/r4brain/ with SHA256SUMS. The r4zp
+agent: the ZP 4.3 tehina no-hit fix is de44a0c2 (in). en server.json regenerated (i18n-rust --check passes now): 2e4844768.
+Round-4 gate run started ~05:35 on feat14 2e4844768: F:\ls-dev\c13\f14r4a.cmd (fixtures, gatesb, round-4 configs Chromium + WebKit,
+editor/skin sweep) and f14r4b.cmd (selftests, Practice check, stand-in nights; brain-r4).
+
 ## Round 4 merges into feat14-120 (integration, 2026-12-18 night): careerflow-120 9ae48f30e -> 6716309bc; r4b8-120 9498b5720 -> merged.
 **careerflow2 conflict note (from r4b8, U-018 owner decision):** in Career.tsx keep r4b8's version (the pick state set in `go`; the
 "Clan > League > Watching" trail, the sidebar lighting League, the MatchNightPage key); keep careerflow2's careers-side query invalidation;
