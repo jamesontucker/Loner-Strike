@@ -63,6 +63,59 @@ ls-120r4zp + ls-120prac (+ any zpjoin brain change), built once** (dll on the PC
 **r4b10 note:** Picture.data is now Arc<str> (other branches building Picture { data: String } need .into()); Leak/Portals got map, doc fields; pictures upload by POST /api/tools/editor/background-upload (the JSON route no longer takes base64 data). Check B11 against it.
 **r4b3 ready (held for B2):** merge r4b3b-120 33efa9fa3 (r4b3 + r4b1 + BotChat.tsx) after r4b2; then rerun botchat.rs
 the_ui_fixtures_are_what_the_app_answers with LS_WRITE_FIXTURES=1 (status modes are [{id,name}], groups are ids).
+## surf-120 + brain ls-120surf (M-005: Surf's maps and surf bots, 2026-12-18 09:55-12:45): ready to merge, nothing installed or pushed
+Branch **surf-120** off feat14-120 01928a0c1 (worktree ~/loner-strike-surf), code tip **e150890b2** (bfbd55dac app, e150890b2 docs; this ledger commit on top); brain **ls-120surf** off ls-120r4 e5c630a2
+(~/regamedll-surf), tip **f4d5b844** (12 commits). Mac edits + testbench_ubuntu only (the PC was off limits: no Windows .dll, no cargo run). Notes:
+docs/notes/Nav.md section 7.
+- **Maps** (the user: "two of the most popular surf maps on game banana"): GameBanana apiv11 Surf category 5501, most downloaded and
+  most liked, counts from each ProfilePage. **surf_water-run** (95643, file 297769, 17,108 downloads - the most, 5 likes; by *Mario
+  and Nutz, uploaded by natko) and **surf_ski_2** (95619, file 317220 surf_ski_4_2.rar, 8,802 downloads, 11 likes - the most of the
+  10 most downloaded, 104,434 views - 2.6x any other; "Map made by Super Mario" on its own sign, GameBanana key author supermario).
+  Pinned in catalog/funmaps.json (core-funmaps: setup's core install) with by/uploader/credits and a backup copy: sha256
+  ski_2 a2d13c4b770d5761ab2fc8d1c32daa9162a700d5fd7aaaa1b8f4a158a321640a (873,944 B), water-run
+  07d718c26ac5bc42d4b08722ef718efd5ac7cf46914dabd17f74f5e09e0a2760 (804,019 B); both whole (textures in the bsp/halflife.wad/
+  cstrike.wad, skies office/cliff, water-run's sprite in its zip; its 4 own sounds were never in its download: silent).
+- **Mirror UPLOADED** (upload-only, if-none-match, as era-mirror): dl.lonerstrike.com/maps/surf/<map>/<file> + README.txt each,
+  maps/surf/README.txt + index.json; 6 new keys, nothing overwritten or deleted; both files checked over HTTPS by sha256.
+  ~/loner-strike-bench/surf-mirror/{stage.py,upload.sh,upload/}.
+- **App** (surf-120): funmaps.json; CREDITS.md surf section; gamebanana.rs (the catalog test takes maps/surf/ copies); navpack.rs
+  (list.json `lss_sha256`, optional: <map>.lss in with the pair, Step::Lines on its own, a missing one never holds the pair up,
+  ledger-noted/undone; tests a_surf_maps_lines_come_with_it, reads_lists_with_and_without_lines); navs.rs send_lines (local
+  servers get <map>.lss; test surf_lines_go_to_servers); MCP debug.rs bot_ls_surf 3 + bot_ls_surf_build (test surf_switches);
+  scripts/r2-navs.sh uploads .lss; setup.json basicsText mentions Surf's maps; Play spec tests/play-surf.spec.ts (bots.config).
+- **Brain** (ls-120surf, cs_bot_surf.cpp + 1 cvar line in cs_bot_ls.cpp): maps/<map>.lss (explored lines saved once exploring's
+  done, never over a file that's there; read at map start when bsp size + physics match; every number checked; bot_ls_surf_build 1
+  = 4x tries, saves over); bot_ls_surf 3 per-bot LSSURFB lines (state, line, off, pick); fixes found with it: walk-off toward a ramp
+  that goes on with room either side; no dead-end targets (reach 2 s on); stand on a platform instead of the stock bot wandering
+  off its edge (stock bot only when there's no way off); slow on a ramp: dive the way it runs longer (fighting too, aim kept);
+  no line: ride the face's middle (climb near the edge); fresh line at 160 off, re-picks 0.2-0.3 s, hops sooner at speed; the
+  exploring shares tries among starts (sqrt of places; one high teleport start took 96% on ski_2, the spawns' lines starved) and
+  a place's better state must be 5% better. Reviewed (Opus subagent): 3 bugs fixed (unchecked floats, node-cap save, walk window).
+  Linux .so (debian:11 ls-rgd11:outpost, glibc_test rc 0): ~/loner-strike-bench/surfbrain/cs-surf-f4d5b844.so sha256
+  **9ff57efe47dff56b2a0e4ee08dea19c4a7407e947b87e1f003fa3c9ec998f2ed**. **Windows .dll not built.**
+- **Nav pack UPLOADED** (the user asked for the maps to ship in it): live list.json re-downloaded first (sha256 prefix 315ee794,
+  = navfix's pack-final), ~/loner-strike-bench/surf-navpack/stage.py added only the 2 surf entries (with lss_sha256), surf-120's
+  scripts/r2-navs.sh dry-run then upload: 6 files + list.json up, 284 unchanged, 0 deleted; all 7 checked over HTTPS by sha256.
+  list.json now a53d39eff72a..., 144 maps. sha256: ski_2 nav 9993ffbcf6ef, lsv a372dc06f55e, lss 1be7cefce733; water-run nav
+  1637f5c24de0, lsv 86bacd110b7e, lss 17a05f9a35f7 (full: surf-navpack/final/SHA256SUMS). Navs learned on the bench by the 2.0
+  brain (75 / 511 areas, nav check 0 impossible links), .lsv finished, .lss built with bot_ls_surf_build on the ls-120surf brain.
+- **Numbers** (bench, 10 bots, 6 min a run; table and per-run JSON in ~/loner-strike-bench/surf-results, notes Nav.md 7):
+  water-run: a life's median distance 937-1,254 u before -> 2,624-2,664 after, past 3,000 u 18-20% -> 24-31%, falls 9.0-9.6 ->
+  7.9-8.1 a round, biggest repeat fall spot 11-16 -> 7-8, stuck 0-49 -> 0-12 of ~2,200 bot-s (3 runs after, 2 before). ski_2: stuck 25-29 -> 0-15 bot-s (and 543 in one run: bots in the map's jail through a 5-min round),
+  median distance 1,121-2,591 -> 2,457-2,728, past the ski's bottom turn 0-3% -> 6-11%, but that turn is still where most fall
+  (4-5 a round before and after) - the one repeat pattern left; start falls ~1.5 a round either way. The smoke's "Ts stuck at
+  spawn 46%" didn't reproduce on the bench (2.0 brain, either nav). Lines from the first second: 6,500 places at map start.
+- **Checks:** tsc 0; play-surf.spec Chromium large+small + WebKit 3/3 (shots ~/loner-strike-bench/surf-shots, looked at);
+  us-english-check, i18n-keys-check clean; rustfmt parse of the 5 Rust files. **Not run (no PC, no cargo on the Mac):**
+  `cargo test --bins -- navpack navs gamebanana mcp::tests::surf_switches career::maps setup::tests` - please run at merge.
+- **Merge notes:** navpack.rs/navs.rs/gamebanana.rs/mcp debug+tests small hunks; funmaps.json 2 lines + _note; CREDITS.md
+  section; CHANGELOG 2 lines (1.2.0 Maps); Nav.md section 7. **Older r2-navs.sh copies don't know .lss and would delete
+  navs/surf_*.lss** as not listed: nav pack uploads from now on use surf-120's r2-navs.sh (~/loner-strike-sim/navpack-next.py
+  updated to carry .lss). A missing .lss only means the brain explores in-game for its first minute.
+- Cleanup: bench ~/surf (server copy, builds, results) removed after copying what's kept to ~/loner-strike-bench/surf-results;
+  nothing of mine running; the race agent's ~/race untouched. Mac: ~/loner-strike-bench/surf-navpack/try is a dry-run copy
+  (hard links to navfix/pack-final), safe to delete. The Mac's disk hit 100% at ~12:28 (not this agent's files).
+
 ## r4b3-120 (round 4 batch B3 agent, 2026-12-18 02:56-04:10): bot chat labels and the line editor; nothing installed or pushed
 Branch **r4b3-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b3), code commit **83b4afcb3**. Findings U-009, U-044, U-049
 (REVIEW-2.0-r4.md B3).
