@@ -12,7 +12,7 @@ import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
 import { queryClient } from "../queries";
 import { useNav } from "../store";
 import { BusyButton, LoadError, SectionHead, Switch, useConfirm, useToast } from "../ui";
-import { serverText, tr } from "../i18n";
+import { serverText, tr, Trans } from "../i18n";
 import { size } from "./SmarterChat";
 import { setBotsTab } from "./BotTalk";
 import { AiSpecs, type Specs } from "./AiSpecs";
@@ -382,9 +382,9 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
           <Switch on={d.auto_on} label={td("page.autoOn")} disabled={busy("feat:auto")} onChange={(v) => post("feat:auto", "/api/features/prefs", { auto_on: v }, td("page.saving"))} />
         </div>
       </div>
+      {/* (U-102: the place once, as the link) */}
       <p className="muted">
-        {td("page.switches")}{" "}
-        <button type="button" className="link" onClick={() => (setBotsTab("ai"), useNav.getState().go("bots"))}>{td("page.openBots")}</button>
+        <Trans t={(k, v) => tr(`downloads:${k}`, v)} k="page.switchesIn" components={{ bots: <button type="button" className="link inline" onClick={() => (setBotsTab("ai"), useNav.getState().go("bots"))} /> }} />
       </p>
     </div>
   );

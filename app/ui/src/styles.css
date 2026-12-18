@@ -828,6 +828,10 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .pick > svg { grid-row: span 3; margin-top: 2px; }
 .pick[aria-pressed="true"] { color: var(--bone); border-color: rgba(196,181,80,.6); background: var(--panel-2); }
 .pick:disabled { cursor: default; }
+/* (U-098: a picked mode is plain to see: a check mark and a stronger edge) */
+.pick:has(> .check) { position: relative; padding-inline-end: 34px; }
+.pick > .check { top: 8px; inset-inline-end: 10px; font-size: 17px; line-height: 1; }
+.pick[aria-pressed="true"]:has(> .check) { border-color: var(--signal); box-shadow: var(--raised), inset 0 0 0 1px var(--signal); }
 .pick-name { font-weight: 700; }
 .pick-name small { unicode-bidi: isolate; margin-inline-start: 6px; color: var(--bone-faint); font-weight: 600; font-size: 12px; }
 .pick-desc { font-size: 13px; color: var(--bone-faint); line-height: 1.3; }

@@ -292,7 +292,22 @@
     "settings": "preferences options language",
     "yourgame": "my game own local host people",
     "ofYourGame": "{{page}} (your game)",
-    "tools_botchat": "chat lines messages say talk words write own custom"
+    "tools_botchat": "chat lines messages say talk words write own custom",
+    "settings_updates": "update version upgrade new release",
+    "settings_overlay": "overlay in-game hud key f9 borderless fullscreen menu",
+    "settings_phone": "phone mobile remote qr wi-fi wifi",
+    "settings_agents": "ai agents mcp claude assistant",
+    "settings_accessibility": "accessibility text size font scale bigger smaller zoom color blind vision contrast motion",
+    "settings_app": "app language start quit close",
+    "settings_notifications": "notifications alerts notify sound",
+    "settings_privacy": "privacy memory remember data forget",
+    "settings_game": "game folder steam cs 1.6 condition zero switch",
+    "settings_setup": "setup install repair reinstall uninstall remove",
+    "settings_downloads": "downloads models ai voice voices size features install",
+    "settings_backup": "backup restore export import save",
+    "settings_storage": "storage disk space cache clean clear",
+    "settings_help": "help diagnostics trouble problem support logs",
+    "settings_about": "about version credits terms license"
   },
   "backTo": "Back to {{page}}",
   "crossLink": {
