@@ -3,6 +3,21 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## bw6-120 + Practice check (integration, 2026-12-18 14:20-15:10): bw6-120 db6a6a8a1 -> f626b2c67
+**B-W6 was real, at any window size:** with unsaved changes, the "Map editor" crumb (and Back/Forward between the map and the editor's start screen)
+asked "Leave without saving your changes?" though the map stays open with its changes (the start screen then says so). Its small-only failure was
+timing: the spec made its change over /api/tools/editor/cmd, which the page learns of only with its next answer. Before the fix, B-W6 making its
+change the way the page does failed large AND small (the question came up); with it (MapEditor.tsx: useToolSteps("editor") goes between the start
+screen and the open map itself) tsc 0, editor sweep r7s 124 / 6 skipped, winbench + menus WebKit and Chromium all pass. WebKit's B-W2 failure
+(winbench run after editor-menus-layout: K pressed while the "Leave them" sheet still faded out) was the spec: New map now waits for the sheet to go.
+**Practice "rethrow/back none":** right answers for that setup. The bot's own answers were "rethrow ok flash" / "back ok flash run" (the result
+recorded ls_prac_ev, the last event, not the answer); the "none"s were the stand-in person's, who never threw (it can't press attack; a person's
+throw is the same CBasePlayer::ThrowGrenade -> LsPracThrown path as a bot's). r7p also caught a CT bot killing the showing T before it threw (its
+rethrow then "none", rightly). The check (S:\ls-agents\integration\prac\run\sfprac.py; before: sfprac-before-throw.py) now waits for the
+"shown" event (shows again if needed), asks that bot, records the brain's answers, checks the person's "none" before a throw, then has the person
+throw a real flashbang (bench-only plugin prac\sfthrow\sf_throw.amxx: the weapon's release, as gm_botchat's util_throw) and expects "ok".
+Brain r6 dll built: F:\ls-dev\r6brain\brain-r6.dll sha256 60413468846B... f14r8 started ~15:10 on f626b2c67.
+
 ## Round 6 (integration, 2026-12-18 ~14:30): race-120 3d177789e -> a0326de68 (ledger conflict only, both kept); brain **ls-120r6 494bc249** = ls-120r5 913a09d0 + ls-120race e2fb231a
 (same tree as ls-120race). Windows dll: F:\ls-dev\r6brain\rgnr6.cmd -> brain-r6.dll. Linux .so: the race agent's build, ~/loner-strike-bench/r6brain/cs-r6.so
 (= racebrain/cs-race.so 0ba89e67...). ord13-race-gate.patch applied to F:\ls-dev\c13\ord13.mjs (before: ord13-before-race.mjs) with python's full path
