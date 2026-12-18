@@ -228,6 +228,7 @@
     "found": "Found it. Looking again…",
     "hint": "Installed somewhere unusual, like another Steam library or drive? Choose the Half-Life folder: the one with cstrike or czero in it.",
     "onComputer": "Set the game up on the computer that runs Loner-Strike.",
-    "getIt": "Get the game"
+    "getIt": "Get the game",
+    "stillNone": "Still no Counter-Strike 1.6 or Condition Zero found. If it's in another Steam library or on another drive, choose its Half-Life folder."
   }
 }

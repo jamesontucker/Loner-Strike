@@ -139,6 +139,62 @@ export const ALL_PAGES: PageDef[] = HUBS.flatMap((h) => h.pages);
 export const MEMORY_PAGE = ALL_PAGES.find((p) => p.key === "bots:memory")!;
 export const SETTINGS_PAGE: PageDef = sec("settings", "settings");
 
+/** Settings' parts: its "On this page" chips and Jump to's Settings items (U-095). `fresh`: new in
+ *  2.0, badged "new" until it's been opened (U-097); `computer`: only on the computer running
+ *  Loner-Strike (not on a phone). Each part's section is settings-<id> or a ref (AppSettings.tsx). */
+export type SettingsPart = { id: string; label: () => string; fresh?: boolean; computer?: boolean };
+export const SETTINGS_PARTS: SettingsPart[] = [
+  { id: "updates", label: () => tr("settings:updates.title") },
+  { id: "overlay", label: () => tr("settings:overlay.title"), fresh: true },
+  { id: "phone", label: () => tr("settings:phone.title") },
+  { id: "agents", label: () => tr("agents:aiAgents"), computer: true },
+  { id: "accessibility", label: () => tr("settings:access.title"), fresh: true },
+  { id: "app", label: () => tr("settings:app.title") },
+  { id: "notifications", label: () => tr("settings:notifications.title") },
+  { id: "privacy", label: () => tr("botmemory:privacy.title"), fresh: true },
+  { id: "game", label: () => tr("settings:game.title") },
+  { id: "setup", label: () => tr("settings:setup.title") },
+  { id: "downloads", label: () => tr("downloads:page.title"), fresh: true, computer: true },
+  // (the page's later parts were missing here: Backup, Storage and Help were a long scroll away)
+  { id: "backup", label: () => tr("settings:backup.title") },
+  { id: "storage", label: () => tr("settings:storage.title") },
+  { id: "help", label: () => tr("settings:help.title") },
+  { id: "about", label: () => tr("settings:about.title") },
+];
+/** The Settings parts this device has (a phone has no AI agents or downloads). */
+export const settingsParts = () => SETTINGS_PARTS.filter((p) => !p.computer || ON_THIS_COMPUTER);
+/** Words people use for a Settings part, for Jump to: its name, "settings" and nav.json jump.settings_<id>. */
+export const settingsPartWords = (p: SettingsPart) => {
+  const k = `nav:jump.settings_${p.id}`;
+  return `${p.label()} ${tr("nav:section.settings")} ${hasText(k) ? tr(k) : ""}`.toLowerCase();
+};
+
+// ---- "new" badges on Settings' parts (U-097): gone once that part has been opened ----------
+const SEEN_KEY = "ls.settings.seenNew";
+const readSeen = (): string[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]");
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+export const useSettingsSeen = create<{ seen: string[]; see: (id: string) => void }>((set, get) => ({
+  seen: readSeen(),
+  see: (id) => {
+    if (get().seen.includes(id) || !SETTINGS_PARTS.some((p) => p.id === id && p.fresh)) return;
+    const seen = [...get().seen, id];
+    set({ seen });
+    try {
+      localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+    } catch {
+      /* (private window: the badge comes back next time) */
+    }
+  },
+}));
+/** Opens Settings on one of its parts (Jump to), asking first about unsaved edits. */
+export const openSettingsPart = (id: string, ask: Ask | null) => openPage("settings", ask).then((ok) => ok && useNav.getState().go("settings", id));
+
 /** The key of the page that's open (section, and the tool when it's Tools). */
 export function pageKey(section: Section, tool: string): string {
   if (section === "tools") return tool ? `tools:${tool}` : "tools:overview";

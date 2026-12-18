@@ -19,7 +19,7 @@ import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
 import { MemorySwitch } from "./botmemory/MemorySwitch";
-import { MEMORY_PAGE, openPage } from "../hubs";
+import { MEMORY_PAGE, openPage, settingsParts, useSettingsSeen } from "../hubs";
 import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
 import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
 // AI agents (MCP): its own chunk, loaded when Settings opens
@@ -41,7 +41,7 @@ const TROUBLE: [string, Section, string | undefined, string][] = [
 // (the text sizes in ui.tsx's SCALES, in order)
 const SCALE_KEYS = ["small", "normal", "large", "larger"];
 /** "On this page" parts found by their section's id (settings-<part>) rather than a ref */
-const BY_ID = ["agents", "accessibility", "app", "privacy", "backup", "storage", "help"];
+const BY_ID = ["agents", "accessibility", "app", "privacy", "backup", "storage", "help", "about"];
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -103,6 +103,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   useEffect(() => {
     const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : focus === "notifications" ? notifyRef : focus === "downloads" ? downloadsRef : null;
     if (!ref) return;
+    useSettingsSeen.getState().see(focus!);
     useNav.getState().clearFocus();
     ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
     setLit(focus);
@@ -116,6 +117,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   // the parts with no ref of their own (AI agents is its own component): found by their id
   useEffect(() => {
     if (!focus || !BY_ID.includes(focus)) return;
+    useSettingsSeen.getState().see(focus);
     useNav.getState().clearFocus();
     document.getElementById(`settings-${focus}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
     setLit(focus);
@@ -290,24 +292,10 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
 
   // (a part of this page: scrolled to and lit up, as from a link elsewhere)
   const goPart = (part: string) => useNav.getState().go("settings", part);
-  // "On this page": the page is long; each part a click away
-  const parts: [string, string, boolean?][] = [
-    ["updates", t("updates.title")],
-    ["overlay", t("overlay.title"), true],
-    ["phone", t("phone.title")],
-    ...(ON_THIS_COMPUTER ? [["agents", tr("agents:aiAgents")] as [string, string]] : []),
-    ["accessibility", t("access.title"), true],
-    ["app", t("app.title")],
-    ["notifications", t("notifications.title")],
-    ["privacy", tr("botmemory:privacy.title")],
-    ["game", t("game.title")],
-    ["setup", t("setup.title")],
-    ["downloads", tr("downloads:page.title"), true],
-    // (the page's later parts were missing here: Backup, Storage and Help were a long scroll away)
-    ["backup", t("backup.title")],
-    ["storage", t("storage.title")],
-    ["help", t("help.title")],
-  ];
+  // "On this page": the page is long; each part a click away (hubs.ts SETTINGS_PARTS, also Jump to's).
+  // A part new in 2.0 is badged "new" until it's been opened (U-097).
+  const seen = useSettingsSeen((s) => s.seen);
+  const parts = settingsParts().map((p) => [p.id, p.label(), !!p.fresh && !seen.includes(p.id)] as const);
   return (
     <div className="stack narrow app-settings">
       <nav className="settings-jump chips" aria-label={t("jump.label")}>
@@ -638,7 +626,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
         </Sheet>
       )}
 
-      <section>
+      <section id="settings-about" className={litClass("about")}>
         <SectionHead title={t("about.title")} />
         <p className="muted">
           <Trans

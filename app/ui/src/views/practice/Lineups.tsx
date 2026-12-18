@@ -153,7 +153,8 @@ const howLabel = (t: TFn, how: string) => (["stand", "duck", "jump", "run"].incl
 function record(t: TFn, l: Lineup) {
   const r = l.record;
   if (!r || !r.tries) return <span className="muted">{t("notTried")}</span>;
-  return r.best >= 0 ? t("recordBest", { landed: r.landed, tries: r.tries, best: r.best }) : t("record", { landed: r.landed, tries: r.tries });
+  // (U-101: "closest N units off", with what a unit is and which way is better on hover)
+  return r.best >= 0 ? <span className="prac-best" title={t("recordBestTip")}>{t("recordBest", { landed: r.landed, tries: r.tries, best: r.best })}</span> : t("record", { landed: r.landed, tries: r.tries });
 }
 
 /** The lineups seen from above: where each is thrown from (a dot) and where it lands (a ring) */
