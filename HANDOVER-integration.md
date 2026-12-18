@@ -3,6 +3,28 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## tactics-r4-120, part 2 (Tactics round 4 agent, 2026-12-17 07:00-22:15): ready to merge, nothing installed or pushed
+**App tactics-r4-120 tip after this ledger commit; book/PROVEN tip 751dfc9f3. Brain ls-120tac4 tip d3ea0c4d** (1f568d3f JoinStop,
+c972e971 CT posts only on the planted site's side, d3ea0c4d investigate-noise null read). Supersedes the part-1 entry below where they differ.
+- **Release builds (final brain d3ea0c4d):** ~/loner-strike-bench/tac4/ mp.dll d16f1ef05fd3...1bbd (PC build slot, MSBuild as
+  rgnb8b), cs.so 1f1f3a308c8d...2401 (Debian 11 Docker = B8's bldso2, glibc_test rc 0, 5.30.0.2479-dev), SHA256SUMS + BUILD.txt.
+  The crash fix came from a PC test server's minidump (mp.dll+0x3052bf = InvestigateNoiseState::AttendCurrentNoise, stock code).
+- **Navs uploaded (user-approved):** scripts/r2-navs.sh with a full copy of the live pack, only the 4 navs + list.json changed (dry
+  run: 278 unchanged, nothing deleted; old nav shas in "replaces"); verified over HTTPS by size + sha256: de_cpl_strike.nav 358976
+  5359a7a9..., de_cpl_fire.nav 554385 3fd589e5..., de_russka.nav 346414 ed343c0d..., de_piranesi.nav 1160091 98fa5e89..., list.json
+  40161 6e944488.... Before-copies: ~/loner-strike-bench/tactics-research/navpack-before-r4/. Upload folder:
+  ~/loner-strike-sim/navpack/tactics-r4-upload/.
+- **CT meeting spots:** brain fix in; A/B with the fix: posts back in the three books don't help (russka 59 vs 44 without, strike 61
+  vs 55, piranesi equal) - they stay out. piranesi snag: already gone with nav v3 (stuck near the walkway 235-252 -> 0-15 an arm).
+- **Core re-check on this brain (bench + PC as second bench, pairs never mixed):** dust2 T re-weighted (70.8 vs 67.2, 360/360);
+  tuscan CT, forge CT and prodigy CT re-weighted and pass; inferno, cbble, nuke, aztec, dust, cpl_mill both sides, mirage T,
+  contra T, train CT, tuscan T, forge T, prodigy T pass unchanged. **Not proven any more (false in both PROVEN lists, play as plain bots):
+  train T, mirage CT, contra CT** - 3 re-tune rounds each, numbers in tactics-research HANDOVER-playbook.md "Round 4, part 2".
+- **Tests (PC S:\ls-agents\tactics-r4, build slot, -j 2):** on 751dfc9f3 full cargo **2220 passed, only the 5 known**; mcp_route_coverage
+  passes (--ignored); tactics:: 10, career:: 282. Brain: Windows smoke 60 rounds (mirage/inferno CT books), no crash.
+- **Clean-up:** PC lanes/target/repo removed (scripts, logs and test dlls left in S:\ls-agents\tactics-r4); bench ~/t4 game copies
+  removed (results/scripts left); no servers, watchers or chains of mine running.
+
 ## tactics-r4-120 (Tactics round 4 agent, 2026-12-16 20:40 - 12-17 07:00): ready to merge, nothing installed or pushed
 Branch **tactics-r4-120 tip 0c7d039d9** off cut13-120 b8139c2e1 (4 commits, app only; worktree ~/loner-strike-tactics-r4) + brain
 **ls-120tac4 1f568d3f** off ls-120cut13-r2 461e2e94 (worktree ~/regamedll-tac4) + **new navs** for de_cpl_strike, de_cpl_fire, de_russka,
