@@ -619,7 +619,6 @@
     "readEntityClasses": "Đã đọc {{count}} class entity từ file.",
     "showing500OfNarrow": "Đang hiện 500/{{count}}. Thu hẹp tìm kiếm để thấy phần còn lại.",
     "turnsRoundTheMiddle": "Xoay quanh tâm phần đang chọn. Trục Z xoay như la bàn; vừa xoay vừa dời để có cầu thang xoắn ốc.",
-    "sunNoneYetOne": "Mặt trời (chưa có: sẽ thêm một cái)",
     "pickN": "Chọn {{n}}",
     "pickName": "Chọn {{name}}",
     "removeName": "Gỡ {{name}}"

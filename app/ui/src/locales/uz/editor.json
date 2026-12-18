@@ -652,7 +652,6 @@
     "readEntityClasses": "Undan {{count}} ta entity klassi o‘qildi.",
     "showing500OfNarrow": "{{count}} tadan 500 tasi ko‘rsatilmoqda. Qolganini ko‘rish uchun qidiruvni toraytiring.",
     "turnsRoundTheMiddle": "Tanlanganning o‘rtasi atrofida buradi. Z kompas kabi buradi; burish va surishni birga ishlatsangiz, vintsimon zinapoya chiqadi.",
-    "sunNoneYetOne": "Quyosh (hali yo‘q: bittasi qo‘shiladi)",
     "pickN": "Tanlash: {{n}}",
     "pickName": "Tanlash: {{name}}",
     "removeName": "Olib tashlash: {{name}}"

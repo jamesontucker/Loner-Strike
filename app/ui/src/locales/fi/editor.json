@@ -652,7 +652,6 @@
     "readEntityClasses": "Siitä luettiin entiteettiluokkia: {{count}}.",
     "showing500OfNarrow": "Näytetään 500 / {{count}}. Tarkenna hakua nähdäksesi loput.",
     "turnsRoundTheMiddle": "Kääntää valinnan keskikohdan ympäri. Z kääntää kuin kompassi; käännä ja siirrä yhtä aikaa, niin saat kierreportaat.",
-    "sunNoneYetOne": "Aurinko (ei vielä: yksi lisätään)",
     "pickN": "Valitse {{n}}",
     "pickName": "Valitse {{name}}",
     "removeName": "Poista {{name}}"

@@ -652,7 +652,6 @@
     "readEntityClasses": "Classes de entidades lidas do ficheiro: {{count}}.",
     "showing500OfNarrow": "A mostrar 500 de {{count}}. Restringe a pesquisa para veres o resto.",
     "turnsRoundTheMiddle": "Roda em torno do centro da seleção. O Z roda como uma bússola; roda e move ao mesmo tempo para uma escada em caracol.",
-    "sunNoneYetOne": "Sol (ainda não há: é adicionado um)",
     "pickN": "Selecionar {{n}}",
     "pickName": "Selecionar {{name}}",
     "removeName": "Remover {{name}}"

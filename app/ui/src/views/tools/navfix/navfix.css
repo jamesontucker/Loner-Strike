@@ -28,7 +28,7 @@
 .navfix-reach { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
 .navfix-reach-row { width: 100%; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 2px; padding: 3px 6px; background: none; color: var(--bone); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
 .navfix-reach-row:hover:not(:disabled) { background: var(--panel-2); }
-.navfix-reach-row:disabled { color: var(--bone-faint); cursor: default; }
+.navfix-reach-row:disabled { color: var(--bone-faint); opacity: .45; cursor: default; }
 .navfix-reach-row .push { margin-left: auto; font-variant-numeric: tabular-nums; }
 .navfix-page i.k-ok, .navfix-page i.k-never, .navfix-page i.k-trap, .navfix-page i.k-falls { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .navfix-page .navfix-bar i { height: 100%; width: auto; border-radius: 0; }

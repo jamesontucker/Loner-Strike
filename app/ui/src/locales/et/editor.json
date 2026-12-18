@@ -652,7 +652,6 @@
     "readEntityClasses": "Sellest loeti olemiklasse: {{count}}.",
     "showing500OfNarrow": "Näidatakse 500/{{count}}. Ülejäänute nägemiseks kitsenda otsingut.",
     "turnsRoundTheMiddle": "Pöörab valitu keskpunkti ümber. Z pöörab nagu kompass; pööra ja liiguta korraga, et saada keerdtrepp.",
-    "sunNoneYetOne": "Päike (veel pole: üks lisatakse)",
     "pickN": "Vali {{n}}",
     "pickName": "Vali {{name}}",
     "removeName": "Eemalda {{name}}"

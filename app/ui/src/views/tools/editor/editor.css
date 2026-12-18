@@ -240,3 +240,16 @@
   .tools-head:has(~ .editor-page) .section-title { flex: 1 1 auto; min-height: 0; }
   .tools-head:has(~ .editor-page) .section-title h2 { font-size: 20px; }
 }
+
+/* U-030 (2.0): a narrow middle column (the 820x600 smallest window, a half-screen one) still shows the view.
+   The sides fold to their tabs there (Dock.tsx); the tool options keep to one row that scrolls sideways
+   instead of stacking into a tall column over the view; the view keeps at least 240 px of height and an
+   opened bottom dock gives way to it (it scrolls inside). */
+.editor-page .tools-stage { container: ed-stage / inline-size; }
+@container ed-stage (max-width: 640px) {
+  .editor-options { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .editor-options > * { flex: none; }
+  .editor-options label { white-space: nowrap; }
+}
+.editor-page .tools-canvas { min-height: 240px; }
+.editor-page .ed-dock-bottom-area:not(.folded) { flex: 0 1 auto; min-height: 96px; }

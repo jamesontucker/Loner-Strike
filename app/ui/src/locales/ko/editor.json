@@ -619,7 +619,6 @@
     "readEntityClasses": "엔티티 클래스 {{count}}개를 읽었어요.",
     "showing500OfNarrow": "{{count}}개 중 500개만 표시해요. 나머지를 보려면 검색 범위를 좁히세요.",
     "turnsRoundTheMiddle": "선택한 것의 중심을 기준으로 회전해요. Z는 나침반처럼 돌려요. 회전과 이동을 함께 하면 나선 계단이 돼요.",
-    "sunNoneYetOne": "태양 (아직 없음: 하나 추가돼요)",
     "pickN": "{{n}} 선택",
     "pickName": "{{name}} 선택",
     "removeName": "{{name}} 제거"

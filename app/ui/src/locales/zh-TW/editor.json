@@ -619,7 +619,6 @@
     "readEntityClasses": "從中讀取了 {{count}} 個實體類別。",
     "showing500OfNarrow": "顯示 {{count}} 個中的 500 個。縮小搜尋範圍才能看到其他的。",
     "turnsRoundTheMiddle": "繞著選取項目的中心旋轉。Z 軸像指南針一樣旋轉；同時旋轉和移動就能做出螺旋梯。",
-    "sunNoneYetOne": "太陽（還沒有：會新增一個）",
     "pickN": "選取 {{n}}",
     "pickName": "選取 {{name}}",
     "removeName": "移除 {{name}}"

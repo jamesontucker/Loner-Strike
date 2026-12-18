@@ -607,6 +607,33 @@ the wall. Rules, root cause, every number: docs/notes/Nav.md "6. Links no player
 - Cleanup: S:\ls-agents\navfix deleted; nothing of mine running; kept F:\ls-dev\brain-navfix-*.dll/pdb and the Mac results in
   ~/loner-strike-bench/navfix (runs/, learn/, scan/).
 
+## r4b12-120 (round 4 batch B12 agent, 2026-12-18 03:00-03:45): ready to merge, nothing installed or pushed
+Branch **r4b12-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b12), code tip **75f14fb97** (2 commits: a908a1074 code, spec
+wording). REVIEW-2.0-r4.md B12, UI only (no cargo). Decisions: U-077 "Test in Play" everywhere, U-078 a missing sun always added on Save.
+- **U-024:** en editor.json extras.dropItOnTheMap / modesKitIsntInstalled back. New **scripts/i18n-keys-check.py** (python, runs on the
+  Mac): every literal tr("ns:key") / t("ns:key") / <Trans k=...>, and t("key") in a file with one useT("ns"), must have English (plural
+  forms count); 11,339 uses, clean now (it found only those two). **Integration: add it to the i18n gates.**
+- **U-028:** MenuBar useFitToWindow measures the room under an open menu (resize too) instead of 100vh-56px; View/Map last items reach
+  at 1440x900 and 820x600, normal and Focus.
+- **U-029:** opacity .45 on .ed-menu-list button:disabled (Recent files heading kept), .tl-menu-item:disabled (ux.css),
+  .tl-check:has(input:disabled) (common.css), .navfix-reach-row:disabled; a disabled editor menu item's title is its "needs" reason.
+- **U-030:** Dock.tsx: sides measured from .editor-main (ResizeObserver; was innerWidth-110), fitDock() shrinks them to their floors,
+  then folds the left, then the right, to a 30 px vertical tab strip when the view would be under 380 px; a tab opens the panel over the
+  view (click in the view / Esc / the tab closes it; showPanel to a folded side opens it too). editor.css: options one sideways-scrolling
+  row in a narrow stage (container ed-stage), view min-height 240, an open bottom dock shrinks (min 96). 820x600: view 432 px wide.
+- **U-076:** p5.css `.ed-form > label.editor-check` flex. **U-077:** 27 editor.json values + 2 editorParity footers; CompilePanel.tsx's
+  hardcoded `Playtest: ${name}` uses playtestName (no batch owns that file). Studio's own Playtest left alone. **U-078:** heading "Sun",
+  note editor:dialogs.noSunYet when there's none, the default-values condition dropped; sunNoneYetOne removed from all 45 locales.
+- **Specs:** new tests/editor-menus-layout.spec.ts (U-028/029/030/076/077/078, shots to LS_SHOTS). Old-wording asserts updated in
+  editor-bar, editor-compile-101, editor-community-maps, editor-coverage-map, editor-parity (not run here: they compile; text only).
+- **Tests (PC, S:\ls-agents\r4b12: feat14 test binary copied from integration target-gn, own game copy, serve_tools_dev :8512, Vite
+  :5512, headless, below normal):** tsc 0; editor-menus-layout **6/6 Chromium, 6/6 WebKit**; editor-bar, editor-ux, editor-popout-hold,
+  editor-ramp, editor-extras large+small **46 passed, 2 skipped**; i18n-check, us-english-check, i18n-keys-check clean. Shots looked at
+  (menus 1440/820/Focus, Edit with nothing picked, new map 820x600 folded + Inspect open, 1024x680, Grid dialog, Map properties).
+  One WebKit U-078 failure was the dev server killed by r4b1's cleanup (03:28); the clean rerun passed.
+- Files: locales/*/editor.json (en: extras, dock.folded*, dialogs.noSunYet, the Test in Play values; others: sunNoneYetOne removed),
+  en/editorParity.json, MenuBar.tsx, Dock.tsx, Dialogs.tsx, CompilePanel.tsx (one line), p5.css, editor.css, common/ux.css,
+  common/common.css, navfix/navfix.css, scripts/i18n-keys-check.py, the specs above.
 ## seekfilter2-120 (r3b1 agent, 2026-12-17 07:40-07:58): for the next install, nothing installed or pushed
 Branch **seekfilter2-120** off cut13-120 57af0c9a1 (worktree ~/loner-strike-seek2), code commit **7f6c8de1b** (v6 gate: "me adiciona no
 orkut" got through). The game's seek pattern and the app's copy (word for word) add orkut, msn (messenger), icq, xfire, yahoo

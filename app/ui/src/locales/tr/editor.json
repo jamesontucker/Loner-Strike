@@ -619,7 +619,6 @@
     "readEntityClasses": "İçinden {{count}} entity sınıfı okundu.",
     "showing500OfNarrow": "{{count}} sonucun 500'ü gösteriliyor. Gerisini görmek için aramayı daralt.",
     "turnsRoundTheMiddle": "Seçilenin ortası etrafında döndürür. Z, pusula gibi döndürür; spiral merdiven için döndürme ve kaydırmayı birlikte kullan.",
-    "sunNoneYetOne": "Güneş (henüz yok: bir tane eklenir)",
     "pickN": "Seç ({{n}})",
     "pickName": "Seç: {{name}}",
     "removeName": "Kaldır: {{name}}"

@@ -874,7 +874,7 @@ export function CompilePanel() {
 
       {steps && (
         <div className="compile-steps-box" aria-live="polite">
-          <strong className="small-note">{playing ? `Playtest: ${name}` : tr("editor:compilePanel.playtestSteps")}</strong>
+          <strong className="small-note">{playing ? tr("editor:compilePanel.playtestName", { name }) : tr("editor:compilePanel.playtestSteps")}</strong>
           <ol className="compile-steps" aria-label={tr("editor:compilePanel.playtestSteps")}>
             {steps.map((x) => {
               const t = x.state === "running" && x.started ? Math.max(0, Math.round((now - x.started) / 1000)) : x.seconds;
