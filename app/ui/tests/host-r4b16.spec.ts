@@ -63,7 +63,7 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${process.env.LS_SHOTS}/r4b16-${name}-${page.viewportSize()!.width}.png`, fullPage: true });
 }
 const yes = async (page: Page, ok: string) => {
-  const dialog = page.getByRole("dialog");
+  const dialog = page.getByRole("alertdialog");
   await dialog.getByRole("button", { name: ok, exact: true }).click();
 };
 
@@ -79,16 +79,17 @@ test("U-036: a ban for a set time is listed with its time left and who made it, 
   // the footnote no longer says timed bans end at a restart or aren't listed
   await expect(page.getByText(/puts them back/)).toBeVisible();
   await expect(page.getByText(/aren't listed here/)).toHaveCount(0);
+  await row.scrollIntoViewIfNeeded();
   await shot(page, "bans");
   await row.getByRole("button", { name: "Unban" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Unban spinbot_steve?");
+  await expect(page.getByRole("alertdialog")).toContainText("Unban spinbot_steve?");
   await yes(page, "Unban");
   await expect.poll(() => posts.find(([p]) => p === "/api/admins/unban")?.[1]).toEqual({ kind: "id", value: "STEAM_0:1:4242" });
   // banning for a set time says it lasts through restarts
   await page.locator(".ban-form input").fill("STEAM_0:0:777");
   await page.locator(".ban-form select").selectOption("10080");
   await page.locator(".ban-form").getByRole("button", { name: "Ban" }).click();
-  await expect(page.getByRole("dialog")).toContainText("lasts through restarts and updates");
+  await expect(page.getByRole("alertdialog")).toContainText("lasts through restarts and updates");
   await page.keyboard.press("Escape");
   expect(errors).toEqual([]);
 });
@@ -104,9 +105,10 @@ test("U-104: Player history has Unban for a banned player (Give a role waits unt
   const andy = page.locator(".people li", { hasText: "aimbot_andy" });
   await expect(andy.locator(".role-badge.banned")).toHaveText("Banned");
   await expect(andy.getByRole("button", { name: "Ban", exact: true })).toHaveCount(0);
+  await timed.scrollIntoViewIfNeeded();
   await shot(page, "history");
   await andy.getByRole("button", { name: "Unban" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Unban aimbot_andy?");
+  await expect(page.getByRole("alertdialog")).toContainText("Unban aimbot_andy?");
   await yes(page, "Unban");
   await expect.poll(() => posts.find(([p]) => p === "/api/admins/unban")?.[1]).toEqual({ kind: "id", value: "STEAM_0:0:66613" });
   // someone not banned keeps Ban and Give a role
@@ -120,6 +122,7 @@ test("U-105: chat messages saved every 4 minutes show 4 min picked", async ({ pa
   const { errors } = await app(page);
   await openServer(page, "Dust2 only");
   await openTab(page, "Game", "Rotation & extras");
+  await page.getByRole("tab", { name: "Chat messages" }).click();
   const how = page.getByRole("group", { name: "How often" });
   await how.scrollIntoViewIfNeeded();
   await expect(how.getByRole("button", { name: "4 min" })).toHaveAttribute("aria-pressed", "true");
@@ -128,12 +131,13 @@ test("U-105: chat messages saved every 4 minutes show 4 min picked", async ({ pa
   expect(errors).toEqual([]);
 });
 
-test("U-106: your game counts people and bots apart, the sidebar too", async ({ page }) => {
+test("U-106: your game counts people and bots apart; the sidebar names the people", async ({ page }) => {
   const { errors } = await app(page);
-  const play = side(page).locator(".hub-head", { hasText: "Play" });
-  await expect(play).toContainText(/de_dust2 · \d+ (person|people) \+ \d+ bots?/);
+  // (Play's line shows while its group is folded: Host open instead)
   await side(page).locator(".hub-head", { hasText: "Host" }).click();
-  await side(page).locator(".side-server", { hasText: "Your game" }).click();
+  const play = side(page).locator(".hub-head", { hasText: "Play" });
+  await expect(play.locator(".hub-hint")).toHaveText(/^de_dust2 · \d+ (person|people)$/);
+  await side(page).locator(".side-server.your-game-row").click();
   const card = page.locator(".yg-card").first();
   await expect(card).toContainText(/Hosting de_dust2 · .* · \d+ (person|people) \+ \d+ bots? of \d+/);
   await expect(card.getByRole("button", { name: /^Who's on \(\d+ (person|people)\)$/ })).toBeVisible();
@@ -152,6 +156,7 @@ test("U-107: Community content names a mode as Game mode (its id in the tooltip)
   await expect(ctf.locator("[title]", { hasText: "Game mode" })).toHaveAttribute("title", "Its id on the server: ctf");
   await expect(page.getByText(/fast downloads, when they're on/)).toBeVisible();
   await expect(page.getByText(/FastDL/)).toHaveCount(0);
+  await ctf.scrollIntoViewIfNeeded();
   await shot(page, "community-content");
   expect(errors).toEqual([]);
 });
@@ -169,6 +174,10 @@ test("U-108: a stopped server's Modes tab picks the mode it starts in; Rules and
   await expect(other).toHaveAttribute("aria-pressed", "true");
   // the same pick as "Start in" in the header
   await expect(page.getByRole("combobox", { name: "Mode the server starts in" }).locator("option:checked")).toHaveText(name);
+  // the start button on its own line under the picks
+  const pickBox = (await picks.boundingBox())!;
+  const startBox = (await page.locator(".waiting").getByRole("button", { name: "Start the server" }).boundingBox())!;
+  expect(startBox.y).toBeGreaterThan(pickBox.y + pickBox.height - 1);
   await shot(page, "stopped-modes");
   await tabs(page).getByRole("tab", { name: "Rules" }).click();
   await expect(page.locator(".waiting")).toContainText("These settings are read from the running server. Start it to see and change them.");

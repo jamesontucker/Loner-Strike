@@ -257,7 +257,7 @@
     "career": "Week {{week}} · {{clan}}",
     "lockerRoom_one": "{{count}} waiting in the Locker room",
     "lockerRoom_other": "{{count}} waiting in the Locker room",
-    "playing": "{{map}} · {{who}}",
+    "playing": "{{map}} · {{people}}",
     "host_one": "{{n}} of {{count}} running",
     "host_other": "{{n}} of {{count}} running",
     "hostShared_one": "{{count}} shared with you",

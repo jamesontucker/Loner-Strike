@@ -674,7 +674,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 .waiting > p { max-width: 62ch; margin: 0 0 6px; }
 .waiting > .btn { margin-top: 14px; }
 .waiting > .row { margin-top: 20px; } /* collapses with the p's 6px: lines up with the lone button's 6 + 14 */
-.waiting > .start-mode-cards { max-width: 760px; margin-top: 10px; } /* a stopped server's Modes tab: the mode it starts in */
+.waiting > .start-mode-cards { display: flex; width: fit-content; max-width: 760px; margin-top: 10px; } /* a stopped server's Modes tab: the mode it starts in */
 .thumb { background-size: cover; background-position: center; }
 
 

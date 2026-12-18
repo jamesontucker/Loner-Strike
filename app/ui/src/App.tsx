@@ -26,7 +26,7 @@ import { QuickBar } from "./views/QuickBar";
 import { Sounds } from "./views/Sounds";
 import { FUN_NOTE, MatchButtons, RULES_NOTE, SavedSettingsPage, SettingsPage } from "./views/Settings";
 import { Welcome } from "./views/Welcome";
-import { isYourGamePage, whoOn, YourGame } from "./views/YourGame";
+import { isYourGamePage, YourGame } from "./views/YourGame";
 import { WhatsNew } from "./views/WhatsNew";
 import { anySetUp, Setup } from "./views/Setup";
 // 2.0: the sidebar's hubs (hubs.ts), Jump to (⌘K) and the cross-links' Back to
@@ -978,7 +978,7 @@ function hubStatus({ t, last, localOnline, servers, attention, careers }: { t: T
       pill: count(waiting, t("hint.lockerRoom", { count: waiting })),
     },
     play: {
-      hint: localOnline ? t("hint.playing", { map: localOnline.state.map, who: whoOn(localOnline.state.humans, localOnline.state.bots) }) : lastLabel("play", "play"),
+      hint: localOnline ? t("hint.playing", { map: localOnline.state.map, people: tr("nav:who.people", { count: localOnline.state.humans }) }) : lastLabel("play", "play"),
       dot: localOnline ? "on" : undefined,
     },
     host: {
