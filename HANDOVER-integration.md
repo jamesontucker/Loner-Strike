@@ -15,7 +15,7 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
   feat14 brain, Full v6): silent orders 0 in Mg10 (6 of 6 said, 1.90 s), Bog10 (13 of 17 said, 1.39 s; "Some of you push mid with me."
   answered "lets go" at 1.1 s), Rnog10 (6 of 9 said, 1.41 s); AI replies 145-160 ms; Lang10 replies in ru/de. Radio WebKit "start their
   streams" passes on the Mac (2/2). Linux brain gates (release): pass, with an ls_outpost dip (c12 9/10/10 vs feat14 8/8/8) to look at.
-## r4b16-120 (review r4 batch B16 "Host and servers", 2026-12-18 02:57-): ready to merge, nothing installed or pushed
+## r4b16-120 (review r4 batch B16 "Host and servers", 2026-12-18 02:57-03:55): ready to merge, nothing installed or pushed
 Branch **r4b16-120** off feat14-120 6f410704f (worktree ~/loner-strike-r4b16; PC S:\ls-agents\r4b16: repo, target seed, shots; mine,
 can go after the merge). REVIEW-2.0-r4.md U-036 (decision as recommended), U-104..U-109. **U-103 skipped on purpose** (wording left
 unchanged, the owner decides; server.json:1538 / friends.json untouched).
@@ -45,7 +45,15 @@ unchanged, the owner decides; server.json:1538 / friends.json untouched).
   Community.tsx (1 line), ServerExtras.tsx, Servers.tsx, YourGame.tsx, tools/community/ServerContent.tsx, styles.css (1 line), locales en
   admins/community/moderation/nav/players/server (admins.alreadyBannedForGood only)/servers/skins, tests/host-r4b16.spec.ts, bots.config.ts.
   Note: `i18n-rust.py --check` already fails on feat14 (career region keys not regenerated); I added only my key by hand.
-TESTS_PLACEHOLDER
+- **Tests (PC S:\ls-agents\r4b16, slot1/slot2, -j 2, below normal):** admins:: **15/15** (new timed_bans_outlast_a_restart,
+  timed_bans_are_kept_and_listed), mcp:: **89 passed** (unban Ask + reads asserted), **mcp_route_coverage passes**. tsc 0 on the tip.
+  Playwright tests/host-r4b16.spec.ts (bots.config, fake app): **Chromium large+small 14/14, WebKit 7/7** (bots-webkit.config).
+  Shots looked at: ~/loner-strike-bench/r4b16-shots (bans with time left, history Unban, stopped Modes picks, your game, health,
+  community content, chat interval; 1440 and 1024). us-english-check and i18n-check clean. Full cargo not run (integration's gate).
+- **Open:** timed bans come back only while the app is open (a Linux server restarted with the app closed gets them when it opens).
+  Bans typed in the game console (banid/amx_ban with a time, incl. Moderators' console bans) and ones through a Linux server's
+  ls-control aren't tracked. Unrelated, seen while reading: apply_bans/copy_bans send ";"-joined RCON lines, which reload()'s comment
+  says the server console doesn't split (only matters for a running game; the files are right).
 ## botpeople2-120 (Bot people hobbies + Bot chat lines editor, 2026-12-17 10:00-11:20): ready to merge, nothing installed or pushed
 Branch **botpeople2-120** off feat14-120 691a0026c (worktree ~/loner-strike-botpeople2), code commit **dcccb23e3**. User-approved 2.0
 additions: people customize bots fully in the app without ini files.
