@@ -1714,6 +1714,16 @@ fn brain_switches_of_1_2_0() {
     }
 }
 
+/// The surf switches (the lines file and its build mode, surf-120) are typed and readable with changes off.
+#[test]
+fn surf_switches() {
+    for c in ["bot_ls_surf", "bot_ls_surf_land", "bot_ls_surf_build"] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
+    }
+}
+
 /// Last Stand's defender and creature-style switches (C20) are typed and readable with changes off.
 #[test]
 fn last_stand_switches_of_c20() {

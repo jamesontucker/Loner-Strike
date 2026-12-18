@@ -267,7 +267,7 @@ A = needs Allow changes and may ask the person.
 | Replay | `replay_list`, `replay_summary`, `replay_trace` (a bot's trace in a time window; `every` gives its path) (R) |
 | Servers and play | `servers_list`, `server_status`, `server_crashes` (R: crashes newest first with the fault, stack and last lines, the 24-hour count, known-bad module warnings such as the official Ham Sandwich; Discord crash alerts are turned on in the app, and through `app_call` they ask); `server_start`, `server_set_bots` (C); `server_stop`, `server_change_map` (A). Everything else (making and configuring servers, rotation, HLTV, admins, the web panel's controls, launching the game) goes through `app_call` |
 | **Console and logs** | `console_send` (allowlist above), `console_log` (console / amxx / errors; `contains`, `prefixes`, `errors`; `cursor` to follow) |
-| **Bot brain** | `brain_settings`, `brain_trace_read`, `mode_status`, `creatures_list` (R); `brain_set` (typed switches: `bot_ls_trace`, `bot_ls_surf` 0/1/2, `bot_ls_fight`, `bot_ls_hints`, rides, vehicles, Zombie Escape...), `brain_trace` (on/off plus `ls_mark` notes) (C) |
+| **Bot brain** | `brain_settings`, `brain_trace_read`, `mode_status`, `creatures_list` (R); `brain_set` (typed switches: `bot_ls_trace`, `bot_ls_surf` 0/1/2/3, `bot_ls_surf_build`, `bot_ls_fight`, `bot_ls_hints`, rides, vehicles, Zombie Escape...), `brain_trace` (on/off plus `ls_mark` notes) (C) |
 | Recorder | `recording_status` (R), `recording_set` (C: pause or resume gm_simrec where it's loaded) |
 | Game Mode Studio: graphs | `studio_status`, `studio_nodes` (the catalog the All Actions palette shows), `studio_node_help` (F1: what a node does, its pins and settings), `studio_graphs`, `studio_graph_read`, `studio_validate` (the quick check), `studio_code` (paged: the plugin made from a graph) (R); `studio_graph_save`, `studio_graph_delete`, `studio_uninstall` (A) |
 | Game Mode Studio: editing | `studio_draft` (R: every node with its pins resolved, wires, variables, Functions, Macros, structs, enums, comments, markers, problems); `studio_draft_open` (saved, new or a template), `studio_edit` (add/remove nodes and wires, pin values, breakpoints, variables, Functions, Macros, structs, enums, comments, map markers, mode settings, snippets, event graph tabs, custom events, Timelines; all or nothing, one undo step), `studio_draft_undo`, `studio_draft_redo` (C); `studio_draft_save` (A) |
@@ -491,7 +491,7 @@ get stuck on cs_rats2.
 4. **Live, on the person's game or server** (with their OK for changes):
    - `brain_settings`, then `brain_trace {on: true, note: "before"}`.
    - Let it play, then `brain_trace_read {bot, cursor}` to follow one bot.
-   - For surf, `brain_set bot_ls_surf 2`, then
+   - For surf, `brain_set bot_ls_surf 2` (3: also each bot's move twice a second, `LSSURFB`), then
      `console_log {source: "console", prefixes: ["LSSURF"], cursor}` every ~10 s.
    - Plugin errors: `console_log {source: "errors"}`. Game mode lines: `prefixes: ["[gm_"]`.
    - `mode_status` and `creatures_list` show what the mode told the brain.
