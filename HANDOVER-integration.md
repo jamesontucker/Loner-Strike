@@ -18,6 +18,11 @@ KeyValue dispatch, which doesn't take ls_prac (refused silently: none of the 19 
 plugin->brain command audited); Pistols/Deagle/AWP configs lack mp_weapons_allow_map_placed 0. **The round-4 brain = ls-120feat14 +
 ls-120r4zp + ls-120prac (+ any zpjoin brain change), built once** (dll on the PC, .so in Debian 11 Docker + glibc_test.sh).
 **Final gate addition:** a Practice run whose AMXX log shows no "not a brain command" refusal.
+  The check is smokefix's sfprac.py, copied to S:\ls-agents\integration\prac (port 27612, own server copy of F:\ls-smoke4\srv; lineups
+  laid). Run: lay the merged brain + amxx, empty srv\cstrike\addons\amxmodx\logs, `cmd /c <W>\sfrun.cmd <label> grenades+doors+retake+prefire
+  [+pistols+deagle+awp+scoutz]`; pass = result.json brain_answers has break ok, preview on, trail 20, mark ok, show ok, rethrow ok, back ok,
+  open ok, plant ok, place ok (goto ok in run.log), ls_cmd_lines [] and amx_errors [], no "[ls_cmd]" / "not a brain command" in the logs;
+  weapon modes: sfkills.py on the closed HL logs.
 **r4b10 note:** Picture.data is now Arc<str> (other branches building Picture { data: String } need .into()); Leak/Portals got map, doc fields; pictures upload by POST /api/tools/editor/background-upload (the JSON route no longer takes base64 data). Check B11 against it.
 **r4b3 ready (held for B2):** merge r4b3b-120 33efa9fa3 (r4b3 + r4b1 + BotChat.tsx) after r4b2; then rerun botchat.rs
 the_ui_fixtures_are_what_the_app_answers with LS_WRITE_FIXTURES=1 (status modes are [{id,name}], groups are ids).
