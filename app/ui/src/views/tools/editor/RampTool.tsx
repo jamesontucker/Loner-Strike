@@ -330,8 +330,14 @@ export async function finishRamp(ask: RampAsk) {
     const spec = rampSpec(st);
     const byHand = /by hand/;
     let r = await rampCmd(st.editing != null ? { op: "edit", group: st.editing, spec } : { op: "add", spec }, st.editing != null ? byHand : undefined);
-    // (busy stays on while asking: Enter or Make again can't send a second edit meanwhile)
-    if (r.error && st.editing != null && byHand.test(r.error) && (await ask(tr("editor:rampTool.replaceHandEdits"), { ok: tr("editor:rampTool.replace"), danger: true })) && openDocId() === st.editingDoc) {
+    if (r.error && st.editing != null && byHand.test(r.error)) {
+      // nothing is saving while the question waits: the button isn't busy then (a second Apply
+      // can't start meanwhile: the question is modal and the Ramp keys leave it alone); it's busy
+      // again only once Make it again is picked
+      useRamp.setState({ busy: false });
+      const yes = await ask(tr("editor:rampTool.replaceHandEdits"), { ok: tr("editor:rampTool.replace"), danger: true });
+      if (!yes || openDocId() !== st.editingDoc) return;
+      useRamp.setState({ busy: true });
       r = await rampCmd({
         op: "edit",
         group: st.editing,

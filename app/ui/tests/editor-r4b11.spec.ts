@@ -82,9 +82,19 @@ test.describe("map editor", () => {
     await expect(q.getByRole("button", { name: "Make it again" })).toBeVisible();
     // the question asks; no red error under it
     await expect(toast(page, /changed by hand/)).toHaveCount(0);
+    // nothing is saving while it asks: the Apply button isn't busy behind the question
+    const rampBusy = () => page.evaluate(async () => (await import(/* @vite-ignore */ "/src/views/tools/editor/RampTool.tsx")).useRamp.getState().busy);
+    const applyBtn = page.locator(".editor-options button.btn.primary, button.btn.primary").filter({ hasText: /^(Apply changes|Saving…)$/ });
+    expect(await rampBusy()).toBe(false);
+    await expect(applyBtn).toHaveText("Apply changes");
+    await expect(page.getByText("Saving…")).toHaveCount(0);
     await shot(page, "u023-1-ask");
     // No: nothing changed, the hand edit stays, still editing
     await q.getByRole("button", { name: "Cancel" }).click();
+    // Cancel: the button is back as it was at once
+    await expect(applyBtn).toHaveText("Apply changes");
+    await expect(applyBtn).toBeEnabled();
+    expect(await rampBusy()).toBe(false);
     await expect(q).toHaveCount(0);
     await idle(page);
     expect(await st(page, (s) => s.doc.undo)).toBe(handUndo);
@@ -98,6 +108,8 @@ test.describe("map editor", () => {
     await expect(panel).toContainText("Editing surf ramp");
     await page.getByRole("button", { name: "Apply changes" }).click();
     await expect(q).toBeVisible();
+    expect(await rampBusy()).toBe(false);
+    await expect(applyBtn).toHaveText("Apply changes");
     await shot(page, "u023-2-ask-again");
     await q.getByRole("button", { name: "Make it again" }).click();
     await idle(page);
