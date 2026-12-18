@@ -127,8 +127,14 @@
     repeating-linear-gradient(90deg, transparent 0 62px, rgba(0, 0, 0, .2) 62px 64px),
     #4a4a33; }
 .wk-pre { height: 440px; }
-.wk-men { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 6%; padding-bottom: 26px; }
-.wk-side { display: flex; gap: 4px; align-items: flex-end; }
+/* (U-064: the two fives share the stage's width, each portrait up to 112 px, so all ten show from
+   phone width up instead of a fixed size clipping the last ones) */
+.wk-men { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 4%, 48px); padding: 0 12px 26px; }
+.wk-side { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 112px); gap: 4px; align-items: end; flex: 1 1 0; min-width: 0; max-width: 576px; }
+.wk-side.us { justify-content: end; }
+.wk-side.them { justify-content: start; }
+.wk-pre .wk-side .career-portrait { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.wk-pre .wk-side .career-portrait > img, .wk-pre .wk-side .career-portrait > svg { display: block; width: 100%; height: 100%; }
 .wk-side .career-portrait { box-shadow: 0 0 0 1px #14180f, 0 10px 20px rgba(0, 0, 0, .5); }
 .wk-side.them .career-portrait { filter: brightness(.75); }
 .wk-vsbox { position: absolute; z-index: 4; left: 50%; top: 22%; transform: translate(-50%, -50%); text-align: center; display: grid; gap: 10px; justify-items: center; width: min(600px, 94%); }
@@ -149,6 +155,7 @@
 .wk-con .sys { color: #93a783; }
 .wk-golive { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .wk-golive .wk-go { flex: 1; }
+.wk-golive > p { flex-basis: 100%; margin: 0; }
 .wk-golive-note { margin-top: 8px !important; }
 .wk-tt { display: flex; gap: 13px; align-items: center; }
 .wk-quote { font: 500 19px/1.3 var(--text); }
@@ -270,7 +277,6 @@
   .wk-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .wk-arena { grid-template-columns: 200px minmax(0, 1fr) 200px; }
   .wk-rit { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .wk-pre .career-portrait { width: 80px !important; height: 80px !important; }
 }
 /* phones */
 @media (max-width: 760px) {
@@ -283,8 +289,6 @@
   .wk-vsbox { top: 26%; }
   .wk-ritn { font-size: 38px; }
   .wk-pre .wk-men { gap: 10px; padding-bottom: 16px; }
-  .wk-pre .career-portrait { width: 32px !important; height: 32px !important; }
-  .wk-pre .career-portrait svg { width: 32px; height: 32px; }
   .wk-side { gap: 3px; }
   .wk-rit { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; margin-inline: -16px !important; }
   .wk-bc { margin-inline: -16px; }

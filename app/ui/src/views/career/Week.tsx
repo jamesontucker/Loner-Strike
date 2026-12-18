@@ -273,14 +273,23 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
   const gameReady = useGameReady().ready;
   // Real time: a match night opens 15 minutes before its time
   const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
+  // (U-022: your own clan short of four: only a tryout night plays until they're signed, as the
+  // server says (career/mod.rs ready_to_start); the buttons say why instead of erroring)
+  const short = !!view.tryouts && !view.tryouts.ready && n.kind !== "tryout";
   const ways = (resume: boolean) => (
     <>
       {!gameReady && <NoGameLine />}
+      {short && (
+        <p className="career-warn wk-sm" data-need-four>
+          {t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}{" "}
+          <button type="button" className="link inline" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
+        </p>
+      )}
       <CoopTonight view={view} n={n} setView={setView} openTab={openTab} />
       <div className="wk-row wk-dact career-ways">
-        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady} onClick={() => a.start("play", resume)} />}
-        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
-        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
+        {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play", resume)} />}
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
+        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("skip", resume)}>{t("week2.skip")}</button>
       </div>
     </>
   );
