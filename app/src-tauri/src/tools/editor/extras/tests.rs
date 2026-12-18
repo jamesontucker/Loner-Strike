@@ -4,6 +4,7 @@ use crate::editor::doc::MAX_PICTURE_SIDE;
 use crate::editor::math::{v3, Vec3};
 use crate::editor::ops::make_box;
 use crate::tools::editor::tests::T;
+use base64::Engine;
 
 /// A portal file as SDHLT writes it: the leaf count, the portal count, a portal a line.
 const PRT: &str = "3\n2\n4 0 1 (0 0 0 ) (0 128 0 ) (0 128 128 ) (0 0 128 ) \n4 1 2 (256.5 0 0 ) (256.5 64 0 ) (256.5 64 64 ) (256.5 0 64 ) \n";
@@ -25,6 +26,15 @@ fn portal_files_are_read() {
     assert!(parse_prt("").is_err());
 }
 
+/// A map with a known uid, open in `t`'s editor.
+fn open_map(t: &T, name: &str) -> String {
+    let mut d = crate::tools::editor::starter_map();
+    let uid = crate::editor::doc::new_uid();
+    d.editor.uid = Some(uid.clone());
+    t.ed.install(d, name.into(), None, &[]);
+    uid
+}
+
 #[tokio::test]
 async fn portals_from_a_compile_and_from_a_file() {
     let _g = TEST_LOCK.lock().await;
@@ -32,22 +42,33 @@ async fn portals_from_a_compile_and_from_a_file() {
     std::fs::create_dir_all(&dir).unwrap();
     let f = dir.join("my_map.prt");
     std::fs::write(&f, PRT).unwrap();
-    // the compile hands it over after BSP
-    from_compile(&f);
-    let p = portals().unwrap();
-    assert_eq!((p.from, p.file.as_str(), p.polys.len()), ("compile", "my_map.prt", 2));
+    // U-026: a compile's portals are kept only for the map open in the editor (a document that
+    // isn't open, or none, leaves what's there)
+    set_portals(None);
+    from_compile(&f, None, "my_map");
+    from_compile(&f, Some("5a0c7a43-0000-4000-8000-000000000000"), "my_map");
+    assert!(portals().is_none());
+    // as the compile of the open map hands them over after BSP
     let t = T::new();
+    let uid = open_map(&t, "my_map");
+    let (leafs, polys) = parse_prt(PRT).unwrap();
+    set_portals(Some(Portals { file: "my_map.prt".into(), from: "compile", map: "my_map".into(), doc: Some(uid.clone()), leafs, polys }));
     let s = t.get("/api/tools/editor/portals?summary=1").await;
-    assert_eq!((s["loaded"].as_bool(), s["count"].as_u64(), s["leafs"].as_u64()), (Some(true), Some(2), Some(3)));
+    assert_eq!((s["loaded"].as_bool(), s["count"].as_u64(), s["leafs"].as_u64(), s["map"].as_str()), (Some(true), Some(2), Some(3), Some("my_map")));
     assert!(s.get("portals").is_none());
     assert_eq!(s["biggest"][0]["area"].as_f64(), Some(16384.0));
     let full = t.get("/api/tools/editor/portals").await;
     assert_eq!(full["portals"][0].as_array().unwrap().len(), 12);
-    // cleared, then loaded from a file (the dialog's pick, named in test builds)
+    // U-026: another map opened: they aren't its portals, so nothing is drawn over it
+    let other = open_map(&t, "de_other");
+    assert_eq!(t.get("/api/tools/editor/portals").await["loaded"].as_bool(), Some(false));
+    assert_eq!(t.get("/api/tools/editor/portals?summary=1").await["loaded"].as_bool(), Some(false));
+    // cleared, then loaded from a file (the dialog's pick, named in test builds): the open map's
     t.post("/api/tools/editor/portals/clear", json!({})).await;
     assert_eq!(t.get("/api/tools/editor/portals").await["loaded"].as_bool(), Some(false));
     let v = t.post("/api/tools/editor/portals/load", json!({"path": f.to_string_lossy()})).await;
-    assert_eq!((v["from"].as_str(), v["count"].as_u64()), (Some("file"), Some(2)));
+    assert_eq!((v["from"].as_str(), v["count"].as_u64(), v["map"].as_str()), (Some("file"), Some(2), Some("my_map")));
+    assert_eq!(portals().unwrap().doc.as_deref(), Some(other.as_str()));
     // only .prt files
     std::fs::write(dir.join("x.txt"), PRT).unwrap();
     let e = t.post("/api/tools/editor/portals/load", json!({"path": dir.join("x.txt").to_string_lossy()})).await;
@@ -57,6 +78,49 @@ async fn portals_from_a_compile_and_from_a_file() {
     assert_eq!(st, StatusCode::FORBIDDEN);
     set_portals(None);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// U-072: a portal file within the size cap but with more corners than the editor shows is
+/// refused while it's read (never turned into gigabytes for the page).
+#[test]
+fn huge_portal_files_stop_while_read() {
+    let line = format!("256 0 1 {}\n", "(1 2 3 ) ".repeat(256));
+    let n = 8000; // 8000 x 256 corners = 2 048 000
+    let text = format!("2\n{n}\n{}", line.repeat(n));
+    assert!((text.len() as u64) < MAX_PRT);
+    assert!(parse_prt(&text).unwrap_err().contains("bigger than this editor shows"));
+    // just under the cap reads
+    let n = 7800;
+    let text = format!("2\n{n}\n{}", line.repeat(n));
+    assert_eq!(parse_prt(&text).unwrap().1.len(), n);
+}
+
+/// The picture upload as the page sends it: the file itself, with x-panel (or not).
+async fn upload(t: &T, query: &str, bytes: Vec<u8>, panel: bool) -> (StatusCode, Value) {
+    use tower::ServiceExt;
+    let mut req = axum::http::Request::builder().method("POST").uri(format!("/api/tools/editor/background-upload?{query}")).header("host", "127.0.0.1:8027").header("content-type", "application/octet-stream").header("content-length", bytes.len());
+    if panel {
+        req = req.header("x-panel", "1");
+    }
+    let res = crate::tools::editor::routes_with(t.ed.clone()).with_state(t.st.clone()).oneshot(req.body(axum::body::Body::from(bytes)).unwrap()).await.unwrap();
+    let status = res.status();
+    let b = axum::body::to_bytes(res.into_body(), 1 << 20).await.unwrap();
+    (status, serde_json::from_slice(&b).unwrap_or(Value::Null))
+}
+
+/// A picture of noise (it doesn't compress): a w x h PNG of about 3 bytes a pixel.
+fn noise_png(w: u32, h: u32, seed: u32) -> Vec<u8> {
+    let mut img = image::RgbImage::new(w, h);
+    let mut x = seed | 1;
+    for p in img.pixels_mut() {
+        x ^= x << 13;
+        x ^= x >> 17;
+        x ^= x << 5;
+        *p = image::Rgb([x as u8, (x >> 8) as u8, (x >> 16) as u8]);
+    }
+    let mut out = std::io::Cursor::new(Vec::new());
+    img.write_to(&mut out, image::ImageFormat::Png).unwrap();
+    out.into_inner()
 }
 
 fn png(w: u32, h: u32, alpha: bool) -> Vec<u8> {
@@ -91,8 +155,9 @@ async fn background_pictures_are_undoable_and_saved_with_the_project() {
     d.insert_brush(make_box(v3(1000.0, 1000.0, 0.0), v3(1064.0, 1064.0, 64.0), "CRATE"));
     t.ed.install(d, "bg_test".into(), None, &[]);
     let data = base64::engine::general_purpose::STANDARD.encode(png(200, 100, false));
-    // load into Top: centered on the map, scale 1, half strength
-    let v = t.post("/api/tools/editor/background", json!({"view": "top", "action": "load", "data": data, "name": "plan.png"})).await;
+    // load into Top (the file itself, U-003): centered on the map, scale 1, half strength
+    let (st, v) = upload(&t, "view=top&name=plan.png", png(200, 100, false), true).await;
+    assert_eq!(st, StatusCode::OK, "{v}");
     assert_eq!(v["changed"].as_bool(), Some(true), "{v}");
     let b = &v["backgrounds"][0];
     assert_eq!((b["view"].as_str(), b["scale"].as_f64(), b["opacity"].as_f64(), b["width"].as_u64(), b["name"].as_str()), (Some("top"), Some(1.0), Some(0.5), Some(200), Some("plan.png")));
@@ -130,8 +195,114 @@ async fn background_pictures_are_undoable_and_saved_with_the_project() {
     let json_text = t.ed.lock().as_ref().unwrap().doc.to_json();
     assert!(!json_text.contains("pictures"));
     // bad settings and views are refused
-    for bad in [json!({"view": "3d", "action": "set"}), json!({"view": "front", "action": "set", "scale": 2}), json!({"view": "top", "action": "load", "data": data, "scale": 0}), json!({"view": "top", "action": "load", "data": data, "opacity": 3}), json!({"view": "top", "action": "load", "data": "!!"})] {
+    for bad in [json!({"view": "3d", "action": "set"}), json!({"view": "front", "action": "set", "scale": 2}), json!({"view": "top", "action": "set", "scale": 0}), json!({"view": "top", "action": "set", "opacity": 3})] {
         assert!(t.post("/api/tools/editor/background", bad.clone()).await["error"].is_string(), "{bad}");
+    }
+    for q in ["view=3d", "view=top&scale=0", "view=top&opacity=3", "view=top&x=5", "view=top&x=1e9&y=0"] {
+        let (_, v) = upload(&t, q, png(8, 8, false), true).await;
+        assert!(v["error"].is_string(), "{q}: {v}");
+    }
+    let (_, v) = upload(&t, "view=top", b"!!".to_vec(), true).await;
+    assert!(v["error"].as_str().unwrap().contains("isn't a picture"), "{v}");
+    let (_, v) = upload(&t, "view=top", vec![], true).await;
+    assert!(v["error"].is_string(), "{v}");
+    // the old way (base64 in JSON) says where the file goes
+    let (st, b) = t.raw("POST", "/api/tools/editor/background", Some(json!({"view": "top", "action": "load", "data": data})), true).await;
+    assert_eq!(st, StatusCode::BAD_REQUEST);
+    assert!(String::from_utf8_lossy(&b).contains("background-upload"));
+    // pages that aren't the app's can't send one
+    assert_eq!(upload(&t, "view=top", png(8, 8, false), false).await.0, StatusCode::FORBIDDEN);
+}
+
+/// U-003: a picture of a few MB (a photo of a floor plan, a big screenshot) gets in: the page
+/// and agents send the file itself, up to the 32 MB cap; a bigger one is refused, before it's
+/// read when it says its size, and while it's read when it doesn't.
+#[tokio::test]
+async fn big_pictures_get_in_and_too_big_ones_are_refused() {
+    let t = T::new();
+    open_map(&t, "bg_big");
+    let big = noise_png(1600, 1200, 0x9e37_79b9);
+    assert!(big.len() > 3 << 20, "{}", big.len());
+    let (st, v) = upload(&t, "view=front&name=scan.png&scale=8&x=0&y=128&opacity=0.7", big, true).await;
+    assert_eq!(st, StatusCode::OK, "{v}");
+    let b = &v["backgrounds"][0];
+    assert_eq!((b["view"].as_str(), b["width"].as_u64(), b["scale"].as_f64(), b["offset"][1].as_f64(), b["opacity"].as_f64()), (Some("front"), Some(1600), Some(8.0), Some(128.0), Some(0.7)), "{v}");
+    // one undo step takes it away
+    t.post("/api/tools/editor/undo", json!({})).await;
+    assert_eq!(t.get("/api/tools/editor/doc").await["editor"]["backgrounds"].as_array().map(Vec::len), Some(0));
+    // over 32 MB: refused with why (a stated size before anything is read)
+    let (st, v) = upload(&t, "view=top", vec![0u8; MAX_PICTURE_FILE + 1], true).await;
+    assert_eq!(st, StatusCode::PAYLOAD_TOO_LARGE);
+    assert!(v["error"].as_str().unwrap().contains("32 MB"), "{v}");
+    // and without a stated size: stopped while it's read
+    use tower::ServiceExt;
+    let body = axum::body::Body::from(vec![0u8; MAX_PICTURE_FILE + (1 << 20)]);
+    let req = axum::http::Request::builder().method("POST").uri("/api/tools/editor/background-upload?view=top").header("host", "127.0.0.1:8027").header("x-panel", "1").body(body).unwrap();
+    let res = crate::tools::editor::routes_with(t.ed.clone()).with_state(t.st.clone()).oneshot(req).await.unwrap();
+    assert_eq!(res.status(), StatusCode::PAYLOAD_TOO_LARGE);
+}
+
+/// U-075: a J.A.C.K. .jmf's background picture comes over: found beside the file (its stored
+/// path is another computer's), with its scale, offset and strength; one not found is named.
+#[test]
+fn jmf_background_pictures_come_over() {
+    let dir = std::env::temp_dir().join(format!("ls-jmfbg-{}", std::process::id()));
+    std::fs::create_dir_all(dir.join("images")).unwrap();
+    std::fs::write(dir.join("images").join("plan.png"), png(40, 20, false)).unwrap();
+    let jmf = dir.join("x.jmf");
+    let mut im = crate::editor::rmf::read_jmf(&crate::editor::rmf::tests::sample_jmf(122)).unwrap();
+    assert_eq!(im.backgrounds.len(), 1);
+    attach_jmf_backgrounds(&mut im, &jmf);
+    let b = &im.doc.editor.backgrounds;
+    assert_eq!(b.len(), 1, "{:?}", im.notes);
+    assert_eq!((b[0].view.as_str(), b[0].scale, b[0].offset), ("top", 2.0, [64.0, -32.0]));
+    assert!((b[0].opacity - 128.0 / 255.0).abs() < 1e-9);
+    let p = &im.doc.editor.pictures[&b[0].picture];
+    assert_eq!((p.width, p.height, p.name.as_str()), (40, 20, "plan.png"));
+    // not there: named in the notes with its settings
+    let _ = std::fs::remove_file(dir.join("images").join("plan.png"));
+    let mut im = crate::editor::rmf::read_jmf(&crate::editor::rmf::tests::sample_jmf(122)).unwrap();
+    attach_jmf_backgrounds(&mut im, &jmf);
+    assert!(im.doc.editor.backgrounds.is_empty());
+    let note = im.notes.iter().find(|n| n.contains("background picture")).expect("a note");
+    assert!(note.contains("Top view") && note.contains("plan.png") && note.contains("scale 2, offset 64 -32"), "{note}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// U-074: a picture this editor wrote is kept as it is when the project opens again (a JPEG
+/// isn't written again, blurrier, each time); one with anything else in it is written again.
+#[test]
+fn stored_pictures_are_kept_as_they_are() {
+    use crate::editor::doc::{Background, Picture};
+    for alpha in [false, true] {
+        let p = picture_from(&png(64, 48, alpha), "plan.png").unwrap();
+        let key = picture_key(&p);
+        let mut d = crate::tools::editor::starter_map();
+        d.editor.pictures.insert(key.clone(), p.clone());
+        d.editor.backgrounds.push(Background { view: "top".into(), picture: key.clone(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
+        let once = MapDocument::from_json(&d.to_json()).unwrap();
+        assert_eq!(once.editor.pictures[&key].data, p.data, "alpha {alpha}: kept byte for byte");
+        let twice = MapDocument::from_json(&once.to_json()).unwrap();
+        assert_eq!(twice.editor.pictures[&key].data, p.data);
+        // the stored size must be the picture's
+        let mut wrong = d.clone();
+        wrong.editor.pictures.get_mut(&key).unwrap().width = 65;
+        let back = MapDocument::from_json(&wrong.to_json()).unwrap();
+        assert_eq!(back.editor.pictures[&key].width, 64);
+    }
+    // a JPEG with a comment part, or bytes after its end: written again
+    let p = picture_from(&png(32, 32, false), "a.png").unwrap();
+    let raw = base64::engine::general_purpose::STANDARD.decode(p.data.as_bytes()).unwrap();
+    assert!(p.verify_stored(&raw));
+    let mut tail = raw.clone();
+    tail.extend_from_slice(b"<script>alert(1)</script>");
+    let mut comment = raw[..2].to_vec();
+    comment.extend_from_slice(&[0xFF, 0xFE, 0x00, 0x0A]);
+    comment.extend_from_slice(b"<script>");
+    comment.extend_from_slice(&raw[2..]);
+    for bytes in [tail, comment] {
+        let q = Picture { data: base64::engine::general_purpose::STANDARD.encode(&bytes).into(), ..p.clone() };
+        assert!(!q.verify_stored(&bytes));
     }
 }
 
@@ -277,7 +448,7 @@ async fn stored_pictures_are_only_ever_served_as_real_images() {
     for (k, mime, bytes, kept) in cases {
         // as a shared project file would bring it
         let mut d = crate::tools::editor::starter_map();
-        d.editor.pictures.insert(k.to_string(), Picture { name: "p.png".into(), mime: mime.to_string(), width: 8, height: 8, data: b64(&bytes) });
+        d.editor.pictures.insert(k.to_string(), Picture { name: "p.png".into(), mime: mime.to_string(), width: 8, height: 8, data: b64(&bytes).into() });
         d.editor.backgrounds.push(Background { view: "top".into(), picture: k.to_string(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
         let back = MapDocument::from_json(&serde_json::to_string(&d).unwrap()).unwrap();
         assert_eq!(back.editor.pictures.contains_key(k), kept, "{k}");
@@ -295,7 +466,7 @@ async fn stored_pictures_are_only_ever_served_as_real_images() {
     let t = T::new();
     let mut live = crate::tools::editor::starter_map();
     for (k, mime, bytes) in [("00000000000000b1", "text/html", png(8, 8, false)), ("00000000000000b2", "image/png", html.clone()), ("00000000000000b3", "image/png", png(8, 8, true))] {
-        live.editor.pictures.insert(k.into(), Picture { name: "x".into(), mime: mime.into(), width: 8, height: 8, data: b64(&bytes) });
+        live.editor.pictures.insert(k.into(), Picture { name: "x".into(), mime: mime.into(), width: 8, height: 8, data: b64(&bytes).into() });
     }
     t.ed.install(live, "xss_test".into(), None, &[]);
     for k in ["00000000000000b1", "00000000000000b2"] {
@@ -312,7 +483,7 @@ async fn stored_pictures_are_only_ever_served_as_real_images() {
     assert!(h.get("content-security-policy").unwrap().to_str().unwrap().starts_with("sandbox"));
     // a picture loaded through the route is written again too (an HTML file is refused)
     t.ed.install(crate::tools::editor::starter_map(), "xss_load".into(), None, &[]);
-    let r = t.post("/api/tools/editor/background", json!({"view": "top", "action": "load", "data": b64(&html), "name": "evil.html"})).await;
+    let (_, r) = upload(&t, "view=top&name=evil.html", html.clone(), true).await;
     assert!(r["error"].is_string(), "{r}");
 }
 
@@ -324,7 +495,7 @@ fn project_pictures_are_bounded_before_decoding() {
     use crate::editor::doc::{Background, Picture, MAX_PICTURE_FILE};
     let b64 = |b: &[u8]| base64::engine::general_purpose::STANDARD.encode(b);
     let mut d = crate::tools::editor::starter_map();
-    let good = Picture { name: "a.png".into(), mime: "image/png".into(), width: 8, height: 8, data: b64(&png(8, 8, false)) };
+    let good = Picture { name: "a.png".into(), mime: "image/png".into(), width: 8, height: 8, data: b64(&png(8, 8, false)).into() };
     for (i, k) in ["00000000000000c1", "00000000000000c2", "00000000000000c3", "00000000000000c4"].iter().enumerate() {
         d.editor.pictures.insert(k.to_string(), good.clone());
         // two for Top: only the first counts
@@ -332,9 +503,9 @@ fn project_pictures_are_bounded_before_decoding() {
         d.editor.backgrounds.push(Background { view: view.into(), picture: k.to_string(), scale: 1.0, offset: [0.0, 0.0], opacity: 0.5, visible: true });
     }
     // a picture no background uses, and garbage in it: never decoded, just gone
-    d.editor.pictures.insert("00000000000000c9".into(), Picture { data: "!".repeat(1000), ..good.clone() });
+    d.editor.pictures.insert("00000000000000c9".into(), Picture { data: "!".repeat(1000).into(), ..good.clone() });
     // a background whose picture is bigger than any picture file: dropped unread
-    d.editor.pictures.insert("00000000000000ca".into(), Picture { data: "A".repeat(MAX_PICTURE_FILE / 3 * 4 + 400), ..good.clone() });
+    d.editor.pictures.insert("00000000000000ca".into(), Picture { data: "A".repeat(MAX_PICTURE_FILE / 3 * 4 + 400).into(), ..good.clone() });
     let text = serde_json::to_string(&d).unwrap();
     let back = MapDocument::from_json(&text).unwrap();
     let views: Vec<&str> = back.editor.backgrounds.iter().map(|b| b.view.as_str()).collect();

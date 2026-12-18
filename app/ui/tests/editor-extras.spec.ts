@@ -110,6 +110,27 @@ async function picture(page: Page): Promise<Buffer> {
   return Buffer.from(b64, "base64");
 }
 
+/** A PNG of noise (it doesn't compress): about 3 bytes a pixel. */
+async function noise(page: Page, w: number, h: number): Promise<Buffer> {
+  const b64 = await page.evaluate(([w, h]) => {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d")!;
+    const img = g.createImageData(w, h);
+    let x = 0x2545f491;
+    for (let i = 0; i < img.data.length; i++) {
+      x ^= x << 13;
+      x ^= x >>> 17;
+      x ^= x << 5;
+      img.data[i] = (i & 3) === 3 ? 255 : x & 255;
+    }
+    g.putImageData(img, 0, 0);
+    return c.toDataURL("image/png").split(",")[1];
+  }, [w, h] as const);
+  return Buffer.from(b64, "base64");
+}
+
 test("Background pictures: behind the Top view, settings, undo, saved with the project", async ({ page }) => {
   const errors = consoleErrors(page);
   await menu(page, "View", "Layout: Quad");
@@ -129,6 +150,15 @@ test("Background pictures: behind the Top view, settings, undo, saved with the p
   expect(head.type).toMatch(/^image\/(png|jpeg)$/);
   expect(head.nosniff).toBe("nosniff");
   expect(head.csp).toMatch(/^sandbox/);
+  // U-073: the spinner steps by a quarter from 1 (not 1.01, 1.26)
+  const scale = dlg.getByTestId("bg-scale");
+  await scale.focus();
+  await scale.press("ArrowUp");
+  await expect(scale).toHaveValue("1.25");
+  await scale.press("ArrowUp");
+  await expect(scale).toHaveValue("1.5");
+  await scale.press("Enter");
+  await expect.poll(() => st(page, (s) => s.doc.editor.backgrounds[0].scale)).toBe(1.5);
   // bigger, solid, moved: each an undo step
   await dlg.getByTestId("bg-scale").fill("4");
   await dlg.getByTestId("bg-scale").press("Enter");
@@ -166,9 +196,22 @@ test("Background pictures: behind the Top view, settings, undo, saved with the p
   await dlg.getByTestId("bg-view-side").click();
   await dlg.getByTestId("bg-file").setInputFiles({ name: "evil.png", mimeType: "image/png", buffer: Buffer.from("<html><script>alert(1)</script></html>") });
   await expect(dlg.locator(".ed-dlg-error")).toContainText("isn't a picture");
+  // U-003: a picture of a few MB (a photo or a big screenshot) loads: the file goes as it is
+  const big = await noise(page, 1400, 1000);
+  expect(big.length).toBeGreaterThan(3 << 20);
+  await dlg.getByTestId("bg-view-front").click();
+  await dlg.getByTestId("bg-file").setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: big });
+  await expect(dlg.getByTestId("bg-scale")).toBeVisible({ timeout: 30_000 });
+  await expect.poll(() => st(page, (s) => s.doc.editor.backgrounds.find((b: { view: string }) => b.view === "front")?.width)).toBe(1400);
+  await shot(page, "bg-3-big-picture");
+  // over 32 MB: said at once, nothing sent
+  await dlg.getByTestId("bg-view-side").click();
+  await dlg.getByTestId("bg-file").setInputFiles({ name: "huge.png", mimeType: "image/png", buffer: Buffer.alloc(33 << 20) });
+  await expect(dlg.locator(".ed-dlg-error")).toContainText("the most is 32 MB");
+  await shot(page, "bg-4-too-big");
   await dlg.getByRole("button", { name: /^(Close|Cancel)$/ }).first().click();
   bg = await st(page, (s) => s.doc.editor.backgrounds);
-  expect(bg.length).toBe(1);
+  expect(bg.length).toBe(2);
   await menu(page, "View", "Layout: Single");
   expect(errors).toEqual([]);
 });
@@ -263,6 +306,7 @@ test("Portals: a compile's portal file in the 3D and flat views", async ({ page 
   writeFileSync(file, prt);
   const r = await api(page, "/api/tools/editor/portals/load", { path: file });
   expect(r.count).toBe(3);
+  expect(r.map).toBe("extras_test");
   await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/views/tools/editor/extrasStore.ts")).refreshPortals());
   await expect.poll(() => ex(page, (s) => s.portals?.count ?? 0)).toBe(3);
   expect(await ex(page, (s) => s.view.portals)).toBe(true);
@@ -279,8 +323,19 @@ test("Portals: a compile's portal file in the 3D and flat views", async ({ page 
   expect((await api(page, "/api/tools/editor/view")).portals).toBe(false);
   await menu(page, "Map", "Show or hide portals");
   await expect.poll(() => ex(page, (s) => s.view.portals)).toBe(true);
-  await menu(page, "Map", "Forget the portals");
+  await menu(page, "Map", "Forget the portals (extras_test.prt)");
   await expect.poll(() => ex(page, (s) => s.portals?.loaded)).toBe(false);
+  // U-026: they're one map's: another map opened doesn't show them
+  await api(page, "/api/tools/editor/portals/load", { path: file });
+  await page.evaluate(async () => (await import(/* @vite-ignore */ "/src/views/tools/editor/extrasStore.ts")).refreshPortals());
+  await expect.poll(() => ex(page, (s) => s.portals?.count ?? 0)).toBe(3);
+  const before = await st(page, (s) => s.doc.docId);
+  await api(page, "/api/tools/editor/new", {});
+  await expect.poll(() => st(page, (s) => s.doc.docId)).not.toBe(before);
+  await expect.poll(() => ex(page, (s) => s.portals?.loaded ?? null)).toBe(false);
+  expect((await api(page, "/api/tools/editor/portals")).loaded).toBe(false);
+  await idle(page);
+  await shot(page, "prt-3-new-map");
   await menu(page, "View", "Layout: Single");
   expect(errors).toEqual([]);
 });

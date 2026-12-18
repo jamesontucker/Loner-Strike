@@ -58,9 +58,16 @@ replace, .ol/.rmf prefab import, .rmf/.jmf export. (Several maps open and linked
   MCP editor_replace `rescale`.
 - **Background pictures** (`tools/editor/extras.rs`, `BackgroundPictures.tsx`): View > Background
   pictures…, one per flat view, saved in the project (re-encoded PNG/JPEG, served only as an image
-  with nosniff and a sandbox CSP), settings undoable. MCP editor_background.
+  with nosniff and a sandbox CSP), settings undoable. MCP editor_background. The file goes to
+  `POST /api/tools/editor/background-upload` as it is (no base64; read as it arrives, stopped at
+  32 MB); agents send big pictures in pieces (`part`, `more`). A project's picture this editor
+  wrote is kept byte for byte when it opens again (`Picture::verify_stored`: plain PNG/JPEG layout,
+  header size); anything else is re-encoded. A .jmf's background pictures are found beside it
+  (stored path, its folder, `images/`) or named in the import notes.
 - **Portals** (`extras.rs`, `PortalLayer.tsx`): the compile hands its .prt over after BSP; Map >
-  Load a portal file / Show or hide portals; MCP editor_portals (summary, or near a point).
+  Load a portal file / Show or hide portals; MCP editor_portals (summary, or near a point). Portals
+  and the leak line belong to one document (its uid): another map open never shows them; at most
+  2 000 000 portal corners are read.
 - **Animated textures** (`textureAnim.ts`, `MapMaterials.setFrames`): +0..+9 play at 10 a second,
   View > Show toggled textures (+A) swaps to the +a..+j set. View settings live in the app
   (`/api/tools/editor/view`, MCP editor_view) so an agent's change shows at once.

@@ -295,8 +295,22 @@ pub struct Picture {
     pub mime: String,
     pub width: u32,
     pub height: u32,
-    /// the file, base64
-    pub data: String,
+    /// the file, base64 (shared: a document copied for Live Checks, autosave or a compile only
+    /// counts one more user of it, U-074)
+    #[serde(with = "shared_text")]
+    pub data: std::sync::Arc<str>,
+}
+
+/// A picture's data as plain text in the file, shared in memory.
+mod shared_text {
+    use serde::{Deserialize, Deserializer, Serializer};
+    use std::sync::Arc;
+    pub fn serialize<S: Serializer>(v: &Arc<str>, s: S) -> Result<S::Ok, S::Error> {
+        s.serialize_str(v)
+    }
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Arc<str>, D::Error> {
+        String::deserialize(d).map(Arc::from)
+    }
 }
 
 /// 2.0: the biggest a background picture is kept (bigger ones are scaled down).
@@ -336,7 +350,29 @@ impl Picture {
         };
         let name: String = name.rsplit(['/', '\\']).next().unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect();
         use base64::Engine;
-        Ok(Picture { name, mime: mime.into(), width: w, height: h, data: base64::engine::general_purpose::STANDARD.encode(out.into_inner()) })
+        Ok(Picture { name, mime: mime.into(), width: w, height: h, data: base64::engine::general_purpose::STANDARD.encode(out.into_inner()).into() })
+    }
+
+    /// U-074: a picture read back from a project is kept as it was stored when it's what this
+    /// editor writes (so a JPEG isn't decoded and written again, a little blurrier, every time the
+    /// project opens): a PNG or JPEG by its type and first bytes, no bigger than
+    /// `MAX_PICTURE_FILE`, laid out as a plain picture with nothing else in it (`plain_png`,
+    /// `plain_jpeg`: no text or comment parts, nothing after its end), and its header's size
+    /// (read without decoding the picture) the stored one, at most `MAX_PICTURE_SIDE` a side.
+    /// Anything else goes through `from_bytes` again.
+    pub fn verify_stored(&self, bytes: &[u8]) -> bool {
+        if bytes.len() > MAX_PICTURE_FILE {
+            return false;
+        }
+        let format = match self.mime.as_str() {
+            "image/png" if plain_png(bytes) => image::ImageFormat::Png,
+            "image/jpeg" if plain_jpeg(bytes) => image::ImageFormat::Jpeg,
+            _ => return false,
+        };
+        match image::ImageReader::with_format(std::io::Cursor::new(bytes), format).into_dimensions() {
+            Ok((w, h)) => w > 0 && h > 0 && w <= MAX_PICTURE_SIDE && h <= MAX_PICTURE_SIDE && (w, h) == (self.width, self.height),
+            Err(_) => false,
+        }
     }
 
     /// The picture's bytes when they're what it says: a PNG or a JPEG (by its type and its
@@ -349,6 +385,85 @@ impl Picture {
             "image/jpeg" if b.starts_with(&[0xFF, 0xD8, 0xFF]) => Some(("image/jpeg", b)),
             _ => None,
         }
+    }
+}
+
+/// U-074: a PNG made only of the parts a picture needs (header, palette, transparency, color
+/// space, pixel data, end), ending right after its end part: no text parts, nothing stuck on.
+fn plain_png(b: &[u8]) -> bool {
+    const OK: [&[u8; 4]; 9] = [b"IHDR", b"PLTE", b"tRNS", b"gAMA", b"cHRM", b"sRGB", b"pHYs", b"IDAT", b"IEND"];
+    if !b.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return false;
+    }
+    let mut at = 8usize;
+    let mut first = true;
+    while at + 12 <= b.len() {
+        let len = u32::from_be_bytes([b[at], b[at + 1], b[at + 2], b[at + 3]]) as usize;
+        let kind = &b[at + 4..at + 8];
+        if !OK.iter().any(|k| &k[..] == kind) || (first && kind != b"IHDR") {
+            return false;
+        }
+        first = false;
+        let Some(next) = at.checked_add(12).and_then(|x| x.checked_add(len)) else { return false };
+        if next > b.len() {
+            return false;
+        }
+        if kind == b"IEND" {
+            return next == b.len();
+        }
+        at = next;
+    }
+    false
+}
+
+/// U-074: a JPEG made only of the parts a picture needs (a JFIF mark without a thumbnail,
+/// quantization and Huffman tables, the frame, restart interval, scans), ending at its end mark:
+/// no comments or other application parts, nothing stuck on after it.
+fn plain_jpeg(b: &[u8]) -> bool {
+    if !b.starts_with(&[0xFF, 0xD8]) {
+        return false;
+    }
+    let n = b.len();
+    let mut at = 2usize;
+    let mut frame = false;
+    loop {
+        if at + 4 > n || b[at] != 0xFF {
+            return false;
+        }
+        let m = b[at + 1];
+        let len = u16::from_be_bytes([b[at + 2], b[at + 3]]) as usize;
+        if len < 2 || at + 2 + len > n {
+            return false;
+        }
+        match m {
+            // JFIF, 16 bytes: no thumbnail
+            0xE0 if len == 16 && &b[at + 4..at + 9] == b"JFIF\0" => {}
+            0xDB | 0xC4 | 0xDD => {}
+            0xC0..=0xC2 => frame = true,
+            0xDA if frame => {
+                // the scan's data: an 0xFF in it is followed by 0 or a restart mark; anything else
+                // is the next part (another scan's tables) or the end, which must be the last bytes
+                let mut i = at + 2 + len;
+                loop {
+                    if i + 1 >= n {
+                        return false;
+                    }
+                    if b[i] != 0xFF {
+                        i += 1;
+                        continue;
+                    }
+                    match b[i + 1] {
+                        0x00 | 0xD0..=0xD7 => i += 2,
+                        0xD9 => return i + 2 == n,
+                        _ => break,
+                    }
+                }
+                at = i;
+                continue;
+            }
+            _ => return false,
+        }
+        at += 2 + len;
     }
 }
 
@@ -492,7 +607,11 @@ impl MapDocument {
             }
             use base64::Engine;
             let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(p.data.as_bytes()) else { continue };
-            if let Ok(clean) = Picture::from_bytes(&bytes, &p.name) {
+            // (one this editor wrote is kept as it is; anything else is decoded and written again)
+            if p.verify_stored(&bytes) {
+                let name: String = p.name.rsplit(['/', '\\']).next().unwrap_or("").chars().filter(|c| !c.is_control()).take(80).collect();
+                self.editor.pictures.insert(k, Picture { name, ..p });
+            } else if let Ok(clean) = Picture::from_bytes(&bytes, &p.name) {
                 self.editor.pictures.insert(k, clean);
             }
         }

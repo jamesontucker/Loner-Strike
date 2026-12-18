@@ -25,6 +25,6 @@ export function extrasCommands(): Command[] {
     { id: "view.toggled", get label() { return tr("editor:extras.cmd.toggled"); }, menu: "View", get hint() { return tr("editor:extras.cmd.toggledHint"); }, run: () => void setViewPref({ toggled: !X().view.toggled }), fly: true },
     { id: "map.portals", get label() { return tr("editor:extras.cmd.portals"); }, menu: "Map", sep: true, get hint() { return tr("editor:extras.cmd.portalsHint"); }, run: () => void setViewPref({ portals: !X().view.portals }) },
     { id: "map.loadPortals", get label() { return tr("editor:extras.cmd.loadPortals"); }, menu: "Map", get hint() { return tr("editor:extras.cmd.loadPortalsHint"); }, run: () => void loadPortalFile() },
-    { id: "map.clearPortals", get label() { return tr("editor:extras.cmd.clearPortals"); }, menu: "Map", when: () => !!X().portals?.loaded, get needs() { return tr("editor:extras.cmd.noPortals"); }, run: () => void clearPortalFile() },
+    { id: "map.clearPortals", get label() { const p = X().portals; return p?.loaded && p.file ? tr("editor:extras.cmd.clearPortalsOf", { file: p.file }) : tr("editor:extras.cmd.clearPortals"); }, menu: "Map", when: () => !!X().portals?.loaded, get needs() { return tr("editor:extras.cmd.noPortals"); }, run: () => void clearPortalFile() },
   ];
 }

@@ -399,6 +399,52 @@ async fn an_agent_builds_a_mode_with_the_new_nodes_and_types() {
     assert_eq!(built["ok"], true, "{built}");
 }
 
+/// U-003: an agent's background picture: a small one in one message, a big one (a few MB, more
+/// than one message to the app carries) in pieces; both reach the page's upload route.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn an_agent_loads_background_pictures_big_and_small() {
+    use base64::Engine;
+    let ag = Agent::new();
+    ag.call("editor_new", json!({})).await;
+    let pic = |w: u32, h: u32| {
+        let mut img = image::RgbImage::new(w, h);
+        let mut x: u32 = 0x2545_f491;
+        for p in img.pixels_mut() {
+            x ^= x << 13;
+            x ^= x >> 17;
+            x ^= x << 5;
+            *p = image::Rgb([x as u8, (x >> 8) as u8, (x >> 16) as u8]);
+        }
+        let mut out = std::io::Cursor::new(Vec::new());
+        img.write_to(&mut out, image::ImageFormat::Png).unwrap();
+        base64::engine::general_purpose::STANDARD.encode(out.into_inner())
+    };
+    let small = pic(64, 32);
+    let v = ag.call("editor_background", json!({"view": "top", "action": "load", "data": small, "name": "small.png", "offset": [16, 32], "scale": 4})).await;
+    let b = &v["backgrounds"][0];
+    assert_eq!((b["width"].as_u64(), b["scale"].as_f64(), b["offset"].clone()), (Some(64), Some(4.0), json!([16.0, 32.0])), "{v}");
+    // about 5 MB of base64: five pieces
+    let big = pic(1200, 1000);
+    assert!(big.len() > 4 << 20);
+    let cut: Vec<&str> = big.as_bytes().chunks(1_000_000).map(|c| std::str::from_utf8(c).unwrap()).collect();
+    for (i, piece) in cut.iter().enumerate() {
+        let last = i + 1 == cut.len();
+        let mut args = json!({"view": "side", "action": "load", "data": piece, "name": "big.png", "part": i});
+        if !last {
+            args["more"] = json!(true);
+        }
+        let v = ag.call("editor_background", args).await;
+        if last {
+            assert_eq!(v["backgrounds"].as_array().unwrap().iter().find(|b| b["view"] == "side").unwrap()["width"].as_u64(), Some(1200), "{v}");
+        } else {
+            assert_eq!(v["more"], true, "{v}");
+        }
+    }
+    // a piece out of turn starts nothing
+    let (failed, text) = ag.try_call("editor_background", json!({"view": "front", "action": "load", "data": cut[1], "name": "x.png", "part": 1, "more": true})).await;
+    assert!(failed && text.contains("part 0"), "{text}");
+}
+
 /// P5: leak tracing as an agent: the line of a leaking compile, its hole and the brushes there.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn an_agent_finds_the_leak() {
@@ -420,9 +466,13 @@ async fn an_agent_finds_the_leak() {
     crate::tools::editor::leak::set(None);
     assert_eq!(ag.call("editor_leak", json!({})).await["leaked"], false);
     // the compile's line: from the spawn, up to the gap, out
+    // (U-026: a leak line belongs to one map: loaded here as a pointfile, it's the open map's)
     let line: Vec<[f64; 3]> = vec![[256.0, 256.0, 64.0], [400.0, 256.0, 210.0], [504.0, 256.0, 220.0], [600.0, 256.0, 220.0]];
-    crate::tools::editor::leak::set(Some(crate::tools::editor::leak::Leak { points: line, pointfile: "ls_agent_room.lin".into(), from: "compile" }));
+    let lin = ag.dir.join("ls_agent_room.lin");
+    std::fs::write(&lin, line.windows(2).map(|w| format!("{} {} {} - {} {} {}\n", w[0][0], w[0][1], w[0][2], w[1][0], w[1][1], w[1][2])).collect::<String>()).unwrap();
+    super::catalog::post(&ag.ctx, "/api/tools/editor/leak/load", json!({"path": lin.to_string_lossy()})).await.unwrap();
     let l = ag.call("editor_leak", json!({})).await;
+    assert_eq!(l["map"], "ls_agent_room", "{l}");
     assert_eq!(l["leaked"], true, "{l}");
     assert_eq!(l["pointCount"], 4);
     assert_eq!(l["hole"]["at"], json!([504.0, 256.0, 220.0]), "{l}");
@@ -433,6 +483,9 @@ async fn an_agent_finds_the_leak() {
     assert!(l["advice"].as_str().unwrap().contains("world brush"));
     // fewer points on request; the hole stays in
     assert_eq!(ag.call("editor_leak", json!({"points": 0})).await["points"], json!([]));
+    // another map opened: the line isn't drawn over it (U-026)
+    ag.call("editor_new", json!({})).await;
+    assert_eq!(ag.call("editor_leak", json!({})).await["leaked"], false);
     crate::tools::editor::leak::set(None);
 }
 

@@ -432,6 +432,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/editor/parity"),
     // 2.0 (editor extras): background pictures, portals, texture animation, .rmf/.jmf export
     ("POST", "/api/tools/editor/background"),
+    ("POST", "/api/tools/editor/background-upload"),
     ("GET", "/api/tools/editor/background/:key"),
     ("GET", "/api/tools/editor/portals"),
     ("POST", "/api/tools/editor/portals/load"),
@@ -2307,6 +2308,7 @@ pub const CHANGES: &[&str] = &[
     // portals shown, and an export the person saves where they pick (like export-map); clearing
     // the portals asks, like the leak line's clear
     "/api/tools/editor/background",
+    "/api/tools/editor/background-upload", // (U-003: the picture file itself; editor_background sends it)
     "/api/tools/editor/view",
     "/api/tools/editor/portals/load",
     "/api/tools/editor/export-other",
