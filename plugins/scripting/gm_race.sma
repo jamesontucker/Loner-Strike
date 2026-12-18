@@ -12,7 +12,7 @@
 	    the winner, 2 for second, 1 for the rest who finish);
 	  - the round ends once everyone still in it has finished, or gm_race_wait seconds after the
 	    winner (the clock runs out: the order so far);
-	  - no fights unless gm_race_pvp 1 (a kart, a trap or a fall still hurts); someone who dies is
+	  - no fights unless gm_race_pvp 1 (a trap or a fall still hurts, a kart's bump doesn't); someone who dies is
 	    back (race.cfg: mp_forcerespawn) with the checkpoints they got through.
 	The bots race themselves (the brain: at the wheel if there are vehicles, on foot if not).
 
@@ -193,6 +193,16 @@ public fw_takedamage(victim, inflictor, attacker, Float:damage, bits)
 		return HAM_IGNORED
 	if (attacker >= 1 && attacker <= 32 && attacker != victim && is_user_connected(attacker))
 		return HAM_SUPERCEDE
+	// (a kart that bumps someone - another racer at its side, its own driver bounced off it: a bump, not a death.
+	// The game crushes for 150 whoever a vehicle can't push, with the vehicle for the attacker, so bots and people
+	// died two at a time where karts met on he_kart-race. A trap's crush still kills)
+	if ((bits & DMG_CRUSH) && inflictor > MaxClients && pev_valid(inflictor))
+	{
+		new cls[16]
+		pev(inflictor, pev_classname, cls, charsmax(cls))
+		if (equal(cls, "func_vehicle"))
+			return HAM_SUPERCEDE
+	}
 	return HAM_IGNORED
 }
 
