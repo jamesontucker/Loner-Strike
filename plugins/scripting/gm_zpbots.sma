@@ -94,6 +94,7 @@ new const ROLE_NAMES[][] = { "-", "human", "survivor", "sniper", "zombie", "neme
 #define ITEM_FIRE    "Napalm Nade"
 #define ITEM_MADNESS "Zombie Madness"
 #define ITEM_FLARE   "Flare"
+#define ITEM_INFBOMB "Infection Bomb"
 // (no stock ZP has an unlimited clip: the names the common add-on items go by)
 new const CLIP_ITEMS[][] = { "Unlimited Clip", "Infinite Clip", "Unlimited Ammo", "Infinite Ammo" }
 
@@ -104,7 +105,7 @@ new g_zp, bool:g_brain
 new g_pOn, g_pBuy, g_pDebug, g_pClass
 new g_role[33], Float:g_leap[33], bool:g_avoid[33], g_navoid
 new g_last
-new Float:g_buyAt[33], Float:g_triedAt[33][6], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
+new Float:g_buyAt[33], Float:g_triedAt[33][7], bool:g_madness[33], Float:g_peak[33], bool:g_clip[33]
 new g_want[33] = { -1, ... }	// Zombie Escape: the zombie class a bot turns into next (-1 ZP's own pick)
 new g_cls[4] = { -2, ... }		// (ZE's classes by kind - classic, raptor, fat, light: -1 not on the server, -2 not looked up)
 new g_clsWhy[33][24]
@@ -201,7 +202,7 @@ public client_putinserver(id)
 	g_madness[id] = false
 	g_buyAt[id] = 0.0
 	g_clip[id] = false
-	for (new k = 0; k < 6; k++)
+	for (new k = 0; k < 7; k++)
 		g_triedAt[id][k] = -100.0
 }
 
@@ -663,7 +664,7 @@ public zp_fw_class_zombie_select_pre(id, classid)
 
 /* ---- extra items ---- */
 
-enum { BUY_GUN, BUY_FROST, BUY_FIRE, BUY_MADNESS, BUY_CLIP, BUY_FLARE }
+enum { BUY_GUN, BUY_FROST, BUY_FIRE, BUY_MADNESS, BUY_CLIP, BUY_FLARE, BUY_INFBOMB }
 
 item_id(const name[])
 {
@@ -711,6 +712,8 @@ item_cost(item, const name[])
 			}
 			else if (contain(line, "ZOMBIE MADNESS") == 0)
 				TrieSetCell(g_costs, ITEM_MADNESS, str_to_num(line[contain(line, "=") + 1]))
+			else if (contain(line, "INFECTION BOMB") == 0)
+				TrieSetCell(g_costs, ITEM_INFBOMB, str_to_num(line[contain(line, "=") + 1]))
 		}
 		if (f)
 			fclose(f)
@@ -728,7 +731,7 @@ bool:buy_item(id, slot, item, const name[])
 		return false
 	// (a human keeps a couple of packs for ammo - a gun run dry with a zombie on it was what killed most
 	// of them; an unlimited clip needs none)
-	if (slot != BUY_CLIP && slot != BUY_MADNESS)
+	if (slot != BUY_CLIP && slot != BUY_MADNESS && slot != BUY_INFBOMB)
 	{
 		new cost = item_cost(item, name)
 		if (cost < 0 || now_packs - cost < AMMO_KEEP)
@@ -803,6 +806,33 @@ humans_within(id, Float:range)
 			n++
 	}
 	return n
+}
+
+// three or more humans within 300 of each other, the group within range of it
+bool:humans_bunched(id, Float:range)
+{
+	static Float:o[3], Float:h[3], Float:g[3]
+	pev(id, pev_origin, o)
+	for (new j = 1; j <= MaxClients; j++)
+	{
+		if (!is_user_alive(j) || is_zombie(j))
+			continue
+		pev(j, pev_origin, h)
+		if (get_distance_f(o, h) > range)
+			continue
+		new n = 0
+		for (new k = 1; k <= MaxClients; k++)
+		{
+			if (!is_user_alive(k) || is_zombie(k))
+				continue
+			pev(k, pev_origin, g)
+			if (get_distance_f(h, g) <= 300.0)
+				n++
+		}
+		if (n >= 3)
+			return true
+	}
+	return false
 }
 
 bool:zombie_near(id, Float:range, bool:zombies)
@@ -880,6 +910,13 @@ public buy_tick()
 				g_madness[id] = buy(id, BUY_MADNESS, ITEM_MADNESS)
 				if (g_madness[id] && get_pcvar_num(g_pDebug))
 					log_amx("zpmadness %d", id)
+			}
+			// (an infection bomb, as a player saves for one: for a camp or a bunch - three or more humans close together,
+			// within a throw of it - never a lone runner. The brain throws it at them, cs_bot_ls_zombie.cpp)
+			else if (!has_weapon(id, CSW_HEGRENADE) && now - g_triedAt[id][BUY_INFBOMB] > 20.0 && humans_bunched(id, 1200.0))
+			{
+				if (buy(id, BUY_INFBOMB, ITEM_INFBOMB) && get_pcvar_num(g_pDebug))
+					log_amx("zpinfbomb %d", id)
 			}
 			g_buyAt[id] = now + random_float(1.5, 3.0)
 		}
