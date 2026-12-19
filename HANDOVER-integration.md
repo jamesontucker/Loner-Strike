@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Brains for the second install: **ls-120r10b 933d0325** (r9 240b01ec + ls-120util a2d02bf4: Hide rated-only 89349784, nuke sites 9c798614, ls_sites
+nearest/covered a2d02bf4; Linux cs-r10.so 90fecaa0...233375, GLIBC 2.7, checked) and **ls-120r11 bd37d148** = r10b + ls-120zechase 82ddf30d (clean;
+Linux .so via the coordinator). Windows: F:\ls-dev\c13\grgchain.cmd (guarded) builds r9, r10, r11 one after another in one slot and one tree,
+after f14r11 ends (the waiting rgnr9 job replaced; its processes stopped by PID).
+
 ## Hide regression (util agent, bench): plain r10 cut plan groups finished per round (dust2 0.97 -> 0.45, inferno 1.43 -> 1.15). ls-120util adds
 89349784 (bot_ls_hide_repath, default 1 = rated bots only: completion back near r9) and 9c798614 (ls_sites on nuke: upper = A); mirage/inferno
 zones next. **ls-120r10 8f678f01 is superseded:** r10 is remade from r9 240b01ec + ls-120util's final tip when the coordinator sends it; no r10 dll
