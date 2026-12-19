@@ -134,7 +134,7 @@ function Sec({ n, title, children, sub }: { n?: number; title: string; children:
 /** A region a home country can put a new clan in (regions.rs) */
 type RegionChoice = { id: string; league: string; countries: string[] };
 
-export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (text: string) => void; busy: boolean; cancel?: () => void }) {
+export default function NewCareer({ start: begin, importCareer, busy, cancel }: { start: (own?: StartWith, opts?: StartOpts) => void; importCareer: (file: File) => void; busy: boolean; cancel?: () => void }) {
   const { t } = useT("career");
   const [level, setLevel] = useState("standard");
   const [door, setDoor] = useState<"quick" | number>("quick");
@@ -510,7 +510,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                   {roster && <span className="rooms-ok rooms-small">✓ {t("rooms.newc.rosterPicked")}</span>}
                 </div>
                 <p className="rooms-small rooms-dim">{t("first.orImport")}</p>
-                <div className="rooms-row"><FilePick label={t("first.import")} accept=".lscareer,.json" disabled={busy} onText={importCareer} /></div>
+                <div className="rooms-row"><FilePick label={t("first.import")} accept=".lscareer,.json" disabled={busy} onFile={importCareer} /></div>
                 <MakePlayer />
               </div>
             )}

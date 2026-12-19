@@ -572,7 +572,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await expect(page.locator(".career-badge")).toHaveText(/^Hardcore/);
   const warn = page.locator(".career-warnings");
   await expect(warn).toContainText("The fund is empty.");
-  await expect(warn).toContainText("3 match weeks in the red");
+  await expect(warn).toContainText("3 match weeks in a row the fund couldn't pay");
   await expect(warn).toContainText("Someone wants out.");
   await expect(page.locator(".career-night").first()).toContainText("If you leave it again, it's a forfeit. A crash never counts.");
   expect(await noSideScroll(page)).toBe(true);
@@ -716,6 +716,54 @@ test("S-014: when the page didn't know the file is only here, the app's answer a
 const TID = "ab12cd34ab12cd34";
 const TRANSFER_FILE = JSON.stringify({ format: "lscareer", version: 1, transfer: TID, clan: { name: "Basement Heroes" } });
 
+/** a zip as career/bundle.rs writes one: its entries stored, career.json first (K-27) */
+function crc32(b: Buffer) {
+  let crc = 0xffffffff;
+  for (const x of b) {
+    let c = (crc ^ x) & 0xff;
+    for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
+    crc = (crc >>> 8) ^ c;
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function storedZip(entries: [string, Buffer][]): Buffer {
+  const locals: Buffer[] = [];
+  const central: Buffer[] = [];
+  let off = 0;
+  for (const [name, data] of entries) {
+    const n = Buffer.from(name);
+    const crc = crc32(data);
+    const lh = Buffer.alloc(30);
+    lh.writeUInt32LE(0x04034b50, 0);
+    lh.writeUInt16LE(20, 4);
+    lh.writeUInt32LE(crc, 14);
+    lh.writeUInt32LE(data.length, 18);
+    lh.writeUInt32LE(data.length, 22);
+    lh.writeUInt16LE(n.length, 26);
+    locals.push(lh, n, data);
+    const ch = Buffer.alloc(46);
+    ch.writeUInt32LE(0x02014b50, 0);
+    ch.writeUInt16LE(20, 4);
+    ch.writeUInt16LE(20, 6);
+    ch.writeUInt32LE(crc, 16);
+    ch.writeUInt32LE(data.length, 20);
+    ch.writeUInt32LE(data.length, 24);
+    ch.writeUInt16LE(n.length, 28);
+    ch.writeUInt32LE(off, 42);
+    central.push(ch, n);
+    off += 30 + n.length + data.length;
+  }
+  const cd = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(cd.length, 12);
+  end.writeUInt32LE(off, 16);
+  return Buffer.concat([...locals, cd, end]);
+}
+const TRANSFER_ZIP = storedZip([["career.json", Buffer.from(TRANSFER_FILE)], ["recordings/career-c_20430_1_w1_1.csv", Buffer.from("t,x\n0,1\n")]]);
+
 /** a moved career seen from a phone (or tablet): its transfer file downloads, `/transfer-file/
  *  downloaded` notes it, and a checked one counts as a copy (the delete is then an ordinary one) */
 function phoneMoved(opts: { downloaded?: number } = {}) {
@@ -730,6 +778,8 @@ function phoneMoved(opts: { downloaded?: number } = {}) {
   let saved = false;
   const handle = (path: string, post: boolean, body: unknown) => {
     if (path.endsWith("/transfer-file") && !post) return JSON.parse(TRANSFER_FILE);
+    // (the file itself, recordings and all, in parts: K-27)
+    if (path.includes("/transfer-file/part/")) return path.endsWith("/0") ? { __raw: TRANSFER_ZIP, headers: { "X-Total-Size": String(TRANSFER_ZIP.length) } } : undefined;
     if (path.endsWith("/transfer-file/downloaded")) {
       notes.push(body);
       const b = body as { transfer?: string; checked?: boolean };
@@ -853,6 +903,31 @@ test("T-018: deleting on a phone: download first, then check it, in the one ques
   await expect(page.getByText("Career deleted.")).toBeVisible();
   expect(m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: "ffffffffffffffff", checked: true }, { transfer: TID, checked: true }]);
   expect(m.deletes.length).toBe(1);
+});
+
+test("K-27: on a phone the transfer file is the whole career file, and a downloaded one reads back whole; a cut one doesn't", async ({ page }) => {
+  const m = phoneMoved();
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
+  await open(page, { section: "career", handle: m.handle });
+  await asPhone(page);
+  await intoCareer(page);
+  const moved = page.locator(".career-moved");
+  const download = page.waitForEvent("download");
+  await moved.getByRole("button", { name: "Save the transfer file again" }).click();
+  const got = await download;
+  const { readFileSync } = await import("node:fs");
+  expect(readFileSync((await got.path())!).equals(TRANSFER_ZIP)).toBe(true);
+  // cut short: not whole
+  let chooser = page.waitForEvent("filechooser");
+  await moved.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/zip", buffer: TRANSFER_ZIP.subarray(0, TRANSFER_ZIP.length - 30) });
+  await expect(page.getByText("That file isn't whole")).toBeVisible();
+  // whole: its career part read from the zip's start
+  chooser = page.waitForEvent("filechooser");
+  await moved.getByRole("button", { name: "Check the download" }).click();
+  await (await chooser).setFiles({ name: "BH-transfer.lscareer", mimeType: "application/zip", buffer: TRANSFER_ZIP });
+  await expect(page.getByText("The downloaded transfer file is whole.")).toBeVisible();
+  await expect.poll(() => m.notes).toEqual([{ transfer: TID, checked: false }, { transfer: TID, checked: true }]);
 });
 
 test("T-018: a download the app was told of earlier is said as that, on the phone and on the computer", async ({ page }) => {

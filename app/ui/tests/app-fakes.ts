@@ -53,12 +53,22 @@ export async function open(page: Page, fake: Fake = {}) {
   await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
     const path = new URL(r.request().url()).pathname;
     const post = r.request().method() === "POST";
-    if (post) fake.posts?.push([path, r.request().postDataJSON()]);
+    // (a file's bytes, an imported career's: not JSON, the spec sees null)
+    const json = () => {
+      try {
+        return r.request().postDataJSON();
+      } catch {
+        return null;
+      }
+    };
+    if (post) fake.posts?.push([path, json()]);
     if (fake.slow?.[path]) await new Promise((done) => setTimeout(done, fake.slow![path]));
     if (fake.failModes && path === "/api/app/start-options") return r.fulfill({ status: 500, body: "no" });
     // (a spec's own answers first: Career's)
-    const own = fake.handle?.(path, post, post ? r.request().postDataJSON() : null, new URL(r.request().url()).searchParams);
+    const own = fake.handle?.(path, post, post ? json() : null, new URL(r.request().url()).searchParams);
     if (own instanceof Buffer) return r.fulfill({ body: own, contentType: "application/octet-stream" });
+    // (raw bytes with headers: a part of a big file, X-Total-Size and all)
+    if (own && typeof own === "object" && (own as { __raw?: Buffer }).__raw instanceof Buffer) return r.fulfill({ body: (own as { __raw: Buffer }).__raw, contentType: "application/octet-stream", headers: (own as { headers?: Record<string, string> }).headers ?? {} });
     if (own !== undefined) return r.fulfill({ json: own });
     // (LS_MODEL_API: the game's own player models from a running tools dev server, `cargo test
     // serve_tools_dev`, for Career's portraits and lineup in screenshots; without it they 404

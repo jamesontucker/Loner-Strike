@@ -10,6 +10,7 @@ import { Crest } from "./art";
 import { Term } from "./glossary";
 import { Portrait } from "./models";
 import { FilePick, MemorialBody, saveFile, type Tab } from "./parts";
+import { careerPart, fetchParts, saveBlob, sizeText, type ExportSize } from "./careerFile";
 import { failed, type Fail, type Memorial, type Moment, type Summary, type View } from "./types";
 import "./rooms.css";
 import CareerReminders from "../notify/CareerReminders";
@@ -38,7 +39,7 @@ function lastPlayed(at: number, t: T) {
   return fmtDate(d, { month: "long", day: "numeric" });
 }
 
-export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (text: string) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
+export default function Careers({ list, current, view, open, create, quick, starting, importCareer, importing, reload, onDeleted, setView }: { list: Summary[]; current: string; view: View | null; open: (id: string, tab?: Tab) => void; create: () => void; quick?: () => void; starting?: boolean; importCareer: (file: File) => void; importing: boolean; reload: () => void; onDeleted: (id: string) => void; setView: (v: View) => void }) {
   const { t } = useT("career");
   const app = useAppInfo();
   const noGame = app.isSuccess && !app.data?.game;
@@ -93,7 +94,7 @@ export default function Careers({ list, current, view, open, create, quick, star
         {/* (careerux: a first-timer gets the hero and two small links: import, a friend's clan; no
             "No careers yet" box; the Hall of Fame only once there's something in it) */}
         <p className="rooms-dim rooms-small">
-          <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onText={importCareer} /> }} />
+          <Trans t={t} k="rooms.careers.noneText" components={{ 0: <FilePick link accept=".lscareer,.json" disabled={importing} onFile={importCareer} /> }} />
         </p>
         {joined}
         {(fallen.length > 0 || (hall?.length ?? 0) > 0 || rounds.length > 0) && graveyard}
@@ -109,7 +110,7 @@ export default function Careers({ list, current, view, open, create, quick, star
           <p className="rooms-dim">{t("rooms.careers.sub")}</p>
         </div>
         <div className="rooms-row">
-          <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onText={importCareer} />
+          <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onFile={importCareer} />
           {/* (Continue is the page's one main button; New career is the second way) */}
           <BusyButton className="btn" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
         </div>
@@ -336,8 +337,11 @@ export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
     const f = file ?? (await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/transfer-file`).catch(() => ({ ok: false as const, error: t("errors.unreachable") })));
     if (failed(f)) return (toast(`${f.error} ${t("fate.transferKept")}`, true), false);
     const transfer = (f as Record<string, unknown>).transfer;
+    // (the file as the app keeps it, recordings and all: in parts; K-27)
+    const blob = await fetchParts(`/api/career/${id}/transfer-file/part`).catch(() => null);
+    if (!blob) return (toast(`${t("errors.unreachable")} ${t("fate.transferKept")}`, true), false);
     // the share sheet (a secure page only): it says when the file was saved, or that it wasn't
-    const shared = new File([JSON.stringify(f)], name, { type: "application/json" });
+    const shared = new File([blob], name, { type: "application/zip" });
     if (typeof navigator.canShare === "function" && navigator.canShare({ files: [shared] })) {
       try {
         await navigator.share({ files: [shared], title: name });
@@ -355,7 +359,7 @@ export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
         // (sharing refused: a download instead)
       }
     }
-    saveFile(name, f, true);
+    saveBlob(name, blob);
     void note(transfer, false);
     setTransferCopy(s.id, "downloaded");
     toast(t("fate.downloadedUnchecked"));
@@ -366,13 +370,10 @@ export function useSaveTransfer(s: Pick<Summary, "id" | "tag">) {
   const check = async (): Promise<true | string> => {
     const picked = await pickDownload();
     if (!picked) return t("fate.checkNone");
-    let transfer: unknown;
-    try {
-      transfer = (JSON.parse(await picked.text()) as Record<string, unknown>)?.transfer;
-    } catch {
-      // (cut short: a download that didn't finish doesn't read as a whole file)
-      return t("fate.checkIncomplete");
-    }
+    // (cut short: a download that didn't finish doesn't read as a whole file)
+    const part = await careerPart(picked).catch(() => "cut" as const);
+    if (part === "cut") return t("fate.checkIncomplete");
+    const transfer = part?.transfer;
     const r = await note(transfer, true);
     if (failed(r)) return r.error;
     setTransferCopy(s.id, "saved");
@@ -432,11 +433,29 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
   const live = view ? !view.consequences?.dead && !view.consequences?.moved : !s.dead && !s.moved;
   const moved = view ? !!view.consequences?.moved : s.moved;
   const seed = view?.seed ?? s.card?.seed;
+  // (the career file with everything: its size said first; K-27)
+  const sizeOf = () => getJson<ExportSize | Fail>(`/api/career/${id}/export/size`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+  const sizeLine = (z: ExportSize) => t("header.exportSize", { total: sizeText(z.total), recordings: sizeText(z.recordings), count: z.files?.recordings ?? 0, pictures: sizeText(z.pictures), site: sizeText(z.site) });
   const exportCareer = async () => {
-    const r = await getJson<Record<string, unknown> | Fail>(`/api/career/${id}/export`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
-    if (failed(r)) return toast(r.error, true);
-    saveFile(`${file || "career"}-${s.season}${s.year}.lscareer`, r, true);
-    toast(t("header.exportedCareer"));
+    // (asked first, with its size; "Making the career file…" only once it's being made)
+    const z = await sizeOf();
+    if (failed(z)) return toast(z.error, true);
+    if (z.fits === false) return toast(t("header.exportTooBig", { total: sizeText(z.total) }), true);
+    if (!(await ask(`${t("header.exportAsk")} ${sizeLine(z)}`, { ok: t("header.exportOk") }))) return;
+    await run(`career:export:${s.id}`, async () => {
+      if (ON_THIS_COMPUTER) {
+        const r = await postJson<{ ok: true; file: string; size: number } | { cancelled: true } | Fail>(`/api/career/${id}/export/save`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+        if ("cancelled" in r) return;
+        if (failed(r)) return toast(r.error, true);
+        return toast(t("header.exportedCareer", { file: r.file, size: sizeText(r.size) }));
+      }
+      const m = await postJson<{ ok: true; name: string; size: number } | Fail>(`/api/career/${id}/export/make`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      if (failed(m)) return toast(m.error, true);
+      const blob = await fetchParts(`/api/career/${id}/export/part`).catch(() => null);
+      if (!blob) return toast(t("errors.unreachable"), true);
+      saveBlob(m.name || `${file || "career"}-${s.season}${s.year}.lscareer`, blob);
+      toast(t("header.exportedCareerPhone", { size: sizeText(blob.size) }));
+    }, t("header.exporting"));
   };
   const exportStats = () =>
     run(`career:stats:csv:${s.id}`, async () => {
@@ -455,7 +474,12 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
   // (the app writes the file into the career's folder before the career stops here, so a lost
   // reply or a cancelled save never loses it: "Save the transfer file again" gives it back)
   const transfer = async () => {
-    if (!(await ask(t("fate.transferAsk"), { ok: t("fate.transferOk"), danger: true }))) return;
+    // (its size first: the transfer file carries everything; K-27)
+    const z = await sizeOf();
+    const known = !failed(z) && typeof z.total === "number";
+    const size = known ? ` ${sizeLine(z as ExportSize)}` : "";
+    if (known && (z as ExportSize).fits === false) return toast(t("header.exportTooBig", { total: sizeText(z.total) }), true);
+    if (!(await ask(`${t("fate.transferAsk")}${size}`, { ok: t("fate.transferOk"), danger: true }))) return;
     await run(`career:transfer:${s.id}`, async () => {
       const r = await postJson<{ ok: true; file: unknown } | Fail>(`/api/career/${id}/transfer`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
@@ -538,7 +562,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
         // (the stats are saved through a file dialog on the computer's screen: not from a phone)
         ...(ON_THIS_COMPUTER ? [{ label: t("stats.menu"), on: () => void exportStats(), busy: busy(`career:stats:csv:${s.id}`), busyLabel: t("stats.saving") }] : []),
         ...(seed ? [{ label: t("era.copyCode", { code: seed }), on: () => void navigator.clipboard?.writeText(seed).then(() => toast(t("era.copied")), () => toast(seed)) }] : []),
-        ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [{ label: t("fate.saveAgain"), on: () => void saveTransfer.again(), busy: saveTransfer.busy, busyLabel: t("fate.savingFile") }] : [{ label: t("header.exportCareer"), on: () => void exportCareer() }]),
+        ...(level === "hardcore" && live ? [{ label: t("fate.transfer"), on: () => void transfer(), busy: busy(`career:transfer:${s.id}`), busyLabel: t("fate.transferring") }] : moved ? [{ label: t("fate.saveAgain"), on: () => void saveTransfer.again(), busy: saveTransfer.busy, busyLabel: t("fate.savingFile") }] : [{ label: t("header.exportCareer"), on: () => void exportCareer(), busy: busy(`career:export:${s.id}`), busyLabel: t("header.exporting") }]),
         // (T-018: a phone's download read back, so the app knows it's there)
         ...(moved && onlyHere && !ON_THIS_COMPUTER ? [{ label: t("fate.checkDownload"), on: () => void saveTransfer.checkAgain(), busy: saveTransfer.checking, busyLabel: t("fate.checking") }] : []),
         { label: t("header.delete"), on: () => void remove(), danger: true, busy: busy(`career:delete:${s.id}`), busyLabel: t("header.deleting") },

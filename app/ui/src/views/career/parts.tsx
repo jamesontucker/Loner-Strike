@@ -637,7 +637,8 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
   );
 }
 
-export function FilePick({ label, accept, disabled, onText, link, children }: { label?: string; accept: string; disabled?: boolean; onText: (text: string) => void; link?: boolean; children?: ReactNode }) {
+/** `onFile`: the file itself (a career file is a zip that can be gigabytes: never read as text) */
+export function FilePick({ label, accept, disabled, onText, onFile, link, children }: { label?: string; accept: string; disabled?: boolean; onText?: (text: string) => void; onFile?: (f: File) => void; link?: boolean; children?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
@@ -650,7 +651,8 @@ export function FilePick({ label, accept, disabled, onText, link, children }: { 
         onChange={async (e) => {
           const f = e.target.files?.[0];
           e.target.value = "";
-          if (f) onText(await f.text());
+          if (f && onFile) onFile(f);
+          else if (f && onText) onText(await f.text());
         }}
       />
     </>
