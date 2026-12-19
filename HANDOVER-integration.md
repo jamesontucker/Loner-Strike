@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Night gates (integration, 2026-12-18 ~21:20-): owner done playing; f14r10 (r7's rest) running since 21:18, guard stopped its race step twice
+(21:29, 21:34: a hl/cstrike process seen; guard.ps1 now logs which one) and ran it again. callouts-cat-120 b334e7c3d -> 006c40dbf.
+Then (watcher): sync to HEAD, F:\ls-dev\c13\f14r11.cmd (every step guarded): sidetests, plugins + tsc, selftests (r7), full cargo + MCP + night,
+pw13 (fake/deck/walk/site), bots/botchat/bot-unsaved/creator-tools/r4b15/global-look/onboarding Chromium, Play + career + the configs in WebKit,
+editor sweep + WebKit (r11ed.cmd), Practice, person15 nights, quiet voice gate g12 on r7 (r11vg.cmd; GPU lock only for it, ours released if a
+guard stop left it). Waiting to merge when told: career-calls, practice-ux, ze-chase, class-warn, mapsim-fix, sexpick, career-voice; ui-polish (owner's OK).
+
 ## Owner's game rule + more for the next install (integration, 2026-12-18 ~21:15)
 - **f14r9 stopped 20:5x for the owner's game** (hl.exe + OBS): stand-in night runner 34708, its hlds 28736, stand-in 2248, f14r9 cmd 25756 (by PID);
   slot1 released; HKCU Valve key unchanged. Done on r7 (E714BAB879A2) before that: selftests 1366/0 + people 20/0, race-gate 4/4 PASS (he r6 92% /
