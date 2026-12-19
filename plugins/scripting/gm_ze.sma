@@ -74,6 +74,7 @@ new g_pOn, g_pFirstPer, g_pHealth, g_pDebug
 new g_pDelay, g_pRoundTime, g_pFirstMult
 new g_pZombieSpeed, g_pHumanBonus, g_pMaxSpeed
 new g_pRelease, g_pLateZombie, g_pFirstHealth
+new g_pGravity, g_pHumanHealth
 new bool:g_held[33], g_releaseLeft
 new bool:g_spawnedRound[33], Float:g_lateSeen[33]
 new bool:g_started, bool:g_escape, bool:g_ended
@@ -132,6 +133,9 @@ public plugin_init()
 	g_pLateZombie = register_cvar("gm_ze_late_zombie", "0")
 	g_pFirstHealth = register_cvar("gm_ze_first_health", "15000")
 	register_cvar("gm_ze_knockback_duck", "0.25")	// (read by zp50_knockback)
+	// a zombie's gravity (1: the class's own, as always; classic ZE 0.8) and a human's health (100: the class's)
+	g_pGravity = register_cvar("gm_ze_zombie_gravity", "1.0")
+	g_pHumanHealth = register_cvar("gm_ze_human_health", "100")
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
 	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
@@ -168,6 +172,7 @@ public plugin_cfg()
 	g_pMaxSpeed = get_cvar_pointer("sv_maxspeed")
 	hook_cvar_change(g_pZombieSpeed, "speed_changed")
 	hook_cvar_change(g_pHumanBonus, "speed_changed")
+	hook_cvar_change(g_pGravity, "gravity_changed")
 	if (g_pMaxSpeed)
 		hook_cvar_change(g_pMaxSpeed, "speed_changed")
 	raise_maxspeed()
@@ -465,7 +470,37 @@ public zp_fw_core_infect_post(id, attacker)
 	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
 		return
 	set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
+	apply_gravity(id)
 	apply_speed(id)
+}
+
+// a human (each spawn, and an antidote): ZE's health when it isn't the class's 100
+public zp_fw_core_cure_post(id, attacker)
+{
+	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
+		return
+	new hp = get_pcvar_num(g_pHumanHealth)
+	if (hp > 0 && hp != 100)
+		set_pev(id, pev_health, float(clamp(hp, 1, 2000)))
+}
+
+/* ---- gravity ---- */
+
+// a zombie's gravity: ZE's when it isn't 1 (the class's own, Classic Zombie's 1.0, as it always played)
+apply_gravity(id)
+{
+	new Float:g = get_pcvar_float(g_pGravity)
+	if (g > 0.0 && floatabs(g - 1.0) > 0.001 && zp_core_is_zombie(id))
+		set_pev(id, pev_gravity, floatclamp(g, 0.1, 2.0))
+}
+
+// changed while ZE plays (the Rules page): the zombies now (back to 1.0 when it goes back to 1)
+public gravity_changed(pcvar, const old[], const now[])
+{
+	new Float:g = floatclamp(str_to_float(now), 0.1, 2.0)
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id) && zp_core_is_zombie(id))
+			set_pev(id, pev_gravity, g)
 }
 
 /* ---- speeds ---- */

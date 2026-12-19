@@ -92,8 +92,8 @@ new const MODE_FAMILIES[][][] =
 	{ "gm_zp_", "zombie zp5 ze" },
 	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
 	// version's modes would show a row that does nothing there)
-	{ "zp_spawn_delay", "zombie" }, { "zp_zombie_health_scale", "zombie" }, { "zp_zombie_speed_scale", "zombie" }, { "zp_zombie_first_hp", "zombie" }, { "zp_human_speed", "zombie" }, { "zp_nvg_give", "zombie" }, { "zp_human_health", "zombie" }, { "zp_nem_enabled", "zombie" }, { "zp_surv_enabled", "zombie" }, { "zp_sniper_chance", "zp5" }, { "zp_assassin_enable", "zp5" }, { "zp_lighting", "zombie zp5" },
-	{ "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
+	{ "zp_spawn_delay", "zombie" }, { "zp_zombie_health_scale", "zombie" }, { "zp_zombie_speed_scale", "zombie" }, { "zp_zombie_first_hp_multiplier", "zp5" }, { "zp_zombie_first_hp", "zombie" }, { "zp_human_speed", "zombie" }, { "zp_nvg_give", "zombie" }, { "zp_human_health", "zombie" }, { "zp_nem_enabled", "zombie" }, { "zp_surv_enabled", "zombie" }, { "zp_sniper_chance", "zp5" }, { "zp_assassin_enable", "zp5" }, { "zp_lighting", "zombie zp5" },
+	{ "zp_gamemode_delay", "zp5 ze" }, { "zp_respawn_delay", "zp5" }, { "zp_leap_zombies", "zombie" }, { "zp_leap_zombie", "zp5" }, { "zp_ammop_", "zp5 ze" }, { "zp_buy_custom_time", "zp5 ze" }, { "zp_nvision_zombie", "zp5 ze" }, { "zp_human_armor_default", "zp5 ze" }, { "zp_grenade_frost_duration", "zp5 ze" }, { "zp_remove_doors", "zombie zp5" }, { "zp_knockback", "zombie" }, { "zp_delay", "zombie" }, { "zp_extra_items", "zombie" }, { "zp_zombie_classes", "zombie" }, { "zp_human_last_extrahp", "zombie" }, { "zp_zombie_armor", "zombie" }, { "zp_human_damage_reward", "zombie" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
 	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
 	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }, { "deathrace_", "deathrace" }
@@ -312,6 +312,8 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_release", "First zombies held", "0 3 5 10", "Off|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_late_zombie", "Late joiners as zombies", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback_duck", "Crouch knockback", "1 0.5 0.25", "Full|0.5x|0.25x", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_zombie_gravity", "Zombie gravity", "1.0 0.8", "Normal|0.8 (classic ZE)", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_human_health", "Human health", "100 200 300", "100|200|300 (classic ZE)", CAT_MATCH, SC_MODE, "" },
 	// gm_components' healing items (ls_heal_carry modes): in slot 5 like grenades, or F and the menu only
 	{ "ls_heal_slot", "Healing items in slot 5", "1 0", "On|Off (F and the menu only)", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
@@ -381,6 +383,26 @@ new const SETTINGS[][SettingData] =
 	{ "gm_zp_specials",     "Special rounds",   "10 20 50",                 "Often|Sometimes|Rarely",              CAT_MATCH,  SC_MODE,   "z" },
 	{ "zp_nem_enabled",     "Nemesis rounds",   "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_surv_enabled",    "Survivor rounds",  "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "zp_knockback", "Knockback", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "zp_leap_zombies", "Zombie leap", "0 1 2 3", "Off|All zombies|First zombie|Last zombie", CAT_MATCH, SC_MODE, "" },
+	{ "zp_delay", "Infection starts after", "5 10 15 20", "5s|10s|15s|20s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_extra_items", "Extra items", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_classes", "Zombie classes", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_last_extrahp", "Last human bonus HP", "0 100 250 500", "None|+100|+250|+500", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_armor", "Damage zombies take", "0.5 0.75 1", "Half|75% (normal)|Full", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_damage_reward", "Damage per ammo pack", "250 500 1000 0", "250|500|1000|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_unlimited_ammo", "Human unlimited ammo", "0 1 2", "Off|Reserve ammo|No reloads", CAT_MATCH, SC_MODE, "" },
+	{ "zp_remove_doors", "Remove doors", "0 1 2", "Keep|Rotating ones|All", CAT_MATCH, SC_MODE, "" },
+	{ "zp_gamemode_delay", "Infection starts after", "10 15 20 30", "10s|15s|20s|30s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_respawn_delay", "Respawn delay", "2 3 5 10", "2s|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_first_hp_multiplier", "First zombie health", "1.0 2.0 3.0", "Normal|Double|Triple", CAT_MATCH, SC_MODE, "" },
+	{ "zp_leap_zombie", "Zombie leap", "0 1 2 3", "Off|All zombies|First zombie|Last zombie", CAT_MATCH, SC_MODE, "" },
+	{ "zp_ammop_winner", "Ammo packs for a win", "1 3 5 10", "1|3|5|10", CAT_MATCH, SC_MODE, "" },
+	{ "zp_ammop_zombie_damaged_hp", "Damage per ammo pack", "250 500 1000", "250|500|1000", CAT_MATCH, SC_MODE, "" },
+	{ "zp_buy_custom_time", "Weapon menu time", "15 25 60", "15s|25s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_nvision_zombie", "Zombie night vision", "2 1 0", "Auto on|In inventory|None", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_armor_default", "Human armor", "0 100 200", "None|100|200", CAT_MATCH, SC_MODE, "" },
+	{ "zp_grenade_frost_duration", "Frost grenade freeze", "2 3 5", "2s|3s|5s", CAT_MATCH, SC_MODE, "" },
 
 	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5 6",            "All Knives Pistols Deagle AWP Scout Grenades", CAT_FUN, SC_MODE, "w" },
 	{ "sv_gravity",         "Gravity",          "800 600 400 210",          "Normal|Low|Lower|Scoutz & Knivez",    CAT_FUN,    SC_MODE,   "" },
@@ -1490,15 +1512,25 @@ apply_gg_order(bool:now)
 		callfunc_end()
 }
 
-// gm_zp_specials sets the 1-in-N chance of every Zombie Plague special round
+// gm_zp_specials sets the 1-in-N chance of every Zombie Plague special round: 4.3's (zombie) or 5.0's (zp5,
+// whose sniper and assassin rounds have rows of their own)
 apply_zp_specials()
 {
-	if (!mode_has_flag(g_Cur, 'z') || !get_cvar_pointer("zp_nem_chance"))
+	if (!mode_has_flag(g_Cur, 'z'))
 		return
 	new n = clamp(get_pcvar_num(g_pZPSpecials), 2, 100)
-	new const cvars[][] = { "zp_nem_chance", "zp_surv_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance" }
-	for (new i = 0; i < sizeof cvars; i++)
-		set_cvar_num(cvars[i], n)
+	new const zp4[][] = { "zp_nem_chance", "zp_surv_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance" }
+	new const zp5[][] = { "zp_nemesis_chance", "zp_survivor_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance", "zp_armageddon_chance" }
+	if (equal(g_ModeId[g_Cur], "zp5"))
+	{
+		for (new i = 0; i < sizeof zp5; i++)
+			if (get_cvar_pointer(zp5[i]))
+				set_cvar_num(zp5[i], n)
+		return
+	}
+	for (new i = 0; i < sizeof zp4; i++)
+		if (get_cvar_pointer(zp4[i]))
+			set_cvar_num(zp4[i], n)
 }
 
 saved_file(scope, path[], len)

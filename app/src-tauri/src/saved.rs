@@ -498,6 +498,14 @@ mod tests {
         assert_eq!(family_of("zp_human_health"), Some(vec!["zombie".to_string()]));
         assert_eq!(family_of("zp_sniper_chance"), Some(vec!["zp5".to_string()]));
         assert_eq!(family_of("zp_starting_ammo_packs").map(|m| m.len()), Some(3));
+        // (the first prefix that fits decides: 5.0's multiplier isn't 4.3's zp_zombie_first_hp, nor zp_leap_zombie 4.3's zp_leap_zombies)
+        assert_eq!(family_of("zp_zombie_first_hp_multiplier"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_leap_zombies"), Some(vec!["zombie".to_string()]));
+        assert_eq!(family_of("zp_leap_zombie"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_gamemode_delay"), Some(vec!["zp5".to_string(), "ze".to_string()]));
+        assert_eq!(family_of("zp_remove_doors"), Some(vec!["zombie".to_string(), "zp5".to_string()]));
+        assert_eq!(family_of("gm_ze_zombie_gravity"), Some(vec!["ze".to_string()]));
+        assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
         assert_eq!(row("gm_gg_order").flag, "g");
