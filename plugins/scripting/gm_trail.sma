@@ -71,7 +71,7 @@ new g_Spot[33][3]
 new bool:g_Has[33]               // a trail to draw
 new Float:g_AskedAt[33]
 new g_SeenVer[33]
-new g_Said[33][96]               // the plan line last said to them
+new g_Said[33][160]              // the plan line last said to them
 new g_SaidWait[33][24]
 new g_State[33][8]
 new Float:g_ShowUntil[33]
@@ -593,12 +593,26 @@ glued_word(const at[])
 // The plan's line, said once a plan (and again when the plan or their part changes)
 say_plan(id, const plan[], const part[], const place[], const st[])
 {
-	new where[64]
+	new where[96]
 	if (part[0])
+	{
+		// ("Best spawns: up mid" is the playbook's note on who takes the part: the part is the rest)
 		copy(where, charsmax(where), part)
+		if (equali(where, "Best spawns: ", 13))
+			copy(where, charsmax(where), part[13])
+		// (the part's own name, and where it ends when that's a place of its own: the caller names the
+		// end place and the night is judged by it, so the line says both; N-04)
+		if (place[0] && !equal(place, "-"))
+		{
+			new at[48]
+			pretty_place(place, at, charsmax(at))
+			if (at[0] && containi(where, at) == -1)
+				format(where, charsmax(where), "%s (%s)", where, at)
+		}
+	}
 	else if (place[0] && !equal(place, "-"))
 		pretty_place(place, where, charsmax(where))
-	new key[96]
+	new key[160]
 	formatex(key, charsmax(key), "%s|%s|%s", plan, where, equal(st, "rotate") ? "r" : "")
 	if (equal(key, g_Said[id]))
 		return
