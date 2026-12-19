@@ -320,7 +320,10 @@
 .career .career-irc-nick { background: none; box-shadow: none; padding: 4px 8px; font: 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0; color: var(--bone); }
 .career .career-irc-nick:hover { background: var(--side); }
 .career .career-irc-nick[aria-pressed="true"] { background: var(--panel); box-shadow: none; }
-.career .career-irc-nick.aw { color: #93a088; }
+/* away: dimmer and in italics; selected or hovered (on --panel / --side) a lighter dim, so it stays
+   4.5:1 there too (#93a088 was 3.0:1 on a selected row; 5.3:1 on the list itself) */
+.career .career-irc-nick.aw { color: #93a088; font-style: italic; }
+.career .career-irc-nick.aw:hover, .career .career-irc-nick.aw[aria-pressed="true"] { color: #bcc5b1; }
 .career .career-person { background: var(--panel); overflow: auto; padding: 14px; min-height: 0; }
 .career .career-person h3 { font: 800 28px/1 var(--rooms-head); margin: 0; }
 .career .career-person p { margin: 0; }
