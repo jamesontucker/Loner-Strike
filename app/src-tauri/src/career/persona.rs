@@ -719,6 +719,38 @@ mod tests {
         assert_eq!(m["models"], json!({"t": {"pick": "leet", "model": "leet"}}));
     }
 
+    #[test]
+    fn a_co_op_nights_stage_gets_the_custom_models_it_names() {
+        // (a co-op night's files are made in a stage folder and carried to the hidden server: coop/nights.rs)
+        let root = std::env::temp_dir().join(format!("ls-looks-coop-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let model = root.join("cstrike/models/player/zzguy");
+        std::fs::create_dir_all(&model).unwrap();
+        std::fs::write(model.join("zzguy.mdl"), b"IDST model").unwrap();
+        std::fs::write(model.join("zzguyT.mdl"), b"IDST textures").unwrap();
+        let stage = root.join("stage");
+        std::fs::create_dir_all(&stage).unwrap();
+        let g = crate::game::Game::with_app_dir(&root, "cstrike", &crate::sys::app_dir());
+        let mut c = career();
+        let who = c.players[0].id.clone();
+        // (listed for both sides, picked here for T)
+        let opts = options(Some(&g), &c);
+        assert!(opts["ct"].as_array().unwrap().iter().chain(opts["t"].as_array().unwrap()).filter(|o| o["value"] == json!("custom:zzguy")).count() == 2, "{opts}");
+        set_model(Some(&g), &mut c, &who, "t", "custom:zzguy").unwrap();
+        let p = c.players[0].clone();
+        let (lines, notes) = night_lines(Some(&g), &c, &[&p], &[stage.as_path()]);
+        assert!(notes.is_empty(), "{notes:?}");
+        assert_eq!(lines, vec![format!("look={},,zzguy", super::super::clan::game_name(&c, &p))]);
+        assert_eq!(std::fs::read(stage.join("models/player/zzguy/zzguy.mdl")).unwrap(), b"IDST model");
+        assert!(stage.join("models/player/zzguy/zzguyT.mdl").is_file(), "its texture file too");
+        // removed from the game since: Automatic tonight, with a note
+        std::fs::remove_dir_all(&model).unwrap();
+        let (lines, notes) = night_lines(Some(&g), &c, &[&p], &[root.join("stage2").as_path()]);
+        assert!(lines.is_empty() && notes.len() == 1, "{lines:?} {notes:?}");
+        assert!(!options(Some(&g), &c)["t"].as_array().unwrap().iter().any(|o| o["value"] == json!("custom:zzguy")));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
     /// The in-game check's files (run by hand on a test server copy): LS_LOOKS_GAME is the copy's folder (with
     /// cstrike/ and models/player/lookstest/lookstest.mdl, a custom model); writes a short scrim's files into it
     /// with models of their own on both sides for one of yours, one of theirs and you, and a voice for one
