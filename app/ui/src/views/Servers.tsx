@@ -1013,11 +1013,11 @@ export function ServerPage(props: {
           {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
           {tab === "match" && data && (
-            <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
+            <SettingsPage docs="pages" title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
               <MatchButtons refresh={refresh} />
             </SettingsPage>
           )}
-          {tab === "fun" && data && <SettingsPage title={tr("servers:serverPage.funEffects")} note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
+          {tab === "fun" && data && <SettingsPage docs="pages" title={tr("servers:serverPage.funEffects")} note={FUN_NOTE(data)} data={data} cat={3} refresh={refresh} pickMode />}
           {tab === "addons" && data && <Addons data={data} refresh={refresh} />}
           {tab === "players" && data && <Players data={data} refresh={refresh} />}
           {tab === "mods" && (
