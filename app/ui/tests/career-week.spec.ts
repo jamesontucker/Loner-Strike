@@ -218,11 +218,11 @@ test("match night: the lineup, the steps, the server, your caller, tonight; Play
 test("match night with nothing waiting: Play it in the game", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   await open(page, { section: "career", handle: c.handle });
-  // Get ready starts at Lineup; Play now on its step bar goes to the night
+  // Get ready starts at Lineup; To tonight on its step bar goes to the night (F-15: "Play now" didn't play)
   await page.getByRole("button", { name: "Get ready for Wednesday" }).click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "lineup");
   await expect(page.locator(".lu-card")).not.toHaveCount(0);
-  await page.locator(".hm-rail").getByRole("button", { name: "Play now" }).click();
+  await page.locator(".hm-rail").getByRole("button", { name: "To tonight ›" }).click();
   await expect(page.locator(".wk-ritn")).toHaveText("Scrim");
   await page.locator(".wk-golive").getByRole("button", { name: "Play it", exact: true }).click();
   await expect.poll(() => c.posts[0]?.[0]).toBe("/api/career/c-20430-1/play");
