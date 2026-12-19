@@ -170,3 +170,10 @@ test("K-32: the fragwire.net breadcrumb is the site's name, not a raw key", asyn
   await expect(page.getByText("career:fragwire.net")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("K-33: Real time: no 'Ask to move it' inside the three days, it says why", async ({ page }) => {
+  const { errors } = await visit(page, fixture("realtime-open"), "week");
+  await expect(page.locator("[data-move-late]").first()).toContainText("at least three days ahead");
+  await expect(page.getByRole("button", { name: /Ask to move it/ })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

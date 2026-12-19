@@ -2423,6 +2423,7 @@
     "asking": "Asking…",
     "moveYes": "They said yes. The night moved.",
     "moveNo": "They said no. It stays where it was (the asking still counts).",
+    "moveTooLate": "Too late to ask to move it: a move is asked at least three days ahead.",
     "moveRules": "Asked at least three days ahead, three times a season, to a time within a week. The other clan can say no.",
     "yourNights": "Your nights: {{days}} at {{time}}.",
     "vacation": "Vacation",

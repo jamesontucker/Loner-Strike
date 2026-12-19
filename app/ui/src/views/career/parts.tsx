@@ -450,7 +450,10 @@ export function ClockControls({ c, n, clock, setView }: { c: CareerData; n: Nigh
         <span>{t("clock.auto")}</span>
         {busy(autoKey) && <span className="spinner" aria-hidden="true" />}
       </label>
-      {!moving ? (
+      {/* (a move is asked three days ahead, pace.rs ASK_AHEAD: inside that it can only fail, so it says why; K-33) */}
+      {!moving && n.at && n.at - clock.now < 3 * 86400 ? (
+        <p className="muted" data-move-late>{t("clock.moveTooLate")}</p>
+      ) : !moving ? (
         <button type="button" className="link inline" disabled={clock.asked >= clock.asks} onClick={() => setMoving(true)}>
           {t("clock.askMove", { left: clock.asks - clock.asked })}
         </button>
