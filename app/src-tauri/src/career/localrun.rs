@@ -737,7 +737,9 @@ async fn local_bench_real() {
                 v.extend(book(&format!("{map}.{}.lsp", super::playbook::FILE_B), "ct"));
                 v
             } else {
-                book(&file, if file.contains("career_b") { "ct" } else { "t" })
+                // (the cvar names the file without the map and .lsp: "career_b" is maps/<map>.career_b.lsp)
+                let f = if file.ends_with(".lsp") { file.clone() } else { format!("{map}.{file}.lsp") };
+                book(&f, if file.contains("career_b") { "ct" } else { "t" })
             };
             names.dedup();
             println!("plans file {file:?}: {names:?}");
