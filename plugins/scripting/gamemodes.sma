@@ -1505,6 +1505,9 @@ set_setting(s, const val[])
 		copy(g_SavedVal[s], charsmax(g_SavedVal[]), val)
 		write_saved(scope)
 	}
+	// (the plan trail's switch: now someone's choice, gm_trail_explicit)
+	if (equali(SETTINGS[s][SD_Cvar], "gm_trail") && get_cvar_pointer("gm_trail_explicit"))
+		set_cvar_num("gm_trail_explicit", 1)
 }
 
 bool:presets_enabled()
@@ -2805,6 +2808,7 @@ new const CAREER_CLEAN[][] = { "bot_join_team", "any", "humans_join_team", "any"
 	"gm_botstyle", "1", "gm_hack_occasional", "0" }
 career_clean(quota)
 {
+	apply_trail()
 	if (g_Career || !ls_career_on())
 		return
 	for (new i = 0; i < sizeof CAREER_CLEAN; i += 2)
@@ -2812,6 +2816,22 @@ career_clean(quota)
 			set_cvar_string(CAREER_CLEAN[i], CAREER_CLEAN[i + 1])
 	new phase = get_cvar_pointer("gm_scrim_phase") ? get_cvar_num("gm_scrim_phase") : 0
 	set_cvar_num("bot_quota", phase ? quota : 0)
+}
+
+// The plan trail (gm_trail.sma): off by default (base.cfg), on in Practice (practice.cfg) and in a
+// Career night (here); a saved choice (global.cfg: the app's switch, the menu) wins over both. Run
+// with career_clean, after every config. gm_trail_explicit tells gm_trail.sma which it is, so the
+// game's default never counts as someone turning it on or off (a Career night's on doesn't follow
+// anyone into Quick play).
+apply_trail()
+{
+	new s = find_setting("gm_trail")
+	if (s == -1 || !get_cvar_pointer("gm_trail"))
+		return
+	if (!g_SavedHas[s] && !g_Career && ls_career_on())
+		set_cvar_string("gm_trail", "1")
+	if (get_cvar_pointer("gm_trail_explicit"))
+		set_cvar_num("gm_trail_explicit", g_SavedHas[s] ? 1 : 0)
 }
 
 // A Career match from the app: +localinfo ls_career <match id> on the command line, and its

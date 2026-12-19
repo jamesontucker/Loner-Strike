@@ -112,7 +112,7 @@ test("a phone says voice is at the computer", async ({ page, baseURL }) => {
   await expect(block(page, "How bots respond")).toBeVisible();
 });
 
-test("the plan trail is on by default, under Bots use tactics, and turns off", async ({ page }) => {
+test("the plan trail is off by default outside Career and Practice, under Bots use tactics, and turns on", async ({ page }) => {
   const posts: [string, Record<string, unknown>][] = [];
   await open(page, { posts });
   const orders = block(page, "Orders & teamwork");
@@ -121,9 +121,9 @@ test("the plan trail is on by default, under Bots use tactics, and turns off", a
   expect(plans).toBeGreaterThanOrEqual(0);
   expect(names[plans + 1]).toContain("Plan trail");
   const trail = orders.getByRole("group", { name: "Plan trail" });
-  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
   await shot(page, "plan-trail");
-  await trail.getByRole("button", { name: "Off" }).click();
+  await trail.getByRole("button", { name: "On" }).click();
   await expect.poll(() => posts.some(([, body]) => JSON.stringify(body).includes("gm_trail"))).toBe(true);
 });
 

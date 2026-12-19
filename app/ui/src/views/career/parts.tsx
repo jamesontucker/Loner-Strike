@@ -408,7 +408,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
         </div>
         {r.kind !== "coach" && (
           <div className="career-role-trail">
-            <TrailSwitch />
+            <TrailSwitch career />
             <small className="career-role-why">{t("role.trailWhy")}</small>
           </div>
         )}

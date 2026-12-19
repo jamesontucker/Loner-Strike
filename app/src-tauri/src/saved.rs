@@ -210,6 +210,9 @@ fn addon_sets(g: &Game, id: &str) -> Vec<Vec<String>> {
 /// Everything the pages show for the next game in `mode`.
 fn saved_view(g: &Game, mode: &str) -> Value {
     let status = last_status(g);
+    // (what someone chose: in the saved files, not only the configs' defaults; Career's plan trail
+    // switch shows the Career default, on, until it's someone's choice)
+    let saved: Vec<(String, String)> = [g.data.join("global.cfg"), g.data.join(format!("mode_{mode}.cfg"))].iter().flat_map(|p| cfg_values(p)).collect();
     let settings: Vec<Value> = defs()
         .iter()
         // (live-only ones, like freezing the bots, aren't saved: nothing to set before a game)
@@ -218,7 +221,8 @@ fn saved_view(g: &Game, mode: &str) -> Value {
             let (values, labels) = choices(g, d);
             let lower = d.cvar.to_lowercase();
             let value = effective(g, mode, &lower).or_else(|| status.get(&lower).cloned()).unwrap_or_default();
-            json!({"cvar": d.cvar, "name": d.name, "cat": d.cat, "scope": d.scope, "value": value, "values": values, "labels": labels, "visible": 1})
+            let own = saved.iter().any(|(k, _)| k.eq_ignore_ascii_case(&lower));
+            json!({"cvar": d.cvar, "name": d.name, "cat": d.cat, "scope": d.scope, "value": value, "values": values, "labels": labels, "visible": 1, "own": own})
         })
         .collect();
     let on = addons_on(g);
@@ -495,6 +499,27 @@ mod tests {
         // (the roster isn't: a bot style picks its own, and the plugin resets it by itself)
         let missing: Vec<&str> = defs().iter().filter(|d| shared_bot_fun(d) && d.cvar != "bot_profile_db" && !set.contains(&d.cvar)).map(|d| d.cvar.as_str()).collect();
         assert!(missing.is_empty(), "base.cfg has no default for {missing:?}");
+    }
+
+    /// The plan trail (gm_trail): off by default (Quick play, hosted and dedicated servers), on in
+    /// Practice (its mode cfg) and Career nights (gamemodes.sma apply_trail, when nobody saved a
+    /// choice); the plugin's own default is off too, and the game's default isn't anyone's choice.
+    #[test]
+    fn plan_trail_on_only_in_career_and_practice() {
+        let last = |text: &str| text.lines().filter_map(|l| { let mut w = l.split_whitespace(); (w.next() == Some("gm_trail")).then(|| w.next().unwrap_or("").to_string()) }).last();
+        assert_eq!(last(include_str!("../../../plugins/configs/gamemodes/base.cfg")).as_deref(), Some("0"));
+        assert_eq!(last(include_str!("../../../plugins/configs/gamemodes/practice.cfg")).as_deref(), Some("1"));
+        for m in ["classic", "match", "csdm"] {
+            let cfg = std::fs::read_to_string(format!("{}/../../plugins/configs/gamemodes/{m}.cfg", env!("CARGO_MANIFEST_DIR"))).unwrap_or_default();
+            assert_eq!(last(&cfg), None, "{m}.cfg leaves the trail to base.cfg");
+        }
+        let gm = include_str!("../../../plugins/scripting/gamemodes.sma");
+        let at = gm.find("apply_trail()\n{").expect("apply_trail");
+        let body = &gm[at..at + 500];
+        assert!(body.contains("!g_SavedHas[s] && !g_Career && ls_career_on()") && body.contains("set_cvar_string(\"gm_trail\", \"1\")"), "{body}");
+        assert!(gm.contains("career_clean(quota)\n{\n\tapply_trail()"));
+        let trail = include_str!("../../../plugins/scripting/gm_trail.sma");
+        assert!(trail.contains("register_cvar(\"gm_trail\", \"0\")") && trail.contains("register_cvar(\"gm_trail_explicit\", \"0\")"));
     }
 
     #[test]

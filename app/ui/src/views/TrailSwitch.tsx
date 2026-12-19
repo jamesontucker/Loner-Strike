@@ -1,16 +1,18 @@
 // The plan trail's switch (gm_trail, gm_trail.sma): the same setting as the Bots page's "Plan trail" row,
 // for Career's Your role and the overlay's bar. With a game running it's changed in that game (gm_set,
 // kept like any setting), else in the next game's settings. A /trail in the game after it still counts
-// for that player (the plugin keeps the newer of the two).
+// for that player (the plugin keeps the newer of the two). Off by default, on in Career nights and
+// Practice: with no game, Career's switch shows on until someone has chosen (the setting's "own").
 import { useEffect, useState } from "react";
 import { cmd, getJson, postJson, useActions } from "../api";
 import { serverText, useT } from "../i18n";
 import { useGameState } from "../queries";
 import { Info, Segmented, useToast } from "../ui";
 
-type Row = { cvar: string; value: string };
+type Row = { cvar: string; value: string; own?: boolean };
 
-export function TrailSwitch({ compact }: { compact?: boolean }) {
+/** `career`: Career's switch, whose games have it on unless someone chose otherwise. */
+export function TrailSwitch({ compact, career }: { compact?: boolean; career?: boolean }) {
   const { t } = useT("bots");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -22,8 +24,12 @@ export function TrailSwitch({ compact }: { compact?: boolean }) {
     if (liveRow || compact) return;
     let gone = false;
     getJson<{ settings?: Row[] }>("/api/app/saved-settings")
-      .then((d) => !gone && setSaved(d.settings?.find((s) => s.cvar === "gm_trail")?.value ?? "1"))
-      .catch(() => !gone && setSaved("1"));
+      .then((d) => {
+        if (gone) return;
+        const row = d.settings?.find((s) => s.cvar === "gm_trail");
+        setSaved(career && !row?.own ? "1" : (row?.value ?? "0"));
+      })
+      .catch(() => !gone && setSaved(career ? "1" : "0"));
     return () => {
       gone = true;
     };
