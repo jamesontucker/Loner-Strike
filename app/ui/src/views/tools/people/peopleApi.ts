@@ -21,7 +21,7 @@ export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflic
 export const sexPickOf = (sex?: string) => (sex === "woman" ? "f" : sex === "man" ? "m" : "");
 export const sexOfPick = (v: string) => (v === "f" ? "woman" : v === "m" ? "man" : "");
 export type Problem = { where: string; text: string; error: boolean };
-export type Catalog = { traits: { key: string; values: string[] }[]; hobbies: string[]; builtinHobbies?: Hobby[]; letters: { letter: string; desc: string }[] };
+export type Catalog = { traits: { key: string; values: string[] }[]; hobbies: string[]; builtinHobbies?: Hobby[]; /** every hobby Loner-Strike ships (its chat lines name them: a rename keeps the id) */ shippedHobbies?: string[]; letters: { letter: string; desc: string }[] };
 export type Regular = { profile: string; name: string };
 export type Who = { name: string; arch?: string; archIndex?: number; traits?: Record<string, string>; hobbies?: string[]; hacker?: { level: string; cheats: string[] }; named?: boolean };
 

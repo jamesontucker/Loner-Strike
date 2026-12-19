@@ -28,7 +28,23 @@ export const VALUE_WORDS = (): Record<string, string> => ({
   us: tx("usa"), uk: tx("unitedKingdom"), de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
   rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: tx("styleAwper"), knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
   wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: tx("hobbyWord.school"), work: tx("hobbyWord.work"), cars: tx("hobbyWord.cars"), music: tx("hobbyWord.music"), lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: tx("hobbyWord.sleep"), food: tx("hobbyWord.food"), girlfriend: tx("hisGirlfriend"), footy: tx("hobbyWord.footy"), metal: tx("hobbyWord.metal"),
+  ...Object.fromEntries(Object.values(HOBBY_GROUPS).flat().filter((id) => hasText(`people:hobbyWord.${id}`)).map((id) => [id, tx(`hobbyWord.${id}`)])),
 });
+
+/** Loner-Strike's hobbies by kind, for Bot people's Hobbies (people.ini lists the 16, then 2.0's in this
+ *  order); a host's own go under "Your own" */
+export const HOBBY_GROUPS: Record<string, string[]> = {
+  games: ["wc3", "wow", "halo", "starcraft", "diablo", "runescape", "gta", "pokemon"],
+  cs: ["awp", "lan", "cz", "source", "mapping", "surf", "hltv", "skins"],
+  sports: ["footy", "skatepark", "snowboarding", "basketball", "nfl", "hockey", "paintball", "gym"],
+  music: ["music", "metal", "guitar", "rap", "djing", "punk"],
+  tech: ["overclocking", "linux", "irc", "limewire"],
+  tv: ["anime", "simpsons", "wrestling"],
+  life: ["school", "college", "work", "mall", "army", "girlfriend", "dog", "cars", "food", "cooking", "sleep", "fishing", "poker"],
+};
+/** A hobby's group (HOBBY_GROUPS), "own" for a host's own */
+export const hobbyGroup = (id: string) => Object.keys(HOBBY_GROUPS).find((g) => HOBBY_GROUPS[g].includes(id)) ?? "own";
+export const hobbyGroupLabel = (g: string) => tx(`hobbyGroup.${g}`);
 
 export const STYLE_NOTES = (): Record<string, string> => ({
   rusher: tx("firstSpawnStraightEnemy"),

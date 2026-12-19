@@ -71,10 +71,10 @@ pub const RIVAL: ClanSeed = ClanSeed {
     region: "us",
     players: &[
         p("lawnchair", "lawnchair", "awp", [78, 76, 70, 64, 48, 52], "awp", 20, "us", "clutch_player", "ego=showoff", -1, 100),
-        p("clamp", "clamp", "entry", [70, 72, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll", 0, 95),
+        p("clamp", "clamp", "entry", [70, 72, 54, 60, 80, 50], "ak47", 21, "us", "-", "humor=troll hobby=wrestling", 0, 95),
         p("kevin", "Kevin", "support", [66, 64, 68, 78, 42, 76], "m4a1", 26, "us", "-", "warmth=neutral talk=quiet", 0, 100),
         p("radiator", "radiator", "anchor", [66, 64, 74, 72, 34, 64], "m4a1", 24, "us", "patient_holder", "", 0, 90),
-        p("soggy", "soggy", "lurk", [62, 66, 60, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy", 0, 110),
+        p("soggy", "soggy", "lurk", [62, 66, 60, 58, 56, 54], "ak47", 17, "us", "-", "age=teen humor=goofy hobby=skatepark", 0, 110),
     ],
 };
 
@@ -85,11 +85,11 @@ pub const SPARRING: ClanSeed = ClanSeed {
     tag: "SR",
     region: "fi",
     players: &[
-        p("kiuas", "kiuas", "entry", [70, 72, 62, 64, 74, 52], "ak47", 23, "fi", "-", "talk=quiet humor=dry", 0, 95),
+        p("kiuas", "kiuas", "entry", [70, 72, 62, 64, 74, 52], "ak47", 23, "fi", "-", "talk=quiet humor=dry hobby=hockey", 0, 95),
         p("loyly", "loyly", "awp", [74, 70, 66, 60, 40, 50], "awp", 25, "fi", "-", "talk=silent", 0, 90),
         p("sisu", "sisu", "anchor", [66, 62, 80, 70, 30, 60], "m4a1", 29, "fi", "-", "", 0, 85),
         p("vihta", "vihta", "support", [62, 60, 66, 78, 40, 74], "m4a1", 22, "fi", "-", "warmth=warm", 0, 100),
-        p("tonttu", "tonttu", "lurk", [64, 68, 60, 58, 56, 50], "galil", 19, "fi", "-", "humor=goofy age=teen", 0, 110),
+        p("tonttu", "tonttu", "lurk", [64, 68, 60, 58, 56, 50], "galil", 19, "fi", "-", "humor=goofy age=teen hobby=snowboarding", 0, 110),
     ],
 };
 
@@ -103,11 +103,11 @@ pub const DIAL_UP: ClanSeed = ClanSeed {
     tag: "DUH",
     region: "us",
     players: &[
-        p("modem", "m0d3m", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy", 0, 110),
+        p("modem", "m0d3m", "entry", [58, 60, 52, 54, 74, 48], "ak47", 16, "us", "-", "age=teen humor=goofy hobby=runescape", 0, 110),
         p("handshake", "hndshk", "awp", [60, 56, 58, 50, 40, 44], "awp", 19, "us", "-", "talk=quiet", 0, 100),
         p("busysignal", "busys1gnal", "support", [52, 54, 60, 62, 38, 60], "m4a1", 24, "us", "-", "warmth=warm", 0, 95),
-        p("aol", "aOl_kw", "lurk", [54, 58, 50, 48, 52, 46], "ak47", 15, "us", "-", "age=kid", 0, 115),
-        p("baud", "baudr8", "anchor", [56, 52, 62, 58, 32, 52], "m4a1", 31, "us", "-", "age=adult", 0, 90),
+        p("aol", "aOl_kw", "lurk", [54, 58, 50, 48, 52, 46], "ak47", 15, "us", "-", "age=kid hobby=pokemon", 0, 115),
+        p("baud", "baudr8", "anchor", [56, 52, 62, 58, 32, 52], "m4a1", 31, "us", "-", "age=adult hobby=linux", 0, 90),
     ],
 };
 
@@ -134,7 +134,7 @@ pub const WARRIORS_56K: ClanSeed = ClanSeed {
         p("packetloss", "pktl0ss", "entry", [54, 56, 48, 50, 72, 44], "ak47", 17, "us", "-", "humor=troll", 0, 110),
         p("chokepoint", "ch0kept", "anchor", [52, 50, 58, 56, 30, 50], "m4a1", 29, "us", "-", "", 0, 90),
         p("lagswitch", "L4gSw1tch", "lurk", [50, 54, 46, 46, 56, 42], "galil", 16, "us", "blames_lag", "", 0, 115),
-        p("dialtone", "d1altone", "support", [48, 50, 56, 60, 36, 58], "mp5", 35, "us", "-", "age=adult", 0, 85),
+        p("dialtone", "d1altone", "support", [48, 50, 56, 60, 36, 58], "mp5", 35, "us", "-", "age=adult hobby=nfl", 0, 85),
         p("sixtyping", "60p1ng", "awp", [56, 52, 52, 48, 42, 40], "awp", 21, "us", "-", "", 0, 100),
     ],
 };
@@ -160,7 +160,7 @@ pub const CTRL_ALT: ClanSeed = ClanSeed {
     region: "us",
     players: &[
         p("escape", "EscKey", "entry", [66, 68, 56, 58, 76, 48], "ak47", 20, "us", "-", "", 0, 105),
-        p("bluescreen", "blu3screen", "awp", [68, 64, 60, 56, 42, 46], "awp", 24, "us", "-", "humor=dry", 0, 95),
+        p("bluescreen", "blu3screen", "awp", [68, 64, 60, 56, 42, 46], "awp", 24, "us", "-", "humor=dry hobby=overclocking", 0, 95),
         p("alttab", "alttab", "lurk", [62, 66, 56, 56, 52, 50], "ak47", 18, "us", "afk_er", "", 0, 110),
         p("sysrq", "SysRq", "support", [58, 58, 64, 70, 38, 68], "m4a1", 33, "us", "stats_nerd", "", 0, 90),
         p("taskmgr", "taskmgr", "anchor", [62, 60, 66, 64, 30, 56], "m4a1", 28, "us", "-", "", 0, 85),

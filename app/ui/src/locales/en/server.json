@@ -1623,6 +1623,7 @@
       "lonerStrikesFilesAreIncomplete": "Loner-Strike's files are incomplete ({{vendor}} is missing). Reinstalling the app should fix it."
     },
     "core": {
+      "addedNewHobbies": "Added Loner-Strike's new hobbies to your people.ini. The rest of your changes stay as they were.",
       "compilerCrashed": "Couldn't compile {{path}}: the compiler crashed. Run full setup again to try it once more.",
       "compilerCrashedCrossover": "Couldn't compile {{path}}: the compiler crashed (this happens now and then under CrossOver). Run full setup again to try it once more.",
       "compiling": "Compiling {{name}} ({{number}} of {{total}})",

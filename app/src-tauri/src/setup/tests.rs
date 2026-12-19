@@ -209,6 +209,24 @@ fn edited_configs_are_kept() {
     assert!(!dir.join("botchat.ini.new").exists());
     assert_eq!(std::fs::read_to_string(dir.join("regular_names.ini")).unwrap(), "; mine\n");
     assert_eq!(std::fs::read(dir.join("regular_names.ini.new")).unwrap(), shipped("regular_names.ini"));
+    // people.ini they changed before 2.0 (no [hobbies]: the game's 16): kept, and Loner-Strike's new hobbies
+    // join it once, after the 16; one they take out after that isn't put back by the next update
+    let ship = String::from_utf8(shipped("people.ini")).unwrap();
+    let a = ship.find("[hobbies]\n").unwrap();
+    let b = a + ship[a..].find("\n\n").unwrap() + 2;
+    let mine = format!("{}{}", &ship[..a], &ship[b..]).replace("just_plays|60|", "just_plays|99|");
+    std::fs::write(dir.join("people.ini"), &mine).unwrap();
+    let mut rec = Record::open(&hl.join("cstrike"));
+    rec.data.extra.remove("hobbies_offered");
+    rec.save().unwrap();
+    configs();
+    let got = std::fs::read_to_string(dir.join("people.ini")).unwrap();
+    assert!(got.contains("\njust_plays|99|") && got.contains("\n[hobbies]\nwc3|10\n") && got.contains("\nmetal|10\nstarcraft|6\n") && got.contains("\ndog|5\n"), "{got}");
+    assert_eq!(std::fs::read(dir.join("people.ini.new")).unwrap(), shipped("people.ini"));
+    std::fs::write(dir.join("people.ini"), got.replace("gym|6\n", "")).unwrap();
+    configs();
+    let again = std::fs::read_to_string(dir.join("people.ini")).unwrap();
+    assert!(!again.contains("gym|") && again.contains("\ndog|5\n") && again.contains("\njust_plays|99|"), "{again}");
     let _ = std::fs::remove_dir_all(root);
 }
 

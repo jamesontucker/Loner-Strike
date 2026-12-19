@@ -80,6 +80,112 @@ pub fn builtin_hobbies() -> Vec<Hobby> {
     HOBBIES.iter().map(|id| Hobby { id: id.to_string(), weight: HOBBY_WEIGHT }).collect()
 }
 
+/// Loner-Strike's hobbies new in 2.0 and how common each is, after the 16 in the shipped people.ini.
+/// Their ids are what bots type in English chat ({hobby}), and Loner-Strike's chat lines name them. They
+/// aren't among the 16 places the hobby draws are made in, so each takes some bots, as a host's own would;
+/// setup adds them once to a people.ini the person changed (add_new_hobbies).
+pub const MORE_HOBBIES: [(&str, u32); 34] = [
+    ("starcraft", 6), ("diablo", 6), ("runescape", 6), ("gta", 7), ("pokemon", 4),
+    ("mapping", 4), ("surf", 5), ("hltv", 5), ("skins", 4),
+    ("skatepark", 6), ("snowboarding", 3), ("basketball", 6), ("nfl", 5), ("hockey", 4), ("paintball", 3), ("gym", 6),
+    ("guitar", 6), ("rap", 6), ("djing", 3), ("punk", 5),
+    ("overclocking", 5), ("linux", 3), ("irc", 5), ("limewire", 5),
+    ("anime", 5), ("simpsons", 6), ("wrestling", 4),
+    ("fishing", 3), ("poker", 4), ("cooking", 3), ("mall", 4), ("college", 6), ("army", 2), ("dog", 5),
+];
+
+/// Every hobby Loner-Strike ships, as its people.ini lists them: the 16, then MORE_HOBBIES. Its chat
+/// lines name these ids, so Bot people's rename keeps the id and changes only what bots type.
+pub fn shipped_hobbies() -> Vec<Hobby> {
+    let mut out = builtin_hobbies();
+    out.extend(MORE_HOBBIES.iter().map(|(id, w)| Hobby { id: id.to_string(), weight: *w }));
+    out
+}
+
+/// Whether a line is a section heading as gm_people reads it ("[bH]Leek|-|..." is a person, not one)
+fn heading(t: &str) -> Option<&str> {
+    if t.starts_with('[') && !t.contains('|') {
+        t[1..].split(']').next()
+    } else {
+        None
+    }
+}
+
+/// A person's own people.ini (one setup keeps, putting the new version beside it) with Loner-Strike's
+/// hobbies it was never offered added: `shipped` is this version's people.ini, `offered` the ids an earlier
+/// setup offered (a hobby they took out stays out). A [hobbies] list gets them after its last line, up to
+/// the 64 the game reads; a file without one (the game's 16) gets a list after [weights]: the 16 as the
+/// game had them, then the new ones. Everything else in the file stays as it is. None: nothing to add.
+pub fn add_new_hobbies(text: &str, shipped: &str, offered: &[String]) -> Option<String> {
+    let nl = if text.contains("\r\n") { "\r\n" } else { "\n" };
+    let mut ship: Vec<Hobby> = Vec::new();
+    let mut on = false;
+    for line in shipped.lines() {
+        let t = line.trim();
+        if let Some(name) = heading(t) {
+            on = name.eq_ignore_ascii_case("hobbies");
+        } else if on && !t.is_empty() && !t.starts_with(';') {
+            let h = parse_hobby(t);
+            if hobby_id_ok(&h.id) && !ship.iter().any(|x| x.id == h.id) {
+                ship.push(h);
+            }
+        }
+    }
+    let mut lines: Vec<String> = text.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l).to_string()).collect();
+    let ends = text.ends_with('\n');
+    if ends {
+        lines.pop();
+    }
+    let heads: Vec<(usize, String)> = lines.iter().enumerate().filter_map(|(i, l)| heading(l.trim()).map(|n| (i, n.to_ascii_lowercase()))).collect();
+    let fresh = |have: &[String]| -> Vec<&Hobby> { ship.iter().filter(|h| !have.contains(&h.id) && !offered.contains(&h.id)).collect() };
+    if let Some(k) = heads.iter().position(|(_, n)| n == "hobbies") {
+        let start = heads[k].0;
+        let end = heads.get(k + 1).map_or(lines.len(), |h| h.0);
+        let mut have = Vec::new();
+        let mut last = start;
+        for (i, l) in lines.iter().enumerate().take(end).skip(start + 1) {
+            let t = l.trim();
+            if !t.is_empty() && !t.starts_with(';') {
+                have.push(parse_hobby(t).id.to_ascii_lowercase());
+                last = i;
+            }
+        }
+        let room = MAX_HOBBIES.saturating_sub(have.len());
+        let add: Vec<String> = fresh(&have).into_iter().take(room).map(hobby_line).collect();
+        if add.is_empty() {
+            return None;
+        }
+        lines.splice(last + 1..last + 1, add);
+    } else {
+        let have: Vec<String> = HOBBIES.iter().map(|s| s.to_string()).collect();
+        let add = fresh(&have);
+        if add.is_empty() {
+            return None;
+        }
+        let mut sec = vec!["[hobbies]".to_string()];
+        sec.extend(builtin_hobbies().iter().map(hobby_line));
+        sec.extend(add.into_iter().map(hobby_line));
+        // (after [weights], before the section that follows it; at the end without one)
+        let at = heads.iter().position(|(_, n)| n == "weights").and_then(|k| heads.get(k + 1)).map_or(lines.len(), |h| h.0);
+        if at == lines.len() {
+            if lines.last().is_some_and(|l| !l.trim().is_empty()) {
+                sec.insert(0, String::new());
+            }
+        } else {
+            sec.push(String::new());
+            if at > 0 && !lines[at - 1].trim().is_empty() {
+                sec.insert(0, String::new());
+            }
+        }
+        lines.splice(at..at, sec);
+    }
+    let mut out = lines.join(nl);
+    if ends {
+        out.push_str(nl);
+    }
+    Some(out)
+}
+
 /// Whether an id is one gm_people reads (read_hobby): a letter, then letters, digits or _, 15 at most.
 pub fn hobby_id_ok(id: &str) -> bool {
     !id.is_empty() && id.len() <= HOBBY_ID_LEN && id.starts_with(|c: char| c.is_ascii_alphabetic()) && id.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
@@ -1510,6 +1616,8 @@ fn catalog(p: &People) -> Value {
         // (the file's hobbies as the game reads them; Loner-Strike's own, for a file without any)
         "hobbies": hobby_ids(p),
         "builtinHobbies": builtin_hobbies(),
+        // (every hobby Loner-Strike's chat lines name: a rename keeps the id)
+        "shippedHobbies": shipped_hobbies().into_iter().map(|h| h.id).collect::<Vec<_>>(),
         "letters": LETTERS.chars().zip(LETTER_DESC.iter()).map(|(l, d)| json!({"letter": l.to_string(), "desc": d})).collect::<Vec<_>>(),
     })
 }
@@ -2632,11 +2740,91 @@ mod tests {
         format!("{}{}", &text[..a], &text[b..])
     }
 
+    /// 2.0's hobbies: the shipped people.ini lists the 16 then MORE_HOBBIES, each with chat lines, ids the game
+    /// reads (and bots type), at most 64 in all, the kids kept out of the grown-up ones
+    #[test]
+    fn shipped_hobbies_are_the_files_and_each_has_lines() {
+        let text = real("people.ini");
+        let p = parse(&text).people;
+        assert_eq!(p.hobbies, Some(shipped_hobbies()));
+        assert_eq!(game_hobbies(p.hobbies.as_deref()), shipped_hobbies(), "the game reads every one");
+        assert!(shipped_hobbies().len() <= MAX_HOBBIES);
+        let chat: String = ["botchat-social.ini", "botchat-replies.ini", "botchat-context.ini", "botchat-lobby.ini", "botchat-play.ini"].iter().map(|f| real(f)).collect();
+        for (id, w) in MORE_HOBBIES {
+            assert!(hobby_id_ok(id) && (1..=10).contains(&w), "{id}");
+            let n = chat.lines().filter(|l| l.split('|').next().unwrap_or("").split_whitespace().any(|c| c == format!("hobby={id}"))).count();
+            assert!(n >= 9, "{id}: {n} lines");
+        }
+        // every regular has two different hobbies; about half the draws keep their pre-2.0 hobby, the rest go to
+        // the new ones, each about as often as its weight says
+        let sixteen = parse(&text.replace(&text[text.find("starcraft|").unwrap()..text.find("\n[conflicts]").unwrap()], "")).people;
+        let (ids, old_ids) = (known_hobby_ids(&p), known_hobby_ids(&sixteen));
+        let (mut kept, mut both, mut count) = (0usize, 0usize, std::collections::BTreeMap::<String, usize>::new());
+        for n in &names(&real("regular_names.ini")) {
+            let (_, _, h) = who(&p, n).unwrap();
+            let (_, _, b) = who(&sixteen, n).unwrap();
+            assert_ne!(h[0], h[1], "{n}");
+            for k in 0..2 {
+                *count.entry(ids[h[k]].clone()).or_default() += 1;
+                kept += (ids[h[k]] == old_ids[b[k]]) as usize;
+                both += 1;
+            }
+        }
+        assert!(kept * 100 > both * 35 && kept * 100 < both * 65, "kept {kept} of {both}");
+        for (id, _) in MORE_HOBBIES {
+            assert!(count.get(id).copied().unwrap_or(0) > 0, "{id}: {count:?}");
+        }
+        for id in ["college", "army", "mall", "poker", "djing"] {
+            assert!(p.conflicts.iter().any(|c| c.a == Pair { key: "age".into(), value: "kid".into() } && c.b == Pair { key: "hobby".into(), value: id.into() }), "{id}");
+        }
+    }
+
+    /// Setup and a people.ini the person changed: Loner-Strike's new hobbies join their list once, after
+    /// their own lines; one they take out isn't put back; a file without a list gets one (the 16 as the
+    /// game had them, then the new ones); nothing else in the file changes, line ends included
+    #[test]
+    fn new_hobbies_join_a_changed_file_once() {
+        let ship = real("people.ini");
+        let sixteen: Vec<String> = HOBBIES.iter().map(|s| s.to_string()).collect();
+        // a 2.0 list of theirs: wow more common, metal out, their own skate
+        let mine = ship.replace("wow|10\n", "wow|30\n").replace("metal|10\n", "skate|20\n").replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], "");
+        assert!(!mine.contains("starcraft|") && mine.contains("skate|20\n\n[conflicts]"), "{}", &mine[..2400]);
+        let out = add_new_hobbies(&mine, &ship, &sixteen).unwrap();
+        let p = parse(&out).people;
+        let ids: Vec<String> = p.hobbies.clone().unwrap().into_iter().map(|h| h.id).collect();
+        assert_eq!(&ids[..16], &["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "skate"]);
+        assert_eq!(ids.len(), 16 + MORE_HOBBIES.len());
+        assert!(!ids.contains(&"metal".to_string()), "one they took out stays out");
+        assert!(out.contains("wow|30\nhalo|10\n") && out.contains("skate|20\nstarcraft|6\ndiablo|6\n") && out.contains("dog|5\n\n[conflicts]"));
+        assert_eq!(out.replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], ""), mine, "nothing else changes");
+        // offered once: the next setup adds nothing, and one they took out since stays out
+        let offered: Vec<String> = shipped_hobbies().into_iter().map(|h| h.id).collect();
+        assert_eq!(add_new_hobbies(&out, &ship, &offered), None);
+        assert_eq!(add_new_hobbies(&out.replace("gym|6\n", ""), &ship, &offered), None);
+        // a file without [hobbies] (1.x, or never changed there): the 16 at 10 after [weights], then the new
+        let old = without_hobbies(&ship);
+        let out2 = add_new_hobbies(&old, &ship, &sixteen).unwrap();
+        assert_eq!(parse(&out2).people.hobbies, Some(shipped_hobbies()));
+        assert!(out2.contains("style|14 22 14 18 6 6 3 4 3 6 3\n\n[hobbies]\nwc3|10\n") && out2.contains("dog|5\n\n[conflicts]"), "{}", &out2[..2400]);
+        assert_eq!(out2, ship, "the same list as a fresh install");
+        // CRLF stays CRLF; a [bH]Leek|-|... person line isn't a heading
+        let crlf = mine.replace('\n', "\r\n");
+        let out3 = add_new_hobbies(&crlf, &ship, &sixteen).unwrap();
+        assert!(!out3.replace("\r\n", "").contains('\n') && out3.contains("skate|20\r\nstarcraft|6\r\n"));
+        let with_person = format!("{mine}\n[people]\n[bH]Leek|-|hobby=wow\n");
+        assert!(add_new_hobbies(&with_person, &ship, &sixteen).unwrap().ends_with("[people]\n[bH]Leek|-|hobby=wow\n"));
+        // the game's 64 at most
+        let full: String = (0..60).map(|i| format!("own{i}|5\n")).collect();
+        let crowded = format!("[hobbies]\n{full}[conflicts]\n");
+        let out4 = add_new_hobbies(&crowded, &ship, &sixteen).unwrap();
+        assert_eq!(parse(&out4).people.hobbies.unwrap().len(), MAX_HOBBIES);
+    }
+
     #[test]
     fn hobbies_round_trip_and_older_files_keep_working() {
         let text = real("people.ini");
         let doc = parse(&text);
-        assert_eq!(doc.people.hobbies, Some(builtin_hobbies()));
+        assert_eq!(doc.people.hobbies, Some(shipped_hobbies()));
         assert_eq!(doc.write(&doc.people), text);
         let old = without_hobbies(&text);
         assert!(!old.contains("\n[hobbies]\n") && old.contains("\n[conflicts]\n"));
@@ -2658,6 +2846,7 @@ mod tests {
         let d3 = parse(&older);
         let mut want = builtin_hobbies();
         want.push(Hobby { id: "knitting".into(), weight: 25 });
+        want.extend(shipped_hobbies().into_iter().skip(16));
         assert_eq!(d3.people.hobbies, Some(want));
         assert!(check(&d3.people).iter().all(|x| !x.error), "{:?}", check(&d3.people));
         let again = d3.write(&d3.people);
@@ -2669,7 +2858,10 @@ mod tests {
 
     #[test]
     fn everyone_keeps_the_hobbies_their_names_gave_them() {
-        let text = real("people.ini");
+        // (the list as it was before 2.0's new ones: the 16)
+        let ship = real("people.ini");
+        let text = ship.replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], "");
+        assert_eq!(parse(&text).people.hobbies, Some(builtin_hobbies()));
         let names = names(&real("regular_names.ini"));
         for t in [text.clone(), without_hobbies(&text), text.replace("|10|", "|3|")] {
             let p = parse(&t).people;
@@ -2773,8 +2965,9 @@ mod tests {
         list.push(Hobby { id: "wc3".into(), weight: 5 });
         list.push(Hobby { id: "loud".into(), weight: 101 });
         let errs: Vec<String> = check(&p).into_iter().filter(|x| x.error).map(|x| x.at).collect();
-        for want in ["hobby:16", "hobby:17", "hobby:18"] {
-            assert!(errs.iter().any(|e| e == want), "{want} in {errs:?}");
+        let n = shipped_hobbies().len();
+        for want in [format!("hobby:{n}"), format!("hobby:{}", n + 1), format!("hobby:{}", n + 2)] {
+            assert!(errs.iter().any(|e| *e == want), "{want} in {errs:?}");
         }
         // fewer than two to roll
         let mut q = base.clone();

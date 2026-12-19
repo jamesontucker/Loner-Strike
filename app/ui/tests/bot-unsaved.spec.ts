@@ -222,14 +222,14 @@ test("Hobbies: an added hobby stays after a minute away, the Bot chat link asks 
   await peoplePart(page, "Hobbies");
   const box = page.getByLabel(/^Add a hobby \(.*like skateboarding\)$/);
   await expect(box).toBeVisible({ timeout: 20_000 });
-  await box.fill("fishing");
+  await box.fill("knitting");
   await page.locator(".pp-hobbies .pp-add").getByRole("button", { name: "Add", exact: true }).click();
-  await expect(page.locator(".pp-hob-row").filter({ hasText: "fishing" })).toHaveCount(1);
+  await expect(page.locator(".pp-hob-row").filter({ hasText: "knitting" })).toHaveCount(1);
   await unsaved(page);
   const reads = gets.filter((g) => g.startsWith("/api/tools/people")).length;
   await awayAMinute(page);
   expect(gets.filter((g) => g.startsWith("/api/tools/people")).length, "people.ini and the words aren't read again").toBe(reads);
-  await expect(page.locator(".pp-hob-row").filter({ hasText: "fishing" })).toHaveCount(1);
+  await expect(page.locator(".pp-hob-row").filter({ hasText: "knitting" })).toHaveCount(1);
   await unsaved(page);
   await shot(page, "r4b1-hobbies-added");
   // the link to Bot chat: Cancel keeps the hobby; Save and leave saves it and reads the words again
@@ -237,14 +237,14 @@ test("Hobbies: an added hobby stays after a minute away, the Bot chat link asks 
   await link.click();
   await expect(leaveAsked(page)).toBeVisible();
   await leaveAsked(page).getByRole("button", { name: "Cancel" }).click();
-  await expect(page.locator(".pp-hob-row").filter({ hasText: "fishing" })).toHaveCount(1);
+  await expect(page.locator(".pp-hob-row").filter({ hasText: "knitting" })).toHaveCount(1);
   const wordsBefore = gets.filter((g) => g.startsWith("/api/tools/people/hobby-words")).length;
   await link.click();
   await leaveAsked(page).getByRole("button", { name: "Save and leave" }).click();
   await expect(page.getByRole("listbox", { name: "Sections" })).toBeVisible({ timeout: 10_000 });
   const saved = posts.filter(([p]) => p === "/api/tools/people/save");
   expect(saved.length).toBe(1);
-  expect(((saved[0][1].people as { hobbies: { id: string }[] }).hobbies.map((h) => h.id))).toContain("fishing");
+  expect(((saved[0][1].people as { hobbies: { id: string }[] }).hobbies.map((h) => h.id))).toContain("knitting");
   expect(gets.filter((g) => g.startsWith("/api/tools/people/hobby-words")).length, "the hobby words are read again after the save").toBeGreaterThan(wordsBefore);
   expect(errors).toEqual([]);
 });
