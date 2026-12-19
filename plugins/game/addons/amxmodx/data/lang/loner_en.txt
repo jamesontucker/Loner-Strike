@@ -1784,6 +1784,7 @@ TAC_DELETED = Deleted the throw "%s".
 TAC_NO_SUCH = There's no saved throw called "%s".
 TAC_RUNNING = Running %s.
 TAC_NEXT = Running %s next round.
+TAC_NO_PLAN = No plan like "%s" for this side.
 TRAIL_PLAN = Plan: %s, you: %s
 TRAIL_PLAN_ONLY = Plan: %s
 TRAIL_ROTATE = Rotate: %s

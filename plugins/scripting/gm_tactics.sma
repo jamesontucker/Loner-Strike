@@ -321,7 +321,14 @@ public tactics_said(id, const said[])
 		friend_odds(id, team, odds)
 		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], odds, msg[len])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
+		{
+			// (a Career night where you call: a plan call that matches nothing for this side gets an
+			// answer, not silence; only a clear call, "lets do X" / "plan X", never chat like "do it";
+			// a bot caller says "we dont have that one" in his own words; N-08)
+			if (!caller && equal(res, "none") && (i < 7 || equal(DO[i], "plan ")) && get_cvar_pointer("gm_scrim_career") && get_cvar_num("gm_scrim_career"))
+				client_print(id, print_chat, "%L", id, "TAC_NO_PLAN", msg[len])
 			return 0
+		}
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
 		// (over the caller's head: it wins, and he remembers)
 		if (caller)
