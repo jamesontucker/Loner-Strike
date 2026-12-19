@@ -229,8 +229,9 @@ test("the first time: the hero, Quick start with the recommended settings", asyn
   await expect(first.getByRole("heading", { name: "Run a Counter-Strike clan" })).toBeVisible();
   // (careerux: a first-timer gets no "No careers yet" box)
   await expect(page.locator(".rooms-empty")).toHaveCount(0);
-  await first.getByRole("button", { name: "lo3" }).click();
-  await expect(page.getByRole("tooltip")).toContainText("live on three");
+  // (F-23: words the first page uses)
+  await first.getByRole("button", { name: "scrim" }).first().click();
+  await expect(page.getByRole("tooltip")).toContainText("practice against another clan");
   await page.keyboard.press("Escape");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "first");
