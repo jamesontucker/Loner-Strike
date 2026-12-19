@@ -5168,6 +5168,10 @@
         "name": "Scout them",
         "sub": "their five against yours"
       },
+      "practiceScrim": {
+        "name": "Practice",
+        "sub": "a scrim plays your usual plans"
+      },
       "practice": {
         "name": "Plan & practice",
         "sub": "plans, dry run, sparring"

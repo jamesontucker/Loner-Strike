@@ -317,8 +317,9 @@ export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "op
     <nav className="hm-rail" aria-label={t("menu.getReady")}>
       {READY.map((s, k) => (
         <button key={s} type="button" aria-current={s === tab ? "step" : undefined} className={s !== tab && seen.includes(s) ? "done" : ""} onClick={() => openTab(s)}>
-          <b>{k + 1}. {t(`home.steps.${s}.name`)}</b>
-          <small>{t(`home.steps.${s}.sub`)}</small>
+          {/* (a scrim plays your usual plans: its step is Practice, not Plan & practice; F-16) */}
+          <b>{k + 1}. {t(s === "practice" && next.kind === "scrim" ? "home.steps.practiceScrim.name" : `home.steps.${s}.name`)}</b>
+          <small>{t(s === "practice" && next.kind === "scrim" ? "home.steps.practiceScrim.sub" : `home.steps.${s}.sub`)}</small>
         </button>
       ))}
       {/* (not while it's being played: there's nothing to start; K-41) */}
