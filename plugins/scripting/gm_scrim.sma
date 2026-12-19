@@ -4554,6 +4554,9 @@ public fw_lsc_sys_error(const text[])
 // career_result.json: the whole night, for the app
 lsc_write_result()
 {
+	// (the night's recording closed first, whole, so the app never copies it mid-write: N-05)
+	if (callfunc_begin("simrec_close", "gm_simrec.amxx") == 1)
+		callfunc_end()
 	lsc_write_json("career_result.json", true)
 }
 

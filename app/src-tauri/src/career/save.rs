@@ -196,6 +196,10 @@ pub struct Outcome {
     pub recording: Option<String>,
     /// your calls over the bot caller's head: [suggested, taken, overruled] (role.rs)
     pub calls: [u32; 3],
+    /// a night that stopped and went on: each earlier try's recording, with the round it starts
+    /// at (`recording` holds the last try's, from `resumed_at`; N-03)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<(String, u32)>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

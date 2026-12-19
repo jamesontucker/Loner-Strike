@@ -144,7 +144,12 @@ pub fn keep_past(c: &mut Career) {
         if v.iter().chain(add.iter()).any(|e: &serde_json::Value| e["name"] == json!(name)) {
             continue;
         }
-        add.push(json!({"id": format!("{}@{cal}", n.id), "night": n.id, "name": name, "always": big(&n.id) || kept_by_hand(c, &n.id), "season": c.season, "year": c.year, "vs": n.vs, "kind": n.kind}));
+        let always = big(&n.id) || kept_by_hand(c, &n.id);
+        add.push(json!({"id": format!("{}@{cal}", n.id), "night": n.id, "name": name, "always": always, "season": c.season, "year": c.year, "vs": n.vs, "kind": n.kind}));
+        // (its earlier tries' recordings, a night that stopped and went on: N-03)
+        for (k, (p, _)) in n.result.as_ref().map(|o| o.parts.clone()).unwrap_or_default().into_iter().enumerate().filter(|(_, (p, _))| plain_name(p)) {
+            add.push(json!({"id": format!("{}@{cal}#p{k}", n.id), "night": n.id, "name": p, "always": always, "season": c.season, "year": c.year, "vs": n.vs, "kind": n.kind, "part": true}));
+        }
     }
     if !add.is_empty() {
         v.extend(add);
@@ -159,6 +164,7 @@ pub fn named(c: &Career) -> std::collections::BTreeSet<String> {
     let mut v = std::collections::BTreeSet::new();
     for o in c.nights.iter().filter_map(|n| n.result.as_ref()) {
         v.extend(o.recording.iter().cloned());
+        v.extend(o.parts.iter().map(|(p, _)| p.clone()));
         v.extend(o.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
     }
     v.extend(past(c).iter().filter_map(|e| e["name"].as_str().map(String::from)));
@@ -236,9 +242,11 @@ pub fn others_to_trim(all: &[(String, u64, std::time::SystemTime, bool)], keep: 
 pub fn kept(c: &Career, dir: &std::path::Path) -> Vec<(String, String, u64)> {
     let size = |name: &str| file_in(dir, name).and_then(|f| std::fs::metadata(f).ok()).map(|m| m.len()).unwrap_or(0);
     let mut out: Vec<(String, String, u64)> = past(c).iter().map(|e| (e["id"].as_str().unwrap_or("").to_string(), e["name"].as_str().unwrap_or("").to_string(), size(e["name"].as_str().unwrap_or("")))).collect();
+    // (a night that stopped and went on: its earlier tries' recordings count with it, N-03)
     out.extend(c.nights.iter().filter_map(|n| {
-        let name = n.result.as_ref()?.recording.clone()?;
-        Some((n.id.clone(), name.clone(), size(&name)))
+        let o = n.result.as_ref()?;
+        let name = o.recording.clone()?;
+        Some((n.id.clone(), name.clone(), size(&name) + o.parts.iter().map(|(p, _)| size(p)).sum::<u64>()))
     }));
     out
 }
@@ -282,6 +290,7 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
     for o in super::save::list_in(root).iter().filter(|o| o.id != c.id) {
         for r in o.nights.iter().filter_map(|n| n.result.as_ref()) {
             names.extend(r.recording.iter().cloned());
+            names.extend(r.parts.iter().map(|(p, _)| p.clone()));
             names.extend(r.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
         }
         names.extend(o.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
@@ -344,6 +353,7 @@ pub fn release_career(c: &Career, dir: &std::path::Path, root: &std::path::Path)
     let mut names: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
     for o in c.nights.iter().filter_map(|n| n.result.as_ref()) {
         names.extend(o.recording.iter().cloned());
+        names.extend(o.parts.iter().map(|(p, _)| p.clone()));
         names.extend(o.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
     }
     names.extend(past(c).iter().filter_map(|e| e["name"].as_str().map(String::from)));
@@ -405,6 +415,10 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };
         if let Some(name) = o.recording.take() {
+            release_known(dir, &name, &elsewhere);
+            files.push(name);
+        }
+        for (name, _) in std::mem::take(&mut o.parts) {
             release_known(dir, &name, &elsewhere);
             files.push(name);
         }

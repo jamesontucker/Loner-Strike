@@ -633,6 +633,11 @@ pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
     out.log = log;
     out.rounds = out.log.len() as u32;
     out.resumed_at = from;
+    // (the earlier tries' recordings, of the rounds kept from them: N-03)
+    out.parts = before.parts.iter().filter(|p| p.1 < from).cloned().collect();
+    // (the calls made before the stop count too: each start of the game counts from 0; N-06's
+    // suggestion before a crash was lost)
+    out.calls = [0, 1, 2].map(|i| before.calls[i] + rest.calls[i]);
     let keep = |k: &&Kill| k.round < from;
     let mut kills: Vec<Kill> = before.kills.iter().filter(keep).cloned().collect();
     kills.extend(rest.kills.iter().map(|k| Kill { round: k.round + from, ..k.clone() }));

@@ -817,7 +817,8 @@ pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Op
     let mut o = Outcome { score, rounds: log.len() as u32, map: map.to_string(), teams: [us, them], log, kills, how: "play".into(), recording: rec_name.map(String::from), ..Default::default() };
     let starts: Vec<f32> = more.iter().map(|m| m.start).collect();
     // (Play's voice: your team, never a bot held up as the one to build around)
-    o.coach = coach::notes_in(&o, &ours_ids, places, rec_name.map(|n| (n, starts.as_slice())), coach::Voice::Play);
+    let marks = rec_name.map(|n| coach::one_recording(n, &starts));
+    o.coach = coach::notes_in(&o, &ours_ids, places, marks.as_deref(), coach::Voice::Play);
     // each round's why, the swings, the tips
     for (i, m) in more.iter_mut().enumerate() {
         m.why = coach::why(&o, i, &ours_ids).into_iter().map(|(k, a, _)| json!({"key": k, "args": a})).collect();

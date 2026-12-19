@@ -52,12 +52,17 @@ fn our_side(r: &Round) -> Option<&'static str> {
     }
 }
 
-/// Where in the recording a round starts (game time), when there's a recording
-pub type RoundStarts<'a> = Option<(&'a str, &'a [f32])>;
+/// Where each round starts: (the recording it's in, its game time there), when it was recorded. A
+/// night that stopped and went on has its rounds in more than one recording (N-03).
+pub type RoundStarts<'a> = Option<&'a [Option<(String, f32)>]>;
+
+/// One recording's rounds: every round in it at its start
+pub fn one_recording(name: &str, starts: &[f32]) -> Vec<Option<(String, f32)>> {
+    starts.iter().map(|s| Some((name.to_string(), *s))).collect()
+}
 
 fn replay_at(rec: RoundStarts, round: u32, t: f32) -> Option<(String, f32)> {
-    let (id, starts) = rec?;
-    starts.get(round as usize).map(|s| (id.to_string(), (s + t - 3.0).max(0.0)))
+    rec?.get(round as usize)?.as_ref().map(|(id, s)| (id.clone(), (s + t - 3.0).max(0.0)))
 }
 
 /// Why a round went the way it did (CAREER-PLAN.md 4: "why did we lose round 14?"): only what
@@ -614,7 +619,8 @@ mod tests {
         }
         let o = Outcome { log, kills, teams: [vec![line("leek", 7, 0, 20, 8), line("nap", 0, 4, 5, 12), line("you", 0, 0, 8, 8)], vec![]], ..Default::default() };
         let starts = [10.0, 100.0, 200.0, 300.0, 400.0, 500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0];
-        let n = notes(&o, &ours, &places, Some(("rec-1", &starts)));
+        let marks = one_recording("rec-1", &starts);
+        let n = notes(&o, &ours, &places, Some(&marks));
         assert_eq!(n.iter().map(|x| (x.kind.as_str(), x.key.as_str())).collect::<Vec<_>>(), [("keep", "coach.keepOpenings"), ("cost", "coach.costPlaceAlone"), ("try", "coach.tryTiming")]);
         // (Nap's four deaths at B: nobody traded one; so "go in pairs" isn't said twice)
         assert_eq!(n[1].args["alone"], 4);

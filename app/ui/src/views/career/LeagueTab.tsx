@@ -196,7 +196,7 @@ type PastRecording = { id: string; night: string; name: string; always: boolean;
 function PastReplays({ c, season, year }: { c: CareerData; season: string; year: number }) {
   const { t } = useT("career");
   const replay = useReplay();
-  const list = ((c as CareerData & { pastRecordings?: PastRecording[] }).pastRecordings ?? []).filter((r) => r.always && r.season === season && r.year === year);
+  const list = ((c as CareerData & { pastRecordings?: PastRecording[] }).pastRecordings ?? []).filter((r) => r.always && !(r as { part?: boolean }).part && r.season === season && r.year === year);
   if (!list.length) return null;
   const what = (r: PastRecording) => (r.night === "semi" || r.night === "final" ? t(`week2.stage.${r.night}`) : r.kind === "lan" ? t("night.lan") : t(`night.${r.kind}`));
   return (
