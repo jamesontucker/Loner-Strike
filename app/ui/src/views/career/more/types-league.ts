@@ -16,6 +16,8 @@ export type RepView = {
   word: "shady" | "unknown" | "respected" | "famous" | string;
   seasonAvg: number;
   bigCrowd: number;
+  /** the season average that draws a local sponsor (rep.rs sponsor_avg) */
+  sponsorAvg?: number;
   expected: { night: string | null; viewers: number; why: CrowdPart[] } | null;
   localSponsor: { who: string; pays: number } | null;
 };

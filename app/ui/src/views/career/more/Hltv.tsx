@@ -122,7 +122,7 @@ export default function Hltv({ view, openTab }: TabProps) {
           {!view.money?.sponsor && (
             <div className="lg-offer lg-mt8">
               <b>{rep?.localSponsor ? t(`moreLeague.hltv.sponsors.${rep.localSponsor.who}`) : t("moreLeague.hltv.localName")}</b>
-              <span className="wk-sm">{rep?.localSponsor ? t("moreLeague.hltv.localHas", { pays: rep.localSponsor.pays }) : t("moreLeague.hltv.localWants", { pays: 6, n: num(800) })}</span>
+              <span className="wk-sm">{rep?.localSponsor ? t("moreLeague.hltv.localHas", { pays: rep.localSponsor.pays }) : t("moreLeague.hltv.localWants", { pays: 6, n: num(rep?.sponsorAvg ?? 360) })}</span>
             </div>
           )}
           {rep && <RepMeter rep={rep.rep} word={rep.word} />}
