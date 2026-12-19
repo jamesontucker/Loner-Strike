@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 4: wktest-120 **2cedbbea8** (integration, test-only): career-looks/-ux/-team's software WebGL launch flags for Chromium only
+(given to WebKit they forced a fresh WebKit launch that hung at play-wk test 372, career-ux:57, in install 3's run). Check: tsc + those specs in
+Chromium and WebKit. srvmaps-120 a268efb57 + 1ef12e4a2 (helper; rotation maps copied when the host turns a mode on / saves a rotation, local
+servers only; follow-ups coming: the in-game switch via status.json, zm_halloween hidden if offered).
 ## Queued for install 4: brain line **r12** = ls-120r11b 710a4dc6 + ls-120zehuman (head 52559279 for now: ZE human rear guard bot_ls_ze_cover 2,
 bot_ls_ze_guard 0.2; zombies crouch into fire bot_ls_zp_duck 1; glacial at 320 humans out 12/16 rounds, was 4/17; dustwood platform fix to come on the
 same branch, new head from the coordinator) + ls-120modecvars **c7f35d29** (off r11b; mp_ls_buy_armor, mp_ls_he/flash/smoke_carry; its builds mp.dll 7acc6595c176, cs.so 1e4bcf0a042d; the old
