@@ -668,6 +668,7 @@
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
+    "lineSeason": "Continue your career: {{clan}}, {{season}} {{year}} week {{week}}",
     "go": "Open Career"
   },
   "hint": {

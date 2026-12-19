@@ -16,7 +16,8 @@ export function ContinueCareer() {
   if (!c) return null;
   return (
     <p className="continue-career">
-      <span>{t("continue.line", { clan: c.clan, year: c.year, week: c.week })}</span>
+      {/* (its own season, not "Spring" every season; F-21) */}
+      <span>{t("continue.lineSeason", { clan: c.clan, season: t(`seasons.${String(c.season || "spring").toLowerCase()}`), year: c.year, week: c.week })}</span>
       <button type="button" className="link inline" onClick={() => go("career")}>{t("continue.go")}</button>
     </p>
   );
