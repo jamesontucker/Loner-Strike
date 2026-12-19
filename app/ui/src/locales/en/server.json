@@ -1486,6 +1486,7 @@
   "scrim": {
     "couldntWriteScrimCfg": "Couldn't write scrim.cfg ({{reason}}).",
     "gameIsntRunningDidnt": "The game isn't running, or didn't answer.",
+    "pausesOnlyLive": "Timeouts are for a live match: this one isn't live (warmup, or it's over).",
     "switchToMatchModeFirst": "Switch to Match mode first."
   },
   "server": {
