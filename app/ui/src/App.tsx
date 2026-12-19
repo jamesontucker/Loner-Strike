@@ -586,6 +586,8 @@ function Shell() {
 
   return (
     <div className="shell">
+      {/* keyboard: the first stop skips the sidebar and the bars to the page (r5 V-013: some 26 stops before it) */}
+      <a href="#page" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("page")?.focus(); }}>{t("skipToPage")}</a>
       <aside className="sidebar">
         <div className="drag-strip" data-tauri-drag-region />
         <div className="brand">Loner-Strike</div>
@@ -626,7 +628,7 @@ function Shell() {
         <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} srvPage={section === "servers"} gameOpen={gameOpen} />
         <Where server={current} game={myGameName} listing={section === "servers" && !current} onBack={() => void backToMyGame()} />
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
-        <main className="content">
+        <main className="content" id="page" tabIndex={-1}>
           {/* the app stopped answering: said once, at the top, with a way to try again */}
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <WhatsNew version={app?.version} />
