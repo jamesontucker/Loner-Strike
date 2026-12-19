@@ -287,6 +287,9 @@ new const SETTINGS[][SettingData] =
 	{ "lst_shop_scale", "Shop prices", "0.5 1 1.5 2", "Half|Normal|1.5x|Double", CAT_MATCH, SC_MODE, "" },
 	{ "lst_alive_max", "Enemies at once", "0 24 48 96", "Auto|24|48|96", CAT_MATCH, SC_MODE, "" },
 	{ "lst_wait_human", "Bots-only stands", "1 0", "Wait for a person|Bots play anyway", CAT_MATCH, SC_MODE, "" },
+	{ "lst_he_carry", "HE grenades carried", "1 3 5", "1 (the game's)|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "lst_flash_carry", "Flashbangs carried", "2 3 4", "2 (the game's)|3|4", CAT_MATCH, SC_MODE, "" },
+	{ "lst_smoke_carry", "Smoke grenades carried", "1 2 3", "1 (the game's)|2|3", CAT_MATCH, SC_MODE, "" },
 	{ "br_squad",              "Squads",              "1 2 4",                     "Solo|Duos|Squads of 4",                 CAT_MATCH, SC_MODE, "" },
 	{ "br_start",              "Start with",          "knife knife+glock18",       "Knife|Knife and a pistol",              CAT_MATCH, SC_MODE, "" },
 	{ "br_drop",               "Loot-up time",        "10 15 20 40",               "10s|15s|20s|40s",                           CAT_MATCH, SC_MODE, "" },
@@ -1163,7 +1166,7 @@ public task_reapply_saved()
 	apply_zp_specials()
 	apply_nobomb()
 	sync_chasecam()
-	sync_ze_armor()
+	sync_mode_cvars()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -1579,7 +1582,7 @@ apply_all(bool:restart)
 	apply_zp_specials()
 	apply_nobomb()
 	sync_chasecam()
-	sync_ze_armor()
+	sync_mode_cvars()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -3279,13 +3282,28 @@ sync_chasecam()
 		set_cvar_num("mp_forcechasecam", get_cvar_num("mp_forcecamera"))
 }
 
-// Zombie Escape's "Humans can buy armor" is the game DLL's mp_ls_buy_armor (its own buy check: the menu,
-// autobuy, rebuy, the bots' buying), set after the configs (base.cfg's 1 for every other mode)
-sync_ze_armor()
+// A mode's settings that are the game DLL's own rules (Loner-Strike's mp_ls_ cvars), set after the configs and
+// when the Rules page changes them; base.cfg puts the game's own values back for every other mode
+new const MODE_GAME_CVARS[][][] =
 {
-	if (!equal(g_ModeId[g_Cur], "ze") || !get_cvar_pointer("gm_ze_buy_armor") || !get_cvar_pointer("mp_ls_buy_armor"))
-		return
-	set_cvar_num("mp_ls_buy_armor", get_cvar_num("gm_ze_buy_armor") ? 1 : 0)
+	// Zombie Escape's Humans can buy armor: the game's buy check (the menu, autobuy, rebuy, the bots' buying)
+	{ "ze", "gm_ze_buy_armor", "mp_ls_buy_armor" },
+	// Last Stand's grenades carried: the game's carry limits (buying, picking up, the shop)
+	{ "laststand", "lst_he_carry", "mp_ls_he_carry" },
+	{ "laststand", "lst_flash_carry", "mp_ls_flash_carry" },
+	{ "laststand", "lst_smoke_carry", "mp_ls_smoke_carry" }
+}
+
+sync_mode_cvars()
+{
+	new val[16]
+	for (new i = 0; i < sizeof MODE_GAME_CVARS; i++)
+	{
+		if (!equal(g_ModeId[g_Cur], MODE_GAME_CVARS[i][0]) || !get_cvar_pointer(MODE_GAME_CVARS[i][1]) || !get_cvar_pointer(MODE_GAME_CVARS[i][2]))
+			continue
+		get_cvar_string(MODE_GAME_CVARS[i][1], val, charsmax(val))
+		set_cvar_string(MODE_GAME_CVARS[i][2], val)
+	}
 }
 
 apply_nobomb()
@@ -5264,8 +5282,8 @@ do_set(id, s, const rawval[])
 		gm_print_setting(id, "GM_SET_NEXT_SPAWN", s)
 	else if (equal(cvar, "mp_forcecamera"))
 		sync_chasecam()
-	else if (equal(cvar, "gm_ze_buy_armor"))
-		sync_ze_armor()
+	else if (equal(cvar, "gm_ze_buy_armor") || equal(cvar, "lst_", 4))
+		sync_mode_cvars()
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))

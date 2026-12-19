@@ -971,7 +971,7 @@ ze_over(const side[], const why[])
 // Off (classic ZE, as z0h1r-LK/Zombie_Escape: no buy zone, ze_human_armor 0): nobody can buy kevlar or a helmet,
 // so a claw infects. The game DLL does it (Loner-Strike's mp_ls_buy_armor, in its own check before anything is
 // bought: the menu, the vest commands, autobuy, rebuy and the bots' buying), the same in Play and on a server.
-// gamemodes.sma sets it after each config pass (sync_ze_armor: base.cfg puts back 1 for every other mode); here
+// gamemodes.sma sets it after each config pass (sync_mode_cvars: base.cfg puts back 1 for every other mode); here
 // for a change made some other way. (A game DLL without the cvar: armor stays buyable.)
 buy_armor_apply()
 {

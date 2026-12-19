@@ -1085,6 +1085,30 @@
       "1": "Bots play anyway"
     }
   },
+  "lst_he_carry": {
+    "name": "HE grenades carried",
+    "options": {
+      "0": "1 (the game's)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Flashbangs carried",
+    "options": {
+      "0": "2 (the game's)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Smoke grenades carried",
+    "options": {
+      "0": "1 (the game's)",
+      "1": "2",
+      "2": "3"
+    }
+  },
   "br_squad": {
     "name": "Squads",
     "options": {
