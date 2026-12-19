@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## mapsim-fix-120 44d0fd76f -> f07579113: in f14r11 (cargo, fake suites); tests/sim-failed.spec.ts in the editor sweep's dev server (r11ed.cmd):
+its old-report test uses a copy of the owner's Nov 15 report 1794812899013 in the dev app folder; the crashed-run report 1797659000000 isn't in
+the repo, so that test skips until the agent provides it.
+
 ## class-warn-120 a55b52885 -> f5c5964d3 (4 commits incl. security fix b3f5197ad): in f14r11 - g13a recompiles every repo and install-built plugin
 (gm_classes, gm_content, and ls_fx.inc's users gm_customweapons / gm_jail / gm_lsczp / gm_components); tests/left-out.config.ts in Chromium + WebKit
 (pw.r11leftoutwk.config.ts on the PC).
