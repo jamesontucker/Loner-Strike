@@ -554,7 +554,7 @@ fn ours(c: &Career, n: &Night) -> Vec<String> {
 
 /// The marker that keeps gm_simrec to Career nights (and Play games with the coach on:
 /// playcoach.rs) in your own game (it records nothing else)
-const RECORDER_MARK: &str = "simrec_career.ini";
+pub(crate) const RECORDER_MARK: &str = "simrec_career.ini";
 
 /// gm_simrec in your game for Career nights: built once per version (as the map simulator builds
 /// it in its hidden server), with the marker that keeps it to Career nights. Whether it's there.
