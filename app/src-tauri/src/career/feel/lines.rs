@@ -53,7 +53,8 @@ const SECOND_LOST: &[&str] = &["need to practice that b site", "rematch next wee
 const SECOND_RIVAL: &[&str] = &["see you on the forum", "this isn't over", "enjoy it while it lasts", "check our site tomorrow"];
 const QUIT_KIND: &[&str] = &["Quit: gg", "Quit: Leaving", "Quit: sleep", "Quit: brb food", "Quit: work tomorrow", "Quit: mom needs the phone line", "Quit: Connection reset by peer", "Quit: Ping timeout", "Quit: school in 6 hours", "Quit: off to #pickup"];
 const QUIT_SALTY: &[&str] = &["Quit: rigged", "Quit: uninstalling", "Quit: server sucks", "Quit: whatever", "Quit: ragequit.exe"];
-const DEAD_DURING: &[&str] = &["come on {n}", "u got this", "he's low!!", "plz plz plz", "1 left, go go", "{n} clutch it", "don't peek"];
+// ("{left}": the plugin puts in how many the clutcher still faces, so "1 left" is never said with 3 alive)
+const DEAD_DURING: &[&str] = &["come on {n}", "u got this", "he's low!!", "plz plz plz", "{left} left, go go", "{n} clutch it", "don't peek"];
 const DEAD_WON: &[&str] = &["OMG {n}", "WHAT A CLUTCH", "hahaha {n}!!", "nice nice nice", "sick", "{n} is a god"];
 const DEAD_LOST: &[&str] = &["nt", "unlucky", "so close", "nt {n}", "ahh"];
 const DEAD_LOST_SALTY: &[&str] = &["how do you miss that", "ugh", "why'd he peek", "lol"];

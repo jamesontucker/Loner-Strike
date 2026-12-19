@@ -1494,11 +1494,34 @@ dead_chat(what)
 				continue
 			replace_string(line, charsmax(line), "{n}", clutcher)
 		}
+		// ("{left}": how many the clutcher still has against him, as the scoreboard shows it, not a
+		// written "1 left" when 3 are: 2026-12-18)
+		if (contain(line, "{left}") != -1)
+		{
+			new them = clutch_left()
+			if (!them)
+				continue
+			replace_string(line, charsmax(line), "{left}", fmt("%d", them))
+		}
 		if (!line[0])
 			continue
 		bot_say_later(id, line, 0.8 + 1.4 * float(said) + random_float(0.0, 0.6))
 		said++
 	}
+}
+
+// the living on the other side from the clutcher (0: no clutch, or nobody left)
+clutch_left()
+{
+	if (!g_Clutcher || !is_user_connected(g_Clutcher))
+		return 0
+	new t = get_user_team(g_Clutcher), n
+	if (t != 1 && t != 2)
+		return 0
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_alive(i) && get_user_team(i) == 3 - t)
+			n++
+	return n
 }
 
 new g_SayBot[64], g_SayText[64][TXT], g_SayN
