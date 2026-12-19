@@ -818,6 +818,8 @@ GMS_GM_ZE_ZOMBIE_GRAVITY = Zombie gravity
 GMS_GM_ZE_ZOMBIE_GRAVITY_V = Normal|0.8 (classic ZE)
 GMS_GM_ZE_HUMAN_HEALTH = Human health
 GMS_GM_ZE_HUMAN_HEALTH_V = 100|200|300 (classic ZE)
+GMS_GM_ZE_BUY_ARMOR = Humans can buy armor
+GMS_GM_ZE_BUY_ARMOR_V = Off (classic ZE)|On
 GMS_LS_HEAL_SLOT = Healing items in slot 5
 GMS_LS_HEAL_SLOT_V = On|Off (F and the menu only)
 GMS_AMX_LANGUAGE = Server language
@@ -1674,6 +1676,7 @@ BR_HUD_ZONE_STARTS = The zone starts closing in %s s
 
 ZE_INFECTION_IN = The infection starts in %d
 ZE_RELEASE_IN = The first zombies are let loose in %d
+ZE_NO_ARMOR = No armor in Zombie Escape: a zombie's claw infects
 
 CP_POINT_CONTESTED = Point%s contested!
 CP_POINT_IS_LOCKED_FOR = Point%s is locked for %d s

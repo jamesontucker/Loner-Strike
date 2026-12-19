@@ -382,6 +382,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_ze_knockback_duck", "Crouch knockback", "1 0.5 0.25", "Full|0.5x|0.25x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_zombie_gravity", "Zombie gravity", "1.0 0.8", "Normal|0.8 (classic ZE)", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_human_health", "Human health", "100 200 300", "100|200|300 (classic ZE)", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_buy_armor", "Humans can buy armor", "0 1", "Off (classic ZE)|On", CAT_MATCH, SC_MODE, "" },
 	// gm_components' healing items (ls_heal_carry modes): in slot 5 like grenades, or F and the menu only
 	{ "ls_heal_slot", "Healing items in slot 5", "1 0", "On|Off (F and the menu only)", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only

@@ -1815,6 +1815,13 @@
       "2": "300 (classic ZE)"
     }
   },
+  "gm_ze_buy_armor": {
+    "name": "Humans can buy armor",
+    "options": {
+      "0": "Off (classic ZE)",
+      "1": "On"
+    }
+  },
   "ls_heal_slot": {
     "name": "Healing items in slot 5",
     "options": {

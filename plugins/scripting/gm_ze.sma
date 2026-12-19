@@ -45,6 +45,7 @@
 #include <ls_lang>
 #include <fakemeta>
 #include <hamsandwich>
+#include <cstrike>
 
 #define PLUGIN  "GM Zombie Escape"
 #define VERSION "1.0"
@@ -65,6 +66,8 @@ native cs_set_player_maxspeed(id, Float:maxspeed, multiplier = false)
 #define TASK_CLOCK 7102
 #define TASK_DOORS 7103
 #define TASK_RELEASE 7104
+#define TASK_ARMOR 7105
+#define TASK_ARMORNOTE 7200
 
 // CBaseToggle's m_toggle_state
 #define TS_AT_BOTTOM 1
@@ -75,6 +78,9 @@ new g_pDelay, g_pRoundTime, g_pFirstMult
 new g_pZombieSpeed, g_pHumanBonus, g_pMaxSpeed
 new g_pRelease, g_pLateZombie, g_pFirstHealth
 new g_pGravity, g_pHumanHealth
+// humans buying armor (gm_ze_buy_armor 0, classic ZE: nobody has armor to stop a claw infecting): the armor a
+// human has from the game itself (the spawn's: ZP's Human armor, the general Free armor), and told this round
+new g_pBuyArmor, g_armorOk[33] = { 999, ... }, bool:g_helmOk[33], bool:g_armorTold[33]
 new bool:g_held[33], g_releaseLeft
 new bool:g_spawnedRound[33], Float:g_lateSeen[33]
 new bool:g_started, bool:g_escape, bool:g_ended
@@ -136,6 +142,9 @@ public plugin_init()
 	// a zombie's gravity (1: the class's own, as always; classic ZE 0.8) and a human's health (100: the class's)
 	g_pGravity = register_cvar("gm_ze_zombie_gravity", "1.0")
 	g_pHumanHealth = register_cvar("gm_ze_human_health", "100")
+	g_pBuyArmor = register_cvar("gm_ze_buy_armor", "0")
+	register_clcmd("vest", "cmd_buy_armor")
+	register_clcmd("vesthelm", "cmd_buy_armor")
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
 	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
@@ -180,6 +189,7 @@ public plugin_cfg()
 	g_brain = ver && get_pcvar_num(ver) >= 5
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
 	set_task(1.0, "task_clock", TASK_CLOCK, _, _, "b")
+	set_task(0.25, "task_armor", TASK_ARMOR, _, _, "b")
 	brain("ze on")
 	// (an env_explosion takes itself out after it goes off, and a new round doesn't bring it back:
 	// made repeatable, it's there again next round - ze_blackmesa_cave's lost its blast after one)
@@ -251,6 +261,7 @@ unsave()
 
 public ev_new_round()
 {
+	arrayset(g_armorTold, false, sizeof g_armorTold)
 	g_started = false
 	g_escape = false
 	g_rescue = false
@@ -332,6 +343,7 @@ public fw_spawn_post(id)
 {
 	if (!is_user_alive(id))
 		return
+	armor_note_later(id)
 	if (g_oneTeam)
 		mend_spawn(id)
 	pev(id, pev_origin, g_spawn[id])
@@ -477,6 +489,7 @@ public zp_fw_core_infect_post(id, attacker)
 // a human (each spawn, and an antidote): ZE's health when it isn't the class's 100
 public zp_fw_core_cure_post(id, attacker)
 {
+	armor_note_later(id)
 	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
 		return
 	new hp = get_pcvar_num(g_pHumanHealth)
@@ -958,4 +971,65 @@ ze_over(const side[], const why[])
 		for (new id = 1; id <= MaxClients; id++)
 			if (is_user_alive(id) && !zp_core_is_zombie(id))
 				ls_happened("ze_on_escaped", id)
+}
+
+/* ---- armor (gm_ze_buy_armor) ---- */
+
+// Off (classic ZE, as z0h1r-LK/Zombie_Escape: no buy zone, ze_human_armor 0): a human can't buy kevlar or a
+// helmet, whichever way - the buy menu's command, autobuy, rebuy or a bot's own buying, which never comes
+// through here - so a claw infects. The commands are refused; whatever got through is taken back, with the money.
+public cmd_buy_armor(id)
+{
+	if (get_pcvar_num(g_pBuyArmor) || !get_pcvar_num(g_pOn) || !is_user_alive(id) || zp_core_is_zombie(id))
+		return PLUGIN_CONTINUE
+	armor_told(id)
+	return PLUGIN_HANDLED
+}
+
+armor_told(id)
+{
+	if (g_armorTold[id] || is_user_bot(id))
+		return
+	g_armorTold[id] = true
+	client_print(id, print_center, "%L", id, "ZE_NO_ARMOR")
+}
+
+// the armor the spawn (or an antidote) gave: noted a moment later, after ZP's class, Human armor and Free armor
+armor_note_later(id)
+{
+	g_armorOk[id] = 999
+	remove_task(id + TASK_ARMORNOTE)
+	set_task(0.5, "task_armor_note", id + TASK_ARMORNOTE)
+}
+
+public task_armor_note(taskid)
+{
+	new id = taskid - TASK_ARMORNOTE
+	if (!is_user_alive(id))
+		return
+	new CsArmorType:t
+	g_armorOk[id] = cs_get_user_armor(id, t)
+	g_helmOk[id] = t == CS_ARMOR_VESTHELM
+}
+
+public task_armor()
+{
+	if (get_pcvar_num(g_pBuyArmor) || !get_pcvar_num(g_pOn))
+		return
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_alive(id) || g_armorOk[id] == 999 || zp_core_is_zombie(id))
+			continue
+		new CsArmorType:t, ar = cs_get_user_armor(id, t)
+		new bool:helm = t == CS_ARMOR_VESTHELM
+		new bool:vest = ar > g_armorOk[id]
+		if (!vest && !(helm && !g_helmOk[id]))
+			continue
+		// a vest and helmet $1000, a vest $650, a helmet on a vest $350
+		new price = vest ? ((helm && !g_helmOk[id]) ? 1000 : 650) : 350
+		cs_set_user_armor(id, g_armorOk[id], g_armorOk[id] ? (g_helmOk[id] ? CS_ARMOR_VESTHELM : CS_ARMOR_KEVLAR) : CS_ARMOR_NONE)
+		cs_set_user_money(id, min(cs_get_user_money(id) + price, 16000))
+		dbg("ze: armor bought by %d taken back (%d armor, helmet %d), $%d refunded", id, ar, helm, price)
+		armor_told(id)
+	}
 }

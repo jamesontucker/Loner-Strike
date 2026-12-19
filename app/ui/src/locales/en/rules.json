@@ -188,7 +188,8 @@
     "mp_forcecamera": "Who the dead can spectate, and how",
     "sv_alltalk": "On: everyone hears everyone on voice chat, dead or alive, either team",
     "mp_flashlight": "Whether players can turn on a flashlight (F)",
-    "sv_maxvelocity": "The fastest anyone can move. Long surf ramps go past the game's normal 2000"
+    "sv_maxvelocity": "The fastest anyone can move. Long surf ramps go past the game's normal 2000",
+    "gm_ze_buy_armor": "Off, as classic Zombie Escape: nobody can buy kevlar or a helmet (the buy menu, autobuy, bots), so one claw infects. On: armor takes the first claws instead, as on Zombie Plague servers"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
