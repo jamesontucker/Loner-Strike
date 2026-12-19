@@ -85,8 +85,8 @@ test.describe("Steam's keyboard", () => {
     await page.waitForTimeout(1300);
     await search.tap();
     await expect.poll(() => calls.length).toBe(2);
-    // buttons and switches never do
-    await page.getByRole("button").first().tap();
+    // buttons and switches never do (one on the page: the first button is Skip to page now, out of sight until the keyboard reaches it)
+    await page.locator("main").getByRole("button").first().tap();
     await page.waitForTimeout(300);
     expect(calls.length).toBe(2);
   });
