@@ -318,7 +318,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
   const game = n.state === "playing" ? view.game ?? null : null;
   const gameOpen = !!game?.running || (!!gs && (gs.online || !!gs.game_open));
   const booting = !gameOpen && !game?.seen && (game?.since ?? Infinity) < 300;
-  const closedNoResult = n.state === "playing" && n.how !== "coop" && !!game && !gameOpen && !booting;
+  const closedNoResult = n.state === "playing" && n.how !== "coop" && !game?.missed && !gameOpen && !booting;
   const [home, away] = fives(c, n, view);
   const live = n.state === "playing" || n.state === "simulating" ? view.live : null;
   const sim = n.state === "simulating" ? view.sim ?? null : null;
@@ -396,7 +396,8 @@ function MatchLive({ n, view, setView, openTab }: P) {
           <p className="wk-sm wk-dim">{t("week2.match.left", { count: Math.max(1, Math.round(sim.left / 60)) })}</p>
         </>
       )}
-      {n.state === "playing" && !closedNoResult && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
+      {n.state === "playing" && game?.missed && <p className="career-warn wk-sm" role="alert">{t("night.missed")}</p>}
+      {n.state === "playing" && !closedNoResult && !game?.missed && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
       {closedNoResult && (
         <div data-testid="night-closed">
           <p className="career-warn wk-sm">{t("night.noResult")}</p>
