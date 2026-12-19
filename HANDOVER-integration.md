@@ -3,6 +3,15 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Next small install queue (integration, 2026-12-18 ~19:50; nothing installs without the owner's OK)
+- Brain **ls-120r7 eb54fe5b** = ls-120r6 494bc249 + ls-120race ae0015c8 (same tree as ls-120race ae0015c8); Utility (ls-120util) joins when ready.
+  Windows: F:\ls-dev\r7brain\rgnr7.cmd -> brain-r7.dll; Linux: the race agent's cs-race.so deec772d..., staged as ~/loner-strike-bench/r7brain/cs-r7.so.
+  Gates F:\ls-dev\c13\f14r9.cmd (log r9.log): selftests, race-gate (old r6 / new r7), Practice, stand-in nights, on r7.
+- race-120 df99a5eed (4418afa1f: race-gate on racegate-120's rule + the 'Mapchange to' map line + any map's "a finisher every round" fallback)
+  -> ae7ef1bdf (race-gate.py conflict: race-120's version taken, a superset of 452a8936e).
+- ui-polish-120 6359c715c: staged, NOT merged (the owner OKs the shots first); merge-tree onto ae7ef1bdf is clean.
+- trail-default-120, botvoice-cut-120: in progress.
+
 ## INSTALLED 2026-12-18 18:24-18:27 on the PC (owner's GO via the coordinator, after a hard restart): **feat14-120 54fdbdfd1** (rounds 5/6), exe **E89D0EF3FE6E**, brain **ls-120r6 494bc249 = 60413468846B** (game + tester)
 - -Check after the restart: ready (app started by its task ls-dev-1205; tester was stopped). install-c13.ps1 v7: backup F:\ls-dev\backup-before-c13-20261218-182403
   (backup-c13g.txt; Career saves 1 [c-20798-1]), stage14 laid exe/pdb + helpers + resources (RESOK), Play outdated [], tester outdated [] after core.
