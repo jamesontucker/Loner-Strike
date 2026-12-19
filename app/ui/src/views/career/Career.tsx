@@ -371,9 +371,9 @@ export default function Career() {
   const watching = tab === "night" && !!nightPick?.startsWith("match:");
   const readyStep = READY.includes(tab) && !watching ? READY.indexOf(tab) : -1;
   if (readyStep >= 0) markReady(tab);
-  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} watching={watching} go={go} />;
+  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
-  const bare = <CareerHead view={view} tab={tab} bare />;
+  const bare = <CareerHead view={view} tab={tab} leave={leave} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} downloaded={fate.moved.downloaded} /></div>;
   const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
@@ -494,7 +494,7 @@ function CareerMenuSync({ view, tab, anchor, go, switchCareer, openFund }: { vie
 
 /** The career's page header (careerux): where you are, with each step a link, the career's badges,
  *  and on a phone the career's menu (the same as the sidebar's). */
-function CareerHead({ view, tab, anchor = "", readyStep = -1, watching, go, bare }: { view: View; tab: Tab; anchor?: string; readyStep?: number; /** another clan's match (Watch live) */ watching?: boolean; go?: (to: string) => void; bare?: boolean }) {
+function CareerHead({ view, tab, anchor = "", readyStep = -1, watching, go, leave, bare }: { view: View; tab: Tab; anchor?: string; readyStep?: number; /** another clan's match (Watch live) */ watching?: boolean; go?: (to: string) => void; /** to the careers list */ leave: () => void; bare?: boolean }) {
   const { t } = useT("career");
   const fate = view.consequences;
   const inWindow = useBrowserPage();
@@ -504,13 +504,16 @@ function CareerHead({ view, tab, anchor = "", readyStep = -1, watching, go, bare
   const trail = watching
     ? [{ label: view.career.clan.name, go: "week" }, { label: menu.find((i) => i.id === "league")?.label ?? t("tabs.league"), go: "league" }, { label: t("menu.watching") }]
     : crumbs(view, tab, menu, t, inWindow, readyStep, anchor, whyOutcome);
+  // (every trail starts at the careers list: Careers › Basement Heroes › Locker room)
+  const careers = <button type="button" className="link inline" data-crumb="careers" onClick={leave}>{t("menu.careers")}</button>;
   return (
     <header className="career-head">
       <button type="button" className="btn career-menu-btn" aria-label={t("menu.open")} onClick={() => useAppNav.getState().setMoreOpen(true)}>☰ {view.career.clan.name}</button>
       <nav className="career-crumb" aria-label={t("menu.where")}>
+        <span>{careers}</span>
         {trail.map((x, i) => (
           <span key={i}>
-            {i > 0 && " › "}
+            {" › "}
             {x.go && go ? <button type="button" className="link inline" onClick={() => go(x.go!)}>{x.label}</button> : i === trail.length - 1 ? <b aria-current="page">{x.label}</b> : x.label}
           </span>
         ))}

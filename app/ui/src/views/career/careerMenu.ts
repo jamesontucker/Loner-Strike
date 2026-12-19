@@ -34,3 +34,13 @@ export const useCareerMenu = create<CareerMenuState>((set) => ({
   switchCareer: () => {},
   set: (s) => set(s),
 }));
+
+/** The Career item (the sidebar's hub, the phone's tab) pressed while you're already in Career:
+ *  inside a career it goes to the careers list, the section's own first page, like every other
+ *  hub's item goes to its first page. True when it did. */
+export function careersFromInside(): boolean {
+  const m = useCareerMenu.getState();
+  if (!m.inside) return false;
+  m.switchCareer();
+  return true;
+}

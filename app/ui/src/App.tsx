@@ -34,6 +34,7 @@ import { anySetUp, Setup } from "./views/Setup";
 import { HubNav, JumpPalette, useJump, type HubStatus } from "./HubNav";
 import { HUBS, hubOf, hubTarget, MEMORY_PAGE, openPage, pageKey, pageOf, useCurrentPage, useHubLast, useOrigin, type PageDef } from "./hubs";
 import type { Summary as CareerSummary } from "./views/career/types";
+import { careersFromInside } from "./views/career/careerMenu";
 import { TrailSwitch } from "./views/TrailSwitch";
 import { serverText, tr, Trans, useT, type T } from "./i18n";
 import { modeName } from "./gameText";
@@ -722,7 +723,12 @@ function Shell() {
           const n = pageOf(id)!;
           return (
             // with a server open, Players is that server's Players tab (the server stays open)
-            <button key={id} aria-current={section === id && !moreOpen ? "page" : undefined} onClick={() => (id === "players" && openServer ? openServerTab("players") : nav(id))}>
+            <button key={id} aria-current={section === id && !moreOpen ? "page" : undefined} onClick={() => {
+              if (id === "players" && openServer) return openServerTab("players");
+              // (Career while you're in a career: the careers list, as the sidebar's Career does)
+              if (id === "career" && section === "career" && !moreOpen && careersFromInside()) return;
+              nav(id);
+            }}>
               <Icon name={n.icon} size={22} />
               {/* (hub names where the tab is the hub: Play's first page is Quick play, Host's is the server list) */}
               <span>{id === "play" ? t("hub.play") : id === "servers" ? t("hub.host") : id === "career" ? t("hub.career") : t(`section.${id}`)}</span>

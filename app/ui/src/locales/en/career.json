@@ -5004,6 +5004,8 @@
   "menu": {
     "label": "Career",
     "yourCareers": "Your careers",
+    "allCareers": "All careers",
+    "careers": "Careers",
     "settings": "Career settings",
     "roster": "Roster",
     "recruit": "Recruit",

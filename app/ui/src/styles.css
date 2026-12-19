@@ -2672,8 +2672,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 
 /* careerux: Career's menu inside the sidebar (HubNav CareerMenu) */
 .career-menu { margin: 4px 0 8px 6px; padding: 6px; background: var(--bg); box-shadow: var(--sunken); border-radius: 3px; }
+.career-menu-all { margin: -2px 0 4px; padding-bottom: 6px; border-bottom: 1px solid rgba(0, 0, 0, .25); border-radius: 2px 2px 0 0; }
 .career-menu-who { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 4px 4px; border: 0; background: transparent; color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
-.career-menu-who:hover .career-menu-name small { color: var(--signal); }
+.career-menu-who:hover .career-menu-name b { color: var(--signal); }
 .career-menu-tag { flex: none; min-width: 30px; height: 30px; display: grid; place-items: center; padding: 0 4px; font-weight: 800; font-size: 13px; border: 2px solid; border-radius: 3px; background: var(--deep, #262b20); color: var(--signal); }
 .career-menu-name { min-width: 0; display: grid; }
 .career-menu-name b { font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

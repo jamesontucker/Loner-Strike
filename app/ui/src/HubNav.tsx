@@ -12,7 +12,7 @@ import { sectionLabel, sectionOf, TABS } from "./serverSections";
 import { useNav } from "./store";
 import { afterSheetBack, Sheet, useConfirm } from "./ui";
 import { CountBadge, useCommunityUpdateNotice, useCommunityUpdates } from "./views/tools/community/chip";
-import { useCareerMenu } from "./views/career/careerMenu";
+import { careersFromInside, useCareerMenu } from "./views/career/careerMenu";
 
 export type HubStatus = Partial<Record<HubId, { hint?: string; pill?: ReactNode; dot?: "on" | "warn" }>>;
 
@@ -38,7 +38,10 @@ export function HubNav({ status, servers, pagePill, greyed, onGo, sheet }: { sta
         <Hub key={h.id} hub={h} n={i + 1} here={hereHub === h.id} open={hereHub === h.id && !folded} current={here} status={status[h.id]} servers={servers} pagePill={pagePill} greyed={greyed} sheet={sheet}
           onHead={() => {
             if (hereHub === h.id && h.pages.length > 1) setFolded(!folded);
-            else onGo(hubTarget(h.id));
+            // (Career while you're in a career: the careers list; the phone's sheet closes)
+            else if (h.id === "career" && hereHub === "career" && careersFromInside()) {
+              if (sheet) onGo("career");
+            } else onGo(hubTarget(h.id));
           }}
           onGo={onGo}
         />
@@ -202,11 +205,16 @@ function CareerMenu({ picked }: { /** (the phone's More sheet: closes after a pi
         all[(i + (e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length]?.focus();
       }}
     >
-      <button type="button" className="career-menu-who" onClick={() => (m.switchCareer(), picked?.())} title={t("header.switchCareer")}>
+      {/* the way back to the careers list (Continue, New career, Import): a row of its own */}
+      <button type="button" className="nav-item hub-page career-menu-all" onClick={() => (m.switchCareer(), picked?.())}>
+        <Icon name="back" size={16} />
+        <span className="hub-page-name">{t("menu.allCareers")}</span>
+      </button>
+      {/* (the clan's name and tag: its Home, like the trail's) */}
+      <button type="button" className="career-menu-who" onClick={() => (m.go("week"), picked?.())}>
         <span className="career-menu-tag" style={{ background: m.clan?.colors?.[0], color: m.clan?.colors?.[2], borderColor: m.clan?.colors?.[1] }}>{m.clan?.tag}</span>
         <span className="career-menu-name">
           <b>{m.clan?.name}</b>
-          <small>{t("menu.yourCareers")} ›</small>
         </span>
       </button>
       {(m.line || m.fund) && (

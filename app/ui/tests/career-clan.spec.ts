@@ -145,7 +145,7 @@ test("a clan edit saved as the tab closes never shows over the career opened nex
   const tab = page.locator(".clan2");
   await tab.getByRole("group", { name: "Shape" }).getByRole("button", { name: "Shape 2" }).click();
   // (to another career at once, inside the editor's half-second wait: saved as the tab closes)
-  await page.locator(".career-menu-who").click();
+  await page.locator(".career-menu-all").click();
   await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
   await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
   await expect.poll(() => clanPosts(c).length).toBe(1);
