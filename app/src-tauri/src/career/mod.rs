@@ -985,7 +985,9 @@ fn remind(st: &Shared, c: &mut Career) -> bool {
     let Some((night, mins)) = pace::reminder(c, now()) else { return false };
     let Some(n) = c.night(&night) else { return false };
     let vs = c.clan_name(&n.vs);
-    let text = if mins > 0 {
+    let text = if mins == pace::REMIND_BLOCKED {
+        crate::i18n::Msg::new("career.remindBlocked", "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.").arg("clan", &c.clan.name).arg("vs", &vs).en()
+    } else if mins > 0 {
         crate::i18n::Msg::new("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en()
     } else {
         crate::i18n::Msg::new("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en()

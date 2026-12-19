@@ -198,7 +198,7 @@ pub fn schedule(c: &mut Career, now: u64, off: &dyn Fn(i64) -> i64) -> bool {
     this_season(c);
     let (days, minute, vac) = (days(c), minute(c), vacations(c));
     let mut last = now;
-    let mut changed = false;
+    let mut changed = hold_behind(c, now);
     for n in c.nights.iter_mut() {
         if n.state == "done" {
             if let Some(a) = at(n) {
@@ -230,6 +230,34 @@ pub fn schedule(c: &mut Career, now: u64, off: &dyn Fn(i64) -> i64) -> bool {
     changed
 }
 
+/// A night before them that isn't over: stopped (a crash, a quit, the bots' night held while the
+/// game was open), or being played. A stopped scrim isn't one: it falls through when the match
+/// night opens, as an unplayed one does (`due`).
+fn blocker(c: &Career) -> Option<usize> {
+    let i = c.nights.iter().position(|n| n.state != "done")?;
+    let n = &c.nights[i];
+    (n.state == "playing" || n.state == "simulating" || (n.state == "stopped" && n.kind != "scrim")).then_some(i)
+}
+
+/// While a night before them isn't over (`blocker`), the nights after it can't be played: once the
+/// next one's time comes while it waits, the times after it are let go, and `schedule` gives them
+/// the next free slots after now, in order (K-03: they waited on the clock, and when the stopped
+/// night was finished days later, every one whose time had passed became a no-show at once).
+/// True when anything changed.
+fn hold_behind(c: &mut Career, now: u64) -> bool {
+    let Some(first) = blocker(c) else { return false };
+    let later = |n: &Night| n.state == "next" && scheduled_kind(n);
+    if !c.nights.iter().skip(first + 1).filter(|n| later(n)).filter_map(at).any(|a| now >= a) {
+        return false;
+    }
+    for n in c.nights.iter_mut().skip(first + 1).filter(|n| later(n)) {
+        for k in ["at", "moved", "reminded"] {
+            n.extra.remove(k);
+        }
+    }
+    true
+}
+
 /// What the clock does now, for the first nights not played: a scrim that fell through (its match
 /// night opened), a match night missed (a no-show), or one the bots should start. Returns the
 /// night to start with bots, if any; the rest is done to the career here.
@@ -239,7 +267,8 @@ pub fn due(c: &mut Career, now: u64) -> Option<String> {
     }
     for _ in 0..c.nights.len() + 1 {
         let n = c.next_night()?.clone();
-        if n.state != "next" {
+        // (a stopped scrim falls through like an unplayed one; anything else not over holds the rest: hold_behind)
+        if n.state != "next" && !(n.state == "stopped" && n.kind == "scrim") {
             return None;
         }
         match n.kind.as_str() {
@@ -404,7 +433,13 @@ pub fn vacation(c: &mut Career, from: u64, to: u64, now: u64, off: &dyn Fn(i64) 
     Ok(())
 }
 
-/// The reminder due now for the next night on the clock: (night, minutes before: 30 or 0), once each
+/// `reminder`'s minutes for a night that stopped and holds the next one up: that one is what to
+/// finish (K-03)
+pub const REMIND_BLOCKED: u64 = 1;
+
+/// The reminder due now for the next night on the clock: (night, minutes before: 30 or 0), once each.
+/// With a stopped night before it: (that night, REMIND_BLOCKED) half an hour before, as the next
+/// one can't start (it gets a new time: hold_behind); nothing while a night before it is played.
 pub fn reminder(c: &mut Career, now: u64) -> Option<(String, u64)> {
     if !realtime(c) {
         return None;
@@ -417,11 +452,16 @@ pub fn reminder(c: &mut Career, now: u64) -> Option<(String, u64)> {
         return None;
     }
     let id = n.id.clone();
+    let held = c.nights.iter().take_while(|x| x.id != id).find(|x| matches!(x.state.as_str(), "stopped" | "playing" | "simulating") && !(x.state == "stopped" && x.kind == "scrim")).map(|x| (x.id.clone(), x.state == "stopped"));
     let nm = c.night_mut(&id)?;
     let mut d = done;
     d.push(step);
     nm.extra.insert("reminded".into(), json!(d));
-    Some((id, step))
+    match held {
+        Some((b, true)) if step == 30 => Some((b, REMIND_BLOCKED)),
+        Some(_) => None,
+        None => Some((id, step)),
+    }
 }
 
 /// For the page
@@ -545,6 +585,46 @@ mod tests {
         assert!(now_first > first + 6 * 86400, "moved past it");
         assert!(c.messages.iter().any(|m| m.key == "irc.vacationBye"));
         assert!(vacation(&mut c, now_first + 86400, now_first + 9 * 86400, MON_NOON, &est).is_err(), "seven days left, eight asked");
+    }
+
+    #[test]
+    fn a_stopped_night_holds_the_ones_after_it_and_is_what_gets_reminded() {
+        // (K-03: the next match nights' times passed while the stopped one waited, and finishing it
+        // made each a no-show at once)
+        let mut c = career();
+        schedule(&mut c, MON_NOON, &est);
+        let ms: Vec<String> = c.nights.iter().filter(|n| scheduled_kind(n)).map(|n| n.id.clone()).collect();
+        let first = c.nights.iter().position(|n| n.id == ms[0]).unwrap();
+        for n in c.nights.iter_mut().take(first) {
+            n.state = "done".into();
+        }
+        let a1 = at(c.night(&ms[1]).unwrap()).unwrap();
+        c.night_mut(&ms[0]).unwrap().state = "stopped".into();
+        // half an hour before the next one: the reminder is the stopped night's
+        assert_eq!(reminder(&mut c, a1 - 1200), Some((ms[0].clone(), REMIND_BLOCKED)));
+        assert_eq!(reminder(&mut c, a1 + 60), None, "not 'start it within 15 minutes'");
+        // two days later: no no-shows, and the next one has a new time after now
+        let later = a1 + 2 * 86400;
+        assert!(schedule(&mut c, later, &est));
+        assert_eq!(due(&mut c, later), None);
+        let times: Vec<u64> = ms[1..].iter().map(|m| at(c.night(m).unwrap()).unwrap()).collect();
+        assert!(times[0] > later && times.windows(2).all(|w| w[0] < w[1]), "new times after now, in order: {times:?}");
+        // finished: the next one waits for its new time
+        c.night_mut(&ms[0]).unwrap().state = "done".into();
+        assert!(!schedule(&mut c, later + 60, &est));
+        assert_eq!(due(&mut c, later + 60), None);
+        assert_eq!(no_shows(&c), 0);
+    }
+
+    #[test]
+    fn a_stopped_scrim_falls_through_when_the_match_night_opens() {
+        let mut c = career();
+        schedule(&mut c, MON_NOON, &est);
+        let m = c.nights.iter().find(|n| scheduled_kind(n)).unwrap().clone();
+        let s = c.nights.iter().position(|n| n.kind == "scrim").unwrap();
+        c.nights[s].state = "stopped".into();
+        assert_eq!(due(&mut c, at(&m).unwrap() - 60), None);
+        assert_eq!((c.nights[s].state.as_str(), c.nights[s].note.as_str()), ("done", "fellThrough"));
     }
 
     #[test]

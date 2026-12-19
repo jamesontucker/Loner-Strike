@@ -411,6 +411,7 @@
     "ownGameOnly": "Career nights are played in your own game, on this computer.",
     "pickNights": "Pick one to three nights a week for Real time.",
     "playerName": "A player needs a name (two letters at least).",
+    "remindBlocked": "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.",
     "remindNow": "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.",
     "remindSoon": "{{clan}}: the match night vs {{vs}} starts in 30 minutes.",
     "replayRelaxed": "Only a Relaxed career can replay a night.",

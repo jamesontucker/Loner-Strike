@@ -277,7 +277,9 @@ pub fn reminder(c: &Career, night: &str, mins: u64, now: u64) -> Option<Moment> 
     let n = c.night(night)?;
     let vs = c.clan_name(&n.vs);
     let at = super::pace::at(n).unwrap_or(now);
-    let (body, until) = if mins > 0 {
+    let (body, until) = if mins == super::pace::REMIND_BLOCKED {
+        (msg("career.remindBlocked", "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.").arg("clan", &c.clan.name).arg("vs", &vs).en(), now + super::pace::GRACE)
+    } else if mins > 0 {
         (msg("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at)
     } else {
         (msg("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at + super::pace::GRACE)
