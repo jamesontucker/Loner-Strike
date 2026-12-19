@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 4: modes-settings-120 **3e4aff0d6** (47 commits on feat14 4d9f42a79, ~/loner-strike-modeset): ~130 new Rules rows, Rules
+tables (ZP classes and items, SuperHero heroes, BR loot), base.cfg leak resets, visibility from the family table, MODE_GAME_CVARS for the brain's
+mp_ls_* (needs brain ls-120modecvars c7f35d29 in r12: ZE armor and Last Stand grenade limits do nothing without it). Its tests: modetables 5/5,
+saved 6/6, mcp 75/75, scrim 5/5, Rules Playwright 38/38. Take it whole (many commits touch gamemodes.sma's table/MODE_FAMILIES/MODE_REPLACED,
+loner_en.txt, en modeSettings.json/rules.json). Behavior change: ZP 4.3's CRLF class file is read for the first time, so the shipped class values
+apply - classic zombie speed 189 -> 300: run regzez's ZP 4.3 check and say so in the owner's install notes. Overlaps ze-speed (built on it).
 ## Queued for install 4: micspam2-120 **bec3e30ba** (rebased onto feat14 d9391bcf3, was 32cce6914; gm_botvoice merged clean, selftests 39/0 and gm_botchat 1484/0 on it): Bots > Mic spammers its own side-nav page + a server tab; gm_micspam off by
 default; gm_micspam_bots (how many) split from gm_micspam_rate (how often); per-bot Mic spam in Bot people > Named bots and Career Looks (micspam= on
 the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder packs, 200 clips, Add all from Sounds. Plugins gm_botvoice, gm_people,
