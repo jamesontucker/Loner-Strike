@@ -573,7 +573,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
             <>
               <h2>{c.clan.name}</h2>
               {/* (nobody signed yet: no "Aim 0" bars, the way to see them; K-45) */}
-              {five.some((id) => by(id)) ? <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("team2.teamplay"), avg("teamwork")]]} /> : <p className="sm dim" data-no-strength>{t("team2.noStrength")}</p>}
+              {five.some((id) => by(id)) ? <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("lineup.teamwork"), avg("teamwork")]]} /> : <p className="sm dim" data-no-strength>{t("team2.noStrength")}</p>}
               <p className="sm dim team-hint">{t("team2.hint")}</p>
             </>
           )}
@@ -725,7 +725,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
     <>
       <h2>{p.name}</h2>
       <p className="sm team-bio">{hasText(`bios.${p.id}`, "career") ? t(`bios.${p.id}`) : t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
-      <Bars rows={CARD_STATS.map((s) => [t(s === "teamwork" ? "team2.teamplay" : `lineup.${s}`), p.stats[s]])} />
+      <Bars rows={CARD_STATS.map((s) => [t(`lineup.${s}`), p.stats[s]])} />
       <p className="sm team-facts">
         <span>{t("lineup.form")}: <b>{t(`lineup.forms.${formWord(p)}`)}</b></span>
         <span>{t("lineup.feel")}: <b>{t(`lineup.moods.${clamp(p.feel, -5, 5)}`)}</b></span>
