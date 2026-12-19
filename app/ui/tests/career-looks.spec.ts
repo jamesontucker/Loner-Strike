@@ -119,7 +119,7 @@ function looksCareer() {
   const looks = (who: string) => {
     const p = person(who);
     const fit = who === "you" ? null : { installed: true, lang: "en", langName: "English", sex: p.g ?? "m", age: "adult", voices: fitFor(p.g ?? "m", "adult") };
-    return { ok: true, who, photo: p.photo ?? "", models: { ct: p.models?.ct?.pick ?? "", t: p.models?.t?.pick ?? "" }, missing: { ct: false, t: false }, options: OPTIONS, voice: p.voice ?? "", voices: fit, photoSide: 256 };
+    return { ok: true, who, photo: p.photo ?? "", models: { ct: p.models?.ct?.pick ?? "", t: p.models?.t?.pick ?? "" }, missing: { ct: false, t: false }, options: OPTIONS, voice: p.voice ?? "", voices: fit, micspam: who === "you" ? null : p.micspam ?? "", photoSide: 256 };
   };
   const handle = (path: string, post: boolean, body: any, q: URLSearchParams) => {
     const va = voiceAnswers(path, q);
@@ -143,6 +143,10 @@ function looksCareer() {
         if (o) p.models[body.side] = { pick: o.value, model: o.model };
         else delete p.models[body.side];
       } else if (body.voice !== undefined) p.voice = body.voice;
+      else if (body.micspam !== undefined) {
+        if (body.micspam) p.micspam = body.micspam;
+        else delete p.micspam;
+      }
       now = structuredClone(now);
       return { ...now, looks: looks(body.who) };
     }
@@ -324,6 +328,34 @@ async function openPeople(page: Page, posts: [string, any][]) {
   await page.goto("/tools-dev.html?open=people");
   return friends;
 }
+
+test("Looks: Mic spam per person (By personality, Never, Music, Sound clips), saved on them; never yours", async ({ page }) => {
+  const c = looksCareer();
+  await openCareer(page, c, 700);
+  await careerNav(page, "Team").click();
+  await page.locator('.team-tab [data-person="leek"]').first().click();
+  await page.locator('.team-sheet [data-looks="leek"]').click();
+  const dlg = page.locator('[data-looks-dialog="leek"]');
+  const part = dlg.locator('[data-looks-part="micspam"]');
+  await expect(part.getByRole("heading", { name: "Mic spam" })).toBeVisible();
+  const pick = part.getByRole("combobox", { name: "Mic spam" });
+  await expect(pick).toHaveValue("");
+  await expect(pick.locator("option")).toHaveText(["By personality", "Never", "Music", "Sound clips"]);
+  await pick.selectOption("music");
+  await expect.poll(() => c.view().career.players.find((p: any) => p.id === "leek").micspam).toBe("music");
+  expect(c.posts.find(([p, b]) => p.endsWith("/looks") && b.micspam !== undefined)?.[1]).toEqual({ who: "leek", micspam: "music" });
+  await expect(pick).toHaveValue("music");
+  await part.scrollIntoViewIfNeeded();
+  await shot(page, "dialog-micspam");
+  // back to By personality: nothing kept on them
+  await pick.selectOption("");
+  await expect.poll(() => "micspam" in c.view().career.players.find((p: any) => p.id === "leek")).toBe(false);
+  await dlg.getByRole("button", { name: "Close" }).click();
+  // your own: no Mic spam (your mic is your own)
+  await page.locator('.team-tab [data-person="you"]').first().click();
+  await page.locator('.team-sheet [data-looks="you"]').click();
+  await expect(page.locator('[data-looks-dialog="you"] [data-looks-part="micspam"]')).toHaveCount(0);
+});
 
 test("Voice on Named bots and bot friends: only the ones that fit, back to Automatic when Man or woman changes", async ({ page }) => {
   const posts: [string, any][] = [];

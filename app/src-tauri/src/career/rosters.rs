@@ -51,6 +51,9 @@ pub struct PlayerFile {
     /// botvoice::mic_habit)
     #[serde(skip_serializing_if = "String::is_empty")]
     pub mic: String,
+    /// mic spam set on the card: "never", "music" or "sound" ("" by personality: gm_botvoice's traits)
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub micspam: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -131,6 +134,9 @@ pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Res
     if crate::botvoice::HABITS.contains(&f.mic.as_str()) {
         p.extra.insert("mic".into(), json!(f.mic));
     }
+    if crate::tools::people::MICSPAM.contains(&f.micspam.as_str()) {
+        p.extra.insert("micspam".into(), json!(f.micspam));
+    }
     p.extra.insert("custom".into(), json!(true));
     Ok(p)
 }
@@ -155,6 +161,7 @@ pub fn player_file(p: &Player) -> PlayerFile {
         real: String::new(),
         key: String::new(),
         mic: p.extra.get("mic").and_then(|v| v.as_str()).unwrap_or("").into(),
+        micspam: super::persona::micspam_of(p).into(),
     }
 }
 

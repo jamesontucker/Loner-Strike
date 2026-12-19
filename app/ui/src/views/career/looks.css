@@ -39,3 +39,5 @@
   .lk-preview { height: 200px; }
   .lk-photo { flex-direction: column; align-items: flex-start; }
 }
+.lk-micspam { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lk-micspam select { width: auto; min-width: 12em; }

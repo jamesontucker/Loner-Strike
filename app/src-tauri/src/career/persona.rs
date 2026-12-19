@@ -21,6 +21,9 @@
 //!   that isn't installed any more is never used: Automatic, and the journal says so.
 //! - **Voice**: a person's extra "voice" (the card voice night.rs voice_pins pins for the game),
 //!   only one of their sex and of the cast that speaks their chat language (botvoice::fitting).
+//! - **Mic spam**: a person's extra "micspam": "never", "music" or "sound" (none: by personality, as for any
+//!   bot). The night's people_fixed.ini carries it (micspam= on their line, night.rs), read by gm_people and
+//!   gm_botvoice the same way as a Named bot's (Bot people); a Career match's live rounds keep it much rarer.
 
 use super::save::{Career, Player};
 use serde_json::{json, Map, Value};
@@ -468,6 +471,29 @@ pub fn set_voice(g: Option<&crate::game::Game>, c: &mut Career, who: &str, voice
     Ok(())
 }
 
+/// Sets a Career player's mic spam: "never", "music", "sound", or "" / "auto" (by personality). Not yours:
+/// your mic is your own.
+pub fn set_micspam(c: &mut Career, who: &str, v: &str) -> Result<(), String> {
+    if who == YOU {
+        return Err(crate::i18n::Msg::new("looks.youNoVoice", "Your voice is your own: it's your microphone.").en());
+    }
+    let p = c.player_mut(who).ok_or_else(no_one)?;
+    if v.is_empty() || v == "auto" {
+        p.extra.remove("micspam");
+        return Ok(());
+    }
+    if !crate::tools::people::MICSPAM.contains(&v) {
+        return Err(crate::i18n::Msg::new("looks.badMicspam", "Mic spam is By personality, Never, Music or Sound clips.").en());
+    }
+    p.extra.insert("micspam".into(), json!(v));
+    Ok(())
+}
+
+/// A Career player's mic spam as set ("" by personality; anything else a file brought is ignored)
+pub fn micspam_of(p: &Player) -> &str {
+    p.extra.get("micspam").and_then(|v| v.as_str()).filter(|v| crate::tools::people::MICSPAM.contains(v)).unwrap_or("")
+}
+
 /// The page's Looks for one person: what's set, what can be picked, and which picks can't be worn now
 pub fn view(g: Option<&crate::game::Game>, c: &Career, who: &str) -> Result<Value, String> {
     if !here(c, who) {
@@ -484,7 +510,8 @@ pub fn view(g: Option<&crate::game::Game>, c: &Career, who: &str) -> Result<Valu
     }
     let voice = if who == YOU { Value::Null } else { voices_for(g, c, who) };
     let set_voice = c.player(who).and_then(|p| p.extra.get("voice")).cloned().unwrap_or(json!(""));
-    Ok(json!({"ok": true, "who": who, "photo": photo_of(c, who), "models": picks, "missing": missing, "options": opts, "voice": set_voice, "voices": voice, "photoSide": PHOTO_SIDE}))
+    let micspam = if who == YOU { Value::Null } else { json!(c.player(who).map(micspam_of).unwrap_or("")) };
+    Ok(json!({"ok": true, "who": who, "photo": photo_of(c, who), "models": picks, "missing": missing, "options": opts, "voice": set_voice, "voices": voice, "micspam": micspam, "photoSide": PHOTO_SIDE}))
 }
 
 // ---- the routes ---------------------------------------------------------------------------------
@@ -549,6 +576,8 @@ struct LooksReq {
     model: Option<String>,
     /// a voice id, or "" / "auto"
     voice: Option<String>,
+    /// mic spam: "never", "music", "sound", or "" / "auto" (by personality)
+    micspam: Option<String>,
 }
 
 /// Changes one person's looks: the career's view back, with `looks` (view) for them
@@ -584,6 +613,10 @@ async fn api_set_looks(State(st): State<Shared>, UrlPath(id): UrlPath<String>, h
             if let Some(v) = &req.voice {
                 set_voice(g.as_deref(), &mut c, &who, v)?;
                 return Ok("voice");
+            }
+            if let Some(v) = &req.micspam {
+                set_micspam(&mut c, &who, v)?;
+                return Ok("micspam");
             }
             Err(crate::i18n::Msg::new("looks.nothing", "Nothing to change.").en())
         })();
@@ -635,6 +668,37 @@ mod tests {
             c.players.push(Player { id: "p1".into(), name: "Leek".into(), clan: c.clan.id.clone(), ..Default::default() });
         }
         c
+    }
+
+    #[test]
+    fn mic_spam_is_set_saved_loaded_and_goes_with_the_file() {
+        let mut c = career();
+        let who = c.players[0].id.clone();
+        assert!(set_micspam(&mut c, YOU, "music").is_err(), "your mic is your own");
+        assert!(set_micspam(&mut c, &who, "always").unwrap_err().contains("Mic spam is"));
+        set_micspam(&mut c, &who, "sound").unwrap();
+        assert_eq!(micspam_of(c.player(&who).unwrap()), "sound");
+        assert_eq!(view(None, &c, &who).unwrap()["micspam"], "sound");
+        // (saved and loaded back)
+        let d = std::env::temp_dir().join(format!("ls-looks-micspam-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        super::super::save::save_to(&d, &c).unwrap();
+        let (back, _) = super::super::save::load_from(&d).unwrap();
+        assert_eq!(micspam_of(back.player(&who).unwrap()), "sound");
+        // (a career file out and in again, and a player's own card)
+        let file = super::super::save::export(&d, &back).to_string();
+        let (again, _) = super::super::save::import(&file, "c-again").unwrap();
+        assert_eq!(micspam_of(again.player(&who).unwrap()), "sound");
+        let card = super::super::rosters::player_file(again.player(&who).unwrap());
+        assert_eq!(card.micspam, "sound");
+        let json = serde_json::to_string(&card).unwrap();
+        assert!(json.contains("\"micspam\":\"sound\""), "{json}");
+        // (back to by personality: nothing kept, nothing on the card)
+        set_micspam(&mut c, &who, "auto").unwrap();
+        assert_eq!(micspam_of(c.player(&who).unwrap()), "");
+        assert!(!serde_json::to_string(&super::super::rosters::player_file(c.player(&who).unwrap())).unwrap().contains("micspam"));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

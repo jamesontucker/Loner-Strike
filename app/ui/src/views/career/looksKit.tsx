@@ -1,6 +1,8 @@
 // A person's Looks (career/persona.rs): their photo, their player model on each side, their voice.
 // One button (LooksButton) on their page (Team's sheet, the Locker room's whois, Scouting's card)
 // opens the dialog for anyone in the career, and for you (photo and model; your voice is your mic).
+// - Mic spam: whether they play music or spam sound clips on the mic (Bots › Mic spammers): By personality,
+//   Never, Music or Sound clips, on the night's people line (persona.rs set_micspam); never yours.
 //
 // - Photo: Change photo picks a PNG, JPG or WebP (checked here by its first bytes and size; the
 //   app checks again and keeps a square PNG of 256 at most), cropped on a square (drag it, zoom),
@@ -31,6 +33,8 @@ export type LooksView = {
   options: { ct: Opt[]; t: Opt[] };
   voice: string;
   voices: { installed: boolean; lang?: string; langName?: string; sex?: string; voices: string[] } | null;
+  /** mic spam: "never", "music", "sound", "" by personality (null: you) */
+  micspam?: string | null;
   photoSide: number;
 };
 type Side = "ct" | "t";
@@ -139,6 +143,26 @@ export function LooksDialog({ c, setView, who, onClose }: { c: Career; setView: 
                 </>
               )}
             </section>
+            {!you && (
+              <section className="lk-part" data-looks-part="micspam">
+                <h3>{t("micspam.title")}</h3>
+                <p className="lk-note">{t("micspam.note")}</p>
+                <label className="lk-micspam">
+                  <select value={lv.micspam ?? ""} aria-label={t("micspam.title")} disabled={busy(key("micspam"))} onChange={(e) => send("micspam", { micspam: e.target.value })}>
+                    <option value="">{t("micspam.auto")}</option>
+                    <option value="never">{t("micspam.never")}</option>
+                    <option value="music">{t("micspam.music")}</option>
+                    <option value="sound">{t("micspam.sound")}</option>
+                  </select>
+                  {busy(key("micspam")) && (
+                    <span className="muted small">
+                      <span className="spinner" aria-hidden="true" />
+                      {t("micspam.saving")}
+                    </span>
+                  )}
+                </label>
+              </section>
+            )}
           </>
         )}
       </div>
