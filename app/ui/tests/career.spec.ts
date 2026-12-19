@@ -1344,12 +1344,13 @@ test("in the overlay over a game: the plan trail's switch in its bar changes the
   await open(page, { section: "career", live: true, handle: (p, post, b) => (p === "/api/cmd" ? { ok: true, output: [] } : c.handle(p, post, b)), posts, query: "overlay=1" });
   const bar = page.locator(".overlay-bar");
   const trail = bar.getByRole("group", { name: "Plan trail" });
-  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
+  // (the game's own value: this fake game has it off, as Quick play does by default)
+  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay-trail");
-  await trail.getByRole("button", { name: "Off" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/cmd")?.[1]).toEqual({ cmd: "gm_set", args: ["gm_trail", "0"] });
-  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
+  await trail.getByRole("button", { name: "On" }).click();
+  await expect.poll(() => posts.find(([p]) => p === "/api/cmd")?.[1]).toEqual({ cmd: "gm_set", args: ["gm_trail", "1"] });
+  await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("in the overlay with no game: no trail switch", async ({ page }) => {
