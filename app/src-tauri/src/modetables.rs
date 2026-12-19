@@ -267,13 +267,12 @@ fn file_of(loc: &Loc) -> &'static str {
     }
 }
 
-/// A value for a column: a number in range, as the mod writes it (None: not one)
+/// A value for a column: a number in its range, as the mod writes it (None: not a number, or out of range)
 fn tidy(c: &Col, v: &str) -> Option<String> {
     let f: f64 = v.trim().parse().ok()?;
-    if !f.is_finite() {
+    if !f.is_finite() || f < c.min || f > c.max {
         return None;
     }
-    let f = f.clamp(c.min, c.max);
     Some(match c.num {
         Num::Int => format!("{}", f.round() as i64),
         Num::Float => {
@@ -685,7 +684,10 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
                 if !loot_item_ok(&i.item) {
                     return Err(format!("\"{}\" isn't an item a loot table can give.", i.item));
                 }
-                out.push((i.item, i.weight.clamp(1, 1000), i.tier.clamp(1, 5)));
+                if !(1..=1000).contains(&i.weight) || !(1..=5).contains(&i.tier) {
+                    return Err(format!("{}: a weight from 1 to 1000 and a tier from 1 to 5.", i.item));
+                }
+                out.push((i.item, i.weight, i.tier));
             }
             tables.push((name.to_string(), out));
         }
@@ -706,7 +708,8 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
         for (k, v) in &e.values {
             let (i, c) = table.cols.iter().enumerate().find(|(_, c)| c.key == k).ok_or_else(|| format!("\"{k}\" isn't one of its columns."))?;
             let Some(Some(cell)) = row.cells.get(i) else { continue };
-            let v = tidy(c, v).ok_or_else(|| format!("{}: type a number.", row.label))?;
+            let num = |x: f64| if c.num == Num::Int { format!("{}", x as i64) } else { format!("{x}") };
+            let v = tidy(c, v).ok_or_else(|| format!("{} ({}): type a number from {} to {}.", row.label, c.key.to_lowercase(), num(c.min), num(c.max)))?;
             if v != cell.value {
                 changes.push((cell.loc.clone(), v));
             }
@@ -786,7 +789,7 @@ mod tests {
         assert_eq!(cfg_get(t, "batman_health").as_deref(), Some("125"));
         assert_eq!(cfg_set(t, "batman_health", "200"), "// batman\nbatman_level 0\nbatman_health 200\n");
         let c = col("X", Num::Float, 0.1, 3.0);
-        assert_eq!((tidy(&c, "0.8").as_deref(), tidy(&c, "1").as_deref(), tidy(&c, "9").as_deref(), tidy(&c, "x")), (Some("0.8"), Some("1.0"), Some("3.0"), None));
+        assert_eq!((tidy(&c, "0.8").as_deref(), tidy(&c, "1").as_deref(), tidy(&c, "9"), tidy(&c, "x"), tidy(&c, "")), (Some("0.8"), Some("1.0"), None, None, None));
         assert_eq!(tidy(&col("H", Num::Int, 1.0, 100000.0), "2500.4").as_deref(), Some("2500"));
     }
 
@@ -827,4 +830,131 @@ mod tests {
         assert_eq!(std::fs::read_to_string(dir.join(SH_CONFIG)).unwrap(), "batman_level 0\nbatman_health 300\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    /// The routes as the Rules page calls them, on the files Loner-Strike ships: each table edited, the
+    /// file changed in that one place (comments and other sections kept), bad numbers refused, and back
+    /// to the defaults leaves the file as it was. LS_MT_OUT=<dir>: the edited files are copied there too
+    /// (the bench's in-game check).
+    #[tokio::test]
+    async fn tables_through_the_routes() {
+        use crate::server::{self, AppState, Listener};
+        use axum::body::Body;
+        use axum::http::Request;
+        use std::sync::{Arc, Mutex, OnceLock, RwLock};
+        use tower::ServiceExt;
+        const HOST: &str = "127.0.0.1:8027";
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "modetables-").unwrap();
+        let (hl, app) = (root.join("Half-Life"), root.join("app"));
+        let dir = hl.join("cstrike");
+        let shipped: [(&str, &str); 5] = [
+            (ZP4_ZOMBIES, ZP4_ZOMBIES_SHIPPED),
+            (ZP4_SETTINGS, ZP4_SETTINGS_SHIPPED),
+            (SH_CONFIG, SH_SHIPPED),
+            ("addons/amxmodx/configs/gamemodes/loot.ini", LOOT_SHIPPED),
+            ("addons/amxmodx/configs/gamemodes/br.loot.ini", BR_LOOT_SHIPPED),
+        ];
+        for (rel, text) in shipped {
+            let p = dir.join(rel);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, text).unwrap();
+        }
+        std::fs::create_dir_all(dir.join("maps")).unwrap();
+        std::fs::create_dir_all(&app).unwrap();
+        let game = crate::game::Game::with_app_dir(&hl, "cstrike", &app);
+        let st: server::Shared = Arc::new(AppState {
+            current: RwLock::new(Some(Arc::new(game))),
+            hosts: RwLock::new(vec![HOST.into()]),
+            lan_hosts: RwLock::new(vec![]),
+            token: RwLock::new("testtoken0123456789".into()),
+            app: OnceLock::new(),
+            phone: Mutex::new(crate::app_api::Phone::default()),
+        });
+        let call = |method: &'static str, uri: String, body: Option<Value>| {
+            let st = st.clone();
+            async move {
+                let b = Request::builder().method(method).uri(uri).header("host", HOST).header("x-panel", "1");
+                let req = match body {
+                    Some(v) => b.header("content-type", "application/json").body(Body::from(v.to_string())).unwrap(),
+                    None => b.body(Body::empty()).unwrap(),
+                };
+                let res = server::router(st, Listener::Local).oneshot(req).await.unwrap();
+                let bytes = axum::body::to_bytes(res.into_body(), 1 << 24).await.unwrap();
+                serde_json::from_slice::<Value>(&bytes).unwrap()
+            }
+        };
+        let post = |v: Value| call("POST", "/api/app/mode-tables".into(), Some(v));
+        let file = |rel: &str| std::fs::read_to_string(dir.join(rel)).unwrap_or_default();
+        let changed_lines = |a: &str, b: &str| a.lines().zip(b.lines()).filter(|(x, y)| x != y).count() + a.lines().count().abs_diff(b.lines().count());
+
+        // zp5 before its first run: the tables from ZP's own numbers; the first change writes the file
+        let v = call("GET", "/api/app/mode-tables?mode=zp5".into(), None).await;
+        assert_eq!(v["tables"][0]["rows"][0]["values"]["HEALTH"], "1800", "{v}");
+        let r = post(json!({"mode": "zp5", "table": "zp5_zombies", "rows": [{"id": "Classic Zombie", "values": {"HEALTH": "2500", "SPEED": "0.9"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "zp5", "table": "zp5_items", "rows": [{"id": "Antidote", "values": {"COST": "3"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!((amx_get(&file(ZP5_ZOMBIES), "Classic Zombie", "HEALTH").as_deref(), amx_get(&file(ZP5_ITEMS), "Antidote", "COST").as_deref()), (Some("2500"), Some("3")));
+        // bad numbers: refused, saying the range; nothing written
+        let r = post(json!({"mode": "zp5", "table": "zp5_zombies", "rows": [{"id": "Raptor Zombie", "values": {"HEALTH": ""}}]})).await;
+        assert!(r["error"].as_str().unwrap().contains("from 1 to 100000"), "{r}");
+        let r = post(json!({"mode": "zp5", "table": "zp5_zombies", "rows": [{"id": "Raptor Zombie", "values": {"GRAVITY": "9"}}]})).await;
+        assert!(r["error"].as_str().unwrap().contains("Raptor Zombie (gravity): type a number from 0.1 to 3"), "{r}");
+        assert_eq!(amx_get(&file(ZP5_ZOMBIES), "Raptor Zombie", "GRAVITY"), None);
+
+        // ZP 4.3: one line each, the rest of the shipped files as they were
+        let r = post(json!({"mode": "zombie", "table": "zp4_zombies", "rows": [{"id": "Classic Zombie", "values": {"SPEED": "300"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(changed_lines(&file(ZP4_ZOMBIES), ZP4_ZOMBIES_SHIPPED), 1);
+        assert!(file(ZP4_ZOMBIES).contains("SPEED = 300\r\n") && file(ZP4_ZOMBIES).starts_with("; ----"), "CRLF and the comments kept");
+        let r = post(json!({"mode": "zombie", "table": "zp4_items", "rows": [{"id": "ANTIDOTE", "values": {"COST": "5"}}, {"id": "weapon:3", "values": {"COST": "9"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let z = file(ZP4_SETTINGS);
+        assert_eq!(changed_lines(&z, ZP4_SETTINGS_SHIPPED), 2);
+        assert!(z.contains("ANTIDOTE = 5\r\n") && z.contains("COSTS = 6 , 6 , 6 , 9 , 10 , 12 , 12\r\n"), "{z}");
+
+        // SuperHero: a hero's cvars in shconfig.cfg
+        let r = post(json!({"mode": "shero", "table": "sh_heroes", "rows": [{"id": "batman", "values": {"health": "200", "level": "5"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(changed_lines(&file(SH_CONFIG), SH_SHIPPED), 2);
+        assert_eq!((cfg_get(&file(SH_CONFIG), "batman_health").as_deref(), cfg_get(&file(SH_CONFIG), "batman_level").as_deref()), (Some("200"), Some("5")));
+
+        // Battle Royale's loot: the host's table in the data folder; a bad weight refused
+        let r = post(json!({"mode": "br_squads", "table": "loot", "name": "default", "items": [{"item": "deagle", "weight": 0, "tier": 1}]})).await;
+        assert!(r["error"].as_str().unwrap().contains("weight from 1 to 1000"), "{r}");
+        let r = post(json!({"mode": "br_squads", "table": "loot", "name": "default", "items": [{"item": "deagle", "weight": 10, "tier": 1}, {"item": "vest1", "weight": 5, "tier": 1}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let v = call("GET", "/api/app/mode-tables?mode=br".into(), None).await;
+        let d = v["loot"].as_array().unwrap().iter().find(|t| t["name"] == "default").unwrap().clone();
+        assert_eq!((d["changed"].as_bool(), d["items"].as_array().map(|a| a.len())), (Some(true), Some(2)), "{d}");
+        assert!(file(&format!("{DATA}/br.loot.ini")).contains("[default]\ndeagle"));
+
+        if let Some(out) = std::env::var_os("LS_MT_OUT") {
+            let out = std::path::PathBuf::from(out);
+            for rel in [ZP5_ZOMBIES, ZP5_ITEMS, ZP4_ZOMBIES, ZP4_SETTINGS, SH_CONFIG, &format!("{DATA}/br.loot.ini")] {
+                let to = out.join(rel);
+                std::fs::create_dir_all(to.parent().unwrap()).unwrap();
+                std::fs::copy(dir.join(rel), to).unwrap();
+            }
+        }
+
+        // kept for after an update: the shipped shconfig.cfg back, then a start puts the change back in
+        std::fs::write(dir.join(SH_CONFIG), SH_SHIPPED).unwrap();
+        before_start(&dir);
+        assert_eq!(cfg_get(&file(SH_CONFIG), "batman_health").as_deref(), Some("200"));
+
+        // back to the defaults (what the page's button sends): the shipped files again, byte for byte
+        let r = post(json!({"mode": "zombie", "table": "zp4_zombies", "rows": [{"id": "Classic Zombie", "values": {"SPEED": "190"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "zombie", "table": "zp4_items", "rows": [{"id": "ANTIDOTE", "values": {"COST": "15"}}, {"id": "weapon:3", "values": {"COST": "8"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "shero", "table": "sh_heroes", "rows": [{"id": "batman", "values": {"health": "125", "level": "0"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!((file(ZP4_ZOMBIES) == ZP4_ZOMBIES_SHIPPED, file(ZP4_SETTINGS) == ZP4_SETTINGS_SHIPPED, file(SH_CONFIG) == SH_SHIPPED), (true, true, true));
+        let r = post(json!({"mode": "br", "table": "loot", "name": "default", "items": null})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let v = call("GET", "/api/app/mode-tables?mode=br".into(), None).await;
+        assert!(v["loot"].as_array().unwrap().iter().all(|t| t["changed"] == false), "{v}");
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }
+
