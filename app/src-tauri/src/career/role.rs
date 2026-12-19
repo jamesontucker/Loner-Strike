@@ -265,9 +265,14 @@ mod tests {
         assert!(set(&mut c, Some("boss"), None, None).is_err());
         assert!(set(&mut c, None, Some("sniper"), None).is_err());
         assert!(set(&mut c, None, None, Some("lawnchair")).is_err(), "not yours");
-        // a caller who left isn't the caller anymore
+        // a caller who left isn't the caller anymore: the best of the five calls, saved and said in #clan
         c.player_mut("celery").unwrap().clan = super::super::people::LEFT.into();
-        assert_eq!(caller(&c), "you");
+        let best = best_caller(&c).unwrap();
+        assert!(best != "celery" && caller(&c) == best);
+        assert!(mend_caller(&mut c));
+        assert_eq!(get(&c)["caller"], json!(best));
+        assert_eq!(c.messages.last().map(|m| (m.who.as_str(), m.key.as_str())), Some((best.as_str(), "role.irc.callerLeft")));
+        assert!(!mend_caller(&mut c), "once");
     }
 
     #[test]
