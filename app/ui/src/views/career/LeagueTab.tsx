@@ -12,7 +12,7 @@ import { Portrait } from "./models";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Fixture, type Memorial, type Night, type Row, type Sim, type View } from "./types";
 import { WORLD } from "./worldmap";
-import { goTo, howLabel, useReplay } from "./weekKit";
+import { clanName, goTo, howLabel, useReplay } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import { ReputationBox, type Reputation } from "./Week";
@@ -187,6 +187,26 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         )}
       </div>
     </section>
+  );
+}
+
+/** Your own nights from a season before this one (career/recordings.rs PAST): its big nights kept for
+ *  Replay, under that season in the history (K-16: they couldn't be opened anywhere) */
+type PastRecording = { id: string; night: string; name: string; always: boolean; season: string; year: number; vs: string; kind: string };
+function PastReplays({ c, season, year }: { c: CareerData; season: string; year: number }) {
+  const { t } = useT("career");
+  const replay = useReplay();
+  const list = ((c as CareerData & { pastRecordings?: PastRecording[] }).pastRecordings ?? []).filter((r) => r.always && r.season === season && r.year === year);
+  if (!list.length) return null;
+  const what = (r: PastRecording) => (r.night === "semi" || r.night === "final" ? t(`week2.stage.${r.night}`) : r.kind === "lan" ? t("night.lan") : t(`night.${r.kind}`));
+  return (
+    <span className="career-past-replays">
+      {list.map((r) => (
+        <button key={r.id} type="button" className="link inline" disabled={replay.opening(r.id)} onClick={() => replay.open(r.id, r.name, undefined, t("ladder.replayTitle", { what: what(r), vs: clanName(c, r.vs) }))}>
+          {t("ladder.replayNight", { what: what(r), vs: clanName(c, r.vs) })}
+        </button>
+      ))}
+    </span>
   );
 }
 
@@ -475,7 +495,10 @@ export function League({ view, setView, openTab }: TabProps) {
           <SectionHead title={t("ladder.history")} />
           <ul className="panel career-history">
             {view.ladder!.history.map((h, i) => (
-              <li key={i}>{t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}</li>
+              <li key={i}>
+                {t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}
+                <PastReplays c={c} season={h.season} year={h.year} />
+              </li>
             ))}
           </ul>
         </section>

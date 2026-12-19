@@ -2075,6 +2075,8 @@
     "started": "A new season. Same clan, new calendar.",
     "history": "Seasons played",
     "line": "{{season}} {{year}}, {{league}}: finished {{place}} of 8, {{won}}-{{lost}}, {{ended}}.",
+    "replayNight": "Replay: {{what}} vs {{vs}}",
+    "replayTitle": "{{what}} vs {{vs}}, from a season before",
     "ended": {
       "champions": "champions",
       "final": "lost the final",

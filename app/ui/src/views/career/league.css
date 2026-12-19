@@ -122,3 +122,6 @@
 }
 /* careerux: phone hit targets */
 @media (max-width: 760px) { .lg-regions button { min-height: 44px; } }
+
+/* the history line's Replay links for a season before (K-16) */
+.career-past-replays { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-left: 10px; }

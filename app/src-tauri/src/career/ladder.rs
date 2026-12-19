@@ -240,6 +240,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     // there; the season's scrapbook kept under this season and year, calendar.rs)
     super::calendar::pin(c);
     super::calendar::archive(c);
+    // (the season's own recordings kept under this season and year, before it moves on: K-16)
+    super::recordings::keep_past(c);
     let moments = super::consequences::moments(c);
     let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "clans": table.len(), "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan, "moments": moments});
     c.extra.remove("worlds");

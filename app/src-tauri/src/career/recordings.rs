@@ -115,6 +115,43 @@ pub fn note_kept(c: &mut Career) {
     }
 }
 
+/// Your own nights' recordings from calendars before this one (K-16: the season's turn cleared the
+/// nights, and with them the only names of their files: nothing counted, trimmed or opened them,
+/// "always kept" finals included). Each: {id: "<night>@<calendar>", night, name, always, season,
+/// year, vs, kind}, oldest first.
+pub const PAST: &str = "pastRecordings";
+
+pub fn past(c: &Career) -> Vec<serde_json::Value> {
+    c.extra.get(PAST).and_then(|v| v.as_array()).map(|a| a.iter().filter(|e| e["name"].as_str().is_some_and(plain_name) && e["id"].as_str().is_some()).cloned().collect()).unwrap_or_default()
+}
+
+fn set_past(c: &mut Career, v: Vec<serde_json::Value>) {
+    if v.is_empty() {
+        c.extra.remove(PAST);
+    } else {
+        c.extra.insert(PAST.into(), json!(v));
+    }
+}
+
+/// Before the nights go (a new season's calendar: calendar::fresh, ladder::next_season), their
+/// recordings' names are kept at the career's level, stamped with the season they were played in
+pub fn keep_past(c: &mut Career) {
+    let cal = super::calendar::calendar(c);
+    let mut v = past(c);
+    let mut add = vec![];
+    for n in c.nights.iter() {
+        let Some(name) = n.result.as_ref().and_then(|o| o.recording.clone()).filter(|x| plain_name(x)) else { continue };
+        if v.iter().chain(add.iter()).any(|e: &serde_json::Value| e["name"] == json!(name)) {
+            continue;
+        }
+        add.push(json!({"id": format!("{}@{cal}", n.id), "night": n.id, "name": name, "always": big(&n.id) || kept_by_hand(c, &n.id), "season": c.season, "year": c.year, "vs": n.vs, "kind": n.kind}));
+    }
+    if !add.is_empty() {
+        v.extend(add);
+        set_past(c, v);
+    }
+}
+
 /// The start of this career's recording names (career-<career id>_..., night::match_id)
 fn prefix(c: &Career) -> String {
     let id: String = c.id.chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect();
@@ -177,16 +214,24 @@ pub fn others_to_trim(all: &[(String, u64, std::time::SystemTime, bool)], keep: 
     gone
 }
 
-/// The career's kept recordings: (night id, file name, size in bytes), oldest first
+/// The career's kept recordings: (night id, file name, size in bytes), oldest first: earlier
+/// calendars' (PAST, id "<night>@<calendar>"), then this one's nights
 pub fn kept(c: &Career, dir: &std::path::Path) -> Vec<(String, String, u64)> {
-    c.nights
-        .iter()
-        .filter_map(|n| {
-            let name = n.result.as_ref()?.recording.clone()?;
-            let size = file_in(dir, &name).and_then(|f| std::fs::metadata(f).ok()).map(|m| m.len()).unwrap_or(0);
-            Some((n.id.clone(), name, size))
-        })
-        .collect()
+    let size = |name: &str| file_in(dir, name).and_then(|f| std::fs::metadata(f).ok()).map(|m| m.len()).unwrap_or(0);
+    let mut out: Vec<(String, String, u64)> = past(c).iter().map(|e| (e["id"].as_str().unwrap_or("").to_string(), e["name"].as_str().unwrap_or("").to_string(), size(e["name"].as_str().unwrap_or("")))).collect();
+    out.extend(c.nights.iter().filter_map(|n| {
+        let name = n.result.as_ref()?.recording.clone()?;
+        Some((n.id.clone(), name.clone(), size(&name)))
+    }));
+    out
+}
+
+/// Always kept: a big night or one kept by hand, this calendar's or an earlier one's
+fn always(c: &Career, id: &str) -> bool {
+    match past(c).iter().find(|e| e["id"] == json!(id)) {
+        Some(e) => e["always"].as_bool().unwrap_or(false),
+        None => big(id) || kept_by_hand(c, id),
+    }
 }
 
 /// Which recordings go, from (id, size in bytes, always kept) oldest first: the ordinary ones
@@ -225,6 +270,7 @@ pub fn named_elsewhere(c: &Career, root: &std::path::Path) -> std::collections::
         names.extend(o.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
         names.extend(super::regions::world_games(o).into_iter().filter_map(|(_, f)| f.recording));
         names.extend(kept_others(o));
+        names.extend(past(o).iter().filter_map(|e| e["name"].as_str().map(String::from)));
     }
     names
 }
@@ -261,7 +307,7 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
         keep_other(c, &n, false);
     }
     let (keep, cap) = settings(c);
-    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, big(&id) || kept_by_hand(c, &id))).collect();
+    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, always(c, &id))).collect();
     let gone = to_trim(&all, keep, cap);
     // the other clans' matches: the same "last N", in what the cap leaves after your nights
     let mine: u64 = all.iter().filter(|x| !gone.contains(&x.0)).map(|x| x.1).sum();
@@ -284,6 +330,22 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
             files.push(name);
         }
     }
+    // (earlier calendars' nights: their names go from the list)
+    let mut past_left = past(c);
+    let before = past_left.len();
+    past_left.retain(|e| {
+        let id = e["id"].as_str().unwrap_or("");
+        if !gone.iter().any(|g| g == id) {
+            return true;
+        }
+        let name = e["name"].as_str().unwrap_or("").to_string();
+        release_known(dir, &name, &elsewhere);
+        files.push(name);
+        false
+    });
+    if past_left.len() != before {
+        set_past(c, past_left);
+    }
     for id in gone {
         let Some(n) = c.night_mut(&id) else { continue };
         let Some(o) = n.result.as_mut() else { continue };
@@ -302,6 +364,35 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
 mod tests {
     use super::super::save::{Note, Outcome};
     use super::*;
+
+    #[test]
+    fn last_seasons_recordings_stay_the_careers() {
+        // (K-16: the season's turn cleared the nights and the only names of their files)
+        let dir = std::env::temp_dir().join(format!("ls-rec-past-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut c = super::super::new_career("c-past", "cstrike", 1);
+        c.nights.clear();
+        for id in ["w1", "w2", "final"] {
+            let name = format!("career-c_past_{id}_1.csv");
+            std::fs::write(dir.join(&name), vec![b'x'; 1 << 20]).unwrap();
+            c.nights.push(super::super::save::Night { id: id.into(), state: "done".into(), result: Some(Outcome { recording: Some(name), ..Default::default() }), ..Default::default() });
+        }
+        super::super::calendar::fresh(&mut c);
+        assert!(c.nights.is_empty());
+        assert_eq!(kept(&c, &dir).len(), 3, "still counted");
+        assert!(past(&c).iter().any(|e| e["night"] == "final" && e["always"] == true && e["season"] == json!(c.season)));
+        // a second turn doesn't count them twice
+        super::super::recordings::keep_past(&mut c);
+        assert_eq!(past(&c).len(), 3);
+        // the cap trims last season's ordinary nights first, never the final
+        set(&mut c, 1, 50);
+        let gone = trim(&mut c, &dir);
+        assert_eq!(gone, vec!["career-c_past_w1_1.csv".to_string()]);
+        assert!(!dir.join("career-c_past_w1_1.csv").exists());
+        assert_eq!(past(&c).len(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn the_last_n_and_the_big_nights_and_a_size_cap() {
