@@ -446,6 +446,29 @@ fn content_hash(bytes: &[u8]) -> String {
     format!("{:x}", h.finalize())
 }
 
+/// Where the install record keeps the hobbies Loner-Strike has offered in people.ini (ids): a new one is
+/// added to a people.ini the person changed once, and one they took out after that stays out
+const OFFERED_HOBBIES: &str = "hobbies_offered";
+
+/// The hobbies offered before (an install from before the record kept them: Loner-Strike's 16)
+fn offered_hobbies(rec: &Record) -> Vec<String> {
+    match rec.data.extra.get(OFFERED_HOBBIES).and_then(|v| v.as_array()) {
+        Some(a) => a.iter().filter_map(|v| v.as_str().map(String::from)).collect(),
+        None => crate::tools::people::HOBBIES.iter().map(|s| s.to_string()).collect(),
+    }
+}
+
+/// Notes the hobbies this version's people.ini (`shipped`) lists as offered, with the ones before
+fn note_offered_hobbies(rec: &mut Record, shipped: &str) {
+    let mut all = offered_hobbies(rec);
+    for h in crate::tools::people::parse(shipped).people.hobbies.unwrap_or_default() {
+        if !all.contains(&h.id) {
+            all.push(h.id);
+        }
+    }
+    rec.data.extra.insert(OFFERED_HOBBIES.to_string(), serde_json::json!(all));
+}
+
 /// Whether an editable file may be replaced: it isn't there, or it's what Loner-Strike last
 /// wrote to it (`written`), or what a version before that shipped.
 fn untouched(name: &str, current: Option<&[u8]>, written: Option<&str>) -> bool {
@@ -542,9 +565,22 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 let beside = format!("{dest}.new");
                 rec.write(&beside, &text)?;
                 wanted.insert(beside);
-                wanted.insert(dest);
                 ctx.progress.note(&crate::i18n::Msg::new("setup.core.keptChangesVersionsBeside", "Kept your changes to {{path}}. This version's is beside it as {{path}}.new.").arg("path", &rel).en());
+                // (people.ini: Loner-Strike's new hobbies join their list, once)
+                if rel == "people.ini" {
+                    let mine: String = current.as_deref().unwrap_or_default().iter().map(|&b| b as char).collect();
+                    if let Some(merged) = crate::tools::people::add_new_hobbies(&mine, &text, &offered_hobbies(rec)) {
+                        crate::safety::before("Setup", "Updated by Loner-Strike's setup", &rec.full(&dest)?);
+                        rec.write(&dest, &merged)?;
+                        ctx.progress.note(&crate::i18n::Msg::new("setup.core.addedNewHobbies", "Added Loner-Strike's new hobbies to your people.ini. The rest of your changes stay as they were.").en());
+                    }
+                    note_offered_hobbies(rec, &text);
+                }
+                wanted.insert(dest);
                 continue;
+            }
+            if rel == "people.ini" {
+                note_offered_hobbies(rec, &text);
             }
             let notes = rec.data.extra.entry(WRITTEN.to_string()).or_insert_with(|| serde_json::json!({}));
             if !notes.is_object() {

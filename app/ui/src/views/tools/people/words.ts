@@ -28,7 +28,37 @@ export const VALUE_WORDS = (): Record<string, string> => ({
   us: tx("usa"), uk: tx("unitedKingdom"), de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
   rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: tx("styleAwper"), knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
   wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: tx("hobbyWord.school"), work: tx("hobbyWord.work"), cars: tx("hobbyWord.cars"), music: tx("hobbyWord.music"), lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: tx("hobbyWord.sleep"), food: tx("hobbyWord.food"), girlfriend: tx("hisGirlfriend"), footy: tx("hobbyWord.footy"), metal: tx("hobbyWord.metal"),
+  ...Object.fromEntries(Object.values(HOBBY_GROUPS).flat().filter((id) => hasText(`people:hobbyWord.${id}`)).map((id) => [id, tx(`hobbyWord.${id}`)])),
 });
+
+/** Loner-Strike's hobbies by kind, for Bot people's Hobbies (people.ini lists the 16, then 2.0's in this
+ *  order); a host's own go under "Your own" */
+export const HOBBY_GROUPS: Record<string, string[]> = {
+  games: ["wc3", "wow", "halo", "starcraft", "diablo", "runescape", "gta", "pokemon", "finalfantasy", "zelda", "smash", "tonyhawk", "guitarhero", "sims", "maplestory", "emulators", "newgrounds", "neopets", "habbo", "retro"],
+  tabletop: ["mtg", "yugioh", "dnd", "warhammer", "chess"],
+  cs: ["awp", "lan", "cz", "source", "mapping", "surf", "hltv", "skins", "netcafe"],
+  sports: ["footy", "basketball", "nfl", "baseball", "hockey", "cricket", "rugby", "f1", "ufc", "tennis", "golf", "cycling", "swimming", "karate", "skatepark", "snowboarding", "surfing", "motocross", "karting", "paintball", "gym"],
+  outdoors: ["fishing", "hunting", "camping", "climbing", "gardening"],
+  music: ["music", "metal", "guitar", "drums", "rap", "djing", "punk", "karaoke"],
+  making: ["modding", "webdesign", "drawing", "photography", "writing", "modelkits", "tuning", "collecting", "hamradio"],
+  tech: ["overclocking", "linux", "irc", "limewire", "myspace"],
+  tv: ["anime", "animecon", "simpsons", "wrestling"],
+  jobs: ["work", "mall", "mcdonalds", "delivery", "nightshift", "mechanic", "construction", "trucking", "farming", "army"],
+  life: ["school", "college", "driving", "paperround", "girlfriend", "dating", "baby", "kids", "grandkids", "divorce", "church", "dog", "cat", "aquarium", "cars", "motorbike", "food", "cooking", "beer", "sleep", "poker"],
+  odd: ["falconry", "beekeeping", "juggling", "magictricks", "metaldetecting", "birdwatching"],
+};
+/** A hobby's own weights for some people ("region=uk:10 age=kid:0", people.ini's third field) in plain words:
+ *  "UK 10, kid 0" (a region the page has no word for by its code) */
+export const hobbyModsText = (mods?: string) =>
+  (mods ?? "")
+    .split(/\s+/)
+    .map((m) => /^(\w+)=(\w+):(\d+)$/.exec(m))
+    .filter((m): m is RegExpExecArray => !!m)
+    .map(([, , v, n]) => `${VALUE_WORDS()[v] ?? v.toUpperCase()} ${n}`);
+
+/** A hobby's group (HOBBY_GROUPS), "own" for a host's own */
+export const hobbyGroup = (id: string) => Object.keys(HOBBY_GROUPS).find((g) => HOBBY_GROUPS[g].includes(id)) ?? "own";
+export const hobbyGroupLabel = (g: string) => tx(`hobbyGroup.${g}`);
 
 export const STYLE_NOTES = (): Record<string, string> => ({
   rusher: tx("firstSpawnStraightEnemy"),

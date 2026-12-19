@@ -1,8 +1,8 @@
 // Bot people › Hobbies: what bots can be into (people.ini [hobbies]). Each bot has two, from its
 // name, and brings them up in chat now and then ({hobby}); a kind of person can fix one. Add, rename
-// and take out hobbies, set how common each is and whether only men or women are into it, and what
-// bots call each one in chat in every language they type in (the person's botchat-user.ini [_hobby]).
-// Taking one out first shows what names it.
+// and take out hobbies, set how common each is, and what bots call each one in chat in every language
+// they type in (the person's botchat-user.ini [_hobby]). Loner-Strike's are grouped by kind (words.ts
+// HOBBY_GROUPS), a host's own last. Taking one out first shows what names it.
 
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -12,10 +12,10 @@ import { errorText } from "../common/api";
 import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
 import { hobbyUses, hobbyWords, type Catalog, type Hobby, type HobbyEdits, type HobbyUses, type People, type Problem } from "./peopleApi";
-import { archLabel, hobbyId, hobbyLabel, TRAIT_WORDS, word } from "./words";
+import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, hobbyModsText, TRAIT_WORDS, word } from "./words";
 const tx = (k: string, v?: Vars) => tr(`hobbies.${k}`, v, "people");
 
-export const MAX_HOBBIES = 64;
+export const MAX_HOBBIES = 160;
 
 /** The hobby list the page edits: the file's, or Loner-Strike's 16 for a file without one */
 export const hobbyList = (people: People, catalog: Catalog): Hobby[] => people.hobbies ?? catalog.builtinHobbies ?? catalog.hobbies.map((id) => ({ id, weight: 10 }));
@@ -45,6 +45,7 @@ export function renameHobby(people: People, list: Hobby[], from: string, to: str
   };
 }
 
+/** Loner-Strike's 16 (catalog.shippedHobbies has all it ships; an older app answer only these) */
 const BUILTIN = ["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "metal"];
 
 /** The most a hobby's word can be, in bytes (gm_botchat's buffer; botchat.rs MAX_WORD) */
@@ -97,10 +98,13 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   const words = useQuery({ queryKey: ["tools", "people", "hobby-words", pick], queryFn: ({ signal }) => hobbyWords(pick, signal), enabled: !!en.data, retry: false });
   const shown = words.data && words.data.lang === pick ? words.data : null;
   const [newName, setNewName] = useState("");
+  const [find, setFind] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; to: string } | null>(null);
   const [removing, setRemoving] = useState<{ id: string; uses: HobbyUses | null; error?: string } | null>(null);
 
   const total = list.reduce((n, h) => n + h.weight, 0) || 1;
+  /** Loner-Strike's own: its chat lines name them, so a rename keeps the id */
+  const shipped = catalog.shippedHobbies ?? BUILTIN;
   /** what the person calls it in English, with what's not saved yet */
   const ownEn = (id: string) => {
     const e = [...edits.words].reverse().find((w) => w.lang === "en" && w.hobby === id);
@@ -109,6 +113,11 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   const label = (id: string) => hobbyLabel(id, { [id]: ownEn(id) ?? "" });
   /** what bots type for it in English chat: the person's word, else the id */
   const says = (id: string) => ownEn(id) || id;
+  // (by kind: Loner-Strike's in their groups, a host's own last, the list's order inside each; Find: by its
+  // name, what bots type or the group it's in)
+  const q = find.trim().toLowerCase();
+  const fits = (h: Hobby) => !q || [label(h.id), says(h.id), h.id, hobbyGroupLabel(hobbyGroup(h.id))].some((t) => t.toLowerCase().includes(q));
+  const groups = [...Object.keys(HOBBY_GROUPS), "own"].map((g) => ({ g, rows: list.filter((h) => hobbyGroup(h.id) === g && fits(h)) })).filter((x) => x.rows.length);
   const wordIn = (id: string) => {
     const e = [...edits.words].reverse().find((w) => w.lang === pick && w.hobby === id);
     return e ? e.word : (shown?.mine[id] ?? "");
@@ -143,7 +152,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
     if (nameProblem(n, id)) return;
     setRenaming(null);
     // (Loner-Strike's own keep their ids: its lines name them; only what bots call it changes)
-    if (BUILTIN.includes(id)) return onChange(people, setWord("en", id, n === id ? "" : n));
+    if (shipped.includes(id)) return onChange(people, setWord("en", id, n === id ? "" : n));
     const nid = hobbyId(n, taken.filter((x) => x !== id));
     let e: HobbyEdits = { ...edits, words: edits.words.map((w) => (w.hobby === id ? { ...w, hobby: nid } : w)) };
     // (renamed again before a save: still one rename, from the id in the file, so the chat lines follow)
@@ -204,74 +213,88 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         </label>
         <Info text={tx("wordsInfo")} />
         {words.isError && <span className="pp-warning">{errorText(words.error, tx("couldntReadWords"))}</span>}
+        <input type="search" className="search pp-hob-find" value={find} placeholder={tx("find")} aria-label={tx("find")} onChange={(e) => setFind(e.target.value)} />
       </div>
-      <ul className="pp-hob-list" aria-label={tx("listLabel")}>
-        {list.map((h) => {
-          const share = Math.min(100, (2 * h.weight * 100) / total);
-          const builtin = BUILTIN.includes(h.id);
-          const u = removing?.id === h.id ? removing : null;
-          return (
-            <li key={h.id} className="pp-hob-row">
-              <div className="pp-hob-name">
-                {renaming?.id === h.id ? (
-                  <span className="row pp-hob-rename">
-                    <input className="search" autoFocus value={renaming.to} maxLength={40} aria-label={tx("newNameFor", { name: label(h.id) })} onChange={(e) => setRenaming({ id: h.id, to: e.target.value })} onKeyDown={(e) => {
-                      if (e.key === "Escape") setRenaming(null);
-                      if (e.key === "Enter") rename(h.id, renaming.to);
-                    }} />
-                    <button type="button" className="btn small" disabled={!!nameProblem(renaming.to, h.id)} onClick={() => rename(h.id, renaming.to)}>
-                      {tx("rename")}
-                    </button>
-                    <button type="button" className="btn small" onClick={() => setRenaming(null)}>
-                      {tx("cancel")}
-                    </button>
-                    {nameProblem(renaming.to, h.id) && <span className="pp-warning">{nameProblem(renaming.to, h.id)}</span>}
-                    {builtin && <span className="muted pp-hob-note">{tx("builtinRename", { id: h.id })}</span>}
-                  </span>
-                ) : (
-                  <>
-                    <strong>{label(h.id)}</strong>
-                    <span className="muted pp-hob-id" title={tx("idInfo", { id: h.id })}>{tx("botsSay", { word: says(h.id) })}</span>
-                  </>
-                )}
-              </div>
-              <label className="pp-hob-common">
-                <span className="muted">{tx("howCommon")}</span>
-                <span className="pp-num">
-                  <input type="range" min={0} max={100} value={h.weight} aria-label={tx("howCommonFor", { name: label(h.id) })} onChange={(e) => setHobby(h.id, { weight: Number(e.target.value) })} />
-                  <NumInput className="search pp-numbox" min={0} max={100} whole value={h.weight} aria-label={tx("howCommonNumber", { name: label(h.id) })} onChange={(weight) => setHobby(h.id, { weight })} />
-                </span>
-                <span className="muted pp-hob-share">{h.weight === 0 ? tx("onlyFixed") : tx("aboutIn100", { n: fmtNumber(share, { maximumFractionDigits: share < 1 ? 1 : 0 }) })}</span>
-              </label>
-              {pick !== "en" && (
-                <label className="pp-hob-word">
-                  <span className="muted">{tx("callIt", { lang: fmtLanguage(pick) })}</span>
-                  <input className="search" value={wordIn(h.id)} maxLength={80} placeholder={shown?.shipped[h.id] ?? label(h.id)} aria-label={tx("callItFor", { name: label(h.id), lang: fmtLanguage(pick) })} aria-invalid={!!wordProblem(pick, wordIn(h.id))} onChange={(e) => onChange(people, setWord(pick, h.id, e.target.value))} />
-                  {wordProblem(pick, wordIn(h.id)) && <span className="pp-warning pp-hob-wordwarn">{wordProblem(pick, wordIn(h.id))}</span>}
-                </label>
-              )}
-              <span className="pp-hob-actions">
-                <button type="button" className="btn small" onClick={() => setRenaming({ id: h.id, to: builtin ? says(h.id) : label(h.id) })}>
-                  {tx("rename")}
-                </button>
-                <BusyButton className="btn small danger" busy={!!u && !u.uses && !u.error} busyLabel={tx("checking")} label={tx("remove")} disabled={list.length <= 2} onClick={() => askRemove(h.id)} />
-              </span>
-              {u && (u.uses || u.error) && (
-                <div className="pp-hob-remove" role="group" aria-label={tx("removeTitle", { name: label(h.id) })}>
-                  {u.error ? <p className="pp-warning">{u.error}</p> : <RemoveSheet name={label(h.id)} uses={u.uses!} />}
-                  <span className="row pp-hob-remove-actions">
-                    <button type="button" className="btn danger" onClick={() => remove(h.id)}>
-                      {tx("removeIt", { name: label(h.id) })}
-                    </button>
-                    <button type="button" className="btn" onClick={() => setRemoving(null)}>
-                      {tx("keepIt")}
-                    </button>
-                  </span>
+      {q && !groups.length && <p className="muted pp-hint">{tx("noMatch", { q: find.trim() })}</p>}
+      <ul className={`pp-hob-list${pick !== "en" ? " has-word" : ""}`} aria-label={tx("listLabel")}>
+        {groups.flatMap(({ g, rows }) => [
+          <li key={`group-${g}`} className="pp-hob-group">
+            <h3>{hobbyGroupLabel(g)}</h3>
+            <span className="muted pp-hob-colhead" aria-hidden="true">{tx("howCommon")}</span>
+            {pick !== "en" && <span className="muted pp-hob-colhead pp-hob-colword" aria-hidden="true">{tx("callIt", { lang: fmtLanguage(pick) })}</span>}
+          </li>,
+          ...rows.map((h) => {
+            const share = Math.min(100, (2 * h.weight * 100) / total);
+            const builtin = shipped.includes(h.id);
+            const u = removing?.id === h.id ? removing : null;
+            return (
+              <li key={h.id} className="pp-hob-row">
+                <div className="pp-hob-name">
+                  {renaming?.id === h.id ? (
+                    <span className="row pp-hob-rename">
+                      <input className="search" autoFocus value={renaming.to} maxLength={40} aria-label={tx("newNameFor", { name: label(h.id) })} onChange={(e) => setRenaming({ id: h.id, to: e.target.value })} onKeyDown={(e) => {
+                        if (e.key === "Escape") setRenaming(null);
+                        if (e.key === "Enter") rename(h.id, renaming.to);
+                      }} />
+                      <button type="button" className="btn small" disabled={!!nameProblem(renaming.to, h.id)} onClick={() => rename(h.id, renaming.to)}>
+                        {tx("rename")}
+                      </button>
+                      <button type="button" className="btn small" onClick={() => setRenaming(null)}>
+                        {tx("cancel")}
+                      </button>
+                      {nameProblem(renaming.to, h.id) && <span className="pp-warning">{nameProblem(renaming.to, h.id)}</span>}
+                      {builtin && <span className="muted pp-hob-note">{tx("builtinRename", { id: h.id })}</span>}
+                    </span>
+                  ) : (
+                    <>
+                      <strong>{label(h.id)}</strong>
+                      <span className="muted pp-hob-id" title={tx("idInfo", { id: h.id })}>{tx("botsSay", { word: says(h.id) })}</span>
+                    {hobbyModsText(h.mods).length > 0 && (
+                      <span className="muted pp-hob-mods" title={tx("modsInfo")}>
+                        {tx("modsFor", { list: hobbyModsText(h.mods).join(", ") })}
+                      </span>
+                    )}
+                    </>
+                  )}
                 </div>
-              )}
-            </li>
-          );
-        })}
+                <label className="pp-hob-common">
+                  <span className="muted pp-hob-commonlabel">{tx("howCommon")}</span>
+                  <span className="pp-num">
+                    <input type="range" min={0} max={100} value={h.weight} aria-label={tx("howCommonFor", { name: label(h.id) })} onChange={(e) => setHobby(h.id, { weight: Number(e.target.value) })} />
+                    <NumInput className="search pp-numbox" min={0} max={100} whole value={h.weight} aria-label={tx("howCommonNumber", { name: label(h.id) })} onChange={(weight) => setHobby(h.id, { weight })} />
+                  </span>
+                  <span className="muted pp-hob-share">{h.weight === 0 ? tx("onlyFixed") : tx("aboutIn100", { n: fmtNumber(share, { maximumFractionDigits: share < 1 ? 1 : 0 }) })}</span>
+                </label>
+                {pick !== "en" && (
+                  <label className="pp-hob-word">
+                    <span className="muted pp-hob-wordlabel">{tx("callIt", { lang: fmtLanguage(pick) })}</span>
+                    <input className="search" value={wordIn(h.id)} maxLength={80} placeholder={shown?.shipped[h.id] ?? label(h.id)} aria-label={tx("callItFor", { name: label(h.id), lang: fmtLanguage(pick) })} aria-invalid={!!wordProblem(pick, wordIn(h.id))} onChange={(e) => onChange(people, setWord(pick, h.id, e.target.value))} />
+                    {wordProblem(pick, wordIn(h.id)) && <span className="pp-warning pp-hob-wordwarn">{wordProblem(pick, wordIn(h.id))}</span>}
+                  </label>
+                )}
+                <span className="pp-hob-actions">
+                  <button type="button" className="btn small" onClick={() => setRenaming({ id: h.id, to: builtin ? says(h.id) : label(h.id) })}>
+                    {tx("rename")}
+                  </button>
+                  <BusyButton className="btn small danger" busy={!!u && !u.uses && !u.error} busyLabel={tx("checking")} label={tx("remove")} disabled={list.length <= 2} onClick={() => askRemove(h.id)} />
+                </span>
+                {u && (u.uses || u.error) && (
+                  <div className="pp-hob-remove" role="group" aria-label={tx("removeTitle", { name: label(h.id) })}>
+                    {u.error ? <p className="pp-warning">{u.error}</p> : <RemoveSheet name={label(h.id)} uses={u.uses!} />}
+                    <span className="row pp-hob-remove-actions">
+                      <button type="button" className="btn danger" onClick={() => remove(h.id)}>
+                        {tx("removeIt", { name: label(h.id) })}
+                      </button>
+                      <button type="button" className="btn" onClick={() => setRemoving(null)}>
+                        {tx("keepIt")}
+                      </button>
+                    </span>
+                  </div>
+                )}
+              </li>
+            );
+          }),
+        ])}
       </ul>
       <div className="row pp-add">
         <input className="search pp-newname" value={newName} maxLength={40} placeholder={tx("newHobbyShort")} aria-label={tx("newHobby")} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />

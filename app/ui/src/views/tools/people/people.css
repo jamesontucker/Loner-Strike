@@ -120,19 +120,38 @@
 .pp-hobbies { display: grid; gap: 10px; }
 .pp-hob-lang { gap: 8px; align-items: center; flex-wrap: wrap; }
 .pp-hob-langpick { display: inline-flex; gap: 8px; align-items: center; }
-.pp-hob-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-.pp-hob-row { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(220px, 1.6fr) auto; gap: 8px 16px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--bevel-lo); }
-.pp-hob-row:has(.pp-hob-word) { grid-template-columns: minmax(150px, 1.1fr) minmax(220px, 1.6fr) minmax(140px, 1fr) auto; }
-@media (max-width: 1100px) { .pp-hob-row, .pp-hob-row:has(.pp-hob-word) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-@media (max-width: 600px) { .pp-hob-row, .pp-hob-row:has(.pp-hob-word) { grid-template-columns: minmax(0, 1fr); } }
+/* one row a hobby, in groups by kind (a heading row each: its name, and "How common" over the sliders);
+   the rows share the list's columns (subgrid), so the sliders line up down the page */
+.pp-hob-list { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 16px; grid-template-columns: minmax(130px, 1fr) minmax(170px, 1.5fr) auto; }
+.pp-hob-list.has-word { grid-template-columns: minmax(130px, 1fr) minmax(170px, 1.5fr) minmax(140px, 1fr) auto; }
+@media (max-width: 1280px) { .pp-hob-list.has-word { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 600px) { .pp-hob-list, .pp-hob-list.has-word { grid-template-columns: minmax(0, 1fr); } }
+.pp-hob-row, .pp-hob-group { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; grid-template-columns: subgrid; gap: 6px 16px; align-items: center; }
+.pp-hob-row { padding: 6px 4px; border-bottom: 1px solid var(--bevel-lo); }
+.pp-hob-group { padding: 18px 4px 4px; border-bottom: 1px solid var(--bevel-lo); align-items: end; }
+.pp-hob-group:first-child { padding-top: 4px; }
+.pp-hob-group h3 { margin: 0; font-size: 15px; }
+.pp-hob-colhead { font-size: 13px; }
+/* (the heading row says "How common"; a row says it again only when the list is one column) */
+.pp-hob-commonlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pp-hob-wordlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 1280px) { .pp-hob-colword { display: none; } .pp-hob-wordlabel { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
+@media (max-width: 600px) { .pp-hob-colhead { display: none; } .pp-hob-commonlabel { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
 .pp-hob-name { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .pp-hob-id { font-size: 12px; }
+.pp-hob-mods { font-size: 11px; line-height: 1.3; }
+.pp-hob-find { flex: 0 1 220px; margin-left: auto; min-width: 140px; }
 .pp-hob-rename { flex-wrap: wrap; gap: 6px; }
 .pp-hob-rename .search { flex: 1 1 160px; width: auto; }
 .pp-hob-note { flex-basis: 100%; font-size: 12px; }
 .pp-hob-common, .pp-hob-word { display: grid; gap: 2px; font-size: 14px; min-width: 0; }
 .pp-hob-common .pp-num { display: flex; width: 100%; }
 .pp-hob-common input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.pp-hob-common .pp-num { gap: 6px; min-width: 0; }
+.pp-hob-common .pp-num .search { width: 58px; flex: none; }
+.pp-hob-common input[type="range"] { width: 0; }
+.pp-hob-row > * { min-width: 0; }
+.pp-hob-actions { justify-self: end; }
 .pp-hob-share { font-size: 12px; }
 .pp-hob-word .search { width: 100%; }
 .pp-hob-actions { display: inline-flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }

@@ -4,79 +4,19 @@
       "choices": true,
       "examples": [
         {
-          "arch": "anti_camper",
-          "name": "Crackle",
+          "arch": "average_joe",
+          "name": "Sparkles",
           "says": "brb, skateboarding time"
-        },
-        {
-          "arch": "girlfriend_guy",
-          "name": "marcel_se",
-          "says": "brb, skateboarding break"
-        },
-        {
-          "arch": "helpful_vet",
-          "name": "Polar",
-          "says": "brb, skateboarding time"
-        },
-        {
-          "arch": "blames_lag",
-          "name": "Wolf",
-          "says": "brb, skateboarding break"
         }
       ],
       "fit": [
         {
-          "arch": "anti_camper",
-          "hobbies": [
-            "awp",
-            "skate"
-          ],
-          "name": "Crackle",
-          "woman": false
-        },
-        {
-          "arch": "girlfriend_guy",
-          "hobbies": [
-            "girlfriend",
-            "skate"
-          ],
-          "name": "marcel_se",
-          "woman": false
-        },
-        {
-          "arch": "helpful_vet",
+          "arch": "average_joe",
           "hobbies": [
             "skate",
-            "wow"
+            "punk"
           ],
-          "name": "Polar",
-          "woman": false
-        },
-        {
-          "arch": "blames_lag",
-          "hobbies": [
-            "skate",
-            "cz"
-          ],
-          "name": "Wolf",
-          "woman": false
-        },
-        {
-          "arch": "joker",
-          "hobbies": [
-            "skate",
-            "halo"
-          ],
-          "name": "gecko007",
-          "woman": true
-        },
-        {
-          "arch": "salty",
-          "hobbies": [
-            "skate",
-            "cz"
-          ],
-          "name": "dst. Prune",
+          "name": "Sparkles",
           "woman": false
         }
       ],

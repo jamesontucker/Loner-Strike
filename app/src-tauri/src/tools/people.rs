@@ -62,7 +62,7 @@ pub const HOBBIES: [&str; 16] = ["wc3", "wow", "halo", "school", "work", "cars",
 pub const HOBBY_WEIGHT: u32 = 10;
 pub const HOBBY_MAX_WEIGHT: u32 = 100;
 /// gm_people's MAX_HOBBIES and an id's room (HOBBY_LEN - 1)
-pub const MAX_HOBBIES: usize = 64;
+pub const MAX_HOBBIES: usize = 160;
 pub const HOBBY_ID_LEN: usize = 15;
 
 /// A hobby ([hobbies] "id|how common"): what bots can be into, two each. Hobbies aren't for men or
@@ -73,11 +73,241 @@ pub struct Hobby {
     pub id: String,
     /// how common, 0-100 (10 is usual; 0: only a kind or a named bot that names it is into it)
     pub weight: u32,
+    /// how common for some people: "region=uk:12 age=kid:0" (trait=value:weight, the last that fits a bot
+    /// wins; gm_people hobby_w); empty: the weight for everyone
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub mods: String,
+}
+
+impl Hobby {
+    pub fn new(id: &str, weight: u32) -> Hobby {
+        Hobby { id: id.to_string(), weight, mods: String::new() }
+    }
 }
 
 /// The built-in 16 as a [hobbies] section has them.
 pub fn builtin_hobbies() -> Vec<Hobby> {
-    HOBBIES.iter().map(|id| Hobby { id: id.to_string(), weight: HOBBY_WEIGHT }).collect()
+    HOBBIES.iter().map(|id| Hobby::new(id, HOBBY_WEIGHT)).collect()
+}
+
+/// Loner-Strike's hobbies new in 2.0 and how common each is, after the 16 in the shipped people.ini.
+/// Their ids are what bots type in English chat ({hobby}), and Loner-Strike's chat lines name them. They
+/// aren't among the 16 places the hobby draws are made in, so each takes some bots, as a host's own would;
+/// setup adds them once to a people.ini the person changed (add_new_hobbies).
+/// How common some of the 16 are for some people in the shipped list (their weight stays 10)
+pub const SHIPPED_16_MODS: [(&str, &str); 4] = [
+    ("school", "age=kid:14 age=teen:14 age=adult:2"),
+    ("work", "age=teen:4 age=adult:14 age=old:12"),
+    ("girlfriend", "age=teen:12 age=old:3"),
+    ("footy", "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16"),
+];
+
+pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
+    ("starcraft", 6, "region=kr:16"),
+    ("diablo", 6, ""),
+    ("runescape", 4, "age=kid:10 age=teen:8 age=adult:2 age=old:0"),
+    ("gta", 6, "age=kid:4"),
+    ("pokemon", 3, "age=kid:14 age=teen:5 age=adult:2 age=old:0"),
+    ("mapping", 4, ""),
+    ("surf", 5, "age=old:1"),
+    ("hltv", 5, ""),
+    ("skins", 4, "age=old:1"),
+    ("skatepark", 4, "age=kid:6 age=teen:10 age=adult:3 age=old:0"),
+    ("snowboarding", 3, "region=se:6 region=fi:5 age=old:0"),
+    ("basketball", 4, "region=us:8 region=lt:14 region=gr:6 region=ph:14"),
+    ("nfl", 2, "region=us:12"),
+    ("hockey", 2, "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4"),
+    ("paintball", 3, "age=old:1"),
+    ("gym", 4, "age=adult:7 age=kid:1"),
+    ("guitar", 6, ""),
+    ("rap", 5, "region=us:8 age=old:1"),
+    ("djing", 2, "region=nl:5 region=de:4 age=teen:3 age=adult:4 age=kid:0"),
+    ("punk", 5, "age=teen:7 age=old:1"),
+    ("overclocking", 5, ""),
+    ("linux", 2, "region=fi:6 region=de:5 age=kid:0"),
+    ("irc", 5, "region=fi:8 region=se:7"),
+    ("limewire", 5, "age=old:1"),
+    ("anime", 4, "region=jp:14 region=kr:6 region=ph:8 age=old:1"),
+    ("simpsons", 6, ""),
+    ("wrestling", 3, "region=us:6 age=kid:8 age=teen:6"),
+    ("fishing", 2, "region=fi:5 region=se:5 age=old:12"),
+    ("poker", 3, "age=adult:5 age=kid:0"),
+    ("cooking", 3, ""),
+    ("mall", 2, "age=teen:8 age=adult:3 age=kid:0"),
+    ("college", 3, "age=teen:7 age=adult:6 age=kid:0 age=old:0"),
+    ("army", 1, "age=adult:3 age=kid:0"),
+    ("dog", 5, ""),
+    ("cricket", 1, "region=uk:10 region=au:12"),
+    ("rugby", 1, "region=uk:7 region=au:8 region=fr:6"),
+    ("baseball", 2, "region=us:9 region=jp:14 region=kr:10 region=tw:10"),
+    ("golf", 2, "age=adult:3 age=old:12 age=kid:0"),
+    ("cycling", 2, "region=nl:10 region=dk:8 region=fr:5"),
+    ("ufc", 3, "region=us:6 region=br:8 age=kid:1"),
+    ("tennis", 2, ""),
+    ("swimming", 2, "age=kid:5"),
+    ("climbing", 2, ""),
+    ("hunting", 2, "region=us:5 region=fi:5 region=se:4 age=kid:0"),
+    ("camping", 2, ""),
+    ("motocross", 2, "age=teen:4"),
+    ("karting", 1, "age=kid:3 age=teen:3"),
+    ("surfing", 1, "region=au:8 region=br:5 region=us:3"),
+    ("f1", 2, "region=de:6 region=fi:6 region=it:6 region=es:5 region=uk:4 region=br:5 region=us:1"),
+    ("karate", 2, "age=kid:7 age=teen:3 age=adult:1 age=old:0"),
+    ("warhammer", 2, "region=uk:6"),
+    ("mtg", 3, ""),
+    ("dnd", 2, ""),
+    ("finalfantasy", 3, "region=jp:6"),
+    ("zelda", 3, ""),
+    ("smash", 3, "age=kid:5 age=teen:5 age=old:0"),
+    ("tonyhawk", 3, "age=kid:5 age=teen:6 age=old:0"),
+    ("guitarhero", 3, "age=teen:5"),
+    ("newgrounds", 3, "age=kid:6 age=teen:6 age=adult:1 age=old:0"),
+    ("myspace", 3, "age=kid:2 age=teen:8 age=adult:3 age=old:0"),
+    ("emulators", 2, ""),
+    ("yugioh", 2, "age=kid:10 age=teen:3 age=adult:0 age=old:0"),
+    ("neopets", 1, "age=kid:8 age=teen:3 age=adult:0 age=old:0"),
+    ("habbo", 1, "region=fi:6 age=kid:4 age=teen:5 age=adult:0 age=old:0"),
+    ("sims", 2, ""),
+    ("maplestory", 1, "age=kid:5 age=teen:4 region=kr:10 region=tw:8 region=cn:6 region=jp:5 age=old:0"),
+    ("retro", 2, "age=adult:3 age=old:12 age=kid:0"),
+    ("chess", 2, "region=ru:6 region=ua:6 age=old:4"),
+    ("modding", 3, "age=kid:1"),
+    ("tuning", 2, "age=teen:4 age=adult:3"),
+    ("photography", 2, ""),
+    ("drawing", 3, "age=kid:5"),
+    ("writing", 2, ""),
+    ("hamradio", 1, "age=old:5 age=kid:0"),
+    ("modelkits", 1, "age=old:3"),
+    ("webdesign", 2, ""),
+    ("collecting", 2, ""),
+    ("drums", 3, ""),
+    ("karaoke", 1, "region=jp:8 region=kr:8 region=ph:12"),
+    ("farming", 2, "region=pl:5 region=ua:5 region=ro:5 age=kid:1"),
+    ("nightshift", 2, "age=adult:5 age=kid:0 age=teen:1"),
+    ("mechanic", 2, "age=adult:4 age=kid:0"),
+    ("mcdonalds", 2, "age=teen:6 age=adult:2 age=kid:0 age=old:0"),
+    ("delivery", 1, "age=teen:4 age=adult:2 age=kid:0"),
+    ("construction", 2, "age=adult:4 age=kid:0"),
+    ("trucking", 1, "age=adult:2 age=old:3 age=kid:0 age=teen:0"),
+    ("baby", 1, "age=adult:5 age=kid:0 age=teen:0"),
+    ("dating", 3, "age=teen:5 age=adult:3 age=kid:0"),
+    ("divorce", 1, "age=adult:2 age=old:3 age=kid:0 age=teen:0"),
+    ("church", 2, "region=us:4 region=pl:5 region=br:4 region=ph:6"),
+    ("cat", 4, ""),
+    ("aquarium", 1, ""),
+    ("gardening", 1, "age=old:8"),
+    ("motorbike", 2, "age=adult:3 age=kid:0"),
+    ("netcafe", 2, "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6"),
+    ("animecon", 1, "region=us:2 age=teen:2 age=kid:0"),
+    ("kids", 2, "age=adult:5 age=old:2 age=kid:0 age=teen:0"),
+    ("beer", 3, "age=adult:5 region=de:7 region=cz:8 region=uk:6 age=kid:0 age=teen:1"),
+    ("paperround", 1, "age=kid:4 age=teen:3 age=adult:0 age=old:0"),
+    ("driving", 2, "age=teen:8 age=kid:0 age=old:0"),
+    ("grandkids", 1, "age=old:12 age=kid:0 age=teen:0 age=adult:0"),
+    ("falconry", 1, ""),
+    ("beekeeping", 1, ""),
+    ("juggling", 1, ""),
+    ("magictricks", 1, ""),
+    ("metaldetecting", 1, ""),
+    ("birdwatching", 1, "age=old:3"),
+];
+
+/// Every hobby Loner-Strike ships, as its people.ini lists them: the 16, then MORE_HOBBIES. Its chat
+/// lines name these ids, so Bot people's rename keeps the id and changes only what bots type.
+pub fn shipped_hobbies() -> Vec<Hobby> {
+    let mut out = builtin_hobbies();
+    for h in out.iter_mut() {
+        if let Some((_, m)) = SHIPPED_16_MODS.iter().find(|(id, _)| *id == h.id) {
+            h.mods = m.to_string();
+        }
+    }
+    out.extend(MORE_HOBBIES.iter().map(|(id, w, m)| Hobby { id: id.to_string(), weight: *w, mods: m.to_string() }));
+    out
+}
+
+/// Whether a line is a section heading as gm_people reads it ("[bH]Leek|-|..." is a person, not one)
+fn heading(t: &str) -> Option<&str> {
+    if t.starts_with('[') && !t.contains('|') {
+        t[1..].split(']').next()
+    } else {
+        None
+    }
+}
+
+/// A person's own people.ini (one setup keeps, putting the new version beside it) with Loner-Strike's
+/// hobbies it was never offered added: `shipped` is this version's people.ini, `offered` the ids an earlier
+/// setup offered (a hobby they took out stays out). A [hobbies] list gets them after its last line, up to
+/// the 64 the game reads; a file without one (the game's 16) gets a list after [weights]: the 16 as the
+/// game had them, then the new ones. Everything else in the file stays as it is. None: nothing to add.
+pub fn add_new_hobbies(text: &str, shipped: &str, offered: &[String]) -> Option<String> {
+    let nl = if text.contains("\r\n") { "\r\n" } else { "\n" };
+    let mut ship: Vec<Hobby> = Vec::new();
+    let mut on = false;
+    for line in shipped.lines() {
+        let t = line.trim();
+        if let Some(name) = heading(t) {
+            on = name.eq_ignore_ascii_case("hobbies");
+        } else if on && !t.is_empty() && !t.starts_with(';') {
+            let h = parse_hobby(t);
+            if hobby_id_ok(&h.id) && !ship.iter().any(|x| x.id == h.id) {
+                ship.push(h);
+            }
+        }
+    }
+    let mut lines: Vec<String> = text.split('\n').map(|l| l.strip_suffix('\r').unwrap_or(l).to_string()).collect();
+    let ends = text.ends_with('\n');
+    if ends {
+        lines.pop();
+    }
+    let heads: Vec<(usize, String)> = lines.iter().enumerate().filter_map(|(i, l)| heading(l.trim()).map(|n| (i, n.to_ascii_lowercase()))).collect();
+    let fresh = |have: &[String]| -> Vec<&Hobby> { ship.iter().filter(|h| !have.contains(&h.id) && !offered.contains(&h.id)).collect() };
+    if let Some(k) = heads.iter().position(|(_, n)| n == "hobbies") {
+        let start = heads[k].0;
+        let end = heads.get(k + 1).map_or(lines.len(), |h| h.0);
+        let mut have = Vec::new();
+        let mut last = start;
+        for (i, l) in lines.iter().enumerate().take(end).skip(start + 1) {
+            let t = l.trim();
+            if !t.is_empty() && !t.starts_with(';') {
+                have.push(parse_hobby(t).id.to_ascii_lowercase());
+                last = i;
+            }
+        }
+        let room = MAX_HOBBIES.saturating_sub(have.len());
+        let add: Vec<String> = fresh(&have).into_iter().take(room).map(hobby_line).collect();
+        if add.is_empty() {
+            return None;
+        }
+        lines.splice(last + 1..last + 1, add);
+    } else {
+        let have: Vec<String> = HOBBIES.iter().map(|s| s.to_string()).collect();
+        let add = fresh(&have);
+        if add.is_empty() {
+            return None;
+        }
+        let mut sec = vec!["[hobbies]".to_string()];
+        // (the 16 as this version ships them: the same weights the game used, and their own for some people)
+        sec.extend(HOBBIES.iter().map(|id| ship.iter().find(|h| h.id == *id).cloned().unwrap_or_else(|| Hobby::new(id, HOBBY_WEIGHT))).map(|h| hobby_line(&h)));
+        sec.extend(add.into_iter().map(hobby_line));
+        // (after [weights], before the section that follows it; at the end without one)
+        let at = heads.iter().position(|(_, n)| n == "weights").and_then(|k| heads.get(k + 1)).map_or(lines.len(), |h| h.0);
+        if at == lines.len() {
+            if lines.last().is_some_and(|l| !l.trim().is_empty()) {
+                sec.insert(0, String::new());
+            }
+        } else {
+            sec.push(String::new());
+            if at > 0 && !lines[at - 1].trim().is_empty() {
+                sec.insert(0, String::new());
+            }
+        }
+        lines.splice(at..at, sec);
+    }
+    let mut out = lines.join(nl);
+    if ends {
+        out.push_str(nl);
+    }
+    Some(out)
 }
 
 /// Whether an id is one gm_people reads (read_hobby): a letter, then letters, digits or _, 15 at most.
@@ -95,7 +325,7 @@ pub fn game_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
         if out.len() >= MAX_HOBBIES || !hobby_id_ok(&id) || out.iter().any(|x| x.id == id) {
             continue;
         }
-        out.push(Hobby { id, weight: h.weight.min(HOBBY_MAX_WEIGHT) });
+        out.push(Hobby { id, weight: h.weight.min(HOBBY_MAX_WEIGHT), mods: h.mods.clone() });
     }
     if out.iter().filter(|h| h.weight > 0).count() < 2 {
         return builtin_hobbies();
@@ -115,7 +345,7 @@ pub fn known_hobbies(list: Option<&[Hobby]>) -> Vec<Hobby> {
     let mut out = game_hobbies(list);
     for id in HOBBIES {
         if !out.iter().any(|h| h.id == id) {
-            out.push(Hobby { id: id.to_string(), weight: 0 });
+            out.push(Hobby::new(id, 0));
         }
     }
     out
@@ -377,11 +607,32 @@ fn parse_hobby(t: &str) -> Hobby {
         "" => HOBBY_WEIGHT,
         w => w.parse::<i64>().unwrap_or(0).clamp(0, HOBBY_MAX_WEIGHT as i64) as u32,
     };
-    Hobby { id: f[0].to_string(), weight }
+    // (a third field with trait=value:weight words; an older file's "man", "woman" or "-" has no =)
+    let mods = f.get(2).filter(|m| m.contains('=')).map(|m| m.split_whitespace().collect::<Vec<_>>().join(" ")).unwrap_or_default();
+    Hobby { id: f[0].to_string(), weight, mods }
 }
 
 fn hobby_line(h: &Hobby) -> String {
-    format!("{}|{}", h.id, h.weight)
+    if h.mods.is_empty() {
+        format!("{}|{}", h.id, h.weight)
+    } else {
+        format!("{}|{}|{}", h.id, h.weight, h.mods)
+    }
+}
+
+/// A hobby's trait=value:weight words as gm_people reads them (read_hobby: 8 at most, a word it can't read
+/// skipped): (trait, value, weight)
+fn hobby_mods(mods: &str) -> Vec<(usize, usize, i32)> {
+    mods.split_whitespace()
+        .filter_map(|w| {
+            let (pair, n) = w.split_once(':')?;
+            let (k, v) = pair.split_once('=')?;
+            let t = trait_index(&k.to_ascii_lowercase())?;
+            let v = value_index(Some(t), v, &[])?;
+            Some((t, v, n.trim().parse::<i64>().unwrap_or(0).clamp(0, HOBBY_MAX_WEIGHT as i64) as i32))
+        })
+        .take(8)
+        .collect()
 }
 
 /// The hobby ids the game reads from a file's text (its [hobbies], wherever it is), before the rest:
@@ -982,6 +1233,12 @@ pub struct HobbyTable {
     builtin: Vec<i32>,
     of: [i32; 16],
     base: i32,
+    /// each one's id as a number (name_seed: its extra draw's tickets)
+    idh: Vec<i32>,
+    /// each one's weights for some people (hobby_mods), and who is being worked out (gm_people g_HobbyCtx;
+    /// None: the plain weights)
+    mods: Vec<Vec<(usize, usize, i32)>>,
+    ctx: std::cell::Cell<Option<[usize; 10]>>,
 }
 
 /// hobby_hash: 16 bits from the name for one purpose (two steps of its random sequence)
@@ -991,9 +1248,27 @@ fn hobby_hash(seed: i32, salt: i32) -> i32 {
     next_rand(&mut r) & 0xFFFF
 }
 
+/// hobby_mix / hobby_ticket: a number for one ticket of a hobby's extra draw, from the name (seed), the
+/// draw (slot), the hobby's id (idh: name_seed of it) and which of its tickets (j); 31 bits
+fn hobby_mix(x: u32) -> u32 {
+    let x = (x ^ (x >> 16)).wrapping_mul(0x045D_9F3B);
+    let x = (x ^ (x >> 16)).wrapping_mul(0x045D_9F3B);
+    x ^ (x >> 16)
+}
+
+/// gm_people's HOBBY_KEEP_ID: the tickets for keeping the bot's own hobby ("KEEP")
+const HOBBY_KEEP_ID: i32 = 1262830928;
+
+fn hobby_ticket(seed: i32, slot: i32, idh: i32, j: i32) -> i32 {
+    let x = hobby_mix((seed ^ idh) as u32 ^ ((slot + 1) as u32).wrapping_mul(0x27D4_EB2F));
+    (hobby_mix(x ^ (j as u32).wrapping_mul(0x9E37_79B1)) & 0x7FFF_FFFF) as i32
+}
+
 impl HobbyTable {
     pub fn new(hobbies: Vec<Hobby>) -> HobbyTable {
-        let mut t = HobbyTable { builtin: vec![-1; hobbies.len()], of: [-1; 16], base: 0, hobbies };
+        let idh = hobbies.iter().map(|h| name_seed(&h.id)).collect();
+        let mods = hobbies.iter().map(|h| hobby_mods(&h.mods)).collect();
+        let mut t = HobbyTable { builtin: vec![-1; hobbies.len()], of: [-1; 16], base: 0, idh, mods, ctx: Default::default(), hobbies };
         for (i, h) in t.hobbies.iter().enumerate() {
             if let Some(b) = HOBBIES.iter().position(|x| *x == h.id) {
                 t.builtin[i] = b as i32;
@@ -1015,8 +1290,21 @@ impl HobbyTable {
         }
         t
     }
+    /// hobby_w: how common for the one being worked out (the last of its own weights that fits them)
     fn w(&self, i: usize) -> i32 {
-        self.hobbies[i].weight as i32
+        let mut w = self.hobbies[i].weight as i32;
+        if let Some(c) = self.ctx.get() {
+            for &(t, v, n) in &self.mods[i] {
+                if c[t] == v {
+                    w = n;
+                }
+            }
+        }
+        w
+    }
+    /// Whether any hobby has its own weights for some people (gm_people g_HobbyAnyMods)
+    pub fn any_mods(&self) -> bool {
+        self.mods.iter().any(|m| !m.is_empty())
     }
     fn extra_of(&self, i: usize) -> i32 {
         if self.builtin[i] < 0 { self.w(i) } else { (self.w(i) - self.base).max(0) }
@@ -1029,14 +1317,23 @@ impl HobbyTable {
         if total <= 0 {
             return 0;
         }
-        if extra > 0 && hobby_hash(seed, 0x6B1D2E31 + slot) * total < extra * 65536 {
-            let mut r = hobby_hash(seed, 0x7C2E3F42 + slot) * extra / 65536;
+        if extra > 0 {
+            // (one draw of tickets: the bot's own hobby holds as many as all the rest of the weight, each extra
+            // hobby as many as its extra weight; the lowest wins, so an edit only moves draws to or from the hobby
+            // it changed)
+            let mut low = (0..total - extra).map(|j| hobby_ticket(seed, slot, HOBBY_KEEP_ID, j)).min().unwrap_or(i32::MAX);
+            let mut best = None;
             for i in 0..n {
-                let w = self.extra_of(i);
-                if r < w {
-                    return i;
+                for j in 0..self.extra_of(i) {
+                    let t = hobby_ticket(seed, slot, self.idh[i], j);
+                    if t < low {
+                        low = t;
+                        best = Some(i);
+                    }
                 }
-                r -= w;
+            }
+            if let Some(i) = best {
+                return i;
             }
         }
         let h = if (0..16).contains(&anchor) { self.of[anchor as usize] } else { -1 };
@@ -1291,15 +1588,44 @@ pub fn who_is(p: &People, hints: &[(String, bool)], pct: u32, name: &str) -> Opt
         if let Some(aim) = f.aim {
             traits[6] = if aim < 50 { 0 } else if aim < 65 { 1 } else if aim < 78 { 2 } else { 3 };
         }
+        for t in &f.traits {
+            if let Some((Some(i), v)) = t.index(&ids) {
+                traits[i] = v;
+            }
+        }
+    }
+    // (gm_people hobbies_for: hobbies with their own weights for some people, the same draws again for who
+    // they turned out to be; a pair that never goes together moves a hobby)
+    if ht.any_mods() {
+        ht.ctx.set(Some(traits));
+        hob[0] = if arch_hobby >= 0 { arch_hobby } else { ht.from(seed, old0, 0) as i32 };
+        hob[1] = ht.from(seed, old1, 1) as i32;
+        if hob[1] == hob[0] {
+            hob[1] = ht.other(seed, hob[0] as usize) as i32;
+        }
+        for _ in 0..12 {
+            let has = |t: usize, v: usize| if t == HOBBY_T { hob[0] == v as i32 || hob[1] == v as i32 } else { traits[t] == v };
+            let Some(&(ta, va, tb, vb)) = r.conflicts.iter().find(|&&(ta, va, tb, vb)| has(ta, va) && has(tb, vb)) else { break };
+            if ta != HOBBY_T && tb != HOBBY_T {
+                break;
+            }
+            let hv = if ta == HOBBY_T { va } else { vb } as i32;
+            let h = if hob[0] == hv && arch_hobby < 0 { 0 } else { 1 };
+            hob[h] = ht.step(hob[h] as usize) as i32;
+            if hob[h] == hob[1 - h] {
+                hob[h] = ht.step(hob[h] as usize) as i32;
+            }
+        }
+        ht.ctx.set(None);
+    }
+    if let Some(f) = fix {
         let mut hobbies = 0;
         for t in &f.traits {
-            match t.index(&ids) {
-                Some((Some(i), v)) => traits[i] = v,
-                Some((None, v)) if hobbies < 2 => {
+            if let Some((None, v)) = t.index(&ids) {
+                if hobbies < 2 {
                     hob[hobbies] = v as i32;
                     hobbies += 1;
                 }
-                _ => {}
             }
         }
         if hob[0] == hob[1] && hobbies < 2 {
@@ -1510,6 +1836,8 @@ fn catalog(p: &People) -> Value {
         // (the file's hobbies as the game reads them; Loner-Strike's own, for a file without any)
         "hobbies": hobby_ids(p),
         "builtinHobbies": builtin_hobbies(),
+        // (every hobby Loner-Strike's chat lines name: a rename keeps the id)
+        "shippedHobbies": shipped_hobbies().into_iter().map(|h| h.id).collect::<Vec<_>>(),
         "letters": LETTERS.chars().zip(LETTER_DESC.iter()).map(|(l, d)| json!({"letter": l.to_string(), "desc": d})).collect::<Vec<_>>(),
     })
 }
@@ -2626,19 +2954,163 @@ mod tests {
     }
 
     /// people.ini without its [hobbies] (every file before 2.0)
+    /// The shipped people.ini with the list as it was before 2.0: the 16 at 10, and no pairs naming the new ones
+    fn old16(ship: &str) -> String {
+        let a = ship.find("[hobbies]\n").unwrap() + "[hobbies]\n".len();
+        let b = a + ship[a..].find("\n\n").unwrap() + 1;
+        let mut t = format!("{}{}{}", &ship[..a], HOBBIES.iter().map(|h| format!("{h}|10\n")).collect::<String>(), &ship[b..]);
+        for (id, _, _) in MORE_HOBBIES {
+            t = t.replace(&format!("age=kid hobby={id}\n"), "");
+        }
+        t
+    }
+
     fn without_hobbies(text: &str) -> String {
         let a = text.find("[hobbies]\n").unwrap();
         let b = a + text[a..].find("\n\n").unwrap() + 2;
         format!("{}{}", &text[..a], &text[b..])
     }
 
+    /// 2.0's hobbies: the shipped people.ini lists the 16 then MORE_HOBBIES, each with chat lines, ids the game
+    /// reads (and bots type), at most 64 in all, the kids kept out of the grown-up ones
+    #[test]
+    fn shipped_hobbies_are_the_files_and_each_has_lines() {
+        let text = real("people.ini");
+        let p = parse(&text).people;
+        assert_eq!(p.hobbies, Some(shipped_hobbies()));
+        assert_eq!(game_hobbies(p.hobbies.as_deref()), shipped_hobbies(), "the game reads every one");
+        assert!(shipped_hobbies().len() <= MAX_HOBBIES);
+        let chat: String = ["botchat-social.ini", "botchat-replies.ini", "botchat-context.ini", "botchat-lobby.ini", "botchat-play.ini"].iter().map(|f| real(f)).collect();
+        for (id, w, _) in MORE_HOBBIES {
+            assert!(hobby_id_ok(id) && (1..=10).contains(&w), "{id}");
+            let n = chat.lines().filter(|l| l.split('|').next().unwrap_or("").split_whitespace().any(|c| c == format!("hobby={id}"))).count();
+            assert!(n >= 9, "{id}: {n} lines");
+        }
+        // every regular has two different hobbies; about half the draws keep their pre-2.0 hobby, the rest go to
+        // the new ones, each about as often as its weight says
+        let sixteen = parse(&old16(&text)).people;
+        let (ids, old_ids) = (known_hobby_ids(&p), known_hobby_ids(&sixteen));
+        let (mut kept, mut both, mut count) = (0usize, 0usize, std::collections::BTreeMap::<String, usize>::new());
+        for n in &names(&real("regular_names.ini")) {
+            let (_, _, h) = who(&p, n).unwrap();
+            let (_, _, b) = who(&sixteen, n).unwrap();
+            assert_ne!(h[0], h[1], "{n}");
+            for k in 0..2 {
+                *count.entry(ids[h[k]].clone()).or_default() += 1;
+                kept += (ids[h[k]] == old_ids[b[k]]) as usize;
+                both += 1;
+            }
+        }
+        assert!(kept * 100 > both * 20 && kept * 100 < both * 60, "kept {kept} of {both}");
+        // a host making one more common (gym 6 -> 12) only moves draws to it: every other draw stays
+        let mut more = p.clone();
+        more.hobbies.as_mut().unwrap().iter_mut().find(|h| h.id == "gym").unwrap().weight = 8;
+        let (t0, t1) = (HobbyTable::new(game_hobbies(p.hobbies.as_deref())), HobbyTable::new(game_hobbies(more.hobbies.as_deref())));
+        let gym = ids.iter().position(|x| x == "gym").unwrap();
+        let (mut moved, mut draws) = (0, 0);
+        for n in &names(&real("regular_names.ini")) {
+            let seed = name_seed(&bare_name(n));
+            for anchor in 0..16 {
+                for slot in 0..2 {
+                    let (a, b) = (t0.from(seed, anchor, slot), t1.from(seed, anchor, slot));
+                    draws += 1;
+                    if a != b {
+                        moved += 1;
+                        assert_eq!(b, gym, "{n} {anchor} {slot}: {} -> {}", ids[a], ids[b]);
+                    }
+                }
+            }
+        }
+        assert!(moved > 0 && moved * 100 < draws * 5, "moved {moved} of {draws}");
+        // (gm_people's selftest checks the same ticket)
+        assert_eq!(hobby_ticket(12345, 0, name_seed("skate"), 3), 964448552);
+        for (id, _, _) in MORE_HOBBIES {
+            assert!(count.get(id).copied().unwrap_or(0) > 0, "{id}: {count:?}");
+        }
+        // (kids never get the grown-up ones: their own weight 0 for age=kid, not a never-together pair, which
+        // would roll the kid's age again)
+        let hobbies = p.hobbies.clone().unwrap();
+        for id in ["college", "army", "mall", "poker", "djing", "beer", "divorce", "baby", "nightshift", "golf"] {
+            let h = hobbies.iter().find(|h| h.id == id).unwrap();
+            assert!(hobby_mods(&h.mods).contains(&(5, 0, 0)), "{id}: {}", h.mods);
+        }
+        // every hobby's own weights are words the game reads (8 at most, trait=value:weight)
+        for h in &hobbies {
+            let n = h.mods.split_whitespace().count();
+            assert!(n <= 8 && h.mods.split_whitespace().all(|w| w.contains('=') && w.contains(':')), "{}: {}", h.id, h.mods);
+        }
+        // a kid is never into college, an old-timer is into golf far more than a kid is
+        let hints = name_hints(&parse(&text));
+        let ids2 = known_hobby_ids(&p);
+        let (mut kid_college, mut old_golf, mut olds, mut kid_golf, mut kids) = (0, 0, 0, 0, 0);
+        for n in &names(&real("regular_names.ini")) {
+            let (_, t, h, _) = who_is(&p, &hints, 10, n).unwrap();
+            let into = |id: &str| ids2[h[0]] == id || ids2[h[1]] == id;
+            if t[5] == 0 {
+                kids += 1;
+                kid_college += into("college") as usize;
+                kid_golf += into("golf") as usize;
+            }
+            if t[5] == 3 {
+                olds += 1;
+                old_golf += into("golf") as usize;
+            }
+        }
+        assert!(kids > 20 && olds > 20 && kid_college == 0 && kid_golf == 0 && old_golf * kids > kid_golf * olds && old_golf > 0, "kids {kids} college {kid_college}, olds {olds} golf {old_golf}");
+    }
+
+    /// Setup and a people.ini the person changed: Loner-Strike's new hobbies join their list once, after
+    /// their own lines; one they take out isn't put back; a file without a list gets one (the 16 as the
+    /// game had them, then the new ones); nothing else in the file changes, line ends included
+    #[test]
+    fn new_hobbies_join_a_changed_file_once() {
+        let ship = real("people.ini");
+        let sixteen: Vec<String> = HOBBIES.iter().map(|s| s.to_string()).collect();
+        // a 2.0 list of theirs: wow more common, metal out, their own skate
+        let mine = ship.replace("wow|10\n", "wow|30\n").replace("metal|10\n", "skate|20\n").replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], "");
+        assert!(!mine.contains("starcraft|") && mine.contains("skate|20\n\n[conflicts]"), "{}", &mine[..2400]);
+        let out = add_new_hobbies(&mine, &ship, &sixteen).unwrap();
+        let p = parse(&out).people;
+        let ids: Vec<String> = p.hobbies.clone().unwrap().into_iter().map(|h| h.id).collect();
+        assert_eq!(&ids[..16], &["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "skate"]);
+        assert_eq!(ids.len(), 16 + MORE_HOBBIES.len());
+        assert!(!ids.contains(&"metal".to_string()), "one they took out stays out");
+        assert!(out.contains("wow|30\nhalo|10\n") && out.contains("skate|20\nstarcraft|6|region=kr:16\ndiablo|6\n") && out.contains("birdwatching|1|age=old:3\n\n[conflicts]"));
+        assert_eq!(out.replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], ""), mine, "nothing else changes");
+        // offered once: the next setup adds nothing, and one they took out since stays out
+        let offered: Vec<String> = shipped_hobbies().into_iter().map(|h| h.id).collect();
+        assert_eq!(add_new_hobbies(&out, &ship, &offered), None);
+        assert_eq!(add_new_hobbies(&out.replace("gym|4|age=adult:7 age=kid:1\n", ""), &ship, &offered), None);
+        // a file without [hobbies] (1.x, or never changed there): the 16 at 10 after [weights], then the new
+        let old = without_hobbies(&ship);
+        let out2 = add_new_hobbies(&old, &ship, &sixteen).unwrap();
+        assert_eq!(parse(&out2).people.hobbies, Some(shipped_hobbies()));
+        assert!(out2.contains("style|14 22 14 18 6 6 3 4 3 6 3\n\n[hobbies]\nwc3|10\n") && out2.contains("birdwatching|1|age=old:3\n\n[conflicts]"), "{}", &out2[..2400]);
+        assert_eq!(out2, ship, "the same list as a fresh install");
+        // CRLF stays CRLF; a [bH]Leek|-|... person line isn't a heading
+        let crlf = mine.replace('\n', "\r\n");
+        let out3 = add_new_hobbies(&crlf, &ship, &sixteen).unwrap();
+        assert!(!out3.replace("\r\n", "").contains('\n') && out3.contains("skate|20\r\nstarcraft|6|region=kr:16\r\n"));
+        let with_person = format!("{mine}\n[people]\n[bH]Leek|-|hobby=wow\n");
+        assert!(add_new_hobbies(&with_person, &ship, &sixteen).unwrap().ends_with("[people]\n[bH]Leek|-|hobby=wow\n"));
+        // the game's 64 at most
+        let full: String = (0..100).map(|i| format!("own{i}|5\n")).collect();
+        let crowded = format!("[hobbies]\n{full}[conflicts]\n");
+        let out4 = add_new_hobbies(&crowded, &ship, &sixteen).unwrap();
+        assert_eq!(parse(&out4).people.hobbies.unwrap().len(), MAX_HOBBIES);
+    }
+
     #[test]
     fn hobbies_round_trip_and_older_files_keep_working() {
         let text = real("people.ini");
         let doc = parse(&text);
-        assert_eq!(doc.people.hobbies, Some(builtin_hobbies()));
+        assert_eq!(doc.people.hobbies, Some(shipped_hobbies()));
         assert_eq!(doc.write(&doc.people), text);
-        let old = without_hobbies(&text);
+        // (a file from before 2.0: no list, and no pairs naming 2.0's hobbies, which it doesn't know)
+        let mut old = without_hobbies(&text);
+        for (id, _, _) in MORE_HOBBIES {
+            old = old.replace(&format!("age=kid hobby={id}\n"), "");
+        }
         assert!(!old.contains("\n[hobbies]\n") && old.contains("\n[conflicts]\n"));
         let d = parse(&old);
         assert_eq!(d.people.hobbies, None);
@@ -2653,11 +3125,12 @@ mod tests {
         assert_eq!(parse(&out).people, p);
         // a file saved before hobbies stopped being for men or women (U-038): its "|man", "|woman" and
         // "|-" are read past, every hobby is kept, and the next save writes them without
-        let older = text.replace("wc3|10\n", "wc3|10|-\n").replace("girlfriend|10\n", "girlfriend|10|man\n").replace("metal|10\n", "metal|10|woman\nknitting|25|woman\n");
+        let older = text.replace("wc3|10\n", "wc3|10|-\n").replace("girlfriend|10|age=teen:12 age=old:3\n", "girlfriend|10|man\n").replace("metal|10\n", "metal|10|woman\nknitting|25|woman\n");
         assert!(older.contains("girlfriend|10|man\n") && older.contains("knitting|25|woman\n"));
         let d3 = parse(&older);
-        let mut want = builtin_hobbies();
-        want.push(Hobby { id: "knitting".into(), weight: 25 });
+        let mut want = shipped_hobbies();
+        want.iter_mut().find(|h| h.id == "girlfriend").unwrap().mods.clear();
+        want.insert(16, Hobby::new("knitting", 25));
         assert_eq!(d3.people.hobbies, Some(want));
         assert!(check(&d3.people).iter().all(|x| !x.error), "{:?}", check(&d3.people));
         let again = d3.write(&d3.people);
@@ -2669,7 +3142,9 @@ mod tests {
 
     #[test]
     fn everyone_keeps_the_hobbies_their_names_gave_them() {
-        let text = real("people.ini");
+        // (the list as it was before 2.0's new ones: the 16)
+        let text = old16(&real("people.ini"));
+        assert_eq!(parse(&text).people.hobbies, Some(builtin_hobbies()));
         let names = names(&real("regular_names.ini"));
         for t in [text.clone(), without_hobbies(&text), text.replace("|10|", "|3|")] {
             let p = parse(&t).people;
@@ -2689,9 +3164,9 @@ mod tests {
         let list = p.hobbies.as_mut().unwrap();
         list.retain(|h| h.id != "metal");
         list.iter_mut().find(|h| h.id == "wow").unwrap().weight = 20;
-        list.push(Hobby { id: "skate".into(), weight: 20 });
-        list.push(Hobby { id: "knitting".into(), weight: 10 });
-        list.push(Hobby { id: "never".into(), weight: 0 });
+        list.push(Hobby::new("skate", 20));
+        list.push(Hobby::new("knitting", 10));
+        list.push(Hobby::new("never", 0));
         // (as the page does when one is taken out: the metalhead kind rolls its hobbies now)
         for a in p.archetypes.iter_mut() {
             a.fixed.retain(|f| !(f.key == "hobby" && f.value == "metal"));
@@ -2769,16 +3244,17 @@ mod tests {
         let base = parse(&real("people.ini")).people;
         let mut p = base.clone();
         let list = p.hobbies.as_mut().unwrap();
-        list.push(Hobby { id: "Bad Id".into(), weight: 5 });
-        list.push(Hobby { id: "wc3".into(), weight: 5 });
-        list.push(Hobby { id: "loud".into(), weight: 101 });
+        list.push(Hobby::new("Bad Id", 5));
+        list.push(Hobby::new("wc3", 5));
+        list.push(Hobby::new("loud", 101));
         let errs: Vec<String> = check(&p).into_iter().filter(|x| x.error).map(|x| x.at).collect();
-        for want in ["hobby:16", "hobby:17", "hobby:18"] {
-            assert!(errs.iter().any(|e| e == want), "{want} in {errs:?}");
+        let n = shipped_hobbies().len();
+        for want in [format!("hobby:{n}"), format!("hobby:{}", n + 1), format!("hobby:{}", n + 2)] {
+            assert!(errs.iter().any(|e| *e == want), "{want} in {errs:?}");
         }
         // fewer than two to roll
         let mut q = base.clone();
-        q.hobbies = Some(vec![Hobby { id: "one".into(), weight: 5 }, Hobby { id: "two".into(), weight: 0 }]);
+        q.hobbies = Some(vec![Hobby::new("one", 5), Hobby::new("two", 0)]);
         assert!(check(&q).iter().any(|x| x.error && x.at == "hobbies"));
         // wow taken out while kinds, a pair and a named bot name it
         let mut r = base.clone();

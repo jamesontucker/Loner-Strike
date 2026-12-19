@@ -273,13 +273,13 @@ test("Hobbies: add, set how common, name it in German, then save", async ({ page
   const posts: Post[] = [];
   const errors = await openHobbies(page, posts);
   const rows = page.locator(".pp-hob-row");
-  await expect(rows).toHaveCount(17);
+  await expect(rows).toHaveCount(124);
   await expect(rows.filter({ hasText: "skateboarding" })).toContainText("bots type “skateboarding”");
   await shots(page, "hobbies");
   // a new one: its id from the name, what bots type the name
   await page.getByRole("textbox", { name: "Add a hobby (its English name, like skateboarding)" }).fill("magic cards");
   await page.getByRole("button", { name: "Add", exact: true }).click();
-  await expect(rows).toHaveCount(18);
+  await expect(rows).toHaveCount(125);
   const magic = rows.filter({ hasText: "magic cards" });
   await magic.getByRole("spinbutton", { name: "How common magic cards is, as a number" }).fill("25");
   // (hobbies are anyone's: no "Who's into it" choice, U-038)

@@ -33,7 +33,7 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 | skill | 0 newbie, 1 average, 2 good, 3 ex-clan |
 | region | us, uk, de, se, pl, ru, br, fr, nl, es, au, fi, dk |
 | role | 0 regular, 1 drifter, 2 admin-wannabe, 3 clan member, 4 afk-er |
-| hobby | two of people.ini's `[hobbies]` (Loner-Strike's 16: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal; see Hobbies below) |
+| hobby | two of people.ini's `[hobbies]` (Loner-Strike's 16: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal; and 2.0's 34, from starcraft to dog; see Hobbies below) |
 
 Plus a man or a woman: not rolled with the rest but from the name's own number against the
 Bots page's Men / Women slider (`gm_women`, the percent who are women, 10 by default), so a bot is
@@ -195,6 +195,18 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   decides who is a woman (with `[names]` for a name that says so), and hobbies are rolled without regard to it. A file written before
   this has a third field (`|man`, `|woman`, `|-`): it's read past, the hobby is kept, and the app's next
   save writes the line without it.
+- **Loner-Strike's 50.** The 16, all at 10, then 2.0's 34, each a different kind of 2003-2008 pub
+  player, at 2-7 (tools/people.rs MORE_HOBBIES; they add up to what the 16 do, so a draw keeps its old
+  hobby about half the time): games (starcraft, diablo, runescape, gta, pokemon), Counter-Strike
+  (mapping, surf, hltv, skins), sports (skatepark, snowboarding, basketball, nfl, hockey, paintball, gym),
+  music (guitar, rap, djing, punk), computers (overclocking, linux, irc, limewire), TV (anime, simpsons,
+  wrestling) and life (fishing, poker, cooking, mall, college, army, dog). Each id is what bots type in
+  English chat, and each has about ten English lines (greet, leave, idle, r_idle, smalltalk,
+  r_irl_upto, r_irl_plans, some afk_back, late_night and tilt). `age=kid` never goes with college, army,
+  mall, poker or djing. Setup adds the ones a person's changed people.ini was never offered to its list
+  (after their own lines; a file without a list gets one: the 16, then these), once: the install
+  record's `hobbies_offered` keeps what was offered, so one they take out stays out (setup::core,
+  people::add_new_hobbies). They aren't among the 16 the game keeps knowing when a list leaves them out.
 - **Loner-Strike's 16 stay known.** One a list leaves out is kept after it at how common 0: never rolled,
   but a named bot, a Career player (people_fixed.ini) or a bot friend written into it keeps it, and chat
   lines about it still find it. A host's own hobby taken out is gone for them too: set it to 0 instead.
@@ -206,7 +218,10 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   `hobby_from` turns a draw into one of the list's hobbies. With the shipped list (the 16, all equally
   common) every bot is into exactly what it was. With a host's own list, in the shares the weights say:
   the "extra" (their own hobbies, and how much more common than the usual weight some built-in ones
-  are) takes some bots, the same ones as more is added (raising one keeps everyone already into it); a
+  are) takes some bots, the same ones as more is added (raising one keeps everyone already into it). Which
+  extra hobby: each holds as many tickets as its extra weight, each a number from the name and the hobby's id
+  (hobby_ticket), and the lowest wins, so an edit only moves draws to or from the hobby it changed (raising
+  gym 6 to 12 on the shipped 50 moves about 2% of draws, all to gym); a
   built-in hobby made less common than usual or taken out lets some or all of its bots go to the
   others. Everyone else keeps theirs. Nothing about hobbies is in nVault (only a name's kind is), so a
   changed list takes effect for every bot at the next map. The app's `who` (tools/people.rs) repeats it
@@ -219,7 +234,8 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   isn't a word). AI Conversation's card says the English word.
 - **Bot people › Hobbies** edits it: the list with each hobby's name (what bots type in English), how
   common (and about how many in 100 bots are into it),
-  Rename (Loner-Strike's 16 keep their ids, which its lines name: only what bots type changes; a host's
+  grouped by kind (Loner-Strike's in their groups, a host's own last, under "Your own"),
+  Rename (Loner-Strike's hobbies keep their ids, which its lines name: only what bots type changes; a host's
   own hobby gets a new id, and kinds, pairs, named bots, their chat lines and words follow), Remove (first
   shows what names it: kinds and named bots, which then roll another; pairs, which go; Loner-Strike's
   lines about it per language and their own, never said while it's gone; their words, which go; Career
@@ -232,7 +248,7 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   last save and what that save changed in the chat files (a file Bot chat changed since only gets its
   hobby ids back).
 - Routes: GET /api/tools/people (people.hobbies: the section or null; catalog.hobbies as the game reads
-  it, catalog.builtinHobbies; hobbyWords: their English words), POST /save takes `words [{lang, hobby, word}]`,
+  it, catalog.builtinHobbies, catalog.shippedHobbies: every one Loner-Strike ships; hobbyWords: their English words), POST /save takes `words [{lang, hobby, word}]`,
   `renamedHobbies [[from, to]]` and `removedHobbies [ids]`, GET /hobby-words?lang=, POST /hobby-uses {id,
   people?}. `gm_people_selftest` checks the list (none, the shipped one, a host's own, too few) and that
   every bot keeps its hobbies with the 16.
