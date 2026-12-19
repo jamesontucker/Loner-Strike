@@ -3,6 +3,22 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## f14r11 (first install, install-r57) results, 00:11-06:09 + reruns
+- cargo (gn13again) 2405 / 5 known + 2 botchat -> fixed (chatlabels, 12/0); MCP cov/questions/night 0. selftests gm_botchat 1462/0, people 25/0;
+  mltest: de/ru get English for the 3 en-only gm_scrim keys, only a missing key shows ML_NOTFOUND. Plugins 0 fail, tsc 0.
+- Chromium: fake 1068 / 12 deck (known); deck, walk 75, site 26; bots.config 990 / 12 deck + server-bot-voices x11 and server-sections "old ways
+  in" at small (pass 25/25 alone: order/load flake); botchat, bot-unsaved, creator-tools, r4b15, global-look, onboarding, sexpick green; left-out
+  Class Studio at small: the test ("+ New" in the header there) -> lofix-120 3a0682342 (4/4); editor sweep 149 / 0.
+- WebKit reds (Chromium versions pass; to fix for the second install): play-pickers.spec.ts:59 "Bot style...", winbench-c13-editor.spec.ts:82
+  B-W2 (not the sheet fade: my wait is there), bots-tabs.spec.ts:141 Try it (webkit-tryit-120), career-feel.spec.ts:113 (test-fixes-120);
+  flaky in the full WebKit fake run only: bots-tabs:115, career-hint:34, play-page:67. left-out WebKit 2/2.
+- Practice r11p: rethrow/back ok, weapon modes clean, no refusals. Death -> restart (harness: the stand-in isn't "joined", so ClientKill/kill do
+  nothing; sf_kill now Ham_TakeDamage): Retakes death 06:23:00 -> Round_Start 06:23:03 (3 s); Executes from a map load had bot_quota 14-19 and
+  an endless round (known until session-fixes-120) and no restart within 16 s. practice-ux's agent measured ~2.7 s on its own server.
+- Nights dust2 / co-op / coach / inferno 0, HLREG same. Voice gate g12 (r8): Rnog12 1 silent order -> Rnog12b rerun 0 silent (said 10 / typed 1);
+  Mg12 said 1 / typed 10, Bog12 4 / 7 (said share lower than g11: botvoice-cut agent on it, voice-share-120). The card's other user in g12: the
+  owner's installed app (llama-server, tts-vk, intent-vk since 18:28; tester running), no other agent.
+
 ## Second-install brain: **ls-120r11b 710a4dc6** = ls-120r11 bd37d148 + ls-120util 86b2e967 (place names via BotChatter's list) + e67a34f7 (nav place
 directory keeps its slots: without BotChatter.db PlaceDirectory::Load dropped unknown names and shifted later places, mirage read backwards). r10b and
 r11 skipped (both have it). Linux cs-r11.so 3ad8de0e...0594fe (GLIBC 2.7, README says 710a4dc6). Windows: rgchain builds r9 then r11b (restarted).
