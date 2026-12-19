@@ -1162,6 +1162,22 @@
       "aiAgentWantsWritePlace_other": "An AI agent wants to write {{count}} place names into {{map}}'s nav (the bots' map). The old nav is kept in History. Allow it?"
     }
   },
+  "micspam": {
+    "already": "That one is on the soundboard already.",
+    "badKind": "A clip is music or a sound.",
+    "badUpload": "The file didn't arrive whole. Try again.",
+    "empty": "{{file}} is empty.",
+    "encodeFailed": "{{file}} couldn't be made into voice chat sound ({{reason}}).",
+    "full": "The soundboard has {{max}} clips already. Remove one first.",
+    "nameEmpty": "Type a name for the clip.",
+    "noSound": "{{file}} has no sound in it.",
+    "noTrack": "That track isn't on the Sounds page any more.",
+    "notThere": "That clip isn't on the soundboard.",
+    "silent": "{{file}} is silent (or too quiet to hear).",
+    "tooBig": "{{file}} is bigger than {{mb}} MB. Use a smaller file.",
+    "unreadable": "{{file}} couldn't be read as {{kind}} ({{reason}}). It may be damaged, or not really {{kind}}.",
+    "unsupported": "{{file}} isn't a sound file the soundboard takes. Use MP3, WAV, Ogg or FLAC."
+  },
   "modevote": {
     "couldntReadTheList": "Couldn't read the list.",
     "couldntResetTheList": "Couldn't reset the list ({{reason}}).",
