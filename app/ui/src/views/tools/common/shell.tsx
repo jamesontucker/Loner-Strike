@@ -94,7 +94,10 @@ export function openAddress(focus: string, exact = false) {
     } else if (exact) t.openReplay(null);
   } else if (TOOLS.some((x) => x.id === what)) {
     // "<tool>:<map>@x,y,z": the map, and a spot to look at; no map asked for: the last one
-    const b = a.arg || exact ? a : parseAddress(lastAddress(what) ?? what);
+    // (a report a tool was left on is a moment, not a place: coming back to the tool later opens
+    // its page, not a month-old report that looks like the run just made; the Map simulator)
+    const last = parseAddress(lastAddress(what) ?? what);
+    const b = a.arg || exact ? a : last.arg.startsWith("report:") ? parseAddress(what) : last;
     settle(b.map ? `${what}:${b.map}` : what);
     t.setTool(what);
     useTools.setState({ arg: b.map || null });

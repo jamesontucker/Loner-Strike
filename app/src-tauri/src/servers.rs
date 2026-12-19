@@ -1294,8 +1294,10 @@ fn settings_filter(rel: &Path) -> bool {
         // every server made from one had the same faces)
         | "regulars.ini" | "lastmap_people.txt"
     );
-    // (the player's own plugins: their lists come with their files, plugins::carry)
-    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg" | "my_plugins.json" | crate::pluginpack::LIST)
+    // (the player's own plugins: their lists come with their files, plugins::carry; the marker
+    // that keeps gm_simrec to Career nights in the player's own game is that game's alone: a
+    // server, or the map simulator's hidden one, with it records nothing)
+    !matches!(name.as_str(), "status.json" | "friends.cfg" | "reunion.cfg" | "my_plugins.json" | crate::pluginpack::LIST | crate::career::RECORDER_MARK)
         && !crate::gamesecrets::is_secret(&name)
         && !history
         && !name.ends_with(".log")
@@ -7149,6 +7151,8 @@ mod tests {
             assert!(!settings_filter(Path::new(f)), "{f}");
         }
         assert!(settings_filter(Path::new("gags.txt")) && settings_filter(Path::new("favorites.txt")));
+        // (your game's Career-only recorder marker: a server made from it records the map simulator's runs)
+        assert!(!settings_filter(Path::new("simrec_career.ini")));
     }
 
     #[test]

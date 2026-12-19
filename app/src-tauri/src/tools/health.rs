@@ -112,7 +112,8 @@ pub struct Finding {
     pub text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub spot: Option<Spot>,
-    /// "engine": a crash or engine error line; the page offers "It's fine" to put it away
+    /// "engine": a crash or engine error line; the page offers "It's fine" to put it away.
+    /// "ended": the run ended early (the page says so in its banner instead)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub kind: Option<String>,
 }
@@ -805,7 +806,7 @@ pub fn findings(r: &Report) -> Vec<Finding> {
     let mut warn = Vec::new();
     let say = |v: &mut Vec<Finding>, level: &str, text: String, spot: Option<Spot>| v.push(Finding { level: level.into(), text, spot, kind: None });
     if let Some(why) = &r.ended_early {
-        say(&mut bad, "bad", format!("The check ended early: {why}"), None);
+        bad.push(Finding { level: "bad".into(), text: format!("The check ended early: {why}"), spot: None, kind: Some("ended".into()) });
     }
     if let Some(l) = r.fatal.first() {
         bad.push(Finding { level: "bad".into(), text: engine_finding(l, cfg!(windows)), spot: None, kind: Some("engine".into()) });
@@ -879,6 +880,51 @@ pub fn findings(r: &Report) -> Vec<Finding> {
         out.push(Finding { level: "good".into(), text: format!("No problems found. Bots played{fought}{used} and rarely got stuck or fell."), spot: None, kind: None });
     }
     out
+}
+
+/// Why a saved run didn't finish (None: it played its time). A run whose hidden server closed
+/// partway still has a report from what was recorded before; the page says plainly that the
+/// run failed and that what it shows is partial, and offers Run again.
+pub fn failure(r: &Report) -> Option<crate::i18n::Msg> {
+    let early = r.ended_early.as_deref()?;
+    let time = duration(r.seconds);
+    Some(match r.fatal.first() {
+        Some(line) => crate::i18n::Msg::new("tools.health.runCrashed", "The hidden server crashed after {{time}} of play, so the run stopped early. It said: “{{line}}”").arg("time", time).arg("line", line),
+        None if early.contains("didn't come up") => crate::i18n::Msg::new("tools.health.runNeverUp", "The hidden server didn't come up within 4 minutes, so the run stopped early."),
+        None => crate::i18n::Msg::new("tools.health.runClosed", "The hidden server closed by itself after {{time}} of play, so the run stopped early.").arg("time", time),
+    })
+}
+
+/// Reports made before 1.0.0's final build (2026-11-15) read the hidden server's whole console,
+/// a first start that couldn't reach Steam and was started again included, so a run that then
+/// played its full time said "The server crashed". Steam can only fail as the server starts:
+/// with the run played to the end, the line was the retried start's (the cause, a missing
+/// steam_appid.txt in a new server folder, is fixed in servers::hlds_command). The line goes and
+/// the findings are worked out again.
+pub fn without_retried_steam(r: &mut Report) {
+    if r.ended_early.is_some() || r.fatal.is_empty() || !r.fatal.iter().all(|l| l.contains("Unable to initialize Steam")) {
+        return;
+    }
+    r.fatal.clear();
+    r.findings = findings(r);
+    r.verdict = verdict(&r.findings);
+}
+
+/// A saved report as the page and the MCP tools get it: an old retried start's Steam line put
+/// right (without_retried_steam), and `failed` (+ `failed_key`, `failed_args`) when the run
+/// didn't finish.
+fn shown(mut r: Report) -> Value {
+    without_retried_steam(&mut r);
+    // (older reports: the ended-early line without its kind; the page shows it as the banner)
+    for f in r.findings.iter_mut().filter(|f| f.kind.is_none() && f.text.starts_with("The check ended early")) {
+        f.kind = Some("ended".into());
+    }
+    let fail = failure(&r);
+    let mut v = serde_json::to_value(&r).unwrap_or_default();
+    if let Some(m) = fail {
+        m.put(&mut v, "failed");
+    }
+    v
 }
 
 /// Notes against the other maps of the same mode checked on this computer (or all fighting
@@ -1389,6 +1435,7 @@ fn copy_filter(rel: &Path) -> bool {
         || name.ends_with(".part")
         || name.ends_with(".tmp")
         || matches!(name.as_str(), "lstrace.csv" | "panel_rcon.txt" | "panel_rcon.ini" | "status.json" | "friends.cfg" | "health.cfg")
+        || name == crate::career::RECORDER_MARK
         || crate::gamesecrets::is_old_copy(&name))
 }
 
@@ -2152,6 +2199,11 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
     }
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
     update(|r| r.detail = "Getting the recorder ready".into());
+    // the marker that keeps gm_simrec to Career nights belongs to the player's own game: in the
+    // hidden server (copied with your game's mode settings, or from a server made from your game
+    // before servers::settings_filter left it out) the recorder recorded nothing, and the run
+    // ended "Nothing was recorded" (the owner's PC, 2026-12-18)
+    let _ = std::fs::remove_file(gdir.join("addons/amxmodx/data/gamemodes").join(crate::career::RECORDER_MARK));
     ensure_recorder(&install, &gdir.join("addons/amxmodx"), &p.src.name)?;
     // the weapon balance test: the custom weapon (and what it needs, its files and logic) from
     // this computer's game, as the hidden server's own block
@@ -2792,11 +2844,18 @@ fn options(st: &Shared, map: &str) -> Result<Value, String> {
 }
 
 fn summary(r: &Report) -> Value {
-    json!({
+    let mut r = r.clone();
+    without_retried_steam(&mut r);
+    let mut v = json!({
         "id": r.id, "map": r.map, "mode": r.mode, "modeName": r.mode_name, "when": r.when, "minutes": r.minutes,
         "bots": r.bots_wanted, "verdict": r.verdict, "headline": r.findings.first().map(|f| f.text.clone()).unwrap_or_default(),
         "problems": r.findings.iter().filter(|f| f.level != "good").count(),
-    })
+    });
+    // (a run that didn't finish says so in the list, not as one more problem with the map)
+    if let Some(m) = failure(&r) {
+        m.put(&mut v, "failed");
+    }
+    v
 }
 
 fn valid_id(id: &str) -> bool {
@@ -2961,7 +3020,7 @@ async fn api_report(UrlPath(id): UrlPath<String>) -> Response {
         let p = reports_dir().join(format!("{id}.json"));
         let b = std::fs::read(&p).map_err(|_| crate::i18n::Msg::new("tools.health.reportIsntHereMore", "That report isn't here any more.").en())?;
         let r: Report = serde_json::from_slice(&b).map_err(|_| crate::i18n::Msg::new("tools.health.thatReportCouldntBeRead", "That report couldn't be read.").en())?;
-        Ok(json!({"report": r}))
+        Ok(json!({"report": shown(r)}))
     })
     .await
 }
@@ -3046,6 +3105,57 @@ mod tests {
         let e = f.iter().find(|f| f.text.contains("engine error")).expect("the engine finding");
         assert_eq!(e.kind.as_deref(), Some("engine"));
         assert!(f.iter().filter(|f| !f.text.contains("engine error")).all(|f| f.kind.is_none()));
+    }
+
+    /// The owner's report of 2026-11-15 (1.0.0 draft on Windows): the first start couldn't reach
+    /// Steam, the second played the full 2 minutes, and the whole console was read.
+    #[test]
+    fn an_old_retried_steam_start_isnt_a_crash_or_a_failed_run() {
+        let steam = "FATAL ERROR (shutting down): Unable to initialize Steam.";
+        let mut r = Report {
+            map: "de_dust2".into(), mode: "classic".into(), minutes: 2, bots_wanted: 12, bots_seen: 12, seconds: 121.38, bot_minutes: 16.1, kills: 9, kills_per_bot_min: 0.56,
+            fatal: vec![steam.into()], knowledge: "loaded".into(), ..Default::default()
+        };
+        r.findings = vec![Finding { level: "bad".into(), text: format!("The server crashed or hit an engine error: \u{201c}{steam}\u{201d}"), spot: None, kind: None }];
+        r.verdict = "bad".into();
+        assert!(failure(&r).is_none(), "it played its full time");
+        let v = shown(r.clone());
+        assert!(v.get("failed").is_none());
+        assert_eq!(v["fatal"], json!([]));
+        assert!(v["findings"].as_array().unwrap().iter().all(|f| !f["text"].as_str().unwrap().contains("crashed")), "{v}");
+        assert_ne!(v["verdict"], "bad");
+        let s = summary(&r);
+        assert!(!s["headline"].as_str().unwrap().contains("crashed") && s.get("failed").is_none(), "{s}");
+        // a Steam line with any other engine line, or a run that ended early, is kept as it was
+        let mut other = r.clone();
+        other.fatal.push("Host_Error: x".into());
+        without_retried_steam(&mut other);
+        assert_eq!(other.fatal.len(), 2);
+    }
+
+    #[test]
+    fn a_run_whose_server_crashed_says_it_failed_and_why() {
+        let mut r = Report { minutes: 5, bots_wanted: 12, bots_seen: 12, seconds: 121.0, bot_minutes: 20.0, fatal: vec!["Host_Error: PF_precache_model_I: Model 'models/x.mdl' failed to precache".into()], ended_early: Some("the server closed by itself before the time was up.".into()), ..Default::default() };
+        r.findings = findings(&r);
+        r.verdict = verdict(&r.findings);
+        let m = failure(&r).expect("failed");
+        assert_eq!(m.en(), "The hidden server crashed after 2 min 1 s of play, so the run stopped early. It said: \u{201c}Host_Error: PF_precache_model_I: Model 'models/x.mdl' failed to precache\u{201d}");
+        let v = shown(r.clone());
+        assert_eq!(v["failed"], json!(m.en()));
+        assert_eq!(v["failed_key"], "tools.health.runCrashed");
+        assert_eq!(v["failed_args"]["time"], "2 min 1 s");
+        // the ended-early finding is marked (the page shows it as the banner, not one more problem)
+        assert!(v["findings"].as_array().unwrap().iter().any(|f| f["kind"] == "ended"), "{v}");
+        let s = summary(&r);
+        assert_eq!(s["failed"], json!(m.en()));
+        // closed with no engine line, and an older report's ended-early finding without its kind
+        let mut c = Report { seconds: 75.0, minutes: 5, ended_early: Some("the server closed by itself before the time was up.".into()), ..Default::default() };
+        c.findings = vec![Finding { level: "bad".into(), text: "The check ended early: the server closed by itself before the time was up.".into(), spot: None, kind: None }];
+        assert_eq!(failure(&c).unwrap().en(), "The hidden server closed by itself after 1 min 15 s of play, so the run stopped early.");
+        assert_eq!(shown(c)["findings"][0]["kind"], "ended");
+        // a run that played its time hasn't failed, even with an engine line in it
+        let ok = Report { seconds: 300.0, minutes: 5, fatal: vec!["Host_Error: y".into()], ..Default::default() };
+        assert!(failure(&ok).is_none());
     }
 
     // the other hidden servers (Studio Test run, the nav learner, the map knowledge builder) share
@@ -3470,6 +3580,8 @@ Host_Error: PF_precache_model_I: Model 'models/barrel.mdl' failed to precache\n"
         assert!(!ok("cstrike/logs/L1112000.log"));
         assert!(!ok("cstrike/addons/amxmodx/logs/error.log"));
         assert!(!ok("cstrike/addons/amxmodx/data/simrec/de_dust2_1.csv"));
+        // (your game's Career-only recorder marker: with it the recorder records nothing)
+        assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/simrec_career.ini"));
         assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.txt") && !ok("cstrike/addons/amxmodx/data/gamemodes/panel_rcon.ini"));
         assert!(!ok("cstrike/addons/amxmodx/data/gamemodes/status.json"));
         assert!(!ok("qconsole.log"));

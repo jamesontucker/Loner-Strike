@@ -13,7 +13,7 @@ import { MapCombo } from "../common/MapCombo";
 import { navBadges } from "./mapBadges";
 import type { ToolProps } from "../registry";
 import { useReportAddress } from "../common/address";
-import { useToolCrumbs } from "../common/shell";
+import { openAddress, useToolCrumbs } from "../common/shell";
 import {
   healthOptions,
   healthProgress,
@@ -91,7 +91,17 @@ export default function HealthCheck({ maps }: ToolProps) {
     if (run.phase === "done" && run.report) setOpen(run.report);
   }, [run, active, qc]);
 
-  if (open) return <ReportView id={open} onBack={() => setOpen(null)} />;
+  if (open)
+    return (
+      <ReportView
+        id={open}
+        onBack={() => setOpen(null)}
+        onStarted={() => {
+          void progress.refetch();
+          setOpen(null);
+        }}
+      />
+    );
 
   return (
     <div className="tl-page health-page">
@@ -123,9 +133,19 @@ export default function HealthCheck({ maps }: ToolProps) {
   );
 }
 
-function Verdict({ v }: { v: Report["verdict"] }) {
+function Verdict({ v, failed }: { v: Report["verdict"]; failed?: boolean }) {
+  if (failed) return <span className="health-verdict bad">{tx("didntFinish")}</span>;
   const text = v === "good" ? tx("looksFine") : v === "warn" ? tx("worthLook") : tx("problems");
   return <span className={`health-verdict ${v}`}>{text}</span>;
+}
+
+/** On each part of a report from a run that didn't finish: what's there is only what was recorded. */
+function Partial() {
+  return (
+    <span className="health-partial" title={tx("partialTitle")}>
+      {tx("partial")}
+    </span>
+  );
 }
 
 function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
@@ -138,8 +158,8 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
             <Trans t={tx} k="botsMin" vars={{ mode: modeName({ id: r.mode, name: r.modeName }), count: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
-        <span className="health-row-head">{r.headline}</span>
-        <Verdict v={r.verdict} />
+        <span className="health-row-head">{r.failed ? serverText(r, "failed") : r.headline}</span>
+        <Verdict v={r.verdict} failed={!!r.failed} />
       </button>
     </li>
   );
@@ -397,10 +417,11 @@ function SpotList({ title, spots, map, what, recording }: { title: string; spots
 const KNOWLEDGE = (): Record<string, string> => ({ loaded: tx("loaded"), rebuilt: tx("didntFit"), none: tx("notLoaded") });
 const pct = (v: number | null | undefined) => (v == null ? "—" : fmtNumber(v / 100, { style: "percent", minimumFractionDigits: v < 10 ? 1 : 0, maximumFractionDigits: v < 10 ? 1 : 0 }));
 
-function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
+function ReportView({ id, onBack, onStarted }: { id: string; onBack: () => void; onStarted: () => void }) {
   const toast = useToast();
   const q = useQuery({ queryKey: ["tools", "health", "report", id], queryFn: () => healthReport(id) });
   const [replaying, setReplaying] = useState(false);
+  const [again, setAgain] = useState(false);
   const [dismissed, setDismissed] = useState<string[]>(dismissedIds);
   const dismiss = (rid: string) => {
     const next = [...dismissed.filter((x) => x !== rid), rid].slice(-200);
@@ -411,8 +432,9 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
       /* (private window: hidden for now only) */
     }
   };
-  useReportAddress("health", `health:report:${id}`);
   const reportMap = q.data?.report?.map;
+  // (coming back to the Map simulator later opens it on this map, not on this old report)
+  useReportAddress("health", `health:report:${id}`, reportMap ? `health:${reportMap}` : "health");
   useToolCrumbs("health", reportMap ? [{ label: reportMap, address: `health:${reportMap}`, title: tx("simulateAgain", { reportMap }) }, { label: tx("report") }] : [{ label: tx("report") }]);
   if (q.isPending) return <Skeleton rows={6} />;
   const r = q.data?.report;
@@ -435,13 +457,39 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
     useNav.getState().go("tools", `replay:${rid}`);
   };
 
+  const failed = r.failed ? serverText(r, "failed") : null;
+  // Run again: the same map, mode, bots and length on the same server (a plans test: its form,
+  // with the same plans picked)
+  const runAgain = async () => {
+    if (r.plans) {
+      planTest.ask = { map: r.map, t: r.plans.t, ct: r.plans.ct };
+      openAddress(`health:${r.map}`, true);
+      return;
+    }
+    setAgain(true);
+    const o = await healthOptions(r.map).catch(() => null);
+    const blocked = !o || o.error ? serverText(o) || tx("couldntStartSimulation") : (o.why ?? o.busy);
+    if (!o || blocked) {
+      setAgain(false);
+      return toast(blocked || tx("couldntStartSimulation"), true);
+    }
+    const server = r.server === FROM_GAME_NAME ? o.server : (o.servers.find((s) => s.name === r.server)?.id ?? o.server);
+    const mode = o.modes.length === 0 || o.modes.some((m) => m.id === r.mode) ? r.mode : o.mode;
+    const res = await startHealth({ map: o.map, mode, minutes: r.minutes, bots: r.botsWanted, server });
+    setAgain(false);
+    if (res.error || !res.ok) return toast(serverText(res) || tx("couldntStartSimulation"), true);
+    onStarted();
+  };
+  // (with a banner saying the run failed, its ended-early and engine lines aren't said twice)
+  const findings = failed ? r.findings.filter((f) => f.kind !== "ended" && f.kind !== "engine") : r.findings;
+
   return (
     <div className="tl-page health-page">
       <div className="panel health-report-head">
         <div className="row between">
           <div>
             <h3>
-              {r.map} <Verdict v={r.verdict} />
+              {r.map} <Verdict v={r.verdict} failed={!!failed} />
             </h3>
             <p className="muted">
               <Trans t={tx} k="botsRecorded" vars={{ mode: modeName({ id: r.mode, name: r.modeName }), count: r.botsWanted, duration: duration(r.seconds), when: when(r.when), plugins: r.server ? (r.server === FROM_GAME_NAME ? tx("pluginsModesGame") : tx("pluginsModesAlt", { server: r.server })) : "" }} />
@@ -454,28 +502,45 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
             </button>
           </div>
         </div>
+        {failed && (
+          <div className="health-failed" role="alert">
+            <strong className="health-failed-title">{tx("runDidntFinish")}</strong>
+            <p>{failed}</p>
+            <p className="muted">{tx("partialNote", { recorded: duration(r.seconds), asked: duration(r.minutes * 60) })}</p>
+            <div className="row health-failed-actions">
+              <BusyButton className="btn primary" busy={again} label={tx("runAgain")} busyLabel={tx("starting")} onClick={runAgain} />
+            </div>
+          </div>
+        )}
+        {failed && findings.length > 0 && <p className="muted health-partial-lead">{tx("fromPartRecorded")}</p>}
+        {findings.length > 0 && (
         <ul className="health-findings">
-          {r.findings.map((f, i) =>
+          {findings.map((f, i) =>
             f.kind === "engine" && dismissed.includes(r.id) ? null : (
               <FindingRow key={i} f={f} map={r.map} recording={r.recording} onDismiss={() => dismiss(r.id)} />
             ),
           )}
         </ul>
+        )}
       </div>
 
       {r.plans && <PlanResult map={r.map} r={r.plans} />}
 
       <div className="panel">
-        <h3>{tx("mapAlt")}</h3>
+        <h3>
+          {tx("mapAlt")} {failed && <Partial />}
+        </h3>
         <SimMap r={r} />
       </div>
 
-      <RoundsPanel r={r} />
-      <FightList r={r} />
+      <RoundsPanel r={r} partial={!!failed} />
+      <FightList r={r} partial={!!failed} />
       {r.perf && <PerfPanel p={r.perf} />}
 
       <div className="panel">
-        <h3>{tx("numbers")}</h3>
+        <h3>
+          {tx("numbers")} {failed && <Partial />}
+        </h3>
         <div className="health-stats">
           <Stat label={tx("botsPlayed")} value={tx("of", { botsSeen: r.botsSeen, botsWanted: r.botsWanted })} />
           <Stat label={tx("killsBotMinute")} value={fmtNumber(r.killsPerBotMin, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} note={tx("killsBotMinutes", { kills: r.kills, botMinutes: Math.round(r.botMinutes) })} help={tx("killsMinuteBotAlive")} />
@@ -516,7 +581,7 @@ function ReportView({ id, onBack }: { id: string; onBack: () => void }) {
 }
 
 /** Rounds and sides: who won how often, kills by side, how long rounds last. */
-function RoundsPanel({ r }: { r: Report }) {
+function RoundsPanel({ r, partial }: { r: Report; partial?: boolean }) {
   const rounds = r.rounds ?? [];
   const t = rounds.filter((x) => x.winner === 1).length;
   const ct = rounds.filter((x) => x.winner === 2).length;
@@ -528,7 +593,9 @@ function RoundsPanel({ r }: { r: Report }) {
   const max = secs.length ? secs[secs.length - 1] : 0;
   return (
     <div className="panel">
-      <h3>{tx("roundsSides")}</h3>
+      <h3>
+        {tx("roundsSides")} {partial && <Partial />}
+      </h3>
       {decided > 0 ? (
         <div className="sim-sides" role="img" aria-label={tx("terroristsWonRoundsCts", { count: t, ct })}>
           <span className="sim-side t" style={{ flexGrow: Math.max(t, 0.001) }}>
@@ -558,13 +625,13 @@ function RoundsPanel({ r }: { r: Report }) {
 }
 
 /** Where fights end most: the map's choke points, as the bots play it. */
-function FightList({ r }: { r: Report }) {
+function FightList({ r, partial }: { r: Report; partial?: boolean }) {
   const spots = r.fightSpots ?? [];
   if (spots.length === 0) return null;
   return (
     <div className="panel">
       <h3>
-        {tx("fightsHappen")} <Info text={tx("botsKilledEnemiesPlace")} />
+        {tx("fightsHappen")} <Info text={tx("botsKilledEnemiesPlace")} /> {partial && <Partial />}
       </h3>
       <ul className="health-spots">
         {spots.map((s, i) => (

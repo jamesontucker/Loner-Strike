@@ -100,6 +100,16 @@
 .sim-never { margin: 10px 0 0; }
 .health-finding-actions { gap: 8px; flex-wrap: wrap; }
 
+/* a run that didn't finish (the hidden server crashed or closed partway): said first, plainly,
+   with Run again; each part of the report below is marked Partial */
+.health-failed { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--weak); background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; display: grid; gap: 6px; }
+.health-failed-title { font-size: 19px; color: var(--weak); }
+.health-failed p { margin: 0; max-width: 80ch; overflow-wrap: anywhere; }
+.health-failed-actions { margin-top: 6px; gap: 8px; flex-wrap: wrap; }
+.health-partial-lead { margin: 14px 0 0; }
+.health-partial-lead + .health-findings { margin-top: 8px; }
+.health-partial { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 2px; letter-spacing: .02em; color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); white-space: nowrap; }
+
 /* the report's performance (PerfPanel.tsx) */
 .perf-verdict { margin: 0 0 12px; font-weight: 600; }
 .perf-verdict.good { color: var(--ok); }

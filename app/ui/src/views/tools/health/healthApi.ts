@@ -61,7 +61,7 @@ export type FightSpot = { at: Vec3; place: string; deaths: number; tDeaths: numb
 export type HeatGrid = { cell: number; x0: number; y0: number; w: number; h: number; time: number[]; deaths: number[]; kills: number[] };
 /** winner: 1 the Terrorists, 2 the CTs, 0 not known */
 export type RoundResult = { seconds: number; winner: 0 | 1 | 2 };
-export type Finding = { level: "bad" | "warn" | "good"; text: string; spot?: Spot; /** "engine": a crash or engine error line (It's fine puts it away) */ kind?: "engine" };
+export type Finding = { level: "bad" | "warn" | "good"; text: string; spot?: Spot; /** "engine": a crash or engine error line (It's fine puts it away); "ended": the run ended early (shown as the banner) */ kind?: "engine" | "ended" };
 export type Report = {
   id: string;
   map: string;
@@ -111,13 +111,16 @@ export type Report = {
   perf?: Perf | null;
   /** the map's plans tested (Tactics), round by round */
   plans?: PlanReport | null;
+  /** why the run didn't finish (the hidden server crashed or closed partway); what's recorded is
+   *  partial. With failed_key / failed_args for serverText(r, "failed"). */
+  failed?: string;
 };
 export type PlanSide = { plan: string; finish?: string; sync: number[]; throws: number; missed: number; deaths: number; first_death?: [number, number, number]; first_death_at?: number; drop?: string; drop_at?: number; drop_spot?: [number, number, number]; place: string };
 export type PlanReport = { t: string; ct: string; asked: number; rounds: { round: number; winner: string; secs: number; t: PlanSide | null; ct: PlanSide | null }[] };
 export type PerfWindow = { fps: number; p50: number; p99: number; max: number; frames: number; over16: number; over33: number; bots: number };
 export type PerfSection = { name: string; ms: number; calls: number; max: number; spikes: number };
 export type Perf = { windows: PerfWindow[]; frames: number; fps: number; p99: number; p99Typical: number; max: number; over16: number; over33: number; botsMs: number; botsMax: number; sections: PerfSection[]; spikes: number };
-export type ReportSummary = { id: string; map: string; mode: string; modeName: string; when: number; minutes: number; bots: number; verdict: Report["verdict"]; headline: string; problems: number };
+export type ReportSummary = { id: string; map: string; mode: string; modeName: string; when: number; minutes: number; bots: number; verdict: Report["verdict"]; headline: string; problems: number; /** why the run didn't finish (serverText(r, "failed")) */ failed?: string };
 
 
 export const healthOptions = (map: string) => getJson<Options>(`/api/tools/health/options?map=${encodeURIComponent(map)}`);

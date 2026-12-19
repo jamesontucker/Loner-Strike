@@ -100,12 +100,13 @@ export function rememberWhereYouAre(): () => void {
   };
 }
 
-/** A tool page says where it is (e.g. `navfix:${map}`, or null with no map open). */
-export function useReportAddress(tool: string, address: string | null) {
+/** A tool page says where it is (e.g. `navfix:${map}`, or null with no map open). `keep`: what
+ *  to come back to next time instead, when that differs (a report: its map). */
+export function useReportAddress(tool: string, address: string | null, keep: string | null = address) {
   useEffect(() => {
     reported.setState((s) => ({ byTool: { ...s.byTool, [tool]: address } }));
-    remember(tool, address);
-  }, [tool, address]);
+    remember(tool, keep);
+  }, [tool, address, keep]);
   useEffect(() => () => reported.setState((s) => ({ byTool: { ...s.byTool, [tool]: null } })), [tool]);
 }
 

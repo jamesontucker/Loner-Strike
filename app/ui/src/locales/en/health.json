@@ -303,5 +303,12 @@
     "held": "Never given up",
     "where": "Where they were given up",
     "why": { "half_down": "half the team died:", "bomb_dropped": "lost the bomb:", "time_short": "ran out of time:", "deadline": "too late:" }
-  }
+  },
+  "didntFinish": "Didn't finish",
+  "runDidntFinish": "This run didn't finish",
+  "partialNote": "What's below is partial: only {{recorded}} of the {{asked}} run was recorded. Run it again for a full report.",
+  "runAgain": "Run again",
+  "partial": "Partial",
+  "partialTitle": "Only from the part of the run that was recorded before it stopped",
+  "fromPartRecorded": "From the part that was recorded:"
 }
