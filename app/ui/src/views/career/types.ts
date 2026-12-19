@@ -158,3 +158,7 @@ export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as c
 
 /** A line's worth, as story.rs rates it: kills and opening kills count, deaths cost */
 export const rating = (l: Line) => l.k * 2 + l.ok - l.d * 2 - l.od + l.clutch * 2;
+
+/** The numbers on the player cards (Team, Tryouts, a candidate): STATS and Utility, so a player shows
+ *  the same six everywhere, Scouting included (K-12) */
+export const CARD_STATS = ["aim", "reflexes", "nerve", "teamwork", "utility", "aggression"] as const;

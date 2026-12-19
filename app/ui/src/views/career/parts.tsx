@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, SexPick, useConfirm, useToast } from "../../ui";
-import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
+import { CARD_STATS, failed, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
 import { FriendRecruits } from "./CareerFriends";
 import "../botfriends/botfriends.css";
 import "./career.css";
@@ -119,7 +119,7 @@ export function PlayerCard({ p, you, pos = "anchor", infos, ours }: { p?: Player
         <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
-      {STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
+      {CARD_STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
       {p.form && p.form.length > 0 && (
         <p className="career-player-feel">
           <span>{t("lineup.form")}{infos && <Info text={t("lineup.formInfo")} />}</span> <span className={`career-mood ${formWord(p) === "hot" ? "good" : formWord(p) === "cold" ? "bad" : ""}`}>{t(`lineup.forms.${formWord(p)}`)}</span>
@@ -274,9 +274,9 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
                   <p className="career-cand-line">&ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
                   {cond && <p className="career-cand-cond">{t(gk(`tryouts.cond.${cond}`, p.g), { fee: info.fee })}</p>}
                   {known === "seen" ? (
-                    STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
+                    CARD_STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
                   ) : (
-                    STATS.map((s) => {
+                    CARD_STATS.map((s) => {
                       const r = p.range?.[s] ?? [0, 100];
                       return <RangeBar key={s} label={t(`lineup.${s}`)} lo={r[0]} hi={r[1]} />;
                     })

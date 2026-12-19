@@ -491,7 +491,8 @@
       "reflexes": "How fast they react to an enemy coming into view.",
       "nerve": "How they hold up when it goes wrong. Low nerve tilts after deaths; high stays chill.",
       "teamwork": "Trades, follows the plan, waits for the team.",
-      "aggression": "Peeks and pushes instead of holding."
+      "aggression": "Peeks and pushes instead of holding.",
+      "utility": "How well their grenades land: flashes that blind, smokes that cover, HEs that hit."
     },
     "morale": "Morale",
     "feel": "About you",

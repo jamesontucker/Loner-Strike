@@ -112,7 +112,8 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
   const k = (p.known ?? "unknown") as "unknown" | "report" | "seen";
   // what decides: the biggest gap, counting double where the spot needs it
   const gap = (s: Stat) => (o ? Math.abs(mid(known(p, s)) - o.stats[s]) * (need[s] ? 2 : 1) : 0);
-  const deciding = [...ROWS].sort((a, b) => gap(b) - gap(a))[0];
+  // (Aggression is a style, not a skill: never "the deciding difference"; K-12)
+  const deciding = [...ROWS].filter((s) => s !== "aggression").sort((a, b) => gap(b) - gap(a))[0];
   const tryoutOn = c.nights.some((n) => n.kind === "tryout" && n.state !== "done");
   const info = view.tryouts;
   const act = (what: "report" | "night" | "sign") =>
