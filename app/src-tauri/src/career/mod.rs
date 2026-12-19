@@ -1114,6 +1114,8 @@ async fn api_pace(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
 fn yield_league(c: &mut Career) {
     let Some(s) = c.league.as_mut() else { return };
     let Some((i, mid)) = s.running.take() else { return };
+    #[cfg(test)]
+    YIELDED.with(|y| y.set(y.get() + 1));
     crate::tools::health::stop_career();
     for _ in 0..30 {
         if !crate::tools::health::career_progress().is_some_and(|p| p["active"].as_bool().unwrap_or(false)) {
@@ -1123,6 +1125,12 @@ fn yield_league(c: &mut Career) {
     }
     // (the rounds it got to: it goes on from there later)
     keep_fixture_rounds(c, i, &mid);
+}
+
+#[cfg(test)]
+thread_local! {
+    /// (tests: how many times a running league match was stopped for something of yours)
+    static YIELDED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
 
 /// A league match that stopped: the rounds it got to (when more than it had), to go on from
@@ -3815,6 +3823,34 @@ struct LevelReq {
 }
 
 /// The Match simulation level (season.rs): how the league's other matches are played from now on
+/// Match simulation's level (api_level). Lower (quick, light): the match the hidden server is
+/// playing now stops first, or it would play on unseen at 3x, with Home's Stop gone and your own
+/// "Let bots play" refused (K-02); then what's waiting is played by the quick model.
+fn set_level(c: &mut Career, level: &str) -> Result<(), String> {
+    if c.league.is_none() {
+        return Err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en());
+    }
+    let lower = level == "quick" || level == "light";
+    if lower {
+        yield_league(c);
+    }
+    let s = c.league.as_mut().expect("the season");
+    s.level = level.to_string();
+    if lower {
+        // (no more real matches: nothing waits on the hidden server)
+        s.extra.remove(SIM_PROBLEM);
+        // (what's waiting is played by the quick model now; matches already played stay as they were)
+        // (and any fixture of a week already played that nothing would play: R-004)
+        let mut waiting: Vec<usize> = s.queue.clone();
+        waiting.extend(season::orphans(c, false));
+        for i in waiting {
+            season::settle_quick(c, i);
+        }
+        season::advance(c);
+    }
+    Ok(())
+}
+
 async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LevelReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -3828,21 +3864,8 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
-        s.level = req.level.clone();
-        if req.level == "quick" || req.level == "light" {
-            // (no more real matches: nothing waits on the hidden server)
-            s.extra.remove(SIM_PROBLEM);
-        }
-        // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
-        // (and any fixture of a week already played that nothing would play: R-004)
-        if req.level == "quick" || req.level == "light" {
-            let mut waiting: Vec<usize> = s.queue.clone();
-            waiting.extend(season::orphans(&c, false));
-            for i in waiting {
-                season::settle_quick(&mut c, i);
-            }
-            season::advance(&mut c);
+        if let Err(e) = set_level(&mut c, &req.level) {
+            return err(e);
         }
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "level", "level": req.level}));
         match save::save_to(&save::dir(&c.id), &c) {
@@ -4795,6 +4818,31 @@ mod tests {
         finish_night(&mut c, &nn, o);
         let ours: Vec<String> = c.players.iter().filter(|p| p.clan == "own").map(|p| p.id.clone()).collect();
         assert!(c.messages.iter().filter(|m| m.night == "scrim1" && m.chan == "#clan").all(|m| m.who == "*" || ours.contains(&m.who)), "nobody from Basement Heroes");
+    }
+
+    #[test]
+    fn lowering_match_simulation_stops_the_hidden_match_first() {
+        // (K-02: settling the queue cleared `running` first, so the hidden server played on unseen)
+        let mut c = new_career("c-lvl", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let i = {
+            let s = c.league.as_mut().unwrap();
+            s.level = "balanced".into();
+            let i = (0..s.fixtures.len()).find(|&i| s.fixtures[i].score.is_none() && s.fixtures[i].a != me && s.fixtures[i].b != me).unwrap();
+            if !s.queue.contains(&i) {
+                s.queue.push(i);
+            }
+            s.running = Some((i, "m_running".into()));
+            i
+        };
+        let before = YIELDED.with(|y| y.get());
+        set_level(&mut c, "quick").unwrap();
+        assert_eq!(YIELDED.with(|y| y.get()), before + 1, "the running match was stopped");
+        let s = c.league.as_ref().unwrap();
+        assert!(s.running.is_none() && s.fixtures[i].score.is_some() && !s.queue.contains(&i));
+        // (raising it again stops nothing)
+        set_level(&mut c, "balanced").unwrap();
+        assert_eq!(YIELDED.with(|y| y.get()), before + 1);
     }
 
     #[test]
