@@ -3,6 +3,15 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Next install prepared (the owner: install when ready, once f14r11 is green; integration 2026-12-18 ~22:50)
+- Rollback **F:\ls-dev\rollback-c13h.ps1** -> 54fdbdfd1 (exe E89D0EF3FE6E from F:\ls-dev\keep-c13-54fdbdfd1, 1306 files checked; brain r6 and plugins
+  from the install's backup, backup-c13h.txt). Installer v8 staged as F:\ls-dev\install-c13-v8.ps1 (brain r8 2F39B760C85F, -OldBrain r6; inst15.log /
+  pkg15; stage15.ps1; checks keep-c13-54fdbdfd1 + rollback-c13h); it replaces install-c13.ps1 (v7 kept as install-c13-v7.ps1) when the package is built.
+- Package: F:\ls-dev\c13\inst15.cmd (from inst14) on the head f14r11 synced (SOURCE15.txt). Install: F:\ls-dev\c13\do-install-r57.cmd = guard.ps1
+  -NoStop -WaitMin 600 (waits while the Steam game is open, never stops the installer half way) around careers57.ps1 (Career save hashes right
+  before) + install-c13.ps1. After: F:\ls-dev\c13\post57.ps1 (tester stopped and started: its voice died 18:28; hashes; ls-voice on two clips;
+  orders; Career saves compared). Host servers: host-r6.ps1 needs an r8 twin (to do with the install).
+
 ## practice-ux-120 4336569ff -> ea5114be8 (4 commits: every drill restarts on death, where-to-go lines; gm_practice, gm_trail, loner_en.txt): in f14r11
 (g13a recompiles both). The Practice check (sfprac.py) now also: kills the person (bench sf_kill in prac\sfthrow\sf_throw.amxx) in Retakes and in a
 new Executes part (dust2, plan Execute_A from a copy of the owner's de_dust2.practice.lsp) and times death -> next Round_Start (want ~3 s);
