@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 4: rehlds-ls11-120 **1b8ed12f3** (on feat14 b2ffc09ef): foundation.rs REHLDS -> 3.15.0.896-ls11 (GitHub release zip
++ dl.lonerstrike.com, sha256 9ba40c48...fd2 checked on both; ls10 stays on the mirror), new LINUX_FOUNDATIONS entry 741d8ce29ba40c4829745559, the
+c7-c10 ls10 entry kept for put-backs. Its gates: the_current_linux_foundation_is_known and the ignored pinned_rehlds_downloads_with_both_engines.
 ## Install 3 (integration, 2026-12-19 11:40-): merged into feat14 (--no-ff): career-nights 1e47fae2f, webkit-r2 59f52002b, voice-share
 ef0625398, career-ia 68c61bfb2 (conflicts: export/transfer texts kept feat14's - the scrapbook/recordings/site go with the file now, bundle.rs;
 Team.tsx keeps LooksButton, drops StatsExport), hobbies 6e2ea7d9e, timeout-ui 0fa351fad, sugdead 3b2023de8 (conflict: N-08 TAC_NO_PLAN and
