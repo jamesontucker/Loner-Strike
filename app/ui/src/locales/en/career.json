@@ -5207,6 +5207,7 @@
       "ready": {
         "title": "Get ready for your first scrim",
         "text": "scrim tonight, it's already booked. get ready and we play",
+        "textOpen": "the scrim's booked, play it any time before match night. get ready and we play",
         "go": "Get ready",
         "here": "these are the steps: lineup, scout them, plans, then play. skip whatever you want"
       },
@@ -5214,7 +5215,9 @@
         "title": "Play it, watch it, or let bots play",
         "text": "ok, time to play. or watch, or let the bots do it. your call",
         "go": "Open tonight",
-        "here": "Play it = you're in the game. Watch = you spectate. Let bots play = it goes fast and you just get the result"
+        "here": "Play it = you're in the game. Watch = you spectate. Let bots play = it goes fast and you just get the result",
+        "hereSim": "Play it = you're in the game. Watch = you spectate. Let bots play = they play it for real on a hidden server, about {{speed}}x speed: about {{minutes}} minutes, and you can watch it live or look round meanwhile",
+        "hereQuick": "Play it = you're in the game. Watch = you spectate. Let bots play = Match simulation is Quick, so the result comes in at once"
       },
       "result": {
         "title": "Read the result",
@@ -5225,6 +5228,7 @@
       "match": {
         "title": "Your first match night",
         "text": "sunday counts for the table. get ready for match night",
+        "textDay": "{{day}} counts for the table. get ready for match night",
         "go": "Get ready",
         "here": "this one counts. scout their five, pick the plans, then play"
       }

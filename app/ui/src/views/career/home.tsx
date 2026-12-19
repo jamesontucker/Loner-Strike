@@ -1,7 +1,7 @@
 // Home (careerux): the first-week guide, "Needs you" and Get ready's steps. Home itself is the old
 // Week page (Week.tsx) with the next night up top; these are its new parts.
 import { useEffect, useState } from "react";
-import { useT } from "../../i18n";
+import { fmtDate, useT } from "../../i18n";
 import { useConfirm } from "../../ui";
 import type { Tab } from "./parts";
 import type { TabProps } from "./tabProps";
@@ -10,7 +10,7 @@ import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
-import { clanName, goTo } from "./weekKit";
+import { clanName, goTo, weekDays } from "./weekKit";
 
 const SEEN = "ls.career.guide.seen";
 const OFF = "ls.career.guide.off";
@@ -116,6 +116,34 @@ export function useGuide(view: View) {
  *  don't say someone's waiting when nobody is */
 export const stepKey = (x: GuideStep) => (x.signing ? "tryouts" : x.quiet ? "lockerQuiet" : x.id);
 
+/** The play step's words say what Let bots play really takes at this Match simulation (F-07) */
+function hereKey(view: View, cur: GuideStep): string {
+  if (cur.id !== "play") return `guide.steps.${stepKey(cur)}.here`;
+  return view.career.league?.level === "quick" ? "guide.steps.play.hereQuick" : "guide.steps.play.hereSim";
+}
+
+/** The ready and match steps' words: the scrim isn't "tonight" in Real time, and the match night is
+ *  on its own day, not always "sunday" (F-12) */
+function textKey(view: View, cur: GuideStep): string {
+  if (cur.id === "ready" && view.clock?.pace === "realtime") return "guide.steps.ready.textOpen";
+  if (cur.id === "match" && matchDay(view)) return "guide.steps.match.textDay";
+  return `guide.steps.${stepKey(cur)}.text`;
+}
+
+/** about how long a bots night takes on the hidden server: rounds of about two minutes, at its speed */
+function simTime(view: View) {
+  const n = nextReal(view.career);
+  const speed = view.speed ?? 3;
+  return { speed, minutes: Math.max(5, Math.round(((n?.maxrounds ?? 24) * 2) / speed)) };
+}
+
+/** the day of the week the first match night is on, lowercase as the clan types */
+function matchDay(view: View): string {
+  const { days } = weekDays(view.career, view.clock);
+  const d = days.find((x) => x.items.some((i) => i.kind === "night" && i.n.kind === "match"))?.date;
+  return d ? fmtDate(d, { weekday: "long" }).toLowerCase() : "";
+}
+
 /** The guide again, from the start (Career settings › Help) */
 export function restartGuide(career: string) {
   write(OFF, read(OFF).filter((x) => x !== career));
@@ -144,7 +172,7 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
       <div className="hm-guide-now">
         <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${stepKey(cur)}.title`)}</span>
         {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
-        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${stepKey(cur)}.here`, { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4 }) : t(`guide.steps.${stepKey(cur)}.text`, { need: view.tryouts?.need ?? 4 })}</p>
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(hereKey(view, cur), { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4, ...simTime(view) }) : t(textKey(view, cur), { need: view.tryouts?.need ?? 4, day: matchDay(view) })}</p>
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
