@@ -1277,6 +1277,7 @@
     "pausedNote": "Paused: the table waits for them."
   },
   "scout2": {
+    "matchHabits": "Their habits below are {{clan}}'s, your match night's opponent: a scrim has no scouting report.",
     "lead": "Numbers are the players’ real ratings. What you’ve seen is exact; the rest is a range from scouting.",
     "people": "People to scout",
     "looking": "Looking for a clan",
