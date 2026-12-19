@@ -58,7 +58,10 @@ fund, the World Finals.
   3rd v 4th...), semifinals 1 v 4 and 2 v 3, a final. Table: wins, round difference, rounds won,
   head to head.
 - `quick.rs`: the quick model: a match in a real night's shape (score, round log, box score) from the
-  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, kills and headshots by aim;
+  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, each five's average utility
+  a little on top (UTIL_LOGIT 0.0022 log-odds a point of the gap: 90 against 10 is about 4 points of
+  round win rate, less than 10 points of strength; from the ls-120util bench, halved for a night's
+  economy), kills and headshots by aim;
   seeded per career and fixture, so the same match every time. Its constants are first guesses
   (`CALIBRATED` says so) until they're set from bench runs.
 - `season.rs`: the calendar (your nights are `w1`..`w8`, `semi`, `final`), your score into it, the
