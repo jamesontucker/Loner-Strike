@@ -451,24 +451,33 @@ fn pass(st: &crate::server::Shared) {
 // ---- background priority -------------------------------------------------------------------
 
 /// This thread's CPU (and on Windows and macOS, disk) priority lowered to background.
+#[cfg(windows)]
 fn lower_priority() {
-    #[cfg(windows)]
+    use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_MODE_BACKGROUND_BEGIN};
     // SAFETY: changes only the calling thread's own scheduling
     unsafe {
-        use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_MODE_BACKGROUND_BEGIN};
         SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);
     }
-    #[cfg(target_os = "macos")]
+}
+
+#[cfg(target_os = "macos")]
+fn lower_priority() {
     // SAFETY: PRIO_DARWIN_THREAD with 0 is the calling thread only
     unsafe {
         libc::setpriority(libc::PRIO_DARWIN_THREAD, 0, libc::PRIO_DARWIN_BG);
     }
-    #[cfg(target_os = "linux")]
+}
+
+#[cfg(target_os = "linux")]
+fn lower_priority() {
     // SAFETY: a Linux thread's nice value, by its own thread id
     unsafe {
         libc::setpriority(libc::PRIO_PROCESS, libc::gettid() as libc::id_t, 15);
     }
 }
+
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+fn lower_priority() {}
 
 // ---- the page's route -------------------------------------------------------------------------
 
