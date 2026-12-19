@@ -393,7 +393,7 @@ function Table({ view, nm }: { view: View; nm: Names }) {
               <th scope="row">
                 <span className="lg-row-crest"><Crest clan={nm.clan(r.clan)} size={22} /></span>
                 {nm.name(r.clan)}
-                {(r.clan === s.rival || (s.rivals ?? []).includes(r.clan)) && <span className="career-rival">{t("league.rival")}</span>}
+                {(r.clan === s.rival || (s.rivals ?? []).includes(r.clan)) && <span className="career-rival" title={t("league.rivalInfo")}>{t("league.rival")}</span>}
               </th>
               <td className="n">{r.won}</td>
               <td className="n">{r.lost}</td>

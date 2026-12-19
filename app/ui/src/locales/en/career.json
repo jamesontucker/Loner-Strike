@@ -1213,6 +1213,7 @@
       "roundsInfo": "Rounds won minus rounds lost: the first thing that splits clans on the same wins."
     },
     "rival": "Rival",
+    "rivalInfo": "A clan with history against yours: these nights draw bigger crowds, and both sides play fired up.",
     "cutNote": "The top four go to the playoffs: 1st against 4th, 2nd against 3rd, then the final.",
     "week": "Week {{week}}",
     "stage": {
@@ -1955,7 +1956,7 @@
         "cornerCafe": "Corner Cafe"
       },
       "dayTitle": "On the day card",
-      "expectedLine": "HLTV: about {{n}} expected",
+      "expectedLine": "HLTV crowd: about {{n}} viewers expected",
       "crowdsTitle": "Crowds so far",
       "match": "Match",
       "viewers": "Viewers",
@@ -2775,7 +2776,7 @@
       "play": "You played",
       "watch": "You watched. Played by bots",
       "skip": "Bots played it",
-      "quick": "Bots played it. From the league report",
+      "quick": "Bots played it, by the numbers (the league report)",
       "forfeit": "Forfeit: left a second time",
       "noshow": "No-show: nobody started it in time."
     },
