@@ -1,25 +1,28 @@
 // The map simulator's report for a run that didn't finish, and coming back to the simulator
 // later (mapsim-fix-120, the owner's 2026-12-18 screenshot: a Nov 15 report that said "The
 // server crashed" opened by itself when they went to Create > Map simulator).
-// Needs two reports in the dev server's app folder (LS_APP_DIR/tools/health):
+// Its two reports are fixtures, tests/fixtures/health (the Tools dev server copies them into its
+// app folder as it starts: devserve.rs seed_health_reports):
 //   1794812899013  a 2-minute run whose console had a retried start's "Unable to initialize Steam"
+//                  (the owner's Nov 15 report, nothing of their computer in it)
 //   1797659000000  a 5-minute run whose hidden server crashed after 2 min (endedEarly + Host_Error)
-//   npx playwright test tests/sim-failed.spec.ts --project large   (and --project small)
+//   npx playwright test tests/sim-failed.spec.ts --project large --project small --project webkit
 // LS_SHOTS: a folder for the screenshots.
 import { expect, test, type Page } from "@playwright/test";
 
 const OLD = "1794812899013";
 const CRASHED = "1797659000000";
 
-async function has(page: Page, id: string) {
+/** The fixture report is on the dev server (a dev server older than the seeding: restart it). */
+async function seeded(page: Page, id: string) {
   const r = await page.request.get(`/api/tools/health/report/${id}`);
-  return !!(await r.json()).report;
+  expect((await r.json()).report, `report ${id} from tests/fixtures/health isn't on the dev server: restart it`).toBeTruthy();
 }
 const shot = (page: Page, name: string, info: { project: { name: string }; outputPath: (s: string) => string }) =>
   page.screenshot({ path: `${process.env.LS_SHOTS ?? info.outputPath("")}/${name}-${info.project.name}.png`, fullPage: true });
 
 test("a run whose server crashed says plainly that it failed, why, and offers Run again", async ({ page }, info) => {
-  test.skip(!(await has(page, CRASHED)), "no crashed-run report in the dev app folder");
+  await seeded(page, CRASHED);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`/tools-dev.html?open=health:report:${CRASHED}`);
@@ -57,7 +60,7 @@ test("a run whose server crashed says plainly that it failed, why, and offers Ru
 });
 
 test("an old report whose retried start couldn't reach Steam isn't called a crash", async ({ page }, info) => {
-  test.skip(!(await has(page, OLD)), "no Nov 15 report in the dev app folder");
+  await seeded(page, OLD);
   await page.goto(`/tools-dev.html?open=health:report:${OLD}`);
   await expect(page.getByRole("heading", { name: "The map", exact: false })).toBeVisible();
   await page.waitForTimeout(1500);
@@ -68,7 +71,7 @@ test("an old report whose retried start couldn't reach Steam isn't called a cras
 });
 
 test("going back to the Map simulator later opens it, not the report left open last time", async ({ page }, info) => {
-  test.skip(!(await has(page, OLD)), "no Nov 15 report in the dev app folder");
+  await seeded(page, OLD);
   // as the owner's app had it: the last place in the simulator was that report
   await page.goto("/tools-dev.html?open=overview");
   await page.evaluate((id) => localStorage.setItem("ls.tools.last.health", `health:report:${id}`), OLD);

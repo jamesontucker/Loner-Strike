@@ -3133,6 +3133,31 @@ mod tests {
         assert_eq!(other.fatal.len(), 2);
     }
 
+    /// The page's test reports (app/ui/tests/fixtures/health, seeded into the Tools dev server by
+    /// devserve::seed_health_reports) read as reports, and say what sim-failed.spec.ts expects.
+    #[test]
+    fn the_ui_fixtures_are_reports_the_page_shows_as_the_spec_expects() {
+        let dir = super::super::devserve::health_fixtures();
+        let read = |id: &str| -> Report { serde_json::from_slice(&std::fs::read(dir.join(format!("{id}.json"))).unwrap()).unwrap() };
+        let old = shown(read("1794812899013"));
+        assert!(old.get("failed").is_none() && old["verdict"] != "bad" && old["fatal"] == json!([]), "{}", old["findings"]);
+        let crashed = shown(read("1797659000000"));
+        assert_eq!(crashed["failed_key"], "tools.health.runCrashed");
+        assert!(crashed["failed"].as_str().unwrap().starts_with("The hidden server crashed after 2 min 1 s of play"));
+        assert_eq!((crashed["minutes"].as_u64(), crashed["botsWanted"].as_u64(), crashed["map"].as_str()), (Some(5), Some(12), Some("de_dust2")));
+        // nothing of anyone's computer in them
+        for id in ["1794812899013", "1797659000000"] {
+            let t = std::fs::read_to_string(dir.join(format!("{id}.json"))).unwrap();
+            assert!(!t.contains(":\\") && !t.contains("/Users/") && !t.contains("AppData"), "{id}");
+            assert!(read(id).recording.is_none() && read(id).server == "your game", "{id}");
+        }
+        // seeded into a dev server's app folder once, never over one it has
+        let app = std::env::temp_dir().join(format!("ls-seed-{}", now_ms()));
+        assert_eq!(super::super::devserve::seed_health_reports(&app), 2);
+        assert_eq!(super::super::devserve::seed_health_reports(&app), 0);
+        let _ = std::fs::remove_dir_all(&app);
+    }
+
     #[test]
     fn a_run_whose_server_crashed_says_it_failed_and_why() {
         let mut r = Report { minutes: 5, bots_wanted: 12, bots_seen: 12, seconds: 121.0, bot_minutes: 20.0, fatal: vec!["Host_Error: PF_precache_model_I: Model 'models/x.mdl' failed to precache".into()], ended_early: Some("the server closed by itself before the time was up.".into()), ..Default::default() };

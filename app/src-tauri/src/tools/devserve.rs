@@ -12,6 +12,35 @@
 //! The app's own data (health check reports, sessions, downloads) goes to a temp folder.
 //! The few non-tools routes the pages ask for answer as an app with nothing going on would.
 
+/// The Map simulator's test reports (app/ui/tests/fixtures/health: a finished run whose console
+/// had a retried start's Steam line, and a run whose server crashed partway) into the dev
+/// server's app folder, where the page reads them (tests/sim-failed.spec.ts). Only ones missing
+/// are copied: a report the dev server already has is left as it is.
+#[cfg(test)]
+pub(crate) fn seed_health_reports(app_dir: &std::path::Path) -> usize {
+    let from = health_fixtures();
+    let to = app_dir.join("tools").join("health");
+    let mut n = 0;
+    for e in std::fs::read_dir(&from).into_iter().flatten().flatten() {
+        let name = e.file_name();
+        if !name.to_string_lossy().ends_with(".json") || to.join(&name).exists() {
+            continue;
+        }
+        if std::fs::create_dir_all(&to).is_ok() && std::fs::copy(e.path(), to.join(&name)).is_ok() {
+            n += 1;
+        }
+    }
+    n
+}
+
+/// app/ui/tests/fixtures/health: next to the tree the dev server runs in (its working folder is
+/// app/src-tauri), else the one it was built from.
+#[cfg(test)]
+pub(crate) fn health_fixtures() -> std::path::PathBuf {
+    let rel = std::path::Path::new("../ui/tests/fixtures/health");
+    std::env::current_dir().map(|d| d.join(rel)).ok().filter(|d| d.is_dir()).unwrap_or_else(|| std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(rel))
+}
+
 #[cfg(test)]
 mod tests {
     use crate::server::{AppState, Shared};
@@ -39,6 +68,7 @@ mod tests {
         // refuses to start if any app path (settings.json, the cache, downloads...) would be
         // outside it (QA4-CORE F6)
         let app_dir = crate::sys::app_dir();
+        super::seed_health_reports(&app_dir);
         let g = crate::game::Game::with_app_dir(std::path::Path::new(&hl), &game, &app_dir);
         // backups (safety.rs) of what the tools save, in the temp app folder
         crate::safety::use_game(&g);
