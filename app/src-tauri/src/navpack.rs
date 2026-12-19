@@ -659,6 +659,9 @@ mod tests {
         let hl = dir("czero16");
         let (cs, cz) = (hl.join("cstrike/maps"), hl.join("czero/maps"));
         std::fs::create_dir_all(&cz).unwrap();
+        // (Loner-Strike set up in czero, as the pack's runs only go to set-up games (set_up_games): without its
+        // record folder the pack's ledger refuses to note a file - "Loner-Strike isn't set up in this game")
+        std::fs::create_dir_all(hl.join("czero").join(crate::setup::record::RECORD_DIR)).unwrap();
         let packed = nav(5, 500, 12);
         let m = |name: &str| PackMap { map: name.into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new() };
         let bsp = vec![0u8; 500];
