@@ -743,7 +743,10 @@ async fn local_bench_real() {
             };
             names.dedup();
             println!("plans file {file:?}: {names:?}");
-            assert!(!names.is_empty(), "no plan names in {file:?}");
+            // (no panic here: the night's server and the stand-in are stopped first, then it fails below)
+            if names.is_empty() {
+                break;
+            }
         }
         taken = cvar("gm_career_calls").split_whitespace().nth(1).and_then(|n| n.parse().ok()).unwrap_or(0);
         if taken > 0 {
@@ -787,6 +790,7 @@ async fn local_bench_real() {
         }
     }
     println!("caller's answers: {oks:?}");
+    assert!(!names.is_empty(), "no plan names in the night's plan file");
     assert!(taken > 0, "the caller never took a suggested plan ({tried} suggestions)");
     assert!(paused, "the clan's timeout never came up: {t}");
     println!("LOCAL BENCH PASS {}", json!({"night": scrim, "taken": taken, "suggestions": tried, "ok_lines": oks.len()}));
