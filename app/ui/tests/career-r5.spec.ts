@@ -163,3 +163,10 @@ test("K-25: a Hardcore forfeit's result isn't read as a match played out", async
   await expect(page.getByRole("button", { name: "Why you lost" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("K-32: the fragwire.net breadcrumb is the site's name, not a raw key", async ({ page }) => {
+  const { errors } = await visit(page, fixture("more-full"), "m-news");
+  await expect(page.getByText("fragwire.net").first()).toBeVisible();
+  await expect(page.getByText("career:fragwire.net")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
