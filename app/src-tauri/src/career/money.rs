@@ -9,6 +9,10 @@
 //!   for a career and week every time), its own line in the ledger. Without it a five-member clan
 //!   in Open nets exactly $0 a week (chip-ins $10, server and Vent $10) and the fund never moves
 //!   (C-024).
+//! - **Hardcore** pays the bills first, from what's in the fund, and the chip-ins come after (rent
+//!   paid up front): a fund spent to nothing misses its server and Vent that week, and too many
+//!   unpaid weeks in a season end the clan (consequences.rs `Hard`; S-06). Every other level
+//!   counts the chip-ins first, as before.
 //! - Prize money and entry fees come with the season (ladder.rs); jerseys and dues with the
 //!   Locker room (story.rs), each answer that moves the fund its own ledger line (deck.rs).
 //!
@@ -52,9 +56,36 @@ pub fn set_wants(c: &mut Career, what: &str, on: bool) {
 /// A match week's money: chip-ins and the sponsor in, the server and Vent out (each only if the
 /// fund has it then); what went without hits morale. Returns the week's lines.
 pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
+    let mut lines = Vec::new();
+    // (Hardcore: the server and Vent first, from what's in the fund, the chip-ins after; S-06)
+    if super::consequences::bills_first(c) {
+        bills(c, night, &mut lines);
+        income(c, &mut lines);
+    } else {
+        income(c, &mut lines);
+        bills(c, night, &mut lines);
+    }
+    // (spare change and small donations: the fund moves a little by itself, after the bills so it
+    // never decides whether they're paid; C-024)
+    let d = drift(c);
+    c.fund += d;
+    lines.push(json!({"key": "money.drift", "amount": d}));
+    let entry = json!({"week": c.week, "season": c.season, "year": c.year, "night": night, "lines": lines.clone(), "fund": c.fund});
+    let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
+    if let Some(a) = ledger.as_array_mut() {
+        a.push(entry);
+        let n = a.len();
+        if n > 12 {
+            a.drain(..n - 12);
+        }
+    }
+    lines
+}
+
+/// The week's money in: chip-ins, the division's sponsor, a local one
+fn income(c: &mut Career, lines: &mut Vec<Value>) {
     let me = c.clan.id.clone();
     let div = c.league.as_ref().map(|s| s.division.clone()).filter(|d| !d.is_empty()).unwrap_or_else(|| "open".into());
-    let mut lines = Vec::new();
     let payers = c.players.iter().filter(|p| p.clan == me && p.morale >= 0).count() as i32;
     if payers > 0 {
         let each = super::length::per_week(c, CHIP_IN);
@@ -70,6 +101,12 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
     if let Some((who, pay)) = super::rep::local_pay(c) {
         lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
     }
+}
+
+/// The week's bills: the server and Vent you keep, each only if the fund has it then; what went
+/// without hits morale
+fn bills(c: &mut Career, night: &str, lines: &mut Vec<Value>) {
+    let me = c.clan.id.clone();
     for (what, cost) in [("server", SERVER), ("vent", VENT)] {
         let cost = super::length::per_week(c, cost);
         let wanted = wants(c, what);
@@ -105,21 +142,6 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
             }
         }
     }
-    // (spare change and small donations: the fund moves a little by itself, after the bills so it
-    // never decides whether they're paid; C-024)
-    let d = drift(c);
-    c.fund += d;
-    lines.push(json!({"key": "money.drift", "amount": d}));
-    let entry = json!({"week": c.week, "season": c.season, "year": c.year, "night": night, "lines": lines.clone(), "fund": c.fund});
-    let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
-    if let Some(a) = ledger.as_array_mut() {
-        a.push(entry);
-        let n = a.len();
-        if n > 12 {
-            a.drain(..n - 12);
-        }
-    }
-    lines
 }
 
 /// One spend or income outside the week's money (gear, a cup, a transfer), in the ledger
@@ -186,6 +208,33 @@ mod tests {
         let lines = week(&mut c, "w5");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 10));
         assert_eq!(c.extra["ledger"].as_array().unwrap().len(), 5);
+    }
+
+    /// S-06: Hardcore pays the server and Vent from the fund first, the chip-ins after; Standard
+    /// as before
+    #[test]
+    fn hardcore_pays_the_bills_before_the_chip_ins() {
+        let mut s = super::super::new_career("c-money", "cstrike", 1);
+        s.fund = 5;
+        let mut h = s.clone();
+        h.consequences = "hardcore".into();
+        let d = drift(&s);
+        let lines = week(&mut s, "w1");
+        assert!(!lines.iter().any(|l| l["broke"] == true), "Standard: the chip-ins pay them");
+        assert_eq!(s.fund, 5 + 10 - 10 + d);
+        let lines = week(&mut h, "w1");
+        assert_eq!(lines[0], json!({"key": "money.no_server", "amount": 0, "broke": true}), "Hardcore: $5 can't pay the $8 server");
+        assert_eq!(lines[1]["key"], "money.vent", "but it pays the $2 Vent");
+        assert_eq!(lines[2]["key"], "money.chipIn", "the chip-ins after");
+        let sum: i64 = lines.iter().map(|l| l["amount"].as_i64().unwrap()).sum();
+        assert_eq!(h.fund as i64, 5 + sum, "every move in the ledger");
+        // a fund that holds the bills: paid, the same money as Standard's
+        let mut r = super::super::new_career("c-money", "cstrike", 1);
+        r.consequences = "hardcore".into();
+        r.fund = 20;
+        let lines = week(&mut r, "w1");
+        assert!(!lines.iter().any(|l| l["broke"] == true));
+        assert_eq!(r.fund, 20 + 10 - 10 + d);
     }
 
     /// C-024: the fund moves by itself, +$2 to +$5 a week, the same for a career and week every

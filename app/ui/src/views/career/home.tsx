@@ -263,6 +263,9 @@ export function waiter(c: View["career"]) {
   return c.players.find((p) => p.id === e?.who)?.name ?? e?.who ?? "";
 }
 
+/** A Hardcore warning's page, where it can be acted on (consequences.rs warnings) */
+export const HARD_GO: Record<string, Tab> = { broke: "fund", billsDue: "fund", relegation: "league", walkout: "team", leaving: "team", slipping: "team" };
+
 export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | "openTab"> & { /** the Next up card already says it */ skipLocker?: boolean }) {
   const { t } = useT("career");
   const c = view.career;
@@ -277,6 +280,17 @@ export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | 
   // (Relaxed: the night you lost or tied can be played again, until the next one ends; K-18)
   const again = view.consequences?.replay ? c.nights.find((n) => n.id === view.consequences!.replay) : undefined;
   if (again) rows.push({ key: "replay", text: t("home.replayOffer", { vs: clanName(c, again.vs) }), go: t("night.seeResult"), act: () => goTo(openTab, "result", again.id) });
+  // (Hardcore: what could end the clan, first, each with where to act on it; S-06)
+  if (view.consequences?.level === "hardcore") {
+    const hard = (view.consequences.warnings ?? []).filter((w) => HARD_GO[w.key]).map((w) => ({
+      key: `hc-${w.key}`,
+      tag: t("home.hardTag"),
+      text: `${t(`warnings.${w.key}.title`)} ${t(`warnings.${w.key}.text`, w.args as Record<string, string | number>)}`,
+      go: t(`home.hardGo.${HARD_GO[w.key]}`),
+      act: () => openTab(HARD_GO[w.key]),
+    }));
+    rows.unshift(...hard);
+  }
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
     const names = tired.map((p) => c.players.find((x) => x.id === p.id)?.name ?? p.id);

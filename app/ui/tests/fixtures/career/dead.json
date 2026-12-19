@@ -29,6 +29,10 @@
         "division": "main",
         "fund": 160,
         "how": "walkout",
+        "why": {
+          "count": 3,
+          "names": "Leek, Nap, Celery"
+        },
         "lost": 3,
         "moments": [
           {
@@ -5268,6 +5272,10 @@
       "division": "main",
       "fund": 160,
       "how": "walkout",
+      "why": {
+        "count": 3,
+        "names": "Leek, Nap, Celery"
+      },
       "lost": 3,
       "moments": [
         {

@@ -570,10 +570,14 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   const c = career(VIEWS(), "hardcore-warn");
   await open(page, { section: "career", handle: c.handle });
   await expect(page.locator(".career-badge")).toHaveText(/^Hardcore/);
-  const warn = page.locator(".career-warnings");
-  await expect(warn).toContainText("The fund is empty.");
-  await expect(warn).toContainText("3 match weeks in a row the fund couldn't pay");
+  // (S-06: Hardcore's warnings are in Needs you, each with where to act on it)
+  const warn = page.locator(".hm-needs");
+  await expect(warn).toContainText("The fund can't pay its bills.");
+  await expect(warn).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 4 unpaid weeks in one season, still broke when it ends, and the clan is done.");
   await expect(warn).toContainText("Someone wants out.");
+  await expect(warn.getByRole("button", { name: "Open the fund" })).toBeVisible();
+  await expect(warn.getByRole("button", { name: "See the team" })).toBeVisible();
+  await expect(page.locator(".career-warnings")).toHaveCount(0);
   await expect(page.locator(".career-night").first()).toContainText("If you leave it again, it's a forfeit. A crash never counts.");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-hardcore");
@@ -599,6 +603,38 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   expect(c.posts[2]).toEqual(["/api/career/c-20430-1/consequences", { level: "standard" }]);
   // (Standard, the default, has no badge inside the career)
   await expect(page.locator(".career-season-line .career-badge")).toHaveText("Was Hardcore");
+});
+
+test("S-06: Hardcore's danger in Needs you, on the Fund page, and Standard's Week as it was", async ({ page }) => {
+  const views = VIEWS();
+  const v = structuredClone(views["hardcore-warn"]) as { consequences: { warnings: { key: string; args: Record<string, unknown> }[] } };
+  v.consequences.warnings.push({ key: "billsDue", args: { fund: "-$12", bills: 10 } }, { key: "slipping", args: { names: "Celery, Nap", count: 2 } }, { key: "relegation", args: { place: 7, clans: 8, count: 1 } });
+  views["hardcore-warn"] = v;
+  const c = career(views, "hardcore-warn");
+  await open(page, { section: "career", handle: c.handle });
+  const needs = page.locator(".hm-needs");
+  await expect(needs).toContainText("Morale is cracking. Celery, Nap are one bad week from wanting out.");
+  await expect(needs).toContainText("One more season at the bottom and the league drops you. Last in Open last season, and 7 of 8 now. Finish last again and the admins drop the clan.");
+  await expect(needs.locator("li").first()).toContainText("Hardcore");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "hardcore-needs");
+  // the Fund: the unpaid weeks counted, and the ways out
+  await needs.getByRole("button", { name: "Open the fund" }).click();
+  const fund = page.locator(".career-fund-broke");
+  await expect(fund).toContainText("The server or Vent went unpaid 3 match weeks this season (the fund is at -$12). 4 unpaid weeks in one season, still broke when it ends, and the clan is done.");
+  await expect(fund).toContainText("Ways out: win");
+  await expect(fund).toContainText("The fund can't cover next week's bills. It has -$12, and the server and Vent you keep cost $10 a match week. On Hardcore the bills are paid first, before anyone chips in");
+  expect(await noSideScroll(page)).toBe(true);
+  await shot(page, "hardcore-fund");
+  // Standard: the same warning keys stay on the Week as before, nothing in Needs you, nothing on the Fund
+  const s = structuredClone(views["hardcore-warn"]) as { consequences: { level: string; warnings: { key: string; args: Record<string, unknown> }[] } };
+  s.consequences.level = "standard";
+  s.consequences.warnings = [{ key: "leaving", args: { names: "Leek", count: 1 } }];
+  views["hardcore-warn"] = s;
+  await page.evaluate(() => localStorage.setItem("ls.career.tab", "week"));
+  await page.reload();
+  await expect(page.locator(".career-warnings")).toContainText("Someone wants out.");
+  await expect(page.locator(".hm-needs", { hasText: "Someone wants out." })).toHaveCount(0);
 });
 
 test("Hardcore transfer: a cancelled save keeps the file, and a moved career saves it again", async ({ page }) => {
@@ -982,6 +1018,8 @@ test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standa
   const m = page.locator(".career-memorial");
   await expect(m.locator("h1")).toHaveText("Basement Heroes");
   await expect(m).toContainText("Three of the four who played with you left in one off-season.");
+  // (S-06: the numbers that ended it, on the screen that tells it)
+  await expect(m.locator(".career-memorial-why")).toHaveText("Who left: Leek, Nap, Celery.");
   await expect(m.locator(".career-memorial-record")).toContainText("Seasons");
   // (U-067: the Hall of Fame's look: the crest greyed, the five with portraits, numbered moments)
   await expect(m.locator(".career-memorial-hero .rooms-gs")).toHaveCount(1);

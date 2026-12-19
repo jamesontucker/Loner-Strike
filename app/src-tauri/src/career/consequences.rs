@@ -10,14 +10,19 @@
 //!     has seen is refused);
 //!   - leaving a played night a second time is a forfeit; a genuine crash never counts as leaving
 //!     (crash.rs tells crash / quit / unknown apart; unknown is let go once a night);
-//!   - the clan can die, only when earned, with warnings first: last in Open two seasons running,
-//!     broke a whole season with no sponsor, or three of the four who play with you walking out in
-//!     one off-season. Then a memorial (the record, the players, the best moments), and a choice:
-//!     the end, or go on as Standard with the Hardcore badge gone for good.
+//!   - the clan can die, only when earned, with warnings first: in the bottom of Open two seasons
+//!     running, the bills unpaid too many match weeks of one season, or three of the four who play
+//!     with you walking out in one off-season. Then a memorial (the record, the players, the best
+//!     moments), and a choice: the end, or go on as Standard with the Hardcore badge gone for good.
+//!   - a losing clan loses its people: on Hardcore, while more league matches are lost than won, a
+//!     player this unhappy wants out whatever they think of you (`Hard::quit_morale`; people.rs
+//!     wants_out), and the warnings say who's close.
+//!     (S-06: before, a clan that lost on purpose for ten seasons never died: nobody left a losing
+//!     clan, and "broke" needed every week of a season unpaid.)
 //! - Hardcore can be made easier mid-career, never turned on later.
 //!
-//! State in the career's extra: "fate" {dead, broke, weeks, warned, lost}, "moved" {at, tid},
-//! "transfer" (the last transfer id).
+//! State in the career's extra: "fate" {dead, broke, unpaid, weeks, warned, lost}, "moved" {at,
+//! tid}, "transfer" (the last transfer id).
 
 use super::save::{self, Career, Night, Outcome};
 use serde_json::{json, Value};
@@ -30,6 +35,54 @@ pub const BEFORE: &str = "before.json";
 const USED: &str = "transfers.json";
 /// Starters (besides you) leaving in one off-season that kill a Hardcore clan
 pub const WALKOUT: usize = 3;
+
+/// Hardcore's pressures, in one place (S-06). Standard and Relaxed never read them.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Hard {
+    /// A player at this morale or lower wants out of a Hardcore clan, whatever they think of you
+    pub quit_morale: i8,
+    /// Match weeks of one season the fund couldn't pay its bills that end the clan
+    pub broke_weeks: u64,
+    /// The bottom places of Open that count toward the league dropping you (two seasons running)
+    pub drop_zone: usize,
+    /// The server and Vent are paid first, from what's in the fund, before the week's chip-ins
+    /// (rent paid up front, as servers were): a fund spent to nothing misses its bills
+    pub bills_first: bool,
+    /// Losing seasons in a row (this one counted) before a miserable player leaves whatever they
+    /// feel: a clan that keeps losing, not one bad season
+    pub losing_seasons: usize,
+}
+
+pub const HARD: Hard = Hard { quit_morale: -4, broke_weeks: 4, drop_zone: 1, bills_first: true, losing_seasons: 2 };
+
+/// Hardcore's pressures now (one function, so a test build's soak can try others)
+pub fn hard() -> Hard {
+    HARD
+}
+
+/// Hardcore, while the clan keeps losing (`Hard::losing_seasons` in a row, this one counted): the
+/// morale at which a player wants out whatever they feel. None on other levels, or otherwise.
+pub fn quit_morale(c: &Career) -> Option<i8> {
+    (hardcore(c) && keeps_losing(c)).then(|| hard().quit_morale)
+}
+
+/// More of this season's league matches lost than won
+pub fn losing(c: &Career) -> bool {
+    let Some(s) = c.league.as_ref() else { return false };
+    super::league::standings(&s.clans, &s.fixtures).iter().find(|r| r.clan == c.clan.id).is_some_and(|r| r.lost > r.won)
+}
+
+/// Losing this season, and the seasons before it (`Hard::losing_seasons` in all) too
+pub fn keeps_losing(c: &Career) -> bool {
+    let before = hard().losing_seasons.saturating_sub(1);
+    let h = super::ladder::history(c);
+    losing(c) && h.len() >= before && h.iter().rev().take(before).all(|e| e["lost"].as_u64().unwrap_or(0) > e["won"].as_u64().unwrap_or(0))
+}
+
+/// Hardcore: the bills come first (`Hard::bills_first`)
+pub fn bills_first(c: &Career) -> bool {
+    hardcore(c) && hard().bills_first
+}
 
 pub fn valid(level: &str) -> bool {
     LEVELS.contains(&level)
@@ -339,21 +392,45 @@ fn place(c: &Career) -> (usize, usize) {
     (table.iter().position(|r| r.clan == c.clan.id).map_or(0, |p| p + 1), table.len())
 }
 
-/// Last in Open the season before (from the history)
-fn last_in_open_before(c: &Career) -> bool {
-    let h = super::ladder::history(c);
-    h.last().is_some_and(|e| e["division"] == "open" && e["place"].as_u64().unwrap_or(0) as usize >= e["clans"].as_u64().unwrap_or(super::world::LEAGUE.len() as u64 + 1) as usize)
+/// A place (1 the top) in the bottom `zone` of a table of `clans`
+fn in_zone(place: usize, clans: usize, zone: usize) -> bool {
+    clans > 0 && place > 0 && place + zone > clans
 }
 
-/// After each match week's money: the weeks this season, and how many in a row were broke. A week
-/// is broke when the fund couldn't pay the server or Vent you keep (`unpaid`, money.rs week's lines
-/// marked broke). (K-15: it was "the fund under $0", which the fund never goes: bills that can't be
-/// paid aren't paid, so a Hardcore clan could never go broke.)
+/// In the bottom of Open (Hardcore's drop zone) the season before (from the history)
+fn bottom_of_open_before(c: &Career) -> bool {
+    let h = super::ladder::history(c);
+    h.last().is_some_and(|e| {
+        let clans = e["clans"].as_u64().unwrap_or(super::world::LEAGUE.len() as u64 + 1) as usize;
+        e["division"] == "open" && in_zone(e["place"].as_u64().unwrap_or(0) as usize, clans, hard().drop_zone)
+    })
+}
+
+/// After each match week's money: the weeks this season, how many in a row were broke, and (on
+/// Hardcore) how many of the season's were. A week is broke when the fund couldn't pay the server
+/// or Vent you keep (`unpaid`, money.rs week's lines marked broke). (K-15: it was "the fund under
+/// $0", which the fund never goes: bills that can't be paid aren't paid.)
 pub fn after_week(c: &mut Career, unpaid: bool) {
-    let broke = unpaid;
+    let hard = hardcore(c);
     let f = fate_mut(c);
     f["weeks"] = json!(f["weeks"].as_u64().unwrap_or(0) + 1);
-    f["broke"] = json!(if broke { f["broke"].as_u64().unwrap_or(0) + 1 } else { 0 });
+    f["broke"] = json!(if unpaid { f["broke"].as_u64().unwrap_or(0) + 1 } else { 0 });
+    if hard && unpaid {
+        f["unpaid"] = json!(f["unpaid"].as_u64().unwrap_or(0) + 1);
+    }
+}
+
+/// Hardcore: this season's match weeks the bills went unpaid
+pub fn unpaid_weeks(c: &Career) -> u64 {
+    fate(c)["unpaid"].as_u64().unwrap_or(0)
+}
+
+/// Hardcore: your starters one bad week from wanting out (morale just above the quitting line,
+/// not wanting out yet)
+fn slipping(c: &Career) -> Vec<String> {
+    let Some(quit) = quit_morale(c) else { return vec![] };
+    let out = super::people::wants_out(c);
+    c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench && !super::coop::is_human(p) && p.morale == quit + 1 && !out.contains(&p.id)).map(|p| p.name.clone()).collect()
 }
 
 /// The warnings showing now (all levels see who wants out; the rest are Hardcore's), as
@@ -364,13 +441,22 @@ pub fn warnings(c: &Career) -> Vec<Value> {
     if hardcore(c) && dead(c).is_none() {
         let (p, n) = place(c);
         let played = c.league.as_ref().map(|s| s.fixtures.iter().filter(|f| f.score.is_some() && (f.a == c.clan.id || f.b == c.clan.id)).count()).unwrap_or(0);
-        if division(c) == "open" && last_in_open_before(c) && n > 0 && p + 1 >= n && played >= 2 {
-            out.push(json!({"key": "relegation", "args": {"place": p, "clans": n}}));
+        // (in the drop zone now, or one place above it)
+        let zone = hard().drop_zone;
+        if division(c) == "open" && bottom_of_open_before(c) && n > 0 && in_zone(p, n, zone + 1) && played >= 2 {
+            out.push(json!({"key": "relegation", "args": {"place": p, "clans": n, "count": zone}}));
         }
-        let f = fate(c);
-        if f["broke"].as_u64().unwrap_or(0) > 0 {
+        let unpaid = unpaid_weeks(c);
+        if unpaid > 0 {
             let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
-            out.push(json!({"key": "broke", "args": {"weeks": f["broke"], "fund": fund}}));
+            let now = fate(c)["broke"].as_u64().unwrap_or(0) > 0;
+            out.push(json!({"key": "broke", "args": {"count": unpaid, "weeks": fate(c)["broke"], "fund": fund, "limit": hard().broke_weeks, "now": now}}));
+        }
+        // (the bills come first on Hardcore: a fund under them misses them next match week)
+        let bills: i32 = [("server", super::money::SERVER), ("vent", super::money::VENT)].iter().filter(|(w, _)| super::money::wants(c, w)).map(|(_, v)| super::length::per_week(c, *v)).sum();
+        if bills_first(c) && bills > 0 && c.fund < bills && c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
+            let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
+            out.push(json!({"key": "billsDue", "args": {"fund": fund, "bills": bills}}));
         }
         let missed = super::pace::no_shows(c);
         if missed > 0 {
@@ -379,6 +465,10 @@ pub fn warnings(c: &Career) -> Vec<Value> {
         let starters = super::people::wants_out(c).iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
         if starters >= WALKOUT - 1 {
             out.push(json!({"key": "walkout", "args": {"names": leaving.join(", "), "count": starters}}));
+        }
+        let close = slipping(c);
+        if !close.is_empty() {
+            out.push(json!({"key": "slipping", "args": {"names": close.join(", "), "count": close.len()}}));
         }
     }
     if !leaving.is_empty() && !out.iter().any(|w| w["key"] == "walkout") {
@@ -405,19 +495,18 @@ pub fn post_warnings(c: &mut Career, night: &str) {
 }
 
 /// At the end of a season (before the next starts), whether a Hardcore clan dies, and how:
-/// "relegated" (last in Open twice running), "broke" (every match week of the season the fund
-/// couldn't pay the server or Vent), "walkout" (three or more of the four who play with you leaving)
+/// "relegated" (in the bottom of Open twice running), "broke" (`Hard::broke_weeks` match weeks of
+/// the season the fund couldn't pay the server or Vent, and still broke at the end: the last week
+/// paid is a way out), "walkout" (three or more of the four who play with you leaving)
 pub fn death(c: &Career, leaving: &[String]) -> Option<&'static str> {
     if !hardcore(c) || dead(c).is_some() {
         return None;
     }
     let (p, n) = place(c);
-    if division(c) == "open" && n > 0 && p >= n && last_in_open_before(c) {
+    if division(c) == "open" && in_zone(p, n, hard().drop_zone) && bottom_of_open_before(c) {
         return Some("relegated");
     }
-    let f = fate(c);
-    let weeks = f["weeks"].as_u64().unwrap_or(0);
-    if weeks >= 4 && f["broke"].as_u64().unwrap_or(0) >= weeks {
+    if unpaid_weeks(c) >= hard().broke_weeks && fate(c)["broke"].as_u64().unwrap_or(0) > 0 {
         return Some("broke");
     }
     let starters = leaving.iter().filter(|id| c.player(id).is_some_and(|p| !p.bench)).count();
@@ -494,10 +583,32 @@ pub fn memorial(c: &Career, how: &str, at: u64) -> Value {
     })
 }
 
-/// The clan dies: the memorial written, the career closed
+/// The clan dies: the memorial written (with the numbers that ended it, for the death screen to
+/// say: who left, the unpaid weeks, the two places), the career closed
 pub fn die(c: &mut Career, how: &str, at: u64) {
-    let m = memorial(c, how, at);
+    let mut m = memorial(c, how, at);
+    m["why"] = why(c, how);
     fate_mut(c)["dead"] = m;
+}
+
+/// What ended the clan, in numbers
+fn why(c: &Career, how: &str) -> Value {
+    match how {
+        "walkout" => {
+            let names: Vec<String> = super::people::wants_out(c).iter().filter_map(|id| c.player(id)).filter(|p| !p.bench).map(|p| p.name.clone()).collect();
+            json!({"names": names.join(", "), "count": names.len()})
+        }
+        "broke" => {
+            let fund = if c.fund < 0 { format!("-${}", -c.fund) } else { format!("${}", c.fund) };
+            json!({"count": unpaid_weeks(c), "fund": fund})
+        }
+        "relegated" => {
+            let (p, n) = place(c);
+            let before = super::ladder::history(c).last().and_then(|e| e["place"].as_u64()).unwrap_or(0);
+            json!({"place": p, "clans": n, "before": before})
+        }
+        _ => json!({}),
+    }
 }
 
 /// Going on after the clan died, as Standard: the badge gone for good, the memorial kept (as
@@ -517,6 +628,9 @@ pub fn go_on(c: &mut Career) -> Result<String, String> {
     }
     let f = fate_mut(c);
     f["broke"] = json!(0);
+    if let Some(o) = f.as_object_mut() {
+        o.remove("unpaid");
+    }
     Ok(how)
 }
 
@@ -525,6 +639,9 @@ pub fn new_season(c: &mut Career) {
     let f = fate_mut(c);
     f["weeks"] = json!(0);
     f["broke"] = json!(0);
+    if let Some(o) = f.as_object_mut() {
+        o.remove("unpaid");
+    }
 }
 
 /// For the page: the level, the badge, warnings, the memorial, a replay, a transfer lock
@@ -735,6 +852,126 @@ mod tests {
     }
 
     #[test]
+    fn hardcore_counts_the_seasons_unpaid_weeks_and_a_paid_last_week_is_a_way_out() {
+        // (S-06: "broke" needed every match week of a season unpaid, so it never happened)
+        let lim = hard().broke_weeks;
+        let mut c = career("hardcore");
+        for _ in 0..lim - 1 {
+            after_week(&mut c, true);
+        }
+        let w = warnings(&c).into_iter().find(|w| w["key"] == "broke").expect("warned from the first unpaid week");
+        assert_eq!((w["args"]["count"].as_u64(), w["args"]["limit"].as_u64()), (Some(lim - 1), Some(lim)));
+        assert_eq!(death(&c, &[]), None, "one short of the limit");
+        after_week(&mut c, false);
+        after_week(&mut c, true);
+        assert_eq!(unpaid_weeks(&c), lim, "the season's weeks, not only a run");
+        assert_eq!(death(&c, &[]), Some("broke"), "the limit, and still broke at the end");
+        after_week(&mut c, false);
+        assert_eq!(death(&c, &[]), None, "the bills paid in the last week: a way out");
+        assert!(warnings(&c).iter().any(|w| w["key"] == "broke" && w["args"]["now"] == false), "still counted, so still warned");
+        new_season(&mut c);
+        assert_eq!(unpaid_weeks(&c), 0);
+        assert!(!warnings(&c).iter().any(|w| w["key"] == "broke"));
+        // Standard: never counted, never warned, never dies
+        let mut s = career("standard");
+        for _ in 0..10 {
+            after_week(&mut s, true);
+        }
+        assert_eq!(unpaid_weeks(&s), 0);
+        assert!(s.extra["fate"].get("unpaid").is_none(), "nothing new in a Standard save");
+        assert_eq!(death(&s, &[]), None);
+        // going on after dying broke starts clean
+        let mut d = career("hardcore");
+        for _ in 0..lim {
+            after_week(&mut d, true);
+        }
+        die(&mut d, "broke", 1);
+        go_on(&mut d).unwrap();
+        assert_eq!(unpaid_weeks(&d), 0);
+    }
+
+    #[test]
+    fn a_losing_hardcore_clan_loses_its_people() {
+        let q = hard().quit_morale;
+        let mut c = career("hardcore");
+        let me = c.clan.id.clone();
+        // (a losing season: every match of yours lost so far)
+        let s = c.league.as_mut().unwrap();
+        let mut played = 0;
+        for f in s.fixtures.iter_mut().filter(|f| f.a == me || f.b == me).take(3) {
+            f.score = Some(if f.a == me { [5, 16] } else { [16, 5] });
+            played += 1;
+        }
+        assert_eq!(played, 3);
+        assert!(losing(&c));
+        // (one bad season is a scare, not the end: the season before has to have been lost too)
+        c.extra.insert("history".into(), json!([{"division": "open", "place": 3, "clans": 8, "won": 5, "lost": 2}]));
+        assert!(!keeps_losing(&c) && quit_morale(&c).is_none());
+        c.extra.insert("history".into(), json!([{"division": "open", "place": 6, "clans": 8, "won": 2, "lost": 5}]));
+        assert!(keeps_losing(&c));
+        let four: Vec<String> = c.players.iter().filter(|p| p.clan == me && !p.bench).map(|p| p.id.clone()).take(4).collect();
+        for id in &four {
+            let p = c.player_mut(id).unwrap();
+            p.feel = 1;
+            p.morale = 0;
+        }
+        assert!(super::super::people::wants_out(&c).is_empty());
+        // one step above the line: warned by name, not leaving yet
+        c.player_mut(&four[0]).unwrap().morale = q + 1;
+        let w = warnings(&c).into_iter().find(|w| w["key"] == "slipping").expect("slipping");
+        assert_eq!(w["args"]["count"], 1);
+        assert!(super::super::people::wants_out(&c).is_empty());
+        // at the line: wants out though they like you
+        c.player_mut(&four[0]).unwrap().morale = q;
+        assert_eq!(super::super::people::wants_out(&c), vec![four[0].clone()]);
+        assert!(warnings(&c).iter().any(|w| w["key"] == "leaving"));
+        assert!(!warnings(&c).iter().any(|w| w["key"] == "slipping"), "named once, as leaving");
+        // three starters that miserable: warned at two, the clan dies at the season's end
+        c.player_mut(&four[1]).unwrap().morale = q;
+        assert!(warnings(&c).iter().any(|w| w["key"] == "walkout"));
+        c.player_mut(&four[2]).unwrap().morale = q;
+        assert_eq!(death(&c, &super::super::people::wants_out(&c)), Some("walkout"));
+        // winning, the same people stay: it's a losing clan that loses them
+        let mut w = c.clone();
+        for f in w.league.as_mut().unwrap().fixtures.iter_mut().filter(|f| f.score.is_some()) {
+            f.score = Some(if f.a == me { [16, 5] } else { [5, 16] });
+        }
+        assert!(!losing(&w));
+        assert!(super::super::people::wants_out(&w).is_empty());
+        assert_eq!(death(&w, &super::super::people::wants_out(&w)), None);
+        // the same clan on Standard: low morale alone isn't enough there, nothing changes
+        let mut s = c.clone();
+        s.consequences = "standard".into();
+        assert!(super::super::people::wants_out(&s).is_empty());
+        assert!(!warnings(&s).iter().any(|w| w["key"] == "slipping" || w["key"] == "walkout"));
+        assert_eq!(death(&s, &super::super::people::wants_out(&s)), None);
+    }
+
+    #[test]
+    fn hardcore_warns_when_the_fund_cant_cover_next_weeks_bills() {
+        let mut c = career("hardcore");
+        c.fund = 6;
+        let w = warnings(&c).into_iter().find(|w| w["key"] == "billsDue").expect("billsDue");
+        assert_eq!((w["args"]["fund"].as_str(), w["args"]["bills"].as_i64()), (Some("$6"), Some(10)));
+        c.fund = 10;
+        assert!(!warnings(&c).iter().any(|w| w["key"] == "billsDue"), "it holds them");
+        // without Vent the bill is the server's $8
+        super::super::money::set_wants(&mut c, "vent", false);
+        c.fund = 7;
+        assert!(warnings(&c).iter().any(|w| w["key"] == "billsDue" && w["args"]["bills"] == 8));
+        let mut s = career("standard");
+        s.fund = 0;
+        assert!(!warnings(&s).iter().any(|w| w["key"] == "billsDue"), "Standard: the chip-ins pay them, no warning");
+    }
+
+    #[test]
+    fn the_drop_zone_counts_from_the_bottom() {
+        assert!(in_zone(8, 8, 1) && !in_zone(7, 8, 1));
+        assert!(in_zone(7, 8, 2) && in_zone(8, 8, 2) && !in_zone(6, 8, 2));
+        assert!(!in_zone(0, 8, 2) && !in_zone(1, 0, 1), "not in a table: never");
+    }
+
+    #[test]
     fn last_in_open_twice_is_the_end() {
         let mut c = career("hardcore");
         let s = c.league.as_mut().unwrap();
@@ -756,9 +993,13 @@ mod tests {
         lost(&mut c.nights[0], 13, 2);
         c.nights[0].result.as_mut().unwrap().teams[0].push(super::super::save::Line { name: "Celery".into(), id: "celery".into(), k5: 1, ..Default::default() });
         c.extra.insert("history".into(), json!([{"division": "main", "place": 2, "won": 5, "lost": 2, "ended": "champions", "moments": [{"key": "bigWin"}]}]));
+        for _ in 0..hard().broke_weeks {
+            after_week(&mut c, true);
+        }
         die(&mut c, "broke", 9);
         let d = dead(&c).unwrap();
         assert_eq!(d["how"], "broke");
+        assert_eq!(d["why"]["count"], hard().broke_weeks, "the death screen's numbers");
         assert_eq!(d["titles"], 1);
         assert_eq!(d["best"]["division"], "main");
         assert!(d["moments"].as_array().unwrap().iter().any(|m| m["key"] == "ace" && m["who"] == "Celery"));

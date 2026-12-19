@@ -444,3 +444,6 @@
 .rooms-take-regions button:hover { background: var(--panel-2); }
 .rooms-take-regions [aria-pressed="true"] { background: var(--deep, #262b20); box-shadow: var(--sunken); color: var(--ct); }
 @media (max-width: 760px) { .rooms-take-regions button { min-height: 44px; } }
+/* Hardcore: the unpaid weeks on the Fund page (S-06) */
+.rooms-fund .career-fund-broke { padding: 8px 12px; margin: 10px 0; }
+.rooms-fund .career-fund-broke p { line-height: 1.4; }

@@ -2411,16 +2411,21 @@
     "how": {
       "relegated": {
         "short": "dropped by the league",
-        "text": "Last in Open two seasons running. The admins dropped {{clan}} from the league, and the channel went quiet."
+        "text": "At the bottom of Open two seasons running. The admins dropped {{clan}} from the league, and the channel went quiet."
       },
       "broke": {
         "short": "ran out of money",
-        "text": "A whole season the fund couldn't pay its bills. The server went first, then Vent, then {{clan}}."
+        "text": "Week after week the fund couldn't pay its bills, and when the season ended it still couldn't. The server went first, then Vent, then {{clan}}."
       },
       "walkout": {
         "short": "the roster walked out",
         "text": "Three of the four who played with you left in one off-season. {{clan}} was a tag with nobody behind it."
       }
+    },
+    "why": {
+      "walkout": "Who left: {{names}}.",
+      "broke": "{{count}} match weeks of the last season went unpaid, the last one too. The fund ended at {{fund}}.",
+      "relegated": "Place {{before}} of {{clans}} in Open the season before, then {{place}} of {{clans}}."
     },
     "seasons": "Seasons",
     "record": "Matches won - lost",
@@ -2454,13 +2459,15 @@
   },
   "warnings": {
     "relegation": {
-      "title": "One more last place and the league drops you.",
-      "text": "Last in Open last season, and {{place}} of {{clans}} now.",
+      "title": "One more season at the bottom and the league drops you.",
+      "text_one": "Last in Open last season, and {{place}} of {{clans}} now. Finish last again and the admins drop the clan.",
+      "text_other": "In the bottom {{count}} of Open last season, and {{place}} of {{clans}} now. Finish there again and the admins drop the clan.",
       "irc": "admin: reminder, clans finishing last in Open twice in a row lose their spot. you're on the list"
     },
     "broke": {
-      "title": "The fund is empty.",
-      "text": "{{weeks}} match weeks in a row the fund couldn't pay the server or Vent (the fund is at {{fund}}). A whole season like this and the clan is done.",
+      "title": "The fund can't pay its bills.",
+      "text_one": "The server or Vent went unpaid {{count}} match week this season (the fund is at {{fund}}). {{limit}} unpaid weeks in one season, still broke when it ends, and the clan is done.",
+      "text_other": "The server or Vent went unpaid {{count}} match weeks this season (the fund is at {{fund}}). {{limit}} unpaid weeks in one season, still broke when it ends, and the clan is done.",
       "irc": "the server bill bounced. nobody's said it out loud yet"
     },
     "walkout": {
@@ -2472,6 +2479,17 @@
       "title": "Someone wants out.",
       "text": "{{names}} will leave in the off-season unless things change: a win, minutes, a kind word.",
       "irc": "{{names}} changed their away message to 'looking for a team'"
+    },
+    "billsDue": {
+      "title": "The fund can't cover next week's bills.",
+      "text": "It has {{fund}}, and the server and Vent you keep cost ${{bills}} a match week. On Hardcore the bills are paid first, before anyone chips in: spend less, or drop something.",
+      "irc": "who's paying for the server this month? asking for a friend"
+    },
+    "slipping": {
+      "title": "Morale is cracking.",
+      "text_one": "{{names}} is one bad week from wanting out. On Hardcore a losing clan loses its people. A win, minutes or a kind word can turn it around.",
+      "text_other": "{{names}} are one bad week from wanting out. On Hardcore a losing clan loses its people. A win, minutes or a kind word can turn it around.",
+      "irc": "nobody typed gg after the last one"
     },
     "noShows": {
       "title": "No-shows count against you.",
@@ -3651,7 +3669,8 @@
       "keep": "Keep it",
       "moreFrom": "Where more comes from",
       "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
-      "zero": "When the fund can't pay the server or Vent you keep, that week goes without them. On Hardcore a whole season of weeks like that ends the clan.",
+      "brokeFix": "Ways out: win (more of the clan chips in when they're happy), spend less, or drop Vent or the server below, which hurts morale.",
+      "zero": "When the fund can't pay the server or Vent you keep, that week goes without them. On Hardcore the bills are paid first, from what's in the fund, before anyone chips in, and too many unpaid weeks in one season end the clan: the warning counts them.",
       "close": "Close"
     },
     "locker": {
@@ -5245,6 +5264,12 @@
     "toTonight": "Open tonight",
     "needs": "Needs you",
     "new": "New",
+    "hardTag": "Hardcore",
+    "hardGo": {
+      "fund": "Open the fund",
+      "league": "See the table",
+      "team": "See the team"
+    },
     "cupOffer": "Weekend cup: {{name}}. A one-day bracket for prize money: ${{entry}} in, ${{prize}} to the winner. Never required.",
     "look": "Look",
     "tired_one": "{{names}} is tired and plays a bit worse until they rest.",

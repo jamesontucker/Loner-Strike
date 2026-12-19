@@ -11,6 +11,7 @@
     "events": [],
     "fate": {
       "broke": 3,
+      "unpaid": 3,
       "weeks": 3
     },
     "fund": -12,
@@ -3707,7 +3708,10 @@
     "warnings": [
       {
         "args": {
+          "count": 3,
           "fund": "-$12",
+          "limit": 4,
+          "now": true,
           "weeks": 3
         },
         "key": "broke"
