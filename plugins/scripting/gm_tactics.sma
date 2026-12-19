@@ -40,6 +40,10 @@ new g_pEv, g_pNowT, g_pNowCT, g_pPlans, g_pDone[3]
 // gm_career_calls: "<suggested> <taken> <overruled>" (every person's together). Any person on the
 // caller's side may call (co-op Career has up to five); with more than one there, he answers by name.
 new g_Suggested, g_Taken, g_Overruled
+// A suggestion made while the side's caller is dead (or the round is over and he's down): he hears it when he's
+// back at the next round's start and answers it then (task_now); the person is told so at once. One a side, the
+// latest; who made it (0 none) and the plan's words
+new g_PendId[3], g_PendPlan[3][64]
 new g_Done[3]                // the last result of each side's it has written down
 new bool:g_ModeBook          // the map has one of the app's mode plan books (maps/<map>.mode.lsp)
 new g_Last[3][48]
@@ -283,30 +287,25 @@ public tactics_said(id, const said[])
 	// Career: the caller on your side (a bot), when there's one tonight
 	new caller = career_caller(id, team)
 	static const SUGGEST[][] = { "suggest ", "how about ", "what about ", "maybe ", "we could do ", "should we do " }
-	for (new i = 0; i < sizeof SUGGEST && caller; i++)
+	// (a dead caller hears nothing until he's back: the suggestion waits for the next round's start, and the
+	// person hears so now - from the chat or the app's overlay and phone, which say it the same way)
+	new down = caller ? 0 : career_caller_down(id, team)
+	for (new i = 0; i < sizeof SUGGEST && (caller || down); i++)
 	{
 		new len = strlen(SUGGEST[i])
 		if (!equal(msg, SUGGEST[i], len) || !msg[len])
 			continue
-		g_Suggested++
-		new tp = get_cvar_pointer("gm_career_trust")
-		new trust = tp ? clamp(get_pcvar_num(tp), 0, 100) : 50
-		if (random_num(0, 99) >= trust)
+		if (!caller)
 		{
-			caller_says(caller, id, team, "nah not this round")
-			career_count()
+			g_PendId[team] = id
+			copy(g_PendPlan[team], charsmax(g_PendPlan[]), msg[len])
+			new cname[32]
+			get_user_name(down, cname, charsmax(cname))
+			client_print(id, print_chat, "%L", id, "TAC_CALLER_DOWN", cname)
+			log_amx("calls: a suggestion for %s, dead: it waits for the next round (%s)", cname, g_PendPlan[team])
 			return 1
 		}
-		formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], msg[len])
-		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
-		{
-			caller_says(caller, id, team, "we dont have that one")
-			career_count()
-			return 1
-		}
-		g_Taken++
-		caller_says(caller, id, team, fmt("ok %s", text))
-		career_count()
+		suggest_now(id, team, caller, msg[len])
 		return 1
 	}
 	static const DO[][] = { "lets do ", "lets run ", "lets play ", "lets go with ", "lets try ", "let us do ", "can we do ", "we do ", "ok do ", "do ", "run ", "play ", "go with ", "plan " }
@@ -322,6 +321,8 @@ public tactics_said(id, const said[])
 		formatex(cmd, charsmax(cmd), "ls_plan call %s %d %s", side[team], odds, msg[len])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 			return 0
+		// (a suggestion still waiting for a dead caller is over: this call is the side's now)
+		g_PendId[team] = 0
 		client_print(id, print_chat, "%L", id, equal(res, "next") ? "TAC_NEXT" : "TAC_RUNNING", text)
 		// (over the caller's head: it wins, and he remembers)
 		if (caller)
@@ -330,9 +331,76 @@ public tactics_said(id, const said[])
 			caller_says(caller, id, team, "fine. your call")
 			career_count()
 		}
+		// (a call over a dead caller's head counts as an overrule too)
+		else if (career_caller_down(id, team))
+		{
+			g_Overruled++
+			career_count()
+		}
 		return 1
 	}
 	return 0
+}
+
+// A suggestion to the caller, alive: he takes it (gm_career_trust's odds) or not, and says so in team chat
+suggest_now(id, team, caller, const plan[])
+{
+	new const side[][] = { "", "t", "ct" }
+	new cmd[160], res[24], text[64]
+	g_Suggested++
+	new tp = get_cvar_pointer("gm_career_trust")
+	new trust = tp ? clamp(get_pcvar_num(tp), 0, 100) : 50
+	if (random_num(0, 99) >= trust)
+	{
+		caller_says(caller, id, team, "nah not this round")
+		career_count()
+		return
+	}
+	formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], plan)
+	if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
+	{
+		caller_says(caller, id, team, "we dont have that one")
+		career_count()
+		return
+	}
+	g_Taken++
+	caller_says(caller, id, team, fmt("ok %s", text))
+	career_count()
+}
+
+// The suggestions waiting for a dead caller: his answer once he's alive again (the next round's start). One whose
+// person left, or on a side that has no caller any more, goes
+pending_suggestions()
+{
+	for (new t = 1; t <= 2; t++)
+	{
+		new id = g_PendId[t]
+		if (!id)
+			continue
+		if (!is_user_connected(id))
+		{
+			g_PendId[t] = 0
+			continue
+		}
+		new team = get_user_team(id)
+		if (team != 1 && team != 2)
+			team = watch_side(id)
+		if (team != t)
+		{
+			g_PendId[t] = 0
+			continue
+		}
+		new caller = career_caller(id, t)
+		if (!caller)
+		{
+			if (!career_caller_down(id, t))
+				g_PendId[t] = 0
+			continue
+		}
+		g_PendId[t] = 0
+		log_amx("calls: the waiting suggestion to the caller, back (%s)", g_PendPlan[t])
+		suggest_now(id, t, caller, g_PendPlan[t])
+	}
 }
 
 // The side gm_scrim says the host's clan is on while he watches his Career night (1 T, 2 CT); 0 not
@@ -356,6 +424,26 @@ career_caller(id, team)
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
+			continue
+		get_user_name(p, name, charsmax(name))
+		if (equali(name, want))
+			return p
+	}
+	return 0
+}
+
+// The bot caller on the person's side tonight when he's dead (connected, on the side, not alive); 0 none, or alive
+career_caller_down(id, team)
+{
+	if (!get_cvar_pointer("bot_ls_caller") || !is_user_connected(id) || is_user_bot(id))
+		return 0
+	new want[32], name[32]
+	get_cvar_string("bot_ls_caller", want, charsmax(want))
+	if (!want[0])
+		return 0
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p) || is_user_alive(p) || get_user_team(p) != team)
 			continue
 		get_user_name(p, name, charsmax(name))
 		if (equali(name, want))
@@ -427,6 +515,7 @@ mode_books_follow()
 public task_now()
 {
 	mode_books_follow()
+	pending_suggestions()
 	if (!g_pNowT || !g_pNowCT || !g_pPlans)
 		return
 	for (new t = 1; t <= 2; t++)
