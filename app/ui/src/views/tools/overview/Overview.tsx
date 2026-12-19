@@ -176,7 +176,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
   const title = (
     <>
       <span className="map-title">{map}</span>
-      {i && <span className={`tag ${hasCurrent ? "" : "ov-none"}`}>{!i.current ? tx("noOverviewYet") : i.current.ours ? tx("overviewMade") : hasCurrent ? tx("overview") : tx("overviewFileMissing")}</span>}
+      {i && <span className={`tag ${hasCurrent ? "" : "ov-none"}`}>{!i.current ? tx("noOverviewYet") : i.current.auto ? tx("madeAutomatically") : i.current.ours ? tx("overviewMade") : hasCurrent ? tx("overview") : tx("overviewFileMissing")}</span>}
       <button className="btn small" onClick={onBack}>{tx("otherMap")}</button>
     </>
   );
@@ -330,7 +330,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
                 </div>
               </div>
             ) : (
-              i.current && !i.current.ours && <p className="small-note muted">{tx("oldFilesKeptBak")}</p>
+              i.current && (i.current.auto ? <p className="small-note muted">{tx("madeAutomaticallyNote", { map })}</p> : !i.current.ours && <p className="small-note muted">{tx("oldFilesKeptBak")}</p>)
             )}
             {i.backups && !done && <p className="small-note muted">{tx("putOldOverviewBackAlt")}</p>}
           </section>

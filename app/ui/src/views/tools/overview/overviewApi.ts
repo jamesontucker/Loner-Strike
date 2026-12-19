@@ -27,7 +27,7 @@ export const DEFAULT_CHOICE: Choice = { style: "game", roofs: "nav", cut: null, 
 export type OverviewInfo = {
   name: string;
   game: string;
-  current: { file: string; readable: boolean; image: string | null; imageFound: boolean; ours: boolean; zoom: number | null; rotated: boolean | null } | null;
+  current: { file: string; readable: boolean; image: string | null; imageFound: boolean; ours: boolean; /** auto radar made it (Settings › Game) */ auto?: boolean; zoom: number | null; rotated: boolean | null } | null;
   hasNav: boolean;
   heights: { low: number; high: number; cut: number };
   frame: { zoom: number; origin: [number, number, number]; rotated: boolean };

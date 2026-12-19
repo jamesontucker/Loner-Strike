@@ -25,6 +25,7 @@ pub mod render;
 mod devserve;
 pub mod shot;
 pub mod overview;
+pub mod autoradar; // 2.0: radars made for maps that have none (Settings › Game)
 pub mod demos;
 pub mod clip; // 1.1.1: Demo to clip (the game records, ffmpeg encodes)
 pub mod ffmpeg; // 1.1.1: ffmpeg for clips, downloaded on first use (sha256-pinned)
@@ -353,6 +354,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(render::routes())
         .merge(shot::routes())
         .merge(overview::routes())
+        .merge(autoradar::routes())
         .merge(demos::routes())
         .merge(clip::routes())
         .merge(plugins::routes())

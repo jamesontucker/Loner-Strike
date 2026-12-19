@@ -3519,12 +3519,26 @@ pub(crate) fn remote_starting(id: &str) -> bool {
 }
 
 pub fn start(id: &str) -> Result<(), String> {
-    start_as(id, false).inspect(|_| crate::hostwatch::starting(id))
+    start_as(id, false).inspect(|_| {
+        crate::hostwatch::starting(id);
+        want_radar(id);
+    })
+}
+
+/// A server started: its map gets a radar if it has none (tools/autoradar.rs), in its folder here,
+/// so the players joining download it from the next load (the map's .res lists it)
+fn want_radar(id: &str) {
+    if let (Some(e), Some(g)) = (get(id), game_for(id, || None)) {
+        crate::tools::autoradar::want_in(&g, &e.map);
+    }
 }
 
 /// start, by the updater once a server's updates are in (or put back)
 pub(crate) fn start_after_update(id: &str) -> Result<(), String> {
-    start_as(id, true).inspect(|_| crate::hostwatch::starting(id))
+    start_as(id, true).inspect(|_| {
+        crate::hostwatch::starting(id);
+        want_radar(id);
+    })
 }
 
 fn start_as(id: &str, by_update: bool) -> Result<(), String> {

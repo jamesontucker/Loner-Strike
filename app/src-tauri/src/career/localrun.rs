@@ -1029,3 +1029,85 @@ async fn hidden_watch_speed_real() {
     assert!(ok(&summary["phases"][3], 1.6, 2.4), "2x watched: {}", summary["phases"][3]);
     println!("HIDDEN WATCH SPEED PASS");
 }
+
+/// Auto radar the real way (tools/autoradar.rs), in a server copy standing in for the game:
+/// LS_LOCAL_GAME (whose maps LS_RADAR_MAPS, comma-separated, have no overview), LS_STANDIN,
+/// LS_LOCAL_OUT, and LS_RADAR_PROBE (a stand-in that asks the server for its resource list,
+/// "sendres", and says which of the given files are in it).
+/// 1. The setting off: Play on each map makes no overview.
+/// 2. On: Play on each map starts the game at once (the launch isn't held up) and the radar is made
+///    in the background while it loads: overviews/<map>.txt and .bmp, marked as made automatically.
+/// 3. The next load of each map: the resource list a joining player gets has both files (the map's
+///    .res lists them), so players download it from the server.
+///   `cargo test auto_radar_real -- --ignored --nocapture --test-threads=1`
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn auto_radar_real() {
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let maps: Vec<String> = env("LS_RADAR_MAPS").split(',').map(String::from).collect();
+    let probe = PathBuf::from(env("LS_RADAR_PROBE"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    let out = out_dir("radar");
+    install_launcher(out.clone());
+    *PSCRIPT.lock().unwrap() = "1:jointeam 1;1.3:joinclass 5".into();
+    let ov = hl.join("cstrike/overviews");
+    let play = |map: String| {
+        let st = st.clone();
+        async move {
+            let req = crate::app_api::LaunchReq { map: Some(map.clone()), mode: Some("classic".into()), bots: Some(2), ..Default::default() };
+            let t = Instant::now();
+            let r = crate::app_api::launch(&st, true, req, crate::app_api::StartExtra::default()).await;
+            assert!(r.get("ok").is_some(), "Play on {map}: {r}");
+            t.elapsed()
+        }
+    };
+    let idle = || {
+        let s = crate::tools::autoradar::status();
+        s["working"].is_null() && s["queued"] == 0
+    };
+    // 1. off
+    crate::tools::autoradar::test_on(false);
+    for m in &maps {
+        play(m.clone()).await;
+        tokio::time::sleep(Duration::from_secs(20)).await;
+        stop_all();
+        assert!(!ov.join(format!("{m}.txt")).exists() && !ov.join(format!("{m}.bmp")).exists(), "{m}: made with the setting off");
+        println!("setting off: {m} played, no overview made");
+    }
+    // 2. on
+    crate::tools::autoradar::test_on(true);
+    for m in &maps {
+        let took = play(m.clone()).await;
+        println!("{m}: Play returned in {:.1} s (the game started; the radar comes in the background)", took.as_secs_f32());
+        let t = Instant::now();
+        tokio::time::sleep(Duration::from_secs(2)).await;
+        while !idle() && t.elapsed() < Duration::from_secs(300) {
+            tokio::time::sleep(Duration::from_secs(1)).await;
+        }
+        assert!(idle(), "{m}: still making it after 5 minutes");
+        let txt = std::fs::read_to_string(ov.join(format!("{m}.txt"))).unwrap_or_else(|_| panic!("{m}: no overview made"));
+        assert!(crate::tools::overview::is_auto(&txt) && ov.join(format!("{m}.bmp")).is_file(), "{m}: {txt}");
+        println!("{m}: radar made while the game ran (about {:.0} s after Play)", t.elapsed().as_secs_f32() + 2.0);
+        tokio::time::sleep(Duration::from_secs(5)).await;
+        stop_all();
+    }
+    let made = crate::tools::autoradar::status();
+    println!("notes: {}", made["made"]);
+    // 3. the next load: what a joining player is sent
+    for m in &maps {
+        play(m.clone()).await;
+        tokio::time::sleep(Duration::from_secs(15)).await;
+        let port = RUN.lock().unwrap().as_ref().map(|r| r.port).unwrap();
+        let files = format!("overviews/{m}.txt,overviews/{m}.bmp");
+        let o = Command::new(python()).arg(&probe).arg(env("LS_STANDIN")).arg(port.to_string()).arg(&files).output().expect("the probe");
+        let said = String::from_utf8_lossy(&o.stdout).to_string();
+        std::fs::write(out.join(format!("probe-{m}.log")), &said).unwrap();
+        println!("{m} probe:\n{said}");
+        stop_all();
+        assert!(o.status.success(), "{m}: the resource list a joining player gets doesn't have its overview");
+    }
+    crate::tools::autoradar::test_on(false);
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    println!("AUTO RADAR REAL PASS");
+}

@@ -1188,6 +1188,12 @@ impl MapStore {
         // a server on another machine whose copy this is: what came goes up soon
         crate::servers::mark_changed_dir(&self.game_dir);
         let now = sys::now();
+        // maps that came with no radar get one in the background (tools/autoradar.rs)
+        if let (Ok((_, maps, ..)), Some(hl), Some(game)) = (&res, self.game_dir.parent(), self.game_dir.file_name().map(|n| n.to_string_lossy().to_string())) {
+            for m in maps {
+                crate::tools::autoradar::want(crate::tools::autoradar::Want { hl: hl.to_path_buf(), game: game.clone(), map: m.clone(), cache: Some(self.maps_cache.clone()), pass: false });
+            }
+        }
         match res {
             Ok((msg, maps, kept, skipped, replaced)) => self.update(id, |j| {
                 j.replaced = replaced;
@@ -1650,6 +1656,8 @@ impl MapStore {
                 if !archive::safe_map(m) || crate::maps::ships_with_app(m) {
                     continue;
                 }
+                // the radar auto radar made for it (and a .res made only for that)
+                crate::tools::autoradar::forget(&self.cstrike, m);
                 // navigation the bots learned for it, and the cached picture
                 for p in [
                     self.cstrike.join("maps").join(format!("{m}.nav")),
