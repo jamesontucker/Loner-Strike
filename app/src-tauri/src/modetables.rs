@@ -245,7 +245,7 @@ fn cfg_set(text: &str, cvar: &str, value: &str) -> String {
     out
 }
 
-fn get(text: &str, loc: &Loc) -> Option<String> {
+fn loc_get(text: &str, loc: &Loc) -> Option<String> {
     match loc {
         Loc::Key { section, key, .. } => amx_get(text, section, key),
         Loc::List { section, key, idx, .. } => amx_get(text, section, key).and_then(|v| list_items(&v).get(*idx).cloned()),
@@ -253,7 +253,7 @@ fn get(text: &str, loc: &Loc) -> Option<String> {
     }
 }
 
-fn set(text: &str, loc: &Loc, value: &str) -> String {
+fn loc_set(text: &str, loc: &Loc, value: &str) -> String {
     match loc {
         Loc::Key { section, key, .. } => amx_set(text, section, key, value),
         Loc::List { section, key, idx, .. } => list_set(text, section, key, *idx, value),
@@ -312,7 +312,7 @@ fn amx_row(file: &'static str, section: &str, cols: &[Col], text: &str, defaults
             .map(|(i, c)| {
                 let loc = Loc::Key { file, section: section.to_string(), key: c.key.to_string() };
                 let default = defaults.get(i).map(|d| d.to_string());
-                let value = get(text, &loc).or_else(|| default.clone())?;
+                let value = loc_get(text, &loc).or_else(|| default.clone())?;
                 Some(Cell { loc, value, default })
             })
             .collect(),
@@ -365,8 +365,8 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
             const HARD: &str = "Hard Coded Items Costs";
             for (k, _) in amx_sections(t).into_iter().find(|(s, _)| s == HARD).map(|s| s.1).unwrap_or_default() {
                 let loc = Loc::Key { file: ZP4_SETTINGS, section: HARD.into(), key: k.clone() };
-                let value = get(t, &loc).unwrap_or_default();
-                let default = get(ZP4_SETTINGS_SHIPPED, &loc);
+                let value = loc_get(t, &loc).unwrap_or_default();
+                let default = loc_get(ZP4_SETTINGS_SHIPPED, &loc);
                 rows.push(Row { id: k.clone(), label: title_case(&k), cells: vec![Some(Cell { loc, value, default })] });
             }
             const WEAPONS: &str = "Extra Items: Weapons and their costs";
@@ -374,9 +374,9 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
             let shipped = amx_get(ZP4_SETTINGS_SHIPPED, WEAPONS, "NAMES").map(|v| list_items(&v)).unwrap_or_default();
             for (i, n) in names.iter().enumerate() {
                 let loc = Loc::List { file: ZP4_SETTINGS, section: WEAPONS, key: "COSTS", idx: i };
-                let Some(value) = get(t, &loc) else { continue };
+                let Some(value) = loc_get(t, &loc) else { continue };
                 // (the shipped cost when it's still the shipped weapon at that place)
-                let default = (shipped.get(i) == Some(n)).then(|| get(ZP4_SETTINGS_SHIPPED, &loc)).flatten();
+                let default = (shipped.get(i) == Some(n)).then(|| loc_get(ZP4_SETTINGS_SHIPPED, &loc)).flatten();
                 rows.push(Row { id: format!("weapon:{i}"), label: n.clone(), cells: vec![Some(Cell { loc, value, default })] });
             }
             out.push(Table { id: "zp4_items", cols: COST_COLS, rows });
@@ -399,8 +399,8 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
                         .iter()
                         .map(|c| {
                             let loc = Loc::Cvar { file: SH_CONFIG, cvar: format!("{h}_{}", c.key) };
-                            let value = get(t, &loc)?;
-                            Some(Cell { default: get(SH_SHIPPED, &loc), loc, value })
+                            let value = loc_get(t, &loc)?;
+                            Some(Cell { default: loc_get(SH_SHIPPED, &loc), loc, value })
                         })
                         .collect(),
                 })
@@ -580,8 +580,8 @@ pub fn before_start(game_dir: &Path) {
         let Ok(text) = crate::sys::read_latin1(&p) else { continue };
         let mut new = text.clone();
         for (loc, v) in &changes {
-            if get(&new, loc).as_deref() != Some(v.as_str()) {
-                new = set(&new, loc, v);
+            if loc_get(&new, loc).as_deref() != Some(v.as_str()) {
+                new = loc_set(&new, loc, v);
             }
         }
         if new != text {
@@ -719,7 +719,7 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
     for (loc, v) in &changes {
         let f = file_of(loc);
         let text = by_file.entry(f).or_insert_with(|| files.get(f).cloned().unwrap_or_default());
-        *text = set(text, loc, v);
+        *text = loc_set(text, loc, v);
     }
     for (f, text) in &by_file {
         if files.get(f) != Some(text) {
