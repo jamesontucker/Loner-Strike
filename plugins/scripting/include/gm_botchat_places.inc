@@ -225,12 +225,38 @@ bool:list_item(const list[], k, out[], len)
 // place(s)". Each is a place the map's nav really has (Callouts tool, gm_botchat_places); read before
 // PLACE_ALIAS, so dust2's "ramp" is A here. Not given to the order model's place list (its input stays as it
 // was trained); the rule parser and the chat reader take them (owner 2026-12-18: "going cat" got "huh cat")
+// (inferno, train, nuke and mirage: the names on the pack's renamed navs - 2026-12-18 staging, from the era demo study's
+// drills and plans; a name the map's nav doesn't have does nothing)
 new const MAP_SLANG[][] =
 {
 	"de_dust2|goose,ramp,a ramp,blue,ninja,a site,a plat=a",
-	"de_dust2|car,b car,plat,b plat,platform,b window,window b,b doors,b door,b site=b",
+	"de_dust2|b car,plat,b plat,platform,b window,window b,b doors,b door,b site=b",
+	"de_dust2|car=b,long",
+	"de_dust2|a car=long",
 	"de_dust2|xbox,x box,top mid,suicide,mid boxes=mid",
-	"de_dust2|outside tunnels,outside tuns,outside tunnel=upper"
+	"de_dust2|outside tunnels,outside tuns,outside tunnel=upper",
+	"de_inferno|balc,balcony=balcony",
+	"de_inferno|lib,library=library",
+	"de_inferno|boiler,boiler room=apps",
+	"de_inferno|top banana,top of banana,logs,top nana=banana",
+	"de_inferno|car=banana,b",
+	"de_inferno|coffins,coffin,dark,construction,b site,fountain=b",
+	"de_inferno|graveyard,grave,a site=a",
+	"de_inferno|sandbags,sandbag=b,a",
+	"de_inferno|second mid,2nd mid,lower mid,long mid,short mid=mid",
+	"de_train|ladder room,ladder=ladder",
+	"de_train|main,main yard,yard,trains,lower yard=courtyard",
+	"de_train|b halls,b hall,bathroom,bathrooms=bathroom",
+	"de_train|upper b,lower b,b site=b",
+	"de_train|a site,a front,back of a=a",
+	"de_nuke|squeaky,squeaky door=hut",
+	"de_nuke|silo,silos,yard,red box=outside",
+	"de_nuke|rafters,a site=a",
+	"de_nuke|vents,vent=vent",
+	"de_nuke|lower,b site=b",
+	"de_mirage|a halls,a hall=carpets",
+	"de_mirage|halls,b hall=b halls",
+	"de_mirage|corridor,connector=corridor"
 }
 
 // The place `said` is, the nearest to id of those it may be ("" none)

@@ -13886,13 +13886,15 @@ place_learned(const place[], const Float:at[3])
 // own bomb site positions (CZ changed some maps, so only clear matches are here): the map,
 // then a site's middle and its letter, twice. Nuke's sites sit one above the other and aren't
 // listed
+// (inferno and train put right 2026-12-18: CZ's navs had them the other way from the era's callouts - banana is
+// B, the drills and plans from the 2008-09 demo study agree; the pack's renamed navs too)
 static const SITE_MAPS[][] = { "de_airstrip", "de_aztec", "de_cbble", "de_chateau", "de_dust", "de_dust2", "de_inferno",
 	"de_piranesi", "de_storm", "de_survivor", "de_train", "de_vertigo" }
 static const SITE_AT[][6] = {
 	{ 256, -288, 'a', -2400, -2720, 'b' }, { -536, -1512, 'a', -2048, 1056, 'b' }, { -2800, -1744, 'a', 1072, -1040, 'b' },
 	{ 2232, 1220, 'b', 128, 152, 'a' }, { 1952, 608, 'a', 352, -1656, 'b' }, { -1536, 2688, 'b', 1152, 2464, 'a' },
-	{ 1984, 456, 'b', 288, 2784, 'a' }, { -240, -640, 'a', -1728, 2400, 'b' }, { -1759, 2150, 'a', 1339, 1403, 'b' },
-	{ -380, -136, 'b', 2576, -408, 'a' }, { 1296, -160, 'b', 264, -1280, 'a' }, { -2280, 752, 'b', -312, 208, 'a' } }
+	{ 1984, 456, 'a', 288, 2784, 'b' }, { -240, -640, 'a', -1728, 2400, 'b' }, { -1759, 2150, 'a', 1339, 1403, 'b' },
+	{ -380, -136, 'b', 2576, -408, 'a' }, { 1296, -160, 'a', 264, -1280, 'b' }, { -2280, 752, 'b', -312, 208, 'a' } }
 
 bool:sites_from_table()
 {
@@ -26247,6 +26249,19 @@ selftest_route(&pass, &fail)
 			ok ? pass++ : fail++
 			server_print("[selftest] %s order ^"%s^" -> %d %d ^"%s^" (want goto %s)", ok ? "PASS" : "FAIL", GO[i], n > 0 ? list[0] : 0, n > 0 ? args[0] : 0,
 				n > 0 ? places[0] : "", GP[i])
+		}
+	}
+	// dust2's slang: "a car" is long's car, "b car" B's, "car" the nearer of the two (from nowhere: B, listed first)
+	{
+		static const SL[][] = { "a car", "b car", "car", "goose", "xbox", "outside tunnels" }
+		static const SP[][] = { "long", "b", "b", "a", "mid", "upper" }
+		for (new i = 0; i < sizeof SL; i++)
+		{
+			new got[32]
+			place_alias(0, SL[i], got, charsmax(got))
+			new bool:ok = bool:equal(got, SP[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s slang ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", SL[i], got, SP[i])
 		}
 	}
 	// the person's line, the model's answer, whether the written line goes instead
