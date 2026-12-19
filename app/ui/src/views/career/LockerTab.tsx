@@ -18,6 +18,7 @@ import { morePagesFor } from "./more/Links";
 import { openMore } from "./more/pages";
 import { picked } from "./weekKit";
 import { divName } from "./league/names";
+import { LooksButton } from "./looksKit";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
@@ -309,6 +310,7 @@ function Person({ p, c, setView }: { p: Player; c: CareerData; setView: (v: View
         <Portrait id={p.id} name={p.name} game={c.game} size={108} />
         <div>
           <h3>{p.name}</h3>
+          <LooksButton c={c} setView={setView} who={p.id} />
           <p className="career-pos">{t(`lineup.pos.${p.pos}`)}, {t(`rooms.locker.forms.${formWord(p)}`)}</p>
           <p className="rooms-mood" title={t("lineup.morale")}>
             <i aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <u key={k} className={k < Math.round((mood + 5) / 2) ? "on" : ""} />)}</i>

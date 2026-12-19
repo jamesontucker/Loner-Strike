@@ -14,6 +14,7 @@ import { MemorialPage, Tryouts, type StartOpts, type StartWith, type Tab } from 
 import NewCareer from "./NewCareer";
 import Fund from "./Fund";
 import { syncCrests } from "./crestFiles";
+import { noteLooks } from "./models";
 import Careers, { MovedPanel } from "./Careers";
 import Week from "./Week";
 import MatchNightPage from "./MatchNight";
@@ -82,6 +83,8 @@ export default function Career() {
   // (the rivals' words: a version per exchange, and {{clan}} filled in old saves; r5 V-007)
   const lang = useLang((s) => s.lang);
   const view = useMemo(() => (rawView ? rivalWords(rawView) : null), [rawView, lang]);
+  // (each person's own photo and model, for every picture of them: models.tsx)
+  noteLooks(view?.career);
   // (the side menu's "Week N · clan" and the Locker room count come from the careers list: fetched
   // again when the week or what's waiting changes here, so the two never read different weeks)
   const qc = useQueryClient();

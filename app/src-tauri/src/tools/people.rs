@@ -271,6 +271,10 @@ pub struct Fixed {
     /// a man or a woman chosen for them: "man", "woman", or "" (automatic: [sex], [names], then the
     /// Men and women slider). sex= on the line; an older gm_people skips it.
     pub sex: String,
+    /// their voice from the bot voice pack, picked for them (Named bots' Voice): a voice id, or ""
+    /// (automatic: the game picks one by the name). voice= on the line; gm_people skips it, and
+    /// gm_botvoice asks for it (people_voice) and keeps it as a card's voice.
+    pub voice: String,
     /// words on the line we don't know, kept as they were
     pub other: Vec<String>,
 }
@@ -295,6 +299,9 @@ fn fixed_line(f: &Fixed) -> String {
     let mut words: Vec<String> = f.traits.iter().map(|p| format!("{}={}", word(&p.key), word(&p.value))).collect();
     if let Some(sex) = sex_word(&f.sex) {
         words.push(format!("sex={sex}"));
+    }
+    if crate::botvoice::valid_id(&f.voice) {
+        words.push(format!("voice={}", f.voice));
     }
     for (k, v) in [("aim", f.aim), ("reflexes", f.reflexes), ("aggression", f.aggression), ("teamwork", f.teamwork)] {
         if let Some(v) = v {
@@ -330,6 +337,7 @@ fn parse_fixed(t: &str, hobbies: &[String]) -> Option<Fixed> {
             Some(("aggression", v)) => f.aggression = num(v),
             Some(("teamwork", v)) => f.teamwork = num(v),
             Some(("sex", v)) if sex_word(v).is_some() => f.sex = sex_word(v).unwrap_or_default().into(),
+            Some(("voice", v)) if crate::botvoice::valid_id(v) => f.voice = v.to_string(),
             _ => match Pair::parse(w, hobbies) {
                 Some(p) => f.traits.push(p),
                 None => f.other.push(w.to_string()),
@@ -753,6 +761,15 @@ pub fn check(p: &People) -> Vec<Problem> {
         }
         if !f.sex.is_empty() && sex_word(&f.sex).is_none() {
             out.push(problem(&at, format!("{label}: a man or a woman is \"man\", \"woman\", or nothing (automatic)."), true));
+        }
+        if !f.voice.is_empty() && !crate::botvoice::valid_id(&f.voice) {
+            out.push(problem(&at, format!("{label}: a voice is one of the voice pack's, or Automatic."), true));
+        } else if !f.voice.is_empty() && sex_word(&f.sex).is_none() {
+            out.push(problem(&at, format!("{label}: pick Man or Woman before a voice (a voice is a man's or a woman's)."), true));
+        } else if let Some(v) = crate::botvoice::pack::list().into_iter().find(|v| v.id == f.voice) {
+            if (v.sex == "f") != (sex_word(&f.sex) == Some("woman")) {
+                out.push(problem(&at, format!("{label}: that voice is a {}'s; pick one that fits, or Automatic.", if v.sex == "f" { "woman" } else { "man" }), true));
+            }
         }
         if let Some(w) = f.other.iter().find(|w| w.is_empty() || other_word(w) != **w) {
             out.push(problem(&at, format!("{label}: {w:?} can't go on the line (each word is one word, with no bars, quotes or ;)."), true));
@@ -2439,7 +2456,7 @@ mod tests {
         assert!(doc.people.fixed.is_empty());
         assert!(!doc.write(&doc.people).lines().any(|l| l.trim() == "[people]"));
         let mut p = doc.people.clone();
-        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), other: vec![] });
+        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), voice: String::new(), other: vec![] });
         p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
         let out = doc.write(&p);
         assert!(out.contains("[people]\n; Named bots"), "{out}");

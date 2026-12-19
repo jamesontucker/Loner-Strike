@@ -12,7 +12,7 @@ import { hasText, tr, useT } from "../../i18n";
 import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Info, useToast } from "../../ui";
 import { clanLogo, Crest, tagOf } from "./art";
-import { CT_MODELS, Lineup3D, modelOf, Portrait, T_MODELS } from "./models";
+import { CT_MODELS, Lineup3D, modelOf, ownModel, Portrait, T_MODELS } from "./models";
 import { formWord, gk, memoryText, RolePanel } from "./parts";
 import type { TabProps } from "./tabProps";
 import { CARD_STATS, failed, type Career, type Fail, type Player, type View } from "./types";
@@ -22,6 +22,7 @@ import type { Heads, StagePerson } from "./Lineup3D";
 import "./team.css";
 import MoreLinks from "./more/Links";
 import { StatsExport } from "./StatsExport";
+import { LooksButton } from "./looksKit";
 
 const YOU = "you";
 /** left to right on the stage, as the mockup stands them: the anchor in the middle */
@@ -197,7 +198,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
   const lum = (h: string) => parseInt(h.slice(1, 3), 16) * 0.3 + parseInt(h.slice(3, 5), 16) * 0.59 + parseInt(h.slice(5, 7), 16) * 0.11;
   const paint = [logo.c1, logo.c3, logo.c2].find((x) => lum(x) < 110) ?? "#2b3124";
   // (you wear a model none of the other four on the stage wears)
-  const youModel = (() => {
+  const youModel = ownModel("you") ?? (() => {
     const taken = five.filter((id) => id !== YOU).map((id) => modelOf(id, game));
     const all = [...T_MODELS, ...CT_MODELS];
     const start = all.indexOf(modelOf(`you:${c.id}`, game));
@@ -663,6 +664,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
     return (
       <>
         <h2>{t("lineup.you")}</h2>
+        <LooksButton c={view.career} setView={setView} who={YOU} />
         <p className="sm">{t("team2.youBio", { pos: t(`lineup.pos.${view.you_pos}`).toLowerCase() })}</p>
         <p className="sm dim">{t("lineup.youNote")}</p>
         {acts}
@@ -690,6 +692,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
     return (
       <>
         <h2>{p.name}</h2>
+        <LooksButton c={view.career} setView={setView} who={p.id} />
         <p className="sm">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}. &ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
         {p.cond && <p className="sm warn">{t(gk(`tryouts.cond.${p.cond}`, p.g), { fee: info?.fee ?? 0 })}</p>}
         {known === "seen" ? (
@@ -724,6 +727,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
   return (
     <>
       <h2>{p.name}</h2>
+      <LooksButton c={view.career} setView={setView} who={p.id} />
       <p className="sm team-bio">{hasText(`bios.${p.id}`, "career") ? t(`bios.${p.id}`) : t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
       <Bars rows={CARD_STATS.map((s) => [t(`lineup.${s}`), p.stats[s]])} />
       <p className="sm team-facts">

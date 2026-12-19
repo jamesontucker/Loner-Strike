@@ -250,6 +250,10 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/career/:id/coach-say"),
     ("GET", "/api/career/:id/coach-map/:night"),
     ("POST", "/api/career/:id/friends"),
+    // a person's own looks (career/persona.rs): photo, model on each side, voice
+    ("GET", "/api/career/:id/looks"),
+    ("POST", "/api/career/:id/looks"),
+    ("GET", "/api/career/:id/photo/:name"),
     // what the bots remember from the Locker room (career/lockermem.rs): reading is plain, forgetting asks
     ("GET", "/api/career/:id/talked"),
     ("POST", "/api/career/:id/talked/forget"),
@@ -334,6 +338,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/smartchat"),
     ("GET", "/api/botvoice"),
     ("GET", "/api/botvoice/voices"),
+    ("GET", "/api/botvoice/fit"),
     ("GET", "/api/botvoice/preview/:id"),
     ("POST", "/api/botvoice/download"),
     ("POST", "/api/botvoice/remove"),
@@ -2228,6 +2233,8 @@ pub const CHANGES: &[&str] = &[
     "/api/career/:id/import",
     "/api/career/import",
     "/api/career/:id/friends",
+    // (a person's own photo, model or voice in a career: each changes back with Use the default or Automatic)
+    "/api/career/:id/looks",
     "/api/botfriends/add",
     // (bots remembering you, on or off: your game's, or a hosted server's; easy to change back)
     "/api/botmemory/switch",
@@ -2478,6 +2485,7 @@ pub fn has_mask(v: &Value) -> bool {
 
 /// What each part of the app is, for app_routes.
 pub const AREAS: &[(&str, &str)] = &[
+    ("/api/botvoice/fit", "the bot voice pack's voices that fit someone in a normal game (Named bots, a bot friend's card): GET ?name=<as the game shows it>&sex=m|f&age=<kid|teen|adult|old, or years; none: any age> answers {installed, lang (the language that name chats in with the Bots page's settings now), langName, voices: [ids]}: their sex, the native cast of that language when the pack has one (else the main cast), their age group (gm_botvoice's own age table)"),
     // (career/deck.rs, halftime.rs: the Locker room's questions and the coach, described on their own)
     ("/api/career/:id/answer", "The Locker room's questions (career/deck.rs, deck.json: about 150 events from the clan, the scene and the league, picked after a night by what's true in the career: form, morale, the bench, the fund, the table, rivalries, the year). POST /api/career/:id/answer {event: the index in career.events, choice: 0-based} answers one: the reply, and what the choice does (feelings and morale, a memory, money from the fund, the lineup for the next match, the whole clan's morale, a rivalry's heat, the reputation, a promise or plan the bots recall in the game). The career's view has locker {pending: [{i: the event's index, id, key: where its words are, ctx: its context line's key, choices, fx: per choice what it does [{k: feelUp|feelDown|moraleUp|moraleDown|otherUp|otherDown|teamUp|teamDown|fundOut|fundIn|start|sitOut|heatUp|heatDown|repUp|repDown|remembersGood|remembersBad|hint, n, who}], default: the answer taken when the next night starts unanswered (null: it must be answered first)}]}."),
     ("/api/career/:id/coach-", "The coach (career/coach.rs, halftime.rs). His notes come from what happened in the night (the money, deaths and where, trades, their sites, your plans and how they went, clutches, rounds lost from ahead): three after a night (the result's coach) and three at half-time (the night's half {round, score, notes}, once the first half is in, for the overlay and the phone page). POST /api/career/:id/coach-say {night, half: true for the half-time notes} has AI Conversation's local model say each note in a line, from the note's facts only, kept with the night (said per note; null where the model is off, slow or filtered: the written note stays); answers {said, talk}. GET /api/career/:id/coach-map/:night the coach's map for a night's result: {map, w, h, picture: the map from above (the Radar maker's preview, style=game&orient=north, the bomb sites and rescue zones marked, on black like the live map), dots: every kill [{round, t, fell, at: [x, y] in the picture's pixels, ours: one of yours died, of, by}], pins: [{n: the note's index, kind, at}]}; an error when the map isn't in your game."),
@@ -2514,6 +2522,8 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/career/:id/more", "Career extras, one route: {do, ...} answers the whole view plus did. Plain: rest, restInstead {night}, events {freq, off}, world {preset: focused|standard|lively|full, features: {site (clan site and forums, on at every preset), news (fragwire.net and forum drama), hltv, cups, burnout, claims, life, gear, transfers, pickup: true|false}}, site {custom}, siteMute {on}, cupSkip {cup}, pickupInvite {player}, mic {player, habit: loves|sometimes|rarely|auto} (a player of your clan's mic habit on Career nights: how much he talks on the voice chat around the Talk vs type level; auto works it out from who he is; each player's micHabit and micSet are in the view). Asking: buy {what, who} (from the fund), cupJoin {cup}, poach {player, quiet}, claimThem {clan}, siteDelete {what, index}, siteFile {kind, name, data: base64} (music or a banner picture), siteFileRemove {kind}, skins {made: [{unlock, target, png}]} (earned looks as Skin Studio skins; without made it only deletes the skins of looks that are gone)"),
     ("/api/career/:id/site-file", "a file of the career's clan site (its music or banner picture), by name"),
     ("/api/career/:id/scrapbook", "a picture of the career's scrapbook (the final scoreboard card or the person's own F5 screenshot of a night, PNG), by name from the view's feel.scrapbook"),
+    ("/api/career/:id/looks", "a person's own looks in a career (career/persona.rs; who: a player's id, or \"you\"): GET ?who= says their photo (its stamp, \"\" for the default picture: their model's), models {ct, t} (each a pick: \"\" Automatic, a stock model name, custom:<folder> or skin:<Skin Studio skin id>), missing {ct, t} (a pick that isn't installed any more: Automatic on the night), options {ct, t} [{value, label, kind: stock|custom|skin, model}], voice and voices {installed, lang, langName, sex, age, voices: the ids that fit them: their sex, the cast of the language they chat in, their age group}. POST {who, photo: a PNG, JPG or WebP as base64 or a data URL (kept as a square PNG of 256 at most)} | {who, clearPhoto: true} | {who, side: ct|t, model: a pick or auto} | {who, voice: an id or auto} (not for you: your voice is your mic) answers the career's view with looks for them. On Career nights each person wears their pick on that side (precached, so everyone who joins downloads it), you too (on a co-op night, the host)"),
+    ("/api/career/:id/photo", "a person's own photo in a career (PNG), by its stamp from the view's players[].photo or career.you.photo: /api/career/:id/photo/<stamp>.png"),
     ("/api/community", "chat filter, gags, player reports, stats"),
     ("/api/servercontent", "what a server sends players (downloads): GET {items, slots, limit, ours}; slots is what the last map loaded as gm_content counted it {map, models, sounds, generic, left_out: [{for (e.g. \"weapon Plasma Rifle (plasma_rifle)\", \"class Tank (tank)\"), kind (model or sound), file, why (broken: a damaged file, import it again; full: no room under the 512 a kind, this map has map_models of its own), map_models}]}, the files the game left out and used the stock ones for (the app shows them on Your game, the server's Skins & models, Weapon Studio and Class Studio); its weapon skins and player models and the precache count. POST /set {mod, section, who: all|ct|t|admin, on, class} (class: a player model for one class only, urban gsg9 sas gign terror leet arctic guerilla, plus spetsnaz militia on Condition Zero; who clears it)"),
     ("/api/botsprays", "the pictures bots spray on walls (on the game or the server named by target; at most 12 on; from the next map): GET lists them; POST /add {name, image: data URL} (asks when aimed at one of your servers with target: players download it), /set {file, on}, /remove {file} (asks)"),

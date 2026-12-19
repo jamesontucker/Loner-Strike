@@ -964,7 +964,44 @@ async fn api_voices() -> Json<Value> {
     Json(json!({
         "installed": !list.is_empty(),
         "voices": list.iter().map(|v| json!({"id": v.id, "sex": v.sex, "age": v.age, "language": v.language, "preview": v.preview.is_some()})).collect::<Vec<_>>(),
+        // (gm_botvoice's age table, for a picker that checks a voice still fits a changed age: Make a player,
+        // the league editor, Named bots and kinds)
+        "ages": super::AGES,
+        "bands": super::age_bands().iter().map(|(lo, hi)| [lo, hi]).collect::<Vec<_>>(),
     }))
+}
+
+#[derive(Deserialize)]
+struct FitQ {
+    /// the name as the game shows it (a bot friend's, a named bot's)
+    #[serde(default)]
+    name: String,
+    /// "m" or "f"
+    #[serde(default)]
+    sex: String,
+    /// their age: gm_people's word (kid, teen, adult, old), else years; neither: any age
+    #[serde(default)]
+    age: String,
+}
+
+/// The voices that fit someone in a normal game (Bot people's Named bots, a bot friend's card): of their sex,
+/// and of the cast of the language they'd chat in with the Bots page's settings now (gm_botlang): {installed,
+/// lang, langName, voices: [ids]}
+async fn api_fit(axum::extract::State(st): axum::extract::State<Shared>, axum::extract::Query(q): axum::extract::Query<FitQ>) -> Json<Value> {
+    let r = tokio::task::spawn_blocking(move || {
+        let cast = super::pack::list();
+        let natives = super::pack::natives();
+        let g = st.game();
+        let get = |k: &str| g.as_deref().and_then(|g| crate::app_api::effective(g, &crate::app_api::current_mode(g), k)).unwrap_or_default();
+        let mix = get("gm_botlang_mix").trim().parse::<f32>().unwrap_or(0.0) as i32;
+        let lang = super::chat_lang(q.name.trim(), get("gm_botlang").trim(), mix, get("gm_botlang_other").trim(), &crate::smartchat::reply::app_lang());
+        let age = super::age_band(&format!("age={}", q.age.trim()), q.age.trim().parse::<u8>().ok());
+        let voices: Vec<&str> = if q.sex == "m" || q.sex == "f" { super::fitting(&cast, &natives, &q.sex, lang, age).into_iter().map(|v| v.id.as_str()).collect() } else { vec![] };
+        json!({"installed": !cast.is_empty(), "lang": lang, "langName": crate::smartchat::lang::english_name(lang), "voices": voices})
+    })
+    .await
+    .unwrap_or_else(|_| json!({"installed": false, "voices": []}));
+    Json(r)
 }
 
 /// One voice's preview line (audio/ogg)
@@ -984,6 +1021,7 @@ async fn api_preview(axum::extract::Path(id): axum::extract::Path<String>) -> ax
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/botvoice/voices", get(api_voices))
+        .route("/api/botvoice/fit", get(api_fit))
         .route("/api/botvoice/preview/:id", get(api_preview))
         .route("/api/botvoice", get(api_status))
         .route("/api/botvoice/set", post(api_set))

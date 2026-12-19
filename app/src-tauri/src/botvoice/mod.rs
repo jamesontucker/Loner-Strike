@@ -62,6 +62,120 @@ pub fn cast(dir: &Path) -> Vec<Voice> {
         .collect()
 }
 
+/// The native-cast voices of a cast's folder (voices.ini's 6th field "native")
+pub fn native_ids(dir: &Path) -> std::collections::HashSet<String> {
+    fs::read_to_string(dir.join("voices.ini"))
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| l.split_whitespace().nth(5) == Some("native"))
+        .filter_map(|l| l.split_whitespace().next().filter(|v| valid_id(v)).map(String::from))
+        .collect()
+}
+
+/// The voice model's language (voices.ini's 4th field) for a bot chat language (gm_botvoice model_lang); None
+/// when the model doesn't speak it, so the bot types its lines
+pub fn spoken_name(code: &str) -> Option<&'static str> {
+    let c = code.to_ascii_lowercase();
+    Some(match c.as_str() {
+        "" | "en" => "English",
+        "de" => "German",
+        "es" => "Spanish",
+        "fr" => "French",
+        "it" => "Italian",
+        "ru" => "Russian",
+        "ja" => "Japanese",
+        "ko" => "Korean",
+        _ if c.starts_with("pt") => "Portuguese",
+        _ if c.starts_with("zh") => "Chinese",
+        _ => return None,
+    })
+}
+
+/// The language a bot with this name chats in, as gm_botchat works it out (ls_botlang.inc ls_bot_lang: the
+/// name's FNV-1a, the server's gm_botlang, gm_botlang_mix and gm_botlang_other, and the host's language for
+/// "auto"): a code of smartchat::lang::LANGS
+pub fn chat_lang(name: &str, botlang: &str, mix: i32, other: &str, host: &str) -> &'static str {
+    use crate::smartchat::lang::{index, LANGS};
+    let n = LANGS.len();
+    let main = index(botlang).or_else(|| index(host)).unwrap_or(0);
+    let mut h: u32 = 2166136261;
+    for b in name.bytes() {
+        h = (h ^ b as u32).wrapping_mul(16777619);
+    }
+    let h = h & 0x7FFF_FFFF;
+    let roll = ((h / 5003) ^ h.wrapping_mul(31)) & 0x7FFF_FFFF;
+    if mix <= 0 || (roll % 100) as i32 >= mix {
+        return LANGS[main];
+    }
+    let other = index(other);
+    match other {
+        Some(o) if o != main => return LANGS[o],
+        Some(_) if main != 0 => return LANGS[0],
+        _ => {}
+    }
+    if (roll / 100) % 2 == 0 && main != 0 {
+        return LANGS[0];
+    }
+    let mut pick = (roll as usize / 200) % (n - 1) + 1;
+    if pick == main {
+        pick = pick % (n - 1) + 1;
+    }
+    LANGS[pick]
+}
+
+/// gm_botvoice's own source: its age table is read from it (age_bands), so the picker and the game never differ
+const PLUGIN: &str = include_str!("../../../../plugins/scripting/gm_botvoice.sma");
+
+/// gm_botvoice's age table (AGE_LO, AGE_HI): the voices' ages (lowest, highest) for each of gm_people's ages,
+/// kid, teen, adult, old, read from the plugin's own source (a change there, new kid or old voices' ages, is
+/// picked up here with it)
+pub fn age_bands() -> &'static [(u8, u8)] {
+    static B: std::sync::OnceLock<Vec<(u8, u8)>> = std::sync::OnceLock::new();
+    B.get_or_init(|| {
+        let arr = |name: &str| -> Vec<u8> {
+            PLUGIN.lines().find(|l| l.trim_start().starts_with(&format!("new const {name}[]"))).and_then(|l| l.split_once('{')).and_then(|(_, r)| r.split_once('}')).map(|(n, _)| n.split(',').filter_map(|x| x.trim().parse().ok()).collect()).unwrap_or_default()
+        };
+        let (lo, hi) = (arr("AGE_LO"), arr("AGE_HI"));
+        lo.into_iter().zip(hi).collect()
+    })
+}
+
+/// gm_people's ages, as age_bands has them
+pub const AGES: [&str; 4] = ["kid", "teen", "adult", "old"];
+
+/// Someone's age (an index of AGES): their traits' "age=" (gm_people's word), else from their age in years
+/// (mic_habit's rule), else None (rolled from the name in the game: any age fits)
+pub fn age_band(traits: &str, years: Option<u8>) -> Option<usize> {
+    let word = traits.split_whitespace().find_map(|t| t.strip_prefix("age="));
+    if let Some(i) = word.and_then(|w| AGES.iter().position(|a| a.eq_ignore_ascii_case(w))) {
+        return Some(i);
+    }
+    years.map(|a| match a {
+        0..=16 => 0,
+        17..=19 => 1,
+        40.. => 3,
+        _ => 2,
+    })
+}
+
+/// The voices that fit someone (gm_botvoice pick's rule): of their sex ("m" or "f"), of the native cast of the
+/// language they chat in when the pack has one, else of the main cast (which speaks English), and of their
+/// age (age_bands; none in it: the plugin's next reach, 8 years either side)
+pub fn fitting<'a>(cast: &'a [Voice], natives: &std::collections::HashSet<String>, sex: &str, lang: &str, age: Option<usize>) -> Vec<&'a Voice> {
+    let spoken = spoken_name(lang).filter(|l| *l != "English");
+    let native_of = |v: &Voice| natives.contains(&v.id) && Some(v.language.as_str()) == spoken;
+    let has_native = cast.iter().any(|v| native_of(v));
+    let all: Vec<&Voice> = cast.iter().filter(|v| v.sex == sex).filter(|v| if has_native { native_of(v) } else { !natives.contains(&v.id) }).collect();
+    let Some(&(lo, hi)) = age.and_then(|a| age_bands().get(a)) else { return all };
+    for slack in [0u8, 8] {
+        let near: Vec<&Voice> = all.iter().copied().filter(|v| v.age >= lo.saturating_sub(slack) && v.age <= hi.saturating_add(slack)).collect();
+        if !near.is_empty() {
+            return near;
+        }
+    }
+    all
+}
+
 pub fn installed(dir: &Path) -> bool {
     !cast(dir).is_empty()
 }
@@ -252,6 +366,31 @@ pub fn mic_all(dir: &Path, habits: &[(String, &str)]) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_age_table_is_the_plugins() {
+        let b = super::age_bands();
+        assert_eq!(b.len(), 4, "{b:?}");
+        assert!(b.iter().all(|(lo, hi)| lo <= hi));
+        assert_eq!(super::age_band("talk=chatty age=teen", Some(30)), Some(1));
+        assert_eq!(super::age_band("", Some(45)), Some(3));
+        assert_eq!(super::age_band("", None), None);
+    }
+
+    #[test]
+    fn voices_fit_by_sex_language_and_age() {
+        let v = |id: &str, sex: &str, age: u8, lang: &str| super::Voice { id: id.into(), sex: sex.into(), age, language: lang.into(), preview: None };
+        let cast = vec![v("a", "m", 19, "English"), v("b", "m", 30, "English"), v("c", "f", 30, "English"), v("d", "m", 30, "German")];
+        let natives: std::collections::HashSet<String> = ["d".to_string()].into();
+        let ids = |l: Vec<&super::Voice>| l.iter().map(|v| v.id.clone()).collect::<Vec<_>>();
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", None)), ["a", "b"]);
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "de", None)), ["d"], "a German chatter gets the German cast");
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "pl", None)), ["a", "b"], "no Polish cast: the main one");
+        assert_eq!(ids(super::fitting(&cast, &natives, "f", "en", None)), ["c"]);
+        assert_eq!(ids(super::fitting(&cast, &natives, "m", "en", Some(2))), ["b"], "an adult: not the teen's voice");
+        assert_eq!(super::chat_lang("Leek", "auto", 0, "en", "de"), "de", "auto: the host's language");
+        assert_eq!(super::chat_lang("Leek", "en", 0, "en", "de"), "en");
+    }
+
     use super::*;
 
     #[test]

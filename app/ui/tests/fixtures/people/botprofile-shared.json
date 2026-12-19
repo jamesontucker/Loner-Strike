@@ -10,7 +10,8 @@
         "reflexes": 75,
         "sex": "",
         "teamwork": null,
-        "traits": []
+        "traits": [],
+        "voice": ""
       },
       "game": {
         "aggression": 100.0,
@@ -60,7 +61,8 @@
             "key": "style",
             "value": "awper"
           }
-        ]
+        ],
+        "voice": ""
       },
       "game": {
         "aggression": 20.0,
@@ -110,7 +112,8 @@
             "key": "style",
             "value": "weirdgun"
           }
-        ]
+        ],
+        "voice": ""
       },
       "game": {
         "aggression": 100.0,
@@ -153,7 +156,8 @@
         "reflexes": 50,
         "sex": "",
         "teamwork": null,
-        "traits": []
+        "traits": [],
+        "voice": ""
       },
       "game": {
         "aggression": 50.0,
@@ -198,7 +202,8 @@
         "reflexes": 50,
         "sex": "",
         "teamwork": null,
-        "traits": []
+        "traits": [],
+        "voice": ""
       },
       "game": {
         "aggression": 50.0,
@@ -237,7 +242,8 @@
         "reflexes": 5,
         "sex": "",
         "teamwork": null,
-        "traits": []
+        "traits": [],
+        "voice": ""
       },
       "game": {
         "aggression": 20.0,

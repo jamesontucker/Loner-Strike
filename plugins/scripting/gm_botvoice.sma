@@ -69,6 +69,7 @@
 #include <ls_lang>
 
 native people_get(id, const key[])
+native people_voice(const name[], out[], len)
 
 #define SVC_VOICEDATA 53
 #define MAX_PACKET 400    // (the engine's message buffer is 512 bytes; overflowing it ends the server)
@@ -589,6 +590,9 @@ assign(id)
 	get_user_name(id, name, charsmax(name))
 	// (a card's voice, as the app pinned it for this game: kept whatever the bot chats in)
 	new bool:pinned = g_Pinned && TrieGetString(g_Pinned, name, had, charsmax(had))
+	// (a named bot's voice, picked in Bot people: kept as a card's voice is)
+	if (!pinned && LibraryExists("gm_people", LibType_Library) && people_voice(name, had, charsmax(had)) && voice_index(had) >= 0)
+		pinned = true
 	if (pinned || TrieGetString(g_Store, name, had, charsmax(had)))
 	{
 		new i = voice_index(had)

@@ -9,7 +9,7 @@ export type Weight = { trait: string; weights: number[] };
 export type Conflict = { a: Pair; b: Pair };
 /** A named bot ([people]): the same person in every game. null: worked out as for anyone. sex: a man or
  *  a woman chosen for them ("man" / "woman"; "" or absent: automatic). */
-export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; sex?: string; other: string[] };
+export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; sex?: string; /** a voice pack id picked for them (voice= on the line), "" automatic */ voice?: string; other: string[] };
 /** people.ini [sex]: a man or a woman chosen for any bot with that name (Bot people > Names) */
 export type NameSex = { name: string; sex: string };
 /** A hobby ([hobbies]): its id and how common (0-100, 10 usual). Hobbies are anyone's: they
