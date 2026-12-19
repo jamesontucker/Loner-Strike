@@ -2000,6 +2000,9 @@ live_fail(kind = LF_DOWN)
 	norm(n)
 	if (n[0] && g_Voice[id] >= 0 && all_hear(id, team) && channel_free(get_gametime()))
 		line = pack_line(n, false, g_Voice[id])
+	// (the pack's "one left." only when one is, as in choose(): a failed live line falls back here too)
+	if (line >= 0 && equal(g_LName[line], "oneleft") && enemies_alive(id) != 1)
+		line = -1
 	if (line >= 0 && play_line(id, line))
 	{
 		decided(id, text, ST_PACK, g_LName[line])
