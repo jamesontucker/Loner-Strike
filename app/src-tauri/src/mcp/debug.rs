@@ -27,6 +27,7 @@ pub const BRAIN_CVARS: &[(&str, &str)] = &[
     ("bot_ls_surf_land", "0/1 (0). Landing-aware air control for surf bots. Off by default: side by side on surf_ski_2 it halved the long runs."),
     ("bot_ls_fight", "0/1 (1). Human-like fighting; 0 lets a mode's plugin drive the bots."),
     ("bot_ls_match", "0/1 (0). Disciplined match habits (5v5 match mode sets it)."),
+    ("bot_ls_flash_hide", "0/1/2 (0). After its own flash a bot always turns its back to it till it pops; 1 also steps out of the pop's sight (a plan waits there), 2 also keeps a flash that would blind it and throws a plan's from the edge of cover. Off by default: on the bench 2 cost the rated-90 side rounds."),
     ("bot_ls_solo", "0/1 (1). Bots with little teamwork in their profile play on their own."),
     ("bot_ls_own_memory", "0/1 (1). Each bot keeps its own memory of the map."),
     ("bot_ls_routes", "Number (1.0). How much bots vary their routes."),

@@ -39,9 +39,11 @@
 	the rolled one) and every trait named are theirs in every lobby and style, whatever the name
 	would roll; traits not named are rolled from the name as usual. Names match without a clan
 	tag, any case ("[bH]Leek" is Leek). hobby=x twice fixes both hobbies. aim= reflexes=
-	aggression= teamwork= (0-100) aren't traits: aim and reflexes go to gm_humanbots
+	aggression= teamwork= utility= (0-100) aren't traits: aim and reflexes go to gm_humanbots
 	(people_get), which plays the bot by them instead of by its name; aggression and teamwork are
-	what the bot brain is told (send_persona) instead of what the traits make of them.
+	what the bot brain is told (send_persona) instead of what the traits make of them; utility
+	(Career's scouting rating) is how well the brain has it use grenades (ls_bot utility), else
+	its skill.
 	Hobbies: people.ini's [hobbies] lists them ("id|how common"; Bot people > Hobbies);
 	without one, Loner-Strike's own 16. Bots keep the hobbies their names gave them before 2.0
 	(hobby_from). Loner-Strike's own 16 stay known (not rolled) when a [hobbies] list leaves them
@@ -138,6 +140,8 @@ new g_FixSex[MAX_FIXED]
 new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
 // ... and the aggression and teamwork the bot brain plays them by, 0-100 (-1: from the traits)
 new g_FixAggr[MAX_FIXED], g_FixTeam[MAX_FIXED]
+// ... and how well the bot brain has them use grenades, 0-100 (-1: by their skill)
+new g_FixUtil[MAX_FIXED]
 // the [people] entry each player's person came from (-1 none)
 new g_FixOf[33] = { -1, ... }
 // whether each player's person came from [people]
@@ -312,6 +316,7 @@ send_persona(id)
 	{
 		server_cmd("ls_bot %d persona -1 -1 -1 1 1 -1", id)
 		server_cmd("ls_bot %d chatter -1", id)
+		server_cmd("ls_bot %d utility -1", id)
 		return
 	}
 	if (!person(id))
@@ -333,6 +338,16 @@ send_persona(id)
 	// (a pro or an objective player) 0|1; an older brain ignores it
 	server_cmd("ls_bot %d chatter %d %d %d %d %d", id, clamp(g_Trait[id][T_TALK], 0, 4), clamp(g_Trait[id][T_TEMPER], 0, 2),
 		clamp(g_Trait[id][T_WARMTH], 0, 2), clamp(g_Trait[id][T_HUMOR], 0, 3), (g_Trait[id][T_SKILL] == 3 || g_Trait[id][T_STYLE] == 9) ? 1 : 0)
+	// how well it uses grenades, 0-100: a [people] entry's utility= (Career's scouting rating);
+	// -1 when it has none, so the brain goes by its skill (an older brain ignores it)
+	server_cmd("ls_bot %d utility %d", id, person_utility(id))
+}
+
+// A person's grenade rating from its [people] entry, 0-100 (-1: none)
+person_utility(id)
+{
+	new f = g_FixOf[id]
+	return f >= 0 ? g_FixUtil[f] : -1
 }
 
 // The aggression and teamwork (0-1) the brain plays a bot by, and its playstyle (person() first)
@@ -547,7 +562,7 @@ read_fixed(const line[])
 	for (new t = 0; t < T_COUNT; t++)
 		g_FixTrait[f][t] = -1
 	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
-	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = -1
+	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = g_FixUtil[f] = -1
 	g_FixSex[f] = -1
 	new tok[32], p
 	while (next_word(fixed, p, tok, charsmax(tok)))
@@ -578,6 +593,12 @@ read_fixed(const line[])
 		if (equal(tok, "reflexes=", 9))
 		{
 			g_FixReflex[f] = clamp(str_to_num(tok[9]), 0, 100)
+			continue
+		}
+		// utility=NN (0-100): how well the bot brain has them use grenades (send_persona)
+		if (equal(tok, "utility=", 8))
+		{
+			g_FixUtil[f] = clamp(str_to_num(tok[8]), 0, 100)
 			continue
 		}
 		new t, v
@@ -1795,6 +1816,8 @@ public n_get(plugin, params)
 		return g_FixOf[id] >= 0 ? g_FixAim[g_FixOf[id]] : -1
 	if (equal(key, "reflexes"))
 		return g_FixOf[id] >= 0 ? g_FixReflex[g_FixOf[id]] : -1
+	if (equal(key, "utility"))
+		return person_utility(id)
 	// "woman": 1 for a woman, 0 for a man (her voice, how she's talked about, AI Conversation)
 	if (equal(key, "woman"))
 		return is_woman(id) ? 1 : 0
@@ -2342,6 +2365,15 @@ public cmd_selftest()
 	st_check(decide_woman("Old", 100, fOld) && !decide_woman("Old", 0, fOld) && decide_woman("Anna", 100) && !decide_woman("Anna", 0) && !decide_woman("Bad", 0) && sex_index("Old") < 0, "automatic: [names] and gm_women as before")
 	delete_file(path)
 
+	// 6. a [people] line's utility= (Career's grenade rating): kept 0-100, -1 without one
+	read_fixed("[uT]StUtilHi|-|temper=chill aim=70 utility=85 teamwork=40")
+	read_fixed("StUtilNone|-|temper=chill aim=70 reflexes=60")
+	read_fixed("StUtilOver|-|utility=150")
+	new fHi = fixed_index("StUtilHi"), fNone = fixed_index("StUtilNone"), fOver = fixed_index("StUtilOver")
+	st_check(fHi >= 0 && g_FixUtil[fHi] == 85 && g_FixAim[fHi] == 70 && g_FixTeam[fHi] == 40, fmt("[people] utility=85 read beside aim= and teamwork= (%d)", fHi >= 0 ? g_FixUtil[fHi] : -2))
+	st_check(fNone >= 0 && g_FixUtil[fNone] == -1, "[people] without utility=: none (the brain goes by skill)")
+	st_check(fOver >= 0 && g_FixUtil[fOver] == 100, "[people] utility=150: 100")
+
 	// back to the game's own files
 	load_people()
 	for (new i = 1; i <= MaxClients; i++)
@@ -2377,6 +2409,8 @@ public cmd_people()
 			add(out, charsmax(out), fmt(" aim=%d", g_FixAim[g_FixOf[id]]))
 		if (g_FixOf[id] >= 0 && g_FixReflex[g_FixOf[id]] >= 0)
 			add(out, charsmax(out), fmt(" reflexes=%d", g_FixReflex[g_FixOf[id]]))
+		if (person_utility(id) >= 0)
+			add(out, charsmax(out), fmt(" utility=%d", person_utility(id)))
 		server_print("%s", out)
 	}
 	return PLUGIN_HANDLED
@@ -2654,6 +2688,9 @@ person_traits(id, out[], len)
 	aggr_team(id, aggr, team, style)
 	add(out, len, fmt(" aim=%d reflexes=%d aggression=%d teamwork=%d", aim, reflexes,
 		clamp(floatround(aggr * 100.0), 0, 100), clamp(floatround(team * 100.0), 0, 100)))
+	// (a rated grenade user keeps its rating; nobody else gets one made up)
+	if (person_utility(id) >= 0)
+		add(out, len, fmt(" utility=%d", person_utility(id)))
 }
 
 // ---- last_game.ini ------------------------------------------------------------------------

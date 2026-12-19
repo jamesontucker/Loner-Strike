@@ -5,8 +5,10 @@
 //!
 //! How strong a five is: each player's aim, reflexes, nerve and teamwork weighted (WEIGHTS). A round
 //! goes to the stronger side more often (SLOPE: the strength gap that turns a coin flip into
-//! about 62/38), and to the T side a little more (T_EDGE). Kills and headshots follow aim. The same
-//! seed gives the same match, so a rerun is the same match, not a new draw.
+//! about 62/38), and to the T side a little more (T_EDGE). Utility (grenades: flashes and smokes
+//! for entries and retakes) leans each round a little on top, by the five's average (UTIL_LOGIT).
+//! Kills and headshots follow aim. The same seed gives the same match, so a rerun is the same
+//! match, not a new draw.
 //!
 //! Calibration: the constants come from bench runs and are checked each release against real
 //! ones (the plan's rule: within a few points of real win rates at each strength gap, or it
@@ -25,9 +27,19 @@ pub const SLOPE: f32 = 21.3;
 /// How much more often T wins a round between equal fives (de_dust2), on the log-odds (half of it:
 /// x = 2 * T_EDGE). Slice 0: T won 317 of 500 rounds (63%) between the same two fives
 pub const T_EDGE: f32 = 0.27;
+/// How much a five's average utility leans a round: its log-odds go up this much per point of the
+/// gap (K-12: Utility counts in Quick and Light too, as it does in a real night through the brain).
+/// Bench (ls-120util, de_dust2, both sides on the era book every round, $16000, the same fives at
+/// skill 70 rated 10 or 90, two builds): a T five rated 90 against CT rated 10 won 65 of 80 rounds,
+/// rated 10 against 90 60 of 80 - log-odds 1.47 against 1.10, 0.0023 a point of utility gap (noisy:
+/// one pair of runs gave 33 against 28 of 40, the other 32 and 32). Halved: that bench buys every
+/// grenade every round, a Career night has an economy. So about a twentieth of a strength point
+/// (0.0012 / (0.49 / SLOPE)) a utility point - a quarter of teamwork's weight; 90 against 10 between
+/// equal fives is about 2 points of round win rate, a 40-point gap about 1
+pub const UTIL_LOGIT: f32 = 0.0012;
 /// Where the numbers come from. The side edge is measured; the strength slope and weights are
 /// first guesses until bench runs between fives of different strength set them
-pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses";
+pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses. Utility: ls-120util bench 2026-12-18, de_dust2, 160 rounds rated 10 against 90 (T 65/80 rated 90, 60/80 rated 10), halved for a night's economy";
 
 /// A five's strength, 0-100
 pub fn strength(five: &[&Player]) -> f32 {
@@ -39,11 +51,24 @@ pub fn strength(five: &[&Player]) -> f32 {
     five.iter().map(|p| one(&super::people::tonight(p))).sum::<f32>() / five.len() as f32
 }
 
+/// A five's average utility, 0-100 (as they play tonight)
+pub fn utility(five: &[&Player]) -> f32 {
+    if five.is_empty() {
+        return 0.0;
+    }
+    five.iter().map(|p| super::people::tonight(p).stats.utility.min(100) as f32).sum::<f32>() / five.len() as f32
+}
+
 /// The chance the first five wins a round, on that side ("T" or "CT")
 pub fn round_chance(a: f32, b: f32, a_side: &str) -> f32 {
+    round_chance_util(a, b, 0.0, 0.0, a_side)
+}
+
+/// ...with each five's utility (`ua`, `ub`): a little on top of the strength gap
+pub fn round_chance_util(a: f32, b: f32, ua: f32, ub: f32, a_side: &str) -> f32 {
     let edge = if a_side == "T" { T_EDGE } else { -T_EDGE };
-    // logistic on the gap, plus the side's edge on the log-odds
-    let x = (a - b) / SLOPE * 0.49 + edge * 2.0;
+    // logistic on the gap, plus the side's edge and the utility gap on the log-odds
+    let x = (a - b) / SLOPE * 0.49 + edge * 2.0 + (ua - ub) * UTIL_LOGIT;
     1.0 / (1.0 + (-x).exp())
 }
 
@@ -71,6 +96,7 @@ pub fn play_all(a: &[&Player], b: &[&Player], maxrounds: u32, seed: u64) -> Outc
 fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bool, seed: u64, before: &[Round], side0: &str) -> Outcome {
     let mut rng = StdRng::seed_from_u64(seed);
     let (sa, sb) = (strength(a), strength(b));
+    let (ua, ub) = (utility(a), utility(b));
     let aims: [Vec<f32>; 2] = [a.iter().map(|p| p.stats.aim as f32).collect(), b.iter().map(|p| p.stats.aim as f32).collect()];
     let half = maxrounds / 2;
     let mut score = [0u32; 2];
@@ -88,7 +114,7 @@ fn run(a: &[&Player], b: &[&Player], maxrounds: u32, overtime: bool, playall: bo
     // halfway through each overtime block
     let mut a_side = if before.is_empty() { "CT" } else if side0 == "T" { "T" } else { "CT" };
     let round = |score: &mut [u32; 2], a_side: &str, log: &mut Vec<Round>, lines: &mut [Vec<Line>; 2], rng: &mut StdRng| -> usize {
-        let won = rng.gen::<f32>() < round_chance(sa, sb, a_side);
+        let won = rng.gen::<f32>() < round_chance_util(sa, sb, ua, ub, a_side);
         let w = if won { 0 } else { 1 };
         score[w] += 1;
         let side = if won { a_side } else if a_side == "CT" { "T" } else { "CT" };
@@ -205,6 +231,34 @@ mod tests {
         // ten points better: about 56% of rounds on average over the sides (calibration set 3)
         let avg = (round_chance(80.0, 70.0, "T") + round_chance(80.0, 70.0, "CT")) / 2.0;
         assert!((avg - 0.56).abs() < 0.02, "{avg}");
+    }
+
+    #[test]
+    fn utility_leans_the_rounds_a_little() {
+        let mut a = five(70, "a");
+        let mut b = five(70, "b");
+        for p in a.iter_mut() {
+            p.stats.utility = 90;
+        }
+        for p in b.iter_mut() {
+            p.stats.utility = 10;
+        }
+        let (ra, rb): (Vec<&Player>, Vec<&Player>) = (a.iter().collect(), b.iter().collect());
+        assert!((utility(&ra) - 90.0).abs() < 0.01 && (utility(&rb) - 10.0).abs() < 0.01);
+        // equal strength, 90 against 10: better on both sides, by a few points of round win rate
+        let avg = |ua: f32, ub: f32| (round_chance_util(70.0, 70.0, ua, ub, "T") + round_chance_util(70.0, 70.0, ua, ub, "CT")) / 2.0;
+        let gain = avg(90.0, 10.0) - 0.5;
+        assert!(round_chance_util(70.0, 70.0, 90.0, 10.0, "T") > round_chance(70.0, 70.0, "T"));
+        assert!(round_chance_util(70.0, 70.0, 90.0, 10.0, "CT") > round_chance(70.0, 70.0, "CT"));
+        assert!((0.01..0.04).contains(&gain), "{gain}");
+        // modest: an 80-point utility gap is worth less than 10 points of strength
+        let strength10 = (round_chance(80.0, 70.0, "T") + round_chance(80.0, 70.0, "CT")) / 2.0 - 0.5;
+        assert!(gain < strength10, "{gain} {strength10}");
+        // equal utility changes nothing
+        assert_eq!(round_chance_util(75.0, 70.0, 40.0, 40.0, "T"), round_chance(75.0, 70.0, "T"));
+        // and over matches: the better utility wins more of them between equal fives
+        let wins = (0..300).filter(|s| { let o = play(&ra, &rb, 30, true, *s); o.score[0] > o.score[1] }).count();
+        assert!((155..=215).contains(&wins), "{wins}");
     }
 
     #[test]

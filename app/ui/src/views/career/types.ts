@@ -152,8 +152,9 @@ export const eventKey = (id: string) => (deckEvent(id) ? `lockerroom:ev.${id}` :
 /** someone in the Locker room waits for an answer that the night needs (not one of ours or the deck's, which take their default) */
 export const oldWaiting = (c: Career) => Array.isArray(c.events) && c.events.some((e) => e.answer == null && !MORE_EVENTS.includes(e.id) && !DECK_OLD.includes(e.id) && !deckEvent(e.id));
 
-/** The five numbers that are real bot settings today (night.rs). Utility (grenades) has no lever in
- *  the game yet: Scouting shows it as its own row (Scouting.tsx ROWS), the player cards don't */
+/** The five numbers on the player cards, each a real bot setting (night.rs). Utility (grenades) is
+ *  one too (people_fixed.ini utility=, the brain's grenades): Scouting shows it as its own row
+ *  (Scouting.tsx ROWS), the player cards don't */
 export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as const;
 
 /** A line's worth, as story.rs rates it: kills and opening kills count, deaths cost */

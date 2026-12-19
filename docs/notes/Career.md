@@ -17,8 +17,9 @@ fund, the World Finals.
   back to the newest good one), `journal.jsonl` (what happened, appended). Unknown fields are kept;
   a newer version is never written over. Text is keys and values (the panel's `career` namespace).
 - `world.rs`: the pre-made clans and the two nights. Stats are 0-100: aim, reflexes, nerve,
-  teamwork, aggression; utility (grenades) has no lever in the game yet, so only Scouting shows it,
-  as its own row ranged like the rest (tryouts.rs masked).
+  teamwork, aggression; utility (grenades) is played by the bot brain too (people_fixed.ini
+  `utility=`, below); the player cards don't show it, Scouting has it as its own row ranged like
+  the rest (tryouts.rs masked).
 - `night.rs`: the files a night is played from (below) and the result read back.
 - `story.rs`: the Locker room. After a night: the score in the channel, your night as the clan saw
   it, clutches (and who remembers them), then events picked from the real numbers: `scrimStar`,
@@ -57,7 +58,10 @@ fund, the World Finals.
   3rd v 4th...), semifinals 1 v 4 and 2 v 3, a final. Table: wins, round difference, rounds won,
   head to head.
 - `quick.rs`: the quick model: a match in a real night's shape (score, round log, box score) from the
-  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, kills and headshots by aim;
+  fives' strength (aim, reflexes, nerve, teamwork weighted), a T-side edge, each five's average utility
+  a little on top (UTIL_LOGIT 0.0012 log-odds a point of the gap: 90 against 10 is about 2 points of
+  round win rate, well under 10 points of strength; from the ls-120util bench, halved for a night's
+  economy), kills and headshots by aim;
   seeded per career and fixture, so the same match every time. Its constants are first guesses
   (`CALIBRATED` says so) until they're set from bench runs.
 - `season.rs`: the calendar (your nights are `w1`..`w8`, `semi`, `final`), your score into it, the
@@ -311,7 +315,11 @@ In the game folder: `BotProfile_Career.db` (each player tonight as `Career <name
 Aggression, Teamwork, guns, voice). In `addons/amxmodx/data/gamemodes`:
 - `career_match.ini` (gm_scrim): `id kind maxrounds playall knife overtime side0 human team0 team1 bots0 bots1`
 - `people_fixed.ini` (gm_people `[people]`): archetype, traits, temper from nerve (72+ chill, 55 and
-  below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork=`.
+  below tilty), playstyle from the position, and `aim= reflexes= aggression= teamwork= utility=`.
+  gm_people sends `utility` to the brain (`ls_bot <i> utility <0-100>`): how often a player uses
+  grenades and buys them, forgets a plan's throw, how far off they land, and looking away from his
+  own flash go by it instead of skill, also in a match (bot_ls_match). Brain ls-120util and up;
+  an older brain ignores it.
 - `career_talk.ini` (gm_botchat): what was said in the Locker room (above); gm_botchat writes
   `career_talk_result.txt` back.
 
