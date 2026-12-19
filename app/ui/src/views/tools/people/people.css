@@ -140,5 +140,11 @@
 .pp-hob-mine { margin-top: 4px; }
 .pp-hob-remove-actions { gap: 8px; flex-wrap: wrap; }
 /* Man or woman: a small pick on each name's row, and the help line under it in a named bot's form */
-.pp-sex { flex: none; max-width: 14ch; }
+.pp-sex { flex: none; max-width: 14ch; padding: 3px 6px; font-size: 13px; }
+/* Regulars' names on a narrow panel (1024 beside Who has which name): who a name is goes under it, so the
+   name, its Man or woman and Rename / Remove stay on one line */
+.pp-names:not(.pp-named-list) { container-type: inline-size; }
+@container (max-width: 600px) {
+  .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
+}
 .pp-named-help { font-size: 13px; }

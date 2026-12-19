@@ -40,7 +40,8 @@ async function openPeople(page: Page, posts: [string, any][] = []) {
     const body = post ? r.request().postDataJSON() : null;
     if (post) posts.push([path, body]);
     if (path === "/api/tools/people") return r.fulfill({ json: status });
-    if (path === "/api/tools/people/check") return r.fulfill({ json: { problems: [], who: [] } });
+    // (who each name is, as the app answers: the line beside a name)
+    if (path === "/api/tools/people/check") return r.fulfill({ json: { problems: [], who: ((body?.names ?? []) as string[]).map((name) => ({ name, arch: "just_plays", archIndex: 0, traits: { skill: "average", style: "roamer", talk: "quiet", region: "us" } })) } });
     if (path === "/api/tools/people/hobby-words") return r.fulfill({ json: read("botchat", "hobby-words-en") });
     if (path.startsWith("/api/botfriends")) {
       if (path.endsWith("/update") && body?.gender !== undefined) friends.friends.find((f: any) => f.id === body.id).card.gender = body.gender;
@@ -93,7 +94,20 @@ test("Bot people: Names, each with Man or woman", async ({ page }) => {
   }
   expect(await noSideScroll(page)).toBe(true);
   await page.evaluate(() => document.querySelector(".pp-names")?.scrollTo(0, 0));
+  // (each row on one line: the name, its Man or woman and Rename / Remove side by side)
+  const oneLine = () => panel.locator(".pp-name-row").first().evaluate((row) => {
+    const top = (sel: string) => Math.round(row.querySelector(sel)!.getBoundingClientRect().top);
+    return Math.abs(top(".pp-name-text") - top(".pp-name-actions")) < 12 && Math.abs(top(".pp-sex") - top(".pp-name-actions")) < 12;
+  });
+  if (after) expect(await oneLine()).toBe(true);
   await picture(page, panel, "people-names");
+  if (page.viewportSize()!.width === 1440) {
+    await page.setViewportSize({ width: 820, height: 900 });
+    await page.waitForTimeout(200);
+    if (after) expect(await oneLine()).toBe(true);
+    expect(await noSideScroll(page)).toBe(true);
+    await picture(page, panel, "people-names");
+  }
   expect(errors).toEqual([]);
 });
 
