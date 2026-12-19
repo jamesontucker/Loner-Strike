@@ -117,11 +117,20 @@ const FAMILIES: [string, string[]][] = [
 // family even while that mode's cvar is still registered from an earlier map)
 /** Settings only for modes with a flag in modes.ini (the Game Mode Menu's SD_NeedFlag). */
 const NEEDS_FLAG: Record<string, string> = { gm_weapons: "w", gm_gg_order: "g", gm_zp_specials: "z", mp_forcerespawn: "w", gm_autorespawn: "w" };
-/** General settings a mode replaces with its own (gamemodes.sma's setting_visible). */
-const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM], zp_deathmatch: ["ze"], zp_spawn_delay: ["ze"] };
+/** Modes a flagged setting shows in all the same (Racing's respawn after a crash). */
+const FLAG_ALSO: Record<string, string[]> = { mp_forcerespawn: ["race"] };
+/** General settings a mode replaces with its own or forces itself (gamemodes.sma's MODE_REPLACED). */
+const BR = ["br", "br_duo", "br_squads"];
+const REPLACED_IN: Record<string, string[]> = {
+  gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM, "paintball"], zp_deathmatch: ["ze"], mp_round_infinite: ["ze", "practice"],
+  mp_maxrounds: ["match"], mp_timelimit: ["match"],
+  mp_roundtime: ["practice"], mp_freezetime: ["practice"], mp_autoteambalance: ["practice"], mp_limitteams: ["practice"], mp_c4timer: ["practice"], gm_infammo: ["practice"], gm_hsonly: ["practice"],
+  mp_startmoney: ["practice", ...BR], mp_buytime: ["practice", ...BR], mp_free_armor: BR, mp_buy_anywhere: ["laststand"], br_squad: ["br_duo", "br_squads"],
+};
 
-/** Per game or server: servers can have different mods. */
-const seenKey = (mode: string) => `ls.modeSettings.${targetKey()}.${mode}`;
+/** Per game or server: servers can have different mods. (v2: the lists games before 2.0's
+ *  visibility fix showed had rows of other modes, and none of the rows added with it) */
+const seenKey = (mode: string) => `ls.modeSettings2.${targetKey()}.${mode}`;
 function seenSettings(mode: string): string[] | null {
   try {
     const v = JSON.parse(localStorage.getItem(seenKey(mode)) ?? "null");
@@ -142,10 +151,10 @@ function rememberSettings(data: Online) {
 function belongsTo(s: Setting, mode: Mode): boolean {
   const seen = seenSettings(mode.id);
   if (seen) return seen.includes(s.cvar);
-  if (NEEDS_FLAG[s.cvar]) return mode.flags.includes(NEEDS_FLAG[s.cvar]);
+  if (REPLACED_IN[s.cvar]?.includes(mode.id)) return false;
+  if (NEEDS_FLAG[s.cvar]) return mode.flags.includes(NEEDS_FLAG[s.cvar]) || !!FLAG_ALSO[s.cvar]?.includes(mode.id);
   const fam = FAMILIES.find(([prefix]) => s.cvar.startsWith(prefix));
-  if (fam) return fam[1].includes(mode.id);
-  return !REPLACED_IN[s.cvar]?.includes(mode.id);
+  return !fam || fam[1].includes(mode.id);
 }
 
 /** Another mode's saved settings, for the Rules page's mode picker. */
@@ -198,6 +207,8 @@ function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], founda
   // what the bots from elsewhere speak only matters when there are some (gamemodes.sma's setting_visible)
   if (s.cvar === "gm_botlang_other") return Number(all.find((x) => x.cvar === "gm_botlang_mix")?.value || "0") !== 0;
   if (NEEDS_LS_DLL.includes(s.cvar) && !foundation) return false;
+  // Deathrun's old trap helper steps back while the bot brain (Loner-Strike's game DLL) plays Deathrun
+  if (s.cvar.startsWith("dr_bot_") && foundation) return false;
   const style = Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1");
   // the style's own personalities replace the roster; its switches only matter with a style on
   if (s.cvar === "bot_profile_db") return style === 0;

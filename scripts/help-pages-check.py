@@ -62,7 +62,7 @@ def main() -> int:
     fam_sma = src.split("new const MODE_FAMILIES", 1)[-1].split("\n}\n", 1)[0]
     game_fam = {p: sorted(m.split()) for p, m in re.findall(r'\{ "([A-Za-z0-9_]+)", "([a-z0-9_ ]+)" \}', fam_sma)}
     tsx = open(SETTINGS_TSX, encoding="utf-8").read()
-    consts = {n: re.findall(r'"([a-z0-9_]+)"', v) for n, v in re.findall(r'const (GG|DM) = \[([^\]]*)\]', tsx)}
+    consts = {n: re.findall(r'"([a-z0-9_]+)"', v) for n, v in re.findall(r'const (GG|DM|BR) = \[([^\]]*)\]', tsx)}
     fam_tsx = tsx.split("const FAMILIES", 1)[-1].split("];", 1)[0]
     app_fam = {}
     for p, v in re.findall(r'\["([A-Za-z0-9_]+)", (GG|DM|\[[^\]]*\])\]', fam_tsx):
@@ -71,6 +71,17 @@ def main() -> int:
         for p in sorted(set(game_fam) | set(app_fam)):
             if game_fam.get(p) != app_fam.get(p):
                 problems.append(f"mode family {p}: game {game_fam.get(p)}, app {app_fam.get(p)}")
+    # the general rows a mode replaces (gamemodes.sma MODE_REPLACED, Settings.tsx REPLACED_IN) agree
+    rep_sma = src.split("new const MODE_REPLACED", 1)[-1].split("\n}\n", 1)[0]
+    game_rep = {c: sorted(m.split()) for c, m in re.findall(r'\{ "([A-Za-z0-9_]+)", "([a-z0-9_ ]+)" \}', rep_sma)}
+    rep_tsx = tsx.split("const REPLACED_IN", 1)[-1].split("};", 1)[0]
+    app_rep = {}
+    for c, v in re.findall(r'([A-Za-z0-9_]+): (\[[^\]]*\]|BR|GG|DM)', rep_tsx):
+        app_rep[c] = sorted(sum((consts[x] for x in re.findall(r'\.\.\.(GG|DM|BR)', v)), []) + re.findall(r'"([a-z0-9_]+)"', v) + (consts[v] if v in consts else []))
+    if game_rep != app_rep:
+        for c in sorted(set(game_rep) | set(app_rep)):
+            if game_rep.get(c) != app_rep.get(c):
+                problems.append(f"replaced row {c}: game {game_rep.get(c)}, app {app_rep.get(c)}")
     worst = {}
     for lang in sorted(os.listdir(HELP)):
         d = os.path.join(HELP, lang)

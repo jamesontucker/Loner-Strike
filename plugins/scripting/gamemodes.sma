@@ -95,6 +95,32 @@ new const MODE_FAMILIES[][][] =
 	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }, { "deathrace_", "deathrace" }
 }
 
+// General rows a mode replaces with its own or forces itself, hidden in those modes (by the mode, not by
+// whether a mode plugin's cvar exists: those stay registered after their map). The same table as the
+// app's REPLACED_IN (app/ui/src/views/Settings.tsx); checked by scripts/help-pages-check.py.
+new const MODE_REPLACED[][][] =
+{
+	// GunGame has its own objectives switch, deathmatch removes them
+	{ "gm_nobomb", "gungame gungame_team gungame_solo csdm csdm_ffa" },
+	// GunGame, deathmatch and Paintball have their own spawn protection
+	{ "mp_respawn_immunitytime", "gungame gungame_team gungame_solo csdm csdm_ffa paintball" },
+	// Zombie Escape needs Zombie Plague's respawn and its own round end as ze.cfg sets them
+	{ "zp_deathmatch", "ze" },
+	// (Practice: its drills set these themselves, gm_practice drill_cvars)
+	{ "mp_round_infinite", "ze practice" },
+	// a match goes live with gm_scrim's own round and time limits
+	{ "mp_maxrounds", "match" }, { "mp_timelimit", "match" },
+	{ "mp_roundtime", "practice" }, { "mp_freezetime", "practice" }, { "mp_autoteambalance", "practice" },
+	{ "mp_limitteams", "practice" }, { "mp_c4timer", "practice" }, { "gm_infammo", "practice" }, { "gm_hsonly", "practice" },
+	// Battle Royale starts everyone with nothing and nothing to buy
+	{ "mp_startmoney", "practice br br_duo br_squads" }, { "mp_buytime", "practice br br_duo br_squads" },
+	{ "mp_free_armor", "br br_duo br_squads" },
+	// Last Stand's own Buy anywhere (lst_buy_anywhere) sets it every wave
+	{ "mp_buy_anywhere", "laststand" },
+	// Duos and Squads are Battle Royale with the squad size picked
+	{ "br_squad", "br_duo br_squads" }
+}
+
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
 enum { SC_NONE, SC_GLOBAL, SC_MODE }
 
@@ -1461,7 +1487,7 @@ apply_gg_order(bool:now)
 // gm_zp_specials sets the 1-in-N chance of every Zombie Plague special round
 apply_zp_specials()
 {
-	if (!get_cvar_pointer("zp_nem_chance"))
+	if (!mode_has_flag(g_Cur, 'z') || !get_cvar_pointer("zp_nem_chance"))
 		return
 	new n = clamp(get_pcvar_num(g_pZPSpecials), 2, 100)
 	new const cvars[][] = { "zp_nem_chance", "zp_surv_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance" }
@@ -4827,16 +4853,15 @@ setting_visible(s, cat)
 	// CS 1.6 only when the game has them (the game DLL goes back to classic hostages without)
 	if (equal(SETTINGS[s][SD_Cvar], "gm_hostage_ai") && (!get_cvar_pointer("hostage_ai_enable") || !file_exists("models/hostageA.mdl", true)))
 		return false
-	// GunGame has its own objectives switch, and deathmatch removes them
-	if (equal(SETTINGS[s][SD_Cvar], "gm_nobomb") && (get_cvar_pointer("gg_block_objectives") || get_cvar_pointer("gmdm_guns")))
+	// a general row this mode replaces or forces (MODE_REPLACED)
+	if (replaced_here(SETTINGS[s][SD_Cvar]))
 		return false
-	// GunGame and deathmatch have their own spawn protection: show just that one
-	if (equal(SETTINGS[s][SD_Cvar], "mp_respawn_immunitytime") && (get_cvar_pointer("gg_dm_sp_time") || get_cvar_pointer("gmdm_protect")))
+	// (Racing has no normal rounds, but crashing out puts you back in: its respawn delay shows)
+	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0])
+		&& !(equal(SETTINGS[s][SD_Cvar], "mp_forcerespawn") && equal(g_ModeId[g_Cur], "race")))
 		return false
-	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0]))
-		return false
-	// Zombie Escape needs Zombie Plague's respawn as it is (zp_deathmatch 2, ze.cfg)
-	if ((equal(SETTINGS[s][SD_Cvar], "zp_deathmatch") || equal(SETTINGS[s][SD_Cvar], "zp_spawn_delay")) && get_cvar_pointer("gm_ze"))
+	// Deathrun's old trap helper steps back while the bot brain plays Deathrun (deathrun.cfg bot_ls_deathrun)
+	if (equal(SETTINGS[s][SD_Cvar], "dr_bot_", 7) && get_cvar_pointer("bot_ls_deathrun") && get_cvar_num("bot_ls_deathrun") > 0)
 		return false
 	// the old ball helper only plays with the Original bots; the bot brain plays SoccerJam itself
 	if (equal(SETTINGS[s][SD_Cvar], "sj_bots") && get_cvar_pointer("gm_botstyle") && get_cvar_num("gm_botstyle") != 0)
@@ -4855,6 +4880,19 @@ setting_visible(s, cat)
 	return true
 }
 
+bool:replaced_here(const cvar[])
+{
+	new list[96], me[40]
+	formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
+	for (new i = 0; i < sizeof MODE_REPLACED; i++)
+		if (equal(cvar, MODE_REPLACED[i][0]))
+		{
+			formatex(list, charsmax(list), " %s ", MODE_REPLACED[i][1])
+			return contain(list, me) != -1
+		}
+	return false
+}
+
 // a row of a mode family (MODE_FAMILIES) only in those modes; any other row always
 bool:family_ok(const cvar[])
 {
@@ -4862,7 +4900,7 @@ bool:family_ok(const cvar[])
 	{
 		if (!equal(cvar, MODE_FAMILIES[i][0], strlen(MODE_FAMILIES[i][0])))
 			continue
-		new list[64], me[40]
+		new list[96], me[40]
 		formatex(list, charsmax(list), " %s ", MODE_FAMILIES[i][1])
 		formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
 		return contain(list, me) != -1
@@ -6722,7 +6760,7 @@ public task_selfrespawn(taskid)
 {
 	new id = taskid - TASK_SELFRESPAWN
 	// a mode with its own respawn rules
-	if (!mode_has_flag(g_Cur, 'w') || get_cvar_pointer("zp_deathmatch"))
+	if (!mode_has_flag(g_Cur, 'w'))
 		return
 	if (is_user_connected(id) && !is_user_alive(id) && (cs_get_user_team(id) == CS_TEAM_T || cs_get_user_team(id) == CS_TEAM_CT))
 		ExecuteHamB(Ham_CS_RoundRespawn, id)
