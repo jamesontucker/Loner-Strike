@@ -151,3 +151,15 @@ test("K-24: a regional cup's third-place game isn't called the cup final", async
   await expect(page.locator(".wk-day.now")).not.toContainText("Cup final");
   expect(errors).toEqual([]);
 });
+
+test("K-25: a Hardcore forfeit's result isn't read as a match played out", async ({ page }) => {
+  const v = fixture("after-match");
+  const n = (v.career.nights as V[]).filter((x) => x.state === "done" && x.result).pop()!;
+  n.result.how = "forfeit";
+  n.result.score = [5, 13];
+  const { errors } = await visit(page, v, "result");
+  await expect(page.locator("[data-forfeit-rounds]")).toContainText("A forfeit after");
+  await expect(page.locator(".wk-coach-box")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Why you lost" })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

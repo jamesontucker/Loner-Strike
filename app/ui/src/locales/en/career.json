@@ -658,6 +658,8 @@
       "clutch": "a clutch (outlined)",
       "hover": "Point at a round for its story: who opened, the clutch, the money."
     },
+    "forfeitRounds_one": "A forfeit after 1 round: you keep the rounds you won, and they get the rounds it takes to win.",
+    "forfeitRounds_other": "A forfeit after {{count}} rounds: you keep the rounds you won, and they get the rounds it takes to win.",
     "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played.",
     "shareMvp": "{{k}} kills, {{d}} deaths",
     "shareLan": "Share the LAN",
