@@ -29,6 +29,7 @@ node scripts/recheck.mjs                # HEAD; or --commit <sha>
 | list | `python3 -m unittest discover -s services/serverlist` | The list service: community, roles, creatures, formats, modbot. |
 | modfiles | `scripts/mod-files-check.py` | Base Builder's SQL on SQLite, and the lang files. |
 | english | `scripts/us-english-check.py` | |
+| slots | `scripts/placeholder-check.py` | No bot chat line with a `{slot}` its plugin doesn't fill in (chat files in every language, Career banks, plugin banks) |
 | gitleaks | `gitleaks git --log-opts="-1 <commit>"` | Over the commit itself. For the release, also over the orphan commit (P5.md recipe). |
 | sims | One CrossOver server at a time, `-insecure`, 5 bots: a clone of `Sim/<sim-base>` | The commit's plugins are compiled fresh (amxxpc, for every `.amxx` the server has whose source is in the commit), with its mods' data and configs and its gamemodes configs. A step's map the sim lacks is cloned from the game, with what its `.res` lists. Each step switches the mode as the app does (`gm_mode`), waits, and reads the log. Every step fails on "Run time error", "Host_Error", a segfault, "failed to load", or a server that stops answering. |
 
