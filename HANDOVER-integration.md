@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## cz-pass-120 8e66abbb0 -> merged clean (second install; its Rust in the second run's full cargo; cz-pass.config.ts/spec; czcareer.cmd runs once slots free).
+**Z-11 in the installer (first and second install):** install-c13-v8.ps1 backs up czero (addons, dlls, settings files), runs Play's setup for czero
+with its installed components (repair: core, nav pack, plugins from this build) and puts the brain in czero\dlls\mp.dll; rollback-c13h puts czero
+back from that backup; post57 shows czero's mp.dll. Before: czero mp.dll CAABCE770403 (ls30), core ef01f82dc6b0652b, gm_botchat 12-16.
+
 ## career-r5b-120 f85a4480d -> 866a886b4 (K-15 broke = unpaid bills, K-27 export/transfer bundle + 24 GB import limit) and career-logic-120 08de2655d ->
 2497bc8a8 (16 logic audit fixes, career/logic_tests.rs): both clean, second install; one named() (r5b's; L-14 inlines its list). career-ia-120 to come.
 Second run: full cargo + every Career spec with career-looks.
