@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## auto-radar-120 e546d14a0 (on 41c96179a) -> 61b646ab6, clean, second install: auto-radar.spec in bots.config (fake suites, Chromium + WebKit), its focused
+tests in the full cargo. After that install the app makes overviews for maps without one (never over an existing one) on install / Play / server
+start and in a startup pass: expect new overviews/*.bmp/.txt and .res lines in the owner's game folder.
+
 ## callouts-cat-120 follow-up 669be7fba (gm_botchat: same-letter zones from ls_sites decided by the nav's BombsiteA/B, height included; selftest 1440/0
 on the branch) merged for the second install. The matching brain fix (height-aware LsPublishSites) comes from the util agent for r10/r11.
 
