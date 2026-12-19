@@ -933,6 +933,14 @@
       "3": "4"
     }
   },
+  "bb_unlocks": {
+    "name": "Guns & classes unlock",
+    "options": {
+      "0": "Classic",
+      "1": "Faster",
+      "2": "Everything open"
+    }
+  },
   "sj_score": {
     "name": "Goals to win",
     "options": {

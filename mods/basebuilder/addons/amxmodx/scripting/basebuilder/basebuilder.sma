@@ -210,6 +210,10 @@ public plugin_init(){
 	// Loner-Strike: how much harder a bot builder hits a bot zombie (the classes' thousands of HP are for
 	// people, who shoot heads and upgrade their guns; people on either side get the mod's own damage)
 	gCvarBotDamage		= create_cvar("bb_bot_damage",		"1.0");
+	// Loner-Strike: how fast guns and classes unlock (0 as the mod made it: the M4 at level 40 and 15 h
+	// played; 1 faster: a quarter of the level, a tenth of the time, a quarter of a human class's price;
+	// 2 everything open from the start), so a host or a player alone with bots gets the whole mod
+	gCvarUnlocks		= create_cvar("bb_unlocks",		"0");
 	// bots never get CurWeapon, where humans' reserve ammo is topped up: refill bots on a timer
 	set_task(1.5, "botRefillAmmo", TASK_BOTWEAPON + 99, _, _, "b");
 	
@@ -1329,6 +1333,26 @@ public client_connect(id){
 
 }
 
+// Loner-Strike (bb_unlocks): the level and the seconds played a gun or a zombie class needs
+bbNeedLevel(n){
+	switch(get_pcvar_num(gCvarUnlocks)){
+		case 1: return n / 4;
+		case 2: return 0;
+	}
+	return n;
+}
+bbNeedTime(n){
+	switch(get_pcvar_num(gCvarUnlocks)){
+		case 1: return n / 10;
+		case 2: return 0;
+	}
+	return n;
+}
+// a human class's price in nuggets (the next one costs more, as the mod made it)
+bbClassCost(id){
+	new cost = defaultCostClass + allClassHumman(id);
+	return get_pcvar_num(gCvarUnlocks) == 1 ? cost / 4 : cost;
+}
 public playedTime(id){
 	return userTime[id] + ( floatround(get_gametime())-userPlayerConnected[id] );
 }

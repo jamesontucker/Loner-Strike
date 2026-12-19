@@ -28,7 +28,7 @@ public classHuman(id){
 	menu_additem(menu, formatm("\
 					%sBuy a random class %s^n\
 					\y%s^t^t\dPrice of a class:\r %d^n",
-	userBuyClassAccept[id] ? "\r" : "\w",userBuyClassAccept[id] ? "\r[CONFIRM]":"",symbolsCustom[SYMBOL_DR_ARROW], (allClassHumman(id)+ defaultCostClass)));
+	userBuyClassAccept[id] ? "\r" : "\w",userBuyClassAccept[id] ? "\r[CONFIRM]":"",symbolsCustom[SYMBOL_DR_ARROW], bbClassCost(id)));
 	
 	new iNum = 1;
 	for( new i = 0;  i < sizeof(classesHuman); i ++ ){
@@ -81,7 +81,7 @@ public randomClassAll(id){
 		return PLUGIN_CONTINUE;
 	}	
 			
-	new cost = defaultCostClass + (allClassHumman(id));
+	new cost = bbClassCost(id);
 		
 	if(userNugget[id] < cost){
 		chatPrint(id, PREFIX_LINE, "You don't have the nuggets for that class!");
@@ -375,6 +375,8 @@ public setHumanClass(id){
 
 
 public bool:hasClassHuman(id, class){
+	// (Loner-Strike bb_unlocks 2: every class open)
+	if(get_pcvar_num(gCvarUnlocks) == 2) return true;
 	return (userHuman[id] & (1<<class))?true:false;
 }
 public addClassHuman(id, class){

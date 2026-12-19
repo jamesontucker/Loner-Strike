@@ -28,11 +28,11 @@ public menuWeapon(id){
 	new menu = menu_create(gText, "menuWeapon_2");
 	
 	for( new i = 0; i < sizeof(allGuns); i++ ){
-		if (str_to_num(allGuns[i][3]) > playedTime(id) || str_to_num(allGuns[i][2]) > userLevel[id])	
+		if (bbNeedTime(str_to_num(allGuns[i][3])) > playedTime(id) || bbNeedLevel(str_to_num(allGuns[i][2])) > userLevel[id])	
 	
 			format(gText, sizeof(gText), "\d%s\d [Locked] - %s", allGuns[i][1],  allGuns[i][2]);
 
-		else if (str_to_num(allGuns[i][2]) <= userLevel[id] ) {	
+		else if (bbNeedLevel(str_to_num(allGuns[i][2])) <= userLevel[id] ) {	
 			if(userWeaponDamage[id][i])
 				format(gText, sizeof(gText), "\w%s\d [\rDMG:\y +%0.2f%%\d |\r LV:\y%d\d ]",  allGuns[i][1], userWeaponDamage[id][i], userWeaponLevel[id][i]);
 			else format(gText, sizeof(gText), "\w%s\d [...]",  allGuns[i][1]);
@@ -71,21 +71,21 @@ public selectWeapon(id, item){
 	new gun = userVarMenu[id];
 	new gText[512], iLen;
 	
-	new gamePlayUser =  str_to_num(allGuns[gun][3]) - playedTime(id);
-	new gamePlayUser2 = str_to_num(allGuns[gun][3]);
+	new gamePlayUser =  bbNeedTime(str_to_num(allGuns[gun][3])) - playedTime(id);
+	new gamePlayUser2 = bbNeedTime(str_to_num(allGuns[gun][3]));
 	new availableWeaponHour[128], availableWeaponLevel[128]; 
 	
 	format(availableWeaponHour, sizeof(availableWeaponHour),  "\w|\d Unlocks in:\r %dh %s%dm %s%ds", gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
-	format(availableWeaponLevel, sizeof(availableWeaponLevel),  "\w|\d Unlocks in:\r %d lvl!", str_to_num(allGuns[gun][2])-userLevel[id]);
+	format(availableWeaponLevel, sizeof(availableWeaponLevel),  "\w|\d Unlocks in:\r %d lvl!", bbNeedLevel(str_to_num(allGuns[gun][2]))-userLevel[id]);
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this gun^n^n");
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dGun:\r %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][1]);
-	if(str_to_num(allGuns[gun][2]) != 0 && str_to_num(allGuns[gun][3]) != 0){
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][2], (str_to_num(allGuns[gun][2]) > userLevel[id]) ? availableWeaponLevel : "\w| \yDone");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPlay time:\r %dh %s%dm %s%ds %s^n",symbolsCustom[SYMBOL_DR_ARROW], gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (str_to_num(allGuns[gun][3]) >  playedTime(id)) ? availableWeaponHour : "\w| \yDone");
+	if(bbNeedLevel(str_to_num(allGuns[gun][2])) != 0 && bbNeedTime(str_to_num(allGuns[gun][3])) != 0){
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dLevel:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW], allGuns[gun][2], (bbNeedLevel(str_to_num(allGuns[gun][2])) > userLevel[id]) ? availableWeaponLevel : "\w| \yDone");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPlay time:\r %dh %s%dm %s%ds %s^n",symbolsCustom[SYMBOL_DR_ARROW], gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (bbNeedTime(str_to_num(allGuns[gun][3])) >  playedTime(id)) ? availableWeaponHour : "\w| \yDone");
 	}
-	if(str_to_num(allGuns[item][3]) > playedTime(id) ||  str_to_num(allGuns[item][2]) > userLevel[id]){
+	if(bbNeedTime(str_to_num(allGuns[item][3])) > playedTime(id) ||  bbNeedLevel(str_to_num(allGuns[item][2])) > userLevel[id]){
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d1. Choose");
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d2. Upgrade");	
 	
@@ -104,7 +104,7 @@ public selectWeapon_2(id, item){
 	switch(item){
 		
 		case 0:{
-			if (str_to_num(allGuns[gun][3]) > playedTime(id) ||  str_to_num(allGuns[gun][2]) > userLevel[id]){	
+			if (bbNeedTime(str_to_num(allGuns[gun][3])) > playedTime(id) ||  bbNeedLevel(str_to_num(allGuns[gun][2])) > userLevel[id]){	
 				chatPrint(id, PREFIX_NORMAL, "Unlock it first");
 				return PLUGIN_CONTINUE;
 			}
@@ -133,7 +133,7 @@ public selectWeapon_2(id, item){
 			giveWeapons(id, gun);
 		}
 		case 1:{
-			if (str_to_num(allGuns[gun][3]) > playedTime(id) ||  str_to_num(allGuns[gun][2]) > userLevel[id]){	
+			if (bbNeedTime(str_to_num(allGuns[gun][3])) > playedTime(id) ||  bbNeedLevel(str_to_num(allGuns[gun][2])) > userLevel[id]){	
 				selectWeapon(id, gun);
 				chatPrint(id, PREFIX_NORMAL, "Unlock it first");
 			} else {

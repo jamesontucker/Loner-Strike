@@ -77,7 +77,8 @@
     "gm_ze_late_zombie": "Someone who joins after the first zombies are picked comes straight in as a zombie instead of sitting out the round",
     "gm_ze_knockback_duck": "How much of the guns' push a zombie crouching on the ground still takes. 0.25x is how it has always played",
     "br_zone_start": "How long into the fight the zone appears and starts its warning. Fewer players make it sooner. Past the first shrink's time, the first shrink waits until 10 s after it",
-    "bb_build_time": "How long builders have to build before the prep time and the zombies' release. The round time follows on its own: build, prep and fight time and 10 s"
+    "bb_build_time": "How long builders have to build before the prep time and the zombies' release. The round time follows on its own: build, prep and fight time and 10 s",
+    "bb_unlocks": "Classic is the mod as made: the M4 at level 40 and 15 hours played. Faster needs a quarter of the level and a tenth of the time, and human classes cost a quarter. Everything open gives every gun and class from the start. What players earn is still saved"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

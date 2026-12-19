@@ -26,7 +26,7 @@ public classZombie(id){
 	
 	for( new i = 0;  i < sizeof(classesZombies); i ++ ){
 		
-		if(str_to_num(classesZombies[i][4]) > userTime[id] || str_to_num(classesZombies[i][3]) > userLevel[id]) format(gText, sizeof(gText), "\d%s [ HP: \r%s\d Speed:\r %s\d ]", classesZombies[i][0], classesZombies[i][1], classesZombies[i][2]);  		
+		if(bbNeedTime(str_to_num(classesZombies[i][4])) > userTime[id] || bbNeedLevel(str_to_num(classesZombies[i][3])) > userLevel[id]) format(gText, sizeof(gText), "\d%s [ HP: \r%s\d Speed:\r %s\d ]", classesZombies[i][0], classesZombies[i][1], classesZombies[i][2]);  		
 		else if( userNewClass[id] == i && userNewClass[id] != userClass[id] )  format(gText, sizeof(gText), "\r*%s\d [ HP: \r%s\d Speed:\r %s\d ]", classesZombies[i][0], classesZombies[i][1], classesZombies[i][2]);  
 		else format(gText, sizeof(gText), "%s%s\d [ HP: \r%s\d Speed:\r %s\d ]", userClass[id] == i ? "\r" :"\w", classesZombies[i][0], classesZombies[i][1], classesZombies[i][2]);  
 		menu_additem(menu, gText);
@@ -48,12 +48,12 @@ public selectClass(id, item){
 	new class = userVarMenu[id];
 	new gText[512], iLen;
 
-	new gamePlayUser =  str_to_num(classesZombies[class][4]) - playedTime(id);
-	new gamePlayUser2 =  str_to_num(classesZombies[class][4]);
+	new gamePlayUser =  bbNeedTime(str_to_num(classesZombies[class][4])) - playedTime(id);
+	new gamePlayUser2 =  bbNeedTime(str_to_num(classesZombies[class][4]));
 	new availableClassHour[128], availableClassLevel[128]; 
 	
 	format(availableClassHour, sizeof(availableClassHour),  "\w|\d Unlocks in:\r %dh %s%dm %s%ds", gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
-	format(availableClassLevel, sizeof(availableClassLevel),  "\w|\d Unlocks in:\r %d lvl!", str_to_num(classesZombies[class][3])-userLevel[id]);
+	format(availableClassLevel, sizeof(availableClassLevel),  "\w|\d Unlocks in:\r %d lvl!", bbNeedLevel(str_to_num(classesZombies[class][3]))-userLevel[id]);
 	
 	iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\r[BaseBuilder]\y About this zombie^n^n");
 
@@ -65,10 +65,10 @@ public selectClass(id, item){
 	if(class != class_CLASSIC){
 		
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\w[ Needs ]^n");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dYour level:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW],classesZombies[class][3], (str_to_num(classesZombies[class][3]) > userLevel[id]) ? availableClassLevel : "\w| \yDone!");
-		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPlay time:\r %dh %s%dm %s%ds %s^n", symbolsCustom[SYMBOL_DR_ARROW],gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (str_to_num(classesZombies[class][4]) > userTime[id]) ? availableClassHour : "\w| \yDone!");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dYour level:\r %s %s^n", symbolsCustom[SYMBOL_DR_ARROW],classesZombies[class][3], (bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]) ? availableClassLevel : "\w| \yDone!");
+		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "\y%s^t^t\dPlay time:\r %dh %s%dm %s%ds %s^n", symbolsCustom[SYMBOL_DR_ARROW],gamePlayUser2/HOUR, (gamePlayUser2/MINUTE)<10?"0":"",gamePlayUser2/MINUTE%MINUTE, gamePlayUser2%MINUTE<10?"0":"", gamePlayUser2%MINUTE, (bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id]) ? availableClassHour : "\w| \yDone!");
 	}
-	if(str_to_num(classesZombies[class][4]) > userTime[id] || str_to_num(classesZombies[class][3]) > userLevel[id]){
+	if(bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id] || bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]){
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d1. Choose");
 		iLen += format(gText[iLen], sizeof(gText)-iLen-1, "^n\d2. Upgrade");
 	} else {
@@ -83,24 +83,24 @@ public selectClass(id, item){
 public selectClass_2(id, item){
 
 	new class = userVarMenu[id];
-	new gamePlayUser =  str_to_num(classesZombies[class][4]) - playedTime(id);
+	new gamePlayUser =  bbNeedTime(str_to_num(classesZombies[class][4])) - playedTime(id);
 	
 	switch(item){
 		case 0:{
-			if(str_to_num(classesZombies[class][4]) > userTime[id] && str_to_num(classesZombies[class][3]) > userLevel[id]){
-				chatPrint(id, PREFIX_LINE, "You can't choose that zombie yet...^1 You need^3 %d more levels^4 and^1 to play^3 %d:%s%d:%s%d more!", str_to_num(classesZombies[class][3])-userLevel[id],gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
+			if(bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id] && bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]){
+				chatPrint(id, PREFIX_LINE, "You can't choose that zombie yet...^1 You need^3 %d more levels^4 and^1 to play^3 %d:%s%d:%s%d more!", bbNeedLevel(str_to_num(classesZombies[class][3]))-userLevel[id],gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
 				classZombie(id);
 				return PLUGIN_CONTINUE;
-			} else if(str_to_num(classesZombies[class][3]) > userLevel[id]){
-				chatPrint(id, PREFIX_LINE, "You can't choose that zombie yet...^1 You need^3 %d more levels!", str_to_num(classesZombies[class][3])-userLevel[id]);
+			} else if(bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]){
+				chatPrint(id, PREFIX_LINE, "You can't choose that zombie yet...^1 You need^3 %d more levels!", bbNeedLevel(str_to_num(classesZombies[class][3]))-userLevel[id]);
 				classZombie(id);
 				return PLUGIN_CONTINUE;
-			}else if(str_to_num(classesZombies[class][4]) > userTime[id] && str_to_num(classesZombies[class][3]) <= userLevel[id] ){
+			}else if(bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id] && bbNeedLevel(str_to_num(classesZombies[class][3])) <= userLevel[id] ){
 				chatPrint(id, PREFIX_LINE, "You can't choose that zombie yet...^1 You have to play^3 %d:%s%d:%s%d more!", gamePlayUser/HOUR, (gamePlayUser/MINUTE)<10?"0":"",gamePlayUser/MINUTE%MINUTE, gamePlayUser%MINUTE<10?"0":"", gamePlayUser%MINUTE);
 				classZombie(id);
 				return PLUGIN_CONTINUE;
 			}
-			if( !(str_to_num(classesZombies[class][4]) > userTime[id] && str_to_num(classesZombies[class][3]) > userLevel[id]) ){
+			if( !(bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id] && bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]) ){
 				if( userClass[id] != class ){
 					if( buildTime || prepTime ){
 						if(userDeathNum[id]) chatPrint(id, PREFIX_LINE, "Your deaths this round are back to zero^3 (^4%d^3)", userDeathNum[id]);
@@ -121,7 +121,7 @@ public selectClass_2(id, item){
 			}
 		}
 		case 1:{
-			if(str_to_num(classesZombies[class][4]) > userTime[id] || str_to_num(classesZombies[class][3]) > userLevel[id]){
+			if(bbNeedTime(str_to_num(classesZombies[class][4])) > userTime[id] || bbNeedLevel(str_to_num(classesZombies[class][3])) > userLevel[id]){
 				chatPrint(id, PREFIX_LINE, "You can't upgrade that zombie yet!");
 			} else {
 				upgradeZombieClass(id);

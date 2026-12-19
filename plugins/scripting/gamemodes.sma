@@ -266,6 +266,7 @@ new const SETTINGS[][SettingData] =
 	{ "bb_build_time",         "Build time",          "45 90 145",                 "45s|90s|145s",                          CAT_MATCH, SC_MODE, "" },
 	{ "bb_bot_zombie_classes", "Bot zombie classes",  "1 3 6 12",                  "Basic|3|6|All",                         CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_per_base",  "Bots per base",       "0 2 3 4",                   "No limit|2|3|4",                        CAT_MATCH, SC_MODE, "" },
+	{ "bb_unlocks", "Guns & classes unlock", "0 1 2", "Classic|Faster|Everything open", CAT_MATCH, SC_MODE, "" },
 	{ "sj_score",              "Goals to win",        "5 10 15 25",                "5|10|15|25",                            CAT_MATCH, SC_MODE, "" },
 	{ "sj_random",             "Shuffle teams",       "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },
 	{ "sj_bots",               "Bots chase the ball", "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
