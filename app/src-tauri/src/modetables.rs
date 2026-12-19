@@ -43,6 +43,12 @@ const ZP5_ITEMS: &str = "addons/amxmodx/configs/zp50/zp_extraitems.ini";
 const ZP4_ZOMBIES: &str = "addons/amxmodx/configs/zp_zombieclasses.ini";
 const ZP4_SETTINGS: &str = "addons/amxmodx/configs/zombieplague.ini";
 const SH_CONFIG: &str = "addons/amxmodx/configs/shero/shconfig.cfg";
+const DM_GUNS: &str = "addons/amxmodx/configs/gamemodes/dm_guns.ini";
+const LST_SHOP: &str = "addons/amxmodx/configs/gamemodes/laststand.shop.ini";
+const WC3_ITEMS: &str = "addons/amxmodx/configs/war3ft/items.ini";
+const DM_GUNS_SHIPPED: &str = include_str!("../../../plugins/configs/gamemodes/dm_guns.ini");
+const LST_SHOP_SHIPPED: &str = include_str!("../../../plugins/configs/gamemodes/laststand.shop.ini");
+const WC3_ITEMS_SHIPPED: &str = include_str!("../../../mods/war3/addons/amxmodx/configs/war3ft/items.ini");
 /// The files as Loner-Strike ships them: what "Back to the defaults" puts back
 const ZP4_ZOMBIES_SHIPPED: &str = include_str!("../../../mods/zombie/addons/amxmodx/configs/zp_zombieclasses.ini");
 const ZP4_SETTINGS_SHIPPED: &str = include_str!("../../../mods/zombie/addons/amxmodx/configs/zombieplague.ini");
@@ -81,6 +87,8 @@ const ZE_NO_ITEMS: &[&str] = &["Antidote", "Infection Bomb", "Zombie Madness"];
 enum Num {
     Int,
     Float,
+    /// 1 on, 0 off (a checkbox)
+    Bool,
 }
 
 struct Col {
@@ -127,6 +135,9 @@ const ZP5_ZOMBIE_COLS: &[Col] = &[col("HEALTH", Num::Int, 1.0, 100000.0), col("S
 const ZP5_HUMAN_COLS: &[Col] = &[col("HEALTH", Num::Int, 1.0, 10000.0), col("SPEED", Num::Float, 0.1, 3.0), col("GRAVITY", Num::Float, 0.1, 3.0)];
 const COST_COLS: &[Col] = &[col("COST", Num::Int, 0.0, 1000.0)];
 const ZP4_ZOMBIE_COLS: &[Col] = &[col("HEALTH", Num::Int, 1.0, 100000.0), col("SPEED", Num::Int, 50.0, 2000.0), col("GRAVITY", Num::Float, 0.1, 3.0), col("KNOCKBACK", Num::Float, 0.0, 5.0)];
+const ON_COLS: &[Col] = &[col("ON", Num::Bool, 0.0, 1.0)];
+const SHOP_COLS: &[Col] = &[col("ON", Num::Bool, 0.0, 1.0), col("PRICE", Num::Int, 0.0, 16000.0)];
+const PRICE_COLS: &[Col] = &[col("COST", Num::Int, 0.0, 16000.0)];
 const SH_COLS: &[Col] = &[
     col("level", Num::Int, 0.0, 99.0),
     col("health", Num::Int, 1.0, 10000.0),
@@ -274,7 +285,7 @@ fn tidy(c: &Col, v: &str) -> Option<String> {
         return None;
     }
     Some(match c.num {
-        Num::Int => format!("{}", f.round() as i64),
+        Num::Int | Num::Bool => format!("{}", f.round() as i64),
         Num::Float => {
             let s = format!("{f:.2}");
             let s = s.trim_end_matches('0');
@@ -298,6 +309,9 @@ fn files_for(mode: &str) -> &'static [&'static str] {
         "ze" => &[ZP5_ITEMS],
         "zombie" => &[ZP4_ZOMBIES, ZP4_SETTINGS],
         "shero" => &[SH_CONFIG],
+        "csdm" | "csdm_ffa" => &[DM_GUNS],
+        "laststand" => &[LST_SHOP],
+        "war3" => &[WC3_ITEMS],
         _ => &[],
     }
 }
@@ -388,6 +402,9 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
             }
             out.push(Table { id: "zp4_items", cols: COST_COLS, rows });
         }
+        "csdm" | "csdm_ffa" => out.push(Table { id: "dm_guns", cols: ON_COLS, rows: shipped_rows(DM_GUNS, DM_GUNS_SHIPPED, ON_COLS, text(DM_GUNS)) }),
+        "laststand" => out.push(Table { id: "lst_shop", cols: SHOP_COLS, rows: shipped_rows(LST_SHOP, LST_SHOP_SHIPPED, SHOP_COLS, text(LST_SHOP)) }),
+        "war3" => out.push(Table { id: "wc3_items", cols: PRICE_COLS, rows: shipped_rows(WC3_ITEMS, WC3_ITEMS_SHIPPED, PRICE_COLS, text(WC3_ITEMS)) }),
         "shero" => {
             let t = text(SH_CONFIG);
             let heroes: Vec<String> = t
@@ -417,6 +434,34 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
         _ => {}
     }
     out
+}
+
+/// The rows of a file Loner-Strike ships (its [section]s in order, each labelled by the "; name" comment above it),
+/// the values from the game's copy and the defaults from the shipped one
+fn shipped_rows(file: &'static str, shipped: &str, cols: &[Col], text: &str) -> Vec<Row> {
+    let mut label = String::new();
+    let mut out = Vec::new();
+    for l in shipped.lines().map(str::trim) {
+        if let Some(c) = l.strip_prefix(';') {
+            label = c.trim().to_string();
+        } else if let Some(s) = l.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {
+            let d: Vec<String> = cols.iter().map(|c| amx_get(shipped, s, c.key).unwrap_or_default()).collect();
+            let d: Vec<&str> = d.iter().map(String::as_str).collect();
+            let mut r = amx_row(file, s, cols, if text.is_empty() { shipped } else { text }, &d);
+            r.label = if label.is_empty() { s.to_string() } else { label.clone() };
+            out.push(r);
+            label.clear();
+        }
+    }
+    out
+}
+
+/// The files Loner-Strike ships (the rest ZP writes itself on its first run)
+fn shipped_of(file: &str) -> Option<&'static str> {
+    [(ZP4_ZOMBIES, ZP4_ZOMBIES_SHIPPED), (ZP4_SETTINGS, ZP4_SETTINGS_SHIPPED), (SH_CONFIG, SH_SHIPPED), (DM_GUNS, DM_GUNS_SHIPPED), (LST_SHOP, LST_SHOP_SHIPPED), (WC3_ITEMS, WC3_ITEMS_SHIPPED)]
+        .into_iter()
+        .find(|(f, _)| *f == file)
+        .map(|(_, t)| t)
 }
 
 fn title_case(s: &str) -> String {
@@ -457,7 +502,7 @@ fn hero_name(prefix: &str) -> String {
 fn table_json(t: &Table) -> Value {
     json!({
         "id": t.id,
-        "cols": t.cols.iter().map(|c| json!({"key": c.key, "kind": if c.num == Num::Int { "int" } else { "float" }, "min": c.min, "max": c.max})).collect::<Vec<_>>(),
+        "cols": t.cols.iter().map(|c| json!({"key": c.key, "kind": match c.num { Num::Int => "int", Num::Float => "float", Num::Bool => "bool" }, "min": c.min, "max": c.max})).collect::<Vec<_>>(),
         "rows": t.rows.iter().map(|r| json!({
             "id": r.id,
             "label": r.label,
@@ -562,7 +607,7 @@ fn loc_line(loc: &Loc) -> (String, String) {
 
 /// A kept line back to where it goes (only the files these tables know)
 fn loc_of(file: &str, section: &str, key: &str) -> Option<Loc> {
-    let file: &'static str = [ZP5_ZOMBIES, ZP5_HUMANS, ZP5_ITEMS, ZP4_ZOMBIES, ZP4_SETTINGS, SH_CONFIG].into_iter().find(|f| *f == file)?;
+    let file: &'static str = [ZP5_ZOMBIES, ZP5_HUMANS, ZP5_ITEMS, ZP4_ZOMBIES, ZP4_SETTINGS, SH_CONFIG, DM_GUNS, LST_SHOP, WC3_ITEMS].into_iter().find(|f| *f == file)?;
     if file == SH_CONFIG {
         return Some(Loc::Cvar { file, cvar: key.to_string() });
     }
@@ -715,7 +760,7 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
         for (k, v) in &e.values {
             let (i, c) = table.cols.iter().enumerate().find(|(_, c)| c.key == k).ok_or_else(|| format!("\"{k}\" isn't one of its columns."))?;
             let Some(Some(cell)) = row.cells.get(i) else { continue };
-            let num = |x: f64| if c.num == Num::Int { format!("{}", x as i64) } else { format!("{x}") };
+            let num = |x: f64| if c.num == Num::Float { format!("{x}") } else { format!("{}", x as i64) };
             let v = tidy(c, v).ok_or_else(|| format!("{} ({}): type a number from {} to {}.", row.label, c.key.to_lowercase(), num(c.min), num(c.max)))?;
             if v != cell.value {
                 changes.push((cell.loc.clone(), v));
@@ -725,7 +770,8 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
     let mut by_file: BTreeMap<&'static str, String> = BTreeMap::new();
     for (loc, v) in &changes {
         let f = file_of(loc);
-        let text = by_file.entry(f).or_insert_with(|| files.get(f).cloned().unwrap_or_default());
+        // (a file not in the game yet: what Loner-Strike ships, then the change)
+        let text = by_file.entry(f).or_insert_with(|| files.get(f).cloned().or_else(|| shipped_of(f).map(String::from)).unwrap_or_default());
         *text = loc_set(text, loc, v);
     }
     for (f, text) in &by_file {
@@ -853,7 +899,10 @@ mod tests {
         let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "modetables-").unwrap();
         let (hl, app) = (root.join("Half-Life"), root.join("app"));
         let dir = hl.join("cstrike");
-        let shipped: [(&str, &str); 5] = [
+        let shipped: [(&str, &str); 8] = [
+            (DM_GUNS, DM_GUNS_SHIPPED),
+            (LST_SHOP, LST_SHOP_SHIPPED),
+            (WC3_ITEMS, WC3_ITEMS_SHIPPED),
             (ZP4_ZOMBIES, ZP4_ZOMBIES_SHIPPED),
             (ZP4_SETTINGS, ZP4_SETTINGS_SHIPPED),
             (SH_CONFIG, SH_SHIPPED),
@@ -935,9 +984,26 @@ mod tests {
         assert_eq!((d["changed"].as_bool(), d["items"].as_array().map(|a| a.len())), (Some(true), Some(2)), "{d}");
         assert!(file(&format!("{DATA}/br.loot.ini")).contains("[default]\ndeagle"));
 
+        // Deathmatch's guns, Last Stand's armory, Warcraft 3's prices: a value each, a bad one refused
+        let r = post(json!({"mode": "csdm", "table": "dm_guns", "rows": [{"id": "awp", "values": {"ON": "0"}}, {"id": "glock18", "values": {"ON": "0"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "csdm_ffa", "table": "dm_guns", "rows": [{"id": "m249", "values": {"ON": "2"}}]})).await;
+        assert!(r["error"].as_str().unwrap().contains("from 0 to 1"), "{r}");
+        let r = post(json!({"mode": "laststand", "table": "lst_shop", "rows": [{"id": "medkit", "values": {"PRICE": "250"}}, {"id": "turret", "values": {"ON": "0"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "war3", "table": "wc3_items", "rows": [{"id": "boots", "values": {"COST": "1200"}}]})).await;
+        assert_eq!(r["ok"], true, "{r}");
+        let r = post(json!({"mode": "war3", "table": "wc3_items", "rows": [{"id": "mole", "values": {"COST": "20000"}}]})).await;
+        assert!(r["error"].as_str().unwrap().contains("from 0 to 16000"), "{r}");
+        assert_eq!((changed_lines(&file(DM_GUNS), DM_GUNS_SHIPPED), changed_lines(&file(LST_SHOP), LST_SHOP_SHIPPED), changed_lines(&file(WC3_ITEMS), WC3_ITEMS_SHIPPED)), (2, 2, 1));
+        assert_eq!((amx_get(&file(DM_GUNS), "awp", "ON").as_deref(), amx_get(&file(LST_SHOP), "medkit", "PRICE").as_deref(), amx_get(&file(WC3_ITEMS), "boots", "COST").as_deref()), (Some("0"), Some("250"), Some("1200")));
+        let v = call("GET", "/api/app/mode-tables?mode=laststand".into(), None).await;
+        let t = &v["tables"][0];
+        assert_eq!((t["id"].as_str(), t["cols"][0]["kind"].as_str(), t["rows"][4]["label"].as_str()), (Some("lst_shop"), Some("bool"), Some("Medkit (+50 HP)")), "{t}");
+
         if let Some(out) = std::env::var_os("LS_MT_OUT") {
             let out = std::path::PathBuf::from(out);
-            for rel in [ZP5_ZOMBIES, ZP5_ITEMS, ZP4_ZOMBIES, ZP4_SETTINGS, SH_CONFIG, &format!("{DATA}/br.loot.ini")] {
+            for rel in [ZP5_ZOMBIES, ZP5_ITEMS, ZP4_ZOMBIES, ZP4_SETTINGS, SH_CONFIG, DM_GUNS, LST_SHOP, WC3_ITEMS, &format!("{DATA}/br.loot.ini")] {
                 let to = out.join(rel);
                 std::fs::create_dir_all(to.parent().unwrap()).unwrap();
                 std::fs::copy(dir.join(rel), to).unwrap();
@@ -957,6 +1023,15 @@ mod tests {
         let r = post(json!({"mode": "shero", "table": "sh_heroes", "rows": [{"id": "batman", "values": {"health": "125", "level": "0"}}]})).await;
         assert_eq!(r["ok"], true, "{r}");
         assert_eq!((file(ZP4_ZOMBIES) == ZP4_ZOMBIES_SHIPPED, file(ZP4_SETTINGS) == ZP4_SETTINGS_SHIPPED, file(SH_CONFIG) == SH_SHIPPED), (true, true, true));
+        for (mode, table, rows) in [
+            ("csdm", "dm_guns", json!([{"id": "awp", "values": {"ON": "1"}}, {"id": "glock18", "values": {"ON": "1"}}])),
+            ("laststand", "lst_shop", json!([{"id": "medkit", "values": {"PRICE": "500"}}, {"id": "turret", "values": {"ON": "1"}}])),
+            ("war3", "wc3_items", json!([{"id": "boots", "values": {"COST": "2500"}}])),
+        ] {
+            let r = post(json!({"mode": mode, "table": table, "rows": rows})).await;
+            assert_eq!(r["ok"], true, "{r}");
+        }
+        assert_eq!((file(DM_GUNS) == DM_GUNS_SHIPPED, file(LST_SHOP) == LST_SHOP_SHIPPED, file(WC3_ITEMS) == WC3_ITEMS_SHIPPED), (true, true, true));
         let r = post(json!({"mode": "br", "table": "loot", "name": "default", "items": null})).await;
         assert_eq!(r["ok"], true, "{r}");
         let v = call("GET", "/api/app/mode-tables?mode=br".into(), None).await;

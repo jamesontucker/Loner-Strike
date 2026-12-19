@@ -308,10 +308,12 @@
       "speed": "Speed",
       "gravity": "Gravity",
       "knockback": "Knockback",
-      "cost": "Cost (ammo packs)",
+      "cost": "Cost",
       "level": "Level",
       "armor": "Armor",
-      "cooldown": "Cooldown (s)"
+      "cooldown": "Cooldown (s)",
+      "on": "On",
+      "price": "Price"
     },
     "zp5_zombies": {
       "title": "Zombie classes",
@@ -326,7 +328,7 @@
     "zp5_items": {
       "title": "Extra items",
       "row": "Item",
-      "note": "What each extra item costs in ammo packs. Items made in Weapon Studio show here too."
+      "note": "What each extra item costs, in ammo packs. Items made in Weapon Studio show here too."
     },
     "zp4_zombies": {
       "title": "Zombie classes",
@@ -336,7 +338,7 @@
     "zp4_items": {
       "title": "Extra items",
       "row": "Item",
-      "note": "What each extra item costs in ammo packs."
+      "note": "What each extra item costs, in ammo packs."
     },
     "sh_heroes": {
       "title": "Heroes",
@@ -374,6 +376,21 @@
         "rifles": "Rifles",
         "snipers": "Snipers"
       }
+    },
+    "dm_guns": {
+      "title": "Guns",
+      "row": "Gun",
+      "note": "Which guns the gun menu offers, and the bots pick from. The Gun menu setting above narrows it further."
+    },
+    "lst_shop": {
+      "title": "Armory",
+      "row": "Item",
+      "note": "What the armory sells and for how much, before Shop prices scales it. Bots buy from it too."
+    },
+    "wc3_items": {
+      "title": "Shop items",
+      "row": "Item",
+      "note": "Each item's price. A new player pays 70% of it, rising to the full price at the top level."
     }
   }
 }
