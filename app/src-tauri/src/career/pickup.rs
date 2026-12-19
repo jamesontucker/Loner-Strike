@@ -42,19 +42,27 @@ pub fn after_week(c: &mut Career) {
         return;
     }
     let w = events::abs_week(c);
+    // (a line by the week too, never one already said this week: the same player said the same line
+    // every week, and two said the same one; K-44)
+    let mut used: Vec<u32> = vec![];
     for id in &went {
         super::rest::add(c, id, super::rest::load("pickup"));
         if let Some(p) = c.player_mut(id) {
             let k = p.extra.get("noticed").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
             p.extra.insert("noticed".into(), json!(k));
         }
-        let i = events::roll(c, &format!("pugLine/{id}")) % 4;
+        let start = events::roll(c, &format!("pugLine/{id}/{w}")) % PUG_LINES;
+        let i = (0..PUG_LINES).map(|k| (start + k) % PUG_LINES).find(|i| !used.contains(i)).unwrap_or(start);
+        used.push(i);
         super::story::say(c, "#pickup", id, &format!("more.irc.pug.{i}"), json!({}), "");
     }
     let s = st_mut(c);
     s["week"] = json!(w);
     s["who"] = json!(went);
 }
+
+/// #pickup's lines after a PUG (more.irc.pug.0..)
+const PUG_LINES: u32 = 10;
 
 /// After a PUG this week: maybe a talent stood out (returns who tells you and the question's
 /// values; the find is kept until answered)
@@ -159,6 +167,24 @@ mod tests {
             }
         }
         assert!(played, "lots: a PUG within ten weeks");
+    }
+
+    #[test]
+    fn pickup_lines_dont_repeat_within_a_week() {
+        // (K-44: "got kicked from a pug for being too good lol" four times in seven lines)
+        let mut c = crate::career::new_career("pk3", "cstrike", 1);
+        events::set_world(&mut c, "full", &serde_json::Map::new()).unwrap();
+        events::set(&mut c, "lots", &[]).unwrap();
+        for _ in 0..12 {
+            c.week += 1;
+            let before = c.messages.len();
+            after_week(&mut c);
+            let keys: Vec<&str> = c.messages[before..].iter().filter(|m| m.chan == "#pickup").map(|m| m.key.as_str()).collect();
+            let mut u = keys.clone();
+            u.sort();
+            u.dedup();
+            assert_eq!(u.len(), keys.len(), "{keys:?}");
+        }
     }
 
     #[test]
