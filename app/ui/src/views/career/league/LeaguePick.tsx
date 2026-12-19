@@ -21,7 +21,8 @@ export async function loadTemplate(kind: "dialtone" | "small"): Promise<Template
 }
 
 /** The pick in the Custom world box: pre-made or your own, and your own's summary and buttons */
-export function LeaguePick({ value, set, open, busy }: { value: LeagueState; set: (v: LeagueState) => void; open: () => void; busy?: boolean }) {
+/** `startTier`: the tier you start in when it isn't the file's start (a clan of the league taken over: its own; K-23) */
+export function LeaguePick({ value, set, open, busy, startTier }: { value: LeagueState; set: (v: LeagueState) => void; open: () => void; busy?: boolean; startTier?: string }) {
   const { t } = useT("career");
   const toast = useToast();
   const [working, setWorking] = useState("");
@@ -52,7 +53,7 @@ export function LeaguePick({ value, set, open, busy }: { value: LeagueState; set
           <p className="rooms-small">
             <b>{f.name}</b> · {t("leagueEditor.summary", { tiers: f.tiers.length, clans: f.clans.length, players: f.clans.reduce((n, c) => n + c.players.length, 0), maps: f.maps.length || t("leagueEditor.eraShort") })}
           </p>
-          <p className="rooms-small rooms-dim">{t("leagueEditor.startsIn", { tier: f.tiers[f.start]?.name ?? "" })}</p>
+          <p className="rooms-small rooms-dim">{t("leagueEditor.startsIn", { tier: startTier ?? f.tiers[f.start]?.name ?? "" })}</p>
           <div className="rooms-row">
             <button type="button" className="btn primary" onClick={open} disabled={busy} data-league-edit>{t("leagueEditor.edit")}</button>
             <BusyButton className="btn" busy={working === "small"} busyLabel={t("leagueEditor.working")} label={t("leagueEditor.small")} disabled={busy || !!working} onClick={() => void use("small", () => loadTemplate("small"))} />

@@ -3368,6 +3368,8 @@
       "chartLabelFrom": "Rival skill rises from {{lo}} to {{hi}} in Open, {{y1}} to {{lo2}} to {{hi2}} in Invite, {{y2}}",
       "rivalsLine": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, 2004, up to <2>{{lo2}}–{{hi2}}</2> in Invite, 2007 (stock bots on Hard are about 50). Each clan also has its own form and growth.",
       "rivalsLineFrom": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, {{y1}}, up to <2>{{lo2}}–{{hi2}}</2> in Invite, {{y2}} (stock bots on Hard are about 50). Each clan also has its own form and growth.",
+      "rivalsTypical": "That's a typical league as the setting shapes it. The clans you can take over show their real strength, and so does the summary once you pick one.",
+      "lengthLeague": "Season length comes from the {{league}}: {{name}}.",
       "players": "Players",
       "you": "You in the clan",
       "howPart": "How you take part",
