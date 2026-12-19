@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## bench-test-120 deb15d25a -> ef5a760bd (second install): career/localrun.rs local_bench_real, the Coach from the bench (K-01) the real way (a watched
+scrim, the stand-in on Spectator suggests its clan's plans until the caller takes one: gm_career_calls; then the overlay's Timeout through
+scrim::api_action, now pub(crate), and scrim_status.json pause_pending/paused; the caller's "ok <plan>" read from the night's log). In
+F:\ls-dev\c13\person16.cmd (person15 + it, guarded) for the second run; on a failure the test prints each step it saw.
+
 ## career-r5-120 a73a193fb (72 commits, base 71f5ef8d6) -> c4c7ae9a9, second install: auto-merged; files changed on both sides since the base:
 locales/en/career.json + server.json (valid, no duplicate keys), views/career/types.ts (tsc in the gate), gm_scrim.sma (compiled in the gate);
 lineup.rs / crash.rs not changed on both. Second run adds: g13a recompiles gm_tactics + gm_scrim, full cargo (career:: was 367 on the branch),
