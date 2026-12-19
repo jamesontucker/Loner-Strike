@@ -138,6 +138,7 @@
     "startSub_one": "{{count}} friend is in the five tonight. Start the ready check: their apps notify them.",
     "startSub_other": "{{count}} friends are in the five tonight. Start the ready check: their apps notify them.",
     "startReady": "Start the ready check",
+    "host": "the host, you",
     "ready": "Ready",
     "cant": "Can't tonight",
     "noAnswer": "No answer yet",

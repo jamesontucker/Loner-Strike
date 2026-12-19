@@ -327,6 +327,8 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
         </p>
       )}
       <CoopTonight view={view} n={n} setView={setView} openTab={openTab} />
+      {/* (with co-op on, these three play the night without your friends; K-40) */}
+      {(view.career as { coop?: { on?: boolean } }).coop?.on && <p className="wk-sm wk-dim" data-solo-ways>{t("night.withoutFriends")}</p>}
       <div className="wk-row wk-dact career-ways">
         {!(coachRole && n.kind !== "tryout") && <BusyButton className="wk-go" busy={a.starting} label={resume ? t("night.goOnPlay") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER || !gameReady || short} onClick={() => a.start("play", resume)} />}
         <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || !gameReady || a.starting || short} onClick={() => a.start("watch", resume)}>{t("night.watch")}</button>
