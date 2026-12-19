@@ -923,6 +923,64 @@
       "1": "Off"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoints",
+    "options": {
+      "0": "Allowed",
+      "1": "Off (pro runs only)"
+    }
+  },
+  "kz_pause": {
+    "name": "Pause during a run",
+    "options": {
+      "0": "Allowed",
+      "1": "Off"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip while paused",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hook speed",
+    "options": {
+      "0": "Slow (classic)",
+      "1": "Normal",
+      "2": "Fast"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Walk through climbers",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu on spawn",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Other weapons",
+    "options": {
+      "0": "Allowed",
+      "1": "Off"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Timer display",
+    "options": {
+      "0": "Round timer",
+      "1": "HUD",
+      "2": "Off"
+    }
+  },
   "deathrun_lifesystem": {
     "name": "Extra lives",
     "options": {

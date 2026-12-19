@@ -147,7 +147,15 @@
     "hns_teamchange": "When the hiders and the seekers change sides",
     "hns_removedoors": "Takes the map's doors out each round, so nobody hides behind one. Kept puts them back from the next round",
     "hns_removebreakables": "Takes out what can be broken (glass, vents) each round",
-    "hns_lights": "How dark the map is. Darker maps are harder for the seekers, and much harder for seeker bots"
+    "hns_lights": "How dark the map is. Darker maps are harder for the seekers, and much harder for seeker bots",
+    "kz_checkpoints": "Saving a checkpoint (/cp) and going back to it (/gc) during a run. Off: every run is a pro run",
+    "kz_pause": "Stopping the timer with /pause",
+    "kz_noclip_pause": "Flying through walls while the run is paused",
+    "kz_hook_speed": "How fast the hook pulls, for those who have it",
+    "kz_semiclip": "Climbers pass through each other instead of blocking the way",
+    "kz_spawn_mainmenu": "The Kreedz menu opens each time you spawn",
+    "kz_other_weapons": "Guns other than the knife and USP from /weapons (runs with them don't make the top 15)",
+    "kz_show_timer": "How the run timer shows for someone who joins. Each player can change theirs with /timer"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
