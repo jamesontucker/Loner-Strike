@@ -403,7 +403,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
               <option value="you">{t("role.youCall")}</option>
               {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
-            <small className="career-role-why">{t(r.caller === "you" ? "rooms.newc.callerText.you" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
+            <small className="career-role-why">{t(r.caller === "you" ? (r.kind === "coach" ? "rooms.newc.callerText.youCoach" : "rooms.newc.callerText.you") : r.kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>

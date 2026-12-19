@@ -149,9 +149,10 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
       if (failed(r)) toast(r.error, true);
       else toast(t("night.stopAsked"));
     }, t("night.stopping"));
+  // (again the way it was started: a Coach's night is watched, a bots night skipped; K-06)
   const startOver = async () => {
     if (!(await ask(t("night.startOverAsk"), { ok: t("night.startOver") }))) return;
-    await start("play");
+    await start(n?.how === "watch" || n?.how === "skip" ? n.how : "play");
   };
   return { start, decline, stop, startOver, starting: busy(key), startingLabel: mapLabel, declining: busy(declineKey), stopping: busy(stopKey) };
 }

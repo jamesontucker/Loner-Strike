@@ -427,6 +427,7 @@
     "stoppedAt": "Stopped after round {{round}} at {{us}} - {{them}}.",
     "goOnNote": "It goes on from there, the way leagues did after a crash: the score and sides kept, everyone at $4,500 for the first round back.",
     "goOnPlay": "Go on: play",
+    "goOnWatch": "Go on: watch",
     "startOver": "Start it over",
     "startOverAsk": "Start this night over from 0 - 0? The rounds played so far are dropped.",
     "how": {
@@ -2768,6 +2769,8 @@
     "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteQuick": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "waysNoteQuickNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
+    "waysNoteCoach": "Watch: you spectate in the game and call from the side, as the coach. Let bots play: your five play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNoteCoachQuick": "Watch: you spectate in the game and call from the side, as the coach. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "openMatch": "Open the match",
     "watchLive": "Watch live",
     "and": "{{list}} and {{last}}",
@@ -2845,7 +2848,8 @@
       "youCall": "You call tonight.",
       "yourSpot": "Your spot",
       "benchPlays": "{{name}} plays in your place",
-      "fourOfYou": "Nobody on the bench: four of you",
+      "fourOfYou": "Nobody on the bench: four play against five",
+      "coachSpot": "On the side, as the coach",
       "book": "Your book",
       "theirHabit": "Their habit",
       "habit": "T side to {{site}}; {{plan}} most ({{runs}} times)",
@@ -3411,6 +3415,8 @@
       },
       "callerText": {
         "bot": "The bot calls plans and changes them mid-round, to you too: “you hold mid doors.” You can suggest or overrule; the caller remembers.",
+        "botCoach": "The bot calls plans and changes them mid-round. From the side you can suggest a plan or overrule him; the caller remembers.",
+        "youCoach": "You call from the side: pick the plan in freeze time or at a timeout (the app, the phone or the game's chat), and your five run it.",
         "you": "Type or say the call (“lets do split A”); your bots run it.",
         "coach": "You call in freeze time and at timeouts, like a real coach.",
         "botOwn": "Your clan has nobody yet: you call until you pick a caller from the players you sign."

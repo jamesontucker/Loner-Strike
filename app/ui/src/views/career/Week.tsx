@@ -400,7 +400,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
               {n.note && <p className="career-warn wk-sm">{n.note}</p>}
               {closed ? <p className="career-warn wk-sm">{t("clock.opensAt", { time: when(n.at! - clock!.openEarly) })}</p> : ways(false)}
               {/* (Match simulation Quick: Let bots play is the league report's numbers at once, no hidden server) */}
-              <p className="wk-sm wk-dim career-ways-note">{t(`week2.waysNote${view.career.league?.level === "quick" ? "Quick" : ""}${bench ? "" : "NoBench"}`, { speed, bench: bench?.name })}</p>
+              <p className="wk-sm wk-dim career-ways-note">{t(coachRole && n.kind !== "tryout" ? `week2.waysNoteCoach${view.career.league?.level === "quick" ? "Quick" : ""}` : `week2.waysNote${view.career.league?.level === "quick" ? "Quick" : ""}${bench ? "" : "NoBench"}`, { speed, bench: bench?.name })}</p>
               {(n.kind === "scrim" || n.kind === "dryrun") && <BusyButton className="wk-btn wk-small" busy={a.declining} label={n.practice ? t("practice.callOff") : t("night.decline")} busyLabel={t("night.saving")} disabled={a.starting} onClick={a.decline} />}
             </>
           )}

@@ -382,7 +382,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <div className="rooms-rl">
               <span className="rooms-lab"><Term k="igl">{t("rooms.newc.igl")}</Term> <span className="rooms-dim rooms-small">{t("rooms.newc.iglNote")}</span></span>
               <Seg label={t("rooms.newc.igl")} value={caller} set={setCaller} options={[{ v: "you" as const, name: t(kind === "coach" ? "rooms.newc.callers.youCoach.name" : "rooms.newc.callers.you.name"), sub: t("rooms.newc.callers.you.sub") }, { v: "bot" as const, name: t("rooms.newc.callers.bot.name"), sub: t("rooms.newc.callers.bot.sub") }]} />
-              <p className="rooms-small rooms-dim">{caller === "bot" ? (mode === "build" ? t("rooms.newc.callerText.botOwn") : t("rooms.newc.callerText.bot")) : kind === "coach" ? t("rooms.newc.callerText.coach") : t("rooms.newc.callerText.you")}</p>
+              <p className="rooms-small rooms-dim">{caller === "bot" ? (mode === "build" ? t("rooms.newc.callerText.botOwn") : t(kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")) : kind === "coach" ? t("rooms.newc.callerText.coach") : t("rooms.newc.callerText.you")}</p>
             </div>
           </Sec>
   );
