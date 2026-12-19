@@ -1222,6 +1222,55 @@
       "2": "1 per 12 players"
     }
   },
+  "gm_ze_zombie_speed": {
+    "name": "Zombie speed",
+    "options": {
+      "0": "250 (a knife's)",
+      "1": "280",
+      "2": "320 (classic ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Human speed bonus",
+    "options": {
+      "0": "None",
+      "1": "+10",
+      "2": "+20 (classic ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "First zombies' health",
+    "options": {
+      "0": "10000 (2x)",
+      "1": "15000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "First zombies held after the pick",
+    "options": {
+      "0": "Off",
+      "1": "3s",
+      "2": "5s",
+      "3": "10s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Late joiners spawn as zombies",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Crouching zombies' knockback",
+    "options": {
+      "0": "Full",
+      "1": "0.5x",
+      "2": "0.25x"
+    }
+  },
   "ls_heal_slot": {
     "name": "Healing items in slot 5",
     "options": {
