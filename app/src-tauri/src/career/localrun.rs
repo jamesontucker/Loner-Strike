@@ -682,6 +682,10 @@ async fn local_bench_real() {
     let cid = format!("c-bench-{}", crate::control::random_hex(3));
     let mut c = new_career(&cid, "cstrike", 1);
     let scrim = up_to(&mut c, "scrim", &map);
+    // (the Coach from the bench with one of tonight's five as the clan's caller: a person's call is a suggestion he
+    // takes or not, "ok <plan>" in team chat; with the default caller "you" there's no bot to answer)
+    let caller_id = c.players.iter().find(|p| p.clan == c.clan.id && !p.bench && p.id != "you").map(|p| p.id.clone()).expect("a starting bot");
+    super::role::set(&mut c, Some("coach"), None, Some(&caller_id)).expect("the Coach with a bot caller");
     save::save_to(&save::dir(&c.id), &c).unwrap();
     let out = out_dir("bench");
     install_launcher(out.clone());
@@ -753,7 +757,11 @@ async fn local_bench_real() {
             break;
         }
         let round = s["round"].as_i64().unwrap_or(0);
-        if round != last_round && tried < 12 {
+        // (a few rounds of suggestions, leaving rounds for the timeout while the match is still live)
+        if tried >= 5 && round != last_round {
+            break;
+        }
+        if round != last_round && tried < 5 {
             last_round = round;
             say(&format!("say suggest {}", names[tried % names.len()]));
             tried += 1;
@@ -762,12 +770,14 @@ async fn local_bench_real() {
     println!("calls (suggested taken overruled): {:?} after {tried} suggestions", cvar("gm_career_calls"));
     // the clan's timeout, as the overlay's Timeout button asks for it (pausable off first: the engine's default may be
     // on, and gm_scrim turns it on only for the pause it starts)
+    println!("before the timeout: phase {} round {}", status()["phase"], status()["round"]);
     let _ = g.rcon.send("pausable 0");
     let (code, Json(t)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "timeout".into() })).await;
     println!("timeout: {code} {t}");
     // (the clan's pause starts at the next freeze time: gm_scrim's pause_now sets pausable 1 and pauses the game)
     let mut paused = false;
-    for _ in 0..60 {
+    // (it starts at the next freeze time: up to a round away)
+    for _ in 0..100 {
         tokio::time::sleep(Duration::from_secs(3)).await;
         if cvar("pausable") == "1" {
             println!("paused: pausable 1, round {}", status()["round"]);
