@@ -282,7 +282,7 @@
       "context": "{{name}} killed a teammate tonight. Teamkills hurt how the clan gets on; how you handle it decides whether it becomes a feud.",
       "say": {
         "0": "sorry about the tk",
-        "1": "he walked into my spray. like INTO it"
+        "1": "{{withName}} walked into my spray. like INTO it"
       },
       "choices": {
         "0": {
