@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## ui-r5-120 0d8679414 (21 commits ahead, 24 UI review findings) -> ddb71b9e9, clean, second install. **Second run (f14r12) adds:** studio-testinplay and
+creatures-qa4 in the dev-server sweep (pwed13, Rust dev server), side-nav.spec, the full fake suites in Chromium + WebKit, the editor sweep +
+WebKit, the Executes map-load case, zp-flame's cargo test (LS_PYTHON), brain r9.
+
 ## zp-flame-120 8a45c8ad9 (issue #8) merged for the second install; its cargo test every_mode_resource_reaches_a_clean_game runs in that run's full cargo
 (it finds the PC's %LOCALAPPDATA%\Programs\Python\Python310 by itself; gn13 for the second run also sets LS_PYTHON to it).
 
