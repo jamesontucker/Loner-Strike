@@ -5,6 +5,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { getJsonAt } from "../../api";
+import { useAppInfo } from "../../queries";
+import { NoGameHelp } from "../NoGameHelp";
 import { serverText, useT } from "../../i18n";
 import { BusyButton, LoadError, SectionHead, Segmented, Skeleton, Switch } from "../../ui";
 import type { MapInfo } from "../../types";
@@ -31,7 +33,8 @@ function savedMode(): Mode {
 
 export default function Practice() {
   const { t } = useT("practice");
-  const ov = useQuery({ queryKey: [...PQ, "overview"], queryFn: loadOverview, refetchInterval: 15000 });
+  const appQ = useAppInfo();
+  const ov = useQuery({ queryKey: [...PQ, "overview"], queryFn: loadOverview, refetchInterval: 15000, enabled: !appQ.data || !!appQ.data.game });
   const mapsQ = useQuery({ queryKey: ["maps", null], queryFn: ({ signal }) => getJsonAt<MapInfo[]>("/api/maps", null, signal).then((m) => (Array.isArray(m) ? m : [])) });
   const [mode, setModeState] = useState<Mode>(savedMode);
   const setMode = (m: Mode) => {
@@ -56,6 +59,16 @@ export default function Practice() {
     setMap(last && maps.includes(last) ? last : maps.includes("de_dust2") ? "de_dust2" : (maps[0] ?? ""));
   }, [d, maps, map]);
 
+  // no Counter-Strike found: the help every other page gives (Steam, Look again, Choose the game
+  // folder), not a load error with Try again (r5 V-008)
+  if (appQ.data && !appQ.data.game) {
+    return (
+      <div className="prac">
+        <SectionHead title={t("title")} note={t("lead")} />
+        <NoGameHelp />
+      </div>
+    );
+  }
   if (ov.isLoading) return <Skeleton rows={6} />;
   if (ov.isError || !d || d.error) return <LoadError text={d ? serverText(d) : t("loadFailed")} onRetry={() => void ov.refetch()} />;
 
