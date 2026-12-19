@@ -517,7 +517,8 @@ mod tests {
             let cfg = std::fs::read_to_string(format!("{}/../../plugins/configs/gamemodes/{m}.cfg", env!("CARGO_MANIFEST_DIR"))).unwrap_or_default();
             assert_eq!(last(&cfg), None, "{m}.cfg leaves the trail to base.cfg");
         }
-        let gm = include_str!("../../../plugins/scripting/gamemodes.sma");
+        // (line endings as checked out: CRLF on a Windows checkout with core.autocrlf)
+        let gm = include_str!("../../../plugins/scripting/gamemodes.sma").replace("\r\n", "\n");
         let at = gm.find("apply_trail()\n{").expect("apply_trail");
         let body = &gm[at..at + 500];
         assert!(body.contains("!g_SavedHas[s] && !g_Career && ls_career_on()") && body.contains("set_cvar_string(\"gm_trail\", \"1\")"), "{body}");

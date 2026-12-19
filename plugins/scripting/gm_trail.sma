@@ -527,16 +527,24 @@ read_answer(id)
 // or one letter (CT, A, B).
 pretty_place(const place[], out[], len)
 {
-	new n
+	new n, word
 	for (new i = 0; place[i] && n < len - 1; i++)
 	{
 		new c = place[i], p = i > 0 ? place[i - 1] : 0, nx = place[i + 1]
 		new bool:up = c >= 'A' && c <= 'Z', bool:pup = p >= 'A' && p <= 'Z'
 		new bool:plow = p >= 'a' && p <= 'z', bool:pdig = p >= '0' && p <= '9'
 		new bool:dig = c >= '0' && c <= '9', bool:nlow = nx >= 'a' && nx <= 'z'
-		if (i > 0 && p != ' ' && n < len - 2 && ((up && (plow || pdig || (pup && nlow))) || (dig && !pdig)))
+		// (a small word glued on in small letters before the next capital: "TopofMid" -> "Top of mid",
+		// "BackoftheSite" -> "Back of the site"; only after three letters, so "Roof" stays whole)
+		// (or right after one split off like that: "the" after "of")
+		new glued = (plow && (word >= 3 || (word > 0 && word == glued_len(place, i - word)))) ? glued_word(place[i]) : 0
+		if (i > 0 && p != ' ' && n < len - 2 && (glued || (up && (plow || pdig || (pup && nlow))) || (dig && !pdig)))
+		{
 			out[n++] = ' '
+			word = 0
+		}
 		out[n++] = c
+		word = c == ' ' ? 0 : word + 1
 	}
 	out[n] = 0
 	// (words after the first: "Spawn" -> "spawn"; "CT", "A", "2" stay)
@@ -556,6 +564,30 @@ pretty_place(const place[], out[], len)
 		}
 		start = i + 1
 	}
+}
+
+// How long the glued word split off at place[from] was (0: none there)
+glued_len(const place[], from)
+{
+	return from > 0 ? glued_word(place[from]) : 0
+}
+
+// "of" or "the" in small letters right before a capital (or another of them): its length, else 0
+glued_word(const at[])
+{
+	static const SMALL[][] = { "of", "the" }
+	for (new k = 0; k < sizeof SMALL; k++)
+	{
+		new l = strlen(SMALL[k])
+		if (strncmp(at, SMALL[k], l) != 0)
+			continue
+		new nx = at[l]
+		if (nx >= 'A' && nx <= 'Z')
+			return l
+		if (glued_word(at[l]))
+			return l
+	}
+	return 0
 }
 
 // The plan's line, said once a plan (and again when the plan or their part changes)
