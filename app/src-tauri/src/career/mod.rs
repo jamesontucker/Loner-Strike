@@ -2004,7 +2004,9 @@ fn missing_map(st: &Shared, id: &str, night: &str, how: &str) -> Option<Reply> {
     let instead = maps::instead(&c.game, &map);
     let error = match m {
         Some(_) => crate::i18n::Msg::new("career.mapMissing", "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
-        None => crate::i18n::Msg::new("career.mapGone", "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+        // (the game's own map gone: Mods repairs it; anything else (a custom league's map) only you can add: K-19)
+        None if crate::tools::doctor::stock_map(&map, &c.game) || crate::maps::ships_with_app(&map) => crate::i18n::Msg::new("career.mapGone", "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+        None => crate::i18n::Msg::new("career.mapNoSource", "Tonight is on {{map}}, which isn't on this computer, and Loner-Strike can't download it. Put it in the game's maps folder, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
     };
     Some(ok(json!({"ok": false, "error": error, "missingMap": {"map": map, "night": night, "fetch": m.is_some(), "size": m.map(|m| m.bsp), "instead": instead}})))
 }

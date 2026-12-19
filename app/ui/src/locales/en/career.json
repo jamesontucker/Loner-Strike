@@ -456,6 +456,7 @@
     "mapGetFailed": "Couldn't download {{map}} ({{reason}}).",
     "mapGetSlow": "{{map}} is taking too long to download.",
     "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or both GameBanana and our backup copy failed). Play tonight on {{instead}} instead? The night says so afterward.",
+    "mapNoSourceAsk": "{{map}} isn't on this computer, and Loner-Strike can't download it: it isn't one of the maps it knows where to get. Put it in the game's maps folder and press Play again, or play tonight on {{instead}} instead? The night says so afterward.",
     "mapInsteadOk": "Play on {{map}}",
     "mapWas": "Instead of {{was}}, which couldn't be downloaded"
   },
@@ -4941,7 +4942,7 @@
     "mapsEra": "the era's maps, year by year",
     "mapsInfo": "Pick from the bomb and hostage maps on this computer. None picked: the maps of the year, as in any career. A map without a bot nav gets one the first night it's played.",
     "eraMaps": "The era's maps",
-    "mapMissing": "Not on this computer. The night downloads it or plays a stock map instead.",
+    "mapMissing": "Not on this computer. A map of the era is downloaded when its night starts; any other has to be put in the game's maps folder, or the night is played on a stock map.",
     "noNav": "No bot nav yet",
     "mapsFull": "A pool has {{n}} maps at most.",
     "mapsLoading": "Looking for your maps…",

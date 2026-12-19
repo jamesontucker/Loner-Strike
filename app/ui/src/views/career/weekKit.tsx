@@ -82,8 +82,9 @@ export function useNightActions(c: CareerData, n: Night | undefined, setView: (v
    *  had, play the night on the stock map closest to it (true when switched); false: not now */
   const bringMap = async (m: MissingMap): Promise<boolean> => {
     const base = `/api/career/${encodeURIComponent(c.id)}`;
+    // (a map nothing can fetch, a custom league's: no download was tried, so it says so; K-19)
     const instead = async () => {
-      if (!(await ask(t("night.mapInsteadAsk", { map: m.map, instead: m.instead }), { ok: t("night.mapInsteadOk", { map: m.instead }) }))) return false;
+      if (!(await ask(t(m.fetch ? "night.mapInsteadAsk" : "night.mapNoSourceAsk", { map: m.map, instead: m.instead }), { ok: t("night.mapInsteadOk", { map: m.instead }) }))) return false;
       const v = await postJson<View | { ok: false; error: string }>(`${base}/map-instead`, { night: m.night }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(v)) return toast(v.error, true), false;
       setView(v);

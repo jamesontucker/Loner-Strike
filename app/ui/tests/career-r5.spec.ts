@@ -118,3 +118,15 @@ test("K-41: no Play now on the Get ready rail while the bots play the night", as
   await expect(page.locator(".hm-rail-play")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("K-19: a custom league's map nothing can download says so, not 'can't be downloaded right now'", async ({ page }) => {
+  const v = fixture("fresh");
+  const missing = { ok: false, error: "Tonight is on de_mycity, which isn't on this computer, and Loner-Strike can't download it.", missingMap: { map: "de_mycity", night: "scrim1", fetch: false, size: null, instead: "de_dust2" } };
+  const { errors, posts } = await visit(page, v, "week", (path) => (path.endsWith("/play") ? missing : undefined));
+  await page.locator(".wk-day.now").getByRole("button", { name: "Play it", exact: true }).click();
+  const ask = page.getByRole("alertdialog");
+  await expect(ask).toContainText("Loner-Strike can't download it");
+  await expect(ask).not.toContainText("right now");
+  expect(posts.map((p) => p[0].split("/").pop())).not.toContain("get-map");
+  expect(errors).toEqual([]);
+});
