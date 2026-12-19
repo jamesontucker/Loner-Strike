@@ -393,7 +393,7 @@
     "play": "Play",
     "playIt": "Play it",
     "starting": "Starting the game…",
-    "started": "The game is starting. Join your team and type /ready.",
+    "started": "The game is starting. You're put on your team; type /ready in chat when you're set.",
     "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
     "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
     "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
