@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 4: micspam2-120 **32cce6914** (off feat14 b2ffc09ef): Bots > Mic spammers its own side-nav page + a server tab; gm_micspam off by
+default; gm_micspam_bots (how many) split from gm_micspam_rate (how often); per-bot Mic spam in Bot people > Named bots and Career Looks (micspam= on
+the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder packs, 200 clips, Add all from Sounds. Plugins gm_botvoice, gm_people,
+gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
+tools::people, botvoice::micspam, mcp::) 183/0, tsc 0, Playwright 54 + the bots/server/nav specs; bench Off = 0 plays, a Music bot plays in 45 s.
+Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - resolve against feat14.
 ## Queued for install 4: wktest-120 **2cedbbea8** (integration, test-only): career-looks/-ux/-team's software WebGL launch flags for Chromium only
 (given to WebKit they forced a fresh WebKit launch that hung at play-wk test 372, career-ux:57, in install 3's run). Check: tsc + those specs in
 Chromium and WebKit. srvmaps-120 a268efb57 + 1ef12e4a2 (helper; rotation maps copied when the host turns a mode on / saves a rotation, local
