@@ -9931,7 +9931,11 @@ stock load_loot()
 		new data[160];
 		get_datadir(data, charsmax(data));
 		formatex(path, charsmax(path), "%s/gamemodes/%s.loot.ini", data, g_modeId);
-		any = read_loot(path) || any;
+		if (read_loot(path))
+		{
+			any = true;
+			log_amx("[components] loot: the host's tables from %s", path);
+		}
 	}
 	if (!any)
 		builtin_loot();
