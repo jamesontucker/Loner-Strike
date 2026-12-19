@@ -244,7 +244,7 @@ function TrailTonight({ careerId, n }: { careerId: string; n: Night }) {
           <p className="wk-sm wk-dim">{t(`week2.night.trailWhy.${info.why}`, { map: info.map ?? n.map })}</p>
         </>
       )}
-      {info.ok && <TrailSwitch />}
+      {info.ok && <TrailSwitch career />}
     </div>
   );
 }

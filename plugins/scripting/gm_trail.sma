@@ -19,16 +19,22 @@
 	page says it too), instead of nothing; and with a bot brain from before the trail (no
 	ls_plan_trail to ask), "No tactic trail in this game: its bot brain is older than the trail."
 
-	  gm_trail 1         the trail for people who haven't chosen (the app's Bots page, the overlay)
+	  gm_trail 0         the trail for people who haven't chosen: off by default, on in Career nights and
+	                     Practice (gamemodes.sma: base.cfg 0, practice.cfg and a Career night 1), or the
+	                     app's switch (the Bots page's row, Career's and the overlay's)
+	  gm_trail_explicit  1: gm_trail is someone's choice (a saved setting: the app's switch, the menu),
+	                     0: it's the game's default (gamemodes.sma sets it with the configs)
 	  gm_trail_until 0   seconds into the round it's shown at most (0: till you're at your spot)
 	  /trail             on or off for you, kept for you (data/vault/gm_trail.vault); "trail" in the
 	                     console is the same, for a key (bind t trail)
 	  gm_trail_debug 1   logs each answer, and asks for the first bot of each side as if it were a person
 	                     (a bench check: the brain's answer for a person in its place)
 
-	Whichever switch was touched last counts: gm_trail's last change is kept with its time, and a /trail
-	from before it gives way to it (the app's or the overlay's switch on your own game wins over an old
-	/trail; a /trail after it wins over the switch).
+	Whichever switch was touched last counts: gm_trail's last change by someone (gm_trail_explicit 1) is
+	kept with its time, and a /trail from before it gives way to it (the app's or the overlay's switch on
+	your own game wins over an old /trail; a /trail after it wins over the switch). A change that's only
+	the game's default (a Career night turning it on, Quick play off again) isn't anyone's choice: it's
+	what people get who haven't chosen, and every /trail still counts.
 */
 
 #include <amxmodx>
@@ -46,8 +52,9 @@
 #define DASH_EVERY   64.0
 #define DASH_LONG    28.0
 #define TASK_TICK    7300
+#define TASK_DEFAULT 7301
 
-new g_pOn, g_pUntil, g_pDebug, g_pVer, g_pAnswer
+new g_pOn, g_pExplicit, g_pUntil, g_pDebug, g_pVer, g_pAnswer
 new g_Vault = INVALID_HANDLE
 new g_Beam
 
@@ -78,7 +85,8 @@ public plugin_init()
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	ls_register_dictionaries()
-	g_pOn = register_cvar("gm_trail", "1")
+	g_pOn = register_cvar("gm_trail", "0")
+	g_pExplicit = register_cvar("gm_trail_explicit", "0")
 	g_pUntil = register_cvar("gm_trail_until", "0")
 	g_pDebug = register_cvar("gm_trail_debug", "0")
 	register_clcmd("say /trail", "cmd_trail")
@@ -87,6 +95,7 @@ public plugin_init()
 	register_logevent("ev_round_start", 2, "1=Round_Start")
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
 	hook_cvar_change(g_pOn, "on_default")
+	hook_cvar_change(g_pExplicit, "on_default")
 	set_task(0.1, "task_tick", TASK_TICK, _, _, "b")
 }
 
@@ -173,8 +182,8 @@ public cmd_trail(id)
 	return PLUGIN_HANDLED
 }
 
-// gm_trail's last change (the app's switch, the overlay's), kept with its time: a /trail from before it
-// gives way, one after it counts. Looked at once the map's configs have run (a restart's cvar is the
+// gm_trail's last change by someone (the app's switch, the overlay's), kept with its time: a /trail from
+// before it gives way, one after it counts; a change that's only the game's default moves nobody's. Looked at once the map's configs have run (a restart's cvar is the
 // default for a moment), then on each change.
 public task_default()
 {
@@ -182,10 +191,18 @@ public task_default()
 	check_default()
 }
 
+// (looked at a moment later: the configs set gm_trail and gm_trail_explicit one after the other)
 public on_default(pcvar, const old[], const now[])
 {
-	if (g_DefaultReady)
-		check_default()
+	if (!g_DefaultReady)
+		return
+	remove_task(TASK_DEFAULT)
+	set_task(0.5, "task_check_default", TASK_DEFAULT)
+}
+
+public task_check_default()
+{
+	check_default()
 }
 
 check_default()
@@ -194,25 +211,45 @@ check_default()
 	if (g_Vault == INVALID_HANDLE)
 		return
 	new val[8], ts
-	if (nvault_lookup(g_Vault, "_default", val, charsmax(val), ts) && (str_to_num(val) != 0) == bool:on)
-	{
+	new bool:had = bool:nvault_lookup(g_Vault, "_default", val, charsmax(val), ts)
+	if (had)
 		g_DefaultAt = ts
+	// the game's default, not anyone's choice: people who haven't chosen get it; nobody's /trail
+	// gives way to it, and it isn't kept as the switch's last change
+	if (!get_pcvar_num(g_pExplicit))
+	{
+		for (new i = 1; i <= MaxClients; i++)
+			if (is_user_connected(i) && !is_user_bot(i) && !chose_since_switch(i) && g_On[i] != bool:on)
+				set_on(i, bool:on)
 		return
 	}
+	if (had && (str_to_num(val) != 0) == bool:on)
+		return
 	nvault_set(g_Vault, "_default", on ? "1" : "0")
 	g_DefaultAt = get_systime()
 	for (new i = 1; i <= MaxClients; i++)
 	{
 		if (!is_user_connected(i) || is_user_bot(i) || g_ChoseAt[i] >= g_DefaultAt)
 			continue
-		g_On[i] = bool:on
-		if (!on)
-			clear_trail(i)
-		else
-		{
-			g_SeenVer[i] = -1
-			g_ShowUntil[i] = get_gametime() + 15.0
-		}
+		set_on(i, bool:on)
+	}
+}
+
+// a /trail of their own since the switch was last changed by someone
+bool:chose_since_switch(id)
+{
+	return g_ChoseAt[id] != 0 && g_ChoseAt[id] >= g_DefaultAt
+}
+
+set_on(i, bool:on)
+{
+	g_On[i] = on
+	if (!on)
+		clear_trail(i)
+	else
+	{
+		g_SeenVer[i] = -1
+		g_ShowUntil[i] = get_gametime() + 15.0
 	}
 }
 

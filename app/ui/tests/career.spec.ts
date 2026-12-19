@@ -1146,7 +1146,7 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveCount(0);
 });
 
-test("your role: the plan trail's switch, on by default, saved for the next game", async ({ page }) => {
+test("your role: the plan trail's switch, on by default in Career (off elsewhere), saved for the next game", async ({ page }) => {
   const posts: [string, Record<string, unknown>][] = [];
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle, posts });
@@ -1161,6 +1161,16 @@ test("your role: the plan trail's switch, on by default, saved for the next game
   // the coach doesn't play: no trail to show
   await panel.getByRole("radio", { name: /^Coach/ }).click();
   await expect(panel.getByRole("group", { name: "Plan trail" })).toHaveCount(0);
+});
+
+test("your role: someone's own choice of the plan trail (saved Off) wins over Career's default", async ({ page }) => {
+  const c = career(VIEWS(), "role");
+  const off = { settings: [{ cvar: "gm_trail", name: "Plan trail", cat: 1, scope: 1, value: "0", values: "0 1", labels: "Off|On", visible: 1, own: true }] };
+  const handle = (path: string, post: boolean, body: unknown) => (path === "/api/app/saved-settings" && !post ? off : c.handle(path, post, body));
+  await open(page, { section: "career", handle });
+  await tab(page, "Team").click();
+  const trail = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) }).getByRole("group", { name: "Plan trail" });
+  await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the plan trail's switch: a save that fails says so and stays as it was (R-066)", async ({ page }) => {
