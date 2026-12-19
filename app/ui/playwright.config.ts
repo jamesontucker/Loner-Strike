@@ -22,7 +22,7 @@ export default defineConfig({
     // (Playwright's own headless Chromium draws WebGL in software); the perf specs listed here
     // (`--project edge`; LS_EDGE_ALL=1: every spec)
     { name: "edge", testMatch: process.env.LS_EDGE_ALL ? undefined : ["editor-flatperf.spec.ts", "studio-cap-perf.spec.ts", "studio-graph-drag-undo.spec.ts"], use: { browserName: "chromium", channel: "msedge", viewport: { width: 1440, height: 900 } } },
-    { name: "webkit", testMatch: process.env.LS_WEBKIT_ALL ? undefined : ["callouts.spec.ts", "qa4-t2-fixes.spec.ts", "studio-help.spec.ts", "studio-ux.spec.ts", "editor-filequeue.spec.ts", "community-remix.spec.ts", "qa4-t1-plugins-demos.spec.ts", "qa4-core.spec.ts", "community-gb-credits.spec.ts", "server-name-bytes.spec.ts", "editor-stock-entities.spec.ts", "editor-popout-hold.spec.ts", "skin-recolor-part.spec.ts", "editor-extras.spec.ts", "radio-stations.spec.ts", "editor-r4b11.spec.ts"], use: { browserName: "webkit", viewport: { width: 1440, height: 900 } } },
+    { name: "webkit", testMatch: process.env.LS_WEBKIT_ALL ? undefined : ["callouts.spec.ts", "qa4-t2-fixes.spec.ts", "studio-help.spec.ts", "studio-ux.spec.ts", "editor-filequeue.spec.ts", "community-remix.spec.ts", "qa4-t1-plugins-demos.spec.ts", "qa4-core.spec.ts", "community-gb-credits.spec.ts", "server-name-bytes.spec.ts", "editor-stock-entities.spec.ts", "editor-popout-hold.spec.ts", "skin-recolor-part.spec.ts", "editor-extras.spec.ts", "radio-stations.spec.ts", "editor-r4b11.spec.ts", "sim-failed.spec.ts"], use: { browserName: "webkit", viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: "node scripts/tools-dev.mjs",
