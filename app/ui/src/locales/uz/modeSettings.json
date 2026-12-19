@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Lut yig‘ish vaqti",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Lut yig‘ish vaqti"
   },
   "br_zone_start": {
-    "name": "Zona boshlanishi",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona boshlanishi"
   },
   "lst_overrun": {
     "name": "Baza qulashi",

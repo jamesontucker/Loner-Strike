@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Čas na loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Čas na loot"
   },
   "br_zone_start": {
-    "name": "Zóna začne po",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zóna začne po"
   },
   "lst_overrun": {
     "name": "Pád základny po",

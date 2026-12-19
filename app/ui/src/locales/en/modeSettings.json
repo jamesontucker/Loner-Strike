@@ -823,16 +823,18 @@
     "name": "Loot-up time",
     "options": {
       "0": "10s",
-      "1": "20s",
-      "2": "40s"
+      "1": "15s",
+      "2": "20s",
+      "3": "40s"
     }
   },
   "br_zone_start": {
     "name": "Zone starts after",
     "options": {
       "0": "20s",
-      "1": "40s",
-      "2": "90s"
+      "1": "30s",
+      "2": "40s",
+      "3": "90s"
     }
   },
   "lst_overrun": {

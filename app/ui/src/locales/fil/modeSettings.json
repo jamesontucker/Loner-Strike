@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Oras ng pag-loot",
-    "options": {
-      "0": "10 seg",
-      "1": "20 seg",
-      "2": "40 seg"
-    }
+    "name": "Oras ng pag-loot"
   },
   "br_zone_start": {
-    "name": "Magsisimula ang zone pagkalipas ng",
-    "options": {
-      "0": "20 seg",
-      "1": "40 seg",
-      "2": "90 seg"
-    }
+    "name": "Magsisimula ang zone pagkalipas ng"
   },
   "lst_overrun": {
     "name": "Bagsak ang base pagkalipas ng",

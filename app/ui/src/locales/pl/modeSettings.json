@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Czas na loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Czas na loot"
   },
   "br_zone_start": {
-    "name": "Strefa rusza po",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Strefa rusza po"
   },
   "lst_overrun": {
     "name": "Baza padnie po",

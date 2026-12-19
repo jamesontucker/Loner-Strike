@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Timp de loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Timp de loot"
   },
   "br_zone_start": {
-    "name": "Zona pornește după",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona pornește după"
   },
   "lst_overrun": {
     "name": "Baza cade după",

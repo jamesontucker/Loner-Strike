@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Temps de loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Temps de loot"
   },
   "br_zone_start": {
-    "name": "La zone démarre après",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "La zone démarre après"
   },
   "lst_overrun": {
     "name": "Base submergée après",

@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Lūtošanas laiks",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Lūtošanas laiks"
   },
   "br_zone_start": {
-    "name": "Zona sākas pēc",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona sākas pēc"
   },
   "lst_overrun": {
     "name": "Bāze krīt pēc",

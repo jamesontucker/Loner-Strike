@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Vrijeme za loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Vrijeme za loot"
   },
   "br_zone_start": {
-    "name": "Zona počinje nakon",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona počinje nakon"
   },
   "lst_overrun": {
     "name": "Baza pada nakon",

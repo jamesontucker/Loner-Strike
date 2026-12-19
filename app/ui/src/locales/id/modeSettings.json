@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Waktu loot",
-    "options": {
-      "0": "10 dtk",
-      "1": "20 dtk",
-      "2": "40 dtk"
-    }
+    "name": "Waktu loot"
   },
   "br_zone_start": {
-    "name": "Zona mulai setelah",
-    "options": {
-      "0": "20 dtk",
-      "1": "40 dtk",
-      "2": "90 dtk"
-    }
+    "name": "Zona mulai setelah"
   },
   "lst_overrun": {
     "name": "Base jebol setelah",

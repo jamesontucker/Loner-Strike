@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Loot süresi",
-    "options": {
-      "0": "10 sn",
-      "1": "20 sn",
-      "2": "40 sn"
-    }
+    "name": "Loot süresi"
   },
   "br_zone_start": {
-    "name": "Bölge başlama süresi",
-    "options": {
-      "0": "20 sn",
-      "1": "40 sn",
-      "2": "90 sn"
-    }
+    "name": "Bölge başlama süresi"
   },
   "lst_overrun": {
     "name": "Üs düşme süresi",

@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Loottijd",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Loottijd"
   },
   "br_zone_start": {
-    "name": "Zone begint na",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zone begint na"
   },
   "lst_overrun": {
     "name": "Basis overlopen na",

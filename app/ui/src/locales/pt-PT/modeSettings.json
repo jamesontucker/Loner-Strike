@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Tempo de loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Tempo de loot"
   },
   "br_zone_start": {
-    "name": "Zona começa após",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona começa após"
   },
   "lst_overrun": {
     "name": "Base invadida após",

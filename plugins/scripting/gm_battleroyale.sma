@@ -348,10 +348,15 @@ stock Float:pace()
 	return floatclamp(float(n) / 24.0, 0.5, 1.25);
 }
 
+/* seconds into the fight the zone first shrinks: br_zone_first_wait, or later when br_zone_start (as set,
+   before the pace) asks for a later start - the zone's start always gets its 10 s of warning */
+stock Float:first_shrink_secs()
+	return floatmax(get_pcvar_float(g_cZoneFirst), get_pcvar_float(g_cZoneStart) + 10.0);
+
 /* seconds into the fight the zone starts (br_zone_start times the pace), never so late that the
-   first shrink (br_zone_first_wait in, with 10 s of warning) can't start on time */
+   first shrink (with 10 s of warning) can't start on time */
 stock Float:zone_start_secs()
-	return floatmax(floatmin(get_pcvar_float(g_cZoneStart) * g_pace, get_pcvar_float(g_cZoneFirst) - 10.0), 0.0);
+	return floatmax(floatmin(get_pcvar_float(g_cZoneStart) * g_pace, first_shrink_secs() - 10.0), 0.0);
 
 /* the shrinker's stages with every warn/shrink time times pace() (from the map's own each game) */
 stock pace_zone(Float:f)
@@ -372,9 +377,9 @@ stock pace_zone(Float:f)
 			break;
 		replace_all(tok, charsmax(tok), ":", " ");
 		parse(tok, a[0], 11, a[1], 11, a[2], 11, a[3], 11);
-		/* (the first shrink starts br_zone_first_wait seconds into the fight whatever the pace: the
-		   zone's own start is taken off it, at least 10 s of warning left) */
-		new Float:w = k++ == 0 ? floatmax(get_pcvar_float(g_cZoneFirst) - zone_start_secs(), 10.0) : str_to_float(a[1]) * f;
+		/* (the first shrink starts first_shrink_secs() into the fight whatever the pace: the zone's own
+		   start is taken off it, at least 10 s of warning left) */
+		new Float:w = k++ == 0 ? floatmax(first_shrink_secs() - zone_start_secs(), 10.0) : str_to_float(a[1]) * f;
 		format(out, charsmax(out), "%s%s%s:%d:%d:%s", out, out[0] ? " " : "", a[0],
 			max(floatround(w), 5), max(floatround(str_to_float(a[2]) * f), 5), a[3][0] ? a[3] : "1");
 	}

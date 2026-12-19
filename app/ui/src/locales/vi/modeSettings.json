@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Thời gian nhặt đồ",
-    "options": {
-      "0": "10 giây",
-      "1": "20 giây",
-      "2": "40 giây"
-    }
+    "name": "Thời gian nhặt đồ"
   },
   "br_zone_start": {
-    "name": "Vùng bắt đầu sau",
-    "options": {
-      "0": "20 giây",
-      "1": "40 giây",
-      "2": "90 giây"
-    }
+    "name": "Vùng bắt đầu sau"
   },
   "lst_overrun": {
     "name": "Căn cứ thất thủ sau",

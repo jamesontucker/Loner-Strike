@@ -734,20 +734,10 @@
     }
   },
   "br_drop": {
-    "name": "Varustuse kogumise aeg",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Varustuse kogumise aeg"
   },
   "br_zone_start": {
-    "name": "Tsoon algab pärast",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Tsoon algab pärast"
   },
   "lst_overrun": {
     "name": "Baas langeb pärast",
