@@ -3135,6 +3135,7 @@
     "settingsFor": "for the whole app",
     "borderless": "Start the game as a borderless window",
     "borderlessSub": "so the overlay window can sit on top",
+    "borderlessOffWin": "Off: in true fullscreen the overlay will minimize the game; borderless keeps it over the game.",
     "menuKey": "Open the in-game menu instead of the overlay",
     "menuKeyNote": "For true fullscreen, where the overlay window can't show. When this is on, the overlay key ({{key}}) and /overlay open Loner-Strike's numbered menu in the game, not the overlay window.",
     "phonePage": "Phone page",

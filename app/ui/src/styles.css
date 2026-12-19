@@ -2620,6 +2620,9 @@ html.overlay body { background: var(--bg); }
 /* the bar's buttons: the small size in the app's text font (the bar's title keeps the stencil) */
 .overlay-bar .btn { min-height: 0; height: 24px; padding: 0 10px; font: 600 13px/24px var(--text); white-space: nowrap; }
 .overlay-bar .overlay-back { display: inline-flex; align-items: center; gap: 6px; }
+/* the pin (overlay.rs): pressed, it stays over the game while you play */
+.overlay-bar .overlay-pin { display: inline-flex; align-items: center; padding: 0 6px; }
+.overlay-bar .overlay-pin.on { color: var(--signal); }
 @media (max-width: 480px) { .overlay-bar .overlay-back kbd { display: none; } }
 .overlay-bar .overlay-back kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
 .overlay-fullscreen { margin: 8px; padding: 10px 12px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--signal); font-size: 13px; }

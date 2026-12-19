@@ -31,6 +31,9 @@ import type { Summary as CareerSummary } from "../career/types";
 export type OvSettings = { borderless: boolean; menu: boolean; key_on: boolean; key: string; keys: string[]; conflict: string | null; fullscreen: boolean; told_fullscreen: boolean };
 type OvSwitch = "borderless" | "menu" | "key_on";
 
+/** Windows: a game in true fullscreen minimizes when the overlay takes the focus */
+const ON_WINDOWS = /Win/.test(navigator.platform || navigator.userAgent);
+
 /** The game's key names as the page's keyboard events call them (overlay.rs KEYS) */
 const DOM_KEYS: Record<string, string> = { ins: "Insert", del: "Delete", home: "Home", end: "End", pgup: "PageUp", pgdn: "PageDown", pause: "Pause" };
 export const domKey = (k: string) => DOM_KEYS[k] ?? k.toUpperCase();
@@ -115,7 +118,8 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
         {ON_THIS_COMPUTER ? (
           <>
             <OverlayKeySetting o={o} />
-            {sw("borderless", tr("career:overlay2.borderless"), tr("career:overlay2.borderlessSub"))}
+            {/* (off on Windows, or a game seen in true fullscreen: what that means for the overlay) */}
+            {sw("borderless", tr("career:overlay2.borderless"), o.ovs && !o.ovs.borderless && (ON_WINDOWS || o.ovs.fullscreen) ? tr("career:overlay2.borderlessOffWin") : tr("career:overlay2.borderlessSub"))}
             {/* (U-093: it takes the overlay key's place, so it says so) */}
             {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeyNote", { key: keyLabel(o.ovs?.key ?? "f9") }))}
           </>

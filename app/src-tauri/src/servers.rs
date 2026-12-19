@@ -5058,11 +5058,27 @@ pub(crate) fn poll_claim(g: &Game) {
     }
 }
 
+/// The game a join is for, as one of the two folder names, and only when it's installed here
+pub(crate) fn join_game(game: &str, installed: &[String]) -> Result<&'static str, String> {
+    let g = match game {
+        "cstrike" => "cstrike",
+        "czero" => "czero",
+        _ => return Err(crate::i18n::Msg::new("servers.joinGameNotOne", "That server's game isn't Counter-Strike 1.6 or Condition Zero.").en()),
+    };
+    if !installed.iter().any(|i| i == g) {
+        return Err(crate::i18n::Msg::new("browser.thisServerRunsWhichIsnt", "This server runs {{game}}, which isn't installed here.").arg("game", if g == "czero" { "Condition Zero" } else { "Counter-Strike 1.6" }).en());
+    }
+    Ok(g)
+}
+
 /// Starts this computer's game joining a server: told by Steam when the game is open
 /// (closed and started again for an unlisted server once `restart` says so), else started
 /// with the address. Your own servers' Join and a shared server's (control::client::join).
 pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Option<String>, unlisted: bool, restart: bool, on_computer: bool, claim: Vec<String>) -> Result<Value, String> {
     let client = client(st).ok_or_else(|| crate::i18n::Msg::new("servers.couldntFindGameJoin", "Couldn't find the game to join with.").en())?;
+    // (the game's folder name goes into paths here: only one of the two games, and one that's
+    // installed; a shared or remote join's name never reaches a path as it came)
+    let game = join_game(game, &client.games)?;
     // the game already open: Steam tells it to join; otherwise it starts joining
     // (a game started directly can't be told: it starts again with the address, too)
     if sys::game_running() && (unlisted || !crate::steam::via_steam(&client.hl)) {
@@ -5083,7 +5099,16 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
         };
         return crate::steam::open_steam_url(&client.hl, &url).map(|_| json!({"ok": true}));
     }
-    let mut args = Vec::new();
+    // the game's console to qconsole.log (the overlay key is read there on a server that isn't this
+    // game's own: a co-op night, a friend's), the overlay key bound, and the borderless window when
+    // that's on (Settings › Overlay), as Play starts it
+    let mut args = vec!["-condebug".to_string()];
+    let dir = client.hl.join(game);
+    let borderless = crate::app_api::load_settings().overlay_borderless;
+    crate::overlay::before_play(&dir, borderless);
+    if borderless {
+        args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &dir))));
+    }
     if let Some(p) = password {
         args.extend(["+password".to_string(), p]);
     }
@@ -5993,6 +6018,19 @@ mod restart_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A join's game name goes into paths (the overlay key's files, the game's start): only one of
+    /// the two games, installed here; a name a shared or remote join sent is never taken as a folder
+    #[test]
+    fn a_joins_game_is_one_of_the_two() {
+        let both = vec!["cstrike".to_string(), "czero".to_string()];
+        assert_eq!(join_game("cstrike", &both), Ok("cstrike"));
+        assert_eq!(join_game("czero", &both), Ok("czero"));
+        for bad in ["..\\..", "../..", "cstrike/../..", "", "valve", "CSTRIKE", "czero\\x", "/etc"] {
+            assert!(join_game(bad, &both).is_err(), "{bad}");
+        }
+        assert!(join_game("czero", &["cstrike".to_string()]).is_err(), "not installed here");
+    }
 
     /// The owner's other folders for a Linux server's game: whole plain paths of their own, never a
     /// system folder whole, the home folder or Loner-Strike's own; at most 8

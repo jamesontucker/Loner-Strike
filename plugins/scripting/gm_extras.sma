@@ -91,6 +91,7 @@ native gm_modes_rotation(const id[], Array:out)
 #define TASK_EMPTY   7400
 #define TASK_VOTE    7500
 #define TASK_MSGS    7600
+#define TASK_OVHINT  7790
 #define CREDIT_EVERY 20     // minutes between "this server runs Loner-Strike" lines
 
 #define VOTE_TIME    20
@@ -195,10 +196,13 @@ public plugin_init()
 	// the app's overlay over the game (Loner-Strike's own window, nothing in the game): a key bound to
 	// ls_overlay, or /overlay in chat, from the host of a game on this computer
 	// (with the app's "menu key in the game" setting, for fullscreen, lsoverlay/menu.on: the
-	// Loner-Strike menu in the game instead, gamemodes' lsmenu)
+	// Loner-Strike menu in the game instead, gamemodes' lsmenu). Anyone else (a dedicated server, a
+	// co-op night's hidden one): the app's key alias said it in his own console with his app's secret,
+	// where his app reads it (overlay.rs CONSOLE_MARK); a server can't say it for him, so /overlay
+	// there is only chat
 	register_clcmd("ls_overlay", "cmd_ls_overlay")
-	register_clcmd("say /overlay", "cmd_ls_overlay")
-	register_clcmd("say_team /overlay", "cmd_ls_overlay")
+	register_clcmd("say /overlay", "cmd_say_overlay")
+	register_clcmd("say_team /overlay", "cmd_say_overlay")
 	register_event("30", "ev_intermission", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
 	// the game's own disconnect: not called on a map change (AMX Mod X's client_disconnected is)
@@ -683,6 +687,12 @@ public client_putinserver(id)
 	joined(id)
 	if (!is_user_bot(id) && !is_user_hltv(id))
 		remove_task(TASK_EMPTY)
+	// (the host, a moment after he's in: the overlay key, once a game)
+	if (id == 1 && !is_dedicated_server() && !is_user_bot(id))
+	{
+		remove_task(TASK_OVHINT)
+		set_task(12.0, "task_overlay_hint", TASK_OVHINT)
+	}
 }
 
 public client_disconnected(id)
@@ -1033,8 +1043,9 @@ voice_host_userid()
 
 public cmd_ls_overlay(id)
 {
+	// (not the host here: the key's alias already said it in his own console)
 	if (id != 1 || is_dedicated_server())
-		return PLUGIN_CONTINUE
+		return PLUGIN_HANDLED
 	if (file_exists(fmt("%s/lsoverlay/menu.on", g_DataDir)))
 	{
 		client_cmd(id, "lsmenu")
@@ -1052,6 +1063,38 @@ public cmd_ls_overlay(id)
 		fclose(f)
 	}
 	return PLUGIN_HANDLED
+}
+
+public cmd_say_overlay(id)
+{
+	if (id != 1 || is_dedicated_server())
+		return PLUGIN_CONTINUE
+	return cmd_ls_overlay(id)
+}
+
+// The overlay key, said once a game to the host of a game on this computer, while the app asks for
+// it (lsoverlay/hint.txt: the key's name, written for a player's first games, overlay.rs)
+public task_overlay_hint()
+{
+	if (!is_user_connected(1) || is_user_bot(1) || is_dedicated_server())
+		return
+	new once[4]
+	get_localinfo("ls_ovhint", once, charsmax(once))
+	if (once[0])
+		return
+	new path[180], key[24]
+	formatex(path, charsmax(path), "%s/lsoverlay/hint.txt", g_DataDir)
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	fgets(f, key, charsmax(key))
+	fclose(f)
+	trim(key)
+	if (!key[0])
+		return
+	set_localinfo("ls_ovhint", "1")
+	new menu = file_exists(fmt("%s/lsoverlay/menu.on", g_DataDir))
+	client_print_color(1, print_team_default, "^4[%L]^1 %L", 1, "EX_LS_TAG", 1, menu ? "EX_OVERLAY_HINT_MENU" : "EX_OVERLAY_HINT", key)
 }
 
 public cmd_ls_ptt(id)

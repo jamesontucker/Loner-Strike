@@ -1565,6 +1565,7 @@
     "giveServerName": "Give the server a name.",
     "isntServerFolderLoner": "That isn't a server folder Loner-Strike can use.",
     "isntSomethingAppCan": "That isn't something the app can fix.",
+    "joinGameNotOne": "That server's game isn't Counter-Strike 1.6 or Condition Zero.",
     "listenAddressIPAddress": "The listen address is an IP address like 192.168.1.20, or empty for all of them.",
     "lonerStrikesModFiles": "Loner-Strike's mod files are missing from the app. Reinstalling the app should fix it.",
     "macServerHasInside": "On a Mac the server has to be inside a CrossOver bottle (its drive_c), so it can run.",

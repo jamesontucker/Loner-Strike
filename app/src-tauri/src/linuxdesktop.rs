@@ -48,6 +48,27 @@ pub fn set_program_name() {
     unsafe { g_set_prgname(name.as_ptr()) }
 }
 
+/// Whether the app runs through XWayland (GTK's X11 backend) in this session: a Wayland desktop with
+/// XWayland there (DISPLAY), unless the person picked a backend (GDK_BACKEND) or asked for Wayland
+/// (LS_WAYLAND=1), and not inside gamescope (Steam's Game Mode is its own thing). On Wayland a window
+/// can't keep itself on top or take the focus from another program, so the overlay would open behind
+/// the game (which runs under XWayland itself) and never get the mouse: on X11 both work, over it.
+pub fn wants_xwayland(session_type: Option<&str>, wayland_display: Option<&str>, display: Option<&str>, gdk_backend: Option<&str>, ls_wayland: Option<&str>, game_mode: bool) -> bool {
+    let set = |v: Option<&str>| v.is_some_and(|v| !v.trim().is_empty());
+    let wayland = session_type.is_some_and(|t| t.eq_ignore_ascii_case("wayland")) || set(wayland_display);
+    wayland && set(display) && !set(gdk_backend) && ls_wayland != Some("1") && !game_mode
+}
+
+/// Before GTK starts (and before any other thread: it changes the environment): GTK's X11 backend
+/// on a Wayland desktop (wants_xwayland)
+#[cfg(target_os = "linux")]
+pub fn use_xwayland() {
+    let v = |k: &str| std::env::var(k).ok();
+    if wants_xwayland(v("XDG_SESSION_TYPE").as_deref(), v("WAYLAND_DISPLAY").as_deref(), v("DISPLAY").as_deref(), v("GDK_BACKEND").as_deref(), v("LS_WAYLAND").as_deref(), crate::deck::game_mode()) {
+        std::env::set_var("GDK_BACKEND", "x11");
+    }
+}
+
 fn applications_dir() -> Option<PathBuf> {
     dirs::data_dir().map(|d| d.join("applications"))
 }
@@ -278,6 +299,20 @@ pub fn unregister() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The overlay needs X11 on a Wayland desktop: GTK's X11 backend through XWayland, unless the
+    /// person chose a backend or Wayland, or XWayland isn't there, or it's Steam's Game Mode
+    #[test]
+    fn a_wayland_desktop_runs_the_app_through_xwayland() {
+        let w = |t: Option<&str>, wd: Option<&str>, d: Option<&str>, g: Option<&str>, l: Option<&str>, gm: bool| wants_xwayland(t, wd, d, g, l, gm);
+        assert!(w(Some("wayland"), Some("wayland-0"), Some(":0"), None, None, false));
+        assert!(w(None, Some("wayland-0"), Some(":1"), Some(""), None, false));
+        assert!(!w(Some("x11"), None, Some(":0"), None, None, false), "an X11 desktop: as it is");
+        assert!(!w(Some("wayland"), Some("wayland-0"), None, None, None, false), "no XWayland");
+        assert!(!w(Some("wayland"), Some("wayland-0"), Some(":0"), Some("wayland"), None, false), "the person's own backend");
+        assert!(!w(Some("wayland"), Some("wayland-0"), Some(":0"), None, Some("1"), false), "LS_WAYLAND=1");
+        assert!(!w(Some("wayland"), Some("gamescope-0"), Some(":0"), None, None, true), "Game Mode");
+    }
 
     #[test]
     fn window_names_match_the_entries() {

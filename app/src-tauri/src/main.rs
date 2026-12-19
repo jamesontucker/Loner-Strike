@@ -109,6 +109,10 @@ fn main() {
         return mcp::stdio::run();
     }
 
+    // Linux: a Wayland desktop runs the app through XWayland, so the overlay can stay over the game
+    // and take the focus (linuxdesktop.rs; first: it sets GDK_BACKEND before anything starts)
+    #[cfg(target_os = "linux")]
+    linuxdesktop::use_xwayland();
     // Linux: the window's name matches its menu entry, for its icon on Wayland (linuxdesktop.rs)
     #[cfg(target_os = "linux")]
     linuxdesktop::set_program_name();

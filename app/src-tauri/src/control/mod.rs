@@ -1323,7 +1323,13 @@ async fn api_shared_join(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
         if pw.as_deref().is_some_and(|p| p.starts_with('-') || !p.chars().all(|c| c.is_ascii_alphanumeric() || "_-".contains(c))) {
             return Err(crate::i18n::Msg::new("control.ownersLonerStrikeSent2", "The owner's Loner-Strike sent a password the game can't use.").en().into());
         }
-        crate::servers::launch_join(&st, v["game"].as_str().unwrap_or("cstrike"), address, pw, v["unlisted"].as_bool().unwrap_or(false), restart, true, Vec::new())
+        // (the owner's app names the game: only one of the two, checked again in launch_join)
+        let game = match v["game"].as_str().unwrap_or("cstrike") {
+            "czero" => "czero",
+            "cstrike" => "cstrike",
+            _ => return Err(crate::i18n::Msg::new("servers.joinGameNotOne", "That server's game isn't Counter-Strike 1.6 or Condition Zero.").en().into()),
+        };
+        crate::servers::launch_join(&st, game, address, pw, v["unlisted"].as_bool().unwrap_or(false), restart, true, Vec::new())
     })
     .await
 }

@@ -122,7 +122,7 @@ pub struct Settings {
     #[serde(default)]
     pub voice: crate::voice::Prefs,
     /// the overlay (overlay.rs): Play starts the game as a borderless window, so the overlay
-    /// window can sit on top of it
+    /// window can sit on top of it (on for a new install on Windows: first_settings)
     #[serde(default)]
     pub overlay_borderless: bool,
     /// and /overlay or the ls_overlay key in the game opens the Loner-Strike menu in the game
@@ -169,7 +169,8 @@ pub fn load_settings() -> Settings {
             crate::sys::set_aside(&p);
             Settings::default()
         }),
-        Ok(None) => Settings::default(),
+        // a new install: what a new player gets (an existing player's saved choices are never changed)
+        Ok(None) => first_settings(),
         // there but unreadable for now: use defaults this time (with a fresh phone key,
         // never an empty one), and never save them over it
         Err(_) => return Settings { token: new_token(), ..Settings::default() },
@@ -180,6 +181,13 @@ pub fn load_settings() -> Settings {
         save_settings(&s);
     }
     s
+}
+
+/// A new install's settings: the defaults, and on Windows the game started borderless (Settings ›
+/// Overlay), so the overlay can show over it: a game in true fullscreen minimizes when the overlay
+/// takes the focus. (Existing players' settings files keep theirs: a missing field there is off.)
+fn first_settings() -> Settings {
+    Settings { overlay_borderless: cfg!(windows), ..Settings::default() }
 }
 
 /// Changes settings in one step, so two changes at once can't undo each other.
@@ -1398,6 +1406,20 @@ mod upgrade_tests {
         assert!(!super::from_before_2_0(&now), "2.0 always writes the voice choice: {now}");
         let parsed: super::Settings = serde_json::from_str(v1_1).unwrap();
         assert!(parsed.voice.lang.is_empty(), "1.x's settings load, with Automatic until upgraded");
+    }
+}
+
+#[cfg(test)]
+mod first_settings_tests {
+    /// A new install on Windows starts the game borderless (the overlay shows over it); a settings
+    /// file without the field (an existing player's, from before) keeps it off
+    #[test]
+    fn a_new_install_on_windows_plays_borderless() {
+        assert_eq!(super::first_settings().overlay_borderless, cfg!(windows));
+        let mut v = serde_json::to_value(super::Settings::default()).unwrap();
+        v.as_object_mut().unwrap().remove("overlay_borderless");
+        let old: super::Settings = serde_json::from_value(v).unwrap();
+        assert!(!old.overlay_borderless);
     }
 }
 
