@@ -10,7 +10,7 @@ import { crossGo, pageOf } from "../hubs";
 import { hasText, serverText, tr } from "../i18n";
 import { BusyButton, useConfirm, useToast } from "../ui";
 
-type Col = { key: string; kind: "int" | "float"; min: number; max: number };
+type Col = { key: string; kind: "int" | "float" | "bool"; min: number; max: number };
 type Row = { id: string; label: string; values: Record<string, string>; defaults: Record<string, string> };
 type Table = { id: string; cols: Col[]; rows: Row[] };
 type LootItem = { item: string; weight: number; tier: number };
@@ -19,7 +19,7 @@ type Reply = { mode?: string; tables?: Table[]; loot?: Loot[]; error?: string };
 type Saved = { ok?: boolean; error?: string };
 
 /** Modes with tables (modetables.rs files_for, loot_mode) */
-const HAS_TABLES = ["zp5", "ze", "zombie", "shero", "br", "br_duo", "br_squads"];
+const HAS_TABLES = ["zp5", "ze", "zombie", "shero", "br", "br_duo", "br_squads", "csdm", "csdm_ffa", "laststand", "war3"];
 /** The studio that makes new ones of a table's rows */
 const STUDIO: Record<string, [string, string]> = {
   zp5_zombies: ["tools:classes", "newClasses"],
@@ -102,6 +102,15 @@ function GridTable({ mode, table }: { mode: string; table: Table }) {
                     <td key={c.key} className="muted">-</td>
                   ) : (
                     <td key={c.key}>
+                      {c.kind === "bool" ? (
+                        <input
+                          type="checkbox"
+                          aria-label={`${r.label}: ${tr(`rules:tables.cols.${c.key.toLowerCase()}`)}`}
+                          checked={value(r, c) === "1"}
+                          className={edits[r.id]?.[c.key] !== undefined && edits[r.id][c.key] !== r.values[c.key] ? "edited" : undefined}
+                          onChange={(e) => setEdits((x) => ({ ...x, [r.id]: { ...x[r.id], [c.key]: e.target.checked ? "1" : "0" } }))}
+                        />
+                      ) : (
                       <input
                         type="number"
                         inputMode="decimal"
@@ -114,6 +123,7 @@ function GridTable({ mode, table }: { mode: string; table: Table }) {
                         className={edits[r.id]?.[c.key] !== undefined && edits[r.id][c.key] !== r.values[c.key] ? "edited" : undefined}
                         onChange={(e) => setEdits((x) => ({ ...x, [r.id]: { ...x[r.id], [c.key]: e.target.value } }))}
                       />
+                      )}
                     </td>
                   ),
                 )}

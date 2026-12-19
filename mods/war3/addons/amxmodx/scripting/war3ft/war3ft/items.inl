@@ -24,6 +24,10 @@ ITEM_Init()
 	ITEM_COST[ITEM_CHAMELEON]	= 4500;			// Chameleon
 	ITEM_COST[ITEM_MOLE]	    = 16000;		// Mole
 
+	// Loner-Strike: the prices in configs/war3ft/items.ini ([ankh] COST = 1500: the Rules page's Shop items
+	// table), the ones it names; before the level's scaling (ITEM_Cost)
+	ITEM_LoadCosts();
+
 	// Item costs are a little different for DOD
 	if ( g_MOD == GAME_DOD )
 	{
@@ -50,6 +54,44 @@ ITEM_Init()
 }
 
 // We created this to allow for different prices of items at different levels
+// Loner-Strike: configs/war3ft/items.ini, "[ankh]" then "COST = 1500", for each item it names
+ITEM_LoadCosts()
+{
+	static const ITEM_KEYS[MAX_SHOPMENU_ITEMS][] = { "ankh", "boots", "claws", "cloak", "mask", "necklace", "frost", "health", "tome", "scroll", "protectant", "helm", "amulet", "sock", "gloves", "ring", "chameleon", "mole" };
+	new szFile[128], szLine[96], szKey[16], szVal[16], szName[24], iCur = -1;
+	get_configsdir( szFile, 127 );
+	add( szFile, 127, "/war3ft/items.ini" );
+	new f = fopen( szFile, "rt" );
+	if ( !f )
+		return;
+	while ( fgets( f, szLine, 95 ) )
+	{
+		replace_all( szLine, 95, "^r", "" );
+		trim( szLine );
+		if ( !szLine[0] || szLine[0] == ';' )
+			continue;
+		if ( szLine[0] == '[' )
+		{
+			copyc( szName, 23, szLine[1], ']' );
+			iCur = -1;
+			for ( new i = 0; i < MAX_SHOPMENU_ITEMS; i++ )
+				if ( equali( szName, ITEM_KEYS[i] ) )
+					iCur = i;
+			continue;
+		}
+		strtok( szLine, szKey, 15, szVal, 15, '=' );
+		trim( szKey ); trim( szVal );
+		if ( iCur >= 0 && equali( szKey, "COST" ) )
+		{
+			new iCost = clamp( str_to_num( szVal ), 0, 16000 );
+			if ( iCost != ITEM_COST[iCur] )
+				log_amx( "items.ini: %s costs %d (war3ft's own %d)", ITEM_KEYS[iCur], iCost, ITEM_COST[iCur] );
+			ITEM_COST[iCur] = iCost;
+		}
+	}
+	fclose( f );
+}
+
 ITEM_Cost( id, iItem )
 {
 	// How much should ratio increase per level?

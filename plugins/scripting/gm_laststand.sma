@@ -82,7 +82,6 @@ new const PK_ID[PK_COUNT][] = { "tough", "hands", "doubletap", "revive", "feet" 
 #define MK2_PRICE 3000
 #define MK3_PRICE 6000
 #define BOX_PRICE 950
-#define TURRET_PRICE 2500
 #define RIFLE_LAST 2
 new bool:g_bledOut[33];
 new bool:g_knocked[33];        /* in gm_components' downed state now (ls_on_down .. revived, bled out, dead) */
@@ -105,6 +104,15 @@ new g_mapname[64];
 new g_classZombie;
 new g_kills;
 new g_hePack[33];
+/* the armory's items (load_shop, laststand.shop.ini) */
+enum { SH_REPAIR, SH_ARMOR, SH_HE3, SH_AMMO, SH_MEDKIT, SH_TURRET, SH_COUNT };
+new const SHOP_ID[SH_COUNT][] = { "repair", "armor", "he3", "ammo", "medkit", "turret" };
+new const SHOP_NAME[SH_COUNT][] = { "#LST_ITEM_REPAIR#", "#LST_ITEM_ARMOR#", "#LST_ITEM_HE3#", "#LST_ITEM_AMMO#", "#LST_ITEM_MEDKIT#", "#LST_ITEM_TURRET#" };
+new const SHOP_GIVES[SH_COUNT][] = { "@repair", "vesthelm", "@he3", "ammo", "hp:50", "turret" };
+new const SHOP_DESC[SH_COUNT][] = { "#LST_ITEM_REPAIR_D#", "#LST_ITEM_ARMOR_D#", "#LST_ITEM_HE3_D#", "#LST_ITEM_AMMO_D#", "+50 HP", "#LST_ITEM_TURRET_D#" };
+new const SHOP_PRICE_DEFAULT[SH_COUNT] = { 600, 650, 900, 300, 500, 2500 };
+new bool:g_shopOn[SH_COUNT] = { true, ... };
+new g_shopPrice[SH_COUNT];
 new bool:g_carryRaised;               /* the game DLL carries more than one HE (mp_ls_he_carry, set from lst_he_carry) */
 new g_cKeeper;
 /* the armory is a gm_components ls_shop (the map's own, or made here at the shop spot) */
@@ -285,6 +293,7 @@ stock he_carry()
 
 public plugin_cfg()
 {
+	load_shop();
 	g_creatures = g_hasCreatureDll && get_pcvar_num(g_cCreatures) != 0;
 	if (!ls_components_running())
 		log_amx("Last Stand needs gm_components.amxx; add it to laststand.plugins.ini before gm_laststand.amxx.");
@@ -464,7 +473,7 @@ public round_setup()
 	find_shop();
 	find_upgrades();
 	/* turrets: from the armory (a kit), bots by the brain's offer */
-	ls_turret_setup(turrets_ok() ? TURRET_PRICE : 0, 150.0, 1, "turret", 0, true);
+	ls_turret_setup(turrets_ok() && g_shopOn[SH_TURRET] ? g_shopPrice[SH_TURRET] : 0, 150.0, 1, "turret", 0, true);
 	round_clock(floatround(get_pcvar_float(g_cPrepare)));
 	toast(0, 5.0, false, "LST_LAST_STAND_HOLD_THE", get_pcvar_num(g_cPrepare));
 	bots_to_shop(get_pcvar_num(g_cPrepare));
@@ -3036,10 +3045,62 @@ stock clear_powerups()
  * ========================================================================= */
 
 new Float:g_useNext[33];
-/* (names and descriptions are dictionary keys between # signs: the shop shows each person theirs) */
-new const SHOP_ITEMS[] = "#LST_ITEM_REPAIR#|600|@repair|#LST_ITEM_REPAIR_D#; #LST_ITEM_ARMOR#|650|vesthelm|#LST_ITEM_ARMOR_D#; #LST_ITEM_HE3#|900|@he3|#LST_ITEM_HE3_D#; #LST_ITEM_AMMO#|300|ammo|#LST_ITEM_AMMO_D#; #LST_ITEM_MEDKIT#|500|hp:50|+50 HP";
-/* with friendly creatures in the game DLL (ls-next3 cfd2c3d+): a sentry turret, placed from a kit */
-new const SHOP_TURRET[] = "; #LST_ITEM_TURRET#|2500|turret|#LST_ITEM_TURRET_D#";
+/* The armory's items: name and description (dictionary keys between # signs: the shop shows each person theirs),
+   what it gives, and its price and whether it's sold from configs/gamemodes/laststand.shop.ini ([repair] ON = 1,
+   PRICE = 600: the Rules page's Armory table), read at map start; an item the file doesn't name: as below.
+   The turret only with friendly creatures in the game DLL (ls-next3 cfd2c3d+), placed from a kit. */
+
+stock load_shop()
+{
+	for (new i = 0; i < SH_COUNT; i++)
+	{
+		g_shopOn[i] = true;
+		g_shopPrice[i] = SHOP_PRICE_DEFAULT[i];
+	}
+	new path[192], line[96], key[16], val[16], cur = -1;
+	get_configsdir(path, charsmax(path));
+	add(path, charsmax(path), "/gamemodes/laststand.shop.ini");
+	new f = fopen(path, "rt");
+	if (!f)
+		return;
+	while (fgets(f, line, charsmax(line)))
+	{
+		replace_all(line, charsmax(line), "^r", "");
+		trim(line);
+		if (!line[0] || line[0] == ';')
+			continue;
+		if (line[0] == '[')
+		{
+			new name[24];
+			copyc(name, charsmax(name), line[1], ']');
+			cur = -1;
+			for (new i = 0; i < SH_COUNT; i++)
+				if (equali(name, SHOP_ID[i]))
+					cur = i;
+			continue;
+		}
+		if (cur < 0)
+			continue;
+		strtok2(line, key, charsmax(key), val, charsmax(val), '=', TRIM_FULL);
+		if (equali(key, "ON"))
+			g_shopOn[cur] = str_to_num(val) != 0;
+		else if (equali(key, "PRICE"))
+			g_shopPrice[cur] = clamp(str_to_num(val), 0, 16000);
+	}
+	fclose(f);
+}
+
+/* the armory's items as an ls_shop's items= ("name|price|gives|desc; ..."): the ones on */
+stock shop_items(out[], len, bool:turret)
+{
+	out[0] = EOS;
+	for (new i = 0; i < SH_COUNT; i++)
+	{
+		if (!g_shopOn[i] || (i == SH_TURRET && !turret))
+			continue;
+		format(out, len, "%s%s%s|%d|%s|%s", out, out[0] ? "; " : "", SHOP_NAME[i], g_shopPrice[i], SHOP_GIVES[i], SHOP_DESC[i]);
+	}
+}
 
 
 /* an entity or component named lst_shop (the map's armory), else the base */
@@ -3076,19 +3137,11 @@ stock shop_component()
 	}
 	new keeper[32];
 	get_pcvar_string(g_cKeeper, keeper, charsmax(keeper));
-	new keys[512], Float:o[3];
+	new keys[640], items[400], Float:o[3];
 	o = g_shop;
+	shop_items(items, charsmax(items), turrets_ok());
 	formatex(keys, charsmax(keys), "name=#LST_ARMORY# radius=160 height=200 team=ct price_rise=0.05 upgrades=1 buy_menu=1 keeper=%s hint=^"#LST_ARMORY_HINT#^" greet=^"%s^" items=^"%s^"",
-		keeper, equali(keeper, "gman") ? "#LST_GREET_GMAN#" : "#LST_GREET#", SHOP_ITEMS);
-	if (turrets_ok())
-	{
-		new l = strlen(keys);
-		if (l > 0 && keys[l - 1] == '"')
-		{
-			keys[l - 1] = EOS;
-			format(keys, charsmax(keys), "%s%s^"", keys, SHOP_TURRET);
-		}
-	}
+		keeper, equali(keeper, "gman") ? "#LST_GREET_GMAN#" : "#LST_GREET#", items);
 	g_shopEnt = ls_comp_create("ls_shop", o, keys);
 	if (!g_shopEnt)
 		log_amx("Last Stand: couldn't make the armory");
