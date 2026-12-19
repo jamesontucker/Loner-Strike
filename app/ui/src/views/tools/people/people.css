@@ -124,7 +124,7 @@
    the rows share the list's columns (subgrid), so the sliders line up down the page */
 .pp-hob-list { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 16px; grid-template-columns: minmax(130px, 1fr) minmax(170px, 1.5fr) auto; }
 .pp-hob-list.has-word { grid-template-columns: minmax(130px, 1fr) minmax(170px, 1.5fr) minmax(140px, 1fr) auto; }
-@media (max-width: 1100px) { .pp-hob-list.has-word { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 960px) { .pp-hob-list.has-word { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 600px) { .pp-hob-list, .pp-hob-list.has-word { grid-template-columns: minmax(0, 1fr); } }
 .pp-hob-row, .pp-hob-group { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; grid-template-columns: subgrid; gap: 6px 16px; align-items: center; }
 .pp-hob-row { padding: 6px 4px; border-bottom: 1px solid var(--bevel-lo); }
@@ -134,6 +134,8 @@
 .pp-hob-colhead { font-size: 13px; }
 /* (the heading row says "How common"; a row says it again only when the list is one column) */
 .pp-hob-commonlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pp-hob-wordlabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 960px) { .pp-hob-colword { display: none; } .pp-hob-wordlabel { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
 @media (max-width: 600px) { .pp-hob-colhead { display: none; } .pp-hob-commonlabel { position: static; width: auto; height: auto; overflow: visible; clip: auto; } }
 .pp-hob-name { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .pp-hob-id { font-size: 12px; }

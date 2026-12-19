@@ -215,6 +215,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
           <li key={`group-${g}`} className="pp-hob-group">
             <h3>{hobbyGroupLabel(g)}</h3>
             <span className="muted pp-hob-colhead" aria-hidden="true">{tx("howCommon")}</span>
+            {pick !== "en" && <span className="muted pp-hob-colhead pp-hob-colword" aria-hidden="true">{tx("callIt", { lang: fmtLanguage(pick) })}</span>}
           </li>,
           ...rows.map((h) => {
             const share = Math.min(100, (2 * h.weight * 100) / total);
@@ -255,7 +256,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
                 </label>
                 {pick !== "en" && (
                   <label className="pp-hob-word">
-                    <span className="muted">{tx("callIt", { lang: fmtLanguage(pick) })}</span>
+                    <span className="muted pp-hob-wordlabel">{tx("callIt", { lang: fmtLanguage(pick) })}</span>
                     <input className="search" value={wordIn(h.id)} maxLength={80} placeholder={shown?.shipped[h.id] ?? label(h.id)} aria-label={tx("callItFor", { name: label(h.id), lang: fmtLanguage(pick) })} aria-invalid={!!wordProblem(pick, wordIn(h.id))} onChange={(e) => onChange(people, setWord(pick, h.id, e.target.value))} />
                     {wordProblem(pick, wordIn(h.id)) && <span className="pp-warning pp-hob-wordwarn">{wordProblem(pick, wordIn(h.id))}</span>}
                   </label>
