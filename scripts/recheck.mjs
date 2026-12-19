@@ -16,7 +16,8 @@
 //      tools dev server over a FULL APFS clone of the game (Sim/RECHECK-HL; never the real game
 //      folder, never the small test game) with the app's data in a scratch folder (LS_APP_DIR)
 //   5. list: the list service's tests (services/serverlist, unittest)
-//   6. modfiles: scripts/mod-files-check.py   7. english: scripts/us-english-check.py
+//   6. modfiles: scripts/mod-files-check.py   6b. resources: scripts/mode-resources-check.py
+//   7. english: scripts/us-english-check.py
 //   7b. slots: scripts/placeholder-check.py (no bot chat line with a {slot} its plugin doesn't fill in)
 //   8. gitleaks over the commit (GITLEAKS=path, default the audit's copy in the scratchpad)
 //   9. sims: ONE CrossOver server at a time (-insecure), a clone of --sim-base with this commit's
@@ -60,7 +61,7 @@ const VITE_PORT = opt("--vite-port", "5390");
 const DEV_PORT = opt("--dev-port", "8390");
 const SIM_PORT = Number(opt("--sim-port", "27490"));
 const DRY = flag("--dry-run");
-const ALL = ["rust", "node", "ui", "list", "modfiles", "english", "slots", "gitleaks", "sims"];
+const ALL = ["rust", "node", "ui", "list", "modfiles", "resources", "english", "slots", "gitleaks", "sims"];
 const only = opt("--only", "") ? opt("--only", "").split(",") : ALL;
 const MIN_FREE_GB = 8;
 
@@ -263,6 +264,11 @@ const list = () => {
 };
 const modfiles = () => {
   const r = run("modfiles", "python3", ["scripts/mod-files-check.py"]);
+  return { ok: r.code === 0, detail: r.out.trim().split("\n").slice(-1)[0] ?? "" };
+};
+// issue #8: every resource a bundled mode or add-on precaches reaches a clean game (also a cargo test)
+const resources = () => {
+  const r = run("resources", "python3", ["-I", "scripts/mode-resources-check.py"]);
   return { ok: r.code === 0, detail: r.out.trim().split("\n").slice(-1)[0] ?? "" };
 };
 const english = () => {
@@ -603,6 +609,7 @@ try {
     await step("ui", ui);
     await step("list", list);
     await step("modfiles", modfiles);
+    await step("resources", resources);
     await step("english", english);
     await step("slots", slots);
     await step("gitleaks", gitleaks);

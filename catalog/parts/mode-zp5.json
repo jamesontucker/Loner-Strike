@@ -440,7 +440,8 @@
     "sound/zombie_plague/zombie_pain2.wav": "516d0e26d6f9efc3cd160337557483dd8ce89e75cfb85900f518d723aac1f357",
     "sound/zombie_plague/zombie_pain3.wav": "e09eb401433d17498b0b7055ccdf4f265f26d39457a93e5ecadb6bfc43a56e10",
     "sound/zombie_plague/zombie_pain4.wav": "29baf330a22c25aa5523d9132ee46e77ece7868616d05daac91686d88c81c570",
-    "sound/zombie_plague/zombie_pain5.wav": "ea469ae74d92dafe6f4da1c19be86994f8e3360882d102c4086dfb6ee477b7d4"
+    "sound/zombie_plague/zombie_pain5.wav": "ea469ae74d92dafe6f4da1c19be86994f8e3360882d102c4086dfb6ee477b7d4",
+    "sprites/flame.spr": "85e32180966a3987843ef52dbedd36711c27b4c2ce3ae83306fb3a01c2ef5a6f"
    }
   }
  ],

@@ -1,0 +1,73 @@
+{
+ "addon-dice": {
+  "addons/amxmodx/configs/dice.cfg": {
+   "names": [],
+   "patch_sha256": "9e892d888e104fa8354351aadf33fb25007cba25caf9ae7418ed3ea15a237c93",
+   "sha256": "141a8dff26048c58e4989e3e7cf7c6638227aef69d5f5000e64166c3daa70402"
+  },
+  "addons/amxmodx/configs/dice.ini": {
+   "names": [
+    "DICE/come_again.wav"
+   ],
+   "patch_sha256": "48916bc302264e44a59337f73bc7e31e5933a411f883074b4285d5a25bdd7005",
+   "sha256": "2f402fbe6918f56c3d0a835bcf51cc4ffe7c325d697ce7d0d3c68f4e493e296b"
+  },
+  "addons/amxmodx/scripting/dice/dice_items_cstrike.sma": {
+   "names": [
+    "DICE/applause.wav",
+    "DICE/bomber.wav",
+    "DICE/laugh.wav",
+    "DICE/madness.wav",
+    "DICE/teleport.wav"
+   ],
+   "patch_sha256": "5866a78186963504f622cd2bdc01a66fb4addaf7fd4b4158f7891c15a0adbcd7",
+   "sha256": "95070eafd969c6c85f46808a6a6aa06a7137b7767d438ab847ad15956c2aec83"
+  },
+  "addons/amxmodx/scripting/dice/dice_items_global.sma": {
+   "names": [
+    "DICE/applause.wav",
+    "DICE/bury.wav",
+    "DICE/camera.wav",
+    "DICE/fall.wav",
+    "DICE/godmode.wav",
+    "DICE/invis.wav",
+    "DICE/jump.wav",
+    "DICE/noclip.wav",
+    "DICE/oldman.wav",
+    "DICE/speed.wav",
+    "DICE/thunder.wav",
+    "DICE/zeus.wav",
+    "aslave/slv_die2.wav",
+    "fvox/blood_toxins.wav",
+    "houndeye/he_attack2.wav",
+    "houndeye/he_blast1.wav",
+    "models/DICE/scorpion.mdl",
+    "models/rpgrocket.mdl",
+    "sprites/lgtning.spr",
+    "sprites/steam1.spr",
+    "weapons/headshot2.wav"
+   ],
+   "patch_sha256": "04ffa471156bda9f06a3dbefabbc0c31214ed82a8ff2381df905595dd00cf9e9",
+   "sha256": "0dd85889c625c4a56d0836ae22e5d93124f7372966aa0c357ff3dd11aeea6155"
+  },
+  "addons/amxmodx/scripting/dice/dice_main.sma": {
+   "names": [],
+   "patch_sha256": "3abd5041485e856db4b69fa4f2b7ffe9b6464e7dec72ab27b3f925d73147edd8",
+   "sha256": "15c17025de8b610c72c4ac399c04aabdec067ac963f8bf5930765285061e3b06"
+  },
+  "addons/amxmodx/scripting/dice_include/dice.inc": {
+   "names": [],
+   "patch_sha256": "68c97ed8617744ac1ba566ad713b19dcdcbe23d622c5361e86441cb17f571764",
+   "sha256": "0c2fbcea84b714314df021094e49f9ea7865146dbb992380a21dab957d05e3d8"
+  }
+ },
+ "addon-parachute": {
+  "addons/amxmodx/scripting/parachute.sma": {
+   "names": [
+    "models/parachute.mdl"
+   ],
+   "patch_sha256": "82e7a931784572055698fa3720e92acc51008e4e4777ba89948cd3cee5d05813",
+   "sha256": "3630549358c342d625a2ec2d1a876c0831766e1aa87e5f18189f68f52cac3cef"
+  }
+ }
+}
