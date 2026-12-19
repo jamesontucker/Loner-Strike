@@ -359,7 +359,7 @@ export function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; 
 }
 
 /** Your role (role.rs): Player-captain or Manager-coach, your starting position, who calls */
-export function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }) {
+export function RolePanel({ view, setView, compact }: { view: View; setView: (v: View) => void; /** Get ready's Lineup: your spot and who calls only */ compact?: boolean }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -385,14 +385,14 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
     <section>
       <SectionHead title={t("role.title")} note={t("role.note")} />
       <div className="career-role">
-        <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
+        {!compact && <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
           {r.kinds.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={r.kind === k} className="panel career-level" disabled={busy(key)} onClick={() => r.kind !== k && set({ kind: k })}>
               <b>{t(`role.kinds.${k}.name`)}</b>
               <span>{t(`role.kinds.${k}.text`)}</span>
             </button>
           ))}
-        </div>
+        </div>}
         <div className="row career-role-picks">
           {r.kind !== "coach" && (
             <label>
@@ -414,7 +414,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>
-        {r.kind !== "coach" && (
+        {r.kind !== "coach" && !compact && (
           <div className="career-role-trail">
             <TrailSwitch career />
             <small className="career-role-why">{t("role.trailWhy")}</small>
