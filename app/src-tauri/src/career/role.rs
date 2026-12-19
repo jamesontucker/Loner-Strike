@@ -10,7 +10,10 @@
 //!    calls the rotation on CT. You can suggest a plan in chat ("how about rush b": he may say no,
 //!    by how much he trusts you) or overrule him ("lets do rush b": it wins, and he remembers).
 //!
-//! The record: each round, whether you went where he sent you (gm_scrim's "you": judged 20 s in),
+//! The record: each round, whether you went where he sent you (gm_scrim's "you", from the brain's ls_you:
+//! yes as soon as you're on your part - at its end or a hold, or on its way there, a long part's doors
+//! included - no only when you had 20 s from his call, alive, and weren't; a call a CT rotation took over
+//! before then, or one you died before, isn't judged; a call said again in the round is the one call),
 //! and the night's suggestions, the ones taken, and overrules. After the night the caller reacts:
 //! sent somewhere and ignored three times or more, he's annoyed (-1) and says so; followed in most
 //! rounds (at least five judged), he's pleased (+1); two overrules or more, he remembers (-1).
@@ -224,5 +227,30 @@ mod tests {
         let before = c.player("celery").unwrap().feel;
         after_night(&mut c, &n, &good);
         assert_eq!(c.player("celery").unwrap().feel, (before + 1).clamp(-5, 5));
+    }
+
+    #[test]
+    fn one_slip_on_a_night_of_followed_calls_is_no_grudge() {
+        // (2026-12-18 dust2 night: twelve calls; the six T rounds on long A were judged 0 by distance to the site
+        // and counted as ignored - "you ignored my calls 7 times". Judged on the way, the night's record is one
+        // round he stood in spawn while sent to B, and calls a rotation took over aren't judged at all)
+        let mut c = career();
+        set(&mut c, None, None, Some("celery")).unwrap();
+        let n = c.nights[0].clone();
+        let mut o = Outcome { teams: [vec![Line { id: "celery".into(), ..Default::default() }], vec![]], ..Default::default() };
+        let went = [1, 1, -1, 0, 1, 1, 1, 1, 1, 1, 1, 1];
+        o.log = went.iter().map(|w| Round { you: Some((*w, if *w < 0 { String::new() } else { "BombsiteB".into() })), ..Default::default() }).collect();
+        assert_eq!(record(&o).0, 11, "an overtaken call isn't judged");
+        let before = c.player("celery").unwrap().feel;
+        after_night(&mut c, &n, &o);
+        assert!(!c.messages.iter().any(|m| m.key == "role.irc.ignored"));
+        assert!(c.messages.iter().any(|m| m.key == "role.irc.followed"), "ten of eleven: he's pleased");
+        assert_eq!(c.player("celery").unwrap().feel, (before + 1).clamp(-5, 5));
+        // real repeated ignoring still shows: three calls not taken
+        let mut c = career();
+        set(&mut c, None, None, Some("celery")).unwrap();
+        o.log = [0, 1, 0, 1, 0, 1].iter().map(|w| Round { you: Some((*w, "BombsiteA".into())), ..Default::default() }).collect();
+        after_night(&mut c, &n, &o);
+        assert!(c.messages.iter().any(|m| m.key == "role.irc.ignored"));
     }
 }

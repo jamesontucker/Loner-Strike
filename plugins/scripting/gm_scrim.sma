@@ -256,6 +256,33 @@ set_phase(ph)
 {
 	g_Phase = ph
 	set_cvar_num("gm_scrim_phase", ph == PH_OVER ? PH_NONE : ph)
+	if (ph != PH_LIVE)
+		lsc_plans_hold(false)
+	if (ph != PH_LIVE && ph != PH_OVER && get_cvar_pointer("gm_scrim_score"))
+		set_cvar_string("gm_scrim_score", "")
+}
+
+// A Career night's going-live restarts (LIVE on 3) aren't rounds: the brain's plans are held off through them,
+// so it picks once, for the round that counts. (2026-12-18: each restart drew a new plan - an anti-eco on the
+// pistol round among them - and the person was told three different jobs in 20 s.) Put back as that round
+// begins, as a night ends, and when the plugin goes
+new g_LscPlansHeld = -1
+
+lsc_plans_hold(bool:hold)
+{
+	new p = get_cvar_pointer("bot_ls_plans")
+	if (!p)
+		return
+	if (hold && g_LscPlansHeld < 0)
+	{
+		g_LscPlansHeld = get_pcvar_num(p)
+		set_pcvar_num(p, 0)
+	}
+	else if (!hold && g_LscPlansHeld >= 0)
+	{
+		set_pcvar_num(p, g_LscPlansHeld)
+		g_LscPlansHeld = -1
+	}
 }
 
 public plugin_init()
@@ -279,6 +306,10 @@ public plugin_init()
 	g_pPauseTime = register_cvar("gm_scrim_pausetime", "60")
 	// 1 on a Career night (gamemodes tells the app, which locks Play's controls)
 	set_pcvar_num(register_cvar("gm_scrim_career", "0"), 0)
+	// the match's round and each side's match score for other plugins (gm_botchat's AI prompt): "<round> <ct> <t>
+	// <rounds>", "" when no match is on. The engine's own counts take in the warmup and the going-live restarts,
+	// and start over at half-time
+	set_pcvar_string(register_cvar("gm_scrim_score", ""), "")
 
 	register_srvcmd("gm_scrimreload", "srv_reload")
 	register_srvcmd("gm_scrimstatus", "srv_status")
@@ -387,6 +418,8 @@ public plugin_end()
 	set_cvar_num("gm_scrim_phase", 0)
 	set_cvar_num("gm_scrim_last", 0)
 	set_cvar_num("gm_scrim_career", 0)
+	set_cvar_string("gm_scrim_score", "")
+	lsc_plans_hold(false)
 }
 
 public task_begin()
@@ -736,6 +769,10 @@ needed()
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
 			playing++
+	// (a Career night waits for its two lineups and its people, not for whoever has joined so far: "2 players
+	// ready" while the bots were still coming in, 2026-12-18)
+	if (g_Lsc)
+		return clamp(max(playing, g_LscBotN[0] + g_LscBotN[1] + (g_LscHuman >= 0 ? max(1, g_LscPN) : 0)), 2, MaxClients)
 	return clamp(playing, 2, max(want, 2))
 }
 
@@ -1024,7 +1061,13 @@ go_live(bool:swap)
 		lsc_live()
 	}
 	g_IgnoreEnd = true
-	msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
+	if (g_Lsc)
+		lsc_plans_hold(true)
+	// (a Career night that plays all its rounds - a scrim - says so; "first to 7" when it isn't was wrong)
+	if (g_Lsc && g_LscAll)
+		msg(0, "SC_GOING_LIVE_ALL", g_MaxRounds, g_MaxRounds / 2)
+	else
+		msg(0, g_OtOn ? "SC_GOING_LIVE_OT" : "SC_GOING_LIVE", g_MaxRounds / 2 + 1, g_MaxRounds / 2)
 	// a Career night with the game feel: live on three restarts, like every league plugin
 	g_Lo3Left = feel_on() ? feel_ask("feel_lo3") : 0
 	if (g_Lo3Left > 1)
@@ -1092,6 +1135,8 @@ CsInternalModel:swap_model(CsInternalModel:model, bool:to_ct)
 
 send_scores()
 {
+	if (g_Phase == PH_LIVE || g_Phase == PH_OVER)
+		set_cvar_string("gm_scrim_score", fmt("%d %d %d %d", min(g_Rounds + (g_RoundOver || g_Phase == PH_OVER ? 0 : 1), g_MaxRounds) , side_score(CS_TEAM_CT), side_score(CS_TEAM_T), g_MaxRounds))
 	message_begin(MSG_ALL, g_MsgTeamScore)
 	write_string("CT")
 	write_short(side_score(CS_TEAM_CT))
@@ -1137,6 +1182,8 @@ public ev_newround()
 		{
 			g_AnnounceLive = false
 			g_Lo3Left = 0
+			// (the round that counts: the brain picks its plans now)
+			lsc_plans_hold(false)
 			if (g_Lsc)
 				lsc_lineup_note()
 			if (!(feel_on() && feel_ask("feel_live")))
@@ -1524,9 +1571,16 @@ finish()
 	}
 	else
 	{
-		// a team is named after its captain, or numbered when it has none
-		new w = a > b ? 0 : 1, cap[32]
-		if (team_captain(w, cap, charsmax(cap)))
+		// a team is named after its captain, or numbered when it has none; a Career night's by its clan
+		new w = a > b ? 0 : 1, cap[40]
+		if (g_Lsc)
+		{
+			team_label(w, cap, charsmax(cap))
+			msg(0, "SC_OVER_WIN_CLAN", cap, max(a, b), min(a, b))
+			if (!g_FeelEnd)
+				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_OVER_WIN_CLAN", cap, max(a, b), min(a, b))
+		}
+		else if (team_captain(w, cap, charsmax(cap)))
 		{
 			msg(0, "SC_OVER_WIN_CAPTAIN", cap, max(a, b), min(a, b))
 			if (!g_FeelEnd)
@@ -2733,6 +2787,7 @@ lsc_live()
 	g_KN = 0
 	if (g_LscResuming)
 		lsc_resume()
+	lsc_round_snapshot(false)
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_hltv(p) && on_team(p))
 			lsc_stat(p)
@@ -3704,8 +3759,44 @@ lsc_stat(id)
 	return i
 }
 
+// What the round so far changed, put back when it never ends: a restart in the middle of a live round (the
+// engine's "Game Commencing" when a death finds a side it thought empty, an sv_restart, a LIVE-on-3 restart)
+// gives no round end, and nothing from it counts - not its kills, damage, plants or opening duels. (2026-12-18:
+// round 1 restarted after LIVE, and its kill stayed: one kill too many, and a 5-kill "ace" that wasn't)
+new g_SnapKN, g_SnapK[LSC_MAXP], g_SnapD[LSC_MAXP], g_SnapHs[LSC_MAXP], g_SnapDmg[LSC_MAXP], g_SnapOk[LSC_MAXP], g_SnapOd[LSC_MAXP]
+new g_SnapTk[LSC_MAXP], g_SnapPlant[LSC_MAXP], g_SnapDefuse[LSC_MAXP]
+
+lsc_round_snapshot(bool:back)
+{
+	for (new i = 0; i < LSC_MAXP; i++)
+	{
+		if (back)
+		{
+			g_StK[i] = g_SnapK[i]; g_StD[i] = g_SnapD[i]; g_StHs[i] = g_SnapHs[i]; g_StDmg[i] = g_SnapDmg[i]
+			g_StOk[i] = g_SnapOk[i]; g_StOd[i] = g_SnapOd[i]; g_StTk[i] = g_SnapTk[i]; g_StPlant[i] = g_SnapPlant[i]; g_StDefuse[i] = g_SnapDefuse[i]
+		}
+		else
+		{
+			g_SnapK[i] = g_StK[i]; g_SnapD[i] = g_StD[i]; g_SnapHs[i] = g_StHs[i]; g_SnapDmg[i] = g_StDmg[i]
+			g_SnapOk[i] = g_StOk[i]; g_SnapOd[i] = g_StOd[i]; g_SnapTk[i] = g_StTk[i]; g_SnapPlant[i] = g_StPlant[i]; g_SnapDefuse[i] = g_StDefuse[i]
+		}
+	}
+	if (back)
+		g_KN = g_SnapKN
+	else
+		g_SnapKN = g_KN
+}
+
 lsc_new_round()
 {
+	// (the last round began and never ended: a restart - what it did is put back)
+	if (g_LscInRound)
+	{
+		if (g_KN != g_SnapKN)
+			log_amx("[Match] a round restarted before it ended: %d kill(s) from it don't count", g_KN - g_SnapKN)
+		lsc_round_snapshot(true)
+	}
+	lsc_round_snapshot(false)
 	g_LscSeenPlan[0][0] = g_LscSeenPlan[1][0] = 0
 	remove_task(TASK_LSC_PLANS)
 	set_task(0.5, "lsc_plans_tick", TASK_LSC_PLANS, "", 0, "b")

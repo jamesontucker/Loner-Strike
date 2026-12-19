@@ -1094,6 +1094,22 @@ mod tests {
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
     }
 
+    /// (a tool, not a check: `LS_BOOK_DUMP=<dir> cargo test --bin loner-strike dump_night_books -- --ignored` writes
+    /// each research map's night file, a plain clan of 2004 on T against a slow one on CT, at each tier, for the
+    /// bench's part-sharing sims and tools/analysis)
+    #[test]
+    #[ignore]
+    fn dump_night_books() {
+        let Ok(dir) = std::env::var("LS_BOOK_DUMP") else { return };
+        for (map, _) in ERA_BOOKS {
+            for tier in 0..=TIER_PRO {
+                let (Some(ours), Some(theirs)) = (era_book_any(map, "plain", 2004, tier), era_book_any(map, "slow", 2004, tier)) else { continue };
+                let (a, _) = night_files(&ours, &theirs);
+                std::fs::write(std::path::Path::new(&dir).join(format!("{map}.t{tier}.lsp")), a).unwrap();
+            }
+        }
+    }
+
     #[test]
     fn lower_divisions_play_simpler_books() {
         for (map, _) in ERA_BOOKS {
