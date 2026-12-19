@@ -371,12 +371,14 @@ export default function Career() {
   const watching = tab === "night" && !!nightPick?.startsWith("match:");
   const readyStep = READY.includes(tab) && !watching ? READY.indexOf(tab) : -1;
   if (readyStep >= 0) markReady(tab);
-  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
+  // the page shown: Tryouts once they've closed is Home (Back to an old Tryouts entry; r5 V-014: the
+  // trail said Team › Recruit over Home), the overlay's settings are the career's settings
+  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
+  const top = <CareerHead view={view} tab={shown} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} leave={leave} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} downloaded={fate.moved.downloaded} /></div>;
-  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);
   return (
