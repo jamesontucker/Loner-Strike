@@ -1676,7 +1676,6 @@ BR_HUD_ZONE_STARTS = The zone starts closing in %s s
 
 ZE_INFECTION_IN = The infection starts in %d
 ZE_RELEASE_IN = The first zombies are let loose in %d
-ZE_NO_ARMOR = No armor in Zombie Escape: a zombie's claw infects
 
 CP_POINT_CONTESTED = Point%s contested!
 CP_POINT_IS_LOCKED_FOR = Point%s is locked for %d s
