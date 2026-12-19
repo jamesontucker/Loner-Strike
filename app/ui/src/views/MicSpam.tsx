@@ -5,7 +5,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState, type ReactNode } from "react";
-import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions } from "../api";
+import { getJsonAt, ON_THIS_COMPUTER, postJson, targetKey, useActions } from "../api";
 import { queryClient } from "../queries";
 import { BusyButton, Switch, useAskText, useConfirm, useToast } from "../ui";
 import { fmtFixed, serverText, tr } from "../i18n";
@@ -23,8 +23,10 @@ const KEY = ["micspam"];
 const ACCEPT = ".mp3,.wav,.ogg,.oga,.flac,audio/mpeg,audio/wav,audio/ogg,audio/flac";
 const SOUND_FILE = /\.(mp3|wav|ogg|oga|flac)$/i;
 
+/** The soundboard (one for the app); its Sounds page tracks are the game's or server's being looked at */
 export function useBoard() {
-  return useQuery({ queryKey: KEY, queryFn: ({ signal }) => getJsonAt<Board>("/api/micspam", null, signal) });
+  const t = targetKey();
+  return useQuery({ queryKey: [...KEY, t], queryFn: ({ signal }) => getJsonAt<Board>("/api/micspam", t === "local" ? null : t, signal) });
 }
 
 /** A file as base64, for /api/micspam/add */
@@ -51,8 +53,9 @@ export function MicSpam({ data, refresh, saved }: { data: Online; refresh: () =>
   );
 }
 
-/** The soundboard: what mic spammers play, for every game hosted on this computer */
-export function Soundboard() {
+/** The soundboard: what mic spammers play, for every game hosted on this computer and your Linux servers.
+ *  `server`: on one of your servers' Bots page (it plays the same soundboard) */
+export function Soundboard({ server = false }: { server?: boolean } = {}) {
   const toast = useToast();
   const ask = useConfirm();
   const askText = useAskText();
@@ -66,7 +69,7 @@ export function Soundboard() {
 
   const took = (r: Board) => {
     if (r.error) toast(serverText(r), true);
-    else if (r.clips) queryClient.setQueryData(KEY, r);
+    else if (r.clips) queryClient.setQueryData([...KEY, targetKey()], r);
     return !r.error;
   };
   const post = (path: string, body: Record<string, unknown>) => postJson<Board>(path, body);
@@ -161,14 +164,16 @@ export function Soundboard() {
     >
       <div className="row between ms-head">
         <b>{tr("bots:micspam.board")}</b>
-        {d && <span className="muted small">{tr("bots:micspam.count", { n: d.clips.length, max: d.max })}</span>}
+        {Array.isArray(d?.clips) && <span className="muted small">{tr("bots:micspam.count", { n: d!.clips.length, max: d!.max })}</span>}
       </div>
+      {server && <p className="muted small-note">{tr("bots:micspam.serverNote")}</p>}
       <p className="muted small-note">{tr("bots:micspam.boardNote", { secs: d ? Math.round(d.musicSecs) : 57 })}</p>
       {body}
     </div>
   );
 
-  if (!d) return frame(<p className="muted" aria-live="polite">{q.isError ? tr("bots:micspam.loadFailed") : <><span className="spinner" aria-hidden="true" />{tr("bots:micspam.loading")}</>}</p>);
+  // (an app without the soundboard answers nothing it knows: shown as not loaded)
+  if (!d || !Array.isArray(d.clips)) return frame(<p className="muted" aria-live="polite">{q.isError || (d && !Array.isArray(d.clips)) ? tr("bots:micspam.loadFailed") : <><span className="spinner" aria-hidden="true" />{tr("bots:micspam.loading")}</>}</p>);
 
   const adding = busy("micspam:add");
   const full = d.clips.length >= d.max;

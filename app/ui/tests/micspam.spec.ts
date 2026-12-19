@@ -116,3 +116,48 @@ test("mic spammers: Add from the Sounds page", async ({ page }) => {
   await expect(board(page).locator('[data-clip="u1"]')).toContainText("From Sounds");
   expect(posts.some(([p, b]) => p === "/api/micspam/add-sound" && b.path === "sound/misc/headshot.wav")).toBe(true);
 });
+
+test("mic spammers: one of your servers' Bots page has the settings and the soundboard", async ({ page }) => {
+  const { answer, resetFake } = await import("./fake-app/fake-api");
+  resetFake();
+  const errors: string[] = [];
+  const asked: (string | null)[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
+  await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+    const req = r.request();
+    const url = new URL(req.url());
+    const post = req.method() === "POST";
+    const target = (await req.headerValue("x-target")) || null;
+    if (url.pathname === "/api/micspam") {
+      asked.push(target);
+      return r.fulfill({ json: micspam({ sounds: TRACKS }) });
+    }
+    return r.fulfill({ json: answer(url.pathname, post, post ? req.postDataJSON() : null, target === "local" ? null : target) ?? {} });
+  });
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("ls-test-init")) return;
+    sessionStorage.setItem("ls-test-init", "1");
+    localStorage.setItem("ls.section", "play");
+    localStorage.setItem("ls-seen-version", "2.0.0");
+    localStorage.setItem("ls.navMoved", "done");
+  });
+  await page.goto("/");
+  await expect(page.locator(".shell")).toBeVisible();
+  const host = page.locator("aside").locator(".hub-head", { hasText: "Host" });
+  if (!(await page.locator("aside .side-server").first().isVisible().catch(() => false))) await host.click();
+  await page.locator("aside .side-server", { hasText: "Surf EU" }).click();
+  await expect(page.locator(".server-title")).toContainText("Surf EU");
+  await page.evaluate(() => import("/src/store.ts").then((m) => m.useNav.getState().openServerTab("bots" as never)));
+  const board = page.locator('[data-micspam="board"]');
+  await expect(board).toBeVisible();
+  await expect(board.getByText("This server's mic spammers play these too")).toBeVisible();
+  await expect(board.locator(".ms-clip[data-clip]")).toHaveCount(5);
+  // (its Sounds page tracks are the server's: asked with its target)
+  expect(asked.some((t) => t && t !== "local")).toBe(true);
+  const talking = page.locator('section[data-group="talking"] .setting .name');
+  for (const name of ["Mic spammers", "Music on the mic", "Sound spam"]) await expect(talking.filter({ hasText: name }).first()).toBeVisible();
+  await board.scrollIntoViewIfNeeded();
+  await picture(page, "micspam-server");
+  expect(errors).toEqual([]);
+});

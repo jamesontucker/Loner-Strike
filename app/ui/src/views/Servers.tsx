@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from "react";
+import { Soundboard } from "./MicSpam";
 import { useQuery } from "@tanstack/react-query";
 import { DocsLink } from "./DocsLink";
 import { create } from "zustand";
@@ -1010,7 +1011,7 @@ export function ServerPage(props: {
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
-          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
+          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <><p className="muted small-note">{tr("bots:serverChat.movedHint")}</p><Soundboard server /></> : undefined} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
           {tab === "match" && data && (
             <SettingsPage title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>

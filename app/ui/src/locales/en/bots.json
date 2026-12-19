@@ -363,6 +363,7 @@
     "note": "Now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told (\"stop the music\", \"turn that off\", a votekick), and you can mute one on the scoreboard as usual.",
     "board": "Soundboard",
     "count": "{{n}} of {{max}}",
+    "serverNote": "This server's mic spammers play these too: one soundboard for all your games and servers, sent to this server when it changes.",
     "boardNote": "The songs and clips mic spammers play, in every game hosted on this computer and on your Linux servers. Add MP3, WAV, Ogg or FLAC files: each is made mono, evened out in loudness (loud like pub music, never ear-splitting) and cut to {{secs}} seconds for a song. Loner-Strike ships no copyrighted songs: songs come from your own files or the Sounds packs you installed.",
     "loading": "Loading the soundboard…",
     "loadFailed": "Couldn't load the soundboard. Try again in a moment.",
