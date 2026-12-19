@@ -498,6 +498,27 @@ ze_classes()
 		return
 	ze_class_ids()
 	static Float:o[3], Float:h[3], Float:v[3], Float:near[3]
+	// (a hold: most of the humans stood their ground 8 s and more - a door, a lift, a defend; a zombie keeps its class
+	// till it dies, so a stop of a few seconds on the run isn't one)
+	static Float:holdSince
+	new alive = 0, stood = 0
+	for (new j = 1; j <= MaxClients; j++)
+	{
+		if (!is_user_alive(j) || zp_core_is_zombie(j))
+			continue
+		alive++
+		pev(j, pev_velocity, v)
+		if (floatsqroot(v[0] * v[0] + v[1] * v[1]) < 80.0)
+			stood++
+	}
+	if (alive >= 3 && stood * 2 >= alive)
+	{
+		if (holdSince <= 0.0 || holdSince > get_gametime())
+			holdSince = get_gametime()
+	}
+	else
+		holdSince = 0.0
+	new bool:holding = holdSince > 0.0 && get_gametime() - holdSince >= 8.0
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		g_want[id] = -1
@@ -549,7 +570,7 @@ ze_classes()
 			kind = 1
 			copy(why, charsmax(why), "far behind")
 		}
-		else if (crowd >= 3 && still * 2 >= crowd)
+		else if (holding && crowd >= 3 && still * 2 >= crowd)
 		{
 			kind = 2
 			copy(why, charsmax(why), "a hold")
