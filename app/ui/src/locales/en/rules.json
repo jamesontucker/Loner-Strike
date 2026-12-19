@@ -130,7 +130,14 @@
     "gg_bots_skipnade": "Bots go straight past the grenade level, where they are slow to get a kill",
     "gmdm_armor": "Armor everyone spawns with",
     "gmdm_flash": "A flashbang with every spawn",
-    "gmdm_smoke": "A smoke grenade with every spawn"
+    "gmdm_smoke": "A smoke grenade with every spawn",
+    "PBR_GunMode": "How everyone gets their marker each spawn",
+    "PBR_SpawnProtect": "Seconds nobody can hit you after you spawn",
+    "PBR_Hegrenade": "A paint grenade with every spawn",
+    "PBR_Smokegrenade": "A smoke grenade with every spawn",
+    "PBR_Vendetta_Enable": "Killed three times by the same player: a Super Marker to get even",
+    "PBR_SuperLauncher_Enable": "One random player each round gets the Super Launcher",
+    "pbmoves_maxstamina": "How long a sprint (right-click) lasts"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

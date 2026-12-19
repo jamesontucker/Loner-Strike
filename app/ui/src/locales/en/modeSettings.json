@@ -785,6 +785,58 @@
       "1": "Off"
     }
   },
+  "pbr_gunmode": {
+    "name": "Main gun",
+    "options": {
+      "0": "Pick from a menu",
+      "1": "Earned by kills",
+      "2": "Random"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawn protection",
+    "options": {
+      "0": "Off",
+      "1": "3s",
+      "2": "5s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Paint grenade",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Smoke grenade",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprint stamina",
+    "options": {
+      "0": "Short",
+      "1": "Normal",
+      "2": "Long"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook after finishing",
     "options": {
