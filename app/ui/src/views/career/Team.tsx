@@ -572,7 +572,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
           ) : (
             <>
               <h2>{c.clan.name}</h2>
-              <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("team2.teamplay"), avg("teamwork")]]} />
+              {/* (nobody signed yet: no "Aim 0" bars, the way to see them; K-45) */}
+              {five.some((id) => by(id)) ? <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("team2.teamplay"), avg("teamwork")]]} /> : <p className="sm dim" data-no-strength>{t("team2.noStrength")}</p>}
               <p className="sm dim team-hint">{t("team2.hint")}</p>
             </>
           )}

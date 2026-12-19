@@ -184,3 +184,9 @@ test("K-43: a league of your own has no story region's note under it", async ({ 
   await expect(page.getByText("Every clan has a Kevin")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("K-45: your own clan with nobody signed has no 'Aim 0' bars", async ({ page }) => {
+  const { errors } = await visit(page, fixture("own-new"), "team");
+  await expect(page.locator("[data-no-strength]")).toContainText("Sign players in Tryouts");
+  expect(errors).toEqual([]);
+});

@@ -3651,6 +3651,7 @@
       "fee": "Wants ${{fee}}",
       "starter_f": "Wants to start"
     },
+    "noStrength": "Sign players in Tryouts to see your clan's strength here.",
     "teamplay": "Teamplay",
     "hint": "Click someone to see them. To change the five, use Swap… on their card or drag one onto another. Arrow keys move between people.",
     "swapping": "Swapping…",
