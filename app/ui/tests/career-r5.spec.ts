@@ -63,3 +63,13 @@ test.describe("Real time week strip", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test("K-11: Home's Next up says a cup game is a cup game, and a final a playoff", async ({ page }) => {
+  const v = fixture("fresh");
+  const n = (v.career.nights as V[])[0];
+  Object.assign(n, { kind: "cup", cup: "c3", cupName: "Frag Fest", round: 3 });
+  const { errors } = await visit(page, v, "week");
+  await expect(page.locator(".hm-next")).toContainText("a cup game: win and you go on");
+  await expect(page.locator(".hm-next")).not.toContainText("practice that counts a little");
+  expect(errors).toEqual([]);
+});
