@@ -881,6 +881,9 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .tagline { color: var(--signal); font-weight: 700; font-size: 18px; }
 .big-btn { min-height: 44px; padding: 11px 24px; font-size: 17px; font-weight: 700; line-height: 22px; }
 .setup-nav { display: flex; justify-content: space-between; margin-top: auto; flex: none; padding-top: 16px; border-top: 1px solid var(--bevel-lo); }
+/* Back, Skip for now and Install stay in view at the foot of the card while what's above them
+   scrolls (r5 V-001: on the chooser they sat under the AI Conversation card, out of sight) */
+.setup-pane > .setup-nav { position: sticky; bottom: -2px; z-index: 2; background: var(--panel); padding-bottom: 2px; }
 .game-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .game-card { position: relative; text-align: start; display: grid; gap: 6px; padding: 18px; border: 1px solid transparent; border-radius: 3px; background: var(--bg); box-shadow: var(--raised); }
 .game-card[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); }
