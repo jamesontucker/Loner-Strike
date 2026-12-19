@@ -28,9 +28,10 @@ Merge note: gm_botvoice also changed in install 3 (voice-share, alive-count) - r
 Chromium and WebKit. srvmaps-120 a268efb57 + 1ef12e4a2 (helper; rotation maps copied when the host turns a mode on / saves a rotation, local
 servers only; + d1073e5ef: the in-game switch (status.json watch, once a switch) and crashing maps (zm_halloween, kz_urban) hidden and refused
 everywhere, hidden_maps.txt in game; its cargo 311 (2 pyrandom = no Python), Playwright 70/70, tsc OK).
-## Queued for install 4: brain line **r12** = ls-120r11b 710a4dc6 + ls-120zehuman (head 52559279 for now: ZE human rear guard bot_ls_ze_cover 2,
+## Queued for install 4: brain line **r12** = ls-120r11b 710a4dc6 + ls-120zehuman (**bc5e3768 final** with the dustwood boarding fix: dustwood 320 humans out 8/12, was 0/20; new cvar bot_ls_ride_ferry_edge
+default 1; a jurassicpark4 ladder-queue fix may follow - take it if it lands before bombstall is final; was 52559279: ZE human rear guard bot_ls_ze_cover 2,
 bot_ls_ze_guard 0.2; zombies crouch into fire bot_ls_zp_duck 1; glacial at 320 humans out 12/16 rounds, was 4/17; dustwood platform fix to come on the
-same branch, new head from the coordinator) + ls-120modecvars **c7f35d29** (off r11b; mp_ls_buy_armor, mp_ls_he/flash/smoke_carry; its builds mp.dll 7acc6595c176, cs.so 1e4bcf0a042d; the old
+same branch, new head from the coordinator) + ls-120bombstall (64b811c8 trial, final to come: T bots stalling on a dropped bomb or an idle person with it) + ls-120modecvars **c7f35d29** (off r11b; mp_ls_buy_armor, mp_ls_he/flash/smoke_carry; its builds mp.dll 7acc6595c176, cs.so 1e4bcf0a042d; the old
 text buy menu, autobuy and rebuy go through the same HasRestrictItem path, not tested end to end: a real-client check on the owner list). Windows + Linux builds and the brain
 gates; app side modes-settings-120 (gm_ze, gm_laststand, gamemodes MODE_GAME_CVARS).
 ## Queued for install 4: overlay-audit-120 **e0f0725b0** (final: F9 on a pinned overlay clickable at once; cargo 107/107, career-overlay 8/8
