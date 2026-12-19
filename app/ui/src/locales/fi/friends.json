@@ -91,8 +91,8 @@
     "mac": "Kun kaveri liittyy ensimmäisen kerran, Mac saattaa kysyä, sallitaanko pelille (CrossOver) saapuvat yhteydet: valitse ”Salli”.",
     "windows": "Ensimmäisellä kerralla Windows saattaa kysyä, päästetäänkö peli palomuurin läpi: salli se yksityisissä verkoissa. Jos kaverit eivät vieläkään näe sitä, Windows saattaa pitää tätä Wi-Fi-verkkoa julkisena: avaa ”Asetukset > Verkko ja Internet”, avaa Wi-Fi-verkkosi ja valitse ”Yksityinen verkko”.",
     "join": "Kaverit liittyvät LAN-välilehdeltä",
-    "joinNote": "Avaa Counter-Strikessä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä.",
-    "joinNoteNamed": "Avaa Counter-Strikessä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä nimellä ”{{name}}”."
+    "joinNote": "Avaa {{game}}ssä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä.",
+    "joinNoteNamed": "Avaa {{game}}ssä <b>Find Servers</b> ja <b>LAN</b>-välilehti, niin palvelimesi on siellä nimellä ”{{name}}”."
   },
   "direct": {
     "open": "Avaa portti reitittimestä",
@@ -171,7 +171,7 @@
     "saving": "Tallennetaan…"
   },
   "vps": {
-    "note": "{{name}} toimii koneella {{host}}, joten kaverit muodostavat yhteyden suoraan siihen. He tarvitsevat oman kopion Counter-Strikesta.",
+    "note": "{{name}} toimii koneella {{host}}, joten kaverit muodostavat yhteyden suoraan siihen. He tarvitsevat oman kopion {{game}}sta.",
     "canJoin": "Kaverit voivat liittyä nyt",
     "startServer": "Käynnistä palvelin, niin kaverit voivat liittyä",
     "copyAddress": "Kopioi osoite",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Lähetä tämä kavereillesi",
   "copyMessage": "Kopioi viesti",
-  "note": "He tarvitsevat oman kopion Counter-Strikesta. Valitse, miten he liittyvät.",
-  "noteServer": "Kaverit liittyvät palvelimelle {{name}}. He tarvitsevat oman kopion Counter-Strikesta. Valitse, miten he liittyvät.",
+  "note": "He tarvitsevat oman kopion {{game}}sta. Valitse, miten he liittyvät.",
+  "noteServer": "Kaverit liittyvät palvelimelle {{name}}. He tarvitsevat oman kopion {{game}}sta. Valitse, miten he liittyvät.",
   "lanOnly": "Tämä palvelin päästää sisään vain verkossasi olevat. Käyttääksesi tätä valitse kohdassa ”Kuka voi liittyä” joko ”Kuka tahansa, jolla on osoite” tai ”Listattu Steamissa” ja tallenna.",
   "how": "Miten kaverit liittyvät",
   "cantGetIn": "Eivätkö kaverit pääse sisään? <link>Mitä tarkistaa</link>.",

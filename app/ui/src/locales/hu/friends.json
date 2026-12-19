@@ -91,8 +91,8 @@
     "mac": "Amikor egy haver először csatlakozik, a Mac megkérdezheti, engedélyezi-e a bejövő kapcsolatokat a játéknak (CrossOver): kattints az „Engedélyezés” gombra.",
     "windows": "Első alkalommal a Windows megkérdezheti, átengedje-e a játékot a tűzfalon: engedélyezd magánhálózatokon. Ha a haverok így sem látják, lehet, hogy a Windows nyilvánosnak hiszi ezt a wifit: a Gépházban, a „Hálózat és internet” részben nyisd meg a wifidet, és válaszd a „Magánhálózat” lehetőséget.",
     "join": "A haverok a LAN fülről csatlakoznak",
-    "joinNote": "A Counter-Strike-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered.",
-    "joinNoteNamed": "A Counter-Strike-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered „{{name}}” néven."
+    "joinNote": "A {{game}}-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered.",
+    "joinNoteNamed": "A {{game}}-ban nyisd meg a <b>Find Servers</b> ablakot és a <b>LAN</b> fület, és ott a szervered „{{name}}” néven."
   },
   "direct": {
     "open": "Nyisd meg a portot a routereden",
@@ -171,7 +171,7 @@
     "saving": "Mentés…"
   },
   "vps": {
-    "note": "A(z) {{name}} itt fut: {{host}}, így a haverok közvetlenül hozzá csatlakoznak. Saját Counter-Strike-példány kell nekik.",
+    "note": "A(z) {{name}} itt fut: {{host}}, így a haverok közvetlenül hozzá csatlakoznak. Saját {{game}}-példány kell nekik.",
     "canJoin": "A haverok már csatlakozhatnak",
     "startServer": "Indítsd el a szervert, és a haverok csatlakozhatnak",
     "copyAddress": "Cím másolása",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Küldd el ezt a haveroknak",
   "copyMessage": "Üzenet másolása",
-  "note": "Saját Counter-Strike-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
-  "noteServer": "A haverok ide csatlakoznak: {{name}}. Saját Counter-Strike-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "note": "Saját {{game}}-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
+  "noteServer": "A haverok ide csatlakoznak: {{name}}. Saját {{game}}-példány kell nekik. Válaszd ki, hogyan csatlakoznak.",
   "lanOnly": "Ez a szerver csak a hálózatodon lévőket engedi be. Ehhez a „Ki csatlakozhat” részben válaszd a „Bárki a címmel” vagy a „Listázva a Steamen” lehetőséget, aztán ments.",
   "how": "Hogyan csatlakoznak a haverok",
   "cantGetIn": "A haverok nem tudnak bejönni? <link>Mit ellenőrizz</link>.",

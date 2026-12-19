@@ -91,8 +91,8 @@
     "mac": "Do‘st birinchi marta kirganda Mac o‘yin (CrossOver) uchun kiruvchi ulanishlarga ruxsat berishni so‘rashi mumkin: «Allow» tugmasini bosing.",
     "windows": "Birinchi marta Windows o‘yinni brandmauerdan o‘tkazishni so‘rashi mumkin: xususiy tarmoqlarda ruxsat bering. Do‘stlar baribir ko‘rmasa, Windows bu Wi-Fi’ni ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» variantini tanlang.",
     "join": "Do‘stlar LAN varag‘idan kiradi",
-    "joinNote": "Counter-Strike’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda.",
-    "joinNoteNamed": "Counter-Strike’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda «{{name}}» nomi bilan."
+    "joinNote": "{{game}}’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda.",
+    "joinNoteNamed": "{{game}}’da <b>Find Servers</b> va <b>LAN</b> varag‘ini oching, serveringiz o‘sha yerda «{{name}}» nomi bilan."
   },
   "direct": {
     "open": "Routeringizda portni oching",
@@ -171,7 +171,7 @@
     "saving": "Saqlanmoqda…"
   },
   "vps": {
-    "note": "{{name}} {{host}} mashinasida ishlaydi, shuning uchun do‘stlar unga to‘g‘ridan-to‘g‘ri ulanadi. Ularga Counter-Strike’ning o‘z nusxasi kerak.",
+    "note": "{{name}} {{host}} mashinasida ishlaydi, shuning uchun do‘stlar unga to‘g‘ridan-to‘g‘ri ulanadi. Ularga {{game}}’ning o‘z nusxasi kerak.",
     "canJoin": "Do‘stlar hozir kira oladi",
     "startServer": "Serverni ishga tushiring, do‘stlar kira oladi",
     "copyAddress": "Manzilni nusxalash",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Buni do‘stlaringizga yuboring",
   "copyMessage": "Xabarni nusxalash",
-  "note": "Ularga Counter-Strike’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
-  "noteServer": "Do‘stlar {{name}} serveriga kiradi. Ularga Counter-Strike’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
+  "note": "Ularga {{game}}’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
+  "noteServer": "Do‘stlar {{name}} serveriga kiradi. Ularga {{game}}’ning o‘z nusxasi kerak. Qanday ulanishlarini tanlang.",
   "lanOnly": "Bu server faqat tarmog‘ingizdagi odamlarni kiritadi. Buni ishlatish uchun «Kim kira oladi» bo‘limida «Manzili bor har kim» yoki «Steam’da ro‘yxatda» variantini tanlab, saqlang.",
   "how": "Do‘stlar qanday ulanadi",
   "cantGetIn": "Do‘stlar kira olmayaptimi? <link>Nimani tekshirish kerak</link>.",

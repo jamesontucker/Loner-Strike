@@ -127,7 +127,9 @@ export default function PlayerConfig() {
   const status = useQuery({ queryKey: ["tools", "playercfg"], queryFn: ({ signal }) => cfgStatus(signal) });
   const games = status.data?.games ?? [];
   const [gameId, setGameId] = useState<string | null>(null);
-  const game = games.find((g) => g.game === gameId) ?? games[0];
+  // (the game picked here, else the one the app is on: CZ chosen opens CZ's config, cz-pass Z-13)
+  const appGame = useAppInfo().data?.game?.id;
+  const game = games.find((g) => g.game === gameId) ?? games.find((g) => g.game === appGame) ?? games[0];
   const [choice, setChoice] = useState<Choice | null>(null);
   const [start, setStart] = useState<Choice | null>(null);
   const [motion, setMotion] = useState<Motion>("still");

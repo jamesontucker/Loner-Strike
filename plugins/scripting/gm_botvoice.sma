@@ -170,6 +170,38 @@ public plugin_cfg()
 	add(cfg, charsmax(cfg), "/gamemodes/botvoice.cfg")
 	if (file_exists(cfg))
 		server_cmd("exec ^"%s^"", cfg)
+	new mod[16]
+	get_modname(mod, charsmax(mod))
+	if (equali(mod, "czero"))
+		set_task(5.0, "task_cz_chatter", 0, "", 0, "b")
+}
+
+// Condition Zero's own bot chatter plays Valve's recorded voices (radio/bot: men's voices, for every bot, women too) on
+// top of the bots' own voices; 1.6 has no such sounds, so its chatter is silent. While bot voices are on, a CZ game's
+// chatter (bot_chatter normal or minimal, base.cfg's) goes down to radio only: the standard radio commands, as on 1.6.
+// Put back when the voices go off; "off" and "radio" are left as they are. Looked at every 5 s: the mode's configs set
+// it again at each map (cz-pass, 2026-12-19)
+new g_CzChatterWas[12]
+public task_cz_chatter()
+{
+	new p = get_cvar_pointer("bot_chatter")
+	if (!p)
+		return
+	new now[12]
+	get_pcvar_string(p, now, charsmax(now))
+	new bool:voices = get_pcvar_num(g_pOn) != 0 && g_VCount > 0
+	if (voices && (equali(now, "normal") || equali(now, "minimal")))
+	{
+		copy(g_CzChatterWas, charsmax(g_CzChatterWas), now)
+		set_pcvar_string(p, "radio")
+		log_amx("[botvoice] Condition Zero: bot_chatter %s -> radio while bot voices are on (CZ's own chatter voices off, radio commands kept)", now)
+	}
+	else if (!voices && g_CzChatterWas[0] && equali(now, "radio"))
+	{
+		set_pcvar_string(p, g_CzChatterWas)
+		log_amx("[botvoice] Condition Zero: bot voices off, bot_chatter back to %s", g_CzChatterWas)
+		g_CzChatterWas[0] = 0
+	}
 }
 
 public plugin_natives()

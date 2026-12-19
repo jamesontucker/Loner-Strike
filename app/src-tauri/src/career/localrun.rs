@@ -157,7 +157,8 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     // the era books beside the maps, as setup's core-configs step writes them in every game (setup/core.rs)
     {
         let g = st.game().unwrap();
-        for (m, _, _) in crate::tools::tactics::era::PROVEN {
+        for m in crate::tools::tactics::era::proven_maps(&g.name) {
+            let m = &m;
             for (suffix, level) in crate::tools::tactics::era::LEVELS {
                 let Some(text) = crate::tools::tactics::era::proven_text(m, *level) else { continue };
                 let p = g.dir.join(crate::tools::tactics::era::file_name_for(m, suffix));
@@ -190,7 +191,7 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let names = era_names(map);
     let book = picks.iter().filter(|(_, p)| names.contains(p)).count();
     println!("QPBOOK style={style} file={suffix} picks={} bookPicks={book} first={:?}", picks.len(), picks.iter().take(3).collect::<Vec<_>>());
-    if !suffix.is_empty() && crate::tools::tactics::era::PROVEN.iter().any(|(m, _, _)| *m == map) {
+    if !suffix.is_empty() && crate::tools::tactics::era::proven_sides(map).is_some() {
         assert!(g.dir.join(crate::tools::tactics::era::file_name_for(map, suffix)).is_file(), "the {suffix} book beside {map}");
         assert!(book > 0, "Quick play style {style}: no plan of {map}'s era book was picked ({} picks)", picks.len());
     }
@@ -388,9 +389,11 @@ fn up_to(c: &mut Career, kind: &str, map: &str) -> String {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore]
 async fn local_nights_real() {
-    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    // (LS_LOCAL_GID=czero: a Condition Zero career, in the copy's czero/, on CZ's own dust2 by default)
+    let gid = std::env::var("LS_LOCAL_GID").unwrap_or_else(|_| "cstrike".into());
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| if gid == "czero" { "de_dust2_cz" } else { "de_dust2" }.into());
     let hl = PathBuf::from(env("LS_LOCAL_GAME"));
-    let g = crate::game::Game::new(&hl, "cstrike");
+    let g = crate::game::Game::new(&hl, &gid);
     assert!(!g.dedicated);
     let st = state(&g);
     // (LS_LOCAL_VOICE=1: bot voices' loop too, as in the app: the pack put into the copy, live lines when
@@ -405,7 +408,7 @@ async fn local_nights_real() {
     voice_log_on(&g.dir);
     quick_play_first(&st, &map).await;
     let cid = format!("c-local-{}", crate::control::random_hex(3));
-    let mut c = new_career(&cid, "cstrike", 1);
+    let mut c = new_career(&cid, &gid, 1);
     let scrim = up_to(&mut c, "scrim", &map);
     save::save_to(&save::dir(&c.id), &c).unwrap();
     let a = play_night(&st, &cid, &scrim, "scrim").await;

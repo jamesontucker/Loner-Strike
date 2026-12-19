@@ -591,8 +591,11 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
     // the era playbooks beside the maps (tools/tactics/era.rs): the top bot styles play them where the person has no
     // Tactics of their own; one only rewritten when it changed
     // (two levels: pro for Locked In and Gods, Main for Matchmaking and LAN party - gm_humanbots picks)
-    // (only the maps and sides whose books passed their A/B: era::PROVEN)
-    for (map, _, _) in crate::tools::tactics::era::PROVEN {
+    // (only the maps and sides whose books passed their A/B: era::PROVEN; in Condition Zero its own versions of them
+    // too, with the 1.6 map's book on the CZ map: era::CZ_MAPS)
+    let game_id = rec.game.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+    for map in crate::tools::tactics::era::proven_maps(&game_id) {
+        let map = &map;
         for (suffix, level) in crate::tools::tactics::era::LEVELS {
             let Some(text) = crate::tools::tactics::era::proven_text(map, *level) else { continue };
             let rel = crate::tools::tactics::era::file_name_for(map, suffix);

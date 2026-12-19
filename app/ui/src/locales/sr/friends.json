@@ -91,8 +91,8 @@
     "mac": "Kad drugar prvi put uđe, Mac može da pita da li da dozvoli dolazne veze za igru (CrossOver): klikni Allow.",
     "windows": "Prvi put Windows može da pita da li da pusti igru kroz firewall: dozvoli na privatnim mrežama. Ako je drugari i dalje ne vide, Windows možda misli da je ovaj Wi-Fi javan: u Settings, Network & internet otvori svoj Wi-Fi i izaberi Private network.",
     "join": "Drugari ulaze iz LAN kartice",
-    "joinNote": "U Counter-Strike-u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je tamo.",
-    "joinNoteNamed": "U Counter-Strike-u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je tamo kao „{{name}}“."
+    "joinNote": "U {{game}}-u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je tamo.",
+    "joinNoteNamed": "U {{game}}-u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je tamo kao „{{name}}“."
   },
   "direct": {
     "open": "Otvori port na ruteru",
@@ -171,7 +171,7 @@
     "saving": "Čuvanje…"
   },
   "vps": {
-    "note": "{{name}} radi na {{host}}, pa se drugari povezuju pravo na njega. Treba im sopstvena kopija igre Counter-Strike.",
+    "note": "{{name}} radi na {{host}}, pa se drugari povezuju pravo na njega. Treba im sopstvena kopija igre {{game}}.",
     "canJoin": "Drugari mogu da uđu",
     "startServer": "Pokreni server i drugari mogu da uđu",
     "copyAddress": "Kopiraj adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošalji ovo drugarima",
   "copyMessage": "Kopiraj poruku",
-  "note": "Treba im sopstvena kopija igre Counter-Strike. Izaberi kako se povezuju.",
-  "noteServer": "Drugari ulaze na server {{name}}. Treba im sopstvena kopija igre Counter-Strike. Izaberi kako se povezuju.",
+  "note": "Treba im sopstvena kopija igre {{game}}. Izaberi kako se povezuju.",
+  "noteServer": "Drugari ulaze na server {{name}}. Treba im sopstvena kopija igre {{game}}. Izaberi kako se povezuju.",
   "lanOnly": "Ovaj server pušta samo ljude sa tvoje mreže. Da ovo koristiš, izaberi „Svako sa adresom“ ili „Na Steam listi“ u „Ko može da uđe“, pa sačuvaj.",
   "how": "Kako se drugari povezuju",
   "cantGetIn": "Drugari ne mogu da uđu? <link>Šta proveriti</link>.",

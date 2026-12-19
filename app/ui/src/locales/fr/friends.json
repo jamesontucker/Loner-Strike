@@ -91,8 +91,8 @@
     "mac": "La première fois qu'un ami rejoint, ton Mac peut demander s'il faut autoriser les connexions entrantes pour le jeu (CrossOver) : clique sur « Autoriser ».",
     "windows": "La première fois, Windows peut demander s'il faut laisser passer le jeu à travers son pare-feu : autorise-le sur les réseaux privés. Si tes amis ne le voient toujours pas, Windows considère peut-être ce Wi-Fi comme public : dans « Paramètres > Réseau et Internet », ouvre ton Wi-Fi et choisis « Réseau privé ».",
     "join": "Tes amis rejoignent depuis l'onglet LAN",
-    "joinNote": "Dans Counter-Strike, ouvre <b>Trouver des serveurs</b> puis l'onglet <b>LAN</b>, et ton serveur y est.",
-    "joinNoteNamed": "Dans Counter-Strike, ouvre <b>Trouver des serveurs</b> puis l'onglet <b>LAN</b>, et ton serveur y est sous le nom « {{name}} »."
+    "joinNote": "Dans {{game}}, ouvre <b>Trouver des serveurs</b> puis l'onglet <b>LAN</b>, et ton serveur y est.",
+    "joinNoteNamed": "Dans {{game}}, ouvre <b>Trouver des serveurs</b> puis l'onglet <b>LAN</b>, et ton serveur y est sous le nom « {{name}} »."
   },
   "direct": {
     "open": "Ouvre le port sur ton routeur",
@@ -171,7 +171,7 @@
     "saving": "Enregistrement…"
   },
   "vps": {
-    "note": "{{name}} tourne sur {{host}}, tes amis s'y connectent donc directement. Ils ont besoin de leur propre copie de Counter-Strike.",
+    "note": "{{name}} tourne sur {{host}}, tes amis s'y connectent donc directement. Ils ont besoin de leur propre copie de {{game}}.",
     "canJoin": "Tes amis peuvent rejoindre maintenant",
     "startServer": "Démarre le serveur et tes amis pourront rejoindre",
     "copyAddress": "Copier l'adresse",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Envoie ça à tes amis",
   "copyMessage": "Copier le message",
-  "note": "Ils ont besoin de leur propre copie de Counter-Strike. Choisis comment ils se connectent.",
-  "noteServer": "Tes amis rejoignent {{name}}. Ils ont besoin de leur propre copie de Counter-Strike. Choisis comment ils se connectent.",
+  "note": "Ils ont besoin de leur propre copie de {{game}}. Choisis comment ils se connectent.",
+  "noteServer": "Tes amis rejoignent {{name}}. Ils ont besoin de leur propre copie de {{game}}. Choisis comment ils se connectent.",
   "lanOnly": "Ce serveur n'accepte que les personnes de ton réseau. Pour utiliser ceci, choisis « Toute personne ayant l'adresse » ou « Listé sur Steam » dans « Qui peut rejoindre », puis enregistre.",
   "how": "Comment tes amis se connectent",
   "cantGetIn": "Tes amis n'arrivent pas à entrer ? <link>Ce qu'il faut vérifier</link>.",

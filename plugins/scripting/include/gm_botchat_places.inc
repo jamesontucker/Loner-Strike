@@ -37,8 +37,9 @@ places_load()
 {
 	new map[64], path[96]
 	get_mapname(map, charsmax(map))
-	copy(g_SlangMap, charsmax(g_SlangMap), map)
-	strtolower(g_SlangMap)
+	// (Condition Zero's own versions by their 1.6 map's name: de_dust2_cz's people say the same "xbox" or
+	// "b car"; a name whose place the nav doesn't have is skipped as on any map)
+	table_map(g_SlangMap, charsmax(g_SlangMap))
 	formatex(path, charsmax(path), "maps/%s.nav", map)
 	new f = fopen(path, "rb", true)
 	if (!f)
@@ -574,5 +575,7 @@ public cmd_places()
 		server_print("[bc] place %s %.0f %.0f %.0f", key, at[0], at[1], at[2])
 	}
 	TrieIterDestroy(it)
+	for (new i = 0; i < g_SiteCount; i++)
+		server_print("[bc] site %c %.0f %.0f %.0f", g_SiteLetter[i], g_Sites[i][0], g_Sites[i][1], g_Sites[i][2])
 	return PLUGIN_HANDLED
 }

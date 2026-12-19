@@ -91,8 +91,8 @@
     "mac": "Dost ilk dəfə qoşulanda Mac oyun (CrossOver) üçün gələn bağlantılara icazə verilsinmi deyə soruşa bilər: «Allow» düyməsini basın.",
     "windows": "İlk dəfə Windows oyunu firewall-dan buraxmağı soruşa bilər: şəxsi şəbəkələrdə icazə verin. Dostlar yenə görmürsə, Windows bu Wi-Fi-ı ictimai saya bilər: «Settings > Network & internet» bölməsində Wi-Fi-ı açıb «Private network» seçin.",
     "join": "Dostlar LAN tabından qoşulur",
-    "joinNote": "Counter-Strike-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz oradadır.",
-    "joinNoteNamed": "Counter-Strike-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz orada «{{name}}» adı ilə görünür."
+    "joinNote": "{{game}}-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz oradadır.",
+    "joinNoteNamed": "{{game}}-da <b>Find Servers</b> və <b>LAN</b> tabını açın, serveriniz orada «{{name}}» adı ilə görünür."
   },
   "direct": {
     "open": "Routerinizdə portu açın",
@@ -171,7 +171,7 @@
     "saving": "Yadda saxlanılır…"
   },
   "vps": {
-    "note": "{{name}} bu maşında işləyir: {{host}}, ona görə dostlar birbaşa ona qoşulur. Onlara öz Counter-Strike nüsxəsi lazımdır.",
+    "note": "{{name}} bu maşında işləyir: {{host}}, ona görə dostlar birbaşa ona qoşulur. Onlara öz {{game}} nüsxəsi lazımdır.",
     "canJoin": "Dostlar indi qoşula bilər",
     "startServer": "Serveri başladın, dostlar qoşula bilsin",
     "copyAddress": "Ünvanı kopyala",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Bunu dostlarınıza göndərin",
   "copyMessage": "Mesajı kopyala",
-  "note": "Onlara öz Counter-Strike nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
-  "noteServer": "Dostlar bu serverə qoşulur: {{name}}. Onlara öz Counter-Strike nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
+  "note": "Onlara öz {{game}} nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
+  "noteServer": "Dostlar bu serverə qoşulur: {{name}}. Onlara öz {{game}} nüsxəsi lazımdır. Necə qoşulacaqlarını seçin.",
   "lanOnly": "Bu server yalnız şəbəkənizdəki insanları buraxır. Bunu işlətmək üçün «Kim qoşula bilər» bölməsində «Ünvanı olan hər kəs» və ya «Steam-də siyahıda» seçin və yadda saxlayın.",
   "how": "Dostlar necə qoşulur",
   "cantGetIn": "Dostlar girə bilmir? <link>Nəyi yoxlamalı</link>.",

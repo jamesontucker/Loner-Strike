@@ -91,8 +91,8 @@
     "mac": "Pirmajā reizē, kad draugs pievienojas, Mac var jautāt, vai atļaut spēlei (CrossOver) ienākošos savienojumus: spied „Allow” („Atļaut”).",
     "windows": "Pirmajā reizē Windows var jautāt, vai laist spēli cauri ugunsmūrim: atļauj privātajos tīklos. Ja draugi joprojām to neredz, Windows varbūt uzskata šo Wi-Fi par publisku: atver „Iestatījumi” → „Tīkls un internets”, atver savu Wi-Fi un izvēlies „Privāts tīkls”.",
     "join": "Draugi pievienojas no LAN cilnes",
-    "joinNote": "Counter-Strike atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur.",
-    "joinNoteNamed": "Counter-Strike atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur kā „{{name}}”."
+    "joinNote": "{{game}} atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur.",
+    "joinNoteNamed": "{{game}} atver <b>Find Servers</b> un cilni <b>LAN</b>, un tavs serveris ir tur kā „{{name}}”."
   },
   "direct": {
     "open": "Atver portu maršrutētājā",
@@ -171,7 +171,7 @@
     "saving": "Saglabā…"
   },
   "vps": {
-    "note": "{{name}} darbojas mašīnā {{host}}, tāpēc draugi pieslēdzas tieši tam. Viņiem vajag savu Counter-Strike kopiju.",
+    "note": "{{name}} darbojas mašīnā {{host}}, tāpēc draugi pieslēdzas tieši tam. Viņiem vajag savu {{game}} kopiju.",
     "canJoin": "Draugi var pievienoties tagad",
     "startServer": "Palaid serveri, un draugi varēs pievienoties",
     "copyAddress": "Kopēt adresi",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Nosūti šo draugiem",
   "copyMessage": "Kopēt ziņojumu",
-  "note": "Viņiem vajag savu Counter-Strike kopiju. Izvēlies, kā viņi pieslēgsies.",
-  "noteServer": "Draugi pievienojas serverim {{name}}. Viņiem vajag savu Counter-Strike kopiju. Izvēlies, kā viņi pieslēgsies.",
+  "note": "Viņiem vajag savu {{game}} kopiju. Izvēlies, kā viņi pieslēgsies.",
+  "noteServer": "Draugi pievienojas serverim {{name}}. Viņiem vajag savu {{game}} kopiju. Izvēlies, kā viņi pieslēgsies.",
   "lanOnly": "Šis serveris ielaiž tikai cilvēkus no tava tīkla. Lai to izmantotu, sadaļā „Kas var pievienoties” izvēlies „Ikviens ar adresi” vai „Steam sarakstā”, tad saglabā.",
   "how": "Kā draugi pieslēdzas",
   "cantGetIn": "Draugi netiek iekšā? <link>Ko pārbaudīt</link>.",

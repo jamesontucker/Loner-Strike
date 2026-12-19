@@ -91,8 +91,8 @@
     "mac": "Gdy pierwszy znajomy dołączy, Mac może zapytać, czy pozwolić grze (CrossOver) na połączenia przychodzące: kliknij Pozwól.",
     "windows": "Za pierwszym razem Windows może zapytać, czy przepuścić grę przez zaporę: pozwól w sieciach prywatnych. Jeśli znajomi dalej jej nie widzą, Windows może uważać to Wi-Fi za publiczne: w „Ustawienia > Sieć i Internet” otwórz swoje Wi-Fi i wybierz „Sieć prywatna”.",
     "join": "Znajomi dołączają z zakładki LAN",
-    "joinNote": "W Counter-Strike otwórz <b>Znajdź serwery</b> i zakładkę <b>LAN</b> – twój serwer tam jest.",
-    "joinNoteNamed": "W Counter-Strike otwórz <b>Znajdź serwery</b> i zakładkę <b>LAN</b> – twój serwer jest tam jako „{{name}}”."
+    "joinNote": "W {{game}} otwórz <b>Znajdź serwery</b> i zakładkę <b>LAN</b> – twój serwer tam jest.",
+    "joinNoteNamed": "W {{game}} otwórz <b>Znajdź serwery</b> i zakładkę <b>LAN</b> – twój serwer jest tam jako „{{name}}”."
   },
   "direct": {
     "open": "Otwórz port na routerze",
@@ -171,7 +171,7 @@
     "saving": "Zapisywanie…"
   },
   "vps": {
-    "note": "{{name}} działa na {{host}}, więc znajomi łączą się prosto z nim. Potrzebują własnej kopii Counter-Strike.",
+    "note": "{{name}} działa na {{host}}, więc znajomi łączą się prosto z nim. Potrzebują własnej kopii {{game}}.",
     "canJoin": "Znajomi mogą już dołączać",
     "startServer": "Uruchom serwer, a znajomi będą mogli dołączyć",
     "copyAddress": "Kopiuj adres",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Wyślij to znajomym",
   "copyMessage": "Kopiuj wiadomość",
-  "note": "Potrzebują własnej kopii Counter-Strike. Wybierz, jak się połączą.",
-  "noteServer": "Znajomi dołączają do {{name}}. Potrzebują własnej kopii Counter-Strike. Wybierz, jak się połączą.",
+  "note": "Potrzebują własnej kopii {{game}}. Wybierz, jak się połączą.",
+  "noteServer": "Znajomi dołączają do {{name}}. Potrzebują własnej kopii {{game}}. Wybierz, jak się połączą.",
   "lanOnly": "Ten serwer wpuszcza tylko osoby z twojej sieci. Żeby tego użyć, wybierz „Każdy z adresem” albo „Na liście Steam” w sekcji „Kto może dołączyć” i zapisz.",
   "how": "Jak łączą się znajomi",
   "cantGetIn": "Znajomi nie mogą wejść? <link>Co sprawdzić</link>.",

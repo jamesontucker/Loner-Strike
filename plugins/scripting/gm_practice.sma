@@ -3120,6 +3120,25 @@ stock do_show(id)
 				best = i;
 			}
 		}
+	/* (none on your side: grenade drills' bots join the other side, bot_join_team, and the "show" bot it adds came over
+	   to yours only when the game's team balance happened to put it there - on Condition Zero it never did (cz-pass Z-08).
+	   The nearest bot not held on a spot comes over to your side for it) */
+	if (!best && team >= 1 && team <= 2)
+	{
+		for (new i = 1; i <= 32; i++)
+			if (is_user_alive(i) && is_user_bot(i) && g_BotSpot[i] < 0)
+			{
+				pev(i, pev_origin, b);
+				new Float:d = get_distance_f(a, b);
+				if (d < bd)
+				{
+					bd = d;
+					best = i;
+				}
+			}
+		if (best)
+			cs_set_user_team(best, team == 1 ? CS_TEAM_T : CS_TEAM_CT);
+	}
 	if (!best)
 	{
 		client_print(id, print_chat, "%L", id, "PRAC_SHOW_NOBOT");

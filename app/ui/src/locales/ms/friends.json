@@ -91,8 +91,8 @@
     "mac": "Kali pertama kawan masuk, Mac anda mungkin bertanya sama ada mahu membenarkan sambungan masuk untuk game (CrossOver): klik Allow.",
     "windows": "Kali pertama, Windows mungkin bertanya sama ada mahu membenarkan game melalui firewall-nya: benarkan untuk rangkaian peribadi. Kalau kawan masih tak nampak, Windows mungkin anggap Wi-Fi ini awam: dalam Settings, Network & internet, buka Wi-Fi anda dan pilih Private network.",
     "join": "Kawan masuk dari tab LAN",
-    "joinNote": "Dalam Counter-Strike, buka <b>Find Servers</b> dan tab <b>LAN</b>, dan server anda ada di situ.",
-    "joinNoteNamed": "Dalam Counter-Strike, buka <b>Find Servers</b> dan tab <b>LAN</b>, dan server anda ada di situ sebagai “{{name}}”."
+    "joinNote": "Dalam {{game}}, buka <b>Find Servers</b> dan tab <b>LAN</b>, dan server anda ada di situ.",
+    "joinNoteNamed": "Dalam {{game}}, buka <b>Find Servers</b> dan tab <b>LAN</b>, dan server anda ada di situ sebagai “{{name}}”."
   },
   "direct": {
     "open": "Buka port di router anda",
@@ -171,7 +171,7 @@
     "saving": "Menyimpan…"
   },
   "vps": {
-    "note": "{{name}} berjalan di {{host}}, jadi kawan menyambung terus kepadanya. Mereka perlukan salinan Counter-Strike sendiri.",
+    "note": "{{name}} berjalan di {{host}}, jadi kawan menyambung terus kepadanya. Mereka perlukan salinan {{game}} sendiri.",
     "canJoin": "Kawan boleh masuk sekarang",
     "startServer": "Mulakan server dan kawan boleh masuk",
     "copyAddress": "Salin alamat",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Hantar ini kepada kawan anda",
   "copyMessage": "Salin mesej",
-  "note": "Mereka perlukan salinan Counter-Strike sendiri. Pilih cara mereka menyambung.",
-  "noteServer": "Kawan masuk {{name}}. Mereka perlukan salinan Counter-Strike sendiri. Pilih cara mereka menyambung.",
+  "note": "Mereka perlukan salinan {{game}} sendiri. Pilih cara mereka menyambung.",
+  "noteServer": "Kawan masuk {{name}}. Mereka perlukan salinan {{game}} sendiri. Pilih cara mereka menyambung.",
   "lanOnly": "Server ini hanya benarkan orang di rangkaian anda. Untuk guna ini, pilih “Sesiapa yang ada alamat” atau “Tersenarai di Steam” di “Siapa boleh masuk”, kemudian simpan.",
   "how": "Cara kawan menyambung",
   "cantGetIn": "Kawan tak dapat masuk? <link>Apa yang perlu disemak</link>.",

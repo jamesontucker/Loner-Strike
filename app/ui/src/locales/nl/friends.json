@@ -91,8 +91,8 @@
     "mac": "De eerste keer dat een vriend joint, vraagt je Mac misschien of inkomende verbindingen voor het spel (CrossOver) zijn toegestaan: klik op “Sta toe”.",
     "windows": "De eerste keer vraagt Windows misschien of het spel door de firewall mag: sta het toe op privénetwerken. Zien vrienden het nog steeds niet, dan denkt Windows misschien dat deze wifi openbaar is: open in “Instellingen > Netwerk en internet” je wifi en kies “Privénetwerk”.",
     "join": "Vrienden joinen via het tabblad LAN",
-    "joinNote": "Open in Counter-Strike <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server.",
-    "joinNoteNamed": "Open in Counter-Strike <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server als “{{name}}”."
+    "joinNote": "Open in {{game}} <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server.",
+    "joinNoteNamed": "Open in {{game}} <b>Find Servers</b> en het tabblad <b>LAN</b>, en daar staat je server als “{{name}}”."
   },
   "direct": {
     "open": "Open de poort op je router",
@@ -171,7 +171,7 @@
     "saving": "Bezig met opslaan…"
   },
   "vps": {
-    "note": "{{name}} draait op {{host}}, dus vrienden verbinden er rechtstreeks mee. Ze hebben hun eigen kopie van Counter-Strike nodig.",
+    "note": "{{name}} draait op {{host}}, dus vrienden verbinden er rechtstreeks mee. Ze hebben hun eigen kopie van {{game}} nodig.",
     "canJoin": "Vrienden kunnen nu joinen",
     "startServer": "Start de server en vrienden kunnen joinen",
     "copyAddress": "Adres kopiëren",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Stuur dit naar je vrienden",
   "copyMessage": "Bericht kopiëren",
-  "note": "Ze hebben hun eigen kopie van Counter-Strike nodig. Kies hoe ze verbinden.",
-  "noteServer": "Vrienden joinen {{name}}. Ze hebben hun eigen kopie van Counter-Strike nodig. Kies hoe ze verbinden.",
+  "note": "Ze hebben hun eigen kopie van {{game}} nodig. Kies hoe ze verbinden.",
+  "noteServer": "Vrienden joinen {{name}}. Ze hebben hun eigen kopie van {{game}} nodig. Kies hoe ze verbinden.",
   "lanOnly": "Deze server laat alleen mensen op je netwerk binnen. Kies om dit te gebruiken “Iedereen met het adres” of “Vermeld op Steam” bij “Wie mag joinen” en sla op.",
   "how": "Hoe vrienden verbinden",
   "cantGetIn": "Komen vrienden er niet in? <link>Wat je kunt controleren</link>.",

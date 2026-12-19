@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { copyText, getJson, HttpError, isAbort, ON_THIS_COMPUTER, postJson, targetKey, useActions, usePoll } from "../api";
-import { useServers } from "../queries";
+import { useAppInfo, useServers } from "../queries";
+import { gameTitle } from "../games";
 import { useNav } from "../store";
 import { serverAddress, serverHost, type Online } from "../types";
 import { BusyButton, Info, LoadError, SectionHead, Skeleton, useCommand, useConfirm, useToast } from "../ui";
@@ -49,15 +50,19 @@ const METHODS: { id: Method; name: string; blurb: string; tag?: string }[] = [
  *  (null on a phone, where it isn't known). */
 const OS: "mac" | "windows" | null = !ON_THIS_COMPUTER ? null : /Mac/.test(navigator.platform) ? "mac" : /Win/.test(navigator.platform) ? "windows" : null;
 
-const GAME = "Counter-Strike";
+/** The game friends need: the one the page is about (CZ for a Condition Zero game or server: cz-pass Z-15) */
+function useGameName() {
+  const id = useAppInfo().data?.game?.id;
+  return id ? gameTitle(id) : "Counter-Strike";
+}
 
 /** What the top bar says while a sharing action runs. */
 const SHARE_LABEL = ["connect", "disconnect", "cancel", "start", "stop", "server", "method"];
 
 
-function inviteText(name: string, pw: string, addr: string, intro: string[], lanTab: boolean) {
+function inviteText(game: string, name: string, pw: string, addr: string, intro: string[], lanTab: boolean) {
   return [
-    name ? F("invite.joinNamed", { game: GAME, name }) : F("invite.join", { game: GAME }),
+    name ? F("invite.joinNamed", { game, name }) : F("invite.join", { game }),
     ...(intro.length ? ["", ...intro] : []),
     "",
     ...(lanTab ? [F("invite.lanTab")] : [
@@ -139,6 +144,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
   const servers = useServers().data;
   const mine = server && open ? servers?.servers.find((x) => x.id === open) : undefined;
   const vps = mine?.host ? mine : undefined;
+  const game = useGameName();
 
   useEffect(() => {
     getJson<{ ip: string | null; port: number }>("/api/app/lan")
@@ -247,7 +253,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
       <ol className="steps">
         <li className={lanErr ? "now" : "done"}><strong>{F("lan.same")}</strong><p>{F("lan.sameNote")}</p>{lanErr && <p className="err-text">{noAddress()}</p>}</li>
         <li className={data ? "done" : "now"}><strong>{server ? F("lan.startServer") : F("lan.startGame")}</strong>{OS === "mac" ? <p>{F("lan.mac")}</p> : OS === "windows" ? <p>{F("lan.windows")}</p> : null}</li>
-        <li className={data ? "now" : ""}><strong>{F("lan.join")}</strong><p><Trans t={tr} k={serverName ? "friends:lan.joinNoteNamed" : "friends:lan.joinNote"} vars={{ name: serverName }} components={{ b: <b /> }} /></p></li>
+        <li className={data ? "now" : ""}><strong>{F("lan.join")}</strong><p><Trans t={tr} k={serverName ? "friends:lan.joinNoteNamed" : "friends:lan.joinNote"} vars={{ name: serverName, game }} components={{ b: <b /> }} /></p></li>
       </ol>
     );
   } else if (method === "direct") {
@@ -337,7 +343,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
       F("vlan.hamachiHint"));
   }
 
-  const text = address ? inviteText(serverName, password, address, intro, lanTab) : "";
+  const text = address ? inviteText(game, serverName, password, address, intro, lanTab) : "";
 
   // the name and join password, the same for every way of connecting (a server's page has its own)
   const yourServer = settings ?? (
@@ -379,10 +385,10 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
 
   if (vps) {
     const at = serverAddress(vps);
-    const invite = inviteText(serverName, password, at, [], false);
+    const invite = inviteText(game, serverName, password, at, [], false);
     return (
       <div className="stack">
-        <SectionHead docs="friends" title={title} note={F("vps.note", { name: vps.name, host: serverHost(vps) })} />
+        <SectionHead docs="friends" title={title} note={F("vps.note", { name: vps.name, host: serverHost(vps), game })} />
         <div className="friends">
           <div className="panel">
             <span className={`live ${vps.state === "running" ? "on" : ""}`}>{vps.state === "running" ? F("vps.canJoin") : F("vps.startServer")}</span>
@@ -407,7 +413,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
 
   return (
     <div className="stack">
-      <SectionHead docs="friends" title={title} note={server ? F("noteServer", { name: server.name }) : F("note")}>
+      <SectionHead docs="friends" title={title} note={server ? F("noteServer", { name: server.name, game }) : F("note", { game })}>
         {data && data.players.some((p) => !p.bot) && <ShareButton label={tr("share:squad.share")} card={() => squadCard(data)} />}
       </SectionHead>
       {!server && <OwnGameNote />}

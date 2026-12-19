@@ -33,6 +33,98 @@
 /// 65), contra CT (PC 55.0 vs 61-62, bench 50 vs 64-66) - those sides play as plain bots do
 pub const PROVEN: &[(&str, bool, bool)] = &[("de_dust2", true, true), ("de_inferno", true, true), ("de_cbble", true, true), ("de_nuke", true, true), ("de_train", false, true), ("de_aztec", true, true), ("de_tuscan", true, true), ("de_dust", true, true), ("de_mirage", true, false), ("de_prodigy", true, true), ("de_piranesi", true, true), ("de_cpl_mill", true, true), ("de_clan1_mill", true, true), ("de_cpl_strike", true, true), ("de_forge", true, true), ("de_russka", true, true), ("de_contra", true, false), ("de_cpl_fire", true, true)];
 
+/// Condition Zero's own versions of seven stock maps play their 1.6 map's book (cz-pass, 2026-12-19). Measured from the
+/// czero and cstrike .bsp files and navs (scratchpad czpass-navs/geo.py, cztrans.py): dust2_cz, cbble_cz and piranesi_cz have
+/// the 1.6 map's world, spawns and bomb zones to the unit, and every point of the book is on the CZ nav (dust2: 93% inside
+/// an area, the rest within 64 units: gaps in Valve's coarser nav); dust_cz, inferno_cz and prodigy_cz are the 1.6 map with
+/// more around it (the same spawns and bomb zones; 100%, 97% and 89% of the points inside a CZ area); aztec_cz is the 1.6
+/// map moved 256 units along x (its bomb zones and T spawns +256/+252: with that offset 100% of the points are inside a CZ
+/// area). A point left off the CZ map's floor goes to the nearest point of the nearest CZ area (`moves`, before the offset;
+/// inferno's two and prodigy's one). The proven sides are the 1.6 map's.
+pub struct CzMap {
+    pub map: &'static str,
+    /// the 1.6 map whose book it plays
+    pub of: &'static str,
+    /// added to every point of the book
+    pub offset: [f32; 3],
+    /// (a point of the 1.6 book, where it goes on the CZ map), offset not included
+    pub moves: &'static [([f32; 3], [f32; 3])],
+}
+
+pub const CZ_MAPS: &[CzMap] = &[
+    CzMap { map: "de_dust2_cz", of: "de_dust2", offset: [0.0, 0.0, 0.0], moves: &[] },
+    CzMap { map: "de_cbble_cz", of: "de_cbble", offset: [0.0, 0.0, 0.0], moves: &[] },
+    CzMap { map: "de_piranesi_cz", of: "de_piranesi", offset: [0.0, 0.0, 0.0], moves: &[] },
+    CzMap { map: "de_dust_cz", of: "de_dust", offset: [0.0, 0.0, 0.0], moves: &[] },
+    CzMap { map: "de_inferno_cz", of: "de_inferno", offset: [0.0, 0.0, 0.0], moves: &[([600.0, 2450.0, 176.0], [650.0, 2450.0, 128.0]), ([2050.0, 900.0, 136.0], [2075.0, 900.0, 113.0])] },
+    CzMap { map: "de_prodigy_cz", of: "de_prodigy", offset: [0.0, 0.0, 0.0], moves: &[([1968.0, -200.0, -416.0], [1968.0, -225.0, -416.0])] },
+    CzMap { map: "de_aztec_cz", of: "de_aztec", offset: [256.0, 0.0, 0.0], moves: &[] },
+];
+
+/// The Condition Zero version's entry (any case)
+pub fn cz_map(map: &str) -> Option<&'static CzMap> {
+    CZ_MAPS.iter().find(|c| c.map.eq_ignore_ascii_case(map))
+}
+
+/// A point of the 1.6 book on the CZ map
+pub fn cz_point(c: &CzMap, p: [f32; 3]) -> [f32; 3] {
+    let p = c.moves.iter().find(|(from, _)| (0..3).all(|i| (from[i] - p[i]).abs() < 0.5)).map(|(_, to)| *to).unwrap_or(p);
+    [p[0] + c.offset[0], p[1] + c.offset[1], p[2] + c.offset[2]]
+}
+
+fn num(v: f32) -> String {
+    if v.fract() == 0.0 {
+        format!("{}", v as i64)
+    } else {
+        format!("{v}")
+    }
+}
+
+/// The 1.6 book's text with its points on the CZ map: `stop`/`post` lines' x y z and every `at=x,y,z`
+pub fn cz_text(c: &CzMap, text: &str) -> String {
+    let at = regex::Regex::new(r"\bat=(-?[0-9.]+),(-?[0-9.]+),(-?[0-9.]+)").unwrap();
+    let xyz = regex::Regex::new(r"^(stop|post) (-?[0-9.]+) (-?[0-9.]+) (-?[0-9.]+)").unwrap();
+    let f = |s: &str| s.parse::<f32>().unwrap_or(0.0);
+    let mut out = String::with_capacity(text.len() + 64);
+    for line in text.split_inclusive('\n') {
+        let l = xyz.replace(line, |m: &regex::Captures| {
+            let p = cz_point(c, [f(&m[2]), f(&m[3]), f(&m[4])]);
+            format!("{} {} {} {}", &m[1], num(p[0]), num(p[1]), num(p[2]))
+        });
+        let l = at.replace_all(&l, |m: &regex::Captures| {
+            let p = cz_point(c, [f(&m[1]), f(&m[2]), f(&m[3])]);
+            format!("at={},{},{}", num(p[0]), num(p[1]), num(p[2]))
+        });
+        out.push_str(&l);
+    }
+    out
+}
+
+/// A map's book text: its own, or a Condition Zero version's from its 1.6 map
+pub fn book_text(map: &str) -> Option<std::borrow::Cow<'static, str>> {
+    if let Some((_, t)) = BOOKS.iter().find(|(m, _)| *m == map) {
+        return Some(std::borrow::Cow::Borrowed(t));
+    }
+    let c = cz_map(map)?;
+    let (_, t) = BOOKS.iter().find(|(m, _)| *m == c.of)?;
+    Some(if c.offset == [0.0; 3] && c.moves.is_empty() { std::borrow::Cow::Borrowed(t) } else { std::borrow::Cow::Owned(cz_text(c, t)) })
+}
+
+/// A map's proven sides (T book, CT book): its own, or a Condition Zero version's 1.6 map's
+pub fn proven_sides(map: &str) -> Option<(bool, bool)> {
+    let m = cz_map(map).map_or(map, |c| c.of);
+    PROVEN.iter().find(|(p, _, _)| *p == m).map(|&(_, t, ct)| (t, ct))
+}
+
+/// Every map that gets the books beside it in a game: the proven 1.6 maps, and in Condition Zero its own versions too
+pub fn proven_maps(game: &str) -> Vec<&'static str> {
+    let mut v: Vec<&'static str> = PROVEN.iter().map(|(m, _, _)| *m).collect();
+    if game == "czero" {
+        v.extend(CZ_MAPS.iter().filter(|c| PROVEN.iter().any(|(m, _, _)| *m == c.of)).map(|c| c.map));
+    }
+    v
+}
+
 /// A book with only the given sides' plans and books
 pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
     let ok = |side: &str| (side == "t" && keep_t) || (side == "ct" && keep_ct);
@@ -41,7 +133,7 @@ pub fn sides_only(t: &Tactics, keep_t: bool, keep_ct: bool) -> Tactics {
 
 /// The file text for a proven map at a level: only its proven sides (None: no proven side, or no book)
 pub fn proven_text(map: &str, level: u8) -> Option<String> {
-    let &(_, t, ct) = PROVEN.iter().find(|(m, _, _)| *m == map)?;
+    let (t, ct) = proven_sides(map)?;
     let text = level_text(map, level)?;
     if t && ct {
         return Some(text);
@@ -172,11 +264,11 @@ pub fn at_level(all: &Tactics, level: u8, also: &dyn Fn(&Plan) -> bool) -> Tacti
 
 /// A map's book as a file at a level (None: no book for the map)
 pub fn level_text(map: &str, level: u8) -> Option<String> {
-    let text = BOOKS.iter().find(|(m, _)| *m == map)?.1;
+    let text = book_text(map)?;
     if level >= 2 {
-        return Some(text.to_string());
+        return Some(text.into_owned());
     }
-    let (all, _) = format::parse(text).ok()?;
+    let (all, _) = format::parse(&text).ok()?;
     Some(format::write(&at_level(&all, level, &|_| true)))
 }
 
@@ -230,12 +322,44 @@ mod tests {
         }
     }
 
+    /// cz-pass: Condition Zero's own versions play their 1.6 map's book, its points on the CZ map, its proven sides
+    #[test]
+    fn condition_zero_maps_play_the_16_books() {
+        for c in CZ_MAPS {
+            let base = format::parse(BOOKS.iter().find(|(m, _)| *m == c.of).unwrap().1).unwrap().0;
+            let cz = format::parse(&book_text(c.map).unwrap()).unwrap().0;
+            assert!(format::problem(&cz).is_none(), "{}", c.map);
+            assert_eq!((base.plans.len(), base.books.len()), (cz.plans.len(), cz.books.len()), "{}", c.map);
+            for (p, q) in base.plans.iter().zip(&cz.plans) {
+                assert_eq!(p.name, q.name);
+                for (g, h) in p.groups.iter().zip(&q.groups) {
+                    for (s, u) in g.stops.iter().chain(&g.post).zip(h.stops.iter().chain(&h.post)) {
+                        assert_eq!(cz_point(c, s.at), u.at, "{} {}", c.map, p.name);
+                    }
+                }
+            }
+            assert_eq!(proven_sides(c.map), proven_sides(c.of));
+            for (_, level) in LEVELS {
+                assert!(proven_text(c.map, *level).is_some(), "{}", c.map);
+            }
+        }
+        // aztec_cz: every point 256 units along x, the at= of an `if` line too
+        let az = book_text("de_aztec_cz").unwrap();
+        assert!(az.contains("stop 2656 -100 -289") && az.contains("at=-284,-1510,-224"), "{}", &az[..400]);
+        // inferno_cz's moved points, dust2_cz the very same book
+        let inf = book_text("de_inferno_cz").unwrap();
+        assert!(!inf.contains(" 600 2450 176") && inf.contains(" 650 2450 128"));
+        assert_eq!(book_text("de_dust2_cz").unwrap(), book_text("de_dust2").unwrap());
+        assert!(book_text("de_sienna_cz").is_none() && cz_map("DE_DUST2_CZ").is_some());
+        assert!(proven_maps("czero").contains(&"de_aztec_cz") && !proven_maps("cstrike").contains(&"de_aztec_cz"));
+    }
+
     /// (a tool, not a check: LS_ERA_DUMP=<dir> cargo test dump_levels -- --ignored writes every map's three versions)
     #[test]
     #[ignore]
     fn dump_levels() {
         let Ok(dir) = std::env::var("LS_ERA_DUMP") else { return };
-        for (map, _) in BOOKS {
+        for map in BOOKS.iter().map(|(m, _)| *m).chain(CZ_MAPS.iter().map(|c| c.map)) {
             for (suffix, level) in LEVELS {
                 std::fs::write(std::path::Path::new(&dir).join(format!("{map}.{suffix}.lsp")), level_text(map, *level).unwrap()).unwrap();
             }

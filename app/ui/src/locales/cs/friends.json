@@ -91,8 +91,8 @@
     "mac": "Při prvním připojení kamaráda se tvůj Mac možná zeptá, jestli povolit příchozí spojení pro hru (CrossOver): klikni na Povolit.",
     "windows": "Poprvé se Windows možná zeptají, jestli pustit hru přes firewall: povol to v soukromých sítích. Pokud ji kamarádi pořád nevidí, Windows si možná myslí, že je tahle Wi-Fi veřejná: v „Nastavení > Síť a internet“ otevři svou Wi-Fi a vyber „Soukromá síť“.",
     "join": "Kamarádi se připojí z karty LAN",
-    "joinNote": "V Counter-Strike otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude.",
-    "joinNoteNamed": "V Counter-Strike otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude jako „{{name}}“."
+    "joinNote": "V {{game}} otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude.",
+    "joinNoteNamed": "V {{game}} otevři <b>Find Servers</b> a kartu <b>LAN</b> a tvůj server tam bude jako „{{name}}“."
   },
   "direct": {
     "open": "Otevři port na routeru",
@@ -171,7 +171,7 @@
     "saving": "Ukládání…"
   },
   "vps": {
-    "note": "{{name}} běží na {{host}}, takže se kamarádi připojují přímo k němu. Potřebují vlastní kopii Counter-Strike.",
+    "note": "{{name}} běží na {{host}}, takže se kamarádi připojují přímo k němu. Potřebují vlastní kopii {{game}}.",
     "canJoin": "Kamarádi se teď můžou připojit",
     "startServer": "Spusť server a kamarádi se můžou připojit",
     "copyAddress": "Kopírovat adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošli tohle kamarádům",
   "copyMessage": "Kopírovat zprávu",
-  "note": "Potřebují vlastní kopii Counter-Strike. Vyber, jak se připojí.",
-  "noteServer": "Kamarádi se připojí na server {{name}}. Potřebují vlastní kopii Counter-Strike. Vyber, jak se připojí.",
+  "note": "Potřebují vlastní kopii {{game}}. Vyber, jak se připojí.",
+  "noteServer": "Kamarádi se připojí na server {{name}}. Potřebují vlastní kopii {{game}}. Vyber, jak se připojí.",
   "lanOnly": "Tenhle server pouští jen lidi z tvé sítě. Pro použití tohohle vyber v sekci „Kdo se může připojit“ volbu „Kdokoli s adresou“ nebo „Na seznamu Steamu“ a ulož.",
   "how": "Jak se kamarádi připojí",
   "cantGetIn": "Kamarádi se nedostanou dovnitř? <link>Co zkontrolovat</link>.",

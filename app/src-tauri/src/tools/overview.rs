@@ -395,14 +395,27 @@ const KNOWN_SITES: &[(&str, char, [f32; 3])] = &[
     ("de_prodigy", 'B', [1660.0, -1300.0, -480.0]),
     ("de_piranesi", 'A', [-225.0, -650.0, 96.0]),
     ("de_piranesi", 'B', [-1728.0, 2400.0, 224.0]),
+    // (aztec and dust: the era retake drills' plants, practice/builtin/retake_aztec/retake_dust.json - dust's 1.6 targets are
+    // named the other way round, "targetb" on the site the era, the drills, the nav pack and the bots call A: cz-pass)
+    ("de_aztec", 'A', [-536.0, -1512.0, -192.0]),
+    ("de_aztec", 'B', [-2048.0, 1056.0, -192.0]),
+    ("de_dust", 'A', [1952.0, 608.0, 80.0]),
+    ("de_dust", 'B', [352.0, -1656.0, 128.0]),
 ];
 
+/// Condition Zero's own versions of the stock maps (de_dust2_cz, de_inferno_cz, de_aztec_cz, de_cbble_cz, de_dust_cz,
+/// de_prodigy_cz, de_piranesi_cz): their bomb targets have no names, and their order and CZ's navs letter them differently
+/// from the 1.6 map (dust2_cz and prodigy_cz list B first; the navs call inferno_cz's and aztec_cz's B "BombsiteA"). Their
+/// sites sit where the 1.6 map's do (within 260 units, measured from czero's .bsp files), so they're lettered by the 1.6
+/// map's known sites (cz-pass)
 /// The letter the map knowledge gives a site with this middle (3D: nuke's two sites are one above
-/// the other), when it's one of the known maps' and near a known site
+/// the other), when it's one of the known maps' and near a known site (a Condition Zero "_cz"
+/// version by its 1.6 map's)
 fn known_site(map: &str, mid: [f32; 3]) -> Option<char> {
     let map = map.to_ascii_lowercase();
+    let base = map.strip_suffix("_cz").unwrap_or(&map);
     let d = |p: [f32; 3]| ((p[0] - mid[0]).powi(2) + (p[1] - mid[1]).powi(2) + (p[2] - mid[2]).powi(2)).sqrt();
-    KNOWN_SITES.iter().filter(|k| k.0 == map).map(|k| (k.1, d(k.2))).filter(|k| k.1 < 900.0).min_by(|a, b| a.1.total_cmp(&b.1)).map(|k| k.0)
+    KNOWN_SITES.iter().filter(|k| k.0 == base).map(|k| (k.1, d(k.2))).filter(|k| k.1 < 900.0).min_by(|a, b| a.1.total_cmp(&b.1)).map(|k| k.0)
 }
 
 /// The letter a bomb target's own name gives it: "tgt_a", "bomb_b", "targetb", "cratesa",
@@ -1659,9 +1672,10 @@ mod tests {
             ("de_mirage", &[([-688.0, -1168.0, 4.0], "bomb"), ([-2312.0, 1288.0, 4.0], "bomb2")], &["A", "B"]),
             ("de_cbble", &[([-2800.0, -1744.0, 128.0], "bomb_a"), ([1072.0, -1040.0, -160.0], "bomb_b")], &["A", "B"]),
             ("de_prodigy", &[([1968.0, -84.0, -400.0], "target1"), ([1660.0, -1272.0, -464.0], "target2"), ([1736.0, -156.0, -400.0], "target1"), ([2216.0, -154.0, -400.0], "target1")], &["A", "B", "A", "A"]),
-            // (no knowledge: the names, then the order)
-            ("de_dust", &[([1952.0, 608.0, 80.0], "targetb"), ([352.0, -1656.0, 128.0], "targeta")], &["B", "A"]),
+            // (dust's targets are named the other way round from the era's letters: the era's)
+            ("de_dust", &[([1952.0, 608.0, 80.0], "targetb"), ([352.0, -1656.0, 128.0], "targeta")], &["A", "B"]),
             ("de_aztec", &[([-536.0, -1512.0, -192.0], "a_crates"), ([-2048.0, 1056.0, -192.0], "b_crates")], &["A", "B"]),
+            // (no knowledge: the names, then the order)
             ("de_chateau", &[([2232.0, 1220.0, 32.0], "pot"), ([128.0, 152.0, -8.0], "glass")], &["A", "B"]),
             ("de_somecustom", &[([0.0, 0.0, 0.0], "siteB"), ([900.0, 0.0, 0.0], "x"), ([1800.0, 0.0, 0.0], "x")], &["B", "A", "A"]),
         ];
@@ -1669,6 +1683,25 @@ mod tests {
             let got: Vec<String> = letters(map, zones).into_iter().map(|x| x.0).collect();
             assert_eq!(got, *want, "{map}");
         }
+        // Condition Zero's own versions (their .bsp's targets: no names, in this order): lettered as the
+        // 1.6 map's sites, not by the order or CZ's navs (cz-pass: dust2_cz's and prodigy_cz's first
+        // target is B, inferno_cz's and aztec_cz's navs call B "BombsiteA")
+        let cz: &[(&str, &[[f32; 3]], &[&str])] = &[
+            ("de_dust2_cz", &[[-1536.0, 2680.0, 48.0], [1152.0, 2464.0, 144.0]], &["B", "A"]),
+            ("de_inferno_cz", &[[1984.0, 456.0, 193.0], [288.0, 2784.0, 192.0]], &["A", "B"]),
+            ("de_cbble_cz", &[[-2800.0, -1744.0, 128.0], [1072.0, -1040.0, -160.0]], &["A", "B"]),
+            ("de_prodigy_cz", &[[1660.0, -1272.0, -464.0], [1984.0, -84.0, -400.0]], &["B", "A"]),
+            ("de_piranesi_cz", &[[-240.0, -640.0, 136.0], [-1728.0, 2400.0, 240.0]], &["A", "B"]),
+            ("de_aztec_cz", &[[-280.0, -1512.0, -192.0], [-1792.0, 1056.0, -192.0]], &["A", "B"]),
+            ("de_dust_cz", &[[1952.0, 608.0, 80.0], [352.0, -1656.0, 128.0]], &["A", "B"]),
+        ];
+        for (map, mids, want) in cz {
+            let zones: Vec<([f32; 3], &str)> = mids.iter().map(|c| (*c, "")).collect();
+            let got = letters(map, zones.as_slice());
+            assert_eq!(got.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), *want, "{map}");
+            assert!(got.iter().all(|x| x.1), "{map}: sure, so the nav's names aren't used");
+        }
+        assert_eq!(known_site("de_dust", [1952.0, 608.0, 80.0]), Some('A'));
         // sure: the knowledge's and the names' letters, not the order's
         assert!(letters("de_dust2", maps[0].1).iter().all(|x| x.1));
         assert!(letters("de_chateau", maps[9].1).iter().all(|x| !x.1));

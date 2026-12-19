@@ -91,8 +91,8 @@
     "mac": "Pertama kali teman masuk, Mac kamu mungkin bertanya apakah koneksi masuk untuk game (CrossOver) diizinkan: klik “Izinkan”.",
     "windows": "Pertama kali, Windows mungkin bertanya apakah game boleh melewati firewall-nya: izinkan di jaringan pribadi. Kalau teman masih tidak bisa melihatnya, mungkin Windows menganggap Wi-Fi ini publik: di “Pengaturan > Jaringan & internet”, buka Wi-Fi kamu dan pilih “Jaringan pribadi”.",
     "join": "Teman masuk dari tab LAN",
-    "joinNote": "Di Counter-Strike, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana.",
-    "joinNoteNamed": "Di Counter-Strike, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana dengan nama “{{name}}”."
+    "joinNote": "Di {{game}}, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana.",
+    "joinNoteNamed": "Di {{game}}, buka <b>Find Servers</b> lalu tab <b>LAN</b>, dan server kamu ada di sana dengan nama “{{name}}”."
   },
   "direct": {
     "open": "Buka port di router kamu",
@@ -171,7 +171,7 @@
     "saving": "Menyimpan…"
   },
   "vps": {
-    "note": "{{name}} jalan di {{host}}, jadi teman terhubung langsung ke sana. Mereka butuh salinan Counter-Strike sendiri.",
+    "note": "{{name}} jalan di {{host}}, jadi teman terhubung langsung ke sana. Mereka butuh salinan {{game}} sendiri.",
     "canJoin": "Teman sudah bisa masuk",
     "startServer": "Jalankan server dan teman bisa masuk",
     "copyAddress": "Salin alamat",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Kirim ini ke teman",
   "copyMessage": "Salin pesan",
-  "note": "Mereka butuh salinan Counter-Strike sendiri. Pilih cara mereka terhubung.",
-  "noteServer": "Teman masuk ke {{name}}. Mereka butuh salinan Counter-Strike sendiri. Pilih cara mereka terhubung.",
+  "note": "Mereka butuh salinan {{game}} sendiri. Pilih cara mereka terhubung.",
+  "noteServer": "Teman masuk ke {{name}}. Mereka butuh salinan {{game}} sendiri. Pilih cara mereka terhubung.",
   "lanOnly": "Server ini cuma mengizinkan orang di jaringanmu. Untuk memakai ini, pilih “Siapa pun yang punya alamatnya” atau “Terdaftar di Steam” di “Siapa yang bisa masuk”, lalu simpan.",
   "how": "Cara teman terhubung",
   "cantGetIn": "Teman tidak bisa masuk? <link>Yang perlu dicek</link>.",

@@ -13917,11 +13917,40 @@ static const SITE_AT[][6] = {
 	{ 1984, 456, 'a', 288, 2784, 'b' }, { -240, -640, 'a', -1728, 2400, 'b' }, { -1759, 2150, 'a', 1339, 1403, 'b' },
 	{ -380, -136, 'b', 2576, -408, 'a' }, { 1296, -160, 'a', 264, -1280, 'b' }, { -2280, 752, 'b', -312, 208, 'a' } }
 
+// Condition Zero's own navs that name the sites the other way from the table above (2026-12-18's
+// "banana is B"): CZ ships its own navs for the 1.6 inferno and train (the nav pack leaves a named
+// nav alone), and its inferno_cz and aztec_cz navs call the B site BombsiteA too. On Condition Zero
+// the table has the last word on these (cz-pass; on 1.6 the pack's renamed navs agree with it)
+static const CZ_NAV_BACKWARDS[][] = { "de_inferno", "de_train", "de_aztec" }
+
+// The map as the table knows it: Condition Zero's own versions (de_dust2_cz...) by their 1.6 map's
+// name, their sites are where the 1.6 map's are (within 260 units, measured from czero's .bsp files)
+table_map(map[], len)
+{
+	get_mapname(map, len)
+	strtolower(map)
+	new n = strlen(map)
+	if (n > 3 && equal(map[n - 3], "_cz"))
+		map[n - 3] = 0
+}
+
+bool:cz_nav_backwards()
+{
+	new mod[16], map[32]
+	get_modname(mod, charsmax(mod))
+	if (!equali(mod, "czero"))
+		return false
+	table_map(map, charsmax(map))
+	for (new i = 0; i < sizeof CZ_NAV_BACKWARDS; i++)
+		if (equal(map, CZ_NAV_BACKWARDS[i]))
+			return true
+	return false
+}
+
 bool:sites_from_table()
 {
 	new map[32]
-	get_mapname(map, charsmax(map))
-	strtolower(map)
+	table_map(map, charsmax(map))
 	for (new m = 0; m < sizeof SITE_MAPS; m++)
 	{
 		if (!equal(map, SITE_MAPS[m]))
@@ -13960,8 +13989,10 @@ sites_from_brain()
 {
 	if (g_SiteCount < 2)
 		return
-	// (the stock-map table first; a nav with real place names, below, has the last word)
-	sites_from_table()
+	// (the stock-map table first; a nav with real place names, below, has the last word - except
+	// Condition Zero's own backwards ones)
+	if (sites_from_table() && cz_nav_backwards())
+		return
 	if (!cvar_exists("ls_sites"))
 		return
 	new raw[128]

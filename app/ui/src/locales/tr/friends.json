@@ -91,8 +91,8 @@
     "mac": "Bir arkadaşın ilk kez girdiğinde Mac'in oyun (CrossOver) için gelen bağlantılara izin verilip verilmeyeceğini sorabilir: \"İzin Ver\"e tıkla.",
     "windows": "İlk seferde Windows oyunun güvenlik duvarından geçmesine izin verilip verilmeyeceğini sorabilir: özel ağlarda izin ver. Arkadaşların hâlâ göremiyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: \"Ayarlar > Ağ ve internet\" altında Wi-Fi ağını aç ve \"Özel ağ\" seçeneğini seç.",
     "join": "Arkadaşlar LAN sekmesinden girer",
-    "joinNote": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada.",
-    "joinNoteNamed": "Counter-Strike'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada \"{{name}}\" adıyla."
+    "joinNote": "{{game}}'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada.",
+    "joinNoteNamed": "{{game}}'ta <b>Sunucu Bul</b>'u ve <b>LAN</b> sekmesini aç, sunucun orada \"{{name}}\" adıyla."
   },
   "direct": {
     "open": "Modemde portu aç",
@@ -171,7 +171,7 @@
     "saving": "Kaydediliyor…"
   },
   "vps": {
-    "note": "{{name}}, {{host}} üzerinde çalışıyor, yani arkadaşlar doğrudan ona bağlanır. Kendi Counter-Strike kopyalarına ihtiyaçları var.",
+    "note": "{{name}}, {{host}} üzerinde çalışıyor, yani arkadaşlar doğrudan ona bağlanır. Kendi {{game}} kopyalarına ihtiyaçları var.",
     "canJoin": "Arkadaşlar artık girebilir",
     "startServer": "Sunucuyu başlat, arkadaşlar girebilsin",
     "copyAddress": "Adresi kopyala",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Bunu arkadaşlarına gönder",
   "copyMessage": "Mesajı kopyala",
-  "note": "Kendi Counter-Strike kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
-  "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Kendi Counter-Strike kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "note": "Kendi {{game}} kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
+  "noteServer": "Arkadaşlar şu sunucuya girer: {{name}}. Kendi {{game}} kopyalarına ihtiyaçları var. Nasıl bağlanacaklarını seç.",
   "lanOnly": "Bu sunucu sadece senin ağındakileri içeri alır. Bunu kullanmak için \"Kimler girebilir\" altında \"Adresi olan herkes\" ya da \"Steam'de listelenir\" seçeneğini seç, sonra kaydet.",
   "how": "Arkadaşlar nasıl bağlanır",
   "cantGetIn": "Arkadaşlar giremiyor mu? <link>Neleri kontrol etmeli</link>.",
