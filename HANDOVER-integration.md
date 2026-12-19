@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3: timeout-ui-120 (integration's): the overlay's Timeout said "called" even after the match ended (gm_scrim refuses it
+outside a live match, its chat line only in game) - now refused with the reason (scrim live_now, test a_timeout_only_in_a_live_match).
+Career "you as the caller" while coaching: not a bug - the overlay's button is "Call" then (lets do X, the plan straight), "Suggest" only with a
+bot caller; typed "suggest X" without a bot caller does nothing (gm_tactics: the DO words call it).
 ## Queued for install 3: career-ia-120 **final 68c61bfb2** (off 0e8e37750: the six approved Career IA changes + F-10, F-27, F-28; last commit the fund
 wording; tsc, i18n clean; 27 career-ia/career-r5 specs pass in Chromium; its 8 other failures fail on feat14 without it too). Fund text overlap with
 career-r5b-120: r5b owns the Fund page's "If it hits $0" line (K-15), career-ia the New note, Needs you and Help - read the merged wording together.
