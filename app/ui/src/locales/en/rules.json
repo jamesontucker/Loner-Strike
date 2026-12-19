@@ -137,7 +137,17 @@
     "PBR_Smokegrenade": "A smoke grenade with every spawn",
     "PBR_Vendetta_Enable": "Killed three times by the same player: a Super Marker to get even",
     "PBR_SuperLauncher_Enable": "One random player each round gets the Super Launcher",
-    "pbmoves_maxstamina": "How long a sprint (right-click) lasts"
+    "pbmoves_maxstamina": "How long a sprint (right-click) lasts",
+    "hns_hiders_grenades": "HE grenades each hider spawns with",
+    "hns_hiders_smokegren": "Smoke grenades each hider spawns with",
+    "hns_footsteps": "Whose footsteps make no sound. This wins over the game's own Footsteps for that team",
+    "hns_noslowdown": "On: no speed lost when landing from a jump, so runs and bunnyhops keep their pace",
+    "hns_noboosting": "Standing on someone's head to reach a spot. Not allowed: both players take damage",
+    "hns_nubslash": "Seekers can only stab (right-click) until they lose this many rounds in a row, then they can slash too",
+    "hns_teamchange": "When the hiders and the seekers change sides",
+    "hns_removedoors": "Takes the map's doors out each round, so nobody hides behind one. Kept puts them back from the next round",
+    "hns_removebreakables": "Takes out what can be broken (glass, vents) each round",
+    "hns_lights": "How dark the map is. Darker maps are harder for the seekers, and much harder for seeker bots"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

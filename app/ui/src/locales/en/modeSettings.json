@@ -763,12 +763,91 @@
       "2": "Two"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Hider HE grenades",
+    "options": {
+      "0": "None",
+      "1": "One",
+      "2": "Two"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Hider smoke grenades",
+    "options": {
+      "0": "None",
+      "1": "One",
+      "2": "Two"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Silent footsteps",
+    "options": {
+      "0": "Nobody",
+      "1": "Hiders",
+      "2": "Seekers",
+      "3": "Everyone"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "No landing slowdown",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
   "hns_semiclip": {
     "name": "Walk through players",
     "options": {
       "0": "Off",
       "1": "Teammates",
       "2": "Everyone"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boosting",
+    "options": {
+      "0": "Allowed",
+      "1": "Not on teammates",
+      "2": "Not on anyone"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Seekers' slash",
+    "options": {
+      "0": "After 3 lost rounds",
+      "1": "After 5 lost rounds",
+      "2": "Never"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Teams swap",
+    "options": {
+      "0": "When seekers win",
+      "1": "Every 3 rounds",
+      "2": "Every 5 rounds",
+      "3": "Every 10 rounds"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Map doors",
+    "options": {
+      "0": "Removed",
+      "1": "Kept"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Glass and vents",
+    "options": {
+      "0": "Removed",
+      "1": "Kept"
+    }
+  },
+  "hns_lights": {
+    "name": "Map lighting",
+    "options": {
+      "0": "Normal",
+      "1": "Dim",
+      "2": "Dark"
     }
   },
   "pbr_deathmatch": {
