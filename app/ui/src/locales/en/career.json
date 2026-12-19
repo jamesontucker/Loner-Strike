@@ -2661,7 +2661,7 @@
     "overrule": "Overrule: run it",
     "call": "Call it",
     "sending": "Sending…",
-    "suggested": "Suggested {{plan}} to {{name}}. Watch team chat for the answer.",
+    "suggested": "Suggested {{plan}} to {{name}}. The answer comes in the game's chat.",
     "called": "Called: {{plan}}."
   },
   "why": {

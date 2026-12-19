@@ -2816,6 +2816,13 @@ struct CallReq {
     plan: String,
 }
 
+/// Whether a call from the phone or the overlay reaches a night in your game: one you play, or one
+/// you watch from the side (the Coach calls from the bench: gm_tactics hears the host's calls for
+/// his clan while he spectates it, and gm_scrim gives him his clan's timeout)
+fn calls_in_game(c: &Career) -> bool {
+    c.nights.iter().any(|n| n.state == "playing" && (n.how == "play" || n.how == "watch"))
+}
+
 /// A plan call from the phone or the overlay during your night (role.rs call_line)
 async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<CallReq>) -> Reply {
     if !from_panel(&headers) {
@@ -2828,7 +2835,7 @@ async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         };
         // (co-op: the night is on the hidden server, and the host is one of its players: coop/nights.rs)
         let coop_night = c.nights.iter().any(|n| n.state == "simulating" && n.how == "coop") && coop::nights::running(&c.id).is_some();
-        if !coop_night && !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
+        if !coop_night && !calls_in_game(&c) {
             return err(crate::i18n::Msg::new("career.callInGame", "Calls go to your night while you're playing it.").en());
         }
         let line = match role::call_line(&req.how, &req.plan) {
@@ -4788,6 +4795,19 @@ mod tests {
         finish_night(&mut c, &nn, o);
         let ours: Vec<String> = c.players.iter().filter(|p| p.clan == "own").map(|p| p.id.clone()).collect();
         assert!(c.messages.iter().filter(|m| m.night == "scrim1" && m.chan == "#clan").all(|m| m.who == "*" || ours.contains(&m.who)), "nobody from Basement Heroes");
+    }
+
+    #[test]
+    fn calls_reach_a_night_you_play_or_watch() {
+        // (K-01: the Coach watches from the side and calls; a bots night on the hidden server isn't in your game)
+        let mut c = new_career("c-call", "cstrike", 1);
+        assert!(!calls_in_game(&c), "nothing on");
+        for (how, yes) in [("play", true), ("watch", true), ("skip", false)] {
+            let n = c.night_mut("scrim1").unwrap();
+            n.state = "playing".into();
+            n.how = how.into();
+            assert_eq!(calls_in_game(&c), yes, "{how}");
+        }
     }
 
     #[test]

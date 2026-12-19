@@ -388,7 +388,7 @@ function MatchLive({ n, view, setView, openTab }: P) {
         </>
       )}
       {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
-      {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+      {n.state === "playing" && (n.how === "play" || n.how === "watch") && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
       {(n.state === "playing" || n.state === "simulating") && <HalfTimeNotes c={c} n={n} talk={!!view.talk} />}
     </>
   );
