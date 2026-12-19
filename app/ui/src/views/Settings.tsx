@@ -108,8 +108,9 @@ const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes
 // one it hasn't seen yet these rules (the same ones the Game Mode Menu applies).
 const GG = ["gungame", "gungame_team", "gungame_solo"];
 const DM = ["csdm", "csdm_ffa"];
+const BR = ["br", "br_duo", "br_squads"];
 const FAMILIES: [string, string[]][] = [
-  ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
+  ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_spawn_delay", ["zombie"]], ["zp_zombie_health_scale", ["zombie"]], ["zp_zombie_speed_scale", ["zombie"]], ["zp_zombie_first_hp", ["zombie"]], ["zp_human_speed", ["zombie"]], ["zp_nvg_give", ["zombie"]], ["zp_human_health", ["zombie"]], ["zp_nem_enabled", ["zombie"]], ["zp_surv_enabled", ["zombie"]], ["zp_sniper_chance", ["zp5"]], ["zp_assassin_enable", ["zp5"]], ["zp_lighting", ["zombie", "zp5"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
   ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["gm_botbuild_", ["basebuilder"]], ["sj_", ["soccerjam"]], ["deathrace_", ["deathrace"]],
 ];
@@ -120,7 +121,6 @@ const NEEDS_FLAG: Record<string, string> = { gm_weapons: "w", gm_gg_order: "g", 
 /** Modes a flagged setting shows in all the same (Racing's respawn after a crash). */
 const FLAG_ALSO: Record<string, string[]> = { mp_forcerespawn: ["race"] };
 /** General settings a mode replaces with its own or forces itself (gamemodes.sma's MODE_REPLACED). */
-const BR = ["br", "br_duo", "br_squads"];
 const REPLACED_IN: Record<string, string[]> = {
   gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM, "paintball"], zp_deathmatch: ["ze"], mp_round_infinite: ["ze", "practice"],
   mp_maxrounds: ["match"], mp_timelimit: ["match"],

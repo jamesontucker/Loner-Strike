@@ -494,6 +494,10 @@ mod tests {
             let r = row(c);
             assert_eq!((r.cat, r.scope, r.values.split(' ').count(), r.labels.split('|').count(), r.values.split(' ').next()), (CAT_MATCH, SC_MODE, n, n, Some(first)), "{c}");
         }
+        // Zombie Plague 4.3's and 5.0's own cvars: only their version's modes (the zp_ family is all three)
+        assert_eq!(family_of("zp_human_health"), Some(vec!["zombie".to_string()]));
+        assert_eq!(family_of("zp_sniper_chance"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_starting_ammo_packs").map(|m| m.len()), Some(3));
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
         assert_eq!(row("gm_gg_order").flag, "g");
