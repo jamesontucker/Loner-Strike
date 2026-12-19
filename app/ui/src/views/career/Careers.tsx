@@ -436,12 +436,13 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
   // (the career file with everything: its size said first; K-27)
   const sizeOf = () => getJson<ExportSize | Fail>(`/api/career/${id}/export/size`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
   const sizeLine = (z: ExportSize) => t("header.exportSize", { total: sizeText(z.total), recordings: sizeText(z.recordings), count: z.files?.recordings ?? 0, pictures: sizeText(z.pictures), site: sizeText(z.site) });
-  const exportCareer = () =>
-    run(`career:export:${s.id}`, async () => {
-      const z = await sizeOf();
-      if (failed(z)) return toast(z.error, true);
-      if (z.fits === false) return toast(t("header.exportTooBig", { total: sizeText(z.total) }), true);
-      if (!(await ask(`${t("header.exportAsk")} ${sizeLine(z)}`, { ok: t("header.exportOk") }))) return;
+  const exportCareer = async () => {
+    // (asked first, with its size; "Making the career file…" only once it's being made)
+    const z = await sizeOf();
+    if (failed(z)) return toast(z.error, true);
+    if (z.fits === false) return toast(t("header.exportTooBig", { total: sizeText(z.total) }), true);
+    if (!(await ask(`${t("header.exportAsk")} ${sizeLine(z)}`, { ok: t("header.exportOk") }))) return;
+    await run(`career:export:${s.id}`, async () => {
       if (ON_THIS_COMPUTER) {
         const r = await postJson<{ ok: true; file: string; size: number } | { cancelled: true } | Fail>(`/api/career/${id}/export/save`).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
         if ("cancelled" in r) return;
@@ -455,6 +456,7 @@ export function CareerMore({ s, view, current, reload, onDeleted, setView, openS
       saveBlob(m.name || `${file || "career"}-${s.season}${s.year}.lscareer`, blob);
       toast(t("header.exportedCareerPhone", { size: sizeText(blob.size) }));
     }, t("header.exporting"));
+  };
   const exportStats = () =>
     run(`career:stats:csv:${s.id}`, async () => {
       const r = await postJson<{ ok: true; folder?: string } | { cancelled: true } | Fail>(`/api/career/${id}/stats/export`, { format: "csv" }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
