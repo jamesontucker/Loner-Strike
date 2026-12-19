@@ -228,6 +228,29 @@ pub struct People {
     /// [hobbies], as written (None: the file has none, and the game uses Loner-Strike's 16)
     #[serde(default)]
     pub hobbies: Option<Vec<Hobby>>,
+    /// [sex]: a man or a woman chosen for anyone with a name (Bot people > Names' Man or woman); a
+    /// name without one is automatic ([names], then the Men and women slider). A named bot's own
+    /// `sex` comes first.
+    #[serde(default)]
+    pub sexes: Vec<NameSex>,
+}
+
+/// A [sex] line: "name|man" or "name|woman"
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NameSex {
+    pub name: String,
+    /// "man" or "woman"
+    pub sex: String,
+}
+
+/// "man" / "woman" (and m / f, any case) as the file writes them; None for anything else
+pub fn sex_word(w: &str) -> Option<&'static str> {
+    match w.trim().to_ascii_lowercase().as_str() {
+        "man" | "m" => Some("man"),
+        "woman" | "f" => Some("woman"),
+        _ => None,
+    }
 }
 
 /// A [people] line: "name|archetype|trait=value ... aim= reflexes= aggression= teamwork=". The
@@ -245,6 +268,9 @@ pub struct Fixed {
     pub reflexes: Option<u8>,
     pub aggression: Option<u8>,
     pub teamwork: Option<u8>,
+    /// a man or a woman chosen for them: "man", "woman", or "" (automatic: [sex], [names], then the
+    /// Men and women slider). sex= on the line; an older gm_people skips it.
+    pub sex: String,
     /// words on the line we don't know, kept as they were
     pub other: Vec<String>,
 }
@@ -267,6 +293,9 @@ fn fixed_line(f: &Fixed) -> String {
     // (every part one field on one line, whatever the request or the file had: F7-03; check()
     // refuses what this would change, so a saved file is what the person sees)
     let mut words: Vec<String> = f.traits.iter().map(|p| format!("{}={}", word(&p.key), word(&p.value))).collect();
+    if let Some(sex) = sex_word(&f.sex) {
+        words.push(format!("sex={sex}"));
+    }
     for (k, v) in [("aim", f.aim), ("reflexes", f.reflexes), ("aggression", f.aggression), ("teamwork", f.teamwork)] {
         if let Some(v) = v {
             words.push(format!("{k}={}", v.min(100)));
@@ -300,6 +329,7 @@ fn parse_fixed(t: &str, hobbies: &[String]) -> Option<Fixed> {
             Some(("reflexes", v)) => f.reflexes = num(v),
             Some(("aggression", v)) => f.aggression = num(v),
             Some(("teamwork", v)) => f.teamwork = num(v),
+            Some(("sex", v)) if sex_word(v).is_some() => f.sex = sex_word(v).unwrap_or_default().into(),
             _ => match Pair::parse(w, hobbies) {
                 Some(p) => f.traits.push(p),
                 None => f.other.push(w.to_string()),
@@ -405,7 +435,7 @@ pub fn parse(text: &str) -> Doc {
             d.head.push(line.to_string());
             continue;
         };
-        let known = KNOWN.contains(&s.name.as_str()) || s.name == "people" || s.name == "hobbies";
+        let known = KNOWN.contains(&s.name.as_str()) || s.name == "people" || s.name == "hobbies" || s.name == "sex";
         if !known {
             s.raw.push(line.to_string());
             continue;
@@ -439,6 +469,18 @@ pub fn parse(text: &str) -> Doc {
                 }
             }
             "people" => d.people.fixed.extend(parse_fixed(t, &hob)),
+            "sex" => {
+                // (gm_people read_sex: a later line for a name replaces it; "name|-" takes it out)
+                let (name, word) = t.rsplit_once('|').unwrap_or((t, ""));
+                let name = name.trim();
+                let bare = bare_name(name).to_ascii_lowercase();
+                if !bare.is_empty() {
+                    d.people.sexes.retain(|x| bare_name(&x.name).to_ascii_lowercase() != bare);
+                    if let Some(sex) = sex_word(word) {
+                        d.people.sexes.push(NameSex { name: name.to_string(), sex: sex.into() });
+                    }
+                }
+            }
             "hobbies" => d.people.hobbies.get_or_insert_with(Vec::new).push(parse_hobby(t)),
             _ => {
                 let f: Vec<&str> = t.splitn(5, '|').collect();
@@ -495,6 +537,14 @@ impl Doc {
             let notes = vec!["; Named bots: the same person in every game (Bot people > Named bots). name|kind|traits".to_string()];
             sections.push(Section { name: "people".into(), notes, ..Default::default() });
         }
+        // (the same for [sex], a man or a woman chosen for a name: Bot people > Names)
+        if !people.sexes.is_empty() && !sections.iter().any(|s| s.name == "sex") {
+            if let Some(last) = sections.last_mut() {
+                last.gap = last.gap.max(1);
+            }
+            let notes = vec!["; A man or a woman chosen for a name (Bot people > Names: Man or woman). name|man or name|woman".to_string()];
+            sections.push(Section { name: "sex".into(), notes, ..Default::default() });
+        }
         for s in &sections {
             out.push(format!("[{}]", s.name));
             out.extend(s.notes.iter().cloned());
@@ -502,6 +552,7 @@ impl Doc {
                 "weights" => out.extend(people.weights.iter().map(|w| format!("{}|{}", w.key, w.weights.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(" ")))),
                 "conflicts" => out.extend(people.conflicts.iter().map(|c| format!("{}={} {}={}", c.a.key, c.a.value, c.b.key, c.b.value))),
                 "people" => out.extend(people.fixed.iter().map(fixed_line)),
+                "sex" => out.extend(people.sexes.iter().filter_map(|x| sex_word(&x.sex).map(|w| format!("{}|{w}", crate::datafile::field(&x.name, "\""))))),
                 "hobbies" => out.extend(people.hobbies.iter().flatten().map(hobby_line)),
                 "archetypes" => {
                     let mut group: Option<&str> = None;
@@ -698,6 +749,9 @@ pub fn check(p: &People) -> Vec<Problem> {
         } else if f.arch != "-" && !f.arch.is_empty() && !p.archetypes.iter().any(|a| a.name.eq_ignore_ascii_case(&f.arch)) {
             out.push(problem(&at, format!("{label}: there's no kind of person called {}, so the game rolls one from the name.", f.arch), false));
         }
+        if !f.sex.is_empty() && sex_word(&f.sex).is_none() {
+            out.push(problem(&at, format!("{label}: a man or a woman is \"man\", \"woman\", or nothing (automatic)."), true));
+        }
         if let Some(w) = f.other.iter().find(|w| w.is_empty() || other_word(w) != **w) {
             out.push(problem(&at, format!("{label}: {w:?} can't go on the line (each word is one word, with no bars, quotes or ;)."), true));
         }
@@ -710,8 +764,21 @@ pub fn check(p: &People) -> Vec<Problem> {
             out.push(problem(&at, format!("{label}: too much on one line for the game to read. Take some traits out."), true));
         }
     }
+    if p.sexes.len() > MAX_SEXES {
+        out.push(problem("names", format!("The game reads {MAX_SEXES} names with a man or a woman chosen at most; there are {}.", p.sexes.len()), true));
+    }
+    for x in &p.sexes {
+        if bare_name(&x.name).trim().is_empty() || x.name.len() >= 32 || x.name.contains('"') || x.name.chars().any(char::is_control) {
+            out.push(problem("names", format!("{:?}: a name with a man or a woman chosen is under 32 characters, with no quotes.", x.name), true));
+        } else if sex_word(&x.sex).is_none() {
+            out.push(problem("names", format!("{}: a man or a woman is \"man\" or \"woman\".", x.name), true));
+        }
+    }
     out
 }
+
+/// How many [sex] lines gm_people reads (MAX_SEX)
+pub const MAX_SEXES: usize = 512;
 
 // ---- regular names ----------------------------------------------------------------------
 
@@ -1115,6 +1182,12 @@ fn decide_woman(hints: &[(String, bool)], pct: i32, name: &str) -> bool {
     (name_seed(&bare) ^ 0x6A09E667) % 100 < pct
 }
 
+/// The [sex] line for a name (gm_people sex_index: the bare name, any case): "man" or "woman"
+pub fn chosen_sex<'a>(p: &'a People, name: &str) -> Option<&'a str> {
+    let bare = bare_name(name);
+    p.sexes.iter().rev().find(|x| bare_name(&x.name).eq_ignore_ascii_case(&bare)).and_then(|x| sex_word(&x.sex))
+}
+
 /// Who a name is in a plain lobby and whether it's a woman (gm_people person): (archetype index,
 /// traits, hobbies: places in known_hobbies, woman). `hints`: people.ini's [names] (name_hints);
 /// `pct`: the share of women (gm_women, percent).
@@ -1177,7 +1250,10 @@ pub fn who_is(p: &People, hints: &[(String, bool)], pct: u32, name: &str) -> Opt
     }
     // a man or a woman: the name and the share only (the hobbies have no say, nor the other way round)
     let ids: Vec<String> = ht.hobbies.iter().map(|h| h.id.clone()).collect();
-    let woman = decide_woman(hints, pct, name);
+    let woman = match fix.and_then(|f| sex_word(&f.sex)) {
+        Some(w) => w == "woman",
+        None => chosen_sex(p, name).map(|w| w == "woman").unwrap_or_else(|| decide_woman(hints, pct, name)),
+    };
     // a clan tag: in a clan, most of the time; no tag: not a clan player
     if r.fixed[a][7] < 0 {
         // (the bare name as the plugin has it here, "#2" and all: "(1)Dave" counts as tagged there too)
@@ -2361,7 +2437,7 @@ mod tests {
         assert!(doc.people.fixed.is_empty());
         assert!(!doc.write(&doc.people).lines().any(|l| l.trim() == "[people]"));
         let mut p = doc.people.clone();
-        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, other: vec![] });
+        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), other: vec![] });
         p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
         let out = doc.write(&p);
         assert!(out.contains("[people]\n; Named bots"), "{out}");
@@ -2388,6 +2464,48 @@ mod tests {
         assert!(check(&q).iter().any(|x| x.error && x.at == "fixed:0"));
         q.fixed = (0..=MAX_PEOPLE).map(|i| Fixed { name: format!("n{i}"), arch: "-".into(), ..Default::default() }).collect();
         assert!(check(&q).iter().any(|x| x.error && x.text.contains("at most")));
+    }
+
+    /// Man or woman (Named bots' sex=, Names' [sex]): read, written back as read, an older file
+    /// without them unchanged, and who_is goes by the choice ahead of [names] and the share
+    #[test]
+    fn a_man_or_a_woman_chosen_is_kept_and_wins() {
+        let text = real("people.ini");
+        let doc = parse(&text);
+        assert!(doc.people.sexes.is_empty() && !doc.write(&doc.people).contains("[sex]"), "an older file gets no [sex]");
+        assert_eq!(doc.write(&doc.people), text);
+        let hints = name_hints(&doc);
+        let mut p = doc.people.clone();
+        p.fixed.push(Fixed { name: "[bH]Anna".into(), arch: "-".into(), sex: "man".into(), aim: Some(70), ..Default::default() });
+        p.fixed.push(Fixed { name: "Zorblax".into(), arch: "-".into(), ..Default::default() });
+        p.sexes.push(NameSex { name: "Dave".into(), sex: "woman".into() });
+        p.sexes.push(NameSex { name: "GG|Quux".into(), sex: "man".into() });
+        let out = doc.write(&p);
+        assert!(out.contains("[bH]Anna|-|sex=man aim=70\n") && out.contains("\nZorblax|-|\n"), "{out}");
+        assert!(out.contains("\n[sex]\n; A man or a woman") && out.contains("\nDave|woman\nGG|Quux|man\n"), "{out}");
+        let back = parse(&out);
+        assert_eq!((back.people.fixed.clone(), back.people.sexes.clone()), (p.fixed.clone(), p.sexes.clone()));
+        assert_eq!(back.write(&back.people), out);
+        assert!(check(&p).iter().all(|x| !x.error), "{:?}", check(&p));
+        // the choice, at both ends of the slider and over a name that says otherwise; automatic as before
+        for pct in [0, 100] {
+            let w = |n: &str| who_is(&p, &hints, pct, n).unwrap().3;
+            assert!(!w("[bH]Anna") && w("dave") && w("[x] Dave") && !w("GG|Quux"), "{pct}");
+            assert_eq!(w("Zorblax"), pct == 100);
+            assert_eq!(w("Maria"), pct > 0, "an unchosen Maria: [names]");
+        }
+        // older words: m / f read; a later [sex] line replaces, name|- takes it out; sex=maybe kept as it was
+        let older = out.replace("Dave|woman\n", "Dave|f\nGone|woman\nGone|-\nDave|M\n").replace("Zorblax|-|", "Zorblax|-|sex=maybe");
+        let o = parse(&older);
+        assert_eq!(o.people.sexes.iter().map(|x| (x.name.as_str(), x.sex.as_str())).collect::<Vec<_>>(), vec![("Dave", "man"), ("GG|Quux", "man")]);
+        let z = o.people.fixed.iter().find(|f| f.name == "Zorblax").unwrap();
+        assert!(z.sex.is_empty() && z.other == vec!["sex=maybe".to_string()]);
+        // checks: a bad word or name is refused
+        let mut q = p.clone();
+        q.fixed[0].sex = "robot".into();
+        q.sexes.push(NameSex { name: "Bob\"".into(), sex: "man".into() });
+        let errs: Vec<_> = check(&q).into_iter().filter(|x| x.error).collect();
+        assert!(errs.iter().any(|x| x.at.starts_with("fixed:")) && errs.iter().any(|x| x.at == "names"), "{errs:?}");
     }
 
     /// F7-03: a named bot's kind and unknown words with a line break, a bar, a space or a quote are

@@ -139,3 +139,6 @@
 .pp-hob-uses p { margin: 6px 0 0; }
 .pp-hob-mine { margin-top: 4px; }
 .pp-hob-remove-actions { gap: 8px; flex-wrap: wrap; }
+/* Man or woman: a small pick on each name's row, and the help line under it in a named bot's form */
+.pp-sex { flex: none; max-width: 14ch; }
+.pp-named-help { font-size: 13px; }

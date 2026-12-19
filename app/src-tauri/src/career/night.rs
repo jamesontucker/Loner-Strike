@@ -222,7 +222,7 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
             p.stats.teamwork = (p.stats.teamwork as i32 + t).clamp(0, 100) as u8;
         }
         let p = &p;
-        let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=")).map(String::from).collect();
+        let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=") && !t.starts_with("sex=")).map(String::from).collect();
         traits.push(format!("temper={}", temper(p.stats.nerve)));
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)
         let style = p.traits.split_whitespace().find_map(|t| t.strip_prefix("style=")).unwrap_or(style_for(&p.pos)).to_string();
@@ -237,8 +237,11 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         let region = if region.is_empty() { String::new() } else { format!(" region={region}") };
         let arch = word(&p.arch);
         let arch = if arch.is_empty() { "-" } else { &arch };
+        // (a man or a woman, as the career has them: in-game voice, chat and AI Conversation follow
+        // it, as the texts' he or she do; gm_people puts it ahead of the name and gm_women)
+        let sex = if super::people::gender(p) == "f" { "woman" } else { "man" };
         out.push(format!(
-            "{}|{}|{}{} aim={} reflexes={} aggression={} teamwork={}",
+            "{}|{}|{}{} sex={sex} aim={} reflexes={} aggression={} teamwork={}",
             // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
             // with a bar in it, "bH|Leek", as the fields before the last two)
             super::clan::game_name(c, p),
@@ -650,7 +653,9 @@ mod tests {
 
     #[test]
     fn files_for_a_night() {
-        let c = career();
+        let mut c = career();
+        // (as a new career has them: the written people as written, Celery a woman)
+        super::super::people::assign_genders(&mut c);
         let n = c.night("scrim1").unwrap();
         let [home, away] = lineup(&c, n);
         // four of yours (the bench sits out, you take a place) and their five
@@ -670,8 +675,8 @@ mod tests {
         assert!(db.contains("\r\nCareer \"[bH]Nap\"\r\n\tSkill = 97\r\n\tAggression = 45\r\n\tTeamwork = 58\r\n\tWeaponPreference = awp\r\n\tWeaponPreference = scout\r\n"), "{db}");
         assert_eq!(db.matches("\r\nEnd\r\n").count(), 11, "Default, the template and nine players");
         let people = people_ini(&c, &all);
-        assert!(people.contains("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
-        assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us aim=62"), "{people}");
+        assert!(people.contains("\r\n[bH]Leek|-|talk=chatty humor=goofy age=teen hobby=music temper=tilty style=rusher region=us sex=man aim=78 reflexes=74 aggression=82 teamwork=52\r\n"), "{people}");
+        assert!(people.contains("\r\n[bH]Celery|helpful_vet|warmth=warm age=adult hobby=work temper=chill style=nader region=us sex=woman aim=62"), "{people}");
         // a style in the traits wins over the position's
         assert!(people.contains("\r\n[bH]Squishy|-|warmth=cold talk=quiet age=teen temper=normal style=lurker"), "{people}");
     }

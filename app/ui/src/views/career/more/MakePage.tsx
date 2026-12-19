@@ -6,8 +6,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { getJsonAt, postJson, useActions } from "../../../api";
-import { useT } from "../../../i18n";
-import { BusyButton, useToast } from "../../../ui";
+import { tr, useT } from "../../../i18n";
+import { BusyButton, SexPick, useToast } from "../../../ui";
 import { FilePick, REGIONS, saveFile, SKILLS, useMakePlayer } from "../parts";
 import { failed, type View } from "../types";
 import type { TabProps } from "../tabProps";
@@ -115,8 +115,9 @@ export default function MakePage({ view, setView }: TabProps) {
           </div>
           <div className="mp-f3 mp-mt8">
             <label className="mp-fld" style={{ gridColumn: "span 2" }}><span>{t("make.bio")}</span><input type="text" value={p.bio} maxLength={240} placeholder={t("make.bioPlaceholder")} onChange={(e) => setP({ ...p, bio: e.target.value })} /></label>
-            <label className="mp-fld"><span>{t("make.gender")}</span><select value={p.gender} onChange={(e) => setP({ ...p, gender: e.target.value })}>{["", "m", "f"].map((g) => <option key={g} value={g}>{t(`make.genders.${g || "any"}`)}</option>)}</select></label>
+            <label className="mp-fld" data-make="sex"><span>{tr("common:sexPick.label")}</span><SexPick value={p.gender} onChange={(gender) => setP({ ...p, gender })} /></label>
           </div>
+          <p className="mp-dim mp-mt8 mp-sex-help"><b>{tr("common:sexPick.label")}:</b> {tr("common:sexPick.helpCareer")}</p>
           <div className="mp-budget mp-mt" data-budget>
             <span><b className={over > 0 ? "over" : ""}>{used}</b> <span className="mp-dim">{custom ? t(P("make.usedCustom")) : t(P("make.used"), { cap: b.cap })}</span></span>
             <span className="mp-tag">{custom ? t(P("make.capCustom")) : t(P("make.capTag"), { div: divName(t, c, div), cap: b.cap })}</span>

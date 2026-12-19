@@ -472,3 +472,4 @@ span.career-irc-who { cursor: default; color: var(--bone-dim); }
 .career-stats-export .cse-text { flex: 1 1 320px; min-width: 0; }
 .career-stats-export .cse-actions { gap: 8px; flex-wrap: wrap; }
 .career-stats-export.compact { margin-top: 16px; }
+.career-sex-help { font-size: 13px; margin: 8px 0 0; }

@@ -607,5 +607,6 @@
     "elsewhereKeep": "They keep it: the game always knows Loner-Strike's own hobbies. It just stops giving this one to other bots.",
     "elsewhereLose": "They get another hobby instead. To keep it for them, set How common to 0: then only the people written into it have it.",
     "namesAndMore": "{{list}} and {{n}} more"
-  }
+  },
+  "sexFor": "Man or woman for {{n}}"
 }

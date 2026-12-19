@@ -1,7 +1,7 @@
 // Co-op Career's views (career/coop/mod.rs host_view and friend_view, friend.rs)
 import type { Stats } from "../types";
 
-export type Card = { id: string; name: string; game_name: string; pos: string; gun: string; age: number; region: string; bench: boolean; human: boolean; form: string; mark?: string; stats?: Stats; morale?: number; bio?: string | null; drift?: Record<string, number> | null; awards?: unknown; memories?: { key: string; args: Record<string, unknown>; count: number }[] };
+export type Card = { id: string; name: string; game_name: string; pos: string; gun: string; age: number; region: string; bench: boolean; human: boolean; form: string; mark?: string; stats?: Stats; morale?: number; bio?: string | null; /** a man or a woman chosen when it was made ("m" / "f"; "" or absent: the career's mix) */ gender?: string; drift?: Record<string, number> | null; awards?: unknown; memories?: { key: string; args: Record<string, unknown>; count: number }[] };
 export type Friend = { id: string; name: string; steam: boolean; player: Card | null; seen: number | null; online: boolean; officer: boolean; version: string; added: string; ready: string | null; avail?: Record<string, string> | null; measured: { level: number | null; range: number; nights: number } | null };
 export type HostView = {
   on: boolean;

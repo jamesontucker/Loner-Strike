@@ -256,3 +256,4 @@
 .mp-pickup > .mp-hdr { display: none; }
 .mp-customize > summary { cursor: pointer; color: var(--signal); font-weight: 700; }
 .mp-customize[open] > summary { margin-bottom: 10px; }
+.mp-sex-help { font-size: 13px; margin-bottom: 0; }

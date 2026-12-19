@@ -7,13 +7,19 @@ export type Pair = { key: string; value: string };
 export type Arch = { name: string; weight: number; letter: string; style: string; fixed: Pair[]; group: string };
 export type Weight = { trait: string; weights: number[] };
 export type Conflict = { a: Pair; b: Pair };
-/** A named bot ([people]): the same person in every game. null: worked out as for anyone. */
-export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; other: string[] };
+/** A named bot ([people]): the same person in every game. null: worked out as for anyone. sex: a man or
+ *  a woman chosen for them ("man" / "woman"; "" or absent: automatic). */
+export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | null; reflexes: number | null; aggression: number | null; teamwork: number | null; sex?: string; other: string[] };
+/** people.ini [sex]: a man or a woman chosen for any bot with that name (Bot people > Names) */
+export type NameSex = { name: string; sex: string };
 /** A hobby ([hobbies]): its id and how common (0-100, 10 usual). Hobbies are anyone's: they
  *  never decide who is a woman (gm_women and [names] do). */
 export type Hobby = { id: string; weight: number };
 /** hobbies: people.ini's [hobbies]; null/absent: the file has none and the game uses Loner-Strike's 16 */
-export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[]; hobbies?: Hobby[] | null };
+export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[]; hobbies?: Hobby[] | null; sexes?: NameSex[] };
+/** "man" / "woman" as the file has them <-> SexPick's "m" / "f" ("" automatic) */
+export const sexPickOf = (sex?: string) => (sex === "woman" ? "f" : sex === "man" ? "m" : "");
+export const sexOfPick = (v: string) => (v === "f" ? "woman" : v === "m" ? "man" : "");
 export type Problem = { where: string; text: string; error: boolean };
 export type Catalog = { traits: { key: string; values: string[] }[]; hobbies: string[]; builtinHobbies?: Hobby[]; letters: { letter: string; desc: string }[] };
 export type Regular = { profile: string; name: string };

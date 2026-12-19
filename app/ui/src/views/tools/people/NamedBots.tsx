@@ -6,10 +6,10 @@
 // Changes go into the editor like the other tabs: Save writes them.
 
 import { useMemo, useState } from "react";
-import { BusyButton, Info, useConfirm, useToast } from "../../../ui";
+import { BusyButton, Info, SexPick, useConfirm, useToast } from "../../../ui";
 import { Empty } from "../common";
 import { serverText, tr, type Vars } from "../../../i18n";
-import { previewBotProfile, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
+import { previewBotProfile, sexOfPick, sexPickOf, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
 import { archLabel, word } from "./words";
 
 const tx = (k: string, v?: Vars) => tr(`named.${k}`, v, "people");
@@ -44,6 +44,11 @@ function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; a
             <option key={a} value={a}>{archLabel(a)}</option>
           ))}
         </select>
+      </label>
+      <label className="pp-named-field" data-named="sex">
+        <span>{tr("common:sexPick.label")}</span>
+        <SexPick value={sexPickOf(f.sex)} onChange={(v) => onChange({ ...f, sex: sexOfPick(v) })} />
+        <span className="muted pp-named-help">{tr("common:sexPick.helpBots")}</span>
       </label>
       <label className="pp-named-field">
         <span>{tx("style")}</span>
@@ -258,7 +263,8 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
     if (mode === "only" && !(await ask(tx("onlyAsk", { n: names.length, m: bots.length }), { ok: tx("onlyOk"), danger: true }))) return;
     const replaced = new Set(bots.filter((b) => b.status === "named").map((b) => bare(b.name)));
     const kept = fixed.filter((f) => !replaced.has(bare(f.name)));
-    setFixed([...kept, ...bots.map((b) => b.fixed)]);
+    // (a named bot brought in again keeps the man or woman chosen for it)
+    setFixed([...kept, ...bots.map((b) => (b.was?.sex ? { ...b.fixed, sex: b.was.sex } : b.fixed))]);
     if (mode !== "none") onNames(bots.map((b) => b.name), mode === "only");
     setPreview(null);
     toast(tx("brought", { n: bots.length }));
@@ -266,7 +272,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
   const add = () => {
     const n = newName.trim();
     if (!n || fixed.some((f) => bare(f.name) === bare(n))) return;
-    setFixed([...fixed, { name: n, arch: "-", traits: [], aim: null, reflexes: null, aggression: null, teamwork: null, other: [] }]);
+    setFixed([...fixed, { name: n, arch: "-", traits: [], aim: null, reflexes: null, aggression: null, teamwork: null, sex: "", other: [] }]);
     setSel(fixed.length);
     setNewName("");
   };
@@ -305,6 +311,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
                     <strong className="pp-name-text">{f.name}</strong>
                     <span className="muted pp-who">
                       {f.arch !== "-" ? archLabel(f.arch) : tx("kindFromNameShort")}
+                      {sexPickOf(f.sex) && ` · ${tr(sexPickOf(f.sex) === "f" ? "common:sexPick.woman" : "common:sexPick.man")}`}
                       {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: tx(`level.${levelOf(f.aim)}`) })}`}
                       {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
                       {style && ` · ${word(style)}`}

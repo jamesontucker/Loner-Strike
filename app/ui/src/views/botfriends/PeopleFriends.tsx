@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useActions } from "../../api";
 import { serverText, tr, useT } from "../../i18n";
-import { BusyButton, Info, useConfirm, useToast } from "../../ui";
+import { BusyButton, Info, SexPick, useConfirm, useToast } from "../../ui";
 import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS, useBotFriends, useFriendsPost, when, type BotFriend, type Card } from "./api";
 import { archLabel, TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
@@ -48,6 +48,11 @@ function FriendCard({ f }: { f: BotFriend }) {
       const r = await post("update", { id: f.id, mic });
       if (failed(r)) toast(r.error, true);
     }, t("row.saving"));
+  const setGender = (gender: string) =>
+    run(`botfriends:gender:${f.id}`, async () => {
+      const r = await post("update", { id: f.id, gender });
+      if (failed(r)) toast(r.error, true);
+    }, t("row.saving"));
   const doExport = () =>
     run(`botfriends:export:${f.id}`, async () => {
       const r = await exportCard(f.id);
@@ -67,6 +72,17 @@ function FriendCard({ f }: { f: BotFriend }) {
       <p className="muted">{h.games ? t("people.history", { games: h.games, when: when(h.last) }) : t("people.historyNone")}</p>
       {/* (what this friend remembers about you, opened here: Bots › Memory has every bot's) */}
       <RemembersYou name={f.card.name} />
+      <label className="muted bf-mic" data-friend="sex">
+        {tr("common:sexPick.label")} <Info text={tr("common:sexPick.helpFriend")} />{" "}
+        <SexPick value={f.card.gender ?? ""} disabled={busy(`botfriends:gender:${f.id}`)} onChange={(v) => setGender(v)} />
+        {busy(`botfriends:gender:${f.id}`) && (
+          <>
+            {" "}
+            <span className="spinner" aria-hidden="true" />
+            {t("row.saving")}
+          </>
+        )}
+      </label>
       {f.micHabit && (
         <label className="muted bf-mic" data-mic>
           {t("people.mic")} <Info text={t("people.micInfo")} />{" "}
@@ -108,13 +124,14 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
   const [traits, setTraits] = useState<Record<string, string>>({});
   const [pos, setPos] = useState("entry");
   const [gun, setGun] = useState("ak47");
+  const [gender, setGender] = useState("");
   const [stats, setStats] = useState({ aim: 68, reflexes: 68, nerve: 68, teamwork: 68, utility: 68, aggression: 50 });
   const used = SKILLS.reduce((n, k) => n + stats[k], 0);
   const left = BUDGET - used;
   const ok = name.trim().length >= 2 && left >= 0;
   const traitList = (catalog?.traits ?? []).filter((x) => FORM_TRAITS.includes(x.key));
   const card = (): Card => ({
-    format: "lsplayer", version: 1, name: name.trim(), country: "", age: 20, pos, gun, bio: "", pitch: 100, gender: "", arch,
+    format: "lsplayer", version: 1, name: name.trim(), country: "", age: 20, pos, gun, bio: "", pitch: 100, gender, arch,
     traits: Object.entries(traits).filter(([, v]) => v).map(([k, v]) => `${k}=${v}`).join(" "),
     stats,
   });
@@ -151,7 +168,11 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
         <label><span>{t("make.gun")}</span>
           <select aria-label={t("make.gun")} value={gun} onChange={(e) => setGun(e.target.value)}>{GUNS.map((g) => <option key={g} value={g}>{g}</option>)}</select>
         </label>
+        <label data-make="sex"><span>{tr("common:sexPick.label")}</span>
+          <SexPick value={gender} onChange={setGender} />
+        </label>
       </div>
+      <p className="muted bf-sex-help"><b>{tr("common:sexPick.label")}:</b> {tr("common:sexPick.helpFriend")}</p>
       {kind === "real" && <p className="bf-rule" role="note">{t("make.realRule")}</p>}
       {traitList.length > 0 && (
         <fieldset className="bf-make-traits" style={{ border: 0, padding: 0, margin: 0 }}>

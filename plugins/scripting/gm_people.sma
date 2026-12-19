@@ -46,8 +46,10 @@
 	without one, Loner-Strike's own 16. Bots keep the hobbies their names gave them before 2.0
 	(hobby_from). Loner-Strike's own 16 stay known (not rolled) when a [hobbies] list leaves them
 	out, so Career's written players and bot friends into one keep it. Hobbies aren't for men or
-	women: whether a bot is a woman is its name's own number against gm_women (or a name that says
-	so, [names]), and its hobbies are rolled without regard to it. (A third field an older
+	women: whether a bot is a woman is a choice made for it (a [people] line's sex=man / sex=woman,
+	else a "name|man" / "name|woman" line in people.ini's [sex]: Bot people's Man or woman), else a
+	name that says so ([names]), else its name's own number against gm_women; its hobbies are
+	rolled without regard to it. (A third field an older
 	[hobbies] line has, "man" / "woman" / "-", is skipped.) What bots call a hobby in chat
 	({hobby}) is [_hobby] in the bot chat files.
 	Console: gm_people <name or #userid> shows who a bot is (", fixed" for a [people] one);
@@ -130,6 +132,8 @@ new g_Weights[T_COUNT][MAX_VALUES], g_WeightCount[T_COUNT]
 // a BotProfile.db import: up to 440), bot friends (32) and a Career night's players share them
 #define MAX_FIXED 512
 new g_FixName[MAX_FIXED][32], g_FixArch[MAX_FIXED][32], g_FixTrait[MAX_FIXED][T_COUNT], g_FixHobby[MAX_FIXED][2], g_FixCount
+// a man or a woman, as chosen for them (sex=man / sex=woman: 0 / 1; -1: decided as for anyone)
+new g_FixSex[MAX_FIXED]
 // a Career player's aim and reflexes, 0-100 (-1 none): gm_humanbots plays them by these
 new g_FixAim[MAX_FIXED], g_FixReflex[MAX_FIXED]
 // ... and the aggression and teamwork the bot brain plays them by, 0-100 (-1: from the traits)
@@ -164,6 +168,10 @@ new g_pMood, g_pWomen
 // first word of a name, or any word of it, matched whole and without case
 #define MAX_HINTS 512
 new g_Hint[MAX_HINTS][12], g_HintWoman[MAX_HINTS], g_HintCount
+// people.ini's [sex]: "name|man" / "name|woman", a man or a woman chosen for anyone with that name
+// (Bot people > Names); the bare name, any case. A [people] line's own sex= comes first
+#define MAX_SEX 512
+new g_SexName[MAX_SEX][32], bool:g_SexWoman[MAX_SEX], g_SexCount
 new g_MapMood = -1                   // the lobby mood people are worked out in this map
 new g_Alias[33][32]                  // who they really are while called something else ("Player")
 new g_Arch[33], g_Trait[33][T_COUNT], g_Hobby[33][2]
@@ -430,7 +438,7 @@ public cmd_reload()
 
 load_people()
 {
-	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = g_HintCount = 0
+	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = g_HintCount = g_SexCount = 0
 	for (new t = 0; t < T_COUNT; t++)
 		g_WeightCount[t] = 0
 	new path[160]
@@ -486,6 +494,8 @@ bool:read_people_file(const path[], bool:peopleOnly)
 			read_weights(line)
 		else if (equal(section, "names"))
 			read_hints(line)
+		else if (equal(section, "sex"))
+			read_sex(line)
 	}
 	fclose(f)
 	return true
@@ -536,9 +546,17 @@ read_fixed(const line[])
 		g_FixTrait[f][t] = -1
 	g_FixHobby[f][0] = g_FixHobby[f][1] = -1
 	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = -1
+	g_FixSex[f] = -1
 	new tok[32], p
 	while (next_word(fixed, p, tok, charsmax(tok)))
 	{
+		// sex=man / sex=woman: chosen for them (Named bots' Man or woman; a Career player's, a bot
+		// friend's), ahead of [sex], [names] and gm_women. Not a trait (an older plugin skips it)
+		if (equal(tok, "sex=", 4))
+		{
+			g_FixSex[f] = sex_word(tok[4])
+			continue
+		}
 		if (equal(tok, "aggression=", 11))
 		{
 			g_FixAggr[f] = clamp(str_to_num(tok[11]), 0, 100)
@@ -587,6 +605,65 @@ arch_index(const name[])
 	for (new a = 0; a < g_ArchCount; a++)
 		if (equali(g_ArchName[a], name))
 			return a
+	return -1
+}
+
+// "man" / "woman" (or m / f): 0 / 1; anything else -1
+sex_word(const w[])
+{
+	if (equali(w, "woman") || equali(w, "f"))
+		return 1
+	if (equali(w, "man") || equali(w, "m"))
+		return 0
+	return -1
+}
+
+// [sex] "name|man" or "name|woman" (a later line for the same name replaces it; "name|-" takes it out).
+// The word is after the last bar, so a name can hold one ("GG|Anna|woman")
+read_sex(const line[])
+{
+	new name[40], word[16], bar = -1
+	for (new i = 0; line[i]; i++)
+		if (line[i] == '|')
+			bar = i
+	if (bar < 0)
+		return
+	copy(name, min(bar, charsmax(name)), line)
+	copy(word, charsmax(word), line[bar + 1])
+	trim(name)
+	trim(word)
+	new bare[32]
+	bare_name(name, bare, charsmax(bare))
+	if (!bare[0])
+		return
+	new s = sex_index(bare), w = sex_word(word)
+	if (w < 0)
+	{
+		// (gone: the last one takes its place)
+		if (s >= 0)
+		{
+			g_SexCount--
+			copy(g_SexName[s], charsmax(g_SexName[]), g_SexName[g_SexCount])
+			g_SexWoman[s] = g_SexWoman[g_SexCount]
+		}
+		return
+	}
+	if (s < 0)
+	{
+		if (g_SexCount >= MAX_SEX)
+			return
+		s = g_SexCount++
+	}
+	copy(g_SexName[s], charsmax(g_SexName[]), bare)
+	g_SexWoman[s] = w == 1
+}
+
+// The [sex] line for a bare name, any case (-1: none)
+sex_index(const bare[])
+{
+	for (new s = 0; s < g_SexCount; s++)
+		if (equali(g_SexName[s], bare))
+			return s
 	return -1
 }
 
@@ -639,14 +716,21 @@ name_hint(const bare[])
 	return -1
 }
 
-// Whether this bot is a woman: a name that says so (people.ini [names]), else her name's own number
-// against the share of women (gm_women). Hobbies have no say, and a bot's hobbies are rolled without
-// regard to it. The number comes from the name alone, so a bot is the same every game, and moving the
-// slider up only ever makes more of them women (never swaps who is who)
-bool:decide_woman(const name[], pct)
+// Whether this bot is a woman: what was chosen for it (its [people] entry `fix`'s sex=, else a [sex]
+// line for its name), else a name that says so (people.ini [names]), else her name's own number
+// against the share of women (gm_women). A choice wins over the share, even at 0 or 100. Hobbies
+// have no say, and a bot's hobbies are rolled without regard to it. The number comes from the name
+// alone, so a bot is the same every game, and moving the slider up only ever makes more of them
+// women (never swaps who is who)
+bool:decide_woman(const name[], pct, fix = -1)
 {
+	if (fix >= 0 && g_FixSex[fix] >= 0)
+		return g_FixSex[fix] == 1
 	new bare[32]
 	bare_name(name, bare, charsmax(bare))
+	new s = sex_index(bare)
+	if (s >= 0)
+		return g_SexWoman[s]
 	strtolower(bare)
 	new hint = name_hint(bare)
 	if (hint >= 0)
@@ -1210,8 +1294,9 @@ bool:person(id)
 	if (g_Hobby[id][1] == g_Hobby[id][0])
 		g_Hobby[id][1] = hobby_other(seed, g_Hobby[id][0])
 	person_rest(id, a, rnd, mood, style, name, bare, seed)
-	// a man or a woman: the name and gm_women only (the hobbies have no say, nor the other way round)
-	g_Woman[id] = decide_woman(name, pct)
+	// a man or a woman: as chosen for them, else the name and gm_women (the hobbies have no say, nor
+	// the other way round)
+	g_Woman[id] = decide_woman(name, pct, fix)
 	if (fix >= 0)
 	{
 		for (new t = 0; t < T_COUNT; t++)
@@ -2225,6 +2310,25 @@ public cmd_selftest()
 	st_file("_st_people_one.ini", "[hobbies]^nskate|10^nother|0^n", path, charsmax(path))
 	load_hobbies(path)
 	st_check(g_HobbyCount == 16 && !g_HobbyCustom && st_index("skate") < 0, "one hobby only: the built-in 16 instead")
+	delete_file(path)
+
+	// 5. a man or a woman chosen for someone: a [people] line's sex= first, then [sex], then [names],
+	// then the share; an older line or file without them is as before
+	st_file("_st_people_sex.ini", "[names]^nman|dave^nwoman|anna^n[sex]^nDave|woman^nGG|Quuy|woman^nZorblax|man^nQuux|woman^nGone|woman^nGone|-^nBad|maybe^n[people]^n[bH]Anna|-|sex=man style=awper^nMax|-|sex=woman^nOld|-|style=rusher^nDave|-|sex=man^n", path, charsmax(path))
+	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = g_HintCount = g_SexCount = 0
+	read_people_file(path, false)
+	new fAnna = fixed_index("Anna"), fMax = fixed_index("max"), fOld = fixed_index("Old"), fDave = fixed_index("Dave")
+	st_check(fAnna >= 0 && g_FixSex[fAnna] == 0 && g_FixTrait[fAnna][T_STYLE] >= 0 && fMax >= 0 && g_FixSex[fMax] == 1 && fOld >= 0 && g_FixSex[fOld] == -1, "sex=: read on a [people] line, not a trait; a line without it is automatic")
+	st_check(g_SexCount == 4 && sex_index("dave") >= 0 && sex_index("gg|quuy") >= 0 && sex_index("Gone") < 0 && sex_index("Bad") < 0, fmt("[sex]: read (%d), name|- takes one out, a word it doesn't know is skipped", g_SexCount))
+	new bool:sexOk = true
+	for (new pct = 0; pct <= 100; pct += 100)
+	{
+		// (a choice wins at both ends of the slider and over a name that says otherwise)
+		sexOk = sexOk && !decide_woman("[bH]Anna", pct, fAnna) && decide_woman("Max", pct, fMax) && !decide_woman("Dave", pct, fDave)
+		sexOk = sexOk && decide_woman("Dave", pct) && !decide_woman("[x] zorblax", pct) && decide_woman("Quux", pct)
+	}
+	st_check(sexOk, "chosen: [people] sex= over [sex] over [names], at 0 and at 100 women")
+	st_check(decide_woman("Old", 100, fOld) && !decide_woman("Old", 0, fOld) && decide_woman("Anna", 100) && !decide_woman("Anna", 0) && !decide_woman("Bad", 0) && sex_index("Old") < 0, "automatic: [names] and gm_women as before")
 	delete_file(path)
 
 	// back to the game's own files

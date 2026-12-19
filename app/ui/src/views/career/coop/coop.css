@@ -89,3 +89,4 @@
 .coop-part-friends [data-coop-settings], .coop-part-friends [data-coop-balance], .coop-part-friends [data-coop-stage2] { display: none; }
 .coop-part-rules .coop-table, .coop-part-rules [data-coop-reach], .coop-part-rules [data-coop-invite], .coop-part-rules .coop-remove-note { display: none; }
 .coop-part-rules .coop-table + p { display: none; }
+.coop-sex-help { margin: 6px 0 0; }
