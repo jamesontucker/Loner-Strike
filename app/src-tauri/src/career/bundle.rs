@@ -210,7 +210,8 @@ fn unpack_into(path: &Path, c: &Career, dir: &Path, recs: &Path, written: &mut V
     let mut total: u64 = 0;
     for i in 0..z.len() {
         let mut e = z.by_index(i).map_err(|_| bad())?;
-        let entry = e.name().to_string();
+        // (zip 9: a name that isn't text is no entry the app wrote)
+        let entry = e.name().map(|n| n.to_string()).map_err(|_| bad())?;
         if entry == CAREER {
             continue;
         }
