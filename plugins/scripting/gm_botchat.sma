@@ -14029,7 +14029,18 @@ sites_from_brain()
 			any = true
 		}
 	}
-	// (two sites with one letter: the one the nav didn't name takes the other)
+	// (two sites with one letter: one above the other - nuke - and the brain's count of the nav's names round each is
+	// flat, so both came out "b" (2026-12-19). The nav's own BombsiteA and BombsiteB, height and all, say which is which)
+	new Float:pa[3], Float:pb[3]
+	if (any && g_SiteCount == 2 && g_SiteLetter[0] == g_SiteLetter[1] && TrieGetArray(g_PlaceAt, "a", _:pa, 3) && TrieGetArray(g_PlaceAt, "b", _:pb, 3))
+	{
+		new k = get_distance_f(g_Sites[0], pa) + get_distance_f(g_Sites[1], pb) <= get_distance_f(g_Sites[0], pb) + get_distance_f(g_Sites[1], pa) ? 0 : 1
+		g_SiteLetter[k] = 'a'
+		g_SiteLetter[1 - k] = 'b'
+		g_SiteFixed[0] = g_SiteFixed[1] = true
+		return
+	}
+	// (else the one the nav didn't name takes the other)
 	if (any && g_SiteCount == 2 && g_SiteLetter[0] == g_SiteLetter[1] && named >= 0)
 		g_SiteLetter[1 - named] = g_SiteLetter[named] == 'a' ? 'b' : 'a'
 }
