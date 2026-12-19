@@ -3665,11 +3665,14 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     if n.kind == "scrim" || n.kind == "match" {
         knows::leak(c, n, &o);
     }
+    let week = c.week;
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "done".into();
         nn.result = Some(o.clone());
         nn.so_far = None;
         nn.note.clear();
+        // (the week it was played in: the site's post about it comes after the week moves on; K-47)
+        nn.extra.insert("playedWeek".into(), json!(week));
     }
     c.played = now();
     if n.kind == "match" {

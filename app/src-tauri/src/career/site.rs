@@ -311,7 +311,10 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
     } else {
         "more.site.post.tied"
     };
-    post(c, &by, key, json!({"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": viewers}));
+    // (stamped with the week it was played in, not the week after it: "This week" was last week's; K-47)
+    let week = c.night(&n.id).and_then(|x| x.extra.get("playedWeek")).and_then(|v| v.as_u64()).map_or(c.week, |w| w as u32);
+    let item = json!({"by": by, "key": key, "args": {"us": us, "them": them, "vs": vs, "map": o.map, "star": star, "viewers": viewers}, "when": {"year": c.year, "season": c.season, "week": week}});
+    push(c, &["site", "posts"], item, MAX_POSTS);
     let lab = super::rivalry::label(c, &n.vs);
     if won && !lab.is_empty() && super::events::on(c, "drama") {
         if let Some(t) = c.players.iter().filter(|p| p.clan == n.vs).max_by_key(|p| p.stats.aggression).map(|p| p.id.clone()) {
@@ -357,6 +360,14 @@ mod tests {
         after_night(&mut c, &n, &o);
         let v = view(&c);
         assert_eq!(v["posts"].as_array().unwrap().len(), 1);
+        // (K-47: the post carries the week the night was played in, once the week has moved on)
+        let mut m = n.clone();
+        m.id = "w3".into();
+        c.nights.push(Night { state: "done".into(), ..m.clone() });
+        c.night_mut("w3").unwrap().extra.insert("playedWeek".into(), json!(3));
+        c.week = 4;
+        after_night(&mut c, &m, &o);
+        assert_eq!(view(&c)["posts"].as_array().unwrap().last().unwrap()["when"]["week"], json!(3));
         assert_eq!(v["shouts"][0]["vandal"], json!(true));
         assert_eq!(v["news"][0]["key"], json!("more.news.derby"));
         forum(&mut c, "claim1", "x", "more.forum.claim.0", json!({}));
