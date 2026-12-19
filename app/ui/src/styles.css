@@ -275,6 +275,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strip-actions > .strip-up { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1180px) { .strip-next { display: none; } }
 @media (max-width: 1020px) { .strip-up { display: none; } }
+/* a narrow window: the players and the time left before the mode and the bot count (r5 V-027) */
+.strip-players { display: inline; }
+.strip-players-short { display: none; }
+@media (max-width: 1020px) { .strip-mode, .strip-slots { display: none; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .strip-players-long { display: none; }
+  .strip-players-short { display: inline; }
+  /* the map's name has the thumbnail's room */
+  .strip .strip-thumb { display: none; }
+}
 .strip-next { color: var(--bone-faint); }
 .strip-up { color: var(--bone-faint); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .strip-pill.strip-pill-btn { border: 0; cursor: pointer; font: 600 12px/1.4 var(--text); background: rgba(196,181,80,.18); color: var(--signal); }
@@ -1422,6 +1432,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .quick { flex: none; background: var(--side); box-shadow: inset 0 -1px 0 var(--bevel-lo); }
 .quick-inner { display: flex; gap: 6px; align-items: center; padding: 8px var(--gutter); overflow-x: auto; scrollbar-width: none; }
 .quick-inner .contents { display: contents; }
+.quick-fold { display: none; }
 .quick-inner::-webkit-scrollbar { display: none; }
 .qb { flex: none; border: 0; border-radius: 2px; padding: 5px 10px; background: var(--panel); color: var(--bone-dim); box-shadow: var(--raised); font: 600 13px/1.2 var(--text); white-space: nowrap; cursor: pointer; }
 .qb:hover { color: var(--bone); }
@@ -2070,6 +2081,10 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
      edge, with nothing saying there were more); its menus sit over the page */
   .quick-inner { flex-wrap: wrap; overflow: visible; }
   .qmenu-list { position: fixed; }
+  /* the game's controls fold under one button (QuickBar), so the page starts near the top (r5 V-005) */
+  .quick-fold { display: flex; padding: 6px max(var(--gutter), env(safe-area-inset-right)) 6px max(var(--gutter), env(safe-area-inset-left)); }
+  .quick:not(.unfolded) > .quick-inner { display: none; }
+  .quick.unfolded > .quick-inner { padding-top: 0; }
 }
 
 /* ---- AI Conversation (Bots page) ---------------------------------------------- */

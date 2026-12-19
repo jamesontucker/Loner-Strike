@@ -144,6 +144,7 @@
     "notRunning": "Not running",
     "players_one": "{{n}}/{{max}} player",
     "players_other": "{{n}}/{{max}} players",
+    "playersShort": "{{n}}/{{max}}",
     "bots_one": "({{count}} bot)",
     "bots_other": "({{count}} bots)",
     "left": "{{time}} left",

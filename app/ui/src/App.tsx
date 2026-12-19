@@ -629,12 +629,13 @@ function Shell() {
         <main className="content">
           {/* the app stopped answering: said once, at the top, with a way to try again */}
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
-          <HomeScreenHint />
           <WhatsNew version={app?.version} />
           <AppUpdateBar app={localApp} barHidden={section === "settings"} />
           {/* (not on the servers list: it's about your servers, which show their own updates; on a
               server's page its own notice has its Loner-Strike parts, this bar only its own mods) */}
-          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} serverPage={section === "servers" && !!current} withOthers={!openServer && section !== "servers"} />}
+          {/* (on the phone, only on Settings and Host: it can only say "Update on the computer", and on
+              every page it pushed the page down; r5 V-005) */}
+          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && (ON_THIS_COMPUTER || section === "settings" || section === "servers") && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} serverPage={section === "servers" && !!current} withOthers={!openServer && section !== "servers"} />}
           {state === null ? (
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
@@ -713,6 +714,8 @@ function Shell() {
             </Suspense>
             </PageBoundary>
           )}
+          {/* the phone's home-screen tip: after the page, not above it (r5 V-005); Got it is remembered */}
+          <HomeScreenHint />
         </main>
       </div>
 
@@ -1114,10 +1117,13 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, ga
         <StripThumb key={st.map} map={st.map} />
         <div>
           <button type="button" className="map-name strip-link" title={t("section.maps")} onClick={() => openPage("maps")}>{st.map}</button>
+          {/* (a narrow window drops the mode and the bot count, and a phone says 10/16, so the players and
+              the time left still show: r5 V-027, it trimmed to "Classic · …"; the title has it all) */}
           <div className="strip-meta" title={metaTitle}>
-            {mode} ·{" "}
-            <button type="button" className="strip-link" title={t("section.players")} onClick={() => openPage("players")}>
-              {playersText}
+            <span className="strip-mode">{mode} · </span>
+            <button type="button" className="strip-link strip-players" title={t("section.players")} aria-label={playersText} onClick={() => openPage("players")}>
+              <span className="strip-players-long">{playersText}</span>
+              <span className="strip-players-short" aria-hidden="true">{t("strip.playersShort", { n: st.humans + st.bots, max: st.maxplayers })}</span>
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}
