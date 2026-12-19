@@ -29,16 +29,17 @@ pub const SLOPE: f32 = 21.3;
 pub const T_EDGE: f32 = 0.27;
 /// How much a five's average utility leans a round: its log-odds go up this much per point of the
 /// gap (K-12: Utility counts in Quick and Light too, as it does in a real night through the brain).
-/// Bench (ls-120util, de_dust2, both sides on the era book every round, $16000, same five at skill
-/// 70 rated 10 or 90): a T five rated 90 against CT rated 10 won 33 of 40 rounds, rated 10 against
-/// 90 28 of 40 - log-odds 1.55 against 0.85, 0.0044 a point of utility gap. Halved: that bench buys
-/// every grenade every round and plays a plan every round, a Career night has an economy and plans
-/// some rounds. So about a tenth of a strength point (0.0022 / (0.49 / SLOPE)) a utility point - a
-/// fifth of teamwork's weight: a 40-point gap (50 against 90) is about 2 points of round win rate
-pub const UTIL_LOGIT: f32 = 0.0022;
+/// Bench (ls-120util, de_dust2, both sides on the era book every round, $16000, the same fives at
+/// skill 70 rated 10 or 90, two builds): a T five rated 90 against CT rated 10 won 65 of 80 rounds,
+/// rated 10 against 90 60 of 80 - log-odds 1.47 against 1.10, 0.0023 a point of utility gap (noisy:
+/// one pair of runs gave 33 against 28 of 40, the other 32 and 32). Halved: that bench buys every
+/// grenade every round, a Career night has an economy. So about a twentieth of a strength point
+/// (0.0012 / (0.49 / SLOPE)) a utility point - a quarter of teamwork's weight; 90 against 10 between
+/// equal fives is about 2 points of round win rate, a 40-point gap about 1
+pub const UTIL_LOGIT: f32 = 0.0012;
 /// Where the numbers come from. The side edge is measured; the strength slope and weights are
 /// first guesses until bench runs between fives of different strength set them
-pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses. Utility: ls-120util bench 2026-12-18, de_dust2, 80 rounds rated 10 against 90 (T 33/40 rated 90, 28/40 rated 10), halved for a night's economy";
+pub const CALIBRATED: &str = "T edge: Slice 0 bench, 2026-12-09, de_dust2, 500 rounds between equal fives: T 63%. Slope: calibration set 3, 2026-12-09, gm_hb_career_spread 4.5, 8 MR15 matches between league clans 0.4-15 points apart (the stronger won 7, 57% of rounds; fitted 10 points = 56% of rounds, about 74% of MR15s). Weights: first guesses. Utility: ls-120util bench 2026-12-18, de_dust2, 160 rounds rated 10 against 90 (T 65/80 rated 90, 60/80 rated 10), halved for a night's economy";
 
 /// A five's strength, 0-100
 pub fn strength(five: &[&Player]) -> f32 {
@@ -249,7 +250,7 @@ mod tests {
         let gain = avg(90.0, 10.0) - 0.5;
         assert!(round_chance_util(70.0, 70.0, 90.0, 10.0, "T") > round_chance(70.0, 70.0, "T"));
         assert!(round_chance_util(70.0, 70.0, 90.0, 10.0, "CT") > round_chance(70.0, 70.0, "CT"));
-        assert!((0.02..0.07).contains(&gain), "{gain}");
+        assert!((0.01..0.04).contains(&gain), "{gain}");
         // modest: an 80-point utility gap is worth less than 10 points of strength
         let strength10 = (round_chance(80.0, 70.0, "T") + round_chance(80.0, 70.0, "CT")) / 2.0 - 0.5;
         assert!(gain < strength10, "{gain} {strength10}");
@@ -257,7 +258,7 @@ mod tests {
         assert_eq!(round_chance_util(75.0, 70.0, 40.0, 40.0, "T"), round_chance(75.0, 70.0, "T"));
         // and over matches: the better utility wins more of them between equal fives
         let wins = (0..300).filter(|s| { let o = play(&ra, &rb, 30, true, *s); o.score[0] > o.score[1] }).count();
-        assert!((165..=230).contains(&wins), "{wins}");
+        assert!((155..=215).contains(&wins), "{wins}");
     }
 
     #[test]
