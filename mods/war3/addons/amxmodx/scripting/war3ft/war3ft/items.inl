@@ -82,7 +82,12 @@ ITEM_LoadCosts()
 		strtok( szLine, szKey, 15, szVal, 15, '=' );
 		trim( szKey ); trim( szVal );
 		if ( iCur >= 0 && equali( szKey, "COST" ) )
-			ITEM_COST[iCur] = clamp( str_to_num( szVal ), 0, 16000 );
+		{
+			new iCost = clamp( str_to_num( szVal ), 0, 16000 );
+			if ( iCost != ITEM_COST[iCur] )
+				log_amx( "items.ini: %s costs %d (war3ft's own %d)", ITEM_KEYS[iCur], iCost, ITEM_COST[iCur] );
+			ITEM_COST[iCur] = iCost;
+		}
 	}
 	fclose( f );
 }
