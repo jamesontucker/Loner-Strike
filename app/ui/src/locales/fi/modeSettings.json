@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rodut",
-    "options": {
-      "0": "Vakio 8",
-      "1": "Lisäksi Chameleon"
-    }
+    "name": "Rodut"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimaten latausaika",

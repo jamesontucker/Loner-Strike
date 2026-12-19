@@ -113,7 +113,11 @@
     "sh_mercyxpmode": "Players up to level 4 who earned no XP in a round get some anyway, so newcomers keep up",
     "sh_objectivexp": "XP for planting, defusing and rescuing hostages, and for the team that wins by them",
     "sh_hsmult": "A headshot kill's XP, times this",
-    "sh_bot_powerdelay": "The shortest time between two presses of the same power key by a bot"
+    "sh_bot_powerdelay": "The shortest time between two presses of the same power key by a bot",
+    "wc3_ult_delay": "How long into each round before anyone can use an ultimate",
+    "wc3_buy_dead": "Whether the dead can buy shop items for their next life",
+    "wc3_buy_zone": "Where players can buy shop items",
+    "wc3_grenade_protection": "One HE grenade a round each, against the Orcs' grenade spam"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
@@ -125,7 +129,7 @@
     "mp_freezetime": "Seconds at the start of each round when nobody can move, for buying.",
     "mp_round_infinite": "Rounds never end on their own, not when a team is wiped out and not when the time runs out. Useful for practice.",
     "mp_weapons_allow_map_placed": "Guns some maps leave lying on the ground, like on aim_ and fy_ maps. Remove takes them away.",
-    "wc3_races": "Chameleon is a ninth race whose skills are picked at random from the other races.",
+    "wc3_races": "Classic 4 is the original Warcraft 3 mod: Undead, Human, Orc and Night Elf, with one shop. Standard 8 adds Blood Mage, Shadow Hunter, Warden and Crypt Lord and a second shop. Chameleon is a ninth race whose skills are picked at random from the other races.",
     "wc3_ult_cooldown": "How long before a player can use their ultimate, their race's strongest power, again.",
     "zp_starting_ammo_packs": "Ammo packs are Zombie Plague's money: players spend them on extra items and weapons.",
     "zp_nem_enabled": "Rounds where one zombie, the Nemesis, has huge health and takes on all the humans.",

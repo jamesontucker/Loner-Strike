@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rasy",
-    "options": {
-      "0": "Standardowe 8",
-      "1": "Plus Chameleon"
-    }
+    "name": "Rasy"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ulta",

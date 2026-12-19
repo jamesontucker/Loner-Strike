@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "种族",
-    "options": {
-      "0": "标准 8 族",
-      "1": "加 Chameleon"
-    }
+    "name": "种族"
   },
   "wc3_ult_cooldown": {
     "name": "终极技能冷却",

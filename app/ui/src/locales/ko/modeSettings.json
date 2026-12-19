@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "종족",
-    "options": {
-      "0": "기본 8종",
-      "1": "+ Chameleon"
-    }
+    "name": "종족"
   },
   "wc3_ult_cooldown": {
     "name": "궁극기 쿨타임",

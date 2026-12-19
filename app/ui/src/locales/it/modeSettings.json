@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Razze",
-    "options": {
-      "0": "Le 8 standard",
-      "1": "Più Camaleonte"
-    }
+    "name": "Razze"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown dell'ultimate",

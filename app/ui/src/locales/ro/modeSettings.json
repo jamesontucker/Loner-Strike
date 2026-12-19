@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rase",
-    "options": {
-      "0": "Cele 8 standard",
-      "1": "Plus Chameleon"
-    }
+    "name": "Rase"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown la ultimate",

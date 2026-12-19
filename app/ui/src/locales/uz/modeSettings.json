@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Irqlar",
-    "options": {
-      "0": "Standart 8 ta",
-      "1": "Chameleon bilan"
-    }
+    "name": "Irqlar"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate kuldauni",

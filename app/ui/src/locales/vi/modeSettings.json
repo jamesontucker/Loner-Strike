@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Chủng tộc",
-    "options": {
-      "0": "8 chuẩn",
-      "1": "Thêm Chameleon"
-    }
+    "name": "Chủng tộc"
   },
   "wc3_ult_cooldown": {
     "name": "Hồi chiêu cuối",

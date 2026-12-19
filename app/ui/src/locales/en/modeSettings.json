@@ -671,8 +671,9 @@
   "wc3_races": {
     "name": "Races",
     "options": {
-      "0": "Standard 8",
-      "1": "Plus Chameleon"
+      "0": "Classic 4",
+      "1": "Standard 8",
+      "2": "Plus Chameleon"
     }
   },
   "wc3_ult_cooldown": {
@@ -681,6 +682,36 @@
       "0": "Short",
       "1": "Normal",
       "2": "Long"
+    }
+  },
+  "wc3_ult_delay": {
+    "name": "Ultimates locked for",
+    "options": {
+      "0": "None",
+      "1": "5s",
+      "2": "15s",
+      "3": "30s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Shop while dead",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Shop items where",
+    "options": {
+      "0": "Anywhere",
+      "1": "Buy zone only"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "Limit HE grenades",
+    "options": {
+      "0": "Off",
+      "1": "One HE per round"
     }
   },
   "wc3_bot_buy_item": {
