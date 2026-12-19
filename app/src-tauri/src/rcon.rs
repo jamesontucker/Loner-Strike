@@ -35,6 +35,75 @@ pub fn wire_safe(command: &str) -> bool {
     command.chars().all(|c| (c as u32) <= 0xFF && !c.is_control())
 }
 
+/// The console commands that open the file they name (`mp3` names it after its first word)
+const FILE_COMMANDS: &[&str] = &[
+    "exec", "record", "playdemo", "viewdemo", "timedemo", "startmovie", "spk", "play", "playvol", "speak", "mp3", "writecfg", "motdfile", "mapcyclefile",
+    "servercfgfile", "lservercfgfile", "logsdir", "map", "changelevel", "changelevel2",
+];
+
+/// Whether every file a command names is the game's own, by a name relative to its folders (the
+/// mod folder, sound/ for a sound). A name with ':' in it (C:\..., a link) or from the root stops a
+/// game that is its own server (a listen server: Career and local nights): Valve's
+/// filesystem_stdio.dll asserts "!strchr(pFileName, ':')" (the 2.0 Career match end crash, there
+/// from a plugin's show_motd; scripts/check-no-colon-paths.py checks the plugins and the app's
+/// code). Such a command is never sent.
+pub fn game_paths_only(command: &str) -> bool {
+    // (the commands in it: split at ';' and line breaks outside quotes, as the console does)
+    let mut parts = vec![String::new()];
+    let mut quoted = false;
+    for c in command.chars() {
+        match c {
+            '"' => {
+                quoted = !quoted;
+                parts.last_mut().unwrap().push(c);
+            }
+            ';' | '\n' | '\r' if !quoted => parts.push(String::new()),
+            _ => parts.last_mut().unwrap().push(c),
+        }
+    }
+    parts.iter().all(|p| {
+        let words = console_words(p);
+        let Some(verb) = words.first().map(|w| w.trim_start_matches('+').to_ascii_lowercase()) else { return true };
+        if !FILE_COMMANDS.contains(&verb.as_str()) {
+            return true;
+        }
+        let file = if verb == "mp3" { words.get(2) } else { words.get(1) };
+        file.is_none_or(|f| !f.contains(':') && !f.starts_with(['/', '\\']))
+    })
+}
+
+/// A console command's words, as the game splits them ("a b" one word, its quotes gone)
+fn console_words(line: &str) -> Vec<String> {
+    let mut out = vec![];
+    let mut it = line.chars().peekable();
+    while let Some(&c) = it.peek() {
+        if c.is_whitespace() {
+            it.next();
+            continue;
+        }
+        let mut w = String::new();
+        if c == '"' {
+            it.next();
+            for c in it.by_ref() {
+                if c == '"' {
+                    break;
+                }
+                w.push(c);
+            }
+        } else {
+            while let Some(&c) = it.peek() {
+                if c.is_whitespace() {
+                    break;
+                }
+                w.push(c);
+                it.next();
+            }
+        }
+        out.push(w);
+    }
+    out
+}
+
 pub struct Rcon {
     password: String,
     addr: String,
@@ -77,7 +146,7 @@ impl Rcon {
     }
 
     pub fn send(&self, command: &str) -> Result<String, RconError> {
-        if !wire_safe(command) {
+        if !wire_safe(command) || !game_paths_only(command) {
             return Err(RconError::Refused);
         }
         let _guard = self.lock.lock().unwrap();
@@ -119,7 +188,7 @@ impl Rcon {
     /// there it has just written: (reply, the file). On this computer the file is None.
     pub fn send_then_cat(&self, command: &str, file: &str, mark: &str) -> Result<(String, Option<Vec<u8>>), RconError> {
         let Some((r, pw_file)) = &self.via else { return self.send(command).map(|o| (o, None)) };
-        if !wire_safe(command) {
+        if !wire_safe(command) || !game_paths_only(command) {
             return Err(RconError::Refused);
         }
         let _guard = self.lock.lock().unwrap();
@@ -360,6 +429,44 @@ mod tests {
             assert!(matches!(Rcon::new("pw".into(), 1).send(bad), Err(RconError::Refused)), "{bad:?}");
         }
         assert!(wire_safe("say caf\u{e9} \"ok\"; status"));
+    }
+
+    /// (2.0 Career match end crash) A command never names a file with ':' or from the root: a
+    /// listen server's game stops on one (filesystem_stdio asserts !strchr(pFileName, ':'))
+    #[test]
+    fn never_sends_a_file_name_with_a_colon_or_from_the_root() {
+        use super::*;
+        for bad in [
+            "exec C:\\Users\\x\\a.cfg",
+            "exec \"C:/Program Files (x86)/Steam/x.cfg\"",
+            "record /home/me/demo",
+            "stop; record \"C:\\demos\\night\"",
+            "spk \\sound\\x.wav",
+            "mp3 play \"D:/music/a.mp3\"",
+            "playdemo http://x/y",
+            "say hi\nexec /etc/x.cfg",
+            "+exec E:\\x.cfg",
+        ] {
+            assert!(!game_paths_only(bad), "{bad:?}");
+            assert!(matches!(Rcon::new("pw".into(), 1).send(bad), Err(RconError::Refused)), "{bad:?}");
+        }
+        for ok in [
+            "exec \"loner_start.cfg\"",
+            "exec addons/amxmodx/configs/gamemodes/match.cfg",
+            "record \"de_dust2_20261218_2007\"",
+            "spk buttons/bell1",
+            "mp3 play media/Half-Life01.mp3",
+            "map de_dust2",
+            "changelevel cs_siege",
+            "gm_ai_model \"127.0.0.1:56886\"",
+            "sv_downloadurl \"http://example.com/cstrike/\"",
+            "say \"exec C:\\x is not run\"",
+            "status",
+            "",
+            "stop",
+        ] {
+            assert!(game_paths_only(ok), "{ok:?}");
+        }
     }
 
     /// (2.0 review R-013) A machine whose lsrcon is still 1.1's: a command never goes as the "-" it

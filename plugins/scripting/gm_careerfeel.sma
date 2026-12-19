@@ -32,6 +32,7 @@
 #include <hamsandwich>
 #include <ls_hudplan>
 #include <ls_lang>
+#include <ls_motd_send>
 
 #pragma semicolon 0
 
@@ -1874,7 +1875,9 @@ public cb_motd(id, const cvar[], const value[])
 	{
 		new title[64]
 		formatex(title, charsmax(title), "%L", LANG_SERVER, "CF_REPORT_TITLE", tag_of(0), tag_of(1))
-		show_motd(id, g_ReportUrl, title)
+		// (sent as it is: show_motd would open the link as a file, and a listen server's game stops
+		// on the ':' in it - the 2.0 Career match end crash; ls_motd_send.inc)
+		ls_motd_send(id, g_ReportUrl, title)
 		copy(g_ReportHow, charsmax(g_ReportHow), "url")
 		write_result()
 	}
@@ -1910,7 +1913,7 @@ motd_text(id)
 	n += formatex(buf[n], charsmax(buf) - n, "^n%L", LANG_SERVER, "CF_REPORT_IN_APP")
 	new title[64]
 	formatex(title, charsmax(title), "%L", LANG_SERVER, "CF_REPORT_TITLE", tag_of(0), tag_of(1))
-	show_motd(id, buf, title)
+	ls_motd_send(id, buf, title)
 	copy(g_ReportHow, charsmax(g_ReportHow), "text")
 	write_result()
 }
