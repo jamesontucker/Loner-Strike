@@ -2785,7 +2785,7 @@
     "waitingMore_one": "{{list}}, {{count}} more",
     "waitingMore_other": "{{list}}, {{count}} more",
     "botsNone": "Nothing is being played right now.",
-    "botsFoot": "This PC plays one at a time. It stops while you play or run one of your servers, and goes on from its last round later.",
+    "botsFoot": "This computer plays one at a time. It stops while you play or run one of your servers, and goes on from its last round later.",
     "repTitle": "Scrim reputation",
     "rep": {
       "levels": {
