@@ -23,7 +23,7 @@ for (const [name, fake, voiceSays, aiSays] of STATES) {
     await expect(block(page, "Talk to the bots").locator(".sc-status").first()).toHaveText(voiceSays);
     await expect(block(page, "AI Conversation").locator(".sc-status").first()).toHaveText(aiSays);
     // in this order
-    expect(await page.locator(".talk-block h3, .settings-group h3, .talk-fold > summary").allInnerTexts()).toEqual([expect.stringContaining("Talk to the bots"), expect.stringContaining("AI Conversation"), expect.stringContaining("Bot voices"), "How bots respond", "What you can tell the bots"]);
+    expect(await page.locator(".talk-block h3, .settings-group h3, .talk-fold > summary").allInnerTexts()).toEqual([expect.stringContaining("Talk to the bots"), expect.stringContaining("AI Conversation"), expect.stringContaining("Bot voices"), "Mic spammers", "How bots respond", "What you can tell the bots"]);
     const rows = block(page, "How bots respond").locator(".setting .name");
     for (const [i, t] of ["Bots follow orders", "Typed chat", "Bots answer your chat", "Show what voice heard", "Bots remember you"].entries()) await expect(rows.nth(i)).toContainText(t);
     // the language and speech model are folded once set up, and say nothing about 1 GB

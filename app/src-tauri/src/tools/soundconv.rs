@@ -92,7 +92,7 @@ pub fn prepare(name: &str, bytes: Vec<u8>, opts: SoundOpts) -> Result<Prepared, 
             return Ok(Prepared { name: out_name, bytes, summary: None });
         }
     }
-    let d = decode(&bytes, ext, opts).map_err(|e| match e {
+    let d = decode(&bytes, ext, opts, None).map_err(|e| match e {
         Refusal::Unreadable(why) => format!("{file} couldn't be read as {label} ({why})"),
         Refusal::TooLong => format!("{file} is longer than {} seconds", MAX_SECONDS as u32),
         Refusal::TooBig => format!("{file} is too big to convert: pick a lower rate, mono or 8-bit, or a shorter sound"),
@@ -189,6 +189,8 @@ fn channel_words(n: usize) -> String {
 
 struct Decoded {
     rate: u32,
+    /// decoding stopped at the head asked for (the file goes on)
+    cut: bool,
     /// how many channels the file has
     in_channels: usize,
     /// the channels kept (mono, or two for "2D only"), mixed while decoding, -1..1
@@ -219,7 +221,8 @@ fn frame_budget(rate: u32, keep: usize, opts: SoundOpts) -> (usize, usize) {
 /// At most this many decoded samples are kept in memory (192 MB of f32).
 const MAX_SAMPLES: usize = 48 << 20;
 
-fn decode(bytes: &[u8], ext: &str, opts: SoundOpts) -> Result<Decoded, Refusal> {
+/// `head`: keep only the first this many seconds and stop there (a long file isn't refused)
+fn decode(bytes: &[u8], ext: &str, opts: SoundOpts, head: Option<f64>) -> Result<Decoded, Refusal> {
     use symphonia::core::audio::SampleBuffer;
     use symphonia::core::codecs::{DecoderOptions, CODEC_TYPE_NULL};
     use symphonia::core::errors::Error;
@@ -248,7 +251,7 @@ fn decode(bytes: &[u8], ext: &str, opts: SoundOpts) -> Result<Decoded, Refusal> 
             return Err(Refusal::Channels(c));
         }
     }
-    if let (Some(r), Some(n), Some(c)) = (params.sample_rate, params.n_frames, params.channels.map(|c| c.count())) {
+    if let (Some(r), Some(n), Some(c), None) = (params.sample_rate, params.n_frames, params.channels.map(|c| c.count()), head) {
         let keep = if opts.stereo && c >= 2 { 2 } else { 1 };
         let (by_time, by_size) = frame_budget(r, keep, opts);
         if n as usize > by_time {
@@ -263,6 +266,7 @@ fn decode(bytes: &[u8], ext: &str, opts: SoundOpts) -> Result<Decoded, Refusal> 
     let mut in_channels = 0usize;
     let mut channels: Vec<Vec<f32>> = Vec::new();
     let (mut by_time, mut by_size) = (0usize, 0usize);
+    let mut cut = false;
     loop {
         let packet = match format.next_packet() {
             Ok(p) => p,
@@ -293,13 +297,20 @@ fn decode(bytes: &[u8], ext: &str, opts: SoundOpts) -> Result<Decoded, Refusal> 
             in_channels = n;
             let keep = if opts.stereo && n >= 2 { 2 } else { 1 };
             (by_time, by_size) = frame_budget(rate, keep, opts);
+            if let Some(h) = head {
+                (by_time, by_size) = ((h * rate as f64) as usize, MAX_SAMPLES / keep.max(1));
+            }
             channels = vec![Vec::new(); keep];
         } else if spec.rate != rate || n != in_channels {
             return Err(bad("its format changes partway through"));
         }
         let frames = buf.frames();
         let have = channels[0].len();
-        if have + frames > by_time {
+        if head.is_some() && have >= by_time {
+            cut = true;
+            break;
+        }
+        if have + frames > by_time && head.is_none() {
             return Err(Refusal::TooLong);
         }
         if have + frames > by_size {
@@ -317,7 +328,22 @@ fn decode(bytes: &[u8], ext: &str, opts: SoundOpts) -> Result<Decoded, Refusal> 
             }
         }
     }
-    Ok(Decoded { rate, in_channels, channels })
+    Ok(Decoded { rate, cut, in_channels, channels })
+}
+
+/// The first `head` seconds of a sound file (WAV, MP3, Ogg Vorbis, FLAC: `ext` as sound_input
+/// names it), mixed to mono at the file's own rate; whether the file goes on past them. For the
+/// bots' soundboard (botvoice/micspam.rs): a song is longer than a sound is allowed to be here,
+/// and only its start is kept.
+pub fn decode_head(bytes: &[u8], ext: &str, head: f64) -> Result<(Vec<f32>, u32, bool), String> {
+    let d = decode(bytes, ext, SoundOpts::default(), Some(head)).map_err(|e| match e {
+        Refusal::Unreadable(why) => why,
+        Refusal::TooLong | Refusal::TooBig => "too long".into(),
+        Refusal::Rate(r) => format!("a sample rate of {r} Hz"),
+        Refusal::Channels(n) => format!("{n} channels"),
+    })?;
+    let mono = d.channels.into_iter().next().unwrap_or_default();
+    Ok((mono, d.rate, d.cut))
 }
 
 // ---- resampling: a windowed-sinc (Blackman) low-pass interpolator ---------------------------------

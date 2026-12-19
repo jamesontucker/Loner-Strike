@@ -15,6 +15,9 @@ const SETTINGS = [
   set("gm_memory", "Bots remember you", "1 0", "On Off", "1"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
   set("gm_botvoice_talk", "Talk vs type", "0 25 40 60 80 100", "Always type|Mostly type|Some talk|Like a pub|Mostly talk|Always talk", "60"),
+  set("gm_micspam", "Mic spammers", "0 1 2 3", "Off|Rare|Normal|Lots", "1"),
+  set("gm_micspam_music", "Music on the mic", "1 0", "On Off", "1"),
+  set("gm_micspam_sounds", "Sound spam", "1 0", "On Off", "1"),
 ];
 export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));
 export const MAPS = ["de_dust2", "de_inferno", "de_nuke", "cs_office", "de_aztec"].map((name, i) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "stock", fav: i < 2, hidden: false, recent: i }));
@@ -39,11 +42,24 @@ export const bv = (voices = 245, live: object = {}, o: object = {}) => ({
   live: { on: false, downloaded: false, local: false, bytes: 2.33e9, percent: null, error: null, device: "auto", runsOn: null, state: "off", reason: null, ms: null, page: "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", ...live },
   ...o,
 });
+/** Mic spammers' soundboard (/api/micspam): Loner-Strike's own clips, and `o` */
+export const micspam = (o: object = {}) => ({
+  clips: [
+    { id: "m_airhorn", name: "Air horn", kind: "sound", secs: 2.0, on: true, source: "made", from: "" },
+    { id: "m_siren", name: "Siren", kind: "sound", secs: 3.2, on: true, source: "made", from: "" },
+    { id: "m_badumtss", name: "Ba dum tss", kind: "sound", secs: 1.9, on: true, source: "made", from: "" },
+    { id: "m_loner_loop", name: "Loner Loop (chiptune)", kind: "music", secs: 28.6, on: true, source: "made", from: "" },
+    { id: "m_site_boogie", name: "Bomb Site Boogie (chiptune)", kind: "music", secs: 25.8, on: true, source: "made", from: "" },
+  ],
+  sounds: [],
+  max: 40, musicSecs: 57, soundSecs: 12, maxMb: 48,
+  ...o,
+});
 export const ON = { mode: "ptt" };
 export const PLAYING = { ...ON, game: true, hosting: true, running: true, ready: true };
 export const AI_ON = (state: string) => ({ enabled: true, model: "full", status: { state, reason: null, running: state === "ready" ? "full" : null, trial: false } });
 
-export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown, query: URLSearchParams) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
+export type Fake = { state?: Record<string, unknown>; handle?: (path: string, post: boolean, body: unknown, query: URLSearchParams) => unknown; section?: string; game_open?: boolean; noGame?: boolean; failModes?: boolean; slow?: Record<string, number>; maps?: object[]; posts?: [string, Record<string, unknown>][]; live?: boolean; noCore?: boolean; modes?: typeof MODES; voice?: object; ai?: object; bv?: object; micspam?: object; phone?: boolean; query?: string; players?: object[]; answers?: Record<string, unknown> };
 /** Opens the app on a page (Bots unless said); the returned object changes what's answered. */
 export async function open(page: Page, fake: Fake = {}) {
   const errors: string[] = [];
@@ -97,6 +113,7 @@ export async function open(page: Page, fake: Fake = {}) {
       "/api/app/saved-settings": post ? { ok: true } : { mode: "classic", map: "de_dust2", bots: 9, modes: fake.modes ?? MODES, settings: SETTINGS, addons: [], addonsets: [], foundation: true },
       "/api/smartchat": fake.ai ?? ai(false),
       "/api/botvoice": fake.bv ?? bv(),
+      "/api/micspam": fake.micspam ?? micspam(),
       "/api/playvoice": fake.voice ?? voice(false),
       "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] },
       "/api/tools/community/library": { maps: {}, modes: {}, prefabs: {}, creatures: {} },

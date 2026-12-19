@@ -568,6 +568,7 @@ pub fn router(state: Shared, listener: Listener) -> Router {
             .merge(crate::backup::local_routes())
             .merge(crate::plugins::local_routes())
             .merge(crate::sounds::local_routes())
+            .merge(crate::botvoice::micspam::local_routes())
             .merge(crate::extras::local_routes())
             .merge(crate::fastdl::local_routes())
             .merge(crate::browser::routes())
@@ -606,6 +607,7 @@ fn owner_routes(routes: Router<Shared>) -> Router<Shared> {
         .merge(crate::smartchat::owner_routes())
             .merge(crate::orders::routes())
             .merge(crate::botvoice::live::routes())
+            .merge(crate::botvoice::micspam::routes())
 }
 
 pub async fn serve(state: Shared, listener: std::net::TcpListener) {

@@ -73,6 +73,12 @@ The Sounds page offers these packs from [GameBanana](https://gamebanana.com). Th
 | [SWAT Radio Voices](https://gamebanana.com/sounds/25095) | Xander9393 |
 | [CS:GO Radio & Bot Chatter](https://gamebanana.com/sounds/31143) | hellmonja |
 
+The mic spammers' soundboard (Bots > AI & voice) comes with five clips Loner-Strike makes itself in code
+(app/src-tauri/src/botvoice/micspam.rs, `made_samples`): "Air horn", "Siren", "Ba dum tss" and two chiptune
+songs written for it, "Loner Loop" and "Bomb Site Boogie". No recordings or samples of anyone else's are in
+them; they're free to use for anything (CC0). Songs on the soundboard come only from your own files or the
+packs above that you install.
+
 ## Maps
 Maps are downloaded from [GameBanana](https://gamebanana.com) and belong to their creators. The panel shows each map's author. Zombie Plague Advanced suggests zm_silent_hill, zm_zod_labtest, zm_ice_attack3 and zm_deko2, by their authors.
 

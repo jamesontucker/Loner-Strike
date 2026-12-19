@@ -237,6 +237,8 @@ class Client:
                 say('server asks to reconnect (map change)')
                 self.cmd('new')
                 self.new_at = time.time()
+        if getattr(self, "voice_dir", None):
+            self.voice(body)
         pos = 0
         if w1 & (1 << 30):
             hdr = []
@@ -252,6 +254,41 @@ class Client:
                 if stream == 0:
                     self.frag(fid, rest[off:off + ln])
         return 'packet'
+
+    def voice(self, body):
+        # bot voices the server sends this client (svc_voicedata 53: byte sender slot, short length, the packet;
+        # gm_botvoice's packets start with the voice's SteamID 0xF000xxxx 0x01100001): logged, and each run of
+        # one sender's packets (a clip) kept as an .lsv (LSV1, count, 60 ms, packets) for checking how it sounds
+        i = body.find(b'\x01\x00\x10\x01')
+        while i != -1:
+            k = i - 4
+            if k >= 4 and body[k + 3] == 0xF0 and body[k - 4] == 53:
+                slot, ln = body[k - 3], struct.unpack_from('<H', body, k - 2)[0]
+                pkt = bytes(body[k:k + ln])
+                if 12 <= ln <= 400 and len(pkt) == ln:
+                    vid = struct.unpack_from('<I', pkt, 0)[0] - 0xF0000000
+                    now = time.time()
+                    run = self.vrun
+                    if run is None or run[0] != slot or run[1] != vid or now - run[3] > 1.0:
+                        self.voice_end()
+                        run = self.vrun = [slot, vid, [], now, now]
+                        say('voice from slot %d (voice %d) starts' % (slot + 1, vid))
+                    run[2].append(pkt)
+                    run[3] = now
+            i = body.find(b'\x01\x00\x10\x01', i + 1)
+
+    def voice_end(self):
+        run = getattr(self, "vrun", None)
+        self.vrun = None
+        if not run or not run[2]:
+            return
+        self.vclips = getattr(self, "vclips", 0) + 1
+        path = os.path.join(self.voice_dir, 'clip%02d_slot%d_voice%d.lsv' % (self.vclips, run[0] + 1, run[1]))
+        with open(path, 'wb') as f:
+            f.write(b'LSV1' + struct.pack('<HH', min(len(run[2]), 65535), 60))
+            for p in run[2]:
+                f.write(struct.pack('<H', len(p)) + p)
+        say('voice from slot %d (voice %d): %d packets over %.1f s -> %s' % (run[0] + 1, run[1], len(run[2]), run[3] - run[4], os.path.basename(path)))
 
     def frag(self, fid, chunk):
         bid, total = (fid >> 16) & 0xFFFF, fid & 0xFFFF
@@ -289,8 +326,13 @@ def main():
     ap.add_argument('--secs', type=float, default=3600)
     ap.add_argument('--bind', default='', help='the address to send from (127.0.0.2: a co-op friend)')
     ap.add_argument('--password', default='', help="the server's join password (a co-op night's)")
+    ap.add_argument('--voice-dir', default='', help='keep the bot voice the server sends this client: a log line per clip and the clip as .lsv here')
     a = ap.parse_args()
     c = Client(a.host, a.port, a.name, a.bind, a.password)
+    c.vrun = None
+    if a.voice_dir:
+        os.makedirs(a.voice_dir, exist_ok=True)
+        c.voice_dir = a.voice_dir
     c.connect()
     c.cmd('new')
     c.new_at = time.time()
@@ -318,7 +360,9 @@ def main():
                 # (as the game does once it's in: voice on, nobody muted; the server sends a bot's voice
                 # only to players listening, gm_botvoice's heard-by. A few seconds in: a command sent with
                 # spawn comes before the client is active and doesn't reach the game)
-                script = sorted(script + [(3.0, 'vmodenable 1'), (3.1, 'vban 0 0 0 0')], key=lambda x: x[0])
+                # ("sendents", as the game sends once it's in: until then the server holds back its unreliable
+                # messages, the bots' voice among them)
+                script = sorted(script + [(2.5, 'sendents'), (3.0, 'vmodenable 1'), (3.1, 'vban 0 0 0 0')], key=lambda x: x[0])
             say('spawned')
         if not c.spawned and c.spawncount is None and now - c.new_at > 8:
             # (no answer to "new": the server was between maps; ask again)
@@ -337,6 +381,7 @@ def main():
             lines, cmds_rest = cmd_lines(cmds_rest + new)
             for line in lines:
                 if line == 'quit':
+                    c.voice_end()
                     c.cmd('disconnect')
                     say('quit')
                     return 0
@@ -348,6 +393,7 @@ def main():
         if spawned_at is None and now - t0 > 60:
             say('gone: no serverinfo in 60 s')
             return 3
+    c.voice_end()
     c.cmd('disconnect')
     return 0
 
