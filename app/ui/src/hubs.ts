@@ -80,7 +80,8 @@ export const HUBS: HubDef[] = [
       sec("extras", "extras"),
       sec("players", "players", { live: true }),
       sec("friends", "friends", { group: "online" }),
-      sec("browser", "browser", { group: "online" }),
+      // (Find servers joins from the computer the game is on: a phone had only a page saying so; r5 V-026)
+      ...(ON_THIS_COMPUTER ? [sec("browser", "browser", { group: "online" })] : []),
     ],
   },
   {
