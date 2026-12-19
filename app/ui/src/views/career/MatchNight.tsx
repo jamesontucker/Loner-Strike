@@ -186,7 +186,8 @@ function MatchNight({ n, view, setView, openTab }: P) {
               </>
             )}
           </dl>
-          <p className="wk-sm wk-dim wk-callnote">{t("week2.night.callsOpen")}</p>
+          {/* (you call: no "suggest it to the caller"; F-17) */}
+          <p className="wk-sm wk-dim wk-callnote">{t(callerP ? "week2.night.callsOpen" : "week2.night.callsYours")}</p>
         </div>
         <div className="wk-box">
           <h2>{t("week2.night.tonight")}</h2>
@@ -195,7 +196,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
               <li key={p.id}><Portrait id={p.id} name={p.name} game={c.game} size={40} /><span className="wk-ok">{t("week2.night.fivePlay", { names: home.map((x) => (x.id === "you" ? t("lineup.you") : x.name)).join(", ") })}</span></li>
             ))}
             {!youPlay && !coachRole && bench && <li><Portrait id={bench.id} name={bench.name} game={c.game} size={40} /><span>{t("week2.night.benchPlays", { name: bench.name })}</span></li>}
-            {view.recordings && <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t(view.recordings.keep !== 0 ? "week2.night.recorded" : "week2.night.notRecorded")}</span></li>}
+            {view.recordings && <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t(view.recordings.keep !== 0 ? (view.career.league?.level === "quick" ? "week2.night.recordedNotQuick" : "week2.night.recorded") : "week2.night.notRecorded")}</span></li>}
             {vs && theirs.length > 0 && <li><span className="wk-lg"><Crest clan={vs} size={36} /></span><span className={theirWins * 2 > theirs.length ? "wk-bad" : ""}>{t("week2.night.theirForm", { clan: vs.name, won: theirWins, count: theirs.length })}{scout?.t_site ? ` ${t("week2.night.theyStack", { site: scout.t_site })}` : ""}</span></li>}
             {view.waiting > 0 && <li><span className="wk-lg">!</span><span className="career-warn">{t("night.waitingAnswers", { count: view.waiting })}</span></li>}
             {n.note && <li><span className="wk-lg">!</span><span className="career-warn">{n.note}</span></li>}

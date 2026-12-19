@@ -2871,6 +2871,8 @@
       "book": "Your book",
       "theirHabit": "Their habit",
       "habit": "T side to {{site}}; {{plan}} most ({{runs}} times)",
+      "callsYours": "Once the match is live: type the call in team chat (\"lets do split A\") or send it from here, and your bots run it.",
+      "recordedNotQuick": "Every round is recorded for the coach when you play or watch it. Let bots play is the league report on Quick: no recording.",
       "callsOpen": "Once the match is live: suggest a plan (the caller may say no), or overrule (it wins, and the caller remembers).",
       "tonight": "Tonight",
       "fivePlay": "Tonight's five: {{names}}.",
