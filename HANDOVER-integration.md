@@ -5316,3 +5316,22 @@ far off); jams on the course 50 -> 40, start room 12 -> 3; jumps 148/148 at the 
 (M_ka_3 median 49%, want 50%); no crash. Left at 16 bots: the trapdoor connector (6 jams) and the ring lane's middle (5).
 Note: a run during a brain build on the bench is worthless (K_*_1: 422 frames over 100 ms); builds now run before a batch, not with it.
 Build n21: cs-race.so d78cdf1be580f061b535b959849e212ecb3da0b32844cbfdf53b179858185cd9 in ~/loner-strike-bench/racebrain. Windows dll: build cea410ea.
+## Racing M-004 round 2d (race agent, 2026-12-18 18:30-19:50): the trapdoor connector, pit-restart boardings, race-gate reconciled
+Brain **ls-120race ae0015c8** (build n24 deec772db3b68795ec67d42506314352d476a13b6516f28753464c0dee4d720b in ~/loner-strike-bench/racebrain).
+**race-gate.py (4418afa1f):** integration's racegate-120 452a8936e is the base (one-winner maps: a finisher in every round that
+ended, no share); kept from my 9a0d96a90 only the fallback for other maps (a finisher in every round passes the share check);
+the map is also read from HLDS's "Mapchange to" line, so bench console logs get the one-winner rule too.
+**Pit-restart racers failing to board (most of ka's 28):** not the seat, the path or a taken kart: groundentity outlives a respawn,
+so a racer killed back to the start "stood" on its old kart down on the lower course (2000-5000 units off, 1200 below), set off for
+it and timed out 15 s, sometimes again. 076ff931: a vehicle counts as under a player only when the player is really on it
+(bit 65536). b7e9e6b9: getting in never switches to a kart underfoot that was given up on (one racer took the same kart from under
+its feet five times running).
+**Trapdoor connector (trap_dr1):** not the nav or the way. Moving the way over the door (076ff931, bit 131072) cut the jams there
+(8 -> 2) but karts then hung on the door's north/south seams instead of its sides (hung there 0 -> 4, the same held time): karts
+hang wherever a wheel crosses the door/world seam (driver ~13 units low), i.e. func_vehicle's own ground handling on a brush
+entity's edge. Taken out again (ae0015c8). A real fix is in vehicle.cpp (the kart's physics, shared with players) - not done
+without a go-ahead; the hung-kart exit (4096) keeps it to ~8 s a kart.
+**Measured (bench, 16 bots, 360 s, 4 runs a map; P_* = n23 with bit 131072 = ae0015c8's code, vs M_* = cea410ea):** ka failed
+get-ins 28 -> 19, those 1500+ units off 14 -> 2 (both maps); he failed get-ins 15 -> 30 (scattered, no racer more than 3, no loop);
+stuck he 3.3% -> 3.7%, ka 4.1% -> 4.2% (flat); trapdoor jams 8 -> 2; all 8 runs PASS race-gate; jumps 129/129; no crash.
+Windows dll: build ae0015c8.
