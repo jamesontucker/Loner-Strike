@@ -190,3 +190,12 @@ test("K-45: your own clan with nobody signed has no 'Aim 0' bars", async ({ page
   await expect(page.locator("[data-no-strength]")).toContainText("Sign players in Tryouts");
   expect(errors).toEqual([]);
 });
+
+test("K-33: days ahead, 'Ask to move it' is still offered", async ({ page }) => {
+  const v = fixture("realtime");
+  const w1 = (v.career.nights as V[]).find((n) => n.id === "w1")!;
+  w1.at = v.clock.now + 5 * 86400;
+  const { errors } = await visit(page, v, "week");
+  await expect(page.locator(".career-clock").first().getByRole("button", { name: /Ask to move it/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
