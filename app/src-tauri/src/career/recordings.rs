@@ -296,6 +296,27 @@ fn release_known(dir: &std::path::Path, name: &str, elsewhere: &std::collections
     file_in(dir, name).is_some_and(|f| std::fs::remove_file(f).is_ok())
 }
 
+/// What trimming to the settings would let go of: (your nights' ids, the other clans' file names)
+fn plan(c: &Career, dir: &std::path::Path) -> (Vec<String>, Vec<String>) {
+    let (keep, cap) = settings(c);
+    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, always(c, &id))).collect();
+    let gone = to_trim(&all, keep, cap);
+    // the other clans' matches: the same "last N", in what the cap leaves after your nights
+    let mine: u64 = all.iter().filter(|x| !gone.contains(&x.0)).map(|x| x.1).sum();
+    let others_gone = others_to_trim(&others(c, dir), keep, (cap * 1024 * 1024).saturating_sub(mine), std::time::SystemTime::now());
+    (gone, others_gone)
+}
+
+/// How many recordings new settings would delete now, nothing deleted (Career settings asks
+/// first: K-17): (your nights', the league's)
+pub fn would_trim(c: &Career, dir: &std::path::Path, keep: u32, cap_mb: u64) -> (usize, usize) {
+    let mut t = c.clone();
+    set(&mut t, keep, cap_mb);
+    note_kept(&mut t);
+    let (a, b) = plan(&t, dir);
+    (a.len(), b.len())
+}
+
 /// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
 /// cap (big nights aside). Returns the files this career let go of; a file another career on
 /// this computer still names stays on disk (R-035).
@@ -306,12 +327,7 @@ pub fn trim(c: &mut Career, dir: &std::path::Path) -> Vec<String> {
     for n in gone_by_hand {
         keep_other(c, &n, false);
     }
-    let (keep, cap) = settings(c);
-    let all: Vec<(String, u64, bool)> = kept(c, dir).into_iter().map(|(id, _, size)| (id.clone(), size, always(c, &id))).collect();
-    let gone = to_trim(&all, keep, cap);
-    // the other clans' matches: the same "last N", in what the cap leaves after your nights
-    let mine: u64 = all.iter().filter(|x| !gone.contains(&x.0)).map(|x| x.1).sum();
-    let others_gone = others_to_trim(&others(c, dir), keep, (cap * 1024 * 1024).saturating_sub(mine), std::time::SystemTime::now());
+    let (gone, others_gone) = plan(c, dir);
     if gone.is_empty() && others_gone.is_empty() {
         return vec![];
     }

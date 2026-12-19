@@ -2107,9 +2107,13 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
 struct RecordingsReq {
     keep: u32,
     cap_mb: u64,
+    /// only say how many recordings these settings would delete now ({mine, league}), nothing changed
+    #[serde(default)]
+    dry: bool,
 }
 
-/// How much of the career's recordings are kept (recordings.rs); trims at once
+/// How much of the career's recordings are kept (recordings.rs); trims at once (`dry`: only counts
+/// what would go, for the page to ask first: K-17)
 async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<RecordingsReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -2120,6 +2124,10 @@ async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        if req.dry {
+            let (mine, league) = recordings::would_trim(&c, &crate::localdata::dir("tools/recordings"), req.keep, req.cap_mb);
+            return ok(json!({"ok": true, "mine": mine, "league": league}));
+        }
         recordings::set(&mut c, req.keep, req.cap_mb);
         let gone = recordings::trim(&mut c, &crate::localdata::dir("tools/recordings"));
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "recordings", "keep": req.keep, "cap_mb": req.cap_mb, "trimmed": gone.len()}));
