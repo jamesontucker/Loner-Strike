@@ -1009,6 +1009,18 @@ public task_reapply_saved()
 	apply_nobomb()
 	apply_botstyle()
 	apply_ls_cvars()
+	practice_on_top()
+}
+
+// Practice: the drill's own cvars back over what was just put back (the mode's cfg: endless rounds,
+// a 9-minute round, no freeze time; the saved settings: another mode's bot count). An active drill
+// is never overridden by them: a retake or execute drill got practice.cfg's endless round and 31 bots
+// 4 s into the map (2026-12-18). gm_practice's prac_cfg_again; a gm_practice without it is left be
+// (keep_owned_quota still keeps its bot count).
+practice_on_top()
+{
+	if (equali(g_ModeId[g_Cur], "practice") && callfunc_begin("prac_cfg_again", "gm_practice.amxx") == 1)
+		callfunc_end()
 }
 
 // Practice: a small box where each of your bullets landed (red on players), for 4s
@@ -1411,6 +1423,7 @@ apply_all(bool:restart)
 	apply_nobomb()
 	apply_botstyle()
 	apply_ls_cvars()
+	practice_on_top()
 	if (restart)
 		server_cmd("sv_restart 1")
 }
