@@ -763,8 +763,16 @@ async fn local_bench_real() {
         }
         if round != last_round && tried < 5 {
             last_round = round;
+            // (career_live.json's round moves at the round's end, when the caller may be dead until the next one
+            // starts, and a dead caller hears nothing: the suggestion goes once the next round is under way)
+            tokio::time::sleep(Duration::from_secs(9)).await;
+            // (he takes a suggestion with gm_career_trust's odds, else "nah not this round": chance, so the take path
+            // is checked with him trusting the person fully - set each time, as gm_scrim sets it when the night goes live)
+            let _ = g.rcon.send("gm_career_trust 100");
             say(&format!("say suggest {}", names[tried % names.len()]));
             tried += 1;
+            tokio::time::sleep(Duration::from_secs(3)).await;
+            println!("after suggestion {tried}: calls {:?}", cvar("gm_career_calls"));
         }
     }
     println!("calls (suggested taken overruled): {:?} after {tried} suggestions", cvar("gm_career_calls"));
@@ -796,7 +804,7 @@ async fn local_bench_real() {
     for e in std::fs::read_dir(&out).into_iter().flatten().flatten() {
         if e.file_name().to_string_lossy().starts_with("hl_") {
             let text = String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).to_string();
-            oks.extend(text.lines().filter(|l| l.contains("<BOT>") && l.contains("say_team \"ok ")).map(String::from));
+            oks.extend(text.lines().filter(|l| l.contains("<BOT>") && ["say_team \"ok ", "nah not this round", "we dont have that one"].iter().any(|w| l.contains(w))).map(String::from));
         }
     }
     println!("caller's answers: {oks:?}");
