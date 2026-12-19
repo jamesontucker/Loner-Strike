@@ -135,9 +135,8 @@ test("after the match: highlights into a Replay playlist, the report, goals, the
   const asked = page.waitForRequest((r) => r.url().endsWith("/api/tools/recordings"));
   await after.getByRole("button", { name: /Watch all 4 in Replay/ }).click();
   await asked;
-  // (the test harness's own init scripts also run in the report's sandboxed frame, which has no
-  // storage; the page itself has no errors)
-  expect(errors.filter((e) => !e.includes("is sandboxed"))).toEqual([]);
+  // (the harness's init scripts leave the report's sandboxed frame alone, so no errors at all)
+  expect(errors).toEqual([]);
 });
 
 test("the scrapbook: the final scoreboard card", async ({ page }) => {

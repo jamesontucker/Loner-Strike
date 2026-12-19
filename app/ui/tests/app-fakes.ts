@@ -125,6 +125,9 @@ export async function open(page: Page, fake: Fake = {}) {
     return r.fulfill({ json: answer[path] ?? {} });
   });
   await page.addInitScript((section) => {
+    // (init scripts run in every frame: a sandboxed one, like Career's match report, has no storage;
+    // WebKit throws "The operation is insecure." there, Chromium "… is sandboxed …")
+    if (window.top !== window) return;
     localStorage.setItem("ls.section", section);
     localStorage.setItem("ls-seen-version", "1.2.0");
   }, fake.section ?? "bots");
@@ -181,7 +184,7 @@ export async function newCareerStep(page: Page, step: "Your clan" | "You" | "How
 }
 /** the first-week guide off for these careers (home.tsx: ls.career.guide.off), for specs about
  *  other things on a week-1 career */
-export const guideOff = (page: Page, ids: string[] = ["c-20430-1", "c-20430-2", "c-20430-3", "c-20430-5", "c-test"]) => page.addInitScript((ids) => localStorage.setItem("ls.career.guide.off", JSON.stringify(ids)), ids);
+export const guideOff = (page: Page, ids: string[] = ["c-20430-1", "c-20430-2", "c-20430-3", "c-20430-5", "c-test"]) => page.addInitScript((ids) => window.top === window && localStorage.setItem("ls.career.guide.off", JSON.stringify(ids)), ids);
 
 // ---- what /api/features answers (onboarding.spec.ts, and setup reached from other specs) ----
 
