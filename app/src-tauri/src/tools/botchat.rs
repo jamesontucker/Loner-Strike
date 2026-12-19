@@ -260,6 +260,7 @@ const GROUPS: &[(&str, &[&str])] = &[
     ("mapEnd", &["the end of a map", "voting for the next map"]),
     ("rivals", &["rivals, clans"]),
     ("server", &["other plugins"]),
+    ("micSpam", &["mic spammers (gm_botvoice: a bot playing music or spamming a clip on the mic, the hldj / hlss"]),
     ("unlucky", &["in the way", "a whiffed spray: ten shots, nothing hit (said once out of the fight)"]),
     ("hackers", &["hackers"]),
     ("modes", &["gun game: someone is on the knife (the last level)"]),
