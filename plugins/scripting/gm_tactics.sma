@@ -19,6 +19,7 @@
 
 #include <amxmodx>
 #include <amxmisc>
+#include <fakemeta>
 #include <ls_cmd>
 #include <ls_lang>
 #include <ls_plans>
@@ -469,7 +470,7 @@ caller_says(caller, id, team, const text[])
 			people++
 	if (people < 2)
 	{
-		engclient_cmd(caller, "say_team", text)
+		caller_type(caller, text)
 		return
 	}
 	new name[32], at = 0
@@ -482,7 +483,32 @@ caller_says(caller, id, team, const text[])
 	}
 	strtolower(name[at])
 	trim(name[at])
-	engclient_cmd(caller, "say_team", fmt("%s, %s", name[at], text))
+	caller_type(caller, fmt("%s, %s", name[at], text))
+}
+
+// The caller's team chat line. The game drops a line said within 0.66 s of the same player's last one (ReGameDLL
+// Host_Say, m_flLastTalk), and a caller often talks as a round starts - his spot calls, gm_botchat - which is when
+// a held suggestion's answer comes: so a line too soon waits its turn (a few tries) instead of being lost
+caller_type(caller, const line[], tries = 0)
+{
+	if (!is_user_connected(caller))
+		return
+	new Float:wait = get_ent_data_float(caller, "CBasePlayer", "m_flLastTalk") + 0.7 - get_gametime()
+	if (wait > 0.0 && wait < 3.0 && tries < 6)
+	{
+		new data[66]
+		data[0] = caller
+		data[1] = tries + 1
+		copy(data[2], charsmax(data) - 2, line)
+		set_task(wait, "task_caller_type", 0, data, sizeof data)
+		return
+	}
+	engclient_cmd(caller, "say_team", line)
+}
+
+public task_caller_type(const data[])
+{
+	caller_type(data[0], data[2], data[1])
 }
 
 career_count()
