@@ -5297,3 +5297,22 @@ ka rounds 6 -> 8 (all finished), failed get-ins ka 23 -> 4 and he 5 -> 4, none o
 in pits, and two on the seat at the controls' edge); he stuck 1.9% -> 2.2%, median course 86%/84%; jams on the course 20 -> 8; the
 ring's straight 0.25 -> 0.4 jams a run (3 in 8, noise level); jumps 59/59 + 60/60 at the wheel; all 8 runs pass race-gate; no crash.
 Slide-ins used 4 times: the walk to the seat's middle does most of it. Windows dll: build e2fb231a on the PC.
+## Racing M-004 round 2c (race agent, 2026-12-18 17:00-18:30): 16 bots (the PC gate's ord13 regrace)
+Brain **ls-120race cea410ea** (on e2fb231a) + race-120 9a0d96a90 (gate). **PC gate (r6 494bc249 = e2fb231a, 16 bots, 300 s, one round):** he
+3.8% stuck, ka 9.3%; both FAILed the gate only on "6% of bot-rounds finished": one finisher a round is all these maps allow, and
+1/16 is under 10%. **Not a PC/Windows thing:** the PC's world model matches the bench (22 movers, 61 switches, 37 checkpoints to the
+real pad) and its stuck spots are the bench's (start room, trapdoor, the ring lane's west start); bench 16-bot runs on the same tree
+(J_*, n18) gave he 4.6% / ka 4.9% (ka runs 2.6-7.5%: one 300 s PC run is one sample). **Cause: crowding at the karts.** 16 karts
+leave one start room; (1) a kart behind another followed it at its pace even when that pace was backwards, so karts behind one
+backing out of the pile backed with it into the start room's back wall and were given up there ("wedged": 59 in 8 runs); (2) a kart
+held behind a stopped kart backed off at once (losing its place) and every such try counted toward giving the kart up like a wall;
+(3) racers walking to a parked kart in the start rows (8 units apart) walked into the next kart's side for 15 s. **Fix (bits):**
+2baf0baf queued behind a stopped kart with no room round it waits 4 s first; going nowhere against another driven kart counts apart
+(about a minute of it gives the kart up, not 8 tries) (16384); cea410ea never backwards after a backing kart (16384); ea3ca3d9 a kart
+approached from beside goes round to its open front or back first, and right by it with no room to stand ducks into the seat (32768).
+**Measured (bench, 16 bots, 360 s, 4 runs a map, M_* = cea410ea vs J_* = e2fb231a):** stuck he 4.6% -> 3.3%, ka 4.9% -> 4.1%; karts
+given up as wedged 59 -> 27; failed get-ins he 29 -> 15, ka 31 -> 28 (ka's left are mostly racers back from a pit walking to a kart
+far off); jams on the course 50 -> 40, start room 12 -> 3; jumps 148/148 at the wheel; 7 of 8 M runs PASS
+(M_ka_3 median 49%, want 50%); no crash. Left at 16 bots: the trapdoor connector (6 jams) and the ring lane's middle (5).
+Note: a run during a brain build on the bench is worthless (K_*_1: 422 frames over 100 ms); builds now run before a batch, not with it.
+Build n21: cs-race.so d78cdf1be580f061b535b959849e212ecb3da0b32844cbfdf53b179858185cd9 in ~/loner-strike-bench/racebrain. Windows dll: build cea410ea.
