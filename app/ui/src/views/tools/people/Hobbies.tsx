@@ -12,10 +12,10 @@ import { errorText } from "../common/api";
 import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
 import { hobbyUses, hobbyWords, type Catalog, type Hobby, type HobbyEdits, type HobbyUses, type People, type Problem } from "./peopleApi";
-import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, TRAIT_WORDS, word } from "./words";
+import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, hobbyModsText, TRAIT_WORDS, word } from "./words";
 const tx = (k: string, v?: Vars) => tr(`hobbies.${k}`, v, "people");
 
-export const MAX_HOBBIES = 64;
+export const MAX_HOBBIES = 160;
 
 /** The hobby list the page edits: the file's, or Loner-Strike's 16 for a file without one */
 export const hobbyList = (people: People, catalog: Catalog): Hobby[] => people.hobbies ?? catalog.builtinHobbies ?? catalog.hobbies.map((id) => ({ id, weight: 10 }));
@@ -98,14 +98,13 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   const words = useQuery({ queryKey: ["tools", "people", "hobby-words", pick], queryFn: ({ signal }) => hobbyWords(pick, signal), enabled: !!en.data, retry: false });
   const shown = words.data && words.data.lang === pick ? words.data : null;
   const [newName, setNewName] = useState("");
+  const [find, setFind] = useState("");
   const [renaming, setRenaming] = useState<{ id: string; to: string } | null>(null);
   const [removing, setRemoving] = useState<{ id: string; uses: HobbyUses | null; error?: string } | null>(null);
 
   const total = list.reduce((n, h) => n + h.weight, 0) || 1;
   /** Loner-Strike's own: its chat lines name them, so a rename keeps the id */
   const shipped = catalog.shippedHobbies ?? BUILTIN;
-  // (by kind: Loner-Strike's in their groups, a host's own last; the list's order inside each)
-  const groups = [...Object.keys(HOBBY_GROUPS), "own"].map((g) => ({ g, rows: list.filter((h) => hobbyGroup(h.id) === g) })).filter((x) => x.rows.length);
   /** what the person calls it in English, with what's not saved yet */
   const ownEn = (id: string) => {
     const e = [...edits.words].reverse().find((w) => w.lang === "en" && w.hobby === id);
@@ -114,6 +113,11 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
   const label = (id: string) => hobbyLabel(id, { [id]: ownEn(id) ?? "" });
   /** what bots type for it in English chat: the person's word, else the id */
   const says = (id: string) => ownEn(id) || id;
+  // (by kind: Loner-Strike's in their groups, a host's own last, the list's order inside each; Find: by its
+  // name, what bots type or the group it's in)
+  const q = find.trim().toLowerCase();
+  const fits = (h: Hobby) => !q || [label(h.id), says(h.id), h.id, hobbyGroupLabel(hobbyGroup(h.id))].some((t) => t.toLowerCase().includes(q));
+  const groups = [...Object.keys(HOBBY_GROUPS), "own"].map((g) => ({ g, rows: list.filter((h) => hobbyGroup(h.id) === g && fits(h)) })).filter((x) => x.rows.length);
   const wordIn = (id: string) => {
     const e = [...edits.words].reverse().find((w) => w.lang === pick && w.hobby === id);
     return e ? e.word : (shown?.mine[id] ?? "");
@@ -209,7 +213,9 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         </label>
         <Info text={tx("wordsInfo")} />
         {words.isError && <span className="pp-warning">{errorText(words.error, tx("couldntReadWords"))}</span>}
+        <input type="search" className="search pp-hob-find" value={find} placeholder={tx("find")} aria-label={tx("find")} onChange={(e) => setFind(e.target.value)} />
       </div>
+      {q && !groups.length && <p className="muted pp-hint">{tx("noMatch", { q: find.trim() })}</p>}
       <ul className={`pp-hob-list${pick !== "en" ? " has-word" : ""}`} aria-label={tx("listLabel")}>
         {groups.flatMap(({ g, rows }) => [
           <li key={`group-${g}`} className="pp-hob-group">
@@ -243,6 +249,11 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
                     <>
                       <strong>{label(h.id)}</strong>
                       <span className="muted pp-hob-id" title={tx("idInfo", { id: h.id })}>{tx("botsSay", { word: says(h.id) })}</span>
+                    {hobbyModsText(h.mods).length > 0 && (
+                      <span className="muted pp-hob-mods" title={tx("modsInfo")}>
+                        {tx("modsFor", { list: hobbyModsText(h.mods).join(", ") })}
+                      </span>
+                    )}
                     </>
                   )}
                 </div>

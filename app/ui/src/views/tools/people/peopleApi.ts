@@ -14,7 +14,7 @@ export type Fixed = { name: string; arch: string; traits: Pair[]; aim: number | 
 export type NameSex = { name: string; sex: string };
 /** A hobby ([hobbies]): its id and how common (0-100, 10 usual). Hobbies are anyone's: they
  *  never decide who is a woman (gm_women and [names] do). */
-export type Hobby = { id: string; weight: number };
+export type Hobby = { id: string; weight: number; /** how common for some people: "region=uk:10 age=kid:0" (people.ini's third field) */ mods?: string };
 /** hobbies: people.ini's [hobbies]; null/absent: the file has none and the game uses Loner-Strike's 16 */
 export type People = { archetypes: Arch[]; weights: Weight[]; conflicts: Conflict[]; fixed?: Fixed[]; hobbies?: Hobby[] | null; sexes?: NameSex[] };
 /** "man" / "woman" as the file has them <-> SexPick's "m" / "f" ("" automatic) */

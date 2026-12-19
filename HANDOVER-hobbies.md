@@ -54,3 +54,26 @@ installed or pushed.
   same way. Bots' 2.0 hobbies differ from the first cut of this branch (none shipped yet); the 16-only behavior is
   the same as before.
 - chatlines.json section labels for r_mygo and the six r_offer_* sections (English only - translate).
+
+## Batch 2 (owner: over 100, so conversations feel real)
+- **123 hobbies** (the 16 + 107; gm_people, people.rs and the page read 160 at most now). 73 more: sports (cricket,
+  rugby, baseball, golf, cycling, ufc, tennis, swimming, climbing, hunting, camping, motocross, karting, surfing, f1,
+  karate), games and tabletop (warhammer, mtg, dnd, finalfantasy, zelda, smash, tonyhawk, guitarhero, newgrounds,
+  myspace, emulators, yugioh, neopets, habbo, sims, maplestory, retro, chess), making (modding, tuning, photography,
+  drawing, writing, hamradio, modelkits, webdesign, collecting), music (drums, karaoke), jobs (farming, nightshift,
+  mechanic, mcdonalds, delivery, construction, trucking), life (baby, dating, divorce, church, cat, aquarium, gardening,
+  motorbike, netcafe, animecon, kids, beer, paperround, driving, grandkids) and rare oddballs at 1 (falconry,
+  beekeeping, juggling, magictricks, metaldetecting, birdwatching). 10 English lines each.
+- **Weights by who they are:** a `[hobbies]` line's third field, `trait=value:weight` words (`cricket|1|region=uk:10
+  region=au:12`, `golf|2|age=adult:3 age=old:12 age=kid:0`; the last that fits wins; 8 at most). An older file's
+  third field ("man", "woman", "-") has no `=` and is still skipped. With any such words in the list, gm_people works
+  the hobbies out again once a bot's traits are settled (hobbies_for, after the leans and a named bot's traits; the
+  same draws, so a host's edit still only moves draws to or from what it changed), and a never-together pair moves a
+  hobby, never a trait. people.rs who_is does the same for a plain lobby. The kids-never pairs from batch 1 are gone
+  (age=kid:0 does it without rolling a kid's age again). Some of the 16 have their own words too (school, work,
+  girlfriend by age; footy by region), and batch 1 got region/age weights (hockey Nordics, nfl/baseball US, anime JP,
+  pokemon/runescape kids...).
+- The generic line is now "{hobby} stuff tomorrow, then bed" (not for sleep); "brb, {hobby} stuff" reads for all.
+- Bot people > Hobbies: 13 groups, a Find box, each row's own weights in a small line ("How common for some: UK 10,
+  Australia 12"). English only - translate: people.json hobbyWord.* (73 more), hobbyGroup.tabletop/outdoors/making/
+  jobs/odd, hobbies.find/noMatch/modsFor/modsInfo.

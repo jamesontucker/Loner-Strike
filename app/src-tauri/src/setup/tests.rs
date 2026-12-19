@@ -221,9 +221,9 @@ fn edited_configs_are_kept() {
     rec.save().unwrap();
     configs();
     let got = std::fs::read_to_string(dir.join("people.ini")).unwrap();
-    assert!(got.contains("\njust_plays|99|") && got.contains("\n[hobbies]\nwc3|10\n") && got.contains("\nmetal|10\nstarcraft|6\n") && got.contains("\ndog|5\n"), "{got}");
+    assert!(got.contains("\njust_plays|99|") && got.contains("\n[hobbies]\nwc3|10\n") && got.contains("\nmetal|10\nstarcraft|6|region=kr:16\n") && got.contains("\ndog|5\n"), "{got}");
     assert_eq!(std::fs::read(dir.join("people.ini.new")).unwrap(), shipped("people.ini"));
-    std::fs::write(dir.join("people.ini"), got.replace("gym|6\n", "")).unwrap();
+    std::fs::write(dir.join("people.ini"), got.replace("gym|4|age=adult:7 age=kid:1\n", "")).unwrap();
     configs();
     let again = std::fs::read_to_string(dir.join("people.ini")).unwrap();
     assert!(!again.contains("gym|") && again.contains("\ndog|5\n") && again.contains("\njust_plays|99|"), "{again}");

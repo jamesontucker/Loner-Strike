@@ -45,7 +45,10 @@
 	what the bot brain is told (send_persona) instead of what the traits make of them; utility
 	(Career's scouting rating) is how well the brain has it use grenades (ls_bot utility), else
 	its skill.
-	Hobbies: people.ini's [hobbies] lists them ("id|how common"; Bot people > Hobbies);
+	Hobbies: people.ini's [hobbies] lists them ("id|how common", 160 at most; Bot people > Hobbies),
+	a third field "region=uk:12 age=kid:0" (trait=value:weight, the last that fits wins) how common
+	one is for some people: then the hobbies are worked out again once who the bot is is settled
+	(hobbies_for; hobby_w);
 	without one, Loner-Strike's own 16. Bots keep the hobbies their names gave them before 2.0
 	(hobby_from). Loner-Strike's own 16 stay known (not rolled) when a [hobbies] list leaves them
 	out, so Career's written players and bot friends into one keep it. Hobbies aren't for men or
@@ -105,7 +108,7 @@ new const TRAIT_VALUES[T_COUNT][] = {
 // little as they can (hobby_from)
 new const BUILTIN_HOBBIES[] = "wc3 wow halo school work cars music lan cz source awp sleep food girlfriend footy metal"
 #define BUILTIN_COUNT 16
-#define MAX_HOBBIES  64
+#define MAX_HOBBIES  160
 #define HOBBY_LEN    16          // an id: 15 letters, digits or _ at most
 #define HOBBY_WEIGHT 10          // how common each of the built-in ones is
 #define HOBBY_MAX_WEIGHT 100
@@ -119,6 +122,13 @@ new g_HobbyOf[BUILTIN_COUNT]         // each built-in one's place in the list (-
 new g_HobbyBase                      // the usual "how common" (most of the built-in ones have it)
 new g_HobbyIdHash[HOBBY_SLOTS]       // each one's id as a number (its extra draw's tickets, hobby_ticket)
 #define HOBBY_KEEP_ID 1262830928     // the tickets for keeping the bot's own hobby ("KEEP")
+// A hobby's own weights for some people ([hobbies] "id|how common|region=uk:12 age=kid:0": a third field
+// with trait=value:weight words; the last that fits a bot wins): who they are when the hobbies are worked
+// out (g_HobbyCtx; -1: nobody, the plain weight)
+#define HOBBY_MODS 8
+new g_HobbyModN[HOBBY_SLOTS], g_HobbyModT[HOBBY_SLOTS][HOBBY_MODS], g_HobbyModV[HOBBY_SLOTS][HOBBY_MODS], g_HobbyModW[HOBBY_SLOTS][HOBBY_MODS]
+new bool:g_HobbyAnyMods
+new g_HobbyCtx[T_COUNT] = { -1, ... }
 new bool:g_HobbyCustom               // the list came from a [hobbies] section
 #define MAX_VALUES  48
 
@@ -930,6 +940,7 @@ load_hobbies(const path[])
 {
 	g_HobbyCount = 0
 	g_HobbyCustom = false
+	g_HobbyAnyMods = false
 	new f = fopen(path, "rt")
 	if (f)
 	{
@@ -961,7 +972,10 @@ load_hobbies(const path[])
 	if (g_HobbyCustom && rollable < 2)
 		log_amx("[gm_people] people.ini [hobbies]: %d a bot can be into (it has two): Loner-Strike's own are used", rollable)
 	if (!g_HobbyCustom || rollable < 2)
+	{
 		builtin_hobbies()
+		g_HobbyAnyMods = false
+	}
 	g_HobbyListed = g_HobbyCount
 	keep_builtin_ids()
 	hobby_tables()
@@ -985,6 +999,7 @@ keep_builtin_ids()
 			new h = g_HobbyCount++
 			copy(g_HobbyName[h], charsmax(g_HobbyName[]), tok)
 			g_HobbyWeight[h] = 0
+			g_HobbyModN[h] = 0
 		}
 	}
 }
@@ -998,6 +1013,7 @@ builtin_hobbies()
 	{
 		copy(g_HobbyName[g_HobbyCount], charsmax(g_HobbyName[]), tok)
 		g_HobbyWeight[g_HobbyCount] = HOBBY_WEIGHT
+		g_HobbyModN[g_HobbyCount] = 0
 		g_HobbyCount++
 	}
 }
@@ -1009,9 +1025,10 @@ read_hobby(const line[])
 {
 	if (g_HobbyCount >= MAX_HOBBIES)
 		return
-	new id[32], weight[8]
+	new id[32], weight[8], mods[200]
 	new pos = split_field(line, 0, id, charsmax(id))
-	split_field(line, pos, weight, charsmax(weight))
+	pos = split_field(line, pos, weight, charsmax(weight))
+	split_field(line, pos, mods, charsmax(mods))
 	strtolower(id)
 	new n = strlen(id)
 	if (!n || n >= HOBBY_LEN)
@@ -1038,6 +1055,26 @@ read_hobby(const line[])
 	new h = g_HobbyCount++
 	copy(g_HobbyName[h], charsmax(g_HobbyName[]), id)
 	g_HobbyWeight[h] = weight[0] ? clamp(str_to_num(weight), 0, HOBBY_MAX_WEIGHT) : HOBBY_WEIGHT
+	// (its own weights for some people: "region=uk:12 age=kid:0"; an older file's "man" / "woman" / "-" has no =)
+	g_HobbyModN[h] = 0
+	new tok[40], p
+	while (contain(mods, "=") > 0 && next_word(mods, p, tok, charsmax(tok)))
+	{
+		new colon = contain(tok, ":"), t, v
+		if (colon <= 0 || g_HobbyModN[h] >= HOBBY_MODS)
+			continue
+		tok[colon] = 0
+		if (!parse_pair(tok, t, v) || t >= T_COUNT)
+		{
+			log_amx("[gm_people] [hobbies] %s: %s isn't a trait=value (skipped)", id, tok)
+			continue
+		}
+		new k = g_HobbyModN[h]++
+		g_HobbyModT[h][k] = t
+		g_HobbyModV[h][k] = v
+		g_HobbyModW[h][k] = clamp(str_to_num(tok[colon + 1]), 0, HOBBY_MAX_WEIGHT)
+		g_HobbyAnyMods = true
+	}
 }
 
 // Which list entry each built-in one is, and the usual "how common" (the weight most of the
@@ -1112,6 +1149,17 @@ hobby_hash(seed, salt)
 	return next_rand(r) & 0xFFFF
 }
 
+// How common a hobby is for the one being worked out (g_HobbyCtx): its own weight for people like
+// them (the last of its trait=value:weight that fits), else the list's
+hobby_w(i)
+{
+	new w = g_HobbyWeight[i]
+	for (new k = 0; k < g_HobbyModN[i]; k++)
+		if (g_HobbyCtx[g_HobbyModT[i][k]] == g_HobbyModV[i][k])
+			w = g_HobbyModW[i][k]
+	return w
+}
+
 // A number for one ticket of a hobby's extra draw: from the name (seed), the draw (slot), the
 // hobby's id (idh) and which of its tickets (j), 31 bits, well mixed (people.rs hobby_ticket)
 hobby_mix(x)
@@ -1140,8 +1188,8 @@ hobby_from(seed, anchor, slot)
 	new total, extra
 	for (new i = 0; i < g_HobbyCount; i++)
 	{
-		total += g_HobbyWeight[i]
-		extra += g_HobbyBuiltin[i] < 0 ? g_HobbyWeight[i] : max(g_HobbyWeight[i] - g_HobbyBase, 0)
+		total += hobby_w(i)
+		extra += g_HobbyBuiltin[i] < 0 ? hobby_w(i) : max(hobby_w(i) - g_HobbyBase, 0)
 	}
 	if (total <= 0)
 		return 0
@@ -1155,7 +1203,7 @@ hobby_from(seed, anchor, slot)
 			low = min(low, hobby_ticket(seed, slot, HOBBY_KEEP_ID, j))
 		for (new i = 0; i < g_HobbyCount; i++)
 		{
-			new w = g_HobbyBuiltin[i] < 0 ? g_HobbyWeight[i] : max(g_HobbyWeight[i] - g_HobbyBase, 0)
+			new w = g_HobbyBuiltin[i] < 0 ? hobby_w(i) : max(hobby_w(i) - g_HobbyBase, 0)
 			for (new j = 0; j < w; j++)
 			{
 				new t = hobby_ticket(seed, slot, g_HobbyIdHash[i], j)
@@ -1170,9 +1218,9 @@ hobby_from(seed, anchor, slot)
 			return best
 	}
 	new h = anchor >= 0 && anchor < BUILTIN_COUNT ? g_HobbyOf[anchor] : -1
-	if (h >= 0 && g_HobbyWeight[h] > 0)
+	if (h >= 0 && hobby_w(h) > 0)
 	{
-		new keep = min(g_HobbyWeight[h], g_HobbyBase)
+		new keep = min(hobby_w(h), g_HobbyBase)
 		if (keep >= g_HobbyBase || hobby_hash(seed, 0x0D3F4A53 + slot) * g_HobbyBase < keep * 65536)
 			return h
 	}
@@ -1180,7 +1228,7 @@ hobby_from(seed, anchor, slot)
 	new sum
 	for (new i = 0; i < g_HobbyCount; i++)
 		if (g_HobbyBuiltin[i] >= 0)
-			sum += min(g_HobbyWeight[i], g_HobbyBase)
+			sum += min(hobby_w(i), g_HobbyBase)
 	if (sum <= 0)
 		return hobby_pick(hobby_hash(seed, 0x1E405B64 + slot), -1)
 	new r = hobby_hash(seed, 0x2F516C75 + slot) * sum / 65536
@@ -1188,7 +1236,7 @@ hobby_from(seed, anchor, slot)
 	{
 		if (g_HobbyBuiltin[i] < 0)
 			continue
-		new w = min(g_HobbyWeight[i], g_HobbyBase)
+		new w = min(hobby_w(i), g_HobbyBase)
 		if (r < w)
 			return i
 		r -= w
@@ -1202,7 +1250,7 @@ hobby_pick(h, skip)
 	new total
 	for (new i = 0; i < g_HobbyCount; i++)
 		if (i != skip)
-			total += g_HobbyWeight[i]
+			total += hobby_w(i)
 	if (total <= 0)
 		return skip >= 0 ? hobby_step(skip) : 0
 	new r = h * total / 65536
@@ -1210,9 +1258,9 @@ hobby_pick(h, skip)
 	{
 		if (i == skip)
 			continue
-		if (r < g_HobbyWeight[i])
+		if (r < hobby_w(i))
 			return i
-		r -= g_HobbyWeight[i]
+		r -= hobby_w(i)
 	}
 	return 0
 }
@@ -1229,7 +1277,7 @@ hobby_step(h)
 	for (new k = 0; k < g_HobbyCount; k++)
 	{
 		h = (h + 1) % g_HobbyCount
-		if (g_HobbyWeight[h] > 0)
+		if (hobby_w(h) > 0)
 			return h
 	}
 	return h
@@ -1369,10 +1417,15 @@ bool:person(id)
 	// the other way round)
 	g_Woman[id] = decide_woman(name, pct, fix)
 	if (fix >= 0)
-	{
 		for (new t = 0; t < T_COUNT; t++)
 			if (g_FixTrait[fix][t] >= 0)
 				g_Trait[id][t] = g_FixTrait[fix][t]
+	// hobbies with their own weights for some people (region=uk:12): the same draws again, now that
+	// who they are is settled (where they're from, how old), and a pair that never goes together moves a hobby
+	if (g_HobbyAnyMods)
+		hobbies_for(id, a, seed, old0, old1)
+	if (fix >= 0)
+	{
 		for (new h = 0; h < 2; h++)
 			if (g_FixHobby[fix][h] >= 0)
 				g_Hobby[id][h] = g_FixHobby[fix][h]
@@ -1380,6 +1433,32 @@ bool:person(id)
 			g_Hobby[id][1] = hobby_step(g_Hobby[id][1])
 	}
 	return true
+}
+
+// The hobbies again for who someone turned out to be (hobby_w: its trait=value:weight words)
+hobbies_for(id, a, seed, old0, old1)
+{
+	for (new t = 0; t < T_COUNT; t++)
+		g_HobbyCtx[t] = g_Trait[id][t]
+	new archHobby = g_ArchHobby[a]
+	g_Hobby[id][0] = archHobby >= 0 ? archHobby : hobby_from(seed, old0, 0)
+	g_Hobby[id][1] = hobby_from(seed, old1, 1)
+	if (g_Hobby[id][1] == g_Hobby[id][0])
+		g_Hobby[id][1] = hobby_other(seed, g_Hobby[id][0])
+	// (a hobby that never goes with one of their traits: the next one, the kind's own hobby kept)
+	for (new tries = 0; tries < 12; tries++)
+	{
+		new c = conflict(id)
+		if (c < 0 || (g_ConfA[c] != T_COUNT && g_ConfB[c] != T_COUNT))
+			break
+		new hv = g_ConfA[c] == T_COUNT ? g_ConfAV[c] : g_ConfBV[c]
+		new h = g_Hobby[id][0] == hv && archHobby < 0 ? 0 : 1
+		g_Hobby[id][h] = hobby_step(g_Hobby[id][h])
+		if (g_Hobby[id][h] == g_Hobby[id][1 - h])
+			g_Hobby[id][h] = hobby_step(g_Hobby[id][h])
+	}
+	for (new t = 0; t < T_COUNT; t++)
+		g_HobbyCtx[t] = -1
 }
 
 // A new name's archetype: weighted, leaning to the lobby's mood (one that doesn't fit is often

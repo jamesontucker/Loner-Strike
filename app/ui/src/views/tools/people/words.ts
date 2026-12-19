@@ -34,14 +34,28 @@ export const VALUE_WORDS = (): Record<string, string> => ({
 /** Loner-Strike's hobbies by kind, for Bot people's Hobbies (people.ini lists the 16, then 2.0's in this
  *  order); a host's own go under "Your own" */
 export const HOBBY_GROUPS: Record<string, string[]> = {
-  games: ["wc3", "wow", "halo", "starcraft", "diablo", "runescape", "gta", "pokemon"],
-  cs: ["awp", "lan", "cz", "source", "mapping", "surf", "hltv", "skins"],
-  sports: ["footy", "skatepark", "snowboarding", "basketball", "nfl", "hockey", "paintball", "gym"],
-  music: ["music", "metal", "guitar", "rap", "djing", "punk"],
-  tech: ["overclocking", "linux", "irc", "limewire"],
-  tv: ["anime", "simpsons", "wrestling"],
-  life: ["school", "college", "work", "mall", "army", "girlfriend", "dog", "cars", "food", "cooking", "sleep", "fishing", "poker"],
+  games: ["wc3", "wow", "halo", "starcraft", "diablo", "runescape", "gta", "pokemon", "finalfantasy", "zelda", "smash", "tonyhawk", "guitarhero", "sims", "maplestory", "emulators", "newgrounds", "neopets", "habbo", "retro"],
+  tabletop: ["mtg", "yugioh", "dnd", "warhammer", "chess"],
+  cs: ["awp", "lan", "cz", "source", "mapping", "surf", "hltv", "skins", "netcafe"],
+  sports: ["footy", "basketball", "nfl", "baseball", "hockey", "cricket", "rugby", "f1", "ufc", "tennis", "golf", "cycling", "swimming", "karate", "skatepark", "snowboarding", "surfing", "motocross", "karting", "paintball", "gym"],
+  outdoors: ["fishing", "hunting", "camping", "climbing", "gardening"],
+  music: ["music", "metal", "guitar", "drums", "rap", "djing", "punk", "karaoke"],
+  making: ["modding", "webdesign", "drawing", "photography", "writing", "modelkits", "tuning", "collecting", "hamradio"],
+  tech: ["overclocking", "linux", "irc", "limewire", "myspace"],
+  tv: ["anime", "animecon", "simpsons", "wrestling"],
+  jobs: ["work", "mall", "mcdonalds", "delivery", "nightshift", "mechanic", "construction", "trucking", "farming", "army"],
+  life: ["school", "college", "driving", "paperround", "girlfriend", "dating", "baby", "kids", "grandkids", "divorce", "church", "dog", "cat", "aquarium", "cars", "motorbike", "food", "cooking", "beer", "sleep", "poker"],
+  odd: ["falconry", "beekeeping", "juggling", "magictricks", "metaldetecting", "birdwatching"],
 };
+/** A hobby's own weights for some people ("region=uk:10 age=kid:0", people.ini's third field) in plain words:
+ *  "UK 10, kid 0" (a region the page has no word for by its code) */
+export const hobbyModsText = (mods?: string) =>
+  (mods ?? "")
+    .split(/\s+/)
+    .map((m) => /^(\w+)=(\w+):(\d+)$/.exec(m))
+    .filter((m): m is RegExpExecArray => !!m)
+    .map(([, , v, n]) => `${VALUE_WORDS()[v] ?? v.toUpperCase()} ${n}`);
+
 /** A hobby's group (HOBBY_GROUPS), "own" for a host's own */
 export const hobbyGroup = (id: string) => Object.keys(HOBBY_GROUPS).find((g) => HOBBY_GROUPS[g].includes(id)) ?? "own";
 export const hobbyGroupLabel = (g: string) => tx(`hobbyGroup.${g}`);
