@@ -1248,6 +1248,32 @@
       "1": "Yes"
     }
   },
+  "sj_kick": {
+    "name": "Kick power",
+    "options": {
+      "0": "Soft",
+      "1": "Normal",
+      "2": "Hard",
+      "3": "Very hard"
+    }
+  },
+  "sj_reset": {
+    "name": "Loose ball resets after",
+    "options": {
+      "0": "15s",
+      "1": "30s",
+      "2": "60s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Goal guard radius",
+    "options": {
+      "0": "Off",
+      "1": "Small",
+      "2": "Normal",
+      "3": "Large"
+    }
+  },
   "sj_bots": {
     "name": "Bots chase the ball",
     "options": {

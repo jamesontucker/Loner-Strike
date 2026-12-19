@@ -158,7 +158,10 @@
     "kz_show_timer": "How the run timer shows for someone who joins. Each player can change theirs with /timer",
     "deathrun_terrnfd": "The trap terrorist takes no fall damage, to get around the map quickly",
     "deathrun_blockkill": "Whether players can kill themselves from the console (kill), to skip a hard course",
-    "deathrun_semiclip": "Runners pass through each other instead of pushing each other into the traps"
+    "deathrun_semiclip": "Runners pass through each other instead of pushing each other into the traps",
+    "sj_kick": "How hard a kick sends the ball (Strength upgrades add to it)",
+    "sj_reset": "A ball nobody touches goes back to the middle after this long",
+    "sj_goalsafety": "How close to their own goal the goal's mascot attacks enemies, against camping in front of the goal"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
