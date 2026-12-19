@@ -718,6 +718,10 @@ async fn local_bench_real() {
         let _ = writeln!(f, "{line}");
         println!("stand-in: {line}");
     };
+    // (LS_BENCH_HELD=1: the suggestion goes to a dead caller - bot_kill just before it - so gm_tactics holds it, tells
+    // the person, and the caller answers it in team chat when he's back next round; sugdead-120)
+    let held = std::env::var("LS_BENCH_HELD").is_ok_and(|v| v == "1");
+    let caller_game = super::clan::game_name(&c, c.player(&caller_id).unwrap());
     let start = Instant::now();
     let (mut names, mut tried, mut last_round) = (Vec::<String>::new(), 0usize, -1i64);
     let mut taken = 0;
@@ -761,6 +765,17 @@ async fn local_bench_real() {
         if tried >= 5 && round != last_round {
             break;
         }
+        // (held: the one suggestion, then the rounds it takes him to answer it)
+        if held && tried >= 1 {
+            if round != last_round {
+                last_round = round;
+                tried += 1;
+            }
+            if tried >= 4 {
+                break;
+            }
+            continue;
+        }
         if round != last_round && tried < 5 {
             last_round = round;
             // (career_live.json's round moves at the round's end, when the caller may be dead until the next one
@@ -769,6 +784,10 @@ async fn local_bench_real() {
             // (he takes a suggestion with gm_career_trust's odds, else "nah not this round": chance, so the take path
             // is checked with him trusting the person fully - set each time, as gm_scrim sets it when the night goes live)
             let _ = g.rcon.send("gm_career_trust 100");
+            if held {
+                println!("bot_kill: {:?}", g.rcon.send(&format!("bot_kill \"{caller_game}\"")).unwrap_or_default().trim());
+                tokio::time::sleep(Duration::from_secs(2)).await;
+            }
             say(&format!("say suggest {}", names[tried % names.len()]));
             tried += 1;
             tokio::time::sleep(Duration::from_secs(3)).await;
@@ -810,6 +829,14 @@ async fn local_bench_real() {
     println!("caller's answers: {oks:?}");
     assert!(!names.is_empty(), "no plan names in the night's plan file");
     assert!(taken > 0, "the caller never took a suggested plan ({tried} suggestions)");
+    if held {
+        // (the held one's answer: his "ok <plan>" in team chat, after he was back; and gm_tactics' note of both steps)
+        assert!(oks.iter().any(|l| l.contains("say_team \"ok ")), "the caller never answered the held suggestion in team chat: {oks:?}");
+        let amx = std::fs::read_dir(&out).into_iter().flatten().flatten().filter(|e| e.file_name().to_string_lossy().starts_with("amx_")).map(|e| String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).to_string()).collect::<String>();
+        let (waits, back) = (amx.contains("calls: a suggestion for"), amx.contains("calls: the waiting suggestion to the caller, back"));
+        println!("held: waits {waits} back {back}");
+        assert!(waits && back, "gm_tactics didn't hold it for the dead caller (waits {waits}, back {back})");
+    }
     assert!(paused, "the clan's timeout never came up: {t}");
     println!("LOCAL BENCH PASS {}", json!({"night": scrim, "taken": taken, "suggestions": tried, "ok_lines": oks.len()}));
 }
