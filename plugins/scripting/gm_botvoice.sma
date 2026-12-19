@@ -640,7 +640,10 @@ assign(id)
 			// (a man's voice stored for a bot that's a woman now, or the other way round: a man or a woman
 			// chosen for it in Bot people, or the Men and women slider moved: one that fits is picked again;
 			// a card's own voice stays as the person picked it)
-			if (pinned || g_VSex[i] == trait(id, "woman", 0))
+			// (and a voice far from the player's age band: a teen with a man of 55's voice, kept from
+			// an older install, is picked again too; a card's or Bot people's pinned voice stays; N-13)
+			new age = clamp(trait(id, "age", 2), 0, 3)
+			if (pinned || (g_VSex[i] == trait(id, "woman", 0) && g_VAge[i] >= AGE_LO[age] - 8 && g_VAge[i] <= AGE_HI[age] + 8))
 			{
 				g_Voice[id] = i
 				if (!equal(had, g_VName[i]) || pinned)
