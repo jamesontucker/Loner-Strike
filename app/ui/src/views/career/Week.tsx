@@ -16,7 +16,7 @@ import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
-import { NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
+import { GuideHandoff, NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
 import { startReady } from "./nav";
 import { gameOf, KeepButton } from "./live/WatchMatch";
 
@@ -83,6 +83,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
             )}
           </div>
         )}
+        {!guide.cur && <GuideHandoff view={view} />}
         <NeedsYou view={view} openTab={openTab} skipLocker={!guide.cur && !!tonight && oldWaiting(c) && tonight.state === "next"} />
       </section>
       <section className="wk-hdr hm-weekhead">

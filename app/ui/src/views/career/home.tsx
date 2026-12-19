@@ -144,6 +144,27 @@ function matchDay(view: View): string {
   return d ? fmtDate(d, { weekday: "long" }).toLowerCase() : "";
 }
 
+const HANDOFF = "ls.career.guide.handoff";
+/** The guide's last word, once, on Home after the first match night (it just went before; F-10's
+ *  hand-off line. The New notes for each system and a What's what in Help wait for the Career
+ *  structure review, CAREER-IA.md) */
+export function GuideHandoff({ view }: { view: View }) {
+  const { t } = useT("career");
+  const [, bump] = useState(0);
+  const c = view.career;
+  const firstSeason = !(view.ladder?.history ?? []).length;
+  const played = c.nights.some((n) => n.state === "done" && n.kind === "match");
+  if (!firstSeason || !played || read(OFF).includes(c.id) || read(HANDOFF).includes(c.id)) return null;
+  return (
+    <section className="hm-guide hm-guide-handoff" data-guide-handoff>
+      <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {t("guide.handoff")}</p>
+      <div className="hm-guide-row">
+        <button type="button" className="btn primary small" onClick={() => (write(HANDOFF, [...read(HANDOFF), c.id]), bump((n) => n + 1))}>{t("guide.handoffOk")}</button>
+      </div>
+    </section>
+  );
+}
+
 /** The guide again, from the start (Career settings › Help) */
 export function restartGuide(career: string) {
   write(OFF, read(OFF).filter((x) => x !== career));

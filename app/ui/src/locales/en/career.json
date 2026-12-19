@@ -5179,6 +5179,8 @@
     "title": "First week",
     "of": "step {{n}} of {{count}}",
     "skip": "Skip the guide",
+    "handoff": "that's the basics. the rest explains itself the first time you open it: the fund, rivals, crowds, cups. the guide's in Career settings › Help if you want it again",
+    "handoffOk": "Got it",
     "steps": {
       "team": {
         "title": "Meet your clan",
