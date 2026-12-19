@@ -53,7 +53,8 @@ installed or pushed.
   (70%+ kept); the shipped test checks gym 6 -> 12 moves only to gym; gm_people_selftest checks skate 20 -> 40 the
   same way. Bots' 2.0 hobbies differ from the first cut of this branch (none shipped yet); the 16-only behavior is
   the same as before.
-- chatlines.json section labels for r_mygo and the six r_offer_* sections (English only - translate).
+- The chatlines.json labels for r_mygo and the six r_offer_* sections are integration's (chatlabels-120), not this
+  branch's: every_shipped_section_has_a_plain_label passes once that's in feat14-120.
 
 ## Batch 2 (owner: over 100, so conversations feel real)
 - **123 hobbies** (the 16 + 107; gm_people, people.rs and the page read 160 at most now). 73 more: sports (cricket,
