@@ -258,8 +258,12 @@ function ReadyBanner({ v, act, busy, play, playing }: { v: FriendView; act: Act;
 
 function TeamView({ v }: { v: FriendView }) {
   const { t } = useT("coop");
-  const five = v.roster.filter((p) => !p.bench);
-  const bench = v.roster.filter((p) => p.bench);
+  // (a Coach host watches: the first on the bench plays in the five, as night.rs lineup has it; K-39)
+  const coach = v.career.role === "coach";
+  const starters = v.roster.filter((p) => !p.bench);
+  const onBench = v.roster.filter((p) => p.bench);
+  const five = coach ? [...starters, ...onBench.slice(0, 1)] : starters;
+  const bench = coach ? onBench.slice(1) : onBench;
   const plate = (p: Card) => (
     <div key={p.id} className={`coop-plate${p.id === v.me.player?.id ? " me" : ""}`} data-plate={p.id}>
       <Portrait id={p.id} name={p.name} game={v.career.game} size={96} />
@@ -271,7 +275,14 @@ function TeamView({ v }: { v: FriendView }) {
   );
   return (
     <section className="rooms-box coop-box">
-      <div className="coop-plates"><div className="coop-plate host"><Portrait id="you" name={v.host} game={v.career.game} size={96} /><b>{v.host}</b><small>{t("captain")}</small><span className="coop-tag person">{t("person")}</span></div>{five.map(plate)}</div>
+      {coach ? (
+        <>
+          <div className="coop-plates">{five.map(plate)}</div>
+          <div className="coop-plates"><div className="coop-plate host" data-coach-host><Portrait id="you" name={v.host} game={v.career.game} size={96} /><b>{v.host}</b><small>{t("coachHost")}</small><span className="coop-tag person">{t("person")}</span></div></div>
+        </>
+      ) : (
+        <div className="coop-plates"><div className="coop-plate host"><Portrait id="you" name={v.host} game={v.career.game} size={96} /><b>{v.host}</b><small>{t("captain")}</small><span className="coop-tag person">{t("person")}</span></div>{five.map(plate)}</div>
+      )}
       {bench.length > 0 && <><h4>{t("benchTitle")}</h4><div className="coop-plates">{bench.map(plate)}</div></>}
       <p className="rooms-small rooms-dim">{t("teamNote", { host: v.host })}</p>
     </section>

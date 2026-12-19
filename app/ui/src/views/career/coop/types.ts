@@ -22,7 +22,7 @@ export type HostView = {
   former: [string, string, string][];
 };
 export type FriendView = {
-  career: { id: string; clan: string; tag: string; game: string; year: number; season: string; week: number; consequences: string; pace: string };
+  career: { id: string; clan: string; tag: string; game: string; year: number; season: string; week: number; consequences: string; pace: string; /** the host's role (an older host's app doesn't say): a Coach watches from the side */ role?: string };
   host: string;
   me: { id: string; name: string; officer: boolean; made: boolean; /** whether the host's app knows their SteamID (without it their player is a bot on co-op nights; an older host's app doesn't say) */ steam?: boolean; player: Card | null; /** what the bots remember from what you said in #clan (theirs alone: lockermem.rs) */ talked?: { id: number; who: string; kind: string; state: string; text: string }[] };
   roster: Card[];

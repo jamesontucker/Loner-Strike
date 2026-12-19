@@ -209,6 +209,7 @@
   "person": "Person",
   "bot": "Bot",
   "captain": "Captain",
+  "coachHost": "Coach, watching from the side",
   "thatsYou": "That's you",
   "benchTitle": "Bench",
   "teamNote": "You see the team, the league and the Locker room. The lineup, tryouts, money and settings are {{host}}'s.",
