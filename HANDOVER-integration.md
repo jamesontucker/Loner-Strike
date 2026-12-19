@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3 (not in f14r12 / install-r58): career-nights-120 1e47fae2f (13 commits: team keeper + voided mixed rounds N-01, rejoin,
+recordings, plan line, simrec fixes; gm_scrim, gm_simrec, gm_tactics + 2 more recompiled; career 403, 290 Career specs). Its rig F:\ls-careernights
+(night scripts reusable for an N-01 rejoin night) can go after my gate. **N-01's root cause is in ReHLDS: ls-bot-steamdrop 9961a36 (~/rehlds-botdrop)**
+- shipping it needs an ls11 engine release + the pin in setup/foundation.rs (the owner's call); testable on the rig engine only, the pinned engine
+stays. Second install pins: install-r58 fdc01ed1e (+ career-ia-120 when its hash lands, then a Career-spec rerun).
+
 ## INSTALLED 2026-12-19 06:28-06:33 on the PC: **first install = install-r57 3a0682342** (f14r11-gated head), exe **AFDECA7767E0**, brain **ls-120r8 05ac64d7 =
 2F39B760C85F** in cstrike, czero (Z-11: czero's 15 components re-laid by setup, gm_botchat 06:31) and the tester. install-c13.ps1 = v8 (v7 kept as
 install-c13-v7.ps1). Backup in backup-c13h.txt. Tester restarted (post57): r8 in use, meta 9/9, amxx 40/40; ls-voice heard both clips right
