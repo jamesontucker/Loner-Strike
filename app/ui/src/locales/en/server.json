@@ -159,6 +159,8 @@
     "maxInvited": "8 friends can come at once. Uncheck one first.",
     "notInLast": "That bot wasn't in your last game.",
     "onePlayer": "A friend comes from a .lsplayer file (one player).",
+    "voiceNeedsSex": "Pick Man or Woman first: a voice is a man's or a woman's.",
+    "voiceNoFit": "That voice doesn't fit: pick one of the same sex from the voice pack.",
     "whoToAdd": "Pick a bot from your last game, or make one."
   },
   "botmemory": {
@@ -1126,6 +1128,23 @@
     "pickWhichListToShare": "Pick which list to share.",
     "serverIsntSetUp": "That server isn't set up yet.",
     "unknownList": "Unknown list."
+  },
+  "looks": {
+    "badSide": "A model is for the CT side or the T side.",
+    "modelGone": "That model isn't installed any more.",
+    "modelOtherSide": "That model is for the other side.",
+    "noOne": "That person isn't in this career.",
+    "nothing": "Nothing to change.",
+    "photoBig": "That picture is too big. Pick one under 8 MB.",
+    "photoCouldntSave": "Couldn't save the photo ({{reason}}).",
+    "photoNotPicture": "That file isn't a PNG, JPG or WebP picture.",
+    "photoSmall": "That picture is too small. Pick one at least 16 pixels a side.",
+    "photoUnreadable": "Couldn't read that picture. It may be damaged, or bigger than 8192 pixels a side.",
+    "voiceGone": "That voice isn't in the voice pack.",
+    "voiceOtherAge": "That voice doesn't fit this player's age.",
+    "voiceOtherLang": "That voice doesn't speak the language this player chats in.",
+    "voiceOtherSex": "That voice doesn't fit: pick one of the same sex.",
+    "youNoVoice": "Your voice is your own: it's your microphone."
   },
   "mapcopy": {
     "noMapsAreBeingCopied": "No maps are being copied right now.",

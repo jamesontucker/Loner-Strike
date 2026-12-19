@@ -207,6 +207,76 @@ pub fn write_clan_model(g: &crate::game::Game, tag: &str, model: &str, logo_png:
     Ok(name)
 }
 
+/// Skin Studio's saved player skins that Career can put on a person: (skin id, its name, the stock
+/// model it's made on). The VIP's isn't one (nobody plays the VIP's class).
+pub fn player_skins(g: &crate::game::Game) -> Vec<(String, String, String)> {
+    let mut out: Vec<(String, String, String, i64)> = std::fs::read_dir(ws::store_dir(&g.app))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| {
+            let p = e.path();
+            let id = p.file_name()?.to_str()?.strip_suffix(".lsskin")?.to_string();
+            if !ws::valid_id(&id) {
+                return None;
+            }
+            let s = ws::read_skin(&p).ok()?;
+            let Some(Target::Player(model)) = ws::target_of(s["weapon"].as_str().unwrap_or("")) else { return None };
+            crate::servercontent::class_team(&model)?;
+            Some((id, s["name"].as_str().unwrap_or("").to_string(), model, s["created"].as_i64().unwrap_or(0)))
+        })
+        .collect();
+    out.sort_by_key(|x| std::cmp::Reverse(x.3));
+    out.into_iter().map(|(a, b, c, _)| (a, b, c)).collect()
+}
+
+/// The name a saved player skin is worn under on a Career night: "lss" and 8 hex digits of its id
+/// (inside gm_scrim's and cs_set_user_model's limits; never a stock name, never a clan's "lsc").
+pub fn skin_model_name(id: &str) -> String {
+    let mut h: u32 = 0x811c9dc5;
+    for b in id.bytes() {
+        h = (h ^ b as u32).wrapping_mul(16777619);
+    }
+    format!("lss{h:08x}")
+}
+
+/// Writes a saved player skin into each game folder under its own name (`skin_model_name`), made
+/// from the game's original model of its class the way Skin Studio applies it (its textures and
+/// stickers): a joining player downloads it like any model a server uses, and the stock files are
+/// never touched. Returns (the model's name, its side: "ct" or "t"). Nothing is left half written.
+pub fn write_skin_model(g: &crate::game::Game, id: &str, game_dirs: &[&Path]) -> Result<(String, &'static str), String> {
+    let s = ws::read_skin(&ws::skin_path(g, id)?)?;
+    let Some(Target::Player(model)) = ws::target_of(s["weapon"].as_str().unwrap_or("")) else { return Err("That skin isn't a player skin.".into()) };
+    let side = crate::servercontent::class_team(&model).ok_or("The VIP's skin can't be worn on a team.")?;
+    let rel = ws::player_rel(&model);
+    let base = ws::base_file(g, &rel, false).ok_or("That skin's model isn't in your game.")?;
+    let bytes = crate::goldsrc::read_capped(&base, "model file", mdl::MAX_MDL).map_err(|e| e.to_string())?;
+    let m = s["models"].as_array().into_iter().flatten().find(|m| m["path"].as_str().is_some_and(|p| p.eq_ignore_ascii_case(&rel)));
+    let textures: Vec<&Value> = m.and_then(|m| m["textures"].as_array()).into_iter().flatten().collect();
+    let stickers: Vec<Sticker> = m.and_then(|m| m["layers"].as_array()).into_iter().flatten().map(ws::sticker_of).collect::<Result<_, _>>()?;
+    let mut skipped = Vec::new();
+    let out = ws::build_model_bytes(bytes.clone(), &rel, &textures, &stickers, s["dither"].as_bool().unwrap_or(true), &mut skipped)?.unwrap_or(bytes);
+    let name = skin_model_name(id);
+    let dest_rel = format!("models/player/{name}/{name}.mdl");
+    let mut written = Vec::new();
+    for d in game_dirs {
+        let dest = d.join(&dest_rel);
+        // (the same file already there: left as it is)
+        if std::fs::read(&dest).ok().as_deref() == Some(&out[..]) {
+            continue;
+        }
+        let r = dest.parent().map_or(Ok(()), std::fs::create_dir_all).map_err(|e| e.to_string()).and_then(|_| crate::sys::write_atomic(&dest, &out).map_err(|e| e.to_string()));
+        if let Err(e) = r {
+            for w in &written {
+                let _ = std::fs::remove_file(w);
+            }
+            return Err(format!("Couldn't write {dest_rel}: {e}"));
+        }
+        written.push(dest);
+    }
+    Ok((name, side))
+}
+
 /// A sticker for `make_skin`: a picture (PNG, any size, see-through background), its place,
 /// size (1 = the place's own) and opacity.
 pub struct StickerSpec {

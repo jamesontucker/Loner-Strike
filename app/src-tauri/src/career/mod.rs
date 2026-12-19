@@ -75,6 +75,7 @@ pub mod night;
 pub mod pace;
 pub mod alerts; // Career desktop notifications: which moments notify and how (careernotify.rs shows them)
 pub mod people;
+pub mod persona; // a person's own photo, model on each side and voice (Looks)
 pub mod playbook;
 pub mod quick;
 pub mod recordings;
@@ -2307,6 +2308,8 @@ async fn api_import_career(headers: HeaderMap, Json(req): Json<ImportCareerReq>)
             return err(e);
         }
         let dir = save::dir(&id);
+        // (the people's photos the file carries: each made again from its bytes)
+        persona::import_photos(&dir, &mut c, &file["photos"]);
         if let Err(e) = save::save_to(&dir, &c) {
             return err(e);
         }
@@ -4019,6 +4022,8 @@ pub fn routes() -> Router<Shared> {
         .merge(coop::routes())
         // the live match page (live.rs)
         .merge(live::routes())
+        // a person's own looks: photo, model, voice (persona.rs)
+        .merge(persona::routes())
 }
 
 #[derive(Deserialize)]

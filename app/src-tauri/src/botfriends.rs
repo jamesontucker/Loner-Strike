@@ -197,6 +197,9 @@ pub struct Change {
     /// a man or a woman: "m", "f", or "" (automatic: by the name and the Men and women slider in a
     /// game, the career's own slider in Career)
     pub gender: Option<String>,
+    /// the card's voice from the voice pack: an id, or "" / "auto" (the game picks one by the name).
+    /// Only a voice of the card's sex; a change of sex that the voice doesn't fit sets it back to "".
+    pub voice: Option<String>,
 }
 
 pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
@@ -233,6 +236,27 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
             return Err(crate::i18n::Msg::new("botfriends.badGender", "A man or a woman is man, woman, or automatic.").en());
         }
         f.card.gender = g.clone();
+        // (a voice of the other sex, or with the sex left automatic, isn't kept: Automatic)
+        if !f.card.voice.is_empty() {
+            let sex = crate::botvoice::pack::list().into_iter().find(|v| v.id == f.card.voice).map(|v| v.sex);
+            if g.is_empty() || sex.is_some_and(|s| s != *g) {
+                f.card.voice = String::new();
+            }
+        }
+    }
+    if let Some(v) = &ch.voice {
+        if v.is_empty() || v == "auto" {
+            f.card.voice = String::new();
+        } else {
+            if f.card.gender != "m" && f.card.gender != "f" {
+                return Err(crate::i18n::Msg::new("botfriends.voiceNeedsSex", "Pick Man or Woman first: a voice is a man's or a woman's.").en());
+            }
+            let fits = crate::career::budget::valid_voice(v) && crate::botvoice::pack::list().iter().any(|x| x.id == *v && x.sex == f.card.gender);
+            if !fits {
+                return Err(crate::i18n::Msg::new("botfriends.voiceNoFit", "That voice doesn't fit: pick one of the same sex from the voice pack.").en());
+            }
+            f.card.voice = v.clone();
+        }
     }
     Ok(())
 }
@@ -808,6 +832,9 @@ struct UpdateReq {
     /// a man or a woman: m, f, or "" (automatic)
     #[serde(default)]
     gender: Option<String>,
+    /// the card's voice: an id, or "" (automatic)
+    #[serde(default)]
+    voice: Option<String>,
 }
 
 async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<UpdateReq>) -> Reply {
@@ -820,7 +847,7 @@ async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
                 s.notes.clear();
             }
             if let Some(id) = &req.id {
-                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone(), mic: req.mic.clone(), gender: req.gender.clone() })?;
+                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone(), mic: req.mic.clone(), gender: req.gender.clone(), voice: req.voice.clone() })?;
             }
             Ok(Value::Null)
         })

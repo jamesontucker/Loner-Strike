@@ -379,6 +379,16 @@ pub fn write_night(g: Option<&crate::game::Game>, dir: &Path, data: &Path, c: &C
             ini.push_str("\r\n");
         }
     }
+    // (each person's own model on a side, when one is picked: gm_scrim reads "look=" and "lookyou=" in
+    // plugin_precache too; a pick that can't be worn tonight is Automatic, and the journal says why)
+    let (looks, notes) = super::persona::night_lines(g, c, &all, &[dir]);
+    for l in looks {
+        ini.push_str(&l);
+        ini.push_str("\r\n");
+    }
+    for note in notes {
+        super::save::journal(&super::save::dir(&c.id), serde_json::json!({"at": crate::sys::now() as u64, "what": "lookAuto", "night": n.id, "note": note}));
+    }
     crate::sys::write_atomic(&data.join(MATCH_FILE), ini.as_bytes()).map_err(fail)?;
     // (the game feel extras: career_feel.ini and the night's sprites, or nothing when all are off)
     let plan = super::feel::write(g, dir, data, c, n, &id)?;

@@ -407,10 +407,11 @@ pub fn journal(folder: &Path, entry: Value) {
 
 /// Every career on this computer, newest played first (from the folders: no index to go stale)
 /// A whole career as one file to keep or move to another computer: the state and its journal
-/// (recordings stay where they are: they're referenced by name)
+/// (recordings stay where they are: they're referenced by name), and the people's own photos
 pub fn export(folder: &Path, c: &Career) -> Value {
     let journal: Vec<Value> = std::fs::read_to_string(folder.join("journal.jsonl")).unwrap_or_default().lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
-    serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(c).unwrap_or_default(), "journal": journal})
+    // (and the people's photos: persona.rs)
+    serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(c).unwrap_or_default(), "journal": journal, "photos": super::persona::export_photos(folder, c)})
 }
 
 /// The biggest career file that comes back in (its text). The import route takes a body big
