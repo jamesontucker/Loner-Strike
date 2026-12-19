@@ -15,6 +15,7 @@ import "./league.css";
 import "./scouting.css";
 import { inReady } from "./nav";
 import { nextReal } from "./more/leagueKit";
+import { LooksButton } from "./looksKit";
 
 /** The rows here: the five bot settings, and Utility (grenades), ranged and worded the same way */
 const ROWS = [...STATS, "utility"] as const;
@@ -175,6 +176,7 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
             <b className="sc-mt">{p.name}</b>
             <span className="lg-dim">{t(`lineup.pos.${p.pos}`)}</span>
             <span className={`lg-small ${trial && k !== "seen" ? "lg-sig" : "sc-ok"}`}>{src}</span>
+            <LooksButton c={view.career} setView={setView} who={p.id} />
           </div>
         </div>
         {o && (

@@ -1,0 +1,63 @@
+{
+  "button": "Looks",
+  "title": "{{name}}: looks",
+  "you": "You",
+  "close": "Close",
+  "opening": "Opening…",
+  "saving": "Saving…",
+  "unreachable": "Couldn't reach Loner-Strike. Try again in a moment.",
+  "photo": {
+    "title": "Photo",
+    "note": "The picture shown for this person everywhere in Career. Right now it's their model's picture.",
+    "noteOwn": "Your own photo, shown for this person everywhere in Career.",
+    "change": "Change photo",
+    "default": "Use the default",
+    "save": "Save photo",
+    "cancel": "Cancel",
+    "saved": "Photo saved.",
+    "cleared": "Back to the default picture.",
+    "cropNote": "Drag the picture to place it in the square, and zoom in if you like. It's kept at 256 x 256.",
+    "cropLabel": "The square that's kept",
+    "zoom": "Zoom",
+    "tooBig": "That picture is too big. Pick one under 20 MB.",
+    "notPicture": "That file isn't a PNG, JPG or WebP picture.",
+    "tooManyPixels": "That picture is bigger than 8192 pixels a side. Pick a smaller one.",
+    "tooSmall": "That picture is too small. Pick one at least 16 pixels a side.",
+    "unreadable": "Couldn't read that picture. It may be damaged."
+  },
+  "model": {
+    "title": "Model",
+    "note": "The player model they wear on Career nights, for each side. Everyone who joins the night sees it.",
+    "noteYou": "The player model you wear on Career nights, for each side. The game puts it on you when you spawn (on a co-op night, on the host). Everyone who joins sees it.",
+    "ct": "CT side",
+    "t": "T side",
+    "ctLabel": "Model on the CT side",
+    "tLabel": "Model on the T side",
+    "auto": "Automatic",
+    "autoNote": "Automatic: the clan's model for this side, with the clan's logo when it has one.",
+    "stock": "Game models",
+    "skins": "Skin Studio",
+    "custom": "Custom models",
+    "skinNote": "A Skin Studio skin of {{base}}. It's worn under its own name, so the game's own {{base}} stays as it is.",
+    "customNote": "A custom model from your game's models folder. A co-op night's server gets a copy.",
+    "missing": "{{pick}} isn't installed any more, so it's Automatic for now. Pick another, or put it back.",
+    "preview": "Model preview",
+    "previewAuto": "Automatic has no preview: it's whatever the clan wears that night.",
+    "opening": "Opening the model…"
+  },
+  "voice": {
+    "title": "Voice",
+    "you": "Your voice is your own: your microphone.",
+    "noPack": "The bot voice pack isn't on this computer. Get it on the Bots page to pick a voice.",
+    "noteM": "Voices for a man who chats in {{lang}}. Automatic: the game picks one that fits the name.",
+    "noteF": "Voices for a woman who chats in {{lang}}. Automatic: the game picks one that fits the name."
+  },
+  "named": {
+    "voiceNeedsSex": "Pick Man or Woman first to choose a voice.",
+    "voiceReset": "The voice went back to Automatic: it didn't fit Man or Woman any more.",
+    "voiceNote": "Voices for someone who chats in {{lang}} with the Bots page's settings now.",
+    "voiceResetKind_one": "A named bot's voice went back to Automatic: it didn't fit the kind's age any more.",
+    "voiceResetKind_other": "{{count}} named bots' voices went back to Automatic: they didn't fit the kind's age any more.",
+    "voiceResetAge": "The voice went back to Automatic: it didn't fit the new age."
+  }
+}
