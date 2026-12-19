@@ -676,7 +676,7 @@
     "listLabel": "Hobbies",
     "find": "Find a hobby",
     "noMatch": "No hobby matches “{{q}}”.",
-    "modsFor": "How common for some: {{list}}",
+    "modsFor": "For some: {{list}}",
     "modsInfo": "people.ini gives this hobby its own weight for some people (where they're from, their age): the last one that fits a bot counts.",
     "botsSay": "bots type “{{word}}”",
     "idInfo": "The game knows it as {{id}}: chat lines with hobby={{id}} are about it.",

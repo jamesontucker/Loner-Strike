@@ -118,7 +118,80 @@
       "mall",
       "college",
       "army",
-      "dog"
+      "dog",
+      "cricket",
+      "rugby",
+      "baseball",
+      "golf",
+      "cycling",
+      "ufc",
+      "tennis",
+      "swimming",
+      "climbing",
+      "hunting",
+      "camping",
+      "motocross",
+      "karting",
+      "surfing",
+      "f1",
+      "karate",
+      "warhammer",
+      "mtg",
+      "dnd",
+      "finalfantasy",
+      "zelda",
+      "smash",
+      "tonyhawk",
+      "guitarhero",
+      "newgrounds",
+      "myspace",
+      "emulators",
+      "yugioh",
+      "neopets",
+      "habbo",
+      "sims",
+      "maplestory",
+      "retro",
+      "chess",
+      "modding",
+      "tuning",
+      "photography",
+      "drawing",
+      "writing",
+      "hamradio",
+      "modelkits",
+      "webdesign",
+      "collecting",
+      "drums",
+      "karaoke",
+      "farming",
+      "nightshift",
+      "mechanic",
+      "mcdonalds",
+      "delivery",
+      "construction",
+      "trucking",
+      "baby",
+      "dating",
+      "divorce",
+      "church",
+      "cat",
+      "aquarium",
+      "gardening",
+      "motorbike",
+      "netcafe",
+      "animecon",
+      "kids",
+      "beer",
+      "paperround",
+      "driving",
+      "grandkids",
+      "falconry",
+      "beekeeping",
+      "juggling",
+      "magictricks",
+      "metaldetecting",
+      "birdwatching"
     ],
     "letters": [
       {
@@ -420,7 +493,80 @@
       "mall",
       "college",
       "army",
-      "dog"
+      "dog",
+      "cricket",
+      "rugby",
+      "baseball",
+      "golf",
+      "cycling",
+      "ufc",
+      "tennis",
+      "swimming",
+      "climbing",
+      "hunting",
+      "camping",
+      "motocross",
+      "karting",
+      "surfing",
+      "f1",
+      "karate",
+      "warhammer",
+      "mtg",
+      "dnd",
+      "finalfantasy",
+      "zelda",
+      "smash",
+      "tonyhawk",
+      "guitarhero",
+      "newgrounds",
+      "myspace",
+      "emulators",
+      "yugioh",
+      "neopets",
+      "habbo",
+      "sims",
+      "maplestory",
+      "retro",
+      "chess",
+      "modding",
+      "tuning",
+      "photography",
+      "drawing",
+      "writing",
+      "hamradio",
+      "modelkits",
+      "webdesign",
+      "collecting",
+      "drums",
+      "karaoke",
+      "farming",
+      "nightshift",
+      "mechanic",
+      "mcdonalds",
+      "delivery",
+      "construction",
+      "trucking",
+      "baby",
+      "dating",
+      "divorce",
+      "church",
+      "cat",
+      "aquarium",
+      "gardening",
+      "motorbike",
+      "netcafe",
+      "animecon",
+      "kids",
+      "beer",
+      "paperround",
+      "driving",
+      "grandkids",
+      "falconry",
+      "beekeeping",
+      "juggling",
+      "magictricks",
+      "metaldetecting",
+      "birdwatching"
     ],
     "traits": [
       {
@@ -4267,56 +4413,6 @@
           "key": "hobby",
           "value": "girlfriend"
         }
-      },
-      {
-        "a": {
-          "key": "age",
-          "value": "kid"
-        },
-        "b": {
-          "key": "hobby",
-          "value": "college"
-        }
-      },
-      {
-        "a": {
-          "key": "age",
-          "value": "kid"
-        },
-        "b": {
-          "key": "hobby",
-          "value": "army"
-        }
-      },
-      {
-        "a": {
-          "key": "age",
-          "value": "kid"
-        },
-        "b": {
-          "key": "hobby",
-          "value": "mall"
-        }
-      },
-      {
-        "a": {
-          "key": "age",
-          "value": "kid"
-        },
-        "b": {
-          "key": "hobby",
-          "value": "poker"
-        }
-      },
-      {
-        "a": {
-          "key": "age",
-          "value": "kid"
-        },
-        "b": {
-          "key": "hobby",
-          "value": "djing"
-        }
       }
     ],
     "fixed": [],
@@ -4335,10 +4431,12 @@
       },
       {
         "id": "school",
+        "mods": "age=kid:14 age=teen:14 age=adult:2",
         "weight": 10
       },
       {
         "id": "work",
+        "mods": "age=teen:4 age=adult:14 age=old:12",
         "weight": 10
       },
       {
@@ -4375,10 +4473,12 @@
       },
       {
         "id": "girlfriend",
+        "mods": "age=teen:12 age=old:3",
         "weight": 10
       },
       {
         "id": "footy",
+        "mods": "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16",
         "weight": 10
       },
       {
@@ -4391,6 +4491,7 @@
       },
       {
         "id": "starcraft",
+        "mods": "region=kr:16",
         "weight": 6
       },
       {
@@ -4399,15 +4500,18 @@
       },
       {
         "id": "runescape",
-        "weight": 6
+        "mods": "age=kid:10 age=teen:8 age=adult:2 age=old:0",
+        "weight": 4
       },
       {
         "id": "gta",
-        "weight": 7
+        "mods": "age=kid:4",
+        "weight": 6
       },
       {
         "id": "pokemon",
-        "weight": 4
+        "mods": "age=kid:14 age=teen:5 age=adult:2 age=old:0",
+        "weight": 3
       },
       {
         "id": "mapping",
@@ -4415,6 +4519,7 @@
       },
       {
         "id": "surf",
+        "mods": "age=old:1",
         "weight": 5
       },
       {
@@ -4423,35 +4528,43 @@
       },
       {
         "id": "skins",
+        "mods": "age=old:1",
         "weight": 4
       },
       {
         "id": "skatepark",
-        "weight": 6
+        "mods": "age=kid:6 age=teen:10 age=adult:3 age=old:0",
+        "weight": 4
       },
       {
         "id": "snowboarding",
+        "mods": "region=se:6 region=fi:5 age=old:0",
         "weight": 3
       },
       {
         "id": "basketball",
-        "weight": 6
-      },
-      {
-        "id": "nfl",
-        "weight": 5
-      },
-      {
-        "id": "hockey",
+        "mods": "region=us:8 region=lt:14 region=gr:6 region=ph:14",
         "weight": 4
       },
       {
+        "id": "nfl",
+        "mods": "region=us:12",
+        "weight": 2
+      },
+      {
+        "id": "hockey",
+        "mods": "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4",
+        "weight": 2
+      },
+      {
         "id": "paintball",
+        "mods": "age=old:1",
         "weight": 3
       },
       {
         "id": "gym",
-        "weight": 6
+        "mods": "age=adult:7 age=kid:1",
+        "weight": 4
       },
       {
         "id": "guitar",
@@ -4459,14 +4572,17 @@
       },
       {
         "id": "rap",
-        "weight": 6
+        "mods": "region=us:8 age=old:1",
+        "weight": 5
       },
       {
         "id": "djing",
-        "weight": 3
+        "mods": "region=nl:5 region=de:4 age=teen:3 age=adult:4 age=kid:0",
+        "weight": 2
       },
       {
         "id": "punk",
+        "mods": "age=teen:7 age=old:1",
         "weight": 5
       },
       {
@@ -4475,19 +4591,23 @@
       },
       {
         "id": "linux",
-        "weight": 3
+        "mods": "region=fi:6 region=de:5 age=kid:0",
+        "weight": 2
       },
       {
         "id": "irc",
+        "mods": "region=fi:8 region=se:7",
         "weight": 5
       },
       {
         "id": "limewire",
+        "mods": "age=old:1",
         "weight": 5
       },
       {
         "id": "anime",
-        "weight": 5
+        "mods": "region=jp:14 region=kr:6 region=ph:8 age=old:1",
+        "weight": 4
       },
       {
         "id": "simpsons",
@@ -4495,15 +4615,18 @@
       },
       {
         "id": "wrestling",
-        "weight": 4
-      },
-      {
-        "id": "fishing",
+        "mods": "region=us:6 age=kid:8 age=teen:6",
         "weight": 3
       },
       {
+        "id": "fishing",
+        "mods": "region=fi:5 region=se:5 age=old:12",
+        "weight": 2
+      },
+      {
         "id": "poker",
-        "weight": 4
+        "mods": "age=adult:5 age=kid:0",
+        "weight": 3
       },
       {
         "id": "cooking",
@@ -4511,19 +4634,367 @@
       },
       {
         "id": "mall",
-        "weight": 4
+        "mods": "age=teen:8 age=adult:3 age=kid:0",
+        "weight": 2
       },
       {
         "id": "college",
-        "weight": 6
+        "mods": "age=teen:7 age=adult:6 age=kid:0 age=old:0",
+        "weight": 3
       },
       {
         "id": "army",
-        "weight": 2
+        "mods": "age=adult:3 age=kid:0",
+        "weight": 1
       },
       {
         "id": "dog",
         "weight": 5
+      },
+      {
+        "id": "cricket",
+        "mods": "region=uk:10 region=au:12",
+        "weight": 1
+      },
+      {
+        "id": "rugby",
+        "mods": "region=uk:7 region=au:8 region=fr:6",
+        "weight": 1
+      },
+      {
+        "id": "baseball",
+        "mods": "region=us:9 region=jp:14 region=kr:10 region=tw:10",
+        "weight": 2
+      },
+      {
+        "id": "golf",
+        "mods": "age=adult:3 age=old:12 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "cycling",
+        "mods": "region=nl:10 region=dk:8 region=fr:5",
+        "weight": 2
+      },
+      {
+        "id": "ufc",
+        "mods": "region=us:6 region=br:8 age=kid:1",
+        "weight": 3
+      },
+      {
+        "id": "tennis",
+        "weight": 2
+      },
+      {
+        "id": "swimming",
+        "mods": "age=kid:5",
+        "weight": 2
+      },
+      {
+        "id": "climbing",
+        "weight": 2
+      },
+      {
+        "id": "hunting",
+        "mods": "region=us:5 region=fi:5 region=se:4 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "camping",
+        "weight": 2
+      },
+      {
+        "id": "motocross",
+        "mods": "age=teen:4",
+        "weight": 2
+      },
+      {
+        "id": "karting",
+        "mods": "age=kid:3 age=teen:3",
+        "weight": 1
+      },
+      {
+        "id": "surfing",
+        "mods": "region=au:8 region=br:5 region=us:3",
+        "weight": 1
+      },
+      {
+        "id": "f1",
+        "mods": "region=de:6 region=fi:6 region=it:6 region=es:5 region=uk:4 region=br:5 region=us:1",
+        "weight": 2
+      },
+      {
+        "id": "karate",
+        "mods": "age=kid:7 age=teen:3 age=adult:1 age=old:0",
+        "weight": 2
+      },
+      {
+        "id": "warhammer",
+        "mods": "region=uk:6",
+        "weight": 2
+      },
+      {
+        "id": "mtg",
+        "weight": 3
+      },
+      {
+        "id": "dnd",
+        "weight": 2
+      },
+      {
+        "id": "finalfantasy",
+        "mods": "region=jp:6",
+        "weight": 3
+      },
+      {
+        "id": "zelda",
+        "weight": 3
+      },
+      {
+        "id": "smash",
+        "mods": "age=kid:5 age=teen:5 age=old:0",
+        "weight": 3
+      },
+      {
+        "id": "tonyhawk",
+        "mods": "age=kid:5 age=teen:6 age=old:0",
+        "weight": 3
+      },
+      {
+        "id": "guitarhero",
+        "mods": "age=teen:5",
+        "weight": 3
+      },
+      {
+        "id": "newgrounds",
+        "mods": "age=kid:6 age=teen:6 age=adult:1 age=old:0",
+        "weight": 3
+      },
+      {
+        "id": "myspace",
+        "mods": "age=kid:2 age=teen:8 age=adult:3 age=old:0",
+        "weight": 3
+      },
+      {
+        "id": "emulators",
+        "weight": 2
+      },
+      {
+        "id": "yugioh",
+        "mods": "age=kid:10 age=teen:3 age=adult:0 age=old:0",
+        "weight": 2
+      },
+      {
+        "id": "neopets",
+        "mods": "age=kid:8 age=teen:3 age=adult:0 age=old:0",
+        "weight": 1
+      },
+      {
+        "id": "habbo",
+        "mods": "region=fi:6 age=kid:4 age=teen:5 age=adult:0 age=old:0",
+        "weight": 1
+      },
+      {
+        "id": "sims",
+        "weight": 2
+      },
+      {
+        "id": "maplestory",
+        "mods": "age=kid:5 age=teen:4 region=kr:10 region=tw:8 region=cn:6 region=jp:5 age=old:0",
+        "weight": 1
+      },
+      {
+        "id": "retro",
+        "mods": "age=adult:3 age=old:12 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "chess",
+        "mods": "region=ru:6 region=ua:6 age=old:4",
+        "weight": 2
+      },
+      {
+        "id": "modding",
+        "mods": "age=kid:1",
+        "weight": 3
+      },
+      {
+        "id": "tuning",
+        "mods": "age=teen:4 age=adult:3",
+        "weight": 2
+      },
+      {
+        "id": "photography",
+        "weight": 2
+      },
+      {
+        "id": "drawing",
+        "mods": "age=kid:5",
+        "weight": 3
+      },
+      {
+        "id": "writing",
+        "weight": 2
+      },
+      {
+        "id": "hamradio",
+        "mods": "age=old:5 age=kid:0",
+        "weight": 1
+      },
+      {
+        "id": "modelkits",
+        "mods": "age=old:3",
+        "weight": 1
+      },
+      {
+        "id": "webdesign",
+        "weight": 2
+      },
+      {
+        "id": "collecting",
+        "weight": 2
+      },
+      {
+        "id": "drums",
+        "weight": 3
+      },
+      {
+        "id": "karaoke",
+        "mods": "region=jp:8 region=kr:8 region=ph:12",
+        "weight": 1
+      },
+      {
+        "id": "farming",
+        "mods": "region=pl:5 region=ua:5 region=ro:5 age=kid:1",
+        "weight": 2
+      },
+      {
+        "id": "nightshift",
+        "mods": "age=adult:5 age=kid:0 age=teen:1",
+        "weight": 2
+      },
+      {
+        "id": "mechanic",
+        "mods": "age=adult:4 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "mcdonalds",
+        "mods": "age=teen:6 age=adult:2 age=kid:0 age=old:0",
+        "weight": 2
+      },
+      {
+        "id": "delivery",
+        "mods": "age=teen:4 age=adult:2 age=kid:0",
+        "weight": 1
+      },
+      {
+        "id": "construction",
+        "mods": "age=adult:4 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "trucking",
+        "mods": "age=adult:2 age=old:3 age=kid:0 age=teen:0",
+        "weight": 1
+      },
+      {
+        "id": "baby",
+        "mods": "age=adult:5 age=kid:0 age=teen:0",
+        "weight": 1
+      },
+      {
+        "id": "dating",
+        "mods": "age=teen:5 age=adult:3 age=kid:0",
+        "weight": 3
+      },
+      {
+        "id": "divorce",
+        "mods": "age=adult:2 age=old:3 age=kid:0 age=teen:0",
+        "weight": 1
+      },
+      {
+        "id": "church",
+        "mods": "region=us:4 region=pl:5 region=br:4 region=ph:6",
+        "weight": 2
+      },
+      {
+        "id": "cat",
+        "weight": 4
+      },
+      {
+        "id": "aquarium",
+        "weight": 1
+      },
+      {
+        "id": "gardening",
+        "mods": "age=old:8",
+        "weight": 1
+      },
+      {
+        "id": "motorbike",
+        "mods": "age=adult:3 age=kid:0",
+        "weight": 2
+      },
+      {
+        "id": "netcafe",
+        "mods": "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6",
+        "weight": 2
+      },
+      {
+        "id": "animecon",
+        "mods": "region=us:2 age=teen:2 age=kid:0",
+        "weight": 1
+      },
+      {
+        "id": "kids",
+        "mods": "age=adult:5 age=old:2 age=kid:0 age=teen:0",
+        "weight": 2
+      },
+      {
+        "id": "beer",
+        "mods": "age=adult:5 region=de:7 region=cz:8 region=uk:6 age=kid:0 age=teen:1",
+        "weight": 3
+      },
+      {
+        "id": "paperround",
+        "mods": "age=kid:4 age=teen:3 age=adult:0 age=old:0",
+        "weight": 1
+      },
+      {
+        "id": "driving",
+        "mods": "age=teen:8 age=kid:0 age=old:0",
+        "weight": 2
+      },
+      {
+        "id": "grandkids",
+        "mods": "age=old:12 age=kid:0 age=teen:0 age=adult:0",
+        "weight": 1
+      },
+      {
+        "id": "falconry",
+        "weight": 1
+      },
+      {
+        "id": "beekeeping",
+        "weight": 1
+      },
+      {
+        "id": "juggling",
+        "weight": 1
+      },
+      {
+        "id": "magictricks",
+        "weight": 1
+      },
+      {
+        "id": "metaldetecting",
+        "weight": 1
+      },
+      {
+        "id": "birdwatching",
+        "mods": "age=old:3",
+        "weight": 1
       }
     ],
     "sexes": [],

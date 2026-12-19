@@ -1934,7 +1934,7 @@ mod tests {
         }
         // a kind or a hobby there isn't: a note, not an error (U-040)
         assert!(check_cond("arch=nobody", &k).iter().any(|x| !x.1));
-        assert!(errs("hobby=chess").is_empty() && check_cond("hobby=chess", &k).iter().any(|x| !x.1));
+        assert!(errs("hobby=knitting").is_empty() && check_cond("hobby=knitting", &k).iter().any(|x| !x.1));
         let terr = |t: &str, l: &str| check_text(t, l, &k).into_iter().filter(|x| x.1).map(|x| x.0).collect::<Vec<_>>();
         for ok in ["hi", "nice {weapon} shot", "{nice|ns|good one}", "@go b", "ns {other} >ns_thanks", "into {hobby} lol"] {
             assert!(terr(ok, "en").is_empty(), "{ok}: {:?}", terr(ok, "en"));
