@@ -1710,13 +1710,12 @@ struct NewReq {
     caller: String,
 }
 
-/// The new career's role from the creation form ("bot" calls: your player with the most teamwork
-/// and nerve; with nobody signed yet, you call until you pick one)
+/// The new career's role from the creation form ("bot" calls: the one of your five with the most
+/// teamwork and nerve - the bench doesn't play, so it doesn't call; with nobody starting yet, you call
+/// until you pick one)
 fn start_role(c: &mut Career, kind: &str, pos: &str, caller: &str) -> Result<(), String> {
-    let me = c.clan.id.clone();
-    let bot = c.players.iter().filter(|p| p.clan == me).max_by_key(|p| p.stats.teamwork as u32 + p.stats.nerve as u32).map(|p| p.id.clone());
     let who = match caller {
-        "bot" => bot,
+        "bot" => Some(role::best_caller(c).unwrap_or_else(|| "you".to_string())),
         "you" => Some("you".to_string()),
         _ => None,
     };
@@ -4545,6 +4544,29 @@ mod tests {
         let mut own = new_own_career("c-own", "cstrike", 1, tryouts::own_clan("Midnight Mice", "MM", "[tag]", "us", &[]).unwrap());
         start_role(&mut own, "player", "entry", "bot").unwrap();
         assert_eq!(role::caller(&own), "you");
+    }
+
+    #[test]
+    fn new_career_bot_caller_is_one_of_the_five_even_when_the_sixth_man_calls_best() {
+        // (caudit4: start_role took the best of the whole clan, role::set refused the bench, New career failed)
+        let mut c = new_career("c-role6", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let sixth = c.players.iter().find(|p| p.clan == me && p.bench).map(|p| p.id.clone()).expect("a sixth man");
+        let p = c.player_mut(&sixth).unwrap();
+        p.stats.teamwork = 99;
+        p.stats.nerve = 99;
+        start_role(&mut c, "player", "", "bot").expect("New career with a bot caller starts");
+        let caller = role::caller(&c);
+        assert_ne!(caller, sixth, "not the bench");
+        let q = c.player(&caller).unwrap();
+        assert!(q.clan == me && !q.bench, "one of the five");
+        assert_eq!(Some(caller.clone()), role::best_caller(&c), "the best caller of the five");
+        // nobody starting: you call
+        for p in c.players.iter_mut().filter(|p| p.clan == me) {
+            p.bench = true;
+        }
+        start_role(&mut c, "player", "", "bot").unwrap();
+        assert_eq!(role::caller(&c), "you");
     }
 
     #[test]

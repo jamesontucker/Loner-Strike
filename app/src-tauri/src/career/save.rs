@@ -374,6 +374,8 @@ pub fn load_from(folder: &Path) -> Option<(Career, Option<usize>)> {
     super::calendar::migrate(&mut c, folder);
     // (a save from before regions: placed in North America, where its leagues are; regions.rs)
     super::regions::migrate(&mut c);
+    // (a bot caller benched or gone since: the best of the five calls, role.rs)
+    super::role::mend_caller(&mut c);
     Some((c, copy))
 }
 
@@ -383,6 +385,16 @@ pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
     if c.version > VERSION {
         return Err(crate::i18n::Msg::new("career.newerSave", "This career was saved by a newer Loner-Strike. Update the app to play it.").en());
     }
+    // (a bot caller benched or gone by this change: saved with the best of the five calling, role.rs)
+    let mended;
+    let c = if c.extra.get("role").and_then(|r| r["caller"].as_str()).is_some_and(|id| id != "you" && !c.player(id).is_some_and(|p| p.clan == c.clan.id && !p.bench)) {
+        let mut m = c.clone();
+        super::role::mend_caller(&mut m);
+        mended = m;
+        &mended
+    } else {
+        c
+    };
     let text = to_text(c)?;
     std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
     let file = folder.join("career.json");

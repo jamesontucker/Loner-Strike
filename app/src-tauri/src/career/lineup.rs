@@ -45,6 +45,8 @@ pub fn swap(c: &mut Career, a: &str, b: &str) -> Result<(), String> {
     let pb = c.player_mut(b).expect("member");
     pb.bench = ab;
     pb.pos = apos;
+    // (the caller swapped to the bench: the best of the five calls now, and says so in #clan; role.rs)
+    super::role::mend_caller(c);
     Ok(())
 }
 
@@ -80,6 +82,43 @@ mod tests {
         assert_eq!(super::super::role::pos(&c), "anchor");
         swap(&mut c, "you", "celery").unwrap();
         assert_eq!((super::super::role::pos(&c).as_str(), at(&c, "celery").1.as_str()), ("awp", "anchor"));
+    }
+
+    #[test]
+    fn the_caller_swapped_to_the_bench_hands_over_to_the_best_of_the_five() {
+        let mut c = career();
+        super::super::role::set(&mut c, None, None, Some("leek")).unwrap();
+        let msgs = c.messages.len();
+        swap(&mut c, "ethan", "leek").unwrap();
+        let now = super::super::role::caller(&c);
+        assert_ne!(now, "leek", "a benched caller doesn't call");
+        assert_eq!(Some(now.clone()), super::super::role::best_caller(&c));
+        assert_eq!(c.extra["role"]["caller"], serde_json::json!(now), "saved as the caller");
+        let m = c.messages.last().filter(|_| c.messages.len() == msgs + 1).expect("#clan says so");
+        assert_eq!((m.chan.as_str(), m.who.as_str(), m.key.as_str()), ("#clan", now.as_str(), "role.irc.callerBenched"));
+        // tonight's night file names him
+        let n = c.next_night().unwrap().clone();
+        let [home, _] = super::super::night::lineup(&c, &n);
+        let lines = super::super::role::ini_lines(&c, &n, &home, true);
+        let name = super::super::clan::game_name(&c, c.player(&now).unwrap());
+        assert!(lines.contains(&format!("caller={name}")), "{lines:?}");
+    }
+
+    #[test]
+    fn a_caller_benched_any_other_way_is_mended_on_save_and_load() {
+        let mut c = career();
+        super::super::role::set(&mut c, None, None, Some("leek")).unwrap();
+        // (a story or tryouts benches him: no swap, no mend at the time)
+        c.player_mut("leek").unwrap().bench = true;
+        c.player_mut("ethan").unwrap().bench = false;
+        assert_ne!(super::super::role::caller(&c), "leek", "already not him for the night file");
+        let d = std::env::temp_dir().join(format!("ls-career-callerbench-{}", std::process::id()));
+        super::super::save::save_to(&d, &c).unwrap();
+        let (back, _) = super::super::save::load_from(&d).unwrap();
+        let _ = std::fs::remove_dir_all(&d);
+        let now = back.extra["role"]["caller"].as_str().unwrap().to_string();
+        assert!(now != "leek" && !back.player(&now).unwrap().bench, "saved with one of the five calling: {now}");
+        assert!(back.messages.iter().any(|m| m.key == "role.irc.callerBenched" && m.who == now), "and #clan says so");
     }
 
     #[test]

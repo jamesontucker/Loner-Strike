@@ -682,6 +682,10 @@ async fn local_bench_real() {
     let cid = format!("c-bench-{}", crate::control::random_hex(3));
     let mut c = new_career(&cid, "cstrike", 1);
     let scrim = up_to(&mut c, "scrim", &map);
+    // (the Coach from the bench with one of tonight's five as the clan's caller: a person's call is a suggestion he
+    // takes or not, "ok <plan>" in team chat; with the default caller "you" there's no bot to answer)
+    let caller_id = c.players.iter().find(|p| p.clan == c.clan.id && !p.bench && p.id != "you").map(|p| p.id.clone()).expect("a starting bot");
+    super::role::set(&mut c, Some("coach"), None, Some(&caller_id)).expect("the Coach with a bot caller");
     save::save_to(&save::dir(&c.id), &c).unwrap();
     let out = out_dir("bench");
     install_launcher(out.clone());
@@ -737,18 +741,27 @@ async fn local_bench_real() {
                 v.extend(book(&format!("{map}.{}.lsp", super::playbook::FILE_B), "ct"));
                 v
             } else {
-                book(&file, if file.contains("career_b") { "ct" } else { "t" })
+                // (the cvar names the file without the map and .lsp: "career_b" is maps/<map>.career_b.lsp)
+                let f = if file.ends_with(".lsp") { file.clone() } else { format!("{map}.{file}.lsp") };
+                book(&f, if file.contains("career_b") { "ct" } else { "t" })
             };
             names.dedup();
             println!("plans file {file:?}: {names:?}");
-            assert!(!names.is_empty(), "no plan names in {file:?}");
+            // (no panic here: the night's server and the stand-in are stopped first, then it fails below)
+            if names.is_empty() {
+                break;
+            }
         }
         taken = cvar("gm_career_calls").split_whitespace().nth(1).and_then(|n| n.parse().ok()).unwrap_or(0);
         if taken > 0 {
             break;
         }
         let round = s["round"].as_i64().unwrap_or(0);
-        if round != last_round && tried < 12 {
+        // (a few rounds of suggestions, leaving rounds for the timeout while the match is still live)
+        if tried >= 5 && round != last_round {
+            break;
+        }
+        if round != last_round && tried < 5 {
             last_round = round;
             say(&format!("say suggest {}", names[tried % names.len()]));
             tried += 1;
@@ -757,12 +770,14 @@ async fn local_bench_real() {
     println!("calls (suggested taken overruled): {:?} after {tried} suggestions", cvar("gm_career_calls"));
     // the clan's timeout, as the overlay's Timeout button asks for it (pausable off first: the engine's default may be
     // on, and gm_scrim turns it on only for the pause it starts)
+    println!("before the timeout: phase {} round {}", status()["phase"], status()["round"]);
     let _ = g.rcon.send("pausable 0");
     let (code, Json(t)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "timeout".into() })).await;
     println!("timeout: {code} {t}");
     // (the clan's pause starts at the next freeze time: gm_scrim's pause_now sets pausable 1 and pauses the game)
     let mut paused = false;
-    for _ in 0..60 {
+    // (it starts at the next freeze time: up to a round away)
+    for _ in 0..100 {
         tokio::time::sleep(Duration::from_secs(3)).await;
         if cvar("pausable") == "1" {
             println!("paused: pausable 1, round {}", status()["round"]);
@@ -785,6 +800,7 @@ async fn local_bench_real() {
         }
     }
     println!("caller's answers: {oks:?}");
+    assert!(!names.is_empty(), "no plan names in the night's plan file");
     assert!(taken > 0, "the caller never took a suggested plan ({tried} suggestions)");
     assert!(paused, "the clan's timeout never came up: {t}");
     println!("LOCAL BENCH PASS {}", json!({"night": scrim, "taken": taken, "suggestions": tried, "ok_lines": oks.len()}));
