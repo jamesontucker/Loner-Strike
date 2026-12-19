@@ -125,7 +125,7 @@ test("K-19: a custom league's map nothing can download says so, not 'can't be do
   const { errors, posts } = await visit(page, v, "week", (path) => (path.endsWith("/play") ? missing : undefined));
   await page.locator(".wk-day.now").getByRole("button", { name: "Play it", exact: true }).click();
   const ask = page.getByRole("alertdialog");
-  await expect(ask).toContainText("Loner-Strike can't download it");
+  await expect(ask).toContainText("can't download it: it isn't one of the maps");
   await expect(ask).not.toContainText("right now");
   expect(posts.map((p) => p[0].split("/").pop())).not.toContain("get-map");
   expect(errors).toEqual([]);
