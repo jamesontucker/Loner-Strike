@@ -107,17 +107,45 @@ pub fn own_clan(name: &str, tag: &str, style: &str, region: &str, colors: &[Stri
 }
 
 /// The eight candidates for a new clan (seeded by the career: the same eight every time)
+/// Eight different names nobody in the career has: the era handles still free, stepping through
+/// them from `seed`, then made ones (a handle and a number) once they run out. (L-03: the step of 5
+/// gave the same four names twice once 20, 15, 10 or 5 were left, and none left was a panic.)
+fn eight_names(taken: &[String], seed: usize) -> Vec<String> {
+    let free: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
+    let mut out: Vec<String> = Vec::new();
+    if !free.is_empty() {
+        let start = seed % free.len();
+        // (a step that visits every name: 5 when it shares nothing with how many are left)
+        let step = if free.len() % 5 == 0 { 1 } else { 5 };
+        for k in 0..free.len().min(8) {
+            out.push(free[(start + k * step) % free.len()].to_string());
+        }
+    }
+    let mut n = 2;
+    let mut k = seed;
+    while out.len() < 8 {
+        let made = format!("{}{n}", HANDLES[k % HANDLES.len()]);
+        k += 1;
+        if k % HANDLES.len() == seed % HANDLES.len() {
+            n += 1;
+        }
+        if !taken.contains(&made.to_lowercase()) && !out.iter().any(|o| o.eq_ignore_ascii_case(&made)) {
+            out.push(made);
+        }
+    }
+    out
+}
+
 pub fn candidates(c: &Career) -> Vec<Player> {
     // (names in the league are taken; the candidates' own aren't, so it's the same eight every time)
     let taken: Vec<String> = c.players.iter().filter(|p| p.clan != TRIAL).map(|p| p.name.to_lowercase()).collect();
-    let names: Vec<&str> = HANDLES.iter().copied().filter(|h| !taken.contains(&h.to_lowercase())).collect();
     // (a later off-season's batch: other people, other ids)
     let batch = c.extra.get("tryoutBatch").and_then(|v| v.as_u64()).unwrap_or(0);
     let salt = if batch == 0 { String::new() } else { format!("b{batch}") };
-    let start = (roll(c, &salt, "names") as usize) % names.len().max(1);
+    let names = eight_names(&taken, roll(c, &salt, "names") as usize);
     (0..8)
         .map(|i| {
-            let name = names[(start + i * 5) % names.len()];
+            let name = names[i].as_str();
             let id = if batch == 0 { format!("t{}", i + 1) } else { format!("b{batch}t{}", i + 1) };
             let r = |k: &str| roll(c, &id, k);
             let pos = POSITIONS[i];
@@ -250,10 +278,27 @@ pub fn fill_starters(c: &mut Career) {
     }
 }
 
+/// The candidates who didn't sign go: someone you approached from another clan goes back to it, on
+/// its bench (its stand-in keeps his place), the rest were only ever candidates and leave the save
+/// (L-02: the approached player was deleted with them, his card and memories gone)
+pub fn let_go(c: &mut Career) {
+    let back: Vec<(String, String)> = c.players.iter().filter(|p| p.clan == TRIAL).filter_map(|p| Some((p.id.clone(), p.extra.get("fromClan")?.as_str()?.to_string()))).filter(|(_, from)| c.others.iter().any(|o| o.id == *from)).collect();
+    for (id, from) in back {
+        if let Some(p) = c.player_mut(&id) {
+            p.clan = from;
+            p.bench = true;
+            for k in ["fromClan", "line", "cond", "known"] {
+                p.extra.remove(k);
+            }
+        }
+    }
+    c.players.retain(|p| p.clan != TRIAL);
+}
+
 /// A new off-season's candidates when the clan is short (the old ones who didn't sign go): eight
 /// fresh people in #findclan, seeded by the season
 pub fn reopen(c: &mut Career) -> bool {
-    c.players.retain(|p| p.clan != TRIAL);
+    let_go(c);
     if full(c) {
         return false;
     }

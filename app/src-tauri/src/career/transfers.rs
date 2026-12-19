@@ -187,6 +187,8 @@ pub fn answered(c: &mut Career, who: &str, choice: usize) {
         pm.extra.remove("warned");
         pm.extra.insert("formerly".into(), json!(true));
     }
+    // (he starts for them: their weakest goes to the bench, so they're still five; L-01)
+    super::season::bench_extra(c, &from, who);
     super::tryouts::fill_starters(c);
     // (short of players now: Tryouts open again, as after a kick; K-28)
     if super::tryouts::signed(c) < super::tryouts::need(c) {
@@ -247,7 +249,9 @@ pub fn approach(c: &mut Career, player: &str, quiet: bool) -> Result<String, Str
     let r = (events::roll(c, &format!("approach/{player}")) % 100) as i32;
     let found = (events::roll(c, &format!("found/{player}")) % 100) < if quiet { 15 } else { 30 };
     let answer = if r < chance {
-        // he comes to Tryouts (his clan finds a stand-in)
+        // he comes to Tryouts, and his clan finds a stand-in so it's still five (L-02: it played a
+        // man short for good)
+        super::era::new_talent(c, &p.clan, player);
         if let Some(pm) = c.player_mut(player) {
             pm.extra.insert("fromClan".into(), json!(pm.clan.clone()));
             pm.clan = super::tryouts::TRIAL.into();

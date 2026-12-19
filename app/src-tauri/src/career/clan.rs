@@ -186,8 +186,10 @@ pub fn game_name(c: &Career, p: &Player) -> String {
     if tag.is_empty() {
         return bare;
     }
-    let room = NAME_MAX.saturating_sub(tag.chars().count());
-    let mut name: String = bare.chars().take(room).collect();
+    // (in bytes, as the engine counts: L-13)
+    let tag = super::night::cut_bytes(&tag, NAME_MAX).to_string();
+    let room = NAME_MAX.saturating_sub(tag.len());
+    let mut name: String = super::night::cut_bytes(&bare, room).to_string();
     // ("bH." + ".x" would be two dots: the engine refuses the name)
     while tag.ends_with('.') && name.starts_with('.') {
         name.remove(0);

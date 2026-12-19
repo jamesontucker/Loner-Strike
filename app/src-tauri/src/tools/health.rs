@@ -1043,6 +1043,10 @@ struct Run {
     /// servers ("server"): its stop says so (career/crash.rs)
     #[serde(skip_serializing_if = "Option::is_none")]
     busy: Option<&'static str>,
+    /// a Career match's id (CareerRun match_id): which career's fixture this run is, so another
+    /// career's stopped fixture is never judged by it (career/mod.rs tick_season, L-16)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    career_match: Option<String>,
 }
 
 impl Run {
@@ -2536,6 +2540,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
     // (the plugin adds the night's players; minutes past the simulator's own limit for a long night)
     p.asked.bots = 0;
     p.asked.minutes = minutes;
+    let career_match = Some(career.match_id.clone());
     p.career = Some(career);
     {
         let mut cur = RUN.lock().unwrap_or_else(|e| e.into_inner());
@@ -2556,6 +2561,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
             phase: "preparing",
             detail: "Getting ready".into(),
             started: now_ms(),
+            career_match,
             ..Default::default()
         });
     }

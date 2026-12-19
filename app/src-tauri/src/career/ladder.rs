@@ -204,8 +204,10 @@ pub fn next_division(c: &Career) -> String {
     if i >= top {
         return DIVISIONS[top - 1].into();
     }
-    if s.ended == "champions" && i + 1 < top {
-        return DIVISIONS[i + 1].into();
+    // (champions go up, or stay at the top: never down, even last in the table, as a four-clan
+    // tier's last place can win the playoffs; L-09)
+    if s.ended == "champions" {
+        return DIVISIONS[(i + 1).min(top - 1)].into();
     }
     let table = league::standings(&s.clans, &s.fixtures);
     let last = table.last().is_some_and(|r| r.clan == c.clan.id);

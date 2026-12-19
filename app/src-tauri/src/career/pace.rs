@@ -267,8 +267,9 @@ pub fn due(c: &mut Career, now: u64) -> Option<String> {
     }
     for _ in 0..c.nights.len() + 1 {
         let n = c.next_night()?.clone();
-        // (a stopped scrim falls through like an unplayed one; anything else not over holds the rest: hold_behind)
-        if n.state != "next" && !(n.state == "stopped" && n.kind == "scrim") {
+        // (a stopped scrim, dry run or tryout falls through like an unplayed one; anything else not
+        // over holds the rest: hold_behind)
+        if n.state != "next" && !(n.state == "stopped" && matches!(n.kind.as_str(), "scrim" | "dryrun" | "tryout")) {
             return None;
         }
         match n.kind.as_str() {
@@ -282,6 +283,18 @@ pub fn due(c: &mut Career, now: u64) -> Option<String> {
                         x.note = "fellThrough".into();
                     }
                     super::story::say(c, "#clan", "*", "irc.scrimFellThrough", json!({"vs": c.clan_name(&n.vs)}), &n.id);
+                    continue;
+                }
+                return None;
+            }
+            // (a dry run or a tryout you put on, not played by the time the match night after it
+            // opens: it's called off, as you could have done, and the match night is the next one.
+            // L-08: nothing behind it was looked at, so the match night became a no-show the moment
+            // it was played or removed)
+            "dryrun" | "tryout" => {
+                let opens = c.nights.iter().skip_while(|x| x.id != n.id).find(|x| scheduled_kind(x)).and_then(at).map(|a| a.saturating_sub(OPEN_EARLY));
+                if opens.is_some_and(|o| now >= o) {
+                    c.nights.retain(|x| x.id != n.id);
                     continue;
                 }
                 return None;

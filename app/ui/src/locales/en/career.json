@@ -3322,6 +3322,7 @@
       "open": "Open",
       "record": "Record",
       "recordLine": "{{won}} won, {{lost}} lost",
+      "recordSeason": "This season",
       "placeLine": "{{won}} won, {{lost}} lost, {{place}}",
       "you": "You",
       "season": "Season",

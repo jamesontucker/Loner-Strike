@@ -269,6 +269,22 @@ pub fn scrim_lean(word: &str) -> i64 {
 
 /// The players of a clan, in the night's order: its starters, then the bench to make five (your
 /// clan has four starters and you: with you not there, the bench stands in, as on a skipped night)
+/// A clan with more than five starters (a player joined it: your star let go, someone you kicked)
+/// benches its weakest, by the same measure a kick's new clan uses (L-01, L-15: the sixth came to
+/// your night, and its fixtures dropped whoever was listed last). `keep` stays a starter.
+pub fn bench_extra(c: &mut Career, clan: &str, keep: &str) {
+    loop {
+        let starters: Vec<&super::save::Player> = c.players.iter().filter(|p| p.clan == clan && !p.bench).collect();
+        if starters.len() <= 5 {
+            return;
+        }
+        let Some(weakest) = starters.iter().filter(|p| p.id != keep).min_by_key(|q| (super::people::tonight(q).stats.aim as u32 * 2 + q.stats.reflexes as u32, q.id.clone())).map(|q| q.id.clone()) else { return };
+        if let Some(q) = c.player_mut(&weakest) {
+            q.bench = true;
+        }
+    }
+}
+
 pub fn five<'a>(c: &'a Career, clan: &str) -> Vec<&'a super::save::Player> {
     let of = |bench: bool| c.players.iter().filter(move |p| p.clan == clan && p.bench == bench);
     of(false).chain(of(true)).take(5).collect()
