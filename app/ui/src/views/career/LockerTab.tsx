@@ -134,7 +134,7 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   const here = pending.find(({ e }) => e.chan === chan);
   // (where its words are, how many answers, and what each does: deck.rs view)
   const info = here ? locker?.pending.find((p) => p.i === here.i && p.id === here.e.id) : undefined;
-  const textKey = info?.key ?? (here ? eventKey(here.e.id) : "");
+  const textKey = here?.e.textKey ?? info?.key ?? (here ? eventKey(here.e.id) : "");
   const count = info?.choices ?? (here ? CHOICES[here.e.id] ?? 0 : 0);
   const people = c.players.filter((p) => p.clan === c.clan.id);
   // IRC modes: @ for the one who calls (the captain's voice in the channel), + for the bench

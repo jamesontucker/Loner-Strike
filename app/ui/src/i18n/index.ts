@@ -269,6 +269,15 @@ export function hasText(full: string, ns = "common"): boolean {
   return template(useLang.getState().lang, k.ns, k.key) !== undefined || template(SOURCE, k.ns, k.key) !== undefined;
 }
 
+/** Whether a key has text in the current language itself (or its base language), not only in English:
+ *  a newer English-only alternative of a line can then give way to the translated line. */
+export function hasOwnText(full: string, ns = "common"): boolean {
+  const k = split(full, ns);
+  const lang = useLang.getState().lang;
+  if (isPseudo(lang) || lang === SOURCE) return template(SOURCE, k.ns, k.key) !== undefined;
+  return [lang, lang.includes("-") ? lang.split("-")[0] : null].some((l) => !!l && template(l, k.ns, k.key) !== undefined);
+}
+
 export type T = (key: string, vars?: Vars) => string;
 /** t() for a namespace; the component re-renders when the language changes. */
 export function useT(ns = "common"): { t: T; lang: string } {
