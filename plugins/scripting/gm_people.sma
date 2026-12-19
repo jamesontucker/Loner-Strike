@@ -2317,7 +2317,7 @@ public cmd_selftest()
 
 	// 5. a man or a woman chosen for someone: a [people] line's sex= first, then [sex], then [names],
 	// then the share; an older line or file without them is as before
-	st_file("_st_people_sex.ini", "[names]^nman|dave^nwoman|anna^n[sex]^nDave|woman^nGG|Quuy|woman^nZorblax|man^nQuux|woman^nGone|woman^nGone|-^nBad|maybe^n[people]^n[bH]Anna|-|sex=man style=awper^nMax|-|sex=woman^nOld|-|style=rusher^nDave|-|sex=man^n[bH]Zorb|-|talk=quiet temper=normal style=rusher region=us sex=woman aim=70 reflexes=66 aggression=55 teamwork=60^n[bH]Maria|-|talk=quiet temper=normal style=lurker region=se sex=man aim=62 reflexes=60 aggression=40 teamwork=70^n", path, charsmax(path))
+	st_file("_st_people_sex.ini", "[names]^nman|dave^nwoman|anna^n[sex]^nDave|woman^nGG|Quuy|woman^nZorblax|man^nQuux|woman^nGone|woman^nGone|-^nBad|maybe^n[people]^n[bH]Anna|-|sex=man style=awper^nMax|-|sex=woman^nOld|-|style=rusher^nDave|-|sex=man^n", path, charsmax(path))
 	g_ArchCount = g_ArchTotal = g_ConfCount = g_FixCount = g_HintCount = g_SexCount = 0
 	read_people_file(path, false)
 	new fAnna = fixed_index("Anna"), fMax = fixed_index("max"), fOld = fixed_index("Old"), fDave = fixed_index("Dave")
@@ -2333,8 +2333,12 @@ public cmd_selftest()
 	st_check(sexOk, "chosen: [people] sex= over [sex] over [names], at 0 and at 100 women")
 	// a Career night's line (night.rs: the clan tag first, sex= with the rest) at the usual 10%% women: a woman
 	// whose name says nothing is a woman, a man named like a woman ("Maria") a man; her aim is read too
+	new career[192]
+	st_file("_st_people_career.ini", "[people]^n[bH]Zorb|-|talk=quiet temper=normal style=rusher region=us sex=woman aim=70 reflexes=66^n[bH]Maria|-|talk=quiet style=lurker region=se sex=man aim=62^n", career, charsmax(career))
+	read_people_file(career, true)
+	delete_file(career)
 	new fZorb = fixed_index("Zorb"), fMaria = fixed_index("Maria")
-	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Maria", 10, fMaria) && decide_woman("Maria", 10), "a Career line ^"[bH]Zorb|-|... sex=woman aim=70^" is read (not a heading); at 10% women she's a woman, [bH]Maria sex=man a man")
+	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Maria", 10, fMaria) && decide_woman("Maria", 10), fmt("a Career line ^"[bH]Zorb|-|... sex=woman aim=70^" is read (not a heading); at 10%% women she's a woman, [bH]Maria sex=man a man (%d %d %d %d %d %d)", fZorb, fMaria, fZorb >= 0 ? g_FixAim[fZorb] : -9, fZorb >= 0 ? g_FixSex[fZorb] : -9, fMaria >= 0 ? g_FixSex[fMaria] : -9, decide_woman("Maria", 10)))
 	st_check(decide_woman("Old", 100, fOld) && !decide_woman("Old", 0, fOld) && decide_woman("Anna", 100) && !decide_woman("Anna", 0) && !decide_woman("Bad", 0) && sex_index("Old") < 0, "automatic: [names] and gm_women as before")
 	delete_file(path)
 
