@@ -5585,3 +5585,26 @@ without a go-ahead; the hung-kart exit (4096) keeps it to ~8 s a kart.
 get-ins 28 -> 19, those 1500+ units off 14 -> 2 (both maps); he failed get-ins 15 -> 30 (scattered, no racer more than 3, no loop);
 stuck he 3.3% -> 3.7%, ka 4.1% -> 4.2% (flat); trapdoor jams 8 -> 2; all 8 runs PASS race-gate; jumps 129/129; no crash.
 Windows dll: build ae0015c8.
+
+## Callouts (callouts agent, 2026-12-18 19:00-21:50): "going cat", "go cat", bomb offers, slang, place names for 4 navs
+Branch **callouts-cat-120** off feat14-120 dbeaaf8d1 (worktree ~/loner-strike-callouts): e69971453 own route ("going cat" ->
+[r_mygo], their word, written only; dust2 MAP_SLANG; a model answer puzzled by a map place gets the written line), 02cf4ba75 "go cat"
+was read as Romanian ("cat" = "cât", "go how much") and was no order (a map place + English order word is English now),
+6ac552d28 offers ("who wants the bomb" got "u have it": now an offer; the bot that wants it answers and picks it up once dropped;
+awp/gun/drop the same; gm_botchat_drop test command), dd4e8bee7 slang for inferno/train/nuke/mirage + gm_botchat's stock site
+table: inferno and train A/B as the era had them. gm_botchat_selftest 1440/0 (PC test copy, de_dust2).
+**Navs UPLOADED 2026-12-18 ~21:45 (owner's OK via coordinator), surf-120 r2-navs.sh: de_inferno, de_train, de_nuke, de_mirage .nav +
+list.json up, 286 unchanged, 0 deletes; live list.json b762e1b57c94 (was c7cd103a8341), 144 maps, surf .lss + kart entries intact;
+all 5 checked back over HTTPS by sha256.** .lsv unchanged (ids and centres the same; LsNavKey). Each map's old live sha is in its
+"replaces", so installed pack navs update. **These navs and the naming script are now the source for those 4 maps:**
+~/loner-strike-sim/navpack-callouts-20261218 (navname.py, seeds per map, .png checks, README, SHA256SUMS). A pack rebuild that
+carries Condition Zero's names over again puts inferno's and train's A and B back the wrong way: don't.
+- inferno, train: the live navs (CZ names) had A and B swapped against the era (banana is B: radar, 2008-09 drills, spots.ini, the
+  app's KNOWN_SITES, AI Conversation's examples). Measured on the PC test copy: "go b" went to the apps/pit site (inferno) and the
+  A-front site (train) before, to banana's site and train's B after. Readers by name checked: plans (positions: ZoneAt), .lsv (ids
+  and centres), drills and gm_practice (own letters with positions), Career (KNOWN_SITES first), Callouts tool (display) - none break.
+- nuke: was unnamed; 12 places from the drills (hut, lobby, ramp, heaven, vents, garage, mini, outside, secret...). mirage: BubkeZ's
+  1.6 map, not CS:GO's (palace/tetris/jungle don't exist on it): pit, carpets (A halls), mid, corridor, B halls from its era plans.
+- Open: the T-play sim (ls_plan sim 6 book book on the renamed navs) was cut twice when the owner's hl.exe opened; run it next time
+  it's closed. Train slang not placed (no positions): connector, pop dog, z, o connector, heaven, hell, el, tree, sandwich, bombtrain,
+  olof. "go cat" after a bot's question: no such bug (the language one above was it).
