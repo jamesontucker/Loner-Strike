@@ -7,7 +7,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 (it finds the PC's %LOCALAPPDATA%\Programs\Python\Python310 by itself; gn13 for the second run also sets LS_PYTHON to it).
 
 ## session-fixes-120 70fe5a24d -> 00f108290 (second install; clean). Brain **ls-120r9 240b01ec** = ls-120r8 05ac64d7 + ls-120r8-session 14f52527 (same
-tree as 14f52527; Utility and ze-chase to follow). Windows build F:\ls-dev\r9brain\grgnr9.cmd (guarded); Linux r9 .so: bench, via the coordinator.
+tree as 14f52527; Utility and ze-chase to follow). Windows build F:\ls-dev\r9brain\grgnr9.cmd (guarded; waits for a build slot); Linux r9 .so: ~/loner-strike-bench/r9brain/cs-r9.so sha256
+74b04246bdfd...a4cfec (Debian 11 release image, GLIBC_2.7, GLIBCXX 3.4.15; checked here).
 Practice check: Executes from a map load with bot_quota 31 in the saved settings (global.cfg, put back after) and bot_join_after_player 0 from the
 server's start (sf.cfg): records bot_quota / mp_round_infinite / mp_roundtime after the 4 s reapply (want the drill's own count, normal rounds).
 
