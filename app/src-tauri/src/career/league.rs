@@ -139,8 +139,8 @@ pub fn standings(clans: &[String], fixtures: &[Fixture]) -> Vec<Row> {
     // fewer: there the table ranks by wins per scheduled game, so a bye week isn't a loss; L-10.
     // Everywhere else every clan has the same games, and that's the same as by wins.)
     let scheduled = |id: &str| fixtures.iter().filter(|f| f.stage == "league" && (f.a == id || f.b == id)).count() as u64;
-    let uneven = clans.iter().map(|c| scheduled(c)).collect::<std::collections::BTreeSet<_>>().len() > 1;
-    let share = |r: &Row| if uneven { r.won as u64 * 1_000_000 / scheduled(&r.clan).max(1) } else { r.won as u64 };
+    let uneven = clans.iter().map(|c| scheduled(c.as_str())).collect::<std::collections::BTreeSet<_>>().len() > 1;
+    let share = |r: &Row| if uneven { r.won as u64 * 1_000_000 / scheduled(r.clan.as_str()).max(1) } else { r.won as u64 };
     rows.sort_by(|p, q| {
         share(q)
             .cmp(&share(p))
