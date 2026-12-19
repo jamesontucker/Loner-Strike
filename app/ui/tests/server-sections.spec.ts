@@ -352,7 +352,8 @@ test("bot count: Bots is its home; Quick play and the overlay say they're the sa
   await expect(note).toContainText("Same as Bots");
   await expect(note).toContainText("changes apply when you start a game");
   await page.getByRole("group", { name: "Bots" }).getByRole("button", { name: "5", exact: true }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/app/saved-settings/bots")?.[1]).toEqual({ bots: 5 });
+  // (with the mode picked: each mode keeps its own bot count since the per-mode bot count)
+  await expect.poll(() => posts.find(([p]) => p === "/api/app/saved-settings/bots")?.[1]).toEqual({ bots: 5, mode: "classic" });
   await note.getByRole("button", { name: "Bots" }).click();
   await expect(page.getByRole("heading", { name: "Bots", level: 2 })).toBeVisible();
   // the Bots page has the same count
@@ -386,7 +387,8 @@ test("Who can join: friends need Counter-Strike installed, the own-copy switch a
   const { errors } = await app(page);
   await openServer(page, "My first server");
   await item(page, "Who can join").click();
-  await expect(page.getByText("Friends join My first server. They need Counter-Strike installed. Pick how they connect.")).toBeVisible();
+  // (the server's own game by name: My first server is Counter-Strike 1.6)
+  await expect(page.getByText("Friends join My first server. They need Counter-Strike 1.6 installed. Pick how they connect.")).toBeVisible();
   await expect(page.getByText("own copy of Counter-Strike")).toHaveCount(0);
   await expect(page.getByRole("switch", { name: "Allow players with their own copy of the game" })).toBeVisible();
   await shot(page, "who-can-join");
