@@ -658,6 +658,125 @@ async fn local_coach_real() {
     println!("LOCAL COACH PASS");
 }
 
+/// The Coach from the bench (K-01) the real way: a scrim watched from the side (api_play how "watch": the bench
+/// plays, the person spectates), the stand-in on Spectator. Once the night is live, it suggests one of its clan's
+/// plans in chat ("suggest <plan>", gm_tactics: the clan's caller answers "ok <plan>" or "nah not this round", by
+/// trust) until the caller takes one (gm_career_calls' taken count), then asks for the clan's timeout the way the
+/// overlay's Timeout does (POST /api/scrim/action timeout: gm_scrim host_timeout, lsc_watch_side) and waits for
+/// scrim_status.json to show it pending or on, then takes it off again (unpause). Passes on a taken call (and the
+/// caller's "ok <plan>" in the night's log) and the clan's timeout; every step it saw is printed for a failure.
+/// `cargo test local_bench_real -- --ignored --nocapture` (LS_LOCAL_GAME, LS_STANDIN, LS_LOCAL_OUT as the others)
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[ignore]
+async fn local_bench_real() {
+    let map = std::env::var("LS_LOCAL_MAP").unwrap_or_else(|_| "de_dust2".into());
+    let hl = PathBuf::from(env("LS_LOCAL_GAME"));
+    let g = crate::game::Game::new(&hl, "cstrike");
+    let st = state(&g);
+    for f in [night::MATCH_FILE, night::RESULT_FILE, night::LIVE_FILE, "scrim_status.json"] {
+        let _ = std::fs::remove_file(g.data.join(f));
+    }
+    let cid = format!("c-bench-{}", crate::control::random_hex(3));
+    let mut c = new_career(&cid, "cstrike", 1);
+    let scrim = up_to(&mut c, "scrim", &map);
+    save::save_to(&save::dir(&c.id), &c).unwrap();
+    let out = out_dir("bench");
+    install_launcher(out.clone());
+    // (on Spectator: watching from the side)
+    *PSCRIPT.lock().unwrap() = "1:jointeam 6".into();
+    let mut headers = HeaderMap::new();
+    headers.insert("x-panel", "1".parse().unwrap());
+    let req = PlayReq { night: scrim.clone(), how: Some("watch".into()), resume: false, lang: None };
+    let (_, Json(v)) = api_play(State(st.clone()), UrlPath(cid.clone()), headers.clone(), Some(axum::Extension(crate::server::OnComputer)), Json(req)).await;
+    assert!(v.get("error").is_none(), "Play (watch): {v}");
+    let g = st.game().unwrap();
+    let status = || std::fs::read_to_string(g.data.join("scrim_status.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
+    let cvar = |name: &str| {
+        let r = g.rcon.send(name).unwrap_or_default();
+        r.split('"').nth(3).unwrap_or("").to_string()
+    };
+    let say = |line: &str| {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(out.join("standin.cmds")).unwrap();
+        let _ = writeln!(f, "{line}");
+        println!("stand-in: {line}");
+    };
+    let start = Instant::now();
+    let (mut names, mut tried, mut last_round) = (Vec::<String>::new(), 0usize, -1i64);
+    let mut taken = 0;
+    while start.elapsed() < Duration::from_secs(20 * 60) && server_alive() {
+        tokio::time::sleep(Duration::from_secs(4)).await;
+        let s = status();
+        if s["phase"] != "live" {
+            continue;
+        }
+        if names.is_empty() {
+            // the clan's plans tonight: the plan file gm_scrim pointed the brain at (career_a: your clan on T)
+            let file = cvar("bot_ls_plans_file");
+            let plain = |n: &str| !n.is_empty() && n.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == ' ');
+            let book = |f: &str, side: &str| -> Vec<String> {
+                let text = std::fs::read_to_string(g.dir.join("maps").join(f.trim_start_matches("maps/"))).unwrap_or_default();
+                text.lines().filter(|l| l.starts_with(&format!("book {side} "))).filter_map(|l| l.split("name=").nth(1)).map(|n| n.trim().to_string()).filter(|n| plain(n)).collect()
+            };
+            // (the cvar unread: your clan's books in both files, career_a's T and career_b's CT)
+            names = if file.is_empty() {
+                let mut v = book(&format!("{map}.{}.lsp", super::playbook::FILE_A), "t");
+                v.extend(book(&format!("{map}.{}.lsp", super::playbook::FILE_B), "ct"));
+                v
+            } else {
+                book(&file, if file.contains("career_b") { "ct" } else { "t" })
+            };
+            names.dedup();
+            println!("plans file {file:?}: {names:?}");
+            assert!(!names.is_empty(), "no plan names in {file:?}");
+        }
+        taken = cvar("gm_career_calls").split_whitespace().nth(1).and_then(|n| n.parse().ok()).unwrap_or(0);
+        if taken > 0 {
+            break;
+        }
+        let round = s["round"].as_i64().unwrap_or(0);
+        if round != last_round && tried < 12 {
+            last_round = round;
+            say(&format!("say suggest {}", names[tried % names.len()]));
+            tried += 1;
+        }
+    }
+    println!("calls (suggested taken overruled): {:?} after {tried} suggestions", cvar("gm_career_calls"));
+    // the clan's timeout, as the overlay's Timeout button asks for it
+    let (code, Json(t)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "timeout".into() })).await;
+    println!("timeout: {code} {t}");
+    let mut paused = false;
+    for _ in 0..40 {
+        tokio::time::sleep(Duration::from_secs(3)).await;
+        let s = status();
+        if s["pause_pending"].as_i64() == Some(1) || s["paused"].as_i64() == Some(1) {
+            println!("scrim status: pause_pending {} paused {} round {}", s["pause_pending"], s["paused"], s["round"]);
+            paused = true;
+            if s["paused"].as_i64() == Some(1) {
+                break;
+            }
+        }
+    }
+    let (code2, Json(u)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "unpause".into() })).await;
+    println!("unpause: {code2} {u}");
+    tokio::time::sleep(Duration::from_secs(5)).await;
+    stop_all();
+    keep_logs(&g.dir, &out);
+    *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
+    // the caller's answer in the night's log (the bot's team chat: the spectator isn't on the team)
+    let mut oks = vec![];
+    for e in std::fs::read_dir(&out).into_iter().flatten().flatten() {
+        if e.file_name().to_string_lossy().starts_with("hl_") {
+            let text = String::from_utf8_lossy(&std::fs::read(e.path()).unwrap_or_default()).to_string();
+            oks.extend(text.lines().filter(|l| l.contains("<BOT>") && l.contains("say_team \"ok ")).map(String::from));
+        }
+    }
+    println!("caller's answers: {oks:?}");
+    assert!(taken > 0, "the caller never took a suggested plan ({tried} suggestions)");
+    assert!(paused, "the clan's timeout never came up: {t}");
+    println!("LOCAL BENCH PASS {}", json!({"night": scrim, "taken": taken, "suggestions": tried, "ok_lines": oks.len()}));
+}
+
 /// The live match page on a real night (career/live.rs; the page: ui career/live/): a scrim in "your
 /// game" (the server copy, the stand-in on T) started by api_play, with the app's own routes served
 /// on 127.0.0.1:LS_LIVE_PORT (8049) so a browser can show the page (the run's Playwright script waits

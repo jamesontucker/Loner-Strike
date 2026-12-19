@@ -216,8 +216,8 @@ async fn api_settings(State(st): State<Shared>, headers: HeaderMap, Json(req): J
 }
 
 #[derive(Deserialize)]
-struct ActionReq {
-    action: String,
+pub(crate) struct ActionReq {
+    pub(crate) action: String,
 }
 
 /// The fixed command for an app button, if it is one.
@@ -225,7 +225,7 @@ pub fn action_command(action: &str) -> Option<String> {
     ACTIONS.contains(&action).then(|| format!("gm_scrim {action}"))
 }
 
-async fn api_action(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<ActionReq>) -> Reply {
+pub(crate) async fn api_action(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<ActionReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
     }
