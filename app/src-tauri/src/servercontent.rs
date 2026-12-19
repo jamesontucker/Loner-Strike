@@ -175,7 +175,10 @@ pub fn add(game_dir: &Path, section: &str, mod_id: i64, info: &Value, files: &[P
     }
     let mut placed = Vec::new();
     for (src, rel) in &copies {
-        let dest = game_dir.join(rel);
+        let Some(safe) = crate::sys::game_asset_rel(rel) else {
+            return Err(crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", "not a game file's path").en());
+        };
+        let dest = game_dir.join(safe);
         if let Some(d) = dest.parent() {
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
@@ -202,9 +205,10 @@ pub fn remove(game_dir: &Path, section: &str, mod_id: i64) -> Result<Vec<String>
     let files: Vec<String> = item["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str().map(String::from)).collect();
     for rel in &files {
         // only what this list put there: under models/ls/ or models/player/ls…
-        if (rel.starts_with("models/ls/") || rel.starts_with("models/player/ls")) && !rel.contains("..") {
-            let _ = std::fs::remove_file(game_dir.join(rel));
-            if let Some(d) = game_dir.join(rel).parent() {
+        let Some(safe) = crate::sys::game_asset_rel(rel) else { continue };
+        if rel.starts_with("models/ls/") || rel.starts_with("models/player/ls") {
+            let _ = std::fs::remove_file(game_dir.join(safe));
+            if let Some(d) = game_dir.join(safe).parent() {
                 let _ = std::fs::remove_dir(d);
             }
         }
@@ -222,7 +226,58 @@ fn slots(g: &Game) -> Value {
         Some(_) => crate::remote::game_file(g, &rel).ok().flatten(),
         None => std::fs::read(g.dir.join(&rel)).ok(),
     };
-    bytes.and_then(|b| serde_json::from_slice::<Value>(&b).ok()).unwrap_or(Value::Null)
+    let mut v = bytes.and_then(|b| serde_json::from_slice::<Value>(&b).ok()).unwrap_or(Value::Null);
+    if g.remote.is_none() {
+        drop_stale(&g.dir, &mut v);
+    }
+    v
+}
+
+/// When a file last changed, in Unix seconds (0: not there).
+fn changed_at(p: &Path) -> i64 {
+    std::fs::metadata(p).and_then(|m| m.modified()).ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_secs() as i64).unwrap_or(0)
+}
+
+/// Takes out of left_out what changed after that game, so its note isn't shown for something
+/// already fixed: the file itself (imported again, or gone), or the list that named it (classes.ini
+/// or weapons.ini, and the mode's own <mode>.classes.ini / .weapons.ini). The next game checks
+/// again. `stale` counts what was taken out.
+pub fn drop_stale(dir: &Path, v: &mut Value) {
+    let Some(time) = v["time"].as_i64() else { return };
+    let mode = v["mode"].as_str().filter(|m| crate::tools::weapons::mode_ok(m)).map(str::to_string);
+    let after = |p: &Path| changed_at(p) > time;
+    // (a stock Half-Life file, like models/player/barney, is in the base game's valve folder)
+    let valve = dir.parent().map(|h| h.join("valve"));
+    let stale = |it: &Value| -> bool {
+        // (a sound is written as under sound/; only a plain game-relative path is looked at: never an
+        // absolute, drive or UNC path the file could name)
+        let file = it["file"].as_str().unwrap_or("");
+        let file = if it["kind"] == "sound" { format!("sound/{file}") } else { file.to_string() };
+        if let Some(rel) = crate::sys::game_asset_rel(&file) {
+            let here = dir.join(rel);
+            let there = if here.is_file() { Some(here) } else { valve.as_ref().map(|d| d.join(rel)).filter(|p| p.is_file()) };
+            match there {
+                None => return true,
+                Some(p) if after(&p) => return true,
+                _ => {}
+            }
+        }
+        let whose = it["for"].as_str().unwrap_or("");
+        let (list, ext) = if whose.starts_with("class ") {
+            (crate::tools::classes::FILE_REL, "classes")
+        } else if whose.starts_with("weapon ") {
+            (crate::tools::weapons::FILE_REL, "weapons")
+        } else {
+            return false;
+        };
+        after(&dir.join(list)) || mode.as_ref().is_some_and(|m| after(&dir.join(crate::tools::weapons::MODES_DIR).join(format!("{m}.{ext}.ini"))))
+    };
+    if let Some(list) = v.get_mut("left_out").and_then(Value::as_array_mut) {
+        let before = list.len();
+        list.retain(|it| !stale(it));
+        let n = before - list.len();
+        v["stale"] = json!(n);
+    }
 }
 
 /// How many precache slots an item takes (each model file one; a player model's texture
@@ -409,6 +464,56 @@ mod tests {
         remove(&game, "skins", 9).unwrap();
         assert!(!game.join("models/ls/ls9/v_awp.mdl").exists());
         assert!(load(&game).is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_plain_game_paths_are_joined() {
+        for bad in ["C:\\x", "C:/x", "c:x", "\\\\host\\share\\x.mdl", "//host/share/x.mdl", "/etc/x", "models/../../x", "models/./x.mdl", "models\\player\\x.mdl", "", "x.mdl", "addons/amxmodx/configs/x.ini", "models/x.mdl:stream"] {
+            assert!(crate::sys::game_asset_rel(bad).is_none(), "{bad}");
+        }
+        for good in ["models/player/x/x.mdl", "sound/ls/x.wav", "sprites/x.spr", "Models/x.mdl"] {
+            assert_eq!(crate::sys::game_asset_rel(good), Some(Path::new(good)), "{good}");
+        }
+        // a left_out entry naming another place isn't looked at (kept, not "gone")
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "leftout-bad-").unwrap();
+        let mut v = json!({"time": 1, "left_out": [{"for": "an effect", "kind": "model", "file": "\\\\host\\share\\x.mdl", "why": "broken"}, {"for": "an effect", "kind": "model", "file": "C:\\x.mdl", "why": "broken"}]});
+        drop_stale(&dir.join("cstrike"), &mut v);
+        assert_eq!(v["left_out"].as_array().unwrap().len(), 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn left_out_from_before_a_change_goes() {
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "leftout-").unwrap();
+        let game = dir.join("cstrike");
+        let valve = dir.join("valve");
+        for (d, rel) in [(&valve, "models/player/barney/barney.mdl"), (&game, "models/player/tank/tank.mdl"), (&game, crate::tools::classes::FILE_REL)] {
+            std::fs::create_dir_all(d.join(rel).parent().unwrap()).unwrap();
+            std::fs::write(d.join(rel), b"x").unwrap();
+            // (an hour old, but classes.ini: changed now)
+            if rel != crate::tools::classes::FILE_REL {
+                let old = std::time::SystemTime::now() - std::time::Duration::from_secs(3600);
+                std::fs::File::options().write(true).open(d.join(rel)).unwrap().set_modified(old).unwrap();
+            }
+        }
+        let now = changed_at(&game.join(crate::tools::classes::FILE_REL));
+        let status = |time: i64| {
+            json!({"map": "ze_x", "mode": "ze", "time": time, "left_out": [
+                {"for": "class My Scout (my_scout)", "kind": "model", "file": "models/player/barney/barney.mdl", "why": "broken"},
+                {"for": "weapon Gun (gun)", "kind": "model", "file": "models/player/tank/tank.mdl", "why": "full"},
+                {"for": "an effect", "kind": "model", "file": "models/gone.mdl", "why": "broken"}]})
+        };
+        // a game after every change: all of it stays, but a file that's gone since (the valve one is found)
+        let mut v = status(now + 60);
+        drop_stale(&game, &mut v);
+        assert_eq!(v["left_out"].as_array().unwrap().len(), 2, "{v}");
+        assert_eq!(v["stale"], 1);
+        // classes.ini changed after the game: the class's note goes, the weapon's stays
+        let mut v = status(now - 60);
+        drop_stale(&game, &mut v);
+        let left: Vec<&str> = v["left_out"].as_array().unwrap().iter().filter_map(|i| i["for"].as_str()).collect();
+        assert_eq!(left, ["weapon Gun (gun)"], "{v}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

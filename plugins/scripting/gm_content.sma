@@ -54,6 +54,8 @@ new g_Players
 new g_Set[33][32]
 new bool:g_Off, bool:g_NoPlayers
 new g_MaxModel, g_MaxSound, g_MaxGeneric
+// the mode this map runs (data/gamemodes/current.txt), for the app's "your last game" line
+new g_Mode[32]
 
 public plugin_precache()
 {
@@ -64,6 +66,7 @@ public plugin_precache()
 
 	new mode[32]
 	read_data_line("current.txt", mode, charsmax(mode))
+	copy(g_Mode, charsmax(g_Mode), mode)
 	g_Off = equal(mode, "zombie") || equal(mode, "zp5") || equal(mode, "ze") || equal(mode, "basebuilder") || equal(mode, "paintball") || equal(mode, "hns")
 	g_NoPlayers = equal(mode, "shero") || equal(mode, "war3")
 	if (g_Off)
@@ -176,7 +179,9 @@ public plugin_cfg()
 	new f = fopen(path, "wt")
 	if (!f)
 		return
-	fprintf(f, "{^"map^": ^"%s^", ^"models^": %d, ^"sounds^": %d, ^"generic^": %d, ^"time^": %d, ^"left_out^": [", map, g_MaxModel, g_MaxSound, g_MaxGeneric, get_systime())
+	fprintf(f, "{^"map^": ^"%s^", ^"mode^": ", map)
+	json_text(f, g_Mode)
+	fprintf(f, ", ^"models^": %d, ^"sounds^": %d, ^"generic^": %d, ^"time^": %d, ^"left_out^": [", g_MaxModel, g_MaxSound, g_MaxGeneric, get_systime())
 	write_left_out(f, dir, map)
 	fprintf(f, "]}^n")
 	fclose(f)

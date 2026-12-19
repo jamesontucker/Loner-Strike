@@ -2187,6 +2187,7 @@
       "notAMode": "That isn't a mode's id.",
       "notAModel": "It isn't a studio model.",
       "notAllowed": "Loner-Strike isn't allowed to change {{file}}.",
+      "notInGame": "The running game doesn't have {{name}}: its mode doesn't offer it. Add it to that mode and change map, or start a game in a mode it's in.",
       "notLoaded": "The running map doesn't have {{name}} yet: save, then change map (new classes load with the map).",
       "notRunning": "Your game isn't running a map. Start one (Play), then try again.",
       "notSaved": "Not saved: {{who}}{{text}}",

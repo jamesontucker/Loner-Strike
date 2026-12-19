@@ -10,7 +10,13 @@
  *   addons/amxmodx/configs/gamemodes/<mode>.classes.ini   how this mode hands them out:
  *                                                         pick/when/change, then <class> <any|t|ct>
  *
- * No <mode>.classes.ini: the mode offers no classes (lsc_set and api_set still work).
+ * No <mode>.classes.ini: the mode offers no classes.
+ *
+ * A class is in a game only when something there hands it out: the mode's file offers it (or its
+ * also = line names it: classes the mode's own logic sets, Game Mode Studio's Set Class; also = *
+ * for any), or this map's class changers and classes= keys name it (the map's own entities and its
+ * map packs). Only those load their files (models, sounds, effect sprites); lsc_set, api_set and
+ * the menus take only those. The rest are left out of the game entirely.
  *
  * Keys: flashlight (impulse 100), nightvision, spray (impulse 201), use_hold (hold use 0.4 s on
  * nothing usable), jump_air (jump in the air), passive (on at spawn), menu (the ability menu).
@@ -97,6 +103,11 @@ new g_tr[NTR][LSAB_PER][LsAb], g_trN[NTR], g_trFx[NTR][FX_PER][LsFx], g_trFxN[NT
 new g_modeId[32];
 new g_offer[MAX_C], g_offerTeam[MAX_C], g_offerOrder[MAX_C], g_nOffer;
 new g_pick, g_whenRound, g_changeNow, bool:g_modeFile;
+/* the classes in this game (the header: offered, the mode's also =, or named by this map), their count;
+   the names, read before classes.ini: the mode file's classes and also = (g_wantMode), also = alone,
+   this map's classes= values, and also = * */
+new bool:g_cIn[MAX_C], g_nIn;
+new g_wantMode[512], g_wantAlso[512], g_wantMap[512], bool:g_wantAll;
 
 /* ---- players ---- */
 new g_cls[33] = { -1, ... }, g_next[33] = { -1, ... };
@@ -537,6 +548,8 @@ stock load_classes()
 				defaults(cur, name);
 				formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s", name);
 			}
+			/* (a class nothing here hands out: its effects' sprites aren't loaded either) */
+			g_lsfxSkip = !wanted(name);
 			continue;
 		}
 		if (cur < 0)
@@ -552,6 +565,7 @@ stock load_classes()
 		set_key(cur, key, value);
 	}
 	fclose(f);
+	g_lsfxSkip = false;
 	for (new c = 0; c < g_n; c++)
 		for (new s = 0; s < LSC_SLOTS; s++)
 		{
@@ -661,6 +675,16 @@ stock precache_classes()
 	new raise = 0;
 	for (new c = 0; c < g_n; c++)
 	{
+		if (!g_cIn[c])
+		{
+			/* (not in this game: none of its files, so nothing can ever show or play one) */
+			for (new k = 0; k < 3; k++)
+				g_cModel[c][k][0] = 0;
+			for (new s = 0; s < LSC_SLOTS; s++)
+				g_abSnd[ABI(c, s)][0] = 0;
+			g_cSndPick[c][0] = 0;
+			continue;
+		}
 		formatex(g_lsfxFor, charsmax(g_lsfxFor), "class %s (%s)", g_cDisp[c], g_cName[c]);
 		for (new k = 0; k < 3; k++)
 		{
@@ -724,7 +748,170 @@ stock in_list(const list[], const word[])
 	return containi(padded, pw) >= 0;
 }
 
-/* <mode>.classes.ini: pick, when, change, then "<class> <any|t|ct>" lines */
+/* ---- which classes this game has ---- */
+
+/* is word one of list's words (spaces between)? */
+stock bool:word_in(const list[], const word[])
+{
+	new w = strlen(word);
+	if (!w)
+		return false;
+	for (new at = 0, i; (i = containi(list[at], word)) >= 0; at += i + 1)
+	{
+		new s = at + i;
+		if ((s == 0 || list[s - 1] == ' ') && (list[s + w] == ' ' || list[s + w] == 0))
+			return true;
+	}
+	return false;
+}
+
+/* adds words ("a b", "a,b", quoted) to a list of names, small letters */
+stock want_add(list[], len, const words[])
+{
+	new n = strlen(list);
+	if (n >= len - 2)
+		return;
+	formatex(list[n], len - n, " %s", words);
+	replace_all(list[n], len - n, ",", " ");
+	replace_all(list[n], len - n, "^"", " ");
+	replace_all(list[n], len - n, "^t", " ");
+	strtolower(list[n]);
+}
+
+/* a classes key's value on one line into g_wantMap: an entity's `"classes" "a b"` (the .bsp) or a map
+   pack's classes="a b" / classes=a */
+stock want_key(const line[])
+{
+	for (new at = 0, i; (i = containi(line[at], "classes")) >= 0; at += i + 1)
+	{
+		new s = at + i, j = s + 7;
+		if (s > 0 && line[s - 1] != '"' && line[s - 1] != ' ' && line[s - 1] != '^t')
+			continue;
+		if (line[j] == '"')
+			j++;
+		if (line[j] != ' ' && line[j] != '^t' && line[j] != '=')
+			continue;
+		while (line[j] == ' ' || line[j] == '^t' || line[j] == '=')
+			j++;
+		new v[256], n = 0;
+		if (line[j] == '"')
+			for (j++; line[j] && line[j] != '"' && n < charsmax(v); j++)
+				v[n++] = line[j];
+		else
+			for (; line[j] > ' ' && n < charsmax(v); j++)
+				v[n++] = line[j];
+		v[n] = 0;
+		if (v[0])
+			want_add(g_wantMap, charsmax(g_wantMap), v);
+	}
+}
+
+/* the classes this map names: its own entities' classes keys (the .bsp's entity text), then the map
+   packs gm_components reads (configs/gamemodes/components and configs/components: <map>.ini and
+   <map>.<mode>.ini) */
+stock map_class_names()
+{
+	g_wantMap[0] = 0;
+	new map[64], p[192], line[512];
+	get_mapname(map, charsmax(map));
+	formatex(p, charsmax(p), "maps/%s.bsp", map);
+	new f = fopen(p, "rb", true, LSFX_ALL_PATHS);
+	if (f)
+	{
+		/* (a .bsp: the version, then the entities lump's place and length first) */
+		new ofs = 0, len = 0;
+		fseek(f, 4, SEEK_SET);
+		fread(f, ofs, BLOCK_INT);
+		fread(f, len, BLOCK_INT);
+		if (ofs > 0 && len > 0 && !fseek(f, ofs, SEEK_SET))
+		{
+			new end = ofs + len, lines = 0;
+			while (ftell(f) < end && lines++ < 200000 && fgets(f, line, charsmax(line)))
+				if (containi(line, "classes") >= 0)
+					want_key(line);
+		}
+		fclose(f);
+	}
+	new cfg[96];
+	get_localinfo("amxx_configsdir", cfg, charsmax(cfg));
+	if (!cfg[0])
+		copy(cfg, charsmax(cfg), "addons/amxmodx/configs");
+	for (new k = 0; k < 4; k++)
+	{
+		if (k & 1 && !g_modeId[0])
+			continue;
+		if (k & 1)
+			formatex(p, charsmax(p), "%s/%scomponents/%s.%s.ini", cfg, k < 2 ? "gamemodes/" : "", map, g_modeId);
+		else
+			formatex(p, charsmax(p), "%s/%scomponents/%s.ini", cfg, k < 2 ? "gamemodes/" : "", map);
+		f = fopen(p, "rt");
+		if (!f)
+			continue;
+		while (!feof(f) && fgets(f, line, charsmax(line)))
+			if (containi(line, "classes") >= 0)
+				want_key(line);
+		fclose(f);
+	}
+}
+
+/* what this mode and map could hand out, before classes.ini is read: the mode file's classes and
+   also = names, and the map's */
+stock read_wanted()
+{
+	g_wantMode[0] = g_wantAlso[0] = 0;
+	g_wantAll = false;
+	new file[48], path[160];
+	formatex(file, charsmax(file), "%s.classes.ini", g_modeId[0] ? g_modeId : "classic");
+	config_path(path, charsmax(path), file);
+	new f = fopen(path, "rt");
+	if (f)
+	{
+		new line[512];
+		while (!feof(f) && fgets(f, line, charsmax(line)))
+		{
+			cut_comment(line);
+			if (!line[0])
+				continue;
+			new eq = contain(line, "=");
+			if (eq > 0)
+			{
+				new key[16];
+				copy(key, min(eq, charsmax(key)), line);
+				trim(key);
+				if (equali(key, "also"))
+				{
+					want_add(g_wantAlso, charsmax(g_wantAlso), line[eq + 1]);
+					want_add(g_wantMode, charsmax(g_wantMode), line[eq + 1]);
+				}
+				continue;
+			}
+			new name[32];
+			parse(line, name, charsmax(name));
+			want_add(g_wantMode, charsmax(g_wantMode), name);
+		}
+		fclose(f);
+	}
+	g_wantAll = word_in(g_wantAlso, "*");
+	map_class_names();
+}
+
+/* (1: this mode or map could hand it out; untagged, as load_classes uses it before here) */
+stock wanted(const name[])
+	return (g_wantAll || word_in(g_wantMode, name) || word_in(g_wantMap, name)) ? 1 : 0;
+
+/* the classes in this game (once the offer's read) */
+stock mark_in()
+{
+	g_nIn = 0;
+	for (new c = 0; c < g_n; c++)
+	{
+		g_cIn[c] = g_offer[c] || g_wantAll || word_in(g_wantAlso, g_cName[c]) || word_in(g_wantMap, g_cName[c]);
+		if (g_cIn[c])
+			g_nIn++;
+	}
+}
+
+/* <mode>.classes.ini: pick, when, change, also, then "<class> <any|t|ct>" lines */
 stock load_offer()
 {
 	g_nOffer = 0;
@@ -741,7 +928,7 @@ stock load_offer()
 	if (!f)
 		return;
 	g_modeFile = true;
-	new line[256];
+	new line[512];
 	while (!feof(f))
 	{
 		/* (nothing read: the end, or not a file at all) */
@@ -778,6 +965,12 @@ stock load_offer()
 		}
 		if (g_offer[c])
 			continue;
+		/* (lsc_reload: a class this map didn't load joins with the next map, when its files load) */
+		if (!g_inPrecache && !g_cIn[c])
+		{
+			log_amx("[classes] %s lists %s: it joins with the next map (its files load at map start)", file, name);
+			continue;
+		}
 		/* (a class's own modes= list, when it has one, must name this mode) */
 		if (g_cModes[c][0] && !in_list(g_cModes[c], g_modeId))
 			continue;
@@ -804,10 +997,12 @@ public plugin_precache()
 	g_inPrecache = true;
 	read_mode_id();
 	lsfx_precache();
+	read_wanted();
 	load_classes();
-	precache_classes();
-	/* (the offer now too: gm_lsczp registers the mode's zombie classes with ZP while precaching) */
+	/* (the offer while precaching: gm_lsczp registers the mode's zombie classes with ZP then) */
 	load_offer();
+	mark_in();
+	precache_classes();
 	g_inPrecache = false;
 }
 
@@ -859,7 +1054,7 @@ public plugin_init()
 	g_fwAbility = CreateMultiForward("lsc_on_ability", ET_IGNORE, FP_CELL, FP_CELL, FP_CELL);
 	g_menuCb = menu_makecallback("menu_item_cb");
 	g_brainClass = get_cvar_num("ls_creature_ver") >= 4;
-	log_amx("[classes] %d classes; mode %s offers %d (pick %s, when %s, change %s)%s", g_n, g_modeId, g_nOffer,
+	log_amx("[classes] %d classes, %d in this game; mode %s offers %d (pick %s, when %s, change %s)%s", g_n, g_nIn, g_modeId, g_nOffer,
 		PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_modeFile ? "" : " - no classes file for this mode");
 }
 
@@ -2288,7 +2483,7 @@ stock menu_list(id, list[MAX_C])
 	if (g_menuStation[id] && g_menuOnly[id][0] && !g_nOffer)
 	{
 		for (new c = 0; c < g_n; c++)
-			if (in_list(g_menuOnly[id], g_cName[c]))
+			if (g_cIn[c] && in_list(g_menuOnly[id], g_cName[c]))
 				list[n++] = c;
 		return n;
 	}
@@ -2803,9 +2998,11 @@ public cmd_set(id, level, cid)
 	new p = target_of(id, a);
 	if (!p)
 		return PLUGIN_HANDLED;
-	new r = set_class(p, b);
-	console_print(id, "[classes] %d -> %s: %s", p, b, r ? "done" : "no such class");
-	log_amx("[classes] lsc_set %d %s: %s", p, b, r ? "done" : "no such class");
+	new r = set_class(p, b), c = find_class(b);
+	new why[48];
+	copy(why, charsmax(why), r ? "done" : (c >= 0 ? "not in this game (this mode and map don't hand it out)" : "no such class"));
+	console_print(id, "[classes] %d -> %s: %s", p, b, why);
+	log_amx("[classes] lsc_set %d %s: %s", p, b, why);
 	return PLUGIN_HANDLED;
 }
 
@@ -2819,9 +3016,9 @@ public cmd_pick(id, level, cid)
 	new p = target_of(id, a), c = find_class(b);
 	if (!p)
 		return PLUGIN_HANDLED;
-	new r = c >= 0 && pick_class(p, c, false);
-	console_print(id, "[classes] pick %d -> %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : "refused"));
-	log_amx("[classes] lsc_pick %d %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : "refused"));
+	new r = c >= 0 && g_cIn[c] && pick_class(p, c, false);
+	console_print(id, "[classes] pick %d -> %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : (g_cIn[c] ? "refused" : "not in this game")));
+	log_amx("[classes] lsc_pick %d %s: %s", p, b, c < 0 ? "no such class" : (r ? "picked" : (g_cIn[c] ? "refused" : "not in this game")));
 	return PLUGIN_HANDLED;
 }
 
@@ -2836,7 +3033,8 @@ stock set_class(p, const name[])
 		return 1;
 	}
 	new c = find_class(name);
-	if (c < 0)
+	/* (a class this game doesn't have: its files aren't loaded) */
+	if (c < 0 || !g_cIn[c])
 		return 0;
 	g_next[p] = c;
 	g_setBy[p] = true;
@@ -2887,8 +3085,14 @@ public cmd_list(id, level, cid)
 		return PLUGIN_HANDLED;
 	}
 	console_print(id, "[classes] mode %s: pick %s, when %s, change %s, %d offered", g_modeId, PICK_WORDS[g_pick], g_whenRound ? "round" : "spawn", g_changeNow ? "now" : "next", g_nOffer);
+	new out[160], no = 0;
 	for (new c = 0; c < g_n; c++)
 	{
+		if (!g_cIn[c])
+		{
+			no += formatex(out[no], charsmax(out) - no, "%s%s", no ? " " : "", g_cName[c]);
+			continue;
+		}
 		new abl[160], n = 0, more = 0;
 		for (new s = 0; s < LSC_SLOTS; s++)
 			if (g_abN[ABI(c, s)])
@@ -2904,6 +3108,9 @@ public cmd_list(id, level, cid)
 		console_print(id, "  %s (%s)%s hp %d speed %.2f grav %.2f jump %.2f kb %.2f%s", g_cName[c], g_cDisp[c], g_offer[c] ? " [offered]" : "",
 			g_cHealth[c], g_cSpeed[c], g_cGrav[c], g_cJump[c], g_cKnock[c], abl);
 	}
+	/* (not "  name" lines: the app reads those as the classes this game has) */
+	if (no)
+		console_print(id, "[classes] not in this game (this mode and map don't hand them out): %s", out);
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && g_cls[p] >= 0)
 		{

@@ -101,6 +101,24 @@ pub fn classes_named(g: &Graph) -> Vec<String> {
     out
 }
 
+/// The classes a graph's Set Class nodes hand out: their names (as `class_text`), or None when one
+/// takes its class from a wire (any class, known only in the game). The mode's <mode>.classes.ini
+/// names them on its also = line, so the game loads them for this mode even when the mode's own
+/// list doesn't offer them (gm_classes loads only the classes something in the game hands out).
+pub fn classes_set(g: &Graph) -> Option<Vec<String>> {
+    let mut out: Vec<String> = Vec::new();
+    for n in g.nodes.iter().filter(|n| n.kind == "cls.set") {
+        if g.edges.iter().any(|e| e.to.node == n.id && e.to.pin == "class") {
+            return None;
+        }
+        let w = n.params.get("class").and_then(Value::as_str).map(class_text).unwrap_or_default();
+        if !w.is_empty() && !out.contains(&w) {
+            out.push(w);
+        }
+    }
+    Some(out)
+}
+
 /// A pure node's output, or None for other kinds.
 pub(super) fn pure_value(gen: &Gen, node: &str, n: &Node, def: &'static NodeDef) -> Option<String> {
     if !PURE_KINDS.contains(&def.kind.as_str()) {

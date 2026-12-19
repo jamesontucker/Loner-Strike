@@ -95,6 +95,18 @@ pub(crate) fn write_includes(dir: &Path) -> std::io::Result<()> {
 /// One compile at a time (they write the same files).
 pub(crate) static COMPILING: Mutex<()> = Mutex::new(());
 
+/// A mode's <mode>.classes.ini as the graph says: its Classes list, and on the also = line the classes
+/// its Set Class nodes hand out that the list doesn't offer ("*" when one takes a class from a wire).
+/// gm_classes loads a class only when something in the game hands it out.
+pub fn mode_classes(g: &graph::Graph) -> crate::tools::classes::ModeClasses {
+    let mut mc = g.classes.clone();
+    mc.also = match gen::cls::classes_set(g) {
+        None => vec!["*".into()],
+        Some(set) => set.into_iter().filter(|n| crate::tools::classes::valid_name(n) && !mc.classes.iter().any(|o| &o.class == n)).collect(),
+    };
+    mc
+}
+
 pub fn graphs_dir() -> PathBuf {
     crate::sys::app_dir().join("tools").join("studio").join("graphs")
 }
@@ -598,12 +610,14 @@ pub fn register_mode(cfg: &Path, g: &Graph, plugin: &str) -> Result<(), String> 
     } else if g.weapons.is_empty() {
         drop_graphs_list(&wpath);
     }
-    // the classes it offers (Class Studio): none listed, no file (a mode offers no classes then)
+    // the classes it offers (Class Studio), and the ones its Set Class hands out (also =): none, no
+    // file (a mode offers no classes then, and the game loads none for it)
     let cpath = gm.join(format!("{id}.classes.ini"));
-    if g.classes.is_empty() {
+    let mc = mode_classes(g);
+    if mc.classes.is_empty() && mc.also.is_empty() {
         drop_graphs_list(&cpath);
-    } else if crate::tools::classes::mode_problem(&g.classes).is_none() {
-        write(cpath, &graphs_list(&crate::tools::classes::write_mode(id, &g.classes)))?;
+    } else if crate::tools::classes::mode_problem(&mc).is_none() {
+        write(cpath, &graphs_list(&crate::tools::classes::write_mode(id, &mc)))?;
     }
     // (2.0) its texts in other languages: the mode's AMX Mod X dictionary (texts.rs); none, no file
     if let Some(game) = cfg.parent().and_then(Path::parent).and_then(Path::parent) {
@@ -2747,6 +2761,33 @@ mod tests {
         bad.weapons[0].give = "nonsense".into();
         build(&bad);
         assert!(read(&w).unwrap().contains("laser") && read(&c).unwrap().contains("scout"));
+    }
+
+    /// Set Class's classes the mode doesn't offer go on its classes file's also = line (the game loads
+    /// only classes something there hands out); a wired class is any ("*").
+    #[test]
+    fn set_class_names_go_on_the_also_line() {
+        let game = temp("also");
+        let gm = game.join("addons/amxmodx/configs/gamemodes");
+        std::fs::create_dir_all(&gm).unwrap();
+        std::fs::write(gm.join("modes.ini"), "classic  \"Classic\"  \"Bombs\"  \"\"  \"w\"\n").unwrap();
+        let cfg = game.join("addons/amxmodx/configs");
+        let mut v: serde_json::Value = serde_json::from_str(TEMPLATE).unwrap();
+        v["nodes"].as_array_mut().unwrap().push(serde_json::json!({"id": "sc", "type": "cls.set", "pos": {"x": 0, "y": 0}, "params": {"class": "Tank"}}));
+        let g = graph::parse(&v.to_string()).unwrap();
+        assert_eq!(mode_classes(&g).also, ["tank"]);
+        register_mode(&cfg, &g, "studio_rifle_reward").unwrap();
+        let mc = crate::tools::classes::parse_mode(&std::fs::read_to_string(gm.join("rifle_reward.classes.ini")).unwrap());
+        assert!(mc.classes.is_empty());
+        assert_eq!(mc.also, ["tank"]);
+        // offered already: not on also
+        let mut offered = g.clone();
+        offered.classes = crate::tools::classes::parse_mode("tank any\n");
+        assert!(mode_classes(&offered).also.is_empty());
+        // its class from a wire: any class
+        let mut wired = g.clone();
+        wired.edges.push(graph::Edge { id: "w".into(), from: graph::PinRef { node: "start".into(), pin: "then".into() }, to: graph::PinRef { node: "sc".into(), pin: "class".into() } });
+        assert_eq!(mode_classes(&wired).also, ["*"]);
     }
 
     #[test]

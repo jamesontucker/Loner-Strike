@@ -29,6 +29,26 @@ pub fn app_dir() -> PathBuf {
     dirs::config_dir().unwrap_or_else(std::env::temp_dir).join("Loner-Strike")
 }
 
+/// A game file's path as a plugin or a list wrote it (models/player/x/x.mdl), checked before it's
+/// joined to a game folder: a plain relative path under one of the game's asset folders, each part
+/// a normal name. None for anything that could name another place: an absolute path (/etc/x), a
+/// drive (C:\x), a UNC path (\\host\share\x, which on Windows would reach out to that host), any
+/// backslash or colon, `..` or `.`.
+pub fn game_asset_rel(rel: &str) -> Option<&Path> {
+    const TOP: [&str; 6] = ["models", "sound", "sprites", "gfx", "maps", "overviews"];
+    if rel.is_empty() || rel.len() > 255 || rel.contains(['\\', ':', '\0']) || rel.split('/').any(|s| s.is_empty() || s == "." || s == "..") {
+        return None;
+    }
+    let p = Path::new(rel);
+    if !p.components().all(|c| matches!(c, std::path::Component::Normal(_))) {
+        return None;
+    }
+    match p.components().next() {
+        Some(std::path::Component::Normal(top)) if TOP.iter().any(|t| top.eq_ignore_ascii_case(t)) => Some(p),
+        _ => None,
+    }
+}
+
 /// Test builds: where every app path goes (LS_APP_DIR, else a scratch folder in the temp folder).
 #[cfg(test)]
 pub fn test_root() -> PathBuf {

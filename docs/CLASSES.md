@@ -142,7 +142,16 @@ tank           ct
 ```
 
 No file: a mode that takes classes offers none (classes are opt-in per mode, unlike weapons:
-they change the game's balance more). Game Mode Studio modes keep the list in the graph
+they change the game's balance more).
+
+`also = tank medic` (written by Game Mode Studio for its Set Class nodes; `also = *` when one takes
+the class from a wire): classes the mode's own logic hands out without offering them on the menu.
+
+**A class is in a game only when something there hands it out:** the mode's file offers it or names
+it on `also`, or the map's class changers and `classes=` keys name it (its own entities and its map
+packs). Only those load their files (model, sounds, effect sprites) at map start; `lsc_set`, Set
+Class and the menus refuse the rest ("not in this game"), and `lsc_list` names them on one line.
+So a class added to one mode costs other modes nothing, and can't be called broken on their maps. Game Mode Studio modes keep the list in the graph
 (`Graph.classes`, like `Graph.weapons`) and `register_mode` writes the file; built-in modes get
 theirs from a class's "Add to modes…" in Class Studio.
 

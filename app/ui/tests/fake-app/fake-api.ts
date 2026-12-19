@@ -166,7 +166,7 @@ const GB_INSTALLED = [
 const SERVER_CONTENT = {
   items: [{ mod: 1, section: "maps" }],
   slots: {
-    map: "de_dust2", models: 212, sounds: 301, generic: 40,
+    map: "de_dust2", mode: "classic", models: 212, sounds: 301, generic: 40, time: Math.floor(Date.now() / 1000) - 600,
     left_out: [
       { for: "weapon Plasma Rifle (plasma_rifle)", kind: "model", file: "models/ls/weapons/plasma_rifle/v_plasma.mdl", why: "broken", map_models: 31 },
       { for: "class Tank (tank)", kind: "model", file: "models/player/lstank/lstank.mdl", why: "full", map_models: 488 },
