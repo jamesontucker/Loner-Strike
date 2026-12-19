@@ -76,14 +76,16 @@ pub fn after_week(c: &mut Career) {
 }
 
 /// Real time: when round `r` (1-3) is, the day before `match_at` at 2, 5 or 8 pm local, never
-/// sooner than half an hour from now
+/// sooner than half an hour from now. (K-07: the floor also added three hours a round, and the
+/// next round's `now` is the round before's start, so the hours were counted twice: the final
+/// came at midnight.)
 pub(super) fn round_at(match_at: Option<u64>, r: u32, now: u64) -> u64 {
     let base = match_at.map(|a| a.saturating_sub(86400)).unwrap_or(now);
     let off = super::pace::offset(base as i64);
     let local = base as i64 + off;
     let midnight = (local - local.rem_euclid(86400) - off) as u64;
     let t = midnight + (14 + 3 * (r as u64 - 1)) * 3600;
-    t.max(now + 1800 + (r as u64 - 1) * 3 * 3600)
+    t.max(now + 1800)
 }
 
 /// Real time: the least time between two nights' starts (a night runs about 40 minutes, with
@@ -233,7 +235,8 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
     let won = o.how != "noshow" && (o.score[0] > o.score[1] || (o.score[0] == o.score[1] && events::roll(c, &format!("cupTie/{}", n.id)) % 2 == 0));
     let winner = if won { me.clone() } else { n.vs.clone() };
     let mut alive = play_round(c, &mut v, r, Some((winner, o.score)));
-    let now = n.started.max(1);
+    // (the next round: never sooner than half an hour after this one ended)
+    let now = n.started.max(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)).max(1);
     if won && alive.len() > 1 {
         let vs = alive.iter().find(|x| **x != me).cloned().unwrap_or_default();
         // (the bracket keeps you first in your half: your next opponent is the winner beside you)
@@ -397,6 +400,10 @@ mod tests {
         };
         // a weekend cup's round 2 at 5 pm the day before
         let five = round_at(Some(match_at), 2, 1000);
+        // (K-07: the rounds at 2, 5 and 8 pm, three hours apart, the final not at midnight)
+        let two = round_at(Some(match_at), 1, 1000);
+        assert_eq!((five - two, round_at(Some(match_at), 3, two) - five), (3 * 3600, 3 * 3600));
+        assert_eq!(round_at(Some(match_at), 3, five + 3 * 3600), five + 3 * 3600 + 1800, "late: half an hour from now");
         assert_eq!(free_at(&c, five), five, "nothing there yet");
         insert_night(&mut c, night("wk2", five));
         // the regional semifinal wants the same 5 pm: it goes an hour and a half later
