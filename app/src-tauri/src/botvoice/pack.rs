@@ -242,6 +242,14 @@ pub fn list() -> Vec<super::Voice> {
     }
 }
 
+/// The installed pack's native-cast voices (voices.ini's 6th field "native": they only speak their own language)
+pub fn natives() -> std::collections::HashSet<String> {
+    match in_use() {
+        Some((_, f)) => super::native_ids(&f),
+        None => Default::default(),
+    }
+}
+
 /// A voice's preview (Ogg Vorbis, a calm line in that voice), by its id
 pub fn preview(id: &str) -> Option<PathBuf> {
     if !super::valid_id(id) {
