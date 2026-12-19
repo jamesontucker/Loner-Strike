@@ -825,7 +825,7 @@ function AppUpdateBar({ app, barHidden }: { app: AppInfo | null; barHidden?: boo
   );
 }
 
-/** The sidebar's sections, fading out at the bottom while more of them are below (a Mac's
+/** The sidebar's sections, fading out at the edge while more of them are below or above (a Mac's
  *  overlay scrollbar shows nothing until you scroll, styles.css .nav[data-more]). */
 function FadingNav({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -833,7 +833,9 @@ function FadingNav({ children }: { children: React.ReactNode }) {
     const n = ref.current;
     if (!n) return;
     const check = () => {
-      if (n.scrollHeight - n.scrollTop - n.clientHeight > 4) n.dataset.more = "below";
+      const below = n.scrollHeight - n.scrollTop - n.clientHeight > 4;
+      const above = n.scrollTop > 4;
+      if (below || above) n.dataset.more = below && above ? "both" : below ? "below" : "above";
       else delete n.dataset.more;
     };
     // (the nav's own size, and each part of it: folding Servers or Tools changes what's below)

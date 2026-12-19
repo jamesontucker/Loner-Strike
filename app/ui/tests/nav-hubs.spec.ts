@@ -147,7 +147,7 @@ test("Create: only the current group stays open; peek at another", async ({ page
   await shot(page, "hubs-create");
 });
 
-test("a short window with Create unfolded: the hubs below and Settings stay in view (Create's pages scroll)", async ({ page }) => {
+test("a short window with Create unfolded: the sidebar scrolls as one column, Settings stays pinned (r5 V-004)", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 680 });
   await app(page, "play");
   await hub(page, "Create").click();
@@ -156,16 +156,18 @@ test("a short window with Create unfolded: the hubs below and Settings stay in v
   await side(page).getByRole("button", { name: "Game Mode Studio" }).click();
   await side(page).locator(".hub-group-fold", { hasText: "Test & fix" }).click();
   const settings = await side(page).locator(".nav-pinned").boundingBox();
-  for (const name of ["Library", "Community"]) {
-    const b = await hub(page, name).boundingBox();
-    expect(b!.y + b!.height, `${name} above Settings`).toBeLessThanOrEqual(settings!.y + 1);
-    expect(b!.y).toBeGreaterThan(0);
-  }
-  // the open hub's pages scroll instead (with the page you're on in view)
+  expect(settings!.y + settings!.height).toBeLessThanOrEqual(680);
+  // the open hub's pages have no scroll box of their own (they had about five rows in one): the
+  // whole list scrolls, with the page you're on in view
   const pages = side(page).locator(".hub.open .hub-pages");
-  expect(await pages.evaluate((n) => n.scrollHeight > n.clientHeight)).toBe(true);
+  expect(await pages.evaluate((n) => n.scrollHeight <= n.clientHeight + 1)).toBe(true);
+  expect(await side(page).locator(".nav").evaluate((n) => n.scrollHeight > n.clientHeight)).toBe(true);
   await expect(side(page).getByRole("button", { name: "Game Mode Studio" })).toBeInViewport();
   await shot(page, "hubs-create-short");
+  // the hubs below are a scroll away, above Settings
+  await hub(page, "Community").scrollIntoViewIfNeeded();
+  const b = await hub(page, "Community").boundingBox();
+  expect(b!.y + b!.height).toBeLessThanOrEqual(settings!.y + 1);
 });
 
 test("a single-page hub that's open (Career) takes only its row", async ({ page }) => {

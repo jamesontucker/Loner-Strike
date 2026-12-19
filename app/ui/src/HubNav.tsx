@@ -100,38 +100,17 @@ function Hub({ hub, n, here, open, current, status, servers, pagePill, greyed, o
   );
 }
 
-/** The open hub's pages. In the sidebar they scroll on their own when they don't fit (Create with
- *  its groups unfolded on a short window), so the hubs below and Settings never go out of view;
- *  they fade at the edge with more to see, and the page you're on scrolls into view. */
+/** The open hub's pages. The sidebar scrolls as one column (r5 V-004: they had a scroll box of
+ *  their own, about five rows on a short window), and the page you're on scrolls into view in it. */
 function ScrollingPages({ id, label, current, children }: { id: string; label: string; current: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const n = ref.current;
-    if (!n) return;
-    const check = () => {
-      const below = n.scrollHeight - n.scrollTop - n.clientHeight > 4;
-      const above = n.scrollTop > 4;
-      if (below || above) n.dataset.more = below && above ? "both" : below ? "below" : "above";
-      else delete n.dataset.more;
-    };
-    const sizes = new ResizeObserver(check);
-    sizes.observe(n);
-    const kids = new MutationObserver(check);
-    kids.observe(n, { childList: true, subtree: true });
-    n.addEventListener("scroll", check, { passive: true });
-    check();
-    return () => {
-      sizes.disconnect();
-      kids.disconnect();
-      n.removeEventListener("scroll", check);
-    };
-  }, []);
-  useEffect(() => {
-    const n = ref.current;
-    const on = n?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!n || !on || n.scrollHeight <= n.clientHeight) return;
-    const top = on.offsetTop - n.offsetTop;
-    if (top < n.scrollTop || top + on.offsetHeight > n.scrollTop + n.clientHeight) n.scrollTop = top - n.clientHeight / 2;
+    const on = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    const nav = ref.current?.closest<HTMLElement>(".sidebar .nav");
+    if (!on || !nav || nav.scrollHeight <= nav.clientHeight) return;
+    const a = on.getBoundingClientRect(), b = nav.getBoundingClientRect();
+    // (with room, the hub's own head and first pages stay in view above it)
+    if (a.top < b.top || a.bottom > b.bottom) nav.scrollTop += a.top - b.top - nav.clientHeight / 3;
   }, [current]);
   return (
     <div ref={ref} className="hub-pages" id={id} role="group" aria-label={label}>
