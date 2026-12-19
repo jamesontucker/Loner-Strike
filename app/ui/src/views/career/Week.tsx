@@ -56,7 +56,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
             <div className="hm-next-text">
               <span className="hm-lbl">{t("home.nextUp", { day: dayName(tonightDay) })} · {nightKind(t, tonight)}</span>
               <b className="hm-what">{t("night.vs", { clan: clanName(c, tonight.vs) })}</b>
-              <span className="wk-dim">{tonight.map} · {tonight.kind === "match" ? t("home.matchLine") : t("home.scrimLine")}</span>
+              <span className="wk-dim">{tonight.map} · {t(nextLine(tonight))}</span>
             </div>
             {/* (one next step: the guide's while it runs; else, when people in the Locker room wait for an answer,
                 that comes first; the Career additions' questions never block: they take their default) */}
@@ -550,6 +550,17 @@ function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProp
       <p className="wk-sm wk-dim wk-bots-foot">{t("week2.botsFoot")}</p>
     </div>
   );
+}
+
+/** Home's Next up: what kind of night it is, in a line (K-11: cup, World Finals and tryout nights read
+ *  "a scrim: practice that counts a little", playoffs "a league match") */
+function nextLine(n: Night): string {
+  if (n.kind === "match") return n.id === "semi" || n.id === "final" ? "home.playoffLine" : "home.matchLine";
+  if (n.practice || n.kind === "dryrun") return "home.practiceLine";
+  if (kindOf(n) === "cup") return "home.cupLine";
+  if (n.kind === "lan") return "home.lanLine";
+  if (n.kind === "tryout") return "home.tryoutLine";
+  return "home.scrimLine";
 }
 
 /** Scrim reputation (career/reputation.rs): from the season's real scrims */
