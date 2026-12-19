@@ -73,3 +73,22 @@ test("K-11: Home's Next up says a cup game is a cup game, and a final a playoff"
   await expect(page.locator(".hm-next")).not.toContainText("practice that counts a little");
   expect(errors).toEqual([]);
 });
+
+test("K-13 / K-38: the fund's ledger names a local sponsor and the clan's looks, never a raw key", async ({ page }) => {
+  const v = fixture("more-full");
+  const lines = [
+    { key: "money.sponsor", amount: 6, who: "pixelCorner" },
+    { key: "more.money.looks", amount: -25, item: "serverPack" },
+    { key: "more.money.looks", amount: -20, item: "jerseys" },
+  ];
+  const led = (v.money.ledger ??= []);
+  if (led.length) led[led.length - 1].lines.push(...lines);
+  else led.push({ week: v.career.week, season: v.career.season, year: v.career.year, lines });
+  const { errors } = await visit(page, v, "fund");
+  const fund = page.locator(".career-fund-panel");
+  await expect(fund).toContainText("Pixel Corner LAN Cafe");
+  await expect(fund).toContainText("Server skin pack");
+  await expect(fund).not.toContainText("career:");
+  await expect(fund).not.toContainText("serverPack");
+  expect(errors).toEqual([]);
+});

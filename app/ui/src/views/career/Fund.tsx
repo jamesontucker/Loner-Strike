@@ -2,7 +2,7 @@
 // the last match week's ledger, what it pays for (the server and Vent, kept or dropped here),
 // and where more comes from.
 import { postJson, useActions } from "../../api";
-import { hasText, Trans, useT } from "../../i18n";
+import { hasText, tr, Trans, useT } from "../../i18n";
 import { useToast } from "../../ui";
 import { Term } from "./glossary";
 import { gk } from "./parts";
@@ -10,6 +10,12 @@ import { failed, type Ledger, type View } from "./types";
 import "./rooms.css";
 
 const money = (n: number) => (n < 0 ? `-$${-n}` : `$${n}`);
+
+/** A sponsor's name: a division's (money.sponsors) or a local one your crowds drew (rep.rs LOCAL_SPONSORS,
+ *  moreSite.sponsor; K-13: those showed as a raw key in the ledger) */
+export function sponsorName(who: string): string {
+  return hasText(`career:money.sponsors.${who}`) ? tr(`career:money.sponsors.${who}`) : hasText(`career:moreSite.sponsor.${who}`) ? tr(`career:moreSite.sponsor.${who}`) : who;
+}
 
 export default function Fund({ view, setView, onClose, intro }: { view: View; setView: (v: View) => void; onClose?: () => void; /** as a page: a line under the title */ intro?: string }) {
   const { t } = useT("career");
@@ -36,9 +42,10 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
       : t(l.key, {
           count: l.count ?? 0,
           // (the week's sponsor by its key; a player by name: gear, a repair, a transfer)
-          who: l.who ? (l.key.startsWith("money.") ? t(`money.sponsors.${l.who}`) : c.players.find((p) => p.id === l.who)?.name ?? l.who) : "",
+          who: l.who ? (l.key.startsWith("money.") ? sponsorName(l.who) : c.players.find((p) => p.id === l.who)?.name ?? l.who) : "",
           name: l.name ?? "",
-          item: l.item ? (hasText(`career:morePeople.gear.items.${l.item}.name`) ? t(`morePeople.gear.items.${l.item}.name`) : l.item) : "",
+          // (gear for a player, or the clan's looks: jerseys, the server's skin pack; K-38)
+          item: l.item ? (hasText(`career:morePeople.gear.items.${l.item}.name`) ? t(`morePeople.gear.items.${l.item}.name`) : hasText(`career:gameFeel.looks.${l.item}`) ? t(`gameFeel.looks.${l.item}`) : l.item) : "",
         });
   return (
     <section className="rooms-fund career-fund-panel" aria-labelledby="rooms-fund-title">
@@ -98,7 +105,7 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
 
       <h3>{t("rooms.fund.moreFrom")}</h3>
       <p className="rooms-small">{t("rooms.fund.moreText")}</p>
-      {m.sponsor && <p className="rooms-small"><b>{t(`money.sponsors.${m.sponsor.who}`)}</b> {t("money.sponsorText", { pays: m.sponsor.pays })}</p>}
+      {m.sponsor && <p className="rooms-small"><b>{sponsorName(m.sponsor.who)}</b> {t("money.sponsorText", { pays: m.sponsor.pays })}</p>}
       <p className="rooms-small rooms-warn">{t("rooms.fund.zero")}</p>
     </section>
   );
