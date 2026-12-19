@@ -140,8 +140,13 @@ const hideWindow = (page: Page, hidden: boolean) =>
     document.dispatchEvent(new Event("visibilitychange"));
   }, hidden);
 
-test("Try it: kept up while open, stopped when closed and after two minutes hidden", async ({ page }) => {
+test("Try it: kept up while open, stopped when closed and after two minutes hidden", async ({ page, browserName }) => {
+  // (WebKit's fake clock is slower: the 41 s of keep-alives alone take about 8 s there)
+  test.slow(browserName === "webkit");
   await page.clock.install();
+  // (runFor where each tick counts, the two keep-alives; fastForward over the long waits: runFor fires
+  // every 4 s status poll on the way, and WebKit's page takes 12-15 s of real time per two minutes,
+  // past the test's timeout. The hidden window's stop is one 2-minute timer: a jump fires it the same)
   const posts: [string, Record<string, unknown>][] = [];
   await open(page, { ai: ai(true, AI_ON("waiting")), posts });
   await tab(page, "AI & voice").click();
@@ -159,13 +164,13 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   // minimized: still kept for a while (a quick look elsewhere doesn't reload the model)...
   at = posts.length;
   await hideWindow(page, true);
-  await page.clock.runFor(100_000);
+  await page.clock.fastForward(100_000);
   expect(tryCalls(posts, at).every(([p]) => p === "/api/smartchat/try/start")).toBe(true);
   // ...then stopped after two minutes, and no more keep-alives while it stays hidden
-  await page.clock.runFor(25_000);
+  await page.clock.fastForward(25_000);
   await expect.poll(() => tryCalls(posts, at).filter(([p]) => p === "/api/smartchat/try/stop").length).toBe(1);
   at = posts.length;
-  await page.clock.runFor(120_000);
+  await page.clock.fastForward(120_000);
   expect(tryCalls(posts, at)).toEqual([]);
   // shown again: started again at once
   await hideWindow(page, false);
@@ -173,9 +178,9 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   // hidden for a moment only: nothing stops
   at = posts.length;
   await hideWindow(page, true);
-  await page.clock.runFor(30_000);
+  await page.clock.fastForward(30_000);
   await hideWindow(page, false);
-  await page.clock.runFor(120_000);
+  await page.clock.fastForward(120_000);
   expect(tryCalls(posts, at).some(([p]) => p === "/api/smartchat/try/stop")).toBe(false);
   // closed: stopped at once, and nothing after (a keep-alive sent before the close can be recorded after `at`
   // on a busy machine: only keep-alives may come before the stop)
@@ -187,7 +192,7 @@ test("Try it: kept up while open, stopped when closed and after two minutes hidd
   expect(closed.slice(0, stop).every(([p, b]) => p === "/api/smartchat/try/start" && b.keep === true)).toBe(true);
   expect(closed.slice(stop + 1)).toEqual([]);
   at = posts.length;
-  await page.clock.runFor(60_000);
+  await page.clock.fastForward(60_000);
   expect(tryCalls(posts, at)).toEqual([]);
 });
 
