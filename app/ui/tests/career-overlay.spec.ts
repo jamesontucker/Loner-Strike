@@ -20,6 +20,7 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
   const view = fixture(viewName);
   const settings = { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false };
   let phone = { enabled: false };
+  let pinned = false;
   return {
     posts,
     settings,
@@ -36,7 +37,10 @@ function fakes(viewName: string, posts: [string, unknown][] = []) {
       if (path.startsWith("/api/career/")) return path.endsWith("/call") ? { ok: true } : view;
       if (path === "/api/app/overlay/settings") return post ? Object.assign(settings, body) : settings;
       if (path === "/api/app/phone") return post ? (phone = { enabled: (body as { enabled: boolean }).enabled }) : phone;
-      if (path === "/api/app/overlay") return { ok: true, open: true };
+      if (path === "/api/app/overlay") {
+        if (post && typeof (body as { pin?: boolean }).pin === "boolean") pinned = (body as { pin: boolean }).pin;
+        return { ok: true, open: true, pinned };
+      }
       if (path === "/api/cmd") return { ok: true, output: [] };
       if (path === "/api/scrim/action") return { ok: true };
       if (path === "/api/admins/kick") return { ok: true };
@@ -224,6 +228,18 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   // (one line at the overlay's own width: nothing wraps or runs out)
   expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
   const closes = () => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { on?: boolean }).on === false).length;
+  // the pin: pressed, the bar says Pinned (and still fits on one line); pressed again, unpinned
+  const pin = bar.getByRole("button", { name: "Pin the overlay over the game" });
+  await pin.click();
+  await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { pin?: boolean }).pin === true).length).toBe(1);
+  const unpin = bar.getByRole("button", { name: "Unpin the overlay" });
+  await expect(unpin).toHaveAttribute("aria-pressed", "true");
+  await expect(bar).toContainText("Pinned");
+  expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
+  await shot(page, "window-pinned");
+  await unpin.click();
+  await expect(pin).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { pin?: boolean }).pin === false).length).toBe(1);
   await back.click();
   await expect.poll(closes).toBe(1);
   // the overlay key (F9) closes it too, while the overlay has the keyboard; other keys don't

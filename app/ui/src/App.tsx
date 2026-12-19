@@ -120,6 +120,8 @@ export default function App() {
   );
 }
 
+/** The overlay's pin (overlay.rs GET /api/app/overlay) */
+const OVPIN = ["overlayPin"];
 /** Back to the game: the overlay hides and the game gets the focus (and the mouse) back (overlay.rs) */
 const backToGame = () => void postJson("/api/app/overlay", { on: false }).catch(() => {});
 
@@ -155,6 +157,14 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
     const timer = window.setInterval(() => void queryClient.invalidateQueries({ queryKey: OVS }), 2000);
     return () => window.clearInterval(timer);
   }, [o.ovs?.told_fullscreen, !!o.ovs]);
+  // the pin (overlay.rs, for this run of the app): back in the game it stays showing over it,
+  // clicks and keys going to the game, until the key from the game closes it
+  const pin = useQuery({ queryKey: OVPIN, queryFn: ({ signal }) => getJsonAt<{ open: boolean; pinned: boolean }>("/api/app/overlay", null, signal) });
+  const pinned = !!pin.data?.pinned;
+  const setPin = (on: boolean) =>
+    void postJson<{ ok: boolean; open?: boolean; pinned?: boolean }>("/api/app/overlay", { pin: on })
+      .then((r) => r.ok && queryClient.setQueryData(OVPIN, { open: !!r.open, pinned: !!r.pinned }))
+      .catch(() => {});
   const resize = () => {
     const ipc = (window as unknown as { __TAURI_INTERNALS__?: { invoke: (cmd: string, args: object) => Promise<unknown> } }).__TAURI_INTERNALS__;
     void ipc?.invoke("plugin:window|start_resize_dragging", { label: "overlay", value: "SouthEast" }).catch(() => {});
@@ -162,11 +172,17 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
   return (
     <>
       <div className="overlay-bar" data-tauri-drag-region>
-        <span data-tauri-drag-region>{t("overlay.title")}</span>
+        <span data-tauri-drag-region title={pinned ? t("overlay.pinnedInfo", { key: keyLabel(key ?? "f9") }) : undefined}>{pinned ? t("overlay.pinnedTitle") : t("overlay.title")}</span>
         <TrailSwitch compact />
         <span className="overlay-bar-btns">
           <button type="button" className="btn" title={t("overlay.viewInfo")} onClick={() => setFull(!full)}>
             {full ? t("overlay.panel") : t("overlay.fullApp")}
+          </button>
+          <button type="button" className={`btn overlay-pin${pinned ? " on" : ""}`} aria-pressed={pinned} aria-label={pinned ? t("overlay.unpin") : t("overlay.pin")} title={pinned ? t("overlay.unpinInfo") : t("overlay.pinInfo", { key: keyLabel(key ?? "f9") })} onClick={() => setPin(!pinned)}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill={pinned ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 3h6l-1 6 4 4H6l4-4z" />
+              <path d="M12 13v8" />
+            </svg>
           </button>
           <button type="button" className="btn overlay-back" title={t("overlay.close")} onClick={backToGame}>
             {t("overlay.back")}

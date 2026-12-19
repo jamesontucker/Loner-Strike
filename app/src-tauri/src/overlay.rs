@@ -49,7 +49,13 @@
 //!   size), and the menu setting: /overlay or the key opens the Loner-Strike menu in the game
 //!   (gamemodes' lsmenu, for true fullscreen) instead of this window (lsoverlay/menu.on).
 //!
-//!   POST /api/app/overlay   {on?: bool}: opens or closes it (no "on": the other way round)
+//!   POST /api/app/overlay   {on?: bool, pin?: bool}: opens it, or back to the game (no "on": the
+//!   other way round, a shown one hidden); pin: pins it over the game (back to the game) or unpins
+//!   GET /api/app/overlay    {open, pinned}
+//! - **Pinned** (the bar's pin, for this run of the app): back in the game (Back to game, its key or
+//!   Esc in it, a click in the game, Alt-Tab) it stays showing over the game, the clicks going
+//!   through it (Windows, a Mac, Linux on X11) and the keys to the game; the key from the game or
+//!   Alt+F4 closes it, and it opens clickable again.
 //!   GET/POST /api/app/overlay/settings  {borderless, menu, key_on, key, told_fullscreen}; the GET
 //!   also says the keys that can be picked, a key already used in the game (conflict) and whether
 //!   the game looks to be in true fullscreen
@@ -58,7 +64,7 @@ use crate::panel_api::from_panel;
 use crate::server::Shared;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode};
-use axum::routing::{get, post};
+use axum::routing::get;
 use axum::{Json, Router};
 use crate::tools::playercfg;
 use serde::{Deserialize, Serialize};
@@ -98,39 +104,89 @@ static SEEN_FULLSCREEN: AtomicBool = AtomicBool::new(false);
 pub static STARTED_BORDERLESS: AtomicBool = AtomicBool::new(false);
 /// When it was last shown (a focus change just after is the opening itself, not the player)
 static SHOWN_AT: Mutex<Option<std::time::Instant>> = Mutex::new(None);
+/// Pinned (its bar's pin, for this run of the app): back in the game it stays showing over it, the
+/// clicks and keys going to the game, until it's closed (the key from the game, Alt+F4) or unpinned
+static PINNED: AtomicBool = AtomicBool::new(false);
 
-/// Opens it with the focus (or brings it forward), or hides it and gives the focus back to the game.
-/// On the app's main thread.
+pub fn pinned() -> bool {
+    PINNED.load(Ordering::SeqCst)
+}
+
+/// How it closes: back to the game (Back to game, its key or Esc in it: pinned, it stays showing
+/// over the game), or hidden whatever the pin (the key from the game, Alt+F4, the app's button)
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Close {
+    ToGame,
+    Hide,
+}
+
+/// Opens it with the focus (or brings it forward), or back to the game. On the app's main thread.
 pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
-    if let Some(w) = app.get_webview_window(LABEL) {
-        if on {
-            let was_shown = w.is_visible().unwrap_or(false);
-            if !was_shown {
-                remember_front();
-            }
-            let _ = w.show();
-            let _ = w.set_always_on_top(true);
-            let _ = w.set_focus();
-            if !was_shown {
-                shown_now();
-                if from_game() {
-                    cursor_onto(&w);
-                }
-            }
-            watch_fullscreen();
-            return Ok(true);
-        }
-        let had_focus = w.is_focused().unwrap_or(false);
-        save_place(&w);
-        // (the game first: hidden first, Windows gives the focus to the next window, often the
-        // app's own, which comes up over the game for a moment)
-        give_back(had_focus);
-        w.hide().map_err(|e| e.to_string())?;
-        return Ok(false);
+    if on {
+        open(app)
+    } else {
+        close(app, Close::ToGame)
     }
-    if !on {
+}
+
+/// The other way round, from the game (its key) or the app's button: a shown one (pinned too) hides
+pub fn toggle(app: &tauri::AppHandle) -> Result<bool, String> {
+    if is_open(app) {
+        close(app, Close::Hide)
+    } else {
+        open(app)
+    }
+}
+
+/// Pins or unpins it. Pinning goes back to the game, the overlay staying over it.
+pub fn set_pin(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
+    PINNED.store(on, Ordering::SeqCst);
+    if on && is_open(app) {
+        return close(app, Close::ToGame);
+    }
+    Ok(is_open(app))
+}
+
+/// Back to the game: the game gets the focus first, then it hides; pinned (and closed back to the
+/// game) it stays showing, clicks going through it to the game where the system allows
+pub fn close(app: &tauri::AppHandle, how: Close) -> Result<bool, String> {
+    let Some(w) = app.get_webview_window(LABEL) else {
         give_back(false);
         return Ok(false);
+    };
+    let had_focus = w.is_focused().unwrap_or(false);
+    save_place(&w);
+    // (the game first: hidden first, Windows gives the focus to the next window, often the
+    // app's own, which comes up over the game for a moment)
+    give_back(had_focus);
+    if how == Close::ToGame && pinned() && w.is_visible().unwrap_or(false) {
+        let _ = w.set_ignore_cursor_events(true);
+        return Ok(true);
+    }
+    w.hide().map_err(|e| e.to_string())?;
+    let _ = w.set_ignore_cursor_events(false);
+    Ok(false)
+}
+
+/// Opens it with the focus (or brings it forward, clickable again when it was pinned over the game)
+fn open(app: &tauri::AppHandle) -> Result<bool, String> {
+    if let Some(w) = app.get_webview_window(LABEL) {
+        let was_shown = w.is_visible().unwrap_or(false);
+        if !was_shown {
+            remember_front();
+        }
+        let _ = w.set_ignore_cursor_events(false);
+        let _ = w.show();
+        let _ = w.set_always_on_top(true);
+        let _ = w.set_focus();
+        if !was_shown {
+            shown_now();
+            if from_game() {
+                cursor_onto(&w);
+            }
+        }
+        watch_fullscreen();
+        return Ok(true);
     }
     remember_front();
     let base = BASE.get().cloned().ok_or("the app's page isn't up yet")?;
@@ -182,7 +238,7 @@ fn on_events(app: &tauri::AppHandle, w: &tauri::WebviewWindow) {
             api.prevent_close();
             let a2 = app.clone();
             let _ = app.run_on_main_thread(move || {
-                let _ = set(&a2, false);
+                let _ = close(&a2, Close::Hide);
             });
         }
         tauri::WindowEvent::Focused(false) => {
@@ -199,7 +255,7 @@ fn on_events(app: &tauri::AppHandle, w: &tauri::WebviewWindow) {
 }
 
 /// Hidden when the focus went to the game it was opened over (not to another program, or to the
-/// app's main window: then it stays where it is)
+/// app's main window: then it stays where it is); pinned, it stays over the game, clicks going through
 fn left_for_game(app: &tauri::AppHandle) {
     let Some(w) = app.get_webview_window(LABEL) else { return };
     if !w.is_visible().unwrap_or(false) || w.is_focused().unwrap_or(false) {
@@ -214,6 +270,10 @@ fn left_for_game(app: &tauri::AppHandle) {
         return;
     }
     save_place(&w);
+    if pinned() {
+        let _ = w.set_ignore_cursor_events(true);
+        return;
+    }
     let _ = w.hide();
     BEFORE.lock().unwrap_or_else(|e| e.into_inner()).take();
 }
@@ -843,8 +903,7 @@ pub fn watch(st: Shared) {
                 let a2 = app.clone();
                 // (windows are shown and given the focus on the app's main thread)
                 let _ = app.run_on_main_thread(move || {
-                    let open = is_open(&a2);
-                    let _ = set(&a2, !open);
+                    let _ = toggle(&a2);
                 });
             }
         }
@@ -855,6 +914,7 @@ pub fn watch(st: Shared) {
 #[serde(default)]
 struct Req {
     on: Option<bool>,
+    pin: Option<bool>,
 }
 
 async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<Req>) -> (StatusCode, Json<Value>) {
@@ -865,15 +925,18 @@ async fn api_overlay(State(st): State<Shared>, headers: HeaderMap, on: Option<ax
     let Some(app) = st.app.get().cloned() else {
         return (StatusCode::OK, Json(json!({"ok": false, "error": crate::i18n::Msg::new("overlay.noWindow", "The overlay opens from the app's window.").en()})));
     };
-    let want = req.on.unwrap_or(!is_open(&app));
     let (tx, rx) = std::sync::mpsc::channel();
     let a2 = app.clone();
     // (windows are made on the app's main thread)
     let _ = app.run_on_main_thread(move || {
-        let _ = tx.send(set(&a2, want));
+        let _ = tx.send(match (req.pin, req.on) {
+            (Some(p), _) => set_pin(&a2, p),
+            (None, Some(on)) => set(&a2, on),
+            (None, None) => toggle(&a2),
+        });
     });
     match rx.recv_timeout(std::time::Duration::from_secs(5)) {
-        Ok(Ok(open)) => (StatusCode::OK, Json(json!({"ok": true, "open": open}))),
+        Ok(Ok(open)) => (StatusCode::OK, Json(json!({"ok": true, "open": open, "pinned": pinned()}))),
         Ok(Err(e)) => (StatusCode::OK, Json(json!({"ok": false, "error": crate::i18n::Msg::new("overlay.couldntOpen", "Couldn't open the overlay ({{reason}}).").arg("reason", &e).en()}))),
         Err(_) => (StatusCode::OK, Json(json!({"ok": false, "error": crate::i18n::Msg::new("overlay.couldntOpen", "Couldn't open the overlay ({{reason}}).").arg("reason", "timed out").en()}))),
     }
@@ -952,9 +1015,15 @@ async fn api_settings_set(State(st): State<Shared>, headers: HeaderMap, Json(req
     }
 }
 
+/// GET /api/app/overlay: {open, pinned}
+async fn api_overlay_get(State(st): State<Shared>) -> Json<Value> {
+    let open = st.app.get().is_some_and(is_open);
+    Json(json!({"open": open, "pinned": pinned()}))
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
-        .route("/api/app/overlay", post(api_overlay))
+        .route("/api/app/overlay", get(api_overlay_get).post(api_overlay))
         .route("/api/app/overlay/settings", get(api_settings_get).post(api_settings_set))
 }
 
