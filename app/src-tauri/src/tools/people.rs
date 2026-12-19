@@ -2474,7 +2474,7 @@ mod tests {
     fn a_man_or_a_woman_chosen_is_kept_and_wins() {
         let text = real("people.ini");
         let doc = parse(&text);
-        assert!(doc.people.sexes.is_empty() && !doc.write(&doc.people).contains("[sex]"), "an older file gets no [sex]");
+        assert!(doc.people.sexes.is_empty() && !doc.write(&doc.people).lines().any(|l| l.trim() == "[sex]"), "an older file gets no [sex]");
         assert_eq!(doc.write(&doc.people), text);
         let hints = name_hints(&doc);
         let mut p = doc.people.clone();

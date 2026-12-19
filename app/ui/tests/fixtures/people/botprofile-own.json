@@ -8,6 +8,7 @@
         "name": "Ash",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 100,
         "traits": [
           {
@@ -57,6 +58,7 @@
         "name": "Ash",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": null,
         "traits": []
       },
@@ -70,6 +72,7 @@
         "name": "Axel",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 78,
         "traits": [
           {
@@ -123,6 +126,7 @@
         "name": "Bandit",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 42,
         "traits": []
       },
@@ -170,6 +174,7 @@
         "name": "Bishop",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 50,
         "traits": [
           {
@@ -224,6 +229,7 @@
         "name": "Blaze",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 76,
         "traits": []
       },
@@ -272,6 +278,7 @@
         "name": "Bolt",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 95,
         "traits": [
           {
@@ -325,6 +332,7 @@
         "name": "Boone",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 72,
         "traits": []
       },
@@ -373,6 +381,7 @@
         "name": "Brick",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 79,
         "traits": []
       },
@@ -421,6 +430,7 @@
         "name": "Bronco",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 93,
         "traits": []
       },
@@ -468,6 +478,7 @@
         "name": "Buck",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 78,
         "traits": []
       },
@@ -515,6 +526,7 @@
         "name": "Bullet",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 72,
         "traits": []
       },
@@ -563,6 +575,7 @@
         "name": "Cash",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 88,
         "traits": [
           {
@@ -616,6 +629,7 @@
         "name": "Chase",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 80,
         "traits": []
       },
@@ -663,6 +677,7 @@
         "name": "Chief",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 46,
         "traits": []
       },
@@ -711,6 +726,7 @@
         "name": "Cinder",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 88,
         "traits": []
       },
@@ -759,6 +775,7 @@
         "name": "Clutch",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 84,
         "traits": []
       },
@@ -807,6 +824,7 @@
         "name": "Cobra",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 52,
         "traits": []
       },
@@ -855,6 +873,7 @@
         "name": "Colt",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 51,
         "traits": []
       },
@@ -903,6 +922,7 @@
         "name": "Comet",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 96,
         "traits": []
       },
@@ -950,6 +970,7 @@
         "name": "Cosmo",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 53,
         "traits": []
       },
@@ -998,6 +1019,7 @@
         "name": "Crash",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 59,
         "traits": []
       },
@@ -1046,6 +1068,7 @@
         "name": "Crow",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 84,
         "traits": [
           {
@@ -1099,6 +1122,7 @@
         "name": "Dash",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 82,
         "traits": []
       },
@@ -1147,6 +1171,7 @@
         "name": "Delta",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 80,
         "traits": []
       },
@@ -1195,6 +1220,7 @@
         "name": "Diesel",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 57,
         "traits": [
           {
@@ -1248,6 +1274,7 @@
         "name": "Dingo",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 61,
         "traits": []
       },
@@ -1296,6 +1323,7 @@
         "name": "Dodge",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 70,
         "traits": []
       },
@@ -1344,6 +1372,7 @@
         "name": "Drake",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 47,
         "traits": [
           {
@@ -1397,6 +1426,7 @@
         "name": "Duke",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 98,
         "traits": []
       },
@@ -1444,6 +1474,7 @@
         "name": "Echo",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 53,
         "traits": []
       },
@@ -1491,6 +1522,7 @@
         "name": "Ember",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 85,
         "traits": []
       },
@@ -1538,6 +1570,7 @@
         "name": "Falcon",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 85,
         "traits": [
           {
@@ -1592,6 +1625,7 @@
         "name": "Fang",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 54,
         "traits": [
           {
@@ -1645,6 +1679,7 @@
         "name": "Finch",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 79,
         "traits": []
       },
@@ -1693,6 +1728,7 @@
         "name": "Flint",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 85,
         "traits": []
       },
@@ -1741,6 +1777,7 @@
         "name": "Fox",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 86,
         "traits": []
       },
@@ -1788,6 +1825,7 @@
         "name": "Frost",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 87,
         "traits": []
       },
@@ -1836,6 +1874,7 @@
         "name": "Fury",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 78,
         "traits": []
       },
@@ -1884,6 +1923,7 @@
         "name": "Ghost",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 66,
         "traits": []
       },
@@ -1931,6 +1971,7 @@
         "name": "Gizmo",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 68,
         "traits": [
           {
@@ -1984,6 +2025,7 @@
         "name": "Goose",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 62,
         "traits": []
       },
@@ -2032,6 +2074,7 @@
         "name": "Grim",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 65,
         "traits": [
           {
@@ -2085,6 +2128,7 @@
         "name": "Gunner",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 60,
         "traits": []
       },
@@ -2133,6 +2177,7 @@
         "name": "Hawk",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 96,
         "traits": [
           {
@@ -2187,6 +2232,7 @@
         "name": "Havoc",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 95,
         "traits": []
       },
@@ -2234,6 +2280,7 @@
         "name": "Hex",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 69,
         "traits": []
       },
@@ -2282,6 +2329,7 @@
         "name": "Hornet",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 78,
         "traits": []
       },
@@ -2329,6 +2377,7 @@
         "name": "Hunter",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 76,
         "traits": []
       },
@@ -2377,6 +2426,7 @@
         "name": "Iron",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 81,
         "traits": []
       },
@@ -2424,6 +2474,7 @@
         "name": "Jinx",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 56,
         "traits": []
       },
@@ -2472,6 +2523,7 @@
         "name": "Jolt",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 53,
         "traits": [
           {
@@ -2524,6 +2576,7 @@
         "name": "Kilo",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 52,
         "traits": []
       },
@@ -2572,6 +2625,7 @@
         "name": "Knox",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 72,
         "traits": []
       },
@@ -2620,6 +2674,7 @@
         "name": "Lance",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 51,
         "traits": []
       },
@@ -2667,6 +2722,7 @@
         "name": "Lobo",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 66,
         "traits": [
           {
@@ -2719,6 +2775,7 @@
         "name": "Lynx",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 81,
         "traits": [
           {
@@ -2772,6 +2829,7 @@
         "name": "Mako",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 63,
         "traits": []
       },
@@ -2820,6 +2878,7 @@
         "name": "Mamba",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 99,
         "traits": []
       },
@@ -2868,6 +2927,7 @@
         "name": "Maverick",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 79,
         "traits": []
       },
@@ -2916,6 +2976,7 @@
         "name": "Moose",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 98,
         "traits": []
       },
@@ -2964,6 +3025,7 @@
         "name": "Nitro",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 73,
         "traits": []
       },
@@ -3012,6 +3074,7 @@
         "name": "Nova",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 81,
         "traits": []
       },
@@ -3059,6 +3122,7 @@
         "name": "Onyx",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 73,
         "traits": []
       },
@@ -3107,6 +3171,7 @@
         "name": "Orbit",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 66,
         "traits": []
       },
@@ -3154,6 +3219,7 @@
         "name": "Ozzy",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 89,
         "traits": [
           {
@@ -3208,6 +3274,7 @@
         "name": "Patch",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 88,
         "traits": []
       },
@@ -3256,6 +3323,7 @@
         "name": "Pike",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 100,
         "traits": [
           {
@@ -3309,6 +3377,7 @@
         "name": "Pixel",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 43,
         "traits": []
       },
@@ -3357,6 +3426,7 @@
         "name": "Puma",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 76,
         "traits": [
           {
@@ -3409,6 +3479,7 @@
         "name": "Quill",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 90,
         "traits": [
           {
@@ -3463,6 +3534,7 @@
         "name": "Radar",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 97,
         "traits": []
       },
@@ -3511,6 +3583,7 @@
         "name": "Rafter",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 64,
         "traits": []
       },
@@ -3559,6 +3632,7 @@
         "name": "Raven",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 72,
         "traits": []
       },
@@ -3607,6 +3681,7 @@
         "name": "Razor",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 59,
         "traits": [
           {
@@ -3659,6 +3734,7 @@
         "name": "Rebel",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 97,
         "traits": []
       },
@@ -3707,6 +3783,7 @@
         "name": "Rex",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 82,
         "traits": [
           {
@@ -3760,6 +3837,7 @@
         "name": "Rhino",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 64,
         "traits": []
       },
@@ -3808,6 +3886,7 @@
         "name": "Ridge",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 95,
         "traits": []
       },
@@ -3856,6 +3935,7 @@
         "name": "Rocket",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 70,
         "traits": []
       },
@@ -3904,6 +3984,7 @@
         "name": "Rogue",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 43,
         "traits": [
           {
@@ -3958,6 +4039,7 @@
         "name": "Ronin",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 100,
         "traits": [
           {
@@ -4011,6 +4093,7 @@
         "name": "Rook",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 88,
         "traits": [
           {
@@ -4064,6 +4147,7 @@
         "name": "Rusty",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 56,
         "traits": [
           {
@@ -4117,6 +4201,7 @@
         "name": "Sabre",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 88,
         "traits": []
       },
@@ -4165,6 +4250,7 @@
         "name": "Scout",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 97,
         "traits": []
       },
@@ -4213,6 +4299,7 @@
         "name": "Shade",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 85,
         "traits": []
       },
@@ -4261,6 +4348,7 @@
         "name": "Shark",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 41,
         "traits": []
       },
@@ -4309,6 +4397,7 @@
         "name": "Skid",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 77,
         "traits": []
       },
@@ -4356,6 +4445,7 @@
         "name": "Slate",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 42,
         "traits": []
       },
@@ -4404,6 +4494,7 @@
         "name": "Smoke",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 55,
         "traits": []
       },
@@ -4451,6 +4542,7 @@
         "name": "Snipe",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 40,
         "traits": []
       },
@@ -4498,6 +4590,7 @@
         "name": "Spike",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 79,
         "traits": []
       },
@@ -4546,6 +4639,7 @@
         "name": "Spud",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 56,
         "traits": []
       },
@@ -4594,6 +4688,7 @@
         "name": "Static",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 99,
         "traits": []
       },
@@ -4642,6 +4737,7 @@
         "name": "Storm",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 95,
         "traits": [
           {
@@ -4696,6 +4792,7 @@
         "name": "Stray",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 55,
         "traits": [
           {
@@ -4749,6 +4846,7 @@
         "name": "Tank",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 50,
         "traits": []
       },
@@ -4796,6 +4894,7 @@
         "name": "Thorn",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 98,
         "traits": []
       },
@@ -4844,6 +4943,7 @@
         "name": "Torch",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 71,
         "traits": [
           {
@@ -4897,6 +4997,7 @@
         "name": "Tracer",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 67,
         "traits": [
           {
@@ -4950,6 +5051,7 @@
         "name": "Trigger",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 56,
         "traits": []
       },
@@ -4998,6 +5100,7 @@
         "name": "Tusk",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 59,
         "traits": []
       },
@@ -5045,6 +5148,7 @@
         "name": "Viper",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 44,
         "traits": []
       },
@@ -5093,6 +5197,7 @@
         "name": "Volt",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": 95,
         "traits": []
       },
@@ -5140,6 +5245,7 @@
         "name": "Wolf",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 54,
         "traits": [
           {
@@ -5194,6 +5300,7 @@
         "name": "Wren",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 58,
         "traits": []
       },
@@ -5242,6 +5349,7 @@
         "name": "Yeti",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 40,
         "traits": []
       },
@@ -5290,6 +5398,7 @@
         "name": "Zed",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": 71,
         "traits": []
       },
@@ -5338,6 +5447,7 @@
         "name": "Ziggy",
         "other": [],
         "reflexes": 63,
+        "sex": "",
         "teamwork": 86,
         "traits": []
       },
@@ -5386,6 +5496,7 @@
         "name": "Zulu",
         "other": [],
         "reflexes": 25,
+        "sex": "",
         "teamwork": 99,
         "traits": []
       },

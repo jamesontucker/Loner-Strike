@@ -8,6 +8,7 @@
         "name": "Cliffe",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": null,
         "traits": []
       },
@@ -52,6 +53,7 @@
         "name": "Yogi",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": null,
         "traits": [
           {
@@ -101,6 +103,7 @@
         "name": "[Clan] Ace",
         "other": [],
         "reflexes": 75,
+        "sex": "",
         "teamwork": 40,
         "traits": [
           {
@@ -148,6 +151,7 @@
         "name": "Ghost",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": null,
         "traits": []
       },
@@ -192,6 +196,7 @@
         "name": "Bob",
         "other": [],
         "reflexes": 50,
+        "sex": "",
         "teamwork": null,
         "traits": []
       },
@@ -230,6 +235,7 @@
         "name": "Last",
         "other": [],
         "reflexes": 5,
+        "sex": "",
         "teamwork": null,
         "traits": []
       },
