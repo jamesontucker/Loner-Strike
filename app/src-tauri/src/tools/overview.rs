@@ -397,12 +397,32 @@ const KNOWN_SITES: &[(&str, char, [f32; 3])] = &[
     ("de_piranesi", 'B', [-1728.0, 2400.0, 224.0]),
 ];
 
+/// Condition Zero's own versions of five stock maps (de_dust2_cz, de_inferno_cz, de_aztec_cz,
+/// de_cbble_cz, de_dust_cz; prodigy and piranesi too): their bomb targets have no names, and their
+/// order and CZ's navs letter them differently from the 1.6 map (dust2_cz and prodigy_cz list B
+/// first; the navs call inferno_cz's and aztec_cz's B "BombsiteA"). Their sites sit where the 1.6
+/// map's do (within 260 units, measured from the czero .bsp files), so they're lettered as the 1.6
+/// map's: its KNOWN_SITES, else where its own targets' names put A and B (aztec's a_crates and
+/// b_crates, dust's targeta and targetb: these middles are the 1.6 targets').
+const CZ_SITES_FROM_16_NAMES: &[(&str, char, [f32; 3])] = &[
+    ("de_aztec", 'A', [-536.0, -1512.0, -192.0]),
+    ("de_aztec", 'B', [-2048.0, 1056.0, -192.0]),
+    ("de_dust", 'A', [352.0, -1656.0, 128.0]),
+    ("de_dust", 'B', [1952.0, 608.0, 80.0]),
+];
+
 /// The letter the map knowledge gives a site with this middle (3D: nuke's two sites are one above
-/// the other), when it's one of the known maps' and near a known site
+/// the other), when it's one of the known maps' and near a known site (a Condition Zero "_cz"
+/// version by its 1.6 map's, see CZ_SITES_FROM_16_NAMES)
 fn known_site(map: &str, mid: [f32; 3]) -> Option<char> {
     let map = map.to_ascii_lowercase();
+    let (base, cz) = match map.strip_suffix("_cz") {
+        Some(b) => (b, true),
+        None => (map.as_str(), false),
+    };
     let d = |p: [f32; 3]| ((p[0] - mid[0]).powi(2) + (p[1] - mid[1]).powi(2) + (p[2] - mid[2]).powi(2)).sqrt();
-    KNOWN_SITES.iter().filter(|k| k.0 == map).map(|k| (k.1, d(k.2))).filter(|k| k.1 < 900.0).min_by(|a, b| a.1.total_cmp(&b.1)).map(|k| k.0)
+    let cz_more = CZ_SITES_FROM_16_NAMES.iter().filter(|_| cz);
+    KNOWN_SITES.iter().chain(cz_more).filter(|k| k.0 == base).map(|k| (k.1, d(k.2))).filter(|k| k.1 < 900.0).min_by(|a, b| a.1.total_cmp(&b.1)).map(|k| k.0)
 }
 
 /// The letter a bomb target's own name gives it: "tgt_a", "bomb_b", "targetb", "cratesa",
@@ -1669,6 +1689,26 @@ mod tests {
             let got: Vec<String> = letters(map, zones).into_iter().map(|x| x.0).collect();
             assert_eq!(got, *want, "{map}");
         }
+        // Condition Zero's own versions (their .bsp's targets: no names, in this order): lettered as the
+        // 1.6 map's sites, not by the order or CZ's navs (cz-pass: dust2_cz's and prodigy_cz's first
+        // target is B, inferno_cz's and aztec_cz's navs call B "BombsiteA")
+        let cz: &[(&str, &[[f32; 3]], &[&str])] = &[
+            ("de_dust2_cz", &[[-1536.0, 2680.0, 48.0], [1152.0, 2464.0, 144.0]], &["B", "A"]),
+            ("de_inferno_cz", &[[1984.0, 456.0, 193.0], [288.0, 2784.0, 192.0]], &["A", "B"]),
+            ("de_cbble_cz", &[[-2800.0, -1744.0, 128.0], [1072.0, -1040.0, -160.0]], &["A", "B"]),
+            ("de_prodigy_cz", &[[1660.0, -1272.0, -464.0], [1984.0, -84.0, -400.0]], &["B", "A"]),
+            ("de_piranesi_cz", &[[-240.0, -640.0, 136.0], [-1728.0, 2400.0, 240.0]], &["A", "B"]),
+            ("de_aztec_cz", &[[-280.0, -1512.0, -192.0], [-1792.0, 1056.0, -192.0]], &["A", "B"]),
+            ("de_dust_cz", &[[1952.0, 608.0, 80.0], [352.0, -1656.0, 128.0]], &["B", "A"]),
+        ];
+        for (map, mids, want) in cz {
+            let zones: Vec<([f32; 3], &str)> = mids.iter().map(|c| (*c, "")).collect();
+            let got = letters(map, zones.as_slice());
+            assert_eq!(got.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), *want, "{map}");
+            assert!(got.iter().all(|x| x.1), "{map}: sure, so the nav's names aren't used");
+        }
+        // (the 1.6 maps keep their own: aztec's and dust's names, not this table)
+        assert_eq!(known_site("de_aztec", [-536.0, -1512.0, -192.0]), None);
         // sure: the knowledge's and the names' letters, not the order's
         assert!(letters("de_dust2", maps[0].1).iter().all(|x| x.1));
         assert!(letters("de_chateau", maps[9].1).iter().all(|x| !x.1));
