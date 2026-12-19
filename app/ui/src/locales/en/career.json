@@ -4125,7 +4125,7 @@
     "questionNote": "Same question as in the Locker room. Left unanswered, it takes its default when the next night starts.",
     "world": {
       "title": "Living world and events",
-      "sub": "How much life happens around your clan. Most of it is to read; at most one thing a week asks you for a decision, and most weeks nothing does.",
+      "sub": "How much life happens around your clan. Most of it is to read: at most one Living world event a week asks you for a decision, and most weeks none does. The Locker room has its own questions after each night, as before.",
       "living": "Living world",
       "core": "The core is always there: the week, matches, your people and the Locker room, the league, the fund, roles, practice, light rivalries, kicking, consequences, pace, earned looks. Everything below is a bonus you can switch off.",
       "presets": {
@@ -4186,9 +4186,9 @@
       "dramaNote": "Claims, real life, broken gear and transfer offers follow the switches above (off in Lively). When on, each is rare, said ahead where it can be, and never stacked.",
       "normal": "A normal week",
       "normalSub": "{{season}} {{year}}, week {{week}}, {{preset}} and {{freq}}. What happened around the clan, with nothing to click:",
-      "asked_one": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
-      "asked_other": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
-      "askedNone": "Questions this week: none. The Locker room only lights up when someone is waiting for you.",
+      "asked_one": "Locker room questions this week: {{count}}. It only lights up when someone is waiting for you.",
+      "asked_other": "Locker room questions this week: {{count}}. It only lights up when someone is waiting for you.",
+      "askedNone": "Locker room questions this week: none. It only lights up when someone is waiting for you.",
       "week": {
         "short": {
           "scrim": "Scrim",
