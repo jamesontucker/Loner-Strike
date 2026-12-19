@@ -10603,6 +10603,13 @@
       "note": ""
     },
     {
+      "english": 16,
+      "group": "answers",
+      "lines": [],
+      "name": "r_mygo",
+      "note": "\"going cat\", \"im heading b\", \"ill take long\": where the person goes. {place} is their own word for it (\"cat\", \"goose\", \"b car\"). Nothing the bot won't do (\"ill follow\", \"omw\", \"covering u\")"
+    },
+    {
       "english": 0,
       "group": "answers",
       "lines": [
