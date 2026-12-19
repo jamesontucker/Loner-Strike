@@ -313,7 +313,7 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   // the overlay key: on by default (F9), another key, said plainly; off
   const key = ov.getByRole("switch", { name: "Overlay key" });
   await expect(key).toHaveAttribute("aria-checked", "true");
-  await expect(ov.locator(".overlay-key-setting")).toContainText("Press F9 in a game you started from");
+  await expect(ov.locator(".overlay-key-setting")).toContainText("Press F9 in a game you started or joined from");
   await ov.getByRole("combobox", { name: "The overlay key" }).selectOption("f8");
   await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay/settings" && b?.key)?.[1]).toEqual({ key: "f8" });
   await expect(ov.locator(".overlay-key-setting")).toContainText("Press F8");
