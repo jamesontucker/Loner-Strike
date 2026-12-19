@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-looks-120 b5b387fb3 (9 commits on 7e287f0dc) -> 12b9fffe0, clean, second install (gm_scrim, gm_people, gm_botvoice recompiled in the
+second run; career-looks.spec.ts). career-ia-120 next: Team.tsx imports - keep looks' LooksButton, drop StatsExport; both gated together.
+
 ## util-120 f809294ff -> 734790b2c (second install). Conflicts resolved keeping both sides: night.rs people line "... sex={sex} aim= reflexes=
 aggression= teamwork= utility=" (and files_for_a_night's Leek/Celery lines with both); career.json scout2: career-r5's matchHabits + util's lead
 "Numbers are real bot settings." (career-league.spec expects it); gm_people.sma: util's utility doc sentence with answers2's ungendered
