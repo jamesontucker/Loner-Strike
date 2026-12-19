@@ -6,7 +6,7 @@ import { useGameState } from "../../queries";
 import { BusyButton, useToast } from "../../ui";
 import { CoopRejoin, CoopTonight } from "./coop/CoopHost";
 import { Crest } from "./art";
-import { ClockControls, RealTime, rulesLine, until, when } from "./parts";
+import { ClockControls, rulesLine, until, when } from "./parts";
 import type { TabProps } from "./tabProps";
 import { failed, oldWaiting, type Fail, type Career as CareerData, type Clock, type Fate, type Night, type RoleView, type View } from "./types";
 import { clanName, clanOf, feed, goTo, pick, howLine, minuteTime, monFirst, outcomeOf, roundName, rulesShort, timeOf, useNightActions, useReplay, weekDays, nightOf, NoGameLine, useGameReady, type Day, type DayItem } from "./weekKit";
@@ -129,7 +129,12 @@ export default function Week({ view, setView, openTab }: TabProps) {
         {(c.nights.some((n) => n.state === "simulating") || !!c.league?.running) && <BotsPlaying view={view} setView={setView} openTab={openTab} />}
         {/* (scrim reputation: League's page now) */}
       </section>
-      {realtime && view.clock && <RealTime c={c} clock={view.clock} setView={setView} />}
+      {/* (Real time's settings live in Career settings: one line here; F-11) */}
+      {realtime && view.clock && (
+        <p className="wk-sm wk-dim" data-realtime-line>
+          {t("week2.realtimeLine")} <button type="button" className="link inline" onClick={() => openTab("settings")}>{t("week2.realtimeSettings")}</button>
+        </p>
+      )}
     </div>
   );
 }

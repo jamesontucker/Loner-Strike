@@ -7,7 +7,7 @@ import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
 import { diskSize } from "./Careers";
-import { FilePick } from "./parts";
+import { FilePick, RealTime } from "./parts";
 import { CareerNotifyLine } from "../notify/NotifySettings";
 import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
@@ -32,6 +32,8 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
       <div className="rooms-setg">
         <div className="rooms-setl">
           <ThisCareer view={view} setView={setView} />
+          {/* (Real time's pace, vacation and reminders: here, not at the foot of Home; F-11) */}
+          {view.clock?.pace === "realtime" && <div id="cs-realtime"><RealTime c={view.career} clock={view.clock} setView={setView} /></div>}
           <LockerMemory view={view} setView={setView} />
           {view.career.league && <LeagueSettings view={view} setView={setView} />}
           {view.recordings && <Storage view={view} setView={setView} />}

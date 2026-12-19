@@ -2786,6 +2786,8 @@
     "skip": "Let bots play",
     "rulesScrim": "{{rounds}} rounds",
     "rulesMatch": "First to {{win}} of {{rounds}}",
+    "realtimeLine": "Real time: your match nights, vacation and reminders are in Career settings.",
+    "realtimeSettings": "Change them",
     "waysNote": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteQuick": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",

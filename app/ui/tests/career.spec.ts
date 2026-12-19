@@ -961,9 +961,12 @@ test("Real time: a match night days away is closed; the scrim any time; the pane
   const [scrim, match] = [page.locator(".career-night").nth(0), page.locator(".career-night").nth(1)];
   await expect(scrim).toContainText("play it any time before the match night");
   await expect(match.locator(".career-at")).toContainText(/in \d+ d \d+ h/);
-  await expect(page.getByText("Your nights: Sunday, Wednesday at 7:30")).toBeVisible();
-  await page.getByLabel("Discord webhook link").fill("https://discord.com/api/webhooks/1/abc");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  // (F-11: the pace, vacation and reminders are in Career settings; Home has one line to them)
+  await page.locator("[data-realtime-line]").getByRole("button", { name: "Change them" }).click();
+  const rt = page.locator("#cs-realtime");
+  await expect(rt.getByText("Your nights: Sunday, Wednesday at 7:30")).toBeVisible();
+  await rt.getByLabel("Discord webhook link").fill("https://discord.com/api/webhooks/1/abc");
+  await rt.getByRole("button", { name: "Save", exact: true }).click();
   await expect.poll(() => c.posts.length).toBe(1);
   expect(c.posts[0]).toEqual(["/api/career/c-20430-6/pace", { what: "discord", url: "https://discord.com/api/webhooks/1/abc" }]);
   await expect(page.getByText("Reminders also go to a Discord channel.")).toBeVisible();
@@ -987,17 +990,15 @@ test("Real time: open minutes before, the bots at the time, asking to move it, o
   expect(c.posts[0]).toEqual(["/api/career/c-20430-6/pace", { what: "auto", night: "w1", on: false }]);
   await expect(auto).not.toBeChecked();
   await expect(page.getByText("You're playing it yourself.")).toBeVisible();
-  await page.getByRole("button", { name: /Ask to move it \(3 left/ }).click();
-  await page.getByRole("button", { name: "Ask them" }).click();
-  await expect.poll(() => c.posts.length).toBe(2);
-  expect(c.posts[1][1]).toMatchObject({ what: "reschedule", night: "w1", at: expect.any(Number) });
-  await expect(page.getByText("They said no.")).toBeVisible();
+  // (K-33: five minutes before, a move can't be asked: it says why instead of offering it)
+  await expect(page.getByRole("button", { name: /Ask to move it/ })).toHaveCount(0);
+  await expect(page.locator("[data-move-late]").first()).toBeVisible();
   await shot(page, "clock-open");
   await careerTab(page, "Career settings");
   await page.getByRole("button", { name: "Switch to your own pace" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Switch to your own pace" }).click();
-  await expect.poll(() => c.posts.length).toBe(3);
-  expect(c.posts[2]).toEqual(["/api/career/c-20430-6/pace", { what: "own" }]);
+  await expect.poll(() => c.posts.length).toBe(2);
+  expect(c.posts[1]).toEqual(["/api/career/c-20430-6/pace", { what: "own" }]);
   await expect(page.locator(".career-badge.lost")).toHaveText("Was Real time");
 });
 
