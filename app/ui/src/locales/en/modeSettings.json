@@ -1112,6 +1112,27 @@
       "1": "Yes"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "No fall damage for T",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Kill command",
+    "options": {
+      "0": "Blocked",
+      "1": "Allowed"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Walk through runners",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot springs traps",
     "options": {
