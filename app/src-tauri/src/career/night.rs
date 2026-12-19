@@ -651,6 +651,29 @@ mod tests {
         assert!(ini.contains("hostname=bH vs NS - Dial Tone League week 1\r\n"), "{ini}");
     }
 
+    /// A Career woman whose name says nothing (no [names] hint; in game gm_women 10 would mostly make
+    /// her a man) goes into people_fixed.ini as sex=woman, so gm_people, her voice and chat follow the
+    /// career; a Career man as sex=man, whatever his name would roll
+    #[test]
+    fn a_careers_women_and_men_go_into_the_game_as_they_are() {
+        let mut c = career();
+        super::super::people::assign_genders(&mut c);
+        let n = c.night("scrim1").unwrap().clone();
+        let [home, _] = lineup(&c, &n);
+        let (her, him) = (home[0].id.clone(), home[1].id.clone());
+        for (id, name, g) in [(&her, "Zorblax", "f"), (&him, "Anna", "m")] {
+            let p = c.player_mut(id).unwrap();
+            p.name = name.into();
+            p.extra.insert("g".into(), serde_json::json!(g));
+        }
+        let [home, _] = lineup(&c, &n);
+        let people = people_ini(&c, &home);
+        let line = |name: &str| people.lines().find(|l| l.contains(&format!("]{name}|")) || l.starts_with(&format!("{name}|"))).unwrap_or_default().to_string();
+        assert!(line("Zorblax").contains(" sex=woman aim="), "{people}");
+        assert!(line("Anna").contains(" sex=man aim="), "a man named like a woman stays a man in game: {people}");
+        assert_eq!(people.matches("sex=").count(), home.len(), "one each, never twice: {people}");
+    }
+
     #[test]
     fn files_for_a_night() {
         let mut c = career();
