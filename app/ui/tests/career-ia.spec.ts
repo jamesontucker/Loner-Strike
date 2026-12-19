@@ -96,7 +96,8 @@ test("Home: the season over leads, with the fund's warning in Needs you", async 
   const leadY = (await lead.boundingBox())!.y;
   const weekY = (await page.locator(".hm-weekhead").boundingBox())!.y;
   expect(leadY).toBeLessThan(weekY);
-  await expect(page.locator(".hm-needs [data-need=fund]")).toContainText("The clan fund is at -$14");
+  await expect(page.locator(".hm-needs [data-need=fund]")).toContainText("The clan fund can't pay for a match week");
+  await expect(page.locator(".hm-needs [data-need=fund]")).toContainText("If the fund can't pay, you lose them.");
   await expect(page.locator(".hm-glance [data-tile=fund]")).toHaveClass(/bad/);
   await lead.getByRole("button", { name: "See the season's end" }).click();
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "league");

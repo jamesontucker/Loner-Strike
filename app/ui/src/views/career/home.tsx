@@ -11,6 +11,7 @@ import { nextReal } from "./more/leagueKit";
 import { isMore, openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
 import { clanName, goTo, weekDays } from "./weekKit";
+import { fundWeek } from "./homeStatus";
 
 const SEEN = "ls.career.guide.seen";
 const OFF = "ls.career.guide.off";
@@ -342,7 +343,9 @@ export function NeedsYou({ view, openTab }: Pick<TabProps, "view" | "openTab">) 
     const week = c.nights.slice(lastMatch + 1, nextMatch < 0 ? lastMatch + 1 : nextMatch);
     if (nextMatch >= 0 && !week.some((n) => n.kind === "scrim")) rows.push({ key: "scrim", text: t("home.needsScrim"), why: t("home.needsScrimWhy"), go: t("home.scrimGo"), act: () => openTab("practice") });
   }
-  if (view.money && c.fund < 0) rows.push({ key: "fund", urgent: true, text: t("home.needsFund", { amount: `-$${-c.fund}` }), why: t("home.needsFundWhy"), go: t("home.fundGo"), act: () => openTab("fund") });
+  // (the fund can't pay the server and Vent: you lose them that week; K-15)
+  const money = fundWeek(view);
+  if (money.short) rows.push({ key: "fund", urgent: true, text: t("home.needsFund"), why: t("home.needsFundWhy", { fund: c.fund < 0 ? `-$${-c.fund}` : `$${c.fund}`, out: money.cost }), go: t("home.fundGo"), act: () => openTab("fund") });
   return (
     <section className="hm-needs wk-box" aria-label={t("home.needs")} data-needs={rows.length}>
       <h2>

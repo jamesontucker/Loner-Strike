@@ -28,6 +28,20 @@ function add(key: string, v: string) {
   }
 }
 
+/** A match week's money: what comes in (the last week's ledger, else the members' chip-in) and what
+ *  the server and Vent cost; short: the fund can't pay them (K-15: the fund never goes below $0,
+ *  what matters is that it can't pay) */
+export function fundWeek(view: View) {
+  const c = view.career;
+  const m = view.money;
+  const members = c.players.filter((p) => p.clan === c.clan.id && p.id !== "you").length;
+  const last = m?.ledger?.[m.ledger.length - 1];
+  const moneyIn = last ? last.lines.filter((l) => l.amount > 0).reduce((x, l) => x + l.amount, 0) : (m?.costs.chipIn ?? 0) * members;
+  const cost = m ? (m.keep.server ? m.costs.server : 0) + (m.keep.vent ? m.costs.vent : 0) : 0;
+  const moneyOut = last ? -last.lines.filter((l) => l.amount < 0).reduce((x, l) => x + l.amount, 0) : cost;
+  return { moneyIn, moneyOut, cost, short: !!m && (c.fund < 0 || (cost > 0 && c.fund + moneyIn < cost)) };
+}
+
 /** The clan at a glance: the table, form, the fund and the roster, each a way to its page. */
 export function Glance({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   const { t } = useT("career");
@@ -52,11 +66,8 @@ export function Glance({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   const rest = view.more?.rest?.players ?? [];
   const tired = featureOn(view, "burnout") ? rest.filter((p) => p.word === "tired" || p.word === "worn").length : 0;
   const away = featureOn(view, "life") ? (view.more?.life?.away ?? []).filter((a) => a.now).length : 0;
-  // (a match week's money: the last week's ledger as it was, else what it costs now)
   const m = view.money;
-  const last = m?.ledger?.[m.ledger.length - 1];
-  const moneyIn = last ? last.lines.filter((l) => l.amount > 0).reduce((x, l) => x + l.amount, 0) : (m?.costs.chipIn ?? 0) * mine.length;
-  const moneyOut = last ? -last.lines.filter((l) => l.amount < 0).reduce((x, l) => x + l.amount, 0) : m ? (m.keep.server ? m.costs.server : 0) + (m.keep.vent ? m.costs.vent : 0) : 0;
+  const { moneyIn, moneyOut, short } = fundWeek(view);
   const ended = !!s?.ended;
   const tiles: { k: string; label: string; big: string; small: ReactNode; to: Tab }[] = [];
   if (s) {
@@ -93,7 +104,7 @@ export function Glance({ view, openTab }: Pick<TabProps, "view" | "openTab">) {
   return (
     <section className="hm-glance" aria-label={t("home.glance.label")}>
       {tiles.map((x) => (
-        <button key={x.k} type="button" className={`hm-tile wk-box${x.k === "fund" && c.fund < 0 ? " bad" : ""}`} data-tile={x.k} onClick={() => openTab(x.to)}>
+        <button key={x.k} type="button" className={`hm-tile wk-box${x.k === "fund" && short ? " bad" : ""}`} data-tile={x.k} onClick={() => openTab(x.to)}>
           <span className="hm-lbl">{x.label}</span>
           <b>{x.big}</b>
           {x.small && <small>{x.small}</small>}
