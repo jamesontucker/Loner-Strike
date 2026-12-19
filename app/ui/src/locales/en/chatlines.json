@@ -306,6 +306,7 @@
     "mapEnd": "The end of a map and map votes",
     "rivals": "Rivals and clans",
     "server": "Votekicks, sprays and bunny hops",
+    "micSpam": "Mic spammers and the soundboard",
     "unlucky": "Blocked, misses, wallbangs and bad luck",
     "hackers": "Hackers",
     "modes": "Game modes",
@@ -873,7 +874,14 @@
     "r_offer_awp_take": "You offer your AWP, and it wants it",
     "r_offer_gun_take": "You offer a gun, and it wants it",
     "r_offer_keep": "You offer a gun, and nobody wants it",
-    "r_offer_got": "It thanks you for the drop"
+    "r_offer_got": "It thanks you for the drop",
+    "micspam_play": "A mic spammer starts its song",
+    "micspam_spam": "A clip spammed one time too many",
+    "micspam_good": "Someone likes the mic spammer's song",
+    "micspam_bad": "Someone has had enough of the music",
+    "micspam_funny": "Someone laughs at a spammed clip",
+    "micspam_kick": "The mic spammer hears about a votekick",
+    "micspam_stopped": "The mic spammer is told to stop"
   },
   "switchAsk": "Your changes to these lines aren't saved. Switch to {{lang}} and lose them?",
   "switch": "Switch",

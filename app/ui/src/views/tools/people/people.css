@@ -62,7 +62,9 @@
 }
 
 .pp-names-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; }
-@media (max-width: 1000px) { .pp-names-grid { grid-template-columns: minmax(0, 1fr); } }
+/* (one column up to 1100: with the side nav, a 1024 window left the Names panel about 300 px - its rows broke, Rename /
+   Remove alone on a second line; from 1100 the Names panel is wide enough for a name, its Man or woman and both buttons) */
+@media (max-width: 1100px) { .pp-names-grid { grid-template-columns: minmax(0, 1fr); } }
 .pp-add { gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .pp-names-grid .search { width: 100%; margin-bottom: 8px; }
 .pp-names, .pp-regs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-height: 60vh; overflow: auto; }
@@ -144,7 +146,10 @@
 /* Regulars' names on a narrow panel (1024 beside Who has which name): who a name is goes under it, so the
    name, its Man or woman and Rename / Remove stay on one line */
 .pp-names:not(.pp-named-list) { container-type: inline-size; }
+/* (wider: who a name is takes the room between the name and its Man or woman, its words wrapping inside it, so the
+   row never breaks into a half line with Rename / Remove alone under it - the side nav leaves 1024 just that narrow) */
+.pp-names:not(.pp-named-list) .pp-name-row .pp-who { flex: 1 1 0; min-width: 0; }
 @container (max-width: 600px) {
-  .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
+  .pp-names:not(.pp-named-list) .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
 }
 .pp-named-help { font-size: 13px; }
