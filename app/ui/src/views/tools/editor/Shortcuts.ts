@@ -6,7 +6,7 @@
 // Key names: "Mod" is ⌘ on a Mac and Ctrl elsewhere; then Alt, Shift, and the key ("D",
 // "1", "Delete", "Space", "[", "?", "F9"). Several keys for one command: a list.
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { create } from "zustand";
 import { useTools } from "../../../stores/tools";
 import { commands, whyNot, type Command } from "./commands";
@@ -339,7 +339,10 @@ function useKeyTitles() {
 /** Mounted once by the menu bar: keys to commands. */
 export function useShortcuts() {
   useKeyTitles();
-  useEffect(() => {
+  // (a layout effect: the keys work as soon as the editor is on screen. As an effect they came
+  // after the first paint, and WebKit, the Mac and Linux apps' engine, paints well before running
+  // effects: a K pressed as the new map showed did nothing)
+  useLayoutEffect(() => {
     const down = (e: KeyboardEvent) => {
       // the camera's keys while looking round (navigation presets), and the Ramp tool's while it
       // has points (Enter, Escape, Delete: RampTool.tsx useRampKeys)

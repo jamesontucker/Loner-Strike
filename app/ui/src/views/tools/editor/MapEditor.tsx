@@ -5,7 +5,7 @@
 
 import { useRegisterStudioPlay } from "../../../stores/studioPlay";
 import { AXES, coordsNote } from "./AxisTriad";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { sheetOpen, useConfirm, useToast } from "../../../ui";
 import { useTools } from "../../../stores/tools";
 import type { ToolProps } from "../registry";
@@ -441,7 +441,8 @@ export async function paste() {
 function useKeys(replace: (w: Pick) => Promise<void>) {
   const replaceRef = useRef(replace);
   replaceRef.current = replace;
-  useEffect(() => {
+  // (live as soon as the editor is on screen, as useShortcuts' are: a layout effect)
+  useLayoutEffect(() => {
     // Ctrl+1-9 store a camera here (before the app's own Ctrl/⌘+number section keys)
     const capture = (e: KeyboardEvent) => {
       if (isField(e.target) || useEditor.getState().dialog) return;
