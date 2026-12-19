@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3: voice-share-120 **final ef0625398** (gm_botvoice: timeout pause schedule, pack phrases while the model is slow, chat lines wait
+up to 6 s adaptively, acks quick; ls-tts --wait 6500 with TTS_CEILING_MS, local and Linux setup; gm_botchat "go goose" selftest deterministic;
+gm_botvoice 35/0, gm_botchat 1462/0, botvoice:: 48/0). gm_botvoice needs the newer gm_people (people_voice): build both from the same head (g13a does).
+Install 3's voice gate with the owner's tester stopped, as for install 2.
 ## Queued for install 3: webkit-r2-120 **final 59f52002b** (ui-r5's Skip-to-page made the main area focusable for good, which in WebKit stole click focus:
 Bot people side-nav click and the map picker's switch; now focusable only for the skip jump, Skip-to-page a button, pickers keep open when focus moves
 inside them; K-27 and career-looks:328 test-only). Install 3 = career-nights, hobbies, voice-share, alive, career-ia, webkit-r2 (career-ia moved here
