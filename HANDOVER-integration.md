@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-r5-120 a73a193fb (72 commits, base 71f5ef8d6) -> c4c7ae9a9, second install: auto-merged; files changed on both sides since the base:
+locales/en/career.json + server.json (valid, no duplicate keys), views/career/types.ts (tsc in the gate), gm_scrim.sma (compiled in the gate);
+lineup.rs / crash.rs not changed on both. Second run adds: g13a recompiles gm_tactics + gm_scrim, full cargo (career:: was 367 on the branch),
+career-r5.spec + the 12 changed specs (fake suites), the stand-in nights, a Coach night ("You, from the bench" calls a plan and a timeout).
+Pending owner decisions K-15 / K-12 / K-27 come as small follow-ups.
+
 ## ui-r5-120 0d8679414 (21 commits ahead, 24 UI review findings) -> ddb71b9e9, clean, second install. **Second run (f14r12) adds:** studio-testinplay and
 creatures-qa4 in the dev-server sweep (pwed13, Rust dev server), side-nav.spec, the full fake suites in Chromium + WebKit, the editor sweep +
 WebKit, the Executes map-load case, zp-flame's cargo test (LS_PYTHON), brain r9.
