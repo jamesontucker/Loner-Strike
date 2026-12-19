@@ -3,6 +3,16 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-calls-120 3692db05d -> 78a99ae53, sexpick-120 17d0fc9d9 -> e39795b7d (both clean; night.rs: sexpick's sex= people line sits on HEAD's)
+- Brain **ls-120r8 05ac64d7** = ls-120r7 eb54fe5b + ls-120calls 9c2b80c5 (clean; Utility still to come). Windows: F:\ls-dev\r8brain\grgnr8.cmd (rgnr8.cmd
+  through guard.ps1). Linux r8 .so: not built (bench, via the coordinator). f14r11 uses brain-r8.dll if it's there, else r7 (r11.log says which).
+- The 3 new gm_scrim keys (SC_GOING_LIVE_ALL, SC_OVER_WIN_CLAN, SC_HUD_OVER_WIN_CLAN) are only in loner_en.txt, like ~370 other en-only keys
+  (TRANSLATING.md: a missing key falls back to English). f14r11's mltest.py proves it on a test server: bench plugin sf_ml (F:\ls-dev\c13\sfml)
+  prints each key through %L with amx_language de / en / ru, plus a de-translated key and a missing one (ML_NOTFOUND expected for that only).
+- sexpick: people.ini is in setup's EDITABLE list (core.rs): an owner's edited one stays and the new one goes beside it as people.ini.new
+  (setup/tests.rs covers the .new path). f14r11 adds tests/sexpick.config.ts with LS_SEXPICK=1; gm_people selftest via selftestp.
+- The LIVE-on-3 restart check (plan unchanged, pre-restart kills not kept): read from the stand-in night's logs after f14r11 (no automated test).
+
 ## career-voice-120 022740390 -> e54e9169a: gm_botchat.sma conflict in cmd_selftest's list only (kept HEAD's selftest_route + selftest_offer and the
 branch's selftest_locker); f14r11 recompiles and runs the selftest (branch alone 1388/0; merged expected = HEAD's + the locker cases, 0 failed);
 career-women.spec.ts is in bots.config's career*.spec.ts (Chromium) and the WebKit fake suite. sexpick-120 later (night.rs people lines: carefully).
