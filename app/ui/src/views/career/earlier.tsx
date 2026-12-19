@@ -76,3 +76,22 @@ export function withEarlier<M extends Message>(older: Older[], chan: string, now
   for (const m of now) out.push({ kind: "line", m });
   return out;
 }
+
+/** A small view's last #clan lines (match night's console, the Week's chat): this season's, and
+ *  at a season's start the ones before it (archive.rs recent), with a line where each season
+ *  starts, so a new season doesn't open on an empty channel. `count` lines at most. */
+export function recentClan(view: View, t: T, count: number, keep: (m: Message) => boolean = () => true): ({ kind: "line"; m: Message } | { kind: "season"; name: string })[] {
+  const c = view.career;
+  const now = c.messages.filter((m) => m.chan === "#clan" && keep(m)).slice(-count);
+  const before = now.length < count ? (view.recent ?? []).filter((m) => m.chan === "#clan" && keep(m)).slice(-(count - now.length)) : [];
+  const out: ({ kind: "line"; m: Message } | { kind: "season"; name: string })[] = [];
+  let was = "";
+  for (const m of before) {
+    const name = seasonName(t, m);
+    if (name !== was) out.push({ kind: "season", name: (was = name) });
+    out.push({ kind: "line", m });
+  }
+  if (before.length && now.length) out.push({ kind: "season", name: seasonName(t, { season: c.season, year: c.year }) });
+  for (const m of now) out.push({ kind: "line", m });
+  return out;
+}

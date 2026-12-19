@@ -36,6 +36,12 @@ pub const INDEX: &str = "archive";
 pub const NEXT_N: &str = "msgNext";
 /// career.extra where an older save (and the season turn, in memory) keeps the stats seasons
 pub const STATS_KEY: &str = "statsSeasons";
+/// career.extra: #clan's last lines before this season, each with its season and year, so a new
+/// season's small views (the clan site's shoutbox, the Week's chat, match night, co-op friends'
+/// #clan) don't start empty (the view's `recent`)
+pub const TAIL: &str = "recentClan";
+/// As many as the most any of those views shows (co-op friends' 60)
+pub const TAIL_MAX: usize = 60;
 
 /// A season's Locker room as it ended
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -113,6 +119,17 @@ pub fn move_season(c: &mut Career) {
     let earlier = !c.extra.contains_key(NEXT_N) && super::ladder::history(c).len() > 1;
     let next = c.next_n();
     c.extra.insert(NEXT_N.into(), json!(next));
+    // (#clan's last lines kept for the new season's small views: the tail before and this season's)
+    let mut tail = recent(c);
+    for m in c.messages.iter().filter(|m| m.chan == "#clan") {
+        if let Value::Object(mut o) = serde_json::to_value(m).unwrap_or_default() {
+            o.insert("season".into(), json!(c.season));
+            o.insert("year".into(), json!(c.year));
+            tail.push(Value::Object(o));
+        }
+    }
+    let cut = tail.len().saturating_sub(TAIL_MAX);
+    c.extra.insert(TAIL.into(), Value::Array(tail.split_off(cut)));
     let messages = std::mem::take(&mut c.messages);
     let (events, open): (Vec<Event>, Vec<Event>) = std::mem::take(&mut c.events).into_iter().partition(|e| e.answer.is_some());
     c.events = open;
@@ -131,6 +148,11 @@ pub fn move_season(c: &mut Career) {
     }
     c.moved.seasons.retain(|p| key(&p.season, p.year) != k);
     c.moved.seasons.push(Past { season: c.season.clone(), year: c.year, earlier, messages, events });
+}
+
+/// #clan's last lines before this season (oldest first), each a message with its season and year
+pub fn recent(c: &Career) -> Vec<Value> {
+    c.extra.get(TAIL).and_then(Value::as_array).cloned().unwrap_or_default()
 }
 
 /// The past seasons moved out (career.json's index, newest last)
@@ -382,6 +404,11 @@ mod tests {
         let back = save::load_from(&d).unwrap().0;
         let p = read(&d, &back, "2004-spring").unwrap();
         assert_eq!(&p.messages[..said.len()], &said[..], "the season's lines, in order");
+        // the new season's small views keep #clan's last lines, with their season
+        let tail = recent(&back);
+        assert_eq!(tail.len(), p.messages.iter().filter(|m| m.chan == "#clan").count().min(TAIL_MAX));
+        assert_eq!(tail.last().unwrap()["n"], json!(p.messages.iter().filter(|m| m.chan == "#clan").last().unwrap().n));
+        assert_eq!((tail[0]["season"].as_str(), tail[0]["year"].as_u64()), (Some("spring"), Some(2004)));
         assert_eq!(p.events.len(), 1);
         assert_eq!(stats(&d, &back).len(), 1);
         assert!(!std::fs::read_to_string(d.join("career.json")).unwrap().contains("irc.matchWon"), "not in career.json any more");

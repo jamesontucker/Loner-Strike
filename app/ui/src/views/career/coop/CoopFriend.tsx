@@ -3,7 +3,7 @@
 // the ready check, tonight's join). With the host's app closed: "host offline", the next night's
 // time and your own card as of the last visit. Everything goes to /api/coop/joined* (coop/friend.rs).
 import { careerKey } from "../parts";
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { fmtDate, tr, useT } from "../../../i18n";
 import { BusyButton, SexPick, useConfirm, useToast } from "../../../ui";
@@ -316,10 +316,19 @@ function LockerView({ v, act, busy }: { v: FriendView; act: Act; busy: (k: strin
   return (
     <section className="coop-irc" data-coop-locker>
       <div className="coop-irc-lines">
-        {v.clan.map((m) => {
+        {v.clan.map((m, i) => {
           // (a person's line is text, never a page: React escapes it)
           const line = tr(careerKey(m.key), m.args as Record<string, string>);
-          return <p key={m.n}>{line.startsWith("*") ? <i>{line}</i> : <>&lt;<b>{nick(m.who, m.name)}</b>&gt; {line}</>}</p>;
+          // (a new season: the lines before it under their season's name, then this season's)
+          const from = (x?: { season?: string; year?: number }) => (x?.season ? `${tr(`career:seasons.${x.season}`)} ${x.year}` : `${tr(`career:seasons.${v.career.season.toLowerCase()}`)} ${v.career.year}`);
+          const prev = i > 0 ? v.clan[i - 1] : undefined;
+          const head = (m.season || prev?.season) && (i === 0 || from(m) !== from(prev)) ? <p className="coop-irc-season" data-season><i>— {from(m)} —</i></p> : null;
+          return (
+            <Fragment key={m.n}>
+              {head}
+              <p>{line.startsWith("*") ? <i>{line}</i> : <>&lt;<b>{nick(m.who, m.name)}</b>&gt; {line}</>}</p>
+            </Fragment>
+          );
         })}
       </div>
       <form className="rooms-row" onSubmit={(e) => (e.preventDefault(), text.trim() && act("say", { do: "say", text }, t("saving"), () => setText("")))}>

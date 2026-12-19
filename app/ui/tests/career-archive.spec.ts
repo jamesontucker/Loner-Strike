@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { careerTab, open } from "./app-fakes";
+import { moreCareer, openMore } from "./more-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -107,5 +108,25 @@ test("a career with no past seasons shows no button, and a season that can't be 
   await more.click();
   await expect(page.getByText("That season's Locker room isn't on this computer.")).toBeVisible();
   await expect(page.locator(".career-irc-season")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("a new season's shoutbox keeps the last lines before it, under their season's name", async ({ page }) => {
+  // (summer's first days: nobody in #clan yet this season, spring's last lines in the view's recent)
+  const c = moreCareer("more-full", (v) => {
+    v.career.season = "summer";
+    v.more.site.shouts = [];
+    v.more.site.custom.blocks = [{ id: "shoutbox", on: true }];
+    v.career.messages = v.career.messages.filter((m: Msg) => m.chan !== "#clan");
+    v.recent = [
+      { n: 90, chan: "#clan", who: "leek", key: "irc.matchWon", args: { us: 16, them: 2, vs: "Old Rivals", map: "de_nuke" }, night: "w7", season: "spring", year: 2004 },
+      { n: 91, chan: "#clan", who: "celery", key: "irc.matchWon", args: { us: 16, them: 5, vs: "Old Rivals", map: "de_nuke" }, night: "w7", season: "spring", year: 2004 },
+    ];
+  });
+  const { errors } = await openMore(page, c, "m-site");
+  const box = page.locator('[data-more="ClanSite"] .ms-shout');
+  await expect(box.locator("[data-season]")).toHaveText("— Spring 2004 —");
+  await expect(box).toContainText("Old Rivals");
+  await shot(page, "shoutbox-new-season");
   expect(errors).toEqual([]);
 });

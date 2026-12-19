@@ -306,8 +306,11 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     if let Some(o) = out["career"].as_object_mut() {
         o.remove(archive::STATS_KEY);
         o.remove(archive::INDEX);
+        o.remove(archive::TAIL);
     }
     out["archive"] = json!(archive::index(c));
+    // (#clan's last lines before this season, for the small views that show a few: archive.rs)
+    out["recent"] = json!(archive::recent(c));
     // each player's mic habit as his card shows it (set, or worked out from him: night::player_mic)
     if let Some(ps) = out["career"]["players"].as_array_mut() {
         for p in ps.iter_mut() {

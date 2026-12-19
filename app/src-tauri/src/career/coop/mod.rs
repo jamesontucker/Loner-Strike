@@ -617,6 +617,13 @@ fn clan_lines(c: &Career) -> Vec<Value> {
         c.player(who).map(|p| p.name.clone()).unwrap_or_else(|| who.to_string())
     };
     let mut lines: Vec<Value> = c.messages.iter().filter(|m| m.chan == "#clan").rev().take(60).map(|m| json!({"n": m.n, "who": m.who, "name": name(&m.who), "key": m.key, "args": m.args})).collect();
+    // (a new season: the last lines before it, with their season, so #clan isn't empty: archive.rs)
+    let more = 60usize.saturating_sub(lines.len());
+    let tail = super::archive::recent(c);
+    for m in tail.iter().rev().take(more) {
+        let who = m["who"].as_str().unwrap_or("");
+        lines.push(json!({"n": m["n"], "who": who, "name": name(who), "key": m["key"], "args": m["args"], "season": m["season"], "year": m["year"]}));
+    }
     lines.reverse();
     lines
 }

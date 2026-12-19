@@ -90,3 +90,6 @@
 .coop-part-rules .coop-table, .coop-part-rules [data-coop-reach], .coop-part-rules [data-coop-invite], .coop-part-rules .coop-remove-note { display: none; }
 .coop-part-rules .coop-table + p { display: none; }
 .coop-sex-help { margin: 6px 0 0; }
+
+/* a new season: the lines before it under their season's name (archive.rs recent) */
+.coop-irc-season { text-align: center; opacity: .7; }

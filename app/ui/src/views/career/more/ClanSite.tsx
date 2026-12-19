@@ -13,7 +13,8 @@ import { Crest, hash } from "../art";
 import { Portrait } from "../models";
 import { gk } from "../parts";
 import type { TabProps } from "../tabProps";
-import { failed, type Career as CareerData, type Fail, type Night, type Player, type View } from "../types";
+import { failed, type Career as CareerData, type Fail, type Message, type Night, type Player, type View } from "../types";
+import { seasonName } from "../earlier";
 import { clanName, goTo, useReplay } from "../weekKit";
 import { featureOn } from "./Links";
 import { moreArg, openMore } from "./pages";
@@ -188,7 +189,7 @@ function OnlineBlock({ view, t }: { view: View; t: T }) {
 }
 const onlineMembers = (c: CareerData) => membersOf(c).filter((p) => hash(`on${c.week}${p.id}`) % 3 !== 0).slice(0, 3);
 
-type ShoutItem = { kind: "shout"; index: number; who: string; text: string; vandal: boolean } | { kind: "banter"; who: string; text: string };
+type ShoutItem = { kind: "shout"; index: number; who: string; text: string; vandal: boolean } | { kind: "banter"; who: string; text: string } | { kind: "season"; name: string };
 
 export function shoutsOf(view: View, t: T, limit = 7): ShoutItem[] {
   const c = view.career;
@@ -200,12 +201,30 @@ export function shoutsOf(view: View, t: T, limit = 7): ShoutItem[] {
     return tag && p.clan !== c.clan.id ? `${tag}|${p.name}` : p.name;
   };
   const shouts: ShoutItem[] = (view.more?.site.shouts ?? []).map((s, index) => ({ kind: "shout" as const, index, who: nick(s.who), text: t(s.key, s.args), vandal: !!s.vandal })).reverse();
-  const banter: ShoutItem[] = c.messages
-    .filter((m) => m.chan === "#clan" && mem.has(m.who))
-    .slice(-Math.max(2, limit - shouts.length))
-    .reverse()
-    .map((m) => ({ kind: "banter" as const, who: nick(m.who), text: t(gk(m.key, m.args?.g), m.args as Record<string, unknown>) }));
-  return [...shouts, ...banter].slice(0, limit);
+  // (newest first; a new season's first days: the last lines before it too, under their season's
+  // name, archive.rs recent)
+  const keep = (m: Message) => m.chan === "#clan" && mem.has(m.who);
+  const count = Math.max(2, limit - shouts.length);
+  const now = c.messages.filter(keep).slice(-count);
+  const before = now.length < count ? (view.recent ?? []).filter(keep).slice(-(count - now.length)) : [];
+  const line = (m: Message): ShoutItem => ({ kind: "banter", who: nick(m.who), text: t(gk(m.key, m.args?.g), m.args as Record<string, unknown>) });
+  const banter: ShoutItem[] = [...now].reverse().map(line);
+  let was = "";
+  for (const m of [...before].reverse()) {
+    const name = seasonName(t, m);
+    if (name !== was) banter.push({ kind: "season", name: (was = name) });
+    banter.push(line(m));
+  }
+  const out: ShoutItem[] = [];
+  let lines = 0;
+  for (const x of [...shouts, ...banter]) {
+    if (lines >= limit) break;
+    out.push(x);
+    if (x.kind !== "season") lines++;
+  }
+  // (never a season's name with nothing under it)
+  while (out.length && out[out.length - 1].kind === "season") out.pop();
+  return out;
 }
 
 export function ShoutBlock({ view, setView, t, preview }: Pick<TabProps, "view" | "setView"> & { t: T; preview?: boolean }) {
@@ -236,7 +255,9 @@ export function ShoutBlock({ view, setView, t, preview }: Pick<TabProps, "view" 
       <div className="ms-shout">
         {items.length === 0 && <div>{t("moreSite.shout.none")}</div>}
         {items.map((s, i) =>
-          s.kind === "shout" && s.vandal ? (
+          s.kind === "season" ? (
+            <div key={`n${i}`} className="ms-season" data-season>— {s.name} —</div>
+          ) : s.kind === "shout" && s.vandal ? (
             <div key={`s${s.index}`} className="vd" data-vandal="1">
               <b>{s.who}:</b> <span>{s.text}</span>
             </div>

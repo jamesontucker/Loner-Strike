@@ -466,3 +466,6 @@
 /* a league match the hidden server couldn't start (Week.tsx SimProblemBox) */
 .wk-simproblem { border-left: 4px solid var(--wk-red); grid-column: 1 / -1; }
 .wk-simproblem p { margin: 0 0 8px; overflow-wrap: anywhere; }
+
+/* a season's name over the lines from the season before (earlier.tsx recentClan) */
+.career .wk-con-season { text-align: center; opacity: .75; }
