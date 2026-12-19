@@ -321,8 +321,7 @@ fn amx_row(file: &'static str, section: &str, cols: &[Col], text: &str, defaults
 }
 
 /// The sections of a file not in `known`, as more rows (Class Studio's classes, Weapon Studio's items)
-fn other_sections<'a>(text: &'a str, known: &[&str]) -> Vec<String> {
-    let _ = &text;
+fn other_sections(text: &str, known: &[&str]) -> Vec<String> {
     amx_sections(text).into_iter().map(|(s, _)| s).filter(|s| !known.contains(&s.as_str())).collect()
 }
 
@@ -357,7 +356,8 @@ fn tables(mode: &str, files: &Files) -> Vec<Table> {
                 .map(|(s, _)| {
                     let d: Vec<String> = ZP4_ZOMBIE_COLS.iter().map(|c| amx_get(ZP4_ZOMBIES_SHIPPED, s, c.key).unwrap_or_default()).collect();
                     let d: Vec<&str> = d.iter().map(String::as_str).filter(|v| !v.is_empty()).collect();
-                    amx_row(ZP4_ZOMBIES, s, ZP4_ZOMBIE_COLS, t, if d.len() == ZP4_ZOMBIE_COLS.len() { &d } else { &[] })
+                    let none: &[&str] = &[];
+                    amx_row(ZP4_ZOMBIES, s, ZP4_ZOMBIE_COLS, t, if d.len() == ZP4_ZOMBIE_COLS.len() { &d[..] } else { none })
                 })
                 .collect();
             out.push(Table { id: "zp4_zombies", cols: ZP4_ZOMBIE_COLS, rows });
@@ -614,7 +614,7 @@ fn loot_json(g: &crate::game::Game, key: &str) -> Result<Value, String> {
     let items = |v: &[(String, u32, u32)]| v.iter().map(|(i, w, t)| json!({"item": i, "weight": w, "tier": t})).collect::<Vec<_>>();
     Ok(json!(all
         .iter()
-        .map(|(n, v)| json!({"name": n, "items": items(v), "changed": changed_names.contains(n), "shipped": shipped.iter().find(|(m, _)| m == n).map(|(_, s)| items(s))}))
+        .map(|(n, v)| json!({"name": n, "items": items(&v[..]), "changed": changed_names.contains(n), "shipped": shipped.iter().find(|(m, _)| m == n).map(|(_, s)| items(&s[..]))}))
         .collect::<Vec<_>>()))
 }
 
@@ -707,7 +707,7 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
             let (i, c) = table.cols.iter().enumerate().find(|(_, c)| c.key == k).ok_or_else(|| format!("\"{k}\" isn't one of its columns."))?;
             let Some(Some(cell)) = row.cells.get(i) else { continue };
             let v = tidy(c, v).ok_or_else(|| format!("{}: type a number.", row.label))?;
-            if v != cell.value || cell.default.is_some() {
+            if v != cell.value {
                 changes.push((cell.loc.clone(), v));
             }
         }
