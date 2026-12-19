@@ -1248,7 +1248,7 @@
     }
   },
   "gm_ze_release": {
-    "name": "First zombies held after the pick",
+    "name": "First zombies held",
     "options": {
       "0": "Off",
       "1": "3s",
@@ -1257,14 +1257,14 @@
     }
   },
   "gm_ze_late_zombie": {
-    "name": "Late joiners spawn as zombies",
+    "name": "Late joiners as zombies",
     "options": {
       "0": "Off",
       "1": "On"
     }
   },
   "gm_ze_knockback_duck": {
-    "name": "Crouching zombies' knockback",
+    "name": "Crouch knockback",
     "options": {
       "0": "Full",
       "1": "0.5x",
