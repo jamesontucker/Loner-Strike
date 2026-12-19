@@ -603,10 +603,17 @@ ze_classes()
 			kind = 1
 			copy(why, charsmax(why), "first, sent back")
 		}
-		else if (!ze && holding && crowd >= 3)
+		else if (!ze && crowd >= 3 && (holding || best < 1200.0))
 		{
+			// (Zombie Plague: the humans camp - a pack of them, the heavy one; the fast one has half the health, for
+			// the open only)
 			kind = 2
 			copy(why, charsmax(why), "a hold")
+		}
+		else if (!ze && best <= 1500.0 && !(near[2] - o[2] > 150.0 && best < 900.0))
+		{
+			kind = 0
+			copy(why, charsmax(why), "close in")
 		}
 		else if (!here || (!human && best > 1200.0))
 		{
