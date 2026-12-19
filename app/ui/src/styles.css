@@ -1382,7 +1382,10 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 /* a long description, path or name wraps inside the panel; it never widens the panel's
    column past the panel (one unwrapped line used to push every row out of it) */
 .settings-list { grid-template-columns: minmax(0, 1fr); }
-.setting-line > div:first-child { min-width: 0; }
+.setting-line > div:first-child { min-width: 0; flex: 1 1 auto; }
+/* a link or button on the right of a row stays on one line ("Use on your phone →"); the
+   description beside it is what wraps */
+.setting-line > .link, .setting-line > .btn { flex: none; white-space: nowrap; }
 .daily-backups .plain-list, .daily-backups > p { margin: 10px 0 0; }
 .folders { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .folders-label { margin: 14px 0 0; }

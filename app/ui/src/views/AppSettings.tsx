@@ -124,7 +124,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   // the view opened from the top, its title in sight
   useEffect(() => {
     const main = viewRef.current?.closest("main");
-    if (main && viewRef.current && main.scrollTop > viewRef.current.offsetTop) main.scrollTop = 0;
+    if (main && viewRef.current && viewRef.current.getBoundingClientRect().top < main.getBoundingClientRect().top) main.scrollTop = 0;
   }, [view]);
   useEffect(() => {
     if (!lit) return;
