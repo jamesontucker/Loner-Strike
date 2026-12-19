@@ -25,7 +25,8 @@ bot_ls_ze_guard 0.2; zombies crouch into fire bot_ls_zp_duck 1; glacial at 320 h
 same branch, new head from the coordinator) + ls-120modecvars **c7f35d29** (off r11b; mp_ls_buy_armor, mp_ls_he/flash/smoke_carry; its builds mp.dll 7acc6595c176, cs.so 1e4bcf0a042d; the old
 text buy menu, autobuy and rebuy go through the same HasRestrictItem path, not tested end to end: a real-client check on the owner list). Windows + Linux builds and the brain
 gates; app side modes-settings-120 (gm_ze, gm_laststand, gamemodes MODE_GAME_CVARS).
-## Queued for install 4: overlay-audit-120 **332d07576** (was 34c9de30e; adds borderless by default for new Windows installs, Linux on Wayland through
+## Queued for install 4: overlay-audit-120 **e0f0725b0** (final: F9 on a pinned overlay clickable at once; cargo 107/107, career-overlay 8/8
+Chromium - WebKit not rerun: put career-overlay in the install-4 WebKit run. Was 332d07576 / 34c9de30e; adds borderless by default for new Windows installs, Linux on Wayland through
 XWayland - GDK_BACKEND=x11, LS_WAYLAND=1 opts out - and a pin with click-through; cargo 107/0, overlay spec 8/8 Chromium + WebKit; the Wayland code
 compiles on Linux only: the install-4 Linux build is its first compile; one more commit to come: F9 on a pinned overlay clickable at once). Before: overlay key on joined and co-op servers (a secret console line), Join launches
 like Play, focus back before hide, Esc / Alt+F4 / click / Alt-Tab close it, stale F9 requests dropped, the F9 hint for new players, both security fixes
