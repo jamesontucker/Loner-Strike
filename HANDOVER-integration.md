@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## class-warn-120 a55b52885 -> f5c5964d3 (4 commits incl. security fix b3f5197ad): in f14r11 - g13a recompiles every repo and install-built plugin
+(gm_classes, gm_content, and ls_fx.inc's users gm_customweapons / gm_jail / gm_lsczp / gm_components); tests/left-out.config.ts in Chromium + WebKit
+(pw.r11leftoutwk.config.ts on the PC).
+
 ## ui-polish-120 950f257d2 -> 32a5bfa06 (owner OK'd the shots; not sidenav-mock-120): in f14r11, plus the fake suites in WebKit
 (F:\ls-dev\wt-120lf\app\ui\pw.r11fakewk.config.ts = pw.c13fake's list in WebKit, large + small; never run in WebKit before, so first-run noise possible).
 
