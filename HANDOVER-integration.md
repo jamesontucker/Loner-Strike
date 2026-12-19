@@ -9,8 +9,9 @@ war3ft/items.ini as shipped files, their Rules tables; rerun g13a, modetables, m
 hardcore to come). App gates f14r14a/b on brain r11b (g13a, selftests, cargo full + MCP; Playwright fake/configs, WebKit touched + career-overlay
 + rotation-server-maps, editor); the ZE/ZP regs (ZP 4.3 speed 189 -> 300), Practice, nights and the voice gate wait for brain r12. Brain r12 trial
 merge (merge-tree, ~/regamedll-feat14): ls-120zehuman bc5e3768 + ls-120modecvars c7f35d29 + ls-120bombstall 64b811c8 on r11b 710a4dc6 - clean
-(zehuman and bombstall both touch cs_bot.h, cs_bot_ls.cpp: compile check with the final heads). Linux: overlay-audit's Wayland code compiles on
-Linux only - needs the install-4 Linux app build.
+(zehuman and bombstall both touch cs_bot.h, cs_bot_ls.cpp: compile check with the final heads). Linux: the app crate on install-r60 in ubuntu:22.04 (release.yml's
+packages, rustc 1.100.1) on testbench_ubuntu Docker (--cpus 2): cargo check 0 and cargo test --no-run 0 - overlay-audit's Wayland and
+cfg(linux) code compiles and links; ~/int-linux cleaned (run.log kept), the ubuntu image removed.
 ## Queued for install 4: modes-settings-120 **3e4aff0d6** (47 commits on feat14 4d9f42a79, ~/loner-strike-modeset): ~130 new Rules rows, Rules
 tables (ZP classes and items, SuperHero heroes, BR loot), base.cfg leak resets, visibility from the family table, MODE_GAME_CVARS for the brain's
 mp_ls_* (needs brain ls-120modecvars c7f35d29 in r12: ZE armor and Last Stand grenade limits do nothing without it). Its tests: modetables 5/5,
