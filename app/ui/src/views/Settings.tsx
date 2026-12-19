@@ -587,7 +587,8 @@ export function MatchButtons({ refresh, data, saved }: { refresh: () => void; da
   }
   return (
     <div className="row">
-      <BusyButton className="btn primary" busy={busy(key("restart"))} label={tr("rules:restartRound")} busyLabel={tr("rules:restarting")} onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), tr("rules:restartingRound"))} />
+      {/* (no primary on Rules: its main thing isn't restarting the live round; r5 V-009) */}
+      <BusyButton busy={busy(key("restart"))} label={tr("rules:restartRound")} busyLabel={tr("rules:restarting")} onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), tr("rules:restartingRound"))} />
       <BusyButton busy={busy(key("endround"))} label={tr("rules:endRound")} busyLabel={tr("rules:ending")} onClick={() => act(key("endround"), () => run("gm_do", ["endround"]), tr("rules:endingRound"))} />
       <BusyButton busy={busy(key("addtime"))} label={tr("rules:addTime")} busyLabel={tr("rules:adding")} onClick={() => act(key("addtime"), () => run("gm_do", ["addtime"]), tr("rules:addingTime"))} />
       <BusyButton busy={busy(key("modevote"))} label={tr("rules:modeVote")} busyLabel={tr("rules:starting")} onClick={() => act(key("modevote"), () => run("gm_votemode"), tr("rules:startingVote"))} />
