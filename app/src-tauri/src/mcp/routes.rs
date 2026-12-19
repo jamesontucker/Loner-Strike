@@ -2203,6 +2203,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
 /// none overwrites a file the person keeps, installs into the game or goes outward without
 /// the rules above catching it first. Any POST route not caught above and not here is asked.
 pub const CHANGES: &[&str] = &[
+    // (the Rules page's tables: numbers in a mode's own class, item, hero and loot files, each checked
+    // against its column's range; the mod reads them from the next map)
+    "/api/app/mode-tables",
     // (Practice: your own drills and lineups, and actions in a running practice game)
     "/api/practice/lineups/:map/save",
     "/api/practice/drills/save",
