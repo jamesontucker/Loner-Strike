@@ -147,7 +147,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
                       signed (career/mod.rs ready_to_start), so the way to Tryouts comes first) */}
                   {short && (
                     <>
-                      <p className="career-warn wk-sm" data-need-four>{t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}</p>
+                      <p className="career-warn wk-sm" data-need-four>{t(view.role?.kind === "coach" ? "night.needFourCoach" : "night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}</p>
                       <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
                     </>
                   )}

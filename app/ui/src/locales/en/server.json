@@ -361,6 +361,7 @@
     "moveWithinWeek": "Pick a time from an hour from now to a week after the night's own time.",
     "moved": "This career moved to another computer. It's played there now.",
     "nameShort": "Give your clan a name (two letters at least).",
+    "needFive": "You're the coach and don't play: sign five players in Tryouts first.",
     "needFour": "Sign four players in Tryouts first: a clan needs five, you and four.",
     "needTransfer": "A Hardcore career moves only with its transfer file.",
     "needsGame": "Career is played in your own Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. Get the game on Steam, then click Look again on the Career page.",

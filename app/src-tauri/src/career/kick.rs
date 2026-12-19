@@ -161,7 +161,7 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         "gone"
     };
     super::tryouts::fill_starters(c);
-    if super::tryouts::signed(c) < super::tryouts::NEED {
+    if super::tryouts::signed(c) < super::tryouts::need(c) {
         super::tryouts::reopen(c);
     }
     Ok(fate)
@@ -206,7 +206,7 @@ pub fn preview(c: &Career, who: &str) -> Result<Value, String> {
         "relieved": relieved,
         "sub": sub,
         "left": super::tryouts::signed(c).saturating_sub(1),
-        "need": super::tryouts::NEED,
+        "need": super::tryouts::need(c),
         "temper": p.stats.aggression >= 64,
         "ego": p.stats.aim >= 78,
         "sulking": p.feel <= -2,

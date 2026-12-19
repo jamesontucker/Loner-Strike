@@ -78,6 +78,10 @@ pub fn set(c: &mut Career, kind: Option<&str>, pos: Option<&str>, caller: Option
         r["caller"] = json!(who);
     }
     c.extra.insert("role".into(), r);
+    // (the Coach doesn't play, so the clan needs a fifth: Tryouts open when it's short; K-05)
+    if kind == Some("coach") && super::tryouts::signed(c) < super::tryouts::need(c) && !super::tryouts::open(c) {
+        super::tryouts::reopen(c);
+    }
     Ok(())
 }
 

@@ -376,6 +376,8 @@
   "night": {
     "needFour_one": "A clan needs five, you and four. Sign 1 more player in Tryouts before this one plays.",
     "needFour_other": "A clan needs five, you and four. Sign {{count}} more players in Tryouts before this one plays.",
+    "needFourCoach_one": "You coach from the side, so the clan needs five players. Sign 1 more in Tryouts before this one plays.",
+    "needFourCoach_other": "You coach from the side, so the clan needs five players. Sign {{count}} more in Tryouts before this one plays.",
     "openTryouts": "Open Tryouts",
     "scrim": "Scrim",
     "match": "Match night",
@@ -1627,7 +1629,9 @@
   "tryouts": {
     "title": "Tryouts",
     "note": "Your roster for {{tag}}. A clan needs five: you and four. A fifth sits on the bench.",
-    "needMore": "You've signed {{count}}. Sign {{need}} before your first night.",
+    "noteCoach": "Your roster for {{tag}}. You coach from the side, so the clan needs five players. A sixth sits on the bench.",
+    "needLeft_one": "You've signed {{signed}} of {{need}}. Sign 1 more before your first night.",
+    "needLeft_other": "You've signed {{signed}} of {{need}}. Sign {{count}} more before your first night.",
     "ready": "{{count}} signed. You can play your nights; up to {{max}} besides you.",
     "candidates": "#findclan",
     "candidatesNote": "People looking for a clan. You don't know their numbers yet: read a report, or put on a tryout night and see for yourself.",
@@ -2553,6 +2557,7 @@
   "role": {
     "title": "Your role",
     "note": "Who runs the clan, where you start, and who calls the plays.",
+    "coachNoBench": "Nobody's on the bench. As the coach you don't play, so the clan needs five players: sign one more in Tryouts before the next night.",
     "kindLabel": "Your role",
     "kinds": {
       "player": {
@@ -5119,7 +5124,8 @@
     "lockerFirst": "After the Locker room.",
     "signFirst_one": "Sign 1 more player first",
     "signFirst_other": "Sign {{count}} players first",
-    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}."
+    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}.",
+    "signFirstNoteCoach": "You coach from the side, so the clan needs five players. Sign them in Tryouts before {{day}}."
   },
   "guide": {
     "title": "First week",

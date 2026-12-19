@@ -224,9 +224,15 @@ pub fn signed(c: &Career) -> usize {
     c.players.iter().filter(|p| p.clan == c.clan.id).count()
 }
 
-/// Whether the clan can play its nights (four besides you)
+/// Players besides you the clan needs signed for its nights: four, five for a Coach, who doesn't
+/// play (the first on the bench takes his place: night.rs lineup; K-05)
+pub fn need(c: &Career) -> usize {
+    NEED + super::role::coach(c) as usize
+}
+
+/// Whether the clan can play its nights (four besides you; five when you coach)
 pub fn ready(c: &Career) -> bool {
-    signed(c) >= NEED
+    signed(c) >= need(c)
 }
 
 /// Tryouts are open: your own clan from the start, or any clan short of players after people
@@ -258,7 +264,7 @@ pub fn reopen(c: &mut Career) -> bool {
     super::people::assign_genders(c);
     let posts: Vec<(String, u32)> = c.players.iter().filter(|p| p.clan == TRIAL).map(|p| (p.id.clone(), p.extra.get("line").and_then(|v| v.as_u64()).unwrap_or(0) as u32)).collect();
     // (four signed already: the room left on the bench, not "need 0")
-    let need = NEED.saturating_sub(signed(c));
+    let need = need(c).saturating_sub(signed(c));
     if need == 0 {
         super::story::say(c, "#clan", "*", "tryouts.irc.reopenBench", json!({"room": max(c).saturating_sub(signed(c)).max(1)}), "");
     } else {

@@ -219,6 +219,7 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
   const { run, busy } = useActions();
   const c = view.career;
   const info = view.tryouts!;
+  const coach = view.role?.kind === "coach";
   const mine = c.players.filter((p) => p.clan === c.clan.id);
   const cands = c.players.filter((p) => p.clan === "trial");
   const tryoutOn = c.nights.find((n) => n.kind === "tryout" && n.state !== "done");
@@ -243,9 +244,9 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
   return (
     <div className="stack career-tryouts">
       <section>
-        <SectionHead title={t("tryouts.title")} note={t("tryouts.note", { tag: info.tag })} />
+        <SectionHead title={t("tryouts.title")} note={t(coach ? "tryouts.noteCoach" : "tryouts.note", { tag: info.tag })} />
         <p className={`panel ${info.ready ? "" : "career-warn"}`}>
-          {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needMore", { count: info.signed, need: info.need })}
+          {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needLeft", { count: Math.max(1, info.need - info.signed), signed: info.signed, need: info.need })}
         </p>
         {mine.length > 0 && (
           <div className="career-players">
@@ -412,6 +413,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
             <small className="career-role-why">{t("role.trailWhy")}</small>
           </div>
         )}
+        {r.kind === "coach" && !mine.some((p) => p.bench) && <p className="career-warn wk-sm" data-coach-bench>{t("role.coachNoBench")}</p>}
         {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
     </section>

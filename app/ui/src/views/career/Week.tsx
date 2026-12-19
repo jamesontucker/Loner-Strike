@@ -69,7 +69,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
               /* (your own clan short of four: no night starts until they're signed, so that's the next thing) */
               <span className="hm-go">
                 <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("home.signFirst", { count: Math.max(1, view.tryouts.need - view.tryouts.signed) })}</button>
-                <small className="wk-dim">{t("home.signFirstNote", { day: dayName(tonightDay) })}</small>
+                <small className="wk-dim">{t(view.role?.kind === "coach" ? "home.signFirstNoteCoach" : "home.signFirstNote", { day: dayName(tonightDay) })}</small>
               </span>
             ) : oldWaiting(c) && tonight.state === "next" ? (
               <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
@@ -319,7 +319,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
       {!gameReady && <NoGameLine />}
       {short && (
         <p className="career-warn wk-sm" data-need-four>
-          {t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}{" "}
+          {t(view.role?.kind === "coach" ? "night.needFourCoach" : "night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}{" "}
           <button type="button" className="link inline" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
         </p>
       )}

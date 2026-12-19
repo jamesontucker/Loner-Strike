@@ -283,7 +283,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let mut clock = pace::view(c, now());
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
-    let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
+    let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::need(c), "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     // (the first-week guide runs once a career, not once a season: calendar.rs)
     out["firstWeekDone"] = json!(calendar::first_week_done(c));
@@ -2720,7 +2720,7 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
     let gone = people::leave(c);
-    if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
+    if !gone.is_empty() || tryouts::signed(c) < tryouts::need(c) {
         tryouts::reopen(c);
     }
     save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone()), "left": gone, "retired": retired}));
@@ -3710,6 +3710,9 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
         return Err(crate::i18n::Msg::new("career.simBusy", "Bots are playing a night right now. Stop them first, or wait for the result.").en());
     }
     if !tryouts::ready(c) && c.night(night).is_some_and(|n| n.kind != "tryout") {
+        if role::coach(c) {
+            return Err(crate::i18n::Msg::new("career.needFive", "You're the coach and don't play: sign five players in Tryouts first.").en());
+        }
         return Err(crate::i18n::Msg::new("career.needFour", "Sign four players in Tryouts first: a clan needs five, you and four.").en());
     }
     if let Some(n) = c.night(night) {
@@ -4845,6 +4848,27 @@ mod tests {
         // (raising it again stops nothing)
         set_level(&mut c, "balanced").unwrap();
         assert_eq!(YIELDED.with(|y| y.get()), before + 1);
+    }
+
+    #[test]
+    fn a_coach_needs_five_signed() {
+        // (K-05: "sign 4", then every night four against five)
+        let clan = tryouts::own_clan("Midnight Mice", "MM", "tag|", "fi", &["#3a1f5c".into(), "#1b102b".into(), "#f2c14e".into()]).unwrap();
+        let mut c = new_own_career("c-coach5", "cstrike", 1, clan);
+        for id in ["t1", "t2", "t3", "t4"] {
+            tryouts::sign(&mut c, id).unwrap();
+        }
+        assert!(tryouts::ready(&c));
+        role::set(&mut c, Some("coach"), None, None).unwrap();
+        assert_eq!((tryouts::need(&c), tryouts::ready(&c)), (5, false));
+        assert_eq!(view(&c, None)["tryouts"]["need"], 5);
+        let next = c.next_playable().unwrap().id.clone();
+        let mut t = c.clone();
+        t.events.clear();
+        let e = ready_to_start(&mut t, &next, "watch", false).unwrap_err();
+        assert!(e.contains("coach"), "{e}");
+        tryouts::sign(&mut c, "t5").unwrap();
+        assert!(tryouts::ready(&c));
     }
 
     #[test]
