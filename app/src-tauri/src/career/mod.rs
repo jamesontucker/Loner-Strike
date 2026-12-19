@@ -588,40 +588,105 @@ pub(crate) fn recorder_in_game(st: &Shared) -> bool {
     }
 }
 
-/// The night's recording in your game (gm_simrec's newest file since the night started) into the
-/// recordings folder for Replay, the game's copies of it removed; its name
-fn take_recording(g: &crate::game::Game, n: &Night, match_id: &str) -> Option<String> {
+/// The night's recording files in your game: gm_simrec's since the night started
+fn simrec_files(g: &crate::game::Game, n: &Night) -> Vec<std::path::PathBuf> {
     let dir = g.dir.join("addons/amxmodx/data/simrec");
     let since = std::time::UNIX_EPOCH + std::time::Duration::from_secs(n.started.saturating_sub(5));
-    let mine: Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
-        .ok()?
+    std::fs::read_dir(&dir)
+        .into_iter()
+        .flatten()
         .flatten()
         .filter(|e| e.path().extension().is_some_and(|x| x.eq_ignore_ascii_case("csv")))
         .filter(|e| e.metadata().and_then(|m| m.modified()).is_ok_and(|t| t >= since))
         .map(|e| e.path())
-        .collect();
+        .collect()
+}
+
+/// Whether gm_simrec has closed a recording: its last line is the close (the Career match over,
+/// gm_scrim asks) or the map's end
+fn simrec_closed(p: &std::path::Path) -> bool {
+    use std::io::{Read, Seek, SeekFrom};
+    let Ok(mut f) = std::fs::File::open(p) else { return false };
+    let len = f.metadata().map(|m| m.len()).unwrap_or(0);
+    let _ = f.seek(SeekFrom::Start(len.saturating_sub(200)));
+    let mut tail = String::new();
+    let _ = f.take(200).read_to_string(&mut tail);
+    tail.trim_end().lines().last().is_some_and(|l| l.starts_with("E,") && (l.contains(",close,") || l.contains(",mapend,")))
+}
+
+/// The night's recording in your game (gm_simrec's biggest file since the night started) into the
+/// recordings folder for Replay, the game's copies of it removed; its name. `wait`: only once it's
+/// whole (closed by gm_simrec, or the game gone), else None for now (N-05: the copy was taken while
+/// gm_simrec still wrote, its last seconds missing). An original Windows won't let go of yet is
+/// listed in simrecLeft and removed later (leftovers).
+fn take_recording(g: &crate::game::Game, n: &Night, match_id: &str, wait: bool) -> Option<String> {
+    let mine = simrec_files(g, n);
     let biggest = mine.iter().max_by_key(|p| std::fs::metadata(p).map(|m| m.len()).unwrap_or(0))?.clone();
+    if wait && !simrec_closed(&biggest) && crate::sys::game_running() {
+        return None;
+    }
     let out = crate::localdata::dir("tools/recordings");
     let name = format!("career-{match_id}_{}", biggest.file_name()?.to_string_lossy());
     std::fs::create_dir_all(&out).ok()?;
     std::fs::copy(&biggest, out.join(&name)).ok()?;
-    for p in &mine {
-        let _ = std::fs::remove_file(p);
+    let left: Vec<String> = mine.iter().filter(|p| std::fs::remove_file(p).is_err()).map(|p| p.display().to_string()).collect();
+    if !left.is_empty() {
+        let _ = std::fs::write(g.dir.join("addons/amxmodx/data/simrec/.left"), left.join("\n"));
     }
     Some(name)
 }
 
-/// The live rounds' starts in a night's recording: its last rounds, as many as the night had
-fn round_starts(o: &save::Outcome) -> Vec<f32> {
-    o.recording
-        .as_ref()
-        .and_then(|name| std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok())
-        .and_then(|f| crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok())
-        .map(|r| {
-            let ended: Vec<f32> = r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect();
-            ended[ended.len().saturating_sub(o.log.len())..].to_vec()
-        })
-        .unwrap_or_default()
+/// The game's copies of recordings already kept that couldn't be removed then (the game still had
+/// them open): removed now (N-05)
+fn leftovers(g: &crate::game::Game) {
+    let list = g.dir.join("addons/amxmodx/data/simrec/.left");
+    let Ok(t) = std::fs::read_to_string(&list) else { return };
+    let dir = g.dir.join("addons/amxmodx/data/simrec");
+    let still: Vec<&str> = t.lines().filter(|l| {
+        let p = std::path::Path::new(l);
+        // (only a file of that folder: the list is ours, but never a path anywhere else)
+        p.parent() == Some(dir.as_path()) && p.exists() && std::fs::remove_file(p).is_err()
+    }).collect();
+    if still.is_empty() {
+        let _ = std::fs::remove_file(&list);
+    } else {
+        let _ = std::fs::write(&list, still.join("\n"));
+    }
+}
+
+/// The rounds that ended in a recording, at their starts (game time)
+fn ended_rounds(name: &str) -> Option<Vec<f32>> {
+    let f = std::fs::File::open(crate::localdata::dir("tools/recordings").join(name)).ok()?;
+    let r = crate::tools::replay::parse_recording(std::io::BufReader::new(f)).ok()?;
+    Some(r.rounds.iter().filter(|x| x.end.is_some()).map(|x| x.start).collect())
+}
+
+/// Each live round's place in the night's recordings: (recording, its start there). A night played
+/// in one go is all in `recording`, its last rounds; one that stopped and went on has each earlier
+/// try's in `parts` (from the round it started at) and the last try's from `resumed_at`. A part
+/// whose rounds can't be matched leaves its rounds without a place. (N-03: a resumed night lost
+/// Replay altogether: the recording covered only the part after the resume.)
+fn round_marks(o: &save::Outcome) -> Vec<Option<(String, f32)>> {
+    let n = o.log.len();
+    let mut out: Vec<Option<(String, f32)>> = vec![None; n];
+    let mut tries: Vec<(String, usize)> = o.parts.iter().map(|(f, from)| (f.clone(), *from as usize)).collect();
+    if let Some(r) = &o.recording {
+        tries.push((r.clone(), if o.parts.is_empty() { 0 } else { o.resumed_at as usize }));
+    }
+    for k in 0..tries.len() {
+        let (name, from) = (&tries[k].0, tries[k].1.min(n));
+        let to = tries.get(k + 1).map_or(n, |t| t.1.min(n));
+        let Some(ended) = ended_rounds(name) else { continue };
+        let want = to.saturating_sub(from);
+        // (its last `want` rounds that ended: a restart before going live leaves earlier ones)
+        if ended.len() < want {
+            continue;
+        }
+        for (j, s) in ended[ended.len() - want..].iter().enumerate() {
+            out[from + j] = Some((name.clone(), *s));
+        }
+    }
+    out
 }
 
 /// The map's nav with the usual callouts of a well-known map (as the callout editor suggests
@@ -641,10 +706,9 @@ pub(crate) fn coach_nav(g: &crate::game::Game, map: &str) -> Option<crate::golds
 fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<save::Note> {
     let nav = st.game().and_then(|g| coach_nav(&g, &o.map));
     let places = |p: [i32; 3]| crate::tools::health::place_at(nav.as_ref(), [p[0] as f32, p[1] as f32, p[2] as f32]);
-    let starts = round_starts(o);
-    let rec = o.recording.as_deref().filter(|_| starts.len() == o.log.len()).map(|name| (name, starts.as_slice()));
+    let marks = round_marks(o);
     let _ = n;
-    coach::notes(o, ours, &places, rec)
+    coach::notes(o, ours, &places, marks.iter().any(|m| m.is_some()).then_some(marks.as_slice()))
 }
 
 /// A night that was started (in your game, or on the hidden server): its result when it was
@@ -674,9 +738,17 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         (read(out.join(night::RESULT_FILE)), read(out.join(night::LIVE_FILE)), read(out.join("recording.txt")).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()))
     } else {
         let g = game_for(st, c).ok()?;
+        leftovers(&g);
         let result = read(g.data.join(night::RESULT_FILE));
-        // (the recording, once the night is over in your game)
-        let recording = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)).and_then(|_| take_recording(&g, &n, &id));
+        let parsed = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)).is_some();
+        // (the recording, once the night is over in your game and gm_simrec has closed it; a result
+        // in while it hasn't waits for the next bring-in, at most a minute: N-05)
+        let recording = if parsed { take_recording(&g, &n, &id, true) } else { None };
+        let waited = std::fs::metadata(g.data.join(night::RESULT_FILE)).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|e| e.as_secs() > 60);
+        if parsed && recording.is_none() && !simrec_files(&g, &n).is_empty() && !waited {
+            return Some(json!({"live": null, "sim": null, "game": {"running": true, "seen": true, "since": now().saturating_sub(n.started), "missed": false, "finishing": true}}));
+        }
+        let recording = if parsed && recording.is_none() { take_recording(&g, &n, &id, false) } else { recording };
         (result, read(g.data.join(night::LIVE_FILE)), recording)
     };
     if let Some(mut o) = result.as_deref().and_then(|t| night::parse_result(t, &id, c, &n)) {
@@ -692,6 +764,23 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
                 o = night::merge(before, &o, o.resumed_at);
             }
         }
+        // (a night whose clans got mixed across the sides isn't taken as played: it stops at the
+        // last good round and goes on from there, never a result built on the wrong teams; N-01)
+        if let Some(cut) = o.log.iter().position(|r| r.mixed) {
+            let mut kept = night::cut_at(&o, cut);
+            // (this try's recording kept with what's kept of it, as a stop's is: N-03)
+            if let Some(r) = recording.filter(|_| cut as u32 > o.resumed_at) {
+                kept.parts.push((r, o.resumed_at));
+            }
+            let nn = c.night_mut(&n.id)?;
+            nn.state = if kept.log.is_empty() { "next".into() } else { "stopped".into() };
+            nn.so_far = (!kept.log.is_empty()).then_some(kept);
+            nn.note = crate::i18n::Msg::new("career.mixedTeams", "The clans got mixed across the sides in round {{round}}, so the night isn't taken from there: it goes on from round {{round}}.").arg("round", cut + 1).en();
+            crash::mark_end(&save::dir(&c.id));
+            let _ = std::fs::remove_file(if n.state == "simulating" { sim_dir(c, &id).join(night::RESULT_FILE) } else { game_for(st, c).ok()?.data.join(night::RESULT_FILE) });
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "mixed", "night": n.id, "match": id, "round": cut + 1}));
+            return Some(json!({"live": null, "sim": null, "game": {"running": false, "seen": true, "since": now().saturating_sub(n.started), "missed": false}}));
+        }
         o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));
@@ -703,8 +792,8 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         crash::mark_end(&save::dir(&c.id));
         consequences::keep_before(&save::dir(&c.id), c, &n.id);
         let looks_before = feel::look_ids(c);
-        let starts = round_starts(&o);
-        let starts = (starts.len() == o.log.len() && !starts.is_empty()).then_some(starts);
+        let marks = round_marks(&o);
+        let starts = marks.iter().any(|m| m.is_some()).then_some(marks);
         // (what gm_botchat saw of the Locker room's promises tonight: lockermem.rs)
         let talk = if n.state == "simulating" { read(sim_dir(c, &id).join(lockermem::RESULT)) } else { game_for(st, c).ok().and_then(|g| read(g.data.join(lockermem::RESULT))) };
         if let (Some(t), Some(nn)) = (talk, c.night_mut(&n.id)) {
@@ -772,9 +861,22 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
         return Some(json!({"live": live_now, "sim": sim, "game": game, "feel": feel_now}));
     }
     // the night so far (with the part before it, when this try went on from a stop)
-    let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| match (&n.so_far, o.resumed_at) {
-        (Some(before), r) if r > 0 => night::merge(before, &o, r),
-        _ => o,
+    // (this try's recording kept as a part of the night: the game is closed, the file whole; N-03)
+    let try_rec = if n.state == "simulating" {
+        read(sim_dir(c, &id).join("recording.txt")).map(|s| s.trim().to_string()).filter(|s| recordings::plain_name(s))
+    } else {
+        game_for(st, c).ok().and_then(|g| take_recording(&g, &n, &id, false))
+    };
+    let so_far = live.as_deref().and_then(|t| night::parse_so_far(t, &id, c, &n)).filter(|o| !o.log.is_empty()).map(|o| {
+        let from = o.resumed_at;
+        let mut o = match (&n.so_far, from) {
+            (Some(before), r) if r > 0 => night::merge(before, &o, r),
+            _ => o,
+        };
+        if let Some(r) = &try_rec {
+            o.parts.push((r.clone(), from));
+        }
+        o
     });
     let why = sim.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
     let nn = c.night_mut(&n.id)?;
@@ -4383,6 +4485,8 @@ mod localrun;
 
 #[cfg(test)]
 mod logic_tests;
+#[cfg(test)]
+mod nights_tests;
 #[cfg(test)]
 mod tests {
     use super::*;

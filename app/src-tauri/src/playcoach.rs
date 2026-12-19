@@ -763,7 +763,7 @@ pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Op
         // (buy and plans as Career keeps them: [T, CT])
         let (t_side, ct_side) = if my == 1 { (&sides[0], &sides[1]) } else { (&sides[1], &sides[0]) };
         let plans = if t_side.plan.is_empty() && ct_side.plan.is_empty() { vec![] } else { vec![t_side.plan.clone(), ct_side.plan.clone()] };
-        log.push(Round { w: if winner == my { 0 } else { 1 }, side: side_word(winner).into(), why: why.into(), clutch, vs, buy: [t_side.buy, ct_side.buy], plans, you: None, rec: vec![] });
+        log.push(Round { w: if winner == my { 0 } else { 1 }, side: side_word(winner).into(), why: why.into(), clutch, vs, buy: [t_side.buy, ct_side.buy], plans, you: None, rec: vec![], mixed: false });
         let mine_died = deaths.iter().find(|d| d.of == "you");
         // (how far you went: a new player who stays at spawn hears about it)
         let (mut moved, mut alive_secs) = (0f32, 0f32);
@@ -817,7 +817,8 @@ pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Op
     let mut o = Outcome { score, rounds: log.len() as u32, map: map.to_string(), teams: [us, them], log, kills, how: "play".into(), recording: rec_name.map(String::from), ..Default::default() };
     let starts: Vec<f32> = more.iter().map(|m| m.start).collect();
     // (Play's voice: your team, never a bot held up as the one to build around)
-    o.coach = coach::notes_in(&o, &ours_ids, places, rec_name.map(|n| (n, starts.as_slice())), coach::Voice::Play);
+    let marks = rec_name.map(|n| coach::one_recording(n, &starts));
+    o.coach = coach::notes_in(&o, &ours_ids, places, marks.as_deref(), coach::Voice::Play);
     // each round's why, the swings, the tips
     for (i, m) in more.iter_mut().enumerate() {
         m.why = coach::why(&o, i, &ours_ids).into_iter().map(|(k, a, _)| json!({"key": k, "args": a})).collect();

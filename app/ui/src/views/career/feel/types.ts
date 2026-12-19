@@ -19,7 +19,7 @@ export type FeelResult = {
   clutches?: { round: number; who: string; team: number; vs: number; won: number }[];
   hltv?: { peak: number; samples: [number, number][] };
 };
-export type Highlight = { round: number; kind: "ace" | "multi" | "clutch" | "entry" | "defuse"; who: string; n: number; at: number | null };
+export type Highlight = { round: number; kind: "ace" | "multi" | "clutch" | "entry" | "defuse"; who: string; n: number; at: number | null; /** its recording (a night that stopped and went on has one per try: N-03); none: the night's */ rec?: string | null };
 /** A scrapbook night: `night` is its uid (unique across seasons; the key to pick and delete it by),
  *  `id` its id in its season; a past season's says its season and year and the opponent's name then */
 export type ScrapNight = { night: string; id?: string; kind: string; vs: string; vsName?: string; score: [number, number]; map: string; pictures: string[]; lines: { kind: string; done: string; rewardText: string }[]; past?: boolean; season?: string; year?: number };

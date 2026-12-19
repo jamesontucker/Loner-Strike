@@ -34,7 +34,9 @@ export default function AfterMatch({ view, setView, openTab, night }: TabProps &
   const rec = r?.recording ?? null;
   const name = (who: string) => (who === "you" ? t("lineup.you") : who);
   const hlLabel = (h: Highlight) => t(K(`hl.${h.kind}`), { who: name(h.who), n: h.n, round: h.round });
-  const clips = hl.filter((h) => h.at !== null).map((h) => ({ t: h.at!, end: h.at! + (h.kind === "clutch" ? 28 : 14), label: `R${h.round} ${hlLabel(h)}` }));
+  // (each highlight in its own recording: a night that stopped and went on has one per try; N-03)
+  const recOf = (h: Highlight) => h.rec ?? rec;
+  const clipsOf = (file: string | null) => hl.filter((h) => h.at !== null && recOf(h) === file).map((h) => ({ t: h.at!, end: h.at! + (h.kind === "clutch" ? 28 : 14), label: `R${h.round} ${hlLabel(h)}` }));
   const looks = n.feelLooks ?? [];
   const crossed = (n.feelResult?.milestones ?? []).filter((m) => m.crossed?.length);
   const rewards = n.feelRewards ?? [];
@@ -68,13 +70,19 @@ export default function AfterMatch({ view, setView, openTab, night }: TabProps &
           <>
             <div className="feel-hl">
               {hl.map((h, i) => (
-                <button key={i} type="button" disabled={!rec || h.at === null || opening(`hl:${n.id}`)} onClick={() => rec && openList(`hl:${n.id}`, rec, t(K("playlist"), { vs: c.others.find((o) => o.id === n.vs)?.tag ?? n.vs }), clips.slice(clips.findIndex((x) => x.t === h.at)).concat(clips.slice(0, clips.findIndex((x) => x.t === h.at))))}>
+                <button key={i} type="button" disabled={!recOf(h) || h.at === null || opening(`hl:${n.id}`)} onClick={() => {
+                  const file = recOf(h);
+                  if (!file) return;
+                  const clips = clipsOf(file);
+                  const k = clips.findIndex((x) => x.t === h.at);
+                  openList(`hl:${n.id}`, file, t(K("playlist"), { vs: c.others.find((o) => o.id === n.vs)?.tag ?? n.vs }), clips.slice(k).concat(clips.slice(0, k)));
+                }}>
                   <b>R{h.round}</b>{hlLabel(h)}
                 </button>
               ))}
             </div>
             <div className="feel-row">
-              <BusyButton className="btn primary" busy={opening(`hl:${n.id}`)} disabled={!rec || !clips.length} label={t(K("watchAll"), { count: clips.length })} busyLabel={t("result.opening")} onClick={() => rec && openList(`hl:${n.id}`, rec, t(K("playlist"), { vs: c.others.find((o) => o.id === n.vs)?.tag ?? n.vs }), clips)} />
+              <BusyButton className="btn primary" busy={opening(`hl:${n.id}`)} disabled={!rec || !clipsOf(rec).length} label={t(K("watchAll"), { count: clipsOf(rec).length })} busyLabel={t("result.opening")} onClick={() => rec && openList(`hl:${n.id}`, rec, t(K("playlist"), { vs: c.others.find((o) => o.id === n.vs)?.tag ?? n.vs }), clipsOf(rec))} />
               {!rec && <span className="mp-dim mp-sm">{t(K("noRecording"))}</span>}
             </div>
           </>

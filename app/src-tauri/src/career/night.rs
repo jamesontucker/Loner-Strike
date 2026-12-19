@@ -535,6 +535,7 @@ fn parse_outcome(text: &str, id: &str, c: &Career, n: &Night, complete: bool) ->
             buy: [r["buy"][0].as_u64().unwrap_or(0).min(2) as u8, r["buy"][1].as_u64().unwrap_or(0).min(2) as u8],
             plans: r["plans"].as_array().map(|a| a.iter().take(2).map(|p| p.as_str().unwrap_or("").chars().take(40).collect()).collect()).unwrap_or_default(),
             rec: r["rec"].as_array().map(|a| a.iter().take(4).map(|x| x.as_u64().unwrap_or(0).min(99) as u8).collect()).unwrap_or_default(),
+            mixed: r["mixed"].as_i64().unwrap_or(0) != 0,
             // (the caller sent you somewhere: [-1 not judged / 0 / 1, the place]; -2 no call)
             you: r["you"].as_array().and_then(|a| {
                 let w = a.first()?.as_i64()?;
@@ -605,6 +606,26 @@ pub fn recount_openings(o: &mut Outcome) {
 /// score is the whole night's; its rounds come after the ones kept; the players' numbers add up
 /// (in overtime the night goes back to its block's start, so the numbers of the rounds between
 /// count twice: a small overcount kept rather than guessed away).
+/// A night's rounds up to `r` only (the rounds from it on not taken: N-01's mixed clans): the log
+/// and kills cut, the score and each player's kills and deaths counted again from what's kept
+pub fn cut_at(o: &Outcome, r: usize) -> Outcome {
+    let mut out = o.clone();
+    out.log.truncate(r);
+    out.rounds = out.log.len() as u32;
+    out.kills.retain(|k| (k.round as usize) < r);
+    out.score = [out.log.iter().filter(|x| x.w == 0).count() as u32, out.log.iter().filter(|x| x.w == 1).count() as u32];
+    for t in 0..2 {
+        for l in out.teams[t].iter_mut() {
+            let key = |who: &str| who == l.id || (!l.name.is_empty() && who == l.name);
+            l.k = out.kills.iter().filter(|k| key(&k.by)).count() as u32;
+            l.d = out.kills.iter().filter(|k| key(&k.of)).count() as u32;
+            l.hs = out.kills.iter().filter(|k| key(&k.by) && k.hs).count() as u32;
+            l.rounds = l.rounds.min(out.rounds);
+        }
+    }
+    out
+}
+
 pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
     let mut out = rest.clone();
     let mut log: Vec<Round> = before.log.iter().take(from as usize).cloned().collect();
@@ -612,6 +633,11 @@ pub fn merge(before: &Outcome, rest: &Outcome, from: u32) -> Outcome {
     out.log = log;
     out.rounds = out.log.len() as u32;
     out.resumed_at = from;
+    // (the earlier tries' recordings, of the rounds kept from them: N-03)
+    out.parts = before.parts.iter().filter(|p| p.1 < from).cloned().collect();
+    // (the calls made before the stop count too: each start of the game counts from 0; N-06's
+    // suggestion before a crash was lost)
+    out.calls = [0, 1, 2].map(|i| before.calls[i] + rest.calls[i]);
     let keep = |k: &&Kill| k.round < from;
     let mut kills: Vec<Kill> = before.kills.iter().filter(keep).cloned().collect();
     kills.extend(rest.kills.iter().map(|k| Kill { round: k.round + from, ..k.clone() }));

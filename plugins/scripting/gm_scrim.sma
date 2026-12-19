@@ -143,6 +143,16 @@ new bool:g_LscInRound
 new g_ClutchBy[3], g_ClutchVs[3]
 // rounds: the career team that won (-1 a draw), the side it won on (1 T, 2 CT), how
 new g_RWin[LSC_MAXR], g_RSide[LSC_MAXR], g_RWhy[LSC_MAXR], g_RClutch[LSC_MAXR], g_RClutchVs[LSC_MAXR], g_RN, g_Why
+// a round that ended with the clans mixed across the sides (N-01): the app never takes the night's
+// result from it on as a real one (it goes on from the last good round)
+new bool:g_RMixed[LSC_MAXR]
+// rounds voided in a row because the clans were mixed (put right at each freeze; past LSC_MIXED_MAX
+// a round counts, marked "mixed", and the app takes the night from the last good round)
+new g_LscMixedRun
+#define LSC_MIXED_MAX 3
+// lsc_live has worked out which match team each clan is (g_LscOf0): until then (going live, a
+// resumed night's second half) a clan's side is where its players stand, not g_Side0's
+new bool:g_LscSidesKnown
 enum { WHY_NONE, WHY_ELIM, WHY_BOMB, WHY_DEFUSE, WHY_TIME, WHY_RESCUE, WHY_DRAW }
 new const WHY_NAME[][] = { "", "elim", "bomb", "defuse", "time", "rescue", "draw" }
 // every kill this night: round, seconds into it, killer and victim (stat lines), where each stood,
@@ -194,6 +204,7 @@ new g_LscLineupOk = -1, g_LscLineupSide[2][420]
 #define LSC_ROLE_SPEC 9
 #define TASK_LSC_KICK  8300
 #define TASK_LSC_NAME  8350
+#define TASK_LSC_KEEP  8460
 #define TASK_LSC_SAY   8400
 enum { PS_ABSENT, PS_HERE, PS_DROPPED, PS_STANDIN }
 new bool:g_LscCoop, bool:g_LscSpecs, g_LscHostAuth[44]
@@ -1079,6 +1090,7 @@ go_live(bool:swap)
 	// or where it stopped)
 	if (g_Lsc)
 	{
+		g_LscSidesKnown = false
 		if (lsc_lineup(true))
 			log_amx("[Match] Career night %s: the teams were mixed going live, put right", g_LscId)
 		lsc_live()
@@ -1216,6 +1228,14 @@ public ev_newround()
 				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
 				msg(0, "SC_LIVE")
 			}
+			// (a night that stopped goes on: said, not a new match's start; N-11)
+			if (g_Lsc && g_LscResuming)
+			{
+				if (g_InOt)
+					msg(0, "SC_RESUMED_OT", g_LscResume[2] + 1, g_LscResume[0], g_LscResume[1])
+				else
+					msg(0, "SC_RESUMED", g_LscResume[2] + 1, g_LscResume[0], g_LscResume[1])
+			}
 		}
 		if (g_Lsc && !g_AnnounceLive)
 			feel_round_now()
@@ -1236,8 +1256,10 @@ public ev_round_start()
 {
 	g_InFreeze = false
 	g_LscRoundAt = get_gametime()
-	// (a resumed night's $4500 was handed out by the restart: back to the usual from here)
-	if (g_LscResumeMoney && g_Phase == PH_LIVE)
+	// (a resumed night's $4500 was handed out by the restart: back to the usual from here, once the
+	// round that counts is on - not between LIVE ON 3's restarts, where the rest of them then handed
+	// out $800 and the brain took the round for a pistol round, its pistol book at $4500; N-11)
+	if (g_LscResumeMoney && g_Phase == PH_LIVE && !g_AnnounceLive)
 	{
 		g_LscResumeMoney = false
 		restore_money()
@@ -1394,7 +1416,6 @@ round_won(CsTeams:side)
 	if (g_IgnoreEnd || g_RoundOver)
 		return
 	g_RoundOver = true
-	g_LscInRound = false
 	if (g_Phase == PH_KNIFE)
 	{
 		if (side == CS_TEAM_T || side == CS_TEAM_CT)
@@ -1405,6 +1426,26 @@ round_won(CsTeams:side)
 	}
 	if (g_Phase != PH_LIVE)
 		return
+	// (a solo Career night's draw because a side emptied - the person dropped, the bots were taken
+	// out - isn't a round: it doesn't count, and what it did is put back at the next round as a
+	// restart's is; N-01: it was a draw in the log and an extra round)
+	if (g_Lsc && !g_LscCoop && side == CS_TEAM_UNASSIGNED && lsc_side_empty())
+	{
+		g_LscInRound = true
+		log_amx("[Match] Career night %s: a round ended with a side empty: it doesn't count", g_LscId)
+		return
+	}
+	// (a round played with the clans mixed across the sides isn't one either: voided, the teams put
+	// right at the next freeze; N-01)
+	if (g_Lsc && !g_LscCoop && g_LscSidesKnown && lsc_lineup(false) > 0 && g_LscMixedRun < LSC_MIXED_MAX)
+	{
+		g_LscMixedRun++
+		g_LscInRound = true
+		log_amx("[Match] Career night %s: a round played with the clans mixed doesn't count (%d in a row)", g_LscId, g_LscMixedRun)
+		return
+	}
+	g_LscMixedRun = 0
+	g_LscInRound = false
 	g_PistolWon = pistol_round() ? (_:side) : 0
 	if (g_Lsc)
 		lsc_round_end(side)
@@ -1497,9 +1538,20 @@ halftime()
 {
 	new line[32]
 	score_line(line, charsmax(line))
-	msg(0, "SC_HALFTIME", line)
+	// (overtime's swap halfway through its block is its own: not "Half-time" with the whole score; N-12)
 	new text[64]
-	formatex(text, charsmax(text), "Half-time^n%s", line)
+	if (g_InOt)
+	{
+		new da = g_Score[0] - g_OtBase[0], db = g_Score[1] - g_OtBase[1], ot[16]
+		formatex(ot, charsmax(ot), "%d - %d", da, db)
+		msg(0, "SC_OT_SWITCH", g_OtBlock + 1, ot)
+		formatex(text, charsmax(text), "Overtime %d^n%s", g_OtBlock + 1, ot)
+	}
+	else
+	{
+		msg(0, "SC_HALFTIME", line)
+		formatex(text, charsmax(text), "Half-time^n%s", line)
+	}
 	if (!(feel_on() && feel_hud(LSR_MATCH, LSP_TOP, 0xFFFFFF, 4.0, 6.0, text)))
 	{
 		set_hudmessage(255, 255, 255, -1.0, 0.3, 0, 0.0, 4.0, 0.2, 0.5, -1)
@@ -1966,6 +2018,9 @@ public ev_teaminfo()
 	new id = read_data(1)
 	if (g_Phase == PH_WARMUP && is_user_connected(id) && !is_user_alive(id))
 		queue_respawn(id, 1.0)
+	// (live on a solo Career night: a person who comes back joins their clan's side; N-01)
+	if (g_Lsc && !g_LscCoop && g_Phase == PH_LIVE && is_user_connected(id) && is_human(id) && !task_exists(TASK_LSC_KEEP))
+		set_task(0.3, "task_lsc_keep", TASK_LSC_KEEP)
 }
 
 queue_respawn(id, Float:delay)
@@ -2578,6 +2633,8 @@ lsc_begin()
 	server_cmd("bot_kick")
 	server_cmd("bot_quota 0")
 	g_LscAdds = 0
+	g_LscMixedRun = 0
+	g_LscSidesKnown = false
 	g_LscAllInAt = 0.0
 	g_StN = 0
 	g_RN = 0
@@ -2689,6 +2746,10 @@ lsc_lineup(bool:fix)
 	new CsTeams:want0
 	if (g_Phase == PH_WARMUP || g_Phase == PH_NONE)
 		want0 = g_LscStart0
+	// (live: where the match has clan 0 now, its start and every switch since; N-01: after the bots
+	// came back on mixed teams, the side most of a clan stood on was a guess)
+	else if ((g_Phase == PH_LIVE || g_Phase == PH_OVER) && g_LscSidesKnown)
+		want0 = lsc_live_side(0)
 	else if (n[0][0] != n[0][1])
 		want0 = n[0][0] > n[0][1] ? CS_TEAM_CT : CS_TEAM_T
 	else if (n[1][0] != n[1][1])
@@ -2749,6 +2810,86 @@ lsc_lineup_note()
 }
 
 // The side your clan is on now (co-op)
+// A clan's side in the live match: the match team it plays as (g_LscOf0) and that team's side now (g_Side0)
+CsTeams:lsc_live_side(c)
+{
+	new t = c == 0 ? g_LscOf0 : 1 - g_LscOf0
+	return t == 0 ? g_Side0 : (g_Side0 == CS_TEAM_CT ? CS_TEAM_T : CS_TEAM_CT)
+}
+
+// A side with nobody on it (a person dropped, the bots taken out)
+bool:lsc_side_empty()
+{
+	new n[2]
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p) && on_team(p))
+			n[cs_get_user_team(p) == CS_TEAM_CT ? 0 : 1]++
+	return !n[0] || !n[1]
+}
+
+// A solo Career night, live: the night's players as they were, on their clan's side. A listed bot
+// that's gone comes back (by name, on its side), one on the wrong side moves, a bot that isn't
+// tonight's goes, the quota is the night's players; the person goes to their clan's side. `respawn`:
+// at a new round's freeze, everyone moved spawns there; mid-round only the dead move (N-01: after a
+// person's drop and rejoin the clans came back mixed across the sides and stayed so).
+lsc_keep_teams(bool:respawn)
+{
+	if (!g_Lsc || g_LscCoop || g_Phase != PH_LIVE || !g_LscSidesKnown)
+		return
+	new want = g_LscBotN[0] + g_LscBotN[1] + lsc_standins()
+	if (get_cvar_num("bot_quota") != want)
+		set_cvar_num("bot_quota", want)
+	for (new p = 1; p <= MaxClients; p++)
+	{
+		if (!is_user_connected(p) || !is_user_bot(p) || is_user_hltv(p))
+			continue
+		if (lsc_clan_of(p) < 0)
+		{
+			new name[32]
+			get_user_name(p, name, charsmax(name))
+			log_amx("[Match] Career night %s: %s isn't one of tonight's players: out", g_LscId, name)
+			server_cmd("kick #%d", get_user_userid(p))
+		}
+	}
+	for (new c = 0; c < 2; c++)
+	{
+		new CsTeams:side = lsc_live_side(c)
+		for (new i = 0; i < g_LscBotN[c]; i++)
+		{
+			new p = lsc_find(g_LscBots[c][i])
+			if (!p)
+				lsc_bot_add(side, g_LscBots[c][i])
+			else
+				lsc_keep_side(p, side, respawn)
+		}
+	}
+	new person = 0
+	for (new p = 1; p <= MaxClients && !person; p++)
+		if (is_human(p) && !is_user_hltv(p))
+			person = p
+	if (person && g_LscHuman >= 0 && (on_team(person) || respawn))
+		lsc_keep_side(person, lsc_live_side(g_LscHuman), respawn)
+}
+
+lsc_keep_side(p, CsTeams:side, bool:respawn)
+{
+	if (cs_get_user_team(p) == side || (!respawn && is_user_alive(p)))
+		return
+	new name[32]
+	get_user_name(p, name, charsmax(name))
+	log_amx("[Match] Career night %s: %s back on %s", g_LscId, name, side == CS_TEAM_CT ? "CT" : "T")
+	if (is_user_alive(p))
+		user_silentkill(p)
+	cs_set_user_team(p, side)
+	if (respawn)
+		ExecuteHamB(Ham_CS_RoundRespawn, p)
+}
+
+public task_lsc_keep()
+{
+	lsc_keep_teams(false)
+}
+
 CsTeams:lsc_clan_side()
 {
 	if ((g_Phase == PH_LIVE || g_Phase == PH_OVER) && g_LscHuman >= 0)
@@ -2919,6 +3060,7 @@ lsc_keep_watching()
 lsc_live()
 {
 	g_LscOf0 = lsc_side_of(0) == CS_TEAM_CT ? 0 : 1
+	g_LscSidesKnown = true
 	g_StN = 0
 	g_RN = 0
 	g_KN = 0
@@ -3180,6 +3322,13 @@ public client_authorized(id)
 
 public client_putinserver(id)
 {
+	// (the person back in a solo Career night: their drop isn't how the night's game ended, so a
+	// crash later is judged as the crash it is, not as leaving; N-02)
+	if (g_Lsc && !g_LscCoop && g_LscLive && !is_user_bot(id) && !is_user_hltv(id) && equal(g_LscEnd, "left"))
+	{
+		g_LscEnd[0] = 0
+		lsc_write_live()
+	}
 	lsc_identify(id)
 	// (a friend's name again, now they're in: the game may have numbered it while a stand-in had it)
 	if (g_Lsc && g_LscCoop && lsc_is_person(id) && g_LscRole[id] > 0)
@@ -3926,6 +4075,9 @@ lsc_round_snapshot(bool:back)
 
 lsc_new_round()
 {
+	// (the night's players as they were, on their clan's side, before the round starts: N-01)
+	if (!g_LscCoop)
+		lsc_keep_teams(true)
 	// (the last round began and never ended: a restart - what it did is put back)
 	if (g_LscInRound)
 	{
@@ -4075,9 +4227,14 @@ public ev_lsc_why()
 	else if (equal(m, "#All_Hostages_Rescued"))                       w = WHY_RESCUE
 	else if (equal(m, "#Round_Draw"))                                 w = WHY_DRAW
 	else                                                              w = WHY_ELIM
-	// (after the round was counted: that round's)
+	// (after the round was counted: that round's, and into the live file now, so the last round
+	// before a stop has its reason too; N-10)
 	if (g_RoundOver && g_RN > 0 && g_RWhy[g_RN - 1] == WHY_NONE)
+	{
 		g_RWhy[g_RN - 1] = w
+		if (g_Phase == PH_LIVE)
+			lsc_write_live()
+	}
 	else
 		g_Why = w
 }
@@ -4152,6 +4309,9 @@ lsc_round_end(CsTeams:side)
 	if (g_RN >= LSC_MAXR)
 		return
 	new r = g_RN++, s = _:side
+	g_RMixed[r] = !g_LscCoop && g_LscSidesKnown && lsc_lineup(false) > 0
+	if (g_RMixed[r])
+		log_amx("[Match] Career night %s: round %d ended with the clans mixed across the sides", g_LscId, r + 1)
 	g_RSide[r] = (s == 1 || s == 2) ? s : 0
 	g_RWin[r] = g_RSide[r] ? lsc_clan_of_side(side) : -1
 	g_RWhy[r] = g_Why != WHY_NONE ? g_Why : (g_RSide[r] ? WHY_NONE : WHY_DRAW)
@@ -4394,6 +4554,9 @@ public fw_lsc_sys_error(const text[])
 // career_result.json: the whole night, for the app
 lsc_write_result()
 {
+	// (the night's recording closed first, whole, so the app never copies it mid-write: N-05)
+	if (callfunc_begin("simrec_close", "gm_simrec.amxx") == 1)
+		callfunc_end()
 	lsc_write_json("career_result.json", true)
 }
 
@@ -4476,6 +4639,8 @@ lsc_write_json(const name[], bool:complete)
 		fprintf(f, "%s{^"w^":%d,^"side^":^"%s^",^"why^":^"%s^",^"clutch^":^"%s^",^"vs^":%d,^"buy^":[%d,%d],^"plans^":[^"%s^",^"%s^"],^"you^":[%d,^"%s^"],^"rec^":[%d,%d,%d,%d]", r ? "," : "", g_RWin[r],
 			g_RSide[r] == 1 ? "T" : (g_RSide[r] == 2 ? "CT" : ""), WHY_NAME[g_RWhy[r]], g_RClutch[r] >= 0 ? who : "", g_RClutchVs[r], g_RBuyT[r], g_RBuyCT[r], pt, pc, g_RYou[r], g_RYouAt[r],
 			g_RRec[r][0], g_RRec[r][1], g_RRec[r][2], g_RRec[r][3])
+		if (g_RMixed[r])
+			fprintf(f, ",^"mixed^":1")
 		// (co-op: each person's call, in "people" order)
 		if (g_LscCoop)
 		{

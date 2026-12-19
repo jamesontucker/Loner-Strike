@@ -244,7 +244,8 @@ fn after_the_night_highlights_rewards_once_and_the_hall() {
         kills: vec![k(0, 10.0, &me.id, "a"), k(0, 12.0, &me.id, "b"), k(0, 15.0, &me.id, "c"), k(0, 18.0, &me.id, "d"), k(0, 20.0, &me.id, "e"), k(1, 30.0, "x", &me.id)],
         ..Default::default()
     };
-    let hl = highlights(&o, &[me.id.clone()], Some(&[100.0, 200.0]));
+    let marks = super::super::coach::one_recording("r.csv", &[100.0, 200.0]);
+    let hl = highlights(&o, &[me.id.clone()], Some(&marks));
     assert_eq!(hl[0]["kind"], "ace");
     assert_eq!(hl[0]["at"].as_f64().unwrap(), 107.0);
     assert!(hl.iter().any(|h| h["kind"] == "clutch" && h["n"] == 3));

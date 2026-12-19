@@ -128,6 +128,10 @@ pub struct Round {
     pub you: Option<(i8, String)>,
     /// your clan's practice record that round: meetings made, timed out, throws, missed (knows.rs)
     pub rec: Vec<u8>,
+    /// it ended with the clans mixed across the sides (gm_scrim couldn't put them right): the night
+    /// is never taken as played from this round on (N-01)
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub mixed: bool,
 }
 
 /// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,
@@ -192,6 +196,10 @@ pub struct Outcome {
     pub recording: Option<String>,
     /// your calls over the bot caller's head: [suggested, taken, overruled] (role.rs)
     pub calls: [u32; 3],
+    /// a night that stopped and went on: each earlier try's recording, with the round it starts
+    /// at (`recording` holds the last try's, from `resumed_at`; N-03)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<(String, u32)>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

@@ -643,6 +643,10 @@ pub fn keep_found(c: &mut Career, who: &str, person: &str, found: Vec<Found>, sr
 
 /// Whether an open moment is for this night: the map it names (or any), and not settled yet
 fn for_night(t: &Talked, n: &Night) -> bool {
+    // ("you start next match" is about a match night: a scrim or a dry run never keeps it; N-09)
+    if t.kind == "promise" && t.act == "start" && !matches!(n.kind.as_str(), "match" | "cup" | "lan") {
+        return false;
+    }
     (t.map.is_empty() || t.map == n.map) && (t.state.is_empty() || t.state == "agreed" || (t.kind == "ask" && t.state == "listened" && t.nights < ASK_NIGHTS))
 }
 

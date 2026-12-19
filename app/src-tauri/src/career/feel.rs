@@ -910,12 +910,15 @@ pub fn look_ids(c: &Career) -> Vec<String> {
 }
 
 /// Rounds where something worth watching happened: multi-kills (3+), clutches won (1vN, N >= 2),
-/// entries that won the round, defuses; each with its time in the recording when there is one
-pub fn highlights(o: &Outcome, ours: &[String], starts: Option<&[f32]>) -> Vec<Value> {
+/// entries that won the round, defuses; each with its time in the recording when there is one, and
+/// which recording (`rec`: a night that stopped and went on has one per try, N-03)
+pub fn highlights(o: &Outcome, ours: &[String], starts: Option<&[Option<(String, f32)>]>) -> Vec<Value> {
     let our_names: Vec<&str> = o.teams[0].iter().map(|l| l.name.as_str()).collect();
     let mine = |who: &str| ours.iter().any(|x| x == who) || our_names.contains(&who);
     let name_of = |who: &str| o.teams[0].iter().find(|l| l.id == who || l.name == who).map(|l| if l.id == "you" { "you".to_string() } else { l.name.clone() }).unwrap_or_else(|| who.to_string());
-    let at = |round: usize, t: f32| starts.and_then(|s| s.get(round)).map(|s| (s + t - 3.0).max(0.0));
+    let mark = |round: usize| starts.and_then(|s| s.get(round)).and_then(|m| m.as_ref());
+    let at = |round: usize, t: f32| mark(round).map(|(_, s)| (s + t - 3.0).max(0.0));
+    let rec = |round: usize| mark(round).map(|(f, _)| f.clone());
     let mut out: Vec<(usize, Value)> = Vec::new();
     for (i, r) in o.log.iter().enumerate() {
         let ks: Vec<&super::save::Kill> = o.kills.iter().filter(|k| k.round as usize == i).collect();
@@ -927,23 +930,23 @@ pub fn highlights(o: &Outcome, ours: &[String], starts: Option<&[f32]>) -> Vec<V
         for (who, ts) in &by {
             if ts.len() >= 3 {
                 let first = ts.iter().cloned().fold(f32::MAX, f32::min);
-                out.push((i, json!({"round": i + 1, "kind": if ts.len() >= 5 { "ace" } else { "multi" }, "who": name_of(who), "n": ts.len(), "at": at(i, first)})));
+                out.push((i, json!({"round": i + 1, "kind": if ts.len() >= 5 { "ace" } else { "multi" }, "who": name_of(who), "n": ts.len(), "at": at(i, first), "rec": rec(i)})));
             }
         }
         // a clutch won
         if r.w == 0 && r.vs >= 2 && !r.clutch.is_empty() && mine(&r.clutch) {
             let last = ks.iter().map(|k| k.t).fold(0.0, f32::max);
-            out.push((i, json!({"round": i + 1, "kind": "clutch", "who": name_of(&r.clutch), "n": r.vs, "at": at(i, (last - 20.0).max(0.0))})));
+            out.push((i, json!({"round": i + 1, "kind": "clutch", "who": name_of(&r.clutch), "n": r.vs, "at": at(i, (last - 20.0).max(0.0)), "rec": rec(i)})));
         }
         // the entry kill of a round you won
         if let Some(first) = ks.iter().min_by(|a, b| a.t.total_cmp(&b.t)) {
             if r.w == 0 && mine(&first.by) && !mine(&first.of) && !out.iter().any(|(x, _)| *x == i) {
-                out.push((i, json!({"round": i + 1, "kind": "entry", "who": name_of(&first.by), "n": 1, "at": at(i, first.t)})));
+                out.push((i, json!({"round": i + 1, "kind": "entry", "who": name_of(&first.by), "n": 1, "at": at(i, first.t), "rec": rec(i)})));
             }
         }
         if r.w == 0 && r.why.starts_with("defus") {
             let last = ks.iter().map(|k| k.t).fold(0.0, f32::max);
-            out.push((i, json!({"round": i + 1, "kind": "defuse", "who": "", "n": 1, "at": at(i, last)})));
+            out.push((i, json!({"round": i + 1, "kind": "defuse", "who": "", "n": 1, "at": at(i, last), "rec": rec(i)})));
         }
     }
     // the best of them: aces and clutches first, then multis, defuses, a few entries
@@ -1073,7 +1076,7 @@ pub fn apply_contracts(c: &mut Career, night: &str) -> Vec<Value> {
 /// the looks unlocked tonight, highlights for Replay, Hall of Fame candidates, the scrapbook card
 /// (with any F5 screenshot), the contracts' rewards. `game`: (game folder, data folder) when the
 /// night was played in your game; `starts`: the live rounds' starts in its recording.
-pub fn after_result(c: &mut Career, night: &str, game: Option<(&Path, &Path)>, match_id: &str, looks_before: &[String], starts: Option<&[f32]>) {
+pub fn after_result(c: &mut Career, night: &str, game: Option<(&Path, &Path)>, match_id: &str, looks_before: &[String], starts: Option<&[Option<(String, f32)>]>) {
     let Some(n) = c.night(night).cloned() else { return };
     let Some(o) = n.result.clone() else { return };
     let plan = n.extra.get("feel").cloned();

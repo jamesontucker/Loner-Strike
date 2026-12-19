@@ -545,7 +545,9 @@ pub fn select(c: &Career, o: &Outcome, sel: &str, conds: &[Cond], salt: &str, no
         "hot" => ours.iter().max_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))).map(|p| pick(p)),
         "unhappy" => by(&|p| p.feel as i64, false),
         "fan" => by(&|p| p.feel as i64, true),
-        "bench" => ours.iter().filter(|p| p.bench).max_by_key(|p| (bench_run(p), std::cmp::Reverse(p.morale))).map(|p| pick(p)),
+        // (a bench player who played tonight, in your place when you watch or coach, sat out
+        // nothing: never the one asking to play; N-07)
+        "bench" => ours.iter().filter(|p| p.bench && !played.iter().any(|(q, _)| q.id == p.id)).max_by_key(|p| (bench_run(p), std::cmp::Reverse(p.morale))).map(|p| pick(p)),
         "starter" => seeded(&ours.iter().filter(|p| !p.bench).copied().collect::<Vec<_>>()),
         "vet" => by(&|p| p.age as i64, true),
         "joker" => by(&|p| p.age as i64, false),

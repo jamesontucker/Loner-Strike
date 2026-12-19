@@ -158,6 +158,18 @@ public plugin_end()
 	}
 }
 
+// The recording closed now, whole (a Career match is over: gm_scrim asks before it writes the
+// result, so the app copies a finished file; career/mod.rs take_recording, N-05)
+public simrec_close()
+{
+	if (g_File)
+	{
+		fprintf(g_File, "E,%.2f,0,close,^n", get_gametime())
+		fclose(g_File)
+		g_File = 0
+	}
+}
+
 public task_flush()
 {
 	if (g_File)
