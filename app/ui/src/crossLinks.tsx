@@ -1,6 +1,6 @@
 // 2.0's cross-links between hubs (hubs.ts): pages that sound alike say what each is for and link
 // to the other ("overlaps": Skins & models ↔ Skin Studio, Get more ↔ Community, Bots ↔ Bot
-// people), studios have "Test in Play", and Play says "Edit in …" for what you made. A cross-link
+// people), studios have "Playtest", and Play says "Edit in …" for what you made. A cross-link
 // remembers where it came from, so the page it opens has a "Back to …" pill (App.tsx BackPill).
 
 import { crossGo, openPage, pageOf, useOrigin } from "./hubs";
@@ -37,7 +37,7 @@ export function SeeAlso({ from }: { from: string }) {
   );
 }
 
-/** "Test in Play": the same button in the same place in every studio, and each studio's one way
+/** "Playtest": the same button in the same place in every studio, and each studio's one way
  *  to play: it runs what the studio registered (stores/studioPlay.ts: the map editor's Playtest,
  *  Weapon and Class Studio's Play it, Plugin Studio's Try it in my game…), so the game starts with
  *  what's open. Off, with the reason, while the studio has nothing open to play. */
@@ -65,7 +65,7 @@ export function TestInPlay({ tool }: { tool: string }) {
   );
 }
 
-/** Play's banners: a studio sent you here (Test in Play), or the mode or map picked is your own. */
+/** Play's banners: a studio sent you here (Playtest), or the mode or map picked is your own. */
 export function PlayCrossBanners({ ownMode, ownMap }: { ownMode?: { id: string; name: string } | null; ownMap?: string | null }) {
   const ask = useConfirm();
   const from = useOrigin((s) => s.from);

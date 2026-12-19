@@ -79,7 +79,7 @@ export default function MapEditor(_: ToolProps) {
     }
     return false;
   });
-  // the header's Test in Play: the bar's Playtest (beside Save) with a map open; off in the header without one
+  // the header's Playtest: the bar's Playtest (beside Save) with a map open; off in the header without one
   useRegisterStudioPlay("editor", showing ? { run: playtestNow, inPage: true } : { run: () => undefined, reason: tr("nav:crossLink.testInPlayNoMap") });
   useReportAddress("editor", showing ? `editor:${addressName(doc.name)}` : "editor");
   // P4 (P6's request): the open map's name in the breadcrumb, and a check before leaving with unsaved changes

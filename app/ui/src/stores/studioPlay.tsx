@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { create } from "zustand";
 
-// "Test in Play" (crossLinks.tsx): each studio's one way to play what's open in it. The studio
+// "Playtest" (crossLinks.tsx): each studio's one way to play what's open in it. The studio
 // page registers its action here while it's open (it closes over the page's own state), and the
 // header's button (and the focus bar's, where the header is hidden) runs it.
 //   run:    starts a game with the open item (the studio's own play: Playtest, Play it, Try it…)

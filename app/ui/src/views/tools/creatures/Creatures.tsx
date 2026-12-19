@@ -60,7 +60,7 @@ export default function Creatures() {
   const { working, run } = useBusy();
   const status = useQuery({ queryKey: ["tools", "creatures"], queryFn: ({ signal }) => creatureStatus(signal) });
   const live = useQuery({ queryKey: ["tools", "creatures", "live"], queryFn: ({ signal }) => liveStatus(signal), refetchOnWindowFocus: true, staleTime: 5_000 });
-  // (Test in Play starts a mode or map that uses the open type: the same list as "Used by")
+  // (Playtest starts a mode or map that uses the open type: the same list as "Used by")
   const users = useQuery({ queryKey: ["tools", "creatures", "used-by"], queryFn: ({ signal }) => usedBy(signal), staleTime: 30_000 });
   const leaveFor = useLeaveFor();
   const [tab, setTab] = useState<Tab>(useToolArg() === WAVES ? "waves" : "types");
@@ -264,7 +264,7 @@ export default function Creatures() {
         reset(r.status);
       }
     });
-  /** Test in Play (the header's button, this studio's one way to play): with creatures in the
+  /** Playtest (the header's button, this studio's one way to play): with creatures in the
    *  running game, saves what's left, applies it and puts one in front of you; otherwise starts a
    *  mode (or map) that uses it, saved first (the game restarts if it's open, after asking). */
   const playName = t?.name ?? inst?.name ?? placedType?.name ?? "";

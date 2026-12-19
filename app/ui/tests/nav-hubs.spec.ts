@@ -175,7 +175,7 @@ test("a single-page hub that's open (Career) takes only its row", async ({ page 
   expect(p!.y - (c!.y + c!.height)).toBeLessThan(12);
 });
 
-test("cross-links: Bots ↔ Bot people, Test in Play, Back to", async ({ page }) => {
+test("cross-links: Bots ↔ Bot people, Playtest, Back to", async ({ page }) => {
   await app(page, "bots");
   await page.getByRole("button", { name: /Who the bots are: Bot people/ }).click();
   await expect(side(page).getByRole("button", { name: "Bot people" })).toHaveAttribute("aria-current", "page");
@@ -188,9 +188,9 @@ test("cross-links: Bots ↔ Bot people, Test in Play, Back to", async ({ page })
   await expect(back).toHaveCount(0);
 });
 
-test("Play's banner after Test in Play says where you came from", async ({ page }) => {
+test("Play's banner after Playtest says where you came from", async ({ page }) => {
   await app(page, "play");
-  // (as Test in Play leaves it: the studio is where it came from)
+  // (as Playtest leaves it: the studio is where it came from)
   await page.evaluate(async () => {
     // (the module the app loaded: after an edit Vite serves it with a ?t= stamp)
     const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => /\/src\/hubs\.ts/.test(n)) ?? "/src/hubs.ts";

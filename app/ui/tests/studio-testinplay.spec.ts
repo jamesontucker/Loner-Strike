@@ -1,11 +1,11 @@
-// 2.0 UX: Test in Play is each studio's one way to play what's open (stores/studioPlay.tsx): off,
+// 2.0 UX: Playtest is each studio's one way to play what's open (stores/studioPlay.tsx): off,
 // with the reason, while nothing is open; run, it starts a game with what's open. The tools dev
 // server (docs/TOOLS-DEV.md) over the test game; starting the game itself is caught here.
 //   npx playwright test studio-testinplay
 import { expect, test, type Page } from "@playwright/test";
 
 const head = (page: Page) => page.locator(".tools-head");
-const button = (page: Page) => head(page).getByRole("button", { name: "Test in Play" });
+const button = (page: Page) => head(page).getByRole("button", { name: "Playtest" });
 async function open(page: Page, address: string) {
   await page.goto(`/tools-dev.html?open=${address}`);
   await expect(head(page)).toBeVisible({ timeout: 30_000 });
@@ -36,7 +36,7 @@ test("Creature Studio: starts a mode that uses the creature; with creatures in t
   await page.route("**/api/tools/creatures/live", (r) => r.fulfill({ json: { running: false } }));
   const sent = await launches(page);
   await open(page, "creatures");
-  // (the in-page Apply to game is folded into Test in Play)
+  // (the in-page Apply to game is folded into Playtest)
   await expect(page.getByRole("button", { name: /Apply to game/ })).toHaveCount(0);
   // Runner is in Last Stand's waves (its built-in round table when the test game's waves.ini has no [laststand])
   await page.locator(".cs-item", { hasText: "Runner" }).first().click();
@@ -67,10 +67,10 @@ test("Creature Studio: a type no mode or map uses says so", async ({ page }) => 
   await expect(head(page).locator(".test-in-play-wrap")).toHaveAttribute("title", /No mode or map uses turret yet/);
 });
 
-test("focus mode: the focus bar has Test in Play (the header is hidden there)", async ({ page }) => {
+test("focus mode: the focus bar has Playtest (the header is hidden there)", async ({ page }) => {
   await open(page, "creatures");
   await page.locator(".cs-item").first().click();
   await head(page).getByRole("button", { name: /Focus/ }).click();
   await expect(head(page)).toBeHidden();
-  await expect(page.locator(".tools-focus-bar").getByRole("button", { name: "Test in Play" })).toBeVisible();
+  await expect(page.locator(".tools-focus-bar").getByRole("button", { name: "Playtest" })).toBeVisible();
 });

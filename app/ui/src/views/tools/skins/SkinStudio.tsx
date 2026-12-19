@@ -707,7 +707,7 @@ export default function SkinStudio() {
     }
   };
 
-  /** Test in Play (the header's button): puts the skin on (saved first when changed), then starts
+  /** Playtest (the header's button): puts the skin on (saved first when changed), then starts
    *  the game on your last mode and map (restarted if it's open: skins load with the map) and puts
    *  that weapon in your hands when you spawn. A player model or hands skin just starts the game. */
   const testInPlay = async () => {

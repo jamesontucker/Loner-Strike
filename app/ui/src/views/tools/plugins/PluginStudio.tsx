@@ -647,7 +647,7 @@ export default function PluginStudio(_: ToolProps) {
         </section>
       </div>
       {!wq.isLoading && wq.error && <p className="ps-note"><Trans t={tx} k="suggestionsAndDocsArenT" vars={{ message: (wq.error as Error).message }} /></p>}
-      {/* Test in Play (the header's button, this studio's one way to play): compiles the open plugin,
+      {/* Playtest (the header's button, this studio's one way to play): compiles the open plugin,
           puts it in your game and restarts the map ("Try it in my game") */}
       <StudioPlayAction
         tool="plugins"

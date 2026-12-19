@@ -13,8 +13,8 @@ async function open(page: Page, studio: string, o: Parameters<typeof fakeStudios
   return sent;
 }
 const tab = (page: Page, name: string) => page.getByRole("tab", { name }).click();
-/** 2.0: the studio's one way to play is the header's Test in Play (it saves first) */
-const testInPlay = (page: Page) => page.locator(".tools-head").getByRole("button", { name: "Test in Play" });
+/** 2.0: the studio's one way to play is the header's Playtest (it saves first) */
+const testInPlay = (page: Page) => page.locator(".tools-head").getByRole("button", { name: "Playtest" });
 
 test("a first class from an empty studio: name it, put it in a mode of your own, play it", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
@@ -51,7 +51,7 @@ test("a first class from an empty studio: name it, put it in a mode of your own,
   await expect.poll(() => launched).toEqual([{ mode: "mymode", lang: "en" }]);
 });
 
-test("Test in Play saves, turns it on in the mode picked and starts the game, all in one", async ({ page }) => {
+test("Playtest saves, turns it on in the mode picked and starts the game, all in one", async ({ page }) => {
   const sent = await open(page, "classes", { classes: classStatus({ classes: [], installed: [] }) });
   await page.locator('[data-starter="scout"]').click();
   const launched: unknown[] = [];
@@ -63,7 +63,7 @@ test("Test in Play saves, turns it on in the mode picked and starts the game, al
   expect(sent.classModes[0]).toMatchObject({ mode: "classic", classes: [{ class: "my_scout", team: "any" }] });
 });
 
-test("Test in Play: the running game's class at once, or a restart once it's been changed", async ({ page }) => {
+test("Playtest: the running game's class at once, or a restart once it's been changed", async ({ page }) => {
   await open(page, "classes", { classes: classStatus({ classes: [cls("plain", { display: "Plain" })] }), live: { running: true, plugin: true, classes: ["plain"] } });
   const tried: unknown[] = [], launched: unknown[] = [];
   await page.route("**/api/tools/classes/try", (r) => (tried.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));
@@ -206,7 +206,7 @@ test("a weapon is off until it's added to a mode: several at once, fine-tuned, a
   await expect.poll(() => sent.weaponModes[sent.weaponModes.length - 1]).toMatchObject({ mode: "mymode", offers: [{ weapon: "medkit", give: "buy" }] });
 });
 
-test("a weapon's Test in Play is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
+test("a weapon's Playtest is the class's: saves, turns it on in the mode picked and starts the game", async ({ page }) => {
   // (the weapons' list is on the page in a window this wide)
   if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   const sent = await open(page, "weapons", { weapons: weaponStatus({ installed: [] }), live: { running: false } });
@@ -224,7 +224,7 @@ test("a weapon's Test in Play is the class's: saves, turns it on in the mode pic
   expect(sent.weaponModes[0]).toMatchObject({ mode: "classic", offers: [{ weapon: "pump", give: "buy" }] });
 });
 
-test("a weapon's Test in Play: in your hands at once, or a restart once it's been changed", async ({ page }) => {
+test("a weapon's Playtest: in your hands at once, or a restart once it's been changed", async ({ page }) => {
   await open(page, "weapons", { live: { running: true, plugin: true, weapons: ["rifle"] } });
   const given: unknown[] = [];
   await page.route("**/api/tools/weapons/give", (r) => (given.push(r.request().postDataJSON()), r.fulfill({ json: { ok: true } })));

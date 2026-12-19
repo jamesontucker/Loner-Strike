@@ -38,7 +38,7 @@ test("Creature Studio: one line beside the tabs, New type… opens Start from…
   // the tabs and the line share a row; the line is one line at 1440 and 1280
   const row = page.locator(".cs-head-row");
   await expect(row.getByRole("button", { name: "Creature types" })).toBeVisible();
-  await expect(row.locator(".cs-target")).toHaveText("Your creatures for Counter-Strike 1.6, on this computer. Test in Play applies them. How it works ↗");
+  await expect(row.locator(".cs-target")).toHaveText("Your creatures for Counter-Strike 1.6, on this computer. Playtest applies them. How it works ↗");
   for (const [w, h] of [[1440, 900], [1280, 800]]) {
     await page.setViewportSize({ width: w, height: h });
     const box = await row.boundingBox();

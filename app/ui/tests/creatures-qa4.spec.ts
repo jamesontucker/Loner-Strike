@@ -20,7 +20,7 @@ test("Creature Studio: target line, blank numbers, keyboard list, new-type dialo
   const problems: string[] = [];
   await open(page, problems);
   // what it edits: one line beside the tabs (the rest is in How it works)
-  await expect(page.locator(".cs-head-row .cs-target")).toContainText(/Your creatures for .*, on this computer\. Test in Play applies them\./);
+  await expect(page.locator(".cs-head-row .cs-target")).toContainText(/Your creatures for .*, on this computer\. Playtest applies them\./);
   await expect(page.locator(".cs-target a")).toHaveAttribute("href", /#creatures-how$/);
   // a talking character or a usable thing is made elsewhere: links to both, under the types list
   const hint = page.locator(".cs-list .cs-npc-hint");

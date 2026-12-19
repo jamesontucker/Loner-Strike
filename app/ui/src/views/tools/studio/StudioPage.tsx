@@ -707,7 +707,7 @@ function Studio({ maps }: ToolProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Test in Play: the toolbar's button (beside the map and bots it plays with) with a mode open;
+  // Playtest: the toolbar's button (beside the map and bots it plays with) with a mode open;
   // in the header, off, on the list of modes and for a weapon's logic (it plays in Weapon Studio)
   useRegisterStudioPlay(
     "studio",
