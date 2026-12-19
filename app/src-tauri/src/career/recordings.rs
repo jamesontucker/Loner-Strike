@@ -323,7 +323,17 @@ pub fn would_trim(c: &Career, dir: &std::path::Path, keep: u32, cap_mb: u64) -> 
 /// Returns how many went.
 pub fn release_career(c: &Career, dir: &std::path::Path, root: &std::path::Path) -> usize {
     let elsewhere = named_elsewhere(c, root);
-    let mut names = named(c);
+    // (its nights' and their coach notes', earlier calendars', the league's and world's, the kept ones)
+    let mut names: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    for o in c.nights.iter().filter_map(|n| n.result.as_ref()) {
+        names.extend(o.recording.iter().cloned());
+        names.extend(o.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
+    }
+    names.extend(past(c).iter().filter_map(|e| e["name"].as_str().map(String::from)));
+    names.extend(c.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
+    names.extend(super::regions::world_games(c).into_iter().filter_map(|(_, f)| f.recording));
+    names.extend(kept_others(c));
+    names.retain(|n| plain_name(n));
     let pre = prefix(c);
     names.extend(std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.file_name().to_string_lossy().to_string()).filter(|n| n.starts_with(&pre) && plain_name(n)));
     names.iter().filter(|n| release_known(dir, n, &elsewhere)).count()
