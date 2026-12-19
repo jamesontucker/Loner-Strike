@@ -2334,7 +2334,7 @@ public cmd_selftest()
 	// a Career night's line (night.rs: the clan tag first, sex= with the rest) at the usual 10%% women: a woman
 	// whose name says nothing is a woman, a man named like a woman ("Maria") a man; her aim is read too
 	new fZorb = fixed_index("Zorb"), fMaria = fixed_index("Maria")
-	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Maria", 10, fMaria) && decide_woman("Maria", 10), "a Career line \"[bH]Zorb|-|... sex=woman aim=70\" is read (not a heading); at 10% women she's a woman, [bH]Maria sex=man a man")
+	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Maria", 10, fMaria) && decide_woman("Maria", 10), "a Career line ^"[bH]Zorb|-|... sex=woman aim=70^" is read (not a heading); at 10% women she's a woman, [bH]Maria sex=man a man")
 	st_check(decide_woman("Old", 100, fOld) && !decide_woman("Old", 0, fOld) && decide_woman("Anna", 100) && !decide_woman("Anna", 0) && !decide_woman("Bad", 0) && sex_index("Old") < 0, "automatic: [names] and gm_women as before")
 	delete_file(path)
 
