@@ -88,14 +88,14 @@ new const HELP_PAGES[][][] =
 // scripts/help-pages-check.py.
 new const MODE_FAMILIES[][][] =
 {
-	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "ls_ammo_scarce", "br br_duo br_squads" }, { "ls_death_crates", "br br_duo br_squads" }, { "ls_squad_ff", "br_duo br_squads" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
 	{ "gm_zp_", "zombie zp5 ze" },
 	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
 	// version's modes would show a row that does nothing there)
 	{ "zp_spawn_delay", "zombie" }, { "zp_zombie_health_scale", "zombie" }, { "zp_zombie_speed_scale", "zombie" }, { "zp_zombie_first_hp_multiplier", "zp5" }, { "zp_zombie_first_hp", "zombie" }, { "zp_human_speed", "zombie" }, { "zp_nvg_give", "zombie" }, { "zp_human_health", "zombie" }, { "zp_nem_enabled", "zombie" }, { "zp_surv_enabled", "zombie" }, { "zp_sniper_chance", "zp5" }, { "zp_assassin_enable", "zp5" }, { "zp_lighting", "zombie zp5" },
 	{ "zp_gamemode_delay", "zp5 ze" }, { "zp_respawn_delay", "zp5" }, { "zp_leap_zombies", "zombie" }, { "zp_leap_zombie", "zp5" }, { "zp_ammop_", "zp5 ze" }, { "zp_buy_custom_time", "zp5 ze" }, { "zp_nvision_zombie", "zp5 ze" }, { "zp_human_armor_default", "zp5 ze" }, { "zp_grenade_frost_duration", "zp5 ze" }, { "zp_remove_doors", "zombie zp5" }, { "zp_knockback", "zombie" }, { "zp_delay", "zombie" }, { "zp_extra_items", "zombie" }, { "zp_zombie_classes", "zombie" }, { "zp_human_last_extrahp", "zombie" }, { "zp_zombie_armor", "zombie" }, { "zp_human_damage_reward", "zombie" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
-	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
+	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_bleed", "br_duo br_squads" }, { "br_lobby", "br_duo br_squads" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
 	{ "bb_", "basebuilder" }, { "gm_botbuild", "basebuilder" }, { "sj_", "soccerjam" }, { "fn_", "deathrace" }, { "deathrace_", "deathrace" }
 }
 
@@ -284,10 +284,20 @@ new const SETTINGS[][SettingData] =
 	{ "lst_drops", "Supply drops", "0 1 2 3", "Off|Every wave|Every 2 waves|Every 3 waves", CAT_MATCH, SC_MODE, "" },
 	{ "lst_shop_scale", "Shop prices", "0.5 1 1.5 2", "Half|Normal|1.5x|Double", CAT_MATCH, SC_MODE, "" },
 	{ "lst_alive_max", "Enemies at once", "0 24 48 96", "Auto|24|48|96", CAT_MATCH, SC_MODE, "" },
+	{ "lst_wait_human", "Bots-only stands", "1 0", "Wait for a person|Bots play anyway", CAT_MATCH, SC_MODE, "" },
 	{ "br_squad",              "Squads",              "1 2 4",                     "Solo|Duos|Squads of 4",                 CAT_MATCH, SC_MODE, "" },
 	{ "br_start",              "Start with",          "knife knife+glock18",       "Knife|Knife and a pistol",              CAT_MATCH, SC_MODE, "" },
 	{ "br_drop",               "Loot-up time",        "10 15 20 40",               "10s|15s|20s|40s",                           CAT_MATCH, SC_MODE, "" },
 	{ "br_zone_start",         "Zone starts after",   "20 30 40 90",               "20s|30s|40s|90s",                           CAT_MATCH, SC_MODE, "" },
+	{ "br_zone_first_wait", "First zone shrink", "30 45 60 90", "30s|45s|60s|90s", CAT_MATCH, SC_MODE, "" },
+	{ "br_drops", "Supply drops", "0 1 3 5", "None|1|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "br_dropin", "Start", "1 0", "Drop in from the sky|On the ground", CAT_MATCH, SC_MODE, "" },
+	{ "ls_ammo_scarce", "Ammo", "1 0", "Scarce|Normal", CAT_MATCH, SC_MODE, "" },
+	{ "ls_death_crates", "Death crates", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "br_wait_human", "Bots-only games", "1 0", "Wait for a person|Bots play anyway", CAT_MATCH, SC_MODE, "" },
+	{ "br_lobby", "Squad lobby", "0 15 30 60", "None|15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "br_bleed", "Bleed-out time", "0 30 45 60", "No knock-downs|30s|45s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "ls_squad_ff", "Squad friendly fire", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "lst_overrun",           "Base overrun after",  "10 15 25 0",                "10s|15s|25s|Never",                      CAT_MATCH, SC_MODE, "" },
 	{ "lst_last_chance",       "Bots' last chance",   "15 30 60 0",                "15s|30s|60s|Bots carry on alone",       CAT_MATCH, SC_MODE, "" },
 	{ "lst_lives",             "Nightmare lives",     "3 5 10",                    "3|5|10",                                CAT_MATCH, SC_MODE, "" },

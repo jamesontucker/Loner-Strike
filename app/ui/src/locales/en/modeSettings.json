@@ -1078,6 +1078,13 @@
       "3": "96"
     }
   },
+  "lst_wait_human": {
+    "name": "Bots-only stands",
+    "options": {
+      "0": "Wait for a person",
+      "1": "Bots play anyway"
+    }
+  },
   "br_squad": {
     "name": "Squads",
     "options": {
@@ -1109,6 +1116,77 @@
       "1": "30s",
       "2": "40s",
       "3": "90s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "First zone shrink",
+    "options": {
+      "0": "30s",
+      "1": "45s",
+      "2": "60s",
+      "3": "90s"
+    }
+  },
+  "br_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "None",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Start",
+    "options": {
+      "0": "Drop in from the sky",
+      "1": "On the ground"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Ammo",
+    "options": {
+      "0": "Scarce",
+      "1": "Normal"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Death crates",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "br_wait_human": {
+    "name": "Bots-only games",
+    "options": {
+      "0": "Wait for a person",
+      "1": "Bots play anyway"
+    }
+  },
+  "br_lobby": {
+    "name": "Squad lobby",
+    "options": {
+      "0": "None",
+      "1": "15s",
+      "2": "30s",
+      "3": "60s"
+    }
+  },
+  "br_bleed": {
+    "name": "Bleed-out time",
+    "options": {
+      "0": "No knock-downs",
+      "1": "30s",
+      "2": "45s",
+      "3": "60s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Squad friendly fire",
+    "options": {
+      "0": "Off",
+      "1": "On"
     }
   },
   "lst_overrun": {

@@ -65,7 +65,7 @@ def main() -> int:
     consts = {n: re.findall(r'"([a-z0-9_]+)"', v) for n, v in re.findall(r'const (GG|DM|BR) = \[([^\]]*)\]', tsx)}
     fam_tsx = tsx.split("const FAMILIES", 1)[-1].split("];", 1)[0]
     app_fam = {}
-    for p, v in re.findall(r'\["([A-Za-z0-9_]+)", (GG|DM|\[[^\]]*\])\]', fam_tsx):
+    for p, v in re.findall(r'\["([A-Za-z0-9_]+)", (GG|DM|BR|\[[^\]]*\])\]', fam_tsx):
         app_fam[p] = sorted(consts[v] if v in consts else re.findall(r'"([a-z0-9_]+)"', v))
     if game_fam != app_fam:
         for p in sorted(set(game_fam) | set(app_fam)):
