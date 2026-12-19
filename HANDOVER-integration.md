@@ -35,6 +35,14 @@ Chromium + WebKit (tests/overlay.config.ts). Still to do (coordinator): a real W
 ## Queued for install 4: rehlds-ls11-120 **1b8ed12f3** (on feat14 b2ffc09ef): foundation.rs REHLDS -> 3.15.0.896-ls11 (GitHub release zip
 + dl.lonerstrike.com, sha256 9ba40c48...fd2 checked on both; ls10 stays on the mirror), new LINUX_FOUNDATIONS entry 741d8ce29ba40c4829745559, the
 c7-c10 ls10 entry kept for put-backs. Its gates: the_current_linux_foundation_is_known and the ignored pinned_rehlds_downloads_with_both_engines.
+## **Install 3 INSTALLED 2026-12-19 14:51-15:0x** (owner's PC): **install-r59c 1598c05d5** (install-r59 + r59tests 23f552207 + alive-count
+a48b55a14 + cb739b640 live_fail one-left check + the botchat fixtures), exe **B6360FAC9A66** (pkg17), brain r11b A267B5E141D0 unchanged in
+cstrike, czero and the tester; tester restarted, 40/40 plugins; voice programs transcribe; Careers 46 files identical; Jurassic sounds in the game
+(the tester has no ze_jurassicpark4 bsp: srvmaps-120, install 4). Gates: A cargo 2481 + 5 known, MCP 0, regzez clean, Practice as install 2;
+B Chromium green, WebKit configs green, editor 163/0 (WebKit: play-wk test 372 harness hang -> wktest-120; career-hint known; skin-recolor network
+flake); C nights/co-op/bench/inferno 0, Coach 0 on rerun (run 1: T side stalled, after-install queue); D alive: plugins 152/0 fail, selftest
+1484/0, botchat/feel/fixtures cargo, botchat/bot-unsaved specs, voice gate g14 none silent. Rollback **F:\ls-dev\rollback-c13j.ps1**.
+Owner notes: ZE zombie speed 320 (+20 humans) by default: humans escape less until install 4's brain line.
 ## Install 3 (integration, 2026-12-19 11:40-): merged into feat14 (--no-ff): career-nights 1e47fae2f, webkit-r2 59f52002b, voice-share
 ef0625398, career-ia 68c61bfb2 (conflicts: export/transfer texts kept feat14's - the scrapbook/recordings/site go with the file now, bundle.rs;
 Team.tsx keeps LooksButton, drops StatsExport), hobbies 6e2ea7d9e, timeout-ui 0fa351fad, sugdead 3b2023de8 (conflict: N-08 TAC_NO_PLAN and
