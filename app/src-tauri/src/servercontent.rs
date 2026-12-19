@@ -175,7 +175,10 @@ pub fn add(game_dir: &Path, section: &str, mod_id: i64, info: &Value, files: &[P
     }
     let mut placed = Vec::new();
     for (src, rel) in &copies {
-        let dest = game_dir.join(rel);
+        let Some(safe) = crate::sys::game_asset_rel(rel) else {
+            return Err(crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", rel).arg("reason", "not a game file's path").en());
+        };
+        let dest = game_dir.join(safe);
         if let Some(d) = dest.parent() {
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
@@ -202,9 +205,10 @@ pub fn remove(game_dir: &Path, section: &str, mod_id: i64) -> Result<Vec<String>
     let files: Vec<String> = item["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str().map(String::from)).collect();
     for rel in &files {
         // only what this list put there: under models/ls/ or models/player/ls…
-        if (rel.starts_with("models/ls/") || rel.starts_with("models/player/ls")) && !rel.contains("..") {
-            let _ = std::fs::remove_file(game_dir.join(rel));
-            if let Some(d) = game_dir.join(rel).parent() {
+        let Some(safe) = crate::sys::game_asset_rel(rel) else { continue };
+        if rel.starts_with("models/ls/") || rel.starts_with("models/player/ls") {
+            let _ = std::fs::remove_file(game_dir.join(safe));
+            if let Some(d) = game_dir.join(safe).parent() {
                 let _ = std::fs::remove_dir(d);
             }
         }
@@ -245,10 +249,13 @@ pub fn drop_stale(dir: &Path, v: &mut Value) {
     // (a stock Half-Life file, like models/player/barney, is in the base game's valve folder)
     let valve = dir.parent().map(|h| h.join("valve"));
     let stale = |it: &Value| -> bool {
+        // (a sound is written as under sound/; only a plain game-relative path is looked at: never an
+        // absolute, drive or UNC path the file could name)
         let file = it["file"].as_str().unwrap_or("");
-        if !file.is_empty() && !file.contains("..") {
-            let here = dir.join(file);
-            let there = if here.is_file() { Some(here) } else { valve.as_ref().map(|d| d.join(file)).filter(|p| p.is_file()) };
+        let file = if it["kind"] == "sound" { format!("sound/{file}") } else { file.to_string() };
+        if let Some(rel) = crate::sys::game_asset_rel(&file) {
+            let here = dir.join(rel);
+            let there = if here.is_file() { Some(here) } else { valve.as_ref().map(|d| d.join(rel)).filter(|p| p.is_file()) };
             match there {
                 None => return true,
                 Some(p) if after(p) => return true,
@@ -457,6 +464,22 @@ mod tests {
         remove(&game, "skins", 9).unwrap();
         assert!(!game.join("models/ls/ls9/v_awp.mdl").exists());
         assert!(load(&game).is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_plain_game_paths_are_joined() {
+        for bad in ["C:\\x", "C:/x", "c:x", "\\\\host\\share\\x.mdl", "//host/share/x.mdl", "/etc/x", "models/../../x", "models/./x.mdl", "models\\player\\x.mdl", "", "x.mdl", "addons/amxmodx/configs/x.ini", "models/x.mdl:stream"] {
+            assert!(crate::sys::game_asset_rel(bad).is_none(), "{bad}");
+        }
+        for good in ["models/player/x/x.mdl", "sound/ls/x.wav", "sprites/x.spr", "Models/x.mdl"] {
+            assert_eq!(crate::sys::game_asset_rel(good), Some(Path::new(good)), "{good}");
+        }
+        // a left_out entry naming another place isn't looked at (kept, not "gone")
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "leftout-bad-").unwrap();
+        let mut v = json!({"time": 1, "left_out": [{"for": "an effect", "kind": "model", "file": "\\\\host\\share\\x.mdl", "why": "broken"}, {"for": "an effect", "kind": "model", "file": "C:\\x.mdl", "why": "broken"}]});
+        drop_stale(&dir.join("cstrike"), &mut v);
+        assert_eq!(v["left_out"].as_array().unwrap().len(), 2);
         let _ = std::fs::remove_dir_all(&dir);
     }
 
