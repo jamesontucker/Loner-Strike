@@ -228,7 +228,8 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   // (one line at the overlay's own width: nothing wraps or runs out)
   expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
   const closes = () => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { on?: boolean }).on === false).length;
-  // the pin: pressed, the bar says Pinned (and still fits on one line); pressed again, unpinned
+  // the pin: pressed, the bar says Pinned (and still fits on one line); pressed again (Unpin), it
+  // closes (overlay.rs set_pin: back to the game, hidden)
   const pin = bar.getByRole("button", { name: "Pin the overlay over the game" });
   await pin.click();
   await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { pin?: boolean }).pin === true).length).toBe(1);
@@ -237,6 +238,7 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   await expect(bar).toContainText("Pinned");
   expect(await bar.evaluate((b) => b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height <= 34)).toBe(true);
   await shot(page, "window-pinned");
+  await expect(unpin).toHaveAttribute("title", "Unpin: the overlay closes, and you're back in the game");
   await unpin.click();
   await expect(pin).toHaveAttribute("aria-pressed", "false");
   await expect.poll(() => posts.filter(([p, b]) => p === "/api/app/overlay" && (b as { pin?: boolean }).pin === false).length).toBe(1);

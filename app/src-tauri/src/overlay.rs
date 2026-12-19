@@ -54,8 +54,8 @@
 //!   GET /api/app/overlay    {open, pinned}
 //! - **Pinned** (the bar's pin, for this run of the app): back in the game (Back to game, its key or
 //!   Esc in it, a click in the game, Alt-Tab) it stays showing over the game, the clicks going
-//!   through it (Windows, a Mac, Linux on X11) and the keys to the game; the key from the game or
-//!   Alt+F4 closes it, and it opens clickable again.
+//!   through it (Windows, a Mac, Linux on X11) and the keys to the game; the key from the game makes
+//!   it clickable at once (the focus and the mouse to it), and Alt+F4 or Unpin close it.
 //!   GET/POST /api/app/overlay/settings  {borderless, menu, key_on, key, told_fullscreen}; the GET
 //!   also says the keys that can be picked, a key already used in the game (conflict) and whether
 //!   the game looks to be in true fullscreen
@@ -105,7 +105,8 @@ pub static STARTED_BORDERLESS: AtomicBool = AtomicBool::new(false);
 /// When it was last shown (a focus change just after is the opening itself, not the player)
 static SHOWN_AT: Mutex<Option<std::time::Instant>> = Mutex::new(None);
 /// Pinned (its bar's pin, for this run of the app): back in the game it stays showing over it, the
-/// clicks and keys going to the game, until it's closed (the key from the game, Alt+F4) or unpinned
+/// clicks and keys going to the game; the key from the game makes it clickable at once, and only
+/// Alt+F4 or Unpin close it
 static PINNED: AtomicBool = AtomicBool::new(false);
 
 pub fn pinned() -> bool {
@@ -113,7 +114,8 @@ pub fn pinned() -> bool {
 }
 
 /// How it closes: back to the game (Back to game, its key or Esc in it: pinned, it stays showing
-/// over the game), or hidden whatever the pin (the key from the game, Alt+F4, the app's button)
+/// over the game), or hidden whatever the pin (Alt+F4, Unpin; unpinned, the key from the game and
+/// the app's button)
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Close {
     ToGame,
@@ -129,22 +131,24 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
     }
 }
 
-/// The other way round, from the game (its key) or the app's button: a shown one (pinned too) hides
+/// The other way round, from the game (its key) or the app's button: a shown one hides, but a
+/// pinned one showing over the game becomes clickable (the focus and the mouse to it)
 pub fn toggle(app: &tauri::AppHandle) -> Result<bool, String> {
-    if is_open(app) {
+    if is_open(app) && !pinned() {
         close(app, Close::Hide)
     } else {
         open(app)
     }
 }
 
-/// Pins or unpins it. Pinning goes back to the game, the overlay staying over it.
+/// Pins it (back to the game, the overlay staying over it) or unpins it (it closes: back to the game,
+/// hidden)
 pub fn set_pin(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
     PINNED.store(on, Ordering::SeqCst);
-    if on && is_open(app) {
-        return close(app, Close::ToGame);
+    if !is_open(app) {
+        return Ok(false);
     }
-    Ok(is_open(app))
+    close(app, if on { Close::ToGame } else { Close::Hide })
 }
 
 /// Back to the game: the game gets the focus first, then it hides; pinned (and closed back to the
@@ -171,15 +175,17 @@ pub fn close(app: &tauri::AppHandle, how: Close) -> Result<bool, String> {
 /// Opens it with the focus (or brings it forward, clickable again when it was pinned over the game)
 fn open(app: &tauri::AppHandle) -> Result<bool, String> {
     if let Some(w) = app.get_webview_window(LABEL) {
-        let was_shown = w.is_visible().unwrap_or(false);
-        if !was_shown {
+        // (shown but without the focus: pinned over the game, now made clickable; the game is the
+        // window to give the focus back to, as for one opened from hidden)
+        let taking = !w.is_visible().unwrap_or(false) || !w.is_focused().unwrap_or(false);
+        if taking {
             remember_front();
         }
         let _ = w.set_ignore_cursor_events(false);
         let _ = w.show();
         let _ = w.set_always_on_top(true);
         let _ = w.set_focus();
-        if !was_shown {
+        if taking {
             shown_now();
             if from_game() {
                 cursor_onto(&w);
