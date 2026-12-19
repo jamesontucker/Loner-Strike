@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = Միացված|Անջատված
 GMS_KZ_HOOK_PRIZE = Կեռիկ ավարտելուց հետո
 GMS_KZ_HOOK_PRIZE_V = Միացված|Անջատված
 GMS_DEATHRUN_LIFESYSTEM = Լրացուցիչ կյանքեր
-GMS_DEATHRUN_LIFESYSTEM_V = Չկա|Մեկ|Երկու
 GMS_LST_WAVES = Ալիքներ
 GMS_LST_WAVES_V = 5|10|15|Անվերջ
 GMS_LST_DIFFICULTY = Ալիքների բարդություն

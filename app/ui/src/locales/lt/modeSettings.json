@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Papildomos gyvybės",
-    "options": {
-      "0": "Nėra",
-      "1": "Viena",
-      "2": "Dvi"
-    }
+    "name": "Papildomos gyvybės"
   },
   "lst_waves": {
     "name": "Bangos",

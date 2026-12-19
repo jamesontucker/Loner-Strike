@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Uklj.|Isklj.
 GMS_KZ_HOOK_PRIZE = Kuka posle cilja
 GMS_KZ_HOOK_PRIZE_V = Uklj.|Isklj.
 GMS_DEATHRUN_LIFESYSTEM = Dodatni životi
-GMS_DEATHRUN_LIFESYSTEM_V = Bez|Jedan|Dva
 GMS_LST_WAVES = Talasi
 GMS_LST_WAVES_V = 5|10|15|Beskonačno
 GMS_LST_DIFFICULTY = Težina talasa

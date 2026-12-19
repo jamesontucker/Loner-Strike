@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vite extra",
-    "options": {
-      "0": "Nessuna",
-      "1": "Una",
-      "2": "Due"
-    }
+    "name": "Vite extra"
   },
   "lst_waves": {
     "name": "Ondate",

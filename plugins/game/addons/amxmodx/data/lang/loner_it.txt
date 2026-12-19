@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Attivo|Disattivo
 GMS_KZ_HOOK_PRIZE = Rampino dopo l'arrivo
 GMS_KZ_HOOK_PRIZE_V = Attivo|Disattivo
 GMS_DEATHRUN_LIFESYSTEM = Vite extra
-GMS_DEATHRUN_LIFESYSTEM_V = Nessuna|Una|Due
 GMS_LST_WAVES = Ondate
 GMS_LST_WAVES_V = 5|10|15|Infinite
 GMS_LST_DIFFICULTY = Difficoltà delle ondate

@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = เปิด|ปิด
 GMS_KZ_HOOK_PRIZE = ได้ตะขอหลังเข้าเส้นชัย
 GMS_KZ_HOOK_PRIZE_V = เปิด|ปิด
 GMS_DEATHRUN_LIFESYSTEM = ชีวิตพิเศษ
-GMS_DEATHRUN_LIFESYSTEM_V = ไม่มี|หนึ่ง|สอง
 GMS_LST_WAVES = จำนวนเวฟ
 GMS_LST_WAVES_V = 5|10|15|ไม่มีที่สิ้นสุด
 GMS_LST_DIFFICULTY = ความยากของเวฟ

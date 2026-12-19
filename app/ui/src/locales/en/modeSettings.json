@@ -764,9 +764,9 @@
   "deathrun_lifesystem": {
     "name": "Extra lives",
     "options": {
-      "0": "None",
-      "1": "One",
-      "2": "Two"
+      "0": "Off",
+      "1": "Earned by kills",
+      "2": "Kills and T wins"
     }
   },
   "lst_waves": {

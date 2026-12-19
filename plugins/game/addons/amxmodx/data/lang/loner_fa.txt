@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = روشن|خاموش
 GMS_KZ_HOOK_PRIZE = قلاب بعد از رسیدن به پایان
 GMS_KZ_HOOK_PRIZE_V = روشن|خاموش
 GMS_DEATHRUN_LIFESYSTEM = زندگی اضافه
-GMS_DEATHRUN_LIFESYSTEM_V = هیچ|یکی|دوتا
 GMS_LST_WAVES = موج‌ها
 GMS_LST_WAVES_V = 5|10|15|بی‌پایان
 GMS_LST_DIFFICULTY = سختی موج‌ها

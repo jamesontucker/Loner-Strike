@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extraleben",
-    "options": {
-      "0": "Keine",
-      "1": "Eins",
-      "2": "Zwei"
-    }
+    "name": "Extraleben"
   },
   "lst_waves": {
     "name": "Wellen",

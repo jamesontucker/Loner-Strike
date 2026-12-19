@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = On|Off
 GMS_KZ_HOOK_PRIZE = Hook kapag tapos na
 GMS_KZ_HOOK_PRIZE_V = On|Off
 GMS_DEATHRUN_LIFESYSTEM = Dagdag na buhay
-GMS_DEATHRUN_LIFESYSTEM_V = Wala|Isa|Dalawa
 GMS_LST_WAVES = Mga wave
 GMS_LST_WAVES_V = 5|10|15|Walang katapusan
 GMS_LST_DIFFICULTY = Hirap ng wave

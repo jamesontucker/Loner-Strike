@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Activé|Désactivé
 GMS_KZ_HOOK_PRIZE = Grappin après l'arrivée
 GMS_KZ_HOOK_PRIZE_V = Activé|Désactivé
 GMS_DEATHRUN_LIFESYSTEM = Vies en plus
-GMS_DEATHRUN_LIFESYSTEM_V = Aucune|Une|Deux
 GMS_LST_WAVES = Vagues
 GMS_LST_WAVES_V = 5|10|15|Infini
 GMS_LST_DIFFICULTY = Difficulté des vagues

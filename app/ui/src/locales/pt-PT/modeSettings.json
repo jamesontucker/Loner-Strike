@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vidas extra",
-    "options": {
-      "0": "Nenhuma",
-      "1": "Uma",
-      "2": "Duas"
-    }
+    "name": "Vidas extra"
   },
   "lst_waves": {
     "name": "Vagas",

@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Lisäelämät",
-    "options": {
-      "0": "Ei yhtään",
-      "1": "Yksi",
-      "2": "Kaksi"
-    }
+    "name": "Lisäelämät"
   },
   "lst_waves": {
     "name": "Aallot",

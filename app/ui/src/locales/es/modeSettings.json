@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vidas extra",
-    "options": {
-      "0": "Ninguna",
-      "1": "Una",
-      "2": "Dos"
-    }
+    "name": "Vidas extra"
   },
   "lst_waves": {
     "name": "Oleadas",

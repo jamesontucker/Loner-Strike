@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Zap.|Vyp.
 GMS_KZ_HOOK_PRIZE = Hák po dokončení
 GMS_KZ_HOOK_PRIZE_V = Zap.|Vyp.
 GMS_DEATHRUN_LIFESYSTEM = Životy navyše
-GMS_DEATHRUN_LIFESYSTEM_V = Žiadne|Jeden|Dva
 GMS_LST_WAVES = Vlny
 GMS_LST_WAVES_V = 5|10|15|Nekonečné
 GMS_LST_DIFFICULTY = Obtiažnosť vĺn

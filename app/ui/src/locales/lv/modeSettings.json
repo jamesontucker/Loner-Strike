@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Papildu dzīvības",
-    "options": {
-      "0": "Nav",
-      "1": "Viena",
-      "2": "Divas"
-    }
+    "name": "Papildu dzīvības"
   },
   "lst_waves": {
     "name": "Viļņi",

@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Асаалттай|Унтраалттай
 GMS_KZ_HOOK_PRIZE = Дуусгасны дараа дэгээ
 GMS_KZ_HOOK_PRIZE_V = Асаалттай|Унтраалттай
 GMS_DEATHRUN_LIFESYSTEM = Нэмэлт амь
-GMS_DEATHRUN_LIFESYSTEM_V = Байхгүй|Нэг|Хоёр
 GMS_LST_WAVES = Долгион
 GMS_LST_WAVES_V = 5|10|15|Төгсгөлгүй
 GMS_LST_DIFFICULTY = Долгионы хүндрэл

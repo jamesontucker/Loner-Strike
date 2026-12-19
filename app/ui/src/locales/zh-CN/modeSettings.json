@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "额外生命",
-    "options": {
-      "0": "无",
-      "1": "一条",
-      "2": "两条"
-    }
+    "name": "额外生命"
   },
   "lst_waves": {
     "name": "波数",

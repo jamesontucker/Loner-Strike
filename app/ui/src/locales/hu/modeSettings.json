@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extra életek",
-    "options": {
-      "0": "Nincs",
-      "1": "Egy",
-      "2": "Kettő"
-    }
+    "name": "Extra életek"
   },
   "lst_waves": {
     "name": "Hullámok",

@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Вкл.|Изкл.
 GMS_KZ_HOOK_PRIZE = Кука след финал
 GMS_KZ_HOOK_PRIZE_V = Вкл.|Изкл.
 GMS_DEATHRUN_LIFESYSTEM = Допълнителни животи
-GMS_DEATHRUN_LIFESYSTEM_V = Без|Един|Два
 GMS_LST_WAVES = Вълни
 GMS_LST_WAVES_V = 5|10|15|Безкрайно
 GMS_LST_DIFFICULTY = Трудност на вълните

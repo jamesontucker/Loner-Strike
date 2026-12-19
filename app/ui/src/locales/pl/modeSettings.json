@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Dodatkowe życia",
-    "options": {
-      "0": "Brak",
-      "1": "Jedno",
-      "2": "Dwa"
-    }
+    "name": "Dodatkowe życia"
   },
   "lst_waves": {
     "name": "Fale",

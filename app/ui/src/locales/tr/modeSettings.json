@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Ekstra can",
-    "options": {
-      "0": "Yok",
-      "1": "Bir",
-      "2": "İki"
-    }
+    "name": "Ekstra can"
   },
   "lst_waves": {
     "name": "Dalgalar",

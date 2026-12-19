@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Qo‘shimcha jonlar",
-    "options": {
-      "0": "Yo‘q",
-      "1": "Bitta",
-      "2": "Ikkita"
-    }
+    "name": "Qo‘shimcha jonlar"
   },
   "lst_waves": {
     "name": "To‘lqinlar",

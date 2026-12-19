@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = चालू|बंद
 GMS_KZ_HOOK_PRIZE = फ़िनिश के बाद हुक
 GMS_KZ_HOOK_PRIZE_V = चालू|बंद
 GMS_DEATHRUN_LIFESYSTEM = एक्स्ट्रा लाइफ़
-GMS_DEATHRUN_LIFESYSTEM_V = कोई नहीं|एक|दो
 GMS_LST_WAVES = वेव
 GMS_LST_WAVES_V = 5|10|15|अनलिमिटेड
 GMS_LST_DIFFICULTY = वेव की डिफ़िकल्टी

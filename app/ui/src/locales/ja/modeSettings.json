@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "残機追加",
-    "options": {
-      "0": "なし",
-      "1": "1",
-      "2": "2"
-    }
+    "name": "残機追加"
   },
   "lst_waves": {
     "name": "ウェーブ数",

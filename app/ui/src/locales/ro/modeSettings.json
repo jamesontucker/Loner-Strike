@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vieți în plus",
-    "options": {
-      "0": "Niciuna",
-      "1": "Una",
-      "2": "Două"
-    }
+    "name": "Vieți în plus"
   },
   "lst_waves": {
     "name": "Valuri",

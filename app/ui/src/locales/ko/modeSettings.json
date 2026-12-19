@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "추가 목숨",
-    "options": {
-      "0": "없음",
-      "1": "1개",
-      "2": "2개"
-    }
+    "name": "추가 목숨"
   },
   "lst_waves": {
     "name": "웨이브",

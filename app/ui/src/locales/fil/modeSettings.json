@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Dagdag na buhay",
-    "options": {
-      "0": "Wala",
-      "1": "Isa",
-      "2": "Dalawa"
-    }
+    "name": "Dagdag na buhay"
   },
   "lst_waves": {
     "name": "Mga wave",

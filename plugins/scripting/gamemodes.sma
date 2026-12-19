@@ -244,7 +244,7 @@ new const SETTINGS[][SettingData] =
 	{ "PBR_Deathmatch",        "Paintball respawn",   "0 1",                       "Elimination|Respawn after 3s",          CAT_MATCH, SC_MODE, "" },
 	{ "pbmoves_enabled",       "Sprint (right-click)", "1 0",                       "On Off",                                CAT_MATCH, SC_MODE, "" },
 	{ "kz_hook_prize",         "Hook after finishing", "1 0",                       "On Off",                                CAT_MATCH, SC_MODE, "" },
-	{ "deathrun_lifesystem",   "Extra lives",         "0 1 2",                     "None|One|Two",                          CAT_MATCH, SC_MODE, "" },
+	{ "deathrun_lifesystem",   "Extra lives",         "0 1 2",                     "Off|Earned by kills|Kills and T wins",                          CAT_MATCH, SC_MODE, "" },
 	{ "lst_waves",             "Waves",               "5 10 15 0",                 "5|10|15|Endless",                       CAT_MATCH, SC_MODE, "" },
 	{ "lst_difficulty",        "Wave difficulty",     "0 1 2 3",                   "Easy|Normal|Hard|Nightmare",            CAT_MATCH, SC_MODE, "" },
 	{ "lst_revive",            "Revive time",         "0 15 30 60",                "Off|15s|30s|60s",                       CAT_MATCH, SC_MODE, "" },

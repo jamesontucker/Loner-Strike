@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Životy navíc",
-    "options": {
-      "0": "Žádné",
-      "1": "Jeden",
-      "2": "Dva"
-    }
+    "name": "Životy navíc"
   },
   "lst_waves": {
     "name": "Vlny",

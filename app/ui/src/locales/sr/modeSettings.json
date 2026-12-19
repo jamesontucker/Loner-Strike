@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Dodatni životi",
-    "options": {
-      "0": "Bez",
-      "1": "Jedan",
-      "2": "Dva"
-    }
+    "name": "Dodatni životi"
   },
   "lst_waves": {
     "name": "Talasi",

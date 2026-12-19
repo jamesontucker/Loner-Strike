@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Қосулы|Өшірулі
 GMS_KZ_HOOK_PRIZE = Аяқтаған соң ілмек
 GMS_KZ_HOOK_PRIZE_V = Қосулы|Өшірулі
 GMS_DEATHRUN_LIFESYSTEM = Қосымша өмірлер
-GMS_DEATHRUN_LIFESYSTEM_V = Жоқ|Бір|Екі
 GMS_LST_WAVES = Толқындар
 GMS_LST_WAVES_V = 5|10|15|Шексіз
 GMS_LST_DIFFICULTY = Толқын қиындығы

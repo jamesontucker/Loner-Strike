@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extraliv",
-    "options": {
-      "0": "Inga",
-      "1": "Ett",
-      "2": "Två"
-    }
+    "name": "Extraliv"
   },
   "lst_waves": {
     "name": "Vågor",

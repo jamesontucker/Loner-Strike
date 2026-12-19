@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vies en plus",
-    "options": {
-      "0": "Aucune",
-      "1": "Une",
-      "2": "Deux"
-    }
+    "name": "Vies en plus"
   },
   "lst_waves": {
     "name": "Vagues",

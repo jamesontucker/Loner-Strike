@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extra levens",
-    "options": {
-      "0": "Geen",
-      "1": "Eén",
-      "2": "Twee"
-    }
+    "name": "Extra levens"
   },
   "lst_waves": {
     "name": "Golven",

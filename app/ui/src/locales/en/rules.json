@@ -69,6 +69,7 @@
     "mp_forcerespawn": "Everyone, bots too, comes back this long after dying instead of waiting for the next round. Pair it with Spawn protection",
     "gmdm_random_spawns": "Random spreads spawns over the whole map, from the bots' map knowledge. On a map the bots are still learning, team spawns are used until they finish, then random ones take over",
     "gg_dm_spawn_random": "Random spreads spawns over the whole map, from the bots' map knowledge. On a map the bots are still learning, team spawns are used until they finish, then random ones take over",
+    "deathrun_lifesystem": "No one starts with a spare life: a runner earns one for each kill (the trap terrorist, or a runner gone over), and comes back with it 3 s after dying while another runner is alive. With T wins, the terrorist also earns one each round the runners lose",
     "gm_ze_zombie_speed": "How fast every zombie runs. Humans run 221 to 250 with a gun, so at 320 zombies catch anyone who stops",
     "gm_ze_human_speed_bonus": "Added to the speed of whatever gun a human holds: at +20 a knife's 250 becomes 270",
     "gm_ze_first_health": "The zombies picked when the infection starts. Never less than the other zombies' health: with 10000 zombies, twice is 20000",

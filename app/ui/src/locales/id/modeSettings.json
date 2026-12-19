@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Nyawa tambahan",
-    "options": {
-      "0": "Tidak ada",
-      "1": "Satu",
-      "2": "Dua"
-    }
+    "name": "Nyawa tambahan"
   },
   "lst_waves": {
     "name": "Gelombang",

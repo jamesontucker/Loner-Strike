@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = ჩართული|გამორთული
 GMS_KZ_HOOK_PRIZE = კაუჭი ფინიშის შემდეგ
 GMS_KZ_HOOK_PRIZE_V = ჩართული|გამორთული
 GMS_DEATHRUN_LIFESYSTEM = დამატებითი სიცოცხლეები
-GMS_DEATHRUN_LIFESYSTEM_V = არცერთი|ერთი|ორი
 GMS_LST_WAVES = ტალღები
 GMS_LST_WAVES_V = 5|10|15|უსასრულო
 GMS_LST_DIFFICULTY = ტალღების სირთულე

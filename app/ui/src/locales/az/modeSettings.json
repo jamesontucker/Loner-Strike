@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Əlavə həyatlar",
-    "options": {
-      "0": "Yoxdur",
-      "1": "Bir",
-      "2": "İki"
-    }
+    "name": "Əlavə həyatlar"
   },
   "lst_waves": {
     "name": "Dalğalar",

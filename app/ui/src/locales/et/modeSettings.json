@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Lisaelud",
-    "options": {
-      "0": "Puudub",
-      "1": "Üks",
-      "2": "Kaks"
-    }
+    "name": "Lisaelud"
   },
   "lst_waves": {
     "name": "Lained",

@@ -689,12 +689,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Mạng thêm",
-    "options": {
-      "0": "Không",
-      "1": "Một",
-      "2": "Hai"
-    }
+    "name": "Mạng thêm"
   },
   "lst_waves": {
     "name": "Số đợt",
