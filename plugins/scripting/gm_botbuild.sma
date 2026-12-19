@@ -442,6 +442,7 @@ public plugin_cfg()
 	if (bb_stop_if_gone())
 		return
 	g_pBuildTime = get_cvar_pointer("bb_build_time")
+	round_time_hooks()
 	g_Brain = cvar_exists("ls_mode_ver") != 0
 	g_Walls = g_Brain && get_cvar_num("ls_mode_ver") >= 5
 	// (classes and the shop need Loner-Strike's Base Builder, with bb_bot_class / bb_bot_buy)
@@ -455,6 +456,37 @@ public plugin_cfg()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 	set_task(CRAWL_TICK, "task_crawl", TASK_CRAWL, _, _, "b")
 	set_task(1.0, "task_moved", 0, _, _, "b")
+}
+
+// The round lasts the build, prep and fight phases (bb_build_time + bb_prep_time + bb_game_time) and
+// 10 s more: Base Builder never ends the round itself (mp_roundtime and mp_roundover 3 do), so a
+// round time shorter than the phases cut the fight short. Kept whenever one of them, or the round
+// time itself (a cfg, the saved settings), changes: 90 + 30 + 230 + 10 s = basebuilder.cfg's 6:00.
+new g_pRtBuild, g_pRtPrep, g_pRtGame, g_pRtRound
+round_time_hooks()
+{
+	g_pRtBuild = get_cvar_pointer("bb_build_time")
+	g_pRtPrep = get_cvar_pointer("bb_prep_time")
+	g_pRtGame = get_cvar_pointer("bb_game_time")
+	g_pRtRound = get_cvar_pointer("mp_roundtime")
+	if (!g_pRtBuild || !g_pRtPrep || !g_pRtGame || !g_pRtRound)
+		return
+	hook_cvar_change(g_pRtBuild, "round_time_fit")
+	hook_cvar_change(g_pRtPrep, "round_time_fit")
+	hook_cvar_change(g_pRtGame, "round_time_fit")
+	hook_cvar_change(g_pRtRound, "round_time_fit")
+	round_time_fit(0, "", "")
+}
+
+public round_time_fit(pcvar, const old[], const now[])
+{
+	if (!g_pRtRound)
+		return
+	new secs = max(get_pcvar_num(g_pRtBuild), 0) + max(get_pcvar_num(g_pRtPrep), 0) + max(get_pcvar_num(g_pRtGame), 0) + 10
+	new Float:mins = float(secs) / 60.0
+	// (set only when it differs, so this hook's own change stops here)
+	if (floatabs(get_pcvar_float(g_pRtRound) - mins) > 0.01)
+		set_pcvar_float(g_pRtRound, mins)
 }
 
 public plugin_end()

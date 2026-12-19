@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Sees|Väljas
 GMS_KZ_HOOK_PRIZE = Hook pärast finišit
 GMS_KZ_HOOK_PRIZE_V = Sees|Väljas
 GMS_DEATHRUN_LIFESYSTEM = Lisaelud
-GMS_DEATHRUN_LIFESYSTEM_V = Puudub|Üks|Kaks
 GMS_LST_WAVES = Lained
 GMS_LST_WAVES_V = 5|10|15|Lõputu
 GMS_LST_DIFFICULTY = Lainete raskusaste

@@ -1256,7 +1256,7 @@ public saveInsert(id, typeSave, typeSlot){
 		
 		case 0:{
 			for(new i = 0; i < human_TOTAL; i ++){
-				if(!hasClassHuman(id, i)) continue;
+				if(!(userHuman[id] & (1<<i))) continue;	// (Loner-Strike: classes bought, not ones bb_unlocks opens)
 				
 				format(queryData, sizeof(queryData), "\
 				REPLACE INTO `classhumans` (`idplayer`, `idclass`, `level`, `xp`)\

@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Ενεργό|Ανενεργό
 GMS_KZ_HOOK_PRIZE = Γάντζος μετά τον τερματισμό
 GMS_KZ_HOOK_PRIZE_V = Ενεργό|Ανενεργό
 GMS_DEATHRUN_LIFESYSTEM = Έξτρα ζωές
-GMS_DEATHRUN_LIFESYSTEM_V = Καμία|Μία|Δύο
 GMS_LST_WAVES = Κύματα
 GMS_LST_WAVES_V = 5|10|15|Ατελείωτα
 GMS_LST_DIFFICULTY = Δυσκολία κυμάτων

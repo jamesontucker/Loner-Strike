@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Yoqiq|O‘chiq
 GMS_KZ_HOOK_PRIZE = Tugatgach hook
 GMS_KZ_HOOK_PRIZE_V = Yoqiq|O‘chiq
 GMS_DEATHRUN_LIFESYSTEM = Qo‘shimcha jonlar
-GMS_DEATHRUN_LIFESYSTEM_V = Yo‘q|Bitta|Ikkita
 GMS_LST_WAVES = To‘lqinlar
 GMS_LST_WAVES_V = 5|10|15|Cheksiz
 GMS_LST_DIFFICULTY = To‘lqin qiyinligi

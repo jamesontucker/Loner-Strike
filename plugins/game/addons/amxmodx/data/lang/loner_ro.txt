@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Activat|Dezactivat
 GMS_KZ_HOOK_PRIZE = Hook după terminare
 GMS_KZ_HOOK_PRIZE_V = Activat|Dezactivat
 GMS_DEATHRUN_LIFESYSTEM = Vieți în plus
-GMS_DEATHRUN_LIFESYSTEM_V = Niciuna|Una|Două
 GMS_LST_WAVES = Valuri
 GMS_LST_WAVES_V = 5|10|15|Infinite
 GMS_LST_DIFFICULTY = Dificultatea valurilor

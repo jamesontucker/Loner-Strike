@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Irklar",
-    "options": {
-      "0": "Standart 8",
-      "1": "Artı Chameleon"
-    }
+    "name": "Irklar"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate bekleme süresi",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Ekstra can",
-    "options": {
-      "0": "Yok",
-      "1": "Bir",
-      "2": "İki"
-    }
+    "name": "Ekstra can"
   },
   "lst_waves": {
     "name": "Dalgalar",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Loot süresi",
-    "options": {
-      "0": "10 sn",
-      "1": "20 sn",
-      "2": "40 sn"
-    }
+    "name": "Loot süresi"
   },
   "br_zone_start": {
-    "name": "Bölge başlama süresi",
-    "options": {
-      "0": "20 sn",
-      "1": "40 sn",
-      "2": "90 sn"
-    }
+    "name": "Bölge başlama süresi"
   },
   "lst_overrun": {
     "name": "Üs düşme süresi",

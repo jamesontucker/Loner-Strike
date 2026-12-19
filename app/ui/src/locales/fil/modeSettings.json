@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Mga race",
-    "options": {
-      "0": "Standard 8",
-      "1": "May Chameleon"
-    }
+    "name": "Mga race"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ng ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Dagdag na buhay",
-    "options": {
-      "0": "Wala",
-      "1": "Isa",
-      "2": "Dalawa"
-    }
+    "name": "Dagdag na buhay"
   },
   "lst_waves": {
     "name": "Mga wave",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Oras ng pag-loot",
-    "options": {
-      "0": "10 seg",
-      "1": "20 seg",
-      "2": "40 seg"
-    }
+    "name": "Oras ng pag-loot"
   },
   "br_zone_start": {
-    "name": "Magsisimula ang zone pagkalipas ng",
-    "options": {
-      "0": "20 seg",
-      "1": "40 seg",
-      "2": "90 seg"
-    }
+    "name": "Magsisimula ang zone pagkalipas ng"
   },
   "lst_overrun": {
     "name": "Bagsak ang base pagkalipas ng",

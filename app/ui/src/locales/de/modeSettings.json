@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Völker",
-    "options": {
-      "0": "Standard 8",
-      "1": "Plus Chameleon"
-    }
+    "name": "Völker"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate-Cooldown",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extraleben",
-    "options": {
-      "0": "Keine",
-      "1": "Eins",
-      "2": "Zwei"
-    }
+    "name": "Extraleben"
   },
   "lst_waves": {
     "name": "Wellen",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Loot-Zeit",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Loot-Zeit"
   },
   "br_zone_start": {
-    "name": "Zone startet nach",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zone startet nach"
   },
   "lst_overrun": {
     "name": "Basis überrannt nach",

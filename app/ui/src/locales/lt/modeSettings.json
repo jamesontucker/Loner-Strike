@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rasės",
-    "options": {
-      "0": "Standartinės 8",
-      "1": "Su Chameleonu"
-    }
+    "name": "Rasės"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate atvėsimas",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Papildomos gyvybės",
-    "options": {
-      "0": "Nėra",
-      "1": "Viena",
-      "2": "Dvi"
-    }
+    "name": "Papildomos gyvybės"
   },
   "lst_waves": {
     "name": "Bangos",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Laikas lootui",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Laikas lootui"
   },
   "br_zone_start": {
-    "name": "Zona pradeda trauktis po",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona pradeda trauktis po"
   },
   "lst_overrun": {
     "name": "Bazė krenta po",

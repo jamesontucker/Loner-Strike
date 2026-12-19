@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Açıq|Bağlı
 GMS_KZ_HOOK_PRIZE = Finişdən sonra hook
 GMS_KZ_HOOK_PRIZE_V = Açıq|Bağlı
 GMS_DEATHRUN_LIFESYSTEM = Əlavə həyatlar
-GMS_DEATHRUN_LIFESYSTEM_V = Yoxdur|Bir|İki
 GMS_LST_WAVES = Dalğalar
 GMS_LST_WAVES_V = 5|10|15|Sonsuz
 GMS_LST_DIFFICULTY = Dalğa çətinliyi

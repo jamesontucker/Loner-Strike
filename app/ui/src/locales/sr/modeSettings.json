@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rase",
-    "options": {
-      "0": "Standardnih 8",
-      "1": "Plus Chameleon"
-    }
+    "name": "Rase"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown za ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Dodatni životi",
-    "options": {
-      "0": "Bez",
-      "1": "Jedan",
-      "2": "Dva"
-    }
+    "name": "Dodatni životi"
   },
   "lst_waves": {
     "name": "Talasi",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Vreme za opremu",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Vreme za opremu"
   },
   "br_zone_start": {
-    "name": "Zona kreće posle",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona kreće posle"
   },
   "lst_overrun": {
     "name": "Baza pada posle",

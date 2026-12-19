@@ -404,6 +404,8 @@ new gHeroMaxDamageMult[SH_MAXHEROS][31]
 //CVARS to be loaded into variables
 new bool:gAutoBalance
 new bool:gLongTermXP = true
+// (Loner-Strike: which XP table readINI loaded, -1 none yet; see cvarCheck)
+new gLoadedLongTerm = -1
 new bool:gObjectiveXP = true
 new gCMDProj = 0
 
@@ -1041,6 +1043,14 @@ public cvarCheck()
 
 	//Load Global Variables from frequently used CVARS...
 	gLongTermXP = get_pcvar_num(sh_savexp) ? true : false
+	// (Loner-Strike: plugin_cfg runs readINI before this first reads sh_savexp, and the config's value
+	// lands later still, so the short-term table (XPLEVELS/XPGIVEN) was never loaded with sh_savexp 0.
+	// The table for the setting as it is now: loaded again when it differs from the one in use.)
+	if ( gLoadedLongTerm != -1 && gLoadedLongTerm != _:gLongTermXP ) {
+		readINI()
+		for ( new id = 1; id <= MaxClients; id++ )
+			if ( is_user_connected(id) ) testLevel(id)
+	}
 	gMaxPowers = get_pcvar_num(sh_maxpowers)
 	gObjectiveXP = (get_pcvar_num(sh_objectivexp) <= 0) ? false : true
 	if ( !gLongTermXP ) gAutoBalance = get_pcvar_num(sh_autobalance) ? true : false
@@ -5254,6 +5264,7 @@ readINI()
 	}
 
 	debugMsg(0, 1, "Loading %s XP Levels", gLongTermXP ? "Long Term" : "Short Term")
+	gLoadedLongTerm = _:gLongTermXP
 
 	gNumLevels = str_to_num(numLevels)
 

@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rase",
-    "options": {
-      "0": "Cele 8 standard",
-      "1": "Plus Chameleon"
-    }
+    "name": "Rase"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown la ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vieți în plus",
-    "options": {
-      "0": "Niciuna",
-      "1": "Una",
-      "2": "Două"
-    }
+    "name": "Vieți în plus"
   },
   "lst_waves": {
     "name": "Valuri",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Timp de loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Timp de loot"
   },
   "br_zone_start": {
-    "name": "Zona pornește după",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona pornește după"
   },
   "lst_overrun": {
     "name": "Baza cade după",

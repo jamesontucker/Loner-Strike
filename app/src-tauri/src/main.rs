@@ -8,6 +8,7 @@ mod linuxdesktop; // the app on a Linux desktop: its menu entry, its window name
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)
 mod botvoice; // 2.0.0: bots talk on the game's voice chat in invented voices (the pack, live lines)
 mod botmemory; // 2.0.0: what bots remember about you (memory step 1; the What bots remember page)
+mod modetables; // 2.0: the Rules page's tables (Zombie Plague classes and item costs, SuperHero heroes, BR loot)
 mod savedbases; // 2.0: Base Builder bases saved in Play, on your hosted servers ("Bring my saved bases")
 mod career; // 2.0.0: Career mode (run a CS clan; its nights are real matches)
 mod connect;

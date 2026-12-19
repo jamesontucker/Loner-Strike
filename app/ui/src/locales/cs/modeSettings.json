@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rasy",
-    "options": {
-      "0": "Standardních 8",
-      "1": "Plus Chameleon"
-    }
+    "name": "Rasy"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimatu",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Životy navíc",
-    "options": {
-      "0": "Žádné",
-      "1": "Jeden",
-      "2": "Dva"
-    }
+    "name": "Životy navíc"
   },
   "lst_waves": {
     "name": "Vlny",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Čas na loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Čas na loot"
   },
   "br_zone_start": {
-    "name": "Zóna začne po",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zóna začne po"
   },
   "lst_overrun": {
     "name": "Pád základny po",

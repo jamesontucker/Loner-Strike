@@ -510,7 +510,6 @@ GMS_PBMOVES_ENABLED_V = Iesl.|Izsl.
 GMS_KZ_HOOK_PRIZE = Āķis pēc finiša
 GMS_KZ_HOOK_PRIZE_V = Iesl.|Izsl.
 GMS_DEATHRUN_LIFESYSTEM = Papildu dzīvības
-GMS_DEATHRUN_LIFESYSTEM_V = Nav|Viena|Divas
 GMS_LST_WAVES = Viļņi
 GMS_LST_WAVES_V = 5|10|15|Bezgalīgi
 GMS_LST_DIFFICULTY = Viļņu grūtība

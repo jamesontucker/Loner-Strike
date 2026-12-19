@@ -6493,6 +6493,7 @@ load_customization_from_files()
 		
 		// Replace newlines with a null character to prevent headaches
 		replace(linedata, charsmax(linedata), "^n", "")
+		replace(linedata, charsmax(linedata), "^r", "") // CZ setup: Windows line ends (the shipped zp_zombieclasses.ini): its [section]s never matched a class
 		
 		// Blank line or comment
 		if (!linedata[0] || linedata[0] == ';') continue;
@@ -7447,6 +7448,7 @@ load_customization_from_files()
 			
 			// Replace newlines with a null character to prevent headaches
 			replace(linedata, charsmax(linedata), "^n", "")
+			replace(linedata, charsmax(linedata), "^r", "") // CZ setup: Windows line ends (the shipped zp_zombieclasses.ini): its [section]s never matched a class
 			
 			// Blank line or comment
 			if (!linedata[0] || linedata[0] == ';') continue;
@@ -7525,6 +7527,7 @@ load_customization_from_files()
 			
 			// Replace newlines with a null character to prevent headaches
 			replace(linedata, charsmax(linedata), "^n", "")
+			replace(linedata, charsmax(linedata), "^r", "") // CZ setup: Windows line ends (the shipped zp_zombieclasses.ini): its [section]s never matched a class
 			
 			// Blank line or comment
 			if (!linedata[0] || linedata[0] == ';') continue;

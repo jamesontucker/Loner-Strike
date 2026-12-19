@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Chủng tộc",
-    "options": {
-      "0": "8 chuẩn",
-      "1": "Thêm Chameleon"
-    }
+    "name": "Chủng tộc"
   },
   "wc3_ult_cooldown": {
     "name": "Hồi chiêu cuối",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Mạng thêm",
-    "options": {
-      "0": "Không",
-      "1": "Một",
-      "2": "Hai"
-    }
+    "name": "Mạng thêm"
   },
   "lst_waves": {
     "name": "Số đợt",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Thời gian nhặt đồ",
-    "options": {
-      "0": "10 giây",
-      "1": "20 giây",
-      "2": "40 giây"
-    }
+    "name": "Thời gian nhặt đồ"
   },
   "br_zone_start": {
-    "name": "Vùng bắt đầu sau",
-    "options": {
-      "0": "20 giây",
-      "1": "40 giây",
-      "2": "90 giây"
-    }
+    "name": "Vùng bắt đầu sau"
   },
   "lst_overrun": {
     "name": "Căn cứ thất thủ sau",

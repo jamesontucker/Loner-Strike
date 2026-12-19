@@ -464,7 +464,6 @@ GMS_PBMOVES_ENABLED_V = Ligado|Desligado
 GMS_KZ_HOOK_PRIZE = Hook ao terminar
 GMS_KZ_HOOK_PRIZE_V = Ligado|Desligado
 GMS_DEATHRUN_LIFESYSTEM = Vidas extras
-GMS_DEATHRUN_LIFESYSTEM_V = Nenhuma|Uma|Duas
 GMS_LST_WAVES = Ondas
 GMS_LST_WAVES_V = 5|10|15|Sem fim
 GMS_LST_DIFFICULTY = Dificuldade das ondas

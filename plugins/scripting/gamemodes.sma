@@ -88,11 +88,44 @@ new const HELP_PAGES[][][] =
 // scripts/help-pages-check.py.
 new const MODE_FAMILIES[][][] =
 {
-	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
-	{ "gm_zp_", "zombie zp5 ze" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
+	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "ls_ammo_scarce", "br br_duo br_squads" }, { "ls_death_crates", "br br_duo br_squads" }, { "ls_squad_ff", "br_duo br_squads" }, { "sv_maxvelocity", "surf" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "gm_zp_", "zombie zp5 ze" },
+	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
+	// version's modes would show a row that does nothing there)
+	{ "zp_spawn_delay", "zombie" }, { "zp_zombie_health_scale", "zombie" }, { "zp_zombie_speed_scale", "zombie" }, { "zp_zombie_first_hp_multiplier", "zp5" }, { "zp_zombie_first_hp", "zombie" }, { "zp_human_speed", "zombie" }, { "zp_nvg_give", "zombie" }, { "zp_human_health", "zombie" }, { "zp_nem_enabled", "zombie" }, { "zp_surv_enabled", "zombie" }, { "zp_sniper_chance", "zp5" }, { "zp_assassin_enable", "zp5" }, { "zp_lighting", "zombie zp5" },
+	{ "zp_gamemode_delay", "zp5 ze" }, { "zp_respawn_delay", "zp5" }, { "zp_leap_zombies", "zombie" }, { "zp_leap_zombie", "zp5" }, { "zp_ammop_", "zp5 ze" }, { "zp_buy_custom_time", "zp5 ze" }, { "zp_nvision_zombie", "zp5 ze" }, { "zp_human_armor_default", "zp5 ze" }, { "zp_grenade_frost_duration", "zp5 ze" }, { "zp_remove_doors", "zombie zp5" }, { "zp_knockback", "zombie" }, { "zp_delay", "zombie" }, { "zp_extra_items", "zombie" }, { "zp_zombie_classes", "zombie" }, { "zp_human_last_extrahp", "zombie" }, { "zp_zombie_armor", "zombie" }, { "zp_human_damage_reward", "zombie" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
 	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
-	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
-	{ "bb_", "basebuilder" }, { "gm_botbuild_", "basebuilder" }, { "sj_", "soccerjam" }, { "deathrace_", "deathrace" }
+	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_bleed", "br_duo br_squads" }, { "br_lobby", "br_duo br_squads" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
+	{ "bb_", "basebuilder" }, { "gm_botbuild", "basebuilder" }, { "sj_", "soccerjam" }, { "fn_", "deathrace" }, { "deathrace_", "deathrace" }
+}
+
+// General rows a mode replaces with its own or forces itself, hidden in those modes (by the mode, not by
+// whether a mode plugin's cvar exists: those stay registered after their map). The same table as the
+// app's REPLACED_IN (app/ui/src/views/Settings.tsx); checked by scripts/help-pages-check.py.
+new const MODE_REPLACED[][][] =
+{
+	// GunGame has its own objectives switch, deathmatch removes them
+	{ "gm_nobomb", "gungame gungame_team gungame_solo csdm csdm_ffa" },
+	// GunGame, deathmatch and Paintball have their own spawn protection
+	{ "mp_respawn_immunitytime", "gungame gungame_team gungame_solo csdm csdm_ffa paintball" },
+	// Zombie Escape needs Zombie Plague's respawn and its own round end as ze.cfg sets them
+	{ "zp_deathmatch", "ze" },
+	// (Practice: its drills set these themselves, gm_practice drill_cvars)
+	{ "mp_round_infinite", "ze practice" },
+	// a match goes live with gm_scrim's own round and time limits
+	{ "mp_maxrounds", "match" }, { "mp_timelimit", "match" }, { "mp_winlimit", "match" },
+	// Zombie Plague's own flashlight and night vision need the game's flashlight on
+	{ "mp_flashlight", "zombie zp5 ze" },
+	// (Base Builder: the build, prep and fight phases set it, gm_botbuild round_time_fit)
+	{ "mp_roundtime", "practice basebuilder" }, { "mp_freezetime", "practice" }, { "mp_autoteambalance", "practice" },
+	{ "mp_limitteams", "practice" }, { "mp_c4timer", "practice" }, { "gm_infammo", "practice" }, { "gm_hsonly", "practice" },
+	// Battle Royale starts everyone with nothing and nothing to buy
+	{ "mp_startmoney", "practice br br_duo br_squads" }, { "mp_buytime", "practice br br_duo br_squads" },
+	{ "mp_free_armor", "br br_duo br_squads" },
+	// Last Stand's own Buy anywhere (lst_buy_anywhere) sets it every wave
+	{ "mp_buy_anywhere", "laststand" },
+	// Duos and Squads are Battle Royale with the squad size picked
+	{ "br_squad", "br_duo br_squads" }
 }
 
 enum { CAT_HIDDEN, CAT_BOT, CAT_MATCH, CAT_FUN }
@@ -202,26 +235,74 @@ new const SETTINGS[][SettingData] =
 	{ "gm_atmo_spec",       "Bots sit out in spec", "1 0",                  "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "wc3_xp_multiplier",     "Leveling speed",      "0.1 0.25 0.5 1.0",          "Very fast|Fast|Normal|Slow (original)", CAT_MATCH, SC_MODE, "" },
 	{ "wc3_start_level",       "Starting level",      "0 2 4 6",                   "0|2|4|6",                               CAT_MATCH, SC_MODE, "" },
-	{ "wc3_races",             "Races",               "8 9",                       "Standard 8|Plus Chameleon",             CAT_MATCH, SC_MODE, "" },
+	{ "wc3_races",             "Races",               "4 8 9",                     "Classic 4|Standard 8|Plus Chameleon",             CAT_MATCH, SC_MODE, "" },
 	{ "wc3_ult_cooldown",      "Ultimate cooldown",   "20 35 50",                  "Short|Normal|Long",                     CAT_MATCH, SC_MODE, "" },
+	{ "wc3_ult_delay", "Ultimates locked for", "0 5 15 30", "None|5s|15s|30s", CAT_MATCH, SC_MODE, "" },
+	{ "wc3_buy_dead", "Shop while dead", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "wc3_buy_zone", "Shop items where", "0 1", "Anywhere|Buy zone only", CAT_MATCH, SC_MODE, "" },
+	{ "wc3_grenade_protection", "Limit HE grenades", "0 1", "Off|One HE per round", CAT_MATCH, SC_MODE, "" },
 	{ "wc3_bot_buy_item",      "Bots buy items",      "0 0.33 0.66 1.0",           "Never|Sometimes|Often|Always",          CAT_BOT, SC_MODE, "" },
 	{ "zp_sniper_chance",      "Sniper rounds",       "10 20 50",                  "Often|Sometimes|Rare",                  CAT_MATCH, SC_MODE, "" },
 	{ "zp_assassin_enable",    "Assassin rounds",     "1 0",                       "On Off",                                CAT_MATCH, SC_MODE, "" },
 	{ "zp_starting_ammo_packs", "Starting ammo packs", "5 20 100",                  "5|20|100",                              CAT_MATCH, SC_MODE, "" },
 	{ "hns_hidetime",          "Hide time",           "5 10 15 20",                "5s|10s|15s|20s",                        CAT_MATCH, SC_MODE, "" },
 	{ "hns_hiders_flashbangs", "Hider flashbangs",    "0 1 2",                     "None|One|Two",                          CAT_MATCH, SC_MODE, "" },
+	{ "hns_hiders_grenades", "Hider HE grenades", "0 1 2", "None|One|Two", CAT_MATCH, SC_MODE, "" },
+	{ "hns_hiders_smokegren", "Hider smoke grenades", "0 1 2", "None|One|Two", CAT_MATCH, SC_MODE, "" },
+	{ "hns_footsteps", "Silent footsteps", "0 1 2 3", "Nobody|Hiders|Seekers|Everyone", CAT_MATCH, SC_MODE, "" },
+	{ "hns_noslowdown", "No landing slowdown", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "hns_semiclip",          "Walk through players", "0 1 2",                     "Off|Teammates|Everyone",                CAT_MATCH, SC_MODE, "" },
+	{ "hns_noboosting", "Boosting", "0 1 2", "Allowed|Not on teammates|Not on anyone", CAT_MATCH, SC_MODE, "" },
+	{ "hns_nubslash", "Seekers' slash", "3 5 0", "After 3 lost rounds|After 5 lost rounds|Never", CAT_MATCH, SC_MODE, "" },
+	{ "hns_teamchange", "Teams swap", "0 3 5 10", "When seekers win|Every 3 rounds|Every 5 rounds|Every 10 rounds", CAT_MATCH, SC_MODE, "" },
+	{ "hns_removedoors", "Map doors", "1 0", "Removed|Kept", CAT_MATCH, SC_MODE, "" },
+	{ "hns_removebreakables", "Glass and vents", "1 0", "Removed|Kept", CAT_MATCH, SC_MODE, "" },
+	{ "hns_lights", "Map lighting", "m h e", "Normal|Dim|Dark", CAT_MATCH, SC_MODE, "" },
 	{ "PBR_Deathmatch",        "Paintball respawn",   "0 1",                       "Elimination|Respawn after 3s",          CAT_MATCH, SC_MODE, "" },
 	{ "pbmoves_enabled",       "Sprint (right-click)", "1 0",                       "On Off",                                CAT_MATCH, SC_MODE, "" },
+	{ "PBR_GunMode", "Main gun", "1 0 2", "Pick from a menu|Earned by kills|Random", CAT_MATCH, SC_MODE, "" },
+	{ "PBR_SpawnProtect", "Spawn protection", "0 3 5", "Off|3s|5s", CAT_MATCH, SC_MODE, "" },
+	{ "PBR_Hegrenade", "Paint grenade", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "PBR_Smokegrenade", "Smoke grenade", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "PBR_Vendetta_Enable", "Vendetta", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "PBR_SuperLauncher_Enable", "Super Launcher", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "pbmoves_maxstamina", "Sprint stamina", "400 700 1200", "Short|Normal|Long", CAT_MATCH, SC_MODE, "" },
 	{ "kz_hook_prize",         "Hook after finishing", "1 0",                       "On Off",                                CAT_MATCH, SC_MODE, "" },
-	{ "deathrun_lifesystem",   "Extra lives",         "0 1 2",                     "None|One|Two",                          CAT_MATCH, SC_MODE, "" },
+	{ "kz_checkpoints", "Checkpoints", "1 0", "Allowed|Off (pro runs only)", CAT_MATCH, SC_MODE, "" },
+	{ "kz_pause", "Pause during a run", "1 0", "Allowed|Off", CAT_MATCH, SC_MODE, "" },
+	{ "kz_noclip_pause", "Noclip while paused", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "kz_hook_speed", "Hook speed", "300 600 1000", "Slow (classic)|Normal|Fast", CAT_MATCH, SC_MODE, "" },
+	{ "kz_semiclip", "Walk through climbers", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "kz_spawn_mainmenu", "Menu on spawn", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "kz_other_weapons", "Other weapons", "1 0", "Allowed|Off", CAT_MATCH, SC_MODE, "" },
+	{ "kz_show_timer", "Timer display", "2 1 0", "Round timer|HUD|Off", CAT_MATCH, SC_MODE, "" },
+	{ "deathrun_lifesystem",   "Extra lives",         "0 1 2",                     "Off|Earned by kills|Kills and T wins",                          CAT_MATCH, SC_MODE, "" },
 	{ "lst_waves",             "Waves",               "5 10 15 0",                 "5|10|15|Endless",                       CAT_MATCH, SC_MODE, "" },
 	{ "lst_difficulty",        "Wave difficulty",     "0 1 2 3",                   "Easy|Normal|Hard|Nightmare",            CAT_MATCH, SC_MODE, "" },
 	{ "lst_revive",            "Revive time",         "0 15 30 60",                "Off|15s|30s|60s",                       CAT_MATCH, SC_MODE, "" },
+	{ "lst_prepare", "Setup time", "30 45 60 90", "30s|45s|60s|90s", CAT_MATCH, SC_MODE, "" },
+	{ "lst_break", "Break between waves", "10 20 30 45", "10s|20s|30s|45s", CAT_MATCH, SC_MODE, "" },
+	{ "lst_wave_money", "Money per wave", "400 800 1500 2500", "$400|$800|$1500|$2500", CAT_MATCH, SC_MODE, "" },
+	{ "lst_drops", "Supply drops", "0 1 2 3", "Off|Every wave|Every 2 waves|Every 3 waves", CAT_MATCH, SC_MODE, "" },
+	{ "lst_shop_scale", "Shop prices", "0.5 1 1.5 2", "Half|Normal|1.5x|Double", CAT_MATCH, SC_MODE, "" },
+	{ "lst_alive_max", "Enemies at once", "0 24 48 96", "Auto|24|48|96", CAT_MATCH, SC_MODE, "" },
+	{ "lst_wait_human", "Bots-only stands", "1 0", "Wait for a person|Bots play anyway", CAT_MATCH, SC_MODE, "" },
+	{ "lst_he_carry", "HE grenades carried", "1 3 5", "1 (the game's)|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "lst_flash_carry", "Flashbangs carried", "2 3 4", "2 (the game's)|3|4", CAT_MATCH, SC_MODE, "" },
+	{ "lst_smoke_carry", "Smoke grenades carried", "1 2 3", "1 (the game's)|2|3", CAT_MATCH, SC_MODE, "" },
 	{ "br_squad",              "Squads",              "1 2 4",                     "Solo|Duos|Squads of 4",                 CAT_MATCH, SC_MODE, "" },
 	{ "br_start",              "Start with",          "knife knife+glock18",       "Knife|Knife and a pistol",              CAT_MATCH, SC_MODE, "" },
-	{ "br_drop",               "Loot-up time",        "10 20 40",                  "10s|20s|40s",                           CAT_MATCH, SC_MODE, "" },
-	{ "br_zone_start",         "Zone starts after",   "20 40 90",                  "20s|40s|90s",                           CAT_MATCH, SC_MODE, "" },
+	{ "br_drop",               "Loot-up time",        "10 15 20 40",               "10s|15s|20s|40s",                           CAT_MATCH, SC_MODE, "" },
+	{ "br_zone_start",         "Zone starts after",   "20 30 40 90",               "20s|30s|40s|90s",                           CAT_MATCH, SC_MODE, "" },
+	{ "br_zone_first_wait", "First zone shrink", "30 45 60 90", "30s|45s|60s|90s", CAT_MATCH, SC_MODE, "" },
+	{ "br_drops", "Supply drops", "0 1 3 5", "None|1|3|5", CAT_MATCH, SC_MODE, "" },
+	{ "br_dropin", "Start", "1 0", "Drop in from the sky|On the ground", CAT_MATCH, SC_MODE, "" },
+	{ "ls_ammo_scarce", "Ammo", "1 0", "Scarce|Normal", CAT_MATCH, SC_MODE, "" },
+	{ "ls_death_crates", "Death crates", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "br_wait_human", "Bots-only games", "1 0", "Wait for a person|Bots play anyway", CAT_MATCH, SC_MODE, "" },
+	{ "br_lobby", "Squad lobby", "0 15 30 60", "None|15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "br_bleed", "Bleed-out time", "0 30 45 60", "No knock-downs|30s|45s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "ls_squad_ff", "Squad friendly fire", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "lst_overrun",           "Base overrun after",  "10 15 25 0",                "10s|15s|25s|Never",                      CAT_MATCH, SC_MODE, "" },
 	{ "lst_last_chance",       "Bots' last chance",   "15 30 60 0",                "15s|30s|60s|Bots carry on alone",       CAT_MATCH, SC_MODE, "" },
 	{ "lst_lives",             "Nightmare lives",     "3 5 10",                    "3|5|10",                                CAT_MATCH, SC_MODE, "" },
@@ -230,18 +311,38 @@ new const SETTINGS[][SettingData] =
 	{ "lst_creatures",         "Enemies",             "1 0",                       "Creatures (next map)|Zombie bots",      CAT_MATCH, SC_MODE, "" },
 	{ "lst_fliers",            "Flying creatures",    "0 1 2",                     "Off|Round table|Earlier",               CAT_MATCH, SC_MODE, "" },
 	{ "deathrun_giveusp",      "Runners get a USP",   "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },
+	{ "deathrun_terrnfd", "No fall damage for T", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "deathrun_blockkill", "Kill command", "1 0", "Blocked|Allowed", CAT_MATCH, SC_MODE, "" },
+	{ "deathrun_semiclip", "Walk through runners", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
 	{ "dr_bot_traps",          "Bot springs traps",   "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
 	{ "dr_bot_trap_chance",    "Bot trap eagerness",  "15 35 70",                  "Low|Normal|High",                       CAT_BOT, SC_MODE, "" },
 	{ "bb_build_time",         "Build time",          "45 90 145",                 "45s|90s|145s",                          CAT_MATCH, SC_MODE, "" },
+	{ "bb_prep_time", "Prep time", "20 30 40 60", "20s|30s|40s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "bb_move_max_block", "Blocks per builder", "15 25 40 999", "15|25|40|No limit", CAT_MATCH, SC_MODE, "" },
 	{ "bb_bot_zombie_classes", "Bot zombie classes",  "1 3 6 12",                  "Basic|3|6|All",                         CAT_BOT, SC_MODE, "" },
+	{ "bb_bot_damage", "Bot builder damage", "1 1.5 2.5 4", "1x|1.5x|2.5x|4x", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_per_base",  "Bots per base",       "0 2 3 4",                   "No limit|2|3|4",                        CAT_MATCH, SC_MODE, "" },
+	{ "gm_botbuild", "Bots build bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_botbuild_split", "Bots split at", "4 6 8 99", "4 bots|6 bots|8 bots|Never", CAT_BOT, SC_MODE, "" },
+	{ "gm_botbuild_saved", "Bots use saved bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "bb_unlocks", "Guns & classes unlock", "0 1 2", "Classic|Faster|Everything open", CAT_MATCH, SC_MODE, "" },
 	{ "sj_score",              "Goals to win",        "5 10 15 25",                "5|10|15|25",                            CAT_MATCH, SC_MODE, "" },
 	{ "sj_random",             "Shuffle teams",       "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },
+	{ "sj_kick", "Kick power", "500 650 800 1000", "Soft|Normal|Hard|Very hard", CAT_MATCH, SC_MODE, "" },
+	{ "sj_reset", "Loose ball resets after", "15 30 60", "15s|30s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "sj_goalsafety", "Goal guard radius", "0 400 650 900", "Off|Small|Normal|Large", CAT_MATCH, SC_MODE, "" },
 	{ "sj_bots",               "Bots chase the ball", "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
 	{ "sh_maxpowers",          "Max heroes",          "3 5 10 15",                 "3|5|10|15",                             CAT_MATCH, SC_MODE, "" },
 	{ "sh_minlevel",           "Starting level",      "0 1 3 5",                   "0|1|3|5",                               CAT_MATCH, SC_MODE, "" },
 	{ "sh_maxbinds",           "Power-key heroes",    "1 2 3",                     "1|2|3",                                 CAT_MATCH, SC_MODE, "" },
+	{ "sh_savexp", "Save XP", "1 0", "Saved|This map only", CAT_MATCH, SC_MODE, "" },
+	{ "sh_lvllimit", "Top-level hero limit", "0 1 2", "Off|1 at your top level|2 at your top level", CAT_MATCH, SC_MODE, "" },
+	{ "sh_alivedrop", "Drop heroes alive", "1 0", "Allowed|Only when dead", CAT_MATCH, SC_MODE, "" },
+	{ "sh_mercyxpmode", "Catch-up XP", "2 0", "Low levels only|Off", CAT_MATCH, SC_MODE, "" },
+	{ "sh_objectivexp", "Objective XP", "0 8 16 32", "Off|8|16|32", CAT_MATCH, SC_MODE, "" },
+	{ "sh_hsmult", "Headshot XP bonus", "1.0 1.5 2.0", "None|1.5x|2x", CAT_MATCH, SC_MODE, "" },
 	{ "sh_bot_powers",         "Bots use powers",     "1 0",                       "On Off",                                CAT_BOT, SC_MODE, "" },
+	{ "sh_bot_powerdelay", "Bots' power key delay", "1 3 6", "1s|3s|6s", CAT_BOT, SC_MODE, "" },
 	// Jailbreak (gm_jail), Racing (gm_race), Zombie Escape (gm_ze)
 	{ "gm_jb_ratio", "Prisoners per guard", "2 3 4 5", "2|3|4|5", CAT_MATCH, SC_MODE, "" },
 	{ "gm_jb_warden_wait", "Warden picked after", "3 6 10 15", "3s|6s|10s|15s", CAT_MATCH, SC_MODE, "" },
@@ -271,15 +372,20 @@ new const SETTINGS[][SettingData] =
 	{ "deathrace_touch_breaktype", "Crates break on", "1 2 0", "Touch (crates)|Touch (all breakables)|Shots only", CAT_MATCH, SC_MODE, "" },
 	{ "deathrace_reincarnation_status", "Respawn where you died", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "deathrace_slipstream", "Slipstream", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
-	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000", CAT_MATCH, SC_MODE, "" },
+	{ "fn_freeze_duration", "Frost freeze time", "2 4 6", "2s|4s|6s", CAT_MATCH, SC_MODE, "" },
+	{ "fn_hitself", "Frost hits thrower", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_zombie_health", "Zombie health", "2500 5000 10000", "2500|5000|10000 (classic ZE)", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback", "Knockback", "1.5 2.5 4", "1.5x|2.5x|4x", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_first_per", "First zombies", "6 8 12", "1 per 6 players|1 per 8 players|1 per 12 players", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_zombie_speed", "Zombie speed", "250 280 320 350", "250 (a knife's)|280|320 (classic ZE)|350", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_human_speed_bonus", "Human speed bonus", "0 10 20 30", "None|+10|+20 (classic ZE)|+30", CAT_MATCH, SC_MODE, "" },
-	{ "gm_ze_first_health", "First zombies' health", "0 15000", "10000 (2x)|15000", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_first_health", "First zombies' health", "0 15000 20000", "Twice the zombies'|15000 (classic ZE)|20000", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_release", "First zombies held", "0 3 5 10", "Off|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_late_zombie", "Late joiners as zombies", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "gm_ze_knockback_duck", "Crouch knockback", "1 0.5 0.25", "Full|0.5x|0.25x", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_zombie_gravity", "Zombie gravity", "1.0 0.8", "Normal|0.8 (classic ZE)", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_human_health", "Human health", "100 200 300", "100|200|300 (classic ZE)", CAT_MATCH, SC_MODE, "" },
+	{ "gm_ze_buy_armor", "Humans can buy armor", "0 1", "Off (classic ZE)|On", CAT_MATCH, SC_MODE, "" },
 	// gm_components' healing items (ls_heal_carry modes): in slot 5 like grenades, or F and the menu only
 	{ "ls_heal_slot", "Healing items in slot 5", "1 0", "On|Off (F and the menu only)", CAT_MATCH, SC_MODE, "" },
 	// players whose game doesn't say its language (setinfo lang) read this one: dedicated servers only
@@ -296,6 +402,7 @@ new const SETTINGS[][SettingData] =
 	{ "bot_allow_rogues",   "Rogue bots",       "1 0",                       "Some|None",                           CAT_BOT,  SC_MODE,   "" },
 	{ "bot_quota_mode",     "Bot count mode",   "normal fill match",         "Fixed|Fill server|Per human",         CAT_BOT,  SC_GLOBAL,   "" },
 	{ "bot_zombie",         "Peaceful bots",    "0 1",                      "Off|On (they don't move or shoot)",   CAT_BOT,    SC_NONE,   "" },
+	{ "bot_ls_drive", "Bots drive vehicles", "0 0.3 1", "Never|Sometimes|Whenever they can", CAT_BOT, SC_MODE, "" },
 
 	{ "mp_roundtime",       "Round time",       "1.75 3 5 6 9",             "1:45 3:00 5:00 6:00 9:00",                 CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_freezetime",      "Freeze time",      "0 3 6 10",                 "0s 3s 6s 10s",                        CAT_MATCH,  SC_MODE,   "" },
@@ -304,10 +411,16 @@ new const SETTINGS[][SettingData] =
 	{ "mp_friendlyfire",    "Friendly fire",    "0 1",                      "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_autoteambalance", "Team balance",     "1 0",                      "Auto|Off",                            CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_limitteams",      "Max team difference", "2 1 3 0",               "2 players|1 player|3 players|No limit", CAT_MATCH, SC_MODE,  "" },
+	{ "mp_tkpunish", "Punish team kills", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "mp_autokick", "Kick idlers & TKers", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
 	{ "mp_forcerespawn",    "Respawn",          "0 1 3 5",                  "Off|After 1s|After 3s|After 5s",      CAT_MATCH,  SC_MODE,   "w" },
 	{ "mp_respawn_immunitytime", "Spawn protection", "0 2 3 5",             "Off|2s|3s|5s",                        CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_forcecamera", "Dead can watch", "0 1 2", "Anyone|Own team|Own team, first person", CAT_MATCH, SC_MODE, "" },
+	{ "sv_alltalk", "All talk", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "mp_flashlight", "Flashlights", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "mp_timelimit",       "Map time limit",   "0 10 20 30 45 60",         "None|10 min|20 min|30 min|45 min|60 min", CAT_MATCH, SC_MODE, "" },
 	{ "mp_maxrounds",       "Round limit",      "0 10 16 30",               "None 10 16 30",                       CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_winlimit", "Win limit", "0 8 16", "None|8 wins|16 wins", CAT_MATCH, SC_MODE, "" },
 	{ "mp_buy_anywhere",    "Buy anywhere",     "0 1",                       "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_round_infinite",  "Endless rounds",   "0 1",                       "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_falldamage",      "Fall damage",      "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
@@ -318,6 +431,7 @@ new const SETTINGS[][SettingData] =
 	{ "mp_scoreboard_showhealth", "Scoreboard health", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_scoreboard_showmoney", "Scoreboard money", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "gm_nobomb",          "Bomb planting",    "0 1",                      "Allowed|Off",                         CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_ls_vehicles", "Vehicle fights", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
 	{ "gm_hostage_ai",      "Hostage AI",       "1 0",                      "Condition Zero|Classic 1.6",          CAT_MATCH,  SC_GLOBAL, "" },
 	{ "gg_block_objectives", "Bomb & hostages", "0 1",                      "On|Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_c4timer",         "C4 timer",         "25 35 45",                 "25s 35s 45s",                         CAT_MATCH,  SC_MODE,   "" },
@@ -326,6 +440,9 @@ new const SETTINGS[][SettingData] =
 	{ "gmdm_protect",       "Spawn protection", "0 2 4",                     "Off 2s 4s",                           CAT_MATCH,  SC_MODE,   "" },
 	{ "gmdm_guns",          "Gun menu",         "0 1 2 3 4",                "Everything|Rifles|SMGs & shotguns|Snipers|Pistols only", CAT_MATCH, SC_MODE, "" },
 	{ "gmdm_grenade",       "Free grenade",     "1 0",                       "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "gmdm_armor", "Armor", "0 1 2", "None|Kevlar|Kevlar + helmet", CAT_MATCH, SC_MODE, "" },
+	{ "gmdm_flash", "Free flashbang", "0 1", "No|Yes", CAT_MATCH, SC_MODE, "" },
+	{ "gmdm_smoke", "Free smoke grenade", "0 1", "No|Yes", CAT_MATCH, SC_MODE, "" },
 	{ "gg_dm",              "Respawn",          "1 0",                       "Instant|Next round",                  CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_dm_spawn_random", "Spawn points",     "2 0",                       "Random|Team spawns",                  CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_dm_spawn_delay",  "Respawn delay",    "0.5 1.5 3 5",               "0.5s 1.5s 3s 5s",                     CAT_MATCH,  SC_MODE,   "" },
@@ -333,11 +450,21 @@ new const SETTINGS[][SettingData] =
 	{ "gm_gg_order",        "Weapon order",     "0 1 2 3 4",                "Classic|No shotguns|Short game|Big guns first|Pistols & snipers", CAT_MATCH, SC_MODE, "g" },
 	{ "gg_warmup_timer_setting", "Warmup",       "0 30 60",                  "Off 30s 60s",                         CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_ignore_bots",     "Bots can win",     "0 2",                      "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "gg_bots_skipnade", "Bots skip grenade level", "0 1", "No|Yes", CAT_BOT, SC_MODE, "" },
 	{ "gg_kills_per_lvl",   "Kills per gun",    "1 2 3 5",                   "1 2 3 5",                             CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_kills_botmod",    "Bot kills count",  "1 0.5",                     "Full|Half",                           CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_turbo",           "New gun",          "1 0",                       "Right away|Next spawn",               CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_knife_pro",       "Knife steals a level", "1 0",                       "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_nade_glock",      "Pistol with grenade", "1 0",                       "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "gg_handicap_on", "Late joiners start", "0 1 2", "Level 1|Average level|Lowest level", CAT_MATCH, SC_MODE, "" },
+	{ "gg_nade_refresh", "New grenade after", "0 3 5 10", "Off|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
+	{ "gg_give_armor", "Armor", "0 100", "None|Kevlar + helmet", CAT_MATCH, SC_MODE, "" },
+	{ "gg_awp_oneshot", "AWP one shot", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gg_triple_on", "Triple bonus", "0 2", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "gg_suicide_penalty", "Suicide loses a level", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "gg_map_iterations", "Games per map", "1 2 3", "1|2|3", CAT_MATCH, SC_MODE, "" },
+	{ "gg_teamplay_knife_mod", "Knife level kills", "0.33 0.5 1", "A third|Half|All", CAT_MATCH, SC_MODE, "" },
+	{ "gg_teamplay_nade_mod", "Grenade level kills", "0.33 0.5 1", "A third|Half|All", CAT_MATCH, SC_MODE, "" },
 	{ "zp_deathmatch",      "Respawn",          "0 1 2 3 4",                 "Off|As human|As zombie|Random|Balanced", CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_spawn_delay",     "Respawn delay",    "2 5 10",                    "2s 5s 10s",                           CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_zombie_health_scale", "Zombie health", "0.5 1 1.5 2",             "Half|Normal|1.5x|Double",             CAT_MATCH,  SC_MODE,   "" },
@@ -349,10 +476,31 @@ new const SETTINGS[][SettingData] =
 	{ "gm_zp_specials",     "Special rounds",   "10 20 50",                 "Often|Sometimes|Rarely",              CAT_MATCH,  SC_MODE,   "z" },
 	{ "zp_nem_enabled",     "Nemesis rounds",   "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_surv_enabled",    "Survivor rounds",  "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "zp_knockback", "Knockback", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "zp_leap_zombies", "Zombie leap", "0 1 2 3", "Off|All zombies|First zombie|Last zombie", CAT_MATCH, SC_MODE, "" },
+	{ "zp_delay", "Infection starts after", "5 10 15 20", "5s|10s|15s|20s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_extra_items", "Extra items", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_classes", "Zombie classes", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_last_extrahp", "Last human bonus HP", "0 100 250 500", "None|+100|+250|+500", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_armor", "Damage zombies take", "0.5 0.75 1", "Half|75% (normal)|Full", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_damage_reward", "Damage per ammo pack", "250 500 1000 0", "250|500|1000|Off", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_unlimited_ammo", "Human unlimited ammo", "0 1 2", "Off|Reserve ammo|No reloads", CAT_MATCH, SC_MODE, "" },
+	{ "zp_remove_doors", "Remove doors", "0 1 2", "Keep|Rotating ones|All", CAT_MATCH, SC_MODE, "" },
+	{ "zp_gamemode_delay", "Infection starts after", "10 15 20 30", "10s|15s|20s|30s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_respawn_delay", "Respawn delay", "2 3 5 10", "2s|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_zombie_first_hp_multiplier", "First zombie health", "1.0 2.0 3.0", "Normal|Double|Triple", CAT_MATCH, SC_MODE, "" },
+	{ "zp_leap_zombie", "Zombie leap", "0 1 2 3", "Off|All zombies|First zombie|Last zombie", CAT_MATCH, SC_MODE, "" },
+	{ "zp_ammop_winner", "Ammo packs for a win", "1 3 5 10", "1|3|5|10", CAT_MATCH, SC_MODE, "" },
+	{ "zp_ammop_zombie_damaged_hp", "Damage per ammo pack", "250 500 1000", "250|500|1000", CAT_MATCH, SC_MODE, "" },
+	{ "zp_buy_custom_time", "Weapon menu time", "15 25 60", "15s|25s|60s", CAT_MATCH, SC_MODE, "" },
+	{ "zp_nvision_zombie", "Zombie night vision", "2 1 0", "Auto on|In inventory|None", CAT_MATCH, SC_MODE, "" },
+	{ "zp_human_armor_default", "Human armor", "0 100 200", "None|100|200", CAT_MATCH, SC_MODE, "" },
+	{ "zp_grenade_frost_duration", "Frost grenade freeze", "2 3 5", "2s|3s|5s", CAT_MATCH, SC_MODE, "" },
 
 	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5 6",            "All Knives Pistols Deagle AWP Scout Grenades", CAT_FUN, SC_MODE, "w" },
 	{ "sv_gravity",         "Gravity",          "800 600 400 210",          "Normal|Low|Lower|Scoutz & Knivez",    CAT_FUN,    SC_MODE,   "" },
 	{ "sv_airaccelerate",   "Air control",      "10 100",                   "Normal|Surf / bhop",                  CAT_FUN,    SC_MODE,   "" },
+	{ "sv_maxvelocity", "Top speed", "2000 3500", "Normal|Surf (3500)", CAT_FUN, SC_MODE, "" },
 	{ "gm_infammo",         "Unlimited ammo",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
 	{ "gm_hsonly",          "Headshots only",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
 	{ "zp_lighting",        "Zombie darkness",  "a b d g 0",                "Pitch black|Very dark|Dark|Dim|Normal lighting", CAT_MATCH, SC_MODE, "" },
@@ -1017,6 +1165,8 @@ public task_reapply_saved()
 	apply_gg_order(false)
 	apply_zp_specials()
 	apply_nobomb()
+	sync_chasecam()
+	sync_mode_cvars()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -1431,6 +1581,8 @@ apply_all(bool:restart)
 	apply_gg_order(false)
 	apply_zp_specials()
 	apply_nobomb()
+	sync_chasecam()
+	sync_mode_cvars()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -1458,15 +1610,25 @@ apply_gg_order(bool:now)
 		callfunc_end()
 }
 
-// gm_zp_specials sets the 1-in-N chance of every Zombie Plague special round
+// gm_zp_specials sets the 1-in-N chance of every Zombie Plague special round: 4.3's (zombie) or 5.0's (zp5,
+// whose sniper and assassin rounds have rows of their own)
 apply_zp_specials()
 {
-	if (!get_cvar_pointer("zp_nem_chance"))
+	if (!mode_has_flag(g_Cur, 'z'))
 		return
 	new n = clamp(get_pcvar_num(g_pZPSpecials), 2, 100)
-	new const cvars[][] = { "zp_nem_chance", "zp_surv_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance" }
-	for (new i = 0; i < sizeof cvars; i++)
-		set_cvar_num(cvars[i], n)
+	new const zp4[][] = { "zp_nem_chance", "zp_surv_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance" }
+	new const zp5[][] = { "zp_nemesis_chance", "zp_survivor_chance", "zp_swarm_chance", "zp_multi_chance", "zp_plague_chance", "zp_armageddon_chance" }
+	if (equal(g_ModeId[g_Cur], "zp5"))
+	{
+		for (new i = 0; i < sizeof zp5; i++)
+			if (get_cvar_pointer(zp5[i]))
+				set_cvar_num(zp5[i], n)
+		return
+	}
+	for (new i = 0; i < sizeof zp4; i++)
+		if (get_cvar_pointer(zp4[i]))
+			set_cvar_num(zp4[i], n)
 }
 
 saved_file(scope, path[], len)
@@ -3113,6 +3275,37 @@ apply_ls_cvars()
 }
 
 // ReGameDLL can stop the bomb being handed out at all; strip_c4 covers the rest
+// The Rules page's "Dead can watch" is mp_forcecamera; the game reads mp_forcechasecam too, which follows it
+sync_chasecam()
+{
+	if (get_cvar_pointer("mp_forcechasecam"))
+		set_cvar_num("mp_forcechasecam", get_cvar_num("mp_forcecamera"))
+}
+
+// A mode's settings that are the game DLL's own rules (Loner-Strike's mp_ls_ cvars), set after the configs and
+// when the Rules page changes them; base.cfg puts the game's own values back for every other mode
+new const MODE_GAME_CVARS[][][] =
+{
+	// Zombie Escape's Humans can buy armor: the game's buy check (the menu, autobuy, rebuy, the bots' buying)
+	{ "ze", "gm_ze_buy_armor", "mp_ls_buy_armor" },
+	// Last Stand's grenades carried: the game's carry limits (buying, picking up, the shop)
+	{ "laststand", "lst_he_carry", "mp_ls_he_carry" },
+	{ "laststand", "lst_flash_carry", "mp_ls_flash_carry" },
+	{ "laststand", "lst_smoke_carry", "mp_ls_smoke_carry" }
+}
+
+sync_mode_cvars()
+{
+	new val[16]
+	for (new i = 0; i < sizeof MODE_GAME_CVARS; i++)
+	{
+		if (!equal(g_ModeId[g_Cur], MODE_GAME_CVARS[i][0]) || !get_cvar_pointer(MODE_GAME_CVARS[i][1]) || !get_cvar_pointer(MODE_GAME_CVARS[i][2]))
+			continue
+		get_cvar_string(MODE_GAME_CVARS[i][1], val, charsmax(val))
+		set_cvar_string(MODE_GAME_CVARS[i][2], val)
+	}
+}
+
 apply_nobomb()
 {
 	if (get_cvar_pointer("mp_give_player_c4"))
@@ -4827,16 +5020,15 @@ setting_visible(s, cat)
 	// CS 1.6 only when the game has them (the game DLL goes back to classic hostages without)
 	if (equal(SETTINGS[s][SD_Cvar], "gm_hostage_ai") && (!get_cvar_pointer("hostage_ai_enable") || !file_exists("models/hostageA.mdl", true)))
 		return false
-	// GunGame has its own objectives switch, and deathmatch removes them
-	if (equal(SETTINGS[s][SD_Cvar], "gm_nobomb") && (get_cvar_pointer("gg_block_objectives") || get_cvar_pointer("gmdm_guns")))
+	// a general row this mode replaces or forces (MODE_REPLACED)
+	if (replaced_here(SETTINGS[s][SD_Cvar]))
 		return false
-	// GunGame and deathmatch have their own spawn protection: show just that one
-	if (equal(SETTINGS[s][SD_Cvar], "mp_respawn_immunitytime") && (get_cvar_pointer("gg_dm_sp_time") || get_cvar_pointer("gmdm_protect")))
+	// (Racing has no normal rounds, but crashing out puts you back in: its respawn delay shows)
+	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0])
+		&& !(equal(SETTINGS[s][SD_Cvar], "mp_forcerespawn") && equal(g_ModeId[g_Cur], "race")))
 		return false
-	if (SETTINGS[s][SD_NeedFlag][0] && !mode_has_flag(g_Cur, SETTINGS[s][SD_NeedFlag][0]))
-		return false
-	// Zombie Escape needs Zombie Plague's respawn as it is (zp_deathmatch 2, ze.cfg)
-	if ((equal(SETTINGS[s][SD_Cvar], "zp_deathmatch") || equal(SETTINGS[s][SD_Cvar], "zp_spawn_delay")) && get_cvar_pointer("gm_ze"))
+	// Deathrun's old trap helper steps back while the bot brain plays Deathrun (deathrun.cfg bot_ls_deathrun)
+	if (equal(SETTINGS[s][SD_Cvar], "dr_bot_", 7) && get_cvar_pointer("bot_ls_deathrun") && get_cvar_num("bot_ls_deathrun") > 0)
 		return false
 	// the old ball helper only plays with the Original bots; the bot brain plays SoccerJam itself
 	if (equal(SETTINGS[s][SD_Cvar], "sj_bots") && get_cvar_pointer("gm_botstyle") && get_cvar_num("gm_botstyle") != 0)
@@ -4855,6 +5047,19 @@ setting_visible(s, cat)
 	return true
 }
 
+bool:replaced_here(const cvar[])
+{
+	new list[96], me[40]
+	formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
+	for (new i = 0; i < sizeof MODE_REPLACED; i++)
+		if (equal(cvar, MODE_REPLACED[i][0]))
+		{
+			formatex(list, charsmax(list), " %s ", MODE_REPLACED[i][1])
+			return contain(list, me) != -1
+		}
+	return false
+}
+
 // a row of a mode family (MODE_FAMILIES) only in those modes; any other row always
 bool:family_ok(const cvar[])
 {
@@ -4862,7 +5067,7 @@ bool:family_ok(const cvar[])
 	{
 		if (!equal(cvar, MODE_FAMILIES[i][0], strlen(MODE_FAMILIES[i][0])))
 			continue
-		new list[64], me[40]
+		new list[96], me[40]
 		formatex(list, charsmax(list), " %s ", MODE_FAMILIES[i][1])
 		formatex(me, charsmax(me), " %s ", g_ModeId[g_Cur])
 		return contain(list, me) != -1
@@ -5075,6 +5280,10 @@ do_set(id, s, const rawval[])
 		gm_print_setting(0, "GM_SET_NEXT_ROUND", s)
 	else if (equal(cvar, "zp_", 3) || equal(cvar, "gg_dm_spawn_random") || equal(cvar, "gmdm_guns"))
 		gm_print_setting(id, "GM_SET_NEXT_SPAWN", s)
+	else if (equal(cvar, "mp_forcecamera"))
+		sync_chasecam()
+	else if (equal(cvar, "gm_ze_buy_armor") || equal(cvar, "lst_", 4))
+		sync_mode_cvars()
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))
@@ -6722,7 +6931,7 @@ public task_selfrespawn(taskid)
 {
 	new id = taskid - TASK_SELFRESPAWN
 	// a mode with its own respawn rules
-	if (!mode_has_flag(g_Cur, 'w') || get_cvar_pointer("zp_deathmatch"))
+	if (!mode_has_flag(g_Cur, 'w'))
 		return
 	if (is_user_connected(id) && !is_user_alive(id) && (cs_get_user_team(id) == CS_TEAM_T || cs_get_user_team(id) == CS_TEAM_CT))
 		ExecuteHamB(Ham_CS_RoundRespawn, id)

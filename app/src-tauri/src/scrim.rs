@@ -29,6 +29,8 @@ const STATUS_DONE: &str = "Scrim status written";
 /// The app's buttons: each becomes "gm_scrim <action>".
 const ACTIONS: &[&str] = &["start", "restart", "warmup", "pause", "unpause", "timeout"];
 const MAX_ROUNDS: &[u32] = &[24, 30];
+const OT_MONEY: &[u32] = &[10000, 16000];
+const OT_HALF: &[u32] = &[3, 5];
 const MAX_MATCHES: usize = 50;
 static LOCK: Mutex<()> = Mutex::new(());
 
@@ -49,11 +51,17 @@ pub struct Settings {
     pub pauses: u32,
     /// seconds before anyone can end a tactical pause
     pub pause_seconds: u32,
+    /// overtime: each block's start money ($10000 or $16000)
+    pub ot_money: u32,
+    /// overtime: rounds a half (MR3 or MR5)
+    pub ot_half: u32,
+    /// bot teams save, force-buy and buy together like a real team (false: they always buy)
+    pub bot_eco: bool,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { max_rounds: 30, overtime: true, knife: true, bots: true, players: 10, pauses: 2, pause_seconds: 60 }
+        Settings { max_rounds: 30, overtime: true, knife: true, bots: true, players: 10, pauses: 2, pause_seconds: 60, ot_money: 10000, ot_half: 3, bot_eco: true }
     }
 }
 
@@ -65,6 +73,12 @@ pub fn tidy(mut s: Settings) -> Settings {
     s.players = s.players.clamp(2, 32);
     s.pauses = s.pauses.min(5);
     s.pause_seconds = s.pause_seconds.clamp(15, 300);
+    if !OT_MONEY.contains(&s.ot_money) {
+        s.ot_money = 10000;
+    }
+    if !OT_HALF.contains(&s.ot_half) {
+        s.ot_half = 3;
+    }
     s
 }
 
@@ -80,6 +94,9 @@ pub fn cfg(s: &Settings) -> String {
         format!("gm_scrim_players {}", s.players),
         format!("gm_scrim_pauses {}", s.pauses),
         format!("gm_scrim_pausetime {}", s.pause_seconds),
+        format!("gm_scrim_ot_money {}", s.ot_money),
+        format!("gm_scrim_ot_half {}", s.ot_half),
+        format!("gm_scrim_boteco {}", b(s.bot_eco)),
         String::new(),
     ]
     .join("\r\n")
@@ -279,6 +296,8 @@ mod tests {
         assert_eq!((t.max_rounds, t.players, t.pauses, t.pause_seconds), (30, 2, 5, 15));
         let t = tidy(Settings { max_rounds: 24, players: 64, pause_seconds: 9999, ..Settings::default() });
         assert_eq!((t.max_rounds, t.players, t.pause_seconds), (24, 32, 300));
+        let t = tidy(Settings { ot_money: 5000, ot_half: 4, ..Settings::default() });
+        assert_eq!((t.ot_money, t.ot_half), (10000, 3), "overtime as classic matches play it unless a choice is picked");
         assert_eq!(tidy(Settings::default()), Settings::default());
         // missing fields take the defaults
         let s: Settings = serde_json::from_str(r#"{"max_rounds": 24}"#).unwrap();
@@ -288,9 +307,9 @@ mod tests {
 
     #[test]
     fn scrim_cfg_file() {
-        let s = Settings { max_rounds: 24, overtime: false, knife: true, bots: true, players: 4, pauses: 1, pause_seconds: 30 };
+        let s = Settings { max_rounds: 24, overtime: false, knife: true, bots: true, players: 4, pauses: 1, pause_seconds: 30, ot_money: 16000, ot_half: 5, bot_eco: false };
         let c = cfg(&s);
-        for line in ["gm_scrim_maxrounds 24", "gm_scrim_overtime 0", "gm_scrim_knife 1", "gm_scrim_bots 1", "gm_scrim_players 4", "gm_scrim_pauses 1", "gm_scrim_pausetime 30"] {
+        for line in ["gm_scrim_maxrounds 24", "gm_scrim_overtime 0", "gm_scrim_knife 1", "gm_scrim_bots 1", "gm_scrim_players 4", "gm_scrim_pauses 1", "gm_scrim_pausetime 30", "gm_scrim_ot_money 16000", "gm_scrim_ot_half 5", "gm_scrim_boteco 0"] {
             assert!(c.contains(&format!("{line}\r\n")), "{line}");
         }
         let dir = std::env::temp_dir().join(format!("ls-scrim-{}", std::process::id()));

@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Rodut",
-    "options": {
-      "0": "Vakio 8",
-      "1": "Lisäksi Chameleon"
-    }
+    "name": "Rodut"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimaten latausaika",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Lisäelämät",
-    "options": {
-      "0": "Ei yhtään",
-      "1": "Yksi",
-      "2": "Kaksi"
-    }
+    "name": "Lisäelämät"
   },
   "lst_waves": {
     "name": "Aallot",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Keräilyaika",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Keräilyaika"
   },
   "br_zone_start": {
-    "name": "Alue alkaa kutistua",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Alue alkaa kutistua"
   },
   "lst_overrun": {
     "name": "Tukikohta kaatuu",

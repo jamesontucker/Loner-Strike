@@ -3,6 +3,7 @@ import { SideNav } from "../SideNav";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { currentTarget, getJson, isSharedId, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { PlayBases } from "./PlayBases";
+import { ModeTables } from "./ModeTables";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
 import { serverText, hasText, tr, useLang } from "../i18n";
 import { reloadAppInfo, useAppInfo } from "../queries";
@@ -94,10 +95,10 @@ export function usePending() {
 /** The Rules page's tabs: the game's general settings by subject; anything else belongs to
  *  the mode (GunGame's weapon order, Zombie Plague's zombies, ...) and gets its own tab. */
 const RULE_TABS: [string, string, string[]][] = [
-  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb", "gm_hostage_ai"]],
-  ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
+  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_winlimit", "mp_round_infinite", "mp_c4timer", "gm_nobomb", "gm_hostage_ai"]],
+  ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams", "mp_tkpunish", "mp_autokick"]],
   ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
-  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
+  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_forcecamera", "sv_alltalk", "mp_flashlight", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
   ["voting", "voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
 ];
 const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes(cvar))?.[0] ?? "mode";
@@ -108,20 +109,29 @@ const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes
 // one it hasn't seen yet these rules (the same ones the Game Mode Menu applies).
 const GG = ["gungame", "gungame_team", "gungame_solo"];
 const DM = ["csdm", "csdm_ffa"];
+const BR = ["br", "br_duo", "br_squads"];
 const FAMILIES: [string, string[]][] = [
-  ["gm_gg_", GG], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
+  ["mp_ls_vehicles", ["fun"]], ["bot_ls_drive", ["fun"]], ["ls_ammo_scarce", BR], ["ls_death_crates", BR], ["ls_squad_ff", ["br_duo", "br_squads"]], ["sv_maxvelocity", ["surf"]], ["gm_gg_", GG], ["gg_handicap_on", ["gungame", "gungame_solo"]], ["gg_bots_skipnade", ["gungame", "gungame_solo"]], ["gg_teamplay_", ["gungame_team"]], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_spawn_delay", ["zombie"]], ["zp_zombie_health_scale", ["zombie"]], ["zp_zombie_speed_scale", ["zombie"]], ["zp_zombie_first_hp_multiplier", ["zp5"]], ["zp_zombie_first_hp", ["zombie"]], ["zp_human_speed", ["zombie"]], ["zp_nvg_give", ["zombie"]], ["zp_human_health", ["zombie"]], ["zp_nem_enabled", ["zombie"]], ["zp_surv_enabled", ["zombie"]], ["zp_sniper_chance", ["zp5"]], ["zp_assassin_enable", ["zp5"]], ["zp_lighting", ["zombie", "zp5"]], ["zp_gamemode_delay", ["zp5", "ze"]], ["zp_respawn_delay", ["zp5"]], ["zp_leap_zombies", ["zombie"]], ["zp_leap_zombie", ["zp5"]], ["zp_ammop_", ["zp5", "ze"]], ["zp_buy_custom_time", ["zp5", "ze"]], ["zp_nvision_zombie", ["zp5", "ze"]], ["zp_human_armor_default", ["zp5", "ze"]], ["zp_grenade_frost_duration", ["zp5", "ze"]], ["zp_remove_doors", ["zombie", "zp5"]], ["zp_knockback", ["zombie"]], ["zp_delay", ["zombie"]], ["zp_extra_items", ["zombie"]], ["zp_zombie_classes", ["zombie"]], ["zp_human_last_extrahp", ["zombie"]], ["zp_zombie_armor", ["zombie"]], ["zp_human_damage_reward", ["zombie"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
-  ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["gm_botbuild_", ["basebuilder"]], ["sj_", ["soccerjam"]], ["deathrace_", ["deathrace"]],
+  ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_bleed", ["br_duo", "br_squads"]], ["br_lobby", ["br_duo", "br_squads"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["gm_botbuild", ["basebuilder"]], ["sj_", ["soccerjam"]], ["fn_", ["deathrace"]], ["deathrace_", ["deathrace"]],
 ];
 // (gamemodes.sma's MODE_FAMILIES is the same table: the game hides a row of another mode's
 // family even while that mode's cvar is still registered from an earlier map)
 /** Settings only for modes with a flag in modes.ini (the Game Mode Menu's SD_NeedFlag). */
 const NEEDS_FLAG: Record<string, string> = { gm_weapons: "w", gm_gg_order: "g", gm_zp_specials: "z", mp_forcerespawn: "w", gm_autorespawn: "w" };
-/** General settings a mode replaces with its own (gamemodes.sma's setting_visible). */
-const REPLACED_IN: Record<string, string[]> = { gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM], zp_deathmatch: ["ze"], zp_spawn_delay: ["ze"] };
+/** Modes a flagged setting shows in all the same (Racing's respawn after a crash). */
+const FLAG_ALSO: Record<string, string[]> = { mp_forcerespawn: ["race"] };
+/** General settings a mode replaces with its own or forces itself (gamemodes.sma's MODE_REPLACED). */
+const REPLACED_IN: Record<string, string[]> = {
+  gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM, "paintball"], zp_deathmatch: ["ze"], mp_round_infinite: ["ze", "practice"],
+  mp_maxrounds: ["match"], mp_timelimit: ["match"], mp_winlimit: ["match"], mp_flashlight: ["zombie", "zp5", "ze"],
+  mp_roundtime: ["practice", "basebuilder"], mp_freezetime: ["practice"], mp_autoteambalance: ["practice"], mp_limitteams: ["practice"], mp_c4timer: ["practice"], gm_infammo: ["practice"], gm_hsonly: ["practice"],
+  mp_startmoney: ["practice", ...BR], mp_buytime: ["practice", ...BR], mp_free_armor: BR, mp_buy_anywhere: ["laststand"], br_squad: ["br_duo", "br_squads"],
+};
 
-/** Per game or server: servers can have different mods. */
-const seenKey = (mode: string) => `ls.modeSettings.${targetKey()}.${mode}`;
+/** Per game or server: servers can have different mods. (v2: the lists games before 2.0's
+ *  visibility fix showed had rows of other modes, and none of the rows added with it) */
+const seenKey = (mode: string) => `ls.modeSettings2.${targetKey()}.${mode}`;
 function seenSettings(mode: string): string[] | null {
   try {
     const v = JSON.parse(localStorage.getItem(seenKey(mode)) ?? "null");
@@ -142,10 +152,10 @@ function rememberSettings(data: Online) {
 function belongsTo(s: Setting, mode: Mode): boolean {
   const seen = seenSettings(mode.id);
   if (seen) return seen.includes(s.cvar);
-  if (NEEDS_FLAG[s.cvar]) return mode.flags.includes(NEEDS_FLAG[s.cvar]);
+  if (REPLACED_IN[s.cvar]?.includes(mode.id)) return false;
+  if (NEEDS_FLAG[s.cvar]) return mode.flags.includes(NEEDS_FLAG[s.cvar]) || !!FLAG_ALSO[s.cvar]?.includes(mode.id);
   const fam = FAMILIES.find(([prefix]) => s.cvar.startsWith(prefix));
-  if (fam) return fam[1].includes(mode.id);
-  return !REPLACED_IN[s.cvar]?.includes(mode.id);
+  return !fam || fam[1].includes(mode.id);
 }
 
 /** Another mode's saved settings, for the Rules page's mode picker. */
@@ -184,7 +194,7 @@ const JB_PARENT: Record<string, string> = {
   gm_jb_game_streak: "gm_jb_games", gm_jb_order_deadline: "gm_jb_auto_fd",
 };
 /** Settings that need Loner-Strike's game DLL (its ls_bot), as gamemodes.sma's setting_visible. */
-const NEEDS_LS_DLL = ["gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_botchat_stop"];
+const NEEDS_LS_DLL = ["gm_bf_salute", "gm_bf_look", "gm_bf_celebrate", "gm_botchat_stop", "mp_ls_vehicles", "bot_ls_drive"];
 /** Whether a setting shows for the next game: setting_visible's rules, without a game to ask. */
 function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], foundation: boolean): boolean {
   // a Jailbreak row that only matters while the one above it is on (gamemodes.sma's jb_parent_on)
@@ -198,6 +208,8 @@ function savedVisible(s: Setting, mode: Mode | undefined, all: Setting[], founda
   // what the bots from elsewhere speak only matters when there are some (gamemodes.sma's setting_visible)
   if (s.cvar === "gm_botlang_other") return Number(all.find((x) => x.cvar === "gm_botlang_mix")?.value || "0") !== 0;
   if (NEEDS_LS_DLL.includes(s.cvar) && !foundation) return false;
+  // Deathrun's old trap helper steps back while the bot brain (Loner-Strike's game DLL) plays Deathrun
+  if (s.cvar.startsWith("dr_bot_") && foundation) return false;
   const style = Number(all.find((x) => x.cvar === "gm_botstyle")?.value || "1");
   // the style's own personalities replace the roster; its switches only matter with a style on
   if (s.cvar === "bot_profile_db") return style === 0;
@@ -526,6 +538,8 @@ export function SettingsPage({
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
         {/* a hosted server's Base Builder: the bases you saved in Play, there too (savedbases.rs) */}
         {cat === 2 && !searching && tab === "mode" && (other ? other.id : saved ? saved.mode : playing) === "basebuilder" && hostedServer() && <PlayBases server={hostedServer()!} />}
+        {/* the mode's tables: classes, item costs, heroes, loot (modetables.rs) */}
+        {cat === 2 && !searching && tab === "mode" && <ModeTables mode={other ? other.id : saved ? saved.mode : playing} />}
         </PartsNav>
       </div>
     </div>

@@ -568,6 +568,8 @@ new const MODELHANDS[]	=	 "models/basebuildervt/kosa/v_hand.mdl";
 new const MAXLVLCLASS 	=	30;
 enum{ human_FREE, human_HEALER, human_ELEKTRYK, human_LAB, human_HUNTER,  human_SHOOTER, human_BULLDOZER,human_MAG, human_ICEMAG, human_AIM, human_BOOMBERMA, human_TRUPOSZ, human_SEARCH, human_MINER,  human_TOTAL };
 
+// Loner-Strike: bb_unlocks (basebuilder.sma bbNeedLevel/bbNeedTime/bbClassCost)
+new gCvarUnlocks;
 new const defaultCostClass = 7500;
 new const classesHuman[human_TOTAL][5][] = {	
 	// NAZWA		| OPIS												| CENA 		| ULEPSZENIE CENA	| ID MOCY

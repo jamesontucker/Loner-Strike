@@ -2800,3 +2800,19 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .career-hint-text { flex: 1 1 auto; min-width: 0; }
 .career-hint-text b { color: var(--signal); font-weight: 700; }
 .career-hint-x { flex: none; font-size: 18px; line-height: 1; }
+
+/* The Rules page's tables (ModeTables.tsx): a mode's classes, item costs, heroes, loot */
+.mode-tables { margin-top: 18px; }
+.mode-table { border-top: 1px solid var(--bevel-lo); padding-top: 12px; }
+.mode-table h3 { margin: 0 0 4px; }
+.mode-table > p { margin: 0 0 10px; max-width: 78ch; }
+.mode-table-scroll { overflow-x: auto; max-width: 100%; }
+.mode-table table { border-collapse: collapse; min-width: 0; }
+.mode-table th, .mode-table td { padding: 4px 10px 4px 0; text-align: left; vertical-align: middle; white-space: nowrap; }
+.mode-table thead th { font-weight: 600; color: var(--bone-dim); border-bottom: 1px solid var(--bevel-lo); }
+.mode-table tbody th { font-weight: 500; }
+.mode-table input[type="number"] { width: 88px; }
+.mode-table input[type="text"] { width: 150px; }
+.mode-table input.edited { outline: 1px solid var(--signal); }
+.mode-table .row-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+.mode-table .sort { margin-bottom: 8px; }

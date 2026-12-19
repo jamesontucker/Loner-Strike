@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Päällä|Pois
 GMS_KZ_HOOK_PRIZE = Koukku maaliin pääsyn jälkeen
 GMS_KZ_HOOK_PRIZE_V = Päällä|Pois
 GMS_DEATHRUN_LIFESYSTEM = Lisäelämät
-GMS_DEATHRUN_LIFESYSTEM_V = Ei yhtään|Yksi|Kaksi
 GMS_LST_WAVES = Aallot
 GMS_LST_WAVES_V = 5|10|15|Loputon
 GMS_LST_DIFFICULTY = Aaltojen vaikeus

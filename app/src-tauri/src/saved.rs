@@ -489,13 +489,45 @@ mod tests {
         assert!(table_choices(row("amx_language")).0.starts_with("en ru "));
         assert_eq!(family_of("gm_ze_knockback"), Some(vec!["ze".to_string()]));
         // ZE's speeds and its classic options (the options' first choice is how it played before: off)
-        for (c, n, first) in [("gm_ze_zombie_speed", 4, "250"), ("gm_ze_human_speed_bonus", 4, "0"), ("gm_ze_release", 4, "0"), ("gm_ze_late_zombie", 2, "0"), ("gm_ze_first_health", 2, "0"), ("gm_ze_knockback_duck", 3, "1")] {
+        for (c, n, first) in [("gm_ze_zombie_speed", 4, "250"), ("gm_ze_human_speed_bonus", 4, "0"), ("gm_ze_release", 4, "0"), ("gm_ze_late_zombie", 2, "0"), ("gm_ze_first_health", 3, "0"), ("gm_ze_knockback_duck", 3, "1")] {
             assert_eq!(family_of(c), Some(vec!["ze".to_string()]), "{c}");
             let r = row(c);
             assert_eq!((r.cat, r.scope, r.values.split(' ').count(), r.labels.split('|').count(), r.values.split(' ').next()), (CAT_MATCH, SC_MODE, n, n, Some(first)), "{c}");
         }
+        // Zombie Plague 4.3's and 5.0's own cvars: only their version's modes (the zp_ family is all three)
+        assert_eq!(family_of("zp_human_health"), Some(vec!["zombie".to_string()]));
+        assert_eq!(family_of("zp_sniper_chance"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_starting_ammo_packs").map(|m| m.len()), Some(3));
+        // (the first prefix that fits decides: 5.0's multiplier isn't 4.3's zp_zombie_first_hp, nor zp_leap_zombie 4.3's zp_leap_zombies)
+        assert_eq!(family_of("zp_zombie_first_hp_multiplier"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_leap_zombies"), Some(vec!["zombie".to_string()]));
+        assert_eq!(family_of("zp_leap_zombie"), Some(vec!["zp5".to_string()]));
+        assert_eq!(family_of("zp_gamemode_delay"), Some(vec!["zp5".to_string(), "ze".to_string()]));
+        assert_eq!(family_of("zp_remove_doors"), Some(vec!["zombie".to_string(), "zp5".to_string()]));
+        assert_eq!(family_of("gm_ze_zombie_gravity"), Some(vec!["ze".to_string()]));
+        // Base Builder's bot switch itself (gm_botbuild, no underscore after it) is Base Builder's
+        assert_eq!(family_of("gm_botbuild"), Some(vec!["basebuilder".to_string()]));
+        assert_eq!(family_of("fn_freeze_duration"), Some(vec!["deathrace".to_string()]));
+        // (the game DLL's vehicle switches: Fun's rows only; Racing sets mp_ls_vehicles from Racers can fight)
+        assert_eq!(family_of("mp_ls_vehicles"), Some(vec!["fun".to_string()]));
+        // Battle Royale's squad-only rows, and gm_components' pieces it turns on
+        assert_eq!(family_of("br_bleed"), Some(vec!["br_duo".to_string(), "br_squads".to_string()]));
+        assert_eq!(family_of("br_drops").map(|m| m.len()), Some(3));
+        assert_eq!(family_of("ls_ammo_scarce").map(|m| m.len()), Some(3));
+        assert_eq!(family_of("ls_squad_ff"), Some(vec!["br_duo".to_string(), "br_squads".to_string()]));
+        assert_eq!((row("bb_unlocks").values.as_str(), row("bb_prep_time").values.as_str()), ("0 1 2", "20 30 40 60"));
+        assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
+        // GunGame's team-only and solo-only rows (teamplay ignores handicaps and the bots' grenade skip)
+        assert_eq!(family_of("gg_teamplay_knife_mod"), Some(vec!["gungame_team".to_string()]));
+        assert_eq!(family_of("gg_handicap_on"), Some(vec!["gungame".to_string(), "gungame_solo".to_string()]));
+        assert_eq!(family_of("gg_nade_refresh").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
+        // the game's general rules every mode has (Top speed is Surf's)
+        for c in ["mp_winlimit", "mp_tkpunish", "mp_autokick", "mp_forcecamera", "sv_alltalk", "mp_flashlight"] {
+            assert_eq!((family_of(c), row(c).scope), (None, SC_MODE), "{c}");
+        }
+        assert_eq!(family_of("sv_maxvelocity"), Some(vec!["surf".to_string()]));
         assert_eq!(row("gm_gg_order").flag, "g");
         let heal = row("ls_heal_slot");
         assert_eq!((heal.values.as_str(), heal.cat, heal.scope), ("1 0", CAT_MATCH, SC_MODE));

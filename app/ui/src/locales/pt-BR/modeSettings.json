@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Raças",
-    "options": {
-      "0": "As 8 padrão",
-      "1": "Mais Chameleon"
-    }
+    "name": "Raças"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown da ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vidas extras",
-    "options": {
-      "0": "Nenhuma",
-      "1": "Uma",
-      "2": "Duas"
-    }
+    "name": "Vidas extras"
   },
   "lst_waves": {
     "name": "Ondas",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Tempo de loot",
-    "options": {
-      "0": "10s",
-      "1": "20s",
-      "2": "40s"
-    }
+    "name": "Tempo de loot"
   },
   "br_zone_start": {
-    "name": "Zona começa após",
-    "options": {
-      "0": "20s",
-      "1": "40s",
-      "2": "90s"
-    }
+    "name": "Zona começa após"
   },
   "lst_overrun": {
     "name": "Base invadida após",

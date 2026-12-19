@@ -21,7 +21,7 @@
 	  - classic ZE options, all off by default (as it played before): the first zombies held frozen at
 	    their spawn for gm_ze_release seconds after the pick, with a countdown; someone who joins after
 	    the pick spawns straight in as a zombie (gm_ze_late_zombie); the first zombies' health set to
-	    gm_ze_first_health (0: zp_zombie_first_hp_multiplier times the others'); a crouching zombie's
+	    gm_ze_first_health (0: zp_zombie_first_hp_multiplier times the others'; never below theirs); a crouching zombie's
 	    knockback scaled by gm_ze_knockback_duck (read by zp50_knockback, in place of zp_knockback_ducking);
 	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
 	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
@@ -74,6 +74,10 @@ new g_pOn, g_pFirstPer, g_pHealth, g_pDebug
 new g_pDelay, g_pRoundTime, g_pFirstMult
 new g_pZombieSpeed, g_pHumanBonus, g_pMaxSpeed
 new g_pRelease, g_pLateZombie, g_pFirstHealth
+new g_pGravity, g_pHumanHealth
+// humans buying armor (gm_ze_buy_armor 0, classic ZE: nobody has armor to stop a claw infecting): the game DLL's
+// mp_ls_buy_armor refuses kevlar and helmets in every buy (the menu, the commands, autobuy, rebuy, the bots')
+new g_pBuyArmor
 new bool:g_held[33], g_releaseLeft
 new bool:g_spawnedRound[33], Float:g_lateSeen[33]
 new bool:g_started, bool:g_escape, bool:g_ended
@@ -124,14 +128,18 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_ze", "1")
 	g_pFirstPer = register_cvar("gm_ze_first_per", "8")
-	g_pHealth = register_cvar("gm_ze_zombie_health", "5000")
+	g_pHealth = register_cvar("gm_ze_zombie_health", "10000")
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
 	g_pZombieSpeed = register_cvar("gm_ze_zombie_speed", "320")
 	g_pHumanBonus = register_cvar("gm_ze_human_speed_bonus", "20")
 	g_pRelease = register_cvar("gm_ze_release", "0")
 	g_pLateZombie = register_cvar("gm_ze_late_zombie", "0")
-	g_pFirstHealth = register_cvar("gm_ze_first_health", "0")
+	g_pFirstHealth = register_cvar("gm_ze_first_health", "15000")
 	register_cvar("gm_ze_knockback_duck", "0.25")	// (read by zp50_knockback)
+	// a zombie's gravity (1: the class's own, as always; classic ZE 0.8) and a human's health (100: the class's)
+	g_pGravity = register_cvar("gm_ze_zombie_gravity", "1.0")
+	g_pHumanHealth = register_cvar("gm_ze_human_health", "100")
+	g_pBuyArmor = register_cvar("gm_ze_buy_armor", "0")
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
 	g_pRescueMaps = register_cvar("gm_ze_rescue_maps", "")
@@ -168,6 +176,7 @@ public plugin_cfg()
 	g_pMaxSpeed = get_cvar_pointer("sv_maxspeed")
 	hook_cvar_change(g_pZombieSpeed, "speed_changed")
 	hook_cvar_change(g_pHumanBonus, "speed_changed")
+	hook_cvar_change(g_pGravity, "gravity_changed")
 	if (g_pMaxSpeed)
 		hook_cvar_change(g_pMaxSpeed, "speed_changed")
 	raise_maxspeed()
@@ -175,6 +184,8 @@ public plugin_cfg()
 	g_brain = ver && get_pcvar_num(ver) >= 5
 	set_task(0.5, "task_check", TASK_CHECK, _, _, "b")
 	set_task(1.0, "task_clock", TASK_CLOCK, _, _, "b")
+	hook_cvar_change(g_pBuyArmor, "buy_armor_changed")
+	buy_armor_apply()
 	brain("ze on")
 	// (an env_explosion takes itself out after it goes off, and a new round doesn't bring it back:
 	// made repeatable, it's there again next round - ze_blackmesa_cave's lost its blast after one)
@@ -419,17 +430,18 @@ public zp_fw_gamemodes_start(game_mode_id)
 		new id = alive[k]
 		alive[k] = alive[--n]
 		zp_core_infect(id, id)
-		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)) * mult)
 	}
 	g_sentBack = g_sentBots = 0
+	// the first zombies' health: the setting's, or (0) ZP's multiplier times the others' - never less than theirs
 	new Float:firstHp = get_pcvar_float(g_pFirstHealth)
+	if (firstHp <= 0.0)
+		firstHp = float(get_pcvar_num(g_pHealth)) * mult
+	firstHp = floatmax(firstHp, float(get_pcvar_num(g_pHealth)))
 	for (new id = 1; id <= MaxClients; id++)
 		if (is_user_alive(id) && zp_core_is_zombie(id))
 		{
 			send_back(id)
-			// (the first zombies' health, set: ZP's own first one had ZP's multiplier, this plugin's picks the same)
-			if (firstHp > 0.0)
-				set_pev(id, pev_health, firstHp)
+			set_pev(id, pev_health, firstHp)
 			hold(id)
 		}
 	start_release()
@@ -464,7 +476,37 @@ public zp_fw_core_infect_post(id, attacker)
 	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
 		return
 	set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)))
+	apply_gravity(id)
 	apply_speed(id)
+}
+
+// a human (each spawn, and an antidote): ZE's health when it isn't the class's 100
+public zp_fw_core_cure_post(id, attacker)
+{
+	if (!get_pcvar_num(g_pOn) || !is_user_alive(id))
+		return
+	new hp = get_pcvar_num(g_pHumanHealth)
+	if (hp > 0 && hp != 100)
+		set_pev(id, pev_health, float(clamp(hp, 1, 2000)))
+}
+
+/* ---- gravity ---- */
+
+// a zombie's gravity: ZE's when it isn't 1 (the class's own, Classic Zombie's 1.0, as it always played)
+apply_gravity(id)
+{
+	new Float:g = get_pcvar_float(g_pGravity)
+	if (g > 0.0 && floatabs(g - 1.0) > 0.001 && zp_core_is_zombie(id))
+		set_pev(id, pev_gravity, floatclamp(g, 0.1, 2.0))
+}
+
+// changed while ZE plays (the Rules page): the zombies now (back to 1.0 when it goes back to 1)
+public gravity_changed(pcvar, const old[], const now[])
+{
+	new Float:g = floatclamp(str_to_float(now), 0.1, 2.0)
+	for (new id = 1; id <= MaxClients; id++)
+		if (is_user_alive(id) && zp_core_is_zombie(id))
+			set_pev(id, pev_gravity, g)
 }
 
 /* ---- speeds ---- */
@@ -923,3 +965,23 @@ ze_over(const side[], const why[])
 			if (is_user_alive(id) && !zp_core_is_zombie(id))
 				ls_happened("ze_on_escaped", id)
 }
+
+/* ---- armor (gm_ze_buy_armor) ---- */
+
+// Off (classic ZE, as z0h1r-LK/Zombie_Escape: no buy zone, ze_human_armor 0): nobody can buy kevlar or a helmet,
+// so a claw infects. The game DLL does it (Loner-Strike's mp_ls_buy_armor, in its own check before anything is
+// bought: the menu, the vest commands, autobuy, rebuy and the bots' buying), the same in Play and on a server.
+// gamemodes.sma sets it after each config pass (sync_mode_cvars: base.cfg puts back 1 for every other mode); here
+// for a change made some other way. (A game DLL without the cvar: armor stays buyable.)
+buy_armor_apply()
+{
+	new p = get_cvar_pointer("mp_ls_buy_armor")
+	if (!p || !get_pcvar_num(g_pOn))
+		return
+	new want = get_pcvar_num(g_pBuyArmor) ? 1 : 0
+	if (get_pcvar_num(p) != want)
+		set_pcvar_num(p, want)
+}
+
+public buy_armor_changed(pcvar, const old[], const now[])
+	buy_armor_apply()

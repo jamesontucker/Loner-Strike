@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Aktif|Nonaktif
 GMS_KZ_HOOK_PRIZE = Hook setelah finish
 GMS_KZ_HOOK_PRIZE_V = Aktif|Nonaktif
 GMS_DEATHRUN_LIFESYSTEM = Nyawa tambahan
-GMS_DEATHRUN_LIFESYSTEM_V = Tidak ada|Satu|Dua
 GMS_LST_WAVES = Gelombang
 GMS_LST_WAVES_V = 5|10|15|Tanpa akhir
 GMS_LST_DIFFICULTY = Kesulitan gelombang

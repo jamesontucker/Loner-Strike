@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "İrqlər",
-    "options": {
-      "0": "Standart 8",
-      "1": "Üstəgəl Buqələmun"
-    }
+    "name": "İrqlər"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate cooldown",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Əlavə həyatlar",
-    "options": {
-      "0": "Yoxdur",
-      "1": "Bir",
-      "2": "İki"
-    }
+    "name": "Əlavə həyatlar"
   },
   "lst_waves": {
     "name": "Dalğalar",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Qənimət vaxtı",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Qənimət vaxtı"
   },
   "br_zone_start": {
-    "name": "Zona başlayır",
-    "options": {
-      "0": "20 s sonra",
-      "1": "40 s sonra",
-      "2": "90 s sonra"
-    }
+    "name": "Zona başlayır"
   },
   "lst_overrun": {
     "name": "Baza düşür",

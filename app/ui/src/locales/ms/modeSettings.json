@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Race",
-    "options": {
-      "0": "Standard 8",
-      "1": "Tambah Chameleon"
-    }
+    "name": "Race"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Nyawa tambahan",
-    "options": {
-      "0": "Tiada",
-      "1": "Satu",
-      "2": "Dua"
-    }
+    "name": "Nyawa tambahan"
   },
   "lst_waves": {
     "name": "Gelombang",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Masa loot",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Masa loot"
   },
   "br_zone_start": {
-    "name": "Zon bermula selepas",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zon bermula selepas"
   },
   "lst_overrun": {
     "name": "Base tumbang selepas",

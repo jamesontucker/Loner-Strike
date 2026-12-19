@@ -1476,7 +1476,7 @@ for it is the owner's call.
 - `gm_ze_late_zombie` "Late joiners spawn as zombies": someone on a team who hasn't spawned this round, after the
   pick and before the escape went off, comes in as a zombie (ZP's respawn as zombie). Off: the game keeps them out
   until the next round (ReGameDLL's 20 s rule with both sides filled).
-- `gm_ze_first_health` "First zombies' health" (10000 (2x) / 15000): 0 keeps ZP's `zp_zombie_first_hp_multiplier`
+- `gm_ze_first_health` "First zombies' health" (twice the zombies' / 15000 / 20000; default 15000 since 2026-12-19, classic ZE): 0 keeps ZP's `zp_zombie_first_hp_multiplier`; never below `gm_ze_zombie_health` (10000 since 2026-12-19)
   times the zombie health.
 - `gm_ze_knockback_duck` "Crouching zombies' knockback" (Full / 0.5x / 0.25x, default 0.25x): read by zp50_knockback
   in ZE in place of `zp_knockback_ducking`. ZP5 already took 0.25x off a zombie crouched on the ground, so 0.25x is

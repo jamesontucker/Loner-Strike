@@ -510,7 +510,6 @@ GMS_PBMOVES_ENABLED_V = Activado|Desactivado
 GMS_KZ_HOOK_PRIZE = Gancho al terminar
 GMS_KZ_HOOK_PRIZE_V = Activado|Desactivado
 GMS_DEATHRUN_LIFESYSTEM = Vidas extra
-GMS_DEATHRUN_LIFESYSTEM_V = Ninguna|Una|Dos
 GMS_LST_WAVES = Oleadas
 GMS_LST_WAVES_V = 5|10|15|Sin fin
 GMS_LST_DIFFICULTY = Dificultad de las oleadas

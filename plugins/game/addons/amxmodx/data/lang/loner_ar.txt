@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = تشغيل|إيقاف
 GMS_KZ_HOOK_PRIZE = خطّاف بعد الإنهاء
 GMS_KZ_HOOK_PRIZE_V = تشغيل|إيقاف
 GMS_DEATHRUN_LIFESYSTEM = أرواح إضافية
-GMS_DEATHRUN_LIFESYSTEM_V = لا شيء|واحدة|اثنتان
 GMS_LST_WAVES = الموجات
 GMS_LST_WAVES_V = 5|10|15|بلا نهاية
 GMS_LST_DIFFICULTY = صعوبة الموجات

@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Irqlar",
-    "options": {
-      "0": "Standart 8 ta",
-      "1": "Chameleon bilan"
-    }
+    "name": "Irqlar"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate kuldauni",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Qo‘shimcha jonlar",
-    "options": {
-      "0": "Yo‘q",
-      "1": "Bitta",
-      "2": "Ikkita"
-    }
+    "name": "Qo‘shimcha jonlar"
   },
   "lst_waves": {
     "name": "To‘lqinlar",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Lut yig‘ish vaqti",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Lut yig‘ish vaqti"
   },
   "br_zone_start": {
-    "name": "Zona boshlanishi",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zona boshlanishi"
   },
   "lst_overrun": {
     "name": "Baza qulashi",

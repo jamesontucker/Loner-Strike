@@ -188,11 +188,11 @@ public plugin_init( ) {
 			DispatchSpawn( iEntity );
 		}
 		
-		if( get_pcvar_num( g_pSemiclip ) ) {
-			CollectTouchBoxes( );
-			register_forward( FM_StartFrame,	"FwdStartFrame", 0 );
-			register_forward( FM_AddToFullPack,	"FwdFullPack",   1 );
-		}
+		// (Loner-Strike: always hooked, deathrun_semiclip read each frame, so the Rules page's switch works
+		// at once; it was read once here)
+		CollectTouchBoxes( );
+		register_forward( FM_StartFrame,	"FwdStartFrame", 0 );
+		register_forward( FM_AddToFullPack,	"FwdFullPack",   1 );
 		
 		g_bEnabled = true;
 		
@@ -659,8 +659,20 @@ public FwdStartFrame( ) {
 	if( !g_bEnabled )
 		return FMRES_IGNORED;
 	
-	static iPlayers[ 32 ], iNum, iPlayer, iPlayer2, i, j;
+	static iPlayers[ 32 ], iNum, iPlayer, iPlayer2, i, j, bool:bWasOn;
 	get_players( iPlayers, iNum, "aeh", "CT" ); // CZ: include bots
+	
+	// (Loner-Strike: switched off - everyone solid again, once)
+	if( !get_pcvar_num( g_pSemiclip ) ) {
+		if( bWasOn ) {
+			arrayset( g_iSemiClip, 0, sizeof g_iSemiClip );
+			for( i = 0; i < iNum; i++ )
+				set_pev( iPlayers[ i ], pev_solid, SOLID_SLIDEBOX );
+			bWasOn = false;
+		}
+		return FMRES_IGNORED;
+	}
+	bWasOn = true;
 	
 	arrayset( g_iSemiClip, 0, sizeof g_iSemiClip );
 	

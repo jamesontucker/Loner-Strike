@@ -509,7 +509,6 @@ GMS_PBMOVES_ENABLED_V = Укл.|Выкл.
 GMS_KZ_HOOK_PRIZE = Крук пасля фінішу
 GMS_KZ_HOOK_PRIZE_V = Укл.|Выкл.
 GMS_DEATHRUN_LIFESYSTEM = Дадатковыя жыцці
-GMS_DEATHRUN_LIFESYSTEM_V = Няма|Адно|Два
 GMS_LST_WAVES = Хвалі
 GMS_LST_WAVES_V = 5|10|15|Бясконца
 GMS_LST_DIFFICULTY = Складанасць хваль

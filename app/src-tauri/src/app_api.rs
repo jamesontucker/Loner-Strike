@@ -1228,7 +1228,14 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     // the fixed Ham Sandwich, if something put another one in since setup (hamguard.rs)
     let restored = {
         let dir = g.dir.clone();
-        tokio::task::spawn_blocking(move || crate::hamguard::before_start(&dir, "Play")).await.ok().flatten()
+        tokio::task::spawn_blocking(move || {
+            // (and the Rules page's tables back in their files, if an update put the shipped ones back)
+            crate::modetables::before_start(&dir);
+            crate::hamguard::before_start(&dir, "Play")
+        })
+        .await
+        .ok()
+        .flatten()
     };
     // (a map hosted: the helpers it uses start now, while the game loads it: hostwatch.rs)
     if !start.is_empty() {

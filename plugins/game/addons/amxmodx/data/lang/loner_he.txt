@@ -253,7 +253,6 @@ GMS_PBMOVES_ENABLED_V = פועל|כבוי
 GMS_KZ_HOOK_PRIZE = וו אחרי סיום
 GMS_KZ_HOOK_PRIZE_V = פועל|כבוי
 GMS_DEATHRUN_LIFESYSTEM = חיים נוספים
-GMS_DEATHRUN_LIFESYSTEM_V = אין|אחד|שניים
 GMS_LST_WAVES = גלים
 GMS_LST_WAVES_V = 5|10|15|בלי סוף
 GMS_LST_DIFFICULTY = קושי הגלים

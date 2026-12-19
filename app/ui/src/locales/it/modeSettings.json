@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Razze",
-    "options": {
-      "0": "Le 8 standard",
-      "1": "Più Camaleonte"
-    }
+    "name": "Razze"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown dell'ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Vite extra",
-    "options": {
-      "0": "Nessuna",
-      "1": "Una",
-      "2": "Due"
-    }
+    "name": "Vite extra"
   },
   "lst_waves": {
     "name": "Ondate",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Tempo per lootare",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Tempo per lootare"
   },
   "br_zone_start": {
-    "name": "La zona parte dopo",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "La zona parte dopo"
   },
   "lst_overrun": {
     "name": "Base invasa dopo",

@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Ras",
-    "options": {
-      "0": "Standar 8",
-      "1": "Plus Chameleon"
-    }
+    "name": "Ras"
   },
   "wc3_ult_cooldown": {
     "name": "Cooldown ultimate",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Nyawa tambahan",
-    "options": {
-      "0": "Tidak ada",
-      "1": "Satu",
-      "2": "Dua"
-    }
+    "name": "Nyawa tambahan"
   },
   "lst_waves": {
     "name": "Gelombang",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Waktu loot",
-    "options": {
-      "0": "10 dtk",
-      "1": "20 dtk",
-      "2": "40 dtk"
-    }
+    "name": "Waktu loot"
   },
   "br_zone_start": {
-    "name": "Zona mulai setelah",
-    "options": {
-      "0": "20 dtk",
-      "1": "40 dtk",
-      "2": "90 dtk"
-    }
+    "name": "Zona mulai setelah"
   },
   "lst_overrun": {
     "name": "Base jebol setelah",

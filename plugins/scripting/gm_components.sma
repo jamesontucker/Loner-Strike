@@ -9926,6 +9926,16 @@ stock load_loot()
 	{
 		formatex(path, charsmax(path), "%s/gamemodes/%s.loot.ini", dir, g_modeId);
 		any = read_loot(path) || any;
+		/* the host's tables from the Rules page (the app's modetables.rs), in the data folder: an update
+		   never puts them back; each table there replaces the one of that name */
+		new data[160];
+		get_datadir(data, charsmax(data));
+		formatex(path, charsmax(path), "%s/gamemodes/%s.loot.ini", data, g_modeId);
+		if (read_loot(path))
+		{
+			any = true;
+			log_amx("[components] loot: the host's tables from %s", path);
+		}
 	}
 	if (!any)
 		builtin_loot();

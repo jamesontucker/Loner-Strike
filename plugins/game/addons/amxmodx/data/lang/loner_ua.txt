@@ -510,7 +510,6 @@ GMS_PBMOVES_ENABLED_V = Увімк.|Вимк.
 GMS_KZ_HOOK_PRIZE = Гак після фінішу
 GMS_KZ_HOOK_PRIZE_V = Увімк.|Вимк.
 GMS_DEATHRUN_LIFESYSTEM = Додаткові життя
-GMS_DEATHRUN_LIFESYSTEM_V = Немає|Одне|Два
 GMS_LST_WAVES = Хвилі
 GMS_LST_WAVES_V = 5|10|15|Без кінця
 GMS_LST_DIFFICULTY = Складність хвиль

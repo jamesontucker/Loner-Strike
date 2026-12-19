@@ -671,8 +671,9 @@
   "wc3_races": {
     "name": "Races",
     "options": {
-      "0": "Standard 8",
-      "1": "Plus Chameleon"
+      "0": "Classic 4",
+      "1": "Standard 8",
+      "2": "Plus Chameleon"
     }
   },
   "wc3_ult_cooldown": {
@@ -681,6 +682,36 @@
       "0": "Short",
       "1": "Normal",
       "2": "Long"
+    }
+  },
+  "wc3_ult_delay": {
+    "name": "Ultimates locked for",
+    "options": {
+      "0": "None",
+      "1": "5s",
+      "2": "15s",
+      "3": "30s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Shop while dead",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Shop items where",
+    "options": {
+      "0": "Anywhere",
+      "1": "Buy zone only"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "Limit HE grenades",
+    "options": {
+      "0": "Off",
+      "1": "One HE per round"
     }
   },
   "wc3_bot_buy_item": {
@@ -732,12 +763,91 @@
       "2": "Two"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Hider HE grenades",
+    "options": {
+      "0": "None",
+      "1": "One",
+      "2": "Two"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Hider smoke grenades",
+    "options": {
+      "0": "None",
+      "1": "One",
+      "2": "Two"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Silent footsteps",
+    "options": {
+      "0": "Nobody",
+      "1": "Hiders",
+      "2": "Seekers",
+      "3": "Everyone"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "No landing slowdown",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
   "hns_semiclip": {
     "name": "Walk through players",
     "options": {
       "0": "Off",
       "1": "Teammates",
       "2": "Everyone"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boosting",
+    "options": {
+      "0": "Allowed",
+      "1": "Not on teammates",
+      "2": "Not on anyone"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Seekers' slash",
+    "options": {
+      "0": "After 3 lost rounds",
+      "1": "After 5 lost rounds",
+      "2": "Never"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Teams swap",
+    "options": {
+      "0": "When seekers win",
+      "1": "Every 3 rounds",
+      "2": "Every 5 rounds",
+      "3": "Every 10 rounds"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Map doors",
+    "options": {
+      "0": "Removed",
+      "1": "Kept"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Glass and vents",
+    "options": {
+      "0": "Removed",
+      "1": "Kept"
+    }
+  },
+  "hns_lights": {
+    "name": "Map lighting",
+    "options": {
+      "0": "Normal",
+      "1": "Dim",
+      "2": "Dark"
     }
   },
   "pbr_deathmatch": {
@@ -754,6 +864,58 @@
       "1": "Off"
     }
   },
+  "pbr_gunmode": {
+    "name": "Main gun",
+    "options": {
+      "0": "Pick from a menu",
+      "1": "Earned by kills",
+      "2": "Random"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawn protection",
+    "options": {
+      "0": "Off",
+      "1": "3s",
+      "2": "5s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Paint grenade",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Smoke grenade",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprint stamina",
+    "options": {
+      "0": "Short",
+      "1": "Normal",
+      "2": "Long"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook after finishing",
     "options": {
@@ -761,12 +923,70 @@
       "1": "Off"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoints",
+    "options": {
+      "0": "Allowed",
+      "1": "Off (pro runs only)"
+    }
+  },
+  "kz_pause": {
+    "name": "Pause during a run",
+    "options": {
+      "0": "Allowed",
+      "1": "Off"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip while paused",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hook speed",
+    "options": {
+      "0": "Slow (classic)",
+      "1": "Normal",
+      "2": "Fast"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Walk through climbers",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu on spawn",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Other weapons",
+    "options": {
+      "0": "Allowed",
+      "1": "Off"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Timer display",
+    "options": {
+      "0": "Round timer",
+      "1": "HUD",
+      "2": "Off"
+    }
+  },
   "deathrun_lifesystem": {
     "name": "Extra lives",
     "options": {
-      "0": "None",
-      "1": "One",
-      "2": "Two"
+      "0": "Off",
+      "1": "Earned by kills",
+      "2": "Kills and T wins"
     }
   },
   "lst_waves": {
@@ -804,6 +1024,91 @@
       "3": "60s"
     }
   },
+  "lst_prepare": {
+    "name": "Setup time",
+    "options": {
+      "0": "30s",
+      "1": "45s",
+      "2": "60s",
+      "3": "90s"
+    }
+  },
+  "lst_break": {
+    "name": "Break between waves",
+    "options": {
+      "0": "10s",
+      "1": "20s",
+      "2": "30s",
+      "3": "45s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Money per wave",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "Off",
+      "1": "Every wave",
+      "2": "Every 2 waves",
+      "3": "Every 3 waves"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Shop prices",
+    "options": {
+      "0": "Half",
+      "1": "Normal",
+      "2": "1.5x",
+      "3": "Double"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Enemies at once",
+    "options": {
+      "0": "Auto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Bots-only stands",
+    "options": {
+      "0": "Wait for a person",
+      "1": "Bots play anyway"
+    }
+  },
+  "lst_he_carry": {
+    "name": "HE grenades carried",
+    "options": {
+      "0": "1 (the game's)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Flashbangs carried",
+    "options": {
+      "0": "2 (the game's)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Smoke grenades carried",
+    "options": {
+      "0": "1 (the game's)",
+      "1": "2",
+      "2": "3"
+    }
+  },
   "br_squad": {
     "name": "Squads",
     "options": {
@@ -823,16 +1128,89 @@
     "name": "Loot-up time",
     "options": {
       "0": "10s",
-      "1": "20s",
-      "2": "40s"
+      "1": "15s",
+      "2": "20s",
+      "3": "40s"
     }
   },
   "br_zone_start": {
     "name": "Zone starts after",
     "options": {
       "0": "20s",
-      "1": "40s",
-      "2": "90s"
+      "1": "30s",
+      "2": "40s",
+      "3": "90s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "First zone shrink",
+    "options": {
+      "0": "30s",
+      "1": "45s",
+      "2": "60s",
+      "3": "90s"
+    }
+  },
+  "br_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "None",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Start",
+    "options": {
+      "0": "Drop in from the sky",
+      "1": "On the ground"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Ammo",
+    "options": {
+      "0": "Scarce",
+      "1": "Normal"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Death crates",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "br_wait_human": {
+    "name": "Bots-only games",
+    "options": {
+      "0": "Wait for a person",
+      "1": "Bots play anyway"
+    }
+  },
+  "br_lobby": {
+    "name": "Squad lobby",
+    "options": {
+      "0": "None",
+      "1": "15s",
+      "2": "30s",
+      "3": "60s"
+    }
+  },
+  "br_bleed": {
+    "name": "Bleed-out time",
+    "options": {
+      "0": "No knock-downs",
+      "1": "30s",
+      "2": "45s",
+      "3": "60s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Squad friendly fire",
+    "options": {
+      "0": "Off",
+      "1": "On"
     }
   },
   "lst_overrun": {
@@ -890,6 +1268,27 @@
       "1": "Yes"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "No fall damage for T",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Kill command",
+    "options": {
+      "0": "Blocked",
+      "1": "Allowed"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Walk through runners",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot springs traps",
     "options": {
@@ -913,6 +1312,24 @@
       "2": "145s"
     }
   },
+  "bb_prep_time": {
+    "name": "Prep time",
+    "options": {
+      "0": "20s",
+      "1": "30s",
+      "2": "40s",
+      "3": "60s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blocks per builder",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "No limit"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bot zombie classes",
     "options": {
@@ -922,6 +1339,15 @@
       "3": "All"
     }
   },
+  "bb_bot_damage": {
+    "name": "Bot builder damage",
+    "options": {
+      "0": "1x",
+      "1": "1.5x",
+      "2": "2.5x",
+      "3": "4x"
+    }
+  },
   "gm_botbuild_per_base": {
     "name": "Bots per base",
     "options": {
@@ -929,6 +1355,37 @@
       "1": "2",
       "2": "3",
       "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bots build bases",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bots split at",
+    "options": {
+      "0": "4 bots",
+      "1": "6 bots",
+      "2": "8 bots",
+      "3": "Never"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bots use saved bases",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Guns & classes unlock",
+    "options": {
+      "0": "Classic",
+      "1": "Faster",
+      "2": "Everything open"
     }
   },
   "sj_score": {
@@ -945,6 +1402,32 @@
     "options": {
       "0": "No",
       "1": "Yes"
+    }
+  },
+  "sj_kick": {
+    "name": "Kick power",
+    "options": {
+      "0": "Soft",
+      "1": "Normal",
+      "2": "Hard",
+      "3": "Very hard"
+    }
+  },
+  "sj_reset": {
+    "name": "Loose ball resets after",
+    "options": {
+      "0": "15s",
+      "1": "30s",
+      "2": "60s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Goal guard radius",
+    "options": {
+      "0": "Off",
+      "1": "Small",
+      "2": "Normal",
+      "3": "Large"
     }
   },
   "sj_bots": {
@@ -980,11 +1463,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "Save XP",
+    "options": {
+      "0": "Saved",
+      "1": "This map only"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Top-level hero limit",
+    "options": {
+      "0": "Off",
+      "1": "1 at your top level",
+      "2": "2 at your top level"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Drop heroes alive",
+    "options": {
+      "0": "Allowed",
+      "1": "Only when dead"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Catch-up XP",
+    "options": {
+      "0": "Low levels only",
+      "1": "Off"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Objective XP",
+    "options": {
+      "0": "Off",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshot XP bonus",
+    "options": {
+      "0": "None",
+      "1": "1.5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bots use powers",
     "options": {
       "0": "On",
       "1": "Off"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Bots' power key delay",
+    "options": {
+      "0": "1s",
+      "1": "3s",
+      "2": "6s"
     }
   },
   "gm_jb_ratio": {
@@ -1198,12 +1735,27 @@
       "1": "On"
     }
   },
+  "fn_freeze_duration": {
+    "name": "Frost freeze time",
+    "options": {
+      "0": "2s",
+      "1": "4s",
+      "2": "6s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Frost hits thrower",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombie health",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (classic ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1243,12 +1795,13 @@
   "gm_ze_first_health": {
     "name": "First zombies' health",
     "options": {
-      "0": "10000 (2x)",
-      "1": "15000"
+      "0": "Twice the zombies'",
+      "1": "15000 (classic ZE)",
+      "2": "20000"
     }
   },
   "gm_ze_release": {
-    "name": "First zombies held after the pick",
+    "name": "First zombies held",
     "options": {
       "0": "Off",
       "1": "3s",
@@ -1257,18 +1810,40 @@
     }
   },
   "gm_ze_late_zombie": {
-    "name": "Late joiners spawn as zombies",
+    "name": "Late joiners as zombies",
     "options": {
       "0": "Off",
       "1": "On"
     }
   },
   "gm_ze_knockback_duck": {
-    "name": "Crouching zombies' knockback",
+    "name": "Crouch knockback",
     "options": {
       "0": "Full",
       "1": "0.5x",
       "2": "0.25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zombie gravity",
+    "options": {
+      "0": "Normal",
+      "1": "0.8 (classic ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Human health",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (classic ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Humans can buy armor",
+    "options": {
+      "0": "Off (classic ZE)",
+      "1": "On"
     }
   },
   "ls_heal_slot": {
@@ -1406,6 +1981,14 @@
       "1": "On (they don't move or shoot)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bots drive vehicles",
+    "options": {
+      "0": "Never",
+      "1": "Sometimes",
+      "2": "Whenever they can"
+    }
+  },
   "mp_roundtime": {
     "name": "Round time",
     "options": {
@@ -1468,6 +2051,20 @@
       "3": "No limit"
     }
   },
+  "mp_tkpunish": {
+    "name": "Punish team kills",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kick idlers & TKers",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1484,6 +2081,28 @@
       "1": "2s",
       "2": "3s",
       "3": "5s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Dead can watch",
+    "options": {
+      "0": "Anyone",
+      "1": "Own team",
+      "2": "Own team, first person"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Flashlights",
+    "options": {
+      "0": "Off",
+      "1": "On"
     }
   },
   "mp_timelimit": {
@@ -1504,6 +2123,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Win limit",
+    "options": {
+      "0": "None",
+      "1": "8 wins",
+      "2": "16 wins"
     }
   },
   "mp_buy_anywhere": {
@@ -1577,6 +2204,13 @@
       "1": "Off"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Vehicle fights",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "gm_hostage_ai": {
     "name": "Hostage AI",
     "options": {
@@ -1640,6 +2274,28 @@
       "1": "No"
     }
   },
+  "gmdm_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "None",
+      "1": "Kevlar",
+      "2": "Kevlar + helmet"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Free flashbang",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Free smoke grenade",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
   "gg_dm": {
     "name": "Respawn",
     "options": {
@@ -1696,6 +2352,13 @@
       "1": "No"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bots skip grenade level",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kills per gun",
     "options": {
@@ -1731,6 +2394,75 @@
     "options": {
       "0": "Yes",
       "1": "No"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Late joiners start",
+    "options": {
+      "0": "Level 1",
+      "1": "Average level",
+      "2": "Lowest level"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "New grenade after",
+    "options": {
+      "0": "Off",
+      "1": "3s",
+      "2": "5s",
+      "3": "10s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "None",
+      "1": "Kevlar + helmet"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP one shot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Triple bonus",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Suicide loses a level",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Games per map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Knife level kills",
+    "options": {
+      "0": "A third",
+      "1": "Half",
+      "2": "All"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Grenade level kills",
+    "options": {
+      "0": "A third",
+      "1": "Half",
+      "2": "All"
     }
   },
   "zp_deathmatch": {
@@ -1823,6 +2555,171 @@
       "1": "Off"
     }
   },
+  "zp_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombie leap",
+    "options": {
+      "0": "Off",
+      "1": "All zombies",
+      "2": "First zombie",
+      "3": "Last zombie"
+    }
+  },
+  "zp_delay": {
+    "name": "Infection starts after",
+    "options": {
+      "0": "5s",
+      "1": "10s",
+      "2": "15s",
+      "3": "20s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Extra items",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombie classes",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Last human bonus HP",
+    "options": {
+      "0": "None",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Damage zombies take",
+    "options": {
+      "0": "Half",
+      "1": "75% (normal)",
+      "2": "Full"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Damage per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Off"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Human unlimited ammo",
+    "options": {
+      "0": "Off",
+      "1": "Reserve ammo",
+      "2": "No reloads"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Remove doors",
+    "options": {
+      "0": "Keep",
+      "1": "Rotating ones",
+      "2": "All"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Infection starts after",
+    "options": {
+      "0": "10s",
+      "1": "15s",
+      "2": "20s",
+      "3": "30s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawn delay",
+    "options": {
+      "0": "2s",
+      "1": "3s",
+      "2": "5s",
+      "3": "10s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "First zombie health",
+    "options": {
+      "0": "Normal",
+      "1": "Double",
+      "2": "Triple"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombie leap",
+    "options": {
+      "0": "Off",
+      "1": "All zombies",
+      "2": "First zombie",
+      "3": "Last zombie"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo packs for a win",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Damage per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Weapon menu time",
+    "options": {
+      "0": "15s",
+      "1": "25s",
+      "2": "60s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Zombie night vision",
+    "options": {
+      "0": "Auto on",
+      "1": "In inventory",
+      "2": "None"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Human armor",
+    "options": {
+      "0": "None",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Frost grenade freeze",
+    "options": {
+      "0": "2s",
+      "1": "3s",
+      "2": "5s"
+    }
+  },
   "gm_weapons": {
     "name": "Weapons",
     "options": {
@@ -1849,6 +2746,13 @@
     "options": {
       "0": "Normal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Top speed",
+    "options": {
+      "0": "Normal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

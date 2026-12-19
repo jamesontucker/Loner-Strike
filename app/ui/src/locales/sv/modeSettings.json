@@ -596,11 +596,7 @@
     }
   },
   "wc3_races": {
-    "name": "Raser",
-    "options": {
-      "0": "Standard 8",
-      "1": "Med Chameleon"
-    }
+    "name": "Raser"
   },
   "wc3_ult_cooldown": {
     "name": "Ultimate-cooldown",
@@ -689,12 +685,7 @@
     }
   },
   "deathrun_lifesystem": {
-    "name": "Extraliv",
-    "options": {
-      "0": "Inga",
-      "1": "Ett",
-      "2": "Två"
-    }
+    "name": "Extraliv"
   },
   "lst_waves": {
     "name": "Vågor",
@@ -739,20 +730,10 @@
     }
   },
   "br_drop": {
-    "name": "Loottid",
-    "options": {
-      "0": "10 s",
-      "1": "20 s",
-      "2": "40 s"
-    }
+    "name": "Loottid"
   },
   "br_zone_start": {
-    "name": "Zonen startar efter",
-    "options": {
-      "0": "20 s",
-      "1": "40 s",
-      "2": "90 s"
-    }
+    "name": "Zonen startar efter"
   },
   "lst_overrun": {
     "name": "Basen faller efter",
