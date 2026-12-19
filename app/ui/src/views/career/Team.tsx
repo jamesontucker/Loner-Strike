@@ -287,6 +287,9 @@ export default function Team({ view, setView, openTab }: TabProps) {
     if (!mode) setSel(items[n].dataset.person!);
   };
   const MIME = "text/x-ls-person";
+  /** who's being dragged, known from dragstart on (the `drag` state lands a moment later, and a
+   *  quick drag's only dragover over a target can come before it: unanswered, there's no drop) */
+  const dragFrom = useRef<string | null>(null);
   /** the picture under the pointer while dragging: who, and their position */
   const ghost = (e: DragEvent, id: string) => {
     const g = document.createElement("div");
@@ -309,22 +312,32 @@ export default function Team({ view, setView, openTab }: TabProps) {
       e.dataTransfer.setData(MIME, id);
       e.dataTransfer.effectAllowed = "move";
       ghost(e, id);
+      dragFrom.current = id;
       // (after the drag has started: changing the page inside dragstart can cancel it)
-      setTimeout(() => setDrag({ from: id, over: null }), 0);
+      setTimeout(() => setDrag((d) => d ?? { from: id, over: null }), 0);
     },
-    onDragEnd: () => setDrag(null),
+    onDragEnd: () => {
+      dragFrom.current = null;
+      setDrag(null);
+    },
+    onDragEnter: (e: DragEvent) => {
+      const from = dragFrom.current;
+      if (from && canSwap(from, id)) e.preventDefault();
+    },
     onDragOver: (e: DragEvent) => {
-      if (!drag || !isTarget(id)) return;
+      const from = dragFrom.current;
+      if (!from || !canSwap(from, id)) return;
       e.preventDefault();
       e.dataTransfer.dropEffect = "move";
-      if (drag.over !== id) setDrag({ ...drag, over: id });
+      setDrag((d) => (d?.over === id ? d : { from, over: id }));
     },
     onDragLeave: (e: DragEvent) => {
       if (drag?.over === id && !e.currentTarget.contains(e.relatedTarget as Node | null)) setDrag((d) => d && { ...d, over: null });
     },
     onDrop: (e: DragEvent) => {
       e.preventDefault();
-      const from = e.dataTransfer.getData(MIME) || drag?.from;
+      const from = e.dataTransfer.getData(MIME) || dragFrom.current;
+      dragFrom.current = null;
       setDrag(null);
       if (from && canSwap(from, id) && !saving) void swap(from, id);
     },

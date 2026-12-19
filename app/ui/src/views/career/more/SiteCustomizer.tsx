@@ -215,10 +215,11 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
               <span className="name" data-mp3>{d.music.file ? (d.music.title || d.music.file) : t("moreSite.custom.noFile", { mb: maxMb })}</span>
               {d.music.file && (
                 <>
-                  <button type="button" className="btn" data-try data-graph={tryIt.graph || undefined} disabled={!tryUrl} onClick={() => (tryIt.state === "playing" ? tryIt.stop() : tryIt.play(false))}>{tryIt.state === "playing" ? t("moreSite.custom.stopTry") : t("moreSite.custom.tryIt")}</button>
+                  <button type="button" className="btn" data-try data-state={tryIt.state} data-graph={tryIt.graph || undefined} disabled={!tryUrl} onClick={() => (tryIt.state === "playing" ? tryIt.stop() : tryIt.play(false))}>{tryIt.state === "playing" ? t("moreSite.custom.stopTry") : t("moreSite.custom.tryIt")}</button>
                   <BusyButton className="btn" busy={busy("more:siteFileRemove:music")} label={t("moreSite.custom.remove")} busyLabel={t("moreSite.custom.removing")} onClick={() => remove("music")} />
                 </>
               )}
+              {d.music.file && tryIt.state === "error" && <small className="ms-cant" role="status">{t("moreSite.custom.cantPlay")}</small>}
             </div>
             <input ref={mp3} type="file" accept="audio/mpeg,.mp3" hidden data-upload="music" onChange={(e) => void upload("music", e)} />
             <label className={`in${radio ? "" : " off"}`} data-opt="autoplay">
