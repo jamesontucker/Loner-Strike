@@ -27,7 +27,9 @@ const MODELS = !!process.env.LS_MODEL_API;
 const ID = "c-20430-1";
 
 // (WebGL in headless Chromium: SwiftShader)
-test.use({ launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } });
+// (Chromium's software WebGL flags, for Chromium only: given to WebKit too they forced a fresh WebKit launch for this file, and late
+// in the long WebKit run that launch hung - test 372 of play-wk, install 3)
+test.use({ launchOptions: [async ({ browserName }, use) => use(browserName === "chromium" ? { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } : {}), { scope: "worker" }] });
 test.beforeEach(async ({ page }) => {
   test.setTimeout(120_000);
   page.on("console", (m) => m.type() === "error" && console.log("CONSOLE", m.text().slice(0, 300)));
