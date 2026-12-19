@@ -3199,6 +3199,13 @@ public client_authorized(id)
 
 public client_putinserver(id)
 {
+	// (the person back in a solo Career night: their drop isn't how the night's game ended, so a
+	// crash later is judged as the crash it is, not as leaving; N-02)
+	if (g_Lsc && !g_LscCoop && g_LscLive && !is_user_bot(id) && !is_user_hltv(id) && equal(g_LscEnd, "left"))
+	{
+		g_LscEnd[0] = 0
+		lsc_write_live()
+	}
 	lsc_identify(id)
 	// (a friend's name again, now they're in: the game may have numbered it while a stand-in had it)
 	if (g_Lsc && g_LscCoop && lsc_is_person(id) && g_LscRole[id] > 0)
