@@ -871,7 +871,7 @@ pub fn apply_edit(c: &mut Career, file: &LeagueFile, map_for: &dyn Fn(&str) -> S
                     p.traits = fresh.traits;
                     p.pitch = fresh.pitch;
                     p.bench = fresh.bench;
-                    for k in ["real", "bio", "voice", "g", super::people::GENDER_FROM_FILE, "key"] {
+                    for k in ["real", "bio", "voice", "micspam", "g", super::people::GENDER_FROM_FILE, "key"] {
                         match fresh.extra.get(k) {
                             Some(v) => {
                                 p.extra.insert(k.into(), v.clone());

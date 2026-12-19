@@ -335,12 +335,14 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
   them ("long a" in Russian: "лонг эй"), laughs laughed; slang and swearing as written. The line in chat
   keeps how it was typed. A line in any other language (Polish, Turkish, Ukrainian...) isn't made live: the
   model would garble it, so it's typed (a pack line, a clip of its own words, can still be said).
-- **Mic spammers** (`gm_micspam`: 0 off, 1 rare (the default), 2 normal, 3 lots; `gm_micspam_music`,
-  `gm_micspam_sounds`): a rare kind of person, the 1.6 pub player with HLDJ, HLSS or "Stereo Mix" on. Who is
+- **Mic spammers** (Bots › Mic spammers, and a server's Mic spammers tab: `gm_micspam` 0 off (the default) or 1
+  on; `gm_micspam_bots` how many bots: 1 rare (about 1 in 25 of the average kind), 2 some (1 in 11), 3 lots (1 in 5);
+  `gm_micspam_rate` how often they play: 1 now and then, 2 often, 3 constantly; `gm_micspam_music`,
+  `gm_micspam_sounds`; a named bot's own **Mic spam** in Bot people, `micspam=never|music|sound` on its [people]
+  line (gm_people's people_micspam): Never, or that kind whoever it is, still only while mic spam is on): a rare kind of person, the 1.6 pub player with HLDJ, HLSS or "Stereo Mix" on. Who is
   one comes from who the bot is (gm_botvoice spam_score_from: chatty, goofy or a troll, young, a show-off, a
   bit tilty, a music hobby; an admin, a clan player or someone older hardly ever) and its name, against the
-  level (rare: about 1 bot in 30 of the average kind), so it's the same bots every game and more of them at
-  a higher level; "silent" bots never. A music hobby plays songs, a troll spams sounds, others either. A
+  level, so it's the same bots every game and more of them at a higher level; "silent" bots never. A music hobby plays songs, a troll spams sounds, others either. A
   song plays 20 s to a minute (45%: typed "now playing: ..." or a [micspam_play] line); a sound once to
   four times in a row. When: freeze time, just after its kill, once it's dead, after the round, while
   waiting, and now and then at the wrong time (alive mid-round); a quarter as often while it's alive in a
@@ -354,8 +356,10 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
   bots' lines are typed. Who hears it is the game's rule (teammates, all talk, the dead), and the
   scoreboard's mute holds for it and every bot voice (the client's vban). The host talking to the bots
   (Play voice) stops it.
-  The soundboard is the app's (botvoice/micspam.rs, Bots > AI & voice > Mic spammers): your own MP3, WAV,
-  Ogg or FLAC files, tracks from the Sounds page, and five clips Loner-Strike makes in code (CREDITS.md).
+  The soundboard is the app's (botvoice/micspam.rs, Bots > Mic spammers, up to 200 clips): your own MP3, WAV,
+  Ogg or FLAC files, sound packs (a zip, rar or 7z, or a folder: each clip in it, a song or a sound by its
+  length), tracks from the Sounds page (one at a time or all at once), and five clips Loner-Strike makes in
+  code (CREDITS.md).
   Each is decoded, made mono at 24 kHz, trimmed, cut to 57 s, brought to about -20 dB (gated loudness, about
   7 dB above the voice pack's lines; a peak limiter at -2 dB, never above -18 dB) and encoded like the live lines (app/tts-agent/src/lsv.rs,
   Opus 32 kbps). The ones that are on go into every game hosted on the computer and the Linux servers:

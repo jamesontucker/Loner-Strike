@@ -265,9 +265,23 @@
     "name": "Mic spammers",
     "options": {
       "0": "Off",
-      "1": "Rare",
-      "2": "Normal",
-      "3": "Lots"
+      "1": "On"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "How many bots",
+    "options": {
+      "0": "Rare",
+      "1": "Some",
+      "2": "Lots"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "How often they play",
+    "options": {
+      "0": "Now and then",
+      "1": "Often",
+      "2": "Constantly"
     }
   },
   "gm_micspam_music": {

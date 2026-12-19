@@ -74,6 +74,8 @@ export const HUBS: HubDef[] = [
       sec("bots", "bots", { live: true }),
       // (Bots › Memory: what bots remember about you; a tab of the Bots page, found by Jump to)
       { key: "bots:memory", section: "bots", icon: "memory", label: () => tr("nav:page.botMemory"), desc: () => tr("nav:desc.botMemory"), tab: true },
+      // (Bots › Mic spammers: bots playing music or sounds on the mic, and the soundboard)
+      { key: "bots:micspam", section: "bots", icon: "bots", label: () => tr("nav:page.botMicspam"), desc: () => tr("nav:desc.botMicspam"), tab: true },
       sec("match", "rules", { live: true }),
       sec("fun", "effects", { live: true }),
       sec("addons", "addons", { live: true }),
@@ -306,6 +308,10 @@ export async function openPage(key: string, ask: Ask | null, o: { from?: Origin 
   // "bots:memory": the Bots page on its Memory tab (Bots.tsx takes the focus)
   if (base === "bots:memory") {
     nav.go("bots", "memory");
+    return true;
+  }
+  if (base === "bots:micspam") {
+    nav.go("bots", "micspam");
     return true;
   }
   if (base.startsWith("tools:")) {

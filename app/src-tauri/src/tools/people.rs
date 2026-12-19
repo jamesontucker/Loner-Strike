@@ -505,9 +505,16 @@ pub struct Fixed {
     /// (automatic: the game picks one by the name). voice= on the line; gm_people skips it, and
     /// gm_botvoice asks for it (people_voice) and keeps it as a card's voice.
     pub voice: String,
+    /// whether they spam the mic (Named bots' Mic spam): "never", "music", "sound", or "" (by personality:
+    /// gm_botvoice's traits scoring). micspam= on the line; gm_people keeps it for gm_botvoice (people_micspam).
+    /// A mic spammer still plays only while the server has mic spam on.
+    pub micspam: String,
     /// words on the line we don't know, kept as they were
     pub other: Vec<String>,
 }
+
+/// A named bot's Mic spam besides "" (by personality): gm_people's micspam= words
+pub const MICSPAM: [&str; 3] = ["never", "music", "sound"];
 
 /// How many [people] lines people.ini may hold: gm_people reads MAX_FIXED (512) in all, and bot
 /// friends (32) and a Career night's players share them.
@@ -532,6 +539,9 @@ fn fixed_line(f: &Fixed) -> String {
     }
     if crate::botvoice::valid_id(&f.voice) {
         words.push(format!("voice={}", f.voice));
+    }
+    if MICSPAM.contains(&f.micspam.as_str()) {
+        words.push(format!("micspam={}", f.micspam));
     }
     for (k, v) in [("aim", f.aim), ("reflexes", f.reflexes), ("aggression", f.aggression), ("teamwork", f.teamwork)] {
         if let Some(v) = v {
@@ -568,6 +578,7 @@ fn parse_fixed(t: &str, hobbies: &[String]) -> Option<Fixed> {
             Some(("teamwork", v)) => f.teamwork = num(v),
             Some(("sex", v)) if sex_word(v).is_some() => f.sex = sex_word(v).unwrap_or_default().into(),
             Some(("voice", v)) if crate::botvoice::valid_id(v) => f.voice = v.to_string(),
+            Some(("micspam", v)) if MICSPAM.contains(&v) => f.micspam = v.to_string(),
             _ => match Pair::parse(w, hobbies) {
                 Some(p) => f.traits.push(p),
                 None => f.other.push(w.to_string()),
@@ -1012,6 +1023,9 @@ pub fn check(p: &People) -> Vec<Problem> {
         }
         if !f.sex.is_empty() && sex_word(&f.sex).is_none() {
             out.push(problem(&at, format!("{label}: a man or a woman is \"man\", \"woman\", or nothing (automatic)."), true));
+        }
+        if !f.micspam.is_empty() && !MICSPAM.contains(&f.micspam.as_str()) {
+            out.push(problem(&at, format!("{label}: Mic spam is By personality, Never, Music or Sound clips."), true));
         }
         if !f.voice.is_empty() && !crate::botvoice::valid_id(&f.voice) {
             out.push(problem(&at, format!("{label}: a voice is one of the voice pack's, or Automatic."), true));
@@ -2777,6 +2791,22 @@ mod tests {
     }
 
     #[test]
+    fn a_named_bots_mic_spam_goes_on_its_line_and_back() {
+        let f = parse_fixed("Spammy|-|micspam=music voice=x", &[]).unwrap();
+        assert_eq!(f.micspam, "music");
+        assert!(fixed_line(&f).contains("micspam=music"));
+        let never = parse_fixed("Quiet|-|micspam=never", &[]).unwrap();
+        assert_eq!((never.micspam.as_str(), never.other.len()), ("never", 0));
+        // (anything else is a word we don't know, kept as it was; by personality writes nothing)
+        let odd = parse_fixed("Odd|-|micspam=loud", &[]).unwrap();
+        assert_eq!((odd.micspam.as_str(), odd.other.as_slice()), ("", &["micspam=loud".to_string()][..]));
+        assert!(!fixed_line(&Fixed { name: "A".into(), arch: "-".into(), ..Default::default() }).contains("micspam"));
+        let mut p = People::default();
+        p.fixed.push(Fixed { name: "Bad".into(), arch: "-".into(), micspam: "always".into(), ..Default::default() });
+        assert!(check(&p).iter().any(|x| x.text.contains("Mic spam is")));
+    }
+
+    #[test]
     fn named_bots_round_trip_and_are_who_the_game_says() {
         let text = real("people.ini");
         // no [people] in the shipped file, and none added on a save without named bots
@@ -2784,7 +2814,7 @@ mod tests {
         assert!(doc.people.fixed.is_empty());
         assert!(!doc.write(&doc.people).lines().any(|l| l.trim() == "[people]"));
         let mut p = doc.people.clone();
-        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), voice: String::new(), other: vec![] });
+        p.fixed.push(Fixed { name: "Cliffe".into(), arch: "-".into(), traits: vec![Pair { key: "style".into(), value: "awper".into() }], aim: Some(85), reflexes: Some(75), aggression: Some(100), teamwork: None, sex: String::new(), voice: String::new(), micspam: String::new(), other: vec![] });
         p.fixed.push(Fixed { name: "bH|Leek".into(), arch: "just_plays".into(), traits: vec![Pair { key: "humor".into(), value: "dry".into() }, Pair { key: "hobby".into(), value: "wow".into() }], aim: Some(40), ..Default::default() });
         let out = doc.write(&p);
         assert!(out.contains("[people]\n; Named bots"), "{out}");

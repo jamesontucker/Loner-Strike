@@ -59,5 +59,14 @@
     "voiceResetKind_one": "A named bot's voice went back to Automatic: it didn't fit the kind's age any more.",
     "voiceResetKind_other": "{{count}} named bots' voices went back to Automatic: they didn't fit the kind's age any more.",
     "voiceResetAge": "The voice went back to Automatic: it didn't fit the new age."
+  },
+  "micspam": {
+    "title": "Mic spam",
+    "note": "Whether they play music or spam sound clips on the mic when mic spammers are on (Bots › Mic spammers). In a match's live rounds it's much rarer.",
+    "auto": "By personality",
+    "never": "Never",
+    "music": "Music",
+    "sound": "Sound clips",
+    "saving": "Saving…"
   }
 }

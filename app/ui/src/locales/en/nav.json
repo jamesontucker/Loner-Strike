@@ -225,7 +225,8 @@
   },
   "page": {
     "quickPlay": "Quick play",
-    "botMemory": "Bot memory"
+    "botMemory": "Bot memory",
+    "botMicspam": "Mic spammers"
   },
   "desc": {
     "career": "Run a Counter-Strike clan: its weeks, matches and people.",
@@ -259,7 +260,8 @@
       "botchat": "What bots say in chat: every line by what happened, yours added and Loner-Strike's turned off. Who the bots are is in Bot people."
     },
     "yourgame": "Your own game when it hosts: who's on, moderation, admins, stats and the welcome page, with links to its game and library pages.",
-    "botMemory": "Bots › Memory: what bots remember about you in Play (moments, nicknames, how they feel), and turning it off."
+    "botMemory": "Bots › Memory: what bots remember about you in Play (moments, nicknames, how they feel), and turning it off.",
+    "botMicspam": "Bots who play music or spam sound clips on the mic, like HLDJ users on old pubs: on or off, how many, how often, and the soundboard of songs and clips (your files and sound packs)."
   },
   "hint": {
     "career": "Week {{week}} · {{clan}}",

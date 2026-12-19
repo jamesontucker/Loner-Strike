@@ -530,6 +530,11 @@ fn people_line(f: &Friend) -> String {
         "m" => traits.push("sex=man".into()),
         _ => {}
     }
+    // (mic spam set on the card, a Career player's carried with him: gm_botvoice reads it as a Named bot's)
+    traits.retain(|t| !t.starts_with("micspam="));
+    if crate::tools::people::MICSPAM.contains(&c.micspam.as_str()) {
+        traits.push(format!("micspam={}", c.micspam));
+    }
     format!(
         "{}|{}|{} aim={} reflexes={} aggression={} teamwork={}",
         night::safe_name(&c.name),

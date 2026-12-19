@@ -56,7 +56,9 @@
 //   gm_botvoice_reload      re-reads voices.ini, lines.ini, assigned.ini, retired.ini, mic.ini
 //   gm_botvoice_stats [reset]      lines said and typed so far, and why
 //
-// Mic spammers (gm_micspam: off, rare, normal, lots): a few bots, the kind of people who would (young, chatty,
+// Mic spammers (gm_micspam 0 off, the default; gm_micspam_bots how many: rare, some, lots; gm_micspam_rate how often
+// they play: now and then, often, constantly; a named bot's own micspam= in Bot people: never, music or sound
+// clips, over who it is): a few bots, the kind of people who would (young, chatty,
 // goofy or trolls, into music), play songs or spam sound clips over the voice chat as 1.6 pub players did with
 // HLDJ, HLSS or "Stereo Mix": a song for 20 s to a minute (sometimes typing what it is), or a short clip a few
 // times over. In freeze time, after a kill, while dead, while waiting, after a round, and now and then at the
@@ -83,6 +85,7 @@
 
 native people_get(id, const key[])
 native people_voice(const name[], out[], len)
+native people_micspam(const name[])
 native people_hobby(id, which, out[], len)
 // gm_botchat (optional): a line from a section now; one about a thing
 native botchat_say_now(id, const section[], other, bool:team)
@@ -168,7 +171,7 @@ new Float:g_WinStart, Float:g_WinSum, g_WinN, Float:g_WinMax, g_WinLive
 new Float:g_Base, bool:g_Paused, Float:g_PausedAt, g_Calm
 
 // mic spammers (the section at the end)
-#define MAX_CLIPS 40
+#define MAX_CLIPS 120
 #define SPAM_TICK 0.25
 #define SOUND_MAX 12.0       // a sound clip plays this long at most (the app's SOUND_SECS)
 #define TASK_ANNOUNCE 7300
@@ -179,11 +182,17 @@ enum { OPP_FREEZE, OPP_KILL, OPP_DEAD, OPP_END, OPP_WAIT, OPP_WRONG, OPP_COUNT }
 new const OPP_NAME[OPP_COUNT][] = { "freeze time", "after a kill", "dead", "after the round", "waiting", "at the wrong time" }
 new const Float:OPP_MUSIC[OPP_COUNT] = { 0.22, 0.04, 0.20, 0.14, 0.10, 0.06 }
 new const Float:OPP_SOUND[OPP_COUNT] = { 0.25, 0.30, 0.18, 0.12, 0.10, 0.20 }
-// the level: how many bots are spammers (a share of the average bot) and how often they play
-new const Float:SPAM_BASE[] = { 0.0, 0.035, 0.08, 0.20 }
-new const Float:SPAM_RATE[] = { 0.0, 0.6, 1.0, 1.7 }
+// how many bots are spammers (gm_micspam_bots: rare, some, lots: a share of the average bot) and how often they
+// play (gm_micspam_rate: now and then, often, constantly)
+new const Float:SPAM_BASE[] = { 0.0, 0.04, 0.09, 0.20 }
+new const Float:SPAM_RATE[] = { 0.0, 0.6, 1.2, 2.2 }
+new const SPAM_BOTS_NAME[][] = { "off", "rare", "some", "lots" }
+new const SPAM_RATE_NAME[][] = { "", "now and then", "often", "constantly" }
 
-new g_pSpam, g_pSpamMusic, g_pSpamSounds, g_SpamDir[128]
+new g_pSpam, g_pSpamBots, g_pSpamRate, g_pSpamMusic, g_pSpamSounds, g_SpamDir[128]
+// a named bot's own setting (Bot people: micspam= on its [people] line, gm_people's people_micspam): -1 by
+// personality, 0 never, else the kind it plays whatever its traits say
+new g_SpamOwn[33] = { -1, ... }, bool:g_NoSpamNative
 new g_CId[MAX_CLIPS][24], g_CKind[MAX_CLIPS], Float:g_CSecs[MAX_CLIPS], g_CName[MAX_CLIPS][48], g_CN
 // who: the kind it would play (by its traits), its roll (by name: against the level's threshold), its score,
 // whether its personality really fits (a Career match's live rounds), its favorite clip
@@ -285,7 +294,12 @@ public plugin_natives()
 
 // (without gm_people every bot is an adult man from wherever; without sockets no live lines)
 public native_filter(const name[], index, trap)
+{
+	// (an older gm_people without people_micspam: every bot by personality)
+	if (!trap && equal(name, "people_micspam"))
+		g_NoSpamNative = true
 	return (!trap && (equal(name, "people_", 7) || equal(name, "socket_", 7) || equal(name, "botchat_", 8))) ? PLUGIN_HANDLED : PLUGIN_CONTINUE
+}
 
 public module_filter(const module[])
 	return equal(module, "sockets") ? PLUGIN_HANDLED : PLUGIN_CONTINUE
@@ -2118,7 +2132,9 @@ live_heard()
 
 spam_init()
 {
-	g_pSpam = register_cvar("gm_micspam", "1")
+	g_pSpam = register_cvar("gm_micspam", "0")
+	g_pSpamBots = register_cvar("gm_micspam_bots", "1")
+	g_pSpamRate = register_cvar("gm_micspam_rate", "1")
 	g_pSpamMusic = register_cvar("gm_micspam_music", "1")
 	g_pSpamSounds = register_cvar("gm_micspam_sounds", "1")
 	register_srvcmd("gm_micspam_reload", "cmd_spam_reload")
@@ -2206,6 +2222,7 @@ spam_forget(id)
 	if (g_ReactBot == id)
 		g_ReactAt = 0.0
 	g_Spam[id] = SK_NONE
+	g_SpamOwn[id] = -1
 	g_SpamOn[id] = false
 	g_SpamCool[id] = g_SpamQuiet[id] = g_SpamLastEnd[id] = g_OppAt[id] = g_WrongAt[id] = g_StopAt[id] = 0.0
 	g_SpreeLeft[id] = 0
@@ -2249,6 +2266,30 @@ spam_kind_pick(pref, bool:music, bool:sounds)
 	return SK_NONE
 }
 
+// A mic spammer here: mic spam on, and the bot's own setting (Bot people) a kind, or by personality (-1) with
+// its roll under the threshold; Never (0) never, and nobody while it's off
+bool:spam_member(bool:on, own, roll, thresh)
+{
+	return on && own != 0 && (own > 0 || roll < thresh)
+}
+
+// Mic spam is on (gm_micspam), how many bots (gm_micspam_bots: 1 rare, 2 some, 3 lots), how often they play
+// (gm_micspam_rate: 1 now and then, 2 often, 3 constantly)
+bool:spam_on()
+{
+	return get_pcvar_num(g_pSpam) != 0
+}
+
+spam_bots()
+{
+	return clamp(get_pcvar_num(g_pSpamBots), 1, 3)
+}
+
+Float:spam_rate()
+{
+	return SPAM_RATE[clamp(get_pcvar_num(g_pSpamRate), 1, 3)]
+}
+
 bool:has_hobby(id, const what[])
 {
 	if (!LibraryExists("gm_people", LibType_Library))
@@ -2267,6 +2308,20 @@ spam_assign(id, const name[])
 {
 	g_Spam[id] = SK_NONE
 	g_SpamFit[id] = false
+	// (a named bot's own setting in Bot people: Never, Music or Sound clips, over who it is)
+	g_SpamOwn[id] = LibraryExists("gm_people", LibType_Library) && !g_NoSpamNative ? clamp(people_micspam(name), -1, SK_SOUND) : -1
+	if (g_SpamOwn[id] == 0)
+		return
+	if (g_SpamOwn[id] > 0)
+	{
+		new h = hash(name, "micspam")
+		g_Spam[id] = g_SpamOwn[id]
+		g_SpamFit[id] = true    // (its owner chose it: it fits)
+		g_SpamScore[id] = 0
+		g_SpamRoll[id] = h % 10000
+		g_SpamFav[id] = (h >> 14) & 0xFFFF
+		return
+	}
 	if (g_Habit[id] < 0)
 		return    // ("silent" bots never use the mic)
 	new bool:music = has_hobby(id, "music")
@@ -2293,8 +2348,7 @@ spam_kind(id)
 {
 	if (!g_Spam[id] || !get_pcvar_num(g_pOn) || (g_pVoice && !get_pcvar_num(g_pVoice)))
 		return SK_NONE
-	new level = clamp(get_pcvar_num(g_pSpam), 0, 3)
-	if (g_SpamRoll[id] >= spam_threshold(level, g_SpamScore[id]))
+	if (!spam_member(spam_on(), g_SpamOwn[id], g_SpamRoll[id], spam_threshold(spam_bots(), g_SpamScore[id])))
 		return SK_NONE
 	return spam_kind_pick(g_Spam[id], get_pcvar_num(g_pSpamMusic) != 0 && clips_of(SK_MUSIC), get_pcvar_num(g_pSpamSounds) != 0 && clips_of(SK_SOUND))
 }
@@ -2400,8 +2454,7 @@ public ev_spam_death()
 // round (focused), none in a clutch; a Career match's live rounds rarer still
 bool:spam_roll(id, why, kind)
 {
-	new level = clamp(get_pcvar_num(g_pSpam), 0, 3)
-	new Float:p = (kind == SK_MUSIC ? OPP_MUSIC[why] : OPP_SOUND[why]) * SPAM_RATE[level]
+	new Float:p = (kind == SK_MUSIC ? OPP_MUSIC[why] : OPP_SOUND[why]) * spam_rate()
 	if (is_user_alive(id) && g_RoundOn && why != OPP_WRONG && why != OPP_KILL)
 		p *= 0.25
 	if (g_RoundOn && clutch(id))
@@ -2415,7 +2468,7 @@ bool:spam_roll(id, why, kind)
 // to hear it
 bool:spam_can(id, Float:now)
 {
-	if (!is_user_connected(id) || !is_user_bot(id) || g_Habit[id] < 0 || !spam_kind(id))
+	if (!is_user_connected(id) || !is_user_bot(id) || (g_Habit[id] < 0 && g_SpamOwn[id] <= 0) || !spam_kind(id))
 		return false
 	if (now < g_SpamCool[id] || now < g_SpamQuiet[id] || now < g_SpamGap || now < g_BotRest[id])
 		return false
@@ -2454,7 +2507,7 @@ spam_tick(Float:now)
 				if (!spam_start(i, g_SpreeClip[i], now))
 					spree_end(i, now)
 				// (the second time round, someone may have had enough)
-				else if (g_SpreeN[i] == 2 && random_float(0.0, 1.0) < 0.35 * SPAM_RATE[clamp(get_pcvar_num(g_pSpam), 0, 3)] && g_ReactAt <= 0.0)
+				else if (g_SpreeN[i] == 2 && random_float(0.0, 1.0) < 0.35 * spam_rate() && g_ReactAt <= 0.0)
 				{
 					g_ReactAt = now + random_float(0.6, 2.0)
 					g_ReactBot = i
@@ -2520,13 +2573,12 @@ bool:spam_start(id, clip, Float:now)
 	g_SpamClip[id] = clip
 	g_SpamKindNow[id] = g_CKind[clip]
 	new Float:len = g_Count[id] * g_Step[id]
-	new level = clamp(get_pcvar_num(g_pSpam), 1, 3)
 	if (g_CKind[clip] == SK_MUSIC)
 	{
 		g_SpamEnd[id] = now + floatmin(len, random_float(20.0, 58.0))
 		if (random_float(0.0, 1.0) < 0.45)
 			set_task(random_float(0.8, 2.5), "task_announce", TASK_ANNOUNCE + id)
-		if (g_ReactAt <= 0.0 && random_float(0.0, 1.0) < 0.35 * SPAM_RATE[level])
+		if (g_ReactAt <= 0.0 && random_float(0.0, 1.0) < 0.35 * spam_rate())
 		{
 			g_ReactAt = now + random_float(5.0, floatmax(5.5, floatmin(16.0, g_SpamEnd[id] - now - 2.0)))
 			g_ReactBot = id
@@ -2558,8 +2610,7 @@ spree_end(id, Float:now)
 {
 	g_SpreeLeft[id] = 0
 	g_SpreeN[id] = 0
-	new level = clamp(get_pcvar_num(g_pSpam), 1, 3)
-	g_SpamCool[id] = now + random_float(25.0, 80.0) / SPAM_RATE[level]
+	g_SpamCool[id] = now + random_float(25.0, 80.0) / spam_rate()
 }
 
 // (stop() calls it: the clip ended, ran its time or was cut off)
@@ -2574,10 +2625,9 @@ spam_ended(id)
 	g_SpamLastEnd[id] = now
 	if (g_ReactBot == id && g_ReactAt > now)
 		g_ReactAt = 0.0
-	new level = clamp(get_pcvar_num(g_pSpam), 1, 3)
 	if (g_SpamKindNow[id] == SK_MUSIC)
 	{
-		g_SpamCool[id] = now + random_float(100.0, 260.0) / SPAM_RATE[level]
+		g_SpamCool[id] = now + random_float(100.0, 260.0) / spam_rate()
 		g_SpamGap = now + 15.0
 	}
 	else
@@ -2833,19 +2883,30 @@ public cmd_vban(id)
 
 public cmd_spam_who()
 {
-	new level = clamp(get_pcvar_num(g_pSpam), 0, 3), any
+	new any
 	for (new i = 1; i <= MaxClients; i++)
 	{
-		if (!is_user_connected(i) || !is_user_bot(i) || !g_Spam[i])
+		if (!is_user_connected(i) || !is_user_bot(i) || (!g_Spam[i] && g_SpamOwn[i] != 0))
 			continue
 		new name[32]
 		get_user_name(i, name, charsmax(name))
 		new k = spam_kind(i)
-		server_print("[botvoice] %s: %s (would be %s; score %d, %d of %d to be one%s)%s", name, k == SK_MUSIC ? "plays music" : k == SK_SOUND ? "spams sounds" : "not a mic spammer at this level",
-			g_Spam[i] == SK_MUSIC ? "music" : "sounds", g_SpamScore[i], g_SpamRoll[i], spam_threshold(level, g_SpamScore[i]), g_SpamFit[i] ? ", fits a Career night" : "", g_SpamOn[i] ? ", playing now" : "")
+		if (g_SpamOwn[i] == 0)
+		{
+			server_print("[botvoice] %s: never (set in Bot people)", name)
+			continue
+		}
+		new own[64]
+		if (g_SpamOwn[i] > 0)
+			formatex(own, charsmax(own), "set in Bot people: %s", g_SpamOwn[i] == SK_MUSIC ? "music" : "sound clips")
+		else
+			formatex(own, charsmax(own), "by personality: score %d, %d of %d to be one", g_SpamScore[i], g_SpamRoll[i], spam_threshold(spam_on() ? spam_bots() : 0, g_SpamScore[i]))
+		server_print("[botvoice] %s: %s (would be %s; %s%s)%s", name, k == SK_MUSIC ? "plays music" : k == SK_SOUND ? "spams sounds" : spam_on() ? "not a mic spammer at this level" : "mic spam is off",
+			g_Spam[i] == SK_MUSIC ? "music" : "sounds", own, g_SpamFit[i] ? ", fits a Career night" : "", g_SpamOn[i] ? ", playing now" : "")
 		any += k ? 1 : 0
 	}
-	server_print("[botvoice] mic spam %s: %d mic spammers, %d clips", level ? (level == 1 ? "rare" : level == 2 ? "normal" : "lots") : "off", any, g_CN)
+	server_print("[botvoice] mic spam %s: %s bots, plays %s; %d mic spammers, %d clips", spam_on() ? "on" : "off", SPAM_BOTS_NAME[spam_on() ? spam_bots() : 0],
+		SPAM_RATE_NAME[clamp(get_pcvar_num(g_pSpamRate), 1, 3)], any, g_CN)
 	return PLUGIN_HANDLED
 }
 
@@ -2868,6 +2929,11 @@ public cmd_spam_play()
 	if (clip < 0)
 	{
 		server_print("[botvoice] no clip '%s' on the soundboard (%d clips)", cid, g_CN)
+		return PLUGIN_HANDLED
+	}
+	if (!spam_on())
+	{
+		server_print("[botvoice] mic spam is off (gm_micspam 0)")
 		return PLUGIN_HANDLED
 	}
 	if (spam_playing() || !channel_free(get_gametime()))
@@ -2997,8 +3063,13 @@ public cmd_selftest()
 	// the kind of person: a young chatty troll into music fits; an old quiet admin hardly ever
 	new kid = spam_score_from(4, 3, 0, 2, 0, 2, true), old = spam_score_from(1, 1, 3, 0, 2, 0, false), avg = spam_score_from(2, 1, 2, 1, 0, 1, false)
 	st_check(kid >= 7 && old < 0 && avg == 0, fmt("scores: kid troll %d, old admin %d, average %d", kid, old, avg))
-	st_check(spam_threshold(1, avg) == 350 && spam_threshold(1, old) < 50, fmt("rare: %d of 10000 for an average bot, %d for an old admin", spam_threshold(1, avg), spam_threshold(1, old)))
-	st_check(spam_threshold(1, -20) == 35, "a silent one is at the floor (and silent bots never play at all)")
+	st_check(spam_threshold(1, avg) == 400 && spam_threshold(1, old) < 50, fmt("rare: %d of 10000 for an average bot (1 in 25), %d for an old admin", spam_threshold(1, avg), spam_threshold(1, old)))
+	st_check(spam_threshold(1, -20) == 40, "a silent one is at the floor (and silent bots never play at all)")
+	st_check(SPAM_RATE[1] < SPAM_RATE[2] && SPAM_RATE[2] < SPAM_RATE[3], "how often: now and then < often < constantly")
+	// off means nobody, a named bot's own setting over its roll
+	st_check(!spam_member(false, 1, 0, 10000) && !spam_member(false, -1, 0, 10000) && !spam_member(false, 2, 0, 10000), "off: no mic spammers at all, a named one set to a kind included")
+	st_check(spam_member(true, 1, 9999, 0) && spam_member(true, 2, 9999, 0) && !spam_member(true, 0, 0, 10000), "on: a named bot set to music or sound clips plays whatever its roll; one set to Never never")
+	st_check(spam_member(true, -1, 100, 400) && !spam_member(true, -1, 400, 400), "by personality: its roll against the threshold")
 	// songs or sounds off
 	st_check(spam_kind_pick(SK_MUSIC, false, true) == SK_SOUND && spam_kind_pick(SK_SOUND, true, false) == SK_MUSIC && spam_kind_pick(SK_MUSIC, false, false) == SK_NONE && spam_kind_pick(SK_SOUND, true, true) == SK_SOUND, "music or sounds off: the other kind, or none")
 	// a Career match's live rounds

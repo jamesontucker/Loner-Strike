@@ -2,7 +2,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
 const set = (cvar: string, name: string, values: string, labels: string, value: string) => ({ cvar, name, cat: 1, scope: 1, value, values, labels, visible: 1 });
-const SETTINGS = [
+export const SETTINGS = [
   set("bot_difficulty", "Difficulty", "0 1 2 3", "Easy|Normal|Hard|Expert", "2"),
   set("bot_chatter", "Voice callouts", "normal minimal radio off", "Normal|Minimal|Radio only|Off", "normal"),
   set("gm_botchat", "Typed chat", "0 1 2 3", "Off|Now and then|Normal|Chatty", "2"),
@@ -15,14 +15,16 @@ const SETTINGS = [
   set("gm_memory", "Bots remember you", "1 0", "On Off", "1"),
   set("gm_clans", "Clans", "0 1", "Off On", "0"),
   set("gm_botvoice_talk", "Talk vs type", "0 25 40 60 80 100", "Always type|Mostly type|Some talk|Like a pub|Mostly talk|Always talk", "60"),
-  set("gm_micspam", "Mic spammers", "0 1 2 3", "Off|Rare|Normal|Lots", "1"),
+  set("gm_micspam", "Mic spammers", "0 1", "Off On", "0"),
+  set("gm_micspam_bots", "How many bots", "1 2 3", "Rare|Some|Lots", "1"),
+  set("gm_micspam_rate", "How often they play", "1 2 3", "Now and then|Often|Constantly", "1"),
   set("gm_micspam_music", "Music on the mic", "1 0", "On Off", "1"),
   set("gm_micspam_sounds", "Sound spam", "1 0", "On Off", "1"),
 ];
 export const MODES = ["classic Classic", "csdm Deathmatch", "gungame Gun Game", "hns Hide and Seek", "jailbreak Jailbreak", "surf Surf", "zombie Zombie Plague"].map((m) => ({ id: m.split(" ")[0], name: m.slice(m.indexOf(" ") + 1), desc: "Bomb and hostage maps, the way it's always been.", flags: "", own: false }));
 export const MAPS = ["de_dust2", "de_inferno", "de_nuke", "cs_office", "de_aztec"].map((name, i) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "stock", fav: i < 2, hidden: false, recent: i }));
 const STATE = { mode: "classic", map: "de_dust2", nav: 1, career: 0, navbatch: 0, navleft: 0, bots: 9, quota: 9, humans: 1, maxplayers: 16, timeleft: 600, presets: 0, addons_pending: 0, version: "1.2.0", crashmap: "", preset: "", peaceful: 0, paused: 0, recording: 0, timelimit: 20 };
-const LIVE = { online: true, state: STATE, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], players: [], presets: [], events: [], me: {} };
+export const LIVE = { online: true, state: STATE, modes: MODES, settings: SETTINGS, addons: [], addonsets: [], players: [], presets: [], events: [], me: {} };
 export const ai = (have: boolean, o: object = {}) => ({
   enabled: false, model: "full", supported: true, download: null, status: { state: "off", reason: null, running: null, trial: false },
   models: ["light", "full"].map((id) => ({ id, name: id === "full" ? "AI Conversation Full" : "AI Conversation Light", size: id === "full" ? 1.323e9 : 547e6, speed: "", good_at: "", credit: "Alibaba", page: "", mode: "", downloaded: have, tier: id, langs: id === "full" ? ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"] : ["en"] })),
@@ -52,7 +54,7 @@ export const micspam = (o: object = {}) => ({
     { id: "m_site_boogie", name: "Bomb Site Boogie (chiptune)", kind: "music", secs: 25.8, on: true, source: "made", from: "" },
   ],
   sounds: [],
-  max: 40, musicSecs: 57, soundSecs: 12, maxMb: 48,
+  max: 200, musicSecs: 57, soundSecs: 12, maxMb: 48,
   ...o,
 });
 export const ON = { mode: "ptt" };

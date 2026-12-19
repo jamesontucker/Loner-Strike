@@ -9,7 +9,7 @@ import { tr } from "./i18n";
 
 export type ServerTab =
   | "overview" | "join" | "health" | "extras" | "hltv" | "webstatus"
-  | "modes" | "bots" | "ai" | "match" | "fun" | "addons"
+  | "modes" | "bots" | "micspam" | "ai" | "match" | "fun" | "addons"
   | "players" | "moderation" | "stats" | "admins" | "welcome" | "share"
   | "mods" | "maps" | "skins" | "sounds" | "more" | "creations";
 export type ServerSectionId = "overview" | "game" | "players" | "library" | "advanced";
@@ -28,6 +28,8 @@ export const TABS = (): TabDef[] => [
   { id: "extras", label: tr("servers:tabs.rotationExtras") },
   { id: "match", label: tr("servers:tabs.rules"), live: true },
   { id: "bots", label: tr("servers:tabs.bots"), live: true },
+  // (its mic spammers: how many, how often, the soundboard)
+  { id: "micspam", label: tr("bots:micspam.title"), live: true },
   // AI Conversation and bot voice commands, both set up here (each has its own block)
   { id: "ai", label: tr("servers:tabs.aiVoice") },
   { id: "fun", label: tr("servers:tabs.fun"), live: true },
@@ -54,7 +56,7 @@ export const TABS = (): TabDef[] => [
 
 export const SECTION_TABS: Record<ServerSectionId, ServerTab[]> = {
   overview: ["overview", "health", "join"],
-  game: ["modes", "extras", "match", "bots", "ai", "fun", "addons"],
+  game: ["modes", "extras", "match", "bots", "micspam", "ai", "fun", "addons"],
   players: ["players", "moderation", "admins", "stats", "welcome"],
   library: ["maps", "mods", "skins", "sounds", "more", "creations"],
   advanced: ["hltv", "share", "webstatus"],

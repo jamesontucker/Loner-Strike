@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Soundboard } from "./MicSpam";
+import { MicSpamPage } from "./MicSpam";
 import { useQuery } from "@tanstack/react-query";
 import { DocsLink } from "./DocsLink";
 import { create } from "zustand";
@@ -1011,7 +1011,8 @@ export function ServerPage(props: {
           {tab === "skins" && <ServerSkins />}
           {/* what a server can send players: maps, weapon skins and player models */}
           {tab === "more" && <GetMore server onInstalled={reloadMaps} />}
-          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <><p className="muted small-note">{tr("bots:serverChat.movedHint")}</p><Soundboard server /></> : undefined} />}
+          {tab === "bots" && data && <Bots data={data} refresh={refresh} talkExtra={!role && !s.shared ? <p className="muted small-note">{tr("bots:serverChat.movedHint")}</p> : undefined} />}
+          {tab === "micspam" && data && <MicSpamPage data={data} refresh={refresh} server={!role && !s.shared ? "own" : "shared"} />}
           {/* AI Conversation: each server its own switch (the owner's) */}
           {tab === "match" && data && (
             <SettingsPage docs="pages" title={tr("servers:serverPage.rules")} note={RULES_NOTE(data)} data={data} cat={2} refresh={refresh} pickMode>
@@ -1646,7 +1647,7 @@ function CopyMods({ server, others, onStarted }: { server: ServerInfo; others: S
 function stoppedNote(tab: string): string {
   if (tab === "modes") return tr("servers:serverPage.stoppedModes");
   if (tab === "bots") return tr("servers:serverPage.stoppedBots");
-  if (tab === "match" || tab === "fun" || tab === "addons") return tr("servers:serverPage.stoppedSettings");
+  if (tab === "match" || tab === "fun" || tab === "addons" || tab === "micspam") return tr("servers:serverPage.stoppedSettings");
   return tr("servers:serverPage.thisNeedsTheServerRunning3");
 }
 

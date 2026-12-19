@@ -259,9 +259,14 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         // (a man or a woman, as the career has them: in-game voice, chat and AI Conversation follow
         // it, as the texts' he or she do; gm_people puts it ahead of the name and gm_women)
         let sex = if super::people::gender(p) == "f" { "woman" } else { "man" };
+        // (their mic spam, as set on their page: gm_people / gm_botvoice read it as a Named bot's)
+        let micspam = match super::persona::micspam_of(p) {
+            "" => String::new(),
+            m => format!(" micspam={m}"),
+        };
         out.push(format!(
             // (utility: the scouting rating; the bot brain plays their grenades by it, ls_bot utility)
-            "{}|{}|{}{} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}",
+            "{}|{}|{}{} sex={sex} aim={} reflexes={} aggression={} teamwork={} utility={}{micspam}",
             // (the in-game name: gm_people takes the tag off by its own rules, and reads a name
             // with a bar in it, "bH|Leek", as the fields before the last two)
             super::clan::game_name(c, p),
@@ -842,6 +847,27 @@ mod tests {
     }
 
     /// A player whose card has a voice keeps it: pinned by the name the game shows (gm_botvoice's
+    /// A player's mic spam goes on his people_fixed.ini line (micspam=), read by gm_people and gm_botvoice
+    /// as a Named bot's; by personality writes nothing
+    #[test]
+    fn mic_spam_goes_on_the_nights_people_line() {
+        let mut c = career();
+        let n = c.night("w1").unwrap().clone();
+        let [home, _] = lineup(&c, &n);
+        let (a, b) = (home[0].id.clone(), home[1].id.clone());
+        super::super::persona::set_micspam(&mut c, &a, "music").unwrap();
+        // (a career file with something else in it: never on the line)
+        c.player_mut(&b).unwrap().extra.insert("micspam".into(), serde_json::json!("always tunes"));
+        let [home, _] = lineup(&c, &n);
+        let ini = people_ini(&c, &home);
+        let name = |id: &str| super::super::clan::game_name(&c, c.players.iter().find(|p| p.id == id).unwrap());
+        let line_a = ini.lines().find(|l| l.starts_with(&format!("{}|", name(&a)))).unwrap();
+        assert!(line_a.ends_with(" micspam=music"), "{line_a}");
+        let line_b = ini.lines().find(|l| l.starts_with(&format!("{}|", name(&b)))).unwrap();
+        assert!(!line_b.contains("micspam"), "{line_b}");
+        assert_eq!(ini.matches("micspam=").count(), 1, "{ini}");
+    }
+
     /// assigned.ini); one without a voice isn't pinned (he gets one by his name)
     #[test]
     fn card_voices_are_pinned_for_the_night() {

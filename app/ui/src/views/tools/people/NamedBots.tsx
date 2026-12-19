@@ -78,6 +78,15 @@ function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: F
         <FitVoicePick name={f.name} sex={sexPickOf(f.sex)} ageWord={namedAge(f, kinds)} value={f.voice ?? ""} onPick={(voice) => (setReset(false), onChange({ ...f, voice }))} />
         {reset && <span className="muted pp-named-help" role="status" data-voice-reset>{tr("looks:named.voiceReset")}</span>}
       </div>
+      <label className="pp-named-field" data-named="micspam">
+        <span>{tx("micspam")} <Info text={tx("micspamInfo")} /></span>
+        <select value={f.micspam ?? ""} aria-label={tx("micspam")} onChange={(e) => onChange({ ...f, micspam: e.target.value })}>
+          <option value="">{tx("micspamAuto")}</option>
+          <option value="never">{tx("micspamNever")}</option>
+          <option value="music">{tx("micspamMusic")}</option>
+          <option value="sound">{tx("micspamSound")}</option>
+        </select>
+      </label>
       <label className="pp-named-field">
         <span>{tx("style")}</span>
         <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setStyle(e.target.value)}>
@@ -340,6 +349,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
                     <span className="muted pp-who">
                       {f.arch !== "-" ? archLabel(f.arch) : tx("kindFromNameShort")}
                       {sexPickOf(f.sex) && ` · ${tr(sexPickOf(f.sex) === "f" ? "common:sexPick.woman" : "common:sexPick.man")}`}
+                      {f.micspam && ` · ${tx("micspam")}: ${tx(f.micspam === "never" ? "micspamNever" : f.micspam === "music" ? "micspamMusic" : "micspamSound")}`}
                       {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: tx(`level.${levelOf(f.aim)}`) })}`}
                       {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
                       {style && ` · ${word(style)}`}
