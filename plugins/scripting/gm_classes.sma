@@ -895,8 +895,9 @@ stock read_wanted()
 	map_class_names();
 }
 
-stock bool:wanted(const name[])
-	return g_wantAll || word_in(g_wantMode, name) || word_in(g_wantMap, name);
+/* (1: this mode or map could hand it out; untagged, as load_classes uses it before here) */
+stock wanted(const name[])
+	return (g_wantAll || word_in(g_wantMode, name) || word_in(g_wantMap, name)) ? 1 : 0;
 
 /* the classes in this game (once the offer's read) */
 stock mark_in()

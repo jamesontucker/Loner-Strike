@@ -121,6 +121,8 @@
     "title_other": "The game left out {{count}} files last time",
     "lastGame_one": "Your last game ({{game}}) couldn't load {{count}} file",
     "lastGame_other": "Your last game ({{game}}) couldn't load {{count}} files",
+    "lastMap_one": "The server's last map ({{game}}) couldn't load {{count}} file",
+    "lastMap_other": "The server's last map ({{game}}) couldn't load {{count}} files",
     "lastGameClasses_one": "Your last game ({{game}}) couldn't load {{count}} file from your classes",
     "lastGameClasses_other": "Your last game ({{game}}) couldn't load {{count}} files from your classes",
     "lastGameWeapons_one": "Your last game ({{game}}) couldn't load {{count}} file from your weapons",

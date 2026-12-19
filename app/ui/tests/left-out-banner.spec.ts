@@ -71,7 +71,6 @@ test("Weapon Studio: its weapons only, and the banner goes once the list is empt
   await banner(page).screenshot({ path: `${SHOTS}/weapons-${test.info().project.name}.png` });
   // fixed (the app drops what changed after that game): the banner goes on its own
   content.current = status(now - 3 * 86400, false);
-  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(banner(page)).toHaveCount(0, { timeout: 25_000 });
   expect(errors).toEqual([]);
 });

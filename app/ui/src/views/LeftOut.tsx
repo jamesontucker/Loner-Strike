@@ -15,6 +15,8 @@ import { useConfirm } from "../ui";
 
 export type LeftOutItem = { for: string; kind: "model" | "sound" | string; file: string; why: "broken" | "full" | string; map_models?: number };
 type Slots = { map?: string; mode?: string; models?: number; sounds?: number; time?: number; left_out?: LeftOutItem[] };
+/** /api/servercontent: `server` when the game is a dedicated server (its last map, not "your last game") */
+type Content = { slots?: Slots | null; server?: boolean };
 
 /** "weapon Plasma Rifle (plasma_rifle)" -> the studio it came from and its name */
 function whose(f: string): { studio: "weapons" | "classes" | null; name: string } {
@@ -47,11 +49,12 @@ export function LeftOutNotice({ own, only, open }: { own?: boolean; only?: "weap
   const { t } = useT("getMore");
   const ask = useConfirm();
   const [dismissed, setDismissed] = useState(() => dismissedGame(own));
-  // (asked again now and then and on coming back to the app: a fix, or a new game, shows soon)
+  // (the studios ask again now and then, so a fix or a new game shows soon; a server's page when it's
+  // looked at again: its file may be on another computer)
   const q = useQuery({
     queryKey: ["servercontent", "left-out", own ? "local" : targetKey()],
-    queryFn: ({ signal }) => (own ? getJsonAt<{ slots?: Slots | null }>("/api/servercontent", null, signal) : getJson<{ slots?: Slots | null }>("/api/servercontent")),
-    refetchInterval: 20_000,
+    queryFn: ({ signal }) => (own ? getJsonAt<Content>("/api/servercontent", null, signal) : getJson<Content>("/api/servercontent")),
+    refetchInterval: own ? 20_000 : false,
     refetchOnWindowFocus: true,
   });
   const slots = q.data?.slots ?? null;
@@ -71,7 +74,7 @@ export function LeftOutNotice({ own, only, open }: { own?: boolean; only?: "weap
   const map = slots.map ?? "";
   const when = slots.time ? gameTime(slots.time) : "";
   const game = slots.mode ? t("leftOut.gameModeMap", { mode: modeNameOf(slots.mode), map, time: when }) : t("leftOut.gameMap", { map, time: when });
-  const title = !map || !when ? t("leftOut.title", { count: items.length }) : only === "classes" ? t("leftOut.lastGameClasses", { count: items.length, game }) : only === "weapons" ? t("leftOut.lastGameWeapons", { count: items.length, game }) : t("leftOut.lastGame", { count: items.length, game });
+  const title = !map || !when ? t("leftOut.title", { count: items.length }) : only === "classes" ? t("leftOut.lastGameClasses", { count: items.length, game }) : only === "weapons" ? t("leftOut.lastGameWeapons", { count: items.length, game }) : q.data?.server ? t("leftOut.lastMap", { count: items.length, game }) : t("leftOut.lastGame", { count: items.length, game });
   return (
     <section className="banner left-out" aria-labelledby="left-out-title">
       <div className="left-out-head">
