@@ -498,6 +498,7 @@ pub fn map_bot(name: &str, r: &Resolved) -> Fixed {
         aggression: r.aggression_given.then(|| r.aggression.round().clamp(0.0, 100.0) as u8),
         teamwork: r.teamwork_given.then(|| r.teamwork.round().clamp(0.0, 100.0) as u8),
         sex: String::new(),
+        voice: String::new(),
         other: vec![],
     }
 }
