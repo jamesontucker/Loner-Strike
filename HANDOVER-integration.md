@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3: webkit-r2-120 (6abee9a91 for now, a newer hash coming): a real app fix (the editor's key handlers registered too late in
+WebKit: K right after a new map did nothing on Mac/Linux - B-W2's cause) + WebKit test fixes. Known WebKit reds being worked on (if the post-install
+full WebKit run shows them): career-r5b K-27 (null request body, maybe real for Mac imports), play-maps:18, side-nav:141, career-looks:328.
+
 ## Queued for install 3 (not in f14r12 / install-r58): career-nights-120 1e47fae2f (13 commits: team keeper + voided mixed rounds N-01, rejoin,
 recordings, plan line, simrec fixes; gm_scrim, gm_simrec, gm_tactics + 2 more recompiled; career 403, 290 Career specs). Its rig F:\ls-careernights
 (night scripts reusable for an N-01 rejoin night) can go after my gate. **N-01's root cause is in ReHLDS: ls-bot-steamdrop 9961a36 (~/rehlds-botdrop)**
