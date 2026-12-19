@@ -163,6 +163,7 @@ pub fn go(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String
         return Err(crate::i18n::Msg::new("career.tripShort", "The trip costs ${{cost}} and the fund has ${{fund}}.").arg("cost", cost).arg("fund", c.fund).en());
     }
     c.fund -= cost;
+    super::money::ledger(c, json!({"key": "money.worldsTrip", "amount": -cost}));
     let field: Vec<String> = match super::regions::get(c) {
         // (your region's two first: they're drawn into different groups)
         Some(w) => w.field.iter().map(|e| e.clan.clone()).collect(),
@@ -365,6 +366,9 @@ fn advance(c: &mut Career) {
                     }
                 };
                 c.fund += prize;
+                if prize > 0 {
+                    super::money::ledger(c, json!({"key": "money.worldsPrize", "amount": prize}));
+                }
                 w.extra.insert("paid".into(), json!(prize));
                 let name = c.clan_name(&win);
                 w.extra.insert("champion".into(), json!(name));
@@ -468,6 +472,9 @@ mod tests {
         c.fund = 500;
         go(&mut c, &|m| m.into()).unwrap();
         assert_eq!(c.fund, 500 - TRAVEL - ENTRY);
+        // (K-14: the trip in the ledger)
+        let last = c.extra["ledger"].as_array().unwrap().last().unwrap().clone();
+        assert_eq!((last["lines"][0]["key"].as_str(), last["lines"][0]["amount"].as_i64()), (Some("money.worldsTrip"), Some(-(TRAVEL + ENTRY) as i64)));
         let w = get(&c).unwrap();
         assert!(w.groups[0].contains(&"bh".to_string()) && w.groups[1].contains(&"ns".to_string()), "the finalists apart");
         assert_eq!(w.fixtures.len(), 12);

@@ -2110,6 +2110,10 @@
     "no_server": "No server this week",
     "no_vent": "No Vent this week",
     "broke": "(the fund couldn't pay)",
+    "seasonPrize": "Prize money from the {{name}}",
+    "leagueEntry": "Entry fee for the {{name}}",
+    "worldsTrip": "The World Finals: the trip and the entry",
+    "worldsPrize": "World Finals prize money",
     "kept": {
       "server": "The server stays.",
       "vent": "Vent stays."

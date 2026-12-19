@@ -26,7 +26,7 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
   const last = m.ledger[m.ledger.length - 1];
   // (everything the fund did that week: the week's money, and the cup, gear and Locker room spends
   // around it, each its own ledger entry; C-024)
-  const lines = last ? m.ledger.filter((x) => x.week === last.week).flatMap((x) => x.lines) : [];
+  const lines = last ? m.ledger.filter((x) => x.week === last.week && x.season === last.season && x.year === last.year).flatMap((x) => x.lines) : [];
   const weekly = m.ledger.filter((x) => x.night).pop();
   const net = weekly ? weekly.lines.reduce((n, l) => n + l.amount, 0) : 0;
   const set = (what: "server" | "vent", on: boolean) =>
