@@ -19,7 +19,8 @@ import { hobbyList, hobbyWordProblems, Hobbies } from "./Hobbies";
 import "./people.css";
 import { PeopleFriends } from "../../botfriends/PeopleFriends";
 import { RemembersYou } from "../../botmemory/Detail";
-import { NamedBots } from "./NamedBots";
+import { NamedBots, namedAge } from "./NamedBots";
+import { ageBand, useVoices, voiceFits } from "../../career/more/VoicePick";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
 import { useDirty, useSaveOnQuit } from "../../../store";
@@ -371,6 +372,8 @@ export default function People() {
 
   const errors = [...problems.filter((p) => p.error), ...hobbyWordProblems(hobbyEdits)];
 
+  // (the voice pack's cast: a kind's new age can leave its named bots' voices not fitting)
+  const voices = useVoices().data;
   if (status.isPending) return <Loading text={tx("readingBots")} />;
   if (status.isError) return <LoadError text={errorText(status.error, tx("couldntReadBotsPeople"))} onRetry={() => status.refetch()} />;
   const st = status.data;
@@ -380,7 +383,18 @@ export default function People() {
   const groups = Array.from(new Set(people.archetypes.map((a) => a.group)));
   const arch = people.archetypes[Math.min(sel, people.archetypes.length - 1)];
   const filtered = people.archetypes.map((a, i) => ({ a, i })).filter(({ a }) => !q.trim() || (a.name + " " + groupLabel(a.group)).toLowerCase().includes(q.trim().toLowerCase().replace(/ /g, "_")) || archLabel(a.name).toLowerCase().includes(q.trim().toLowerCase()));
-  const setArch = (i: number, a: Arch) => setPeople({ ...people, archetypes: people.archetypes.map((x, j) => (j === i ? a : x)) });
+  const setArch = (i: number, a: Arch) => {
+    const archetypes = people.archetypes.map((x, j) => (j === i ? a : x));
+    // (a kind's age changed: its named bots' voices that don't fit it any more go back to Automatic)
+    const was = people.archetypes[i];
+    const fixed = (people.fixed ?? []).map((f) => {
+      if (!f.voice || f.arch.toLowerCase() !== was?.name.toLowerCase() || f.traits.some((t) => t.key === "age")) return f;
+      return voiceFits(voices, f.voice, sexPickOf(f.sex), ageBand(`age=${namedAge(f, archetypes)}`, null)) ? f : { ...f, voice: "" };
+    });
+    const reset = fixed.filter((f, j) => f !== (people.fixed ?? [])[j]).length;
+    if (reset) toast(tr("looks:named.voiceResetKind", { count: reset }));
+    setPeople({ ...people, archetypes, ...(people.fixed ? { fixed } : {}) });
+  };
   const uniqueName = (base: string) => {
     let n = 2;
     while (people.archetypes.some((a) => a.name === `${base}_${n}`)) n++;
@@ -507,7 +521,12 @@ export default function People() {
   };
   const setSex = (n: string, v: string) => {
     const i = namedOf(n);
-    if (i >= 0) return setPeople({ ...people, fixed: people.fixed!.map((f, j) => (j === i ? { ...f, sex: sexOfPick(v) } : f)) });
+    if (i >= 0) {
+      // (a man's or a woman's voice: a change of Man or woman sets it back to Automatic)
+      const f0 = people.fixed![i];
+      if (f0.voice && sexOfPick(v) !== f0.sex) toast(tr("looks:named.voiceReset"));
+      return setPeople({ ...people, fixed: people.fixed!.map((f, j) => (j === i ? { ...f, sex: sexOfPick(v), voice: f.voice && sexOfPick(v) !== f.sex ? "" : f.voice } : f)) });
+    }
     const rest = (people.sexes ?? []).filter((x) => bareOf(x.name) !== bareOf(n));
     setPeople({ ...people, sexes: v ? [...rest, { name: n, sex: sexOfPick(v) }] : rest });
   };

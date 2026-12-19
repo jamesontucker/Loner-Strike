@@ -9,8 +9,9 @@ import { useMemo, useState } from "react";
 import { BusyButton, Info, SexPick, useConfirm, useToast } from "../../../ui";
 import { Empty } from "../common";
 import { serverText, tr, type Vars } from "../../../i18n";
-import { previewBotProfile, sexOfPick, sexPickOf, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
+import { previewBotProfile, sexOfPick, sexPickOf, type Arch, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
 import { archLabel, word } from "./words";
+import { ageBand, FitVoicePick, useVoices, voiceFits } from "../../career/more/VoicePick";
 
 const tx = (k: string, v?: Vars) => tr(`named.${k}`, v, "people");
 const NUMS = ["aim", "reflexes", "aggression", "teamwork"] as const;
@@ -23,8 +24,31 @@ const bare = (n: string) => n.replace(/^\s*[[({<|][^\])}>|]*[\])}>|]\s*/, "").tr
 const styleOf = (f: Fixed) => f.traits.find((t) => t.key === "style")?.value ?? "";
 const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0$/, ""));
 
-function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
+/** A named bot's age word: their own age trait, else their kind's fixed one, else "" (rolled from the name) */
+export function namedAge(f: Fixed, kinds: Arch[]): string {
+  const own = f.traits.find((t) => t.key === "age")?.value;
+  if (own) return own;
+  return kinds.find((a) => a.name.toLowerCase() === f.arch.toLowerCase())?.fixed.find((t) => t.key === "age")?.value ?? "";
+}
+
+function NamedForm({ f, archetypes, kinds, catalog, problems, onChange }: { f: Fixed; archetypes: string[]; kinds: Arch[]; catalog: Catalog; problems: Problem[]; onChange: (f: Fixed) => void }) {
   const styles = catalog.traits.find((t) => t.key === "style")?.values ?? [];
+  // (a man's or a woman's voice: a change of Man or woman sets it back to Automatic, and says so)
+  const [reset, setReset] = useState(false);
+  const voices = useVoices().data;
+  const setSex = (v: string) => {
+    const sex = sexOfPick(v);
+    const back = !!f.voice && sex !== f.sex;
+    setReset(back);
+    onChange({ ...f, sex, voice: back ? "" : f.voice });
+  };
+  // (a kind of person fixes an age: a voice that doesn't fit the new one goes back to Automatic)
+  const setKind = (arch: string) => {
+    const next = { ...f, arch };
+    const back = !!f.voice && !voiceFits(voices, f.voice, sexPickOf(f.sex), ageBand(`age=${namedAge(next, kinds)}`, null));
+    setReset(back);
+    onChange({ ...next, voice: back ? "" : f.voice });
+  };
   const setStyle = (v: string) => onChange({ ...f, traits: [...f.traits.filter((t) => t.key !== "style"), ...(v ? [{ key: "style", value: v }] : [])] });
   return (
     <div className="pp-form pp-named-form">
@@ -37,7 +61,7 @@ function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; a
       )}
       <label className="pp-named-field">
         <span>{tx("kind")} <Info text={tx("kindInfo")} /></span>
-        <select value={f.arch === "-" ? "-" : f.arch} aria-label={tx("kind")} onChange={(e) => onChange({ ...f, arch: e.target.value })}>
+        <select value={f.arch === "-" ? "-" : f.arch} aria-label={tx("kind")} onChange={(e) => setKind(e.target.value)}>
           <option value="-">{tx("kindFromName")}</option>
           {!archetypes.includes(f.arch) && f.arch !== "-" && <option value={f.arch}>{f.arch}</option>}
           {archetypes.map((a) => (
@@ -47,9 +71,13 @@ function NamedForm({ f, archetypes, catalog, problems, onChange }: { f: Fixed; a
       </label>
       <label className="pp-named-field" data-named="sex">
         <span>{tr("common:sexPick.label")}</span>
-        <SexPick value={sexPickOf(f.sex)} onChange={(v) => onChange({ ...f, sex: sexOfPick(v) })} />
+        <SexPick value={sexPickOf(f.sex)} onChange={(v) => setSex(v)} />
         <span className="muted pp-named-help">{tr("common:sexPick.helpBots")}</span>
       </label>
+      <div className="pp-named-field" data-named="voice">
+        <FitVoicePick name={f.name} sex={sexPickOf(f.sex)} ageWord={namedAge(f, kinds)} value={f.voice ?? ""} onPick={(voice) => (setReset(false), onChange({ ...f, voice }))} />
+        {reset && <span className="muted pp-named-help" role="status" data-voice-reset>{tr("looks:named.voiceReset")}</span>}
+      </div>
       <label className="pp-named-field">
         <span>{tx("style")}</span>
         <select value={styleOf(f)} aria-label={tx("style")} onChange={(e) => setStyle(e.target.value)}>
@@ -321,7 +349,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
                       <button type="button" className="btn small" aria-expanded={sel === i} onClick={() => setSel(sel === i ? null : i)}>{sel === i ? tx("close") : tx("edit")}</button>
                       <button type="button" className="btn small" aria-label={tx("removeIt", { name: f.name })} onClick={() => remove(i)}>{tx("remove")}</button>
                     </span>
-                    {sel === i && <NamedForm f={f} archetypes={archetypes} catalog={catalog} problems={errs} onChange={(x) => setFixed(fixed.map((y, j) => (j === i ? x : y)))} />}
+                    {sel === i && <NamedForm f={f} archetypes={archetypes} kinds={people.archetypes} catalog={catalog} problems={errs} onChange={(x) => setFixed(fixed.map((y, j) => (j === i ? x : y)))} />}
                   </li>
                 );
               })}

@@ -9,6 +9,7 @@ import { archLabel, TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
 import { MemoryLink } from "../botmemory/MemoryLink";
 import { RemembersYou } from "../botmemory/Detail";
+import { FitVoicePick } from "../career/more/VoicePick";
 
 /** the traits the form offers (gm_people's names and values) */
 const FORM_TRAITS = ["warmth", "temper", "talk", "humor"];
@@ -52,6 +53,13 @@ function FriendCard({ f }: { f: BotFriend }) {
     run(`botfriends:gender:${f.id}`, async () => {
       const r = await post("update", { id: f.id, gender });
       if (failed(r)) toast(r.error, true);
+      // (a voice is a man's or a woman's: the app set it back to Automatic)
+      else if (f.card.voice && gender !== (f.card.gender ?? "")) toast(tr("looks:named.voiceReset"));
+    }, t("row.saving"));
+  const setVoice = (voice: string) =>
+    run(`botfriends:voice:${f.id}`, async () => {
+      const r = await post("update", { id: f.id, voice });
+      if (failed(r)) toast(r.error, true);
     }, t("row.saving"));
   const doExport = () =>
     run(`botfriends:export:${f.id}`, async () => {
@@ -83,6 +91,9 @@ function FriendCard({ f }: { f: BotFriend }) {
           </>
         )}
       </label>
+      <div className="bf-mic" data-friend="voice">
+        <FitVoicePick name={f.card.name} sex={f.card.gender ?? ""} age={f.card.age} ageWord={/(?:^|\s)age=(\w+)/.exec(f.card.traits ?? "")?.[1] ?? String(f.card.age ?? "")} value={f.card.voice ?? ""} busy={busy(`botfriends:voice:${f.id}`)} onPick={setVoice} />
+      </div>
       {f.micHabit && (
         <label className="muted bf-mic" data-mic>
           {t("people.mic")} <Info text={t("people.micInfo")} />{" "}

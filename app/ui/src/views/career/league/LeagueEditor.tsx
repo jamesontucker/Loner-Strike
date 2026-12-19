@@ -16,6 +16,7 @@ import { failed, type Fail } from "../types";
 import { freeKey, KINDS, newPlayer, skillOf, traitOf, withTrait, type LeagueCheck, type LeagueChoices, type LeagueClan, type LeagueFile, type LeaguePlayer } from "./types";
 import "./league-editor.css";
 import { NumInput } from "../../../numInput";
+import { ageBand, useVoices, voiceFits } from "../more/VoicePick";
 
 const SKILLS = ["aim", "reflexes", "nerve", "teamwork", "utility", "aggression"] as const;
 const PERSONALITY = ["talk", "humor", "warmth", "ego", "style"] as const;
@@ -55,6 +56,16 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
   };
   const setPlayer = (patch: Partial<LeaguePlayer>) => clan && player && setClan({ players: clan.players.map((p, i) => (i === selP ? { ...p, ...patch } : p)) });
   const setStat = (k: (typeof SKILLS)[number], v: number) => player && setPlayer({ stats: { ...player.stats, [k]: v } });
+  // (a player's voice from the file is a man's or a woman's, of an age: a change it doesn't fit sets it back
+  // to Automatic, and says so)
+  const voices = useVoices().data;
+  const setAgeOrSex = (patch: { age?: number; gender?: string }) => {
+    if (!player) return;
+    const next = { ...player, ...patch };
+    const back = !!player.voice && (next.gender !== player.gender || !voiceFits(voices, player.voice, next.gender, ageBand(next.traits, next.age)));
+    setPlayer(back ? { ...patch, voice: "" } : patch);
+    if (back) toast(tr(patch.gender !== undefined ? "looks:named.voiceReset" : "looks:named.voiceResetAge"));
+  };
 
   // the server's help: fill clans to five, set a clan's players to its strength, check an import
   const server = async (what: string, league: LeagueFile | string, extra: { fill?: boolean; strength?: [string, number] } = {}) => {
@@ -304,12 +315,12 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                       <div className="lge-row3">
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.role")}</span><select value={player.pos} onChange={(e) => setPlayer({ pos: e.target.value })}>{choices.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}</select></label>
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.gun")}</span><select value={player.gun} onChange={(e) => setPlayer({ gun: e.target.value })}>{choices.guns.map((g) => <option key={g} value={g}>{g.toUpperCase()}</option>)}</select></label>
-                        <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.age")}</span><NumInput min={13} max={60} whole value={player.age} onChange={(age) => setPlayer({ age })} /></label>
+                        <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.age")}</span><NumInput min={13} max={60} whole value={player.age} onChange={(age) => setAgeOrSex({ age })} /></label>
                       </div>
                       <div className="lge-row3">
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.from")}</span><select value={player.country} onChange={(e) => setPlayer({ country: e.target.value })}>{choices.regions.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
                         <label className="lge-f" data-player="sex"><span className="rooms-lab">{tr("common:sexPick.label")} <Info text={tr("common:sexPick.helpCareer")} /></span>
-                          <SexPick value={player.gender} onChange={(gender) => setPlayer({ gender })} />
+                          <SexPick value={player.gender} onChange={(gender) => setAgeOrSex({ gender })} />
                         </label>
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.kind")}</span>
                           <select value={player.arch ?? ""} onChange={(e) => setPlayer({ arch: e.target.value })}>

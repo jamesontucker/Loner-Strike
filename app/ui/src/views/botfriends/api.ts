@@ -5,7 +5,7 @@ import { getJson, postJson } from "../../api";
 import { fmtDate, tr } from "../../i18n";
 
 export type Stats = { aim: number; reflexes: number; nerve: number; teamwork: number; aggression: number; utility: number };
-export type Card = { format: string; version: number; name: string; country: string; age: number; pos: string; gun: string; traits: string; bio: string; pitch: number; stats: Stats; gender: string; arch?: string; /** the mic habit set on the card ("" or missing: automatic) */ mic?: string };
+export type Card = { format: string; version: number; name: string; country: string; age: number; pos: string; gun: string; traits: string; bio: string; pitch: number; stats: Stats; gender: string; arch?: string; /** the mic habit set on the card ("" or missing: automatic) */ mic?: string; /** a voice pack id picked for them ("" automatic) */ voice?: string };
 export type MicHabit = "loves" | "sometimes" | "rarely" | "never";
 export type Kind = "bot" | "made" | "real";
 export type Team = "with" | "against" | "random";
