@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SideNav } from "../SideNav";
 import { getJson, isSharedId, ON_THIS_COMPUTER, postJson, SETUP_ON_COMPUTER, useActions, useActivity, usePoll, isAbort } from "../api";
 import { reloadServers, useGameState, useServers, useSetupJob, waitForSetupJob } from "../queries";
 import { restartPending } from "../types";
@@ -284,11 +285,8 @@ export function Sounds({ target }: { target: string }) {
         <Banner>{tt("appliesNextStart")}</Banner>
       ))}
 
-      <div className="chips admin-tabs" role="tablist" aria-label={tt("sectionsLabel")}>
-        {SOUND_TABS().filter(([t]) => (t !== "packs" || !isSharedId(target)) && (t !== "yours" || target === "local")).map(([id, label]) => (
-          <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>
-        ))}
-      </div>
+      {/* its parts down the left (inside a server's page: under its Sounds) */}
+      <SideNav className="sounds-nav" viewClassName="stack" label={tt("sectionsLabel")} current={tab} onPick={(id) => setTab(id as SoundTab)} groups={[{ id: "sounds", items: SOUND_TABS().filter(([t]) => (t !== "packs" || !isSharedId(target)) && (t !== "yours" || target === "local")).map(([id, label]) => ({ id, label })) }]}>
 
       {/* ---- round-end music ---- */}
       {tab === "music" && (
@@ -484,6 +482,7 @@ export function Sounds({ target }: { target: string }) {
           empty={tr("sounds:own.none")}
         />
       )}
+      </SideNav>
     </div>
   );
 }

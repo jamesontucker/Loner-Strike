@@ -1262,8 +1262,15 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
   max-height: calc(100vh - var(--strip-h) - 32px); overflow-y: auto;
   padding: 6px; border-radius: 3px; background: var(--side); box-shadow: var(--sunken);
 }
-.settings-nav-group + .settings-nav-group { margin-top: 6px; }
-.settings-nav-head { margin: 6px 10px 3px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--bone-faint); }
+/* a group's heading is a title, not a choice: small muted spaced caps with a rule running on to
+   the edge, more room above it than between items, no hover and no pointer (SideNav.tsx) */
+.settings-nav-group + .settings-nav-group { margin-top: 14px; }
+.settings-nav-head {
+  display: flex; align-items: center; gap: 8px; margin: 0 8px 4px 10px;
+  font-size: 11px; font-weight: 700; line-height: 16px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bone-faint); cursor: default; user-select: none; pointer-events: none;
+}
+.settings-nav-head::after { content: ""; flex: 1 1 auto; min-width: 16px; height: 1px; background: currentColor; opacity: .4; }
 .settings-nav-group:first-child .settings-nav-head { margin-top: 2px; }
 .settings-nav-item {
   display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; padding: 4px 10px;
@@ -1271,14 +1278,22 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
   font: 600 15px/1.2 var(--text); text-align: start;
 }
 .settings-nav-item:hover { color: var(--bone); background: rgba(136, 145, 128, .12); }
+.settings-nav-item.muted { color: var(--bone-faint); }
+.settings-nav-item .attn, .settings-nav-item .count { flex: none; }
+/* a page's own parts under the open item (a server's Rotation & extras) */
+.settings-nav-subs { margin: 2px 0 4px 14px; padding-inline-start: 4px; border-inline-start: 1px solid rgba(201, 207, 193, .2); }
+.settings-nav-sub { min-height: 26px; padding: 3px 10px; font-size: 14px; }
+.settings-nav-item[aria-current="location"] { color: var(--bone); }
 .settings-nav-item[aria-current="page"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
 .settings-nav-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .settings-nav-item .chip-new { flex: none; }
 .settings-nav-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
 .settings-nav-select { display: none; }
 .settings-view { min-width: 0; }
+/* the part takes the rest of the width (Settings keeps its reading width) */
+.side-nav-wide { grid-template-columns: 212px minmax(0, 1fr); }
 @media (max-width: 900px) {
-  .settings-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .settings-split, .side-nav-wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .settings-nav { display: none; }
   .settings-nav-select { display: block; }
   .settings-nav-select select { width: 100%; max-width: 360px; }
@@ -1453,9 +1468,6 @@ a.btn.primary { color: var(--signal-ink); }
 
 /* ---- admins: tabs ------------------------------------------------------------------- */
 .admin-tabs { margin-bottom: -8px; } /* 24px to the section below, inside a .stack */
-.rule-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--signal) transparent; padding-bottom: 6px; }
-.rule-tabs::-webkit-scrollbar { height: 3px; }
-.rule-tabs::-webkit-scrollbar-thumb { background: var(--signal); border-radius: 2px; }
 .tab-n { font-style: normal; margin-inline-start: 6px; font-size: 12px; color: var(--bone-faint); background: var(--bg); border-radius: 8px; padding: 0 6px; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) { .admin-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .admin-tabs::-webkit-scrollbar { display: none; } }
 
@@ -2032,7 +2044,7 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
   .strip > .working-phone { flex-basis: 100%; margin: 0; padding: 2px 0 0; max-width: none; background: none; box-shadow: none; }
   /* long titles and buttons wrap instead of running off the screen */
   h2, .btn, .chip { white-space: normal; overflow-wrap: anywhere; }
-  .sec-tabs .chip, .sec-btn, .admin-tabs .chip, .rule-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
+  .sec-tabs .chip, .sec-btn, .admin-tabs .chip { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
   .launch { text-align: center; }
   .map-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* the keyboard is up: the tab bar would sit on top of it */
@@ -2065,10 +2077,9 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .settings-group > .small-note { margin: 0 0 8px; }
 .settings + .settings-group, .settings-group + .settings { margin-top: 18px; }
 /* the Bots page's tabs, and its AI & voice tab */
-.bots-tabs { margin: 0 0 14px; }
 .page-note { margin: 0 0 14px; font-size: 15px; max-width: 78ch; }
 .talk-block { margin-top: 22px; }
-.bots-tabs + div > .talk-block:first-child { margin-top: 0; }
+[data-bots-tab="ai"] > div > [data-ai]:first-child > .talk-block:first-child { margin-top: 0; }
 .talk-block > h3 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .talk-block > h3 + .small-note { margin: 2px 0 8px; }
 .talk-loading { min-height: 330px; }

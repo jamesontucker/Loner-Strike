@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { SideNav, type SideNavGroup } from "../SideNav";
 import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, useActions, useQueuedSave } from "../api";
 import { ownMaps, useAppInfo, useServers } from "../queries";
 import { useDirty, useNav } from "../store";
@@ -102,6 +103,17 @@ const EXTRAS_TABS = (): [ExtrasTab, string][] => ([
   ["downloads", tr("serverExtras:extrasTabs.fastDownloads")],
 ]);
 
+/** The parts in the list, grouped: the maps, the chat, the people */
+const EXTRAS_GROUPS = (): SideNavGroup[] => {
+  const label = Object.fromEntries(EXTRAS_TABS());
+  const items = (ids: ExtrasTab[]) => ids.map((id) => ({ id, label: label[id] }));
+  return [
+    { id: "maps", label: tr("serverExtras:extrasGroups.maps"), items: items(["rotation", "schedule", "downloads"]) },
+    { id: "chat", label: tr("serverExtras:extrasGroups.chat"), items: items(["chat", "commands"]) },
+    { id: "players", label: tr("serverExtras:extrasGroups.players"), items: items(["kickers", "people"]) },
+  ];
+};
+
 export function ServerExtras({ target }: { target: string }) {
   const toast = useToast();
   const ask = useConfirm();
@@ -187,16 +199,13 @@ export function ServerExtras({ target }: { target: string }) {
     );
 
   return (
-    <div className="stack narrow extras">
+    <div className="stack extras">
       {head}
       {!d.plugin && (
         <NeedsSetup text={tr("serverExtras:serverExtras.thisGameIsMissingThe")} after={tr("serverExtras:savedUntilThen")} />
       )}
-      <div className="chips admin-tabs" role="tablist" aria-label={tr("serverExtras:serverExtras.rotationAndChatSections")}>
-        {EXTRAS_TABS().map(([id, label]) => (
-          <button key={id} role="tab" className="chip" aria-selected={tab === id} onClick={() => setTab(id)}>{label}</button>
-        ))}
-      </div>
+      {/* its parts down the left, in three groups (inside a server's page: under its Rotation & extras) */}
+      <SideNav className="extras-nav" viewClassName="stack narrow" label={tr("serverExtras:serverExtras.rotationAndChatSections")} current={tab} onPick={(id) => void setTab(id as ExtrasTab)} groups={EXTRAS_GROUPS()}>
       {tab === "rotation" && <Rotation key={`rot-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} onDirty={markDirty} />}
       {tab === "chat" && <Messages key={`ads-${target}-${version}`} d={d} saveSettings={saveSettings} onShared={() => setVersion((v) => v + 1)} onDirty={markDirty} />}
       {tab === "commands" && <ChatWords key={`cw-${target}`} onDirty={markDirty} />}
@@ -204,6 +213,7 @@ export function ServerExtras({ target }: { target: string }) {
       {tab === "people" && <JoinsVotes d={d} saveSettings={saveSettings} />}
       {tab === "schedule" && <Schedule key={`sched-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} />}
       {tab === "downloads" && <FastDownloads key={`dl-${target}`} d={d} saveSettings={saveSettings} />}
+      </SideNav>
     </div>
   );
 }

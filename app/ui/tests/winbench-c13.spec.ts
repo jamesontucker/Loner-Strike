@@ -9,7 +9,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bv, open } from "./app-fakes";
+import { bv, open, botsTab } from "./app-fakes";
 
 const NO_SCAN = { "/api/setup/scan": { installs: [], catalog: [], native_mac: false } };
 const SIZES = [
@@ -128,7 +128,7 @@ test("B-W3: New career (from the careers list) says so too, and Start career wai
 test("B-W5: the voice pack says Unpacking… once its download is in", async ({ page }) => {
   const unpacking = bv(0, {}, { pack: { here: false, offered: true, voices: 245, bytes: 77e6, percent: 100, unpacking: true, error: null } });
   const { errors } = await open(page, { bv: unpacking });
-  await page.locator(".bots-tabs").getByRole("tab", { name: "AI & voice" }).click();
+  await botsTab(page, "AI & voice").click();
   await expect(page.getByText("Unpacking the voice pack… This takes up to a minute.")).toBeVisible();
   await expect(page.getByText(/Downloading the voice pack… 100%/)).toHaveCount(0);
   await page.getByText("Unpacking the voice pack… This takes up to a minute.").scrollIntoViewIfNeeded();

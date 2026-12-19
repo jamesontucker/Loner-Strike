@@ -1,7 +1,7 @@
 // The Play page with every request faked (bots.config.ts): its layout, and that starting a game
 // sends everything picked. LS_SHOTS=<folder>: also takes pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { ai, AI_ON, features, MAPS, ON, open, voice, type Fake } from "./app-fakes";
+import { ai, AI_ON, features, MAPS, ON, open, voice, type Fake, botsTabOpen } from "./app-fakes";
 
 const READY: Fake = { section: "play", maps: MAPS, voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) };
 const play = (page: Page) => page.locator(".btn.launch");
@@ -109,10 +109,10 @@ test("Open main menu, and the line's links", async ({ page }) => {
   await page.getByRole("button", { name: "Open main menu" }).click();
   await expect.poll(launched).toEqual([{ menu: true }]);
   await page.getByRole("button", { name: "Voice: on, hold C" }).click();
-  await expect(page.getByRole("tab", { name: "AI & voice" })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai");
   await page.locator("aside").getByRole("button", { name: "Quick play", exact: true }).click();
   await page.locator(".bot-talk").getByRole("button", { name: "Bots", exact: true }).click();
-  await expect(page.getByRole("tab", { name: "Bots", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "bots");
 });
 
 test("in a game: the mode being played, and Switch mode", async ({ page }) => {

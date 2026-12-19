@@ -4,7 +4,7 @@
 // Every request is faked (Vite only):   npx playwright test -c tests/r4b15.config.ts
 // LS_SHOTS=<folder> also saves pictures.
 import { expect, test, type Page } from "@playwright/test";
-import { features, open } from "./app-fakes";
+import { features, open, botsTabOpen } from "./app-fakes";
 import { answer, resetFake } from "./fake-app/fake-api";
 
 const CATALOG = [
@@ -269,7 +269,7 @@ test("U-102: Downloads & features names the place once, as a link to it", async 
   await shot(page, "settings-downloads");
   await sec.getByRole("button", { name: "Play › Bots › AI & voice" }).click();
   // (the Bots page's chunk: slow the first time a cold Vite serves it)
-  await expect(page.getByRole("tab", { name: "AI & voice" })).toHaveAttribute("aria-selected", "true", { timeout: 15_000 });
+  await expect(botsTabOpen(page)).toHaveAttribute("data-bots-tab", "ai", { timeout: 15_000 });
   expect(errors).toEqual([]);
 });
 

@@ -6,6 +6,7 @@
 // that arrives while there are edits waits behind a "changed since" note, and leaving asks first
 // (useDirty, with Save and leave), from the sidebar and from the page's own links too.
 
+import { SideNav } from "../../../SideNav";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Banner, BusyButton, Info, LoadError, Segmented, SexPick, useConfirm, useToast } from "../../../ui";
@@ -26,6 +27,7 @@ import { useLeaveFor } from "../common/shell";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
 
 type Tab = "kinds" | "weights" | "hobbies" | "never" | "names" | "named" | "friends";
+const PART_LABEL = { kinds: "tabKinds", weights: "tabWeights", hobbies: "tabHobbies", never: "tabNever" } as const;
 const NO_EDITS: NameEdits = { renamed: [], removed: [], added: [] };
 const PAGE = 200;
 
@@ -537,9 +539,14 @@ export default function People() {
         </Banner>
       )}
       <div className="tl-head">
-        <Segmented label={tx("part")} values="kinds weights hobbies never names named friends" labels={[tx("tabKinds"), tx("tabWeights"), tx("tabHobbies"), tx("tabNever"), tx("tabNames"), tx("tabNamed"), tr("botfriends:people.tab")]} current={tab} onPick={(v) => setTab(v as Tab)} />
+
         <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
       </div>
+      {/* its parts down the left: who the bots are, then their names and friends */}
+      <SideNav className="people-nav" label={tx("part")} current={tab} onPick={(v) => setTab(v as Tab)} groups={[
+        { id: "who", label: tx("groupWho"), items: (["kinds", "weights", "hobbies", "never"] as const).map((id) => ({ id, label: tx(PART_LABEL[id]) })) },
+        { id: "names", label: tx("groupNames"), items: [{ id: "names", label: tx("tabNames") }, { id: "named", label: tx("tabNamed") }, { id: "friends", label: tr("botfriends:people.tab") }] },
+      ]}>
 
       {tab === "kinds" && (
         <div className="pp-kinds">
@@ -705,6 +712,7 @@ export default function People() {
       {tab === "named" && <NamedBots people={people} catalog={catalog} names={names} problems={problems} onChange={setPeople} onNames={takeNames} />}
 
       {tab === "friends" && <PeopleFriends archetypes={people.archetypes.map((a) => a.name)} catalog={catalog} />}
+      </SideNav>
 
       {tab !== "friends" && <ActionBar
         dirty={dirty}

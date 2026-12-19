@@ -37,3 +37,6 @@
 /* room for two lines, so a longer status or note moves nothing */
 .pv-head .sc-status, .pv-note { line-height: 1.4; }
 @media (max-width: 1300px) { .pv-head .sc-status { min-height: 2.8em; align-items: flex-start; } .pv-head .sc-status > span { margin-top: 5px; } .pv-note { min-height: 2.8em; } }
+/* beside Bots' list down the left the column is 240px narrower: the same room up to a wider window */
+@media (max-width: 1540px) { .bots-view .pv-head .sc-status { min-height: 2.8em; align-items: flex-start; } .bots-view .pv-head .sc-status > span { margin-top: 5px; } .bots-view .pv-note { min-height: 2.8em; } }
+@media (min-width: 901px) and (max-width: 1100px) { .bots-view .pv-head .sc-status, .bots-view .pv-note { min-height: 4.2em; } }

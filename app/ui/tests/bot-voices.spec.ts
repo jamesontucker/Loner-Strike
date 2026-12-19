@@ -2,13 +2,13 @@
 // pack's states, live lines' download and states, where they run, and Remove.
 // LS_SHOTS=<folder>: also takes a picture of each state.
 import { expect, test, type Page } from "@playwright/test";
-import { bv, open, shot as picture, type Fake } from "./app-fakes";
+import { bv, open, shot as picture, type Fake, botsTab } from "./app-fakes";
 
 const block = (page: Page) => page.getByRole("region", { name: "Bot voices", exact: true });
 const status = (page: Page) => block(page).locator(".sc-status");
 async function openTab(page: Page, fake: Fake) {
   const r = await open(page, fake);
-  await page.locator(".bots-tabs").getByRole("tab", { name: "AI & voice" }).click();
+  await botsTab(page, "AI & voice").click();
   await expect(block(page)).toBeVisible();
   return r;
 }

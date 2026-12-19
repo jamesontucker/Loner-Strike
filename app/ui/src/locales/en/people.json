@@ -48,6 +48,8 @@
   "keepEveryones": "Keep everyone's",
   "keepUnder32Characters": "Keep it under 32 bytes (letters outside English take 2 or 3).",
   "kindsPeople": "Kinds of people",
+  "groupWho": "Who they are",
+  "groupNames": "Names & friends",
   "tabKinds": "Kinds of people",
   "tabWeights": "How common traits are",
   "tabNever": "Never together",
