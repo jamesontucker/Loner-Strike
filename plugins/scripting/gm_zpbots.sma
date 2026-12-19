@@ -604,17 +604,27 @@ ze_classes()
 			kind = 1
 			copy(why, charsmax(why), "first, sent back")
 		}
-		else if (!ze && crowd >= 3 && (holding || best < 1200.0))
+		else if (!ze)
 		{
-			// (Zombie Plague: the humans camp - a pack of them, the heavy one; the fast one has half the health, for
-			// the open only)
-			kind = 2
-			copy(why, charsmax(why), "a hold")
-		}
-		else if (!ze && best <= 1500.0 && !(near[2] - o[2] > 150.0 && best < 900.0))
-		{
-			kind = 0
-			copy(why, charsmax(why), "close in")
+			// (Zombie Plague: the heavy one - slow - only for one that turns right at a camp, among three or more humans; one
+			// that comes back at the spawn walks there, so the all-rounder; under humans up high, the light one; the fast
+			// one has half the health and the camps shred it, so never. A slow heavy sent at camps from the spawn lost
+			// rounds on zm_deko2)
+			if (here && human && best < 600.0 && crowd >= 3)
+			{
+				kind = 2
+				copy(why, charsmax(why), "at a camp")
+			}
+			else if (near[2] - o[2] > 150.0 && best < 900.0)
+			{
+				kind = 3
+				copy(why, charsmax(why), "up high")
+			}
+			else
+			{
+				kind = 0
+				copy(why, charsmax(why), "all-rounder")
+			}
 		}
 		else if (!here || (!human && best > 1200.0))
 		{
