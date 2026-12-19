@@ -338,6 +338,14 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/botvoice/download"),
     ("POST", "/api/botvoice/remove"),
     ("POST", "/api/botvoice/set"),
+    // mic spammers' soundboard (botvoice/micspam.rs)
+    ("GET", "/api/micspam"),
+    ("GET", "/api/micspam/sample/:id"),
+    ("POST", "/api/micspam/add"),
+    ("POST", "/api/micspam/add-sound"),
+    ("POST", "/api/micspam/set"),
+    ("POST", "/api/micspam/remove"),
+    ("POST", "/api/micspam/pick"),
     ("POST", "/api/smartchat/download"),
     // 2.0 onboarding (features.rs): setup's chooser and Settings › Downloads & features, the download icon
     ("GET", "/api/features"),
@@ -982,6 +990,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/downloads/cancel", &["id"]),
     ("/api/smartchat/set", &["enabled", "model"]),
     ("/api/sounds/add", &["pool"]),
+    ("/api/micspam/pick", &["kind"]),
     ("/api/sounds/addon", &["id", "on"]),
     ("/api/sounds/pack", &["id", "action"]),
     ("/api/tools/assets/add-file", &["kind"]),
@@ -1010,6 +1019,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/tools/skins/revert", &["id", "weapon"]),
     ("/api/tools/skins/delete", &["id"]),
     ("/api/botsprays/remove", &["file"]),
+    ("/api/micspam/remove", &["id"]),
     ("/api/career/:id/crest", &["clan"]),
     ("/api/tools/community/register", &["url", "file"]),
     ("/api/tools/community/remix-map", &["model", "id"]),
@@ -1746,6 +1756,7 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
         ("/api/mods/plugins/add", "install a plugin into your game"),
         ("/api/navs/learn", "run a hidden server to teach bots a map (writes its nav and bot knowledge into the game)"),
         ("/api/sounds/add", "add sounds to your game"),
+        ("/api/micspam/pick", "open the file picker on your screen to add songs or sounds to the bots' soundboard"),
         ("/api/sounds/addon", "install a sound add-on into your game"),
         ("/api/tools/assets/add-file", "add a file to your game"),
         ("/api/tools/assets/texture/save", "save a texture into a texture file (WAD)"),
@@ -2051,6 +2062,9 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if route == "/api/botsprays/remove" {
         return Policy::Ask("remove one of your bot sprays".into());
     }
+    if route == "/api/micspam/remove" {
+        return Policy::Ask("remove a clip from the bots' soundboard".into());
+    }
     if route == "/api/sounds/pack" && b("action").and_then(Value::as_str) == Some("remove") {
         return Policy::Ask("remove a sound pack".into());
     }
@@ -2282,6 +2296,9 @@ pub const CHANGES: &[&str] = &[
     "/api/scrim/settings",
     "/api/botsprays/add",
     "/api/botsprays/set",
+    "/api/micspam/add",
+    "/api/micspam/add-sound",
+    "/api/micspam/set",
     "/api/servercontent/set",
     "/api/servers/:id",
     "/api/servers/:id/console/hints",
@@ -2524,6 +2541,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/playvoice", "Play voice: voice commands to the bots from your microphone in a game hosted from Play (turning it on is the person's own)"),
     ("/api/smartchat", "AI Conversation: the bots' own chat model on this computer (Light or Full). A bot answers in the language the person wrote in (the app's language when the line doesn't tell: gg, ok, a name), when its model writes that language (GET /api/smartchat models[].langs: Light en; Full en zh-CN de es pt-BR uk pl ru); otherwise a written line. POST /api/smartchat/try {message, map} answers in the message's language the same way"),
     ("/api/botvoice", "bot voices: bots say chat lines on the game's voice chat in invented voices of their own, for games hosted on this computer. The voice pack (made-ahead lines) downloads by itself while bot voices are on; live lines (opt in) make lines the pack doesn't have with the voice model on this computer, on the graphics card or the processor, only where they're quick enough. GET the status (spoken: the languages bots speak aloud, ISO codes; bots that chat in any other language type their lines); GET /voices lists the voices to pick from (id, sex, age, language; a Career player's or friend's card carries one as its voice) and /preview/:id is one voice's short sample (audio/ogg); POST /set {on, live, device: auto|cpu} (turning live on downloads the model first: asks); /download {what: pack|model} and /remove (the model) ask. How much bots talk on the mic instead of typing is the game setting gm_botvoice_talk (Talk vs type, percent; 60 by default; per game and per server, through the game settings routes); each bot's own mic habit shifts it (a Career player's: career more {do: mic}; a bot friend's: botfriends update {mic})"),
+    ("/api/micspam", "mic spammers' soundboard: the songs and sound clips bots who are mic spammers play over the voice chat (like HLDJ / HLSS on 1.6 pubs), one soundboard for every game hosted here and your Linux servers. GET lists clips {id, name, kind: music|sound, secs, on, source: yours|sounds|made} and sounds (Sounds page tracks that can be added: {path, name, group}); /sample/:id is a clip as players hear it (audio/wav). POST /add {name: the file's name with its extension, data: the file in base64 (MP3, WAV, Ogg or FLAC, up to 48 MB), kind?: music|sound}, /add-sound {path}, /set {id, name?, kind?, on?}, /remove {id} (asks), /pick {kind?} (the file picker on the person's screen: asks). How many bots are mic spammers and whether they play music or sounds are game settings: gm_micspam (0 off, 1 rare, 2 normal, 3 lots), gm_micspam_music, gm_micspam_sounds"),
     ("/api/botchat", "bot chat replies"),
     ("/api/gb", "GameBanana: browse, details, install jobs, installed, uninstall"),
     ("/api/mods/plugins", "the person's own AMX Mod X plugins in the game"),

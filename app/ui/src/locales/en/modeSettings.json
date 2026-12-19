@@ -261,6 +261,29 @@
       "5": "Always talk"
     }
   },
+  "gm_micspam": {
+    "name": "Mic spammers",
+    "options": {
+      "0": "Off",
+      "1": "Rare",
+      "2": "Normal",
+      "3": "Lots"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Music on the mic",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Sound spam",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "gm_churn": {
     "name": "Players come & go",
     "options": {

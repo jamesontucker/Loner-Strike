@@ -134,6 +134,8 @@ native people_get(id, const key[])
 // language (bot voices say lines only in the languages the voice model speaks; the rest are typed)
 native botvoice_say(id, const text[], team, const lang[] = "")
 native botvoice_plan(id, const text[], team, ack = 0, const lang[] = "")
+// (what a person said with voice, as text: a mic spammer told to stop the music hears it too)
+native botvoice_heard(id, const text[])
 native people_mood()
 native people_name(id, out[], len)
 native people_arch(id, out[], len)
@@ -431,6 +433,7 @@ new g_Bare[33][32]                          // each player's name without its ta
 new Float:g_GreetAt, g_GreetCount, g_GreetCap   // hellos lately (a lobby filling up all at once)
 new bool:g_NoDropComing
 new bool:g_NoDropNative, bool:g_NoSprayNative, bool:g_NoDangerNative, bool:g_NoTargetNative, bool:g_NoAfkNative
+new bool:g_NoHeardNative
 new bool:g_NoVoiceBlocked                   // gm_community is older: no gm_voice_blocked
 new Float:g_KysAt                           // the last "kys" a bot went along with
 new bool:g_KysDone[33]
@@ -1137,6 +1140,8 @@ public native_filter(const name[], index, trap)
 	// (an older gm_botfun or gm_humanbots: those two aren't there, so they're never called)
 	if (!trap && equal(name, "bf_ask_drop"))
 		g_NoDropNative = true
+	if (!trap && equal(name, "botvoice_heard"))
+		g_NoHeardNative = true
 	if (!trap && equal(name, "bf_drop_coming"))
 		g_NoDropComing = true
 	if (!trap && equal(name, "hb_spray"))
@@ -19514,9 +19519,12 @@ heard_text(id, const said[], bool:team, bool:typed)
 {
 	g_Tracing = get_pcvar_num(g_pAskTest) >= 2
 	g_TrIntents[0] = g_TrTarget[0] = g_TrSection[0] = g_TrDecision[0] = g_TrReply[0] = 0
-	// (said by voice: the map vote hears it too, as it hears typed chat)
+	// (said by voice: the map vote hears it too, as it hears typed chat; and bot voices, for a mic spammer
+	// told to stop - typed lines it hears itself)
 	if (!typed && !g_Replaying && LibraryExists("gm_pubserver", LibType_Library))
 		pb_heard(id, said)
+	if (!typed && !g_Replaying && !g_NoHeardNative && LibraryExists("gm_botvoice", LibType_Library))
+		botvoice_heard(id, said)
 	// (a new line: a serial of its own; one read again keeps its own, set by the one replaying it)
 	new pw = g_CurWho, pl = g_CurLine
 	if (!g_Replaying)

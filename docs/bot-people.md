@@ -319,6 +319,33 @@ players). Bot people › Named bots lists them, edits them (kind, play style, th
   them ("long a" in Russian: "лонг эй"), laughs laughed; slang and swearing as written. The line in chat
   keeps how it was typed. A line in any other language (Polish, Turkish, Ukrainian...) isn't made live: the
   model would garble it, so it's typed (a pack line, a clip of its own words, can still be said).
+- **Mic spammers** (`gm_micspam`: 0 off, 1 rare (the default), 2 normal, 3 lots; `gm_micspam_music`,
+  `gm_micspam_sounds`): a rare kind of person, the 1.6 pub player with HLDJ, HLSS or "Stereo Mix" on. Who is
+  one comes from who the bot is (gm_botvoice spam_score_from: chatty, goofy or a troll, young, a show-off, a
+  bit tilty, a music hobby; an admin, a clan player or someone older hardly ever) and its name, against the
+  level (rare: about 1 bot in 30 of the average kind), so it's the same bots every game and more of them at
+  a higher level; "silent" bots never. A music hobby plays songs, a troll spams sounds, others either. A
+  song plays 20 s to a minute (45%: typed "now playing: ..." or a [micspam_play] line); a sound once to
+  four times in a row. When: freeze time, just after its kill, once it's dead, after the round, while
+  waiting, and now and then at the wrong time (alive mid-round); a quarter as often while it's alive in a
+  round, never in a clutch, its own pace between plays (songs every few minutes). In a Career match's live
+  rounds only a bot whose personality really fits (score 7 or more), and rarely. It stops when a person
+  who hears it says so, typed or with voice to text ("stop the music", "turn that off", "stop spamming";
+  "stop" or "stfu" alone while it plays), quiet for 6-12 minutes, and for the rest of the map after a
+  votekick is mentioned ("votekick", "kick him", "kick <its name>"). Other bots react now and then
+  ([micspam_bad], [micspam_good], [micspam_spam], [micspam_funny] in botchat-voice.ini); told off, it stops
+  about half the time ([micspam_stopped], [micspam_kick]). One speaker at a time: while it plays, other
+  bots' lines are typed. Who hears it is the game's rule (teammates, all talk, the dead), and the
+  scoreboard's mute holds for it and every bot voice (the client's vban). The host talking to the bots
+  (Play voice) stops it.
+  The soundboard is the app's (botvoice/micspam.rs, Bots > AI & voice > Mic spammers): your own MP3, WAV,
+  Ogg or FLAC files, tracks from the Sounds page, and five clips Loner-Strike makes in code (CREDITS.md).
+  Each is decoded, made mono at 24 kHz, trimmed, cut to 57 s, brought to about -20 dB (gated loudness, about
+  7 dB above the voice pack's lines; a peak limiter at -2 dB, never above -18 dB) and encoded like the live lines (app/tts-agent/src/lsv.rs,
+  Opus 32 kbps). The ones that are on go into every game hosted on the computer and the Linux servers:
+  `addons/amxmodx/data/gm_micspam/clips.ini` (`id<TAB>music|sound<TAB>seconds<TAB>name`) and `<id>.lsv`;
+  `gm_micspam_reload` re-reads them. Console: `gm_micspam_who`, `gm_micspam_play <bot> [clip]`,
+  `gm_botvoice_selftest`.
 
 ## Stages
 

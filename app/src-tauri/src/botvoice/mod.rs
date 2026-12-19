@@ -20,6 +20,7 @@ pub const SPOKEN: [&str; 10] = ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", 
 
 pub mod linux;
 pub mod live;
+pub mod micspam;
 pub mod pack;
 
 use std::collections::HashMap;

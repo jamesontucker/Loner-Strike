@@ -42,6 +42,9 @@ zip = { version = "9", default-features = false, features = ["deflate", "deflate
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tga", "webp"] }
 # sounds imported as MP3, Ogg Vorbis or FLAC become WAVs (tools/soundconv.rs): pure Rust, MPL-2.0
 symphonia = { version = "0.5.5", default-features = false, features = ["mp3", "ogg", "vorbis", "flac", "wav", "pcm", "adpcm"] }
+# the bots' soundboard (botvoice/micspam.rs): clips become the game's voice packets (Opus), the same
+# writer as ls-tts's (app/tts-agent/src/lsv.rs); libopus is BSD-3-Clause, built by cmake like ls-voice's
+opus = "0.4"
 # Setup (setup/): pinned downloads checked by sha256, unpacking .tar.gz/.tar.xz/.zip without Python
 sha2 = "0.10"
 sha1 = "0.10"

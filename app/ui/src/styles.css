@@ -2084,6 +2084,26 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .talk-block > h3 + .small-note { margin: 2px 0 8px; }
 .talk-loading { min-height: 330px; }
 .talk-loading.ai { min-height: 230px; }
+/* Mic spammers' soundboard (MicSpam.tsx): a list of clips, files dropped on it */
+.ms-board { margin-top: 12px; position: relative; }
+.ms-board.hot { box-shadow: var(--raised), inset 0 0 0 2px var(--signal); }
+.ms-head { align-items: baseline; }
+.ms-add { gap: 10px; align-items: center; flex-wrap: wrap; }
+.ms-drop { margin: 0; padding: 10px 12px; text-align: center; color: var(--signal); background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
+.ms-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.ms-clip { display: flex; align-items: center; gap: 8px 10px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.ms-clip:first-child { border-top: 0; }
+.ms-clip.off .ms-what { opacity: .6; }
+.ms-play { min-width: 4.5em; flex: none; }
+.ms-what { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 12em; }
+.ms-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ms-what .spinner { vertical-align: -2px; margin-inline-end: 4px; }
+.ms-acts { display: flex; align-items: center; gap: 8px; flex: none; margin-inline-start: auto; }
+.ms-kind { flex: none; width: auto; }
+.ms-acts > .switch { flex: none; margin-inline-start: 4px; }
+details.ms-sounds { margin-top: 8px; }
+details.ms-sounds > summary { cursor: pointer; font-weight: 700; color: var(--bone-dim); }
+details.ms-sounds .small-note { margin: 4px 0 2px; }
 /* a download's bar along the bottom of the row (no room of its own) */
 .talk-head { position: relative; }
 .talk-bar { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 4px; accent-color: var(--signal); }

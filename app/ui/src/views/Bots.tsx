@@ -11,6 +11,7 @@ import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
 import { BotTalkStatus, setBotsTab, useBotsTab, usePlayVoice, type BotsTab } from "./BotTalk";
 import { BotVoices } from "./BotVoices";
+import { MICSPAM, MicSpam } from "./MicSpam";
 import { OrderAsk } from "./OrderFiles";
 import { PlayVoice } from "./PlayVoice";
 import { openDownloadsPage } from "./Downloads";
@@ -28,7 +29,7 @@ const MemoryTab = lazy(() => import("./botmemory/BotMemory"));
  *  per mode (Jailbreak's guards, War3's items...), else to Advanced. */
 const BOT_SECTIONS: { id: string; cvars: string[]; rest?: "mode" | "other" }[] = [
   { id: "style", cvars: ["bot_difficulty", "gm_autodiff", "gm_botstyle", "gm_mood"] },
-  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard", "gm_memory"] },
+  { id: "talking", cvars: ["bot_chatter", "gm_hb_radio", "gm_botchat", "gm_botchat_humans", "gm_botlang", "gm_botlang_mix", "gm_botlang_other", "gm_botchat_deadchat", "gm_botchat_stop", "gm_voice_heard", "gm_memory", ...MICSPAM] },
   { id: "orders", cvars: ["gm_botchat_obey", "bot_ls_plans", "gm_trail", "bot_defer_to_human", "gm_clans", "bot_allow_rogues"] },
   { id: "skill", cvars: ["gm_hb_reaction", "gm_hb_aim", "gm_hb_mistakes", "gm_hb_hold", "gm_hb_bhop"] },
   {
@@ -93,7 +94,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
     return () => watch.disconnect();
   }, [tab]);
   const botGroups: [string, string][] = shown ?? BOT_NAV.map((id) => [id, id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${id}`)]);
-  const aiParts: [string, string][] = [["voice", tr("misc:playVoice.use")], ["chat", tr("bots:smartChat.title")], ["voices", tr("bots:botVoices.title")], ["respond", tr("bots:respond.title")], ["commands", tr("misc:botCommands.title")]];
+  const aiParts: [string, string][] = [["voice", tr("misc:playVoice.use")], ["chat", tr("bots:smartChat.title")], ["voices", tr("bots:botVoices.title")], ["micspam", tr("bots:micspam.title")], ["respond", tr("bots:respond.title")], ["commands", tr("misc:botCommands.title")]];
   const [part, setPart] = useState("");
   const first = tab === "bots" ? botGroups[0]?.[0] ?? "" : tab === "ai" ? aiParts[0][0] : "";
   const at = part && (tab === "bots" ? botGroups.some(([id]) => id === part) : tab === "ai" ? aiParts.some(([id]) => id === part) : false) ? part : first;
@@ -137,6 +138,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
           <OrderAsk />
           <div data-ai="chat"><SmarterChat /></div>
           <div data-ai="voices"><BotVoices talk={data ? <Talk data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Talk data={d} refresh={refresh} saved={saved} />}</WithSaved>} /></div>
+          <div data-ai="micspam">{data ? <MicSpam data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <MicSpam data={d} refresh={refresh} saved={saved} />}</WithSaved>}</div>
           <div data-ai="respond">{data ? <Respond data={data} refresh={refresh} /> : !waiting && <WithSaved>{(d, saved) => <Respond data={d} refresh={refresh} saved={saved} />}</WithSaved>}</div>
           <div data-ai="commands"><BotCommands folded /></div>
         </div>
@@ -249,7 +251,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
 
   const sections: SettingsGroup[] = BOT_SECTIONS.map((g) => ({
     ...g,
-    cvars: own ? g.cvars.filter((c) => !RESPOND.includes(c)) : g.cvars,
+    cvars: own ? g.cvars.filter((c) => !RESPOND.includes(c) && !MICSPAM.includes(c)) : g.cvars,
     // (the mode's own section is headed by the mode's name)
     title: g.id === "mode" ? undefined : g.id === "talking" ? tr("bots:talking.title") : tr(`bots:sections.${g.id}`),
     // (in a game, difficulty's note sits with it, not at the top of the page)
@@ -260,7 +262,7 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
     words: own && g.id === "talking" ? [tr("servers:tabs.aiVoice"), tr("bots:smartChat.title"), tr("misc:voice.title"), tr("misc:playVoice.use"), tr("misc:playVoice.ptt"), tr("misc:playVoice.mic"), tr("misc:voiceChoice.model")].join(" ") : undefined,
   }));
   // (on the AI & voice tab; the filter here still finds them)
-  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: [...respond, "gm_botvoice_talk"], searchOnly: true });
+  if (own) sections.push({ id: "respond", title: tr("servers:tabs.aiVoice"), cvars: [...respond, "gm_botvoice_talk", ...MICSPAM], searchOnly: true });
 
   return (
     <div className="stack">

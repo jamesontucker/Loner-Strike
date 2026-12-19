@@ -763,6 +763,8 @@ pub fn watch(st: Shared) {
                 ahead_at = Some(Instant::now());
                 install_ahead(&st);
             }
+            // (the bots' soundboard into the games here and the Linux servers: micspam.rs)
+            super::micspam::sync(&st, false);
             if hosting || busy {
                 tick(&st);
             }

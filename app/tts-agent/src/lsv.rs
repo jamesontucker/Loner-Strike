@@ -3,11 +3,13 @@
 //! u16 length + bytes. Each packet is a Steam voice packet (what ls-voice's steam.rs reads): the
 //! voice's own SteamID (an account number far above any in use, one per voice), Opus at 24 kHz.
 
-const RATE: usize = 24000;
+pub const RATE: usize = 24000;
 const FRAME: usize = RATE / 50; // 20 ms
 const FRAMES: usize = 3; // per packet: 60 ms
 const MAX_PACKET: usize = 400; // the engine's message buffer is 512 bytes, and overflowing it ends the server
 const KBPS: i32 = 32;
+/// gm_botvoice plays at most this many packets of a clip (60 s)
+pub const MAX_PACKETS: usize = 1000;
 
 pub fn crc32(data: &[u8]) -> u32 {
     let mut crc = !0u32;
@@ -22,13 +24,20 @@ pub fn crc32(data: &[u8]) -> u32 {
 
 /// The .lsv for a clip (mono 24 kHz, -1..1) in voice `id` (1-9999)
 pub fn encode(clip: &[f32], id: u32) -> Result<Vec<u8>, String> {
+    encode_as(clip, id, false)
+}
+
+/// The same, tuned for music and other sounds (`audio`: a soundboard clip, the app's mic spam) rather
+/// than speech: Opus's general audio mode, the same packets and limits
+pub fn encode_as(clip: &[f32], id: u32, audio: bool) -> Result<Vec<u8>, String> {
     let account: u32 = 0xF000_0000 + id.clamp(1, 9999);
     let steamid: u64 = (0x0110_0001u64 << 32) | account as u64;
     let mut pcm: Vec<i16> = clip.iter().map(|x| (x.clamp(-1.0, 1.0) * 32767.0).round() as i16).collect();
     pcm.resize(pcm.len().div_ceil(FRAME * FRAMES).max(1) * FRAME * FRAMES, 0);
-    let mut enc = opus::Encoder::new(RATE as u32, opus::Channels::Mono, opus::Application::Voip).map_err(|e| e.to_string())?;
+    let app = if audio { opus::Application::Audio } else { opus::Application::Voip };
+    let mut enc = opus::Encoder::new(RATE as u32, opus::Channels::Mono, app).map_err(|e| e.to_string())?;
     enc.set_bitrate(opus::Bitrate::Bits(KBPS * 1000)).map_err(|e| e.to_string())?;
-    enc.set_signal(opus::Signal::Voice).map_err(|e| e.to_string())?;
+    enc.set_signal(if audio { opus::Signal::Music } else { opus::Signal::Voice }).map_err(|e| e.to_string())?;
     enc.set_complexity(10).map_err(|e| e.to_string())?;
     enc.set_max_bandwidth(opus::Bandwidth::Superwideband).map_err(|e| e.to_string())?;
     let (mut seq, mut packets) = (0u16, Vec::new());
@@ -58,7 +67,7 @@ pub fn encode(clip: &[f32], id: u32) -> Result<Vec<u8>, String> {
         }
         packets.push(p);
     }
-    if packets.len() > 1000 {
+    if packets.len() > MAX_PACKETS {
         return Err("too long for one line".into());
     }
     let mut out = b"LSV1".to_vec();
