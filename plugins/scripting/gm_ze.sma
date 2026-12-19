@@ -883,8 +883,6 @@ late_joiners()
 
 public task_check()
 {
-	// (base.cfg puts mp_ls_buy_armor back to 1 at each config pass: ZE's choice again on top)
-	buy_armor_apply()
 	if (!g_started || g_ended || !get_pcvar_num(g_pOn) || zp_gamemodes_get_current() == ZP_NO_GAME_MODE)
 		return
 	late_joiners()
@@ -972,8 +970,9 @@ ze_over(const side[], const why[])
 
 // Off (classic ZE, as z0h1r-LK/Zombie_Escape: no buy zone, ze_human_armor 0): nobody can buy kevlar or a helmet,
 // so a claw infects. The game DLL does it (Loner-Strike's mp_ls_buy_armor, in its own check before anything is
-// bought: the menu, the vest commands, autobuy, rebuy and the bots' buying), the same in Play and on a server;
-// base.cfg puts it back to 1 for every other mode. (A game DLL without the cvar: armor stays buyable.)
+// bought: the menu, the vest commands, autobuy, rebuy and the bots' buying), the same in Play and on a server.
+// gamemodes.sma sets it after each config pass (sync_ze_armor: base.cfg puts back 1 for every other mode); here
+// for a change made some other way. (A game DLL without the cvar: armor stays buyable.)
 buy_armor_apply()
 {
 	new p = get_cvar_pointer("mp_ls_buy_armor")

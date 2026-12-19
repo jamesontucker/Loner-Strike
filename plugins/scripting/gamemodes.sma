@@ -1163,6 +1163,7 @@ public task_reapply_saved()
 	apply_zp_specials()
 	apply_nobomb()
 	sync_chasecam()
+	sync_ze_armor()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -1578,6 +1579,7 @@ apply_all(bool:restart)
 	apply_zp_specials()
 	apply_nobomb()
 	sync_chasecam()
+	sync_ze_armor()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -3275,6 +3277,15 @@ sync_chasecam()
 {
 	if (get_cvar_pointer("mp_forcechasecam"))
 		set_cvar_num("mp_forcechasecam", get_cvar_num("mp_forcecamera"))
+}
+
+// Zombie Escape's "Humans can buy armor" is the game DLL's mp_ls_buy_armor (its own buy check: the menu,
+// autobuy, rebuy, the bots' buying), set after the configs (base.cfg's 1 for every other mode)
+sync_ze_armor()
+{
+	if (!equal(g_ModeId[g_Cur], "ze") || !get_cvar_pointer("gm_ze_buy_armor") || !get_cvar_pointer("mp_ls_buy_armor"))
+		return
+	set_cvar_num("mp_ls_buy_armor", get_cvar_num("gm_ze_buy_armor") ? 1 : 0)
 }
 
 apply_nobomb()
@@ -5253,6 +5264,8 @@ do_set(id, s, const rawval[])
 		gm_print_setting(id, "GM_SET_NEXT_SPAWN", s)
 	else if (equal(cvar, "mp_forcecamera"))
 		sync_chasecam()
+	else if (equal(cvar, "gm_ze_buy_armor"))
+		sync_ze_armor()
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))
