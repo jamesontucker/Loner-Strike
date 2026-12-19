@@ -184,7 +184,8 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) -> Option<&'static st
     }
     // milestones
     let mut mile = None;
-    if won && !first && heat(c, &vs) >= DERBY_AT {
+    // ("the first win": only when there was none before, w counted before tonight; K-37)
+    if won && !first && w == 0 && heat(c, &vs) >= DERBY_AT {
         entry(c, &vs)["first"] = json!(true);
         mile = Some("firstWin");
     } else if won && streak == 5 {
@@ -268,6 +269,12 @@ mod tests {
         // first win: a milestone and a trophy
         assert_eq!(after_night(&mut c, &n, &out(16, 10)), Some("firstWin"));
         assert!(c.extra["looks"].to_string().contains("firstWin"));
+        // (K-37: a clan already beaten before it became a derby: no "first win" when it does)
+        let other = c.others[1].id.clone();
+        let m = Night { vs: other.clone(), ..n.clone() };
+        after_night(&mut c, &m, &out(16, 4));
+        add(&mut c, &other, 60, "");
+        assert_ne!(after_night(&mut c, &m, &out(16, 12)), Some("firstWin"));
         // never more than three active
         for o in c.others.clone().iter().skip(1) {
             add(&mut c, &o.id, 50, "");
