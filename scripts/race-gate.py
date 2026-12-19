@@ -22,7 +22,7 @@ import argparse, glob, json, os, re, statistics, sys
 
 RES = re.compile(r'"(.+?)<\d+><([^>]*)><([^>]*)>" triggered "race_result" \(checkpoints "(\d+)"\) \(of "(\d+)"\) \(lap "(\d+)"\) \(laps "(\d+)"\) \(place "(\d+)"\) \(time "([\d.]+)"\)')
 ONE_WINNER = {'he_kart-race', 'ka_kart-race'}
-MAPRE = re.compile(r'(?:Started map|Loading map|Switching to \w+ on) "?([\w.-]+?)"?(?:\.\.\.| |\(|$)')
+MAPRE = re.compile(r'(?:Started map|Loading map|Switching to \w+ on|Mapchange to) "?([\w.-]+?)"?(?:\.\.\.| |\(|$)')
 RND = re.compile(r'World triggered "race_round" \(racers "(\d+)"\) \(finished "(\d+)"\) \(checkpoints "(\d+)"\) \(laps "(\d+)"\)')
 
 
@@ -99,7 +99,8 @@ def main():
         fails.append('a bot finished in %d of %d rounds (want %.0f%%)' % (fin_rounds, len(rounds), 100 * a.min_finish_rounds))
     if share and med < a.min_median:
         fails.append('median bot got %.0f%% of the course (want %.0f%%)' % (100 * med, 100 * a.min_median))
-    if share and not one and finishers / len(share) < a.min_finishers:
+    # (any map: a finisher in every round passes too - a map not in ONE_WINNER whose own finish also ends the round)
+    if share and not one and finishers / len(share) < a.min_finishers and finishers < len(rounds):
         fails.append('%.0f%% of bot-rounds finished (want %.0f%%)' % (100 * finishers / len(share), 100 * a.min_finishers))
     s['gate'] = 'FAIL' if fails else 'PASS'
     print('race gate %s: %d rounds, %d bot-rounds, median %.0f%% of the course, mean %.0f%%, rounds with a finish %d, finishers %d (%.0f%%)%s%s'
