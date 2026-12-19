@@ -106,7 +106,13 @@ export const more = (n: Night) => n as Night & NightMore;
 export function nightKind(t: T, n: Night) {
   const k = kindOf(n);
   if (k === "rest") return t("moreLeague.week.restNight");
-  if (k === "cup") return t(`moreLeague.cup.roundShort.${Math.min(3, Math.max(1, more(n).round ?? 1))}`);
+  // (by its stage when it has one: a regional cup's third-place game, a small cup's semifinal; K-24, K-26)
+  if (k === "cup") {
+    const st = more(n).stage;
+    if (st === "third") return t("moreLeague.cup.third");
+    const byStage = st === "final" ? 3 : st === "semi" ? 2 : st === "quarter" ? 1 : 0;
+    return t(`moreLeague.cup.roundShort.${byStage || Math.min(3, Math.max(1, more(n).round ?? 1))}`);
+  }
   return t(`night.${k}`);
 }
 /** the first night still to come that isn't a rest night */

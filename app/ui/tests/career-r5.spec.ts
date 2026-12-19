@@ -142,3 +142,12 @@ test("K-20: the match page says the game closed with no result, and has the way 
   await shot(page, "career-r5-k20-closed");
   expect(errors).toEqual([]);
 });
+
+test("K-24: a regional cup's third-place game isn't called the cup final", async ({ page }) => {
+  const v = fixture("fresh");
+  Object.assign((v.career.nights as V[])[0], { kind: "cup", rcup: "na", cupName: "Dial Tone Cup", round: 3, stage: "third" });
+  const { errors } = await visit(page, v, "week");
+  await expect(page.locator(".wk-day.now")).toContainText("Cup third-place game");
+  await expect(page.locator(".wk-day.now")).not.toContainText("Cup final");
+  expect(errors).toEqual([]);
+});

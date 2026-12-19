@@ -133,6 +133,26 @@ fn cup_map(c: &Career, id: &str, r: u32) -> String {
 }
 
 /// A cup night for round `r` against `vs`, before the next match night
+/// A cup's rounds: three for eight clans, fewer when fewer signed up (a small league of your own:
+/// four is a semifinal and a final, two a final; K-26)
+pub fn rounds_for(slots: usize) -> u32 {
+    let mut r = 0;
+    while (1usize << r) < slots.max(2) {
+        r += 1;
+    }
+    (r as u32).clamp(1, ROUNDS)
+}
+
+/// Round `r`'s stage, counted from the final back: "final", "semi" or "quarter"
+pub fn stage_of(v: &Value, r: u32) -> &'static str {
+    let total = v["rounds"].as_u64().map(|x| x as u32).unwrap_or(ROUNDS);
+    match total.saturating_sub(r) {
+        0 => "final",
+        1 => "semi",
+        _ => "quarter",
+    }
+}
+
 fn add_night(c: &mut Career, v: &Value, r: u32, vs: &str, now: u64) {
     let id = format!("{}r{r}", v["id"].as_str().unwrap_or("cup"));
     let map = cup_map(c, &v["id"].as_str().unwrap_or("").to_string(), r);
@@ -140,6 +160,8 @@ fn add_night(c: &mut Career, v: &Value, r: u32, vs: &str, now: u64) {
     n.extra.insert("cup".into(), v["id"].clone());
     n.extra.insert("cupName".into(), v["name"].clone());
     n.extra.insert("round".into(), json!(r));
+    // (named by the rounds left, as a regional cup's games are: stage)
+    n.extra.insert("stage".into(), json!(stage_of(v, r)));
     if super::pace::realtime(c) {
         let ma = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").and_then(super::pace::at);
         n.extra.insert("at".into(), json!(free_at(c, round_at(ma, r, now))));
@@ -170,6 +192,7 @@ pub fn join(c: &mut Career, id: &str, now: u64) -> Result<(), String> {
     let mut slots = vec![c.clan.id.clone()];
     slots.extend(pool);
     v["state"] = json!("on");
+    v["rounds"] = json!(rounds_for(slots.len()));
     v["slots"] = json!(slots);
     v["alive"] = json!(slots);
     v["round"] = json!(1);
@@ -251,7 +274,7 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
         alive = play_round(c, &mut v, rr, None);
         rr += 1;
     }
-    let place = if won { "won" } else { ["quarter", "semi", "final"][(r as usize - 1).min(2)] };
+    let place = if won { "won" } else { stage_of(&v, r) };
     v["state"] = json!("done");
     v["place"] = json!(place);
     v["winner"] = json!(alive.first().cloned().unwrap_or_default());
@@ -298,11 +321,15 @@ fn finish(c: &mut Career, v: &Value, place: &str, night: &str) {
 pub fn title(n: &Night) -> String {
     let name = n.extra.get("cupName").and_then(|v| v.as_str()).unwrap_or("Cup");
     // (a regional cup's third-place game: regions.rs)
-    let third = n.extra.get("stage").and_then(|v| v.as_str()) == Some("third");
-    let round = match n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1) {
-        _ if third => "third place",
-        1 => "quarterfinal",
-        2 => "semifinal",
+    // (and a weekend cup's stage by the rounds left: a small cup's first game can be its semifinal)
+    let stage = n.extra.get("stage").and_then(|v| v.as_str());
+    let round = match (stage, n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1)) {
+        (Some("third"), _) => "third place",
+        (Some("quarter"), _) => "quarterfinal",
+        (Some("semi"), _) => "semifinal",
+        (Some("final"), _) => "final",
+        (_, 1) => "quarterfinal",
+        (_, 2) => "semifinal",
         _ => "final",
     };
     format!("{name} {round}")
@@ -383,6 +410,23 @@ mod tests {
         after_week(&mut c);
         assert_ne!(cup(&c).unwrap()["state"], json!("offer"));
         assert!(skip(&mut c, "nope").is_err());
+    }
+
+    /// K-26: a small cup (a league of your own with three or four clans in it) is a semifinal and a
+    /// final, named so, and losing that final pays the runner-up
+    #[test]
+    fn a_small_cup_has_a_semifinal_and_a_final() {
+        assert_eq!((rounds_for(8), rounds_for(5), rounds_for(4), rounds_for(3), rounds_for(2)), (3, 3, 2, 2, 1));
+        let v = json!({"rounds": rounds_for(4)});
+        assert_eq!((stage_of(&v, 1), stage_of(&v, 2)), ("semi", "final"));
+        assert_eq!((stage_of(&json!({}), 1), stage_of(&json!({}), 3)), ("quarter", "final"), "older cups: three rounds");
+        let mut n = Night { kind: KIND.into(), ..Default::default() };
+        n.extra.insert("cupName".into(), json!("Frag Fest"));
+        n.extra.insert("round".into(), json!(1));
+        n.extra.insert("stage".into(), json!("semi"));
+        assert_eq!(title(&n), "Frag Fest semifinal");
+        n.extra.insert("stage".into(), json!("third"));
+        assert_eq!(title(&n), "Frag Fest third place");
     }
 
     /// U-017: Real time cup nights never share a slot with another night not played yet, and the

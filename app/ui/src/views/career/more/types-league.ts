@@ -35,4 +35,4 @@ export type ForumThread = { id: string; title: string; args: Record<string, stri
 export type NewsItem = { key: string; args: Record<string, string | number>; when: When };
 
 /** what the Career additions keep on a night (flattened Night extra) */
-export type NightMore = { viewers?: number; viewersWhy?: CrowdPart[]; cup?: string; cupName?: string; round?: number; wasScrim?: string };
+export type NightMore = { viewers?: number; viewersWhy?: CrowdPart[]; cup?: string; cupName?: string; round?: number; /** a cup game's stage: quarter, semi, final, or a regional cup's third */ stage?: string; wasScrim?: string };
