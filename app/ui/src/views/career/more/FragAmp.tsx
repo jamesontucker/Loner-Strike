@@ -47,7 +47,7 @@ export default function FragAmp({ view, cu }: { view: View; cu: SiteCustom }) {
   const title = cu.music.title || file || "";
   const scroll = `${title} *** ${lofi ? t("moreSite.amp.lofiTag") : t("moreSite.amp.cleanTag")} *** `;
   // (the site's own status line, in the 2004 voice; how it works is explained in the customizer)
-  const note = !file ? t("moreSite.amp.noFile") : muted ? t("moreSite.amp.muted") : busyGame ? t("moreSite.amp.gameOn") : pl.state === "blocked" ? t("moreSite.amp.blocked") : t("moreSite.amp.note", { tag: view.career.clan.tag });
+  const note = !file ? t("moreSite.amp.noFile") : muted ? t("moreSite.amp.muted") : busyGame ? t("moreSite.amp.gameOn") : pl.state === "error" ? t("moreSite.amp.cantPlay") : pl.state === "blocked" ? t("moreSite.amp.blocked") : t("moreSite.amp.note", { tag: view.career.clan.tag });
   return (
     <div className="ms-amp" data-state={pl.state} data-graph={pl.graph || undefined} data-autoplay={site.music.autoplay ? "1" : undefined}>
       <div className="ttl">

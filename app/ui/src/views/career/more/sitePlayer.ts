@@ -29,7 +29,9 @@ registerProcessor("ls-crush", LsCrush);`;
 export const gainOf = (volume: number) => Math.pow(Math.max(0, Math.min(100, volume)) / 100, 2);
 const FADE_S = 2.5;
 
-export type PlayerState = "stopped" | "playing" | "paused" | "blocked";
+/** "blocked": the webview wants a click first; "error": this engine can't play the file (no decoder,
+ *  a broken file: WebKitGTK without its MP3 plugin, say), pressing play again won't help */
+export type PlayerState = "stopped" | "playing" | "paused" | "blocked" | "error";
 
 type AC = typeof AudioContext;
 const AudioCtx: AC | undefined = typeof window !== "undefined" ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: AC }).webkitAudioContext) : undefined;
@@ -64,7 +66,12 @@ export class SitePlayer {
 
   /** the AudioContext and the element's source (once: an element feeds one source for good) */
   private async build() {
-    if (this.ctx || !AudioCtx) return;
+    if (this.ctx) return;
+    if (!AudioCtx) {
+      // (no Web Audio here: the element plays as it is, with its own volume)
+      this.graph = "clean";
+      return;
+    }
     try {
       this.ctx = new AudioCtx();
       this.src = this.ctx.createMediaElementSource(this.el);
@@ -159,11 +166,13 @@ export class SitePlayer {
   }
 
   get state(): PlayerState {
+    if (this.failed) return "error";
     if (this.blocked) return "blocked";
     if (!this.el.paused) return "playing";
     return this.el.currentTime > 0 ? "paused" : "stopped";
   }
   private blocked = false;
+  private failed = false;
 
   /** plays; `fade` starts from silence up to the volume over a couple of seconds */
   async play(fade: boolean) {
@@ -176,9 +185,12 @@ export class SitePlayer {
     try {
       await this.el.play();
       this.blocked = false;
-    } catch {
-      // (the webview wants a click first: the play button does it)
-      this.blocked = true;
+      this.failed = false;
+    } catch (e) {
+      // NotAllowedError: the webview wants a click first (the play button does it); anything
+      // else (NotSupportedError, a load error): this engine can't play the file
+      if (e instanceof DOMException && e.name === "NotAllowedError") this.blocked = true;
+      else this.failed = true;
       this.onChange();
       return;
     }
@@ -240,6 +252,7 @@ export class SitePlayer {
       /* not loaded yet */
     }
     this.blocked = false;
+    this.failed = false;
     this.onChange();
   }
   restart() {

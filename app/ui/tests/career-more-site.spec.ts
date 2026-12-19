@@ -69,6 +69,12 @@ async function siteWithMusic(page: Page, c: ReturnType<typeof full>) {
   return r;
 }
 
+/** whether this engine has Web Audio. Playwright's WebKit on Windows has none, and no media
+ *  decoders either (canPlayType says "probably", then play() fails with NotSupportedError); the
+ *  Mac's WKWebView and Linux's WebKitGTK have both. Without it the player says it can't play the
+ *  file, and that's what gets checked there. */
+const webAudio = (page: Page) => page.evaluate(() => !!(window.AudioContext ?? (window as any).webkitAudioContext));
+
 test("your site: the logo, the theme, posts from the nights, blocks in order, the shoutbox", async ({ page }) => {
   const c = full();
   const { errors } = await openMore(page, c, "m-site");
@@ -148,11 +154,18 @@ test("FRAGAMP: plays your file on press through the lo-fi graph, autoplay off by
   await page.waitForTimeout(600);
   await expect(amp).toHaveAttribute("data-state", "stopped");
   await amp.getByRole("button", { name: "Play" }).click();
-  await expect(amp).toHaveAttribute("data-state", "playing");
-  await expect(amp).toHaveAttribute("data-graph", /^lofi/);
+  if (await webAudio(page)) {
+    await expect(amp).toHaveAttribute("data-state", "playing");
+    await expect(amp).toHaveAttribute("data-graph", /^lofi/);
+    await expect(amp).toContainText("Now playing on [bH] radio");
+  } else {
+    // (not "Press play.": pressing it again wouldn't help)
+    await expect(amp).toHaveAttribute("data-state", "error");
+    await expect(amp).toHaveAttribute("data-graph", "clean");
+    await expect(amp).toContainText("Can't play this file.");
+  }
   // (the site itself shows no settings and no notes: the status line is the site's own)
   await expect(amp.getByLabel("Lo-fi")).toHaveCount(0);
-  await expect(amp).toContainText("Now playing on [bH] radio");
   await expect(amp).not.toContainText("Your own MP3");
   await amp.getByRole("button", { name: "Stop" }).click();
   await expect(amp).toHaveAttribute("data-state", "stopped");
@@ -165,7 +178,7 @@ test("FRAGAMP autoplay: only when the career says so, never while a night is on;
     v.more.site.music.autoplay = true;
   });
   await siteWithMusic(page, c);
-  await expect(page.locator(".ms-amp")).toHaveAttribute("data-state", /playing|blocked/);
+  await expect(page.locator(".ms-amp")).toHaveAttribute("data-state", (await webAudio(page)) ? /playing|blocked/ : "error");
   // leaving the site: the player goes with it
   await careerTab(page, "Home");
   await expect(page.locator(".ms-amp")).toHaveCount(0);
@@ -235,19 +248,29 @@ test("the customizer: theme, colors, blocks, radio options; save sends the whole
 
 test("the customizer: Try it plays through the lo-fi graph, Lo-fi and Mono switch it live, Mono is saved", async ({ page }) => {
   const c = full();
-  await openMore(page, c, "m-custom");
-  await page.route("**/site-file/**", (route) => route.fulfill({ status: 200, contentType: "audio/wav", body: tone() }));
+  // (through the site, so the file is served before the customizer's player loads it)
+  await siteWithMusic(page, c);
+  await page.getByRole("button", { name: "Customize the site" }).click();
   const cz = page.locator('[data-more="SiteCustomizer"]');
   const tryIt = cz.locator("[data-try]");
   await tryIt.click();
-  await expect(tryIt).toHaveAttribute("data-graph", /^lofi[^+]*$/);
-  await cz.locator('[data-opt="mono"] input').uncheck();
-  await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
-  await cz.locator('[data-opt="lofi"] input').uncheck();
-  await expect(tryIt).toHaveAttribute("data-graph", "clean");
-  await expect(cz.locator('[data-opt="mono"] input')).toBeDisabled();
-  await cz.locator('[data-opt="lofi"] input').check();
-  await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
+  if (await webAudio(page)) {
+    await expect(tryIt).toHaveAttribute("data-state", "playing");
+    await expect(tryIt).toHaveAttribute("data-graph", /^lofi[^+]*$/);
+    await cz.locator('[data-opt="mono"] input').uncheck();
+    await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
+    await cz.locator('[data-opt="lofi"] input').uncheck();
+    await expect(tryIt).toHaveAttribute("data-graph", "clean");
+    await expect(cz.locator('[data-opt="mono"] input')).toBeDisabled();
+    await cz.locator('[data-opt="lofi"] input').check();
+    await expect(tryIt).toHaveAttribute("data-graph", /\+stereo$/);
+  } else {
+    // (no Web Audio: the file plays as it is, or here, says it can't)
+    await expect(tryIt).toHaveAttribute("data-state", "error");
+    await expect(tryIt).toHaveAttribute("data-graph", "clean");
+    await expect(cz.locator(".ms-cant")).toHaveText("This MP3 won't play here. Try another file.");
+    await cz.locator('[data-opt="mono"] input').uncheck();
+  }
   await cz.getByRole("button", { name: "Save" }).click();
   await expect.poll(() => c.morePosts().find((b) => b.do === "site")?.custom?.music?.mono).toBe(false);
 });
