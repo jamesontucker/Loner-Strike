@@ -12,7 +12,9 @@ baseline queued in audit4/AFTER-INSTALL-QUEUE.md. Package: inst16.cmd -> pkg16 (
 **F:\ls-dev\rollback-c13i.ps1** -> 3a0682342 / exe AFDECA7767E0 (F:\ls-dev\keep-c13-3a0682342) / r8, backup in backup-c13i.txt.
 Bench night (local_bench_real): timeout + pause + unpause pass; "taken" failed on test timing (suggestions at round end to a dead caller,
 one lost the trust roll) - chatlabels2-120 7e652132a (test-only) suggests 9 s into the next round with gm_career_trust 100; rerun pending.
-## Queued for install 3: ze-speed-120 **ca338c5e0** (off feat14): gm_ze_zombie_speed (default 320) and gm_ze_human_speed_bonus (+20) on the
+## Queued for install 3: ze-speed-120 **e50571a93** (on ca338c5e0; adds gm_ze_release off, gm_ze_late_zombie off, gm_ze_first_health 10000,
+gm_ze_knockback_duck 0.25x = ZP5's now - all today's behavior by default; settings_tools_follow_the_table + saved:: ran on the commit before the
+docs-only amend: rerun both after the merge). ca338c5e0 (off feat14): gm_ze_zombie_speed (default 320) and gm_ze_human_speed_bonus (+20) on the
 Rules page, sv_maxspeed guarded; settings_tools_follow_the_table, saved:: 6/6; 4 new English-only strings. Needs the zechase agent's companion
 brain line (the human bots' cover rule assumes humans outrun zombies): install 3 takes both together, never ze-speed alone.
 ## Queued for install 3: sugdead-120 **f46bd407c + c6b0c2b90** (off feat14): gm_tactics holds a suggestion to a dead Career caller for the next
