@@ -127,7 +127,10 @@
     "gg_map_iterations": "How many games are played before the map changes (the map time limit can end it first)",
     "gg_teamplay_knife_mod": "In teams: the share of the level's kills the knife level needs",
     "gg_teamplay_nade_mod": "In teams: the share of the level's kills the grenade level needs",
-    "gg_bots_skipnade": "Bots go straight past the grenade level, where they are slow to get a kill"
+    "gg_bots_skipnade": "Bots go straight past the grenade level, where they are slow to get a kill",
+    "gmdm_armor": "Armor everyone spawns with",
+    "gmdm_flash": "A flashbang with every spawn",
+    "gmdm_smoke": "A smoke grenade with every spawn"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

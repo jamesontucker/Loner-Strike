@@ -1801,6 +1801,28 @@
       "1": "No"
     }
   },
+  "gmdm_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "None",
+      "1": "Kevlar",
+      "2": "Kevlar + helmet"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Free flashbang",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Free smoke grenade",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
   "gg_dm": {
     "name": "Respawn",
     "options": {

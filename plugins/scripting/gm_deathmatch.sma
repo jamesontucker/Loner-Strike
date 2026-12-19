@@ -92,6 +92,7 @@ new g_Secondary[33] = { -1, ... }
 new bool:g_Remember[33]
 
 new g_pDelay, g_pProtect, g_pRandom, g_pGrenade, g_pGuns, g_pFreeForAll
+new g_pArmor, g_pFlash, g_pSmoke
 new g_FwSpawn
 
 public plugin_natives()
@@ -138,6 +139,10 @@ public plugin_init()
 	g_pRandom  = register_cvar("gmdm_random_spawns", "1")
 	g_pGrenade = register_cvar("gmdm_grenade", "1")
 	g_pGuns    = register_cvar("gmdm_guns", "0")
+	// the spawn's armor (0 none, 1 kevlar, 2 kevlar and helmet, as always) and a flash and a smoke with the HE
+	g_pArmor   = register_cvar("gmdm_armor", "2")
+	g_pFlash   = register_cvar("gmdm_flash", "0")
+	g_pSmoke   = register_cvar("gmdm_smoke", "0")
 	g_pFreeForAll = get_cvar_pointer("mp_freeforall")
 
 	RegisterHam(Ham_Spawn, "player", "fw_player_spawn", 1)
@@ -598,13 +603,22 @@ give_loadout(id, primary, secondary)
 		primary = -1
 	strip_user_weapons(id)
 	give_item(id, "weapon_knife")
-	cs_set_user_armor(id, 100, CS_ARMOR_VESTHELM)
+	switch (get_pcvar_num(g_pArmor))
+	{
+		case 0: cs_set_user_armor(id, 0, CS_ARMOR_NONE)
+		case 1: cs_set_user_armor(id, 100, CS_ARMOR_KEVLAR)
+		default: cs_set_user_armor(id, 100, CS_ARMOR_VESTHELM)
+	}
 	if (secondary >= 0)
 		give_full(id, SECONDARY[secondary][0])
 	if (primary >= 0)
 		give_full(id, PRIMARY[primary][0])
 	if (get_pcvar_num(g_pGrenade))
 		give_item(id, "weapon_hegrenade")
+	if (get_pcvar_num(g_pFlash))
+		give_item(id, "weapon_flashbang")
+	if (get_pcvar_num(g_pSmoke))
+		give_item(id, "weapon_smokegrenade")
 }
 
 give_full(id, const weapon[])
