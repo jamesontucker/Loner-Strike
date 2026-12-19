@@ -4,106 +4,19 @@
       "choices": true,
       "examples": [
         {
-          "arch": "objective_guy",
-          "name": "nitro_sux",
+          "arch": "average_joe",
+          "name": "Sparkles",
           "says": "brb, skateboarding time"
-        },
-        {
-          "arch": "brazilian",
-          "name": "piglet007",
-          "says": "brb, skateboarding break"
-        },
-        {
-          "arch": "newbie",
-          "name": "Dodo",
-          "says": "brb, skateboarding time"
-        },
-        {
-          "arch": "helpful_vet",
-          "name": "Polar",
-          "says": "brb, skateboarding break"
         }
       ],
       "fit": [
         {
-          "arch": "objective_guy",
-          "hobbies": [
-            "source",
-            "skate"
-          ],
-          "name": "nitro_sux",
-          "woman": false
-        },
-        {
-          "arch": "brazilian",
-          "hobbies": [
-            "skate",
-            "snowboarding"
-          ],
-          "name": "piglet007",
-          "woman": false
-        },
-        {
-          "arch": "newbie",
-          "hobbies": [
-            "skate",
-            "snowboarding"
-          ],
-          "name": "Dodo",
-          "woman": false
-        },
-        {
-          "arch": "helpful_vet",
-          "hobbies": [
-            "overclocking",
-            "skate"
-          ],
-          "name": "Polar",
-          "woman": false
-        },
-        {
-          "arch": "bomb_runner",
-          "hobbies": [
-            "overclocking",
-            "skate"
-          ],
-          "name": "brad_1v1",
-          "woman": false
-        },
-        {
-          "arch": "deagle_cowboy",
-          "hobbies": [
-            "skate",
-            "linux"
-          ],
-          "name": "Bolt",
-          "woman": false
-        },
-        {
-          "arch": "lurker_sniper",
-          "hobbies": [
-            "cz",
-            "skate"
-          ],
-          "name": "recoil master",
-          "woman": false
-        },
-        {
           "arch": "average_joe",
           "hobbies": [
-            "snowboarding",
-            "skate"
+            "skate",
+            "punk"
           ],
           "name": "Sparkles",
-          "woman": false
-        },
-        {
-          "arch": "fair_play_guy",
-          "hobbies": [
-            "wc3",
-            "skate"
-          ],
-          "name": "Professor Oak",
           "woman": false
         }
       ],
