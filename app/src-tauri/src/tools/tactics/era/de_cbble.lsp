@@ -492,38 +492,38 @@ stop 1070 -1040 -128
 stop 1200 -1300 -128 do=hold on=contact
 post 1070 -1040 -128
 plan ct src=compLexity era=2005 conf=well id=p6-cb-colct ref=GF-30700 name=compLexity cbble
-group 1 for=awp gun=awp name=Warden: AWP back of the site
+group 1 for=awp gun=awp name=AWP back of the site
 stop -2350 -1300 0
 stop -1391 -1051 -64
 stop -600 -1000 -128
 stop 1070 -1040 -128
 stop 1200 -1300 -128 do=hold on=contact
 post 1070 -1040 -128
-group 1 name=Sunman: bottom of the ramp
+group 1 name=Bottom of the ramp
 stop -2350 -1300 0
 stop -2250 -850 0
 stop -2300 -300 -129 do=hold on=contact
 post -2250 -850 0
-group 1 gun=awp name=fRoD: AWP spot
+group 1 gun=awp name=AWP spot
 stop -2350 -1300 0
 stop -2800 -1750 48
 stop -2850 -400 0 do=hold on=contact
 post -2800 -1750 48
-group 2 name=Storm tr1p: stacks
+group 2 name=Stacks
 stop -2350 -1300 0
 stop -1391 -1051 -64
 stop -600 -1000 -128
 stop 1070 -1040 -128 do=hold on=contact
 post -600 -1000 -128
 plan t when=pistol often=rarely src=compLexity era=2006 conf=well id=col06-cb-tpistol name=compLexity pistol B corner
-group 1 name=Matt: B tunnel box, stop the cross
+group 1 name=B tunnel box, stop the cross
 stop 464 2256 -256
 stop -300 1500 0
 stop -775 618 0 do=hold until=45
 stop -550 -100 0
 stop 1070 -1040 -128
 post -550 -100 0
-group 2 for=bomb name=Justin Danny: halls watch, smokes
+group 2 for=bomb name=Halls watch, smokes
 stop 300 2100 30
 stop -300 1500 0 do=hold until=40
 stop -775 618 0 do=wait until=50 throw=smoke,smoke
@@ -532,7 +532,7 @@ stop 1070 -1040 -128
 stop 1200 -1300 -128
 post 1200 -1300 -128
 post 1070 -1040 -128
-group 2 name=Corey Tyler: mid ramp pick, then B
+group 2 name=Mid ramp pick, then B
 stop 300 2100 30
 stop -1500 2150 -89
 stop -1900 1200 0 do=hold until=40
@@ -543,7 +543,7 @@ stop -150 -300 8
 stop 1070 -1040 -128
 post -600 -1000 -128
 plan t deadline=80 src=compLexity era=2006 conf=well id=col06-cb-default name=compLexity cbble default
-group 2 for=bomb name=Corey Matt: work the halls, bomb
+group 2 for=bomb name=Work the halls, bomb
 stop 300 2100 30
 stop -1500 2150 -89
 stop -2031 1749 0
@@ -552,13 +552,13 @@ stop -2850 -400 0
 stop -2800 -1750 48
 post -2800 -1750 48
 post -2850 -400 0
-group 1 for=awp gun=awp name=Danny: AWP on the mid box
+group 1 for=awp gun=awp name=AWP on the mid box
 stop 464 2256 -256
 stop -1500 2150 -89
 stop -1900 1200 0 throw=he
 stop -2256 276 -256 do=hold until=55
 post -2256 276 -256
-group 1 name=Tyler: mid ramp, preflash
+group 1 name=Mid ramp, preflash
 stop 464 2256 -256
 stop -1500 2150 -89
 stop -1900 1200 0 throw=he,flash
@@ -566,7 +566,7 @@ stop -2256 276 -256 do=wait until=55 throw=flash
 stop -2300 -300 -129
 stop -2250 -850 0
 post -2250 -850 0
-group 1 for=lurk name=Justin: B flank watch
+group 1 for=lurk name=B flank watch
 stop 464 2256 -256
 stop -300 1500 0
 stop -775 618 0 do=hold until=55
@@ -582,13 +582,13 @@ stop -775 618 0 do=hold until=50 throw=smoke
 stop -550 -100 0
 stop 1070 -1040 -128
 post -550 -100 0
-group 1 for=lurk name=Tyler: halls flank from B stairs
+group 1 for=lurk name=Halls flank from B stairs
 stop 464 2256 -256
 stop -300 1500 0 do=hold until=55
 stop -775 618 0
 stop -550 -100 0
 post -775 618 0
-group 2 name=Danny Corey: mid flashes, to B
+group 2 name=Mid flashes, to B
 stop 300 2100 30
 stop -1500 2150 -89
 stop -1900 1200 0 do=hold until=45 throw=flash,flash,he
@@ -598,7 +598,7 @@ stop -775 618 0 do=wait until=55
 stop -150 -300 8
 stop 1070 -1040 -128
 post -600 -1000 -128
-group 1 for=bomb name=Matt: bomb, flashes over the box
+group 1 for=bomb name=Bomb, flashes over the box
 stop 464 2256 -256
 stop -300 1500 0
 stop -775 618 0 do=wait until=55 throw=flash,flash
@@ -663,14 +663,14 @@ stop -2850 -400 0
 stop -2800 -1750 48
 post -2800 -1750 48
 plan ct when=pistol src=compLexity era=2006 conf=well id=col06-cb-ctpistol name=compLexity pistol halls push
-group 3 name=Corey Matt Danny: push the halls
+group 3 name=Push the halls
 stop -2350 -1300 0
 stop -2800 -1750 48
 stop -2850 -400 0
 stop -3105 192 0 do=hold on=contact
 post -2850 -400 0
 post -2800 -1750 48
-group 2 for=anchor name=Justin Tyler: back of B
+group 2 for=anchor name=Back of B
 stop -2350 -1300 0
 stop -1391 -1051 -64
 stop -600 -1000 -128

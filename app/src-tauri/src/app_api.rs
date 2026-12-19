@@ -683,12 +683,22 @@ fn data_file(st: &Shared, name: &str) -> Option<String> {
     std::fs::read_to_string(g.dir.join("addons/amxmodx/data/gamemodes").join(name)).ok()
 }
 
-/// The bot count saved by the Game Mode Menu (global.cfg: bot_quota "14").
+/// The bot count the next game in the mode played last starts with (saved_bot_count).
 fn saved_bots(st: &Shared) -> Option<u32> {
-    data_file(st, "global.cfg")?
-        .lines()
-        .find_map(|l| l.trim().strip_prefix("bot_quota").map(|v| v.trim().trim_matches('"').parse().ok()))
-        .flatten()
+    let g = st.game()?;
+    saved_bot_count(&g.data, &current_mode(&g))
+}
+
+/// The bot count a game in `mode` starts with: one picked in game in that mode (the Game Mode
+/// Menu, the live page's bot buttons: mode_<mode>.cfg) or else Play's (global.cfg: bot_quota "14").
+/// A count picked in one mode never carries into another (gamemodes.sma: bot_quota is per mode).
+pub(crate) fn saved_bot_count(data: &std::path::Path, mode: &str) -> Option<u32> {
+    [data.join("global.cfg"), data.join(format!("mode_{mode}.cfg"))]
+        .iter()
+        .flat_map(|p| cfg_values(p))
+        .filter(|(k, _)| k == "bot_quota")
+        .filter_map(|(_, v)| v.parse().ok())
+        .last()
 }
 
 /// The last map played (only plain map names; it goes on a command line).
@@ -1046,12 +1056,29 @@ fn start_in(g: &crate::game::Game, mode: &str, map: Option<&str>, settings: &std
     }
 }
 
-/// Saves the bot count where the Game Mode Menu keeps it (global.cfg: bot_quota "9").
-pub(crate) fn save_bots(dir: &std::path::Path, bots: u32) -> std::io::Result<()> {
+/// Saves Play's bot count (global.cfg: bot_quota "9"), every mode's that has no count of its own.
+/// With `mode` (Play's start, its count picker), that mode's own count picked in game earlier
+/// goes, so the count just picked is the one it starts with.
+pub(crate) fn save_bots(dir: &std::path::Path, mode: Option<&str>, bots: u32) -> std::io::Result<()> {
     let data = dir.join("addons/amxmodx/data/gamemodes");
     std::fs::create_dir_all(&data)?;
     // (only bot_quota itself: bot_quota_mode and the rest stay)
-    set_cfg_values(&data.join("global.cfg"), &[("bot_quota".into(), bots.min(31).to_string())])
+    set_cfg_values(&data.join("global.cfg"), &[("bot_quota".into(), bots.min(31).to_string())])?;
+    if let Some(m) = mode.filter(|m| !m.is_empty() && m.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')) {
+        remove_cfg_value(&data.join(format!("mode_{m}.cfg")), "bot_quota")?;
+    }
+    Ok(())
+}
+
+/// A config without its `cvar "value"` lines (nothing written when it has none)
+fn remove_cfg_value(path: &std::path::Path, cvar: &str) -> std::io::Result<()> {
+    let Ok(old) = crate::sys::read_latin1(path) else { return Ok(()) };
+    let keep: Vec<&str> = old.lines().filter(|l| !l.split_whitespace().next().is_some_and(|w| w.eq_ignore_ascii_case(cvar))).collect();
+    if keep.len() == old.lines().count() {
+        return Ok(());
+    }
+    crate::safety::before("Settings", &format!("Changed {cvar}"), path);
+    crate::sys::write_atomic(path, (keep.join("\n") + "\n").as_bytes())
 }
 
 pub(crate) async fn api_launch(State(st): State<Shared>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(req): Json<LaunchReq>) -> (StatusCode, Json<Value>) {
@@ -1103,7 +1130,9 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         crate::career::feel::clear_game(&g);
     }
     if let Some(n) = req.bots {
-        if let Err(e) = save_bots(&g.dir, n) {
+        // (Play's count for the mode it starts: the one played last when it names none)
+        let mode = req.mode.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| current_mode(&g));
+        if let Err(e) = save_bots(&g.dir, Some(&mode), n) {
             return json!({"error": crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()});
         }
     }
@@ -1467,10 +1496,31 @@ mod start_tests {
         let data = dir.join("addons/amxmodx/data/gamemodes");
         std::fs::create_dir_all(&data).unwrap();
         std::fs::write(data.join("global.cfg"), "BOT_QUOTA \"9\"\nbot_quota_mode \"fill\"\ngm_botstyle \"6\"\n").unwrap();
-        save_bots(&dir, 4).unwrap();
+        save_bots(&dir, None, 4).unwrap();
         let v = cfg_values(&data.join("global.cfg"));
         assert_eq!(v.iter().filter(|(k, _)| k == "bot_quota").collect::<Vec<_>>(), vec![&("bot_quota".to_string(), "4".to_string())]);
         assert!(v.contains(&("bot_quota_mode".into(), "fill".into())) && v.contains(&("gm_botstyle".into(), "6".into())));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_count_picked_in_one_mode_stays_in_that_mode() {
+        // 2026-12-18: 31 bots picked in game in ZE went into global.cfg and filled Practice
+        let dir = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "botsmode-").unwrap();
+        let data = dir.join("addons/amxmodx/data/gamemodes");
+        std::fs::create_dir_all(&data).unwrap();
+        std::fs::write(data.join("global.cfg"), "// Saved by the Game Mode Menu\nbot_quota \"9\"\n").unwrap();
+        std::fs::write(data.join("mode_ze.cfg"), "// Saved by the Game Mode Menu\nbot_quota \"31\"\ngm_ze_x \"1\"\n").unwrap();
+        assert_eq!(saved_bot_count(&data, "ze"), Some(31));
+        assert_eq!(saved_bot_count(&data, "classic"), Some(9));
+        assert_eq!(saved_bot_count(&data, "practice"), Some(9));
+        // Play's count for another mode leaves ZE's own
+        save_bots(&dir, Some("classic"), 12).unwrap();
+        assert_eq!((saved_bot_count(&data, "classic"), saved_bot_count(&data, "ze")), (Some(12), Some(31)));
+        // starting ZE from Play with a count: that count, ZE's other settings stay
+        save_bots(&dir, Some("ze"), 10).unwrap();
+        assert_eq!(saved_bot_count(&data, "ze"), Some(10));
+        assert_eq!(std::fs::read_to_string(data.join("mode_ze.cfg")).unwrap(), "// Saved by the Game Mode Menu\ngm_ze_x \"1\"\n");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

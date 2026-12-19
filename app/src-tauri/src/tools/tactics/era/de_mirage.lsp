@@ -319,7 +319,7 @@ stop -1750 -150 -83
 stop -1075 0 0
 stop -1100 525 0 throw=he
 stop -600 350 -95 do=hold on=contact throw=he
-group 1 for=rotator need=1 name=Link: mid to A
+group 1 for=rotator need=1 name=Mid to A
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0

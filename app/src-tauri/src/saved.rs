@@ -242,7 +242,7 @@ fn saved_view(g: &Game, mode: &str) -> Value {
             addonsets.push(json!({"addon": id, "cvar": s[0], "name": s[1], "value": value, "values": s[2], "labels": s[3]}));
         }
     }
-    let bots = cfg_values(&g.data.join("global.cfg")).into_iter().filter(|(k, _)| k == "bot_quota").last().and_then(|(_, v)| v.parse::<u32>().ok());
+    let bots = crate::app_api::saved_bot_count(&g.data, mode);
     let map = read(&g.data.join("lastmap.txt")).trim().to_string();
     let foundation = crate::setup::record::Record::open(&g.dir).component_ids().iter().any(|c| c == "foundation");
     json!({"mode": mode, "map": map, "bots": bots, "modes": modes(g), "settings": settings, "addons": addons, "addonsets": addonsets, "foundation": foundation})
@@ -355,10 +355,14 @@ async fn api_saved_set(State(st): State<Shared>, headers: HeaderMap, Json(req): 
 #[derive(Deserialize)]
 struct BotsReq {
     bots: u32,
+    /// the mode the count is picked for (Play's, Settings' mode picker): its own count picked in
+    /// game goes, so this one is what it starts with
+    #[serde(default)]
+    mode: Option<String>,
 }
 
 async fn api_saved_bots(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<BotsReq>) -> Reply {
-    change(st, headers, move |g| save_bots(&g.dir, req.bots).map_err(|e| crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()))
+    change(st, headers, move |g| save_bots(&g.dir, req.mode.as_deref(), req.bots).map_err(|e| crate::i18n::Msg::new("saved.couldntSaveTheBotCount", "Couldn't save the bot count ({{reason}}).").arg("reason", &e).en()))
         .await
 }
 
@@ -513,7 +517,8 @@ mod tests {
             let cfg = std::fs::read_to_string(format!("{}/../../plugins/configs/gamemodes/{m}.cfg", env!("CARGO_MANIFEST_DIR"))).unwrap_or_default();
             assert_eq!(last(&cfg), None, "{m}.cfg leaves the trail to base.cfg");
         }
-        let gm = include_str!("../../../plugins/scripting/gamemodes.sma");
+        // (line endings as checked out: CRLF on a Windows checkout with core.autocrlf)
+        let gm = include_str!("../../../plugins/scripting/gamemodes.sma").replace("\r\n", "\n");
         let at = gm.find("apply_trail()\n{").expect("apply_trail");
         let body = &gm[at..at + 500];
         assert!(body.contains("!g_SavedHas[s] && !g_Career && ls_career_on()") && body.contains("set_cvar_string(\"gm_trail\", \"1\")"), "{body}");

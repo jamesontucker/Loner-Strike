@@ -708,9 +708,23 @@ apply_bots()
 			server_cmd("bot_quota 0")
 		return
 	}
-	new path[160]
+	if (get_cvar_num("bot_quota") != 0)
+		return
+	// the saved count: Play's (global.cfg), then the one picked in game in this mode (mode_<id>.cfg)
+	new path[160], mode[32]
 	formatex(path, charsmax(path), "%s/global.cfg", g_DataDir)
-	if (get_cvar_num("bot_quota") == 0 && file_exists(path))
+	if (file_exists(path))
+		server_cmd("exec ^"%s^"", path)
+	formatex(path, charsmax(path), "%s/current.txt", g_DataDir)
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		fgets(f, mode, charsmax(mode))
+		fclose(f)
+		trim(mode)
+	}
+	formatex(path, charsmax(path), "%s/mode_%s.cfg", g_DataDir, mode[0] ? mode : "match")
+	if (file_exists(path))
 		server_cmd("exec ^"%s^"", path)
 }
 

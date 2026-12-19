@@ -20879,8 +20879,17 @@ bool:banned_said(bot, const text[], cat[], len, bool:harsh)
 	return banned(m, cat, len, harsh)
 }
 
+// Someone real on the server (not a bot, not HLTV): AI Conversation only talks when there is
+bool:people_here()
+{
+	return get_playersnum_ex(GetPlayers_ExcludeBots | GetPlayers_ExcludeHLTV) > 0
+}
+
 bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra, bool:thread)
 {
+	// (the app's model too: only with someone on the server - model_on)
+	if (!people_here())
+		return false
 	// (the written line's language: pick_line's, just now)
 	new wlang = g_PickLang
 	// the trained model, when it's set up, in place of the app's
@@ -21708,6 +21717,10 @@ wait_sample(Float:t)
 bool:model_on()
 {
 	if (!g_Sockets || !g_Regex || !g_pAiModel)
+		return false
+	// (nobody on the server: no model at all - no banter, no warming its prompts. A server left on
+	// with bots only shared the model with the owner's game, 790 lines in an evening, 2026-12-18)
+	if (!people_here())
 		return false
 	new url[64]
 	get_pcvar_string(g_pAiModel, url, charsmax(url))

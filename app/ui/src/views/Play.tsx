@@ -247,7 +247,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
   };
   const setBots = (n: number) => {
     setDraft({ bots: n });
-    keep("/api/app/saved-settings/bots", { bots: n });
+    keep("/api/app/saved-settings/bots", { bots: n, ...(mode ? { mode: mode.id } : {}) });
   };
   const pickMode = (id: string) =>
     // time limit and friendly fire belong to the mode: show the new mode's own (bot settings stay)

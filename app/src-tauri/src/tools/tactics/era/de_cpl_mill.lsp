@@ -244,7 +244,7 @@ stop 1850 2600 208
 post 1850 2600 208
 post 1525 2500 208
 plan t when=pistol src=compLexity era=2005-2007 conf=well id=mill-t7 ref=PB-col-mill name=compLexity pistol 5-6 then kitty
-group 1 name=tr1p: centre, dark room, spiral
+group 1 name=Centre, dark room, spiral
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -258,7 +258,7 @@ stop 60 1850 -54
 stop 0 2250 0
 stop -500 2350 0
 post 0 2250 0
-group 1 name=fRoD: centre, back through 4
+group 1 name=Centre, back through 4
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -285,7 +285,7 @@ stop -500 2350 0
 post -500 2350 0
 post -850 2580 0
 plan t when=broke buy=save src=compLexity era=2005-2007 conf=well id=mill-t8 ref=PB-col-mill name=compLexity eco
-group 2 for=bomb name=fRoD, Warden: bomb via 1, wait in 5
+group 2 for=bomb name=Bomb via 1, wait in 5
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -297,7 +297,7 @@ stop 0 2250 0 throw=flash
 stop -500 2350 0
 post -500 2350 0
 post 0 2250 0
-group 1 job=bait name=tr1p: draw at the spiral
+group 1 job=bait name=Draw at the spiral
 stop 170 -350 0
 stop 1000 0 -96
 stop 650 520 -128
@@ -306,7 +306,7 @@ stop 950 1250 -112
 stop 750 1900 -25
 stop 650 2300 0 do=hold until=50
 post 650 2300 0
-group 1 name=Storm: kitty
+group 1 name=Kitty
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
@@ -316,7 +316,7 @@ stop -1300 1550 -110 do=hold until=50
 stop -1430 1850 -54
 stop -1250 2250 0
 post -1250 2250 0
-group 1 name=exodus: storm mid
+group 1 name=Storm mid
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
@@ -327,7 +327,7 @@ stop 0 2250 0
 stop -500 2350 0
 post -850 2580 0
 plan t buy=force src=compLexity era=2005-2007 conf=well id=mill-t9 ref=PB-col-mill name=compLexity early buy kitty
-group 3 for=bomb name=exodus, Warden, Storm: climb kitty
+group 3 for=bomb name=Climb kitty
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112 do=hold until=35
@@ -340,7 +340,7 @@ stop -500 2350 0
 post -500 2350 0
 post -1250 2250 0
 post -850 2580 0
-group 2 name=fRoD, tr1p: flash mid, fall back
+group 2 name=Flash mid, fall back
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -355,7 +355,7 @@ stop -1430 1850 -54
 stop -1250 2250 0
 post -1250 2250 0
 plan t deadline=62 often=often src=compLexity era=2005-2007 conf=well id=mill-t10 ref=PB-col-mill name=compLexity default 2-2-1
-group 2 name=fRoD, tr1p: hold 5
+group 2 name=Hold 5
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -366,7 +366,7 @@ stop 60 1850 -54 throw=flash
 stop 0 2250 0
 stop -500 2350 0
 post 0 2250 0
-group 2 for=bomb name=exodus, Warden: kitty and mid
+group 2 for=bomb name=Kitty and mid
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
@@ -378,7 +378,7 @@ stop -1250 2250 0
 stop -500 2350 0
 post -500 2350 0
 post -1250 2250 0
-group 1 for=lurk name=Storm: sewer lurk, read A
+group 1 for=lurk name=Sewer lurk, read A
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
@@ -388,7 +388,7 @@ stop -1125 2550 -157
 stop -850 2580 0
 post -850 2580 0
 plan t deadline=62 src=compLexity era=2005-2007 conf=well id=mill-t10b ref=PB-col-mill name=compLexity pick: flash mid, hit A
-group 3 for=bomb name=Warden, tr1p, fRoD: flash mid
+group 3 for=bomb name=Flash mid
 stop 450 -350 -1
 stop 1000 0 -96
 stop 650 520 -128
@@ -400,7 +400,7 @@ stop 0 2250 0
 stop -500 2350 0
 post -500 2350 0
 post 0 2250 0
-group 2 name=exodus, Storm: kitty
+group 2 name=Kitty
 stop 170 -350 0
 stop -400 100 0
 stop -950 320 -112
@@ -592,23 +592,23 @@ stop 1850 2600 208
 stop 1525 2500 208 do=hold on=contact
 post 1850 2600 208
 plan ct when=pistol src=compLexity era=2005-2007 conf=well id=mill-ct-colpistol ref=PB-col-mill name=compLexity pistol left side
-group 1 name=Warden: drops in the sewers
+group 1 name=Drops in the sewers
 stop 100 3650 48
 stop 100 2800 0
 stop -25 2400 -158 do=hold on=contact
 post -1125 2550 -157
-group 1 for=rotator need=1 name=fRoD: mid
+group 1 for=rotator need=1 name=Mid
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0 do=hold on=contact throw=he
 post -500 2350 0
-group 2 name=Storm, tr1p: aggressive spiral
+group 2 name=Aggressive spiral
 stop 100 3650 48
 stop 100 2800 0
 stop 650 2300 0
 stop 775 2200 4 do=hold on=contact throw=flash
 post 650 2300 0
-group 1 for=anchor name=exodus: bridge
+group 1 for=anchor name=Bridge
 stop 100 3650 48
 stop 800 2980 48
 stop 1300 2980 59
@@ -616,24 +616,24 @@ stop 1850 2600 208
 stop 1100 2500 208 do=hold on=contact
 post 1850 2600 208
 plan ct src=compLexity era=2005-2007 conf=well id=mill-ct-colantieco ref=PB-col-mill name=compLexity anti-eco 2-1-2
-group 2 name=Storm, tr1p: watch the 6 exit
+group 2 name=Watch the 6 exit
 stop 100 3650 48
 stop 100 2800 0
 stop 650 2300 0
 stop 775 2200 4 do=hold on=contact throw=he
 post 1100 2500 208
-group 1 for=rotator need=1 name=Warden: mid
+group 1 for=rotator need=1 name=Mid
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0 do=hold on=contact throw=he
-group 1 for=awp name=fRoD: AWP on the 2 exit
+group 1 for=awp name=AWP on the 2 exit
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0
 stop -500 2350 0
 stop -1250 2250 0 do=hold on=contact
 post -500 2350 0
-group 1 name=exodus: push the sewers
+group 1 name=Push the sewers
 stop 100 3650 48
 stop 100 2800 0
 stop -25 2400 -158
@@ -641,20 +641,20 @@ stop -600 2420 -153
 stop -1125 2550 -157 do=hold on=contact
 post -850 2580 0
 plan ct src=compLexity era=2005-2007 conf=well id=mill-ct-colmid ref=PB-col-mill name=compLexity mid push
-group 1 for=anchor name=Storm: B end, watches 5
+group 1 for=anchor name=B end, watches 5
 stop 100 3650 48
 stop 100 2800 0
 stop 650 2300 0
 stop 775 2200 4 do=hold on=contact
 post 1100 2500 208
-group 1 for=awp name=fRoD: A end, watches 2
+group 1 for=awp name=A end, watches 2
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0
 stop -500 2350 0
 stop -1250 2250 0 do=hold on=contact
 post -500 2350 0
-group 3 name=tr1p, Warden, exodus: press mid
+group 3 name=Press mid
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0 throw=flash
@@ -662,25 +662,25 @@ stop 60 1850 -54 do=hold until=30 on=contact
 stop 0 2250 0 do=hold on=contact
 post 0 2250 0
 plan ct often=often src=compLexity era=2005-2007 conf=well id=mill-ct-col212 ref=PB-col-mill name=compLexity standard 2-1-2
-group 1 for=anchor name=Storm: behind the boxes
+group 1 for=anchor name=Behind the boxes
 stop 100 3650 48
 stop 800 2980 48
 stop 1300 2980 59
 stop 1850 2600 208
 stop 1525 2500 208 do=hold on=contact
 post 1850 2600 208
-group 1 name=tr1p: from the bridge
+group 1 name=From the bridge
 stop 100 3650 48
 stop 800 2980 48
 stop 1300 2980 59
 stop 1850 2600 208
 stop 1100 2500 208 do=hold on=contact throw=flash
 post 1850 2600 208
-group 1 for=rotator need=1 name=Warden: mid
+group 1 for=rotator need=1 name=Mid
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0 do=hold on=contact
-group 2 for=awp name=exodus, fRoD: right side, box by mid
+group 2 for=awp name=Right side, box by mid
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0
@@ -688,7 +688,7 @@ stop -500 2350 0
 stop -1250 2250 0 do=hold on=contact throw=flash
 post -500 2350 0
 plan ct src=compLexity era=2005-2007 conf=well id=mill-ct-col212k ref=PB-col-mill name=compLexity 2-1-2 kitty push
-group 1 for=anchor name=Storm: behind the boxes
+group 1 for=anchor name=Behind the boxes
 stop 100 3650 48
 stop 800 2980 48
 stop 1300 2980 59
@@ -700,7 +700,7 @@ stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0 do=hold on=contact
 post 1100 2500 208
-group 1 job=entry name=exodus: drop into 2 under smokes
+group 1 job=entry name=Drop into 2 under smokes
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0
@@ -708,7 +708,7 @@ stop -1250 2250 0 throw=smoke
 stop -1430 1850 -54 do=hold until=35 on=contact
 stop -1250 2250 0 do=hold on=contact
 post -500 2350 0
-group 1 for=awp gun=awp name=fRoD: AWP on the 2 exit
+group 1 for=awp gun=awp name=AWP on the 2 exit
 stop 100 3650 48
 stop 100 2800 0
 stop 0 2250 0

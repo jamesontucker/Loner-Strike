@@ -611,6 +611,11 @@ pub struct Evidence {
     pub watched: bool,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub code: Option<i64>,
+    /// the exit code Steam's crashhandler.dll leaves on Windows after the game had already shut
+    /// down cleanly (0xC0000409, a fail-fast at process teardown, on every quit of the stock
+    /// hl.exe): kept apart from `code`, it says nothing about the night (gather)
+    #[serde(skip_serializing_if = "Option::is_none", default)]
+    pub teardown_code: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub signal: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
@@ -639,6 +644,10 @@ pub struct Evidence {
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub busy: Option<String>,
 }
+
+/// Windows: hl.exe's exit code after every quit of the stock game (Steam's crashhandler.dll fails
+/// fast, 0xC0000409, once the engine has shut down; seen with Steam's crashhandler 10.77 to 11.34)
+pub const TEARDOWN_CODE: u32 = 0xC000_0409;
 
 /// A Windows exit code that only a fault gives: NTSTATUS errors (0xC0000005 access violation,
 /// 0xC0000409 stack buffer overrun, 0xC00000FD stack overflow, 0xC0000374 heap corruption...),
@@ -812,12 +821,17 @@ pub fn gather(folder: &Path, hl: Option<&Path>, game_dir: Option<&Path>, live: O
         let near = end.is_empty() || end_at + 600 >= boot;
         (m.boot > 0 && boot > m.boot + BOOT_SLACK && near).then(|| Restart { boot, planned: restart_planned(m.started, boot) })
     });
+    let code = w.as_ref().and_then(|w| w.code);
+    // (the game shut down cleanly and then Steam's crash handler failed fast as hl.exe tore down:
+    // the stock game does it on every quit, so that code isn't the night's evidence)
+    let teardown = code.filter(|c| *c as u32 == TEARDOWN_CODE && matches!(end.as_str(), "left" | "shutdown"));
     Evidence {
         server: false,
         end: if end == "fatal" { String::new() } else { end },
         fatal,
         watched: w.as_ref().is_some_and(|w| w.ended_at.is_some()),
-        code: w.as_ref().and_then(|w| w.code),
+        code: if teardown.is_some() { None } else { code },
+        teardown_code: teardown,
         signal: w.as_ref().and_then(|w| w.signal),
         dialog: w.as_ref().and_then(|w| w.dialog.clone()),
         core: w.as_ref().is_some_and(|w| w.core),
@@ -1220,6 +1234,31 @@ mod tests {
         }
         let _ = std::fs::remove_dir_all(save::dir(&c.id));
         let _ = std::fs::remove_dir_all(save::dir(&k.id));
+    }
+
+    #[test]
+    fn steams_teardown_code_after_a_clean_quit_is_set_apart() {
+        // Windows: every quit of the stock hl.exe ends 0xC0000409 (Steam's crashhandler.dll) after
+        // "Server module shutdown." The night's word says it shut down cleanly: not evidence
+        let folder = std::env::temp_dir().join(format!("ls-crash-teardown-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let w = Watch { match_id: "m1".into(), pid: 1, seen_at: 1, ended_at: Some(2), code: Some(0xC000_0409), ..Default::default() };
+        write_json(&folder.join(WATCH), &w);
+        let live = |end: &str| format!(r#"{{"id":"m1","end":"{end}","ts":1}}"#);
+        let e = gather(&folder, None, None, Some(&live("left")), "m1", 1);
+        assert_eq!((e.code, e.teardown_code), (None, Some(0xC000_0409)));
+        assert_eq!(classify(&e), ("quit", "left"));
+        let v = serde_json::to_value(&e).unwrap();
+        assert!(v.get("code").is_none() && v["teardown_code"] == 0xC000_0409u32, "{v}");
+        // no word from the night (it went without one): the same code is a crash
+        let e = gather(&folder, None, None, Some(&live("")), "m1", 1);
+        assert_eq!((e.code, e.teardown_code), (Some(0xC000_0409), None));
+        assert_eq!(classify(&e), ("crash", "crash_code"));
+        // another crash code after a clean shutdown stays where it was (the quit is still the quit)
+        write_json(&folder.join(WATCH), &Watch { code: Some(0xC000_0005), ..w });
+        let e = gather(&folder, None, None, Some(&live("shutdown")), "m1", 1);
+        assert_eq!((e.code, e.teardown_code), (Some(0xC000_0005), None));
+        let _ = std::fs::remove_dir_all(&folder);
     }
 
     #[test]

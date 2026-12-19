@@ -53,7 +53,8 @@ fn log_error_to(path: &Path, place: &str, msg: &str) {
         }
         seen.insert(key, Instant::now());
     }
-    let line = format!("{} {}: {}\n", crate::sys::stamp(), place, mask(&msg.replace(['\r', '\n'], " ")));
+    // (local time, like the game's logs: it was UTC and read 8 hours off next to them)
+    let line = format!("{} {}: {}\n", crate::sys::local_stamp(), place, mask(&msg.replace(['\r', '\n'], " ")));
     static WRITE: Mutex<()> = Mutex::new(());
     let _w = WRITE.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(d) = path.parent() {

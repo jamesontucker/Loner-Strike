@@ -14,8 +14,10 @@ pub fn swap(c: &mut Career, a: &str, b: &str) -> Result<(), String> {
     if a == b {
         return Err(crate::i18n::Msg::new("career.swapSame", "Pick two different people to swap.").en());
     }
+    // (a night's teams are set when its game starts, warmup included, and stay till it ends: the
+    // game was started with them, and half-time keeps them)
     if c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") {
-        return Err(crate::i18n::Msg::new("career.nightOn", "A night is on right now. Wait for it to end.").en());
+        return Err(crate::i18n::Msg::new("career.lineupLocked", "Lineups lock once a night starts, warmup included: the game was started with these teams. Change it after this night ends, before you press Play on the next one.").en());
     }
     let me = c.clan.id.clone();
     let member = |id: &str| c.players.iter().find(|p| p.id == id && p.clan == me).map(|p| (p.bench, p.pos.clone()));

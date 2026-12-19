@@ -281,7 +281,7 @@ export function useSaved() {
       return ok;
     },
     setBots: async (n) => {
-      const ok = await send("/api/app/saved-settings/bots", { bots: n });
+      const ok = await send("/api/app/saved-settings/bots", { bots: n, ...(mode ? { mode } : {}) });
       if (ok) {
         followOnPlay(gameId, "bot_quota", String(n), false);
         reloadAppInfo();

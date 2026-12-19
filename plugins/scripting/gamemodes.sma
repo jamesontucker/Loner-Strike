@@ -117,7 +117,9 @@ new const LANG_LABELS[] = "English|Русский|Українська|Polski|De
 
 new const SETTINGS[][SettingData] =
 {
-	{ "bot_quota",          "Bot count",        "",                         "",                                    CAT_HIDDEN, SC_GLOBAL, "" },
+	// (per mode: a count picked in game, in one mode, stays in that mode - mode_<id>.cfg. global.cfg's
+	// bot_quota is Play's count from the app, every mode's when it has none of its own: g_PlayBots)
+	{ "bot_quota",          "Bot count",        "",                         "",                                    CAT_HIDDEN, SC_MODE,   "" },
 	{ "gm_mappresets",      "Map presets",      "0 1",                      "Off On",                              CAT_HIDDEN, SC_GLOBAL, "" },
 	{ "bot_difficulty",     "Difficulty",       "0 1 2 3",                  "Easy Normal Hard Expert",             CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_bot_weapons",     "Bot weapons",      "0 1 2 3",                  "Any Pistols Snipers Knives",          CAT_BOT,    SC_MODE,   "" },
@@ -457,6 +459,9 @@ new bool:g_ApplyingPreset
 
 new bool:g_SavedHas[sizeof SETTINGS]
 new g_SavedVal[sizeof SETTINGS][40]
+// global.cfg's bot_quota: the app's Play count (Play, Settings > Bots, a new server), kept as it is
+// when the menu writes global.cfg; the menu's own count goes in the mode's file (bot_quota: SC_MODE)
+new g_PlayBots[8]
 
 new Array:g_Maps
 new Array:g_MapNav
@@ -827,6 +832,8 @@ public plugin_cfg()
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
 	apply_cfg_now(path)
 	career_clean(0)
+	// (Practice: none till the drill says how many, a second in - not the last mode's count)
+	keep_owned_quota(0)
 	set_pcvar_num(g_pBotPlay, botplay_for(g_Cur, map))
 	apply_ls_cvars()
 	set_task(1.0, "task_apply")
@@ -994,6 +1001,7 @@ public task_reapply_saved()
 	formatex(path, charsmax(path), "%s/friends.cfg", g_DataDir)
 	apply_cfg_now(path)
 	career_clean(quota)
+	keep_owned_quota(quota)
 	keep_learn_guard()
 	apply_panel_rcon()
 	apply_gg_order(false)
@@ -1001,6 +1009,18 @@ public task_reapply_saved()
 	apply_nobomb()
 	apply_botstyle()
 	apply_ls_cvars()
+	practice_on_top()
+}
+
+// Practice: the drill's own cvars back over what was just put back (the mode's cfg: endless rounds,
+// a 9-minute round, no freeze time; the saved settings: another mode's bot count). An active drill
+// is never overridden by them: a retake or execute drill got practice.cfg's endless round and 31 bots
+// 4 s into the map (2026-12-18). gm_practice's prac_cfg_again; a gm_practice without it is left be
+// (keep_owned_quota still keeps its bot count).
+practice_on_top()
+{
+	if (equali(g_ModeId[g_Cur], "practice") && callfunc_begin("prac_cfg_again", "gm_practice.amxx") == 1)
+		callfunc_end()
 }
 
 // Practice: a small box where each of your bullets landed (red on players), for 4s
@@ -1394,6 +1414,7 @@ apply_all(bool:restart)
 		apply_cfg_now(path)
 	}
 	career_clean(quota)
+	keep_owned_quota(quota)
 	keep_learn_guard()
 
 	apply_weapons()
@@ -1402,6 +1423,7 @@ apply_all(bool:restart)
 	apply_nobomb()
 	apply_botstyle()
 	apply_ls_cvars()
+	practice_on_top()
 	if (restart)
 		server_cmd("sv_restart 1")
 }
@@ -1461,6 +1483,8 @@ load_saved()
 			if (!line[0] || line[0] == '/')
 				continue
 			parse(line, cvar, charsmax(cvar), val, charsmax(val))
+			if (scope == SC_GLOBAL && equali(cvar, "bot_quota"))
+				copy(g_PlayBots, charsmax(g_PlayBots), val)
 			new s = find_setting(cvar)
 			if (s != -1 && SETTINGS[s][SD_Scope] == scope)
 			{
@@ -1480,6 +1504,8 @@ write_saved(scope)
 	if (!f)
 		return
 	fprintf(f, "// Saved by the Game Mode Menu^n")
+	if (scope == SC_GLOBAL && g_PlayBots[0])
+		fprintf(f, "bot_quota ^"%s^"^n", g_PlayBots)
 	for (new s = 0; s < sizeof SETTINGS; s++)
 		if (g_SavedHas[s] && SETTINGS[s][SD_Scope] == scope)
 			fprintf(f, "%s ^"%s^"^n", SETTINGS[s][SD_Cvar], g_SavedVal[s])
@@ -1518,9 +1544,30 @@ bool:presets_enabled()
 
 public task_save_quota()
 {
+	// (Practice's drill and a Career night set their own count: a change there isn't anyone's choice
+	// for later)
+	if (bots_owned())
+		return
 	new q[8]
 	num_to_str(bot_quota_target(), q, charsmax(q))
 	set_setting(find_setting("bot_quota"), q)
+}
+
+// Modes that set their own bot count, whatever was saved or played before: Practice (gm_practice's
+// drill: how many its spots or plan need) and a Career night (gm_scrim adds the night's players).
+// The saved counts (global.cfg's Play count, mode_<id>.cfg's) don't apply there and nothing there
+// is saved as a count.
+bool:bots_owned()
+{
+	return g_Career || ls_career_on() || equali(g_ModeId[g_Cur], "practice")
+}
+
+// Practice: the bot count as it was before the configs ran (the drill's, or 0 at the map's start),
+// put back after them (Career's is career_clean's)
+keep_owned_quota(quota)
+{
+	if (bots_owned() && !g_Career && !ls_career_on())
+		set_cvar_num("bot_quota", quota)
 }
 
 // While gm_pubserver lets bots join a few at a time, bot_quota is held low;
@@ -3568,8 +3615,14 @@ public task_hint(taskid)
 		print_reload_note(id, note)
 	}
 	// the menus are for admins (and the host): everyone else just hears what's on
-	if (g_CrashMap[0] && is_owner(id))
+	// (once a run, and not on a Career night: nothing there for the F3 item to do)
+	new hinted[4]
+	get_localinfo("gm_crashhint", hinted, charsmax(hinted))
+	if (g_CrashMap[0] && !hinted[0] && is_owner(id) && !ls_career_on())
+	{
+		set_localinfo("gm_crashhint", "1")
 		gm_print(id, "GM_HINT_CRASH", g_CrashMap)
+	}
 	if (can_match(id))
 		gm_print(id, "GM_HINT_ADMIN", mode_shown(id, g_Cur))
 	else if (can_quick(id))
@@ -6175,8 +6228,20 @@ apply_preset(p)
 		if (going)
 		{
 			// the map change below would cancel a task: save the count now, the next map adds them
+			// (in the mode it's for: another mode's goes in that mode's file)
 			end_bot_ramp()
-			set_setting(find_setting("bot_quota"), fmt("%d", clamp(g_PresetBots[p], 0, MaxClients - 1)))
+			new n = clamp(g_PresetBots[p], 0, MaxClients - 1)
+			if (mode == g_Cur)
+				set_setting(find_setting("bot_quota"), fmt("%d", n))
+			else
+			{
+				new bf = fopen(fmt("%s/mode_%s.cfg", g_DataDir, g_ModeId[mode]), "at")
+				if (bf)
+				{
+					fprintf(bf, "bot_quota ^"%d^"^n", n)
+					fclose(bf)
+				}
+			}
 		}
 		else
 			set_task(1.0, "task_preset_bots", g_PresetBots[p])
@@ -6514,6 +6579,10 @@ remember_recent()
 // ---------------------------------------------------------------------------
 // Crash memory: session.txt holds the map while it is running and "clean"
 // after a normal map change or quit. Anything else means the game died.
+// The map it died on (crashmap.txt) is kept while this run of the game or server lasts: the F3 item is
+// there, and the hint is said once (localinfo gm_crashhint). The next start after a run that ended
+// cleanly forgets it. (It used to stay till F3 dismissed it, said on every map load: 10 times in one
+// evening, Career nights included.)
 // ---------------------------------------------------------------------------
 
 check_last_session()
@@ -6524,7 +6593,15 @@ check_last_session()
 	{
 		copy(g_CrashMap, charsmax(g_CrashMap), last)
 		write_data_line("crashmap.txt", last)
+		set_localinfo("gm_crashhint", "")
 		log_amx("Last session ended unexpectedly on %s", last)
+	}
+	else if (g_FirstMap)
+	{
+		// (a new start, and the last run ended cleanly: nothing to tell)
+		g_CrashMap[0] = 0
+		if (file_exists(fmt("%s/crashmap.txt", g_DataDir)))
+			write_data_line("crashmap.txt", "")
 	}
 	else
 		read_data_line("crashmap.txt", g_CrashMap, charsmax(g_CrashMap))
