@@ -112,13 +112,13 @@ test("Bot friends: a friend's card and Make a friend", async ({ page }) => {
   const make = page.getByRole("region", { name: "Make a friend" });
   await expect(make).toBeVisible();
   await make.getByRole("textbox", { name: "Name", exact: true }).fill("Mirror");
+  if (after) await make.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
+  expect(await noSideScroll(page)).toBe(true);
+  await picture(page, make, "friends-make");
   if (after) {
-    await make.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
     await make.getByRole("button", { name: "Add friend" }).click();
     await expect.poll(() => posts.find(([p]) => p.endsWith("/add"))?.[1].card.gender).toBe("f");
   }
-  expect(await noSideScroll(page)).toBe(true);
-  await picture(page, make, "friends-make");
   expect(errors).toEqual([]);
 });
 
