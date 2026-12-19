@@ -402,7 +402,8 @@ function MatchLive({ n, view, setView, openTab }: P) {
       {closedNoResult && (
         <div data-testid="night-closed">
           <p className="career-warn wk-sm">{t("night.noResult")}</p>
-          <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>
+          {/* (only when nothing went live: a live night whose game closed is a stopped one, from its round) */}
+          {!live && <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>}
           <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
         </div>
       )}

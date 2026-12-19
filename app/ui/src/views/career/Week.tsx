@@ -366,7 +366,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
           ) : (
             <>
               <p className="career-warn wk-sm">{t("night.noResult")}</p>
-              <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>
+              {!live && <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>}
               <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
             </>
           )}
