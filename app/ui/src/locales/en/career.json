@@ -2314,6 +2314,7 @@
     "graveyard": "Graveyard",
     "graveyardNote": "Hardcore clans that didn't make it. Open one to read its memorial.",
     "memorial": "In memory of",
+    "finished": "Finished in {{season}} {{year}}",
     "ended": "Gone in {{season}} {{year}}",
     "how": {
       "relegated": {

@@ -562,15 +562,15 @@ export function HallOfFame() {
 
 /** A fallen clan's five and its best moments, as the Hall of Fame's memorial shows them: the
  *  Careers page's card and the career's own memorial page (U-067). `children` go under the moments. */
-export function MemorialBody({ players, moments, moment, game, max, children }: { players: { id: string; name: string; pos: string }[]; moments: Moment[]; moment: (m: Moment) => string; game: string; max?: number; children?: ReactNode }) {
+export function MemorialBody({ players, moments, moment, game, max, children, coach }: { players: { id: string; name: string; pos: string }[]; moments: Moment[]; moment: (m: Moment) => string; game: string; max?: number; children?: ReactNode; /** a Coach's career: the five are five players, no "You" (K-34) */ coach?: boolean }) {
   const { t } = useT("career");
   return (
     <div className="rooms-start rooms-mcols">
       <div>
         <h3>{t("rooms.careers.theFive")}</h3>
         <ul className="rooms-five">
-          <li><Portrait id="you" name={t("lineup.you")} game={game} size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>
-          {players.slice(0, 5).map((p) => (
+          {!coach && <li><Portrait id="you" name={t("lineup.you")} game={game} size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>}
+          {players.slice(0, coach ? 5 : 4).map((p) => (
             <li key={p.id}><Portrait id={p.id} name={p.name} game={game} size={48} className="rooms-gsb" /><span><b>{p.name}</b><small>{t(`lineup.pos.${p.pos}`)}</small></span></li>
           ))}
         </ul>
@@ -623,7 +623,7 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
         <div className="panel"><span>{t("fate.best")}</span><b>{m.best ? t("fate.bestLine", { division: t(`ladder.divisions.${m.best.division}`), place: m.best.place }) : "-"}</b></div>
       </section>
       <section className="rooms-box rooms-memo">
-        <MemorialBody players={m.players} moments={m.moments} moment={moment} game={c.game} />
+        <MemorialBody players={m.players} moments={m.moments} moment={moment} game={c.game} coach={m.coach} />
       </section>
       <section className="panel career-memorial-choice">
         <h2>{t("fate.whatNow")}</h2>

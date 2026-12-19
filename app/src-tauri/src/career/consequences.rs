@@ -478,7 +478,10 @@ pub fn memorial(c: &Career, how: &str, at: u64) -> Value {
     }
     moments_all.extend(moments(c));
     let titles = hist.iter().filter(|e| e["ended"] == "champions").count();
-    let players: Vec<Value> = c.players.iter().filter(|p| p.clan == c.clan.id).map(|p| json!({"id": p.id, "name": p.name, "pos": p.pos, "age": p.age, "aim": p.stats.aim})).collect();
+    // (the starters first, so "The five" is the five: you and four, or a Coach's five; K-34)
+    let mut mine: Vec<&super::save::Player> = c.players.iter().filter(|p| p.clan == c.clan.id).collect();
+    mine.sort_by_key(|p| p.bench);
+    let players: Vec<Value> = mine.iter().map(|p| json!({"id": p.id, "name": p.name, "pos": p.pos, "age": p.age, "aim": p.stats.aim})).collect();
     let (p, n) = place(c);
     json!({
         "how": how, "at": at, "season": c.season, "year": c.year, "division": division(c), "place": p, "clans": n,
@@ -486,7 +489,7 @@ pub fn memorial(c: &Career, how: &str, at: u64) -> Value {
         // (how the career was set up, so careers compare fairly in the Hall of Fame: length.rs)
         "startYear": super::length::start_year(c), "length": super::length::length(c),
         "best": best.map(|(d, p)| json!({"division": super::ladder::DIVISIONS[d], "place": p})),
-        "players": players, "moments": moments_all, "fund": c.fund,
+        "players": players, "moments": moments_all, "fund": c.fund, "coach": super::role::coach(c),
     })
 }
 
