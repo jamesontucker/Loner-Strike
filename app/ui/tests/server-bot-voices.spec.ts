@@ -138,7 +138,8 @@ test("a busy server's page has the paused chip, with why", async ({ page }) => {
   await app(page, () => st({ on: true, state: "paused", pausedMs: 14.2, test: test0 }), { paused: 14.2 });
   const chip = page.locator(".server-title .bv-paused-chip");
   await expect(chip).toContainText("Live lines paused");
-  await chip.locator("button, [role=button], .info").first().click().catch(() => {});
+  // (its ⓘ, clicked for real: a swallowed click that came too early left the why unshown)
+  await chip.locator(".info-btn").click();
   await expect(page.getByText(/The server is busy \(frame time 14\.2 ms\)/).first()).toBeVisible();
   await shot(page, "chip", true);
 });

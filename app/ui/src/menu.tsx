@@ -118,7 +118,8 @@ export function Menu({
       className="qmenu"
       ref={box}
       // Tab out of the list closes it (the list is in a portal, but React still passes its events here)
-      onBlur={(e) => open && e.relatedTarget && !inside(e.relatedTarget) && setOpen(false)}
+      // (not when it went to a box around the menu: WebKit's place for focus after a click, ui.tsx focusLeft)
+      onBlur={(e) => open && e.relatedTarget instanceof Node && !inside(e.relatedTarget) && !e.relatedTarget.contains(box.current) && setOpen(false)}
     >
       <button
         ref={button}

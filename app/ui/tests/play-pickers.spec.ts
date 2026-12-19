@@ -59,8 +59,12 @@ test("Switch mode in a game: Recently played leaves out the mode playing now", a
 test("Bot style: a panel under the field, by keys or a click", async ({ page }) => {
   await open(page, READY);
   const button = page.getByRole("button", { name: "Bot style Pub server" });
-  // (the page may scroll to show the panel: what's under the field keeps its place next to it)
-  const gap = async () => (await play(page).boundingBox())!.y - (await button.boundingBox())!.y;
+  // (the page may scroll to show the panel: what's under the field keeps its place next to it;
+  // both read at once: the Career card arriving above the form between two separate reads moved
+  // one and not the other, in WebKit, which is slower to get there)
+  const gap = () => page.evaluate(() => document.querySelector(".btn.launch")!.getBoundingClientRect().top - document.querySelector(".style-picker-button")!.getBoundingClientRect().top);
+  await expect(button).toBeVisible();
+  await expect(play(page)).toBeVisible();
   const at = await gap();
   await button.click();
   const list = page.getByRole("listbox", { name: "Bot style" });

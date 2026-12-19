@@ -116,12 +116,15 @@ test("the plan trail is off by default outside Career and Practice, under Bots u
   const posts: [string, Record<string, unknown>][] = [];
   await open(page, { posts });
   const orders = block(page, "Orders & teamwork");
-  // (its rows first: allInnerTexts doesn't wait)
-  await expect(orders.locator(".setting .name", { hasText: "Plan trail" })).toBeVisible();
-  const names = await orders.locator(".setting .name").allInnerTexts();
-  const plans = names.findIndex((n) => n.includes("Bots use tactics"));
-  expect(plans).toBeGreaterThanOrEqual(0);
-  expect(names[plans + 1]).toContain("Plan trail");
+  // (polled: the block's rows arrive with the game's settings, and allInnerTexts doesn't wait; one
+  // row there and the other not yet was a red in WebKit under load)
+  await expect
+    .poll(async () => {
+      const names = await orders.locator(".setting .name").allInnerTexts();
+      const plans = names.findIndex((n) => n.includes("Bots use tactics"));
+      return plans >= 0 && !!names[plans + 1]?.includes("Plan trail");
+    })
+    .toBe(true);
   const trail = orders.getByRole("group", { name: "Plan trail" });
   await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
   await shot(page, "plan-trail");

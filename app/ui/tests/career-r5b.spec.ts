@@ -103,6 +103,20 @@ test("K-27: on a phone the career file downloads in parts, joined into one file"
 test("K-27: Import sends the career file's bytes as they are, never read as text", async ({ page }) => {
   const v = fixture("fresh");
   const bytes = Buffer.concat([Buffer.from("PK\u0003\u0004"), Buffer.alloc(64, 0xff)]);
+  // what the page hands fetch: the file itself (a Blob), its bytes kept here. (WebKit sends a File
+  // body whole, checked at a real server, but Playwright's WebKit can't show a Blob body:
+  // postDataBuffer() is null there, so the bytes are read in the page)
+  await page.addInitScript(() => {
+    const f = window.fetch.bind(window);
+    window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith("/api/career/import-file")) {
+        const body = init?.body;
+        const w = window as unknown as { __k27: { blob: boolean; bytes: number[] } };
+        w.__k27 = { blob: body instanceof Blob, bytes: body instanceof Blob ? [...new Uint8Array(await body.arrayBuffer())] : [] };
+      }
+      return f(input, init);
+    };
+  });
   await visit(page, v, "week", (path) => (path === "/api/career/import-file" ? structuredClone(v) : undefined));
   await page.locator(".career-menu-all").click();
   const sent = page.waitForRequest((r) => r.url().endsWith("/api/career/import-file"));
@@ -111,7 +125,12 @@ test("K-27: Import sends the career file's bytes as they are, never read as text
   await (await chooser).setFiles({ name: "BH.lscareer", mimeType: "application/zip", buffer: bytes });
   const r = await sent;
   expect(r.headers()["content-type"]).toBe("application/octet-stream");
-  expect(r.postDataBuffer()!.equals(bytes)).toBe(true);
+  const handed = await page.evaluate(() => (window as unknown as { __k27: { blob: boolean; bytes: number[] } }).__k27);
+  expect(handed.blob).toBe(true);
+  expect(Buffer.from(handed.bytes).equals(bytes)).toBe(true);
+  // (where the browser shows the body, Chromium: the same bytes on the request)
+  const posted = r.postDataBuffer();
+  if (posted) expect(posted.equals(bytes)).toBe(true);
 });
 
 test("K-27: the Hardcore transfer asks with the file's size, and everything goes with it", async ({ page }) => {

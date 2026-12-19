@@ -66,6 +66,10 @@ test("everything picked is sent, and remembered", async ({ page }) => {
 
 test("no bots moves nothing, and Jump straight in sends the same", async ({ page }) => {
   const { launched } = await start(page);
+  // (measured once the form has what it starts: before the modes and maps arrive the button says
+  // less and is narrower, which WebKit under load still showed)
+  await expect(play(page)).toHaveText("Play Classic on de_dust2");
+  await expect(page.getByRole("button", { name: "Expert" })).toBeEnabled();
   const at = await play(page).boundingBox();
   await page.getByRole("group", { name: "Bots", exact: true }).getByRole("button", { name: "None" }).click();
   await expect(page.getByRole("button", { name: "Expert" })).toBeDisabled();

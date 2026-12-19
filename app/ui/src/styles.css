@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .shell { display: grid; grid-template-columns: var(--side-w) 1fr; height: 100%; }
 /* "Skip to page": out of sight until the keyboard reaches it (App.tsx) */
-.skip-link { position: fixed; top: 8px; inset-inline-start: 8px; z-index: 200; padding: 8px 14px; background: var(--signal); color: var(--signal-ink); font-weight: 700; border-radius: 2px; box-shadow: var(--raised); text-decoration: none; transform: translateY(calc(-100% - 16px)); }
+.skip-link { border: 0; font: inherit; cursor: pointer; position: fixed; top: 8px; inset-inline-start: 8px; z-index: 200; padding: 8px 14px; background: var(--signal); color: var(--signal-ink); font-weight: 700; border-radius: 2px; box-shadow: var(--raised); text-decoration: none; transform: translateY(calc(-100% - 16px)); }
 .skip-link:focus { transform: none; }
 main.content:focus { outline: none; }
 
