@@ -8734,13 +8734,13 @@
           "text": "@got one"
         },
         {
-          "cond": "*",
+          "cond": "enemies=1",
           "file": "botchat.ini",
           "n": 238,
           "text": "@one left"
         },
         {
-          "cond": "*",
+          "cond": "enemies=1",
           "file": "botchat.ini",
           "n": 239,
           "text": "@one more"
@@ -9332,7 +9332,7 @@
       "group": "rounds",
       "lines": [
         {
-          "cond": "*",
+          "cond": "enemies=4",
           "file": "botchat.ini",
           "n": 486,
           "text": "@1v4 lol"
@@ -9392,7 +9392,7 @@
           "text": "@gonna die"
         },
         {
-          "cond": "Z",
+          "cond": "Z enemies=3",
           "file": "botchat.ini",
           "n": 1980,
           "text": "@1v3 here we go"
