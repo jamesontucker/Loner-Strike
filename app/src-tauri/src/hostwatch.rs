@@ -169,8 +169,10 @@ mod tests {
         assert!(decide(id, false, || false));
         assert!(decide(id, true, || true));
         assert!(!is_starting(id), "answered: no longer starting");
+        // (checked: an Instant can't go back past the computer's start, which is where Windows counts from)
+        let Some(long_ago) = Instant::now().checked_sub(GRACE + Duration::from_secs(1)) else { return };
         with(|w| {
-            w.seen.insert(id.into(), Instant::now() - GRACE - Duration::from_secs(1));
+            w.seen.insert(id.into(), long_ago);
         });
         assert!(!decide(id, false, || true), "quiet for longer than GRACE: over");
     }

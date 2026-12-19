@@ -179,7 +179,7 @@ fn main() {
     let worker = thread::spawn(move || hear(rx, how, game::Game::beside(std::path::Path::new(&data)), false));
 
     let console = game::Game::beside(std::path::Path::new(&a.rcon_password_file));
-    let mut told = Instant::now() - Duration::from_secs(3600);
+    let mut told: Option<Instant> = None;
     // It lives and dies with its server, not with the app: a server kept running when the app quits
     // keeps its voice. The app stops it with its server; when the app isn't there (closed, crashed) and
     // the server ends, it goes by itself. Once the server has answered: when the plugin's status.txt is
@@ -196,7 +196,7 @@ fn main() {
     println!("ls-voice: listening on 127.0.0.1:{} for the server on port {}", a.feed, a.rcon_port);
     loop {
         // (the server is told where to send, and again now and then: after a restart it has forgotten)
-        if told.elapsed() > watch.every() {
+        if due(told, watch.every()) {
             // (the plugin's status.txt, fresh, says the server is up and how the feed is set)
             let sent = console.send(&format!("feed {}", a.feed));
             if sent && console.status().is_some() {
@@ -215,7 +215,7 @@ fn main() {
                     std::process::exit(0);
                 }
             }
-            told = Instant::now();
+            told = Some(Instant::now());
         }
         if let Ok((n, from)) = feed.recv_from(&mut buf) {
             // "LSV1", slot, userid (4, little-endian), the packet. (Any sender: the socket is on
@@ -257,6 +257,14 @@ fn main() {
 
 /// Whisper's audio context for a line `samples` long at 16 kHz: 50 steps a second, a margin, at
 /// least 384 (much less and it starts making things up), at most the full 1500 (30 s).
+/// Whether `every` has gone by since `last` (None: never yet, so it's due now). "Never" isn't an Instant
+/// set back an hour: an Instant counts from the computer's start on Windows, so subtracting an hour from
+/// now panics in its first hour (2026-12-18: a server's ls-voice died at every start 17 minutes after a
+/// reboot, three times, and its server had no voice orders from then on).
+pub(crate) fn due(last: Option<Instant>, every: Duration) -> bool {
+    last.map_or(true, |t| t.elapsed() > every)
+}
+
 fn audio_ctx(samples: usize) -> i32 {
     ((samples / 320) as i32 + 128).clamp(384, 1500)
 }
@@ -386,7 +394,7 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
     println!("ls-voice: hearing {}", how.lang);
     // who's on the server (bot names), looked up now and then
     let mut names: Vec<String> = Vec::new();
-    let mut looked = Instant::now() - Duration::from_secs(3600);
+    let mut looked: Option<Instant> = None;
     let mut undecoded = 0;
     for clip in rx {
         let t0 = Instant::now();
@@ -412,10 +420,10 @@ pub(crate) fn hear(rx: mpsc::Receiver<Clip>, how: Hearing, console: game::Game, 
                 (audio, dumped)
             }
         };
-        if looked.elapsed() > Duration::from_secs(10) {
+        if due(looked, Duration::from_secs(10)) {
             let (bots, _) = console.status().unwrap_or_default();
             names = clean::name_parts(&bots);
-            looked = Instant::now();
+            looked = Some(Instant::now());
         }
         let heard = match ear.hear(&audio, &names) {
             Ok(h) => h,
@@ -596,5 +604,35 @@ mod card_exit_tests {
         let _ = std::fs::remove_file(&f);
         // (the server gone, a microphone problem: other codes)
         assert!(![0, 1, 2].contains(&CARD_INIT_FAILED));
+    }
+}
+
+#[cfg(test)]
+mod due_tests {
+    use super::due;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn never_yet_is_due_however_long_the_wait_and_however_young_the_clock() {
+        // (no Instant earlier than the computer's start is needed: this held at any uptime)
+        assert!(due(None, Duration::from_secs(3600)));
+        assert!(due(None, Duration::from_secs(u64::MAX / 4)));
+        assert!(!due(Some(Instant::now()), Duration::from_secs(60)));
+        let then = Instant::now();
+        std::thread::sleep(Duration::from_millis(30));
+        assert!(due(Some(then), Duration::from_millis(10)));
+    }
+
+    #[test]
+    fn no_instant_is_set_back_by_subtracting() {
+        // (subtracting d from now panics when the computer has been up less than d (Windows counts from its
+        // start)): every source file of ls-voice, read as written
+        for (name, src) in [("main.rs", include_str!("main.rs")), ("mic.rs", include_str!("mic.rs")), ("game.rs", include_str!("game.rs")),
+            ("segment.rs", include_str!("segment.rs")), ("steam.rs", include_str!("steam.rs")), ("clean.rs", include_str!("clean.rs")),
+            ("lang.rs", include_str!("lang.rs"))]
+        {
+            let bad = ["Instant", "::now() - "].concat();
+            assert!(!src.contains(&bad), "{name} sets an Instant back by subtracting");
+        }
     }
 }

@@ -322,10 +322,10 @@ pub fn run(v: &[String]) {
     let mut seg = Segmenter::new(a.mode);
     let mut frames = Frames::new(rate);
     let mut key = false;
-    let mut looked = Instant::now() - Duration::from_secs(1);
+    let mut looked: Option<Instant> = None;
     let mut talking = false;
     let mut warned_silent = false;
-    let mut warned_game = Instant::now() - Duration::from_secs(3600);
+    let mut warned_game: Option<Instant> = None;
     // lines heard before the game answers (the map still loading, or its first status.txt not written
     // yet): kept a little while and sent once it does, not dropped
     let mut held: Vec<(Instant, Vec<f32>)> = Vec::new();
@@ -338,8 +338,8 @@ pub fn run(v: &[String]) {
             }
         };
         // the key, as the plugin last wrote it (a stat and a tiny read, 50 times a second)
-        if a.mode == Mode::PushToTalk && looked.elapsed() >= Duration::from_millis(20) {
-            looked = Instant::now();
+        if a.mode == Mode::PushToTalk && crate::due(looked, Duration::from_millis(20)) {
+            looked = Some(Instant::now());
             if let Some(k) = read_ptt(&vdir) {
                 if k != key {
                     key = k;
@@ -361,9 +361,9 @@ pub fn run(v: &[String]) {
             if let Some(audio) = seg.push(&f, key) {
                 if console.status().is_none() {
                     // (said now and then: the game isn't there yet, so the line waits for it)
-                    if warned_game.elapsed() > Duration::from_secs(60) {
+                    if crate::due(warned_game, Duration::from_secs(60)) {
                         println!("ls-voice: the game isn't answering through its files yet (the map still loading, not hosting a map, or its Loner-Strike plugins are older than this): the line waits for it");
-                        warned_game = Instant::now();
+                        warned_game = Some(Instant::now());
                     }
                     console.sweep();
                     if held.len() < HOLD_MAX {

@@ -81,7 +81,12 @@ native people_get(id, const key[])
 #define MAX_VOICES 1024
 #define MAX_LINES 320       // (pack 2d: 78 lines and the native casts' own, ~180)
 #define MAX_PHRASES 2048
-#define LIVE_MAX 16000    // a live line's answer (base64 of the clip)
+// a live line's answer, "OK<tab>" and the clip in base64: decoded into the clip's file as it comes, so a line is
+// never cut by a buffer here (a 16000-byte one cut every live line past ~2.9 s mid-word). "ERR<tab>why" is kept
+// up to LIVE_HEAD; a clip past LIVE_CLIP bytes (lsv-encode's 1000 packets of 400 at most) is typed after all.
+#define LIVE_HEAD 128
+#define LIVE_CLIP 410000
+#define LIVE_READS 16     // 1 KB reads a poll (every 0.05 s): a long answer takes a few polls, never one long frame
 // a line as gm_botchat hands it over: up to 255 bytes of UTF-8 (a Russian or Chinese AI line; gm_botchat's LANG_LINE)
 #define LANG_LINE 256
 // a live line's request: "SAY@<ms>\t<voice>\t<lang>\t<line>\n" (~300 bytes with a full line)
@@ -112,7 +117,10 @@ new Float:g_ChanFree, Float:g_BotRest[33], bool:g_HostTalk, Float:g_HostTalkAt, 
 
 // one live line at a time
 new g_LiveSock, g_LiveBot, g_LiveUser, bool:g_LiveTeam, g_LiveReq[LIVE_REQ], g_LiveSent, g_LiveText[LANG_LINE]
-new g_LiveGot[LIVE_MAX], g_LiveLen, Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
+new Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
+// the answer as it comes: its head ("OK^t" / "ERR^t..."), then (OK) the clip's file being written
+new g_LiveHead[LIVE_HEAD], g_LiveHeadLen, bool:g_LiveOk, g_LiveFile, g_LivePath[192], g_LiveAcc, g_LiveBits, g_LiveBytes
+new g_LiveOut[1024], g_LiveOutN
 // (the request says how long this game waits for the line: "SAY@<ms>"; an ls-tts from before 2.0 answers that with
 // "bad request", and then hears plain "SAY" for the rest of the map)
 new bool:g_LiveNoMs
@@ -1292,8 +1300,11 @@ bool:start(bot, const path[])
 	if (!f)
 		return false
 	if (fread_blocks(f, head, 4, BLOCK_BYTE) != 4 || head[0] != 'L' || head[1] != 'S' || head[2] != 'V' || head[3] != '1'
-		|| !fread(f, count, BLOCK_SHORT) || !fread(f, ms, BLOCK_SHORT) || !(1 <= count <= 1000) || !(20 <= ms <= 200))
+		|| !fread(f, count, BLOCK_SHORT) || !fread(f, ms, BLOCK_SHORT) || !(1 <= count <= 1000) || !(20 <= ms <= 200)
+		|| !lsv_whole(f, count))
 	{
+		if (get_pcvar_num(g_pLog))
+			log_amx("[botvoice] %s isn't a whole clip: not said", path)
 		fclose(f)
 		return false
 	}
@@ -1310,10 +1321,36 @@ bool:start(bot, const path[])
 	return true
 }
 
+// Every packet the clip's head counts is in the file (a clip cut short would stop mid-word, the channel
+// still held for its whole length); the file is left at the first packet
+bool:lsv_whole(f, count)
+{
+	new len
+	for (new i; i < count; i++)
+		if (!fread(f, len, BLOCK_SHORT) || !(12 <= len <= MAX_PACKET) || fseek(f, len, SEEK_CUR) != 0)
+			return false
+	// (fseek past the end isn't an error: the file's own length says it)
+	new end = ftell(f)
+	fseek(f, 0, SEEK_END)
+	if (ftell(f) < end)
+		return false
+	fseek(f, 8, SEEK_SET)
+	return true
+}
+
 stop(bot)
 {
 	if (g_File[bot])
+	{
 		fclose(g_File[bot])
+		if (get_pcvar_num(g_pLog))
+		{
+			new name[32]
+			get_user_name(bot, name, charsmax(name))
+			log_amx("[botvoice] %s's clip: %d of %d packets sent (%.2f of %.2f s)", name, g_Sent[bot], g_Count[bot],
+				g_Sent[bot] * g_Step[bot], g_Count[bot] * g_Step[bot])
+		}
+	}
 	g_File[bot] = 0
 }
 
@@ -1519,7 +1556,7 @@ bool:live_ask(id, const text[], bool:team, const code[])
 	g_LiveUser = get_user_userid(id)
 	g_LiveTeam = team
 	g_LiveSent = 0
-	g_LiveLen = 0
+	live_answer_reset()
 	g_LiveAt = get_gametime()
 	if (socket_is_writable(sock, 0))
 		g_LiveSent = max(socket_send(sock, g_LiveReq, strlen(g_LiveReq)), 0)
@@ -1534,6 +1571,75 @@ live_close()
 		socket_close(g_LiveSock)
 	g_LiveSock = 0
 	g_LiveBot = 0
+	live_answer_reset()
+}
+
+// a new answer: nothing heard yet (a clip's file half written is closed; the next line reuses its name)
+live_answer_reset()
+{
+	if (g_LiveFile)
+		fclose(g_LiveFile)
+	g_LiveFile = 0
+	g_LiveHead[0] = 0
+	g_LiveHeadLen = 0
+	g_LiveOk = false
+	g_LiveAcc = 0
+	g_LiveBits = 0
+	g_LiveBytes = 0
+	g_LiveOutN = 0
+}
+
+// the clip's bytes decoded so far, into its file
+live_flush()
+{
+	if (g_LiveFile && g_LiveOutN)
+		fwrite_blocks(g_LiveFile, g_LiveOut, g_LiveOutN, BLOCK_BYTE)
+	g_LiveOutN = 0
+}
+
+// One letter of the answer. Its head first: "OK^t" opens the clip's file (the last few names, reused), and
+// from then on each base64 letter goes into it; any other head is kept (up to LIVE_HEAD) for live_heard.
+// False: the clip can't be written, or is longer than any clip can be.
+bool:live_take(c)
+{
+	if (!g_LiveOk)
+	{
+		if (g_LiveHeadLen < LIVE_HEAD - 1)
+		{
+			g_LiveHead[g_LiveHeadLen++] = c
+			g_LiveHead[g_LiveHeadLen] = 0
+		}
+		if (g_LiveHeadLen == 3 && equal(g_LiveHead, "OK^t"))
+		{
+			formatex(g_LivePath, charsmax(g_LivePath), "%s/live", g_Dir)
+			if (!dir_exists(g_LivePath))
+				mkdir(g_LivePath)
+			formatex(g_LivePath, charsmax(g_LivePath), "%s/live/%d.lsv", g_Dir, g_LiveN++ % 8)
+			g_LiveFile = fopen(g_LivePath, "wb")
+			g_LiveOk = true
+			return g_LiveFile != 0
+		}
+		return true
+	}
+	new v
+	if (c >= 'A' && c <= 'Z') v = c - 'A'
+	else if (c >= 'a' && c <= 'z') v = c - 'a' + 26
+	else if (c >= '0' && c <= '9') v = c - '0' + 52
+	else if (c == '+') v = 62
+	else if (c == '/') v = 63
+	else return true
+	g_LiveAcc = ((g_LiveAcc << 6) | v) & 0xFFFFFF
+	g_LiveBits += 6
+	if (g_LiveBits >= 8)
+	{
+		g_LiveBits -= 8
+		if (++g_LiveBytes > LIVE_CLIP)
+			return false
+		g_LiveOut[g_LiveOutN++] = (g_LiveAcc >> g_LiveBits) & 0xFF
+		if (g_LiveOutN == sizeof g_LiveOut)
+			live_flush()
+	}
+	return true
 }
 
 // An ls-tts from before 2.0 didn't know "SAY@<ms>": the same line asked again as plain "SAY" in the time left, and
@@ -1553,7 +1659,7 @@ bool:live_plain_again()
 	if (!g_LiveSock)
 		return false
 	g_LiveSent = 0
-	g_LiveLen = 0
+	live_answer_reset()
 	if (socket_is_writable(g_LiveSock, 0))
 		g_LiveSent = max(socket_send(g_LiveSock, g_LiveReq, strlen(g_LiveReq)), 0)
 	return true
@@ -1580,7 +1686,9 @@ public task_live()
 		live_close()
 		return
 	}
-	if (get_gametime() - g_LiveAt > get_pcvar_float(g_pLiveWait))
+	// (the game's wait is for the line to be made; once its answer has begun coming, a long clip gets a moment more
+	// to arrive whole)
+	if (get_gametime() - g_LiveAt > get_pcvar_float(g_pLiveWait) + (g_LiveHeadLen ? 2.0 : 0.0))
 	{
 		live_fail()
 		return
@@ -1599,8 +1707,8 @@ public task_live()
 		g_LiveSent += sent
 		return
 	}
-	new chunk[512]
-	while (socket_is_readable(sock, 0))
+	static chunk[1024]
+	for (new reads; reads < LIVE_READS && socket_is_readable(sock, 0); reads++)
 	{
 		new got = socket_recv(sock, chunk, charsmax(chunk))
 		if (got <= 0)
@@ -1612,59 +1720,34 @@ public task_live()
 		{
 			if (chunk[i] == '^n')
 			{
-				g_LiveGot[g_LiveLen] = 0
 				live_heard()
 				return
 			}
-			if (g_LiveLen < LIVE_MAX - 1)
-				g_LiveGot[g_LiveLen++] = chunk[i]
+			if (!live_take(chunk[i]))
+			{
+				live_fail()
+				return
+			}
 		}
+		live_flush()
 	}
 }
 
 live_heard()
 {
 	new id = g_LiveBot
-	if (equal(g_LiveGot, "ERR^tbad request") && live_plain_again())
+	if (!g_LiveOk && equal(g_LiveHead, "ERR^tbad request") && live_plain_again())
 		return
-	if (!equal(g_LiveGot, "OK^t", 3) || !is_user_connected(id) || get_user_userid(id) != g_LiveUser)
+	if (!g_LiveOk || !g_LiveFile || !is_user_connected(id) || get_user_userid(id) != g_LiveUser)
 	{
 		live_fail()
 		return
 	}
-	// the clip, decoded from base64 into a file of its own (the last few, reused)
-	new path[192]
-	formatex(path, charsmax(path), "%s/live", g_Dir)
-	if (!dir_exists(path))
-		mkdir(path)
-	formatex(path, charsmax(path), "%s/live/%d.lsv", g_Dir, g_LiveN++ % 8)
-	new f = fopen(path, "wb")
-	if (!f)
-	{
-		live_fail()
-		return
-	}
-	new acc, bits, b
-	for (new i = 3; g_LiveGot[i]; i++)
-	{
-		new c = g_LiveGot[i], v
-		if (c >= 'A' && c <= 'Z') v = c - 'A'
-		else if (c >= 'a' && c <= 'z') v = c - 'a' + 26
-		else if (c >= '0' && c <= '9') v = c - '0' + 52
-		else if (c == '+') v = 62
-		else if (c == '/') v = 63
-		else continue
-		acc = (acc << 6) | v
-		bits += 6
-		if (bits >= 8)
-		{
-			bits -= 8
-			b = (acc >> bits) & 0xFF
-			fputc(f, b)
-		}
-	}
-	fclose(f)
-	if (!start(id, path))
+	// the clip's file, whole (start() plays it only when every packet its head counts is in it)
+	live_flush()
+	fclose(g_LiveFile)
+	g_LiveFile = 0
+	if (!start(id, g_LivePath))
 	{
 		live_fail()
 		return
