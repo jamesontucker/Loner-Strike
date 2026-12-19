@@ -247,7 +247,7 @@ function Controls({ st }: { st: Status }) {
         <div className="row">
           <KeyPick value={st.key} onPick={(k) => save({ key: k })} />
           {st.picked_key && st.picked_key !== st.voice_key && (
-            <button type="button" className="btn small ghost" onClick={() => save({ key: "" })}>
+            <button type="button" className="btn small quiet" onClick={() => save({ key: "" })}>
               {tx("useVoiceKey", { key: keyLabel(st.voice_key) })}
             </button>
           )}

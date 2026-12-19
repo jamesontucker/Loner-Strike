@@ -246,7 +246,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   const youLine = kind === "coach" ? t("rooms.newc.kinds.coach.name") : `${t("rooms.newc.kinds.player.name")}, ${posName(pos)}`;
   const callsLine = caller === "bot" ? t("rooms.newc.callers.bot.name") : t("rooms.newc.callers.you.name");
   const crest = mode === "take" && sel ? <Crest clan={sel} size={84} /> : mode === "build" && own.name.trim() ? <Crest clan={{ name: own.name, tag: own.tag || "?", colors: own.colors }} size={84} /> : <Crest logo={{ sh: 6, pat: 0, sym: 17, c1: "#353c2f", c2: "#353c2f", c3: "#e0e5db" }} tag="?" size={84} />;
-  const startButton = <BusyButton className="btn primary rooms-go rooms-start-btn" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />;
+  const startButton = <BusyButton className="btn primary large rooms-go rooms-start-btn" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />;
   const notReady = !paceOk ? t("rooms.newc.pickNights") : mode === "build" && !canMake ? t("rooms.newc.needName") : "";
 
   const secWhen = (n: number) => (
@@ -595,7 +595,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
       )}
       {door !== "quick" && <div className="rooms-stick">
         <span className="rooms-small"><b>{name}</b> · {t("rooms.newc.springYear", { year: startYear })} · {t(`fate.levels.${level}.name`)} · {t(`rooms.careers.badges.${pace === "realtime" ? "realtime" : "own"}`)}</span>
-        <BusyButton className="btn primary rooms-go" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />
+        <BusyButton className="btn primary large rooms-go" busy={busy} label={t("rooms.newc.startCareer")} busyLabel={t("first.starting")} disabled={!ready} onClick={go} />
       </div>}
     </div>
   );

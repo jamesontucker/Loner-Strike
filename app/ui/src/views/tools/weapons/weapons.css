@@ -215,7 +215,6 @@
 .ws :is(.ws-small) { width: 64px; }
 /* numbers and their words keep one height with buttons and selects */
 .ws :is(select, .search, .cs-numbox) { padding-block: 5px; min-height: 32px; }
-.ws .btn:not(.small) { min-height: 32px; padding-block: 4px; }
 
 /* ---- the list --------------------------------------------------------------------------------- */
 .ws .cs-list { padding: 12px; gap: 8px; }
@@ -226,7 +225,7 @@
 .ws .seg button { padding: 4px 10px; }
 .ws-vs { margin-inline-start: auto; }
 .ws-vs select { max-width: 108px; font-size: 13.5px; }
-.ws .cs-moves .btn { padding: 3px 10px; font-size: 13.5px; }
+.ws .cs-moves .btn { padding-inline: 10px; }
 .ws .cs-moves [aria-pressed="true"] { color: var(--signal); box-shadow: var(--sunken); background: var(--bg); }
 .ws-range-head > .seg { flex: none; max-width: 100%; }
 @media (max-width: 1180px) { .ws-show { overflow: visible; } }

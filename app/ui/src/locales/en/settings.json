@@ -37,7 +37,7 @@
     "title": "Overlay",
     "note": "Loner-Strike over your game: Career, bots, orders and maps without leaving it.",
     "onComputer": "The overlay's settings are on the computer running Loner-Strike.",
-    "phoneNote": "Open the overlay on your phone: turn on phone access in Use on your phone below, then scan its QR code. Phone access is {{state}}.",
+    "phoneNote": "Open the overlay on your phone: turn on phone access in Use on your phone, then scan its QR code. Phone access is {{state}}.",
     "on": "on",
     "off": "off",
     "phoneLink": "Use on your phone →",
@@ -53,8 +53,16 @@
     "keyTaken": "{{key}} already does “{{cmd}}” in your game, so it isn't used for the overlay. Pick another key."
   },
   "jump": {
-    "label": "On this page",
-    "new": "new"
+    "label": "Settings sections",
+    "new": "new",
+    "withNew": "{{part}} (new)",
+    "updateWaiting": "An update is waiting",
+    "groups": {
+      "general": "General",
+      "game": "Game",
+      "online": "Online",
+      "data": "Data & help"
+    }
   },
   "phone": {
     "title": "Use on your phone",

@@ -32,7 +32,7 @@
 .mp-tag.ok { color: var(--ok); }
 .mp-tag.bad { color: var(--bad2); }
 .mp-note { font-size: 14px; color: var(--bone-dim); line-height: 1.3; }
-.mp-go { background: var(--signal) !important; color: var(--signal-ink) !important; font-weight: 700; font-size: 18px; padding: 13px 22px; box-shadow: inset 1px 1px 0 #f4edbd, inset -1px -1px 0 #6d6532 !important; }
+.mp-go { background: var(--signal) !important; color: var(--signal-ink) !important; font-weight: 700; font-size: 17px; line-height: 22px; min-height: 44px; padding: 11px 24px; box-shadow: inset 1px 1px 0 #f4edbd, inset -1px -1px 0 #6d6532 !important; }
 .mp-go:hover:not(:disabled) { filter: brightness(1.06); }
 .mp-g2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; }
 .mp-tbl { width: 100%; border-collapse: collapse; }

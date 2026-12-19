@@ -233,7 +233,7 @@ test("Settings › Privacy: the switch and the way to Bots › Memory", async ({
   });
   await page.addInitScript(() => (localStorage.setItem("ls.section", "settings"), localStorage.setItem("ls-seen-version", "2.0.0"), localStorage.setItem("ls.navMoved", "done")));
   await page.goto("/");
-  await page.locator(".settings-jump").getByRole("button", { name: "Privacy" }).click();
+  await page.locator(".settings-nav").getByRole("button", { name: /^Privacy/ }).click();
   const box = page.locator("#settings-privacy");
   await expect(box).toContainText("Every bot's memories of you, one by one");
   await expect(box.getByRole("switch", { name: "Bots remember you" })).toHaveAttribute("aria-checked", "true");

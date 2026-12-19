@@ -4,7 +4,7 @@
 // Settings › Downloads & features.
 // LS_SHOTS=<folder>: also takes a picture of each screen, at each project's width.
 import { expect, test, type Page } from "@playwright/test";
-import { features, open, type Fake } from "./app-fakes";
+import { features, open, type Fake, settingsPart } from "./app-fakes";
 
 const CATALOG = [
   { id: "mode-zombie", name: "Zombie Plague", kind: "mode", description: "Zombie Plague 4.3 - humans hold out against an infection", bots: "great" },
@@ -175,6 +175,7 @@ test("the live lines voice model: one name and size everywhere, paused shows, Ca
   f.voices.pack.here = true;
   Object.assign(f.voices.live, { on: true, percent: 7, wait: { kind: "paused" }, state: "downloading" });
   await open(page, { section: "settings", posts, answers: { "/api/downloads": going, "/api/downloads/cancel": { items: [], percent: null, all_paused: false, wanted: [] }, "/api/downloads/resume": going, "/api/features": f, ...SETTINGS_PAGE } });
+  await settingsPart(page, "downloads");
   // the panel: the pages' name and the whole model's size, paused, with Cancel
   await page.getByRole("button", { name: /^Downloads: 1 going, 7%/ }).click();
   const panel = page.getByRole("dialog", { name: "Downloads" });
@@ -209,6 +210,7 @@ test("Settings › Downloads & features: each model, its size and how it runs he
   f.ai.choice.tiers[1].downloaded = true;
   f.voices.pack.here = true;
   const { errors } = await open(page, { section: "settings", posts, answers: { "/api/features": f, "/api/app/storage": { downloads: 312e6, pictures: 20e6, folder: "/fake" }, ...SETTINGS_PAGE } });
+  await settingsPart(page, "downloads");
   const sec = page.locator("#settings-downloads");
   await page.waitForTimeout(1500);
   expect(errors).toEqual([]);

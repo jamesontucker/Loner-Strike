@@ -139,27 +139,29 @@ export const ALL_PAGES: PageDef[] = HUBS.flatMap((h) => h.pages);
 export const MEMORY_PAGE = ALL_PAGES.find((p) => p.key === "bots:memory")!;
 export const SETTINGS_PAGE: PageDef = sec("settings", "settings");
 
-/** Settings' parts: its "On this page" chips and Jump to's Settings items (U-095). `fresh`: new in
- *  2.0, badged "new" until it's been opened (U-097); `computer`: only on the computer running
- *  Loner-Strike (not on a phone). Each part's section is settings-<id> or a ref (AppSettings.tsx). */
-export type SettingsPart = { id: string; label: () => string; fresh?: boolean; computer?: boolean };
+/** Settings' parts: the side list's items (grouped under small headings) and Jump to's Settings
+ *  items (U-095). Each part is its own view in Settings (AppSettings.tsx). `fresh`: new in 2.0,
+ *  badged "new" until it's been opened (U-097); `computer`: only on the computer running
+ *  Loner-Strike (not on a phone). Each part's section is settings-<id>. */
+export type SettingsGroup = "general" | "game" | "online" | "data";
+export const SETTINGS_GROUPS: SettingsGroup[] = ["general", "game", "online", "data"];
+export type SettingsPart = { id: string; label: () => string; group: SettingsGroup; fresh?: boolean; computer?: boolean };
 export const SETTINGS_PARTS: SettingsPart[] = [
-  { id: "updates", label: () => tr("settings:updates.title") },
-  { id: "overlay", label: () => tr("settings:overlay.title"), fresh: true },
-  { id: "phone", label: () => tr("settings:phone.title") },
-  { id: "agents", label: () => tr("agents:aiAgents"), computer: true },
-  { id: "accessibility", label: () => tr("settings:access.title"), fresh: true },
-  { id: "app", label: () => tr("settings:app.title") },
-  { id: "notifications", label: () => tr("settings:notifications.title") },
-  { id: "privacy", label: () => tr("botmemory:privacy.title"), fresh: true },
-  { id: "game", label: () => tr("settings:game.title") },
-  { id: "setup", label: () => tr("settings:setup.title") },
-  { id: "downloads", label: () => tr("downloads:page.title"), fresh: true, computer: true },
-  // (the page's later parts were missing here: Backup, Storage and Help were a long scroll away)
-  { id: "backup", label: () => tr("settings:backup.title") },
-  { id: "storage", label: () => tr("settings:storage.title") },
-  { id: "help", label: () => tr("settings:help.title") },
-  { id: "about", label: () => tr("settings:about.title") },
+  { id: "updates", group: "general", label: () => tr("settings:updates.title") },
+  { id: "app", group: "general", label: () => tr("settings:app.title") },
+  { id: "accessibility", group: "general", label: () => tr("settings:access.title"), fresh: true },
+  { id: "notifications", group: "general", label: () => tr("settings:notifications.title") },
+  { id: "game", group: "game", label: () => tr("settings:game.title") },
+  { id: "overlay", group: "game", label: () => tr("settings:overlay.title"), fresh: true },
+  { id: "setup", group: "game", label: () => tr("settings:setup.title") },
+  { id: "downloads", group: "game", label: () => tr("downloads:page.title"), fresh: true, computer: true },
+  { id: "phone", group: "online", label: () => tr("settings:phone.title") },
+  { id: "agents", group: "online", label: () => tr("agents:aiAgents"), computer: true },
+  { id: "privacy", group: "online", label: () => tr("botmemory:privacy.title"), fresh: true },
+  { id: "backup", group: "data", label: () => tr("settings:backup.title") },
+  { id: "storage", group: "data", label: () => tr("settings:storage.title") },
+  { id: "help", group: "data", label: () => tr("settings:help.title") },
+  { id: "about", group: "data", label: () => tr("settings:about.title") },
 ];
 /** The Settings parts this device has (a phone has no AI agents or downloads). */
 export const settingsParts = () => SETTINGS_PARTS.filter((p) => !p.computer || ON_THIS_COMPUTER);
@@ -192,6 +194,35 @@ export const useSettingsSeen = create<{ seen: string[]; see: (id: string) => voi
     }
   },
 }));
+// ---- Play's "New in 2.0: Career" card, once (new installs and people coming from 1.1.0) ----
+// Gone for good once dismissed or once Career has been opened; kept like Settings' "new" badges
+// and the phone's home-screen hint: a flag in localStorage (a private window shows it again).
+const HINT_KEY = "ls.careerHint";
+const readHint = () => {
+  try {
+    return localStorage.getItem(HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+export const useCareerHint = create<{ done: boolean; finish: () => void }>((set, get) => ({
+  done: readHint(),
+  finish: () => {
+    if (get().done) return;
+    set({ done: true });
+    try {
+      localStorage.setItem(HINT_KEY, "1");
+    } catch {
+      /* private window: it shows again next time */
+    }
+  },
+}));
+// opening Career any way (the sidebar, a link, Jump to, the app starting on it) counts as seen
+if (useNav.getState().section === "career") useCareerHint.getState().finish();
+useNav.subscribe((s) => {
+  if (s.section === "career") useCareerHint.getState().finish();
+});
+
 /** Opens Settings on one of its parts (Jump to), asking first about unsaved edits. */
 export const openSettingsPart = (id: string, ask: Ask | null) => openPage("settings", ask).then((ok) => ok && useNav.getState().go("settings", id));
 

@@ -19,7 +19,7 @@ import { askBeforeQuit } from "../QuitGuard"; // 1.2
 import { CareerNotifySettings } from "./notify/NotifySettings"; // 2.0: Career's notifications
 import { useBotMemory } from "./botmemory/api"; // 2.0: What bots remember (Privacy)
 import { MemorySwitch } from "./botmemory/MemorySwitch";
-import { MEMORY_PAGE, openPage, settingsParts, useSettingsSeen } from "../hubs";
+import { MEMORY_PAGE, openPage, SETTINGS_GROUPS, settingsParts, useSettingsSeen } from "../hubs";
 import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
 import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
 // AI agents (MCP): its own chunk, loaded when Settings opens
@@ -40,8 +40,15 @@ const TROUBLE: [string, Section, string | undefined, string][] = [
 ];
 // (the text sizes in ui.tsx's SCALES, in order)
 const SCALE_KEYS = ["small", "normal", "large", "larger"];
-/** "On this page" parts found by their section's id (settings-<part>) rather than a ref */
-const BY_ID = ["agents", "accessibility", "app", "privacy", "backup", "storage", "help", "about"];
+/** The Settings view open last: Settings opens on it again (macOS's System Settings does too). */
+const VIEW_KEY = "ls.settings.view";
+let lastView = (() => {
+  try {
+    return localStorage.getItem(VIEW_KEY) ?? "";
+  } catch {
+    return "";
+  }
+})();
 const PREFS = ["appPrefs"];
 const PHONE = ["appPhone"];
 const STORAGE = ["appStorage"];
@@ -89,39 +96,42 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   const [scale, setScale] = useState(savedScale);
   const cvd = useCvd();
 
-  // opened from the update dot or the menu (Updates), or a link elsewhere (Game, Setup):
-  // that section comes into view, lit up for a moment
+  // Each part is its own view, picked in the side list (or the select on a narrow window). Opened
+  // from a link elsewhere (the update dot, Jump to, "Settings › Overlay", a walkthrough): that view,
+  // its panel lit up for a moment.
+  const parts = settingsParts();
+  const [view, setView] = useState(() => (parts.some((p) => p.id === lastView) ? lastView : parts[0].id));
   const focus = useNav((s) => s.focus);
-  const updatesRef = useRef<HTMLElement>(null);
-  const gameRef = useRef<HTMLElement>(null);
-  const setupRef = useRef<HTMLElement>(null);
-  const overlayRef = useRef<HTMLElement>(null);
-  const phoneRef = useRef<HTMLElement>(null);
-  const notifyRef = useRef<HTMLElement>(null);
-  const downloadsRef = useRef<HTMLElement>(null);
   const [lit, setLit] = useState<string | null>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const show = (id: string) => {
+    lastView = id;
+    try {
+      localStorage.setItem(VIEW_KEY, id);
+    } catch {
+      /* private window: it opens on the first part next time */
+    }
+    setView(id);
+    useSettingsSeen.getState().see(id);
+  };
   useEffect(() => {
-    const ref = focus === "updates" ? updatesRef : focus === "game" ? gameRef : focus === "setup" ? setupRef : focus === "overlay" ? overlayRef : focus === "phone" ? phoneRef : focus === "notifications" ? notifyRef : focus === "downloads" ? downloadsRef : null;
-    if (!ref) return;
-    useSettingsSeen.getState().see(focus!);
+    if (!focus || !parts.some((p) => p.id === focus)) return;
     useNav.getState().clearFocus();
-    ref.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    show(focus);
     setLit(focus);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
+  // the view opened from the top, its title in sight
+  useEffect(() => {
+    const main = viewRef.current?.closest("main");
+    if (main && viewRef.current && viewRef.current.getBoundingClientRect().top < main.getBoundingClientRect().top) main.scrollTop = 0;
+  }, [view]);
   useEffect(() => {
     if (!lit) return;
     const t = setTimeout(() => setLit(null), 2000);
     return () => clearTimeout(t);
   }, [lit]);
   const litClass = (k: string) => (lit === k ? "settings-lit" : undefined);
-  // the parts with no ref of their own (AI agents is its own component): found by their id
-  useEffect(() => {
-    if (!focus || !BY_ID.includes(focus)) return;
-    useSettingsSeen.getState().see(focus);
-    useNav.getState().clearFocus();
-    document.getElementById(`settings-${focus}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
-    setLit(focus);
-  }, [focus]);
 
   type R = { ok?: boolean; error?: string; cancelled?: boolean };
   const post = <T extends R>(path: string, body: unknown = {}) => postJson<T>(path, body).catch((): T => ({ error: tr("settings:unreachable") }) as T);
@@ -250,7 +260,7 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
   };
 
   const updates = (
-    <section ref={updatesRef} className={litClass("updates")}>
+    <section id="settings-updates" className={litClass("updates")}>
       <SectionHead docs="updates" title={t("updates.title")} />
       <div className="panel settings-list">
         <div className="row between setting-line">
@@ -290,359 +300,404 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
     </section>
   );
 
-  // (a part of this page: scrolled to and lit up, as from a link elsewhere)
+  // (another part, from a link in this one: that view, lit up)
   const goPart = (part: string) => useNav.getState().go("settings", part);
-  // "On this page": the page is long; each part a click away (hubs.ts SETTINGS_PARTS, also Jump to's).
   // A part new in 2.0 is badged "new" until it's been opened (U-097).
   const seen = useSettingsSeen((s) => s.seen);
-  const parts = settingsParts().map((p) => [p.id, p.label(), !!p.fresh && !seen.includes(p.id)] as const);
+  const isNew = (id: string) => !!parts.find((p) => p.id === id)?.fresh && !seen.includes(id);
+  const groups = SETTINGS_GROUPS.map((g) => [g, parts.filter((p) => p.group === g)] as const).filter(([, l]) => l.length > 0);
+  const on = (id: string) => view === id;
   return (
-    <div className="stack narrow app-settings">
-      <nav className="settings-jump chips" aria-label={t("jump.label")}>
-        {parts.map(([id, label, isNew]) => (
-          <button key={id} type="button" className="chip" onClick={() => goPart(id)}>
-            {label}
-            {isNew && <span className="chip-new">{t("jump.new")}</span>}
-          </button>
+    <div className="app-settings settings-split">
+      <nav className="settings-nav" aria-label={t("jump.label")}>
+        {groups.map(([g, list]) => (
+          <div key={g} className="settings-nav-group" role="group" aria-labelledby={`settings-nav-${g}`}>
+            <div className="settings-nav-head" id={`settings-nav-${g}`}>{t(`jump.groups.${g}`)}</div>
+            {list.map((p) => (
+              <button key={p.id} type="button" className="settings-nav-item" data-part={p.id} aria-current={on(p.id) ? "page" : undefined} onClick={() => show(p.id)}>
+                <span className="settings-nav-label">{p.label()}</span>
+                {p.id === "updates" && app?.update && <span className="settings-nav-dot" role="img" aria-label={t("jump.updateWaiting")} />}
+                {isNew(p.id) && <span className="chip-new">{t("jump.new")}</span>}
+              </button>
+            ))}
+          </div>
         ))}
       </nav>
-      {updates}
+      {/* a narrow window: the same list as a select above the view */}
+      <div className="settings-nav-select">
+        <select value={view} onChange={(e) => show(e.target.value)} aria-label={t("jump.label")}>
+          {groups.map(([g, list]) => (
+            <optgroup key={g} label={t(`jump.groups.${g}`)}>
+              {list.map((p) => <option key={p.id} value={p.id}>{isNew(p.id) ? t("jump.withNew", { part: p.label() }) : p.label()}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </div>
+      <div className="stack settings-view" ref={viewRef}>
+        {on("updates") && updates}
 
-      <section ref={overlayRef} className={litClass("overlay")} id="settings-overlay">
-        <OverlaySettingsSection onPhone={() => goPart("phone")} />
-      </section>
+        {on("overlay") && (
+          <section className={litClass("overlay")} id="settings-overlay">
+            <OverlaySettingsSection onPhone={() => goPart("phone")} />
+          </section>
+        )}
 
-      <section ref={phoneRef} className={litClass("phone")}>
-        <SectionHead docs="phone" title={t("phone.title")} note={t("phone.note")} />
-        {ON_THIS_COMPUTER ? (
-          <div className="panel phone">
-            <div className="row between setting-line toggle">
-              <div>
-                <b>{t("phone.access")}</b>
-                <p className="muted">{t("phone.accessNote")}</p>
-                <p className="muted" data-phone-own-network>{t("phone.ownNetwork")}</p>
-              </div>
-              <Switch on={!!phone?.enabled} label={t("phone.access")} disabled={!phone || busy("app:phone")} onChange={setPhoneOn} />
-            </div>
-            {phone?.enabled && phone.qr && (
-              <div className="qr-row">
-                <img className="qr" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(phone.qr)}`} alt={t("phone.qrAlt")} />
-                <div>
-                  <p>{t("phone.scan")}</p>
-                  <p className="muted">{t("phone.orOpen")}</p>
-                  <p className="address small">{phone.address}</p>
-                  <p className="muted">{t("phone.firstVisit")}</p>
-                  {/Win/.test(navigator.platform) && <p className="muted">{t("phone.windowsPrivate")}</p>}
-                  {/Mac/.test(navigator.platform) && <p className="muted">{t("phone.macFirewall")}</p>}
+        {on("phone") && (
+          <section className={litClass("phone")} id="settings-phone">
+            <SectionHead docs="phone" title={t("phone.title")} note={t("phone.note")} />
+            {ON_THIS_COMPUTER ? (
+              <div className="panel phone">
+                <div className="row between setting-line toggle">
+                  <div>
+                    <b>{t("phone.access")}</b>
+                    <p className="muted">{t("phone.accessNote")}</p>
+                    <p className="muted" data-phone-own-network>{t("phone.ownNetwork")}</p>
+                  </div>
+                  <Switch on={!!phone?.enabled} label={t("phone.access")} disabled={!phone || busy("app:phone")} onChange={setPhoneOn} />
                 </div>
+                {phone?.enabled && phone.qr && (
+                  <div className="qr-row">
+                    <img className="qr" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(phone.qr)}`} alt={t("phone.qrAlt")} />
+                    <div>
+                      <p>{t("phone.scan")}</p>
+                      <p className="muted">{t("phone.orOpen")}</p>
+                      <p className="address small">{phone.address}</p>
+                      <p className="muted">{t("phone.firstVisit")}</p>
+                      {/Win/.test(navigator.platform) && <p className="muted">{t("phone.windowsPrivate")}</p>}
+                      {/Mac/.test(navigator.platform) && <p className="muted">{t("phone.macFirewall")}</p>}
+                    </div>
+                  </div>
+                )}
+                {phone?.error && <p className="err-text">{serverText(phone as unknown as Record<string, unknown>)}</p>}
+                {phoneQ.isError && !phone && <LoadError text={t("phone.loadFailed")} onRetry={() => phoneQ.refetch()} />}
+                <div className="row between setting-line">
+                  <div>
+                    <b>{t("phone.signOutAll")}</b>
+                    <p className="muted">{t("phone.signOutAllNote")}</p>
+                  </div>
+                  <BusyButton className="btn danger" busy={busy("app:phones:reset")} label={t("phone.signOut")} busyLabel={t("phone.signingOut")} onClick={resetPhones} />
+                </div>
+              </div>
+            ) : (
+              <div className="panel phone">
+                <p><b>{t("phone.connected")}</b></p>
+                <p className="muted">{t("phone.connectedNote")}</p>
               </div>
             )}
-            {phone?.error && <p className="err-text">{serverText(phone as unknown as Record<string, unknown>)}</p>}
-            {phoneQ.isError && !phone && <LoadError text={t("phone.loadFailed")} onRetry={() => phoneQ.refetch()} />}
-            <div className="row between setting-line">
-              <div>
-                <b>{t("phone.signOutAll")}</b>
-                <p className="muted">{t("phone.signOutAllNote")}</p>
-              </div>
-              <BusyButton className="btn danger" busy={busy("app:phones:reset")} label={t("phone.signOut")} busyLabel={t("phone.signingOut")} onClick={resetPhones} />
-            </div>
-          </div>
-        ) : (
-          <div className="panel phone">
-            <p><b>{t("phone.connected")}</b></p>
-            <p className="muted">{t("phone.connectedNote")}</p>
-          </div>
+          </section>
         )}
-      </section>
 
-      {ON_THIS_COMPUTER && <Suspense fallback={null}><AgentSettings lit={lit === "agents"} /></Suspense>}
+        {ON_THIS_COMPUTER && on("agents") && <Suspense fallback={null}><AgentSettings lit={lit === "agents"} /></Suspense>}
 
-      {/* Accessibility: text size (this device) and color vision (the app's preference) */}
-      <section id="settings-accessibility" className={litClass("accessibility")}>
-        <SectionHead title={t("access.title")} />
-        <div className="panel settings-list">
-          <div className="row between setting-line">
-            <div>
-              <b>{t("app.textSize")}</b>
-              <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
-            </div>
-            <div className="seg" role="group" aria-label={t("app.textSize")}>
-              {SCALES.map(([label, v], i) => (
-                <button key={label} aria-pressed={scale === v} onClick={() => { applyScale(v); setScale(v); }}>{SCALE_KEYS[i] ? t(`common:scale.${SCALE_KEYS[i]}`) : label}</button>
-              ))}
-            </div>
-          </div>
-          <ColorVision mode={cvd} saving={busy("app:pref:color_vision")} onPick={(m) => {
-            const was = cvd;
-            applyCvd(m);
-            void run("app:pref:color_vision", async () => {
-              const r = await post<Prefs & R>("/api/app/prefs", { color_vision: m });
-              if (r.error) {
-                applyCvd(was);
-                return toast(serverText(r), true);
-              }
-              queryClient.setQueryData(PREFS, r);
-            }, t("access.saving"));
-          }} />
-        </div>
-      </section>
-
-      <section id="settings-app" className={litClass("app")}>
-        <SectionHead title={t("app.title")} />
-        <div className="panel settings-list">
-          {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
-          <div className="row between setting-line">
-            <div>
-              <b>{t("app.language")}</b> <DocsLink to="language" what={t("app.language")} />
-              <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
-              {!isPseudo(lang) && !gameDraws(LANGUAGES[lang]) && <p className="muted">{t("app.gameStaysEnglish")}</p>}
-            </div>
-            <LanguagePicker />
-          </div>
-          {ON_THIS_COMPUTER && <DeckSetting />}
-        </div>
-      </section>
-
-      <section ref={notifyRef} className={litClass("notifications")} id="settings-notifications">
-        <SectionHead docs="notifications" title={t("notifications.title")} note={t("notifications.note")} />
-        <div className="panel settings-list">
-          <div className="row between setting-line toggle">
-            <div>
-              <b>{t("notifications.joins")}</b>
-              <p className="muted">{t("notifications.joinsNote")}</p>
-            </div>
-            <Switch on={!!prefs?.notify_joins} label={t("notifications.joinsLabel")} disabled={!prefs || busy("app:pref:notify_joins")} onChange={(v) => setPref({ notify_joins: v })} />
-          </div>
-        </div>
-        {/* Career's (2.0): its own part, so Settings' sections can show it alone */}
-        <CareerNotifySettings />
-      </section>
-
-      {/* 2.0: what bots remember about you (on by default, public servers too): the switch, and the page */}
-      <PrivacySection className={litClass("privacy")} />
-
-      <section ref={gameRef} className={litClass("game")}>
-        <SectionHead title={t("game.title")} />
-        <div className="panel">
-          {app?.game ? (
-            <>
-              <p className="big">{gameTitle(app.game.id)}</p>
-              <p className="muted mono">{app.game.dir}</p>
-            </>
-          ) : (
-            <p>{t("game.notFound")}</p>
-          )}
-          {scan && ON_THIS_COMPUTER && (
-            <div className="row" style={{ marginTop: 12 }}>
-              {scan.installs.flatMap((i) =>
-                i.games
-                  .filter((g) => !(app?.game && app.game.id === g.id && app.game.dir.startsWith(i.hl)))
-                  .map((g) => (
-                    <BusyButton
-                      key={i.hl + g.id}
-                      busy={busy(`app:game:${i.hl}:${g.id}`)}
-                      disabled={switching}
-                      label={g.installed ? t("game.switchTo", { game: gameTitle(g.id) }) : t("game.switchToNotSetUp", { game: gameTitle(g.id) })}
-                      busyLabel={t("game.switching")}
-                      onClick={() => switchGame(i.hl, g.id)}
-                    />
-                  )),
-              )}
-            </div>
-          )}
-          {!ON_THIS_COMPUTER && <p className="muted small-note">{t("game.switchOnComputer")}</p>}
-          {!!prefs?.game_folders.length && <p className="muted small-note folders-label">{t("game.folders")}</p>}
-          {!!prefs?.game_folders.length && (
-            <ul className="folders">
-              {prefs.game_folders.map((d) => (
-                <li key={d}>
-                  <span className="mono small">{d}</span>
-                  {ON_THIS_COMPUTER && <BusyButton className="btn small" busy={busy(`app:folder:remove:${d}`)} label={t("game.forget")} busyLabel={t("game.forgetting")} onClick={() => removeFolder(d)} />}
-                </li>
-              ))}
-            </ul>
-          )}
-          {ON_THIS_COMPUTER && (
-            <p className="muted small-note">
-              <Trans t={t} k="game.notFoundAsk" components={{ pick: <BusyButton className="link inline" busy={busy("app:folder:add")} label={t("game.pickFolder")} busyLabel={t("game.choosing")} onClick={addFolder} /> }} />
-              <Info text={t("game.pickInfo")} />
-            </p>
-          )}
-        </div>
-      </section>
-
-      {ON_THIS_COMPUTER && serversDir.data && (
-        <section>
-          <SectionHead title={t("serversDir.title")} note={t("serversDir.note")} />
-          <div className="panel stack-tight">
-            <p className="mono small">{serversDir.data.dir || serversDir.data.default || t("serversDir.unknown")}</p>
-            <div className="row">
-              <BusyButton className="btn" busy={busy("app:servers-dir")} disabled={dirBusy} label={t("serversDir.change")} busyLabel={t("game.choosing")} onClick={() => pickServersDir()} />
-              {serversDir.data.dir && <BusyButton className="btn" busy={busy("app:servers-dir:reset")} disabled={dirBusy} label={t("serversDir.usual")} busyLabel={t("serversDir.saving")} onClick={() => pickServersDir(true)} />}
-              <Info text={serversDir.data.mac ? t("serversDir.infoMac") : t("serversDir.info")} />
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section ref={setupRef} className={litClass("setup")}>
-        <SectionHead title={t("setup.title")} note={t("setup.note")} />
-        <div className="panel row between">
-          <p className="muted">{t("setup.backedUp")}</p>
-          {ON_THIS_COMPUTER ? (
-            <div className="row">
-              <button className="btn primary" onClick={openSetup}>{t("setup.runFull")}</button>
-              <Info text={t("setup.runFullInfo")} />
-              {/* for working on the intro (music, sounds): only in a development build */}
-              {import.meta.env.DEV && <button className="btn" onClick={() => useNav.getState().setSetupOpen(true, true)}>{t("setup.watchIntro")}</button>}
-              {app?.game && scan && (
-                <BusyButton className="btn danger" busy={busy("app:uninstall")} label={t("setup.removeFrom", { game: gameTitle(app.game.id) })} busyLabel={t("setup.removing")} onClick={removeAll} />
-              )}
-              {scan && <button className="btn danger" onClick={() => setNuke(true)}>{t("setup.removeEverything")}</button>}
-            </div>
-          ) : (
-            <p className="muted">{ON_COMPUTER_ONLY}</p>
-          )}
-        </div>
-      </section>
-
-      {ON_THIS_COMPUTER && (
-        <section ref={downloadsRef} className={litClass("downloads")} id="settings-downloads">
-          <DownloadsSection
-            kept={
+        {/* Accessibility: text size (this device) and color vision (the app's preference) */}
+        {on("accessibility") && (
+          <section id="settings-accessibility" className={litClass("accessibility")}>
+            <SectionHead title={t("access.title")} />
+            <div className="panel settings-list">
               <div className="row between setting-line">
                 <div>
-                  <b>{tr("downloads:page.kept")}</b> <Size n={storage?.downloads} />
-                  <p className="muted">{tr("downloads:page.keptNote")}</p>
+                  <b>{t("app.textSize")}</b>
+                  <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
                 </div>
-                {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("downloads")} />}
+                <div className="seg" role="group" aria-label={t("app.textSize")}>
+                  {SCALES.map(([label, v], i) => (
+                    <button key={label} aria-pressed={scale === v} onClick={() => { applyScale(v); setScale(v); }}>{SCALE_KEYS[i] ? t(`common:scale.${SCALE_KEYS[i]}`) : label}</button>
+                  ))}
+                </div>
               </div>
-            }
-          />
-        </section>
-      )}
-
-      <section id="settings-backup" className={litClass("backup")}>
-        <SectionHead title={t("backup.title")} note={t("backup.note")} />
-        {ON_THIS_COMPUTER ? (
-          <div className="panel settings-list">
-            <div className="row between setting-line">
-              <div>
-                <b>{t("backup.toFile")}</b>
-                <p className="muted">{ownGame ? t("backup.passwords") : t("noGameToBackUp")}</p>
-              </div>
-              <div className="row nowrap">
-                <button className="btn primary" onClick={() => setBackup("backup")}>{t("backup.everything")}</button>
-                <button className="btn" disabled={!ownGame} onClick={() => setBackup("game")}>{t("backup.justGame")}</button>
-              </div>
+              <ColorVision mode={cvd} saving={busy("app:pref:color_vision")} onPick={(m) => {
+                const was = cvd;
+                applyCvd(m);
+                void run("app:pref:color_vision", async () => {
+                  const r = await post<Prefs & R>("/api/app/prefs", { color_vision: m });
+                  if (r.error) {
+                    applyCvd(was);
+                    return toast(serverText(r), true);
+                  }
+                  queryClient.setQueryData(PREFS, r);
+                }, t("access.saving"));
+              }} />
             </div>
-            <div className="row between setting-line">
-              <div>
-                <b>{t("backup.restore")}</b>
-                <p className="muted">{t("backup.restoreNote")}</p>
-              </div>
-              <button className="btn" onClick={() => setBackup("restore")}>{t("backup.restore")}</button>
-            </div>
-            <DailyBackups on={prefs?.auto_backups !== false} busy={busy("app:pref:auto_backups")} disabled={!prefs} onChange={(v) => setPref({ auto_backups: v })} />
-          </div>
-        ) : (
-          <p className="muted">{ON_COMPUTER_ONLY}</p>
+          </section>
         )}
-        {backup === "backup" && <BackupSheet onClose={() => setBackup(null)} />}
-        {backup === "game" && ownGame && <BackupSheet only={[`local:${ownGame}`]} onClose={() => setBackup(null)} />}
-        {backup === "restore" && <RestoreAll onClose={() => setBackup(null)} onChanged={reloadApp} />}
-      </section>
 
-      {ON_THIS_COMPUTER && <Suspense fallback={null}><BackupsDefaults /></Suspense>}
-
-      <section id="settings-storage" className={litClass("storage")}>
-        <SectionHead title={t("storage.title")} />
-        <div className="panel settings-list">
-          {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
-          <div className="row between setting-line">
-            <div>
-              <b>{t("storage.pictures")}</b> <Size n={storage?.pictures} />
-              <p className="muted">{t("storage.picturesNote")}</p>
-            </div>
-            {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:pictures")} disabled={!storage?.pictures} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("pictures")} />}
-          </div>
-          {ON_THIS_COMPUTER && (
-            <div className="row between setting-line">
-              <div>
-                <b>{t("storage.folder")}</b>
-                {storage ? <p className="muted mono small">{storage.folder}</p> : <span className="size-skeleton wide" aria-hidden="true" />}
+        {on("app") && (
+          <section id="settings-app" className={litClass("app")}>
+            <SectionHead title={t("app.title")} />
+            <div className="panel settings-list">
+              {prefsQ.isError && !prefs && <LoadError text={t("app.loadFailed")} onRetry={() => prefsQ.refetch()} />}
+              <div className="row between setting-line">
+                <div>
+                  <b>{t("app.language")}</b> <DocsLink to="language" what={t("app.language")} />
+                  <p className="muted">{ON_THIS_COMPUTER ? t("app.thisComputer") : t("app.thisPhone")}</p>
+                  {!isPseudo(lang) && !gameDraws(LANGUAGES[lang]) && <p className="muted">{t("app.gameStaysEnglish")}</p>}
+                </div>
+                <LanguagePicker />
               </div>
-              <BusyButton busy={busy("app:open-folder")} label={navigator.platform.startsWith("Mac") ? t("storage.showFinder") : navigator.platform.startsWith("Win") ? t("storage.showExplorer") : t("storage.showFolder")} busyLabel={t("storage.opening")} onClick={openFolder} />
+              {ON_THIS_COMPUTER && <DeckSetting />}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
+        )}
 
-      <section id="settings-help" className={litClass("help")}>
-        <SectionHead title={t("help.title")} />
-        {/* one list, like Storage's: diagnostics, then troubleshooting by symptom (where to fix it,
-            and the docs on it) */}
-        <div className="panel settings-list">
-          <div className="row between setting-line">
-            <div>
-              <b>{t("help.diagnostics")}</b>
-              <p className="muted">{t("help.diagnosticsNote")}</p>
+        {on("notifications") && (
+          <section className={litClass("notifications")} id="settings-notifications">
+            <SectionHead docs="notifications" title={t("notifications.title")} note={t("notifications.note")} />
+            <div className="panel settings-list">
+              <div className="row between setting-line toggle">
+                <div>
+                  <b>{t("notifications.joins")}</b>
+                  <p className="muted">{t("notifications.joinsNote")}</p>
+                </div>
+                <Switch on={!!prefs?.notify_joins} label={t("notifications.joinsLabel")} disabled={!prefs || busy("app:pref:notify_joins")} onChange={(v) => setPref({ notify_joins: v })} />
+              </div>
             </div>
-            <div className="row">
-              <BusyButton busy={busy("app:diagnostics")} label={t("help.copy")} busyLabel={t("help.collecting")} onClick={copyDiagnostics} />
-              <a className="btn" href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("help.docs")}</a>
-              <a className="btn" href="https://github.com/jamesontucker/Loner-Strike/issues" target="_blank" rel="noreferrer">{t("help.report")}</a>
+            {/* Career's (2.0): its own part, so Settings' sections can show it alone */}
+            <CareerNotifySettings />
+          </section>
+        )}
+
+        {/* 2.0: what bots remember about you (on by default, public servers too): the switch, and the page */}
+        {on("privacy") && <PrivacySection className={litClass("privacy")} />}
+
+        {on("game") && (
+          <>
+            <section className={litClass("game")} id="settings-game">
+              <SectionHead title={t("game.title")} />
+              <div className="panel">
+                {app?.game ? (
+                  <>
+                    <p className="big">{gameTitle(app.game.id)}</p>
+                    <p className="muted mono">{app.game.dir}</p>
+                  </>
+                ) : (
+                  <p>{t("game.notFound")}</p>
+                )}
+                {scan && ON_THIS_COMPUTER && (
+                  <div className="row" style={{ marginTop: 12 }}>
+                    {scan.installs.flatMap((i) =>
+                      i.games
+                        .filter((g) => !(app?.game && app.game.id === g.id && app.game.dir.startsWith(i.hl)))
+                        .map((g) => (
+                          <BusyButton
+                            key={i.hl + g.id}
+                            busy={busy(`app:game:${i.hl}:${g.id}`)}
+                            disabled={switching}
+                            label={g.installed ? t("game.switchTo", { game: gameTitle(g.id) }) : t("game.switchToNotSetUp", { game: gameTitle(g.id) })}
+                            busyLabel={t("game.switching")}
+                            onClick={() => switchGame(i.hl, g.id)}
+                          />
+                        )),
+                    )}
+                  </div>
+                )}
+                {!ON_THIS_COMPUTER && <p className="muted small-note">{t("game.switchOnComputer")}</p>}
+                {!!prefs?.game_folders.length && <p className="muted small-note folders-label">{t("game.folders")}</p>}
+                {!!prefs?.game_folders.length && (
+                  <ul className="folders">
+                    {prefs.game_folders.map((d) => (
+                      <li key={d}>
+                        <span className="mono small">{d}</span>
+                        {ON_THIS_COMPUTER && <BusyButton className="btn small" busy={busy(`app:folder:remove:${d}`)} label={t("game.forget")} busyLabel={t("game.forgetting")} onClick={() => removeFolder(d)} />}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {ON_THIS_COMPUTER && (
+                  <p className="muted small-note">
+                    <Trans t={t} k="game.notFoundAsk" components={{ pick: <BusyButton className="link inline" busy={busy("app:folder:add")} label={t("game.pickFolder")} busyLabel={t("game.choosing")} onClick={addFolder} /> }} />
+                    <Info text={t("game.pickInfo")} />
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {ON_THIS_COMPUTER && serversDir.data && (
+              <section>
+                <SectionHead title={t("serversDir.title")} note={t("serversDir.note")} />
+                <div className="panel stack-tight">
+                  <p className="mono small">{serversDir.data.dir || serversDir.data.default || t("serversDir.unknown")}</p>
+                  <div className="row">
+                    <BusyButton className="btn" busy={busy("app:servers-dir")} disabled={dirBusy} label={t("serversDir.change")} busyLabel={t("game.choosing")} onClick={() => pickServersDir()} />
+                    {serversDir.data.dir && <BusyButton className="btn" busy={busy("app:servers-dir:reset")} disabled={dirBusy} label={t("serversDir.usual")} busyLabel={t("serversDir.saving")} onClick={() => pickServersDir(true)} />}
+                    <Info text={serversDir.data.mac ? t("serversDir.infoMac") : t("serversDir.info")} />
+                  </div>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {on("setup") && (
+          <section className={litClass("setup")} id="settings-setup">
+            <SectionHead title={t("setup.title")} note={t("setup.note")} />
+            <div className="panel row between">
+              <p className="muted">{t("setup.backedUp")}</p>
+              {ON_THIS_COMPUTER ? (
+                <div className="row">
+                  <button className="btn primary" onClick={openSetup}>{t("setup.runFull")}</button>
+                  <Info text={t("setup.runFullInfo")} />
+                  {/* for working on the intro (music, sounds): only in a development build */}
+                  {import.meta.env.DEV && <button className="btn" onClick={() => useNav.getState().setSetupOpen(true, true)}>{t("setup.watchIntro")}</button>}
+                  {app?.game && scan && (
+                    <BusyButton className="btn danger" busy={busy("app:uninstall")} label={t("setup.removeFrom", { game: gameTitle(app.game.id) })} busyLabel={t("setup.removing")} onClick={removeAll} />
+                  )}
+                  {scan && <button className="btn danger" onClick={() => setNuke(true)}>{t("setup.removeEverything")}</button>}
+                </div>
+              ) : (
+                <p className="muted">{ON_COMPUTER_ONLY}</p>
+              )}
             </div>
-          </div>
-          {TROUBLE.map(([what, section, focus, doc]) => (
-            <div key={doc} className="row between setting-line">
-              <b>{t(`trouble.${what}`)}</b>
+          </section>
+        )}
+
+        {ON_THIS_COMPUTER && on("downloads") && (
+          <section className={litClass("downloads")} id="settings-downloads">
+              <DownloadsSection
+                kept={
+                  <div className="row between setting-line">
+                    <div>
+                      <b>{tr("downloads:page.kept")}</b> <Size n={storage?.downloads} />
+                      <p className="muted">{tr("downloads:page.keptNote")}</p>
+                    </div>
+                    {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:downloads")} disabled={!storage?.downloads} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("downloads")} />}
+                  </div>
+                }
+              />
+          </section>
+        )}
+
+        {on("backup") && (
+          <>
+            <section id="settings-backup" className={litClass("backup")}>
+              <SectionHead title={t("backup.title")} note={t("backup.note")} />
+              {ON_THIS_COMPUTER ? (
+                <div className="panel settings-list">
+                  <div className="row between setting-line">
+                    <div>
+                      <b>{t("backup.toFile")}</b>
+                      <p className="muted">{ownGame ? t("backup.passwords") : t("noGameToBackUp")}</p>
+                    </div>
+                    <div className="row nowrap">
+                      <button className="btn primary" onClick={() => setBackup("backup")}>{t("backup.everything")}</button>
+                      <button className="btn" disabled={!ownGame} onClick={() => setBackup("game")}>{t("backup.justGame")}</button>
+                    </div>
+                  </div>
+                  <div className="row between setting-line">
+                    <div>
+                      <b>{t("backup.restore")}</b>
+                      <p className="muted">{t("backup.restoreNote")}</p>
+                    </div>
+                    <button className="btn" onClick={() => setBackup("restore")}>{t("backup.restore")}</button>
+                  </div>
+                  <DailyBackups on={prefs?.auto_backups !== false} busy={busy("app:pref:auto_backups")} disabled={!prefs} onChange={(v) => setPref({ auto_backups: v })} />
+                </div>
+              ) : (
+                <p className="muted">{ON_COMPUTER_ONLY}</p>
+              )}
+              {backup === "backup" && <BackupSheet onClose={() => setBackup(null)} />}
+              {backup === "game" && ownGame && <BackupSheet only={[`local:${ownGame}`]} onClose={() => setBackup(null)} />}
+              {backup === "restore" && <RestoreAll onClose={() => setBackup(null)} onChanged={reloadApp} />}
+            </section>
+
+            {ON_THIS_COMPUTER && <Suspense fallback={null}><BackupsDefaults /></Suspense>}
+          </>
+        )}
+
+        {on("storage") && (
+          <section id="settings-storage" className={litClass("storage")}>
+            <SectionHead title={t("storage.title")} />
+            <div className="panel settings-list">
+              {storageQ.isError && !storage && <LoadError text={t("storage.loadFailed")} onRetry={() => storageQ.refetch()} />}
+              <div className="row between setting-line">
+                <div>
+                  <b>{t("storage.pictures")}</b> <Size n={storage?.pictures} />
+                  <p className="muted">{t("storage.picturesNote")}</p>
+                </div>
+                {ON_THIS_COMPUTER && <BusyButton busy={busy("app:clear:pictures")} disabled={!storage?.pictures} label={t("storage.clear")} busyLabel={t("storage.clearing")} onClick={() => clear("pictures")} />}
+              </div>
+              {ON_THIS_COMPUTER && (
+                <div className="row between setting-line">
+                  <div>
+                    <b>{t("storage.folder")}</b>
+                    {storage ? <p className="muted mono small">{storage.folder}</p> : <span className="size-skeleton wide" aria-hidden="true" />}
+                  </div>
+                  <BusyButton busy={busy("app:open-folder")} label={navigator.platform.startsWith("Mac") ? t("storage.showFinder") : navigator.platform.startsWith("Win") ? t("storage.showExplorer") : t("storage.showFolder")} busyLabel={t("storage.opening")} onClick={openFolder} />
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {on("help") && (
+          <section id="settings-help" className={litClass("help")}>
+            <SectionHead title={t("help.title")} />
+            {/* one list, like Storage's: diagnostics, then troubleshooting by symptom (where to fix it,
+                and the docs on it) */}
+            <div className="panel settings-list">
+              <div className="row between setting-line">
+                <div>
+                  <b>{t("help.diagnostics")}</b>
+                  <p className="muted">{t("help.diagnosticsNote")}</p>
+                </div>
+                <div className="row">
+                  <BusyButton busy={busy("app:diagnostics")} label={t("help.copy")} busyLabel={t("help.collecting")} onClick={copyDiagnostics} />
+                  <a className="btn" href="https://lonerstrike.com/docs" target="_blank" rel="noreferrer">{t("help.docs")}</a>
+                  <a className="btn" href="https://github.com/jamesontucker/Loner-Strike/issues" target="_blank" rel="noreferrer">{t("help.report")}</a>
+                </div>
+              </div>
+              {TROUBLE.map(([what, section, focus, doc]) => (
+                <div key={doc} className="row between setting-line">
+                  <b>{t(`trouble.${what}`)}</b>
+                  <div className="row">
+                    <button className="btn" onClick={() => useNav.getState().go(section, focus)}>{t(`trouble.${what}Fix`)}</button>
+                    <a className="btn" href={`https://lonerstrike.com/docs#${doc}`} target="_blank" rel="noreferrer">{t("help.docs")}</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+
+        {nuke && scan && <RemoveEverything scan={scan} onClose={() => setNuke(false)} />}
+
+        {diag !== null && (
+          <Sheet label={t("help.diagTitle")} onClose={() => setDiag(null)}>
+            <div className="sheet-body">
+              <h2>{t("help.diagTitle")}</h2>
+              <p className="muted">{t("help.diagNote")}</p>
+              <textarea className="invite code" readOnly value={diag} aria-label={t("help.diagTitle")} />
               <div className="row">
-                <button className="btn" onClick={() => useNav.getState().go(section, focus)}>{t(`trouble.${what}Fix`)}</button>
-                <a className="btn" href={`https://lonerstrike.com/docs#${doc}`} target="_blank" rel="noreferrer">{t("help.docs")}</a>
+                <button className="btn primary" onClick={async () => {
+                  const ok = await copyText(diag);
+                  toast(ok ? t("help.copied") : t("help.copyFailed"), !ok);
+                }}>{t("help.copy")}</button>
+                <button className="btn" onClick={() => setDiag(null)}>{t("help.close")}</button>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </Sheet>
+        )}
 
-
-      {nuke && scan && <RemoveEverything scan={scan} onClose={() => setNuke(false)} />}
-
-      {diag !== null && (
-        <Sheet label={t("help.diagTitle")} onClose={() => setDiag(null)}>
-          <div className="sheet-body">
-            <h2>{t("help.diagTitle")}</h2>
-            <p className="muted">{t("help.diagNote")}</p>
-            <textarea className="invite code" readOnly value={diag} aria-label={t("help.diagTitle")} />
-            <div className="row">
-              <button className="btn primary" onClick={async () => {
-                const ok = await copyText(diag);
-                toast(ok ? t("help.copied") : t("help.copyFailed"), !ok);
-              }}>{t("help.copy")}</button>
-              <button className="btn" onClick={() => setDiag(null)}>{t("help.close")}</button>
-            </div>
-          </div>
-        </Sheet>
-      )}
-
-      <section id="settings-about" className={litClass("about")}>
-        <SectionHead title={t("about.title")} />
-        <p className="muted">
-          <Trans
-            t={t}
-            k="about.text"
-            components={{
-              site: <a href="https://lonerstrike.com" target="_blank" rel="noreferrer" />,
-              discord: <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer" />,
-              github: <a href="https://github.com/jamesontucker/Loner-Strike" target="_blank" rel="noreferrer" />,
-              maker: <a href="https://nanoshrine.com" target="_blank" rel="noreferrer" />,
-              terms: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" />,
-              privacy: <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer" />,
-            }}
-          />
-        </p>
-      </section>
+        {on("about") && (
+          <section id="settings-about" className={litClass("about")}>
+            <SectionHead title={t("about.title")} />
+            <p className="muted">
+              <Trans
+                t={t}
+                k="about.text"
+                components={{
+                  site: <a href="https://lonerstrike.com" target="_blank" rel="noreferrer" />,
+                  discord: <a href="https://discord.gg/K9eBHVVwZE" target="_blank" rel="noreferrer" />,
+                  github: <a href="https://github.com/jamesontucker/Loner-Strike" target="_blank" rel="noreferrer" />,
+                  maker: <a href="https://nanoshrine.com" target="_blank" rel="noreferrer" />,
+                  terms: <a href="https://lonerstrike.com/terms" target="_blank" rel="noreferrer" />,
+                  privacy: <a href="https://lonerstrike.com/privacy" target="_blank" rel="noreferrer" />,
+                }}
+              />
+            </p>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
@@ -709,36 +764,36 @@ function RemoveEverything({ scan, onClose }: { scan: Scan; onClose: () => void }
         <h2>{t("nuke.title")}</h2>
         {left ? (
           <>
-            <p>{t("nuke.left")}</p>
-            <ul className="plain-list mono small">
-              {left.map((f) => <li key={f}>{f}</li>)}
-            </ul>
-            <p className="muted">{mac ? t("nuke.thenTrash") : navigator.platform.startsWith("Win") ? t("nuke.thenWindows") : t("nuke.thenLinux")}</p>
-            <div className="row">
-              <BusyButton className="btn primary" busy={busy("app:quit")} label={t("nuke.quit")} busyLabel={t("nuke.quitting")} onClick={quit} />
-            </div>
+              <p>{t("nuke.left")}</p>
+              <ul className="plain-list mono small">
+                {left.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              <p className="muted">{mac ? t("nuke.thenTrash") : navigator.platform.startsWith("Win") ? t("nuke.thenWindows") : t("nuke.thenLinux")}</p>
+              <div className="row">
+                <BusyButton className="btn primary" busy={busy("app:quit")} label={t("nuke.quit")} busyLabel={t("nuke.quitting")} onClick={quit} />
+              </div>
           </>
         ) : (
           <>
-            <p>{t("nuke.intro")}</p>
-            <ul className="plain-list">
-              {games.length > 0 && <li>{t("nuke.games", { games: list(games.map((g) => gameTitle(g.id))) })}</li>}
-              {here.length > 0 && <li>{t("nuke.servers", { servers: list(here.map((s) => s.name)) })}</li>}
-              <li>{t("nuke.data")}</li>
-            </ul>
-            <p className="muted">{mac ? t("nuke.afterMac") : navigator.platform.startsWith("Win") ? t("nuke.afterWindows") : t("nuke.thenLinux")}</p>
-            {away.length > 0 && (
-              <p className="muted">{t("nuke.away", { servers: list(away.map((s) => s.name)) })}</p>
-            )}
-            <label className="check-row">
-              <input type="checkbox" checked={sure} disabled={working} onChange={(e) => setSure(e.target.checked)} />
-              <span>{t("nuke.sure")}</span>
-            </label>
-            {step && <p className="muted" role="status">{step}</p>}
-            <div className="row">
-              <BusyButton className="btn danger" busy={working} disabled={!sure} label={t("nuke.title")} busyLabel={t("setup.removing")} onClick={go} />
-              <button className="btn" disabled={working} onClick={onClose}>{t("nuke.cancel")}</button>
-            </div>
+              <p>{t("nuke.intro")}</p>
+              <ul className="plain-list">
+                {games.length > 0 && <li>{t("nuke.games", { games: list(games.map((g) => gameTitle(g.id))) })}</li>}
+                {here.length > 0 && <li>{t("nuke.servers", { servers: list(here.map((s) => s.name)) })}</li>}
+                <li>{t("nuke.data")}</li>
+              </ul>
+              <p className="muted">{mac ? t("nuke.afterMac") : navigator.platform.startsWith("Win") ? t("nuke.afterWindows") : t("nuke.thenLinux")}</p>
+              {away.length > 0 && (
+                <p className="muted">{t("nuke.away", { servers: list(away.map((s) => s.name)) })}</p>
+              )}
+              <label className="check-row">
+                <input type="checkbox" checked={sure} disabled={working} onChange={(e) => setSure(e.target.checked)} />
+                <span>{t("nuke.sure")}</span>
+              </label>
+              {step && <p className="muted" role="status">{step}</p>}
+              <div className="row">
+                <BusyButton className="btn danger" busy={working} disabled={!sure} label={t("nuke.title")} busyLabel={t("setup.removing")} onClick={go} />
+                <button className="btn" disabled={working} onClick={onClose}>{t("nuke.cancel")}</button>
+              </div>
           </>
         )}
       </div>

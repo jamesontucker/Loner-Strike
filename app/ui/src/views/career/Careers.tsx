@@ -77,7 +77,7 @@ export default function Careers({ list, current, view, open, create, quick, star
               <NoGameHelp className="no-game-help rooms-nogame" title={t("rooms.noGame.title")} need={t("rooms.noGame.need")} compact />
             ) : (
               <div className="rooms-first-go">
-                <button type="button" className="btn primary rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
+                <button type="button" className="btn primary large rooms-xl" disabled={!!starting} onClick={create}>{t("rooms.careers.startFirst")}</button>
                 {/* (careerux: New career opens on Quick start, which shows what you get before you start) */}
               </div>
             )}
@@ -111,7 +111,7 @@ export default function Careers({ list, current, view, open, create, quick, star
         <div className="rooms-row">
           <FilePick label={t("rooms.careers.import")} accept=".lscareer,.json" disabled={importing} onText={importCareer} />
           {/* (Continue is the page's one main button; New career is the second way) */}
-          <BusyButton className="btn rooms-go" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
+          <BusyButton className="btn" busy={importing} label={t("rooms.careers.newCareer")} busyLabel={t("first.starting")} onClick={create} />
         </div>
       </header>
       {/* the phone: the computer's Career notifications and the next nights */}
@@ -218,7 +218,7 @@ function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summar
         <UpNext s={s} />
       </div>
       <div className="rooms-hact">
-        <button type="button" className="btn primary rooms-xl" onClick={() => open(s.id)}>{t("rooms.careers.continue")}</button>
+        <button type="button" className="btn primary large rooms-xl" onClick={() => open(s.id)}>{t("rooms.careers.continue")}</button>
         <dl className="rooms-mini">
           <div><dt>{t("rooms.careers.record")}</dt><dd>{recordLine(s, t)}</dd></div>
           <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>

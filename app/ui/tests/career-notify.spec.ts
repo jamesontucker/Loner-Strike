@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, shot } from "./app-fakes";
+import { open, shot, settingsPart } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -83,6 +83,7 @@ const sw = (page: Page, name: string) => part(page).getByRole("switch", { name, 
 test("Settings › Notifications: Career's switches follow the preset, each can be switched, and they save", async ({ page }) => {
   const f = notifyFake();
   const { errors } = await open(page, { section: "settings", handle: f.handle, slow: { "/api/app/notifications/test": 600 } });
+  await settingsPart(page, "notifications");
   await expect(part(page).getByRole("heading", { name: "Career", level: 3 })).toBeVisible();
   // Standard is quiet: match nights, what needs an answer, a simulated night finished, the World Finals
   await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
@@ -146,6 +147,7 @@ test("Settings › Notifications at phone width, and Focused's defaults", async 
   await page.setViewportSize({ width: 440, height: 900 });
   const f = notifyFake({ preset: "focused" });
   await open(page, { section: "settings", handle: f.handle });
+  await settingsPart(page, "notifications");
   await expect(sw(page, "Match nights")).toHaveAttribute("aria-checked", "true");
   await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "Scrim requests")).toHaveAttribute("aria-checked", "false");
@@ -160,12 +162,14 @@ test("Settings › Notifications at phone width, and Focused's defaults", async 
 test("macOS: asks for permission when it hasn't, and points to System Settings when denied", async ({ page }) => {
   const f = notifyFake({ platform: "macos", permission: "notAsked" });
   await open(page, { section: "settings", handle: f.handle });
+  await settingsPart(page, "notifications");
   await expect(part(page)).toContainText(/macOS asks once whether Loner-\u2060?Strike may show notifications/);
   await expect(sw(page, "Keep Loner-Strike running in the menu bar while a Real time career is active")).toBeVisible();
   await part(page).getByRole("button", { name: "Allow notifications" }).click();
   await expect.poll(() => f.posts.some((p) => p.permission)).toBe(true);
   const g = notifyFake({ platform: "macos", permission: "denied" });
   await open(page, { section: "settings", handle: g.handle });
+  await settingsPart(page, "notifications");
   await expect(part(page)).toContainText(/Turn them on in System Settings › Notifications › Loner-\u2060?Strike/);
   await expect(part(page).getByRole("button", { name: "Open System Settings" })).toBeVisible();
   await partShot(page, "notify-settings-mac-denied");

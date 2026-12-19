@@ -86,7 +86,7 @@ function KeyPick({ value, onPick, onClear, label }: { value: string | undefined;
         {waiting ? tx("pressKey") : value ? keyLabel(value) : tx("chooseKey")}
       </button>
       {value && !waiting && (
-        <button type="button" className="btn small ghost" aria-label={tx("takeKeyOff", { label })} title={tx("takeKeyOffAlt")} onClick={onClear}>
+        <button type="button" className="btn small quiet" aria-label={tx("takeKeyOff", { label })} title={tx("takeKeyOffAlt")} onClick={onClear}>
           ×
         </button>
       )}

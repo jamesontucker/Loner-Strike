@@ -383,15 +383,30 @@ h2 { margin: 0; font: 400 22px/1.1 var(--stencil); letter-spacing: .02em; white-
 .pick-count .link + .link { margin-inline-start: 0; }
 .pick-count .link:disabled { opacity: .45; cursor: default; }
 
+/* ---- buttons: one system (2.0 UI polish) ----------------------------------------------
+   Sizes (the height is fixed per size, so buttons side by side always line up):
+     .btn.small  26px  rows, tables, lists, toolbars, inline next to text
+     .btn        32px  the default: page and section actions, sheets and dialogs
+     .btn.large  44px  at most one per page: its main action (Continue, Start a game, Start career)
+   Variants: .btn (secondary: a raised panel), .btn.primary (mustard), .btn.danger (danger text;
+   .danger.strong filled, for the final "yes, delete"), .btn.quiet (flat until hovered, for a
+   third action beside two others), and .link / .link.inline for a text link that acts.
+   An icon goes first or last, 6px from the label (.btn:has(> svg)). */
 .btn {
   border: 0; border-radius: 2px;
-  background: var(--panel-2); padding: 6px 12px;
-  font-size: 14px; font-weight: 600;
+  background: var(--panel-2);
+  min-height: 32px; padding: 6px 14px;
+  font-size: 14px; font-weight: 600; line-height: 20px;
   box-shadow: var(--raised);
   white-space: nowrap;
 }
 .btn:hover { color: var(--signal); }
 .btn:active { box-shadow: var(--sunken); }
+.btn:has(> svg) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn > svg { flex: none; }
+.btn.large { min-height: 44px; padding: 11px 24px; font-size: 17px; font-weight: 700; line-height: 22px; }
+.btn.quiet { background: transparent; box-shadow: none; color: var(--bone-dim); }
+.btn.quiet:hover { background: var(--panel-2); box-shadow: var(--raised); color: var(--signal); }
 
 /* modes */
 .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
@@ -448,9 +463,10 @@ h2 { margin: 0; font: 400 22px/1.1 var(--stencil); letter-spacing: .02em; white-
 .launch {
   display: inline-flex; align-items: center; gap: 10px;
   background: var(--signal); border-color: var(--signal); color: var(--signal-ink);
-  padding-block: 13px; padding-inline: 18px 24px; border-radius: 3px;
+  /* the Play page's one large button: the system's large size, with its icon */
+  min-height: 44px; padding-block: 11px; padding-inline: 18px 24px; border-radius: 2px;
   box-shadow: inset 1px 1px 0 rgba(255,255,230,.55), inset -1px -1px 0 #6e6526;
-  font-size: 19px; font-weight: 700;
+  font-size: 17px; font-weight: 700; line-height: 22px;
 }
 .launch:hover { filter: brightness(1.07); color: var(--signal-ink); }
 .launch:active { box-shadow: inset 1px 1px 0 #6e6526, inset -1px -1px 0 rgba(255,255,230,.55); }
@@ -494,7 +510,7 @@ h2 { margin: 0; font: 400 22px/1.1 var(--stencil); letter-spacing: .02em; white-
 .spacer { flex: 1; }
 .section-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
 /* "Docs" (a link with an external-link icon), the same button as Focus and History beside it */
-a.btn.docs-link { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; margin-inline-start: 8px; }
+a.btn.docs-link { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; margin-inline-start: 8px; }
 .section-actions a.btn.docs-link { margin-inline-start: 0; }
 .server-more { margin: 4px 0 28px; gap: 8px; }
 p { margin: 0 0 8px; }
@@ -502,10 +518,10 @@ a { color: var(--signal); }
 .btn.primary { background: var(--signal); color: var(--signal-ink); box-shadow: inset 1px 1px 0 rgba(255,255,230,.55), inset -1px -1px 0 #6e6526; }
 .btn.primary:hover { color: var(--signal-ink); filter: brightness(1.06); }
 .btn.danger { color: var(--danger); }
-.btn.small { padding: 2px 8px; font-size: 13px; }
+.btn.small { min-height: 26px; padding: 4px 10px; font-size: 13px; line-height: 18px; }
 p > .btn.small { margin-inline-start: 6px; }
 .btn:disabled { opacity: .55; cursor: default; }
-a.btn { text-decoration: none; display: inline-block; }
+a.btn { text-decoration: none; display: inline-block; text-align: center; }
 select, .search {
   background: var(--bg); color: var(--bone); border: 0; border-radius: 2px;
   box-shadow: var(--sunken); padding: 7px 10px; font: inherit; font-size: 15px;
@@ -775,6 +791,7 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   .section-head { gap: 4px; }
   .section-actions { margin-inline-start: 0; }
   .btn { min-height: 40px; padding: 8px 14px; }
+  .btn.small { min-height: 40px; }
   .seg button { min-height: 38px; padding: 6px 12px; }
   .search { max-width: none; flex-basis: 100%; min-height: 42px; font-size: 16px; }
   select { min-height: 42px; font-size: 16px; }
@@ -862,7 +879,7 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .setup-pane.welcome > :first-child { margin-top: auto; }
 .setup-pane.welcome > :last-child { margin-bottom: auto; }
 .tagline { color: var(--signal); font-weight: 700; font-size: 18px; }
-.big-btn { font-size: 18px; padding: 12px 26px; }
+.big-btn { min-height: 44px; padding: 11px 24px; font-size: 17px; font-weight: 700; line-height: 22px; }
 .setup-nav { display: flex; justify-content: space-between; margin-top: auto; flex: none; padding-top: 16px; border-top: 1px solid var(--bevel-lo); }
 .game-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .game-card { position: relative; text-align: start; display: grid; gap: 6px; padding: 18px; border: 1px solid transparent; border-radius: 3px; background: var(--bg); box-shadow: var(--raised); }
@@ -1237,9 +1254,35 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .next-steps-list li.done { color: var(--bone-faint); }
 .next-steps-list .link, .yg-card .row > .link { justify-self: start; flex: none; width: auto; margin: 0; padding: 0; text-align: start; }
 @media (max-width: 760px) { .next-steps-list li { grid-template-columns: 22px 1fr; } .next-steps-list li small { grid-column: 2; } }
-/* Settings' "On this page" row */
-.settings-jump { display: flex; flex-wrap: wrap; gap: 6px; }
-.settings-jump .chip { display: inline-flex; align-items: center; gap: 6px; }
+/* Settings: a list of its parts down the left (sticky, under small group headings), the part
+   that's open on the right. A narrow window: the list becomes a select above the part. */
+.settings-split { display: grid; grid-template-columns: 212px minmax(0, 820px); gap: 0 28px; align-items: start; }
+.settings-nav {
+  position: sticky; top: 0; align-self: start;
+  max-height: calc(100vh - var(--strip-h) - 32px); overflow-y: auto;
+  padding: 6px; border-radius: 3px; background: var(--side); box-shadow: var(--sunken);
+}
+.settings-nav-group + .settings-nav-group { margin-top: 6px; }
+.settings-nav-head { margin: 6px 10px 3px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--bone-faint); }
+.settings-nav-group:first-child .settings-nav-head { margin-top: 2px; }
+.settings-nav-item {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 30px; padding: 4px 10px;
+  border: 0; border-radius: 2px; background: transparent; color: var(--bone-dim);
+  font: 600 15px/1.2 var(--text); text-align: start;
+}
+.settings-nav-item:hover { color: var(--bone); background: rgba(136, 145, 128, .12); }
+.settings-nav-item[aria-current="page"] { background: var(--panel-2); color: var(--signal); box-shadow: var(--raised); }
+.settings-nav-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.settings-nav-item .chip-new { flex: none; }
+.settings-nav-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.settings-nav-select { display: none; }
+.settings-view { min-width: 0; }
+@media (max-width: 900px) {
+  .settings-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .settings-nav { display: none; }
+  .settings-nav-select { display: block; }
+  .settings-nav-select select { width: 100%; max-width: 360px; }
+}
 .chip-new { padding: 0 5px; border-radius: 2px; background: var(--signal); color: var(--signal-ink); font-size: 11px; font-weight: 700; line-height: 16px; }
 /* your game's page (YourGame.tsx): Overview's cards; Game's and Library's links to their pages */
 .yg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
@@ -1273,7 +1316,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
   .sec-bar { justify-self: stretch; }
   .sec-btn { padding: 8px 14px; min-height: 44px; }
   /* 44px touch targets, and 16px text so phones don't zoom into fields */
-  .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
+  .btn, .btn.small, .chip, .seg button, .method, .nav-item { min-height: 44px; }
   /* a link styled as a button: its label centered in the taller box, like a real button's */
   a.btn { display: inline-flex; align-items: center; justify-content: center; }
   .chip { padding: 8px 12px; }
@@ -1286,7 +1329,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 }
 /* touch screens of any size (tablets are wider than the phone layout): 44px targets */
 @media (pointer: coarse) {
-  .btn, .chip, .seg button, .method, .nav-item { min-height: 44px; }
+  .btn, .btn.small, .chip, .seg button, .method, .nav-item { min-height: 44px; }
   a.btn { display: inline-flex; align-items: center; justify-content: center; }
   .link.inline { padding: 10px 4px; margin: -10px -4px; }
 }
@@ -1339,7 +1382,10 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 /* a long description, path or name wraps inside the panel; it never widens the panel's
    column past the panel (one unwrapped line used to push every row out of it) */
 .settings-list { grid-template-columns: minmax(0, 1fr); }
-.setting-line > div:first-child { min-width: 0; }
+.setting-line > div:first-child { min-width: 0; flex: 1 1 auto; }
+/* a link or button on the right of a row stays on one line ("Use on your phone →"); the
+   description beside it is what wraps */
+.setting-line > .link, .setting-line > .btn { flex: none; white-space: nowrap; }
 .daily-backups .plain-list, .daily-backups > p { margin: 10px 0 0; }
 .folders { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
 .folders-label { margin: 14px 0 0; }
@@ -1503,6 +1549,7 @@ a.btn.primary { color: var(--signal-ink); }
 .rot-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .rot-actions, .ad-tools { flex: none; display: flex; gap: 4px; align-items: center; }
 .btn.icon { display: inline-grid; place-items: center; padding: 4px; width: 32px; height: 32px; }
+.btn.small.icon { width: 26px; height: 26px; min-height: 26px; padding: 3px; }
 .rot-add { margin-bottom: 0; }
 .rot-matches { margin-top: -4px; }
 .ad-item { display: flex; gap: 8px; align-items: center; }
@@ -1513,7 +1560,7 @@ a.btn.primary { color: var(--signal-ink); }
 .chat-preview p { margin: 0; }
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .rot-item { cursor: default; padding-inline-start: 8px; gap: 6px; }
-  .btn.icon { width: 44px; height: 44px; }
+  .btn.icon, .btn.small.icon { width: 44px; height: 44px; }
   .rot-scope select { max-width: none; min-height: 44px; }
   .ad-item { flex-direction: column; align-items: stretch; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--bevel-lo); }
   .ad-tools select { flex: 1; min-height: 44px; font-size: 16px; }
@@ -1876,8 +1923,8 @@ code.secret { padding: 5px 8px; background: var(--line); box-shadow: var(--sunke
 /* ---- settings, setup, play, files update ---- */
 .size-skeleton { display: inline-block; width: 52px; height: 12px; vertical-align: -1px; border-radius: 2px; background: var(--panel-2); animation: shimmer 1s ease-in-out infinite alternate; }
 .size-skeleton.wide { display: block; width: 60%; margin-top: 6px; }
-.app-settings > section.settings-lit > .panel { outline-color: var(--signal); }
-.app-settings > section > .panel { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .6s; }
+.settings-view > section.settings-lit > .panel { outline-color: var(--signal); }
+.settings-view > section > .panel { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .6s; }
 /* Mods: the Repair panel, opened from a link elsewhere (fades out like Settings' sections) */
 .panel.settings-lit { outline: 2px solid var(--signal); outline-offset: 2px; }
 .panel.lightable { outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .6s; }
@@ -2507,8 +2554,8 @@ html.overlay body { background: var(--bg); }
   height: 30px; padding: 0 6px 0 12px; background: var(--panel-2); box-shadow: var(--raised); user-select: none; cursor: grab;
   font-family: var(--stencil); font-size: 14px; color: var(--bone);
 }
-.overlay-bar .btn { min-height: 0; height: 22px; padding: 0 10px; font-size: 16px; line-height: 1; }
-.overlay-bar .overlay-bar-btns .btn { white-space: nowrap; font-size: 12px; padding: 0 8px; }
+/* the bar's buttons: the small size in the app's text font (the bar's title keeps the stencil) */
+.overlay-bar .btn { min-height: 0; height: 24px; padding: 0 10px; font: 600 13px/24px var(--text); white-space: nowrap; }
 .overlay-bar .overlay-back { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 480px) { .overlay-bar .overlay-back kbd { display: none; } }
 .overlay-bar .overlay-back kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
@@ -2625,8 +2672,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 
 /* careerux: Career's menu inside the sidebar (HubNav CareerMenu) */
 .career-menu { margin: 4px 0 8px 6px; padding: 6px; background: var(--bg); box-shadow: var(--sunken); border-radius: 3px; }
+.career-menu-all { margin: -2px 0 4px; padding-bottom: 6px; border-bottom: 1px solid rgba(0, 0, 0, .25); border-radius: 2px 2px 0 0; }
 .career-menu-who { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 4px 4px; border: 0; background: transparent; color: var(--bone); font: inherit; text-align: start; cursor: pointer; }
-.career-menu-who:hover .career-menu-name small { color: var(--signal); }
+.career-menu-who:hover .career-menu-name b { color: var(--signal); }
 .career-menu-tag { flex: none; min-width: 30px; height: 30px; display: grid; place-items: center; padding: 0 4px; font-weight: 800; font-size: 13px; border: 2px solid; border-radius: 3px; background: var(--deep, #262b20); color: var(--signal); }
 .career-menu-name { min-width: 0; display: grid; }
 .career-menu-name b { font-size: 15px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2691,3 +2739,9 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .strip-meta .strip-get-game { margin-inline-start: 12px; }
 .compile-nogame { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .compile-nogame h3 { margin: 0 0 6px; }
+/* Play's one-time "New in 2.0: Career" card (ContinueCareer.tsx CareerHint): one quiet line, the
+   size of Continue your career's, above the Start a game form */
+.career-hint { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; max-width: 760px; margin: -4px 0 10px; padding: 3px 3px 3px 12px; background: var(--panel); box-shadow: var(--raised); border-radius: 3px; font-size: 15px; }
+.career-hint-text { flex: 1 1 auto; min-width: 0; }
+.career-hint-text b { color: var(--signal); font-weight: 700; }
+.career-hint-x { flex: none; font-size: 18px; line-height: 1; }

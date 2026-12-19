@@ -104,8 +104,8 @@ test("the start page: Continue, the other careers with their More menus, the gra
   // Continue: inside, the week
   await hero.getByRole("button", { name: "Continue" }).click();
   await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
-  // and back with Switch career
-  await page.locator(".career-menu-who").click();
+  // and back with All careers
+  await page.locator(".career-menu-all").click();
   await expect(page.locator(".rooms-hero")).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -141,10 +141,50 @@ test("switching careers opens the page asked for, never the other career's Resul
   const { errors } = await open(page, { section: "career", handle: twoCareers() });
   await page.locator(".rooms-hero").getByRole("button", { name: "Continue" }).click();
   await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
-  await page.locator(".career-menu-who").click();
+  await page.locator(".career-menu-all").click();
   await page.locator(".rooms-car").filter({ hasText: "Night Shift" }).getByRole("button", { name: "Open", exact: true }).click();
   await expect(page.locator(".career-menu-who")).toContainText("Night Shift");
   await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
+  expect(errors).toEqual([]);
+});
+
+test("the way back to the careers list: the trail's Careers, All careers, the Career item; the clan's name is its Home", async ({ page }) => {
+  const { errors } = await open(page, { section: "career", handle: twoCareers() });
+  const list = page.locator(".rooms-hero");
+  const continueIn = async () => {
+    await list.getByRole("button", { name: "Continue" }).click();
+    await expect(careerMenuItem(page, "Home")).toHaveAttribute("data-open", "true");
+  };
+  // the trail starts at the list
+  await continueIn();
+  await careerMenuItem(page, "Team").click();
+  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Basement Heroes\s*›\s*Team/);
+  await page.locator(".career-crumb").getByRole("button", { name: "Careers" }).click();
+  await expect(list).toBeVisible();
+  // All careers: a row of its own, at the menu's text size
+  await continueIn();
+  const all = page.locator(".career-menu").getByRole("button", { name: "All careers" });
+  const size = (l: typeof all) => l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+  expect(await size(all)).toBe(await size(careerMenuItem(page, "Team")));
+  await all.click();
+  await expect(list).toBeVisible();
+  // the sidebar's Career, from inside a career: the list (from elsewhere it opens the career again)
+  await continueIn();
+  await page.locator('[data-hub="career"] > .hub-head').click();
+  await expect(list).toBeVisible();
+  await continueIn();
+  await careerMenuItem(page, "Team").click();
+  await page.locator('[data-hub="play"] > .hub-head').click();
+  await page.locator('[data-hub="career"] > .hub-head').click();
+  await expect(page.locator(".career-crumb")).toContainText("Team");
+  // the clan's name and tag: its Home
+  await page.locator(".career-menu-who").click();
+  await expect(page.locator(".career-crumb")).toHaveText(/^Careers\s*›\s*Basement Heroes\s*›\s*Home$/);
+  // a phone: the Career tab does the same, and the trail is there
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".career-crumb").getByRole("button", { name: "Careers" })).toBeVisible();
+  await page.locator(".tabbar").getByRole("button", { name: "Career" }).click();
+  await expect(list).toBeVisible();
   expect(errors).toEqual([]);
 });
 

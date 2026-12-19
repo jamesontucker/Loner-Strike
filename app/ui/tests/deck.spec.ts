@@ -5,6 +5,7 @@
 // LS_SHOTS=<folder> saves pictures at the Deck's 1280 x 800 (Game Mode's full screen) and 1280 x 720
 // (Desktop Mode, maximized under the taskbar).
 import { expect, test, type Page } from "@playwright/test";
+import { settingsPart } from "./app-fakes";
 
 async function openAt(page: Page, section: string, query: string) {
   await page.addInitScript((s) => {
@@ -36,6 +37,7 @@ test.describe("not a Deck", () => {
     await page.waitForTimeout(300);
     expect(calls).toEqual([]);
     await openAt(page, "settings", "");
+    await settingsPart(page, "app");
     await expect(page.locator("#settings-app")).toBeVisible();
     await expect(page.getByRole("switch", { name: "Open Steam's keyboard when you tap a text box" })).toHaveCount(0);
   });
@@ -99,6 +101,7 @@ test.describe("Steam's keyboard", () => {
   test("Settings › App has its switch; off, a tap does nothing", async ({ page }) => {
     const calls = keyboardCalls(page);
     await openAt(page, "settings", "?deck");
+    await settingsPart(page, "app");
     const sw = page.getByRole("switch", { name: "Open Steam's keyboard when you tap a text box" });
     await sw.scrollIntoViewIfNeeded();
     await expect(sw).toHaveAttribute("aria-checked", "true");

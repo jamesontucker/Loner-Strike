@@ -381,7 +381,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
     <aside className="panel dm-panel" aria-label={tx("about", { name: demo.name })}>
       <div className="dm-panel-head">
         <MapPic name={demo.map} m={map} big />
-        <button type="button" className="btn small ghost dm-close" aria-label={tx("close")} title={tx("close")} onClick={onClose}>
+        <button type="button" className="btn small quiet dm-close" aria-label={tx("close")} title={tx("close")} onClick={onClose}>
           ×
         </button>
       </div>

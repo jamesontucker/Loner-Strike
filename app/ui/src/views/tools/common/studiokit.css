@@ -28,11 +28,11 @@ button.sk-state:hover { color: var(--bone); text-decoration: underline; }
 .sk-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
 .sk-item > .sk-how { flex: 1 1 180px; min-width: 0; }
 .sk-own { display: flex; gap: 6px; min-width: 0; margin-inline-start: auto; }
-.sk-own .btn { min-height: 28px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-own .btn { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sk-how { margin: 0; font-size: 14px; color: var(--bone); }
 .sk-how.off { color: var(--warn); font-weight: 600; }
 .sk-act { display: flex; flex-wrap: wrap; gap: 6px; flex: none; margin-inline-start: auto; }
-.sk-act .btn { min-height: 28px; padding-inline: 12px; white-space: nowrap; }
+.sk-act .btn { white-space: nowrap; }
 
 .sk-failed { display: grid; justify-items: start; gap: 8px; padding: 16px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; }
 .sk-failed p { margin: 0; }

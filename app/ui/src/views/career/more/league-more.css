@@ -191,7 +191,7 @@
 .lgm .lg-cupoffer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; padding: 18px 20px; }
 .lgm .lg-big { font: 800 28px/1 var(--lg-head); }
 .lgm .lg-cupoffer p { max-width: 70ch; }
-.wk-go.lg-restb { font-size: 15px; padding: 8px 12px; }
+.wk-go.lg-restb { min-height: 32px; padding: 6px 14px; font-size: 14px; line-height: 20px; }
 .lg-restn .wk-row { margin-top: 2px; }
 
 @media (max-width: 1180px) {

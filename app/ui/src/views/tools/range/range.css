@@ -9,7 +9,6 @@
 .rg-top > * { pointer-events: auto; }
 .rg-top .vm-anchor { margin-inline-start: auto; }
 .rg-top .seg { background: var(--panel); }
-.rg-top .btn.small { min-height: 28px; }
 .rg-mute { display: inline-grid; place-items: center; padding-inline: 8px; }
 .rg-inset { position: absolute; width: min(150px, 26%); aspect-ratio: 1 / 1.15; border: 1px solid rgba(0, 0, 0, 0.55); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); pointer-events: none; }
 .rg-inset-fp { top: 44px; right: 10px; }
@@ -28,7 +27,7 @@
 .rg-bar b { position: absolute; inset: 0; text-align: center; font-size: 10.5px; line-height: 13px; color: #fff; text-shadow: 0 0 2px #000; font-variant-numeric: tabular-nums; }
 .rg-flash { position: absolute; inset: 0; opacity: 0; }
 .rg-buttons { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }
-.rg-buttons .btn { padding: 3px 10px; font-size: 13.5px; }
+.rg-buttons .btn { padding-inline: 10px; }
 .rg-buttons [aria-pressed="true"] { color: var(--signal); box-shadow: var(--sunken); background: var(--bg); }
 .rg-ability { display: inline-grid; justify-items: start; gap: 1px; line-height: 1.15; text-align: start; }
 .rg-key { font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; }

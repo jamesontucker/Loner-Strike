@@ -577,7 +577,7 @@ test("Hardcore: the badge, warnings, the last stop, a transfer instead of an exp
   await expect(page.locator(".career-night").first()).toContainText("If you leave it again, it's a forfeit. A crash never counts.");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "fate-hardcore");
-  await page.locator(".career-menu-who").click();
+  await page.locator(".career-menu-all").click();
   await page.getByRole("button", { name: "More for Basement Heroes" }).click();
   await expect(page.getByRole("menuitem", { name: "Export this career" })).toHaveCount(0);
   await expect(page.getByRole("menuitem", { name: "Settings…" })).toBeVisible();
@@ -619,7 +619,7 @@ test("Hardcore transfer: a cancelled save keeps the file, and a moved career sav
     return c.handle(path, post, body);
   };
   await open(page, { section: "career", handle });
-  await page.locator(".career-menu-who").click();
+  await page.locator(".career-menu-all").click();
   await page.getByRole("button", { name: "More for Basement Heroes" }).click();
   await page.getByRole("menuitem", { name: "Move to another computer…" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Make the transfer file" }).click();
@@ -927,7 +927,7 @@ test("the Graveyard on the first page", async ({ page }) => {
   const c = career(VIEWS(), "fresh");
   c.useList("list-fallen");
   await open(page, { section: "career", handle: c.handle });
-  await page.locator(".career-menu-who").click();
+  await page.locator(".career-menu-all").click();
   const yard = page.locator(".career-graveyard");
   await expect(yard).toContainText("graveyard");
   await expect(yard.locator(".career-grave").filter({ hasText: /the roster walked out/ })).toHaveCount(1);

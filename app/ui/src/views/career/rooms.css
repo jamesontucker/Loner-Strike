@@ -17,8 +17,8 @@
 .rooms-hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 20px; flex-wrap: wrap; margin: 4px 0 14px; }
 .rooms-hdr h1 { font: 800 34px/1.08 var(--rooms-head); letter-spacing: .02em; }
 .rooms-hdr p { margin-top: 4px; }
-.rooms-go { font-size: 18px; font-weight: 700; padding: 13px 22px; }
-.rooms-xl { font-size: 22px; font-weight: 700; padding: 16px 22px; width: 100%; text-align: center; }
+/* (sizes: the button system's .btn.large on the page's one main action; styles.css) */
+.rooms-xl { width: 100%; text-align: center; }
 .rooms-cnt { background: var(--signal); color: var(--signal-ink); padding: 0 6px; font-weight: 700; }
 .rooms-pin { flex: none; width: 22px; height: 22px; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #1b1f15; background: var(--signal); }
 .rooms-warn { color: var(--bad2, #f2b09a); margin-top: 6px; }
@@ -36,7 +36,7 @@
 .rooms-bdg.gone { color: #a5ae99; text-decoration: line-through; }
 .rooms-bdg.ultimate { color: var(--signal-ink); background: var(--signal); box-shadow: none; }
 /* More menus */
-.rooms-more { min-height: 36px; font-size: 14px; font-weight: 600; text-align: center; justify-content: center; width: 100%; }
+.rooms-more { text-align: center; }
 
 /* 01: the Continue card */
 .rooms-hero { display: grid; grid-template-columns: 150px minmax(0, 1fr) 300px; gap: 20px; align-items: center; padding: 18px 20px; box-shadow: var(--raised), inset 4px 0 0 var(--signal); }
@@ -50,7 +50,8 @@
 .rooms-mini { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0; }
 .rooms-mini dt, .rooms-cfacts dt { font-size: 12.5px; color: var(--bone-dim); }
 .rooms-mini dd { margin: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
-.rooms-hact .qmenu, .rooms-cact .qmenu { display: block; width: 100%; }
+.rooms-hact .qmenu, .rooms-cact .qmenu { display: inline-block; }
+.rooms-hact > .qmenu { justify-self: start; }
 /* 01: the other careers */
 .rooms-cars { display: grid; gap: 8px; }
 .rooms-car { display: grid; grid-template-columns: 64px minmax(0, 1.3fr) minmax(0, 2.4fr) auto; gap: 16px; align-items: center; }
@@ -59,8 +60,8 @@
 .rooms-cfacts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0; }
 .rooms-cfacts dd { margin: 0; font-weight: 600; line-height: 1.2; font-size: 16px; }
 .rooms-cfacts small { display: block; font-weight: 500; font-size: 13px; color: var(--bone-dim); }
-.rooms-cact { display: grid; gap: 6px; min-width: 130px; justify-items: stretch; }
-.rooms-cact > .btn { text-align: center; justify-content: center; }
+/* Open and More side by side, the same size: a row's actions */
+.rooms-cact { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
 /* 01: Hall of Fame and graveyard */
 .rooms-grave { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; margin-top: 18px; padding: 16px; background: #2c3226; box-shadow: var(--sunken); }
 .rooms-gl h2 { font: 800 25px/1 var(--rooms-head); letter-spacing: .02em; margin-bottom: 4px; }
@@ -95,7 +96,7 @@
 .rooms-first h1 { font: 800 44px/1 var(--rooms-head); letter-spacing: .02em; margin: 4px 0 12px; }
 .rooms-why { display: grid; gap: 8px; margin-bottom: 16px !important; font-size: 17px; max-width: 62ch; line-height: 1.35; }
 .rooms-why b { color: var(--signal); }
-.rooms-first-go { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; margin-bottom: 12px; }
+.rooms-first-go { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
 .rooms-first-go .rooms-xl { width: auto; padding-inline: 32px; }
 .rooms-quick { text-align: left; display: block; }
 .rooms-quick small { display: block; font-size: 13px; color: var(--bone-dim); font-weight: 500; }
@@ -108,6 +109,8 @@
 @media (max-width: 1300px) {
   .rooms-hero { grid-template-columns: 120px minmax(0, 1fr); }
   .rooms-hero .rooms-hact { grid-column: 1 / 3; }
+  /* (the card's full width: Continue keeps a button's width, not a bar's) */
+  .rooms-hero .rooms-hact .rooms-xl { width: auto; min-width: 260px; justify-self: start; }
   .rooms-hlg svg { width: 110px; height: 110px; }
   .rooms-car { grid-template-columns: 64px minmax(0, 1fr) auto; }
   .rooms-cfacts { grid-column: 2 / 4; grid-row: 2; }
@@ -123,6 +126,7 @@
   .rooms-hero { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px; }
   .rooms-hlg svg { width: 72px; height: 72px; }
   .rooms-hero h2 { font-size: 32px; }
+  .rooms-hero .rooms-hact .rooms-xl { width: 100%; justify-self: stretch; }
   .rooms-upn b { min-width: 0; display: block; }
   .rooms-car { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
   .rooms-clg svg { width: 52px; height: 52px; }
@@ -247,7 +251,7 @@
   .rooms-bn { grid-template-columns: minmax(0, 1fr) 90px; }
   .rooms-lslot { grid-template-columns: minmax(0, 1fr); }
   .rooms-stick { display: flex; position: sticky; bottom: 0; z-index: 40; margin: 12px -16px 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--side); box-shadow: 0 -6px 18px rgba(0, 0, 0, .4); gap: 10px; align-items: center; justify-content: space-between; }
-  .rooms-stick .rooms-go { font-size: 16px; padding: 12px 16px; flex: none; }
+  .rooms-stick .rooms-go { flex: none; }
   .rooms-ncr .rooms-start-btn { display: none; }
 }
 

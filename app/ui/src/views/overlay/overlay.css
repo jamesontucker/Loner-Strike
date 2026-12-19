@@ -32,7 +32,8 @@
 .ovp .ovd { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 8px; margin-bottom: 8px; align-items: center; }
 .ovd dt { color: var(--bone-dim); }
 .ovd dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.ovp .ovmini { font: 13px/1.6 "Lucida Console", Monaco, "DejaVu Sans Mono", monospace; background: #262b20; padding: 4px 8px; }
+/* the small buttons beside a value (Switch…, Change…, − +, Kick): the app's small size, its own font */
+.ovp .ovmini { font: 600 13px/18px var(--text); background: #262b20; min-height: 26px; min-width: 26px; padding: 4px 10px; }
 .ovp .ovmini:hover:not(:disabled) { background: #1f2319; }
 .ovl2 { display: block; font-size: 12.5px; color: var(--bone-dim); margin: 6px 0 2px; }
 .ovseg { display: flex; gap: 3px; }
@@ -90,7 +91,7 @@
 .ovwin .ovtabs button { padding: 10px 4px; font-size: 14px; min-height: 40px; }
 .ovwin .ovseg button { padding: 9px 2px; font-size: 14px; }
 .ovwin .ovb button { padding: 9px 6px; font-size: 14px; }
-.ovwin .ovmini { min-height: 32px; padding: 5px 10px; }
+.ovwin .ovmini { min-height: 32px; min-width: 32px; padding: 6px 12px; font-size: 14px; line-height: 20px; }
 .ovwin .ovd, .ovwin .ovl, .ovwin .ovo, .ovwin .ovc { font-size: 15px; }
 .ovwin .ovsc em { font-size: 34px; }
 .ovwin-off { padding: 18px 14px; color: var(--bone-dim); }

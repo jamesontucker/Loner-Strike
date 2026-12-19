@@ -4,6 +4,7 @@
 // and how far apart they stay for each eye: scripts/cvd-check.mjs. Against the whole fake app:
 //   LS_VITE_PORT=5300 npm run fake:app   then   LS_FAKE_APP=1 LS_VITE_PORT=5300 npx playwright test -c tests/bots.config.ts color-vision
 import { expect, test } from "@playwright/test";
+import { settingsPart } from "./app-fakes";
 
 test.skip(!process.env.LS_FAKE_APP, "needs the fake app (tests/fake-app): run with LS_FAKE_APP=1");
 
@@ -15,6 +16,7 @@ test("a color vision mode: on at once, saved, kept after a reload, shapes added;
   });
   await page.addInitScript(() => (localStorage.setItem("ls.navMoved", "done"), localStorage.setItem("ls.section", "settings"), localStorage.setItem("ls-seen-version", "2.0.0")));
   await page.goto("/");
+  await settingsPart(page, "accessibility");
   const group = page.getByRole("radiogroup", { name: "Color vision" });
   await group.scrollIntoViewIfNeeded();
   await expect(group.getByRole("radio", { name: /Usual colors/ })).toHaveAttribute("aria-checked", "true");
