@@ -206,6 +206,8 @@ fn main() {
             backup::auto_backup_loop(state.clone());
             // ready-made bot navigation for the maps this computer's game has (navpack.rs)
             navpack::start_loop();
+            // radars for maps that have none, a while after the start, gently (tools/autoradar.rs)
+            tools::autoradar::start(state.clone());
             // model downloads a feature wants that didn't finish: started again while the app is open (downloads.rs)
             downloads::watch(features::restart);
             notify::watch(app.handle().clone(), state.clone());

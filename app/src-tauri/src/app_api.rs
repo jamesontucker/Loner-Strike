@@ -49,6 +49,9 @@ pub struct Settings {
     /// no daily backups of servers on Linux machines (kept on this computer)
     #[serde(default)]
     pub no_auto_backups: bool,
+    /// no radars made for maps that have none (tools/autoradar.rs; on by default)
+    #[serde(default)]
+    pub no_auto_radar: bool,
     /// Settings › Accessibility: colors for deuteranopia, protanopia or tritanopia (None: normal)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color_vision: Option<String>,
@@ -1207,6 +1210,8 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         }
         start.push("maxplayers 32".into());
         start.push(format!("map {m}"));
+        // no radar for it yet: made in the background while the game starts, there from its next load
+        crate::tools::autoradar::want_in(&g, &m);
     }
     let text = if start.is_empty() { String::new() } else { format!("// Written by Loner-Strike to start this game; emptied once the server is up
 {}

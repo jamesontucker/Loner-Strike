@@ -199,7 +199,14 @@ impl Game {
 
     /// The game's live state, asked at most once a second however many pages poll it.
     pub fn state(&self) -> Value {
-        self.status.get_or(|| self.state_now())
+        let v = self.status.get_or(|| self.state_now());
+        // a map being played here with no radar gets one for its next load (each map once a run)
+        if v["online"] == json!(true) {
+            if let Some(map) = v["state"]["map"].as_str().filter(|m| !m.is_empty()) {
+                crate::tools::autoradar::want_in(self, map);
+            }
+        }
+        v
     }
 
     /// Writes the RCON password file for the plugin once Loner-Strike is set up in this

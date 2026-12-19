@@ -41,7 +41,7 @@ async fn api_prefs() -> Json<Value> {
 pub const COLOR_VISION: &[&str] = &["normal", "deuteranopia", "protanopia", "tritanopia"];
 
 fn prefs_json(s: &crate::app_api::Settings) -> Value {
-    json!({"auto_update": !s.manual_updates, "keep_servers": s.keep_servers, "game_folders": s.game_folders, "notify_joins": !s.mute_joins, "notify_helpers": !s.mute_helpers, "auto_backups": !s.no_auto_backups, "color_vision": s.color_vision.as_deref().unwrap_or("normal")})
+    json!({"auto_update": !s.manual_updates, "keep_servers": s.keep_servers, "game_folders": s.game_folders, "notify_joins": !s.mute_joins, "notify_helpers": !s.mute_helpers, "auto_backups": !s.no_auto_backups, "auto_radar": !s.no_auto_radar, "color_vision": s.color_vision.as_deref().unwrap_or("normal")})
 }
 
 #[derive(Deserialize)]
@@ -51,6 +51,8 @@ struct PrefsReq {
     notify_joins: Option<bool>,
     notify_helpers: Option<bool>,
     auto_backups: Option<bool>,
+    /// Settings › Game: radars made for maps that have none (tools/autoradar.rs)
+    auto_radar: Option<bool>,
     /// one of COLOR_VISION
     color_vision: Option<String>,
 }
@@ -81,7 +83,13 @@ async fn api_prefs_set(headers: HeaderMap, Json(req): Json<PrefsReq>) -> Reply {
         if let Some(v) = req.auto_backups {
             s.no_auto_backups = !v;
         }
+        if let Some(v) = req.auto_radar {
+            s.no_auto_radar = !v;
+        }
     });
+    if let Some(v) = req.auto_radar {
+        crate::tools::autoradar::set_enabled(v);
+    }
     ok(prefs_json(&s))
 }
 

@@ -1262,6 +1262,34 @@ struct Memo {
     at: Instant,
 }
 
+/// The map's scene, read fresh (no memo): its floors, lit, and its marks. `size` is the .bsp's
+/// size (a nav for another build of the map is left out), `nav_path` its nav if it has one.
+fn build_scene(m: &MapFile, size: u64, nav_path: Option<&std::path::Path>) -> Result<Scene, Fail> {
+    let bsp = Bsp::open(&m.bsp, true)?;
+    let ents = entities::parse(&bsp.entities);
+    let wads = m.wads(&Finder::default(), &entities::wad_list(&ents));
+    // a nav for another version of the map would leave out the wrong floors
+    let nav = nav_path.and_then(|p| crate::caps::read_file(p, "nav", nav::MAX_NAV).ok()).and_then(|b| nav::Nav::parse(&b).ok()).filter(|n| n.bsp_size == 0 || n.bsp_size as u64 == size); // [Caps]
+    Ok(Scene::build(&m.name, bsp, &wads, nav.as_ref()))
+}
+
+/// Auto radar (autoradar.rs): the overview the Radar maker installs with its first choices (the
+/// game's look, roofs left out by the nav, bomb sites and rescue zones marked, green around it),
+/// as the 8-bit BMP and the overview file naming it, marked as made automatically. Nothing is
+/// kept in memory after (the scene isn't memoized: a background pass goes through many maps).
+pub(crate) fn auto_picture(m: &MapFile) -> Result<(Vec<u8>, String), String> {
+    let size = std::fs::metadata(&m.bsp).map_err(|e| e.to_string())?.len();
+    let s = build_scene(m, size, m.sibling("nav").as_deref()).map_err(|f| f.msg)?;
+    if s.polys.is_empty() {
+        return Err("the map has no floors the Radar maker can draw".into());
+    }
+    let o = Options { marks: "bomb,rescue".into(), ..Options::default() };
+    let fr = s.frame(&o);
+    let rgb = render(&s, &fr, &o);
+    let txt = write_txt(&m.name, &fr, &format!("overviews/{}.bmp", m.name)).replacen("// made by Loner-Strike's radar maker\r\n", &format!("// made by Loner-Strike's radar maker\r\n// {AUTO_MARK}: the map had none. Remake it in Tools > Radar maker.\r\n"), 1);
+    Ok((bmp8(WIDTH, HEIGHT, &rgb), txt))
+}
+
 fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
     static MEMO: OnceLock<Mutex<Vec<Memo>>> = OnceLock::new();
     let memo = MEMO.get_or_init(Default::default);
@@ -1276,12 +1304,7 @@ fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
             return Ok(s.scene.clone());
         }
     }
-    let bsp = Bsp::open(&m.bsp, true)?;
-    let ents = entities::parse(&bsp.entities);
-    let wads = m.wads(&Finder::default(), &entities::wad_list(&ents));
-    // a nav for another version of the map would leave out the wrong floors
-    let nav = nav_path.and_then(|p| crate::caps::read_file(&p, "nav", nav::MAX_NAV).ok()).and_then(|b| nav::Nav::parse(&b).ok()).filter(|n| n.bsp_size == 0 || n.bsp_size as u64 == stamp.size); // [Caps]
-    let scene = Arc::new(Scene::build(&m.name, bsp, &wads, nav.as_ref()));
+    let scene = Arc::new(build_scene(m, stamp.size, nav_path.as_deref())?);
     let mut list = memo.lock().unwrap_or_else(|e| e.into_inner());
     list.push(Memo { bsp: m.bsp.clone(), stamp, nav_stamp, scene: scene.clone(), at: Instant::now() });
     if list.len() > 2 {
@@ -1329,6 +1352,24 @@ fn is_ours(text: &str) -> bool {
     text.contains("Loner-Strike's radar maker")
 }
 
+/// What the overview file of one auto radar made says (autoradar.rs), so the Radar maker shows it
+/// as made automatically and Remove takes it off with the map.
+pub const AUTO_MARK: &str = "made automatically by Loner-Strike";
+
+pub fn is_auto(text: &str) -> bool {
+    text.contains(AUTO_MARK)
+}
+
+/// The overview file the game would find for this map, if any (auto radar: never one to replace).
+pub(crate) fn installed_file(m: &MapFile) -> Option<(PathBuf, String)> {
+    installed(m)
+}
+
+/// The folder an overview for this map is written to.
+pub(crate) fn overview_dir_of(m: &MapFile) -> PathBuf {
+    overview_dir(m)
+}
+
 fn info(m: &MapFile, game: &crate::game::Game) -> Result<Value, Fail> {
     let s = scene_of(m)?;
     let o = Options::default();
@@ -1343,6 +1384,8 @@ fn info(m: &MapFile, game: &crate::game::Game) -> Result<Value, Fail> {
             "image": image,
             "imageFound": img_path.is_some(),
             "ours": is_ours(&text),
+            // auto radar made it (Settings › Game): remade here, it's simply replaced (no .bak)
+            "auto": is_auto(&text),
             "zoom": parsed.as_ref().map(|p| p.frame.zoom),
             "rotated": parsed.as_ref().map(|p| p.frame.rotated),
         })
@@ -1438,6 +1481,14 @@ fn install(m: &MapFile, req: &InstallReq) -> Result<Value, String> {
     let dir = overview_dir(m);
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntMakeTheOverviewsFolder", "Couldn't make the overviews folder ({{reason}}).").arg("reason", &e).en())?;
     let bytes = if req.format == Format::Tga { tga24(WIDTH, HEIGHT, &rgb) } else { bmp8(WIDTH, HEIGHT, &rgb) };
+    // one auto radar made (autoradar.rs) is simply replaced: no .bak of it to put back
+    if let Some((p, text)) = installed(m).filter(|(p, t)| is_auto(t) && p.parent() == Some(dir.as_path())) {
+        let image = parse_txt(&text).and_then(|x| x.image).and_then(|i| installed_image(m, &i)).filter(|i| i.parent() == Some(dir.as_path()));
+        let _ = std::fs::remove_file(&p);
+        if let Some(i) = image {
+            let _ = std::fs::remove_file(i);
+        }
+    }
     let save = super::doctor::save_file;
     let mut backed = save(&dir.join(format!("{}.{ext}", m.name)), &bytes).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveThePicture", "Couldn't save the picture ({{reason}}).").arg("reason", &e).en())?;
     backed |= save(&dir.join(format!("{}.txt", m.name)), write_txt(&m.name, &fr, &image_rel).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveTheOverviewFile", "Couldn't save the overview file ({{reason}}).").arg("reason", &e).en())?;

@@ -95,5 +95,10 @@
   "wayAuto": "{{way}} (Auto)",
   "writes": "Writes {{what}}",
   "writesZoom": "Writes {{what}} · zoom {{zoom}}",
-  "installedDone": "Installed."
+  "installedDone": "Installed.",
+  "madeAutomatically": "Made automatically",
+  "madeAutomaticallyNote": "Loner-Strike made this one by itself because {{map}} had none (Settings › Game). Install your own here to replace it.",
+  "autoMadeOne": "Made a radar for {{map}}",
+  "autoMadeFew": "Made radars for {{maps}} and {{last}}",
+  "autoMadeMany": "Made radars for {{count}} maps"
 }

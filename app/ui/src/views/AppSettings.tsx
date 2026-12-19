@@ -23,11 +23,12 @@ import { MemorySwitch } from "./botmemory/MemorySwitch";
 import { MEMORY_PAGE, openPage, SETTINGS_GROUPS, settingsParts, useSettingsSeen } from "../hubs";
 import { applyCvd, CVD_MODES, useCvd, type Cvd } from "../cvd"; // 2.0: Settings › Accessibility
 import { DeckSetting } from "./deck/Deck"; // 2.0: the Steam Deck's keyboard switch
+import { AutoRadarNow } from "./AutoRadar"; // 2.0: radars for maps that have none
 // AI agents (MCP): its own chunk, loaded when Settings opens
 const AgentSettings = lazy(() => import("./AgentSettings"));
 const BackupsDefaults = lazy(() => import("./BackupsDefaults"));
 
-type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean; color_vision?: Cvd };
+type Prefs = { auto_update: boolean; keep_servers: boolean; game_folders: string[]; notify_joins: boolean; notify_helpers: boolean; auto_backups?: boolean; auto_radar?: boolean; color_vision?: Cvd };
 type Storage = { downloads: number; pictures: number; folder: string };
 const mb = (n: number) => (n < 1048576 ? tr("common:units.kb", { n: Math.max(0, Math.round(n / 1024)) }) : tr("common:units.mb", { n: fmtFixed(n / 1048576, n < 104857600 ? 1 : 0) }));
 
@@ -502,6 +503,21 @@ export function AppSettings({ app, reloadApp, scan, openSetup, switchGame }: { a
                     <Info text={t("game.pickInfo")} />
                   </p>
                 )}
+              </div>
+            </section>
+
+            {/* 2.0: maps with no overview get one made in the background (tools/autoradar.rs) */}
+            <section id="settings-maps">
+              <SectionHead title={t("game.mapsTitle")} />
+              <div className="panel settings-list">
+                <div className="row between setting-line toggle">
+                  <div>
+                    <b>{t("game.autoRadar")}</b>
+                    <p className="muted">{t("game.autoRadarNote")}</p>
+                    {ON_THIS_COMPUTER && <AutoRadarNow />}
+                  </div>
+                  <Switch on={prefs ? prefs.auto_radar !== false : true} label={t("game.autoRadar")} disabled={!prefs || busy("app:pref:auto_radar")} onChange={(v) => setPref({ auto_radar: v })} />
+                </div>
               </div>
             </section>
 

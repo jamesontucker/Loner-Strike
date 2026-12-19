@@ -280,7 +280,7 @@ const BROWSER = [
 ];
 
 // ---- what changes when you click ---------------------------------------------------------
-const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal" });
+const fresh = () => ({ game: "cstrike" as "cstrike" | "czero", overlay: { borderless: false, menu: true, key_on: true, key: "f9", keys: ["f8", "f9", "ins"], conflict: null as string | null, fullscreen: false, told_fullscreen: false }, phone: { enabled: true, address: "http://192.168.1.20:8027/?k=fake", qr: "" }, bots: 9, colorVision: process.env.LS_FAKE_CVD || "normal", autoRadar: true, radarSeq: 0 });
 let mutable = fresh();
 /** the Steam Deck's keyboard switch (deck.rs) and how often the page asked for the keyboard */
 const deckFake = { keyboard: true, opened: 0 };
@@ -340,7 +340,7 @@ const coopHost = {
   votes: [], suggestions: [], offnights: [], former: [],
 };
 
-export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean; deck?: boolean; gameMode?: boolean } = {}): unknown {
+export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean; deck?: boolean; gameMode?: boolean; radar?: string | null } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Play > Practice (practice-fakes.ts)
   if (path.startsWith("/api/practice")) return practice(path, post, o);
@@ -427,7 +427,14 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     case "/api/app/prefs":
       // (color vision: Settings › Accessibility; LS_FAKE_CVD starts the app in a mode)
       if (post && typeof body?.color_vision === "string") mutable.colorVision = body.color_vision;
-      return { auto_update: true, keep_servers: true, game_folders: ["/fake/Half-Life"], notify_joins: true, notify_helpers: true, auto_backups: true, color_vision: mutable.colorVision };
+      if (post && typeof body?.auto_radar === "boolean") mutable.autoRadar = body.auto_radar;
+      return { auto_update: true, keep_servers: true, game_folders: ["/fake/Half-Life"], notify_joins: true, notify_helpers: true, auto_backups: true, auto_radar: mutable.autoRadar, color_vision: mutable.colorVision };
+    // auto radar (tools/autoradar.rs): ?radar=working shows one being made; each ask after the
+    // first with ?radar=made adds one made, for the "Made a radar for ..." note
+    case "/api/tools/radar-auto": {
+      const made = o.radar === "made" ? Math.min(mutable.radarSeq++, 1) : 0;
+      return { on: mutable.autoRadar, working: o.radar === "working" && mutable.autoRadar ? "ze_dustwood_lb" : null, queued: 0, seq: made, made: made ? [{ seq: 1, map: "ze_dustwood_lb", at: 1765318000 }] : [] };
+    }
     case "/api/app/storage":
       return { downloads: 120e6, pictures: 30e6, folder: "/fake/Loner-Strike" };
     case "/api/app/servers-folder":
@@ -571,7 +578,7 @@ export function fakeApi(req: IncomingMessage, res: ServerResponse, next: () => v
     }
     // the page's own address says which fake: ?idle (your game not hosting)
     const page = new URL(String(req.headers.referer ?? "http://x/"), "http://x");
-    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle"), deck: page.searchParams.has("deck"), gameMode: page.searchParams.has("gamemode") });
+    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle"), deck: page.searchParams.has("deck"), gameMode: page.searchParams.has("gamemode"), radar: page.searchParams.get("radar") });
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(out ?? {}));
   });

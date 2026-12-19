@@ -147,7 +147,11 @@
     "choosingFolder": "Choosing a folder…",
     "pickInfo": "For a game Loner-Strike didn't find by itself, like one on another drive. Folders you add are listed above; Forget only takes one off the list and deletes nothing.",
     "added": "Added. Run full setup to set up the game in it.",
-    "folders": "Half-Life folders Loner-Strike looks in:"
+    "folders": "Half-Life folders Loner-Strike looks in:",
+    "mapsTitle": "Maps",
+    "autoRadar": "Make radars for maps that don't have one",
+    "autoRadarNote": "A map with no overview (the map from above that spectators see) gets one drawn from the map in the background, and players joining your servers download it with the map. One that's already there is never replaced.",
+    "autoRadarMaking": "Making a radar for {{map}}…"
   },
   "serversDir": {
     "title": "Servers folder",
