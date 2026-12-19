@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3: hobbies-120 **final 6e2ea7d9e** (rebased onto feat14 3873f31e7, so it has chatlabels2's labels): 123 hobbies with
+region/age weights, the churn fix, 730 new English lines; gm_people 30/0, gm_botchat 1472/0, tools::people 23, tools::botchat 12. Rerun after the
+merge: botchat.spec and bot-unsaved.spec (passed before the final rebase only). server.json's 14 new micspam.* keys = the 14 Msg keys in
+botvoice/micspam.rs, same English (the base copy lacked them); separate from chatlabels2's chatlines micspam_* labels + botchat.rs micSpam group,
+which hobbies keeps (7 labels). Layout: German word box below 1280 px drops to a second row under the name (labeled "In German", Rename/Remove
+beside it) - checked the agent's b6 shots at 820/1024: even rows, sliders aligned, reads tidily; no fix.
 ## Queued for install 3: timeout-ui-120 (integration's): the overlay's Timeout said "called" even after the match ended (gm_scrim refuses it
 outside a live match, its chat line only in game) - now refused with the reason (scrim live_now, test a_timeout_only_in_a_live_match).
 Career "you as the caller" while coaching: not a bug - the overlay's button is "Call" then (lets do X, the plan straight), "Suggest" only with a
