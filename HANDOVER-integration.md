@@ -3,6 +3,21 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## READY TO INSTALL (integration, 2026-12-18 17:45): feat14-120 54fdbdfd1 package (= f626b2c67 + ledger; 3dbeba95e adds only race-gate.py + ledger), brain r6
+- **Package:** F:\ls-dev\c13\inst14.cmd (UI 0, cargo 0, INST14END 0), exe **E89D0EF3FE6E** pinned in F:\ls-dev\c13\pkg14 (SOURCE.txt 54fdbdfd1). Built while
+  the round-4 app ran from inst-c13: its exe/pdb and resource folders (res8) are laid at install by F:\ls-dev\c13\stage14.ps1 after the app stops.
+- **Installer:** F:\ls-dev\install-c13.ps1 v7 (v6 kept as install-c13-v6.ps1): brain F:\ls-dev\r6brain\brain-r6.dll 60413468846B (-OldBrain r4
+  4027E7A5112B), backup pointer backup-c13g.txt, checks inst14 + the kept round-4 app + rollback-c13g. **-Check: ready (tester running, outdated []).**
+  Launcher note updated (devexe-c13.cmd; old one devexe-c13-r4.cmd).
+- **Rollback:** F:\ls-dev\rollback-c13g.ps1 -> feat14 1b579763f (exe 168CF4CE0895 from F:\ls-dev\keep-c13-1b579763f, 1306 files checked; brain
+  4027E7A5112B and plugins from the install's backup; Career saves back after "yes"). Its dry run needs the install's backup (backup-c13g.txt).
+- **f14r8 (f626b2c67, brain r6):** plugins 105 clean / 47 warn / 0 fail, tsc 0; gm_botchat 1366 / 0, people 20 / 0; race-gate (16 bots, 300 s) new r6
+  he_kart-race 1 round, 1 finished, median 65%; ka_kart-race 1/1, median 74% (old r4: no round in 5 min / median 3%) - **PASS under the fixed
+  one-winner rule** (racegate-120 452a8936e -> 3dbeba95e: every ended round needs a finisher; the 10% finisher share capped at 1/16 there; ord13
+  passes --map). ka stuck 9.3% (16 bots, PC) vs 1.2% (10, bench): to the race agent via the coordinator. Practice r8p: bot rethrow/back ok,
+  person none before a throw and "rethrow ok flash" / "back ok flash jump" after, doors/retake/weapon modes clean (scoutz: 9 scout kills from
+  the console; the check now counts from it), no refusals, no AMXX errors. Stand-in nights NIGHTS/COOP/COACH/INFERNO 0 on 60413468846B.
+
 ## bw6-120 + Practice check (integration, 2026-12-18 14:20-15:10): bw6-120 db6a6a8a1 -> f626b2c67
 **B-W6 was real, at any window size:** with unsaved changes, the "Map editor" crumb (and Back/Forward between the map and the editor's start screen)
 asked "Leave without saving your changes?" though the map stays open with its changes (the start screen then says so). Its small-only failure was
