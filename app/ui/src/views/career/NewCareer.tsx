@@ -433,7 +433,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                     {sel && (
                       <div className="rooms-tdet">
                         <h3>{sel.name}</h3>
-                        <p className="rooms-small"><b className="rooms-sig">{t(`takeover.goals.${sel.goal}.label`)}</b> {sel.premade ? t("rooms.newc.premadeText") : t(`takeover.goals.${sel.goal}.text`)}</p>
+                        <p className="rooms-small"><b className="rooms-sig">{sel.premade ? t("rooms.newc.premadeGoal") : t(`takeover.goals.${sel.goal}.label`)}</b> {sel.premade ? t("rooms.newc.premadeText") : t(`takeover.goals.${sel.goal}.text`)}</p>
                         <p className="rooms-small rooms-dim">{t("takeover.rank", { rank: sel.rank, strength: Math.round(sel.strength) })} · {t(`takeover.styles.${sel.style}`)}</p>
                         <ul className="rooms-stars">
                           {sel.stars.slice(0, 3).map((p) => (
