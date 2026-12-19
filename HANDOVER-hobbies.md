@@ -45,14 +45,12 @@ installed or pushed.
   "knitting" (fishing is a shipped hobby now).
 - scripts/botchat-sim.py still rolls only the 16 (its sim never picks the new lines).
 
-## Open (needs a call)
-- **A host's own hobby edits now move more bots.** hobby_from (gm_people, mirrored in people.rs) picks an "extra"
-  draw by scaling one hash over the total extra. With 2.0's 34 already "extra", any change to how much extra there
-  is (raising wow, adding skate) moves about half the extra draws (own_hobbies_change_as_few_bots_as_they_can kept
-  51% on the 50; it now runs on the 16, where it keeps 70%+). The shipped list itself is fine: every bot keeps its
-  old hobby in about half its draws. A fix is a per-hobby weighted pick (rendezvous style) in gm_people and
-  people.rs together; not done here (gm_people is sexpick-120's right now, three days before release).
-- **Not from this branch, shown by the fixtures written again:** botchat.rs every_shipped_section_has_a_plain_label
-  and botchat.spec.ts "every section ... in plain words" fail on feat14-120 already: chatlines.json has no
-  section labels for r_mygo, r_offer_awp_take, r_offer_bomb_keep, r_offer_bomb_take, r_offer_got,
-  r_offer_gun_take, r_offer_keep (botchat.ini / botchat-more.ini).
+## Follow-ups (done)
+- **A host's edit moves few bots again.** The extra draw (hobby_from in gm_people, HobbyTable::from in people.rs)
+  is a ticket draw now: each extra hobby holds as many tickets as its extra weight, each a number from the name and
+  the hobby's id (hobby_ticket, the same in both, pinned by a check in each), the lowest wins. An edit only moves
+  draws to or from the hobby it changed. own_hobbies_change_as_few_bots_as_they_can runs on the full 50 again
+  (70%+ kept); the shipped test checks gym 6 -> 12 moves only to gym; gm_people_selftest checks skate 20 -> 40 the
+  same way. Bots' 2.0 hobbies differ from the first cut of this branch (none shipped yet); the 16-only behavior is
+  the same as before.
+- chatlines.json section labels for r_mygo and the six r_offer_* sections (English only - translate).

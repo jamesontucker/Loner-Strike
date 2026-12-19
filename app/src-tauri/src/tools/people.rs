@@ -1088,6 +1088,8 @@ pub struct HobbyTable {
     builtin: Vec<i32>,
     of: [i32; 16],
     base: i32,
+    /// each one's id as a number (name_seed: its extra draw's tickets)
+    idh: Vec<i32>,
 }
 
 /// hobby_hash: 16 bits from the name for one purpose (two steps of its random sequence)
@@ -1097,9 +1099,23 @@ fn hobby_hash(seed: i32, salt: i32) -> i32 {
     next_rand(&mut r) & 0xFFFF
 }
 
+/// hobby_mix / hobby_ticket: a number for one ticket of a hobby's extra draw, from the name (seed), the
+/// draw (slot), the hobby's id (idh: name_seed of it) and which of its tickets (j); 31 bits
+fn hobby_mix(x: u32) -> u32 {
+    let x = (x ^ (x >> 16)).wrapping_mul(0x045D_9F3B);
+    let x = (x ^ (x >> 16)).wrapping_mul(0x045D_9F3B);
+    x ^ (x >> 16)
+}
+
+fn hobby_ticket(seed: i32, slot: i32, idh: i32, j: i32) -> i32 {
+    let x = hobby_mix((seed ^ idh) as u32 ^ ((slot + 1) as u32).wrapping_mul(0x27D4_EB2F));
+    (hobby_mix(x ^ (j as u32).wrapping_mul(0x9E37_79B1)) & 0x7FFF_FFFF) as i32
+}
+
 impl HobbyTable {
     pub fn new(hobbies: Vec<Hobby>) -> HobbyTable {
-        let mut t = HobbyTable { builtin: vec![-1; hobbies.len()], of: [-1; 16], base: 0, hobbies };
+        let idh = hobbies.iter().map(|h| name_seed(&h.id)).collect();
+        let mut t = HobbyTable { builtin: vec![-1; hobbies.len()], of: [-1; 16], base: 0, idh, hobbies };
         for (i, h) in t.hobbies.iter().enumerate() {
             if let Some(b) = HOBBIES.iter().position(|x| *x == h.id) {
                 t.builtin[i] = b as i32;
@@ -1136,13 +1152,20 @@ impl HobbyTable {
             return 0;
         }
         if extra > 0 && hobby_hash(seed, 0x6B1D2E31 + slot) * total < extra * 65536 {
-            let mut r = hobby_hash(seed, 0x7C2E3F42 + slot) * extra / 65536;
+            // (which extra one: each holds as many tickets as its extra weight, the lowest ticket wins, so an
+            // edit only moves bots to or from the hobby it changed)
+            let mut best: Option<(i32, usize)> = None;
             for i in 0..n {
-                let w = self.extra_of(i);
-                if r < w {
-                    return i;
+                for j in 0..self.extra_of(i) {
+                    let t = hobby_ticket(seed, slot, self.idh[i], j);
+                    match best {
+                        Some((low, _)) if t >= low => {}
+                        _ => best = Some((t, i)),
+                    }
                 }
-                r -= w;
+            }
+            if let Some((_, i)) = best {
+                return i;
             }
         }
         let h = if (0..16).contains(&anchor) { self.of[anchor as usize] } else { -1 };
@@ -2734,15 +2757,6 @@ mod tests {
     }
 
     /// people.ini without its [hobbies] (every file before 2.0)
-    /// The shipped people.ini as it was before 2.0's new hobbies: the 16, and no pairs naming the new ones
-    fn sixteen(ship: &str) -> String {
-        let mut t = ship.replace(&ship[ship.find("starcraft|").unwrap()..ship.find("\n[conflicts]").unwrap()], "");
-        for (id, _) in MORE_HOBBIES {
-            t = t.replace(&format!("age=kid hobby={id}\n"), "");
-        }
-        t
-    }
-
     fn without_hobbies(text: &str) -> String {
         let a = text.find("[hobbies]\n").unwrap();
         let b = a + text[a..].find("\n\n").unwrap() + 2;
@@ -2780,6 +2794,28 @@ mod tests {
             }
         }
         assert!(kept * 100 > both * 35 && kept * 100 < both * 65, "kept {kept} of {both}");
+        // a host making one more common (gym 6 -> 12) only moves draws to it: every other draw stays
+        let mut more = p.clone();
+        more.hobbies.as_mut().unwrap().iter_mut().find(|h| h.id == "gym").unwrap().weight = 12;
+        let (t0, t1) = (HobbyTable::new(game_hobbies(p.hobbies.as_deref())), HobbyTable::new(game_hobbies(more.hobbies.as_deref())));
+        let gym = ids.iter().position(|x| x == "gym").unwrap();
+        let (mut moved, mut draws) = (0, 0);
+        for n in &names(&real("regular_names.ini")) {
+            let seed = name_seed(&bare_name(n));
+            for anchor in 0..16 {
+                for slot in 0..2 {
+                    let (a, b) = (t0.from(seed, anchor, slot), t1.from(seed, anchor, slot));
+                    draws += 1;
+                    if a != b {
+                        moved += 1;
+                        assert_eq!(b, gym, "{n} {anchor} {slot}: {} -> {}", ids[a], ids[b]);
+                    }
+                }
+            }
+        }
+        assert!(moved > 0 && moved * 100 < draws * 5, "moved {moved} of {draws}");
+        // (gm_people's selftest checks the same ticket)
+        assert_eq!(hobby_ticket(12345, 0, name_seed("skate"), 3), 964448552);
         for (id, _) in MORE_HOBBIES {
             assert!(count.get(id).copied().unwrap_or(0) > 0, "{id}: {count:?}");
         }
@@ -2887,10 +2923,7 @@ mod tests {
 
     #[test]
     fn own_hobbies_change_as_few_bots_as_they_can() {
-        // (on the 16 as a host's own list starts from them: with 2.0's shipped 50, whose new ones are already
-        // "extra", any change to how much extra there is moves about half the extra draws; see HANDOVER-hobbies.md)
-        let ship = real("people.ini");
-        let base = parse(&sixteen(&ship)).people;
+        let base = parse(&real("people.ini")).people;
         let names = names(&real("regular_names.ini"));
         let ids = |p: &People| known_hobby_ids(p);
         let mut p = base.clone();

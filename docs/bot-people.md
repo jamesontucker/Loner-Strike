@@ -218,7 +218,10 @@ What bots can be into is data: people.ini's `[hobbies]`, one per line, `id|how c
   `hobby_from` turns a draw into one of the list's hobbies. With the shipped list (the 16, all equally
   common) every bot is into exactly what it was. With a host's own list, in the shares the weights say:
   the "extra" (their own hobbies, and how much more common than the usual weight some built-in ones
-  are) takes some bots, the same ones as more is added (raising one keeps everyone already into it); a
+  are) takes some bots, the same ones as more is added (raising one keeps everyone already into it). Which
+  extra hobby: each holds as many tickets as its extra weight, each a number from the name and the hobby's id
+  (hobby_ticket), and the lowest wins, so an edit only moves draws to or from the hobby it changed (raising
+  gym 6 to 12 on the shipped 50 moves about 2% of draws, all to gym); a
   built-in hobby made less common than usual or taken out lets some or all of its bots go to the
   others. Everyone else keeps theirs. Nothing about hobbies is in nVault (only a name's kind is), so a
   changed list takes effect for every bot at the next map. The app's `who` (tools/people.rs) repeats it

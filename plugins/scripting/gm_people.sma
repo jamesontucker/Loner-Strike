@@ -117,6 +117,7 @@ new g_HobbyListed                    // how many of them the list has (the rest:
 new g_HobbyBuiltin[HOBBY_SLOTS]      // its place among the built-in 16 (-1: one of the host's own)
 new g_HobbyOf[BUILTIN_COUNT]         // each built-in one's place in the list (-1: taken out)
 new g_HobbyBase                      // the usual "how common" (most of the built-in ones have it)
+new g_HobbyIdHash[HOBBY_SLOTS]       // each one's id as a number (its extra draw's tickets, hobby_ticket)
 new bool:g_HobbyCustom               // the list came from a [hobbies] section
 #define MAX_VALUES  48
 
@@ -1059,6 +1060,8 @@ hobby_tables()
 			b++
 		}
 	}
+	for (new i = 0; i < g_HobbyCount; i++)
+		g_HobbyIdHash[i] = name_seed(g_HobbyName[i])
 	g_HobbyBase = 0
 	new best
 	for (new i = 0; i < g_HobbyCount; i++)
@@ -1108,11 +1111,28 @@ hobby_hash(seed, salt)
 	return next_rand(r) & 0xFFFF
 }
 
+// A number for one ticket of a hobby's extra draw: from the name (seed), the draw (slot), the
+// hobby's id (idh) and which of its tickets (j), 31 bits, well mixed (people.rs hobby_ticket)
+hobby_mix(x)
+{
+	x = (x ^ (x >>> 16)) * 0x045D9F3B
+	x = (x ^ (x >>> 16)) * 0x045D9F3B
+	return x ^ (x >>> 16)
+}
+
+hobby_ticket(seed, slot, idh, j)
+{
+	new x = hobby_mix(seed ^ idh ^ ((slot + 1) * 0x27D4EB2F))
+	return hobby_mix(x ^ (j * -1640531535)) & 0x7FFFFFFF   // (-1640531535: 0x9E3779B1)
+}
+
 // A hobby from one of the draws made before 2.0 (anchor: a place among the built-in 16). With
 // Loner-Strike's 16, all equally common, it's that one. Otherwise, and in the right shares:
-// the "extra" (the host's own hobbies, and how much more common than usual some are) takes some
-// bots, the same ones as more is added; a built-in one less common than usual, or taken out,
-// lets some of its bots go to the others. Everyone else keeps theirs.
+// the "extra" (the host's own hobbies, 2.0's, and how much more common than usual some are) takes
+// some bots, the same ones as more is added; a built-in one less common than usual, or taken out,
+// lets some of its bots go to the others. Everyone else keeps theirs. Which extra one: each holds
+// as many tickets as its extra weight, each a number from the name and the hobby's id, and the
+// lowest wins (in the right shares, and a host's edit only moves bots to or from what it changed).
 hobby_from(seed, anchor, slot)
 {
 	new total, extra
@@ -1125,14 +1145,22 @@ hobby_from(seed, anchor, slot)
 		return 0
 	if (extra > 0 && hobby_hash(seed, 0x6B1D2E31 + slot) * total < extra * 65536)
 	{
-		new r = hobby_hash(seed, 0x7C2E3F42 + slot) * extra / 65536
+		new best = -1, low
 		for (new i = 0; i < g_HobbyCount; i++)
 		{
 			new w = g_HobbyBuiltin[i] < 0 ? g_HobbyWeight[i] : max(g_HobbyWeight[i] - g_HobbyBase, 0)
-			if (r < w)
-				return i
-			r -= w
+			for (new j = 0; j < w; j++)
+			{
+				new t = hobby_ticket(seed, slot, g_HobbyIdHash[i], j)
+				if (best < 0 || t < low)
+				{
+					best = i
+					low = t
+				}
+			}
 		}
+		if (best >= 0)
+			return best
 	}
 	new h = anchor >= 0 && anchor < BUILTIN_COUNT ? g_HobbyOf[anchor] : -1
 	if (h >= 0 && g_HobbyWeight[h] > 0)
@@ -2301,6 +2329,25 @@ public cmd_selftest()
 		g_HobbyWeight[skate] = 20
 	}
 	st_check(stays, "own [hobbies]: making one more common keeps everyone already into it")
+	// ... and moves nobody else: a draw that changes goes to skate (the extra draw's tickets, hobby_ticket)
+	new bool:only = true, moved
+	for (new k = 0; k < 2000; k++)
+	{
+		new seed = name_seed(fmt("Bot%d", k))
+		new h = hobby_from(seed, k % BUILTIN_COUNT, 1)
+		g_HobbyWeight[skate] = 40
+		new h2 = hobby_from(seed, k % BUILTIN_COUNT, 1)
+		g_HobbyWeight[skate] = 20
+		if (h2 != h)
+		{
+			moved++
+			if (h2 != skate)
+				only = false
+		}
+	}
+	st_check(only && moved > 0, fmt("own [hobbies]: making one more common moves draws only to it (%d of 2000)", moved))
+	// (the same tickets as Bot people's: people.rs hobby_ticket)
+	st_check(hobby_ticket(12345, 0, name_seed("skate"), 3) == 964448552, fmt("own [hobbies]: the extra draw's tickets as the app has them (%d)", hobby_ticket(12345, 0, name_seed("skate"), 3)))
 	// two hobbies are never the same
 	new bool:two = true
 	for (new k = 0; k < 500; k++)
