@@ -13,6 +13,9 @@
 #endif
 #define _ls_motd_included
 
+/* (sends the page itself: show_motd would open a short one as a file, ls_motd_send.inc) */
+#include <ls_motd_send>
+
 /* 0: not known yet, 1: draws text only, -1: draws HTML */
 stock g_LsMotdPlain[MAX_PLAYERS + 1]
 /* A page asked for before the answer came: shown once it does (or as HTML after LS_MOTD_WAIT) */
@@ -209,7 +212,7 @@ stock ls_utf8_whole(const text[], n)
 	return n - k < want ? k : n
 }
 
-/* show_motd, as text for a client that can't draw HTML. Before the client's answer (just after
+/* show_motd (ls_motd_send), as text for a client that can't draw HTML. Before the client's answer (just after
  * it came in) the page waits for it, up to LS_MOTD_WAIT seconds. */
 stock ls_show_motd(id, const html[], const title[])
 {
@@ -223,10 +226,10 @@ stock ls_show_motd(id, const html[], const title[])
 	}
 	if (!ls_motd_plain(id))
 	{
-		show_motd(id, html, title)
+		ls_motd_send(id, html, title)
 		return
 	}
 	static text[1536]
 	ls_html_to_text(html, text, charsmax(text))
-	show_motd(id, text, title)
+	ls_motd_send(id, text, title)
 }

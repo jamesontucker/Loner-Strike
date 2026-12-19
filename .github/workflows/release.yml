@@ -128,6 +128,14 @@ jobs:
         shell: bash
         run: ./scripts/check-no-server-exec.sh
 
+      # a file name with ':' (a link, C:\...) stops a listen server's game (filesystem_stdio asserts
+      # !strchr(pFileName, ':')): the 2.0 Career match end crash
+      - name: Commands and MOTDs never name a file with ':' or from the root
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I ./scripts/check-no-colon-paths.py
+
       # every helper the Windows build ships (externalBin below) is stopped by the installer and
       # uninstaller first (app/src-tauri/nsis/hooks.nsh), or a running one blocks the update
       - name: The Windows installer stops every shipped helper
