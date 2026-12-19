@@ -125,6 +125,7 @@ test("Bot friends: a friend's card and Make a friend", async ({ page }) => {
 test("Career: Tryouts, Make a player", async ({ page }) => {
   const posts: [string, any][] = [];
   const view = read("career", "own-tryouts");
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const { errors } = await open(page, {
     section: "career",
     handle: (path, post, body) => {
@@ -181,7 +182,7 @@ test("Career co-op: a friend makes their player", async ({ page }) => {
     avail: null, votes: [], suggestions: [], offnights: { left: 2 }, version: "2.0.0", scrapbook: [],
   });
   const joined = { id: "cj-1", clan: "Basement Heroes", tag: "bH", game: "cstrike", host: "Gizmo", added: "2026-12-10", cache: null };
-  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
+  await page.addInitScript(() => localStorage.setItem("ls.career.inside", "0"));
   const { errors } = await open(page, {
     section: "career",
     handle: (path, post, body: any) => {
