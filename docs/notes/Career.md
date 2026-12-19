@@ -227,10 +227,16 @@ uses: older saves are read from there, or from the journal's last League change)
 role.rs, brain (bot_ls_caller, bot_ls_you_kind), gm_scrim and gm_tactics; POST /:id/role {kind, pos,
 caller}. Three separate things: running the clan (Captain, or Coach: your five are
 bots and you watch or skip), your starting position (entry, AWPer, lurker, support, anchor: the brain
-gives you a group of that kind in each plan), and who calls (you, or one of your four). A bot caller
-picks how plans finish, tells you your spot each round in team chat and calls rotations on CT. In
-chat you suggest ("how about rush b": he may say no, by trust) or overrule ("lets do rush b"). The
-record per round (gm_scrim "you": whether you went where he sent you, judged 20 s in), suggestions,
+gives you a group of that kind in each plan; a plan without one, most T plays, gets you the part that
+suits the position - the entry with the hit, an anchor or lurker off it, a support with two or more -
+drawn among the parts that suit about as well, one you just played less likely: brain PartFit. Before
+brain ls-120calls it was the biggest group every play, long A on dust2 most T rounds), and who calls
+(you, or one of your four). A bot caller picks how plans finish, tells you your spot each round in
+team chat ("you take long doors": a T part that waits on its way names that place) and calls
+rotations on CT. In chat you suggest ("how about rush b": he may say no, by trust) or overrule ("lets
+do rush b"). The record per round (gm_scrim "you", from the brain: yes as soon as you're on your part
+- its end, a hold, or on its way past its first stops; no only when you had 20 s from his call, alive,
+and weren't; a call a CT rotation took over first, or one you died before, isn't judged), suggestions,
 taken, overrules; after the night he reacts (ignored 3+ times: annoyed; followed in most of 5+:
 pleased; 2+ overrules: he remembers).
 
