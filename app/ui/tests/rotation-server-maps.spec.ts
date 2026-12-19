@@ -15,7 +15,7 @@ const RECORD = { mod: -7, section: "maps", name: "ze_jurassicpark4", maps: ["ze_
 
 /** The fake app with server s1 ("Dust2 only", on this computer) playing Zombie Escape without a
  *  list of its own. `job`: the setup job, asked each time. */
-async function app(page: Page, o: { job?: () => Body } = {}) {
+async function app(page: Page, o: { job?: () => Body; own?: Record<string, string[]>; more?: Body[] } = {}) {
   resetFake();
   const errors: string[] = [];
   const posts: [string, Body][] = [];
@@ -34,9 +34,9 @@ async function app(page: Page, o: { job?: () => Body } = {}) {
     if (srv === "s1") {
       if (p === "/api/extras") {
         const a = answer(p, post, body, srv) as Body;
-        return r.fulfill({ json: { ...a, modes: [...(a.modes as Body[]), { id: "ze", name: "Zombie Escape" }], current_mode: "ze", rotation: { ...(a.rotation as Body), modes: {} } } });
+        return r.fulfill({ json: { ...a, modes: [...(a.modes as Body[]), { id: "ze", name: "Zombie Escape" }], current_mode: "ze", rotation: { ...(a.rotation as Body), modes: o.own ?? {} } } });
       }
-      if (p === "/api/maps") return r.fulfill({ json: [...SERVER_MAPS, ...(s.copied ? ["ze_jurassicpark4"] : [])].map((name) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "download", fav: false, hidden: false, recent: -1 })) });
+      if (p === "/api/maps") return r.fulfill({ json: [...SERVER_MAPS, ...(s.copied ? ["ze_jurassicpark4"] : [])].map((name) => ({ name, cat: name.split("_")[0], nav: true, thumb: null, by: "", source: "download", fav: false, hidden: false, recent: -1 })).concat((o.more ?? []) as never[]) });
       if (p === "/api/modes/ze/maps") return r.fulfill({ json: ZE });
       if (p === "/api/gb/installed") return r.fulfill({ json: s.copied ? [RECORD] : [] });
       if (p === "/api/gb/uninstall") {
@@ -151,5 +151,51 @@ test("another server's copy doesn't show on this one", async ({ page }) => {
   await zeRotation(page);
   await expect(page.getByTestId("rot-not-here")).toBeVisible();
   await expect(page.getByTestId("rot-copying")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("a mode switched in game: the copy the app starts by itself shows, then what it added", async ({ page }) => {
+  const box: { s?: { copied: boolean }; at?: number } = {};
+  // (nothing for a few seconds, the switch is seen, the copy runs a few polls, then it's done)
+  const job = () => {
+    if (!box.at) return { state: "idle", steps: [], progress: 0 };
+    const n = Date.now() - box.at;
+    if (n < 3000) return { state: "idle", steps: [], progress: 0 };
+    if (n < 6000) return running("Copying 1 map for Zombie Escape");
+    if (box.s) box.s.copied = true;
+    return done;
+  };
+  const { errors, s, posts } = await app(page, { job });
+  box.s = s;
+  await zeRotation(page);
+  await expect(page.getByTestId("rot-can-copy")).toBeVisible();
+  box.at = Date.now();
+  await expect(page.getByTestId("rot-copying")).toHaveText("Copying 1 map for Zombie Escape…", { timeout: 12_000 });
+  await expect(page.getByTestId("rot-added")).toContainText("ze_jurassicpark4", { timeout: 12_000 });
+  await expect(page.getByTestId("rot-copying")).toHaveCount(0);
+  await expect(page.getByTestId("rot-can-copy")).toHaveCount(0);
+  expect(posts.some(([p]) => p === "/api/mapcopy")).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test("a map that crashes the game while it loads: not offered to add, marked in a list, and the list can't be saved", async ({ page }) => {
+  const broken = { name: "zm_halloween", cat: "zm", nav: false, thumb: null, by: "", source: "download", fav: false, hidden: true, recent: -1, broken: "That map crashes the game while it loads, so Loner-Strike doesn't play it." };
+  const deko = { ...broken, name: "zm_deko2", hidden: false, broken: undefined };
+  const { errors } = await app(page, { own: { zombie: ["zm_deko2", "zm_halloween"] }, more: [broken, deko] });
+  await openTab(page, "extras");
+  const pick = page.getByRole("combobox", { name: /Which rotation/ });
+  await pick.waitFor({ timeout: 20_000 });
+  await pick.selectOption("zombie");
+  const items = page.getByRole("list", { name: "Maps in the rotation" }).getByRole("listitem");
+  await expect(items).toHaveCount(2);
+  await expect(items.nth(1).getByTestId("rot-broken")).toHaveText("crashes the game while it loads: take it out");
+  await expect(items.nth(0).getByTestId("rot-broken")).toHaveCount(0);
+  await page.getByPlaceholder(/Type part of a map/).fill("zm_");
+  await expect(page.locator(".rot-matches")).not.toContainText("zm_halloween");
+  // taking a map out makes it a change: still can't be saved while the broken one is in it
+  await items.nth(0).getByRole("button", { name: /Remove/ }).click();
+  await expect(page.getByRole("button", { name: "Save rotation" })).toBeDisabled();
+  await page.getByRole("list", { name: "Maps in the rotation" }).getByRole("listitem").nth(0).getByRole("button", { name: /Remove/ }).click();
+  await expect(page.getByRole("button", { name: "Save rotation" })).toBeEnabled();
   expect(errors).toEqual([]);
 });

@@ -5,7 +5,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getJson, getJsonAt, postJson, useActions } from "../api";
-import { useSetupJob, waitForSetupJob } from "../queries";
+import { useSetupJob, useSetupJobWatch, waitForSetupJob } from "../queries";
 import type { MapInfo } from "../types";
 import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
@@ -260,7 +260,8 @@ type Installed = { mod: number; section: string; name?: string; maps?: string[];
 
 /** The copy running for this server, with its label ("Copying 4 maps for Zombie Escape…"), or null. */
 export function useServerCopy(server: string) {
-  const job = useSetupJob().data;
+  // (a copy the app starts by itself, after a mode switched in game, shows within a few seconds)
+  const job = useSetupJobWatch(4000).data;
   if (job?.state !== "running" || job.kind !== KIND || (job.server && job.server !== server)) return null;
   const step = job.steps.find((s) => s.state === "running") ?? job.steps[0];
   return step?.label || tr("mapCopy:copyProgress.copyingMaps");
@@ -280,8 +281,8 @@ export function ServerCopyBusy({ server }: { server: string }) {
 
 /** Under a server's rotation: the maps it names that the server doesn't have (Copy them for the
  *  ones your game has; the way to get the others), and the ones copied over from your game, each
- *  with Remove. A server on this computer gets them by itself when its mode is turned on or a
- *  rotation is saved; one on another machine only when Copy them is clicked. */
+ *  with Remove. A server on this computer gets them by itself when its mode is turned on (from the
+ *  app or in game) or a rotation is saved; one on another machine only when Copy them is clicked. */
 export function RotationMaps({ server, maps, installed, onChanged }: { server: string; maps: string[]; installed: Set<string>; onChanged: () => void }) {
   const qc = useQueryClient();
   const toast = useToast();

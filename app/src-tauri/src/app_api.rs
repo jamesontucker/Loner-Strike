@@ -1132,6 +1132,8 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     if !extra.args.iter().any(|a| a == "ls_career") {
         crate::career::feel::clear_game(&g);
     }
+    // maps that crash the game while they load: in its hidden list, so the plugin never offers them
+    g.hide_broken();
     if let Some(n) = req.bots {
         // (Play's count for the mode it starts: the one played last when it names none)
         let mode = req.mode.clone().filter(|m| !m.is_empty()).unwrap_or_else(|| current_mode(&g));

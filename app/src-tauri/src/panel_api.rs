@@ -108,7 +108,13 @@ async fn api_cmd(State(st): State<Shared>, headers: HeaderMap, body: Bytes) -> R
         // a mode turned on for a server on this computer: the maps its rotation names that the
         // server lacks and your game has go over (mapcopy::after_rotation_choice)
         let copying = match (cmd.as_str(), args.first()) {
-            ("gm_mode", Some(mode)) => crate::mapcopy::after_rotation_choice(g, mode, local.as_deref()),
+            ("gm_mode", Some(mode)) => {
+                // (noted as the app's own switch: the watch for in-game switches leaves it)
+                if let Some(e) = g.dedicated.then(|| crate::servers::load().into_iter().find(|e| e.dir.join(&e.game) == g.dir)).flatten() {
+                    crate::mapcopy::note_mode(&e.id, mode);
+                }
+                crate::mapcopy::after_rotation_choice(g, mode, local.as_deref())
+            }
             _ => None,
         };
         Ok::<_, CmdError>((r, copying))

@@ -410,6 +410,9 @@ pub fn plan(f: &Finder, hl: &Path, map: &str, t: &Target) -> Result<Plan, Skip> 
 /// (maps/<map>.*: the .bsp, the bots' .nav, .lsv and .lsh hints, its .res and .txt) go in over the server's
 /// older ones (Parity A: "Teach bots and send to my servers" after a compile). Nothing else is.
 pub fn plan_with(f: &Finder, hl: &Path, map: &str, t: &Target, replace: bool) -> Result<Plan, Skip> {
+    if crate::maps::broken(map) {
+        return Err(Skip::Why("it crashes the game while it loads".into()));
+    }
     let m = find_local(f, hl, map, &t.game).ok_or_else(|| Skip::Why("it isn't in your game any more".into()))?;
     if bsp_version(&m.bsp) != Some(BSP_VERSION) {
         return Err(Skip::Why("its map file isn't one Counter-Strike servers can load".into()));
@@ -888,8 +891,8 @@ pub fn missing_from_rotation(f: &Finder, hl: Option<&Path>, t: &Target, listed: 
     let mut out = Vec::new();
     for name in listed {
         let low = name.to_lowercase();
-        // every server has CS 1.6's own maps
-        if !servers::safe_map(name) || server_has.contains(&low) || crate::maps::STOCK_CS.contains(&low.as_str()) || !seen.insert(low.clone()) {
+        // every server has CS 1.6's own maps; one that crashes the game while it loads is never played
+        if !servers::safe_map(name) || server_has.contains(&low) || crate::maps::STOCK_CS.contains(&low.as_str()) || crate::maps::broken(name) || !seen.insert(low.clone()) {
             continue;
         }
         let page = pages.get(&low).copied();
@@ -929,6 +932,61 @@ pub fn after_rotation_choice(g: &crate::game::Game, mode: &str, local: Option<&c
     rotation_copy(&e, Some(local.hl.as_path()), &listed, &server_maps(&e), &pages, &title, &|maps, label| {
         start_titled(local.hl.clone(), local.store.records(), maps, vec![e.id.clone()], Vec::new(), Some(label))
     })
+}
+
+/// The mode each server on this computer was last seen playing (by id), for watch_modes
+static SEEN_MODES: Mutex<Option<HashMap<String, String>>> = Mutex::new(None);
+/// The app (for the player's own game), once watch_modes is on
+static APP: std::sync::OnceLock<Shared> = std::sync::OnceLock::new();
+
+/// A server's status (Game::state, from its status.json): the mode it switched to since it was last
+/// seen, or None. The first sight only notes the mode (the app opened, or the server started: no
+/// switch seen), and so does a status that doesn't answer; the same mode again is no switch.
+pub fn switched_mode(seen: &mut HashMap<String, String>, id: &str, status: &Value) -> Option<String> {
+    if status["online"] != json!(true) {
+        return None;
+    }
+    let mode = status["state"]["mode"].as_str().filter(|m| !m.is_empty())?;
+    match seen.insert(id.to_string(), mode.to_string()) {
+        Some(old) if old != mode => Some(mode.to_string()),
+        _ => None,
+    }
+}
+
+/// Notes the mode a server plays now (a switch the app made itself, so the watch doesn't take it
+/// for one made in game).
+pub fn note_mode(id: &str, mode: &str) {
+    SEEN_MODES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(id.to_string(), mode.to_string());
+}
+
+/// A mode switched in game (the Game Mode Menu, a vote) on a server on this computer gets the same
+/// copy as one the app switches (after_rotation_choice): each running server's status is looked at
+/// every 10 seconds, and a switch starts the copy once. Servers on other machines are left alone
+/// (their Rotation & extras lists the maps, with Copy them).
+pub fn watch_modes(st: Shared) {
+    if APP.set(st).is_err() {
+        return;
+    }
+    std::thread::spawn(|| loop {
+        std::thread::sleep(std::time::Duration::from_secs(10));
+        for e in servers::load().into_iter().filter(|e| e.ready && e.remote.is_none() && servers::running(&e.id)) {
+            let Some(g) = servers::game_for(&e.id, || None) else { continue };
+            let status = g.state();
+            let switched = switched_mode(SEEN_MODES.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new), &e.id, &status);
+            if let Some(mode) = switched {
+                if let Some(c) = mode_turned_on(&g, &mode) {
+                    eprintln!("map copy: {} switched to {mode} in game: {}", e.name, c["label"].as_str().unwrap_or_default());
+                }
+            }
+        }
+    });
+}
+
+/// after_rotation_choice for a mode turned on outside a request (a server started in a mode, a
+/// switch made in game): the player's own game from the app.
+pub fn mode_turned_on(g: &crate::game::Game, mode: &str) -> Option<Value> {
+    let local = APP.get()?.local_game();
+    after_rotation_choice(g, mode, local.as_deref())
 }
 
 /// after_rotation_choice's choice, with `start` starting the copy (maps, label -> job id).
@@ -1366,7 +1424,8 @@ mod tests {
         put(&srv, "cstrike/maps/ze_jurassicpark4.nav", &nav(map.len() as u32));
         put(&srv, "cstrike/maps/ze_mario_tower_lg.nav", &nav(1));
         let t = Target { name: "Tester".into(), game: "cstrike".into(), dir: srv.clone(), machine: None };
-        let listed: Vec<String> = ["ze_glacial_facility_dp", "ze_jurassicpark4", "ze_mario_tower_lg", "de_dust2", "ze_dustwood_lb", "ZE_JURASSICPARK4", "bad name;"].iter().map(|s| s.to_string()).collect();
+        put(&hl, "cstrike/maps/zm_halloween.bsp", &map);
+        let listed: Vec<String> = ["ze_glacial_facility_dp", "ze_jurassicpark4", "ze_mario_tower_lg", "de_dust2", "ze_dustwood_lb", "ZE_JURASSICPARK4", "bad name;", "zm_halloween"].iter().map(|s| s.to_string()).collect();
         let has: HashSet<String> = ["ze_glacial_facility_dp".to_string()].into();
         let pages: HashMap<String, i64> = [("ze_jurassicpark4".to_string(), 98191), ("ze_mario_tower_lg".to_string(), 98226)].into();
         let f = Finder::default();
@@ -1378,8 +1437,9 @@ mod tests {
                 json!({"name": "ze_mario_tower_lg", "copy": false, "mod": 98226}),
                 json!({"name": "ze_dustwood_lb", "copy": false, "mod": null}),
             ],
-            "the server's own and CS 1.6's maps aren't listed, nor a name twice"
+            "the server's own and CS 1.6's maps aren't listed, nor a name twice, nor one that crashes while it loads"
         );
+        assert!(matches!(plan(&f, &hl, "zm_halloween", &t), Err(Skip::Why(_))), "never copied");
         // with no game on this computer, nothing can be copied
         let none = missing_from_rotation(&f, None, &t, &listed, &has, &pages);
         assert!(none.iter().all(|m| m["copy"] == false) && none.len() == 3, "{none:?}");
@@ -1436,6 +1496,21 @@ mod tests {
         assert_eq!(rotation_copy(&here, Some(&hl), &listed, &has, &HashMap::new(), &title, &|_, _| Err("busy".into())), None);
         assert_eq!(asked.borrow().len(), 1);
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A mode switched in game shows in the server's status: the copy starts once for it, not on
+    /// every status poll, and not for the first status seen or one that doesn't answer.
+    #[test]
+    fn a_mode_switched_in_game_starts_the_copy_once() {
+        let st = |mode: &str| json!({"online": true, "state": {"mode": mode, "map": "de_dust2"}});
+        let mut seen = HashMap::new();
+        let polls = [st("classic"), st("classic"), json!({"online": false}), st("ze"), st("ze"), st("ze"), json!({"online": true, "state": {"mode": ""}}), st("ze"), st("classic")];
+        let starts: Vec<Option<String>> = polls.iter().map(|p| switched_mode(&mut seen, "t", p)).collect();
+        assert_eq!(starts, [None, None, None, Some("ze".to_string()), None, None, None, None, Some("classic".to_string())]);
+        // each server on its own; a switch the app made itself is noted, so it isn't one again
+        assert_eq!(switched_mode(&mut seen, "other", &st("ze")), None, "first sight");
+        seen.insert("t".into(), "zp5".into());
+        assert_eq!(switched_mode(&mut seen, "t", &st("zp5")), None);
     }
 
     #[test]

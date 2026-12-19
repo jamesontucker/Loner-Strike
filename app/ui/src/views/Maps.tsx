@@ -29,10 +29,10 @@ const SOURCE = () => ({ stock: tr("maps:cameWithTheGame"), download: tr("maps:or
 const sourceOf = (m: MapInfo): MapInfo["source"] => (m.source === "download" && (m.mod ?? 0) < 0 ? "added" : m.source);
 /** A map only in the other game's folder that this game can't load: a Condition Zero map
  *  in Counter-Strike 1.6 (Condition Zero loads 1.6's maps too). */
-const cantLoad = (m: MapInfo) => !!m.other && m.otherGame === "Condition Zero";
+const cantLoad = (m: MapInfo) => (!!m.other && m.otherGame === "Condition Zero") || !!m.broken;
 /** What a map from the other game's folder says about itself: short on its card, whole on its sheet. */
 const otherNote = (m: MapInfo): [string, string] =>
-  cantLoad(m)
+  m.otherGame === "Condition Zero"
     ? [tr("maps:forConditionZero"), tr("maps:origin.czOnly")]
     : [m.otherGame ? tr("maps:origin.fromGame", { game: m.otherGame }) : tr("maps:origin.fromOther"), tr("maps:origin.cs16")];
 /** Cards drawn at first: a few thousand at once makes the page slow; the rest come with Show more. */
@@ -423,7 +423,8 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
               ) : null;
             })()}
             {!live && currentTarget() && !cantLoad(picked) && <p className="muted">{t("card.startServer")}</p>}
-            {!live && !currentTarget() && picked.hidden && <p className="muted">{t("card.hiddenNote")}</p>}
+            {picked.broken && <p className="err-text" data-testid="map-broken">{picked.broken}</p>}
+            {!live && !currentTarget() && picked.hidden && !picked.broken && <p className="muted">{t("card.hiddenNote")}</p>}
             <div className="row">
               {cantLoad(picked) ? null : live ? (
                 <BusyButton className="btn primary" busy={busy(key("change"))} label={t("playName", { name: picked.name })} busyLabel={t("changing")} onClick={() => { setPicked(null); changeMap(picked.name); }} />
@@ -431,14 +432,14 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
                 !currentTarget() && !picked.hidden && <button className="btn primary" onClick={() => startOn(picked.name)}>{t("startOn", { map: picked.name })}</button>
               )}
               <BusyButton busy={busy(key(`flag:fav:${picked.name}`))} label={picked.fav ? t("removeFromFavorites") : t("addToFavorites")} busyLabel={t("saving")} onClick={() => flag(picked, "fav", !picked.fav)} />
-              <BusyButton busy={busy(key(`flag:hidden:${picked.name}`))} label={picked.hidden ? t("showAgain") : t("hide")} busyLabel={picked.hidden ? t("showing") : t("hiding")} onClick={() => flag(picked, "hidden", !picked.hidden)} />
+              {!picked.broken && <BusyButton busy={busy(key(`flag:hidden:${picked.name}`))} label={picked.hidden ? t("showAgain") : t("hide")} busyLabel={picked.hidden ? t("showing") : t("hiding")} onClick={() => flag(picked, "hidden", !picked.hidden)} />}
               {canTeach && picked.nav && (
                 <span className="row">
                   <BusyButton busy={busy(key(`send:${picked.name}`))} label={t("sendToServers")} busyLabel={t("sending")} onClick={() => sendNav(picked.name)} />
                   <Info text={SEND_INFO()} />
                 </span>
               )}
-              {canCopy && hasServers && (
+              {canCopy && hasServers && !picked.broken && (
                 <button className="btn" onClick={() => { setCopyMap(picked.name); setPicked(null); }}>{t("copyToAServer")}</button>
               )}
               {/* look inside it (Tools is on this computer only, and reads your own game's maps) */}

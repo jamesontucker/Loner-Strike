@@ -413,6 +413,9 @@ pub fn check_rotation(maps: &[String], installed: &BTreeMap<String, String>, mai
         let Some(name) = installed.get(&m.to_lowercase()) else {
             return Err(format!("{m} isn't installed."));
         };
+        if crate::maps::broken(m) {
+            return Err(format!("{m} crashes the game while it loads. Take it out of the list."));
+        }
         if !seen.insert(m.to_lowercase()) {
             return Err(format!("{m} is in the list twice."));
         }
@@ -1041,6 +1044,9 @@ mod tests {
         assert!(check_rotation(&v(&["../x"]), &installed, true).is_err());
         assert!(check_rotation(&[], &installed, true).is_err(), "the main rotation can't be empty");
         assert!(check_rotation(&[], &installed, false).is_ok(), "a mode's can: it then uses the main one");
+        let mut with_broken = installed.clone();
+        with_broken.insert("zm_halloween".into(), "zm_halloween".into());
+        assert_eq!(check_rotation(&v(&["de_dust2", "ZM_Halloween"]), &with_broken, false).unwrap_err(), "ZM_Halloween crashes the game while it loads. Take it out of the list.");
 
         let dir = tmp("rotation");
         let data = dir.join("data");

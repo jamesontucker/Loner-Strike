@@ -260,11 +260,13 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
   useReportDirty(dirty, onDirty);
   const modeName = (id: string) => ((m) => (m ? shownMode(m) : id))(d.modes.find((m) => m.id === id));
   const installed = useMemo(() => new Set(maps.map((m) => m.name.toLowerCase())), [maps]);
+  // (maps that crash the game while they load: never saved in a rotation)
+  const broken = useMemo(() => new Set(maps.filter((m) => m.broken).map((m) => m.name.toLowerCase())), [maps]);
   const inList = new Set(list.map((m) => m.toLowerCase()));
   const q = query.trim().toLowerCase();
   const matches = q
     ? maps
-        .filter((m) => !inList.has(m.name.toLowerCase()) && MAP_NAME.test(m.name) && (m.name.toLowerCase().includes(q) || (m.title ?? "").toLowerCase().includes(q)))
+        .filter((m) => !m.broken && !inList.has(m.name.toLowerCase()) && MAP_NAME.test(m.name) && (m.name.toLowerCase().includes(q) || (m.title ?? "").toLowerCase().includes(q)))
         .slice(0, 12)
     : [];
 
@@ -403,6 +405,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
                     <span className="rot-name">
                       {m}
                       {maps.length > 0 && !installed.has(m.toLowerCase()) && <span className="err-text"> {tr("serverExtras:rotation.notInstalled")}</span>}
+                      {broken.has(m.toLowerCase()) && <span className="err-text" data-testid="rot-broken"> {tr("serverExtras:rotation.crashesOnLoad")}</span>}
                     </span>
                     <span className="rot-actions">
                       <button className="btn icon" aria-label={tr("serverExtras:labels.moveMapUp", { map: m })} disabled={i === 0} onClick={() => move(i, i - 1)}><Glyph d={UP()} /></button>
@@ -443,7 +446,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
             )}
 
             <div className="row">
-              <BusyButton className="btn primary" busy={busy(rotKey("save"))} disabled={rotBusy || !dirty || missing.length > 0 || (!scope && (list.length === 0 || !!d.rotation.main_error))} label={tr("serverExtras:rotation.saveRotation")} busyLabel={tr("serverExtras:rotation.saving")} onClick={save} />
+              <BusyButton className="btn primary" busy={busy(rotKey("save"))} disabled={rotBusy || !dirty || missing.length > 0 || list.some((m) => broken.has(m.toLowerCase())) || (!scope && (list.length === 0 || !!d.rotation.main_error))} label={tr("serverExtras:rotation.saveRotation")} busyLabel={tr("serverExtras:rotation.saving")} onClick={save} />
               <button className="btn" disabled={list.length < 2} onClick={shuffle}>{tr("serverExtras:rotation.shuffle")}</button>
               {dirty && <button className="btn" onClick={() => setDraft(null)}>{tr("serverExtras:rotation.undoChanges")}</button>}
               {scope && own && <BusyButton className="btn danger push" busy={busy(rotKey("drop"))} disabled={rotBusy} label={OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.useTheMapsMadeFor") : tr("serverExtras:rotation.useTheMainRotation")} busyLabel={tr("serverExtras:rotation.removing")} onClick={dropOwn} />}
@@ -747,7 +750,7 @@ function Schedule({ d, maps, send, saveSettings }: { d: Data; maps: MapInfo[]; s
   const empty = d.settings.empty;
   const { run, busy } = useActions();
   const pickEmpty = (what: "map" | "mode", v: string) => run(xk(`empty:${what}`), () => saveSettings((cur) => ({ empty: { ...cur.empty, [what]: v } })), what === "map" ? tr("serverExtras:schedule.savingTheMapToGo") : tr("serverExtras:schedule.savingTheModeToGo"));
-  const names = useMemo(() => maps.map((m) => m.name).filter((n) => MAP_NAME.test(n)).sort((a, b) => a.localeCompare(b)), [maps]);
+  const names = useMemo(() => maps.filter((m) => !m.broken).map((m) => m.name).filter((n) => MAP_NAME.test(n)).sort((a, b) => a.localeCompare(b)), [maps]);
   const options = empty.map && !names.some((n) => n.toLowerCase() === empty.map.toLowerCase()) ? [empty.map, ...names] : names;
   const firstMap = d.rotation.main.find((m) => names.includes(m)) ?? names[0] ?? "de_dust2";
   const turnOn = (on: boolean) => saveSettings((cur) => ({ empty: { ...cur.empty, on, map: cur.empty.map || firstMap } }));
