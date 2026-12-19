@@ -245,7 +245,7 @@ fn changed_at(p: &Path) -> i64 {
 pub fn drop_stale(dir: &Path, v: &mut Value) {
     let Some(time) = v["time"].as_i64() else { return };
     let mode = v["mode"].as_str().filter(|m| crate::tools::weapons::mode_ok(m)).map(str::to_string);
-    let after = |p: PathBuf| changed_at(&p) > time;
+    let after = |p: &Path| changed_at(p) > time;
     // (a stock Half-Life file, like models/player/barney, is in the base game's valve folder)
     let valve = dir.parent().map(|h| h.join("valve"));
     let stale = |it: &Value| -> bool {
@@ -258,7 +258,7 @@ pub fn drop_stale(dir: &Path, v: &mut Value) {
             let there = if here.is_file() { Some(here) } else { valve.as_ref().map(|d| d.join(rel)).filter(|p| p.is_file()) };
             match there {
                 None => return true,
-                Some(p) if after(p) => return true,
+                Some(p) if after(&p) => return true,
                 _ => {}
             }
         }
@@ -270,7 +270,7 @@ pub fn drop_stale(dir: &Path, v: &mut Value) {
         } else {
             return false;
         };
-        after(dir.join(list)) || mode.as_ref().is_some_and(|m| after(dir.join(crate::tools::weapons::MODES_DIR).join(format!("{m}.{ext}.ini"))))
+        after(&dir.join(list)) || mode.as_ref().is_some_and(|m| after(&dir.join(crate::tools::weapons::MODES_DIR).join(format!("{m}.{ext}.ini"))))
     };
     if let Some(list) = v.get_mut("left_out").and_then(Value::as_array_mut) {
         let before = list.len();
