@@ -2331,14 +2331,14 @@ public cmd_selftest()
 		sexOk = sexOk && decide_woman("Dave", pct) && !decide_woman("[x] zorblax", pct) && decide_woman("Quux", pct)
 	}
 	st_check(sexOk, "chosen: [people] sex= over [sex] over [names], at 0 and at 100 women")
-	// a Career night's line (night.rs: the clan tag first, sex= with the rest) at the usual 10%% women: a woman
-	// whose name says nothing is a woman, a man named like a woman ("Maria") a man; her aim is read too
+	// a Career night's line (night.rs: the clan tag first, sex= with the rest) at the usual 10% women: a woman
+	// whose name says nothing is a woman, a man whose name says woman ("Anna_x") a man; her aim is read too
 	new career[192]
-	st_file("_st_people_career.ini", "[people]^n[bH]Zorb|-|talk=quiet temper=normal style=rusher region=us sex=woman aim=70 reflexes=66^n[bH]Maria|-|talk=quiet style=lurker region=se sex=man aim=62^n", career, charsmax(career))
+	st_file("_st_people_career.ini", "[people]^n[bH]Zorb|-|talk=quiet temper=normal style=rusher region=us sex=woman aim=70 reflexes=66^n[bH]Anna_x|-|talk=quiet style=lurker region=se sex=man aim=62^n", career, charsmax(career))
 	read_people_file(career, true)
 	delete_file(career)
-	new fZorb = fixed_index("Zorb"), fMaria = fixed_index("Maria")
-	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Maria", 10, fMaria) && decide_woman("Maria", 10), fmt("a Career line ^"[bH]Zorb|-|... sex=woman aim=70^" is read (not a heading); at 10%% women she's a woman, [bH]Maria sex=man a man (%d %d %d %d %d %d)", fZorb, fMaria, fZorb >= 0 ? g_FixAim[fZorb] : -9, fZorb >= 0 ? g_FixSex[fZorb] : -9, fMaria >= 0 ? g_FixSex[fMaria] : -9, decide_woman("Maria", 10)))
+	new fZorb = fixed_index("Zorb"), fMaria = fixed_index("Anna_x")
+	st_check(fZorb >= 0 && fMaria >= 0 && g_FixAim[fZorb] == 70 && decide_woman("[bH]Zorb", 10, fZorb) && !decide_woman("[bH]Anna_x", 10, fMaria) && decide_woman("Anna_x", 10), fmt("a Career line ^"[bH]Zorb|-|... sex=woman aim=70^" is read (not a heading); at 10%% women she's a woman; [bH]Anna_x sex=man a man though his name says woman (%d %d %d %d %d %d)", fZorb, fMaria, fZorb >= 0 ? g_FixAim[fZorb] : -9, fZorb >= 0 ? g_FixSex[fZorb] : -9, fMaria >= 0 ? g_FixSex[fMaria] : -9, decide_woman("Anna_x", 10)))
 	st_check(decide_woman("Old", 100, fOld) && !decide_woman("Old", 0, fOld) && decide_woman("Anna", 100) && !decide_woman("Anna", 0) && !decide_woman("Bad", 0) && sex_index("Old") < 0, "automatic: [names] and gm_women as before")
 	delete_file(path)
 
