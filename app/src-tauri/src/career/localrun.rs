@@ -692,8 +692,18 @@ async fn local_bench_real() {
     let req = PlayReq { night: scrim.clone(), how: Some("watch".into()), resume: false, lang: None };
     let (_, Json(v)) = api_play(State(st.clone()), UrlPath(cid.clone()), headers.clone(), Some(axum::Extension(crate::server::OnComputer)), Json(req)).await;
     assert!(v.get("error").is_none(), "Play (watch): {v}");
+    // (the night's server is on a free port here, not the game's 27015: the app's game points at it, as the app's
+    // own does at the person's game, so the overlay's route and these checks reach it)
+    let port = loop {
+        if let Some(p) = RUN.lock().unwrap().as_ref().map(|r| r.port) {
+            break p;
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    };
+    *st.current.write().unwrap() = Some(Arc::new(crate::game::Game::on_port(&hl, "cstrike", port, false)));
     let g = st.game().unwrap();
-    let status = || std::fs::read_to_string(g.data.join("scrim_status.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
+    // (gm_scrim's live feed for the night: phase, round; a Career night writes no scrim_status.json)
+    let status = || std::fs::read_to_string(g.data.join(night::LIVE_FILE)).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).unwrap_or(Value::Null);
     let cvar = |name: &str| {
         let r = g.rcon.send(name).unwrap_or_default();
         r.split('"').nth(3).unwrap_or("").to_string()
@@ -745,19 +755,19 @@ async fn local_bench_real() {
         }
     }
     println!("calls (suggested taken overruled): {:?} after {tried} suggestions", cvar("gm_career_calls"));
-    // the clan's timeout, as the overlay's Timeout button asks for it
+    // the clan's timeout, as the overlay's Timeout button asks for it (pausable off first: the engine's default may be
+    // on, and gm_scrim turns it on only for the pause it starts)
+    let _ = g.rcon.send("pausable 0");
     let (code, Json(t)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "timeout".into() })).await;
     println!("timeout: {code} {t}");
+    // (the clan's pause starts at the next freeze time: gm_scrim's pause_now sets pausable 1 and pauses the game)
     let mut paused = false;
-    for _ in 0..40 {
+    for _ in 0..60 {
         tokio::time::sleep(Duration::from_secs(3)).await;
-        let s = status();
-        if s["pause_pending"].as_i64() == Some(1) || s["paused"].as_i64() == Some(1) {
-            println!("scrim status: pause_pending {} paused {} round {}", s["pause_pending"], s["paused"], s["round"]);
+        if cvar("pausable") == "1" {
+            println!("paused: pausable 1, round {}", status()["round"]);
             paused = true;
-            if s["paused"].as_i64() == Some(1) {
-                break;
-            }
+            break;
         }
     }
     let (code2, Json(u)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "unpause".into() })).await;
