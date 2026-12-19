@@ -3,6 +3,14 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## First install head moved: **install-r57 = c9ed0b931** = 71f5ef8d6 + chatlabels-120 (f14r11's cargo rerun, gn13again 01:20-01:34: 2405 passed /
+7 failed = the 5 known + botchat every_shipped_section_has_a_plain_label (7 new sections r_mygo, r_offer_* from callouts-cat had no
+chatlines.json label) + the_ui_fixtures_are_what_the_app_answers (status-en/de.json out of date)). Fix: b2d2ced56 labels (en; i18n-keys-check and
+us-english-check clean), c9ed0b931 fixtures written again on the PC (LS_WRITE_FIXTURES=1; only r_mygo's section added, line numbers moved);
+`cargo test tools::botchat::` 12/0 after. Merged to feat14 too (36bb29b25). The PC tree has both files. MCP coverage/questions/night green.
+Also: timeout.exe returns at once in a scheduled task (no console), so every slot/wait loop of mine never waited (f14r11's first gn13 NOSLOT at
+00:16, two rgnr9 copies left empty slot dirs): all mine now use powershell Start-Sleep (fixsleep.ps1); the stale slot dirs removed.
+
 ## career-looks-120 b5b387fb3 (9 commits on 7e287f0dc) -> 12b9fffe0, clean, second install (gm_scrim, gm_people, gm_botvoice recompiled in the
 second run; career-looks.spec.ts). career-ia-120 next: Team.tsx imports - keep looks' LooksButton, drop StatsExport; both gated together.
 
