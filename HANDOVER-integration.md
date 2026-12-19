@@ -11,7 +11,8 @@ DEADLINE 60 min.
 
 ## career-calls-120 3692db05d -> 78a99ae53, sexpick-120 17d0fc9d9 -> e39795b7d (both clean; night.rs: sexpick's sex= people line sits on HEAD's)
 - Brain **ls-120r8 05ac64d7** = ls-120r7 eb54fe5b + ls-120calls 9c2b80c5 (clean; Utility still to come). Windows: F:\ls-dev\r8brain\grgnr8.cmd (rgnr8.cmd
-  through guard.ps1). Linux r8 .so: not built (bench, via the coordinator). f14r11 uses brain-r8.dll if it's there, else r7 (r11.log says which).
+  through guard.ps1). Linux r8 .so: ~/loner-strike-bench/r8brain/cs-r8.so sha256 2601489226eb...f474fd (Debian 11 release image, GLIBC_2.7, GLIBCXX 3.4.15; checked here).
+  Windows r8 built 22:21 (RGDONE 0): F:\ls-dev\r8brain\brain-r8.dll sha256 2F39B760C85F...; f14r11 uses it (r11.log says which).
 - The 3 new gm_scrim keys (SC_GOING_LIVE_ALL, SC_OVER_WIN_CLAN, SC_HUD_OVER_WIN_CLAN) are only in loner_en.txt, like ~370 other en-only keys
   (TRANSLATING.md: a missing key falls back to English). f14r11's mltest.py proves it on a test server: bench plugin sf_ml (F:\ls-dev\c13\sfml)
   prints each key through %L with amx_language de / en / ru, plus a de-translated key and a missing one (ML_NOTFOUND expected for that only).
