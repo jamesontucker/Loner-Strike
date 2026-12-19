@@ -138,9 +138,18 @@ new Float:g_LiveAt, Float:g_LiveDownUntil, g_LiveN
 // A live line that didn't come: the model slow (busy card: a game, OBS, Discord on it too) or down. Slow: a short
 // pause that grows only while answers keep not coming (g_LiveMiss in a row), and for a while close pack phrases
 // are said rather than asking it (g_LiveSlowUntil); down (errors, a closed connection): 10 s, as before.
-enum { LF_SLOW, LF_DOWN, LF_LOCAL }
+enum { LF_SLOW, LF_DOWN, LF_LOCAL, LF_CHAT }
 #define SLOW_KEEP 30.0
 new g_LiveMiss, Float:g_LiveSlowUntil
+// Chat lines (banter, replies; not answers to an order) may wait longer while the model is slow, as a real player's
+// reply comes a few seconds late: g_ChatWait grows by a second with each chat line that didn't come, and follows how
+// long answers really take, up to CHAT_WAIT_MAX. Their timeouts never count toward "down". Answers to an order keep
+// the game's own wait, and never wait behind a chat line being made (its pack phrase, else typed at once).
+#define CHAT_WAIT_MAX 6.0
+#define HOLD_MAX 3.0
+new Float:g_ChatWait, bool:g_LiveAck, Float:g_LiveWaitNow
+// a chat line's clip that came while another was being said: held until the channel is free (up to HOLD_MAX)
+new g_HoldBot, g_HoldUser, bool:g_HoldTeam, g_HoldText[LANG_LINE], g_HoldPath[192], Float:g_HoldUntil
 // the answer as it comes: its head ("OK^t" / "ERR^t..."), then (OK) the clip's file being written
 new g_LiveHead[LIVE_HEAD], g_LiveHeadLen, bool:g_LiveOk, g_LiveFile, g_LivePath[192], g_LiveAcc, g_LiveBits, g_LiveBytes
 new g_LiveOut[1024], g_LiveOutN
@@ -1316,11 +1325,12 @@ queue_drop(i)
 
 // nobody talking: no bot's clip playing or being made, the host not talking to the bots, and a short gap
 // since the last one ended
-bool:channel_free(Float:now)
+// (but_live: a live line being made doesn't count - the channel itself is still quiet)
+bool:channel_free(Float:now, bool:but_live = false)
 {
 	if (g_HostTalk && now - g_HostTalkAt > 20.0)
 		g_HostTalk = false    // (a key that never said it was let go)
-	if (g_LiveSock || g_HostTalk || now < g_ChanFree || now < g_HostQuietAt + GAP)
+	if ((g_LiveSock && !but_live) || g_HoldBot || g_HostTalk || now < g_ChanFree || now < g_HostQuietAt + GAP)
 		return false
 	for (new i = 1; i <= MaxClients; i++)
 		if (g_File[i])
@@ -1328,8 +1338,42 @@ bool:channel_free(Float:now)
 	return true
 }
 
+bool:clip_playing()
+{
+	for (new i = 1; i <= MaxClients; i++)
+		if (g_File[i])
+			return true
+	return false
+}
+
+// The held chat clip: said once the channel is free, typed if that takes longer than HOLD_MAX
+hold_run(Float:now)
+{
+	new id = g_HoldBot
+	if (!id)
+		return
+	if (!is_user_connected(id) || get_user_userid(id) != g_HoldUser)
+	{
+		g_HoldBot = 0
+		return
+	}
+	if (!clip_playing() && now >= g_ChanFree && start(id, g_HoldPath))
+	{
+		g_HoldBot = 0
+		decided(id, g_HoldText, ST_LIVE)
+		return
+	}
+	if (now > g_HoldUntil)
+	{
+		g_HoldBot = 0
+		typed_back(id, g_HoldText, g_HoldTeam)
+		decided(id, g_HoldText, ST_FAIL)
+	}
+}
+
 public task_queue()
 {
+	hold_run(get_gametime())
 	if (g_QN)
 		queue_run()
 }
@@ -1354,6 +1398,10 @@ queue_run()
 			decided(id, text, ST_BUSY)
 		}
 	}
+	// (an answer to an order never waits behind a chat line being made: the channel is still quiet then, so its
+	// pack phrase is said now, or it's typed now)
+	if (g_LiveSock && !g_LiveAck && channel_free(now, true))
+		acks_now()
 	if (!channel_free(now))
 		return
 	// (answers to an order go first: the person who gave it hears it was taken before the chat waiting
@@ -1376,12 +1424,44 @@ queue_run()
 		}
 		else if (line >= 0 && play_line(id, line))
 			decided(id, text, ST_PACK, g_LName[line], free)
-		else if (!live_ready() || model_lang(code) < 0 || !live_ask(id, text, team, code))
+		else if (!live_ready() || model_lang(code) < 0 || !live_ask(id, text, team, code, pass == 0))
 		{
 			typed_back(id, text, team)
 			decided(id, text, ST_FAIL)
 		}
 		return
+	}
+}
+
+// Answers to an order waiting while a chat line is being made: a pack phrase now (one, the channel is then busy),
+// else typed now
+acks_now()
+{
+	for (new i = 0; i < g_QN; i++)
+	{
+		if (!g_QAck[i])
+			continue
+		new id = g_QBot[i]
+		if (get_gametime() < g_BotRest[id])
+			continue
+		new text[LANG_LINE], bool:team = g_QTeam[i], line = g_QLine[i], bool:free = g_QFree[i]
+		copy(text, charsmax(text), g_QText[i])
+		queue_drop(i--)
+		if (!all_hear(id, team))
+		{
+			typed_back(id, text, team)
+			decided(id, text, ST_UNHEARD)
+		}
+		else if (line >= 0 && play_line(id, line))
+		{
+			decided(id, text, ST_PACK, g_LName[line], free)
+			return
+		}
+		else
+		{
+			typed_back(id, text, team)
+			decided(id, text, ST_FAIL)
+		}
 	}
 }
 
@@ -1670,14 +1750,31 @@ live_open()
 	return sock > 0 ? sock : 0
 }
 
-// How long this game waits for a live line (gm_botvoice_live_wait), in ms: told to ls-tts, so it never spends its turn
-// on a line the game has already typed
-live_wait_ms()
+// (told to ls-tts with the line, SAY@<ms>, so it never spends its turn on a line the game has already typed)
+// The wait for one live line, in seconds: an answer to an order, or the model not slow lately, the game's own
+// (gm_botvoice_live_wait); a chat line while it's slow, the chat wait it has grown to (up to CHAT_WAIT_MAX)
+Float:live_wait_for(bool:ack)
 {
-	return clamp(floatround(get_pcvar_float(g_pLiveWait) * 1000.0), 100, 60000)
+	new Float:base = get_pcvar_float(g_pLiveWait)
+	if (ack || !live_slow())
+		return base
+	return floatclamp(g_ChatWait, base, floatmax(base, CHAT_WAIT_MAX))
 }
 
-bool:live_ask(id, const text[], bool:team, const code[])
+// A chat line that didn't come in its wait: the next may wait a second longer
+live_chat_missed(Float:waited)
+{
+	g_ChatWait = floatmin(floatmax(g_ChatWait, waited) + 1.0, CHAT_WAIT_MAX)
+}
+
+// An answer that took `took` seconds while the model was slow: chat lines wait a little over that
+live_took(Float:took)
+{
+	if (live_slow())
+		g_ChatWait = floatmin(floatmax(took * 1.3 + 0.5, get_pcvar_float(g_pLiveWait)), CHAT_WAIT_MAX)
+}
+
+bool:live_ask(id, const text[], bool:team, const code[], bool:ack = false)
 {
 	new sock = live_open()
 	if (!sock)
@@ -1694,10 +1791,12 @@ bool:live_ask(id, const text[], bool:team, const code[])
 	new lc[8] = "en"
 	if (code[0])
 		copy(lc, charsmax(lc), code)
+	g_LiveAck = ack
+	g_LiveWaitNow = live_wait_for(ack)
 	if (g_LiveNoMs)
 		formatex(g_LiveReq, charsmax(g_LiveReq), "SAY^t%s^t%s^t%s^n", g_VName[g_Voice[id]], lc, clean)
 	else
-		formatex(g_LiveReq, charsmax(g_LiveReq), "SAY@%d^t%s^t%s^t%s^n", live_wait_ms(), g_VName[g_Voice[id]], lc, clean)
+		formatex(g_LiveReq, charsmax(g_LiveReq), "SAY@%d^t%s^t%s^t%s^n", floatround(g_LiveWaitNow * 1000.0), g_VName[g_Voice[id]], lc, clean)
 	copy(g_LiveText, charsmax(g_LiveText), text)
 	g_LiveSock = sock
 	g_LiveBot = id
@@ -1842,6 +1941,13 @@ live_note(kind, Float:now)
 		g_LiveDownUntil = floatmax(g_LiveDownUntil, now + live_backoff(g_LiveMiss))
 		g_LiveSlowUntil = now + SLOW_KEEP
 	}
+	else if (kind == LF_CHAT)
+	{
+		// (a chat line that came late: the model is slow, not down; no pause, no miss counted, the next chat
+		// line may wait longer)
+		g_LiveSlowUntil = now + SLOW_KEEP
+		live_chat_missed(g_LiveWaitNow)
+	}
 	else
 		g_LiveDownUntil = floatmax(g_LiveDownUntil, now + 2.5)
 }
@@ -1894,9 +2000,9 @@ public task_live()
 	}
 	// (the game's wait is for the line to be made; once its answer has begun coming, a long clip gets a moment more
 	// to arrive whole)
-	if (get_gametime() - g_LiveAt > get_pcvar_float(g_pLiveWait) + (g_LiveHeadLen ? 2.0 : 0.0))
+	if (get_gametime() - g_LiveAt > g_LiveWaitNow + (g_LiveHeadLen ? 2.0 : 0.0))
 	{
-		live_fail(LF_SLOW)
+		live_fail(g_LiveAck ? LF_SLOW : LF_CHAT)
 		return
 	}
 	new total = strlen(g_LiveReq)
@@ -1946,10 +2052,11 @@ live_heard()
 		return
 	if (!g_LiveOk)
 	{
-		live_fail(live_err_slow(g_LiveHead) ? LF_SLOW : LF_DOWN)
+		live_fail(!live_err_slow(g_LiveHead) ? LF_DOWN : g_LiveAck ? LF_SLOW : LF_CHAT)
 		return
 	}
 	live_answered()
+	live_took(get_gametime() - g_LiveAt)
 	if (!g_LiveFile || !is_user_connected(id) || get_user_userid(id) != g_LiveUser)
 	{
 		live_fail(LF_LOCAL)
@@ -1959,6 +2066,18 @@ live_heard()
 	live_flush()
 	fclose(g_LiveFile)
 	g_LiveFile = 0
+	// (an answer to an order took the channel meanwhile: this chat line waits for it, a moment at most)
+	if (clip_playing() && !g_HoldBot)
+	{
+		g_HoldBot = id
+		g_HoldUser = g_LiveUser
+		g_HoldTeam = g_LiveTeam
+		copy(g_HoldText, charsmax(g_HoldText), g_LiveText)
+		copy(g_HoldPath, charsmax(g_HoldPath), g_LivePath)
+		g_HoldUntil = get_gametime() + HOLD_MAX
+		live_close()
+		return
+	}
 	if (!start(id, g_LivePath))
 	{
 		live_fail(LF_LOCAL)
@@ -2797,6 +2916,32 @@ st_live_pause()
 	st_check(floatabs(g_LiveDownUntil - 150.0) < 0.01, "down (an error, a closed connection): 10 s")
 	live_note(LF_LOCAL, 200.0)
 	st_check(g_LiveMiss == 1 && floatabs(g_LiveDownUntil - 202.5) < 0.01, "a line of its own (its bot left, a clip that can't be played): 2.5 s, no miss counted")
+	// chat lines while slow: a longer wait that grows a second a miss up to 6 s, never counted toward "down";
+	// answers to an order keep the game's wait
+	new Float:cw = g_ChatWait, Float:wn = g_LiveWaitNow, Float:base = get_pcvar_float(g_pLiveWait)
+	g_LiveMiss = 0
+	g_LiveDownUntil = 0.0
+	g_ChatWait = 0.0
+	g_LiveSlowUntil = get_gametime() + 30.0
+	st_check(live_wait_for(true) == base && live_wait_for(false) == base, "slow, nothing missed yet: every line the game's wait")
+	g_LiveWaitNow = base
+	live_note(LF_CHAT, 300.0)
+	g_LiveSlowUntil = get_gametime() + 30.0
+	st_check(g_LiveMiss == 0 && g_LiveDownUntil == 0.0 && floatabs(live_wait_for(false) - floatmin(base + 1.0, 6.0)) < 0.01 && live_wait_for(true) == base,
+		fmt("a chat line late: no pause, no miss, chat waits %.1f s, answers to orders %.1f s", live_wait_for(false), live_wait_for(true)))
+	for (new k; k < 6; k++)
+	{
+		g_LiveWaitNow = live_wait_for(false)
+		live_note(LF_CHAT, 301.0 + k)
+	}
+	g_LiveSlowUntil = get_gametime() + 30.0
+	st_check(floatabs(live_wait_for(false) - floatmax(base, 6.0)) < 0.01 && g_LiveMiss == 0 && g_LiveDownUntil == 0.0, fmt("chat lines late again and again: 6 s at most (%.1f), live lines never paused", live_wait_for(false)))
+	live_took(1.5)
+	st_check(floatabs(live_wait_for(false) - floatmax(base, 1.5 * 1.3 + 0.5)) < 0.01, fmt("an answer in 1.5 s: chat waits %.2f s", live_wait_for(false)))
+	g_LiveSlowUntil = 0.0
+	st_check(live_wait_for(false) == base, "not slow: chat lines the game's wait again")
+	g_ChatWait = cw
+	g_LiveWaitNow = wn
 	g_LiveMiss = miss
 	g_LiveDownUntil = down
 	g_LiveSlowUntil = slow

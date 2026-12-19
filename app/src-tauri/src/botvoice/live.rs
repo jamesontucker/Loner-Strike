@@ -72,6 +72,9 @@ pub const MODEL_PAGE: &str = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Cu
 /// take here as measured for live lines to be used at all (a short chat line, the middle of a few)
 pub(crate) const WAIT_MAX_MS: u32 = 4000;
 pub(crate) const USABLE_MS: u32 = 3000;
+/// ls-tts's --wait, the most any one line may be given: gm_botvoice lets a chat line (banter, a reply; never an
+/// answer to an order) wait up to 6 s while the model is slow, as a real player's reply comes a few seconds late
+pub(crate) const TTS_CEILING_MS: u32 = 6500;
 
 impl ModelFile {
     fn path(&self) -> PathBuf {
@@ -277,8 +280,9 @@ fn start(key: &str, card_down: bool) -> Result<Running, String> {
     cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
     // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor.
     // --wait is the ceiling: each game sends its own wait with the line, SAY@<ms>, so ls-tts schedules and
-    // gives up by what that game really waits, 2.5 to 4 s; a plugin from before 2.0 gets the ceiling)
-    cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &WAIT_MAX_MS.to_string()]);
+    // gives up by what that game really waits: 2.5 to 4 s, a chat line up to 6 s while the model is slow; a plugin
+    // from before 2.0 gets the ceiling, and its lines end sooner as it closes the connection when it stops waiting)
+    cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &TTS_CEILING_MS.to_string()]);
     cmd.arg("--parent-stdin");
     let log = pack::dir().join("ls-tts.log");
     let err = std::fs::File::create(&log).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
