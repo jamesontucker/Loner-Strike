@@ -10,6 +10,7 @@ import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
+import { clanName, goTo } from "./weekKit";
 
 const SEEN = "ls.career.guide.seen";
 const OFF = "ls.career.guide.off";
@@ -209,6 +210,13 @@ export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | 
   if (view.waiting > 0 && !skipLocker) rows.push({ key: "locker", text: t("night.waitingAnswers", { count: view.waiting }), go: t("night.toLocker"), act: () => openTab("locker") });
   const cup = view.more?.cups?.cup;
   if (cup?.state === "offer" && featureOn(view, "cups")) rows.push({ key: "cup", tag: t("home.new"), text: t("home.cupOffer", { name: cup.name, entry: view.more?.cups.entry ?? 5, prize: view.more?.cups.prize ?? 30 }), go: t("home.look"), act: () => openMore(openTab as never, "m-cup") });
+  // (the World Finals: the trip to decide, then your semifinal's map veto, both on the League page; K-21)
+  const lan = view.worlds?.lan;
+  if (view.worlds?.qualified && !lan) rows.push({ key: "worlds", tag: t("home.new"), text: t("home.worldsGo", { cost: view.worlds.cost }), go: t("home.decide"), act: () => openTab("league") });
+  if (lan?.veto) rows.push({ key: "veto", text: t("home.worldsVeto"), go: t("home.veto"), act: () => openTab("league") });
+  // (Relaxed: the night you lost or tied can be played again, until the next one ends; K-18)
+  const again = view.consequences?.replay ? c.nights.find((n) => n.id === view.consequences!.replay) : undefined;
+  if (again) rows.push({ key: "replay", text: t("home.replayOffer", { vs: clanName(c, again.vs) }), go: t("night.seeResult"), act: () => goTo(openTab, "result", again.id) });
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
     const names = tired.map((p) => c.players.find((x) => x.id === p.id)?.name ?? p.id);
@@ -253,7 +261,8 @@ export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "op
           <small>{t(`home.steps.${s}.sub`)}</small>
         </button>
       ))}
-      <button type="button" className="hm-rail-play" onClick={play}>{t("home.playNow")}</button>
+      {/* (not while it's being played: there's nothing to start; K-41) */}
+      {next.state !== "playing" && next.state !== "simulating" && <button type="button" className="hm-rail-play" onClick={play}>{t("home.playNow")}</button>}
     </nav>
   );
 }

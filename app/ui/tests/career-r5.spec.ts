@@ -92,3 +92,29 @@ test("K-13 / K-38: the fund's ledger names a local sponsor and the clan's looks,
   await expect(fund).not.toContainText("serverPack");
   expect(errors).toEqual([]);
 });
+
+test("K-21: Home's Needs you has the World Finals choice, with its cost", async ({ page }) => {
+  const { errors } = await visit(page, fixture("regions-invited"), "week");
+  const needs = page.locator(".hm-needs");
+  await expect(needs).toContainText("You're in the World Finals");
+  await expect(needs).toContainText("$160");
+  await needs.getByRole("button", { name: "Decide" }).click();
+  await expect(page.getByText("Go to the LAN").first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("K-18: Relaxed: Home offers the replay of the night you lost", async ({ page }) => {
+  const v = fixture("relaxed-lost");
+  const lost = (v.career.nights as V[]).filter((n) => n.state === "done").pop()!;
+  v.consequences = { ...v.consequences, replay: lost.id };
+  const { errors } = await visit(page, v, "week");
+  await expect(page.locator(".hm-needs")).toContainText("you can replay the night against");
+  expect(errors).toEqual([]);
+});
+
+test("K-41: no Play now on the Get ready rail while the bots play the night", async ({ page }) => {
+  const { errors } = await visit(page, fixture("simulating"), "night");
+  await expect(page.locator(".hm-rail")).toBeVisible();
+  await expect(page.locator(".hm-rail-play")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

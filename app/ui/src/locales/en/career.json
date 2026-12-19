@@ -3338,7 +3338,7 @@
       "fateNote": "Can be made easier later, never harder.",
       "recommended": "Recommended",
       "fateShort": {
-        "relaxed": "Replay any match, save whenever. Nothing's permanent.",
+        "relaxed": "Replay a night you lost or tied, before the next one. A stopped night can start over.",
         "standard": "Every result counts. Your clan can sink, but never dies.",
         "hardcore": "One life. Your clan can die for good."
       },
@@ -5106,6 +5106,11 @@
     "matchLine": "a league match: it counts for the table",
     "scrimLine": "a scrim: practice that counts a little",
     "playoffLine": "a playoff: win and you go on, lose and the season is over",
+    "worldsGo": "You're in the World Finals: go to the LAN (${{cost}} from the fund for the trip and the entry) or stay home. It can't be undone.",
+    "worldsVeto": "Your map veto for the World Finals semifinal is waiting.",
+    "decide": "Decide",
+    "veto": "Veto a map",
+    "replayOffer": "Relaxed: you can replay the night against {{vs}} until the next one is played.",
     "cupLine": "a cup game: win and you go on to the next round",
     "lanLine": "a World Finals game, at the LAN",
     "tryoutLine": "a tryout: see a candidate play before you sign",
