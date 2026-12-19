@@ -7,7 +7,7 @@ import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
 import { diskSize } from "./Careers";
-import { FilePick } from "./parts";
+import { FilePick, RealTime } from "./parts";
 import { CareerNotifyLine } from "../notify/NotifySettings";
 import { failed, type Fail, type Summary, type View } from "./types";
 import type { TabProps } from "./tabProps";
@@ -32,6 +32,8 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
       <div className="rooms-setg">
         <div className="rooms-setl">
           <ThisCareer view={view} setView={setView} />
+          {/* (Real time's pace, vacation and reminders: here, not at the foot of Home; F-11) */}
+          {view.clock?.pace === "realtime" && <div id="cs-realtime"><RealTime c={view.career} clock={view.clock} setView={setView} /></div>}
           <LockerMemory view={view} setView={setView} />
           {view.career.league && <LeagueSettings view={view} setView={setView} />}
           {view.recordings && <Storage view={view} setView={setView} />}
@@ -48,6 +50,7 @@ export default function SettingsTab({ view, setView, openTab }: TabProps) {
 function Storage({ view, setView }: { view: View; setView: (v: View) => void }) {
   const { t } = useT("career");
   const toast = useToast();
+  const ask = useConfirm();
   const { run, busy } = useActions();
   const c = view.career;
   const r = view.recordings!;
@@ -61,7 +64,15 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
   const key = `career:recordings:${c.id}`;
   const save = () =>
     run(key, async () => {
-      const v = await postJson<View | Fail>(`/api/career/${encodeURIComponent(c.id)}/recordings`, { keep, cap_mb: cap }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const url = `/api/career/${encodeURIComponent(c.id)}/recordings`;
+      // (lower settings delete recordings at once: asked first, with how many; K-17)
+      if (keep < r.keep || cap < r.cap_mb) {
+        const d = await postJson<{ ok: true; mine: number; league: number } | Fail>(url, { keep, cap_mb: cap, dry: true }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+        if (failed(d)) return toast(d.error, true);
+        const n = d.mine + d.league;
+        if (n > 0 && !(await ask(t("rooms.settings.trimAsk", { count: n }), { ok: t("rooms.settings.trimOk", { count: n }), danger: true }))) return;
+      }
+      const v = await postJson<View | Fail>(url, { keep, cap_mb: cap }).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(v)) return toast(v.error, true);
       setView(v);
       toast(t("rooms.settings.saved"));
@@ -103,6 +114,7 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
         <input type="range" className="rooms-range" min={50} max={ALL_CAP} step={50} value={cap} aria-label={t("rooms.settings.capLabel")} aria-valuetext={diskSize(cap)} onChange={(e) => setCap(Number(e.target.value))} />
       </div>
       <p className="rooms-small rooms-dim">{t("rooms.settings.now", { count: r.count, size: diskSize(r.mb) })}</p>
+      {r.others && r.others.count > 0 && <p className="rooms-small rooms-dim" data-league-recordings>{t("rooms.settings.nowLeague", { count: r.others.count, size: diskSize(r.others.mb), total: diskSize(r.mb + r.others.mb) })}</p>}
       {(keep !== r.keep || cap !== r.cap_mb) && (
         <div className="rooms-row rooms-save">
           <BusyButton className="btn primary" busy={busy(key)} label={t("rooms.settings.save")} busyLabel={t("night.saving")} onClick={save} />

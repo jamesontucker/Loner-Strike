@@ -143,9 +143,11 @@ function Bracket({ cup, nights, name }: { cup: CupData; nights: Night[]; name: (
         const r = ri + 1;
         const mine = nightOf(r);
         const at = mine?.at ? timeOf(mine.at) : "";
+        // (named by the rounds left: a small cup starts at its semifinals; K-26)
+        const label = t(`moreLeague.cup.round.${Math.max(1, r + 3 - rounds.length)}`);
         return (
           <div key={r} className="lg-rnd" data-round={r}>
-            <h3>{at ? t("moreLeague.cup.roundAt", { round: t(`moreLeague.cup.round.${r}`), time: at }) : t(`moreLeague.cup.round.${r}`)}</h3>
+            <h3>{at ? t("moreLeague.cup.roundAt", { round: label, time: at }) : label}</h3>
             {games.map((g, gi) => (
               <Game key={gi} g={g} r={r} gi={gi} me={me} name={name} mine={g.a === me || g.b === me ? mine : undefined} />
             ))}

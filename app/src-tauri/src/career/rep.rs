@@ -39,6 +39,18 @@ pub fn word(c: &Career) -> &'static str {
     }
 }
 
+/// A crowd that builds reputation in the division: 1000, or four times an ordinary night's crowd
+/// where that's less (Open's 120 a night never came near 1000; K-31)
+pub fn big_crowd(div: &str) -> u32 {
+    BIG_CROWD.min(base(div) * 4)
+}
+
+/// The season's average crowd that draws a local sponsor: three times the division's ordinary
+/// night (Open: 360; 800 was out of reach there, where local sponsors are; K-31)
+pub fn sponsor_avg(div: &str) -> u32 {
+    SPONSOR_AVG.min(base(div) * 3)
+}
+
 fn base(div: &str) -> u32 {
     match div {
         "main" => 300,
@@ -105,12 +117,12 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) -> bool {
     if won {
         add(c, 1);
     }
-    if v >= BIG_CROWD {
+    let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
+    if v >= big_crowd(&div) {
         add(c, if won { 5 } else { 3 });
     }
     // a local sponsor notices a clan below Main with big crowds
-    let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
-    super::money::sponsor(&div).is_none() && local_sponsor(c).is_none() && c.extra.get("sponsorAsked").is_none() && season_avg(c) >= SPONSOR_AVG
+    super::money::sponsor(&div).is_none() && local_sponsor(c).is_none() && c.extra.get("sponsorAsked").is_none() && season_avg(c) >= sponsor_avg(&div)
 }
 
 /// The average crowd of this season's nights so far
@@ -152,7 +164,8 @@ pub fn local_pay(c: &mut Career) -> Option<(String, i32)> {
 pub fn view(c: &Career) -> Value {
     let next = c.next_night().cloned();
     let expected = next.as_ref().map(|n| viewers(c, n, None)).filter(|v| v.0 > 0).map(|(v, p)| json!({"night": next.as_ref().map(|n| n.id.clone()), "viewers": v, "why": p}));
-    json!({"rep": rep(c), "word": word(c), "expected": expected, "seasonAvg": season_avg(c), "localSponsor": c.extra.get("localSponsor").cloned(), "bigCrowd": BIG_CROWD})
+    let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
+    json!({"rep": rep(c), "word": word(c), "expected": expected, "seasonAvg": season_avg(c), "localSponsor": c.extra.get("localSponsor").cloned(), "bigCrowd": big_crowd(&div), "sponsorAvg": sponsor_avg(&div)})
 }
 
 #[cfg(test)]
@@ -177,7 +190,9 @@ mod tests {
         c.nights.push(n.clone());
         let o = Outcome { score: [16, 14], ..Default::default() };
         after_night(&mut c, &n, &o);
-        assert!(c.night("w9").unwrap().extra["viewers"].as_u64().unwrap() >= BIG_CROWD as u64 || rep(&c) == r0 + 1);
+        assert!(c.night("w9").unwrap().extra["viewers"].as_u64().unwrap() >= big_crowd("open") as u64 || rep(&c) == r0 + 1);
+        // (K-31: in reach in Open, where the local sponsors are; the rest as before)
+        assert_eq!((big_crowd("open"), sponsor_avg("open"), big_crowd("main"), big_crowd("invite")), (480, 360, 1000, 1000));
         // the local sponsor: offered, accepted, paid weekly, patch on
         sponsor_answered(&mut c, 0);
         assert!(local_sponsor(&c).is_some());

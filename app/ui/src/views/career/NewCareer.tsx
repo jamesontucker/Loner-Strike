@@ -236,9 +236,18 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
     return begin(sel && !sel.premade ? { takeover: sel.id, ...(!league && takeRegion !== "na" ? { region: takeRegion } : {}) } : undefined, opts());
   };
   const curve = rivalCurve(rivals, startYear);
-  const lengthLine = estimateLine(t, choices, startYear, length);
-  const est = estimate(choices, startYear, length, 2);
-  const realTimeLine = pace === "realtime" && nights.length ? realLine(t, choices, startYear, length, nights.length) : "";
+  // (a league of your own sets its season length: the file's wins, custom.rs; K-23)
+  const seasonLen = league?.league.length || length;
+  const lengthLine = estimateLine(t, choices, startYear, seasonLen);
+  const est = estimate(choices, startYear, seasonLen, 2);
+  const realTimeLine = pace === "realtime" && nights.length ? realLine(t, choices, startYear, seasonLen, nights.length) : "";
+  // the rivals you'd really meet: the other clans of the list in the tier you'd take over in, by the
+  // strength the list shows (C-021 did this for Career settings; K-23, K-42); else the chart's typical league
+  const tierOf = (o: TakeOption) => ("tierName" in o ? String((o as { tierName: string }).tierName) : "");
+  const rivalsNow = mode === "take" && sel ? clans.filter((o) => o.id !== sel.id && tierOf(o) === tierOf(sel) && o.strength > 0).map((o) => Math.round(o.strength)) : [];
+  // (the world's clans as the list shows them, moved as the Rival skill setting moves them at the start: curve.rs)
+  const shift = curve[0].lo - rivalCurve("normal", startYear)[0].lo;
+  const rivalRange = rivalsNow.length ? { lo: Math.min(...rivalsNow) + shift, hi: Math.max(...rivalsNow) + shift } : { lo: curve[0].lo, hi: curve[0].hi };
   const pastSeasons = Math.max(0, startYear - 2003) * choices.seasonsPerYear;
   const name = mode === "take" ? sel?.name ?? t("rooms.newc.yourClan") : mode === "build" ? own.name.trim() || t("rooms.newc.yourClan") : t("rooms.newc.yourClan");
   const nightList = WEEK.filter((d) => nights.includes(d)).map((d) => weekday(d)).join(t("rooms.newc.and")) || t("rooms.newc.noNights");
@@ -265,8 +274,14 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             </div>
             <div className="rooms-rl rooms-length">
               <span className="rooms-lab">{t("rooms.newc.seasonLength")}</span>
-              <Seg radio label={t("rooms.newc.seasonLength")} value={length} set={setLength} disabled={busy} options={choices.lengths.map((l) => ({ v: l, name: t(`rooms.newc.lengths.${l}.name`), sub: t(`rooms.newc.lengths.${l}.sub`, { clans: choices.clans[l], weeks: choices.weeks[l] }) }))} />
-              <p className="rooms-small rooms-dim">{t(`rooms.newc.lengths.${length}.text`, { clans: choices.clans[length], rr: (choices.weeks[length] ?? 8) - 1, weeks: choices.weeks[length], lock: choices.lockWeek[length] })}</p>
+              {league ? (
+                <p className="rooms-small rooms-dim" data-length-league>{t("rooms.newc.lengthLeague", { league: league.league.name, name: t(`rooms.newc.lengths.${seasonLen}.name`) })}</p>
+              ) : (
+                <>
+                  <Seg radio label={t("rooms.newc.seasonLength")} value={length} set={setLength} disabled={busy} options={choices.lengths.map((l) => ({ v: l, name: t(`rooms.newc.lengths.${l}.name`), sub: t(`rooms.newc.lengths.${l}.sub`, { clans: choices.clans[l], weeks: choices.weeks[l] }) }))} />
+                  <p className="rooms-small rooms-dim">{t(`rooms.newc.lengths.${length}.text`, { clans: choices.clans[length], rr: (choices.weeks[length] ?? 8) - 1, weeks: choices.weeks[length], lock: choices.lockWeek[length] })}</p>
+                </>
+              )}
             </div>
             <p className="rooms-estimate" role="status" aria-live="polite">
               <b>{lengthLine}</b>
@@ -289,7 +304,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               </label>
             </details>
             <CustomWorld only="custom" world={livingWorld} setWorld={setLivingWorld} custom={customWorld} setCustom={(on) => { setCustomWorld(on); if (on && level === "hardcore") setLevel("standard"); }} busy={busy} />
-            {customWorld && <LeaguePick value={ownLeague} set={(v) => (setOwnLeague(v), setPick(""))} open={() => setEditing(true)} busy={busy} />}
+            {customWorld && <LeaguePick value={ownLeague} set={(v) => (setOwnLeague(v), setPick(""))} open={() => setEditing(true)} busy={busy} startTier={mode === "take" && sel && tierOf(sel) ? tierOf(sel) : undefined} />}
           </Sec>
   );
   const secFate = (n?: number) => (
@@ -318,6 +333,8 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 </button>
               ))}
             </div>
+            {/* (the rules where you choose: a missed night is a forfeit, and the choice is one-way; F-08) */}
+            <p className="rooms-small" data-pace-rules>{t(`clock.paces.${pace}.text`)} {t(pace === "realtime" ? "choose.paceRealtime" : "choose.paceOwn")}</p>
             {pace === "realtime" ? (
               <>
                 <div className="rooms-nights">
@@ -356,6 +373,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <p className="rooms-small rooms-dim">
               <Trans t={t} k="rooms.newc.rivalsLineFrom" vars={{ lo: curve[0].lo, hi: curve[0].hi, lo2: curve[7].lo, hi2: curve[7].hi, y1: curve[0].year, y2: curve[7].year }} components={{ 0: <b className="rooms-sig" />, 1: <Term k="open" />, 2: <b className="rooms-sig" /> }} />
             </p>
+            <p className="rooms-small rooms-dim" data-rivals-typical>{t("rooms.newc.rivalsTypical")}</p>
           </Sec>
   );
   const secYou = (n: number) => (
@@ -382,7 +400,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             <div className="rooms-rl">
               <span className="rooms-lab"><Term k="igl">{t("rooms.newc.igl")}</Term> <span className="rooms-dim rooms-small">{t("rooms.newc.iglNote")}</span></span>
               <Seg label={t("rooms.newc.igl")} value={caller} set={setCaller} options={[{ v: "you" as const, name: t(kind === "coach" ? "rooms.newc.callers.youCoach.name" : "rooms.newc.callers.you.name"), sub: t("rooms.newc.callers.you.sub") }, { v: "bot" as const, name: t("rooms.newc.callers.bot.name"), sub: t("rooms.newc.callers.bot.sub") }]} />
-              <p className="rooms-small rooms-dim">{caller === "bot" ? (mode === "build" ? t("rooms.newc.callerText.botOwn") : t("rooms.newc.callerText.bot")) : kind === "coach" ? t("rooms.newc.callerText.coach") : t("rooms.newc.callerText.you")}</p>
+              <p className="rooms-small rooms-dim">{caller === "bot" ? (mode === "build" ? t("rooms.newc.callerText.botOwn") : t(kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")) : kind === "coach" ? t("rooms.newc.callerText.coach") : t("rooms.newc.callerText.you")}</p>
             </div>
           </Sec>
   );
@@ -417,7 +435,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                     {sel && (
                       <div className="rooms-tdet">
                         <h3>{sel.name}</h3>
-                        <p className="rooms-small"><b className="rooms-sig">{t(`takeover.goals.${sel.goal}.label`)}</b> {sel.premade ? t("rooms.newc.premadeText") : t(`takeover.goals.${sel.goal}.text`)}</p>
+                        <p className="rooms-small"><b className="rooms-sig">{sel.premade ? t("rooms.newc.premadeGoal") : t(`takeover.goals.${sel.goal}.label`)}</b> {sel.premade ? t("rooms.newc.premadeText") : t(`takeover.goals.${sel.goal}.text`)}</p>
                         <p className="rooms-small rooms-dim">{t("takeover.rank", { rank: sel.rank, strength: Math.round(sel.strength) })} · {t(`takeover.styles.${sel.style}`)}</p>
                         <ul className="rooms-stars">
                           {sel.stars.slice(0, 3).map((p) => (
@@ -458,7 +476,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                       : REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}
                   </select>
                 </label>
-                {homeRegion && <p className="rooms-small rooms-dim" style={{ gridColumn: "1 / -1", margin: 0 }} data-region-line={homeRegion.id}>{t("first.regionLine", { league: homeRegion.league, region: t(`league2.regions.${homeRegion.id}.name`) })}</p>}
+                {homeRegion && !league && <p className="rooms-small rooms-dim" style={{ gridColumn: "1 / -1", margin: 0 }} data-region-line={homeRegion.id}>{t("first.regionLine", { league: homeRegion.league, region: t(`league2.regions.${homeRegion.id}.name`) })}</p>}
                 <div className="rooms-logo">
                   <span className="rooms-lab">{t("rooms.newc.logo")}</span>
                   <div className="rooms-lslot">
@@ -523,12 +541,13 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
       <h2>{t("rooms.newc.quick.title")} <em className="rooms-rec-tag">{t("rooms.newc.quick.first")}</em></h2>
       <ul className="nc-q">
         {row("clan", <><b>{name}</b> {mode === "take" && sel?.premade && <span className="nc-q-sub">{t("rooms.newc.quick.clanStory")}</span>}{league && <span className="nc-q-sub" data-league-name>{league.league.name}</span>}</>, 1)}
-        {row("you", <>{youLine} · {callsLine}</>, 2)}
+        {/* (plain words: who calls, not "A bot teammate"; F-13) */}
+        {row("you", <>{youLine} · {t(caller === "bot" ? "rooms.newc.quick.callsBot" : "rooms.newc.quick.callsYou")}</>, 2)}
         {row("results", <><b>{t(`fate.levels.${level}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.fateShort.${level}`)}</span></>, 3)}
         {row("pace", <><b>{t(`clock.paces.${pace}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.paceShort.${pace}`)}</span></>, 3)}
         {row("world", <><b>{t(`morePeople.world.presets.${livingWorld}.name`)}</b> <span className="nc-q-sub">{t(`morePeople.world.presets.${livingWorld}.text`)}</span></>, 3)}
         {row("rivals", <><b>{t(`rivals.${rivals}.name`)}</b> <span className="nc-q-sub">{t(`rooms.newc.rivalsSub.${rivals}`)}</span></>, 3)}
-        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${length}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span></>, 4)}
+        {row("more", <><b>{t("rooms.newc.quick.seasonLine", { year: startYear, length: t(`rooms.newc.lengths.${seasonLen}.name`).toLowerCase(), sim: t(`league.levels.${sim}.name`) })}</b> <span className="nc-q-sub">{lengthLine}</span> <span className="nc-q-sub">{t(sim === "quick" ? "rooms.newc.quick.simQuick" : "rooms.newc.quick.simReal")}</span></>, 4)}
       </ul>
       <div className="rooms-row">
         {startButton}
@@ -581,11 +600,14 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
             {level === "hardcore" && pace === "realtime" && <span className="rooms-bdg ultimate">{t("rooms.careers.badges.ultimate")}</span>}
           </div>
           <dl className="rooms-sumd">
-            <dt>{t("rooms.newc.sumLength")}</dt><dd>{t("rooms.newc.sumLengthLine", { name: t(`rooms.newc.lengths.${length}.name`), count: est.seasons, hours: hoursText(est.hours) })}{realTimeLine && <><br />{realTimeLine}</>}</dd>
+            <dt>{t("rooms.newc.sumLength")}</dt><dd>{t("rooms.newc.sumLengthLine", { name: t(`rooms.newc.lengths.${seasonLen}.name`), count: est.seasons, hours: hoursText(est.hours) })}{realTimeLine && <><br />{realTimeLine}</>}</dd>
             <dt>{t("rooms.newc.sumNights")}</dt><dd>{pace === "realtime" ? `${nightList}, ${timeLabel(time)}` : t("rooms.newc.sumOwn")}</dd>
-            <dt>{t("rooms.newc.sumRivals")}</dt><dd>{t("rooms.newc.sumRivalsLine", { name: t(`rivals.${rivals}.name`), lo: curve[0].lo, hi: curve[0].hi })}</dd>
+            <dt>{t("rooms.newc.sumRivals")}</dt><dd>{t("rooms.newc.sumRivalsLine", { name: t(`rivals.${rivals}.name`), lo: rivalRange.lo, hi: rivalRange.hi })}</dd>
             <dt>{t("rooms.newc.sumYou")}</dt><dd>{youLine}</dd>
             <dt>{t("rooms.newc.sumCalls")}</dt><dd>{callsLine}</dd>
+            {/* (the two choices that cost time and CPU; F-25) */}
+            <dt>{t("rooms.newc.sumWorld")}</dt><dd>{t(`morePeople.world.presets.${livingWorld}.name`)}</dd>
+            <dt>{t("rooms.newc.sumSim")}</dt><dd>{t(`league.levels.${sim}.name`)}{sim !== "quick" && ` ${t("rooms.newc.sumSimCpu")}`}</dd>
             <dt>{t("rooms.newc.sumFund")}</dt><dd>{t("rooms.newc.sumFundLine")} <Info text={t("header.fundInfo")} /></dd>
           </dl>
           {pace === "realtime" && <p className="rooms-small rooms-dim">{t("rooms.newc.realNote")}</p>}

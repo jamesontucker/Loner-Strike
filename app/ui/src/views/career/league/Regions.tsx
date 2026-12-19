@@ -104,7 +104,7 @@ export function RegionCaption({ view, sel }: { view: View; sel: string }) {
   return (
     <div className="lg-wcap rg-cap" data-region={sel}>
       <p>
-        <b className="lg-sig">{r.home ? c.league?.name ?? r.league : r.league}.</b> {t(`league2.regions.${sel}.note`)}
+        <b className="lg-sig">{r.home ? c.league?.name ?? r.league : r.league}.</b> {/* (a league of your own isn't the region's story league: no note under it; K-43) */}{!(r.home && c.customLeague) && t(`league2.regions.${sel}.note`)}
         {best && <> {t("worldView.toBeat", { clan: best.name })}</>}
         {!r.home && !best && <> {t("worldView.unknown", { cup: r.cup, week: w.weeks.cut })}</>}
       </p>

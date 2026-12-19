@@ -277,7 +277,7 @@
     "whatNote": "The defaults follow your career's Living world ({{preset}}). Switch any of them yourself.",
     "presets": {
       "focused": "Focused",
-      "standard": "Standard",
+      "standard": "Lively",
       "full": "Full"
     },
     "reset": "Back to the defaults",

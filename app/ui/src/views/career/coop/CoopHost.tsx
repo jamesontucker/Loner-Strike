@@ -356,7 +356,8 @@ function CoopTonightCard({ id, n, openTab }: { id: string; n: Night; openTab: Ta
       ) : (
         <>
           <ul className="coop-ready" data-coop-ready>
-            <li><b>{v.host || t("you")}</b> <span className="coop-on">{t("tonight.ready")}</span></li>
+            {/* (you, the host: not counted in "N of M ready", which is your friends in the five; K-40) */}
+            <li><b>{v.host || t("you")}</b> <span className="rooms-dim">{t("tonight.host")}</span></li>
             {five.map((f) => (
               <li key={f.id}><b>{f.player?.name ?? f.name}</b> <span className={f.ready === "ready" ? "coop-on" : f.ready === "cant" ? "coop-bad" : "rooms-dim"}>{f.ready === "ready" ? t("tonight.ready") : f.ready === "cant" ? t("tonight.cant") : f.online ? t("tonight.noAnswer") : t("tonight.offline", { when: ago(f.seen, t) })}</span></li>
             ))}

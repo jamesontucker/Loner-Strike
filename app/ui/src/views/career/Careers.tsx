@@ -82,7 +82,7 @@ export default function Careers({ list, current, view, open, create, quick, star
               </div>
             )}
             <p className="rooms-dim rooms-small">
-              <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="lo3" />, 1: <Term k="ringer" /> }} />
+              <Trans t={t} k="rooms.careers.newWords" components={{ 0: <Term k="scrim" />, 1: <Term k="open" /> }} />
             </p>
           </div>
           <div className="rooms-first-art" aria-hidden="true">
@@ -577,7 +577,8 @@ function Graveyard({ hall, fallen, open, rounds = [] }: { hall: HallEntry[]; fal
                 <Crest clan={{ name: h.clan ?? "?" }} size={54} className={h.how === "finale" ? "" : "rooms-gs"} />
                 <span>
                   <b>{h.clan}</b>
-                  <small>{t("fate.ended", { season: t(`seasons.${h.season || "spring"}`), year: h.year })}</small>
+                  {/* (a finale career isn't gone: it finished; K-34) */}
+                  <small>{t(h.how === "finale" ? "fate.finished" : "fate.ended", { season: t(`seasons.${h.season || "spring"}`), year: h.year })}</small>
                   <small className={h.how === "finale" ? "rooms-ok" : "rooms-bad"}>{ended(h)}</small>
                 </span>
               </button>
@@ -625,7 +626,7 @@ function MemorialCard({ h, open, moment }: { h: HallEntry; open?: () => void; mo
       </div>
       {h.startYear && <p className="rooms-small rooms-dim rooms-setup">{t("rooms.careers.setupLine", { year: h.startYear, length: t(`rooms.newc.lengths.${h.length === "short" ? "short" : "normal"}.season`) })}</p>}
       <p className="rooms-how"><b>{legacy ? t("rooms.careers.sawEra") + "." : t("rooms.careers.howEnded")}</b> {legacy ? t("era.hallLegacy", { year: h.year }) : t(`fate.how.${h.how}.text`, { clan: h.clan ?? "", place: h.place, clans: h.clans })}</p>
-      <MemorialBody players={h.players} moments={h.moments} moment={moment} game="cstrike" max={6}>
+      <MemorialBody players={h.players} moments={h.moments} moment={moment} game="cstrike" max={6} coach={h.coach}>
         {open && <button type="button" className="btn rooms-memo-open" onClick={open}>{t("rooms.careers.openMemorial")}</button>}
       </MemorialBody>
     </article>

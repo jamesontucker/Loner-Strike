@@ -6,6 +6,7 @@
 // here too (Week's "Watch live": live/WatchMatch.tsx).
 import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER } from "../../api";
+import { useGameState } from "../../queries";
 import { tr, useT, type T } from "../../i18n";
 import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Sheet } from "../../ui";
@@ -147,7 +148,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
                       signed (career/mod.rs ready_to_start), so the way to Tryouts comes first) */}
                   {short && (
                     <>
-                      <p className="career-warn wk-sm" data-need-four>{t("night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}</p>
+                      <p className="career-warn wk-sm" data-need-four>{t(view.role?.kind === "coach" ? "night.needFourCoach" : "night.needFour", { count: Math.max(1, view.tryouts!.need - view.tryouts!.signed) })}</p>
                       <button type="button" className="wk-go" onClick={() => openTab("tryouts")}>{t("night.openTryouts")}</button>
                     </>
                   )}
@@ -171,7 +172,7 @@ function MatchNight({ n, view, setView, openTab }: P) {
           </div>
           <dl className="wk-sumd">
             <dt>{t("week2.night.yourSpot")}</dt>
-            <dd>{youPlay ? t(`lineup.pos.${view.you_pos || "anchor"}`) : bench ? t("week2.night.benchPlays", { name: bench.name }) : t("week2.night.fourOfYou")}</dd>
+            <dd>{youPlay ? t(`lineup.pos.${view.you_pos || "anchor"}`) : !bench ? t("week2.night.fourOfYou") : coachRole ? t("week2.night.coachSpot") : t("week2.night.benchPlays", { name: bench.name })}</dd>
             {view.knows?.plans && view.knows.plans.length > 0 && (
               <>
                 <dt>{t("week2.night.book")}</dt>
@@ -185,7 +186,8 @@ function MatchNight({ n, view, setView, openTab }: P) {
               </>
             )}
           </dl>
-          <p className="wk-sm wk-dim wk-callnote">{t("week2.night.callsOpen")}</p>
+          {/* (you call: no "suggest it to the caller"; F-17) */}
+          <p className="wk-sm wk-dim wk-callnote">{t(callerP ? "week2.night.callsOpen" : "week2.night.callsYours")}</p>
         </div>
         <div className="wk-box">
           <h2>{t("week2.night.tonight")}</h2>
@@ -193,8 +195,8 @@ function MatchNight({ n, view, setView, openTab }: P) {
             {home.slice(0, 1).map((p) => (
               <li key={p.id}><Portrait id={p.id} name={p.name} game={c.game} size={40} /><span className="wk-ok">{t("week2.night.fivePlay", { names: home.map((x) => (x.id === "you" ? t("lineup.you") : x.name)).join(", ") })}</span></li>
             ))}
-            {!youPlay && bench && <li><Portrait id={bench.id} name={bench.name} game={c.game} size={40} /><span>{t("week2.night.benchPlays", { name: bench.name })}</span></li>}
-            {view.recordings && <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t(view.recordings.keep !== 0 ? "week2.night.recorded" : "week2.night.notRecorded")}</span></li>}
+            {!youPlay && !coachRole && bench && <li><Portrait id={bench.id} name={bench.name} game={c.game} size={40} /><span>{t("week2.night.benchPlays", { name: bench.name })}</span></li>}
+            {view.recordings && <li><span className="wk-lg"><Crest clan={c.clan} size={36} /></span><span>{t(view.recordings.keep !== 0 ? (view.career.league?.level === "quick" ? "week2.night.recordedNotQuick" : "week2.night.recorded") : "week2.night.notRecorded")}</span></li>}
             {vs && theirs.length > 0 && <li><span className="wk-lg"><Crest clan={vs} size={36} /></span><span className={theirWins * 2 > theirs.length ? "wk-bad" : ""}>{t("week2.night.theirForm", { clan: vs.name, won: theirWins, count: theirs.length })}{scout?.t_site ? ` ${t("week2.night.theyStack", { site: scout.t_site })}` : ""}</span></li>}
             {view.waiting > 0 && <li><span className="wk-lg">!</span><span className="career-warn">{t("night.waitingAnswers", { count: view.waiting })}</span></li>}
             {n.note && <li><span className="wk-lg">!</span><span className="career-warn">{n.note}</span></li>}
@@ -310,6 +312,14 @@ function MatchLive({ n, view, setView, openTab }: P) {
   const { t } = useT("career");
   const c = view.career;
   const a = useNightActions(c, n, setView);
+  const coachRole = view.role?.kind === "coach";
+  // (the game itself, as Home's card judges it: closed before the match went live, there's no result
+  // coming and the page says so, with the way on; K-20)
+  const { state: gs } = useGameState();
+  const game = n.state === "playing" ? view.game ?? null : null;
+  const gameOpen = !!game?.running || (!!gs && (gs.online || !!gs.game_open));
+  const booting = !gameOpen && !game?.seen && (game?.since ?? Infinity) < 300;
+  const closedNoResult = n.state === "playing" && n.how !== "coop" && !game?.missed && !gameOpen && !booting;
   const [home, away] = fives(c, n, view);
   const live = n.state === "playing" || n.state === "simulating" ? view.live : null;
   const sim = n.state === "simulating" ? view.sim ?? null : null;
@@ -387,8 +397,17 @@ function MatchLive({ n, view, setView, openTab }: P) {
           <p className="wk-sm wk-dim">{t("week2.match.left", { count: Math.max(1, Math.round(sim.left / 60)) })}</p>
         </>
       )}
-      {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
-      {n.state === "playing" && n.how === "play" && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
+      {n.state === "playing" && game?.missed && <p className="career-warn wk-sm" role="alert">{t("night.missed")}</p>}
+      {n.state === "playing" && !closedNoResult && !game?.missed && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
+      {closedNoResult && (
+        <div data-testid="night-closed">
+          <p className="career-warn wk-sm">{t("night.noResult")}</p>
+          {/* (only when nothing went live: a live night whose game closed is a stopped one, from its round) */}
+          {!live && <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>}
+          <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
+        </div>
+      )}
+      {n.state === "playing" && (n.how === "play" || n.how === "watch") && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
       {(n.state === "playing" || n.state === "simulating") && <HalfTimeNotes c={c} n={n} talk={!!view.talk} />}
     </>
   );
@@ -431,8 +450,15 @@ function MatchLive({ n, view, setView, openTab }: P) {
                   <StopNote n={n} hard={view.consequences?.level === "hardcore"} />
                   <p className="wk-sm wk-dim">{t("night.goOnNote")}</p>
                   <div className="wk-row wk-dact">
-                    <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnPlay")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", true)} />
-                    <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("watch", true)}>{t("night.watch")}</button>
+                    {/* (the Coach doesn't play: going on is watching it) */}
+                    {coachRole && n.kind !== "tryout" ? (
+                      <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnWatch")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("watch", true)} />
+                    ) : (
+                      <>
+                        <BusyButton className="wk-go" busy={a.starting} label={t("night.goOnPlay")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start("play", true)} />
+                        <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("watch", true)}>{t("night.watch")}</button>
+                      </>
+                    )}
                     <button type="button" className="wk-btn" disabled={!ON_THIS_COMPUTER || a.starting} onClick={() => a.start("skip", true)}>{t("week2.skip")}</button>
                   </div>
                 </>

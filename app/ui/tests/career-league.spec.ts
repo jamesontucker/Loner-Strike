@@ -190,9 +190,10 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   await expect(page.locator(".sc-hdr")).toContainText("Numbers are the players’ real ratings.");
   const people = page.getByRole("navigation", { name: "People to scout" });
   await expect(people.locator(".sc-pers")).toHaveCount(7);
-  await expect(people).toContainText("Ctrl Alt Defeat's five");
-  // (careerux: in Get ready their five come first, then who's looking for a clan)
-  await expect(people.locator(".sc-pers").first()).toContainText("Ctrl Alt Defeat");
+  // (careerux: in Get ready tonight's five come first, then who's looking for a clan; F-02: tonight's
+  // clan, the scrim's Sauna Rush, not the match night's)
+  await expect(people).toContainText("Sauna Rush's five");
+  await expect(people.locator(".sc-pers").first()).toContainText("Sauna Rush");
   await expect(people.locator(".sc-pers").filter({ hasText: "Wei99" })).toContainText("Entry, aim 80");
   await expect(people.locator(".sc-pers").filter({ hasText: "Wei99" })).toContainText("Seen at tryouts");
   await expect(people.locator(".sc-pers").filter({ hasText: "Toxic" })).toContainText("AWPer, aim 88–96");
@@ -225,9 +226,10 @@ test("scouting tab: candidates and their five next to yours, the role's needs, w
   // an opponent: exact, plays for them (the invite goes on to the week once the app has it)
   await expect(page.locator(".career").first()).not.toHaveAttribute("data-tab", "scouting");
   await tab(page, "Scouting").click();
-  await people.locator(".sc-pers").filter({ hasText: "Ctrl Alt Defeat" }).first().click();
-  await expect(page.locator(".sc-cmpw")).toContainText("Plays for Ctrl Alt Defeat. Exact.");
-  // the next opponent's habits
+  await people.locator(".sc-pers").filter({ hasText: "Sauna Rush" }).first().click();
+  await expect(page.locator(".sc-cmpw")).toContainText("Plays for Sauna Rush. Exact.");
+  // the match night opponent's habits, said to be theirs
+  await expect(page.locator("[data-scout-match]")).toContainText("Ctrl Alt Defeat's, your match night's opponent");
   const habits = page.locator(".sc-habits");
   await expect(habits).toContainText("Ctrl Alt Defeat's habits");
   await expect(habits).toContainText("Fake A, go B");

@@ -252,7 +252,9 @@ pub fn after_night(c: &mut Career, night: &Night, o: &Outcome) {
         ("scrim", std::cmp::Ordering::Less) => "irc.scrimLost",
         ("scrim", _) => "irc.scrimTied",
         (_, std::cmp::Ordering::Greater) => "irc.matchWon",
-        (_, std::cmp::Ordering::Less) => "irc.matchLost",
+        // ("close enough to hurt" only when it was: a few rounds in it)
+        (_, std::cmp::Ordering::Less) if them - us <= 3 => "irc.matchLost",
+        (_, std::cmp::Ordering::Less) => "irc.matchLostBig",
         _ => "irc.matchTied",
     };
     say(c, "#clan", lead, key, json!({"us": us, "them": them, "vs": vs, "map": o.map}), &nid);
@@ -631,6 +633,20 @@ mod tests {
         assert!(c.messages.iter().any(|m| m.key == "irc.clutched" && m.args["name"] == "Nap" && m.args["vs"] == 2));
         assert!(c.player("nap").unwrap().memories.iter().any(|m| m.key == "memories.clutched"));
         assert_eq!(waiting(&c), c.events.len());
+    }
+
+    #[test]
+    fn the_match_line_names_the_clan_you_played_and_how_close_it_was() {
+        // (K-04: "WE BEAT NIGHT SHIFT" after every win, "close enough to hurt" after a 2-13)
+        let mut c = new_career("c-ml", "cstrike", 1);
+        let mut n = c.night("scrim1").unwrap().clone();
+        n.kind = "match".into();
+        let line = |c: &Career, id: &str| c.messages.iter().find(|m| m.night == id && m.key.starts_with("irc.match")).map(|m| (m.key.clone(), m.args["vs"].as_str().unwrap_or("").to_string()));
+        for (id, us, them, key) in [("m1", 13, 9, "irc.matchWon"), ("m2", 13, 15, "irc.matchLost"), ("m3", 2, 13, "irc.matchLostBig")] {
+            n.id = id.into();
+            after_night(&mut c, &n, &outcome(us, them));
+            assert_eq!(line(&c, id), Some((key.to_string(), c.clan_name(&n.vs))), "{us}-{them}");
+        }
     }
 
     #[test]

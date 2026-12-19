@@ -109,6 +109,8 @@ pub fn fresh(c: &mut Career) {
     pin(c);
     archive(c);
     archive_memories(c);
+    // (your nights' recordings stay the career's: K-16)
+    super::recordings::keep_past(c);
     if c.nights.iter().any(|n| n.result.is_some() || n.starts > 0 || n.state == "done") {
         let n = calendar(c) + 1;
         c.extra.insert(KEY.into(), json!(n));

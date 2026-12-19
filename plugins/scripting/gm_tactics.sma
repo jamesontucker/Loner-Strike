@@ -235,6 +235,9 @@ del_throw(id, const rest[])
 public tactics_said(id, const said[])
 {
 	new team = is_user_connected(id) ? get_user_team(id) : 0
+	// (the host watching his Career night from the side, the coach: he calls for his clan)
+	if (team != 1 && team != 2)
+		team = watch_side(id)
 	if (!g_pEv || (team != 1 && team != 2))
 		return 0
 	// lowercase letters, digits and single spaces
@@ -278,7 +281,7 @@ public tactics_said(id, const said[])
 		return 0
 	}
 	// Career: the caller on your side (a bot), when there's one tonight
-	new caller = career_caller(id)
+	new caller = career_caller(id, team)
 	static const SUGGEST[][] = { "suggest ", "how about ", "what about ", "maybe ", "we could do ", "should we do " }
 	for (new i = 0; i < sizeof SUGGEST && caller; i++)
 	{
@@ -290,19 +293,19 @@ public tactics_said(id, const said[])
 		new trust = tp ? clamp(get_pcvar_num(tp), 0, 100) : 50
 		if (random_num(0, 99) >= trust)
 		{
-			caller_says(caller, id, "nah not this round")
+			caller_says(caller, id, team, "nah not this round")
 			career_count()
 			return 1
 		}
 		formatex(cmd, charsmax(cmd), "ls_plan call %s 100 %s", side[team], msg[len])
 		if (!ask(cmd, res, charsmax(res), text, charsmax(text)) || equal(res, "none"))
 		{
-			caller_says(caller, id, "we dont have that one")
+			caller_says(caller, id, team, "we dont have that one")
 			career_count()
 			return 1
 		}
 		g_Taken++
-		caller_says(caller, id, fmt("ok %s", text))
+		caller_says(caller, id, team, fmt("ok %s", text))
 		career_count()
 		return 1
 	}
@@ -324,7 +327,7 @@ public tactics_said(id, const said[])
 		if (caller)
 		{
 			g_Overruled++
-			caller_says(caller, id, "fine. your call")
+			caller_says(caller, id, team, "fine. your call")
 			career_count()
 		}
 		return 1
@@ -332,8 +335,17 @@ public tactics_said(id, const said[])
 	return 0
 }
 
+// The side gm_scrim says the host's clan is on while he watches his Career night (1 T, 2 CT); 0 not
+watch_side(id)
+{
+	if (!get_cvar_pointer("gm_scrim_career") || !get_cvar_num("gm_scrim_career") || callfunc_begin("lsc_watch_side", "gm_scrim.amxx") != 1)
+		return 0
+	callfunc_push_int(id)
+	return callfunc_end()
+}
+
 // The bot caller on the person's side tonight (bot_ls_caller names him), alive; 0 none
-career_caller(id)
+career_caller(id, team)
 {
 	if (!get_cvar_pointer("bot_ls_caller") || !is_user_connected(id) || is_user_bot(id))
 		return 0
@@ -341,7 +353,6 @@ career_caller(id)
 	get_cvar_string("bot_ls_caller", want, charsmax(want))
 	if (!want[0])
 		return 0
-	new team = get_user_team(id)
 	for (new p = 1; p <= MaxClients; p++)
 	{
 		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
@@ -355,9 +366,16 @@ career_caller(id)
 
 // The caller answers a person in team chat: by name when more than one person is on the side
 // ("[bH]Kev" -> "kev, fine. your call")
-caller_says(caller, id, const text[])
+caller_says(caller, id, team, const text[])
 {
-	new team = get_user_team(id), people = 0
+	// (a coach watching from the side doesn't see his clan's team chat: the answer goes to him too)
+	if (get_user_team(id) != team)
+	{
+		new cname[32]
+		get_user_name(caller, cname, charsmax(cname))
+		client_print(id, print_chat, "(%s) %s", cname, text)
+	}
+	new people = 0
 	for (new p = 1; p <= MaxClients; p++)
 		if (is_user_connected(p) && !is_user_bot(p) && !is_user_hltv(p) && get_user_team(p) == team)
 			people++

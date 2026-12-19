@@ -229,8 +229,9 @@ test("the first time: the hero, Quick start with the recommended settings", asyn
   await expect(first.getByRole("heading", { name: "Run a Counter-Strike clan" })).toBeVisible();
   // (careerux: a first-timer gets no "No careers yet" box)
   await expect(page.locator(".rooms-empty")).toHaveCount(0);
-  await first.getByRole("button", { name: "lo3" }).click();
-  await expect(page.getByRole("tooltip")).toContainText("live on three");
+  // (F-23: words the first page uses)
+  await first.getByRole("button", { name: "scrim" }).first().click();
+  await expect(page.getByRole("tooltip")).toContainText("practice against another clan");
   await page.keyboard.press("Escape");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "first");
@@ -264,7 +265,8 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   const steps = page.getByRole("navigation", { name: "New career steps" });
   const sum = page.locator(".rooms-ncr");
   await expect(sum).toContainText("Basement Heroes");
-  await expect(sum).toContainText("Normal, 50–66 rising");
+  // (K-42: the rivals' real range, from the takeover list's strengths)
+  await expect(sum).toContainText("Normal, 52–68 rising");
   await steps.getByRole("button", { name: "3. How it plays" }).click();
   // (U-066: a step of several sections numbers none of them: no row of "3"s)
   await expect(page.locator(".rooms-ncs h2", { hasText: "Consequences" })).toBeVisible();
@@ -272,7 +274,7 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await shot(page, "new-how-it-plays");
   // Rival skill moves the range
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Steep/ }).click();
-  await expect(sum).toContainText("Steep, 52–68 rising");
+  await expect(sum).toContainText("Steep, 54–70 rising");
   await expect(page.locator(".rooms-rc svg")).toHaveAttribute("aria-label", /Invite, 2007/);
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Normal/ }).click();
   // positions as cards, who calls (step 2: You)

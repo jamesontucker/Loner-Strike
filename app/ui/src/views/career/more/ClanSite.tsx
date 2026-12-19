@@ -24,6 +24,7 @@ import type { Rival } from "./types-league";
 import "./site.css";
 import { TitlesBlock } from "../pastKit";
 import { divName } from "../league/names";
+import { sponsorName } from "../Fund";
 
 export const SUBPAGES = ["home", "forums", "roster", "matches", "demos", "sponsors", "join"] as const;
 export type SubPage = (typeof SUBPAGES)[number];
@@ -514,7 +515,7 @@ function SponsorsPage({ view, t }: { view: View; t: T }) {
             <tbody>
               {last.lines.map((l, i) => (
                 <tr key={i}>
-                  <td>{t(l.key, { count: l.count ?? 0, who: l.who ? t(`money.sponsors.${l.who}`) : "" })}</td>
+                  <td>{t(l.key, { count: l.count ?? 0, who: l.who ? sponsorName(l.who) : "" })}</td>
                   <td className={l.amount >= 0 ? "w2" : "l2"}>{l.amount >= 0 ? "+" : "−"}${Math.abs(l.amount)}</td>
                 </tr>
               ))}

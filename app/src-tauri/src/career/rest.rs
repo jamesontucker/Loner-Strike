@@ -8,7 +8,7 @@
 //! - **Rest nights** (night kind "rest", one before each week's scrim from week 2): everyone loses a
 //!   third and more. **Own pace: never a wait.** A rest night is passed with one click, or passes
 //!   by itself when you start a later night. **Real time**: it passes on the clock, a day after
-//!   the night before it (or when the next match night opens).
+//!   the night before it (or when the next match night opens), or when you start a later night.
 //! - **Rest instead**: the next scrim becomes a rest night. Nobody grumbles when someone is worn
 //!   out; otherwise the keenest grumbles a little, as with turning a scrim down.
 
@@ -116,12 +116,10 @@ pub fn pass(c: &mut Career, id: &str) -> bool {
     true
 }
 
-/// Starting `night`: every rest night before it passes by itself (own pace). Real time leaves
-/// them to the clock. Returns how many passed.
+/// Starting `night`: every rest night before it passes by itself, on Real time too (K-10: there
+/// it waited for the clock, so the week's scrim couldn't start the evening after a match, and with
+/// two match nights in a row every scrim fell through). Returns how many passed.
 pub fn pass_before(c: &mut Career, night: &str) -> usize {
-    if super::pace::realtime(c) {
-        return 0;
-    }
     let ids: Vec<String> = c.nights.iter().take_while(|n| n.id != night).filter(|n| n.kind == KIND && n.state != "done").map(|n| n.id.clone()).collect();
     if c.night(night).is_none() {
         return 0;
@@ -237,8 +235,11 @@ mod tests {
         let mut c = career();
         c.pace = "realtime".into();
         c.nights = vec![night_for(2), Night { id: "s2".into(), kind: "scrim".into(), vs: "sr".into(), state: "next".into(), ..Default::default() }];
-        assert_eq!(pass_before(&mut c, "s2"), 0);
-        assert!(rest_now(&mut c).is_err());
+        assert!(rest_now(&mut c).is_err(), "no Rest button on the clock");
+        // (K-10: starting the scrim passes it on Real time too, or the scrim couldn't start)
+        let mut s = c.clone();
+        assert_eq!(pass_before(&mut s, "s2"), 1);
+        assert_eq!(s.next_night().unwrap().id, "s2");
         c.pace = "own".into();
         // rest instead: the scrim becomes a rest night; nobody worn out, so someone grumbles
         rest::pass(&mut c, "r2");

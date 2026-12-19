@@ -69,15 +69,32 @@ pub fn set(c: &mut Career, kind: Option<&str>, pos: Option<&str>, caller: Option
         if !POSITIONS.contains(&p) {
             return Err(crate::i18n::Msg::new("career.badPosition", "That isn't a position.").en());
         }
+        // (one AWPer a team, the same player every round: taking the AWP, yours swaps to your old
+        // spot, as a lineup swap does; K-30)
+        let old = super::role::pos(c);
+        if p == "awp" && old != "awp" {
+            let me = c.clan.id.clone();
+            if let Some(q) = c.players.iter_mut().find(|q| q.clan == me && !q.bench && q.pos == "awp") {
+                q.pos = old;
+            }
+        }
         r["pos"] = json!(p);
     }
     if let Some(who) = caller {
         if who != "you" && !c.player(who).is_some_and(|p| p.clan == c.clan.id) {
             return Err(crate::i18n::Msg::new("career.badCaller", "The caller has to be one of your players.").en());
         }
+        // (the caller plays: one on the bench can't call tonight; K-30)
+        if who != "you" && c.player(who).is_some_and(|p| p.bench) {
+            return Err(crate::i18n::Msg::new("career.benchCaller", "The caller has to be one of your five: someone on the bench doesn't play.").en());
+        }
         r["caller"] = json!(who);
     }
     c.extra.insert("role".into(), r);
+    // (the Coach doesn't play, so the clan needs a fifth: Tryouts open when it's short; K-05)
+    if kind == Some("coach") && super::tryouts::signed(c) < super::tryouts::need(c) && !super::tryouts::open(c) {
+        super::tryouts::reopen(c);
+    }
     Ok(())
 }
 
@@ -163,6 +180,23 @@ mod tests {
 
     fn career() -> Career {
         super::super::new_career("c-1", "cstrike", 1)
+    }
+
+    #[test]
+    fn taking_the_awp_swaps_with_your_awper_and_the_bench_doesnt_call() {
+        // (K-30: "You · AWPer" next to "Nap · AWPer")
+        let mut c = career();
+        let me = c.clan.id.clone();
+        let awper = c.players.iter().find(|p| p.clan == me && !p.bench && p.pos == "awp").map(|p| p.id.clone());
+        let was = pos(&c);
+        set(&mut c, None, Some("awp"), None).unwrap();
+        assert_eq!(pos(&c), "awp");
+        assert_eq!(c.players.iter().filter(|p| p.clan == me && !p.bench && p.pos == "awp").count(), 0, "one AWPer");
+        if let Some(a) = awper {
+            assert_eq!(c.player(&a).unwrap().pos, was, "your AWPer takes your old spot");
+        }
+        let bench = c.players.iter().find(|p| p.clan == me && p.bench).map(|p| p.id.clone()).unwrap();
+        assert!(set(&mut c, None, None, Some(&bench)).is_err());
     }
 
     #[test]

@@ -76,14 +76,16 @@ pub fn after_week(c: &mut Career) {
 }
 
 /// Real time: when round `r` (1-3) is, the day before `match_at` at 2, 5 or 8 pm local, never
-/// sooner than half an hour from now
+/// sooner than half an hour from now. (K-07: the floor also added three hours a round, and the
+/// next round's `now` is the round before's start, so the hours were counted twice: the final
+/// came at midnight.)
 pub(super) fn round_at(match_at: Option<u64>, r: u32, now: u64) -> u64 {
     let base = match_at.map(|a| a.saturating_sub(86400)).unwrap_or(now);
     let off = super::pace::offset(base as i64);
     let local = base as i64 + off;
     let midnight = (local - local.rem_euclid(86400) - off) as u64;
     let t = midnight + (14 + 3 * (r as u64 - 1)) * 3600;
-    t.max(now + 1800 + (r as u64 - 1) * 3 * 3600)
+    t.max(now + 1800)
 }
 
 /// Real time: the least time between two nights' starts (a night runs about 40 minutes, with
@@ -131,6 +133,26 @@ fn cup_map(c: &Career, id: &str, r: u32) -> String {
 }
 
 /// A cup night for round `r` against `vs`, before the next match night
+/// A cup's rounds: three for eight clans, fewer when fewer signed up (a small league of your own:
+/// four is a semifinal and a final, two a final; K-26)
+pub fn rounds_for(slots: usize) -> u32 {
+    let mut r = 0;
+    while (1usize << r) < slots.max(2) {
+        r += 1;
+    }
+    (r as u32).clamp(1, ROUNDS)
+}
+
+/// Round `r`'s stage, counted from the final back: "final", "semi" or "quarter"
+pub fn stage_of(v: &Value, r: u32) -> &'static str {
+    let total = v["rounds"].as_u64().map(|x| x as u32).unwrap_or(ROUNDS);
+    match total.saturating_sub(r) {
+        0 => "final",
+        1 => "semi",
+        _ => "quarter",
+    }
+}
+
 fn add_night(c: &mut Career, v: &Value, r: u32, vs: &str, now: u64) {
     let id = format!("{}r{r}", v["id"].as_str().unwrap_or("cup"));
     let map = cup_map(c, &v["id"].as_str().unwrap_or("").to_string(), r);
@@ -138,6 +160,8 @@ fn add_night(c: &mut Career, v: &Value, r: u32, vs: &str, now: u64) {
     n.extra.insert("cup".into(), v["id"].clone());
     n.extra.insert("cupName".into(), v["name"].clone());
     n.extra.insert("round".into(), json!(r));
+    // (named by the rounds left, as a regional cup's games are: stage)
+    n.extra.insert("stage".into(), json!(stage_of(v, r)));
     if super::pace::realtime(c) {
         let ma = c.nights.iter().find(|x| x.kind == "match" && x.state != "done").and_then(super::pace::at);
         n.extra.insert("at".into(), json!(free_at(c, round_at(ma, r, now))));
@@ -168,6 +192,7 @@ pub fn join(c: &mut Career, id: &str, now: u64) -> Result<(), String> {
     let mut slots = vec![c.clan.id.clone()];
     slots.extend(pool);
     v["state"] = json!("on");
+    v["rounds"] = json!(rounds_for(slots.len()));
     v["slots"] = json!(slots);
     v["alive"] = json!(slots);
     v["round"] = json!(1);
@@ -233,7 +258,8 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
     let won = o.how != "noshow" && (o.score[0] > o.score[1] || (o.score[0] == o.score[1] && events::roll(c, &format!("cupTie/{}", n.id)) % 2 == 0));
     let winner = if won { me.clone() } else { n.vs.clone() };
     let mut alive = play_round(c, &mut v, r, Some((winner, o.score)));
-    let now = n.started.max(1);
+    // (the next round: never sooner than half an hour after this one ended)
+    let now = n.started.max(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)).max(1);
     if won && alive.len() > 1 {
         let vs = alive.iter().find(|x| **x != me).cloned().unwrap_or_default();
         // (the bracket keeps you first in your half: your next opponent is the winner beside you)
@@ -248,7 +274,7 @@ pub fn after_my_night(c: &mut Career, n: &Night, o: &Outcome) {
         alive = play_round(c, &mut v, rr, None);
         rr += 1;
     }
-    let place = if won { "won" } else { ["quarter", "semi", "final"][(r as usize - 1).min(2)] };
+    let place = if won { "won" } else { stage_of(&v, r) };
     v["state"] = json!("done");
     v["place"] = json!(place);
     v["winner"] = json!(alive.first().cloned().unwrap_or_default());
@@ -295,11 +321,15 @@ fn finish(c: &mut Career, v: &Value, place: &str, night: &str) {
 pub fn title(n: &Night) -> String {
     let name = n.extra.get("cupName").and_then(|v| v.as_str()).unwrap_or("Cup");
     // (a regional cup's third-place game: regions.rs)
-    let third = n.extra.get("stage").and_then(|v| v.as_str()) == Some("third");
-    let round = match n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1) {
-        _ if third => "third place",
-        1 => "quarterfinal",
-        2 => "semifinal",
+    // (and a weekend cup's stage by the rounds left: a small cup's first game can be its semifinal)
+    let stage = n.extra.get("stage").and_then(|v| v.as_str());
+    let round = match (stage, n.extra.get("round").and_then(|v| v.as_u64()).unwrap_or(1)) {
+        (Some("third"), _) => "third place",
+        (Some("quarter"), _) => "quarterfinal",
+        (Some("semi"), _) => "semifinal",
+        (Some("final"), _) => "final",
+        (_, 1) => "quarterfinal",
+        (_, 2) => "semifinal",
         _ => "final",
     };
     format!("{name} {round}")
@@ -382,6 +412,23 @@ mod tests {
         assert!(skip(&mut c, "nope").is_err());
     }
 
+    /// K-26: a small cup (a league of your own with three or four clans in it) is a semifinal and a
+    /// final, named so, and losing that final pays the runner-up
+    #[test]
+    fn a_small_cup_has_a_semifinal_and_a_final() {
+        assert_eq!((rounds_for(8), rounds_for(5), rounds_for(4), rounds_for(3), rounds_for(2)), (3, 3, 2, 2, 1));
+        let v = json!({"rounds": rounds_for(4)});
+        assert_eq!((stage_of(&v, 1), stage_of(&v, 2)), ("semi", "final"));
+        assert_eq!((stage_of(&json!({}), 1), stage_of(&json!({}), 3)), ("quarter", "final"), "older cups: three rounds");
+        let mut n = Night { kind: KIND.into(), ..Default::default() };
+        n.extra.insert("cupName".into(), json!("Frag Fest"));
+        n.extra.insert("round".into(), json!(1));
+        n.extra.insert("stage".into(), json!("semi"));
+        assert_eq!(title(&n), "Frag Fest semifinal");
+        n.extra.insert("stage".into(), json!("third"));
+        assert_eq!(title(&n), "Frag Fest third place");
+    }
+
     /// U-017: Real time cup nights never share a slot with another night not played yet, and the
     /// nights come in the order of their times
     #[test]
@@ -397,6 +444,10 @@ mod tests {
         };
         // a weekend cup's round 2 at 5 pm the day before
         let five = round_at(Some(match_at), 2, 1000);
+        // (K-07: the rounds at 2, 5 and 8 pm, three hours apart, the final not at midnight)
+        let two = round_at(Some(match_at), 1, 1000);
+        assert_eq!((five - two, round_at(Some(match_at), 3, two) - five), (3 * 3600, 3 * 3600));
+        assert_eq!(round_at(Some(match_at), 3, five + 3 * 3600), five + 3 * 3600 + 1800, "late: half an hour from now");
         assert_eq!(free_at(&c, five), five, "nothing there yet");
         insert_night(&mut c, night("wk2", five));
         // the regional semifinal wants the same 5 pm: it goes an hour and a half later

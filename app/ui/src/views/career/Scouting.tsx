@@ -14,6 +14,7 @@ import { failed, STATS, type Career as CareerData, type Fail, type Player, type 
 import "./league.css";
 import "./scouting.css";
 import { inReady } from "./nav";
+import { nextReal } from "./more/leagueKit";
 
 /** The rows here: the five bot settings, and Utility (grenades), ranged and worded the same way */
 const ROWS = [...STATS, "utility"] as const;
@@ -43,12 +44,17 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
   const { t } = useT("career");
   const c = view.career;
   const cands = c.players.filter((p) => p.clan === "trial");
-  const next = c.nights.find((n) => n.state !== "done" && (n.kind === "match" || n.kind === "lan"));
+  // (careerux: in Get ready it's about tonight: their five first, then who's looking for a clan.
+  // Tonight's clan, a scrim's too, not the next match night's; F-02)
+  const ready = inReady();
+  const match = c.nights.find((n) => n.state !== "done" && (n.kind === "match" || n.kind === "lan"));
+  const tonight = ready ? nextReal(c) : undefined;
+  const next = tonight && c.others.some((o) => o.id === tonight.vs) ? tonight : match;
   const foe = next ? c.others.find((o) => o.id === next.vs) : undefined;
+  // (the habits report is the match night's opponent's: said so when tonight is someone else)
+  const matchFoe = match && match !== next ? c.others.find((o) => o.id === match.vs) : undefined;
   const order = view.next && next && view.next.id === next.id ? view.next.away : [];
   const theirs = foe ? c.players.filter((p) => p.clan === foe.id).sort((a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99)).slice(0, 5) : [];
-  // (careerux: in Get ready it's about tonight: their five first, then who's looking for a clan)
-  const ready = inReady();
   const [sel, setSel] = useState<string>((ready ? theirs[0]?.id ?? cands[0]?.id : cands[0]?.id ?? theirs[0]?.id) ?? "");
   const p = c.players.find((x) => x.id === sel) ?? (ready ? theirs[0] ?? cands[0] : cands[0] ?? theirs[0]);
   const pick = (x: Player) => (
@@ -93,6 +99,7 @@ export default function Scouting({ view, setView, openTab }: TabProps) {
         </nav>
         {p ? <Compare view={view} setView={setView} p={p} foe={foe?.name ?? ""} openTab={openTab} /> : <section className="lg-box"><p className="lg-dim">{t("scout2.none")}</p></section>}
       </div>
+      {view.scout && matchFoe && <p className="lg-small lg-dim" data-scout-match>{t("scout2.matchHabits", { clan: matchFoe.name })}</p>}
       {view.scout && <ScoutReport c={c} s={view.scout} />}
     </div>
   );
@@ -112,7 +119,8 @@ function Compare({ view, setView, p, foe, openTab }: { view: View; setView: (v: 
   const k = (p.known ?? "unknown") as "unknown" | "report" | "seen";
   // what decides: the biggest gap, counting double where the spot needs it
   const gap = (s: Stat) => (o ? Math.abs(mid(known(p, s)) - o.stats[s]) * (need[s] ? 2 : 1) : 0);
-  const deciding = [...ROWS].sort((a, b) => gap(b) - gap(a))[0];
+  // (Aggression is a style, not a skill: never "the deciding difference"; K-12)
+  const deciding = [...ROWS].filter((s) => s !== "aggression").sort((a, b) => gap(b) - gap(a))[0];
   const tryoutOn = c.nights.some((n) => n.kind === "tryout" && n.state !== "done");
   const info = view.tryouts;
   const act = (what: "report" | "night" | "sign") =>

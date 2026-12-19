@@ -80,7 +80,9 @@ export function buildMenu(view: View, t: T): MenuItem[] {
   ];
 }
 
-const WEB_NAMES: Record<string, string> = { "m-site": "menu.ourSite", "m-forum": "menu.forums", "m-thread": "menu.forums", "m-news": "fragwire.net", "m-hltv": "menu.hltv", "m-rivalsite": "browser.rivalSites", "m-claim": "menu.claim" };
+/** the Browser's pages in the breadcrumb: a text key, or (`=`) a site's own name, shown as it is
+ *  (K-32: "fragwire.net" has a dot, so it was taken for a key: "career:fragwire.net") */
+const WEB_NAMES: Record<string, string> = { "m-site": "menu.ourSite", "m-forum": "menu.forums", "m-thread": "menu.forums", "m-news": "=fragwire.net", "m-hltv": "menu.hltv", "m-rivalsite": "browser.rivalSites", "m-claim": "menu.claim" };
 
 /** "Basement Heroes › Team › Transfers": each step with where it goes (the last one is the page) */
 export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage: string, readyStep: number, anchor = "", whyOutcome?: "won" | "lost" | "tied"): { label: string; go?: string }[] {
@@ -97,7 +99,7 @@ export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage
     if (tab === "why") out.push({ label: t(whyOutcome === "won" ? "menu.whyWon" : whyOutcome === "tied" ? "menu.whyTied" : "menu.why") });
   } else if (parent === "browser") {
     const k = WEB_NAMES[webPage] ?? "menu.ourSite";
-    out.push({ label: k.includes(".") ? t(k) : k });
+    out.push({ label: k.startsWith("=") ? k.slice(1) : t(k) });
   } else if (tab === "tryouts") {
     out.push({ label: t("menu.recruit") });
   } else {

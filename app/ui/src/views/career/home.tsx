@@ -1,7 +1,7 @@
 // Home (careerux): the first-week guide, "Needs you" and Get ready's steps. Home itself is the old
 // Week page (Week.tsx) with the next night up top; these are its new parts.
 import { useEffect, useState } from "react";
-import { useT } from "../../i18n";
+import { fmtDate, useT } from "../../i18n";
 import { useConfirm } from "../../ui";
 import type { Tab } from "./parts";
 import type { TabProps } from "./tabProps";
@@ -10,6 +10,7 @@ import { featureOn } from "./more/Links";
 import { nextReal } from "./more/leagueKit";
 import { openMore } from "./more/pages";
 import { READY, readySeen } from "./nav";
+import { clanName, goTo, weekDays } from "./weekKit";
 
 const SEEN = "ls.career.guide.seen";
 const OFF = "ls.career.guide.off";
@@ -58,7 +59,6 @@ export function useGuide(view: View) {
   // (brought back from Career settings › Help: it runs again on its Next buttons alone)
   const again = read(AGAIN).includes(c.id);
   const flag = (step: string) => read(DONE).includes(`${c.id}:${step}`);
-  const seen = (tab: string) => read(SEEN).includes(`${c.id}:${tab}`);
   // (the career's first week behind it: its first match played, or a season before this one;
   // career/calendar.rs first_week_done. A new season's calendar has nothing played yet, so the
   // nights alone would bring the guide back every season)
@@ -68,11 +68,13 @@ export function useGuide(view: View) {
   const signing = !!view.tryouts && !view.tryouts.ready;
   const steps: GuideStep[] = [
     { id: "team", page: signing ? "tryouts" : "team", done: !signing && flag("team"), signing },
-    // (nobody waiting there yet: the step says so, and a look round does it)
-    { id: "locker", page: "locker", done: flag("locker") || (seen("locker") && !oldWaiting(c)), quiet: !oldWaiting(c) },
+    // (nobody waiting there yet: the step says so; done on its Next, not on arriving, so its words
+    // are read; F-03)
+    { id: "locker", page: "locker", done: flag("locker"), quiet: !oldWaiting(c) },
     { id: "ready", page: "practice", done: flag("ready") || played },
     { id: "play", page: "night", done: flag("play") || played },
-    { id: "result", page: "result", done: flag("result") || (played && seen("result")) },
+    // (done on its Next: the result opens by itself when it comes in, and that isn't reading it; F-04)
+    { id: "result", page: "result", done: flag("result") },
     { id: "match", page: "scouting", done: again ? flag("match") : past },
   ];
   // (a step done stays done: a later one done means every one before it is, and new questions
@@ -82,7 +84,15 @@ export function useGuide(view: View) {
   useEffect(() => {
     if (kept.length) write(DONE, [...read(DONE), ...kept.filter((k) => !read(DONE).includes(k))]);
   }, [kept.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
-  const at = steps.findIndex((x) => !x.done);
+  let at = steps.findIndex((x) => !x.done);
+  // (after a night, people waiting in the Locker room block the next one: answering them is the
+  // step now, the steps after it not locked again; F-01, F-05)
+  // (after the result's read: the result comes first, then the answers)
+  const resultAt = steps.findIndex((x) => x.id === "result");
+  if (played && oldWaiting(c) && (at < 0 || at > resultAt)) {
+    steps[1] = { ...steps[1], done: false, quiet: false };
+    at = 1;
+  }
   // (once a career: its first week, until its first match night is played)
   const active = !off && at >= 0 && (again || !past);
   return {
@@ -106,6 +116,55 @@ export function useGuide(view: View) {
  *  don't say someone's waiting when nobody is */
 export const stepKey = (x: GuideStep) => (x.signing ? "tryouts" : x.quiet ? "lockerQuiet" : x.id);
 
+/** The play step's words say what Let bots play really takes at this Match simulation (F-07) */
+function hereKey(view: View, cur: GuideStep): string {
+  if (cur.id !== "play") return `guide.steps.${stepKey(cur)}.here`;
+  return view.career.league?.level === "quick" ? "guide.steps.play.hereQuick" : "guide.steps.play.hereSim";
+}
+
+/** The ready and match steps' words: the scrim isn't "tonight" in Real time, and the match night is
+ *  on its own day, not always "sunday" (F-12) */
+function textKey(view: View, cur: GuideStep): string {
+  if (cur.id === "ready" && view.clock?.pace === "realtime") return "guide.steps.ready.textOpen";
+  if (cur.id === "match" && matchDay(view)) return "guide.steps.match.textDay";
+  return `guide.steps.${stepKey(cur)}.text`;
+}
+
+/** about how long a bots night takes on the hidden server: rounds of about two minutes, at its speed */
+function simTime(view: View) {
+  const n = nextReal(view.career);
+  const speed = view.speed ?? 3;
+  return { speed, minutes: Math.max(5, Math.round(((n?.maxrounds ?? 24) * 2) / speed)) };
+}
+
+/** the day of the week the first match night is on, lowercase as the clan types */
+function matchDay(view: View): string {
+  const { days } = weekDays(view.career, view.clock);
+  const d = days.find((x) => x.items.some((i) => i.kind === "night" && i.n.kind === "match"))?.date;
+  return d ? fmtDate(d, { weekday: "long" }).toLowerCase() : "";
+}
+
+const HANDOFF = "ls.career.guide.handoff";
+/** The guide's last word, once, on Home after the first match night (it just went before; F-10's
+ *  hand-off line. The New notes for each system and a What's what in Help wait for the Career
+ *  structure review, CAREER-IA.md) */
+export function GuideHandoff({ view }: { view: View }) {
+  const { t } = useT("career");
+  const [, bump] = useState(0);
+  const c = view.career;
+  const firstSeason = !(view.ladder?.history ?? []).length;
+  const played = c.nights.some((n) => n.state === "done" && n.kind === "match");
+  if (!firstSeason || !played || read(OFF).includes(c.id) || read(HANDOFF).includes(c.id)) return null;
+  return (
+    <section className="hm-guide hm-guide-handoff" data-guide-handoff>
+      <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {t("guide.handoff")}</p>
+      <div className="hm-guide-row">
+        <button type="button" className="btn primary small" onClick={() => (write(HANDOFF, [...read(HANDOFF), c.id]), bump((n) => n + 1))}>{t("guide.handoffOk")}</button>
+      </div>
+    </section>
+  );
+}
+
 /** The guide again, from the start (Career settings › Help) */
 export function restartGuide(career: string) {
   write(OFF, read(OFF).filter((x) => x !== career));
@@ -122,7 +181,9 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
   const g = useGuide(view);
   if (!g.active || !g.cur) return null;
   const cur = g.cur;
-  const here = tab === cur.page || (cur.id === "ready" && (tab === "scouting" || tab === "practice"));
+  // (Get ready's steps are all "here" for the ready and match steps: its words, no button that
+  // skips a step; F-06)
+  const here = tab === cur.page || ((cur.id === "ready" || cur.id === "match") && READY.includes(tab));
   const home = tab === "week";
   const skip = async () => {
     if (await ask(t("guide.skipAsk"), { ok: t("guide.skip") })) g.skip();
@@ -132,7 +193,7 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
       <div className="hm-guide-now">
         <span className="hm-lbl">{t("guide.title")} · {t("guide.of", { n: g.at + 1, count: g.steps.length })} · {t(`guide.steps.${stepKey(cur)}.title`)}</span>
         {/* (careerux: a clanmate walks you through it, in the clan's own voice) */}
-        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(`guide.steps.${stepKey(cur)}.here`, { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4 }) : t(`guide.steps.${stepKey(cur)}.text`, { need: view.tryouts?.need ?? 4 })}</p>
+        <p className="hm-guide-say"><b>&lt;{mate(view)}&gt;</b> {here ? t(hereKey(view, cur), { name: waiter(view.career) || mate(view), need: view.tryouts?.need ?? 4, ...simTime(view) }) : t(textKey(view, cur), { need: view.tryouts?.need ?? 4, day: matchDay(view) })}</p>
         <div className="hm-guide-row">
           {/* (Home: the Next up card carries the step's button, so the page has one) */}
           {here ? (
@@ -209,6 +270,13 @@ export function NeedsYou({ view, openTab, skipLocker }: Pick<TabProps, "view" | 
   if (view.waiting > 0 && !skipLocker) rows.push({ key: "locker", text: t("night.waitingAnswers", { count: view.waiting }), go: t("night.toLocker"), act: () => openTab("locker") });
   const cup = view.more?.cups?.cup;
   if (cup?.state === "offer" && featureOn(view, "cups")) rows.push({ key: "cup", tag: t("home.new"), text: t("home.cupOffer", { name: cup.name, entry: view.more?.cups.entry ?? 5, prize: view.more?.cups.prize ?? 30 }), go: t("home.look"), act: () => openMore(openTab as never, "m-cup") });
+  // (the World Finals: the trip to decide, then your semifinal's map veto, both on the League page; K-21)
+  const lan = view.worlds?.lan;
+  if (view.worlds?.qualified && !lan) rows.push({ key: "worlds", tag: t("home.new"), text: t("home.worldsGo", { cost: view.worlds.cost }), go: t("home.decide"), act: () => openTab("league") });
+  if (lan?.veto) rows.push({ key: "veto", text: t("home.worldsVeto"), go: t("home.veto"), act: () => openTab("league") });
+  // (Relaxed: the night you lost or tied can be played again, until the next one ends; K-18)
+  const again = view.consequences?.replay ? c.nights.find((n) => n.id === view.consequences!.replay) : undefined;
+  if (again) rows.push({ key: "replay", text: t("home.replayOffer", { vs: clanName(c, again.vs) }), go: t("night.seeResult"), act: () => goTo(openTab, "result", again.id) });
   const tired = (view.more?.rest?.players ?? []).filter((p) => p.word === "tired" || p.word === "worn");
   if (tired.length && featureOn(view, "burnout")) {
     const names = tired.map((p) => c.players.find((x) => x.id === p.id)?.name ?? p.id);
@@ -249,11 +317,13 @@ export function GetReadyRail({ view, tab, openTab }: Pick<TabProps, "view" | "op
     <nav className="hm-rail" aria-label={t("menu.getReady")}>
       {READY.map((s, k) => (
         <button key={s} type="button" aria-current={s === tab ? "step" : undefined} className={s !== tab && seen.includes(s) ? "done" : ""} onClick={() => openTab(s)}>
-          <b>{k + 1}. {t(`home.steps.${s}.name`)}</b>
-          <small>{t(`home.steps.${s}.sub`)}</small>
+          {/* (a scrim plays your usual plans: its step is Practice, not Plan & practice; F-16) */}
+          <b>{k + 1}. {t(s === "practice" && next.kind === "scrim" ? "home.steps.practiceScrim.name" : `home.steps.${s}.name`)}</b>
+          <small>{t(s === "practice" && next.kind === "scrim" ? "home.steps.practiceScrim.sub" : `home.steps.${s}.sub`)}</small>
         </button>
       ))}
-      <button type="button" className="hm-rail-play" onClick={play}>{t("home.playNow")}</button>
+      {/* (not while it's being played: there's nothing to start; K-41) */}
+      {next.state !== "playing" && next.state !== "simulating" && <button type="button" className="hm-rail-play" onClick={play}>{t("home.playNow")}</button>}
     </nav>
   );
 }

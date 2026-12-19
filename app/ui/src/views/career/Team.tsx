@@ -15,7 +15,7 @@ import { clanLogo, Crest, tagOf } from "./art";
 import { CT_MODELS, Lineup3D, modelOf, Portrait, T_MODELS } from "./models";
 import { formWord, gk, memoryText, RolePanel } from "./parts";
 import type { TabProps } from "./tabProps";
-import { failed, STATS, type Career, type Fail, type Player, type View } from "./types";
+import { CARD_STATS, failed, type Career, type Fail, type Player, type View } from "./types";
 import { Ringer } from "./CareerFriends";
 import "../botfriends/botfriends.css";
 import type { Heads, StagePerson } from "./Lineup3D";
@@ -572,7 +572,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
           ) : (
             <>
               <h2>{c.clan.name}</h2>
-              <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("team2.teamplay"), avg("teamwork")]]} />
+              {/* (nobody signed yet: no "Aim 0" bars, the way to see them; K-45) */}
+              {five.some((id) => by(id)) ? <Bars rows={[[t("lineup.aim"), avg("aim")], [t("lineup.nerve"), avg("nerve")], [t("lineup.teamwork"), avg("teamwork")]]} /> : <p className="sm dim" data-no-strength>{t("team2.noStrength")}</p>}
               <p className="sm dim team-hint">{t("team2.hint")}</p>
             </>
           )}
@@ -692,10 +693,10 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
         <p className="sm">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}. &ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
         {p.cond && <p className="sm warn">{t(gk(`tryouts.cond.${p.cond}`, p.g), { fee: info?.fee ?? 0 })}</p>}
         {known === "seen" ? (
-          <Bars rows={STATS.map((s) => [t(`lineup.${s}`), p.stats[s]])} />
+          <Bars rows={CARD_STATS.map((s) => [t(`lineup.${s}`), p.stats[s]])} />
         ) : (
           <div className="team-bars">
-            {STATS.map((s) => {
+            {CARD_STATS.map((s) => {
               const r = p.range?.[s] ?? [0, 100];
               return (
                 <div key={s} className="team-bar range" role="meter" aria-label={t(`lineup.${s}`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((r[0] + r[1]) / 2)} aria-valuetext={`${r[0]}–${r[1]}`}>
@@ -724,7 +725,7 @@ function Sheet({ id, view, setView, openTab, ties, nameOf, onKick, acts }: { id:
     <>
       <h2>{p.name}</h2>
       <p className="sm team-bio">{hasText(`bios.${p.id}`, "career") ? t(`bios.${p.id}`) : t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
-      <Bars rows={STATS.map((s) => [t(s === "teamwork" ? "team2.teamplay" : `lineup.${s}`), p.stats[s]])} />
+      <Bars rows={CARD_STATS.map((s) => [t(`lineup.${s}`), p.stats[s]])} />
       <p className="sm team-facts">
         <span>{t("lineup.form")}: <b>{t(`lineup.forms.${formWord(p)}`)}</b></span>
         <span>{t("lineup.feel")}: <b>{t(`lineup.moods.${clamp(p.feel, -5, 5)}`)}</b></span>

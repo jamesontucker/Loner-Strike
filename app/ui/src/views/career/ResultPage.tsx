@@ -64,7 +64,9 @@ export function Result({ view, setView, openTab }: TabProps) {
   // the flavor line: how it felt
   const diff = Math.abs(us - them);
   const worst = [...r.teams[0]].sort((a, b) => rating(a) - rating(b))[0];
-  const flavor = !played ? "" : how === "victory" ? t(diff >= 9 ? "week2.result.flavor.rout" : r.overtime ? "week2.result.flavor.overtime" : diff <= 3 ? "week2.result.flavor.close" : "week2.result.flavor.honest") : how === "defeat" ? t(diff >= 9 ? "week2.result.flavor.routLoss" : diff <= 3 ? "week2.result.flavor.closeLoss" : "week2.result.flavor.better", { name: worst ? nameOf(worst) : "" }) : "";
+  // (a forfeit isn't a loss that was played out: no "they were better", no coach's look at it; K-25)
+  const forfeit = r.how === "forfeit";
+  const flavor = !played || forfeit ? "" : how === "victory" ? t(diff >= 9 ? "week2.result.flavor.rout" : r.overtime ? "week2.result.flavor.overtime" : diff <= 3 ? "week2.result.flavor.close" : "week2.result.flavor.honest") : how === "defeat" ? t(diff >= 9 ? "week2.result.flavor.routLoss" : diff <= 3 ? "week2.result.flavor.closeLoss" : "week2.result.flavor.better", { name: worst ? nameOf(worst) : "" }) : "";
   const round = roundName(c, n);
   // (a LAN this year in the cabinet: a trophy card for it)
   // (the share card follows the night's game feel setting: Share card, when the night had one)
@@ -81,6 +83,7 @@ export function Result({ view, setView, openTab }: TabProps) {
         <div className="wk-rs">
           <h1>{t(`result.${how}`)}</h1>
           <p className="wk-fin career-hero-score">{us} : {them}</p>
+          {forfeit && <p className="wk-sm wk-dim" data-forfeit-rounds>{t("result.forfeitRounds", { count: r.log.length })}</p>}
           <p className="wk-rs-line">
             {played ? t("week2.result.line", { kind: round || nightKind(t, n), clan: vsName, map: r.map }) : t("result.lineUnplayed", { kind: nightKind(t, n), clan: vsName, map: r.map })} {flavor}
           </p>
@@ -184,7 +187,7 @@ export function Result({ view, setView, openTab }: TabProps) {
         )}
       </section>
       <section className="wk-trio">
-        {played ? <Coach key={n.id} c={c} n={n} openTab={openTab} talk={!!view.talk} /> : <div className="wk-box" />}
+        {played && !forfeit ? <Coach key={n.id} c={c} n={n} openTab={openTab} talk={!!view.talk} /> : <div className="wk-box" />}
         <Changed view={view} n={n} />
         {played ? <Scoreboard c={c} n={n} /> : <div className="wk-box" />}
       </section>

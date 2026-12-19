@@ -5,14 +5,14 @@
 import { StatsExport } from "./StatsExport";
 import { useState } from "react";
 import { postJson, useActions } from "../../api";
-import { useT } from "../../i18n";
+import { useT, type T } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
 import type { TabProps } from "./tabProps";
 import { failed, type Career as CareerData, type Fail, type Fixture, type Memorial, type Night, type Row, type Sim, type View } from "./types";
 import { WORLD } from "./worldmap";
-import { goTo, howLabel, useReplay } from "./weekKit";
+import { clanName, goTo, howLabel, useReplay } from "./weekKit";
 import stageArt from "./league-stage.webp";
 import "./league.css";
 import { ReputationBox, type Reputation } from "./Week";
@@ -176,7 +176,7 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
       <div className="lg-vsbox">
         <Crest clan={c.clan} size={112} />
         <b className="lg-ended-title">{t(`league2.endedTitle.${s.ended}`)}</b>
-        <p>{t(`league.ended.${s.ended}`, { league: s.name })}</p>
+        <p>{endedLine(t, view)}</p>
         {FLAGS.share && <SeasonShare view={view} />}
         {holds && !view.worlds?.qualified && <p className="career-next-div" role="status">{holds}</p>}
         {canGo && (
@@ -188,6 +188,35 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
       </div>
     </section>
   );
+}
+
+/** Your own nights from a season before this one (career/recordings.rs PAST): its big nights kept for
+ *  Replay, under that season in the history (K-16: they couldn't be opened anywhere) */
+type PastRecording = { id: string; night: string; name: string; always: boolean; season: string; year: number; vs: string; kind: string };
+function PastReplays({ c, season, year }: { c: CareerData; season: string; year: number }) {
+  const { t } = useT("career");
+  const replay = useReplay();
+  const list = ((c as CareerData & { pastRecordings?: PastRecording[] }).pastRecordings ?? []).filter((r) => r.always && r.season === season && r.year === year);
+  if (!list.length) return null;
+  const what = (r: PastRecording) => (r.night === "semi" || r.night === "final" ? t(`week2.stage.${r.night}`) : r.kind === "lan" ? t("night.lan") : t(`night.${r.kind}`));
+  return (
+    <span className="career-past-replays">
+      {list.map((r) => (
+        <button key={r.id} type="button" className="link inline" disabled={replay.opening(r.id)} onClick={() => replay.open(r.id, r.name, undefined, t("ladder.replayTitle", { what: what(r), vs: clanName(c, r.vs) }))}>
+          {t("ladder.replayNight", { what: what(r), vs: clanName(c, r.vs) })}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+/** How the season ended, in a line (the banner and the share cards): "Fifth place is a feeling" only for
+ *  fifth; any other place out of the playoffs says which */
+function endedLine(t: T, view: View): string {
+  const s = view.career.league!;
+  const place = (view.table ?? []).findIndex((r) => r.clan === view.career.clan.id) + 1;
+  if (s.ended === "missed" && place > 0 && place !== 5) return t("league.ended.missedPlace", { league: s.name, place: t("header.ord", { count: place, ordinal: true, n: place }) });
+  return t(`league.ended.${s.ended}`, { league: s.name });
 }
 
 /** The season's share cards: the season (place, record) and its story in three panels */
@@ -216,7 +245,7 @@ function SeasonShare({ view }: { view: View }) {
     <div className="wk-row lg-mt8" style={{ justifyContent: "center" }}>
       <ShareButton
         card={async () =>
-          card("season", { season, clan: clanRef(c.clan), place: at >= 0 ? `#${at + 1}` : t(`league2.endedTitle.${s.ended}`), division, record, stats, highlights: [t(`league.ended.${s.ended}`, { league: s.name })] }, { images: await crestImages(c.clan) })
+          card("season", { season, clan: clanRef(c.clan), place: at >= 0 ? `#${at + 1}` : t(`league2.endedTitle.${s.ended}`), division, record, stats, highlights: [endedLine(t, view)] }, { images: await crestImages(c.clan) })
         }
       />
       <ShareButton
@@ -229,7 +258,7 @@ function SeasonShare({ view }: { view: View }) {
               clan: clanRef(c.clan),
               sub: division,
               panels: [
-                { title: t("careerShare.storySeason"), text: t(`league.ended.${s.ended}`, { league: s.name }), stat: record || undefined },
+                { title: t("careerShare.storySeason"), text: endedLine(t, view), stat: record || undefined },
                 ...(best?.result ? [{ title: t("careerShare.storyBest"), text: t("careerShare.storyBestText", { vs: vsName(best.vs), map: best.result.map }), stat: `${best.result.score[0]}-${best.result.score[1]}` }] : []),
                 ...(top ? [{ title: t("careerShare.storyTop"), text: t("careerShare.storyTopText", { name: top[0] }), stat: t("careerShare.kills", { n: top[1] }) }] : []),
               ],
@@ -364,7 +393,7 @@ function Table({ view, nm }: { view: View; nm: Names }) {
               <th scope="row">
                 <span className="lg-row-crest"><Crest clan={nm.clan(r.clan)} size={22} /></span>
                 {nm.name(r.clan)}
-                {(r.clan === s.rival || (s.rivals ?? []).includes(r.clan)) && <span className="career-rival">{t("league.rival")}</span>}
+                {(r.clan === s.rival || (s.rivals ?? []).includes(r.clan)) && <span className="career-rival" title={t("league.rivalInfo")}>{t("league.rival")}</span>}
               </th>
               <td className="n">{r.won}</td>
               <td className="n">{r.lost}</td>
@@ -437,7 +466,7 @@ export function League({ view, setView, openTab }: TabProps) {
           ) : (
             <div className="lg-wcap">
               <p>
-                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {t(`league2.regions.${sel}.note`)}
+                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {!(sel === home && c.customLeague) && t(`league2.regions.${sel}.note`)}
                 {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
               </p>
               {sel === home && <span className="lg-dim">{t("league2.home")}</span>}
@@ -466,7 +495,10 @@ export function League({ view, setView, openTab }: TabProps) {
           <SectionHead title={t("ladder.history")} />
           <ul className="panel career-history">
             {view.ladder!.history.map((h, i) => (
-              <li key={i}>{t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}</li>
+              <li key={i}>
+                {t("ladder.line", { season: t(`seasons.${h.season}`), year: h.year, league: h.league, place: h.place, won: h.won, lost: h.lost, ended: t(`ladder.ended.${h.ended || "missed"}`) })}
+                <PastReplays c={c} season={h.season} year={h.year} />
+              </li>
             ))}
           </ul>
         </section>

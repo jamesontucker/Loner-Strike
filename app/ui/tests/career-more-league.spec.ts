@@ -184,7 +184,7 @@ test("hltv: the expected crowd and why, crowds so far, and the Week's day card",
   await expect(page.locator(".lg-spark")).toBeVisible();
   await check(page, "hltv", errors);
   await careerTab(page, "Week");
-  await expect(page.locator('.wk-days [data-hltv="w5"]')).toContainText("HLTV: about 1,300 expected");
+  await expect(page.locator('.wk-days [data-hltv="w5"]')).toContainText("HLTV crowd: about 1,300 viewers expected");
 });
 
 test("cup: the bracket with your round on the Week", async ({ page }) => {

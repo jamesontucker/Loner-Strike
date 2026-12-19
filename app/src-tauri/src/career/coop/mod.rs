@@ -670,7 +670,8 @@ pub fn friend_view(c: &Career, m: &Mate) -> Value {
     let suggestions: Vec<Value> = k.suggestions.iter().rev().filter(|s| s.from == m.id).take(8).map(|s| json!(s)).collect();
     let week_offnights = OFFNIGHTS_PER_WEEK - offnights_left(c, &m.id);
     json!({
-        "career": {"id": c.id, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week, "consequences": super::consequences::level(c), "pace": c.pace},
+        // (role: the host's, a Coach watches and isn't one of the five; K-39)
+        "career": {"id": c.id, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week, "consequences": super::consequences::level(c), "pace": c.pace, "role": super::role::kind(c)},
         "host": k.host,
         // (steam: whether the host's app knows their SteamID; without it their player is a bot on co-op nights)
         "me": {"id": m.id, "name": m.name, "officer": m.officer, "made": me.is_some(), "steam": !m.steam.is_empty(), "player": me.map(|p| card(c, p, true)),

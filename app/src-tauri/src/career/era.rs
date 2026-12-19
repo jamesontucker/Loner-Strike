@@ -118,7 +118,7 @@ pub fn new_year(c: &mut Career) -> Vec<String> {
         gone.push(id);
     }
     super::tryouts::fill_starters(c);
-    if gone.iter().any(|id| c.player(id).and_then(|p| p.extra.get("left")).is_some()) && super::tryouts::signed(c) < super::tryouts::NEED {
+    if gone.iter().any(|id| c.player(id).and_then(|p| p.extra.get("left")).is_some()) && super::tryouts::signed(c) < super::tryouts::need(c) {
         super::tryouts::reopen(c);
     }
     // the news: the rules and the maps

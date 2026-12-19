@@ -45,14 +45,13 @@ export default function LineupStep({ view, setView, openTab }: TabProps) {
     if (ok(pick, id)) return swap(pick, id);
     setPick(id);
   };
-  const card = (id: string, onBench: boolean) => {
+  const card = (id: string) => {
     return (
       <button key={id} type="button" className={`lu-card${pick === id ? " sel" : ""}${pick && pick !== id && !ok(pick, id) ? " off" : ""}`} aria-pressed={pick === id} onClick={() => click(id)}>
         <Portrait id={id === YOU ? `you:${c.id}` : id} name={nameOf(id)} game={c.game} size={64} />
         <span>
           <b>{nameOf(id)}</b>
           <span className="sm dim">{t(`lineup.pos.${posOf(id) || "anchor"}`)}</span>
-          {onBench && <span className="sm dim">{t("team2.bench")}</span>}
         </span>
       </button>
     );
@@ -68,15 +67,16 @@ export default function LineupStep({ view, setView, openTab }: TabProps) {
       </section>
       <section className="wk-box">
         <h2>{t("lineupStep.five")}</h2>
-        <div className="lu-row">{five.map((id) => card(id, false))}</div>
+        <div className="lu-row">{five.map((id) => card(id))}</div>
         {bench.length > 0 && (
           <>
             <h2 className="lu-gap">{t("team2.bench")}</h2>
-            <div className="lu-row">{bench.map((p) => card(p.id, true))}</div>
+            <div className="lu-row">{bench.map((p) => card(p.id))}</div>
           </>
         )}
       </section>
-      {view.role && <RolePanel view={view} setView={setView} />}
+      {/* (your spot and who calls; the Captain/Coach switch and the trail stay on Team; F-14) */}
+      {view.role && <RolePanel view={view} setView={setView} compact />}
       <p className="wk-sm wk-dim">
         {t("lineupStep.more")} <button type="button" className="link inline" onClick={() => openTab("team")}>{t("menu.roster")}</button>
       </p>

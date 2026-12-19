@@ -240,6 +240,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     // there; the season's scrapbook kept under this season and year, calendar.rs)
     super::calendar::pin(c);
     super::calendar::archive(c);
+    // (the season's own recordings kept under this season and year, before it moves on: K-16)
+    super::recordings::keep_past(c);
     let moments = super::consequences::moments(c);
     let entry_line = json!({"season": c.season, "year": c.year, "division": div, "league": s.name, "place": place, "clans": table.len(), "won": me.won, "lost": me.lost, "ended": s.ended, "prize": won, "worlds": lan, "moments": moments});
     c.extra.remove("worlds");
@@ -306,6 +308,18 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     };
     c.nights.insert(0, super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim_vs, map: scrim_map, maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
     c.fund -= entry(&next);
+    // (the turn's money in the ledger, both on the new season's first page: C-024 left them out; K-14)
+    let next_league = c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default();
+    let mut lines = vec![];
+    if won > 0 {
+        lines.push(json!({"key": "money.seasonPrize", "amount": won, "name": s.name}));
+    }
+    if entry(&next) > 0 {
+        lines.push(json!({"key": "money.leagueEntry", "amount": -entry(&next), "name": next_league}));
+    }
+    if !lines.is_empty() {
+        super::money::ledger_lines(c, lines);
+    }
     let key = match DIVISIONS.iter().position(|d| *d == next).cmp(&DIVISIONS.iter().position(|d| *d == div.as_str())) {
         std::cmp::Ordering::Greater => "news.promoted",
         std::cmp::Ordering::Less => "news.relegated",
@@ -350,6 +364,9 @@ mod tests {
         assert_eq!((s.division.as_str(), s.name.as_str()), ("main", "Dial Tone League Main"));
         assert_eq!((c.season.as_str(), c.year, c.week), ("summer", 2004, 1));
         assert_eq!(c.fund, fund + 100, "Open's champions: $100, no entry for Main");
+        // (K-14: the prize in the ledger, on the new season's page)
+        let last = c.extra["ledger"].as_array().unwrap().last().unwrap().clone();
+        assert_eq!((last["season"].as_str(), last["lines"][0]["key"].as_str(), last["lines"][0]["amount"].as_i64()), (Some("summer"), Some("money.seasonPrize"), Some(100)));
         // seven new clans with five players each, stronger than Open's on average
         assert_eq!(s.clans.len(), 8);
         let made: Vec<&Clan> = c.others.iter().filter(|o| o.extra.get("division").and_then(|v| v.as_str()) == Some("main")).collect();

@@ -16,6 +16,8 @@ export type RepView = {
   word: "shady" | "unknown" | "respected" | "famous" | string;
   seasonAvg: number;
   bigCrowd: number;
+  /** the season average that draws a local sponsor (rep.rs sponsor_avg) */
+  sponsorAvg?: number;
   expected: { night: string | null; viewers: number; why: CrowdPart[] } | null;
   localSponsor: { who: string; pays: number } | null;
 };
@@ -35,4 +37,4 @@ export type ForumThread = { id: string; title: string; args: Record<string, stri
 export type NewsItem = { key: string; args: Record<string, string | number>; when: When };
 
 /** what the Career additions keep on a night (flattened Night extra) */
-export type NightMore = { viewers?: number; viewersWhy?: CrowdPart[]; cup?: string; cupName?: string; round?: number; wasScrim?: string };
+export type NightMore = { viewers?: number; viewersWhy?: CrowdPart[]; cup?: string; cupName?: string; round?: number; /** a cup game's stage: quarter, semi, final, or a regional cup's third */ stage?: string; wasScrim?: string };

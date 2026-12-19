@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, SexPick, useConfirm, useToast } from "../../ui";
-import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
+import { CARD_STATS, failed, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
 import { FriendRecruits } from "./CareerFriends";
 import "../botfriends/botfriends.css";
 import "./career.css";
@@ -119,7 +119,7 @@ export function PlayerCard({ p, you, pos = "anchor", infos, ours }: { p?: Player
         <span className="career-pos">{t(`lineup.pos.${p.pos}`)}<Info text={t(`lineup.posInfo.${p.pos}`)} /></span>
       </div>
       <p className="muted career-player-who">{t("lineup.age", { age: p.age, region: t(`regions.${p.region}`) })}</p>
-      {STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
+      {CARD_STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} info={infos ? t(`lineup.statInfo.${s}`) : undefined} />)}
       {p.form && p.form.length > 0 && (
         <p className="career-player-feel">
           <span>{t("lineup.form")}{infos && <Info text={t("lineup.formInfo")} />}</span> <span className={`career-mood ${formWord(p) === "hot" ? "good" : formWord(p) === "cold" ? "bad" : ""}`}>{t(`lineup.forms.${formWord(p)}`)}</span>
@@ -219,6 +219,7 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
   const { run, busy } = useActions();
   const c = view.career;
   const info = view.tryouts!;
+  const coach = view.role?.kind === "coach";
   const mine = c.players.filter((p) => p.clan === c.clan.id);
   const cands = c.players.filter((p) => p.clan === "trial");
   const tryoutOn = c.nights.find((n) => n.kind === "tryout" && n.state !== "done");
@@ -243,9 +244,9 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
   return (
     <div className="stack career-tryouts">
       <section>
-        <SectionHead title={t("tryouts.title")} note={t("tryouts.note", { tag: info.tag })} />
+        <SectionHead title={t("tryouts.title")} note={t(coach ? "tryouts.noteCoach" : "tryouts.note", { tag: info.tag })} />
         <p className={`panel ${info.ready ? "" : "career-warn"}`}>
-          {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needMore", { count: info.signed, need: info.need })}
+          {info.ready ? t("tryouts.ready", { count: info.signed, max: info.max }) : t("tryouts.needLeft", { count: Math.max(1, info.need - info.signed), signed: info.signed, need: info.need })}
         </p>
         {mine.length > 0 && (
           <div className="career-players">
@@ -273,9 +274,9 @@ export function Tryouts({ view, setView, openTab }: { view: View; setView: (v: V
                   <p className="career-cand-line">&ldquo;{t(`tryouts.lines.${p.line ?? 0}`)}&rdquo;</p>
                   {cond && <p className="career-cand-cond">{t(gk(`tryouts.cond.${cond}`, p.g), { fee: info.fee })}</p>}
                   {known === "seen" ? (
-                    STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
+                    CARD_STATS.map((s) => <Bar key={s} label={t(`lineup.${s}`)} value={p.stats[s]} />)
                   ) : (
-                    STATS.map((s) => {
+                    CARD_STATS.map((s) => {
                       const r = p.range?.[s] ?? [0, 100];
                       return <RangeBar key={s} label={t(`lineup.${s}`)} lo={r[0]} hi={r[1]} />;
                     })
@@ -358,7 +359,7 @@ export function CallBox({ c, plans, caller }: { c: CareerData; plans: string[]; 
 }
 
 /** Your role (role.rs): Player-captain or Manager-coach, your starting position, who calls */
-export function RolePanel({ view, setView }: { view: View; setView: (v: View) => void }) {
+export function RolePanel({ view, setView, compact }: { view: View; setView: (v: View) => void; /** Get ready's Lineup: your spot and who calls only */ compact?: boolean }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -373,23 +374,30 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
       toast(t("role.saved"));
     }, t("night.saving"));
   const mine = c.players.filter((p) => p.clan === c.clan.id);
+  const ask = useConfirm();
+  // (one AWPer a team: taking the AWP, yours takes your old spot, asked first; K-30)
+  const pickPos = async (pos: string) => {
+    const awper = mine.find((p) => !p.bench && p.pos === "awp");
+    if (pos === "awp" && r.pos !== "awp" && awper && !(await ask(t("role.awpSwapAsk", { name: awper.name, pos: t(`lineup.pos.${r.pos}`) }), { ok: t("role.awpSwapOk") }))) return;
+    set({ pos });
+  };
   return (
     <section>
       <SectionHead title={t("role.title")} note={t("role.note")} />
       <div className="career-role">
-        <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
+        {!compact && <div className="career-levels" role="radiogroup" aria-label={t("role.kindLabel")}>
           {r.kinds.map((k) => (
             <button key={k} type="button" role="radio" aria-checked={r.kind === k} className="panel career-level" disabled={busy(key)} onClick={() => r.kind !== k && set({ kind: k })}>
               <b>{t(`role.kinds.${k}.name`)}</b>
               <span>{t(`role.kinds.${k}.text`)}</span>
             </button>
           ))}
-        </div>
+        </div>}
         <div className="row career-role-picks">
           {r.kind !== "coach" && (
             <label>
               <span>{t("role.pos")}<Info text={t("role.posInfo")} /></span>
-              <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
+              <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => void pickPos(e.target.value)}>
                 {r.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}
               </select>
               {/* (careerux: each choice says what it does, right where you choose it) */}
@@ -400,18 +408,19 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
             <span>{t("role.caller")}<Info text={t("role.callerInfo")} /></span>
             <select value={r.caller} aria-label={t("role.caller")} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
               <option value="you">{t("role.youCall")}</option>
-              {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {mine.filter((p) => !p.bench || p.id === r.caller).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
-            <small className="career-role-why">{t(r.caller === "you" ? "rooms.newc.callerText.you" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
+            <small className="career-role-why">{t(r.caller === "you" ? (r.kind === "coach" ? "rooms.newc.callerText.youCoach" : "rooms.newc.callerText.you") : r.kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
           </label>
           {busy(key) && <span className="muted" role="status"><span className="spinner" aria-hidden="true" /> {t("night.saving")}</span>}
         </div>
-        {r.kind !== "coach" && (
+        {r.kind !== "coach" && !compact && (
           <div className="career-role-trail">
             <TrailSwitch career />
             <small className="career-role-why">{t("role.trailWhy")}</small>
           </div>
         )}
+        {r.kind === "coach" && !mine.some((p) => p.bench) && <p className="career-warn wk-sm" data-coach-bench>{t("role.coachNoBench")}</p>}
         {r.caller !== "you" && <p className="muted">{t(gk("role.howToCall", mine.find((p) => p.id === r.caller)?.g), { name: mine.find((p) => p.id === r.caller)?.name ?? "" })}</p>}
       </div>
     </section>
@@ -441,7 +450,10 @@ export function ClockControls({ c, n, clock, setView }: { c: CareerData; n: Nigh
         <span>{t("clock.auto")}</span>
         {busy(autoKey) && <span className="spinner" aria-hidden="true" />}
       </label>
-      {!moving ? (
+      {/* (a move is asked three days ahead, pace.rs ASK_AHEAD: inside that it can only fail, so it says why; K-33) */}
+      {!moving && n.at && n.at - clock.now < 3 * 86400 ? (
+        <p className="muted" data-move-late>{t("clock.moveTooLate")}</p>
+      ) : !moving ? (
         <button type="button" className="link inline" disabled={clock.asked >= clock.asks} onClick={() => setMoving(true)}>
           {t("clock.askMove", { left: clock.asks - clock.asked })}
         </button>
@@ -550,15 +562,15 @@ export function HallOfFame() {
 
 /** A fallen clan's five and its best moments, as the Hall of Fame's memorial shows them: the
  *  Careers page's card and the career's own memorial page (U-067). `children` go under the moments. */
-export function MemorialBody({ players, moments, moment, game, max, children }: { players: { id: string; name: string; pos: string }[]; moments: Moment[]; moment: (m: Moment) => string; game: string; max?: number; children?: ReactNode }) {
+export function MemorialBody({ players, moments, moment, game, max, children, coach }: { players: { id: string; name: string; pos: string }[]; moments: Moment[]; moment: (m: Moment) => string; game: string; max?: number; children?: ReactNode; /** a Coach's career: the five are five players, no "You" (K-34) */ coach?: boolean }) {
   const { t } = useT("career");
   return (
     <div className="rooms-start rooms-mcols">
       <div>
         <h3>{t("rooms.careers.theFive")}</h3>
         <ul className="rooms-five">
-          <li><Portrait id="you" name={t("lineup.you")} game={game} size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>
-          {players.slice(0, 5).map((p) => (
+          {!coach && <li><Portrait id="you" name={t("lineup.you")} game={game} size={48} className="rooms-gsb" /><span><b>{t("lineup.you")}</b></span></li>}
+          {players.slice(0, coach ? 5 : 4).map((p) => (
             <li key={p.id}><Portrait id={p.id} name={p.name} game={game} size={48} className="rooms-gsb" /><span><b>{p.name}</b><small>{t(`lineup.pos.${p.pos}`)}</small></span></li>
           ))}
         </ul>
@@ -611,7 +623,7 @@ export function MemorialPage({ c, m, setView }: { c: CareerData; m: NonNullable<
         <div className="panel"><span>{t("fate.best")}</span><b>{m.best ? t("fate.bestLine", { division: t(`ladder.divisions.${m.best.division}`), place: m.best.place }) : "-"}</b></div>
       </section>
       <section className="rooms-box rooms-memo">
-        <MemorialBody players={m.players} moments={m.moments} moment={moment} game={c.game} />
+        <MemorialBody players={m.players} moments={m.moments} moment={moment} game={c.game} coach={m.coach} />
       </section>
       <section className="panel career-memorial-choice">
         <h2>{t("fate.whatNow")}</h2>

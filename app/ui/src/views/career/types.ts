@@ -95,7 +95,7 @@ export type GameNow = { running: boolean; seen: boolean; since: number; missed?:
 export type Pick = { plan: string; runs: number; won: number };
 export type Scout = { clan: string; t_rounds: number; ct_rounds: number; t: Pick[]; ct: Pick[]; t_site: string; nights: number; matches: number };
 export type HistoryLine = { season: string; year: number; division: string; league: string; place: number; won: number; lost: number; ended: string; prize: number };
-export type Ledger = { week: number; night: string; fund: number; lines: { key: string; amount: number; count?: number; who?: string; broke?: boolean; /** a Locker room answer's words (deck.rs answered) */ label?: string; args?: Record<string, unknown>; name?: string; item?: string }[] };
+export type Ledger = { week: number; /** the season it belongs to (older entries have none) */ season?: string; year?: number; night: string; fund: number; lines: { key: string; amount: number; count?: number; who?: string; broke?: boolean; /** a Locker room answer's words (deck.rs answered) */ label?: string; args?: Record<string, unknown>; name?: string; item?: string }[] };
 export type Money = { keep: { server: boolean; vent: boolean }; costs: { server: number; vent: number; chipIn: number }; sponsor: { who: string; pays: number } | null; ledger: Ledger[] };
 export type Series = { id: string; a: string; b: string; bans: [string, string][]; maps: string[]; games: [number, number][]; wins: [number, number] };
 export type Lan = { w: { year: number; groups: [string[], string[]]; fixtures: Fixture[]; series: Series[]; ended: string; paid?: number; champion?: string; championId?: string; stayed?: boolean; /** played without you (regions.rs) */ away?: boolean }; tables: [Row[], Row[]]; veto: Series | null };
@@ -123,7 +123,7 @@ export type WorldView = {
 };
 /** Consequences (consequences.rs): the level, warnings, a dead clan's memorial, a replay, a transfer lock */
 export type Moment = { key: string; night?: string; vs?: string; us?: number; them?: number; map?: string; who?: string; count?: number };
-export type Memorial = { how: string; at: number; season: string; year: number; division: string; place: number; clans: number; seasons: number; won: number; lost: number; titles: number; best: { division: string; place: number } | null; players: { id: string; name: string; pos: string; age: number; aim: number }[]; moments: Moment[]; fund: number; /** how the career was set up (length.rs): older entries have neither */ startYear?: number; length?: string };
+export type Memorial = { how: string; at: number; season: string; year: number; division: string; place: number; clans: number; seasons: number; won: number; lost: number; titles: number; best: { division: string; place: number } | null; players: { id: string; name: string; pos: string; age: number; aim: number }[]; moments: Moment[]; fund: number; /** how the career was set up (length.rs): older entries have neither */ startYear?: number; length?: string; /** a Coach's career (role.rs): its five are five players */ coach?: boolean };
 export type Fate = { level: "relaxed" | "standard" | "hardcore"; levels: string[]; badgeLost: { season: string; year: number; fell?: boolean } | null; warnings: { key: string; args: Record<string, unknown> }[]; dead: Memorial | null; fell: Memorial | null; moved: { at: number; /** saved where the person picked (the computer's save dialog), or known whole on a phone (T-018) */ saved?: number; /** downloaded to a phone or tablet, finished or not: nothing says (T-018) */ downloaded?: number } | null; /** moved, and its transfer file was never saved anywhere else: deleting the career loses it (S-014) */ transferOnlyHere?: boolean; replay: string | null; startOver: boolean; stops: number | null };
 /** Pace (pace.rs): Real time's nights, counters and vacations */
 export type Clock = { pace: "own" | "realtime"; days: number[]; minute: number; now: number; openEarly: number; grace: number; asked: number; asks: number; vacationDays: number; vacationMax: number; vacations: { from: number; to: number }[]; lost: { season: string; year: number } | null; noShows: number; discord?: boolean };
@@ -158,3 +158,7 @@ export const STATS = ["aim", "reflexes", "nerve", "teamwork", "aggression"] as c
 
 /** A line's worth, as story.rs rates it: kills and opening kills count, deaths cost */
 export const rating = (l: Line) => l.k * 2 + l.ok - l.d * 2 - l.od + l.clutch * 2;
+
+/** The numbers on the player cards (Team, Tryouts, a candidate): STATS and Utility, so a player shows
+ *  the same six everywhere, Scouting included (K-12) */
+export const CARD_STATS = ["aim", "reflexes", "nerve", "teamwork", "utility", "aggression"] as const;

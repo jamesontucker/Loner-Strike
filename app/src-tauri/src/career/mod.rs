@@ -283,7 +283,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     let mut clock = pace::view(c, now());
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
-    let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::NEED, "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
+    let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::need(c), "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
     let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
     // (the first-week guide runs once a career, not once a season: calendar.rs)
     out["firstWeekDone"] = json!(calendar::first_week_done(c));
@@ -985,7 +985,9 @@ fn remind(st: &Shared, c: &mut Career) -> bool {
     let Some((night, mins)) = pace::reminder(c, now()) else { return false };
     let Some(n) = c.night(&night) else { return false };
     let vs = c.clan_name(&n.vs);
-    let text = if mins > 0 {
+    let text = if mins == pace::REMIND_BLOCKED {
+        crate::i18n::Msg::new("career.remindBlocked", "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.").arg("clan", &c.clan.name).arg("vs", &vs).en()
+    } else if mins > 0 {
         crate::i18n::Msg::new("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en()
     } else {
         crate::i18n::Msg::new("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en()
@@ -1114,6 +1116,8 @@ async fn api_pace(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): J
 fn yield_league(c: &mut Career) {
     let Some(s) = c.league.as_mut() else { return };
     let Some((i, mid)) = s.running.take() else { return };
+    #[cfg(test)]
+    YIELDED.with(|y| y.set(y.get() + 1));
     crate::tools::health::stop_career();
     for _ in 0..30 {
         if !crate::tools::health::career_progress().is_some_and(|p| p["active"].as_bool().unwrap_or(false)) {
@@ -1123,6 +1127,12 @@ fn yield_league(c: &mut Career) {
     }
     // (the rounds it got to: it goes on from there later)
     keep_fixture_rounds(c, i, &mid);
+}
+
+#[cfg(test)]
+thread_local! {
+    /// (tests: how many times a running league match was stopped for something of yours)
+    static YIELDED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
 
 /// A league match that stopped: the rounds it got to (when more than it had), to go on from
@@ -1994,7 +2004,9 @@ fn missing_map(st: &Shared, id: &str, night: &str, how: &str) -> Option<Reply> {
     let instead = maps::instead(&c.game, &map);
     let error = match m {
         Some(_) => crate::i18n::Msg::new("career.mapMissing", "Tonight is on {{map}}, which isn't on this computer yet. Get it first, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
-        None => crate::i18n::Msg::new("career.mapGone", "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+        // (the game's own map gone: Mods repairs it; anything else (a custom league's map) only you can add: K-19)
+        None if crate::tools::doctor::stock_map(&map, &c.game) || crate::maps::ships_with_app(&map) => crate::i18n::Msg::new("career.mapGone", "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
+        None => crate::i18n::Msg::new("career.mapNoSource", "Tonight is on {{map}}, which isn't on this computer, and Loner-Strike can't download it. Put it in the game's maps folder, or play tonight on {{instead}}.").arg("map", &map).arg("instead", &instead).en(),
     };
     Some(ok(json!({"ok": false, "error": error, "missingMap": {"map": map, "night": night, "fetch": m.is_some(), "size": m.map(|m| m.bsp), "instead": instead}})))
 }
@@ -2097,9 +2109,13 @@ fn quick_night(c: &Career, n: &Night) -> Outcome {
 struct RecordingsReq {
     keep: u32,
     cap_mb: u64,
+    /// only say how many recordings these settings would delete now ({mine, league}), nothing changed
+    #[serde(default)]
+    dry: bool,
 }
 
-/// How much of the career's recordings are kept (recordings.rs); trims at once
+/// How much of the career's recordings are kept (recordings.rs); trims at once (`dry`: only counts
+/// what would go, for the page to ask first: K-17)
 async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<RecordingsReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -2110,6 +2126,10 @@ async fn api_recordings(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        if req.dry {
+            let (mine, league) = recordings::would_trim(&c, &crate::localdata::dir("tools/recordings"), req.keep, req.cap_mb);
+            return ok(json!({"ok": true, "mine": mine, "league": league}));
+        }
         recordings::set(&mut c, req.keep, req.cap_mb);
         let gone = recordings::trim(&mut c, &crate::localdata::dir("tools/recordings"));
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "recordings", "keep": req.keep, "cap_mb": req.cap_mb, "trimmed": gone.len()}));
@@ -2710,7 +2730,7 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
     let gone = people::leave(c);
-    if !gone.is_empty() || tryouts::signed(c) < tryouts::NEED {
+    if !gone.is_empty() || tryouts::signed(c) < tryouts::need(c) {
         tryouts::reopen(c);
     }
     save::journal(&save::dir(&c.id), json!({"at": now(), "what": "nextSeason", "season": c.season, "year": c.year, "division": c.league.as_ref().map(|s| s.division.clone()), "left": gone, "retired": retired}));
@@ -2816,6 +2836,13 @@ struct CallReq {
     plan: String,
 }
 
+/// Whether a call from the phone or the overlay reaches a night in your game: one you play, or one
+/// you watch from the side (the Coach calls from the bench: gm_tactics hears the host's calls for
+/// his clan while he spectates it, and gm_scrim gives him his clan's timeout)
+fn calls_in_game(c: &Career) -> bool {
+    c.nights.iter().any(|n| n.state == "playing" && (n.how == "play" || n.how == "watch"))
+}
+
 /// A plan call from the phone or the overlay during your night (role.rs call_line)
 async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<CallReq>) -> Reply {
     if !from_panel(&headers) {
@@ -2828,7 +2855,7 @@ async fn api_call(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         };
         // (co-op: the night is on the hidden server, and the host is one of its players: coop/nights.rs)
         let coop_night = c.nights.iter().any(|n| n.state == "simulating" && n.how == "coop") && coop::nights::running(&c.id).is_some();
-        if !coop_night && !c.nights.iter().any(|n| n.state == "playing" && n.how == "play") {
+        if !coop_night && !calls_in_game(&c) {
             return err(crate::i18n::Msg::new("career.callInGame", "Calls go to your night while you're playing it.").en());
         }
         let line = match role::call_line(&req.how, &req.plan) {
@@ -3638,11 +3665,14 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     if n.kind == "scrim" || n.kind == "match" {
         knows::leak(c, n, &o);
     }
+    let week = c.week;
     if let Some(nn) = c.night_mut(&n.id) {
         nn.state = "done".into();
         nn.result = Some(o.clone());
         nn.so_far = None;
         nn.note.clear();
+        // (the week it was played in: the site's post about it comes after the week moves on; K-47)
+        nn.extra.insert("playedWeek".into(), json!(week));
     }
     c.played = now();
     if n.kind == "match" {
@@ -3693,6 +3723,9 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
         return Err(crate::i18n::Msg::new("career.simBusy", "Bots are playing a night right now. Stop them first, or wait for the result.").en());
     }
     if !tryouts::ready(c) && c.night(night).is_some_and(|n| n.kind != "tryout") {
+        if role::coach(c) {
+            return Err(crate::i18n::Msg::new("career.needFive", "You're the coach and don't play: sign five players in Tryouts first.").en());
+        }
         return Err(crate::i18n::Msg::new("career.needFour", "Sign four players in Tryouts first: a clan needs five, you and four.").en());
     }
     if let Some(n) = c.night(night) {
@@ -3808,6 +3841,34 @@ struct LevelReq {
 }
 
 /// The Match simulation level (season.rs): how the league's other matches are played from now on
+/// Match simulation's level (api_level). Lower (quick, light): the match the hidden server is
+/// playing now stops first, or it would play on unseen at 3x, with Home's Stop gone and your own
+/// "Let bots play" refused (K-02); then what's waiting is played by the quick model.
+fn set_level(c: &mut Career, level: &str) -> Result<(), String> {
+    if c.league.is_none() {
+        return Err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en());
+    }
+    let lower = level == "quick" || level == "light";
+    if lower {
+        yield_league(c);
+    }
+    let s = c.league.as_mut().expect("the season");
+    s.level = level.to_string();
+    if lower {
+        // (no more real matches: nothing waits on the hidden server)
+        s.extra.remove(SIM_PROBLEM);
+        // (what's waiting is played by the quick model now; matches already played stay as they were)
+        // (and any fixture of a week already played that nothing would play: R-004)
+        let mut waiting: Vec<usize> = s.queue.clone();
+        waiting.extend(season::orphans(c, false));
+        for i in waiting {
+            season::settle_quick(c, i);
+        }
+        season::advance(c);
+    }
+    Ok(())
+}
+
 async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<LevelReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -3821,21 +3882,8 @@ async fn api_level(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): 
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let Some(s) = c.league.as_mut() else { return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en()) };
-        s.level = req.level.clone();
-        if req.level == "quick" || req.level == "light" {
-            // (no more real matches: nothing waits on the hidden server)
-            s.extra.remove(SIM_PROBLEM);
-        }
-        // (lower: what's waiting is played by the quick model now; matches already played stay as they were)
-        // (and any fixture of a week already played that nothing would play: R-004)
-        if req.level == "quick" || req.level == "light" {
-            let mut waiting: Vec<usize> = s.queue.clone();
-            waiting.extend(season::orphans(&c, false));
-            for i in waiting {
-                season::settle_quick(&mut c, i);
-            }
-            season::advance(&mut c);
+        if let Err(e) = set_level(&mut c, &req.level) {
+            return err(e);
         }
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "level", "level": req.level}));
         match save::save_to(&save::dir(&c.id), &c) {
@@ -4056,7 +4104,7 @@ mod tests {
             assert!(said.contains(&if how == "noshow" { "irc.noShow" } else { "irc.forfeited" }), "{how}: {said:?}");
             assert_eq!(said.len(), 2, "{how}: what it was and the knock, nothing else: {said:?}");
             assert_eq!(said[1], "irc.smallKnock", "{how}: {said:?}");
-            for k in ["irc.matchLost", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
+            for k in ["irc.matchLost", "irc.matchLostBig", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
                 assert!(!said.contains(&k), "{how}: {k} in {said:?}");
             }
             let asked: Vec<&str> = c.events.iter().filter(|e| e.night == n.id).map(|e| e.id.as_str()).collect();
@@ -4788,6 +4836,65 @@ mod tests {
         finish_night(&mut c, &nn, o);
         let ours: Vec<String> = c.players.iter().filter(|p| p.clan == "own").map(|p| p.id.clone()).collect();
         assert!(c.messages.iter().filter(|m| m.night == "scrim1" && m.chan == "#clan").all(|m| m.who == "*" || ours.contains(&m.who)), "nobody from Basement Heroes");
+    }
+
+    #[test]
+    fn lowering_match_simulation_stops_the_hidden_match_first() {
+        // (K-02: settling the queue cleared `running` first, so the hidden server played on unseen)
+        let mut c = new_career("c-lvl", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let i = {
+            let s = c.league.as_mut().unwrap();
+            s.level = "balanced".into();
+            let i = (0..s.fixtures.len()).find(|&i| s.fixtures[i].score.is_none() && s.fixtures[i].a != me && s.fixtures[i].b != me).unwrap();
+            if !s.queue.contains(&i) {
+                s.queue.push(i);
+            }
+            s.running = Some((i, "m_running".into()));
+            i
+        };
+        let before = YIELDED.with(|y| y.get());
+        set_level(&mut c, "quick").unwrap();
+        assert_eq!(YIELDED.with(|y| y.get()), before + 1, "the running match was stopped");
+        let s = c.league.as_ref().unwrap();
+        assert!(s.running.is_none() && s.fixtures[i].score.is_some() && !s.queue.contains(&i));
+        // (raising it again stops nothing)
+        set_level(&mut c, "balanced").unwrap();
+        assert_eq!(YIELDED.with(|y| y.get()), before + 1);
+    }
+
+    #[test]
+    fn a_coach_needs_five_signed() {
+        // (K-05: "sign 4", then every night four against five)
+        let clan = tryouts::own_clan("Midnight Mice", "MM", "tag|", "fi", &["#3a1f5c".into(), "#1b102b".into(), "#f2c14e".into()]).unwrap();
+        let mut c = new_own_career("c-coach5", "cstrike", 1, clan);
+        for id in ["t1", "t2", "t3", "t4"] {
+            tryouts::sign(&mut c, id).unwrap();
+        }
+        assert!(tryouts::ready(&c));
+        role::set(&mut c, Some("coach"), None, None).unwrap();
+        assert_eq!((tryouts::need(&c), tryouts::ready(&c)), (5, false));
+        assert_eq!(view(&c, None)["tryouts"]["need"], 5);
+        let next = c.next_playable().unwrap().id.clone();
+        let mut t = c.clone();
+        t.events.clear();
+        let e = ready_to_start(&mut t, &next, "watch", false).unwrap_err();
+        assert!(e.contains("coach"), "{e}");
+        tryouts::sign(&mut c, "t5").unwrap();
+        assert!(tryouts::ready(&c));
+    }
+
+    #[test]
+    fn calls_reach_a_night_you_play_or_watch() {
+        // (K-01: the Coach watches from the side and calls; a bots night on the hidden server isn't in your game)
+        let mut c = new_career("c-call", "cstrike", 1);
+        assert!(!calls_in_game(&c), "nothing on");
+        for (how, yes) in [("play", true), ("watch", true), ("skip", false)] {
+            let n = c.night_mut("scrim1").unwrap();
+            n.state = "playing".into();
+            n.how = how.into();
+            assert_eq!(calls_in_game(&c), yes, "{how}");
+        }
     }
 
     #[test]

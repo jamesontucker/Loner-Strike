@@ -110,7 +110,7 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
     let d = drift(c);
     c.fund += d;
     lines.push(json!({"key": "money.drift", "amount": d}));
-    let entry = json!({"week": c.week, "night": night, "lines": lines.clone(), "fund": c.fund});
+    let entry = json!({"week": c.week, "season": c.season, "year": c.year, "night": night, "lines": lines.clone(), "fund": c.fund});
     let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
     if let Some(a) = ledger.as_array_mut() {
         a.push(entry);
@@ -123,8 +123,15 @@ pub fn week(c: &mut Career, night: &str) -> Vec<Value> {
 }
 
 /// One spend or income outside the week's money (gear, a cup, a transfer), in the ledger
+/// One money move outside the week's bills (a cup, gear, a Locker room spend, the season's prize
+/// and entry fee, the World Finals): its own entry, stamped with the week and season it's in
 pub fn ledger(c: &mut Career, line: Value) {
-    let entry = json!({"week": c.week, "night": "", "lines": [line], "fund": c.fund});
+    ledger_lines(c, vec![line]);
+}
+
+/// Several moves of one moment as one entry (the season's turn: last season's prize, the new entry fee)
+pub fn ledger_lines(c: &mut Career, lines: Vec<Value>) {
+    let entry = json!({"week": c.week, "season": c.season, "year": c.year, "night": "", "lines": lines, "fund": c.fund});
     let ledger = c.extra.entry("ledger").or_insert_with(|| json!([]));
     if let Some(a) = ledger.as_array_mut() {
         a.push(entry);

@@ -1735,6 +1735,9 @@ host_timeout()
 		return
 	}
 	new CsTeams:side = cs_get_user_team(host)
+	// (a Career night he watches, the coach: his clan's timeout)
+	if (side != CS_TEAM_T && side != CS_TEAM_CT)
+		side = CsTeams:lsc_watch_side(host)
 	if (side != CS_TEAM_T && side != CS_TEAM_CT)
 	{
 		server_print("[Match] Join a team first.")
@@ -1743,6 +1746,18 @@ host_timeout()
 	new name[32]
 	get_user_name(host, name, charsmax(name))
 	request_pause(host, team_of(side), name)
+}
+
+// The side the host's clan plays on now (1 T, 2 CT) when he watches his own Career night from the
+// side (a Coach, or Watch): his calls (gm_tactics) and the overlay's Timeout are his clan's.
+// 0 for anyone on a team, a stranger, or a night where he plays
+public lsc_watch_side(id)
+{
+	if (!g_Lsc || !is_human(id) || on_team(id))
+		return 0
+	if (g_LscCoop ? lsc_pid(0) != id : g_LscHuman >= 0)
+		return 0
+	return _:lsc_side_of(0)
 }
 
 // team: 0/1 for a captain's tactical pause, -1 for an admin

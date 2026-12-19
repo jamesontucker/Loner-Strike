@@ -339,7 +339,7 @@
     "exportRoster": "Export your clan as a roster",
     "exported": "Saved your clan as a roster file.",
     "exportCareer": "Export this career",
-    "exportedCareer": "Saved the career as one file. Recordings stay on this computer.",
+    "exportedCareer": "Saved the career as one file. Recordings, scrapbook pictures and your clan site's banner and music stay on this computer.",
     "switchCareer": "Switch career",
     "close": "Close",
     "ord_ordinal_one": "{{n}}st",
@@ -376,6 +376,8 @@
   "night": {
     "needFour_one": "A clan needs five, you and four. Sign 1 more player in Tryouts before this one plays.",
     "needFour_other": "A clan needs five, you and four. Sign {{count}} more players in Tryouts before this one plays.",
+    "needFourCoach_one": "You coach from the side, so the clan needs five players. Sign 1 more in Tryouts before this one plays.",
+    "needFourCoach_other": "You coach from the side, so the clan needs five players. Sign {{count}} more in Tryouts before this one plays.",
     "openTryouts": "Open Tryouts",
     "scrim": "Scrim",
     "match": "Match night",
@@ -391,7 +393,7 @@
     "play": "Play",
     "playIt": "Play it",
     "starting": "Starting the game…",
-    "started": "The game is starting. Join your team and type /ready.",
+    "started": "The game is starting. You're put on your team; type /ready in chat when you're set.",
     "playNote": "You're one of the five. The game starts in Match mode with both clans by name; type /ready when you're in.",
     "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
     "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
@@ -401,6 +403,9 @@
     "liveWarmup": "Warming up. Type /ready in the game.",
     "playInGame": "Finish it in the game. The result comes here by itself.",
     "noResult": "No result came back. The game closed before the match was over.",
+    "withoutFriends": "Or without your friends, as a night of your own:",
+    "declineCost": "Turning a scrim down costs a little scrim reputation with the other clans.",
+    "playAgainNote": "The match hadn't gone live yet, so nothing of it counted: it starts again from the warmup.",
     "playAgain": "Play it again",
     "won": "Won {{us}} - {{them}}",
     "lost": "Lost {{us}} - {{them}}",
@@ -425,6 +430,7 @@
     "stoppedAt": "Stopped after round {{round}} at {{us}} - {{them}}.",
     "goOnNote": "It goes on from there, the way leagues did after a crash: the score and sides kept, everyone at $4,500 for the first round back.",
     "goOnPlay": "Go on: play",
+    "goOnWatch": "Go on: watch",
     "startOver": "Start it over",
     "startOverAsk": "Start this night over from 0 - 0? The rounds played so far are dropped.",
     "how": {
@@ -453,6 +459,7 @@
     "mapGetFailed": "Couldn't download {{map}} ({{reason}}).",
     "mapGetSlow": "{{map}} is taking too long to download.",
     "mapInsteadAsk": "{{map}} isn't on this computer and can't be downloaded right now (offline, or both GameBanana and our backup copy failed). Play tonight on {{instead}} instead? The night says so afterward.",
+    "mapNoSourceAsk": "{{map}} isn't on this computer, and Loner-Strike can't download it: it isn't one of the maps it knows where to get. Put it in the game's maps folder and press Play again, or play tonight on {{instead}} instead? The night says so afterward.",
     "mapInsteadOk": "Play on {{map}}",
     "mapWas": "Instead of {{was}}, which couldn't be downloaded"
   },
@@ -488,7 +495,8 @@
       "reflexes": "How fast they react to an enemy coming into view.",
       "nerve": "How they hold up when it goes wrong. Low nerve tilts after deaths; high stays chill.",
       "teamwork": "Trades, follows the plan, waits for the team.",
-      "aggression": "Peeks and pushes instead of holding."
+      "aggression": "Peeks and pushes instead of holding.",
+      "utility": "How well their grenades land: flashes that blind, smokes that cover, HEs that hit."
     },
     "morale": "Morale",
     "feel": "About you",
@@ -652,6 +660,8 @@
       "clutch": "a clutch (outlined)",
       "hover": "Point at a round for its story: who opened, the clutch, the money."
     },
+    "forfeitRounds_one": "A forfeit after 1 round: you keep the rounds you won, and they get the rounds it takes to win.",
+    "forfeitRounds_other": "A forfeit after {{count}} rounds: you keep the rounds you won, and they get the rounds it takes to win.",
     "lineUnplayed": "{{kind}} against {{clan}} on {{map}}, never played.",
     "shareMvp": "{{k}} kills, {{d}} deaths",
     "shareLan": "Share the LAN",
@@ -659,6 +669,7 @@
   },
   "continue": {
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
+    "lineSeason": "Continue your career: {{clan}}, {{season}} {{year}} week {{week}}",
     "go": "Open Career"
   },
   "hint": {
@@ -709,8 +720,9 @@
     "scrimWon": "{{us}}-{{them}} vs {{vs}}. scrims count if we win",
     "scrimLost": "{{us}}-{{them}} vs {{vs}}. its a scrim. it doesnt count. it counts a little",
     "scrimTied": "{{us}}-{{them}}. a tie. nobody likes a tie",
-    "matchWon": "{{us}}-{{them}}. WE BEAT NIGHT SHIFT. somebody write it down",
+    "matchWon": "{{us}}-{{them}}. WE BEAT {{vs}}. somebody write it down",
     "matchLost": "{{us}}-{{them}}. close enough to hurt",
+    "matchLostBig": "{{us}}-{{them}} vs {{vs}}. not our night. we go again",
     "matchTied": "{{us}}-{{them}}. a draw. against them. ill take it",
     "youCarried": "boss went {{k}}-{{d}}. who taught you that",
     "youRough": "boss went {{k}}-{{d}}. its ok we all have nights",
@@ -1281,6 +1293,7 @@
       "roundsInfo": "Rounds won minus rounds lost: the first thing that splits clans on the same wins."
     },
     "rival": "Rival",
+    "rivalInfo": "A clan with history against yours: these nights draw bigger crowds, and both sides play fired up.",
     "cutNote": "The top four go to the playoffs: 1st against 4th, 2nd against 3rd, then the final.",
     "week": "Week {{week}}",
     "stage": {
@@ -1331,10 +1344,11 @@
     "noNews": "No news yet. The first week's results bring some.",
     "fromReport": "(from the league report)",
     "ended": {
-      "champions": "Champions of the {{league}}. Somebody call Celery's kid.",
+      "champions": "Champions of the {{league}}. Somebody print the table and frame it.",
       "final": "Second in the {{league}}. So close somebody wrote a forum post about it.",
       "semi": "Out in the semifinals of the {{league}}.",
-      "missed": "Missed the playoffs. Fifth place is a feeling."
+      "missed": "Missed the playoffs. Fifth place is a feeling.",
+      "missedPlace": "Missed the playoffs: {{place}} in the {{league}}."
     },
     "goesOn": "Stopped at round {{round}}: goes on from there",
     "pausedQueued": "Waiting (paused)",
@@ -1346,6 +1360,7 @@
     "pausedNote": "Paused: the table waits for them."
   },
   "scout2": {
+    "matchHabits": "Their habits below are {{clan}}'s, your match night's opponent: a scrim has no scouting report.",
     "lead": "Numbers are the players’ real ratings. What you’ve seen is exact; the rest is a range from scouting.",
     "people": "People to scout",
     "looking": "Looking for a clan",
@@ -1438,7 +1453,7 @@
     "thursday": "Thursday",
     "headA": "{{day}} is a",
     "scrim": "scrim",
-    "scrimTerm": "A practice match against another clan. Nothing on the table, but both sides learn.",
+    "scrimTerm": "Practice against another clan. Not in the table; it trains your plans and moves form, morale and your scrim reputation.",
     "headB": "night.",
     "step1": "book an opponent below or pick a sparring team,",
     "step2": "for a dry run or a sparring team, tick the plans to drill;",
@@ -1705,7 +1720,9 @@
   "tryouts": {
     "title": "Tryouts",
     "note": "Your roster for {{tag}}. A clan needs five: you and four. A fifth sits on the bench.",
-    "needMore": "You've signed {{count}}. Sign {{need}} before your first night.",
+    "noteCoach": "Your roster for {{tag}}. You coach from the side, so the clan needs five players. A sixth sits on the bench.",
+    "needLeft_one": "You've signed {{signed}} of {{need}}. Sign 1 more before your first night.",
+    "needLeft_other": "You've signed {{signed}} of {{need}}. Sign {{count}} more before your first night.",
     "ready": "{{count}} signed. You can play your nights; up to {{max}} besides you.",
     "candidates": "#findclan",
     "candidatesNote": "People looking for a clan. You don't know their numbers yet: read a report, or put on a tryout night and see for yourself.",
@@ -2019,7 +2036,7 @@
         "cornerCafe": "Corner Cafe"
       },
       "dayTitle": "On the day card",
-      "expectedLine": "HLTV: about {{n}} expected",
+      "expectedLine": "HLTV crowd: about {{n}} viewers expected",
       "crowdsTitle": "Crowds so far",
       "match": "Match",
       "viewers": "Viewers",
@@ -2050,6 +2067,7 @@
         "2": "Semifinals",
         "3": "Final"
       },
+      "third": "Cup third-place game",
       "roundShort": {
         "1": "Cup quarterfinal",
         "2": "Cup semifinal",
@@ -2147,6 +2165,8 @@
     "started": "A new season. Same clan, new calendar.",
     "history": "Seasons played",
     "line": "{{season}} {{year}}, {{league}}: finished {{place}} of 8, {{won}}-{{lost}}, {{ended}}.",
+    "replayNight": "Replay: {{what}} vs {{vs}}",
+    "replayTitle": "{{what}} vs {{vs}}, from a season before",
     "ended": {
       "champions": "champions",
       "final": "lost the final",
@@ -2182,6 +2202,10 @@
     "no_server": "No server this week",
     "no_vent": "No Vent this week",
     "broke": "(the fund couldn't pay)",
+    "seasonPrize": "Prize money from the {{name}}",
+    "leagueEntry": "Entry fee for the {{name}}",
+    "worldsTrip": "The World Finals: the trip and the entry",
+    "worldsPrize": "World Finals prize money",
     "kept": {
       "server": "The server stays.",
       "vent": "Vent stays."
@@ -2355,7 +2379,7 @@
     "badgeFell": "Fell once",
     "badgeLostInfo": "Hardcore until {{season}} {{year}}.",
     "transfer": "Move to another computer…",
-    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer.",
+    "transferAsk": "Make this career's transfer file? A Hardcore career has no copies: the file is the only way to keep playing, and the career stops on this computer as soon as it's made. Import the file on the other computer. Recordings, scrapbook pictures and your clan site's banner and music don't go with it.",
     "transferOk": "Make the transfer file",
     "transferring": "Making the file…",
     "transferred": "Transfer file saved. Import it on the other computer to go on there.",
@@ -2375,6 +2399,7 @@
     "graveyard": "Graveyard",
     "graveyardNote": "Hardcore clans that didn't make it. Open one to read its memorial.",
     "memorial": "In memory of",
+    "finished": "Finished in {{season}} {{year}}",
     "ended": "Gone in {{season}} {{year}}",
     "how": {
       "relegated": {
@@ -2484,6 +2509,7 @@
     "asking": "Asking…",
     "moveYes": "They said yes. The night moved.",
     "moveNo": "They said no. It stays where it was (the asking still counts).",
+    "moveTooLate": "Too late to ask to move it: a move is asked at least three days ahead.",
     "moveRules": "Asked at least three days ahead, three times a season, to a time within a week. The other clan can say no.",
     "yourNights": "Your nights: {{days}} at {{time}}.",
     "vacation": "Vacation",
@@ -2631,6 +2657,9 @@
   "role": {
     "title": "Your role",
     "note": "Who runs the clan, where you start, and who calls the plays.",
+    "awpSwapAsk": "{{name}} is your AWPer, and a team has one. Take the AWP, and {{name}} plays {{pos}} instead?",
+    "awpSwapOk": "Take the AWP",
+    "coachNoBench": "Nobody's on the bench. As the coach you don't play, so the clan needs five players: sign one more in Tryouts before the next night.",
     "kindLabel": "Your role",
     "kinds": {
       "player": {
@@ -2741,7 +2770,7 @@
     "overrule": "Overrule: run it",
     "call": "Call it",
     "sending": "Sending…",
-    "suggested": "Suggested {{plan}} to {{name}}. Watch team chat for the answer.",
+    "suggested": "Suggested {{plan}} to {{name}}. The answer comes in the game's chat.",
     "called": "Called: {{plan}}."
   },
   "why": {
@@ -2827,7 +2856,7 @@
       "play": "You played",
       "watch": "You watched. Played by bots",
       "skip": "Bots played it",
-      "quick": "Bots played it. From the league report",
+      "quick": "Bots played it, by the numbers (the league report)",
       "forfeit": "Forfeit: left a second time",
       "noshow": "No-show: nobody started it in time."
     },
@@ -2837,10 +2866,14 @@
     "skip": "Let bots play",
     "rulesScrim": "{{rounds}} rounds",
     "rulesMatch": "First to {{win}} of {{rounds}}",
+    "realtimeLine": "Real time: your match nights, vacation and reminders are in Career settings.",
+    "realtimeSettings": "Change them",
     "waysNote": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: your bots play it for real on a hidden server, about {{speed}}x speed.",
     "waysNoteQuick": "Play it: you're one of the five. Watch: spectate, {{bench}} plays for you. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "waysNoteQuickNoBench": "Play it: you're one of the five. Watch: spectate. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
+    "waysNoteCoach": "Watch: you spectate in the game and call from the side, as the coach. Let bots play: your five play it for real on a hidden server, about {{speed}}x speed.",
+    "waysNoteCoachQuick": "Watch: you spectate in the game and call from the side, as the coach. Let bots play: Match simulation is Quick, so the result comes in at once from the league report, no server.",
     "openMatch": "Open the match",
     "watchLive": "Watch live",
     "and": "{{list}} and {{last}}",
@@ -2918,10 +2951,13 @@
       "youCall": "You call tonight.",
       "yourSpot": "Your spot",
       "benchPlays": "{{name}} plays in your place",
-      "fourOfYou": "Nobody on the bench: four of you",
+      "fourOfYou": "Nobody on the bench: four play against five",
+      "coachSpot": "On the side, as the coach",
       "book": "Your book",
       "theirHabit": "Their habit",
       "habit": "T side to {{site}}; {{plan}} most ({{runs}} times)",
+      "callsYours": "Once the match is live: type the call in team chat (\"lets do split A\") or send it from here, and your bots run it.",
+      "recordedNotQuick": "Every round is recorded for the coach when you play or watch it. Let bots play is the league report on Quick: no recording.",
       "callsOpen": "Once the match is live: suggest a plan (the caller may say no), or overrule (it wins, and the caller remembers).",
       "tonight": "Tonight",
       "fivePlay": "Tonight's five: {{names}}.",
@@ -3213,7 +3249,7 @@
   "glossary": {
     "scrim": {
       "word": "scrim",
-      "text": "Scrim: a practice match against another clan. It doesn't count in the league."
+      "text": "Scrim: practice against another clan. Not in the table; it trains your plans and moves form, morale and your scrim reputation."
     },
     "lo3": {
       "word": "lo3",
@@ -3333,7 +3369,7 @@
       "startFirst": "Start your first career",
       "quick": "Quick start",
       "quickSub": "recommended settings, Basement Heroes",
-      "newWords": "New to the lingo? Words with a dotted line explain themselves: tap <0>lo3</0> or <1>ringer</1>.",
+      "newWords": "New to the lingo? Words with a dotted line explain themselves: tap <0>scrim</0> or <1>Open</1>.",
       "noneTitle": "No careers yet",
       "noneText": "Each career is its own world: its own clans, players and rivalries. You can run several side by side. Got a career file from another computer? <0>Import it</0>.",
       "menu": {
@@ -3400,7 +3436,7 @@
       "fateNote": "Can be made easier later, never harder.",
       "recommended": "Recommended",
       "fateShort": {
-        "relaxed": "Replay any match, save whenever. Nothing's permanent.",
+        "relaxed": "Replay a night you lost or tied, before the next one. A stopped night can start over.",
         "standard": "Every result counts. Your clan can sink, but never dies.",
         "hardcore": "One life. Your clan can die for good."
       },
@@ -3428,6 +3464,8 @@
       "chartLabelFrom": "Rival skill rises from {{lo}} to {{hi}} in Open, {{y1}} to {{lo2}} to {{hi2}} in Invite, {{y2}}",
       "rivalsLine": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, 2004, up to <2>{{lo2}}–{{hi2}}</2> in Invite, 2007 (stock bots on Hard are about 50). Each clan also has its own form and growth.",
       "rivalsLineFrom": "<0>{{lo}}–{{hi}}</0> in <1>Open</1>, {{y1}}, up to <2>{{lo2}}–{{hi2}}</2> in Invite, {{y2}} (stock bots on Hard are about 50). Each clan also has its own form and growth.",
+      "rivalsTypical": "That's a typical league as the setting shapes it. The clans you can take over show their real strength, and so does the summary once you pick one.",
+      "lengthLeague": "Season length comes from the {{league}}: {{name}}.",
       "players": "Players",
       "you": "You in the clan",
       "howPart": "How you take part",
@@ -3484,6 +3522,8 @@
       },
       "callerText": {
         "bot": "The bot calls plans and changes them mid-round, to you too: “you hold mid doors.” You can suggest or overrule; the caller remembers.",
+        "botCoach": "The bot calls plans and changes them mid-round. From the side you can suggest a plan or overrule him; the caller remembers.",
+        "youCoach": "You call from the side: pick the plan in freeze time or at a timeout (the app, the phone or the game's chat), and your five run it.",
         "you": "Type or say the call (“lets do split A”); your bots run it.",
         "coach": "You call in freeze time and at timeouts, like a real coach.",
         "botOwn": "Your clan has nobody yet: you call until you pick a caller from the players you sign."
@@ -3507,6 +3547,7 @@
       "takeNoteRegion": "The {{league}}, {{region}}. {{note}} Pick a clan.",
       "takeRegion": "The region to take over a clan in",
       "premadeTag": "The story clan",
+      "premadeGoal": "The story clan. Expectations: make the playoffs, and beat Night Shift once.",
       "premadeText": "Four regulars, one on the bench, and you. First a scrim against Sauna Rush, then a match night against Night Shift.",
       "rival": "Rival:",
       "rivalLine": "{{name}}, the league's unbeaten side.",
@@ -3534,6 +3575,9 @@
       "sumRivalsLine": "{{name}}, {{lo}}–{{hi}} rising",
       "sumYou": "You",
       "sumCalls": "Calls",
+      "sumWorld": "Living world",
+      "sumSim": "Match simulation",
+      "sumSimCpu": "(some CPU)",
       "sumFund": "Clan fund",
       "sumFundLine": "$60 to start",
       "fundWhat": "What is the clan fund?",
@@ -3569,6 +3613,10 @@
         "back": "Back",
         "next": "Next",
         "seasonLine": "Spring {{year}}, {{length}} seasons, Match simulation {{sim}}",
+        "callsBot": "a bot teammate calls the plays",
+        "callsYou": "you call the plays",
+        "simReal": "Match simulation: the other clans' matches are played by bots in the background, a few at a time (some CPU).",
+        "simQuick": "Match simulation: the other clans' matches come from the league report at once (no CPU).",
         "lead": "Start with the recommended picks, or change any of them first."
       }
     },
@@ -3634,6 +3682,11 @@
       "cap": "Size cap: <0>{{size}}</0>. The oldest goes first; its result, scoreboard and the coach's notes stay.",
       "capLabel": "Size cap",
       "now": "This career: {{count}} matches recorded, {{size}}.",
+      "nowLeague": "The league's matches the hidden server recorded: {{count}}, {{size}}. The cap counts both: {{total}} in all.",
+      "trimAsk_one": "These settings delete 1 recording now. Its result, box score and coach notes stay; Replay of it goes.",
+      "trimAsk_other": "These settings delete {{count}} recordings now. Their results, box scores and coach notes stay; Replay of them goes.",
+      "trimOk_one": "Delete 1 recording",
+      "trimOk_other": "Delete {{count}} recordings",
       "save": "Save",
       "saved": "Recording settings saved.",
       "perCareer": "Size per career",
@@ -3694,6 +3747,7 @@
       "fee": "Wants ${{fee}}",
       "starter_f": "Wants to start"
     },
+    "noStrength": "Sign players in Tryouts to see your clan's strength here.",
     "teamplay": "Teamplay",
     "hint": "Click someone to see them. To change the five, use Swap… on their card or drag one onto another. Arrow keys move between people.",
     "swapping": "Swapping…",
@@ -4071,7 +4125,13 @@
         "0": "anyone up for a pug? 4 more",
         "1": "carried a pug with randoms again",
         "2": "pug was a mess, someone teamflashed all night",
-        "3": "got kicked from a pug for being too good lol"
+        "3": "got kicked from a pug for being too good lol",
+        "4": "pug had a guy on 200 ping wallbanging with a scout. respect",
+        "5": "lost a pug 3-13, whoever picked teams owes me",
+        "6": "pug server reset mid round, gg i guess",
+        "7": "ran a pug on dust2 again. its always dust2",
+        "8": "pug captain picked his cousin over me. fine",
+        "9": "won a pug 13-2, nobody said gg"
       }
     },
     "forum": {
@@ -4178,7 +4238,7 @@
     "questionNote": "Same question as in the Locker room. Left unanswered, it takes its default when the next night starts.",
     "world": {
       "title": "Living world and events",
-      "sub": "How much life happens around your clan. Most of it is to read; at most one thing a week asks you for a decision, and most weeks nothing does.",
+      "sub": "How much life happens around your clan. Most of it is to read: at most one Living world event a week asks you for a decision, and most weeks none does. The Locker room has its own questions after each night.",
       "living": "Living world",
       "core": "The core is always there: the week, matches, your people and the Locker room, the league, the fund, roles, practice, light rivalries, kicking, consequences, pace, earned looks. Everything below is a bonus you can switch off.",
       "presets": {
@@ -4239,9 +4299,9 @@
       "dramaNote": "Claims, real life, broken gear and transfer offers follow the switches above (off in Lively). When on, each is rare, said ahead where it can be, and never stacked.",
       "normal": "A normal week",
       "normalSub": "{{season}} {{year}}, week {{week}}, {{preset}} and {{freq}}. What happened around the clan, with nothing to click:",
-      "asked_one": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
-      "asked_other": "Questions this week: {{count}}. The Locker room only lights up when someone is waiting for you.",
-      "askedNone": "Questions this week: none. The Locker room only lights up when someone is waiting for you.",
+      "asked_one": "Locker room questions this week: {{count}}. It only lights up when someone is waiting for you.",
+      "asked_other": "Locker room questions this week: {{count}}. It only lights up when someone is waiting for you.",
+      "askedNone": "Locker room questions this week: none. It only lights up when someone is waiting for you.",
       "week": {
         "short": {
           "scrim": "Scrim",
@@ -4522,8 +4582,8 @@
     },
     "cab": {
       "title": "Trophy cabinet",
-      "sub": "Everything here is earned by playing: looks only, never stats, never for money.",
-      "subSkins": "Everything here is earned by playing: looks only, never stats, never for money. Earned looks also show up in Skin Studio and in normal Play.",
+      "sub": "Trophies are earned by playing, and a few looks can be bought from the clan fund. Looks only, never stats.",
+      "subSkins": "Trophies are earned by playing, and a few looks can be bought from the clan fund. Looks only, never stats. Earned looks also show up in Skin Studio and in normal Play.",
       "lan": "LAN",
       "cups": "Cups and league",
       "looks": "Earned looks",
@@ -4996,7 +5056,7 @@
     "mapsEra": "the era's maps, year by year",
     "mapsInfo": "Pick from the bomb and hostage maps on this computer. None picked: the maps of the year, as in any career. A map without a bot nav gets one the first night it's played.",
     "eraMaps": "The era's maps",
-    "mapMissing": "Not on this computer. The night downloads it or plays a stock map instead.",
+    "mapMissing": "Not on this computer. A map of the era is downloaded when its night starts; any other has to be put in the game's maps folder, or the night is played on a stock map.",
     "noNav": "No bot nav yet",
     "mapsFull": "A pool has {{n}} maps at most.",
     "mapsLoading": "Looking for your maps…",
@@ -5159,8 +5219,18 @@
     "nextUp": "Next up · {{day}}",
     "restNight": "A rest night",
     "matchLine": "a league match: it counts for the table",
-    "scrimLine": "a scrim: practice that counts a little",
-    "playNow": "Play now",
+    "scrimLine": "a scrim: not in the table, it trains your plans",
+    "playoffLine": "a playoff: win and you go on, lose and the season is over",
+    "worldsGo": "You're in the World Finals: go to the LAN (${{cost}} from the fund for the trip and the entry) or stay home. It can't be undone.",
+    "worldsVeto": "Your map veto for the World Finals semifinal is waiting.",
+    "decide": "Decide",
+    "veto": "Veto a map",
+    "replayOffer": "Relaxed: you can replay the night against {{vs}} until the next one is played.",
+    "cupLine": "a cup game: win and you go on to the next round",
+    "lanLine": "a World Finals game, at the LAN",
+    "tryoutLine": "a tryout: see a candidate play before you sign",
+    "practiceLine": "practice: nothing counts, it's for learning your plans",
+    "playNow": "To tonight ›",
     "toTonight": "Open tonight",
     "needs": "Needs you",
     "new": "New",
@@ -5177,6 +5247,10 @@
       "scouting": {
         "name": "Scout them",
         "sub": "their five against yours"
+      },
+      "practiceScrim": {
+        "name": "Practice",
+        "sub": "a scrim plays your usual plans"
       },
       "practice": {
         "name": "Plan & practice",
@@ -5197,12 +5271,15 @@
     "lockerFirst": "After the Locker room.",
     "signFirst_one": "Sign 1 more player first",
     "signFirst_other": "Sign {{count}} players first",
-    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}."
+    "signFirstNote": "A clan needs five: you and four. Sign them in Tryouts before {{day}}.",
+    "signFirstNoteCoach": "You coach from the side, so the clan needs five players. Sign them in Tryouts before {{day}}."
   },
   "guide": {
     "title": "First week",
     "of": "step {{n}} of {{count}}",
     "skip": "Skip the guide",
+    "handoff": "that's the basics. the rest explains itself the first time you open it: the fund, rivals, crowds, cups. the guide's in Career settings › Help if you want it again",
+    "handoffOk": "Got it",
     "steps": {
       "team": {
         "title": "Meet your clan",
@@ -5231,6 +5308,7 @@
       "ready": {
         "title": "Get ready for your first scrim",
         "text": "scrim tonight, it's already booked. get ready and we play",
+        "textOpen": "the scrim's booked, play it any time before match night. get ready and we play",
         "go": "Get ready",
         "here": "these are the steps: lineup, scout them, plans, then play. skip whatever you want"
       },
@@ -5238,7 +5316,9 @@
         "title": "Play it, watch it, or let bots play",
         "text": "ok, time to play. or watch, or let the bots do it. your call",
         "go": "Open tonight",
-        "here": "Play it = you're in the game. Watch = you spectate. Let bots play = it goes fast and you just get the result"
+        "here": "Play it = you're in the game. Watch = you spectate. Let bots play = it goes fast and you just get the result",
+        "hereSim": "Play it = you're in the game. Watch = you spectate. Let bots play = they play it for real on a hidden server, about {{speed}}x speed: about {{minutes}} minutes, and you can watch it live or look round meanwhile",
+        "hereQuick": "Play it = you're in the game. Watch = you spectate. Let bots play = Match simulation is Quick, so the result comes in at once"
       },
       "result": {
         "title": "Read the result",
@@ -5249,6 +5329,7 @@
       "match": {
         "title": "Your first match night",
         "text": "sunday counts for the table. get ready for match night",
+        "textDay": "{{day}} counts for the table. get ready for match night",
         "go": "Get ready",
         "here": "this one counts. scout their five, pick the plans, then play"
       }
