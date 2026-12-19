@@ -1105,11 +1105,20 @@ lead_line(const s[], v = -1)
 	return best
 }
 
+// Someone real on the server (not a bot, not HLTV)
+bool:people_here()
+{
+	for (new i = 1; i <= MaxClients; i++)
+		if (is_user_connected(i) && !is_user_bot(i) && !is_user_hltv(i))
+			return true
+	return false
+}
+
 bool:live_ready()
 {
 	// (live lines need someone to hear them: never on a server with bots only - gm_botvoice_debug's
 	// bench aside, as all_hear)
-	if (!get_pcvar_num(g_pDebug) && !get_playersnum_ex(GetPlayers_ExcludeBots | GetPlayers_ExcludeHLTV))
+	if (!get_pcvar_num(g_pDebug) && !people_here())
 		return false
 	new addr[8]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
@@ -1438,7 +1447,7 @@ frame_watch(Float:now)
 	new addr[8]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
 	// (nobody on the server: no live lines are made - all_hear - so nothing to pause or log either)
-	if (!addr[0] || !get_playersnum_ex(GetPlayers_ExcludeBots | GetPlayers_ExcludeHLTV))
+	if (!addr[0] || !people_here())
 	{
 		if (g_Paused || g_WinN)
 			frame_reset()
