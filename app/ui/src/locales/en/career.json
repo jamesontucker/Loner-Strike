@@ -4478,8 +4478,8 @@
     },
     "cab": {
       "title": "Trophy cabinet",
-      "sub": "Everything here is earned by playing: looks only, never stats, never for money.",
-      "subSkins": "Everything here is earned by playing: looks only, never stats, never for money. Earned looks also show up in Skin Studio and in normal Play.",
+      "sub": "Trophies are earned by playing, and a few looks can be bought from the clan fund. Looks only, never stats.",
+      "subSkins": "Trophies are earned by playing, and a few looks can be bought from the clan fund. Looks only, never stats. Earned looks also show up in Skin Studio and in normal Play.",
       "lan": "LAN",
       "cups": "Cups and league",
       "looks": "Earned looks",
