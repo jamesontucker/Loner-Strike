@@ -3,6 +3,22 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Owner's game rule + more for the next install (integration, 2026-12-18 ~21:15)
+- **f14r9 stopped 20:5x for the owner's game** (hl.exe + OBS): stand-in night runner 34708, its hlds 28736, stand-in 2248, f14r9 cmd 25756 (by PID);
+  slot1 released; HKCU Valve key unchanged. Done on r7 (E714BAB879A2) before that: selftests 1366/0 + people 20/0, race-gate 4/4 PASS (he r6 92% /
+  r7 68% median over 1 / 2 rounds; ka 69% / 68%), Practice rethrow/back ok (its weapon-mode tally counted earlier modes' kills: the console file
+  lags; now sliced from each mode's own gm_mode line).
+- **New rule:** every gate step checks for the Steam game right before it starts and pauses while it's open. F:\ls-dev\c13\guard.ps1 -Cmd "<step>":
+  waits (deadline -WaitMin 180), stops the step's whole tree the moment the game opens, waits, runs it again (3 tries); exit 8 = game stayed open.
+  person15.cmd = person14 with each night guarded, and the registry put back only with the game closed. f14r10.cmd (r7's rest: race-gate,
+  Practice, nights) uses it; a Mac watcher starts it only once no hl/cstrike runs.
+- Merged for the next install (gates to run, guarded): matchend-crash-120 d952a2796 -> dfff69a96 (top priority), botvoice-cut-120 52f41fdeb ->
+  673dd5b32, placeholder-120 32a91536e -> 0fff750bc (gm_careerfeel.sma: both includes kept, ls_motd_send + ls_friends/ls_placeholder; no symbol
+  clash), webkit-fix-120 e564f3875 -> 114b101c7, trail-default-120 2cd96f3e2 -> 34178f9c6, pronouns-120 1f92c8eb1 -> 27a19cff6.
+  In progress: callouts-cat-120, career-calls-120. ui-polish-120 6359c715c waits for the owner's OK.
+- **clippy:** no workflow runs it (release.yml, mirror-release.yml, community-publish.yml: cargo build only; no script calls clippy), so the 2
+  errors (career/season.rs, editor/ramp/tests.rs) don't block a release; not fixed.
+
 ## Next small install queue (integration, 2026-12-18 ~19:50; nothing installs without the owner's OK)
 - Brain **ls-120r7 eb54fe5b** = ls-120r6 494bc249 + ls-120race ae0015c8 (same tree as ls-120race ae0015c8); Utility (ls-120util) joins when ready.
   Windows: F:\ls-dev\r7brain\rgnr7.cmd -> brain-r7.dll; Linux: the race agent's cs-race.so deec772d..., staged as ~/loner-strike-bench/r7brain/cs-r7.so.
