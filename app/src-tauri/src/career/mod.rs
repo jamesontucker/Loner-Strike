@@ -1149,6 +1149,9 @@ struct LeagueReq {
     settle: bool,
     /// Rival skill from now on (curve.rs)
     rivals: Option<String>,
+    /// Men to women from now on (people.rs): the share of women among the players made after this;
+    /// everyone already in the career keeps who they are
+    women: Option<u8>,
 }
 
 /// Pause or resume the league's real matches (a match running stops and goes on from its last
@@ -1163,7 +1166,12 @@ async fn api_league(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        if c.league.is_none() {
+        // (a career without a season can still change it)
+        if let Some(w) = req.women {
+            people::set_women_share(&mut c, w);
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "women", "to": people::women_share(&c)}));
+        }
+        if c.league.is_none() && (req.rivals.is_some() || req.paused.is_some() || req.settle) {
             return err(crate::i18n::Msg::new("career.noSeason", "This career has no season.").en());
         }
         if let Some(r) = &req.rivals {

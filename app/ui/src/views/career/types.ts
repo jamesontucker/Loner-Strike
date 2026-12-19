@@ -63,6 +63,8 @@ export type Season = { division?: string; name: string; clans: string[]; fixture
 export type SimProblem = { fixture: number; error: string; at: number; tries: number; max: number };
 export type Row = { clan: string; played: number; won: number; lost: number; drawn: number; rounds_for: number; rounds_against: number };
 export type Career = {
+  /** Men to women (people.rs): the share of women among the players made from now on; an older save: 10 */
+  women?: number;
   /** a Custom world (budget.rs) and its league of your own (custom.rs: the tiers bottom first) */
   customWorld?: boolean;
   customLeague?: { name: string; length: string; maps: string[]; tiers: { name: string; clans: string[] }[]; start: number };

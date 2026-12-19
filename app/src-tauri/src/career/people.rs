@@ -237,6 +237,14 @@ pub fn gender(p: &Player) -> &str {
     }
 }
 
+/// Men to women from now on (Career settings): the share for the players made after this. Everyone
+/// already in the career has a gender for good (assign_genders gives one only to those without), so
+/// your team and everyone you've met keep who they are
+pub fn set_women_share(c: &mut Career, share: u8) {
+    assign_genders(c);
+    c.extra.insert("women".into(), serde_json::json!(share.min(100)));
+}
+
 /// Gives everyone without one a gender: the written people as written (world.rs), everyone else
 /// by the career's share, seeded per player (so it never changes once given)
 pub fn assign_genders(c: &mut Career) {
@@ -422,5 +430,17 @@ mod tests {
         c.extra.insert("women".into(), serde_json::json!(0));
         assign_genders(&mut c);
         assert_eq!(c.players.iter().map(|p| gender(p).to_string()).collect::<Vec<_>>(), first);
+        // changed mid-career (Career settings): everyone there keeps who they are; only new players follow it
+        set_women_share(&mut c, 100);
+        assert_eq!(women_share(&c), 100);
+        assert_eq!(c.players.iter().map(|p| gender(p).to_string()).collect::<Vec<_>>(), first);
+        let mut fresh = c.players[0].clone();
+        fresh.id = "fresh-one".into();
+        fresh.extra.remove("g");
+        c.players.push(fresh);
+        assign_genders(&mut c);
+        assert_eq!(gender(c.player("fresh-one").unwrap()), "f");
+        set_women_share(&mut c, 250);
+        assert_eq!(women_share(&c), 100);
     }
 }
