@@ -1244,8 +1244,10 @@ public ev_round_start()
 {
 	g_InFreeze = false
 	g_LscRoundAt = get_gametime()
-	// (a resumed night's $4500 was handed out by the restart: back to the usual from here)
-	if (g_LscResumeMoney && g_Phase == PH_LIVE)
+	// (a resumed night's $4500 was handed out by the restart: back to the usual from here, once the
+	// round that counts is on - not between LIVE ON 3's restarts, where the rest of them then handed
+	// out $800 and the brain took the round for a pistol round, its pistol book at $4500; N-11)
+	if (g_LscResumeMoney && g_Phase == PH_LIVE && !g_AnnounceLive)
 	{
 		g_LscResumeMoney = false
 		restore_money()
