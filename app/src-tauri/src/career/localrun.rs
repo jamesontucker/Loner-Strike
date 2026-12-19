@@ -815,6 +815,9 @@ async fn local_bench_real() {
     let (code2, Json(u)) = crate::scrim::api_action(State(st.clone()), headers.clone(), Json(crate::scrim::ActionReq { action: "unpause".into() })).await;
     println!("unpause: {code2} {u}");
     tokio::time::sleep(Duration::from_secs(5)).await;
+    // (the server's log file is written in blocks: closing it first puts out the last lines, the caller's answers among them)
+    let _ = g.rcon.send("log off");
+    tokio::time::sleep(Duration::from_secs(2)).await;
     stop_all();
     keep_logs(&g.dir, &out);
     *crate::steam::TEST_LAUNCH.lock().unwrap() = None;
