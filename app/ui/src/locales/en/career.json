@@ -709,8 +709,9 @@
     "scrimWon": "{{us}}-{{them}} vs {{vs}}. scrims count if we win",
     "scrimLost": "{{us}}-{{them}} vs {{vs}}. its a scrim. it doesnt count. it counts a little",
     "scrimTied": "{{us}}-{{them}}. a tie. nobody likes a tie",
-    "matchWon": "{{us}}-{{them}}. WE BEAT NIGHT SHIFT. somebody write it down",
+    "matchWon": "{{us}}-{{them}}. WE BEAT {{vs}}. somebody write it down",
     "matchLost": "{{us}}-{{them}}. close enough to hurt",
+    "matchLostBig": "{{us}}-{{them}} vs {{vs}}. not our night. we go again",
     "matchTied": "{{us}}-{{them}}. a draw. against them. ill take it",
     "youCarried": "boss went {{k}}-{{d}}. who taught you that",
     "youRough": "boss went {{k}}-{{d}}. its ok we all have nights",
@@ -1251,10 +1252,11 @@
     "noNews": "No news yet. The first week's results bring some.",
     "fromReport": "(from the league report)",
     "ended": {
-      "champions": "Champions of the {{league}}. Somebody call Celery's kid.",
+      "champions": "Champions of the {{league}}. Somebody print the table and frame it.",
       "final": "Second in the {{league}}. So close somebody wrote a forum post about it.",
       "semi": "Out in the semifinals of the {{league}}.",
-      "missed": "Missed the playoffs. Fifth place is a feeling."
+      "missed": "Missed the playoffs. Fifth place is a feeling.",
+      "missedPlace": "Missed the playoffs: {{place}} in the {{league}}."
     },
     "goesOn": "Stopped at round {{round}}: goes on from there",
     "pausedQueued": "Waiting (paused)",

@@ -4088,7 +4088,7 @@ mod tests {
             assert!(said.contains(&if how == "noshow" { "irc.noShow" } else { "irc.forfeited" }), "{how}: {said:?}");
             assert_eq!(said.len(), 2, "{how}: what it was and the knock, nothing else: {said:?}");
             assert_eq!(said[1], "irc.smallKnock", "{how}: {said:?}");
-            for k in ["irc.matchLost", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
+            for k in ["irc.matchLost", "irc.matchLostBig", "irc.matchWon", "irc.youRough", "irc.youFine", "irc.youCarried", "irc.clutched"] {
                 assert!(!said.contains(&k), "{how}: {k} in {said:?}");
             }
             let asked: Vec<&str> = c.events.iter().filter(|e| e.night == n.id).map(|e| e.id.as_str()).collect();
