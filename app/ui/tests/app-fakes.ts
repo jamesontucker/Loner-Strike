@@ -105,6 +105,14 @@ export async function open(page: Page, fake: Fake = {}) {
   if (!fake.section) await expect(page.getByRole("heading", { name: "Bots", exact: true, level: 2 })).toBeVisible();
   return { errors, fake };
 }
+/** Settings: one of its parts (each is its own view), from the list on the left, or the select that
+ *  takes its place in a narrow window. `id` is the part's id (hubs.ts SETTINGS_PARTS). */
+export async function settingsPart(page: Page, id: string) {
+  const sel = page.locator(".settings-nav-select select");
+  await page.locator(".settings-view").waitFor();
+  if (await sel.isVisible()) return void (await sel.selectOption(id));
+  await page.locator(`.settings-nav [data-part="${id}"]`).click();
+}
 export async function shot(page: Page, name: string) {
   if (!process.env.LS_SHOTS) return;
   const w = page.viewportSize()!;

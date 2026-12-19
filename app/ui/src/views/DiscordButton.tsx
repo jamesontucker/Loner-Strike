@@ -19,7 +19,7 @@ function Glyph({ size = 18 }: { size?: number }) {
 /** A button-sized link; `note` adds a short line beside it (the card form). */
 export function DiscordButton({ note }: { note?: string }) {
   const link = (
-    <a className="btn discord-btn" href={DISCORD_URL} target="_blank" rel="noreferrer" title={tr("misc:discord.title")} style={{ display: "inline-flex", alignItems: "center", gap: 8, whiteSpace: "nowrap", textDecoration: "none" }}>
+    <a className="btn discord-btn" href={DISCORD_URL} target="_blank" rel="noreferrer" title={tr("misc:discord.title")} style={{ display: "inline-flex", alignItems: "center", gap: 6, whiteSpace: "nowrap", textDecoration: "none" }}>
       <Glyph />
       {tr("misc:discord.join")}
     </a>

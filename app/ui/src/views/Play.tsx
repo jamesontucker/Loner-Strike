@@ -16,7 +16,7 @@ import { DocsLink } from "./DocsLink";
 import { MatchMode } from "./MatchMode";
 import { ModeSettings } from "./ModeSettings";
 import { serverText, gameLanguage, tr, Trans, useT } from "../i18n";
-import { ContinueCareer } from "./career/ContinueCareer";
+import { CareerHint, ContinueCareer } from "./career/ContinueCareer";
 import { FriendsRow, LastGamePanel, UnfriendNote } from "./botfriends/PlayFriends";
 import { DeckControls } from "./deck/Deck"; // 2.0: the Steam Deck's buttons for the game
 import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
@@ -320,6 +320,7 @@ export function PlayIdle({ app, reason, gameOpen, maps, openSetup }: { app: AppI
           <div className="section-actions"><DocsLink to="playing" what="playing" small={false} /></div>
         </div>
         {targetKey() === "local" && <ContinueCareer />}
+        {targetKey() === "local" && <CareerHint />}
         {targetKey() === "local" && (
           <PlayCrossBanners
             ownMode={mode && ["mine", "remix"].includes(madeHere?.modes[mode.id]?.kind ?? "") ? { id: mode.id, name: modeName(mode) } : null}

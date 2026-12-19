@@ -294,6 +294,8 @@ test("old page ids open your game's tabs: saved place, the Go menu, Jump to, ⌘
 
 test("Settings › Overlay is the overlay settings' home; What it looks like shows them with a link there", async ({ page }) => {
   const { errors, posts } = await app(page, "settings");
+  // (each of Settings' parts is its own view, picked in the list on the left)
+  await page.locator(".settings-nav").getByRole("button", { name: /^Overlay/ }).click();
   const ov = page.locator("#settings-overlay");
   await expect(ov.getByRole("heading", { name: "Overlay" })).toBeVisible();
   const borderless = ov.getByRole("switch", { name: "Start the game as a borderless window" });
@@ -322,9 +324,10 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   // the phone page's switch is Settings › Phone's
   await ov.getByRole("button", { name: "Use on your phone →" }).click();
   await expect(page.locator(".settings-lit")).toContainText("Use on your phone");
-  // the "On this page" row
-  await page.locator(".settings-jump").getByRole("button", { name: /Overlay/ }).click();
-  await expect(page.locator(".settings-lit")).toContainText("Overlay");
+  // the side list: back to Overlay
+  await page.locator(".settings-nav").getByRole("button", { name: /^Overlay/ }).click();
+  await expect(page.locator(".settings-nav").getByRole("button", { name: /^Overlay/ })).toHaveAttribute("aria-current", "page");
+  await expect(ov).toBeVisible();
   // What it looks like: the preview opens over Settings (careerux: no Career › Overlay page), shows the
   // values, and its Change link closes it on Settings › Overlay
   await ov.getByRole("button", { name: "What it looks like →" }).click();
@@ -332,7 +335,8 @@ test("Settings › Overlay is the overlay settings' home; What it looks like sho
   await expect(line).toContainText("Borderless window on · in-game menu on · phone page on");
   await expect(page.locator(".ovs .ck")).toHaveCount(0);
   await line.getByRole("button", { name: "Change in Settings › Overlay →" }).click();
-  await expect(page.locator(".settings-lit")).toContainText("Overlay");
+  await expect(line).toHaveCount(0);
+  await expect(ov).toBeVisible();
   expect(errors).toEqual([]);
 });
 

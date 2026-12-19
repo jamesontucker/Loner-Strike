@@ -43,6 +43,9 @@ async function firstRun(page: Page, scan: object = SCAN) {
   return { ...r, posts };
 }
 
+/** Settings' side list: one of its parts (each part is its own view) */
+const part = (page: Page, name: string) => page.locator(".settings-nav").getByRole("button", { name: new RegExp(`^${name}`) });
+
 /** The whole fake app (fake-app/fake-api.ts) on a page, with some answers of a test's own. */
 async function app(page: Page, section: string, own: Record<string, unknown> = {}) {
   resetFake();
@@ -168,15 +171,15 @@ test("U-099: a page's No game yet answers Look again when there's still none", a
 
 // ---- Settings ----------------------------------------------------------------------------
 
-test("U-097: new parts are badged until opened (Privacy too); About has a chip", async ({ page }) => {
+test("U-097: new parts are badged until opened (Privacy too); About is in the list", async ({ page }) => {
   const { errors } = await app(page, "settings");
-  const chips = page.locator(".settings-jump");
-  const chip = (name: string) => chips.getByRole("button", { name: new RegExp(`^${name}`) });
+  const chip = (name: string) => part(page, name);
   for (const name of ["Overlay", "Accessibility", "Privacy", "Downloads & features"]) await expect(chip(name).locator(".chip-new")).toHaveText("new");
   for (const name of ["Updates", "Notifications", "Game", "About"]) await expect(chip(name).locator(".chip-new")).toHaveCount(0);
   await shot(page, "settings-chips-new");
   await chip("Privacy").click();
-  await expect(page.locator(".settings-lit")).toContainText("Privacy");
+  await expect(chip("Privacy")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#settings-privacy")).toBeVisible();
   await expect(chip("Privacy").locator(".chip-new")).toHaveCount(0);
   await expect(chip("Overlay").locator(".chip-new")).toHaveText("new");
   expect(await page.evaluate(() => localStorage.getItem("ls.settings.seenNew"))).toBe('["privacy"]');
@@ -185,7 +188,8 @@ test("U-097: new parts are badged until opened (Privacy too); About has a chip",
   await expect(chip("Overlay").locator(".chip-new")).toHaveText("new");
   await expect(chip("Privacy").locator(".chip-new")).toHaveCount(0);
   await chip("About").click();
-  await expect(page.locator(".settings-lit")).toContainText("About");
+  await expect(page.locator("#settings-about")).toBeVisible();
+  await expect(page.locator("#settings-privacy")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -220,16 +224,18 @@ test("U-095: Jump to finds Settings' parts by name and by the words people use",
   await expect(first(sheet)).toContainText("Accessibility · Settings");
   await page.keyboard.press("Enter");
   await expect(page.locator(".settings-lit")).toContainText("Accessibility");
-  await expect(page.locator(".settings-jump").getByRole("button", { name: /^Accessibility/ }).locator(".chip-new")).toHaveCount(0);
+  await expect(part(page, "Accessibility").locator(".chip-new")).toHaveCount(0);
+  await expect(part(page, "Accessibility")).toHaveAttribute("aria-current", "page");
   expect(errors).toEqual([]);
 });
 
 test("U-092/U-093: Settings › Overlay without a career, and the in-game menu says it takes the key's place", async ({ page }) => {
   const { errors } = await app(page, "settings", { "/api/career": { careers: [] } });
+  await part(page, "Overlay").click();
   const ov = page.locator("#settings-overlay");
   await expect(ov.getByRole("heading", { name: "Overlay" })).toBeVisible();
   await expect(ov).not.toContainText("What it looks like");
-  await expect(ov).toContainText("Open the overlay on your phone: turn on phone access in Use on your phone below, then scan its QR code.");
+  await expect(ov).toContainText("Open the overlay on your phone: turn on phone access in Use on your phone, then scan its QR code.");
   const menu = ov.getByRole("switch", { name: "Open the in-game menu instead of the overlay" });
   await expect(menu).toHaveAttribute("aria-checked", "true");
   await expect(ov).toContainText(/For true fullscreen, where the overlay window can't show\. When this is on, the overlay key \(F9\) and \/overlay open Loner-.?Strike's numbered menu in the game, not the overlay window\./);
@@ -240,11 +246,14 @@ test("U-092/U-093: Settings › Overlay without a career, and the in-game menu s
   await expect(ov.locator(".overlay-key-menu")).toHaveCount(0);
   await ov.getByRole("button", { name: "Use on your phone →" }).click();
   await expect(page.locator(".settings-lit")).toContainText("Use on your phone");
+  await expect(part(page, "Use on your phone")).toHaveAttribute("aria-current", "page");
+  await expect(ov).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
 test("U-092: with a career, What it looks like and its note are there", async ({ page }) => {
   await app(page, "settings");
+  await part(page, "Overlay").click();
   const ov = page.locator("#settings-overlay");
   await expect(ov.getByRole("button", { name: "What it looks like →" })).toBeVisible();
   await expect(ov).toContainText("What it looks like shows these over a picture of the game");
@@ -252,6 +261,7 @@ test("U-092: with a career, What it looks like and its note are there", async ({
 
 test("U-102: Downloads & features names the place once, as a link to it", async ({ page }) => {
   const { errors } = await app(page, "settings", { "/api/features": features() });
+  await part(page, "Downloads & features").click();
   const sec = page.locator("#settings-downloads");
   await expect(sec).toContainText("Switch them on or off and change their settings in Play › Bots › AI & voice.");
   await expect(sec).not.toContainText("AI & voice. Bots › AI & voice");

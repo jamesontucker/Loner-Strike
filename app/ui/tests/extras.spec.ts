@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ai, careerNav, open, shot as picture, voice } from "./app-fakes";
+import { ai, careerNav, open, shot as picture, voice, settingsPart } from "./app-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (dir: string, name: string) => JSON.parse(readFileSync(join(here, "fixtures", dir, `${name}.json`), "utf8"));
@@ -219,6 +219,7 @@ const SETTINGS_PAGE = { "/api/backup/auto": { on: true, dir: "", servers: [] }, 
 for (const m of ["pc", "laptop"] as const) {
   test(`Downloads & features: what each feature needs and what this ${m} gets`, async ({ page }) => {
     const { errors } = await open(page, { section: "settings", answers: { "/api/features": features(m), ...SETTINGS_PAGE } });
+    await settingsPart(page, "downloads");
     const sec = page.locator("#settings-downloads");
     await sec.scrollIntoViewIfNeeded();
     const ai = sec.locator(".dl-row", { hasText: "AI Conversation" }).first().locator(".ai-specs");

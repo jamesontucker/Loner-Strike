@@ -17,14 +17,15 @@
 .wk-well { background: var(--wk-deep); box-shadow: var(--sunken); min-width: 0; }
 .wk-cnt { background: var(--signal); color: var(--signal-ink); padding: 0 6px; margin-left: 7px; font-weight: 700; }
 
-/* buttons: the mockup's raised panel button and the signal one */
-.wk-btn, .wk-go, .wk-seg button, .wk-res { font: 600 15px/1.2 var(--text); color: var(--bone); background: var(--panel); border: 0; border-radius: 0; box-shadow: var(--raised); padding: 9px 13px; cursor: pointer; text-align: left; white-space: nowrap; }
+/* buttons: the mockup's raised panel button and the signal one, in the app's button sizes
+   (styles.css "buttons: one system"): .wk-btn 32px, .wk-small 26px, .wk-big and .wk-go 44px */
+.wk-btn, .wk-go, .wk-seg button, .wk-res { font: 600 14px/20px var(--text); color: var(--bone); background: var(--panel); border: 0; border-radius: 0; box-shadow: var(--raised); min-height: 32px; padding: 6px 14px; cursor: pointer; text-align: left; white-space: nowrap; }
 .wk-btn:hover { background: var(--panel-2); }
 .wk-btn:active, .wk-go:active { box-shadow: var(--sunken); }
 .wk-btn:disabled, .wk-go:disabled { opacity: .55; cursor: default; }
-.wk-small { padding: 5px 9px; font-size: 14px; }
-.wk-big { font-size: 17px; padding: 13px 18px; }
-.wk-go { background: var(--signal); color: var(--signal-ink); font-weight: 700; font-size: 18px; padding: 13px 22px; text-align: center; box-shadow: inset 1px 1px 0 #f4edbd, inset -1px -1px 0 #6d6532; }
+.wk-small { min-height: 26px; padding: 4px 10px; font-size: 13px; line-height: 18px; }
+.wk-big { min-height: 44px; padding: 11px 24px; font-size: 17px; font-weight: 700; line-height: 22px; }
+.wk-go { background: var(--signal); color: var(--signal-ink); font-weight: 700; font-size: 17px; line-height: 22px; min-height: 44px; padding: 11px 24px; text-align: center; box-shadow: inset 1px 1px 0 #f4edbd, inset -1px -1px 0 #6d6532; }
 .wk-go:hover { background: #e8dfa6; }
 .wk-seg { display: flex; gap: 3px; flex-wrap: wrap; }
 .wk-seg [aria-pressed="true"] { background: var(--wk-deep); box-shadow: var(--sunken); color: var(--signal); }
@@ -72,10 +73,9 @@
 .wk-tonight-box { display: grid; gap: 6px; min-width: 0; }
 .wk-tonight-box .career-play, .wk-tonight-box .career-playing { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: start; }
 /* (a long label wraps inside the day card instead of running into the next day) */
-.wk-tonight-box .wk-go:not(.wk-dact .wk-go) { white-space: normal; max-width: 100%; font-size: 16px; padding: 9px 14px; }
+.wk-tonight-box .wk-go:not(.wk-dact .wk-go) { white-space: normal; max-width: 100%; }
 .wk-dact { gap: 3px; flex-wrap: wrap; }
-.wk-dact .wk-btn { padding: 6px 8px; font-size: 14px; }
-.wk-dact .wk-go { font-size: 15px; padding: 6px 9px; }
+.wk-dact .wk-go { min-height: 32px; padding: 6px 14px; font-size: 14px; line-height: 20px; }
 .wk-tonight-box .career-live-tag { font-weight: 700; color: var(--signal); margin: 0; }
 .wk-live-score { font: 800 20px/1 var(--wk-head); margin: 0; }
 .wk-tonight-box .career-at { margin: 0; }
@@ -421,7 +421,7 @@
 /* careerux review fixes ------------------------------------------------------------------ */
 /* one main button on Home: the week's tiles get secondary buttons (the Next up card has the one) */
 @media (min-width: 900px) { .hm-days { grid-template-columns: var(--wk-cols) !important; } }
-.hm-days .wk-go { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); font-size: 15px; padding: 5px 12px; min-height: 0; }
+.hm-days .wk-go { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); min-height: 32px; padding: 6px 14px; font-size: 14px; line-height: 20px; }
 .hm-days .wk-day:not(:has(.career-night)) .wk-dim, .hm-days .wk-day:not(:has(.career-night)) p { font-size: 11px; }
 /* Get ready's Play now: the same place on every step, a second way (not the page's main button) */
 .hm-rail .hm-rail-play { background: var(--panel-2, #4e5b45); color: var(--bone); box-shadow: var(--raised); font-size: 15px; }

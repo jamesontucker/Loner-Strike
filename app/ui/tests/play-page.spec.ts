@@ -6,6 +6,8 @@ import { ai, AI_ON, features, MAPS, ON, open, voice, type Fake } from "./app-fak
 const READY: Fake = { section: "play", maps: MAPS, voice: voice(true, ON), ai: ai(true, AI_ON("waiting")) };
 const play = (page: Page) => page.locator(".btn.launch");
 async function start(page: Page, o: Fake = {}) {
+  // (Career opened before: no one-time "New in 2.0: Career" card above the form, career-hint.spec's)
+  await page.addInitScript(() => localStorage.setItem("ls.careerHint", "1"));
   const posts: [string, Record<string, unknown>][] = [];
   const r = await open(page, { ...READY, ...o, posts });
   return { ...r, posts, launched: () => posts.filter(([p]) => p === "/api/app/launch").map(([, b]) => { const { lang: _, ...rest } = b; return rest; }) };

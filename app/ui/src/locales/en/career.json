@@ -659,6 +659,12 @@
     "line": "Continue your career: {{clan}}, Spring {{year}} week {{week}}",
     "go": "Open Career"
   },
+  "hint": {
+    "new": "New in 2.0:",
+    "line": "Career, run your own Counter-Strike clan.",
+    "open": "Open Career",
+    "hide": "Hide this"
+  },
   "bios": {
     "leek": "19, Ohio. Burns a warmup CD for every match. Tilts by round four.",
     "nap": "22, Manchester. Works nights at a gas station and practices between customers.",
