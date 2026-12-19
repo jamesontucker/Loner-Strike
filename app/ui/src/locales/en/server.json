@@ -367,6 +367,7 @@
     "mapNotFetchable": "{{map}} isn't one Loner-Strike downloads. Repair the game in Mods.",
     "mapNotStarted": "Couldn't start downloading {{map}}. Try again in a moment.",
     "mapThere": "{{map}} is on this computer now: play tonight on it.",
+    "mixedTeams": "The clans got mixed across the sides in round {{round}}, so the night isn't taken from there: it goes on from round {{round}}.",
     "moveBetween": "Pick a time between your nights before and after it.",
     "moveWithinWeek": "Pick a time from an hour from now to a week after the night's own time.",
     "moved": "This career moved to another computer. It's played there now.",

@@ -692,6 +692,19 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
                 o = night::merge(before, &o, o.resumed_at);
             }
         }
+        // (a night whose clans got mixed across the sides isn't taken as played: it stops at the
+        // last good round and goes on from there, never a result built on the wrong teams; N-01)
+        if let Some(cut) = o.log.iter().position(|r| r.mixed) {
+            let kept = night::cut_at(&o, cut);
+            let nn = c.night_mut(&n.id)?;
+            nn.state = if kept.log.is_empty() { "next".into() } else { "stopped".into() };
+            nn.so_far = (!kept.log.is_empty()).then_some(kept);
+            nn.note = crate::i18n::Msg::new("career.mixedTeams", "The clans got mixed across the sides in round {{round}}, so the night isn't taken from there: it goes on from round {{round}}.").arg("round", cut + 1).en();
+            crash::mark_end(&save::dir(&c.id));
+            let _ = std::fs::remove_file(if n.state == "simulating" { sim_dir(c, &id).join(night::RESULT_FILE) } else { game_for(st, c).ok()?.data.join(night::RESULT_FILE) });
+            save::journal(&save::dir(&c.id), json!({"at": now(), "what": "mixed", "night": n.id, "match": id, "round": cut + 1}));
+            return Some(json!({"live": null, "sim": null, "game": {"running": false, "seen": true, "since": now().saturating_sub(n.started), "missed": false}}));
+        }
         o.how = if n.how.is_empty() { "play".into() } else { n.how.clone() };
         o.recording = recording;
         o.coach = coach_for(st, &n, &o, &ours(c, &n));

@@ -128,6 +128,10 @@ pub struct Round {
     pub you: Option<(i8, String)>,
     /// your clan's practice record that round: meetings made, timed out, throws, missed (knows.rs)
     pub rec: Vec<u8>,
+    /// it ended with the clans mixed across the sides (gm_scrim couldn't put them right): the night
+    /// is never taken as played from this round on (N-01)
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub mixed: bool,
 }
 
 /// A kill: the round (0 the night's first), seconds into it, who killed whom (players' ids,

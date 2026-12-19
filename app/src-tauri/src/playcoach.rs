@@ -763,7 +763,7 @@ pub fn build_for(rec: &Recording, map: &str, places: coach::Places, rec_name: Op
         // (buy and plans as Career keeps them: [T, CT])
         let (t_side, ct_side) = if my == 1 { (&sides[0], &sides[1]) } else { (&sides[1], &sides[0]) };
         let plans = if t_side.plan.is_empty() && ct_side.plan.is_empty() { vec![] } else { vec![t_side.plan.clone(), ct_side.plan.clone()] };
-        log.push(Round { w: if winner == my { 0 } else { 1 }, side: side_word(winner).into(), why: why.into(), clutch, vs, buy: [t_side.buy, ct_side.buy], plans, you: None, rec: vec![] });
+        log.push(Round { w: if winner == my { 0 } else { 1 }, side: side_word(winner).into(), why: why.into(), clutch, vs, buy: [t_side.buy, ct_side.buy], plans, you: None, rec: vec![], mixed: false });
         let mine_died = deaths.iter().find(|d| d.of == "you");
         // (how far you went: a new player who stays at spawn hears about it)
         let (mut moved, mut alive_secs) = (0f32, 0f32);
