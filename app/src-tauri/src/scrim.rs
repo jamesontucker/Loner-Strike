@@ -235,11 +235,31 @@ pub(crate) async fn api_action(State(st): State<Shared>, headers: HeaderMap, Jso
             if current_mode(g) != MODE {
                 return Err(crate::i18n::Msg::new("scrim.switchToMatchModeFirst", "Switch to Match mode first.").en());
             }
+            // (the game only takes a timeout in a live match: said here, or the overlay would say it was called)
+            if line == "gm_scrim timeout" && !live_now(&g.data) {
+                return Err(crate::i18n::Msg::new("scrim.pausesOnlyLive", "Timeouts are for a live match: this one isn't live (warmup, or it's over).").en());
+            }
             g.rcon.send(&line).map_err(|_| crate::i18n::Msg::new("scrim.gameIsntRunningDidnt", "The game isn't running, or didn't answer.").en())?;
             Ok(listing(g))
         })
         .await,
     )
+}
+
+/// Whether the match the game plays now is live: the newer of gm_scrim's status (a match) and its Career night feed
+/// (career_live.json) says so. Neither there: yes (nothing to go by, the game answers for itself).
+fn live_now(data: &std::path::Path) -> bool {
+    let newest = ["scrim_status.json", crate::career::night::LIVE_FILE]
+        .iter()
+        .filter_map(|f| {
+            let p = data.join(f);
+            let t = std::fs::metadata(&p).and_then(|m| m.modified()).ok()?;
+            Some((t, p))
+        })
+        .max_by_key(|(t, _)| *t);
+    let Some((_, p)) = newest else { return true };
+    let phase = std::fs::read_to_string(&p).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).and_then(|v| v["phase"].as_str().map(String::from));
+    phase.is_none_or(|ph| ph == "live")
 }
 
 pub fn routes() -> Router<Shared> {
@@ -288,6 +308,20 @@ mod tests {
         assert_eq!(action_command("pause").as_deref(), Some("gm_scrim pause"));
         assert_eq!(action_command("start").as_deref(), Some("gm_scrim start"));
         assert_eq!(action_command("timeout").as_deref(), Some("gm_scrim timeout"), "the overlay's Timeout");
+    }
+
+    #[test]
+    fn a_timeout_only_in_a_live_match() {
+        let d = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "scrimlive-").unwrap();
+        assert!(live_now(&d), "nothing to go by");
+        std::fs::write(d.join(crate::career::night::LIVE_FILE), r#"{"phase":"live","round":4}"#).unwrap();
+        assert!(live_now(&d));
+        std::fs::write(d.join(crate::career::night::LIVE_FILE), r#"{"phase":"over","round":12}"#).unwrap();
+        assert!(!live_now(&d), "a Career night that's over");
+        std::thread::sleep(std::time::Duration::from_millis(1100));
+        std::fs::write(d.join("scrim_status.json"), r#"{"phase":"warmup"}"#).unwrap();
+        assert!(!live_now(&d), "a match in warmup, newer than the night's feed");
+        let _ = std::fs::remove_dir_all(d);
         for bad in ["", "quit", "start; quit", "pause\nquit", "START"] {
             assert!(action_command(bad).is_none(), "{bad:?}");
         }
