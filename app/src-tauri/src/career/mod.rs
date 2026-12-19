@@ -36,6 +36,7 @@
 //!   GET  /career-report/:token            the MOTD page for the game (local listener only,
 //!                                         no header: CS 1.6's MOTD browser can't send one)
 
+pub mod archive; // past seasons' Locker room and stats beside career.json (soak S-02)
 pub mod clan;
 pub mod coach;
 pub mod accuse;
@@ -300,6 +301,13 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     out["worlds"]["holds"] = json!(worlds::holds_season(c));
     // (a league of your own: whether it can be changed now, custom.rs)
     out["leagueEdit"] = json!(custom::editable(c).is_ok());
+    // (S-03: this season's Locker room only; the seasons before are the history route's, and an
+    // older save's stats seasons are the stats page's: archive.rs)
+    if let Some(o) = out["career"].as_object_mut() {
+        o.remove(archive::STATS_KEY);
+        o.remove(archive::INDEX);
+    }
+    out["archive"] = json!(archive::index(c));
     // each player's mic habit as his card shows it (set, or worked out from him: night::player_mic)
     if let Some(ps) = out["career"]["players"].as_array_mut() {
         for p in ps.iter_mut() {
@@ -2612,7 +2620,9 @@ async fn api_stats(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
         return forbidden();
     }
     blocking(move || match load(&id) {
-        Ok(c) => {
+        Ok(mut c) => {
+            // (the past seasons' matches: stats.json, archive.rs)
+            archive::with_stats(&save::dir(&id), &mut c);
             let t = statsexport::tables(&c);
             ok(statsexport::json_all(&c, &t))
         }
@@ -2637,10 +2647,11 @@ async fn api_stats_export(State(st): State<Shared>, UrlPath(id): UrlPath<String>
     }
     let Some(app) = st.app.get().cloned() else { return err("The app window isn't ready.") };
     blocking(move || {
-        let c = match load(&id) {
+        let mut c = match load(&id) {
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        archive::with_stats(&save::dir(&id), &mut c);
         let stem = statsexport::file_stem(&c);
         match req.format.as_str() {
             "csv" => {
@@ -2940,6 +2951,25 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
     .await
 }
 
+/// GET: a past season's Locker room (archive.rs): its messages and the questions answered in it,
+/// for the pages that show the history (the Locker room, #pickup, #find-a-scrim)
+async fn api_archive(UrlPath((id, season)): UrlPath<(String, String)>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match load(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        match archive::read(&save::dir(&id), &c, &season) {
+            Some(p) => ok(json!({"key": season, "season": p.season, "year": p.year, "earlier": p.earlier, "messages": p.messages, "events": p.events})),
+            None => err(crate::i18n::Msg::new("career.noArchive", "That season's Locker room isn't on this computer.").en()),
+        }
+    })
+    .await
+}
+
 /// The next season (ladder.rs): once this one's over
 async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     if !from_panel(&headers) {
@@ -3019,6 +3049,11 @@ fn turn_season(c: &mut Career) -> Result<(), String> {
     let retired = if c.season == "spring" { era::new_year(c) } else { vec![] };
     people::assign_genders(c);
     let gone = people::leave(c);
+    // (a clan that took in players you kicked lets its extras go: an older save's too, S-04)
+    let others: Vec<String> = c.others.iter().map(|o| o.id.clone()).collect();
+    for o in others {
+        kick::trim(c, &o, "", "");
+    }
     if !gone.is_empty() || tryouts::signed(c) < tryouts::need(c) {
         tryouts::reopen(c);
     }
@@ -4276,6 +4311,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/decline", post(api_decline))
         .route("/api/career/:id/tryout", post(api_tryout))
         .route("/api/career/:id/next-season", post(api_next_season))
+        .route("/api/career/:id/archive/:season", get(api_archive))
         .route("/api/career/:id/money", post(api_money))
         .route("/api/career/:id/recordings", post(api_recordings))
         .route("/api/career/:id/worlds", post(api_worlds))

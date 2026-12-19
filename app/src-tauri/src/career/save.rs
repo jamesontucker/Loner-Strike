@@ -282,6 +282,10 @@ pub struct Career {
     pub league: Option<super::season::Season>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+    /// past seasons moving out to their own files, stats seasons to stats.json: written beside
+    /// career.json by save_to, never in it (archive.rs)
+    #[serde(skip)]
+    pub moved: super::archive::Moving,
 }
 
 impl Career {
@@ -318,9 +322,10 @@ impl Career {
     pub fn next_playable(&self) -> Option<&Night> {
         self.nights.iter().find(|n| n.state != "done" && n.kind != super::rest::KIND)
     }
-    /// The next free message number
+    /// The next free message number (past the seasons moved out too: archive.rs)
     pub fn next_n(&self) -> u32 {
-        self.messages.iter().map(|m| m.n).max().map_or(1, |n| n + 1)
+        let moved = self.extra.get(super::archive::NEXT_N).and_then(Value::as_u64).unwrap_or(0) as u32;
+        self.messages.iter().map(|m| m.n).max().map_or(1, |n| n + 1).max(moved)
     }
 }
 
@@ -335,12 +340,16 @@ fn sum_of(v: &Value) -> String {
     h.finalize().iter().take(12).map(|b| format!("{b:02x}")).collect()
 }
 
-/// The file's text: the career with its checksum
+/// The file's text: the career with its checksum, compact (S-02: pretty-printed it was 2.5 times
+/// the size, rewritten on every click). The stats seasons aren't in it: they're in stats.json
+/// (archive.rs).
 pub fn to_text(c: &Career) -> Result<String, String> {
     let mut v = serde_json::to_value(c).map_err(|e| e.to_string())?;
+    let o = v.as_object_mut().ok_or("not an object")?;
+    o.remove(super::archive::STATS_KEY);
     let sum = sum_of(&v);
     v.as_object_mut().ok_or("not an object")?.insert("sum".into(), Value::String(sum));
-    serde_json::to_string_pretty(&v).map_err(|e| e.to_string())
+    serde_json::to_string(&v).map_err(|e| e.to_string())
 }
 
 /// A career from a file's text; None when it isn't one, its checksum is wrong, or it's empty
@@ -397,6 +406,9 @@ pub fn save_to(folder: &Path, c: &Career) -> Result<(), String> {
     };
     let text = to_text(c)?;
     std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
+    // (the past seasons moving out and the stats seasons first: a save that fails here leaves
+    // career.json holding them, archive.rs)
+    super::archive::write_out(folder, c).map_err(|e| crate::i18n::Msg::new("career.couldntSave", "Couldn't save the career ({{reason}}).").arg("reason", &e).en())?;
     let file = folder.join("career.json");
     // (only a good file becomes a copy: a damaged one never pushes a good copy out)
     if std::fs::read_to_string(&file).ok().and_then(|t| from_text(&t)).is_some() {
@@ -417,13 +429,17 @@ pub fn journal(folder: &Path, entry: Value) {
     }
 }
 
-/// Every career on this computer, newest played first (from the folders: no index to go stale)
 /// A whole career as one file to keep or move to another computer: the state and its journal
-/// (recordings stay where they are: they're referenced by name), and the people's own photos
+/// (recordings stay where they are: they're referenced by name), the people's own photos, the
+/// past seasons' Locker room and the stats seasons (archive.rs)
 pub fn export(folder: &Path, c: &Career) -> Value {
     let journal: Vec<Value> = std::fs::read_to_string(folder.join("journal.jsonl")).unwrap_or_default().lines().filter_map(|l| serde_json::from_str(l).ok()).collect();
+    let mut career = serde_json::to_value(c).unwrap_or_default();
+    if let Some(o) = career.as_object_mut() {
+        o.remove(super::archive::STATS_KEY);
+    }
     // (and the people's photos: persona.rs)
-    serde_json::json!({"format": "lscareer", "version": VERSION, "career": serde_json::to_value(c).unwrap_or_default(), "journal": journal, "photos": super::persona::export_photos(folder, c)})
+    serde_json::json!({"format": "lscareer", "version": VERSION, "career": career, "journal": journal, "photos": super::persona::export_photos(folder, c), "archive": super::archive::all(folder, c), "stats": super::archive::stats(folder, c)})
 }
 
 /// The biggest career file that comes back in (its text). The import route takes a body big
@@ -453,7 +469,11 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     // the system's own words, line breaks and all: kept as plain text, never refused)
     clean_machine_text(&mut v["career"]);
     check_untrusted(&v["career"])?;
+    // (the past seasons and the stats seasons it carries: shown on pages, the same checks)
+    check_untrusted(&v["archive"])?;
+    check_untrusted(&v["stats"])?;
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
+    super::archive::take_in(&mut c, &v).map_err(|_| bad())?;
     // (a career this app can open: a save version it knows and one of the two games; L-12: one
     // without a version imported, then never showed, as loading refuses it)
     if c.version < 1 || c.version > VERSION || !matches!(c.game.as_str(), "cstrike" | "czero") {
@@ -584,6 +604,7 @@ pub fn sanitize_clans(c: &mut Career) {
     }
 }
 
+/// Every career on this computer, newest played first (from the folders: no index to go stale)
 pub fn list_in(root: &Path) -> Vec<Career> {
     let mut out: Vec<Career> = std::fs::read_dir(root)
         .into_iter()

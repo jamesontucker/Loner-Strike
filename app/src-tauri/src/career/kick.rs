@@ -150,6 +150,8 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         super::story::say(c, "#find-a-scrim", who, "kick.irc.joined", json!({"clan": clan}), &night);
         let lead = super::story::voice(c, "celery", "lead");
         super::story::say(c, "#clan", &lead, "kick.irc.traitor", json!({"name": p.name, "clan": clan}), &night);
+        // (and his new clan lets its weakest sixth man go when it's too many now: S-04)
+        trim(c, &to, who, &night);
         "revenge"
     } else {
         let q = c.player_mut(who).expect("him");
@@ -165,6 +167,52 @@ pub fn kick(c: &mut Career, who: &str, told: bool) -> Result<&'static str, Strin
         super::tryouts::reopen(c);
     }
     Ok(fate)
+}
+
+/// The most a league clan keeps (five who play and a bench)
+pub const CLAN_MAX: usize = 7;
+
+/// A league clan that took in players you kicked, over CLAN_MAX (or its own size, when that's
+/// bigger), lets go of its weakest player who isn't one of its five, one with no
+/// grudge against you first, and he says so in #find-a-scrim, where the players you kick turn up
+/// (soak S-04: the clan that took in every player a career kicked reached 13). `newcomer` is the
+/// one they made room for (the line names him; "" at the season turn: the newest of them).
+pub fn trim(c: &mut Career, clan: &str, newcomer: &str, night: &str) {
+    if clan == c.clan.id || clan == super::people::LEFT || clan == super::tryouts::TRIAL || !c.others.iter().any(|o| o.id == clan) {
+        return;
+    }
+    // (only a clan that took in someone you kicked; one bigger than that of its own, a league or
+    // roster file's, keeps its own size: counted the first time, without those it took in)
+    if !c.players.iter().any(|p| p.clan == clan && grudge_of(p).is_some()) {
+        return;
+    }
+    let own = c.players.iter().filter(|p| p.clan == clan && grudge_of(p).is_none()).count();
+    let Some(o) = c.others.iter_mut().find(|o| o.id == clan) else { return };
+    let keeps = match o.extra.get("keeps").and_then(Value::as_u64) {
+        Some(k) => k as usize,
+        None => {
+            let k = own.max(CLAN_MAX);
+            o.extra.insert("keeps".into(), json!(k));
+            k
+        }
+    };
+    loop {
+        let members: Vec<&Player> = c.players.iter().filter(|p| p.clan == clan).collect();
+        if members.len() <= keeps {
+            break;
+        }
+        let five: Vec<String> = super::season::five(c, clan).iter().map(|p| p.id.clone()).collect();
+        let Some(id) = members.iter().filter(|p| p.id != newcomer && !five.contains(&p.id)).min_by_key(|q| (grudge_of(q).is_some(), q.stats.aim as u32 * 2 + q.stats.reflexes as u32, q.id.clone())).map(|q| q.id.clone()) else { break };
+        let made_room = if newcomer.is_empty() { members.iter().filter(|p| p.extra.contains_key("grudge")).last().map(|p| p.name.clone()).unwrap_or_default() } else { c.player(newcomer).map(|p| p.name.clone()).unwrap_or_default() };
+        let (season, year) = (c.season.clone(), c.year);
+        let name = c.clan_name(clan);
+        let Some(q) = c.player_mut(&id) else { break };
+        q.clan = super::people::LEFT.into();
+        q.bench = false;
+        q.extra.remove("askedToSit");
+        q.extra.insert("left".into(), json!({"season": season, "year": year, "why": "released", "from": clan}));
+        super::story::say(c, "#find-a-scrim", &id, "kick.irc.released", json!({"clan": name, "name": made_room}), night);
+    }
 }
 
 /// What kicking him would do, told and untold, without doing it (the Team tab's kick dialog):
@@ -454,6 +502,40 @@ mod tests {
         if next.as_deref() == Some(rival.as_str()) {
             assert_eq!(c.messages.iter().filter(|m| m.key.starts_with("kick.irc.taunt.")).count(), 1);
         }
+    }
+
+    #[test]
+    fn a_clan_that_takes_in_your_kicked_players_stays_at_seven() {
+        let mut c = career();
+        let to = new_clan(&c).unwrap();
+        // every one of yours kicked with a revenge in him goes to them: after a few, they let go
+        let mut joined = vec![];
+        for _ in 0..12 {
+            let Some(id) = mine(&c).first().cloned() else { break };
+            if let Some(p) = c.player_mut(&id) {
+                p.feel = -5;
+                p.morale = 5;
+                p.stats.aim = 99;
+                p.stats.aggression = 99;
+            }
+            if kick(&mut c, &id, false).unwrap() == "revenge" {
+                joined.push(id);
+            }
+            // (your clan topped up again, so there's someone to kick)
+            let trial: Vec<String> = c.players.iter().filter(|p| p.clan == super::super::tryouts::TRIAL).map(|p| p.id.clone()).take(2).collect();
+            for t in trial {
+                if let Some(p) = c.player_mut(&t) {
+                    p.clan = c.clan.id.clone();
+                }
+            }
+            assert!(c.players.iter().filter(|p| p.clan == to).count() <= CLAN_MAX);
+        }
+        assert!(joined.len() >= 3, "{joined:?}");
+        let let_go: Vec<&Player> = c.players.iter().filter(|p| p.extra.get("left").is_some_and(|l| l["why"] == "released" && l["from"] == to.as_str())).collect();
+        assert!(!let_go.is_empty(), "someone was let go");
+        assert!(c.messages.iter().any(|m| m.key == "kick.irc.released" && m.chan == "#find-a-scrim"));
+        // his five still play for them
+        assert_eq!(super::super::season::five(&c, &to).len(), 5);
     }
 
     #[test]

@@ -568,7 +568,10 @@
     "week": "Week {{week}}",
     "pick": "Pick someone to see who they are.",
     "you": "You",
-    "joined": "Now talking in {{chan}}"
+    "joined": "Now talking in {{chan}}",
+    "earlier": "Show {{season}}",
+    "andBefore": "{{season}} and before",
+    "loading": "Loading\u2026"
   },
   "result": {
     "none": "No result yet. Play the next night from Home.",
@@ -2560,6 +2563,7 @@
       "joined": "just joined {{clan}}. see you on the server. i know how you play",
       "traitor": "{{name}} joined {{clan}}. traitor",
       "gone": "{{name}} set away: 'retired. gg'",
+      "released": "lol {{clan}} just cut me to make room for {{name}}. lf clan, pm me",
       "taunt": {
         "0": "can't wait for {{map}}. i know every call you're about to make",
         "1": "still running the same stuff? we'll be ready",

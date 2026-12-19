@@ -11,6 +11,7 @@ import type { TabProps } from "../tabProps";
 import { useMoreAct } from "./api";
 import { absWeek, Hdr, P, seasonWeek } from "./peopleKit";
 import "../rooms.css";
+import { EarlierButton, seasonName, useEarlier, withEarlier } from "../earlier";
 
 const noticed = (p: Player) => Number((p as Player & { noticed?: number }).noticed ?? 0);
 
@@ -19,9 +20,11 @@ export default function Pickup({ view, setView, openTab }: TabProps) {
   const { act, busy } = useMoreAct(view, setView);
   const c = view.career;
   const m = view.more;
+  // (#pickup in the seasons before, read when asked: earlier.tsx)
+  const earlier = useEarlier(view);
   if (!m) return <section className="mp mp-box mp-off" data-more="Pickup">{t(P("notHere"))}</section>;
   const pk = m.pickup;
-  const lines = c.messages.filter((x) => x.chan === "#pickup");
+  const lines = withEarlier(earlier.older, "#pickup", c.messages.filter((x) => x.chan === "#pickup"), seasonName(t, { season: c.season, year: c.year }));
   const ours = c.players.filter((p) => p.clan === c.clan.id);
   const went = (pk.who ?? []).map((id) => c.players.find((p) => p.id === id)?.name ?? id);
   const thisWeek = pk.week === absWeek(c);
@@ -44,8 +47,11 @@ export default function Pickup({ view, setView, openTab }: TabProps) {
         <div className="career-irc-main" style={{ gridTemplateRows: "auto minmax(0, 1fr)" }}>
           <div className="career-irc-topic"><b>#pickup</b><span>{t(P("pug.topic"))}</span></div>
           <div className="career-irc-log" role="log" aria-label="#pickup">
+            <EarlierButton e={earlier} />
             {lines.length === 0 && <p className="muted">{t(P("pug.empty"))}</p>}
-            {lines.map((x) => {
+            {lines.map((l, i) => {
+              if (l.kind === "season") return <p key={`s${i}`} className="career-irc-line system career-irc-season">— {l.name} —</p>;
+              const x = l.m;
               const text = t(gk(x.key, x.args?.g), x.args as Record<string, string>);
               return x.who === "*" ? (
                 <p key={x.n} className="career-irc-line system"><span className="career-irc-time">[{clockOf(x.n)}]</span> * {text}</p>

@@ -12,8 +12,9 @@
 //! - cups: cup results
 //!
 //! What's kept: a season's nights stay in the save until the next season starts (ladder.rs clears
-//! them). From 2.0.0 `keep_season` puts a compact copy of them into `extra["statsSeasons"]` first
-//! (the scoreboards, the round log without the kill-by-kill list), so later exports still have
+//! them). From 2.0.0 `keep_season` keeps a compact copy of them first (the scoreboards, the round
+//! log without the kill-by-kill list) in stats.json beside the career (archive.rs; the routes put
+//! them in `extra["statsSeasons"]` in memory before reading), so later exports still have
 //! them. Seasons that ended before that only have their finish (seasons table).
 //!
 //! CSV: UTF-8 with a byte order mark (so spreadsheet apps read accented names), commas, CRLF,
@@ -35,10 +36,8 @@ pub fn keep_season(c: &mut Career) {
         return;
     }
     let entry = json!({"season": c.season, "year": c.year, "league": c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default(), "matches": matches, "table": table});
-    let list = c.extra.entry("statsSeasons").or_insert_with(|| json!([]));
-    if let Some(a) = list.as_array_mut() {
-        a.push(entry);
-    }
+    // (written to stats.json beside the career by save_to: archive.rs)
+    c.moved.stats.push(entry);
 }
 
 fn compact(c: &Career, n: &Night, o: &Outcome) -> Value {
@@ -770,6 +769,9 @@ mod tests {
         let mut c = crate::career::new_career("c-stats2", "cstrike", 1);
         played(&mut c);
         keep_season(&mut c);
+        // (as the stats routes read it: stats.json's seasons in memory, archive.rs with_stats)
+        assert_eq!(c.moved.stats.len(), 1);
+        c.extra.insert("statsSeasons".into(), json!(c.moved.stats.clone()));
         c.nights.clear();
         c.season = "summer".into();
         let t = tables(&c);

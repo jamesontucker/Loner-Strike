@@ -19,11 +19,12 @@ import { openMore } from "./more/pages";
 import { picked } from "./weekKit";
 import { divName } from "./league/names";
 import { LooksButton } from "./looksKit";
+import { EarlierButton, seasonName, useEarlier, withEarlier } from "./earlier";
 
 export default function LockerTab({ view, setView, openTab }: TabProps) {
   // (the Career additions' way in here is a channel: #pickup opens its page, when PUGs are on)
   const pickup = morePagesFor(view, "locker").includes("m-pickup") ? () => openMore(openTab as never, "m-pickup") : undefined;
-  return <Locker c={view.career} setView={setView} talk={!!view.talk} pickup={pickup} locker={lockerOf(view)} />;
+  return <Locker view={view} c={view.career} setView={setView} talk={!!view.talk} pickup={pickup} locker={lockerOf(view)} />;
 }
 
 /** the mockup's nick colors: one per person, from their id */
@@ -62,7 +63,7 @@ function awayOf(p: Player | undefined, t: (k: string) => string) {
   return hasText(`rooms.locker.away.${p.id}`, "career") ? t(`rooms.locker.away.${p.id}`) : "";
 }
 
-function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: (v: View) => void; talk?: boolean; pickup?: () => void; locker?: LockerView }) {
+function Locker({ view, c, setView, talk, pickup, locker }: { view: View; c: CareerData; setView: (v: View) => void; talk?: boolean; pickup?: () => void; locker?: LockerView }) {
   const { t } = useT("career");
   const toast = useToast();
   const { run, busy } = useActions();
@@ -71,11 +72,14 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   // (a division in the words by its name, a league of your own's tier names too: never "main")
   const named = <X extends { args: Record<string, unknown> }>(x: X): X => (typeof x.args?.division === "string" ? { ...x, args: { ...x.args, division: divName(t, c, String(x.args.division)) } } : x);
   const pending = c.events.map((e, i) => ({ e: named(e), i })).filter(({ e }) => e.answer === null);
+  // (the seasons before this one, read when asked: earlier.tsx)
+  const earlier = useEarlier(view);
+  const seen = [...earlier.older, ...c.messages];
   // channels: the clan's, the scrim finder, #pickup when PUGs are on (its page a link in its topic),
   // any other the clan is in (#findclan, the league's), then private messages
-  const dms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
+  const dms = [...new Set(seen.map((m) => m.chan).filter((ch) => !ch.startsWith("#")))];
   const fixed = pickup ? ["#clan", "#find-a-scrim", "#pickup"] : ["#clan", "#find-a-scrim"];
-  const rooms = [...new Set(c.messages.map((m) => m.chan).filter((ch) => ch.startsWith("#") && !fixed.includes(ch)))];
+  const rooms = [...new Set(seen.map((m) => m.chan).filter((ch) => ch.startsWith("#") && !fixed.includes(ch)))];
   const chans = [...fixed, ...rooms, ...dms];
   const firstDm = fixed.length + rooms.length;
   // (a notification opens the channel it was about: Career.tsx's pick)
@@ -130,6 +134,7 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   }, [c.messages.length]);
   useEffect(() => setUnread((u) => u.filter((x) => x !== chan)), [chan]);
   const lines = c.messages.filter((m) => m.chan === chan && (m.n <= shownUpTo || m.who === "you")).map(named);
+  const shownLines = withEarlier(earlier.older.map(named), chan, lines, seasonName(t, { season: c.season, year: c.year }));
   // the channel's topic: the last one set in it (a private message: their away message)
   const topic = chan.startsWith("#") ? topicOf(lines, label(chan)) : awayOf(c.players.find((p) => p.id === chan), t);
   const here = pending.find(({ e }) => e.chan === chan);
@@ -192,6 +197,17 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [chan, lines.length]);
+  // (a season read in: the log stays where it was, the older lines above)
+  const above = useRef(0);
+  useEffect(() => {
+    const el = log.current;
+    if (el && above.current) el.scrollTop = el.scrollHeight - above.current;
+    above.current = 0;
+  }, [earlier.older.length]);
+  const readEarlier = { ...earlier, load: async () => {
+    above.current = log.current ? log.current.scrollHeight - log.current.scrollTop : 0;
+    await earlier.load();
+  } };
   return (
     <div className="career-irc">
       <nav className="career-irc-chans" aria-label={t("locker.network")}>
@@ -219,8 +235,9 @@ function Locker({ c, setView, talk, pickup, locker }: { c: CareerData; setView: 
           )}
         </div>
         <div className="career-irc-log" ref={log} role="log" aria-label={label(chan)}>
-          {lines.length === 0 && <p className="muted">{t("locker.empty")}</p>}
-          {lines.map((m) => <LogLine key={m.n} m={m} c={c} chan={label(chan)} pick={setWho} />)}
+          <EarlierButton e={readEarlier} />
+          {shownLines.length === 0 && <p className="muted">{t("locker.empty")}</p>}
+          {shownLines.map((x, i) => (x.kind === "season" ? <p key={`s${i}`} className="career-irc-line system career-irc-season" data-season={x.name}>— {x.name} —</p> : <LogLine key={x.m.n} m={x.m} c={c} chan={label(chan)} pick={setWho} />))}
           {away && away.chan === chan && <p className="career-irc-line system">* {t("talk.away", { name: nickOf(c, away.who) })}</p>}
           {typingHere && !(away && away.chan === chan) && (
             <p className="career-irc-line system career-irc-typing" aria-live="polite"><span className="spinner" aria-hidden="true" /> {t("talk.typing", { name: nickOf(c, typingHere.who) })}</p>
