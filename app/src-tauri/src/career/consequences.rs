@@ -687,9 +687,14 @@ mod tests {
 
     #[test]
     fn broke_is_a_week_the_fund_couldnt_pay_its_bills() {
-        // (K-15: through the week's real money: the fund at $0, the server and Vent kept)
+        // (K-15: through the week's real money: the fund at $0, the server and Vent kept, and
+        // nobody chipping in: everyone sulking)
         let mut c = career("hardcore");
         c.fund = 0;
+        let me = c.clan.id.clone();
+        for p in c.players.iter_mut().filter(|p| p.clan == me) {
+            p.morale = -1;
+        }
         let lines = super::super::money::week(&mut c, "w1");
         let unpaid = lines.iter().any(|l| l["broke"].as_bool() == Some(true));
         assert!(unpaid, "{lines:?}");
