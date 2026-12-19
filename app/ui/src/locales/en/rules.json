@@ -106,7 +106,14 @@
     "gm_botbuild": "Bot builders put up and hold bases of their own. Off: they leave the building to people",
     "gm_botbuild_split": "With this many bot builders or more they build two bases",
     "gm_botbuild_saved": "Bots rebuild the bases people saved on the map (say /bases)",
-    "bb_bot_damage": "How much harder a bot builder hits a bot zombie (the classes' thousands of health are made for people, who aim for heads and upgrade their guns)"
+    "bb_bot_damage": "How much harder a bot builder hits a bot zombie (the classes' thousands of health are made for people, who aim for heads and upgrade their guns)",
+    "sh_savexp": "Saved keeps everyone's XP and levels from map to map. This map only starts everyone again each map, with the quicker short-term level table",
+    "sh_lvllimit": "How many heroes of your own top level you can hold (one more for each level below). Off: no limit, as this server has always played",
+    "sh_alivedrop": "Whether players can drop a hero while alive. SuperHero's own default is only when dead: alive, someone can take a hero's guns and then drop it",
+    "sh_mercyxpmode": "Players up to level 4 who earned no XP in a round get some anyway, so newcomers keep up",
+    "sh_objectivexp": "XP for planting, defusing and rescuing hostages, and for the team that wins by them",
+    "sh_hsmult": "A headshot kill's XP, times this",
+    "sh_bot_powerdelay": "The shortest time between two presses of the same power key by a bot"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

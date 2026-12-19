@@ -1040,11 +1040,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "Save XP",
+    "options": {
+      "0": "Saved",
+      "1": "This map only"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Top-level hero limit",
+    "options": {
+      "0": "Off",
+      "1": "1 at your top level",
+      "2": "2 at your top level"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Drop heroes alive",
+    "options": {
+      "0": "Allowed",
+      "1": "Only when dead"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Catch-up XP",
+    "options": {
+      "0": "Low levels only",
+      "1": "Off"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Objective XP",
+    "options": {
+      "0": "Off",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshot XP bonus",
+    "options": {
+      "0": "None",
+      "1": "1.5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bots use powers",
     "options": {
       "0": "On",
       "1": "Off"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Bots' power key delay",
+    "options": {
+      "0": "1s",
+      "1": "3s",
+      "2": "6s"
     }
   },
   "gm_jb_ratio": {
