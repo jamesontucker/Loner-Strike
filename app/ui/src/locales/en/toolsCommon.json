@@ -197,6 +197,7 @@
   "linkClickOneArea": "Link: click one area, then the next (Shift: a one-way drop)",
   "list": "List",
   "lonerStrikeCantFind": "Loner-Strike can't find any maps in your game yet. Add some from Get more or the Maps page.",
+  "mapFactsFailed": "Couldn't check these maps (nav, places, missing files), so the cards don't show what's wrong with them yet.",
   "lookAgain": "Look again",
   "lookPickedAreasWhats": "Look at the picked areas (or what's under the mouse)",
   "makeColorClear": "Make a color clear",
