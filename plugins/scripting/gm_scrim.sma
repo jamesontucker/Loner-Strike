@@ -1216,6 +1216,14 @@ public ev_newround()
 				ShowSyncHudMsg(0, g_Hud, "%L", LANG_PLAYER, "SC_HUD_LIVE")
 				msg(0, "SC_LIVE")
 			}
+			// (a night that stopped goes on: said, not a new match's start; N-11)
+			if (g_Lsc && g_LscResuming)
+			{
+				if (g_InOt)
+					msg(0, "SC_RESUMED_OT", g_LscResume[2] + 1, g_LscResume[0], g_LscResume[1])
+				else
+					msg(0, "SC_RESUMED", g_LscResume[2] + 1, g_LscResume[0], g_LscResume[1])
+			}
 		}
 		if (g_Lsc && !g_AnnounceLive)
 			feel_round_now()
