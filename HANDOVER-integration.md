@@ -3,6 +3,15 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Install 2 (integration, 2026-12-19 10:45): pin **install-r58c 9b8b62364** (install-r58b a0b849a7b + chatlabels2 352f7bbdb; the extra commits are
+cfg(test) localrun only, exe unchanged), brain r11b A267B5E141D0, no config switch. Dustwood "regression" = noise: bisect on zz-upd, 1 round an arm,
+stuck share r8 15/11.7/29.5%, r11b 51/18.3/18.3%, switches off 18-31% (zp_chase 22.6, path_short 20.6, stuck_nobody 24.0, ze_off 256 18.3,
+hide_repath 30.7); dlls 2F39B760C85F/A267B5E141D0 verified, no cfg sets the switches (live cvars F:\ls-dev\tmp\zedb-cvars-v5.txt). 3-round
+baseline queued in audit4/AFTER-INSTALL-QUEUE.md. Package: inst16.cmd -> pkg16 (SOURCE16), stage16.ps1, installer v9 = F:\ls-dev\install-c13.ps1
+(v8 kept as install-c13-v8.ps1), do-install-r58.cmd (guard -NoStop) + careers58.ps1, post58.ps1 (+ Jurassic sounds). Rollback:
+**F:\ls-dev\rollback-c13i.ps1** -> 3a0682342 / exe AFDECA7767E0 (F:\ls-dev\keep-c13-3a0682342) / r8, backup in backup-c13i.txt.
+Bench night (local_bench_real): timeout + pause + unpause pass; "taken" failed on test timing (suggestions at round end to a dead caller,
+one lost the trust roll) - chatlabels2-120 7e652132a (test-only) suggests 9 s into the next round with gm_career_trust 100; rerun pending.
 ## Queued for install 3: hobbies-120 **final 6e2ea7d9e** (rebased onto feat14 3873f31e7, so it has chatlabels2's labels): 123 hobbies with
 region/age weights, the churn fix, 730 new English lines; gm_people 30/0, gm_botchat 1472/0, tools::people 23, tools::botchat 12. Rerun after the
 merge: botchat.spec and bot-unsaved.spec (passed before the final rebase only). server.json's 14 new micspam.* keys = the 14 Msg keys in
