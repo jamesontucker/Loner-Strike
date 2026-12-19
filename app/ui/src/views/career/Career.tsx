@@ -45,10 +45,11 @@ export const TABS: Tab[] = ["week", "locker", "team", "league", "browser", "clan
 /** pages reached from the menu's items or from a page (Practice and Scouting: Get ready's steps) */
 const PAGES: Tab[] = ["result", "lineup", "practice", "scouting", "tryouts", "night", "why", "coop", "coop-rules", "help", "fund", "m-news", ...(Object.keys(MORE_PAGES) as Tab[])];
 
-/** A career file to the app (Import a career). The reply's status is read first: a file past the
- *  app's size limit comes back as a 413 with no JSON, which is "too big", not "unreachable" (R-003). */
-async function sendCareerFile(text: string, tooBig: string): Promise<View | Fail> {
-  const r = await fetch("/api/career/import", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Panel": "1" }, body: JSON.stringify({ text }) });
+/** A career file to the app (Import a career): its bytes as they are, a career file with its
+ *  recordings and pictures (K-27) or one from before. The reply's status is read first: a file past
+ *  the app's size limit comes back as a 413 with no JSON, which is "too big", not "unreachable" (R-003). */
+async function sendCareerFile(file: File, tooBig: string): Promise<View | Fail> {
+  const r = await fetch("/api/career/import-file", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/octet-stream", "X-Panel": "1" }, body: file });
   if (r.status === 413) return { ok: false, error: tooBig };
   return (await r.json()) as View | Fail;
 }
@@ -310,9 +311,9 @@ export default function Career() {
     }, t("first.starting"));
   const [creating, setCreating] = useState(false);
   /** a career file (Export this career) back into the app */
-  const importCareer = (text: string) =>
+  const importCareer = (file: File) =>
     run("career:new", async () => {
-      const r = await sendCareerFile(text, t("errors.fileTooBig")).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
+      const r = await sendCareerFile(file, t("errors.fileTooBig")).catch(() => ({ ok: false as const, error: t("errors.unreachable") }));
       if (failed(r)) return toast(r.error, true);
       toast(t("first.imported"));
       setCreating(false);

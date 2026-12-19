@@ -78,6 +78,7 @@ pub mod people;
 pub mod playbook;
 pub mod quick;
 pub mod recordings;
+pub mod bundle; // the career file with everything: recordings, scrapbook pictures, the clan site (K-27)
 pub mod regions; // 2.0.0 Career phase B: seven regions, regional cups, the World Finals' field
 pub mod reputation;
 pub mod role;
@@ -2280,6 +2281,212 @@ async fn api_export(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
     .await
 }
 
+/// The recordings folder (recordings.rs): the career file's recordings come from and go to it
+fn recs_dir() -> std::path::PathBuf {
+    crate::localdata::dir("tools/recordings")
+}
+
+/// The career file's name for a career: its tag, season and year
+fn bundle_name(c: &Career) -> String {
+    let tag: String = c.clan.tag.chars().filter(|ch| ch.is_ascii_alphanumeric() || *ch == '_' || *ch == '-').collect();
+    format!("{}-{}{}.lscareer", if tag.is_empty() { "career" } else { &tag }, c.season, c.year)
+}
+
+/// A career that may be exported (a living Hardcore one moves only with its transfer file)
+fn exportable(id: &str) -> Result<Career, String> {
+    let c = load(id)?;
+    if consequences::hardcore(&c) && consequences::dead(&c).is_none() {
+        return Err(crate::i18n::Msg::new("career.noHardcoreExport", "A Hardcore career has no copies. Move it to another computer with a transfer file instead.").en());
+    }
+    Ok(c)
+}
+
+/// How big the career file is, before it's made: the career and its recordings, scrapbook
+/// pictures and the clan site's files (bundle.rs summary). A Hardcore career's too: its transfer
+/// file is the same file.
+async fn api_export_size(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || match load(&id) {
+        Ok(c) => {
+            let dir = save::dir(&c.id);
+            let len = serde_json::to_vec(&save::export(&dir, &c)).map(|v| v.len() as u64).unwrap_or(0);
+            let mut v = bundle::summary(len, &bundle::parts(&c, &dir, &recs_dir()));
+            v["ok"] = json!(true);
+            ok(v)
+        }
+        Err(e) => err(e),
+    })
+    .await
+}
+
+/// POST: the career file, with everything, saved where the person picks through a file dialog on
+/// the computer's screen (the app window only)
+async fn api_export_save(State(st): State<Shared>, UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>) -> Reply {
+    use tauri_plugin_dialog::DialogExt;
+    if !from_panel(&headers) || on.is_none() {
+        return forbidden();
+    }
+    let Some(app) = st.app.get().cloned() else { return err("The app window isn't ready.") };
+    blocking(move || {
+        let c = match exportable(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let Some(path) = app.dialog().file().set_title("Save the career").set_file_name(bundle_name(&c)).add_filter("Loner-Strike career", &["lscareer"]).blocking_save_file() else { return ok(json!({"cancelled": true})) };
+        let path = match path.into_path() {
+            Ok(p) => p,
+            Err(e) => return err(e.to_string()),
+        };
+        let dir = save::dir(&c.id);
+        match bundle::write(&path, &save::export(&dir, &c), &bundle::parts(&c, &dir, &recs_dir())) {
+            Ok(size) => ok(json!({"ok": true, "file": path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), "size": size})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// The career file the phone page downloads in parts, made in the career's folder
+fn phone_export(dir: &std::path::Path) -> std::path::PathBuf {
+    dir.join("export.lscareer")
+}
+
+/// POST: makes the career file for a phone or tablet to download (GET /export/part/:n), in the
+/// career's folder until its last part has gone
+async fn api_export_make(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let c = match exportable(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        let dir = save::dir(&c.id);
+        match bundle::write(&phone_export(&dir), &save::export(&dir, &c), &bundle::parts(&c, &dir, &recs_dir())) {
+            Ok(size) => ok(json!({"ok": true, "name": bundle_name(&c), "size": size, "part": bundle::PART})),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// One part of a big file as bytes, its whole size in X-Total-Size
+fn part_reply(path: std::path::PathBuf, n: u64, last_removes: bool) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    match bundle::part_of(&path, n) {
+        Ok((data, size)) => {
+            if last_removes && (n + 1).saturating_mul(bundle::PART) >= size {
+                let _ = std::fs::remove_file(&path);
+            }
+            (StatusCode::OK, [(axum::http::header::CONTENT_TYPE, "application/octet-stream".to_string()), (axum::http::header::CACHE_CONTROL, "no-store".to_string()), (axum::http::HeaderName::from_static("x-total-size"), size.to_string())], data).into_response()
+        }
+        Err(_) => (StatusCode::NOT_FOUND, "not found").into_response(),
+    }
+}
+
+/// GET: part n of the career file /export/make made (the last one takes it away)
+async fn api_export_part(UrlPath((id, n)): UrlPath<(String, u64)>, headers: HeaderMap) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    if !from_panel(&headers) || !save::valid_id(&id) {
+        return (StatusCode::FORBIDDEN, "forbidden").into_response();
+    }
+    blocking(move || part_reply(phone_export(&save::dir(&id)), n, true)).await
+}
+
+/// GET: part n of a moved career's transfer file (the phone page's download)
+async fn api_transfer_part(UrlPath((id, n)): UrlPath<(String, u64)>, headers: HeaderMap) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, "forbidden").into_response();
+    }
+    blocking(move || match kept_transfer(&id) {
+        Ok((path, _)) => part_reply(path, n, false),
+        Err(_) => (StatusCode::NOT_FOUND, "not found").into_response(),
+    })
+    .await
+}
+
+/// POST: a career file into this app, its bytes as the body (the page's file picker): the career
+/// with everything that came with it (bundle.rs), or a file from before (JSON text). Taken in to a
+/// file as it comes, never more than bundle::BUNDLE_MAX.
+async fn api_import_file(headers: HeaderMap, body: axum::body::Body) -> Reply {
+    use axum::body::HttpBody;
+    use std::io::Write;
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    let root = save::root();
+    let _ = std::fs::create_dir_all(&root);
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
+    let tmp = root.join(format!(".import-{stamp}.part"));
+    let mut f = match std::fs::File::create(&tmp) {
+        Ok(f) => f,
+        Err(e) => return err(e.to_string()),
+    };
+    let mut body = body;
+    let mut got: u64 = 0;
+    loop {
+        let Some(frame) = std::future::poll_fn(|cx| std::pin::Pin::new(&mut body).poll_frame(cx)).await else { break };
+        let Ok(frame) = frame else {
+            let _ = std::fs::remove_file(&tmp);
+            return err(crate::i18n::Msg::new("career.importCut", "The career file didn't arrive whole. Try again.").en());
+        };
+        if let Ok(data) = frame.into_data() {
+            got += data.len() as u64;
+            if got > bundle::BUNDLE_MAX || f.write_all(&data).is_err() {
+                drop(f);
+                let _ = std::fs::remove_file(&tmp);
+                return err(if got > bundle::BUNDLE_MAX { save::too_big() } else { crate::i18n::Msg::new("career.importDisk", "Couldn't take the career file in: is the disk full?").en() });
+            }
+        }
+    }
+    drop(f);
+    blocking(move || {
+        let r = import_bundle(&save::root(), &tmp, &recs_dir());
+        let _ = std::fs::remove_file(&tmp);
+        match r {
+            Ok(c) => ok(view(&c, None)),
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+/// A career file (bundle.rs, or the JSON text of one from before) into `root` under a new id:
+/// its files first, a Hardcore transfer accepted last, so a file that fails to unpack never uses
+/// up its transfer; anything that fails leaves nothing behind
+fn import_bundle(root: &std::path::Path, path: &std::path::Path, recs: &std::path::Path) -> Result<Career, String> {
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let text = bundle::read_career(path)?;
+    let id = fresh_id(root);
+    let (mut c, journal) = save::import(&text, &id)?;
+    let file: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap_or_default();
+    let dir = root.join(&id);
+    let written = if bundle::is_zip(path) { bundle::unpack(path, &c, &dir, recs)? } else { vec![] };
+    let undo = |w: &[std::path::PathBuf]| {
+        for f in w {
+            let _ = std::fs::remove_file(f);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    };
+    if let Err(e) = consequences::accept_import(root, &mut c, &file) {
+        undo(&written);
+        return Err(e);
+    }
+    if let Err(e) = save::save_to(&dir, &c) {
+        undo(&written);
+        return Err(e);
+    }
+    for j in journal {
+        save::journal(&dir, j);
+    }
+    save::journal(&dir, json!({"at": now(), "what": "imported", "files": written.len()}));
+    Ok(c)
+}
+
 /// The import route's body limit: a career file up to save::IMPORT_MAX as a JSON string (its
 /// quotes and backslashes escaped), well past axum's 2 MB default (R-003)
 const IMPORT_BODY: usize = save::IMPORT_MAX * 5 / 2;
@@ -3314,12 +3521,10 @@ fn make_transfer(root: &std::path::Path, c: &mut Career, at: u64) -> Result<(Val
         j.push(line.clone());
     }
     file["transfer"] = json!(tid);
-    let text = serde_json::to_string(&file).map_err(|e| e.to_string())?;
-    if text.len() > save::IMPORT_MAX {
-        return Err(crate::i18n::Msg::new("career.transferTooBig", "This career is too big for a transfer file, so it stays on this computer.").en());
-    }
+    // (everything goes with it: recordings, scrapbook pictures, the clan site's files; K-27)
     let path = consequences::transfer_path(&dir, &tid);
-    crate::sys::write_atomic(&path, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("career.transferWrite", "Couldn't write the transfer file ({{reason}}). The career stays on this computer.").arg("reason", &e.to_string()).en())?;
+    let parts = bundle::parts(c, &dir, &recs_dir());
+    bundle::write(&path, &file, &parts).map_err(|e| crate::i18n::Msg::new("career.transferWrite", "Couldn't write the transfer file ({{reason}}). The career stays on this computer.").arg("reason", &e).en())?;
     consequences::commit_transfer(root, &tid)?;
     save::journal(&dir, line);
     consequences::lock_moved(c, &tid, at);
@@ -3337,7 +3542,8 @@ fn kept_transfer(id: &str) -> Result<(std::path::PathBuf, String), String> {
     let gone = || crate::i18n::Msg::new("career.noTransferFile", "This career's transfer file isn't on this computer.").en();
     let tid = consequences::moved_tid(&c).ok_or_else(gone)?;
     let path = consequences::transfer_path(&save::dir(&c.id), &tid);
-    let text = std::fs::read_to_string(&path).map_err(|_| gone())?;
+    // (its career part: the file is a career file with everything, or the JSON text of one from before)
+    let text = bundle::read_career(&path).map_err(|_| gone())?;
     Ok((path, text))
 }
 
@@ -3376,7 +3582,14 @@ async fn api_transfer_save(State(st): State<Shared>, UrlPath(id): UrlPath<String
             Ok(p) => p,
             Err(e) => return err(e.to_string()),
         };
-        match crate::sys::write_atomic(&path, text.as_bytes()) {
+        let _ = text;
+        // (the file as it is: a copy beside the chosen one first, then moved in place)
+        let tmp = path.with_extension("lscareer.part");
+        let copied = std::fs::copy(&kept, &tmp).and_then(|_| std::fs::rename(&tmp, &path)).map_err(|e| {
+            let _ = std::fs::remove_file(&tmp);
+            e
+        });
+        match copied {
             Ok(()) => {
                 // (a copy outside the career's folder now: deleting the career doesn't lose it, S-014)
                 let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
@@ -3984,6 +4197,12 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/reply", post(api_talk_reply))
         .route("/api/career/:id/roster", get(api_roster))
         .route("/api/career/:id/export", get(api_export))
+        .route("/api/career/:id/export/size", get(api_export_size))
+        .route("/api/career/:id/export/save", post(api_export_save))
+        .route("/api/career/:id/export/make", post(api_export_make))
+        .route("/api/career/:id/export/part/:n", get(api_export_part))
+        .route("/api/career/import-file", post(api_import_file).layer(axum::extract::DefaultBodyLimit::disable()))
+        .route("/api/career/:id/transfer-file/part/:n", get(api_transfer_part))
         .route("/api/career/:id/stats", get(api_stats))
         .route("/api/career/:id/stats/export", post(api_stats_export))
         .route("/api/career/import", post(api_import_career).layer(axum::extract::DefaultBodyLimit::max(IMPORT_BODY)))
@@ -4946,7 +5165,9 @@ mod tests {
         h.insert("x-panel", "1".parse().unwrap());
         let (status, Json(again)) = api_transfer_file(UrlPath(c.id.clone()), h).await;
         assert_eq!((status, &again), (StatusCode::OK, &file));
-        let text = std::fs::read_to_string(&path).unwrap();
+        // (a career file with everything: K-27)
+        assert!(bundle::is_zip(&path));
+        let text = bundle::read_career(&path).unwrap();
         assert!(!text.contains("\n "), "written compact");
         let (mut there, _) = save::import(&text, "c-elsewhere").unwrap();
         let other = std::env::temp_dir().join(format!("ls-transfer-other-{}", std::process::id()));
@@ -5079,6 +5300,75 @@ mod tests {
         assert_eq!(v["error"], "That isn't a Loner-Strike career file.", "{v}");
         // past the cap: told it's too big, in words
         assert_eq!(save::import(&"x".repeat(save::IMPORT_MAX + 1), "c-x").unwrap_err(), save::too_big());
+    }
+
+    /// K-27: a career file brings its recordings, scrapbook and site; a Hardcore transfer whose
+    /// file fails to unpack isn't used up by it, and comes in whole afterwards
+    #[test]
+    fn a_career_file_comes_in_with_everything() {
+        let base = std::env::temp_dir().join(format!("ls-bundle-import-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let (here, recs, there, recs2) = (base.join("here"), base.join("recs"), base.join("there"), base.join("recs2"));
+        std::fs::create_dir_all(&recs).unwrap();
+        let mut c = new_career("c-1", "cstrike", 1);
+        c.consequences = "hardcore".into();
+        let rec = "career-c_1_w1_1.csv";
+        std::fs::write(recs.join(rec), "t,x\n0,1\n").unwrap();
+        c.nights[0].state = "done".into();
+        c.nights[0].result = Some(Outcome { recording: Some(rec.into()), ..Default::default() });
+        let dir = here.join(&c.id);
+        std::fs::create_dir_all(dir.join("site")).unwrap();
+        std::fs::write(dir.join("site").join("banner.png"), b"\x89PNG\r\n\x1a\nx").unwrap();
+        save::save_to(&dir, &c).unwrap();
+        let tid = consequences::begin_transfer(&mut c).unwrap();
+        let mut file = save::export(&dir, &c);
+        file["transfer"] = json!(tid);
+        let good = base.join("good.lscareer");
+        bundle::write(&good, &file, &bundle::parts(&c, &dir, &recs)).unwrap();
+        // a file with something that doesn't belong: refused, nothing left, the transfer not used
+        let evil = base.join("evil.lscareer");
+        {
+            use std::io::Write;
+            let mut z = zip::ZipWriter::new(std::fs::File::create(&evil).unwrap());
+            let o = zip::write::SimpleFileOptions::default();
+            z.start_file(bundle::CAREER, o).unwrap();
+            z.write_all(serde_json::to_string(&file).unwrap().as_bytes()).unwrap();
+            z.start_file("../../escape.txt", o).unwrap();
+            z.write_all(b"x").unwrap();
+            z.finish().unwrap();
+        }
+        assert!(import_bundle(&there, &evil, &recs2).is_err());
+        assert!(!base.join("escape.txt").exists() && std::fs::read_dir(&there).map(|d| d.count()).unwrap_or(0) == 0);
+        let back = import_bundle(&there, &good, &recs2).unwrap();
+        assert!(consequences::check_open(&back).is_ok());
+        assert!(recs2.join(rec).is_file());
+        assert!(there.join(&back.id).join("site").join("banner.png").is_file());
+        // once used, never again on this computer
+        assert!(import_bundle(&there, &good, &recs2).is_err());
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// K-27: the file route takes a career file far past any JSON body limit, in as it comes
+    #[tokio::test]
+    async fn a_big_career_file_reaches_the_file_import() {
+        use std::sync::{Arc, Mutex, OnceLock, RwLock};
+        use tower::ServiceExt;
+        let host = "127.0.0.1:8027";
+        let st = Arc::new(crate::server::AppState { current: RwLock::new(None), hosts: RwLock::new(vec![host.into()]), lan_hosts: RwLock::new(vec![]), token: RwLock::new(String::new()), app: OnceLock::new(), phone: Mutex::new(crate::app_api::Phone::default()) });
+        // 40 MB that isn't a career file (past the old 32 MB cap): the handler's own answer
+        let req = axum::http::Request::builder()
+            .method("POST")
+            .uri("/api/career/import-file")
+            .header("host", host)
+            .header("x-panel", "1")
+            .header("content-type", "application/octet-stream")
+            .body(axum::body::Body::from(vec![b'P'; 40 << 20]))
+            .unwrap();
+        let res = crate::server::router(st, crate::server::Listener::Local).oneshot(req).await.unwrap();
+        assert_ne!(res.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        let body = axum::body::to_bytes(res.into_body(), 1 << 20).await.unwrap();
+        let v: Value = serde_json::from_slice(&body).unwrap();
+        assert!(v["error"].is_string(), "{v}");
     }
 
     #[test]

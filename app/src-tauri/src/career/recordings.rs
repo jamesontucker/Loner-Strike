@@ -152,6 +152,23 @@ pub fn keep_past(c: &mut Career) {
     }
 }
 
+/// Every recording this career names by file (its nights' and their coach notes' Replay moments,
+/// earlier calendars', the league's and the world's fixtures, the ones kept by hand): the career
+/// file carries these (bundle.rs), and an imported one may bring only these
+pub fn named(c: &Career) -> std::collections::BTreeSet<String> {
+    let mut v = std::collections::BTreeSet::new();
+    for o in c.nights.iter().filter_map(|n| n.result.as_ref()) {
+        v.extend(o.recording.iter().cloned());
+        v.extend(o.coach.iter().filter_map(|n| n.replay.as_ref().map(|(name, _)| name.clone())));
+    }
+    v.extend(past(c).iter().filter_map(|e| e["name"].as_str().map(String::from)));
+    v.extend(c.league.iter().flat_map(|s| s.fixtures.iter()).filter_map(|f| f.recording.clone()));
+    v.extend(super::regions::world_games(c).into_iter().filter_map(|(_, f)| f.recording));
+    v.extend(kept_others(c));
+    v.retain(|n| plain_name(n));
+    v
+}
+
 /// The start of this career's recording names (career-<career id>_..., night::match_id)
 fn prefix(c: &Career) -> String {
     let id: String = c.id.chars().map(|ch| if ch.is_ascii_alphanumeric() { ch } else { '_' }).collect();

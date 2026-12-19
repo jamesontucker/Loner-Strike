@@ -23,7 +23,7 @@ pub const BLOCKS: &[&str] = &["nextMatch", "shoutbox", "server", "poll", "sponso
 /// Your own files for the site: an MP3 for the player, a banner picture
 pub const MAX_MP3: u64 = 15 << 20;
 pub const MAX_IMAGE: u64 = 2 << 20;
-const FILES: &[&str] = &["music.mp3", "banner.png", "banner.jpg", "banner.gif"];
+pub const FILES: &[&str] = &["music.mp3", "banner.png", "banner.jpg", "banner.gif"];
 pub const COUNTERS: &[&str] = &["lcd", "odometer", "flames", "hidden"];
 const MAX_POSTS: usize = 20;
 const MAX_SHOUTS: usize = 12;
@@ -175,7 +175,7 @@ fn custom_mut(c: &mut Career) -> &mut Value {
 }
 
 /// What a file's first bytes say it is: "mp3", "png", "jpg", "gif"
-fn sniff(b: &[u8]) -> Option<&'static str> {
+pub fn sniff(b: &[u8]) -> Option<&'static str> {
     match b {
         [b'I', b'D', b'3', ..] => Some("mp3"),
         [0xFF, x, ..] if x & 0xE0 == 0xE0 => Some("mp3"),
