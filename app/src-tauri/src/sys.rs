@@ -714,7 +714,7 @@ pub fn write_latin1_atomic(path: &Path, text: &str) -> std::io::Result<()> {
     write_atomic(path, &latin1_bytes(text))
 }
 
-fn latin1_bytes(text: &str) -> Vec<u8> {
+pub(crate) fn latin1_bytes(text: &str) -> Vec<u8> {
     text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect()
 }
 

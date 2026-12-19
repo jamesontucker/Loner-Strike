@@ -3,6 +3,7 @@ import { SideNav } from "../SideNav";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { currentTarget, getJson, isSharedId, options, postJson, sameValue, targetKey, useActions } from "../api";
 import { PlayBases } from "./PlayBases";
+import { ModeTables } from "./ModeTables";
 import { BOT_STYLE_NOTE, BOT_STYLES } from "../games";
 import { serverText, hasText, tr, useLang } from "../i18n";
 import { reloadAppInfo, useAppInfo } from "../queries";
@@ -537,6 +538,8 @@ export function SettingsPage({
         {cat === 2 && !editing && (tab === "voting" || searching) && <ModeVoteList data={data} />}
         {/* a hosted server's Base Builder: the bases you saved in Play, there too (savedbases.rs) */}
         {cat === 2 && !searching && tab === "mode" && (other ? other.id : saved ? saved.mode : playing) === "basebuilder" && hostedServer() && <PlayBases server={hostedServer()!} />}
+        {/* the mode's tables: classes, item costs, heroes, loot (modetables.rs) */}
+        {cat === 2 && !searching && tab === "mode" && <ModeTables mode={other ? other.id : saved ? saved.mode : playing} />}
         </PartsNav>
       </div>
     </div>

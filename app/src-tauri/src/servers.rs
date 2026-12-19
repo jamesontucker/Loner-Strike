@@ -3655,6 +3655,7 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
     crate::hlmodels::copy_to_server(&e);
     // the fixed Ham Sandwich, if something put another one in since setup (hamguard.rs)
     crate::hamguard::before_start(&e.dir.join(&e.game), &format!("starting {}", e.name));
+    crate::modetables::before_start(&e.dir.join(&e.game));
     // a server made before 1.0 has no panel_rcon.ini: the plugin reads it as the map loads,
     // so it's there before the start, never written later under a running server (QA4-F F5)
     ensure_panel_rcon(&e);

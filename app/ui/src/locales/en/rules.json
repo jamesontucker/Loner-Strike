@@ -287,5 +287,89 @@
     "turnedOn_one": "Your saved bases come to this server: {{count}} there now.",
     "turnedOn_other": "Your saved bases come to this server: {{count}} there now.",
     "turnedOff": "Your saved bases were taken off this server. The server's own stay."
+  },
+  "tables": {
+    "nextMap": "Changes count from the next map.",
+    "save": "Save",
+    "saving": "Saving…",
+    "undo": "Undo",
+    "saved": "Saved. It counts from the next map.",
+    "defaults": "Back to the defaults",
+    "defaultsAsk": "Put {{table}} back to the mod's own numbers?",
+    "default": "Default: {{value}}",
+    "newClasses": "New classes: Class Studio",
+    "newWeapons": "New weapons: Weapon Studio",
+    "cols": {
+      "health": "Health",
+      "speed": "Speed",
+      "gravity": "Gravity",
+      "knockback": "Knockback",
+      "cost": "Cost (ammo packs)",
+      "level": "Level",
+      "armor": "Armor",
+      "cooldown": "Cooldown (s)"
+    },
+    "zp5_zombies": {
+      "title": "Zombie classes",
+      "row": "Class",
+      "note": "Each zombie class's health, speed (times a human's with a knife), gravity and how far the guns push it."
+    },
+    "zp5_humans": {
+      "title": "Human classes",
+      "row": "Class",
+      "note": "Each human class's health, speed (times the gun's) and gravity."
+    },
+    "zp5_items": {
+      "title": "Extra items",
+      "row": "Item",
+      "note": "What each extra item costs in ammo packs. Items made in Weapon Studio show here too."
+    },
+    "zp4_zombies": {
+      "title": "Zombie classes",
+      "row": "Class",
+      "note": "Each zombie class's health, speed, gravity and how far the guns push it (with Knockback on)."
+    },
+    "zp4_items": {
+      "title": "Extra items",
+      "row": "Item",
+      "note": "What each extra item costs in ammo packs."
+    },
+    "sh_heroes": {
+      "title": "Heroes",
+      "row": "Hero",
+      "note": "The level each hero can be picked from, and the hero's own numbers where it has them (health, armor, speed, gravity, the power's cooldown). A level above the top level (99) keeps a hero out."
+    },
+    "loot": {
+      "title": "Loot",
+      "note": "What crates, the ground and supply drops give, and how often: an item's weight against the table's others. A tier-N crate only gives items up to tier N, and the tier is the item's glow.",
+      "table": "Table",
+      "item": "Item",
+      "weight": "Weight",
+      "chance": "Chance",
+      "tier": "Tier",
+      "remove": "Remove",
+      "removeOne": "Remove {{item}}",
+      "add": "Add an item",
+      "yours": "changed",
+      "shipped": "Back to the shipped table",
+      "shippedAsk": "Put the {{table}} table back the way Loner-Strike ships it?",
+      "badItem": "Every item needs a name (a gun like ak47, or vest1, bandage, hp:50...) and a weight of 1 or more.",
+      "tiers": {
+        "1": "1 white",
+        "2": "2 green",
+        "3": "3 blue",
+        "4": "4 purple",
+        "5": "5 gold"
+      },
+      "names": {
+        "default": "Anywhere",
+        "gear": "Gear",
+        "drop": "Supply drops",
+        "pistols": "Pistols",
+        "smgs": "SMGs",
+        "rifles": "Rifles",
+        "snipers": "Snipers"
+      }
+    }
   }
 }

@@ -61,6 +61,8 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/app/launch"),
     ("GET", "/api/app/mode-settings"),
     ("POST", "/api/app/mode-settings"),
+    ("GET", "/api/app/mode-tables"),
+    ("POST", "/api/app/mode-tables"),
     ("POST", "/api/app/open-folder"),
     ("POST", "/api/app/open-url"),
     ("GET", "/api/app/phone"),
@@ -963,6 +965,7 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/botmemory/forget", &["bot", "kind", "first"]),
     ("/api/career/:id/talked/forget", &["id", "who"]),
     ("/api/app/mode-settings", &["mode", "cvar", "value"]),
+    ("/api/app/mode-tables", &["mode", "table", "rows", "name", "items"]),
     ("/api/app/open-url", &["url"]),
     ("/api/app/saved-settings/reset", &["what", "mode"]),
     ("/api/app/servers-folder", &["dir"]),
@@ -1293,7 +1296,7 @@ pub fn servers_in(path: &str) -> &'static [&'static str] {
 
 /// Routes about the game being played, or the server a request is aimed at.
 pub fn about_the_game(path: &str) -> bool {
-    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+    ["/api/admins", "/api/cmd", "/api/extras", "/api/community", "/api/modevote", "/api/chatwords", "/api/scrim", "/api/servercontent", "/api/botsprays", "/api/welcome", "/api/mapflag", "/api/sounds", "/api/mods", "/api/gb", "/api/app/mode-settings", "/api/app/mode-tables"].iter().any(|p| path == *p || path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
 }
 
 /// One question that names everything a request would do (None: nothing to ask about).
@@ -2529,6 +2532,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/health", "Loner-Strike's setup check in the game"),
     ("/api/app/launch", "start the game: {map, mode, bots, restart, menu}"),
     ("/api/app/mode-settings", "a mode's saved settings"),
+    ("/api/app/mode-tables", "a mode's tables, the list-like settings in its mod's own files (the Rules page's mode part): GET ?mode= {tables: [{id, cols: [{key, kind: int|float, min, max}], rows: [{id, label, values: {col: value}, defaults}]}], loot (Battle Royale: [{name, items: [{item, weight, tier}], changed, shipped}])}; tables are zp5_zombies, zp5_humans, zp5_items (zp5; ZE: zp5_items), zp4_zombies, zp4_items (zombie), sh_heroes (shero: level, health, armor, speed, gravity, cooldown). POST {mode, table, rows: [{id, values: {col: \"value\"}}]} saves numbers (clamped to the column's range), or for Battle Royale {mode, table: \"loot\", name, items: [{item, weight 1-1000, tier 1-5}] | null (back to the shipped table)}. From the next map; changes are kept and put back after an update"),
     ("/api/app/saved-settings", "saved settings for the next start: GET (?mode=) reads them; POST {cvar, value, mode?} saves one (e.g. gm_hostage_ai, gm_trail; settings_list and settings_set are the typed way), /bots, /addon; resetting asks"),
     ("/api/app/overlay", "the overlay, Loner-Strike's own window over the game: POST {on?} opens or closes it (no on: the other way round); /settings GET or POST {borderless, menu, key_on, key, told_fullscreen}: Play starts the game borderless, /overlay in the game opens the in-game menu instead, and the overlay key (key_on, on by default; key one of keys, F9 unless changed) that the app binds in the game's userconfig.cfg without taking a key the player uses (GET says conflict: the player's command on it) and that opens the overlay with the mouse free and closes it back to the game; GET also says fullscreen (the game looks to be in true fullscreen, where the overlay can't show) and told_fullscreen (that note shown once)"),
     ("/api/app/deck", "the Steam Deck and Steam's Game Mode (deck.rs): GET {deck (a Steam Deck), game_mode (running in Game Mode, gamescope), keyboard (a tapped text box opens Steam's on-screen keyboard; in Game Mode a click with the trackpad does too)}; POST {keyboard} switches that (on by default)"),
