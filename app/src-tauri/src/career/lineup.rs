@@ -24,7 +24,7 @@ pub fn swap(c: &mut Career, a: &str, b: &str) -> Result<(), String> {
         if super::role::coach(c) {
             return Err(crate::i18n::Msg::new("career.swapCoach", "You coach this clan: you don't have a position to swap.").en());
         }
-        let Some((bench, his)) = member(other) else { return Err(crate::i18n::Msg::new("career.notMember", "He isn't in your clan.").en()) };
+        let Some((bench, his)) = member(other) else { return Err(crate::i18n::Msg::new("career.notMember", "That player isn't in your clan.").en()) };
         if bench {
             return Err(crate::i18n::Msg::new("career.swapYouBench", "You can only swap positions with one of the five.").en());
         }
@@ -33,7 +33,7 @@ pub fn swap(c: &mut Career, a: &str, b: &str) -> Result<(), String> {
         c.player_mut(other).expect("member").pos = mine;
         return Ok(());
     }
-    let (Some((ab, apos)), Some((bb, bpos))) = (member(a), member(b)) else { return Err(crate::i18n::Msg::new("career.notMember", "He isn't in your clan.").en()) };
+    let (Some((ab, apos)), Some((bb, bpos))) = (member(a), member(b)) else { return Err(crate::i18n::Msg::new("career.notMember", "That player isn't in your clan.").en()) };
     if ab && bb {
         return Err(crate::i18n::Msg::new("career.swapBench", "Both are on the bench. Pick one of the five.").en());
     }

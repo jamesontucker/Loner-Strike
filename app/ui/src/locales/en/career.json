@@ -667,16 +667,16 @@
     "celery": "31, Michigan. A parent who plays after bedtime. The only calm voice on vent.",
     "squishy": "18, Toronto. Shares one phone line with four roommates.",
     "ethan": "43, Houston. An accountant. Keeps the clan budget in a spreadsheet nobody asked for.",
-    "lawnchair": "20. Best AWP in the league, and he'll tell you about it.",
+    "lawnchair": "20. Best AWP in the league, and they'll tell you about it.",
     "clamp": "21. Swings first, thinks later. Mostly swings.",
     "kevin": "26. Every clan has a Kevin. Night Shift's is the quiet one.",
-    "radiator": "24. Holds B like it owes him money.",
-    "soggy": "17. Nobody knows how he got there. He's always there.",
+    "radiator": "24. Holds B like it owes them money.",
+    "soggy": "17. Nobody knows how they got there. They're always there.",
     "kiuas": "23. Goes in first and says sorry after.",
     "loyly": "25. Says one word a match. It's usually \"nice\".",
     "sisu": "29. Has never panicked. Has been asked.",
     "vihta": "22. Flashes for everyone, thanks no one.",
-    "tonttu": "19. Lurks so far away he's on another map."
+    "tonttu": "19. Lurks so far away they're on another map."
   },
   "irc": {
     "start": {
@@ -3375,7 +3375,7 @@
           "sides": "T: quiet on the far side. CT: plays where they don't look."
         },
         "support": {
-          "text": "Throws the flashes and smokes for the entry, then trades his death.",
+          "text": "Throws the flashes and smokes for the entry, then trades the entry's death.",
           "sides": "T: the plan's throws. CT: flashes for the retake."
         },
         "anchor": {
@@ -3633,10 +3633,10 @@
       "celery": "Flashes first, apologizes second.",
       "squishy": "Behind you. Also behind on rent.",
       "ethan": "Says the beta was better.",
-      "lawnchair": "Tells you about his AWP.",
+      "lawnchair": "Tells you about their AWP.",
       "clamp": "Swings first. Thinks later.",
       "kevin": "The quiet one.",
-      "radiator": "Holds B like it owes him money.",
+      "radiator": "Holds B like it owes them money.",
       "soggy": "Always there. Nobody knows how."
     },
     "posLines": {
@@ -3753,8 +3753,8 @@
       "ifBack_f": "If she comes back:",
       "backText": "he joins a rival, trash-talks in #find-a-scrim, plays with extra fire against you, and his new clan learns counters to your plans.",
       "backText_f": "she joins a rival, trash-talks in #find-a-scrim, plays with extra fire against you, and her new clan learns counters to your plans.",
-      "plans": "He knows your T side goes {{site}} ({{plans}}). It fades if you change your playbook.",
-      "noPlans": "You haven't run enough plans yet for him to know them.",
+      "plans": "They know your T side goes {{site}} ({{plans}}). It fades if you change your playbook.",
+      "noPlans": "You haven't run enough plans yet for them to learn any.",
       "ifGone": "If he's gone:",
       "ifGone_f": "If she's gone:",
       "goneText": "a last away message, the name grayed out in the channel. Some come back years later. Most don't.",
@@ -3790,7 +3790,7 @@
       "never": "never (types)"
     },
     "micAuto": "Automatic ({{habit}})",
-    "micInfo": "How much he talks on the voice chat on Career nights, instead of typing. Talk vs type on the Bots page sets the overall level; someone who loves the mic talks well above it, someone shy mostly types. Automatic goes by who he is: how chatty, how old, how much of a show-off."
+    "micInfo": "How much this player talks on the voice chat on Career nights, instead of typing. Talk vs type on the Bots page sets the overall level; someone who loves the mic talks well above it, someone shy mostly types. Automatic goes by who they are: how chatty, how old, how much of a show-off."
   },
   "more": {
     "events": {
@@ -3838,7 +3838,7 @@
         "choices": {
           "0": {
             "label": "Send the demo, we've got nothing to hide",
-            "reply": "sent. let them watch him tap heads all night"
+            "reply": "sent. let them watch that aim tap heads all night"
           },
           "1": {
             "label": "Ignore it, not worth our time",
@@ -3885,49 +3885,49 @@
       "pickupFind": {
         "say": {
           "0": "played a pug last night, some kid called {{name}} destroyed everyone",
-          "1": "plays {{pos}}. want me to invite him to a tryout?"
+          "1": "plays {{pos}}. want me to invite them to a tryout?"
         },
         "choices": {
           "0": {
-            "label": "Invite him to Tryouts",
-            "reply": "sent him our irc channel"
+            "label": "Invite them to Tryouts",
+            "reply": "sent them our irc channel"
           },
           "1": {
             "label": "Pass for now",
-            "reply": "k, his loss"
+            "reply": "k, their loss"
           }
         }
       }
     },
     "memories": {
       "pcBroke": {
-        "0": "The fund paid for his new PSU.",
+        "0": "The fund paid for their new PSU.",
         "1": "Played a match on a laptop for you.",
-        "2": "Sat out when his PC died."
+        "2": "Sat out when their PC died."
       },
       "lifeAway": {
-        "0": "You gave him time off for real life.",
-        "1": "You asked him to play the matches anyway."
+        "0": "You gave them time off for real life.",
+        "1": "You asked them to play the matches anyway."
       },
       "claimDemo": {
-        "0": "You sent the demo when they called him a cheater.",
-        "1": "You ignored the cheating claim against him."
+        "0": "You sent the demo when they got called a cheater.",
+        "1": "You ignored the cheating claim against them."
       },
       "sponsorOffer": {
         "0": "You took the local sponsor.",
         "1": "You turned the local sponsor down."
       },
       "poachOffer": {
-        "0": "You talked when a bigger clan came for him.",
-        "1": "The fund paid him to stay.",
-        "2": "You let him go."
+        "0": "You talked when a bigger clan came for them.",
+        "1": "The fund paid them to stay.",
+        "2": "You let them go."
       },
       "pickupFind": {
-        "0": "You invited the kid he found in #pickup.",
-        "1": "You passed on the kid he found in #pickup."
+        "0": "You invited the kid they found in #pickup.",
+        "1": "You passed on the kid they found in #pickup."
       },
       "cleared": "Cleared by the admins after the cheating claim.",
-      "gotGear": "The clan bought him new gear ({{item}}).",
+      "gotGear": "The clan bought them new gear ({{item}}).",
       "rival": {
         "firstWin": "The first win over {{vsName}}.",
         "streak5": "Five wins in a row over {{vsName}}."
@@ -3993,8 +3993,8 @@
     },
     "forum": {
       "claim": {
-        "0": "{{name}} from [{{tag}}] is obviously walling. watch the demo, he prefires every corner",
-        "1": "lol no. he's just good"
+        "0": "{{name}} from [{{tag}}] is obviously walling. watch the demo, prefires every corner",
+        "1": "lol no. just good"
       },
       "rumor": {
         "0": "Rumor: {{name}} talking to {{them}}?"
@@ -4236,7 +4236,7 @@
         "claims": "After a big game a rival may accuse your star. Admins review it; a false claim backfires.",
         "life": "Exams, jobs, moving house: a player misses a night, usually with a warning ahead.",
         "gear": "Buy gear from the fund for small morale boosts. A PC can break before a match.",
-        "transfers": "Bigger clans try to take your star, only after warnings and only if he's unhappy. You can poach too.",
+        "transfers": "Bigger clans try to take your star, only after warnings and only if your star is unhappy. You can poach too.",
         "pickup": "Your players join #pickup games between nights. A way to find talent.",
         "news": "The league's news site and the forum's drama threads, in the Browser. Off in Focused."
       },
@@ -4299,7 +4299,7 @@
         "2": "{{name}} −1 morale"
       },
       "broken": "Broken PCs",
-      "nothingBroken": "Nobody's PC is broken right now. When one goes, he messages you before the night and you decide here or in the Locker room.",
+      "nothingBroken": "Nobody's PC is broken right now. When one goes, its owner messages you before the night and you decide here or in the Locker room.",
       "sparesLine_one": "{{count}} spare parts box on the shelf: the next broken PC is fixed for free.",
       "sparesLine_other": "{{count}} spare parts boxes on the shelf: the next broken PCs are fixed for free.",
       "noSpares": "No spare parts on the shelf.",
@@ -4320,14 +4320,14 @@
       "who": "{{pos}}, {{age}}.",
       "happy": "Happy with you.",
       "unhappy": "Unhappy.",
-      "offered": "offered him a starting spot.",
+      "offered": "offered them a starting spot.",
       "loyalty": "Loyalty to you",
-      "loyaltyTip": "How he feels about you, his morale, what he remembers and seasons with you. After a talk he stays when it beats their pull.",
+      "loyaltyTip": "How they feel about you, their morale, what they remember and seasons with you. After a talk they stay when it beats the other clan's pull.",
       "memories": "Memories",
       "pull": "Their pull",
       "pullTip": "How much stronger their clan is than yours.",
       "money": "Money",
-      "moneyTip": "The fund can pay him ${{cost}} to stay (the fund has ${{fund}}).",
+      "moneyTip": "The fund can pay them ${{cost}} to stay (the fund has ${{fund}}).",
       "weekN": "Week {{week}}",
       "warned": "Warning: a rumor in #clan that {{name}} is restless.",
       "maybeOffer": "Still unhappy a week later: an offer can come.",
@@ -4343,12 +4343,12 @@
       "clan": "Clan",
       "player": "Player",
       "theirWho": "{{pos}}, {{age}}. {{clan}}.",
-      "theirUnhappy": "Unhappy where he is.",
-      "theirHappy": "Seems happy where he is.",
+      "theirUnhappy": "Unhappy where they are.",
+      "theirHappy": "Seems happy where they are.",
       "cold": "{{clan}} found out about your last approach: they turn down your scrims for now.",
-      "happyThere": "Happy where he is",
+      "happyThere": "Happy where they are",
       "rep": "Your reputation",
-      "approach": "Approach him, ${{cost}}",
+      "approach": "Approach them, ${{cost}}",
       "quiet": "Ask quietly first (free)",
       "asking": "Asking…",
       "confirm": "Make {{name}} an offer? ${{cost}} from the clan fund.",
@@ -4358,11 +4358,11 @@
       "once": "One approach a week: try again next week.",
       "full": "Your roster is full: {{n}} members (five play, the rest on the bench). Kick someone first.",
       "answers": {
-        "yes": "{{name}} is interested: he's in Tryouts now as a candidate.",
+        "yes": "{{name}} is interested: in Tryouts now as a candidate.",
         "no": "{{name}} said no.",
         "foundOut": "{{name}} said no, and {{clan}} found out: no scrims with you for two weeks."
       },
-      "note": "Asking quietly tells you if he'd listen. If {{clan}} find out you approached him, they turn down your scrims for {{weeks}} weeks.",
+      "note": "Asking quietly tells you if they would listen. If {{clan}} find out you approached them, {{clan}} turn down your scrims for {{weeks}} weeks.",
       "moves": "Moves this season",
       "cols": {
         "player": "Player",
@@ -4391,7 +4391,7 @@
       "ours": "From your clan",
       "nobody": "Nobody from your clan has played one yet.",
       "found": "Found in #pickup",
-      "findText": "{{pos}}, clanless. Stood out in the PUG. Scouting has a report on him already.",
+      "findText": "{{pos}}, clanless. Stood out in the PUG. Scouting has a report already.",
       "invite": "Invite to tryouts",
       "inviting": "Inviting…",
       "noticed": "Noticed",
@@ -4435,7 +4435,7 @@
       "how": "How it works",
       "how1": "Rare and short: one or two weeks at most, and never right after other bad luck.",
       "how2": "Told a week ahead in the Locker room, so you can plan the lineup.",
-      "how3": "You can ask him to make the match nights anyway; he'll miss only the scrims, a little less happy."
+      "how3": "You can ask them to make the match nights anyway; they'll miss only the scrims, a little less happy."
     },
     "cab": {
       "title": "Trophy cabinet",
@@ -4474,7 +4474,7 @@
         "large": "Large, in Invite"
       },
       "clutch": "Clutch decal: {{name}}",
-      "clutchSub": "On his {{gun}}'s side",
+      "clutchSub": "On the {{gun}}'s side",
       "mvp": "Season MVP gold trim: {{name}}",
       "mvpGoal": "Season MVP gold trim",
       "mvpGoalSub": "Best rating of a season",
@@ -4485,7 +4485,7 @@
         "mvp_trim": "MVP trim: {{name}}",
         "clutch_decal": "Clutch decal: {{name}}"
       },
-      "tookIt": "Took it with him to {{clan}}, {{when}}",
+      "tookIt": "Took it to {{clan}}, {{when}}",
       "leftCareer": "Gone from the scene, award and all",
       "noFormer": "Nobody has left with an award.",
       "unlocks": "Unlocks",
@@ -4512,10 +4512,10 @@
         "jerseysFree": "Free in a Custom world: everyone in your clan wears it.",
         "sponsorText": "Small in Open, bigger in Main and up. Gone if they leave.",
         "engraved": "Engraved {{gun}}: {{name}}",
-        "engravedText": "{{n}} kills with his main gun.",
-        "clutchText": "Won a 1v{{vs}} in a league match. On his {{gun}}'s side.",
+        "engravedText": "{{n}} kills with their main gun.",
+        "clutchText": "Won a 1v{{vs}} in a league match. On the {{gun}}'s side.",
         "personal": "Personal awards go with the player",
-        "personalText": "Engravings, MVP trim and clutch decals are his: if he leaves, he wears them at his new clan and a small plate stays on the Former members shelf. Cups, LANs and rivalry plaques stay with the clan.",
+        "personalText": "Engravings, MVP trim and clutch decals belong to the player: if they leave, they wear them at their new clan and a small plate stays on the Former members shelf. Cups, LANs and rivalry plaques stay with the clan.",
         "pack": "Clan skin pack on your server",
         "packText": "Server upgrade, ${{cost}}. Everyone who joins your server sees your clan's models.",
         "skins": "Earned looks in Skin Studio and normal Play",
@@ -4546,8 +4546,8 @@
     },
     "make": {
       "title": "Make a player",
-      "sub": "Budget grows with your career. You set how good he can become; he starts lower and grows with nights played and practice.",
-      "subCustom": "A Custom world: no points cap. Any skills up to 95 each, and he starts at them.",
+      "sub": "Budget grows with your career. You set how good your player can become; they start lower and grow with nights played and practice.",
+      "subCustom": "A Custom world: no points cap. Any skills up to 95 each, and your player starts at them.",
       "import": "Import .lsplayer",
       "save": "Save .lsplayer",
       "add": "Add to tryouts",
@@ -4568,7 +4568,7 @@
         "famas": "FAMAS",
         "deagle": "Desert Eagle"
       },
-      "used": "of {{cap}} points used (his ceiling)",
+      "used": "of {{cap}} points used (the ceiling)",
       "usedCustom": "points (no cap in a Custom world)",
       "capTag": "{{div}} division cap: {{cap}}",
       "capCustom": "Custom world: no cap",
@@ -4576,16 +4576,16 @@
       "maxCustom": "max {{n}}",
       "note": "The cap rises with promotions, cup wins and LAN results, up to {{full}}. Imported players over the cap are scaled down to it.",
       "noteCustom": "Any skills up to {{max}} each. Imported .lsplayer and .lsroster files keep their numbers.",
-      "ceilingOf": "{{skill}}: his ceiling",
+      "ceilingOf": "{{skill}}: ceiling",
       "now": "Now",
       "ceiling": "Ceiling you set",
       "grow": "About a season and a half to reach it.",
-      "legendCustom": "He starts at these numbers: nothing to grow into in a Custom world.",
-      "over_one": "{{count}} point over the cap of {{cap}}: lower a skill to add him.",
-      "over_other": "{{count}} points over the cap of {{cap}}: lower a skill to add him.",
-      "needName": "Give him a name (two letters at least) to save or add him.",
+      "legendCustom": "Your player starts at these numbers: nothing to grow into in a Custom world.",
+      "over_one": "{{count}} point over the cap of {{cap}}: lower a skill to add this player.",
+      "over_other": "{{count}} points over the cap of {{cap}}: lower a skill to add this player.",
+      "needName": "Give your player a name (two letters at least) to save or add them.",
       "fair": "Fair play",
-      "fair1": "An unknown who crushes everyone gets noticed: rivals may accuse him, and admins ask for demos.",
+      "fair1": "An unknown who crushes everyone gets noticed: rivals may accuse them, and admins ask for demos.",
       "fair2": "Want no limits? Start a Custom world career (marked Custom, out of the Hall of Fame).",
       "fair1Custom": "This is a Custom world career: no limits, marked Custom, out of the Hall of Fame.",
       "fair2Custom": "Rivals here play by the same numbers as always; your made players don't.",
@@ -4871,7 +4871,7 @@
     "memories": {
       "overruled": "The captain went the other way on {{about}}.",
       "followed": "{{name}} went where I called ({{went}} of {{judged}}).",
-      "ignored": "{{name}} did his own thing on my calls ({{went}} of {{judged}}).",
+      "ignored": "{{name}} did their own thing on my calls ({{went}} of {{judged}}).",
       "rageQuit": "{{name}} rage quit on us twice in one season."
     }
   },
@@ -5083,7 +5083,7 @@
     "new": "New",
     "cupOffer": "Weekend cup: {{name}}. A one-day bracket for prize money: ${{entry}} in, ${{prize}} to the winner. Never required.",
     "look": "Look",
-    "tired_one": "{{names}} is tired and plays a bit worse until he rests.",
+    "tired_one": "{{names}} is tired and plays a bit worse until they rest.",
     "tired_other": "{{names}} are tired and play a bit worse until they rest.",
     "howTired": "How tiredness works",
     "steps": {

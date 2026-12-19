@@ -151,7 +151,7 @@ test("Transfers: the offer for your star, the timeline, going after their player
   await expect.poll(() => c.morePosts().at(-1)?.do).toBe("poach");
   expect(c.morePosts().at(-1).quiet).toBe(true);
   await expect(page.locator('[data-answer="no"]')).toContainText("said no");
-  await page.getByRole("button", { name: "Approach him, $10" }).click();
+  await page.getByRole("button", { name: "Approach them, $10" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Offer, $10" }).click();
   await expect.poll(() => c.morePosts().at(-1)?.quiet).toBe(false);
   expect(errors).toEqual([]);
@@ -250,7 +250,7 @@ test("Trophy cabinet: shelves, former members, unlocks with progress, buying jer
   const { errors } = await openMore(page, c, "m-cabinet");
   await expect(page.locator('[data-shelf="lan"] figure:not(.lock)')).toHaveCount(1);
   await expect(page.locator('[data-shelf="cups"] figure')).toHaveCount(3);
-  await expect(page.locator('[data-shelf="former"]')).toContainText("Took it with him to Night Shift");
+  await expect(page.locator('[data-shelf="former"]')).toContainText("Took it to Night Shift");
   await expect(page.locator('[data-progress="nap"]')).toContainText("412 / 500");
   await expect(page.locator('[data-skin-studio="later"]')).toHaveCount(0);
   const skins = page.locator('[data-skin-studio="on"]');

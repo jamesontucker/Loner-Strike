@@ -78,7 +78,7 @@ pub fn buy(c: &mut Career, item: &str, who: &str) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("career.notYours", "That player isn't in your clan.").en());
     }
     if has(c, who, item) {
-        return Err(crate::i18n::Msg::new("career.hasGear", "He already has one.").en());
+        return Err(crate::i18n::Msg::new("career.hasGear", "That player already has one.").en());
     }
     c.fund -= it.cost;
     if let Some(p) = c.player_mut(who) {
