@@ -192,7 +192,7 @@
   },
   "overlay": {
     "title": "Loner-Strike",
-    "close": "Close the overlay",
+    "close": "Back to the game (the overlay key, Esc, or a click in the game do the same)",
     "button": "Overlay",
     "info": "Loner-Strike in a small window that stays over the game. In the game: press the overlay key (F9 unless you changed it in Settings › Overlay) or say /overlay. Play windowed or borderless: over true fullscreen it can't show.",
     "opened": "The overlay is open. It stays over the game (windowed or borderless).",

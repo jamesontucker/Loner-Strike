@@ -230,6 +230,16 @@ test("the overlay window: its key and Back to game go back to the game; a true-f
   await page.keyboard.press("F8");
   await page.keyboard.press("F9");
   await expect.poll(closes).toBe(2);
+  // Esc too, but a menu open takes Esc first (it closes, the overlay stays), and so does a text box
+  const panel = page.locator(".ovwin .ovp");
+  await panel.getByRole("button", { name: "Switch…" }).click();
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await page.waitForTimeout(300);
+  expect(closes()).toBe(2);
+  await page.keyboard.press("Escape");
+  await expect.poll(closes).toBe(3);
   // a game in true fullscreen: said once, with the fix
   f.settings.fullscreen = true;
   await page.reload();

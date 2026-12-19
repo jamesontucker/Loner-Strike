@@ -124,21 +124,31 @@ export default function App() {
 const backToGame = () => void postJson("/api/app/overlay", { on: false }).catch(() => {});
 
 /** The overlay's own bar: drag it (and its corner sizes it), the panel or the whole app, Back to game.
- *  Its key (F9 unless changed) closes it here too: the game doesn't hear keys while this has the focus. */
+ *  Its key (F9 unless changed) closes it here too: the game doesn't hear keys while this has the focus.
+ *  So does Esc on the panel, unless it closes something open first (a menu, a sheet) or you're typing. */
 function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) => void }) {
   const { t } = useT("nav");
   const o = useOverlaySettings();
   const key = o.ovs?.key_on ? o.ovs.key : null;
   useEffect(() => {
-    if (!key) return;
     const down = (e: KeyboardEvent) => {
-      if (e.key !== domKey(key) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (key && e.key === domKey(key)) {
+        e.preventDefault();
+        return backToGame();
+      }
+      if (e.key !== "Escape" || full || e.defaultPrevented) return;
+      const el = e.target as HTMLElement | null;
+      if (el?.closest?.("input, textarea, select, [contenteditable]")) return;
+      // (a menu or a sheet open: Esc is theirs. Looked at before their own handlers run, in the
+      // capture phase: once they've closed it, the page is already redrawn without it)
+      if (document.querySelector('[role="menu"], [aria-modal="true"]')) return;
       e.preventDefault();
       backToGame();
     };
-    window.addEventListener("keydown", down);
-    return () => window.removeEventListener("keydown", down);
-  }, [key]);
+    window.addEventListener("keydown", down, true);
+    return () => window.removeEventListener("keydown", down, true);
+  }, [key, full]);
   // (true fullscreen: told once, ~1 s after opening when the game minimized; checked while it's untold)
   useEffect(() => {
     if (!o.ovs || o.ovs.told_fullscreen) return;

@@ -47,7 +47,7 @@
     "moved": "What it looks like shows these over a picture of the game; the Match night page in Career has the same preview.",
     "key": "Overlay key",
     "keyPick": "The overlay key",
-    "keyNote": "Press {{key}} in a game you started from Loner-Strike: the overlay opens with your mouse free. Press it again, or Back to game, and you're playing again. Loner-Strike binds the key for you in the game's userconfig.cfg; your other binds stay as they are.",
+    "keyNote": "Press {{key}} in a game you started or joined from Loner-Strike: the overlay opens with your mouse free. Press it again, Esc, or Back to game, or click in the game, and you're playing again. Loner-Strike binds the key for you in the game's userconfig.cfg; your other binds stay as they are.",
     "keyOff": "Off: no key is bound for the overlay. Say /overlay in the game, or bind a key to ls_overlay yourself.",
     "keyMenu": "The in-game menu is on, so this key opens the menu.",
     "keyTaken": "{{key}} already does “{{cmd}}” in your game, so it isn't used for the overlay. Pick another key."

@@ -6,9 +6,17 @@
 //!   over CrossOver's window), 440 x 720 at the right edge of the screen. It's the app's own page
 //!   with ?overlay=1 (App.tsx: a slim bar to drag it and close it).
 //! - **Opening it**: the app's Overlay button, or from inside the game: the overlay key (F9 unless
-//!   changed: Settings › Overlay), say /overlay, or any key bound to `ls_overlay` (gm_extras writes
-//!   data/gamemodes/lsoverlay/toggle.cmd; looked at three times a second here). A key on the computer
-//!   isn't used: it would take the key from the game, and on a Mac it needs Input Monitoring.
+//!   changed: Settings › Overlay), say /overlay, or any key bound to `ls_overlay`. Two ways reach the
+//!   app, looked at three times a second here: the game's own server (a listen server: gm_extras
+//!   writes data/gamemodes/lsoverlay/toggle.cmd), and the game's console (the key's alias echoes
+//!   CONSOLE_MARK and this install's nonce, and the game started by the app writes its console to
+//!   qconsole.log: -condebug), so the key works in a game joined on another server too (a co-op
+//!   night's hidden server, a friend's). The nonce is only in userconfig.cfg on this computer (the
+//!   alias's name has it too, and it changes with each start): a server can print to your console
+//!   or run your aliases, but it can't make the key's line without it.
+//!   The same press seen both ways counts once (ASK_GAP); a request older than a few seconds (written
+//!   while the app was closed) is dropped. A key on the computer isn't used: it would take the key
+//!   from the game, and on a Mac it needs Input Monitoring.
 //! - **The overlay key**: on by default, the app binds it in the game for you, in its own block of
 //!   userconfig.cfg (the game runs it after config.cfg every start), before every Play start and at
 //!   once in a game that's hosting. Never over a key the player uses: a key bound to something else
@@ -20,10 +28,12 @@
 //!   tao's force-to-front, a Mac the app activated, CrossOver's window losing key focus). The window
 //!   that had the focus (the game) is remembered.
 //! - **Back to the game**: the key again (the page hears it while it has the focus; the game's own
-//!   key otherwise), or Back to game: the overlay hides (kept, so it opens again at once where it was)
-//!   and the game gets the focus back, so it takes the mouse again (Windows: SetForegroundWindow, and
-//!   restored when it was minimized; a Mac: the game's program activated; Linux: the window manager
-//!   gives it back as the overlay hides).
+//!   key otherwise), Esc, Alt+F4, or Back to game: the game gets the focus back first, so it takes the
+//!   mouse again (Windows: SetForegroundWindow, and restored when it was minimized; a Mac: the game's
+//!   program activated; Linux: the window manager gives it back as the overlay hides), then the
+//!   overlay hides (kept, so it opens again at once where it was; hidden first, Windows would give
+//!   the focus to the app's main window for a moment, over the game). A click in the game (or Alt-Tab
+//!   to it) hides it too: the game it was opened over took the focus back (Windows and a Mac).
 //! - **Moved and sized** by its bar (the overlay capability lets the page start a drag) and edges;
 //!   where it was is kept while the app runs and, through the window-state plugin, after.
 //! - Over a game in true fullscreen a window can't show on Windows (the game owns the screen; it
@@ -86,6 +96,8 @@ static BEFORE: Mutex<Option<focus::Prev>> = Mutex::new(None);
 static SEEN_FULLSCREEN: AtomicBool = AtomicBool::new(false);
 /// Play started the game borderless this time (so its saved video mode doesn't count)
 pub static STARTED_BORDERLESS: AtomicBool = AtomicBool::new(false);
+/// When it was last shown (a focus change just after is the opening itself, not the player)
+static SHOWN_AT: Mutex<Option<std::time::Instant>> = Mutex::new(None);
 
 /// Opens it with the focus (or brings it forward), or hides it and gives the focus back to the game.
 /// On the app's main thread.
@@ -99,16 +111,21 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
             let _ = w.show();
             let _ = w.set_always_on_top(true);
             let _ = w.set_focus();
-            if !was_shown && from_game() {
-                cursor_onto(&w);
+            if !was_shown {
+                shown_now();
+                if from_game() {
+                    cursor_onto(&w);
+                }
             }
             watch_fullscreen();
             return Ok(true);
         }
         let had_focus = w.is_focused().unwrap_or(false);
         save_place(&w);
-        w.hide().map_err(|e| e.to_string())?;
+        // (the game first: hidden first, Windows gives the focus to the next window, often the
+        // app's own, which comes up over the game for a moment)
         give_back(had_focus);
+        w.hide().map_err(|e| e.to_string())?;
         return Ok(false);
     }
     if !on {
@@ -136,6 +153,8 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
         b = b.position((size.width - w - 16.0).max(0.0), 60.0);
     }
     let w = b.build().map_err(|e| e.to_string())?;
+    shown_now();
+    on_events(app, &w);
     // (where it was last time, when that's still on a screen)
     if let Some([x, y, pw, ph]) = saved_place(app) {
         let _ = w.set_position(tauri::PhysicalPosition::new(x, y));
@@ -147,6 +166,56 @@ pub fn set(app: &tauri::AppHandle, on: bool) -> Result<bool, String> {
     }
     watch_fullscreen();
     Ok(true)
+}
+
+fn shown_now() {
+    *SHOWN_AT.lock().unwrap_or_else(|e| e.into_inner()) = Some(std::time::Instant::now());
+}
+
+/// Its window's own events: Alt+F4 (or the system closing it) goes back to the game like Back to
+/// game; the focus going back to the game it was opened over (a click in the game, Alt-Tab) hides it,
+/// so it never sits over the game you're playing
+fn on_events(app: &tauri::AppHandle, w: &tauri::WebviewWindow) {
+    let app = app.clone();
+    w.on_window_event(move |e| match e {
+        tauri::WindowEvent::CloseRequested { api, .. } => {
+            api.prevent_close();
+            let a2 = app.clone();
+            let _ = app.run_on_main_thread(move || {
+                let _ = set(&a2, false);
+            });
+        }
+        tauri::WindowEvent::Focused(false) => {
+            let app = app.clone();
+            // (a moment later: the system says who has the focus once it moved)
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(200));
+                let a2 = app.clone();
+                let _ = app.run_on_main_thread(move || left_for_game(&a2));
+            });
+        }
+        _ => {}
+    });
+}
+
+/// Hidden when the focus went to the game it was opened over (not to another program, or to the
+/// app's main window: then it stays where it is)
+fn left_for_game(app: &tauri::AppHandle) {
+    let Some(w) = app.get_webview_window(LABEL) else { return };
+    if !w.is_visible().unwrap_or(false) || w.is_focused().unwrap_or(false) {
+        return;
+    }
+    // (just opened: the focus still settling, not the player's click)
+    if SHOWN_AT.lock().unwrap_or_else(|e| e.into_inner()).is_some_and(|t| t.elapsed() < std::time::Duration::from_millis(800)) {
+        return;
+    }
+    let Some(p) = *BEFORE.lock().unwrap_or_else(|e| e.into_inner()) else { return };
+    if !focus::is_front(p) {
+        return;
+    }
+    save_place(&w);
+    let _ = w.hide();
+    BEFORE.lock().unwrap_or_else(|e| e.into_inner()).take();
 }
 
 /// It was opened over another program (the game), not from the app's own window
@@ -243,6 +312,25 @@ mod focus {
         false
     }
 
+    /// It (or another window of the same program: the game may make its window again) has the focus now
+    #[cfg(windows)]
+    pub fn is_front(h: Prev) -> bool {
+        let f = unsafe { GetForegroundWindow() } as isize;
+        if f == 0 {
+            return false;
+        }
+        let pid = if unsafe { IsWindow(h as _) } != 0 { pid_of(h) } else { 0 };
+        f == h || (pid != 0 && pid_of(f) == pid)
+    }
+    #[cfg(target_os = "macos")]
+    pub fn is_front(pid: Prev) -> bool {
+        front() == Some(pid)
+    }
+    #[cfg(not(any(windows, target_os = "macos")))]
+    pub fn is_front(_: Prev) -> bool {
+        false
+    }
+
     /// The focus to it (restored first when it was minimized)
     #[cfg(windows)]
     pub fn back_to(h: Prev) {
@@ -287,6 +375,12 @@ mod focus {
 pub const KEY_START: &str = "// >>> Loner-Strike: overlay key (start)";
 pub const KEY_END: &str = "// <<< Loner-Strike: overlay key (end)";
 const CMD: &str = "ls_overlay";
+/// What the key is bound to: an alias (this prefix and the nonce) that prints CONSOLE_MARK and the
+/// nonce in the game's console (read by the app wherever the game plays) and sends ls_overlay to the
+/// server (gm_extras on the game's own server, and its in-game menu)
+const KEY_CMD: &str = "ls_ovk_";
+/// The alias's name before the nonce (a build of 2.0 before it): still ours in config.cfg
+const OLD_KEY_CMD: &str = "ls_overlay_key";
 pub const DEFAULT_KEY: &str = "f9";
 /// The keys it can be: ones nobody types with (the overlay's page hears it too, and a letter would
 /// close it while you type in it)
@@ -307,7 +401,37 @@ pub struct Prefs {
     /// where it was last, on screen pixels: x, y, width, height
     #[serde(skip_serializing_if = "Option::is_none")]
     pub place: Option<[i32; 4]>,
+    /// games started with the key's hint in them (gm_extras says it once a game, for the first HINTS)
+    #[serde(skip_serializing_if = "is_zero")]
+    pub hints: u32,
+    /// the key's secret (hex): in its alias's name and in the line it prints, never sent anywhere;
+    /// a new one for each game start
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub nonce: String,
 }
+
+/// A nonce as made here (and only that: it goes into userconfig.cfg)
+fn nonce_ok(n: &str) -> bool {
+    (8..=32).contains(&n.len()) && n.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+fn new_nonce() -> String {
+    crate::control::random_hex(8)
+}
+
+/// The key's line in the console for this nonce
+fn mark_for(nonce: &str) -> String {
+    format!("{CONSOLE_MARK} {nonce}")
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// The overlay key is said in the game (once, a moment after you're in) for a player's first games
+pub const HINTS: u32 = 8;
+/// gm_extras reads the key's name from it
+const HINT_FILE: &str = "lsoverlay/hint.txt";
 
 impl Prefs {
     /// The key: the one picked, F9 otherwise
@@ -371,8 +495,16 @@ fn key_prefs() -> Prefs {
     crate::app_api::load_settings().overlay
 }
 
+/// A key's command that's ours (the alias with any nonce, its name before the nonce, or ls_overlay
+/// itself as before the alias)
 fn ours(c: &str) -> bool {
-    c.trim().eq_ignore_ascii_case(CMD)
+    let c = c.trim().to_ascii_lowercase();
+    c == CMD || c == OLD_KEY_CMD || c.strip_prefix(KEY_CMD).is_some_and(nonce_ok)
+}
+
+/// The alias the key runs
+fn alias_line(nonce: &str) -> String {
+    format!("alias {KEY_CMD}{nonce} \"echo {};{CMD}\"", mark_for(nonce))
 }
 
 fn quotable(c: &str) -> bool {
@@ -383,7 +515,7 @@ fn quotable(c: &str) -> bool {
 /// the key when it's the player's (then it isn't taken). `binds`: the game's binds without our block
 /// (config.cfg, then the player's userconfig lines); `cfg_binds`: config.cfg's own (it keeps ours
 /// until the game saves it again).
-pub fn plan_key(key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>) -> (Vec<String>, BTreeMap<String, String>, Option<String>) {
+pub fn plan_key(key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: &BTreeMap<String, String>, bound: &BTreeMap<String, String>, nonce: &str) -> (Vec<String>, BTreeMap<String, String>, Option<String>) {
     // the key is the player's: someone else's command on it
     let conflict = key.and_then(|k| binds.get(k)).filter(|c| !ours(c) && !c.trim().is_empty()).cloned();
     let key = key.filter(|_| conflict.is_none());
@@ -399,17 +531,18 @@ pub fn plan_key(key: Option<&str>, binds: &BTreeMap<String, String>, cfg_binds: 
     if let Some(k) = key {
         keep.entry(k.to_string()).or_default();
     }
-    let lines = keep
-        .iter()
-        .map(|(k, was)| {
+    let lines = key
+        .map(|_| alias_line(nonce))
+        .into_iter()
+        .chain(keep.iter().map(|(k, was)| {
             if key == Some(k.as_str()) {
-                format!("bind \"{k}\" \"{CMD}\"")
+                format!("bind \"{k}\" \"{KEY_CMD}{nonce}\"")
             } else if quotable(was) && !ours(was) {
                 format!("bind \"{k}\" \"{was}\"")
             } else {
                 format!("unbind \"{k}\"")
             }
-        })
+        }))
         .collect();
     (lines, keep, conflict)
 }
@@ -444,12 +577,15 @@ pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), Stri
     // and nothing else changes)
     let path = dir.join(playercfg::FILE);
     let old = crate::sys::read_latin1_for_change(&path).map_err(|e| crate::i18n::Msg::new("overlay.couldntReadUserconfig", "Couldn't read userconfig.cfg ({{reason}}), so the overlay key wasn't changed.").arg("reason", &e).en())?;
-    let p = key_prefs();
+    let mut p = key_prefs();
+    if !nonce_ok(&p.nonce) {
+        p = crate::app_api::edit_settings(|s| s.overlay.nonce = new_nonce()).overlay;
+    }
     let id = dir.to_string_lossy().into_owned();
     let bound = p.bound.get(&id).cloned().unwrap_or_default();
     let (binds, cfg_binds) = game_binds_with(dir, &old);
     let key = (!p.off).then(|| p.key());
-    let (lines, keep, conflict) = plan_key(key.as_deref(), &binds, &cfg_binds, &bound);
+    let (lines, keep, conflict) = plan_key(key.as_deref(), &binds, &cfg_binds, &bound, &p.nonce);
     let new = crate::playvoice::with_block_of(&old, &lines, KEY_START, KEY_END);
     if new != old && !(old.is_empty() && lines.is_empty()) {
         crate::safety::before("Overlay", "Changed userconfig.cfg", &path);
@@ -468,11 +604,44 @@ pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), Stri
     Ok((lines, conflict))
 }
 
-/// Before Play starts the game: the key's lines in place for this start (and whether it's borderless)
+/// Before Play starts the game: the key's lines in place for this start (and whether it's borderless),
+/// and the key's hint for the game to say while it's one of the player's first games
 pub fn before_play(dir: &Path, borderless: bool) {
     STARTED_BORDERLESS.store(borderless, Ordering::SeqCst);
-    if let Err(e) = sync_userconfig(dir) {
-        crate::diagnostics::log_error("overlay key", &e);
+    // (a new nonce for this start; not while the game is open: it still has the old alias)
+    if !crate::sys::game_running() {
+        crate::app_api::edit_settings(|s| s.overlay.nonce = new_nonce());
+    }
+    let conflict = match sync_userconfig(dir) {
+        Ok((_, c)) => c,
+        Err(e) => {
+            crate::diagnostics::log_error("overlay key", &e);
+            Some(String::new())
+        }
+    };
+    let p = key_prefs();
+    let say = (!p.off && conflict.is_none() && p.hints < HINTS).then(|| key_label(&p.key()));
+    let f = dir.join("addons/amxmodx/data/gamemodes").join(HINT_FILE);
+    if let Some(label) = say {
+        if f.parent().is_some_and(|d| std::fs::create_dir_all(d).is_ok()) && std::fs::write(&f, format!("{label}\n")).is_ok() {
+            crate::app_api::edit_settings(|s| s.overlay.hints = s.overlay.hints.saturating_add(1));
+        }
+    } else if f.exists() {
+        let _ = std::fs::remove_file(&f);
+    }
+}
+
+/// How a key is named to the player (OverlaySettings.tsx keyLabel): F9, Insert, Page Up
+pub fn key_label(k: &str) -> String {
+    match k {
+        "ins" => "Insert".into(),
+        "del" => "Delete".into(),
+        "home" => "Home".into(),
+        "end" => "End".into(),
+        "pgup" => "Page Up".into(),
+        "pgdn" => "Page Down".into(),
+        "pause" => "Pause".into(),
+        k => k.to_uppercase(),
     }
 }
 
@@ -572,24 +741,112 @@ fn sync_menu(data: &std::path::Path, on: bool) {
     }
 }
 
-/// The game asking for it (say /overlay, or a key bound to ls_overlay), three times a second
-pub fn watch(st: Shared) {
-    std::thread::spawn(move || loop {
-        std::thread::sleep(std::time::Duration::from_millis(330));
-        let Some(g) = st.local_game() else { continue };
-        sync_menu(&g.data, crate::app_api::load_settings().overlay_menu);
-        let file = g.data.join(FILE);
-        if !file.exists() {
-            continue;
+/// The line the overlay key's alias prints in the game's console, before the nonce
+pub const CONSOLE_MARK: &str = "[Loner-Strike] overlay key";
+/// The game's console log (-condebug: beside hl.exe, and in the game folder on some systems)
+const CONSOLE_LOG: &str = "qconsole.log";
+/// One press can reach the app both ways (console and file): asks this close together are one. A
+/// second real press can't be this quick: the overlay has the keyboard once it opened.
+const ASK_GAP: std::time::Duration = std::time::Duration::from_millis(700);
+/// A request file older than this was written while the app wasn't watching (closed): dropped
+const ASK_STALE: std::time::Duration = std::time::Duration::from_secs(4);
+
+/// The game's request file, taken (removed): whether it was there and fresh
+fn take_request(file: &Path) -> bool {
+    let Ok(m) = std::fs::metadata(file) else { return false };
+    let _ = std::fs::remove_file(file);
+    // (a file that says no time counts: only a stale one from before is dropped)
+    m.modified().ok().and_then(|t| t.elapsed().ok()).is_none_or(|age| age <= ASK_STALE)
+}
+
+/// The game's console logs read as they grow, for the overlay key's line
+#[derive(Default)]
+struct ConsoleTail {
+    /// per log: how far it's been read (0 for one that wasn't there: read from its start once made)
+    at: BTreeMap<std::path::PathBuf, u64>,
+}
+
+impl ConsoleTail {
+    /// Whether the overlay key's line was written since the last look. A log seen for the first
+    /// time is read from its end (what's in it already is from before).
+    fn asked(&mut self, logs: &[std::path::PathBuf], mark: &str) -> bool {
+        let mut asked = false;
+        for (i, p) in logs.iter().enumerate() {
+            if logs[..i].contains(p) {
+                continue;
+            }
+            let Ok(len) = std::fs::metadata(p).map(|m| m.len()) else {
+                self.at.insert(p.clone(), 0);
+                continue;
+            };
+            let Some(&from) = self.at.get(p) else {
+                self.at.insert(p.clone(), len);
+                continue;
+            };
+            // (shorter: emptied as the game started again)
+            let from = if len < from { 0 } else { from };
+            if len > from {
+                asked |= has_mark(&read_from(p, from.max(len.saturating_sub(256 * 1024)), len), mark);
+            }
+            self.at.insert(p.clone(), len);
         }
-        let _ = std::fs::remove_file(&file);
-        if let Some(app) = st.app.get() {
-            let a2 = app.clone();
-            // (windows are shown and given the focus on the app's main thread)
-            let _ = app.run_on_main_thread(move || {
-                let open = is_open(&a2);
-                let _ = set(&a2, !open);
-            });
+        asked
+    }
+}
+
+fn read_from(p: &Path, from: u64, to: u64) -> String {
+    use std::io::{Read, Seek, SeekFrom};
+    let Ok(mut f) = std::fs::File::open(p) else { return String::new() };
+    let mut b = Vec::new();
+    if f.seek(SeekFrom::Start(from)).is_ok() {
+        let _ = f.take(to - from).read_to_end(&mut b);
+    }
+    String::from_utf8_lossy(&b).into_owned()
+}
+
+/// The overlay key's own line, with this install's nonce (a whole line: a chat line that says it
+/// has the name before it; one with another nonce, or none, isn't from the key)
+fn has_mark(text: &str, mark: &str) -> bool {
+    !mark.is_empty() && text.lines().any(|l| l.trim() == mark)
+}
+
+/// The game asking for it (its overlay key, say /overlay, or a key bound to ls_overlay), three
+/// times a second
+pub fn watch(st: Shared) {
+    std::thread::spawn(move || {
+        let mut tail = ConsoleTail::default();
+        let mut last_ask: Option<std::time::Instant> = None;
+        // (the app's settings read every 2 s here, not three times a second: the menu setting and
+        // the key's line with the nonce)
+        let mut menu = (false, None::<std::time::Instant>);
+        let mut mark = String::new();
+        loop {
+            std::thread::sleep(std::time::Duration::from_millis(330));
+            let Some(g) = st.local_game() else { continue };
+            if menu.1.is_none_or(|t| t.elapsed() >= std::time::Duration::from_secs(2)) {
+                let s = crate::app_api::load_settings();
+                menu = (s.overlay_menu, Some(std::time::Instant::now()));
+                mark = if nonce_ok(&s.overlay.nonce) { mark_for(&s.overlay.nonce) } else { String::new() };
+                sync_menu(&g.data, menu.0);
+            }
+            let from_file = take_request(&g.data.join(FILE));
+            // (with the in-game menu on, a game that's its own server opened the menu instead)
+            let from_console = tail.asked(&[g.hl.join(CONSOLE_LOG), g.dir.join(CONSOLE_LOG)], &mark) && !(menu.0 && g.state()["online"] == true);
+            if !from_file && !from_console {
+                continue;
+            }
+            if last_ask.is_some_and(|t| t.elapsed() < ASK_GAP) {
+                continue;
+            }
+            last_ask = Some(std::time::Instant::now());
+            if let Some(app) = st.app.get() {
+                let a2 = app.clone();
+                // (windows are shown and given the focus on the app's main thread)
+                let _ = app.run_on_main_thread(move || {
+                    let open = is_open(&a2);
+                    let _ = set(&a2, !open);
+                });
+            }
         }
     });
 }
@@ -763,28 +1020,46 @@ mod tests {
 
     #[test]
     fn the_key_is_bound_without_taking_the_players_keys() {
-        // a free key: bound, remembered as having had nothing
-        let (lines, keep, conflict) = plan_key(Some("f9"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]));
-        assert_eq!(lines, vec!["bind \"f9\" \"ls_overlay\""]);
+        let n = "0123456789abcdef";
+        let alias = "alias ls_ovk_0123456789abcdef \"echo [Loner-Strike] overlay key 0123456789abcdef;ls_overlay\"".to_string();
+        let bind = |k: &str| format!("bind \"{k}\" \"ls_ovk_0123456789abcdef\"");
+        // a free key: bound to the alias, remembered as having had nothing
+        let (lines, keep, conflict) = plan_key(Some("f9"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]), n);
+        assert_eq!(lines, vec![alias.clone(), bind("f9")]);
         assert_eq!((keep, conflict), (m(&[("f9", "")]), None));
         // the player's key: not taken, and said
-        let (lines, keep, conflict) = plan_key(Some("f5"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]));
+        let (lines, keep, conflict) = plan_key(Some("f5"), &m(&[("f5", "snapshot")]), &m(&[("f5", "snapshot")]), &m(&[]), n);
         assert!(lines.is_empty() && keep.is_empty());
         assert_eq!(conflict.as_deref(), Some("snapshot"));
-        // config.cfg saved ours: still ours, not a conflict
-        let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "")]));
-        assert_eq!((lines, conflict), (vec!["bind \"f9\" \"ls_overlay\"".to_string()], None));
+        // config.cfg saved ours (the alias with an older nonce, its name before the nonce, or
+        // ls_overlay from before the alias): still ours, not a conflict
+        for saved in ["ls_ovk_fedcba9876543210", "ls_overlay_key", "ls_overlay"] {
+            let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", saved)]), &m(&[("f9", saved)]), &m(&[("f9", "")]), n);
+            assert_eq!((lines, conflict), (vec![alias.clone(), bind("f9")], None), "{saved}");
+        }
+        // a command that only looks like ours is the player's
+        let (_, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "ls_ovk_nothex!")]), &m(&[]), &m(&[]), n);
+        assert_eq!(conflict.as_deref(), Some("ls_ovk_nothex!"));
         // moved to F8 while config.cfg still has F9 on ours: F9 unbound, F8 bound
-        let (lines, keep, _) = plan_key(Some("f8"), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "ls_overlay")]), &m(&[("f9", "")]));
-        assert_eq!(lines, vec!["bind \"f8\" \"ls_overlay\"".to_string(), "unbind \"f9\"".to_string()]);
+        let (lines, keep, _) = plan_key(Some("f8"), &m(&[("f9", "ls_ovk_fedcba9876543210")]), &m(&[("f9", "ls_ovk_fedcba9876543210")]), &m(&[("f9", "")]), n);
+        assert_eq!(lines, vec![alias.clone(), bind("f8"), "unbind \"f9\"".to_string()]);
         assert_eq!(keep, m(&[("f8", ""), ("f9", "")]));
+        // turned off while config.cfg still has ours: unbound, no alias
+        let (lines, _, _) = plan_key(None, &m(&[("f9", "ls_overlay_key")]), &m(&[("f9", "ls_overlay_key")]), &m(&[("f9", "")]), n);
+        assert_eq!(lines, vec!["unbind \"f9\"".to_string()]);
         // turned off, config.cfg no longer has ours: nothing left
-        let (lines, keep, _) = plan_key(None, &m(&[]), &m(&[]), &m(&[("f9", "")]));
+        let (lines, keep, _) = plan_key(None, &m(&[]), &m(&[]), &m(&[("f9", "")]), n);
         assert!(lines.is_empty() && keep.is_empty());
         // the player rebound F9 in the game's Options since: theirs wins
-        let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "screenshot")]), &m(&[("f9", "screenshot")]), &m(&[("f9", "")]));
+        let (lines, _, conflict) = plan_key(Some("f9"), &m(&[("f9", "screenshot")]), &m(&[("f9", "screenshot")]), &m(&[("f9", "")]), n);
         assert!(lines.is_empty());
         assert_eq!(conflict.as_deref(), Some("screenshot"));
+        // the alias's line is one the game reads as one command: echo the mark, then ls_overlay
+        assert!(crate::rcon::wire_safe(&alias));
+        // nonces: made as 16 hex, different each time; anything else isn't one
+        let (a, b) = (new_nonce(), new_nonce());
+        assert!(nonce_ok(&a) && nonce_ok(&b) && a != b && a.len() == 16);
+        assert!(!nonce_ok("") && !nonce_ok("abc") && !nonce_ok("0123456789abcdeg") && !nonce_ok("01234567;ls_kill"));
     }
 
     #[test]
@@ -796,10 +1071,14 @@ mod tests {
         let mine = "bind \"q\" \"lastinv\"\r\n// >>> Loner-Strike: Play voice push to talk (start)\r\nalias +ls_talk \"+voicerecord\"\r\n// <<< Loner-Strike: Play voice push to talk (end)\r\n";
         std::fs::write(d.join("userconfig.cfg"), mine).unwrap();
         let (lines, conflict) = sync_userconfig(&d).unwrap();
-        assert_eq!((lines, conflict), (vec!["bind \"f9\" \"ls_overlay\"".to_string()], None));
+        // (a nonce made for it when there was none)
+        let n = key_prefs().nonce;
+        assert!(nonce_ok(&n));
+        let bind = format!("bind \"f9\" \"ls_ovk_{n}\"");
+        assert_eq!((lines, conflict), (vec![alias_line(&n), bind.clone()], None));
         let text = std::fs::read_to_string(d.join("userconfig.cfg")).unwrap();
         assert!(text.starts_with(mine), "the player's lines and the voice block stay as they were: {text}");
-        assert!(text.contains(&format!("{KEY_START}\r\nbind \"f9\" \"ls_overlay\"\r\n{KEY_END}")));
+        assert!(text.contains(&format!("{KEY_START}\r\n{}\r\n{bind}\r\n{KEY_END}", alias_line(&n))));
         // again: the same file (one block, not two)
         sync_userconfig(&d).unwrap();
         assert_eq!(std::fs::read_to_string(d.join("userconfig.cfg")).unwrap(), text);
@@ -808,11 +1087,70 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    /// The key's press reaches the app from the game's console: only lines written after the app
+    /// first looked, only the key's own whole line with this install's nonce (a server can print
+    /// to your console: the plain mark, or another nonce, isn't the key), and a log emptied by a new
+    /// start read again
+    #[test]
+    fn the_console_tells_of_the_key() {
+        let d = std::env::temp_dir().join(format!("ls-ovtail-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let log = d.join("qconsole.log");
+        let logs = [log.clone(), log.clone(), d.join("cstrike").join("qconsole.log")];
+        let mark = mark_for("0123456789abcdef");
+        let add = |t: &str| {
+            use std::io::Write;
+            std::fs::OpenOptions::new().create(true).append(true).open(&log).unwrap().write_all(t.as_bytes()).unwrap();
+        };
+        add(&format!("old game\n{mark}\n"));
+        let mut tail = ConsoleTail::default();
+        assert!(!tail.asked(&logs, &mark), "what was there before the app looked is from before");
+        add(&format!("Fudge :  {mark}\n"));
+        assert!(!tail.asked(&logs, &mark), "a chat line saying it isn't the key");
+        add("[Loner-Strike] overlay key\n[Loner-Strike] overlay key fedcba9876543210\n");
+        assert!(!tail.asked(&logs, &mark), "a server's line without the nonce, or with a stale or foreign one, isn't the key");
+        add(&format!("Can't \"ls_overlay\", not connected\r\n{mark}\r\n"));
+        assert!(!tail.asked(&logs, ""), "no nonce yet: nothing counts");
+        add(&format!("{mark}\r\n"));
+        assert!(tail.asked(&logs, &mark));
+        assert!(!tail.asked(&logs, &mark), "once");
+        // a new start empties it
+        std::fs::write(&log, format!("{mark}\n")).unwrap();
+        assert!(tail.asked(&logs, &mark));
+        // a log made after the app first looked is read from its start
+        let other = d.join("cstrike").join("qconsole.log");
+        std::fs::create_dir_all(other.parent().unwrap()).unwrap();
+        std::fs::write(&other, format!("{mark}\n")).unwrap();
+        assert!(tail.asked(&logs, &mark));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// The listen server's request file: taken once; one written while the app was closed is dropped
+    #[test]
+    fn a_stale_request_from_the_game_is_dropped() {
+        let d = std::env::temp_dir().join(format!("ls-ovask-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let f = d.join("toggle.cmd");
+        assert!(!take_request(&f));
+        std::fs::write(&f, "toggle\n").unwrap();
+        assert!(take_request(&f));
+        assert!(!f.exists() && !take_request(&f));
+        std::fs::write(&f, "toggle\n").unwrap();
+        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(60);
+        std::fs::File::options().write(true).open(&f).unwrap().set_modified(old).unwrap();
+        assert!(!take_request(&f), "from a game played while the app was closed");
+        assert!(!f.exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     #[test]
     fn the_key_is_one_nobody_types_with() {
         assert_eq!(Prefs::default().key(), "f9");
         assert_eq!(Prefs { key: "F11".into(), ..Default::default() }.key(), "f11");
         assert_eq!(Prefs { key: "q".into(), ..Default::default() }.key(), "f9", "a letter would close it while you type in it");
+        assert_eq!((key_label("f9"), key_label("pgup"), key_label("ins")), ("F9".into(), "Page Up".into(), "Insert".into()));
     }
 
     #[test]

@@ -270,8 +270,13 @@ Bots, Career), at the screen's right edge, on every desktop (over CrossOver on a
 the top bar, or from in the game: the overlay key (F9 unless changed in Settings › Overlay; the app
 binds it in its own block of userconfig.cfg, never over a key the player uses), say /overlay, or any
 key bound to `ls_overlay` (gm_extras writes data/gamemodes/lsoverlay/toggle.cmd, polled three times
-a second). Opening takes the focus (the game lets go of the mouse) and puts the mouse on it; the key
-again or Back to game hides it and gives the game the focus back. Dragged by its bar, sized by its
+a second). The key itself is an alias with this install's secret nonce that also echoes a line with
+it into the game's console (qconsole.log, -condebug on Play and Join), so it works on servers that
+aren't the game's own (co-op nights, a friend's); a server can't fake that line. The same press seen
+both ways counts once; a request file older than a few seconds is dropped. Opening takes the focus
+(the game lets go of the mouse) and puts the mouse on it; the key again, Esc, Alt+F4, a click in the
+game or Back to game gives the game the focus back, then hides it. The host's first games say the
+key once in chat (lsoverlay/hint.txt). Dragged by its bar, sized by its
 corner, and it opens where it was. Windows true fullscreen hides it (the game minimizes): the overlay
 says so once, with "Start the game borderless"; or the phone page. Calls during your night from the phone or the overlay
 (CareerCalls): POST /:id/call {how: suggest|call, plan} goes to the game through the host's voice
