@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## First / second install split (integration, 2026-12-18 ~23:00): the first install (f14r11's gates, package inst15) is pinned to local branch
+**install-r57 = 71f5ef8d6** (synclf14b.sh f626b2c67 install-r57; the package streams install-r57 too, not HEAD). ui-sidenav-120 4074a049b ->
+293f93b09 on feat14-120 after that pin: second install, its own gate run. Known pre-existing WebKit failure to fix (fails on the untouched tree
+too): bots-tabs "Try it: kept up while open..." - not counted against ui-sidenav.
+
 ## Next install prepared (the owner: install when ready, once f14r11 is green; integration 2026-12-18 ~22:50)
 - Rollback **F:\ls-dev\rollback-c13h.ps1** -> 54fdbdfd1 (exe E89D0EF3FE6E from F:\ls-dev\keep-c13-54fdbdfd1, 1306 files checked; brain r6 and plugins
   from the install's backup, backup-c13h.txt). Installer v8 staged as F:\ls-dev\install-c13-v8.ps1 (brain r8 2F39B760C85F, -OldBrain r6; inst15.log /
