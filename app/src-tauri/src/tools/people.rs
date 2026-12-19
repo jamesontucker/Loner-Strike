@@ -386,7 +386,8 @@ fn file_hobby_ids(text: &str) -> Vec<String> {
         if t.is_empty() || t.starts_with(';') {
             continue;
         }
-        if t.starts_with('[') {
+        // (a heading has no bar: "[bH]Leek|-|..." is a person in [people])
+        if t.starts_with('[') && !t.contains('|') {
             on = t[1..].split(']').next().unwrap_or("").eq_ignore_ascii_case("hobbies");
             if on {
                 list.get_or_insert_with(Vec::new);
@@ -417,7 +418,8 @@ pub fn parse(text: &str) -> Doc {
     let mut blanks = 0;
     for line in text.lines() {
         let t = line.trim();
-        if t.starts_with('[') {
+        // (gm_people read_people_file: a heading has no bar; "[bH]Leek|-|..." is a person in [people])
+        if t.starts_with('[') && !t.contains('|') {
             if let Some(mut s) = cur.take() {
                 s.gap = blanks;
                 d.sections.push(s);
