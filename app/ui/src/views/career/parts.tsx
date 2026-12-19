@@ -374,6 +374,13 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
       toast(t("role.saved"));
     }, t("night.saving"));
   const mine = c.players.filter((p) => p.clan === c.clan.id);
+  const ask = useConfirm();
+  // (one AWPer a team: taking the AWP, yours takes your old spot, asked first; K-30)
+  const pickPos = async (pos: string) => {
+    const awper = mine.find((p) => !p.bench && p.pos === "awp");
+    if (pos === "awp" && r.pos !== "awp" && awper && !(await ask(t("role.awpSwapAsk", { name: awper.name, pos: t(`lineup.pos.${r.pos}`) }), { ok: t("role.awpSwapOk") }))) return;
+    set({ pos });
+  };
   return (
     <section>
       <SectionHead title={t("role.title")} note={t("role.note")} />
@@ -390,7 +397,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
           {r.kind !== "coach" && (
             <label>
               <span>{t("role.pos")}<Info text={t("role.posInfo")} /></span>
-              <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => set({ pos: e.target.value })}>
+              <select value={r.pos} aria-label={t("role.pos")} disabled={busy(key)} onChange={(e) => void pickPos(e.target.value)}>
                 {r.positions.map((p) => <option key={p} value={p}>{t(`lineup.pos.${p}`)}</option>)}
               </select>
               {/* (careerux: each choice says what it does, right where you choose it) */}
@@ -401,7 +408,7 @@ export function RolePanel({ view, setView }: { view: View; setView: (v: View) =>
             <span>{t("role.caller")}<Info text={t("role.callerInfo")} /></span>
             <select value={r.caller} aria-label={t("role.caller")} disabled={busy(key)} onChange={(e) => set({ caller: e.target.value })}>
               <option value="you">{t("role.youCall")}</option>
-              {mine.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {mine.filter((p) => !p.bench || p.id === r.caller).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
             <small className="career-role-why">{t(r.caller === "you" ? (r.kind === "coach" ? "rooms.newc.callerText.youCoach" : "rooms.newc.callerText.you") : r.kind === "coach" ? "rooms.newc.callerText.botCoach" : "rooms.newc.callerText.bot")} {r.caller !== "you" && t("role.recommendedBot")}</small>
           </label>

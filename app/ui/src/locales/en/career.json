@@ -2570,6 +2570,8 @@
   "role": {
     "title": "Your role",
     "note": "Who runs the clan, where you start, and who calls the plays.",
+    "awpSwapAsk": "{{name}} is your AWPer, and a team has one. Take the AWP, and {{name}} plays {{pos}} instead?",
+    "awpSwapOk": "Take the AWP",
     "coachNoBench": "Nobody's on the bench. As the coach you don't play, so the clan needs five players: sign one more in Tryouts before the next night.",
     "kindLabel": "Your role",
     "kinds": {

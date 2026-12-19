@@ -280,6 +280,7 @@
     "badTryout": "That isn't something tryouts do.",
     "badWorld": "That isn't one of the Living world settings.",
     "badWorlds": "That isn't something the World Finals do.",
+    "benchCaller": "The caller has to be one of your five: someone on the bench doesn't play.",
     "callInGame": "Calls go to your night while you're playing it.",
     "cantDecline": "Only the next scrim can be turned down.",
     "cantReplay": "That night can't be replayed: only the last night played, when it wasn't won.",
