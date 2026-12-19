@@ -12,6 +12,13 @@ baseline queued in audit4/AFTER-INSTALL-QUEUE.md. Package: inst16.cmd -> pkg16 (
 **F:\ls-dev\rollback-c13i.ps1** -> 3a0682342 / exe AFDECA7767E0 (F:\ls-dev\keep-c13-3a0682342) / r8, backup in backup-c13i.txt.
 Bench night (local_bench_real): timeout + pause + unpause pass; "taken" failed on test timing (suggestions at round end to a dead caller,
 one lost the trust roll) - chatlabels2-120 7e652132a (test-only) suggests 9 s into the next round with gm_career_trust 100; rerun pending.
+## Queued for install 3: ze-speed-120 **ca338c5e0** (off feat14): gm_ze_zombie_speed (default 320) and gm_ze_human_speed_bonus (+20) on the
+Rules page, sv_maxspeed guarded; settings_tools_follow_the_table, saved:: 6/6; 4 new English-only strings. Needs the zechase agent's companion
+brain line (the human bots' cover rule assumes humans outrun zombies): install 3 takes both together, never ze-speed alone.
+## Queued for install 3: sugdead-120 **f46bd407c + c6b0c2b90** (off feat14): gm_tactics holds a suggestion to a dead Career caller for the next
+round (he answers it then; TAC_CALLER_DOWN tells the person at once, neutral wording), overrule clears it and counts over a dead caller.
+Practice-copy check: held + answered by the counters and log; the team-chat answer shown on the real-copy bench night (LS_BENCH_HELD=1,
+chatlabels2-120 17d26358f).
 ## Queued for install 3: hobbies-120 **final 6e2ea7d9e** (rebased onto feat14 3873f31e7, so it has chatlabels2's labels): 123 hobbies with
 region/age weights, the churn fix, 730 new English lines; gm_people 30/0, gm_botchat 1472/0, tools::people 23, tools::botchat 12. Rerun after the
 merge: botchat.spec and bot-unsaved.spec (passed before the final rebase only). server.json's 14 new micspam.* keys = the 14 Msg keys in
