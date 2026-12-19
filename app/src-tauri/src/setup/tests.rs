@@ -314,6 +314,14 @@ fn plan_checks_requests() {
             std::fs::write(hl.join(format!("cstrike/maps/{}.bsp", n.as_str().unwrap())), b"").unwrap();
         }
     }
+    // (an entry that picks single files out of a download is still to get till they're there too)
+    let picks: Vec<String> = funmaps["maps"].as_array().unwrap().iter().flat_map(|m| super::components::strs(&m["files"])).collect();
+    assert_eq!(super::components::maps_to_get(&funmaps, &hl.join("cstrike/maps")), usize::from(!picks.is_empty()));
+    for f in &picks {
+        let p = hl.join("cstrike").join(f);
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, b"RIFF").unwrap();
+    }
     assert_eq!(super::components::maps_to_get(&funmaps, &hl.join("cstrike/maps")), 0);
     let plan = plan_install(install.clone(), &["czero".into()], &["mode-paintball".into()], &res, false).unwrap();
     assert!(share(&plan) < 0.02, "{}", share(&plan));
@@ -610,6 +618,11 @@ fn funmaps_pick_maps_out_of_a_pack() {
     ];
     want.sort();
     assert_eq!(got, want);
+    // a single file by its path (a funmaps entry's "files": a map's sounds out of another of its author's downloads),
+    // whatever its case, and nothing else
+    let (plan, _) = crate::archive::plan(&root);
+    let got: Vec<String> = crate::gamebanana::pick_maps(plan, &["sound/gg_star/HEAL.wav".to_string()]).into_iter().map(|(_, d)| d).collect();
+    assert_eq!(got, vec!["sound/gg_Star/heal.wav".to_string()]);
     // without a pick, the whole pack
     let (plan, _) = crate::archive::plan(&root);
     assert!(plan.iter().any(|(_, d)| d == "maps/gg_junk.bsp") && plan.iter().any(|(_, d)| d == "maps/gg_loose.bsp"));
