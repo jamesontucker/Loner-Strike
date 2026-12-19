@@ -3,6 +3,18 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## INSTALLED 2026-12-18 18:24-18:27 on the PC (owner's GO via the coordinator, after a hard restart): **feat14-120 54fdbdfd1** (rounds 5/6), exe **E89D0EF3FE6E**, brain **ls-120r6 494bc249 = 60413468846B** (game + tester)
+- -Check after the restart: ready (app started by its task ls-dev-1205; tester was stopped). install-c13.ps1 v7: backup F:\ls-dev\backup-before-c13-20261218-182403
+  (backup-c13g.txt; Career saves 1 [c-20798-1]), stage14 laid exe/pdb + helpers + resources (RESOK), Play outdated [], tester outdated [] after core.
+- After: app running from inst-c13 (E89D0EF3FE6E); tester started on r6 (hlds 60413468846B, meta 9/9, amxx 40/40 running, gm_race rebuilt
+  18:26); Career saves 16 files, all hashes as before (F:\ls-dev\careers-before-r56.txt); ls-voice (installed) heard "Everybody rush B." and
+  "Can someone drop me an AWP?" right (~0.7 s each, CPU); order program ls-intent-vk + ls-tts-vk running, orders big downloaded, GPU.
+- **Rollback:** F:\ls-dev\rollback-c13g.ps1 -> 1b579763f (exe 168CF4CE0895 from keep-c13-1b579763f, brain 4027E7A5112B).
+- **Host (new dedicated servers):** a server made in Host gets setup's pinned ReGameDLL release (5.30.0.814-ls30, CAABCE770403 - the tester
+  had it too, kept as mp.ls30.dll), not the game's mp.dll (dlls/mp.dll isn't copied) and not r4/r6; its plugins are built from the app's own
+  resources (today's). Fix for this test build: stop the new server, run `powershell -NoProfile -ExecutionPolicy Bypass -File F:\ls-dev\host-r6.ps1 -Go`
+  (without -Go it lists), start it again. A Linux host would get the ls30 cs.so the same way (r6: ~/loner-strike-bench/r6brain/cs-r6.so).
+
 ## READY TO INSTALL (integration, 2026-12-18 17:45): feat14-120 54fdbdfd1 package (= f626b2c67 + ledger; 3dbeba95e adds only race-gate.py + ledger), brain r6
 - **Package:** F:\ls-dev\c13\inst14.cmd (UI 0, cargo 0, INST14END 0), exe **E89D0EF3FE6E** pinned in F:\ls-dev\c13\pkg14 (SOURCE.txt 54fdbdfd1). Built while
   the round-4 app ran from inst-c13: its exe/pdb and resource folders (res8) are laid at install by F:\ls-dev\c13\stage14.ps1 after the app stops.
