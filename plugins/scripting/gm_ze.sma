@@ -21,7 +21,7 @@
 	  - classic ZE options, all off by default (as it played before): the first zombies held frozen at
 	    their spawn for gm_ze_release seconds after the pick, with a countdown; someone who joins after
 	    the pick spawns straight in as a zombie (gm_ze_late_zombie); the first zombies' health set to
-	    gm_ze_first_health (0: zp_zombie_first_hp_multiplier times the others'); a crouching zombie's
+	    gm_ze_first_health (0: zp_zombie_first_hp_multiplier times the others'; never below theirs); a crouching zombie's
 	    knockback scaled by gm_ze_knockback_duck (read by zp50_knockback, in place of zp_knockback_ducking);
 	  - a map whose end is known to kill everywhere (made for a server plugin that rescues the humans
 	    there: ze_glacial_facility_dp's "copter" isn't in the map), listed in gm_ze_rescue_maps: the
@@ -124,13 +124,13 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	g_pOn = register_cvar("gm_ze", "1")
 	g_pFirstPer = register_cvar("gm_ze_first_per", "8")
-	g_pHealth = register_cvar("gm_ze_zombie_health", "5000")
+	g_pHealth = register_cvar("gm_ze_zombie_health", "10000")
 	register_cvar("gm_ze_knockback", "2.0")	// (read by zp50_knockback)
 	g_pZombieSpeed = register_cvar("gm_ze_zombie_speed", "320")
 	g_pHumanBonus = register_cvar("gm_ze_human_speed_bonus", "20")
 	g_pRelease = register_cvar("gm_ze_release", "0")
 	g_pLateZombie = register_cvar("gm_ze_late_zombie", "0")
-	g_pFirstHealth = register_cvar("gm_ze_first_health", "0")
+	g_pFirstHealth = register_cvar("gm_ze_first_health", "15000")
 	register_cvar("gm_ze_knockback_duck", "0.25")	// (read by zp50_knockback)
 	g_pDebug = register_cvar("gm_ze_debug", "0")
 	g_pRescue = register_cvar("gm_ze_rescue", "900")
@@ -419,17 +419,18 @@ public zp_fw_gamemodes_start(game_mode_id)
 		new id = alive[k]
 		alive[k] = alive[--n]
 		zp_core_infect(id, id)
-		set_pev(id, pev_health, float(get_pcvar_num(g_pHealth)) * mult)
 	}
 	g_sentBack = g_sentBots = 0
+	// the first zombies' health: the setting's, or (0) ZP's multiplier times the others' - never less than theirs
 	new Float:firstHp = get_pcvar_float(g_pFirstHealth)
+	if (firstHp <= 0.0)
+		firstHp = float(get_pcvar_num(g_pHealth)) * mult
+	firstHp = floatmax(firstHp, float(get_pcvar_num(g_pHealth)))
 	for (new id = 1; id <= MaxClients; id++)
 		if (is_user_alive(id) && zp_core_is_zombie(id))
 		{
 			send_back(id)
-			// (the first zombies' health, set: ZP's own first one had ZP's multiplier, this plugin's picks the same)
-			if (firstHp > 0.0)
-				set_pev(id, pev_health, firstHp)
+			set_pev(id, pev_health, firstHp)
 			hold(id)
 		}
 	start_release()

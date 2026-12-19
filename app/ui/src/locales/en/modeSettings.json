@@ -1203,7 +1203,7 @@
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (classic ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1243,8 +1243,9 @@
   "gm_ze_first_health": {
     "name": "First zombies' health",
     "options": {
-      "0": "10000 (2x)",
-      "1": "15000"
+      "0": "Twice the zombies'",
+      "1": "15000 (classic ZE)",
+      "2": "20000"
     }
   },
   "gm_ze_release": {
