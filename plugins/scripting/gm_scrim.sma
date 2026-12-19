@@ -1497,9 +1497,20 @@ halftime()
 {
 	new line[32]
 	score_line(line, charsmax(line))
-	msg(0, "SC_HALFTIME", line)
+	// (overtime's swap halfway through its block is its own: not "Half-time" with the whole score; N-12)
 	new text[64]
-	formatex(text, charsmax(text), "Half-time^n%s", line)
+	if (g_InOt)
+	{
+		new da = g_Score[0] - g_OtBase[0], db = g_Score[1] - g_OtBase[1], ot[16]
+		formatex(ot, charsmax(ot), "%d - %d", da, db)
+		msg(0, "SC_OT_SWITCH", g_OtBlock + 1, ot)
+		formatex(text, charsmax(text), "Overtime %d^n%s", g_OtBlock + 1, ot)
+	}
+	else
+	{
+		msg(0, "SC_HALFTIME", line)
+		formatex(text, charsmax(text), "Half-time^n%s", line)
+	}
 	if (!(feel_on() && feel_hud(LSR_MATCH, LSP_TOP, 0xFFFFFF, 4.0, 6.0, text)))
 	{
 		set_hudmessage(255, 255, 255, -1.0, 0.3, 0, 0.0, 4.0, 0.2, 0.5, -1)

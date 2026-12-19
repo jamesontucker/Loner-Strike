@@ -896,6 +896,7 @@ SC_ROUND_DRAWN = Round drawn. %s
 SC_CTS_WIN = CTs win the round. %s
 SC_TIED = Tied. Overtime %d: first to 4 of the next 6 rounds, $%d each.
 SC_HALFTIME = Half-time. %s. Teams switch sides.
+SC_OT_SWITCH = Overtime %d: teams switch sides (%s in this overtime).
 SC_OVER_DRAW = Match over: a draw, %d - %d.
 SC_HUD_OVER_DRAW = Match over^nDraw, %d - %d
 SC_BACK_TO_WARMUP = Back to warmup in 20 seconds.
