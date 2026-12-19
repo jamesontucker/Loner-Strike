@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## career-r5b-120 f85a4480d -> 866a886b4 (K-15 broke = unpaid bills, K-27 export/transfer bundle + 24 GB import limit) and career-logic-120 08de2655d ->
+2497bc8a8 (16 logic audit fixes, career/logic_tests.rs): both clean, second install; one named() (r5b's; L-14 inlines its list). career-ia-120 to come.
+Second run: full cargo + every Career spec with career-looks.
+
 ## ze-chase-120 70cdff805 -> 908db9e15 (second/third install; clean). Brain ls-120zechase 82ddf30d (off r6) merges cleanly onto ls-120r10 (merge-tree);
 **r11 = r10 + zechase** is made once r10 settles (the Hide regression). Linux r11 .so via the coordinator. Its run adds: zt.cmd (setup::tests,
 career::maps; also in the full cargo), ord13 ZE quick rounds on ze_dustwood_lb and ze_glacial_facility_dp, ZP 4.3 (zombie) and ZP 5.0 (zp5) quick
