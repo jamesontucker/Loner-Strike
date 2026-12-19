@@ -38,6 +38,14 @@ export function afterSheetBack(): Promise<void> {
     t = window.setTimeout(end, 300);
   });
 }
+/** A picker's or menu's focus went out of it (Tab, or a click on a field elsewhere), so it closes.
+ *  Not when it went to a box the picker is inside: WebKit (the Mac and Linux apps) doesn't focus a
+ *  button that's clicked, it focuses the nearest box that takes focus around it (the page's
+ *  <main>), so a click on a switch inside the map list closed the list before the click landed. */
+export function focusLeft(box: Element | null | undefined, to: EventTarget | null): boolean {
+  if (!(to instanceof Node) || !box) return false;
+  return !box.contains(to) && !to.contains(box);
+}
 /** Whether a sheet (dialog) is open: keys meant for the page behind it are left alone (the map
  *  editor's Esc, Delete and the rest; EditorCoverage F-1). */
 export function sheetOpen() {

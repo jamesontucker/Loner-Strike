@@ -589,7 +589,8 @@ function Shell() {
   return (
     <div className="shell">
       {/* keyboard: the first stop skips the sidebar and the bars to the page (r5 V-013: some 26 stops before it) */}
-      <a href="#page" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("page")?.focus(); }}>{t("skipToPage")}</a>
+      {/* (a button: WebKit's Tab, the Mac app's, passes over links) */}
+      <button type="button" className="skip-link" onClick={focusPage}>{t("skipToPage")}</button>
       <aside className="sidebar">
         <div className="drag-strip" data-tauri-drag-region />
         <div className="brand">Loner-Strike</div>
@@ -630,7 +631,7 @@ function Shell() {
         <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} srvPage={section === "servers"} gameOpen={gameOpen} />
         <Where server={current} game={myGameName} listing={section === "servers" && !current} onBack={() => void backToMyGame()} />
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
-        <main className="content" id="page" tabIndex={-1}>
+        <main className="content" id="page">
           {/* the app stopped answering: said once, at the top, with a way to try again */}
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
           <WhatsNew version={app?.version} />
@@ -1274,6 +1275,18 @@ function Waiting({ label, game, gameOpen, reason, onPlay, setUp, openSetup, noGa
       )}
     </div>
   );
+}
+
+/** Skip to page: the page takes focus for that one jump, and stops taking it once focus moves on. (Not
+ *  focusable all the time: WebKit, the Mac and Linux apps' engine, gives a click on a button the
+ *  nearest box that takes focus, so <main> took every click's focus: the page scrolled under the
+ *  pointer and the side lists' clicks missed, and the map list closed before its switches got the click.) */
+function focusPage() {
+  const m = document.getElementById("page");
+  if (!m) return;
+  m.setAttribute("tabindex", "-1");
+  m.addEventListener("blur", () => m.removeAttribute("tabindex"), { once: true });
+  m.focus();
 }
 
 /** The phone layout (styles.css uses the same): narrow, or a phone on its side. */

@@ -335,13 +335,15 @@ test("Voice on Named bots and bot friends: only the ones that fit, back to Autom
   const voice = form.locator('[data-named="voice"] [data-make="voice"]');
   await expect(voice).toHaveValue("lk_m24");
   // an adult man: the adult men's voices (the teen's and the old man's aren't offered)
-  expect(await voice.locator("option").evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value))).toEqual(["", "lk_m24", "lk_m33"]);
+  // (polled: the voices that fit come from /api/botvoice/fit for that sex, a moment after the form)
+  const offered = () => voice.locator("option").evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value));
+  await expect.poll(offered).toEqual(["", "lk_m24", "lk_m33"]);
   if (process.env.LS_SHOTS) await form.screenshot({ path: `${process.env.LS_SHOTS}/career-looks-named-before-${page.viewportSize()!.width}.png` });
   // Woman now: the voice goes back to Automatic, and says so
   await form.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
   await expect(form.locator("[data-voice-reset]")).toContainText("The voice went back to Automatic");
   await expect(voice).toHaveValue("");
-  expect(await voice.locator("option").evaluateAll((o) => o.map((x) => (x as HTMLOptionElement).value))).toEqual(["", "lk_f22", "lk_f30"]);
+  await expect.poll(offered).toEqual(["", "lk_f22", "lk_f30"]);
   await voice.selectOption("lk_f30");
   if (process.env.LS_SHOTS) await form.screenshot({ path: `${process.env.LS_SHOTS}/career-looks-named-after-${page.viewportSize()!.width}.png` });
   await page.getByRole("button", { name: "Save", exact: true }).click();

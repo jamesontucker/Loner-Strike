@@ -8,7 +8,7 @@ import { useNav } from "../store";
 import { usePlayDraft, usePlayDrafts, useRecentModes } from "../stores/playDraft";
 import type { AppInfo, MapInfo, Mode, Online } from "../types";
 import { PlayCrossBanners } from "../crossLinks";
-import { afterSheetBack, Banner, BusyButton, Info, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
+import { afterSheetBack, Banner, BusyButton, focusLeft, Info, SectionHead, Sheet, Switch, useCommand, useConfirm, useToast } from "../ui";
 import { BotTalkStatus, openBots } from "./BotTalk";
 import { COLLATOR, MapCard } from "./Maps";
 import { CommunityLink, modeSource, SourceBadge, SourceFilter, useCommunity, useOrigins, type SourceKind } from "./tools/community/chip";
@@ -658,7 +658,7 @@ function MapPicker({ value, maps, mode, modeName, recent, favs, onPick, labelled
   return (
     <div className="map-picker" ref={box} onBlur={(e) => {
       // Tab out of it closes it (a click outside is the pointerdown above)
-      if (open && e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      if (open && focusLeft(box.current, e.relatedTarget)) setOpen(false);
     }}>
       <button ref={button} type="button" className="map-picker-button" aria-haspopup="listbox" aria-expanded={open} aria-labelledby={labelledBy} onClick={() => { setOpen((o) => !o); setActive(Math.max(0, flat.findIndex((m) => m.name === value))); }}>
         <span>{value}</span>
@@ -844,7 +844,7 @@ function BotStylePicker({ value, disabled, onPick, labelledBy }: { value: string
   return (
     <div className="style-picker" ref={box} onBlur={(e) => {
       // Tab out of it closes it (a click outside is the pointerdown above)
-      if (open && e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      if (open && focusLeft(box.current, e.relatedTarget)) setOpen(false);
     }}>
       <button
         ref={button}

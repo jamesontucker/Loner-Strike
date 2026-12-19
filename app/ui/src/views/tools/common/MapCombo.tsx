@@ -14,6 +14,7 @@ import { defaultProblem, recentMaps, rememberMap, useMapFacts, type MapBadge, ty
 import { matches, searchWords } from "./search";
 import "./ux.css";
 import { tr, type Vars } from "../../../i18n";
+import { focusLeft } from "../../../ui";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 /** how many rows the list draws (more: type to narrow it) */
@@ -127,7 +128,7 @@ export function MapCombo({ tool, maps, value, onPick, label, placeholder, badges
       ref={box}
       onBlur={(e) => {
         // Tab out of it closes it (a click outside is the pointerdown above)
-        if (open && e.relatedTarget && !box.current?.contains(e.relatedTarget as Node)) close();
+        if (open && focusLeft(box.current, e.relatedTarget)) close();
       }}
     >
       <input
