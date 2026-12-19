@@ -63,7 +63,7 @@ test("Bot people: Named bots, a bot's form", async ({ page }) => {
   if (after) {
     await expect(list).toContainText("Anna");
     await expect(list.locator("li").nth(1)).toContainText("· Man");
-    const pick = form.getByLabel("Man or woman");
+    const pick = form.getByRole("combobox", { name: "Man or woman", exact: true });
     await expect(pick).toHaveValue("");
     await pick.selectOption({ label: "Woman" });
     await expect(list.locator("li").first()).toContainText("· Woman");
@@ -86,8 +86,8 @@ test("Bot people: Names, each with Man or woman", async ({ page }) => {
   await expect(panel.locator(".pp-name-row").first()).toBeVisible();
   if (after) {
     await expect(panel).toContainText("Man or woman: Automatic goes by the name and the Men and women slider");
-    await expect(panel.getByLabel("Man or woman for Moose")).toHaveValue("f");
-    await panel.getByLabel("Man or woman for Crackle").selectOption({ label: "Man" });
+    await expect(panel.getByRole("combobox", { name: "Man or woman for Moose", exact: true })).toHaveValue("f");
+    await panel.getByRole("combobox", { name: "Man or woman for Crackle", exact: true }).selectOption({ label: "Man" });
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect.poll(() => posts.find(([p]) => p.endsWith("/people/save"))?.[1].people.sexes).toEqual([{ name: "Moose", sex: "woman" }, { name: "Crackle", sex: "man" }]);
   }
@@ -104,7 +104,7 @@ test("Bot friends: a friend's card and Make a friend", async ({ page }) => {
   const card = page.locator(".bf-card").first();
   await expect(card).toBeVisible();
   if (after) {
-    await card.getByLabel("Man or woman").selectOption({ label: "Woman" });
+    await card.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
     await expect.poll(() => posts.find(([p, b]) => p.endsWith("/update") && b.gender !== undefined)?.[1].gender).toBe("f");
   }
   await picture(page, card, "friends-card");
@@ -113,7 +113,7 @@ test("Bot friends: a friend's card and Make a friend", async ({ page }) => {
   await expect(make).toBeVisible();
   await make.getByRole("textbox", { name: "Name", exact: true }).fill("Mirror");
   if (after) {
-    await make.getByLabel("Man or woman").selectOption({ label: "Woman" });
+    await make.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
     await make.getByRole("button", { name: "Add friend" }).click();
     await expect.poll(() => posts.find(([p]) => p.endsWith("/add"))?.[1].card.gender).toBe("f");
   }
@@ -138,9 +138,8 @@ test("Career: Tryouts, Make a player", async ({ page }) => {
   await careerNav(page, "Tryouts").click();
   const make = page.locator(".career-make");
   await make.getByLabel("Name").fill("Sw3de");
-  await make.getByRole("slider", { name: "Aim" }).fill("70");
   if (after) {
-    await make.getByLabel("Man or woman").selectOption({ label: "Woman" });
+    await make.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
     await expect(make.getByRole("button", { name: "Bring her to tryouts" })).toBeVisible();
     await expect(make).toContainText("Automatic goes by the career's mix of men and women.");
   }
@@ -159,7 +158,7 @@ test("Career: More > Make a player", async ({ page }) => {
   });
   const { errors } = await openMore(page, c, "m-make");
   await page.locator('[data-make="name"]').fill("Doorstop");
-  if (after) await page.getByLabel("Man or woman").selectOption({ label: "Man" });
+  if (after) await page.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Man" });
   expect(await noSideScroll(page)).toBe(true);
   await picture(page, page.locator(".mp-box").first(), "career-more-make");
   expect(errors).toEqual([]);
@@ -208,7 +207,7 @@ test("Career co-op: a friend makes their player", async ({ page }) => {
   const make = page.locator("[data-coop-make]");
   await expect(make).toBeVisible();
   await make.getByLabel("Name").fill("Kev");
-  if (after) await make.getByLabel("Man or woman").selectOption({ label: "Woman" });
+  if (after) await make.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
   expect(await noSideScroll(page)).toBe(true);
   await picture(page, make, "coop-make");
   expect(errors).toEqual([]);
@@ -245,7 +244,7 @@ test("Career: the custom league editor's player", async ({ page }) => {
   await clan.locator("[data-add-player]").click();
   const pl = clan.locator("[data-player-editor]");
   await pl.locator("[data-player-name]").fill("rAzOr");
-  if (after) await pl.getByLabel("Man or woman").selectOption({ label: "Woman" });
+  if (after) await pl.getByRole("combobox", { name: "Man or woman", exact: true }).selectOption({ label: "Woman" });
   expect(await noSideScroll(page)).toBe(true);
   await picture(page, pl, "league-player");
   expect(errors).toEqual([]);
