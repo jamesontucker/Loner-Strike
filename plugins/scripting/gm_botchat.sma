@@ -26425,6 +26425,19 @@ selftest_route(&pass, &fail)
 		static const GP[][] = { "cat", "cat", "a", "b" }
 		for (new i = 0; i < sizeof GO; i++)
 		{
+			// (a player here named like the place - a bot "goose99" for "go goose" - makes it an order to them, rightly:
+			// the place case can't be told then, so it's skipped, never failed, by which bots the server has)
+			new nb[1], who[32], word[32]
+			copy(word, charsmax(word), GO[i][contain(GO[i], " ") + 1])
+			if (named_bots(GO[i], nb, 1, 0) > 0)
+				get_user_name(nb[0], who, charsmax(who))
+			else if (human_named(word))
+				copy(who, charsmax(who), "a person")
+			if (who[0])
+			{
+				server_print("[selftest] SKIP order ^"%s^": %s on the server is named like ^"%s^"", GO[i], who, word)
+				continue
+			}
 			new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
 			copy(m, charsmax(m), GO[i])
 			understand(0, m, charsmax(m))

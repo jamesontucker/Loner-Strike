@@ -476,7 +476,7 @@ fn vals(e: &Entry, w: &Want) -> Vec<(&'static str, String)> {
         ("REV", UNIT_REV.to_string()),
         ("READY", READY_WAIT_S.to_string()),
         // (ls-tts's --wait, the ceiling: the game sends its own wait with each line, SAY@<ms>)
-        ("WAITMS", local::WAIT_MAX_MS.to_string()),
+        ("WAITMS", local::TTS_CEILING_MS.to_string()),
         ("USABLE", local::USABLE_MS.to_string()),
         ("WORSE", format!("{FRAMES_WORSE_MS:.1}")),
         ("SOCKETS", SOCKETS.to_string()),
@@ -1089,7 +1089,8 @@ mod tests {
         for l in ["CPUWeight=20", "Nice=10", "ProtectSystem=strict", "ProtectHome=read-only", "IPAddressAllow=localhost", "PartOf=lonerstrike-a.service", "InaccessiblePaths=-/run/user -/run/dbus", "NoNewPrivileges=yes", "# loner-strike tts unit 1"] {
             assert!(on.contains(l), "{l}");
         }
-        assert!(on.contains("--port 27915 --device $DEV --takes $TAKES --wait 4000"));
+        // (ls-tts's ceiling: a chat line may wait up to 6 s while the model is slow)
+        assert!(on.contains(&format!("--port 27915 --device $DEV --takes $TAKES --wait {}", local::TTS_CEILING_MS)));
         // the card only when asked and there
         assert!(on.contains("if [ \"1\" = 1 ] && [ -x \"$BIN-vk\" ]"));
         assert!(remote_sh(&e, &Want { card: false, ..ON }).contains("if [ \"0\" = 1 ]"));
