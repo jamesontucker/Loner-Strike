@@ -27,6 +27,9 @@
 	  gm_trail_until 0   seconds into the round it's shown at most (0: till you're at your spot)
 	  /trail             on or off for you, kept for you (data/vault/gm_trail.vault); "trail" in the
 	                     console is the same, for a key (bind t trail)
+	  gm_trail_say 1     the plan line in chat ("Plan: ..., you: ..."); Practice's executes turn it off for
+	                     the map (gm_practice says it with the way to the spot); every map starts at 1
+	  trail_info()       native: a person's plan, part and place now (gm_practice's hint and HUD)
 	  gm_trail_debug 1   logs each answer, and asks for the first bot of each side as if it were a person
 	                     (a bench check: the brain's answer for a person in its place)
 
@@ -54,7 +57,7 @@
 #define TASK_TICK    7300
 #define TASK_DEFAULT 7301
 
-new g_pOn, g_pExplicit, g_pUntil, g_pDebug, g_pVer, g_pAnswer
+new g_pOn, g_pExplicit, g_pUntil, g_pDebug, g_pVer, g_pAnswer, g_pSay
 new g_Vault = INVALID_HANDLE
 new g_Beam
 
@@ -76,16 +79,41 @@ new bool:g_Reached[33]           // got to their spot of this plan part (hidden 
 // a Career night without plans: rounds a person on the trail got no plan, whether any plan was seen
 // on this map, whether it was said
 new g_NoPlanRounds, bool:g_PlanSeen, bool:g_NoPlanSaid, bool:g_NoPlanThisRound
+// what a person's part of the plan is now, for trail_info (kept while they're dead, cleared each round)
+new g_IPlan[33][48], g_IPart[33][48], g_IPlace[33][48]
 new g_Pending                    // asked, the answer comes with the next frame (a brain without ls_cmd)
 new g_Next = 1                   // round robin
 new Float:g_RoundAt
 new bool:g_Frozen = true
+
+public plugin_natives()
+{
+	register_native("trail_info", "n_trail_info")
+}
+
+// trail_info(id, plan[], plen, part[], partlen, place[], placelen): -1 the trail is off for them,
+// 0 no part of a plan for them yet this round, 1 plan, part ("" when the plan names none) and place
+public n_trail_info(plugin, params)
+{
+	new id = get_param(1)
+	if (id < 1 || id > MaxClients || !is_user_connected(id))
+		return 0
+	if (!g_On[id])
+		return -1
+	set_string(2, g_IPlan[id], get_param(3))
+	set_string(4, g_IPart[id], get_param(5))
+	set_string(6, g_IPlace[id], get_param(7))
+	return g_IPlan[id][0] ? 1 : 0
+}
 
 public plugin_init()
 {
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	ls_register_dictionaries()
 	g_pOn = register_cvar("gm_trail", "0")
+	g_pSay = register_cvar("gm_trail_say", "1")
+	// (each map starts with the plan line said; Practice's executes turn it off for theirs)
+	set_pcvar_num(g_pSay, 1)
 	g_pExplicit = register_cvar("gm_trail_explicit", "0")
 	g_pUntil = register_cvar("gm_trail_until", "0")
 	g_pDebug = register_cvar("gm_trail_debug", "0")
@@ -265,6 +293,7 @@ public ev_new_round()
 		g_SaidWait[i][0] = 0
 		g_ShowUntil[i] = 0.0
 		g_Reached[i] = false
+		g_IPlan[i][0] = g_IPart[i][0] = g_IPlace[i][0] = 0
 	}
 	// (a round a person on the trail had no plan 3 s in: counted as the next one starts)
 	if (g_NoPlanThisRound)
@@ -473,6 +502,11 @@ read_answer(id)
 	g_Has[id] = n > 0
 	if (is_user_bot(id))
 		return
+	copy(g_IPlan[id], charsmax(g_IPlan[]), fields[0])
+	copy(g_IPart[id], charsmax(g_IPart[]), fields[1])
+	g_IPlace[id][0] = 0
+	if (fields[2][0] && !equal(fields[2], "-"))
+		pretty_place(fields[2], g_IPlace[id], charsmax(g_IPlace[]))
 	say_plan(id, fields[0], fields[1], fields[2], st)
 	say_wait(id, st, wait[0], str_to_float(value))
 	// (at their spot: hidden from now on, till the plan or their part changes - say_plan)
@@ -519,7 +553,7 @@ say_plan(id, const plan[], const part[], const place[], const st[])
 	g_Reached[id] = false
 	if (!first)
 		g_ShowUntil[id] = get_gametime() + 15.0
-	if (!g_On[id])
+	if (!g_On[id] || !get_pcvar_num(g_pSay))
 		return
 	if (equal(st, "rotate"))
 	{

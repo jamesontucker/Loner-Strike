@@ -20,6 +20,14 @@
 	                             (rethrow, back, next, prev, lineup <id>, reset, clear, show <id>,
 	                             drill, preview <0|1>, trail <0|1>, flashcheck <0|1>, noclip, god)
 
+	Dying (each drill's rule, in human_died): an attempt ends and the drill starts over from its start
+	a moment later, with a line saying how far you got - prefire (the route), retakes and executes
+	(the round ends then and the next starts after mp_round_restart_delay, no round-end wait), and your
+	own drills with reset=death. Deathmatch, aim and targets just bring you back (in deathmatch dying
+	is part of it; aim and targets count kills, not attempts); grenades put you back on your lineup.
+	Each drill says where to go when it starts and again after every restart (say_start), and its
+	HUD keeps it; executes read your part of the plan from gm_trail (trail_info).
+
 	Session results: data/gamemodes/practice/sessions/<start>-<player>.json, rewritten every 30 s and
 	when the drill, the map or the player ends. "active_secs" counts 30-second windows in which the
 	player threw, rethrew, hit, killed or cleared a drill step (Career counts only active time).
@@ -43,6 +51,8 @@
 /* gm_components (optional): map and pack markers */
 native ls_marker_find(const kind[], start = 0);
 native bool:ls_marker_get(ent, const key[], out[], len);
+/* gm_trail (optional): the person's part of the plan (executes) */
+native trail_info(id, plan[], plen, part[], partlen, place[], placelen);
 
 #define MAX_SPOTS    256
 #define MAX_SPAWNS   32
@@ -67,6 +77,13 @@ native bool:ls_marker_get(ent, const key[], out[], len);
 #define TASK_HUD     7740700
 #define TASK_PHASE   7740800
 #define TASK_BREAK   7740900
+#define TASK_HINT    7741000
+#define TASK_ROUNDEND 7741100
+#define TASK_ENDCHECK 7741200
+
+/* seconds from a death to the drill's restart (prefire; retakes and executes: mp_round_restart_delay) */
+#define RESTART_SECS 1.5
+#define ROUND_RESTART_SECS 2.0
 
 /* drill kinds */
 enum { DK_GRENADES = 0, DK_AIM, DK_DM, DK_PREFIRE, DK_RETAKE, DK_EXECUTE, DK_CUSTOM, DK_TARGETS, DK_COUNT };
@@ -175,6 +192,12 @@ new g_SiteNow, Float:g_RoundAt, g_RoundNo;
 new Float:g_TimerEnd;
 
 new Float:g_RethrowAt[33];
+new bool:g_MenuSaid[33];				/* how to stop or switch, said once a drill */
+new bool:g_HintDue[33];					/* the drill's start line at their next spawn */
+new bool:g_BackToLineup[33];			/* grenades: died, back on the lineup at the respawn */
+new g_Applied, g_TrailOk;
+new g_RoundOver;
+new g_HintTries[33];						/* the round has ended (Round_End), till the next starts */
 new g_pVer, g_pOn, g_pDebug;
 new g_EvSerial;
 new g_DataDir[160];
@@ -253,7 +276,9 @@ public plugin_init()
 
 public plugin_cfg()
 {
-	/* the mode's cfg ran; the drill goes on top a moment later (gamemodes sets its own cvars first) */
+	/* the mode's cfg ran; the drill goes on top a moment later (gamemodes sets its own cvars first;
+	   it puts the mode's cfg and the saved settings back at 4 s: prac_cfg_again is the hook for after it) */
+	g_TrailOk = is_plugin_loaded("gm_trail.amxx", true) >= 0;
 	set_task(1.0, "task_setup", TASK_SETUP);
 	set_task(0.1, "task_ev", TASK_EV, _, _, "b");
 	set_task(0.05, "task_tick", TASK_TICK, _, _, "b");
@@ -792,6 +817,43 @@ apply_drill()
 		log_amx("[practice] this bot brain has no practice commands (bot_ls_practice): rethrow, paths and placed bots are off");
 	run_breaks();
 	doors_now();
+	drill_cvars(true);
+	g_RoundNo = 0;
+	route_build();
+	if (g_KindNow == DK_AIM && g_RuPhaseAim && g_RuPhaseDm)
+		set_task(float(g_RuPhaseAim), "task_phase_dm", TASK_PHASE);
+	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
+		server_cmd("sv_restart 1");
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[practice] drill %s kind %s spots %d spawns %d lineups %d bots %d", g_DrillId, KIND_WORD[g_KindNow], g_NSpots, g_NSpawns, g_NLineups, bot_count());
+	for (new id = 1; id <= 32; id++)
+		if (is_user_connected(id) && !is_user_bot(id))
+		{
+			player_defaults(id);
+			g_MenuSaid[id] = false;
+			g_HintDue[id] = true;
+		}
+	g_Applied = 1;
+	reset_all();
+}
+
+/* the drill's cvars on top again, for gamemodes after it puts the mode's cfg and the saved settings back
+   (task_reapply_saved, 4 s into the map: the saved bot count and practice.cfg's endless rounds and 9-minute
+   round time land over a retake or execute drill; callfunc "prac_cfg_again" in gm_practice.amxx) */
+public prac_cfg_again()
+{
+	if (!g_Applied || !get_pcvar_num(g_pOn))
+		return;
+	drill_cvars(false);
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[practice] drill cvars back on top: bot_quota %d mp_round_infinite %d", get_cvar_num("bot_quota"), get_cvar_num("mp_round_infinite"));
+}
+
+/* the drill's cvars (the game's: bots, rounds, money; the brain's practice and plan switches) */
+stock drill_cvars(bool:first)
+{
+	if (brain_has())
+		set_cvar_num("bot_ls_practice", 1);
 	/* the brain draws grenade paths in practice; gamemodes' own trail would double them */
 	if (get_cvar_pointer("gm_nadetrail"))
 		set_cvar_num("gm_nadetrail", 0);
@@ -808,16 +870,18 @@ apply_drill()
 		set_cvar_string("bot_quota_mode", "normal");
 
 	new rounds = g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE;
+	new bots = bot_count();
 	if (get_cvar_pointer("mp_round_infinite"))
 		set_cvar_num("mp_round_infinite", rounds ? 0 : 1);
 	if (get_cvar_pointer("bot_deathmatch"))
 		set_cvar_num("bot_deathmatch", g_KindNow == DK_DM ? 1 : 0);
 	if (rounds)
 	{
-		set_cvar_num("mp_freezetime", g_KindNow == DK_RETAKE ? 2 : 6);
+		set_cvar_num("mp_freezetime", g_KindNow == DK_RETAKE ? 2 : 4);
 		set_cvar_float("mp_roundtime", g_KindNow == DK_RETAKE ? 1.0 : 1.75);
+		/* (also the beat from your death to the next attempt: human_died ends the round) */
 		if (get_cvar_pointer("mp_round_restart_delay"))
-			set_cvar_float("mp_round_restart_delay", g_KindNow == DK_RETAKE ? 2.0 : 3.0);
+			set_cvar_float("mp_round_restart_delay", ROUND_RESTART_SECS);
 		set_cvar_num("mp_c4timer", 35);
 	}
 	else
@@ -826,7 +890,6 @@ apply_drill()
 		set_cvar_float("mp_roundtime", 9.0);
 	}
 	/* bots: who, how many, which side */
-	new bots = bot_count();
 	set_cvar_string("bot_join_team", g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE || g_KindNow == DK_DM ? "any" : (g_RuHumansTeam == 2 ? "T" : "CT"));
 	set_cvar_string("humans_join_team", g_KindNow == DK_RETAKE ? "CT" : g_KindNow == DK_EXECUTE ? (g_PlanSide == 2 ? "CT" : "T") : (g_RuHumansTeam == 2 ? "CT" : "T"));
 	set_cvar_num("bot_quota", bots);
@@ -834,26 +897,22 @@ apply_drill()
 		set_cvar_num("bot_zombie", 0);
 	if (g_RuBotSkill >= 0.0)
 		set_cvar_num("bot_difficulty", clamp(floatround(g_RuBotSkill * 3.0), 0, 3));
-	g_RoundNo = 0;
-	route_build();
-	if (g_KindNow == DK_AIM && g_RuPhaseAim && g_RuPhaseDm)
-		set_task(float(g_RuPhaseAim), "task_phase_dm", TASK_PHASE);
 	/* executes: the plan file the app wrote (maps/<map>.practice.lsp: your plans with the drilled one,
 	   the sparring side's book), as a Career night points the brain at its own */
 	if (g_KindNow == DK_EXECUTE && get_cvar_pointer("bot_ls_plans_file"))
 	{
+		new cur[32];
+		get_cvar_string("bot_ls_plans_file", cur, charsmax(cur));
 		set_cvar_num("bot_ls_plans", 1);
-		set_cvar_string("bot_ls_plans_file", "practice");
-		ls_brain_now("ls_plan reload");
+		if (first || !equal(cur, "practice"))
+		{
+			set_cvar_string("bot_ls_plans_file", "practice");
+			ls_brain_now("ls_plan reload");
+		}
 	}
-	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
-		server_cmd("sv_restart 1");
-	if (get_pcvar_num(g_pDebug))
-		log_amx("[practice] drill %s kind %s spots %d spawns %d lineups %d bots %d", g_DrillId, KIND_WORD[g_KindNow], g_NSpots, g_NSpawns, g_NLineups, bots);
-	for (new id = 1; id <= 32; id++)
-		if (is_user_connected(id) && !is_user_bot(id))
-			player_defaults(id);
-	reset_all();
+	/* executes: the hint says the plan line with the way to your spot, gm_trail's own line would say it twice */
+	if (get_cvar_pointer("gm_trail_say"))
+		set_cvar_num("gm_trail_say", g_KindNow == DK_EXECUTE ? 0 : 1);
 }
 
 stock spots_of_team(team)
@@ -959,12 +1018,15 @@ public client_putinserver(id)
 		player_defaults(id);
 		if (!g_Person)
 			g_Person = id;
+		g_MenuSaid[id] = false;
+		g_HintDue[id] = true;
 	}
 	g_BotSpot[id] = -1;
 }
 
 public client_disconnected(id)
 {
+	remove_task(TASK_HINT + id);
 	if (g_SesStart[id])
 		save_session(id, true);
 	clear_stats(id);
@@ -1063,6 +1125,16 @@ stock human_spawned(id)
 		g_RouteStart = 0.0;
 	}
 	tool_sync(id);
+	/* grenades: back on your lineup's spot (a fall, a bot's flash on god off) */
+	if (g_BackToLineup[id] && g_KindNow == DK_GRENADES && g_Lineup[id] >= 0 && g_Lineup[id] < g_NLineups && brain_has())
+		ls_brain_now("ls_prac goto %d %d", id, g_LuId[g_Lineup[id]]);
+	g_BackToLineup[id] = false;
+	/* the drill's start line at their first spawn in it (retakes and executes: each round's) */
+	if (g_HintDue[id])
+	{
+		g_HintDue[id] = false;
+		hint_soon(id, g_KindNow == DK_EXECUTE ? 1.5 : 1.0);
+	}
 }
 
 stock pick_spawn(team, site)
@@ -1356,6 +1428,7 @@ stock setup_spot_for(id)
 public ev_new_round()
 {
 	g_RoundAt = get_gametime();
+	g_RoundOver = 0;
 	/* (the map's breakables are put back and its doors closed as the round restarts: break them
 	   again and set the doors just after) */
 	doors_all(DS_SHUT);
@@ -1380,6 +1453,10 @@ public ev_new_round()
 			ls_brain_now("ls_plan force %s %s 1", g_PlanSide == 2 ? "ct" : "t", g_Plan);
 		}
 	}
+	/* each round is the drill from its start: where to go again (executes: once gm_trail has
+	   asked the brain for your part of the plan, about a second in) */
+	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
+		hint_all(g_KindNow == DK_EXECUTE ? 1.5 : 0.5);
 }
 
 stock pick_site()
@@ -1459,7 +1536,7 @@ stock execute_teams()
 	}
 }
 
-new Float:g_PlantAt, g_RoundDone;
+new Float:g_PlantAt, g_RoundDone, Float:g_EndAskedAt;
 
 public ev_round_start()
 {
@@ -1485,14 +1562,10 @@ public ev_round_start()
 			ls_brain_now("ls_prac plant %.1f %.1f %.1f", g_PlO[p][0], g_PlO[p][1], g_PlO[p][2]);
 			g_PlantAt = get_gametime();
 		}
-		new site[4];
-		copy(site, charsmax(site), g_SiteNow == 2 ? "B" : "A");
+		/* (the round's line is the hint at the new round: say_start) */
 		for (new id = 1; id <= 32; id++)
 			if (is_user_connected(id) && !is_user_bot(id))
-			{
-				client_print(id, print_chat, "%L", id, "PRAC_RETAKE_ROUND", g_RoundNo, site, g_StWon[id], g_StLost[id]);
 				act(id);
-			}
 	}
 }
 
@@ -1506,6 +1579,7 @@ stock plant_spot(site)
 
 public ev_round_end()
 {
+	g_RoundOver = 1;
 	if (g_KindNow == DK_EXECUTE)
 		set_task(0.3, "task_coach_line");
 	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
@@ -1604,6 +1678,9 @@ stock reset_all()
 	arrayset(g_SpotBot, 0, MAX_SPOTS);
 	if (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE)
 		return;
+	/* the drill from its start: where to go again (DM and aim go on, said only when they start) */
+	if (g_KindNow != DK_DM && g_KindNow != DK_AIM)
+		hint_all(1.0);
 	for (new id = 1; id <= 32; id++)
 	{
 		if (!is_user_connected(id) || is_user_hltv(id) || get_user_team(id) < 1 || get_user_team(id) > 2)
@@ -1737,6 +1814,9 @@ stock bool:visible_between(a, b)
 	return frac >= 0.99;
 }
 
+/* The person died: each drill's rule (the header's "Dying"). An attempt ends with a line saying how
+   far they got and the drill starts over from its start RESTART_SECS later; deathmatch, aim and
+   targets bring them back (deathmatch: dying is part of it), grenades back on their lineup. */
 stock human_died(id)
 {
 	switch (g_KindNow)
@@ -1744,6 +1824,11 @@ stock human_died(id)
 		case DK_PREFIRE:
 		{
 			new s = g_Step < g_RouteN ? g_Route[g_Step] : -1;
+			new cleared = min(g_Step, g_RouteN);
+			if (s >= 0 && g_SpName[s][0])
+				client_print(id, print_chat, "%L", id, "PRAC_DIED_PREFIRE", g_SpName[s], cleared, g_RouteN);
+			else
+				client_print(id, print_chat, "%L", id, "PRAC_DIED_PREFIRE_N", cleared, g_RouteN);
 			if (s >= 0)
 			{
 				g_SpDeaths[id][s]++;
@@ -1755,15 +1840,220 @@ stock human_died(id)
 					client_print(id, print_chat, "%L", id, "PRAC_PREFIRE_SKIP", g_SpName[s][0] ? g_SpName[s] : "-", g_RuSkipAfter);
 				}
 			}
-			set_task(1.0, "task_reset_route", TASK_RESET);
+			remove_task(TASK_RESET);
+			set_task(RESTART_SECS, "task_reset_route", TASK_RESET);
 		}
-		case DK_AIM, DK_DM, DK_GRENADES, DK_CUSTOM:
-			respawn_soon(id, g_KindNow == DK_DM ? 1.5 : 1.0);
+		case DK_RETAKE, DK_EXECUTE:
+			round_death(id);
+		case DK_DM:
+			respawn_soon(id, 1.5);
+		case DK_CUSTOM:
+		{
+			/* your own drill: reset=death starts it over, the others bring you back */
+			if (g_RuReset == RS_DEATH)
+			{
+				client_print(id, print_chat, "%L", id, "PRAC_DIED_RESET");
+				remove_task(TASK_RESET);
+				set_task(RESTART_SECS, "task_reset_route", TASK_RESET);
+			}
+			else
+				respawn_soon(id, 1.0);
+		}
+		case DK_AIM, DK_GRENADES, DK_TARGETS:
+		{
+			if (g_KindNow == DK_TARGETS)
+				targets_stop(id, true);
+			g_BackToLineup[id] = g_KindNow == DK_GRENADES;
+			respawn_soon(id, 1.0);
+		}
 	}
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[practice] died: %s, %s", KIND_WORD[g_KindNow], g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE ? "round ends" : g_KindNow == DK_PREFIRE || (g_KindNow == DK_CUSTOM && g_RuReset == RS_DEATH) ? "restart" : "respawn");
 }
 
 public task_reset_route()
 	reset_all();
+
+/* retakes and executes: dying ends the round for the side (unless another person on it is still up),
+   counted lost, and the next round is the drill from its start after mp_round_restart_delay */
+stock round_death(id)
+{
+	if (g_RoundDone)
+		return;
+	new side = get_user_team(id);
+	for (new o = 1; o <= 32; o++)
+		if (o != id && is_user_alive(o) && !is_user_bot(o) && get_user_team(o) == side)
+			return;
+	g_RoundDone = 1;
+	new Float:left = 35.0 - (get_gametime() - g_PlantAt);
+	for (new h = 1; h <= 32; h++)
+	{
+		if (!is_user_connected(h) || is_user_bot(h) || get_user_team(h) < 1 || get_user_team(h) > 2)
+			continue;
+		new mine = get_user_team(h);
+		g_StRounds[h]++;
+		g_StSteps[h]++;
+		if (mine == side)
+		{
+			g_StLost[h]++;
+			if (g_KindNow == DK_RETAKE && mine == 2 && left > 3.0)
+				ArrayPushCell(g_LostLeft[h], floatround(left));
+		}
+		else
+			g_StWon[h]++;
+		act(h);
+		if (g_KindNow == DK_RETAKE)
+			client_print(h, print_chat, "%L", h, "PRAC_DIED_RETAKE", g_RoundNo, g_StWon[h], g_StLost[h]);
+		else
+		{
+			new plan[48], part[48], place[48];
+			if (trail_of(h, plan, charsmax(plan), part, charsmax(part), place, charsmax(place)) == 1 && part[0] && place[0])
+				client_print(h, print_chat, "%L", h, "PRAC_DIED_EXEC", part, place);
+			else
+				client_print(h, print_chat, "%L", h, "PRAC_DIED_EXEC_N");
+		}
+	}
+	/* (out of the death message first) */
+	remove_task(TASK_ROUNDEND);
+	set_task(0.1, "task_end_round", TASK_ROUNDEND + (side == 2 ? 1 : 2));
+}
+
+/* the round over for the side that lost its person: ReGameDLL's endround (the restart after
+   mp_round_restart_delay); a restart if the round didn't end (no endround) */
+public task_end_round(tid)
+{
+	new winner = tid - TASK_ROUNDEND;
+	/* (the game ended it already: their side was all dead, the bomb went) */
+	if (g_RoundOver)
+		return;
+	if (get_cvar_pointer("mp_round_infinite"))
+		server_cmd("endround %s", winner == 1 ? "T" : "CT");
+	else
+		server_cmd("sv_restartround 1");
+	remove_task(TASK_ENDCHECK);
+	set_task(ROUND_RESTART_SECS + 2.0, "task_end_check", TASK_ENDCHECK);
+	g_EndAskedAt = get_gametime();
+}
+
+public task_end_check()
+{
+	if (g_RoundAt < g_EndAskedAt && (g_KindNow == DK_RETAKE || g_KindNow == DK_EXECUTE))
+	{
+		log_amx("[practice] the round didn't end after the person died: restarting it");
+		server_cmd("sv_restartround 1");
+	}
+}
+
+/* gm_trail's answer for a person (-1 trail off for them, 0 nothing yet, 1 plan, part, place) */
+stock trail_of(id, plan[], plen, part[], partlen, place[], placelen)
+{
+	plan[0] = part[0] = place[0] = 0;
+	if (!g_TrailOk)
+		return 0;
+	return trail_info(id, plan, plen, part, partlen, place, placelen);
+}
+
+/* ---- where to go: the drill's start line, at its start and after every restart ---- */
+
+stock hint_soon(id, Float:secs)
+{
+	g_HintTries[id] = 0;
+	remove_task(TASK_HINT + id);
+	set_task(secs, "task_hint", TASK_HINT + id);
+}
+
+stock hint_all(Float:secs)
+{
+	for (new id = 1; id <= 32; id++)
+		if (is_user_connected(id) && !is_user_bot(id) && get_user_team(id) >= 1 && get_user_team(id) <= 2)
+			hint_soon(id, secs);
+}
+
+public task_hint(tid)
+{
+	new id = tid - TASK_HINT;
+	if (!is_user_connected(id) || is_user_bot(id) || !get_pcvar_num(g_pOn))
+		return;
+	/* executes: your part of the plan comes from gm_trail once the brain has answered for you (the plan
+	   is picked as the round goes live): waited for up to 6 s, then said without it */
+	if (g_KindNow == DK_EXECUTE && g_HintTries[id] < 12)
+	{
+		new plan[48], part[48], place[48];
+		if (trail_of(id, plan, charsmax(plan), part, charsmax(part), place, charsmax(place)) == 0 && g_TrailOk)
+		{
+			g_HintTries[id]++;
+			set_task(0.5, "task_hint", TASK_HINT + id);
+			return;
+		}
+	}
+	say_start(id);
+	if (!g_MenuSaid[id])
+	{
+		g_MenuSaid[id] = true;
+		client_print(id, print_chat, "%L", id, "PRAC_START_MENU");
+	}
+}
+
+stock say_start(id)
+{
+	new name[64];
+	copy(name, charsmax(name), g_DrillName[0] ? g_DrillName : KIND_WORD[g_KindNow]);
+	switch (g_KindNow)
+	{
+		case DK_GRENADES:
+		{
+			if (g_Tools & T_FLASH)
+				client_print(id, print_chat, "%L", id, "PRAC_START_FLASH");
+			else
+				client_print(id, print_chat, "%L", id, g_NLineups ? "PRAC_START_GRENADES" : "PRAC_START_GRENADES_NONE");
+		}
+		case DK_AIM:
+		{
+			if (g_RuPhaseAim && g_RuPhaseDm)
+				client_print(id, print_chat, "%L", id, "PRAC_START_WARMUP", g_RuPhaseAim / 60, g_RuPhaseDm / 60);
+			else
+				client_print(id, print_chat, "%L", id, "PRAC_START_AIM");
+		}
+		case DK_DM:
+			client_print(id, print_chat, "%L", id, "PRAC_START_DM");
+		case DK_TARGETS:
+			client_print(id, print_chat, "%L", id, "PRAC_START_TARGETS");
+		case DK_PREFIRE:
+		{
+			new a = g_RouteN ? g_Route[0] : -1, z = g_RouteN ? g_Route[g_RouteN - 1] : -1;
+			if (a >= 0 && z >= 0 && a != z && g_SpName[a][0] && g_SpName[z][0])
+				client_print(id, print_chat, "%L", id, "PRAC_START_PREFIRE", name, g_RouteN, g_SpName[a], g_SpName[z]);
+			else
+				client_print(id, print_chat, "%L", id, "PRAC_START_PREFIRE_N", name, g_RouteN);
+		}
+		case DK_RETAKE:
+		{
+			new site[4];
+			copy(site, charsmax(site), g_SiteNow == 2 ? "B" : "A");
+			client_print(id, print_chat, "%L", id, get_user_team(id) == 1 ? "PRAC_START_RETAKE_T" : "PRAC_START_RETAKE", g_RoundNo, site, site);
+		}
+		case DK_EXECUTE:
+		{
+			new plan[48], part[48], place[48], side[4];
+			copy(side, charsmax(side), g_PlanSide == 2 ? "CT" : "T");
+			new t = trail_of(id, plan, charsmax(plan), part, charsmax(part), place, charsmax(place));
+			if (!plan[0])
+				copy(plan, charsmax(plan), g_Plan[0] ? g_Plan : name);
+			if (t < 0)
+				client_print(id, print_chat, "%L", id, "PRAC_START_EXEC_NOTRAIL", plan, side);
+			else if (part[0] && place[0])
+				client_print(id, print_chat, "%L", id, "PRAC_START_EXEC", plan, side, part, place);
+			else if (part[0])
+				client_print(id, print_chat, "%L", id, "PRAC_START_EXEC_PART", plan, side, part);
+			else if (place[0])
+				client_print(id, print_chat, "%L", id, "PRAC_START_EXEC_PLACE", plan, side, place);
+			else
+				client_print(id, print_chat, "%L", id, "PRAC_START_EXEC_NOPART", plan, side);
+		}
+		case DK_CUSTOM:
+			client_print(id, print_chat, "%L", id, "PRAC_START_CUSTOM", name);
+	}
+}
 
 stock bot_died(id, killer)
 {
@@ -3212,7 +3502,27 @@ public task_hud()
 						g_ChallengeAt ? get_systime() - g_ChallengeAt : 0);
 			}
 			case DK_RETAKE:
-				formatex(line, charsmax(line), "%L", id, "PRAC_HUD_RETAKE", g_SiteNow == 2 ? "B" : "A", g_RuCt, g_RuT, g_RoundNo, g_StWon[id], g_StLost[id]);
+			{
+				new site[4];
+				copy(site, charsmax(site), g_SiteNow == 2 ? "B" : "A");
+				formatex(line, charsmax(line), "%L^n%L", id, "PRAC_HUD_RETAKE", site, g_RuCt, g_RuT, g_RoundNo, g_StWon[id], g_StLost[id],
+					id, get_user_team(id) == 1 ? "PRAC_HUD_RETAKE_HOLD" : "PRAC_HUD_RETAKE_GO", site);
+			}
+			case DK_EXECUTE:
+			{
+				/* your part of the plan and where it is (gm_trail draws the way there on the floor) */
+				new plan[48], part[48], place[48], side[4];
+				copy(side, charsmax(side), g_PlanSide == 2 ? "CT" : "T");
+				new t = trail_of(id, plan, charsmax(plan), part, charsmax(part), place, charsmax(place));
+				if (!plan[0])
+					copy(plan, charsmax(plan), g_Plan[0] ? g_Plan : g_DrillName);
+				if (t == 1 && part[0] && place[0])
+					formatex(line, charsmax(line), "%L", id, "PRAC_HUD_EXEC", plan, side, part, place, g_RoundNo, g_StWon[id], g_StLost[id]);
+				else if (t == 1 && place[0])
+					formatex(line, charsmax(line), "%L", id, "PRAC_HUD_EXEC_PLACE", plan, side, place, g_RoundNo, g_StWon[id], g_StLost[id]);
+				else
+					formatex(line, charsmax(line), "%L", id, t < 0 ? "PRAC_HUD_EXEC_NOTRAIL" : "PRAC_HUD_EXEC_NOPART", plan, side, g_RoundNo, g_StWon[id], g_StLost[id]);
+			}
 		}
 		if (line[0])
 		{
