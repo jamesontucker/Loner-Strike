@@ -70,6 +70,11 @@ new const SECONDARY[][][] =
 	{ "weapon_p228",      "P228" }
 }
 
+// Which guns the menu (and the bots) can have: configs/gamemodes/dm_guns.ini, [ak47] ON = 1 for each (the
+// Rules page's Guns table; classic CSDM's csdm.cfg [weapons]). Read at map start; a gun it doesn't name is on
+new bool:g_PrimOn[sizeof PRIMARY] = { true, ... }
+new bool:g_SecOn[sizeof SECONDARY] = { true, ... }
+
 // gmdm_guns: 0 everything, 1 rifles, 2 SMGs & shotguns, 3 snipers, 4 pistols only
 enum { GUNS_ALL, GUNS_RIFLES, GUNS_SMGS, GUNS_SNIPERS, GUNS_PISTOLS }
 new const PRIMARY_KIND[] = { 1, 1, 3, 1, 1, 1, 1, 3, 2, 2, 2, 2, 2, 1 }
@@ -143,6 +148,7 @@ public plugin_init()
 	g_pArmor   = register_cvar("gmdm_armor", "2")
 	g_pFlash   = register_cvar("gmdm_flash", "0")
 	g_pSmoke   = register_cvar("gmdm_smoke", "0")
+	load_guns()
 	g_pFreeForAll = get_cvar_pointer("mp_freeforall")
 
 	RegisterHam(Ham_Spawn, "player", "fw_player_spawn", 1)
@@ -459,8 +465,11 @@ public task_equip(taskid)
 		// knife and pistol while the menu is open
 		strip_user_weapons(id)
 		give_item(id, "weapon_knife")
-		give_item(id, SECONDARY[0][0])
-		cs_set_user_bpammo(id, CSW_DEAGLE, MAXBP[CSW_DEAGLE])
+		new p = pistol_or_first(0)
+		give_item(id, SECONDARY[p][0])
+		new w = get_weaponid(SECONDARY[p][0])
+		if (w)
+			cs_set_user_bpammo(id, w, MAXBP[w])
 		show_primary_menu(id)
 	}
 }
@@ -472,8 +481,56 @@ guns_kind()
 
 bool:primary_allowed(i)
 {
+	if (!g_PrimOn[i])
+		return false
 	new kind = guns_kind()
 	return kind == GUNS_ALL || PRIMARY_KIND[i] == kind
+}
+
+// a pistol that's on: this one, else the first one on (all of them off: as if all were on)
+pistol_or_first(i)
+{
+	if (0 <= i < sizeof SECONDARY && g_SecOn[i])
+		return i
+	for (new k = 0; k < sizeof SECONDARY; k++)
+		if (g_SecOn[k])
+			return k
+	return clamp(i, 0, sizeof SECONDARY - 1)
+}
+
+// dm_guns.ini: "[ak47]" then "ON = 0|1"
+load_guns()
+{
+	new path[192], line[96], name[32], key[16], val[16], cur[32]
+	get_configsdir(path, charsmax(path))
+	add(path, charsmax(path), "/gamemodes/dm_guns.ini")
+	new f = fopen(path, "rt")
+	if (!f)
+		return
+	while (fgets(f, line, charsmax(line)))
+	{
+		replace_all(line, charsmax(line), "^r", "")
+		trim(line)
+		if (!line[0] || line[0] == ';')
+			continue
+		if (line[0] == '[')
+		{
+			copyc(cur, charsmax(cur), line[1], ']')
+			continue
+		}
+		strtok2(line, key, charsmax(key), val, charsmax(val), '=', TRIM_FULL)
+		if (!cur[0] || !equali(key, "ON"))
+			continue
+		new bool:on = str_to_num(val) != 0
+		formatex(name, charsmax(name), "weapon_%s", cur)
+		for (new i = 0; i < sizeof PRIMARY; i++)
+			if (equali(PRIMARY[i][0], name))
+				g_PrimOn[i] = on
+		for (new i = 0; i < sizeof SECONDARY; i++)
+			if (equali(SECONDARY[i][0], name))
+				g_SecOn[i] = on
+	}
+	fclose(f)
 }
 
 // A bot's gun this life: like a person, mostly the one it always picks (from its name, so a
@@ -516,7 +573,7 @@ bot_primary(id)
 // Its pistol: the same one every life (Deagle or USP, from its name)
 bot_secondary(id)
 {
-	return (name_hash(id) / 13) % 3 == 0 ? 1 : 0
+	return pistol_or_first((name_hash(id) / 13) % 3 == 0 ? 1 : 0)
 }
 
 name_hash(id)
@@ -610,7 +667,7 @@ give_loadout(id, primary, secondary)
 		default: cs_set_user_armor(id, 100, CS_ARMOR_VESTHELM)
 	}
 	if (secondary >= 0)
-		give_full(id, SECONDARY[secondary][0])
+		give_full(id, SECONDARY[pistol_or_first(secondary)][0])
 	if (primary >= 0)
 		give_full(id, PRIMARY[primary][0])
 	if (get_pcvar_num(g_pGrenade))
@@ -720,6 +777,8 @@ show_secondary_menu(id)
 	new info[4]
 	for (new i = 0; i < sizeof SECONDARY; i++)
 	{
+		if (!g_SecOn[i] && pistol_or_first(i) != i)
+			continue
 		num_to_str(i, info, charsmax(info))
 		menu_additem(menu, SECONDARY[i][1], info)
 	}
