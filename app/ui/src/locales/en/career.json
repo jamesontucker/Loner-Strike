@@ -1370,7 +1370,7 @@
     "thursday": "Thursday",
     "headA": "{{day}} is a",
     "scrim": "scrim",
-    "scrimTerm": "A practice match against another clan. Nothing on the table, but both sides learn.",
+    "scrimTerm": "Practice against another clan. Not in the table; it trains your plans and moves form, morale and your scrim reputation.",
     "headB": "night.",
     "step1": "book an opponent below or pick a sparring team,",
     "step2": "for a dry run or a sparring team, tick the plans to drill;",
@@ -3162,7 +3162,7 @@
   "glossary": {
     "scrim": {
       "word": "scrim",
-      "text": "Scrim: a practice match against another clan. It doesn't count in the league."
+      "text": "Scrim: practice against another clan. Not in the table; it trains your plans and moves form, morale and your scrim reputation."
     },
     "lo3": {
       "word": "lo3",
@@ -5124,7 +5124,7 @@
     "nextUp": "Next up · {{day}}",
     "restNight": "A rest night",
     "matchLine": "a league match: it counts for the table",
-    "scrimLine": "a scrim: practice that counts a little",
+    "scrimLine": "a scrim: not in the table, it trains your plans",
     "playoffLine": "a playoff: win and you go on, lose and the season is over",
     "worldsGo": "You're in the World Finals: go to the LAN (${{cost}} from the fund for the trip and the entry) or stay home. It can't be undone.",
     "worldsVeto": "Your map veto for the World Finals semifinal is waiting.",
