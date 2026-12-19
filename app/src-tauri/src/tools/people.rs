@@ -1107,6 +1107,9 @@ fn hobby_mix(x: u32) -> u32 {
     x ^ (x >> 16)
 }
 
+/// gm_people's HOBBY_KEEP_ID: the tickets for keeping the bot's own hobby ("KEEP")
+const HOBBY_KEEP_ID: i32 = 1262830928;
+
 fn hobby_ticket(seed: i32, slot: i32, idh: i32, j: i32) -> i32 {
     let x = hobby_mix((seed ^ idh) as u32 ^ ((slot + 1) as u32).wrapping_mul(0x27D4_EB2F));
     (hobby_mix(x ^ (j as u32).wrapping_mul(0x9E37_79B1)) & 0x7FFF_FFFF) as i32
@@ -1151,20 +1154,22 @@ impl HobbyTable {
         if total <= 0 {
             return 0;
         }
-        if extra > 0 && hobby_hash(seed, 0x6B1D2E31 + slot) * total < extra * 65536 {
-            // (which extra one: each holds as many tickets as its extra weight, the lowest ticket wins, so an
-            // edit only moves bots to or from the hobby it changed)
-            let mut best: Option<(i32, usize)> = None;
+        if extra > 0 {
+            // (one draw of tickets: the bot's own hobby holds as many as all the rest of the weight, each extra
+            // hobby as many as its extra weight; the lowest wins, so an edit only moves draws to or from the hobby
+            // it changed)
+            let mut low = (0..total - extra).map(|j| hobby_ticket(seed, slot, HOBBY_KEEP_ID, j)).min().unwrap_or(i32::MAX);
+            let mut best = None;
             for i in 0..n {
                 for j in 0..self.extra_of(i) {
                     let t = hobby_ticket(seed, slot, self.idh[i], j);
-                    match best {
-                        Some((low, _)) if t >= low => {}
-                        _ => best = Some((t, i)),
+                    if t < low {
+                        low = t;
+                        best = Some(i);
                     }
                 }
             }
-            if let Some((_, i)) = best {
+            if let Some(i) = best {
                 return i;
             }
         }

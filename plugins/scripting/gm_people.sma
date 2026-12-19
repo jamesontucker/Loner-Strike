@@ -118,6 +118,7 @@ new g_HobbyBuiltin[HOBBY_SLOTS]      // its place among the built-in 16 (-1: one
 new g_HobbyOf[BUILTIN_COUNT]         // each built-in one's place in the list (-1: taken out)
 new g_HobbyBase                      // the usual "how common" (most of the built-in ones have it)
 new g_HobbyIdHash[HOBBY_SLOTS]       // each one's id as a number (its extra draw's tickets, hobby_ticket)
+#define HOBBY_KEEP_ID 1262830928     // the tickets for keeping the bot's own hobby ("KEEP")
 new bool:g_HobbyCustom               // the list came from a [hobbies] section
 #define MAX_VALUES  48
 
@@ -1130,9 +1131,10 @@ hobby_ticket(seed, slot, idh, j)
 // Loner-Strike's 16, all equally common, it's that one. Otherwise, and in the right shares:
 // the "extra" (the host's own hobbies, 2.0's, and how much more common than usual some are) takes
 // some bots, the same ones as more is added; a built-in one less common than usual, or taken out,
-// lets some of its bots go to the others. Everyone else keeps theirs. Which extra one: each holds
-// as many tickets as its extra weight, each a number from the name and the hobby's id, and the
-// lowest wins (in the right shares, and a host's edit only moves bots to or from what it changed).
+// lets some of its bots go to the others. Everyone else keeps theirs. Extra or not, and which: one
+// draw of tickets, each a number from the name and the hobby's id; the bot's own hobby holds as
+// many as the rest of the weight, each extra one as many as its extra weight, the lowest wins (in
+// the right shares, and a host's edit only moves bots to or from what it changed).
 hobby_from(seed, anchor, slot)
 {
 	new total, extra
@@ -1143,16 +1145,21 @@ hobby_from(seed, anchor, slot)
 	}
 	if (total <= 0)
 		return 0
-	if (extra > 0 && hobby_hash(seed, 0x6B1D2E31 + slot) * total < extra * 65536)
+	if (extra > 0)
 	{
-		new best = -1, low
+		// (one draw of tickets: the bot's own hobby holds as many as all the rest of the weight, each extra
+		// hobby as many as its extra weight; the lowest wins. In the shares the weights say, and an edit only
+		// moves draws to or from the hobby it changed)
+		new best = -1, low = 0x7FFFFFFF
+		for (new j = 0; j < total - extra; j++)
+			low = min(low, hobby_ticket(seed, slot, HOBBY_KEEP_ID, j))
 		for (new i = 0; i < g_HobbyCount; i++)
 		{
 			new w = g_HobbyBuiltin[i] < 0 ? g_HobbyWeight[i] : max(g_HobbyWeight[i] - g_HobbyBase, 0)
 			for (new j = 0; j < w; j++)
 			{
 				new t = hobby_ticket(seed, slot, g_HobbyIdHash[i], j)
-				if (best < 0 || t < low)
+				if (t < low)
 				{
 					best = i
 					low = t
