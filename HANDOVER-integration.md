@@ -5,7 +5,8 @@ Version shipping as 2.0.0 (do not rename branches/builds yet).
 
 ## Queued for install 4: brain line **r12** = ls-120r11b 710a4dc6 + ls-120zehuman (head 52559279 for now: ZE human rear guard bot_ls_ze_cover 2,
 bot_ls_ze_guard 0.2; zombies crouch into fire bot_ls_zp_duck 1; glacial at 320 humans out 12/16 rounds, was 4/17; dustwood platform fix to come on the
-same branch, new head from the coordinator) + ls-120modecvars (mp_ls_buy_armor, mp_ls_*_carry; hash to come). Windows + Linux builds and the brain
+same branch, new head from the coordinator) + ls-120modecvars **c7f35d29** (off r11b; mp_ls_buy_armor, mp_ls_he/flash/smoke_carry; its builds mp.dll 7acc6595c176, cs.so 1e4bcf0a042d; the old
+text buy menu, autobuy and rebuy go through the same HasRestrictItem path, not tested end to end: a real-client check on the owner list). Windows + Linux builds and the brain
 gates; app side modes-settings-120 (gm_ze, gm_laststand, gamemodes MODE_GAME_CVARS).
 ## Queued for install 4: overlay-audit-120 **34c9de30e** (off feat14): overlay key on joined and co-op servers (a secret console line), Join launches
 like Play, focus back before hide, Esc / Alt+F4 / click / Alt-Tab close it, stale F9 requests dropped, the F9 hint for new players, both security fixes
