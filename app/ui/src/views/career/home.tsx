@@ -59,7 +59,6 @@ export function useGuide(view: View) {
   // (brought back from Career settings › Help: it runs again on its Next buttons alone)
   const again = read(AGAIN).includes(c.id);
   const flag = (step: string) => read(DONE).includes(`${c.id}:${step}`);
-  const seen = (tab: string) => read(SEEN).includes(`${c.id}:${tab}`);
   // (the career's first week behind it: its first match played, or a season before this one;
   // career/calendar.rs first_week_done. A new season's calendar has nothing played yet, so the
   // nights alone would bring the guide back every season)
@@ -69,11 +68,13 @@ export function useGuide(view: View) {
   const signing = !!view.tryouts && !view.tryouts.ready;
   const steps: GuideStep[] = [
     { id: "team", page: signing ? "tryouts" : "team", done: !signing && flag("team"), signing },
-    // (nobody waiting there yet: the step says so, and a look round does it)
-    { id: "locker", page: "locker", done: flag("locker") || (seen("locker") && !oldWaiting(c)), quiet: !oldWaiting(c) },
+    // (nobody waiting there yet: the step says so; done on its Next, not on arriving, so its words
+    // are read; F-03)
+    { id: "locker", page: "locker", done: flag("locker"), quiet: !oldWaiting(c) },
     { id: "ready", page: "practice", done: flag("ready") || played },
     { id: "play", page: "night", done: flag("play") || played },
-    { id: "result", page: "result", done: flag("result") || (played && seen("result")) },
+    // (done on its Next: the result opens by itself when it comes in, and that isn't reading it; F-04)
+    { id: "result", page: "result", done: flag("result") },
     { id: "match", page: "scouting", done: again ? flag("match") : past },
   ];
   // (a step done stays done: a later one done means every one before it is, and new questions
@@ -83,7 +84,15 @@ export function useGuide(view: View) {
   useEffect(() => {
     if (kept.length) write(DONE, [...read(DONE), ...kept.filter((k) => !read(DONE).includes(k))]);
   }, [kept.join(",")]); // eslint-disable-line react-hooks/exhaustive-deps
-  const at = steps.findIndex((x) => !x.done);
+  let at = steps.findIndex((x) => !x.done);
+  // (after a night, people waiting in the Locker room block the next one: answering them is the
+  // step now, the steps after it not locked again; F-01, F-05)
+  // (after the result's read: the result comes first, then the answers)
+  const resultAt = steps.findIndex((x) => x.id === "result");
+  if (played && oldWaiting(c) && (at < 0 || at > resultAt)) {
+    steps[1] = { ...steps[1], done: false, quiet: false };
+    at = 1;
+  }
   // (once a career: its first week, until its first match night is played)
   const active = !off && at >= 0 && (again || !past);
   return {
@@ -123,7 +132,9 @@ export function GuideBar({ view, tab, openTab }: Pick<TabProps, "view" | "openTa
   const g = useGuide(view);
   if (!g.active || !g.cur) return null;
   const cur = g.cur;
-  const here = tab === cur.page || (cur.id === "ready" && (tab === "scouting" || tab === "practice"));
+  // (Get ready's steps are all "here" for the ready and match steps: its words, no button that
+  // skips a step; F-06)
+  const here = tab === cur.page || ((cur.id === "ready" || cur.id === "match") && READY.includes(tab));
   const home = tab === "week";
   const skip = async () => {
     if (await ask(t("guide.skipAsk"), { ok: t("guide.skip") })) g.skip();
