@@ -92,6 +92,14 @@ new bool:g_Career
 #define LSC_MAXP      16
 #define LSC_MAXR      48
 new bool:g_Lsc, g_LscId[48], g_LscKind[12], g_LscMax, bool:g_LscAll, bool:g_LscKnife, bool:g_LscOt
+// a person's own model on a side (career_match.ini "look=<name in the game>,<ct model>,<t model>"; you:
+// "lookyou=<ct>,<t>"; persona.rs): ahead of the clan's, set on every spawn. Precached here, so whoever
+// joins downloads them. A model that isn't there is the clan's (or the game's own), as before.
+#define LSC_LOOKS 16
+new g_LookName[LSC_LOOKS][32], g_LookModel[LSC_LOOKS][2][32], g_LookCount
+new g_LookYou[2][32]
+// a model we set on him (to put the game's own back on a side where he has none)
+new bool:g_LookSet[33]
 // (plans=1: the app wrote the night's two plan files, maps/<map>.career_a.lsp with the first clan on T
 // and career_b with it on CT; the brain is pointed at the right one whenever the sides change)
 new bool:g_LscPlans
@@ -313,6 +321,7 @@ public plugin_init()
 
 	register_srvcmd("gm_scrimreload", "srv_reload")
 	register_srvcmd("gm_scrimstatus", "srv_status")
+	register_srvcmd("lsc_looks", "srv_looks")
 	register_srvcmd("gm_scrim", "srv_scrim")
 
 	say_cmd("ready", "cmd_ready")
@@ -1905,6 +1914,7 @@ public client_disconnected(id, bool:drop, message[], maxlen)
 	g_Vote[id] = 0
 	// held money from a bot eco round: the next player in this slot starts clean
 	g_Held[id] = g_Cap[id] = 0
+	g_LookSet[id] = false
 	remove_task(id + TASK_RESPAWN)
 	remove_task(id + TASK_STRIP)
 }
@@ -2164,6 +2174,30 @@ public plugin_precache()
 			trim(id)
 			ours = equal(id, want) != 0
 		}
+		else if (ours && equal(line, "look=", 5) && g_LookCount < LSC_LOOKS)
+		{
+			new who[32], rest[80], ct[32], t[32]
+			strtok(line[5], who, charsmax(who), rest, charsmax(rest), ',')
+			strtok(rest, ct, charsmax(ct), t, charsmax(t), ',')
+			trim(who)
+			new bool:a = lsc_look_ready(ct), bool:b = lsc_look_ready(t)
+			if (who[0] && (a || b))
+			{
+				copy(g_LookName[g_LookCount], charsmax(g_LookName[]), who)
+				copy(g_LookModel[g_LookCount][0], charsmax(g_LookModel[][]), ct)
+				copy(g_LookModel[g_LookCount][1], charsmax(g_LookModel[][]), t)
+				g_LookCount++
+			}
+		}
+		else if (ours && equal(line, "lookyou=", 8))
+		{
+			new ct[32], t[32]
+			strtok(line[8], ct, charsmax(ct), t, charsmax(t), ',')
+			lsc_look_ready(ct)
+			lsc_look_ready(t)
+			copy(g_LookYou[0], charsmax(g_LookYou[]), ct)
+			copy(g_LookYou[1], charsmax(g_LookYou[]), t)
+		}
 		else if (equal(line, "models", 6) && (line[6] == '0' || line[6] == '1') && line[7] == '=')
 		{
 			new c = line[6] - '0', ct[32], t[32]
@@ -2195,6 +2229,28 @@ public plugin_precache()
 		}
 }
 
+// A person's own model from a look line, made ready: precached (and its texture file, so a joining player
+// downloads both) when it's a plain name that's there; "" in place when it isn't. True when there's one.
+bool:lsc_look_ready(m[])
+{
+	trim(m)
+	if (!m[0])
+		return false
+	new path[96]
+	formatex(path, charsmax(path), "models/player/%s/%s.mdl", m, m)
+	if (!lsc_model_ok(m) || !file_exists(path))
+	{
+		log_amx("[Match] Career night: no %s, the clan's model instead", path)
+		m[0] = 0
+		return false
+	}
+	precache_model(path)
+	formatex(path, charsmax(path), "models/player/%s/%sT.mdl", m, m)
+	if (file_exists(path))
+		precache_generic(path)
+	return true
+}
+
 bool:lsc_model_ok(const m[])
 {
 	for (new i = 0; m[i]; i++)
@@ -2208,10 +2264,62 @@ lsc_set_model(id)
 	new CsTeams:team = cs_get_user_team(id)
 	if (team != CS_TEAM_CT && team != CS_TEAM_T)
 		return
-	new m[32]
-	copy(m, charsmax(m), g_LscModel[lsc_team_of(id)][team == CS_TEAM_CT ? 0 : 1])
+	new side = team == CS_TEAM_CT ? 0 : 1, m[32]
+	lsc_own_look(id, side, m, charsmax(m))
+	if (!m[0])
+		copy(m, charsmax(m), g_LscModel[lsc_team_of(id)][side])
 	if (m[0])
+	{
 		cs_set_user_model(id, m)
+		g_LookSet[id] = true
+	}
+	// (his own model on the other side, none on this one: the game's own again)
+	else if (g_LookSet[id])
+	{
+		cs_reset_user_model(id)
+		g_LookSet[id] = false
+	}
+}
+
+// A player's own model on a side ("" none): a bot by his name in the game; you (the person: on a co-op
+// night the host, else whoever plays who isn't a bot)
+lsc_own_look(id, side, m[], len)
+{
+	m[0] = 0
+	if (is_user_bot(id))
+	{
+		new name[32]
+		get_user_name(id, name, charsmax(name))
+		for (new i = 0; i < g_LookCount; i++)
+			if (equal(g_LookName[i], name))
+			{
+				copy(m, len, g_LookModel[i][side])
+				return
+			}
+		return
+	}
+	if (g_LookYou[side][0] && (g_LscCoop ? lsc_pid(0) == id : !is_user_hltv(id)))
+		copy(m, len, g_LookYou[side])
+}
+
+// lsc_looks (server console): who wears what now, for checks: "<name> <CT|T> <model> (own|clan|game)"
+public srv_looks()
+{
+	server_print("[Match] Career looks: %d of their own, you %s,%s", g_LookCount, g_LookYou[0], g_LookYou[1])
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!is_user_connected(id))
+			continue
+		new CsTeams:team = cs_get_user_team(id)
+		if (team != CS_TEAM_CT && team != CS_TEAM_T)
+			continue
+		new name[32], model[32], own[32], side = team == CS_TEAM_CT ? 0 : 1
+		get_user_name(id, name, charsmax(name))
+		cs_get_user_model(id, model, charsmax(model))
+		lsc_own_look(id, side, own, charsmax(own))
+		server_print("[Match] %s %s %s (%s)", name, side ? "T" : "CT", model, own[0] && equal(own, model) ? "own" : g_LscModel[lsc_team_of(id)][side][0] && equal(g_LscModel[lsc_team_of(id)][side], model) ? "clan" : "game")
+	}
+	return PLUGIN_HANDLED
 }
 
 // career_match.ini, when the app started this game for it (+localinfo ls_career <id>):
