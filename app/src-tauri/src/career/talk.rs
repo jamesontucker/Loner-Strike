@@ -113,8 +113,10 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
             human: "you".into(),
             history: history.iter().rev().take(6).rev().map(|h| plain_any(h, 120)).collect(),
             context: json!({"place": "the clan's IRC channel", "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
-            traits: plain(&format!("{} {}, {}, {} years old, plays {}", p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
-            relation: if p.clan == c.clan.id { "clanmate".into() } else { "rival".into() },
+            // (whose clan it is first, so it's never cut off: the person runs it, a teammate or a recruit only
+            // plays in it and never welcomes anyone to "my clan")
+            traits: plain(&format!("{}; {} {}, {}, {} years old, plays {}", whose_clan(c, p, person), p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
+            relation: relation(c, p),
             events,
             rude,
             lobby: "normal".into(),
@@ -123,6 +125,75 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
         }
         .tidy(),
     )
+}
+
+/// Whose clan it is, from `p`'s side, for the prompt: the person runs your clan ("you" the host; a co-op
+/// friend plays in it), a teammate or a recruit is only in it or trying out for it, another clan's player
+/// plays for theirs
+pub fn whose_clan(c: &Career, p: &super::save::Player, person: &str) -> String {
+    let clan = &c.clan.name;
+    let runs = if person == "you" { "which you run".to_string() } else { "your clan too".to_string() };
+    if p.clan == c.clan.id {
+        format!("a player in {clan}, {runs}; not its leader")
+    } else if p.clan == super::tryouts::TRIAL {
+        format!("trying out for {clan}, {runs}")
+    } else if p.clan.is_empty() {
+        format!("looking for a clan; you're in {clan}")
+    } else if p.clan == super::people::LEFT {
+        format!("used to play for {clan}")
+    } else {
+        format!("plays for {}", c.clan_name(&p.clan))
+    }
+}
+
+/// What the model wrote for `who`, as one of your clan's players or a recruit says it: the clan is yours, so
+/// "welcome to my clan" is "welcome to the clan" and "my server" is "our server" (another clan's player may
+/// run theirs: left as written). Whole words, any case
+pub fn own_words(c: &Career, who: &str, text: &str) -> String {
+    let Some(p) = c.player(who) else { return text.to_string() };
+    if p.clan != c.clan.id && p.clan != super::tryouts::TRIAL {
+        return text.to_string();
+    }
+    const SWAPS: &[(&str, &str)] = &[
+        ("welcome to my clan", "welcome to the clan"),
+        ("welcome to my team", "welcome to the team"),
+        ("welcome to my server", "welcome to the server"),
+        ("join my clan", "join the clan"),
+        ("my clan", "our clan"),
+        ("my server", "our server"),
+        ("my roster", "our roster"),
+        ("my lineup", "our lineup"),
+        ("my squad", "our squad"),
+    ];
+    let mut out = text.to_string();
+    for (from, to) in SWAPS {
+        let mut at = 0;
+        loop {
+            let low = out[at..].to_ascii_lowercase();
+            let Some(i) = low.find(from).map(|i| i + at) else { break };
+            let end = i + from.len();
+            let word = |ch: Option<char>| ch.is_some_and(|ch| ch.is_alphanumeric());
+            if word(out[..i].chars().next_back()) || word(out[end..].chars().next()) {
+                at = end;
+                continue;
+            }
+            out.replace_range(i..end, to);
+            at = i + to.len();
+        }
+    }
+    out
+}
+
+/// How they know you: your clan's players are clanmates, a recruit on trial or someone looking for a clan
+/// hasn't met you yet (not an old rival), another clan's player (or one who left yours) is a rival
+fn relation(c: &Career, p: &super::save::Player) -> String {
+    if p.clan == c.clan.id {
+        "clanmate".into()
+    } else if p.clan == super::tryouts::TRIAL || p.clan.is_empty() {
+        "stranger".into()
+    } else {
+        "rival".into()
+    }
 }
 
 /// The written replies (career.json talk.w.<kind>.<n>) and how many of each kind there are
@@ -266,6 +337,23 @@ mod tests {
         assert!(r.events.iter().any(|e| e.contains("paused")) && r.events.iter().any(|e| e.contains("likes you")));
         assert_eq!(r.history, ["<Leek> gg"]);
         assert!(request(&c, "nobody", "hi", &[], &[], false).is_none());
+        // whose clan it is: you run it; a teammate is only in it, a recruit trying out isn't an old rival
+        assert!(r.traits.starts_with(&format!("a player in {}, which you run; not its leader;", c.clan.name)), "{}", r.traits);
+        assert!(request_for(&c, "celery", "kev", "hi", &[], &[], false).unwrap().traits.contains("your clan too"));
+        let mut t = c.clone();
+        t.player_mut("celery").unwrap().clan = super::super::tryouts::TRIAL.into();
+        let r2 = request(&t, "celery", "hi", &[], &[], false).unwrap();
+        assert_eq!(r2.relation, "stranger");
+        assert!(r2.traits.starts_with(&format!("trying out for {}, which you run", c.clan.name)), "{}", r2.traits);
+        let other = c.others[0].id.clone();
+        t.player_mut("celery").unwrap().clan = other.clone();
+        let r3 = request(&t, "celery", "hi", &[], &[], false).unwrap();
+        assert_eq!(r3.relation, "rival");
+        // a teammate's or a recruit's words never claim the clan; another clan's player's may
+        assert_eq!(own_words(&c, "celery", "Welcome to my clan! my server, my rules"), "welcome to the clan! our server, my rules");
+        assert_eq!(own_words(&c, "celery", "the enemy clan is an academy clan"), "the enemy clan is an academy clan");
+        assert_eq!(own_words(&t, "celery", "welcome to my clan"), "welcome to my clan");
+        assert!(r3.traits.starts_with(&format!("plays for {}", c.clan_name(&other))), "{}", r3.traits);
         // what was said in the Locker room before, with how it went (lockermem.rs)
         let mut c = c;
         super::super::lockermem::from_typed(&mut c, "celery", "you", "ill hold b on inferno", None, None);

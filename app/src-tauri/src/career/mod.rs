@@ -2601,6 +2601,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
         };
         let how = match ai {
             Ok(text) => {
+                let text = talk::own_words(&c, &req.to, &text);
                 let _ = talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
                 lockermem::after_reply(&mut c, &req.to, "you", &req.text, &text);
                 "ai"

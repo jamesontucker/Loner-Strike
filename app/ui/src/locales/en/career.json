@@ -2521,7 +2521,8 @@
   },
   "people": {
     "title": "Players",
-    "note": "How many of the players the world makes are women: candidates, other clans, everyone not written into the story. Clan chat, AI Conversation and the texts follow it.",
+    "note": "How many of the players the world makes are women: candidates, other clans, everyone not written into the story. Clan chat, AI Conversation, the texts and their voices in the game follow it.",
+    "written": "Set for the whole career when it starts. The people written into the story keep who they are: Sauna Rush and Night Shift are men, and so are Basement Heroes' players except Celery.",
     "slider": "Men to women",
     "men": "Men",
     "women": "Women",
