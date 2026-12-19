@@ -314,6 +314,7 @@ new Float:g_FillerAt                 // last "?", "idk", "ya": they read as robo
 // What pick_line may put in a line ({place} {weapon} {carrier} {hs}); a line asking for one
 // that's empty isn't picked
 new g_CtxPlace[32], g_CtxWeapon[48], g_CtxCarrier[32], bool:g_CtxHs, g_CtxOther
+new g_RouteWord[33][48]              // where a person said they're going, as they said it ("cat"): [r_mygo]'s {place}
 // ... and for answers to questions: the bot's money, gun, health, enemies left, how long ago
 // something was seen, where it's going
 new g_CtxMoney[16], g_CtxGun[24], g_CtxHp[8], g_CtxLeft[8], g_CtxAgo[16], g_CtxSite[16]
@@ -8013,7 +8014,15 @@ resolve_state(section[], len, human, bot)
 {
 	new Float:now = get_gametime()
 	new t = get_user_team(human)
-	if (equal(section, "r_where"))
+	// where they said they're going, in their word
+	if (equal(section, "r_mygo"))
+	{
+		if (human >= 1 && human <= MaxClients && g_RouteWord[human][0])
+			copy(g_CtxPlace, charsmax(g_CtxPlace), g_RouteWord[human])
+		else
+			copy(section, len, "r_ack")
+	}
+	else if (equal(section, "r_where"))
 	{
 		// what it saw itself, else how the person died, else what the team last saw
 		new Float:at
@@ -8936,7 +8945,8 @@ bool:factual(const section[])
 	// model only guessed from the kill feed or took it for bait ("not telling", real-app test)
 	if (equal(section, "r_where"))
 		return true
-	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
+	// ("going cat": the written line echoes their word; the model doesn't know map callouts)
+	static const FACTS[][] = { "r_mygo", "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
 		// (what came of an order: the bot's doing it, so the model mustn't say it isn't - "no crazy. just play")
 		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_", "r_play_", "r_doing_", "r_fol_", "r_rate", "r_nade_",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none", "jbw_", "jb_" }
@@ -19972,16 +19982,23 @@ heard_line(id, const said[], bool:team, bool:typed)
 		}
 		copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
 	}
-	new section[24]
+	new section[24], body[128]
 	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
 	if (to)
 	{
-		new body[128]
 		strip_names(id, msg, body, charsmax(body))
 		classify(body, section, charsmax(section))
 	}
 	else
+	{
+		copy(body, charsmax(body), msg)
 		classify(msg, section, charsmax(section))
+	}
+	// "going cat", "im heading b", "ill take long": where they themself go, a place this map has. The word they
+	// used comes back ("ok cat"), a written line: the model's prompt has no map callouts and said "huh cat what
+	// is that" (owner 2026-12-18). English only; orders were read above, so "go cat" is still an order
+	if (!said_lang && weak_section(section) && route_said(id, body, g_RouteWord[id], charsmax(g_RouteWord[])))
+		copy(section, charsmax(section), "r_mygo")
 	// answering the bot that was just talking to them (not a plan to the team naming a place: that is answered as an
 	// order, g9's Bog9 "some of you put mid with me" went to a thread and nobody answered)
 	if (!plan_is_order(id, msg, section, team) && continue_thread(id, msg, section, to, team))
@@ -23439,6 +23456,12 @@ bool:persona_check(bot, const said[], why[], len)
 		copy(why, len, "era")
 		return true
 	}
+	// the person named a place on this map and it doesn't know it ("huh cat what is that"): the written line
+	if (bot >= 1 && bot <= MaxClients && place_puzzled(g_AiHuman[bot], g_AiAsked[bot], said))
+	{
+		copy(why, len, "place")
+		return true
+	}
 	// a sad share answered with a laugh or a dig: the written line
 	if (bot >= 1 && bot <= MaxClients && (equal(g_AiSection[bot], "r_irl_grave") || equal(g_AiSection[bot], "r_irl_sad")) && sad_mocks(said))
 	{
@@ -25723,8 +25746,52 @@ public cmd_selftest()
 	}
 	selftest_user(pass, fail)
 	selftest_r4(pass, fail)
+	selftest_route(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
+}
+
+// Where someone says they're going, and a model answer puzzled by a place (dust2's nav names its places;
+// on other maps these are skipped)
+selftest_route(&pass, &fail)
+{
+	if (!equal(g_SlangMap, "de_dust2") || !TrieKeyExists(g_PlaceAt, "cat"))
+	{
+		server_print("[selftest] route: not on de_dust2 with its place names, skipped")
+		return
+	}
+	// line, then the word echoed ("" none)
+	static const R[][][] =
+	{
+		{ "going cat", "cat" }, { "im going cat", "cat" }, { "i'm going cat", "cat" }, { "going long", "long" }, { "im going b", "b" },
+		{ "ok im heading to b site", "b site" }, { "ill take mid", "mid" }, { "going goose", "goose" }, { "nvm going b car", "b car" },
+		{ "taking outside long", "outside long" }, { "going xbox", "xbox" }, { "heading upper", "upper" }, { "going a", "a" },
+		{ "going plat", "plat" },
+		{ "going back", "" }, { "going afk", "" }, { "taking a break", "" }, { "going cat?", "" }, { "im going to get food", "" },
+		{ "ill be back", "" }, { "going outside for a smoke", "" }, { "lol", "" }, { "cat is annoying", "" }
+	}
+	for (new i = 0; i < sizeof R; i++)
+	{
+		new got[48]
+		route_said(0, R[i][0], got, charsmax(got))
+		new bool:ok = bool:equal(got, R[i][1])
+		ok ? pass++ : fail++
+		server_print("[selftest] %s route ^"%s^" -> ^"%s^" (want ^"%s^")", ok ? "PASS" : "FAIL", R[i][0], got, R[i][1])
+	}
+	// the person's line, the model's answer, whether the written line goes instead
+	static const P[][][] =
+	{
+		{ "going cat", "huh cat what is that", "1" }, { "going cat", "cat? like the animal", "1" }, { "they are in xbox", "whats that lol", "1" },
+		{ "cat is so annoying on this map", "lol cats are everywhere", "1" }, { "two goose", "honk honk", "1" },
+		{ "going cat", "ok cat, careful", "0" }, { "lol", "huh what is that", "0" }, { "nice shot on long", "ty", "0" },
+		{ "cat is so annoying on this map", "ya they always peek it", "0" }
+	}
+	for (new i = 0; i < sizeof P; i++)
+	{
+		new bool:b = place_puzzled(0, P[i][0], P[i][1]), bool:ok = b == (P[i][2][0] == '1')
+		ok ? pass++ : fail++
+		server_print("[selftest] %s place puzzled ^"%s^" / ^"%s^" -> %d", ok ? "PASS" : "FAIL", P[i][0], P[i][1], b)
+	}
 }
 
 // Review round 4 (B4): {hobby} with hobby=, a language's section turned off whole, kys in friendly lobbies, team talk
