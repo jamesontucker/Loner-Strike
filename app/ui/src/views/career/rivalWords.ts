@@ -17,6 +17,10 @@ const hash = (s: string) => {
   return h >>> 0;
 };
 
+/** A taunt from a clan that lost (saves from before rivalSalty, U-021: "8-13. bring a pillow" from
+ *  the losers) reads as the salt it is now. */
+const saltyOf = (id: string, args: Record<string, unknown> | undefined) => (id === "rivalTaunt" && args?.result === "lost" ? "rivalSalty" : id);
+
 /** How many versions an event's words have in the current language (the first is events.<id> itself). */
 function versions(id: string): number {
   let n = 1;
@@ -54,7 +58,8 @@ export function rivalWords(view: View): View {
   const messages = c.messages.map((m): Message => {
     const k = KEY.exec(m.key);
     if (!k) return m;
-    const [, id, had, rest] = k;
+    const [, asked, had, rest] = k;
+    const id = saltyOf(asked, m.args);
     if (m.who !== "you") askerOf.set(`${id}|${m.chan}|${m.night}`, m.who);
     const who = m.who === "you" ? askerOf.get(`${id}|${m.chan}|${m.night}`) ?? m.who : m.who;
     const v = pick(id, m.chan, who, m.night, had === undefined ? undefined : Number(had));
@@ -66,9 +71,10 @@ export function rivalWords(view: View): View {
   });
   const events = c.events.map((e): Event => {
     if (!IDS.includes(e.id)) return e;
-    const v = pick(e.id, e.chan, e.who, e.night);
+    const id = saltyOf(e.id, e.args);
+    const v = pick(id, e.chan, e.who, e.night);
     const args = e.args?.clan === undefined ? { ...e.args, clan } : e.args;
-    const textKey = v > 0 ? `events.${e.id}.v${v}` : undefined;
+    const textKey = v > 0 ? `events.${id}.v${v}` : id !== e.id ? `events.${id}` : undefined;
     if (!textKey && args === e.args) return e;
     changed = true;
     return { ...e, args, textKey };
