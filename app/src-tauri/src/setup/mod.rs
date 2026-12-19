@@ -120,6 +120,10 @@ pub fn shipped_version(res: &Path, id: &str) -> String {
             h.update(map.as_bytes());
             h.update(text.as_bytes());
         }
+        // (and Condition Zero's own maps that play them: cz-pass)
+        for c in crate::tools::tactics::era::CZ_MAPS {
+            h.update(format!("{} {} {:?} {:?}", c.map, c.of, c.offset, c.moves).as_bytes());
+        }
     } else if let Some(c) = components::load_catalog(res).ok().and_then(|cat| cat.into_iter().find(|c| c["id"] == id)) {
         h.update(c.to_string().as_bytes());
         if let Some(v) = c["vendor"].as_str() {

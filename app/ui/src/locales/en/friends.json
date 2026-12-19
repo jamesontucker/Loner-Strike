@@ -91,8 +91,8 @@
     "mac": "The first time a friend joins, your Mac may ask whether to allow incoming connections for the game (CrossOver): click Allow.",
     "windows": "The first time, Windows may ask whether to let the game through its firewall: allow it on private networks. If friends still can't see it, Windows may think this Wi-Fi is public: in Settings, Network & internet, open your Wi-Fi and pick Private network.",
     "join": "Friends join from the LAN tab",
-    "joinNote": "In Counter-Strike, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there.",
-    "joinNoteNamed": "In Counter-Strike, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there as \"{{name}}\"."
+    "joinNote": "In {{game}}, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there.",
+    "joinNoteNamed": "In {{game}}, open <b>Find Servers</b> and the <b>LAN</b> tab, and your server is there as \"{{name}}\"."
   },
   "direct": {
     "open": "Open the port on your router",
@@ -171,7 +171,7 @@
     "saving": "Saving…"
   },
   "vps": {
-    "note": "{{name}} runs on {{host}}, so friends connect straight to it. They need Counter-Strike installed.",
+    "note": "{{name}} runs on {{host}}, so friends connect straight to it. They need {{game}} installed.",
     "canJoin": "Friends can join now",
     "startServer": "Start the server and friends can join",
     "copyAddress": "Copy address",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Send this to your friends",
   "copyMessage": "Copy message",
-  "note": "They need Counter-Strike installed. Pick how they connect.",
-  "noteServer": "Friends join {{name}}. They need Counter-Strike installed. Pick how they connect.",
+  "note": "They need {{game}} installed. Pick how they connect.",
+  "noteServer": "Friends join {{name}}. They need {{game}} installed. Pick how they connect.",
   "lanOnly": "This server only lets in people on your network. To use this, pick Anyone with the address or Listed on Steam under Who can join, then save.",
   "how": "How friends connect",
   "cantGetIn": "Friends can't get in? <link>What to check</link>.",

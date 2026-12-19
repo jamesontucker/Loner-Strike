@@ -91,8 +91,8 @@
     "mac": "Keď sa kamoš pripojí prvýkrát, Mac sa môže spýtať, či povoliť prichádzajúce pripojenia pre hru (CrossOver): klikni na „Povoliť“.",
     "windows": "Windows sa pri prvom spustení môže spýtať, či pustiť hru cez firewall: povoľ to v súkromných sieťach. Ak to kamoši stále nevidia, Windows možno považuje túto Wi-Fi za verejnú: v „Nastavenia > Sieť a internet“ otvor svoju Wi-Fi a vyber „Súkromná sieť“.",
     "join": "Kamoši sa pripoja z karty LAN",
-    "joinNote": "V Counter-Strike otvor <b>Find Servers</b> a kartu <b>LAN</b> a tvoj server tam bude.",
-    "joinNoteNamed": "V Counter-Strike otvor <b>Find Servers</b> a kartu <b>LAN</b> a tvoj server tam bude ako „{{name}}“."
+    "joinNote": "V {{game}} otvor <b>Find Servers</b> a kartu <b>LAN</b> a tvoj server tam bude.",
+    "joinNoteNamed": "V {{game}} otvor <b>Find Servers</b> a kartu <b>LAN</b> a tvoj server tam bude ako „{{name}}“."
   },
   "direct": {
     "open": "Otvor port na routeri",
@@ -171,7 +171,7 @@
     "saving": "Ukladanie…"
   },
   "vps": {
-    "note": "Server {{name}} beží na stroji {{host}}, takže sa naň kamoši pripájajú priamo. Potrebujú vlastnú kópiu Counter-Strike.",
+    "note": "Server {{name}} beží na stroji {{host}}, takže sa naň kamoši pripájajú priamo. Potrebujú vlastnú kópiu {{game}}.",
     "canJoin": "Kamoši sa môžu pripojiť",
     "startServer": "Spusti server a kamoši sa môžu pripojiť",
     "copyAddress": "Kopírovať adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošli toto kamošom",
   "copyMessage": "Kopírovať správu",
-  "note": "Potrebujú vlastnú kópiu Counter-Strike. Vyber, ako sa pripoja.",
-  "noteServer": "Kamoši sa pripoja na server {{name}}. Potrebujú vlastnú kópiu Counter-Strike. Vyber, ako sa pripoja.",
+  "note": "Potrebujú vlastnú kópiu {{game}}. Vyber, ako sa pripoja.",
+  "noteServer": "Kamoši sa pripoja na server {{name}}. Potrebujú vlastnú kópiu {{game}}. Vyber, ako sa pripoja.",
   "lanOnly": "Tento server púšťa len ľudí z tvojej siete. Ak to chceš použiť, vyber v sekcii „Kto sa môže pripojiť“ voľbu „Ktokoľvek s adresou“ alebo „V zozname Steamu“ a ulož.",
   "how": "Ako sa kamoši pripoja",
   "cantGetIn": "Kamoši sa nedostanú dnu? <link>Čo skontrolovať</link>.",

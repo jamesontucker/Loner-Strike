@@ -91,8 +91,8 @@
     "mac": "Prvi put kad prijatelj uđe, tvoj Mac može pitati smije li igra (CrossOver) primati dolazne veze: klikni „Dopusti“.",
     "windows": "Prvi put Windows može pitati smije li igra proći kroz vatrozid: dopusti na privatnim mrežama. Ako je prijatelji i dalje ne vide, Windows možda misli da je ovaj Wi-Fi javan: u „Postavke > Mreža i internet“ otvori svoj Wi-Fi i odaberi „Privatna mreža“.",
     "join": "Prijatelji ulaze s kartice LAN",
-    "joinNote": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje.",
-    "joinNoteNamed": "U Counter-Strikeu otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje kao „{{name}}“."
+    "joinNote": "U {{game}}u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje.",
+    "joinNoteNamed": "U {{game}}u otvori <b>Find Servers</b> i karticu <b>LAN</b>, i tvoj server je ondje kao „{{name}}“."
   },
   "direct": {
     "open": "Otvori port na ruteru",
@@ -171,7 +171,7 @@
     "saving": "Spremanje…"
   },
   "vps": {
-    "note": "Server {{name}} radi na stroju {{host}}, pa se prijatelji spajaju izravno na njega. Treba im vlastita kopija igre Counter-Strike.",
+    "note": "Server {{name}} radi na stroju {{host}}, pa se prijatelji spajaju izravno na njega. Treba im vlastita kopija igre {{game}}.",
     "canJoin": "Prijatelji sada mogu ući",
     "startServer": "Pokreni server i prijatelji mogu ući",
     "copyAddress": "Kopiraj adresu",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Pošalji ovo prijateljima",
   "copyMessage": "Kopiraj poruku",
-  "note": "Treba im vlastita kopija igre Counter-Strike. Odaberi kako se spajaju.",
-  "noteServer": "Prijatelji ulaze na server {{name}}. Treba im vlastita kopija igre Counter-Strike. Odaberi kako se spajaju.",
+  "note": "Treba im vlastita kopija igre {{game}}. Odaberi kako se spajaju.",
+  "noteServer": "Prijatelji ulaze na server {{name}}. Treba im vlastita kopija igre {{game}}. Odaberi kako se spajaju.",
   "lanOnly": "Ovaj server pušta samo ljude na tvojoj mreži. Da ovo koristiš, u „Tko se može pridružiti“ odaberi „Svatko s adresom“ ili „Na popisu Steama“, zatim spremi.",
   "how": "Kako se prijatelji spajaju",
   "cantGetIn": "Prijatelji ne mogu ući? <link>Što provjeriti</link>.",

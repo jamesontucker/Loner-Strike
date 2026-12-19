@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { DocsLink } from "./DocsLink";
 import { create } from "zustand";
 import { getJson, getJsonAt, ON_COMPUTER_ONLY, ON_THIS_COMPUTER, postJson, useActions, useOnce, usePoll } from "../api";
-import { ownMaps, reloadServers } from "../queries";
+import { ownMaps, reloadServers, useAppInfo } from "../queries";
 import { useDirty, useDirtyStore, useNav } from "../store";
 import { gameTitle } from "../games";
 import { restartPending, serverAddress, serverHost, type AppInfo, type MapInfo, type Online, type ServerInfo, type ServerList } from "../types";
@@ -1932,7 +1932,9 @@ function NewServer({ servers, games, onClose, onGuide, onCreated }: { servers: S
   const toast = useToast();
   const ask = useConfirm();
   const [name, setName] = useState("");
-  const [game, setGame] = useState<"cstrike" | "czero">(games.includes("cstrike") || !games.length ? "cstrike" : "czero");
+  // (the game the app is on first, when it's installed here: cz-pass Z-14)
+  const appGame = useAppInfo().data?.game?.id;
+  const [game, setGame] = useState<"cstrike" | "czero">(appGame === "czero" && games.includes("czero") ? "czero" : games.includes("cstrike") || !games.length ? "cstrike" : "czero");
   const [template, setTemplate] = useState(games.includes(game) ? "local" : "fresh");
   const [vis, setVis] = useState<string>("unlisted");
   const [password, setPassword] = useState("");

@@ -91,8 +91,8 @@
     "mac": "Kui sõber esimest korda liitub, võib Mac küsida, kas lubada mängule (CrossOver) sissetulevaid ühendusi: klõpsa „Allow“.",
     "windows": "Esimesel korral võib Windows küsida, kas lasta mäng tulemüürist läbi: luba see privaatvõrkudes. Kui sõbrad ikka seda ei näe, võib Windows pidada seda WiFi-võrku avalikuks: ava „Sätted > Võrk ja Internet“, vali oma WiFi ja „Privaatvõrk“.",
     "join": "Sõbrad liituvad LAN-vahekaardilt",
-    "joinNote": "Ava Counter-Strike'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal.",
-    "joinNoteNamed": "Ava Counter-Strike'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal nimega „{{name}}“."
+    "joinNote": "Ava {{game}}'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal.",
+    "joinNoteNamed": "Ava {{game}}'is <b>Find Servers</b> ja vahekaart <b>LAN</b> ning sinu server on seal nimega „{{name}}“."
   },
   "direct": {
     "open": "Ava ruuteris port",
@@ -171,7 +171,7 @@
     "saving": "Salvestamine…"
   },
   "vps": {
-    "note": "{{name}} töötab masinas {{host}}, seega sõbrad ühenduvad otse sellega. Neil on vaja oma Counter-Strike'i koopiat.",
+    "note": "{{name}} töötab masinas {{host}}, seega sõbrad ühenduvad otse sellega. Neil on vaja oma {{game}}'i koopiat.",
     "canJoin": "Sõbrad saavad nüüd liituda",
     "startServer": "Käivita server ja sõbrad saavad liituda",
     "copyAddress": "Kopeeri aadress",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Saada see sõpradele",
   "copyMessage": "Kopeeri sõnum",
-  "note": "Neil on vaja oma Counter-Strike'i koopiat. Vali, kuidas nad ühenduvad.",
-  "noteServer": "Sõbrad liituvad serveriga {{name}}. Neil on vaja oma Counter-Strike'i koopiat. Vali, kuidas nad ühenduvad.",
+  "note": "Neil on vaja oma {{game}}'i koopiat. Vali, kuidas nad ühenduvad.",
+  "noteServer": "Sõbrad liituvad serveriga {{name}}. Neil on vaja oma {{game}}'i koopiat. Vali, kuidas nad ühenduvad.",
   "lanOnly": "See server laseb sisse ainult sinu võrgu inimesi. Selle kasutamiseks vali jaotises „Kes saab liituda“ „Igaüks, kellel on aadress“ või „Steamis nähtav“ ja salvesta.",
   "how": "Kuidas sõbrad ühenduvad",
   "cantGetIn": "Sõbrad ei saa sisse? <link>Mida kontrollida</link>.",

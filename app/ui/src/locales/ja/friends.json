@@ -91,8 +91,8 @@
     "mac": "フレンドが初めて参加するとき、Macがゲーム（CrossOver）への受信接続を許可するか尋ねることがあります。「許可」をクリックしてください。",
     "windows": "初回は、Windowsがゲームにファイアウォールの通過を許可するか尋ねることがあります。プライベートネットワークで許可してください。それでもフレンドに見えない場合、WindowsがこのWi-Fiをパブリックと見なしている可能性があります。「設定 > ネットワークとインターネット」でWi-Fiを開き、「プライベート ネットワーク」を選んでください。",
     "join": "フレンドはLANタブから参加",
-    "joinNote": "Counter-Strikeで<b>Find Servers</b>の<b>LAN</b>タブを開くと、自分のサーバーがあります。",
-    "joinNoteNamed": "Counter-Strikeで<b>Find Servers</b>の<b>LAN</b>タブを開くと、自分のサーバーが「{{name}}」として表示されます。"
+    "joinNote": "{{game}}で<b>Find Servers</b>の<b>LAN</b>タブを開くと、自分のサーバーがあります。",
+    "joinNoteNamed": "{{game}}で<b>Find Servers</b>の<b>LAN</b>タブを開くと、自分のサーバーが「{{name}}」として表示されます。"
   },
   "direct": {
     "open": "ルーターのポートを開ける",
@@ -171,7 +171,7 @@
     "saving": "保存中…"
   },
   "vps": {
-    "note": "{{name}}は{{host}}で動いているので、フレンドは直接接続します。SteamのCounter-Strikeが必要です。",
+    "note": "{{name}}は{{host}}で動いているので、フレンドは直接接続します。Steamの{{game}}が必要です。",
     "canJoin": "フレンドが参加できます",
     "startServer": "サーバーを起動すればフレンドが参加できます",
     "copyAddress": "アドレスをコピー",
@@ -179,8 +179,8 @@
   },
   "sendThis": "これをフレンドに送る",
   "copyMessage": "メッセージをコピー",
-  "note": "フレンドにはSteamのCounter-Strikeが必要です。接続方法を選んでください。",
-  "noteServer": "フレンドは{{name}}に参加します。SteamのCounter-Strikeが必要です。接続方法を選んでください。",
+  "note": "フレンドにはSteamの{{game}}が必要です。接続方法を選んでください。",
+  "noteServer": "フレンドは{{name}}に参加します。Steamの{{game}}が必要です。接続方法を選んでください。",
   "lanOnly": "このサーバーは自分のネットワークにいる人しか入れません。これを使うには、「参加できる人」で「アドレスを知っている人」か「Steamに掲載」を選んで保存してください。",
   "how": "フレンドの接続方法",
   "cantGetIn": "フレンドが入れませんか？<link>確認すること</link>。",

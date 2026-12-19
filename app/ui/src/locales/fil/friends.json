@@ -91,8 +91,8 @@
     "mac": "Sa unang pagsali ng kaibigan, baka itanong ng Mac mo kung papayagan ang papasok na koneksyon para sa game (CrossOver): i-click ang Allow.",
     "windows": "Sa unang beses, baka itanong ng Windows kung papayagan ang game sa firewall nito: payagan ito sa mga private network. Kung hindi pa rin ito makita ng barkada, baka akala ng Windows ay public ang Wi-Fi na ito: sa “Settings > Network & internet”, buksan ang Wi-Fi mo at piliin ang “Private network”.",
     "join": "Sasali ang barkada mula sa LAN tab",
-    "joinNote": "Sa Counter-Strike, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo.",
-    "joinNoteNamed": "Sa Counter-Strike, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo bilang “{{name}}”."
+    "joinNote": "Sa {{game}}, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo.",
+    "joinNoteNamed": "Sa {{game}}, buksan ang <b>Find Servers</b> at ang <b>LAN</b> tab, at nandoon ang server mo bilang “{{name}}”."
   },
   "direct": {
     "open": "Buksan ang port sa router mo",
@@ -171,7 +171,7 @@
     "saving": "Sine-save…"
   },
   "vps": {
-    "note": "Tumatakbo ang {{name}} sa {{host}}, kaya direktang kumokonekta dito ang barkada. Kailangan nila ng sarili nilang kopya ng Counter-Strike.",
+    "note": "Tumatakbo ang {{name}} sa {{host}}, kaya direktang kumokonekta dito ang barkada. Kailangan nila ng sarili nilang kopya ng {{game}}.",
     "canJoin": "Pwede nang sumali ang barkada",
     "startServer": "Simulan ang server at makakasali na ang barkada",
     "copyAddress": "Kopyahin ang address",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Ipadala ito sa barkada mo",
   "copyMessage": "Kopyahin ang mensahe",
-  "note": "Kailangan nila ng sarili nilang kopya ng Counter-Strike. Piliin kung paano sila kokonekta.",
-  "noteServer": "Sasali ang barkada sa {{name}}. Kailangan nila ng sarili nilang kopya ng Counter-Strike. Piliin kung paano sila kokonekta.",
+  "note": "Kailangan nila ng sarili nilang kopya ng {{game}}. Piliin kung paano sila kokonekta.",
+  "noteServer": "Sasali ang barkada sa {{name}}. Kailangan nila ng sarili nilang kopya ng {{game}}. Piliin kung paano sila kokonekta.",
   "lanOnly": "Ang mga nasa network mo lang ang pinapapasok ng server na ito. Para gamitin ito, piliin ang “Kahit sino na may address” o “Nakalista sa Steam” sa “Sino ang pwedeng sumali”, tapos i-save.",
   "how": "Paano kumokonekta ang barkada",
   "cantGetIn": "Hindi makapasok ang barkada? <link>Ano ang dapat i-check</link>.",

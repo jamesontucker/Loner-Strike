@@ -157,7 +157,8 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     // the era books beside the maps, as setup's core-configs step writes them in every game (setup/core.rs)
     {
         let g = st.game().unwrap();
-        for (m, _, _) in crate::tools::tactics::era::PROVEN {
+        for m in crate::tools::tactics::era::proven_maps(&g.name) {
+            let m = &m;
             for (suffix, level) in crate::tools::tactics::era::LEVELS {
                 let Some(text) = crate::tools::tactics::era::proven_text(m, *level) else { continue };
                 let p = g.dir.join(crate::tools::tactics::era::file_name_for(m, suffix));
@@ -190,7 +191,7 @@ async fn quick_play_first(st: &crate::server::Shared, map: &str) {
     let names = era_names(map);
     let book = picks.iter().filter(|(_, p)| names.contains(p)).count();
     println!("QPBOOK style={style} file={suffix} picks={} bookPicks={book} first={:?}", picks.len(), picks.iter().take(3).collect::<Vec<_>>());
-    if !suffix.is_empty() && crate::tools::tactics::era::PROVEN.iter().any(|(m, _, _)| *m == map) {
+    if !suffix.is_empty() && crate::tools::tactics::era::proven_sides(map).is_some() {
         assert!(g.dir.join(crate::tools::tactics::era::file_name_for(map, suffix)).is_file(), "the {suffix} book beside {map}");
         assert!(book > 0, "Quick play style {style}: no plan of {map}'s era book was picked ({} picks)", picks.len());
     }

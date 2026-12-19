@@ -91,8 +91,8 @@
     "mac": "La primera vez que entre un amigo, tu Mac puede preguntar si permite conexiones entrantes para el juego (CrossOver): haz clic en Permitir.",
     "windows": "La primera vez, Windows puede preguntar si deja pasar el juego por su firewall: permítelo en redes privadas. Si tus amigos todavía no lo ven, puede que Windows crea que esta Wi-Fi es pública: en Configuración, Red e Internet, abre tu Wi-Fi y elige Red privada.",
     "join": "Tus amigos entran desde la pestaña LAN",
-    "joinNote": "En Counter-Strike, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor.",
-    "joinNoteNamed": "En Counter-Strike, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor como \"{{name}}\"."
+    "joinNote": "En {{game}}, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor.",
+    "joinNoteNamed": "En {{game}}, abre <b>Buscar servidores</b> y la pestaña <b>LAN</b>, y ahí está tu servidor como \"{{name}}\"."
   },
   "direct": {
     "open": "Abre el puerto en tu router",
@@ -171,7 +171,7 @@
     "saving": "Guardando…"
   },
   "vps": {
-    "note": "{{name}} corre en {{host}}, así que tus amigos se conectan directo a él. Necesitan su propia copia de Counter-Strike.",
+    "note": "{{name}} corre en {{host}}, así que tus amigos se conectan directo a él. Necesitan su propia copia de {{game}}.",
     "canJoin": "Tus amigos ya pueden entrar",
     "startServer": "Inicia el servidor y tus amigos pueden entrar",
     "copyAddress": "Copiar dirección",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Mándales esto a tus amigos",
   "copyMessage": "Copiar mensaje",
-  "note": "Necesitan su propia copia de Counter-Strike. Elige cómo se conectan.",
-  "noteServer": "Tus amigos entran a {{name}}. Necesitan su propia copia de Counter-Strike. Elige cómo se conectan.",
+  "note": "Necesitan su propia copia de {{game}}. Elige cómo se conectan.",
+  "noteServer": "Tus amigos entran a {{name}}. Necesitan su propia copia de {{game}}. Elige cómo se conectan.",
   "lanOnly": "Este servidor solo deja entrar a gente de tu red. Para usar esto, elige Cualquiera con la dirección o Listado en Steam en Quién puede entrar, y guarda.",
   "how": "Cómo se conectan tus amigos",
   "cantGetIn": "¿Tus amigos no pueden entrar? <link>Qué revisar</link>.",

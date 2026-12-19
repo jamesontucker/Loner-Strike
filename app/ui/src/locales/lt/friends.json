@@ -91,8 +91,8 @@
     "mac": "Pirmą kartą prisijungus draugui, Mac gali paklausti, ar leisti gaunamus ryšius žaidimui (CrossOver): spausk „Allow“.",
     "windows": "Pirmą kartą Windows gali paklausti, ar praleisti žaidimą per užkardą: leisk privačiuose tinkluose. Jei draugai vis tiek jo nemato, Windows gali manyti, kad šis Wi-Fi viešas: „Parametrai“ skiltyje „Tinklas ir internetas“ atidaryk savo Wi-Fi ir pasirink „Privatusis tinklas“.",
     "join": "Draugai jungiasi per LAN skirtuką",
-    "joinNote": "Counter-Strike žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten.",
-    "joinNoteNamed": "Counter-Strike žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten vadinasi „{{name}}“."
+    "joinNote": "{{game}} žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten.",
+    "joinNoteNamed": "{{game}} žaidime atidaryk <b>Find Servers</b> ir skirtuką <b>LAN</b> – tavo serveris ten vadinasi „{{name}}“."
   },
   "direct": {
     "open": "Atidaryk prievadą maršrutizatoriuje",
@@ -171,7 +171,7 @@
     "saving": "Saugoma…"
   },
   "vps": {
-    "note": "Serveris {{name}} veikia mašinoje {{host}}, tad draugai jungiasi tiesiai prie jo. Jiems reikia savo Counter-Strike kopijos.",
+    "note": "Serveris {{name}} veikia mašinoje {{host}}, tad draugai jungiasi tiesiai prie jo. Jiems reikia savo {{game}} kopijos.",
     "canJoin": "Draugai jau gali prisijungti",
     "startServer": "Paleisk serverį, ir draugai galės prisijungti",
     "copyAddress": "Kopijuoti adresą",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Nusiųsk tai draugams",
   "copyMessage": "Kopijuoti žinutę",
-  "note": "Jiems reikia savo Counter-Strike kopijos. Pasirink, kaip jie jungsis.",
-  "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia savo Counter-Strike kopijos. Pasirink, kaip jie jungsis.",
+  "note": "Jiems reikia savo {{game}} kopijos. Pasirink, kaip jie jungsis.",
+  "noteServer": "Draugai jungiasi prie serverio {{name}}. Jiems reikia savo {{game}} kopijos. Pasirink, kaip jie jungsis.",
   "lanOnly": "Šis serveris įleidžia tik tavo tinklo žmones. Norint tai naudoti, skiltyje „Kas gali prisijungti“ pasirink „Visi, turintys adresą“ arba „Steam sąraše“ ir išsaugok.",
   "how": "Kaip jungiasi draugai",
   "cantGetIn": "Draugai negali prisijungti? <link>Ką patikrinti</link>.",

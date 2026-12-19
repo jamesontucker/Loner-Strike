@@ -91,8 +91,8 @@
     "mac": "Prima dată când intră un prieten, Mac-ul te poate întreba dacă permiți conexiuni de intrare pentru joc (CrossOver): apasă Permite.",
     "windows": "Prima dată, Windows te poate întreba dacă lași jocul să treacă prin firewall: permite-l pe rețelele private. Dacă prietenii tot nu-l văd, poate Windows crede că Wi-Fi-ul ăsta e public: în Setări, Rețea și internet, deschide Wi-Fi-ul tău și alege Rețea privată.",
     "join": "Prietenii intră din fila LAN",
-    "joinNote": "În Counter-Strike, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo.",
-    "joinNoteNamed": "În Counter-Strike, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo ca „{{name}}”."
+    "joinNote": "În {{game}}, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo.",
+    "joinNoteNamed": "În {{game}}, deschide <b>Find Servers</b> și fila <b>LAN</b>, iar serverul tău e acolo ca „{{name}}”."
   },
   "direct": {
     "open": "Deschide portul în router",
@@ -171,7 +171,7 @@
     "saving": "Se salvează…"
   },
   "vps": {
-    "note": "{{name}} rulează pe {{host}}, așa că prietenii se conectează direct la el. Au nevoie de propria copie a Counter-Strike.",
+    "note": "{{name}} rulează pe {{host}}, așa că prietenii se conectează direct la el. Au nevoie de propria copie a {{game}}.",
     "canJoin": "Prietenii pot intra acum",
     "startServer": "Pornește serverul și prietenii pot intra",
     "copyAddress": "Copiază adresa",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Trimite asta prietenilor",
   "copyMessage": "Copiază mesajul",
-  "note": "Au nevoie de propria copie a Counter-Strike. Alege cum se conectează.",
-  "noteServer": "Prietenii intră pe {{name}}. Au nevoie de propria copie a Counter-Strike. Alege cum se conectează.",
+  "note": "Au nevoie de propria copie a {{game}}. Alege cum se conectează.",
+  "noteServer": "Prietenii intră pe {{name}}. Au nevoie de propria copie a {{game}}. Alege cum se conectează.",
   "lanOnly": "Serverul ăsta lasă să intre doar oamenii din rețeaua ta. Ca să folosești asta, alege „Oricine are adresa” sau „Listat pe Steam” la Cine poate intra, apoi salvează.",
   "how": "Cum se conectează prietenii",
   "cantGetIn": "Prietenii nu pot intra? <link>Ce să verifici</link>.",

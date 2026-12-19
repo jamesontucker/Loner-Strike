@@ -91,8 +91,8 @@
     "mac": "Lần đầu có bạn vào, Mac có thể hỏi có cho game (CrossOver) nhận kết nối đến không: bấm “Cho phép”.",
     "windows": "Lần đầu, Windows có thể hỏi có cho game qua tường lửa không: cho phép trên mạng riêng. Nếu bạn bè vẫn không thấy, có thể Windows đang coi Wi-Fi này là mạng công cộng: trong “Cài đặt > Mạng & Internet”, mở Wi-Fi của bạn và chọn “Mạng riêng”.",
     "join": "Bạn bè vào từ tab LAN",
-    "joinNote": "Trong Counter-Strike, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó.",
-    "joinNoteNamed": "Trong Counter-Strike, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó với tên “{{name}}”."
+    "joinNote": "Trong {{game}}, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó.",
+    "joinNoteNamed": "Trong {{game}}, mở <b>Find Servers</b> rồi tab <b>LAN</b>, server của bạn sẽ ở đó với tên “{{name}}”."
   },
   "direct": {
     "open": "Mở cổng trên router",
@@ -171,7 +171,7 @@
     "saving": "Đang lưu…"
   },
   "vps": {
-    "note": "{{name}} chạy trên {{host}}, nên bạn bè kết nối thẳng tới đó. Họ cần bản Counter-Strike của riêng họ.",
+    "note": "{{name}} chạy trên {{host}}, nên bạn bè kết nối thẳng tới đó. Họ cần bản {{game}} của riêng họ.",
     "canJoin": "Bạn bè đã có thể vào",
     "startServer": "Khởi động server là bạn bè vào được",
     "copyAddress": "Sao chép địa chỉ",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Gửi cái này cho bạn bè",
   "copyMessage": "Sao chép tin nhắn",
-  "note": "Họ cần bản Counter-Strike của riêng họ. Chọn cách họ kết nối.",
-  "noteServer": "Bạn bè vào {{name}}. Họ cần bản Counter-Strike của riêng họ. Chọn cách họ kết nối.",
+  "note": "Họ cần bản {{game}} của riêng họ. Chọn cách họ kết nối.",
+  "noteServer": "Bạn bè vào {{name}}. Họ cần bản {{game}} của riêng họ. Chọn cách họ kết nối.",
   "lanOnly": "Server này chỉ cho người trong mạng của bạn vào. Để dùng cách này, chọn “Ai có địa chỉ” hoặc “Hiện trên Steam” ở mục “Ai được vào”, rồi lưu.",
   "how": "Cách bạn bè kết nối",
   "cantGetIn": "Bạn bè không vào được? <link>Những thứ cần kiểm tra</link>.",

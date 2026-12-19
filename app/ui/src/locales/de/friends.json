@@ -91,8 +91,8 @@
     "mac": "Wenn ein Freund zum ersten Mal joint, fragt dein Mac vielleicht, ob eingehende Verbindungen für das Spiel (CrossOver) erlaubt werden sollen: Klick auf Erlauben.",
     "windows": "Beim ersten Mal fragt Windows vielleicht, ob das Spiel durch die Firewall darf: Erlaub es für private Netzwerke. Wenn Freunde es dann immer noch nicht sehen, hält Windows dieses WLAN vielleicht für öffentlich: Öffne in den Einstellungen unter Netzwerk und Internet dein WLAN und wähle Privates Netzwerk.",
     "join": "Freunde joinen über den LAN-Tab",
-    "joinNote": "Öffne in Counter-Strike <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server.",
-    "joinNoteNamed": "Öffne in Counter-Strike <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server als „{{name}}“."
+    "joinNote": "Öffne in {{game}} <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server.",
+    "joinNoteNamed": "Öffne in {{game}} <b>Server suchen</b> und den Tab <b>LAN</b>, dort ist dein Server als „{{name}}“."
   },
   "direct": {
     "open": "Port auf deinem Router öffnen",
@@ -171,7 +171,7 @@
     "saving": "Speichert…"
   },
   "vps": {
-    "note": "{{name}} läuft auf {{host}}, also verbinden sich Freunde direkt damit. Sie brauchen ihre eigene Kopie von Counter-Strike.",
+    "note": "{{name}} läuft auf {{host}}, also verbinden sich Freunde direkt damit. Sie brauchen ihre eigene Kopie von {{game}}.",
     "canJoin": "Freunde können jetzt joinen",
     "startServer": "Starte den Server, dann können Freunde joinen",
     "copyAddress": "Adresse kopieren",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Schick das deinen Freunden",
   "copyMessage": "Nachricht kopieren",
-  "note": "Sie brauchen ihre eigene Kopie von Counter-Strike. Wähle, wie sie sich verbinden.",
-  "noteServer": "Freunde joinen {{name}}. Sie brauchen ihre eigene Kopie von Counter-Strike. Wähle, wie sie sich verbinden.",
+  "note": "Sie brauchen ihre eigene Kopie von {{game}}. Wähle, wie sie sich verbinden.",
+  "noteServer": "Freunde joinen {{name}}. Sie brauchen ihre eigene Kopie von {{game}}. Wähle, wie sie sich verbinden.",
   "lanOnly": "Dieser Server lässt nur Leute aus deinem Netzwerk rein. Um das hier zu nutzen, wähle unter „Wer joinen darf“ die Option „Jeder mit der Adresse“ oder „In Steam gelistet“ und speichere.",
   "how": "Wie Freunde sich verbinden",
   "cantGetIn": "Freunde kommen nicht rein? <link>Was du prüfen kannst</link>.",

@@ -309,6 +309,10 @@ pub struct Places {
 /// (A/B by the Tactics agent: T win 70% -> 57.5% over 120 rounds, the holder dying first 51-53% ->
 /// 20-32%)
 pub fn known_ctmid(map: &str) -> Option<[f32; 3]> {
+    // (Condition Zero's own versions: the 1.6 map's hold on the CZ map, era::CZ_MAPS)
+    if let Some(c) = crate::tools::tactics::era::cz_map(map) {
+        return known_ctmid(c.of).map(|p| crate::tools::tactics::era::cz_point(c, p));
+    }
     match map {
         "de_dust2" => Some([-450.0, 1700.0, -128.0]),
         _ => None,
@@ -700,7 +704,11 @@ pub fn era_book(map: &str, style_name: &str, year: u32) -> Option<Tactics> {
 /// in Open - with defaults and rushes weighted up, less utility (Open: a flash at most; Main: no smokes) and
 /// looser timing (no waits on a teammate's time); Premier and up play the whole book.
 pub fn era_book_at(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
-    let &(_, t, ct) = PROVEN.iter().find(|(m, _, _)| *m == map)?;
+    // (Condition Zero's own versions: their 1.6 map's proven sides and book, on the CZ map: era::CZ_MAPS)
+    let (t, ct) = match crate::tools::tactics::era::cz_map(map) {
+        Some(c) => PROVEN.iter().find(|(m, _, _)| *m == c.of).map(|&(_, t, ct)| (t, ct))?,
+        None => PROVEN.iter().find(|(m, _, _)| *m == map).map(|&(_, t, ct)| (t, ct))?,
+    };
     let all = era_book_any(map, style_name, year, tier)?;
     let ok = |side: &str| (side == "t" && t) || (side == "ct" && ct);
     Some(Tactics { plans: all.plans.iter().filter(|p| ok(&p.side)).cloned().collect(), books: all.books.iter().filter(|b| ok(&b.side)).cloned().collect(), throws: all.throws, lines: vec![] })
@@ -708,8 +716,11 @@ pub fn era_book_at(map: &str, style_name: &str, year: u32, tier: u8) -> Option<T
 
 /// `era_book_at` for any map with a book, proven or not (the tests check every book; the proven list decides play)
 pub fn era_book_any(map: &str, style_name: &str, year: u32, tier: u8) -> Option<Tactics> {
-    let text = ERA_BOOKS.iter().find(|(m, _)| *m == map)?.1;
-    let (all, _) = format::parse(text).ok()?;
+    let text: std::borrow::Cow<str> = match crate::tools::tactics::era::cz_map(map) {
+        Some(c) => std::borrow::Cow::Owned(crate::tools::tactics::era::cz_text(c, ERA_BOOKS.iter().find(|(m, _)| *m == c.of)?.1)),
+        None => std::borrow::Cow::Borrowed(ERA_BOOKS.iter().find(|(m, _)| *m == map)?.1),
+    };
+    let (all, _) = format::parse(&text).ok()?;
     let teams = style_teams(style_name);
     let src_ok = |p: &Plan| {
         let src = p.opts.get("src").map(String::as_str).unwrap_or("");
@@ -1092,6 +1103,19 @@ mod tests {
         assert!(nuke.books.iter().any(|b| b.side == "t") && nuke.books.iter().any(|b| b.side == "ct"));
         assert!(era_book("de_nomap", "plain", 2008).is_none());
         assert_eq!(known_ctmid("de_dust2"), Some([-450.0, 1700.0, -128.0]));
+        // cz-pass: a Condition Zero career's own maps (map_for: dust2, inferno, aztec, cbble, dust as _cz) play the
+        // research books, at every tier, and dust2_cz holds mid where the era did
+        for (cz, of) in [("de_dust2_cz", "de_dust2"), ("de_inferno_cz", "de_inferno"), ("de_aztec_cz", "de_aztec"), ("de_cbble_cz", "de_cbble"), ("de_dust_cz", "de_dust")] {
+            for tier in [0, 1, 3] {
+                let a = era_book_at(of, "plain", 2008, tier).unwrap();
+                let b = era_book_at(cz, "plain", 2008, tier).unwrap_or_else(|| panic!("{cz} {tier}"));
+                assert_eq!(a.plans.iter().map(|p| &p.name).collect::<Vec<_>>(), b.plans.iter().map(|p| &p.name).collect::<Vec<_>>(), "{cz} {tier}");
+            }
+        }
+        let az = era_book_at("de_aztec_cz", "plain", 2008, 3).unwrap();
+        let a16 = era_book_at("de_aztec", "plain", 2008, 3).unwrap();
+        assert_eq!(az.plans[0].groups[0].stops[0].at[0], a16.plans[0].groups[0].stops[0].at[0] + 256.0);
+        assert_eq!(known_ctmid("de_dust2_cz"), Some([-450.0, 1700.0, -128.0]));
     }
 
     /// (a tool, not a check: `LS_BOOK_DUMP=<dir> cargo test --bin loner-strike dump_night_books -- --ignored` writes

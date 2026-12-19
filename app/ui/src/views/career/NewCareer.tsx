@@ -421,7 +421,7 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                         <p className="rooms-small rooms-dim">{t("takeover.rank", { rank: sel.rank, strength: Math.round(sel.strength) })} · {t(`takeover.styles.${sel.style}`)}</p>
                         <ul className="rooms-stars">
                           {sel.stars.slice(0, 3).map((p) => (
-                            <li key={p.id}><Portrait id={p.id} name={p.name} game="cstrike" size={40} /><span><b>{p.name}</b><small className="rooms-dim">{t("rooms.newc.aim", { pos: posName(p.pos), aim: p.aim })}</small></span></li>
+                            <li key={p.id}><Portrait id={p.id} name={p.name} game={app.data?.game?.id ?? "cstrike"} size={40} /><span><b>{p.name}</b><small className="rooms-dim">{t("rooms.newc.aim", { pos: posName(p.pos), aim: p.aim })}</small></span></li>
                           ))}
                         </ul>
                       </div>

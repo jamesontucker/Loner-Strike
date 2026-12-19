@@ -119,17 +119,48 @@ pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
 
 /// The map file there is the version the pack's files were made from
 fn bsp_matches(maps_dir: &Path, m: &PackMap) -> bool {
-    find(maps_dir, &m.map, "bsp").and_then(|p| std::fs::metadata(p).ok()).is_some_and(|md| md.len() == m.bsp)
+    map_bsp(maps_dir, &m.map).and_then(|(p, _)| std::fs::metadata(p).ok()).is_some_and(|md| md.len() == m.bsp)
+}
+
+/// The maps folder of Condition Zero's fallback game (cstrike/maps beside czero/), for a czero maps folder
+fn cz_fallback(maps_dir: &Path) -> Option<PathBuf> {
+    let game = maps_dir.parent()?;
+    game.file_name()?.to_str()?.eq_ignore_ascii_case("czero").then(|| game.parent().map(|hl| hl.join("cstrike").join("maps")))?
+}
+
+/// The map's .bsp as the game plays it: in its own maps folder, else (Condition Zero) the 1.6 map it plays from
+/// cstrike/maps (its liblist's fallback_dir). true: from the fallback
+fn map_bsp(maps_dir: &Path, map: &str) -> Option<(PathBuf, bool)> {
+    find(maps_dir, map, "bsp").map(|p| (p, false)).or_else(|| find(&cz_fallback(maps_dir)?, map, "bsp").map(|p| (p, true)))
+}
+
+/// Condition Zero ships navs of its own under the 1.6 maps' names (maps/de_dust2.nav, de_nuke.nav...: Valve's list,
+/// stock_czero.txt), and the game reads czero/maps before cstrike/maps, so CZ played every 1.6 map on Valve's nav and
+/// not the pack's: on de_nuke and de_cbble one made for another version of the map, and site names the other way
+/// round on inferno and train (cz-pass Z-06, 2026-12-19). One of those, beside a 1.6 map played from cstrike, is
+/// replaced by the pack's pair like a learned nav (set aside first, put back by undo). CZ's own maps (de_dust2_cz)
+/// keep theirs.
+fn valve_cz_nav_of_a_16_map(maps_dir: &Path, map: &str, from_fallback: bool) -> bool {
+    from_fallback && cz_fallback(maps_dir).is_some() && include_str!("tools/stock_czero.txt").lines().any(|l| l.trim().eq_ignore_ascii_case(&format!("maps/{map}.nav")))
 }
 
 /// What the pack would do with the nav and its map knowledge
 fn pair_step(maps_dir: &Path, m: &PackMap) -> Option<Step> {
-    let bsp = find(maps_dir, &m.map, "bsp")?;
+    let (bsp, from_fallback) = map_bsp(maps_dir, &m.map)?;
     // (only the exact version it was made from)
     if std::fs::metadata(&bsp).ok()?.len() != m.bsp {
         return None;
     }
     let Some(nav) = find(maps_dir, &m.map, "nav") else {
+        // (Condition Zero, a 1.6 map: cstrike/maps' pack nav reaches it already when 1.6 has the pair)
+        if from_fallback {
+            let fb = cz_fallback(maps_dir)?;
+            let there = find(&fb, &m.map, "nav").and_then(|p| std::fs::read(p).ok()).is_some_and(|b| sha_hex(&b) == m.nav_sha256);
+            let lsv = find(&fb, &m.map, "lsv").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| lsv_done(&x) || sha_hex(&x) == m.lsv_sha256);
+            if there && lsv {
+                return None;
+            }
+        }
         return Some(Step::Add);
     };
     let b = std::fs::read(&nav).ok()?;
@@ -141,6 +172,10 @@ fn pair_step(maps_dir: &Path, m: &PackMap) -> Option<Step> {
     // (an earlier pack nav of ours: the new one goes in)
     let have = sha_hex(&b);
     if m.replaces.iter().any(|h| h.eq_ignore_ascii_case(&have)) {
+        return Some(Step::Replace);
+    }
+    // (Valve's Condition Zero nav under a 1.6 map's name: the pack's goes in, see valve_cz_nav_of_a_16_map)
+    if valve_cz_nav_of_a_16_map(maps_dir, &m.map, from_fallback) {
         return Some(Step::Replace);
     }
     // (one with place names: made by hand, or by Valve - left alone; a broken one is replaced)
@@ -613,6 +648,48 @@ mod tests {
         // a second run changes nothing
         let again = run_with(&hl, &list, &fetch);
         eprintln!("again: {again:?}");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// cz-pass Z-06: Condition Zero's own navs under 1.6 names (Valve's list) give way to the pack's for a 1.6 map
+    /// played from cstrike/maps; a 1.6 map whose pack pair is in cstrike already needs nothing in czero; CZ's own maps
+    /// (de_dust2_cz) and a hand-made nav keep theirs
+    #[test]
+    fn condition_zero_gets_the_pack_for_its_16_maps() {
+        let hl = dir("czero16");
+        let (cs, cz) = (hl.join("cstrike/maps"), hl.join("czero/maps"));
+        std::fs::create_dir_all(&cz).unwrap();
+        let packed = nav(5, 500, 12);
+        let m = |name: &str| PackMap { map: name.into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new() };
+        let bsp = vec![0u8; 500];
+        // de_nuke: the 1.6 map in cstrike only, Valve's CZ nav (named, another version) in czero: replaced
+        std::fs::write(cs.join("de_nuke.bsp"), &bsp).unwrap();
+        std::fs::write(cz.join("de_nuke.nav"), nav(5, 499, 17)).unwrap();
+        assert_eq!(step_for(&cz, &m("de_nuke")), Some(Step::Replace));
+        // the same in cstrike: no nav there yet
+        assert_eq!(step_for(&cs, &m("de_nuke")), Some(Step::Add));
+        // de_train: no nav in czero, the pack's pair in cstrike already reaches CZ through fallback_dir
+        std::fs::write(cs.join("de_train.bsp"), &bsp).unwrap();
+        std::fs::write(cs.join("de_train.nav"), &packed).unwrap();
+        std::fs::write(cs.join("de_train.lsv"), b"lsv").unwrap();
+        assert_eq!(step_for(&cz, &m("de_train")), None);
+        // ... but without it there (1.6 not set up), czero gets the pair itself
+        std::fs::remove_file(cs.join("de_train.nav")).unwrap();
+        assert_eq!(step_for(&cz, &m("de_train")), Some(Step::Add));
+        // a named nav that isn't Valve's CZ one (hand-made) beside a 1.6 map: left alone
+        std::fs::write(cs.join("de_custom.bsp"), &bsp).unwrap();
+        std::fs::write(cz.join("de_custom.nav"), nav(5, 500, 9)).unwrap();
+        assert_eq!(step_for(&cz, &m("de_custom")), None);
+        // CZ's own map with its own bsp in czero: its named nav stays
+        std::fs::write(cz.join("de_dust2_cz.bsp"), &bsp).unwrap();
+        std::fs::write(cz.join("de_dust2_cz.nav"), nav(5, 500, 9)).unwrap();
+        assert_eq!(step_for(&cz, &m("de_dust2_cz")), None);
+        // and the replaced one, once in, is the pack's (only its knowledge would go in again)
+        let fetch = |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { packed.clone() } else { b"lsv".to_vec() }) };
+        let out = run_games(&hl, &["czero"], &PackList { maps: vec![m("de_nuke")] }, &fetch, &|_| true);
+        assert_eq!(out.replaced, ["de_nuke"]);
+        assert_eq!(std::fs::read(cz.join("de_nuke.nav")).unwrap(), packed);
+        assert_eq!(step_for(&cz, &m("de_nuke")), None);
         let _ = std::fs::remove_dir_all(&hl);
     }
 

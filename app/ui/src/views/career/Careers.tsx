@@ -86,8 +86,8 @@ export default function Careers({ list, current, view, open, create, quick, star
             </p>
           </div>
           <div className="rooms-first-art" aria-hidden="true">
-            <Portrait id="first-t" name="" game="cstrike" size={220} className="rooms-first-man" />
-            <Portrait id="first-ct" name="" game="cstrike" size={190} className="rooms-first-man two" />
+            <Portrait id="first-t" name="" game={app.data?.game?.id ?? "cstrike"} size={220} className="rooms-first-man" />
+            <Portrait id="first-ct" name="" game={app.data?.game?.id ?? "cstrike"} size={190} className="rooms-first-man two" />
           </div>
         </section>
         {/* (careerux: a first-timer gets the hero and two small links: import, a friend's clan; no

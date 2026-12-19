@@ -91,8 +91,8 @@
     "mac": "第一次有朋友加入時，Mac 可能會問是否允許遊戲（CrossOver）接受傳入連線：請按「允許」。",
     "windows": "第一次時，Windows 可能會問是否讓遊戲通過防火牆：請允許在私人網路上使用。如果朋友還是看不到，可能是 Windows 把這個 Wi-Fi 當成公用網路：到「設定 > 網路和網際網路」，開啟你的 Wi-Fi，選「私人網路」。",
     "join": "朋友從「區域網路」分頁加入",
-    "joinNote": "在 Counter-Strike 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器。",
-    "joinNoteNamed": "在 Counter-Strike 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器「{{name}}」。"
+    "joinNote": "在 {{game}} 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器。",
+    "joinNoteNamed": "在 {{game}} 開啟<b>尋找伺服器</b>，到<b>區域網路</b>分頁，就會看到你的伺服器「{{name}}」。"
   },
   "direct": {
     "open": "在路由器上開啟連接埠",
@@ -171,7 +171,7 @@
     "saving": "儲存中…"
   },
   "vps": {
-    "note": "{{name}} 在 {{host}} 上執行，所以朋友會直接連過去。他們需要 Steam 版的 Counter-Strike。",
+    "note": "{{name}} 在 {{host}} 上執行，所以朋友會直接連過去。他們需要 Steam 版的 {{game}}。",
     "canJoin": "朋友現在可以加入了",
     "startServer": "啟動伺服器，朋友就能加入",
     "copyAddress": "複製位址",
@@ -179,8 +179,8 @@
   },
   "sendThis": "把這段傳給你的朋友",
   "copyMessage": "複製訊息",
-  "note": "他們需要 Steam 版的 Counter-Strike。選擇他們的連線方式。",
-  "noteServer": "朋友會加入 {{name}}。他們需要 Steam 版的 Counter-Strike。選擇他們的連線方式。",
+  "note": "他們需要 Steam 版的 {{game}}。選擇他們的連線方式。",
+  "noteServer": "朋友會加入 {{name}}。他們需要 Steam 版的 {{game}}。選擇他們的連線方式。",
   "lanOnly": "這台伺服器只讓你網路上的人進來。要使用這個方式，請在「誰能加入」選「知道位址的任何人」或「在 Steam 上列出」，然後儲存。",
   "how": "朋友的連線方式",
   "cantGetIn": "朋友進不來？<link>要檢查什麼</link>。",

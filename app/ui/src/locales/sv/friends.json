@@ -91,8 +91,8 @@
     "mac": "Första gången en kompis ansluter kan din Mac fråga om inkommande anslutningar ska tillåtas för spelet (CrossOver): klicka på ”Tillåt”.",
     "windows": "Första gången kan Windows fråga om spelet får passera brandväggen: tillåt det på privata nätverk. Om kompisarna fortfarande inte ser det kan Windows tro att det här wifi-nätverket är offentligt: öppna ditt wifi under ”Inställningar > Nätverk och Internet” och välj ”Privat nätverk”.",
     "join": "Kompisarna ansluter från LAN-fliken",
-    "joinNote": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i Counter-Strike, så finns din server där.",
-    "joinNoteNamed": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i Counter-Strike, så finns din server där som ”{{name}}”."
+    "joinNote": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i {{game}}, så finns din server där.",
+    "joinNoteNamed": "Öppna <b>Find Servers</b> och fliken <b>LAN</b> i {{game}}, så finns din server där som ”{{name}}”."
   },
   "direct": {
     "open": "Öppna porten på din router",
@@ -171,7 +171,7 @@
     "saving": "Sparar…"
   },
   "vps": {
-    "note": "{{name}} körs på {{host}}, så kompisarna ansluter direkt till den. De behöver sin egen kopia av Counter-Strike.",
+    "note": "{{name}} körs på {{host}}, så kompisarna ansluter direkt till den. De behöver sin egen kopia av {{game}}.",
     "canJoin": "Kompisarna kan ansluta nu",
     "startServer": "Starta servern så kan kompisarna ansluta",
     "copyAddress": "Kopiera adress",
@@ -179,8 +179,8 @@
   },
   "sendThis": "Skicka det här till dina kompisar",
   "copyMessage": "Kopiera meddelandet",
-  "note": "De behöver sin egen kopia av Counter-Strike. Välj hur de ansluter.",
-  "noteServer": "Kompisarna ansluter till {{name}}. De behöver sin egen kopia av Counter-Strike. Välj hur de ansluter.",
+  "note": "De behöver sin egen kopia av {{game}}. Välj hur de ansluter.",
+  "noteServer": "Kompisarna ansluter till {{name}}. De behöver sin egen kopia av {{game}}. Välj hur de ansluter.",
   "lanOnly": "Den här servern släpper bara in folk på ditt nätverk. Vill du använda det här väljer du ”Alla med adressen” eller ”Listad på Steam” under ”Vem som får ansluta” och sparar.",
   "how": "Hur kompisar ansluter",
   "cantGetIn": "Kommer kompisarna inte in? <link>Vad du ska kontrollera</link>.",
