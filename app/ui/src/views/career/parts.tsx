@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
-import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
+import { BusyButton, Info, SectionHead, SexPick, useConfirm, useToast } from "../../ui";
 import { failed, STATS, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
 import { FriendRecruits } from "./CareerFriends";
 import "../botfriends/botfriends.css";
@@ -687,10 +687,11 @@ export function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; bu
         <label><span>{t("first.region")}</span><select value={p.country} onChange={(e) => setP({ ...p, country: e.target.value })}>{REGIONS.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
         <label><span>{t("make.age")}</span><NumInput min={13} max={60} whole value={p.age} onChange={(age) => setP({ ...p, age })} /></label>
         <label><span>{t("make.pos")}</span><select value={p.pos} onChange={(e) => setP({ ...p, pos: e.target.value, gun: e.target.value === "awp" ? "awp" : p.gun === "awp" ? "ak47" : p.gun })}>{["entry", "awp", "support", "lurk", "anchor"].map((x) => <option key={x} value={x}>{t(`lineup.pos.${x}`)}</option>)}</select></label>
-        <label><span>{t("make.gender")}</span><select value={p.gender} onChange={(e) => setP({ ...p, gender: e.target.value })}>{["", "m", "f"].map((g) => <option key={g} value={g}>{t(`make.genders.${g || "any"}`)}</option>)}</select></label>
+        <label data-make="sex"><span>{tr("common:sexPick.label")}</span><SexPick value={p.gender} onChange={(gender) => setP({ ...p, gender })} /></label>
         <label><span>{t("make.gun")}</span><select value={p.gun} onChange={(e) => setP({ ...p, gun: e.target.value })}>{["ak47", "m4a1", "awp", "mp5", "galil", "famas", "deagle"].map((g) => <option key={g} value={g}>{g}</option>)}</select></label>
         <label className="career-make-bio"><span>{t("make.bio")}</span><input value={p.bio} maxLength={240} onChange={(e) => setP({ ...p, bio: e.target.value })} placeholder={t("make.bioPlaceholder")} /></label>
       </div>
+      <p className="muted career-sex-help"><b>{tr("common:sexPick.label")}:</b> {tr("common:sexPick.helpCareer")}</p>
       <div className="career-make-stats">
         {[...SKILLS, "aggression" as const].map((k) => (
           <label key={k} className="career-make-stat">

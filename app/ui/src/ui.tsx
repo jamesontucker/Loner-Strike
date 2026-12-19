@@ -662,6 +662,20 @@ export function Info({ text }: { text: ReactNode }) {
   );
 }
 
+/** A man or a woman: Automatic / Man / Woman, worded the same everywhere a person is made or edited
+ *  (Bot people's named bots and names, bot friends, Career's players). `value`: "" automatic, "m",
+ *  "f". The label is common:sexPick.label ("Man or woman"); the help line, common:sexPick.help*. */
+export function SexPick({ value, onChange, label, disabled, className, testId }: { value: string; onChange: (v: "" | "m" | "f") => void; label?: string; disabled?: boolean; className?: string; testId?: string }) {
+  const v = value === "f" || value === "m" ? value : "";
+  return (
+    <select className={className} value={v} disabled={disabled} aria-label={label ?? tr("common:sexPick.label")} data-sex={testId ?? ""} onChange={(e) => onChange(e.target.value as "" | "m" | "f")}>
+      <option value="">{tr("common:sexPick.auto")}</option>
+      <option value="m">{tr("common:sexPick.man")}</option>
+      <option value="f">{tr("common:sexPick.woman")}</option>
+    </select>
+  );
+}
+
 /** A button that shows a spinner and another label while its action runs. */
 export function BusyButton({ busy, label, busyLabel, className = "btn", disabled, onClick, type = "button", title }: { busy: boolean; label: ReactNode; busyLabel: string; className?: string; disabled?: boolean; onClick?: () => void; type?: "button" | "submit"; title?: string }) {
   return (

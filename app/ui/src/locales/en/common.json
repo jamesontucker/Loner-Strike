@@ -230,5 +230,14 @@
     "onComputer": "Set the game up on the computer that runs Loner-Strike.",
     "getIt": "Get the game",
     "stillNone": "Still no Counter-Strike 1.6 or Condition Zero found. If it's in another Steam library or on another drive, choose its Half-Life folder."
+  },
+  "sexPick": {
+    "label": "Man or woman",
+    "auto": "Automatic",
+    "man": "Man",
+    "woman": "Woman",
+    "helpBots": "Automatic goes by the name and the Men and women slider on the Bots page. Voice, chat and AI Conversation follow it.",
+    "helpFriend": "Automatic goes by the name and the Men and women slider, or by the career's mix in Career. Voice, chat and AI Conversation follow it.",
+    "helpCareer": "Automatic goes by the career's mix of men and women. Voice, chat, AI Conversation and the texts (he or she) follow it."
   }
 }

@@ -194,6 +194,9 @@ pub struct Change {
     pub team: Option<String>,
     /// the mic habit on the card: "loves", "sometimes", "rarely", or "auto" (worked out from the card)
     pub mic: Option<String>,
+    /// a man or a woman: "m", "f", or "" (automatic: by the name and the Men and women slider in a
+    /// game, the career's own slider in Career)
+    pub gender: Option<String>,
 }
 
 pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
@@ -224,6 +227,12 @@ pub fn update(s: &mut Store, id: &str, ch: &Change) -> Result<(), String> {
             return Err(crate::i18n::Msg::new("botfriends.badMic", "A mic habit is loves talking, sometimes, rarely, or automatic.").en());
         }
         f.card.mic = if m == "auto" { String::new() } else { m.clone() };
+    }
+    if let Some(g) = &ch.gender {
+        if !["", "m", "f"].contains(&g.as_str()) {
+            return Err(crate::i18n::Msg::new("botfriends.badGender", "A man or a woman is man, woman, or automatic.").en());
+        }
+        f.card.gender = g.clone();
     }
     Ok(())
 }
@@ -486,6 +495,14 @@ fn people_line(f: &Friend) -> String {
     }
     if !has("region", &traits) && !c.country.is_empty() {
         traits.push(format!("region={}", c.country));
+    }
+    // (a man or a woman chosen on the card: gm_people puts it ahead of the name and gm_women, and
+    // voice, chat and AI Conversation follow it; automatic writes nothing)
+    traits.retain(|t| !t.starts_with("sex="));
+    match c.gender.as_str() {
+        "f" => traits.push("sex=woman".into()),
+        "m" => traits.push("sex=man".into()),
+        _ => {}
     }
     format!(
         "{}|{}|{} aim={} reflexes={} aggression={} teamwork={}",
@@ -786,6 +803,9 @@ struct UpdateReq {
     /// the friend's mic habit: loves, sometimes, rarely, auto
     #[serde(default)]
     mic: Option<String>,
+    /// a man or a woman: m, f, or "" (automatic)
+    #[serde(default)]
+    gender: Option<String>,
 }
 
 async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<UpdateReq>) -> Reply {
@@ -798,7 +818,7 @@ async fn api_update(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
                 s.notes.clear();
             }
             if let Some(id) = &req.id {
-                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone(), mic: req.mic.clone() })?;
+                update(s, id, &Change { invited: req.invited, always: req.always, team: req.team.clone(), mic: req.mic.clone(), gender: req.gender.clone() })?;
             }
             Ok(Value::Null)
         })
@@ -1022,6 +1042,14 @@ mod tests {
         let fr = lines.iter().position(|l| *l == "[friends]").unwrap();
         assert_eq!(&lines[fr + 2..], ["Mira|1|random|1|real", "Nap|1|with|0|bot", "Leek|0|random|0|made"]);
         assert!(ini.ends_with("\r\n"));
+        // a man or a woman chosen on the card goes on its line (gm_people: ahead of the name); automatic writes none
+        assert!(!ini.contains("sex="));
+        assert!(update(&mut s, &b, &Change { gender: Some("robot".into()), ..Default::default() }).is_err());
+        update(&mut s, &b, &Change { gender: Some("f".into()), ..Default::default() }).unwrap();
+        let mira = friends_ini(&s).lines().find(|l| l.starts_with("Mira|")).unwrap().to_string();
+        assert!(mira.contains("sex=woman aim="), "{mira}");
+        update(&mut s, &b, &Change { gender: Some(String::new()), ..Default::default() }).unwrap();
+        assert!(!friends_ini(&s).contains("sex="));
         let db = profiles_db(&s);
         assert!(db.contains("Template LSFriend\r\n\tSkill = 60"));
         assert!(db.contains("\tDifficulty = EASY+NORMAL+HARD+EXPERT"));

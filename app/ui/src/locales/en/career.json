@@ -2237,13 +2237,7 @@
     "left_other": "{{count}} points left.",
     "over_one": "{{count}} point over the budget.",
     "over_other": "{{count}} points over the budget.",
-    "add_f": "Bring her to tryouts",
-    "gender": "Player",
-    "genders": {
-      "any": "Automatic",
-      "m": "Man",
-      "f": "Woman"
-    }
+    "add_f": "Bring her to tryouts"
   },
   "recordings": {
     "title": "Recordings",
@@ -4972,8 +4966,6 @@
     "fillNote": "A clan plays five. Missing players are made at its strength when the league is used.",
     "benchNote": "Players after the fifth start on the bench.",
     "gun": "Gun",
-    "gender": "Man or woman",
-    "bySlider": "By the slider",
     "kind": "Kind",
     "kindAny": "Any",
     "trait": {

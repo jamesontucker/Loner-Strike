@@ -253,11 +253,7 @@
     "note": "These points only play when bots play a night without you. In nights you play, your numbers are yours.",
     "btn": "Make my player",
     "save": "Save",
-    "full": "The clan's roster is full. Ask the host to make room.",
-    "look": "Look",
-    "lookAny": "The career's mix",
-    "lookM": "Man",
-    "lookF": "Woman"
+    "full": "The clan's roster is full. Ask the host to make room."
   },
   "ready": {
     "title": "Ready check: vs {{vs}} on {{map}}",

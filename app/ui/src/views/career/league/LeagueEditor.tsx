@@ -6,8 +6,8 @@
 // server checks the file (/api/career/league-check) when asked and when it's used.
 import { useMemo, useState } from "react";
 import { postJson } from "../../../api";
-import { useT } from "../../../i18n";
-import { BusyButton, Info, useToast } from "../../../ui";
+import { tr, useT } from "../../../i18n";
+import { BusyButton, Info, SexPick, useToast } from "../../../ui";
 import { useMaps } from "../../../queries";
 import { archLabel, word } from "../../tools/people/words";
 import { Crest, surprise } from "../art";
@@ -308,10 +308,8 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                       </div>
                       <div className="lge-row3">
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.from")}</span><select value={player.country} onChange={(e) => setPlayer({ country: e.target.value })}>{choices.regions.map((r) => <option key={r} value={r}>{t(`regions.${r}`)}</option>)}</select></label>
-                        <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.gender")}</span>
-                          <select value={player.gender} onChange={(e) => setPlayer({ gender: e.target.value })}>
-                            <option value="">{t("leagueEditor.bySlider")}</option><option value="m">{t("people.men")}</option><option value="f">{t("people.women")}</option>
-                          </select>
+                        <label className="lge-f" data-player="sex"><span className="rooms-lab">{tr("common:sexPick.label")} <Info text={tr("common:sexPick.helpCareer")} /></span>
+                          <SexPick value={player.gender} onChange={(gender) => setPlayer({ gender })} />
                         </label>
                         <label className="lge-f"><span className="rooms-lab">{t("leagueEditor.kind")}</span>
                           <select value={player.arch ?? ""} onChange={(e) => setPlayer({ arch: e.target.value })}>

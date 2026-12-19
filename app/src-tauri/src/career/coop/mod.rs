@@ -598,6 +598,9 @@ fn card(c: &Career, p: &Player, full: bool) -> Value {
         v["stats"] = json!(p.stats);
         v["morale"] = json!(p.morale);
         v["bio"] = p.extra.get("bio").cloned().unwrap_or(Value::Null);
+        // (a man or a woman chosen when they made the player: "m" / "f"; "" automatic, the career's mix)
+        let chosen = p.extra.get(super::people::GENDER_FROM_FILE).and_then(|v| v.as_bool()) == Some(true);
+        v["gender"] = json!(if chosen { super::people::gender(p) } else { "" });
         v["drift"] = p.extra.get("drift").cloned().unwrap_or(Value::Null);
         v["awards"] = p.extra.get("awards").cloned().unwrap_or(Value::Null);
         v["memories"] = json!(p.memories.iter().rev().take(12).collect::<Vec<_>>());
@@ -1194,6 +1197,11 @@ pub fn make_player(c: &mut Career, m: &Mate, r: &MakeReq) -> Result<String, Stri
         match made.extra.get("g") {
             Some(g) => p.extra.insert("g".into(), g.clone()),
             None => p.extra.remove("g"),
+        };
+        let gfile = super::people::GENDER_FROM_FILE;
+        match made.extra.get(gfile) {
+            Some(g) => p.extra.insert(gfile.into(), g.clone()),
+            None => p.extra.remove(gfile),
         };
         return Ok(pid);
     }

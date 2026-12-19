@@ -8,11 +8,11 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Banner, BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { Banner, BusyButton, Info, LoadError, Segmented, SexPick, useConfirm, useToast } from "../../../ui";
 import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
-import { checkPeople, exportPeople, importPeople, NO_HOBBY_EDITS, peopleStatus, restorePeople, savePeople, shippedPeople, type Arch, type Catalog, type HobbyEdits, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
+import { checkPeople, exportPeople, importPeople, NO_HOBBY_EDITS, peopleStatus, restorePeople, savePeople, sexOfPick, sexPickOf, shippedPeople, type Arch, type Catalog, type HobbyEdits, type NameEdits, type People as PeopleModel, type Problem, type Status, type Who } from "./peopleApi";
 import { archLabel, cheatWord, groupLabel, HACKER_LEVEL, hobbyLabel, letterDesc, STYLE_NOTES, TRAIT_WORDS, word } from "./words";
 import { hobbyList, hobbyWordProblems, Hobbies } from "./Hobbies";
 import "./people.css";
@@ -412,6 +412,8 @@ export default function People() {
     setNewName("");
   };
   const removeName = (n: string) => {
+    // (its Man or woman goes with it)
+    if ((people.sexes ?? []).some((x) => x.name === n)) setPeople({ ...people, sexes: people.sexes!.filter((x) => x.name !== n) });
     setNames(names.filter((x) => x !== n));
     setEdits((e) => (e.added.includes(n) ? { ...e, added: e.added.filter((x) => x !== n) } : { ...e, removed: [...e.removed, n] }));
   };
@@ -430,6 +432,8 @@ export default function People() {
     }));
   };
   const renameName = (from: string, to: string) => {
+    // (its Man or woman goes to the new name)
+    if ((people.sexes ?? []).some((x) => x.name === from)) setPeople({ ...people, sexes: people.sexes!.map((x) => (x.name === from ? { ...x, name: to } : x)) });
     setNames(names.map((x) => (x === from ? to : x)));
     setEdits((e) => {
       if (e.added.includes(from)) return { ...e, added: e.added.map((x) => (x === from ? to : x)) };
@@ -491,6 +495,20 @@ export default function People() {
     setOnDisk(null);
   };
   const whoOf = (n: string) => who.find((w) => w.name === n);
+  // Man or woman for a name: a named bot's own (Named bots) when it is one, else people.ini [sex]
+  const bareOf = (n: string) => n.replace(/^\s*[[({<|][^\])}>|]*[\])}>|]\s*/, "").trim().toLowerCase();
+  const namedOf = (n: string) => (people.fixed ?? []).findIndex((f) => bareOf(f.name) === bareOf(n));
+  const sexOf = (n: string) => {
+    const i = namedOf(n);
+    if (i >= 0) return sexPickOf(people.fixed![i].sex);
+    return sexPickOf((people.sexes ?? []).filter((x) => bareOf(x.name) === bareOf(n)).pop()?.sex);
+  };
+  const setSex = (n: string, v: string) => {
+    const i = namedOf(n);
+    if (i >= 0) return setPeople({ ...people, fixed: people.fixed!.map((f, j) => (j === i ? { ...f, sex: sexOfPick(v) } : f)) });
+    const rest = (people.sexes ?? []).filter((x) => bareOf(x.name) !== bareOf(n));
+    setPeople({ ...people, sexes: v ? [...rest, { name: n, sex: sexOfPick(v) }] : rest });
+  };
   // (a hobby's name: what they call it in English chat, unsaved changes too, else Loner-Strike's name)
   const ownWords: Record<string, string> = { ...(st.hobbyWords ?? {}) };
   for (const w of hobbyEdits.words) if (w.lang === "en") ownWords[w.hobby] = w.word;
@@ -588,6 +606,9 @@ export default function People() {
               {tx("names")} <span className="muted pp-count">{names.length}</span>
             </h3>
             <p className="muted pp-hint">{tx("namesBotRegularsGet")}</p>
+            <p className="muted pp-hint" data-names="sex-help">
+              <b>{tr("common:sexPick.label")}:</b> {tr("common:sexPick.helpBots")}
+            </p>
             <div className="row pp-add">
               <input className="search pp-newname" value={newName} placeholder={tx("addName")} aria-label={tx("addName")} maxLength={40} onChange={(e) => setNewName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addName()} />
               <button type="button" className="btn" disabled={!!nameProblem(newName, names)} onClick={addName}>
@@ -632,6 +653,7 @@ export default function People() {
                             </span>
                           )}
                         </span>
+                        <SexPick className="pp-sex" label={tx("sexFor", { n })} testId={n} value={sexOf(n)} onChange={(v) => setSex(n, v)} />
                         <span className="pp-name-actions">
                           <button type="button" className="btn small" onClick={() => setRenaming({ from: n, to: n })}>
                             {tx("rename")}

@@ -585,7 +585,7 @@ assign(id)
 	g_Voice[id] = -1
 	if (!g_VCount)
 		return
-	new name[32], had[24], v[24]
+	new name[32], had[24], v[24], keep = -1
 	get_user_name(id, name, charsmax(name))
 	// (a card's voice, as the app pinned it for this game: kept whatever the bot chats in)
 	new bool:pinned = g_Pinned && TrieGetString(g_Pinned, name, had, charsmax(had))
@@ -601,10 +601,17 @@ assign(id)
 		new cast = pinned ? -1 : native_cast(name)
 		if (i >= 0 && (cast < 0 || (g_VNative[i] && g_VLang[i] == cast)))
 		{
-			g_Voice[id] = i
-			if (!equal(had, g_VName[i]) || pinned)
-				store(name, i)
-			return
+			// (a man's voice stored for a bot that's a woman now, or the other way round: a man or a woman
+			// chosen for it in Bot people, or the Men and women slider moved: one that fits is picked again;
+			// a card's own voice stays as the person picked it)
+			if (pinned || g_VSex[i] == trait(id, "woman", 0))
+			{
+				g_Voice[id] = i
+				if (!equal(had, g_VName[i]) || pinned)
+					store(name, i)
+				return
+			}
+			keep = i
 		}
 	}
 	new i = pick(id, name)
@@ -613,6 +620,9 @@ assign(id)
 		g_Voice[id] = i
 		store(name, i)
 	}
+	// (no voice that fits left: the stored one, as before)
+	else if (keep >= 0)
+		g_Voice[id] = keep
 }
 
 voice_index(const v[])

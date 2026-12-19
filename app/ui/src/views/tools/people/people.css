@@ -83,7 +83,7 @@
 .pp-named { display: grid; gap: 16px; }
 .pp-named .search { width: 100%; margin-bottom: 8px; }
 .pp-named-list .pp-name-row { align-items: flex-start; }
-.pp-named-form { flex: 1 1 100%; display: grid; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0 4px; max-width: 860px; }
+.pp-named-form { flex: 1 1 100%; display: grid; align-items: start; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0 4px; max-width: 860px; }
 @media (max-width: 700px) { .pp-named-form { grid-template-columns: minmax(0, 1fr); } }
 .pp-named-form .pp-problems { grid-column: 1 / -1; }
 .pp-named-field { display: grid; gap: 4px; font-size: 14px; }
@@ -139,3 +139,12 @@
 .pp-hob-uses p { margin: 6px 0 0; }
 .pp-hob-mine { margin-top: 4px; }
 .pp-hob-remove-actions { gap: 8px; flex-wrap: wrap; }
+/* Man or woman: a small pick on each name's row, and the help line under it in a named bot's form */
+.pp-sex { flex: none; max-width: 14ch; padding: 3px 6px; font-size: 13px; }
+/* Regulars' names on a narrow panel (1024 beside Who has which name): who a name is goes under it, so the
+   name, its Man or woman and Rename / Remove stay on one line */
+.pp-names:not(.pp-named-list) { container-type: inline-size; }
+@container (max-width: 600px) {
+  .pp-name-row .pp-who { order: 9; flex-basis: 100%; }
+}
+.pp-named-help { font-size: 13px; }
