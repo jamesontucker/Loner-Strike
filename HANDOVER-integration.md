@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Install 4 (integration, 2026-12-19 15:20-): merged into feat14 (--no-ff, all clean): modes-settings 3e4aff0d6, overlay-audit e0f0725b0,
+micspam2 bec3e30ba, srvmaps d1073e5ef, rehlds-ls11 1b8ed12f3, wktest 2cedbbea8. **Pin install-r60 84ea26186** (app only; career-growth and
+hardcore to come). App gates f14r14a/b on brain r11b (g13a, selftests, cargo full + MCP; Playwright fake/configs, WebKit touched + career-overlay
++ rotation-server-maps, editor); the ZE/ZP regs (ZP 4.3 speed 189 -> 300), Practice, nights and the voice gate wait for brain r12. Brain r12 trial
+merge (merge-tree, ~/regamedll-feat14): ls-120zehuman bc5e3768 + ls-120modecvars c7f35d29 + ls-120bombstall 64b811c8 on r11b 710a4dc6 - clean
+(zehuman and bombstall both touch cs_bot.h, cs_bot_ls.cpp: compile check with the final heads). Linux: overlay-audit's Wayland code compiles on
+Linux only - needs the install-4 Linux app build.
 ## Queued for install 4: modes-settings-120 **3e4aff0d6** (47 commits on feat14 4d9f42a79, ~/loner-strike-modeset): ~130 new Rules rows, Rules
 tables (ZP classes and items, SuperHero heroes, BR loot), base.cfg leak resets, visibility from the family table, MODE_GAME_CVARS for the brain's
 mp_ls_* (needs brain ls-120modecvars c7f35d29 in r12: ZE armor and Last Stand grenade limits do nothing without it). Its tests: modetables 5/5,
