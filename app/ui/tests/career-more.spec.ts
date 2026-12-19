@@ -6,10 +6,10 @@ import { careerTab } from "./app-fakes";
 import { moreCareer, openMore } from "./more-fakes";
 
 const SUBS: Record<string, string[]> = {
-  Clan: ["Crest & tag", "Gear", "Trophies", "Scrapbook"],
+  Clan: ["Fund", "Gear", "Crest & tag", "Trophies", "Scoreboards"],
   League: ["This season", "Rivals"],
-  Browser: ["Our clan site", "League forums", "fragwire.net", "HLTV"],
-  Team: ["Roster", "Your role", "Recruit", "Transfers", "Real life", "Friends"],
+  Web: ["Our site", "Forums", "fragwire.net", "HLTV"],
+  Team: ["Roster", "Recruit", "Transfers", "Away", "Friends & co-op"],
 };
 const subs = (page: import("@playwright/test").Page) => page.locator(".career-menu-subs .career-menu-sub");
 
@@ -32,9 +32,9 @@ test("a Focused world keeps the clan site and forums, not the extras", async ({ 
   await openMore(page, c, "clan");
   await expect(subs(page).filter({ hasText: "Trophies" })).toBeVisible();
   await expect(subs(page).filter({ hasText: "Gear" })).toHaveCount(0);
-  await careerTab(page, "Browser");
-  await expect(subs(page).filter({ hasText: "Our clan site" })).toBeVisible();
-  await expect(subs(page).filter({ hasText: "League forums" })).toBeVisible();
+  await careerTab(page, "Web");
+  await expect(subs(page).filter({ hasText: "Our site" })).toBeVisible();
+  await expect(subs(page).filter({ hasText: "Forums" })).toBeVisible();
   await expect(subs(page).filter({ hasText: "HLTV" })).toHaveCount(0);
   await expect(subs(page).filter({ hasText: "fragwire.net" })).toHaveCount(0);
 });

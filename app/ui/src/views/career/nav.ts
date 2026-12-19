@@ -15,9 +15,11 @@ export const READY: Tab[] = ["lineup", "scouting", "practice", "night"];
 /** the menu item a page sits under */
 export function menuParent(t: string): Tab {
   if (t === "lineup" || t === "practice" || t === "scouting" || t === "night" || t === "result" || t === "why") return "week";
-  if (t === "tryouts" || t === "coop") return "team";
+  // (Friends & co-op is one page under Team; the old Career settings › Co-op opens it: CAREER-IA P-07)
+  if (t === "tryouts" || t === "coop" || t === "coop-rules") return "team";
   if (t === "fund") return "clan";
-  if (t === "coop-rules" || t === "help") return "settings";
+  // (Help has its own row now, under Career settings: P-08)
+  if (t === "help") return "help";
   if (WEB_PAGES.includes(t)) return "browser";
   if (t === "m-pickup") return "locker";
   return parentTab(t) as Tab;
@@ -26,25 +28,26 @@ export function menuParent(t: string): Tab {
 /** a cup or a claim has happened in this career (their pages show up only then) */
 const hadCup = (v: View) => !!v.more?.cups?.cup || (v.more?.cups?.history?.length ?? 0) > 0;
 
-/** The career's menu: Home, Locker room, Team, League, Browser, Clan, Career settings, each with its
- *  pages (only the ones that have something: Cups after the first cup). */
+/** The career's menu (CAREER-IA M3): Home, Locker room, Team, League, Web, Clan, Career settings and
+ *  Help, each with its pages (only the ones that have something: Cups after the first cup). Your
+ *  role is a line on Roster and Lineup, Locker room memory a part of This career, co-op one page
+ *  with Friends; their old ids still open (Career.tsx). */
 export function buildMenu(view: View, t: T): MenuItem[] {
   const on = (f: string) => featureOn(view, f);
   const sub = (id: string, label: string, count?: number) => ({ id, label, count });
   return [
     { id: "week", label: t("tabs.home"), icon: "welcome", subs: [] },
-    { id: "locker", label: t("tabs.locker"), icon: "friends", count: view.waiting, subs: [] },
+    { id: "locker", label: t("tabs.locker"), icon: "chat", count: view.waiting, subs: [] },
     {
       id: "team",
       label: t("tabs.team"),
       icon: "players",
       subs: [
         sub("team", t("menu.roster")),
-        sub("team#role", t("menu.role")),
         sub(view.tryouts ? "tryouts" : "m-make", t("menu.recruit")),
         ...(on("transfers") ? [sub("m-transfers", t("menu.transfers"))] : []),
         ...(on("life") ? [sub("m-life", t("menu.life"))] : []),
-        sub("coop", t("menu.friends")),
+        sub("coop", t("menu.friendsCoop")),
       ],
     },
     { id: "league", label: t("tabs.league"), icon: "stats", subs: [sub("league", t("menu.overview")), sub("m-rivals", t("menu.rivals")), ...(on("cups") && hadCup(view) ? [sub("m-cup", t("menu.cups"))] : [])] },
@@ -60,7 +63,8 @@ export function buildMenu(view: View, t: T): MenuItem[] {
         ...((view.more?.site.rivalSites?.length ?? 0) > 0 ? [sub("m-rivalsite", t("browser.rivalSites"))] : []),
       ],
     },
-    { id: "clan", label: t("tabs.clan"), icon: "skins", subs: [sub("clan", t("menu.crest")), ...(view.money ? [sub("fund", t("menu.fund"))] : []), ...(on("gear") ? [sub("m-gear", t("menu.gear"))] : []), sub("m-cabinet", t("menu.trophies")), sub("m-scrapbook", t("menu.scrapbook"))] },
+    // (money first: the fund is the weekly one; Clan opens on it when the career has money)
+    { id: "clan", go: view.money ? "fund" : undefined, label: t("tabs.clan"), icon: "skins", subs: [...(view.money ? [sub("fund", t("menu.fund"))] : []), ...(on("gear") ? [sub("m-gear", t("menu.gear"))] : []), sub("clan", t("menu.crest")), sub("m-cabinet", t("menu.trophies")), sub("m-scrapbook", t("menu.scrapbook"))] },
     {
       id: "settings",
       label: t("menu.settings"),
@@ -70,13 +74,11 @@ export function buildMenu(view: View, t: T): MenuItem[] {
         sub("settings", t("menu.thisCareer")),
         ...(view.more ? [sub("m-world", t("menu.livingWorld"))] : []),
         sub("settings#notify", t("menu.notify")),
-        sub("settings#memory", t("menu.memory")),
         ...(view.recordings ? [sub("settings#storage", t("menu.storage"))] : []),
-        sub("coop-rules", t("menu.coop")),
         ...(view.career.league ? [sub("settings#advanced", t("menu.advanced"))] : []),
-        sub("help", t("menu.help")),
       ],
     },
+    { id: "help", label: t("menu.help"), icon: "help", subs: [] },
   ];
 }
 
@@ -90,7 +92,7 @@ export function crumbs(view: View, tab: string, items: MenuItem[], t: T, webPage
   const parent = menuParent(tab);
   const item = items.find((i) => i.id === (readyStep >= 0 ? "week" : parent));
   const out: { label: string; go?: string }[] = [{ label: c.clan.name, go: "week" }];
-  if (item) out.push({ label: item.label, go: item.id });
+  if (item) out.push({ label: item.label, go: item.go ?? item.id });
   if (readyStep >= 0) {
     out.push({ label: t("menu.getReady") });
     out.push({ label: `${readyStep + 1}. ${t(`home.steps.${READY[readyStep]}.name`)}` });

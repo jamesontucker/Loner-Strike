@@ -135,16 +135,16 @@ function Stage({ view, openTab, nm }: { view: View; openTab: TabProps["openTab"]
   return (
     <section className="lg-stage" style={{ backgroundImage: `url(${stageArt})` }} aria-label={t("league2.nextMatch")}>
       <div className="lg-men l" aria-hidden="true">
-        {left.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={150} className="lg-man" />)}
+        {left.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={104} className="lg-man" />)}
       </div>
       <div className="lg-men r" aria-hidden="true">
-        {theirs.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={150} className="lg-man" />)}
+        {theirs.map((id) => <Portrait key={id} id={id} name={person(id).name} game={c.game} size={104} className="lg-man" />)}
       </div>
       <div className="lg-vsbox">
         <div className="lg-vs">
-          <div><Crest clan={c.clan} size={112} /><b>{c.clan.name}</b></div>
+          <div><Crest clan={c.clan} size={56} /><b>{c.clan.name}</b></div>
           <em>{t("league.vs")}</em>
-          <div><Crest clan={nm.clan(n.vs)} size={112} /><b>{them}</b></div>
+          <div><Crest clan={nm.clan(n.vs)} size={56} /><b>{them}</b></div>
         </div>
         <p>{where}{stakes ? ` ${stakes}` : ""}</p>
         {/* (Get ready means the same everywhere: the night's page) */}
@@ -445,35 +445,41 @@ export function League({ view, setView, openTab }: TabProps) {
           ))}
         </section>
       )}
-      <div className="lg-top">
-        {s.ended ? <Ended view={view} setView={setView} /> : <Stage view={view} openTab={openTab} nm={nm} />}
-        <Road view={view} nm={nm} />
-      </div>
-      {view.worlds && (view.worlds.qualified || view.worlds.lan) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} openTab={openTab} />}
-      {c.customWorld && <OwnLeague view={view} open={() => setEditing(true)} />}
-      <div className="lg-two">
-        <section className="lg-box lg-mapbox">
-          <div className="lg-world-wrap">
-            <WorldMap c={c} home={home} sel={sel} pick={setSel} />
+      {/* (CAREER-IA option A: a slimmer next-match hero, the season strip, then the table at half the
+          width with the map beside it; narrow, they stack hero, table, map, strip: league.css .lg-head) */}
+      <div className="lg-head">
+        <div className="lg-top">{s.ended ? <Ended view={view} setView={setView} /> : <Stage view={view} openTab={openTab} nm={nm} />}</div>
+        <div className="lg-head-road"><Road view={view} nm={nm} /></div>
+        {((view.worlds && (view.worlds.qualified || view.worlds.lan)) || c.customWorld) && (
+          <div className="lg-head-extra">
+            {view.worlds && (view.worlds.qualified || view.worlds.lan) && <WorldFinals view={view} setView={setView} name={nm.name} tag={nm.tag} openTab={openTab} />}
+            {c.customWorld && <OwnLeague view={view} open={() => setEditing(true)} />}
           </div>
-          <div className="lg-regions" role="group" aria-label={t("league2.regionsLabel")}>
-            {REGION_ORDER.map((r) => (
-              <button key={r} type="button" aria-pressed={r === sel} onClick={() => setSel(r)}>{t(`league2.regions.${r}.name`)}</button>
-            ))}
-          </div>
-          {view.world ? (
-            <RegionCaption view={view} sel={sel} />
-          ) : (
-            <div className="lg-wcap">
-              <p>
-                <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {!(sel === home && c.customLeague) && t(`league2.regions.${sel}.note`)}
-                {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
-              </p>
-              {sel === home && <span className="lg-dim">{t("league2.home")}</span>}
+        )}
+        <div className="lg-two">
+          <Table view={view} nm={nm} />
+          <section className="lg-box lg-mapbox">
+            <div className="lg-world-wrap">
+              <WorldMap c={c} home={home} sel={sel} pick={setSel} />
             </div>
-          )}
-        </section>
-        <Table view={view} nm={nm} />
+            <div className="lg-regions" role="group" aria-label={t("league2.regionsLabel")}>
+              {REGION_ORDER.map((r) => (
+                <button key={r} type="button" aria-pressed={r === sel} onClick={() => setSel(r)}>{t(`league2.regions.${r}.name`)}</button>
+              ))}
+            </div>
+            {view.world ? (
+              <RegionCaption view={view} sel={sel} />
+            ) : (
+              <div className="lg-wcap">
+                <p>
+                  <b className="lg-sig">{sel === home ? s.name : t(`league2.regions.${sel}.name`)}.</b> {!(sel === home && c.customLeague) && t(`league2.regions.${sel}.note`)}
+                  {there.length > 0 && <> {t("league2.fromThere", { clans: there.map((o) => o.name).join(", ") })}</>}
+                </p>
+                {sel === home && <span className="lg-dim">{t("league2.home")}</span>}
+              </div>
+            )}
+          </section>
+        </div>
       </div>
       <RegionalCups view={view} setView={setView} openTab={openTab} />
       {shown.map((w) => {

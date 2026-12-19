@@ -205,7 +205,7 @@
     "league": "League",
     "locker": "Locker room",
     "me": "My player",
-    "scrapbook": "Scrapbook"
+    "scrapbook": "Scoreboards"
   },
   "person": "Person",
   "bot": "Bot",
@@ -316,7 +316,7 @@
     "score": "Round {{round}} of {{max}}: {{us}} - {{them}}"
   },
   "scrap": {
-    "none": "No co-op nights with a scrapbook card yet.",
+    "none": "No co-op nights with a scoreboard card yet.",
     "alt": "The final scoreboard vs {{vs}} on {{map}}",
     "mine": "you {{k}}-{{d}}, {{adr}} damage a round, rating {{rating}}"
   },

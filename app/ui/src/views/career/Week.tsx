@@ -17,6 +17,7 @@ import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./mor
 import { StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
 import { GuideHandoff, NeedsYou, readyStart, stepKey, useGuide, waiter } from "./home";
+import { Glance, NewNote, NewSeason } from "./homeStatus";
 import { startReady } from "./nav";
 import { gameOf, KeepButton } from "./live/WatchMatch";
 
@@ -72,20 +73,41 @@ export default function Week({ view, setView, openTab }: TabProps) {
                 <small className="wk-dim">{t(view.role?.kind === "coach" ? "home.signFirstNoteCoach" : "home.signFirstNote", { day: dayName(tonightDay) })}</small>
               </span>
             ) : oldWaiting(c) && tonight.state === "next" ? (
-              <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
-            ) : tonight.state === "next" ? (
               <span className="hm-go">
-                <button type="button" className="wk-go" onClick={() => (startReady(), pick("night", tonight.id), openTab(readyStart(tonight)))}>{t("week2.getReadyFor", { day: dayName(tonightDay) })}</button>
-                <button type="button" className="link" onClick={() => goTo(openTab, "night", tonight.id)}>{t("home.playNow")}</button>
+                <button type="button" className="wk-go" onClick={() => openTab("locker")}>{t("home.answer", { name: waiter(c) })}</button>
+                <small className="wk-dim">{t("home.lockerThenReady")}</small>
               </span>
+            ) : tonight.state === "next" ? (
+              // (F-28: after the first match night, Play it is the main button and Get ready the
+              // second; before it, and whenever it can't start from here, Get ready leads)
+              <NextUpGo view={view} n={tonight} setView={setView} openTab={openTab} day={dayName(tonightDay)} />
             ) : (
               <button type="button" className="wk-go" onClick={() => goTo(openTab, "night", tonight.id)}>{t("home.toTonight")}</button>
             )}
           </div>
         )}
-        {!guide.cur && <GuideHandoff view={view} />}
-        <NeedsYou view={view} openTab={openTab} skipLocker={!guide.cur && !!tonight && oldWaiting(c) && tonight.state === "next"} />
+        {/* (CAREER-IA M2: the season over leads Home: how it ended, and what's wrong) */}
+        {!tonight && (
+          <div className="hm-next wk-box hm-ended" data-season-over>
+            <div className="hm-next-text">
+              <span className="hm-lbl">{t("home.seasonOver", { season: t(`seasons.${c.season || "spring"}`), year: c.year })}</span>
+              <b className="hm-what">{c.league?.ended ? t(`league2.endedTitle.${c.league.ended}`) : t("night.allDone")}</b>
+              <span className="wk-dim">{c.league ? t("home.seasonOverLine") : t("night.allDone")}</span>
+              {warnings.map((w) => (
+                <span key={w.key} className={w.key === "leaving" ? "wk-sm" : "wk-sm career-warn"}>
+                  <b>{t(`warnings.${w.key}.title`)}</b> {t(`warnings.${w.key}.text`, w.args as Record<string, string | number>)}
+                </span>
+              ))}
+            </div>
+            {c.league && <button type="button" className="wk-go" onClick={() => openTab("league")}>{t("week2.toSeasonEnd")}</button>}
+          </div>
+        )}
+        <NeedsYou view={view} openTab={openTab} />
       </section>
+      {!guide.cur && <GuideHandoff view={view} />}
+      <NewSeason view={view} openTab={openTab} />
+      <NewNote view={view} openTab={openTab} guide={!!guide.cur} />
+      <Glance view={view} openTab={openTab} />
       <section className="wk-hdr hm-weekhead">
         <div>
           <h2>{t("week2.title")}</h2>
@@ -94,7 +116,7 @@ export default function Week({ view, setView, openTab }: TabProps) {
           </p>
         </div>
       </section>
-      {warnings.length > 0 && (
+      {warnings.length > 0 && !!tonight && (
         <section className="panel career-warnings" role="status">
           {warnings.map((w) => (
             <p key={w.key} className={w.key === "leaving" ? "" : "career-warn"}>
@@ -106,13 +128,6 @@ export default function Week({ view, setView, openTab }: TabProps) {
       <ol className="wk-days hm-days" style={{ ["--wk-cols" as string]: cols }} aria-label={t("week2.daysLabel")}>
         {shown.map((x) => (x.kind === "free" ? <FreeDays key={x.days[0].dow} days={x.days} /> : <DayCard key={x.d.dow} d={x.d} view={view} tonight={tonight} setView={setView} openTab={openTab} />))}
       </ol>
-      {!tonight && (
-        // (the season's over: one clear way on, to the League's end of season and Start next season)
-        <div className="wk-row career-done">
-          <p className="wk-dim">{c.league?.ended ? <b>{t(`league2.endedTitle.${c.league.ended}`)}. </b> : null}{t("night.allDone")}</p>
-          {c.league && <button type="button" className="wk-go" onClick={() => openTab("league")}>{t("week2.toSeasonEnd")}</button>}
-        </div>
-      )}
       {/* (careerux: the rhythm line only for Real time, where it says your match nights; on your own
           pace the days above already show it) */}
       {realtime && <Rhythm days={days} clock={view.clock} />}
@@ -560,6 +575,38 @@ function BotsPlaying({ view, setView, openTab }: { view: View; setView?: TabProp
       </ul>
       <p className="wk-sm wk-dim wk-bots-foot">{t("week2.botsFoot")}</p>
     </div>
+  );
+}
+
+/** Next up's buttons for a night that's next (F-28): once the first match night is played, Play it
+ *  (Watch for a coach) starts the night from Home and Get ready is the second way; before that, or
+ *  when it can't start from here (no game, short of five, Real time not open yet, co-op), Get ready
+ *  leads with To tonight beside it. */
+function NextUpGo({ view, n, setView, openTab, day }: { view: View; n: Night; setView: (v: View) => void; openTab: TabProps["openTab"]; day: string }) {
+  const { t } = useT("career");
+  const c = view.career;
+  const a = useNightActions(c, n, setView);
+  const gameReady = useGameReady().ready;
+  const clock = view.clock;
+  const pastFirst = !!view.firstWeekDone || c.nights.some((x) => x.state === "done" && x.kind === "match");
+  const closed = clock?.pace === "realtime" && !!n.at && clock.now + clock.openEarly < n.at;
+  const short = !!view.tryouts && !view.tryouts.ready && n.kind !== "tryout";
+  const coop = !!(c as { coop?: { on?: boolean } }).coop?.on;
+  const coach = view.role?.kind === "coach" && n.kind !== "tryout";
+  const ready = () => (startReady(), pick("night", n.id), openTab(readyStart(n)));
+  if (!pastFirst || !ON_THIS_COMPUTER || !gameReady || closed || short || coop) {
+    return (
+      <span className="hm-go">
+        <button type="button" className="wk-go" onClick={ready}>{t("week2.getReadyFor", { day })}</button>
+        <button type="button" className="link" onClick={() => goTo(openTab, "night", n.id)}>{t("home.playNow")}</button>
+      </span>
+    );
+  }
+  return (
+    <span className="hm-go" data-play-first>
+      <BusyButton className="wk-go" busy={a.starting} label={coach ? t("night.watch") : t("week2.play")} busyLabel={a.startingLabel ?? t("night.starting")} onClick={() => a.start(coach ? "watch" : "play")} />
+      <button type="button" className="link" onClick={ready}>{t("home.getReadyFirst")}</button>
+    </span>
   );
 }
 
