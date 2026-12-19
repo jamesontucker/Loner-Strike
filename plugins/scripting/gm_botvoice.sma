@@ -1107,6 +1107,10 @@ lead_line(const s[], v = -1)
 
 bool:live_ready()
 {
+	// (live lines need someone to hear them: never on a server with bots only - gm_botvoice_debug's
+	// bench aside, as all_hear)
+	if (!get_pcvar_num(g_pDebug) && !get_playersnum_ex(GetPlayers_ExcludeBots | GetPlayers_ExcludeHLTV))
+		return false
 	new addr[8]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
 	return addr[0] && !g_Paused && get_gametime() >= g_LiveDownUntil
@@ -1433,7 +1437,8 @@ frame_watch(Float:now)
 {
 	new addr[8]
 	get_pcvar_string(g_pLive, addr, charsmax(addr))
-	if (!addr[0])
+	// (nobody on the server: no live lines are made - all_hear - so nothing to pause or log either)
+	if (!addr[0] || !get_playersnum_ex(GetPlayers_ExcludeBots | GetPlayers_ExcludeHLTV))
 	{
 		if (g_Paused || g_WinN)
 			frame_reset()

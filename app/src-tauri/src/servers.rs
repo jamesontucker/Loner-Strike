@@ -1453,7 +1453,7 @@ fn ensure_bot_count(game_dir: &Path) -> Result<(), String> {
     if crate::app_api::cfg_values(&game_dir.join("addons/amxmodx/data/gamemodes/global.cfg")).iter().any(|(k, _)| k == "bot_quota") {
         return Ok(());
     }
-    crate::app_api::save_bots(game_dir, START_BOTS).map_err(|e| e.to_string())
+    crate::app_api::save_bots(game_dir, None, START_BOTS).map_err(|e| e.to_string())
 }
 
 /// local_setup's settings step: the template's settings (none of its secrets or history) and its

@@ -349,6 +349,7 @@
     },
     "lengthBetween": "Seasons can go back to normal length between two seasons: when this one is over.",
     "lengthOnlyNormal": "Seasons can only go from short to normal, between two seasons.",
+    "lineupLocked": "Lineups lock once a night starts, warmup included: the game was started with these teams. Change it after this night ends, before you press Play on the next one.",
     "liveNotOn": "That match isn't being played on the hidden server now.",
     "logoBad": "That crest can't be saved.",
     "mapGone": "Tonight is on {{map}}, which isn't on this computer. Repair the game in Mods, or play tonight on {{instead}}.",
@@ -1060,6 +1061,7 @@
     "setupNeedsSpace": "Setup needs about {{need}} free on {{place}} for the game's files, and there's {{free}}. Free some space, then try again."
   },
   "game": {
+    "noAnswer": "The game didn't answer in time. It may be busy (a map loading, bots joining) or not hosting a map right now. Try again in a moment.",
     "offline": "No game is loaded. Start one from Play.",
     "serverUsingGamesPort": "The server \"{{name}}\" is using your game's port ({{port}}). Stop it to host from your game.",
     "theGameIsRunningBut": "The game is running but Loner-Strike isn't answering in it. Restart the map; if that doesn't help, open Mods and click Repair."

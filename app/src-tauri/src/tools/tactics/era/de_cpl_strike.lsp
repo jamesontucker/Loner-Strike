@@ -24,7 +24,7 @@ book ct gun name=CSS 2-1-2
 book ct gun name=CSS detailed: preflash the ramp
 book ct gun name=Era-style: eco stack A
 plan t when=pistol id=strike-t1 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic pistol: mid to 10, B on call
-group 1 job=bait name=cArn: fake A, back over the parapet
+group 1 job=bait name=Fake A, back over the parapet
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
@@ -69,7 +69,7 @@ stop -800 -650 0
 stop -700 -1170 0
 post -950 -900 0
 plan t deadline=62 often=rarely id=strike-t3 src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic default 4-1
-group 2 for=bomb name=dsn, Tentpole: take the pit, wallbang A
+group 2 for=bomb name=Take the pit, wallbang A
 stop 1150 700 0
 stop 1100 0 0
 stop 700 -150 -96
@@ -79,7 +79,7 @@ stop -300 -1000 0
 stop -700 -1170 0
 post -700 -1170 0
 post -300 -1000 0
-group 2 move=walk name=Archi, f0rest: carpets, silent
+group 2 move=walk name=Carpets, silent
 stop 1150 700 0
 stop 1100 0 0
 stop 825 -750 96
@@ -89,7 +89,7 @@ stop -150 -950 0
 stop -700 -1170 0
 post -150 -950 0
 post -950 -900 0
-group 1 for=lurk name=cArn: corridors, A through 10
+group 1 for=lurk name=Corridors, A through 10
 stop 1000 900 0
 stop 275 550 0
 stop -300 550 0
@@ -304,7 +304,7 @@ stop 0 -1075 128
 stop -150 -950 0
 post -150 -950 0
 plan ct when=pistol id=strike-ct-fpistol src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic pistol A crossfire
-group 1 name=f0rest: balcony
+group 1 name=Balcony
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
@@ -315,7 +315,7 @@ stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop 150 -600 -51 do=hold on=contact throw=flash
-group 1 for=rotator need=1 name=Tentpole: windows
+group 1 for=rotator need=1 name=Windows
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1075 0 0 do=hold on=contact
@@ -327,26 +327,26 @@ stop -2250 775 0
 stop -2300 1290 0
 stop -1550 1200 0 do=hold on=contact throw=flash
 plan ct id=strike-ct-fantieco src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic anti-eco
-group 1 for=rotator name=cArn: walks the parapet
+group 1 for=rotator name=Walks the parapet
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1075 0 0
 stop -1100 525 0
 stop -900 650 0
 stop -300 550 0 do=hold on=contact throw=he
-group 1 for=anchor need=1 name=Tentpole: basement exit
+group 1 for=anchor need=1 name=Basement exit
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -1250 1250 0 do=hold on=contact
-group 2 name=f0rest, dsn: passive A, pit and balcony
+group 2 name=Passive A, pit and balcony
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -300 -1000 0 do=hold on=contact throw=he
-group 1 name=Archi: checks the windows
+group 1 name=Checks the windows
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1075 0 0
@@ -354,7 +354,7 @@ stop -1100 525 0 do=hold until=30
 stop -900 -150 -25
 stop -800 -650 0 do=hold on=contact
 plan ct often=rarely id=strike-ct-fdefault src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic default: site-heavy
-group 1 name=dsn: meets them in the smoke at the pit
+group 1 name=Meets them in the smoke at the pit
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
@@ -364,26 +364,26 @@ stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -150 -950 0 do=hold on=contact throw=flash
-group 1 name=cArn: aggressive B
+group 1 name=Aggressive B
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0
 stop -2250 775 0
 stop -2300 1290 0
 stop -2000 1675 2 do=hold on=contact throw=flash
-group 1 for=anchor need=1 name=Tentpole: 8, basement exit
+group 1 for=anchor need=1 name=8, basement exit
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0
 stop -2250 775 0
 stop -2600 1000 0 do=hold on=contact
 plan ct buy=force id=strike-ct-fforce src=Fnatic era=2006 conf=well ref=PB-fnatic-strike name=Fnatic force-buy
-group 1 for=rotator need=1 name=Archi: A-to-mid link
+group 1 for=rotator need=1 name=A-to-mid link
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -800 -650 0 do=hold on=contact
-group 1 name=cArn: parapet, B approach
+group 1 name=Parapet, B approach
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1075 0 0
@@ -403,25 +403,25 @@ stop -2250 775 0
 stop -2300 1290 0
 stop -1550 1200 0 do=hold on=contact
 plan ct id=strike-ct-fmid src=Fnatic era=2006 conf=well ref=PB-fnatic-strike often=often name=Fnatic aggressive mid
-group 2 name=cArn, Archi: HE into mid, hold it
+group 2 name=HE into mid, hold it
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1075 0 0
 stop -1100 525 0 throw=he
 stop -600 350 -95 do=hold on=contact throw=he
-group 1 for=rotator need=1 name=dsn: 2, the link
+group 1 for=rotator need=1 name=2, the link
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -800 -650 0
 stop -900 -150 -25 do=hold on=contact
-group 1 name=f0rest: balcony
+group 1 name=Balcony
 stop -2146 -950 -96
 stop -1300 -1200 0
 stop -700 -1170 0
 stop -150 -950 0
 stop 0 -1075 128 do=hold on=contact
-group 1 for=anchor need=1 name=Tentpole: basement
+group 1 for=anchor need=1 name=Basement
 stop -2146 -950 -96
 stop -1750 -150 -83
 stop -1950 550 0

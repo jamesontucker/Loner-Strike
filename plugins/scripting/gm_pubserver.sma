@@ -492,7 +492,7 @@ load_names()
 			// a name with a quote, or starting with #, can't be kicked by name ("bot_kick"),
 			// so such a bot would never leave
 			// and no birth years or "2004" in names: nobody's name dates the server
-			if (line[0] && line[0] != ';' && line[0] != '#' && contain(line, "^"") == -1 && strlen(line) < 32 && !has_year(line))
+			if (line[0] && line[0] != ';' && line[0] != '#' && contain(line, "^"") == -1 && strlen(line) < 32 && !has_year(line) && !engine_name(line))
 			{
 				ArrayPushString(g_Pool, line)
 				TrieSetCell(g_InPool, line, 1)
@@ -503,7 +503,7 @@ load_names()
 	f = fopen(fmt("%s/regulars.ini", g_DataDir), "rt")
 	if (f)
 	{
-		new profile[32], name[32]
+		new profile[32], name[32], bool:repair
 		while (fgets(f, line, charsmax(line)))
 		{
 			trim(line)
@@ -511,6 +511,14 @@ load_names()
 				continue
 			name[0] = 0
 			strtok2(line, profile, charsmax(profile), name, charsmax(name), '=', TRIM_FULL)
+			// the game's own name for a nameless or second bot ("Player", "(2)Player"), saved by an
+			// older build: dropped, so the profile gets a real name next time (and the file is
+			// written again without it)
+			if (name[0] && engine_name(name))
+			{
+				repair = true
+				continue
+			}
 			// a name taken out of regular_names.ini since is handed out fresh
 			if (profile[0] && name[0] && (!ArraySize(g_Pool) || TrieKeyExists(g_InPool, name)))
 			{
@@ -519,7 +527,44 @@ load_names()
 			}
 		}
 		fclose(f)
+		if (repair)
+			rewrite_regulars()
 	}
+}
+
+// The game's own names: "Player" (a nameless player or bot), "unnamed", and any name it gave a
+// second one with a name already taken ("(1)Player", "(2)Dave"). Never a regular's name.
+bool:engine_name(const name[])
+{
+	if (equali(name, "Player") || equali(name, "unnamed"))
+		return true
+	if (name[0] != '(' || !isdigit(name[1]))
+		return false
+	new i = 1
+	while (isdigit(name[i]))
+		i++
+	return name[i] == ')'
+}
+
+// regulars.ini again from what's kept (load_names dropped the game's own names)
+rewrite_regulars()
+{
+	new path[192]
+	formatex(path, charsmax(path), "%s/regulars.ini", g_DataDir)
+	new f = fopen(path, "wt")
+	if (!f)
+		return
+	new TrieIter:it = TrieIterCreate(g_Regular), profile[32], name[32]
+	while (!TrieIterEnded(it))
+	{
+		TrieIterGetKey(it, profile, charsmax(profile))
+		TrieIterGetString(it, name, charsmax(name))
+		fprintf(f, "%s = %s^n", profile, name)
+		TrieIterNext(it)
+	}
+	TrieIterDestroy(it)
+	fclose(f)
+	log_amx("regulars.ini: the game's own names (Player, (1)Player) taken out; those profiles get new names")
 }
 
 // A year in the name: four digits in a row from 1950 to 2039 ("nacho2004", "LAN party 2003")
@@ -656,7 +701,8 @@ public fw_create_fake_client(const netname[])
 		regular = came_back(name, charsmax(name))
 		found = regular || clan_friend(name, charsmax(name)) || free_name(name, charsmax(name))
 	}
-	if (found && get_pcvar_num(g_pRegulars) && !TrieKeyExists(g_Regular, netname))
+	// (never the game's own name for one: "Player", "(2)Player" - load_names)
+	if (found && get_pcvar_num(g_pRegulars) && !TrieKeyExists(g_Regular, netname) && !engine_name(name))
 	{
 		TrieSetString(g_Regular, netname, name)
 		TrieSetCell(g_Taken, name, 1)

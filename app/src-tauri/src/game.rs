@@ -37,6 +37,10 @@ pub fn order_line(args: &[String]) -> Option<String> {
 fn offline() -> crate::i18n::Msg {
     crate::i18n::Msg::new("game.offline", "No game is loaded. Start one from Play.")
 }
+/// The game is open but its console didn't answer this time
+fn no_answer() -> crate::i18n::Msg {
+    crate::i18n::Msg::new("game.noAnswer", "The game didn't answer in time. It may be busy (a map loading, bots joining) or not hosting a map right now. Try again in a moment.")
+}
 const BAD_PASSWORD: &str = "The game didn't accept Loner-Strike's console password. Restart the map once.";
 
 /// Why a command failed: the request was wrong (HTTP 400) or the game didn't take it (503).
@@ -316,6 +320,9 @@ impl Game {
             }
             Ok(reply) => Ok(reply.lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect()),
             Err(RconError::BadPassword) => Err(CmdError::Game(BAD_PASSWORD.into())),
+            // (the game is open and hosting, but didn't answer in time: a hitch while bots pour in
+            // or a map loads - 2026-12-18 21:06:51, 16 bots added in ZE - isn't "no game loaded")
+            Err(RconError::Offline) if !self.dedicated && self.remote.is_none() && game_open() => Err(CmdError::Game(no_answer().en())),
             Err(RconError::Offline) => Err(CmdError::Game(offline().en())),
             Err(RconError::Refused) => Err(CmdError::Game("That has characters the game's console can't take (emoji, other alphabets or line breaks).".into())),
         }

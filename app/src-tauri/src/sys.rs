@@ -1128,7 +1128,18 @@ pub fn now() -> f64 {
 
 /// "YYYYmmdd-HHMMSS" (UTC), for backup file names.
 pub fn stamp() -> String {
-    let secs = now() as i64;
+    stamp_at(now() as i64)
+}
+
+/// "YYYYmmdd-HHMMSS" in the computer's own time (with its summer time), as the game's and the
+/// other logs write theirs: the error log's lines (diagnostics.rs)
+pub fn local_stamp() -> String {
+    let t = now() as i64;
+    stamp_at(t + crate::career::pace::offset(t))
+}
+
+/// "YYYYmmdd-HHMMSS" for `secs` since 1970
+fn stamp_at(secs: i64) -> String {
     let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
     // civil-from-days (Howard Hinnant)
     let z = days + 719_468;

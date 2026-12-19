@@ -309,7 +309,7 @@ stop 1350 150 136 throw=flash
 stop 1050 -250 192
 stop 576 -420 192
 post 1050 -250 192
-group 1 job=flank name=NEO: flank through B
+group 1 job=flank name=Flank through B
 stop -114 2345 144
 stop -950 2150 113
 stop -850 1700 66
