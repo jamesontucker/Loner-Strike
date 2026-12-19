@@ -3,6 +3,12 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## practice-ux-120 4336569ff -> ea5114be8 (4 commits: every drill restarts on death, where-to-go lines; gm_practice, gm_trail, loner_en.txt): in f14r11
+(g13a recompiles both). The Practice check (sfprac.py) now also: kills the person (bench sf_kill in prac\sfthrow\sf_throw.amxx) in Retakes and in a
+new Executes part (dust2, plan Execute_A from a copy of the owner's de_dust2.practice.lsp) and times death -> next Round_Start (want ~3 s);
+records bot_quota / mp_round_infinite in Executes (known until session-fixes-120: a map-load Executes gets gamemodes' reapply, 31 / endless).
+DEADLINE 60 min.
+
 ## career-calls-120 3692db05d -> 78a99ae53, sexpick-120 17d0fc9d9 -> e39795b7d (both clean; night.rs: sexpick's sex= people line sits on HEAD's)
 - Brain **ls-120r8 05ac64d7** = ls-120r7 eb54fe5b + ls-120calls 9c2b80c5 (clean; Utility still to come). Windows: F:\ls-dev\r8brain\grgnr8.cmd (rgnr8.cmd
   through guard.ps1). Linux r8 .so: not built (bench, via the coordinator). f14r11 uses brain-r8.dll if it's there, else r7 (r11.log says which).
