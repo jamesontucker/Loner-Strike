@@ -3,7 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
-## Queued for install 3: webkit-r2-120 (6abee9a91 for now, a newer hash coming): a real app fix (the editor's key handlers registered too late in
+## Queued for install 3: webkit-r2-120 **final 59f52002b** (ui-r5's Skip-to-page made the main area focusable for good, which in WebKit stole click focus:
+Bot people side-nav click and the map picker's switch; now focusable only for the skip jump, Skip-to-page a button, pickers keep open when focus moves
+inside them; K-27 and career-looks:328 test-only). Install 3 = career-nights, hobbies, voice-share, alive, career-ia, webkit-r2 (career-ia moved here
+from install 2: install 2 stays install-r58 fdc01ed1e). Earlier note: a real app fix (the editor's key handlers registered too late in
 WebKit: K right after a new map did nothing on Mac/Linux - B-W2's cause) + WebKit test fixes. Known WebKit reds being worked on (if the post-install
 full WebKit run shows them): career-r5b K-27 (null request body, maybe real for Mac imports), play-maps:18, side-nav:141, career-looks:328.
 
