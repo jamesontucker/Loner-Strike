@@ -404,6 +404,7 @@
     "playInGame": "Finish it in the game. The result comes here by itself.",
     "noResult": "No result came back. The game closed before the match was over.",
     "withoutFriends": "Or without your friends, as a night of your own:",
+    "declineCost": "Turning a scrim down costs a little scrim reputation with the other clans.",
     "playAgainNote": "The match hadn't gone live yet, so nothing of it counted: it starts again from the warmup.",
     "playAgain": "Play it again",
     "won": "Won {{us}} - {{them}}",

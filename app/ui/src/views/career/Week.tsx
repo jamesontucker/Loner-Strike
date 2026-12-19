@@ -409,6 +409,8 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
               {/* (Match simulation Quick: Let bots play is the league report's numbers at once, no hidden server) */}
               <p className="wk-sm wk-dim career-ways-note">{t(coachRole && n.kind !== "tryout" ? `week2.waysNoteCoach${view.career.league?.level === "quick" ? "Quick" : ""}` : `week2.waysNote${view.career.league?.level === "quick" ? "Quick" : ""}${bench ? "" : "NoBench"}`, { speed, bench: bench?.name })}</p>
               {(n.kind === "scrim" || n.kind === "dryrun") && <BusyButton className="wk-btn wk-small" busy={a.declining} label={n.practice ? t("practice.callOff") : t("night.decline")} busyLabel={t("night.saving")} disabled={a.starting} onClick={a.decline} />}
+              {/* (turning a scrim down costs a little scrim reputation: said where you choose; F-26) */}
+              {n.kind === "scrim" && !n.practice && <p className="wk-sm wk-dim" data-decline-cost>{t("night.declineCost")}</p>}
             </>
           )}
         </div>
