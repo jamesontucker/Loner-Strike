@@ -314,12 +314,17 @@ fn view(c: &Career, live: Option<Value>) -> Value {
 
 fn summary(c: &Career) -> Value {
     let done: Vec<&Night> = c.nights.iter().filter(|n| n.state == "done").collect();
-    let (w, l) = done.iter().filter(|n| n.kind == "match").filter_map(|n| n.result.as_ref()).fold((0, 0), |(w, l), r| if r.score[0] > r.score[1] { (w + 1, l) } else if r.score[0] < r.score[1] { (w, l + 1) } else { (w, l) });
+    // (the record beside the place: this season's table, as the League page has it; the career's
+    // whole record adds the seasons before. L-11: it counted this calendar's match nights,
+    // playoffs and forfeits in, and never matched the table)
+    let (w, l) = c.league.as_ref().and_then(|s| league::standings(&s.clans, &s.fixtures).into_iter().find(|r| r.clan == c.clan.id)).map_or((0, 0), |r| (r.won as u64, r.lost as u64));
+    let hist = ladder::history(c);
+    let (cw, cl) = hist.iter().fold((w, l), |(a, b), h| (a + h["won"].as_u64().unwrap_or(0), b + h["lost"].as_u64().unwrap_or(0)));
     json!({"id": c.id, "name": c.name, "clan": c.clan.name, "tag": c.clan.tag, "game": c.game, "year": c.year, "season": c.season, "week": c.week,
         // (a night being played now, in your game or a co-op night on the hidden server: the
         // overlay window reads only that career, R-064)
         "tonight": c.nights.iter().any(|n| n.state == "playing" || (n.state == "simulating" && n.how == "coop")),
-        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "transferOnlyHere": consequences::transfer_only_here(&save::dir(&c.id), c), "transferDownloaded": consequences::transfer_downloaded(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l,
+        "consequences": consequences::level(c), "pace": c.pace, "custom": budget::custom_world(c), "startYear": length::start_year(c), "length": length::length(c), "dead": consequences::dead(c).map(|d| json!({"how": d["how"], "season": d["season"], "year": d["year"]})), "moved": consequences::moved(c), "transferOnlyHere": consequences::transfer_only_here(&save::dir(&c.id), c), "transferDownloaded": consequences::transfer_downloaded(c), "badgeLost": consequences::badge_lost(c).is_some(), "played": c.played, "nights": done.len(), "wins": w, "losses": l, "careerWins": cw, "careerLosses": cl, "seasons": hist.len() + 1,
         "card": card(c, &crate::localdata::dir("tools/recordings"))})
 }
 
@@ -644,6 +649,21 @@ fn coach_for(st: &Shared, n: &Night, o: &save::Outcome, ours: &[String]) -> Vec<
 /// A night that was started (in your game, or on the hidden server): its result when it was
 /// written (then it's done, the coach has a look and the Locker room hears about it); else where
 /// it is; and a night that stopped before the end is kept to go on from (the crash rule)
+/// Seconds a started night's game may take to come up before it counts as never started
+const NEVER_UP: u64 = 300;
+
+/// A night in your game that never went live: the game was up and is gone, or never came up in
+/// NEVER_UP, and nothing of it was played (L-06)
+fn never_live(n: &Night, live: bool, running: bool, now: u64) -> bool {
+    n.state == "playing" && n.how != "coop" && !live && !running && n.so_far.is_none() && (n.seen || now.saturating_sub(n.started) > NEVER_UP)
+}
+
+/// The hidden server's run, when it's this match's own (`mid`; a run from before match ids were
+/// kept counts as its own): another career's run is never read for this one's fixture (L-16)
+fn own_run<'a>(progress: Option<&'a Value>, mid: &str) -> Option<&'a Value> {
+    progress.filter(|p| p["run"]["careerMatch"].as_str().is_none_or(|m| m == mid))
+}
+
 fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
     let n = c.nights.iter().find(|n| n.state == "playing" || n.state == "simulating")?.clone();
     let id = night::match_id(c, &n);
@@ -719,6 +739,18 @@ fn bring_in(st: &Shared, c: &mut Career) -> Option<Value> {
             crash::watch(&save::dir(&c.id), &g.hl, &id);
         }
     }
+    // never live: your game was up and closed before the match went live, or it never came up in
+    // five minutes; nothing of it was played, so the night is the next one again, nothing counted
+    // (L-06: it stayed "playing" for good, the league and the lineup held by it)
+    if never_live(&n, live_now.is_some(), running, now()) {
+        if let Some(nn) = c.night_mut(&n.id) {
+            nn.state = "next".into();
+            nn.note = crate::i18n::Msg::new("career.neverLive", "The game closed before the match went live. Nothing of it counted: play it again from the warmup.").en();
+        }
+        crash::mark_end(&save::dir(&c.id));
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "neverLive", "night": n.id, "match": id, "seen": n.seen}));
+        return Some(json!({"live": null, "sim": null, "game": {"running": false, "seen": n.seen, "since": now().saturating_sub(n.started), "missed": false, "neverLive": true}}));
+    }
     // stopped: the hidden server's run ended without a result (stopped, failed, the game
     // started, the app closed), or your game closed after the night went live
     let stopped = match n.state.as_str() {
@@ -791,9 +823,11 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         if active {
             return false;
         }
-        // it stopped without a result: it goes on from its last good round next time
-        let failed = progress.as_ref().is_some_and(|p| p["run"]["phase"] == "failed");
-        let why = progress.as_ref().and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
+        // it stopped without a result: it goes on from its last good round next time. How it went is
+        // read from its own run only (another career's run may have started since; L-16)
+        let mine = own_run(progress.as_ref(), &mid);
+        let failed = mine.is_some_and(|p| p["run"]["phase"] == "failed");
+        let why = mine.and_then(|p| p["run"]["error"].as_str().map(String::from)).unwrap_or_default();
         keep_fixture_rounds(c, i, &mid);
         let sm = c.league.as_mut().expect("the season");
         sm.running = None;
@@ -836,6 +870,12 @@ fn tick_season(st: &Shared, c: &mut Career) -> bool {
         return true;
     }
     if s.queue.is_empty() || active || c.nights.iter().any(|n| n.state == "playing" || n.state == "simulating") || crate::sys::game_running() {
+        return false;
+    }
+    // (the hidden server plays the game the app is set to: a career in the other one waits, no try
+    // counted, until the app is back on its game; L-04: CZ fixtures failed four tries and were
+    // settled by the report, or were played in CS 1.6)
+    if !st.local_game().is_some_and(|g| g.name == c.game) {
         return false;
     }
     let Some(i) = season::next_real(c) else { return false };
@@ -1232,6 +1272,14 @@ fn ticker(st: Shared) {
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
             let Ok(mut c) = load(&c.id) else { continue };
             let open = consequences::check_open(&c).is_ok();
+            // (a career moved to another computer or a dead Hardcore clan plays nothing here: its
+            // match on the hidden server stops, its rounds kept, and nothing more starts; L-05)
+            if !open {
+                if stop_closed(&mut c) {
+                    let _ = save::save_to(&save::dir(&c.id), &c);
+                }
+                continue;
+            }
             let clocked = open && clock_tick(&st, &mut c);
             let reminded = open && remind(&st, &mut c);
             if tick_season(&st, &mut c) || clocked || reminded {
@@ -1239,6 +1287,16 @@ fn ticker(st: Shared) {
             }
         }
     });
+}
+
+/// A closed career (moved away, a dead Hardcore clan): its match on the hidden server stops, its
+/// rounds kept; whether there was one (L-05)
+fn stop_closed(c: &mut Career) -> bool {
+    if consequences::check_open(c).is_ok() || !c.league.as_ref().is_some_and(|s| s.running.is_some()) {
+        return false;
+    }
+    yield_league(c);
+    true
 }
 
 /// A career that can change (not moved to another computer, not a dead Hardcore clan)
@@ -1921,7 +1979,7 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     // (the match report's link in the game: this app's own local address)
     feel::set_host(st.hosts.read().unwrap_or_else(|e| e.into_inner()).iter().find(|h| h.starts_with("127.0.0.1:")).cloned());
     // the files for tonight, and the night marked as started
-    let prepared = blocking(move || -> Result<(Career, String, String, bool), String> {
+    let prepared = blocking(move || -> Result<(Career, String, String, bool, Night), String> {
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = load_open(&id)?;
         let g = game_for(&st2, &c)?;
@@ -1937,6 +1995,8 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         if how == "play" && role::coach(&c) && c.night(&req.night).is_some_and(|n| n.kind != "tryout") {
             return Err(crate::i18n::Msg::new("career.coachWatches", "You're the coach: watch the night or skip it. Your five play it.").en());
         }
+        // (the night as it was: a launch that fails puts it back; L-06)
+        let before = c.night(&req.night).cloned().ok_or_else(|| crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en())?;
         let n = ready_to_start(&mut c, &req.night, how, req.resume)?;
         n.state = "playing".into();
         let n = n.clone();
@@ -1965,10 +2025,10 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         c.played = now();
         save::save_to(&save::dir(&c.id), &c)?;
         save::journal(&save::dir(&c.id), json!({"at": now(), "what": "start", "night": n.id, "match": match_id}));
-        Ok((c, match_id, n.map.clone(), feel_on))
+        Ok((c, match_id, n.map.clone(), feel_on, before))
     })
     .await;
-    let (c, match_id, map, feel_on) = match prepared {
+    let (c, match_id, map, feel_on, before) = match prepared {
         Ok(v) => v,
         Err(e) => return err(e),
     };
@@ -1983,9 +2043,27 @@ async fn api_play(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
     let extra = crate::app_api::StartExtra { profile: Some(night::PROFILE.into()), args: vec!["+localinfo".into(), "ls_career".into(), match_id], plugins };
     let r = crate::app_api::launch(&st, on.is_some(), req, extra).await;
     if let Some(e) = r.get("error").and_then(|e| e.as_str()) {
+        // (the game never started: the night as it was, not "playing" for good; L-06)
+        let (id, e2) = (c.id.clone(), e.to_string());
+        blocking(move || put_back(&id, before, &e2)).await;
         return err(e.to_string());
     }
     ok(view(&c, None))
+}
+
+/// A night whose game never started (the launch failed): back as it was before Play, so the league,
+/// the lineup and Real time's clock aren't held by a night nobody is playing (L-06)
+fn put_back(id: &str, before: Night, why: &str) {
+    let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let Ok(mut c) = load(id) else { return };
+    let Some(n) = c.night_mut(&before.id) else { return };
+    if n.state != "playing" {
+        return;
+    }
+    *n = before;
+    crash::mark_end(&save::dir(&c.id));
+    save::journal(&save::dir(&c.id), json!({"at": now(), "what": "launchFailed", "night": c.nights.iter().find(|x| x.state != "done").map(|x| x.id.clone()), "why": why}));
+    let _ = save::save_to(&save::dir(&c.id), &c);
 }
 
 /// A night's map that isn't on this computer, as the panel's answer to Play or Skip: what it
@@ -2684,6 +2762,8 @@ async fn api_next_season(State(st): State<Shared>, UrlPath(id): UrlPath<String>,
             if c.league.as_ref().is_some_and(|s| s.ended.is_empty()) {
                 return err(crate::i18n::Msg::new("career.seasonOn", "The season isn't over yet.").en());
             }
+            // (its match on the hidden server, a regional cup's or the LAN's, stops with it; L-05)
+            yield_league(&mut c);
             consequences::die(&mut c, how, now());
             // (and into the Hall of Fame with the legacies)
             if let Some(mut d) = consequences::dead(&c) {
@@ -3308,6 +3388,9 @@ async fn api_transfer(UrlPath(id): UrlPath<String>, headers: HeaderMap) -> Reply
 /// career's folder, its id remembered, then the career locked as moved and saved. Any step that
 /// fails before the lock leaves the career playable here.
 fn make_transfer(root: &std::path::Path, c: &mut Career, at: u64) -> Result<(Value, std::path::PathBuf), String> {
+    consequences::check_open(c)?;
+    // (the league's match on the hidden server stops first, its rounds kept for the file: L-05)
+    yield_league(c);
     let tid = consequences::begin_transfer(c)?;
     let dir = root.join(&c.id);
     // (the journal line goes in the file now, and into the folder's journal only once it moved)
@@ -3937,6 +4020,8 @@ async fn api_delete(UrlPath(id): UrlPath<String>, headers: HeaderMap, req: Optio
         if !lose_transfer && consequences::transfer_only_here(&save::dir(&c.id), &c) {
             return transfer_only_here_reply();
         }
+        // (its recordings go with it, L-14)
+        recordings::release_career(&c, &crate::localdata::dir("tools/recordings"), &save::root());
         match std::fs::remove_dir_all(save::dir(&id)) {
             Ok(()) => {
                 // nobody keeps co-op access to a career that's gone
@@ -4077,6 +4162,8 @@ async fn api_friends(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req)
 #[cfg(test)]
 mod localrun;
 
+#[cfg(test)]
+mod logic_tests;
 #[cfg(test)]
 mod tests {
     use super::*;

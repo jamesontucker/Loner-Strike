@@ -51,7 +51,12 @@ pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
     if !you_play(n) {
         home.extend(bench.take(1));
     }
-    [home, c.players.iter().filter(|p| p.clan == n.vs).collect()]
+    // theirs: their five, starters first, then the bench in a gap (L-01: the whole roster came, a
+    // custom clan's bench and a poached star included, and gm_scrim took six a side)
+    let mut away: Vec<&Player> = c.players.iter().filter(|p| p.clan == n.vs && !p.bench).filter(here).collect();
+    away.extend(c.players.iter().filter(|p| p.clan == n.vs && p.bench).filter(here));
+    away.truncate(5);
+    [home, away]
 }
 
 /// Which side your clan is on in round `r` (0-based), from the round before it: the side it
@@ -99,7 +104,20 @@ pub fn resume_point(n: &Night) -> Option<(u32, u32, u32, &'static str)> {
 pub fn safe_name(name: &str) -> String {
     let s = crate::datafile::field(name, "\",;|=\\");
     let s = s.trim();
-    s.chars().take(31).collect()
+    cut_bytes(s, 31).trim_end().to_string()
+}
+
+/// At most `max` bytes, cut where a character ends: GoldSrc's names are 31 bytes and the hostname
+/// 63, and a non-Latin name counted in characters went past them, cut mid-character (L-13)
+pub fn cut_bytes(s: &str, max: usize) -> &str {
+    if s.len() <= max {
+        return s;
+    }
+    let mut end = max;
+    while !s.is_char_boundary(end) {
+        end -= 1;
+    }
+    &s[..end]
 }
 
 /// The bot's internal skill (how it moves, buys, throws): mostly aim, some reflexes
@@ -278,7 +296,7 @@ pub fn match_ini(c: &Career, n: &Night, id: &str) -> String {
         line("side0", resume.map_or("CT", |r| r.3), ""),
         line("human", if you_play(n) { 0 } else { -1 }, ""),
         // (longer than a name may be: the server's name holds 63)
-        line("hostname", crate::datafile::field(&server_title(c, n), "\";\\").chars().take(60).collect::<String>(), ""),
+        line("hostname", cut_bytes(&crate::datafile::field(&server_title(c, n), "\";\\"), 60).to_string(), ""),
         line("team0", safe_name(&c.clan.name), QUOTED),
         line("team1", safe_name(&c.clan_name(&n.vs)), QUOTED),
         // (co-op: tonight's people aren't bots; their own lines say who they are: coop/mod.rs)

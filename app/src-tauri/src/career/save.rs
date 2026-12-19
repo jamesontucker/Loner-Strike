@@ -442,6 +442,11 @@ pub fn import(text: &str, id: &str) -> Result<(Career, Vec<Value>), String> {
     clean_machine_text(&mut v["career"]);
     check_untrusted(&v["career"])?;
     let mut c: Career = serde_json::from_value(v["career"].clone()).map_err(|_| bad())?;
+    // (a career this app can open: a save version it knows and one of the two games; L-12: one
+    // without a version imported, then never showed, as loading refuses it)
+    if c.version < 1 || c.version > VERSION || !matches!(c.game.as_str(), "cstrike" | "czero") {
+        return Err(bad());
+    }
     check_nights(&c)?;
     // (the league's, the regional cups' and the World Finals' maps: names, never paths; regions.rs)
     super::regions::check_untrusted(&c)?;

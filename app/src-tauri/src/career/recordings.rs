@@ -317,6 +317,18 @@ pub fn would_trim(c: &Career, dir: &std::path::Path, keep: u32, cap_mb: u64) -> 
     (a.len(), b.len())
 }
 
+/// A career deleted: its recordings go with it, the ones it names and every other one with its
+/// name on (career-<id>_...), except a file another career on this computer still names. (L-14:
+/// they stayed, and the next career made that day got the same id and listed them as its own.)
+/// Returns how many went.
+pub fn release_career(c: &Career, dir: &std::path::Path, root: &std::path::Path) -> usize {
+    let elsewhere = named_elsewhere(c, root);
+    let mut names = named(c);
+    let pre = prefix(c);
+    names.extend(std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.file_name().to_string_lossy().to_string()).filter(|n| n.starts_with(&pre) && plain_name(n)));
+    names.iter().filter(|n| release_known(dir, n, &elsewhere)).count()
+}
+
 /// Trims to the settings: beyond the last N (big nights aside), then the oldest until under the
 /// cap (big nights aside). Returns the files this career let go of; a file another career on
 /// this computer still names stays on disk (R-035).

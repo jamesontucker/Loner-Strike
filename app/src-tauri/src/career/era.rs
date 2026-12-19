@@ -117,10 +117,10 @@ pub fn new_year(c: &mut Career) -> Vec<String> {
         }
         gone.push(id);
     }
+    // (a clan left short opens Tryouts once, in the season's turn after the leavers too:
+    // mod.rs turn_season. L-07: this opened them, then the turn opened them again, the first
+    // batch's #findclan posts left pointing at people deleted with it)
     super::tryouts::fill_starters(c);
-    if gone.iter().any(|id| c.player(id).and_then(|p| p.extra.get("left")).is_some()) && super::tryouts::signed(c) < super::tryouts::need(c) {
-        super::tryouts::reopen(c);
-    }
     // the news: the rules and the maps
     let (came, went) = if super::custom::maps(c).is_some() { (vec![], vec![]) } else { pool_change(year) };
     let mut items = Vec::new();
@@ -150,8 +150,11 @@ pub(super) fn new_talent(c: &mut Career, clan: &str, old: &str) {
     let start = r("name") as usize % HANDLES.len();
     let name = (0..HANDLES.len()).map(|i| HANDLES[(start + i) % HANDLES.len()]).find(|h| !taken.contains(&h.to_lowercase())).map(String::from).unwrap_or_else(|| format!("rookie{}", r("n") % 100));
     let bump = |v: u8, k: &str| ((v as i32 - 4 + (r(k) % 7) as i32).clamp(30, 92)) as u8;
+    // (an id nobody has: the same player can be replaced twice in a year, a retiree and an approach)
+    let base = format!("{old}_y{year}");
+    let id = (1..).map(|k| if k == 1 { base.clone() } else { format!("{base}_{k}") }).find(|id| c.player(id).is_none()).unwrap_or(base);
     let p = Player {
-        id: format!("{old}_y{year}"),
+        id,
         name,
         clan: clan.into(),
         pos: was.pos.clone(),

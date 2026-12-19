@@ -220,7 +220,7 @@ function ContinueCard({ s, view, open, reload, onDeleted, setView }: { s: Summar
       <div className="rooms-hact">
         <button type="button" className="btn primary large rooms-xl" onClick={() => open(s.id)}>{t("rooms.careers.continue")}</button>
         <dl className="rooms-mini">
-          <div><dt>{t("rooms.careers.record")}</dt><dd>{recordLine(s, t)}</dd></div>
+          <div><dt>{t("rooms.careers.recordSeason")}</dt><dd>{recordLine(s, t)}</dd></div>
           <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>
           <div><dt>{t("rooms.careers.onDisk")}</dt><dd>{diskSize(s.card?.mb ?? 0)}</dd></div>
         </dl>
@@ -246,7 +246,7 @@ function CareerRow({ s, total, open, reload, onDeleted }: { s: Summary; total: n
       </div>
       <dl className="rooms-cfacts">
         <div><dt>{t("rooms.careers.season")}</dt><dd>{t(`seasons.${s.season || "spring"}`)} {s.year}{k?.since && <small>{t("rooms.careers.since", { season: t(`seasons.${k.since.season || "spring"}`), year: k.since.year })}</small>}</dd></div>
-        <div><dt>{t("rooms.careers.record")}</dt><dd>{t("rooms.careers.recordLine", { won: s.wins, lost: s.losses })}{k?.place ? <small>{t("header.ord", { count: k.place, ordinal: true, n: k.place })}{k.clans ? ` / ${k.clans}` : ""}</small> : null}</dd></div>
+        <div><dt>{t("rooms.careers.recordSeason")}</dt><dd>{t("rooms.careers.recordLine", { won: s.wins, lost: s.losses })}{k?.place ? <small>{t("header.ord", { count: k.place, ordinal: true, n: k.place })}{k.clans ? ` / ${k.clans}` : ""}</small> : null}</dd></div>
         <div><dt>{t("rooms.careers.you")}</dt><dd>{roleLine(s, t)}</dd></div>
         <div><dt>{t("rooms.careers.lastPlayedShort")}</dt><dd>{lastPlayed(s.played, t)}</dd></div>
         <div><dt>{t("rooms.careers.onDisk")}</dt><dd>{diskSize(k?.mb ?? 0)}<small>{t("rooms.careers.share", { pct })}</small></dd></div>
@@ -558,7 +558,7 @@ function Graveyard({ hall, fallen, open, rounds = [] }: { hall: HallEntry[]; fal
   // the dead careers the hall doesn't have yet (an older save)
   const extra: HallEntry[] = fallen
     .filter((s) => !hall.some((h) => h.career === s.id && h.how !== "finale"))
-    .map((s) => ({ how: s.dead?.how ?? "broke", at: 0, season: s.dead?.season ?? s.season, year: s.dead?.year ?? s.year, division: s.card?.league?.division ?? "open", place: 0, clans: 0, seasons: 1, won: s.wins, lost: s.losses, titles: 0, best: null, players: [], moments: [], fund: 0, clan: s.clan, career: s.id }));
+    .map((s) => ({ how: s.dead?.how ?? "broke", at: 0, season: s.dead?.season ?? s.season, year: s.dead?.year ?? s.year, division: s.card?.league?.division ?? "open", place: 0, clans: 0, seasons: s.seasons ?? 1, won: s.careerWins ?? s.wins, lost: s.careerLosses ?? s.losses, titles: 0, best: null, players: [], moments: [], fund: 0, clan: s.clan, career: s.id }));
   const all = [...hall.filter((h) => h.how !== "finale"), ...extra, ...hall.filter((h) => h.how === "finale")];
   const [pick, setPick] = useState(0);
   const sel = all[Math.min(pick, all.length - 1)];
