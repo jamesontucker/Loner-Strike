@@ -21318,6 +21318,46 @@ public task_last_gun()
 }
 
 // The mode as training named it
+// A Career night's (or any gm_scrim match's) own state, from gm_scrim's gm_scrim_score: "<round> <ct> <t> <of>"
+// - the match's round and each side's match score. The engine's round count takes in the warmup and the
+// going-live restarts and its team scores start over at half-time ("round 15, us 4 them 0" when it was
+// round 11 at 7-4, 2026-12-18). false: no match on
+bool:model_match(&round, &ct, &t, &of)
+{
+	if (!cvar_exists("gm_scrim_score"))
+		return false
+	new v[48], a[4][12]
+	get_cvar_string("gm_scrim_score", v, charsmax(v))
+	if (!v[0] || parse(v, a[0], charsmax(a[]), a[1], charsmax(a[]), a[2], charsmax(a[]), a[3], charsmax(a[])) < 4)
+		return false
+	round = str_to_num(a[0])
+	ct = str_to_num(a[1])
+	t = str_to_num(a[2])
+	of = str_to_num(a[3])
+	return round > 0
+}
+
+// A Career night on (the prompt says it's a clan match, not a pub)
+bool:model_career()
+{
+	return g_Career || (cvar_exists("gm_scrim_career") && get_cvar_num("gm_scrim_career") == 1)
+}
+
+// The score from a bot's side (1 T, 2 CT) and the round: the match's when one is on, else the engine's
+model_score(bt, &us, &them, &round)
+{
+	new ct, t, of
+	if (model_match(round, ct, t, of))
+	{
+		us = bt == 2 ? ct : t
+		them = bt == 2 ? t : ct
+		return
+	}
+	us = g_Score[bt]
+	them = g_Score[3 - bt]
+	round = max(g_RoundNo, 1)
+}
+
 model_mode(out[], len)
 {
 	new m[32]
@@ -21404,9 +21444,12 @@ model_game_line_now(out[], len)
 	new us = contain(map, "_")
 	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
 	model_mode(mode, charsmax(mode))
-	formatex(out, len, "[game] %s %s", m, mode)
+	formatex(out, len, "[game] %s %s", m, model_career() ? "career clan match" : mode)
+	new mr, mct, mt, mof
 	if (model_zombie())
 		add(out, len, fmt(" ^xC2;^xB7; humans %d - zombies %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
+	else if (model_match(mr, mct, mt, mof))
+		add(out, len, fmt(" ^xC2;^xB7; ct %d - t %d ^xC2;^xB7; round %d of %d", mct, mt, mr, mof))
 	else if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
 		add(out, len, fmt(" ^xC2;^xB7; ct %d - t %d ^xC2;^xB7; round %d", g_Score[2], g_Score[1], max(g_RoundNo, 1)))
 	else if (equal(mode, "csdm") || equal(mode, "knife") || equal(mode, "awp"))
@@ -21556,7 +21599,11 @@ bool:model_team_line(bot, out[], len)
 	model_mode(mode, charsmax(mode))
 	// (round 3) the score from its side: the model got "ct 4 - t 5" the wrong way round
 	if (model_fmt() < 8 && (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun")))
-		add(out, len, fmt(" ^xC2;^xB7; us %d them %d", g_Score[bt], g_Score[3 - bt]))
+	{
+		new su, sth, sr
+		model_score(bt, su, sth, sr)
+		add(out, len, fmt(" ^xC2;^xB7; us %d them %d", su, sth))
+	}
 	if (model_fmt() < 8)
 		model_round_left(out, len)
 	// teammates: the living first, then the dead, 3 at most
@@ -21615,7 +21662,7 @@ model_game_static(out[], len)
 	new us = contain(map, "_")
 	copy(m, charsmax(m), map[us > 0 ? us + 1 : 0])
 	model_mode(mode, charsmax(mode))
-	formatex(out, len, "[game] %s %s", m, mode)
+	formatex(out, len, "[game] %s %s", m, model_career() ? "career clan match" : mode)
 	new h
 	time(h)
 	if (h >= 0 && h < 5)
@@ -21643,9 +21690,12 @@ model_round_line(bot, out[], len)
 	}
 	else if (equal(mode, "classic") || equal(mode, "pistols") || equal(mode, "hns") || equal(mode, "deathrun"))
 	{
-		add(out, len, fmt(" round %d", max(g_RoundNo, 1)))
+		new su, sth, sr, mct, mt, mof
+		new bool:match = model_match(sr, mct, mt, mof)
+		model_score(bt == 1 || bt == 2 ? bt : 2, su, sth, sr)
+		add(out, len, match ? fmt(" round %d of %d", sr, mof) : fmt(" round %d", sr))
 		if (bt == 1 || bt == 2)
-			add(out, len, fmt(" ^xC2;^xB7; us %d them %d", g_Score[bt], g_Score[3 - bt]))
+			add(out, len, fmt(" ^xC2;^xB7; us %d them %d", su, sth))
 		sep = true
 	}
 	else if (equal(mode, "csdm") || equal(mode, "knife") || equal(mode, "awp"))
