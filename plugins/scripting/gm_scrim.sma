@@ -4075,9 +4075,14 @@ public ev_lsc_why()
 	else if (equal(m, "#All_Hostages_Rescued"))                       w = WHY_RESCUE
 	else if (equal(m, "#Round_Draw"))                                 w = WHY_DRAW
 	else                                                              w = WHY_ELIM
-	// (after the round was counted: that round's)
+	// (after the round was counted: that round's, and into the live file now, so the last round
+	// before a stop has its reason too; N-10)
 	if (g_RoundOver && g_RN > 0 && g_RWhy[g_RN - 1] == WHY_NONE)
+	{
 		g_RWhy[g_RN - 1] = w
+		if (g_Phase == PH_LIVE)
+			lsc_write_live()
+	}
 	else
 		g_Why = w
 }
