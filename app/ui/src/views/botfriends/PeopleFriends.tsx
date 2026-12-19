@@ -73,7 +73,7 @@ function FriendCard({ f }: { f: BotFriend }) {
       {/* (what this friend remembers about you, opened here: Bots › Memory has every bot's) */}
       <RemembersYou name={f.card.name} />
       <label className="muted bf-mic" data-friend="sex">
-        {tr("common:sexPick.label")} <Info text={tr("common:sexPick.helpFriend")} />{" "}
+        {tr("common:sexPick.label")}: <Info text={tr("common:sexPick.helpFriend")} />{" "}
         <SexPick value={f.card.gender ?? ""} disabled={busy(`botfriends:gender:${f.id}`)} onChange={(v) => setGender(v)} />
         {busy(`botfriends:gender:${f.id}`) && (
           <>

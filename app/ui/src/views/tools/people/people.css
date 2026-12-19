@@ -83,7 +83,7 @@
 .pp-named { display: grid; gap: 16px; }
 .pp-named .search { width: 100%; margin-bottom: 8px; }
 .pp-named-list .pp-name-row { align-items: flex-start; }
-.pp-named-form { flex: 1 1 100%; display: grid; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0 4px; max-width: 860px; }
+.pp-named-form { flex: 1 1 100%; display: grid; align-items: start; gap: 10px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 0 4px; max-width: 860px; }
 @media (max-width: 700px) { .pp-named-form { grid-template-columns: minmax(0, 1fr); } }
 .pp-named-form .pp-problems { grid-column: 1 / -1; }
 .pp-named-field { display: grid; gap: 4px; font-size: 14px; }
