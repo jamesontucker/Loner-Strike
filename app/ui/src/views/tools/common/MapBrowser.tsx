@@ -19,6 +19,7 @@ import { forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useMe
 import { withTarget } from "../../../api";
 import type { MapInfo } from "../../../types";
 import { COLLATOR } from "../../Maps";
+import { LoadError } from "../../../ui";
 import { get } from "./api";
 import { Empty } from "./index";
 import { matches, searchWords } from "./search";
@@ -218,6 +219,9 @@ export function MapBrowser({ tool, maps, onPick, title, note, placeholder = tx("
         </div>
       )}
 
+      {/* the checks failed: said, with Try again, not cards that only lost their checks (r5 V-024: it
+          looked as if the check ran and found nothing) */}
+      {!ownFacts && factsQ.isError && <LoadError text={tx("mapFactsFailed")} onRetry={() => void factsQ.refetch()} />}
       <div className="tl-mb-bar">
         <input
           className="search tl-mb-search"

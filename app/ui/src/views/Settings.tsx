@@ -57,7 +57,7 @@ export function savedNote(data: Online, cat: number) {
   const mode = playingName(data);
   return scope === "all" ? tr("rules:savedFor", { mode }) : scope === "some" ? tr("rules:savedSome", { mode }) : "";
 }
-/** Rules and Fun & effects: the same words on your game and on servers. */
+/** Rules and Effects: the same words on your game and on servers. */
 export const RULES_NOTE = (data: Online) => `${savedNote(data, 2)} ${tr("rules:rulesNote")}`.trim();
 export const FUN_NOTE = (data: Online) => `${savedNote(data, 3)} ${tr("rules:funNote")}`.trim();
 
@@ -538,8 +538,8 @@ const hostedServer = () => {
   return t && !isSharedId(t) ? t : null;
 };
 
-/** Rules and Fun & effects with no game running: the next game's settings. */
-/** The filter box's examples: settings that are on that page (Bots, Rules, Fun & effects). */
+/** Rules and Effects with no game running: the next game's settings. */
+/** The filter box's examples: settings that are on that page (Bots, Rules, Effects). */
 const FILTER_EXAMPLES: Record<number, string> = { 1: "1", 2: "2", 3: "3" };
 
 export function SavedSettingsPage({ cat }: { cat: 2 | 3 }) {
@@ -587,7 +587,8 @@ export function MatchButtons({ refresh, data, saved }: { refresh: () => void; da
   }
   return (
     <div className="row">
-      <BusyButton className="btn primary" busy={busy(key("restart"))} label={tr("rules:restartRound")} busyLabel={tr("rules:restarting")} onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), tr("rules:restartingRound"))} />
+      {/* (no primary on Rules: its main thing isn't restarting the live round; r5 V-009) */}
+      <BusyButton busy={busy(key("restart"))} label={tr("rules:restartRound")} busyLabel={tr("rules:restarting")} onClick={() => act(key("restart"), () => run("gm_match", ["restart"]), tr("rules:restartingRound"))} />
       <BusyButton busy={busy(key("endround"))} label={tr("rules:endRound")} busyLabel={tr("rules:ending")} onClick={() => act(key("endround"), () => run("gm_do", ["endround"]), tr("rules:endingRound"))} />
       <BusyButton busy={busy(key("addtime"))} label={tr("rules:addTime")} busyLabel={tr("rules:adding")} onClick={() => act(key("addtime"), () => run("gm_do", ["addtime"]), tr("rules:addingTime"))} />
       <BusyButton busy={busy(key("modevote"))} label={tr("rules:modeVote")} busyLabel={tr("rules:starting")} onClick={() => act(key("modevote"), () => run("gm_votemode"), tr("rules:startingVote"))} />

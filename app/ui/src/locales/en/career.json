@@ -878,6 +878,54 @@
           "label": "your whole team is bots",
           "reply": "so is yours, they're just worse"
         }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}}. ez",
+          "1": "tell {{clan}} the bots go easier on them"
+        },
+        "choices": {
+          "0": {
+            "label": "gg wp. run it back next week?",
+            "reply": "sure. bring a bigger team"
+          },
+          "1": {
+            "label": "lost to a team of bots. great",
+            "reply": "bots that beat you. think about that"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "gg {{them}}-{{us}}. was that your main five?",
+          "1": "{{clan}} looked lost out there. like actually lost"
+        },
+        "choices": {
+          "0": {
+            "label": "gg. rematch, same map?",
+            "reply": "same map, same score"
+          },
+          "1": {
+            "label": "you play like bots on easy",
+            "reply": "easy bots and you still lost"
+          }
+        }
+      },
+      "v3": {
+        "say": {
+          "0": "{{them}}-{{us}} and we were on 80 ping",
+          "1": "{{clan}} should stick to pubs"
+        },
+        "choices": {
+          "0": {
+            "label": "gg. rematch on our server?",
+            "reply": "your server, our rules. fine"
+          },
+          "1": {
+            "label": "your five are bots with a clan tag",
+            "reply": "and you lost to them. sit with that"
+          }
+        }
       }
     },
     "rivalSalty": {
@@ -893,6 +941,38 @@
         "1": {
           "label": "lag. sure. check the scoreboard",
           "reply": "enjoy it. it won't happen twice"
+        }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}}. whatever, the server was choking",
+          "1": "half our team had 200 ping. {{clan}} shouldn't get used to it"
+        },
+        "choices": {
+          "0": {
+            "label": "gg. rematch on a better server then",
+            "reply": "deal. then we'll see"
+          },
+          "1": {
+            "label": "the server was fine for us",
+            "reply": "you got lucky and you know it"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "{{them}}-{{us}}. our entry was rubberbanding all game",
+          "1": "{{clan}} beat a lag spike. congrats"
+        },
+        "choices": {
+          "0": {
+            "label": "gg. run it back whenever",
+            "reply": "next week. full team. no excuses"
+          },
+          "1": {
+            "label": "lag spike. sure. check the demo",
+            "reply": "we'll check yours. for hacks"
+          }
         }
       }
     },
@@ -2785,7 +2865,7 @@
     "waitingMore_one": "{{list}}, {{count}} more",
     "waitingMore_other": "{{list}}, {{count}} more",
     "botsNone": "Nothing is being played right now.",
-    "botsFoot": "This PC plays one at a time. It stops while you play or run one of your servers, and goes on from its last round later.",
+    "botsFoot": "This computer plays one at a time. It stops while you play or run one of your servers, and goes on from its last round later.",
     "repTitle": "Scrim reputation",
     "rep": {
       "levels": {
@@ -3082,7 +3162,7 @@
       "panelView": "Overlay",
       "kicked": "Kicked {{name}} from this game.",
       "nothingNew": "nothing new",
-      "sameAsBots": "same as Bots",
+      "sameAsBots": "The same bot count as Play › Bots.",
       "changesNow": "Changes now, in this game."
     },
     "menuLines": {

@@ -586,6 +586,8 @@ function Shell() {
 
   return (
     <div className="shell">
+      {/* keyboard: the first stop skips the sidebar and the bars to the page (r5 V-013: some 26 stops before it) */}
+      <a href="#page" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("page")?.focus(); }}>{t("skipToPage")}</a>
       <aside className="sidebar">
         <div className="drag-strip" data-tauri-drag-region />
         <div className="brand">Loner-Strike</div>
@@ -626,15 +628,16 @@ function Shell() {
         <Strip data={online} reconnecting={reconnecting} lost={lost} reason={state && !state.online ? (app && !app.game && !current && state.reason_key === "game.offline" ? t("strip.noGame") : serverText(state, "reason")) : ""} app={app} server={current?.name} srv={current} srvPage={section === "servers"} gameOpen={gameOpen} />
         <Where server={current} game={myGameName} listing={section === "servers" && !current} onBack={() => void backToMyGame()} />
         {online && <QuickBar data={online} maps={maps} refresh={refresh} reloadMaps={refreshMaps} />}
-        <main className="content">
+        <main className="content" id="page" tabIndex={-1}>
           {/* the app stopped answering: said once, at the top, with a way to try again */}
           {lost && state && !state.online && <LoadError title={state.reason === SIGNED_OUT ? t("splash.signedOut") : t("splash.cantReach")} text={state.reason} onRetry={() => queryClient.invalidateQueries()} />}
-          <HomeScreenHint />
           <WhatsNew version={app?.version} />
           <AppUpdateBar app={localApp} barHidden={section === "settings"} />
           {/* (not on the servers list: it's about your servers, which show their own updates; on a
               server's page its own notice has its Loner-Strike parts, this bar only its own mods) */}
-          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} serverPage={section === "servers" && !!current} withOthers={!openServer && section !== "servers"} />}
+          {/* (on the phone, only on Settings and Host: it can only say "Update on the computer", and on
+              every page it pushed the page down; r5 V-005) */}
+          {!setupOpen && !current?.shared && !(section === "servers" && !openServer) && (ON_THIS_COMPUTER || section === "settings" || section === "servers") && <FilesUpdate key={openServer ?? "local"} app={app} scan={scan} gameOpen={gameOpen || !!online} reloadApp={reloadApp} server={current?.name} serverPage={section === "servers" && !!current} withOthers={!openServer && section !== "servers"} />}
           {state === null ? (
             <Skeleton rows={4} />
           ) : needsGame && !lost ? (
@@ -659,11 +662,11 @@ function Shell() {
               {section === "bots" && (online || !lost) && <Bots data={online} refresh={refresh} />}
               {section === "match" && !online && !lost && <SavedSettingsPage cat={2} />}
               {section === "match" && online && (
-                <SettingsPage title={t("section.match")} note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
+                <SettingsPage docs="pages" title={t("section.match")} note={RULES_NOTE(online)} data={online} cat={2} refresh={refresh} pickMode>
                   <MatchButtons refresh={refresh} data={online} />
                 </SettingsPage>
               )}
-              {section === "fun" && (online ? <SettingsPage title={t("funTitle")} note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
+              {section === "fun" && (online ? <SettingsPage docs="pages" title={t("funTitle")} note={FUN_NOTE(online)} data={online} cat={3} refresh={refresh} pickMode /> : !lost && <SavedSettingsPage cat={3} />)}
               {section === "players" && online && <Players data={online} refresh={refresh} />}
               {section === "addons" && (online || !lost) && <Addons data={online} refresh={refresh} />}
               {section === "friends" && <Friends data={online} refresh={refresh} />}
@@ -713,6 +716,8 @@ function Shell() {
             </Suspense>
             </PageBoundary>
           )}
+          {/* the phone's home-screen tip: after the page, not above it (r5 V-005); Got it is remembered */}
+          <HomeScreenHint />
         </main>
       </div>
 
@@ -825,7 +830,7 @@ function AppUpdateBar({ app, barHidden }: { app: AppInfo | null; barHidden?: boo
   );
 }
 
-/** The sidebar's sections, fading out at the bottom while more of them are below (a Mac's
+/** The sidebar's sections, fading out at the edge while more of them are below or above (a Mac's
  *  overlay scrollbar shows nothing until you scroll, styles.css .nav[data-more]). */
 function FadingNav({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -833,7 +838,9 @@ function FadingNav({ children }: { children: React.ReactNode }) {
     const n = ref.current;
     if (!n) return;
     const check = () => {
-      if (n.scrollHeight - n.scrollTop - n.clientHeight > 4) n.dataset.more = "below";
+      const below = n.scrollHeight - n.scrollTop - n.clientHeight > 4;
+      const above = n.scrollTop > 4;
+      if (below || above) n.dataset.more = below && above ? "both" : below ? "below" : "above";
       else delete n.dataset.more;
     };
     // (the nav's own size, and each part of it: folding Servers or Tools changes what's below)
@@ -1112,10 +1119,13 @@ function Strip({ data, reconnecting, lost, reason, app, server, srv, srvPage, ga
         <StripThumb key={st.map} map={st.map} />
         <div>
           <button type="button" className="map-name strip-link" title={t("section.maps")} onClick={() => openPage("maps")}>{st.map}</button>
+          {/* (a narrow window drops the mode and the bot count, and a phone says 10/16, so the players and
+              the time left still show: r5 V-027, it trimmed to "Classic · …"; the title has it all) */}
           <div className="strip-meta" title={metaTitle}>
-            {mode} ·{" "}
-            <button type="button" className="strip-link" title={t("section.players")} onClick={() => openPage("players")}>
-              {playersText}
+            <span className="strip-mode">{mode} · </span>
+            <button type="button" className="strip-link strip-players" title={t("section.players")} aria-label={playersText} onClick={() => openPage("players")}>
+              <span className="strip-players-long">{playersText}</span>
+              <span className="strip-players-short" aria-hidden="true">{t("strip.playersShort", { n: st.humans + st.bots, max: st.maxplayers })}</span>
             </button>
             {st.bots > 0 && <span className="strip-slots"> {t("strip.bots", { count: st.bots })}</span>}
             {st.timelimit > 0 && st.timeleft >= 0 ? ` · ${t("strip.left", { time: clock(st.timeleft) })}` : ""}

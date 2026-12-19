@@ -112,6 +112,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
 .shell { display: grid; grid-template-columns: var(--side-w) 1fr; height: 100%; }
+/* "Skip to page": out of sight until the keyboard reaches it (App.tsx) */
+.skip-link { position: fixed; top: 8px; inset-inline-start: 8px; z-index: 200; padding: 8px 14px; background: var(--signal); color: var(--signal-ink); font-weight: 700; border-radius: 2px; box-shadow: var(--raised); text-decoration: none; transform: translateY(calc(-100% - 16px)); }
+.skip-link:focus { transform: none; }
+main.content:focus { outline: none; }
 
 /* ---- sidebar ---------------------------------------------------------- */
 .sidebar {
@@ -168,6 +172,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* more sections below than fit: the list fades out at the bottom (App.tsx sets data-more; an
    overlay scrollbar, as on a Mac, shows nothing until you scroll) */
 .nav[data-more="below"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgba(0,0,0,.08)); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), rgba(0,0,0,.08)); }
+.nav[data-more="above"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 40px), rgba(0,0,0,.08)); mask-image: linear-gradient(to top, #000 calc(100% - 40px), rgba(0,0,0,.08)); }
+.nav[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.08), #000 40px, #000 calc(100% - 56px), rgba(0,0,0,.08)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.08), #000 40px, #000 calc(100% - 56px), rgba(0,0,0,.08)); }
 /* Servers: a header that folds the list of servers under it (App.tsx ServersNav) */
 .nav-fold .fold-caret { margin-inline-start: auto; flex: none; color: var(--bone-faint); }
 .nav-fold .attn + .fold-caret { margin-inline-start: 6px; }
@@ -273,6 +279,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strip-actions > .strip-up { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1180px) { .strip-next { display: none; } }
 @media (max-width: 1020px) { .strip-up { display: none; } }
+/* a narrow window: the players and the time left before the mode and the bot count (r5 V-027) */
+.strip-players { display: inline; }
+.strip-players-short { display: none; }
+@media (max-width: 1020px) { .strip-mode, .strip-slots { display: none; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  .strip-players-long { display: none; }
+  .strip-players-short { display: inline; }
+  /* the map's name has the thumbnail's room */
+  .strip .strip-thumb { display: none; }
+}
 .strip-next { color: var(--bone-faint); }
 .strip-up { color: var(--bone-faint); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .strip-pill.strip-pill-btn { border: 0; cursor: pointer; font: 600 12px/1.4 var(--text); background: rgba(196,181,80,.18); color: var(--signal); }
@@ -313,7 +329,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .strip { gap: 12px; }
   .strip-map { flex: 1 1 auto; min-width: 0; }
   .strip-map .map-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .strip-map .strip-meta { min-width: min(9ch, 100%); }
+  /* (the line under the map takes the room there is, and trims: it was held to 9ch, so at 820 it
+     showed "Classic · …" with room to spare; r5 V-027) */
+  .strip-map .strip-meta { width: auto; min-width: 0; }
   .strip-actions { min-width: auto; }
   .strip-actions > .live { flex-shrink: 0; }
   .strip-actions > .working { flex-shrink: 1; max-width: 12vw; margin-inline-end: 4px; }
@@ -561,6 +579,10 @@ select, .search {
   background: var(--panel-2); box-shadow: var(--raised); transition: inset-inline-start .12s, background .12s;
 }
 .switch[aria-checked="true"]::after { inset-inline-start: 23px; background: var(--signal); }
+/* on: the track fills too, so on and off read at a glance as the Off | On segments do (r5 V-018:
+   a pale square at one end or the other was all there was) */
+.switch[aria-checked="true"] { background: #7a7444; box-shadow: var(--sunken), inset 0 0 0 1px var(--signal); }
+.switch[aria-checked="true"]::after { background: var(--bone); }
 .switch:disabled { opacity: .55; cursor: progress; }
 
 .banner {
@@ -607,7 +629,8 @@ code, pre, .mono, .address, .err-text, .copyable, .load-error p, .console, input
 
 .slider-row { display: grid; grid-template-columns: auto minmax(160px, 320px) 40px 1fr; gap: 14px; align-items: center; margin: 4px 0 6px; }
 .slider-row label { font-weight: 700; }
-.slider-row output { font: 400 24px/1 var(--stencil); color: var(--signal); }
+/* (a number in the body font with even digits: the stencil font's 9 read as a glyph, r5 V-019) */
+.slider-row output { font: 700 22px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--signal); }
 .slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) 56px 1fr; }
 /* no big number: the words beside it say the value (Men and women: "90% men, 10% women") */
 .slider-row.no-out { grid-template-columns: auto minmax(200px, 360px) 1fr; }
@@ -881,6 +904,9 @@ fieldset.plain { display: contents; border: 0; margin: 0; padding: 0; min-width:
 .tagline { color: var(--signal); font-weight: 700; font-size: 18px; }
 .big-btn { min-height: 44px; padding: 11px 24px; font-size: 17px; font-weight: 700; line-height: 22px; }
 .setup-nav { display: flex; justify-content: space-between; margin-top: auto; flex: none; padding-top: 16px; border-top: 1px solid var(--bevel-lo); }
+/* Back, Skip for now and Install stay in view at the foot of the card while what's above them
+   scrolls (r5 V-001: on the chooser they sat under the AI Conversation card, out of sight) */
+.setup-pane > .setup-nav { position: sticky; bottom: -2px; z-index: 2; background: var(--panel); padding-bottom: 2px; }
 .game-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
 .game-card { position: relative; text-align: start; display: grid; gap: 6px; padding: 18px; border: 1px solid transparent; border-radius: 3px; background: var(--bg); box-shadow: var(--raised); }
 .game-card[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); }
@@ -1136,10 +1162,11 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 /* ---- the classic Steam loader: a sunken bar filling with blocks ----------------- */
 .steam-box { background: #4c5844; box-shadow: inset 1px 1px 0 #889180, inset -1px -1px 0 #292e23; padding: 10px 12px 14px; margin-bottom: 14px; flex: none; }
 .steam-box-title { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
-.steam-box-text { color: #b5b49c; font-size: 14px; margin: 0 0 10px; min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (the text and foot: --bone-dim, 5.1:1 on the box; #b5b49c was 3.6:1, r5 V-016) */
+.steam-box-text { color: var(--bone-dim); font-size: 14px; margin: 0 0 10px; min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .steam-bar { height: 18px; padding: 3px; background: #3e4637; box-shadow: inset 1px 1px 0 #292e23, inset -1px -1px 0 #889180; display: flex; gap: 3px; overflow: hidden; }
 .steam-bar i { flex: none; width: 7px; height: 100%; background: #c4b550; box-shadow: inset -1px -1px 0 #8c7f33, inset 1px 1px 0 #e3d683; }
-.steam-box-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: #b5b49c; }
+.steam-box-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--bone-dim); }
 .steam-box.error .steam-bar i { background: #b0664c; box-shadow: none; }
 
 /* ---- setup: all done --------------------------------------------------------------- */
@@ -1417,6 +1444,7 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .quick { flex: none; background: var(--side); box-shadow: inset 0 -1px 0 var(--bevel-lo); }
 .quick-inner { display: flex; gap: 6px; align-items: center; padding: 8px var(--gutter); overflow-x: auto; scrollbar-width: none; }
 .quick-inner .contents { display: contents; }
+.quick-fold { display: none; }
 .quick-inner::-webkit-scrollbar { display: none; }
 .qb { flex: none; border: 0; border-radius: 2px; padding: 5px 10px; background: var(--panel); color: var(--bone-dim); box-shadow: var(--raised); font: 600 13px/1.2 var(--text); white-space: nowrap; cursor: pointer; }
 .qb:hover { color: var(--bone); }
@@ -2065,6 +2093,10 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
      edge, with nothing saying there were more); its menus sit over the page */
   .quick-inner { flex-wrap: wrap; overflow: visible; }
   .qmenu-list { position: fixed; }
+  /* the game's controls fold under one button (QuickBar), so the page starts near the top (r5 V-005) */
+  .quick-fold { display: flex; padding: 6px max(var(--gutter), env(safe-area-inset-right)) 6px max(var(--gutter), env(safe-area-inset-left)); }
+  .quick:not(.unfolded) > .quick-inner { display: none; }
+  .quick.unfolded > .quick-inner { padding-top: 0; }
 }
 
 /* ---- AI Conversation (Bots page) ---------------------------------------------- */
@@ -2663,21 +2695,11 @@ input[type="search"]::-webkit-search-cancel-button:hover { opacity: 1; }
 .ed-palette-side { display: inline-flex; gap: 8px; align-items: center; flex: none; }
 .ed-palette-empty { padding: 10px; }
 .ed-palette-head { padding: 8px 8px 2px; font-size: 11px; font-weight: 700; color: var(--bone-faint); letter-spacing: .04em; text-transform: uppercase; }
-/* the sidebar's hubs fill the list, and the open hub's pages scroll on their own when they don't
-   fit, so the hubs below it and Settings stay in view on a short window (HubNav ScrollingPages);
-   the list itself still scrolls on a window too short even for that */
-.sidebar .nav > .hubs { display: flex; flex-direction: column; height: 100%; }
-.sidebar .nav > .hubs > * { flex: none; }
-.sidebar .nav > .hubs > .hub.open:has(> .hub-pages) { flex: 0 1 auto; min-height: 120px; display: flex; flex-direction: column; }
-.sidebar .hub.open > .hub-head { flex: none; }
-.sidebar .hub.open > .hub-pages { flex: 0 1 auto; min-height: 0; overflow: hidden auto; }
-.sidebar .hub-pages::-webkit-scrollbar { width: 8px; }
-.sidebar .hub-pages::-webkit-scrollbar-track { background: transparent; box-shadow: none; }
-.sidebar .hub-pages::-webkit-scrollbar-thumb { background: var(--panel); box-shadow: var(--raised); min-height: 24px; }
-.sidebar .hub-pages::-webkit-scrollbar-button { display: none; }
-.sidebar .hub-pages[data-more="below"] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
-.sidebar .hub-pages[data-more="above"] { -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to top, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
-.sidebar .hub-pages[data-more="both"] { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.12), #000 36px, #000 calc(100% - 36px), rgba(0,0,0,.12)); }
+/* the sidebar is one column that scrolls as a whole when it doesn't fit (r5 V-004: the open hub's
+   pages scrolled in a box of their own, about five rows, with the rest hidden above and below);
+   it fades at the edge with more to see (App.tsx FadingNav), and the page you're on scrolls into
+   view (HubNav ScrollingPages). Settings stays pinned below it. */
+.sidebar .hub-pages { overflow: visible; }
 /* Get maps & more: where from (GameBanana here, Community for what's made with Loner-Strike) */
 .source-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
 

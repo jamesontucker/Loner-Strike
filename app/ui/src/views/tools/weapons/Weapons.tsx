@@ -462,7 +462,7 @@ export default function Weapons() {
     </>
   );
 
-  // Test in Play (the header's button, this studio's one way to play): saves what's left, then
+  // Playtest (the header's button, this studio's one way to play): saves what's left, then
   // gives it to you in the running game or starts a mode with it turned on (the Play sheet)
   const playAction = shown
       ? { run: () => void play(), busy: !!working && !playing && working !== tx("busy.remixing"), busyLabel: working ?? undefined, info: tr(dirty ? "classes:play.savesFirst" : "toolsCommon:kit.playHint") }

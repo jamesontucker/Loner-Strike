@@ -259,7 +259,7 @@ test("AI Conversation: Light or Full in the Model row, with what each is, a down
   await expect(full).toHaveAccessibleName(/1\.3\sGB/);
   await expect(full).toHaveAccessibleName(/in other languages too/);
   await expect(full).toHaveAccessibleName(/slower on the processor/);
-  await expect(full).toHaveAccessibleName(/Recommended for this PC/);
+  await expect(full).toHaveAccessibleName(/Recommended for this computer/);
   await expect(pick.getByRole("radio", { name: /^Light/ })).toHaveAccessibleName(/Writes English only/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await shot(page, "ai-model-row");

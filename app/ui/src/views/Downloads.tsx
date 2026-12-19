@@ -351,7 +351,7 @@ export function DownloadsFeatures({ kept }: { kept?: ReactNode }) {
             {d.voices.pack.error && <p className="err-text">{d.voices.pack.error}</p>}
           </div>
           {!d.voices.pack.here && d.voices.pack.offered && d.voices.pack.percent == null && (
-            <BusyButton className="btn small" busy={busy("feat:pack")} label={td("page.download")} busyLabel={td("page.starting")} onClick={() => post("feat:pack", "/api/features/get", { voices: true }, td("page.starting"))} />
+            <BusyButton className="btn small" busy={busy("feat:pack")} label={d.voices.pack.bytes > 0 ? td("page.downloadSize", { size: size(d.voices.pack.bytes) }) : td("page.download")} busyLabel={td("page.starting")} onClick={() => post("feat:pack", "/api/features/get", { voices: true }, td("page.starting"))} />
           )}
         </div>
         {d.voices.built && (

@@ -18,6 +18,8 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
   const go = useNav((s) => s.go);
   const onServer = useNav((s) => s.server !== null);
   const [announcing, setAnnouncing] = useState(false);
+  // the phone: the controls fold under one button, so the page starts near the top (r5 V-005)
+  const [unfolded, setUnfolded] = useState(false);
   // a Moderator's map picker (they have no Maps page)
   const [picking, setPicking] = useState(false);
   const [pick, setPick] = useState("");
@@ -125,8 +127,14 @@ export function QuickBar({ data, maps, refresh, reloadMaps }: { data: Online; ma
   // a Moderator on a shared server: change or restart the map, and Announce
   const mod = sharedRole() === "moderator";
   return (
-    <div className="quick" aria-label={tr("misc:quick.actions")}>
-      <div className="quick-inner">
+    <div className={`quick${unfolded ? " unfolded" : ""}`} aria-label={tr("misc:quick.actions")}>
+      <div className="quick-fold">
+        <button type="button" className="qb qb-toggle" aria-expanded={unfolded} aria-controls="quick-inner" onClick={() => setUnfolded((v) => !v)}>
+          {tr("misc:quick.controls")}
+          <span className="caret" aria-hidden="true">{unfolded ? "▴" : "▾"}</span>
+        </button>
+      </div>
+      <div className="quick-inner" id="quick-inner">
         {/* toggles: a double click would undo itself, so one at a time */}
         {night && <span className="qb-note">{tr("career:quickLocked")}</span>}
         {!mod && !night && <button className="qb" aria-pressed={!!st.paused} disabled={busy(`quick:${targetKey()}:pause`)} onClick={() => once(`quick:${targetKey()}:pause`, () => run("gm_pause"), st.paused ? tr("misc:quick.resuming") : tr("misc:quick.pausing"))}>{st.paused ? tr("misc:quick.resume") : tr("misc:quick.pause")}</button>}

@@ -122,7 +122,7 @@ export function MenuBar() {
           <button type="button" className="btn small" disabled={!!fileBusy} data-cmd="file.save" title={tr("editor:menuBar.saveTheProject")} onClick={() => void useEditor.getState().file("save")}>
             {tr("editor:menuBar.save")}
           </button>
-          {/* (2.0: the editor's Playtest, its one way to play, so the header's Test in Play is left out; U-077: the
+          {/* (2.0: the editor's Playtest, its one way to play, so the header's Playtest is left out; U-077: the
               editor calls it Playtest everywhere, the bar, the menus, F5 and the Compile panel) */}
           <button type="button" className="btn small primary" data-cmd="map.playtest" title={tr("editor:menuBar.compileItPut")} onClick={() => playtestNow()}>
             {tr("editor:menuBar.playtest")}

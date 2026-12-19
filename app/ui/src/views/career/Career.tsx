@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getJson, isAbort, postJson, useActions } from "../../api";
-import { useT } from "../../i18n";
+import { useLang, useT } from "../../i18n";
 import { useNav } from "../../store";
 import { Info, LoadError, SectionHead, Sheet, Skeleton, useToast } from "../../ui";
 import { failed, type Fail, type Summary, type View } from "./types";
@@ -30,6 +30,7 @@ import SettingsTab from "./SettingsTab";
 import MorePage from "./more/MorePage";
 import { isMore, moreArg, MORE_PAGES } from "./more/pages";
 import { useCareerMenu } from "./careerMenu";
+import { rivalWords } from "./rivalWords";
 import BrowserTab, { pushBrowser, useBrowserPage } from "./BrowserTab";
 import CoopHost from "./coop/CoopHost";
 import { GetReadyRail, GuideBar, Help, markSeen } from "./home";
@@ -77,7 +78,10 @@ export default function Career() {
   const [id, setId] = useState(() => saved("ls.career", ""));
   // the start page (Careers) until a career is picked: Continue, Open or New career
   const [inside, setInside] = useState(() => saved("ls.career.inside", "") === "1");
-  const [view, setView] = useState<View | null>(null);
+  const [rawView, setView] = useState<View | null>(null);
+  // (the rivals' words: a version per exchange, and {{clan}} filled in old saves; r5 V-007)
+  const lang = useLang((s) => s.lang);
+  const view = useMemo(() => (rawView ? rivalWords(rawView) : null), [rawView, lang]);
   // (the side menu's "Week N · clan" and the Locker room count come from the careers list: fetched
   // again when the week or what's waiting changes here, so the two never read different weeks)
   const qc = useQueryClient();
@@ -371,12 +375,14 @@ export default function Career() {
   const watching = tab === "night" && !!nightPick?.startsWith("match:");
   const readyStep = READY.includes(tab) && !watching ? READY.indexOf(tab) : -1;
   if (readyStep >= 0) markReady(tab);
-  const top = <CareerHead view={view} tab={tab} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
+  // the page shown: Tryouts once they've closed is Home (Back to an old Tryouts entry; r5 V-014: the
+  // trail said Team › Recruit over Home), the overlay's settings are the career's settings
+  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
+  const top = <CareerHead view={view} tab={shown} anchor={anchor} readyStep={readyStep} watching={watching} go={go} leave={leave} />;
   // a dead Hardcore clan: its memorial; a career moved to another computer: locked
   const bare = <CareerHead view={view} tab={tab} leave={leave} bare />;
   if (fate?.dead) return <div className="career">{bare}<MemorialPage c={c} m={fate.dead} setView={(v) => (setOpenView(v), setTab("week"), void loadList())} /></div>;
   if (fate?.moved) return <div className="career">{bare}<MovedPanel s={{ id: c.id, tag: c.clan.tag }} onlyHere={!!fate.transferOnlyHere} downloaded={fate.moved.downloaded} /></div>;
-  const shown: Tab = tab === "tryouts" && !view.tryouts ? "week" : tab === ("overlay" as Tab) ? "settings" : tab;
   // (a page of the 2004 web, opened from anywhere: it opens in the Browser, which keeps its own history)
   const browserPage = WEB_PAGES.includes(shown);
   return (

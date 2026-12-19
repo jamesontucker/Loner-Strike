@@ -394,7 +394,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
               {F("vps.firewall", { port: vps.port })}
             </p>
             <h3>{F("sendThis")}</h3>
-            <textarea className="invite" readOnly value={invite} />
+            <textarea className="invite" readOnly value={invite} aria-label={F("sendThis")} />
             <div className="row">
               <button className="btn primary" onClick={() => copy(invite, toast)}>{F("copyMessage")}</button>
             </div>
@@ -455,7 +455,7 @@ export function Friends({ data, refresh, server, settings }: { data: Online | nu
               )}
               {friends.length > 0 && <p>{F("inGame", { names: friends.join(", ") })}</p>}
               <h3>{F("sendThis")}</h3>
-              <textarea className="invite" readOnly value={text} />
+              <textarea className="invite" readOnly value={text} aria-label={F("sendThis")} />
               <div className="row">
                 <button className="btn primary" onClick={() => copy(text, toast)}>{F("copyMessage")}</button>
                 <button className="btn" onClick={() => copy(address, toast)}>{F("vps.copyAddress")}</button>

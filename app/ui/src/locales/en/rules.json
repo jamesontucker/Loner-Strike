@@ -130,7 +130,7 @@
   "sections": "{{title}} sections",
   "loadingMode": "Loading {{mode}}'s settings…",
   "rules": "Rules",
-  "fun": "Fun & effects",
+  "fun": "Effects",
   "roundButtonsNote": "Restarting or ending the round, adding time and mode votes work once a game is running.",
   "resetAsk": "Reset {{mode}}'s own settings to their defaults? That includes its rules, fun settings and its own bot settings. Settings shared by every mode stay.",
   "resetTitle": "Reset {{mode}}'s settings",

@@ -161,7 +161,8 @@ export function OverlayPanel({ m, a, callBox, head, initial }: { m: OvModel; a: 
         ))}
       </div>
       <div className="ovrow">
-        <span className="ovl2" title={t(k("changesNow"))}>{t(k("bots"))} <span className="dim ovsame">{t(k("sameAsBots"))}</span></span>
+        {/* (r5 V-015: "Bots same as Bots" beside the count; what it is is in the tooltip) */}
+        <span className="ovl2" title={`${t(k("sameAsBots"))} ${t(k("changesNow"))}`}>{t(k("bots"))}</span>
         <button type="button" className="ovmini" aria-label={t(k("fewer"))} disabled={lock || !m.online || m.bots <= 0 || a.busy("bots")} onClick={() => a.bots(Math.max(0, m.bots - 1))}>−</button>
         <b aria-live="polite">{a.busy("bots") ? <span className="spinner" aria-label={busyLabel} /> : m.bots}</b>
         <button type="button" className="ovmini" aria-label={t(k("more"))} disabled={lock || !m.online || m.bots >= m.maxBots || a.busy("bots")} onClick={() => a.bots(Math.min(m.maxBots, m.bots + 1))}>+</button>
