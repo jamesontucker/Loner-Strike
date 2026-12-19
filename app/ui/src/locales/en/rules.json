@@ -165,7 +165,13 @@
     "fn_freeze_duration": "How long the frost crate's grenade freezes a racer",
     "fn_hitself": "Whether the frost grenade can freeze whoever threw it",
     "mp_ls_vehicles": "On fun maps with vehicles: rams hurt, vehicles can be wrecked and their mounted guns reload",
-    "bot_ls_drive": "How keen bots with nothing better to do are to take a vehicle for a drive"
+    "bot_ls_drive": "How keen bots with nothing better to do are to take a vehicle for a drive",
+    "lst_prepare": "Time to set up the base, buy and place things before the first wave",
+    "lst_break": "The pause after each wave: buy, repair, and the dead come back",
+    "lst_wave_money": "Money each defender gets for every wave held",
+    "lst_drops": "A crate of supplies dropped into the base",
+    "lst_shop_scale": "The armory's prices (repairs, armor, grenades, ammo, medkits, turrets), times this",
+    "lst_alive_max": "The most enemies alive at the same time. Auto: 16, and 2 more for each defender. Fewer go easier on a slow computer"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

@@ -1024,6 +1024,60 @@
       "3": "60s"
     }
   },
+  "lst_prepare": {
+    "name": "Setup time",
+    "options": {
+      "0": "30s",
+      "1": "45s",
+      "2": "60s",
+      "3": "90s"
+    }
+  },
+  "lst_break": {
+    "name": "Break between waves",
+    "options": {
+      "0": "10s",
+      "1": "20s",
+      "2": "30s",
+      "3": "45s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Money per wave",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "Off",
+      "1": "Every wave",
+      "2": "Every 2 waves",
+      "3": "Every 3 waves"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Shop prices",
+    "options": {
+      "0": "Half",
+      "1": "Normal",
+      "2": "1.5x",
+      "3": "Double"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Enemies at once",
+    "options": {
+      "0": "Auto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
   "br_squad": {
     "name": "Squads",
     "options": {
