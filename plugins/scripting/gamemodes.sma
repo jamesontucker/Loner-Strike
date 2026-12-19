@@ -529,8 +529,6 @@ new Float:g_SavedPos[33][3], Float:g_SavedAng[33][3], bool:g_HasPos[33]
 
 // crash memory and round-start summary
 new g_CrashMap[32]
-// the crash hint was said this map (once, to the first owner in)
-new bool:g_CrashHinted
 new bool:g_SummaryShown
 new g_LastPreset[80]
 
@@ -3604,10 +3602,12 @@ public task_hint(taskid)
 		print_reload_note(id, note)
 	}
 	// the menus are for admins (and the host): everyone else just hears what's on
-	// (once, and not on a Career night: nothing there for the F3 item to do)
-	if (g_CrashMap[0] && !g_CrashHinted && is_owner(id) && !ls_career_on())
+	// (once a run, and not on a Career night: nothing there for the F3 item to do)
+	new hinted[4]
+	get_localinfo("gm_crashhint", hinted, charsmax(hinted))
+	if (g_CrashMap[0] && !hinted[0] && is_owner(id) && !ls_career_on())
 	{
-		g_CrashHinted = true
+		set_localinfo("gm_crashhint", "1")
 		gm_print(id, "GM_HINT_CRASH", g_CrashMap)
 	}
 	if (can_match(id))
@@ -6566,9 +6566,10 @@ remember_recent()
 // ---------------------------------------------------------------------------
 // Crash memory: session.txt holds the map while it is running and "clean"
 // after a normal map change or quit. Anything else means the game died.
-// The map it died on is kept (crashmap.txt) for the map that comes right after: the hint is said
-// once, the F3 item is there that map. The next start or map change after a clean end forgets it
-// (it used to stay till F3 dismissed it, and said so on every map load).
+// The map it died on (crashmap.txt) is kept while this run of the game or server lasts: the F3 item is
+// there, and the hint is said once (localinfo gm_crashhint). The next start after a run that ended
+// cleanly forgets it. (It used to stay till F3 dismissed it, said on every map load: 10 times in one
+// evening, Career nights included.)
 // ---------------------------------------------------------------------------
 
 check_last_session()
@@ -6579,16 +6580,18 @@ check_last_session()
 	{
 		copy(g_CrashMap, charsmax(g_CrashMap), last)
 		write_data_line("crashmap.txt", last)
+		set_localinfo("gm_crashhint", "")
 		log_amx("Last session ended unexpectedly on %s", last)
 	}
-	else
+	else if (g_FirstMap)
 	{
-		// (the last one ended cleanly: nothing to tell)
+		// (a new start, and the last run ended cleanly: nothing to tell)
 		g_CrashMap[0] = 0
 		if (file_exists(fmt("%s/crashmap.txt", g_DataDir)))
 			write_data_line("crashmap.txt", "")
 	}
-	g_CrashHinted = false
+	else
+		read_data_line("crashmap.txt", g_CrashMap, charsmax(g_CrashMap))
 	get_mapname(map, charsmax(map))
 	write_data_line("session.txt", map)
 }
