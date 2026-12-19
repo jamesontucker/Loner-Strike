@@ -3,6 +3,16 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Install 3 (integration, 2026-12-19 11:40-): merged into feat14 (--no-ff): career-nights 1e47fae2f, webkit-r2 59f52002b, voice-share
+ef0625398, career-ia 68c61bfb2 (conflicts: export/transfer texts kept feat14's - the scrapbook/recordings/site go with the file now, bundle.rs;
+Team.tsx keeps LooksButton, drops StatsExport), hobbies 6e2ea7d9e, timeout-ui 0fa351fad, sugdead 3b2023de8 (conflict: N-08 TAC_NO_PLAN and
+TAC_CALLER_DOWN both kept), ze-speed e50571a93, chatlabels2 e4fe4e0a0 (test-only); careercaller already in (e01d201f2). **Pin install-r59
+4d9f42a79.** alive-count a48b55a14 to come on top when its selftest is green. Gates f14r13a/b/c (scripts in F:\ls-dev\c13): g13a clean (152
+plugins, 0 fail; tsc 0); selftests gm_botchat 1462/0, people 30/0; ml fallback as install 2; ls_sites as expected. Package: inst17/stage17,
+installer F:\ls-dev\install-c13-v10.ps1, do-install-r59.cmd, post59.ps1; rollback **rollback-c13j.ps1** -> b547ad3ae / D9B01F6B0C62 / r11b
+(keep-c13-b547ad3ae). Owner's install notes: ze-speed's zombie speed 320 means humans escape less until the zechase brain line (install 4).
+Later (install 4): zechase ZE brain line, career-growth-120, hardcore-120, srvmaps-120 if it misses install 3 (rotation maps copied when a
+mode is turned on / its rotation saved, local servers only; remote: list + Copy them; navs kept).
 ## **Install 2 INSTALLED 2026-12-19 11:25-11:33** (owner's PC): **install-r58d b547ad3ae** = install-r58c + careercaller-120 06c5e8937 (New
 career's bot caller from the five; a benched/gone caller handed to the best of the five or you, saved + #clan; never a dropped caller line).
 exe **D9B01F6B0C62** (pkg16), brain **r11b A267B5E141D0** in cstrike, czero and the tester; tester restarted, 40/40 plugins, voice
