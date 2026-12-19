@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Second-install brain: **ls-120r11b 710a4dc6** = ls-120r11 bd37d148 + ls-120util 86b2e967 (place names via BotChatter's list) + e67a34f7 (nav place
+directory keeps its slots: without BotChatter.db PlaceDirectory::Load dropped unknown names and shifted later places, mirage read backwards). r10b and
+r11 skipped (both have it). Linux cs-r11.so 3ad8de0e...0594fe (GLIBC 2.7, README says 710a4dc6). Windows: rgchain builds r9 then r11b (restarted).
+Every server on the PC has a BotChatter.db with its place list (owner's cstrike + czero 30 KB stock, tester 7 KB, all integration test servers), so
+none hit the bug here (the bench did). Second run adds an ls_sites check on dust2 / inferno / mirage / nuke / train: mirage a -688 -1168, b -2312 1288;
+inferno a 1984 456, b 288 2784; nuke upper = A; dust2 and train as before.
+
 ## micspam-120 0cd2e05e2 -> 99df7a3ca (second install). Conflicts: gm_botvoice.sma natives (kept HEAD's people_voice + the branch's people_hobby and
 botchat_say_now: all three registered by gm_people / gm_botchat) and bots.config.ts testMatch (HEAD's list incl. side-nav, auto-radar + micspam.spec).
 `opus = "0.4"` (libopus by cmake): micspam's own cargo on the PC built and passed (161 / 0), so the PC Windows link works; the second package
