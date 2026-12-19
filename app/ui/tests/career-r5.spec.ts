@@ -195,6 +195,8 @@ test("K-33: days ahead, 'Ask to move it' is still offered", async ({ page }) => 
   const v = fixture("realtime");
   const w1 = (v.career.nights as V[]).find((n) => n.id === "w1")!;
   w1.at = v.clock.now + 5 * 86400;
+  // (the scrim turned down: the match night is tonight's, with its clock under the strip)
+  Object.assign((v.career.nights as V[]).find((n) => n.id === "scrim1")!, { state: "done", how: "declined" });
   const { errors } = await visit(page, v, "week");
   await expect(page.locator(".career-clock").first().getByRole("button", { name: /Ask to move it/ })).toBeVisible();
   expect(errors).toEqual([]);
