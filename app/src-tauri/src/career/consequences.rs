@@ -165,6 +165,18 @@ pub fn replay(folder: &Path, c: &Career, night: &str) -> Result<Career, String> 
     if let Some(s) = back.league.as_mut() {
         s.running = None;
     }
+    // (Real time: the night gets a new slot, and the ones after it follow in order; its old time
+    // had passed, so it was a no-show within a minute: K-09)
+    if super::pace::realtime(&back) {
+        let from = back.nights.iter().position(|x| x.id == night).unwrap_or(0);
+        for x in back.nights.iter_mut().skip(from).filter(|x| x.state == "next" && super::pace::scheduled_kind(x)) {
+            for k in ["at", "moved", "reminded"] {
+                x.extra.remove(k);
+            }
+        }
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+        super::pace::schedule(&mut back, now, &super::pace::offset);
+    }
     // (what you set since stays: the level, recordings settings)
     back.consequences = c.consequences.clone();
     back.played = c.played;
@@ -593,6 +605,27 @@ mod tests {
         assert!(!dir.join(BEFORE).exists());
         lost(&mut s.nights[0], 1, 9);
         assert!(replay(&dir, &s, &id).is_err());
+    }
+
+    #[test]
+    fn a_replayed_real_time_night_gets_a_new_time() {
+        // (K-09: it kept its old time, already past, and was a no-show within a minute)
+        let dir = scratch("replay-rt");
+        let mut c = career("relaxed");
+        super::super::pace::set_up(&mut c, "realtime", &[0, 3], super::super::pace::DEFAULT_MINUTE).unwrap();
+        super::super::pace::schedule(&mut c, 1_700_000_000, &|_| 0);
+        let m = c.nights.iter().position(|n| n.kind == "match").unwrap();
+        for n in c.nights.iter_mut().take(m) {
+            n.state = "done".into();
+        }
+        let id = c.nights[m].id.clone();
+        keep_before(&dir, &c, &id);
+        lost(&mut c.nights[m], 5, 13);
+        let back = replay(&dir, &c, &id).unwrap();
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs();
+        let times: Vec<u64> = back.nights.iter().skip(m).filter(|n| super::super::pace::scheduled_kind(n)).filter_map(super::super::pace::at).collect();
+        assert!(times[0] > now && times.windows(2).all(|w| w[0] < w[1]), "{times:?}");
+        assert_eq!(super::super::pace::due(&mut back.clone(), now + 60), None, "not a no-show");
     }
 
     #[test]
