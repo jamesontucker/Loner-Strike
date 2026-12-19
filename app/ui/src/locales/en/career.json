@@ -2408,7 +2408,7 @@
       },
       "broke": {
         "short": "ran out of money",
-        "text": "A whole season in the red with no sponsor. The server went first, then Vent, then {{clan}}."
+        "text": "A whole season the fund couldn't pay its bills. The server went first, then Vent, then {{clan}}."
       },
       "walkout": {
         "short": "the roster walked out",
@@ -2453,7 +2453,7 @@
     },
     "broke": {
       "title": "The fund is empty.",
-      "text": "{{weeks}} match weeks in the red with no sponsor (the fund is at {{fund}}). A whole season like this and the clan is done.",
+      "text": "{{weeks}} match weeks in a row the fund couldn't pay the server or Vent (the fund is at {{fund}}). A whole season like this and the clan is done.",
       "irc": "the server bill bounced. nobody's said it out loud yet"
     },
     "walkout": {
@@ -3640,7 +3640,7 @@
       "keep": "Keep it",
       "moreFrom": "Where more comes from",
       "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
-      "zero": "If it hits $0: no server, no vent. On Hardcore it's one of the warning signs.",
+      "zero": "When the fund can't pay the server or Vent you keep, that week goes without them. On Hardcore a whole season of weeks like that ends the clan.",
       "close": "Close"
     },
     "locker": {

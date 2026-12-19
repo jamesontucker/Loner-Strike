@@ -345,11 +345,12 @@ fn last_in_open_before(c: &Career) -> bool {
     h.last().is_some_and(|e| e["division"] == "open" && e["place"].as_u64().unwrap_or(0) as usize >= e["clans"].as_u64().unwrap_or(super::world::LEAGUE.len() as u64 + 1) as usize)
 }
 
-/// After each match week's money: the weeks this season, and how many in a row ended broke with
-/// no sponsor
-pub fn after_week(c: &mut Career) {
-    let sponsor = super::money::sponsor(&division(c)).is_some();
-    let broke = c.fund < 0 && !sponsor;
+/// After each match week's money: the weeks this season, and how many in a row were broke. A week
+/// is broke when the fund couldn't pay the server or Vent you keep (`unpaid`, money.rs week's lines
+/// marked broke). (K-15: it was "the fund under $0", which the fund never goes: bills that can't be
+/// paid aren't paid, so a Hardcore clan could never go broke.)
+pub fn after_week(c: &mut Career, unpaid: bool) {
+    let broke = unpaid;
     let f = fate_mut(c);
     f["weeks"] = json!(f["weeks"].as_u64().unwrap_or(0) + 1);
     f["broke"] = json!(if broke { f["broke"].as_u64().unwrap_or(0) + 1 } else { 0 });
@@ -404,8 +405,8 @@ pub fn post_warnings(c: &mut Career, night: &str) {
 }
 
 /// At the end of a season (before the next starts), whether a Hardcore clan dies, and how:
-/// "relegated" (last in Open twice running), "broke" (every match week of the season broke with no
-/// sponsor), "walkout" (three or more of the four who play with you leaving)
+/// "relegated" (last in Open twice running), "broke" (every match week of the season the fund
+/// couldn't pay the server or Vent), "walkout" (three or more of the four who play with you leaving)
 pub fn death(c: &Career, leaving: &[String]) -> Option<&'static str> {
     if !hardcore(c) || dead(c).is_some() {
         return None;
@@ -685,23 +686,39 @@ mod tests {
     }
 
     #[test]
-    fn deaths_need_earning_and_warn_first() {
-        // broke: every match week of the season under zero with no sponsor (Open has none)
+    fn broke_is_a_week_the_fund_couldnt_pay_its_bills() {
+        // (K-15: through the week's real money: the fund at $0, the server and Vent kept)
         let mut c = career("hardcore");
-        c.fund = -5;
+        c.fund = 0;
+        let lines = super::super::money::week(&mut c, "w1");
+        let unpaid = lines.iter().any(|l| l["broke"].as_bool() == Some(true));
+        assert!(unpaid, "{lines:?}");
+        assert!(c.fund >= 0, "the fund never goes under $0");
+        after_week(&mut c, unpaid);
+        assert!(warnings(&c).iter().any(|w| w["key"] == "broke"));
+        // a fund that can pay: not broke
+        let mut r = career("hardcore");
+        r.fund = 500;
+        let lines = super::super::money::week(&mut r, "w1");
+        assert!(!lines.iter().any(|l| l["broke"].as_bool() == Some(true)));
+    }
+
+    #[test]
+    fn deaths_need_earning_and_warn_first() {
+        // broke: every match week of the season the bills went unpaid
+        let mut c = career("hardcore");
+        c.fund = 0;
         for _ in 0..7 {
-            after_week(&mut c);
+            after_week(&mut c, true);
         }
         assert!(warnings(&c).iter().any(|w| w["key"] == "broke"));
         assert_eq!(death(&c, &[]), Some("broke"));
-        c.fund = 5;
-        after_week(&mut c);
-        assert_eq!(death(&c, &[]), None, "one good week clears it");
+        after_week(&mut c, false);
+        assert_eq!(death(&c, &[]), None, "one paid week clears it");
         // Standard never dies
         let mut s = career("standard");
-        s.fund = -5;
         for _ in 0..7 {
-            after_week(&mut s);
+            after_week(&mut s, true);
         }
         assert_eq!(death(&s, &[]), None);
         assert!(!warnings(&s).iter().any(|w| w["key"] == "broke"));

@@ -3690,8 +3690,9 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
     recordings::trim(c, &crate::localdata::dir("tools/recordings"));
     // the week's money (a match week: chip-ins and the sponsor in, the server and Vent out)
     if n.kind == "match" {
-        money::week(c, &n.id);
-        consequences::after_week(c);
+        let lines = money::week(c, &n.id);
+        // (broke: a bill you keep that the fund couldn't pay this week; K-15)
+        consequences::after_week(c, lines.iter().any(|l| l["broke"].as_bool() == Some(true)));
         // (the other clans get better over the season: curve.rs)
         curve::after_week(c, &n.id);
     }
@@ -4671,7 +4672,7 @@ mod tests {
             n.extra.insert("stops".into(), json!(1));
         }
         for _ in 0..3 {
-            consequences::after_week(&mut hard);
+            consequences::after_week(&mut hard, true);
         }
         let unhappy = hard.players.iter().find(|p| p.clan == hard.clan.id && !p.bench).map(|p| p.id.clone()).unwrap();
         if let Some(p) = hard.player_mut(&unhappy) {
