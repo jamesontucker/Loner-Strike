@@ -3,6 +3,13 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## **Install 2 INSTALLED 2026-12-19 11:25-11:33** (owner's PC): **install-r58d b547ad3ae** = install-r58c + careercaller-120 06c5e8937 (New
+career's bot caller from the five; a benched/gone caller handed to the best of the five or you, saved + #clan; never a dropped caller line).
+exe **D9B01F6B0C62** (pkg16), brain **r11b A267B5E141D0** in cstrike, czero and the tester; tester restarted, 40/40 plugins, voice
+programs transcribe, orders on the GPU, Careers 46 files identical, Jurassic sounds in the game (the tester has no ze_jurassicpark4 bsp, so
+none there, as before). Gates: track B Chromium green (deck 12 = known), WebKit-only reds non-blocking; career Rust 401/0, career specs
+(13 files, 2 widths) 326/0; bench night PASS (taken, timeout, pause); voice gate g13 clean; dustwood = noise. Rollback:
+F:\ls-dev\rollback-c13i.ps1 (-> 3a0682342 / AFDECA7767E0 / r8). Logs: F:\ls-dev\c13\install-r58.log, post58.log.
 ## Install 2 (integration, 2026-12-19 10:45): pin **install-r58c 9b8b62364** (install-r58b a0b849a7b + chatlabels2 352f7bbdb; the extra commits are
 cfg(test) localrun only, exe unchanged), brain r11b A267B5E141D0, no config switch. Dustwood "regression" = noise: bisect on zz-upd, 1 round an arm,
 stuck share r8 15/11.7/29.5%, r11b 51/18.3/18.3%, switches off 18-31% (zp_chase 22.6, path_short 20.6, stuck_nobody 24.0, ze_off 256 18.3,
