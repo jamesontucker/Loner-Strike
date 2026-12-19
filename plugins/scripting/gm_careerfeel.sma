@@ -32,6 +32,8 @@
 #include <hamsandwich>
 #include <ls_hudplan>
 #include <ls_lang>
+#include <ls_friends>
+#include <ls_placeholder>
 
 #pragma semicolon 0
 
@@ -1456,6 +1458,15 @@ end_clutch(bool:ended, bool:won)
 // the dead talk in character (the game shows dead chat to the dead only): 0 during, 1 won, 2 lost
 dead_chat(what)
 {
+	// (career_feel.ini's dead lines keep "{n}" for the clutcher: the app picks them before the night,
+	// so only now is it known who that is: "nt {n}" is "nt Nap" for [bH]Nap)
+	new clutcher[32]
+	if (g_Clutcher && is_user_connected(g_Clutcher))
+	{
+		new full[32]
+		get_user_name(g_Clutcher, full, charsmax(full))
+		lsf_bare(full, clutcher, charsmax(clutcher))
+	}
 	new said = 0
 	for (new d = 0; d < g_DdN && said < 3; d++)
 	{
@@ -1466,11 +1477,22 @@ dead_chat(what)
 		new line[TXT]
 		new bool:mate = clan_of(id) == g_ClutchClan
 		if (what == 0)
+		{
+			if (!mate)
+				continue
 			copy(line, charsmax(line), g_DdDuring[d])
+		}
 		else if (what == 1)
 			copy(line, charsmax(line), mate ? g_DdWon[d] : g_DdLost[d])
 		else
 			copy(line, charsmax(line), mate ? g_DdLost[d] : g_DdWon[d])
+		// ("{n}" is the clutcher to his mates; a line of the other side's about him isn't theirs to say)
+		if (contain(line, "{n}") != -1)
+		{
+			if (!mate || !clutcher[0])
+				continue
+			replace_string(line, charsmax(line), "{n}", clutcher)
+		}
 		if (!line[0])
 			continue
 		bot_say_later(id, line, 0.8 + 1.4 * float(said) + random_float(0.0, 0.6))
@@ -1492,12 +1514,25 @@ public task_bot_say(taskid)
 {
 	new n = taskid - TASK_SAY
 	new id = find_player("k", g_SayBot[n])
-	if (id && is_user_bot(id))
+	if (id && is_user_bot(id) && say_ok(id, g_SayText[n]))
 	{
 		if (g_HudLog)
 			log_amx("[feelhud] say %d %s", id, g_SayText[n])
 		engclient_cmd(id, "say", g_SayText[n])
 	}
+}
+
+// Never a line with a slot nobody filled ("{n} is a god"): let go, and the log says so (ls_placeholder.inc)
+bool:say_ok(id, const text[])
+{
+	new at = ls_placeholder_at(text)
+	if (at < 0)
+		return true
+	new name[32], slot[LS_SLOT_MAX + 3]
+	get_user_name(id, name, charsmax(name))
+	ls_placeholder_word(text, at, slot, charsmax(slot))
+	log_amx("[careerfeel] %s's line has %s nobody filled in, not said: ^"%s^"", name, slot, text)
+	return false
 }
 
 // ---- HLTV viewers (moment 5) -----------------------------------------------------------------
@@ -1984,7 +2019,7 @@ public task_quit(taskid)
 		return
 	new line[TXT]
 	leave_line(l, 2, line, charsmax(line))
-	if (line[0] && g_Lv[F_LEAVE] >= 2)
+	if (line[0] && g_Lv[F_LEAVE] >= 2 && say_ok(id, line))
 		engclient_cmd(id, "say", line)
 	set_task(0.9, "task_quit_now", TASK_LEAVE + 50 + l)
 }
@@ -2487,6 +2522,8 @@ write_result()
 // feel_test <region> one region alone with its longest test text (banner|match|toast|corner)
 // feel_test state    the queue, the regions and what's showing, in the server console
 // feel_test end <won> the end of the match as gm_scrim would call it
+// feel_test dead <0|1|2> <clutcher>  the dead chat around his clutch (during, won, lost); everyone else alive is
+//                    killed first, as the dead talk
 public srv_test()
 {
 	new what[16], arg[16]
@@ -2535,6 +2572,27 @@ public srv_test()
 			}
 		server_cmd("bot_stop 1")
 		feel_over(str_to_num(arg), 16, 14, 0, 0, 0)
+	}
+	if (equal(what, "dead"))
+	{
+		new who[32]
+		read_argv(3, who, charsmax(who))
+		new c = by_name(who)
+		if (!c)
+		{
+			server_print("[Career feel] no player called %s", who)
+			return PLUGIN_HANDLED
+		}
+		for (new p = 1; p < MAXP; p++)
+			if (p != c && is_user_alive(p))
+				user_kill(p, 1)
+		new keep = g_Clutcher, keepClan = g_ClutchClan
+		g_Clutcher = c
+		g_ClutchClan = clan_of(c)
+		dead_chat(str_to_num(arg))
+		g_Clutcher = keep
+		g_ClutchClan = keepClan
+		server_print("[Career feel] dead chat %s for %s (clan %d)", arg, who, clan_of(c))
 	}
 	if (equal(what, "state"))
 	{

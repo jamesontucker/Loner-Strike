@@ -87,7 +87,12 @@ the top score is picked from (one tier lower now and then, so it's not always th
 `*` lines are the fallback, so general lines come first and specific ones are added on top.
 
 Placeholders as before ({name} {other} {map} {place} {weapon} {us} {them}...) plus inline
-choices `{a|b|c}` and {hobby}.
+choices `{a|b|c}` and {hobby}. A line that still has a `{slot}` nobody filled in when it's about to
+go out (a slot from another filler, a host's own line, the model writing a template back) is
+never typed or said on the mic: it's let go and the AMXX log says so (`ls_placeholder.inc`;
+a clan tag in braces that's part of someone's name, `{SoB} Tank`, isn't a slot).
+`python3 scripts/placeholder-check.py [botchat-user.ini ...]` checks every shipped chat source
+(and any file you name) against the slots the plugins fill in.
 
 No repeats: the existing per-bot and server-wide memory of recent lines and themes stays.
 

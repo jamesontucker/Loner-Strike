@@ -4,7 +4,7 @@
 //
 //   node scripts/recheck.mjs                    # HEAD, everything
 //   node scripts/recheck.mjs --commit 1aeec7f1  # another commit
-//   node scripts/recheck.mjs --only rust,ui     # some steps (rust, node, ui, list, modfiles, english, gitleaks, sims)
+//   node scripts/recheck.mjs --only rust,ui     # some steps (rust, node, ui, list, modfiles, english, slots, gitleaks, sims)
 //   node scripts/recheck.mjs --dry-run          # say what would run, run nothing
 //
 // What it does, in order (each step's output is kept in <out>/<step>.log):
@@ -17,6 +17,7 @@
 //      folder, never the small test game) with the app's data in a scratch folder (LS_APP_DIR)
 //   5. list: the list service's tests (services/serverlist, unittest)
 //   6. modfiles: scripts/mod-files-check.py   7. english: scripts/us-english-check.py
+//   7b. slots: scripts/placeholder-check.py (no bot chat line with a {slot} its plugin doesn't fill in)
 //   8. gitleaks over the commit (GITLEAKS=path, default the audit's copy in the scratchpad)
 //   9. sims: ONE CrossOver server at a time (-insecure), a clone of --sim-base with this commit's
 //      plugins compiled fresh (amxxpc), its mods' data and configs; each sim step switches the
@@ -59,7 +60,7 @@ const VITE_PORT = opt("--vite-port", "5390");
 const DEV_PORT = opt("--dev-port", "8390");
 const SIM_PORT = Number(opt("--sim-port", "27490"));
 const DRY = flag("--dry-run");
-const ALL = ["rust", "node", "ui", "list", "modfiles", "english", "gitleaks", "sims"];
+const ALL = ["rust", "node", "ui", "list", "modfiles", "english", "slots", "gitleaks", "sims"];
 const only = opt("--only", "") ? opt("--only", "").split(",") : ALL;
 const MIN_FREE_GB = 8;
 
@@ -267,6 +268,10 @@ const modfiles = () => {
 const english = () => {
   const r = run("english", "python3", ["scripts/us-english-check.py"]);
   return { ok: r.code === 0, detail: r.code === 0 ? "no UK spellings" : `${r.out.trim().split("\n").length} lines (english.log)` };
+};
+const slots = () => {
+  const r = run("slots", "python3", ["scripts/placeholder-check.py"]);
+  return { ok: r.code === 0, detail: r.out.trim().split("\n").slice(-1)[0] ?? "" };
 };
 const gitleaks = () => {
   // GITLEAKS, else one on the PATH (never installed by this script)
@@ -599,6 +604,7 @@ try {
     await step("list", list);
     await step("modfiles", modfiles);
     await step("english", english);
+    await step("slots", slots);
     await step("gitleaks", gitleaks);
     await step("sims", sims);
   }

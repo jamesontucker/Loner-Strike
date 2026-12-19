@@ -116,6 +116,7 @@
 // regex (optional, for gm_ai_model's banned-word filter): without it the trained model stays off
 #include <regex>
 #include <ls_jail>
+#include <ls_placeholder>
 
 // gm_community: true for chat that never shows (muted player, filtered out)
 native gm_chat_blocked(id, const text[])
@@ -5232,6 +5233,10 @@ public task_say(task)
 	}
 	if (!text[0])
 		return
+	// a slot nobody filled in ("{n} is a god": a line written for another filler, a host's own line, the model
+	// writing a template back) is never typed or said on the mic; let go, and the log says so (ls_placeholder.inc)
+	if (!slot_free(id, text, g_PendSec[slot]))
+		return
 	// (told to shut up: only what it says to an order)
 	if (g_ShutUntil[id] > get_gametime() && !equal(g_PendSec[slot], "r_req_", 6) && !equal(g_PendSec[slot], "r_play_", 7) && chain < MAX_CHAIN)
 		return
@@ -5280,6 +5285,22 @@ public task_say(task)
 			who = team ? any_bot_on(get_user_team(id), id) : any_bot(id)
 		want(who, fmt("r_%s", tag), id, 0.5, -1.0, chain + 1, team)
 	}
+}
+
+// Whether a line is free of slots nobody filled in (ls_placeholder.inc); false: not said, and the log says so
+bool:slot_free(id, const text[], const section[])
+{
+	new at = ls_placeholder_at(text)
+	if (at < 0)
+		return true
+	// (id 0: the selftest, quietly)
+	if (!id)
+		return false
+	new bn[32], word[LS_SLOT_MAX + 3]
+	get_user_name(id, bn, charsmax(bn))
+	ls_placeholder_word(text, at, word, charsmax(word))
+	log_amx("[botchat] %s's line has %s nobody filled in, not said (%s): ^"%s^"", bn, word, section[0] ? section : "-", text)
+	return false
 }
 
 // Bots answering each other: after a bot's own line (not an answer to a person), now and then
@@ -20823,6 +20844,9 @@ bool:voice_plan(bot, const text[], bool:team, lang, bool:ack = false, bool:later
 {
 	if (g_NoVoicePlan || !LibraryExists("gm_botvoice", LibType_Library))
 		return false
+	// (a slot nobody filled in: not for the mic; task_say lets the line go)
+	if (ls_placeholder_at(text) >= 0)
+		return false
 	new t[LANG_LINE]
 	copy(t, charsmax(t), text)
 	return botvoice_plan(bot, t, team ? 1 : 0, ack ? (later ? 2 : 1) : 0, LS_LANG_DIR[clamp(lang, 0, LS_LANGS - 1)]) != 0
@@ -23620,9 +23644,19 @@ model_done(bot, const said[], const how[])
 		line[0] = 0
 		g_AiAction[bot][0] = 0
 	}
+	// the model writing a template back ("{other} u good?", "{n} is a god"): a slot nobody fills in is never said
+	// (ls_placeholder.inc); the written line instead, filled in when it's said
+	if (line[0] && ls_placeholder_at(line) >= 0)
+	{
+		ai_hit(bot, "slot", line)
+		formatex(outcome, charsmax(outcome), "filtered:slot")
+		line[0] = 0
+		g_AiAction[bot][0] = 0
+	}
 	// (fmt 9) the story's later parts: anything banned, rude-off or in another language in one of them drops them all
 	for (new k = 0; k < g_AiNParts[bot]; k++)
 		if (!line[0] || banned_said(bot, g_AiParts[bot][k], cat, charsmax(cat), harsh) || (era_word(g_AiParts[bot][k]) && !era_puzzled(bot, g_AiParts[bot][k])) || !reply_lang_ok(want, g_AiParts[bot][k])
+			|| ls_placeholder_at(g_AiParts[bot][k]) >= 0
 			|| ((!rude_on() || lobby_mood() == 0 || distressed(g_AiHuman[bot])) && insults_said(bot, g_AiParts[bot][k])))
 		{
 			if (line[0])
@@ -25720,6 +25754,35 @@ public cmd_selftest()
 			if (got != WE[i])
 				server_print("[selftest] FAIL warden ^"%s^" -> %d (called %d, ^"%s^"), not %d", W[i], got, called, body, WE[i])
 		}
+	}
+	// slots nobody filled in (ls_placeholder.inc): where the first starts; a choice, a lone brace or a name isn't one
+	{
+		static const PH[][] = { "{n} is a god", "nt {n}", "{other} u good?", "hi {{name}}", "from {city}, life is {job}", "gg :}", "{a|b}", "nice {",
+			"ok }{", "{this_is_far_too_long_for_a_slot}", "{}", "no slots here", "ok {zq_9}" }
+		static const PE[] = { 0, 3, 0, 3, 5, -1, -1, -1, -1, -1, -1, -1, 3 }
+		for (new i = 0; i < sizeof PH; i++)
+		{
+			new phg = ls_placeholder_at(PH[i])
+			phg == PE[i] ? pass++ : fail++
+			if (phg != PE[i])
+				server_print("[selftest] FAIL slot ^"%s^" -> %d, not %d", PH[i], phg, PE[i])
+		}
+		// (a clan tag in braces is the name of someone here: "{SoB} Tank", "Dollar {SWAT}")
+		new phn[32]
+		for (new php = 1; php <= MaxClients; php++)
+		{
+			if (!is_user_connected(php))
+				continue
+			get_user_name(php, phn, charsmax(phn))
+			new phg = ls_placeholder_at(phn)
+			phg < 0 ? pass++ : fail++
+			if (phg >= 0)
+				server_print("[selftest] FAIL slot: the name ^"%s^" read as a slot at %d", phn, phg)
+		}
+		// (the guard before a line goes out lets such a line go, quietly here)
+		new bool:pho = slot_free(0, "gg wp", "") && !slot_free(0, "{n} is a god", "selftest")
+		pho ? pass++ : fail++
+		server_print("[selftest] %s slot guard: a filled line goes, a line with {n} doesn't", pho ? "PASS" : "FAIL")
 	}
 	selftest_user(pass, fail)
 	selftest_r4(pass, fail)

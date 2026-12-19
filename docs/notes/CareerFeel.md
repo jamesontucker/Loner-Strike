@@ -48,7 +48,7 @@ contract=<kind>|<target>|<who>|<text>|<done text>|<reward text>       at most 2 
 milestone=<who>|<kind>|<before>|<mark>|<title>|<sub>                   repeated
 leave=<bot>|<line>|<second line>|<quit message>                        the order they leave in
 leave_lost=<bot>|<line>|<second line>|<quit message>                   the same bot's lines when his clan lost
-dead=<bot>|<during>|<won>|<lost>                                       dead chat in a clutch
+dead=<bot>|<during>|<won>|<lost>                                       dead chat in a clutch ({n}: the clutcher)
 site=<letter>|<x>|<y>|<z>                                              bomb site centers (siteheld)
 ```
 
@@ -67,6 +67,12 @@ site=<letter>|<x>|<y>|<z>                                              bomb site
   two: `leave=` for when his clan won, `leave_lost=` for when it lost (same order, same quit
   message). The plugin types the one that fits the result (a plugin that reads only `leave=` still
   works: it types the win line).
+- **dead** (fixed 2026-12-18): the app picks the lines before the night, so "{n}" stays in them for the clutcher;
+  gm_careerfeel's dead_chat puts his name in (without the clan tag: "nt Nap"). Only his mates root for him
+  (during) and only they say a line with {n}; the other side's {n} lines aren't said. Before the fix the
+  plugin never filled it and the bots typed "{n} is a god". Every line the plugin types goes through
+  `say_ok` (ls_placeholder.inc): a slot nobody filled in is never typed. `feel_test dead <0|1|2> <clutcher>`
+  runs it on a test server; `scripts/placeholder-check.py` checks the banks in feel/lines.rs.
 - **Ritual under Lively** (the Standard preset, renamed on screen) is league, playoff, final, LAN and cup nights; the app writes
   `ritual=off` for scrims, tryouts and pubs unless the preset is Full or the person switched it on.
 - `report_url` is `http://127.0.0.1:<port>/career-report/<token>` (GET only, the app's local
