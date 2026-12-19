@@ -2020,6 +2020,20 @@
       "3": "No limit"
     }
   },
+  "mp_tkpunish": {
+    "name": "Punish team kills",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kick idlers & TKers",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -2036,6 +2050,28 @@
       "1": "2s",
       "2": "3s",
       "3": "5s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Dead can watch",
+    "options": {
+      "0": "Anyone",
+      "1": "Own team",
+      "2": "Own team, first person"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Flashlights",
+    "options": {
+      "0": "Off",
+      "1": "On"
     }
   },
   "mp_timelimit": {
@@ -2056,6 +2092,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Win limit",
+    "options": {
+      "0": "None",
+      "1": "8 wins",
+      "2": "16 wins"
     }
   },
   "mp_buy_anywhere": {
@@ -2671,6 +2715,13 @@
     "options": {
       "0": "Normal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Top speed",
+    "options": {
+      "0": "Normal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

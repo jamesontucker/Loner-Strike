@@ -94,10 +94,10 @@ export function usePending() {
 /** The Rules page's tabs: the game's general settings by subject; anything else belongs to
  *  the mode (GunGame's weapon order, Zombie Plague's zombies, ...) and gets its own tab. */
 const RULE_TABS: [string, string, string[]][] = [
-  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_round_infinite", "mp_c4timer", "gm_nobomb", "gm_hostage_ai"]],
-  ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams"]],
+  ["rounds", "rounds", ["mp_roundtime", "mp_freezetime", "mp_timelimit", "mp_maxrounds", "mp_winlimit", "mp_round_infinite", "mp_c4timer", "gm_nobomb", "gm_hostage_ai"]],
+  ["teams", "teams", ["mp_friendlyfire", "mp_autoteambalance", "mp_limitteams", "mp_tkpunish", "mp_autokick"]],
   ["money", "money", ["mp_startmoney", "mp_buytime", "mp_buy_anywhere", "mp_free_armor", "mp_auto_reload_weapons", "mp_weapons_allow_map_placed"]],
-  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
+  ["players", "players", ["mp_forcerespawn", "mp_respawn_immunitytime", "mp_forcecamera", "sv_alltalk", "mp_flashlight", "mp_falldamage", "mp_footsteps", "mp_scoreboard_showhealth", "mp_scoreboard_showmoney", "gm_welcome", "amx_language"]],
   ["voting", "voting", ["gm_rtv", "gm_modevote", "gm_modevote_every", "gm_moderotate"]],
 ];
 const ruleTab = (cvar: string) => RULE_TABS.find(([, , cvars]) => cvars.includes(cvar))?.[0] ?? "mode";
@@ -110,7 +110,7 @@ const GG = ["gungame", "gungame_team", "gungame_solo"];
 const DM = ["csdm", "csdm_ffa"];
 const BR = ["br", "br_duo", "br_squads"];
 const FAMILIES: [string, string[]][] = [
-  ["mp_ls_vehicles", ["fun"]], ["bot_ls_drive", ["fun"]], ["ls_ammo_scarce", BR], ["ls_death_crates", BR], ["ls_squad_ff", ["br_duo", "br_squads"]], ["gm_gg_", GG], ["gg_handicap_on", ["gungame", "gungame_solo"]], ["gg_bots_skipnade", ["gungame", "gungame_solo"]], ["gg_teamplay_", ["gungame_team"]], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_spawn_delay", ["zombie"]], ["zp_zombie_health_scale", ["zombie"]], ["zp_zombie_speed_scale", ["zombie"]], ["zp_zombie_first_hp_multiplier", ["zp5"]], ["zp_zombie_first_hp", ["zombie"]], ["zp_human_speed", ["zombie"]], ["zp_nvg_give", ["zombie"]], ["zp_human_health", ["zombie"]], ["zp_nem_enabled", ["zombie"]], ["zp_surv_enabled", ["zombie"]], ["zp_sniper_chance", ["zp5"]], ["zp_assassin_enable", ["zp5"]], ["zp_lighting", ["zombie", "zp5"]], ["zp_gamemode_delay", ["zp5", "ze"]], ["zp_respawn_delay", ["zp5"]], ["zp_leap_zombies", ["zombie"]], ["zp_leap_zombie", ["zp5"]], ["zp_ammop_", ["zp5", "ze"]], ["zp_buy_custom_time", ["zp5", "ze"]], ["zp_nvision_zombie", ["zp5", "ze"]], ["zp_human_armor_default", ["zp5", "ze"]], ["zp_grenade_frost_duration", ["zp5", "ze"]], ["zp_remove_doors", ["zombie", "zp5"]], ["zp_knockback", ["zombie"]], ["zp_delay", ["zombie"]], ["zp_extra_items", ["zombie"]], ["zp_zombie_classes", ["zombie"]], ["zp_human_last_extrahp", ["zombie"]], ["zp_zombie_armor", ["zombie"]], ["zp_human_damage_reward", ["zombie"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
+  ["mp_ls_vehicles", ["fun"]], ["bot_ls_drive", ["fun"]], ["ls_ammo_scarce", BR], ["ls_death_crates", BR], ["ls_squad_ff", ["br_duo", "br_squads"]], ["sv_maxvelocity", ["surf"]], ["gm_gg_", GG], ["gg_handicap_on", ["gungame", "gungame_solo"]], ["gg_bots_skipnade", ["gungame", "gungame_solo"]], ["gg_teamplay_", ["gungame_team"]], ["gg_", GG], ["gmdm_", DM], ["gm_zp_", ["zombie", "zp5", "ze"]], ["zp_spawn_delay", ["zombie"]], ["zp_zombie_health_scale", ["zombie"]], ["zp_zombie_speed_scale", ["zombie"]], ["zp_zombie_first_hp_multiplier", ["zp5"]], ["zp_zombie_first_hp", ["zombie"]], ["zp_human_speed", ["zombie"]], ["zp_nvg_give", ["zombie"]], ["zp_human_health", ["zombie"]], ["zp_nem_enabled", ["zombie"]], ["zp_surv_enabled", ["zombie"]], ["zp_sniper_chance", ["zp5"]], ["zp_assassin_enable", ["zp5"]], ["zp_lighting", ["zombie", "zp5"]], ["zp_gamemode_delay", ["zp5", "ze"]], ["zp_respawn_delay", ["zp5"]], ["zp_leap_zombies", ["zombie"]], ["zp_leap_zombie", ["zp5"]], ["zp_ammop_", ["zp5", "ze"]], ["zp_buy_custom_time", ["zp5", "ze"]], ["zp_nvision_zombie", ["zp5", "ze"]], ["zp_human_armor_default", ["zp5", "ze"]], ["zp_grenade_frost_duration", ["zp5", "ze"]], ["zp_remove_doors", ["zombie", "zp5"]], ["zp_knockback", ["zombie"]], ["zp_delay", ["zombie"]], ["zp_extra_items", ["zombie"]], ["zp_zombie_classes", ["zombie"]], ["zp_human_last_extrahp", ["zombie"]], ["zp_zombie_armor", ["zombie"]], ["zp_human_damage_reward", ["zombie"]], ["zp_", ["zombie", "zp5", "ze"]], ["gm_ze_", ["ze"]], ["gm_race_", ["race"]], ["gm_jb_", ["jailbreak"]],
   ["wc3_", ["war3"]], ["sh_", ["shero"]], ["hns_", ["hns"]], ["pbmoves_", ["paintball"]], ["kz_", ["kreedz"]],
   ["deathrun_", ["deathrun"]], ["lst_", ["laststand"]], ["br_bleed", ["br_duo", "br_squads"]], ["br_lobby", ["br_duo", "br_squads"]], ["br_", ["br", "br_duo", "br_squads"]], ["dr_", ["deathrun"]], ["PBR_", ["paintball"]], ["bb_", ["basebuilder"]], ["gm_botbuild", ["basebuilder"]], ["sj_", ["soccerjam"]], ["fn_", ["deathrace"]], ["deathrace_", ["deathrace"]],
 ];
@@ -123,7 +123,7 @@ const FLAG_ALSO: Record<string, string[]> = { mp_forcerespawn: ["race"] };
 /** General settings a mode replaces with its own or forces itself (gamemodes.sma's MODE_REPLACED). */
 const REPLACED_IN: Record<string, string[]> = {
   gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM, "paintball"], zp_deathmatch: ["ze"], mp_round_infinite: ["ze", "practice"],
-  mp_maxrounds: ["match"], mp_timelimit: ["match"],
+  mp_maxrounds: ["match"], mp_timelimit: ["match"], mp_winlimit: ["match"], mp_flashlight: ["zombie", "zp5", "ze"],
   mp_roundtime: ["practice", "basebuilder"], mp_freezetime: ["practice"], mp_autoteambalance: ["practice"], mp_limitteams: ["practice"], mp_c4timer: ["practice"], gm_infammo: ["practice"], gm_hsonly: ["practice"],
   mp_startmoney: ["practice", ...BR], mp_buytime: ["practice", ...BR], mp_free_armor: BR, mp_buy_anywhere: ["laststand"], br_squad: ["br_duo", "br_squads"],
 };

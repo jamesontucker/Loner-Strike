@@ -523,6 +523,11 @@ mod tests {
         assert_eq!(family_of("gg_handicap_on"), Some(vec!["gungame".to_string(), "gungame_solo".to_string()]));
         assert_eq!(family_of("gg_nade_refresh").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
+        // the game's general rules every mode has (Top speed is Surf's)
+        for c in ["mp_winlimit", "mp_tkpunish", "mp_autokick", "mp_forcecamera", "sv_alltalk", "mp_flashlight"] {
+            assert_eq!((family_of(c), row(c).scope), (None, SC_MODE), "{c}");
+        }
+        assert_eq!(family_of("sv_maxvelocity"), Some(vec!["surf".to_string()]));
         assert_eq!(row("gm_gg_order").flag, "g");
         let heal = row("ls_heal_slot");
         assert_eq!((heal.values.as_str(), heal.cat, heal.scope), ("1 0", CAT_MATCH, SC_MODE));

@@ -88,7 +88,7 @@ new const HELP_PAGES[][][] =
 // scripts/help-pages-check.py.
 new const MODE_FAMILIES[][][] =
 {
-	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "ls_ammo_scarce", "br br_duo br_squads" }, { "ls_death_crates", "br br_duo br_squads" }, { "ls_squad_ff", "br_duo br_squads" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "ls_ammo_scarce", "br br_duo br_squads" }, { "ls_death_crates", "br br_duo br_squads" }, { "ls_squad_ff", "br_duo br_squads" }, { "sv_maxvelocity", "surf" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
 	{ "gm_zp_", "zombie zp5 ze" },
 	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
 	// version's modes would show a row that does nothing there)
@@ -113,7 +113,9 @@ new const MODE_REPLACED[][][] =
 	// (Practice: its drills set these themselves, gm_practice drill_cvars)
 	{ "mp_round_infinite", "ze practice" },
 	// a match goes live with gm_scrim's own round and time limits
-	{ "mp_maxrounds", "match" }, { "mp_timelimit", "match" },
+	{ "mp_maxrounds", "match" }, { "mp_timelimit", "match" }, { "mp_winlimit", "match" },
+	// Zombie Plague's own flashlight and night vision need the game's flashlight on
+	{ "mp_flashlight", "zombie zp5 ze" },
 	// (Base Builder: the build, prep and fight phases set it, gm_botbuild round_time_fit)
 	{ "mp_roundtime", "practice basebuilder" }, { "mp_freezetime", "practice" }, { "mp_autoteambalance", "practice" },
 	{ "mp_limitteams", "practice" }, { "mp_c4timer", "practice" }, { "gm_infammo", "practice" }, { "gm_hsonly", "practice" },
@@ -405,10 +407,16 @@ new const SETTINGS[][SettingData] =
 	{ "mp_friendlyfire",    "Friendly fire",    "0 1",                      "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_autoteambalance", "Team balance",     "1 0",                      "Auto|Off",                            CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_limitteams",      "Max team difference", "2 1 3 0",               "2 players|1 player|3 players|No limit", CAT_MATCH, SC_MODE,  "" },
+	{ "mp_tkpunish", "Punish team kills", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "mp_autokick", "Kick idlers & TKers", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
 	{ "mp_forcerespawn",    "Respawn",          "0 1 3 5",                  "Off|After 1s|After 3s|After 5s",      CAT_MATCH,  SC_MODE,   "w" },
 	{ "mp_respawn_immunitytime", "Spawn protection", "0 2 3 5",             "Off|2s|3s|5s",                        CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_forcecamera", "Dead can watch", "0 1 2", "Anyone|Own team|Own team, first person", CAT_MATCH, SC_MODE, "" },
+	{ "sv_alltalk", "All talk", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "mp_flashlight", "Flashlights", "0 1", "Off|On", CAT_MATCH, SC_MODE, "" },
 	{ "mp_timelimit",       "Map time limit",   "0 10 20 30 45 60",         "None|10 min|20 min|30 min|45 min|60 min", CAT_MATCH, SC_MODE, "" },
 	{ "mp_maxrounds",       "Round limit",      "0 10 16 30",               "None 10 16 30",                       CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_winlimit", "Win limit", "0 8 16", "None|8 wins|16 wins", CAT_MATCH, SC_MODE, "" },
 	{ "mp_buy_anywhere",    "Buy anywhere",     "0 1",                       "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_round_infinite",  "Endless rounds",   "0 1",                       "Off On",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_falldamage",      "Fall damage",      "1 0",                       "On Off",                              CAT_MATCH,  SC_MODE,   "" },
@@ -488,6 +496,7 @@ new const SETTINGS[][SettingData] =
 	{ "gm_weapons",         "Weapons",          "0 1 2 3 4 5 6",            "All Knives Pistols Deagle AWP Scout Grenades", CAT_FUN, SC_MODE, "w" },
 	{ "sv_gravity",         "Gravity",          "800 600 400 210",          "Normal|Low|Lower|Scoutz & Knivez",    CAT_FUN,    SC_MODE,   "" },
 	{ "sv_airaccelerate",   "Air control",      "10 100",                   "Normal|Surf / bhop",                  CAT_FUN,    SC_MODE,   "" },
+	{ "sv_maxvelocity", "Top speed", "2000 3500", "Normal|Surf (3500)", CAT_FUN, SC_MODE, "" },
 	{ "gm_infammo",         "Unlimited ammo",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
 	{ "gm_hsonly",          "Headshots only",   "0 1",                      "Off On",                              CAT_FUN,    SC_MODE,   "" },
 	{ "zp_lighting",        "Zombie darkness",  "a b d g 0",                "Pitch black|Very dark|Dark|Dim|Normal lighting", CAT_MATCH, SC_MODE, "" },
@@ -1152,6 +1161,7 @@ public task_reapply_saved()
 	apply_gg_order(false)
 	apply_zp_specials()
 	apply_nobomb()
+	sync_chasecam()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -1566,6 +1576,7 @@ apply_all(bool:restart)
 	apply_gg_order(false)
 	apply_zp_specials()
 	apply_nobomb()
+	sync_chasecam()
 	apply_botstyle()
 	apply_ls_cvars()
 	practice_on_top()
@@ -3258,6 +3269,13 @@ apply_ls_cvars()
 }
 
 // ReGameDLL can stop the bomb being handed out at all; strip_c4 covers the rest
+// The Rules page's "Dead can watch" is mp_forcecamera; the game reads mp_forcechasecam too, which follows it
+sync_chasecam()
+{
+	if (get_cvar_pointer("mp_forcechasecam"))
+		set_cvar_num("mp_forcechasecam", get_cvar_num("mp_forcecamera"))
+}
+
 apply_nobomb()
 {
 	if (get_cvar_pointer("mp_give_player_c4"))
@@ -5232,6 +5250,8 @@ do_set(id, s, const rawval[])
 		gm_print_setting(0, "GM_SET_NEXT_ROUND", s)
 	else if (equal(cvar, "zp_", 3) || equal(cvar, "gg_dm_spawn_random") || equal(cvar, "gmdm_guns"))
 		gm_print_setting(id, "GM_SET_NEXT_SPAWN", s)
+	else if (equal(cvar, "mp_forcecamera"))
+		sync_chasecam()
 	else if (equal(cvar, "bot_difficulty"))
 		respawn_bots()
 	else if (equal(cvar, "bot_profile_db"))
