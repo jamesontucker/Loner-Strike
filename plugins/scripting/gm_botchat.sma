@@ -1908,6 +1908,8 @@ detect_lang(id, const low[], const folded[])
 	// English's common words ("will it blend", "live, laugh, love", "a night at the lan"): one word
 	// another language's table knows doesn't make an English line that language
 	score[0] += english_hits(low)
+	// (and a place on this map, said with an order word: "go cat" isn't Romanian "go how much")
+	score[0] += place_en_hits(low)
 	// the person's usual language wins a tie
 	new usual = id > 0 ? person_lang(id) : 0
 	new best = -1, top = 0
@@ -19870,6 +19872,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	// other languages: lowercase (UTF-8) and the phrases the order files know, in English
 	new said_lang = understand(id, msg, charsmax(msg))
+	// (the trace says when a line was read as another language, and what it became in English)
+	if (g_Tracing && said_lang > 0 && said_lang < LS_LANGS)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("lang %s ^"%s^"", LS_LANG_DIR[said_lang], msg))
 	g_SaidLang[id] = said_lang
 	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
@@ -25777,6 +25782,35 @@ selftest_route(&pass, &fail)
 		new bool:ok = bool:equal(got, R[i][1])
 		ok ? pass++ : fail++
 		server_print("[selftest] %s route ^"%s^" -> ^"%s^" (want ^"%s^")", ok ? "PASS" : "FAIL", R[i][0], got, R[i][1])
+	}
+	// a place on this map with an English order word is English ("go cat" was Romanian "go how much"), and the
+	// order is read: the place, where it goes. A Romanian line with "cat" stays Romanian
+	static const EL[][] = { "go cat", "push cat", "everyone go cat", "two cat", "im going cat", "go goose", "hold xbox", "cat bani ai" }
+	static const EE[] = { 1, 1, 1, 1, 1, 1, 1, 0 }
+	for (new i = 0; i < sizeof EL; i++)
+	{
+		new m[192]
+		copy(m, charsmax(m), EL[i])
+		new l = understand(0, m, charsmax(m))
+		new bool:ok = (l == 0) == (EE[i] != 0)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s place line language ^"%s^" -> %s ^"%s^"", ok ? "PASS" : "FAIL", EL[i], LS_LANG_DIR[l], m)
+	}
+	{
+		static const GO[][] = { "go cat", "push cat", "go goose", "push plat" }
+		static const GP[][] = { "cat", "cat", "a", "b" }
+		for (new i = 0; i < sizeof GO; i++)
+		{
+			new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+			copy(m, charsmax(m), GO[i])
+			understand(0, m, charsmax(m))
+			normalize(m)
+			new n = parse_intents(0, m, list, args, places, targets, nt)
+			new bool:ok = n > 0 && list[0] == I_GOTO && args[0] == SPOT_PLACE && equal(places[0], GP[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s order ^"%s^" -> %d %d ^"%s^" (want goto %s)", ok ? "PASS" : "FAIL", GO[i], n > 0 ? list[0] : 0, n > 0 ? args[0] : 0,
+				n > 0 ? places[0] : "", GP[i])
+		}
 	}
 	// the person's line, the model's answer, whether the written line goes instead
 	static const P[][][] =

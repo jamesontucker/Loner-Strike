@@ -396,6 +396,43 @@ bool:route_said(id, const c[], out[], len)
 	return false
 }
 
+// English for a line in plain letters that names a place on this map: 5 a place, 5 more with an English order or
+// route word ("go cat", "push long", "im going cat"). Callouts are said in English by players of every language, and
+// a place's name can be a word elsewhere (dust2's "cat" is Romanian "how much": "go cat" was read "go how much" and
+// was no order, 2026-12-18). A Romanian line with "cat" and no such word stays Romanian
+place_en_hits(const low[])
+{
+	for (new i = 0; low[i]; i++)
+		if ((low[i] & 0xFF) >= 0x80)
+			return 0
+	static const CUE[][] = { "go", "going", "push", "pushing", "rush", "hold", "holding", "take", "taking", "heading", "headed", "im", "ill",
+		"check", "checking", "watch", "lurk", "lurking", "everyone", "all", "come", "stack", "rotate", "flash", "smoke", "nade", "they", "theyre",
+		"one", "two", "three", "four", "five" }
+	new w[24], prev[24], two[48], score, bool:cue
+	for (new p = 0; low[p]; )
+	{
+		new k
+		while (low[p] && !isalnum(low[p]))
+			p++
+		while (low[p] && isalnum(low[p]))
+		{
+			if (k < charsmax(w))
+				w[k++] = low[p]
+			p++
+		}
+		w[k] = 0
+		if (!k)
+			break
+		for (new c = 0; c < sizeof CUE && !cue; c++)
+			cue = bool:equal(w, CUE[c])
+		formatex(two, charsmax(two), "%s %s", prev, w)
+		if ((prev[0] && route_place(0, two, false)) || (k >= 3 && route_place(0, w, !plain_word(w))))
+			score += 5
+		copy(prev, charsmax(prev), w)
+	}
+	return score && cue ? score + 5 : score
+}
+
 // A place on this map named anywhere in a line ("cat is so annoying"): the words as said (out)
 bool:line_place(id, const c[], out[], len)
 {
