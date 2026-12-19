@@ -508,7 +508,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
     if (modeBusy) return;
     // (a server on this computer then gets the mode's rotation maps it lacks from your game: the
     // copy's job shows under the modes)
-    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]).then(() => !own && qc.invalidateQueries({ queryKey: ["setupJob"] })), map ? tr("play:live.switchingOn", { mode: modeName(m), map }) : tr("play:live.switching", { mode: modeName(m) }));
+    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]).then(() => { if (!own) void qc.invalidateQueries({ queryKey: ["setupJob"] }); }), map ? tr("play:live.switchingOn", { mode: modeName(m), map }) : tr("play:live.switching", { mode: modeName(m) }));
   };
 
   return (

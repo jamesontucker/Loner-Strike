@@ -2,13 +2,14 @@
 // copied from your game. Every request faked (the whole fake app behind the page), so only Vite
 // runs; point LS_API at a closed port so nothing real answers. Microsoft Edge (installed) draws it:
 //   LS_API=http://127.0.0.1:9 npx playwright test -c tests/srvmaps.config.ts
+// (with the Rotation & extras and server page specs it touches: LS_SPECS=all)
 import { defineConfig } from "@playwright/test";
 
 const port = Number(process.env.LS_VITE_PORT) || 5263;
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["rotation-server-maps.spec.ts"],
+  testMatch: process.env.LS_SPECS === "all" ? ["rotation-server-maps.spec.ts", "extras-rotation-main.spec.ts", "server-sections.spec.ts", "play-page.spec.ts"] : ["rotation-server-maps.spec.ts"],
   timeout: 30_000,
   workers: 1,
   reporter: [["list"]],
