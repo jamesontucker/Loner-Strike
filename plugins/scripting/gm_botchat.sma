@@ -315,6 +315,7 @@ new Float:g_FillerAt                 // last "?", "idk", "ya": they read as robo
 // What pick_line may put in a line ({place} {weapon} {carrier} {hs}); a line asking for one
 // that's empty isn't picked
 new g_CtxPlace[32], g_CtxWeapon[48], g_CtxCarrier[32], bool:g_CtxHs, g_CtxOther
+new g_RouteWord[33][48]              // where a person said they're going, as they said it ("cat"): [r_mygo]'s {place}
 // ... and for answers to questions: the bot's money, gun, health, enemies left, how long ago
 // something was seen, where it's going
 new g_CtxMoney[16], g_CtxGun[24], g_CtxHp[8], g_CtxLeft[8], g_CtxAgo[16], g_CtxSite[16]
@@ -904,6 +905,7 @@ public plugin_init()
 	// Loner-Strike's engine (ReHLDS fork) runs this when a person starts and stops talking
 	register_srvcmd("gm_voice", "cmd_voice")
 	register_srvcmd("gm_botchat_ask", "cmd_ask")
+	register_srvcmd("gm_botchat_drop", "cmd_drop")
 	register_srvcmd("gm_botchat_filter", "cmd_filter")
 	register_srvcmd("gm_botchat_selftest", "cmd_selftest")
 	register_srvcmd("gm_botchat_parse", "cmd_parse")
@@ -1908,6 +1910,8 @@ detect_lang(id, const low[], const folded[])
 	// English's common words ("will it blend", "live, laugh, love", "a night at the lan"): one word
 	// another language's table knows doesn't make an English line that language
 	score[0] += english_hits(low)
+	// (and a place on this map, said with an order word: "go cat" isn't Romanian "go how much")
+	score[0] += place_en_hits(low)
 	// the person's usual language wins a tie
 	new usual = id > 0 ? person_lang(id) : 0
 	new best = -1, top = 0
@@ -8034,7 +8038,15 @@ resolve_state(section[], len, human, bot)
 {
 	new Float:now = get_gametime()
 	new t = get_user_team(human)
-	if (equal(section, "r_where"))
+	// where they said they're going, in their word
+	if (equal(section, "r_mygo"))
+	{
+		if (human >= 1 && human <= MaxClients && g_RouteWord[human][0])
+			copy(g_CtxPlace, charsmax(g_CtxPlace), g_RouteWord[human])
+		else
+			copy(section, len, "r_ack")
+	}
+	else if (equal(section, "r_where"))
 	{
 		// what it saw itself, else how the person died, else what the team last saw
 		new Float:at
@@ -8447,7 +8459,7 @@ bool:ack_section(const section[])
 	return equal(section, "r_req_", 6) || equal(section, "r_givebomb", 10) || equal(section, "r_bomb_", 7)
 		|| equal(section, "r_buy", 5) || (equal(section, "drop_", 5) && !equal(section, "drop_ask")) || equal(section, "r_util_", 7)
 		|| equal(section, "r_whohas_", 9) || equal(section, "r_nade_", 7) || equal(section, "r_money_", 8)
-		|| equal(section, "r_favor_", 8)
+		|| equal(section, "r_favor_", 8) || equal(section, "r_offer_", 8)
 		|| equal(section, "r_plan") || equal(section, "r_wait")
 }
 
@@ -8957,7 +8969,8 @@ bool:factual(const section[])
 	// model only guessed from the kill feed or took it for bait ("not telling", real-app test)
 	if (equal(section, "r_where"))
 		return true
-	static const FACTS[][] = { "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
+	// ("going cat": the written line echoes their word; the model doesn't know map callouts)
+	static const FACTS[][] = { "r_mygo", "r_offer_", "r_money", "r_gun", "r_hp", "r_kills", "r_armor", "r_left", "r_whereme", "r_mate_", "r_whohas", "r_req_", "r_kys", "r_dead", "r_sure", "r_where_unknown", "drop_", "r_whokilled",
 		// (what came of an order: the bot's doing it, so the model mustn't say it isn't - "no crazy. just play")
 		"r_crazy_", "r_fake_go", "r_util_", "r_buy", "r_info_", "r_trade_go", "r_teach_", "r_pile_", "r_race_", "r_seek_", "r_duel_", "r_favor_", "r_play_", "r_doing_", "r_fol_", "r_rate", "r_nade_",
 		"r_plant", "r_givebomb", "r_bomb_come", "r_bomb_almost", "r_bomb_notme", "r_bomb_none", "jbw_", "jb_" }
@@ -12135,6 +12148,10 @@ phrase_intent(id, const c[], &arg, place[], plen)
 		return I_HOLD
 	if (word_in(c, "dont") || word_in(c, "do not") || word_in(c, "no need") || word_in(c, "never") || word_in(c, "stop following"))
 		return I_NONE
+	// "who wants the bomb", "ill drop the bomb", "anyone need a drop": an offer, not asking for it or where it is (offer_heard)
+	new ocsw
+	if (offer_kind(id, c, ocsw))
+		return I_NONE
 	new bool:bomb = word_in(c, "bomb") || word_in(c, "c4")
 	// "give me the bomb", "drop c4", "pass the bomb"
 	static const GIVE[][] = { "hand over", "hand me", "hand it", "let me hold", "let me carry", "ill take", "ill carry", "pass me", "fork over", "give it up", "give me", "drop", "pass", "toss", "throw me", "can i have", "i want", "i need", "let me have", "i take" }
@@ -13890,13 +13907,15 @@ place_learned(const place[], const Float:at[3])
 // own bomb site positions (CZ changed some maps, so only clear matches are here): the map,
 // then a site's middle and its letter, twice. Nuke's sites sit one above the other and aren't
 // listed
+// (inferno and train put right 2026-12-18: CZ's navs had them the other way from the era's callouts - banana is
+// B, the drills and plans from the 2008-09 demo study agree; the pack's renamed navs too)
 static const SITE_MAPS[][] = { "de_airstrip", "de_aztec", "de_cbble", "de_chateau", "de_dust", "de_dust2", "de_inferno",
 	"de_piranesi", "de_storm", "de_survivor", "de_train", "de_vertigo" }
 static const SITE_AT[][6] = {
 	{ 256, -288, 'a', -2400, -2720, 'b' }, { -536, -1512, 'a', -2048, 1056, 'b' }, { -2800, -1744, 'a', 1072, -1040, 'b' },
 	{ 2232, 1220, 'b', 128, 152, 'a' }, { 1952, 608, 'a', 352, -1656, 'b' }, { -1536, 2688, 'b', 1152, 2464, 'a' },
-	{ 1984, 456, 'b', 288, 2784, 'a' }, { -240, -640, 'a', -1728, 2400, 'b' }, { -1759, 2150, 'a', 1339, 1403, 'b' },
-	{ -380, -136, 'b', 2576, -408, 'a' }, { 1296, -160, 'b', 264, -1280, 'a' }, { -2280, 752, 'b', -312, 208, 'a' } }
+	{ 1984, 456, 'a', 288, 2784, 'b' }, { -240, -640, 'a', -1728, 2400, 'b' }, { -1759, 2150, 'a', 1339, 1403, 'b' },
+	{ -380, -136, 'b', 2576, -408, 'a' }, { 1296, -160, 'a', 264, -1280, 'b' }, { -2280, 752, 'b', -312, 208, 'a' } }
 
 bool:sites_from_table()
 {
@@ -15088,6 +15107,407 @@ public fw_box_touch(box, toucher)
 	// (on the floor now: 15 s more at most)
 	g_GiftUntil = floatmin(g_GiftUntil, now + 15.0)
 	return HAM_SUPERCEDE
+}
+
+// ---- offers: "who wants the bomb", "anyone want my awp", "ill drop the bomb", "who needs a drop" -------------------------
+// The person gives something away (owner 2026-12-18: "who wants the bomb" got "u have it", read as "who has the bomb").
+// A bot that wants it says so ("me", "drop it"), comes over, and picks it up once it's on the floor while the others
+// leave it; nobody wanting it, "nah u keep it". Asking for it ("give me the bomb", "drop me an awp") stays a request
+
+#define OFFER_BOMB 1
+#define OFFER_AWP 2
+#define OFFER_GUN 3
+#define OFFER_DROP 4
+#define TASK_OFFER 9461400                  // + the person: a bot coming for what they give
+#define TASK_OFFERDROP 9461500              // + bot: its own gun dropped for the one it's given
+
+new g_GiveBot[33], g_GiveKind[33], g_GiveCsw[33], g_GiveUser[33], g_GiveBotUser[33], g_GiveState[33], g_GiveBox[33]
+new Float:g_GiveUntil[33], Float:g_GiveNext[33]
+new g_GiveOwn[33]                           // + bot: its own gun, dropped for the one it is given
+
+// What the line offers (0 nothing; OFFER_*), and the gun named (csw)
+offer_kind(id, const c[], &csw)
+{
+	csw = 0
+	if (!c[0] || count_words(c) > 10)
+		return 0
+	// (where to take it, who has it: not an offer - "where do you want the bomb", "who has the c4")
+	static const NOT[][] = { "where", "wheres", "should i", "shall i", "who has", "who got", "whos got", "who dropped", "did you", "did u", "who had" }
+	if (any_in(c, NOT, sizeof NOT))
+		return 0
+	// asking for it ("give me the bomb", "drop me an awp", "can i have the c4"); "i want to drop it" is still theirs to give
+	static const ASK[][] = { "give me", "drop me", "can i have", "can i get", "could i have", "could i get", "i want", "i need", "let me",
+		"pass me", "hand me", "toss me", "throw me", "get me", "buy me", "for me", "me the", "me a", "me an", "me one", "me your", "me ur",
+		"me that", "i take", "ill take", "ill carry", "i carry" }
+	static const MINE[][] = { "want to drop", "want to give", "want to get rid", "need to drop", "need to get rid" }
+	if (any_in(c, ASK, sizeof ASK) && !any_in(c, MINE, sizeof MINE))
+		return 0
+	static const OFFER[][] = { "who wants", "who want", "anyone want", "anybody want", "someone want", "somebody want", "any of you want",
+		"you want", "want the", "want my", "want it", "want this", "want a", "want an", "who needs", "who need", "anyone need", "anybody need",
+		"someone need", "somebody need", "you need", "ill drop", "i will drop", "i can drop", "im dropping", "dropping the", "dropping my",
+		"dropping it", "i drop", "ill give", "i can give", "i will give", "ill pass", "want to drop", "want to give", "want to get rid",
+		"need to drop", "need to get rid", "someone take", "somebody take", "anyone take", "anybody take", "who takes", "who will take",
+		"who can take", "someone grab", "somebody grab", "anyone grab", "someone carry", "somebody carry", "who carries", "who will carry",
+		"who can carry", "you take", "you carry", "take my", "grab my", "dont want the bomb", "dont want the c4", "dont want this",
+		"up for grabs", "spare" }
+	if (!any_in(c, OFFER, sizeof OFFER))
+		return 0
+	if (word_in(c, "bomb") || word_in(c, "c4") || word_in(c, "backpack"))
+		return OFFER_BOMB
+	new g = gun_named(c)
+	if (g)
+	{
+		csw = g
+		return g == CSW_AWP ? OFFER_AWP : OFFER_GUN
+	}
+	static const DROPW[][] = { "a drop", "drop", "gun", "guns", "weapon", "rifle", "something", "primary" }
+	if (any_in(c, DROPW, sizeof DROPW))
+		return OFFER_DROP
+	// ("someone take it", "who wants it": the bomb, when that's what they carry)
+	if (id >= 1 && id <= MaxClients && is_user_alive(id) && user_has_weapon(id, CSW_C4) && (word_in(c, "it") || word_in(c, "this")))
+		return OFFER_BOMB
+	return 0
+}
+
+bool:primary_gun(csw)
+{
+	static const P[] = { CSW_AWP, CSW_M4A1, CSW_AK47, CSW_AUG, CSW_SG552, CSW_FAMAS, CSW_GALIL, CSW_MP5NAVY, CSW_P90, CSW_UMP45,
+		CSW_MAC10, CSW_TMP, CSW_M3, CSW_XM1014, CSW_M249, CSW_SCOUT, CSW_G3SG1, CSW_SG550 }
+	for (new i = 0; i < sizeof P; i++)
+		if (P[i] == csw)
+			return true
+	return false
+}
+
+// How much a bot wants it (-9 can't: dead, the other side, has one): near, and its way of playing - the bomb for
+// one who plays the objective or rushes, not the awper or the lurker; an awp for the awper; a gun for one without
+Float:offer_score(bot, id, kind, csw)
+{
+	if (bot == id || !is_user_alive(bot) || !is_user_bot(bot) || get_user_team(bot) != get_user_team(id))
+		return -9.0
+	new Float:s = 1.0 - floatmin(entity_dist(bot, id), 3000.0) / 3000.0 * 0.6 + random_float(-0.15, 0.15)
+	new prim = primary_csw(bot)
+	switch (kind)
+	{
+		case OFFER_BOMB:
+		{
+			if (get_user_team(bot) != 1 || user_has_weapon(bot, CSW_C4))
+				return -9.0
+			if (trait(bot, "style", "objective"))
+				s += 0.6
+			if (trait(bot, "style", "rusher"))
+				s += 0.3
+			if (trait(bot, "style", "careful"))
+				s += 0.2
+			if (trait(bot, "style", "awper") || prim == CSW_AWP)
+				s -= 0.5
+			if (trait(bot, "style", "lurker"))
+				s -= 0.4
+			if (trait(bot, "style", "camper"))
+				s -= 0.2
+		}
+		case OFFER_AWP:
+		{
+			if (prim == CSW_AWP)
+				return -9.0
+			s += trait(bot, "style", "awper") ? 0.8 : -0.4
+			if (!prim)
+				s += 0.4
+			if (trait(bot, "style", "rusher"))
+				s -= 0.3
+		}
+		default:
+		{
+			if (csw && user_has_weapon(bot, csw))
+				return -9.0
+			if (!prim)
+				s += 0.6
+			else if (kind == OFFER_DROP || primary_gun(csw))
+				return -9.0
+			else
+				s -= 0.6
+			if (cs_get_user_money(bot) < 2000)
+				s += 0.3
+		}
+	}
+	if (trait(bot, "warmth", "cold"))
+		s -= 0.15
+	return s
+}
+
+// "who wants the bomb" from someone giving it away: a bot that wants it answers and comes for it; true: answered
+bool:offer_heard(id, const msg[], to, bool:team)
+{
+	new csw, kind = offer_kind(id, msg, csw)
+	if (!kind || !alive_asker(id))
+		return false
+	// (the bomb is theirs to give; if it isn't, who has it is answered as ever)
+	if (kind == OFFER_BOMB && !user_has_weapon(id, CSW_C4))
+		return false
+	if (get_pcvar_num(g_pAskTest) >= 2)
+		server_print("[bc] offer kind=%d gun=%d theirs=%d", kind, csw, csw ? user_has_weapon(id, csw) : user_has_weapon(id, CSW_C4))
+	trace_add(g_TrIntents, charsmax(g_TrIntents), kind == OFFER_BOMB ? "offer bomb" : kind == OFFER_AWP ? "offer awp" : kind == OFFER_GUN ? "offer gun" : "offer drop")
+	new best, Float:bs = -9.0
+	// (the one asked answers, yes or no)
+	if (to && is_user_bot(to) && get_user_team(to) == get_user_team(id))
+	{
+		best = to
+		bs = offer_score(to, id, kind, csw) + 0.3
+	}
+	else
+		for (new b = 1; b <= MaxClients; b++)
+		{
+			if (!is_user_connected(b))
+				continue
+			new Float:s = offer_score(b, id, kind, csw)
+			if (s > bs)
+			{
+				bs = s
+				best = b
+			}
+		}
+	if (best && bs >= 0.8 && is_user_alive(best))
+	{
+		trace_bot(best)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), "offer taken")
+		answer_soon(best, kind == OFFER_BOMB ? "r_offer_bomb_take" : kind == OFFER_AWP ? "r_offer_awp_take" : "r_offer_gun_take", id, team, 0.0)
+		offer_start(id, best, kind, csw)
+		return true
+	}
+	// nobody wants it: one of them says so (the one asked, else the nearest teammate that can answer)
+	new say = best && bs > -9.0 ? best : 0
+	if (!say)
+	{
+		new Float:bd = 999999.0
+		for (new b = 1; b <= MaxClients; b++)
+			if (b != id && is_user_connected(b) && is_user_bot(b) && get_user_team(b) == get_user_team(id) && can_answer(b, id))
+			{
+				new Float:d = is_user_alive(b) && is_user_alive(id) ? entity_dist(b, id) : 5000.0
+				if (d < bd)
+				{
+					bd = d
+					say = b
+				}
+			}
+	}
+	trace_add(g_TrDecision, charsmax(g_TrDecision), "offer kept")
+	if (say)
+	{
+		trace_bot(say)
+		answer_soon(say, kind == OFFER_BOMB ? "r_offer_bomb_keep" : "r_offer_keep", id, team, 0.0)
+	}
+	return true
+}
+
+offer_start(id, bot, kind, csw)
+{
+	new Float:now = get_gametime()
+	g_GiveBot[id] = bot
+	g_GiveKind[id] = kind
+	g_GiveCsw[id] = csw
+	g_GiveUser[id] = get_user_userid(id)
+	g_GiveBotUser[id] = get_user_userid(bot)
+	g_GiveState[id] = 0
+	g_GiveBox[id] = 0
+	g_GiveUntil[id] = now + 25.0
+	g_GiveNext[id] = now + 0.6
+	remove_task(TASK_OFFER + id)
+	set_task(0.3, "task_offer", TASK_OFFER + id, _, _, "b")
+}
+
+offer_end(id)
+{
+	remove_task(TASK_OFFER + id)
+	new bot = g_GiveBot[id]
+	if (bot && is_user_connected(bot) && get_user_userid(bot) == g_GiveBotUser[id])
+		server_cmd("ls_bot %d release", bot)
+	g_GiveBot[id] = 0
+}
+
+// What they gave, on the floor: the bomb's backpack once they don't have it; a gun they dropped (theirs, near them)
+offer_box(id)
+{
+	new kind = g_GiveKind[id], csw = g_GiveCsw[id]
+	if ((kind == OFFER_BOMB && user_has_weapon(id, CSW_C4)) || (kind != OFFER_BOMB && csw && user_has_weapon(id, csw)))
+		return 0
+	new e = -1, best, Float:bd = 9999.0, model[40], want[24]
+	if (csw)
+	{
+		get_weaponname(csw, want, charsmax(want))
+		replace_string(want, charsmax(want), "weapon_", "w_")
+		replace_string(want, charsmax(want), "mp5navy", "mp5")
+		add(want, charsmax(want), ".")
+	}
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "weaponbox")) > 0)
+	{
+		pev(e, pev_model, model, charsmax(model))
+		new bool:pack = contain(model, "backpack") != -1
+		if (kind == OFFER_BOMB ? !pack : (pack || (want[0] && contain(model, want) == -1)))
+			continue
+		new Float:d = entity_dist(e, id)
+		// (theirs: dropped by them, or right by them; the bomb anywhere)
+		if (kind != OFFER_BOMB && pev(e, pev_owner) != id && d > 150.0)
+			continue
+		if (kind != OFFER_BOMB && d > 400.0)
+			continue
+		if (d < bd)
+		{
+			bd = d
+			best = e
+		}
+	}
+	return best
+}
+
+bool:offer_got(id, bot)
+{
+	switch (g_GiveKind[id])
+	{
+		case OFFER_BOMB:
+			return bool:user_has_weapon(bot, CSW_C4)
+		case OFFER_AWP, OFFER_GUN:
+			return g_GiveState[id] >= 1 && user_has_weapon(bot, g_GiveCsw[id])
+	}
+	// (a drop: the gun off the floor and one in its hands)
+	return g_GiveState[id] >= 1 && !pev_valid(g_GiveBox[id]) && primary_csw(bot) != 0
+}
+
+public task_offer(tid)
+{
+	new id = tid - TASK_OFFER, bot = g_GiveBot[id], Float:now = get_gametime()
+	if (!bot || !alive_asker(id) || !is_user_alive(bot) || get_user_userid(id) != g_GiveUser[id] || get_user_userid(bot) != g_GiveBotUser[id]
+		|| now > g_GiveUntil[id] || g_RoundOver || (g_GiveKind[id] == OFFER_BOMB && g_BombPlanted))
+	{
+		offer_end(id)
+		return
+	}
+	if (offer_got(id, bot))
+	{
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] offer got bot=%d kind=%d", bot, g_GiveKind[id])
+		if (random_num(0, 2))
+			answer_soon(bot, "r_offer_got", id, true, 0.5)
+		offer_end(id)
+		return
+	}
+	new Float:p[3]
+	if (g_GiveState[id] == 0)
+	{
+		new box = offer_box(id)
+		if (!box)
+		{
+			// (over to them meanwhile, to be there when it drops)
+			if (now >= g_GiveNext[id] && entity_dist(bot, id) > 220.0)
+			{
+				pev(id, pev_origin, p)
+				server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 8 bc", bot, p[0], p[1], p[2])
+				g_GiveNext[id] = now + 2.5
+			}
+			return
+		}
+		g_GiveBox[id] = box
+		g_GiveState[id] = 1
+		g_GiveNext[id] = 0.0
+		g_GiveUntil[id] = floatmax(g_GiveUntil[id], now + 20.0)
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] offer on the floor bot=%d box=%d %.0f away", bot, box, entity_dist(bot, box))
+	}
+	new box = g_GiveBox[id]
+	if (!pev_valid(box))
+	{
+		offer_end(id)
+		return
+	}
+	pev(box, pev_origin, p)
+	if (now >= g_GiveNext[id])
+	{
+		// (the others leave it for this one)
+		for (new b = 1; b <= MaxClients; b++)
+			if (b != bot && is_user_alive(b) && is_user_bot(b))
+				server_cmd("ls_bot %d nopickup 3", b)
+		// (a gun, close by: the brain's own pick-up takes it, the nearest gun in sight - a rifle for its rifle, which it
+		// drops there; a pistol once its own is gone. A walk there stops short of it. The bomb it fetches itself)
+		if (g_GiveState[id] == 2 && (!g_GiveOwn[bot] || !user_has_weapon(bot, g_GiveOwn[bot])))
+		{
+			server_cmd("ls_bot %d release", bot)
+			server_cmd("ls_bot %d pickup 500", bot)
+		}
+		else
+			server_cmd("ls_bot %d goto %.0f %.0f %.0f 0 8 bc", bot, p[0], p[1], p[2] + 16.0)
+		g_GiveNext[id] = now + 2.0
+		if (get_pcvar_num(g_pAskTest) >= 2)
+			server_print("[bc] offer to the floor bot=%d %.0f away, box on the ground %d", bot, entity_dist(bot, box), (pev(box, pev_flags) & FL_ONGROUND) != 0)
+	}
+	// close by: a pistol for its pistol - its own goes first, thrown away from the one it takes (the brain's pick-up
+	// swaps a rifle itself)
+	new kind = g_GiveKind[id]
+	new model[40], bool:side
+	pev(box, pev_model, model, charsmax(model))
+	static const SIDEARM[][] = { "w_glock18", "w_usp", "w_p228", "w_deagle", "w_elite", "w_fiveseven" }
+	for (new i = 0; i < sizeof SIDEARM; i++)
+		if (contain(model, SIDEARM[i]) != -1)
+			side = true
+	// (a pistol: right by it, so its own, thrown the other way, lands further off than the one it takes)
+	if (kind != OFFER_BOMB && g_GiveState[id] == 1 && entity_dist(bot, box) < (side ? 150.0 : 300.0))
+	{
+		new own = side ? secondary_csw(bot) : 0
+		g_GiveOwn[bot] = own
+		if (own)
+		{
+			new Float:me[3], Float:away[3], Float:dx, Float:dy
+			pev(bot, pev_origin, me)
+			dx = me[0] - p[0]
+			dy = me[1] - p[1]
+			new Float:l = floatsqroot(dx * dx + dy * dy)
+			if (l < 1.0)
+			{
+				dx = 1.0
+				l = 1.0
+			}
+			away[0] = me[0] + dx / l * 300.0
+			away[1] = me[1] + dy / l * 300.0
+			away[2] = me[2]
+			server_cmd("ls_bot %d release", bot)
+			server_cmd("ls_bot %d lookat %.0f %.0f %.0f 1", bot, away[0], away[1], away[2])
+			remove_task(TASK_OFFERDROP + bot)
+			set_task(0.5, "task_offer_drop", TASK_OFFERDROP + bot)
+			g_GiveNext[id] = now + 0.9
+		}
+		else
+			g_GiveNext[id] = 0.0
+		g_GiveState[id] = 2
+	}
+}
+
+// gm_botchat_drop <userid> <weapon_x>: a stand-in bot drops it (testing, gm_botchat_test 2: an offer's gun on the floor)
+public cmd_drop()
+{
+	new arg[16], name[24]
+	read_argv(1, arg, charsmax(arg))
+	read_argv(2, name, charsmax(name))
+	new id = find_player("k", str_to_num(arg))
+	if (id && is_user_bot(id) && is_user_alive(id) && get_pcvar_num(g_pAskTest) >= 2 && equal(name, "weapon_", 7))
+		engclient_cmd(id, "drop", name)
+	return PLUGIN_HANDLED
+}
+
+public task_offer_drop(tid)
+{
+	new bot = tid - TASK_OFFERDROP, own = g_GiveOwn[bot]
+	if (!own || !is_user_alive(bot) || !user_has_weapon(bot, own))
+		return
+	new name[24]
+	get_weaponname(own, name, charsmax(name))
+	engclient_cmd(bot, "drop", name)
+}
+
+secondary_csw(id)
+{
+	static const S[] = { CSW_GLOCK18, CSW_USP, CSW_P228, CSW_DEAGLE, CSW_ELITE, CSW_FIVESEVEN }
+	for (new i = 0; i < sizeof S; i++)
+		if (user_has_weapon(id, S[i]))
+			return S[i]
+	return 0
 }
 
 // ---- glances: someone talks, and bots near them look over for a second or two, the way people
@@ -19881,6 +20301,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 		hist_add(id, msg, team ? get_user_team(id) : 0, -1, !typed)
 	// other languages: lowercase (UTF-8) and the phrases the order files know, in English
 	new said_lang = understand(id, msg, charsmax(msg))
+	// (the trace says when a line was read as another language, and what it became in English)
+	if (g_Tracing && said_lang > 0 && said_lang < LS_LANGS)
+		trace_add(g_TrDecision, charsmax(g_TrDecision), fmt("lang %s ^"%s^"", LS_LANG_DIR[said_lang], msg))
 	g_SaidLang[id] = said_lang
 	g_SaidLangAt[id] = get_gametime()
 	normalize(msg)
@@ -19953,6 +20376,9 @@ heard_line(id, const said[], bool:team, bool:typed)
 		social_section(msg, social, charsmax(social))
 	// ("do a dance", "circle around me", "say hi": a fun ask that is also an order is done; r_fun
 	// only answers the ones that aren't)
+	// "who wants the bomb", "anyone want my awp", "who needs a drop": they give it away, not ask for it (offer_heard)
+	if (offer_heard(id, msg, to, team))
+		return
 	if (asked_back(id, msg, team) || again_said(id, msg, team) || talk_orders(id, msg, to, team))
 		return
 	// ("single file, everybody" isn't about anyone being single)
@@ -19993,16 +20419,23 @@ heard_line(id, const said[], bool:team, bool:typed)
 		}
 		copy(g_HeardMsg, charsmax(g_HeardMsg), msg)
 	}
-	new section[24]
+	new section[24], body[128]
 	// (what it's about, without the name: "[eZ] Zeus! b is open" isn't an "ez")
 	if (to)
 	{
-		new body[128]
 		strip_names(id, msg, body, charsmax(body))
 		classify(body, section, charsmax(section))
 	}
 	else
+	{
+		copy(body, charsmax(body), msg)
 		classify(msg, section, charsmax(section))
+	}
+	// "going cat", "im heading b", "ill take long": where they themself go, a place this map has. The word they
+	// used comes back ("ok cat"), a written line: the model's prompt has no map callouts and said "huh cat what
+	// is that" (owner 2026-12-18). English only; orders were read above, so "go cat" is still an order
+	if (!said_lang && weak_section(section) && route_said(id, body, g_RouteWord[id], charsmax(g_RouteWord[])))
+		copy(section, charsmax(section), "r_mygo")
 	// answering the bot that was just talking to them (not a plan to the team naming a place: that is answered as an
 	// order, g9's Bog9 "some of you put mid with me" went to a thread and nobody answered)
 	if (!plan_is_order(id, msg, section, team) && continue_thread(id, msg, section, to, team))
@@ -23463,6 +23896,12 @@ bool:persona_check(bot, const said[], why[], len)
 		copy(why, len, "era")
 		return true
 	}
+	// the person named a place on this map and it doesn't know it ("huh cat what is that"): the written line
+	if (bot >= 1 && bot <= MaxClients && place_puzzled(g_AiHuman[bot], g_AiAsked[bot], said))
+	{
+		copy(why, len, "place")
+		return true
+	}
 	// a sad share answered with a laugh or a dig: the written line
 	if (bot >= 1 && bot <= MaxClients && (equal(g_AiSection[bot], "r_irl_grave") || equal(g_AiSection[bot], "r_irl_sad")) && sad_mocks(said))
 	{
@@ -25786,8 +26225,122 @@ public cmd_selftest()
 	}
 	selftest_user(pass, fail)
 	selftest_r4(pass, fail)
+	selftest_route(pass, fail)
+	selftest_offer(pass, fail)
 	server_print("[selftest] %d passed, %d failed", pass, fail)
 	return PLUGIN_HANDLED
+}
+
+// Giving something away vs asking for it: "who wants the bomb" is an offer (owner 2026-12-18: it got "u have it"),
+// "give me the bomb" a request, "who has the bomb" a question
+selftest_offer(&pass, &fail)
+{
+	static const OL[][] = { "who wants the bomb", "anyone want the bomb", "want the c4?", "ill drop the bomb", "someone take the bomb",
+		"who wants the awp", "anyone want my awp", "who wants a drop", "anyone need a drop?", "i can drop someone a gun", "who wants my deagle",
+		"do you want the bomb", "i want to drop the bomb",
+		"give me the bomb", "drop me the bomb", "can i have the bomb", "who has the bomb", "wheres the bomb", "where do you want the bomb",
+		"drop me an awp", "i need a drop", "drop pls", "ill take the bomb", "go b" }
+	static const OK[] = { OFFER_BOMB, OFFER_BOMB, OFFER_BOMB, OFFER_BOMB, OFFER_BOMB, OFFER_AWP, OFFER_AWP, OFFER_DROP, OFFER_DROP, OFFER_DROP, OFFER_GUN,
+		OFFER_BOMB, OFFER_BOMB,
+		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+	// (and what the rule parser makes of it: an offer is no request, a request still is)
+	static const OI[] = { I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE, I_NONE,
+		I_GIVEBOMB, I_GIVEBOMB, I_GIVEBOMB, I_BOMB, I_BOMB, -1, I_DROP, -1, I_DROP, I_GIVEBOMB, -1 }
+	for (new i = 0; i < sizeof OL; i++)
+	{
+		new m[192], csw, arg, place[32]
+		copy(m, charsmax(m), OL[i])
+		normalize(m)
+		new k = offer_kind(0, m, csw), it = phrase_intent(0, m, arg, place, charsmax(place))
+		new bool:ok = k == OK[i] && (OI[i] < 0 || it == OI[i])
+		ok ? pass++ : fail++
+		server_print("[selftest] %s offer ^"%s^" -> kind %d, intent %d (want %d, %d)", ok ? "PASS" : "FAIL", OL[i], k, it, OK[i], OI[i])
+	}
+}
+
+// Where someone says they're going, and a model answer puzzled by a place (dust2's nav names its places;
+// on other maps these are skipped)
+selftest_route(&pass, &fail)
+{
+	if (!equal(g_SlangMap, "de_dust2") || !TrieKeyExists(g_PlaceAt, "cat"))
+	{
+		server_print("[selftest] route: not on de_dust2 with its place names, skipped")
+		return
+	}
+	// line, then the word echoed ("" none)
+	static const R[][][] =
+	{
+		{ "going cat", "cat" }, { "im going cat", "cat" }, { "i'm going cat", "cat" }, { "going long", "long" }, { "im going b", "b" },
+		{ "ok im heading to b site", "b site" }, { "ill take mid", "mid" }, { "going goose", "goose" }, { "nvm going b car", "b car" },
+		{ "taking outside long", "outside long" }, { "going xbox", "xbox" }, { "heading upper", "upper" }, { "going a", "a" },
+		{ "going plat", "plat" },
+		{ "going back", "" }, { "going afk", "" }, { "taking a break", "" }, { "going cat?", "" }, { "im going to get food", "" },
+		{ "ill be back", "" }, { "going outside for a smoke", "" }, { "lol", "" }, { "cat is annoying", "" }
+	}
+	for (new i = 0; i < sizeof R; i++)
+	{
+		new got[48]
+		route_said(0, R[i][0], got, charsmax(got))
+		new bool:ok = bool:equal(got, R[i][1])
+		ok ? pass++ : fail++
+		server_print("[selftest] %s route ^"%s^" -> ^"%s^" (want ^"%s^")", ok ? "PASS" : "FAIL", R[i][0], got, R[i][1])
+	}
+	// a place on this map with an English order word is English ("go cat" was Romanian "go how much"), and the
+	// order is read: the place, where it goes. A Romanian line with "cat" stays Romanian
+	static const EL[][] = { "go cat", "push cat", "everyone go cat", "two cat", "im going cat", "go goose", "hold xbox", "cat bani ai" }
+	static const EE[] = { 1, 1, 1, 1, 1, 1, 1, 0 }
+	for (new i = 0; i < sizeof EL; i++)
+	{
+		new m[192]
+		copy(m, charsmax(m), EL[i])
+		new l = understand(0, m, charsmax(m))
+		new bool:ok = (l == 0) == (EE[i] != 0)
+		ok ? pass++ : fail++
+		server_print("[selftest] %s place line language ^"%s^" -> %s ^"%s^"", ok ? "PASS" : "FAIL", EL[i], LS_LANG_DIR[l], m)
+	}
+	{
+		static const GO[][] = { "go cat", "push cat", "go goose", "push plat" }
+		static const GP[][] = { "cat", "cat", "a", "b" }
+		for (new i = 0; i < sizeof GO; i++)
+		{
+			new m[192], list[3], args[3], places[3][32], targets[3][4], nt[3]
+			copy(m, charsmax(m), GO[i])
+			understand(0, m, charsmax(m))
+			normalize(m)
+			new n = parse_intents(0, m, list, args, places, targets, nt)
+			new bool:ok = n > 0 && list[0] == I_GOTO && args[0] == SPOT_PLACE && equal(places[0], GP[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s order ^"%s^" -> %d %d ^"%s^" (want goto %s)", ok ? "PASS" : "FAIL", GO[i], n > 0 ? list[0] : 0, n > 0 ? args[0] : 0,
+				n > 0 ? places[0] : "", GP[i])
+		}
+	}
+	// dust2's slang: "a car" is long's car, "b car" B's, "car" the nearer of the two (from nowhere: B, listed first)
+	{
+		static const SL[][] = { "a car", "b car", "car", "goose", "xbox", "outside tunnels" }
+		static const SP[][] = { "long", "b", "b", "a", "mid", "upper" }
+		for (new i = 0; i < sizeof SL; i++)
+		{
+			new got[32]
+			place_alias(0, SL[i], got, charsmax(got))
+			new bool:ok = bool:equal(got, SP[i])
+			ok ? pass++ : fail++
+			server_print("[selftest] %s slang ^"%s^" -> ^"%s^" (want %s)", ok ? "PASS" : "FAIL", SL[i], got, SP[i])
+		}
+	}
+	// the person's line, the model's answer, whether the written line goes instead
+	static const P[][][] =
+	{
+		{ "going cat", "huh cat what is that", "1" }, { "going cat", "cat? like the animal", "1" }, { "they are in xbox", "whats that lol", "1" },
+		{ "cat is so annoying on this map", "lol cats are everywhere", "1" }, { "two goose", "honk honk", "1" },
+		{ "going cat", "ok cat, careful", "0" }, { "lol", "huh what is that", "0" }, { "nice shot on long", "ty", "0" },
+		{ "cat is so annoying on this map", "ya they always peek it", "0" }
+	}
+	for (new i = 0; i < sizeof P; i++)
+	{
+		new bool:b = place_puzzled(0, P[i][0], P[i][1]), bool:ok = b == (P[i][2][0] == '1')
+		ok ? pass++ : fail++
+		server_print("[selftest] %s place puzzled ^"%s^" / ^"%s^" -> %d", ok ? "PASS" : "FAIL", P[i][0], P[i][1], b)
+	}
 }
 
 // Review round 4 (B4): {hobby} with hobby=, a language's section turned off whole, kys in friendly lobbies, team talk
