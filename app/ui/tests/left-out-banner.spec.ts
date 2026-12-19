@@ -47,7 +47,8 @@ test("Class Studio: which game, the classes' file, no button to the studio it's 
   await banner(page).getByRole("button", { name: "Dismiss" }).click();
   await expect(banner(page)).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole("button", { name: /New class/ })).toBeVisible({ timeout: 30_000 });
+  // (the studio back: "+ New class" beside the list, or "+ New" in the header where the window is too narrow for the list)
+  await expect(page.getByRole("button", { name: /^\+ New( class)?$/ }).first()).toBeVisible({ timeout: 30_000 });
   await expect(banner(page)).toHaveCount(0);
   // a later game that leaves something out shows again
   content.current = status(now);
