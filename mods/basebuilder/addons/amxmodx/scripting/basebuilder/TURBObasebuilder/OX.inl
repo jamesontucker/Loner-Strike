@@ -302,7 +302,7 @@ public taskCountOx(){
 				client_cmd(i, "spk basebuildervt/correct.wav");
 			}else{			
 				playerDropFromBox(i);
-				client_cmd(i, "spk basebuilder/fail.wav");
+				client_cmd(i, "spk basebuildervt/fail.wav");
 			}
 		}
 		new  Float:fColor[3];
@@ -326,8 +326,8 @@ public refreshSpritesCounter(){
 }
 public changeSpritesCounter(frame){	
 	
-	if( OX[OX_TIME] % 2 == 0 ) emit_sound(falseCounter, CHAN_WEAPON, "basebuilder/thock.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
-	else emit_sound( falseCounter, CHAN_WEAPON, "basebuilder/thick.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
+	if( OX[OX_TIME] % 2 == 0 ) emit_sound(falseCounter, CHAN_WEAPON, "basebuildervt/thock.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
+	else emit_sound( falseCounter, CHAN_WEAPON, "basebuildervt/thick.wav", 1.0, ATTN_NORM, 0, PITCH_NORM);
 
 	entity_set_float(falseCounter, EV_FL_frame, float(frame));
 	entity_set_float(trueCounter, EV_FL_frame, float(frame));

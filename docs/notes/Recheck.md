@@ -28,6 +28,7 @@ node scripts/recheck.mjs                # HEAD; or --commit <sha>
 | ui | Every Playwright spec in Chromium (`large` 1440x900, `small` 1024x680) and WebKit (`LS_WEBKIT_ALL=1`: all specs, not only the listed ones) | Runs against the tools dev server over a **full APFS clone of the game** (`Sim/RECHECK-HL`), never the real folder or the small test game. The people save bar, the map browser keys and the Creature and Plugin Studio specs failed on the small one. App data goes to `<out>/app-data` (`LS_APP_DIR`; test builds refuse to start if any app path is outside it). |
 | list | `python3 -m unittest discover -s services/serverlist` | The list service: community, roles, creatures, formats, modbot. |
 | modfiles | `scripts/mod-files-check.py` | Base Builder's SQL on SQLite, and the lang files. |
+| resources | `scripts/mode-resources-check.py` | Every model, sprite and sound a bundled mode or add-on precaches reaches a clean game (its catalog files, core, Valve's stock lists). Issue #8. Also the cargo test `every_mode_resource_reaches_a_clean_game`. |
 | english | `scripts/us-english-check.py` | |
 | slots | `scripts/placeholder-check.py` | No bot chat line with a `{slot}` its plugin doesn't fill in (chat files in every language, Career banks, plugin banks) |
 | gitleaks | `gitleaks git --log-opts="-1 <commit>"` | Over the commit itself. For the release, also over the orphan commit (P5.md recipe). |

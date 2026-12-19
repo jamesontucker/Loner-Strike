@@ -727,6 +727,30 @@ fn every_mode_offered_is_one_setup_puts_in() {
     }
 }
 
+/// Issue #8: every model, sprite and sound a bundled mode or add-on precaches or names reaches a
+/// clean game: from its catalog files, from core, or from Valve's own files. Both Zombie Plague
+/// modes precached sprites/flame.spr, which the catalog never fetched, and a clean install stopped
+/// with "Mod_NumForName: sprites/flame.spr not found". scripts/mode-resources-check.py does the
+/// reading; this runs it in every cargo gate. It never skips: with no Python 3 found it fails
+/// (set LS_PYTHON to one).
+#[test]
+fn every_mode_resource_reaches_a_clean_game() {
+    let res = repo_root();
+    let mut tries: Vec<std::path::PathBuf> = std::env::var_os("LS_PYTHON").map(Into::into).into_iter().collect();
+    tries.extend(["python3", "python"].map(std::path::PathBuf::from));
+    // Windows: python.org's per-user installs (not on the PATH on the gate PC), newest first
+    if let Some(base) = std::env::var_os("LOCALAPPDATA").map(|d| std::path::PathBuf::from(d).join("Programs").join("Python")) {
+        let mut found: Vec<std::path::PathBuf> = std::fs::read_dir(&base).into_iter().flatten().flatten().map(|e| e.path().join("python.exe")).filter(|p| p.is_file()).collect();
+        found.sort();
+        tries.extend(found.into_iter().rev());
+    }
+    let ok3 = |p: &std::path::Path| crate::sys::host_command(p).arg("-c").arg("import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)").output().is_ok_and(|o| o.status.success());
+    let py = tries.into_iter().find(|p| ok3(p.as_path())).expect("no Python 3.9+ found for scripts/mode-resources-check.py: set LS_PYTHON to one");
+    let out = crate::sys::host_command(&py).arg("-I").arg(res.join("scripts").join("mode-resources-check.py")).output().unwrap();
+    let text = format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+    assert!(out.status.success() && text.contains("Mode resources OK"), "{text}");
+}
+
 /// P1: a core setup lays Practice (its settings, its plugin list, its line in modes.ini)
 #[test]
 fn core_setup_lays_practice() {
