@@ -44,3 +44,15 @@ installed or pushed.
   fixtures (fixtures/botchat) written again; botchat.spec.ts counts 51/52 rows, bot-unsaved.spec.ts adds
   "knitting" (fishing is a shipped hobby now).
 - scripts/botchat-sim.py still rolls only the 16 (its sim never picks the new lines).
+
+## Open (needs a call)
+- **A host's own hobby edits now move more bots.** hobby_from (gm_people, mirrored in people.rs) picks an "extra"
+  draw by scaling one hash over the total extra. With 2.0's 34 already "extra", any change to how much extra there
+  is (raising wow, adding skate) moves about half the extra draws (own_hobbies_change_as_few_bots_as_they_can kept
+  51% on the 50; it now runs on the 16, where it keeps 70%+). The shipped list itself is fine: every bot keeps its
+  old hobby in about half its draws. A fix is a per-hobby weighted pick (rendezvous style) in gm_people and
+  people.rs together; not done here (gm_people is sexpick-120's right now, three days before release).
+- **Not from this branch, shown by the fixtures written again:** botchat.rs every_shipped_section_has_a_plain_label
+  and botchat.spec.ts "every section ... in plain words" fail on feat14-120 already: chatlines.json has no
+  section labels for r_mygo, r_offer_awp_take, r_offer_bomb_keep, r_offer_bomb_take, r_offer_got,
+  r_offer_gun_take, r_offer_keep (botchat.ini / botchat-more.ini).
