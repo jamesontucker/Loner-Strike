@@ -6,6 +6,7 @@
 // here too (Week's "Watch live": live/WatchMatch.tsx).
 import { useEffect, useState } from "react";
 import { getJson, ON_THIS_COMPUTER } from "../../api";
+import { useGameState } from "../../queries";
 import { tr, useT, type T } from "../../i18n";
 import { cvdColor, useCvd } from "../../cvd";
 import { BusyButton, Sheet } from "../../ui";
@@ -310,6 +311,14 @@ function MatchLive({ n, view, setView, openTab }: P) {
   const { t } = useT("career");
   const c = view.career;
   const a = useNightActions(c, n, setView);
+  const coachRole = view.role?.kind === "coach";
+  // (the game itself, as Home's card judges it: closed before the match went live, there's no result
+  // coming and the page says so, with the way on; K-20)
+  const { state: gs } = useGameState();
+  const game = n.state === "playing" ? view.game ?? null : null;
+  const gameOpen = !!game?.running || (!!gs && (gs.online || !!gs.game_open));
+  const booting = !gameOpen && !game?.seen && (game?.since ?? Infinity) < 300;
+  const closedNoResult = n.state === "playing" && n.how !== "coop" && !!game && !gameOpen && !booting;
   const [home, away] = fives(c, n, view);
   const live = n.state === "playing" || n.state === "simulating" ? view.live : null;
   const sim = n.state === "simulating" ? view.sim ?? null : null;
@@ -387,7 +396,14 @@ function MatchLive({ n, view, setView, openTab }: P) {
           <p className="wk-sm wk-dim">{t("week2.match.left", { count: Math.max(1, Math.round(sim.left / 60)) })}</p>
         </>
       )}
-      {n.state === "playing" && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
+      {n.state === "playing" && !closedNoResult && <p className="wk-sm wk-dim">{n.how === "watch" ? t("night.watchInGame") : t("night.playInGame")}</p>}
+      {closedNoResult && (
+        <div data-testid="night-closed">
+          <p className="career-warn wk-sm">{t("night.noResult")}</p>
+          <p className="wk-sm wk-dim">{t("night.playAgainNote")}</p>
+          <BusyButton className="wk-go" busy={a.starting} label={t("night.playAgain")} busyLabel={a.startingLabel ?? t("night.starting")} disabled={!ON_THIS_COMPUTER} onClick={() => a.start(n.how === "watch" ? "watch" : "play")} />
+        </div>
+      )}
       {n.state === "playing" && (n.how === "play" || n.how === "watch") && live?.phase === "live" && <CallBox c={c} plans={view.knows?.plans ?? []} caller={view.role?.caller ?? "you"} />}
       {(n.state === "playing" || n.state === "simulating") && <HalfTimeNotes c={c} n={n} talk={!!view.talk} />}
     </>

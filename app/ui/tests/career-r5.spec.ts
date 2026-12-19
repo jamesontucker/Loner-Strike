@@ -130,3 +130,15 @@ test("K-19: a custom league's map nothing can download says so, not 'can't be do
   expect(posts.map((p) => p[0].split("/").pop())).not.toContain("get-map");
   expect(errors).toEqual([]);
 });
+
+test("K-20: the match page says the game closed with no result, and has the way on, as Home does", async ({ page }) => {
+  const v = fixture("playing");
+  v.game = { running: false, seen: true, since: 900, missed: false };
+  const { errors } = await visit(page, v, "night");
+  const closed = page.getByTestId("night-closed");
+  await expect(closed).toContainText("No result came back");
+  await expect(closed.getByRole("button", { name: "Play it again" })).toBeVisible();
+  await expect(page.getByText("Finish it in the game.")).toHaveCount(0);
+  await shot(page, "career-r5-k20-closed");
+  expect(errors).toEqual([]);
+});
