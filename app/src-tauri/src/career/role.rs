@@ -39,13 +39,58 @@ pub fn pos(c: &Career) -> String {
     get(c)["pos"].as_str().filter(|k| POSITIONS.contains(k)).unwrap_or(super::world::YOU_POS).to_string()
 }
 
-/// Who calls: "you", or the id of one of your players
+/// How well one of yours calls (teamwork and nerve): New career's "bot" caller is the best of the five,
+/// and so is the one who takes over from a caller gone to the bench
+pub fn call_score(p: &super::save::Player) -> u32 {
+    p.stats.teamwork as u32 + p.stats.nerve as u32
+}
+
+/// The best caller among your five (never the bench); None with nobody starting
+pub fn best_caller(c: &Career) -> Option<String> {
+    let me = &c.clan.id;
+    c.players.iter().filter(|p| &p.clan == me && !p.bench).max_by_key(|p| call_score(p)).map(|p| p.id.clone())
+}
+
+/// A bot caller who isn't one of your five any more (benched by a lineup swap, a story, tryouts, a
+/// rebuilt world; or gone from the clan): the best of the five calls instead, or you with nobody starting,
+/// and the clan's channel says so - never a benched caller the night file then leaves out without a word.
+/// Run when a career loads and before it's saved (save.rs). Whether it changed anything
+pub fn mend_caller(c: &mut Career) -> bool {
+    let id = get(c)["caller"].as_str().unwrap_or("you").to_string();
+    if id == "you" {
+        return false;
+    }
+    let me = c.clan.id.clone();
+    let was = c.player(&id).filter(|p| p.clan == me).map(|p| p.bench);
+    if was == Some(false) {
+        return false;
+    }
+    let to = best_caller(c).unwrap_or_else(|| "you".to_string());
+    let mut r = get(c);
+    if !r.is_object() {
+        r = json!({});
+    }
+    r["caller"] = json!(to);
+    c.extra.insert("role".into(), r);
+    let old = c.player(&id).map(|p| p.name.clone()).unwrap_or_default();
+    // (said by the one who calls now; when it's you, by the old caller if he's still in the clan)
+    if to != "you" {
+        let key = if was.is_some() { "role.irc.callerBenched" } else { "role.irc.callerLeft" };
+        super::story::say(c, "#clan", &to, key, json!({"name": old}), "");
+    } else if was.is_some() {
+        super::story::say(c, "#clan", &id, "role.irc.callerBenchedYou", json!({}), "");
+    }
+    true
+}
+
+/// Who calls: "you", or the id of one of your five (a caller gone to the bench or from the clan: the best
+/// of the five, as mend_caller saves it)
 pub fn caller(c: &Career) -> String {
     let id = get(c)["caller"].as_str().unwrap_or("you").to_string();
-    if id != "you" && c.player(&id).is_some_and(|p| p.clan == c.clan.id) {
+    if id == "you" || c.player(&id).is_some_and(|p| p.clan == c.clan.id && !p.bench) {
         id
     } else {
-        "you".into()
+        best_caller(c).unwrap_or_else(|| "you".into())
     }
 }
 
@@ -106,7 +151,9 @@ pub fn ini_lines(c: &Career, n: &Night, home: &[&super::save::Player], you_play:
         return out;
     }
     let who = caller(c);
-    if let Some(p) = home.iter().find(|p| p.id == who) {
+    // (a bot caller who isn't in tonight's five: the best caller of them calls tonight, never no caller)
+    let p = home.iter().find(|p| p.id == who).or_else(|| if who == "you" { None } else { home.iter().max_by_key(|p| call_score(p)) });
+    if let Some(p) = p {
         out.push(format!("caller={}", super::clan::game_name(c, p)));
         let trust = (50 + p.feel as i32 * 8 + (p.stats.teamwork as i32 - 60) / 2).clamp(5, 95);
         out.push(format!("trust={trust}"));
