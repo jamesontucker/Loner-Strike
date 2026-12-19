@@ -331,6 +331,8 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
                 </button>
               ))}
             </div>
+            {/* (the rules where you choose: a missed night is a forfeit, and the choice is one-way; F-08) */}
+            <p className="rooms-small" data-pace-rules>{t(`clock.paces.${pace}.text`)} {t(pace === "realtime" ? "choose.paceRealtime" : "choose.paceOwn")}</p>
             {pace === "realtime" ? (
               <>
                 <div className="rooms-nights">
