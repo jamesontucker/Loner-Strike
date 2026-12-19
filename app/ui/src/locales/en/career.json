@@ -4125,7 +4125,7 @@
     "questionNote": "Same question as in the Locker room. Left unanswered, it takes its default when the next night starts.",
     "world": {
       "title": "Living world and events",
-      "sub": "How much life happens around your clan. Most of it is to read: at most one Living world event a week asks you for a decision, and most weeks none does. The Locker room has its own questions after each night, as before.",
+      "sub": "How much life happens around your clan. Most of it is to read: at most one Living world event a week asks you for a decision, and most weeks none does. The Locker room has its own questions after each night.",
       "living": "Living world",
       "core": "The core is always there: the week, matches, your people and the Locker room, the league, the fund, roles, practice, light rivalries, kicking, consequences, pace, earned looks. Everything below is a bonus you can switch off.",
       "presets": {
