@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 3: career-ia-120 **final 68c61bfb2** (off 0e8e37750: the six approved Career IA changes + F-10, F-27, F-28; last commit the fund
+wording; tsc, i18n clean; 27 career-ia/career-r5 specs pass in Chromium; its 8 other failures fail on feat14 without it too). Fund text overlap with
+career-r5b-120: r5b owns the Fund page's "If it hits $0" line (K-15), career-ia the New note, Needs you and Help - read the merged wording together.
 ## Queued for install 3: voice-share-120 **final ef0625398** (gm_botvoice: timeout pause schedule, pack phrases while the model is slow, chat lines wait
 up to 6 s adaptively, acks quick; ls-tts --wait 6500 with TTS_CEILING_MS, local and Linux setup; gm_botchat "go goose" selftest deterministic;
 gm_botvoice 35/0, gm_botchat 1462/0, botvoice:: 48/0). gm_botvoice needs the newer gm_people (people_voice): build both from the same head (g13a does).
