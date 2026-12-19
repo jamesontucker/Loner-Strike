@@ -3,7 +3,7 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
-## Queued for install 4: micspam2-120 **32cce6914** (off feat14 b2ffc09ef): Bots > Mic spammers its own side-nav page + a server tab; gm_micspam off by
+## Queued for install 4: micspam2-120 **bec3e30ba** (rebased onto feat14 d9391bcf3, was 32cce6914; gm_botvoice merged clean, selftests 39/0 and gm_botchat 1484/0 on it): Bots > Mic spammers its own side-nav page + a server tab; gm_micspam off by
 default; gm_micspam_bots (how many) split from gm_micspam_rate (how often); per-bot Mic spam in Bot people > Named bots and Career Looks (micspam= on
 the people line, gm_people people_micspam / gm_botvoice); zip/rar/7z/folder packs, 200 clips, Add all from Sounds. Plugins gm_botvoice, gm_people,
 gamemodes settings rows + base.cfg. Its runs: gm_botvoice selftest 39/0, gm_botchat 1462/0, cargo (persona/night/rosters/custom, botfriends,
