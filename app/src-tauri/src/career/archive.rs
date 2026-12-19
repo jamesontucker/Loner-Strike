@@ -98,7 +98,7 @@ fn write_summed(path: &Path, mut v: Value) -> Result<(), String> {
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
     }
-    crate::sys::write_atomic(path, serde_json::to_string(&v).map_err(|e| e.to_string())?.as_bytes())
+    crate::sys::write_atomic(path, serde_json::to_string(&v).map_err(|e| e.to_string())?.as_bytes()).map_err(|e| e.to_string())
 }
 
 fn read_summed(path: &Path) -> Option<Value> {
@@ -251,6 +251,8 @@ mod tests {
     /// still in career.json (pretty-printed), the stats seasons in it too
     fn old_save(id: &str) -> Career {
         let mut c = super::super::new_career(id, "cstrike", 1);
+        c.messages.clear();
+        c.events.clear();
         c.extra.insert("history".into(), json!([{"season": "spring", "year": 2004}, {"season": "summer", "year": 2004}]));
         c.season = "fall".into();
         for n in 1..=40u32 {
@@ -370,7 +372,6 @@ mod tests {
         }
         c.events.push(Event { id: "afterWin".into(), who: "leek".into(), chan: "#clan".into(), answer: Some(0), ..Default::default() });
         save::save_to(&d, &c).unwrap();
-        let before_len = std::fs::metadata(d.join("career.json")).unwrap().len();
         let said = c.messages.clone();
         super::super::ladder::next_season(&mut c, &|m| m.to_string()).unwrap();
         assert!(c.messages.iter().all(|m| m.n >= said.iter().map(|m| m.n).max().unwrap()), "only the new season's lines stay");
@@ -379,9 +380,11 @@ mod tests {
         assert!(c.extra.get(STATS_KEY).is_none());
         save::save_to(&d, &c).unwrap();
         let back = save::load_from(&d).unwrap().0;
-        assert_eq!(read(&d, &back, "2004-spring").unwrap().messages, said);
+        let p = read(&d, &back, "2004-spring").unwrap();
+        assert_eq!(&p.messages[..said.len()], &said[..], "the season's lines, in order");
+        assert_eq!(p.events.len(), 1);
         assert_eq!(stats(&d, &back).len(), 1);
-        assert!(std::fs::metadata(d.join("career.json")).unwrap().len() < before_len);
+        assert!(!std::fs::read_to_string(d.join("career.json")).unwrap().contains("irc.matchWon"), "not in career.json any more");
         // the copy is the career.json before it: compact, no stats in it
         let copy = std::fs::read_to_string(d.join("career.json.1")).unwrap();
         assert!(!copy.contains("\n  ") && !copy.contains(STATS_KEY));

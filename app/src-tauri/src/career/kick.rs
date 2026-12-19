@@ -523,9 +523,10 @@ mod tests {
             }
             // (your clan topped up again, so there's someone to kick)
             let trial: Vec<String> = c.players.iter().filter(|p| p.clan == super::super::tryouts::TRIAL).map(|p| p.id.clone()).take(2).collect();
+            let me = c.clan.id.clone();
             for t in trial {
                 if let Some(p) = c.player_mut(&t) {
-                    p.clan = c.clan.id.clone();
+                    p.clan = me.clone();
                 }
             }
             assert!(c.players.iter().filter(|p| p.clan == to).count() <= CLAN_MAX);

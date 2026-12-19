@@ -3,7 +3,7 @@
 // read stays for as long as the app is open, so every log of that career shows it.
 import { useState } from "react";
 import { getJson } from "../../api";
-import { useT } from "../../i18n";
+import { useT, type T } from "../../i18n";
 import { BusyButton, useToast } from "../../ui";
 import { rivalWords } from "./rivalWords";
 import { failed, type ArchiveLine, type Fail, type Message, type View } from "./types";
@@ -17,7 +17,7 @@ const read = new Map<string, Season>();
 const at = (career: string, key: string) => `${career}|${key}`;
 
 /** The season's name as the page writes it: "Fall 2005" (or "Fall 2005 and before", an older save's) */
-export function seasonName(t: (k: string, a?: Record<string, unknown>) => string, s: { season: string; year: number; earlier?: boolean }) {
+export function seasonName(t: T, s: { season: string; year: number; earlier?: boolean }) {
   const name = `${t(`seasons.${s.season.toLowerCase()}`)} ${s.year}`;
   return s.earlier ? t("locker.andBefore", { season: name }) : name;
 }
