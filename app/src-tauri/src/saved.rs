@@ -508,6 +508,8 @@ mod tests {
         // Base Builder's bot switch itself (gm_botbuild, no underscore after it) is Base Builder's
         assert_eq!(family_of("gm_botbuild"), Some(vec!["basebuilder".to_string()]));
         assert_eq!(family_of("fn_freeze_duration"), Some(vec!["deathrace".to_string()]));
+        // (the game DLL's vehicle switches: Fun's rows only; Racing sets mp_ls_vehicles from Racers can fight)
+        assert_eq!(family_of("mp_ls_vehicles"), Some(vec!["fun".to_string()]));
         assert_eq!((row("bb_unlocks").values.as_str(), row("bb_prep_time").values.as_str()), ("0 1 2", "20 30 40 60"));
         assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));

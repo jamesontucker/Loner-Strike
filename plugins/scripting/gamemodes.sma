@@ -88,7 +88,7 @@ new const HELP_PAGES[][][] =
 // scripts/help-pages-check.py.
 new const MODE_FAMILIES[][][] =
 {
-	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "mp_ls_vehicles", "fun" }, { "bot_ls_drive", "fun" }, { "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
 	{ "gm_zp_", "zombie zp5 ze" },
 	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
 	// version's modes would show a row that does nothing there)
@@ -380,6 +380,7 @@ new const SETTINGS[][SettingData] =
 	{ "bot_allow_rogues",   "Rogue bots",       "1 0",                       "Some|None",                           CAT_BOT,  SC_MODE,   "" },
 	{ "bot_quota_mode",     "Bot count mode",   "normal fill match",         "Fixed|Fill server|Per human",         CAT_BOT,  SC_GLOBAL,   "" },
 	{ "bot_zombie",         "Peaceful bots",    "0 1",                      "Off|On (they don't move or shoot)",   CAT_BOT,    SC_NONE,   "" },
+	{ "bot_ls_drive", "Bots drive vehicles", "0 0.3 1", "Never|Sometimes|Whenever they can", CAT_BOT, SC_MODE, "" },
 
 	{ "mp_roundtime",       "Round time",       "1.75 3 5 6 9",             "1:45 3:00 5:00 6:00 9:00",                 CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_freezetime",      "Freeze time",      "0 3 6 10",                 "0s 3s 6s 10s",                        CAT_MATCH,  SC_MODE,   "" },
@@ -402,6 +403,7 @@ new const SETTINGS[][SettingData] =
 	{ "mp_scoreboard_showhealth", "Scoreboard health", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_scoreboard_showmoney", "Scoreboard money", "3 0",                       "Shown|Hidden",                        CAT_MATCH,  SC_MODE,   "" },
 	{ "gm_nobomb",          "Bomb planting",    "0 1",                      "Allowed|Off",                         CAT_MATCH,  SC_MODE,   "" },
+	{ "mp_ls_vehicles", "Vehicle fights", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
 	{ "gm_hostage_ai",      "Hostage AI",       "1 0",                      "Condition Zero|Classic 1.6",          CAT_MATCH,  SC_GLOBAL, "" },
 	{ "gg_block_objectives", "Bomb & hostages", "0 1",                      "On|Off",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "mp_c4timer",         "C4 timer",         "25 35 45",                 "25s 35s 45s",                         CAT_MATCH,  SC_MODE,   "" },

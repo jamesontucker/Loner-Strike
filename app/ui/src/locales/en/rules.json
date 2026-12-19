@@ -163,7 +163,9 @@
     "sj_reset": "A ball nobody touches goes back to the middle after this long",
     "sj_goalsafety": "How close to their own goal the goal's mascot attacks enemies, against camping in front of the goal",
     "fn_freeze_duration": "How long the frost crate's grenade freezes a racer",
-    "fn_hitself": "Whether the frost grenade can freeze whoever threw it"
+    "fn_hitself": "Whether the frost grenade can freeze whoever threw it",
+    "mp_ls_vehicles": "On fun maps with vehicles: rams hurt, vehicles can be wrecked and their mounted guns reload",
+    "bot_ls_drive": "How keen bots with nothing better to do are to take a vehicle for a drive"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

@@ -1818,6 +1818,14 @@
       "1": "On (they don't move or shoot)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bots drive vehicles",
+    "options": {
+      "0": "Never",
+      "1": "Sometimes",
+      "2": "Whenever they can"
+    }
+  },
   "mp_roundtime": {
     "name": "Round time",
     "options": {
@@ -1986,6 +1994,13 @@
     "name": "Bomb planting",
     "options": {
       "0": "Allowed",
+      "1": "Off"
+    }
+  },
+  "mp_ls_vehicles": {
+    "name": "Vehicle fights",
+    "options": {
+      "0": "On",
       "1": "Off"
     }
   },
