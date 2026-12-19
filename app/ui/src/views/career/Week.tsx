@@ -188,11 +188,14 @@ function FreeDays({ days }: { days: Day[] }) {
 /** One day of the week: its night (or rest), with what you can do about it */
 function DayCard({ d, view, tonight, setView, openTab }: { d: Day; view: View; tonight: Night | undefined; setView: (v: View) => void; openTab: TabProps["openTab"] }) {
   const { t } = useT("career");
+  // (Real time: "tonight" only on today's date, not on a night days away; K-29)
+  const clock = view.clock;
+  const today = clock?.pace === "realtime" && clock.now ? new Date(clock.now * 1000).toDateString() : null;
   const head = (now: boolean) => (
     <header>
       <b>
         {d.date ? fmtDate(d.date, { weekday: "short" }) : ""}
-        {now && <small className="wk-tonight">{t("week2.tonight")}</small>}
+        {now && (!today || d.date?.toDateString() === today) && <small className="wk-tonight">{t("week2.tonight")}</small>}
       </b>
       <span className="wk-dim">{d.date ? fmtDate(d.date, { month: "short", day: "numeric" }) : ""}</span>
     </header>

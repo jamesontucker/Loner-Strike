@@ -269,15 +269,24 @@ export function weekDays(c: CareerData, clock: Clock | undefined): { days: Day[]
     const mon = mondayOf(anchor).getTime();
     days.forEach((d, i) => (d.date = new Date(mon + i * DAY + 12 * 3600 * 1000)));
     const inWeek = (n: Night) => !!n.at && n.at * 1000 >= mon && n.at * 1000 < mon + 7 * DAY;
-    // the match nights on their days, then each one's nights before it (scrims have no time)
+    // every night with a time on its own date (match nights, cup and LAN games); then the nights
+    // with none (scrims, rest nights) on the free days before the first timed one of their week
+    // (K-08: they were all laid out before the first timed night, a Sunday match on Friday)
+    const dayOf = (n: Night) => monFirst(new Date(n.at! * 1000).getDay());
     for (const w of weeksOf(c.nights)) {
-      const m = w.find(inWeek);
-      if (!m) continue;
-      const md = monFirst(new Date(m.at! * 1000).getDay());
-      put(md, m);
-      const before = w.filter((n) => n !== m);
-      let i = md - 1;
-      for (const n of [...before].reverse()) {
+      const timed = w.filter(inWeek);
+      if (!timed.length) continue;
+      for (const n of timed) put(dayOf(n), n);
+      const first = Math.min(...timed.map(dayOf));
+      const loose = w.filter((n) => !n.at && w.indexOf(n) < w.indexOf(timed[timed.length - 1]));
+      // (tonight's scrim can be played any time before the match: today, when today is before it; K-29)
+      const today = Math.floor((clock.now * 1000 - mon) / DAY);
+      let i = first - 1;
+      for (const n of [...loose].reverse()) {
+        if (n === tonight && today >= 0 && today < first && !days[today].items.length) {
+          put(today, n);
+          continue;
+        }
         while (i > 0 && days[i].items.length) i--;
         put(i, n);
         i--;

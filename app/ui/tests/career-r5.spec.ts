@@ -1,0 +1,65 @@
+// Review 2.0 round 5 (Career as a first-time player): the K-findings the panel shows, each from a
+// fixture the Rust side wrote (tests/fixtures/career), changed only where the finding needs it.
+// LS_SHOTS=<folder>: also a picture of each.
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { open, shot, guideOff } from "./app-fakes";
+
+const here = dirname(fileURLToPath(import.meta.url));
+type V = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+const fixture = (name: string): V => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
+
+/** the career's pages on a fixture, every request faked; posts: what the page sent */
+async function visit(page: Page, v: V, tab: string, more: (path: string, post: boolean, body: unknown) => unknown = () => undefined) {
+  const posts: [string, unknown][] = [];
+  await page.addInitScript(
+    ([tab, id]) => {
+      localStorage.setItem("ls.career.inside", "1");
+      localStorage.setItem("ls.career", id);
+      localStorage.setItem("ls.career.tab", tab);
+    },
+    [tab, v.career.id] as const,
+  );
+  await guideOff(page, [v.career.id]);
+  const r = await open(page, {
+    section: "career",
+    handle: (path: string, post: boolean, body: unknown) => {
+      if (!path.startsWith("/api/career")) return undefined;
+      if (post && !path.endsWith("/crest")) posts.push([path, body]);
+      const x = more(path, post, body);
+      if (x !== undefined) return x;
+      if (path === "/api/career") {
+        const l = fixture("list");
+        l.careers = [{ ...l.careers[0], id: v.career.id, name: v.career.clan.name }, ...l.careers.slice(1)];
+        return l;
+      }
+      if (path === "/api/career/hall") return fixture("hall");
+      return structuredClone(v);
+    },
+  });
+  return { ...r, posts };
+}
+
+test.describe("Real time week strip", () => {
+  // (the fixture's times were written in Pacific time: Wednesday Dec 9, the match Sunday Dec 13 7:30 pm)
+  test.use({ timezoneId: "America/Los_Angeles" });
+
+  test("K-08 / K-29: every timed night on its own date, and tonight's scrim is today", async ({ page }) => {
+    const v = fixture("realtime");
+    const nights = v.career.nights as V[];
+    const w1 = nights.findIndex((n) => n.id === "w1");
+    // a weekend cup's first round on Saturday at 2 pm, before Sunday's match night
+    nights.splice(w1, 0, { ...nights[w1], id: "c3r1", kind: "cup", vs: v.career.others[0].id, at: nights[w1].at - 86400 - 5.5 * 3600, cup: "c3", cupName: "Frag Fest", round: 1 });
+    const { errors } = await visit(page, v, "week");
+    const day = (text: string) => page.locator(".wk-day").filter({ hasText: text });
+    await expect(day("Night Shift")).toContainText("Sun");
+    await expect(day(v.career.others[0].name)).toContainText("Sat");
+    // (the scrim can be played now: it's on today, Wednesday, and only today is "tonight")
+    await expect(page.locator(".wk-day.now")).toContainText("Wed");
+    await expect(page.locator(".wk-tonight")).toHaveCount(1);
+    await shot(page, "career-r5-k08-strip");
+    expect(errors).toEqual([]);
+  });
+});
