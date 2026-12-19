@@ -76,7 +76,8 @@
     "gm_ze_release": "Once the infection countdown ends and the first zombies are picked, they stay frozen at their spawn this long, with a countdown, before they can run",
     "gm_ze_late_zombie": "Someone who joins after the first zombies are picked comes straight in as a zombie instead of sitting out the round",
     "gm_ze_knockback_duck": "How much of the guns' push a zombie crouching on the ground still takes. 0.25x is how it has always played",
-    "br_zone_start": "How long into the fight the zone appears and starts its warning. Fewer players make it sooner. Past the first shrink's time, the first shrink waits until 10 s after it"
+    "br_zone_start": "How long into the fight the zone appears and starts its warning. Fewer players make it sooner. Past the first shrink's time, the first shrink waits until 10 s after it",
+    "bb_build_time": "How long builders have to build before the prep time and the zombies' release. The round time follows on its own: build, prep and fight time and 10 s"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",

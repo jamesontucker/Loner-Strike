@@ -114,7 +114,8 @@ new const MODE_REPLACED[][][] =
 	{ "mp_round_infinite", "ze practice" },
 	// a match goes live with gm_scrim's own round and time limits
 	{ "mp_maxrounds", "match" }, { "mp_timelimit", "match" },
-	{ "mp_roundtime", "practice" }, { "mp_freezetime", "practice" }, { "mp_autoteambalance", "practice" },
+	// (Base Builder: the build, prep and fight phases set it, gm_botbuild round_time_fit)
+	{ "mp_roundtime", "practice basebuilder" }, { "mp_freezetime", "practice" }, { "mp_autoteambalance", "practice" },
 	{ "mp_limitteams", "practice" }, { "mp_c4timer", "practice" }, { "gm_infammo", "practice" }, { "gm_hsonly", "practice" },
 	// Battle Royale starts everyone with nothing and nothing to buy
 	{ "mp_startmoney", "practice br br_duo br_squads" }, { "mp_buytime", "practice br br_duo br_squads" },

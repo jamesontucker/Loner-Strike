@@ -124,7 +124,7 @@ const FLAG_ALSO: Record<string, string[]> = { mp_forcerespawn: ["race"] };
 const REPLACED_IN: Record<string, string[]> = {
   gm_nobomb: [...GG, ...DM], mp_respawn_immunitytime: [...GG, ...DM, "paintball"], zp_deathmatch: ["ze"], mp_round_infinite: ["ze", "practice"],
   mp_maxrounds: ["match"], mp_timelimit: ["match"],
-  mp_roundtime: ["practice"], mp_freezetime: ["practice"], mp_autoteambalance: ["practice"], mp_limitteams: ["practice"], mp_c4timer: ["practice"], gm_infammo: ["practice"], gm_hsonly: ["practice"],
+  mp_roundtime: ["practice", "basebuilder"], mp_freezetime: ["practice"], mp_autoteambalance: ["practice"], mp_limitteams: ["practice"], mp_c4timer: ["practice"], gm_infammo: ["practice"], gm_hsonly: ["practice"],
   mp_startmoney: ["practice", ...BR], mp_buytime: ["practice", ...BR], mp_free_armor: BR, mp_buy_anywhere: ["laststand"], br_squad: ["br_duo", "br_squads"],
 };
 
