@@ -1788,6 +1788,7 @@ TAC_NO_SUCH = There's no saved throw called "%s".
 TAC_RUNNING = Running %s.
 TAC_NEXT = Running %s next round.
 TAC_NO_PLAN = No plan like "%s" for this side.
+TAC_CALLER_DOWN = %s is dead. Your suggestion gets an answer when the next round starts.
 TRAIL_PLAN = Plan: %s, you: %s
 TRAIL_PLAN_ONLY = Plan: %s
 TRAIL_ROTATE = Rotate: %s
