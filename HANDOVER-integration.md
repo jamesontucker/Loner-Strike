@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## ui-polish-120 950f257d2 -> 32a5bfa06 (owner OK'd the shots; not sidenav-mock-120): in f14r11, plus the fake suites in WebKit
+(F:\ls-dev\wt-120lf\app\ui\pw.r11fakewk.config.ts = pw.c13fake's list in WebKit, large + small; never run in WebKit before, so first-run noise possible).
+
 ## Night gates (integration, 2026-12-18 ~21:20-): owner done playing; f14r10 (r7's rest) running since 21:18, guard stopped its race step twice
 (21:29, 21:34: a hl/cstrike process seen; guard.ps1 now logs which one) and ran it again. callouts-cat-120 b334e7c3d -> 006c40dbf.
 Then (watcher): sync to HEAD, F:\ls-dev\c13\f14r11.cmd (every step guarded): sidetests, plugins + tsc, selftests (r7), full cargo + MCP + night,
