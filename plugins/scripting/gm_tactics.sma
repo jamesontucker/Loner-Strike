@@ -353,9 +353,11 @@ career_caller(id, team)
 	get_cvar_string("bot_ls_caller", want, charsmax(want))
 	if (!want[0])
 		return 0
+	// (dead too, or between rounds: a suggestion then is for the next round, and he still answers;
+	// N-06: it was dropped without a word while he was dead)
 	for (new p = 1; p <= MaxClients; p++)
 	{
-		if (!is_user_connected(p) || !is_user_bot(p) || !is_user_alive(p) || get_user_team(p) != team)
+		if (!is_user_connected(p) || !is_user_bot(p) || get_user_team(p) != team)
 			continue
 		get_user_name(p, name, charsmax(name))
 		if (equali(name, want))
@@ -368,8 +370,9 @@ career_caller(id, team)
 // ("[bH]Kev" -> "kev, fine. your call")
 caller_says(caller, id, team, const text[])
 {
-	// (a coach watching from the side doesn't see his clan's team chat: the answer goes to him too)
-	if (get_user_team(id) != team)
+	// (a coach watching from the side doesn't see his clan's team chat, and a living person doesn't
+	// see a dead caller's: the answer goes to him too)
+	if (get_user_team(id) != team || (!is_user_alive(caller) && is_user_alive(id)))
 	{
 		new cname[32]
 		get_user_name(caller, cname, charsmax(cname))
