@@ -510,6 +510,10 @@ mod tests {
         assert_eq!((row("bb_unlocks").values.as_str(), row("bb_prep_time").values.as_str()), ("0 1 2", "20 30 40 60"));
         assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));
+        // GunGame's team-only and solo-only rows (teamplay ignores handicaps and the bots' grenade skip)
+        assert_eq!(family_of("gg_teamplay_knife_mod"), Some(vec!["gungame_team".to_string()]));
+        assert_eq!(family_of("gg_handicap_on"), Some(vec!["gungame".to_string(), "gungame_solo".to_string()]));
+        assert_eq!(family_of("gg_nade_refresh").map(|m| m.len()), Some(3));
         assert_eq!(family_of("mp_roundtime"), None);
         assert_eq!(row("gm_gg_order").flag, "g");
         let heal = row("ls_heal_slot");

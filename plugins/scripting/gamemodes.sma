@@ -88,7 +88,7 @@ new const HELP_PAGES[][][] =
 // scripts/help-pages-check.py.
 new const MODE_FAMILIES[][][] =
 {
-	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
+	{ "gm_gg_", "gungame gungame_team gungame_solo" }, { "gg_handicap_on", "gungame gungame_solo" }, { "gg_bots_skipnade", "gungame gungame_solo" }, { "gg_teamplay_", "gungame_team" }, { "gg_", "gungame gungame_team gungame_solo" }, { "gmdm_", "csdm csdm_ffa" },
 	{ "gm_zp_", "zombie zp5 ze" },
 	// (Zombie Plague 4.3 and 5.0 cvars of their own: a cvar stays registered after its map, so the other
 	// version's modes would show a row that does nothing there)
@@ -384,11 +384,21 @@ new const SETTINGS[][SettingData] =
 	{ "gm_gg_order",        "Weapon order",     "0 1 2 3 4",                "Classic|No shotguns|Short game|Big guns first|Pistols & snipers", CAT_MATCH, SC_MODE, "g" },
 	{ "gg_warmup_timer_setting", "Warmup",       "0 30 60",                  "Off 30s 60s",                         CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_ignore_bots",     "Bots can win",     "0 2",                      "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "gg_bots_skipnade", "Bots skip grenade level", "0 1", "No|Yes", CAT_BOT, SC_MODE, "" },
 	{ "gg_kills_per_lvl",   "Kills per gun",    "1 2 3 5",                   "1 2 3 5",                             CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_kills_botmod",    "Bot kills count",  "1 0.5",                     "Full|Half",                           CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_turbo",           "New gun",          "1 0",                       "Right away|Next spawn",               CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_knife_pro",       "Knife steals a level", "1 0",                       "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
 	{ "gg_nade_glock",      "Pistol with grenade", "1 0",                       "Yes No",                              CAT_MATCH,  SC_MODE,   "" },
+	{ "gg_handicap_on", "Late joiners start", "0 1 2", "Level 1|Average level|Lowest level", CAT_MATCH, SC_MODE, "" },
+	{ "gg_nade_refresh", "New grenade after", "0 3 5 10", "Off|3s|5s|10s", CAT_MATCH, SC_MODE, "" },
+	{ "gg_give_armor", "Armor", "0 100", "None|Kevlar + helmet", CAT_MATCH, SC_MODE, "" },
+	{ "gg_awp_oneshot", "AWP one shot", "1 0", "On|Off", CAT_MATCH, SC_MODE, "" },
+	{ "gg_triple_on", "Triple bonus", "0 2", "Off|On", CAT_MATCH, SC_MODE, "" },
+	{ "gg_suicide_penalty", "Suicide loses a level", "1 0", "Yes|No", CAT_MATCH, SC_MODE, "" },
+	{ "gg_map_iterations", "Games per map", "1 2 3", "1|2|3", CAT_MATCH, SC_MODE, "" },
+	{ "gg_teamplay_knife_mod", "Knife level kills", "0.33 0.5 1", "A third|Half|All", CAT_MATCH, SC_MODE, "" },
+	{ "gg_teamplay_nade_mod", "Grenade level kills", "0.33 0.5 1", "A third|Half|All", CAT_MATCH, SC_MODE, "" },
 	{ "zp_deathmatch",      "Respawn",          "0 1 2 3 4",                 "Off|As human|As zombie|Random|Balanced", CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_spawn_delay",     "Respawn delay",    "2 5 10",                    "2s 5s 10s",                           CAT_MATCH,  SC_MODE,   "" },
 	{ "zp_zombie_health_scale", "Zombie health", "0.5 1 1.5 2",             "Half|Normal|1.5x|Double",             CAT_MATCH,  SC_MODE,   "" },

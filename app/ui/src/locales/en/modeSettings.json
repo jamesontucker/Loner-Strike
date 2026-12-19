@@ -1857,6 +1857,13 @@
       "1": "No"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bots skip grenade level",
+    "options": {
+      "0": "No",
+      "1": "Yes"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kills per gun",
     "options": {
@@ -1892,6 +1899,75 @@
     "options": {
       "0": "Yes",
       "1": "No"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Late joiners start",
+    "options": {
+      "0": "Level 1",
+      "1": "Average level",
+      "2": "Lowest level"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "New grenade after",
+    "options": {
+      "0": "Off",
+      "1": "3s",
+      "2": "5s",
+      "3": "10s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "None",
+      "1": "Kevlar + helmet"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP one shot",
+    "options": {
+      "0": "On",
+      "1": "Off"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Triple bonus",
+    "options": {
+      "0": "Off",
+      "1": "On"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Suicide loses a level",
+    "options": {
+      "0": "Yes",
+      "1": "No"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Games per map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Knife level kills",
+    "options": {
+      "0": "A third",
+      "1": "Half",
+      "2": "All"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Grenade level kills",
+    "options": {
+      "0": "A third",
+      "1": "Half",
+      "2": "All"
     }
   },
   "zp_deathmatch": {

@@ -117,7 +117,17 @@
     "wc3_ult_delay": "How long into each round before anyone can use an ultimate",
     "wc3_buy_dead": "Whether the dead can buy shop items for their next life",
     "wc3_buy_zone": "Where players can buy shop items",
-    "wc3_grenade_protection": "One HE grenade a round each, against the Orcs' grenade spam"
+    "wc3_grenade_protection": "One HE grenade a round each, against the Orcs' grenade spam",
+    "gg_handicap_on": "The level someone joining a game already going starts at",
+    "gg_nade_refresh": "On the grenade level: a new HE this long after throwing one",
+    "gg_give_armor": "Armor everyone spawns with",
+    "gg_awp_oneshot": "The AWP level holds one bullet at a time: it comes back with each kill",
+    "gg_triple_on": "Three levels in one life: a few seconds of speed, a glow and no damage",
+    "gg_suicide_penalty": "Killing yourself, or a fall, takes a level away",
+    "gg_map_iterations": "How many games are played before the map changes (the map time limit can end it first)",
+    "gg_teamplay_knife_mod": "In teams: the share of the level's kills the knife level needs",
+    "gg_teamplay_nade_mod": "In teams: the share of the level's kills the grenade level needs",
+    "gg_bots_skipnade": "Bots go straight past the grenade level, where they are slow to get a kill"
   },
   "info": {
     "bot_quota_mode": "Fixed keeps exactly the number of bots you set. Fill server counts people too, so a bot leaves each time someone joins. Per human adds that many bots for each person playing.",
