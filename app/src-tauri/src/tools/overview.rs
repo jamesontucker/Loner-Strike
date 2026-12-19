@@ -1285,9 +1285,46 @@ pub(crate) fn auto_picture(m: &MapFile) -> Result<(Vec<u8>, String), String> {
     }
     let o = Options { marks: "bomb,rescue".into(), ..Options::default() };
     let fr = s.frame(&o);
-    let rgb = render(&s, &fr, &o);
+    let mut rgb = render(&s, &fr, &o);
+    // a dark map (its own lighting: zm_silent_hill) still gives a readable overview
+    if brighten_dark(&mut rgb, void_colour(&o)) {
+        eprintln!("auto radar: {} is dark, brightened", m.name);
+    }
     let txt = write_txt(&m.name, &fr, &format!("overviews/{}.bmp", m.name)).replacen("// made by Loner-Strike's radar maker\r\n", &format!("// made by Loner-Strike's radar maker\r\n// {AUTO_MARK}: the map had none. Remake it in Tools > Radar maker.\r\n"), 1);
     Ok((bmp8(WIDTH, HEIGHT, &rgb), txt))
+}
+
+/// Auto radar: a picture whose map pixels (not the color around it) average darker than this
+/// (luma, 0..255) is brightened, to about `BRIGHT_TO`
+const DARK: f64 = 55.0;
+const BRIGHT_TO: f64 = 110.0;
+
+/// Brightens a dark picture (`DARK`): a gamma lift of the map's pixels, so the darkest stay dark
+/// (walls, edges) and the floors come up; the color around the map is kept. Whether it did.
+/// Only auto radar uses it: what someone makes in the Radar maker is drawn as they chose.
+pub(crate) fn brighten_dark(rgb: &mut [u8], around: [u8; 3]) -> bool {
+    let luma = |p: &[u8]| 0.299 * p[0] as f64 + 0.587 * p[1] as f64 + 0.114 * p[2] as f64;
+    let (mut sum, mut n) = (0.0, 0u64);
+    for p in rgb.chunks_exact(3).filter(|p| *p != around) {
+        sum += luma(p);
+        n += 1;
+    }
+    if n == 0 {
+        return false;
+    }
+    let mean = (sum / n as f64).max(1.0);
+    if mean >= DARK {
+        return false;
+    }
+    // (mean/255)^g = BRIGHT_TO/255; never more than a strong lift
+    let g = ((BRIGHT_TO / 255.0).ln() / (mean / 255.0).ln()).clamp(0.3, 1.0);
+    let lut: Vec<u8> = (0..256).map(|v| (255.0 * (v as f64 / 255.0).powf(g)).round() as u8).collect();
+    for p in rgb.chunks_exact_mut(3).filter(|p| **p != around) {
+        for c in p.iter_mut() {
+            *c = lut[*c as usize];
+        }
+    }
+    true
 }
 
 fn scene_of(m: &MapFile) -> Result<Arc<Scene>, Fail> {
@@ -1620,6 +1657,24 @@ mod tests {
         std::fs::write(out.join(format!("{name}.bmp")), bmp8(WIDTH, HEIGHT, &rgb)).unwrap();
         std::fs::write(out.join(format!("{name}.txt")), write_txt(&name, &fr, &format!("overviews/{name}.bmp"))).unwrap();
         println!("{name}: zoom {} origin {:?} rotated {} nav {}", fr.zoom, fr.origin, fr.rotated, nav.is_some());
+    }
+
+    #[test]
+    fn dark_auto_radars_are_brightened_and_bright_ones_kept() {
+        let green = [0u8, 255, 0];
+        let luma = |b: &[u8]| b.chunks_exact(3).filter(|p| *p != green).map(|p| 0.299 * p[0] as f64 + 0.587 * p[1] as f64 + 0.114 * p[2] as f64).sum::<f64>() / b.chunks_exact(3).filter(|p| *p != green).count() as f64;
+        // a dark map on green: floors about 20, walls 5
+        let mut dark: Vec<u8> = (0..300).flat_map(|i| if i % 3 == 0 { green } else if i % 3 == 1 { [22, 18, 16] } else { [5, 5, 6] }).collect();
+        assert!(brighten_dark(&mut dark, green));
+        let l = luma(&dark);
+        assert!((70.0..160.0).contains(&l), "{l}");
+        assert!(dark.chunks_exact(3).filter(|p| *p == green).count() == 100, "the green around the map stays");
+        assert!(dark[6] < dark[3], "walls stay darker than floors");
+        // a usual one is left as it is
+        let mut lit: Vec<u8> = (0..300).flat_map(|i| if i % 2 == 0 { green } else { [120, 110, 90] }).collect();
+        let before = lit.clone();
+        assert!(!brighten_dark(&mut lit, green));
+        assert_eq!(lit, before);
     }
 
     #[test]
