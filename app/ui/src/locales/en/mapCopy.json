@@ -72,5 +72,20 @@
   },
   "busy": {
     "copyingMap": "Copying {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} map in this rotation isn't on this server.",
+    "notOnServer_other": "{{count}} maps in this rotation aren't on this server.",
+    "yourGameHas": "Your game has {{maps}}.",
+    "copyThem": "Copy them",
+    "notInYourGame_one": "Not in your game either:",
+    "notInYourGame_other": "Not in your game either:",
+    "gameBananaPage": "GameBanana page",
+    "getMaps": "Get maps",
+    "getMapsNote": "finds them for this server.",
+    "added": "Added from your game for this rotation:",
+    "remove": "Remove",
+    "removing": "Removing…",
+    "removed": "Removed {{maps}}."
   }
 }

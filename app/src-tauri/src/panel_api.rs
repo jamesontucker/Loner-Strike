@@ -102,9 +102,21 @@ async fn api_cmd(State(st): State<Shared>, headers: HeaderMap, body: Bytes) -> R
     };
     let cmd = text(req.get("cmd").unwrap_or(&json!("")));
     let args: Vec<String> = req["args"].as_array().into_iter().flatten().map(text).collect();
-    match with_game(&st, move |g| g.command(&cmd, &args)).await {
+    let local = st.local_game();
+    let done = with_game(&st, move |g| {
+        let r = g.command(&cmd, &args)?;
+        // a mode turned on for a server on this computer: the maps its rotation names that the
+        // server lacks and your game has go over (mapcopy::after_rotation_choice)
+        let copying = match (cmd.as_str(), args.first()) {
+            ("gm_mode", Some(mode)) => crate::mapcopy::after_rotation_choice(g, mode, local.as_deref()),
+            _ => None,
+        };
+        Ok::<_, CmdError>((r, copying))
+    })
+    .await;
+    match done {
         None => no_game_found(),
-        Some(Ok(lines)) => reply(StatusCode::OK, json!({"ok": true, "output": lines})),
+        Some(Ok((lines, copying))) => reply(StatusCode::OK, json!({"ok": true, "output": lines, "copying": copying})),
         Some(Err(CmdError::Bad(e))) => reply(StatusCode::BAD_REQUEST, json!({"ok": false, "error": e})),
         Some(Err(CmdError::Game(e))) => reply(StatusCode::SERVICE_UNAVAILABLE, json!({"ok": false, "error": e})),
     }

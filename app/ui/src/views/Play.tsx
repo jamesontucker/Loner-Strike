@@ -23,6 +23,7 @@ import { CoachRecordingNote, CoachSwitch } from "./coach/CoachSwitch";
 import { useBotFriends } from "./botfriends/api";
 import { modeDesc, modeName, presetDesc, presetName } from "../gameText";
 import { NoGameHelp } from "./NoGameHelp";
+import { ServerCopyBusy } from "./MapCopy";
 
 /** What starting the game answers; `note` is a quiet line to show (e.g. the fixed Ham Sandwich put back). */
 type LaunchReply = { ok?: boolean; error?: string; note?: string | null };
@@ -491,6 +492,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
   const [switching, setSwitching] = useState<Mode | null>(null);
   // your own game: the mode being played, the others a click away (a server's Modes tab lists them)
   const own = targetKey() === "local";
+  const qc = useQueryClient();
   const [picking, setPicking] = useState(false);
   const lately = useLately(useAppInfo().data?.game?.id ?? "", own);
   const now = data.modes.find((m) => m.id === st.mode);
@@ -504,7 +506,9 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
   const changeMap = (map: string) => once(`maps:${tk}:change`, () => run("gm_map", [map]), tr("play:live.changingMap", { map }));
   const switchMode = (m: Mode, map: string | null) => {
     if (modeBusy) return;
-    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]), map ? tr("play:live.switchingOn", { mode: modeName(m), map }) : tr("play:live.switching", { mode: modeName(m) }));
+    // (a server on this computer then gets the mode's rotation maps it lacks from your game: the
+    // copy's job shows under the modes)
+    once(`play:${tk}:mode:${m.id}`, () => run("gm_mode", map ? [m.id, map] : [m.id]).then(() => !own && qc.invalidateQueries({ queryKey: ["setupJob"] })), map ? tr("play:live.switchingOn", { mode: modeName(m), map }) : tr("play:live.switching", { mode: modeName(m) }));
   };
 
   return (
@@ -572,6 +576,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
         <section>
           <SectionHead docs="playing" title={t("live.gameMode")} note={<>{t("live.reloads")} <ModesNote /></>}>{getMoreModes()}</SectionHead>
           <ModeCards live modes={data.modes} current={st.mode} busy={modeBusy} onPick={(id) => { const m = data.modes.find((x) => x.id === id); if (m) setSwitching(m); }} />
+          {ON_THIS_COMPUTER && <ServerCopyBusy server={tk} />}
         </section>
       )}
       {recent.length > 0 && (

@@ -2,13 +2,15 @@
 // map's sheet, the picker of maps on a server's Maps page, and the progress while it runs.
 // Computer only.
 
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { getJsonAt, useActions } from "../api";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getJson, getJsonAt, postJson, useActions } from "../api";
 import { useSetupJob, waitForSetupJob } from "../queries";
 import type { MapInfo } from "../types";
 import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
 import { tr, serverText, fmtFixed } from "../i18n";
+import { TabLink } from "./goto";
 
 const COPY_NOTE = () => (tr("mapCopy:copyNote.playersDownloadEachMapThe"));
 const KIND = "mapcopy";
@@ -246,5 +248,122 @@ export function CopyFromGame({ server, name, onClose, onDone }: { server: string
         </div>
       </div>
     </Sheet>
+  );
+}
+
+// ---- a rotation's maps the server doesn't have (Rotation & extras) ---------------------------------
+
+/** One of them: `copy` when your game has it (czOnly: a Condition Zero map), else `mod`, its
+ *  GameBanana page where Loner-Strike's catalog knows it. */
+export type MissingMap = { name: string; copy: boolean; czOnly?: boolean; mod?: number | null; why?: string };
+type Installed = { mod: number; section: string; name?: string; maps?: string[]; copied?: boolean };
+
+/** The copy running for this server, with its label ("Copying 4 maps for Zombie Escape…"), or null. */
+export function useServerCopy(server: string) {
+  const job = useSetupJob().data;
+  if (job?.state !== "running" || job.kind !== KIND || (job.server && job.server !== server)) return null;
+  const step = job.steps.find((s) => s.state === "running") ?? job.steps[0];
+  return step?.label || tr("mapCopy:copyProgress.copyingMaps");
+}
+
+/** The spinner and label while maps are copied to this server (after a mode is turned on, too). */
+export function ServerCopyBusy({ server }: { server: string }) {
+  const label = useServerCopy(server);
+  if (!label) return null;
+  return (
+    <p className="muted small-note" role="status" data-testid="rot-copying">
+      <span className="spinner" aria-hidden="true" />
+      {label}…
+    </p>
+  );
+}
+
+/** Under a server's rotation: the maps it names that the server doesn't have (Copy them for the
+ *  ones your game has; the way to get the others), and the ones copied over from your game, each
+ *  with Remove. A server on this computer gets them by itself when its mode is turned on or a
+ *  rotation is saved; one on another machine only when Copy them is clicked. */
+export function RotationMaps({ server, maps, installed, onChanged }: { server: string; maps: string[]; installed: Set<string>; onChanged: () => void }) {
+  const qc = useQueryClient();
+  const toast = useToast();
+  const { copy, running } = useCopy();
+  const { run, busy } = useActions();
+  const copying = useServerCopy(server);
+  const lacking = maps.filter((m) => !installed.has(m.toLowerCase()));
+  const missingQ = useQuery({
+    queryKey: ["rotationMissing", server, lacking.join(",")],
+    queryFn: () => getJsonAt<{ missing?: MissingMap[]; error?: string }>(`/api/mapcopy/missing?server=${encodeURIComponent(server)}&maps=${encodeURIComponent(lacking.join(","))}`, null),
+    enabled: lacking.length > 0,
+  });
+  const installedQ = useQuery({ queryKey: ["rotationAdded", server], queryFn: () => getJson<Installed[]>("/api/gb/installed") });
+  // a copy that ends (this page's or one a mode switch started): the lists and the maps again
+  const was = useRef(copying);
+  useEffect(() => {
+    if (was.current && !copying) {
+      void qc.invalidateQueries({ queryKey: ["rotationMissing", server] });
+      void qc.invalidateQueries({ queryKey: ["rotationAdded", server] });
+      onChanged();
+    }
+    was.current = copying;
+  }, [copying, qc, server, onChanged]);
+  const inList = new Set(maps.map((m) => m.toLowerCase()));
+  const added = (Array.isArray(installedQ.data) ? installedQ.data : []).filter((r) => r.copied && r.section === "maps" && (r.maps ?? []).some((m) => inList.has(m.toLowerCase())));
+  const missing = lacking.length && !missingQ.data?.error ? missingQ.data?.missing ?? [] : [];
+  const can = missing.filter((m) => m.copy);
+  const cannot = missing.filter((m) => !m.copy);
+  const key = `mapcopy:rotation:${server}`;
+  const copyThem = () => copy(key, can.map((m) => m.name), [server], tr("mapCopy:copyFromGame.copying"), () => {
+    void qc.invalidateQueries({ queryKey: ["rotationMissing", server] });
+    void qc.invalidateQueries({ queryKey: ["rotationAdded", server] });
+    onChanged();
+  });
+  const remove = (r: Installed) => run(`${key}:remove:${r.mod}`, async () => {
+    const res = await postJson<{ ok?: boolean; error?: string; maps?: string[] }>("/api/gb/uninstall", { mod: r.mod, section: "maps" }).catch(() => ({ ok: false, error: tr("mapCopy:post.couldntReachTheApp") }) as { ok?: boolean; error?: string; maps?: string[] });
+    if (res.error) return toast(serverText(res), true);
+    toast(tr("mapCopy:rotation.removed", { maps: (res.maps ?? r.maps ?? []).join(", ") }));
+    void qc.invalidateQueries({ queryKey: ["rotationAdded", server] });
+    onChanged();
+  }, tr("mapCopy:rotation.removing"));
+  if (!copying && !missing.length && !added.length) return null;
+  const working = busy(key) || !!copying;
+  return (
+    <div className="stack-tight rot-server-maps" data-testid="rot-server-maps">
+      <ServerCopyBusy server={server} />
+      {missing.length > 0 && (
+        <p className="err-text" data-testid="rot-not-here">{tr("mapCopy:rotation.notOnServer", { count: missing.length })}</p>
+      )}
+      {can.length > 0 && (
+        <div className="row" data-testid="rot-can-copy">
+          <span className="muted">{tr("mapCopy:rotation.yourGameHas", { maps: can.map((m) => m.name).join(", ") })}</span>
+          <BusyButton className="btn small" busy={working} disabled={running} label={tr("mapCopy:rotation.copyThem")} busyLabel={tr("mapCopy:copyFromGame.copying")} onClick={copyThem} />
+        </div>
+      )}
+      {cannot.length > 0 && (
+        <div className="stack-tight" data-testid="rot-get">
+          <span className="muted">{tr("mapCopy:rotation.notInYourGame", { count: cannot.length })}</span>
+          <ul className="plain-list">
+            {cannot.map((m) => (
+              <li key={m.name}>
+                {m.name}
+                {m.mod ? <> · <a href={`https://gamebanana.com/mods/${m.mod}`} target="_blank" rel="noreferrer">{tr("mapCopy:rotation.gameBananaPage")}</a></> : null}
+              </li>
+            ))}
+          </ul>
+          <span className="muted small-note"><TabLink tab="maps">{tr("mapCopy:rotation.getMaps")}</TabLink> {tr("mapCopy:rotation.getMapsNote")}</span>
+        </div>
+      )}
+      {added.length > 0 && (
+        <div className="stack-tight" data-testid="rot-added">
+          <span className="muted">{tr("mapCopy:rotation.added")}</span>
+          <ul className="plain-list">
+            {added.map((r) => (
+              <li key={r.mod} className="row">
+                <span className="grow">{(r.maps ?? []).join(", ")}</span>
+                <BusyButton className="btn small" busy={busy(`${key}:remove:${r.mod}`)} disabled={working} label={tr("mapCopy:rotation.remove")} busyLabel={tr("mapCopy:rotation.removing")} onClick={() => void remove(r)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

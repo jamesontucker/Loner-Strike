@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SideNav, type SideNavGroup } from "../SideNav";
 import { getJson, isAbort, isSharedId, ON_THIS_COMPUTER, postJson, targetKey, useActions, useQueuedSave } from "../api";
 import { ownMaps, useAppInfo, useServers } from "../queries";
@@ -9,6 +10,7 @@ import { NeedsSetup, setupPlace } from "./MatchMode";
 import { ShareList } from "./ShareList";
 import { FastdlMirror } from "./FastdlMirror";
 import { ChatWords } from "./ChatWords";
+import { RotationMaps } from "./MapCopy";
 import { openTab, takeSub, TabLink } from "./goto";
 import { tr, Trans, serverText } from "../i18n";
 import { modeDescOf, modeName as shownMode } from "../gameText";
@@ -159,11 +161,16 @@ export function ServerExtras({ target }: { target: string }) {
     getJson<Reply>("/api/extras")
       .then((r) => (failed(r) ? setError(serverText(r)) : setD(r)))
       .catch((e) => !isAbort(e) && setError(tr("serverExtras:serverExtras.couldntReachTheApp")));
-    getJson<MapInfo[]>("/api/maps")
+  }, [target, version]);
+  // (again after maps were copied over or removed for a rotation)
+  const [mapsVersion, setMapsVersion] = useState(0);
+  const mapsChanged = useCallback(() => setMapsVersion((v) => v + 1), []);
+  useEffect(() => {
+    getJson<MapInfo[]>(`/api/maps${mapsVersion ? "?refresh=1" : ""}`)
       // the server's own game's maps: a rotation never offers the other game's
       .then((m) => setMaps(Array.isArray(m) ? ownMaps(m) : []))
       .catch(() => setMaps([]));
-  }, [target, version]);
+  }, [target, version, mapsVersion]);
 
   const queue = useQueuedSave<Settings>();
   /** Sends one change; the reply is the new state. */
@@ -206,7 +213,7 @@ export function ServerExtras({ target }: { target: string }) {
       )}
       {/* its parts down the left, in three groups (inside a server's page: under its Rotation & extras) */}
       <SideNav className="extras-nav" viewClassName="stack narrow" label={tr("serverExtras:serverExtras.rotationAndChatSections")} current={tab} onPick={(id) => void setTab(id as ExtrasTab)} groups={EXTRAS_GROUPS()}>
-      {tab === "rotation" && <Rotation key={`rot-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} onDirty={markDirty} />}
+      {tab === "rotation" && <Rotation key={`rot-${target}`} d={d} maps={maps} send={send} saveSettings={saveSettings} onDirty={markDirty} server={target !== "local" && !isSharedId(target) && ON_THIS_COMPUTER ? target : null} onMapsChanged={mapsChanged} />}
       {tab === "chat" && <Messages key={`ads-${target}-${version}`} d={d} saveSettings={saveSettings} onShared={() => setVersion((v) => v + 1)} onDirty={markDirty} />}
       {tab === "commands" && <ChatWords key={`cw-${target}`} onDirty={markDirty} />}
       {tab === "kickers" && <Kickers d={d} saveSettings={saveSettings} />}
@@ -234,7 +241,9 @@ function useReportDirty(dirty: boolean, onDirty: (v: boolean) => void) {
 // automatically (gamemodes.amxx's gm_modes_rotation), not the main rotation
 const OWN_MAP_MODES = new Set(["kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "deathrace", "fun", "race", "jailbreak", "zombie", "zp5", "ze", "hns", "paintball"]);
 
-function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings; onDirty: (v: boolean) => void }) {
+/** `server`: a server whose maps can come from your game (the computer's window only). */
+function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged }: { d: Data; maps: MapInfo[]; send: (p: string, b: unknown, done?: string) => Promise<boolean>; saveSettings: SaveSettings; onDirty: (v: boolean) => void; server: string | null; onMapsChanged: () => void }) {
+  const qc = useQueryClient();
   const ask = useConfirm();
   const { run, busy } = useActions();
   // opens on the mode being played when it has its own list (that's the one in use), else the main rotation
@@ -288,7 +297,11 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
   const rotKey = (what: string) => xk(`rotation:${scope || "main"}:${what}`);
   const rotBusy = busy(rotKey("save")) || busy(rotKey("drop"));
   const save = () => run(rotKey("save"), async () => {
-    if (await send("/api/extras/rotation", { mode: scope, maps: list }, tr("serverExtras:rotation.rotationSavedItCountsFrom"))) setDraft(null);
+    if (await send("/api/extras/rotation", { mode: scope, maps: list }, tr("serverExtras:rotation.rotationSavedItCountsFrom"))) {
+      setDraft(null);
+      // (a server on this computer may be getting the rotation's maps from your game now)
+      if (server) void qc.invalidateQueries({ queryKey: ["setupJob"] });
+    }
   }, (scope ? tr("serverExtras:rotation.savingMode", { mode: modeName(scope) }) : tr("serverExtras:rotation.saving")));
   const dropOwn = async () => {
     const back = OWN_MAP_MODES.has(scope) ? tr("serverExtras:rotation.theMapsMadeForIt") : tr("serverExtras:rotation.theMainRotation");
@@ -298,6 +311,15 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
     }, tr("serverExtras:rotation.removingSOwnRotation", { modeName: modeName(scope) }));
   };
   const missing = list.filter((m) => maps.length > 0 && !installed.has(m.toLowerCase()));
+  // the list a mode comes with (configs/gamemodes/maps/<mode>.txt): the one it plays without its own
+  const builtInQ = useQuery({
+    queryKey: ["modeMaps", server, scope],
+    queryFn: () => getJson<string[]>(`/api/modes/${encodeURIComponent(scope)}/maps`).then((l) => (Array.isArray(l) ? l : [])),
+    enabled: !!server && !!scope && !own,
+    staleTime: 60000,
+  });
+  // the rotation in use, as saved (a draft isn't on the server yet)
+  const inUse = scope ? own ?? builtInQ.data ?? [] : d.rotation.main;
 
   return (
     <section>
@@ -431,6 +453,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty }: { d: Data; maps: Map
             </p>
           </>
         )}
+        {server && <RotationMaps key={scope || "main"} server={server} maps={inUse} installed={installed} onChanged={onMapsChanged} />}
       </div>
       <div className="settings">
         <Toggle
