@@ -232,7 +232,7 @@ test("old ids still open: Career settings › Co-op, Your role, Locker room memo
   const { errors } = await visit(page, fixture("more-full"), "coop-rules");
   // (the co-op rules are Friends & co-op now, under Team)
   await expect(page.locator(".career").first()).toHaveAttribute("data-tab", "coop");
-  await expect(page.locator(".coop-part-friends h2")).toHaveText("Friends & co-op");
+  await expect(page.locator(".coop-page h2")).toHaveText("Friends & co-op");
   await expect(page.locator(".career-menu-item[data-open]")).toContainText("Team");
   await careerTab(page, "team#role");
   await expect(page.locator("#cs-role [data-role-line]")).toBeInViewport();

@@ -410,7 +410,7 @@ export default function Career() {
       {shown === "why" && <WhyLost view={view} setView={setOpenView} openTab={setTab} />}
       {/* (friends, invites and how co-op nights run: one page; CAREER-IA P-07) */}
       {shown === "coop" && (
-        <div className="wk-page coop-part-friends">
+        <div className="wk-page coop-page">
           <section className="wk-hdr"><div><h2>{t("menu.friendsCoop")}</h2><p className="wk-dim">{t("menu.friendsCoopSub")}</p></div></section>
           <CoopHost view={view} setView={setOpenView} openTab={setTab} />
         </div>

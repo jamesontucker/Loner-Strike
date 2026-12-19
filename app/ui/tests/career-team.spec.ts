@@ -112,7 +112,8 @@ test("team: the five on the stage, their plates, the lines between them, the ben
   await expect(page.locator(".team-bench")).toContainText("Ethan007");
   await expect(page.locator(".team-lfc .team-pers")).toHaveCount(5);
   await expect(page.locator(".team-sheet")).toContainText("Click someone to see them. To change the five, use Swap… on their card or drag one onto another.");
-  await expect(page.getByRole("heading", { name: "Your role" })).toBeVisible();
+  // (Your role: one line under the stage, the panel behind Change...; CAREER-IA M6)
+  await expect(page.locator("#cs-role [data-role-line]")).toContainText("Your role");
   await drawn(page);
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "stage");

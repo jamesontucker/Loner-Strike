@@ -1124,11 +1124,18 @@ test("Rival skill: picked at the start, changed later in Career settings", async
   await shot(page, "rivals-league");
 });
 
+/** Team's Your role: one line now (CAREER-IA M6), the panel opening in place under Change... */
+async function rolePanel(page: import("@playwright/test").Page) {
+  const line = page.locator("#cs-role [data-role-line]");
+  if (!(await line.getAttribute("class"))?.includes("open")) await line.getByRole("button", { name: "Change..." }).click();
+  return line;
+}
+
 test("your role: who calls and your spot, the calls on the result, the coach watches", async ({ page }) => {
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle });
   await tab(page, "Team").click();
-  const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
+  const panel = await rolePanel(page);
   await expect(panel.getByRole("combobox", { name: "Who calls" })).toHaveValue("celery");
   await expect(panel.getByRole("combobox", { name: "Starting position" })).toHaveValue("awp");
   await expect(panel).toContainText("Celery calls.");
@@ -1141,6 +1148,7 @@ test("your role: who calls and your spot, the calls on the result, the coach wat
   await expect(page.locator(".career-hero")).toContainText("2 suggestions, 1 taken.");
   await expect(page.locator(".career-hero")).toContainText("You overruled him once.");
   await tab(page, "Team").click();
+  await rolePanel(page);
   await panel.getByRole("radio", { name: /^Coach/ }).click();
   await expect.poll(() => c.posts.length).toBe(2);
   expect(c.posts[1]).toEqual(["/api/career/c-20430-1/role", { kind: "coach" }]);
@@ -1153,7 +1161,7 @@ test("your role: the plan trail's switch, on by default in Career (off elsewhere
   const c = career(VIEWS(), "role");
   await open(page, { section: "career", handle: c.handle, posts });
   await tab(page, "Team").click();
-  const panel = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) });
+  const panel = await rolePanel(page);
   const trail = panel.getByRole("group", { name: "Plan trail" });
   await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");
   await shot(page, "role-trail");
@@ -1171,7 +1179,7 @@ test("your role: someone's own choice of the plan trail (saved Off) wins over Ca
   const handle = (path: string, post: boolean, body: unknown) => (path === "/api/app/saved-settings" && !post ? off : c.handle(path, post, body));
   await open(page, { section: "career", handle });
   await tab(page, "Team").click();
-  const trail = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) }).getByRole("group", { name: "Plan trail" });
+  const trail = (await rolePanel(page)).getByRole("group", { name: "Plan trail" });
   await expect(trail.getByRole("button", { name: "Off" })).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -1180,7 +1188,7 @@ test("the plan trail's switch: a save that fails says so and stays as it was (R-
   const handle = (path: string, post: boolean, body: unknown) => (path === "/api/app/saved-settings" && post ? { ok: false, error: "Couldn't save the setting (the disk is full)." } : c.handle(path, post, body));
   await open(page, { section: "career", handle });
   await tab(page, "Team").click();
-  const trail = page.locator("section").filter({ has: page.getByRole("heading", { name: "Your role" }) }).getByRole("group", { name: "Plan trail" });
+  const trail = (await rolePanel(page)).getByRole("group", { name: "Plan trail" });
   await trail.getByRole("button", { name: "Off" }).click();
   await expect(page.getByText("Couldn't save the setting (the disk is full).")).toBeVisible();
   await expect(trail.getByRole("button", { name: "On" })).toHaveAttribute("aria-pressed", "true");

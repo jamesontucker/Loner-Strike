@@ -119,7 +119,7 @@ test("the site's nav: roster cards, matches to the result, demos to Replay, foru
   await site.locator('tr[data-night="w2"] button').click();
   await expect(page.locator(".ls-browser-sheet .career-hero")).toBeVisible();
   await expect(page.locator(".ls-browser")).toHaveAttribute("data-page", "m-site");
-  await page.locator(".ls-browser-sheet").getByRole("button", { name: /Back to the Browser/ }).click();
+  await page.locator(".ls-browser-sheet").getByRole("button", { name: /Back to the page/ }).click();
   // join us: Scouting (no tryouts open)
   await site.locator('[data-nav="join"]').click();
   await expect(page.locator(".ls-browser-sheet .sc-hdr")).toBeVisible();
