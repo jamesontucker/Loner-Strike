@@ -3,6 +3,11 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## session-fixes-120 70fe5a24d -> 00f108290 (second install; clean). Brain **ls-120r9 240b01ec** = ls-120r8 05ac64d7 + ls-120r8-session 14f52527 (same
+tree as 14f52527; Utility and ze-chase to follow). Windows build F:\ls-dev\r9brain\grgnr9.cmd (guarded); Linux r9 .so: bench, via the coordinator.
+Practice check: Executes from a map load with bot_quota 31 in the saved settings (global.cfg, put back after) and bot_join_after_player 0 from the
+server's start (sf.cfg): records bot_quota / mp_round_infinite / mp_roundtime after the 4 s reapply (want the drill's own count, normal rounds).
+
 ## First / second install split (integration, 2026-12-18 ~23:00): the first install (f14r11's gates, package inst15) is pinned to local branch
 **install-r57 = 71f5ef8d6** (synclf14b.sh f626b2c67 install-r57; the package streams install-r57 too, not HEAD). ui-sidenav-120 4074a049b ->
 293f93b09 on feat14-120 after that pin: second install, its own gate run. Known pre-existing WebKit failure to fix (fails on the untouched tree
