@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## callouts-cat-120 follow-up 669be7fba (gm_botchat: same-letter zones from ls_sites decided by the nav's BombsiteA/B, height included; selftest 1440/0
+on the branch) merged for the second install. The matching brain fix (height-aware LsPublishSites) comes from the util agent for r10/r11.
+
 ## cz-pass-120 8e66abbb0 -> merged clean (second install; its Rust in the second run's full cargo; cz-pass.config.ts/spec; czcareer.cmd runs once slots free).
 **Z-11 in the installer (first and second install):** install-c13-v8.ps1 backs up czero (addons, dlls, settings files), runs Play's setup for czero
 with its installed components (repair: core, nav pack, plugins from this build) and puts the brain in czero\dlls\mp.dll; rollback-c13h puts czero
