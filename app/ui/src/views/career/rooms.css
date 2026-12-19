@@ -289,7 +289,7 @@
 .career .career-irc-chan { display: flex; align-items: center; width: 100%; background: none; box-shadow: none; padding: 6px 8px 6px 18px; font: 14px var(--mono); color: var(--bone); border-radius: 0; }
 .career .career-irc-chan:hover { background: var(--side); }
 .career .career-irc-chan[aria-current] { background: var(--panel); color: #fff; box-shadow: none; }
-.career .career-irc-chan.un { color: #f2b09a; font-weight: 700; }
+.career .career-irc-chan.un { color: #f6c1ae; font-weight: 700; }
 .career .career-irc-bang { margin-left: auto; background: var(--signal); color: var(--signal-ink); padding: 0 6px; font: 700 13px/1.4 var(--text); border-radius: 0; cursor: help; }
 .career .career-irc-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 3px; min-height: 0; min-width: 0; }
 .career .career-irc-topic { display: flex; gap: 10px; align-items: center; background: var(--side); padding: 8px 12px; font-size: 14px; font-weight: 500; border: 0; box-shadow: inset 0 1px 0 rgba(136, 145, 128, .4); min-width: 0; }
@@ -297,7 +297,8 @@
 .career .career-irc-topic span { color: var(--bone-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .career .career-irc-log { background: var(--deep); max-height: none; min-height: 0; overflow: auto; padding: 12px 14px; font: 14px/1.62 var(--mono); display: flex; flex-direction: column; }
 .career .career-irc-log > :first-child { margin-top: auto; }
-.career .career-irc-time { color: #86907b; margin-right: 3px; }
+/* (5.1:1 on the channel; #86907b was 4.3:1, r5 V-023) */
+.career .career-irc-time { color: #939d86; margin-right: 3px; }
 .career .career-irc-line.system { color: #93a783; }
 .career .career-irc-line.you { color: var(--bone); }
 .career .career-irc-who { font-weight: 700; }

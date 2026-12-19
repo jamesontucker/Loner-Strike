@@ -577,6 +577,10 @@ select, .search {
   background: var(--panel-2); box-shadow: var(--raised); transition: inset-inline-start .12s, background .12s;
 }
 .switch[aria-checked="true"]::after { inset-inline-start: 23px; background: var(--signal); }
+/* on: the track fills too, so on and off read at a glance as the Off | On segments do (r5 V-018:
+   a pale square at one end or the other was all there was) */
+.switch[aria-checked="true"] { background: #7a7444; box-shadow: var(--sunken), inset 0 0 0 1px var(--signal); }
+.switch[aria-checked="true"]::after { background: var(--bone); }
 .switch:disabled { opacity: .55; cursor: progress; }
 
 .banner {
@@ -623,7 +627,8 @@ code, pre, .mono, .address, .err-text, .copyable, .load-error p, .console, input
 
 .slider-row { display: grid; grid-template-columns: auto minmax(160px, 320px) 40px 1fr; gap: 14px; align-items: center; margin: 4px 0 6px; }
 .slider-row label { font-weight: 700; }
-.slider-row output { font: 400 24px/1 var(--stencil); color: var(--signal); }
+/* (a number in the body font with even digits: the stencil font's 9 read as a glyph, r5 V-019) */
+.slider-row output { font: 700 22px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--signal); }
 .slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) 56px 1fr; }
 /* no big number: the words beside it say the value (Men and women: "90% men, 10% women") */
 .slider-row.no-out { grid-template-columns: auto minmax(200px, 360px) 1fr; }
@@ -1155,10 +1160,11 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 /* ---- the classic Steam loader: a sunken bar filling with blocks ----------------- */
 .steam-box { background: #4c5844; box-shadow: inset 1px 1px 0 #889180, inset -1px -1px 0 #292e23; padding: 10px 12px 14px; margin-bottom: 14px; flex: none; }
 .steam-box-title { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
-.steam-box-text { color: #b5b49c; font-size: 14px; margin: 0 0 10px; min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (the text and foot: --bone-dim, 5.1:1 on the box; #b5b49c was 3.6:1, r5 V-016) */
+.steam-box-text { color: var(--bone-dim); font-size: 14px; margin: 0 0 10px; min-height: 1.4em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .steam-bar { height: 18px; padding: 3px; background: #3e4637; box-shadow: inset 1px 1px 0 #292e23, inset -1px -1px 0 #889180; display: flex; gap: 3px; overflow: hidden; }
 .steam-bar i { flex: none; width: 7px; height: 100%; background: #c4b550; box-shadow: inset -1px -1px 0 #8c7f33, inset 1px 1px 0 #e3d683; }
-.steam-box-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: #b5b49c; }
+.steam-box-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 13px; color: var(--bone-dim); }
 .steam-box.error .steam-bar i { background: #b0664c; box-shadow: none; }
 
 /* ---- setup: all done --------------------------------------------------------------- */
