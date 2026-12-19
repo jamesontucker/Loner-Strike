@@ -38,16 +38,22 @@ mod lsv;
 
 /// In each game folder
 pub const GAME_DIR: &str = "addons/amxmodx/data/gm_micspam";
-/// The most clips on the soundboard
-pub const MAX_CLIPS: usize = 40;
+/// The most clips on the soundboard: room for a whole HLSS pack (often 50 to 150 clips) and songs. Players
+/// download none of it (it's voice, streamed); a Linux server is sent each clip once (sound clips are tens of KB,
+/// a song about 300 KB)
+pub const MAX_CLIPS: usize = 200;
 /// A song is kept up to this long (gm_botvoice plays a clip of 1000 packets at most: 60 s)
 pub const MUSIC_SECS: f64 = 57.0;
 /// A sound clip plays this long at most (a longer one is music)
 pub const SOUND_SECS: f64 = 12.0;
 /// The biggest file taken
 const MAX_FILE: usize = 48 << 20;
-/// An upload's body (the file in base64, and a little more)
-const MAX_BODY: usize = MAX_FILE / 3 * 4 + (1 << 20);
+/// The biggest pack taken (an archive of clips, as GameBanana's HLDJ / HLSS packs come)
+const MAX_PACK: usize = 160 << 20;
+/// What a pack may unpack to
+const PACK_UNPACKED: u64 = 1 << 30;
+/// An upload's body (a pack in base64, and a little more)
+const MAX_BODY: usize = MAX_PACK / 3 * 4 + (1 << 20);
 /// The voice packets' SteamID (lsv.rs: an account far above any real one); bot voices use 1-9999 of
 /// the pack's, this one is the soundboard's own
 pub const VOICE_ID: u32 = 9990;
@@ -601,6 +607,118 @@ pub fn remove_at(d: &Path, id: &str) -> Result<(), String> {
     Ok(())
 }
 
+// ---- packs: an archive or a folder of clips ---------------------------------------------------------
+
+/// What adding several files did
+#[derive(Debug, Default)]
+pub struct Added {
+    pub clips: Vec<Clip>,
+    /// files that weren't taken, and why (plain words)
+    pub problems: Vec<String>,
+    /// sound files left out because the soundboard was full
+    pub left_out: usize,
+    /// files in it that weren't sounds at all (a readme, a picture)
+    pub not_sounds: usize,
+}
+
+impl Added {
+    fn add(&mut self, d: &Path, name: &str, bytes: &[u8], kind: &str, source: &str) {
+        if self.left_out > 0 || load_at(d).clips.len() >= MAX_CLIPS {
+            self.left_out += 1;
+            return;
+        }
+        match add_at(d, name, bytes, "", kind, source, "") {
+            Ok(c) => self.clips.push(c),
+            Err(e) => self.problems.push(e),
+        }
+    }
+
+    pub fn json(&self) -> Value {
+        let music = self.clips.iter().filter(|c| c.kind == "music").count();
+        json!({
+            "added": self.clips.iter().map(clip_json).collect::<Vec<_>>(),
+            "musicAdded": music,
+            "soundsAdded": self.clips.len() - music,
+            "problems": self.problems,
+            "leftOut": self.left_out,
+            "notSounds": self.not_sounds,
+        })
+    }
+}
+
+/// Every sound file in a folder (and its folders), in order: (its path from the folder, the file)
+fn sound_files(root: &Path) -> (Vec<(String, PathBuf)>, usize) {
+    let mut out = Vec::new();
+    let mut other = 0;
+    for f in crate::archive::walk(root).into_iter().take(5000) {
+        let rel = f.strip_prefix(root).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+        // (macOS's zip leftovers aren't sounds)
+        if rel.split('/').any(|p| p == "__MACOSX" || p.starts_with("._")) {
+            continue;
+        }
+        if crate::tools::soundconv::sound_input(&rel).is_some() {
+            out.push((rel, f));
+        } else {
+            other += 1;
+        }
+    }
+    (out, other)
+}
+
+/// A folder of clips onto the soundboard: each sound file in it (music or a sound by its length)
+pub fn add_folder_at(d: &Path, root: &Path, source: &str) -> Added {
+    let (files, other) = sound_files(root);
+    let mut a = Added { not_sounds: other, ..Default::default() };
+    for (rel, f) in files {
+        match crate::caps::read_file(&f, "sound", MAX_FILE as u64 + 1) {
+            Ok(bytes) => a.add(d, &rel, &bytes, "", source),
+            Err(e) => a.problems.push(format!("{rel}: {e}")),
+        }
+    }
+    a
+}
+
+/// A pack (zip, rar or 7z, as GameBanana's come) onto the soundboard: unpacked to a folder of its own, then
+/// each sound file in it
+pub fn add_pack_at(d: &Path, name: &str, bytes: &[u8]) -> Result<Added, String> {
+    use crate::i18n::Msg;
+    let shown = name.rsplit(['/', '\\']).next().unwrap_or(name).to_string();
+    if bytes.len() > MAX_PACK {
+        return Err(Msg::new("micspam.packTooBig", "{{file}} is bigger than {{mb}} MB. Unpack it and add the folder instead.").arg("file", &shown).arg("mb", &(MAX_PACK >> 20)).en());
+    }
+    std::fs::create_dir_all(d.join("tmp")).map_err(|e| e.to_string())?;
+    let tmp = crate::sys::make_temp_dir(&d.join("tmp"), "pack-").map_err(|e| e.to_string())?;
+    let r = (|| {
+        let ext = crate::archive::ext_of(&shown).to_ascii_lowercase();
+        let file = tmp.join(format!("pack{ext}"));
+        std::fs::write(&file, bytes).map_err(|e| e.to_string())?;
+        let out = tmp.join("in");
+        std::fs::create_dir_all(&out).map_err(|e| e.to_string())?;
+        crate::archive::extract(&file, &out, PACK_UNPACKED).map_err(|why| Msg::new("micspam.packUnreadable", "{{file}} couldn't be unpacked ({{reason}}).").arg("file", &shown).arg("reason", &why).en())?;
+        crate::archive::strip_links(&out);
+        let a = add_folder_at(d, &out, "yours");
+        if a.clips.is_empty() && a.problems.is_empty() && a.left_out == 0 {
+            return Err(Msg::new("micspam.packEmpty", "{{file}} has no sound files in it (MP3, WAV, Ogg or FLAC).").arg("file", &shown).en());
+        }
+        Ok(a)
+    })();
+    let _ = std::fs::remove_dir_all(&tmp);
+    r
+}
+
+/// A file a person added: a pack (an archive) or one clip
+pub fn add_any_at(d: &Path, name: &str, bytes: &[u8], kind: &str) -> Result<Added, String> {
+    if crate::archive::is_archive(name) {
+        return add_pack_at(d, name, bytes);
+    }
+    let mut a = Added::default();
+    if load_at(d).clips.len() >= MAX_CLIPS {
+        return Err(crate::i18n::Msg::new("micspam.full", "The soundboard has {{max}} clips already. Remove one first.").arg("max", &MAX_CLIPS).en());
+    }
+    a.clips.push(add_at(d, name, bytes, "", kind, "yours", "")?);
+    Ok(a)
+}
+
 // ---- tracks on the Sounds page ------------------------------------------------------------------
 
 /// The Quake sounds' files (miscstats), when the game has them
@@ -905,8 +1023,7 @@ async fn api_add(State(st): State<Shared>, headers: HeaderMap, on: Computer, pho
         use base64::Engine;
         let raw = req.data.split_once(";base64,").map(|x| x.1).unwrap_or(&req.data);
         let bytes = base64::engine::general_purpose::STANDARD.decode(raw.trim()).map_err(|_| crate::i18n::Msg::new("micspam.badUpload", "The file didn't arrive whole. Try again.").en())?;
-        let c = add_at(&dir(), &req.name, &bytes, "", &req.kind, "yours", "")?;
-        Ok(json!({"clip": clip_json(&c)}))
+        Ok(add_any_at(&dir(), &req.name, &bytes, &req.kind)?.json())
     })
     .await
 }
@@ -997,7 +1114,7 @@ async fn api_pick(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
     }
     let Some(app) = st.app.get().cloned() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("sounds.noWindow", "No window.").en()}))) };
     let picked = tokio::task::spawn_blocking(move || {
-        app.dialog().file().set_title("Add to the soundboard").add_filter("Sound (mp3, wav, ogg, flac)", &["mp3", "wav", "ogg", "oga", "flac", "MP3", "WAV", "OGG", "FLAC"]).blocking_pick_files()
+        app.dialog().file().set_title("Add to the soundboard").add_filter("Sounds and sound packs (mp3, wav, ogg, flac, zip, rar, 7z)", &["mp3", "wav", "ogg", "oga", "flac", "zip", "rar", "7z", "MP3", "WAV", "OGG", "FLAC", "ZIP", "RAR", "7Z"]).blocking_pick_files()
     })
     .await
     .ok()
@@ -1005,16 +1122,72 @@ async fn api_pick(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<
     let Some(picked) = picked else { return (StatusCode::OK, Json(json!({"cancelled": true}))) };
     let files: Vec<PathBuf> = picked.into_iter().filter_map(|p| p.into_path().ok()).take(MAX_CLIPS).collect();
     change(st, move |_| {
-        let (mut added, mut problems) = (Vec::new(), Vec::new());
+        let d = dir();
+        let mut all = Added::default();
         for f in files {
             let file = f.to_string_lossy().to_string();
-            let r = crate::caps::read_file(&f, "sound", MAX_FILE as u64 + 1).and_then(|bytes| add_at(&dir(), &file, &bytes, "", &req.kind, "yours", ""));
-            match r {
-                Ok(c) => added.push(clip_json(&c)),
-                Err(e) => problems.push(e),
+            let max = if crate::archive::is_archive(&file) { MAX_PACK } else { MAX_FILE } as u64 + 1;
+            match crate::caps::read_file(&f, "sound", max).and_then(|bytes| add_any_at(&d, &file, &bytes, &req.kind)) {
+                Ok(a) => {
+                    all.clips.extend(a.clips);
+                    all.problems.extend(a.problems);
+                    all.left_out += a.left_out;
+                    all.not_sounds += a.not_sounds;
+                }
+                Err(e) => all.problems.push(e),
             }
         }
-        Ok(json!({"added": added, "problems": problems}))
+        Ok(all.json())
+    })
+    .await
+}
+
+/// The app window only: the system's folder picker, then every sound file in that folder (an unpacked pack)
+async fn api_pick_folder(State(st): State<Shared>, headers: HeaderMap) -> Answer {
+    use tauri_plugin_dialog::DialogExt;
+    if !from_panel(&headers) {
+        return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"})));
+    }
+    let Some(app) = st.app.get().cloned() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("sounds.noWindow", "No window.").en()}))) };
+    let picked = tokio::task::spawn_blocking(move || app.dialog().file().set_title("Add a folder of sounds to the soundboard").blocking_pick_folder()).await.ok().flatten();
+    let Some(folder) = picked.and_then(|p| p.into_path().ok()) else { return (StatusCode::OK, Json(json!({"cancelled": true}))) };
+    change(st, move |_| {
+        let a = add_folder_at(&dir(), &folder, "yours");
+        if a.clips.is_empty() && a.problems.is_empty() && a.left_out == 0 {
+            return Err(crate::i18n::Msg::new("micspam.folderEmpty", "That folder has no sound files in it (MP3, WAV, Ogg or FLAC).").en());
+        }
+        Ok(a.json())
+    })
+    .await
+}
+
+/// Every Sounds page track not on the soundboard yet, at once (the packs installed there, your round-end music,
+/// the Quake sounds)
+async fn api_add_sounds(State(st): State<Shared>, headers: HeaderMap, on: Computer, phone: Phone) -> Answer {
+    if let Some(no) = refused(&headers, &on, &phone) {
+        return no;
+    }
+    change(st, move |st| {
+        let d = dir();
+        let mut games: Vec<std::sync::Arc<crate::game::Game>> = st.game().into_iter().chain(st.local_game()).filter(|g| g.remote.is_none()).collect();
+        games.dedup_by(|a, b| a.dir == b.dir);
+        let mut a = Added::default();
+        for g in games {
+            for (rel, _, _) in sounds_tracks(&g.dir) {
+                if load_at(&d).clips.iter().any(|c| c.from == rel) {
+                    continue;
+                }
+                if load_at(&d).clips.len() >= MAX_CLIPS {
+                    a.left_out += 1;
+                    continue;
+                }
+                match sounds_file(&g.dir, &rel).and_then(|bytes| add_at(&d, &rel, &bytes, "", "", "sounds", &rel)) {
+                    Ok(c) => a.clips.push(c),
+                    Err(e) => a.problems.push(e),
+                }
+            }
+        }
+        Ok(a.json())
     })
     .await
 }
@@ -1024,13 +1197,14 @@ pub fn routes() -> Router<Shared> {
         .route("/api/micspam", get(api_list))
         .route("/api/micspam/add", post(api_add).layer(DefaultBodyLimit::max(MAX_BODY)))
         .route("/api/micspam/add-sound", post(api_add_sound))
+        .route("/api/micspam/add-sounds", post(api_add_sounds))
         .route("/api/micspam/set", post(api_set))
         .route("/api/micspam/remove", post(api_remove))
         .route("/api/micspam/sample/:id", get(api_sample))
 }
 
 pub fn local_routes() -> Router<Shared> {
-    Router::new().route("/api/micspam/pick", post(api_pick))
+    Router::new().route("/api/micspam/pick", post(api_pick)).route("/api/micspam/pick-folder", post(api_pick_folder))
 }
 
 #[cfg(test)]
@@ -1219,6 +1393,54 @@ mod tests {
             let peak = back.iter().fold(0f32, |m, v| m.max(v.abs()));
             println!("BENCH level {} {:.1} s: {:.1} dB, peak {:.2}", e.file_name().to_string_lossy(), back.len() as f32 / RATE as f32, loudness(&back, RATE).unwrap_or(-99.0), peak);
         }
+    }
+
+    #[test]
+    fn a_pack_becomes_clips_music_or_sound_by_length() {
+        use std::io::Write;
+        let d = temp("micspam-pack-");
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let opt = zip::write::SimpleFileOptions::default();
+        for (name, secs) in [("HLSS pack/headshot.wav", 1.5f32), ("HLSS pack/songs/My Song.wav", 15.0)] {
+            zip.start_file(name, opt).unwrap();
+            zip.write_all(&crate::tools::soundconv::write_wav(&[tone_at(secs, 0.3, 440.0, 22050)], 22050, 16, None)).unwrap();
+        }
+        zip.start_file("HLSS pack/readme.txt", opt).unwrap();
+        zip.write_all(b"binds: bind f9 ...").unwrap();
+        zip.start_file("__MACOSX/HLSS pack/._headshot.wav", opt).unwrap();
+        zip.write_all(b"junk").unwrap();
+        let bytes = zip.finish().unwrap().into_inner();
+        let a = add_any_at(&d, "C:\\Downloads\\hlss_pack.zip", &bytes, "").unwrap();
+        let mut got: Vec<(String, String)> = a.clips.iter().map(|c| (c.name.clone(), c.kind.clone())).collect();
+        got.sort();
+        assert_eq!(got, [("My Song".to_string(), "music".to_string()), ("headshot".to_string(), "sound".to_string())]);
+        assert_eq!((a.not_sounds, a.left_out, a.problems.len()), (1, 0, 0));
+        assert_eq!(a.json()["musicAdded"], 1);
+        assert!(!d.join("tmp").read_dir().map(|mut r| r.next().is_some()).unwrap_or(false), "unpacked files tidied away");
+        // a pack with no sounds says so; a folder works the same
+        let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        z.start_file("readme.txt", opt).unwrap();
+        z.write_all(b"x").unwrap();
+        assert!(add_any_at(&d, "empty.zip", &z.finish().unwrap().into_inner(), "").unwrap_err().contains("no sound files"));
+        let folder = d.join("folder");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("boom.wav"), crate::tools::soundconv::write_wav(&[tone_at(1.0, 0.3, 300.0, 22050)], 22050, 16, None)).unwrap();
+        assert_eq!(add_folder_at(&d, &folder, "yours").clips.len(), 1);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn a_full_soundboard_leaves_the_rest_of_a_pack_out() {
+        let d = temp("micspam-full-");
+        let clip = |i: usize| Clip { id: format!("u{i:010x}"), name: format!("c{i}"), kind: "sound".into(), secs: 1.0, on: true, source: "yours".into(), from: String::new(), level_db: 0.0, gain_db: 0.0, added: 0 };
+        save_at(&d, &Board { clips: (0..MAX_CLIPS - 1).map(clip).collect(), made: true }).unwrap();
+        let wav = crate::tools::soundconv::write_wav(&[tone_at(1.0, 0.3, 300.0, 22050)], 22050, 16, None);
+        let mut a = Added::default();
+        for i in 0..3 {
+            a.add(&d, &format!("s{i}.wav"), &wav, "", "yours");
+        }
+        assert_eq!((a.clips.len(), a.left_out), (1, 2));
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

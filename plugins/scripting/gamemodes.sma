@@ -143,7 +143,9 @@ new const SETTINGS[][SettingData] =
 	// (gm_botvoice: the share of bot chat lines said on the voice chat instead of typed; a slider in the app)
 	{ "gm_botvoice_talk",   "Talk vs type",     "0 25 40 60 80 100",        "Always type|Mostly type|Some talk|Like a pub|Mostly talk|Always talk", CAT_BOT, SC_GLOBAL, "" },
 	// (gm_botvoice: bots who play music or spam sound clips on the mic, HLDJ / HLSS style; the soundboard is the app's)
-	{ "gm_micspam",         "Mic spammers",     "0 1 2 3",                  "Off|Rare|Normal|Lots",                CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_micspam",         "Mic spammers",     "0 1",                      "Off On",                              CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_micspam_bots",    "How many bots",    "1 2 3",                    "Rare|Some|Lots",                      CAT_BOT,    SC_GLOBAL, "" },
+	{ "gm_micspam_rate",    "How often they play", "1 2 3",                 "Now and then|Often|Constantly",       CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_micspam_music",   "Music on the mic", "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_micspam_sounds",  "Sound spam",       "1 0",                      "On Off",                              CAT_BOT,    SC_GLOBAL, "" },
 	{ "gm_botchat_stop",    "Bots stop to type", "1 0",                     "On Off",                              CAT_BOT,    SC_GLOBAL, "" },

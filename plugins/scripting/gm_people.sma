@@ -22,6 +22,8 @@
 	                                   about the other one: praise, thanks, greet, joke, saved,
 	                                   insult, accuse (gm_botchat calls it from what people say)
 	  people_voice(name[], out[], len)  the voice a [people] line picked (voice=; Named bots' Voice)
+	  people_micspam(name[])           a [people] line's mic spam (micspam=never|music|sound; Named bots' Mic spam):
+	                                   0 never, 1 music, 2 sound clips, -1 by personality (gm_botvoice)
 	  people_moments / people_moment_pick / people_moment / people_nickname / people_memory_text:
 	      moments and nicknames, what a bot remembers of a person from other days (docs/bot-people.md,
 	      "Moments and nicknames"; gm_memory 0 turns them off)
@@ -158,6 +160,8 @@ new g_FixUtil[MAX_FIXED]
 // a voice from the bot voice pack, picked for them (voice=<id>, Named bots' Voice; "" none): gm_botvoice asks
 // for it (people_voice) and keeps it as a card's voice
 new g_FixVoice[MAX_FIXED][24]
+// micspam=never|music|sound: -1 by personality (gm_botvoice: people_micspam)
+new g_FixSpam[MAX_FIXED]
 // the [people] entry each player's person came from (-1 none)
 new g_FixOf[33] = { -1, ... }
 // whether each player's person came from [people]
@@ -426,6 +430,7 @@ public plugin_natives()
 	register_native("people_alias", "n_alias")
 	register_native("people_name", "n_name")
 	register_native("people_voice", "n_voice")
+	register_native("people_micspam", "n_micspam")
 	register_native("people_mood", "n_mood")
 	register_native("people_is_friend", "n_is_friend")
 	register_native("people_friend_kind", "n_friend_kind")
@@ -582,6 +587,7 @@ read_fixed(const line[])
 	g_FixAim[f] = g_FixReflex[f] = g_FixAggr[f] = g_FixTeam[f] = g_FixUtil[f] = -1
 	g_FixSex[f] = -1
 	g_FixVoice[f][0] = 0
+	g_FixSpam[f] = -1
 	new tok[32], p
 	while (next_word(fixed, p, tok, charsmax(tok)))
 	{
@@ -596,6 +602,12 @@ read_fixed(const line[])
 		if (equal(tok, "voice=", 6))
 		{
 			copy(g_FixVoice[f], charsmax(g_FixVoice[]), tok[6])
+			continue
+		}
+		// micspam=never|music|sound: whether they spam the mic, over who they are (gm_botvoice). Not a trait
+		if (equal(tok, "micspam=", 8))
+		{
+			g_FixSpam[f] = equali(tok[8], "never") ? 0 : equali(tok[8], "music") ? 1 : equali(tok[8], "sound") ? 2 : -1
 			continue
 		}
 		if (equal(tok, "aggression=", 11))
@@ -2226,6 +2238,17 @@ public n_voice(plugin, params)
 	}
 	set_string(2, g_FixVoice[f], get_param(3))
 	return 1
+}
+
+// people_micspam(const name[]): a [people] line's mic spam for that name (micspam=; Named bots' Mic spam):
+// 0 never, 1 music, 2 sound clips, -1 by personality (no line, or none on it)
+public n_micspam(plugin, params)
+{
+	new name[40], bare[32]
+	get_string(1, name, charsmax(name))
+	bare_name(name, bare, charsmax(bare))
+	new f = bare[0] ? fixed_index(bare) : -1
+	return f < 0 ? -1 : g_FixSpam[f]
 }
 
 // people_alias(id, name[]): who this bot really is while it goes by another name (a newcomer

@@ -71,13 +71,13 @@ async function shot(page: Page, name: string) {
 // every tab of today's page, by section (the "where each tab went" table)
 const PLACED: [string, string[]][] = [
   ["Overview", ["Overview", "Health", "Who can join"]],
-  ["Game", ["Modes", "Rotation & extras", "Rules", "Bots", "AI & voice", "Effects", "Add-ons"]],
+  ["Game", ["Modes", "Rotation & extras", "Rules", "Bots", "Mic spammers", "AI & voice", "Effects", "Add-ons"]],
   ["Players", ["Players", "Moderation", "Admins", "Stats", "Welcome page"]],
   ["Library", ["Maps", "Mods", "Skins & models", "Sounds", "Get maps & more", "Community content"]],
   ["Advanced", ["Spectators & demos", "Shared control", "Website, downloads & Discord"]],
 ];
 
-test("a server's page: five sections, each a heading with its tabs as items; all 24 of today's tabs are there and open", async ({ page }) => {
+test("a server's page: five sections, each a heading with its tabs as items; all 25 of today's tabs are there and open", async ({ page }) => {
   const { errors } = await app(page);
   // (the Linux server has every tab, Website, downloads & Discord included)
   await openServer(page, "Surf EU");
@@ -96,7 +96,7 @@ test("a server's page: five sections, each a heading with its tabs as items; all
       n++;
     }
   }
-  expect(n).toBe(24);
+  expect(n).toBe(25);
   expect(errors).toEqual([]);
 });
 

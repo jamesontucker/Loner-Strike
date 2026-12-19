@@ -664,7 +664,13 @@
       "average": "Average",
       "good": "Good",
       "pro": "Pro"
-    }
+    },
+    "micspam": "Mic spam",
+    "micspamInfo": "Whether this bot plays music or spams sound clips on the mic (Bots › Mic spammers). By personality: the chatty, goofy and young ones might, the rest hardly ever. Never, Music or Sound clips: always that, whoever they are. Nobody plays while Mic spammers is off.",
+    "micspamAuto": "By personality",
+    "micspamNever": "Never",
+    "micspamMusic": "Music",
+    "micspamSound": "Sound clips"
   },
   "tabHobbies": "Hobbies",
   "hobbies": {

@@ -105,7 +105,7 @@ The full list:
 - In classic games, bots hear the steps players really hear: running jumps, landings, ladders and running right after a shot too. Walking and crouching stay silent.
 - Bot settings in sections, with an ⓘ that explains each choice.
 - Bot sprays: add your own pictures on the Bots page (Habits & quirks) and bots spray them on walls, each bot its own, like players did. Until you add some, bots spray the Loner-Strike logo. <!-- confirm after bench -->
-- Mic spammers: now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told ("stop the music", a votekick), other bots react, and the scoreboard mute works on them. Bots > AI & voice: how many (off, rare, normal, lots), music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files, or tracks from the Sounds page. <!-- confirm after bench -->
+- Mic spammers (off unless you turn them on): now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told ("stop the music", a votekick), other bots react, and the scoreboard mute works on them. Bots > Mic spammers: how many bots and how often they play, music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files or a whole sound pack (zip, rar, 7z or a folder), or the Sounds page's packs in one click. Bot people: set a named bot to Never, Music or Sound clips. <!-- confirm after bench -->
 - Condition Zero has its own hostages again: they follow closely, crouch and flee from gunfire, and talk. Rules > Hostage AI switches back to the classic 1.6 hostages. <!-- confirm after bench -->
 
 ### Base Builder

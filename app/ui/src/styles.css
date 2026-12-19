@@ -2116,6 +2116,11 @@ h2.server-title, h2.map-title { white-space: normal; overflow-wrap: anywhere; }
 .talk-block > h3 + .small-note { margin: 2px 0 8px; }
 .talk-loading { min-height: 330px; }
 .talk-loading.ai { min-height: 230px; }
+/* Mic spammers' page (MicSpam.tsx): how it works, the line the settings come to, the settings, the soundboard */
+.ms-page > .ms-title { margin: 0 0 4px; font-size: 17px; }
+.ms-page > .ms-how { margin: 0 0 8px; max-width: 78ch; color: var(--bone-dim); }
+.ms-page > .ms-summary { margin: 0 0 4px; padding: 8px 12px; background: var(--bg); box-shadow: var(--sunken); border-radius: 2px; color: var(--signal); font-weight: 600; }
+.ms-page > .settings-group { margin-top: 12px; }
 /* Mic spammers' soundboard (MicSpam.tsx): a list of clips, files dropped on it */
 .ms-board { margin-top: 12px; position: relative; }
 .ms-board.hot { box-shadow: var(--raised), inset 0 0 0 2px var(--signal); }
