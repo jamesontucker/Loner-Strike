@@ -3,6 +3,10 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## Queued for install 4: overlay-audit-120 **34c9de30e** (off feat14): overlay key on joined and co-op servers (a secret console line), Join launches
+like Play, focus back before hide, Esc / Alt+F4 / click / Alt-Tab close it, stale F9 requests dropped, the F9 hint for new players, both security fixes
+(the join game allowlist, the per-install secret). cargo overlay::/servers::/control:: 88/0, tsc clean, gm_extras compiles, career-overlay.spec 8/8
+Chromium + WebKit (tests/overlay.config.ts). Still to do (coordinator): a real Windows run (fullscreen/borderless/windowed) on testbench_win.
 ## Queued for install 4: rehlds-ls11-120 **1b8ed12f3** (on feat14 b2ffc09ef): foundation.rs REHLDS -> 3.15.0.896-ls11 (GitHub release zip
 + dl.lonerstrike.com, sha256 9ba40c48...fd2 checked on both; ls10 stays on the mirror), new LINUX_FOUNDATIONS entry 741d8ce29ba40c4829745559, the
 c7-c10 ls10 entry kept for put-backs. Its gates: the_current_linux_foundation_is_known and the ignored pinned_rehlds_downloads_with_both_engines.
