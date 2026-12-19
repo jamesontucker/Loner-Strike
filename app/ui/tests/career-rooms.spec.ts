@@ -274,7 +274,7 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   await shot(page, "new-how-it-plays");
   // Rival skill moves the range
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Steep/ }).click();
-  await expect(sum).toContainText("Steep, 52–68 rising");
+  await expect(sum).toContainText("Steep, 54–70 rising");
   await expect(page.locator(".rooms-rc svg")).toHaveAttribute("aria-label", /Invite, 2007/);
   await page.getByRole("radiogroup", { name: "Rival skill" }).getByRole("radio", { name: /^Normal/ }).click();
   // positions as cards, who calls (step 2: You)

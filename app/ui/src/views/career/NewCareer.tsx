@@ -245,7 +245,9 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
   // strength the list shows (C-021 did this for Career settings; K-23, K-42); else the chart's typical league
   const tierOf = (o: TakeOption) => ("tierName" in o ? String((o as { tierName: string }).tierName) : "");
   const rivalsNow = mode === "take" && sel ? clans.filter((o) => o.id !== sel.id && tierOf(o) === tierOf(sel) && o.strength > 0).map((o) => Math.round(o.strength)) : [];
-  const rivalRange = rivalsNow.length ? { lo: Math.min(...rivalsNow), hi: Math.max(...rivalsNow) } : { lo: curve[0].lo, hi: curve[0].hi };
+  // (the world's clans as the list shows them, moved as the Rival skill setting moves them at the start: curve.rs)
+  const shift = curve[0].lo - rivalCurve("normal", startYear)[0].lo;
+  const rivalRange = rivalsNow.length ? { lo: Math.min(...rivalsNow) + shift, hi: Math.max(...rivalsNow) + shift } : { lo: curve[0].lo, hi: curve[0].hi };
   const pastSeasons = Math.max(0, startYear - 2003) * choices.seasonsPerYear;
   const name = mode === "take" ? sel?.name ?? t("rooms.newc.yourClan") : mode === "build" ? own.name.trim() || t("rooms.newc.yourClan") : t("rooms.newc.yourClan");
   const nightList = WEEK.filter((d) => nights.includes(d)).map((d) => weekday(d)).join(t("rooms.newc.and")) || t("rooms.newc.noNights");
