@@ -168,7 +168,7 @@ function careerFake(posts: [string, unknown][]) {
   };
 }
 
-test("Career: stats save for a spreadsheet from the League and Team pages", async ({ page }) => {
+test("Career: stats save for a spreadsheet from the League page (the Team page has none: Career IA, the stats file is League's)", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("ls.career.inside", "1"));
   const posts: [string, unknown][] = [];
   const { errors } = await open(page, { section: "career", handle: careerFake(posts) });
@@ -188,9 +188,7 @@ test("Career: stats save for a spreadsheet from the League and Team pages", asyn
   await page.evaluate(() => document.querySelector(".career-stats-export")?.scrollIntoView({ block: "center" }));
   await shots(page, "career-league-stats", ".career-stats-export");
   await careerNav(page, "Team").click();
-  await expect(page.getByRole("region", { name: "Your stats" })).toBeVisible();
-  await page.evaluate(() => document.querySelector(".career-stats-export")?.scrollIntoView({ block: "center" }));
-  await shots(page, "career-team-stats", ".career-stats-export");
+  await expect(page.getByRole("region", { name: "Your stats" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

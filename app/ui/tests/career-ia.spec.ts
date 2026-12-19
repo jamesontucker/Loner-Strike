@@ -156,6 +156,8 @@ test("F-10: a New note the first time a system shows up, put away with Got it; H
 });
 
 test("League option A: a slim hero, the season strip, then the table beside the map", async ({ page }) => {
+  // (the wide layout at 1440x900 first, whatever the project's window: at 1024 with the side nav the page is narrow already)
+  await page.setViewportSize({ width: 1440, height: 900 });
   const { errors } = await visit(page, fixture("more-full"), "league");
   const hero = page.locator(".lg-stage");
   await expect(hero).toBeVisible();
