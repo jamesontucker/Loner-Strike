@@ -3,6 +3,9 @@
 Local only: never push test-120, sec-120 or the brain branches. Release is squash-merged later.
 Version shipping as 2.0.0 (do not rename branches/builds yet).
 
+## zp-flame-120 8a45c8ad9 (issue #8) merged for the second install; its cargo test every_mode_resource_reaches_a_clean_game runs in that run's full cargo
+(it finds the PC's %LOCALAPPDATA%\Programs\Python\Python310 by itself; gn13 for the second run also sets LS_PYTHON to it).
+
 ## session-fixes-120 70fe5a24d -> 00f108290 (second install; clean). Brain **ls-120r9 240b01ec** = ls-120r8 05ac64d7 + ls-120r8-session 14f52527 (same
 tree as 14f52527; Utility and ze-chase to follow). Windows build F:\ls-dev\r9brain\grgnr9.cmd (guarded); Linux r9 .so: bench, via the coordinator.
 Practice check: Executes from a map load with bot_quota 31 in the saved settings (global.cfg, put back after) and bot_join_after_player 0 from the
