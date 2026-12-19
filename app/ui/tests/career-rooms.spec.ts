@@ -265,7 +265,8 @@ test("New career: six choices, take over a clan, the summary starts it", async (
   const steps = page.getByRole("navigation", { name: "New career steps" });
   const sum = page.locator(".rooms-ncr");
   await expect(sum).toContainText("Basement Heroes");
-  await expect(sum).toContainText("Normal, 50–66 rising");
+  // (K-42: the rivals' real range, from the takeover list's strengths)
+  await expect(sum).toContainText("Normal, 52–68 rising");
   await steps.getByRole("button", { name: "3. How it plays" }).click();
   // (U-066: a step of several sections numbers none of them: no row of "3"s)
   await expect(page.locator(".rooms-ncs h2", { hasText: "Consequences" })).toBeVisible();

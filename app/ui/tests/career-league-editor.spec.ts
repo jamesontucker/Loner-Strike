@@ -59,7 +59,8 @@ test("New career: a league of your own, edited, goes with the request", async ({
   await expect(pick.getByRole("radio", { name: /The Dial Tone League/ })).toHaveAttribute("aria-checked", "true");
   await pick.getByRole("radio", { name: /A league of your own/ }).click();
   await expect(pick).toContainText("4 tiers, ");
-  await expect(pick).toContainText("Your clan starts in Open.");
+  // (K-23: taking over a clan of the league, you start in its tier: the list's first, an Invite clan)
+  await expect(pick).toContainText("Your clan starts in Invite.");
   await shot(page, "league-pick");
   // the take-over list is the league's clans, tier names on them
   await newCareerStep(page, "Your clan");

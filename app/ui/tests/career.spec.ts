@@ -910,7 +910,8 @@ test("a Hardcore clan that died: its memorial, the Graveyard, going on as Standa
   await expect(m.locator(".career-memorial-record")).toContainText("Seasons");
   // (U-067: the Hall of Fame's look: the crest greyed, the five with portraits, numbered moments)
   await expect(m.locator(".career-memorial-hero .rooms-gs")).toHaveCount(1);
-  await expect(m.locator(".rooms-five li")).toHaveCount(6);
+  // (K-34: the five: you and four)
+  await expect(m.locator(".rooms-five li")).toHaveCount(5);
   await expect(m.locator(".rooms-moments")).toContainText("16 - 14 against Dial-Up Demons on de_inferno");
   await expect(m.locator(".rooms-moments .rooms-pin").first()).toHaveText("1");
   await expect(page.locator(".career-menu")).toHaveCount(0);

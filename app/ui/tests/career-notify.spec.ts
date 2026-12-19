@@ -93,7 +93,7 @@ test("Settings › Notifications: Career's switches follow the preset, each can 
   await expect(sw(page, "Cup invites")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "League results")).toHaveAttribute("aria-checked", "false");
   await expect(sw(page, "Rival trash talk")).toHaveAttribute("aria-checked", "false");
-  await expect(part(page)).toContainText("The defaults follow your career's Living world (Standard)");
+  await expect(part(page)).toContainText("The defaults follow your career's Living world (Lively)");
   await partShot(page, "notify-settings");
   // a kind switched by hand: saved, marked changed, and back to the defaults
   await sw(page, "Rival trash talk").click();
