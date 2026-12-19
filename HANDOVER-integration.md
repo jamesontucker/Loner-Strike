@@ -8,8 +8,8 @@ branch's selftest_locker); f14r11 recompiles and runs the selftest (branch alone
 career-women.spec.ts is in bots.config's career*.spec.ts (Chromium) and the WebKit fake suite. sexpick-120 later (night.rs people lines: carefully).
 
 ## mapsim-fix-120 44d0fd76f -> f07579113: in f14r11 (cargo, fake suites); tests/sim-failed.spec.ts in the editor sweep's dev server (r11ed.cmd):
-its old-report test uses a copy of the owner's Nov 15 report 1794812899013 in the dev app folder; the crashed-run report 1797659000000 isn't in
-the repo, so that test skips until the agent provides it.
+both reports are now repo fixtures (follow-up b17c5bf7e -> b08c61bb8: tests/fixtures/health, devserve copies them into the dev app folder,
+the spec in the WebKit project), so both tests run.
 
 ## class-warn-120 a55b52885 -> f5c5964d3 (4 commits incl. security fix b3f5197ad): in f14r11 - g13a recompiles every repo and install-built plugin
 (gm_classes, gm_content, and ls_fx.inc's users gm_customweapons / gm_jail / gm_lsczp / gm_components); tests/left-out.config.ts in Chromium + WebKit
